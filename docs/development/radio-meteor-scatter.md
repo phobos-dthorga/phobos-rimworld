@@ -4,7 +4,7 @@
 
 **Where it came from:** the owner's card of 13 Dec 2026, picking what to build next: "Meteor scatter radio", offered as "VHF signals bounce
 off the ionised trails meteors leave, giving bursts of contact up to about 2,000 km for a second or two. Much busier during meteor showers,
-at dawn. It gives colonies without HF a long-distance link that comes and goes." It follows the [orbit bounce](radio-eme-sstv-propaganda.md)
+at dawn. It gives colonies without HF a long-distance link that comes and goes." It follows the [orbit bounce](archive/radio-eme-sstv-propaganda.md)
 (EM1 to EM6), whose shape it shares: a game-free rule, who can, contacts, then requests and colony links.
 
 **How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[C]**

@@ -437,7 +437,7 @@ guests never. With "any repair", a condition classed other is queued when an ope
 - **The nearest helper goes** (Medical 0.42.0, `NearestHelps`): two postfixes on the game's rescue and tend work givers, and two by
   name on Search and Rescue's scheduler, refuse a helper over 50 cells away while someone at most half as far does the same work and
   can come. That person is called off ordinary work at the map's next tick in an emergency, and after 1,250 ticks anyone may go
-  ([record](../nearest-helper-goes.md)).
+  ([record](../archive/nearest-helper-goes.md)).
 - **Replacement parts** (Medical 0.40.0) are indexed apart (`PartIndex`): every recipe fitting an artificial or natural part, by the
   body part it fits. A missing part with nothing fitted over it gets one on its own switch (by group, and per person as
   `PhobosTriage_Parts`), at or above the grade set, natural parts always and artificial ones unless the patient's beliefs object

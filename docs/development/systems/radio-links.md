@@ -294,7 +294,7 @@ The sums are ours, built on these; each Def figure names its own source in the f
 ## Why it is this way
 
 [Decision log](../decisions/radio-links.md); [radio framework design](../radio-framework-design.md); [data links](../radio-data-links.md);
-[world coverage](../radio-world-coverage.md); [HF](../radio-hf.md); [orbit and satellites](../radio-orbit-and-satellites.md);
+[world coverage](../radio-world-coverage.md); [HF](../radio-hf.md); [orbit and satellites](../archive/radio-orbit-and-satellites.md);
 [electronic warfare](../electronic-warfare.md); [radio jammers](../radio-jammers.md).
 
 **Records kept in place:** every `radio-*.md` record in `docs/development/`, [electronic warfare](../electronic-warfare.md),

@@ -302,7 +302,7 @@ damage](vehicle-damage.md) and in the [strike record](../nuclear-strike-effects.
 
 ### Doses from other nuclear and antimatter blasts
 
-D'thorga Framework 0.358.0's radiation bursts (`src/PhobosFramework/Health/RadiationBursts.cs`; [the record](../radiation-bursts.md)):
+D'thorga Framework 0.358.0's radiation bursts (`src/PhobosFramework/Health/RadiationBursts.cs`; [the record](../archive/radiation-bursts.md)):
 a weapon whose Def carries a `PhobosRadiationBurst` gives a prompt dose at the flash through the same door, with the source named
 by its defName. D'thorga Patches 0.47.0 gives one to InterRim Ballistic Missile's Mini-Nuke, antimatter and Gamma-Ray Burst warheads,
 the antigrain things of the game and four mods, and the nuclear boiler.
@@ -317,7 +317,7 @@ the antigrain things of the game and four mods, and the nuclear boiler.
 
 ### Fallout of ours
 
-D'thorga Framework 0.364.0's fallout field (`src/PhobosFramework/Health/FalloutFields.cs`; [the record](../radiation-bursts.md#the-boomursh-repair-28-nov-2026)):
+D'thorga Framework 0.364.0's fallout field (`src/PhobosFramework/Health/FalloutFields.cs`; [the record](../archive/radiation-bursts.md#the-boomursh-repair-28-nov-2026)):
 a strike, a Mini-Nuke or a loaded boiler lays it; every 600 ticks each flesh person on the map takes the interval's dose by the 7:10
 rule (`FalloutRule`), cut by cover or a vehicle's hull, through the door as "fallout". Medical's receiver adds dust for it as for
 Rimatomics' fallout, and a prefix keeps Rimatomics' own nuclear fallout from dosing a map where ours lies (Medical 0.37.0).

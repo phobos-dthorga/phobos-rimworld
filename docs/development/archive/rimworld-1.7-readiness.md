@@ -1,6 +1,6 @@
 # RimWorld 1.7 readiness of the owner's mod list
 
-**Archived (17 Nov 2026):** overtaken. The owner has played RimWorld 1.7 since 26 Oct 2026 and our mods target 1.7 only (AGENTS.md); which active mods declare a game version is now answered by `python scripts/version-readiness.py` ([analysis tooling](analysis-tooling.md#7-version-readiness-scan)).
+**Archived (17 Nov 2026):** overtaken. The owner has played RimWorld 1.7 since 26 Oct 2026 and our mods target 1.7 only (AGENTS.md); which active mods declare a game version is now answered by `python scripts/version-readiness.py` ([analysis tooling](../analysis-tooling.md#7-version-readiness-scan)).
 
 24 Oct 2026 · agent record, for the owner's review. Read-only checks; **nothing here is tested in game.**
 
@@ -58,7 +58,7 @@ loading times are measured below, under [Your loading times on 1.6](#your-loadin
 | The community 1.7 compatibility list | 62 mods tested by players; a mod's absence means nothing | [Google Sheet by Zibrolta16](https://docs.google.com/spreadsheets/d/1uQLgePU_8TmO7pgbeq2QD3x_rEVq2TyJp6Ae2V94qI4/edit) (community source, checked 24 Oct 2026) |
 | The frameworks' GitHub repositories | Whether a 1.7 build exists before it reaches Steam | Combat Extended, Vehicle Framework, HugsLib |
 
-The background on what 1.7 changes is in the [RimWorld modding reference](rimworld-modding-reference.md#versions):
+The background on what 1.7 changes is in the [RimWorld modding reference](../rimworld-modding-reference.md#versions):
 the Waylith engine, .NET 10, Harmony 3, and "99% of mods built for 1.6 should work out of the box" (community
 wiki, [RimWorld 1.7 Mod Updates](https://rimworldwiki.com/wiki/Modding_Tutorials/RimWorld_1.7_Mod_Updates)).
 
@@ -153,7 +153,7 @@ shaders (community wiki), so their custom shaders may not load. Whether those bu
 **In good shape for 1.7, not yet tested there.** Its `LoadFolders.xml` already sends 1.7 to the 1.6 build,
 and its `About.xml` declares only 1.6, which is right until it is tested in game. Its assembly uses no
 Harmony, no transpilers and no shaders, and Vanilla Expanded Framework, its one dependency, declares 1.7.
-The native .NET 10 build is the step [Building](building.md) describes.
+The native .NET 10 build is the step [Building](../building.md) describes.
 
 ## Trying 1.7 safely
 

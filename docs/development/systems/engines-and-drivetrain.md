@@ -147,7 +147,7 @@ come off the power left for driving**, are burned on the Willans line and heat t
 - **A one-engine-out rating** opens only with another engine out (the T700's control arms it at 51 % torque or below, TM
   1-1520-238-10).
 - **Grit** from rough ground can strike an aircraft's intakes in take-off, landing and taxi phases (authored rates by exposure).
-- **Compressor fouling** (Framework 0.300.0, [compressor-wash.md](../compressor-wash.md)): every gas turbine brings its compressor wash
+- **Compressor fouling** (Framework 0.300.0, [compressor-wash.md](../archive/compressor-wash.md)): every gas turbine brings its compressor wash
   (`comesWith`). Fouling grows while the engine runs, faster on rough ground by the same intake exposure, and multiplies the turbine's
   condition by down to 0.95, so it gives less, runs hotter and burns more through `turbineWearFuelPenalty`. A water wash (about 20 L
   per engine) clears it, so turbine vehicles take water and lay plumbing when parked.
@@ -393,8 +393,8 @@ None of these is a test in game.
   vehicles](../archive/vehicle-electric-design.md), [steam boilers](../archive/vehicle-steam-design.md), [engine
   loads](../archive/vehicle-engine-loads.md), and, with [flight](flight.md), [power and
   lift](../archive/vehicle-power-and-lift-design.md).
-- **Sources and figures**: [vehicle figures research](../vehicle-figures-research.md), [steam and diesel-electric
-  research](../steam-and-diesel-electric-research.md), [vehicle simulation references](../vehicle-references.md).
-- **Records kept in place** (they cover engines and another system): [per-engine realism](../per-engine-realism.md), [thin air,
+- **Sources and figures**: [vehicle figures research](../archive/vehicle-figures-research.md), [steam and diesel-electric
+  research](../archive/steam-and-diesel-electric-research.md), [vehicle simulation references](../vehicle-references.md).
+- **Records kept in place** (they cover engines and another system): [per-engine realism](../archive/per-engine-realism.md), [thin air,
   turbines and aircraft fuel](../vehicle-altitude-and-turbines.md), [real figures](../vehicle-real-figures-design.md), [world
   elevation and descents](../world-elevation-and-descents.md).

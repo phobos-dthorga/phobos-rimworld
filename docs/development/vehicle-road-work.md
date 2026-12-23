@@ -282,7 +282,7 @@ with Framework 0.317.0 to 0.321.0 loads with its bores in place.
   (Framework 0.398.1). **A failed roll**: the game's ambush.
 - **Cost to run**: nothing until an ambush; the convoy's move check looks at the wait list only while a convoy waits.
 
-**Paying them** (Framework 0.415.0 [O]: "All four, please", 3 Dec 2026, [the whole look](radio-help-and-favours.md#the-other-letters-and-windows-3-dec-2026);
+**Paying them** (Framework 0.415.0 [O]: "All four, please", 3 Dec 2026, [the whole look](archive/radio-help-and-favours.md#the-other-letters-and-windows-3-dec-2026);
 row 1099). A fourth choice, when the ambushers are people:
 
 - **The price** is what raiders at home want by radio: 3 silver for each point of the ambush's strength, in 50s, at least 200 [A]. It comes from

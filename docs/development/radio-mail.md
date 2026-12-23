@@ -529,7 +529,7 @@ Radio 0.220.1 with Framework 0.465.1, 5 Dec 2026; test rows 1881 and 1882. The o
 - **How much a fading HF path slows the modem** is settled at 3 dB [A] in slice 2. The study's charts show the real figure, and only its text was read [S4].
 - **A town that holds your mail** is taken to keep its set on at all hours [A], as faction towns are for calls [C].
 - **Towns' own post**, between two towns that are not yours, is not worked out. Their letters start at the town that writes.
-- **Trade ships and people in orbit** as writers: talking to orbit is being built by itself ([gear for talking to orbit](radio-orbit-gear.md)), and its people could write later.
+- **Trade ships and people in orbit** as writers: talking to orbit is being built by itself ([gear for talking to orbit](archive/radio-orbit-gear.md)), and its people could write later.
 - **Whether old letters in a save move into the inbox.** Settled in slice 1: they are shown there, read and without postmarks, and stay with their partner.
 - **Amateurs may not hide their meaning** [S2]. Code books would not be allowed on real amateur bands. The rim has no such office [A].
 
@@ -651,7 +651,7 @@ Each list has a name and a row type that other mods can rely on once released ([
 - **[Mail that answers back](radio-mail-answers.md#b-answer-becomes-a-reply)** (7 Dec 2026, design only): what ML4's Answer would become (a reply tied to its letter, with results shown), a Sent folder, more kinds, and pictures of ties. It also records the news letter's empty brackets and three more faults seen in play, found and not yet fixed. **ML24, the weather chart, is no longer blocked**: the weather station's first slice is built since (Framework 0.451.0); that record's MA33 takes it up.
 - **[Data over the radio](radio-data-links.md)**: this record takes over DL48 (a mailbox station) and DL51 (data carried by road), and gives DL33, DL34, DL36, DL39 to DL41 and DL49 a place to arrive.
 - **[Radio advice and relays](radio-advice-and-relays.md#relays)**: a relay mast or post gains a mailbox; data relays and their channels are used as they are.
-- **[HF](radio-hf.md)** and **[HF across the planet](radio-hf-planet.md)**: the forecast and the bands.
+- **[HF](radio-hf.md)** and **[HF across the planet](archive/radio-hf-planet.md)**: the forecast and the bands.
 - **[The fleet on the air](radio-fleet-ideas.md)**: beacons (its idea 1, built in slice 3), and listeners who wait on the road for what they heard (its idea 2) meet ML27.
 - **[A laptop, a pocket terminal and a phone](radio-pocket-computers.md)** (design only): this mail on other screens, and away from a desk.
 - **[The weather station](weather-station.md)**: the chart and the frost warning can be had by mail.

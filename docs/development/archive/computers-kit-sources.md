@@ -1,6 +1,6 @@
 # The computers kit's figures against the real world (12 Dec 2026)
 
-**Status (12 Dec 2026):** research note. It checks the [authored] figures of [the computers kit](computers-kit.md) (CK1 to CK39, MH1 to MH8)
+**Status (12 Dec 2026):** research note. It checks the [authored] figures of [the computers kit](../computers-kit.md) (CK1 to CK39, MH1 to MH8)
 against named primary sources, and the record's [unverified] marks. It replaces nothing: every figure stays the record's until the owner
 changes it, and **the owner's answers of 12 Dec 2026 on what this note found are in the record** ("The owner's cards of 12 Dec 2026").
 Written by a research agent of the session computers-kit-rules, on the owner's card of 12 Dec 2026 ("I research it here"), in place of

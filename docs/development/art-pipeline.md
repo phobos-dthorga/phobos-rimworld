@@ -50,10 +50,10 @@ Verified against the records on 17 Nov 2026 (the engine named in each texture's 
 | Linked atlases (the radio's coax), stand-in drawings and placeholders | **Code**: `assets/phobos-radio/make_textures.py`, `assets/phobos-medical/draw_placeholders.py` | none | 19 Oct 2026 | [Radio art](../../assets/phobos-radio/README.md) |
 | The liquid oxygen store's frost | Drawn in the game by D'thorga Medical's code, from the store's outline | none | Medical 0.15.0, 12 Nov 2026 | [Medical changelog](../../mods/PhobosMedical/CHANGELOG.md) |
 | Sounds | Local: Stable Audio 3, then ffmpeg | `sa3-sfx`, `sa3-sfx-base` | 10 Nov 2026 | [Sound generation](sound-generation.md) |
-| **Not used: PixelLab** | Rejected: pixel art looks foreign in RimWorld (19 Oct 2026), and its rotation tools stop at 128 to 256 px against vehicle bodies of 384 by 640 px (8 Nov 2026) | | | [Image routes research](image-routes-research.md) |
+| **Not used: PixelLab** | Rejected: pixel art looks foreign in RimWorld (19 Oct 2026), and its rotation tools stop at 128 to 256 px against vehicle bodies of 384 by 640 px (8 Nov 2026) | | | [Image routes research](archive/image-routes-research.md) |
 
 The other routes weighed (Gemini, fal.ai, Midjourney and others, the view-angle models) are in the
-[image routes research](image-routes-research.md).
+[image routes research](archive/image-routes-research.md).
 
 ## Asked for from the Companion
 

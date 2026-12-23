@@ -15,7 +15,7 @@ mail window said so in plain words: **"Mail works from the ground only."**
 ## Read this first
 
 - **It is a shortcut, not physics.** Ground ↔ orbit links have been real in the radio since Radio 0.100.0
-  ([radio to orbit](radio-orbit-and-satellites.md#step-1-the-space-path-built-radio-01000)): an orbital home talks to the ground on VHF,
+  ([radio to orbit](archive/radio-orbit-and-satellites.md#step-1-the-space-path-built-radio-01000)): an orbital home talks to the ground on VHF,
   UHF and high HF while it stands 5° above the far end's horizon. What stops it is two kinds of check written before that, or
   without it in mind:
   - **A blanket refusal**: the mail (`SatelliteMail.GroundRefusal`), the satellite launch, the radio telescope and contests refuse
@@ -214,7 +214,7 @@ is in view, so it joins the backbone as a node like any home; nothing new is ask
 
 ## Sources
 
-The figures in Defs and rules come from the [orbit record](radio-orbit-and-satellites.md#the-figures) and
+The figures in Defs and rules come from the [orbit record](archive/radio-orbit-and-satellites.md#the-figures) and
 [radio-data-links' sources](radio-data-links.md#sources). Facts marked [unverified] above (TDRS, packet mailboxes on Mir and the space
 station, CubeSat deployment, HALCA and RadioAstron, ARISS) are for scale only, and go through
 [the reference checks](radio-reference-checks.md) before any figure from them is used. The secant law for oblique incidence is a

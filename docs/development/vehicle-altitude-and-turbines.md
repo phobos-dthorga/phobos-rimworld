@@ -153,7 +153,7 @@ Osprey would need ([modern military vehicles](modern-military-vehicles.md)); wor
 - **Before launch:** the destination picker adds a line where the aircraft would arrive too heavy to hover there, with the share of
   the power it needs, at its weight less the fuel the journey burns (a postfix on `FuelTargetUpdater.ValidateTargets`, after the cargo
   reach one).
-- **Refuelling stops** ([cargo refuel](vehicle-cargo-refuel.md)): under refuse, it never sets down where it could not hover, and flies
+- **Refuelling stops** ([cargo refuel](archive/vehicle-cargo-refuel.md)): under refuse, it never sets down where it could not hover, and flies
   on; under the other settings it sets down and the outcome applies.
 - **The player's aircraft only.** Other factions' aircraft do not fly these journeys; in a raid or at a base we attack, none of this
   applies.

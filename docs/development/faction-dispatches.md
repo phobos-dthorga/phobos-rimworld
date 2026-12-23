@@ -327,4 +327,4 @@ The rescuers' aircraft is another faction's vehicle, crewed by its people, as a 
 
 ## Related records
 
-[A living region](living-region.md) · [Radar and air defence](radar-and-air-defence.md) · [Parachute airdrops](airdrop.md) · [Help by radio, and favours](radio-help-and-favours.md) · [Friendly towns by radio](town-help-by-radio.md) · [Radio advice and relays](radio-advice-and-relays.md)
+[A living region](living-region.md) · [Radar and air defence](radar-and-air-defence.md) · [Parachute airdrops](airdrop.md) · [Help by radio, and favours](archive/radio-help-and-favours.md) · [Friendly towns by radio](town-help-by-radio.md) · [Radio advice and relays](radio-advice-and-relays.md)

@@ -1,7 +1,7 @@
 # The Yagi beam's head, paid batch (30 Nov 2026)
 
 The request is [hf-yagi-paid.json](hf-yagi-paid.json): the art for the HF station upgrades' slice F
-([radio-hf-upgrades.md](../../../docs/development/radio-hf-upgrades.md)), the third of the three pictures the owner's card of 30 Nov 2026
+([radio-hf-upgrades.md](../../../docs/development/archive/radio-hf-upgrades.md)), the third of the three pictures the owner's card of 30 Nov 2026
 allowed ("Paid, 3 pictures"; the first two are [hf-antennas-paid-record.md](hf-antennas-paid-record.md)). OpenAI's image API,
 gpt-image-2, medium quality; one reference, our own approved HF wire mast `hf-wire-mast-2`, for style only. No game or other author's art
 was uploaded or used. The head is drawn straight from above, so the game turns it on top of the owner's picked lattice tower.

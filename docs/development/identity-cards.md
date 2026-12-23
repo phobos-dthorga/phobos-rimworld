@@ -3,7 +3,7 @@
 **Status (5 Dec 2026):** all four slices built, ID1 to ID16, in D'thorga Framework 0.472.0 and D'thorga Radio Framework 0.228.0, on the
 owner's word ("Slices 1 to 4"). Both open questions are answered by the owner's cards: tab
 only, and read after a search. Where the build differs from the design is in [as built](#as-built-5-dec-2026). Keepsakes (cards kept when a body is destroyed) and
-Anomaly's duplicates are a follow-up design, [keepsakes and duplicates](identity-keepsakes-and-duplicates.md).
+Anomaly's duplicates are a follow-up design, [keepsakes and duplicates](archive/identity-keepsakes-and-duplicates.md).
 
 **Where it came from:** the owner, on 5 Dec 2026: "give everyone an in-game wallet which would have a tab of its own and when opened,
 will display a procedurally generated graphic similar to how our QSL card graphics work. It'll show off all the personal traits that
@@ -50,7 +50,7 @@ Not yet checked: whether another mod on the owner's list adds a pawn tab called 
   [CardArtRule.cs](../../src/PhobosFramework/Rules/CardArtRule.cs)) has no game code: ridgelines
   from the tile's hills, the sky by the hour, the card stock by tech level and a signature, each from a seed, so the same seed always
   draws the same picture. `QslCardArt` ([QslCardArt.cs](../../src/PhobosRadio/UI/QslCardArt.cs), whose painting is now the Framework's `CardLandscape`) paints a 256×176 picture (about
-  180 KB) the first time a card is shown, keeps up to 48, and saves nothing. Recorded in [QSL cards, worked out](radio-qsl-cards.md).
+  180 KB) the first time a card is shown, keeps up to 48, and saves nothing. Recorded in [QSL cards, worked out](archive/radio-qsl-cards.md).
 - **Callsigns.** `RadioOperators.CallsignOf` ([RadioOperators.cs:62](../../src/PhobosRadio/Services/RadioOperators.cs#L62)) gives a
   colonist a callsign once they have `operatorCallsignHours` on the air, built by `QslRule.Callsign` from the place prefix, the
   latitude and the colonist's ID number. It is worked out each time, never stored.

@@ -16,7 +16,7 @@ The owner asked for it on 30 Nov 2026 ("Let's create some HF Transceiver upgrade
 - **The convoy's ordinary radio is tried first.** HF is asked only when VHF, through any relay, finds no way home.
 - **HF goes straight home, never through a relay**: the relays are VHF and UHF repeaters
   ([radio advice and relays](radio-advice-and-relays.md#relays)).
-- **Everything builds on [HF, the radio's Phase 2](radio-hf.md)** and [the HF station's upgrades](radio-hf-upgrades.md): the same
+- **Everything builds on [HF, the radio's Phase 2](radio-hf.md)** and [the HF station's upgrades](archive/radio-hf-upgrades.md): the same
   bands, tables, ground wave, Morse and digital modes, and the one link budget.
 - **Cost** (the owner, 30 Nov 2026): "they are expensive, especially the smaller and more featurefull that they get". The figures are
   the agent's, and **the owner kept them in raw materials** (the Decisions page, 30 Nov 2026; [below](#the-owners-decision-on-cost-30-nov-2026)).
@@ -72,7 +72,7 @@ Every set: 100 W, single-sideband voice, 80 m to 10 m (the common rating of mobi
 | Research [A] | HF radio | HF radio | Software radio |
 
 - **What ALE is here** [A]: a link between tiles already picks the best band both ends share, which is what real ALE's band choice
-  does ([the HF station's record](radio-hf-upgrades.md#read-this-first) says the same). On a vehicle it is **the set answering by
+  does ([the HF station's record](archive/radio-hf-upgrades.md#read-this-first) says the same). On a vehicle it is **the set answering by
   itself**: every other set needs a person of the colony aboard who can talk.
 - **Digital** uses the mode and the home stations' rules of the HF station's slice D: a home station with the digital interface.
 
@@ -223,7 +223,7 @@ Nothing here is game-free: it is RimWorld's vehicles and this radio's link budge
 
 ## Sources
 
-- [HF, the radio's Phase 2](radio-hf.md#sources) and [the HF station's upgrades](radio-hf-upgrades.md#sources): VOACAP, LFMF, the
+- [HF, the radio's Phase 2](radio-hf.md#sources) and [the HF station's upgrades](archive/radio-hf-upgrades.md#sources): VOACAP, LFMF, the
   FT8 paper, the band plan.
 - Named, not read: MIL-STD-188-141 (ALE). No source was read for mobile whip efficiency; those figures are authored.
 

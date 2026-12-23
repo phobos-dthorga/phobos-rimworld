@@ -1,7 +1,7 @@
 # Water in bed: drippers and feeding tubes (3 Dec 2026)
 
 **Status (3 Dec 2026):** built in D'thorga Framework 0.420.0 and D'thorga Patches 0.56.0. of
-[the test list](in-game-test-pass.md).
+[the test list](../in-game-test-pass.md).
 
 The owner, 3 December 2026: "Nutrient Paste Drippers and Feeding Tubes should be able to deliver water from Dub's Hygiene as a soft-dependency
 as well", to "patients and just those who are plain lazy", so that it "will free up quite a bit of spare time for my pawns".
@@ -48,4 +48,4 @@ decompiled on 3 December 2026 and summarised here in our own words.
 ## For a next user of it
 
 A bedside building of our own (an IV stand in D'thorga Medical, say) needs only the two comps in its Def, in a patch loaded with Dubs Bad
-Hygiene: [how](../framework-modding.md#water-and-pipes-beneath-things-with-dubs-bad-hygiene).
+Hygiene: [how](../../framework-modding.md#water-and-pipes-beneath-things-with-dubs-bad-hygiene).

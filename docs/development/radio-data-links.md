@@ -218,7 +218,7 @@ on the same search, and need the first of the two.
 | DL26 | **The backbone carries speech too.** One 10 MHz link has room for hundreds of voice channels, so calls between two joined colonies stop taking repeater channels | The channel ledger at each end → calls routed over the backbone first | **Lets** busy colonies talk without "the net is busy". **Changes** what a backbone is worth to a player who never moves a file. **Notices**: every caller | C#, in the relay search | None. **Take** with DL24; the reason most players would build one |
 | DL27 | **Relays carry data only with data kit.** A voice repeater [C] passes no data. A relay mast, post or station needs a data relay upgrade; a microwave outpost has it built in | Relay Defs → whether a chain carries data | **Stops** data through a plain repeater. **Changes** which relays are upgraded first | XML | None. **Built** (0.174.0, [as built](#slice-7-part-2-as-built-radio-framework-01740-3-dec-2026)) |
 | DL28 | **Rain fades the high bands** ([F7](#what-it-found)). The form is ITU-R P.838's [S]; the stretch of a hop under heavy rain is authored | The weather at a hop's ends → dB on that hop | **Lets** a fair-weather link be fast and cheap. **Stops** 24 GHz in a storm. **Changes** band choice by climate. **Notices**: the world map dims the hop (row DL55) | C#. Weather is known only on maps the game has loaded [not read: whether a tile with no map has weather]; elsewhere a seeded chance from the tile's rainfall [authored]. Read when weather changes, never a tick | Low. **Take** with DL22; a harsh form is a setting |
-| DL29 | **An outpost needs power and care.** Solar and a battery [designed: [HF station upgrades](radio-hf-upgrades.md), off-grid solar] or fuel brought by vehicle; a breakdown waits for a visit | An outpost's state → whether its hops are up | **Lets** supply runs and crewless trucks [C: built] have somewhere to go. **Changes**: a backbone is kept up, not only built. **Notices**: the fleet board, a letter when a hop drops | C#, checked rarely | Moderate if upkeep is harsh. **Ask**: off by default if it can strand a colony's links |
+| DL29 | **An outpost needs power and care.** Solar and a battery [designed: [HF station upgrades](archive/radio-hf-upgrades.md), off-grid solar] or fuel brought by vehicle; a breakdown waits for a visit | An outpost's state → whether its hops are up | **Lets** supply runs and crewless trucks [C: built] have somewhere to go. **Changes**: a backbone is kept up, not only built. **Notices**: the fleet board, a letter when a hop drops | C#, checked rarely | Moderate if upkeep is harsh. **Ask**: off by default if it can strand a colony's links |
 | DL30 | **Outposts can be raided.** A hostile faction takes or wrecks one; the chain breaks until it is retaken or rebuilt | The game's own site and raid systems [not read] → an outpost lost | **Lets** a backbone be something to defend. **Notices**: hostile factions, the colony's map of its own network | C# | **High** (a built thing lost at once): its own setting, **off** by default. **Ask** |
 | DL31 | **A beam is hard to overhear and hard to jam.** A dish's beam is a few degrees wide: a listener or jammer must stand in it. VHF and HF are heard by all | Jamming's geometry [C: built for VHF] → almost no effect on a microwave hop | **Lets** private links: what goes by backbone is not overheard (rows DL5, DL38). **Changes** which link carries what | C#, in the jamming sum | None. **Later**, with electronic warfare |
 | DL32 | **Vanilla Outposts Expanded** already hosts our relay outpost [C: built]. The microwave outpost is a kind of the same | The tie-in → a new kind | **Notices**: that mod's own outpost list | XML in its tie-in folder | None. **Later** |
@@ -330,7 +330,7 @@ record (build 1.7.9805), **[RC]** read from Research Commission's code and summa
 - **Checked outside the browser** (3 Dec 2026), against the mod's own tests and records: 75.74 dB of free space at 1 km on 146 MHz
   and 6.02 dB for doubled distance (`PhysicsTests`); −140.0 and −130.0 dBm for 2.5 kHz at noise figures of 0 and 10 dB; −125.0 dBm
   for 12.5 kHz at 8 dB; the horizon at 400 km 19.8° of arc and 2,293 km of slant (`OrbitRuleTests`: 2,280 to 2,300); 127.8 dB
-  overhead and 140.8 dB at the mask on 2 m ([orbit and satellites](radio-orbit-and-satellites.md): "about 128 → 141 dB"); radio
+  overhead and 140.8 dB at the mask on 2 m ([orbit and satellites](archive/radio-orbit-and-satellites.md): "about 128 → 141 dB"); radio
   horizons of 20.2 and 26.1 km ([relays](radio-advice-and-relays.md#relays)' record); 176.4 dB to the geostationary satellite on UHF
   (the Def's "some 177 dB"). All sixteen checks passed.
 - **Its controls:** every choice is a row of buttons worked with the arrow keys; **P** pauses the pictures.
@@ -1120,7 +1120,7 @@ What is across stays across when the ground changes, so a piece may start up ove
 
 **The agent's, for the owner to revise** [A]:
 
-- **No new building and no new art.** DL20 asked for a dish of its own; the sky antennas, tracking beams and satellite dishes have come since ([radio orbit gear](radio-orbit-gear.md)), so a ground station holds one of those.
+- **No new building and no new art.** DL20 asked for a dish of its own; the sky antennas, tracking beams and satellite dishes have come since ([radio orbit gear](archive/radio-orbit-gear.md)), so a ground station holds one of those.
 - **The satellite radio**: 50 W, a 2 dB receiver, both bands and both modems, and it follows the satellite's shift. It takes the wide data modem's cost and research, and stays when the antenna goes.
 - **Its power is its own solar panel's**, a turning mount's motor and all [simplification], as a relay's dishes are.
 - **One antenna a place.** A post with several uses the best.
@@ -1250,7 +1250,7 @@ DL58 to DL62, DL65 and DL66: [joint research](#joint-research-with-friendly-town
 fields (J2) a town's share is 0.40, and 0.55 at full trust.
 
 - **Added by the agent, for the owner to revise** [A]. A faction needs a goodwill of 10 before its towns begin. Finishing a project together gives 6 goodwill, once; what has no
-  room under 100 is remembered as [a favour](radio-help-and-favours.md), as every thanks for help is. A finished
+  room under 100 is remembered as [a favour](archive/radio-help-and-favours.md), as every thanks for help is. A finished
   project's **last word** is sent for when no round is away: 1 MB, no work in it, and a letter comes back. Rounds go by themselves unless the player unticks it for that partner. At
   most 40 letters are kept from each researcher. Every word of the letters.
 - **Changed from the record, and why** [A]:

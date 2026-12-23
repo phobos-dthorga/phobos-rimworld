@@ -247,7 +247,7 @@ reach `WorldComponentUpdate`, and a dev-only gas overlay.
 and nothing per ordinary tick. Measured once, in the owner's game on 9 Nov 2026 (Framework 0.42.0, 12 vehicles in full
 detail, 3 lite): 0.0076 ms a tick on average, but **0.131 ms per full-tier rare tick, about a third over** its line
 ([vehicle health design, Performance](archive/vehicle-health-design.md#performance)). The owner's colony already runs at 36 to 50 TPS
-of 60, so there is no headroom. Nothing newer is measured; the [code audit of 11 Nov 2026](code-audit-2026-11-11.md) lists
+of 60, so there is no headroom. Nothing newer is measured; the [code audit of 11 Nov 2026](archive/code-audit-2026-11-11.md) lists
 the hot Harmony patches and how each leaves early.
 
 **Jobs.** JobDefs and WorkGiverDefs are XML; the classes live in each part's `Jobs/` folder. Vehicle work derives from

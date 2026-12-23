@@ -259,7 +259,7 @@ publisher printed **[P, probable]**; [Bell's product page](https://www.bellfligh
 1. **One engine turns both rotors.** "The interconnect driveshaft provides safe one-engine-out flight in all modes of
    operation" **[P, guide]**, but "the V-22 is generally not capable of hovering on one engine" **[S, Wikipedia]**; no
    primary source was found that says the second part directly. Our
-   [steam and diesel-electric research](steam-and-diesel-electric-research.md) already holds this precedent.
+   [steam and diesel-electric research](archive/steam-and-diesel-electric-research.md) already holds this precedent.
 2. **Small vehicles ride inside; ordinary ones do not.** The guide lists the M151 Jeep and the M274 Mule as fitting
    **[P]**; the M1161 Growler, 1.5 m wide, was "designed specifically for use with the V-22"
    **[S, [Wikipedia](https://en.wikipedia.org/wiki/M1161_Growler)]**. A Humvee is 2.16 m wide

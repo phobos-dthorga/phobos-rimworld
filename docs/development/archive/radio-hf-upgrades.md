@@ -12,7 +12,7 @@ build goes in the slices [below](#build-order-a), each its own commit.
 
 ## Read this first
 
-- **Everything here builds on [HF, the radio's Phase 2](radio-hf.md)**: the HF station, the dipoles and their masts, the manpack,
+- **Everything here builds on [HF, the radio's Phase 2](../radio-hf.md)**: the HF station, the dipoles and their masts, the manpack,
   VOACAP's tables and the ground wave. That record's rules hold: the world's scale for HF (30 km a tile), no licence tiers.
 - **Four pieces help every station, VHF too**: the noise blanker, the station battery, the off-grid solar panel and the ferrite chokes.
 - **The station battery shares the vehicles' battery model** (the owner, 30 Nov 2026: "we could do more with our building upgrades by
@@ -181,7 +181,7 @@ channel, as no digital use is counted on the map's ledger yet.
   room and a flat lead-acid battery become a thing to watch. Outside notices: the colony's calls for help during a blackout; a message
   when it runs low.
 - **Cost:** one sum a station each rare tick (every 250 ticks), only on stations with a battery fitted.
-- **Since Radio 0.186.0** a station may carry a radioisotope cell as well, and a battery that cut out waits for some charge before it gives power again ([radioisotope power](rtg.md)).
+- **Since Radio 0.186.0** a station may carry a radioisotope cell as well, and a battery that cut out waits for some charge before it gives power again ([radioisotope power](../rtg.md)).
 
 ### Off-grid solar [O]
 
@@ -189,7 +189,7 @@ channel, as no digital use is counted on the map's ledger yet.
   map's sky glow, as the game's solar generator reads it, times the charge controller's 0.85, the vehicles' figure). With no battery
   fitted, it does nothing.
 - **Relays** [A]: a station at a remote outpost or a relay hut can stand off the grid. This leans on the relays in
-  [radio advice and relays](radio-advice-and-relays.md#relays): a station that is a repeater (`PhobosRadio_UpgradeRepeater`) keeps
+  [radio advice and relays](../radio-advice-and-relays.md#relays): a station that is a repeater (`PhobosRadio_UpgradeRepeater`) keeps
   passing calls on through a blackout while its battery and panel hold, so a relay site needs no generator.
 - **Simplification:** the panel is assumed outside the room; the station being under a roof does not shade it.
 - **Four questions.** Lets: a station with no grid. Stops: nothing. Changes: outposts and relay sites can be built without power lines.
@@ -217,7 +217,7 @@ channel, as no digital use is counted on the map's ledger yet.
 - **Four questions.** Lets: nothing. Stops: nothing. Changes: where the radio room sits against the rec room. Outside notices: the
   colonists, by mood; the colony feels the station.
 - **Cost:** while a station sends at that power, a look every rare tick at the colonists watching television on its map.
-- **The cure (Radio 0.186.0):** a **harmonic filter** on every amplifier the signal goes through, or on the HF station where there is none ([slice 3](radio-upgrades-review.md#slice-3-as-built-radio-01860)).
+- **The cure (Radio 0.186.0):** a **harmonic filter** on every amplifier the signal goes through, or on the HF station where there is none ([slice 3](../radio-upgrades-review.md#slice-3-as-built-radio-01860)).
 
 ### The operator's ear [O, with the agent's correction]
 
@@ -264,7 +264,7 @@ front-to-back ratio (the shape ITU-R F.1336's reference patterns use, named, not
 `RadioBeams.Heard` passes it from `RadioQsl.Worked` (every settlement call) and the roll call's answers; it turns once a rare tick and
 is drawn each frame, eased between. `RadioEndpoint.GainToward` and `LinkBudgetService.EvaluateWorld` apply it only between two tiles of
 one layer. **Bands**: 20, 17, 15, 12 and 10 m, a five-band beam, once the WARC bands landed (Radio 0.108.0). **Art**: the head, the
-owner's pick (try 1; [record](../../assets/phobos-radio/requests/hf-yagi-paid-record.md), US$0.134), on the picked lattice tower drawn 6
+owner's pick (try 1; [record](../../../assets/phobos-radio/requests/hf-yagi-paid-record.md), US$0.134), on the picked lattice tower drawn 6
 cells tall for 18 m. **Cost**: a turn step per beam each rare tick, a few sums per link between tiles, one mesh drawn per beam a frame.
 
 **Per-band gain** [A]: an antenna's gain becomes a list by band where it needs one (the vertical on 80 m), falling back to its one figure.
@@ -272,7 +272,7 @@ cells tall for 18 m. **Cost**: a turn step per beam each rare tick, a few sums p
 **As built (Radio 0.97.0)** [A]: the vertical, 1 by 1, its picture the owner's pick (`hf-vertical-1`), SWR 2.4 on 80 m down to 1.3 on
 20 m, matched by the HF station's tuner, its colony noise 3 dB louder (`noiseExtraDb`). The long wire, 15 by 1, drawn from the owner's
 picked tuner (`hf-autotuner-2`) and the dipoles' pole by a new `DipoleLayout` shape, `LongWire`, the same in the game and in its
-placement picture; SWR 4 to 12, matched at the antenna. Art: [the batch record](../../assets/phobos-radio/requests/hf-antennas-paid-record.md),
+placement picture; SWR 4 to 12, matched at the antenna. Art: [the batch record](../../../assets/phobos-radio/requests/hf-antennas-paid-record.md),
 US$0.256 for four pictures.
 
 **The fan dipole** [O]: an upgrade on each dipole hanging extra wires from the same feed, for every higher band whose half wave fits in
@@ -395,8 +395,8 @@ Each slice its own commit and version, untested until the owner says so.
 - Franke, Somerville and Taylor, "The FT4 and FT8 Communication Protocols", QEX July/August 2020: FT8's threshold and periods,
   **checked** (`radio-reference-checks.md`).
 - The Radiocommunications (Amateur Stations) Class Licence 2023 (Australia): bands, **checked** (`radio-reference-checks.md`).
-- VOACAP and LFMF: as [HF, the radio's Phase 2](radio-hf.md#sources).
-- [The house battery, made honest](house-battery.md): the battery's chemistry, cut-offs, wear and freezing, with its own sources.
+- VOACAP and LFMF: as [HF, the radio's Phase 2](../radio-hf.md#sources).
+- [The house battery, made honest](../house-battery.md): the battery's chemistry, cut-offs, wear and freezing, with its own sources.
 - The NCDXF/IARU International Beacon Project, [ncdxf.org/beacon](https://www.ncdxf.org/beacon/): the dashes' powers, bands and cycle,
   **read** 30 Nov 2026.
 - Named, not read: MIL-STD-188-141 (ALE); the ARRL Antenna Book's mismatched-line loss.

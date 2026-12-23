@@ -181,7 +181,7 @@ that overturns an earlier one says so. Engine rows from the same records are in 
 [pr]: ../archive/ea6b-prowler.md
 [pl]: ../archive/vehicle-power-and-lift-design.md
 [at]: ../vehicle-altitude-and-turbines.md
-[cr]: ../vehicle-cargo-refuel.md
+[cr]: ../archive/vehicle-cargo-refuel.md
 [ad]: ../air-defence-tie-ins.md
 [sv]: ../archive/aircraft-service-life-upgrades.md
 [mm]: ../modern-military-vehicles.md

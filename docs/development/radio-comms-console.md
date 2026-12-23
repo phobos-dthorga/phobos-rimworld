@@ -9,7 +9,7 @@ downsides the owner chose ([as built](#as-built-radio-framework-0530)). S3, the 
   "The comms console is a long-range station"). Asked again at the radio desk the same day, the owner said: **record it first, and
   "if we are to do this, it must come with its own benefits to make it worthwhile (and possibly downsides as well to weigh things
   out?)"**. This record lays out those benefits and downsides; the timing stays the owner's.
-- **Since Radio 0.137.0 HF reaches the whole planet** ([HF across the planet](radio-hf-planet.md)); the rest is as it was written.
+- **Since Radio 0.137.0 HF reaches the whole planet** ([HF across the planet](archive/radio-hf-planet.md)); the rest is as it was written.
 - **Today the radio reaches 100 tiles at most** (`factionSearchTiles`), and on VHF and UHF far less without relays. Most factions'
   settlements are further. Anything that makes a faction call need radio reach would cut most of them off **until HF exists**, which is
   why RT6 waits for it. Every shape below either waits for HF, or adds to the console without taking anything away.
@@ -149,7 +149,7 @@ Each card as put, the chosen option first and marked.
   [A]. Hurt: about half its people take a cut or two [A]. Setting "Hostile listeners can ambush a trader you ask for", on by default.
 
 **From 0.182.0 the same hook holds a trade ship too**, when a home's own station hears her coming, and a station can hail a passing ship in place of the console
-([talking to orbit](radio-orbit-gear.md#slice-4-as-built-radio-framework-01820-4-dec-2026)).
+([talking to orbit](archive/radio-orbit-gear.md#slice-4-as-built-radio-framework-01820-4-dec-2026)).
 
 ## Encryption, for later [O, recorded]
 

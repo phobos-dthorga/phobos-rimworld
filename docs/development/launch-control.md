@@ -107,7 +107,7 @@ telescopes and one geostationary.
 | --- | --- | --- |
 | The UI kit | `src/PhobosFramework/Kit/`, [its guide](../modding/ui-kit.md) | Windows, scroll, rows, tiles, steps, choices, the time strip, the waterfall, marks on the globe |
 | The satellite kit | `src/PhobosFramework/Space/`, [its record](satellite-kit.md) | `SpaceTrial`, `SpaceWindows`, `SpaceCover`, `SpaceGlobe`, `SpacePlans`, the launcher part and its `LaunchBlock` reasons |
-| The launch kit and bays | `src/PhobosFramework/Launch/`, [its record](launch-kit.md) | Loads as Defs (`PhobosLaunchLoadExtension`), bays, two keys, standing orders, missiles as world objects, the defence |
+| The launch kit and bays | `src/PhobosFramework/Launch/`, [its record](archive/launch-kit.md) | Loads as Defs (`PhobosLaunchLoadExtension`), bays, two keys, standing orders, missiles as world objects, the defence |
 | The mail's map | `src/PhobosRadio/UI/MailMapPicture.cs`, `MailMap.cs`, `NearestTile.cs`; `src/PhobosFramework/Rules/FlatMapRule.cs` | The flat map painted in spare time (part E2) |
 | The machine model | [one model for machines](machine-systems.md) | A silo's propellant and power are already a plant's; the pad tile reads them, and adds no second model |
 
@@ -1596,7 +1596,7 @@ names and best time are from the owner's three pictures; which kind each satelli
 - [A satellite planner](satellite-planner.md): the present planner, SPL1 to SPL13, which this design replaces the screen of and
   keeps the sums of.
 - [The satellite kit](satellite-kit.md): SK8 the launcher part, SK10 the planner's pieces; LC7 and LC14 build on them.
-- [One launch kit](launch-kit.md): the looks, the weather holds and the propellant the lamps read.
+- [One launch kit](archive/launch-kit.md): the looks, the weather holds and the propellant the lamps read.
 - [Her tubes](strategic-submarine-tubes.md) and [the submarine's hub](strategic-submarine.md): part D.
 - [The UI kit's round](ui-kit-2026-12-06.md) and [its guide](../modding/ui-kit.md): parts E and E2.
 - [Radio advice and relays](radio-advice-and-relays.md#relays): satellites are repeaters in orbit; this record needs nothing new

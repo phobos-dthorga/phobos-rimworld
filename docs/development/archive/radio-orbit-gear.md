@@ -3,7 +3,7 @@
 **Status (4 Dec 2026):** all five slices are built. slice 1 (SG1 to SG5) is **in the game since Radio Framework 0.163.0**
 ([as built](#slice-1-as-built-radio-framework-01550-and-01630-3-dec-2026)), with the sky antenna and the tracking beam in two models each. **Slice 2 (SG6 to SG8) is built in 0.169.0**, the manpack and the dome in the game since 0.170.0 ([as built](#slice-2-as-built-radio-framework-01690-framework-04180-vehicles-01400-3-dec-2026)).
 **Slice 3 (SG9 and SG11) is in the game since 0.172.0** ([as built](#slice-3-as-built-radio-framework-01720-3-dec-2026)); SG10, better coax, was built in 0.157.0 in three grades
-([machine noise](radio-machine-noise.md)). **Slice 4 (SG14 and SG15), the people in orbit, is built in 0.182.0** ([as built](#slice-4-as-built-radio-framework-01820-4-dec-2026)). **Slice 5 (SG12 and SG13), the big-dish satellite, with the flat vehicle antenna, is built in 0.183.0** ([as built](#slice-5-as-built-radio-framework-01830-framework-04360-4-dec-2026)). Nothing is tested in game.
+([machine noise](../radio-machine-noise.md)). **Slice 4 (SG14 and SG15), the people in orbit, is built in 0.182.0** ([as built](#slice-4-as-built-radio-framework-01820-4-dec-2026)). **Slice 5 (SG12 and SG13), the big-dish satellite, with the flat vehicle antenna, is built in 0.183.0** ([as built](#slice-5-as-built-radio-framework-01830-framework-04360-4-dec-2026)). Nothing is tested in game.
 
 The owner, 3 Dec 2026: **"We need gear/upgrades/equipment/etc that makes it easier to talk with orbital bodies!"** Then, to the agent's ten
 suggestions and its question whether antennas should hear differently overhead: **"I want all of these built! Regarding your question on
@@ -109,7 +109,7 @@ they do, and what **notices**.
 | **SG2** | **The tracking beam**: two crossed Yagis (2 m and 70 cm) on a mount that turns and tilts, on a low mast. It follows a pass across the sky, and rests on the geostationary satellite between passes | 12 dBi circular, about 45° wide, both bands. A real folding crossed Yagi for UHF satellites is 12 dBic [S4] | **Lets** a home hold the geostationary satellite, and 70 cm from horizon to horizon. **Stops** nothing: the ground antenna beside it goes on, as a station already takes its best. **Changes** a pass from a figure into something to watch. **Notices**: anyone on the map; its station's pane |
 | **SG3** | **The antenna preamplifier**: an upgrade for the tracking beam, the sky antenna, the dish and the array. It boosts what arrives before the cable weakens it | Noise figure 1 dB, gain 20 dB, so on receive the cable and the station's own receiver hardly matter. Sending is unchanged. It takes the place of the desk's preamplifier, never added to it | **Lets** the antenna stand far from the desk. **Changes** where it is put: far from the generators. **Notices**: the coax view's figures |
 | **SG4** | **The sky antenna** (an "eggbeater"): two crossed loops on a short pole, no moving parts, cheap | 3 dBi circular toward the whole sky, both bands. The fall toward the horizon is to be set when built; the sums take none | **Lets** an early colony use every low satellite well. **Stops** short of the geostationary one. **Notices**: the passes window |
-| **SG9** | **The satellite dish**, 3 m across, on a mount that turns and tilts. 3 × 3 cells | By the aperture formula at 55%: 20 dBi on 70 cm, 10.6 on 2 m | **Lets** a clean geostationary line on the desk's own 25 W, and the most mail in a pass. **Changes** where a colony puts its best radio site. **Notices**: the map. It is DL20 of [data over the radio](radio-data-links.md), with DL54's turning |
+| **SG9** | **The satellite dish**, 3 m across, on a mount that turns and tilts. 3 × 3 cells | By the aperture formula at 55%: 20 dBi on 70 cm, 10.6 on 2 m | **Lets** a clean geostationary line on the desk's own 25 W, and the most mail in a pass. **Changes** where a colony puts its best radio site. **Notices**: the map. It is DL20 of [data over the radio](../radio-data-links.md), with DL54's turning |
 | **SG10** | **Low-loss coax**: a second, dearer cable, laid as the first is | 2.67 dB a 100 m at 150 MHz, from a common half-inch cable's data sheet [S5], against today's 8 at 146 [C]. It saves 1.9 dB in 20 m on 70 cm | **Lets** long runs, for every antenna. **Changes** upgrading: the cable is a choice again. **Notices**: every link through it |
 | **SG11** | **The bounce array**: four long beams on one mount, for 2 m | 18 dBi, about 22° wide | **Lets** bounces hold when the object is lower, so far more of the planet is open. **Stops** nothing. **Notices**: far towns, whose cards and requests come by it |
 
@@ -136,7 +136,7 @@ bounces that "a Yagi and an amplifier help a great deal"**, and today there is n
 | **SG12** | **The big-antenna geostationary satellite**: a late-game payload whose dish unfolds in orbit like an umbrella | 30 dBi (a dish of about 10 m on 70 cm; a real one for telephones held in the hand is 22 m [S7]), 50 W. A dish that size lights only a small spot, so real ones throw many spots at once. Ours covers the same third of the world as the first one | **Lets** a plain 70 cm hand-held reach it with about 6 dB, and with about 16 through the hand-pointed beam. **Stops** nothing. **Changes** every traveller's reach: the far end of the radio's road. **Notices**: every UHF set in view |
 | **SG13** | **The big dish may not open fully at first**, as a real one did not [S7] | One launch in ten. It works as an ordinary geostationary one until it opens, always within 15 days | **Changes** a launch into a story. **Notices**: a letter each way |
 | **SG14** | **Hail a passing trade ship from your own station.** Right-click a station, then **Hail** and the ship's name. The link budget decides, the ship standing overhead at the orbit's height | The ship: 50 W, 6 dBi circular, on 2 m and 70 cm. In touch, you trade as at the console. **A station that looks at the sky hears a ship coming first**: up to 6 hours before, by how much it has to spare, with what kind of trader it is | **Lets** a colony trade with ships with no comms console, and get its goods ready. **Stops** nothing: the console works as before. **Changes** what a sky antenna is for, besides satellites. **Notices**: a letter, the Log tab, a QSL card from the ship's operator |
-| **SG15** | **Children talk to the crew** (RN39 of [life on the air](radio-life-on-the-air.md); needs Biotech). While a ship is in touch, a child asks it questions, as schools do with the International Space Station in a pass of about ten minutes | Once a ship; a large boost to learning | **Lets** a pass be an event for children. **Notices**: the child's learning and memory, the Log tab |
+| **SG15** | **Children talk to the crew** (RN39 of [life on the air](../radio-life-on-the-air.md); needs Biotech). While a ship is in touch, a child asks it questions, as schools do with the International Space Station in a pass of about ten minutes | Once a ship; a large boost to learning | **Lets** a pass be an event for children. **Notices**: the child's learning and memory, the Log tab |
 
 **What the game does for SG14** [G]: `TradeShip.TryOpenComms` opens the trade window for a negotiator and asks nothing of the console itself, so
 a station may call it. Goods still come from near a trade beacon, as today. Holding an arrival back for the early word would follow the raid
@@ -150,7 +150,7 @@ warning's way (`Patch_Storyteller_TryFire_RaidWarning` [C]); the arrival's own c
 | --- | --- | --- |
 | **1** | SG1 with SG2, SG3, SG4 and SG5 | The realistic rule and what answers it, together. **Never SG1 alone** |
 | **2** | SG6, SG7, SG8 | Changes play the most for convoys and boats |
-| **3** | SG9, SG10, SG11 | The dish can share its mount, its turning and its art with the microwave dishes of [data over the radio](radio-data-links.md), slice 4, so it follows them |
+| **3** | SG9, SG10, SG11 | The dish can share its mount, its turning and its art with the microwave dishes of [data over the radio](../radio-data-links.md), slice 4, so it follows them |
 | **4** | SG14, SG15 | People in orbit to talk to |
 | **5** | SG12, SG13, with the flat vehicle antenna | The late game |
 
@@ -171,7 +171,7 @@ agent's [A]:
 | Sky antenna (try 1) | 2 dBi overhead, −2 at the horizon | 1 cell, none | 15 steel, 1 component | Local radio | An early colony's satellites |
 | Large sky antenna (try 2) | 3 dBi overhead, 2 at the horizon | 1 cell, none | 40 steel, 2 components | Local radio | 4 dB more low down, where a pass spends most of its time, so more mail in each |
 | Tracking beam (try 1) | 12 dBi, followed | 2 × 2, 30 W | 100 steel, 4 components | Software radio | The least that holds a geostationary satellite: 8.5 dB to spare in the table above, 6 needed |
-| Heavy tracking beam (try 2) | 15 dBi, followed | 3 × 3, 60 W | 220 steel, 8 components | Communications satellites | 3 dB more both ways: 11.5 there, and about 17 with the preamplifier and 100 W, which is clean. It is RU10 of [the upgrades reassessed](radio-upgrades-review.md) |
+| Heavy tracking beam (try 2) | 15 dBi, followed | 3 × 3, 60 W | 220 steel, 8 components | Communications satellites | 3 dB more both ways: 11.5 there, and about 17 with the preamplifier and 100 W, which is clean. It is RU10 of [the upgrades reassessed](../radio-upgrades-review.md) |
 
 - **Why a bigger sky antenna is not simply stronger**: the sky is half of all directions, so an antenna that hears the whole of it can average 3.01 dBi over it and no more, whatever its
   size. So the large one is better low down, not overhead. A test holds both to that.
@@ -200,7 +200,7 @@ frame. **Nothing runs every tick, and links along the ground cost what they did.
 **Pictures**: `assets/phobos-radio/requests/orbit-gear-paid.json`, three pictures at two tries each [O: "Yes, you may spend that", up to US$0.61]; about US$0.32 was spent. All six are used.
 Each beam turns about its hub's place in its own try (`turns_about`), and their build-menu icons are laid together from the shipped parts by `scripts/art/stack_icon.py`.
 
-**Tests in game**: rows 1057 to 1061, 1087 and 1088 of the [test pass](in-game-test-pass.md).
+**Tests in game**: rows 1057 to 1061, 1087 and 1088 of the [test pass](../in-game-test-pass.md).
 
 ## Slice 2 as built (Radio Framework 0.169.0, Framework 0.418.0, Vehicles 0.140.0, 3 Dec 2026)
 
@@ -217,7 +217,7 @@ spare, the dome 7 to 9, the hand-held's beam short of 6 (`CarriedSkyGearTests`).
 | A caravan on foot | `CaravanRadios.Ends` | One of each kind of radio worn or packed, a kind another outdoes left out. At rest, with the gear above. Before it only the most powerful counted |
 | Somebody on a map (SG6, SG8) | `StandingSets` in `PhobosRadio.Vehicles` | On a map no station serves, a colonist with the gear is a gateway of their own, as a dual-band vehicle is for others. `ConvoyRemoteReach.GatewayOf` chooses |
 | The dome (SG7) | `SatelliteDome`; `PhobosFitting_SatelliteDome` | Fitted, standing and powered, it is added to the dual-band radio's end wherever one is made (`VehicleVoice.EndOf`): reach home, relays, crewless trucks, a parked vehicle |
-| Its mount | `SatelliteDomeMount`, VS19 of [the vehicle standard](vehicle-standard.md) | One part after all others. **`lastOrder` is new**: a part added last to a loadout others build on would have moved the trawler's own last parts in a save |
+| Its mount | `SatelliteDomeMount`, VS19 of [the vehicle standard](../vehicle-standard.md) | One part after all others. **`lastOrder` is new**: a part added last to a loadout others build on would have moved the trawler's own last parts in a save |
 
 **Where it differs from the table above** [A], for the owner to revise:
 
@@ -247,7 +247,7 @@ foredeck, the deck behind a turret. Any other vehicle has it on its middle line,
 by a mirror image. Not looked at yet: the dome over a roof tent or cab armour, and under a tank's gun turned to the rear. **The fittings window shows the dome itself, not the vehicle with it on**; a
 picture of the vehicle there is still open.
 
-**Tests in game**: rows 1132 to 1137 of the [test pass](in-game-test-pass.md).
+**Tests in game**: rows 1132 to 1137 of the [test pass](../in-game-test-pass.md).
 
 ## Slice 3 as built (Radio Framework 0.172.0, 3 Dec 2026)
 
@@ -277,7 +277,7 @@ US$0.06 more; a note on the Picks page.
 
 **Risk**: none beyond their own cost. **No setting was added.**
 
-**Tests in game**: rows 1161 to 1163 of the [test pass](in-game-test-pass.md).
+**Tests in game**: rows 1161 to 1163 of the [test pass](../in-game-test-pass.md).
 
 ## Slice 4 as built (Radio Framework 0.182.0, 4 Dec 2026)
 
@@ -290,7 +290,7 @@ that it is leaving, only where a comms console stands. `TradeShip.TryOpenComms` 
 | --- | --- | --- |
 | The ship's radio | `PhobosRadio_ShipSet` (50 W, 6 dBi, 2 m and 70 cm) | Circular and straight overhead, by `LinkBudgetService.EvaluateOverhead`, as a satellite is. The best of each station's antennas, kept a rare tick (`OrbitShips.Links`) |
 | How early she is heard | `PassingShipRule`, game-free and tested on the shipped Defs | A signal falls with the square of the distance, so what a station has to spare says how far out it first hears her; she comes in at 10 km/s |
-| Holding her back | The last in the chain of `Storyteller.TryFire`, with the raid warnings ([comms console](radio-comms-console.md)) | Her kind is picked by the game's own rule when she is heard, and kept, so **the ship announced is the ship that comes**. Never a quest's, a forced or an already queued one |
+| Holding her back | The last in the chain of `Storyteller.TryFire`, with the raid warnings ([comms console](../radio-comms-console.md)) | Her kind is picked by the game's own rule when she is heard, and kept, so **the ship announced is the ship that comes**. Never a quest's, a forced or an already queued one |
 | No console | Once a game hour, a ship nobody announced, if somebody listens at a station that hears her | The game's own words. A prefix on `PassingShip.Depart` says that she left; it never skips the original |
 | Hailing | `JobDriver_PhobosHailShip`, and `HailShipOnTheGo` from a hand-held on the same map | About 3 seconds, and more on a weak line by the words that get through. **A powered orbital trade beacon is needed**, as at the console |
 | Proof | The Log, and one card a ship, with a picture from her name (`QslShipArt`), a callsign ending in /S and an award of its own | She has no tile, so her card counts toward no grid or distance award |
@@ -334,7 +334,7 @@ works, each colonist with a UHF hand-held on a map that is no home is asked as o
 
 **Pictures**: `assets/phobos-radio/requests/orbit-gear-5-paid.json`, two tries, **US$0.113**. Which one, by card? **Try 1 (the agent's lean)**; try 2; neither. The owner, 4 Dec 2026: "#1? Though maybe we can still
 use the other for something else." [O]. **Try 2 is kept for that** on the `art-references` branch as `sat-big-item-2`. The agent's idea for it [A]: a small radio telescope in orbit for the
-[hydrogen line](radio-hydrogen-line.md#the-telescope-in-orbit-as-built-radio-framework-01850-4-dec-2026), above every machine's noise; a dish folded for launch is just what one needs. **Built in 0.185.0**, on the owner's "I also
+[hydrogen line](../radio-hydrogen-line.md#the-telescope-in-orbit-as-built-radio-framework-01850-4-dec-2026), above every machine's noise; a dish folded for launch is just what one needs. **Built in 0.185.0**, on the owner's "I also
 like your idea, let's go ahead with that" [O]. The flat antenna's picture is drawn by script
 (`assets/phobos-radio/draw_flat_antenna.py`), to match the dome's, for nothing.
 
@@ -408,4 +408,4 @@ Read on 3 Dec 2026. What they say is theirs; every use made of it here is ours, 
   an 18 ft 7 in boom) and the [436CP42UG](https://www.m2inc.com/content/PDF%20MANUALS/70CMANTS/FGMAN436CP42UG.A.pdf) (430 to 438 MHz, 18.9 dBic, 21° wide, 18 ft 10 in), sold as a
   pair for satellites. Read as search results' extracts only.
 - **Unverified**: the aperture formula at 55% (the usual one, no source read); schools' contacts with the International Space Station in about
-  ten minutes, as [life on the air](radio-life-on-the-air.md) cites them.
+  ten minutes, as [life on the air](../radio-life-on-the-air.md) cites them.

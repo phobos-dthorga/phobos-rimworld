@@ -1,7 +1,7 @@
 # The radio's upgrades, reassessed (3 Dec 2026)
 
 **Status (3 Dec 2026):** the owner chose every row by card ([the owner's choices](#the-owners-choices)). **Slice 1 is built in Radio 0.164.0** (RU15 to RU18, the noise
-cures; [as built](#slice-1-as-built-radio-01640); rows 1093 to 1096, not yet tested). RU10 became a heavier tracking beam of its own ([talking to orbit](radio-orbit-gear.md)).
+cures; [as built](#slice-1-as-built-radio-01640); rows 1093 to 1096, not yet tested). RU10 became a heavier tracking beam of its own ([talking to orbit](archive/radio-orbit-gear.md)).
 **Slice 2 is built in Radio 0.167.0** with the owner's low-band choices ([the low bands](#the-low-bands-and-the-pictures-owner-3-dec-2026), [as built](#slice-2-as-built-radio-01670);
 rows 1105 to 1111, not yet tested). **Slice 3 is built in Radio 0.186.0** (RU19 to RU21 and RU25; [as built](#slice-3-as-built-radio-01860); rows 1255 to 1262, not yet tested), on the owner's
 word of 4 Dec 2026, "Yes please, start on slice 3 and 4". **Slice 4 is built in Radio 0.187.0** (RU2, RU12 and RU13; [as built](#slice-4-as-built-radio-01870); rows 1263 to 1270, not yet
@@ -91,7 +91,7 @@ The masts on the inverted L were looked at and **are kept** [A]: hanging an inve
 
 | Row | What | Where | What it does | Real? | Kind |
 | --- | --- | --- | --- | --- | --- |
-| RU10 | **Longer booms**: **built in Radio 0.163.0 as a building of its own, the heavy tracking beam**, not an upgrade, after the owner's note on its picture: "One can be the lighter-duty model and the other a more, heavy-duty, upgraded, one?" | Tracking beam | 15 dBi toward the sky for 12 [authored] | A real pair on 5.7 m booms: 14.4 dBic on 2 m, 18.9 on 70 cm ([talking to orbit](radio-orbit-gear.md#sources), S8) | Built |
+| RU10 | **Longer booms**: **built in Radio 0.163.0 as a building of its own, the heavy tracking beam**, not an upgrade, after the owner's note on its picture: "One can be the lighter-duty model and the other a more, heavy-duty, upgraded, one?" | Tracking beam | 15 dBi toward the sky for 12 [authored] | A real pair on 5.7 m booms: 14.4 dBic on 2 m, 18.9 on 70 cm ([talking to orbit](archive/radio-orbit-gear.md#sources), S8) | Built |
 | RU11 | **Cooled preamplifier** (far future) | Sky antenna, tracking beam | A preamplifier in a small cryogenic cooler: about 2 dB more on 70 cm toward a cold sky, where it decides an orbit bounce or a far, still satellite; almost nothing on 2 m, where the sky is the noise [authored] | Radio telescopes cool their receivers for exactly this [unverified] | Defs and a line of code; draws power |
 | RU12 | **Tower section and a stronger radio** | Both microwave dishes | The dish from 6 or 8 m up to 20 m, so the horizon comes later; a 1 W radio for 0.1 W, 10 dB more against rain [authored] | Height is what every microwave route is planned round [unverified] | Code, small: the dish reads figures [C: `CompMicrowaveDish`] |
 | RU13 | **Troposcatter set** | Large microwave dish | A link beyond the horizon, with no relay between: to about 250 km, slow, and hungry for power | Typical links are 50 to 250 km, with dishes of 1.2 to 12 m and 10 W to 2 kW ([Wikipedia, "Tropospheric scatter"](https://en.wikipedia.org/wiki/Troposcatter), **read**); the sum is ITU-R P.617, not yet read | Code, medium: a second way across for a link the horizon stops [C: `BackboneState.Horizon`] |
@@ -174,10 +174,10 @@ Radio's first rule is performance, and a design states its cost before it is bui
 
 - **A direction-finding set** (a station upgrade) and **frequency hopping**: [electronic warfare](electronic-warfare.md), rows EW12 and EW23, recorded and not built.
 - **Data kit for relays**: [data links](radio-data-links.md), row DL27.
-- **The sky antennas, their preamplifier and the sets for orbit**: [talking to orbit](radio-orbit-gear.md), SG1 to SG15.
+- **The sky antennas, their preamplifier and the sets for orbit**: [talking to orbit](archive/radio-orbit-gear.md), SG1 to SG15.
 - **Chokes on single machines, and filters on the power grid**: [machine noise](radio-machine-noise.md), rows MN9 and MN10.
 - **Weather on antennas** (water in coax and sealing tape, lightning and a grounding kit, wind and ice): offered on 30 Nov 2026 and not chosen then
-  ([HF station upgrades](radio-hf-upgrades.md), card 5). They would bring upgrades of their own if the owner ever wants them.
+  ([HF station upgrades](archive/radio-hf-upgrades.md), card 5). They would bring upgrades of their own if the owner ever wants them.
 
 ## Left alone, and why
 

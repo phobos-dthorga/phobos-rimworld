@@ -3,7 +3,7 @@
 **Status (14 Dec 2026):** **FD1 to FD3 built** in D'thorga Chemistry 0.3.0 and Framework 0.669.0 ([as built](#fd1-to-fd3-as-built)); **FD4 built** in Chemistry 0.4.0 and Framework 0.670.0 ([as built](#fd4-as-built)); FD5 to FD7 designed only. **The owner's cards of 13 Dec 2026 are answered** ([below](#the-owners-cards-of-13-dec-2026)).
 
 **Where it came from:** the owner, 13 Dec 2026, asked where rocket kerosene should come from (for [rocket fuel from your
-chemistry](launch-kit.md)): "I've sort of been wanting to add petrochemical fractional distillation for a while. But if we do this, what
+chemistry](archive/launch-kit.md)): "I've sort of been wanting to add petrochemical fractional distillation for a while. But if we do this, what
 other uses/functionality could this possibly have and also, we can't have it be too over-complicated for the non-chemistry players."
 
 **How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[C]**
@@ -43,7 +43,7 @@ on the owner's word.
 
 | Use | From | Ties to | Plain fallback |
 | --- | --- | --- | --- |
-| **Rocket kerosene** | Kerosene, purified | The satellite rocket's kerosene and oxygen ([propellants](launch-kit.md)) | n/a |
+| **Rocket kerosene** | Kerosene, purified | The satellite rocket's kerosene and oxygen ([propellants](archive/launch-kit.md)) | n/a |
 | **Bottled gas for the gas pipes** | LPG | Chemistry's own gas pipes and holders: heating and cooking on our pipes | Chemfuel |
 | **Chemfuel from the light cuts** | Naphtha, diesel | Every vanilla use: generators, vehicles, mortars | Is the fallback |
 | **Asphalt** | Residue | Paved floors and roads (Rails and Roads of the Rim is on the owner's list [code]) | Burnt as fuel |

@@ -3,8 +3,8 @@
 **Status (1 Dec 2026):** DX expeditions built (Radio 0.118.0) and contests built (Radio 0.119.0); neither yet tested in game.
 
 The owner asked how to proceed, other than testing, and picked by card "Contests and DX expeditions" (1 Dec 2026), with four more
-cards the same day. They build on [rare stations and listener cards](radio-qsl-in-play.md#4-rare-stations-and-listener-cards), the
-[QSL bureau and awards](radio-qsl-in-play.md) and [the beacon chain](radio-hf-upgrades.md#beacons-round-the-world-radio-01120-30-nov-2026-o).
+cards the same day. They build on [rare stations and listener cards](../radio-qsl-in-play.md#4-rare-stations-and-listener-cards), the
+[QSL bureau and awards](../radio-qsl-in-play.md) and [the beacon chain](radio-hf-upgrades.md#beacons-round-the-world-radio-01120-30-nov-2026-o).
 Every figure here is the agent's, authored [A], for the owner to revise, unless marked [O].
 
 ## Read this first
@@ -83,5 +83,5 @@ is one lookup added to HF's noise. Nothing per tick.
 
 ## Sources
 
-- Our records: [rare stations and listener cards](radio-qsl-in-play.md), [the beacon chain](radio-hf-upgrades.md), [HF](radio-hf.md).
+- Our records: [rare stations and listener cards](../radio-qsl-in-play.md), [the beacon chain](radio-hf-upgrades.md), [HF](../radio-hf.md).
 - Named, not read: how DX expeditions and contests run (the ARRL's and the RSGB's pages on them).

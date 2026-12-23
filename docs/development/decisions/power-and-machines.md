@@ -196,5 +196,5 @@ overturns an earlier one says so.
 [pb]: ../archive/parts-bills.md
 [rt]: ../archive/research-tree.md
 [nu]: ../archive/network-underlays.md
-[rg]: ../research-gates-audit-2026-11-17.md
+[rg]: ../archive/research-gates-audit-2026-11-17.md
 [uh]: ../universal-hoppers.md

@@ -41,7 +41,7 @@ it does its job. **The vehicles wait for the framework** (owner, 8 Nov 2026): th
 [vehicle systems service](vehicle-systems-design.md) is built first, and the mod this record describes, D'thorga
 Vehicles, is created as a stand-in that carries loadouts for other mods' vehicles until our own follow. Code readings
 are in [Vehicle Framework mechanics](vehicle-framework-mechanics.md); the art research is in
-[art services](image-routes-research.md#art-services-for-vehicle-sprites-research-8-nov-2026).
+[art services](archive/image-routes-research.md#art-services-for-vehicle-sprites-research-8-nov-2026).
 
 ## Read this first
 
@@ -264,7 +264,7 @@ the second wave of fluids, compartments) and bulk trading and quests.
 Per vehicle: a north, east and south **base body** at 128 px per drawSize unit, drawn as the bare platform (principle 8), a colour
 mask for each; **one overlay set (north, east, south) per node that changes the look**, on the body's canvas so it registers; overlays
 for the deployed state (mast raised, outriggers down, boom up, tipper raised, hoses out) and for damage; and a 64 px icon. The
-request record lists a vehicle's nodes before its first picture is made. The route is in [art services](image-routes-research.md#art-services-for-vehicle-sprites-research-8-nov-2026)
+request record lists a vehicle's nodes before its first picture is made. The route is in [art services](archive/image-routes-research.md#art-services-for-vehicle-sprites-research-8-nov-2026)
 and the rules in [paid image generation](paid-image-generation-rules.md).
 
 ## The catalogue, sketched
@@ -312,7 +312,7 @@ and fixed the two things that broke ([the dependency audit](dependency-audit-202
   the deploy comp and the jobs, the floors and refusals, art, README and changelog, and the owner's short test
   protocol (a drive, a set-up, a refusal, a repair, a save and reload).
 
-## Art plan (agent recommendation, owner to confirm; the research is in [art services](image-routes-research.md#art-services-for-vehicle-sprites-research-8-nov-2026))
+## Art plan (agent recommendation, owner to confirm; the research is in [art services](archive/image-routes-research.md#art-services-for-vehicle-sprites-research-8-nov-2026))
 
 - **Size it first** (owner, 9 Nov 2026): before a vehicle's first picture, measure its planned footprint against the biggest comparable
   vehicle on the owner's list and generate at 1.5 times its drawn size ([the rules](paid-image-generation-rules.md)); the tanker had to
@@ -332,7 +332,7 @@ and fixed the two things that broke ([the dependency audit](dependency-audit-202
   look; FLUX.2 edits on fal.ai as the backup for the turned-image edits. All
   pay-per-image with no subscription; the whole family costs a few dollars. **PixelLab is not for the bodies**: its
   rotation tools stop at 128 to 256 px and are trained on characters; the 19 Oct 2026 reasoning in
-  [artwork direction](image-routes-research.md#artwork-direction) stands. It could draw 64 px icons if the owner wants it used.
+  [artwork direction](archive/image-routes-research.md#artwork-direction) stands. It could draw 64 px icons if the owner wants it used.
 - **Who does what:** the agent drives the API through the `openai` engine of `scripts/art-run.py` (built 8 Nov 2026, under the [paid image generation rules](paid-image-generation-rules.md);
   [how to run it](paid-image-generation-rules.md#running-the-openai-engine)) with the owner's key in the `OPENAI_API_KEY`
   environment variable, never in a file; the owner buys the credit, sets the account's spending limit and makes every pick. Every image goes through the near-copy check

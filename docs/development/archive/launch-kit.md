@@ -1,7 +1,7 @@
 # One launch kit for missiles and rockets (12 Dec 2026)
 
 **Status (13 Dec 2026):** LK1 to LK8 are built (Framework 0.634.0), with the recon satellites' anti-satellite missile as the first user
-(Radio Framework 0.421.0; RS23 part two, [recon satellites](recon-satellites.md#how-others-satellites-were-built)); see
+(Radio Framework 0.421.0; RS23 part two, [recon satellites](../recon-satellites.md#how-others-satellites-were-built)); see
 [what was built](#what-was-built-13-dec-2026). LK10 and the satellite rocket's half of LK9 are built (Framework 0.636.0, Radio Framework
 0.423.0; [the rocket](#the-satellite-rocket-on-the-kit-13-dec-2026)), and the SAM's half of LK9 (Framework 0.639.0, Radio Framework 0.426.0;
 [the SAM](#the-sam-on-the-kit-13-dec-2026)). All of LK1 to LK10 is built. Launch smoke drifts with the map's wind (Framework 0.642.0; [wind](#smoke-in-the-wind-13-dec-2026)), and a SAM bursts at its end (Framework
@@ -285,7 +285,7 @@ Framework 0.651.0 and Radio Framework 0.439.0. **The owner's card of 13 Dec 2026
 - **Not taken**: the burst at a hit keeps its own colours, since a warhead's fire is not its motor's; side jets stay white gas.
 - **Cost, stated before it was built**: one humidity reading as a motor lights, and a colour blend for each tick's puffs; nothing is laid
   that was not laid before.
-- **Where the fuel itself would come from** is designed in [fractional-distillation.md](fractional-distillation.md) (13 Dec 2026): rocket
+- **Where the fuel itself would come from** is designed in [fractional-distillation.md](../fractional-distillation.md) (13 Dec 2026): rocket
   kerosene from a still or a crude column, and liquid oxygen from a cryogenic air plant, when D'thorga Chemistry is active; without it, the
   rocket needs no fuel, as now [O].
 
@@ -329,7 +329,7 @@ enemies field no surface-to-air missiles yet; and the owner's word the same day,
   guiding radar itself is not placed [simplification]). Every reader of that list today takes only jammers or leaves the colony's own side out,
   so ours change nothing; an enemy's would be heard by the colony's direction finding. **What enemy SAMs will still need**: an aircraft's
   warning receiver reads emitters over the world map, not a map's, so a warning while one of our aircraft flies over an enemy's map is a
-  small follow-up there. **Built in Radio 0.453.0** ([enemy batteries on a town's map](radar-and-air-defence.md#rd14-on-the-map-as-built-radio-04530-framework-06620-13-dec-2026)): over a map, the warning receiver now hears a battery's radar and its launches.
+  small follow-up there. **Built in Radio 0.453.0** ([enemy batteries on a town's map](../radar-and-air-defence.md#rd14-on-the-map-as-built-radio-04530-framework-06620-13-dec-2026)): over a map, the warning receiver now hears a battery's radar and its launches.
 - **Cost, stated before it was built**: a set add and remove a missile; the emitter list reads the set at most once a second a map; the scope
   draws a few lines a missile, only while it is open on the colony view.
 

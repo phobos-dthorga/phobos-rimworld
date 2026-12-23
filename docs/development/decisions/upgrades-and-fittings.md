@@ -114,6 +114,6 @@ overturns an earlier one says so.
 [sv]: ../archive/aircraft-service-life-upgrades.md
 [uv]: ../utility-vehicles-design.md
 [ms]: ../vehicle-militarised-service-vehicles.md
-[rg]: ../research-gates-audit-2026-11-17.md
+[rg]: ../archive/research-gates-audit-2026-11-17.md
 [da]: ../dependency-audit-2026-11-18.md
 [ag]: ../../../src/PhobosFramework.Vehicles/AGENTS.md

@@ -1,7 +1,7 @@
 # HF antennas, paid batch: the trap vertical and the long wire's tuner (30 Nov 2026)
 
 The request is [hf-antennas-paid.json](hf-antennas-paid.json): the art for the HF station upgrades' slice E
-([radio-hf-upgrades.md](../../../docs/development/radio-hf-upgrades.md)), the owner's card of 30 Nov 2026 ("Paid, 3 pictures"; the
+([radio-hf-upgrades.md](../../../docs/development/archive/radio-hf-upgrades.md)), the owner's card of 30 Nov 2026 ("Paid, 3 pictures"; the
 third, the Yagi's head, belongs to slice F). OpenAI's image API, gpt-image-2, medium quality; every reference our own approved art
 (the VHF mast `Mast.png` and the owner's picked HF wire mast `hf-wire-mast-2`), for style only. No game or other author's art was
 uploaded or used.

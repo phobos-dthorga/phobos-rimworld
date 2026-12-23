@@ -393,7 +393,7 @@ vehicles). Record TPS and our milliseconds in the table below.
   research into `.local/decompiled/`.
 - The Combat Extended team, Vehicle Framework compatibility (`.local/decompiled/CE-VehiclesCompat/`).
 - Our records: [vehicle systems](../vehicle-systems-design.md), [Vehicle Framework mechanics](../vehicle-framework-mechanics.md),
-  [the vehicle tabs](../vehicle-tabs-design.md), [analysis tooling](../analysis-tooling.md) (why milliseconds per tick have no file we
+  [the vehicle tabs](vehicle-tabs-design.md), [analysis tooling](../analysis-tooling.md) (why milliseconds per tick have no file we
   can read), [the RimWorld modding reference](../rimworld-modding-reference.md) (the 1.7 Frame Profiler).
 
 ## Vehicle health, slice 3: what it does to the player (8 Nov 2026, built 9 Nov 2026)

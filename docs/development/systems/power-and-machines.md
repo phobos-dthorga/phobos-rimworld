@@ -142,7 +142,7 @@ Dubs Bad Hygiene's plumbing, back to full, when their thirst falls below its mar
 at Dubs' own fixtures; in Dubs' lite mode, which has no pipes, the water is free. It takes its turn from
 `MapComponent_PhobosSteadyLooks`, which looks at each `ISteadyLook` on the map once every 250 ticks, a few each tick, because the
 buildings it was made for pass their own rare tick on only while they have paste. User: D'thorga Patches, for nutrient paste drippers
-and feeding tubes ([record](../bed-water.md)).
+and feeding tubes ([record](../archive/bed-water.md)).
 
 ### Building over what lies under the floor
 
@@ -356,5 +356,5 @@ None of these is a test in game.
 - **Modders' guide**: [D'thorga Framework for modders](../../framework-modding.md): parts bills, linking like another
   building, water and pipes beneath things.
 - **Records kept in place** (they cover machines and another system): [research gates
-  audit](../research-gates-audit-2026-11-17.md), [universal hoppers](../universal-hoppers.md), [farming batch
+  audit](../archive/research-gates-audit-2026-11-17.md), [universal hoppers](../universal-hoppers.md), [farming batch
   one](../farming-batch-one.md).

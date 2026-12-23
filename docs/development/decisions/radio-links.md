@@ -34,7 +34,7 @@ radio horizon of about 240 km. On the radio's scale that is about 240 tiles; on 
 3. **Real 30 km whenever an aircraft is an end** (not chosen): consistent between an aircraft's radar and radio, but an aircraft high
    up would reach home from about 8 tiles while a truck on the ground reaches from about 20, which turns the physics upside down.
 
-The earlier research on what a cell and a tile measure is [map scale research](../map-scale-research.md). The owner first asked
+The earlier research on what a cell and a tile measure is [map scale research](../archive/map-scale-research.md). The owner first asked
 whether 30 km should apply to all radar; it already does (every radar reads `radarMetresPerWorldTile`). The
 whole-scale question can get its own record if the owner wants to revisit it; until then, **do not add a second scale inside the link
 service**.

@@ -10,7 +10,7 @@ of its mistakes were made once and written down. This record carries them over s
 **Scope.** Paid generation only: the `openai` engine of `scripts/generate-art.py` and `scripts/art-run.py`
 ([how to run it](#running-the-openai-engine)) and, from 18 Nov 2026, the `fal` engine beside it
 ([how to run it](#running-the-fal-engine)); every rule here holds for both. The local ComfyUI routes keep their own records
-([artwork direction](image-routes-research.md#artwork-direction), [art backlog](art-backlog.md)). Where a lesson is PixelLab-specific it is
+([artwork direction](archive/image-routes-research.md#artwork-direction), [art backlog](art-backlog.md)). Where a lesson is PixelLab-specific it is
 marked and left behind. When this record was written no paid picture had been made for this project; since then the bulk
 tanker's body and overlays, the survey truck's body, the inspection pit and a set of icons have been bought under these rules
 (their records sit beside the textures and in `assets/phobos-vehicles/`), and the Seabed Crawler's is planned in
@@ -91,7 +91,7 @@ tanker's body and overlays, the survey truck's body, the inspection pit and a se
   VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular
   edges run horizontally and vertically on the canvas. Show no vertical front or side faces."* Then say which edge is the
   front (north facing: the bonnet at the top). Reject a tilted footprint or a visible side face on sight. Our local
-  models had the same trouble ([view-angle models](image-routes-research.md#view-angle-models-research-record-7-nov-2026)); a paid model is not exempt.
+  models had the same trouble ([view-angle models](archive/image-routes-research.md#view-angle-models-research-record-7-nov-2026)); a paid model is not exempt.
 
 ### A pilot before a family
 
@@ -310,7 +310,7 @@ the body's canvas size, so the cut-out registers over the body without scaling.
 
 ## Running the OpenAI engine
 
-*Moved here on 17 Nov 2026 from `vehicle-art-services.md` (now part of the [image routes research](image-routes-research.md#art-services-for-vehicle-sprites-research-8-nov-2026)); kept as written.*
+*Moved here on 17 Nov 2026 from `vehicle-art-services.md` (now part of the [image routes research](archive/image-routes-research.md#art-services-for-vehicle-sprites-research-8-nov-2026)); kept as written.*
 
 **The owner's pick (8 Nov 2026): the OpenAI image API for vehicle bodies, local generation for icons.** The engine was built
 on 8 Nov 2026 (`scripts/art/openai_images.py`, used by `scripts/generate-art.py` and `scripts/art-run.py`); offline tests in
@@ -419,6 +419,6 @@ costs; Nano Banana Pro's price by size on fal's own pricing page (the 4K doublin
 - OpenAI Services Agreement, sections 4.1 and 4.4 (ownership and non-uniqueness of Output), as recorded in Ostranauts'
   `assets/workshop/README.md` on 7 Oct 2026 ([page](https://openai.com/policies/services-agreement/); it refuses
   automated reads, so this is a dated secondary record until the owner confirms it).
-- OpenAI image API reference and pricing, read 8 Nov 2026 ([art services research](image-routes-research.md#art-services-for-vehicle-sprites-research-8-nov-2026)).
+- OpenAI image API reference and pricing, read 8 Nov 2026 ([art services research](archive/image-routes-research.md#art-services-for-vehicle-sprites-research-8-nov-2026)).
 - Vehicle Framework sprite requirements: [utility vehicles design](utility-vehicles-design.md) and
-  [art services research](image-routes-research.md#what-the-sprites-need).
+  [art services research](archive/image-routes-research.md#what-the-sprites-need).

@@ -181,7 +181,7 @@ and radiation (with Dubs Rimatomics or D'thorga Medical's radiation model); flas
 `doseFactor` 4), and the Mini-Nuke, antimatter and Gamma-Ray warheads give D'thorga Framework's radiation bursts. Since 0.50.0 the
 strike strikes people and vehicles first, then cells, then the rest; its blast and burns penetrate armour; it brings out people held
 off the map first and lays D'thorga Framework's fallout
-(`Patches/RadiationBurstPatches.cs`; [the record](../radiation-bursts.md)). The radiation people take is on [radiation](medical-radiation.md); what a blast does to
+(`Patches/RadiationBurstPatches.cs`; [the record](../archive/radiation-bursts.md)). The radiation people take is on [radiation](medical-radiation.md); what a blast does to
 vehicles is on [vehicle damage](vehicle-damage.md).
 
 ## How it works
@@ -258,7 +258,7 @@ D'thorga Patches' assemblies are not on the modders' reference site; each type l
 - The Rimefeller folder uses D'thorga Framework's `WorkGiver_PhobosMechWork` with a `PhobosMechWork` extension: its autoclave work
   (Hauling) is offered again under Crafting, to mechanoids alone ([power, top-up and machines](power-and-machines.md)).
 - The NutrientPaste folder adds D'thorga Framework's `CompProperties_PhobosBedWater` and `CompProperties_PhobosPipeUnderlay` to Vanilla
-  Nutrient Paste Expanded's dripper and to Reimagined Progression's drippers and feeding tubes ([record](../bed-water.md)).
+  Nutrient Paste Expanded's dripper and to Reimagined Progression's drippers and feeding tubes ([record](../archive/bed-water.md)).
 - Two retired components, `WorldComponent_PhobosStrikeMemory` and `GameComponent_PhobosWarQuestCountdown`, stay public only so old
   saves load; each retires itself on load.
 

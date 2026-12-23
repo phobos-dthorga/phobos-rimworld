@@ -116,4 +116,4 @@ What differs from the model above, and the choices the build made:
 ## Sources
 
 - How separators and barrier filters work: general knowledge, **unverified** here.
-- Our own records: [the schematic](vehicle-schematic.md), [the compressor wash](compressor-wash.md), [per-engine realism](per-engine-realism.md), [flight](systems/flight.md).
+- Our own records: [the schematic](vehicle-schematic.md), [the compressor wash](archive/compressor-wash.md), [per-engine realism](archive/per-engine-realism.md), [flight](systems/flight.md).

@@ -10,7 +10,7 @@ Labels: **[O]** the owner's idea or choice, **[A]** the agent's proposal or defa
 
 - **What a mast can hold today stays as it is.** One mast already takes a data relay, a mailbox, a ground station and up to four
   microwave dishes, all at once. They never competed for a band; the caravan button that vanished once a part was fitted made it
-  look as if they did (fixed in Radio 0.248.1; [hidden buttons sweep](hidden-buttons-sweep-2026-12-06.md)).
+  look as if they did (fixed in Radio 0.248.1; [hidden buttons sweep](archive/hidden-buttons-sweep-2026-12-06.md)).
 - **What is new here**: a **second relay radio** on one mast, for more channels; and **whether a busier mast should cost more** to fit
   out and to keep, because sharing one site really is harder than fitting one radio.
 - **The agent's lean, in one line**: each fitting keeps its own price, and the **parts that sharing needs** (a combiner, a stronger

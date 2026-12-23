@@ -266,7 +266,7 @@ Both questions put on 14 Dec 2026 are answered (above). Left for play: the curve
 - SRI, *Determining the Threshold of Time-Delay for Teleoperation Accuracy and Efficiency in Relation to Telesurgery*
   ([SRI](https://sri.com/?p=8282)): 1.5 to 2.0 s; **unverified**, the original not read.
 - Heights: geostationary 35,786 km (`mods/PhobosRadioFramework/Common/Defs/Satellites.xml`); low orbit 400 km [authored] and its
-  2,290 km slant, from [radio between the ground and orbit](radio-orbit-and-satellites.md).
+  2,290 km slant, from [radio between the ground and orbit](archive/radio-orbit-and-satellites.md).
 
 ## Who chose what
 

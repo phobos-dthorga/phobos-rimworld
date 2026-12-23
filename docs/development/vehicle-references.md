@@ -119,7 +119,7 @@ Added with [gas turbines](archive/vehicle-turbine-design.md).
 | Reference | Kind and terms | What to take | Status |
 | --- | --- | --- | --- |
 | G. Fiedler, ["Fix Your Timestep!"](https://gafferongames.com/post/fix_your_timestep/) | Article | Why a simulation misbehaves when handed a step larger than it can take, and how to subdivide. Our rare tick is that large step. The systems design's closed-form updates are the other remedy. | Read here |
-| [Map scale research](map-scale-research.md) (ours, 19 Oct 2026) | Our record | The two clocks: the action clock (60 ticks a second; 1 m per cell from how things look) and the day clock (2,500 ticks an hour; 26 m per cell from walking speed). The drivetrain design uses both and says where. | Ours |
+| [Map scale research](archive/map-scale-research.md) (ours, 19 Oct 2026) | Our record | The two clocks: the action clock (60 ticks a second; 1 m per cell from how things look) and the day clock (2,500 ticks an hour; 26 m per cell from walking speed). The drivetrain design uses both and says where. | Ours |
 
 ## Sources
 

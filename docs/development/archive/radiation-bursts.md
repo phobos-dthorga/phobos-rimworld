@@ -134,7 +134,7 @@ flowchart LR
 - Neutrons are not modelled apart from gamma rays; the shelter shares are gamma figures.
 - Combat Extended's ammunition cooking off (its own detonation path) gives no dose; the game's cook-off does.
 - ~~Fallout is Rimatomics' map-wide condition, not a plume downwind.~~ From Framework 0.390.0 ours lies on the ground round the burst
-  and in a plume downwind, fading until negligible: [fallout in the ground](ground-fallout.md).
+  and in a plume downwind, fading until negligible: [fallout in the ground](../ground-fallout.md).
 - Nothing here gives a dose to a map with no people on it, and nothing reaches people in caravans or on other maps, except the
   gamma-ray warhead's own neighbouring maps.
 
@@ -183,7 +183,7 @@ need to be brought more inline as well". Read from the `Player.log` and the save
   8 to 60 cells from ground zero**, some with burns or Combat Extended fragment bruises, **none with any dose**. Their thing IDs place
   them with the map's making, so they were held in Custom Base Framework's reserve and walked out after the blast [I], as at Boomursh.
 - **Not changed**: Rimatomics' strike on a town with no map open still removes the town, as its own code does. The owner's rule is that
-  other mods' own ways of ending towns are theirs ([a living region](living-region.md), LR14: "nothing to build against other mods").
+  other mods' own ways of ending towns are theirs ([a living region](../living-region.md), LR14: "nothing to build against other mods").
   Vehicles within 25 cells are deleted with whoever is aboard, as everything else there is; our vehicle route is the IRBM strike's only.
 
 **What was built** (Framework 0.504.0, Patches 0.60.0; row 2026):

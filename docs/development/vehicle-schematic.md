@@ -8,8 +8,8 @@ Framework 0.374.0 (row 768). Made prominent (a command button, its own tab, warn
 (F1), a turbofan's own section, pages for boats, electric vehicles and steam locomotives (with a boiler cutaway), and the vehicle
 standard's line, VS16, and a land gas turbine's page (the M1A2) in Framework 0.382.0 (rows 790 to 794 and 802). Every powered vehicle of
 ours has a page; the thruster pods are excused. The missing parts M1 to M3 have records of their own, built in Framework 0.365.0:
-[the fuel filter](vehicle-fuel-filter.md), [the intake separator](vehicle-inlet-separator.md) and
-[the chip detector](vehicle-chip-detector.md).
+[the fuel filter](archive/vehicle-fuel-filter.md), [the intake separator](vehicle-inlet-separator.md) and
+[the chip detector](archive/vehicle-chip-detector.md).
 
 ## Read this first
 
@@ -487,9 +487,9 @@ On the owner's word of 28 Nov 2026 ("Let's finish the schematic then"), after a 
 
 - [Just Flight: Black Square Turbine Duke](https://justflight.com/product/black-square-turbine-duke), the publisher's page for
   the aircraft, for what its tablet does. Black Square is the developer. No endorsement is implied.
-- Our own records: [how our vehicle features look](vehicle-presentation-design.md), [the vehicle tabs](vehicle-tabs-design.md),
+- Our own records: [how our vehicle features look](vehicle-presentation-design.md), [the vehicle tabs](archive/vehicle-tabs-design.md),
   [vehicle systems](vehicle-systems-design.md), [the vehicle standard](vehicle-standard.md),
-  [the cross-links](vehicle-crosslinks.md), [the compressor wash](compressor-wash.md), [per-engine realism](per-engine-realism.md),
+  [the cross-links](vehicle-crosslinks.md), [the compressor wash](archive/compressor-wash.md), [per-engine realism](archive/per-engine-realism.md),
   and [the radio visuals](radio-visuals.md) for how a mock-up is recorded.
 - Synoptic pages in airliners and piping and instrumentation diagrams are named from general knowledge: **unverified**, no source
   was looked up.

@@ -69,7 +69,7 @@ Every power and figure [authored], sized against the vehicles' jammers above. Bu
 | --- | --- | --- |
 | JAM8 | **A net has a place in its band** | Each station's channels sit at a place inside their band: seeded from the station at first (stable, saved with it), and settable by the player on the station [A]. **Channels stay capacity**: the place only says which slice of the band they occupy. A receiver's jamming share becomes the overlap of its channel with the jammer's slice: inside the slice, all of a much denser noise; outside it, a small spill [authored] |
 | JAM9 | **A pirate station has a band and a place** | Its broadcast is on a band and at a place of its own (seeded per faction [A]: HF for a far one, VHF for a near one), shown on the console; the check that spares a colonist uses it, not the fixed VHF |
-| JAM10 | **Over-printing** | A jammer may play our own broadcast over a station instead of noise: listeners hear ours, which counts as the counter-broadcast of the propaganda rules (PP4 in [orbit bounce, SSTV, propaganda](radio-eme-sstv-propaganda.md)), without an evening on air |
+| JAM10 | **Over-printing** | A jammer may play our own broadcast over a station instead of noise: listeners hear ours, which counts as the counter-broadcast of the propaganda rules (PP4 in [orbit bounce, SSTV, propaganda](archive/radio-eme-sstv-propaganda.md)), without an evening on air |
 
 ## The console (JAM12)
 

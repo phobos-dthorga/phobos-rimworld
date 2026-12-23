@@ -382,7 +382,7 @@ ledger, yes!" WB58 is built (Framework 0.590.0, Vehicles 0.155.0; below), and WB
 
 ### Her name, as built (WB58)
 
-Built on 10 Dec 2026 (Framework 0.590.0, Vehicles 0.155.0), from [the slice 2a hand-off](working-boats-2a-handoff.md). The figures are [A].
+Built on 10 Dec 2026 (Framework 0.590.0, Vehicles 0.155.0), from [the slice 2a hand-off](archive/working-boats-2a-handoff.md). The figures are [A].
 
 | Question | As built |
 | --- | --- |
@@ -568,7 +568,7 @@ sea is 37% of the map, three fifths of it shallow, in two separate stretches tha
 
 | Why 9 by 25 | |
 | --- | --- |
-| **It is a real ship's size** | At a cell to the metre, which is how the game's furniture and people look ([map scale](map-scale-research.md)), she is 25 metres by 9: a harbour tug or a small salvage vessel [C]. Nothing about her needs shrinking |
+| **It is a real ship's size** | At a cell to the metre, which is how the game's furniture and people look ([map scale](archive/map-scale-research.md)), she is 25 metres by 9: a harbour tug or a small salvage vessel [C]. Nothing about her needs shrinking |
 | **The owner's sea takes her** | Both stretches, with room to turn, and every Large River. Two cells more in width lose one stretch and all rivers but the Huge |
 | **She shows what she carries** | Four containers of 2 by 4 cells, a crane, a winch and a working deck fit aft of her wheelhouse. On 7 by 19 only two do |
 | **Other maps** | The game offers sides of 200 to 325. If a coast keeps its shape, the widest open square would be about 58 cells at 250 and 47 at 200 [inferred by simple scaling], and she fits. **In a cove or a lake she may not**, and the build order must say so before anything is paid |
@@ -737,7 +737,7 @@ half speed under way [code]. What the sea adds is **knowledge used at sea**, and
 | **Passing calls on** | She lies between two places that cannot hear one another, and both can talk. A real use for a ship at anchor |
 | **The watch on channel 16** (WB22) | Her mast hears a Mayday further off than a small boat's. **She is the one who answers** |
 | **Two bearings make a place** | A direction finder at home and one aboard, a tile or more apart, put a cross on the map: a distress call, a lost convoy, a station that will not say where it is. This is EW12 of [electronic warfare](electronic-warfare.md) and DL36 of [data over the radio](radio-data-links.md). **No direction finder exists in our code yet** |
-| **The satellite dome** | It is made for boats as well as trucks ([gear for talking to orbit](radio-orbit-gear.md)). Nothing to add but its place on her mast |
+| **The satellite dome** | It is made for boats as well as trucks ([gear for talking to orbit](archive/radio-orbit-gear.md)). Nothing to add but its place on her mast |
 
 **Without D'thorga Radio Framework** the signal mast keeps its marine reach, the radio room is not offered, and nothing else is missing.
 

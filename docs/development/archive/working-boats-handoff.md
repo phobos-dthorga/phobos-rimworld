@@ -3,7 +3,7 @@
 **Status (10 Dec 2026):** **done**: all four tasks are built (Framework 0.586.0 to 0.589.0, Vehicles 0.154.0; rows 2215, 2219, 2220, 2221). Kept as the record of what was asked.
 Originally a hand-off for the next session. Built and pushed so far: the sea (`TileSea`), the harbour board, the mooring post with
 its three looks, and mooring itself with the steel bollards' services (Framework 0.583.0, Vehicles 0.153.0, commit 64bcb7858). Not built: the
-four tasks below. The design is [working-boats.md](working-boats.md); this page says what to do next, in what order, and what to know first.
+four tasks below. The design is [working-boats.md](../working-boats.md); this page says what to do next, in what order, and what to know first.
 
 From the phobos-rimworld session that built mooring. **The owner asked for it** (10 Dec 2026): "please write a handoff for another session to
 take up, to make the most efficient use of my tokens". So read only what each task names, and use the tools before reading code.
@@ -64,14 +64,14 @@ days** (Vehicle Framework's `StashedVehicle.Create`). That makes landing anywher
 that keeps the boat **until the crew comes back**, and, at a friendly coastal town, for a small fee, has her watched, filled and mended.
 
 - **Build it like our lost convoys and depots**, which never run out: `src/PhobosFramework.Vehicles/Service/Depots.cs` and
-  [vehicle-emergent-play.md](vehicle-emergent-play.md). Read `StashedVehicle` with `query-code.py` first, to see whether its timer can be held
+  [vehicle-emergent-play.md](../vehicle-emergent-play.md). Read `StashedVehicle` with `query-code.py` first, to see whether its timer can be held
   rather than the place replaced.
 - **The four questions are answered in the WB17 row**; add what other sides' crews do with a boat left there (the vehicle rules ask for it).
 - **Risk: none**, as it takes a loss away, so no setting is needed by the design rules.
 
 ### 3. WB19, cargo by sea from coastal towns
 
-New kinds in the contracts we have: `src/PhobosFramework.Vehicles/Contracts/PhobosContractDef.cs` and [vehicle-contracts.md](vehicle-contracts.md).
+New kinds in the contracts we have: `src/PhobosFramework.Vehicles/Contracts/PhobosContractDef.cs` and [vehicle-contracts.md](../vehicle-contracts.md).
 **Cargo first**, offered only by a town on a coast, with a destination a boat can reach. **People to carry wait**: the Trawler takes only one
 passenger. A tow, a search and stores to a lighthouse wait for their own rows (WB13, WB12, WB20).
 

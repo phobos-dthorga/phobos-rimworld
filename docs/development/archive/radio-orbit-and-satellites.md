@@ -3,7 +3,7 @@
 **Status (30 Nov 2026):** step 1 built in Radio 0.100.0 (links between the ground and orbit; row 885); steps 2 and 3 built in
 Radio 0.101.0 (satellites from a launch silo relaying calls, and crosslinks between them; rows 886 and 887). None tested in game.
 **Since then (3 Dec 2026):** a satellite may carry mail as data, and the passes window draws the sky, both in Radio 0.144.0
-([data over the radio, slice 2](radio-data-links.md#slice-2-as-built-radio-framework-01440-3-dec-2026)).
+([data over the radio, slice 2](../radio-data-links.md#slice-2-as-built-radio-framework-01440-3-dec-2026)).
 **Antennas that look at the sky**, with antennas that hear by height, are in the game since Radio 0.163.0; sets for the road since
 0.169.0; a bigger satellite follows ([talking to orbit](radio-orbit-gear.md)).
 
@@ -11,7 +11,7 @@ The owner asked, the night of 30 Nov 2026, whether radio between stations in spa
 satellites "with realistic RF transmissions and the ability to relay between them over great distances, from the ground even", and
 then: "let's get started on #1 through #3, step-wise if necessary", with "missile silos similar to that of IRBM for now". It is the
 first answer to the radio design's tie-ins "IRBM: its satellites double as communications relays" and "Odyssey: orbital contacts"
-([radio framework design](radio-framework-design.md)), and it follows Radio 0.97.1, whose stop-gap said no link crossed layers.
+([radio framework design](../radio-framework-design.md)), and it follows Radio 0.97.1, whose stop-gap said no link crossed layers.
 
 ## Read this first
 
@@ -27,7 +27,7 @@ first answer to the radio design's tie-ins "IRBM: its satellites double as commu
 
 ## The figures
 
-All from [SpaceSightRule](../../src/PhobosFramework/Space/Rules/SpaceSightRule.cs) (the Radio's OrbitRule until Framework 0.593.0): the planet is Earth's mean radius, 6,371 km.
+All from [SpaceSightRule](../../../src/PhobosFramework/Space/Rules/SpaceSightRule.cs) (the Radio's OrbitRule until Framework 0.593.0): the planet is Earth's mean radius, 6,371 km.
 
 | Figure | Value |
 | --- | --- |

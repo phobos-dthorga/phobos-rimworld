@@ -1,7 +1,7 @@
 # Hand-off: working boats, slice 2a, starting with her name (10 Dec 2026)
 
-**Status (10 Dec 2026):** done as far as passage: WB58, WB59, WB48 and WB49, and WB18 are built (Framework 0.590.0 to 0.600.0). **The rest of slice 2a is [its own hand-off](working-boats-2a-rest-handoff.md).** What follows is the hand-off as it was written. Slice 1 is built and pushed (Framework 0.583.0 to 0.589.0,
-Vehicles 0.154.0; [the slice 1 hand-off](working-boats-handoff.md), done). The design is [working-boats.md](working-boats.md); this page says
+**Status (10 Dec 2026):** done as far as passage: WB58, WB59, WB48 and WB49, and WB18 are built (Framework 0.590.0 to 0.600.0). **The rest of slice 2a is [its own hand-off](../working-boats-2a-rest-handoff.md).** What follows is the hand-off as it was written. Slice 1 is built and pushed (Framework 0.583.0 to 0.589.0,
+Vehicles 0.154.0; [the slice 1 hand-off](working-boats-handoff.md), done). The design is [working-boats.md](../working-boats.md); this page says
 what to do next, in what order, and what to know first.
 
 From the phobos-rimworld session that finished slice 1. **The owner asked for it** (10 Dec 2026): "start Slice 2a with her name, but as a handoff
@@ -31,7 +31,7 @@ starting.
 
 ### 1. WB58, her name and port of registry
 
-The row is in [working-boats.md, "Her name, and the harbour's book"](working-boats.md#her-name-and-the-harbours-book-wb58-wb59). Each of the
+The row is in [working-boats.md, "Her name, and the harbour's book"](../working-boats.md#her-name-and-the-harbours-book-wb58-wb59). Each of the
 colony's boats carries her name and home port on her stern: "Audeamus, out of Amber Eyrie".
 
 - **The name is Vehicle Framework's own**: `VehiclePawn.Rename()` (VehiclePawn_Rendering.cs) already lets the player name a vehicle. Read how it
@@ -59,12 +59,12 @@ and one when she leaves, never per look.
 
 ### 3. WB48 and WB49, ships that call, then the rest of slice 2a
 
-Rows in [Part eleven](working-boats.md#part-eleven-ships-that-call-ships-taken-and-ransoms-wb48-to-wb57). A coastal friend's boat sails in from
+Rows in [Part eleven](../working-boats.md#part-eleven-ships-that-call-ships-taken-and-ransoms-wb48-to-wb57). A coastal friend's boat sails in from
 the map's edge to a free berth that holds her (`Moorings`, `MooringRule`; the basin and way out from `Waterways` say whether she can get in),
 ties up, trades from her hold (WB49: heavier goods first), and leaves (WB51). The first callers come in the Trawler, so no new art. Read the
 rows' four questions and their risk grade before designing; the ledger (task 2) gains "called" and "traded".
 
-After these, slice 2a's other rows in the order of [the slices table](working-boats.md#an-order-of-slices-agents-default): WB18, WB4 (the first
+After these, slice 2a's other rows in the order of [the slices table](../working-boats.md#an-order-of-slices-agents-default): WB18, WB4 (the first
 seven finds), WB5, WB9, WB12, WB24. The harbour board's "who is out and when due", the late-boat letter and the mast's cone and ball come with
 boats at sea.
 

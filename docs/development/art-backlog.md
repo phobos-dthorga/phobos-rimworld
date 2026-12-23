@@ -309,7 +309,7 @@ Proposed 6 Nov 2026 for the owner to confirm. Generation doesn't need them; expo
 - **The cost:** more training images, more chances of a near-copy, and a slower check; everything stays on the owner's PC and in `.local/`, never committed.
 - **Caption the view** (agent proposal, 7 Nov 2026): every v3 training caption and every request carries one fixed phrase for the view,
   "seen from directly above, south face hinted", so the view becomes a word the model can be asked for. Why, and the other ways to fix
-  the angle, are in [the view-angle models record](image-routes-research.md#view-angle-models-research-record-7-nov-2026).
+  the angle, are in [the view-angle models record](archive/image-routes-research.md#view-angle-models-research-record-7-nov-2026).
 
 ### Training: what a run needs (agent's preparation, 20 Nov 2026, for the owner's decision)
 
@@ -397,4 +397,4 @@ gets its icon in the same change (owner rule, 7 Nov 2026).
 four vents (ventilation is not built).
 
 **Fixing the angle first:** the chamber redraw and the electrolyser are the test pieces for the depth-control trial in
-[the view-angle models record](image-routes-research.md#view-angle-models-research-record-7-nov-2026), on the owner's go; the rest of the list runs through the current route.
+[the view-angle models record](archive/image-routes-research.md#view-angle-models-research-record-7-nov-2026), on the owner's go; the rest of the list runs through the current route.

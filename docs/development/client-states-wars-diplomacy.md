@@ -120,7 +120,7 @@ copied) and its installed Defs. Its figures are wowgag's authored balance, not o
 | `TownSavings` (LR29), `MarketMemory` | A town's money and the colony's trade with it, measured |
 | The living economy (EC1 to EC7, built) | Each town's output and its verdict (hard times, ordinary, boom), measured |
 | Ground traffic (LR32 to LR38), traffic at sea (LR39 to LR45) | Caravans and ships really moving between towns, robbed or met |
-| [Help at a friendly town](town-help-by-radio.md), [help by radio and favours](radio-help-and-favours.md) | Towns that call the colony, and favours owed both ways |
+| [Help at a friendly town](town-help-by-radio.md), [help by radio and favours](archive/radio-help-and-favours.md) | Towns that call the colony, and favours owed both ways |
 | The colony gazette, the Ledger's Almanac | Where the colony reads what happened |
 | `StoryMercy` | The storyteller's own measure, for anything that must follow its pace |
 

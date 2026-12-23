@@ -12,7 +12,7 @@ started session C: see "As built" under each. **Slice `fx-s1` is built** (Framew
 0.23.0), by session A after slice 6: see "As built" under it.
 
 **Where it came from:** the owner, 20 Dec 2026 [O]: "Can we get some more FX across our mods? For our buildings, vehicles, aircraft,
-etc.?" The last round, [vehicles' visual effects](vehicle-effects.md) (26 Nov 2026, Framework 0.321.0 and 0.326.0), gave vehicles the
+etc.?" The last round, [vehicles' visual effects](archive/vehicle-effects.md) (26 Nov 2026, Framework 0.321.0 and 0.326.0), gave vehicles the
 signs of their faults, what they throw up as they move, lamps, heat shimmer and flares. This record takes the same tools to what that
 round left out.
 

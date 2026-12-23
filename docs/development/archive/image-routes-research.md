@@ -1,6 +1,6 @@
 # Image routes: research (19 Oct to 8 Nov 2026)
 
-**Status (17 Nov 2026):** research, kept as a dated record; the routes in use today are in the [art pipeline](art-pipeline.md). **The Gemini recommendation below is superseded:** on 8 Nov 2026 the owner chose the OpenAI image API for vehicle bodies, run under the [paid generation rules](paid-image-generation-rules.md).
+**Status (17 Nov 2026):** research, kept as a dated record; the routes in use today are in the [art pipeline](../art-pipeline.md). **The Gemini recommendation below is superseded:** on 8 Nov 2026 the owner chose the OpenAI image API for vehicle bodies, run under the [paid generation rules](../paid-image-generation-rules.md).
 
 How we chose where our pictures come from, in three records merged on 17 Nov 2026, oldest first: the first routes and why not PixelLab (19 Oct 2026), models that lock or move the camera and their trial (7 to 8 Nov 2026), and paid image services compared with costs (8 Nov 2026). The OpenAI engine's operating manual, once part of the third, is now in the paid generation rules.
 
@@ -26,7 +26,7 @@ art at 2× or 4× and downscale deterministically.
 | Route | Cost | Fits RimWorld's look | Notes |
 | --- | --- | --- | --- |
 | Code-drawn vector-style sprites (`assets/phobos-radio/make_textures.py`) | None | Yes, when done with care | Reproducible, no AI disclosure needed, exact geometry for linked atlases. The current ones are crude placeholders. **Since 12 Nov 2026 only the two coax atlases are:** the owner picked generated art for the rest (7 and 12 Nov). |
-| **Local generation: ComfyUI with Flux.1-schnell** on the owner's RTX 4070 Ti (12 GB) | None beyond disk and time | Good for item and building bases and for the Workshop preview | Set up 19 Oct 2026 under `C:\AI\` (not in the repository). `scripts/generate-art.py` drives it and writes a record beside every image. **Since 5 Nov 2026** Flux.1-schnell makes only the Workshop previews; sprites and icons come from FLUX.2 Klein 4B base with references and the private style model ([art automation](art-pipeline.md#models)), and vehicle bodies from the OpenAI image API. |
+| **Local generation: ComfyUI with Flux.1-schnell** on the owner's RTX 4070 Ti (12 GB) | None beyond disk and time | Good for item and building bases and for the Workshop preview | Set up 19 Oct 2026 under `C:\AI\` (not in the repository). `scripts/generate-art.py` drives it and writes a record beside every image. **Since 5 Nov 2026** Flux.1-schnell makes only the Workshop previews; sprites and icons come from FLUX.2 Klein 4B base with references and the private style model ([art automation](../art-pipeline.md#models)), and vehicle bodies from the OpenAI image API. |
 | ChatGPT Imagegen (a paid plan) | Subscription | Good; the Ostranauts workflow exists | Only if local generation disappoints, and then for one month at the public-beta gate. **Revised 8 Nov 2026:** the paid route is a pay-per-image API, not a subscription; see [art services for vehicle sprites](#art-services-for-vehicle-sprites-research-8-nov-2026). |
 
 ### Licences and disclosure
@@ -72,9 +72,9 @@ icons stay scripted. Every candidate carries its record; game-scale previews are
 - [x] `AGENTS.md`'s Artwork section no longer names PixelLab (checked 6 Nov 2026).
 - [ ] Two copies of the review scripts exist: the shared ones in `scripts/art/` are current (5 Nov 2026); the older
       `contact_sheet.py`, `export_sprite.py` and `review_page.py` in `assets/phobos-radio/` stay until the radio art is redone with
-      the shared ones. The radio asset record is [its README](../../assets/phobos-radio/README.md).
+      the shared ones. The radio asset record is [its README](../../../assets/phobos-radio/README.md).
 - [x] Whether to study vanilla sprites: decided on 5 Nov 2026 in the
-      [art automation design](art-pipeline.md#vanilla-sprites). Newer engines, the unattended runner and
+      [art automation design](../art-pipeline.md#vanilla-sprites). Newer engines, the unattended runner and
       the shared review tools (now in `scripts/art/`) are recorded there too.
 
 ## View-angle models: research record (7 Nov 2026)
@@ -102,11 +102,11 @@ first trial; see "First trial: night 3" near the end.
 - **One strong-looking route is ruled out by licence.** Hunyuan3D 2.1's licence bars using or displaying its outputs outside its
   territory, which excludes the EU, the UK and South Korea; a Workshop mod is displayed everywhere, so nothing made with it can ship.
 - **RimWorld's angle is not plain "top-down"** (agent observation from the game's own sprites, extracted privately in
-  [the art automation design](art-pipeline.md#vanilla-sprites)): buildings and furniture are seen from
+  [the art automation design](../art-pipeline.md#vanilla-sprites)): buildings and furniture are seen from
   directly above with the south face hinted, beds show the pillow, and pawns are drawn front-on. Prompts, stand-ins and training
   captions should say "seen from directly above, south face hinted" rather than "top-down", which the models read as a photograph
   from a high angle.
-- **Every trial needs the owner's go and a stop time** (owner rule, [art backlog](art-backlog.md)); nothing runs while the game is open.
+- **Every trial needs the owner's go and a stop time** (owner rule, [art backlog](../art-backlog.md)); nothing runs while the game is open.
 - **Civitai is unreachable from here** (its pages answered 403 and its API 451 on 7 Nov 2026), so the two "RimWorld art style" LoRAs
   there are listed from search results only, with their licences unknown.
 
@@ -115,11 +115,11 @@ first trial; see "First trial: night 3" near the end.
 The machine: an RTX 4070 Ti with 12 GB of video memory, 64 GB of system memory, ComfyUI 0.41.0 with no custom nodes installed,
 and about 100 GB free on C: (checked 7 Nov 2026). Installed models: FLUX.2 Klein 4B distilled and Base (fp8), its Qwen3-4B text
 encoder, Z-Image, fal's sprite-sheet LoRA, Real-ESRGAN, and our private style model v1 and v2 (the design is in
-[the art automation design](art-pipeline.md#models)).
+[the art automation design](../art-pipeline.md#models)).
 
 Night 2 (6 to 7 Nov 2026) already showed the cure in miniature: given a flat stand-in drawing as the reference, Klein redrew the
 hyperbaric chamber from directly above, and the concentrator, the bottle tap and the radio pieces came out on-style
-([the backlog](art-backlog.md)). Two things are still missing:
+([the backlog](../art-backlog.md)). Two things are still missing:
 
 1. A way to lock the angle **and** keep the look of a picked image at the same time. Klein given a sketch and a style reference
    follows the style and drops the sketch's layout (first night's finding, [artwork direction](#artwork-direction)).
@@ -137,7 +137,7 @@ hyperbaric chamber from directly above, and the concentrator, the bottle tap and
 
 #### Route 1: caption the view into style model v3
 
-v3 is already planned ([backlog](art-backlog.md#style-model-v1-kept-v3-next-owner-7-nov-2026)): a larger private set of the game's
+v3 is already planned ([backlog](../art-backlog.md#style-model-v1-kept-v3-next-owner-7-nov-2026)): a larger private set of the game's
 buildings, furniture, items and button icons with a sharper upscale. The addition is cheap: **every training caption carries one fixed
 phrase** for the view ("seen from directly above, south face hinted"), and every request that uses the style model carries the same
 phrase. The model then learns the view as a word it can be asked for, instead of a tendency it may or may not pick up. v1 and v2 were
@@ -158,7 +158,7 @@ custom node is not needed and nothing new goes into ComfyUI but one LoRA file. T
 (no pick) are the natural test pieces: the chamber's 1 by 3 layout drawing exists, and the electrolyser has a placeholder.
 
 Risks: the LoRA was trained on photographs and characters (its examples), not flat game art, so it may fight the style reference;
-the Base model at 50 steps is slow, which the owner has said is fine ([slow generation](art-backlog.md)); and a drawn depth map is
+the Base model at 50 steps is slow, which the owner has said is fine ([slow generation](../art-backlog.md)); and a drawn depth map is
 cruder than an estimated one, which may be a help (flat, unambiguous) or a hindrance. All untested.
 
 #### Route 3: camera-angle LoRAs on Qwen-Image-Edit (second trial)
@@ -230,7 +230,7 @@ Route 2 ran in night 3, on the owner's go (8 Nov 2026), beside a plain redraw of
 As prepared, no new engine was needed: the depth map went in as the first reference image, the design as the second, with
 `refcontrol` in the prompt. **The owner had not judged these images when this was written; everything below is agent observation.**
 **Judged 12 Nov 2026:** the owner picked the depth route's chamber (seed 11) and the plain redraw's electrolyser (seed 12); both ship
-in Medical 0.14.1 ([the night's record](../../assets/phobos-vehicles/requests/night-2026-11-12-record.md)).
+in Medical 0.14.1 ([the night's record](../../../assets/phobos-vehicles/requests/night-2026-11-12-record.md)).
 
 | Test piece | Plain top-down redraw (stand-in as reference) | Depth route (depth map, then the pick) |
 | --- | --- | --- |
@@ -261,7 +261,7 @@ in Medical 0.14.1 ([the night's record](../../assets/phobos-vehicles/requests/ni
 *Merged into this record on 17 Nov 2026 from `vehicle-art-services.md`; kept as written.*
 
 
-A research record behind the art plan in [utility vehicles](utility-vehicles-design.md). Prices and terms were read on
+A research record behind the art plan in [utility vehicles](../utility-vehicles-design.md). Prices and terms were read on
 **8 Nov 2026** and move; re-read before paying. Where a service's own page refused the fetch (403), the row relies on
 a dated third-party summary and says so ("3P"). AUD figures use about US$0.70 per A$1 and exclude the 10% GST that
 overseas digital services add. The owner is on a pension and would rather pay per image than renew a monthly plan; the
@@ -320,7 +320,7 @@ corners, straight top-down, no perspective. Outputs ship in a free public Worksh
 ### The pipeline this points to (agent recommendation)
 
 **Superseded (8 Nov 2026): the owner chose the OpenAI image API for vehicle bodies, not Gemini.** The pipeline in use is in
-[Running the OpenAI engine](paid-image-generation-rules.md#running-the-openai-engine) and the [paid generation rules](paid-image-generation-rules.md). The
+[Running the OpenAI engine](../paid-image-generation-rules.md#running-the-openai-engine) and the [paid generation rules](../paid-image-generation-rules.md). The
 recommendation is kept as written.
 
 1. **North body:** Nano Banana 2.1 through the Gemini API with a short style prompt and one to three style references
@@ -330,10 +330,10 @@ recommendation is kept as written.
    vehicle, light from the top, keep the outline and colours"); where the ends differ, edit from the north plus the
    turned draft as two references.
 3. **Overlays:** reference edits of the body, cut out by script against the base. **A part that moves (a mast, a boom, a dish, a rotary head, a tipper
-   body) is its own picture at rest on the body's canvas, with the body drawn without it; never a frame sheet** ([the animation research](vehicle-animation-research.md)).
+   body) is its own picture at rest on the body's canvas, with the body drawn without it; never a frame sheet** ([the animation research](../vehicle-animation-research.md)).
 4. **Masks:** by script, posterising the panel zones into flat colour regions, or hand-painted over a faded copy; a
    model pass at the same price where the script cannot separate them. **Superseded (16 Nov 2026):** paint masks are made by region
-   and repaired with Segment Anything's parts map ([vehicle paint masks](vehicle-paint-masks.md#paint-masks-by-region-16-nov-2026)).
+   and repaired with Segment Anything's parts map ([vehicle paint masks](../vehicle-paint-masks.md#paint-masks-by-region-16-nov-2026)).
 5. **Icon:** downscale the north or east body and sharpen the outline, by script.
 6. **Fallbacks:** gpt-image-2 medium if Gemini's style drifts; FLUX.2 pro edit on fal for the turned-image edits.
 7. **Records:** every image through the near-copy check (`scripts/art/near_copy.py`) with a record naming the tool,
@@ -344,7 +344,7 @@ recommendation is kept as written.
 
 ### Running the OpenAI engine
 
-*Moved on 17 Nov 2026 to [paid image generation rules](paid-image-generation-rules.md#running-the-openai-engine).*
+*Moved on 17 Nov 2026 to [paid image generation rules](../paid-image-generation-rules.md#running-the-openai-engine).*
 
 ### Cost for four vehicles
 

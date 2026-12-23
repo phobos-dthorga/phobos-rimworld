@@ -114,7 +114,7 @@ touched.
 ## Shared with buildings (Framework 0.389.0)
 
 The same model serves a building's standby battery, first the radio's stations
-([HF station upgrades](radio-hf-upgrades.md#the-station-battery-for-every-station-o)): the game-free `StorageBatteryRule` and the
+([HF station upgrades](archive/radio-hf-upgrades.md#the-station-battery-for-every-station-o)): the game-free `StorageBatteryRule` and the
 chemistry Defs in `PhobosBatteries.xml` carry these figures, and `tests/test_battery_chemistry_matches_vehicles.py` holds this
 battery's XML to them, so a change here that is not made there fails the gate.
 

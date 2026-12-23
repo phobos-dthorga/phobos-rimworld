@@ -118,7 +118,7 @@ block, `When_LoadActive` naming a real load.
 
 
 A design record, built the same day in D'thorga Framework 0.18.0 (Draft). These are four of the five
-follow-ups listed after the world map and the tabs ([world map](vehicle-world-map-design.md), [tabs](vehicle-tabs-design.md));
+follow-ups listed after the world map and the tabs ([world map](vehicle-world-map-design.md), [tabs](archive/vehicle-tabs-design.md));
 the owner gave the go on 8 Nov 2026 ("proceed with your 'still to do' items"). The fifth, generated art, waits for the owner:
 OpenAI's image API for vehicle bodies, the owner's local generation for icons (owner, 8 Nov 2026).
 

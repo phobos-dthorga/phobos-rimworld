@@ -1,7 +1,7 @@
 # Identity: keepsakes, and people who exist twice (5 Dec 2026)
 
 **Status (5 Dec 2026):** all five slices built (D'thorga Framework 0.473.0, Radio Framework 0.229.0),
-rows 1923 to 1932. What differs from the design is under [As built](#as-built-5-dec-2026). A follow-up to [Identity](identity-cards.md)
+rows 1923 to 1932. What differs from the design is under [As built](#as-built-5-dec-2026). A follow-up to [Identity](../identity-cards.md)
 (ID1 to ID16, built in Framework 0.472.0). Both its questions are answered by the owner (DU3 cracks; KS7 the storyteller chooses).
 
 **Where it came from:** the owner, on 5 Dec 2026, asked what happens to the cards when somebody "is sent to the crematorium, or made
@@ -98,7 +98,7 @@ our code.
   lover, a friend by opinion, a pen pal) gets a mood, **Has something of NAME's**, +4 for 30 days. Anybody else just carries it.
 - **KS7. Send it home.** A stranger's effects can go back to their own people: by caravan to one of their faction's towns, or, with
   D'thorga Radio Framework, in a parcel by mail. Their faction writes back. The owner's answer (identity-keepsake-goodwill, 5 Dec 2026)
-  [O]: "The facts as stated for only where the colony did not kill them, and something almost inconsequential for when they were killed
+  [O]: ../"The facts as stated for only where the colony did not kill them, and something almost inconsequential for when they were killed
   but the personal effects were sent back anyway to be remembered by. Actually, make the latter something that's chosen by the player's
   storyteller. I'm imagining in some cases, it could be a slap in the face and in others, it's still slightly appreciated above all!"
   - **Where the colony did not kill them** [O]: +3 for a trader, visitor or ally who died here, at most +10 a year from each faction,

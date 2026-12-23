@@ -48,7 +48,6 @@ research or design with nothing built; **living** means kept current by every ch
 - [Power, top-up and machines](systems/power-and-machines.md) (23 Nov 2026): how standby power, topping up, bills, research and pipes beneath work now. Living.
 - [Framework services](systems/framework-services.md) (23 Nov 2026): how settings, logging, the loop watch, sub-tabs, recall and the rest work now. Living.
 - [The health layer and care](systems/health-layer.md) (23 Nov 2026): how patients, condition danger, care choices and field care work now. Living.
-- [Research gates audit](research-gates-audit-2026-11-17.md) (17 Nov 2026): what is gated and what is not; proposals R1 to R9. Built, bar R5 and R7.
 - [A setup wizard on first load](first-load-setup-wizard.md) (9 Nov 2026): introduces our mods and sets them up. Round two, 10 Dec (0.571.0).
 - [The news window](mod-news.md) (11 Dec 2026): a mod's big news on the main menu once, an archive, open to every modder in XML; NW1 to NW9. Built (0.610.0).
 - [The welcome kit](welcome-kit.md) (14 Dec 2026): News, setup cards, a new colony's page and first steps, kept current by script. Built, with a modders' guide.
@@ -59,7 +58,6 @@ research or design with nothing built; **living** means kept current by every ch
 - [Readable colours](readable-colours.md) (7 Dec 2026): the contrast rule (WCAG 2.2) and five paper standards held to it; RC1 to RC5. RC1 to RC4 built.
 - [Identity](identity-cards.md) (5 Dec 2026): a tab of cards for every person, strangers too, drawn like QSL cards; ID1 to ID16.
 - [Many hands on one task](many-hands.md) (7 Dec 2026): several colonists share one vehicle or building job; every task of ours sorted. Slices 1-3 built.
-- [Identity: keepsakes and duplicates](identity-keepsakes-and-duplicates.md) (5 Dec 2026): effects kept on request; Anomaly's duplicates. All built, untested.
 
 ## Vehicles
 
@@ -68,11 +66,8 @@ research or design with nothing built; **living** means kept current by every ch
 
 - [The charge reserve](charge-reserve.md) (9 Dec 2026): loads switch off in order before a battery runs flat, keeping the start. Built.
 - [Vehicle systems](vehicle-systems-design.md) (8 Nov 2026): the schema-driven service for electrical, coolant, oil and more. Built.
-- [The vehicle tabs](vehicle-tabs-design.md) (8 Nov 2026): the Dashboard, Systems and Health tabs and their history graphs. Built.
 - [How our vehicle features look](vehicle-presentation-design.md) (11 Nov 2026): the diagnosis report, fleet board, icons and graphs. Partly built.
 - [A live systems schematic](vehicle-schematic.md) (28 Nov 2026): a page of pipes and cutaways, SC1 to SC12, with a mock-up. Partly built.
-- [A fuel filter that clogs](vehicle-fuel-filter.md) (28 Nov 2026): clogging by fuel burned and dirty fuel, FF1 to FF7. Built.
-- [A chip detector](vehicle-chip-detector.md) (28 Nov 2026): a lamp for metal in the oil, before a breakdown, CD1 to CD7. Built.
 - [An intake separator](vehicle-inlet-separator.md) (28 Nov 2026): a turbine aircraft's dust switch; the barrier clogs, IS1 to IS6. Built.
 - [Other factions' vehicles: an audit](vehicle-other-factions-audit.md) (11 Nov 2026): every player-faction check against the owner's rule. Built.
 - [Headlights that light the ground](vehicle-headlights.md) (12 Nov 2026): a beam of the game's own light ahead of every vehicle. Built.
@@ -96,8 +91,6 @@ research or design with nothing built; **living** means kept current by every ch
 - [Aircraft destinations](aircraft-destinations.md) (10 Dec 2026): attack and land-here for the C-17 and kin; every refusal says why. Built.
 - [The C-27J Spartan](vehicle-c27j.md) (26 Nov 2026): our first aeroplane: a vehicle hold, drops, LAPES and four fits. Designed.
 - [Working boats](working-boats.md) (3 Dec 2026): waves, salvage, passage, harbours, a large workboat. Slice 1 built; the rest design.
-- [Working boats hand-off](working-boats-handoff.md) (10 Dec 2026): the rest of slice 1, in order; done, all four built (Framework 0.586.0 to 0.589.0).
-- [Working boats slice 2a hand-off](working-boats-2a-handoff.md) (10 Dec 2026): slice 2a from her name (WB58); done as far as passage (Framework 0.600.0).
 - [Working boats, rest of slice 2a hand-off](working-boats-2a-rest-handoff.md) (10 Dec 2026): WB51, WB4, WB5, WB9, WB12, WB24, WB52; not started.
 - [Buildings that cannot turn hand-off](buildings-turn-handoff.md) (13 Dec 2026): the owner's "Make all fifteen turn"; done but the harbour board's sides.
 - [Buildings that turn, second sweep](buildings-turn-2026-12-17.md) (17 Dec 2026): 43 more turn; 33 wait, most on a card.
@@ -111,7 +104,6 @@ research or design with nothing built; **living** means kept current by every ch
 - [Upgrades and fittings](systems/upgrades-and-fittings.md) (23 Nov 2026): how fittings, tunes, grades, trees and parts work now. Living.
 - [Vehicle upgrades, round two](vehicle-upgrades-round-two.md) (11 Nov 2026): every vehicle's tree, signature features, shared families. Partly built.
 - [Vehicle cross-links](vehicle-crosslinks.md) (9 to 13 Nov 2026): three rounds of links between systems, crew, weather and damage. Built, bar engine braking.
-- [Refuelling from cargo](vehicle-cargo-refuel.md) (18 Nov 2026): caravans top up from their cans; aircraft set down on the way.
 - [Thin air, turbines, aircraft fuel](vehicle-altitude-and-turbines.md) (18 Nov 2026): altitude, turbine gaps, fuel by flight phase.
 
 ### Utility vehicles, stations and trailers
@@ -171,10 +163,6 @@ research or design with nothing built; **living** means kept current by every ch
 - [Striking another map](cross-map-strikes.md) (11 Nov 2026): DMS Expedition's lost shells and rules for our cross-map weapons. Record only.
 - [Air-defence tie-ins](air-defence-tie-ins.md) (13 Nov 2026): IRBM's and The Dead Man's Switch's radars against our aircraft. Partly built.
 - [Unique military vehicles and submarines](military-vehicles-research.md) (9 Nov 2026): real vehicles no mod covers yet. Record only.
-- [Per-engine realism](per-engine-realism.md) (23 Nov 2026): power by engine health, yaw, matched axles, wear per engine. Step 1 built, untested.
-- [Compressor wash](compressor-wash.md) (26 Nov 2026): a turbine's compressor fouls as it runs and a water wash clears it.
-- [The turbocharger as a part and a system](vehicle-turbocharger.md) (26 Nov 2026): its part, readings, wear and failure.
-- [Vehicles' visual effects](vehicle-effects.md) (26 Nov 2026): faults' signs, exhaust, dust, ruts, downwash. Slice 1 built, untested.
 - [More effects](more-effects.md) (20 Dec 2026): signs for warning sounds, building lamps, wakes, aircraft and vehicles round two. Design only.
 - [Railcars](vehicle-railcars.md) (22 Nov 2026): a loadout for Trains of the Rim's wagons, so they can take fittings. Set aside by the owner; nothing built.
 - [Modern military aircraft and vehicles](modern-military-vehicles.md) (18 Nov 2026): the Osprey, armed candidates, crewless fits. Record only.
@@ -185,7 +173,6 @@ research or design with nothing built; **living** means kept current by every ch
 - [Soft-dependency cross-links](soft-dependency-crosslinks.md) (13 Nov 2026): new tie-ins with mods on the owner's list, SD1 to SD47. Partly built.
 - [Vehicles at Work](vehicles-at-work-tie-ins.md) (19 Nov 2026): what we gain from it and learn from it, VW1 to VW7. VW1 to VW3 built; two faults fixed.
 - [The authors' override contract](vehicle-author-overrides.md) (13 Nov 2026): what another author can set for their vehicles. Record only.
-- [What four new mods teach us](four-mods-study-2026-11-21.md) (21 Nov 2026): Farm and Ranch, Moving Parts, Realistic Rain; LM1 to LM11. LM1, LM2 building.
 - [Mods we tie into without 1.7](mods-without-1.7-2026-12-22.md) (22 Dec 2026): who still looks after the 14, and forks. One card open.
 - [New mods since 23 Nov](new-mods-review-2026-12-07.md) (7 Dec 2026): checks on 20 new mods, six faults of ours (NF1 to NF6), tie-ins NM1 to NM16. Record only.
 - [Bug hunt, 11 to 14 Dec](bug-hunt-2026-12-14.md) (14 Dec 2026): 21 faults fixed, ten questions for the owner. Record only.
@@ -193,15 +180,12 @@ research or design with nothing built; **living** means kept current by every ch
 - [Raiders' and other people's radios](npc-radios.md) (8 Dec 2026): raids' nets from their towns, and our jamming. NR1-NR3, NR5 built.
 - [NPC radio uses and evidence](npc-radio-uses-and-evidence.md) (8 Dec 2026): roles, cross-mod uses and visible consequences. Trader call 1a built.
 - [Trade price mods](trade-price-mods.md) (8 and 17 Dec 2026): price and stock mods, their order, where EC8 and EC9 go. Research only.
-- [Settlement stock](settlement-stock-study.md) (8 Dec 2026): restocking, held goods and the trade window for MD17. Research only.
 - [VTE banking study](vte-banking-study.md) (8 Dec 2026): accounts, loans, contracts and wanted notices for MD17/MD18. Research only.
 - [Claude: NPC radio handoff](npc-radio-claude-handoff.md) (8 Dec 2026): scope, proposed slices and implementation boundaries. Record only.
 
 ### Research and figures
 
 - [Vehicle Framework mechanics](vehicle-framework-mechanics.md) (8 Nov 2026): its parts, ticking, fuel, settings and saves, from source. Research.
-- [Vehicle figures](vehicle-figures-research.md) (8 Nov 2026): sourced engine, gearbox and weight figures for named vehicles. Research.
-- [Steam and diesel-electric](steam-and-diesel-electric-research.md) (8 Nov 2026): boilers, shunters' ratings, engine-out precedents. Research.
 - [Vehicle simulation references](vehicle-references.md) (8 Nov 2026): the study library behind the vehicle designs. Research.
 - [World elevation and descents](world-elevation-and-descents.md) (18 Nov 2026): tile heights measured; descents, altitude, radio line of sight. Research.
 - [Animating our vehicles](vehicle-animation-research.md) (9 Nov 2026): what can move, and where motion helps. Partly built; the boom owner-tested.
@@ -213,7 +197,6 @@ research or design with nothing built; **living** means kept current by every ch
 - [The low loader trailer](vehicle-low-loader.md) (19 Dec 2026): carries the Fossor held off the map, so its tracks wear nothing. Design only.
 - [Working machines' shared systems](vehicle-working-machines.md) (18 Dec 2026): hydraulics, tool wear, balance, tracks. All but tracks built (0.784.0).
 - [Weight on the move](vehicle-weight-and-movement.md) (18 Dec 2026): a study of Vehicle Physics, and load, grip and corners felt on the grid. Design only.
-- [Traps and vehicles](vehicle-traps.md) (21 Nov 2026): your vehicles pass over your traps when you did not send them; a setting. Built 0.213.0, untested.
 
 ## D'thorga Medical
 
@@ -229,7 +212,6 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Care needs](medical-care-needs.md) (26 Nov 2026): every medical item given or taken by rule, by need; the owner's answers. Built 0.28.0 to 0.32.0.
 - [Medical care, round two](medical-care-round-two.md) (27 Nov 2026): pain strength, disease classes, animals, a vaccine, spreading disease; cards. Record only.
 - [Fire, smoke and bad air](fire-smoke-and-bad-air.md) (2 Dec 2026): keeping out of smoke, starving fires, flare-ups, animals, parking. Built Framework 0.405.0.
-- [The nearest helper goes](nearest-helper-goes.md) (2 Dec 2026): far colonists leave a patient to someone nearer. Built Medical 0.42.0.
 - [Doctors replace missing body parts](triage-replacement-parts.md) (1 Dec 2026): Triage fits parts from stock by grade and belief. Built 0.40.0.
 
 ## New ground
@@ -248,7 +230,6 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 
 - [Patches](systems/patches.md) (24 Nov 2026): how each tie-in patch works now, temporary and permanent, by kind. Living.
 - [Nuclear strikes, vehicles and people](nuclear-strike-effects.md) (22 Nov 2026): vehicles in a strike; the real effects; NK1 to NK27. Partly built, untested.
-- [Radiation from other nuclear and antimatter weapons](radiation-bursts.md) (27 Nov 2026): IRBM, Legion, antigrain, boiler, Rimatomics.
 - [A nuclear burst's pulse and sky](nuclear-pulse-and-radio.md) (7 Dec 2026): radios, towns, mail, data out a while; PU1-PU20. Sky, map, world built.
 - [Fallout in the ground](ground-fallout.md) (29 Nov 2026): fallout with a place, downwind and patchy, fading slowly. Slice 1 built, untested.
 - [Soldiers keep their guns](soldiers-keep-their-guns.md) (19 Nov 2026): why soldiers fought with grenades under CE, and the fix.
@@ -259,7 +240,6 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Factory Additions](systems/factory.md) (24 Nov 2026): how belts, the output guard, bill repair, generated bills and piped water work now. Living.
 - [Universal hoppers](universal-hoppers.md) (17 Nov 2026): who reads a hopper, the bulk bunker, belts to vehicles, UH1 to UH16. Partly built.
 - [Water tap](water-tap.md) (4 Nov 2026): Dubs Bad Hygiene's bottles and water quality, and the split-stack fix. Built.
-- [Water in bed](bed-water.md) (3 Dec 2026): nutrient paste drippers and feeding tubes give water from Dubs' plumbing.
 
 ## Radio
 
@@ -267,8 +247,6 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Radio links](systems/radio-links.md) (8 Dec 2026): how link budgets, modes, data, the ledger, relays, satellites and jamming work now. Living.
 - [Radar and sensors](systems/radar-and-sensors.md) (8 Dec 2026): how radars, pictures, direction finding, warning and light work now. Living.
 - [Radio reference checks](radio-reference-checks.md) (18 Oct 2026): each reference figure checked against its source. Research.
-- [Map scale research](map-scale-research.md) (19 Oct 2026): what a cell and a world tile measure, and why 1 m per cell. Research.
-- [Help by radio, and favours owed](radio-help-and-favours.md) (3 Dec 2026): a third answer to a town, and free traders. Built, not yet tested.
 - [The radio at a friendly town](town-help-by-radio.md) (3 Dec 2026): calls, cargo, fuel and repairs by townsfolk.
 - [Autonomous vehicles by radio](autonomous-vehicles.md) (24 Nov 2026): crewless trucks driven and traded for by radio. Steps 1-9 and 11 built; 10 designed.
 - [Autonomous aircraft](autonomous-aircraft.md) (8 Dec 2026): crewless aircraft on missions by radio, radar and direction finding, UA1-UA40. Record only.
@@ -284,13 +262,8 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Radio cover on the world map](radio-world-coverage.md) (27 Nov 2026): high ground between tiles blocks signal; cover pictures, owner's cards. Partly built.
 - [The radio as the comms console](radio-comms-console.md) (27 Nov 2026): four shapes, six benefits, five downsides. Design only.
 - [Radio: what to look at first](radio-first-look.md) (27 Nov 2026): five checks first, then rows 699 to 731 as met in play. Guide.
-- [QSL cards, worked out](radio-qsl-cards.md) (28 Nov 2026): callsigns, grid locators, notes; a drawn front and back. Built (0.58.0, 0.59.0).
 - [QSL cards in play](radio-qsl-in-play.md) (28 Nov 2026): cards as books, the bureau, the wall, awards, rare stations. Designed.
 - [HF: the radio's Phase 2](radio-hf.md) (27 Nov 2026): skywave, NVIS, band conditions and kit. Slice 1 built (0.62.0); skywave next.
-- [Contests and DX expeditions](radio-contests-and-expeditions.md) (1 Dec 2026): the owner's five cards; DX expeditions (0.118.0) and contests (0.119.0) built.
-- [HF station upgrades, new antennas and three more bands](radio-hf-upgrades.md) (30 Nov 2026): the owner's 12 cards; slice A built (0.86.0), B to G designed.
-- [Radio to orbit and satellites](radio-orbit-and-satellites.md) (30 Nov 2026): links to orbit (0.100.0), satellites and crosslinks (0.101.0).
-- [Talking to orbit: gear](radio-orbit-gear.md) (3 Dec 2026): sky antennas, sets, satellites. All five slices built (0.163.0 to 0.183.0), untested.
 - [The radio's upgrades, reassessed](radio-upgrades-review.md) (3 Dec 2026): 34 upgrades. All six slices built (to 0.194.0), untested.
 - [Radioisotope power](rtg.md) (4 Dec 2026): the radio stations' 70 W cell (Radio 0.186.0) and four generators of our own (Framework 0.441.0), built.
 - [A generator that works where it is carried](rtg-carried.md) (15 Dec 2026): RTGs in vehicles, at masts, in caravans; RC1-RC24. Built but for RC16.
@@ -299,7 +272,6 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [HF in vehicles](radio-vehicle-hf.md) (30 Nov 2026): the owner's 4 cards; sets, antennas and bays built (Radio 0.90.0), slice 2 designed.
 - [Radio stations](radio-stations.md) (24 Nov 2026): the radio desk, a radio terminal and amplifier, and upgrades. Partly built.
 - [Radio ties with other mods' things](radio-ties-with-other-mods.md) (27 Nov 2026): radio-like things in the game and mod list, RT1 to RT18. Research.
-- [HF across the planet](radio-hf-planet.md) (2 Dec 2026): every faction by HF, Morse, main stations, regular calls, parleys. Built (0.138.0).
 - [Every radio counts](radio-everywhere.md) (3 Dec 2026): vehicles, aircraft and satellites on the radio, RV1 to RV6, all built.
 - [Electronic warfare](electronic-warfare.md) (27 Nov 2026): jamming as radio noise for every aircraft and vehicle, EW1 to EW25. Slices 1 to 4 built, untested.
 - [Every machine is radio noise](radio-machine-noise.md) (30 Nov 2026): the owner's four layers of machine noise. MN1, MN2, MN4 to MN8 built, untested.
@@ -312,11 +284,9 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [The analyser bench in the wider world](analyser-bench.md) (29 Nov 2026): the Crawler's lab part made, sold and used in colonies and vehicles. Design.
 - [Life on the air](radio-life-on-the-air.md) (28 Nov 2026): colonists who talk and act on the radio by themselves, RN1 to RN43; slices 1 to 6 built.
 - [Everyday radio and the radar on the net](radio-everyday-and-radar.md) (1 Dec 2026): RE1 to RE17, RR1 to RR12; built save RR4; RE1 to RE6 recorded.
-- [Orbit bounce, SSTV, propaganda](radio-eme-sstv-propaganda.md) (1 Dec 2026): the owner's three of 1 Dec; all built (0.132.0 to 0.134.0).
 - [Meteor scatter](radio-meteor-scatter.md) (13 Dec 2026): VHF off meteor trails, the world's showers; MS1 to MS3 built (0.455.0), MS4 and MS5 wait.
 - [Code tidy, vehicles and Framework](code-tidy-2026-12-01.md) (1 Dec 2026): ten repeated rules and the owner's cards; first group built.
 - [Sharing a relay mast](relay-mast-sharing.md) (6 Dec 2026): a second relay radio and a busy mast's costs. Built (Radio 0.250.0), bar Strengthen the mast.
-- [Hidden buttons sweep](hidden-buttons-sweep-2026-12-06.md) (6 Dec 2026): every hidden button, greyed out or kept hidden on the owner's cards.
 - [The UI kit, and a third code tidy](ui-kit-2026-12-06.md) (6 Dec 2026): the kit opened to modders, every screen on it.
 - [Three frameworks to gather](frameworks-to-gather-2026-12-06.md) (6 Dec 2026): map kit, emitters, vehicle devices, radar realism; GAT1 to GAT14. Research.
 - [Radar on the move](radar-on-the-move.md) (6 Dec 2026): radars carried by vehicles, and every contact clickable on the world map; RMV1 to RMV16. Research.
@@ -324,13 +294,11 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [A satellite planner](satellite-planner.md) (6 Dec 2026): the planet turns under orbits; needs, cover, launch windows; SPL1 to SPL13. Research.
 - [Radio from a home in orbit](radio-from-orbit.md) (6 Dec 2026): mail from orbit, live ionosphere, circling home; OH1-OH10. Built but OH7 and OH8.
 - [Satellites and computers: the round](satellites-and-computers-2026-12-10.md) (10 Dec 2026): both rounds of cards, one build order. Research.
-- [One launch kit](launch-kit.md) (12 Dec 2026): one look and drawer for every missile and rocket, learning from DMS's launches; LK1-LK10. Built.
 - [Recon satellites](recon-satellites.md) (10 Dec 2026): pictures as files down a real link; RS1 to RS24. Built to the dazzler (Radio 0.416.0).
 - [The satellite kit](satellite-kit.md) (10 Dec 2026): the orbit core in the Framework, open to modders; SK1 to SK14, all built; names promised.
 - [Launch control](launch-control.md) (20 Dec 2026): one screen for every launcher; LC1 to LC86. Built: `lc-s1` to `lc-s7`, `lc-s9` to `lc-s11`.
 - [One notice layer for all](notices.md) (13 Dec 2026): one way to tell the player, loudness per kind on Senders; NT1 to NT6. Built (Framework 0.646.0).
 - [The computers kit, and heat for any machine](computers-kit.md) (10 Dec 2026): CK1 to CK39, MH1 to MH8. Built to shared work (Framework 0.659.0).
-- [The computers kit's figures against the real world](computers-kit-sources.md) (12 Dec 2026): the figures against named sources. Research note.
 - [The game running itself](game-runs.md) (6 Dec 2026): start-up checks, text fit, screen pictures and speed, overnight; GR1 to GR8. Design.
 - [Radio on the go](radio-on-the-go.md) (1 Dec 2026): hand-held calls while working, and one route for every call (OG1 to OG11); building in 0.135.0.
 - [Data over the radio](radio-data-links.md) (3 Dec 2026): speeds, satellites, microwave, joint research (DL1 to DL81). Built: slices 1 to 7, J1-J5.
@@ -374,12 +342,10 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 ## Art and sound
 
 - [Art pipeline](art-pipeline.md) (17 Nov 2026): how a picture reaches a mod today, its routes and steps; the first art design as history. Living.
-- [Image routes research](image-routes-research.md) (19 Oct to 8 Nov 2026): first routes, view-angle models, paid services compared. Research.
 - [Docs and pictures audit](docs-pictures-audit.md) (28 Nov 2026): pictures, diagrams and icons the docs and game lack; night 18 queued. Proposals open.
 - [Player docs refresh](docs-refresh.md) (5 Dec 2026): new hero and guide pictures, art ahead of features, shorter guides. Radio and vehicles split.
 - [Dense Workshop pages](workshop-dense-pages.md) (8 Dec 2026): picture layouts and the page queue. Draft cards drawn; Companion tab chosen, not built.
 - [Art backlog](art-backlog.md) (6 Nov 2026): every texture and preview the mods ship or still need. Living.
-- [Art backups hand-off](art-backups-handoff.md) (21 Nov 2026): "safe copies" of training sets and style models. Built: kit 1.66.0, Companion 0.42.0.
 - [Art automation and medical equipment](art-automation-and-medical-equipment.md) (4 Nov 2026): split on 17 Nov; links to both halves. Stub.
 - [Background clean-up](background-cleanup.md) (12 Nov 2026): the background AI that clears white from our pictures. Built.
 - [Vehicle paint masks](vehicle-paint-masks.md) (16 Nov 2026): paint by region, repaired by parts, the fleck checker; overlay fit idea. Built.
@@ -396,15 +362,13 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Design progress](design-progress.md) (18 Dec 2026): each record's slices, designed to seen in play. dp-s1 built (kit 1.283.0); dp-s2 to dp-s5 not yet.
 - [Tests that accept themselves](accepting-tests.md) (23 Dec 2026): by proof, or seen often with no fault; TA1 to TA9. Design; waits for its go.
 - [Design handoffs](design-handoffs.md) (19 Dec 2026): a Hand off prompt per slice, and which slices can run together. Design only; cards answered.
-- [D'thorga Companion's own speed](companion-speed.md) (22 Dec 2026): SP1-SP26. Built up to SP19 but for start-up and later; ready runs planned.
+- [D'thorga Companion's own speed](companion-speed.md) (22 Dec 2026): SP1-SP30. Built up to SP19; ready runs and the start planned.
 - [RimWorld modding reference](rimworld-modding-reference.md) (18 Oct 2026): versions, About.xml, load folders, Ludeon's EULA. Reference.
 - [Mod installs](mod-installs.md) (18 Nov 2026): updates, going back, backups, builds and textures; Companion's Mods page.
-- [The AGENTS.md split](agents-split-2026-11-21.md) (21 Nov 2026): where each of the 99 rules went; the root 56 to 14 KB. Built.
 - [Smoke run on a lean profile](smoke-run-design.md) (18 Nov 2026): our mods alone on the quick-test map, spawned and ticked before an install. Design.
 - [Finding: patch XML kept in memory](patch-xml-kept-alive-2026-11-21.md) (21 Nov 2026): 453 MB held via VEF's settings code. Found; nothing changed.
 - [Performance savings](performance-savings.md) (18 Dec 2026): four rounds and the game's lock. Rounds one to three built, some in part; round four listed.
 - [Dev-mode timing and Phobos Scope](timing-and-phobos-scope.md) (20 Dec 2026): Scope's recorder chosen, after ms-s6. Design.
-- [Desktop front end for the Phobos tools](tools-desktop-research.md) (9 Nov 2026): the research behind D'thorga Companion. Research.
 - [Third-party libraries](third-party-libraries-2026-12-06.md) (6 Dec 2026): NTIA P.528, FT8 and SSTV shapes, SSIM, chemistry, Companion. Chosen, not built.
 
 ## Archive
@@ -468,6 +432,4 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [RimPacts patches](archive/rimpacts-patches.md) (2 Nov 2026): the Harrier's load fix, sorties over battles, struck towns' assaults, empty vehicles. Archived.
 - [Visit Settlements patches](archive/visit-settlements-patches.md) (8 Nov 2026): a battle map closed under the player, food drops every tick. Archived.
 - [Mech rechargers that draw real power](archive/mech-recharging-real-power.md) (20 Nov 2026): rechargers draw by the mech's size; off by default. Archived.
-- [Code audit: saves and cost per tick](code-audit-2026-11-11.md) (11 Nov 2026): one save fault, fixed in Framework 0.96.1. Archived.
 - [Crash record: stack overflow](crash-2026-11-09-stack-overflow.md) (9 Nov 2026): Prison Labor's loop, fixed by its author. Archived.
-- [RimWorld 1.7 readiness](rimworld-1.7-readiness.md) (24 Oct 2026): the mod list before the move to 1.7. Archived.

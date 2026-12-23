@@ -91,7 +91,7 @@ The game never says, anywhere, in code or text. It commits only to metres for el
 
 | Anchor | Reasoning | A tile is |
 | --- | --- | --- |
-| A walker at 5 km/h | 3,300 ticks a tile is 1.32 game hours ([map scale research](map-scale-research.md), the radio work's starting point) | 6.6 to 9 km |
+| A walker at 5 km/h | 3,300 ticks a tile is 1.32 game hours ([map scale research](archive/map-scale-research.md), the radio work's starting point) | 6.6 to 9 km |
 | Our vehicles at their own speed | 340 cells a tile at 1 m a cell; a vehicle's speed in cells a second is its speed in metres a second in our drivetrain, and the day's clock runs 86.4 times faster than the action's, so every vehicle covers the same distance per tile whatever its speed | 29.4 km |
 | An Earth-sized planet | 40,075 km round, over 1,271 tiles. Atmosphere Overhaul assumes this throughout (Earth's radius, 6,371 km, in its tile cache†) | 31.5 km |
 

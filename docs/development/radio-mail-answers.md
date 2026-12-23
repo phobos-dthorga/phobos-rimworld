@@ -172,7 +172,7 @@ The agent's first list [A]. "Send again" and today's Write page stay beside them
 | **Your letter, News from us** (between our homes) | **Good news**, plainly. **A promise**: a visit, or goods, by a day. **A request**. **Something for one person**, read to them alone | Mood by name and number, as now, and the promise in the ledger. Kept: a larger mood for longer, and closeness (MA15) |
 | **X needs something** (a home's report) | **It is coming**: loads the caravan or the drop, and promises it. **Not now**: an honest no, a small dip now and none later. **Make do**: advice from whoever knows the work best | Relief at once, then "Arrived 3 days later: 200 steel", and who was glad |
 | **A lesson, a book, drawings to print** | **Thank the teacher** | The teacher's mood when the lesson is studied, and opinion between teacher and learners. "3 people studied it" |
-| **Thank you, We have heard what you did** | **You are welcome**. **One thing in return**: spends a favour | Trust; the favour's result ([help by radio and favours](radio-help-and-favours.md)) |
+| **Thank you, We have heard what you did** | **You are welcome**. **One thing in return**: spends a favour | Trust; the favour's result ([help by radio and favours](archive/radio-help-and-favours.md)) |
 | **About a patient, A letter for a patient** (Care) | **Tell them how it went**, sent by itself after the 3 days if the player allows | The far doctor's or counsellor's trust grows, and their next advice is better. "Tended at 81% where 62% was usual" |
 | **A friend's letter** (Personal) | **Send something with the next one**: a small thing from our stores | Opinion, and the gift named in their answer. The writing stays their own |
 | **A rare station's card, a contest's result** | **Send our card** | [The logbook](radio-logbook-qsl-sstv-morse.md) has cards and awards already; whether they pass through this inbox was **not checked** |
@@ -559,7 +559,7 @@ Leans on the relays ([radio advice and relays, Relays](radio-advice-and-relays.m
 - **[The weather station](weather-station.md#the-instruments)** and **[the satellite planner](satellite-planner.md)**: the chart, neighbours' readings, and a town that asks for a pass.
 - **[How things changed](history-views.md#the-rows)**: the graphs the season's tally sits beside.
 - **[The UI kit](ui-kit-2026-12-06.md)** and **[frameworks to gather](frameworks-to-gather-2026-12-06.md)**: where the shared pictures go.
-- **[Help by radio and favours](radio-help-and-favours.md)**, **[dispatches](faction-dispatches.md)**, **[parachute airdrops](airdrop.md)**, **[field care](farming-soil.md)**, **[vehicle contracts](vehicle-contracts.md)**, **[the logbook and cards](radio-logbook-qsl-sstv-morse.md)**, **[radio menus made clear](radio-menus-clear.md)**: what the replies and new kinds call on.
+- **[Help by radio and favours](archive/radio-help-and-favours.md)**, **[dispatches](faction-dispatches.md)**, **[parachute airdrops](airdrop.md)**, **[field care](farming-soil.md)**, **[vehicle contracts](vehicle-contracts.md)**, **[the logbook and cards](radio-logbook-qsl-sstv-morse.md)**, **[radio menus made clear](radio-menus-clear.md)**: what the replies and new kinds call on.
 
 ## Who chose what
 

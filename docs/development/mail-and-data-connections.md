@@ -328,7 +328,7 @@ the window's figure is what is paid. Payment ahead and credit (by MA14 trust) co
 
 Rows 2130-2133 of the [test list](in-game-test-pass.md). Code: `src/PhobosRadio/Services/TownGoods.cs` (the order, its game component and the
 trade window's patches) and `src/PhobosRadio/UI/Dialog_PhobosTownGoods.cs` (the window). Setting **Order goods from towns**, on. ChatGPT's
-[stock study](settlement-stock-study.md) shaped the goods' handling; its draft words (A column, mostly) became the window, messages and letter.
+[stock study](archive/settlement-stock-study.md) shaped the goods' handling; its draft words (A column, mostly) became the window, messages and letter.
 
 | Piece | As built |
 | --- | --- |

@@ -242,7 +242,7 @@ The owner's cards are 11 to 14 in [the cards as put](#the-cards-as-put).
 - **Cost, as built**: nothing each tick. A search runs only when a colonist found no colonist to help, at most once an hour for a map
   or a convoy (kept 2500 ticks), over the settlements within 100 tiles [A] of factions that would help now, allies first: one relay
   chain search a station end until one reaches (from Radio 0.137.0 one search from every antenna at once, and
-  [HF over the whole planet](radio-hf-planet.md)). A doctor is made at the next look of the colony (60 ticks), never during a stat read.
+  [HF over the whole planet](archive/radio-hf-planet.md)). A doctor is made at the next look of the colony (60 ticks), never during a stat read.
   **To measure with `scripts/perf.py`** when the owner says go.
 - **Not built**: another faction's help with the trade talks; the colony advising other factions in return; calling out an aircraft
   when advice is not enough.
@@ -316,7 +316,7 @@ may be among those heard; it needs nothing new of them, and takes none of their 
 **Leaned on by joint research** ([slice J4](radio-data-links.md#slice-j4-as-built-radio-framework-01680-3-dec-2026), built in 0.168.0):
 a colonist who stays in a town reads papers home through any relays here, as every caravan's call goes; it needs nothing new of them, but **a voice on every hop**.
 
-**Leaned on by help by radio** ([help by radio](radio-help-and-favours.md#help-by-radio)): a town that asked for someone to come can be talked through it
+**Leaned on by help by radio** ([help by radio](archive/radio-help-and-favours.md#help-by-radio)): a town that asked for someone to come can be talked through it
 once any relays here bring its faction into reach by voice; it needs nothing new of them.
 
 **Leaned on by the clearer call menus** ([radio menus made clear](radio-menus-clear.md#repeaters-and-relays), designed 5 Dec 2026,
@@ -352,7 +352,7 @@ nothing new of them; a camp far from home will often need one.
 **Would be leaned on by a radio station** ([design only](radio-broadcast-station.md#callers-come-back-on-the-radios-you-already-have)): a relay repeats the programme onward, for a channel while it is on, and carries a caller home.
 **And by a living region** ([built in 0.199.0](living-region.md#a-each-town-its-own-mix)): with each town on bands of its own, a relay that changes bands is worth more; it needs nothing new of them.
 **Would be leaned on by rescue from a breakdown** ([dispatches](faction-dispatches.md), FD9, 4 Dec 2026): the call for help goes out as any call does, relays included; it needs nothing new of them.
-**Leaned on by HF across the planet** ([how a call finds its way](radio-hf-planet.md#how-a-call-finds-its-way)): a call tries relays
+**Leaned on by HF across the planet** ([how a call finds its way](archive/radio-hf-planet.md#how-a-call-finds-its-way)): a call tries relays
 near home first, now from every antenna at once, then HF straight; it needs nothing new of them.
 **Leaned on by every radio counts** ([how a call finds its way](radio-everywhere.md#how-a-call-finds-its-way)): a vehicle's repeater kit passes
 on calls through every voice radio it carries, and a call to a far town books a satellite's channel when it is made.
@@ -398,10 +398,10 @@ flowchart LR
 
 **Other records that lean on repeaters and relays** (cross-linked both ways, the radio's rule of 28 Nov 2026):
 
-- [Radio between the ground and orbit, and satellites](radio-orbit-and-satellites.md) (Radio 0.100.0, 0.101.0): a home in orbit is a
+- [Radio between the ground and orbit, and satellites](archive/radio-orbit-and-satellites.md) (Radio 0.100.0, 0.101.0): a home in orbit is a
   node like any other, reached straight up through free space; satellites (step 2) are moving repeaters in the same relay search,
   and crosslinks (step 3) let one satellite hand a call to the next. Every hop is still the link budget's to decide.
-- [Talking to orbit: gear](radio-orbit-gear.md) (slice 1, in the game since Radio 0.163.0): satellites are the relays it is for. Its rule that antennas hear by height
+- [Talking to orbit: gear](archive/radio-orbit-gear.md) (slice 1, in the game since Radio 0.163.0): satellites are the relays it is for. Its rule that antennas hear by height
   (SG1) decides each hop between the ground and a satellite, so a satellite relays well only for an antenna that looks up.
   Since slice 2 (0.169.0) a person on a map no station serves can be a way home by themselves, as a dual-band vehicle is for others (`StandingSets`), and is advised through it.
 - [Life on the air](radio-life-on-the-air.md#repeaters-and-relays-where-each-row-leans-on-them): nets that stay one net through a
@@ -442,7 +442,7 @@ flowchart LR
   jamming now reaches calls between tiles at each end, from a jammer on that end's map or an aircraft jamming over its tile, so **a relay
   outside the jammed ground is the way round**: each hop is weighed on its own, and only the hops whose ends are jammed suffer. A relay
   inside it is jammed like any other end.
-- [HF station upgrades: off-grid solar](radio-hf-upgrades.md#off-grid-solar-o) (designed 30 Nov 2026, not built): a station battery and a
+- [HF station upgrades: off-grid solar](archive/radio-hf-upgrades.md#off-grid-solar-o) (designed 30 Nov 2026, not built): a station battery and a
   solar panel let a repeater station keep passing calls on through a blackout, so **a relay site needs no generator**. Digital, like
   Morse, is not carried by relays: they are voice repeaters.
 

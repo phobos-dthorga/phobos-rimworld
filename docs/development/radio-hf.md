@@ -12,7 +12,7 @@ art. HF's skywave in play waits for the owner's first look at the radio's rows (
 ## Read this first
 
 - **The HF station's upgrades, four new antennas and the 80, 15 and 10 m bands** have a record of their own (30 Nov 2026):
-  [radio-hf-upgrades.md](radio-hf-upgrades.md).
+  [radio-hf-upgrades.md](archive/radio-hf-upgrades.md).
 - **HF stands on our own stations and kit** (the owner, 28 Nov 2026: "it doesn't have to RELY on the comms console"): the console
   needing reach is one optional tie (S3, a setting off by default), never what HF is for.
 - **Three things wait on HF**: the comms console needing reach (RT6, the owner's "later, with HF"), factions beyond about 100 tiles,
@@ -376,7 +376,7 @@ Put as cards when the owner asked to "continue the leftovers"; the chosen option
 - **The stronger of the sky and the ground carries the call**; the floor has the sky's noise at each receiver (slice 1).
 - **Settlements have HF** (their radio's bands), so every faction feature that searches for a settlement in reach finds far ones while a
   band is open. The search kept its 100 tiles (3,000 km at HF's scale) until Radio 0.137.0; it is now the
-  [whole planet](radio-hf-planet.md).
+  [whole planet](archive/radio-hf-planet.md).
 - **S3**: a postfix on the game's console list (`Building_CommsConsole.GetCommTargets`), leaving out factions the colony's radio does not
   reach, while the setting is on; off by default.
 - **Cost**: two table look-ups more per HF link weighed, as links are weighed today; nothing per tick.

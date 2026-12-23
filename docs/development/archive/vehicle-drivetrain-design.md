@@ -17,7 +17,7 @@ Framework facts come from [Vehicle Framework mechanics](../vehicle-framework-mec
 - **Vehicle Framework (VF) still decides how fast a vehicle moves.** The drivetrain only lowers that speed when the
   engine's power or the tyres' grip cannot deliver it: a laden two-wheel-drive truck in loose sand. It never applies
   a part's health a second time when VF already feeds that part into MoveSpeed.
-- **Two clocks, on purpose** (agent proposal; from our [map scale research](../map-scale-research.md)). Speed uses the
+- **Two clocks, on purpose** (agent proposal; from our [map scale research](map-scale-research.md)). Speed uses the
   **action clock**: 60 ticks are one second and a cell is one metre, so MoveSpeed 10 is 36 km/h. Energy, fuel and heat
   use the **day clock**: 2,500 ticks are one hour, the clock VF's fuel rates and the systems service already use.
 - **Nothing new is saved.** Gear and rpm are derived each sample and rebuilt after a load (the systems design's rule:

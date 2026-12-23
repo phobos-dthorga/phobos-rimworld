@@ -6,7 +6,7 @@ beams up, and the tracking beam waits for its pictures ([talking to orbit](radio
 
 The owner, 1 Dec 2026, after the agent's list of next steps: **"Let's do the following: EME off orbital objects; SSTV picture swaps with
 procedural generation where appropriate; Pirate and propaganda stations for those with Ideology"** [O]. Answered by card the same night
-[O]: a bounce carries **contacts, requests and colony links**; SSTV pictures are **places, portraits and map shots**; a received picture goes
+[O]: ../a bounce carries **contacts, requests and colony links**; SSTV pictures are **places, portraits and map shots**; a received picture goes
 **to an album, and a favourite can be printed and framed**; propaganda makes **certainty drift, with its own setting, on**.
 
 Every figure is the agent's, authored [A], unless marked [O] or sourced. The radio's rules apply (`src/PhobosRadio/AGENTS.md`): one link
@@ -125,7 +125,7 @@ moods, the Log. **Risk**: **moderate** (certainty slowly lost, seen in the Log a
   rules' 1% times (1.5 − certainty) [A], through the game's own `OffsetCertainty`.
 - **PP3**: jamming at the colonist's own cell (the radio's built check for calls out, `JammedCalls.Jammed`).
 - **PP4**: our broadcast evening that day (RN12) means nobody of ours loses certainty to it; a listener of our ideoligion who hears our
-  broadcast on a day a foreign station is on the air gains 2% [A]. [A whole radio station](radio-broadcast-station.md) (design only) would answer it all evening.
+  broadcast on a day a foreign station is on the air gains 2% [A]. [A whole radio station](../radio-broadcast-station.md) (design only) would answer it all evening.
 - **PP5**: a pirate station logged on evenings with a Yagi among the colony's buildings counts a night; at three, the game's outpost site
   (held by the faction, labelled as its pirate station) is placed 2 to 6 tiles from its settlement. When the site is gone (taken or
   left), the faction is off the air for 60 days. Test rows 945 to 947.

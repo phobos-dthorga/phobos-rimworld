@@ -48,7 +48,7 @@ The person at the screen asks a question about their game and gets an answer the
 picture says it better, without typing a command or reading a Markdown table. The owner reads fast, finds dense text
 hard, and has unreliable fine motor control, so: the answer comes first, controls are big, nothing needs a drag or
 appears only on hover, and everything is reachable from the keyboard
-([player language](player-language.md)).
+([player language](../player-language.md)).
 
 It is not a replacement for the command line. Agent sessions keep calling the tools as they do today; the program and
 the sessions run the same code, so both always get the same answer. A "copy as command" button on every view lets the
@@ -92,7 +92,7 @@ vehicle schema check; they would gain `--json` when they are first shown in the 
 
 ## What each behaviour does to the person
 
-The project's rule ([AGENTS.md](../../AGENTS.md)): a behaviour says what it lets the person do, what it stops them doing,
+The project's rule ([AGENTS.md](../../../AGENTS.md)): a behaviour says what it lets the person do, what it stops them doing,
 and how it changes the way they do things, before it is built.
 
 | Behaviour | What it lets them do | What it stops them doing | How it changes the way they work |
@@ -114,7 +114,7 @@ What it means for the design (agent's reading, owner to revise):
   core. The tool manifest says which game each command belongs to, so a new game appears when its adapter does.
 - **A game with no adapter still gets a home page** from what needs no game knowledge: its repository, recent commits, open
   work, changelogs and any Steam Workshop items. Saves and logs arrive with the adapter.
-- **The kit's game adapter contract now has a reason to exist** (row T10 in [outstanding work](outstanding-work.md), waiting
+- **The kit's game adapter contract now has a reason to exist** (row T10 in [outstanding work](../outstanding-work.md), waiting
   for a second adapter). Its shape is still decided when the second game is added, not guessed from one.
 - **Republic Observatory and OnAir WyrmGrid stay separate programs** (agent lean, below). Each is large, finished in its
   own right and has its own identity; the home page for that game can open them.
@@ -222,7 +222,7 @@ serves. **None of it is built this round**; each goes to phobos-modkit under its
 | **`planet` gives longitude and latitude** once the orientation is verified | `query-save planet` can then print the game's own coordinates for a tile | A verified figure, labelled |
 
 **phobos-rimworld: the content.** The project-only scripts stay here and gain `--json` through the report model when
-the program first shows them. Rules for the program's wording would extend [player language](player-language.md) or get
+the program first shows them. Rules for the program's wording would extend [player language](../player-language.md) or get
 a sibling, since that guide covers in-game text and READMEs, not a tool.
 
 ```mermaid

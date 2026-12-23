@@ -2,12 +2,12 @@
 
 **Status (26 Nov 2026):** built in D'thorga Framework 0.300.0.
 
-How engines work now: [systems/engines-and-drivetrain.md](systems/engines-and-drivetrain.md). This record keeps the design and its reasons.
+How engines work now: [systems/engines-and-drivetrain.md](../systems/engines-and-drivetrain.md). This record keeps the design and its reasons.
 
 ## Read this first
 
 - **The owner's question (25 Nov 2026):** the A-10, the Frogfoot, the Cherokee and other aircraft had no plumbing beneath them when parked.
-  That was the rule working: a vehicle lays plumbing only when it takes water ([network-underlays.md](archive/network-underlays.md)), and
+  That was the rule working: a vehicle lays plumbing only when it takes water ([network-underlays.md](network-underlays.md)), and
   a gas turbine has no water cooling. The owner asked whether turbines take water. Water injection is real on only a few engines (the
   Harrier's, already modelled), **but every turbine gets a compressor wash**. The owner chose to model it (question card, 25 Nov 2026).
 - **What it changes for the player:** every turbine vehicle (jets, helicopters, the Osprey, the Abrams) now takes water, so it **lays

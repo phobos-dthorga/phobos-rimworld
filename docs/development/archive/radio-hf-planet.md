@@ -70,7 +70,7 @@ flowchart TD
 - **A near, clean line is kept** [A] even when a far one is stronger: nothing sounds better than clean, and help from near comes sooner.
 - **Signals are never added together.** Each call goes through the one antenna that serves it best, as before.
 - **Relays carry only the near search.** They are VHF and UHF repeaters
-  ([how relays work](radio-advice-and-relays.md#relays)); this needs nothing new of them, except that their search now starts from
+  ([how relays work](../radio-advice-and-relays.md#relays)); this needs nothing new of them, except that their search now starts from
   every antenna at once.
 
 ## The beam
@@ -213,4 +213,4 @@ Each as it was designed, then as it was built. Figures are the agent's [A].
 
 - **Outside the game**: `HfSearchRuleTests` (the bound holds, the search misses nothing), `test_ticking_comps_tick.py` (nothing of ours
   waits for a tick it never gets; it also found the shower trailer's water heater, D'thorga Framework 0.402.1).
-- **In the game**: rows 990 to 999 and, now that the beam turns, 893 of the [in-game list](in-game-test-pass.md).
+- **In the game**: rows 990 to 999 and, now that the beam turns, 893 of the [in-game list](../in-game-test-pass.md).

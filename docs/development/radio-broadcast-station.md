@@ -289,7 +289,7 @@ Where this record's own rows stand in that order: **On the air** is slice 3, **T
 - **[Life on the air](radio-life-on-the-air.md#rn12-broadcast-evenings-0800)** (RN12): the first rung.
 - **[Everyday radio](radio-everyday-and-radar.md#ideas-recreation-recorded-only)** (RE2, RE6) and **[ties with other mods](radio-ties-with-other-mods.md#the-rows)** (RT17): the receivers.
 - **[Radio advice and relays](radio-advice-and-relays.md#relays)**: a relay repeats the programme onward, and carries a caller home. It needs of them a place for a one-way programme, which takes a channel on the relay while it is on.
-- **[Propaganda](radio-eme-sstv-propaganda.md#3-pirate-and-propaganda-stations-ideology)** (PP4): a station on all evening answers it, as RN12 does now.
+- **[Propaganda](archive/radio-eme-sstv-propaganda.md#3-pirate-and-propaganda-stations-ideology)** (PP4): a station on all evening answers it, as RN12 does now.
 - **[The radio's upgrades](radio-upgrades-review.md#the-rows)** (RU22, RU23): the subpersona, and passive radar's best friend.
 - **[Care, friends and frenemies by mail](radio-care-mail.md#c-tapes-the-shelf-the-wallet-and-the-recorder-step-2)** (design approved 5 Dec 2026): the tape, its shelf, its wear and its copies (BR25 to BR27, BR30, BR31) are built there first, in the Framework, for this station to use.
 - **[Mail that answers back](radio-mail-answers.md#c-the-new-features-in-the-mail)** (7 Dec 2026, design only): fan mail, a song asked for and a dedication, answered on the air with the audience as the result (MA36); it waits for slice 3 here.

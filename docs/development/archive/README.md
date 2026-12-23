@@ -178,3 +178,47 @@ Archived on 24 Nov 2026; how they work now: [Patches](../systems/patches.md).
 - [Visit Settlements patches](visit-settlements-patches.md) (8 Nov 2026): a battle map closed under the player, food drops every
   tick.
 - [Mech rechargers that draw real power](mech-recharging-real-power.md) (20 Nov 2026): rechargers draw by the mech's size.
+
+## Finished records, archived on 23 Dec 2026
+
+Archived in the documentation clean-up of 23 Dec 2026 (the owner's choice by card: "Archive the finished ones"): records whose
+work is all built or decided, and dated one-offs whose work is done. Each keeps its last status line.
+
+- [The AGENTS.md split](agents-split-2026-11-21.md) (21 Nov 2026): where each of the 99 rules went; the root 56 to 14 KB. Built.
+- [Art backups hand-off](art-backups-handoff.md) (21 Nov 2026): "safe copies" of training sets and style models. Built: kit 1.66.0, Companion 0.42.0.
+- [Water in bed](bed-water.md) (3 Dec 2026): nutrient paste drippers and feeding tubes give water from Dubs' plumbing.
+- [Code audit: saves and cost per tick](code-audit-2026-11-11.md) (11 Nov 2026): one save fault, fixed in Framework 0.96.1. Archived.
+- [Compressor wash](compressor-wash.md) (26 Nov 2026): a turbine's compressor fouls as it runs and a water wash clears it.
+- [The computers kit's figures against the real world](computers-kit-sources.md) (12 Dec 2026): the figures against named sources. Research note.
+- [What four new mods teach us](four-mods-study-2026-11-21.md) (21 Nov 2026): Farm and Ranch, Moving Parts, Realistic Rain; LM1 to LM11. LM1, LM2 building.
+- [Hidden buttons sweep](hidden-buttons-sweep-2026-12-06.md) (6 Dec 2026): every hidden button, greyed out or kept hidden on the owner's cards.
+- [Identity: keepsakes and duplicates](identity-keepsakes-and-duplicates.md) (5 Dec 2026): effects kept on request; Anomaly's duplicates. All built.
+- [Image routes research](image-routes-research.md) (19 Oct to 8 Nov 2026): first routes, view-angle models, paid services compared. Research.
+- [One launch kit](launch-kit.md) (12 Dec 2026): one look and drawer for every missile and rocket, learning from DMS's launches; LK1-LK10. Built.
+- [Map scale research](map-scale-research.md) (19 Oct 2026): what a cell and a world tile measure, and why 1 m per cell. Research.
+- [The nearest helper goes](nearest-helper-goes.md) (2 Dec 2026): far colonists leave a patient to someone nearer. Built Medical 0.42.0.
+- [Per-engine realism](per-engine-realism.md) (23 Nov 2026): power by engine health, yaw, matched axles, wear per engine. Step 1 built.
+- [Radiation from other nuclear and antimatter weapons](radiation-bursts.md) (27 Nov 2026): IRBM, Legion, antigrain, boiler, Rimatomics.
+- [Contests and DX expeditions](radio-contests-and-expeditions.md) (1 Dec 2026): the owner's five cards; DX expeditions (0.118.0) and contests (0.119.0) built.
+- [Orbit bounce, SSTV, propaganda](radio-eme-sstv-propaganda.md) (1 Dec 2026): the owner's three of 1 Dec; all built (0.132.0 to 0.134.0).
+- [Help by radio, and favours owed](radio-help-and-favours.md) (3 Dec 2026): a third answer to a town, and free traders. Built.
+- [HF across the planet](radio-hf-planet.md) (2 Dec 2026): every faction by HF, Morse, main stations, regular calls, parleys. Built (0.138.0).
+- [HF station upgrades, new antennas and three more bands](radio-hf-upgrades.md) (30 Nov 2026): the owner's 12 cards; slice A built (0.86.0), B to G designed.
+- [Radio to orbit and satellites](radio-orbit-and-satellites.md) (30 Nov 2026): links to orbit (0.100.0), satellites and crosslinks (0.101.0).
+- [Talking to orbit: gear](radio-orbit-gear.md) (3 Dec 2026): sky antennas, sets, satellites. All five slices built (0.163.0 to 0.183.0).
+- [QSL cards, worked out](radio-qsl-cards.md) (28 Nov 2026): callsigns, grid locators, notes; a drawn front and back. Built (0.58.0, 0.59.0).
+- [Research gates audit](research-gates-audit-2026-11-17.md) (17 Nov 2026): what is gated and what is not; proposals R1 to R9. Built, bar R5 and R7.
+- [RimWorld 1.7 readiness](rimworld-1.7-readiness.md) (24 Oct 2026): the mod list before the move to 1.7. Archived.
+- [Settlement stock](settlement-stock-study.md) (8 Dec 2026): restocking, held goods and the trade window for MD17. Research only.
+- [Steam and diesel-electric](steam-and-diesel-electric-research.md) (8 Nov 2026): boilers, shunters' ratings, engine-out precedents. Research.
+- [Desktop front end for the Phobos tools](tools-desktop-research.md) (9 Nov 2026): the research behind D'thorga Companion. Research.
+- [Refuelling from cargo](vehicle-cargo-refuel.md) (18 Nov 2026): caravans top up from their cans; aircraft set down on the way.
+- [A chip detector](vehicle-chip-detector.md) (28 Nov 2026): a lamp for metal in the oil, before a breakdown, CD1 to CD7. Built.
+- [Vehicles' visual effects](vehicle-effects.md) (26 Nov 2026): faults' signs, exhaust, dust, ruts, downwash. Slice 1 built.
+- [Vehicle figures](vehicle-figures-research.md) (8 Nov 2026): sourced engine, gearbox and weight figures for named vehicles. Research.
+- [A fuel filter that clogs](vehicle-fuel-filter.md) (28 Nov 2026): clogging by fuel burned and dirty fuel, FF1 to FF7. Built.
+- [The vehicle tabs](vehicle-tabs-design.md) (8 Nov 2026): the Dashboard, Systems and Health tabs and their history graphs. Built.
+- [Traps and vehicles](vehicle-traps.md) (21 Nov 2026): your vehicles pass over your traps when you did not send them; a setting. Built 0.213.0.
+- [The turbocharger as a part and a system](vehicle-turbocharger.md) (26 Nov 2026): its part, readings, wear and failure.
+- [Working boats slice 2a hand-off](working-boats-2a-handoff.md) (10 Dec 2026): slice 2a from her name (WB58); done as far as passage (Framework 0.600.0).
+- [Working boats hand-off](working-boats-handoff.md) (10 Dec 2026): the rest of slice 1, in order; done, all four built (Framework 0.586.0 to 0.589.0).

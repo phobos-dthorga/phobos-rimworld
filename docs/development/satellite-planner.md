@@ -111,7 +111,7 @@ player owns is lost or harmed, so no setting [A]; the letter (SPL4) and the plan
   the hold clears (Radio 0.537.0, Framework 0.846.0).
 
 - **[Mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X38: a device's page says when the next pass gives it a way home.
-- [Radio to orbit and satellites](radio-orbit-and-satellites.md): the orbit rule, the silo, ageing.
-- [Talking to orbit: gear](radio-orbit-gear.md) and [data over the radio](radio-data-links.md): what each satellite carries.
+- [Radio to orbit and satellites](archive/radio-orbit-and-satellites.md): the orbit rule, the silo, ageing.
+- [Talking to orbit: gear](archive/radio-orbit-gear.md) and [data over the radio](radio-data-links.md): what each satellite carries.
 - [Radio advice and relays](radio-advice-and-relays.md#relays): satellites are relays; this record needs nothing new from them, only
   their cover through the day.

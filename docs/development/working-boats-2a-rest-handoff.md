@@ -2,7 +2,7 @@
 
 **Status (10 Dec 2026):** a hand-off for the next session: its seven tasks are not built, and of how passage looks only #2 is. What they stand on is built and pushed:
 her name and port (WB58, Framework 0.590.0), the harbourmaster's ledger (WB59, 0.592.0), ships that call (WB48 and WB49, 0.595.0), passage by
-sea (WB18, 0.599.0) and passage drawn as a boat (0.600.0). [The first 2a hand-off](working-boats-2a-handoff.md) is done. The design is
+sea (WB18, 0.599.0) and passage drawn as a boat (0.600.0). [The first 2a hand-off](archive/working-boats-2a-handoff.md) is done. The design is
 [working-boats.md](working-boats.md); this page says what to do next, in what order, and what to know first.
 
 From the phobos-rimworld session that built those. **The owner asked for it** (10 Dec 2026): "a handoff for the next allotment of work would be
