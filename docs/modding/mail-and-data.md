@@ -537,7 +537,7 @@ PhobosTape tape = PhobosTape.Make(MyDefOf.MyMod_Sermon, "MyMod|" + speaker.Thing
 | How fresh a recording is | `TapeWear.Worth(tape.Key)`, 1 for fresh and never under 0.2 |
 | A book nobody should read, of your own | Implement `IPhobosNotRead` on its class |
 
-- **A giver that throws** is named once in the log and not asked again. The rest of the window goes on.
+- **An action or menu line that throws** is named once in the log and left out until the game is started again. The rest of the window goes on.
 - **The voice of somebody who has died** (`tape.SpeakerDied`) is never played by itself unless your worker's `PlaysByItself` says otherwise. Leave it so.
 
 ### A shelf for hundreds of books

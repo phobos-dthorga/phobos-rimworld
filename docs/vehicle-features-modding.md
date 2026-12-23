@@ -45,7 +45,7 @@ already has one keeps its own and gets no second.
 | `CompProperties_PhobosMechLink` | A vehicle with the `RemoteKitMount` part role | No. |
 | `CompProperties_PhobosRoute` | A vehicle with the `RouteKitMount` part role | No. |
 | `CompProperties_PhobosSupplyRun` | A land vehicle with the `RouteKitMount` part role | Only for a vehicle that has no such role. |
-| `CompProperties_PhobosRound` | A vehicle with `CompProperties_PhobosFlight` whose `onlyInDrops` is false | No. |
+| `CompProperties_PhobosRound` | A vehicle with a loadout and `CompProperties_PhobosFlight` whose `onlyInDrops` is false | No. |
 | `CompProperties_PhobosSmoke` | A vehicle whose turrets, or whose upgrade tree's turrets, carry `PhobosSmokeDischargerExtension` | No. |
 | `CompProperties_PhobosBayTrip` | Every land vehicle with a loadout, trailers apart | No. |
 | `CompProperties_PhobosFireFighting` | Every vehicle with a loadout, trailers apart | No. |
@@ -1341,7 +1341,7 @@ Another author's aircraft with its own airdrop mode, from `mods/PhobosVehicles/M
 | `heaviestPlatformKg` | The heaviest vehicle it may drop on a platform, kilograms (9000). |
 | `holdComps` | Other mods' comps, by full type name, whose held vehicles are its hold; read by name, so no reference to that mod is needed (empty). |
 | `crewRoles` | Keys of seats whose people never jump, for a crew station Vehicle Framework sees as a plain seat (empty). The C-130's is `Loadmaster`. |
-| `onlyWithStockSetting` | Another author's aircraft: it drops on ours only with the player's setting on (false). |
+| `onlyWithStockSetting` | Another author's aircraft: it drops on ours only with the player's **Other authors' aircraft use D'thorga airdrops** on (false). On `CompProperties_PhobosFlight` the same name follows another setting. |
 | `stockModeComp` | Another author's own airdrop mode, replaced by ours while the setting is on: the comp's full type name (none: ours is offered beside the aircraft's other arrivals). |
 | `stockModeField` | That comp's field holding the mode (`mode`). |
 | `stockModeValue` | The value of that field meaning "airdrop" (`Airdrop`). |
@@ -1669,7 +1669,7 @@ refuelled with no one attending and mechanics work on it faster.
   allows) and, for power, a `CompPowerTrader`; with power off, the pump stops. A `Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades`
   lets the faster-pump upgrade raise `pumpPerHour`. The shipped bay is also a `Building_Storage` with `tickerType` Rare.
 - The shipped `PhobosVehicles_DepotBay` in `mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems/Stations.xml`
-  is the worked example; it writes `<li Class="Phobos.VehicleSystems.CompProperties_PhobosDepotBay" />` and keeps the defaults.
+  is the worked example (an old name: it ships with D'thorga Framework and needs no other mod of ours); it writes `<li Class="Phobos.VehicleSystems.CompProperties_PhobosDepotBay" />` and keeps the defaults.
 
 | Field | What it does (default) |
 | --- | --- |
@@ -1711,7 +1711,7 @@ with its charging cable fitted (a building upgrade), it also charges electric ve
 - **It works only as yard equipment**: the building needs `PhobosYardEquipmentExtension`, and must stand in or touch a service yard zone
   that has a dyno. It needs a `CompProperties_Refuelable` for its tank and `tickerType` Rare; a `CompPowerTrader` is optional (without one
   it never stops for power). The charging cable needs `CompProperties_PhobosBuildingUpgrades`.
-- Worked example: `PhobosVehicles_FuelPump` in `ServiceYard.xml` beside `Stations.xml`.
+- Worked example: `PhobosVehicles_FuelPump` in `ServiceYard.xml` beside `Stations.xml` (D'thorga Framework's, whatever its name says).
 
 | Field | What it does (default) |
 | --- | --- |

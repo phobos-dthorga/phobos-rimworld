@@ -1,6 +1,6 @@
 # Lines that looked wrong in the documentation clean-up of 23 Dec 2026
 
-**Status (23 Dec 2026):** a work list; checked against the code row by row since, and a row leaves when it is dealt with. 37 rows.
+**Status (23 Dec 2026):** a work list; checked against the code row by row since, and a row leaves when it is dealt with. 19 rows.
 
 While the pages were tightened ([the clean-up](docs-clean-up.md)), these places were noticed where a page disagrees with itself or
 with another page, or says something a reader could not follow. Each was left exactly as written.
@@ -17,28 +17,10 @@ with another page, or says something a reader could not follow. Each was left ex
 | Page | Where | What looks wrong |
 | --- | --- | --- |
 
-## Modder pages (18)
+## Modder pages (0)
 
 | Page | Where | What looks wrong |
 | --- | --- | --- |
-| `docs/modding/radio-framework.md` | Defs to extend, "An antenna that looks up" | Hearing by height is on "unless the player's data speed is *One speed*", then "the rule is always on" |
-| `docs/modding/radio-framework.md` | "How a town's researcher writes" | "With it come `first`, `favour`, `stood` and `ours`" does not say whether these are rule-pack parts or facts a line may ask |
-| `docs/modding/radio-framework.md` | Rebuilding | Tells the reader to run `scripts/deploy.py`; fine for a modder, but the rules say the owner builds in D'thorga Companion |
-| `docs/modding/radio-framework.md` | Far future's upgrades | `subpersonaOperator` and `laserHead` have no line on what they do |
-| `docs/modding/world-lines.md` | gotchas | "needs a `mendCost`, for the same reason", but the bullet before gives a different reason |
-| `docs/vehicle-features-modding.md` | "What D'thorga Framework adds by itself" against "Rounds between places" | The table gives `CompProperties_PhobosRound` to any flying vehicle not `onlyInDrops`; the section adds "when the aircraft has a loadout" |
-| `docs/vehicle-features-modding.md` | Depot bay, Dyno bay, Service yard fuel pump | `PhobosVehicles_DepotBay` and `PhobosVehicles_FuelPump` ship in D'thorga Framework's folder, while the page warns `PhobosVehicles_...` names belong to D'thorga Vehicles |
-| `docs/vehicle-features-modding.md` | `onlyWithStockSetting` | One field name answers to two different player settings (airdrops; stock helicopters over the map) |
-| `docs/modding/mail-and-data.md` | When something goes wrong against Tapes | A worker that throws "rests until a save is loaded again"; a tapes giver that throws is "not asked again" |
-| `docs/framework-modding.md` | Radiation bursts, `falloutPattern` row | No default in brackets, unlike every other row |
-| `docs/framework-modding.md` | Standby power | "no shipped Def uses the extension yet" may have aged |
-| `docs/framework-modding.md` | Shared helpers, `Environment/HeldTemperature` | "the mod that holds the Harmony reference" names no mod, though the core now carries Harmony |
-| `docs/vehicle-systems-modding.md` | Schematic pages | "Our one page, `PhobosVehicleSchematic_PistonLand`" is followed by land and boat piston pages and turboshaft and turbofan pages |
-| `docs/vehicle-systems-modding.md` | Loadout fields, `fittedOnOlderSaves` | An added entry reaches a vehicle "once, whether it fitted or found no room", yet "a vehicle with no bay for it gets it once a bay is added" |
-| `docs/vehicle-systems-modding.md` | Aircraft loadout's name | `PhobosVehicleLoadoutAircraft` under Avionics, `PhobosVehicleLoadout_Aircraft` in the Grit table |
-| `docs/vehicle-systems-modding.md` | Loadout fields, `noHitch` | "A trailer gets none anyway. The shipped trailer loadout sets it." |
-| `docs/vehicle-systems-modding.md` | Shaft loads table, `inputs` row | Its link text is "Inputs" but its target is `#a-system-of-your-own` |
-| `docs/vehicle-systems-modding.md` | Dev action names | Short names in "Dev actions", long names elsewhere; "give a part condition" and "fit now" are not in the Dev actions list |
 
 ## Mod READMEs (7)
 

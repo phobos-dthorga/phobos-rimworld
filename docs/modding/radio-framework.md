@@ -107,8 +107,8 @@ figures the radio reads. `Common/Defs/Radio/Upgrades.xml` has ours.
 - `arrayDbi` and `arrayNullDb`: a beam on every caller, and how far down noise and jammers go, on an antenna with ordinary VHF or UHF bands.
 - `coldCoils` (1): on a shortened dipole. Give it `gainDbi` too.
 - `preampCoolingDb`: taken off an antenna preamplifier's noise figure.
-- `laserHead` (1): on a microwave dish.
-- `subpersonaOperator` (1): on a station.
+- `laserHead` (1): on a microwave dish. Its links go by light while the air lets it through ("A laser on a dish", below).
+- `subpersonaOperator` (1): on a station. A subpersona keeps the radio watch when nobody does, and wakes somebody for what matters.
 - **`extraWatts`**, on any of our stations, dishes or antennas: what it draws while fitted. An antenna's comes up the coax from its station.
 - **A call of your own**: `RadioWatch.Hear(..., matters: true)` lets a subpersona wake somebody for it. `RadioWatch.Reaches(map, matters)` is for what no one calls in person.
 
@@ -236,8 +236,8 @@ figures the radio reads. `Common/Defs/Radio/Upgrades.xml` has ours.
 
 - **How a town's researcher writes** is a `Phobos.Radio.JointMannerDef`: a `label`, a `commonality`, and `words`, a rule pack. The Def's summary in the source lists the round's facts (`[project]`, `[colonist]` and others) and what a line may ask about them (`trust==2`, `slow==true`).
   - **The parts it needs**: `opening`, `remark` and `closing`, with six openings and six closings for each trust; and `hello` (they write first), `quiet` (they ask whether anybody is there; it may use `[time]`) and `shut` (they close the file), three lines of each at least.
-  - With them come `first` (they ask of their own accord), `favour` (thanks for that), `stood` and `ours` (figures that did not agree: let stand, or the colony's were right).
-  - A line may ask `way==mail`, `way==voice` or `way==road` (how the round went), `elder==true`, and `hasVisitor==true` with the fact `[visitor]` (who sat with them).
+  - A line may ask, as `first==true`: `first` (they ask of their own accord), `favour` (thanks for that), `stood` and `ours` (figures that did not agree: let stand, or the colony's were right).
+  - It may also ask `way==mail`, `way==voice` or `way==road` (how the round went), `elder==true`, and `hasVisitor==true` with the fact `[visitor]` (who sat with them).
   - **A line that speaks of satellites must ask `sky==true`** (it came by mail, and a satellite carried it), and one that speaks of a station or an operator `elder==false`.
   - **A line that speaks of notes or papers must ask `notes==true`**: a letter may bring no notes, only thanks.
   - `elder` keeps a manner to towns with no radio, whose researchers have no other.

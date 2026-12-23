@@ -91,7 +91,7 @@ Without `Inherit="False"` a list adds to the parent's; with it, it replaces it. 
 | `cabin` | `closed` (default true): a closed cab shelters everyone aboard, and the Cabin system gives it a temperature. `climateControl` (false): automatic climate control holds the cab near a set temperature (see [Climate control](#climate-control)). A vehicle overrides either with a `Phobos.VehicleSystems.PhobosVehicleCabinExtension` on its VehicleDef (`closed` false for motorcycles and open boats). A ground vehicle whose author marked every seat exposed counts as open unless an extension says otherwise; aircraft are left out, as their exposed seats sit under a canopy. A closed cab gets the glass part. |
 | `glass` | The glass's kind: `Ordinary` (default), `Armoured`, `VisionBlocks`, or `Windscreen`: a windscreen alone on an open vehicle, which still gets the glass part, reaches its open front seats with splinters and takes one laminated pane to re-glaze. A VehicleDef's `PhobosFittedEquipmentExtension` sets it for one design. |
 | `empHardening` | The vehicle's class, for EMP and for everything that asks whether it is military: `ByClass` (default), `Civilian`, `Military` or `Mechanical`. See [Vehicle class and EMP hardening](#vehicle-class-and-emp-hardening). |
-| `noHitch` | The loadout's land vehicles get no hitch, for a design that should never tow (false). A trailer gets none anyway. The shipped trailer loadout sets it. See the features page, [Hitches, couplings and trailers](vehicle-features-modding.md#hitches-couplings-and-trailers). |
+| `noHitch` | The loadout's land vehicles get no hitch, for a design that should never tow (false). A trailer gets none, whether this is set or not. See the features page, [Hitches, couplings and trailers](vehicle-features-modding.md#hitches-couplings-and-trailers). |
 | `drivetrain` | The engine and drivetrain: a `def` (a `PhobosVehicleDrivetrainDef`) and an optional `set` of overrides (`kilowattsPerTonne`, `drivenShare`, `wheelRadius`, `dragArea`, `kilogramsPerVehicleMass`, `emptyKilograms`, `fuelKilogramsFull`, `idleFuelShare`, `efficiency`). See [Engines and drivetrains](#engines-and-drivetrains). |
 | `flightProfile` | An aircraft's `PhobosVehicleFlightProfileDef`: its phases and what each asks of the engines. |
 | `avionics` | An aircraft's instruments, sensors and defences, and how it looks to an air defence. See [Avionics](#avionics). |
@@ -109,7 +109,7 @@ Without `Inherit="False"` a list adds to the parent's; with it, it replaces it. 
 | `loads` | Electrical consumers, each with a `name` (unique in the loadout), `amps` and a `when`. See [Electrical loads](#electrical-loads) for every field, the shedding order and keeping the start. |
 | `factoryFittings` | Fittings every vehicle of the loadout leaves the factory with: each given once, free, on the first free part it suits, to new vehicles and ones already in a save, and remembered by name so one the player takes off stays off. A child adds to its parent's list. Use `MayRequire` for another mod's fitting, as the aircraft loadout does for the Radio Framework's aviation radio. |
 | `factoryFittingsMilitary` | The same, only for a vehicle that counts as military: armed, or a loadout whose `empHardening` is military. |
-| `fittedOnOlderSaves` | Fittings given once, free, on the first free part each suits, to a vehicle from an older save, so it keeps what its loadout no longer starts with (empty). For an aircraft that starts as a plainer version: the Harrier lists its night sight and radar (`Mods/HarrierVtol/Defs/Loadouts_Harrier.xml`). A vehicle made after an entry is listed is given none. **Each vehicle remembers, per fitting, which entries it has had** (by Def name, as `factoryFittings` are), so an entry you add later reaches every vehicle already made, once, whether it fitted or found no room; a vehicle with no bay for it gets it once a bay is added. For a fitting every vehicle should have, new or saved, use `factoryFittings`. |
+| `fittedOnOlderSaves` | Fittings given once, free, on the first free part each suits, to a vehicle from an older save, so it keeps what its loadout no longer starts with (empty). For an aircraft that starts as a plainer version: the Harrier lists its night sight and radar (`Mods/HarrierVtol/Defs/Loadouts_Harrier.xml`). A vehicle made after an entry is listed is given none. **Each vehicle remembers, per fitting, which entries it has had** (by Def name, as `factoryFittings` are), so an entry you add later reaches every vehicle already made, once, whether it fitted or found every bay for it taken. A vehicle with no such bay at all is not marked as given, so it gets it once a bay is added. For a fitting every vehicle should have, new or saved, use `factoryFittings`. |
 
 ### Part roles
 
@@ -362,7 +362,7 @@ crew oxygen, and how it looks to another mod's air defence.
 **Gotchas first:**
 
 - **Write it once on the aircraft's loadout; a child loadout names only what differs.** The shipped aircraft loadout
-  (`PhobosVehicleLoadoutAircraft`) has an empty `<avionics />`, so a child inherits the defaults.
+  (`ParentName="PhobosVehicleLoadoutAircraft"`; its defName is `PhobosVehicleLoadout_Aircraft`) has an empty `<avionics />`, so a child inherits the defaults.
 - **The capabilities reach the systems only through `PhobosVehicleSystem_Avionics`**, the system that takes the fit. The aircraft loadout
   lists it; **a loadout that writes `<systems Inherit="False">` must list it again**, or nothing it carries works.
 - **The avionics draw comes from two loads with `ampsFromAvionics`** (`avionics`, `Essential`, never shed; `missionAvionics`, `Other`,
@@ -861,7 +861,8 @@ instance.
 
 ## Dev actions
 
-With dev mode on, the debug actions menu's D'thorga category holds these, for the selected vehicles:
+With dev mode on, the debug actions menu's D'thorga category holds these, for the selected vehicles. In the menu each name starts
+with **Vehicle systems:**.
 
 | Action | What it does |
 | --- | --- |
@@ -870,6 +871,8 @@ With dev mode on, the debug actions menu's D'thorga category holds these, for th
 | **request a service**, **toggle a load**, **flatten the battery**, **give a jump-start kit** | As named. |
 | **give a booster pack** | Full, one start left, or flat. |
 | **remove from this colony** | The sweep before removing the mod. |
+| **give a part condition** | Any condition on the selected vehicle's part of a role. |
+| **fit now (no materials or work)** | Any fitting the selected vehicle can take, at once. |
 | **hit a part** | A 20-point hit on a role's first part through Vehicle Framework's own damage path, which Combat Extended replaces, so part-hit rules can be checked under both. |
 | **log part health memory** | What the systems last saw of each part's health. |
 | **explode the boiler now** | Runs a system's explosion effect whatever the player's setting, after a confirmation. **Destructive.** |
@@ -1669,7 +1672,7 @@ they carry, each part tinted by its reading and its health. The player opens it 
 Engineer display modes, on their own vehicles.
 
 A page is a `PhobosVehicleSchematicDef`, and one serves every vehicle of a kind: a node whose role or system the vehicle lacks is
-left out, with its pipes. Our one page, `PhobosVehicleSchematic_PistonLand` (`Schematics.xml`), trimmed to two nodes and a pipe;
+left out, with its pipes. Our page for land vehicles with piston engines, `PhobosVehicleSchematic_PistonLand` (`Schematics.xml`), trimmed to two nodes and a pipe;
 its layout is authored:
 
 ```xml
@@ -1771,7 +1774,7 @@ Systems tab lists it. The alternator is not a Def: it is worked out from the ele
 | `baseline` | Part of the standing set the engine's rated power already includes (false): counted in the fuel at a cruise, so a cruise still burns the author's rate, and it takes nothing from driving. |
 | `available` | A [condition](#conditions): whether this vehicle has it at all (none: every vehicle). |
 | `when` | A condition: whether it works now (none: whenever the engine runs). |
-| `inputs` | [Inputs](#a-system-of-your-own) multiplied with its size: a fan's engagement by coolant temperature (none: 1). |
+| `inputs` | [Inputs](#inputs) multiplied with its size: a fan's engagement by coolant temperature (none: 1). |
 | `order` | Its place in the Systems tab's list, lowest first (0). |
 
 Gotchas:

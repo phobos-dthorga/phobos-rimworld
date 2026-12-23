@@ -708,7 +708,7 @@ A burst from orbit, the same dose everywhere and through built roofs (IRBM's Gam
 | `buildingsShield` | Whether built roofs and walls shield; rock always does (true) |
 | `falloutDays` | Whether it leaves fallout, a range; 0 for none. Only Dubs Rimatomics' sky and plants last these days: our fallout on the ground fades until it is negligible (0) |
 | `falloutGraysPerHour` | The fallout's dose rate in the open at the first hour, in grays an hour, falling by the 7:10 rule, on the plume's axis at ground zero (0) |
-| `falloutPattern` | How the fallout lies on the ground: the table below; Framework's defaults when left out |
+| `falloutPattern` | How the fallout lies on the ground: the table below (left out: the defaults there) |
 | `onlyWithFuel` | Only while the thing's `CompRefuelable` holds at least one unit (false) |
 
 Every figure is authored; the shape of the fall-off is the real one.
@@ -1400,7 +1400,7 @@ code with `PlaceRest.LetPocketMapsRest(map => ...)`.
 | `DebugCategory.Name` | The shared dev-mode actions category |
 | `CleanupService.RemoveHediffsOf(pack)` | A clean uninstall of your conditions |
 | `Phobos.Framework.Sounds.PhobosSoundVolumeExtension` | Put it on a SoundDef so the one **D'thorga sounds volume** setting scales it |
-| `Environment/HeldTemperature` | A fixed temperature for things held inside something (a closed cab, a pod, a chamber), as a transport pod has: register a reader for your holder type at start-up; the one Harmony postfix that applies the registry lives in the mod that holds the Harmony reference |
+| `Environment/HeldTemperature` | A fixed temperature for things held inside something (a closed cab, a pod, a chamber), as a transport pod has: register a reader for your holder type at start-up; the Harmony postfix that applies the registry is in D'thorga Framework's vehicle part, so it works only while Vehicle Framework is active |
 | `Items/ItemFinder` | The nearest thing of a Def a pawn can fetch (`FindNearest`, with an optional condition), or one aboard a caravan (`FindInCaravan`, `AllInCaravan`) |
 | `Items/Charges` (`CompProperties_PhobosCharges`) | A thing that holds a few uses: `uses` (default 4), `rechargeHoursPerUse` (0 never recharges over time) and an optional `inspectKey` with `{COUNT}` and `{MAX}`. The `PhobosFramework_ChargesFull` special filter lets a recipe take only full ones. The arithmetic is `Rules/ChargeRules` |
 | `Rules/ShelterComfort` | How a pawn feels about a shelter's temperature (a cab, a pod, a tent) against their comfort range |
