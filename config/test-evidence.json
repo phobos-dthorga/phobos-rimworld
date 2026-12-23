@@ -1031,6 +1031,17 @@
       "Once moved": [{"key": "radio.launch-control-reading", "variant": "moved"}],
       "a line says why": [{"key": "radio.launch-control-reading", "variant": "why-nothing"}]
     }},
+    "3030": {"parts": {
+      "each lane opens with": [{"key": "radio.launch-control-marks", "variant": "lanes", "expect": {"kinds": "> 0"}}],
+      "beside its switch": [{"key": "radio.launch-control-marks", "variant": "filter"}],
+      "on the flat map": [{"key": "radio.launch-control-marks", "variant": "flat map"}]
+    }},
+    "3031": {"parts": {"goes to the next planned launch": ["radio.launch-control-step"]}},
+    "3032": {"parts": {"as you left it": ["radio.launch-control-draft"]}},
+    "3033": {"parts": {
+      "In Plain": [{"key": "radio.launch-control-words", "variant": "Plain"}],
+      "In Engineer": [{"key": "radio.launch-control-words", "variant": "Engineer"}]
+    }},
     "3025": {"parts": {
       "The satellite is set down beside the silo": [{"key": "framework.launch-take-out", "variant": "PhobosRadio_LaunchSilo"}],
       "carry the flasks out": ["framework.launch-fuel-unload", {"key": "framework.store-emptying", "variant": "PhobosRadio_LaunchSilo"}]

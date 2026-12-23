@@ -80,8 +80,8 @@
   <PhobosLaunchCtl_OtherTimes>Other times</PhobosLaunchCtl_OtherTimes>
   <PhobosLaunchCtl_Searching>Looking for the best times...</PhobosLaunchCtl_Searching>
   <!-- The satellite is never in view of the place chosen. {SLOT} is PhobosSatPlan_SlotOver, _SlotEast or _SlotWest: "20 degrees east of the silo". -->
-  <PhobosLaunchCtl_NeverFromSlot>From here it is never in view of {PLACE}, whatever the launch time. The nearest position that works is {SLOT}.</PhobosLaunchCtl_NeverFromSlot>
-  <PhobosLaunchCtl_NeverFromAnySlot>It can never be in view of {PLACE}: no position within {DEGREES} degrees of the silo works. Try a satellite that circles the planet, or launch from another home.</PhobosLaunchCtl_NeverFromAnySlot>
+  <PhobosLaunchCtl_NeverFromSlot>From here it is never in view of {PLACE}, whatever the launch time. The nearest {POSITION} that works is {SLOT}.</PhobosLaunchCtl_NeverFromSlot>
+  <PhobosLaunchCtl_NeverFromAnySlot>It can never be in view of {PLACE}: no {POSITION} within {DEGREES} degrees of the silo works. Try a satellite that circles the planet, or launch from another home.</PhobosLaunchCtl_NeverFromAnySlot>
   <PhobosLaunchCtl_NeverOnHeading>On this heading it never passes in view of {PLACE}, whatever the launch time. Try another heading.</PhobosLaunchCtl_NeverOnHeading>
   <PhobosLaunchCtl_UseSlot>Move it there</PhobosLaunchCtl_UseSlot>
   <PhobosLaunchCtl_SlotReachShort>Up to {DEGREES} degrees either way</PhobosLaunchCtl_SlotReachShort>
@@ -219,6 +219,9 @@
   <PhobosLaunchCtl_NoPlaces>No place wants a satellite yet. Add a place to cover.</PhobosLaunchCtl_NoPlaces>
   <!-- What for: its two columns. The second's head is PhobosLaunchTerm_WithLaunch. -->
   <PhobosLaunchCtl_ColumnNow>Now</PhobosLaunchCtl_ColumnNow>
+  <!-- At the right of a place's name in What for: whether it has the cover it wants. The row's edge says the same in amber or green. -->
+  <PhobosLaunchCtl_NeedShort>needs more</PhobosLaunchCtl_NeedShort>
+  <PhobosLaunchCtl_NeedMet>has enough</PhobosLaunchCtl_NeedMet>
   <PhobosLaunchCtl_NeedNow>{HOURS} h a day, longest gap {GAP} h</PhobosLaunchCtl_NeedNow>
   <PhobosLaunchCtl_NeedWith>{HOURS} h a day</PhobosLaunchCtl_NeedWith>
   <PhobosLaunchCtl_TalkTip>While a satellite that passes on calls is overhead, people here can talk by radio with far places, beyond the reach of any mast.</PhobosLaunchCtl_TalkTip>
@@ -234,7 +237,7 @@
   <PhobosLaunchCtl_KeysPads>With the mouse over this panel: arrows choose a pad, Enter goes to it.</PhobosLaunchCtl_KeysPads>
   <PhobosLaunchCtl_KeysSteps>With the mouse over this panel: Tab goes to the next step.</PhobosLaunchCtl_KeysSteps>
   <PhobosLaunchCtl_KeysWhere>With the mouse over this panel: left and right turn the heading, up and down move the time, Tab goes on.</PhobosLaunchCtl_KeysWhere>
-  <PhobosLaunchCtl_KeysWhereSlot>With the mouse over this panel: left and right move its position, up and down move the time, Tab goes on.</PhobosLaunchCtl_KeysWhereSlot>
+  <PhobosLaunchCtl_KeysWhereSlot>With the mouse over this panel: left and right move its {POSITION}, up and down move the time, Tab goes on.</PhobosLaunchCtl_KeysWhereSlot>
   <PhobosLaunchCtl_KeysWhen>With the mouse over this panel: Enter plans it, Tab goes to the first step.</PhobosLaunchCtl_KeysWhen>
   <PhobosLaunchCtl_KeysStrikeWhere>With the mouse over this panel: up and down move the time, Tab goes on.</PhobosLaunchCtl_KeysStrikeWhere>
   <PhobosLaunchCtl_KeysStrikeWhen>With the mouse over this panel: up and down move the time, Enter plans it, Tab goes to the first step.</PhobosLaunchCtl_KeysStrikeWhen>

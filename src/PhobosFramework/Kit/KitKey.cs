@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Rules;
 using UnityEngine;
 using Verse;
 
@@ -16,7 +17,11 @@ public enum KitKeyShape
 }
 
 /// <summary>One entry of a key: the colour and shape as drawn in the picture, and the words for what it is.</summary>
-public readonly record struct KitKeyEntry(Color Colour, string Label, KitKeyShape Shape = KitKeyShape.Bar);
+public readonly record struct KitKeyEntry(Color Colour, string Label, KitKeyShape Shape = KitKeyShape.Bar)
+{
+    /// <summary>The mark of a kind, drawn in place of the sample (Framework 0.873.0, LC76): the same one as in the picture.</summary>
+    public KindMarkFace? Face { get; init; }
+}
 
 /// <summary>
 /// The key of a coloured picture (Framework 0.869.0; LC68 and LC69 in docs/development/launch-control.md): for each colour, a small sample of
@@ -26,8 +31,11 @@ public readonly record struct KitKeyEntry(Color Colour, string Label, KitKeyShap
 /// </summary>
 public static class KitKey
 {
-    /// <summary>How tall one line of a key is.</summary>
+    /// <summary>How tall one line of a key is; one with a kind's mark in it is <see cref="FaceLineHeight"/>.</summary>
     public const float LineHeight = 16f;
+
+    /// <summary>How tall a line is in a key that holds a kind's mark (Framework 0.873.0).</summary>
+    public const float FaceLineHeight = KitFaces.Size + 2f;
 
     const float SampleWidth = 12f, SampleGap = 4f, EntryGap = 12f;
 
@@ -48,14 +56,14 @@ public static class KitKey
                 }
                 x += wide + EntryGap;
             }
-        return lines * LineHeight;
+        return lines * LineOf(entries);
     }
 
     /// <summary>Draws the entries from the top left of <paramref name="rect"/>, on to further lines where one is full. Returns the height used.</summary>
     public static float Draw(Rect rect, IReadOnlyList<KitKeyEntry> entries)
     {
         if (entries.Count == 0) return 0f;
-        float x = rect.x, y = rect.y;
+        float x = rect.x, y = rect.y, high = LineOf(entries);
         using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, KitColours.Quiet))
             for (int i = 0; i < entries.Count; i++)
             {
@@ -63,12 +71,12 @@ public static class KitKey
                 if (x > rect.x && x + wide > rect.xMax)
                 {
                     x = rect.x;
-                    y += LineHeight;
+                    y += high;
                 }
-                Entry(new Rect(x, y, wide, LineHeight), entries[i]);
+                Entry(new Rect(x, y, wide, high), entries[i]);
                 x += wide + EntryGap;
             }
-        return y + LineHeight - rect.y;
+        return y + high - rect.y;
     }
 
     /// <summary>Draws the entries on the one line of <paramref name="rect"/>. Those that do not fit are counted at its end ("+2"), and the
@@ -96,16 +104,34 @@ public static class KitKey
         if (Mouse.IsOver(rect))
         {
             var all = new System.Text.StringBuilder();
-            for (int i = 0; i < entries.Count; i++) all.AppendLine(entries[i].Label.Colorize(entries[i].Colour));
+            for (int i = 0; i < entries.Count; i++)
+                all.AppendLine(((entries[i].Face is { Letter.Length: > 0 } face ? face.Letter + "  " : "") + entries[i].Label).Colorize(entries[i].Colour));
             TooltipHandler.TipRegion(rect, all.ToString().TrimEnd());
         }
     }
 
-    static float WidthOf(KitKeyEntry entry) => SampleWidth + SampleGap + Text.CalcSize(entry.Label).x;
+    static float LineOf(IReadOnlyList<KitKeyEntry> entries)
+    {
+        for (int i = 0; i < entries.Count; i++)
+            if (entries[i].Face != null) return FaceLineHeight;
+        return LineHeight;
+    }
+
+    static float SampleOf(KitKeyEntry entry) => entry.Face != null ? KitFaces.Size : SampleWidth;
+
+    static float WidthOf(KitKeyEntry entry) => SampleOf(entry) + SampleGap + Text.CalcSize(entry.Label).x;
 
     static void Entry(Rect at, KitKeyEntry entry)
     {
         float middle = at.center.y;
+        float wide = SampleOf(entry);
+        var words = new Rect(at.x + wide + SampleGap, at.y, at.width - wide - SampleGap, at.height);
+        if (entry.Face is { } face)
+        {
+            KitFaces.Draw(new Rect(at.x, middle - KitFaces.Size / 2f, KitFaces.Size, KitFaces.Size), face, entry.Colour);
+            Widgets.Label(words, entry.Label);
+            return;
+        }
         Rect sample = entry.Shape switch
         {
             KitKeyShape.Line => new Rect(at.x, middle - 1f, SampleWidth, 2f),
@@ -113,6 +139,6 @@ public static class KitKey
             _ => new Rect(at.x, middle - 3f, SampleWidth, 6f),
         };
         Widgets.DrawBoxSolid(sample, entry.Colour);
-        Widgets.Label(new Rect(at.x + SampleWidth + SampleGap, at.y, at.width - SampleWidth - SampleGap, at.height), entry.Label);
+        Widgets.Label(words, entry.Label);
     }
 }

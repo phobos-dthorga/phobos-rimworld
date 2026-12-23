@@ -59,6 +59,8 @@ public static class LaunchControlMarks
             DrawStrike(planned.hull != null ? PatrolBoxes.PlaceOf(planned.hull) : planned.home?.Tile ?? PlanetTile.Invalid, figures.reachKm, planned.target, planned.TargetName);
             boat = planned.hull;
         }
+        // A mission of another kind draws its own (LC84).
+        open.OtherShown?.DrawOnGlobe();
         // A boat's page: her box, and how far what she carries reaches (LC28).
         if (open.BoatShown is { Boat: { } shown } page)
         {
@@ -129,6 +131,9 @@ public static class LaunchControlMarks
         return degrees >= 180.0 ? null : degrees <= 90.0 ? KitGlobeLine.Ring(centre, (float)degrees, KitColours.Caution) : KitGlobeLine.Ring(-centre, (float)(180.0 - degrees), KitColours.Caution);
     }
 
+    /// <summary>The outlines that tell enemies, allies and others apart on a strike's map, beside their colours (LC76).</summary>
+    public static readonly KindMarkFace EnemyFace = new(KindShape.Triangle, false, ""), AllyFace = new(KindShape.Round, false, ""), OtherFace = new(KindShape.Square, false, "");
+
     static readonly List<KitGlobeLine> strikeLines = new();
     static readonly List<KitGlobeMark> strikeMarks = new();
     static int strikeTick = -99999, strikeRead = -1;
@@ -156,7 +161,8 @@ public static class LaunchControlMarks
             {
                 Label = place.LabelCap, LabelShow = target ? KitLabelShow.Always : KitLabelShow.OnHover,
                 Colour = target ? Color.white : faction.HostileTo(Faction.OfPlayer) ? KitColours.Bad : faction.PlayerRelationKind == FactionRelationKind.Ally ? KitColours.Good : KitColours.Quiet,
-                Size = target ? 16f : 8f,
+                Face = target ? null : faction.HostileTo(Faction.OfPlayer) ? EnemyFace : faction.PlayerRelationKind == FactionRelationKind.Ally ? AllyFace : OtherFace,
+                Size = target ? 16f : 11f,
                 Hover = () => place.LabelCap + "\n" + faction.Name + ", " + faction.PlayerRelationKind.GetLabelCap(),
             });
         }
@@ -224,7 +230,8 @@ public static class LaunchControlMarks
                 Label = satellite.Label,
                 LabelShow = KitLabelShow.OnHover,
                 Colour = colour,
-                Size = 10f,
+                Face = satellite.Kind?.Mark,
+                Size = satellite.Kind == null ? 10f : KitFaces.Size,
                 Real = new GlobalTargetInfo(satellite),
             });
         }

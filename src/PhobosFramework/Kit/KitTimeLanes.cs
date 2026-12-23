@@ -24,6 +24,10 @@ public readonly record struct KitLane(string Label, IReadOnlyList<KitTimeStretch
 {
     /// <summary>Whether its label is drawn faint (Framework 0.851.0): there, but not what is looked at now.</summary>
     public bool Faint { get; init; }
+
+    /// <summary>The mark of the kind of thing it is about, at the lane's head before its label (Framework 0.873.0, LC76), and the colour it is drawn in.</summary>
+    public KindMarkFace? Face { get; init; }
+    public Color FaceColour { get; init; }
 }
 
 /// <summary>
@@ -137,7 +141,15 @@ public static class KitTimeLanes
     {
         using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, lane.Faint ? FaintLabel : KitColours.Quiet))
         {
-            var label = new Rect(row.x, row.y, LabelWidth - 6f, row.height);
+            float left = 0f;
+            if (lane.Face is { } face)
+            {
+                Color colour = lane.FaceColour;
+                if (lane.Faint) colour.a *= FaintLabel.a;
+                KitFaces.Draw(new Rect(row.x, row.y + (row.height - KitFaces.Size) / 2f, KitFaces.Size, KitFaces.Size), face, colour);
+                left = KitFaces.Size + 4f;
+            }
+            var label = new Rect(row.x + left, row.y, LabelWidth - 6f - left, row.height);
             string shown = lane.Label.Truncate(label.width);
             Widgets.Label(label, shown);
             if (shown != lane.Label) TooltipHandler.TipRegion(label, lane.Label);

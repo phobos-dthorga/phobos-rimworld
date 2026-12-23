@@ -35,16 +35,6 @@ public sealed partial class Window_LaunchControl
     int wordsStamp = -1;
     string sentence = "", bandOrbit = "", bandChosen = "", passesHead = "", keysWords = "";
 
-    /// <summary>Whether the player has moved the launch's time away from the best time (LC67); until then a new launch takes the best time by itself.</summary>
-    bool timeMoved;
-    /// <summary>The trial's version after its time alone was last set, so the best times are not worked out again for it: they do not depend on it.</summary>
-    int timeOnlyVersion = -1;
-    /// <summary>The search whose best time was last taken, so each is taken once.</summary>
-    SpaceWindowSearch? takenFrom;
-    /// <summary>What was planned last and its version then, for "Planned. It is above." until it is changed again (LC61).</summary>
-    object? plannedOf;
-    int plannedVersion = -1;
-
     const int StepCount = 4;
 
     /// <summary>The guide's page for this screen is named by its covers line "window LaunchControl" (LC72; IG16 in docs/development/in-game-guide.md).</summary>
@@ -59,9 +49,10 @@ public sealed partial class Window_LaunchControl
         hash.Add(Strike?.Version ?? -1);
         hash.Add(ChosenPlace);
         hash.Add(days);
-        hash.Add(holdHours);
-        hash.Add(forStrike);
-        hash.Add(step);
+        hash.Add(draft.HoldHours);
+        hash.Add(draft.Kind);
+        hash.Add(draft.Other?.Version ?? -1);
+        hash.Add(draft.Step);
         hash.Add((int)RadioMod.Settings.displayMode);
         hash.Add(timeline.Missions.Count);
         hash.Add(chosen);
@@ -90,8 +81,8 @@ public sealed partial class Window_LaunchControl
                 : "PhobosLaunchCtl_SentenceNext".Translate(count, Mathf.Max(0f, (next.tick - now) / (float)GenDate.TicksPerHour).ToString("0.#").Named("HOURS")).Resolve();
         }
         if (ChosenPlace.Valid && timeline.Covered >= 0f)
-            sentence += " " + (timeline.Covered <= 0.0005f ? "PhobosLaunchCtl_SentenceNoCover".Translate(placeLabel.Named("PLACE"))
-                : "PhobosLaunchCtl_SentenceCover".Translate(placeLabel.Named("PLACE"), (timeline.Covered * 24f).ToString("0.#").Named("HOURS"))).Resolve();
+            sentence += " " + (timeline.Covered <= 0.0005f ? "PhobosLaunchCtl_SentenceNoCover".Translate(draft.PlaceLabel.Named("PLACE"))
+                : "PhobosLaunchCtl_SentenceCover".Translate(draft.PlaceLabel.Named("PLACE"), (timeline.Covered * 24f).ToString("0.#").Named("HOURS"))).Resolve();
 
         // LC59: each band's heading.
         bandOrbit = "PhobosLaunchCtl_BandOrbit".Translate((days * GenDate.TicksPerDay).ToStringTicksToPeriod(allowYears: false).Named("SPAN")).Resolve();
@@ -100,7 +91,7 @@ public sealed partial class Window_LaunchControl
         // LC68 and LC80: what heads the satellites' lanes, or the one next thing to do where there are none.
         passesHead = !ChosenPlace.Valid ? "PhobosLaunchCtl_PassesNoPlace".Translate().Resolve()
             : timeline.Passes.Count == 0 ? "PhobosLaunchCtl_PassesNone".Translate().Resolve()
-            : "PhobosLaunchCtl_PassesOver".Translate(placeLabel.Named("PLACE")).Resolve();
+            : "PhobosLaunchCtl_PassesOver".Translate(draft.PlaceLabel.Named("PLACE")).Resolve();
 
         ReadSteps();
         keysWords = KeysWords();
@@ -113,24 +104,30 @@ public sealed partial class Window_LaunchControl
     {
         string[] labels = StepLabels;
         string? what = null, where = null, when = null, whatFor;
-        if (forStrike)
+        if (ForStrike)
         {
             whatFor = "PhobosLaunchCtl_ForStrike".Translate().Resolve();
             if (Strike is { } strike)
             {
                 what = "PhobosLaunchCtl_AnswerWhat".Translate(strike.Load.LabelCap.Named("KIND"), strike.FromName.Named("PLACE")).Resolve();
                 if (strike.Target.Valid) where = strike.TargetName;
-                if (strike.Aimed) when = WhenAnswer(strike.HoursAway, Mathf.Max(holdHours, PhobosMissionKindDefOf.PhobosMission_Strike.Worker.LeastHoldHours));
+                if (strike.Aimed) when = WhenAnswer(strike.HoursAway, Mathf.Max(draft.HoldHours, PhobosMissionKindDefOf.PhobosMission_Strike.Worker.LeastHoldHours));
             }
+        }
+        else if (Other is { } other)
+        {
+            // Another kind of mission says its own answers (LC84).
+            (whatFor, what, where) = (other.WhatForAnswer, other.WhatAnswer, other.WhereAnswer);
+            if (other.WhyNot == null) when = WhenAnswer(other.HoursAway, Mathf.Max(draft.HoldHours, other.Kind.Worker.LeastHoldHours));
         }
         else
         {
-            whatFor = !ChosenPlace.Valid ? null : needs.FirstOrDefault(line => line.Tile == ChosenPlace) is { } line ? KindLabel(line) : placeLabel;
+            whatFor = !ChosenPlace.Valid ? null : needs.FirstOrDefault(line => line.Tile == ChosenPlace) is { } line ? KindLabel(line) : draft.PlaceLabel;
             if (Trial is { } trial)
             {
                 what = "PhobosLaunchCtl_AnswerWhat".Translate(trial.Kind.LabelCap.Named("KIND"), SiloLines.From(trial).Named("PLACE")).Resolve();
                 where = AimWords(trial);
-                when = WhenAnswer(trial.HoursAway, holdHours);
+                when = WhenAnswer(trial.HoursAway, draft.HoldHours);
             }
         }
         steps[0] = new KitStep(labels[0], whatFor);
@@ -208,8 +205,8 @@ public sealed partial class Window_LaunchControl
     {
         var keys = new Rect(content.x, content.yMax - KeysHeight, content.width, KeysHeight);
         var foot = new Rect(content.x, keys.y - KitSteps.FootHeight - 2f, content.width, KitSteps.FootHeight);
-        int to = KitSteps.BackNext(foot, step, StepCount, WhyNotNext());
-        if (to >= 0) step = to;
+        int to = KitSteps.BackNext(foot, draft.Step, StepCount, WhyNotNext());
+        if (to >= 0) draft.Step = to;
         KeysLine(keys, keysWords);
         return new Rect(content.x, content.y, content.width, foot.y - 4f - content.y);
     }
@@ -228,31 +225,33 @@ public sealed partial class Window_LaunchControl
     /// <summary>Why the next step cannot be worked yet, or null.</summary>
     string? WhyNotNext()
     {
-        if (forStrike) return step == 2 && Strike is { Aimed: false } strike ? strike.Refusal ?? "PhobosLaunchCtl_StrikePickFirst".Translate().Resolve() : null;
-        if (step == 0 && !ChosenPlace.Valid) return "PhobosLaunchCtl_ChoosePlaceFirst".Translate().Resolve();
-        return step >= 1 && Trial == null ? "PhobosLaunchCtl_ChooseWhatFirst".Translate().Resolve() : null;
+        if (ForStrike) return draft.Step == 2 && Strike is { Aimed: false } strike ? strike.Refusal ?? "PhobosLaunchCtl_StrikePickFirst".Translate().Resolve() : null;
+        if (Other is { } other) return draft.Step == 0 || draft.Step == 1 && other.WhatAnswer != null ? null : other.WhyNot;
+        if (draft.Step == 0 && !ChosenPlace.Valid) return "PhobosLaunchCtl_ChoosePlaceFirst".Translate().Resolve();
+        return draft.Step >= 1 && Trial == null ? "PhobosLaunchCtl_ChooseWhatFirst".Translate().Resolve() : null;
     }
 
     string KeysWords()
     {
-        if (forStrike) return (step == 2 ? "PhobosLaunchCtl_KeysStrikeWhere".Translate() : step == 3 ? "PhobosLaunchCtl_KeysStrikeWhen".Translate() : "PhobosLaunchCtl_KeysSteps".Translate()).Resolve();
-        if (step == 2) return (Trial is { Geostationary: true } ? "PhobosLaunchCtl_KeysWhereSlot".Translate() : "PhobosLaunchCtl_KeysWhere".Translate()).Resolve();
-        return (step == 3 ? "PhobosLaunchCtl_KeysWhen".Translate() : "PhobosLaunchCtl_KeysSteps".Translate()).Resolve();
+        if (ForStrike) return (draft.Step == 2 ? "PhobosLaunchCtl_KeysStrikeWhere".Translate() : draft.Step == 3 ? "PhobosLaunchCtl_KeysStrikeWhen".Translate() : "PhobosLaunchCtl_KeysSteps".Translate()).Resolve();
+        if (Other != null) return (draft.Step == 2 ? "PhobosLaunchCtl_KeysStrikeWhere".Translate() : draft.Step == 3 ? "PhobosLaunchCtl_KeysStrikeWhen".Translate() : "PhobosLaunchCtl_KeysSteps".Translate()).Resolve();
+        if (draft.Step == 2) return (Trial is { Geostationary: true } ? "PhobosLaunchCtl_KeysWhereSlot".Translate(LaunchTerms.Slot.Named("POSITION")) : "PhobosLaunchCtl_KeysWhere".Translate()).Resolve();
+        return (draft.Step == 3 ? "PhobosLaunchCtl_KeysWhen".Translate() : "PhobosLaunchCtl_KeysSteps".Translate()).Resolve();
     }
 
     /// <summary>"Planned. It is above." at the head of the steps, until what was planned is changed again (LC61). Returns its height.</summary>
     float DrawPlanned(Rect rect)
     {
-        object? now = forStrike ? Strike : Trial;
-        int version = forStrike ? Strike?.Version ?? -1 : Trial?.Version ?? -1;
-        if (now == null || now != plannedOf || version != plannedVersion) return 0f;
+        object? now = ForStrike ? Strike : Other ?? (object?)Trial;
+        int version = ForStrike ? Strike?.Version ?? -1 : Other?.Version ?? Trial?.Version ?? -1;
+        if (now == null || now != draft.PlannedOf || version != draft.PlannedVersion) return 0f;
         using (new TextBlock(KitColours.Good)) Widgets.Label(new Rect(rect.x, rect.y, rect.width, LineHeight), "PhobosLaunchCtl_Planned".Translate());
         return LineHeight + 2f;
     }
 
     void NotePlanned(object of, int version)
     {
-        (plannedOf, plannedVersion) = (of, version);
+        (draft.PlannedOf, draft.PlannedVersion) = (of, version);
         if (Seen.Wants("radio.launch-control-reading", null, "planned")) Seen.Note("radio.launch-control-reading", null, "planned, shown above", "planned");
     }
 
@@ -262,45 +261,45 @@ public sealed partial class Window_LaunchControl
     void MoveTime(TrialSatellite trial, int hours)
     {
         SetTime(trial, () => trial.Shift(hours));
-        timeMoved = true;
+        draft.TimeMoved = true;
     }
 
     /// <summary>Sets the launch to a time found: the best one (it is then the launch's own again), or another, which is the player's choice.</summary>
     void TakeTime(TrialSatellite trial, long tick, bool best)
     {
         SetTime(trial, () => trial.SetLaunch(tick));
-        timeMoved = !best;
+        draft.TimeMoved = !best;
     }
 
     /// <summary>Changes the time alone: a search that was good before is still good after.</summary>
     void SetTime(TrialSatellite trial, System.Action set)
     {
-        bool good = search is { Stale: false } || trial.Version == timeOnlyVersion;
+        bool good = draft.Search is { Stale: false } || trial.Version == draft.TimeOnlyVersion;
         set();
-        if (good) timeOnlyVersion = trial.Version;
+        if (good) draft.TimeOnlyVersion = trial.Version;
     }
 
     /// <summary>The best time found for the chosen place, or null while none is known.</summary>
-    LaunchWindow? BestFound => search is { Working: false, Found.Count: > 0 } done && searchedFor == ChosenPlace ? done.Found[0] : null;
+    LaunchWindow? BestFound => draft.Search is { Working: false, Found.Count: > 0 } done && draft.SearchedFor == ChosenPlace ? done.Found[0] : null;
 
     /// <summary>Under the launch's time: that it is the best time for the place, or what the best time is, with a button that takes it back. Returns its height.</summary>
     float DrawTimeOrigin(Rect rect, TrialSatellite trial)
     {
         if (BestFound is not { } best) return 0f;
         float hours = Mathf.Max(0f, (best.Tick - Find.TickManager.TicksAbs) / (float)GenDate.TicksPerHour);
-        string words = timeMoved ? LaunchTerms.BestIs(hours.ToString("0.#").Named("HOURS")) : LaunchTerms.IsBest(placeLabel.Named("PLACE"));
-        float wide = timeMoved ? rect.width - 134f : rect.width, high;
+        string words = draft.TimeMoved ? LaunchTerms.BestIs(hours.ToString("0.#").Named("HOURS")) : LaunchTerms.IsBest(draft.PlaceLabel.Named("PLACE"));
+        float wide = draft.TimeMoved ? rect.width - 134f : rect.width, high;
         using (new TextBlock(KitColours.Quiet))
         {
             high = Text.CalcHeight(words, wide);
             Widgets.Label(new Rect(rect.x, rect.y + 2f, wide, high), words);
         }
-        if (timeMoved)
+        if (draft.TimeMoved)
         {
-            if (Widgets.ButtonText(new Rect(rect.xMax - 130f, rect.y, 130f, 22f), "PhobosSatPlan_UseWindow".Translate())) TakeTime(trial, best.Tick, best: true);
+            if (Widgets.ButtonText(new Rect(rect.xMax - 130f, rect.y, 130f, KitViews.Height), "PhobosSatPlan_UseWindow".Translate())) TakeTime(trial, best.Tick, best: true);
             if (Seen.Wants("radio.launch-control-reading", null, "moved")) Seen.Note("radio.launch-control-reading", null, words, "moved");
         }
-        return Mathf.Max(high, timeMoved ? 22f : 0f) + 4f;
+        return Mathf.Max(high, draft.TimeMoved ? KitViews.Height : 0f) + 4f;
     }
 
     // ===== What a launch gives the chosen place at the time set, and why where it gives nothing (LC66, LC79) =====
@@ -317,16 +316,16 @@ public sealed partial class Window_LaunchControl
             string gives = (voice ? "PhobosSatPlan_TrialAddsVoice".Translate(((line.VoiceTrial - line.Voice) * 24f).ToString("0.#").Named("HOURS")).Resolve() : "")
                 + (voice && data ? ", " : "") + (data ? "PhobosSatPlan_TrialAddsData".Translate(((line.DataTrial - line.Data) * 24f).ToString("0.#").Named("HOURS")).Resolve() : "");
             if (gives.Length == 0) return 0f;
-            NamedArgument what = gives.Named("GIVES"), place = placeLabel.Named("PLACE");
+            NamedArgument what = gives.Named("GIVES"), place = draft.PlaceLabel.Named("PLACE");
             says = (trial.HoursAway < 0.05f ? "PhobosLaunchCtl_AtTimeSetNow".Translate(what, place)
                 : "PhobosLaunchCtl_AtTimeSet".Translate(trial.HoursAway.ToString("0.#").Named("HOURS"), what, place)).Resolve();
         }
         // It gives the place nothing: say which of the two reasons it is.
         bool nothing = line.TrialNever || (!voice || line.VoiceTrial - line.Voice < 0.002f) && (!data || line.DataTrial - line.Data < 0.002f);
         string? why = !nothing ? null
-            : line.TrialNever ? line.SharedHome.Length > 0 ? "PhobosLaunchCtl_WhyNeverShared".Translate(placeLabel.Named("PLACE"), line.SharedHome.Named("HOME")).Resolve()
-                : "PhobosLaunchCtl_WhyNever".Translate(placeLabel.Named("PLACE")).Resolve()
-            : "PhobosLaunchCtl_WhyCovered".Translate(placeLabel.Named("PLACE")).Resolve();
+            : line.TrialNever ? line.SharedHome.Length > 0 ? "PhobosLaunchCtl_WhyNeverShared".Translate(draft.PlaceLabel.Named("PLACE"), line.SharedHome.Named("HOME")).Resolve()
+                : "PhobosLaunchCtl_WhyNever".Translate(draft.PlaceLabel.Named("PLACE")).Resolve()
+            : "PhobosLaunchCtl_WhyCovered".Translate(draft.PlaceLabel.Named("PLACE")).Resolve();
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Color.white))
         {
             if (says.Length > 0)
@@ -355,7 +354,7 @@ public sealed partial class Window_LaunchControl
         if (Trial != null) flatKey.Add(new KitKeyEntry(SpaceGlobe.TrialColour, LaunchTerms.ThisLaunch, KitKeyShape.Line));
         if (LaunchControlFilter.Current is { } filter && filter.Is(OrbitSwitch.Ours))
             foreach ((PhobosSpaceKindDef kind, int _) in filter.Kinds)
-                if (filter.ShowsKind(kind)) flatKey.Add(new KitKeyEntry(kind.plannerColour, kind.label, KitKeyShape.Mark));
+                if (filter.ShowsKind(kind)) flatKey.Add(new KitKeyEntry(kind.plannerColour, kind.label) { Face = kind.Mark });
         flatKey.Add(new KitKeyEntry(KitColours.Good, "PhobosLaunchCtl_KeyChosen".Translate().Resolve(), KitKeyShape.Mark));
         flatKey.Add(new KitKeyEntry(Color.white, "PhobosLaunchCtl_KeyPlaces".Translate().Resolve(), KitKeyShape.Mark));
         flatKey.Add(new KitKeyEntry(KitColours.Caution, "PhobosLaunchCtl_KeyAdded".Translate().Resolve(), KitKeyShape.Mark));
@@ -364,9 +363,9 @@ public sealed partial class Window_LaunchControl
         strikeKey.Add(new KitKeyEntry(KitColours.Bad, "PhobosLaunchCtl_KeyFlight".Translate().Resolve(), KitKeyShape.Line));
         strikeKey.Add(new KitKeyEntry(KitColours.Caution, "PhobosLaunchCtl_KeyReach".Translate().Resolve(), KitKeyShape.Line));
         strikeKey.Add(new KitKeyEntry(Color.white, "PhobosLaunchCtl_KeyTarget".Translate().Resolve(), KitKeyShape.Mark));
-        strikeKey.Add(new KitKeyEntry(KitColours.Bad, "PhobosLaunchCtl_KeyEnemy".Translate().Resolve(), KitKeyShape.Mark));
-        strikeKey.Add(new KitKeyEntry(KitColours.Good, "PhobosLaunchCtl_KeyAlly".Translate().Resolve(), KitKeyShape.Mark));
-        strikeKey.Add(new KitKeyEntry(KitColours.Quiet, "PhobosLaunchCtl_KeyOthers".Translate().Resolve(), KitKeyShape.Mark));
+        strikeKey.Add(new KitKeyEntry(KitColours.Bad, "PhobosLaunchCtl_KeyEnemy".Translate().Resolve()) { Face = LaunchControlMarks.EnemyFace });
+        strikeKey.Add(new KitKeyEntry(KitColours.Good, "PhobosLaunchCtl_KeyAlly".Translate().Resolve()) { Face = LaunchControlMarks.AllyFace });
+        strikeKey.Add(new KitKeyEntry(KitColours.Quiet, "PhobosLaunchCtl_KeyOthers".Translate().Resolve()) { Face = LaunchControlMarks.OtherFace });
 
         boatKey.Clear();
         boatKey.Add(new KitKeyEntry(KitColours.Good, "PhobosLaunchCtl_KeyBoat".Translate().Resolve(), KitKeyShape.Mark));

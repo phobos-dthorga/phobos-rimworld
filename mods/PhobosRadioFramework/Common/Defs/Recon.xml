@@ -269,6 +269,8 @@
     <description>A camera satellite. It circles the planet in a low orbit, once a lap, picturing what lies along its track by day.</description>
     <worldObject>PhobosRadio_ReconSatelliteInOrbit</worldObject>
     <plannerColour>(1, 0.55, 0.65)</plannerColour>
+    <markShape>Diamond</markShape>
+    <markLetter>R</markLetter>
     <iconPath>Phobos/Radio/Things/Satellites/SatelliteRecon</iconPath>
   </Phobos.Framework.Space.PhobosSpaceKindDef>
 
@@ -399,6 +401,8 @@
     <description>A camera satellite of another faction's, circling the planet in a low orbit.</description>
     <worldObject>PhobosRadio_WatcherSatelliteInOrbit</worldObject>
     <plannerColour>(0.95, 0.3, 0.25)</plannerColour>
+    <markShape>Triangle</markShape>
+    <markLetter>X</markLetter>
     <iconPath>Phobos/Radio/Things/Satellites/SatelliteRecon</iconPath>
   </Phobos.Framework.Space.PhobosSpaceKindDef>
 

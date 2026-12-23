@@ -163,9 +163,11 @@
       "name": "Reach and other authors: a letter and a shape for each kind of satellite so nothing rests on colour alone, larger buttons, a draft that survives closing the panel, one table of terms for tips, guide and display modes, and a mission kind that supplies its own answers",
       "touches": ["src/PhobosFramework/Kit/", "src/PhobosFramework/Launch/", "src/PhobosRadio/Space/", "mods/PhobosRadioFramework/Common/Languages/English/Keyed/", "docs/modding/ui-kit.md", "docs/modding/satellite-kit.md"],
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-23", "words": "Go, build lc-s11"},
       "after": ["lc-s10"],
-      "rows": ["LC76-LC78", "LC83", "LC84"]
+      "rows": ["LC76-LC78", "LC83", "LC84"],
+      "tests": ["3030", "3031", "3032", "3033"],
+      "built": [{"mod": "PhobosRadioFramework", "version": "0.550.0"}, {"mod": "PhobosFramework", "version": "0.873.0"}]
     },
     {
       "id": "lc-s12",

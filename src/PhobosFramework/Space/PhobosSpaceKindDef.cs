@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Rules;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -34,6 +35,18 @@ public class PhobosSpaceKindDef : Def
     /// <summary>Its icon's texture path (Framework 0.605.0, SK10), shown beside it where the planner offers kinds; none: its world object's icon.</summary>
     public string? iconPath;
 
+    /// <summary>The outline of its mark, drawn in its colour wherever a screen tells kinds apart (Framework 0.873.0, LC76); none: the next one free.</summary>
+    public KindShape? markShape;
+
+    /// <summary>Whether a bar stands under <see cref="markShape"/>: for a second kind that belongs with the first of that shape.</summary>
+    public bool markBar;
+
+    /// <summary>The one capital letter inside its mark; none: the first of its label like no other in use. A translator gives it as any label.</summary>
+    [MustTranslate] public string? markLetter;
+
+    /// <summary>Its mark: what it asked for, or what was free.</summary>
+    public KindMarkFace Mark => SpaceKindMarks.Of(this);
+
     Texture2D? icon;
 
     /// <summary>Its icon: <see cref="iconPath"/>'s texture, else its world object's, else a plain white square (never the game's red X).</summary>
@@ -46,6 +59,8 @@ public class PhobosSpaceKindDef : Def
         if (worldObject == null) yield return "a space kind needs the worldObject that goes up";
         else if (worldObject.worldObjectClass == null || !typeof(WorldObject_PhobosSpaceThing).IsAssignableFrom(worldObject.worldObjectClass))
             yield return $"worldObject {worldObject.defName}'s class must derive from {nameof(WorldObject_PhobosSpaceThing)}";
+        if (markLetter is { } letter && letter.Trim().Length != 1) yield return "markLetter is one letter";
+        if (markBar && markShape == null) yield return "markBar stands under a markShape, and there is none";
         if (heightMetres < 0f) yield return "heightMetres cannot be below 0";
         if (wear != null) foreach (string error in wear.ConfigErrors()) yield return error;
     }

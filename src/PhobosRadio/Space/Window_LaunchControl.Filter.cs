@@ -15,7 +15,7 @@ namespace Phobos.Radio.UI;
 /// </summary>
 public sealed partial class Window_LaunchControl
 {
-    const float FilterHeads = 62f, FilterRow = 24f, FilterButton = 20f;
+    const float FilterHeads = 62f, FilterRow = KitViews.Height + 4f, FilterButton = KitViews.Height;
 
     bool filterOpen;
 
@@ -36,7 +36,7 @@ public sealed partial class Window_LaunchControl
         }
         string tip = "PhobosLaunchCtl_FilterShowTip".Translate().Resolve();
         if (filter.WorkingHidden > 0) tip += "\n\n" + "PhobosLaunchCtl_FilterWorkingHidden".Translate(filter.WorkingHidden.Named("COUNT")).Resolve();
-        if (filter.Faint > 0) tip += "\n\n" + "PhobosLaunchCtl_FilterFaintNow".Translate(filter.Faint.Named("COUNT"), placeLabel.Named("PLACE")).Resolve();
+        if (filter.Faint > 0) tip += "\n\n" + "PhobosLaunchCtl_FilterFaintNow".Translate(filter.Faint.Named("COUNT"), draft.PlaceLabel.Named("PLACE")).Resolve();
         if (KitRows.Switch(new Rect(x, y, wide, KitViews.Height), label, filterOpen, tip))
         {
             filterOpen = !filterOpen;
@@ -55,7 +55,7 @@ public sealed partial class Window_LaunchControl
         return filterOpen ? DrawFilter(new Rect(rect.x, bottom, rect.width, 0f), filter) : bottom;
     }
 
-    /// <summary>The filter unfolded: whose, which kinds (their colours at their edges), the chosen place, and each map's lines. Returns the y below it.</summary>
+    /// <summary>The filter unfolded: whose, which kinds (each with its mark beside it, LC76), the chosen place, and each map's lines. Returns the y below it.</summary>
     float DrawFilter(Rect rect, LaunchControlFilter filter)
     {
         float left = rect.x + FilterHeads, x = left, y = rect.y;
@@ -70,22 +70,24 @@ public sealed partial class Window_LaunchControl
 
         if (filter.Kinds.Count > 0)
         {
+            if (Seen.Wants("radio.launch-control-marks", null, "filter")) Seen.Note("radio.launch-control-marks", null, filter.Kinds.Count + " kinds marked in the filter", "filter");
             Line();
             Head("PhobosLaunchCtl_FilterKind");
             // The kinds are the player's own, so with those hidden their switches would do nothing.
             foreach ((PhobosSpaceKindDef kind, int count) in filter.Kinds)
             {
                 string label = "PhobosLaunchCtl_FilterKindCount".Translate(kind.LabelCap.Named("KIND"), count.Named("COUNT")).Resolve();
-                Rect box = Next(label);
+                Rect box = Next(label, KitFaces.Size + 4f);
+                KitFaces.Draw(new Rect(box.x, box.y + (box.height - KitFaces.Size) / 2f, KitFaces.Size, KitFaces.Size), kind.Mark, kind.plannerColour);
+                box.xMin += KitFaces.Size + 4f;
                 if (!filter.Is(OrbitSwitch.Ours)) KitRows.Unusable(box, label, "PhobosLaunchCtl_FilterOursHidden".Translate());
                 else if (KitRows.Switch(box, label, filter.ShowsKind(kind), "PhobosLaunchCtl_FilterKindTip".Translate())) filter.Press(kind);
-                KitRows.Edge(box, kind.plannerColour);
             }
         }
 
         Line();
         Head("PhobosLaunchCtl_FilterPlace");
-        string faint = ChosenPlace.Valid ? "PhobosLaunchCtl_FilterFaint".Translate(placeLabel.Named("PLACE")).Resolve() : "PhobosLaunchCtl_FilterFaintNoPlace".Translate().Resolve();
+        string faint = ChosenPlace.Valid ? "PhobosLaunchCtl_FilterFaint".Translate(draft.PlaceLabel.Named("PLACE")).Resolve() : "PhobosLaunchCtl_FilterFaintNoPlace".Translate().Resolve();
         at = Next(faint);
         if (!ChosenPlace.Valid) KitRows.Unusable(at, faint, "PhobosLaunchCtl_FilterNoPlace".Translate());
         else Switch(at, faint.Truncate(at.width - 6f), OrbitSwitch.FaintElsewhere, "PhobosLaunchCtl_FilterFaintTip");
@@ -115,9 +117,9 @@ public sealed partial class Window_LaunchControl
         void Line() => (x, y) = (left, y + FilterRow);
 
         // The next button's place, on a line of its own where this one is full.
-        Rect Next(string label)
+        Rect Next(string label, float before = 0f)
         {
-            float wide = Mathf.Min(Wide(label), rect.xMax - left);
+            float wide = Mathf.Min(Wide(label) + before, rect.xMax - left);
             if (x > left && x + wide > rect.xMax) Line();
             var box = new Rect(x, y, wide, FilterButton);
             x += wide + KitViews.Gap;
@@ -134,7 +136,9 @@ public sealed partial class Window_LaunchControl
             Head(head);
             string track = "PhobosLaunchCtl_FilterTracks".Translate(), footprint = "PhobosLaunchCtl_FilterFootprints".Translate();
             Switch(Next(track), track, tracks, "PhobosLaunchCtl_FilterTracksTip");
-            Switch(Next(footprint), footprint, footprints, "PhobosLaunchCtl_FilterFootprintsTip");
+            Rect box = Next(footprint);
+            LaunchTerms.TipOn(box, LaunchTerms.FootprintWord, "PhobosLaunchCtl_FilterFootprintsTip".Translate().Resolve());
+            if (KitRows.Switch(box, footprint, filter.Is(footprints))) filter.Press(footprints);
         }
     }
 

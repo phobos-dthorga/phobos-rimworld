@@ -84,10 +84,10 @@ research or design with nothing built; **living** means kept current by every ch
 - [Flight](systems/flight.md) (23 Nov 2026): how aircraft fly, lift, refuel, see, dodge and jam now. Living.
 - [Attack runs and sorties](aircraft-attack-runs.md) (23 Dec 2026): a run for each kind of weapon, the sortie, shoot-downs; AR1 to AR46. Designed, not built.
 - [The F-35B Lightning II](vehicle-f35b.md) (23 Dec 2026): our multirole jet, the hub; JT1 to JT32, tracker row MV11. Designed, not built.
-- [The F-35B's weapons and stores](vehicle-f35b-stores.md) (23 Dec 2026): stations, stores, nuclear bomb, load screen; JW1 to JW28. Designed, not built.
+- [The F-35B's weapons and stores](vehicle-f35b-stores.md) (23 Dec 2026): stations, stores, nuclear bomb, load screen; JW1 to JW30. Designed, not built.
 - [The F-35B's signature and sensors](vehicle-f35b-signature-sensors.md) (23 Dec 2026): radar signature, sensors, jamming; JS1 to JS19. Designed, not built.
 - [The F-35B against aircraft](vehicle-f35b-air-to-air.md) (23 Dec 2026): who she fights, how a meeting is settled; JA1 to JA14. Designed, not built.
-- [Keeping the F-35B](vehicle-f35b-keeping.md) (23 Dec 2026): pad, ramp, shelter, upkeep, skin, pilot, wreck, buying one; JK1 to JK22. Designed, not built.
+- [Keeping the F-35B](vehicle-f35b-keeping.md) (23 Dec 2026): pad, ramp, shelter, upkeep, skin, pilot, wreck, buying one; JK1 to JK23. Designed, not built.
 - [Parachute airdrops](airdrop.md) (25 Nov 2026): people, cargo and vehicles by parachute on the wind; the vehicle hold; the C-17's study.
 - [The Chinook and Caracal](transport-helicopters.md) (1 Dec 2026): two transport helicopters in the fold; real engines, hooks, bills.
 - [The Apache and Alligator](attack-helicopters.md) (22 Dec 2026): two attack helicopters in the fold; every third-party vehicle checked. Built.
@@ -327,7 +327,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [One launch kit](launch-kit.md) (12 Dec 2026): one look and drawer for every missile and rocket, learning from DMS's launches; LK1-LK10. Built.
 - [Recon satellites](recon-satellites.md) (10 Dec 2026): pictures as files down a real link; RS1 to RS24. Built to the dazzler (Radio 0.416.0).
 - [The satellite kit](satellite-kit.md) (10 Dec 2026): the orbit core in the Framework, open to modders; SK1 to SK14, all built; names promised.
-- [Launch control](launch-control.md) (20 Dec 2026): one screen for every launcher; LC1 to LC86. Built: `lc-s1` to `lc-s7`, `lc-s9`, `lc-s10`.
+- [Launch control](launch-control.md) (20 Dec 2026): one screen for every launcher; LC1 to LC86. Built: `lc-s1` to `lc-s7`, `lc-s9` to `lc-s11`.
 - [One notice layer for all](notices.md) (13 Dec 2026): one way to tell the player, loudness per kind on Senders; NT1 to NT6. Built (Framework 0.646.0).
 - [The computers kit, and heat for any machine](computers-kit.md) (10 Dec 2026): CK1 to CK39, MH1 to MH8. Built to shared work (Framework 0.659.0).
 - [The computers kit's figures against the real world](computers-kit-sources.md) (12 Dec 2026): the figures against named sources. Research note.
@@ -396,7 +396,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Design progress](design-progress.md) (18 Dec 2026): each record's slices, designed to seen in play. dp-s1 built (kit 1.283.0); dp-s2 to dp-s5 not yet.
 - [Tests that accept themselves](accepting-tests.md) (23 Dec 2026): by proof, or seen often with no fault; TA1 to TA9. Design; waits for its go.
 - [Design handoffs](design-handoffs.md) (19 Dec 2026): a Hand off prompt per slice, and which slices can run together. Design only; cards answered.
-- [D'thorga Companion's own speed](companion-speed.md) (22 Dec 2026): SP1-SP19. Page rules, timing, kept pages and more kept answers built.
+- [D'thorga Companion's own speed](companion-speed.md) (22 Dec 2026): SP1-SP26. Built up to SP19 but for start-up and later; ready runs planned.
 - [RimWorld modding reference](rimworld-modding-reference.md) (18 Oct 2026): versions, About.xml, load folders, Ludeon's EULA. Reference.
 - [Mod installs](mod-installs.md) (18 Nov 2026): updates, going back, backups, builds and textures; Companion's Mods page.
 - [The AGENTS.md split](agents-split-2026-11-21.md) (21 Nov 2026): where each of the 99 rules went; the root 56 to 14 KB. Built.

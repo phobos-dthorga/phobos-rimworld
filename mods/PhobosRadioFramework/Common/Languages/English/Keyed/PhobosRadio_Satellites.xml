@@ -108,7 +108,6 @@
   <PhobosSatPlan_TrialAddsVoice>talk +{HOURS} h</PhobosSatPlan_TrialAddsVoice>
   <PhobosSatPlan_TrialAddsData>data +{HOURS} h</PhobosSatPlan_TrialAddsData>
   <!-- Radio 0.240.0 (SPL9, SPL11 to SPL13). -->
-  <PhobosSatPlan_Inclination>Inclination {DEGREES} degrees: never less than the silo's latitude, least when heading due east.</PhobosSatPlan_Inclination>
   <PhobosSatPlan_SlotOver>Over the silo's longitude</PhobosSatPlan_SlotOver>
   <PhobosSatPlan_SlotEast>{DEGREES} degrees east of the silo</PhobosSatPlan_SlotEast>
   <PhobosSatPlan_SlotWest>{DEGREES} degrees west of the silo</PhobosSatPlan_SlotWest>
@@ -122,8 +121,6 @@
   <PhobosSatPlan_AnySilo>From any silo there</PhobosSatPlan_AnySilo>
   <PhobosSatPlan_OnlySilo>Only from {SILO}</PhobosSatPlan_OnlySilo>
   <PhobosSatPlan_SiloTip>Any silo there that holds the satellite may launch it, the lowest number first. Or keep the plan to one silo.</PhobosSatPlan_SiloTip>
-  <PhobosSatPlan_HoldTip>How long the launch may wait once its time comes, for weather, power, propellant or a satellite still being loaded. It goes as soon as that clears. After this long it waits for the same time the next day. A later launch only moves its passes later in the day.</PhobosSatPlan_HoldTip>
-  <PhobosSatPlan_OrderTip>On: it launches by itself when its time comes, and colonists are asked to load one if no silo there holds it. Off: only a letter comes, and you launch it yourself.</PhobosSatPlan_OrderTip>
   <PhobosSatPlan_LaunchGone>A launch planned in an older version was dropped: its silo is gone.</PhobosSatPlan_LaunchGone>
 
   <!-- A launch silo by its number, what it holds and what it takes, in the planner and on the silo. {PAD}: "3", or "3 · Gamma" with its name. -->

@@ -17,6 +17,13 @@
   <PhobosMission_TopUpOff>Colonists are not asked to load one while "{SETTING}" is off in D'thorga Framework's settings.</PhobosMission_TopUpOff>
   <PhobosMission_AskedWhenOrdered>Colonists are asked to load one once the plan is set to launch by itself.</PhobosMission_AskedWhenOrdered>
   <PhobosMission_NoneFree>None there is empty and free to take any load, so load one yourself.</PhobosMission_NoneFree>
+  <!-- A kind of mission with no words of its own: a planned one in one line, the launch being planned, and why it cannot be planned yet. -->
+  <PhobosMission_Line>{KIND} from {PLACE}: launches in {HOURS} h</PhobosMission_Line>
+  <PhobosMission_LineHeld>{KIND} from {PLACE}: waiting, for {HOURS} h more at most</PhobosMission_LineHeld>
+  <PhobosMission_PlanWhat>{KIND}, from {PLACE}</PhobosMission_PlanWhat>
+  <PhobosMission_PlanWhatFirst>Choose what to launch first.</PhobosMission_PlanWhatFirst>
+  <PhobosMission_PlanWhereFirst>Choose where it goes first.</PhobosMission_PlanWhereFirst>
+  <PhobosMission_PlanNoHome>Nothing at any home of yours can launch a {KIND}.</PhobosMission_PlanNoHome>
   <!-- Messages. -->
   <PhobosMission_Asked>{PAD} now takes a {KIND}, for the launch you planned. Colonists bring one when there is one in stock.</PhobosMission_Asked>
   <PhobosMission_HoldBegins>The planned launch of a {KIND} from {PLACE} is waiting. {WHY} It goes when that clears, within {LIMIT} hours.</PhobosMission_HoldBegins>

@@ -1,6 +1,6 @@
 # Launch control: one screen for every launcher (20 Dec 2026)
 
-**Status (22 Dec 2026):** `lc-s1`, the silo fix, is built (Radio 0.535.0, Framework 0.842.0; [as built](#lc-s1-as-built)); so are `lc-s3`, the kit map (Framework 0.844.0, Radio 0.536.0; [as built](#lc-s3-as-built)), and `lc-s4.1`, the UI kit's five pieces (Framework 0.843.0; [as built](#lc-s41-as-built)). `lc-s2`, launch points and missions, is built since (22 Dec 2026, Framework 0.846.0, Radio 0.537.0; [as built](#lc-s2-as-built)). `lc-s5`, the screen itself, is built too (22 Dec 2026, Framework 0.847.0, Radio 0.538.0; [as built](#lc-s5-as-built)), and the satellite planner with it is gone; `lc-s6`, strikes and defence on it, is built the same day (Framework 0.850.0, Radio 0.539.0; [as built](#lc-s6-as-built)); the later slices say below how far each is. **`lc-s9`, filters, is built** the same day (Framework 0.851.0, Radio 0.540.0; [as built](#lc-s9-as-built)), and so is **`lc-s7`, the boat's page** (Framework 0.852.0, Radio 0.541.0; [as built](#lc-s7-as-built)). **Designed on 23 Dec 2026: [Part H, reading the screen](#part-h-reading-the-screen-lc-s10-lc-s11-lc-s12)** (LC59 to LC86, slices `lc-s10` to `lc-s12`), after the owner found Plan a launch's steps confusing taken together; **the owner answered its nine cards the same day** ([their answers](#reading-the-owners-answers-23-dec-2026)): six as leaned, and three that rewrote rows (LC65, LC72, LC76). **`lc-s10`, its first slice, is built** the same day (Framework 0.869.0, Radio 0.547.0; [as built](#lc-s10-as-built)); `lc-s11` and `lc-s12` each wait on a go. Rows LC1 to LC86, twelve slices (`lc-s1` to `lc-s12`) in
+**Status (22 Dec 2026):** `lc-s1`, the silo fix, is built (Radio 0.535.0, Framework 0.842.0; [as built](#lc-s1-as-built)); so are `lc-s3`, the kit map (Framework 0.844.0, Radio 0.536.0; [as built](#lc-s3-as-built)), and `lc-s4.1`, the UI kit's five pieces (Framework 0.843.0; [as built](#lc-s41-as-built)). `lc-s2`, launch points and missions, is built since (22 Dec 2026, Framework 0.846.0, Radio 0.537.0; [as built](#lc-s2-as-built)). `lc-s5`, the screen itself, is built too (22 Dec 2026, Framework 0.847.0, Radio 0.538.0; [as built](#lc-s5-as-built)), and the satellite planner with it is gone; `lc-s6`, strikes and defence on it, is built the same day (Framework 0.850.0, Radio 0.539.0; [as built](#lc-s6-as-built)); the later slices say below how far each is. **`lc-s11`, a mark for each kind, a kept draft and explained words, is built** (23 Dec 2026, Framework 0.873.0, Radio 0.550.0; [as built](#lc-s11-as-built)). **`lc-s9`, filters, is built** the same day (Framework 0.851.0, Radio 0.540.0; [as built](#lc-s9-as-built)), and so is **`lc-s7`, the boat's page** (Framework 0.852.0, Radio 0.541.0; [as built](#lc-s7-as-built)). **Designed on 23 Dec 2026: [Part H, reading the screen](#part-h-reading-the-screen-lc-s10-lc-s11-lc-s12)** (LC59 to LC86, slices `lc-s10` to `lc-s12`), after the owner found Plan a launch's steps confusing taken together; **the owner answered its nine cards the same day** ([their answers](#reading-the-owners-answers-23-dec-2026)): six as leaned, and three that rewrote rows (LC65, LC72, LC76). **`lc-s10`, its first slice, is built** the same day (Framework 0.869.0, Radio 0.547.0; [as built](#lc-s10-as-built)); `lc-s11` and `lc-s12` each wait on a go. Rows LC1 to LC86, twelve slices (`lc-s1` to `lc-s12`) in
 `config/designs/lc.json`. **The owner answered all fifteen cards the same day** ([their answers](#the-owners-answers-to-the-cards)), and
 each slice's plan asks its own cards since. Every slice waits on a go, and each build is its own session. The first slice, `lc-s1`, is a fix for a fault the owner met in play and can go ahead of everything else.
 **`lc-s1` planned the same day** ([its plan](#lc-s1-planned)): the likely cause of the wrong package was found in the code (LC6), a row
@@ -1363,7 +1363,7 @@ build**, before and after (ask the owner first).
 | Slice | Rows | Waits on |
 | --- | --- | --- |
 | `lc-s10`, reading the screen | LC59 to LC75, LC79 to LC82, and the lookup half of LC83 that LC65 needs | **Built 23 Dec 2026** ([as built](#lc-s10-as-built)), with IG16 |
-| `lc-s11`, reach and other authors | LC76 to LC78, the rest of LC83, LC84 | `lc-s10`, a go |
+| `lc-s11`, reach and other authors | LC76 to LC78, the rest of LC83, LC84 | **Built 23 Dec 2026** ([as built](#lc-s11-as-built)) |
 | `lc-s12`, cut text reports itself (a sketch) | LC85 | `lc-s10`; its kit half is proposed to phobos-modkit |
 
 #### Reading: the owner's answers (23 Dec 2026)
@@ -1442,6 +1442,40 @@ owner to revise.
 - **Risk**: low. Nothing is lost but the oxygen that boils from its flasks once they are out, 1.5 % a day.
 - **Cost**: nothing while nobody unloads; one short list looked up for each joined machine as a pipe shares.
 
+#### lc-s11, as built
+
+Built on 23 Dec 2026 (Framework 0.873.0, Radio 0.550.0), on the owner's card that day: "Go, build lc-s11" [O]. LC76 to LC78, the rest of LC83,
+and LC84. **No setting was added and nothing new is saved.** What Part H did not settle is the agent's [A], for the owner to revise.
+
+- **The marks** (LC76) were shown to the owner as a picture before the build was committed; the answer: **"Yes, but H for the big dish"** [O].
+
+| Mark | Kind | Mark | Kind |
+| --- | --- | --- | --- |
+| Round, C | communications | Round with a bar, L | linear transponder |
+| Square, M | mail | Square with a bar, T | radio telescope |
+| Hexagon, S | geostationary (it stands in a slot) | Hexagon with a bar, H | the big dish |
+| Diamond, R | recon | Triangle, X | another faction's recon |
+
+- **They are 18 px, not the design's 14**: in the picture a letter at 14 to 16 px was muddy, and the round and the hexagon looked alike until the
+  hexagon was made flatter. Under 14 px the shape is drawn alone. `KindMarkRule` settles them; `tests/test_kind_marks.py` holds the shipped Defs to
+  letters and outlines that cannot be mistaken for each other.
+- **Also told without colour**: a place in What for says "needs more" or "has enough" beside its amber or green edge, and on a strike's
+  map enemies are triangles, allies round and others square, with no letter.
+- **Buttons** (LC77): 24 px, the kit's height, everywhere in the panel. Those under a planned launch go on to a second line where the panel is narrow; at
+  520 px they would otherwise have lain over each other.
+- **The draft** (LC78) is `LaunchDraft`, held unsaved by `WorldComponent_PhobosSatellitePlans`, so it goes with the game it was begun in and never reaches
+  another save. It holds the step shown, the searches and "Planned. It is above." too. Once a rare tick it lets go of a launch whose home is gone.
+- **The words** (LC83): nine have one explanation each, in the same table. `KitTerms` makes the tip, with what else the word is called. The guide page's
+  list is held to the table by `tests/test_launch_terms.py`, which prints the row to paste: a test rather than a generator, so phobos-modkit needed no
+  change. **Plain leaves the inclination out.** "Position" (Plain) and "slot" (Engineer) now follow the mode as well.
+- **A kind of mission of its own** (LC84): `MissionPlanning` in the Framework, offered by the kind's `MissionWorker`. Only the loads, the third step's
+  answer and its drawing must be given. **Satellite and Strike keep their own steps in the window**; they do not derive from it.
+- **Against [the shared checklist](#reading-the-checklist)**: 1 as `lc-s10`; 2 marks and words beside every colour in the panel; 3 no figure is cut; 4 the
+  answers are kept; 5 tips and guide from the one table; 6 another kind's steps show their keys; 7 as `lc-s10`.
+- **Not known**: the marks at 18 px and the larger buttons have been seen only in a picture and in sums, not in the running game. **Nothing ships that
+  uses `MissionPlanning`**, so it is compiled, never run, and is not promised to modders yet.
+- **Cost**: a small picture and a letter where a coloured edge was; nothing with the panel closed but one look at the draft every 250 ticks.
+
 ### Advised against [A]
 
 - **Dice for a launch failing.** The stuck dish already rolls (`UnfoldingDish.stuckChance`); by the shared rule it follows honest
@@ -1500,7 +1534,7 @@ In `config/designs/lc.json`. Each is its own session.
 | `lc-s8` | Later: campaigns, the log, telemetry, the helper (a sketch) | LC45 to LC48 | The Orbit steps seen in play (`lc-s5`), then its own plan |
 | `lc-s9` | Filters for what is in orbit, on the globe, the flat map and the timeline; [built](#lc-s9-as-built) on 22 Dec 2026 | LC49 to LC58 | Done |
 | `lc-s10` | Reading the screen: named bands, steps that show their answers, one name for one thing in each display mode, keys, uncut figures, a guide page; designed 23 Dec 2026 ([Part H](#part-h-reading-the-screen-lc-s10-lc-s11-lc-s12)), its cards answered the same day | LC59 to LC75, LC79 to LC82, LC83's lookup | **Built 23 Dec 2026** ([as built](#lc-s10-as-built)) |
-| `lc-s11` | Reach and other authors: a letter and a shape for each kind, larger buttons, a kept draft, the rest of the table of terms, a mission kind's own answers | LC76 to LC78, LC83, LC84 | `lc-s10`; a go |
+| `lc-s11` | Reach and other authors: a letter and a shape for each kind, larger buttons, a kept draft, the rest of the table of terms, a mission kind's own answers | LC76 to LC78, LC83, LC84 | **Built 23 Dec 2026** ([as built](#lc-s11-as-built)) |
 | `lc-s12` | Cut text reports itself (a sketch) | LC85 | `lc-s10`; its own plan |
 
 `lc-s8` now comes after `lc-s10` as well, so campaigns and the helper are planned against the screen as Part H leaves it. LC86, the
@@ -1555,7 +1589,7 @@ names and best time are from the owner's three pictures; which kind each satelli
   hours (its row 4) is now known from the code ([as built](#lc-s10-as-built)).
 - **Part H's words are in the game since `lc-s10`.** The owner chose that they follow the display mode [O]; which word each
   mode uses is the agent's table, which the owner took as proposed [O, card `lc-read-mode-words`].
-- **That a shape with a letter reads at 14 px on the owner's screen is reasoned, not seen** (LC76): `lc-s11`'s build shows pictures first.
+- **That a shape with a letter reads on the owner's screen is seen in a picture, not in the game** (LC76), at 18 px rather than 14.
 
 ## Links
 

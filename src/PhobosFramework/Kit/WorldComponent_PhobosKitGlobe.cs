@@ -158,6 +158,11 @@ public class WorldComponent_PhobosKitGlobe : WorldComponent
     {
         Color colour = mark.Colour;
         if (mark.Shape == KitMarkShape.Beside) return;
+        if (mark.Shape == KitMarkShape.Blip && mark.Face is { } face)
+        {
+            KitFaces.Draw(area, face, colour);
+            return;
+        }
         if (mark.Shape == KitMarkShape.Patch) colour.a *= PatchAlpha;
         GUI.color = colour;
         GUI.DrawTexture(area, mark.Shape == KitMarkShape.Blip && mark.Icon != null ? mark.Icon : KitGlobe.SoftDot);

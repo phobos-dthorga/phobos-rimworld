@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Phobos.Framework.Rules;
 using UnityEngine;
 using Verse;
 
@@ -254,6 +255,9 @@ public static class KitGallery
             new KitKeyEntry(KitColours.Good, "PhobosKit_SampleLaneCover".Translate().Resolve()),
             new KitKeyEntry(KitColours.Caution, "PhobosKit_SampleLaneHolds".Translate().Resolve(), KitKeyShape.Line),
             new KitKeyEntry(Color.white, "PhobosKit_SampleLaneMissions".Translate().Resolve(), KitKeyShape.Mark),
+            // A kind told by its shape and letter as well as its colour.
+            new KitKeyEntry(KitColours.Good, "PhobosKit_SampleTruck".Translate().Resolve()) { Face = new KindMarkFace(KindShape.Hexagon, false, "T") },
+            new KitKeyEntry(KitColours.Caution, "PhobosKit_SampleTrailer".Translate().Resolve()) { Face = new KindMarkFace(KindShape.Square, true, "R") },
         };
         float used = KitKey.Draw(rect, entries);
         // The one-line form, in too little room: the rest is counted, and the whole key is in its tip.

@@ -54,7 +54,7 @@ All in the namespace `Phobos.Framework.Space`.
 
 | Piece | What it is for |
 | --- | --- |
-| `PhobosSpaceKindDef` | A kind of thing in orbit, in XML: its world object, `heightMetres`, `geostationary`, `wear`, `plannerColour`, `iconPath` |
+| `PhobosSpaceKindDef` | A kind of thing in orbit, in XML: its world object, `heightMetres`, `geostationary`, `wear`, `plannerColour`, `iconPath`, and its mark: `markShape` (Round, Square, Diamond, Triangle or Hexagon), `markBar` (a bar under the shape) and `markLetter` (one letter, which translators may change). A kind that names none takes the next free shape and the first letter of its label that is like no other (Framework 0.873.0) |
 | `PhobosSpaceWear` | How a kind ages: battery wear a day, the worn share, how often a worn one dies and a dead one comes back |
 | `WorldObject_PhobosSpaceThing` | The base for anything in orbit: give `HeightMetres` and `LapTicks` (or a kind), work in `Look`, and its place, ageing and save are done |
 | `WorldObjectComp_PhobosSpacePart` | A part of a kind (a comp on its world object) whose `Look` the base calls each look, after its own: the Radio's recon camera is one |
@@ -473,6 +473,12 @@ public class CompBeaconPad : CompPhobosLauncher
 - **A kind of mission of your own**: a `PhobosMissionKindDef` in XML and a class deriving from `MissionWorker`. From Framework 0.850.0 it may
   also say its least hold (`LeastHoldHours`), what must happen first at its time (`AtTime`), when it can never go any more (`Ended`), and
   its own letter and message (`LetterText`, `HoldBeginsText`).
+- **Steps of its own in launch control** (Framework 0.873.0): a worker that answers `OffersPlanning` with true stands beside Satellite and
+  Strike, and `NewPlanning` gives a class of yours deriving from `MissionPlanning`. You must give three things: `Loads`, what can go;
+  `WhereAnswer`, where it is to go in a few words, or null until that is chosen; and `DrawWhere`, the third step. The list of loads, the home,
+  the time, the wait and Plan it are drawn for you. Give `Sentence`, `KeyEntries`, `WhyNot`, `Turn` (the left and right arrows), `Fill` (what only your
+  mission holds) or `DrawOnGlobe` where the default does not say enough. Change your own fields through `Change`, or the screen keeps its old
+  words. `WhyNoPlanning` greys the choice with a reason, and `Line` is a planned one's line. **Not promised yet**: nobody has used it.
 - **A strike** (Framework 0.850.0) is a `PhobosStrikeMission`: plan one with `MissionWorker_Strike.Plan`. It goes only from an
   `IPhobosStrikePoint`, a launch point with a panel for its keys, and only as they are turned. From Framework 0.852.0 it may go from a hull too:
   `IPhobosCrewedStrikePoint` is a strike point whose crew is aboard, and `Plan` has a version that takes the hull. Several at one time go in the

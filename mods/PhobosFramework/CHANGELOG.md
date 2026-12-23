@@ -4,6 +4,23 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.873.0] - 2026-12-23 - Draft
+
+What launch control in D'thorga Signals and Society needed for marks, explained words and other mods' launches (slice lc-s11, LC76, LC83 and LC84;
+docs/development/launch-control.md), on the owner's go of 23 Dec 2026. No setting is added, removed or given a new default.
+
+### For modders
+
+- **A kind of thing in orbit has a mark, a shape with a letter in it**: markShape, markBar and markLetter on PhobosSpaceKindDef. A kind that names none is given a free one that
+  cannot be mistaken for another's.
+- **KitFaces draws such a mark**, and KitLane, KitGlobeMark and KitKeyEntry each take one as Face. KindMarkRule gives out shapes and letters for kinds of your own.
+- **KitTerms gives a word its tip**: its name in the display mode, what it means, and what else it is called.
+- **Your kind of mission can be planned in launch control**: answer OffersPlanning in your MissionWorker and return a MissionPlanning from NewPlanning. Not promised yet.
+
+### Save compatibility
+
+- Safe to update mid-game: nothing new is saved.
+
 ## [0.871.0] - 2026-12-23 - Draft
 
 What launch control in D'thorga Signals and Society needed to be bigger and to unload a silo (LC87 to LC89; docs/development/launch-control.md), on the owner's words of

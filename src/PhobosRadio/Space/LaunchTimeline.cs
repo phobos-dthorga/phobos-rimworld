@@ -23,6 +23,7 @@ namespace Phobos.Radio.Services;
 /// <para>Since Radio 0.547.0 (LC60, LC68) the lanes come in two sets, so the window keeps the first in view above the second, which scrolls:
 /// <see cref="Fixed"/>, the launches and the place's cover, and <see cref="Passes"/>, a lane for each satellite. The launch being planned has a
 /// pale mark on the launches' lane, with the word "new"; and <see cref="Key"/> says what each colour drawn means.</para>
+/// <para>Since Radio 0.550.0 (LC76) each satellite's lane opens with its kind's mark, a shape with a letter in it, so no lane is told by its colour alone.</para>
 /// <para>Cost: nothing while launch control is shut. Open, every <see cref="ReadEvery"/> ticks and on each change of the trial, the place or the span:
 /// each satellite's kept day of passes over one place (a few passes each), as the planner's Cover view did for every place.</para>
 /// </summary>
@@ -117,6 +118,7 @@ public sealed class LaunchTimeline
         Covered = cover.Covered;
         key.Insert(0, new KitKeyEntry(KitColours.Good, "PhobosLaunchCtl_KeyCover".Translate().Resolve()));
         bool anyWorn = false, anyTheirs = false;
+        KindMarkFace? theirMark = null;
 
         // Each satellite the filter shows, ours first (LC49): its passes over the place, and the worn-by day of ours; the dead dim, and others' that the
         // colony knows of in red. One the filter dims never rises here, so its lane is empty and its name faint (LC54).
@@ -130,17 +132,20 @@ public sealed class LaunchTimeline
                 worn.Add(new KitTimeMark(now + (int)(days_ * GenDate.TicksPerDay), KitColours.Caution, "PhobosLaunchCtl_WornBy".Translate(thing.Label.Named("SATELLITE")).Resolve()));
             string label = thing.Dead ? "PhobosLaunchCtl_LaneDead".Translate(thing.Label.Named("SATELLITE")).Resolve()
                 : thing.Ours ? thing.Label : "PhobosLaunchCtl_LaneTheirs".Translate(thing.Label.Named("SATELLITE")).Resolve();
-            passes.Add(new KitLane(label, Spans: spans, Marks: worn) { Faint = show == OrbitShow.Faint });
+            passes.Add(new KitLane(label, Spans: spans, Marks: worn) { Faint = show == OrbitShow.Faint, Face = thing.Kind?.Mark, FaceColour = colour });
             LaneThings.Add(thing);
             anyWorn |= worn.Count > 0;
             anyTheirs |= !thing.Ours;
+            if (!thing.Ours) theirMark ??= thing.Kind?.Mark;
         }
-        // The key: each kind of ours that has a lane, in the colour its passes are drawn in, then others', then the worn-by day.
+        // The key: each kind of ours that has a lane, with the mark at its head (LC76) in the colour its passes are drawn in, then others', then the worn-by day.
         if (filter.Is(OrbitSwitch.Ours))
             foreach ((PhobosSpaceKindDef kind, int _) in filter.Kinds)
-                if (filter.ShowsKind(kind)) key.Add(new KitKeyEntry(kind.plannerColour, kind.label));
-        if (anyTheirs) key.Add(new KitKeyEntry(Theirs, "PhobosLaunchCtl_KeyTheirs".Translate().Resolve()));
+                if (filter.ShowsKind(kind)) key.Add(new KitKeyEntry(kind.plannerColour, kind.label) { Face = kind.Mark });
+        if (anyTheirs) key.Add(new KitKeyEntry(Theirs, "PhobosLaunchCtl_KeyTheirs".Translate().Resolve()) { Face = theirMark });
         if (anyWorn) key.Add(new KitKeyEntry(KitColours.Caution, "PhobosLaunchCtl_KeyWorn".Translate().Resolve(), KitKeyShape.Mark));
+        if (Seen.Wants("radio.launch-control-marks", null, "lanes") && LaneThings.Select(static thing => thing.Kind).Where(static kind => kind != null).Distinct().Count() is > 0 and var marked)
+            Seen.Note("radio.launch-control-marks", null, marked + " kinds marked on the lanes", "lanes", new[] { new KeyValuePair<string, double>("kinds", marked) });
         int lanes = fixedLanes.Count + passes.Count;
         if (Seen.Wants("radio.launch-control-timeline"))
             Seen.Note("radio.launch-control-timeline", null, lanes + " lanes over " + days + " days", null,

@@ -194,6 +194,9 @@ public sealed class WorldComponent_PhobosSatellitePlans : WorldComponent_PhobosS
     /// <summary>What launch control shows of what is in orbit, saved with the game (LC56, Radio 0.540.0).</summary>
     public LaunchControlFilter Filter => filter;
 
+    /// <summary>The new launch being planned (LC78, Radio 0.550.0): kept while the game runs, never saved.</summary>
+    public LaunchDraft Draft { get; } = new(); // not saved
+
     public override void ExposeData()
     {
         base.ExposeData();
@@ -241,6 +244,8 @@ public sealed class WorldComponent_PhobosSatellitePlans : WorldComponent_PhobosS
     public override void WorldComponentTick()
     {
         if (Launches.Count > 0) CarryOver();
+        // A home left behind is not kept in memory for a launch nobody has open.
+        if (Draft.Begun && Find.TickManager.TicksGame % GenTicks.TickRareInterval == 0) Draft.DropGone();
     }
 
     /// <summary>Hands the launches of an older save to the missions, once; the list is empty after. Safe to call at any time a game is loaded.</summary>

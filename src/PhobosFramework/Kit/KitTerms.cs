@@ -1,3 +1,8 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using Verse;
+
 namespace Phobos.Framework.Kit;
 
 /// <summary>How much of the trade's language a screen speaks: the same three as a mod's display mode, in the same order. The kit's own, so that the
@@ -27,4 +32,36 @@ public readonly record struct KitTerm(string Plain, string Operator, string Engi
         KitWording.Operator => Operator,
         _ => Engineer,
     };
+}
+
+/// <summary>A word of a screen's that a player may not know (Framework 0.873.0; LC83 in docs/development/launch-control.md): its name in each display mode,
+/// and the language key of the one explanation it has in them all.</summary>
+public readonly record struct KitDefinedTerm(KitTerm Name, string Explained);
+
+/// <summary>
+/// Says what a word means, where a screen uses it (Framework 0.873.0; LC83 in docs/development/launch-control.md): its name, its one explanation, and its
+/// names in the other display modes ("Also called: launch window"), so a player who changes mode, or reads a guide written in another, is not
+/// lost. A screen keeps its words in one table of <see cref="KitDefinedTerm"/>s, and its tips and its guide page both read that. No game in it.
+/// <para>Cost: nothing until the mouse is over the word.</para>
+/// </summary>
+public static class KitTerms
+{
+    /// <summary>The word's name in <paramref name="mode"/>.</summary>
+    public static string Name(KitDefinedTerm term, KitWording mode) => term.Name.Key(mode).Translate().Resolve();
+
+    /// <summary>The word's tip: its name, what it means, and what else it is called.</summary>
+    public static string Tip(KitDefinedTerm term, KitWording mode)
+    {
+        string name = Name(term, mode), tip = "<b>" + name.CapitalizeFirst() + "</b>\n" + term.Explained.Translate().Resolve();
+        var others = new List<string>();
+        foreach (KitWording other in Enum.GetValues(typeof(KitWording)))
+            if (Name(term, other) is var called && called != name && !others.Contains(called)) others.Add(called);
+        return others.Count == 0 ? tip : tip + "\n\n" + "PhobosKit_TermAlso".Translate(others.ToCommaList().Named("NAMES")).Resolve();
+    }
+
+    /// <summary>Gives <paramref name="rect"/> the word's tip, after <paramref name="first"/> where that place has something of its own to say.</summary>
+    public static void TipOn(Rect rect, KitDefinedTerm term, KitWording mode, string? first = null)
+    {
+        if (Mouse.IsOver(rect)) TooltipHandler.TipRegion(rect, first == null ? Tip(term, mode) : first + "\n\n" + Tip(term, mode));
+    }
 }

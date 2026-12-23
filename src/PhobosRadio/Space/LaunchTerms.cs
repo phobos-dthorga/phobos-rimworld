@@ -10,8 +10,9 @@ namespace Phobos.Radio.Services;
 /// of 23 Dec 2026: "Three sets, as proposed"). The mode is the Radio's own <b>Display mode</b> setting; no setting is added. Every text that
 /// names one of these asks here, so the timeline, the planned launch, the steps and a boat's page say the same word.
 /// <para>The words are in PhobosRadio_LaunchTerms.xml, three keys a term (<c>_Plain</c>, <c>_Operator</c>, <c>_Engineer</c>), each with the same
-/// placeholders; tests/test_launch_terms.py holds them to that. The tips that say a term's other names, and the guide's list of them, are slice
-/// lc-s11's.</para>
+/// placeholders; tests/test_launch_terms.py holds them to that. Since Radio 0.550.0 (the rest of LC83) the words a player may not know have one explanation
+/// each too (<c>_Explained</c>): their tips read it, and the guide's page "Reading launch control" lists the same words, held to this table by the same
+/// test.</para>
 /// </summary>
 public static class LaunchTerms
 {
@@ -25,6 +26,31 @@ public static class LaunchTerms
     static readonly KitTerm ThisLaunchTerm = new("PhobosLaunchTerm_ThisLaunch_Plain", "PhobosLaunchTerm_ThisLaunch_Operator", "PhobosLaunchTerm_ThisLaunch_Engineer");
     static readonly KitTerm HoldTerm = new("PhobosLaunchTerm_Hold_Plain", "PhobosLaunchTerm_Hold_Operator", "PhobosLaunchTerm_Hold_Engineer");
     static readonly KitTerm HoldNotTerm = new("PhobosLaunchTerm_HoldNot_Plain", "PhobosLaunchTerm_HoldNot_Operator", "PhobosLaunchTerm_HoldNot_Engineer");
+
+    // The words that are explained, in the order the guide's page lists them.
+    public static readonly KitDefinedTerm BestTimeWord = new(new("PhobosLaunchTerm_BestTimeName_Plain", "PhobosLaunchTerm_BestTimeName_Operator", "PhobosLaunchTerm_BestTimeName_Engineer"), "PhobosLaunchTerm_BestTimeName_Explained");
+    public static readonly KitDefinedTerm ThisLaunchWord = new(new("PhobosLaunchTerm_ThisLaunch_Plain", "PhobosLaunchTerm_ThisLaunch_Operator", "PhobosLaunchTerm_ThisLaunch_Engineer"), "PhobosLaunchTerm_ThisLaunch_Explained");
+    public static readonly KitDefinedTerm OrderWord = new(new("PhobosLaunchTerm_Order_Plain", "PhobosLaunchTerm_Order_Operator", "PhobosLaunchTerm_Order_Engineer"), "PhobosLaunchTerm_Order_Explained");
+    public static readonly KitDefinedTerm HoldWord = new(new("PhobosLaunchTerm_HoldName_Plain", "PhobosLaunchTerm_HoldName_Operator", "PhobosLaunchTerm_HoldName_Engineer"), "PhobosLaunchTerm_HoldName_Explained");
+    public static readonly KitDefinedTerm HeadingWord = new(new("PhobosLaunchTerm_Heading_Plain", "PhobosLaunchTerm_Heading_Operator", "PhobosLaunchTerm_Heading_Engineer"), "PhobosLaunchTerm_Heading_Explained");
+    public static readonly KitDefinedTerm InclinationWord = new(new("PhobosLaunchTerm_Inclination_Plain", "PhobosLaunchTerm_Inclination_Operator", "PhobosLaunchTerm_Inclination_Engineer"), "PhobosLaunchTerm_Inclination_Explained");
+    public static readonly KitDefinedTerm SlotWord = new(new("PhobosLaunchTerm_Slot_Plain", "PhobosLaunchTerm_Slot_Operator", "PhobosLaunchTerm_Slot_Engineer"), "PhobosLaunchTerm_Slot_Explained");
+    public static readonly KitDefinedTerm FootprintWord = new(new("PhobosLaunchTerm_Footprint_Plain", "PhobosLaunchTerm_Footprint_Operator", "PhobosLaunchTerm_Footprint_Engineer"), "PhobosLaunchTerm_Footprint_Explained");
+    public static readonly KitDefinedTerm LongestGapWord = new(new("PhobosLaunchTerm_LongestGap_Plain", "PhobosLaunchTerm_LongestGap_Operator", "PhobosLaunchTerm_LongestGap_Engineer"), "PhobosLaunchTerm_LongestGap_Explained");
+
+    /// <summary>Gives a place on the screen a word's tip: its name, what it means and what else it is called; after <paramref name="first"/>, where that
+    /// place has something of its own to say.</summary>
+    public static void TipOn(UnityEngine.Rect rect, KitDefinedTerm word, string? first = null)
+    {
+        KitTerms.TipOn(rect, word, Mode, first);
+        if (Mouse.IsOver(rect) && Seen.Wants("radio.launch-control-words", null, Mode.ToString())) Seen.Note("radio.launch-control-words", null, KitTerms.Tip(word, Mode), Mode.ToString());
+    }
+
+    /// <summary>Whether the screen speaks plain words, which leave a satellite's inclination out.</summary>
+    public static bool Plainly => Mode == KitWording.Plain;
+
+    /// <summary>Where a geostationary satellite stands, as a noun: "position", or "slot".</summary>
+    public static string Slot => KitTerms.Name(SlotWord, Mode);
 
     static KitWording Mode => (KitWording)(int)RadioMod.Settings.displayMode;
 

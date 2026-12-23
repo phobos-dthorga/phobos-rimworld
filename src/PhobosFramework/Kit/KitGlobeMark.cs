@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Phobos.Framework.Rules;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
@@ -62,6 +63,10 @@ public sealed class KitGlobeMark
 
     /// <summary>The blip's picture, drawn in <see cref="Colour"/> where it is white; none draws a soft dot.</summary>
     public Texture2D? Icon;
+
+    /// <summary>The mark of its kind (Framework 0.873.0, LC76), drawn in <see cref="Colour"/> in place of a picture or dot; give it a <see cref="Size"/> of
+    /// <see cref="KitFaces.Size"/>, or its letter may not be read.</summary>
+    public KindMarkFace? Face;
 
     public Color Colour = Color.white;
 

@@ -45,4 +45,53 @@
   <PhobosLaunchTerm_HoldNot_Plain>Do not wait</PhobosLaunchTerm_HoldNot_Plain>
   <PhobosLaunchTerm_HoldNot_Operator>Do not hold</PhobosLaunchTerm_HoldNot_Operator>
   <PhobosLaunchTerm_HoldNot_Engineer>Do not hold</PhobosLaunchTerm_HoldNot_Engineer>
+
+  <!-- The words that have a tip, and are listed on the guide's page. _Explained is the one explanation, the same in every display mode.
+       First, the time that gives the most cover. -->
+  <PhobosLaunchTerm_BestTimeName_Plain>best time</PhobosLaunchTerm_BestTimeName_Plain>
+  <PhobosLaunchTerm_BestTimeName_Operator>best time (launch window)</PhobosLaunchTerm_BestTimeName_Operator>
+  <PhobosLaunchTerm_BestTimeName_Engineer>launch window</PhobosLaunchTerm_BestTimeName_Engineer>
+  <PhobosLaunchTerm_BestTimeName_Explained>The time of day at which a launch fills the most hours your other satellites leave empty. It comes round again each day.</PhobosLaunchTerm_BestTimeName_Explained>
+
+  <!-- The launch being planned. Its names are above. -->
+  <PhobosLaunchTerm_ThisLaunch_Explained>The new launch you are choosing in the steps. It is only an idea until you press Plan it.</PhobosLaunchTerm_ThisLaunch_Explained>
+
+  <!-- The switch for whether it launches without the player. Its names are above. -->
+  <PhobosLaunchTerm_Order_Explained>On: it launches by itself when its time comes, and colonists are asked to load one if no silo there holds it. Off: only a letter comes, and you launch it yourself.</PhobosLaunchTerm_Order_Explained>
+
+  <!-- How long it may wait. -->
+  <PhobosLaunchTerm_HoldName_Plain>wait</PhobosLaunchTerm_HoldName_Plain>
+  <PhobosLaunchTerm_HoldName_Operator>hold</PhobosLaunchTerm_HoldName_Operator>
+  <PhobosLaunchTerm_HoldName_Engineer>hold</PhobosLaunchTerm_HoldName_Engineer>
+  <PhobosLaunchTerm_HoldName_Explained>How long the launch may wait once its time comes, for weather, power, propellant or a satellite still being loaded. It goes as soon as that clears. After this long it waits for the same time the next day. A later launch only moves its passes later in the day.</PhobosLaunchTerm_HoldName_Explained>
+
+  <!-- The way a satellite leaves. -->
+  <PhobosLaunchTerm_Heading_Plain>heading</PhobosLaunchTerm_Heading_Plain>
+  <PhobosLaunchTerm_Heading_Operator>heading</PhobosLaunchTerm_Heading_Operator>
+  <PhobosLaunchTerm_Heading_Engineer>heading</PhobosLaunchTerm_Heading_Engineer>
+  <PhobosLaunchTerm_Heading_Explained>The direction it leaves in: 0 degrees is north, 90 is east. It decides which places its orbit passes over.</PhobosLaunchTerm_Heading_Explained>
+
+  <!-- Not shown in the Plain display mode; the guide lists it. -->
+  <PhobosLaunchTerm_Inclination_Plain>inclination</PhobosLaunchTerm_Inclination_Plain>
+  <PhobosLaunchTerm_Inclination_Operator>inclination</PhobosLaunchTerm_Inclination_Operator>
+  <PhobosLaunchTerm_Inclination_Engineer>inclination</PhobosLaunchTerm_Inclination_Engineer>
+  <PhobosLaunchTerm_Inclination_Explained>How far north and south of the equator its orbit reaches. It is never less than the silo's latitude, and least when heading due east.</PhobosLaunchTerm_Inclination_Explained>
+
+  <!-- Also put into other texts as {POSITION}: "The nearest position that works". -->
+  <PhobosLaunchTerm_Slot_Plain>position</PhobosLaunchTerm_Slot_Plain>
+  <PhobosLaunchTerm_Slot_Operator>position (slot)</PhobosLaunchTerm_Slot_Operator>
+  <PhobosLaunchTerm_Slot_Engineer>slot</PhobosLaunchTerm_Slot_Engineer>
+  <PhobosLaunchTerm_Slot_Explained>Where a geostationary satellite stands: over the equator, always above the same ground.</PhobosLaunchTerm_Slot_Explained>
+
+  <!-- The ring drawn round it on the maps. -->
+  <PhobosLaunchTerm_Footprint_Plain>footprint</PhobosLaunchTerm_Footprint_Plain>
+  <PhobosLaunchTerm_Footprint_Operator>footprint</PhobosLaunchTerm_Footprint_Operator>
+  <PhobosLaunchTerm_Footprint_Engineer>footprint</PhobosLaunchTerm_Footprint_Engineer>
+  <PhobosLaunchTerm_Footprint_Explained>The ground a satellite can be heard from now.</PhobosLaunchTerm_Footprint_Explained>
+
+  <!-- In a place's figures. -->
+  <PhobosLaunchTerm_LongestGap_Plain>longest gap</PhobosLaunchTerm_LongestGap_Plain>
+  <PhobosLaunchTerm_LongestGap_Operator>longest gap</PhobosLaunchTerm_LongestGap_Operator>
+  <PhobosLaunchTerm_LongestGap_Engineer>longest gap</PhobosLaunchTerm_LongestGap_Engineer>
+  <PhobosLaunchTerm_LongestGap_Explained>The longest wait in a day between one satellite leaving this place's sky and the next one coming.</PhobosLaunchTerm_LongestGap_Explained>
 </LanguageData>

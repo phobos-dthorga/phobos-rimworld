@@ -19,20 +19,19 @@ namespace Phobos.Radio.UI;
 /// </summary>
 public sealed partial class Window_LaunchControl
 {
-    /// <summary>Whether the steps plan a strike rather than a satellite.</summary>
-    bool forStrike;
+    /// <summary>Whether the steps plan a strike rather than a satellite or a mission of another kind.</summary>
+    bool ForStrike => draft.Kind == PhobosMissionKindDefOf.PhobosMission_Strike;
 
     /// <summary>The strike being planned, or null until its steps are opened.</summary>
-    public StrikeTrial? Strike { get; private set; }
+    public StrikeTrial? Strike { get => draft.Strike; private set => draft.Strike = value; }
 
     /// <summary>The strike to draw on the globe: the one being planned, while its steps are what is shown.</summary>
-    public StrikeTrial? StrikeShown => forStrike && KitViews.Chosen(ViewStrip, Views) == "plan" ? Strike : null;
+    public StrikeTrial? StrikeShown => ForStrike && KitViews.Chosen(ViewStrip, Views) == "plan" ? Strike : null;
 
     /// <summary>The mission chosen on the timeline or the board.</summary>
     public PhobosMission? Chosen => chosen;
 
     static string OrderWords(bool strike) => strike ? "PhobosLaunchCtl_StrikeOrder".Translate().Resolve() : LaunchTerms.Order;
-    static string OrderTip(bool strike) => (strike ? "PhobosLaunchCtl_StrikeOrderTip" : "PhobosSatPlan_OrderTip").Translate().Resolve();
 
     // ===== A planned strike, chosen =====
 
@@ -45,16 +44,9 @@ public sealed partial class Window_LaunchControl
             : "PhobosLaunchCtl_StrikeLine".Translate(goes, from, hours.ToString("0.#").Named("HOURS"))).Resolve();
     }
 
-    /// <summary>Which silo it goes from (a boat's leaves from any of her tubes that holds one), and agreeing to a war it would start since it was planned.</summary>
-    void DrawChosenStrike(PhobosStrikeMission strike, float x, float y)
+    /// <summary>Agreeing to a war a planned strike would start since it was planned.</summary>
+    void DrawAgree(PhobosStrikeMission strike, Faction faction, Rect agree)
     {
-        if (strike.hull == null)
-        {
-            DrawStrikeSilo(strike, x, y);
-            x += 144f;
-        }
-        if (strike.warAccepted || MissileOrders.WouldStartWar(PhobosLaunchLoadExtension.Of(strike.item), strike.target) is not { } faction) return;
-        var agree = new Rect(x, y, 110f, 20f);
         TooltipHandler.TipRegion(agree, "PhobosLaunchBay_StartsWar".Translate(faction.Name.Named("FACTION")));
         if (Widgets.ButtonText(agree, "PhobosLaunchCtl_StrikeAnyway".Translate().Truncate(100f))) AskWar(faction, () =>
         {
@@ -63,12 +55,12 @@ public sealed partial class Window_LaunchControl
         });
     }
 
-    void DrawStrikeSilo(PhobosStrikeMission strike, float x, float y)
+    /// <summary>Which launch point of its home a planned strike, or a mission of another kind (LC84), goes from. A boat's leaves from any of her tubes that holds one.</summary>
+    void DrawChosenSilo(PhobosMission mission, Rect silo)
     {
-        List<IPhobosLaunchPoint> there = strike.home?.Map is { } map ? LaunchPoints.On(map).Where(point => strike.kind!.Worker.Serves(strike, point)).OrderBy(static point => point.PadNumber).ToList() : new();
-        string which = there.FirstOrDefault(strike.IsPinned) is { } only ? "PhobosSatPlan_OnlySilo".Translate(only.PadName.Named("SILO")).Resolve() : "PhobosSatPlan_AnySilo".Translate().Resolve();
-        var silo = new Rect(x, y, 140f, 20f);
-        TooltipHandler.TipRegion(silo, which + "\n\n" + "PhobosLaunchCtl_StrikeSiloTip".Translate());
+        List<IPhobosLaunchPoint> there = mission.home?.Map is { } map ? LaunchPoints.On(map).Where(point => mission.kind!.Worker.Serves(mission, point)).OrderBy(static point => point.PadNumber).ToList() : new();
+        string which = there.FirstOrDefault(mission.IsPinned) is { } only ? "PhobosSatPlan_OnlySilo".Translate(only.PadName.Named("SILO")).Resolve() : "PhobosSatPlan_AnySilo".Translate().Resolve();
+        TooltipHandler.TipRegion(silo, mission is PhobosStrikeMission ? which + "\n\n" + "PhobosLaunchCtl_StrikeSiloTip".Translate().Resolve() : which);
         if (Widgets.ButtonText(silo, which.Truncate(130f)))
         {
             var options = new List<FloatMenuOption> { new("PhobosSatPlan_AnySilo".Translate(), () => Keep(null)) };
@@ -78,7 +70,7 @@ public sealed partial class Window_LaunchControl
 
         void Keep(IPhobosLaunchPoint? point)
         {
-            WorldComponent_PhobosMissions.Current?.Pin(strike, point);
+            WorldComponent_PhobosMissions.Current?.Pin(mission, point);
             board.Stale();
         }
     }
@@ -95,28 +87,15 @@ public sealed partial class Window_LaunchControl
 
     // ===== Planning one, in four steps =====
 
-    /// <summary>A satellite or a strike, at the head of the first step; how tall it is.</summary>
-    float DrawKindChoice(Rect rect)
-    {
-        var satellite = new Rect(rect.x, rect.y, 140f, 24f);
-        var strike = new Rect(satellite.xMax + 6f, rect.y, 140f, 24f);
-        if (KitRows.Toggle(satellite, "PhobosLaunchCtl_ForSatellite".Translate(), !forStrike)) forStrike = false;
-        if (Strike == null && !StrikeTrial.Silos().Any() && StrikeTrial.Boats().Count == 0) KitRows.Unusable(strike, "PhobosLaunchCtl_ForStrike".Translate(), "PhobosLaunchCtl_NoStrikeSilo".Translate());
-        else if (KitRows.Toggle(strike, "PhobosLaunchCtl_ForStrike".Translate(), forStrike)) forStrike = true;
-        if (forStrike) Strike ??= StrikeTrial.New();
-        if (Strike == null) forStrike = false;
-        return 30f;
-    }
-
     void DrawStrikeStep(Rect rect)
     {
         // Its last silo may have gone while a later step was shown.
         if ((Strike ??= StrikeTrial.New()) is not { } strike)
         {
-            forStrike = false;
+            draft.Kind = null;
             return;
         }
-        switch (step)
+        switch (draft.Step)
         {
             case 0: KitText.Quiet(rect, (strike.Hull != null ? "PhobosLaunchCtl_StrikeNoteBoat" : "PhobosLaunchCtl_StrikeNote").Translate(TwoKeys.NeededPlanned.Named("KEYS"))); break;
             case 1: DrawMissiles(rect, strike); break;
@@ -128,13 +107,13 @@ public sealed partial class Window_LaunchControl
     /// <summary>The strike's keys: up and down move the time in Where to and When, Enter in When plans.</summary>
     void StrikeKeys(Event now)
     {
-        if (Strike is not { } strike || step < 2) return;
+        if (Strike is not { } strike || draft.Step < 2) return;
         if (now.keyCode is KeyCode.UpArrow or KeyCode.DownArrow)
         {
             strike.Shift(now.keyCode == KeyCode.UpArrow ? 1 : -1);
             now.Use();
         }
-        else if (step == 3 && now.keyCode is KeyCode.Return or KeyCode.KeypadEnter)
+        else if (draft.Step == 3 && now.keyCode is KeyCode.Return or KeyCode.KeypadEnter)
         {
             PlanStrike(strike);
             now.Use();
@@ -144,37 +123,12 @@ public sealed partial class Window_LaunchControl
     void DrawMissiles(Rect rect, StrikeTrial strike)
     {
         float y = rect.y + KitText.Quiet(new Rect(rect.x, rect.y, rect.width, 60f), "PhobosLaunchCtl_StrikeWhatNote".Translate()) + 4f;
-        var loaded = new Dictionary<ThingDef, int>();
-        if (strike.Hull != null)
-            foreach (ThingDef kind in StrikeTrial.Loads())
-            {
-                if (StrikeTrial.Aboard(strike.Hull, kind) is > 0 and var aboard) loaded[kind] = aboard;
-            }
-        else
-            foreach (LaunchBoardPad pad in board.All)
-                if (pad.Point is IPhobosStrikePoint && pad.Point.Owner.Map == strike.Home && pad.Point.Held is { } held) loaded[held] = loaded.TryGetValue(held, out int count) ? count + 1 : 1;
-        List<ThingDef> kinds = StrikeTrial.Loads().OrderByDescending(loaded.ContainsKey).ThenBy(static kind => kind.label).ToList();
+        Dictionary<ThingDef, int> loaded = strike.Hull is { } hull
+            ? StrikeTrial.Loads().Select(kind => (Kind: kind, Count: StrikeTrial.Aboard(hull, kind))).Where(static held => held.Count > 0).ToDictionary(static held => held.Kind, static held => held.Count)
+            : Loaded(pad => pad.Point is IPhobosStrikePoint && pad.Point.Owner.Map == strike.Home);
         float bottom = rect.yMax - (strike.Hull != null ? 70f : 40f);
-        Rect view = listScroll.Begin(new Rect(rect.x, y, rect.width, bottom - y));
-        for (int i = 0; i < kinds.Count; i++)
-        {
-            ThingDef kind = kinds[i];
-            var row = new Rect(0f, i * 26f, view.width, 24f);
-            if (!listScroll.InView(row.y, 26f)) continue;
-            bool has = loaded.TryGetValue(kind, out int count);
-            KitRows.Row(row, i, selected: strike.Load == kind);
-            Widgets.DrawTextureFitted(new Rect(row.x + 4f, row.y + 2f, 20f, 20f), kind.uiIcon, 1f);
-            TooltipHandler.TipRegion(row, kind.description);
-            using (new TextBlock(has ? Color.white : KitColours.Dim))
-            {
-                Widgets.Label(new Rect(row.x + 30f, row.y + 2f, row.width * 0.45f, 22f), kind.LabelCap.Resolve().Truncate(row.width * 0.45f));
-                Widgets.Label(new Rect(row.x + 30f + row.width * 0.45f, row.y + 2f, row.width * 0.25f, 22f), "PhobosLaunchCtl_Km".Translate(PhobosLaunchLoadExtension.Of(kind)!.reachKm.ToString("#,0").Named("KM")));
-                Widgets.Label(new Rect(row.x + 30f + row.width * 0.70f, row.y + 2f, row.width * 0.30f - 34f, 22f),
-                    (has ? "PhobosLaunchCtl_Loaded".Translate(count.Named("COUNT")) : "PhobosLaunchCtl_NoneLoaded".Translate()).Resolve());
-            }
-            if (Widgets.ButtonInvisible(row)) strike.SetLoad(kind);
-        }
-        listScroll.End(kinds.Count * 26f);
+        DrawLoads(new Rect(rect.x, y, rect.width, bottom - y), StrikeTrial.Loads().ToList(), loaded, strike.Load, strike.SetLoad,
+            static kind => "PhobosLaunchCtl_Km".Translate(PhobosLaunchLoadExtension.Of(kind)!.reachKm.ToString("#,0").Named("KM")).Resolve());
         string from = "PhobosSatPlan_TrialSilo".Translate(strike.FromName.Named("PLACE")).Resolve();
         if (strike.Hull != null) DrawSalvo(new Rect(rect.x, bottom + 6f, rect.width, 24f), strike);
         var button = new Rect(rect.x, rect.yMax - 34f, 240f, 26f);
@@ -275,23 +229,15 @@ public sealed partial class Window_LaunchControl
         }
         // The whole plan in words first (LC63).
         y += Words(new Rect(rect.x, y, rect.width, 0f), StrikeSentence(strike), Color.white) + 6f;
-        Widgets.Label(new Rect(rect.x, y + 3f, 200f, 24f), strike.HoursAway < 0.05f ? "PhobosSatPlan_TrialLaunchNow".Translate()
-            : "PhobosSatPlan_TrialLaunchIn".Translate(strike.HoursAway.ToString("0.#").Named("HOURS")));
-        if (Widgets.ButtonText(new Rect(rect.x + 204f, y, 32f, 24f), "-")) strike.Shift(-1);
-        if (Widgets.ButtonText(new Rect(rect.x + 240f, y, 32f, 24f), "+")) strike.Shift(1);
+        y += DrawTimeRow(new Rect(rect.x, y, rect.width, KitViews.Height), strike.HoursAway, strike.Shift) + 4f;
         // The hour where it goes from as it launches, and lands if the keys are turned at once.
         float east = Find.WorldGrid.LongLatOf(strike.FromTile).x;
         long launch = System.Math.Max(strike.LaunchTick, Find.TickManager.TicksAbs);
-        y += 28f;
         y += Words(new Rect(rect.x, y, rect.width, 0f), "PhobosLaunchCtl_StrikeHours".Translate(GenDate.HourOfDay(launch, east).Named("HOUR"),
             GenDate.HourOfDay(launch + strike.FlightTicks, east).Named("LANDS")).Resolve(), KitColours.Quiet) + 4f;
-        Widgets.Label(new Rect(rect.x, y + 3f, 200f, 24f), "PhobosLaunchCtl_HoldLabel".Translate());
-        var limit = new Rect(rect.x + 204f, y, 120f, 24f);
-        TooltipHandler.TipRegion(limit, (strike.Hull != null ? "PhobosLaunchCtl_StrikeHoldTipBoat" : "PhobosLaunchCtl_StrikeHoldTip").Translate());
-        int least = PhobosMissionKindDefOf.PhobosMission_Strike.Worker.LeastHoldHours, hold = Mathf.Max(holdHours, least);
-        if (Widgets.ButtonText(limit, HoldWords(hold))) OfferLimits(hours => holdHours = hours, least);
-        y += 32f;
-        if (KitRows.Switch(new Rect(rect.x, y, 200f, 24f), OrderWords(true), order, OrderTip(true))) order = !order;
+        y += DrawHoldRow(new Rect(rect.x, y, rect.width, KitViews.Height), (strike.Hull != null ? "PhobosLaunchCtl_StrikeHoldTipBoat" : "PhobosLaunchCtl_StrikeHoldTip").Translate(),
+            PhobosMissionKindDefOf.PhobosMission_Strike.Worker.LeastHoldHours) + 8f;
+        if (OrderSwitch(new Rect(rect.x, y, 200f, KitViews.Height), draft.Order, true)) draft.Order = !draft.Order;
         y += 30f;
         y += KitText.Quiet(new Rect(rect.x, y, rect.width, 60f), (strike.Hull != null ? "PhobosLaunchCtl_StrikeKeysBoat" : "PhobosLaunchCtl_StrikeKeys").Translate(TwoKeys.NeededPlanned.Named("KEYS"))) + 4f;
         if (strike.Hull != null) y += Words(new Rect(rect.x, y, rect.width, 0f), strike.SalvoWords, Color.white) + 4f;
@@ -309,7 +255,7 @@ public sealed partial class Window_LaunchControl
 
         void Do()
         {
-            if (strike.Plan(Mathf.Max(holdHours, PhobosMissionKindDefOf.PhobosMission_Strike.Worker.LeastHoldHours), order) is not { } mission) return;
+            if (strike.Plan(Mathf.Max(draft.HoldHours, PhobosMissionKindDefOf.PhobosMission_Strike.Worker.LeastHoldHours), draft.Order) is not { } mission) return;
             Messages.Message((strike.Together > 1 ? "PhobosLaunchCtl_SalvoPlanned".Translate(strike.Together.Named("COUNT"), mission.TargetName.Named("TARGET"))
                 : "PhobosLaunchCtl_StrikePlanned".Translate(mission.TargetName.Named("TARGET"))), MessageTypeDefOf.TaskCompletion, false);
             chosen = mission;

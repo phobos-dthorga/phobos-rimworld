@@ -48,7 +48,8 @@ world map**, or from a home's **Launch** tab on the world map.
   globe, the flat map and the timeline; it is amber while a satellite that still works is hidden. Press it for every choice, and hold the
   mouse over any of them to read what it does.
   - **Worn-out satellites are hidden at first.** One that starts to work again comes back by itself.
-  - **Each kind has its colour at its left edge**: the colour its tracks and marks are drawn in.
+  - **Each kind has its mark beside it**: a shape with a letter in it, the same as on the timeline and the flat map
+    ([all the marks](reading-launch-control.md#the-marks-of-the-satellites)).
   - **Faint if never over** your chosen place leaves the satellites that never pass over it in view, but faint.
   - **The flat map starts without tracks and footprints**, apart from the launch you are planning. Switch them on under **Flat map**.
   - **It never changes the hours of cover or the best times.** Those always count every satellite of yours that works.
@@ -84,7 +85,7 @@ On the world map, choose **Plan a launch** in launch control (on a colony's map,
 2. **What**: the kind of satellite, with how many are loaded, and where it goes from. It starts from **any silo at** your home with one;
    pick one silo under **From** to keep it to that one, or **a boat** with a tube-launched satellite aboard. The menu says what each silo
    holds and takes; one that cannot launch now is grey and says why, and you can still plan from it.
-3. **Where to**: the heading (the arrow keys turn it), or for a **geostationary** satellite its slot, up to 60 degrees east or west of its
+3. **Where to**: the heading (the arrow keys turn it), or for a **geostationary** satellite its position, up to 60 degrees east or west of its
    silo. It says what the launch adds at the time set, and why where it adds nothing. **The best time** for the chosen place is the time of day when a launch fills the most of its gaps between your other satellites;
    **Other times** lists the next best, each with the hours **this one alone** would cover there. **Choose the best heading** tries them all.
    The flat map below is a strip of the whole planet, with this launch's track drawn pale.
@@ -94,7 +95,7 @@ On the world map, choose **Plan a launch** in launch control (on a colony's map,
      nearest position that works, and **Move it there** takes it there. Places near the poles may have none.
 4. **When**: the launch time, how long it may wait, and **Launch by itself**. **A new launch takes the best time until you move it**;
    **Use this time** takes the best time back. **Plan it** puts it on the timeline. **Nothing is
-   launched before then**, and a launch not planned yet is gone when launch control closes.
+   launched before then.** A launch not planned yet waits as you left it when you close launch control, until you quit or load a game.
 
 **At its time:**
 

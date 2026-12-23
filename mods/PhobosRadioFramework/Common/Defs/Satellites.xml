@@ -795,6 +795,8 @@
     <label>communications satellite</label>
     <description>A communications satellite with an FM repeater. It circles the planet in a low orbit, once a lap.</description>
     <plannerColour>(0.55, 0.92, 0.38)</plannerColour>
+    <markShape>Round</markShape>
+    <markLetter>C</markLetter>
     <iconPath>Phobos/Radio/Things/Satellites/Satellite</iconPath>
   </Phobos.Framework.Space.PhobosSpaceKindDef>
 
@@ -803,6 +805,9 @@
     <label>linear-transponder satellite</label>
     <description>A communications satellite with a linear transponder. It circles the planet in a low orbit, once a lap.</description>
     <plannerColour>(0.55, 0.92, 0.38)</plannerColour>
+    <markShape>Round</markShape>
+    <markBar>true</markBar>
+    <markLetter>L</markLetter>
     <iconPath>Phobos/Radio/Things/Satellites/SatelliteLinear</iconPath>
   </Phobos.Framework.Space.PhobosSpaceKindDef>
 
@@ -811,6 +816,8 @@
     <label>mail satellite</label>
     <description>A satellite that carries mail. It circles the planet in a low orbit, once a lap.</description>
     <plannerColour>(0.35, 0.85, 1)</plannerColour>
+    <markShape>Square</markShape>
+    <markLetter>M</markLetter>
     <iconPath>Phobos/Radio/Things/Satellites/SatelliteMail</iconPath>
   </Phobos.Framework.Space.PhobosSpaceKindDef>
 
@@ -819,6 +826,9 @@
     <label>radio telescope satellite</label>
     <description>A radio telescope. It circles the planet in a low orbit, once a lap.</description>
     <plannerColour>(1, 0.68, 0.22)</plannerColour>
+    <markShape>Square</markShape>
+    <markBar>true</markBar>
+    <markLetter>T</markLetter>
     <iconPath>Phobos/Radio/Things/Satellites/SatelliteTelescope</iconPath>
   </Phobos.Framework.Space.PhobosSpaceKindDef>
 
@@ -827,6 +837,8 @@
     <label>geostationary satellite</label>
     <description>A large communications satellite. It stays over one place, 35,786 km above the equator, turning with the planet.</description>
     <plannerColour>(0.78, 0.55, 1)</plannerColour>
+    <markShape>Hexagon</markShape>
+    <markLetter>S</markLetter>
     <iconPath>Phobos/Radio/Things/Satellites/SatelliteGeo</iconPath>
   </Phobos.Framework.Space.PhobosSpaceKindDef>
 
@@ -835,6 +847,9 @@
     <label>big-dish satellite</label>
     <description>A very large communications satellite with a great dish. It stays over one place, 35,786 km above the equator, turning with the planet.</description>
     <plannerColour>(0.78, 0.55, 1)</plannerColour>
+    <markShape>Hexagon</markShape>
+    <markBar>true</markBar>
+    <markLetter>H</markLetter>
     <iconPath>Phobos/Radio/Things/Satellites/SatelliteBigDish</iconPath>
   </Phobos.Framework.Space.PhobosSpaceKindDef>
 

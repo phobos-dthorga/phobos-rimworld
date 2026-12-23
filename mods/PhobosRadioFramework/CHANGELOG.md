@@ -5,6 +5,30 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.550.0] - 2026-12-23 - Draft
+
+Launch control easier to read and to press, and open to other mods' launches (slice lc-s11, LC76 to LC78, LC83 and LC84; docs/development/launch-control.md), on the owner's go
+of 23 Dec 2026. The owner approved the marks from a picture, with H for the big dish; the words players read are the agent's, for the owner to revise. It needs D'thorga
+Framework 0.873.0. No setting is added, removed or given a new default.
+
+### Added
+
+- **Each kind of satellite has its own mark, a shape with a letter in it**, so you never have to tell them apart by colour. Launch control's timeline, flat map, keys and
+  filter all use the same ones.
+- **A launch you are still planning is kept when you close launch control.** Open it again and every step is as you left it, until you quit or load a game.
+- **The words explain themselves.** Rest the mouse on best time, heading, longest gap and others: the tip says what the word means and what else it is called.
+
+### Changed
+
+- **Launch control's small buttons are larger**, and go on to a second line where the panel is narrow.
+- **Each place under What for says needs more or has enough**, beside its coloured edge. When you plan a strike, enemies are triangles on the map, allies round and
+  others square.
+- **With Display mode at Plain, a satellite's inclination is no longer shown.** The heading is what you choose, and it is still there.
+
+### Save compatibility
+
+- Safe to update mid-game: nothing new is saved.
+
 ## [0.549.0] - 2026-12-23 - Draft
 
 Launch control is bigger, and a satellite silo can be unloaded (LC87 to LC89; docs/development/launch-control.md), on the owner's words of 23 Dec 2026. The sizes and the words

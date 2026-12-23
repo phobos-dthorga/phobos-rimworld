@@ -185,6 +185,24 @@ public class MissionWorker
     /// </summary>
     public virtual MissionStanding AtTime(PhobosMission mission, bool withinLimit) => Look(mission);
 
+    /// <summary>Whether a launch screen may plan such a mission step by step (Framework 0.873.0, LC84): it then offers this kind beside its own.</summary>
+    public virtual bool OffersPlanning => false;
+
+    /// <summary>Why none can be planned now, as a sentence, such as having no launcher for it; null when one can. Asked each frame its choice is drawn.</summary>
+    public virtual string? WhyNoPlanning => null;
+
+    /// <summary>A new mission of this kind for the player to plan, with its steps' answers, sentence and key (Framework 0.873.0, LC84).</summary>
+    public virtual MissionPlanning? NewPlanning() => null;
+
+    /// <summary>A planned mission in one line, for a list or a screen: what goes, from where and when, or that it waits (Framework 0.873.0, LC84).</summary>
+    public virtual string Line(PhobosMission mission)
+    {
+        float hours = (mission.tick - Find.TickManager.TicksAbs) / (float)GenDate.TicksPerHour;
+        NamedArgument kind = (mission.item?.LabelCap.Resolve() ?? "?").Named("KIND"), place = mission.Place.Named("PLACE");
+        return (mission.heldSince >= 0 ? "PhobosMission_LineHeld".Translate(kind, place, Math.Max(0f, HoldHours(mission) + hours).ToString("0.#").Named("HOURS"))
+            : "PhobosMission_Line".Translate(kind, place, Math.Max(0f, hours).ToString("0.#").Named("HOURS"))).Resolve();
+    }
+
     /// <summary>Why a mission can never go any more, as a sentence, so it is dropped and said (Framework 0.850.0); null while it can.</summary>
     public virtual string? Ended(PhobosMission mission) => null;
 

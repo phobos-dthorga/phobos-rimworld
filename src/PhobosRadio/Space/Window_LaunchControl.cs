@@ -23,6 +23,8 @@ namespace Phobos.Radio.UI;
 /// LC23; Window_LaunchControl.Strike.cs). With a boat that has launch tubes there is a third, her page (Radio 0.541.0, LC24; Window_LaunchControl.Boat.cs). On a colony's map it is the same window, narrow, with that
 /// colony's pads alone (LC17); it changes with the view, keeping the trial and the chosen mission. The game's globe draws the tracks while it is open on the
 /// world map (<see cref="LaunchControlMarks"/>).
+/// <para>Since Radio 0.550.0 the steps' answers are a <see cref="LaunchDraft"/> the game keeps while it runs, so closing the panel loses none (LC78), and a
+/// kind of mission may bring steps of its own (LC84; Window_LaunchControl.Other.cs).</para>
 /// <para>Presentation only: every button is one call to <see cref="WorldComponent_PhobosSatellitePlans"/>, <see cref="WorldComponent_PhobosMissions"/> or
 /// the trial, as the planner's were. The keyboard, while the mouse is over the panel: the arrows are its own and the camera stands still; on the board they
 /// move the chosen pad and Enter goes to it; in Where to, left and right turn the heading and up and down move the time; Tab moves between the steps; Enter
@@ -40,6 +42,7 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
     const float SlotStep = 5f;
     /// <summary>How many other launch times are offered behind the button.</summary>
     const int OtherTimes = 3;
+    const float OrderWidth = 170f;
 
     static readonly string[] StepKeys = { "PhobosLaunchCtl_StepWhatFor", "PhobosLaunchCtl_StepWhat", "PhobosLaunchCtl_StepWhere", "PhobosLaunchCtl_StepWhen" };
 
@@ -48,26 +51,22 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
     readonly KitScroll boardScroll = new(), laneScroll = new(), stepsScroll = new(), listScroll = new();
     KitView[]? views, boatViews;
     string[]? stepLabels;
-    int days = 1, step, needsTick = -99999, needsVersion = -1, holdHours = MissionRule.DefaultHoldHours;
-    bool order = true;
+    int days = 1, needsTick = -99999, needsVersion = -1;
     KitBoardPlace? selected;
     PhobosMission? chosen;
     List<SatelliteNeed> needs = new();
     readonly List<SpaceNeed> otherNeeds = new();
     readonly Dictionary<SatelliteNeed, List<(float Covered, float Gap)>> otherCover = new();
     List<Thing> boats = new();
-    SpaceWindowSearch? search, headingSearch;
-    PlanetTile searchedFor = PlanetTile.Invalid;
-    /// <summary>Where the last search found the trial never in view: the nearest slot that would be, or null.</summary>
-    float? slotInView;
     KitMap? flat;
+    /// <summary>The new launch being planned and every answer given in the steps: kept while the game runs, so closing the panel loses none (LC78).</summary>
+    readonly LaunchDraft draft = WorldComponent_PhobosSatellitePlans.Current?.Draft ?? new LaunchDraft();
 
-    /// <summary>The satellite being tried, while launch control is open; null until one is started.</summary>
-    public TrialSatellite? Trial { get; private set; }
+    /// <summary>The satellite being tried; null until one is started.</summary>
+    public TrialSatellite? Trial { get => draft.Trial; private set => draft.Trial = value; }
 
     /// <summary>The place chosen in the first step, for the timeline's cover and the third step; the first home until one is picked.</summary>
-    public PlanetTile ChosenPlace { get; private set; } = PlanetTile.Invalid;
-    string placeLabel = "";
+    public PlanetTile ChosenPlace { get => draft.Place; private set => draft.Place = value; }
 
     /// <summary>Whether it stands on the world map now, the whole panel; on a colony's map it is narrow.</summary>
     public bool OnWorld => WorldRendererUtility.WorldSelected;
@@ -133,7 +132,9 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
         // An older save's planned launches, where it is opened before the game has run (LC14a).
         WorldComponent_PhobosSatellitePlans.Current?.CarryOver();
         LaunchBoard.Boats(again: true);
-        Find.WindowStack.Add(new Window_LaunchControl());
+        var window = new Window_LaunchControl();
+        Find.WindowStack.Add(window);
+        if (window.draft.Begun && Seen.Wants("radio.launch-control-draft")) Seen.Note("radio.launch-control-draft", null, "opened again with a launch begun, at step " + (window.draft.Step + 1));
         if (Seen.Wants("radio.launch-control", null, from)) Seen.Note("radio.launch-control", null, "opened from " + from, from);
     }
 
@@ -204,16 +205,15 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
         Map? only = OnWorld ? null : Find.CurrentMap;
         board.Read(only);
         Trial?.Follow();
-        if (Trial is { Gone: true }) Trial = null;
-        if (Strike is { Gone: true }) Strike = null;
+        draft.DropGone();
         if (!ChosenPlace.Valid)
             foreach (Map map in Find.Maps)
                 if (map.IsPlayerHome && map.Parent != null)
                 {
-                    (ChosenPlace, placeLabel) = (map.Tile, map.Parent.LabelCap);
+                    (ChosenPlace, draft.PlaceLabel) = (map.Tile, map.Parent.LabelCap);
                     break;
                 }
-        if (LaunchControlFilter.Current is { } filter) timeline.Read(days, ChosenPlace, placeLabel, Trial, filter, NewLaunchTick);
+        if (LaunchControlFilter.Current is { } filter) timeline.Read(days, ChosenPlace, draft.PlaceLabel, Trial, filter, NewLaunchTick);
         if (chosen != null && WorldComponent_PhobosMissions.Current?.Missions.Contains(chosen) != true) chosen = null;
         chosen ??= timeline.Missions.FirstOrDefault();
         if (!OnWorld && Seen.Wants("radio.launch-control-narrow"))
@@ -222,7 +222,8 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
 
     /// <summary>When the launch in the steps would go, for its mark on the timeline: only while the steps are shown; -1 with none.</summary>
     long NewLaunchTick => !OnWorld || KitViews.Chosen(ViewStrip, Views) != "plan" ? -1
-        : forStrike ? Strike is { Aimed: true } strike ? strike.LaunchTick : -1
+        : ForStrike ? Strike is { Aimed: true } strike ? strike.LaunchTick : -1
+        : Other is { } other ? other.WhyNot == null ? other.LaunchTick : -1
         : Trial?.LaunchTick ?? -1;
 
     /// <summary>A click on the missions' lane chooses the mission nearest it (the lanes themselves only draw); <paramref name="lane"/> is as wide as its strip.</summary>
@@ -256,9 +257,20 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
         // Both lines take as many lines as they need, so no figure in them is ever cut (LC70).
         string line = PlanLine(mission, now);
         var words = new Rect(rect.x + 8f, rect.y + 2f, rect.width - (timeline.Missions.Count > 1 ? 76f : 12f), 0f);
-        words.height = Mathf.Max(LineHeight, Text.CalcHeight(line, words.width));
+        words.height = Mathf.Max(KitViews.Height, Text.CalcHeight(line, words.width));
         float saysHigh = Text.CalcHeight(says, rect.width - 12f);
-        rect.height = words.height + 26f + saysHigh + 6f;
+        // Its buttons, as tall as the kit's (LC77), on to a further line where one is full.
+        var strike = mission as PhobosStrikeMission;
+        Faction? war = strike is { warAccepted: false } ? MissileOrders.WouldStartWar(PhobosLaunchLoadExtension.Of(strike.item), strike.target) : null;
+        wides.Clear();
+        wides.Add(OrderWidth);
+        wides.Add(120f);
+        if (mission.hull == null) wides.Add(140f);
+        if (others.Count > 0) wides.Add(110f);
+        if (war != null) wides.Add(110f);
+        wides.Add(72f);
+        float buttonsHigh = Flow(rect.x + 8f, words.yMax + 2f, rect.width - 12f);
+        rect.height = words.height + 2f + buttonsHigh + 4f + saysHigh + 6f;
         Widgets.DrawBoxSolid(rect, new Color(1f, 1f, 1f, 0.03f));
         KitRows.Edge(rect, amber ? KitColours.Caution : mission.order ? KitColours.Good : KitColours.Quiet);
         Widgets.Label(words, line);
@@ -266,42 +278,39 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
         int at = timeline.Missions.IndexOf(mission);
         if (timeline.Missions.Count > 1)
         {
-            if (Widgets.ButtonText(new Rect(rect.xMax - 64f, rect.y + 2f, 28f, 20f), "<")) chosen = timeline.Missions[(at - 1 + timeline.Missions.Count) % timeline.Missions.Count];
-            if (Widgets.ButtonText(new Rect(rect.xMax - 32f, rect.y + 2f, 28f, 20f), ">")) chosen = timeline.Missions[(at + 1) % timeline.Missions.Count];
+            if (Widgets.ButtonText(new Rect(rect.xMax - 64f, rect.y + 2f, 28f, KitViews.Height), "<")) StepTo(at - 1);
+            if (Widgets.ButtonText(new Rect(rect.xMax - 32f, rect.y + 2f, 28f, KitViews.Height), ">")) StepTo(at + 1);
         }
-        float x = rect.x + 8f, buttons = words.yMax + 2f;
-        var strike = mission as PhobosStrikeMission;
-        if (KitRows.Switch(new Rect(x, buttons, 150f, 20f), OrderWords(strike != null), mission.order, OrderTip(strike != null)))
+        int next = 0;
+        if (OrderSwitch(flowed[next++], mission.order, strike != null))
         {
             mission.order = !mission.order;
             board.Stale();
         }
-        x += 154f;
-        var limit = new Rect(x, buttons, 120f, 20f);
-        TooltipHandler.TipRegion(limit, "PhobosSatPlan_HoldTip".Translate());
+        Rect limit = flowed[next++];
+        LaunchTerms.TipOn(limit, LaunchTerms.HoldWord);
         int least = mission.kind.Worker.LeastHoldHours;
         if (Widgets.ButtonText(limit, HoldWords(mission.kind.Worker.HoldHours(mission)))) OfferLimits(hours => mission.holdLimitHours = hours, least);
-        x += 124f;
-        if (strike != null) DrawChosenStrike(strike, x, buttons);
+        if (mission.hull == null && mission is not PhobosOrbitMission) DrawChosenSilo(mission, flowed[next++]);
         else if (mission.hull == null)
         {
-            var silo = new Rect(x, buttons, 140f, 20f);
+            Rect silo = flowed[next++];
             string which = mission.pinned is Building only ? "PhobosSatPlan_OnlySilo".Translate(SiloLines.Name(only).Named("SILO")).Resolve() : "PhobosSatPlan_AnySilo".Translate().Resolve();
             TooltipHandler.TipRegion(silo, which + "\n\n" + "PhobosSatPlan_SiloTip".Translate());
             if (Widgets.ButtonText(silo, which.Truncate(130f))) OfferSilos(mission);
-            x += 144f;
         }
+        Rect move = others.Count > 0 ? flowed[next++] : default;
         // One silo that holds the right satellite is named on its button ("Move to silo 4"); several are offered in a menu.
         if (others.Count == 1)
         {
             string label = "PhobosSatSilo_MoveTo".Translate(SiloLines.Name(others[0]).Named("SILO")).Resolve();
-            var move = new Rect(x, buttons, 110f, 20f);
             TooltipHandler.TipRegion(move, label + "\n\n" + SiloLines.Contents(others[0]).CapitalizeFirst());
             if (Widgets.ButtonText(move, label.Truncate(100f))) KeepTo(mission, others[0]);
         }
-        else if (others.Count > 1 && Widgets.ButtonText(new Rect(x, buttons, 110f, 20f), "PhobosSatSilo_MoveToOne".Translate(others.Count.Named("COUNT")).Truncate(100f)))
+        else if (others.Count > 1 && Widgets.ButtonText(move, "PhobosSatSilo_MoveToOne".Translate(others.Count.Named("COUNT")).Truncate(100f)))
             Find.WindowStack.Add(new FloatMenu(others.Select(silo => new FloatMenuOption(SiloLines.MenuRow(silo, false), () => KeepTo(mission, silo))).ToList()));
-        if (Widgets.ButtonText(new Rect(rect.xMax - 76f, buttons, 72f, 20f), "PhobosSatPlan_RemovePlace".Translate()))
+        if (strike != null && war != null) DrawAgree(strike, war, flowed[next++]);
+        if (Widgets.ButtonText(flowed[next], "PhobosSatPlan_RemovePlace".Translate()))
         {
             WorldComponent_PhobosMissions.Current?.Remove(mission);
             chosen = null;
@@ -309,16 +318,25 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
             board.Stale();
             return rect.yMax;
         }
-        Words(new Rect(rect.x + 8f, buttons + 24f, rect.width - 12f, saysHigh), says, amber ? KitColours.Caution : KitColours.Quiet);
+        Words(new Rect(rect.x + 8f, words.yMax + 2f + buttonsHigh + 4f, rect.width - 12f, saysHigh), says, amber ? KitColours.Caution : KitColours.Quiet);
         if (mismatch != null && Seen.Wants("radio.silo-mismatch", mission.pinned)) Seen.Note("radio.silo-mismatch", mission.pinned, mismatch);
         return rect.yMax;
+    }
+
+    /// <summary>Goes to another planned launch, round from the last to the first.</summary>
+    void StepTo(int at)
+    {
+        chosen = timeline.Missions[(at + timeline.Missions.Count) % timeline.Missions.Count];
+        if (Seen.Wants("radio.launch-control-step")) Seen.Note("radio.launch-control-step", null, "stepped to planned launch " + (timeline.Missions.IndexOf(chosen) + 1));
     }
 
     /// <summary>A planned launch's line, as the planner's Plans view had it: its package, from where, its heading or slot, and when.</summary>
     static string PlanLine(PhobosMission mission, long now)
     {
         if (mission is PhobosStrikeMission strike) return StrikeLine(strike, now);
-        string where = mission is PhobosOrbitMission orbit && mission.item is { } kind && PhobosSatellitePayload.Of(kind) is { } payload
+        // Another kind of mission says its own (LC84).
+        if (mission is not PhobosOrbitMission orbit) return mission.kind!.Worker.Line(mission);
+        string where = mission.item is { } kind && PhobosSatellitePayload.Of(kind) is { } payload
             ? payload.Kind.geostationary ? Slot(orbit.slotDegrees) : "PhobosSatPlan_TrialHeading".Translate(orbit.headingDegrees.ToString("0").Named("DEGREES")).Resolve()
             : "";
         NamedArgument package = SiloLines.Package(mission.item, mission.fitted).CapitalizeFirst().Named("KIND"),
@@ -430,7 +448,7 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
     void DrawPlan(Rect rect)
     {
         int now = Find.TickManager.TicksGame;
-        if (forStrike) Strike?.Follow();
+        if (ForStrike) Strike?.Follow();
         // Again where the launch being planned changed too, so its figures are for the time set, even while the game is paused (LC66).
         else if (now - needsTick >= LaunchTimeline.ReadEvery || now < needsTick || needsVersion != (Trial?.Version ?? -1))
         {
@@ -456,20 +474,26 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
                 if (Seen.Wants("radio.satellite-needs-more", null, kind.ToString()) && needs.Count(line => line.Kind == kind) is > 0 and var count)
                     Seen.Note("radio.satellite-needs-more", null, count + " " + kind, kind.ToString(), new[] { new KeyValuePair<string, double>("lines", count) });
         }
+        Other?.Follow();
         // In every step, so a new launch takes its best time before the player comes to When (LC67).
-        if (!forStrike && Trial is { } trying) RunSearch(trying);
-        int clicked = KitSteps.List(new Rect(rect.x, rect.y, StepsWidth, rect.height), steps, step, stepsScroll);
-        if (clicked >= 0) step = clicked;
+        if (draft.Kind == null && Trial is { } trying) RunSearch(trying);
+        int clicked = KitSteps.List(new Rect(rect.x, rect.y, StepsWidth, rect.height), steps, draft.Step, stepsScroll);
+        if (clicked >= 0) draft.Step = clicked;
         Keys();
         Rect content = DrawFoot(new Rect(rect.x + StepsWidth + 8f, rect.y, rect.width - StepsWidth - 8f, rect.height));
         content.yMin += DrawPlanned(content);
-        if (step == 0) content.yMin += DrawKindChoice(content);
-        if (forStrike)
+        if (draft.Step == 0) content.yMin += DrawKindChoice(content);
+        if (ForStrike)
         {
             DrawStrikeStep(content);
             return;
         }
-        switch (step)
+        if (Other is { } other)
+        {
+            DrawOtherStep(content, other);
+            return;
+        }
+        switch (draft.Step)
         {
             case 0: DrawWhatFor(content); break;
             case 1: DrawWhat(content); break;
@@ -485,24 +509,29 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
         if (now.type != EventType.KeyDown || !preventCameraMotion) return;
         if (now.keyCode == KeyCode.Tab)
         {
-            step = (step + (now.shift ? StepKeys.Length - 1 : 1)) % StepKeys.Length;
+            draft.Step = (draft.Step + (now.shift ? StepKeys.Length - 1 : 1)) % StepKeys.Length;
             now.Use();
             return;
         }
-        if (forStrike)
+        if (ForStrike)
         {
             StrikeKeys(now);
             return;
         }
+        if (Other is { } other)
+        {
+            OtherKeys(now, other);
+            return;
+        }
         if (Trial is not { } trial) return;
-        if (step == 2)
+        if (draft.Step == 2)
         {
             if (now.keyCode == KeyCode.LeftArrow) { Aim(trial, -1); now.Use(); }
             else if (now.keyCode == KeyCode.RightArrow) { Aim(trial, 1); now.Use(); }
             else if (now.keyCode == KeyCode.UpArrow) { MoveTime(trial, 1); now.Use(); }
             else if (now.keyCode == KeyCode.DownArrow) { MoveTime(trial, -1); now.Use(); }
         }
-        else if (step == 3 && now.keyCode is KeyCode.Return or KeyCode.KeypadEnter)
+        else if (draft.Step == 3 && now.keyCode is KeyCode.Return or KeyCode.KeypadEnter)
         {
             PlanIt(trial);
             now.Use();
@@ -532,7 +561,7 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
             if (line.Note.Length > 0) high += Text.CalcHeight(line.Note, width - 16f);
             if (line.FastDown.Length > 0) high += Text.CalcHeight(line.FastDown, width - 16f);
         }
-        if (line.Planned != null) high += 22f;
+        if (line.Planned != null) high += KitViews.Height + 4f;
         return rowHeights[line] = high;
     }
 
@@ -552,7 +581,12 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
         using (new TextBlock(GameFont.Tiny, TextAnchor.LowerLeft, KitColours.Quiet))
         {
             Widgets.Label(new Rect(rect.x + nowAt, y, withAt - nowAt, NeedLine), "PhobosLaunchCtl_ColumnNow".Translate());
-            if (Trial != null) Widgets.Label(new Rect(rect.x + withAt, y, list - withAt, NeedLine), LaunchTerms.WithLaunch);
+            if (Trial != null)
+            {
+                var head = new Rect(rect.x + withAt, y, list - withAt, NeedLine);
+                Widgets.Label(head, LaunchTerms.WithLaunch);
+                LaunchTerms.TipOn(head, LaunchTerms.ThisLaunchWord);
+            }
         }
         y += NeedLine + 2f;
         Rect view = listScroll.Begin(new Rect(rect.x, y, rect.width, rect.yMax - y));
@@ -567,7 +601,15 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
             if (!listScroll.InView(row.y, high)) continue;
             KitRows.Row(row, index, selected: line.Tile == ChosenPlace);
             KitRows.Edge(row, line.Short ? KitColours.Caution : KitColours.Good);
-            Widgets.Label(new Rect(row.x + 8f, row.y + 2f, row.width - 16f, NameLine), KindLabel(line).Truncate(row.width - 16f));
+            // The edge's colour in words too (LC76): amber and green are the pair most often mistaken for each other.
+            string enough = (line.Short ? "PhobosLaunchCtl_NeedShort" : "PhobosLaunchCtl_NeedMet").Translate();
+            float said;
+            using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleRight, line.Short ? KitColours.Caution : KitColours.Good))
+            {
+                said = Text.CalcSize(enough).x + 8f;
+                Widgets.Label(new Rect(row.xMax - said - 8f, row.y + 2f, said, NameLine), enough);
+            }
+            Widgets.Label(new Rect(row.x + 8f, row.y + 2f, row.width - 20f - said, NameLine), KindLabel(line).Truncate(row.width - 20f - said));
             float down = row.y + NameLine;
             using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Color.white))
             {
@@ -581,9 +623,9 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
             }
             if (line.Planned is { } planned)
             {
-                if (KitRows.Switch(new Rect(row.x + 8f, down + 2f, 56f, 18f), "PhobosSatPlan_NeedVoiceShort".Translate(), planned.voice)) planned.voice = !planned.voice;
-                if (KitRows.Switch(new Rect(row.x + 68f, down + 2f, 56f, 18f), "PhobosSatPlan_NeedDataShort".Translate(), planned.data)) planned.data = !planned.data;
-                if (Widgets.ButtonText(new Rect(row.x + 128f, down + 2f, 70f, 18f), "PhobosSatPlan_RemovePlace".Translate()))
+                if (KitRows.Switch(new Rect(row.x + 8f, down + 2f, 72f, KitViews.Height), "PhobosSatPlan_NeedVoiceShort".Translate(), planned.voice)) planned.voice = !planned.voice;
+                if (KitRows.Switch(new Rect(row.x + 84f, down + 2f, 72f, KitViews.Height), "PhobosSatPlan_NeedDataShort".Translate(), planned.data)) planned.data = !planned.data;
+                if (Widgets.ButtonText(new Rect(row.x + 160f, down + 2f, 80f, KitViews.Height), "PhobosSatPlan_RemovePlace".Translate()))
                 {
                     WorldComponent_PhobosSatellitePlans.Current?.Remove(planned);
                     needsTick = -99999;
@@ -592,7 +634,7 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
             }
             if (line.Tile.Valid && Widgets.ButtonInvisible(row))
             {
-                (ChosenPlace, placeLabel) = (line.Tile, line.Label);
+                (ChosenPlace, draft.PlaceLabel) = (line.Tile, line.Label);
                 timeline.Stale();
             }
 
@@ -602,7 +644,7 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
                 Widgets.Label(new Rect(row.x + 8f, down, NeedLabelWidth - 4f, NeedLine), label.Truncate(NeedLabelWidth - 4f));
                 Widgets.Label(new Rect(row.x + nowAt, down, withAt - nowAt, NeedLine), "PhobosLaunchCtl_NeedNow".Translate((covered * 24f).ToString("0.#").Named("HOURS"), (gap * 24f).ToString("0.#").Named("GAP")));
                 if (with >= 0f) Widgets.Label(new Rect(row.x + withAt, down, list - withAt, NeedLine), "PhobosLaunchCtl_NeedWith".Translate((with * 24f).ToString("0.#").Named("HOURS")));
-                if (tip != null) TooltipHandler.TipRegion(new Rect(row.x + 8f, down, list - 16f, NeedLine), tip);
+                LaunchTerms.TipOn(new Rect(row.x + 8f, down, list - 16f, NeedLine), LaunchTerms.LongestGapWord, tip);
                 down += NeedLine;
             }
         }
@@ -646,29 +688,8 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
         }
         y += KitText.Quiet(new Rect(rect.x, y, rect.width, 60f), "PhobosLaunchCtl_WhatNote".Translate()) + 4f;
         // What the homes and boats hold first, each with how many are loaded; the rest greyed.
-        var loaded = new Dictionary<ThingDef, int>();
-        foreach (LaunchBoardPad pad in board.All)
-            if (pad.Point.Held is { } held) loaded[held] = loaded.TryGetValue(held, out int count) ? count + 1 : 1;
-        List<ThingDef> kinds = SatelliteChoices.Kinds().OrderByDescending(kind => loaded.ContainsKey(kind)).ThenBy(static kind => kind.label).ToList();
         float listBottom = rect.yMax - 70f;
-        Rect view = listScroll.Begin(new Rect(rect.x, y, rect.width, listBottom - y));
-        for (int i = 0; i < kinds.Count; i++)
-        {
-            ThingDef kind = kinds[i];
-            var row = new Rect(0f, i * 26f, view.width, 24f);
-            if (!listScroll.InView(row.y, 26f)) continue;
-            bool has = loaded.TryGetValue(kind, out int count);
-            KitRows.Row(row, i, selected: Trial?.Kind == kind);
-            Widgets.DrawTextureFitted(new Rect(row.x + 4f, row.y + 2f, 20f, 20f), kind.uiIcon, 1f);
-            using (new TextBlock(has ? Color.white : KitColours.Dim))
-            {
-                Widgets.Label(new Rect(row.x + 30f, row.y + 2f, row.width * 0.55f, 22f), kind.LabelCap.Resolve().Truncate(row.width * 0.55f));
-                Widgets.Label(new Rect(row.x + 30f + row.width * 0.55f, row.y + 2f, row.width * 0.45f - 34f, 22f),
-                    (has ? "PhobosLaunchCtl_Loaded".Translate(count.Named("COUNT")) : "PhobosLaunchCtl_NoneLoaded".Translate()).Resolve());
-            }
-            if (Widgets.ButtonInvisible(row)) Choose(kind, silos);
-        }
-        listScroll.End(kinds.Count * 26f);
+        DrawLoads(new Rect(rect.x, y, rect.width, listBottom - y), SatelliteChoices.Kinds(), Loaded(static _ => true), Trial?.Kind, kind => Choose(kind, silos));
         y = listBottom + 6f;
         if (Trial is not { } trial) return;
         // From: any silo of a home, one silo, or a boat (the Trial view's menu).
@@ -692,8 +713,8 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
             Trial = SatelliteChoices.NewTrial(boats);
             if (Trial == null) return;
             // A new launch takes the best time by itself until the player moves it (LC67).
-            timeMoved = false;
-            takenFrom = search = null;
+            draft.TimeMoved = false;
+            draft.TakenFrom = draft.Search = null;
             if (Seen.Wants("radio.satellite-trial")) Seen.Note("radio.satellite-trial", null, Trial.Kind.label);
         }
         Trial.SetKind(kind);
@@ -729,15 +750,23 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
         if (NoTrial(rect)) return;
         TrialSatellite trial = Trial!;
         float y = rect.y;
-        Widgets.Label(new Rect(rect.x, y + 3f, 170f, 24f), AimWords(trial));
+        var aim = new Rect(rect.x, y + 3f, 170f, 24f);
+        Widgets.Label(aim, AimWords(trial));
+        LaunchTerms.TipOn(aim, trial.Geostationary ? LaunchTerms.SlotWord : LaunchTerms.HeadingWord, trial.Geostationary ? Reach(trial) : null);
         if (Widgets.ButtonText(new Rect(rect.x + 172f, y, 32f, 24f), "-")) Aim(trial, -1);
         if (Widgets.ButtonText(new Rect(rect.x + 208f, y, 32f, 24f), "+")) Aim(trial, 1);
-        // One short line that fits beside the buttons; the whole of it in its tip.
+        // One short line that fits beside the buttons; what it means in its tip. Plain words leave the inclination out (LC83): the heading is the choice.
         var note = new Rect(rect.x + 248f, y + 3f, rect.width - 248f, 24f);
-        NamedArgument degrees = (trial.Geostationary ? trial.SlotReachDegrees : trial.InclinationDegrees).ToString("0").Named("DEGREES");
-        using (new TextBlock(KitColours.Quiet))
-            Widgets.Label(note, (trial.Geostationary ? "PhobosLaunchCtl_SlotReachShort".Translate(degrees) : "PhobosLaunchCtl_InclinationShort".Translate(degrees)).Resolve());
-        TooltipHandler.TipRegion(note, trial.Geostationary ? "PhobosSatPlan_SlotReach".Translate(degrees) : "PhobosSatPlan_Inclination".Translate(degrees));
+        if (trial.Geostationary)
+        {
+            using (new TextBlock(KitColours.Quiet)) Widgets.Label(note, "PhobosLaunchCtl_SlotReachShort".Translate(trial.SlotReachDegrees.ToString("0").Named("DEGREES")));
+            LaunchTerms.TipOn(note, LaunchTerms.SlotWord, Reach(trial));
+        }
+        else if (!LaunchTerms.Plainly)
+        {
+            using (new TextBlock(KitColours.Quiet)) Widgets.Label(note, "PhobosLaunchCtl_InclinationShort".Translate(trial.InclinationDegrees.ToString("0").Named("DEGREES")));
+            LaunchTerms.TipOn(note, LaunchTerms.InclinationWord);
+        }
         y += 30f;
         // What it gives the chosen place at the time set, and why where it gives nothing (LC66, LC79).
         y += DrawGives(new Rect(rect.x, y, rect.width, 0f), trial);
@@ -745,40 +774,42 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
         DrawFlatMap(new Rect(rect.x, y, rect.width, rect.yMax - y), trial);
     }
 
+    static string Reach(TrialSatellite trial) => "PhobosSatPlan_SlotReach".Translate(trial.SlotReachDegrees.ToString("0").Named("DEGREES")).Resolve();
+
     /// <summary>The searches for the best times and the best heading, on the kit's budget (LC43), worked in every step so that a new launch takes the best
     /// time by itself (LC67). Asked for again where the place or the aim changed, or the best time has gone by; never for a change of the time alone.</summary>
     void RunSearch(TrialSatellite trial)
     {
         SpaceNeed need = NeedOf(trial);
         int stepMinutes = RadioRulesDef.Current.satelliteWindowStepMinutes;
-        bool gone = search is { Working: false, Found.Count: > 0 } done && done.Found[0].Tick < Find.TickManager.TicksAbs;
-        if (ChosenPlace.Valid && (search == null || gone || search.Stale && trial.Version != timeOnlyVersion || searchedFor != ChosenPlace) && headingSearch is not { Working: true })
+        bool gone = draft.Search is { Working: false, Found.Count: > 0 } done && done.Found[0].Tick < Find.TickManager.TicksAbs;
+        if (ChosenPlace.Valid && (draft.Search == null || gone || draft.Search.Stale && trial.Version != draft.TimeOnlyVersion || draft.SearchedFor != ChosenPlace) && draft.HeadingSearch is not { Working: true })
         {
-            search = SpaceWindowSearch.ForWindows(trial, ChosenPlace, need, stepMinutes, OtherTimes + 1);
-            (searchedFor, slotInView) = (ChosenPlace, null);
+            draft.Search = SpaceWindowSearch.ForWindows(trial, ChosenPlace, need, stepMinutes, OtherTimes + 1);
+            (draft.SearchedFor, draft.SlotInView) = (ChosenPlace, null);
         }
         if (Event.current.type != EventType.Repaint) return;
-        if (headingSearch is { Working: true })
+        if (draft.HeadingSearch is { Working: true })
         {
-            if (!headingSearch.Run()) return;
-            trial.SetHeading(headingSearch.Heading);
+            if (!draft.HeadingSearch.Run()) return;
+            trial.SetHeading(draft.HeadingSearch.Heading);
             if (Seen.Wants("radio.satellite-windows", null, "heading")) Seen.Note("radio.satellite-windows", null, "best heading " + trial.HeadingDegrees.ToString("0"), "heading");
         }
-        else if (search is { Working: true } && search.Run())
+        else if (draft.Search is { Working: true } && draft.Search.Run())
         {
-            if (search.Found.Count == 0)
+            if (draft.Search.Found.Count == 0)
             {
-                slotInView = trial.SlotInViewOf(ChosenPlace, SlotStep);
+                draft.SlotInView = trial.SlotInViewOf(ChosenPlace, SlotStep);
                 if (Seen.Wants("radio.satellite-windows", null, "never-in-view"))
-                    Seen.Note("radio.satellite-windows", null, placeLabel + " never in view, slot offered " + (slotInView?.ToString("0") ?? "none"), "never-in-view");
+                    Seen.Note("radio.satellite-windows", null, draft.PlaceLabel + " never in view, slot offered " + (draft.SlotInView?.ToString("0") ?? "none"), "never-in-view");
             }
-            else if (Seen.Wants("radio.satellite-windows")) Seen.Note("radio.satellite-windows", null, search.Found.Count + " windows for " + placeLabel);
+            else if (Seen.Wants("radio.satellite-windows")) Seen.Note("radio.satellite-windows", null, draft.Search.Found.Count + " windows for " + draft.PlaceLabel);
         }
-        if (!timeMoved && BestFound is { } best && takenFrom != search)
+        if (!draft.TimeMoved && BestFound is { } best && draft.TakenFrom != draft.Search)
         {
-            takenFrom = search;
+            draft.TakenFrom = draft.Search;
             TakeTime(trial, best.Tick, best: true);
-            if (Seen.Wants("radio.launch-control-reading", null, "best-taken")) Seen.Note("radio.launch-control-reading", null, "best time taken for " + placeLabel, "best-taken");
+            if (Seen.Wants("radio.launch-control-reading", null, "best-taken")) Seen.Note("radio.launch-control-reading", null, "best time taken for " + draft.PlaceLabel, "best-taken");
         }
     }
 
@@ -788,7 +819,7 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
     float DrawBestTime(Rect rect, TrialSatellite trial)
     {
         float y = rect.y;
-        IReadOnlyList<LaunchWindow> found = search?.Found ?? new List<LaunchWindow>();
+        IReadOnlyList<LaunchWindow> found = draft.Search?.Found ?? new List<LaunchWindow>();
         long now = Find.TickManager.TicksAbs;
         Vector2 longLat = Find.WorldGrid.LongLatOf(ChosenPlace.Valid ? ChosenPlace : trial.FromTile);
         if (found.Count > 0)
@@ -800,39 +831,41 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
             // The whole width and as many lines as it needs, never cut (LC58); the buttons stand under it.
             string whole = LaunchTerms.BestTime + " " + when;
             float high = Text.CalcHeight(whole, rect.width);
-            Widgets.Label(new Rect(rect.x, y + 3f, rect.width, high), whole);
+            var line = new Rect(rect.x, y + 3f, rect.width, high);
+            Widgets.Label(line, whole);
+            LaunchTerms.TipOn(line, LaunchTerms.BestTimeWord);
             y += high + 6f;
-            if (Widgets.ButtonText(new Rect(rect.x, y, 110f, 22f), "PhobosSatPlan_UseWindow".Translate())) TakeTime(trial, best.Tick, best: true);
-            if (found.Count > 1 && Widgets.ButtonText(new Rect(rect.x + 114f, y, 130f, 22f), "PhobosLaunchCtl_OtherTimes".Translate()))
+            if (Widgets.ButtonText(new Rect(rect.x, y, 110f, KitViews.Height), "PhobosSatPlan_UseWindow".Translate())) TakeTime(trial, best.Tick, best: true);
+            if (found.Count > 1 && Widgets.ButtonText(new Rect(rect.x + 114f, y, 130f, KitViews.Height), "PhobosLaunchCtl_OtherTimes".Translate()))
                 Find.WindowStack.Add(new FloatMenu(found.Skip(1).Select(window => new FloatMenuOption("PhobosSatPlan_WindowLine".Translate(
                     ((window.Tick - now) / (float)GenDate.TicksPerHour).ToString("0.#").Named("HOURS"), GenDate.HourOfDay(window.Tick, longLat.x).Named("HOUR"),
                     window.CoveredHours.ToString("0.#").Named("COVERED"), window.GapHours.ToString("0.#").Named("GAP"), window.OwnHours.ToString("0.#").Named("OWN")).Resolve(),
                     () => TakeTime(trial, window.Tick, best: false))).ToList()));
         }
         // A search that has ended with nothing: the trial is never in view of the place, whenever it is launched.
-        else if (ChosenPlace.Valid && search is { Working: false } && headingSearch is not { Working: true }) y = DrawNeverInView(rect, y, trial);
+        else if (ChosenPlace.Valid && draft.Search is { Working: false } && draft.HeadingSearch is not { Working: true }) y = DrawNeverInView(rect, y, trial);
         else
         {
             using (new TextBlock(KitColours.Quiet))
                 Widgets.Label(new Rect(rect.x, y + 3f, rect.width, 22f), (ChosenPlace.Valid ? "PhobosLaunchCtl_Searching" : "PhobosSatPlan_WindowsPick").Translate());
             y += 26f;
         }
-        if (!trial.Geostationary && ChosenPlace.Valid && Widgets.ButtonText(new Rect(rect.xMax - 180f, y, 180f, 22f), "PhobosSatPlan_BestHeading".Translate()))
-            headingSearch = SpaceWindowSearch.ForHeading(trial, ChosenPlace, NeedOf(trial), RadioRulesDef.Current.satelliteWindowStepMinutes);
+        if (!trial.Geostationary && ChosenPlace.Valid && Widgets.ButtonText(new Rect(rect.xMax - 180f, y, 180f, KitViews.Height), "PhobosSatPlan_BestHeading".Translate()))
+            draft.HeadingSearch = SpaceWindowSearch.ForHeading(trial, ChosenPlace, NeedOf(trial), RadioRulesDef.Current.satelliteWindowStepMinutes);
         return y + 30f;
     }
 
     /// <summary>Says why no launch time serves the place, and what would: the nearest slot that sees it, with a button that moves it there, or another heading.</summary>
     float DrawNeverInView(Rect rect, float y, TrialSatellite trial)
     {
-        NamedArgument place = placeLabel.Named("PLACE");
+        NamedArgument place = draft.PlaceLabel.Named("PLACE");
         string why = !trial.Geostationary ? "PhobosLaunchCtl_NeverOnHeading".Translate(place).Resolve()
-            : slotInView is { } slot ? "PhobosLaunchCtl_NeverFromSlot".Translate(place, Slot(slot).UncapitalizeFirst().Named("SLOT")).Resolve()
-            : "PhobosLaunchCtl_NeverFromAnySlot".Translate(place, trial.SlotReachDegrees.ToString("0").Named("DEGREES")).Resolve();
+            : draft.SlotInView is { } slot ? "PhobosLaunchCtl_NeverFromSlot".Translate(place, Slot(slot).UncapitalizeFirst().Named("SLOT"), LaunchTerms.Slot.Named("POSITION")).Resolve()
+            : "PhobosLaunchCtl_NeverFromAnySlot".Translate(place, trial.SlotReachDegrees.ToString("0").Named("DEGREES"), LaunchTerms.Slot.Named("POSITION")).Resolve();
         float high = Text.CalcHeight(why, rect.width);
         Widgets.Label(new Rect(rect.x, y + 3f, rect.width, high), why);
         y += high + 6f;
-        if (trial.Geostationary && slotInView is { } to && Widgets.ButtonText(new Rect(rect.x, y, 150f, 22f), "PhobosLaunchCtl_UseSlot".Translate()))
+        if (trial.Geostationary && draft.SlotInView is { } to && Widgets.ButtonText(new Rect(rect.x, y, 150f, KitViews.Height), "PhobosLaunchCtl_UseSlot".Translate()))
             trial.Slide(to - trial.SlotDegrees);
         return y;
     }
@@ -856,11 +889,12 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
             KitGlobe.Select(mark);
             if (mark.Tile.Valid && needs.FirstOrDefault(line => line.Tile == mark.Tile) is { } line)
             {
-                (ChosenPlace, placeLabel) = (line.Tile, line.Label);
+                (ChosenPlace, draft.PlaceLabel) = (line.Tile, line.Label);
                 timeline.Stale();
             }
             return true;
         }, legend: foot => MapKey(foot, flatKey));
+        if (Seen.Wants("radio.launch-control-marks", null, "flat map") && marks.Any(static mark => mark.Face != null)) Seen.Note("radio.launch-control-marks", null, "kinds marked on the flat map", "flat map");
         if (Seen.Wants("radio.launch-control-flat-map")) Seen.Note("radio.launch-control-flat-map", null, lines.Count + " lines, " + marks.Count + " marks");
     }
 
@@ -873,18 +907,10 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
         float y = rect.y;
         // The whole plan in words first (LC63).
         y += Words(new Rect(rect.x, y, rect.width, 0f), TrialSentence(trial), Color.white) + 8f;
-        Widgets.Label(new Rect(rect.x, y + 3f, 200f, 24f), trial.HoursAway < 0.05f ? "PhobosSatPlan_TrialLaunchNow".Translate()
-            : "PhobosSatPlan_TrialLaunchIn".Translate(trial.HoursAway.ToString("0.#").Named("HOURS")));
-        if (Widgets.ButtonText(new Rect(rect.x + 204f, y, 32f, 24f), "-")) MoveTime(trial, -1);
-        if (Widgets.ButtonText(new Rect(rect.x + 240f, y, 32f, 24f), "+")) MoveTime(trial, 1);
-        y += 28f;
+        y += DrawTimeRow(new Rect(rect.x, y, rect.width, KitViews.Height), trial.HoursAway, by => MoveTime(trial, by)) + 4f;
         y += DrawTimeOrigin(new Rect(rect.x, y, rect.width, 22f), trial) + 4f;
-        Widgets.Label(new Rect(rect.x, y + 3f, 200f, 24f), "PhobosLaunchCtl_HoldLabel".Translate());
-        var limit = new Rect(rect.x + 204f, y, 120f, 24f);
-        TooltipHandler.TipRegion(limit, "PhobosSatPlan_HoldTip".Translate());
-        if (Widgets.ButtonText(limit, HoldWords(holdHours))) OfferLimits(hours => holdHours = hours);
-        y += 32f;
-        if (KitRows.Switch(new Rect(rect.x, y, 200f, 24f), OrderWords(false), order, OrderTip(false))) order = !order;
+        y += DrawHoldRow(new Rect(rect.x, y, rect.width, KitViews.Height), null) + 8f;
+        if (OrderSwitch(new Rect(rect.x, y, 200f, KitViews.Height), draft.Order, false)) draft.Order = !draft.Order;
         y += 36f;
         var plan = new Rect(rect.x, y, 200f, 30f);
         TooltipHandler.TipRegion(plan, "PhobosLaunchCtl_PlanItTip".Translate());
@@ -895,8 +921,8 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
     void PlanIt(TrialSatellite trial)
     {
         if (WorldComponent_PhobosSatellitePlans.Current?.Plan(trial, trial.LaunchTick) is not { } mission) return;
-        mission.holdLimitHours = holdHours;
-        mission.order = order;
+        mission.holdLimitHours = draft.HoldHours;
+        mission.order = draft.Order;
         Messages.Message("PhobosSatPlan_Planned".Translate(trial.Kind.LabelCap.Named("KIND")), MessageTypeDefOf.TaskCompletion, false);
         chosen = mission;
         NotePlanned(trial, trial.Version);
