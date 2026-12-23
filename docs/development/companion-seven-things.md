@@ -363,6 +363,12 @@ Companion, the same evening)
 - **CG8.** The scrolling box has a name and can take the keyboard's focus; it works at 200 % text; the page's remembered scroll
   and a screen note's picture ("scrolled parts included") are unchanged. Joined statements' "About this" will sit at this
   panel's top: it stays reachable without scrolling the panel [A].
+  - **Save a picture must still show the whole panel** (told by the session that fixed 0.215.1's picture fault, 23 Dec
+    2026; not checked by this record): `capture()` opens every scrolling box out by setting `overflow: visible` and
+    `max-height: none`, which would **not** undo a fixed height or a sticky or absolute placing. So the panel is bounded in a
+    way that picture-taking opens out, or `capture()` learns to undo it, and a test holds it.
+  - **The panel's width needs nothing here**: the window wraps its buttons correctly; only pictures of it were wrong, and
+    that is fixed in `capture.ts` for 0.215.1 (the same session's finding).
 
 ### `cg-s2`. One mod, its copies and its IDs
 
