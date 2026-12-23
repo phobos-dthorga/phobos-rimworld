@@ -1,6 +1,6 @@
 # The F-35B's weapons and stores (23 Dec 2026)
 
-**Status (23 Dec 2026):** designed, rows JW1 to JW28; nothing is built. A part of [the F-35B's record](vehicle-f35b.md); its slices are `f35-s3`,
+**Status (23 Dec 2026):** designed, rows JW1 to JW28; nothing is in the game. The load screen exists as [a private page](https://claude.ai/artifact/VWSVYCQXh7xuvAqrzU9LCy). A part of [the F-35B's record](vehicle-f35b.md); its slices are `f35-s3`,
 `f35-s13` (the load screen as a page first) and `f35-s14` (a nuclear bomb) in `config/designs/f35.json`. The stores themselves are a shared kit in D'thorga Framework, for any aircraft.
 
 Marks as in the hub: **[O]** owner, **[A]** agent's proposal, **[P]** maker's or government's page, **[S]** named source, **[C]** general
@@ -166,7 +166,8 @@ with its reason.
 
 ## The load screen
 
-**Made first as a private page that runs the real sums** [O, card `f35-mockup`, 23 Dec 2026]: the hub's row JT31, slice `f35-s13`.
+**Made first as a private page that runs the real sums** [O, card `f35-mockup`, 23 Dec 2026]: the hub's row JT31, slice `f35-s13`. It is made: [what it showed](#what-the-page-showed) changes
+several lines of the table below, marked there.
 
 One window, opened from her bar on the ground. Held to the seven lines every screen meets (the shared rule of 23 Dec 2026):
 
@@ -174,13 +175,92 @@ One window, opened from her bar on the ground. Held to the seven lines every scr
 | --- | --- |
 | Each part has a name | Four named parts: **Stations** (her plan view with each station), **Stores in stock**, **This flight** (the answers), **Saved loads** |
 | Colour never alone | Each class of store has a letter and a shape as well as a colour (as launch control's kinds, `lc-s11`); an overweight station shows a word, not only red |
-| Figures whole, with unit and time | Weights in kg, reach in km and in days of flying, radar distances in km; nothing cut |
-| A step shows its answer; the last says the whole | Filling a station changes **This flight** at once. Its last line is one sentence: "Leaves by a 14-cell roll, reaches 610 km and back, lands vertically with 300 kg to spare, seen by a search radar at 38 km" |
+| Figures whole, with unit and time | Weights in kg, reach in km, tiles and hours each way (not days: a jet's are always under one), radar distances in km; nothing cut |
+| A step shows its answer; the last says the whole | Filling a station, the distance or the fuel changes **This flight** at once. Its last line is one sentence (this example is from before the page; its figures are not the sums'): "Leaves by a 14-cell roll, reaches 610 km and back, lands vertically with 300 kg to spare, seen by a search radar at 38 km" |
 | One name for one thing | A store's name here is its name on the bench, the trader's list and the run's button, in each display mode |
-| Keys shown | Number keys pick a station, arrows a store, Enter fits, Delete clears; shown at the foot |
+| Keys shown | 1 to 9, 0 and - pick one of the eleven stations, up and down a store, Enter fits, Delete clears, B does both sides; shown beside the stations |
 | An empty screen says what to do | "No stores in stock. Make them at the munitions bench, or buy them" |
 
 It opens the guide's page for her (the in-game guide's rule that a window names its page).
+
+### What the page showed
+
+**The page: [F-35B load screen](https://claude.ai/artifact/VWSVYCQXh7xuvAqrzU9LCy)** (private to the owner; to change it, read it back with the artifacts tool's `read_artifact`, slug
+`e6dc296d-df91-4c1a-b226-fc7ee3947c32`). Made 23 Dec 2026 for slice `f35-s13`, whose start by the owner was its go. One file; its sums sit in one block
+between `RULES-BEGIN` and `RULES-END`, with nothing of the page in them, ready to be carried into C#. It offers the first weapons and her
+later real loads, and no rockets, incendiaries, cluster bombs or nuclear bomb (that one waits on its three cards).
+
+**How it was checked, outside the browser**: 527 weights through the take-off sum and 36 radar distances were run through the shipped `RollRule`
+and `RadarRule` compiled as they stand, and all 563 answers were the same. The parts with no rule yet were worked out a second time by a
+separate script that burns the fuel step by step, for the nine cases below; landing weights agreed to well under a gram. In a browser: the
+keys, a phone's width (390) and a pane's (760), the empty stock and all three display modes.
+
+**Wrong in the records** (the first two corrected in place):
+
+1. **Four loaded pylons do not leave her at three quarters of a transport's distance.** It is nine tenths or more, and a full load outside shows
+   further than the transport. Radar distance goes with the fourth root, so **the first thing hung outside costs nearly everything and
+   the rest almost nothing**: one GBU-32 under a wing takes a town's radar station from 53 km to 177; everything outside, to 267. The choice
+   "how much outside?" collapses to "anything outside, or nothing". The owner took the sizes on the wrong sentence, so it is asked again: card
+   `f35-outside-sizes`.
+2. **Her speed between places** stood on an old scale and would have been about 2,500 km/h. Hub, "The aircraft in game".
+3. **"Weight on return" has no answer without a distance and a fuel load.** The design had neither on the screen. The page has both, and the game's
+   screen needs both. **With full tanks and a near target she always comes back too heavy to land straight down**: at 90 km, with two bombs
+   and two missiles inside and the bombs dropped, by 2,360 kg. So a button gives the least fuel for the distance (625 kg there).
+4. **"Reach in days of flying" says nothing for a jet**: 833 km is 0.9 hours. The page gives kilometres, tiles and hours each way.
+5. **Nothing in our code makes a load cost reach** [code: a jet's cruise burns one fixed share, whatever she weighs]. The page uses Breguet's range sum [C],
+   its one constant (6,078 km) set so that two GBU-32 and two AIM-120 inside fly the product card's 833 km out and back with everything
+   brought home and the fleet's 15 % in hand [code: `BingoRule.Return`]. `f35-s3` needs this as a rule of its own, and the flight must burn by it, or
+   the screen would promise what the flight does not do.
+6. **The hover limit is written twice and differs**: 18,300 kg in the hub, 18,349 kg from 180 kN. `f35-s1` should keep the thrust and work out the
+   weight. The engine model also takes 0.7 % off for each degree over 15 °C [code: `TurbineModel.Derate`]: at 40 °C she can hold about 15,100 kg, hardly
+   more than herself and her pilot. **The game's screen must use the heat where she will land, and say so**; the page is a 15 °C day.
+7. **Eleven stations, nine number keys**: the page adds 0 and - for the last two.
+
+**Dull, or missing**:
+
+8. **Nothing is ever too heavy to leave.** The heaviest load the stores allow is 25,165 kg with full tanks, against 27,200. No store comes near the inner
+   station's limit, so neither refusal can happen in play. A 2,000 lb bomb would fill that gap: card `f35-heavy-bomb`.
+9. **The best plain load is always the same**: two GBU-32 and two AIM-120 inside cost only 57 km of reach against flying empty, and no stealth. What makes
+   the choice live is a target that needs more than two bombs, so runs must ask for that.
+10. **Fitting a pylon by hand first was a chore**: the page fits it with the store, and Delete leaves it hanging, as JW3 wants (a second Delete takes it
+    off). A key for **both sides at once** (B) halves the work; it starts on.
+11. **Taking off straight up is a real choice**: two bombs and two missiles inside, 2,210 kg of fuel, 337 km out and back.
+12. **The radar that matters is the town's, not ours.** The sentence names a town's radar station; ours are listed below it. The fire-control
+    radars' own sums are not on the page: they hold no frequency in their Defs. The missile batteries stand in for them.
+
+**Figures the records lack, authored for the page** [A], each for `f35-s1`, `f35-s3` or `f35-s4` to keep or change:
+
+| Figure | On the page |
+| --- | --- |
+| Shortest and full roll | 6 and 24 cells |
+| Pylon; outer rail | 120 kg; 45 kg. Each 0.5 m², as JS4's pylon |
+| Most a station holds | Bay roof 500 kg, bay door 170, centreline 450 (the wings' are in the table above) |
+| Radar cross-section outside, each | GBU-12, Mk 82: 0.5 m². GBU-32, AGM-88G: 0.7. AIM-120: 0.4. AIM-9X, gun pod: 0.3 |
+| Reach lost outside | Pylon, bomb or AGM-88G 3 %, gun pod 4 %, AIM-120 1.5 %, rail or AIM-9X 1 %, added up |
+| Cruise height | 9,000 m |
+| Pilot and kit | 150 kg together |
+| Landing roll | None: the page says only "needs a strip" |
+
+### Cases for the rules' tests
+
+For `StoresRule` and `SignatureRule`, from the page's block, skin at nothing. Bays: "2+2" is a GBU-32 on each roof and an AIM-120 on each door.
+Weights in kg, distances in km. "Lands" is the weight at home with the bombs released, then with them brought home; **S** straight down,
+**D** after dumping fuel, **R** rolling. "Seen" is by a town's radar station, then an air-search radar.
+
+| Load | Fuel | Distance | Leaves at | Take-off | Reach | Lands | Least fuel | m², doors shut, open | Seen |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Nothing | 6,125 | 600 | 20,975 | 13 cells | 890 | 17,217 S; the same | 3,875 | 0.01, 1.01 | 53.3, 10.5 |
+| 2+2 | 6,125 | 600 | 22,215 | 16 cells | 833 | 17,401 S; 18,235 S | 4,250 | 0.01, 1.01 | 53.3, 10.5 |
+| 2+2 | 6,125 | 90 | 22,215 | 16 cells | 833 | 20,660 D; 21,567 D | 625 | 0.01, 1.01 | 53.3, 10.5 |
+| 2+2 | 2,210 | 300 | 18,300 | Straight up | 337 | 15,704 S; 16,580 S | 2,000 | 0.01, 1.01 | 53.3, 10.5 |
+| One GBU-32, inner left wing | 6,125 | 600 | 21,555 | 14 cells | 814 | 17,121 S; 17,485 S | 4,375 | 1.21, 2.21 | 176.9, 35.0 |
+| Four empty pylons | 6,125 | 600 | 21,455 | 14 cells | 774 | 17,199 S; the same | 4,625 | 2.01, 3.01 | 200.9, 39.7 |
+| GBU-32 inner, GBU-12 middle, both wings | 6,125 | 600 | 22,835 | 17 cells | 651 | 16,854 S; 17,876 S | 5,625 | 4.41, 5.41 | 244.5, 48.3 |
+| The same, 2+2, AIM-9X on both rails, gun pod | 6,125 | 450 | 24,665 | 20 cells | 560 | 18,362 D; 20,286 R | 4,875 | 6.31, 7.31 | 267.4, 52.8 |
+| The same with an AGM-88G on all four pylons | 6,125 | 450 | 25,165 | 21 cells | 547 | 18,320 D; 20,697 R | 5,000 | 6.71, 7.71 | 271.5, 53.7 |
+
+A gun pod and air-to-air missiles are counted as brought home; bombs and an AGM-88G as released. "Least fuel" goes in steps of 125 kg. A bay
+door only opens where a bay holds something; the open figure is the sum's, for the test.
 
 ## Other factions
 
@@ -198,4 +278,4 @@ only on those events.
 **The owner**: runs after potemkinvillager's example; Combat Extended first; real names; and by card on 23 Dec 2026, real loads on her with every kind in
 the kit, a munitions tag, a nuclear bomb, a weapon against ships later, and the load screen as a page first. **Agent proposals**: every row [A], the first
 weapons and their batches, the trolley, the screen. Still open: cards `f35-nuclear-place`, `f35-nuclear-keys`,
-`f35-nuclear-default`.
+`f35-nuclear-default`, and from the page `f35-outside-sizes` and `f35-heavy-bomb`.

@@ -54,7 +54,9 @@ From general knowledge and web search summaries, 23 Dec 2026. **No maker's page 
   her. A door jammed open stays so. The preview of a run from the bays says "seen while releasing".
 - **JS4. Figures, all authored** [A]: clean 0.01 m²; a pylon 0.5; a store outside 0.3 to 1.0 by its Def; doors open 1.0; reflectors 5; skin
   fully worn up to 0.5. A transport's default is 5 m² by its size [code]. Radar reach goes with the fourth root of size [C], so clean she is
-  seen at about a fifth of a transport's distance, and with four pylons and stores at about three quarters. **The owner took them as
+  seen at about a fifth of a transport's distance. **Corrected 23 Dec 2026** by [the load screen page](vehicle-f35b-stores.md#what-the-page-showed): with four pylons
+  and stores she is seen at nine tenths of a transport's distance or more (this said three quarters), and one loaded pylon alone gives about
+  seven tenths. Whether that is wanted is card `f35-outside-sizes`. **The owner took them as
   proposed** [O, card `f35-signature-figures`, 23 Dec 2026]; they are still authored, and the game says so.
 - **JS5. Her skin** wears with flying hours and with every vertical landing's heat, and is mended on the ground with its own material
   ([keeping her](vehicle-f35b-keeping.md), JK7). Its wear is shown as a share and as the kilometres it costs her.
@@ -144,4 +146,4 @@ Stated before anything is built, as the radio framework's rules ask.
 
 **The owner**: stealth that changes with her load; all four roles designed; and by card on 23 Dec 2026, the figures as proposed, "Radar cross-section" as its
 name, a navigation constellation, and her skin's wear behind a setting, on. **Agent proposals**: every row [A] and every figure. Nothing here is
-still open; the constellation's own questions belong to its record.
+still open but the outside sizes (JS4), asked again as card `f35-outside-sizes`; the constellation's own questions belong to its record.
