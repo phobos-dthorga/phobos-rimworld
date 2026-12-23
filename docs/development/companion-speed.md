@@ -7,7 +7,7 @@
 in memory (`sp-s2.2`) and the look for changes (`sp-s4`) are built** in Companion 0.210.0 (the owner's go by card, 22 Dec 2026;
 [as built](#sp4-sp5-and-sp13-as-built-companion-02100)). Its slices are in `config/designs/sp.json`. **`sp-s3`, more
 answers kept, is built, all six pieces** ([the tool kit's and the game's](#sp14-to-sp17-and-sp19-as-built),
-[Companion's own](#sp18-as-built), 0.213.0). It was planned in six pieces (23 Dec 2026, rows SP14 to SP19, [in full](#sp6-more-answers-kept-planned-23-dec-2026)): its
+[Companion's own](#sp18-as-built), 0.213.0; **what it gains shows on About since 0.214.0**). It was planned in six pieces (23 Dec 2026, rows SP14 to SP19, [in full](#sp6-more-answers-kept-planned-23-dec-2026)): its
 three cards are answered, and it has the owner's go (23 Dec 2026, all six pieces, `sp-s3.1` first, as a new session). **The owner answered all
 eleven cards on 22 Dec 2026**, each as the agent leaned ([the answers](#the-cards)). First come `sp-s1.1` (a writer in Phobos
 Scope) and `sp-s2.1` (the page rules), side by side.
@@ -391,6 +391,32 @@ the same question asked twice".
 
 Single runs in a build for testing, on the owner's PC. **What a whole page now takes is not in this table**: the owner's own openings of
 0.213.0 will say, on About, beside 0.210.0's (the start 162 s, Mods 75.6 s).
+
+#### How soon there was something to read (Companion 0.214.0)
+
+23 Dec 2026. **One opening runs until the fresh answer is drawn, so it never showed what SP18 gains**: the last answer, there to read
+meanwhile. About, **How fast pages open**, now has a column for that, **Something to read after**.
+
+- **The gauge is `opening.readable`** in each opening's capture: from the choice of the page until its kept answer was drawn. The line
+  above a kept answer (`KeptNote.svelte`) tells it, so a page that shows one through it needs nothing of its own.
+- **Measuring costs no more messages or files than before**: the figure travels in the two messages the window already sent.
+- **Openings left early count in it** [A], unlike in One opening: a person may leave because they had read it.
+- **It is empty where no opening showed a kept answer**, and for every version before 0.214.0. Their files read as before.
+- **For `sp-s8`**: a budget for a page that keeps its answer can be set on this figure, and on One opening for the others.
+
+#### What held Changes up just after the start (looked at 23 Dec 2026, nothing changed)
+
+Changes, opened 12.6 s after the program's start, took 8.9 s; its two readings waited 5.6 s and 6.7 s for a turn [C]. **It did not wait
+for the start's own readings ahead**: a page's reading never does (`lanes.rs`). A page's readings wait only for other pages' readings,
+three at once.
+
+- **The three turns were held by the Follow along panel** (where the person's editor is, on every page since 0.152.0). In the start's
+  capture, `connections around`, `connections history` and `test-pass code` began about 2 s after the start and were still running when
+  it ended [C]. Those are the panel's three questions, and it asks them as a page does (`FollowAlong.svelte`, `ThingHistory.svelte`,
+  `WatchingRows.svelte`) [C]. That these held the turns is worked out from the captures and the code; no capture names who holds one.
+- **Proposed** [A]: the panel asks them as readings ahead. A page the person opens then never waits for them; the panel's own figures
+  come a little later. With Reading ahead off the host refuses a reading ahead, so the panel needs a way to ask behind pages all the same.
+- **Not proposed** [A]: more turns at once. A reading beside a dozen others took three to four times as long, which is why there are three.
 
 
 ## Fitted to the other designs
