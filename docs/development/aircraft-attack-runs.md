@@ -1,6 +1,6 @@
 # Attack runs and sorties, for any aircraft of ours (23 Dec 2026)
 
-**Status (23 Dec 2026):** designed, rows AR1 to AR46; nothing is built. **The owner answered its five cards the same day** ([the answers](#open-questions-as-cards)). This is tracker row MV10 (attack runs, damage and fire on a
+**Status (23 Dec 2026):** designed, rows AR1 to AR46; nothing is built. **The owner answered its six cards the same day** ([the answers](#open-questions-as-cards)). This is tracker row MV10 (attack runs, damage and fire on a
 shoot-down, an emergency landing, wobble), designed as a shared kit in D'thorga Framework. Its slices are in `config/designs/ar.json`, and what is
 still open is a card on the Decisions page (`ar-` ids). Its first user is [the F-35B](vehicle-f35b.md).
 
@@ -262,7 +262,13 @@ Built on "Fly a mission" ([aircraft orders](aircraft-orders.md), AO1), which alr
 - **AR43. Other authors' aircraft flown by our flight** (tracker row MV12) take a kind in XML, once the owner opens that row.
 - **AR46. Who carries what the jet does not** [O for the split, card `f35-first-stores`, 23 Dec 2026: "Real loads on her; every kind built in the
   kit"]. Rockets, incendiaries and cluster bombs are built as kinds in `ar-s2`, with test loads in dev mode, but the F-35B never carries them.
-  A kind becomes an item, with its bench and its trade row, when an aircraft carries it. Which one first is card `ar-other-carriers`.
+  A kind becomes an item, with its bench and its trade row, when an aircraft carries it. **Two aircraft of ours carry them** [O, card `ar-other-carriers`, 23 Dec 2026: "Both the Osprey and C-27J as suggested
+  each by you?"; the agent had leaned to the Osprey alone]:
+  - **The Osprey: rockets**, in pods, as a node in her upgrade tree. The pods need pictures of their own. The real one is said to have fired
+    rockets in trials [C, **unverified**: check before the guide says so].
+  - **The C-27J: incendiaries and cluster bombs**, rolled out of her open ramp, on the pass her cargo drop already flies [A: how]. She flies
+    straight and level over the place to do it, so she is the easier of the two to shoot at, and the preview says so.
+  - Which is built first is not chosen [A: rockets, since the run is most unlike a bomb's]. Cluster duds keep their setting, off.
 
 ## Other factions
 
@@ -304,7 +310,7 @@ In `config/designs/ar.json`; each is its own session.
 | `ar-s3` | The sortie: reach rings, time over the target, over the target, going home (AR28 to AR34) | `ar-s1`, `ao-s2` |
 | `ar-s4` | Being shot at over a map: disable before destroy, the emergency landing, fire, wobble, behind its setting, which starts on; players told first (AR35 to AR40, AR45) | `ar-s1` |
 | `ar-s5` | Rearming guns by many hands; the Osprey's gun and the drop pass on the new placer (AR41, AR42) | `ar-s1` |
-| `ar-s6` | Sketch: side guns in a circle, the dive, other authors' aircraft, and a carrier for the kinds the jet leaves (AR26, AR27, AR43, AR46) | `ar-s2` |
+| `ar-s6` | Sketch: side guns in a circle, the dive, other authors' aircraft, and the kinds the jet leaves: rockets on the Osprey, incendiaries and cluster bombs on the C-27J (AR26, AR27, AR43, AR46) | `ar-s2` |
 
 ## What a next game would need
 
@@ -313,7 +319,7 @@ scale, its own flight and its own way of making a burst.
 
 ## Open questions, as cards
 
-Every option offered is listed, the agent's lean in bold [A]; the last column is the owner's answer. One card still waits.
+Every option offered is listed, the agent's lean in bold [A]; the last column is the owner's answer. None waits.
 
 | Card | Question | Options | Answer [O], 23 Dec 2026 |
 | --- | --- | --- | --- |
@@ -322,15 +328,15 @@ Every option offered is listed, the agent's lean in bold [A]; the last column is
 | `ar-map-opens` | May a sortie open the map of a place that has no map yet? | Yes, as his does · **Yes, asking each time** · Open maps only | Yes, asking each time |
 | `ar-speed-miss` | Without Combat Extended, should a fast aircraft be harder to hit? | **A share that follows her speed** · Nothing added · A flat share | A share that follows her speed |
 | `ar-shot-down` | Should 'Aircraft can be shot down over a map' start on or off? | **Off, by the rule** · On | On |
-| `ar-other-carriers` | Which aircraft first carries the rockets, incendiaries and cluster bombs the jet does not? | **The Osprey, with rockets** · The C-27J · A later aircraft | Waiting |
+| `ar-other-carriers` | Which aircraft first carries the rockets, incendiaries and cluster bombs the jet does not? | **The Osprey, with rockets** · The C-27J · A later aircraft | Their own answer: "Both the Osprey and C-27J as suggested each by you?" |
 
 ## Who chose what
 
 - **The owner**: attack runs for our own flight; the shared record; inspired by potemkinvillager, in our own code and pictures; a kind per
-  weapon; the sortie adapted; the five answers of 23 Dec 2026 (warn only; duds behind a setting, off; a map opened after asking; a share by speed;
+  weapon; the sortie adapted; the six answers of 23 Dec 2026 (rockets on the Osprey, incendiaries and cluster bombs on the C-27J; warn only; duds behind a setting, off; a map opened after asking; a share by speed;
   shot down, on).
 - **Agent proposals**: every row marked [A], the kinds' details, the join from beyond the edge, the run as an overlay, the risk grade, the
-  slices, telling players first (AR45). The one still open is card `ar-other-carriers`.
+  slices, telling players first (AR45). No card is open.
 
 ## Sources
 

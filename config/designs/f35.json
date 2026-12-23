@@ -54,7 +54,8 @@
         "JT21",
         "JT23",
         "JK19",
-        "JK21"
+        "JK21",
+        "JK23"
       ]
     },
     {
@@ -293,7 +294,7 @@
       ],
       "rows": [
         "JW18",
-        "JW23-JW28"
+        "JW23-JW29"
       ]
     },
     {
@@ -308,6 +309,17 @@
       ],
       "rows": [
         "JS13"
+      ]
+    },
+    {
+      "id": "f35-s16",
+      "name": "The people behind the keys: a pilot or a key turner whose state of mind fails, and an order heard, jammed or doubted, for her, silos and the submarine",
+      "state": "sketch",
+      "after": [
+        "f35-s14"
+      ],
+      "rows": [
+        "JW30"
       ]
     }
   ]

@@ -164,6 +164,10 @@ that overturns an earlier one says so. Engine rows from the same records are in 
 | 23 Dec | The F-35B carries real loads only, every kind of weapon is in the kit; munitions get their own trade tag; a nuclear bomb is designed; a weapon against ships waits for boats at sea | owner's cards | "Yes, design it" | [f35], Open questions |
 | 23 Dec | The F-35B is bought first and built later; her helmet is a vehicle fitting; her skin's wear has a setting, on; greys with masks and a House D'thorga template | owner's cards | "too messy for the player to manage" (apparel) | [f35], Open questions |
 | 23 Dec | "Radar cross-section" in every display mode; a navigation constellation to be designed; the load screen as a page first; her strikes on launch control as marks only | owner's cards | As answered | [f35], Open questions |
+| 23 Dec | Her nuclear bomb hangs under a wing only; its two keys are turned at home or by radio, each with its own risks; its setting starts on, against the high-risk rule | owner's cards | "either at home or by radio, with inherent risks for each" | [f35], Open questions |
+| 23 Dec | An F-35B is sold by a close ally for less or an arms dealer for more; learning to build one goes faster with one to study; the House D'thorga template is the crest's colours | owner's cards | "A close-ally for cheaper or an arms dealer for a premium." | [f35], Open questions |
+| 23 Dec | The Osprey carries rockets, the C-27J incendiaries and cluster bombs, since the F-35B carries none of them | owner's card | "Both the Osprey and C-27J as suggested" | [ar], Open questions |
+| 23 Dec | What hangs outside the F-35B adds a fifth of the first proposed radar sizes, so each store counts; the 2,000 lb GBU-31 is in her first batch | owner's cards | "Smaller figures, so each store counts" | [f35], Open questions |
 
 [fo]: ../archive/vehicle-flight-over-the-map.md
 [av]: ../archive/vehicle-avionics.md

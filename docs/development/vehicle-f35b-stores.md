@@ -1,6 +1,6 @@
 # The F-35B's weapons and stores (23 Dec 2026)
 
-**Status (23 Dec 2026):** designed, rows JW1 to JW28; nothing is in the game. The load screen exists as [a private page](https://claude.ai/artifact/VWSVYCQXh7xuvAqrzU9LCy). A part of [the F-35B's record](vehicle-f35b.md); its slices are `f35-s3`,
+**Status (23 Dec 2026):** designed, rows JW1 to JW30; nothing is in the game. The load screen exists as [a private page](https://claude.ai/artifact/VWSVYCQXh7xuvAqrzU9LCy). A part of [the F-35B's record](vehicle-f35b.md); its slices are `f35-s3`,
 `f35-s13` (the load screen as a page first) and `f35-s14` (a nuclear bomb) in `config/designs/f35.json`. The stores themselves are a shared kit in D'thorga Framework, for any aircraft.
 
 Marks as in the hub: **[O]** owner, **[A]** agent's proposal, **[P]** maker's or government's page, **[S]** named source, **[C]** general
@@ -92,19 +92,20 @@ Proposals [A], real names, real weights where read. Guidance needs are in [signa
 | GBU-12 Paveway II | Guided bomb, laser | about 230 kg [C] | Inside or wing | First |
 | GBU-32 JDAM | Guided bomb, satellite | about 460 kg [C] | Inside or wing | First |
 | Mk 82 | Bomb, unguided | about 230 kg [C] | Wing | First |
+| GBU-31 JDAM | Guided bomb, satellite, 2,000 lb class | about 925 kg [C], **unverified** | Inner and middle wing stations; too big for her bays | First [O, card `f35-heavy-bomb`, 23 Dec 2026, as the agent leaned] |
 | Mk 77 | Incendiary | about 230 kg [C] | Not on her | The kit's kind only, until another aircraft carries it |
 | CBU-87 | Cluster bomb | about 430 kg [C] | Not on her: the real F-35 is not known to carry it, **unverified** | The same |
 | LAU-131 rocket pod, 70 mm | Rocket pod | about 280 kg loaded [C] | Not on her: not a real F-35B load, **unverified** | The same |
 | AIM-120 AMRAAM | Air-to-air missile, radar | about 160 kg [C] | Inside or wing | With air to air |
 | AIM-9X Sidewinder | Air-to-air missile, heat | about 85 kg [C] | Outer wing rail | With air to air |
 | AGM-88G | Anti-radiation missile | about 470 kg [C] | Wing on the B | Later, with RD18 of [radar and air defence](radar-and-air-defence.md) |
-| B61-12 | Nuclear bomb | about 375 kg [C], **unverified** | Card `f35-nuclear-place` | Its own slice, `f35-s14` (JW23) |
+| B61-12 | Nuclear bomb | about 375 kg [C], **unverified** | Under a wing only [O] (JW24) | Its own slice, `f35-s14` (JW23) |
 | GBU-53/B StormBreaker | Small guided bomb | about 93 kg [C] | Inside, four to a station | Later |
 
 - **JW17. Real loads on her; every kind in the kit** [O, card `f35-first-stores`, 23 Dec 2026]. She carries only what the real F-35B does, by class:
   the gun pod, laser and satellite bombs, plain bombs, and later her missiles. Her stations do not list the classes for rockets, incendiaries
   or cluster bombs, so the load screen never offers them for her. The kit has all of them, and another aircraft carries what she does not
-  ([attack runs](aircraft-attack-runs.md), AR46, card `ar-other-carriers`).
+  ([attack runs](aircraft-attack-runs.md), AR46): the Osprey rockets, the C-27J incendiaries and cluster bombs [O, card `ar-other-carriers`].
 - **JW18. A nuclear bomb** is designed [O, card `f35-nuclear`, 23 Dec 2026: "Yes, design it", "With launch control's permissions"; the agent had
   leaned no]: [below](#a-nuclear-bomb).
 - **JW19. Against ships and boats**: later [O, card `f35-antiship`, 23 Dec 2026: "Later, with other factions' boats"]. Their boats lie moored in
@@ -128,12 +129,31 @@ page says so. Every row is the agent's proposal for the owner to revise. Our nuc
 - **JW23. The thing** [A]: the B61-12, a store of its own class, one to a flight. Made at the fabrication bench after the nuclear warhead's
   research [code: `PhobosRadio_NuclearWarhead`] and hers, from the missile's warhead share of materials (uranium, spacer components). Its trade row
   says nobody sells it. That research is D'thorga Signals and Society's, so without that mod she has no nuclear bomb.
-- **JW24. Where she carries it** is card `f35-nuclear-place`. The B's bays are shorter than the A's, and the real bomb is about 3.6 m long [C,
-  **unverified**], so the agent leans to a wing station: she is then plain to radar all the way there.
+- **JW24. Under a wing only** [O, card `f35-nuclear-place`, 23 Dec 2026, as the agent leaned]. The B's bays are shorter than the A's, and the real
+  bomb is about 3.6 m long [C, **unverified**]. She is plain to every radar all the way there, and the load screen says so with its distance.
 - **JW25. Permission** [O: launch control's; how, A]. It is loaded by the player's order and cannot be released without two keys, turned as a strike
-  silo's are: two people awake, calm and willing to do violence. When they are turned is card `f35-nuclear-keys`. **The question whether
+  silo's are: two people awake, calm and willing to do violence. They are turned at home or by radio, as the player chooses (JW29). **The question whether
   this strike starts a war is asked before she leaves**, by the check a missile's order already makes [code: `MissileOrders.WouldStartWar`]. No
   timer releases it: a pilot over the target does, on the player's run.
+- **JW29. At home, or by radio** [O, card `f35-nuclear-keys`, 23 Dec 2026: "We could do either at home or by radio, with inherent risks for each that
+  we could later design with more in-depth systems ^ ^ Maybe something to do with mental breaks even, I'm not sure."; the agent had leaned to at
+  home only]. The player chooses for each flight, at the load screen, with both risks written beside the choice. The table is the agent's [A]:
+
+  | | At home, before she leaves | By radio, over the target |
+  | --- | --- | --- |
+  | **Who turns them** | Two people at her stand | Two people at a radio at home, when she calls |
+  | **What it frees her from** | Needs nobody and no radio once she is away | The bomb stays locked until the last moment, so changing our minds needs only silence |
+  | **The risk** | One person then holds it alone. What they do rests on the pilot | No contact, or no two fit people at home when she calls, and there is no release: she circles on her fuel, or brings it home |
+  | **Calling it off** | An order by radio, if she can be reached; the pilot obeys it while in no mental break | Nothing to call off until both keys are turned |
+  | **Who may learn of it** | Nobody | Both ends transmit: anyone in reach on that band may hear that they did, and from where |
+
+  Radio contact is our radio model's own answer for her set and the home station, never a chance rolled. A choice made at home cannot be changed to
+  radio in the air [A]. "Two keys to launch a strike" switched off still asks for one key, as a planned strike does [code: `TwoKeys.NeededPlanned`].
+- **JW30. The people behind the keys** [O: the idea, in the same answer, "I'm not sure"; the rest A], later, in sketch `f35-s16`. What the first build
+  leaves simple: a pilot who may refuse, or break with a live bomb aboard; a key turner whose state fails between the two keys; an order that is
+  heard, jammed or doubted. **Read from the person's real mood, traits and break risk, and shown before the keys are turned, never rolled in
+  secret.** A pilot releasing it where nobody ordered would be graded high, with a setting of its own. Nothing here is decided: it gets
+  its own plan and cards when opened, with silos and the submarine in it, since their keys are turned by people too.
 - **JW26. The run** [A]: a kind of its own on the plain bomb's run, higher, with a fall slowed by its parachute so she is well away. The preview draws
   the fireball, the blast and the heat's reach as three named rings, the side the fallout will drift to, and **where she will be when it
   bursts**. If she would be inside the heat's reach, the label says so in words and with the distance. Friends inside are counted and warned of,
@@ -145,7 +165,7 @@ page says so. Every row is the agent's proposal for the owner to revise. Our nuc
   their jets carries one.
 
 **Risk** [A]: **high**: a pilot and jet in their own burst, or our own ground, though never unseen: the preview shows it. Setting: **"The F-35B may
-carry a nuclear bomb"**; whether it starts on is card `f35-nuclear-default`. Off, the store is shown greyed on the bench and the load screen,
+carry a nuclear bomb"**, **on** [O, card `f35-nuclear-default`, 23 Dec 2026, against the high-risk rule's "off"]. Off, the store is shown greyed on the bench and the load screen,
 with its reason.
 
 **Its cost** [A]: nothing until the burst, which is spread over frames as the missile's is [code: `StrikePaceRule`].
@@ -285,5 +305,4 @@ only on those events.
 
 **The owner**: runs after potemkinvillager's example; Combat Extended first; real names; and by card on 23 Dec 2026, real loads on her with every kind in
 the kit, a munitions tag, a nuclear bomb, a weapon against ships later, and the load screen as a page first. **Agent proposals**: every row [A], the first
-weapons and their batches, the trolley, the screen. Still open: cards `f35-nuclear-place`, `f35-nuclear-keys`,
-`f35-nuclear-default`, and from the page `f35-outside-sizes` and `f35-heavy-bomb`.
+weapons and their batches, the trolley, the screen. No card of this part is open.

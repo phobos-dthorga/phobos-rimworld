@@ -2,7 +2,7 @@
 
 **Status (23 Dec 2026):** designed, rows JT1 to JT32; nothing of her is in the game. **Her load screen exists as a private page** (slice `f35-s13`):
 [the page](https://claude.ai/artifact/VWSVYCQXh7xuvAqrzU9LCy), and [what it showed](vehicle-f35b-stores.md#what-the-page-showed). **The owner answered her 17 cards the same day**
-([the answers](#open-questions-as-cards)); seven new questions the answers raised are cards (six here, one in attack runs). This is the hub; four part records hold her weapons, her signature and
+([the answers](#open-questions-as-cards)); and then the seven questions those answers raised (six here, one in attack runs). This is the hub; four part records hold her weapons, her signature and
 sensors, air to air, and keeping her. Her slices are in `config/designs/f35.json`, and what is still open is on the Decisions page
 (`f35-` ids). She stands on [attack runs and sorties](aircraft-attack-runs.md), which any aircraft of ours may use.
 
@@ -54,7 +54,9 @@ By question card, 23 Dec 2026. Every option offered is listed; the answer is in 
 | **Speed over a map** | Real proportion · Slowed on maps only · A setting, real by default | **Real proportion** |
 | **Footprint** | 3 by 7 · 5 by 7 · 5 by 9 | **3 by 7** |
 
-**And by the Decisions page, the same day**: 17 answers, listed with every option under [open questions](#open-questions-as-cards). Nine differ from
+**And by the Decisions page, the same day**: 17 answers, then eight more (a nuclear bomb under a wing only, its keys turned at home or by radio, its setting on; a close
+ally or an arms dealer sells her; learning to build one goes faster with one to study; the crest's colours; smaller radar sizes outside; a 2,000 lb bomb in the
+first batch). All are listed with every option under [open questions](#open-questions-as-cards). Nine differ from
 or add to the agent's lean: a nuclear bomb designed, "Radar cross-section" in every mode, air fights on, her skin's wear behind a setting, her helmet as
 a vehicle fitting, bought before built, capture on, a wreck's secrets on, and a House D'thorga paint template.
 
@@ -233,7 +235,7 @@ owner's answers of 23 Dec 2026, four of them against the shared rule that a high
 | The pilot ejects and may be taken (JK) | A person | High | "Downed pilots may be captured", **on** [O, card `f35-pilot-loss`] |
 | A wreck teaches whoever reaches it (JK) | Her stealth against that faction, for good | High | "A lost jet's secrets can be learned", **on** [O, card `f35-wreck-prize`] |
 | Her skin wears (JK) | Her stealth, slowly, shown as a figure | Low | "The F-35B's skin wears", **on** [O, card `f35-skin`] |
-| A nuclear bomb of ours (JW18, JW23 to JW28) | The jet and pilot in their own burst; our own ground, if dropped there | High | "The F-35B may carry a nuclear bomb"; its default is card `f35-nuclear-default` |
+| A nuclear bomb of ours (JW18, JW23 to JW28) | The jet and pilot in their own burst; our own ground, if dropped there | High | "The F-35B may carry a nuclear bomb"; **on** [O, card `f35-nuclear-default`] |
 | Our own batteries may fire on a silent jet (air zones) | The jet | High | The air zones' existing settings |
 
 **What the four together mean** [A, said plainly]: from the start, with nothing switched, one bad flight can cost the jet, her pilot to a prison, and
@@ -275,7 +277,7 @@ In `config/designs/f35.json`; each is its own session. Order and waits:
 | Slice | What it builds | After |
 | --- | --- | --- |
 | `f35-s1` | The flight gaps (JT1 to JT8) and the engine's three ways of running (JT9, JT10), in the Framework, with rules tests | `ms-s10` |
-| `f35-s2` | The aircraft: Def, lift system, parts bill, two researches, buying one, tree, short take-off and vertical landing (JT11 to JT14, JK19, JK21), the standard's lines | `f35-s1`; the body's pictures; cards `f35-seller`, `f35-build-unlock` |
+| `f35-s2` | The aircraft: Def, lift system, parts bill, two researches, buying one, tree, short take-off and vertical landing (JT11 to JT14, JK19, JK21, JK23), the standard's lines | `f35-s1`; the body's pictures |
 | `f35-s3` | Stores: stations, loading, the load screen, the first strike weapons (JW) | `f35-s2`, `ar-s2`, `f35-s13` |
 | `f35-s4` | Signature by load, heat, and the Dead Man's Switch tie-in told the truth (JS1 to JS6) | `f35-s3` |
 | `f35-s5` | Sensors and shared tracks, and the helmet display that shows them (JS7 to JS16, JK15) | `f35-s2` |
@@ -283,12 +285,13 @@ In `config/designs/f35.json`; each is its own session. Order and waits:
 | `f35-s7` | Air to air (JA) | `f35-s3`, `f35-s5` |
 | `f35-s8` | Keeping her: pad, ramp, shelter, upkeep, skin (JK1 to JK9) | `f35-s2` |
 | `f35-s9` | Her pilot and her wreck, their settings on (JK10 to JK14, JK16, JK17) | `f35-s2`, `ar-s4` |
-| `f35-s10` | Art and sound | Its spending cap; cards `sl-next`, `f35-house-scheme` |
+| `f35-s10` | Art and sound | Its spending cap; card `sl-next` |
 | `f35-s11` | Fuel in the air, with the Osprey's tanker kit (JT15) | `f35-s2` |
 | `f35-s12` | Sketch: what comes after her | `f35-s3` |
 | `f35-s13` | The load screen as a private page that runs the real sums (JT31). **Numbered late, built early**: before `f35-s3`. **Made** 23 Dec 2026 | - |
-| `f35-s14` | A nuclear bomb, behind its setting and keys (JW18, JW23 to JW28) | `f35-s3`, `ar-s2`; cards `f35-nuclear-place`, `f35-nuclear-keys`, `f35-nuclear-default` |
+| `f35-s14` | A nuclear bomb, behind its setting and keys (JW18, JW23 to JW29) | `f35-s3`, `ar-s2` |
 | `f35-s15` | Sketch: satellite guidance reads a real navigation signal (JS13) | `f35-s5`; the navigation constellation's own record |
+| `f35-s16` | Sketch: the people behind the keys, for her, silos and the submarine (JW30) | `f35-s14` |
 
 ## Generations ahead
 
@@ -347,19 +350,19 @@ Every option offered is listed, the agent's lean in bold [A]; the last column is
 | `f35-wreck-prize` | May a faction learn from her wreck? | **Yes, behind a setting, off** · Yes, behind a setting, on · No | Yes, behind a setting, on |
 | `f35-colours` | Which paint does she come in? | Her real greys, and a House D'thorga scheme · Her real greys only · **Her greys, with paint masks for any colour** | Her greys, with paint masks for any colour: "Still include House D'thorga as a template, if possible ^ ^" |
 | `f35-launch-control` | Should an aircraft's planned strike show on launch control? | **As marks only** · In full · No | As marks only |
-| `f35-nuclear-place` | Where does she carry her nuclear bomb? | **Under a wing only** · Inside a bay · Either | Waiting |
-| `f35-nuclear-keys` | When are the two keys turned for it? | **At home, before she leaves** · By radio, over the target · As the two-keys setting says | Waiting |
-| `f35-nuclear-default` | Should 'The F-35B may carry a nuclear bomb' start on or off? | **Off, by the rule** · On · No setting of its own | Waiting |
-| `f35-seller` | Who sells an F-35B? | **A close ally only** · Any friendly town with an arsenal · An arms dealer | Waiting |
-| `f35-build-unlock` | What does learning to build one need? | **Research; faster with one to study** · Research alone · One of our own first | Waiting |
-| `f35-house-scheme` | Which colours is the House D'thorga template? | **The crest's** · The Dragonself's · Greys with house trim | Waiting |
-| `f35-outside-sizes` | Should what hangs outside add less to her radar cross-section? | **Smaller figures, so each store counts** · Keep them as they are | Waiting |
-| `f35-heavy-bomb` | Should she carry a 2,000 lb bomb under her wings? | **Yes, in the first batch** · Later · No | Waiting |
+| `f35-nuclear-place` | Where does she carry her nuclear bomb? | **Under a wing only** · Inside a bay · Either | Under a wing only |
+| `f35-nuclear-keys` | When are the two keys turned for it? | **At home, before she leaves** · By radio, over the target · As the two-keys setting says | Their own answer: "We could do either at home or by radio, with inherent risks for each that we could later design with more in-depth systems ^ ^ Maybe something to do with mental breaks even, I'm not sure." |
+| `f35-nuclear-default` | Should 'The F-35B may carry a nuclear bomb' start on or off? | **Off, by the rule** · On · No setting of its own | On |
+| `f35-seller` | Who sells an F-35B? | **A close ally only** · Any friendly town with an arsenal · An arms dealer | Their own answer: "A close-ally for cheaper or an arms dealer for a premium." |
+| `f35-build-unlock` | What does learning to build one need? | **Research; faster with one to study** · Research alone · One of our own first | Research; faster with one to study |
+| `f35-house-scheme` | Which colours is the House D'thorga template? | **The crest's** · The Dragonself's · Greys with house trim | The crest's |
+| `f35-outside-sizes` | Should what hangs outside add less to her radar cross-section? | **Smaller figures, so each store counts** · Keep them as they are | Smaller figures, so each store counts |
+| `f35-heavy-bomb` | Should she carry a 2,000 lb bomb under her wings? | **Yes, in the first batch** · Later · No | Yes, in the first batch |
 
 ## Who chose what
 
 - **The owner**: the jet and its place in the order; real names; armed as the real machine; our own flight; real proportions; all eight
-  answers in [the owner's choices](#the-owners-choices); the 17 answers of 23 Dec 2026 under [open questions](#open-questions-as-cards).
+  answers in [the owner's choices](#the-owners-choices); the 25 answers of 23 Dec 2026 under [open questions](#open-questions-as-cards).
 - **Agent proposals, for the owner to accept or change**: every row marked [A]; every figure in "the aircraft in game"; the tree; the build
   order; the risk grades. Open ones are cards.
 - **Agent defaults**: the row letters, the file layout, the hub and its parts.

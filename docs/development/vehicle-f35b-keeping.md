@@ -1,7 +1,7 @@
 # Keeping the F-35B: her ground, her upkeep, her pilot and her wreck (23 Dec 2026)
 
-**Status (23 Dec 2026):** designed, rows JK1 to JK22; nothing is built. A part of [the F-35B's record](vehicle-f35b.md); its slices are
-`f35-s2` (getting one: JK19, JK21), `f35-s5` (her helmet display: JK15), `f35-s8` (JK1 to JK9), `f35-s9` (JK10 to JK14, JK16, JK17), `f35-s10` (her
+**Status (23 Dec 2026):** designed, rows JK1 to JK23; nothing is built. A part of [the F-35B's record](vehicle-f35b.md); its slices are
+`f35-s2` (getting one: JK19, JK21, JK23), `f35-s5` (her helmet display: JK15), `f35-s8` (JK1 to JK9), `f35-s9` (JK10 to JK14, JK16, JK17), `f35-s10` (her
 colours: JK20) and `f35-s11` (fuel in the air) in `config/designs/f35.json`.
 
 Marks as in the hub: **[O]** owner, **[A]** agent's proposal, **[P]** maker's or government's page, **[S]** named source, **[C]** general
@@ -98,11 +98,25 @@ knowledge, **[code]** read in code. **Unverified** means not read on its own pag
 - **JK19. Bought first, built later** [O, card `f35-get`, 23 Dec 2026: "Research lets you keep one; more research lets you build one"; the agent had
   leaned to either from the start]. The first one is bought whole. How [A]: the order is placed with the seller and paid for, half then and
   half on delivery; she is flown in by the seller's pilot, who lands her on our pad or strip and goes home; she comes in her greys, with her
-  helmet display, no weapons, and the wear her hours say. **No pad or strip, no delivery**, and the order says so before it takes any silver. Who
-  sells one is card `f35-seller`. One captured (hub, other factions) is another way to have one, and needs the same first research to fly.
+  helmet display, no weapons, and the wear her hours say. **No pad or strip, no delivery**, and the order says so before it takes any silver. One
+  captured (hub, other factions) is another way to have one, and needs the same first research to fly.
+- **JK23. Two sellers** [O, card `f35-seller`, 23 Dec 2026: "A close-ally for cheaper or an arms dealer for a premium"; the agent had leaned to a
+  close ally only]. The rest is the agent's [A], and the order window shows both offers side by side where both are open:
+
+  | | A close ally | An arms dealer |
+  | --- | --- | --- |
+  | **Who** | A spacer-level faction allied to us, or at goodwill 75 or more, the figure our wars and treaties already use | A trader who deals in arms (JW21's munitions tag), whoever our friends are |
+  | **When** | Whenever that standing holds and we can talk to them | When one is trading with us; the offer leaves with them |
+  | **Price** | Her full value | Half as much again |
+  | **What else it costs** | The ally may hold back spares if we fall out (JK22) | Nothing after the sale: no hold on spares, but nobody to ask for them either |
+  | **How she comes** | With few hours on her | With more hours on her, stated in the offer before any silver is paid |
+
 - **JK21. Two researches** [O for the two; the rest A]. **The first, to keep one**: `PhobosResearch_F35B`, 5,000. It allows buying, flying, arming and mending
   her, and making her spares. **The second, to build one**: `PhobosResearch_F35BBuild`, 12,000, after the first. It allows her shell and parts at
-  home, by role, as our other aircraft are built. Whether it needs, or is only helped by, a jet to study is card `f35-build-unlock`.
+  home, by role, as our other aircraft are built. **It can be done alone, and goes faster with one to study** [O, card `f35-build-unlock`,
+  23 Dec 2026, as the agent leaned]: half as fast again while we own a jet or hold a wreck of one, ours or theirs, never more for
+  having several [A: the figure]. The research's page says whether it is being helped, and by which. **Not checked in code**: how a single
+  project's speed is changed.
 - **JK22. A seller's hold** [A, later, in sketch `f35-s12`]: real F-35s are sold only to trusted allies, with the seller keeping hold of spares and software
   [C]. A seller who falls out with us may stop selling spares, a lever in diplomacy
   ([client states, wars and diplomacy](client-states-wars-diplomacy.md)); spares made at home, after the first research, are the way out of it.
@@ -110,7 +124,8 @@ knowledge, **[code]** read in code. **Unverified** means not read on its own pag
   template, if possible ^ ^"]. She comes in her real greys; her paint masks let the player give her any colours, as the fleet's repaint
   does. **House D'thorga is a ready-made choice of colours on those same masks** [A: how], offered by name where she is painted, so it costs no
   second set of pictures. **Not checked in code**: whether Vehicle Framework's paint window can offer a named set of colours by itself; if it cannot, one button
-  of ours sets the three. Which colours is card `f35-house-scheme`. Paint does nothing to radar; the skin under it is the same.
+  of ours sets the three. **Its colours are the crest's** [O, card `f35-house-scheme`, 23 Dec 2026, as the agent leaned]: red, golden-orange and
+  cream, on her dark trim; the exact shades are taken from the crest's own picture when it is made [A]. Paint does nothing to radar; the skin under it is the same.
 
 ## Risk and settings
 
@@ -136,5 +151,6 @@ tick.
 ## Who chose what
 
 **The owner**: the jet; leaks and fire need no setting; and by card on 23 Dec 2026, the skin's wear behind a setting, on; the helmet as a vehicle
-fitting; bought first, built later; capture on; a wreck's secrets on; her greys with paint masks and a House D'thorga template. **Agent
-proposals**: every row, the grades, and how each answer is met. Still open: cards `f35-seller`, `f35-build-unlock`, `f35-house-scheme`.
+fitting; bought first, built later; a close ally for less or an arms dealer for more; the second research faster with one to study; capture on; a
+wreck's secrets on; her greys with paint masks and a House D'thorga template in the crest's colours. **Agent
+proposals**: every row, the grades, and how each answer is met. No card of this part is open.

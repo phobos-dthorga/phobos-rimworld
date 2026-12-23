@@ -52,12 +52,16 @@ From general knowledge and web search summaries, 23 Dec 2026. **No maker's page 
   detection, the radar targets, the abstract flights) ask the rule instead; an aircraft with no stores kit answers its fixed figure, as now.
 - **JS3. Doors** [A]. A bay door opens for a release for a few seconds, and for those seconds she is as plain as a store outside would make
   her. A door jammed open stays so. The preview of a run from the bays says "seen while releasing".
-- **JS4. Figures, all authored** [A]: clean 0.01 m²; a pylon 0.5; a store outside 0.3 to 1.0 by its Def; doors open 1.0; reflectors 5; skin
+- **JS4. Figures, all authored** [A]: clean 0.01 m²; a pylon or outer rail 0.1; a store outside 0.06 to 0.2 by its Def; doors open 1.0; reflectors 5; skin
   fully worn up to 0.5. A transport's default is 5 m² by its size [code]. Radar reach goes with the fourth root of size [C], so clean she is
   seen at about a fifth of a transport's distance. **Corrected 23 Dec 2026** by [the load screen page](vehicle-f35b-stores.md#what-the-page-showed): with four pylons
   and stores she is seen at nine tenths of a transport's distance or more (this said three quarters), and one loaded pylon alone gives about
-  seven tenths. Whether that is wanted is card `f35-outside-sizes`. **The owner took them as
-  proposed** [O, card `f35-signature-figures`, 23 Dec 2026]; they are still authored, and the game says so.
+  seven tenths. That was with a pylon at 0.5 and stores at 0.3 to 1.0, which the owner had taken as proposed [O, card `f35-signature-figures`].
+  **Asked again with the right distances, the owner chose the smaller ones above, "so each store counts"** [O, card `f35-outside-sizes`, 23 Dec
+  2026]: a fifth of the old. By store [A]: AIM-9X and gun pod 0.06; AIM-120 0.08; GBU-12 and Mk 82 0.1; GBU-32 and AGM-88G 0.14; GBU-31 0.2.
+  One GBU-32 on its pylon is then 0.25 m², seen at about half a transport's distance (a town's radar station: about 119 km, 53 clean); two
+  GBU-32 and two GBU-12 on four pylons 0.89 m², about two thirds (164 km); four GBU-31 1.21 m², seven tenths (177 km). **An open bay door is
+  still 1.0**, now plainer than four loaded pylons with GBU-32s and GBU-12s, but only for its few seconds. All are still authored, and the game says so.
 - **JS5. Her skin** wears with flying hours and with every vertical landing's heat, and is mended on the ground with its own material
   ([keeping her](vehicle-f35b-keeping.md), JK7). Its wear is shown as a share and as the kilometres it costs her.
   **It has a setting, on** [O, card `f35-skin`, 23 Dec 2026]; off, or until slice `f35-s8` builds the wear, its share in the sum is nothing.
@@ -66,7 +70,7 @@ From general knowledge and web search summaries, 23 Dec 2026. **No maker's page 
   by radar and plain to a shoulder missile below.
 - **Seen as a figure, with its reason**: it is called **"Radar cross-section"** everywhere and in every display mode, Plain too [O, card
   `f35-signature-words`, 23 Dec 2026; the agent had leaned to showing only distances in Plain]. Her inspect pane and the load screen say
-  "Radar cross-section 1.01 m²: clean 0.01, two pylons 1.0, skin 0.0". **The distance it means always stands beside it** [A], "a search radar
+  "Radar cross-section 1.01 m²: clean 0.01, doors open 1.0, skin 0.0". **The distance it means always stands beside it** [A], "a search radar
   sees her at ... km", so the term explains itself; its tip says in one sentence what it is.
 - **The Dead Man's Switch tie-in tells the truth** [code]: it reports every aircraft of ours as not stealthy today. It will pass a level
   worked out from the same sum, so that mod's defences are as blind to her as ours.
@@ -146,4 +150,4 @@ Stated before anything is built, as the radio framework's rules ask.
 
 **The owner**: stealth that changes with her load; all four roles designed; and by card on 23 Dec 2026, the figures as proposed, "Radar cross-section" as its
 name, a navigation constellation, and her skin's wear behind a setting, on. **Agent proposals**: every row [A] and every figure. Nothing here is
-still open but the outside sizes (JS4), asked again as card `f35-outside-sizes`; the constellation's own questions belong to its record.
+still open: the outside sizes (JS4) were asked again and are now smaller; the constellation's own questions belong to its record.
