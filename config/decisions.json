@@ -33,68 +33,6 @@
       "asked": "2026-12-21"
     },
     {
-      "id": "lc-read-mode-words",
-      "question": "Which words should each display mode use on Launch control?",
-      "context": "You answered that Launch control's words should follow the display mode (Plain, Operator, Engineer). Proposed: Plain says 'Best time', 'Launch by itself', 'launches in 9 h', 'With this launch', 'Wait up to 6 h'. Engineer keeps today's words: 'Launch window', 'Launch at the window', 'next window in 9 h', 'With the trial satellite', 'Hold up to 6 h'. Operator sits between: 'Best time (launch window)', 'Launch by itself at the window', 'With this launch', 'Hold up to 6 h'. In every mode 'Try it' becomes 'Use this time' and 'Add a planned place' becomes 'Add a place to cover'. The build of lc-s10 takes this table unless you answer otherwise first; a word is one line to change later.",
-      "options": [
-        {
-          "id": "three-sets",
-          "label": "Three sets, as proposed",
-          "detail": "Plain, Operator and Engineer each have their own words"
-        },
-        {
-          "id": "two-sets",
-          "label": "Two sets",
-          "detail": "Plain has the plain words; Operator and Engineer both keep today's words"
-        },
-        {
-          "id": "two-sets-plain",
-          "label": "Two sets, the other way",
-          "detail": "Plain and Operator share the plain words; only Engineer keeps today's"
-        },
-        {
-          "id": "word-by-word",
-          "label": "I will give the words myself",
-          "detail": "A session asks a card for each of the seven"
-        }
-      ],
-      "lean": "three-sets",
-      "why": "Operator is where a player learns the trade's word beside the plain one, so moving up to Engineer is no surprise",
-      "from": "docs/development/launch-control.md",
-      "asked": "2026-12-23"
-    },
-    {
-      "id": "ig-find-bar",
-      "question": "Should the D'thorga Guide have a button on the bottom bar, as DMS Codex has?",
-      "context": "You said you had not known the D'thorga Guide existed, and that you like DMS Codex's way. DMS Mech Codex puts a button, 'DMS Codex', on the bottom bar beside Work and Research. Today our guide opens only by the Backslash key or a button in the Framework's settings. One player of DMS Codex asked its author for a switch to hide the button (19 Dec 2026).",
-      "options": [
-        {
-          "id": "bar-with-switch",
-          "label": "Yes, with a switch to hide it",
-          "detail": "A 'D'thorga Guide' button on the bottom bar, and a new setting 'Show the D'thorga Guide on the bottom bar', on by default"
-        },
-        {
-          "id": "bar-always",
-          "label": "Yes, always shown",
-          "detail": "The button, with no setting"
-        },
-        {
-          "id": "corner-icon",
-          "label": "A small icon at the bottom right instead",
-          "detail": "One more of the small square icons by the game's own overlay switches; no room taken on the bottom bar"
-        },
-        {
-          "id": "no-button",
-          "label": "No button",
-          "detail": "The ? marks on our windows and machines, and one message, are enough"
-        }
-      ],
-      "lean": "bar-with-switch",
-      "why": "It is the way you said you like, it is one click from anywhere, and the switch answers a crowded bottom bar",
-      "from": "docs/development/in-game-guide.md",
-      "asked": "2026-12-23"
-    },
-    {
       "id": "ig-find-first-time",
       "question": "Should the game say once that the D'thorga Guide is there?",
       "context": "You found the guide only because a question card named it. Proposed: the first time you play a colony with the guide present, one message at the top left: 'The D'thorga Guide explains every machine of ours. Open it from the bottom bar, or press Backslash on anything selected.' It is remembered in the mod's settings, so it is said once for you, not once in every save.",

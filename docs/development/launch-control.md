@@ -1279,10 +1279,10 @@ Plain, Operator, or Engineer, in the relevant areas?" [O]. English only: every l
 - **"In the relevant areas"** [O], as the agent reads it [A]: only a word that names a term changes with the mode. The first three
   rows below do; the last three name no term and read the same in every mode.
 - **The Engineer's words are today's**, which are the trade's: a player who has learned "window" loses nothing by choosing Engineer.
-- **Every word below is the agent's proposal** [A]. Taste is the owner's: the card `lc-read-mode-words` asks, and `lc-s10`'s build
-  takes this table unless the card says otherwise first. A word is one cell of LC83's table, so changing one later is one line.
+- **Every word below was the agent's proposal, and the owner took the table** [O, card `lc-read-mode-words`, 23 Dec 2026: "Three
+  sets, as proposed"]. A word is one cell of LC83's table, so changing one later is one line.
 
-| The thing | Now | Plain [A] | Operator [A] | Engineer [A] |
+| The thing | Now | Plain | Operator | Engineer |
 | --- | --- | --- | --- | --- |
 | The time that gives the most cover | Best time; window | Best time | Best time (launch window) | Launch window |
 | The switch for who launches | Launch at the window | Launch by itself | Launch by itself at the window | Launch at the window |
@@ -1382,12 +1382,12 @@ row.**
 | `lc-read-review-round` | After lc-s10 is seen in play (lean) · Start it now · Not as a round | **After lc-s10 is seen in play** | LC86 as written |
 | `lc-read-shared-rule` | Yes, for every game (lean) · Only here for now · Decide after lc-s10 is played | **Yes, for every game** | [The checklist](#reading-the-checklist) goes to phobos-modkit's `rules/designs.md`, proposed as a session of its own there |
 
-**Asked since, from these answers** (in `config/decisions.json`; none holds a slice back):
+**Asked since, from these answers** (none holds a slice back):
 
-| Card | Question | Lean [A] |
-| --- | --- | --- |
-| `lc-read-mode-words` | Which words does each display mode use on Launch control? | The table as written: three sets |
-| `ig-find-bar`, `ig-find-first-time`, `ig-find-tab` | How the D'thorga Guide is made easy to find | In [the guide's record](in-game-guide.md#easy-to-find-23-dec-2026) |
+| Card | Options | Answer [O] | What it changes |
+| --- | --- | --- | --- |
+| `lc-read-mode-words` | Three sets, as proposed (lean) · Two sets (Operator and Engineer keep today's words) · Two sets, the other way · I will give the words myself | **Three sets, as proposed** (23 Dec 2026) | [The word table](#reading-the-words) stands as written |
+| `ig-find-bar`, `ig-find-first-time`, `ig-find-tab` | In [the guide's record](in-game-guide.md#easy-to-find-23-dec-2026) | The first is answered there; two wait | The guide's rows IG17 to IG21 |
 
 ### Advised against [A]
 
@@ -1501,7 +1501,7 @@ names and best time are from the owner's three pictures; which kind each satelli
 - **Part H rests on three pictures from one game and a reading of the code.** Why "data +0 h" stands over a best time that adds
   hours (its row 4) is reasoned, not confirmed; `lc-s10`'s build confirms it before LC66 is written.
 - **Part H's words are proposals.** None is in the game. The owner chose that they follow the display mode [O]; which word each
-  mode uses is the agent's table, asked by the card `lc-read-mode-words`.
+  mode uses is the agent's table, which the owner took as proposed [O, card `lc-read-mode-words`].
 - **That a shape with a letter reads at 14 px on the owner's screen is reasoned, not seen** (LC76): `lc-s11`'s build shows pictures first.
 
 ## Links
