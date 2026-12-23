@@ -27,7 +27,7 @@ workshop](vehicle-workshop.md). [Back to the guide](README.md).
 **On our service trucks every part has an armour class, named by what it stops.** The part's line on the Health tab says it in
 every display mode: "skin armour: stops nothing aimed at it: thin sheet metal".
 
-- **All five service trucks are skin**: they are civilian trucks, and rifle fire goes through them.
+- **All five service trucks are skin** (tipper, tanker, drill rig, survey truck, generator set): they are civilian trucks, and rifle fire goes through them.
 - **Each cell of a truck has one outside part** (the cab, the body, a wheel, the chassis), so a shot at the cab strikes the cab,
   and what sits inside is hurt once the outside part over it is holed.
 - **With Combat Extended**, shots strike a truck across its whole width, and can reach the parts our systems add, which take the

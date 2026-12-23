@@ -12,8 +12,12 @@ The rest of looking after vehicles has chapters of its own:
 | **Vehicle systems** (this one) | The tabs, warning lamps, wear and services, batteries and jump-starts, lights, cabs, diagnosing |
 | [Damage and repairs](vehicle-damage-and-repairs.md) | Hits, faults, knocked-out weapons, glass, fire, repairs, hulls, claiming vehicles |
 | [The vehicle workshop](vehicle-workshop.md) | The parts bench and dyno bay, parts and kits, fittings, families, tunes, grades, upgrades |
-| [Vehicles on the road](vehicles-on-the-road.md) | Driving, grip, hills, fuel, the world map, convoys, depots, towing, winching, parks and the service yard |
-| [Aircraft and sling loads](aircraft-and-sling-loads.md) | Take-off checks, flight, fuel and height, the sling, water drops, the air ambulance, air defence |
+| [Vehicles on the road](vehicles-on-the-road.md) | Driving, grip, hills, fuel, thin air, towing, winching |
+| [The fleet and the service yard](fleet-and-yard.md) | The fleet board, vehicle parks, trips to the dyno bay |
+| [Convoys and remote driving](convoys-and-remote.md) | Convoys, loops, supply runs, trucks with nobody aboard |
+| [Journeys on the world map](journeys.md) | Bogging, ambushes, depots, contracts |
+| [Aircraft and sling loads](aircraft-and-sling-loads.md) | Take-off checks, avionics, fuel and height, the sling, air defence |
+| [Drops and rescue from the air](air-drops-and-rescue.md) | Parachute drops, water drops, the air ambulance |
 
 ![A mechanic under a truck's raised bonnet at dusk, steam rising from the engine](../../mods/PhobosFramework/About/Preview.png)
 
@@ -52,7 +56,8 @@ this colony's vehicles** and save, or saved vehicles may fail to load.
 
 ## The three tabs
 
-Select a vehicle: three tabs of ours sit beside Vehicle Framework's own. They work on the world map too, on a caravan or on an
+Select a vehicle: these three sit beside Vehicle Framework's own, with **Schematic** and **Logbook** (below) and
+**Fittings** ([the workshop](vehicle-workshop.md)). They work on the world map too, on a caravan or on an
 aircraft in flight.
 
 | Tab | Answers | Shows |
@@ -170,7 +175,7 @@ A vehicle with a fault shows it on the map too. **The colour of its smoke says w
 | **Low air**, then **won't drive** | Air brakes: a leak, a damaged compressor, or hours standing | Keep the engine running; let it idle |
 | A weak fuel pump | Running the tank dry with the engine on: 5% of the pump each time | Keep some fuel in; repair the pump |
 | **Fuel filter dirty**, then **clogged**: three quarters of its power | The **fuel filter** fills as fuel is burned, five times faster on stale fuel from an old depot; fresh fuel thins the dirt | An engine **service** changes it (a clogged one calls for one). With **Blocked fuel filters stop engines** on, a blocked one stops the engine |
-| **Won't start** below about -8 °C | Cold fuel gels (only with the **cold fuel** setting on) | Warm it in a heated room |
+| **Won't start** below about -8 °C | Cold fuel gels (only with **Fuel thickens in deep cold** on) | Warm it in a heated room |
 | Parts failing now and then | A service is due (120 running hours) or overdue (180) | A **service** |
 
 More on some of these:
@@ -267,7 +272,8 @@ charging can fill it, **the vehicle switches loads off to save the battery**, in
 - A message says which went off, the Dashboard shows **saving the battery**, and the inspect line says **about how long the
   battery has left**.
 - Everything comes back by itself when the charging recovers; your switches stay as you set them.
-- **With the engine stopped nothing is switched off**, so lights left on still run the battery down.
+- **With the engine stopped, the same loads go off** before the battery is too low to start it, and come back once it charges. One
+  you switch back on stays on, and may run it flat.
 - **A worn or damaged drive belt slips under a heavy load**: a message says so, the battery charges less and the engine cools
   less. Switch something off, and have the belt replaced.
 
@@ -311,7 +317,8 @@ road](vehicles-on-the-road.md#refuelling-from-a-chemfuel-pipe).
   light is waiting for (dark, a stop, people near, a driver).
 - **With the setting off, the headlights button is off until you press it.** Switched on, a vehicle lights the ground ahead of it
   at night, engine running or not. People working or fighting there are not slowed by the dark.
-- **Lights left on with the engine off run the battery down**, and left on all night they can flatten it. The **Vehicles need
+- **Lights left on with the engine off run the battery down**, until they go out to keep enough to start the engine. Switched back
+  on, they can flatten it. The **Vehicles need
   attention** alert warns when the battery may soon be too weak to start the engine: start it, or switch off the lights and
   heaters.
 - **Once the battery is flat, everything electrical goes out**, the lights and the night heater included. It all comes back once

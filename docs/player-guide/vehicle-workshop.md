@@ -3,8 +3,8 @@
 **Where your vehicles' parts and kits are made, and how a vehicle is fitted out**: fittings, families, tunes, grades and our
 buildings' own upgrades. It works on **every Vehicle Framework vehicle from any mod** that has a loadout, with D'thorga Framework.
 What wears out and when a service is due is in [vehicle systems](vehicle-systems.md); replacing a destroyed part is in [damage and
-repairs](vehicle-damage-and-repairs.md); parks, the service yard and trips to the dyno bay are in [vehicles on the
-road](vehicles-on-the-road.md). [Back to the guide](README.md).
+repairs](vehicle-damage-and-repairs.md); parks, the service yard and trips to the dyno bay are in [the fleet and
+the service yard](fleet-and-yard.md). [Back to the guide](README.md).
 
 ![Inside a vehicle workshop at dusk: a truck under the lamps, a mechanic at the bench, tyres and shelves](banners/vehicle-workshop.png)
 
@@ -60,8 +60,8 @@ All of them, the fuel pump and the service yard's tool too, are in the Architect
   it: a vehicle switched on there for trips or hauling is brought home to its bay instead of a parking lot.
 
 **The fuel pump:** beside a **service yard**, it fills the yard's vehicles with chemfuel one at a time, the emptiest first.
-Haulers fill its tank. Its **charging cable** upgrade charges electric vehicles too. The yard itself is in [vehicles on the
-road](fleet-and-yard.md#the-service-yard).
+Haulers fill its tank. Its **charging cable** upgrade charges electric vehicles too. The yard itself is in [the service
+yard](fleet-and-yard.md#the-service-yard).
 
 ## Building upgrades
 
@@ -213,7 +213,7 @@ heavy-duty air filter, a deep-cycle battery or a battery warmer.
 | **Cab stereo** | stereo slot (civilian land vehicles) | [Camping](camping.md) |
 | **Cab insulation** | cab (on other mods' vehicles, the cab, roof or upholstery) | [Fittings](#fittings) |
 | **Cab bunk**, **cab bunk with sleep accelerator** | sleeper berth (civilian wheeled vehicles of 3,500 kg or more) | [Cab bunks](camping.md#sleeping-on-the-road-cab-bunks-and-driving-through-the-night) |
-| **Work lamps** | lamp bracket | [In the dark](vehicles-on-the-road.md#ground-and-grip) |
+| **Work lamps** | lamp bracket | [Headlights and work lamps](vehicle-systems.md#headlights-and-work-lamps) |
 
 #### Camping
 
@@ -257,7 +257,7 @@ heavy-duty air filter, a deep-cycle battery or a battery warmer.
 | **Remote control kit** (with D'thorga Signals and Society) | control radio bay | [Driven from a station](convoys-and-remote.md#driven-from-a-station) |
 | **Mech control link** (with Biotech) | control radio bay (the same bay: one or the other) | [Mechlinked vehicles](convoys-and-remote.md#mechlinked-vehicles-biotech) |
 | **Route kit** | sensor bar (on the cab roof) | [Convoys and loops](convoys-and-remote.md#convoys-and-loops) |
-| **Optionally piloted kit** | flight computer bay (an aircraft with the autopilot) | [Convoys and loops](convoys-and-remote.md#convoys-and-loops) |
+| **Optionally piloted kit** | flight computer bay (an aircraft with the autopilot) | [An aircraft's round](convoys-and-remote.md#an-aircrafts-round) |
 
 #### Aircraft and helicopters
 
@@ -356,7 +356,7 @@ below.
 - **Demanding work needs a minimum Construction skill**; a mechanic below it is told why.
 - **Builders bring the supplies for fittings, tunes, repairs, services and upgrades as well as haulers**, so construction drones
   such as the uca can fetch and fit them on their own, and two people never fetch the same part.
-- **What haulers bring is laid out beside the vehicle, not loaded into it**: it takes no cargo room and adds no weight, so a jet
+- **What haulers bring for a fitting or tune is laid out beside the vehicle, not loaded into it**: it takes no cargo room and adds no weight, so a jet
   with a small hold can be refitted, and services and repairs work the same way. The vehicle's inspect line lists what is laid
   out. Supplies already in the hold that the work needs are taken out and laid out too.
 - **Serious work waits for the dyno bay**: a tune, a change of grade on a working part, or a heavy overhaul ordered away from one
@@ -364,7 +364,8 @@ below.
   bay](fleet-and-yard.md#trips-to-the-dyno-bay).
 - **Our own vehicles' upgrades cost the same way**, under the same three settings: **Time to fit and tune**, **Materials to fit
   and tune** and **Bigger vehicles cost more to fit and tune**. Taking one off refunds a share of what it cost. Other mods'
-  upgrades keep their own costs. **An upgrade starts once all its materials are in the vehicle.**
+  upgrades keep their own costs. **An upgrade's materials go into the vehicle, kept apart from its
+  cargo**, and it starts once all are in.
 - **Several colonists can share one job**: a service, a diagnosis, a repair with supplies, setting up camp or a trailer, hitching
   up or hooking on a sling load, on any vehicle, and an upgrade or an ordinary repair on our own. Two finish in about half the
   time. A small vehicle takes 2, a medium one 3 and a large one 4; the setting **Colonists on one vehicle job** adds or takes

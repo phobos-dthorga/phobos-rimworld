@@ -1,6 +1,6 @@
 # Lines that looked wrong in the documentation clean-up of 23 Dec 2026
 
-**Status (23 Dec 2026):** a work list; checked against the code row by row since, and a row leaves when it is dealt with. 59 rows.
+**Status (23 Dec 2026):** a work list; checked against the code row by row since, and a row leaves when it is dealt with. 49 rows.
 
 While the pages were tightened ([the clean-up](docs-clean-up.md)), these places were noticed where a page disagrees with itself or
 with another page, or says something a reader could not follow. Each was left exactly as written.
@@ -12,20 +12,10 @@ with another page, or says something a reader could not follow. Each was left ex
 - **Pages named without a folder are chapters of `docs/player-guide/`.** Section names are as they stood before the clean-up; a
   few moved inside their page.
 
-## Player guide (22)
+## Player guide (12)
 
 | Page | Where | What looks wrong |
 | --- | --- | --- |
-| `submarines.md` | Opening; Read this first | The first gotcha says the Fathom is set aside and not on the build menu; the next two say to research and build it. The opening never names D'thorga Submarines or the strategic submarine, though half the page is hers |
-| `submarines.md` | Her tubes | "the measuring hull" is named once and never explained |
-| `vehicle-systems.md` | Gotcha 3; When the charging fails; Headlights and work lamps | The gotcha says a parked vehicle switches lights, radios and comforts off before the battery is too low to start; later sections say "With the engine stopped nothing is switched off" and lights left on all night can flatten it |
-| `vehicle-systems.md` | What wears out and what fixes it | The table names "the **cold fuel** setting"; elsewhere it is **Fuel thickens in deep cold** |
-| `vehicle-systems.md` | The three tabs | Says three tabs of ours, but the page also describes **Schematic**, **Logbook** and Fittings tabs |
-| `vehicle-systems.md`, `vehicle-workshop.md`, `vehicle-damage-and-repairs.md` | Chapter table; openings; links | Link texts say "vehicles on the road" and "aircraft and sling loads" for things now on `fleet-and-yard.md` and `air-drops-and-rescue.md` |
-| `vehicle-workshop.md` | How the work is done | "What haulers bring is laid out beside the vehicle, not loaded into it" against "An upgrade starts once all its materials are in the vehicle" |
-| `vehicle-workshop.md` | Living aboard; Families | The **Work lamps** row links "In the dark" to `vehicles-on-the-road.md#ground-and-grip`; Families sends the reader to `vehicle-systems.md#headlights-and-work-lamps` |
-| `vehicle-workshop.md` | Fittings; Working with nobody aboard | The **Optionally piloted kit** links to `#an-aircrafts-round` in one place and `#convoys-and-loops` in the other |
-| `vehicle-damage-and-repairs.md`, `vehicle-workshop.md` | Armour; Families | "All five service trucks" against four of our own trucks named |
 | `getting-started.md` | Removing a mod | The table has no row for **D'thorga Farming** or **D'thorga Submarines**, though "What each mod needs" lists both |
 | `getting-started.md` | Research | The **D'thorga: Submarines** tab is "set aside for now", while the needs table lists D'thorga Submarines as a mod |
 | `getting-started.md` | Removing a mod, D'thorga Framework | "whatever is left in them goes with the mod" does not say which of the listed things it covers; the tightened page reads it as steps 1 to 5 |
