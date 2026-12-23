@@ -140,7 +140,8 @@
 
   <!-- The belly gun: a GAU-17 minigun, 7.62x51 mm, "belly-mounted, retractable, video remote control" [S], 2,000 or 4,000 rounds a minute
        on other installations [S]: 2 ticks is 1,800 a minute, 1 tick 3,600. It is under the aircraft, so nothing of it is drawn; its
-       button is the owner's picked icon (Vehicles 0.85.0). 1,500 rounds aboard [A]. -->
+       button is the owner's picked icon (Vehicles 0.85.0). 1,500 rounds aboard [A]. She flies attack runs with it (0.174.0, slice ar-s5):
+       from her last turn it is held ahead, and it is the player's again after its last round. -->
   <Vehicles.VehicleTurretDef ParentName="VehicleTurretBase">
     <defName>Phobos_Osprey_BellyGun</defName>
     <label>belly minigun</label>
@@ -178,6 +179,9 @@
       </li>
     </fireModes>
     <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosAttackRunExtension">
+        <kind>PhobosAttackRun_GunLine</kind>
+      </li>
       <!-- Combat Extended's own 7.62x51 mm muzzle speed (156) and its minigun's recoil (0.97); a stabilised remote mount sways little [A]. -->
       <li Class="Vehicles.CETurretDataDefModExtension">
         <ammoSet>AmmoSet_762x51mmNATO</ammoSet>

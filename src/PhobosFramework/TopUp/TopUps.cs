@@ -178,16 +178,18 @@ public static class TopUps
 
     /// <summary>The player's buildings and vehicles (for haulers), or mechanoids (for a mechanitor), on a map that want more of their
     /// material now, enough to be worth a walk.</summary>
-    public static IEnumerable<Thing> Wanting(Map map, Faction faction, bool mechanoids)
+    /// <param name="ammunition">Only stores of ammunition (Framework 0.879.0: rearming).</param>
+    public static IEnumerable<Thing> Wanting(Map map, Faction faction, bool mechanoids, bool ammunition = false)
     {
         if (mechanoids)
         {
-            foreach (Pawn pawn in PawnsWanting(map, faction, Holder.Mechanoid)) yield return pawn;
+            foreach (Pawn pawn in PawnsWanting(map, faction, Holder.Mechanoid, ammunition)) yield return pawn;
             yield break;
         }
         bool anyVehicles = false;
         foreach (Kind kind in Kinds)
         {
+            if (ammunition && !kind.TopUp.ammunition) continue;
             if (kind.Holder == Holder.Vehicle) anyVehicles = true;
             if (kind.Holder != Holder.Building) continue;
             List<Thing> things = map.listerThings.ThingsOfDef(kind.Def);
@@ -199,21 +201,44 @@ public static class TopUps
             }
         }
         if (!anyVehicles) yield break;
-        foreach (Pawn vehicle in PawnsWanting(map, faction, Holder.Vehicle)) yield return vehicle;
+        foreach (Pawn vehicle in PawnsWanting(map, faction, Holder.Vehicle, ammunition)) yield return vehicle;
     }
 
     /// <summary>The faction's spawned pawns of one holder kind that want enough to be worth a walk: the list the game's mech repair scans.</summary>
-    static IEnumerable<Pawn> PawnsWanting(Map map, Faction faction, Holder holder)
+    static IEnumerable<Pawn> PawnsWanting(Map map, Faction faction, Holder holder, bool ammunition)
     {
         List<Pawn> pawns = map.mapPawns.SpawnedPawnsInFaction(faction);
         for (int i = 0; i < pawns.Count; i++)
         {
             Pawn pawn = pawns[i];
-            if (KindOf(pawn) is { } kind && kind.Holder == holder && WantOf(pawn, kind) is { } want && TopUpRule.Worth(want.Amount, want.LeastLoad, forced: false))
-            {
-                yield return pawn;
-            }
+            if (KindWanting(pawn, ammunition, forced: false) is { } kind && kind.Holder == holder) yield return pawn;
         }
+    }
+
+    /// <summary>
+    /// The first of a thing's stores that wants enough to be worth a walk (Framework 0.879.0): an aircraft may carry several, a magazine of
+    /// flares and guns fed by hand. Null when none does.
+    /// </summary>
+    static Kind? KindWanting(Thing thing, bool ammunition, bool forced)
+    {
+        List<Kind> all = Kinds;
+        for (int i = 0; i < all.Count; i++)
+        {
+            if (all[i].Def != thing.def || (ammunition && !all[i].TopUp.ammunition)) continue;
+            if (WantOf(thing, all[i]) is { } want && TopUpRule.Worth(want.Amount, want.LeastLoad, forced)) return all[i];
+        }
+        return null;
+    }
+
+    /// <summary>The store of a thing's that wants this material now, else its first: where a load brought to it goes.</summary>
+    static Kind? KindFor(Thing thing, ThingDef material)
+    {
+        List<Kind> all = Kinds;
+        for (int i = 0; i < all.Count; i++)
+        {
+            if (all[i].Def == thing.def && WantOf(thing, all[i]) is { } want && want.Material == material) return all[i];
+        }
+        return KindOf(thing);
     }
 
     static Kind? KindOf(Thing thing)
@@ -227,7 +252,7 @@ public static class TopUps
     }
 
     /// <summary>What a thing wants now, or null: it is not a kind we top up, or it wants nothing.</summary>
-    public static TopUpWant? WantOf(Thing thing) => KindOf(thing) is { } kind ? WantOf(thing, kind) : null;
+    public static TopUpWant? WantOf(Thing thing) => (KindWanting(thing, ammunition: false, forced: true) ?? KindOf(thing)) is { } kind ? WantOf(thing, kind) : null;
 
     static TopUpWant? WantOf(Thing thing, Kind kind) => CompOf(thing, kind) is { } comp ? kind.TopUp.Read(comp) : null;
 
@@ -247,10 +272,12 @@ public static class TopUps
     /// thing's holder: the game picks a thing's first comp that holds anything, and a mechanoid may carry another (Fortified's
     /// dead man's switch holds things too), so the material could land in the wrong one.
     /// </summary>
-    public static ThingOwner? StoreOf(Thing thing) => KindOf(thing) is { } kind && CompOf(thing, kind) is IThingHolder holder ? holder.GetDirectlyHeldThings() : null;
+    public static ThingOwner? StoreOf(Thing thing) => KindOf(thing) is { } kind ? StoreOf(thing, kind) : null;
 
-    /// <summary>How much of a thing's material others are already carrying to it.</summary>
-    public static int AlreadyComing(Thing target, Pawn except)
+    static ThingOwner? StoreOf(Thing thing, Kind kind) => CompOf(thing, kind) is IThingHolder holder ? holder.GetDirectlyHeldThings() : null;
+
+    /// <summary>How much of this material others are already carrying to a thing.</summary>
+    public static int AlreadyComing(Thing target, Pawn except, ThingDef material)
     {
         int coming = 0;
         List<Pawn> pawns = target.Map.mapPawns.SpawnedPawnsInFaction(except.Faction);
@@ -260,7 +287,9 @@ public static class TopUps
             if (pawn == except) continue;
             Job? job = pawn.CurJob;
             if (job == null || job.def != TopUpDefOf.PhobosFramework_TopUp || job.targetB.Thing != target) continue;
-            coming += Math.Max(0, job.count) + (pawn.carryTracker?.CarriedThing?.stackCount ?? 0);
+            Thing? carried = pawn.carryTracker?.CarriedThing;
+            if ((carried ?? job.targetA.Thing)?.def != material) continue;
+            coming += Math.Max(0, job.count) + (carried?.stackCount ?? 0);
         }
         return coming;
     }
@@ -275,20 +304,32 @@ public static class TopUps
     /// gathered from as many stacks as it takes (Framework 0.240.0), put straight into the comp's store (JobDriver_PhobosTopUp). A
     /// mechanoid is topped up only by a mechanitor.
     /// </summary>
-    public static Job? JobFor(Pawn pawn, Thing target, bool forced)
+    public static Job? JobFor(Pawn pawn, Thing target, bool forced, bool ammunition = false)
     {
-        if (KindOf(target) is not { } kind || WantOf(target, kind) is not { } want) return null;
+        // Each of its stores in turn (Framework 0.879.0): with no flares in stock an aircraft's guns are still filled.
+        List<Kind> all = Kinds;
+        for (int i = 0; i < all.Count; i++)
+        {
+            if (all[i].Def != target.def || (ammunition && !all[i].TopUp.ammunition)) continue;
+            if (JobFor(pawn, target, all[i], forced) is { } job) return job;
+        }
+        return null;
+    }
+
+    static Job? JobFor(Pawn pawn, Thing target, Kind kind, bool forced)
+    {
+        if (WantOf(target, kind) is not { } want) return null;
         if (target.Faction != pawn.Faction || target.IsForbidden(pawn) || target.IsBurning()) return null;
         if (kind.Mechanoid)
         {
             if (!MechanitorUtility.IsMechanitor(pawn) || target is not Pawn mech || MechanoidBusy(mech, pawn)) return null;
         }
-        if (StoreOf(target) == null) return null;
+        if (StoreOf(target, kind) == null) return null;
         if (!TopUpRule.Worth(want.Amount, want.LeastLoad, forced)) return null;
         if (!pawn.CanReach(target, PathEndMode.Touch, Danger.Deadly)) return null;
         // Only a mechanoid is held (Holds): a drone walking home holds its platform, and a building or vehicle need not be.
         if (Holds(target) && !pawn.CanReserve(target, 1, -1, null, forced)) return null;
-        int toBring = TopUpRule.ToBring(want.Amount, AlreadyComing(target, pawn));
+        int toBring = TopUpRule.ToBring(want.Amount, AlreadyComing(target, pawn, want.Material));
         if (!TopUpRule.Worth(toBring, want.LeastLoad, forced)) return null;
         // As much as the pawn can carry in one trip, gathered from as many stacks as it takes (Framework 0.240.0: one small stack a trip,
         // 17 or 20 steel at a time, could not keep up with a platform sending drones out), as the game's own hauling to a container does.
@@ -332,11 +373,13 @@ public static class TopUps
                 Seen.Note("framework.top-up-while-held", target, "held by " + holder.LabelShort);
             }
         }
-        int wanted = WantOf(target)?.Amount ?? 0;
         int moved = 0;
-        if (StoreOf(target) is { } store && wanted > 0)
+        // Framework 0.879.0: a thing with several stores takes the load into the one that wants this material.
+        if (KindFor(target, carried.def) is { } kind && WantOf(target, kind) is { Amount: > 0 } want && want.Material == carried.def
+            && StoreOf(target, kind) is { } store)
         {
-            moved = Items.ThingMoves.Transfer(pawn.carryTracker.innerContainer, carried, store, Math.Min(wanted, carried.stackCount));
+            moved = Items.ThingMoves.Transfer(pawn.carryTracker.innerContainer, carried, store, Math.Min(want.Amount, carried.stackCount));
+            if (moved > 0) (CompOf(target, kind) as ITopUpReceiver)?.ToppedUp();
         }
         if (pawn.carryTracker.CarriedThing != null) pawn.carryTracker.TryDropCarriedThing(pawn.Position, ThingPlaceMode.Near, out _);
         if (moved > 0)
@@ -373,6 +416,21 @@ public class WorkGiver_PhobosTopUp : WorkGiver_Scanner
     public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn) => TopUps.Wanting(pawn.Map, pawn.Faction, mechanoids: false);
 
     public override Job? JobOnThing(Pawn pawn, Thing thing, bool forced = false) => TopUps.Active(mechanoids: false) ? TopUps.JobFor(pawn, thing, forced) : null;
+}
+
+/// <summary>
+/// The same work for stores of ammunition only (Framework 0.879.0; AR41 in docs/development/aircraft-attack-runs.md), for a work type of
+/// armourers: guns and flare magazines are filled without waiting on the haulers. A mod that has such a work type gives it a WorkGiverDef.
+/// </summary>
+public class WorkGiver_PhobosRearm : WorkGiver_PhobosTopUp
+{
+    public override bool ShouldSkip(Pawn pawn, bool forced = false) =>
+        !TopUps.Active(mechanoids: false) || !TopUps.Wanting(pawn.Map, pawn.Faction, mechanoids: false, ammunition: true).Any();
+
+    public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn) => TopUps.Wanting(pawn.Map, pawn.Faction, mechanoids: false, ammunition: true);
+
+    public override Job? JobOnThing(Pawn pawn, Thing thing, bool forced = false) =>
+        TopUps.Active(mechanoids: false) ? TopUps.JobFor(pawn, thing, forced, ammunition: true) : null;
 }
 
 /// <summary>

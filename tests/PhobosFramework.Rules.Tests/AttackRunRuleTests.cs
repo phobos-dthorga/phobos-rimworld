@@ -67,6 +67,25 @@ public class AttackRunRuleTests
     }
 
     [Fact]
+    public void AGunThatTurnsIsHeldFromTheLastTurnToTheLastRound()
+    {
+        RunPath path = AttackRunRule.Join(new FlightPose(60, 60, 20), new FlightPose(120, 130, 90), 12, Map);
+        double close = path.Length + 34;
+        Assert.False(AttackRunRule.GunHeld(path, 0, close));
+        Assert.True(AttackRunRule.GunHeld(path, path.Length, close));
+        Assert.True(AttackRunRule.GunHeld(path, close - 0.1, close));
+        Assert.False(AttackRunRule.GunHeld(path, close + 0.1, close));
+    }
+
+    [Theory]
+    [InlineData(0, 358, 4, true)]
+    [InlineData(356, 0, 4, true)]
+    [InlineData(5, 0, 4, false)]
+    [InlineData(180, 0, 4, false)]
+    public void AGunPointsAheadOnlyWithinTheKindsLimit(double gun, double heading, double limit, bool ahead) =>
+        Assert.Equal(ahead, AttackRunRule.GunAhead(gun, heading, limit));
+
+    [Fact]
     public void TheSoonestDirectionIsStraightAheadWhenTheTargetIs()
     {
         Assert.Equal(90, AttackRunRule.SoonestHeading(new FlightPose(60, 100, 90), 130, 100, 30, 12, Map));

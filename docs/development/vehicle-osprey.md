@@ -549,4 +549,4 @@ Web pages were read by a research helper on 18 Nov 2026.
 - Jet fuel's density as 0.80 kg a litre for the fuel it actually uses.
 - A fuel-flow or endurance figure for the aircraft itself: only Bell's "five hours or more" with extra tanks and refuelling.
 
-**Linked from [attack runs and sorties](aircraft-attack-runs.md)** (23 Dec 2026, design only): AR42: her nose gun takes the gun line and her drop pass moves onto the same placer; her tanker kit and probe are the jet's (JT15). The owner, 23 Dec 2026: "I've been using the Osprey so, so much. It works fine".
+**Linked from [attack runs and sorties](aircraft-attack-runs.md)** (23 Dec 2026): AR42: her belly minigun flies the gun line and her drop pass is laid on the same placer (built, Vehicles 0.174.0, Framework 0.879.0); a fixed .50 nose gun waits for its picture; her tanker kit and probe are the jet's (JT15). The owner, 23 Dec 2026: "I've been using the Osprey so, so much. It works fine".

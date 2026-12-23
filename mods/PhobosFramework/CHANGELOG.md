@@ -4,6 +4,42 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.879.0] - 2026-12-23 - Draft
+
+A turning gun on attack runs, guns filled by many hands, and the drop pass on the same placer (slice ar-s5.1, slice ar-s5.3 and slice ar-s5.4, AR41 and AR42;
+docs/development/aircraft-attack-runs.md), on the owner's go of 23 Dec 2026. The figures and the words players read are the agent's, for the owner to revise. No
+setting is added, removed or given a new default.
+
+### Added
+
+- **Colonists carry ammunition straight into a parked aircraft's guns**, several at once, with nothing passing through its cargo. It follows the setting Keep
+  machines and mechanoids topped up. The Osprey and the C-27J have it.
+- **A gun that turns can fly attack runs.** It swings ahead on the last turn, fires down the line, and is yours again after the last round; until then its button is
+  greyed and says why.
+- **A drop pass is laid like an attack run**: press the point, or press and drag to choose the way the aircraft flies over it. The map shows where the ramp opens
+  and where people, bundles and vehicles come down, before you order it and while it is flown.
+
+### Changed
+
+- **A drop pass is refused when there is too little fuel for it**, and any other order calls it off.
+- **With several aircraft selected, the first flies the drop pass**; its name is in the label.
+
+### Fixed
+
+- **Loads on a drop pass no longer come down about half the aircraft's length short of the point.** They now leave from its ramp, as drawn. A pass flown straight in
+  from another place still comes down short.
+- **An aircraft with more than one store to fill has each one filled.** Before, only the first was.
+
+### For modders
+
+- **CompProperties_PhobosGunLoading on a vehicle has colonists fill its guns from storage.** Its leastShare is how much of a gun must be missing before anyone walks.
+- **A turret Def with PhobosAttackRunExtension may now be one that turns.** TurretRestrictions_PhobosRunsOnly makes a gun that fires on runs alone.
+- **PhobosTopUpDef has ammunition**, and WorkGiver_PhobosRearm offers those stores as rearming. A comp that is ITopUpReceiver is told when a load arrives.
+
+### Save compatibility
+
+- Safe to update mid-game. A drop pass under way from an older version is flown as before.
+
 ## [0.878.0] - 2026-12-23 - Draft
 
 The round-trip run of rooms that close, made worth running before its first run (piece sub-s1.5, RL8 and SB6; docs/development/rooms-that-close.md). Read

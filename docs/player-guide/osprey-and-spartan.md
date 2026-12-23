@@ -61,8 +61,7 @@ exhaust may start a fire. **Floors, rock, wet ground and snow cost nothing.**
 An aircraft with a gun that points ahead can fly an **attack run**: you lay a line on the map, and it flies the line low and
 straight, firing down it, and turns away.
 
-**No aircraft of ours carries such a gun yet**: the Osprey's comes with a later version. Until then the buttons below appear only on an
-aircraft given the practice gun, in dev mode (**Aircraft: fit a practice gun for attack runs**).
+**The Osprey does it with her belly gun**, which swings ahead for the run and is yours again after its last round.
 
 1. **Press Run:** and the weapon's name. It must be flying; on the ground the button says so.
 2. **Lay the line.** Press where it starts, or press and drag to point it. By keys: the arrows move it a cell (the view moves with it),
@@ -115,7 +114,7 @@ Each with a small research after tiltrotor aircraft.
 | **Ramp gun, 7.62 mm or .50** (one mount) | The **crew chief** works it, by hand, behind the aircraft and 60 degrees to each side. The .50 swings slower and hits harder |
 | **Belly gun** | A minigun that **fires all round by itself**, low or high rate; it needs power. 360 kg as cargo |
 
-**Load the guns** with 7.62x51 mm NATO or .50 BMG under Combat Extended's ammunition, otherwise a little steel a belt. A gun stops if
+**Colonists fill the guns while it is parked**: 7.62x51 mm NATO or .50 BMG under Combat Extended's ammunition, otherwise a little steel. A gun stops if
 the aft cabin is wrecked.
 
 **Raiders may come in by Osprey**: up to three on an industrial or better faction's raid, putting raiders down beyond your turrets,

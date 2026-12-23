@@ -1910,7 +1910,13 @@ To give your own forward gun a run, add the extension to its `Vehicles.VehicleTu
   fire mode's `ticksBetweenShots`, its `projectile` (or the loaded round's) and its `shotSound`. With Combat Extended it reads
   `Vehicles.CETurretDataDefModExtension` for the ammunition set and the muzzle speed.
 - **Give your flight profile the phase**: `<li><phase>AttackRun</phase><label>on an attack run</label><demand>0.8</demand></li>`.
-- **This slice's kinds are gun lines.** Rockets and bombs come with later versions, with their own figures on the same Def.
+- **A turret that turns works too**: from the last turn to the last round the run holds it ahead, and it fires only once it points within
+  `maxDegreesOff`. A `Static` turret always points ahead; give it `<restrictionType>Phobos.VehicleSystems.TurretRestrictions_PhobosRunsOnly</restrictionType>`
+  if it should fire on runs alone.
+- **To have colonists fill your vehicle's guns straight from storage while it is parked**, add
+  `<li Class="Phobos.VehicleSystems.CompProperties_PhobosGunLoading" />` to its comps. `leastShare` (0.1) is how much of a gun must be missing
+  before anyone walks.
+- **The kinds so far are gun lines.** Rockets and bombs come with later versions, with their own figures on the same Def.
 
 ## The shipped systems
 

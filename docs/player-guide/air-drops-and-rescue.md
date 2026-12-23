@@ -23,8 +23,8 @@ fly, without landing. The design and its sources: [parachute airdrops](../develo
 1. **Make the parachutes at a rigger's table** (Motor pool, after vehicle parts): a **personnel parachute** for each jumper, a **cargo
    parachute** for each bundle of up to a tonne, a **heavy-drop rig** for each vehicle. **Load them into the cargo.**
 2. **Load what goes**: people in the passenger seats (the pilots stay), goods in the cargo, a vehicle in the hold.
-3. **Drop pass**: in the air, point at the ground. **The line shows where it lets go and the ring where loads may land**, with the wind
-   and drift by the mouse. It flies over the line and drops people, then cargo, then vehicles.
+3. **Drop pass**: in the air, press the point to drop on, or press and drag to choose the way it flies over. **The map shows where the
+   ramp opens and where people, bundles and vehicles come down.** Another order calls it off.
 4. **Drop here** (aircraft that hover): it climbs to drop height, drops, and comes back down. **Drop low** drops from where it is:
    **much rougher, and too low a canopy never opens.**
 5. **From the world map**: **Airdrop on** a map, **Airdrop here** on an empty place (people form a caravan; cargo waits at a depot), or

@@ -1,0 +1,262 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using Phobos.Framework.Environment;
+using Phobos.Framework.Rules;
+using RimWorld;
+using UnityEngine;
+using Vehicles;
+using Verse;
+
+namespace Phobos.VehicleSystems;
+
+/// <summary>What every pass laid out on the map has (AR42; docs/development/aircraft-attack-runs.md): its line, the way onto it, her speed, and
+/// why it may not be flown. An attack run and a drop pass each add what they do along it.</summary>
+public abstract class PassLayout
+{
+    public FlightPose Line;
+    public RunPath Path;
+    public double Speed;
+    /// <summary>Why the pass may not be flown, or null.</summary>
+    public string? Refusal;
+}
+
+/// <summary>
+/// One kind of pass as the placer lays it (Framework 0.879.0, slice ar-s5): the placer owns the pointing (press, drag, keys), a pass owns what
+/// is laid there, how it is drawn and worded, and the order it becomes. Presentation only: each hands its line to one order of the flight.
+/// </summary>
+public abstract class PlacedPass
+{
+    public readonly CompPhobosFlight Flight;
+
+    protected PlacedPass(CompPhobosFlight flight) => Flight = flight;
+
+    /// <summary>Whether what it needs is still aboard.</summary>
+    public abstract bool Ready { get; }
+    /// <summary>Whether several aircraft may be sent on one such pass, one after another; else the first of them flies it.</summary>
+    public virtual bool Several => false;
+    /// <summary>Whether it can be laid on a target.</summary>
+    public virtual bool TakesTarget => false;
+    /// <summary>The player's own choices that change it, so that it is laid again when one does.</summary>
+    public virtual int Choices => 0;
+
+    /// <summary>The direction she can join it soonest from where she is.</summary>
+    public abstract double SoonestHeading(IntVec3 cell);
+    public abstract PassLayout? Lay(IntVec3 cell, double heading, Thing? target);
+    public abstract void Draw(PassLayout layout, Map map);
+    /// <summary>The words written on the map (while the interface is drawn).</summary>
+    public abstract void Word(PassLayout layout);
+    /// <summary>The label by the mouse.</summary>
+    public abstract string Label(PassLayout layout, Thing? target, int aircraft);
+    /// <summary>The way this aircraft has to a line laid for another, cells: who flies first.</summary>
+    public virtual double WayTo(PassLayout layout) => layout.Path.Length;
+    /// <summary>Gives the order. False where it was refused (and said so).</summary>
+    public abstract bool Order(PassLayout layout, Thing? target, VehiclePawn? ahead);
+
+    protected static string Keys(string key) => key.Translate(KeyBindingDefOf.Designator_RotateLeft.MainKeyLabel.Named("LEFT"),
+        KeyBindingDefOf.Designator_RotateRight.MainKeyLabel.Named("RIGHT")).Resolve();
+}
+
+/// <summary>An attack run with one weapon, as the placer lays it (AR2, AR4, AR7, AR8).</summary>
+public sealed class PlacedAttackRun : PlacedPass
+{
+    readonly string weaponKey;
+
+    public PlacedAttackRun(CompPhobosFlight flight, string weaponKey) : base(flight) => this.weaponKey = weaponKey;
+
+    RunWeapon? Weapon => AttackRunWeapons.Find(Flight, weaponKey);
+
+    public override bool Ready => Weapon != null;
+    public override bool Several => true;
+    public override bool TakesTarget => true;
+    public override int Choices => Flight.RunDense ? 1 : 0;
+
+    public override double SoonestHeading(IntVec3 cell)
+    {
+        if (Weapon is not { Kind: { } kind }) return 0;
+        Vector3 start = cell.ToVector3Shifted();
+        return AttackRunRule.SoonestHeading(Flight.Pose, start.x, start.z, kind.aimAheadCells + kind.leadInCells, Flight.RunRadius(kind), Flight.RunBounds());
+    }
+
+    public override PassLayout? Lay(IntVec3 cell, double heading, Thing? target)
+    {
+        if (Weapon is not { } weapon) return null;
+        Vector3 start = cell.ToVector3Shifted();
+        RunLayout layout = RunLayout.Build(Flight, weapon, new FlightPose(start.x, start.z, heading), Flight.RunDense, Flight.Pose);
+        if (target is not { Spawned: true }) return layout;
+        // Laid on a target: the same line, moved back so that its middle lies on the target.
+        Vector3 at = target.DrawPos;
+        return RunLayout.Build(Flight, weapon, new FlightPose(at.x, at.z, heading).Ahead(-layout.Plan.Length / 2), Flight.RunDense, Flight.Pose);
+    }
+
+    public override void Draw(PassLayout layout, Map map) => AttackRunDrawing.Draw((RunLayout)layout, map);
+
+    public override void Word(PassLayout layout) => AttackRunDrawing.Word((RunLayout)layout);
+
+    public override double WayTo(PassLayout layout) => Weapon is { Kind: { } kind }
+        ? AttackRunRule.Join(Flight.Pose, RunLayout.JoinPoint(layout.Line, kind), Flight.RunRadius(kind), Flight.RunBounds()).Length : double.MaxValue;
+
+    public override bool Order(PassLayout layout, Thing? target, VehiclePawn? ahead) =>
+        Weapon is { } weapon && Flight.OrderRun(weapon, layout.Line, target, ahead);
+
+    /// <summary>The label by the mouse (the record's "the placer, held to the seven lines"): the kind and weapon, the run's parts by name,
+    /// what stops rounds, the warning or the refusal in words, the whole in one last line, and the keys at its foot.</summary>
+    public override string Label(PassLayout layout, Thing? target, int aircraft)
+    {
+        if (Weapon is not { } weapon) return "";
+        var now = (RunLayout)layout;
+        PhobosAttackRunKindDef kind = now.Kind;
+        var text = new StringBuilder();
+        text.AppendLine("PhobosAttackRun_PlacerTitle".Translate(kind.LabelCap.Named("KIND"), weapon.Label.Named("WEAPON")).Resolve());
+        text.AppendLine("PhobosAttackRun_PlacerParts".Translate(Mathf.RoundToInt(kind.leadInCells).Named("LEADIN"), kind.leavesLabel.Named("LEAVES"),
+            Mathf.RoundToInt(kind.runOutCells).Named("RUNOUT")).Resolve());
+        if (now.Walls.Count + now.Roofs.Count > 0)
+            text.AppendLine("PhobosAttackRun_PlacerStopped".Translate(now.Walls.Count.Named("WALLS"), now.Roofs.Count.Named("ROOFS")).Resolve());
+        if (!now.Path.Inside(Flight.RunBounds())) text.AppendLine("PhobosAttackRun_PlacerEdge".Translate().Resolve());
+        if (target is { Spawned: true }) text.AppendLine("PhobosAttackRun_PlacerTarget".Translate(target.LabelShort.Named("TARGET")).Resolve());
+        if (aircraft > 1) text.AppendLine("PhobosAttackRun_PlacerSeveral".Translate(aircraft.Named("COUNT")).Resolve());
+        if (now.Friends.Count > 0) text.AppendLine("PhobosAttackRun_PlacerFriends".Translate(now.Friends.Count.Named("COUNT")).Resolve());
+        if (now.Refusal != null) text.AppendLine("PhobosAttackRun_PlacerRefused".Translate(now.Refusal.Named("WHY")).Resolve());
+        else
+        {
+            text.AppendLine("PhobosAttackRun_PlacerWhole".Translate(now.Plan.Rounds.Named("ROUNDS"), Mathf.RoundToInt((float)now.Plan.Length).Named("CELLS"),
+                now.Friends.Count.Named("FRIENDS"), kind.leavesLabel.Named("LEAVES"), Mathf.CeilToInt((float)now.SecondsToOpen).Named("SECONDS"),
+                Mathf.CeilToInt((float)now.SecondsToEnd).Named("TOTAL")).Resolve());
+        }
+        text.Append(Keys("PhobosAttackRun_PlacerKeys"));
+        return text.ToString();
+    }
+}
+
+/// <summary>Where one kind of load comes down on a drop pass: from the first to the last, and how far any of them may stray.</summary>
+public readonly record struct DropLanding(ParachuteLoad Kind, int Count, Vector3 First, Vector3 Last, float Scatter);
+
+/// <summary>
+/// A drop pass laid out (Framework 0.879.0, slice ar-s5; AR42): the point, the line over the release point upwind of it, the way onto that
+/// line, where each kind of load leaves and where it comes down. Built by one function for the placer, the order and the pass as it is drawn
+/// in flight. Holds nothing saved. A guided canopy steers itself onto the point, so it is counted and not given a place of its own.
+/// </summary>
+public sealed class DropLayout : PassLayout
+{
+    /// <summary>The point the player chose. The base's line starts at the release point.</summary>
+    public IntVec3 Cell;
+    public List<DropStick> Sticks = new();
+    public readonly List<DropLanding> Landings = new();
+    public int Guided;
+    /// <summary>How far past the last load's place she flies on before she holds, cells.</summary>
+    public double RunOn;
+
+    public double FirstLeaves => Sticks.Count == 0 ? 0 : Sticks[0].First;
+    public double LastLeaves => Sticks.Count == 0 ? 0 : Sticks[Sticks.Count - 1].Last;
+    public double FirstAlong => Path.Length + DropPassRule.LeadInCells;
+    public double LastAlong => FirstAlong + LastLeaves - FirstLeaves;
+    public double SecondsToFirst => Speed <= 0 ? 0 : FirstAlong / Speed;
+    public double SecondsToLast => Speed <= 0 ? 0 : LastAlong / Speed;
+
+    /// <summary>The sticks her load makes now: only what has a parachute, as the drop itself lets go.</summary>
+    public static List<DropStick> SticksOf(CompPhobosFlight flight, double speed, out int guided)
+    {
+        VehiclePawn v = flight.Vehicle;
+        PhobosAirdropExtension ext = Airdrop.Ext(v) ?? new PhobosAirdropExtension();
+        int people = Math.Min(Airdrop.Jumpers(v).Count(), Airdrop.Count(v, AirdropDefOf.Phobos_PersonnelParachute));
+        int bundles = Math.Min(Airdrop.BundlesNeeded(v), Airdrop.CargoChutes(v));
+        int vehicles = Math.Min(Math.Min(Airdrop.HeldVehicles(v).Count(h => Airdrop.MayDrop(h, ext)), ext.platforms), Airdrop.Count(v, AirdropDefOf.Phobos_HeavyDropRig));
+        guided = Math.Min(bundles, Airdrop.Count(v, AirdropDefOf.Phobos_GuidedCargoParachute));
+        return DropPassRule.Sticks(people, 1.0 / Math.Max(1, ext.jumpDoors), bundles, 1.0 / Math.Max(0.1, ext.bundlesPerSecond), vehicles,
+            CompPhobosFlight.SecondsPerPlatform, speed);
+    }
+
+    /// <summary>Lays a drop pass out from where she is now. A pass already ordered gives the way it flies.</summary>
+    public static DropLayout Build(CompPhobosFlight flight, IntVec3 cell, double heading, RunPath? flown = null)
+    {
+        VehiclePawn vehicle = flight.Vehicle;
+        Map map = vehicle.Map;
+        var layout = new DropLayout { Cell = cell, Speed = flight.PassSpeed, RunOn = flight.PassRunOn() };
+        layout.Sticks = SticksOf(flight, layout.Speed, out layout.Guided);
+        ParachuteLoad main = layout.Sticks.Count == 0 ? ParachuteLoad.Person : layout.Sticks[0].Kind;
+        Vector3 release = flight.ReleasePoint(cell, main);
+        layout.Line = new FlightPose(release.x, release.z, heading);
+        layout.Path = flown ?? AttackRunRule.Join(flight.Pose, DropPassRule.JoinPoint(layout.Line, layout.FirstLeaves, flight.RampBehind), flight.PassRadius, flight.RunBounds());
+        Vector3 downwind = PhobosWind.Downwind(map);
+        float marked = DropZoneMarkers.ScatterShare(map, cell);
+        foreach (DropStick stick in layout.Sticks)
+        {
+            double first = stick.First;
+            int count = stick.Count;
+            if (stick.Kind == ParachuteLoad.Bundle && layout.Guided > 0)
+            {
+                // The guided canopies leave first and come down on the point.
+                if (count > layout.Guided) first += (stick.Last - stick.First) * layout.Guided / (count - 1);
+                count -= layout.Guided;
+                if (count <= 0) continue;
+            }
+            float drift = PhobosParachuteFaller.DriftCells(map, stick.Kind, (float)ParachuteRule.For(stick.Kind).PlannedFeet);
+            Vector3 Down(double along)
+            {
+                FlightPose at = layout.Line.Ahead(along);
+                Vector3 p = new Vector3((float)at.X, 0f, (float)at.Z) + downwind * drift;
+                return new Vector3(Mathf.Clamp(p.x, 1f, map.Size.x - 1.01f), 0f, Mathf.Clamp(p.z, 1f, map.Size.z - 1.01f));
+            }
+            layout.Landings.Add(new DropLanding(stick.Kind, count, Down(first), Down(stick.Last), (float)ParachuteRule.ScatterCells(drift) * marked));
+        }
+        if (flown == null) layout.Refusal = flight.DropPassRefusal(cell) ?? flight.PassFuelRefusal(layout.LastAlong + layout.RunOn, layout.Speed);
+        return layout;
+    }
+}
+
+/// <summary>A parachute drop pass, as the placer lays it: a point, and the way she flies over it.</summary>
+public sealed class PlacedDropPass : PlacedPass
+{
+    public PlacedDropPass(CompPhobosFlight flight) : base(flight)
+    {
+    }
+
+    public override bool Ready => Airdrop.Ext(Flight.Vehicle) != null;
+
+    public override double SoonestHeading(IntVec3 cell)
+    {
+        List<DropStick> sticks = DropLayout.SticksOf(Flight, Flight.PassSpeed, out _);
+        if (sticks.Count == 0) return Flight.Pose.Heading;
+        Vector3 release = Flight.ReleasePoint(cell, sticks[0].Kind);
+        double lead = DropPassRule.LeadInCells - Flight.RampBehind - sticks[0].First;
+        return AttackRunRule.SoonestHeading(Flight.Pose, release.x, release.z, lead, Flight.PassRadius, Flight.RunBounds());
+    }
+
+    public override PassLayout? Lay(IntVec3 cell, double heading, Thing? target) =>
+        cell.InBounds(Flight.Vehicle.Map) ? DropLayout.Build(Flight, cell, heading) : null;
+
+    public override void Draw(PassLayout layout, Map map) => AttackRunDrawing.Draw((DropLayout)layout);
+
+    public override void Word(PassLayout layout) => AttackRunDrawing.Word((DropLayout)layout);
+
+    public override bool Order(PassLayout layout, Thing? target, VehiclePawn? ahead)
+    {
+        var now = (DropLayout)layout;
+        return Flight.DropPass(now.Cell, now.Line.Heading);
+    }
+
+    public override string Label(PassLayout layout, Thing? target, int aircraft)
+    {
+        var now = (DropLayout)layout;
+        VehiclePawn v = Flight.Vehicle;
+        var text = new StringBuilder();
+        text.AppendLine("PhobosAirdrop_PlacerTitle".Translate(v.LabelShort.Named("VEHICLE")).Resolve());
+        if (now.Refusal != null) text.AppendLine("PhobosAttackRun_PlacerRefused".Translate(now.Refusal.Named("WHY")).Resolve());
+        else if (now.Sticks.Count > 0)
+        {
+            ParachuteLoad main = now.Sticks[0].Kind;
+            float feet = (float)ParachuteRule.For(main).PlannedFeet;
+            Airdrop.Refusal(v, out string summary);
+            if (!summary.NullOrEmpty()) text.AppendLine(summary);
+            text.AppendLine(AirdropTargeter.WindWords(v.Map, main, feet));
+            foreach (string warning in AirdropTargeter.Warnings(v.Map, main, feet)) text.AppendLine(warning);
+            if (now.Guided > 0) text.AppendLine("PhobosAirdrop_PlacerGuided".Translate(now.Guided.Named("COUNT")).Resolve());
+            if (!now.Path.Inside(Flight.RunBounds())) text.AppendLine("PhobosAttackRun_PlacerEdge".Translate().Resolve());
+            text.AppendLine("PhobosAirdrop_PlacerWhole".Translate(Mathf.CeilToInt((float)now.SecondsToFirst).Named("SECONDS"),
+                Mathf.CeilToInt((float)now.SecondsToLast).Named("TOTAL"), Mathf.RoundToInt((float)now.RunOn).Named("RUNON")).Resolve());
+        }
+        text.Append(Keys("PhobosAirdrop_PlacerKeys"));
+        return text.ToString();
+    }
+}

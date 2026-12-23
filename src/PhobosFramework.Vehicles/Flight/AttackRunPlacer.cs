@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Text;
 using HarmonyLib;
 using Phobos.Framework.Rules;
 using RimWorld;
@@ -42,32 +41,7 @@ public static class AttackRunDrawing
         bool refused = layout.Refusal != null;
         SimpleColor way = refused ? SimpleColor.Red : SimpleColor.White;
         RunPath path = layout.Path;
-
-        // The way onto the line, from where she is on it now.
-        FlightPose before = path.At(Math.Max(0, alongNow));
-        for (double s = Math.Max(0, alongNow) + 1.5; s < path.Length; s += 1.5)
-        {
-            FlightPose next = path.At(s);
-            Line(before, next, way, 0.1f);
-            before = next;
-        }
-        FlightPose joined = path.At(path.Length);
-        Line(before, joined, way, 0.1f);
-        // Where she joins: a short bar across her path.
-        Line(Across(joined).Ahead(-1), Across(joined).Ahead(1), way);
-
-        // The lead-in, with marks that move the way she flies.
-        FlightPose opens = layout.Line.Ahead(-kind.aimAheadCells);
-        Line(joined, opens, way, 0.1f);
-        double lead = Math.Max(1, kind.leadInCells);
-        double shift = Time.realtimeSinceStartup * 4 % 4;
-        for (double s = shift; s < lead; s += 4)
-        {
-            FlightPose mark = joined.Ahead(s);
-            Line(mark.Ahead(-0.6), mark.Ahead(0.6), way, 0.35f);
-        }
-        // Where the weapon leaves: a bar across her path (its word is drawn by the caller's label pass).
-        Line(Across(opens).Ahead(-2), Across(opens).Ahead(2), way, 0.25f);
+        WayIn(path, layout.Line.Ahead(-kind.aimAheadCells), kind.leadInCells, alongNow, way);
 
         // Where the rounds land.
         some.Clear();
@@ -104,10 +78,7 @@ public static class AttackRunDrawing
 
         // The run-out, with an arrowhead where she turns away.
         FlightPose end = layout.Line.Ahead(layout.Plan.Length);
-        FlightPose away = end.Ahead(kind.runOutCells);
-        Line(end, away, way, 0.1f);
-        Line(away, new FlightPose(away.X, away.Z, away.Heading + 150).Ahead(1.5), way);
-        Line(away, new FlightPose(away.X, away.Z, away.Heading - 150).Ahead(1.5), way);
+        RunOut(end, kind.runOutCells, way);
 
         // Our own in it, outlined.
         for (int i = 0; i < layout.Friends.Count; i++)
@@ -120,6 +91,95 @@ public static class AttackRunDrawing
                 if (cell.InBounds(map)) some.Add(cell);
             }
             GenDraw.DrawFieldEdges(some, Ours);
+        }
+    }
+
+    /// <summary>The way onto a line from where she is on it now, a bar where she joins, the lead-in with marks moving her way, and a bar across
+    /// her path where something leaves (its word is drawn by the caller's label pass).</summary>
+    static void WayIn(RunPath path, FlightPose opens, double leadCells, double alongNow, SimpleColor way)
+    {
+        FlightPose before = path.At(Math.Max(0, alongNow));
+        for (double s = Math.Max(0, alongNow) + 1.5; s < path.Length; s += 1.5)
+        {
+            FlightPose next = path.At(s);
+            Line(before, next, way, 0.1f);
+            before = next;
+        }
+        FlightPose joined = path.At(path.Length);
+        Line(before, joined, way, 0.1f);
+        Line(Across(joined).Ahead(-1), Across(joined).Ahead(1), way);
+        Line(joined, opens, way, 0.1f);
+        double lead = Math.Max(1, leadCells);
+        for (double s = Time.realtimeSinceStartup * 4 % 4; s < lead; s += 4)
+        {
+            FlightPose mark = joined.Ahead(s);
+            Line(mark.Ahead(-0.6), mark.Ahead(0.6), way, 0.35f);
+        }
+        Line(Across(opens).Ahead(-2), Across(opens).Ahead(2), way, 0.25f);
+    }
+
+    /// <summary>The run-out, with an arrowhead at its end.</summary>
+    static void RunOut(FlightPose end, double cells, SimpleColor way)
+    {
+        FlightPose away = end.Ahead(cells);
+        Line(end, away, way, 0.1f);
+        Line(away, new FlightPose(away.X, away.Z, away.Heading + 150).Ahead(1.5), way);
+        Line(away, new FlightPose(away.X, away.Z, away.Heading - 150).Ahead(1.5), way);
+    }
+
+    /// <summary>
+    /// Draws a drop pass laid out (Framework 0.879.0): the way in, the stretch of line the loads leave over, the wind's drift from there to the
+    /// ground, where each kind comes down with a ring for how far it may stray, and the run-out. The rings of people are white, of bundles
+    /// yellow, of vehicles orange, and each is named in words beside it.
+    /// </summary>
+    public static void Draw(DropLayout layout, double alongNow = 0)
+    {
+        bool refused = layout.Refusal != null;
+        SimpleColor way = refused ? SimpleColor.Red : SimpleColor.White;
+        // Drawn by where her ramp is over the ground, which is where the loads leave.
+        FlightPose first = layout.Line.Ahead(layout.FirstLeaves), last = layout.Line.Ahead(layout.LastLeaves);
+        WayIn(layout.Path, first, DropPassRule.LeadInCells, alongNow, way);
+        Line(first, last, way, 0.35f);
+        RunOut(last, layout.RunOn, way);
+        for (int i = 0; i < layout.Landings.Count; i++)
+        {
+            DropLanding landing = layout.Landings[i];
+            SimpleColor colour = refused ? SimpleColor.Red : LandingColour(landing.Kind);
+            Vector3 a = landing.First, b = landing.Last;
+            a.y = b.y = Y;
+            if (i == 0) GenDraw.DrawLineBetween(At(layout.Line), (a + b) / 2f, SimpleColor.White, 0.1f);    // the drift
+            GenDraw.DrawLineBetween(a, b, colour, 0.3f);
+            GenDraw.DrawCircleOutline(a, landing.Scatter + 0.5f, colour);
+            if ((b - a).sqrMagnitude > 1f) GenDraw.DrawCircleOutline(b, landing.Scatter + 0.5f, colour);
+        }
+        GenDraw.DrawTargetHighlight(layout.Cell);
+        if (refused) Cross(layout.Cell, both: true, SimpleColor.Red);
+    }
+
+    static SimpleColor LandingColour(ParachuteLoad kind) => kind switch
+    {
+        ParachuteLoad.Person => SimpleColor.White,
+        ParachuteLoad.Bundle => SimpleColor.Yellow,
+        _ => SimpleColor.Orange,
+    };
+
+    /// <summary>The words of a drop pass on the map: where its ramp opens, and how many of what come down where.</summary>
+    public static void Word(DropLayout layout)
+    {
+        Color colour = layout.Refusal != null ? Refused : Pending;
+        FlightPose opens = Across(layout.Line.Ahead(layout.FirstLeaves)).Ahead(3.5);
+        GenMapUI.DrawText(new Vector2((float)opens.X, (float)opens.Z), "PhobosAirdrop_PlacerRelease".Translate().Resolve(), colour);
+        for (int i = 0; i < layout.Landings.Count; i++)
+        {
+            DropLanding landing = layout.Landings[i];
+            Vector3 middle = (landing.First + landing.Last) / 2f;
+            string text = landing.Kind switch
+            {
+                ParachuteLoad.Person => "PhobosAirdrop_PlacerPeople".Translate(landing.Count.Named("COUNT")).Resolve(),
+                ParachuteLoad.Bundle => "PhobosAirdrop_PlacerBundles".Translate(landing.Count.Named("COUNT")).Resolve(),
+                _ => "PhobosAirdrop_PlacerVehicles".Translate(landing.Count.Named("COUNT")).Resolve(),
+            };
+            GenMapUI.DrawText(new Vector2(middle.x, middle.z - landing.Scatter - 1.5f), text, colour);
         }
     }
 
@@ -183,6 +243,7 @@ public static class AttackRunView
         for (int i = 0; i < flights.Count; i++)
         {
             CompPhobosFlight flight = flights[i];
+            if (flight.OnLaidDrop && flight.DropLayoutNow() is { } laid) AttackRunDrawing.Draw(laid, flight.LaidDropAlong);
             if (flight.Run is not { } run || flight.RunLayoutNow() is not { } layout) continue;
             AttackRunDrawing.Draw(layout, map, run.waiting ? 0 : run.along, run.fired + run.held);
         }
@@ -195,6 +256,7 @@ public static class AttackRunView
         List<CompPhobosFlight> flights = FlightRegistry.Over(map);
         for (int i = 0; i < flights.Count; i++)
         {
+            if (flights[i].OnLaidDrop && flights[i].DropLayoutNow() is { } laid) AttackRunDrawing.Word(laid);
             if (flights[i].Run != null && flights[i].RunLayoutNow() is { } layout) AttackRunDrawing.Word(layout);
         }
     }
@@ -248,19 +310,19 @@ public static class Patch_ThreatDisabled_BeyondEdge
 }
 
 /// <summary>
-/// Laying an attack run on the map (AR2, AR4, AR7, AR8), by mouse or by keys: press where the line starts, or press and drag to point it;
-/// arrows move it a cell, the rotate keys turn it 15 degrees, Enter orders it, Escape leaves; Shift and a press on a target lays it on the
-/// target. With several aircraft it is one run for all of them, flown in turn. Presentation only: it reads <see cref="RunLayout"/> and hands
-/// the line to one order. Vehicle Framework makes one of each of its targeters at start-up, this one among them.
+/// Laying a pass on the map (AR2, AR4, AR7, AR8, AR42), by mouse or by keys: press where it starts, or press and drag to point it; arrows
+/// move it a cell, the rotate keys turn it 15 degrees, Enter orders it, Escape leaves; Shift and a press on a target lays a run on the
+/// target. What is laid, an attack run or a drop pass, is a <see cref="PlacedPass"/>. With several aircraft an attack run is one run for all
+/// of them, flown in turn. Presentation only. Vehicle Framework makes one of each of its targeters at start-up, this one among them.
 /// </summary>
-public class AttackRunTargeter : BaseTargeter
+public class PassTargeter : BaseTargeter
 {
-    static AttackRunTargeter? instance;
+    static PassTargeter? instance;
 
-    readonly List<(CompPhobosFlight Flight, string Weapon)> flights = new();
+    readonly List<PlacedPass> passes = new();
     int begunFrame = -1;
     Map? map;
-    // Where the line starts, the way it points, and whether the player chose the way (else the soonest to join).
+    // Where the pass starts, the way it points, and whether the player chose the way (else the soonest to join).
     IntVec3 cell = IntVec3.Invalid;
     double heading;
     bool headingChosen;
@@ -272,34 +334,41 @@ public class AttackRunTargeter : BaseTargeter
     Vector3 pressedAt;
     Thing? target;
     // The layout worked out for the label and the drawing, and what it was worked out for.
-    RunLayout? layout;
-    (IntVec3 Cell, int Heading, Thing? Target, int Second, bool Dense) layoutFor;
+    PassLayout? layout;
+    (IntVec3 Cell, int Heading, Thing? Target, int Second, int Choices) layoutFor;
     // The cell and second the soonest way in was last worked out for.
     (IntVec3 Cell, int Second) soonestFor;
 
-    /// <summary>How far the mouse is dragged from its press before the drag points the run, cells.</summary>
+    /// <summary>How far the mouse is dragged from its press before the drag points the pass, cells.</summary>
     const float DragCells = 1.5f;
 
-    public override bool IsTargeting => flights.Count > 0;
+    public override bool IsTargeting => passes.Count > 0;
 
     public override void PostInit() => instance = this;
 
-    /// <summary>Opens the placer for an aircraft's weapon. Called once for each selected aircraft whose button was pressed together, it lays
-    /// one run for them all.</summary>
-    public static void Begin(CompPhobosFlight flight, string weaponKey)
+    /// <summary>Opens the placer for an aircraft's pass, on a cell where one is given. Called once for each selected aircraft whose button was
+    /// pressed together, it lays one run for them all; of a pass only one can fly, the first is taken.</summary>
+    public static void Begin(PlacedPass pass, IntVec3? on = null)
     {
         if (instance is not { } placer) return;
         if (placer.begunFrame != Time.frameCount) placer.Reset();
         placer.begunFrame = Time.frameCount;
-        placer.map = flight.Vehicle.Map;
-        placer.vehicle = flight.Vehicle;
-        if (!placer.flights.Exists(f => f.Flight == flight)) placer.flights.Add((flight, weaponKey));
+        if (placer.passes.Count > 0 && (!pass.Several || placer.passes.Exists(p => p.Flight == pass.Flight))) return;
+        placer.map = pass.Flight.Vehicle.Map;
+        placer.vehicle = pass.Flight.Vehicle;
+        placer.passes.Add(pass);
+        if (on is { IsValid: true } start)
+        {
+            placer.cell = start;
+            placer.byKeys = true;
+            placer.mouseAtKeys = IntVec3.Invalid;
+        }
         placer.OnStart();
     }
 
     void Reset()
     {
-        flights.Clear();
+        passes.Clear();
         cell = IntVec3.Invalid;
         headingChosen = byKeys = pressing = false;
         soonestFor = default;
@@ -309,22 +378,25 @@ public class AttackRunTargeter : BaseTargeter
 
     public override void StopTargeting() => Reset();
 
-    (CompPhobosFlight Flight, RunWeapon Weapon)? Lead()
+    static bool Usable(PlacedPass pass, Map? on) => pass.Flight.Vehicle is { Spawned: true } v && v.Map == on && pass.Ready;
+
+    PlacedPass? Lead()
     {
-        for (int i = 0; i < flights.Count; i++)
+        for (int i = 0; i < passes.Count; i++)
         {
-            CompPhobosFlight flight = flights[i].Flight;
-            if (flight.Vehicle is { Spawned: true } v && v.Map == map && AttackRunWeapons.Find(flight, flights[i].Weapon) is { } weapon) return (flight, weapon);
+            if (Usable(passes[i], map)) return passes[i];
         }
         return null;
     }
 
-    /// <summary>The line as it stands now, and its layout for the first aircraft; worked out again only when the cell, the way, the target or
-    /// the choice of line changes, and once a second (she moves, and so do the people under it).</summary>
-    RunLayout? Current()
+    /// <summary>The pass as it stands now, laid for the first aircraft; worked out again only when the cell, the way, the target or the
+    /// player's choices change, and once a second (she moves, and so do the people under it).</summary>
+    PassLayout? Current()
     {
-        if (Lead() is not var (flight, weapon) || map == null) return null;
+        if (Lead() is not { } pass || map == null) return null;
         if (!byKeys && !pressing) cell = UI.MouseCell();
+        // Opened on a cell: the mouse takes over once it moves from where it was then (its first place is read here, on the map).
+        if (byKeys && !mouseAtKeys.IsValid) mouseAtKeys = UI.MouseCell();
         if (byKeys && UI.MouseCell() != mouseAtKeys) byKeys = false;
         if (pressing)
         {
@@ -336,32 +408,21 @@ public class AttackRunTargeter : BaseTargeter
             }
         }
         if (!cell.IsValid) return null;
-        PhobosAttackRunKindDef kind = weapon.Kind;
-        Vector3 start = cell.ToVector3Shifted();
         if (!headingChosen && (cell, Time.frameCount / 60) != soonestFor)
         {
             soonestFor = (cell, Time.frameCount / 60);
-            heading = AttackRunRule.SoonestHeading(flight.Pose, start.x, start.z, kind.aimAheadCells + kind.leadInCells, flight.RunRadius(kind), flight.RunBounds());
+            heading = pass.SoonestHeading(cell);
         }
-        var key = (cell, Mathf.RoundToInt((float)heading * 10f), target, Time.frameCount / 60, flight.RunDense);
+        var key = (cell, Mathf.RoundToInt((float)heading * 10f), target, Time.frameCount / 60, pass.Choices);
         if (layout != null && key == layoutFor) return layout;
         layoutFor = key;
-        var line = new FlightPose(start.x, start.z, heading);
-        layout = RunLayout.Build(flight, weapon, line, flight.RunDense, flight.Pose);
-        if (target is { Spawned: true })
-        {
-            // Laid on a target: the same line, moved back so that its middle lies on the target.
-            Vector3 at = target.DrawPos;
-            line = new FlightPose(at.x, at.z, heading).Ahead(-layout.Plan.Length / 2);
-            layout = RunLayout.Build(flight, weapon, line, flight.RunDense, flight.Pose);
-        }
-        return layout;
+        return layout = pass.Lay(cell, heading, target);
     }
 
     public override void ProcessInputEvents()
     {
         Event e = Event.current;
-        if (map == null || Find.CurrentMap != map || Lead() == null)
+        if (map == null || Find.CurrentMap != map || Lead() is not { } pass)
         {
             StopTargeting();
             return;
@@ -372,12 +433,12 @@ public class AttackRunTargeter : BaseTargeter
             byKeys = false;
             pressedAt = UI.MouseMapPosition();
             cell = UI.MouseCell();
-            target = e.shift ? TargetAt(cell) : null;
+            target = e.shift && pass.TakesTarget ? TargetAt(cell) : null;
             e.Use();
         }
         else if (e.type == EventType.MouseUp && e.button == 0 && pressing)
         {
-            RunLayout? pressed = Current();
+            PassLayout? pressed = Current();
             pressing = false;
             Order(pressed);
             e.Use();
@@ -441,7 +502,7 @@ public class AttackRunTargeter : BaseTargeter
     }
 
     /// <summary>Gives the order to every aircraft, the soonest onto the line first and each of the rest after the one before it.</summary>
-    void Order(RunLayout? now)
+    void Order(PassLayout? now)
     {
         if (now == null) return;
         if (now.Refusal != null)
@@ -450,19 +511,16 @@ public class AttackRunTargeter : BaseTargeter
             Messages.Message(now.Refusal, MessageTypeDefOf.RejectInput, historical: false);
             return;
         }
-        FlightPose line = now.Line;
-        var order = new List<(CompPhobosFlight Flight, RunWeapon Weapon, double Length)>();
-        for (int i = 0; i < flights.Count; i++)
+        var order = new List<(PlacedPass Pass, double Way)>();
+        for (int i = 0; i < passes.Count; i++)
         {
-            CompPhobosFlight flight = flights[i].Flight;
-            if (flight.Vehicle is not { Spawned: true } || AttackRunWeapons.Find(flight, flights[i].Weapon) is not { } weapon) continue;
-            order.Add((flight, weapon, AttackRunRule.Join(flight.Pose, RunLayout.JoinPoint(line, weapon.Kind), flight.RunRadius(weapon.Kind), flight.RunBounds()).Length));
+            if (Usable(passes[i], map)) order.Add((passes[i], passes.Count == 1 ? 0 : passes[i].WayTo(now)));
         }
-        order.Sort((a, b) => a.Length.CompareTo(b.Length));
+        order.Sort((a, b) => a.Way.CompareTo(b.Way));
         VehiclePawn? ahead = null;
         for (int i = 0; i < order.Count; i++)
         {
-            if (order[i].Flight.OrderRun(order[i].Weapon, line, target, ahead)) ahead = order[i].Flight.Vehicle;
+            if (order[i].Pass.Order(now, target, ahead)) ahead = order[i].Pass.Flight.Vehicle;
         }
         if (ahead != null) SoundDefOf.Tick_High.PlayOneShotOnCamera();
         StopTargeting();
@@ -471,40 +529,13 @@ public class AttackRunTargeter : BaseTargeter
     public override void TargeterUpdate()
     {
         if (map == null || Find.CurrentMap != map) return;
-        if (Current() is { } now) AttackRunDrawing.Draw(now, map);
+        if (Current() is { } now) Lead()?.Draw(now, map);
     }
 
     public override void TargeterOnGUI()
     {
-        if (map == null || Find.CurrentMap != map || layout is not { } now || Lead() is not var (flight, weapon)) return;
-        AttackRunDrawing.Word(now);
-        Widgets.MouseAttachedLabel(Label(now, flight, weapon));
-    }
-
-    /// <summary>The label by the mouse (the record's "the placer, held to the seven lines"): the kind and weapon, the run's parts by name,
-    /// what stops rounds, the warning or the refusal in words, the whole in one last line, and the keys at its foot.</summary>
-    string Label(RunLayout now, CompPhobosFlight flight, RunWeapon weapon)
-    {
-        PhobosAttackRunKindDef kind = now.Kind;
-        var text = new StringBuilder();
-        text.AppendLine("PhobosAttackRun_PlacerTitle".Translate(kind.LabelCap.Named("KIND"), weapon.Label.Named("WEAPON")).Resolve());
-        text.AppendLine("PhobosAttackRun_PlacerParts".Translate(Mathf.RoundToInt(kind.leadInCells).Named("LEADIN"), kind.leavesLabel.Named("LEAVES"),
-            Mathf.RoundToInt(kind.runOutCells).Named("RUNOUT")).Resolve());
-        if (now.Walls.Count + now.Roofs.Count > 0)
-            text.AppendLine("PhobosAttackRun_PlacerStopped".Translate(now.Walls.Count.Named("WALLS"), now.Roofs.Count.Named("ROOFS")).Resolve());
-        if (!now.Path.Inside(flight.RunBounds())) text.AppendLine("PhobosAttackRun_PlacerEdge".Translate().Resolve());
-        if (target is { Spawned: true }) text.AppendLine("PhobosAttackRun_PlacerTarget".Translate(target.LabelShort.Named("TARGET")).Resolve());
-        if (flights.Count > 1) text.AppendLine("PhobosAttackRun_PlacerSeveral".Translate(flights.Count.Named("COUNT")).Resolve());
-        if (now.Friends.Count > 0) text.AppendLine("PhobosAttackRun_PlacerFriends".Translate(now.Friends.Count.Named("COUNT")).Resolve());
-        if (now.Refusal != null) text.AppendLine("PhobosAttackRun_PlacerRefused".Translate(now.Refusal.Named("WHY")).Resolve());
-        else
-        {
-            text.AppendLine("PhobosAttackRun_PlacerWhole".Translate(now.Plan.Rounds.Named("ROUNDS"), Mathf.RoundToInt((float)now.Plan.Length).Named("CELLS"),
-                now.Friends.Count.Named("FRIENDS"), kind.leavesLabel.Named("LEAVES"), Mathf.CeilToInt((float)now.SecondsToOpen).Named("SECONDS"),
-                Mathf.CeilToInt((float)now.SecondsToEnd).Named("TOTAL")).Resolve());
-        }
-        text.Append("PhobosAttackRun_PlacerKeys".Translate(KeyBindingDefOf.Designator_RotateLeft.MainKeyLabel.Named("LEFT"),
-            KeyBindingDefOf.Designator_RotateRight.MainKeyLabel.Named("RIGHT")).Resolve());
-        return text.ToString();
+        if (map == null || Find.CurrentMap != map || layout is not { } now || Lead() is not { } pass) return;
+        pass.Word(now);
+        Widgets.MouseAttachedLabel(pass.Label(now, target, passes.Count));
     }
 }

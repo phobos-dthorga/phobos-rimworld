@@ -89,17 +89,46 @@
       "state": "firm",
       "touches": [
         "src/PhobosFramework.Vehicles/Flight/",
-        "src/PhobosFramework.Vehicles/TopUp/",
+        "src/PhobosFramework.Vehicles/Systems/CompPhobosGunLoading.cs",
+        "src/PhobosFramework/TopUp/",
         "mods/PhobosVehicles/Defs/Phobos/Vehicles/Osprey/",
         "record: docs/development/aircraft-attack-runs.md"
       ],
-      "go": "waits",
+      "go": {"date": "2026-12-23", "words": "In phobos-rimworld, build slice ar-s5 (config/designs/ar.json). My starting this session is the go; record it in the slice's `go`."},
       "after": [
         "ar-s1"
       ],
       "rows": [
         "AR41",
         "AR42"
+      ],
+      "pieces": [
+        {
+          "id": "ar-s5.1",
+          "name": "The Osprey's belly minigun flies the gun line, held ahead for the run",
+          "rows": ["AR42"],
+          "tests": ["3060"],
+          "built": [{"mod": "PhobosFramework", "version": "0.879.0"}, {"mod": "PhobosVehicles", "version": "0.174.0"}]
+        },
+        {
+          "id": "ar-s5.2",
+          "name": "A fixed .50 nose gun as a new upgrade, with its own button, weight and rounds; waits for its picture",
+          "rows": ["AR42"]
+        },
+        {
+          "id": "ar-s5.3",
+          "name": "Guns filled by many hands, under Rearm and refuel",
+          "rows": ["AR41"],
+          "tests": ["3061"],
+          "built": [{"mod": "PhobosFramework", "version": "0.879.0"}, {"mod": "PhobosVehicles", "version": "0.174.0"}, {"mod": "PhobosPatches", "version": "0.67.0"}]
+        },
+        {
+          "id": "ar-s5.4",
+          "name": "The cargo drop pass on the attack runs' placer and preview",
+          "rows": ["AR42"],
+          "tests": ["3062", "3063"],
+          "built": [{"mod": "PhobosFramework", "version": "0.879.0"}]
+        }
       ]
     },
     {

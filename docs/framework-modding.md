@@ -811,11 +811,13 @@ for Vehicle Framework vehicles. From
 | `buildings` | Buildings with the comp are topped up by haulers (true) |
 | `mechanoids` | Mechanoids with the comp are topped up by a mechanitor (true) |
 | `vehicles` | Vehicle Framework's vehicles with the comp are topped up by haulers (true) |
+| `ammunition` | The store is ammunition, so `WorkGiver_PhobosRearm` offers it too (false) |
 
 - **Each Def is used**; it is not a rules Def. **A Def for another mod's comp goes in that mod's `IfModActive` load folder**, so its
   names are read only while that mod is there.
 - Member names may be properties or fields, public or private. A wrong name, or a value of the wrong type, makes that Def stand down
   at start-up with one log line naming it. If reading another author's code throws later, the Def stands down for the session.
+- One thing may hold several stores, each with its Def. A comp that is `ITopUpReceiver` is told when a load arrives.
 - Your own comp can be named too: D'thorga Framework's aircraft countermeasure magazine
   (`mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems/TopUp_Dispensers.xml`) sets `buildings` and
   `mechanoids` false.

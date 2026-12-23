@@ -18,5 +18,20 @@
     <heldMember>Held</heldMember>
     <buildings>false</buildings>
     <mechanoids>false</mechanoids>
+    <ammunition>true</ammunition>
+  </Phobos.Framework.TopUp.PhobosTopUpDef>
+
+  <!-- A parked aircraft's guns, filled by many hands (D'thorga Framework 0.879.0, slice ar-s5; AR41 in docs/development/aircraft-attack-runs.md):
+       every design with Phobos.VehicleSystems.CompPhobosGunLoading among its comps. The least worth a walk is the comp's own. -->
+  <Phobos.Framework.TopUp.PhobosTopUpDef>
+    <defName>PhobosTopUp_Guns</defName>
+    <label>aircraft guns</label>
+    <compClass>Phobos.VehicleSystems.CompPhobosGunLoading</compClass>
+    <wantedMember>Wanted</wantedMember>
+    <ingredientMember>Ammunition</ingredientMember>
+    <leastLoadMember>LeastLoad</leastLoadMember>
+    <buildings>false</buildings>
+    <mechanoids>false</mechanoids>
+    <ammunition>true</ammunition>
   </Phobos.Framework.TopUp.PhobosTopUpDef>
 </Defs>

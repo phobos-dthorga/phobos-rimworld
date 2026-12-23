@@ -400,7 +400,7 @@ public static class FlightGizmos
                 defaultDesc = "PhobosAttackRun_ButtonDesc".Translate(who, weapon.Kind.label.Named("KIND"), weapon.Label.Named("WEAPON"),
                     weapon.Rounds.Named("ROUNDS"), weapon.Kind.roundsAPass.Named("PASS")),
                 icon = weapon.Icon,
-                action = () => AttackRunTargeter.Begin(flight, key),
+                action = () => PassTargeter.Begin(new PlacedAttackRun(flight, key)),
                 onHover = () => AttackRunView.Example(flight, key),
             };
             if (flight.RunRefusal(weapon) is { } refused) runButton.Disable(refused);
@@ -447,8 +447,13 @@ public static class FlightGizmos
             defaultLabel = "PhobosAirdrop_DropPass".Translate(),
             defaultDesc = "PhobosAirdrop_DropPassDesc".Translate(who, what.Named("WHAT")),
             icon = SystemIcons.For("Phobos/VehicleSystems/Airdrop/AirdropOn"),
-            action = () => AirdropTargeter.Begin(vehicle.Map, Airdrop.Jumpers(vehicle).Any() ? ParachuteLoad.Person
-                : Airdrop.Cargo(vehicle).Any() ? ParachuteLoad.Bundle : ParachuteLoad.Vehicle, flight.DropPass),
+            // Framework 0.879.0: laid on the attack runs' placer. It opens on a drop zone marker, where the drop most likely goes.
+            action = () =>
+            {
+                Thing? marker = DropZoneMarkers.First(vehicle.Map);
+                if (marker != null) CameraJumper.TryJump(marker);
+                PassTargeter.Begin(new PlacedDropPass(flight), marker?.Position);
+            },
         };
         if (flight.DropPassRefusal(IntVec3.Invalid) is { } passRefused) pass.Disable(passRefused);
         yield return pass;

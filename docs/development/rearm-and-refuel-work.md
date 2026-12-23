@@ -35,6 +35,7 @@ first.
 | Reload ammo containers (Combat Extended) | `CombatExtended.WorkGiver_ReloadAutoLoader` | `Mods/CombatExtended` | 99 |
 | Rearm turrets (the game) | `WorkGiver_Refuel_Turret` | root | 98 |
 | Refuel ammunition (Vanilla Expanded Framework) | `VEF.Buildings.WorkGiver_RefuelSecondary` | root, `MayRequire` | 97 |
+| Load aircraft guns and flares by hand (D'thorga Framework 0.879.0, Patches 0.67.0) | `Phobos.Framework.TopUp.WorkGiver_PhobosRearm` | `Mods/VehicleFramework` | 95 |
 | Load vehicle turrets (Vehicle Framework) | `Vehicles.WorkGiver_RefuelVehicleTurret` | `Mods/VehicleFramework` | 90 |
 | Rearm the Harrier, A-10 and Su-25, Prowler | each mod's `WorkGiver_RearmVehicle` | each mod's folder | 85 |
 | Rearm the Hind, Mongoose, Apache, Alligator and C-130 gunship | our `WorkGiver_FollowsAuthor` | the Hind's and Mongoose's folders, `Mods/VtolSupplemental` | 85 |

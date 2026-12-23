@@ -89,6 +89,42 @@ public class AttackRun : IExposable
     }
 }
 
+/// <summary>A way onto a line and how far along it she is, saved with whatever flies it (Framework 0.879.0: a drop pass).</summary>
+public sealed class FlownWay : IExposable
+{
+    public float x, z, heading, radius = 1f, first, straight, last, along;
+    public int firstTurn, lastTurn;
+    /// <summary>Whether it came out of a save; never saved itself.</summary>
+    public bool loaded;
+
+    public FlownWay()
+    {
+    }
+
+    public FlownWay(RunPath path)
+    {
+        (x, z, heading, radius) = ((float)path.Start.X, (float)path.Start.Z, (float)path.Start.Heading, (float)path.Radius);
+        (firstTurn, first, straight, lastTurn, last) = (path.FirstTurn, (float)path.First, (float)path.Straight, path.LastTurn, (float)path.Last);
+    }
+
+    public RunPath Path => new(new FlightPose(x, z, heading), radius, firstTurn, first, straight, lastTurn, last);
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref x, "x");
+        Scribe_Values.Look(ref z, "z");
+        Scribe_Values.Look(ref heading, "heading");
+        Scribe_Values.Look(ref radius, "radius", 1f);
+        Scribe_Values.Look(ref first, "first");
+        Scribe_Values.Look(ref straight, "straight");
+        Scribe_Values.Look(ref last, "last");
+        Scribe_Values.Look(ref firstTurn, "firstTurn");
+        Scribe_Values.Look(ref lastTurn, "lastTurn");
+        Scribe_Values.Look(ref along, "along");
+        if (Scribe.mode == LoadSaveMode.LoadingVars) loaded = true;
+    }
+}
+
 /// <summary>Why a run ended.</summary>
 public enum RunEnd
 {
@@ -293,6 +329,7 @@ public partial class CompPhobosFlight
         if (run is not { } ended) return;
         VehiclePawn v = Vehicle;
         bool flying = !ended.waiting;
+        if (AttackRunWeapons.Find(this, ended.weaponKey)?.Turret is { } gun) RunGuns.Release(gun);
         run = null;
         runLayout = null;
         if (why != RunEnd.Quiet && Seen.Wants("aircraft.attack-run-ended", v))
@@ -320,12 +357,31 @@ public partial class CompPhobosFlight
             return;
         }
         if (hold != FlightHold.Hover && InsideBounds(x, z)) return;    // one that cannot hover circles on from her course
-        double stop = speed * speed / (2 * Props.accelerationCellsPerSecond);
+        FlyOn(speed * speed / (2 * Props.accelerationCellsPerSecond));
+    }
+
+    /// <summary>Sends her so many cells on, straight ahead (as near as the map's edge allows), to hold there.</summary>
+    void FlyOn(double cells)
+    {
         double rad = heading * Math.PI / 180;
-        (targetX, targetZ) = Clamped((float)(x + Math.Sin(rad) * stop), (float)(z + Math.Cos(rad) * stop));
+        (targetX, targetZ) = Clamped((float)(x + Math.Sin(rad) * cells), (float)(z + Math.Cos(rad) * cells));
     }
 
     // ---- Each tick on a run ----
+
+    /// <summary>One tick along a laid way, over the map's edge where it goes: her speed, her turn within what she can, and the move. Returns how
+    /// far along she is.</summary>
+    double FollowWay(RunPath path, ref float along, double wantedSpeed, float dt)
+    {
+        speed = (float)FlightPathRule.NextSpeed(speed, 1e6, wantedSpeed, Props.accelerationCellsPerSecond, dt);
+        (double now, double turned) = AttackRunRule.Steer(path, along, Pose, speed, Props.turnDegreesPerSecond * dt);
+        along = (float)now;
+        heading = (float)turned;
+        double rad = heading * Math.PI / 180;
+        x += (float)Math.Sin(rad) * speed * dt;
+        z += (float)Math.Cos(rad) * speed * dt;
+        return now;
+    }
 
     /// <summary>One tick along the run's path: steer, move (over the map's edge where the path goes), come down to the run's height and climb
     /// back after, and fire what is due.</summary>
@@ -334,13 +390,7 @@ public partial class CompPhobosFlight
         AttackRun r = run!;
         PhobosAttackRunKindDef kind = r.kind!;
         RunPath path = r.Path;
-        speed = (float)FlightPathRule.NextSpeed(speed, 1e6, RunSpeed(kind), Props.accelerationCellsPerSecond, dt);
-        (double along, double turned) = AttackRunRule.Steer(path, r.along, Pose, speed, Props.turnDegreesPerSecond * dt);
-        r.along = (float)along;
-        heading = (float)turned;
-        double rad = heading * Math.PI / 180;
-        x += (float)Math.Sin(rad) * speed * dt;
-        z += (float)Math.Cos(rad) * speed * dt;
+        double along = FollowWay(path, ref r.along, RunSpeed(kind), dt);
 
         double open = path.Length + kind.leadInCells, close = open + r.length;
         // Down to the run's height in time for the line, and up again once she is past its end.
@@ -355,11 +405,31 @@ public partial class CompPhobosFlight
             r.onLine = true;
             RecountFriends(r);
         }
+        HoldGun(r, AttackRunRule.GunHeld(r.Path, r.along, close));
         if (r.onLine && r.fired + r.held < r.rounds) FireDue(r, kind);
         SyncPosition();
         if (BeyondEdge && Seen.Wants("aircraft.attack-run-beyond-edge", Vehicle)) Seen.Note("aircraft.attack-run-beyond-edge", Vehicle);
         // Firing may have ended the run (the weapon out of action); only a run still hers is flown out.
         if (run == r && along >= close + kind.runOutCells) PassFlown(r);
+    }
+
+    /// <summary>Holds the run's gun ahead of her from her last turn until the last round is due, and gives it back after (AR42). A gun fixed ahead,
+    /// and the practice gun, need no holding.</summary>
+    void HoldGun(AttackRun r, bool held)
+    {
+        if (AttackRunWeapons.Find(this, r.weaponKey)?.Turret is not { IsTargetable: true } gun) return;
+        if (!held)
+        {
+            RunGuns.Release(gun);
+            return;
+        }
+        bool ahead = RunGuns.PointsAhead(gun, heading, r.kind!.maxDegreesOff);
+        RunGuns.Hold(gun, heading);
+        if (!ahead && RunGuns.PointsAhead(gun, heading, r.kind.maxDegreesOff) && Seen.Wants("aircraft.attack-run-gun-ahead", Vehicle, gun.key))
+        {
+            Seen.Note("aircraft.attack-run-gun-ahead", Vehicle, variant: gun.key,
+                values: new List<KeyValuePair<string, double>> { new("degreesOff", Math.Abs(FlightPathRule.Turn(gun.TurretRotation, heading))) });
+        }
     }
 
     /// <summary>Fires every round now due (AR10, AR19): each lands where the plan puts it, if she is inside the kind's limits; else it is held.</summary>
@@ -376,8 +446,11 @@ public partial class CompPhobosFlight
             EndRun(RunEnd.Empty);
             return;
         }
-        bool may = AttackRunRule.MayFire(line, Pose, kind.maxDegreesOff, kind.maxCellsAside);
+        // A gun that turns fires only once it points ahead of her, and no gun fires while it is being reloaded (Framework 0.879.0).
+        bool may = AttackRunRule.MayFire(line, Pose, kind.maxDegreesOff, kind.maxCellsAside)
+            && (weapon.Turret is not { } gun || (gun.ReloadTicks <= 0 && RunGuns.PointsAhead(gun, heading, kind.maxDegreesOff)));
         float height = GunLineLanding.HeightCells(this, kind);
+        int countBefore = weapon.Rounds, firedBefore = r.fired;
         while (r.fired + r.held < due)
         {
             int round = r.fired + r.held;
@@ -388,14 +461,24 @@ public partial class CompPhobosFlight
             }
             GunLineLanding.Fire(v, weapon, GunLineLanding.Where(v.Map, line, plan, kind, height, round), line, kind, height);
             weapon.Take();
-            if (r.fired % AttackRunFigures.SoundEveryRounds == 0) GunLineLanding.SoundAndFlash(v, weapon, new Vector3(x, 0f, z));
+            if (r.fired % AttackRunFigures.SoundEveryRounds == 0) GunLineLanding.SoundAndFlash(v, weapon, MuzzlePoint(weapon));
             r.fired++;
         }
         if (Seen.Wants("aircraft.attack-run-fired", v, variant: may ? "fired" : "held"))
         {
             Seen.Note("aircraft.attack-run-fired", v, variant: may ? "fired" : "held",
-                values: new List<KeyValuePair<string, double>> { new("degreesOff", Math.Abs(FlightPathRule.Turn(heading, line.Heading))) });
+                values: new List<KeyValuePair<string, double>> { new("degreesOff", Math.Abs(FlightPathRule.Turn(heading, line.Heading))),
+                    // What the gun's own count went down by, against what was fired: none for a gun fed from nothing.
+                    new("countOff", weapon.Gun.ammunition == null ? 0 : countBefore - weapon.Rounds - (r.fired - firedBefore)) });
         }
+    }
+
+    /// <summary>Where a gun's flash shows: at her nose for one fixed ahead, beneath her middle for one in a turret.</summary>
+    Vector3 MuzzlePoint(RunWeapon weapon)
+    {
+        double ahead = weapon.Turret is { IsTargetable: false } ? Vehicle.VehicleDef.Size.z / 2.0 : 0;
+        FlightPose at = Pose.Ahead(ahead);
+        return new Vector3((float)at.X, 0f, (float)at.Z);
     }
 
     /// <summary>A run laid on a target is fixed as she starts her last turn (AR14): the line is moved to where the target is now, if she can

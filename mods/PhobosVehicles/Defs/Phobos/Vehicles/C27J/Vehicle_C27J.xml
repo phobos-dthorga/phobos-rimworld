@@ -628,6 +628,8 @@
       </li>
     </soundOneShotsOnEvent>
     <comps>
+      <!-- Guns filled by hand while parked, by several at once (0.174.0, slice ar-s5; AR41). -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosGunLoading" />
       <!-- Damage pictures while a part is below 60% health (D'thorga Vehicles 0.129.0; the owner saw the parts cut on 27 Nov 2026): the
            bulk tanker's marks clipped to each part's outline from Segment Anything, by assets/phobos-vehicles/export_c27j.py, as the
            Osprey's are. Agent placements. Over the fits' overlays (layer 1), under nothing else. -->

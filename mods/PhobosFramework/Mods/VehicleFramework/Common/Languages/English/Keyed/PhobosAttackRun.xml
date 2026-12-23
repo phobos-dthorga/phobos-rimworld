@@ -33,6 +33,10 @@
   <PhobosAttackRun_RefuseFuel>The {VEHICLE} has too little fuel for this run: it needs {NEEDED} with what it keeps back, and has {ABOARD}.</PhobosAttackRun_RefuseFuel>
   <PhobosAttackRun_RefuseNoRun>The {VEHICLE} is not on an attack run.</PhobosAttackRun_RefuseNoRun>
 
+  <PhobosAttackRun_GunHeld>The {VEHICLE} is on an attack run and holds this gun ahead. It is yours again once the last round is fired.</PhobosAttackRun_GunHeld>
+  <PhobosAttackRun_GunFixed>This gun points straight ahead of the {VEHICLE} and fires on attack runs only.</PhobosAttackRun_GunFixed>
+  <PhobosAttackRun_GunNoPower>it has no power.</PhobosAttackRun_GunNoPower>
+
   <!-- Messages -->
   <PhobosAttackRun_MsgOrdered>The {VEHICLE} turns in for its run: {WEAPON}, {ROUNDS} rounds over {CELLS} cells.</PhobosAttackRun_MsgOrdered>
   <PhobosAttackRun_MsgOrderedAfter>The {VEHICLE} will fly the same run with its {WEAPON}, after the {AHEAD}.</PhobosAttackRun_MsgOrderedAfter>

@@ -616,6 +616,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         }
         // Framework 0.876.0 (AR12): a journey ends an attack run.
         EndRun(RunEnd.Order);
+        if (OnLaidDrop) EndDrop("PhobosAirdrop_MsgPassCalledOff");
         // Fault-read W4 (Framework 0.167.0): sent to land on a spot on the map it is on, it flies there.
         if (FlightArrival.SameMapSpot(v, nodes, arrivalAction, out IntVec3 spot, out Rot4 spotRot))
         {
@@ -666,6 +667,8 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
     {
         // Framework 0.876.0 (AR12): any other order ends an attack run.
         if (run != null) EndRun(RunEnd.Order);
+        // Framework 0.879.0: and a drop pass laid on the placer, which steers her until it is over.
+        if (OnLaidDrop) EndDrop("PhobosAirdrop_MsgPassCalledOff");
         if (!Departing) return;
         departNodes = null;
         departAction = null;
@@ -1008,6 +1011,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         if (state != FlightState.ComingDown && Engines(v)) Judge(v, now);
         // Framework 0.876.0: an attack run is flown in forward flight only; anything that took her out of it ended it.
         if (run is { waiting: false } && state != FlightState.Moving) EndRun(RunEnd.Quiet);
+        if (OnLaidDrop && state != FlightState.Moving) EndDrop("PhobosAirdrop_MsgPassCalledOff");
         switch (state)
         {
             case FlightState.TakeoffRoll:
@@ -1040,6 +1044,12 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
                 if (run is { waiting: false })
                 {
                     RunStep(dt);
+                    break;
+                }
+                // Framework 0.879.0: as on a drop pass laid on the placer.
+                if (drop is { way: not null } laid)
+                {
+                    PassStep(laid, dt);
                     break;
                 }
                 // After a roll it climbs as it flies on.

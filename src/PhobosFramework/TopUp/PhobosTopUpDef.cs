@@ -18,6 +18,8 @@ namespace Phobos.Framework.TopUp;
 /// </summary>
 public class PhobosTopUpDef : Def
 {
+    /// <summary>What it holds is ammunition, so the same work is offered as rearming too (Framework 0.879.0: <see cref="WorkGiver_PhobosRearm"/>).</summary>
+    public bool ammunition;
     /// <summary>The comp's class, by its full name ("Fortified.CompMechPlatform"); a subclass counts.</summary>
     public string compClass = "";
     /// <summary>On the comp: how much more it wants now, a whole number (a property or field; dots walk into members, "Props.count").</summary>
@@ -167,6 +169,16 @@ public class PhobosTopUpDef : Def
             return null;
         }
     }
+}
+
+/// <summary>
+/// A comp that does something with what topping up has just put into its store (Framework 0.879.0): a gun turns it into rounds. A comp whose
+/// store is simply full needs none.
+/// </summary>
+public interface ITopUpReceiver
+{
+    /// <summary>A load has just gone into the store.</summary>
+    void ToppedUp();
 }
 
 /// <summary>What one machine wants: the material, how much more, and the least worth a walk.</summary>

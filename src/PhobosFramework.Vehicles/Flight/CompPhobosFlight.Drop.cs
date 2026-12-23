@@ -49,6 +49,12 @@ public class AirdropRun : IExposable
     public bool water;
     public float waterHalf, wetTo = float.NaN, litresDropped;
     public int firesOut;
+    /// <summary>
+    /// A pass laid on the placer (Framework 0.879.0, slice ar-s5): the way she flies onto its line, and where along the line, from the release
+    /// point, the first and the last load leave her ramp. None on a pass flown straight in from another place, or saved before.
+    /// </summary>
+    public FlownWay? way;
+    public float firstLeaves, lastLeaves;
 
     public void ExposeData()
     {
@@ -79,6 +85,9 @@ public class AirdropRun : IExposable
         Scribe_Values.Look(ref wetTo, "wetTo", float.NaN);
         Scribe_Values.Look(ref litresDropped, "litresDropped");
         Scribe_Values.Look(ref firesOut, "firesOut");
+        Scribe_Deep.Look(ref way, "way");
+        Scribe_Values.Look(ref firstLeaves, "firstLeaves");
+        Scribe_Values.Look(ref lastLeaves, "lastLeaves");
     }
 }
 
@@ -91,9 +100,11 @@ public class AirdropRun : IExposable
 public partial class CompPhobosFlight
 {
     /// <summary>Seconds between two vehicles going off the ramp (authored).</summary>
-    const float SecondsPerPlatform = 2f;
+    public const float SecondsPerPlatform = 2f;
 
     AirdropRun? drop;
+    // Derived, not saved: the pass laid out for drawing, kept from the order and built again when first asked for after a load.
+    DropLayout? dropLayout;
 
     /// <summary>Whether a drop is under way.</summary>
     public bool Dropping => drop != null;
@@ -172,21 +183,67 @@ public partial class CompPhobosFlight
 
     // ---- Orders ----
 
-    /// <summary>Flies a straight pass over this point, letting go upwind so the wind carries everything onto it, and flies on.</summary>
-    public void DropPass(IntVec3 cell)
+    /// <summary>Flies a pass over this point the way it was pointed on the placer, letting go upwind so the wind carries everything onto it, and
+    /// flies on (Framework 0.879.0; before, she went straight at the point from wherever she was). False, with the reason said, where refused.</summary>
+    public bool DropPass(IntVec3 cell, double along)
     {
-        if (DropPassRefusal(cell) is { } refused)
+        DropLayout layout = DropLayout.Build(this, cell, along);
+        if (layout.Refusal is { } refused)
         {
             Messages.Message(refused, Vehicle, MessageTypeDefOf.RejectInput, historical: false);
-            return;
+            return false;
         }
         CancelDeparture();
-        Vector3 release = ReleasePoint(cell);
-        double along = FlightPathRule.HeadingTo(release.x - x, release.z - z, heading);
-        BeginPass(cell, release, along, raid: false);
-        // Over the map with no journey: on past the line, then it holds (or circles) there.
-        double rad = along * Math.PI / 180;
-        (targetX, targetZ) = Clamped((float)(release.x + Math.Sin(rad) * PassRunOn()), (float)(release.z + Math.Cos(rad) * PassRunOn()));
+        BeginPass(cell, new Vector3((float)layout.Line.X, 0f, (float)layout.Line.Z), along, raid: false);
+        ClearTarget();
+        landRolling = false;
+        drop!.way = new FlownWay(layout.Path);
+        (drop.firstLeaves, drop.lastLeaves) = ((float)layout.FirstLeaves, (float)layout.LastLeaves);
+        dropLayout = layout;
+        return true;
+    }
+
+    // ---- A pass laid on the placer (Framework 0.879.0) ----
+
+    /// <summary>Her speed on a drop pass: her own, under her load.</summary>
+    public double PassSpeed => Props.speedCellsPerSecond * LoadSpeedShare;
+
+    /// <summary>The radius she joins a pass's line at.</summary>
+    public double PassRadius => AttackRunRule.JoinRadius(PassSpeed, Props.turnDegreesPerSecond);
+
+    /// <summary>How far behind her middle her ramp is, cells.</summary>
+    public double RampBehind => Vehicle.VehicleDef.Size.z / 2.0;
+
+    /// <summary>Whether she has the fuel to fly so far at this speed, or why not.</summary>
+    public string? PassFuelRefusal(double cells, double atSpeed)
+    {
+        VehiclePawn v = Vehicle;
+        if (v.CompFueledTravel is not { } fuel) return null;
+        double perSecond = CompPhobosVehicleSystems.Of(v)?.Powertrain?.MapFuelPerSecond(v, PhaseReader_OwnFlight.Forward) ?? fuel.ConsumptionRatePerTickRaw * TicksPerSecond;
+        double needed = AttackRunRule.Fuel(cells, atSpeed, perSecond) * AttackRunFigures.FuelMargin;
+        if (fuel.Fuel >= needed) return null;
+        return "PhobosAirdrop_RefuseFuel".Translate(v.LabelShort.Named("VEHICLE"), needed.ToString("0").Named("NEEDED"), fuel.Fuel.ToString("0").Named("ABOARD")).Resolve();
+    }
+
+    /// <summary>Whether she is flying a drop pass laid on the placer.</summary>
+    public bool OnLaidDrop => drop is { way: not null };
+
+    /// <summary>How far along her laid drop pass she is, cells.</summary>
+    public double LaidDropAlong => drop?.way?.along ?? 0;
+
+    /// <summary>The laid drop pass under way as it was ordered, for drawing; null without one.</summary>
+    public DropLayout? DropLayoutNow()
+    {
+        if (drop is not { way: { } way } pass) return null;
+        return dropLayout ??= DropLayout.Build(this, pass.target, pass.lineHeading, way.Path);
+    }
+
+    /// <summary>One tick of flight along a laid drop pass. The drop itself (DropStep) lets go by where her ramp is on the line.</summary>
+    void PassStep(AirdropRun pass, float dt)
+    {
+        if (climb < 1f) climb = Mathf.Min(1f, climb + dt / Props.climbSeconds);
+        FollowWay(pass.way!.Path, ref pass.way.along, PassSpeed, dt);
+        SyncPosition();
     }
 
     /// <summary>
@@ -260,13 +317,15 @@ public partial class CompPhobosFlight
     }
 
     /// <summary>How far past the release point a pass ordered over the map flies on before it holds, cells (authored).</summary>
-    float PassRunOn() => Mathf.Max(15f, Props.orbitRadiusCells);
+    public float PassRunOn() => Mathf.Max(15f, Props.orbitRadiusCells);
 
     /// <summary>Where its people (or its main load) must be let go for the wind to carry them onto <paramref name="cell"/>.</summary>
-    Vector3 ReleasePoint(IntVec3 cell)
+    Vector3 ReleasePoint(IntVec3 cell) => ReleasePoint(cell, MainLoad());
+
+    /// <summary>Where a load of this kind must be let go for the wind to carry it onto <paramref name="cell"/>.</summary>
+    public Vector3 ReleasePoint(IntVec3 cell, ParachuteLoad main)
     {
         Map map = Vehicle.Map;
-        ParachuteLoad main = MainLoad();
         float drift = PhobosParachuteFaller.DriftCells(map, main, (float)ParachuteRule.For(main).PlannedFeet);
         Vector3 p = cell.ToVector3Shifted() - PhobosWind.Downwind(map) * drift;
         (p.x, p.z) = Clamped(p.x, p.z);
@@ -327,6 +386,25 @@ public partial class CompPhobosFlight
                 return;
             }
             if (!ReleaseDue(run, dt)) FinishHover(run);
+            return;
+        }
+        if (run.way != null)
+        {
+            // Laid on the placer (Framework 0.879.0): her ramp opens where the preview drew the first load leaving.
+            double ramp = DropPassRule.RampAlong(run.way.Path, run.way.along, run.firstLeaves);
+            if (ramp < run.firstLeaves) return;
+            if (ReleaseDue(run, dt) && ramp <= run.lastLeaves + DropPassRule.LateCells) return;
+            if (Seen.Wants("airdrop.laid-pass", v, variant: "flown"))
+            {
+                Seen.Note("airdrop.laid-pass", v, variant: "flown", values: new List<KeyValuePair<string, double>>
+                {
+                    new("people", run.people), new("bundles", run.bundles), new("vehicles", run.vehicles),
+                    new("degreesOff", Math.Abs(FlightPathRule.Turn(heading, run.lineHeading))),
+                    new("fromSave", run.way.loaded ? 1 : 0),
+                });
+            }
+            EndDrop(null);
+            FlyOn(PassRunOn());
             return;
         }
         // A pass: how far along its line it is from the release point, in cells; it lets each kind go in a stick centred on its point.
@@ -436,8 +514,18 @@ public partial class CompPhobosFlight
         if (drop == null) return;
         AirdropRun run = drop;
         drop = null;
+        dropLayout = null;
+        if (run.way != null && whyKey != null && Seen.Wants("airdrop.laid-pass", Vehicle, variant: "called-off"))
+        {
+            Seen.Note("airdrop.laid-pass", Vehicle, variant: "called-off", values: new List<KeyValuePair<string, double>>
+            {
+                new("dropped", run.people + run.bundles + run.vehicles), new("stillDropping", Dropping ? 1 : 0),
+            });
+        }
         if (run.raid || Vehicle.Faction != Faction.OfPlayer) return;
         if (whyKey != null) Messages.Message(whyKey.Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve(), Vehicle, MessageTypeDefOf.CautionInput, historical: false);
+        // Stopped before anything went: why is all there is to say.
+        if (whyKey != null && run.people + run.bundles + run.vehicles == 0) return;
         SayDropDone(run);
     }
 

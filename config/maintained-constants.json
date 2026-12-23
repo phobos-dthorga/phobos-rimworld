@@ -46,7 +46,7 @@
     "PhobosFramework.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.878.0",
+      "value": "0.879.0",
       "description": "D'thorga Framework's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -158,7 +158,7 @@
     "PhobosPatches.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.66.2",
+      "value": "0.67.0",
       "description": "D'thorga Patches's version: About.xml, src/PhobosPatches.props (every part's projects and their PatchesPart.ModVersion read it), both READMEs and its Workshop page",
       "targets": [
         {
@@ -242,7 +242,7 @@
     "PhobosVehicles.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.173.0",
+      "value": "0.174.0",
       "description": "D'thorga Vehicles's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {

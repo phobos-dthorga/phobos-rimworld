@@ -6,6 +6,18 @@ says the owner tested it.
 
 ## [Unreleased]
 
+## [0.67.0] - 2026-12-23 - Draft
+
+Aircraft guns and flares under Rearm and refuel (slice ar-s5.3; docs/development/rearm-and-refuel-work.md), on the owner's go of 23 Dec 2026. No setting is added, removed or given a new default.
+
+### Added
+
+- **Armourers fill aircraft guns, chaff and flares**: the work type Rearm and refuel now carries ammunition straight into a parked Osprey or C-27J, ahead of loading other vehicles' turrets. Needs Vehicle Framework and D'thorga Framework 0.879.0.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.66.2] - 2026-12-23 - Draft
 
 The owner's report of 23 Dec 2026: the Osprey and its icon followed the screen round the world map. A fault of Vehicle Framework's, read from its public source and the owner's save PG8 (docs/development/temporary-patches.md row 34). No setting is added, removed or given a new default.

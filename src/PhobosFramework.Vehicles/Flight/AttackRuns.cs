@@ -52,7 +52,7 @@ public sealed class RunWeapon
     public string? Refusal()
     {
         NamedArgument weapon = Label.Named("WEAPON");
-        if (Turret != null && Turret.IsDisabled(out string reason))
+        if (Turret != null && RunGuns.IsDisabled(Turret, out string? reason))
         {
             return reason.NullOrEmpty() ? "PhobosAttackRun_RefuseGunOut".Translate(weapon).Resolve()
                 : "PhobosAttackRun_RefuseGunOutWhy".Translate(weapon, reason.Named("WHY")).Resolve();
@@ -260,16 +260,11 @@ public static class GunLineLanding
 /// A run laid out (AR4): the line, the rounds, the way onto it, where every round lands, who of ours is in it, and why it may not be flown.
 /// Built by one function for the placer's preview, for the order and for the run as it is drawn in flight. Holds nothing saved.
 /// </summary>
-public sealed class RunLayout
+public sealed class RunLayout : PassLayout
 {
     public PhobosAttackRunKindDef Kind = null!;
-    public FlightPose Line;
     public GunLinePlan Plan;
-    public RunPath Path;
-    public double Speed;
     public float HeightCells;
-    /// <summary>Why the run may not be flown, or null.</summary>
-    public string? Refusal;
     /// <summary>The cells rounds land on, in firing order, each once; walls met; roofs met.</summary>
     public readonly List<IntVec3> Ground = new(), Walls = new(), Roofs = new();
     /// <summary>For each cell of <see cref="Ground"/>, the first round that lands on it (for dimming what is fired).</summary>

@@ -193,6 +193,16 @@ public static class AttackRunRule
     public static bool MayFire(FlightPose line, FlightPose now, double maxDegreesOff, double maxCellsAside) =>
         Math.Abs(FlightPathRule.Turn(now.Heading, line.Heading)) <= maxDegreesOff && Math.Abs(OnLine(line, now.X, now.Z).Aside) <= maxCellsAside;
 
+    /// <summary>
+    /// Whether a gun that turns is held for its run now (AR42): from her last turn, when nothing but the line is left to fly, until the last
+    /// round is due. Before and after it is the crew's own.
+    /// </summary>
+    public static bool GunHeld(RunPath path, double along, double lastRoundAlong) => along >= path.First + path.Straight && along < lastRoundAlong;
+
+    /// <summary>Whether a gun that turns points ahead of her closely enough to fire down the line.</summary>
+    public static bool GunAhead(double gunHeading, double heading, double maxDegreesOff) =>
+        Math.Abs(FlightPathRule.Turn(gunHeading, heading)) <= maxDegreesOff;
+
     /// <summary>Whether the next aircraft on one run may start its way in (AR8): the one ahead is off the line, and a gap gone, before this one
     /// reaches it.</summary>
     public static bool MayFollow(double aheadClearsInSeconds, double onLineInSeconds, double gapSeconds) => onLineInSeconds >= aheadClearsInSeconds + gapSeconds;

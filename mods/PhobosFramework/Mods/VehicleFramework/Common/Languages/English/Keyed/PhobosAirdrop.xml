@@ -37,7 +37,17 @@
 
   <!-- Buttons -->
   <PhobosAirdrop_DropPass>Drop pass</PhobosAirdrop_DropPass>
-  <PhobosAirdrop_DropPassDesc>Choose a point. {VEHICLE} flies a straight line over it and lets go upwind, so the wind carries everything onto it: people first, then cargo bundles, then vehicles from its hold. Each needs its parachute from the cargo. Then it flies on and holds.\n\n{WHAT}</PhobosAirdrop_DropPassDesc>
+  <PhobosAirdrop_DropPassDesc>Lay the pass on the map: press the point to drop on, or press and drag to choose the way {VEHICLE} flies over it. It lets go upwind, so the wind carries everything onto the point: people first, then cargo bundles, then vehicles from its hold. Each needs its parachute from the cargo. Then it flies on and holds.\n\n{WHAT}</PhobosAirdrop_DropPassDesc>
+  <PhobosAirdrop_RefuseFuel>{VEHICLE} has too little fuel for this pass: it needs {NEEDED}, and has {ABOARD}.</PhobosAirdrop_RefuseFuel>
+  <PhobosAirdrop_MsgPassCalledOff>{VEHICLE} has called off its drop pass.</PhobosAirdrop_MsgPassCalledOff>
+  <PhobosAirdrop_PlacerTitle>Drop pass: {VEHICLE}</PhobosAirdrop_PlacerTitle>
+  <PhobosAirdrop_PlacerRelease>ramp opens</PhobosAirdrop_PlacerRelease>
+  <PhobosAirdrop_PlacerPeople>people: {COUNT}</PhobosAirdrop_PlacerPeople>
+  <PhobosAirdrop_PlacerBundles>cargo bundles: {COUNT}</PhobosAirdrop_PlacerBundles>
+  <PhobosAirdrop_PlacerVehicles>vehicles: {COUNT}</PhobosAirdrop_PlacerVehicles>
+  <PhobosAirdrop_PlacerGuided>Bundles under guided canopies: {COUNT}. They steer onto the point.</PhobosAirdrop_PlacerGuided>
+  <PhobosAirdrop_PlacerWhole>Ramp opens in {SECONDS} s; the last load leaves after {TOTAL} s; then it flies on {RUNON} cells and holds.</PhobosAirdrop_PlacerWhole>
+  <PhobosAirdrop_PlacerKeys>Press: place. Drag: point. {LEFT} and {RIGHT}: turn 15 degrees. Arrows: move a cell. Enter: order. Escape or right press: leave.</PhobosAirdrop_PlacerKeys>
   <PhobosAirdrop_DropHere>Drop here</PhobosAirdrop_DropHere>
   <PhobosAirdrop_DropHereDesc>{VEHICLE} drops from where it hovers, after climbing to the height parachutes are dropped from, or low from where it is. The wind carries the loads.\n\n{WHAT}</PhobosAirdrop_DropHereDesc>
   <PhobosAirdrop_DropHereClimb>Climb to drop height, then drop</PhobosAirdrop_DropHereClimb>

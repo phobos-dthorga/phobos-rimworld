@@ -640,6 +640,8 @@
       </li>
     </soundOneShotsOnEvent>
     <comps>
+      <!-- Guns filled by hand while parked, by several at once (0.174.0, slice ar-s5; AR41). -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosGunLoading" />
       <li Class="Vehicles.CompProperties_FueledTravel">
         <fuelType>Chemfuel</fuelType>
         <leakDef>Filth_Fuel</leakDef>

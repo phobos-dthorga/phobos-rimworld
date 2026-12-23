@@ -1,6 +1,6 @@
 # Attack runs and sorties, for any aircraft of ours (23 Dec 2026)
 
-**Status (23 Dec 2026):** slice `ar-s1` is built (Framework 0.876.0, Vehicles 0.173.0): the run kit and the gun line, AR1 to AR19, flown today with a practice gun ([what was built and what differs](#what-ar-s1-built-and-how-it-differs-from-the-design)). Rows AR20 to AR46 are designed, not built. **The owner answered its six cards the same day** ([the answers](#open-questions-as-cards)). This is tracker row MV10 (attack runs, damage and fire on a
+**Status (23 Dec 2026):** slice `ar-s1` is built (Framework 0.876.0, Vehicles 0.173.0): the run kit and the gun line, AR1 to AR19 ([what was built and what differs](#what-ar-s1-built-and-how-it-differs-from-the-design)). **Three of `ar-s5`'s four pieces are built** (Framework 0.879.0, Vehicles 0.174.0, Patches 0.67.0): the Osprey's belly minigun flies the gun line, guns are filled by many hands, and the drop pass is laid on the same placer ([what was built](#what-ar-s5-built-and-how-it-differs-from-the-design)). Its fixed nose gun, `ar-s5.2`, waits for its picture. AR20 to AR40 and AR43 to AR46 are designed, not built. **The owner answered its six cards the same day** ([the answers](#open-questions-as-cards)). This is tracker row MV10 (attack runs, damage and fire on a
 shoot-down, an emergency landing, wobble), designed as a shared kit in D'thorga Framework. Its slices are in `config/designs/ar.json`, and what is
 still open is a card on the Decisions page (`ar-` ids). Its first user is [the F-35B](vehicle-f35b.md).
 
@@ -309,7 +309,7 @@ In `config/designs/ar.json`; each is its own session.
 | `ar-s2` | Things that are released: rockets, plain bombs, incendiaries, cluster bombs, guided bombs, missiles at the ground (AR20 to AR25), against a small store interface the jet's stores then fill | `ar-s1` |
 | `ar-s3` | The sortie: reach rings, time over the target, over the target, going home (AR28 to AR34) | `ar-s1`, `ao-s2` |
 | `ar-s4` | Being shot at over a map: disable before destroy, the emergency landing, fire, wobble, behind its setting, which starts on; players told first (AR35 to AR40, AR45) | `ar-s1` |
-| `ar-s5` | Rearming guns by many hands; the Osprey's gun and the drop pass on the new placer (AR41, AR42) | `ar-s1` |
+| `ar-s5` | **Built but for one piece** (Framework 0.879.0). Rearming guns by many hands; the Osprey's belly gun on the gun line; the drop pass on the new placer (AR41, AR42). **Waits:** the fixed nose gun, for its picture | `ar-s1` |
 | `ar-s6` | Sketch: side guns in a circle, the dive, other authors' aircraft, and the kinds the jet leaves: rockets on the Osprey, incendiaries and cluster bombs on the C-27J (AR26, AR27, AR43, AR46) | `ar-s2` |
 
 ## What ar-s1 built, and how it differs from the design
@@ -317,12 +317,11 @@ In `config/designs/ar.json`; each is its own session.
 Slice `ar-s1` (Framework 0.876.0, Vehicles 0.173.0; the owner's go of 23 Dec 2026: "build slice ar-s1"). **Not seen**: none of it was
 watched in the running game by the agent. Test rows 3034 to 3039.
 
-**How it is seen in play today.** No aircraft of ours has a gun that points ahead: the Osprey's guns are two ramp guns and a belly minigun,
+**How it was first seen in play.** At that version no aircraft of ours had a gun that points ahead: the Osprey's guns are two ramp guns and a belly minigun,
 the C-27J's a side gun, and the stock helicopters on our flight carry none. So the kit ships with a **practice gun**, fitted by a dev-mode
 action (**Aircraft: fit a practice gun for attack runs**) to any aircraft on our flight: 1,200 rounds that cost nothing, counted by the
 aircraft's flight. Everything in the slice runs with it. The path for a real gun, a Vehicle Framework turret whose Def names a run kind,
-is built and first runs in play with `ar-s5`: the Osprey's belly minigun first, then a fixed nose gun as a new upgrade (card `ar-osprey-gun`,
-answered "Both" on 23 Dec 2026).
+was built then and first runs in play with `ar-s5`, below.
 
 | Row | What was built | What differs, or was simplified [A] |
 | --- | --- | --- |
@@ -360,6 +359,61 @@ and once a second; in flight one steer and one firing check a tick for an aircra
 the dev-mode timing report is the owner's click.
 
 **Other factions**: only the player orders a run in this slice. A raid's aircraft flies as before.
+
+## What ar-s5 built, and how it differs from the design
+
+Pieces `ar-s5.1`, `ar-s5.3` and `ar-s5.4` (Framework 0.879.0, Vehicles 0.174.0, Patches 0.67.0; the owner's go of 23 Dec 2026: "build slice
+ar-s5"). **Not seen**: none of it was watched in the running game by the agent. Test rows 3060 to 3063.
+
+### The belly minigun on the gun line (`ar-s5.1`)
+
+- **From her last turn until the last round is due, the run holds the gun ahead** [A]. It swings at its own rate, slowed by a damaged mount or a
+  drive without power as any swing is. Its button is greyed and says why; its target is dropped. After the last round, or when the run ends for any
+  reason, it is the player's again, and its automatic aim goes on as it was set.
+- **It fires only once it points within the kind's 4 degrees of ahead.** Rounds due before that are held and stay aboard, as AR10 has it.
+- **Why the hold is ours** [code]: Vehicle Framework swings a turret only toward a target, and drops an angle asked for whenever the gun is read
+  without one. So the run turns it itself. The lock uses Vehicle Framework's own turret restriction, so nothing is patched, and a restriction another
+  author put on a gun is left alone.
+- **It fires its own rounds**, at its low rate (30 a second), 120 a pass of the 1,500 aboard.
+- **A gun that never turns** (a Static turret) needs no hold. `TurretRestrictions_PhobosRunsOnly` makes one that fires on runs and in no other way:
+  built for the nose gun, open to other authors.
+
+### Guns filled by many hands (`ar-s5.3`, AR41)
+
+- **Colonists carry ammunition from storage straight into a parked aircraft's guns**, several at once, each reserving only their own stack. Nothing
+  passes through her cargo. Vehicle Framework's own way (into the cargo, then the gun) works beside it.
+- **On the Osprey and the C-27J** (a comp on the design: `CompProperties_PhobosGunLoading`). Under hauling, and under **Rearm and refuel** with D'thorga
+  Patches, where the chaff and flare magazine joins it.
+- **The first gun with room is filled first**, with what it holds or last held; one never loaded takes the first kind it fires that lies on the map.
+  A walk is worth it once a tenth of a gun is missing [A]; an order by hand ignores that.
+- **The setting that governs it is there already**: **Keep machines and mechanoids topped up**. None was added.
+- **The top-up kit now lets one thing hold several stores** (an aircraft's guns beside its flares); before, only the first was ever filled.
+- **Left for the stores slices**: a round too heavy for one person, carried by two or on a trolley (JW8, JW9). No gun of ours fires one.
+
+### The drop pass on the placer (`ar-s5.4`, AR42)
+
+- **Pressed and pointed as an attack run is**, by mouse or keys. Left unpointed, she takes the way she can join soonest. It opens on a drop zone marker
+  where the map has one.
+- **Drawn**: the way in, the bar where the ramp opens, the stretch the loads leave over, the wind's drift, where people, bundles and vehicles come
+  down with a ring for how far they may stray, and the run-out. The same function lays it for the preview, the order and the drawing in flight.
+- **Corrected on the way**: loads leave from the ramp, about half her length behind her middle. The old pass measured from her middle, so everything
+  fell short by that much.
+- **Fuel** is judged as a run's is, with 15 per cent over; too little refuses the pass.
+- **Another order calls it off** and says so. What has gone has gone; the rest stays aboard.
+- **Several aircraft selected**: the first flies it, and its name is in the label.
+- **Not moved**: a pass flown straight in from another place, raiders' and allies' passes, the low extraction and the water drop pass keep their own
+  pointing, and the first two still measure from her middle. The water pass can join as one more class (`PlacedPass`).
+
+### The nose gun (`ar-s5.2`) waits
+
+It can be seen from outside, so it waits for its picture (the owner asked to be asked before any art is made). What was found for it [S]: in 2000 General
+Dynamics was chosen to develop a turreted 12.7 mm GAU-19/A under the V-22's nose, put off for its cost in favour of a ramp gun
+([globalsecurity.org](https://www.globalsecurity.org/military/library/news/2000/09/mil-000912-general-dynamics01.htm),
+[FlightGlobal](https://www.flightglobal.com/interim-solution-found-to-v-22-gun-turret-expense-concerns-/45711.article)). The gun has three barrels, fires
+1,000 or 2,000 rounds a minute and weighs about 63 kg ([Wikipedia](https://en.wikipedia.org/wiki/GAU-19)). The mounting's weight and the rounds
+carried were not found, so ours will be authored.
+
+**Its cost (AR44)**: one more look at the gun a tick for an aircraft on a run, and nothing for any other. **Not measured**.
 
 ## What a next game would need
 

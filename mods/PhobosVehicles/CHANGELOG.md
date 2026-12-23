@@ -4,6 +4,19 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.174.0] - 2026-12-23 - Draft
+
+Needs D'thorga Framework 0.879.0. The Osprey's belly minigun on attack runs, and guns filled by hand (slice ar-s5.1 and slice ar-s5.3; docs/development/aircraft-attack-runs.md), on the owner's go of 23 Dec 2026. Her fixed nose gun waits for its picture. No setting is added, removed or given a new default.
+
+### Added
+
+- **The Osprey flies attack runs with her belly minigun**: press Run: Belly minigun, 7.62 mm and lay a line. The gun swings ahead for the run and fires its own rounds, up to 120 a pass.
+- **Colonists fill the Osprey's and the C-27J's guns while parked**, straight from storage, several at once.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.173.0] - 2026-12-23 - Draft
 
 Needs D'thorga Framework 0.876.0. What the Osprey and the Spartan burn on an attack run (slice ar-s1; docs/development/aircraft-attack-runs.md), on the owner's go of 23 Dec 2026. The figure is the agent's, for the owner to revise. No setting is added, removed or given a new default.
