@@ -146,7 +146,9 @@
             {"repository": "phobos-companion", "path": "src-tauri/src/lib.rs"},
             {"repository": "phobos-companion", "path": "src-tauri/core/src/lanes.rs"},
             {"repository": "phobos-companion", "path": "src/lib/"}
-          ]
+          ],
+          "tests": [{"repository": "phobos-companion", "row": "18"}],
+          "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.213.0"}]
         },
         {
           "id": "sp-s3.6",

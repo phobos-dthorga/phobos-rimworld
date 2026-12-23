@@ -6,7 +6,8 @@
 22 Dec 2026, for that piece alone; [as built](#sp1-and-sp2-as-built-companion-02080)). **Pages kept
 in memory (`sp-s2.2`) and the look for changes (`sp-s4`) are built** in Companion 0.210.0 (the owner's go by card, 22 Dec 2026;
 [as built](#sp4-sp5-and-sp13-as-built-companion-02100)). Its slices are in `config/designs/sp.json`. **`sp-s3`, more
-answers kept, is built but for Companion's own piece, `sp-s3.5`** ([as built](#sp14-to-sp17-and-sp19-as-built)). It was planned in six pieces (23 Dec 2026, rows SP14 to SP19, [in full](#sp6-more-answers-kept-planned-23-dec-2026)): its
+answers kept, is built, all six pieces** ([the tool kit's and the game's](#sp14-to-sp17-and-sp19-as-built),
+[Companion's own](#sp18-as-built), 0.213.0). It was planned in six pieces (23 Dec 2026, rows SP14 to SP19, [in full](#sp6-more-answers-kept-planned-23-dec-2026)): its
 three cards are answered, and it has the owner's go (23 Dec 2026, all six pieces, `sp-s3.1` first, as a new session). **The owner answered all
 eleven cards on 22 Dec 2026**, each as the agent leaned ([the answers](#the-cards)). First come `sp-s1.1` (a writer in Phobos
 Scope) and `sp-s2.1` (the page rules), side by side.
@@ -365,6 +366,32 @@ nothing kept.** Times are single runs on the owner's PC, on phobos-rimworld, wit
 - **The kit's own version is in no key**: each kind of kept piece has a number of its own, raised when how it is read changes.
 - **SP19 needed no change where the notes are made**: the count is inside `SeenInPlay`, so the standby and radio code is untouched. How much
   slower the file grows is to be read from the owner's next sessions; nothing is promised here.
+
+### SP18, as built
+
+23 Dec 2026, D'thorga Companion 0.213.0, on kit 1.315.0. How it works is in phobos-companion's `docs/architecture.md`, "Last answers, and
+the same question asked twice".
+
+- **What asked twice on the Mods page** [C, read from the code]: the page's own reading was never registered as running, so the page list's
+  scan, a moment later, asked for the installed mods and the textures again. Any reading can be joined now, a page's too.
+- **Fourteen pages keep their last answer**; each shows it at once only where the middle one of its last five readings on that PC took
+  over a second. **This is in place of `page_times::usual`** [A]: that times a page, and one page may ask several things.
+- **Seven readings are answered from memory** while nothing they read has changed: Changes, both of Code health's, what the Code map opens
+  with, Make-up, where the code notes each test, and what Texts opens with. Make-up waits until the installed mods have been read once.
+- **Each answer's layout is held by its window types** [A], in `config/kept-answers.json`. The test caught a real change the day it was
+  written: a new state from kit 1.315.0.
+- **Left out** [A]: Saves and Search read what the person chose there, and Game files is quick.
+
+| On phobos-rimworld | Time [C] |
+| --- | --- |
+| The look that says nothing changed, taken before an answer from memory | About 0.15 s |
+| The answer from memory after it | Under 0.1 ms |
+| The kit's own run for the same: the Code map's summary, Make-up as it is now | About 4 s each |
+| A kept answer read from its file: 862 KB, and the largest, 3.4 MB | 0.05 s and 0.13 s |
+
+Single runs in a build for testing, on the owner's PC. **What a whole page now takes is not in this table**: the owner's own openings of
+0.213.0 will say, on About, beside 0.210.0's (the start 162 s, Mods 75.6 s).
+
 
 ## Fitted to the other designs
 
