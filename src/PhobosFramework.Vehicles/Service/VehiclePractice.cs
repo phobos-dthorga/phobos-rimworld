@@ -180,6 +180,7 @@ public static class OwnVehicleOnKill
     public static void Prefix(VehiclePawn __instance, DestroyMode destroyMode)
     {
         if (destroyMode != DestroyMode.KillFinalize || __instance.Dead || __instance.Faction != Faction.OfPlayer) return;
+        if (HullHits.Any && HullLoss.Takes(__instance, destroyMode)) return; // she founders, and is felt once she is gone (LS5)
         OwnVehicles.Lost(__instance, destroyed: true);
     }
 }

@@ -302,7 +302,12 @@ public class WorldObjectComp_PhobosSubmersibleCaravan : WorldObjectComp
     {
         base.CompTickInterval(delta);
         if (Caravan is not { } caravan || !parent.IsHashIntervalTick(AdvanceInterval, delta)) return;
-        foreach (VehiclePawn vehicle in caravan.VehiclesListForReading) Submersibles.CompOf(vehicle)?.Advance();
+        foreach (VehiclePawn vehicle in caravan.VehiclesListForReading)
+        {
+            Submersibles.CompOf(vehicle)?.Advance();
+            // Her holes, her doors and her depth at sea as on a map (Framework 0.880.0, LS1): a holed boat is not dry for being out of sight.
+            if (caravan.Faction == Faction.OfPlayer && HullHits.Of(vehicle) is { } hits) HullHits.Look(hits);
+        }
     }
 
     public override string? CompInspectStringExtra()
@@ -310,6 +315,8 @@ public class WorldObjectComp_PhobosSubmersibleCaravan : WorldObjectComp
         if (Caravan is not { } caravan) return null;
         var lines = caravan.VehiclesListForReading.Select(v => (vehicle: v, comp: Submersibles.CompOf(v))).Where(p => p.comp != null)
             .Select(p => "PhobosSubmersible_CaravanLine".Translate(p.vehicle.LabelShort.Named("VEHICLE"), p.comp!.StateLine().Named("STATE")).Resolve()).ToList();
+        foreach (VehiclePawn vehicle in caravan.VehiclesListForReading)
+            if (HullHits.Of(vehicle) is { } hits && HullHits.Inspect(hits) is { Length: > 0 } water) lines.Add(vehicle.LabelShort + ": " + water);
         return lines.Count == 0 ? null : string.Join("\n", lines);
     }
 

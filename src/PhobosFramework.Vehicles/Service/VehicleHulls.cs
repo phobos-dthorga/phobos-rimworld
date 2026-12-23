@@ -72,6 +72,8 @@ public static class VehicleHullOnKill
 {
     public static void Prefix(VehiclePawn __instance, DestroyMode destroyMode, ref bool spawnWreckage)
     {
+        // One that founders instead is not destroyed yet (LS5, Framework 0.880.0).
+        if (HullHits.Any && HullLoss.Takes(__instance, destroyMode)) return;
         // A vehicle dying in fire leaves a burnt-out hull (Framework 0.245.0, FR13): a fire on it or under it, read before it goes.
         VehicleHulls.dyingBurning = __instance.Spawned && Phobos.Framework.Environment.AttachedFires.OnFire(__instance) ? __instance : null;
         if (spawnWreckage || destroyMode != DestroyMode.KillFinalize || !VehicleHulls.Leaves(__instance)) return;

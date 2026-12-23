@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A hull lost at sea, on the bottom (Framework 0.880.0; docs/development/strategic-submarine-loss.md, LS3 and LS4). The boat herself waits in it,
+       with whoever is alive in her dry compartments. The pictures are the game's and Vehicle Framework's own crash-site pictures (this file loads
+       only with Vehicle Framework). Words agent-authored. -->
+  <WorldObjectDef>
+    <defName>PhobosHullWreck</defName>
+    <label>sunken wreck</label>
+    <description>A boat lost at sea, on the bottom where she came to rest. Whoever was in a dry compartment may still be alive inside. No caravan can reach her.</description>
+    <worldObjectClass>Phobos.VehicleSystems.PhobosHullWreck</worldObjectClass>
+    <texture>World/WorldObjects/Ambush</texture>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>UI/Icons/WorldObject_CrashSite</expandingIconTexture>
+    <expandingIconPriority>90</expandingIconPriority>
+    <expandMore>true</expandMore>
+    <canHaveFaction>false</canHaveFaction>
+  </WorldObjectDef>
+</Defs>

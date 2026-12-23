@@ -226,6 +226,15 @@ public class CompPhobosSubmersible : VehicleComp
         return Find.WorldGrid[caravan.Tile].WaterCovered ? (SeaFloor.AtTile(caravan.Tile), LastRung) : (DepthLadderRule.NoFloor, shallowCap);
     }
 
+    /// <summary>The floor under her here, metres, or <see cref="DepthLadderRule.NoFloor"/> where none is known (Framework 0.880.0, LS3).</summary>
+    internal double FloorHere => WaterHere().floor;
+
+    /// <summary>Whether the water here is deep enough to go down in, so a hull lost here goes to the bottom (LS5).</summary>
+    internal bool OverDeepWater => WaterHidesHere;
+
+    /// <summary>The health of what holds the sea out, 0 to 1.</summary>
+    internal double HullHealth => PressureHullHealth;
+
     bool WaterHidesHere => Vehicle.Spawned ? DeepEnoughHere : Caravan is { } caravan && TileDeepEnough(caravan);
 
     /// <summary>The deepest rung it may hold here now: none below the surface where the water hides no hull, else what the floor, the water and its hull allow.</summary>

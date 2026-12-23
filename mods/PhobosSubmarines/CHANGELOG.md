@@ -4,6 +4,21 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.26.0] - 2026-12-23 - Draft
+
+The strategic submarine can be lost, with her crew (slice sub-ls-s1, SB63 and LS1 to LS9; docs/development/strategic-submarine-loss.md). With D'thorga Framework
+0.880.0. No setting is new or changed. Her figures and the words players read are the agent's, for the owner to revise.
+
+### Added
+
+- **The strategic submarine and her sister can be lost at sea.** Too much water takes her down in about an hour, and a badly damaged hull breaks up in deep water.
+  A sound one always reaches the bottom whole, with anyone in a dry compartment still alive.
+- **Destroyed on the surface, she stays afloat for up to five hours**, so her crew can abandon ship.
+
+### Save compatibility
+
+- Safe to add. She can now be lost in a running colony: turn off Hulls can flood and be lost below their depth first if you want none of it.
+
 ## [0.25.0] - 2026-12-23 - Draft
 
 The owner's pick of the paid sheet comforts (try 1) and the words with it: no pool of ours, a gym used properly, and the sauna tied to Dubs Bad Hygiene

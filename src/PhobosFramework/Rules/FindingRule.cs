@@ -60,6 +60,8 @@ public sealed class FindingFigures
     public double breakingIceDb = 160;
     /// <summary>Blowing the ballast tanks to come up at once (authored).</summary>
     public double blowingBallastDb = 155;
+    /// <summary>A hull breaking up on its way down, the loudest of all (authored; LS3, Framework 0.880.0).</summary>
+    public double breakingUpDb = 190;
     /// <summary>The shallowest two bearings may cross at and still make a place, in degrees (direction finding's own figure, Radio 0.262.0; SF13).</summary>
     public double fixMinCrossDegrees = 30;
 
@@ -73,6 +75,8 @@ public enum LoudMoment
     Ping,
     BreakingIce,
     BlowingBallast,
+    /// <summary>A lost hull giving way on its way down (LS3).</summary>
+    BreakingUp,
 }
 
 /// <summary>How a vessel came to be found. Never saved.</summary>
@@ -263,6 +267,7 @@ public static class FindingRule
         LoudMoment.Launch => f.launchDb,
         LoudMoment.Ping => f.pingDb,
         LoudMoment.BreakingIce => f.breakingIceDb,
+        LoudMoment.BreakingUp => f.breakingUpDb,
         _ => f.blowingBallastDb,
     };
 

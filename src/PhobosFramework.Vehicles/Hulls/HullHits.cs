@@ -16,13 +16,17 @@ namespace Phobos.VehicleSystems;
 // A hit on a hull part outside lands in the compartment of her plan that answers to that part, on the things there: real things in a room that is
 // open, the ledger's things in one that is closed. A hit on her pressure hull also holes the compartment it lands in; water comes in by the square
 // root of her depth, spreads through every compartment whose watertight doors are open, and weighs her down. Past what her ballast can lift she
-// blows her tanks and comes up. Holes close as the part is mended, and her pumps take the water out. The game-free figures are HullHitRule's.
+// blows her tanks and comes up; past what blown tanks can lift she is lost (HullLoss). Holes close as the part is mended, and her pumps
+// take the water out. The game-free figures are HullHitRule's.
 
 /// <summary>A hull whose hits reach inside and can flood her (SB42). Its figures are <see cref="HullHitRule"/>'s; the pumps are hers.</summary>
 public class CompProperties_PhobosHullHits : CompProperties
 {
     /// <summary>How fast her pumps take water out, cubic metres a second [A], working all the time against what comes in.</summary>
     public float pumpCubicMetresPerSecond = (float)HullHitRule.PumpCubicMetresPerSecond;
+
+    /// <summary>Her figures for being lost (LS2, LS5; Framework 0.880.0).</summary>
+    public HullLossProperties loss = new();
 
     public CompProperties_PhobosHullHits() => compClass = typeof(CompPhobosHullHits);
 
@@ -31,6 +35,7 @@ public class CompProperties_PhobosHullHits : CompProperties
         foreach (string error in base.ConfigErrors(parentDef)) yield return error;
         if (parentDef.GetCompProperties<CompProperties_PhobosHullRooms>() == null) yield return "a hull whose hits reach inside needs CompProperties_PhobosHullRooms";
         if (pumpCubicMetresPerSecond < 0f) yield return "pumpCubicMetresPerSecond must not be below 0";
+        foreach (string error in loss.ConfigErrors()) yield return error;
     }
 }
 
@@ -67,6 +72,24 @@ public class CompPhobosHullHits : ThingComp
     internal int lastLookTick = -1;
     /// <summary>The player was told she could not come up while flooding, so is not told again until she can.</summary>
     internal bool toldStuck;
+    /// <summary>The player was told she is disabled (she would have been lost, with the setting off), so is not told again until she is mended.</summary>
+    internal bool toldDisabled;
+    // Foundering, or going down (LS5, Framework 0.880.0): when she goes, whether from under water, why, and whether she was destroyed rather than
+    // only weighed down by water. And whose hit she took last.
+    const int NotFoundering = -1;
+    internal int founderTick = NotFoundering;
+    internal bool founderUnder, founderStruck;
+    internal HullLossCause founderCause;
+    internal Faction? lastHitBy;
+
+    /// <summary>Whether she is sinking on the surface, or on her way to the bottom.</summary>
+    public bool Foundering => founderTick != NotFoundering;
+
+    internal void ForgetFoundering()
+    {
+        founderTick = NotFoundering;
+        founderUnder = founderStruck = false;
+    }
 
     public CompProperties_PhobosHullHits Props => (CompProperties_PhobosHullHits)props;
     public VehiclePawn Vehicle => (VehiclePawn)parent;
@@ -105,6 +128,7 @@ public class CompPhobosHullHits : ThingComp
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
         foreach (Gizmo gizmo in HullHits.Gizmos(this)) yield return gizmo;
+        foreach (Gizmo gizmo in HullLoss.Gizmos(this)) yield return gizmo;
     }
 
     public override string CompInspectStringExtra() => HullHits.Inspect(this);
@@ -115,6 +139,12 @@ public class CompPhobosHullHits : ThingComp
         Scribe_Collections.Look(ref floods, "PhobosHullHits_Floods", LookMode.Deep);
         Scribe_Values.Look(ref lastLookTick, "PhobosHullHits_LastLook", -1);
         Scribe_Values.Look(ref toldStuck, "PhobosHullHits_ToldStuck");
+        Scribe_Values.Look(ref toldDisabled, "PhobosHullHits_ToldDisabled");
+        Scribe_Values.Look(ref founderTick, "PhobosHullHits_FounderTick", NotFoundering);
+        Scribe_Values.Look(ref founderUnder, "PhobosHullHits_FounderUnder");
+        Scribe_Values.Look(ref founderStruck, "PhobosHullHits_FounderStruck");
+        Scribe_Values.Look(ref founderCause, "PhobosHullHits_FounderCause");
+        Scribe_References.Look(ref lastHitBy, "PhobosHullHits_LastHitBy");
         if (Scribe.mode == LoadSaveMode.PostLoadInit) floods ??= new List<HullFlood>();
     }
 }
@@ -154,6 +184,7 @@ public static class HullHits
     {
         if (Of(vehicle) is not { } hits || HullRooms.Of(vehicle) is not { } rooms) return;
         List<VehicleComponent> parts = vehicle.statHandler.components;
+        if (dinfo.Instigator?.Faction is { } hitter) hits.lastHitBy = hitter;
         for (int i = 0; i < parts.Count && i < before.Length; i++)
         {
             double lost = before[i] - parts[i].Health;
@@ -258,25 +289,19 @@ public static class HullHits
         float each = Math.Max(1f, (float)(inside / struck.Count));
         foreach (PhobosHeldPlace place in struck)
             place.thing!.TakeDamage(new DamageInfo(DamageDefOf.Blunt, each, spawnFilth: false));
-        Tidy(ledger);
+        RoomLedgers.Tidy(ledger);
         return struck.Count;
-    }
-
-    /// <summary>After a hit on a closed room: a thing destroyed leaves the ledger; a body takes the place of the one who died there.</summary>
-    internal static void Tidy(PhobosRoomLedger ledger)
-    {
-        for (int i = ledger.places.Count - 1; i >= 0; i--)
-        {
-            PhobosHeldPlace place = ledger.places[i];
-            if (place.thing is Pawn { Dead: true } dead && dead.Corpse is { } body && ledger.Held.Contains(body)) place.thing = body;
-            else if (place.thing is { Destroyed: true }) ledger.places.RemoveAt(i);
-        }
     }
 
     // ---- The water ----
 
-    /// <summary>Her depth now, metres: her rung's, or none on the surface.</summary>
-    static double Depth(CompPhobosSubmersible? sub) => sub is { Rung: > 0 } ? sub.DepthOf(sub.Rung) : 0;
+    /// <summary>Her depth now, metres: her rung's, or between two while she moves from one to the other (Framework 0.880.0: she used to count as at the rung
+    /// she had left until she arrived); none on the surface.</summary>
+    internal static double Depth(CompPhobosSubmersible? sub) => sub == null ? 0
+        : sub.MovingRungs ? HullLossRule.DepthBetween(sub.DepthOf(sub.Rung), sub.DepthOf(sub.TargetRung), sub.MoveProgress) : sub.DepthOf(sub.Rung);
+
+    /// <summary>Her dives and climbs run at 60 ticks a second, as their Def's seconds do; everything else by the game's hour.</summary>
+    const double MovingTicksPerSecond = 60;
 
     static int FloorCells(CompPhobosHullRooms rooms, HullFlood flood) =>
         rooms.Spec(flood.room)?.plan?.Plan.Compartments.FirstOrDefault(c => c.Key == flood.key)?.Floor.Count ?? 0;
@@ -300,27 +325,38 @@ public static class HullHits
         // Game seconds since the last look (an hour is 2,500 ticks). A gap longer than a look's (she was off every map, and not looked at) counts
         // as one look, so nothing floods all at once on her return [A].
         int ticks = hits.lastLookTick < 0 ? 0 : Math.Min(now - hits.lastLookTick, GenTicks.TickRareInterval);
-        double seconds = ticks * 3600.0 / GenDate.TicksPerHour;
-        hits.lastLookTick = now;
-        if (hits.floods.Count == 0 || HullRooms.Of(hits.Vehicle) is not { } rooms) return;
         VehiclePawn vehicle = hits.Vehicle;
+        CompPhobosSubmersible? sub = Submersibles.CompOf(vehicle);
+        // While she changes depth, the water runs by the same clock as her climb (Framework 0.880.0): by the game's hour a climb of a minute would
+        // let in most of an hour's water.
+        double seconds = sub is { MovingRungs: true } ? ticks / MovingTicksPerSecond : ticks * 3600.0 / GenDate.TicksPerHour;
+        hits.lastLookTick = now;
+        if (HullRooms.Of(vehicle) is not { } rooms) return;
+        if (hits.floods.Count == 0)
+        {
+            // Dry, she can still be too deep for her hull, stricken, or kept down with nobody alive (LS1).
+            if (sub != null) HullLoss.Look(hits, rooms, sub);
+            return;
+        }
+        // In a caravan the budgets are not worked out by her own ticks, nor saved: once after a load, for the lift (LS1).
+        if (rooms.Budgets == null && !vehicle.Spawned) rooms.budgets = HullRooms.Census(rooms);
         Mend(hits);
         foreach (HullFlood flood in hits.floods)
             if (flood.shutting) TryShut(hits, rooms, flood, now: false);
-        CompPhobosSubmersible? sub = Submersibles.CompOf(vehicle);
         if (Floods && seconds > 0) Flow(hits, rooms, Depth(sub), seconds);
         Drown(hits, rooms);
         hits.floods.RemoveAll(static f => f.holeCm2 <= 0 && f.waterM3 <= 0.01 && !f.shut && !f.shutting);
+        if (sub != null && HullLoss.Look(hits, rooms, sub)) return;
         if (!Floods || sub is not { Down: true }) { hits.toldStuck = false; return; }
         double spare = SpareLiftKg(hits, rooms);
         bool tooDeep = Depth(sub) > sub.HullLimit && sub.Props.testDepthMetres > 0;
         if (spare >= 0 && !tooDeep) return;
         NamedArgument name = vehicle.LabelShort.Named("VEHICLE");
-        if (sub.SurfaceRefusal() is { } stuck)
+        if (sub.SurfaceOrderRefusal() is { } stuck)
         {
             if (hits.toldStuck) return;
             hits.toldStuck = true;
-            Find.LetterStack.ReceiveLetter("PhobosHullHits_StuckLabel".Translate(name), "PhobosHullHits_StuckText".Translate(name, stuck.Named("WHY")), LetterDefOf.ThreatBig, vehicle);
+            Find.LetterStack.ReceiveLetter("PhobosHullHits_StuckLabel".Translate(name), "PhobosHullHits_StuckText".Translate(name, stuck.Named("WHY")), LetterDefOf.ThreatBig, vehicle.Spawned ? new LookTargets(vehicle) : new LookTargets(vehicle.GetVehicleCaravan()));
             return;
         }
         string why = tooDeep
@@ -530,7 +566,7 @@ public static class HullHits
             if (inside.Count == 0) continue;
             foreach (Pawn pawn in inside)
                 if (!pawn.Dead) pawn.Kill(null);
-            if (HullRooms.LedgerIfAny(rooms, flood.room) is { closed: true } ledger) Tidy(ledger);
+            if (HullRooms.LedgerIfAny(rooms, flood.room) is { closed: true } ledger) RoomLedgers.Tidy(ledger);
             Mourn(hits, rooms, inside);
             NamedArgument name = hits.Vehicle.LabelShort.Named("VEHICLE");
             Find.LetterStack.ReceiveLetter("PhobosHullHits_DrownedLabel".Translate(name),
@@ -545,7 +581,7 @@ public static class HullHits
     /// each [O, 20 Dec 2026, card hh-shut-in-drown: "they drown, and the crew mourn them"]. Knowing is the game's own: a family or other
     /// direct tie, any opinion of them, or being of the same faction (her crew live together aboard).
     /// </summary>
-    static void Mourn(CompPhobosHullHits hits, CompPhobosHullRooms rooms, List<Pawn> drowned)
+    internal static void Mourn(CompPhobosHullHits hits, CompPhobosHullRooms rooms, List<Pawn> drowned)
     {
         var aboard = new HashSet<Pawn>(HullRooms.People(rooms).Select(static p => p.Pawn));
         aboard.UnionWith(hits.Vehicle.AllPawnsAboard);
@@ -581,6 +617,12 @@ public static class HullHits
 
     /// <summary>One line while anything is holed, flooded or shut: the water aboard, and what comes in.</summary>
     public static string Inspect(CompPhobosHullHits hits)
+    {
+        string water = WaterLine(hits);
+        return HullLoss.Inspect(hits) is { } sinking ? water.Length == 0 ? sinking : sinking + "\n" + water : water;
+    }
+
+    static string WaterLine(CompPhobosHullHits hits)
     {
         if (hits.floods.Count == 0 || HullRooms.Of(hits.Vehicle) is not { } rooms) return "";
         double holes = hits.floods.Sum(static f => f.holeCm2);

@@ -60,6 +60,20 @@ public static class VehicleSystemsDebugActions
         foreach (VehiclePawn vehicle in Find.Selector.SelectedObjects.OfType<VehiclePawn>()) Submersibles.CompOf(vehicle)?.Spot(Phobos.Framework.Rules.FoundBy.Told);
     }
 
+    /// <summary>Sends the selected hulls down in one of three ways (Framework 0.880.0, LS1), so a loss can be seen without a battle: flooded wherever no
+    /// watertight door is shut, crushed at once, or destroyed where she is.</summary>
+    [DebugAction(DebugCategory.Name, "Vehicle systems: sink a hull", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    static void SinkHull()
+    {
+        List<CompPhobosHullHits> hulls = Find.Selector.SelectedObjects.OfType<VehiclePawn>().Select(HullHits.Of).OfType<CompPhobosHullHits>().ToList();
+        DebugChoices.Open(hulls.SelectMany(static hull => new[]
+        {
+            DebugChoices.Choice("Flood " + hull.Vehicle.LabelShort, () => HullLoss.FloodForTesting(hull)),
+            DebugChoices.Choice("Crush " + hull.Vehicle.LabelShort, () => HullLoss.CrushForTesting(hull)),
+            DebugChoices.Choice("Destroy " + hull.Vehicle.LabelShort, () => hull.Vehicle.Kill(null)),
+        }), "Select a boat whose hits reach inside first.");
+    }
+
     /// <summary>Select vehicles with systems: pick one of the first vehicle's quantities and a value (its minimum, a quarter, half,
     /// three quarters or its maximum), and every selected vehicle is set to it, saved as play would leave it.</summary>
     [DebugAction(DebugCategory.Name, "Vehicle systems: set a quantity", allowedGameStates = AllowedGameStates.PlayingOnMap)]

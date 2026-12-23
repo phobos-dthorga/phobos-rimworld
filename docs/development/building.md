@@ -399,7 +399,7 @@ Every HarmonyPatch attribute was read.
 | `VehiclePawn.DynamicDrawPhaseAt` | prefix | `Service/SubmersiblePatches.cs` |
 | `VehiclePawn.GetGizmos` | postfix | `Jobs/ClaimVehicle.cs` |
 | `VehiclePawn.HasEnoughOperators (getter)` | postfix | `Remote/RemoteControl.cs` |
-| `VehiclePawn.Kill` | prefix, postfix | `Service/VehicleHulls.cs`, `Service/VehiclePractice.cs` |
+| `VehiclePawn.Kill` | prefix, postfix | `Hulls/HullLoss.cs`, `Service/VehicleHulls.cs`, `Service/VehiclePractice.cs` |
 | `VehiclePawn.RecacheCompTickers` | postfix | `Flight/FlightPatches.cs` |
 | `VehiclePawn.SeatsAvailable (getter)` | postfix | `Visits/VisitSeats.cs` |
 | `VehiclePawn.TryAddPawn` | prefix | `Flight/FlightPatches.cs`, `Visits/VisitSeats.cs` |

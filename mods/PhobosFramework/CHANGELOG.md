@@ -4,6 +4,39 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.880.0] - 2026-12-23 - Draft
+
+How a submarine is lost, with her crew (slice sub-ls-s1, SB63 and LS1 to LS9; docs/development/strategic-submarine-loss.md), on the owner's go of 16 Dec 2026 and
+answers of 18 Dec 2026. The figures and the words players read are the agent's, for the owner to revise. No setting is added, removed or given a new default; the
+description of **Hulls can flood and be lost below their depth** now says what losing her means.
+
+### Added
+
+- **A submarine can be lost for good, and leaves a wreck.** One far too heavy with water to come up goes down in about an hour; one far deeper than her damaged
+  hull can bear breaks up at once. A letter says what lost her, who drowned and who is still alive in a dry compartment.
+- **Shut the watertight doors in time and those inside live.** Press **Muster** on her wreck, on the world map, to see who is alive in which compartment. Nobody
+  can reach them yet: they wait there.
+- **Destroyed on the surface, she stays afloat for some hours first.** Press **Abandon ship** and everyone aboard is put ashore, even from closed rooms. Mending
+  her, pumping her out or reaching shallow water saves her.
+
+### Changed
+
+- **A submarine changing depth takes on far less water on the way.** The climb used to let in most of an hour's water in a minute.
+- **A holed submarine floods while travelling the world map too**, and her caravan says so.
+- **With Hulls can flood and be lost below their depth off, a submarine destroyed at sea is left disabled** where she is, with her crew safe, instead of
+  disappearing.
+
+### For modders
+
+- **Any submersible with rooms and hits that reach inside can be lost.** Its figures are the loss element of CompProperties_PhobosHullHits.
+- **RoomLedgers.ForceClose closes a room without refusing**, and returns the names of what could not be kept.
+- **The dev action "Vehicle systems: sink a hull"** floods, crushes or destroys the selected boat.
+
+### Save compatibility
+
+- Safe to update mid-game. A boat already far too heavy or too deep when you load may be lost soon after, so bring a flooded one up first.
+- Going back to an older version with a wreck on the world map removes the wreck, the boat and everyone in her.
+
 ## [0.879.1] - 2026-12-23 - Draft
 
 What the Osprey's nose gun needed of the run kit (slice ar-s5.2, AR42; docs/development/aircraft-attack-runs.md). No setting is added, removed or given a new default.

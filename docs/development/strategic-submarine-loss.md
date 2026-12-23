@@ -1,10 +1,10 @@
 # Loss, escape and raising her: Part K of the strategic submarine (18 Dec 2026)
 
-**Status (18 Dec 2026):** design only; nothing in it is built. It is Part K (SB63 to SB65) of [the strategic
-submarine](strategic-submarine.md#part-k-loss-escape-and-salvage-sb63-to-sb65), which the owner opened for building toward
-feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"). Rows
-LS1 to LS34. **The owner answered all nine `ls-` cards on 18 Dec 2026, each as the agent leaned** ([the cards](#the-cards)). It leans on being hit (SF18 to SF21), which is not built
-yet either, so its first slice follows that one.
+**Status (23 Dec 2026):** the first slice, sub-ls-s1, is built (LS1 to LS9; Framework 0.880.0, Submarines 0.26.0): how she is lost, the forced
+close, her wreck and the muster ([as built](#as-built-sub-ls-s1-23-dec-2026)). Air and cold, escape, rescue and raising her (LS10 to LS30) are not built.
+It is Part K (SB63 to SB65) of [the strategic submarine](strategic-submarine.md#part-k-loss-escape-and-salvage-sb63-to-sb65), which the owner opened for
+building toward feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"). Rows LS1 to
+LS34. **The owner answered all nine `ls-` cards on 18 Dec 2026, each as the agent leaned** ([the cards](#the-cards)).
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in our own `src/`
 today or in a built record, **[S]** a source says so ([sources](#sources)), **[I]** the agent's inference, or a fact widely told that no
@@ -139,10 +139,40 @@ flowchart TD
     Breakup & Lost & Saved --> Wreck[The wreck: survey, make safe, lift in calm, dry dock]
 ```
 
+## As built: sub-ls-s1 (23 Dec 2026)
+
+Framework 0.880.0 and Submarines 0.26.0. Everything here is the agent's choice [A], for the owner to revise, unless it says otherwise. Test rows 3070 to 3073.
+
+| Part | What it does | Where |
+| --- | --- | --- |
+| The rule | Collapse depth, whether she lies whole, what is flooded, how long she floats. Game-free, with tests | `HullLossRule` |
+| Her figures | Collapse at 1.5 times her limit; blown tanks bring up twice her lift; 5 hours afloat; 1 hour going down | `BeingHit.xml`, `loss` |
+| Under water | More than twice her lift overweight, she **goes down in an hour**, in which doors can be shut and pumps can still save her. Below her collapse depth she is lost at once. Under a stay-down order with nobody left alive, she is lost | `HullLoss.Look` |
+| On the surface | Destroyed, or with water of a tenth of her lift aboard and no lift to spare, she **founders**: 5 hours, times 0.4 to 1 by her hull's health, times the share of compartments not flooded, never under half an hour. Each hit only shortens it. Mending her to a tenth of her health, pumping or shallow water saves her | `HullLoss.Stricken` |
+| **Abandon ship** | Everyone aboard, closed rooms too, is put on the nearest dry ground of the map | `HullLoss.Abandon` |
+| The forced close (LS6) | An open room closes whatever stands in the way; what the ledger could not hold is named in the letter | `RoomLedgers.ForceClose` |
+| The wreck (LS3, LS4) | A world object holding the boat herself, the cause, who hit her last, her rung, the depth and each compartment, dry or flooded. Nothing in it ticks | `PhobosHullWreck` |
+| Who lives (LS7, LS8) | Those in flooded compartments drown and are mourned; the **Muster** window lists the rest by compartment | `Window_PhobosMuster` |
+
+**What differs from the rows above:**
+
+- **No Mayday and no water clock (LS5)**: WB40 to WB43 are not built, so nobody answers a foundering boat and nobody is left swimming. Abandoning her is at once, and only
+  over a map.
+- **Survivors wait in the wreck until sub-ls-s2.** They have no air clock yet, so they do not die, and no way out, so they cannot be reached. They count as alive, so a colony
+  whose last people are down there is not over.
+- **The muster shows who is where, not their air or the cold**: those are LS10 and LS11. The colony is told at once rather than waiting for word (LS17).
+- **Fire (LS1) is a cause, not a clock**: a boat destroyed while burning is lost to fire.
+- **Off (LS9)**, a boat of the player's that would be destroyed at sea stays where she is, disabled, with her crew safe. Another faction's takes Vehicle Framework's own end.
+- **Other factions' boats** are lost the same way on a map; their crews abandon by themselves. In a caravan only the player's are looked at. Their wreck shows no muster.
+- **The gazette says nothing of a loss yet.**
+- **A changed figure of sub-s13's**: while she changes depth, water comes in by her climb's own clock (60 ticks a second), and by the depth between the two rungs.
+  Before, a minute's climb let in most of an hour's water. A holed boat now floods in a caravan too.
+- **The code is in the Framework's vehicles part** (`Hulls/`) and its rooms, not in Submarines: nothing in it names her, so any submersible with rooms can be lost.
+
 ## Settings with their risk
 
 Grades are the agent's proposals until the owner confirms them (the shared rule on riskier behaviours). **No setting is added**: Part K
-works under one that exists in design (SF21, not built yet), by the owner's answer to `ls-switch`.
+works under one that exists (SF21, built with being hit), by the owner's answer to `ls-switch`; its description says so since Framework 0.880.0.
 
 | Setting (as the settings window would say) | What can be lost, and how it is seen coming | Grade [A] | Starts |
 | --- | --- | --- | --- |
@@ -212,8 +242,7 @@ from `config/decisions.json`.
 
 ## Limits and unknowns
 
-- **Not checked in code here**: whether a person held in a closed room's ledger can be kept alive past a forced close and given back
-  when a wreck is opened is the rooms' own design; the forced close is the one new piece and is read in code when it is built [I].
+- **People stay in their rooms' ledgers past the loss**, and are given back when a wreck is opened; the opening itself is the salvage slices' work.
 - **The air figures are authored**: litres a cell, oxygen and carbon dioxide a person an hour; no physiology source was opened.
 - **The collapse factor is inference**, and her test depth is the Typhoon's as commonly given.
 - **Kursk's survivors' hours** come from the widely reported note, not a source opened here.

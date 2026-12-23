@@ -23,6 +23,7 @@ public static class SeaFindingHosts
     static SeaFindingHosts()
     {
         SeaFinding.AddVessels(Vessels);
+        SeaFinding.AddVessels(BreakingUp);
         SeaFinding.AddListeners(Listeners);
         SeaFinding.AddHearer(TellCrew);
     }
@@ -45,6 +46,18 @@ public static class SeaFindingHosts
                 double level = boat?.SourceLevelNow ?? SeaFinding.SurfaceVesselDb + SeaFinding.Figures.speedLawDb * System.Math.Log10(caravan.pather.MovingNow ? 1 : SeaFinding.Figures.creepShare);
                 yield return new SeaVessel(caravan.Tile, boat?.DepthNow ?? 0, level, vehicle.Faction, Known.Of(vehicle), caravan, vehicle.LabelShort);
             }
+        }
+    }
+
+    /// <summary>A hull that broke up on her way down, for the hour it is heard (LS3, Framework 0.880.0): the loudest thing at sea.</summary>
+    static IEnumerable<SeaVessel> BreakingUp()
+    {
+        int now = Find.TickManager.TicksGame;
+        foreach (WorldObject place in Find.WorldObjects.AllWorldObjects)
+        {
+            if (place is PhobosHullWreck wreck && now < wreck.loudUntilTick && wreck.Boat is { } boat)
+                yield return new SeaVessel(wreck.Tile, wreck.lostAtMetres, Framework.Rules.FindingRule.LoudMomentDb(Framework.Rules.LoudMoment.BreakingUp, SeaFinding.Figures),
+                    boat.Faction, Known.Of(boat), wreck, wreck.shipName);
         }
     }
 

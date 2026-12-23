@@ -399,6 +399,19 @@ public static class HullRooms
         return true;
     }
 
+    /// <summary>Closes an open room as she is lost: never refuses, and names what could not be held (LS6, Framework 0.880.0).</summary>
+    internal static List<string> ForceClose(CompPhobosHullRooms comp, string key, Map map)
+    {
+        try
+        {
+            PhobosHullPlanDef? plan = comp.Spec(key)?.plan;
+            return GameComponent_PhobosRooms.Current is { } rooms
+                ? RoomLedgers.ForceClose(rooms.Room(comp, key), map, comp.Spec(key) is { } spec ? PlanKey(spec) : "", thing => plan != null && HullLayout.IsFixture(plan, thing))
+                : new List<string>();
+        }
+        finally { comp.SetOpen(key, null); }
+    }
+
     /// <summary>
     /// Every 250 ticks: a room nobody is in closes, keeping what is in it, unless she is held open, the player is looking at it, or it must wait
     /// (a fire).
@@ -640,6 +653,7 @@ public static class HullRooms
     /// <summary>Why her budgets refuse a dive, or null: only weight, trim and list ever refuse anything, and only a dive (the owner's card sh-over-budget).</summary>
     public static string? DiveRefusal(VehiclePawn vehicle)
     {
+        if (HullHits.Of(vehicle) is { Foundering: true }) return "PhobosHullLoss_RefuseDive".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve();
         if (Of(vehicle) is not { Budgets: { } budgets } || budgets.Dive is HullDive.Free or HullDive.Slow) return null;
         NamedArgument name = vehicle.LabelShort.Named("VEHICLE");
         return budgets.Dive switch

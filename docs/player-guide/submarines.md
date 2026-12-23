@@ -181,6 +181,20 @@ button **DEV: Lay down strategic submarine on the blocks**, which lays her frame
 - **Her rooms**, each open, closed with everything kept, or not yet opened, with a **Look inside** button for each.
 - **How she stands**: her weight, trim, list, power, heat and air as gauges.
 
+## When she is holed, and lost
+
+**Hulls can flood and be lost below their depth** is on by default. **She can be lost with everyone aboard.**
+
+- **A hit on her pressure hull holes a compartment.** Water comes in faster the deeper she is. Mending closes the hole; her pumps clear the water.
+- **Watertight doors** shut a compartment off. Whoever is in it when it fills drowns.
+- **Too heavy or too deep, she blows her tanks** and comes up by herself.
+- **Far too heavy, she goes down in an hour.** Get everyone into dry compartments and shut the doors, or pump her out.
+- **Far below what her damaged hull bears, she breaks up** and nobody lives. A sound hull reaches any bottom whole.
+- **Destroyed on the surface, she stays afloat for up to five hours.** Press **Abandon ship** on a map: everyone aboard is put ashore. Shallow water
+  or mending saves her.
+- **Her wreck lies on the world map.** Press **Muster** on it to see who is alive in which compartment. **Nobody can reach them yet**: they wait.
+- **With the setting off** nothing floods, and she is left disabled instead of lost, with her crew safe.
+
 ## Other factions' boats
 
 - **Every industrial faction with a town on a coast keeps her sister**, moored at its largest coast town. Tribes and medieval factions

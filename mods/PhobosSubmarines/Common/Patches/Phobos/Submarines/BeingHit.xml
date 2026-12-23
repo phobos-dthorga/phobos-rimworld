@@ -12,6 +12,14 @@
       <li Class="Phobos.VehicleSystems.CompProperties_PhobosHullHits">
         <!-- Her main drain pumps [A: about 250 m³ an hour]. -->
         <pumpCubicMetresPerSecond>0.07</pumpCubicMetresPerSecond>
+        <!-- Being lost (LS2, LS5; docs/development/strategic-submarine-loss.md), every figure [A]: she collapses at one and a half times her limit
+             now, blown tanks bring up twice her lift, she stays afloat five hours if whole and dry, and takes an hour to go down. -->
+        <loss>
+          <collapseFactor>1.5</collapseFactor>
+          <blowMargin>2</blowMargin>
+          <hoursAfloat>5</hoursAfloat>
+          <hoursGoingDown>1</hoursGoingDown>
+        </loss>
       </li>
     </value>
   </Operation>

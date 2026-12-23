@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A hull lost at sea: foundering, going down, abandoning her, the letter, the wreck and its muster (Framework 0.880.0;
+     docs/development/strategic-submarine-loss.md, LS1 to LS8). Every line is agent-authored, for the owner to revise. -->
+<LanguageData>
+  <PhobosHullLoss_WreckLabel>Wreck of {VEHICLE}</PhobosHullLoss_WreckLabel>
+  <PhobosHullLoss_LiesWhole>She lies whole on the bottom, {DEPTH} m down.</PhobosHullLoss_LiesWhole>
+  <PhobosHullLoss_LiesBroken>She broke up on the way down and lies in pieces, {DEPTH} m down.</PhobosHullLoss_LiesBroken>
+  <PhobosHullLoss_LastKnown>Last known at: {RUNG}. Lost {TIME} ago.</PhobosHullLoss_LastKnown>
+  <PhobosHullLoss_Muster>Muster</PhobosHullLoss_Muster>
+  <PhobosHullLoss_MusterDesc>See each compartment of {VEHICLE} as she lies, who is alive in it, and what was lost with her.</PhobosHullLoss_MusterDesc>
+  <PhobosHullLoss_MusterTitle>Muster: {VEHICLE}</PhobosHullLoss_MusterTitle>
+  <PhobosHullLoss_MusterNoAnswer>Flooded. No answer.</PhobosHullLoss_MusterNoAnswer>
+  <PhobosHullLoss_MusterNobody>Dry. Nobody inside.</PhobosHullLoss_MusterNobody>
+  <PhobosHullLoss_MusterDowned>(downed)</PhobosHullLoss_MusterDowned>
+  <PhobosHullLoss_MusterLostWithHer>Lost with her</PhobosHullLoss_MusterLostWithHer>
+  <PhobosHullLoss_GoingDownLabel>{VEHICLE} going down</PhobosHullLoss_GoingDownLabel>
+  <PhobosHullLoss_SinkingLabel>{VEHICLE} sinking</PhobosHullLoss_SinkingLabel>
+  <PhobosHullLoss_GoingDownText>{VEHICLE} is too heavy to come up, even with her tanks blown: {TONNES} t of water aboard. She will be on the bottom in about {HOURS} h.\n\nGet the crew into dry compartments and shut the watertight doors: whoever is in a compartment open to the sea drowns when she is lost. Mending her holes and pumping out enough water still saves her.</PhobosHullLoss_GoingDownText>
+  <PhobosHullLoss_SinkingText>{VEHICLE} is sinking on the surface, with {TONNES} t of water aboard. She will stay afloat for about {HOURS} h, and less if she is hit again.\n\nOver a map, Abandon ship puts everyone aboard ashore. Mending her, pumping her out or bringing her into shallow water still saves her.</PhobosHullLoss_SinkingText>
+  <PhobosHullLoss_Aground>{VEHICLE} is in shallow water and can sink no further.</PhobosHullLoss_Aground>
+  <PhobosHullLoss_Saved>{VEHICLE} is no longer sinking.</PhobosHullLoss_Saved>
+  <PhobosHullLoss_RefuseUnder>{VEHICLE} is under water: nobody can get off.</PhobosHullLoss_RefuseUnder>
+  <PhobosHullLoss_RefuseNobody>There is nobody aboard {VEHICLE}.</PhobosHullLoss_RefuseNobody>
+  <PhobosHullLoss_RefuseNoShore>There is no dry ground here to put anyone ashore from {VEHICLE}.</PhobosHullLoss_RefuseNoShore>
+  <PhobosHullLoss_ToldAbandoned>{VEHICLE} abandoned: {COUNT} put ashore.</PhobosHullLoss_ToldAbandoned>
+  <PhobosHullLoss_CauseFlooded>Flooding took {VEHICLE} down.</PhobosHullLoss_CauseFlooded>
+  <PhobosHullLoss_CauseTooDeep>{VEHICLE} went deeper than her hull could bear, and it gave way.</PhobosHullLoss_CauseTooDeep>
+  <PhobosHullLoss_CauseFire>Fire destroyed {VEHICLE}.</PhobosHullLoss_CauseFire>
+  <PhobosHullLoss_CauseAirOut>{VEHICLE} was ordered to stay down, and nobody aboard was left alive to bring her up.</PhobosHullLoss_CauseAirOut>
+  <PhobosHullLoss_CauseDestroyed>{VEHICLE} was damaged beyond saving.</PhobosHullLoss_CauseDestroyed>
+  <PhobosHullLoss_CauseBy>The last hit on her came from {FACTION}.</PhobosHullLoss_CauseBy>
+  <PhobosHullLoss_CauseIce>Ice overhead kept her from surfacing.</PhobosHullLoss_CauseIce>
+  <PhobosHullLoss_TextDrowned>Drowned in the flooded compartments: {PEOPLE}.</PhobosHullLoss_TextDrowned>
+  <PhobosHullLoss_TextAlive>Still alive in dry compartments:\n{PLACES}</PhobosHullLoss_TextAlive>
+  <PhobosHullLoss_TextNobody>Nobody was aboard.</PhobosHullLoss_TextNobody>
+  <PhobosHullLoss_TextLostWithHer>Lost with her: {THINGS}.</PhobosHullLoss_TextLostWithHer>
+  <PhobosHullLoss_LostLabel>{VEHICLE} lost</PhobosHullLoss_LostLabel>
+  <PhobosHullLoss_DisabledLabel>{VEHICLE} disabled</PhobosHullLoss_DisabledLabel>
+  <PhobosHullLoss_DisabledText>{VEHICLE} is too badly damaged to move or fight. She stays where she is, with everyone aboard safe, until she is mended.</PhobosHullLoss_DisabledText>
+  <PhobosHullLoss_InspectGoingDown>Going down: {HOURS} h to the bottom</PhobosHullLoss_InspectGoingDown>
+  <PhobosHullLoss_InspectSinking>Sinking: {HOURS} h afloat</PhobosHullLoss_InspectSinking>
+  <PhobosHullLoss_AbandonLabel>Abandon ship</PhobosHullLoss_AbandonLabel>
+  <PhobosHullLoss_AbandonDesc>Everyone aboard {VEHICLE}, in her seats, her hold and every room, is put ashore on the nearest dry ground. She is left to sink with whatever is still inside.</PhobosHullLoss_AbandonDesc>
+  <PhobosHullLoss_RefuseDive>{VEHICLE} is sinking.</PhobosHullLoss_RefuseDive>
+</LanguageData>

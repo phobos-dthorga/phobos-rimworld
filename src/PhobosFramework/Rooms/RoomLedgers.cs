@@ -155,13 +155,133 @@ public static class RoomLedgers
             return false;
         }
 
+        Closed(ledger, map, planKey);
+        return true;
+    }
+
+    /// <summary>The ledger holds the room now: written closed, and its pocket map removed.</summary>
+    static void Closed(PhobosRoomLedger ledger, Map map, string? planKey)
+    {
         ledger.closed = true;
         ledger.closedAt = GameNow.Ticks();
         ledger.planKey = planKey ?? "";
         ledger.heldCount = ledger.Held.Count;
         ledger.openMap = null;
         if (map.Parent is PocketMapParent) RemovePocketMap(map);
+    }
+
+    // ---- The forced close (LS6 in strategic-submarine-loss.md, Framework 0.880.0) ----
+
+    /// <summary>
+    /// Closes a room whose host is being lost, and never refuses: nothing waits, and a thing or a layer that throws stops nothing else. Everything a
+    /// normal close lifts is lifted. What the ledger will not hold goes with the goods sent in (<see cref="PhobosRoomLedger.Stowage"/>), and what
+    /// neither holds is <b>lost with the host</b>: destroyed, and named in the list this returns, so nothing is ever silently gone. A person nothing
+    /// could hold is killed and named, never left on a map about to be removed. Fires go out with the map.
+    /// </summary>
+    public static List<string> ForceClose(PhobosRoomLedger ledger, Map map, string planKey, Predicate<Thing>? isFixed)
+    {
+        var lost = new List<string>();
+        foreach (Thing fire in map.listerThings.ThingsOfDef(ThingDefOf.Fire).ToList()) Try("a fire", () => fire.Destroy(DestroyMode.Vanish));
+        foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned.ToList())
+            if (pawn.carryTracker?.CarriedThing != null) Try(pawn.LabelShort, () => pawn.carryTracker.TryDropCarriedThing(pawn.Position, ThingPlaceMode.Near, out Thing _));
+        List<Thing> lift = map.listerThings.AllThings.Where(static thing => Choose(thing) == LiftChoice.Lift).ToList();
+        ledger.ClearLayers();
+        Try("its floors and zones", () => WriteLayers(ledger, map));
+        Try("its marks", () => WriteMarks(ledger, map, lift));
+        Try("its census", () => ledger.KeepCensus(Settling.Census.Of(lift)));
+        lift.SortByDescending(SetDownOrder);
+        foreach (Thing thing in lift) Try(thing.LabelShort, thing.PreSwapMap);
+        foreach (Thing thing in lift)
+        {
+            bool drafted = thing is Pawn { drafter.Drafted: true };
+            IntVec3 stood = thing.Position;
+            int facing = thing.Rotation.AsInt;
+            Try(thing.LabelShort, () =>
+            {
+                if (thing.Spawned) thing.DeSpawn(DestroyMode.WillReplace);
+                if (thing is Pawn pawn) pawn.playerSettings?.Notify_MapRemoved(map);
+            });
+            if (thing.Spawned || thing.Destroyed) continue;
+            bool held = false;
+            Try(thing.LabelShort, () => held = ledger.Held.TryAdd(thing, canMergeWithExistingStacks: false));
+            if (held) ledger.places.Add(new PhobosHeldPlace { thing = thing, x = stood.x, z = stood.z, rotation = facing, drafted = drafted, fixedPiece = isFixed?.Invoke(thing) ?? false });
+            else Try(thing.LabelShort, () => ledger.Stowage.Things.TryAdd(thing, canMergeWithExistingStacks: false));
+        }
+
+        var kept = new HashSet<int>(ledger.Held.Concat(ledger.Stowage.Things).Select(static thing => thing.thingIDNumber));
+        List<Thing> there = map.listerThings.AllThings.Where(static thing => Choose(thing) != LiftChoice.Leave).ToList();
+        // A thing destroyed on its way off (a frame, a filth) is no loss of the player's to name; whoever and whatever still is, is.
+        Dictionary<int, Thing> known = lift.Where(static thing => !thing.Destroyed).Concat(there).GroupBy(static thing => thing.thingIDNumber).ToDictionary(static same => same.Key, static same => same.First());
+        foreach (int id in RoomLedgerRule.LostWithHost(lift.Select(static thing => thing.thingIDNumber), kept, there.Select(static thing => thing.thingIDNumber)))
+        {
+            if (!known.TryGetValue(id, out Thing? thing)) continue;
+            lost.Add(thing.LabelShort);
+            Logger.Warn($"room {ledger.roomKey} of {ledger.hostId}, closed by force: {thing.LabelShort} could not be held, and is lost with it");
+            Try(thing.LabelShort, () =>
+            {
+                if (thing is Pawn { Dead: false } pawn) pawn.Kill(null);
+                else if (!thing.Destroyed) thing.Destroy(DestroyMode.Vanish);
+            });
+        }
+        Closed(ledger, map, planKey);
+        if (Seen.Wants("rooms.force-closed", ledger.host?.RoomHost, lost.Count == 0 ? "whole" : "with losses"))
+            Seen.Note("rooms.force-closed", ledger.host?.RoomHost, $"{ledger.roomKey}: {ledger.Held.Count} held, {lost.Count} lost", lost.Count == 0 ? "whole" : "with losses", new[]
+            {
+                new KeyValuePair<string, double>("held", ledger.Held.Count), new KeyValuePair<string, double>("lost", lost.Count),
+                // What is neither held nor gone for good and named: always none, or something was silently lost.
+                new KeyValuePair<string, double>("neither", lift.Count(thing => thing is not Pawn { Dead: true } && !thing.Destroyed && !kept.Contains(thing.thingIDNumber))),
+            });
+        return lost;
+
+        void Try(string what, Action act)
+        {
+            try { act(); }
+            catch (Exception error) { Logger.Error($"room {ledger.roomKey} of {ledger.hostId}, closed by force: {what}: {error}"); }
+        }
+    }
+
+    /// <summary>
+    /// Puts someone or something into a closed room at a cell, as if it had been there when the room closed (LS7: whoever sat at a lost hull's
+    /// controls). It leaves whatever held it. False if the ledger will not hold it; it is then held by nothing, for the caller to deal with.
+    /// </summary>
+    public static bool PutIn(PhobosRoomLedger ledger, Thing thing, IntVec3 cell)
+    {
+        if (thing.Spawned) thing.DeSpawn(DestroyMode.WillReplace);
+        thing.holdingOwner?.Remove(thing);
+        if (!ledger.Held.TryAdd(thing, canMergeWithExistingStacks: false)) return false;
+        ledger.places.Add(new PhobosHeldPlace { thing = thing, x = cell.x, z = cell.z, rotation = thing.Rotation.AsInt });
+        ledger.heldCount = ledger.Held.Count;
         return true;
+    }
+
+    /// <summary>Takes someone out of a closed room, to be set down elsewhere by the caller.</summary>
+    public static void TakeOut(PhobosRoomLedger ledger, Thing thing)
+    {
+        ledger.Held.Remove(thing);
+        ledger.places.RemoveAll(place => place.thing == thing);
+        ledger.heldCount = ledger.Held.Count;
+    }
+
+    /// <summary>A room never opened, or open no more with nothing written, becomes a closed one that holds nothing: opened later, it is laid out from
+    /// its plan and whoever was put in it set down there (RL6's way for a changed plan).</summary>
+    public static void CloseEmpty(PhobosRoomLedger ledger)
+    {
+        if (ledger.closed || ledger.IsOpen) return;
+        ledger.closed = true;
+        ledger.closedAt = GameNow.Ticks();
+        ledger.planKey = "";
+        ledger.heldCount = ledger.Held.Count;
+    }
+
+    /// <summary>After harm to what a closed room holds: a thing destroyed leaves the ledger; a body takes the place of the one who died there.</summary>
+    public static void Tidy(PhobosRoomLedger ledger)
+    {
+        for (int i = ledger.places.Count - 1; i >= 0; i--)
+        {
+            PhobosHeldPlace place = ledger.places[i];
+            if (place.thing is Pawn { Dead: true } dead && dead.Corpse is { } body && ledger.Held.Contains(body)) place.thing = body;
+            else if (place.thing is { Destroyed: true }) ledger.places.RemoveAt(i);
+        }
     }
 
     /// <summary>A failed close: what the ledger refused goes back where it stood, or nearby (A10).</summary>

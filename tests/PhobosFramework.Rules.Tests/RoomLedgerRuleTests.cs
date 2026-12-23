@@ -6,6 +6,14 @@ namespace Phobos.Framework.Rules.Tests;
 
 public class RoomLedgerRuleTests
 {
+    [Fact]
+    public void AForcedCloseNamesEachThingItCouldNotKeepOnce()
+    {
+        // 2 was lifted and is held nowhere, 3 never left the map, 4 was both chosen and still stands there (LS6).
+        Assert.Equal(new[] { 2, 4, 3 }, RoomLedgerRule.LostWithHost(new[] { 1, 2, 4 }, new HashSet<int> { 1 }, new[] { 3, 4 }));
+        Assert.Empty(RoomLedgerRule.LostWithHost(new[] { 1, 2 }, new HashSet<int> { 1, 2 }, System.Array.Empty<int>()));
+    }
+
     static LiftFacts Plain(bool broughtAlong = true) => new(IsMote: false, IsSkyfaller: false, BroughtAlong: broughtAlong, IsEthereal: false, IsBlueprintOrFrame: false, AtItsOwnCell: true);
 
     [Fact]

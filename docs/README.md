@@ -31,7 +31,7 @@ Every mod is RimWorld 1.7 only. These numbers are kept in step with each mod's A
 
 | Mod | Version | README |
 | --- | --- | --- |
-| **D'thorga Framework** | 0.879.1 | [README](../mods/PhobosFramework/README.md) |
+| **D'thorga Framework** | 0.880.0 | [README](../mods/PhobosFramework/README.md) |
 | **D'thorga Vehicles** | 0.175.0 | [README](../mods/PhobosVehicles/README.md) |
 | **D'thorga Medical** | 0.56.1 | [README](../mods/PhobosMedical/README.md) |
 | **D'thorga Factory Additions** | 0.23.0 | [README](../mods/PhobosFactoryAdditions/README.md) |
@@ -40,6 +40,6 @@ Every mod is RimWorld 1.7 only. These numbers are kept in step with each mod's A
 | **D'thorga Chemistry** | 0.27.0 | [README](../mods/PhobosChemistry/README.md) |
 | **D'thorga Weather** | 0.5.0 | [README](../mods/PhobosWeather/README.md) |
 | **D'thorga Industry** | 0.5.0 | [README](../mods/PhobosIndustry/README.md) |
-| **D'thorga Submarines** | 0.25.0 | [README](../mods/PhobosSubmarines/README.md) |
+| **D'thorga Submarines** | 0.26.0 | [README](../mods/PhobosSubmarines/README.md) |
 | **D'thorga Water Tap** | 0.6.1 | [README](../mods/PhobosWaterTap/README.md) |
 | **D'thorga Signals and Society** | 0.550.1 | [README](../mods/PhobosRadioFramework/README.md) |

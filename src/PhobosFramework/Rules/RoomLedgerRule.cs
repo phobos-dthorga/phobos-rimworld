@@ -123,6 +123,19 @@ public static class RoomLedgerRule
         return missing.Count == 0 && stray.Count == 0;
     }
 
+    /// <summary>
+    /// What a forced close could not keep (LS6 in strategic-submarine-loss.md, Framework 0.880.0), so it can be named as lost with the host: each
+    /// thing chosen to lift that is held nowhere now, and each still on the map. Every id once, in the order given.
+    /// </summary>
+    public static List<int> LostWithHost(IEnumerable<int> lifted, ICollection<int> held, IEnumerable<int> stillThere)
+    {
+        NothingInNeither(lifted, held, stillThere, out List<int> missing, out List<int> stray);
+        var lost = new List<int>();
+        foreach (int id in missing) if (!lost.Contains(id)) lost.Add(id);
+        foreach (int id in stray) if (!lost.Contains(id)) lost.Add(id);
+        return lost;
+    }
+
     /// <summary>The order things are set down in, lowest first (RL2): buildings by their Def's own figure, then attachments, then beds and items, as the gravship does.</summary>
     public static int SetDownOrder(bool isBed, bool isAttachment, bool isItem, int defPriority)
     {
