@@ -31,58 +31,6 @@
       "why": "The gain is large and measured for the C-27J; the Osprey's main sounds are already real recordings",
       "from": "docs/development/sound-lora-pilot.md",
       "asked": "2026-12-21"
-    },
-    {
-      "id": "ig-find-first-time",
-      "question": "Should the game say once that the D'thorga Guide is there?",
-      "context": "You found the guide only because a question card named it. Proposed: the first time you play a colony with the guide present, one message at the top left: 'The D'thorga Guide explains every machine of ours. Open it from the bottom bar, or press Backslash on anything selected.' It is remembered in the mod's settings, so it is said once for you, not once in every save.",
-      "options": [
-        {
-          "id": "message-once",
-          "label": "One message, once",
-          "detail": "At the top left, the first colony played; never again"
-        },
-        {
-          "id": "news-only",
-          "label": "A line in the News window only",
-          "detail": "Players who read the News see it; nothing appears in a colony"
-        },
-        {
-          "id": "nothing",
-          "label": "Nothing",
-          "detail": "The button and the ? marks speak for themselves"
-        }
-      ],
-      "lean": "message-once",
-      "why": "A button nobody has been told about is still easy to pass over, and one message costs the player one glance",
-      "from": "docs/development/in-game-guide.md",
-      "asked": "2026-12-23"
-    },
-    {
-      "id": "ig-find-tab",
-      "question": "When one of our things is selected, how should its guide page be offered?",
-      "context": "DMS Mech Codex shows a 'DMS Codex' tab on a selected weapon or module (its author's note of 4 Dec 2026). For our machines you already chose a small ? in the corner of the machine's main button (card gz-guide), and the design has a Guide button on the info card; neither is built yet.",
-      "options": [
-        {
-          "id": "mark-and-card",
-          "label": "The ? and the info card's button, built now",
-          "detail": "Both are moved forward to be built with the bottom-bar button; no new tab"
-        },
-        {
-          "id": "tab-as-well",
-          "label": "A Guide tab as well",
-          "detail": "A tab on each of our things that has a page, beside the ? and the button"
-        },
-        {
-          "id": "tab-instead",
-          "label": "A tab instead of both",
-          "detail": "One Guide tab on our things; no ? on the main button and no button on the info card"
-        }
-      ],
-      "lean": "mark-and-card",
-      "why": "You chose the ? already, and a tab on every one of our things is one more tab among many mods' tabs",
-      "from": "docs/development/in-game-guide.md",
-      "asked": "2026-12-23"
     }
   ]
 }

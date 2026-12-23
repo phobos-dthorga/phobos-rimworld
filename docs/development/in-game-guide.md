@@ -4,8 +4,9 @@
 the vehicles, medical), the generator, the guide window, its key (Backslash since Framework 0.735.0; F1 clashed with the game's Work tab) and its marks. Slices 2 to 4 (the checks, more doors, "different
 from vanilla") wait for the owner's go. The owner answered all eight cards the same day (below). **Designed on 23 Dec 2026, not built:**
 IG16, [a window names its page](#a-window-names-its-page-23-dec-2026), with the owner's yes the same day; and IG17 to IG21,
-[the guide made easy to find](#easy-to-find-23-dec-2026), after the owner said they had not known the guide existed; of its three
-`ig-find-` cards the owner answered one the same day (the bottom-bar button, always shown) and two wait.
+[the guide made easy to find](#easy-to-find-23-dec-2026), after the owner said they had not known the guide existed; the owner answered its three
+`ig-find-` cards the same day (the bottom-bar button always shown; one message, once; the "?" and the info card's button, no new
+tab), so it waits on a go alone.
 
 ## Read this first
 
@@ -101,7 +102,7 @@ default; card `ig-how-much`): `tested-in-game.md`, and any page or paragraph abo
 
 5. **A window names its page**: IG16 (below); the owner's yes of 23 Dec 2026 is given, and it is built with launch control's
    slice `lc-s10`, its first user.
-6. **Easy to find**: IG17 to IG21 (below); it waits on its two open `ig-find-` cards and a go.
+6. **Easy to find**: IG17 to IG21 (below); its three `ig-find-` cards are answered; it waits on a go.
 
 ## A window names its page (23 Dec 2026)
 
@@ -157,14 +158,14 @@ itself, in our own words.
 
 ### Easy to find: the rows
 
-All [A], for the owner to revise; the cards ask the choices.
+All [A] but where marked [O]: the owner answered the three cards on 23 Dec 2026 ([below](#easy-to-find-the-cards)).
 
 | # | Row | What it is | Where |
 | --- | --- | --- | --- |
 | IG17 | **A button on the bottom bar, always shown** [O, card `ig-find-bar`] | "D'thorga Guide", a `MainButtonDef` that opens the guide's window: at the page of what is selected if it is ours, else at the page list. Its tip: what the guide holds, and "Backslash opens it at whatever you have selected" with the key as bound | a Def in the Framework; no code but the window's opening |
 | IG18 | **A switch to hide the button: not built** [O] | The owner chose no switch (card `ig-find-bar`, 23 Dec 2026). Kept as a row so it is known: should players of the public mod ask for it, it is one setting in the Framework, "Show the D'thorga Guide on the bottom bar", on by default | nothing now |
-| IG19 | **A way in from a selected thing** [card `ig-find-tab`] | The lean: no new tab. The "?" on the main button (IG15) and the info card's button (IG7) are built sooner, with this slice, so every one of our complex machines shows a way in when selected | slice 3's rows, moved forward |
-| IG20 | **Said once** [card `ig-find-first-time`] | The first time a colony is played with the guide present, one message at the top left: "The D'thorga Guide explains every machine of ours. Open it from the bottom bar, or press Backslash on anything selected." Kept in the mod's settings, as what was read is, so it is said once for the player, not once a save | the guide's game component |
+| IG19 | **A way in from a selected thing** [O, card `ig-find-tab`] | No new tab [O]. The "?" on the main button (IG15) and the info card's button (IG7) are built sooner, with this slice, so every one of our complex machines shows a way in when selected | slice 3's rows, moved forward |
+| IG20 | **Said once** [O, card `ig-find-first-time`: one message, once] | The first time a colony is played with the guide present, one message at the top left: "The D'thorga Guide explains every machine of ours. Open it from the bottom bar, or press Backslash on anything selected." Kept in the mod's settings, as what was read is, so it is said once for the player, not once a save | the guide's game component |
 | IG21 | **Every "?" names the guide** | A window's "?" (IG16), the main button's "?" (IG15) and the info card's button (IG7) share one tip that names the D'thorga Guide and its key, so each use teaches where the rest is. The News window, each setup card and the first-steps letter get their "Read the guide" (IG8) with this slice | the kit's tip; the welcome kit's windows |
 
 **What the player can do with it**: find the guide without being told it exists. **What it stops**: nothing. **How it changes
@@ -183,12 +184,12 @@ Yes, with a switch to hide it (lean) · Yes, always shown · A small icon at the
 **The owner: "Yes, always shown"**, with: "If enough people complain about wanting the button to be hidden when we go public, we'll
 add a setting then XD". Against the lean: IG17 is always shown and IG18 is not built.
 
-**Waiting**:
+**The other two, answered the same day, each as leaned** [O]:
 
-| Card | Question | Options | Lean [A] |
+| Card | Question | Options | Answer [O] |
 | --- | --- | --- | --- |
-| `ig-find-first-time` | Should the game say once that the guide is there? | One message, once for the player · A line in the News window only · Nothing | One message: a button nobody has been told about is still easy to pass over |
-| `ig-find-tab` | When one of our things is selected, how is its page offered? | The "?" on its main button and the info card's button, built now · A "Guide" tab as well, as DMS Codex has · A tab instead of both | The "?" and the button: the owner chose the "?" already (card `gz-guide`), and a tab on every one of our things is one more tab among many mods' |
+| `ig-find-first-time` | Should the game say once that the guide is there? | One message, once for the player (lean) · A line in the News window only · Nothing | **One message, once** |
+| `ig-find-tab` | When one of our things is selected, how is its page offered? | The "?" on its main button and the info card's button, built now (lean) · A "Guide" tab as well, as DMS Codex has · A tab instead of both | **The "?" and the info card's button, built now**: IG15 and IG7 move forward from slice 3 into this slice |
 
 ## The owner's answers (15 Dec 2026, by card)
 
