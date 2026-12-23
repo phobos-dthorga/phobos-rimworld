@@ -180,29 +180,35 @@
     },
     {
       "id": "sp-s5",
-      "name": "The kit stays running: a small pool of kit workers answers readings, on a form the kit already has",
+      "name": "The kit, ready before it is asked: runs begun beforehand and used once, and the kit's compiled files kept",
       "state": "firm",
       "go": "waits",
       "after": ["sp-s1"],
-      "rows": ["SP7"],
+      "rows": ["SP7", "SP20", "SP21", "SP22", "SP23", "SP24", "SP25", "SP26"],
       "pieces": [
         {
           "id": "sp-s5.1",
-          "name": "The kit's part: a worker that stays up and answers reads-only commands a line at a time",
-          "rows": ["SP7"],
+          "name": "The kit's part: a run that waits for its words, answers once and ends; its compiled files written where it is told",
+          "rows": ["SP20", "SP25", "SP26"],
           "touches": [
-            {"repository": "phobos-modkit", "path": "python/phobos_modkit/"},
-            {"repository": "phobos-modkit", "path": "docs/"}
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/__main__.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/ready.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/cleanup.py"},
+            {"repository": "phobos-modkit", "path": "docs/architecture.md"}
           ]
         },
         {
           "id": "sp-s5.2",
-          "name": "Companion's part: the pool, its recycling, stopping it before an update, and one run at a time when it fails",
-          "rows": ["SP7"],
+          "name": "Companion's part, after sp-s5.1 and the new pin: three ready runs for readings only, ended before an update, and an ordinary run when one fails",
+          "rows": ["SP21", "SP22", "SP23", "SP24", "SP25", "SP26"],
           "touches": [
-            {"repository": "phobos-companion", "path": "src-tauri/core/src/serve.rs"},
+            {"repository": "phobos-companion", "path": "src-tauri/core/src/ready.rs"},
             {"repository": "phobos-companion", "path": "src-tauri/core/src/kit.rs"},
-            {"repository": "phobos-companion", "path": "src-tauri/core/src/lanes.rs"}
+            {"repository": "phobos-companion", "path": "src-tauri/core/src/watched.rs"},
+            {"repository": "phobos-companion", "path": "src-tauri/core/src/at_work.rs"},
+            {"repository": "phobos-companion", "path": "src-tauri/core/src/page_times.rs"},
+            {"repository": "phobos-companion", "path": "src-tauri/src/lib.rs"},
+            {"repository": "phobos-companion", "path": "docs/architecture.md"}
           ]
         }
       ]

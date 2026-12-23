@@ -12,6 +12,9 @@ three cards are answered, and it has the owner's go (23 Dec 2026, all six pieces
 eleven cards on 22 Dec 2026**, each as the agent leaned ([the answers](#the-cards)). First come `sp-s1.1` (a writer in Phobos
 Scope) and `sp-s2.1` (the page rules), side by side.
 
+**`sp-s5` is planned (23 Dec 2026, rows SP20 to SP26, [in full](#sp7-the-kit-ready-before-it-is-asked-planned-23-dec-2026)), not built**: it waits on
+its card, `sp-ready-form`, and on the owner's go.
+
 This is about **how fast D'thorga Companion itself is**. How fast the *game* runs is Companion's Performance page
 (phobos-companion's `docs/performance.md`) and [performance savings](performance-savings.md).
 
@@ -103,7 +106,7 @@ switch today; Companion's gate has no speed or size check; reading ahead does no
 | SP17 | **Code guards read only the files that changed, and walk the folders once** [A] | `sp-s3.4` |
 | SP18 | **The host's part** [A]: more pages show their last answer at once, held to the kit that made it; the same question is never run twice; an unchanged one is answered from memory | `sp-s3.5` |
 | SP19 | **The game stops noting what it has shown often enough** [O], in D'thorga Framework | `sp-s3.6` |
-| SP7 | **The kit stays running** [A]: readings answered by kit workers that stay up, on one of the three forms the kit has (F4), never a fourth. **A small pool, as many as the queue's lanes**: one Python answers one at a time, and readings run side by side today (7 Dec: four together 14.9 s, one after another 33 s [C]). Each worker is restarted when the kit's files change, recycled after a while, stopped before Companion updates, and a reading falls back to a run of its own when a worker fails. **A worker keeps the reading watchdog's time limit** (Companion 0.205.0, which gives every read-only run one): past it, the worker is ended, its turn freed and another started | `sp-s5` |
+| SP7 | **The kit, ready before it is asked** [A]. **Changed 23 Dec 2026**: it was a pool of workers that stay up, on one of the kit's three forms (F4). Timed, that saves about 0.1 to 0.2 s of a small reading and brings a danger of wrong answers, so the agent now leans to runs begun beforehand and used once. [In full](#sp7-the-kit-ready-before-it-is-asked-planned-23-dec-2026), as SP20 to SP26 | `sp-s5` |
 | SP8 | **Start-up** [A]: a page's script loaded when it is first opened, then quietly ahead; the manifest's key checked at most every few seconds (F6) | `sp-s6` |
 | SP9 | **Long lists** [A]: rows drawn only when in view, on pages SP1 shows slow to draw rather than slow to read | `sp-s7`, a sketch |
 | SP10 | **A budget in Companion's gate** [A]: the start file's size, and page-ready time on fixtures. **It warns first, and refuses a commit once the figures are steady** [O] | `sp-s8`, a sketch |
@@ -111,8 +114,8 @@ switch today; Companion's gate has no speed or size check; reading ahead does no
 | SP12 | **Quiet while playing** [A]: while a game runs, reading ahead and quiet checks slow down: **one reading at a time and longer pauses, as a setting that starts on** [O] | `sp-s10`, a sketch |
 | SP13 | **Let go early when memory runs short** [A]: pages hold very different amounts (a 3D globe against a list), so the count is a ceiling, not a promise. The status bar's own reading of Companion's memory (`src-tauri/core/src/activity.rs` [C]) lets kept pages go before the PC is short | `sp-s2.2` |
 
-**Estimated gains [A], none measured:** SP4, going back is instant. SP7, about 0.3 s off every kit run, the largest gain in the
-structure and the most work. SP8 may be small on Windows, since WebView2 keeps compiled script.
+**Estimated gains [A], none measured:** SP4, going back is instant. SP7, about 0.1 to 0.2 s off a small kit run (timed 23 Dec 2026; this
+said 0.3 s, and the largest gain in the structure, which it is not). SP8 may be small on Windows, since WebView2 keeps compiled script.
 
 ### SP1 and SP2, as built (Companion 0.208.0)
 
@@ -127,7 +130,7 @@ and `docs/design-record.md`; this is what the other slices need to know.
 - **`page_times::usual` is the one source of how long a reading usually takes**, for the reading watchdog too.
 - **For `sp-s2.2`: what a kept page costs in memory** is the page's window memory above the lightest page's. That is the whole window's
   working memory, so earlier pages are in it: trust it over many openings, never one.
-- **For `sp-s5.2`: a kit worker's answers must be told to `page_times`** (`run`, `wait`, `answered`), as `kit::run_with_input` does, or
+- **For `sp-s5.2`: a ready run's answers must be told to `page_times`** (`run`, `wait`, `answered`), as `kit::run_with_input` does, or
   a page looks as if it asked nothing.
 - **For `sp-s6`: the program's start is a row of its own**, never mixed with a page's usual opening.
 - **For `sp-s8`: the figures for its budget** can come from the same captures.
@@ -221,7 +224,7 @@ least twice, and the times are those of runs beside two others, as Companion's q
 
 | Reading | Time | Where it goes |
 | --- | --- | --- |
-| `claims list`, `decisions list`, `picks list` | 0.2 to 0.3 s | Nothing to keep: `sp-s5` takes most of what is left |
+| `claims list`, `decisions list`, `picks list` | 0.2 to 0.3 s | Nothing to keep: `sp-s5` takes about half of what is left |
 | `design-progress list`, `changes list` | 1.0 s, 1.2 s | Already keep their git answers |
 | `design-progress plan`, `words list` | 2.6 s, 4.5 s | Not looked into |
 | `test-pass report` (Tests) | 34 to 42 s | The game's seen-in-play log: **256 MB, 996,569 notes**, read and judged whole every time. The saves' notes, kept since 1.147.1, are quick |
@@ -326,7 +329,7 @@ alone and may go at any time. `sp-s3.5` comes last, with the new pin. By time sa
 
 | Beside | What it means |
 | --- | --- |
-| `sp-s5` (the kit stays running) | Saves the start of each run, about 0.2 s of a small reading and nothing much of these four. **`sp-s3` first** is the bigger gain [A]. A worker that stays up must ask the kept answers each time, never hold its own copy |
+| `sp-s5` (the kit, ready before it is asked) | Saves the start of each run, 0.1 to 0.2 s of a small reading and nothing much of these four. **`sp-s3` first** is the bigger gain [A]. A worker that stays up must ask the kept answers each time, never hold its own copy |
 | `sp-s8` (the budget) | These four readings are its first figures |
 | Checking and accepting tests by itself | The owner's own words with the answer on the log [O], **taken up by a session of its own**, not here. It would read the tallies SP14 keeps, so what it needs from them is agreed before `sp-s3.1` is built |
 | Clean up | The kit's cache is already listed there. Nothing kept here is a record: deleting it only makes the next reading slow |
@@ -346,6 +349,86 @@ looks right**. So each piece has its proof above as a test, and each command can
 
 **Agent choices, owner to revise [A]:** the four pieces and their order; tallies rather than notes; ten things a session, and which keys; `settingsInputs` as a repository's
 own line; no gain promised as a figure until each piece is timed as built.
+
+### SP7. The kit, ready before it is asked (planned 23 Dec 2026)
+
+**Nothing of this is built, and `sp-s5` has no go.** One card waits: `sp-ready-form`. Everything marked [C] was read or timed on 23 Dec 2026.
+
+**The answer first:** a kit worker that stays up would save **about 0.1 to 0.2 s of each small reading, not the 0.3 s this record gave**, and
+nothing worth seeing of a slow page. Nearly all of that can be had more safely by **a run begun beforehand and used once** (a *ready run*):
+Python started and the kit's opening read, waiting for its question. It answers one, as any run does, and ends. The agent leans to it.
+
+#### What was timed for it [C]
+
+The installed kit and its own Python, with RimWorld and other sessions running, so other days will differ. Middle figures of 3 to 5 runs; the
+staying worker's are its later answers, after its first.
+
+| Reading | A run as now | Begun beforehand, used once | A worker that stays up |
+| --- | --- | --- | --- |
+| `claims list` | 0.25 s | 0.06 s | under 0.01 s |
+| `decisions list` | 0.24 s | 0.06 s | 0.01 s |
+| `settings list` | 0.48 s | 0.24 s | 0.02 s |
+| `manifest` | 1.4 s | 0.83 s | 0.08 s |
+| `design-progress list` | 0.8 s | not timed | 0.7 s |
+
+- **Python itself starts in 0.03 s.** The rest is reading the kit's own code.
+- **In an earlier look the same day the small ones took 0.12 to 0.16 s**, so what a ready run saves of them is 0.1 to 0.2 s.
+- **Where it shows:** pages of one small reading (Decisions and Picks open in 0.2 to 0.3 s by the owner's own captures) and Home, which makes 13 runs.
+  **Where it does not:** the Mod list, 17 s, is all work.
+- **The kit is compiled again in every run for each file whose compiled form is missing.** Companion tells Python to write none
+  (`PYTHONDONTWRITEBYTECODE`, `kit.rs`). The installed kit had 79 for its 247 files. With none, `manifest` took 2.4 s against 1.4 s and
+  `settings list` 0.78 s against 0.48 s; the smallest readings showed no difference. SP25 mends this.
+
+#### Why once, and not again and again
+
+| | Begun beforehand, used once | A worker that stays up |
+| --- | --- | --- |
+| Something left over from the last question | Cannot happen: it has had none | Must be kept out for ever, in every module still to be written. Three such stores exist today (two in `games/rimworld/mod_list.py`, one in `safe_copies.py`) [C] |
+| The kit's programs that take the worker's own input or output | As now | 23 of the kit's 36 direct starts name no input of their own, so a program they start could eat the next question; 6 write to the kit's own output [C] |
+| Ending one that is stuck, Stop it, closing | The same code as now: a process for each reading | A second way for each |
+| Memory | Goes back after each answer | Grew from 12 to 43 MB over nine kinds of reading [C]; needs recycling |
+| What is saved | Most of the start | All of the start, and what each command reads of the kit |
+
+A wrong answer that looks right is the worst thing this could bring, for a tenth of a second more.
+
+**It is not a fourth serving form**, which SP7 ruled out: it answers no protocol. It is the ordinary command line, told its words late. The three
+forms there are do not fit: `serve` reports hold one thing for one page, and the editors' and the reports server each start a run of
+their own for a report or answer other questions [C].
+
+#### The rows
+
+| Row | What | Piece |
+| --- | --- | --- |
+| SP20 | **The kit's part: a run that waits for its words** [A]. The kit's entry (`__main__.py`) started with a switch reads its opening and what every report uses, then waits for one line, a JSON list of the words an ordinary run is given. It closes its input, runs them by the same `main`, prints the same answer and ends with the same code. Its input ending first ends it, so none outlives Companion. A switch and not a command: it is no report, so the manifest does not list it | `sp-s5.1` |
+| SP21 | **Who is given one** [A]: only a run the manifest says reads (`only_reads`, as now), with no input of its own and not a plugin's. What writes, builds or is the owner's to press always starts afresh. The manifest itself is always an ordinary run | `sp-s5.2` |
+| SP22 | **Three ready** [A], as many as the slow readings' turns. Begun once the first page is ready, so they never join the start's rush (the `sp-s6` session's point: its SP27 has the manifest in almost at once); one taken is replaced at once. When none is ready, an ordinary run starts and nobody waits. **All are ended** when Companion closes and **before an update installs** (Windows will not write over a Python that is running, and the installer would ask the person about it), when games' own tools come or go, and when memory runs short (SP13). One older than an hour is replaced. About 12 MB each [C] | `sp-s5.2` |
+| SP23 | **Never an old kit** [A]. Companion notes the kit's key (`kit_fingerprint`) before it begins a ready run, and looks again before giving it its words: if the key moved, the run is ended unasked and an ordinary one starts. The look takes about 1.4 ms (timed by the `sp-s6` session, 23 Dec 2026) [C], so it is made every time | `sp-s5.2` |
+| SP24 | **When one fails** [A]: gone before it was given its words, an ordinary run is started. Any other failure is the reading's own and is said as now, never tried twice. The watchdog, Stop it, the turn, progress and `page_times` follow it as they follow any run, timed from when it was given its words | `sp-s5.2` |
+| SP25 | **The kit's compiled files are kept** [A], in a folder of Companion's own and never in the kit's: `-X pycache_prefix`, which the installed Python was seen to honour [C]. The kit lets itself write there, while what it starts still writes none, so no repository gains any. The folder is left out of records and named on Clean up. It helps every run, a press too, and the first start after an update most | both |
+| SP26 | **Proof and figures** [A]. A test asks a set of reports both ways and holds the answers to be the same; others change the kit while a run waits, close its input early and start a program inside a reading. Each opening's capture counts the ready runs it used, so About's own figures show the gain | both |
+
+#### Beside the other slices
+
+- **`sp-s6` owns the kit's key and the manifest** (agreed between the two sessions, 23 Dec 2026): this slice asks the key as it finds it, and never
+  has a ready run answer the manifest. SP25 helps its start-up too, so whichever is
+  built first carries SP25. Both change `kit.rs`: one after the other, never side by side.
+- **`sp-s10`** (quiet while playing): a ready run waiting does no work, and no more runs are started than now.
+- **`mcp serve`** starts a run for each report, as Companion does, and could use the same switch later. Not planned here.
+- **Built in order**: the kit's piece, the new pin, then Companion's.
+
+| The four questions | Answer |
+| --- | --- |
+| What does it let the person do? | Open the small pages a little sooner, and see Home fill sooner |
+| What does it stop them doing? | Nothing |
+| How does it change the way they work? | Hardly at all: this is a small gain, said plainly |
+| What outside it notices? | Three more small Python processes in Task Manager; Clean up lists one more folder |
+
+**Risk: low (agent's grade)** for a run used once: each answer comes from a fresh process. For a worker that stays up it would be medium.
+
+**What a next game needs:** nothing.
+
+**Agent choices, owner to revise [A]:** used once and not again; three, and no setting for it; an hour; compiled files kept by
+Companion and not shipped in the installer.
 
 ### SP14 to SP17 and SP19, as built
 
@@ -449,7 +532,7 @@ What is easy to forget, and where each is caught.
 | --- | --- | --- |
 | G1 | Speed slips back version by version, unseen | SP2's trend, SP10's budget |
 | G2 | A kept answer outlives the kit that made it (F9) | SP6 |
-| G3 | One staying kit would be slower than today's side-by-side runs | SP7's pool |
+| G3 | One staying kit would be slower than today's side-by-side runs | SP22: three ready, and an ordinary run when none is |
 | G4 | Unsaved work and running jobs on a hidden page; the owner's PC has sudden power cuts | SP3's third rule; SP11 |
 | G5 | RAM is not counted in pages | SP13 |
 | G6 | Background readings while a game runs | SP12 |

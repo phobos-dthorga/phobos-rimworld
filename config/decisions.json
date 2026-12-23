@@ -31,6 +31,40 @@
       "why": "The gain is large and measured for the C-27J; the Osprey's main sounds are already real recordings",
       "from": "docs/development/sound-lora-pilot.md",
       "asked": "2026-12-21"
+    },
+    {
+      "id": "sp-ready-form",
+      "question": "How should D'thorga Companion save the time its tool kit takes to start for each small reading?",
+      "context": "Every reading starts the kit afresh. Timed on your PC on 23 Dec 2026, that costs about 0.1 to 0.2 s of a small reading, less than the 0.3 s first thought. Decisions, Picks and Home would open a little sooner; slow pages such as Mod list would not change. Choosing here does not start the work: that waits for your go.",
+      "options": [
+        {
+          "id": "used-once",
+          "label": "Three started ahead, each used once",
+          "detail": "Saves most of that time. Each answer still comes from a fresh start, so nothing can be left over from the last one. About 12 MB of memory each"
+        },
+        {
+          "id": "stays-up",
+          "label": "Three that stay up and answer again and again",
+          "detail": "Saves all of it, about 0.05 s more on a small reading. Something left over from one answer could make a later one wrong while looking right; more work to build and to keep safe"
+        },
+        {
+          "id": "compiled-only",
+          "label": "Only keep the kit's compiled files",
+          "detail": "The smallest job. Helps the first readings after an update, some by up to a second, and hardly changes the small ones"
+        },
+        {
+          "id": "leave",
+          "label": "Leave it as it is",
+          "detail": "Nothing is built; the time goes to other slices"
+        }
+      ],
+      "lean": "used-once",
+      "why": "It gets most of the gain with none of that danger, and a stuck reading is stopped the same way as now. The compiled files are kept with it. The gain is small, so leaving it is a fair answer too",
+      "from": "docs/development/companion-speed.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "sp-s5"
+      ]
     }
   ]
 }
