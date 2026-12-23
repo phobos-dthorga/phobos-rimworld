@@ -83,7 +83,7 @@ internal sealed class VehicleSystemsGizmos
         // as well as the Dashboard's button and its own tab: opens or closes this vehicle's page.
         if (Window_PhobosVehicleSchematic.PageFor(comp) != null)
         {
-            yield return new Command_Toggle
+            yield return new Phobos.Framework.Guide.Command_PhobosGuidedToggle(comp.Vehicle.def, "vehicle-systems")
             {
                 defaultLabel = "PhobosVehicleSystems_ButtonSchematic".Translate(),
                 defaultDesc = "PhobosVehicleSystems_ButtonSchematicDesc".Translate(),

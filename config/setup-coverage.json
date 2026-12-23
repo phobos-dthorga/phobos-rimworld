@@ -255,6 +255,7 @@
   "notASetting": {
     "PhobosFramework_CorrespondenceSwitches": "What the mod remembers for the player (pages seen, answers given, or lists edited on its own settings page), never one choice to ask. Agent's choice of 18 Dec 2026, for the owner to revise.",
     "PhobosFramework_GuideRead": "What the mod remembers for the player (pages seen, answers given, or lists edited on its own settings page), never one choice to ask. Agent's choice of 18 Dec 2026, for the owner to revise.",
+    "PhobosFramework_GuideSaid": "Whether the player has been told once that the guide is there: what the mod remembers for the player, never one choice to ask. Agent's choice of 23 Dec 2026, for the owner to revise.",
     "PhobosFramework_NewsSeen": "What the mod remembers for the player (pages seen, answers given, or lists edited on its own settings page), never one choice to ask. Agent's choice of 18 Dec 2026, for the owner to revise.",
     "PhobosFramework_SetupAnswers": "What the mod remembers for the player (pages seen, answers given, or lists edited on its own settings page), never one choice to ask. Agent's choice of 18 Dec 2026, for the owner to revise.",
     "PhobosFramework_SetupSeen": "What the mod remembers for the player (pages seen, answers given, or lists edited on its own settings page), never one choice to ask. Agent's choice of 18 Dec 2026, for the owner to revise.",

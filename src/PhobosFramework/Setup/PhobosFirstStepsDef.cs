@@ -110,7 +110,15 @@ public static class FirstSteps
         List<string> lines = Lines();
         if (lines.Count == 0) return;
         string text = "PhobosFramework_FirstStepsText".Translate() + "\n\n" + string.Join("\n\n", lines.Select(l => "- " + l));
-        Find.LetterStack.ReceiveLetter("PhobosFramework_FirstStepsLabel".Translate(), text, LetterDefOf.NeutralEvent);
+        // Framework 0.870.0 (IG8): the game's own neutral letter in every way but one more answer, which opens the guide.
+        Find.LetterStack.ReceiveLetter(new Guide.ChoiceLetter_PhobosFirstSteps
+        {
+            def = LetterDefOf.NeutralEvent,
+            ID = Find.UniqueIDsManager.GetNextLetterID(),
+            Label = "PhobosFramework_FirstStepsLabel".Translate(),
+            title = "PhobosFramework_FirstStepsLabel".Translate(),
+            Text = text,
+        });
         if (Seen.Wants("framework.first-steps-letter"))
             Seen.Note("framework.first-steps-letter", what: lines.Count + " steps", values: new[] { new KeyValuePair<string, double>("steps", lines.Count) });
     }

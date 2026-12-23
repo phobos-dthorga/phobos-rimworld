@@ -4,6 +4,34 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.870.0] - 2026-12-23 - Draft
+
+The in-game guide made easy to find (IG17, IG19, IG20 and IG21, with IG7, IG8 and IG15; docs/development/in-game-guide.md), on the owner's go and card answers of
+23 Dec 2026. The words players read, and which machines carry the "?", are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **The D'thorga Guide has a button on the bottom bar.** It opens at whatever you have selected, or at the list of pages, and closes the guide when pressed again.
+- **A small "?" on a machine's main button opens its page**: the chemistry plants, the transformer, computers, and any vehicle with a systems page.
+- **A Guide button on the info card** of anything the guide has a page for.
+- **One message, once, says the guide is there** and which key opens it. You will not see it again in another colony.
+- **Read the guide** in the news window, on each mod's setup card and in the first-steps letter.
+
+### Changed
+
+- **Every "?" and Guide button has the same tip**, which names the guide's key as you have set it.
+- **More things open their own page**: the chemistry plants, the transformer, the Fossor excavator and the X-1 test hull.
+
+### For modders
+
+- **Command_PhobosGuided and Command_PhobosGuidedToggle** are the game's own buttons with the guide's "?" in the corner; give them the machine's Def. With no
+  page that covers it, nothing is drawn.
+- **CompPhobosComputerJobs.MainButton** makes a computer's main button, so whoever uses the computers kit alone can give its own.
+
+### Save compatibility
+
+- Safe to update mid-game. What was said is kept in the mod's settings. A first-steps letter still on screen, or in the history, holds a class of this mod.
+
 ## [0.869.0] - 2026-12-23 - Draft
 
 The pieces launch control needed to be read easily, for every window (slice lc-s10, all of it: slice lc-s10.1, slice lc-s10.2 and slice lc-s10.3; docs/development/launch-control.md, Part H; IG16 in

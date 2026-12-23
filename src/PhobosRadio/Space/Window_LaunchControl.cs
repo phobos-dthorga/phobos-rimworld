@@ -108,8 +108,9 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
 
     string[] StepLabels => stepLabels ??= StepKeys.Select(static key => key.Translate().Resolve()).ToArray();
 
-    /// <summary>The button that opens it: on a launch point, a satellite and the passes window. Players read "Launch control".</summary>
-    public static Command_Action Button() => new()
+    /// <summary>The button that opens it: on a launch point, a satellite and the passes window. Players read "Launch control". With
+    /// <paramref name="guide"/>, the building whose main button it is, its corner opens that building's page of the guide.</summary>
+    public static Command_Action Button(Def? guide = null) => new Phobos.Framework.Guide.Command_PhobosGuided(guide)
     {
         defaultLabel = "PhobosLaunchCtl_ButtonLabel".Translate(),
         defaultDesc = "PhobosLaunchCtl_ButtonDesc".Translate(),

@@ -11,6 +11,6 @@ public class CompLaunchControl : ThingComp
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
-        if (parent.Faction == Faction.OfPlayer) yield return UI.Window_LaunchControl.Button();
+        if (parent.Faction == Faction.OfPlayer) yield return UI.Window_LaunchControl.Button(parent.def);
     }
 }

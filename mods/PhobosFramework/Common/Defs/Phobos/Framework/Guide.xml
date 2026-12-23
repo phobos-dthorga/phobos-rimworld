@@ -13,4 +13,15 @@
     <category>Game</category>
     <defaultKeyCodeA>Backslash</defaultKeyCodeA>
   </KeyBindingDef>
+
+  <!-- On the bottom bar, always shown (Framework 0.870.0; IG17): no icon, as the bar would show that in place of its name. It opens the guide's
+       window and has no tab of its own; its key's line is put under the description in the game, with the key as bound. -->
+  <MainButtonDef>
+    <defName>PhobosGuide_Button</defName>
+    <label>D'thorga Guide</label>
+    <description>Every D'thorga mod you have, explained: what each machine does, its figures and what to watch out for, with a search across it all.</description>
+    <workerClass>Phobos.Framework.Guide.MainButtonWorker_PhobosGuide</workerClass>
+    <order>68</order>
+    <validWithoutMap>true</validWithoutMap>
+  </MainButtonDef>
 </Defs>

@@ -172,6 +172,14 @@ public sealed class Window_PhobosNews : KitDialog
             if (KitButtons.Act(all, "PhobosNews_All".Translate(), null, "PhobosNews_AllDesc".Translate())) ListAll();
             left = all.xMax + Gap;
         }
+        // Framework 0.870.0 (IG8): the guide, at the first page of the mod this news is about.
+        if (Guide.ModGuide.Pages.Count > 0)
+        {
+            var guide = new Rect(left, foot.y, FootButtonWidth, foot.height);
+            Guide.GuideMark.TipOn(guide);
+            if (KitButtons.Act(guide, "PhobosGuide_Read".Translate(), null)) Guide.ModGuide.Open(Guide.ModGuide.FirstPageOf(pages[at].modContentPack)?.page, from: "news");
+            left = guide.xMax + Gap;
+        }
         using (new TextBlock(GameFont.Small, TextAnchor.MiddleCenter, KitColours.Quiet))
             Widgets.Label(new Rect(left, foot.y, back.x - Gap - left, foot.height),
                 "PhobosNews_PageOf".Translate((at + 1).Named("PAGE"), pages.Count.Named("COUNT")));

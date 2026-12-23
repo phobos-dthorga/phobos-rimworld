@@ -851,7 +851,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
             };
         }
         // A holder has nothing at work to look into; a tank has its readings and its hatch's levels.
-        if (Props.plant!.plant.devices.Count > 0 || Props.plant.plant.readings.Count > 0 || TwoWay != null) yield return new Command_Action
+        if (Props.plant!.plant.devices.Count > 0 || Props.plant.plant.readings.Count > 0 || TwoWay != null) yield return new Phobos.Framework.Guide.Command_PhobosGuided(parent.def)
         {
             defaultLabel = "PhobosPlant_Button".Translate(),
             defaultDesc = "PhobosPlant_ButtonDesc".Translate(),

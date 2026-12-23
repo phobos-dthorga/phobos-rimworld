@@ -77,3 +77,4 @@ They work while the mouse is over the panel. The line at its foot says which one
 | **When** | Enter plans it |
 
 <!-- guide covers: window LaunchControl at the-screen-from-top-to-bottom -->
+<!-- guide covers: PhobosRadio_StrikeSilo, PhobosRadio_InterceptorSilo at the-screen-from-top-to-bottom -->

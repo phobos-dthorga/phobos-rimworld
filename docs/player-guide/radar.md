@@ -496,3 +496,4 @@ InterRim Ballistic Missile's enemy missiles and Combat Extended's long-range she
 
 <!-- guide covers: PhobosRadio_Radar* -->
 <!-- guide covers: PhobosRadio_FireControl*, PhobosRadio_Launcher*, PhobosRadio_Missile* at missile-batteries -->
+<!-- guide covers: PhobosRadio_BarrageJammer*, PhobosRadio_BandJammer*, PhobosRadio_JammerConsole at jammers-you-build -->

@@ -118,6 +118,9 @@ public class CompProperties_PhobosComputerJobs : CompProperties
 /// </summary>
 public class CompPhobosComputerJobs : ThingComp
 {
+    /// <summary>Makes a computer's main button, from its Def (Framework 0.870.0): the game's plain one, unless whoever uses the kit gives its own.</summary>
+    public static Func<Def, Command_Action> MainButton = static _ => new Command_Action();
+
     List<ComputerJob> jobs = new();
     bool helpResearch;
     long standingAt;
@@ -398,15 +401,13 @@ public class CompPhobosComputerJobs : ThingComp
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
         if (parent.Faction != Faction.OfPlayer) yield break;
         var offers = ComputerJobKinds.Queued.SelectMany(kind => kind.Worker.Offers(this)).ToList();
-        var add = new Command_Action
-        {
-            defaultLabel = "PhobosComputing_JobAdd".Translate(),
-            defaultDesc = "PhobosComputing_JobAddDesc".Translate(),
-            icon = parent.def.uiIcon,
-            action = () => Find.WindowStack.Add(new FloatMenu(offers.Select(offer => offer.Refusal == null
-                ? new FloatMenuOption(offer.Label, () => Add(offer.Make()))
-                : new FloatMenuOption(offer.Label + " (" + offer.Refusal + ")", null)).ToList())),
-        };
+        Command_Action add = MainButton(parent.def);
+        add.defaultLabel = "PhobosComputing_JobAdd".Translate();
+        add.defaultDesc = "PhobosComputing_JobAddDesc".Translate();
+        add.icon = parent.def.uiIcon;
+        add.action = () => Find.WindowStack.Add(new FloatMenu(offers.Select(offer => offer.Refusal == null
+            ? new FloatMenuOption(offer.Label, () => Add(offer.Make()))
+            : new FloatMenuOption(offer.Label + " (" + offer.Refusal + ")", null)).ToList()));
         if (offers.Count == 0) add.Disable("PhobosComputing_JobAddNone".Translate());
         yield return add;
         if (jobs.Count > 0)

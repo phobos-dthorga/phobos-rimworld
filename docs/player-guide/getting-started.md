@@ -18,6 +18,8 @@ Install the mods, pick the settings that are hard to change later, and know how 
 - **Finish or cancel any vehicle or depot bay under construction before you update.** What they are built from can change
   between versions; a frame keeps what was already delivered and then asks for the new list.
 - **The install script never edits your mod list.** Switch the mods on yourself in the game's Mods menu or in RimSort.
+- **This guide is in the game too**, as the **D'thorga Guide** on the bottom bar. Select one of our things and press **Backslash**, press the **?** on its main
+  button, or press **Guide** on its info card, and it opens at the right page.
 
 ## Installing
 

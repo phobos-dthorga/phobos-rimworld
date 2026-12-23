@@ -152,7 +152,7 @@ public class CompPhobosTransformer : CompPowerTrader
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
         if (parent.Faction != Faction.OfPlayer || WorldComponent_PhobosPowerLines.Current is not { } lines) yield break;
-        yield return new Command_Action
+        yield return new Phobos.Framework.Guide.Command_PhobosGuided(parent.def)
         {
             defaultLabel = ModeLabel(mode),
             defaultDesc = "PhobosLine_ModeDesc".Translate(),

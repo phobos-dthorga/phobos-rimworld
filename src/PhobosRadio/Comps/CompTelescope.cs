@@ -182,13 +182,13 @@ public class CompTelescope : ThingComp, ITelescope, ISkyAim
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
         if (!parent.Spawned || parent.Faction is not { IsPlayer: true }) yield break;
-        yield return OpenButton(this);
+        yield return OpenButton(this, parent.def);
         yield return RadarButton(this, Props.radarDraw);
         if (!DebugSettings.ShowDevGizmos) yield break;
         foreach (Gizmo gizmo in Debug.TelescopeActions.Gizmos(this)) yield return gizmo;
     }
 
-    internal static Command_Action OpenButton(ITelescope telescope) => new()
+    internal static Command_Action OpenButton(ITelescope telescope, Def? guide = null) => new Phobos.Framework.Guide.Command_PhobosGuided(guide)
     {
         defaultLabel = "PhobosRadioTelescope_Open".Translate(),
         defaultDesc = "PhobosRadioTelescope_OpenDesc".Translate(),

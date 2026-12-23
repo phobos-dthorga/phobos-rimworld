@@ -1,7 +1,7 @@
 # Fewer buttons on the bar: folding and merging our gizmos (15 Dec 2026)
 
-**Status (15 Dec 2026):** design only; nothing is built. The owner answered all eight cards the same day ([below](#the-owners-answers-15-dec-2026-by-card));
-the build waits for the owner's go.
+**Status (23 Dec 2026):** only GB7, the guide's "?" in a main button's corner, is built (Framework 0.870.0); the rest is not. The owner answered all eight cards the same day ([below](#the-owners-answers-15-dec-2026-by-card));
+the rest waits for the owner's go.
 
 Asked for by the owner on 15 Dec 2026, answering card `ig-gizmo` of the in-game guide ([in-game-guide.md](in-game-guide.md), IG15):
 "some method of either hiding gizmos under other gizmos, merging gizmos of similar functionality together with minimal loss of
@@ -187,7 +187,7 @@ computer jobs, tape playing, camp sides and the waste trailer's "empty at". **No
 | GB4 | Pins and the one setting | 1 |
 | GB5 | The corner mark | 2 |
 | GB6 | `shrinkable` always on, for folders and pinned buttons | 1 |
-| GB7 | The Guide in the corner | with in-game guide slice 3 |
+| GB7 | The Guide in the corner | **built** in Framework 0.870.0, at the top left ([as built](in-game-guide.md#easy-to-find-as-built)) |
 | GB8 | Family data, and a kit report of crowded things | 3 |
 
 ## Slices

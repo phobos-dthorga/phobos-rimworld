@@ -114,7 +114,6 @@
   <PhobosKit_StepFirst>This is the first step.</PhobosKit_StepFirst>
   <PhobosKit_KeyMore>+{COUNT}</PhobosKit_KeyMore>
   <PhobosKit_LanesNow>now</PhobosKit_LanesNow>
-  <PhobosKit_GuideMarkTip>Opens the D'thorga Guide at this screen.</PhobosKit_GuideMarkTip>
   <!-- The restart prompt (KitRestart), shared by the settings window and the setup wizard. -->
   <PhobosKit_RestartAtMenu>These changes take effect when the game next starts:\n\n{SETTINGS}\n\nRestart the game now?</PhobosKit_RestartAtMenu>
   <PhobosKit_RestartInGame>These changes take effect when the game next starts:\n\n{SETTINGS}\n\nSave your game and restart it when it suits you. Until then, the game carries on as before.</PhobosKit_RestartInGame>

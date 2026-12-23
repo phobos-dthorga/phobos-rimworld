@@ -21,6 +21,7 @@ public static class ModGuide
     static List<GuideCover>? covers;
     static Dictionary<string, List<ThingDef>>? thingsOfPage;
     static readonly Dictionary<PhobosGuideDef, string> words = new();
+    static readonly Dictionary<Def, GuidePlace?> places = new();
 
     // The pages and what is worked out from them are kept by Def: after a change of language the Defs are new, so all of it is let go (G11).
     static ModGuide() => Defs.DefReloads.Cleared += Forget;
@@ -32,6 +33,7 @@ public static class ModGuide
         covers = null;
         thingsOfPage = null;
         words.Clear();
+        places.Clear();
     }
 
     static Dictionary<string, string> Read => FrameworkMod.Settings.guideRead;
@@ -56,6 +58,20 @@ public static class ModGuide
 
     /// <summary>Where the guide opens for a Def, or null when no page covers it.</summary>
     public static GuidePlace? PlaceFor(Def def) => GuideRule.PlaceFor(Covers, def.defName);
+
+    /// <summary>
+    /// <see cref="PlaceFor"/>, worked out once for each Def and kept (Framework 0.870.0), for what is drawn every frame: a machine's main button and
+    /// the info card. Null for no Def, or one no page covers.
+    /// </summary>
+    public static GuidePlace? PlaceOf(Def? def)
+    {
+        if (def == null) return null;
+        if (!places.TryGetValue(def, out GuidePlace? place)) places[def] = place = PlaceFor(def);
+        return place;
+    }
+
+    /// <summary>The first page a mod brings, in the guide's order, or null when it brings none.</summary>
+    public static PhobosGuideDef? FirstPageOf(ModContentPack? mod) => mod == null ? null : Pages.FirstOrDefault(p => p.modContentPack == mod);
 
     /// <summary>How a covers line names a window: "window " and the name the window gives (IG16).</summary>
     public const string WindowPrefix = "window ";
@@ -142,29 +158,58 @@ public static class ModGuide
         return words[page] = Tags.Replace(string.Join(" ", all), "");
     }
 
-    /// <summary>Opens the guide at a page and section, or at its list with no page.</summary>
-    public static void Open(string? page = null, string? section = null, string? notice = null) =>
+    /// <summary>
+    /// Opens the guide at a page and section, or at its list with no page. <paramref name="from"/> names the way in, for the seen-in-play note:
+    /// the bottom bar, a button's corner, the info card, the news, a setup card or the first-steps letter.
+    /// </summary>
+    public static void Open(string? page = null, string? section = null, string? notice = null, string? from = null, string? what = null)
+    {
         Kit.KitWindow.Open(new Window_PhobosGuide(Page(page), section, notice));
+        if (from != null && Seen.Wants("framework.guide-door", null, variant: from)) Seen.Note("framework.guide-door", null, what ?? page ?? "its list", from);
+    }
+
+    /// <summary>The bottom bar's button (IG17): closes the guide when it is open, else opens it as the key does.</summary>
+    public static void Toggle()
+    {
+        if (Find.WindowStack.TryRemove(typeof(Window_PhobosGuide))) return;
+        OpenForSelection("bar");
+    }
+
+    /// <summary>
+    /// Says once, for the player and not for each colony, that the guide is there (IG20). What was said is kept in the Framework's settings. A
+    /// game started for one of the tools' runs neither says it nor counts it as said.
+    /// </summary>
+    public static bool SayOnceWaiting => !FrameworkMod.Settings.guideSaid && !Runs.GameRuns.StartedForARun() && Pages.Count > 0;
+
+    /// <summary>The one message (IG20), and the note that it was said.</summary>
+    public static void SayOnce()
+    {
+        FrameworkMod.Settings.guideSaid = true;
+        LoadedModManager.GetMod<FrameworkMod>()?.WriteSettings();
+        string words = GuideMark.Key is { } key ? "PhobosGuide_SaidOnce".Translate(key.Named("KEY")) : "PhobosGuide_SaidOnceNoKey".Translate();
+        Messages.Message(words, MessageTypeDefOf.NeutralEvent);
+        Seen.Note("framework.guide-said-once");
+    }
 
     /// <summary>
     /// The guide key: opens the page of the thing selected, at its section. With nothing selected, the guide opens at its list; with something
     /// no page covers, the list says so, naming it.
     /// </summary>
-    public static void OpenForSelection()
+    public static void OpenForSelection(string? from = null)
     {
         Thing? thing = Find.Selector?.SingleSelectedThing ?? Find.Selector?.SelectedObjectsListForReading.OfType<Thing>().FirstOrDefault();
         if (thing == null)
         {
-            Open();
+            Open(from: from);
             return;
         }
         Def def = DefOf(thing);
         if (PlaceFor(def) is { } place && Page(place.Page) != null)
         {
-            Open(place.Page, place.Section);
+            Open(place.Page, place.Section, from: from, what: def.defName);
             return;
         }
-        Open(notice: "PhobosGuide_NotCovered".Translate(def.LabelCap.Named("THING")));
+        Open(notice: "PhobosGuide_NotCovered".Translate(def.LabelCap.Named("THING")), from: from, what: def.defName);
     }
 }
 

@@ -2,11 +2,10 @@
 
 **Status (15 Dec 2026):** slice 1 built (Framework 0.718.0, phobos-modkit 1.265.0): the covers lines on 15 pages (radio, radar,
 the vehicles, medical), the generator, the guide window, its key (Backslash since Framework 0.735.0; F1 clashed with the game's Work tab) and its marks. Slices 2 to 4 (the checks, more doors, "different
-from vanilla") wait for the owner's go. The owner answered all eight cards the same day (below). **Designed on 23 Dec 2026, not built:**
-IG16, [a window names its page](#a-window-names-its-page-23-dec-2026), with the owner's yes the same day; and IG17 to IG21,
-[the guide made easy to find](#easy-to-find-23-dec-2026), after the owner said they had not known the guide existed; the owner answered its three
-`ig-find-` cards the same day (the bottom-bar button always shown; one message, once; the "?" and the info card's button, no new
-tab), so it waits on a go alone.
+from vanilla") wait for the owner's go, but for the doors built sooner. The owner answered all eight cards the same day (below). **Built on 23 Dec 2026:**
+IG16, [a window names its page](#a-window-names-its-page-23-dec-2026) (Framework 0.869.0, with launch control's slice `lc-s10`); and
+[the guide made easy to find](#easy-to-find-23-dec-2026) (Framework 0.870.0, Signals and Society 0.548.0): IG17, IG19, IG20 and IG21, with IG7, IG8 and
+IG15 brought forward from slice 3. **Not built:** IG18, by the owner's choice; IG14, the Learning Helper lessons; and slices 2 and 4.
 
 ## Read this first
 
@@ -97,17 +96,19 @@ default; card `ig-how-much`): `tested-in-game.md`, and any page or paragraph abo
 1. **The guide itself**: IG1 to IG6, IG9, with covers lines on the pages that have the most complex machines first (radio, radar,
    vehicles, medical).
 2. **The checks**: IG11 to IG13 in phobos-modkit, and the Companion page for stale pages.
-3. **More doors**: IG7, IG8, IG14 (the owner's yes) and IG15, the Guide gizmo.
+3. **More doors**: IG14 (the owner's yes) is what is left; IG7, IG8 and IG15, the Guide gizmo, were built with slice 6.
 4. **Different from vanilla**: IG10, page by page as each is next touched.
 
-5. **A window names its page**: IG16 (below); the owner's yes of 23 Dec 2026 is given, and it is built with launch control's
-   slice `lc-s10`, its first user.
-6. **Easy to find**: IG17 to IG21 (below); its three `ig-find-` cards are answered; it waits on a go.
+5. **A window names its page**: IG16 (below); the owner's yes of 23 Dec 2026 is given. **Built** with launch control's
+   slice `lc-s10`, its first user (Framework 0.869.0).
+6. **Easy to find**: IG17, IG19, IG20 and IG21 (below), with IG7, IG8 and IG15. **Built** (Framework 0.870.0).
 
 ## A window names its page (23 Dec 2026)
 
 Proposed by the agent [A] from [launch control's Part H](launch-control.md#part-h-reading-the-screen-lc-s10-lc-s11-lc-s12), where the
-owner found a screen of ours hard to read and nothing on it could open its page. Not built. **The owner's answer to the card
+owner found a screen of ours hard to read and nothing on it could open its page. **Built in Framework 0.869.0**, with its first user, launch
+control (`docs/player-guide/reading-launch-control.md`): the covers line needed no change in phobos-modkit, `KitWindow.GuideName` names the window, and it is
+looked up once, as the window first draws. **Still open**: the coverage report does not list windows with no page yet (IG11 is slice 2). **The owner's answer to the card
 `ig-window-page`, 23 Dec 2026: "Yes, every window may"** [O] (the lean; the other options were "Only Launch control" and "No ? on
 windows").
 
@@ -124,15 +125,18 @@ report.
 
 ## Easy to find (23 Dec 2026)
 
-**Designed, not built.** Asked whether launch control should have a guide page, the owner answered (card `lc-read-help`, 23 Dec
+**Built in Framework 0.870.0** (Signals and Society 0.548.0 for its machines), on the owner's go of 23 Dec 2026: asked for the go, to build it in its own
+session after `lc-s10`, they said "Propose it as a new session, please" [O]. What differs from the design is in [as built](#easy-to-find-as-built).
+
+Asked whether launch control should have a guide page, the owner answered (card `lc-read-help`, 23 Dec
 2026): "Oh wow, there really is a Guide! I had no idea XD We gotta make it so much more obvious there's one than having to go all the
 way into the settings to find it. I quite like DMS Codex's approach to things when regarding this." [O]
 
 ### Easy to find: read this first
 
-- **The guide has two ways in today, and neither is seen** [code]. A key, Backslash (`Guide.xml`), which no screen names; and a
+- **The guide had two ways in, and neither was seen** [code, before this slice]. A key, Backslash (`Guide.xml`), which no screen names; and a
   button, "Open the D'thorga Guide", in the Framework's settings (`FrameworkMod.cs`). The owner had met neither.
-- **The doors of slice 3 are not built** (IG7, IG8, IG14, IG15), so the News window, the setup cards and the first-steps letter do
+- **The doors of slice 3 were not built** (IG7, IG8, IG14, IG15), so the News window, the setup cards and the first-steps letter did
   not open it either.
 - **The fix is a button that is always in view**, as DMS Mech Codex has, and one line that says so once.
 - **No setting is added** [O]. The agent leaned to a switch that hides the bottom-bar button; the owner chose the button always
@@ -174,6 +178,23 @@ play**: the guide is one click from anywhere, as the owner's other reference mod
 
 **What a next game needs**: the tip's words and the "said once" rule are game-free; the button is that game's own
 way of putting a button in view.
+
+### Easy to find: as built
+
+All [A], for the owner to revise.
+
+- **The "?" sits at the top left of a machine's main button**, not the right: a switch keeps its tick there. It works on a greyed button, takes no
+  tile, and is left off where a page does not cover the thing. A button squeezed small (GB6) has none.
+- **Which machines have it (IG15)**: the radio stations (Radio calls), a radar and the radar console (the scope), a fire-control radar (Hold fire), the
+  jammers and the jamming console, the telescopes, the satellite silo (Launch), the strike and interceptor silos (Launch control), the desktop and
+  server rack (Add a job), the chemistry plants (their panel), the transformer (its mode) and every vehicle with a systems page. **A vehicle no page
+  names, another author's too, opens the page on vehicle systems.** The generator hall has no main button of its own; the key and the info card open its page.
+- **New covers lines** give a page to the jammers, the chemistry plants, the transformer, the Fossor, the X-1 test hull and the two missile silos.
+- **The bottom bar's button has no icon**, as the bar would show that in place of the name. Pressed again, it closes the guide.
+- **The one message waits until nothing holds the game paused over the colony**, so the opening letter does not hide it. It is said in a running colony too.
+- **A setup card opens its own page**. The Framework's card names Getting started, which stays on the web: it opens the guide at its list, and keeps its web button.
+- **The first-steps letter stays** after Read the guide is pressed.
+- **Cost while closed**: the bar draws one more button, and the listener for the key looks at one flag. A thing's page is looked up once and kept.
 
 ### Easy to find: the cards
 

@@ -356,3 +356,5 @@ asphalt pipe against any side of the kiln, and light it when asked.
 
 The sums are real; what you see is helped a little. Iron at 450 °C does not glow to the eye, and ours does. One tower's turn at the separator takes a minute, and ours nine
 seconds. A hydrogen leak, and the small ammonia leak at a worn converter, harm nobody yet; ammonia from a holed tank does. The crude column's furnace is electric, and a real one burns some of its own gas and oil; a block of asphalt holds several logs' worth of heat, and burns as one. Where each figure comes from is in [the design record](../development/building-systems.md#where-the-figures-come-from).
+
+<!-- guide covers: PhobosChemistry_* -->

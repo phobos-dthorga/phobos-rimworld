@@ -18,6 +18,17 @@ public class GuideRuleTests
     [InlineData("A*A", "A", false)]
     public void PatternsMatchWholeNames(string pattern, string name, bool matches) => Assert.Equal(matches, GuideRule.Matches(pattern, name));
 
+    [Theory]
+    [InlineData("https://example.org/blob/main/docs/player-guide/radar.md", "radar")]
+    [InlineData("https://example.org/docs/player-guide/radio-hf.md#which-antenna", "radio-hf")]
+    [InlineData("water-tap.md", "water-tap")]
+    [InlineData("https://example.org/docs/player-guide/", null)]
+    [InlineData("https://example.org/.md", null)]
+    [InlineData("https://example.org/radar.html", null)]
+    [InlineData("", null)]
+    [InlineData(null, null)]
+    public void AnAddressNamesItsPage(string? address, string? page) => Assert.Equal(page, GuideRule.PageOfAddress(address));
+
     static readonly GuideCover[] Covers =
     {
         new("radio", 40, "Phobos*", "read-this-first-gotchas"),

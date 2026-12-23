@@ -243,6 +243,8 @@ public class FrameworkSettings : ModSettings
     /// <summary>The guide's pages read, by page, at the revision read (Guide/ModGuide; Framework 0.718.0), so a page changed since shows its mark.
     /// Not a setting the window shows.</summary>
     public Dictionary<string, string> guideRead = new();
+    /// <summary>Whether the player has been told once that the guide is there (Guide/ModGuide; Framework 0.870.0). Not a setting the window shows.</summary>
+    public bool guideSaid;
     /// <summary>The play style chosen first in the setup wizard (gentle, standard or harsh; the owner's card of 10 Dec 2026).</summary>
     public string setupStyle = Rules.SetupRule.Standard;
     /// <summary>
@@ -344,6 +346,7 @@ public class FrameworkSettings : ModSettings
         newsSeen ??= new Dictionary<string, int>();
         Scribe_Collections.Look(ref guideRead, "PhobosFramework_GuideRead", LookMode.Value, LookMode.Value);
         guideRead ??= new Dictionary<string, string>();
+        Scribe_Values.Look(ref guideSaid, "PhobosFramework_GuideSaid", false);
         Scribe_Values.Look(ref plantPartsWear, "PhobosFramework_PlantPartsWear", true);
         Scribe_Values.Look(ref plantWearPace, "PhobosFramework_PlantWearPace", 1f);
         Scribe_Values.Look(ref storeHeaterTimes, "PhobosFramework_StoreHeaterTimes", 1f);
@@ -381,12 +384,12 @@ public class FrameworkSettings : ModSettings
 /// breathes, the game's and other mods' gases reused first, and the framework's own additive room gases), the health layer the
 /// medical mods share (who the doctors look after, how dangerous a condition is, per-pawn care choices) and the small helpers the
 /// mods used to repeat, and keeps the game's log going past its message limit. It references no other mod's assembly; it uses
-/// Harmony (since 0.205.0) where the game has no other way in: the Architect's sub-tabs, the loop watch and the main menu's News button.
+/// Harmony (since 0.205.0) where the game has no other way in: the Architect's sub-tabs, the loop watch, the main menu's News button and the info card's Guide button.
 /// </summary>
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.869.0";
+    public const string ModVersion = "0.870.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -402,6 +405,8 @@ public class FrameworkMod : SettingsBookMod
         Settings = GetSettings<FrameworkSettings>();
         // Framework 0.640.0: the computers kit reads no setting of its own; its full store's is given to it here.
         Computing.DataFiles.Full = static () => Settings.storeFull;
+        // Framework 0.870.0 (IG15): the guide's "?" on a computer's main button, given to the kit here, as it knows nothing of the guide.
+        Computing.CompPhobosComputerJobs.MainButton = static def => new Guide.Command_PhobosGuided(def);
         Computing.DataFiles.Register(Mail.MailFiles.Instance);
         // Framework 0.646.0 (docs/development/notices.md, NT2): the mail keeps the colony's notices.
         Notices.PhobosNotices.Keeper = Mail.MailNotices.Instance;

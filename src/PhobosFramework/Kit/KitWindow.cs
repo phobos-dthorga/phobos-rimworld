@@ -97,8 +97,7 @@ public abstract class KitWindow : Window
         using (new TextBlock(GameFont.Medium)) wide = Text.CalcSize(title).x;
         float x = Mathf.Min(inRect.x + wide + 6f, inRect.xMax - reserve - GuideMark + 4f);
         var mark = new Rect(x, inRect.y + (KitText.TitleHeight - 20f) / 2f, 20f, 20f);
-        TooltipHandler.TipRegion(mark, "PhobosKit_GuideMarkTip".Translate());
-        if (Widgets.ButtonText(mark, "?")) Guide.ModGuide.Open(guidePlace!.Value.Page, guidePlace.Value.Section);
+        if (Guide.GuideMark.Button(mark)) Guide.ModGuide.Open(guidePlace!.Value.Page, guidePlace.Value.Section);
     }
 
     /// <summary>Draws the window under its title. <paramref name="whole"/> is the whole window, title line included, for a window that

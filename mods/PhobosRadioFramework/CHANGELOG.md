@@ -5,6 +5,24 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.548.0] - 2026-12-23 - Draft
+
+The radio's machines in the in-game guide made easy to find (IG15 and IG19; docs/development/in-game-guide.md). It needs D'thorga Framework 0.870.0. Which machines
+carry the "?" is the agent's choice, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **A small "?" on a machine's main button opens its page of the D'thorga Guide**: radio stations, radars and the radar console, fire-control radars, jammers and
+  the jamming console, telescopes, and the satellite, strike and interceptor silos.
+
+### Changed
+
+- **Jammers and missile silos open their own page** of the guide.
+
+### Save compatibility
+
+- Safe to update mid-game: nothing new is saved.
+
 ## [0.547.0] - 2026-12-23 - Draft
 
 Launch control is easier to read (slice lc-s10, all of it: slice lc-s10.1, slice lc-s10.2 and slice lc-s10.3; docs/development/launch-control.md, Part H, LC59 to LC75, LC79 to LC82 and the lookup half of LC83), on the

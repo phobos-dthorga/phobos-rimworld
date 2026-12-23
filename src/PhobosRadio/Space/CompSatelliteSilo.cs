@@ -128,7 +128,7 @@ public class CompSatelliteSilo : CompPhobosLauncher
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
         if (parent is not Building silo || parent.Faction != Faction.OfPlayer) yield break;
-        var launch = new Command_Action
+        var launch = new Phobos.Framework.Guide.Command_PhobosGuided(parent.def)
         {
             defaultLabel = "PhobosRadioSat_LaunchLabel".Translate(),
             defaultDesc = "PhobosRadioSat_LaunchDesc".Translate(),

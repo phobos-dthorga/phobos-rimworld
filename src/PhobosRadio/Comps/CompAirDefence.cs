@@ -281,7 +281,7 @@ public class CompFireControlRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpg
     {
         foreach (var gizmo in base.CompGetGizmosExtra()) yield return gizmo;
         if (parent.Faction != Faction.OfPlayer) yield break;
-        yield return new Command_Toggle
+        yield return new Phobos.Framework.Guide.Command_PhobosGuidedToggle(parent.def)
         {
             defaultLabel = "PhobosAirDefence_HoldFire".Translate(),
             defaultDesc = "PhobosAirDefence_HoldFireDesc".Translate(),

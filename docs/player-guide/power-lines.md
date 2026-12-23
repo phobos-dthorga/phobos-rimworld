@@ -146,3 +146,5 @@ On the world map a line that stands is drawn with its poles, a planned one broke
 
 - **D'thorga Signals and Society**: the [over-the-horizon radar's sites](radar.md#seeing-over-the-horizon) run on a line. Each takes what its own generators leave it short of. **The line carries data too** ([mail and radar pictures](radio-mail.md#along-a-power-line)), and **an old one hums on HF**.
 - **Vehicle Framework**: a convoy lays a line as a caravan on foot does, and its crews do the work.
+
+<!-- guide covers: PhobosFramework_LineTransformer at the-transformers-three-buttons -->

@@ -52,6 +52,19 @@ public static class GuideRule
         return best == null ? null : new GuidePlace(best.Page, best.Section);
     }
 
+    /// <summary>
+    /// The page a web address of the guide names, its file's name without .md ("radar"), or null for an address that names no page: how a mod's
+    /// setup card, which gives its chapter's address, finds that chapter in the game.
+    /// </summary>
+    public static string? PageOfAddress(string? address)
+    {
+        const string ending = ".md";
+        if (string.IsNullOrEmpty(address)) return null;
+        string path = address!.Split('#', '?')[0];
+        string file = path.Substring(path.LastIndexOf('/') + 1);
+        return file.Length > ending.Length && file.EndsWith(ending, StringComparison.OrdinalIgnoreCase) ? file.Substring(0, file.Length - ending.Length) : null;
+    }
+
     /// <summary>Whether a page read before has changed since: it was read at another revision. A page never read has not "changed".</summary>
     public static bool ChangedSinceRead(string? readAt, string revision) => readAt != null && readAt != revision;
 

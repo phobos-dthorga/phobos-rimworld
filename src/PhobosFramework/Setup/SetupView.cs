@@ -261,8 +261,19 @@ public sealed class SetupView
         if (picture != null) Widgets.DrawTextureFitted(new Rect(0f, y, PictureWidth, pictureHeight), picture, 1f);
         float textY = Label(textX, y, textWidth, "<b>" + card.LabelCap + "</b>");
         textY = Label(textX, textY + 2f, textWidth, card.description ?? "") + 6f;
-        if (card.guideUrl is { Length: > 0 } url)
+        // Framework 0.870.0 (IG8): the guide in the game, at the card's page; where that page stays on the web, at the guide's list, with the web's button too.
+        string? page = GuideRule.PageOfAddress(card.guideUrl);
+        bool inGame = Guide.ModGuide.Page(page) != null;
+        if (Guide.ModGuide.Pages.Count > 0)
         {
+            var guide = new Rect(textX, textY, Mathf.Min(GuideButtonWidth, textWidth), 30f);
+            Guide.GuideMark.TipOn(guide);
+            if (KitButtons.Act(guide, "PhobosGuide_Read".Translate(), null)) Guide.ModGuide.Open(inGame ? page : null, from: "setup", what: card.defName);
+            textY += 30f;
+        }
+        if (!inGame && card.guideUrl is { Length: > 0 } url)
+        {
+            if (Guide.ModGuide.Pages.Count > 0) textY += 4f;
             if (KitButtons.Act(new Rect(textX, textY, Mathf.Min(GuideButtonWidth, textWidth), 30f), "PhobosFramework_SetupGuide".Translate(), null,
                     "PhobosFramework_SetupGuideDesc".Translate()))
                 Application.OpenURL(url);

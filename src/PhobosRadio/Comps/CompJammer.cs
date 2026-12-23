@@ -311,7 +311,7 @@ public class CompJammer : ThingComp
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
         if (!parent.Spawned || parent.Faction is not { IsPlayer: true }) yield break;
-        yield return new Command_Toggle
+        yield return new Phobos.Framework.Guide.Command_PhobosGuidedToggle(parent.def)
         {
             defaultLabel = "PhobosJammer_Send".Translate(),
             defaultDesc = "PhobosJammer_SendDesc".Translate(Props.radiatedWatts.ToString("N0").Named("WATTS")),
@@ -357,7 +357,7 @@ public class CompJammerConsole : ThingComp
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
         if (!parent.Spawned || parent.Faction is not { IsPlayer: true }) yield break;
-        var open = new Command_Action
+        var open = new Phobos.Framework.Guide.Command_PhobosGuided(parent.def)
         {
             defaultLabel = "PhobosJammer_OpenConsole".Translate(),
             defaultDesc = "PhobosJammer_OpenConsoleDesc".Translate(),

@@ -4,6 +4,14 @@
   <PhobosFramework_GuideButton>Open the D'thorga Guide</PhobosFramework_GuideButton>
   <PhobosFramework_GuideButtonDesc>Opens the guide to every D'thorga mod you have, page by page. In a colony, select one of our buildings, items or vehicles and press Backslash (or the key set in the game's controls) to open its page where it matters most.</PhobosFramework_GuideButtonDesc>
   <PhobosGuide_Title>D'thorga Guide</PhobosGuide_Title>
+  <!-- Framework 0.870.0: the ways in. MarkTip and a KeyLine together are the one tip every "?" and Guide button shows. -->
+  <PhobosGuide_Read>Read the guide</PhobosGuide_Read>
+  <PhobosGuide_CardButton>Guide</PhobosGuide_CardButton>
+  <PhobosGuide_MarkTip>Opens the D'thorga Guide at the page about this.</PhobosGuide_MarkTip>
+  <PhobosGuide_KeyLine>{KEY} opens the guide at whatever you have selected.</PhobosGuide_KeyLine>
+  <PhobosGuide_KeyLineNone>Give the guide a key in the game's controls, and it opens at whatever you have selected.</PhobosGuide_KeyLineNone>
+  <PhobosGuide_SaidOnce>The D'thorga Guide explains your D'thorga machines. Open it from the bottom bar, or select one and press {KEY}.</PhobosGuide_SaidOnce>
+  <PhobosGuide_SaidOnceNoKey>The D'thorga Guide explains your D'thorga machines. Open it from the bottom bar.</PhobosGuide_SaidOnceNoKey>
   <PhobosGuide_NoPages>None of the mods you have brings pages for the guide.</PhobosGuide_NoPages>
   <PhobosGuide_ChooseAPage>Choose a page at the left, or search for what you want to know.</PhobosGuide_ChooseAPage>
   <PhobosGuide_NothingFound>No page holds all those words.</PhobosGuide_NothingFound>

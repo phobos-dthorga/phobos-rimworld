@@ -345,7 +345,7 @@ public class CompRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote
     {
         foreach (var gizmo in base.CompGetGizmosExtra()) yield return gizmo;
         if (parent.Faction != Faction.OfPlayer) yield break;
-        yield return new Command_Action
+        yield return new Phobos.Framework.Guide.Command_PhobosGuided(parent.def)
         {
             defaultLabel = "PhobosRadar_ScopeView".Translate(),
             defaultDesc = "PhobosRadar_ScopeViewDesc".Translate(),
@@ -411,7 +411,7 @@ public class CompRadarConsole : ThingComp
     {
         foreach (var gizmo in base.CompGetGizmosExtra()) yield return gizmo;
         if (parent.Faction != Faction.OfPlayer) yield break;
-        var command = new Command_Action
+        var command = new Phobos.Framework.Guide.Command_PhobosGuided(parent.def)
         {
             defaultLabel = "PhobosRadar_Scope".Translate(),
             defaultDesc = "PhobosRadar_ScopeDesc".Translate(),

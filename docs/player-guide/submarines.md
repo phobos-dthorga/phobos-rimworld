@@ -195,3 +195,5 @@ trying out diving, in deep or chest-deep water. It wears the Crawler's bare hull
 ## Where to read more
 
 What changed in each version is in [D'thorga Vehicles' changelog](../../mods/PhobosVehicles/CHANGELOG.md).
+
+<!-- guide covers: Phobos_SubmarineTestHull at the-x-1-test-hull -->

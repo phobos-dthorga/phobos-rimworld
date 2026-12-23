@@ -91,7 +91,7 @@ public sealed class Window_RadioCalls : KitPanel
     }
 
     /// <summary>The station's button.</summary>
-    public static Command_Action Button(CompRadio station) => new()
+    public static Command_Action Button(CompRadio station) => new Phobos.Framework.Guide.Command_PhobosGuided(station.parent.def)
     {
         defaultLabel = "PhobosRadioCallsWin_Button".Translate(),
         defaultDesc = "PhobosRadioCallsWin_ButtonDesc".Translate(),
