@@ -185,8 +185,8 @@
     </modExtensions>
   </SoundDef>
   <SoundDef>
-    <!-- In the air, heard from the ground (S155, D'thorga Vehicles 0.129.0): the owner's two picks played in turn, each whole, a random one
-         after another with two seconds' crossfade (agent's), so neither's join is ever heard: the generated cruise (night 17, try 171) and
+    <!-- In the air, heard from the ground (S155, D'thorga Vehicles 0.129.0): the owner's picks played in turn, each whole, a random one
+         after another with two seconds' crossfade (agent's), so neither's join is ever heard: three generated cruises (made with our aircraft sound model, 23 Dec 2026) and
          a real pass with its Doppler fall (DVIDS 140398). Played by D'thorga Framework in place of the engine loops once it is off the ground. -->
     <defName>PhobosVehicles_C27JAloft</defName>
     <sustain>True</sustain>

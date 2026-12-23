@@ -4,6 +4,18 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.175.1] - 2026-12-23 - Draft
+
+Needs D'thorga Framework 0.879.1. The owner's picks of 23 Dec 2026 on the Picks page, made with our aircraft sound model (docs/development/sound-lora-pilot.md). Loudness is as before. No setting is added, removed or given a new default.
+
+### Changed
+
+- **The C-27J Spartan sounds more like the real aircraft**: new sounds for its engine start and take-off power, and three new ones as it flies over, played in turn with the real recording of a pass.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.175.0] - 2026-12-23 - Draft
 
 Needs D'thorga Framework 0.879.1. The Osprey's fixed nose gun (slice ar-s5.2; docs/development/aircraft-attack-runs.md, "The nose gun"), on the owner's go of 23 Dec 2026. The owner picked its picture and chose that it goes with the terrain-following radar; the figures and the words players read are the agent's, for the owner to revise. Its button shows the gun's picture until the owner picks one. No setting is added, removed or given a new default.

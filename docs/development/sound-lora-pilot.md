@@ -1,8 +1,9 @@
 # Sound LoRA pilot: teaching Stable Audio 3 Small SFX one family (20 Dec 2026)
 
-**Status (21 Dec 2026):** trained and compared; no sound of it ships. On the default (distilled) model the LoRA took sounds that turn
+**Status (21 Dec 2026):** trained and compared; five C-27J sounds made with it ship (Vehicles 0.175.1). On the default (distilled) model the LoRA took sounds that turn
 at the real aircraft's rate from 2 of 15 to 9 of 15, nearly all of it on the C-27J; the Osprey barely moved
-([results](#results-21-dec-2026)). **It waits for the owner's ears**: card `sl-next`.
+([results](#results-21-dec-2026)). **The owner listened and chose on 23 Dec 2026: use it, and train again with more Osprey**
+([what comes next](#what-comes-next-23-dec-2026)).
 
 ## Read this first (gotchas)
 
@@ -220,7 +221,7 @@ the LoRA was on. "Right rate" is `sound_review.py`'s comb check, on the five sub
 | Base | 1.0 | 6 of 9 | 2 of 6 | 8 of 15 | 12 of 24 |
 
 **What it does not show:**
-- **Nobody has listened yet.** The check reads the beat, not whether it sounds like an aircraft, and the owner's bar includes their ears.
+- **The check is not an ear.** It reads the beat, not whether it sounds like an aircraft. The owner listened on 23 Dec 2026 and chose to use it.
 - **It is a small sample** (three seeds a subject), and the prompts are about the very aircraft it was trained on. It says nothing of other machines.
 - **Whether it echoes its training clips was not checked.** They are public domain, so that is a question of quality, not of rights.
 - **The Osprey failed on both models**: its beat stayed weak or at the wrong rate. Of its cuts only four outdoor idles and one close hover were left to
@@ -230,6 +231,45 @@ the LoRA was on. "Right rate" is `sound_review.py`'s comb check, on the five sub
 
 **The listening page** is private, beside the LoRA: `C:\AI\lora-experiments\sound-aircraft-v1\comparison-1\sound-review.html`. Each folder is
 named by its subject and arm, such as `c27j-flyover--distilled-lora10`.
+
+## What comes next (23 Dec 2026)
+
+The owner's answer to card `sl-next`: **"Use it, and train again with more Osprey"**.
+
+**1. Using it on the C-27J.** **Done, Vehicles 0.175.1.** The comparison's own tries at strength 1.0 on the distilled model were offered on the Picks page, so nothing new had to be
+made: the flyover (S155's generated half), take-off power (S154) and the engine start (S157). Only tries the export would accept were offered (agent's
+rule). **The owner picked** all three flyovers, the one take-off power try (1) and start try 3. Its idle, landing, taxi and cabin are real recordings and stay. Each sound's record names the LoRA and credits the recordings that taught it.
+
+**2. More Osprey recordings.** The first set had 17 Osprey cuts from six videos, and only four outdoor idles and one close hover were left once the clipped and
+voice-risk cuts were refused. These DVIDS pages were read on 23 Dec 2026: each says PUBLIC DOMAIN. **Nothing was downloaded or heard**, so whether a video
+has natural sound, music or voices is unknown.
+
+| Video | Title | Length | Hoped for (from the title only) |
+| --- | --- | --- | --- |
+| [736106](https://www.dvidshub.net/video/736106) | CV-22 Osprey Take Offs at Emerald Warrior 20-1 | 2:05 | Take-off |
+| [645606](https://www.dvidshub.net/video/645606) | RSTAC Osprey Takeoff | 2:28 | Take-off |
+| [900861](https://www.dvidshub.net/video/900861) | MV-22B Osprey helicopter takes flight | 2:22 | Take-off |
+| [774886](https://www.dvidshub.net/video/774886) | First Navy Osprey Landing, Take-off, Refueling on Aircraft Carrier | 2:58 | Landing, take-off |
+| [903486](https://www.dvidshub.net/video/903486) | MV-22B Ospreys Landing on USS New York | 1:39 | Landing |
+| [945551](https://www.dvidshub.net/video/945551) | MV-22 Osprey lands on flight deck of USS Wasp | 0:47 | Landing |
+| [1011671](https://www.dvidshub.net/video/1011671) | LCF-24: MV-22B Osprey DLQ aboard Fort Lauderdale (B-Roll) | 12:28 | Repeated landings and take-offs; the longest |
+| [780144](https://www.dvidshub.net/video/780144) | CV-22 Osprey Hoist Training B-Roll Package | 3:04 | A long hover |
+| [403034](https://www.dvidshub.net/video/403034) | MV-22 Osprey Drop Off | 5:19 | Landing, idle, take-off |
+| [874817](https://www.dvidshub.net/video/874817) | B-Roll: Marine Medium Tiltrotor Squadron 163 Loads MV-22B Ospreys | 4:14 | Idle on the ground |
+| [884125](https://www.dvidshub.net/video/884125) | U.S. Marines fly MV-22B Ospreys to New York (B-Roll) | 4:57 | Take-off, landing, perhaps a start |
+| [618054](https://www.dvidshub.net/video/618054) | Osprey B-Roll | 5:19 | Unknown |
+| [846222](https://www.dvidshub.net/video/846222) | U.S. Marine Corps MV-22B Osprey Cockpit Footage | 5:07 | Cabin; voices likely |
+
+**3. The second training** (`sound-aircraft-v2`), in this order:
+
+1. `recordings.py fetch` the videos into `osprey.json`, look at a frame every 10 seconds, and cut only stretches with turning rotors. This is processor
+   work, so it waits until the PC is quiet.
+2. Keep the cuts that pass the comb check, do not clip and hold no voice or music. Aim for at least 20 more outdoor Osprey cuts, so the Osprey outweighs the
+   C-27J (agent's figure).
+3. Train as before: rank 16, 3,000 steps (42 minutes last time), on the graphics card, overnight, on the owner's go with RimWorld closed.
+4. Run the same comparison with the same prompts and seeds. **It works if the Osprey rises well above 1 of 6 and the C-27J keeps about 8 of 9** (agent's bar).
+
+If the Osprey still fails, the likely cause is the model's hold on a 20 Hz beat, not the number of clips, and its real recordings stay.
 
 ## The owner's answers (20 Dec 2026)
 

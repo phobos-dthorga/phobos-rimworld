@@ -2,37 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "sl-next",
-      "question": "After listening, what should happen with the aircraft sound LoRA?",
-      "context": "Trained 21 Dec 2026. On the default model, sounds turning at the real aircraft's rate went from 2 of 15 to 9 of 15: the C-27J 2 of 9 to 8 of 9, the Osprey 0 of 6 to 1 of 6. Nobody has listened yet. The page is C:\\AI\\lora-experiments\\sound-aircraft-v1\\comparison-1\\sound-review.html; compare folders ending distilled-plain and distilled-lora10.",
-      "options": [
-        {
-          "id": "use-c27j",
-          "label": "Use it for the C-27J",
-          "detail": "A session makes new C-27J tries with it for the Picks page; the Osprey keeps its real recordings"
-        },
-        {
-          "id": "more-osprey",
-          "label": "Use it, and train again with more Osprey",
-          "detail": "More DVIDS Osprey clips first, then another training of about 42 minutes"
-        },
-        {
-          "id": "other-family",
-          "label": "Try another family next",
-          "detail": "The method works; aim it at another machine with open recordings"
-        },
-        {
-          "id": "stop",
-          "label": "Stop here",
-          "detail": "It does not sound better to you; keep the record and the plain model"
-        }
-      ],
-      "lean": "use-c27j",
-      "why": "The gain is large and measured for the C-27J; the Osprey's main sounds are already real recordings",
-      "from": "docs/development/sound-lora-pilot.md",
-      "asked": "2026-12-21"
-    },
-    {
       "id": "ta-after-measure",
       "question": "Tests that accept themselves: reading 156 rows' claims proved none of them. What should come next?",
       "context": "23 Dec 2026. 41 more rows left your list as seen often, and 87 now say what they want you to look at or hear. But half of what the rows claim (304 of 606) has no note that shows it, because most notes say what our code meant to do, not what the game then held. 40 rows lack only one such note. About 250 rows seen often are still unread.",

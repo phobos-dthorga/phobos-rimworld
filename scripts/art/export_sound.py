@@ -60,6 +60,8 @@ GAME_DISTANCE = (25.0, 70.0)
 # What a recording's record says beside its credit (DVIDS asks for it on every public-domain video it hosts).
 SYNTHESIS_KEYS = ('kind', 'script', 'how', 'after')
 NO_ENDORSEMENT = ('The appearance of U.S. Department of Defense (DoD) visual information does not imply or constitute DoD endorsement.')
+# A sound made with a LoRA of ours names it and credits the recordings that taught it (docs/development/sound-lora-pilot.md, agent default).
+LORA_KEYS = ('lora', 'lora_strength', 'lora_trained_on', 'lora_credits')
 RECORDING_KEYS = ('kind', 'source_page', 'source_title', 'credit', 'licence', 'source_sha256', 'start', 'seconds')
 
 
@@ -211,6 +213,7 @@ def record_text(spec, entry):
         return recording_record_text(spec, entry)
     if source.get('kind') == 'synthesis':
         return synthesis_record_text(spec, entry)
+    model_hash = f' (sha256 {source["model_sha256"]})' if source.get('model_sha256') else ''
     lines = [f'# {Path(spec["target"]).name}', '',
              f'**{spec.get("use", spec["name"])}.** Made with generative AI: {source.get("generator", "a Stable Audio 3 model")}, run locally, '
              'prompted by the Phobos art scripts, then prepared by scripts/art/export_sound.py. The model\'s outputs belong to their '
@@ -219,8 +222,9 @@ def record_text(spec, entry):
              # An agent's provisional pick says so (spec "picked_by"); every pick before 12 Nov 2026 was the owner's.
              f'| Picked by | {spec.get("picked_by", "the owner")}, {spec.get("picked", "")} |',
              f'| Master | assets/phobos-sounds/generated/{spec["candidate"]} (sha256 {entry["master_sha256"]}) |',
-             f'| Model | {source.get("model", "")} (sha256 {source.get("model_sha256", "")}), seed {source.get("seed", "")}, '
+             f'| Model | {source.get("model", "")}{model_hash}, seed {source.get("seed", "")}, '
              f'{source.get("steps", "")} steps, guidance {source.get("cfg", "")} |',
+             *lora_rows(source),
              f'| Prompt | {source.get("prompt", "")} |',
              f'| Made into | {spec["kind"]}, mono, {RATE} Hz, Ogg Vorbis quality {OGG_QUALITY}; '
              + ', '.join(f'{key} {value}' for key, value in entry['processing'].items()) + ' |',
@@ -230,6 +234,15 @@ def record_text(spec, entry):
              f'flags: {", ".join(entry["result"]["flags"]) or "none"} |',
              f'| File | sha256 {entry["sha256"]}, made {entry["date"]} with {entry["ffmpeg"]} |']
     return '\n'.join(lines) + '\n'
+
+
+def lora_rows(source):
+    """The record's rows for a sound made with a LoRA of ours: which one, and whose recordings taught it; none without one."""
+    if not source.get('lora'):
+        return []
+    return [f'| LoRA | our own, private: {source.get("lora_trained_on", "")}, {source["lora"]}, strength {source.get("lora_strength", "")} '
+            '(docs/development/sound-lora-pilot.md) |',
+            f'| Taught by | public-domain DVIDS recordings by {"; ".join(source.get("lora_credits") or [])}. {NO_ENDORSEMENT} |']
 
 
 def recording_record_text(spec, entry):
@@ -311,7 +324,8 @@ def export_one(exe, spec, generated, game):
              'result': {key: result.get(key) for key in ('lufs', 'true_peak', 'seconds', 'flags', 'seam_dip_db', 'loop_gap_s')},
              'source': ({key: source.get(key) for key in RECORDING_KEYS} if source.get('kind') == 'recording'
                         else {key: source.get(key) for key in SYNTHESIS_KEYS} if source.get('kind') == 'synthesis'
-                        else {key: source.get(key) for key in ('generator', 'model', 'model_sha256', 'seed', 'steps', 'cfg', 'prompt')})}
+                        else {key: source.get(key) for key in ('generator', 'model', 'model_sha256', 'seed', 'steps', 'cfg', 'prompt')}
+                        | {key: source[key] for key in LORA_KEYS if key in source})}
     art_paths.record_path(target.with_name(target.name + '.record.md')).write_text(record_text(spec, entry), encoding='utf-8')
     return entry
 

@@ -699,6 +699,228 @@
       "candidate": "n22-machine-trips/n22-machine-trips-223.flac",
       "picked": "2026-12-04",
       "use": "Works machine breaking down or cutting out (S186)"
+    },
+    {
+      "candidate": "n41-reactor-hum/n41-reactor-hum-414.flac",
+      "picked": "2026-12-23",
+      "use": "Submarine: reactor hum (loop)",
+      "notes": "Speculative (night 41): ships nothing until something uses it. The owner: \"I love 414! It's like straight out of Half-Life 1 ^,==,^\""
+    },
+    {
+      "candidate": "n41-quiet-running/n41-quiet-running-411.flac",
+      "picked": "2026-12-23",
+      "use": "Submarine: running quietly (loop)",
+      "notes": "Speculative (night 41): ships nothing until something uses it. The owner: \"We could perhaps use both as alternate sounds? They both sound excellent.\" Play 411 and 414 as alternates when it is used (one SoundDef, both files)."
+    },
+    {
+      "candidate": "n41-quiet-running/n41-quiet-running-414.flac",
+      "picked": "2026-12-23",
+      "use": "Submarine: running quietly (loop) (alternate)",
+      "notes": "Speculative (night 41): ships nothing until something uses it. The owner: \"We could perhaps use both as alternate sounds? They both sound excellent.\" Play 411 and 414 as alternates when it is used (one SoundDef, both files)."
+    },
+    {
+      "candidate": "n41-periscope/n41-periscope-413.flac",
+      "picked": "2026-12-23",
+      "use": "Submarine: periscope moving",
+      "notes": "Speculative (night 41): ships nothing until something uses it."
+    },
+    {
+      "candidate": "n41-torpedo-door/n41-torpedo-door-413.flac",
+      "picked": "2026-12-23",
+      "use": "Submarine: torpedo tube door",
+      "notes": "Speculative (night 41): ships nothing until something uses it."
+    },
+    {
+      "candidate": "n41-missile-hatch/n41-missile-hatch-413.flac",
+      "picked": "2026-12-23",
+      "use": "Submarine: missile hatch opening",
+      "notes": "Speculative (night 41): ships nothing until something uses it."
+    },
+    {
+      "candidate": "n41-towed-array/n41-towed-array-412.flac",
+      "picked": "2026-12-23",
+      "use": "Submarine: listening on the towed sonar (loop)",
+      "notes": "Speculative (night 41): ships nothing until something uses it."
+    },
+    {
+      "candidate": "n41-ice-scrape/n41-ice-scrape-414.flac",
+      "picked": "2026-12-23",
+      "use": "Submarine: ice scraping the hull",
+      "notes": "Speculative (night 41): ships nothing until something uses it."
+    },
+    {
+      "candidate": "n41-silo-door/n41-silo-door-412.flac",
+      "picked": "2026-12-23",
+      "use": "Launch: silo door",
+      "notes": "Speculative (night 41): ships nothing until something uses it."
+    },
+    {
+      "candidate": "n41-silo-hum/n41-silo-hum-411.flac",
+      "picked": "2026-12-23",
+      "use": "Launch: silo hum (loop)",
+      "notes": "Speculative (night 41): ships nothing until something uses it."
+    },
+    {
+      "candidate": "n41-launch-below/n41-launch-below-412.flac",
+      "picked": "2026-12-23",
+      "use": "Launch: heard from below ground",
+      "notes": "Speculative (night 41): ships nothing until something uses it."
+    },
+    {
+      "candidate": "n41-booster-return/n41-booster-return-414.flac",
+      "picked": "2026-12-23",
+      "use": "Launch: booster coming back",
+      "notes": "Speculative (night 41): ships nothing until something uses it."
+    },
+    {
+      "candidate": "n41-quick-coupler/n41-quick-coupler-411.flac",
+      "picked": "2026-12-23",
+      "use": "Fossor: quick coupler locking",
+      "notes": "Speculative (night 41): ships nothing until something uses it."
+    },
+    {
+      "candidate": "n41-mine-lift/n41-mine-lift-413.flac",
+      "picked": "2026-12-23",
+      "use": "Industry: mine lift (loop)",
+      "notes": "Speculative (night 41): ships nothing until something uses it."
+    },
+    {
+      "candidate": "n41-water-hammer/n41-water-hammer-414.flac",
+      "picked": "2026-12-23",
+      "use": "Pipes: water hammer",
+      "notes": "Speculative (night 41): ships nothing until something uses it."
+    },
+    {
+      "candidate": "n41-tank-burning/n41-tank-burning-413.flac",
+      "picked": "2026-12-23",
+      "use": "Pipes: a fuel tank burning (loop)",
+      "notes": "Speculative (night 41): ships nothing until something uses it."
+    },
+    {
+      "candidate": "n41-fire-pump/n41-fire-pump-411.flac",
+      "picked": "2026-12-23",
+      "use": "Pipes: fire pump (loop)",
+      "notes": "Speculative (night 41): ships nothing until something uses it."
+    },
+    {
+      "candidate": "n41-sstv/n41-sstv-412.flac",
+      "picked": "2026-12-23",
+      "use": "Radio: SSTV picture coming in",
+      "notes": "Speculative (night 41): ships nothing until something uses it."
+    },
+    {
+      "candidate": "n41-shortwave-drift/n41-shortwave-drift-413.flac",
+      "picked": "2026-12-23",
+      "use": "Radio: tuning across shortwave (loop)",
+      "notes": "Speculative (night 41): ships nothing until something uses it."
+    },
+    {
+      "candidate": "n41-antenna-wind/n41-antenna-wind-411.flac",
+      "picked": "2026-12-23",
+      "use": "Radio: wind in the antenna (loop)",
+      "notes": "Speculative (night 41): ships nothing until something uses it."
+    },
+    {
+      "candidate": "n41-server-room/n41-server-room-413.flac",
+      "picked": "2026-12-23",
+      "use": "Computers: server room (loop)",
+      "notes": "Speculative (night 41): ships nothing until something uses it."
+    },
+    {
+      "candidate": "n41-data-chirp/n41-data-chirp-412.flac",
+      "picked": "2026-12-23",
+      "use": "Computers: short data chirp",
+      "notes": "Speculative (night 41): ships nothing until something uses it."
+    },
+    {
+      "candidate": "n41-centrifuge/n41-centrifuge-414.flac",
+      "picked": "2026-12-23",
+      "use": "Medical: centrifuge",
+      "notes": "Speculative (night 41): ships nothing until something uses it."
+    },
+    {
+      "candidate": "n41-defibrillator-charge/n41-defibrillator-charge-413.flac",
+      "picked": "2026-12-23",
+      "use": "Medical: defibrillator charging",
+      "notes": "Speculative (night 41): ships nothing until something uses it."
+    },
+    {
+      "candidate": "n41-infusion-pump/n41-infusion-pump-411.flac",
+      "picked": "2026-12-23",
+      "use": "Medical: infusion pump (loop)",
+      "notes": "Speculative (night 41): ships nothing until something uses it. The owner: \"Just heavily soften the volume with this one.\" At export, level it far quieter than the other medical machines."
+    },
+    {
+      "candidate": "n41-ships-bell/n41-ships-bell-412.flac",
+      "picked": "2026-12-23",
+      "use": "Boats: ship's bell",
+      "notes": "Speculative (night 41): ships nothing until something uses it."
+    },
+    {
+      "candidate": "n41-steam-whistle/n41-steam-whistle-414.flac",
+      "picked": "2026-12-23",
+      "use": "Boats: steam whistle",
+      "notes": "Speculative (night 41): ships nothing until something uses it. The owner: \"It might need a volume boost?\" At export, level it louder than the usual one-shot offset, still under the clip limit."
+    },
+    {
+      "candidate": "n41-contented-rumble/n41-contented-rumble-413.flac",
+      "picked": "2026-12-23",
+      "use": "Dragon: contented rumble (loop)",
+      "notes": "Speculative (night 41): ships nothing until something uses it. The owner: \"Dragon purrrrawr o..o\""
+    },
+    {
+      "candidate": "n41-settling-down/n41-settling-down-413.flac",
+      "picked": "2026-12-23",
+      "use": "Dragon: settling down to rest",
+      "notes": "Speculative (night 41): ships nothing until something uses it."
+    },
+    {
+      "candidate": "n41-glide-hop/n41-glide-hop-414.flac",
+      "picked": "2026-12-23",
+      "use": "Dragon: glide-hop",
+      "notes": "Speculative (night 41): ships nothing until something uses it."
+    },
+    {
+      "candidate": "n41-claws-on-stone/n41-claws-on-stone-413.flac",
+      "picked": "2026-12-23",
+      "use": "Dragon: claws on stone",
+      "notes": "Speculative (night 41): ships nothing until something uses it."
+    },
+    {
+      "candidate": "n41-hoard-shift/n41-hoard-shift-414.flac",
+      "picked": "2026-12-23",
+      "use": "Dragon: shifting on the hoard",
+      "notes": "Speculative (night 41): ships nothing until something uses it."
+    },
+    {
+      "candidate": "lora1-c27j-flyover/lora1-c27j-flyover-1.flac",
+      "picked": "2026-12-23",
+      "use": "S155: C-27J in the air, heard from the ground",
+      "notes": "Made with the aircraft sound LoRA; shipped in Vehicles 0.175.1."
+    },
+    {
+      "candidate": "lora1-c27j-flyover/lora1-c27j-flyover-2.flac",
+      "picked": "2026-12-23",
+      "use": "S155: C-27J in the air, heard from the ground",
+      "notes": "Made with the aircraft sound LoRA; shipped in Vehicles 0.175.1."
+    },
+    {
+      "candidate": "lora1-c27j-flyover/lora1-c27j-flyover-3.flac",
+      "picked": "2026-12-23",
+      "use": "S155: C-27J in the air, heard from the ground",
+      "notes": "Made with the aircraft sound LoRA; shipped in Vehicles 0.175.1."
+    },
+    {
+      "candidate": "lora1-c27j-load/lora1-c27j-load-1.flac",
+      "picked": "2026-12-23",
+      "use": "S154: C-27J take-off power (loop)",
+      "notes": "Made with the aircraft sound LoRA; shipped in Vehicles 0.175.1."
+    },
+    {
+      "candidate": "lora1-c27j-start/lora1-c27j-start-3.flac",
+      "picked": "2026-12-23",
+      "use": "S157: C-27J engine start",
+      "notes": "Made with the aircraft sound LoRA; shipped in Vehicles 0.175.1."
     }
   ],
   "runners_up": [

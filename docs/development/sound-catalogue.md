@@ -209,10 +209,10 @@ clean but for one try's strong highs. The export refuses a clip or a whine, so a
 | ID | Sound | Hook | Note |
 | --- | --- | --- | --- |
 | S153 | Engines idling (loop) | XML | **Shipped** (Vehicles 0.127.0): the owner's pick, a real recording (DVIDS 130803), a 9.5 kHz tone notched out |
-| S154 | Engines under take-off power (loop) | XML | **Shipped** (Vehicles 0.127.0): the owner's pick, generated (night 17, try 171); the recordings' take-off cuts were rejected ("too much empty space") |
-| S155 | In the air, heard from the ground | Code | **Shipped** (Vehicles 0.129.0, Framework 0.331.0's aloftSound): the owner's two picks played in turn, each whole with a crossfade: generated try 171 and a real Doppler pass (DVIDS 140398) |
+| S154 | Engines under take-off power (loop) | XML | **Shipped** (Vehicles 0.127.0; a new pick in 0.175.1): the owner's pick of 23 Dec 2026, generated (`lora1-c27j-load`, try 1), made with the aircraft sound LoRA ([its record](sound-lora-pilot.md)); the recordings' take-off cuts were rejected ("too much empty space") |
+| S155 | In the air, heard from the ground | Code | **Shipped** (Vehicles 0.129.0, Framework 0.331.0's aloftSound): the owner's picks played in turn, each whole with a crossfade: a real Doppler pass (DVIDS 140398) and, since Vehicles 0.175.1, three generated ones (`lora1-c27j-flyover`, tries 1 to 3) made with the aircraft sound LoRA ([its record](sound-lora-pilot.md)) |
 | S156 | Landing: roll-out and reverse pitch | Code | **Shipped** (Vehicles 0.127.0): the owner's pick, a real recording (DVIDS 130803) |
-| S157 | Engine start | XML | **Shipped** (Vehicles 0.127.0): generated, try 172 |
+| S157 | Engine start | XML | **Shipped** (Vehicles 0.127.0; a new pick in 0.175.1): generated (`lora1-c27j-start`, try 3), made with the aircraft sound LoRA ([its record](sound-lora-pilot.md)) |
 | S158 | Engine stop | XML | **Shipped** (Vehicles 0.127.0): generated, try 172 |
 | S159 | Cargo ramp | XML | **Shipped** (Vehicles 0.127.0): generated, try 172, as cargo goes in or out |
 | S160 | Crew door | XML | **Shipped** (Vehicles 0.127.0): generated, try 171, as people board or leave |
@@ -433,6 +433,20 @@ subjects have at least one such try. Most of the other 17 are loops that fade or
 **Offered on the Picks page (22 Dec 2026; owner: "Offer the best speculative sounds on the Picks page")**: 34 subjects, 83 tries. The agent's rule for
 "best": 31 subjects with a try that carries no flag at all, those tries only, and three dragon sounds (`glide-hop`, `claws-on-stone`, `hoard-shift`) whose flags
 are advisory. **A pick here ships nothing by itself**: record it in `assets/phobos-sounds/picks.json`, settle it, and export it only when something uses it.
+
+**The owner's picks (23 Dec 2026):** 31 of the 34 have a pick, in `assets/phobos-sounds/picks.json`, each with the owner's words where they left any.
+
+| Sound | What the owner asked | What follows |
+| --- | --- | --- |
+| `quiet-running` | Both tries as alternates | 411 and 414 are both picked |
+| `infusion-pump` | "Just heavily soften the volume" | Levelled far quieter at export |
+| `steam-whistle` | "It might need a volume boost?" | Levelled louder at export |
+| `ballast-vent` | None: too metallic, "like they're in a bathtub" | Asked for again |
+| `launch-far` | None: "DEEPER reverb? More thunderous?" | Asked for again |
+| `modem` | None: too harsh in the high frequencies | Asked for again |
+
+The three asked for again have two wordings each, four tries a wording: `assets/phobos-sounds/requests/night-44-sounds-again.json`, waiting in
+D'thorga Companion's art and sound plugin. Night 41's words asked every sound to be "dry and clean", which forbids the very reverb the launch needed.
 
 | Group | Sounds |
 | --- | --- |

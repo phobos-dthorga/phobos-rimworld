@@ -266,8 +266,8 @@ fit and ships at 120 px). **The pictures agree both ways**: a store is drawn whe
 ## Sound
 
 Her own full set, as each vehicle has: start, idle, military power, afterburner, the lift fan, the hover, the nozzle and doors, the canopy, a
-pass overhead. A real, named machine may use public-domain, CC0 or CC BY recordings (US government footage is the usual source). Her set waits
-on card `sl-next` (the aircraft sound model). **A supersonic pass and the afterburner are heard by people and animals beneath** [A]: a mood
+pass overhead. A real, named machine may use public-domain, CC0 or CC BY recordings (US government footage is the usual source). Her set may
+use the aircraft sound model (card `sl-next`, answered 23 Dec 2026: use it, and train again with more Osprey). **A supersonic pass and the afterburner are heard by people and animals beneath** [A]: a mood
 note and startled animals, with a sign to see for each, in the [keeping her](vehicle-f35b-keeping.md) record's noise row.
 
 ## Build slices
@@ -285,7 +285,7 @@ In `config/designs/f35.json`; each is its own session. Order and waits:
 | `f35-s7` | Air to air (JA) | `f35-s3`, `f35-s5` |
 | `f35-s8` | Keeping her: pad, ramp, shelter, upkeep, skin (JK1 to JK9) | `f35-s2` |
 | `f35-s9` | Her pilot and her wreck, their settings on (JK10 to JK14, JK16, JK17) | `f35-s2`, `ar-s4` |
-| `f35-s10` | Art and sound | Its spending cap; card `sl-next` |
+| `f35-s10` | Art and sound | Its spending cap |
 | `f35-s11` | Fuel in the air, with the Osprey's tanker kit (JT15) | `f35-s2` |
 | `f35-s12` | Sketch: what comes after her | `f35-s3` |
 | `f35-s13` | The load screen as a private page that runs the real sums (JT31). **Numbered late, built early**: before `f35-s3`. **Made** 23 Dec 2026 | - |

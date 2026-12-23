@@ -1,0 +1,110 @@
+[
+  {
+    "name": "n44-ballast-vent-sea",
+    "title": "Submarine: ballast tanks venting, from the sea",
+    "engine": "sa3-sfx",
+    "seconds": 8,
+    "seeds": [
+      441,
+      442,
+      443,
+      444
+    ],
+    "loop": false,
+    "prompt": "A huge rush of air escaping under the open sea: a deep soft roar of large bubbles rising and churning, heavy and low, slowly thinning to a few last bubbles. Wide open water, muffled and dull, no ringing, no metal, no echo. No voices, no music. Not alarming. Length: 8 seconds",
+    "art_plan": {
+      "item": "Submarine: ballast tanks venting, from the sea",
+      "why": "The owner heard night 41's four on 23 Dec 2026: \"These sound too 'metallic' with too much of a 'pinge' to them, like they're in a bathtub, sort of.\" So the steel hull is out of the words, and open water is in."
+    }
+  },
+  {
+    "name": "n44-ballast-vent-low",
+    "title": "Submarine: ballast tanks venting, low and soft",
+    "engine": "sa3-sfx",
+    "seconds": 8,
+    "seeds": [
+      441,
+      442,
+      443,
+      444
+    ],
+    "loop": false,
+    "prompt": "A long low breath of compressed air let out into deep water, a dull rumbling whoosh with soft heavy gurgling beneath it, fading away. Deep bass, warm and muffled, no ringing, no metallic tone, no splashing in a small tub. No voices, no music. Not alarming. Length: 8 seconds",
+    "art_plan": {
+      "item": "Submarine: ballast tanks venting, low and soft",
+      "why": "The owner heard night 41's four on 23 Dec 2026: \"These sound too 'metallic' with too much of a 'pinge' to them, like they're in a bathtub, sort of.\" So the steel hull is out of the words, and open water is in."
+    }
+  },
+  {
+    "name": "n44-launch-far-thunder",
+    "title": "Launch: far away, like thunder",
+    "engine": "sa3-sfx",
+    "seconds": 18,
+    "seeds": [
+      441,
+      442,
+      443,
+      444
+    ],
+    "loop": false,
+    "prompt": "A giant rocket launching many kilometres away, heard as rolling thunder: a very deep, chest-shaking bass rumble with slow heavy crackling, echoing off distant mountains, a huge long reverberation rolling on and on as it fades. No voices, no music. Not alarming. Length: 18 seconds",
+    "art_plan": {
+      "item": "Launch: far away, like thunder",
+      "why": "The owner heard night 41's two on 23 Dec 2026: \"Can we do it with DEEPER reverb? More thunderous?\" Night 41 asked for \"dry and clean\", which forbids reverb; these words leave it out."
+    }
+  },
+  {
+    "name": "n44-launch-far-valley",
+    "title": "Launch: far away, across a valley",
+    "engine": "sa3-sfx",
+    "seconds": 18,
+    "seeds": [
+      441,
+      442,
+      443,
+      444
+    ],
+    "loop": false,
+    "prompt": "Distant heavy rocket engines roaring across a vast empty valley, sub-bass thunder that swells slowly, rumbles and booms in long overlapping echoes, then dies away in a deep reverberant tail. Immense, low and far off. No voices, no music. Not alarming. Length: 18 seconds",
+    "art_plan": {
+      "item": "Launch: far away, across a valley",
+      "why": "The owner heard night 41's two on 23 Dec 2026: \"Can we do it with DEEPER reverb? More thunderous?\" Night 41 asked for \"dry and clean\", which forbids reverb; these words leave it out."
+    }
+  },
+  {
+    "name": "n44-modem-muffled",
+    "title": "Computers: modem connecting, muffled",
+    "engine": "sa3-sfx",
+    "seconds": 7,
+    "seeds": [
+      441,
+      442,
+      443,
+      444
+    ],
+    "loop": false,
+    "prompt": "An old dial-up modem connecting inside a closed wooden cabinet in another room: soft low warbling tones and a gentle dull hush of noise, very muffled, only low and middle frequencies, no hiss, no shrill or piercing sound. No voices, no music. Not alarming. Length: 7 seconds",
+    "art_plan": {
+      "item": "Computers: modem connecting, muffled",
+      "why": "The owner heard night 41's four on 23 Dec 2026: \"All of these are way too harsh on the ears with the high-frequencies\". These ask for a muffled, low sound; the export can also low-pass the pick."
+    }
+  },
+  {
+    "name": "n44-modem-warm",
+    "title": "Computers: modem connecting, warm and low",
+    "engine": "sa3-sfx",
+    "seconds": 7,
+    "seeds": [
+      441,
+      442,
+      443,
+      444
+    ],
+    "loop": false,
+    "prompt": "A slow early telephone modem heard through a thick wall: a few mellow low hums and soft burbling tones answering each other, warm, dark and quiet, no high frequencies, no screech, no static hiss. No voices, no music. Not alarming. Length: 7 seconds",
+    "art_plan": {
+      "item": "Computers: modem connecting, warm and low",
+      "why": "The owner heard night 41's four on 23 Dec 2026: \"All of these are way too harsh on the ears with the high-frequencies\". These ask for a muffled, low sound; the export can also low-pass the pick."
+    }
+  }
+]

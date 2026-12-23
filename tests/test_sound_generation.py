@@ -463,6 +463,21 @@ class ExportLevelTests(unittest.TestCase):
         self.assertIn(export_sound.NO_ENDORSEMENT, text)
         self.assertNotIn('generative AI', text)
 
+    def test_a_sound_made_with_our_lora_names_it_and_credits_what_taught_it(self):
+        source = {'generator': 'a model', 'model': 'Small SFX', 'seed': 1, 'prompt': 'a pass', 'lora': 'step=3000.ckpt', 'lora_strength': 1.0,
+                  'lora_trained_on': 'set-v1', 'lora_credits': ['Sgt. A. Person, US Navy']}
+        entry = {'source': source, 'master_sha256': 'def', 'processing': {}, 'reference': {'effective': '-30 LUFS'},
+                 'result': {'lufs': -20, 'true_peak': -3, 'seconds': 8, 'flags': []}, 'sha256': '123', 'date': '2026-12-23', 'ffmpeg': 'ffmpeg 9'}
+        spec = {'name': 'Pass', 'target': 'mods/X/Sounds/Pass.ogg', 'candidate': 'p/p.flac', 'kind': 'oneshot', 'reference': 'Ref', 'volume': 21}
+        text = export_sound.record_text(spec, entry)
+        for wanted in ('set-v1', 'step=3000.ckpt', 'Sgt. A. Person, US Navy', export_sound.NO_ENDORSEMENT):
+            self.assertIn(wanted, text)
+        self.assertNotIn('sha256 )', text)
+        entry['source'] = {'generator': 'a model', 'model': 'Small SFX', 'model_sha256': 'abc'}
+        plain = export_sound.record_text(spec, entry)
+        self.assertNotIn('LoRA', plain)
+        self.assertIn('(sha256 abc)', plain)
+
     def test_a_sound_worked_out_by_a_script_names_it_and_no_model(self):
         entry = {'source': {'kind': 'synthesis', 'script': 'assets/x/make.py', 'how': 'twelve chirps a second', 'after': 'a measured rate'},
                  'master_sha256': 'def', 'processing': {'gain_db': -2}, 'reference': {'effective': '-30 LUFS'},

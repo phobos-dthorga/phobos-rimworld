@@ -1,0 +1,16 @@
+# Cruise2.ogg
+
+**S155: C-27J Spartan in the air, heard from the ground (one of four, played in turn).** Made with generative AI: Stability AI stable-audio-3, local, small-sfx, run locally, prompted by the Phobos art scripts, then prepared by scripts/art/export_sound.py. The model's outputs belong to their maker under the Stability AI Community License; shipping them needs no notice (docs/development/sound-generation.md).
+
+| | |
+| --- | --- |
+| Picked by | the owner, 2026-12-23 |
+| Master | assets/phobos-sounds/generated/lora1-c27j-flyover/lora1-c27j-flyover-2.flac (sha256 fab124e739967ce3881fff6792fd12b5e567b3cf8cab1aa035a55a8aca32f2f5) |
+| Model | Stable Audio 3 Small SFX, distilled, seed 2, 8 steps, guidance 1.0 |
+| LoRA | our own, private: sound-aircraft-v1, checkpoints/epoch=96-step=3000.ckpt, strength 1.0 (docs/development/sound-lora-pilot.md) |
+| Taught by | public-domain DVIDS recordings by 374th Airlift Wing Public Affairs, US Air Force; Davide Dalla Massara, US Army; Lance Cpl. Brooke Pedersen and Lance Cpl. Madison Luciano, US Marine Corps; Mass Communication Specialist 3rd Class Luke Cunningham, US Navy; Senior Airman Timothy Kirchner, US Air Force; Sgt. 1st Class W. Michael Houk, National Guard Bureau; Staff Sgt. Candin Muniz and Airman 1st Class Alexis Sandoval, US Air Force; Staff Sgt. Melyssa Vazquez, US Special Operations Command Europe; Staff Sgt. Steven Engle, Ohio National Guard. The appearance of U.S. Department of Defense (DoD) visual information does not imply or constitute DoD endorsement. |
+| Prompt | dthorgaprop, A twin-engine turboprop transport aircraft cruising high overhead, heard from the ground: a soft, distant, even propeller drone with a gentle low hum, steady and unchanging, continuous, with faint wind. Outdoors. Not loud, not alarming. Length: 8 seconds |
+| Made into | oneshot, mono, 44100 Hz, Ogg Vorbis quality 5; levelled_by loudness, to -16.94 LUFS, gain_db 9.06 |
+| Levelled against | the game's ChemfuelFiredGenerator_Ambience (effective -36.5 LUFS) +6 dB, through volume 21 |
+| Result | -17.0 LUFS, true peak -3.1 dBTP, 8.0 s; flags: none |
+| File | sha256 3583622e57dda1f3e2c05f1b573b534732c49c04a5f885230f4152558e5903f4, made 2026-12-23 with ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers |
