@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "ar",
+    "title": "Attack runs and sorties, for any aircraft",
+    "records": [
+      "docs/development/aircraft-attack-runs.md"
+    ]
+  },
+  "slices": [
+    {
+      "id": "ar-s1",
+      "name": "The run kit: one button per weapon, the placer and its truthful preview, the join (from beyond the map's edge too), firing limits, pull-out, the run's fuel phase, kinds as Defs, and the gun line",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Flight/",
+        "src/PhobosFramework/Rules/AttackRunRule.cs",
+        "src/PhobosFramework.Vehicles/Defs/",
+        "record: docs/development/aircraft-attack-runs.md"
+      ],
+      "go": "waits",
+      "rows": [
+        "AR1-AR19"
+      ]
+    },
+    {
+      "id": "ar-s2",
+      "name": "Things that are released, each with its own run and footprint: rockets, plain bombs, incendiaries, cluster bombs, guided bombs, missiles at the ground",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Flight/",
+        "src/PhobosFramework/Rules/ReleaseRule.cs",
+        "mods/PhobosFramework/Common/Defs/Phobos/Framework/",
+        "record: docs/development/aircraft-attack-runs.md"
+      ],
+      "go": "waits",
+      "after": [
+        "ar-s1"
+      ],
+      "waits": [
+        "cards ar-duds and ar-friends"
+      ],
+      "rows": [
+        "AR20-AR25"
+      ]
+    },
+    {
+      "id": "ar-s3",
+      "name": "The sortie: reach rings on the world map, time over the target, orders over the target, going home",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Flight/",
+        "src/PhobosFramework.Vehicles/World/",
+        "record: docs/development/aircraft-attack-runs.md",
+        "record: docs/development/aircraft-orders.md"
+      ],
+      "go": "waits",
+      "after": [
+        "ar-s1",
+        "ao-s2"
+      ],
+      "waits": [
+        "card ar-map-opens"
+      ],
+      "rows": [
+        "AR28-AR34"
+      ]
+    },
+    {
+      "id": "ar-s4",
+      "name": "Shot at over a map, behind its setting: disable before destroy, the emergency landing and slide, fire, wobble, signs (builds UA32 and UA40, and MV10's half of AM1)",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Flight/",
+        "src/PhobosFramework/Rules/ForcedLandingRule.cs",
+        "src/PhobosFramework.Vehicles/Damage/",
+        "record: docs/development/aircraft-attack-runs.md",
+        "record: docs/development/autonomous-aircraft.md",
+        "record: docs/development/airmanship.md"
+      ],
+      "go": "waits",
+      "after": [
+        "ar-s1"
+      ],
+      "waits": [
+        "cards ar-shot-down and ar-speed-miss"
+      ],
+      "rows": [
+        "AR35-AR40"
+      ]
+    },
+    {
+      "id": "ar-s5",
+      "name": "Rearming guns by many hands; the Osprey's nose gun on the gun line; the cargo drop pass moved onto the new placer and preview",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Flight/",
+        "src/PhobosFramework.Vehicles/TopUp/",
+        "mods/PhobosVehicles/Defs/Phobos/Vehicles/Osprey/",
+        "record: docs/development/aircraft-attack-runs.md"
+      ],
+      "go": "waits",
+      "after": [
+        "ar-s1"
+      ],
+      "rows": [
+        "AR41",
+        "AR42"
+      ]
+    },
+    {
+      "id": "ar-s6",
+      "name": "Side guns in a circle, the dive, and other authors' aircraft taking a kind in XML",
+      "state": "sketch",
+      "after": [
+        "ar-s2"
+      ],
+      "rows": [
+        "AR26",
+        "AR27",
+        "AR43"
+      ]
+    }
+  ]
+}

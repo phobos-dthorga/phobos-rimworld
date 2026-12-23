@@ -236,3 +236,5 @@ All seven cards were answered on 14 Dec 2026, on the Companion's Decisions page 
 | The four pieces, their order, every figure marked [A], the risk grades | The agent [A], for the owner to revise |
 | The seven answers above | The owner [O], 14 Dec 2026 |
 | Winds aloft left to a record of their own | The owner [O], 14 Dec 2026 (`am-winds-aloft`) |
+
+**Linked from [attack runs and sorties](aircraft-attack-runs.md)** (23 Dec 2026, design only): AR37: the emergency landing over a map uses AM1's glide; MV10's half is built by `ar-s4`. A single-engine jet ([the F-35B](vehicle-f35b.md)) is where AM7 and AM8, the relight, matter most. These rows now have a design list, `config/designs/am.json` (`am-s1` to `am-s4`).

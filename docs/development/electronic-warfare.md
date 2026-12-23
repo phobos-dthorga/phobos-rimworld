@@ -574,3 +574,5 @@ python scripts/vehicle-bindings.py
 - Every sum in the worked example and the flying relay is ours, from the radio's own rules (`src/PhobosRadio/Physics`).
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X42: devices are links like any other under jamming.
+
+**Linked from [the F-35B's signature and sensors](vehicle-f35b-signature-sensors.md)** (23 Dec 2026, design only): JS17 to JS19: her radar jams on the aircraft jamming that exists; every emitter of hers is declared, so EW4's and EW10's listeners hear her; EW13's missile is flown by attack runs' AR25.

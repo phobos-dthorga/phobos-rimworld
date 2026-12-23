@@ -1108,3 +1108,5 @@ secondary sources are named where used. None of these endorses anything here.
 **Tools used:** `query-defs.py` (vehicles, sizes, ammunition sets), `workshop-research.py` (collections and mod
 reports), `query-code.py` over Vehicle Framework's public source and our decompiles of VTOL Vehicle and the
 fixed-wing framework. The Harrier's own source was read from its installed folder. No other author's code was run.
+
+**Linked from [attack runs and sorties](aircraft-attack-runs.md)** (23 Dec 2026, design only): MV10 is designed there and MV11 in [the F-35B](vehicle-f35b.md). **A correction**: this record says nothing uses potemkinvillager's strafe run; on his builds of 15 to 19 Dec 2026 all three cannons use a gun line.

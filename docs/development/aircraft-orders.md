@@ -133,3 +133,5 @@ in D'thorga Framework's Vehicle Framework part. The stand's floor marking is sti
 6. AO6 checked across all of them.
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X17: orders given from a desk on the data network.
+
+**Linked from [attack runs and sorties](aircraft-attack-runs.md)** (23 Dec 2026, design only): AR28 to AR34: the sortie stands on AO1 and adds no second order; AO3 reads stores as it reads turrets (JW15); AO2 and AO5 are the jet's strip and stand. These rows now have a design list, `config/designs/ao.json` (`ao-s1` to `ao-s3`), so other slices can wait on them. **Two corrections to what this record says of potemkinvillager's Sortie**, from his builds of 15 to 19 Dec 2026: his fuel rule asks for 3,600 ticks over the target, which his text calls a minute, not an hour; and his sortie now opens a place that has no map yet.

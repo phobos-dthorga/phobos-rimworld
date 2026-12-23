@@ -1544,3 +1544,5 @@ names and best time are from the owner's three pictures; which kind each satelli
 - [The UI kit's round](ui-kit-2026-12-06.md) and [its guide](../modding/ui-kit.md): parts E and E2.
 - [Radio advice and relays](radio-advice-and-relays.md#relays): satellites are repeaters in orbit; this record needs nothing new
   from them, only their cover through the day, as the planner's record did.
+
+**Linked from [the F-35B](vehicle-f35b.md)** (23 Dec 2026, design only): card `f35-launch-control`: whether an aircraft's planned strike shows here as marks, for timing with silos (`lc-s8`); her own screens follow `lc-s11`'s letters and shapes.

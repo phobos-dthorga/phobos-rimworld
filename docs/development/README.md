@@ -82,6 +82,12 @@ research or design with nothing built; **living** means kept current by every ch
 
 - [Engines and drivetrains](systems/engines-and-drivetrain.md) (23 Nov 2026): how engines, gears, loads and fuel work now. Living.
 - [Flight](systems/flight.md) (23 Nov 2026): how aircraft fly, lift, refuel, see, dodge and jam now. Living.
+- [Attack runs and sorties](aircraft-attack-runs.md) (23 Dec 2026): a run for each kind of weapon, the sortie, shoot-downs; AR1 to AR44. Designed, not built.
+- [The F-35B Lightning II](vehicle-f35b.md) (23 Dec 2026): our multirole jet, the hub; JT1 to JT30, tracker row MV11. Designed, not built.
+- [The F-35B's weapons and stores](vehicle-f35b-stores.md) (23 Dec 2026): stations, bays, stores, the load screen; JW1 to JW22. Designed, not built.
+- [The F-35B's signature and sensors](vehicle-f35b-signature-sensors.md) (23 Dec 2026): radar size by load, sensors, jamming; JS1 to JS19. Designed, not built.
+- [The F-35B against aircraft](vehicle-f35b-air-to-air.md) (23 Dec 2026): who she fights, how a meeting is settled; JA1 to JA14. Designed, not built.
+- [Keeping the F-35B](vehicle-f35b-keeping.md) (23 Dec 2026): pad, ramp, shelter, upkeep, skin, pilot, wreck; JK1 to JK20. Designed, not built.
 - [Parachute airdrops](airdrop.md) (25 Nov 2026): people, cargo and vehicles by parachute on the wind; the vehicle hold; the C-17's study.
 - [The Chinook and Caracal](transport-helicopters.md) (1 Dec 2026): two transport helicopters in the fold; real engines, hooks, bills.
 - [The Apache and Alligator](attack-helicopters.md) (22 Dec 2026): two attack helicopters in the fold; every third-party vehicle checked. Built.

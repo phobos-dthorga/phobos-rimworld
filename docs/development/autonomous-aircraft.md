@@ -377,3 +377,5 @@ reported to the owner when added.
   where the code goes.
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X17: an operator's console at a desk on the data network, the control link still taking its station's channel.
+
+**Linked from [attack runs and sorties](aircraft-attack-runs.md)** (23 Dec 2026, design only): AR36 and AR37: UA40 (disable before destroy) and UA32 (the controlled forced landing) are built by slice `ar-s4`, for crewed aircraft too. **Linked from [the F-35B](vehicle-f35b.md)** (23 Dec 2026, design only): UA13 and UA16 are her first air to air jobs (JA1, JA4); UA14 fetches her pilot (JK13); UA8's heat camera is her camera (JS9); UA19's wingmen are row JT27.

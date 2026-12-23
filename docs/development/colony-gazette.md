@@ -623,3 +623,5 @@ Every option offered is here; what was chosen is bold.
 | GZ-f | Enemies learning: what can they learn? | Raid timing only · Timing and what to target · Nothing; drop GZ12 | **Timing and what to target** (against the agent's lean of timing only) |
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X23: the paper read on a screen at any desk.
+
+**Linked from [the F-35B](vehicle-f35b.md)** (23 Dec 2026, design only): a strike, a raid thinned in the air, a lost jet and a pilot brought home are stories the gazette may tell, from what was seen (JS15).

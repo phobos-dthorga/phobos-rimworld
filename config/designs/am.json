@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "am",
+    "title": "Airmanship",
+    "records": [
+      "docs/development/airmanship.md"
+    ]
+  },
+  "slices": [
+    {
+      "id": "am-s1",
+      "name": "A real glide, and what the player sees and reads of it",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Flight/",
+        "src/PhobosFramework/Rules/GlideRule.cs",
+        "record: docs/development/airmanship.md"
+      ],
+      "go": "waits",
+      "rows": [
+        "AM1",
+        "AM2",
+        "AM9"
+      ]
+    },
+    {
+      "id": "am-s2",
+      "name": "Mayday",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Flight/",
+        "record: docs/development/airmanship.md"
+      ],
+      "go": "waits",
+      "after": [
+        "am-s1"
+      ],
+      "rows": [
+        "AM3",
+        "AM4"
+      ]
+    },
+    {
+      "id": "am-s3",
+      "name": "A crew that acts on cold fuel",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Flight/",
+        "record: docs/development/airmanship.md"
+      ],
+      "go": "waits",
+      "rows": [
+        "AM5",
+        "AM6"
+      ]
+    },
+    {
+      "id": "am-s4",
+      "name": "Relighting where real engines can, behind its setting",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Flight/",
+        "src/PhobosFramework/Rules/RelightRule.cs",
+        "record: docs/development/airmanship.md"
+      ],
+      "go": "waits",
+      "after": [
+        "am-s1"
+      ],
+      "rows": [
+        "AM7",
+        "AM8"
+      ]
+    }
+  ]
+}

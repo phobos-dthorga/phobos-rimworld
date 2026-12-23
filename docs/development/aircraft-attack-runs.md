@@ -1,0 +1,309 @@
+# Attack runs and sorties, for any aircraft of ours (23 Dec 2026)
+
+**Status (23 Dec 2026):** designed, rows AR1 to AR44; nothing is built. This is tracker row MV10 (attack runs, damage and fire on a
+shoot-down, an emergency landing, wobble), designed as a shared kit in D'thorga Framework. Its slices are in `config/designs/ar.json`, and its
+open questions are cards on the Decisions page (`ar-` ids). Its first user is [the F-35B](vehicle-f35b.md).
+
+**How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[S]** another
+named source; **[C]** general knowledge; **[code]** read in our code or another mod's, in our own words. **Not seen**: nothing here was watched
+in the running game by the agent.
+
+## Read this first
+
+- **Each kind of weapon gets a run of its own** [O]. Cannon, rockets, plain bombs, incendiaries, cluster bombs and guided weapons are each
+  aimed, released and previewed differently.
+- **The preview and the burst use the same figures** [A, from the study]. What the placer draws is where the weapon will land: the strip of
+  fire, the oval of bomblets, the line of shells. That honesty is the detail the owner admires in potemkinvillager's aircraft, and it is the
+  first rule here.
+- **Inspired by his aircraft, in our own code, pictures and words** [O]. No licence was found in his three mods, so we take ideas only: no
+  code, no Def, no picture, no text. His names stay his; ours are our own.
+- **Our flight has no attack run today** [code]. The nearest thing is the cargo drop pass, which is the pattern this is built on.
+- **Nothing shoots one of our aircraft down over a map today** [code]: flight controls and the airframe are judged only between places. This
+  record adds that, and it is graded **high** risk with a setting.
+- **One order sends her away**: "Fly a mission" (aircraft orders, AO1). This record says what she does when she gets there. It adds no second
+  order.
+- **A fast jet does not fit on a home map.** A run may start and end beyond the map's edge, and the time spent out there is counted honestly.
+
+## The owner's choices
+
+By question card, 23 Dec 2026. Every option offered is listed.
+
+| Question | Options | Answer [O] |
+| --- | --- | --- |
+| **Where attack runs are designed** | Their own shared record · Inside the jet's record | **Their own shared record** |
+| **Ordering an attack run** | Pick the target, she plans it · Draw the line yourself · Both, by a toggle | Their own answer: "We should take inspiration from the author, `potemkinvillager`, when it comes to his mods and framework(s) but instead, use our own graphics and if possible, unique code. He does his attack runs in such a lovely manner" |
+| **A strike where no map is open** | Settled by sums on the town's record · Open maps only · Open the map for the strike | Their own answer: "Adapt the Sortie feature from the previously mentioned author but in our own style and code" |
+
+And three notes the same day, which shaped the kinds below: "Potemkinvillager does it differently whether you are using like cannons or say,
+cluster bombs"; "It even differentiates differences between incindiary weapons and regular bombs"; "Oh yeah, rockets are again different! He
+takes very close attention to detail."
+
+Earlier choices this stands on: "we build on neither. We simply learn where we can from said, named, mods because I wish to go our own, more
+improved, route" (18 Nov 2026); attack runs "planned by the owner all along" (19 Nov 2026); original wording "so it doesn't look like we are
+doing a 1-on-1 copy" (9 Dec 2026).
+
+## What was studied
+
+potemkinvillager's Close Air Support (A-10 and Su-25), Harrier VTOL and EA-6B Prowler ship their source in the mod's own folder. An agent read
+it on 23 Dec 2026 (builds dated 15 to 19 Dec 2026) with the players' Workshop comments, and summarised it in its own words. What it found, as
+the player meets it [code, not seen]:
+
+- **Every weapon has its own button**, which opens a placer. One press, with an optional drag to point the run; the rotate keys turn it.
+- **The aircraft flies nearly the same path for every kind**: a join from its circle, a straight lead-in, the run, a straight run-out, then it
+  circles again or repeats. **What differs is how the player aims, when the weapon leaves, the pattern on the ground, the preview's shape and
+  what the burst does.**
+- **The preview stays drawn until the last weapon is away**, and dims what has been fired.
+- **Refused, with the reason at the mouse**: too close to the edge, under a mountain roof, no room to pull away. **Friendly people and
+  buildings only warn**, in yellow, with a count.
+- **A sortie** sends an aircraft to a place on the world map, where it arrives flying, circles a chosen point and takes every order it takes at
+  home. It goes home on an order, when its main weapons are spent (a toggle, on by default) or at bingo fuel. It never lands away. Range rings
+  on the world map show how far it can go and still fight.
+- **What players said**: praise for the flight and the return-to-base mode; cannon runs are hard to line up on moving targets, and several
+  aircraft at once need too much steering; aircraft were thought too easy to shoot down.
+
+**Three of our records were behind his current builds**, and are corrected by this one: his cannons now use a gun line (the
+[modern military vehicles](modern-military-vehicles.md) record says nothing uses his strafe run); his fuel rule asks for 3,600 ticks over the
+target, which his text calls a minute (ours said "an hour"); and a sortie can now open a place that has no map yet. He has also put back his
+own fuel check for 1.7, so our small patch `SortieFuel` may now repeat his: that is a look for its own session, not part of this design.
+
+## The four questions
+
+| Question | Answer |
+| --- | --- |
+| **What does it let the player do?** | Aim an aircraft's weapons at the ground along a line they choose, see beforehand exactly what will be hit, and strike a place far away without marching there |
+| **What does it stop?** | Aircraft weapons used as hovering turrets; strikes with no cost in fuel, stores or risk; an aircraft that soaks every hit and flies on |
+| **What does it change?** | Fights near home gain a direction: where the run comes from matters, for hitting and for being hit. Anti-aircraft guns matter, ours and theirs |
+| **Who outside notices?** | Everyone under the run, friend or not; the faction struck, and its neighbours; whoever hears or sees her pass; the gazette; the colonists who must rearm her |
+
+## Ordering a run
+
+- **AR1. One button per weapon** [A]. Each gun and each kind of store aboard has its own button on her bar, named for the weapon (a gun's names
+  its calibre, by the vehicles' rule). She must be flying; on the ground the button is shown greyed with its reason, never hidden. The same for
+  no rounds, no pilot, or a weapon whose part is broken.
+- **AR2. Placing** [A]. One press places the run where the mouse is, coming from the direction she can join soonest. Press and drag points it
+  at any angle. For bombs, the drag's length also stretches the gap between releases. **By keys as well**: arrows move it a cell, the rotate
+  keys turn it by 15 degrees, Enter orders it, Escape leaves. A weapon that needs a target (AR16, AR17) is placed on the target instead.
+- **AR3. Hovering the button shows an example** ahead of her nose, before any press, so the player learns each kind's shape by looking.
+- **AR4. The preview is the truth** [A]. It is drawn from the same figures the release and the burst use, by one function both call, and a
+  test holds the two together. It shows:
+
+  | Part | What is drawn |
+  | --- | --- |
+  | Where she comes from | The lead-in, with marks that move in her direction, and where she joins it |
+  | Where the weapon leaves | A line across her path with the word for it: "guns open", "release" |
+  | Where it lands | The kind's own shape (AR10 to AR17): a line of cells, an oval per pair, a disc per bomb, a strip of fire, an oval of bomblets, a ring on a target |
+  | The order of firing | A light running through the aim points first to last; what has been fired dims |
+  | Where she goes after | The run-out and her turn away |
+  | Friends in it | Each of our people, guests, prisoners, animals and buildings in the shape is outlined, with a count beside the mouse |
+  | Why not | The whole run in the refused look, with the reason in words |
+
+  Colour is never the only sign: a refused run is hatched and says why; friends are outlined and counted.
+- **AR5. The run stays drawn until it is over**, whether she is selected or not, and can be switched off in the map's view settings.
+- **AR6. What refuses a run** [A], each with its reason in words: an aim point under a mountain roof; a run that cannot be joined or left
+  inside the fuel she has; a weapon with nothing to fire. **The map's edge refuses nothing**: she flies in from beyond it (AR9). A thin roof
+  does not refuse: the weapon meets the roof, as the game's falling shells do.
+- **AR7. Friends in the shape** [A]: warned and counted, and the order then asks once ("3 of ours are inside. Fly it anyway?"). Whether it
+  should only warn, as his does, is card `ar-friends`.
+- **AR8. Several aircraft, one run** [A]. With several aircraft selected, one placed run is flown by each in turn, spaced so no two are on the
+  line together. This answers the complaint that several aircraft take too much steering.
+
+## Flying the run
+
+- **AR9. The join** [A]. From her circle she turns once, steadily, to roll out on the line with the lead-in ahead. If she is badly placed she
+  flies out to one side and turns back. **If her circle does not fit between the target and the map's edge, she leaves the map, turns outside
+  it and comes back in on the line.** Time outside is real time at her speed; she can be seen leaving and returning. This is how a jet whose
+  tightest circle is 30 cells attacks something 10 cells from the edge.
+- **AR10. On the line** [A] she flies straight at the run's own speed and height. A weapon fires or leaves only while she is within the
+  kind's limits of the line (degrees off its heading, cells to its side). Outside them she holds fire, **and what she held stays aboard**.
+- **AR11. Pulling out** [A]: straight on for the run-out, then back to her circle, or round again with **Fly it again** ticked. Repeating
+  stops when the weapon is empty, the run is refused, an order arrives, or she reaches bingo fuel.
+- **AR12. Breaking off** [A]: **Break off** on her bar, any move order, or bingo fuel ends a run at once; a weapon already falling still falls.
+- **AR13. How it is built** [A, code]. A saved overlay on ordinary forward flight, as the cargo drop pass is, and never a new flight state:
+  a new state would touch every list of states (engines, judging, fuel, saving), and the pass already has the approach, the lined-up check and
+  the go-round. The run has its own fuel phase (JT7 of the jet's record: every flight activity names one, and a test refuses one that does
+  not), so a run at high power costs its real fuel.
+- **AR14. A moving target** [A]. A run laid on the ground stays where it was laid. A run laid on a target (AR16, AR17, and the gun line by
+  choice) is fixed when she rolls out on the lead-in, and the preview shows the fixed place. Leading a moving target by guesswork is not
+  designed: his author tried it and took it out, and the honest answer is a longer line.
+
+## The kinds of run
+
+**A kind is data** (AR18): a run kind Def holds the figures below, and a weapon names its kind. Figures are authored [A] and set when each is
+built, at our map scale; his are named only to show that the kinds differ.
+
+| Kind | How the player aims | When it leaves | What lands | What the preview shows |
+| --- | --- | --- | --- | --- |
+| **Gun line** (AR19) | Press where the line starts, drag to point it; its length follows the rounds a pass may use | When her aim point reaches the line's start; stops at its end | Shells walking down the line at her speed, one cell wide | The line cell by cell, "guns open", cells and rounds |
+| **Rockets** (AR20) | A point and a direction | Far out, so they are seen flying in ahead of her | Pairs, each further down the run, each rocket down its own pod's lane | An oval per pair, in firing order; no centre line |
+| **Plain bombs** (AR21) | A point and a direction; the drag's length sets the gap | Before the aim point, by her speed and the fall | A stick: one bomb or a pair per release, centred on the point | A disc per bomb at its real blast size; the release line |
+| **Incendiaries** (AR22) | As bombs | As bombs, lower | A small burst, then a front of fire that runs forward along her path | **The strip the fire will cover**, not a disc |
+| **Cluster bombs** (AR23) | As bombs | Earlier and higher | The case opens in the air and throws bomblets over an oval lying along her path | **The oval**, and how many bomblets |
+| **Guided bombs** (AR24) | One target or point each, up to what she can guide | Anywhere inside the bomb's reach of the target; no line over it | One bomb on its target | A ring at each target, and the reach she must be inside |
+| **Missiles at the ground** (AR25) | A target the seeker can find (a radar that is on, a vehicle) | A long way out | One missile; if the target dies first, the seeker looks nearby | A ring on the target showing where the seeker may look again |
+| **Side guns in a circle** (AR26) | A point to circle | While circling, as each gun bears | Fire into the circle's middle from the side | The circle, and the arc where the guns bear |
+
+- **AR19. The gun line** [A]. The guns point ahead of her at a fixed distance. They open as that point crosses the line's start and close at its
+  end. Rounds are spread evenly along the line, so more rounds a pass means a longer or a denser line (a choice on the weapon's widget:
+  **short and dense / long and thin**). Shells come from above at her dive angle: a wall on her side of the impact shades the cells behind it,
+  worked out from the wall's height and the angle, not a chance.
+- **AR20. Rockets** [A]. A salvo size is chosen on the widget (**pair / half / all**). Each rocket flies from its own pod; its smoke trail is
+  drawn. Rockets are fast and flat, so they do not use the bomb's slow fall.
+- **AR21. Plain bombs** [A]. A bomb falls forward from where it left: the throw is her speed times the fall time, and the fall time follows
+  from the run's height. No drag is modelled (the vehicles' rule), and the record says so. Release modes: **one, pair, all**. The plan is made
+  for the bombs really aboard, so an odd last bomb falls on the centre line. Bombs leave the picture as they leave the aircraft.
+- **AR22. Incendiaries** [A]. Flown low and level. The fire front starts just short of the impact and runs forward along her path, narrowing at
+  both ends; each cell it reaches is fuelled and lit through the game's own fire. **Rain, snow and wet ground shorten the strip, and the
+  preview shows the shortened strip**, because the weather is known when the run is placed. Roofed cells are not lit from above.
+- **AR23. Cluster bombs** [A]. The bomblets' places inside the oval are worked out when the run is ordered, evenly spread with a fixed pattern
+  turned to her heading, so the preview can show every one. Only some play their full sound, so forty bangs do not become noise; each still has
+  its flash. **Bomblets that fail to go off and lie waiting** are a real thing [C]; whether we model them is card `ar-duds`.
+- **AR24. Guided bombs** [A]. Laser guidance needs something lighting the target (her own camera, another aircraft, a person with a designator)
+  and a clear line to it until the bomb lands: smoke and heavy weather break it, and the preview says "no line to the target" before the order.
+  Satellite guidance needs the navigation signal ([the jet's sensors](vehicle-f35b-signature-sensors.md), JS13); without it the bomb falls as a
+  plain bomb aimed by her computer, and is drawn so.
+- **AR25. Missiles at the ground** [A]: the anti-radiation missile is the first, tying into [radar and air defence](radar-and-air-defence.md)
+  (RD18) and [electronic warfare](electronic-warfare.md) (EW13): it needs a radar that is transmitting, and a radar switched off in time is
+  missed. Seekers follow the missile kit's existing seeker and lure rules [code].
+- **AR26. Side guns in a circle** [A]. For an aircraft whose guns point sideways (the C-27J's later gunship fit; a door gun on the Osprey): she
+  circles the point at the radius her guns need. Not the jet's.
+- **AR27. Diving and air-to-air passes**: a dive kind is left room for and not designed; passes at aircraft are in
+  [the jet's air to air record](vehicle-f35b-air-to-air.md).
+- **AR18. Kinds are Defs** [A]: placer (line, point with direction, target, circle), lead-in, run-out, height, speed share, limits for firing,
+  release distance or its rule, spacing across and along, how many a pass, the footprint's shape, and the fuel phase. A weapon's Def names its
+  kind. Another aircraft, or another author's, takes a kind up in XML.
+
+## Away: the sortie
+
+Built on "Fly a mission" ([aircraft orders](aircraft-orders.md), AO1), which already designs the order, the fuel check and the circling.
+
+- **AR28. Where she may go** [A]:
+
+  | Target | What happens |
+  | --- | --- |
+  | A place whose map is open | She arrives over it flying, at the edge nearest her way in, and circles the point the player picks |
+  | A place with no map yet (a faction's town, a site) | The map is opened for the strike, as walking in would open it, and she arrives over it. Card `ar-map-opens` |
+  | Our own colony, or a place we hold | Allowed: a mission over home is a mission |
+  | An empty tile | Refused with its reason, unless something of ours or something found is there |
+
+- **AR29. Reach, shown before the order** [A]. On the world map three rings round her, each a different line style and labelled in words:
+  **there, fight, and home**; **there and home**; **one way**. They are worked out from the fuel and the load she really has
+  ([stores](vehicle-f35b-stores.md)). Hovering a place gives the sum: fuel out, fuel over the target for the minutes chosen, fuel home, what is
+  left.
+- **AR30. Time over the target is the player's choice** [A]: buttons for 5, 10, 20 or 40 minutes of the game's time, each showing whether the
+  fuel allows it. The reserve is the fleet's bingo rule [code], not a second one.
+- **AR31. Over the target** she takes every order she takes at home: a new point to circle, runs, break off, home. She never lands on a map
+  that is not ours unless ordered to a strip or pad there.
+- **AR32. Going home** [A]: on the order; when the weapons marked as her main ones are spent, if **Come home dry** is on (AO3); or at bingo
+  fuel. A run in progress is finished first unless fuel forbids.
+- **AR33. The map she leaves** closes by the game's own rule once nobody of ours is on or over it. What the strike did is kept on the place's
+  own record, so the town struck is the town that remembers it (cross-map strikes, rule SB49).
+- **AR34. A strike with no map opened at all** is not designed here. The owner chose the sortie (23 Dec 2026), and their earlier rule stands
+  that a strike is settled only on a loaded map for things that are aimed by sight (18 Nov 2026). Missiles keep their own sums.
+
+## Being shot at
+
+- **AR35. Hits are the game's own** [A]. No flat chance to dodge is added to any aircraft of ours: under Combat Extended a fast, high target is
+  already hard to hit by its own sums, and flares and jamming are things the crew does (the countermeasures already built). Whether a simple
+  share for speed should exist where Combat Extended is absent is card `ar-speed-miss`.
+- **AR36. Disable before destroy** (autonomous aircraft, UA40, built here) [A]. Over a map, damage counts as it does between places today:
+  flight controls and airframe under their limits [code: `AirCombatRule.StaysUp`], engines out, fuel gone, pilot down. Each leads to the same
+  thing: she is coming down, and how depends on what still works.
+- **AR37. The emergency landing** (MV10; autonomous aircraft, UA32, built here; [airmanship](airmanship.md), AM1) [A]. With control left she
+  glides along her heading at the glide her airmanship row gives, and the player may point her at open ground inside the reach shown. She
+  touches down and slides; the slide's length follows her speed and the ground; every part takes harm by that speed; she stops early against
+  a wall and is wrecked where she cannot stop. With no control left she falls where she is.
+- **AR38. Fire** [A]. Fuel aboard at the landing leaks and may burn by the amount aboard; stores aboard may cook off through the existing
+  service [code]. Leaks and fire need no setting in this game (the owner, 16 Dec 2026).
+- **AR39. Wobble** [A]. Damaged flight controls and gusts push her off a line. The push is a sum of the controls' health and the map's wind,
+  never a roll: with worn controls in a storm she cannot hold the firing limits, fires less, and the run's label says "holding fire: off the
+  line". An engine out slows her and lengthens every turn.
+- **AR40. Signs** [A]: smoke from a hurt engine, flame from a burning one, a letter and a word on her bar for each state (hurt, coming down,
+  down). Every warning tone has a sign to see.
+
+**Risk** [A]: losing an aircraft and its crew at once, with little warning for a new player, is **high**. Setting: **"Aircraft can be shot down
+over a map"**, **off** by default; off, a hurt aircraft over a map keeps today's behaviour. Whether it should start on is card `ar-shot-down`.
+
+## Rearming
+
+- **AR41. Our own job, many hands** [A]. Guns are refilled and stores hung by the top-up kit's pattern [code], under the "Rearm and refuel"
+  work type: each hauler reserves only their own stack, several work at once, and a round too heavy for one person is carried by two or on a
+  trolley ([stores](vehicle-f35b-stores.md), JW8, JW9). Ammunition never has to pass through the aircraft's cargo.
+
+## What our other aircraft gain
+
+- **AR42. The Osprey and the C-27J** [A]: the Osprey's nose gun, already in her tree, takes the gun line; a side-firing fit takes AR26. Their
+  cargo drop pass moves onto the same placer and preview, so one way of pointing a pass serves supplies, water and weapons.
+- **AR43. Other authors' aircraft flown by our flight** (tracker row MV12) take a kind in XML, once the owner opens that row.
+
+## Other factions
+
+| Where | What happens |
+| --- | --- |
+| **Their aircraft attacking us** | They fly the same kinds, from kept aircraft, only with faction attacks' "Enemy air strikes" on (FA49, off by default; slice `fa-s7`, which waits on this record's `ar-s2`). **The run is drawn for the player from the moment a lookout or a radar of ours sees her**, never before |
+| **Parked where we attack** | Nothing runs. A run of ours may hit them (FA52's mirror) |
+| **Captured** | Ours, with whatever is aboard |
+| **Shot at by us** | AR36 to AR38 hold for theirs as for ours, under the same setting |
+| **Cost with several over a map** | AR44 |
+
+## Its cost
+
+- **AR44.** A run costs nothing until placed. While placing, the preview is worked out when the mouse moves to a new cell, not each frame. In
+  flight, a run adds one short check a tick for the aircraft flying it (is she inside the limits, is it time to release). Footprints are
+  worked out once, at the order. Measured with the game's own dev-mode timing report, against the vehicles' budget, with one aircraft and
+  with six.
+
+## The placer, held to the seven lines
+
+| Line | How it is met |
+| --- | --- |
+| Each part has a name | The label names the kind and its parts: lead-in, release, footprint, run-out |
+| Colour never alone | Refused is hatched with words; friends outlined and counted; each kind's footprint has its own shape |
+| Figures whole, with unit | Cells, rounds, bombs, seconds to release; nothing cut |
+| A step shows its answer; the last says the whole | The label's last line: "12 bombs in 6 pairs over 40 cells; 2 of ours inside; she is back in her circle in 31 s" |
+| One name for one thing | A kind's name is the same on the button, the label, the guide and the weapon's Def |
+| Keys shown | Arrows, rotate keys, Enter, Escape, at the label's foot |
+| An empty screen says what to do | A weapon with nothing aboard says what to load and where |
+
+## Build slices
+
+In `config/designs/ar.json`; each is its own session.
+
+| Slice | What it builds | After |
+| --- | --- | --- |
+| `ar-s1` | The run kit: placer, preview, join (from beyond the edge too), firing limits, pull-out, fuel phase, the gun line, kinds as Defs (AR1 to AR19) | - |
+| `ar-s2` | Things that are released: rockets, plain bombs, incendiaries, cluster bombs, guided bombs, missiles at the ground (AR20 to AR25), against a small store interface the jet's stores then fill | `ar-s1` |
+| `ar-s3` | The sortie: reach rings, time over the target, over the target, going home (AR28 to AR34) | `ar-s1`, `ao-s2` |
+| `ar-s4` | Being shot at over a map: disable before destroy, the emergency landing, fire, wobble, behind its setting (AR35 to AR40) | `ar-s1` |
+| `ar-s5` | Rearming guns by many hands; the Osprey's gun and the drop pass on the new placer (AR41, AR42) | `ar-s1` |
+| `ar-s6` | Sketch: side guns in a circle, the dive, other authors' aircraft (AR26, AR27, AR43) | `ar-s2` |
+
+## What a next game would need
+
+The geometry (join, line, limits, release point, footprints) is game-free, in the Framework's `Rules/` with tests. A next game supplies its map
+scale, its own flight and its own way of making a burst.
+
+## Open questions, as cards
+
+Each is on the Decisions page; every option offered is listed, the agent's lean in bold [A].
+
+| Card | Question | Options |
+| --- | --- | --- |
+| `ar-friends` | When an attack run's footprint holds our own people or buildings, what should the order do? | **Warn, then ask once** · Warn only · Refuse |
+| `ar-duds` | Should some cluster bomblets fail to go off and lie waiting? | No duds · **Yes, behind a setting, off** · Yes, behind a setting, on |
+| `ar-map-opens` | May a sortie open the map of a place that has no map yet? | Yes, as his does · **Yes, asking each time** · Open maps only |
+| `ar-speed-miss` | Without Combat Extended, should a fast aircraft be harder to hit? | **A share that follows her speed** · Nothing added · A flat share |
+| `ar-shot-down` | Should 'Aircraft can be shot down over a map' start on or off? | **Off, by the rule** · On |
+
+## Who chose what
+
+- **The owner**: attack runs for our own flight; the shared record; inspired by potemkinvillager, in our own code and pictures; a kind per
+  weapon; the sortie adapted.
+- **Agent proposals**: every row marked [A], the kinds' details, the join from beyond the edge, the run as an overlay, the risk grade, the
+  slices. Open ones are cards `ar-friends`, `ar-duds`, `ar-map-opens`, `ar-speed-miss`, `ar-shot-down`.
+
+## Sources
+
+potemkinvillager's Close Air Support, Harrier VTOL and EA-6B Prowler (Steam Workshop items 3842292130, 3826359341, 3835738691): the source
+shipped in each mod's folder and its players' comments, read 23 Dec 2026 and summarised in our own words; no licence was found, so nothing of
+theirs is used. Our earlier reads are in [close air support jets](archive/close-air-support-jets.md) and
+[flight over the map](archive/vehicle-flight-over-the-map.md). No endorsement by its author is implied.

@@ -396,3 +396,5 @@ Put as cards on 27 Nov 2026 and answered that day. Each as put: every option, th
     ([Fiskerforum](https://fiskerforum.dk/?p=332561), seen only as a search excerpt).
   - Combat Extended aiming by the light at the target: its own code, `CE_Utility.GetLightingShift` and
     `Verb_LaunchProjectileCE.ShiftVecReportFor` (read with `scripts/query-code.py`).
+
+**Linked from [the F-35B](vehicle-f35b.md)** (23 Dec 2026, design only): she is held to the lines every aircraft meets, and VS11's for military machines; her stores and signature are new ground this standard may gain lines for once built.

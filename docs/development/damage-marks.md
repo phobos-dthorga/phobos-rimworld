@@ -193,3 +193,5 @@ A building with no marks costs one comp lookup when its hit points change.
 3. ~~**The HF antennas**~~: built (Framework 0.752.0, Signals and Society 0.507.0), "The HF wire antennas" above. The upright antennas (the trap
    vertical, the Yagis and the masts of the radio's other bands) keep the game's marks, as their footprints sit under their pictures.
 4. **Machine parts**: the chemistry works' machines could show a worn part's mark once their parts carry roles worth showing.
+
+**Linked from [the F-35B](vehicle-f35b.md)** (23 Dec 2026, design only): her damage looks follow this record's one model, one per part and facing.

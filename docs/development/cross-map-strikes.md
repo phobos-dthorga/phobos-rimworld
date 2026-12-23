@@ -152,3 +152,5 @@ game was running. It may hold lines back; a quiet log is not proof that nothing 
 - **RimWorld 1.7** by Ludeon Studios: `Verse.Projectile` and `RimWorld.Planet.PlanetLayer`, read from our decompile.
 - **InterRim Ballistic Missile**: its CIWS targeting, read from our decompile of its 1.6 build.
 - The owner's save PG6 and `Player.log` of 11 Nov 2026, read only.
+
+**Linked from [attack runs and sorties](aircraft-attack-runs.md)** (23 Dec 2026, design only): AR33 and AR34: an aircraft's far strike opens the place's map (the owner's answer of 23 Dec 2026: adapt the Sortie), what it did is kept on the place's own record, and a strike with no map opened is not designed for aircraft.

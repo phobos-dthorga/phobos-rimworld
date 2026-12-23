@@ -1363,3 +1363,5 @@ differs from the rows above is kept here; what the version delivered is in the t
 Each slice waits for the owner's word.
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X20: orders to client states from any desk on the data network; in a war, a cut cable or a taken desk matters.
+
+**Linked from [keeping the F-35B](vehicle-f35b-keeping.md)** (23 Dec 2026, design only): JK19 and card `f35-get`: a close ally may sell a jet and hold its spares; CS9's landing field is a forward base (JT26); overflight by a jet nobody can see is left to row JT28.

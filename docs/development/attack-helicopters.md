@@ -113,3 +113,5 @@ Read against the designs under way, 22 Dec 2026. Each note sits in the row its s
 
 - **The C-130's hold and airdrops beside ours** (NM3 in the [new-mods review](new-mods-review-2026-12-07.md)): studied
   the same day, and they do not clash ([the record](c130-airdrops-beside-ours.md)); a held vehicle weighs there since Vehicles 0.171.1.
+
+**Linked from [attack runs and sorties](aircraft-attack-runs.md)** (23 Dec 2026, design only): AR43: the same kinds of run serve other authors' helicopters once tracker row MV12 is opened; nothing here changes.

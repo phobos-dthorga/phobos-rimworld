@@ -31,6 +31,629 @@
       "why": "The gain is large and measured for the C-27J; the Osprey's main sounds are already real recordings",
       "from": "docs/development/sound-lora-pilot.md",
       "asked": "2026-12-21"
+    },
+    {
+      "id": "ar-friends",
+      "question": "When an attack run's footprint holds our own people or buildings, what should the order do?",
+      "context": "The preview outlines and counts them either way. potemkinvillager's aircraft only warn.",
+      "options": [
+        {
+          "id": "ask-once",
+          "label": "Warn, then ask once",
+          "detail": "The order asks 'Fly it anyway?' before it is given"
+        },
+        {
+          "id": "warn-only",
+          "label": "Warn only",
+          "detail": "Outlined and counted; the order goes through, as his does"
+        },
+        {
+          "id": "refuse",
+          "label": "Refuse",
+          "detail": "No run may be placed over our own"
+        }
+      ],
+      "lean": "ask-once",
+      "why": "One extra press against a colonist killed by a slip of the hand; a danger-close run is still possible",
+      "from": "docs/development/aircraft-attack-runs.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "ar-s1",
+        "ar-s2"
+      ]
+    },
+    {
+      "id": "ar-duds",
+      "question": "Should some cluster bomblets fail to go off and lie waiting?",
+      "context": "Real cluster bombs leave duds that harm people later; that is why many countries ban them.",
+      "options": [
+        {
+          "id": "no",
+          "label": "No duds",
+          "detail": "Every bomblet goes off"
+        },
+        {
+          "id": "setting-off",
+          "label": "Yes, behind a setting, off",
+          "detail": "A share lie as hazards anyone may set off, cleared by a careful person; graded high"
+        },
+        {
+          "id": "setting-on",
+          "label": "Yes, behind a setting, on",
+          "detail": "The same, on from the start"
+        }
+      ],
+      "lean": "setting-off",
+      "why": "It is true to the weapon and a real consequence, but it can maim a colonist days later with little warning",
+      "from": "docs/development/aircraft-attack-runs.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "ar-s2"
+      ]
+    },
+    {
+      "id": "ar-map-opens",
+      "question": "May a sortie open the map of a place that has no map yet?",
+      "context": "Your answer was to adapt his Sortie. His now opens a faction base's map for the strike; our records had known only open maps. Opening a large base's map takes the game a while.",
+      "options": [
+        {
+          "id": "yes",
+          "label": "Yes, as his does",
+          "detail": "The map is made for the strike and closes when she leaves"
+        },
+        {
+          "id": "ask",
+          "label": "Yes, asking each time",
+          "detail": "A line warns that the map will be opened, with Go and Cancel"
+        },
+        {
+          "id": "open-only",
+          "label": "Open maps only",
+          "detail": "A place must already be open, by people of ours there"
+        }
+      ],
+      "lean": "ask",
+      "why": "It keeps the far strike you asked for, and nobody is surprised by the pause or by a base waking up",
+      "from": "docs/development/aircraft-attack-runs.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "ar-s3"
+      ]
+    },
+    {
+      "id": "ar-speed-miss",
+      "question": "Without Combat Extended, should a fast aircraft be harder to hit?",
+      "context": "With Combat Extended a fast, high target is already hard to hit by its own sums. Without it the game's shots take no account of speed. His jets use a flat 40% miss.",
+      "options": [
+        {
+          "id": "by-speed",
+          "label": "A share that follows her speed",
+          "detail": "Worked out from speed across the shooter's view; nothing when she hovers"
+        },
+        {
+          "id": "none",
+          "label": "Nothing added",
+          "detail": "The game's own chances stand"
+        },
+        {
+          "id": "flat",
+          "label": "A flat share",
+          "detail": "One figure per aircraft, as his"
+        }
+      ],
+      "lean": "by-speed",
+      "why": "A sum from a real thing, in keeping with honest data; a hovering aircraft gains nothing",
+      "from": "docs/development/aircraft-attack-runs.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "ar-s4"
+      ]
+    },
+    {
+      "id": "ar-shot-down",
+      "question": "Should 'Aircraft can be shot down over a map' start on or off?",
+      "context": "Today nothing brings one of our aircraft down over a map. The shared rule grades losing an aircraft and crew at once as high risk, so its setting starts off.",
+      "options": [
+        {
+          "id": "off",
+          "label": "Off, by the rule",
+          "detail": "The player turns it on"
+        },
+        {
+          "id": "on",
+          "label": "On",
+          "detail": "As the C-27J's LAPES was put on against the rule, by your word"
+        }
+      ],
+      "lean": "off",
+      "why": "The rule's default; you have overruled it before where a thing was the point of the machine",
+      "from": "docs/development/aircraft-attack-runs.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "ar-s4"
+      ]
+    },
+    {
+      "id": "f35-first-stores",
+      "question": "Which weapons does the F-35B carry first?",
+      "context": "The stores kit carries any kind on any aircraft. The real F-35B is not known to carry rockets, cluster bombs or napalm-type bombs, which are three of the runs you admire.",
+      "options": [
+        {
+          "id": "real-only",
+          "label": "Her real loads only",
+          "detail": "Gun pod, laser and satellite bombs, plain bombs, later her missiles; the other kinds wait for another aircraft"
+        },
+        {
+          "id": "real-plus",
+          "label": "Real loads, plus rockets, incendiaries and cluster bombs",
+          "detail": "She carries every kind of run from the start"
+        },
+        {
+          "id": "all-kit",
+          "label": "Real loads on her; every kind built in the kit",
+          "detail": "The kit holds all six kinds; the Osprey and C-27J may take those she does not"
+        }
+      ],
+      "lean": "all-kit",
+      "why": "Keeps 'armed as the real machine' and still gets every kind of run built and flown",
+      "from": "docs/development/vehicle-f35b-stores.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "f35-s3",
+        "ar-s2"
+      ]
+    },
+    {
+      "id": "f35-munitions-tag",
+      "question": "Should munitions get a trade tag of their own, beside your eight?",
+      "context": "Every new item needs its trade row. Bombs and missiles fit none of the eight goods tags well.",
+      "options": [
+        {
+          "id": "own-tag",
+          "label": "Yes, their own tag",
+          "detail": "Sold by arms dealers and by industrial towns that hold an arsenal"
+        },
+        {
+          "id": "existing",
+          "label": "Use an existing tag",
+          "detail": "Filed with other military goods"
+        },
+        {
+          "id": "never-sold",
+          "label": "Never sold",
+          "detail": "Made at home only"
+        }
+      ],
+      "lean": "own-tag",
+      "why": "Traders can then be told apart by whether they deal in them, and world industry can count them",
+      "from": "docs/development/vehicle-f35b-stores.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "f35-s3"
+      ]
+    },
+    {
+      "id": "f35-nuclear",
+      "question": "Should she be able to carry a nuclear bomb?",
+      "context": "Some real F-35As are cleared for one; the B is not. Our nuclear weapons go by missile.",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "detail": "Missiles only"
+        },
+        {
+          "id": "later",
+          "label": "Left room for, not designed",
+          "detail": "A store class kept free for it"
+        },
+        {
+          "id": "yes",
+          "label": "Yes, design it",
+          "detail": "With launch control's permissions"
+        }
+      ],
+      "lean": "no",
+      "why": "Not true of the real B, and launch control already owns that ground",
+      "from": "docs/development/vehicle-f35b-stores.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "f35-s12"
+      ]
+    },
+    {
+      "id": "f35-antiship",
+      "question": "Should she get a weapon against ships and boats?",
+      "context": "She can find vessels with her radar. Other factions' boats are a submarine slice not yet built.",
+      "options": [
+        {
+          "id": "later",
+          "label": "Later, with other factions' boats",
+          "detail": "Designed when there is something to sink"
+        },
+        {
+          "id": "now",
+          "label": "Design it now",
+          "detail": "A missile and its run, ready for when boats exist"
+        },
+        {
+          "id": "no",
+          "label": "No",
+          "detail": "Left to the submarine and to ships"
+        }
+      ],
+      "lean": "later",
+      "why": "Nothing to use it on yet",
+      "from": "docs/development/vehicle-f35b-stores.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "f35-s12"
+      ]
+    },
+    {
+      "id": "f35-mockup",
+      "question": "Should the load screen be made first as a private page that runs the real sums?",
+      "context": "Your rule that mock-ups run the real rules. The page would let you fill stations and watch weight, roll, reach and radar distance change, before any C#.",
+      "options": [
+        {
+          "id": "yes",
+          "label": "Yes, a page first",
+          "detail": "Its figures come from the same rules the game will use"
+        },
+        {
+          "id": "no",
+          "label": "No, straight to the game",
+          "detail": "The screen is built with the stores slice"
+        }
+      ],
+      "lean": "yes",
+      "why": "The trade between load and stealth is the heart of her; it is cheap to try on a page and costly to rework in the game",
+      "from": "docs/development/vehicle-f35b-stores.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "f35-s3"
+      ]
+    },
+    {
+      "id": "f35-signature-figures",
+      "question": "Are the authored radar sizes about right?",
+      "context": "No real figure is public. Proposed: clean 0.01 m2 (seen at about a fifth of a transport's distance), a pylon 0.5, a store outside 0.3 to 1.0, doors open 1.0, reflectors 5. With four pylons and stores she is seen at about three quarters of a transport's distance.",
+      "options": [
+        {
+          "id": "as-proposed",
+          "label": "As proposed",
+          "detail": "Clean is very hard to see; loaded outside is nearly ordinary"
+        },
+        {
+          "id": "less-stealth",
+          "label": "Less stealthy clean",
+          "detail": "Clean 0.1 m2: seen at about two fifths of a transport's distance"
+        },
+        {
+          "id": "more-stealth",
+          "label": "More stealthy",
+          "detail": "Clean 0.001 m2: seen at about a ninth"
+        }
+      ],
+      "lean": "as-proposed",
+      "why": "A strong reason to carry little, without making her invisible to a good radar close by",
+      "from": "docs/development/vehicle-f35b-signature-sensors.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "f35-s4"
+      ]
+    },
+    {
+      "id": "f35-signature-words",
+      "question": "What is her radar size called on screen?",
+      "context": "One name for one thing, on every screen and letter, in each display mode.",
+      "options": [
+        {
+          "id": "radar-size",
+          "label": "Radar size",
+          "detail": "Plain: 'Radar size 0.81 m2', with the distance it means"
+        },
+        {
+          "id": "how-seen",
+          "label": "How far she is seen",
+          "detail": "Plain mode shows only the distances; the area appears in Operator and Engineer"
+        },
+        {
+          "id": "rcs",
+          "label": "Radar cross-section",
+          "detail": "The real term, in every mode"
+        }
+      ],
+      "lean": "how-seen",
+      "why": "A distance means something to a player; square metres mean something to an engineer",
+      "from": "docs/development/vehicle-f35b-signature-sensors.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "f35-s4"
+      ]
+    },
+    {
+      "id": "f35-navigation",
+      "question": "What do satellite-guided bombs need?",
+      "context": "We have no navigation satellites. The satellite kit could carry a constellation that can be jammed and lost.",
+      "options": [
+        {
+          "id": "always",
+          "label": "The signal is always there",
+          "detail": "Until a constellation is designed"
+        },
+        {
+          "id": "design",
+          "label": "Design a navigation constellation",
+          "detail": "Its own record: satellites to launch, a signal to jam; bombs fall plain without it"
+        },
+        {
+          "id": "recon",
+          "label": "Any of our satellites overhead will do",
+          "detail": "A simple stand-in on what exists"
+        }
+      ],
+      "lean": "design",
+      "why": "It gives satellites a second job and jamming a new target; until built, the signal is treated as there",
+      "from": "docs/development/vehicle-f35b-signature-sensors.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "f35-s5",
+        "f35-s3"
+      ]
+    },
+    {
+      "id": "f35-air-to-air-depth",
+      "question": "How much of air to air is built before a rival air force exists?",
+      "context": "Today the only things that fly against us are air assaults, look-see flights, raiders' aircraft and motor-pool helicopters.",
+      "options": [
+        {
+          "id": "first-part",
+          "label": "The first part, then see",
+          "detail": "Guarding home, standing ready, meeting a flight, thinning a raid; the rest held"
+        },
+        {
+          "id": "all",
+          "label": "All of it",
+          "detail": "Including patrols and holding a region's sky, ahead of the enemies for it"
+        },
+        {
+          "id": "hold",
+          "label": "Hold it all",
+          "detail": "Until factions fly air forces of their own"
+        }
+      ],
+      "lean": "first-part",
+      "why": "Enough to be useful now; the rest would be hollow without opponents",
+      "from": "docs/development/vehicle-f35b-air-to-air.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "f35-s7"
+      ]
+    },
+    {
+      "id": "f35-air-fight-default",
+      "question": "Should 'Aircraft may fight in the air' start on or off?",
+      "context": "A fight between places can lose her and her pilot far from home: high risk by the shared rule.",
+      "options": [
+        {
+          "id": "off",
+          "label": "Off, by the rule",
+          "detail": "The orders are shown greyed with the reason"
+        },
+        {
+          "id": "on",
+          "label": "On",
+          "detail": "It is what a fighter is for"
+        }
+      ],
+      "lean": "off",
+      "why": "The rule's default",
+      "from": "docs/development/vehicle-f35b-air-to-air.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "f35-s7"
+      ]
+    },
+    {
+      "id": "f35-skin",
+      "question": "Is her radar-absorbing skin modelled as a part that wears?",
+      "context": "Real upkeep of the skin is a large share of her hours. Modelled, it wears with flying and weather, raises her radar size, and is mended with its own material.",
+      "options": [
+        {
+          "id": "wears",
+          "label": "Yes, it wears",
+          "detail": "A share of wear, shown as a figure and a distance"
+        },
+        {
+          "id": "fixed",
+          "label": "No, a fixed figure",
+          "detail": "Stealth never degrades"
+        },
+        {
+          "id": "wears-setting",
+          "label": "Yes, behind a setting, on",
+          "detail": "As the first, with a switch"
+        }
+      ],
+      "lean": "wears",
+      "why": "Graded low: seen coming and mended. It gives the shelter and the ground crew a reason",
+      "from": "docs/development/vehicle-f35b-keeping.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "f35-s8",
+        "f35-s4"
+      ]
+    },
+    {
+      "id": "f35-helmet",
+      "question": "Is her helmet an item of its own?",
+      "context": "The real helmet shows the pilot her sensors' view. As an item it must be made and worn; without it she flies with less.",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "detail": "The view comes with the jet"
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "detail": "Apparel; without it no all-round view and no night runs"
+        }
+      ],
+      "lean": "no",
+      "why": "One more thing to lose and fetch, for little play",
+      "from": "docs/development/vehicle-f35b-keeping.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "f35-s9"
+      ]
+    },
+    {
+      "id": "f35-get",
+      "question": "How is an F-35B got?",
+      "context": "Real ones are sold only to trusted allies, and the seller keeps hold of spares.",
+      "options": [
+        {
+          "id": "build",
+          "label": "Built at home only",
+          "detail": "After her research, from parts by role"
+        },
+        {
+          "id": "build-or-buy",
+          "label": "Built, or bought from a close ally",
+          "detail": "A spacer-level ally sells one at high standing; spares come from them too"
+        },
+        {
+          "id": "buy-first",
+          "label": "Bought first, built later",
+          "detail": "Research lets you keep one; more research lets you build one"
+        }
+      ],
+      "lean": "build-or-buy",
+      "why": "True to history, and it gives diplomacy something large to offer and to withhold",
+      "from": "docs/development/vehicle-f35b-keeping.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "f35-s2",
+        "f35-s12"
+      ]
+    },
+    {
+      "id": "f35-pilot-loss",
+      "question": "A pilot who ejects away from home: what may happen to them?",
+      "context": "A site appears where they came down. Capture is graded high, so its setting starts off.",
+      "options": [
+        {
+          "id": "capture-off",
+          "label": "Rescue; capture behind a setting, off",
+          "detail": "Off: the pilot waits, then walks home hurt"
+        },
+        {
+          "id": "capture-on",
+          "label": "Rescue; capture behind a setting, on",
+          "detail": "Hostile people may reach them first"
+        },
+        {
+          "id": "no-site",
+          "label": "No site",
+          "detail": "The pilot walks home hurt after some days"
+        }
+      ],
+      "lean": "capture-off",
+      "why": "The rule's default, with the harsher play one switch away",
+      "from": "docs/development/vehicle-f35b-keeping.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "f35-s9"
+      ]
+    },
+    {
+      "id": "f35-wreck-prize",
+      "question": "May a faction learn from her wreck?",
+      "context": "A faction holding the wreck for some days sees her more easily for good. The same would hold for a wreck of theirs in our hands.",
+      "options": [
+        {
+          "id": "setting-off",
+          "label": "Yes, behind a setting, off",
+          "detail": "By the rule: stealth lost for good is high risk"
+        },
+        {
+          "id": "setting-on",
+          "label": "Yes, behind a setting, on",
+          "detail": "The race for the wreck is on from the start"
+        },
+        {
+          "id": "no",
+          "label": "No",
+          "detail": "A wreck is salvage only"
+        }
+      ],
+      "lean": "setting-off",
+      "why": "The rule's default; the race to recover her is the best story she can tell",
+      "from": "docs/development/vehicle-f35b-keeping.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "f35-s9"
+      ]
+    },
+    {
+      "id": "f35-colours",
+      "question": "Which paint does she come in?",
+      "context": "Paint does nothing to radar. Each scheme is a picture set to pay for.",
+      "options": [
+        {
+          "id": "grey-and-house",
+          "label": "Her real greys, and a House D'thorga scheme",
+          "detail": "Two schemes"
+        },
+        {
+          "id": "grey",
+          "label": "Her real greys only",
+          "detail": "One scheme"
+        },
+        {
+          "id": "grey-and-paintable",
+          "label": "Her greys, with paint masks for any colour",
+          "detail": "The fleet's ordinary repaint"
+        }
+      ],
+      "lean": "grey-and-paintable",
+      "why": "The masks are made with the body anyway, so a house scheme is then yours to mix",
+      "from": "docs/development/vehicle-f35b.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "f35-s10"
+      ]
+    },
+    {
+      "id": "f35-launch-control",
+      "question": "Should an aircraft's planned strike show on launch control?",
+      "context": "Launch control is the one screen for every launcher. A jet's sortie is planned on the world map.",
+      "options": [
+        {
+          "id": "marks-only",
+          "label": "As marks only",
+          "detail": "Her target and time appear there, so silos and aircraft can be timed together; she is not ordered from it"
+        },
+        {
+          "id": "full",
+          "label": "In full",
+          "detail": "She is a launcher like any other"
+        },
+        {
+          "id": "no",
+          "label": "No",
+          "detail": "Two separate screens"
+        }
+      ],
+      "lean": "marks-only",
+      "why": "Keeps one picture of a campaign without turning a pilot into a button",
+      "from": "docs/development/vehicle-f35b.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "f35-s12"
+      ]
     }
   ]
 }

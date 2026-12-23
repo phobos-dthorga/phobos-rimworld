@@ -54,3 +54,5 @@ the town's savings, as Signals and Society's savings are for radios today.
 - The gate passed before each commit; named paths only; pushed; claims released.
 - Send the fa-s6 session (the tools) the new save keys and their defaults once committed: its plans report and a check read them.
 - Questions for the owner go to `config/decisions.json` with `slices: ["fa-s4"]`; the build goes on with the lean.
+
+**Linked from [the F-35B in the air](vehicle-f35b-air-to-air.md)** (23 Dec 2026, design only): the motor pools this slice built are where enemy aircraft come from; nothing here changes.

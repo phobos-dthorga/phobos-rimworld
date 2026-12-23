@@ -471,3 +471,5 @@ The questions as they were put:
   [power and lift](vehicle-power-and-lift-design.md), [the Harrier patches](vehicle-patches.md),
   [Vehicle Framework mechanics](../vehicle-framework-mechanics.md), [the sling](vehicle-sling-design.md),
   [cross-links round one](../vehicle-crosslinks.md#vehicle-system-crosslinks-research-and-record-9-nov-2026) and [round two](../vehicle-crosslinks.md#vehicle-crosslinks-round-two-deeper-chains-more-fittings-and-what-the-stations-should-do-10-nov-2026).
+
+**Linked from [keeping the F-35B](../vehicle-f35b-keeping.md)** (23 Dec 2026, design only): JK11: ejection (A17) is designed there, for a single-seat jet.

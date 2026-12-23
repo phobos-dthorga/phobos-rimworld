@@ -154,6 +154,10 @@ that overturns an earlier one says so. Engine rows from the same records are in 
 | 1 Dec | The Cherokee runs the Chinook's T55; its 0.9 drive limit stays | owner's card; agent choice (the limit) | "Share the T55" | [th], Read this first |
 | 1 Dec | Our dispensers only with their Self-Protection Suite, by a stat added to their node | agent choice | As the C-27J's; no free flares | [th], Our dispensers |
 | 1 Dec | Power per tonne kept at the Framework's 250 on both, real figures noted | agent choice | Hover margin reads as the fleet's | [th], Figures |
+| 23 Dec | The F-35B: all four roles designed, strike built first; stealth changes with her load; real proportion over a map; 3 by 7 | owner's cards | "All four, strike built first" | [f35], The owner's choices |
+| 23 Dec | Attack runs in their own shared record, inspired by potemkinvillager, in our own code and pictures; a run per kind of weapon; his Sortie adapted | owner's cards and notes | "He takes very close attention to detail" | [ar], The owner's choices |
+| 23 Dec | The wait for the Osprey's first test is met | owner | "I've been using the Osprey so, so much. It works fine" | [f35], The owner's choices |
+| 23 Dec | A run is an overlay on forward flight, never a new state; it may start beyond the map's edge; no flat chance to dodge | agent proposal | The drop pass is the pattern; a jet does not fit a home map | [ar], Flying the run |
 
 [fo]: ../archive/vehicle-flight-over-the-map.md
 [av]: ../archive/vehicle-avionics.md
@@ -173,3 +177,5 @@ that overturns an earlier one says so. Engine rows from the same records are in 
 [mm]: ../modern-military-vehicles.md
 [os]: ../vehicle-osprey.md
 [mu]: ../archive/aircraft-munitions.md
+[f35]: ../vehicle-f35b.md
+[ar]: ../aircraft-attack-runs.md

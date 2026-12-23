@@ -356,3 +356,5 @@ every 250 ticks; the alert reads one list kept for 250 ticks.
 - **Still open**: nothing of RS23. The passes window and planner show the fast downlink since Radio 0.418.0.
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X25: RS17's distortion on a poor link applies to every screen, a desk's and a device's alike.
+
+**Linked from [the F-35B's signature and sensors](vehicle-f35b-signature-sensors.md)** (23 Dec 2026, design only): JS9: her camera's pictures go through this record's picture chain and are read at the same desks; JS13 and card `f35-navigation` ask whether the satellite kit gains a navigation constellation.

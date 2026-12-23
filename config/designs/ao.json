@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "ao",
+    "title": "Aircraft orders",
+    "records": [
+      "docs/development/aircraft-orders.md"
+    ]
+  },
+  "slices": [
+    {
+      "id": "ao-s1",
+      "name": "Turn on the spot, Come home dry with the shared Come home order, and the aircraft stand",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Flight/",
+        "record: docs/development/aircraft-orders.md"
+      ],
+      "go": "waits",
+      "rows": [
+        "AO3",
+        "AO4",
+        "AO5"
+      ]
+    },
+    {
+      "id": "ao-s2",
+      "name": "Fly a mission, on this map and the world together, with other factions checked across the orders",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Flight/",
+        "src/PhobosFramework.Vehicles/World/",
+        "record: docs/development/aircraft-orders.md"
+      ],
+      "go": "waits",
+      "after": [
+        "ao-s1"
+      ],
+      "rows": [
+        "AO1",
+        "AO6"
+      ]
+    },
+    {
+      "id": "ao-s3",
+      "name": "Taxi to the start",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Flight/",
+        "record: docs/development/aircraft-orders.md"
+      ],
+      "go": "waits",
+      "after": [
+        "ao-s1"
+      ],
+      "rows": [
+        "AO2"
+      ]
+    }
+  ]
+}

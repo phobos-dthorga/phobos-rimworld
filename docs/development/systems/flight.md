@@ -518,3 +518,5 @@ None of these is a test in game.
   fuel](../vehicle-altitude-and-turbines.md), [refuelling from cargo](../vehicle-cargo-refuel.md), [air-defence
   tie-ins](../air-defence-tie-ins.md), [modern military aircraft and vehicles](../modern-military-vehicles.md), [the V-22
   Osprey](../vehicle-osprey.md), [aircraft munitions](../archive/aircraft-munitions.md).
+
+**Designed, not built** (23 Dec 2026): [attack runs and sorties](../aircraft-attack-runs.md) and [the F-35B](../vehicle-f35b.md). This page is rewritten by the slices that build them.

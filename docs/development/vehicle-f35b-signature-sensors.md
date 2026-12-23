@@ -1,0 +1,140 @@
+# The F-35B's signature, sensors and jamming (23 Dec 2026)
+
+**Status (23 Dec 2026):** designed, rows JS1 to JS19; nothing is built. A part of [the F-35B's record](vehicle-f35b.md); its slices are
+`f35-s4` (signature), `f35-s5` (sensors) and `f35-s6` (jamming) in `config/designs/f35.json`. The radio framework's rule holds here:
+**performance first**, and [its cost](#its-cost) is stated below.
+
+Marks as in the hub: **[O]** owner, **[A]** agent's proposal, **[P]** maker's or government's page, **[S]** named source, **[C]** general
+knowledge, **[code]** read in code. **Unverified** means not read on its own page.
+
+## Read this first
+
+- **How hard she is to see is a sum, not a switch** [O]. It is worked out from what she carries, whether a door is open and how worn her skin
+  is, each time a radar asks.
+- **No real figure for her radar size is public.** Every number written about it is a claim in the press, **unverified**. Ours is authored,
+  and says so wherever players read it.
+- **Seeing costs being seen.** Her radar, her links and her jammer are transmitters on our radio model: each can be heard and located. A jet
+  running silent sees only with her passive gear.
+- **One aircraft may now carry several sensors.** Today the code allows one radar a vehicle [code: `CarriedRadars.Of`]; that limit is lifted
+  in the shared code.
+- **Stealth is against radar.** Eyes, heat seekers and listeners find her as they find anything, and afterburner makes her hot.
+
+## The real machine
+
+From general knowledge and web search summaries, 23 Dec 2026. **No maker's page was read for this table**: check each before it is shown to players.
+
+| System | What it is | Source |
+| --- | --- | --- |
+| AN/APG-81 | Her radar: an electronically scanned array in the nose, in the X band [C]; also listens and jams | [C]; Northrop Grumman is its maker, whose page was not read |
+| AN/AAQ-40 | A camera and laser under the nose, looking at the ground and the air by heat; lights targets for laser-guided bombs | [C]; Lockheed Martin is its maker, whose page was not read |
+| AN/AAQ-37 | Six heat cameras round the airframe, seeing every direction at once; warns of missiles and shows the pilot the view through the airframe | [C]; Northrop Grumman is its maker, whose page was not read |
+| AN/ASQ-239 | Listening and countermeasures: hears radars, finds where they are, throws flares and decoys | [C]; BAE Systems is its maker, whose page was not read |
+| MADL | A narrow-beam link between F-35s, hard to overhear. **Its band is not confirmed here** | [C], unverified |
+| Link 16 | The link everyone else uses, near 1 GHz, easy to hear | [C] |
+| Reflectors | Bolt-on radar reflectors worn in peacetime so she shows on ordinary radar | [C] |
+| Radar size | "A golf ball" and similar, in the press | **unverified claims**; not used as a figure |
+
+## The four questions
+
+| Question | Answer |
+| --- | --- |
+| **What does it let the player do?** | Fly unseen where a transport would be shot at; see a town's aircraft, vehicles and radars from a distance; find a radar by its own beam; blind it for a strike |
+| **What does it stop?** | Radar being a wall. It also stops stealth being free: clean means carrying little, and looking means being heard |
+| **What does it change?** | A load is chosen against who is watching. A faction that listens knows she is about even when its radar shows nothing |
+| **Who outside notices?** | Every radar, listener and direction finder in reach; our own batteries; the Dead Man's Switch defences where that mod is in |
+
+## Signature
+
+- **JS1. The sum** [A]. Her radar size, in square metres, is: her clean figure, plus each store and pylon carried outside, plus an open-door
+  figure while a bay door is open, plus a share for worn skin (JS5), plus her reflectors if fitted. A new game-free rule beside `RadarRule`,
+  with tests.
+- **JS2. Where it goes** [code]. `AirTrackSpec.radarSquareMetres` is one fixed figure on the loadout today. Its three readers (the sky's
+  detection, the radar targets, the abstract flights) ask the rule instead; an aircraft with no stores kit answers its fixed figure, as now.
+- **JS3. Doors** [A]. A bay door opens for a release for a few seconds, and for those seconds she is as plain as a store outside would make
+  her. A door jammed open stays so. The preview of a run from the bays says "seen while releasing".
+- **JS4. Figures, all authored** [A]: clean 0.01 m²; a pylon 0.5; a store outside 0.3 to 1.0 by its Def; doors open 1.0; reflectors 5; skin
+  fully worn up to 0.5. A transport's default is 5 m² by its size [code]. Radar reach goes with the fourth root of size [C], so clean she is
+  seen at about a fifth of a transport's distance, and with four pylons and stores at about three quarters. **These are the figures the owner
+  should look at first** (card `f35-signature-figures`).
+- **JS5. Her skin** wears with flying hours and with every vertical landing's heat, and is mended on the ground with its own material
+  ([keeping her](vehicle-f35b-keeping.md), JK7). Its wear is shown as a share and as the kilometres it costs her.
+- **JS6. Heat** [A]. A heat figure beside the radar one: low at cruise, higher at military power and in a hover, much higher in afterburner.
+  Heat seekers and heat cameras read it (radar and air defence, RD12; avionics' hot-engine row AD5). So a clean jet in afterburner is unseen
+  by radar and plain to a shoulder missile below.
+- **Seen as a figure, with its reason** [A]: her inspect pane and the load screen say "Radar size 0.81 m²: clean 0.01, two pylons 1.0,
+  skin 0.0 ... a search radar sees her at 38 km", in the display mode's words. One name for it everywhere (card `f35-signature-words`).
+- **The Dead Man's Switch tie-in tells the truth** [code]: it reports every aircraft of ours as not stealthy today. It will pass a level
+  worked out from the same sum, so that mod's defences are as blind to her as ours.
+- **Transponder** [code]: with it on she answers as a friend and is plain to everyone, as built. Off, our own batteries may treat her as
+  unknown, by the air zones' existing settings ([air zones](air-zones-and-identification.md)). The load screen warns when she would return
+  silent into a guarded zone.
+
+## Sensors
+
+- **JS7. A list of sensors** [A]. A loadout lists its sensors, each a row: what kind, which way it looks, what it finds, what it costs in
+  electricity and what it emits. The one-radar limit goes.
+- **JS8. Her radar** [A] on the carried-radar fields that exist [code]: X band, an authored peak power and gain well above the Osprey's
+  weather radar, a 120-degree look ahead; sees aircraft, moving vehicles, vessels and rain. **Quiet mode**: a narrower, weaker look that reaches
+  less far and is heard at a shorter distance; both distances are shown side by side.
+- **JS9. Her camera** [A] (the heat camera of autonomous aircraft's UA8): looks at one place at a time. Over a map it reveals what is under
+  it, lights a target for a laser bomb (attack runs, AR24), and counts what a strike left. On the world map a pass by a place takes a picture
+  that goes through the recon satellites' picture chain [code: `ReconPicture`], read at the same desks, dated, and ageing as theirs do.
+- **JS10. All-round heat warning** [A]: sees the flare of a missile launch and a hot aircraft, in every direction, without emitting. It joins
+  the existing warning receiver, which hears only radars [code], so a heat-seeking missile is no longer a silent one to her.
+- **JS11. Listening gear** [A]: hears radars and radios in its bands, gives a bearing at once and a place after a stretch of flying past
+  (two bearings from two places, the direction finders' own sum). Each emitter found is told to the knowledge kit as something learned by
+  listening, with how sure it is [code: `GameComponent_PhobosKnowledge`]. This is how she finds a battery before it finds her.
+- **JS12. One picture of contacts** [A]. What her sensors find joins the shared contact picture that the submarine's slice `sub-s7` builds
+  for vessels: one list, each contact with what found it, when, and how sure. Never a second picture. Whichever of `sub-s7` and `f35-s5` is
+  built first builds it for both.
+- **JS13. Guidance signals** [A]. A satellite-guided bomb needs a navigation signal. No navigation satellite exists in our kit today [code]:
+  until one does, satellite guidance works wherever the satellite kit says a constellation is up, and card `f35-navigation` asks whether to
+  design that constellation (it can be jammed, and lost) or to treat the signal as always there.
+- **JS14. Shared tracks** [A]. Two links, each a new kind of radio channel on our model with a real band and power: a **narrow link** between
+  jets, short-ranged and hard to hear, and the **wide link** to home, ships and other aircraft, heard by anyone listening. What one jet sees,
+  another may shoot at; home's radar picture gains her contacts (the radar picture sent home, RMV7, built for the Osprey).
+- **JS15. Honest fog** [A]. A strike's result is what was **seen**, not what happened: the report says "seen: two hits, one building burning"
+  with the sensor that saw it, and a later picture may correct it. The place's own record holds the truth.
+- **JS16. The pilot's view** [A]: on a map her sensors reveal what a lookout at her height would see, through cloud and at night by heat. No
+  new fog system: the game's own, fed by her.
+
+## Jamming and silence
+
+- **JS17. Her radar as a jammer** [A], on the aircraft jamming that exists [code: `AircraftJamming`]: a narrow, strong jam at one radar at a
+  time, in her radar's band only. While jamming she is not searching, and she is as loud as a transmitter gets.
+- **JS18. Silence** [A] on the emission control that exists [code]: one switch, **Silent / Quiet / Open**, sets radar, links and
+  transponder together, with what each costs in sight shown beside it. Silent, she still has her camera, heat warning and listening gear.
+- **JS19. Every emitter declared** [A]: radar, both links, radios, jammer and transponder, each with band and watts, registered with the
+  framework's emitter list [code], so every listener and direction finder of ours, and other factions' (electronic warfare, EW4), treats her
+  as it treats any transmitter. Figures a ham would ask for are on her Engineer-mode pages.
+
+## Risk and settings
+
+| Behaviour | What can be lost | Grade | Setting |
+| --- | --- | --- | --- |
+| Skin wear raises her signature | Stealth, slowly, shown as a figure, mended on the ground | Low | On with her |
+| Our own batteries fire on a silent jet | The jet | High | The air zones' existing settings; none new |
+| A strike report may be wrong | A wasted second strike | Low | None |
+
+## Other factions
+
+Their jets use the same Defs: as hard for our radars as ours is for theirs, and as loud when they transmit. A faction's listening posts hear
+her links and radar (electronic warfare, EW10). What a faction has learned of her is on the knowledge kit, per faction, never shared by magic.
+
+## Its cost
+
+Stated before anything is built, as the radio framework's rules ask.
+
+- **Signature**: no tick of its own. The sum runs when a radar asks, and its parts change only on a load change, a door moving or a mend, so
+  the answer is kept until one of those.
+- **Sensors**: each aircraft looks once every 30 ticks, not each tick, and only at what is already listed as an aircraft, vehicle, vessel or
+  emitter: never a sweep of a map's cells. The camera works only where it is pointed.
+- **Links**: a track is sent when it changes or every 250 ticks, as the Osprey's radar picture is.
+- **Listening**: reads the emitter list, which is already kept.
+- **Measured** with the game's dev-mode timing report, with one jet and with six over a map, against the vehicles' budget. A slice that goes
+  over says so and does less.
+
+## Who chose what
+
+**The owner**: stealth that changes with her load; all four roles designed. **Agent proposals**: every row [A] and every figure. Open choices
+are cards `f35-signature-figures`, `f35-signature-words`, `f35-navigation`.

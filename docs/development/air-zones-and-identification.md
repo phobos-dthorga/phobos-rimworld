@@ -192,3 +192,5 @@ The band (4 tiles); a zone declared at a guard-band station, per colony; the fir
 as it passes nearest; resentment of 2 goodwill a quadrum; the defiant neutral being the non-allied, non-hostile faction with the lowest
 goodwill toward you; enemies' bars as RD36's, +4 for a flight plan due, -2 for each radar aid; "close" as four fifths of the way in; 10
 goodwill between the claimed faction and the raider; the trust deed being Help.
+
+**Linked from [the F-35B's signature and sensors](vehicle-f35b-signature-sensors.md)** (23 Dec 2026, design only): a jet returning silent, or damaged with no transponder, meets our own batteries under this record's existing settings; her load screen warns before the flight. No new setting.

@@ -181,3 +181,5 @@ ankle bone) keep the family of our other names; Haulwright sounds the most like 
 
 The rules here are game-free: a held vehicle weighs what the tow weighs, carried distance wears no running gear, a load must be secured before it
 leaves. A next game brings its own way of holding one vehicle inside another, of drawing it there, and of telling the engine it moved.
+
+**Linked from [keeping the F-35B](vehicle-f35b-keeping.md)** (23 Dec 2026, design only): JK16: a jet that cannot fly, or her wreck, may be carried home on the trailer.

@@ -1373,3 +1373,5 @@ has endorsed anything in this record; every design in it is our own inference fr
 Every row cited from another record was checked against that record's status line on 15 Dec 2026. Code was read in this repository's
 `src/` and, for the game and other mods, with `scripts/query-code.py`; nothing of another author's was run, and none of their code is
 copied here. The save's figures came through the save index, read-only.
+
+**Linked from [attack runs and sorties](aircraft-attack-runs.md)** (23 Dec 2026, design only): FA49: enemy air strikes fly the same kinds of run, drawn for the player only once seen; slice `fa-s7` waits on `ar-s2`. **Linked from [the F-35B](vehicle-f35b.md)** (23 Dec 2026, design only): FA52: a parked jet is the richest target a raid on aircraft has; FA37 and FA46, the kept motor pools and airfields, are where every aircraft she fights comes from (JA rows).

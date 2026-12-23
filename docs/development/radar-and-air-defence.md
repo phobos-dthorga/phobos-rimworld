@@ -955,3 +955,5 @@ unless marked.
   the SM-3's at about 247 km ([Wikipedia, USA-193](https://en.wikipedia.org/wiki/USA_193)).
 - Not reached: the makers' own pages and Jane's itself. Missile masses in the Defs (45, 590 and 2,300 kg) are approximate, from each
   missile's Wikipedia page as remembered, not read that day.
+
+**Linked from [the F-35B's signature and sensors](vehicle-f35b-signature-sensors.md)** (23 Dec 2026, design only): JS1 to JS6: radar size becomes a sum the existing readers ask for; RD12 and AD5 read her heat, which afterburner raises. **Linked from [attack runs and sorties](aircraft-attack-runs.md)** (23 Dec 2026, design only): AR25: the anti-radiation missile of RD18 gets its run.

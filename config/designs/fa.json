@@ -410,6 +410,9 @@
       "id": "fa-s7",
       "name": "Attacks of their own choosing, each behind its own setting, off: far sites, convoys, aircraft on the ground, air strikes",
       "state": "sketch",
+      "waits": [
+        "ar-s2 of the attack runs list, for FA49: enemy air strikes fly the shared attack runs (docs/development/aircraft-attack-runs.md)"
+      ],
       "rows": [
         "FA40",
         "FA41",
