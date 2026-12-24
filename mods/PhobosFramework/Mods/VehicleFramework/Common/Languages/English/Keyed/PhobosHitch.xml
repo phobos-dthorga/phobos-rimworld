@@ -2,7 +2,7 @@
 <LanguageData>
   <!-- The hitch (Framework 0.101.0): a vehicle tows a trailer. docs/development/vehicle-hitch-design.md -->
   <PhobosHitch_HitchGizmo>Hitch a trailer</PhobosHitch_HitchGizmo>
-  <PhobosHitch_HitchGizmoDesc>Choose a trailer standing within {CELLS} cells. A colonist walks over and couples it, and it is set straight behind this vehicle. The trailer and all it carries then add to the weight the engine must pull.</PhobosHitch_HitchGizmoDesc>
+  <PhobosHitch_HitchGizmoDesc>Choose a trailer with its drawbar within {CELLS} cells of the hitch. A colonist walks over and couples it, and it is set straight behind this vehicle. The trailer and all it carries then add to the weight the engine must pull.</PhobosHitch_HitchGizmoDesc>
   <PhobosHitch_CancelGizmo>Leave the trailer</PhobosHitch_CancelGizmo>
   <PhobosHitch_CancelGizmoDesc>Stop waiting for {TRAILER} to be coupled.</PhobosHitch_CancelGizmoDesc>
   <PhobosHitch_UnhitchGizmo>Unhitch</PhobosHitch_UnhitchGizmo>
@@ -18,7 +18,7 @@
   <PhobosHitch_LineHitchCouplings>Hitch: {COUPLINGS}</PhobosHitch_LineHitchCouplings>
   <PhobosHitch_LineTowedBy>Couples by: {COUPLING}</PhobosHitch_LineTowedBy>
   <PhobosHitch_DrawbarBroken>The drawbar of {TRAILER} is broken: there is nothing to couple to until it is repaired.</PhobosHitch_DrawbarBroken>
-  <PhobosHitch_TooFar>{TRAILER} is too far away. Park within {CELLS} cells of it.</PhobosHitch_TooFar>
+  <PhobosHitch_TooFar>{TRAILER} is too far away. Park with the hitch within {CELLS} cells of its drawbar.</PhobosHitch_TooFar>
   <PhobosHitch_Moving>{TRACTOR} is moving. Stop it first.</PhobosHitch_Moving>
   <PhobosHitch_NoRoom>There is no room behind {TRACTOR} for {TRAILER}. Clear the ground behind it, or park somewhere more open.</PhobosHitch_NoRoom>
 

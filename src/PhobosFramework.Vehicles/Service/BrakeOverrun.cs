@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using HarmonyLib;
 using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
@@ -147,28 +148,57 @@ public sealed class BrakeOverrun
     }
 }
 
-/// <summary>Moving a standing vehicle one cell without its pather, as Vehicle Framework moves it a cell: the winch's drag and a brakeless
-/// overrun share it (Framework 0.188.0).</summary>
+/// <summary>
+/// The one place that moves a standing vehicle to other cells without its own driving: a towed one, one the winch drags, one that rolls on
+/// without brakes, one pushed into a bay (Framework 0.188.0; every such move since 0.904.0, docs/development/vehicle-low-loader.md, LL19).
+/// Each move gives Vehicle Framework's own "this vehicle was moved" notice, so other mods that follow a vehicle hear of it (the owner's
+/// answer of 18 Dec 2026). A code guard refuses a vehicle moved by hand elsewhere.
+/// </summary>
 public static class VehicleShift
 {
-    public static void MoveOneCell(VehiclePawn vehicle, IntVec3 cell)
+    /// <summary>Moves a parked vehicle a cell, taking up the pipes it laid where it stood. With <paramref name="glide"/> its picture slides
+    /// to the new cell; without, it is there at once.</summary>
+    public static void MoveOneCell(VehiclePawn vehicle, IntVec3 cell, bool glide = true)
+    {
+        Hitches.TakeUpPipes(vehicle);
+        Place(vehicle, cell, vehicle.Rotation, turnFirst: false, glide);
+    }
+
+    /// <summary>
+    /// Stands a vehicle on these cells, facing this way, and tells Vehicle Framework and the map. The caller has found the cells clear.
+    /// <paramref name="turnFirst"/> says which of the turn and the move comes first: the game moves the footprint at each, and the step
+    /// between must stand on the map too.
+    /// </summary>
+    public static void Place(VehiclePawn vehicle, IntVec3 cell, Rot4 rotation, bool turnFirst, bool glide)
     {
         Map map = vehicle.Map;
         CellRect before = vehicle.OccupiedRect();
-        CellRect next = vehicle.VehicleRect(cell, vehicle.Rotation);
-        // Vehicle Framework's own patches on Position reclaim the cells and its regions.
+        // Vehicle Framework's own patches on Position and Rotation reclaim the cells and its regions.
+        if (turnFirst) Turn(vehicle, rotation);
         vehicle.Position = cell;
-        // The cell it was heading for goes with it, or it turns back to face it at the next load; what it laid where it stood comes up.
-        vehicle.vehiclePather?.ResetToCurrentPosition();
-        Hitches.TakeUpPipes(vehicle);
-        foreach (IntVec3 c in before.Cells)
+        if (!turnFirst) Turn(vehicle, rotation);
+        Tell(vehicle, glide);
+        foreach (IntVec3 c in before.Cells.Concat(vehicle.VehicleRect(cell, rotation).Cells).Distinct())
         {
             if (c.InBounds(map)) map.pathing.RecalculatePerceivedPathCostAt(c);
         }
-        foreach (IntVec3 c in next.Cells)
-        {
-            if (c.InBounds(map)) map.pathing.RecalculatePerceivedPathCostAt(c);
-        }
+    }
+
+    static void Turn(VehiclePawn vehicle, Rot4 rotation)
+    {
+        if (vehicle.Rotation != rotation) vehicle.Rotation = rotation;
+    }
+
+    /// <summary>
+    /// Vehicle Framework's notice that a vehicle was moved. It stops the vehicle's own driving and forgets the cell it was heading for, or
+    /// it would turn back to face that cell at the next load. Its job goes on: whoever moves it knows what it is doing. With
+    /// <paramref name="glide"/> the picture keeps sliding from where it was drawn; without, it is drawn on its new cells at once.
+    /// </summary>
+    static void Tell(VehiclePawn vehicle, bool glide)
+    {
+        vehicle.Notify_Teleported(endCurrentJob: false, resetTweenedPos: !glide);
+        string how = glide ? "glide" : "jump";
+        if (Seen.Wants("vehicles.moved-notice", vehicle, how)) Seen.Note("vehicles.moved-notice", vehicle, vehicle.def.defName, how);
     }
 }
 

@@ -968,6 +968,27 @@
         "src/PhobosFramework/Rules/InitiativeRule.cs",
         "src/PhobosIndustry/**/*.cs"
       ]
+    },
+    {
+      "id": "vehicle-moved-by-hand",
+      "rule": "A standing vehicle is moved to other cells in one place, which gives Vehicle Framework's own \"this vehicle was moved\" notice (low loader LL19, Framework 0.904.0; the owner's answer of 18 Dec 2026), so other mods that follow a vehicle hear of every move. Nothing else sets a vehicle's Position.",
+      "use": "VehicleShift.Place or MoveOneCell (src/PhobosFramework.Vehicles/Service/BrakeOverrun.cs)",
+      "pattern": "\\b(?:[Vv]ehicle|towed|trailer|carrier|stuck|v)\\.Position\\s*=(?!=)",
+      "files": [
+        "src/PhobosFramework.Vehicles/**/*.cs",
+        "src/PhobosFramework.Vehicles.*/**/*.cs",
+        "src/PhobosRadio.Vehicles/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosFramework.Vehicles/Service/BrakeOverrun.cs",
+          "why": "the shared place itself"
+        },
+        {
+          "path": "src/PhobosFramework.Vehicles/Flight/CompPhobosFlight.cs",
+          "why": "an aircraft in flight is moved and drawn by its own flight, many times a second"
+        }
+      ]
     }
   ]
 }

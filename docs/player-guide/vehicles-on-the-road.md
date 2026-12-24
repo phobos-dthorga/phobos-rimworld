@@ -134,7 +134,7 @@ tile's elevation.
 
 Any land vehicle can tow a trailer such as the [Pintle flatbed](trailers.md#pintle-flatbed-trailer).
 
-1. **Press Hitch a trailer** and pick one within 8 cells; a colonist couples it. **Unhitch** lets it go. **Before you hitch, read the
+1. **Press Hitch a trailer** and pick one with its drawbar within 8 cells of the hitch; a colonist couples it. **Unhitch** lets it go. **Before you hitch, read the
    label beside the mouse**: it forecasts the tow on the ground where the vehicle stands (full speed, slowed, a crawl, too heavy)
    or says why it cannot hitch. Hills and mud on the way can make it worse.
 2. **Load a hitched trailer as any vehicle**; haulers walk to it wherever it stands.

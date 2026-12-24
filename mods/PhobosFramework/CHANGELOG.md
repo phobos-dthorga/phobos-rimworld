@@ -4,6 +4,28 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.904.0] - 2026-12-24 - Draft
+
+Towing made ready for the low loader trailer: the first piece toward slice ll-s1 (docs/development/vehicle-low-loader.md, LL19 and LL22; the owner's go of
+24 Dec 2026). The figures and the words are agent-authored. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **Two long vehicles in line can be hitched without shuffling closer.** Reach is now measured from the hitch to the trailer's drawbar, not from middle to
+  middle. Nothing that could be hitched before is refused now.
+- **Other mods are told when one of our vehicles is moved**: on a tow, by a winch, rolling on without brakes, pushed into a bay, or landing with a gravship.
+  A mod that follows vehicles closely can now keep up with a towed trailer.
+
+### For modders
+
+- VehicleShift.Place is the one way to stand a parked vehicle on other cells. It gives Vehicle Framework's Notify_Teleported without ending the
+  vehicle's job, and either lets the picture glide or puts it there at once.
+- hitchReachCells in the rules Def keeps its name and its 8 cells; what it measures is now the nearer of hitch to drawbar eye and middle to middle.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.903.0] - 2026-12-24 - Draft
 
 Machines can work through steps in order (slice ms-s11; docs/development/machine-systems.md, MS21). Nothing changes in play yet: the fine chemicals works will be its first

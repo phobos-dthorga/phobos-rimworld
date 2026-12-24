@@ -184,7 +184,7 @@ public sealed partial class CompPhobosHitch : IThingHolder, IPhobosVehicleHolder
             // Over clear ground only: whatever stands in the way ends the search, as the vehicle could not drive through it.
             if (!Clear(Vehicle.VehicleRect(cell, rotation), map, towed)) return;
             if (!InLineFits(towed, props, map, ox, oz)) continue;
-            Vehicle.Position = cell;
+            VehicleShift.Place(Vehicle, cell, rotation, turnFirst: false, glide: false);
             // Seen in play (row 905): moved forward on arrival, so what it tows came down in line behind it.
             if (Seen.Wants("vehicles.trailer-arrival-room", towed)) Seen.Note("vehicles.trailer-arrival-room", towed, Vehicle.LabelShort, k.ToString());
             return;
@@ -226,7 +226,7 @@ public sealed partial class CompPhobosHitch : IThingHolder, IPhobosVehicleHolder
             if (!towed.Spawned) failure = "the game did not put it on the map";
             // Vehicle Framework moves an even-sided vehicle facing south or west a cell as it spawns it (the fault-read of 21 Nov 2026,
             // H10): it is put back on the cells that were found clear for it.
-            else if (towed.Position != cell && towed.VehicleRect(cell, rotation).InBounds(map)) towed.Position = cell;
+            else if (towed.Position != cell && towed.VehicleRect(cell, rotation).InBounds(map)) VehicleShift.Place(towed, cell, rotation, turnFirst: false, glide: false);
         }
         catch (System.Exception e)
         {

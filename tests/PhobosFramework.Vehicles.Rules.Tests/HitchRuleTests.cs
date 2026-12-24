@@ -31,6 +31,18 @@ public class HitchRuleTests
     }
 
     [Fact]
+    public void TwoLongVehiclesInLineAreCoupledByDrawbarNotByMiddles()
+    {
+        // A 6-cell truck facing north, its hitch 3.3 cells back; an 8-cell trailer straight behind, its eye 4.6 ahead of its middle.
+        double gap = 2, centre = -3.3 - gap - 4.6;
+        Assert.Equal(gap, HitchRule.CouplingReach(0, -3.3, 0, centre, 0, 4.6, -centre), 6);
+        // Facing away, its eye is the far side of it: the middles are nearer.
+        Assert.Equal(-centre, HitchRule.CouplingReach(0, -3.3, 0, centre, 180, 4.6, -centre), 6);
+        // Side by side, what coupled before still does.
+        Assert.Equal(4, HitchRule.CouplingReach(0, -3.3, 4, 0, 0, 4.6, 4), 6);
+    }
+
+    [Fact]
     public void ALongTrailerStraightensMoreSlowlyThanAShortOne()
     {
         var longOne = HitchRule.AxleFor(0, 0, 0, 8);

@@ -61,6 +61,18 @@ public static class HitchRule
         return (centreX - Math.Sin(radians) * behind, centreZ - Math.Cos(radians) * behind);
     }
 
+    /// <summary>
+    /// How far a trailer stands from being coupled (Framework 0.904.0): from the hitch to its drawbar's eye, which is
+    /// <paramref name="eyeAhead"/> cells ahead of its middle along its heading, or <paramref name="middles"/>, from middle to middle, where
+    /// that is nearer (two parked side by side, or nose to tail).
+    /// </summary>
+    public static double CouplingReach(double hitchX, double hitchZ, double centreX, double centreZ, double heading, double eyeAhead, double middles)
+    {
+        (double ex, double ez) = BehindPoint(centreX, centreZ, heading, -eyeAhead);
+        double dx = hitchX - ex, dz = hitchZ - ez;
+        return Math.Min(Math.Sqrt(dx * dx + dz * dz), middles);
+    }
+
     /// <summary>The heading of a direction: 0 north (+z), 90 east (+x), within [0, 360).</summary>
     public static double HeadingOf(double dx, double dz) => Normalize(Math.Atan2(dx, dz) * 180.0 / Math.PI);
 

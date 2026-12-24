@@ -51,7 +51,8 @@ trips, which use the recovery tow and pushing, are on [stations, yard and depots
 
 - **The player presses "Hitch a trailer"** ("Hitch a trailer or vehicle" with a recovery winch) and picks a target. The label by
   the mouse gives the refusal, or how the tractor will fare. A colonist doing Hauling work walks over and couples it.
-- **Figures** (authored, `PhobosVehicleRulesDef`): reach 8 cells, centre to centre; coupling work 900 at General labour speed; the
+- **Figures** (authored, `PhobosVehicleRulesDef`): reach 8 cells, from the hitch to the
+  drawbar's eye or from middle to middle, whichever is nearer (Framework 0.904.0: `HitchRule.CouplingReach`); coupling work 900 at General labour speed; the
   hitch 0.3 cells behind the rear edge, or a Def's `PhobosHitchPointExtension.behindCentre`.
 - **Refusals, in order** (`Hitch/CompPhobosHitch.cs:111-136`): itself; a loop or a chain too long; not a trailer and no recovery
   tow; not ours; towed by another; not on this map; drawbar broken; couplings that do not match; set up; too far; the tractor
@@ -66,6 +67,9 @@ trips, which use the recovery tow and pushing, are on [stations, yard and depots
   same rule.
 - **The jack-knife limit is an angle, not a force**: 70° by default, measured against the tractor's heading snapped to Vehicle
   Framework's eight directions. 0° means rigid (three-point implements).
+- **Every move of a towed vehicle goes through `VehicleShift.Place`** (`Service/BrakeOverrun.cs`; Framework 0.904.0), as do the winch's drag, a
+  brakeless roll, a push into a bay and a gravship landing. It gives Vehicle Framework's own notice that the vehicle was moved, so other mods that follow a
+  vehicle hear of it. The code guard `vehicle-moved-by-hand` refuses a second way.
 - **It keeps following for 90 ticks** after the tractor stops, so the trailer settles.
 - **Blocked**: the cells it would take must be in bounds, walkable and free of other vehicles. If not, the driving vehicle is
   stopped dead, and "cannot follow" is said at most every 600 ticks.

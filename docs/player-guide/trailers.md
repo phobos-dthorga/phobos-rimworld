@@ -18,7 +18,7 @@ Vehicles. [Back to working vehicles](working-vehicles.md).
 ## Towing
 
 1. **Build** from the **motor pool** tab, after **towing and trailers** research.
-2. **Hitch it**: select a land vehicle, press **Hitch a trailer** and pick one within 8 cells. A colonist who hauls couples it.
+2. **Hitch it**: select a land vehicle, press **Hitch a trailer** and pick one with its drawbar within 8 cells of the hitch. A colonist who hauls couples it.
 3. **Drive.** The trailer follows, cuts inside corners and can be shot. The vehicle keeps off walls where it can; **if the trailer
    would still hit a wall or another vehicle, it stops and says so**. Choose a more open way, or unhitch.
 4. **Unhitch** leaves it where it stands, loaded, for later.

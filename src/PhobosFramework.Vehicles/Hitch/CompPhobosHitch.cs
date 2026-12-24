@@ -140,7 +140,7 @@ public sealed partial class CompPhobosHitch : VehicleComp
         if (Couplings.Refusal(Vehicle, candidate) is { } coupling) return coupling;
         if (SetUpRefusal(candidate) is { } setUp) return setUp;
         if (!checkReach) return null;
-        if (candidate.Position.DistanceTo(Vehicle.Position) > Rules.hitchReachCells)
+        if (ReachTo(candidate) > Rules.hitchReachCells)
         {
             return "PhobosHitch_TooFar".Translate(candidate.LabelShort.Named("TRAILER"), Rules.hitchReachCells.Named("CELLS")).Resolve();
         }
@@ -149,6 +149,18 @@ public sealed partial class CompPhobosHitch : VehicleComp
         VehiclePawn head = HeadOf(Vehicle);
         if (!VehicleMotion.AtRest(head)) return "PhobosHitch_Moving".Translate(head.LabelShort.Named("TRACTOR")).Resolve();
         return null;
+    }
+
+    /// <summary>How far a candidate stands from being coupled, in cells: from the hitch to its drawbar's eye, or from middle to middle where
+    /// that is nearer (Framework 0.904.0, LL22: two long vehicles in line stand 8 cells apart, middle to middle, with the drawbar beside the
+    /// hitch).</summary>
+    double ReachTo(VehiclePawn candidate)
+    {
+        double middles = candidate.Position.DistanceTo(Vehicle.Position);
+        if (Geometry(candidate) is not { } props) return middles;
+        (double hx, double hz) = HitchPoint();
+        Vector3 centre = ((Thing)candidate).DrawPos;
+        return HitchRule.CouplingReach(hx, hz, centre.x, centre.z, VehicleHeading(candidate), props.HitchToAxle - props.AxleToCentre, middles);
     }
 
     /// <summary>
@@ -218,6 +230,7 @@ public sealed partial class CompPhobosHitch : VehicleComp
             Say(refusal, candidate, MessageTypeDefOf.RejectInput);
             return;
         }
+        double middles = candidate.Position.DistanceTo(Vehicle.Position), reach = ReachTo(candidate);
         if (!Couple(candidate))
         {
             VehicleSystemsMod.HitchLog.Debug(Vehicle.LabelShort + " (" + Vehicle.ThingID + ") could not hitch " + candidate.LabelShort + " (" + candidate.ThingID + "): no room behind it");
@@ -227,6 +240,11 @@ public sealed partial class CompPhobosHitch : VehicleComp
         Say("PhobosHitch_Hitched".Translate(crew.LabelShort.Named("CREW"), candidate.LabelShort.Named("TRAILER"), Vehicle.LabelShort.Named("TRACTOR")).Resolve(),
             new LookTargets(Vehicle, candidate), MessageTypeDefOf.TaskCompletion);
         VehicleStory.Hitched(Vehicle, candidate);
+        // Seen in play (Framework 0.904.0): coupled from further than the old reach, middle to middle.
+        if (middles > Rules.hitchReachCells && Seen.Wants("vehicles.hitch.long-reach", candidate))
+        {
+            Seen.Note("vehicles.hitch.long-reach", candidate, Vehicle.LabelShort, values: new List<KeyValuePair<string, double>> { new("middles", middles), new("reach", reach) });
+        }
         if (RecoveryTowWarning(candidate) != null) Seen.Note("vehicles.tow-over-ratio", Vehicle, candidate.LabelShort);
         if (Seen.Wants("vehicles.trailer-fault", candidate, "coupled") && TrailerFaults.Wrecked(candidate) != null) Seen.Note("vehicles.trailer-fault", candidate, Vehicle.LabelShort, "coupled");
         // Seen in play (Framework 0.298.0, row 68): a vehicle that is no trailer, hitched and towed like one.
@@ -434,19 +452,10 @@ public sealed partial class CompPhobosHitch : VehicleComp
             // first, whichever keeps it there; neither, and the trailer stays put.
             bool turnFirst = !towed.VehicleRect(cell, towed.Rotation).InBounds(map);
             if (turnFirst && !towed.VehicleRect(towed.Position, rot).InBounds(map)) return false;
-            CellRect before = towed.OccupiedRect();
-            // As Vehicle Framework moves a vehicle a cell: its own patches on Position and Rotation reclaim the cells and its regions.
-            if (turnFirst) towed.Rotation = rot;
-            towed.Position = cell;
-            if (!turnFirst) towed.Rotation = rot;
-            // H2: Vehicle Framework keeps the cell a vehicle was heading for and turns it to face that cell at every load; moved by us, it
-            // would face where it stood before. H8: a diagonal left from its own driving drew it 45 degrees off the tow.
-            towed.vehiclePather?.ResetToCurrentPosition();
+            // H2: the notice this gives also has Vehicle Framework forget the cell it was heading for, which it would turn to face at every
+            // load. The picture glides on, as the tow is drawn. H8: a diagonal left from its own driving drew it 45 degrees off the tow.
+            VehicleShift.Place(towed, cell, rot, turnFirst, glide: true);
             towed.Angle = 0f;
-            foreach (IntVec3 c in before.Cells.Concat(next.Cells).Distinct())
-            {
-                if (c.InBounds(map)) map.pathing.RecalculatePerceivedPathCostAt(c);
-            }
             SayMoved(towed);
         }
         towed.Transform.rotation = (float)HitchRule.TurnFrom(pose.Heading, facing);

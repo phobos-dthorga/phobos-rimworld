@@ -31,7 +31,7 @@ public static class GravshipLandingAlignment
             if (placed.Key is not VehiclePawn vehicle || !vehicle.Spawned || vehicle.Map != map) continue;
             IntVec3 shift = Shift(vehicle, root + placed.Value.local, placed.Value.rotation, turn);
             if (shift == IntVec3.Zero) continue;
-            VehicleShift.MoveOneCell(vehicle, vehicle.Position + shift);
+            VehicleShift.MoveOneCell(vehicle, vehicle.Position + shift, glide: false);
             if (Seen.Wants("vehicles.gravship-landing-aligned", vehicle))
             {
                 Seen.Note("vehicles.gravship-landing-aligned", vehicle, "moved " + shift.x + "," + shift.z + " after a turn to " + turn.ToStringHuman());

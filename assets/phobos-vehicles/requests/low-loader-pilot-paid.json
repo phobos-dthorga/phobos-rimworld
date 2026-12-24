@@ -1,0 +1,42 @@
+[
+ {
+  "name": "low-loader-body-north",
+  "title": "The Haulwright HW30 low loader trailer from above, bare (D'thorga Vehicles), 3 by 8 cells",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 2048,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/FlatbedTrailer/FlatbedTrailer_north.png",
+    "role": "our approved light trailer of the same maker, seen from straight above: match its outline weight, shading, palette and finish; do not copy its shape, its proportions or its layout"
+   },
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Tipper/Tipper_north.png",
+    "role": "our approved dump truck of the same maker, seen from straight above: match its finish only; do not copy its shape or its parts"
+   }
+  ],
+  "art_plan": {
+   "item": "the Haulwright HW30 low loader trailer, bare: drawbar, flat deck, the edges of six wheels and the sloping tail; no ramps, legs or chains (docs/development/vehicle-low-loader.md, LL1, LL2 and the plan for ll-s1)",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/LowLoader/LowLoader",
+   "size": "3 by 8 cells; the body without its ramps is about 6.7 cells long, 860 px in game at 128 a cell, and comes back at about 1,880 px: a little over twice its size on screen",
+   "why": "seen in the game world, so the paid route (assets/AGENTS.md); no stand-in vehicle art",
+   "note": "the pilot: two tries, the owner picks one, and nothing else of the set is asked for before that. The export makes north, south and east from it, as it is a plan seen from straight above, and lays it forward on its canvas so the ramps fit behind it. The hitch lengths and the deck's place are measured from the pick",
+   "colour_masks": "CutoutComplexPattern, the flatbed's two colours (169, 161, 126) and (218, 119, 23): masks by script",
+   "rest_of_the_set": [
+    "ramps up",
+    "ramps down",
+    "chains",
+    "hydraulic ramps",
+    "rear support legs",
+    "ratchet load binders",
+    "damage to deck and chassis (free, export_damage.py)"
+   ]
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces, no tilt and no perspective.\n\nCreate an ORIGINAL game vehicle sprite: a heavy low flat-deck trailer with three axles, made to carry a digging machine behind a truck, seen from straight above. Image 1 is our approved light trailer of the same maker: match its outline weight, shading, palette and finish. Image 2 is our approved truck of the same maker: match its finish only. Do NOT copy the shape, the proportions or the layout of either; this trailer is much bigger, wider and heavier than Image 1.\n\nTall canvas, twice as tall as wide. The trailer fills about 92 percent of the canvas's height, centred. North facing: the drawbar at the TOP edge, the rear of the deck at the BOTTOM edge.\n\nIts plan, from top to bottom: (1) at the top, about one sixth of the whole length, a strong triangular DRAWBAR of two thick dark steel beams narrowing to one round towing eye at the tip, with a small steel tool box lying across between the beams; (2) below it one long flat rectangular DECK, about three quarters of the whole length and a little over half as wide as it is long, of heavy dark weathered hardwood planks running lengthways, with a wide plain steel strip down each side where tracks would run, edged by a pale sand-grey steel frame with one thin muted orange stripe across its front edge; small steel LASHING RINGS set flat along both edges of the frame, six each side, evenly spaced; (3) the outer edges only of SIX WHEELS showing past the deck, three close together on each side, behind the middle of the deck, dark rubber tyres under narrow pale sand-grey mudguards; (4) at the bottom, a short sloping TAIL as wide as the deck, of ribbed dark steel with cross bars for grip, ending in a straight steel edge with two pairs of plain round hinge pins.\n\nThe deck is completely EMPTY and FLAT and carries nothing. The loading ramps, the legs and the chains are separate pictures, so none of them is drawn.\n\nStyle: a top-down vehicle sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, rounded corners, small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo cab, engine, seats, ramps, legs, chains, straps, winch, side boards, cargo, machine, people, mud, dust, damage, text, letters, numbers, logos, dials, screens or lamps. No floor, ground, road or shadow cast on the background. Top surfaces only."
+ }
+]

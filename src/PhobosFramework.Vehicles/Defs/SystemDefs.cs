@@ -1196,7 +1196,7 @@ public class PhobosVehicleRulesDef : PhobosRulesDef
     public float cookOffDamageBase = 10f;
     public float cookOffDamagePerCubeRootKg = 6f;
     public float cookOffDamageMax = 60f;
-    /// <summary>The hitch (Framework 0.101.0, authored): how far a trailer may stand from the vehicle that hitches it, the work of coupling it
+    /// <summary>The hitch (Framework 0.101.0, authored): how far a trailer's drawbar may stand from the hitch, the work of coupling it
     /// up, and the gap from a vehicle's rear edge to its hitch, in cells.</summary>
     public float hitchReachCells = 8f;
     public float hitchUpWork = 900f;
