@@ -31,13 +31,24 @@ public class PhobosGroundWetnessRulesDef : PhobosRulesDef
 /// temperature, daylight and wind (GroundWetnessRule). A roof is applied when the figure is read, so the inside of a building is
 /// always dry. Read it through <see cref="At"/>; vehicles' grip and an aircraft's landing ground do. Safe to add mid-game: a map
 /// with no saved figure starts dry and catches up with the next rain.
+/// <para>Worked out only while something reads it (Framework 0.889.0; the owner's card fwc-first-ask, 24 Dec 2026): the setting Rain soaks fields, Vehicle
+/// Framework (grip and landing), D'thorga Signals and Society (launches), a mod that calls <see cref="Keep"/>, or anything that has read it since
+/// the game started. Until then a map's figure stands as it was saved.</para>
 /// </summary>
 public sealed class MapComponent_PhobosGroundWetness : MapComponent
 {
     const float TicksPerHour = 2500f;
 
+    static bool kept;
+
     float wetness;
     bool faulted;
+
+    /// <summary>For a mod that reads the figure: it is kept up from now on. Call it at start-up, so that the first reading is right.</summary>
+    public static void Keep() => kept = true;
+
+    static bool Wanted => kept || FrameworkMod.Settings.rainSoaksFields || OptionalMods.IsActive(OptionalMods.VehicleFramework)
+        || OptionalMods.IsActive(OptionalMods.RadioFramework);
 
     public MapComponent_PhobosGroundWetness(Map map) : base(map) { }
 
@@ -47,12 +58,17 @@ public sealed class MapComponent_PhobosGroundWetness : MapComponent
     /// <summary>How wet the ground is at <paramref name="cell"/>: the map's figure in the open, 0 under a roof or with no map.</summary>
     public static float At(Map? map, IntVec3 cell)
     {
+        kept = true;
         if (map == null || !cell.InBounds(map) || cell.Roofed(map)) return 0f;
         return For(map)?.wetness ?? 0f;
     }
 
     /// <summary>The map's figure for open ground, or 0 with no map.</summary>
-    public static float OpenOn(Map? map) => For(map)?.wetness ?? 0f;
+    public static float OpenOn(Map? map)
+    {
+        kept = true;
+        return For(map)?.wetness ?? 0f;
+    }
 
     public static MapComponent_PhobosGroundWetness? For(Map? map) => Persistence.RememberedPart.Of<MapComponent_PhobosGroundWetness>(map);
 
@@ -96,7 +112,7 @@ public sealed class MapComponent_PhobosGroundWetness : MapComponent
         PhobosGroundWetnessRulesDef rules = PhobosGroundWetnessRulesDef.Current;
         int pass = Math.Max(1, rules.passTicks);
         // Spread across maps, so several maps never update in the same tick.
-        if ((Find.TickManager.TicksGame + map.uniqueID) % pass != 0) return;
+        if ((Find.TickManager.TicksGame + map.uniqueID) % pass != 0 || !Wanted) return;
         try
         {
             wetness = (float)GroundWetnessRule.Step(wetness, pass / TicksPerHour, map.weatherManager.RainRate, map.mapTemperature.OutdoorTemp,

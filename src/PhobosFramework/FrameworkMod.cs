@@ -22,8 +22,14 @@ public class FrameworkSettings : ModSettings
     public bool keepGameLogAlive = true;
     /// <summary>After an error whose trace shows D'thorga code, say so in the log (Logging/ErrorNotes; owner, 19 Nov 2026; on by default).</summary>
     public bool noteOurPartInErrors = true;
-    /// <summary>Write every colonist's thoughts beside each save, for the mood report (Mood/ColonyMoodFile; owner, 10 Nov 2026; on by default, agent default).</summary>
-    public bool writeColonyMoodFile = true;
+    /// <summary>Write every colonist's thoughts beside each save, for the mood report (Mood/ColonyMoodFile; owner, 10 Nov 2026). Off by default since
+    /// Framework 0.889.0 (the owner's card fwc-mood-file, 24 Dec 2026: "Off by default, kept on for you"); settings from before keep it on.</summary>
+    public bool writeColonyMoodFile;
+    /// <summary>Which defaults these settings were made under (Framework 0.889.0): raise <see cref="CurrentDefaults"/> when a default changes and settings from
+    /// before are to keep the old one. Written with every save of the settings; a file with no number is from before 0.889.0 and reads as 0.</summary>
+    public int defaultsRound;
+    /// <summary>1: the colony mood file is off for new players.</summary>
+    public const int CurrentDefaults = 1;
     /// <summary>Tell the player when a colonist keeps fetching and putting away the same thing (Work/LoopWatch; the owner's choice of 21 Nov
     /// 2026, "notice and tell"; on by default, agent default).</summary>
     public bool noticePickUpLoops = true;
@@ -283,7 +289,12 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref soundVolume, "PhobosFramework_SoundVolume", 1f);
         Scribe_Values.Look(ref systemSoundsOnOtherVehicles, "PhobosFramework_SystemSoundsOnOtherVehicles", true);
         Scribe_Values.Look(ref billPartsSource, "PhobosFramework_BillPartsSource", Bills.BillPartsSource.OthersWhereInstalled);
-        Scribe_Values.Look(ref writeColonyMoodFile, "PhobosFramework_WriteColonyMoodFile", true);
+        // Read before the settings whose default it decides, and always written, as 0 is never what is saved.
+        if (Scribe.mode == LoadSaveMode.Saving) defaultsRound = CurrentDefaults;
+        Scribe_Values.Look(ref defaultsRound, "PhobosFramework_DefaultsRound", 0);
+        // A value is written only where it differs from the default, so an older file with no word on this one means it was on.
+        Scribe_Values.Look(ref writeColonyMoodFile, "PhobosFramework_WriteColonyMoodFile", false);
+        if (Scribe.mode == LoadSaveMode.LoadingVars && defaultsRound < 1 && Scribe.loader.curXmlParent?["PhobosFramework_WriteColonyMoodFile"] == null) writeColonyMoodFile = true;
         Scribe_Values.Look(ref noticePickUpLoops, "PhobosFramework_NoticePickUpLoops", true);
         Scribe_Values.Look(ref duplicatesNotice, "PhobosFramework_DuplicatesNotice", true);
         Scribe_Values.Look(ref gasSourceMode, "PhobosFramework_GasSourceMode", GasSourceMode.Automatic);
@@ -389,7 +400,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.888.0";
+    public const string ModVersion = "0.889.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 

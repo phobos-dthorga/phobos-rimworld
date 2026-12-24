@@ -374,7 +374,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Smoke run on a lean profile](smoke-run-design.md) (18 Nov 2026): our mods alone on the quick-test map, spawned and ticked before an install. Design.
 - [Finding: patch XML kept in memory](patch-xml-kept-alive-2026-11-21.md) (21 Nov 2026): 453 MB held via VEF's settings code. Found; nothing changed.
 - [Performance savings](performance-savings.md) (18 Dec 2026): four rounds and the game's lock. Rounds one to three built, some in part; round four listed.
-- [What the Framework costs when unused](framework-cost-when-unused.md) (24 Dec 2026): start, ticks, saves, surprises. Measured; seven proposals wait.
+- [What the Framework costs when unused](framework-cost-when-unused.md) (24 Dec 2026): start, ticks, saves, surprises. Measured; one of four slices built.
 - [Dev-mode timing and Phobos Scope](timing-and-phobos-scope.md) (20 Dec 2026): Scope's recorder chosen, after ms-s6. Design.
 - [Third-party libraries](third-party-libraries-2026-12-06.md) (6 Dec 2026): NTIA P.528, FT8 and SSTV shapes, SSIM, chemistry, Companion. Chosen, not built.
 

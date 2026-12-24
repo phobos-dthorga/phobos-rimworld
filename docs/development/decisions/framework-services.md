@@ -114,7 +114,10 @@ overturns an earlier one says so.
 | 23 Nov | A full home passed over for the nearest with room | agent default | Wrecks still go home | [dr], Who chose what |
 | 23 Nov | No letter or alert for a drone called home | agent default | Not news | [dr], Who chose what |
 | 23 Nov | Padding and spare constants, not settings | agent choice | A setting nobody can judge | [dr], Limits and open questions |
+| 24 Dec | Mood file off by default; settings from before keep it on | owner | Only our mood report reads it | [fc], The owner's answers |
+| 24 Dec | A number of defaults saved with the settings | agent choice | Older settings keep an old default | [fc], The owner's answers |
 
+[fc]: ../framework-cost-when-unused.md
 [pf]: ../archive/phobos-framework.md
 [lg]: ../archive/logging-framework-design.md
 [sg]: ../sound-generation.md

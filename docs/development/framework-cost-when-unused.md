@@ -1,6 +1,8 @@
 # What D'thorga Framework costs a player who hardly uses it
 
-**Status (24 Dec 2026):** a finding, measured on the owner's own game and read from the code. Seven proposals wait for the owner as cards (`fwc-`); no code was changed.
+**Status (24 Dec 2026):** a finding, measured on the owner's own game and read from the code. **The owner answered all seven cards on
+24 Dec 2026** ([the answers](#6-the-owners-answers-24-dec-2026)); they are four slices, `fwc-s1` to `fwc-s4`, in `config/designs/fwc.json`. **`fwc-s1` is built** (Framework 0.889.0); `fwc-s2` to `fwc-s4` are
+not. The figures and lists below describe 0.885.0, before it.
 
 The owner's question: does the Framework's scale put off a player who wants one small mod, say D'thorga Chemistry? They still load
 all of it.
@@ -136,7 +138,7 @@ From `python scripts/query-save.py components` on the owner's newest save, 433 M
 
 ## 5. What could sleep, ranked by gain
 
-All seven are **agent proposals**; none has been started. Gain means what a player of one small mod would notice, since the time to be won is small.
+All seven were **agent proposals**, and the owner has [answered each](#6-the-owners-answers-24-dec-2026). Gain means what a player of one small mod would notice, since the time to be won is small.
 
 | Rank | Proposal | Gain | Cost and risk | Card |
 | --- | --- | --- | --- | --- |
@@ -161,6 +163,41 @@ manage, and a saved game names these classes by where they live, so running game
 
 **Not proposed: sleeping map and world components.** Idle ones cost too little to see. The work would add risk to saves for no gain
 a player could notice.
+
+## 6. The owner's answers (24 Dec 2026)
+
+| Card | The owner's answer | Slice |
+| --- | --- | --- |
+| `fwc-world-sleeps` | **The setup wizard asks once** (the agent leaned to letting it sleep with no question) | `fwc-s2` |
+| `fwc-vehicles-ask` | **Off until chosen in the setup wizard** | `fwc-s3` |
+| `fwc-buttons` | **Hide the unused, keep the buildings** | `fwc-s1` |
+| `fwc-standby` | **Yes, leave it on**; the About text lists it plainly | `fwc-s1`, words only |
+| `fwc-mood-file` | **Off by default, kept on for the owner** | `fwc-s1` |
+| `fwc-first-ask` | **Yes, both wait** | `fwc-s1` |
+| `fwc-measure` | **Yes, in the night queue** | `fwc-s4` |
+
+What each answer promised, from its card, and how the agent reads it **[A]**, for the owner to revise:
+
+- **`fwc-s1`, the quiet extras** (built, Framework 0.889.0).
+  - The mood file is off for new players. Settings from before keep it on, so **the owner has nothing to switch** [A]: a number saved
+    with the settings says which defaults they were made under, and a file without it is an older one.
+  - Goods are sorted at start-up only with D'thorga Signals and Society, which D'thorga Industry needs too; otherwise on the first ask.
+  - Ground wetness is worked out only while **Rain soaks fields** is on, or something that reads it is installed: Vehicle Framework (grip and
+    landing) or D'thorga Signals and Society (launches).
+  - The Watch hour shows once a mod has a post to stand. The Identity tab shows once another mod adds a card, or this game already holds
+    something of it, such as kept effects or a duplicate.
+  - The generator halls, the power lines and their research stay where they are.
+  - The About text and README opening say what the Framework does by itself.
+- **`fwc-s2`, the world question.** One question on the Framework's page: **just the small mod, or the whole D'thorga world**. **Skipping it
+  gives the quiet choice.** It covers territory, crossing, way-finding, attack plans, beaten raids, land-shaped towns and the merchants. A
+  running game keeps what it has, and a setting the player chose always wins (both from the card's first option, kept by the agent). It is asked only where no
+  mod of ours needs the world part [A], as the card is about "only a small mod": with Signals and Society the world stays on.
+- **`fwc-s3`, the vehicle question.** A question on the Framework's page offers vehicle systems. Games and settings that already have them
+  keep them, and with D'thorga Vehicles they stay on by themselves. D'thorga Farming's and Submarines' vehicles need them too, so
+  the same holds there [A].
+- **`fwc-s4`, the measure.** Three starts on a test copy, in the night queue, never while the owner plays: no D'thorga mod, then the
+  Framework, then the Framework with D'thorga Chemistry. It gives the base the others are compared with, so **it measures the version before
+  `fwc-s2` as well** if that is built first.
 
 ## How to repeat this
 

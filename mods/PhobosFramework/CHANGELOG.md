@@ -4,6 +4,31 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.889.0] - 2026-12-24 - Draft
+
+What a player of one small mod does not use stays out of the way (slice fwc-s1; docs/development/framework-cost-when-unused.md, the owner's
+answers of 24 Dec 2026). One setting has a new default: Write a colony mood file at each save, now off for new players. The words are agent-authored.
+
+### Changed
+
+- **The colony mood file is off for new players.** It is only for the mood report in D'thorga Companion. If you played with an earlier version, it stays as you
+  had it. The setting is Write a colony mood file at each save, under Log and reports.
+- **The Watch hour shows in the Schedule tab only with a mod that has watches to stand**, such as D'thorga Submarines.
+- **The Identity tab shows once something uses it**: a mod that adds cards, such as D'thorga Signals and Society, or a game that already holds
+  something for it, such as effects you asked to keep.
+- **A slightly quicker start with small mods.** Tradeable goods are sorted at start-up only where the wider economy needs them, and the ground's
+  wetness is worked out only where something uses it.
+- **The mod's description says what it changes by itself.** It used to say almost nothing, which was no longer true.
+
+### For modders
+
+- Call GoodsFamilies.SortAtStart from a start-up constructor if your mod reads the goods families in play, and MapComponent_PhobosGroundWetness.Keep if
+  it reads how wet the ground is. Without them, the first ask sorts the goods there and then, and starts the ground's figure from where it was left.
+
+### Save compatibility
+
+- Safe to update mid-game. A schedule that already holds Watch hours keeps them.
+
 ## [0.888.0] - 2026-12-24 - Draft
 
 One list of every upgrade queue in the colony (slice uq-s5; docs/development/upgrade-queues.md, UQ14). The words are agent-authored. No setting is

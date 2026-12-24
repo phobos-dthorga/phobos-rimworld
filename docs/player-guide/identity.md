@@ -6,6 +6,8 @@ Framework. [Back to the guide](README.md).
 
 ## Read this first (gotchas)
 
+- **No Identity tab?** It shows once a mod adds cards to it, as D'thorga Signals and Society does, or once your game holds something for
+  it, such as effects you asked to keep.
 - **A stranger's cards are closed until somebody looks through their things.** Raiders, traders, visitors and prisoners all carry
   cards; you read them only after a colonist has looked through what they carry.
 - **You can look through somebody who is dead, lying hurt, a prisoner, or a guest who is not hostile.** An enemy still on their feet

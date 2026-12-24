@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "fwc",
+    "title": "What the Framework costs when unused",
+    "records": [
+      "docs/development/framework-cost-when-unused.md"
+    ]
+  },
+  "slices": [
+    {
+      "id": "fwc-s1",
+      "name": "The quiet extras: the mood file off for new players, goods and ground wetness worked out only when needed, the Watch hour and Identity tab hidden until used, and an honest About text",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-24",
+        "words": "I've answered all of the questions in Companion so please do what you can to process them here and handoff the rest to the appropriate sessions"
+      },
+      "touches": [
+        "src/PhobosFramework/FrameworkMod.cs",
+        "src/PhobosFramework/WorldMap/GoodsFamilies.cs",
+        "src/PhobosFramework/Environment/GroundWetness.cs",
+        "src/PhobosFramework/Work/Watches.cs",
+        "src/PhobosFramework/Identity/",
+        "mods/PhobosFramework/"
+      ],
+      "tests": [
+        "3095"
+      ],
+      "built": [
+        {
+          "mod": "PhobosFramework",
+          "version": "0.889.0"
+        }
+      ]
+    },
+    {
+      "id": "fwc-s2",
+      "name": "The setup wizard asks once: just the small mod, or the whole D'thorga world; skipping it gives the quiet choice",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-24",
+        "words": "I've answered all of the questions in Companion so please do what you can to process them here and handoff the rest to the appropriate sessions"
+      },
+      "after": [
+        "fwc-s1"
+      ],
+      "touches": [
+        "src/PhobosFramework/FrameworkMod.cs",
+        "src/PhobosFramework/WorldMap/",
+        "src/PhobosFramework/Operations/",
+        "src/PhobosFramework/Trade/",
+        "mods/PhobosFramework/"
+      ]
+    },
+    {
+      "id": "fwc-s3",
+      "name": "Vehicle systems off until chosen in the setup wizard, where no D'thorga mod with vehicles is installed",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-24",
+        "words": "I've answered all of the questions in Companion so please do what you can to process them here and handoff the rest to the appropriate sessions"
+      },
+      "after": [
+        "fwc-s1"
+      ],
+      "touches": [
+        "src/PhobosFramework.Vehicles/VehicleSystemsMod.cs",
+        "mods/PhobosFramework/"
+      ]
+    },
+    {
+      "id": "fwc-s4",
+      "name": "Measure it in the night queue: three starts on a test copy (no D'thorga mod, the Framework, the Framework with Chemistry)",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-24",
+        "words": "I've answered all of the questions in Companion so please do what you can to process them here and handoff the rest to the appropriate sessions"
+      },
+      "touches": [
+        "scripts/game-runs.py",
+        "config/game-runs.json"
+      ]
+    }
+  ]
+}

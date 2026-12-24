@@ -53,7 +53,7 @@ public class ITab_PhobosIdentity : KitTab
     /// <summary>Somebody's personal effects, selected: their cards as kept (Framework 0.473.0, KS5).</summary>
     PhobosPersonalEffects? Effects => SelThing as PhobosPersonalEffects;
 
-    public override bool IsVisible => Effects != null || Person is { RaceProps.Humanlike: true };
+    public override bool IsVisible => Effects != null || Person is { RaceProps.Humanlike: true } && IdentityCards.InUse;
 
     protected override void DrawTab(Rect rect)
     {

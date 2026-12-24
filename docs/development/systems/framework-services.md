@@ -138,7 +138,7 @@ job it does on the way.
 
 ### The colony mood file
 
-At every save (with "Write a colony mood file at each save", on), every colonist's thoughts are written to
+At every save (with "Write a colony mood file at each save", off for new players since 0.889.0), every colonist's thoughts are written to
 `PhobosSnapshots/ColonyMood.xml` in the game's save-data folder, including what the game works out live (rooms, pain, beliefs) and
 a save does not hold, for phobos-modkit's mood report. It runs while the game writes its save and never touches the save.
 
@@ -371,7 +371,7 @@ reference](../settings-reference.md#dthorga-framework-and-dthorga-vehicle-system
 | Vehicle system sounds on other mods' vehicles too | On | Vehicle systems: Display, sound and stories, Sound |
 | Keep the game's log going after its message limit | On | Log and reports |
 | Say when D'thorga code was part of an error | On | Log and reports |
-| Write a colony mood file at each save | On | Log and reports |
+| Write a colony mood file at each save | Off (settings from before 0.889.0: on) | Log and reports |
 | Show gases at the mouse (dev mode); Write every Def with all patches applied at the next start (dev mode) | Off | Log and reports, Developer |
 | Verbose logging: everything; Verbose: (one per log) | Off | Detailed logs |
 | Note features as they are seen working (for testing) | Off | Testing |

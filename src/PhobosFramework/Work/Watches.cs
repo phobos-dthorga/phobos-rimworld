@@ -131,6 +131,12 @@ public static class Watches
     /// <summary>How long a watch job runs before the person looks again (to eat, or because their hour ended): an in-game hour.</summary>
     public const int LookAgainTicks = 2500;
 
+    static bool? postsExist;
+
+    /// <summary>Whether any installed mod has a post to stand. With none, the Schedule tab offers no Watch hour (Framework 0.889.0; the owner's card
+    /// fwc-buttons, 24 Dec 2026). Looked up once, when the tab first asks.</summary>
+    public static bool PostsExist => postsExist ??= DefDatabase<ThingDef>.AllDefsListForReading.Any(static def => def.GetCompProperties<CompProperties_PhobosPost>() != null);
+
     public static bool OnWatchHour(Pawn pawn) => pawn.timetable?.CurrentAssignment == WatchDefOf.PhobosWatch;
 
     /// <summary>Whether this person can stand any watch now: not downed, in no mental break, not in bed with a sickness (PE6).</summary>
@@ -334,6 +340,7 @@ public static class WatchHourButton
 
     public static void Postfix(Rect rect)
     {
+        if (!Watches.PostsExist) return;
         Rect slot = rect;
         slot.yMax -= 2f;
         slot.xMax = slot.center.x;

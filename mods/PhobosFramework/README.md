@@ -2,14 +2,15 @@
 
 ![A mechanic under a truck's raised bonnet at dusk, steam rising from the engine](About/Preview.png)
 
-The shared library the D'thorga mods build on. On its own it changes little you will notice: it tells other mods what a colonist
-is breathing, makes fires fill roofed rooms with the game's own smoke when Combat Extended's smoke is not running, carries carbon
-monoxide from fires, and holds the per-person care choices D'thorga Medical offers. **With Vehicle Framework it gives every
+The shared library the D'thorga mods build on. **It also changes some things by itself, even with one small mod of ours**: idle
+machines use less power and lights go dark in empty rooms; people keep out of smoke, and fires in closed rooms run out of air;
+factions hold land and plan their raids; caravans are slower in the dark and on others' land; and our merchants visit. Most have a
+setting. **With Vehicle Framework it gives every
 vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brakes that wear, and parts a mechanic services.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.888.0, built 24 December 2026 for House D'thorga.
+Version 0.889.0, built 24 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -91,7 +92,7 @@ Version 0.888.0, built 24 December 2026 for House D'thorga.
   chain](../../docs/player-guide/vehicle-damage-and-repairs.md#the-glass-chain)).
 - **Supply drops from allies**: at any comms console, a gravship's too, an ally of industrial level or later sends food, medicine or
   materials for goodwill ([supply drops](../../docs/player-guide/air-drops-and-rescue.md#supply-drops-from-allies)).
-- **An Identity tab on every person, body and grave**: a row of cards drawn like QSL cards (who they are, who they write to, and
+- **An Identity tab on every person, body and grave**, once another mod or your game has something for it: a row of cards drawn like QSL cards (who they are, who they write to, and
   more from other mods). A stranger's are read once a colonist has looked through their things
   ([identity](../../docs/player-guide/identity.md)).
 - **Loud machines are heard**: a machine of ours that is loud (D'thorga Farming's wood chipper first) wakes sleepers it would wake in
@@ -195,7 +196,7 @@ offers to restart). RimWorld saves only what you change.
 | General | Promises by mail can be broken | A reply may promise something by a day: goods, or a visit. On: a promise whose day passes unkept lets people down for a few days, and the place trusts you a stage less. Off: it simply ends, with nothing lost | On |
 | Log and reports | Keep the game's log going after its message limit | Turns the game's log back on when it stops at 10,000 messages, at most 25 times a session, with a line naming the message that filled it | On |
 | Log and reports | Say when D'thorga code was part of an error | After an error whose trace shows D'thorga code or a D'thorga patch on its path, writes one line saying so, so a report reaches D'thorga too. Never says D'thorga caused it. Once per kind of error, at most 50 a session | On |
-| Log and reports | Write a colony mood file at each save | Writes every colonist's, slave's and prisoner's thoughts to `PhobosSnapshots/ColonyMood.xml` in the RimWorld user folder, for the mood report in D'thorga Companion and phobos-modkit. Changes nothing in play | On |
+| Log and reports | Write a colony mood file at each save | Writes every colonist's, slave's and prisoner's thoughts to `PhobosSnapshots/ColonyMood.xml` in the RimWorld user folder, for the mood report in D'thorga Companion and phobos-modkit. Changes nothing in play. Settings from before 0.889.0 keep it on | Off |
 | Log and reports | Show gases at the mouse (dev mode; shown only there) | A label at the mouse names every gas in that cell's room | Off |
 | Log and reports | Write every Def with all patches applied at the next start (dev mode; shown only there) | For mod developers: one file, `PhobosPatchedDefs/PatchedDefs.xml`, then it turns itself off | Off |
 | Detailed logs | Verbose logging: everything, and Verbose: one tick per log | Extra detail in the game's log for chasing a fault, for everything or one part at a time; capped so it cannot flood the log | Off |

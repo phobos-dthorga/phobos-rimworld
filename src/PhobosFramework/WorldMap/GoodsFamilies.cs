@@ -10,8 +10,11 @@ namespace Phobos.Framework.WorldMap;
 
 /// <summary>
 /// The goods families at play (world industry IN10 and IN12; Framework 0.769.0): every tradeable good sorted into a <see cref="PhobosGoodsFamilyDef"/>
-/// once at start-up, and the input table drawn from the game's recipes. Derived from Defs: nothing is saved, and removing a family's Def only
-/// sorts again at the next start.
+/// once, and the input table drawn from the game's recipes. Derived from Defs: nothing is saved, and removing a family's Def only sorts again at
+/// the next start.
+/// <para><b>When</b> (Framework 0.889.0; the owner's card fwc-first-ask, 24 Dec 2026): at start-up with D'thorga Signals and Society, whose economy reads
+/// them (D'thorga Industry needs it too), or where a mod calls <see cref="SortAtStart"/>; otherwise on the first ask, about a third of a second in a long
+/// mod list.</para>
 /// <para><b>Watch only.</b> Nothing reads it yet to move a price, a verdict, stock or a trip; the living economy takes it up in a later slice.
 /// The report over a mod list is <c>python scripts/goods-report.py</c>, which runs the same rules over the patched Defs.</para>
 /// </summary>
@@ -25,29 +28,61 @@ public static class GoodsFamilies
     static Dictionary<string, GoodsInputRow> table = new(StringComparer.Ordinal);
     static List<GoodsFamilyFigures> figures = new();
     static Dictionary<string, double> worths = new(StringComparer.Ordinal);
+    // Ready: every start-up constructor has run, so the parts bills' costs are in. An ask before then finds nothing yet, as it always has.
+    static bool ready, wanted, done;
 
     /// <summary>Each family's usual worth in silver a kilogram, by its Def's name (Framework 0.772.0): the middle of its goods' (<see cref="GoodsInputRule.FamilyWorths"/>).</summary>
-    public static IReadOnlyDictionary<string, double> WorthPerKg => worths;
+    public static IReadOnlyDictionary<string, double> WorthPerKg { get { Ensure(); return worths; } }
 
-    /// <summary>How many goods were sorted, how many were left over, and how long the work took at start-up, in milliseconds.</summary>
+    /// <summary>How many goods were sorted, how many were left over, and how long the work took, in milliseconds; all 0 until it is done.</summary>
     public static int Sorted { get; private set; }
     public static int LeftOver { get; private set; }
     public static long Milliseconds { get; private set; }
 
     // After every other start-up constructor, so the parts bills (PartsBills) have written their costs first.
-    static GoodsFamilies() => LongEventHandler.ExecuteWhenFinished(Work);
+    static GoodsFamilies() => LongEventHandler.ExecuteWhenFinished(() =>
+    {
+        ready = true;
+        if (wanted || OptionalMods.IsActive(OptionalMods.RadioFramework)) Ensure();
+    });
+
+    /// <summary>For a mod that reads the families in play: they are sorted at start-up, so nothing pauses later. Call it from a start-up constructor.</summary>
+    public static void SortAtStart()
+    {
+        wanted = true;
+        Ensure();
+    }
+
+    static void Ensure()
+    {
+        if (done || !ready) return;
+        done = true;
+        Work();
+    }
 
     /// <summary>The families, in their Defs' order, as the game-free rules know them: the order every by-family array of <see cref="GoodsTownRule"/> uses.</summary>
-    public static IReadOnlyList<GoodsFamilyFigures> Figures => figures;
+    public static IReadOnlyList<GoodsFamilyFigures> Figures { get { Ensure(); return figures; } }
 
     /// <summary>A good's family, or null for a thing the families do not sort.</summary>
-    public static PhobosGoodsFamilyDef? FamilyOf(ThingDef def) => familyOf.TryGetValue(def, out var family) ? family : null;
+    public static PhobosGoodsFamilyDef? FamilyOf(ThingDef def)
+    {
+        Ensure();
+        return familyOf.TryGetValue(def, out var family) ? family : null;
+    }
 
     /// <summary>What placed a good in its family, or <see cref="GoodsSortReason.None"/>.</summary>
-    public static GoodsSortReason ReasonOf(ThingDef def) => reasonOf.TryGetValue(def, out var reason) ? reason : GoodsSortReason.None;
+    public static GoodsSortReason ReasonOf(ThingDef def)
+    {
+        Ensure();
+        return reasonOf.TryGetValue(def, out var reason) ? reason : GoodsSortReason.None;
+    }
 
     /// <summary>A family's row of the input table, by its Def's name, or null where none of its goods has a recipe.</summary>
-    public static GoodsInputRow? InputsOf(string family) => table.TryGetValue(family, out var row) ? row : null;
+    public static GoodsInputRow? InputsOf(string family)
+    {
+        Ensure();
+        return table.TryGetValue(family, out var row) ? row : null;
+    }
 
     static void Work()
     {

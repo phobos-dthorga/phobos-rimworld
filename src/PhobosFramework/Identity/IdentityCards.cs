@@ -35,6 +35,16 @@ public static class IdentityCards
 
     static IReadOnlyList<PhobosIdentityCardDef> Kinds => kinds ??= DefDatabase<PhobosIdentityCardDef>.AllDefsListForReading.OrderBy(static def => def.order).ToList();
 
+    static bool? othersAdd;
+
+    /// <summary>
+    /// Whether the tab has anything to offer (Framework 0.889.0; the owner's card fwc-buttons, 24 Dec 2026: hidden until something uses it): another mod
+    /// adds a kind of card or a kind of correspondence, or this game already holds something of the tab's, such as effects marked or kept, or a
+    /// copy of a person. The mods are looked at once; the game's own lists are only counted.
+    /// </summary>
+    public static bool InUse => (othersAdd ??= DefDatabase<Correspondence.PhobosCorrespondenceDef>.DefCount > 0
+        || DefDatabase<PhobosIdentityCardDef>.AllDefsListForReading.Any(static def => def.modContentPack != FrameworkMod.Instance?.Content)) || Kept is { Any: true };
+
     internal static GameComponent_PhobosIdentity? Kept => Phobos.Framework.Persistence.RememberedPart.Of<GameComponent_PhobosIdentity>(Current.Game);
 
     /// <summary>Whether this person is the colony's own: a colonist, a slave, or one of them now dead.</summary>
@@ -196,6 +206,9 @@ public sealed class GameComponent_PhobosIdentity : GameComponent
     internal Dictionary<int, long> copiedAt = new();
     internal Dictionary<int, long> ownPapers = new();
     internal Dictionary<string, int> returned = new();
+
+    /// <summary>Whether this game holds anything of the Identity tab's.</summary>
+    internal bool Any => searched.Count > 0 || marked.Count > 0 || kept.Count > 0 || copiedAt.Count > 0 || ownPapers.Count > 0;
 
     // Not saved: each lasts a tick, or the length of a bill's job (made again when a loaded job's toils are).
     internal readonly List<(Thing Item, Map Map, IntVec3 At)> drops = new();

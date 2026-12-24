@@ -4,10 +4,24 @@
   <name>D'thorga Framework</name>
   <author>Phobos A. D'thorga</author>
   <url>https://github.com/phobos-dthorga/phobos-rimworld</url>
-  <modVersion>0.888.0</modVersion>
-  <description>The shared library the D'thorga mods build on. On its own it changes almost nothing; other mods ask it for what a colonist is breathing and for the small helpers they all share.
+  <modVersion>0.889.0</modVersion>
+  <description>The shared library the D'thorga mods build on. It also changes some things in your game by itself, listed here; most have a setting to turn them off.
 
-What it does:
+What it changes by itself:
+
+- Idle machines drop to a tenth of their power, and lights go dark in empty rooms.
+
+- People keep out of smoke and carbon monoxide. Fires in closed rooms run out of air, and opening the door can make them flare up.
+
+- Factions hold land and plan their raids, a beaten raid weakens the town it came from, and good land grows bigger towns in new worlds.
+
+- Caravans are slower in the dark off the roads, and on other factions' land.
+
+- Our merchants visit, and other traders can carry our goods.
+
+- New buildings and research: generator halls, power lines and earthworks. A guide button stands on the bottom bar.
+
+What it does for other mods:
 
 - Reads the gases that already exist, from the game and from Combat Extended, and tells a mod what a colonist breathes through whatever mask or helmet they wear.
 

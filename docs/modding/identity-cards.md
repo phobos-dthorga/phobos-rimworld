@@ -9,6 +9,7 @@ Every example below is taken word for word from its files. The design is
 
 ## Read this first (gotchas)
 
+- **The tab shows by itself once your card is loaded** (from 0.889.0). With no mod adding cards it stays hidden until the game holds something for it.
 - **Your mod needs D'thorga Framework** (load it after the Framework) and a reference to `PhobosFramework.dll` with `Private=false`.
   **Never ship our DLL with your mod**: the example's project leaves it out already.
 - **A card needs a little C#.** You need the .NET 10 SDK to build it. Without the built assembly the game says in red that it cannot find
