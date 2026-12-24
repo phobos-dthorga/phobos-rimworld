@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "uq",
+    "title": "Upgrade queues",
+    "records": ["docs/development/upgrade-queues.md"]
+  },
+  "slices": [
+    {
+      "id": "uq-s1",
+      "name": "The shared queue and its rule; buildings and items keep a list of upgrades, go past one that is stuck, and can be held",
+      "touches": ["src/PhobosFramework/Upgrades/", "src/PhobosFramework/Rules/UpgradeQueueRule.cs"],
+      "state": "firm",
+      "go": {"date": "2026-12-24", "words": "Record, then everything"},
+      "rows": ["UQ1-UQ9"]
+    },
+    {
+      "id": "uq-s2",
+      "name": "A satellite is not loaded for launch while it has upgrades in its queue, and its silo says so",
+      "touches": ["src/PhobosFramework/Space/", "src/PhobosRadio/Space/SiloLoadPatch.cs"],
+      "state": "firm",
+      "go": {"date": "2026-12-24", "words": "Record, then everything"},
+      "after": ["uq-s1"],
+      "rows": ["UQ10"]
+    },
+    {
+      "id": "uq-s3",
+      "name": "Every vehicle with an upgrade tree keeps a queue: a Queue button in its Upgrades tab, the next started while it is parked at home and empty",
+      "touches": ["src/PhobosFramework.Vehicles/Service/"],
+      "state": "firm",
+      "go": {"date": "2026-12-24", "words": "Record, then everything"},
+      "after": ["uq-s1"],
+      "rows": ["UQ11", "UQ12"]
+    },
+    {
+      "id": "uq-s4",
+      "name": "Fittings, tunes and grades: their order, and a later list for a second job on the same part",
+      "touches": ["src/PhobosFramework.Vehicles/Systems/VehicleFittings.cs", "src/PhobosFramework.Vehicles/Presentation/Dialog_PhobosVehicleFittings.cs"],
+      "state": "firm",
+      "go": {"date": "2026-12-24", "words": "Record, then everything"},
+      "after": ["uq-s1"],
+      "rows": ["UQ13"]
+    },
+    {
+      "id": "uq-s5",
+      "name": "One list of every queue in the colony, with what each waits for and the materials still needed",
+      "touches": ["src/PhobosFramework/Upgrades/"],
+      "state": "firm",
+      "go": {"date": "2026-12-24", "words": "Record, then everything"},
+      "after": ["uq-s3", "uq-s4"],
+      "rows": ["UQ14"]
+    }
+  ]
+}
