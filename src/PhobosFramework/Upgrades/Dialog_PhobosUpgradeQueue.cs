@@ -29,6 +29,8 @@ public class Dialog_PhobosUpgradeQueue : KitPanel
             Close();
             return;
         }
+        UpgradeQueues.ListButton(new Rect(inRect.xMax - 170f, inRect.yMax - 30f, 170f, 30f));
+        inRect.height -= 36f;
         Rect at = scroll.Begin(inRect);
         float height = view.Draw(new Rect(0f, 0f, at.width, 0f));
         if (height <= 0f) height = KitText.Empty(at, "PhobosUpgradeQueue_Empty".Translate());

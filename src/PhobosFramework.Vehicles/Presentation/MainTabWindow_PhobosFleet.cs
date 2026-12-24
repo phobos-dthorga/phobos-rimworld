@@ -288,7 +288,7 @@ public class MainTabWindow_PhobosFleet : KitMainTab
         x += 172f;
         // The yard filter (Framework 0.210.0): a menu of the four choices, as the game's own filters are.
         // The List and Board choice stands before Refresh; on a narrow screen the yard button gives it room.
-        var strip = new Rect(top.xMax - 110f - 12f - stripWidth, top.y + (top.height - KitViews.Height) / 2f, stripWidth, KitViews.Height);
+        var strip = new Rect(top.xMax - 110f - 40f - stripWidth, top.y + (top.height - KitViews.Height) / 2f, stripWidth, KitViews.Height);
         var yardButton = new Rect(x, top.y + 2f, Mathf.Clamp(strip.x - 12f - x, LeastYardWidth, 200f), top.height - 4f);
         if (Widgets.ButtonText(yardButton, YardFilterLabel(yardFilter)))
         {
@@ -297,6 +297,10 @@ public class MainTabWindow_PhobosFleet : KitMainTab
         }
         TooltipHandler.TipRegion(yardButton, "PhobosFleet_YardFilterTip".Translate());
         KitViews.Strip(strip, ViewStrip, views, out stripWidth);
+        // Framework 0.888.0: every upgrade queue in the colony.
+        var queues = new Rect(top.xMax - 110f - 34f, top.y + 2f, 28f, 28f);
+        TooltipHandler.TipRegionByKey(queues, "PhobosUpgradeQueue_ListTitle");
+        if (Widgets.ButtonImage(queues, Phobos.Framework.Upgrades.BuildingUpgrades.Icon)) Phobos.Framework.Upgrades.UpgradeQueues.OpenList();
         if (Widgets.ButtonText(new Rect(top.xMax - 110f, top.y + 2f, 110f, top.height - 4f), "PhobosFleet_Refresh".Translate())) Rebuild();
 
         float listWidth = inRect.width - DetailWidth - Gap;

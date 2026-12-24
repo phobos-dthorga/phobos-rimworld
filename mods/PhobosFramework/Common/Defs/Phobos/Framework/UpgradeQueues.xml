@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The key for the colony's list of upgrade queues (Framework 0.888.0; docs/development/upgrade-queues.md, UQ14). No key is set at first: nearly all
+       are taken by the game or other mods. It is set in the game's own key settings. -->
+  <KeyBindingDef>
+    <defName>PhobosUpgradeQueue_Open</defName>
+    <label>open the list of upgrade queues</label>
+    <category>Game</category>
+  </KeyBindingDef>
+</Defs>

@@ -54,4 +54,20 @@
   <PhobosUpgradeQueue_StripLabel>take off what is on the {PART}</PhobosUpgradeQueue_StripLabel>
   <PhobosUpgradeQueue_ForMechanic>Ready for a mechanic.</PhobosUpgradeQueue_ForMechanic>
   <PhobosUpgradeQueue_WithReplacement>Done as the destroyed part is replaced.</PhobosUpgradeQueue_WithReplacement>
+
+  <!-- The colony's list (0.888.0). -->
+  <PhobosUpgradeQueue_ListTitle>Upgrade queues</PhobosUpgradeQueue_ListTitle>
+  <PhobosUpgradeQueue_ListButton>All queues</PhobosUpgradeQueue_ListButton>
+  <PhobosUpgradeQueue_ListTip>Every upgrade queue in the colony, and the materials still needed for them all. Its key: {KEY}.</PhobosUpgradeQueue_ListTip>
+  <PhobosUpgradeQueue_NoKey>none yet, set one in the game's key settings</PhobosUpgradeQueue_NoKey>
+  <PhobosUpgradeQueue_ListEmpty>Nothing is queued. Open Upgrades on a building, a satellite or a vehicle, or a vehicle's Fittings and tunes, and order what you want: it shows here until it is done.</PhobosUpgradeQueue_ListEmpty>
+  <PhobosUpgradeQueue_NeedsHeading>Materials still needed</PhobosUpgradeQueue_NeedsHeading>
+  <PhobosUpgradeQueue_NeedsNothing>None: everything for this work has been brought.</PhobosUpgradeQueue_NeedsNothing>
+  <PhobosUpgradeQueue_NeedEnough>{MATERIAL}: {COUNT} needed, {HERE} at home</PhobosUpgradeQueue_NeedEnough>
+  <PhobosUpgradeQueue_NeedShort>{MATERIAL}: {COUNT} needed, {HERE} at home, {SHORT} short</PhobosUpgradeQueue_NeedShort>
+  <PhobosUpgradeQueue_ThingAt>{THING}, at {PLACE}</PhobosUpgradeQueue_ThingAt>
+  <PhobosUpgradeQueue_GoTo>Go to</PhobosUpgradeQueue_GoTo>
+  <PhobosUpgradeQueue_CannotGo>It cannot be shown where it is now.</PhobosUpgradeQueue_CannotGo>
+  <PhobosUpgradeQueue_OpenThing>Its upgrades</PhobosUpgradeQueue_OpenThing>
+  <PhobosUpgradeQueue_OpenThingTip>Opens its own window.</PhobosUpgradeQueue_OpenThingTip>
 </LanguageData>

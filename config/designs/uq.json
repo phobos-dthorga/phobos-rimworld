@@ -52,7 +52,8 @@
       "state": "firm",
       "go": {"date": "2026-12-24", "words": "Record, then everything"},
       "after": ["uq-s3", "uq-s4"],
-      "rows": ["UQ14"]
+      "rows": ["UQ14"],
+      "built": [{"mod": "PhobosFramework", "version": "0.888.0"}]
     }
   ]
 }

@@ -23,12 +23,27 @@ public static class UpgradeQueueSetup
 {
     static UpgradeQueueSetup()
     {
+        // Vehicles on the road keep their queues, and the colony's list shows them (0.888.0).
+        UpgradeQueues.Away.Add(OnTheRoad);
         foreach (VehicleDef def in DefDatabase<VehicleDef>.AllDefsListForReading)
         {
             if (def.GetCompProperties<CompProperties_UpgradeTree>()?.def == null || def.GetCompProperties<CompProperties_PhobosUpgradeQueue>() != null) continue;
             var props = new CompProperties_PhobosUpgradeQueue();
             def.comps.Add(props);
             props.ResolveReferences(def);
+        }
+    }
+
+    static IEnumerable<IUpgradeWork> OnTheRoad()
+    {
+        foreach (RimWorld.Planet.Caravan caravan in Find.WorldObjects.Caravans)
+        {
+            if (caravan is not Vehicles.World.VehicleCaravan { IsPlayerControlled: true } convoy) continue;
+            foreach (VehiclePawn vehicle in convoy.VehiclesListForReading)
+            {
+                if (vehicle.GetComp<CompPhobosUpgradeQueue>() is { } tree) yield return tree.Queue;
+                if (vehicle.GetComp<CompPhobosVehicleSystems>() is { Usable: true } systems) yield return systems.Fittings.Queue;
+            }
         }
     }
 }

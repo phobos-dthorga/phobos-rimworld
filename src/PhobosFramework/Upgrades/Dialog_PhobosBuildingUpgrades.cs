@@ -57,6 +57,8 @@ public class Dialog_PhobosBuildingUpgrades : KitDialog
             return;
         }
         var outer = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - CloseButSize.y - 8f);
+        // The colony's list (0.888.0), beside the Close button.
+        UpgradeQueues.ListButton(new Rect(inRect.xMax - 170f, inRect.yMax - CloseButSize.y + 4f, 170f, 30f));
         Rect view = scroll.Begin(outer);
         float rowY = queue.Draw(new Rect(0f, 0f, view.width, 0f));
         List<PhobosBuildingUpgradeDef> upgrades = comp.Available;

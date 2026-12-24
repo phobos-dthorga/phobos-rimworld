@@ -4,6 +4,27 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.888.0] - 2026-12-24 - Draft
+
+One list of every upgrade queue in the colony (slice uq-s5; docs/development/upgrade-queues.md, UQ14). The words are agent-authored. No setting is
+added, removed or given a new default; a key can be set in the game's key settings.
+
+### Added
+
+- **All queues**, a button in every Upgrades and queue window, lists each building, satellite and vehicle with upgrades or fittings to come. The Fleet page
+  opens it too, with the upgrade button beside Refresh.
+- **Materials still needed**, at the top of the list, adds up what every queue wants, how much lies at home, and how much you are short.
+- **Hold, reorder or take out any job from there.** **Go to** shows the thing on its map, and vehicles on the road are listed too.
+- **A key for the list**, named "open the list of upgrade queues" in the game's key settings. None is set at first.
+
+### For modders
+
+- UpgradeQueues.Away takes a function that lists queues of things on no map; anything with a queue on a map joins by MapRegistry of IUpgradeWork.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.887.0] - 2026-12-24 - Draft
 
 A vehicle's fittings, tunes and grades have an order, a hold and work for later (slice uq-s4; docs/development/upgrade-queues.md, UQ13). The words

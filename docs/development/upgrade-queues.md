@@ -1,6 +1,6 @@
 # Upgrade queues
 
-**Status (24 Dec 2026):** uq-s1 is built (Framework 0.884.0): the shared queue, buildings and items; uq-s2 (Framework 0.885.0, Radio 0.553.0): the launch waits for a satellite's queue; uq-s3 (Framework 0.886.0): vehicles' upgrade trees; uq-s4 (Framework 0.887.0): fittings, tunes and grades. uq-s5 has the owner's go and is being built.
+**Status (24 Dec 2026):** uq-s1 is built (Framework 0.884.0): the shared queue, buildings and items; uq-s2 (Framework 0.885.0, Radio 0.553.0): the launch waits for a satellite's queue; uq-s3 (Framework 0.886.0): vehicles' upgrade trees; uq-s4 (Framework 0.887.0): fittings, tunes and grades; uq-s5 (Framework 0.888.0): the colony's list. Every slice is built; five choices of the agent's wait as cards (uq-patience, uq-fittings-press, uq-cancel-holds, uq-fittings-fetch, uq-list-key).
 
 The owner asked (24 Dec 2026): "I want for the ability to queue upgrades whether it's for our satellites, vehicles, buildings, etc. and perhaps too,
 it could work with our, 'One systems model for vehicles and buildings', as well which is only partially built."

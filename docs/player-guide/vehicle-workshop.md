@@ -75,6 +75,8 @@ Some of our buildings take upgrades.
 - **One that is stuck is passed over.** It says what it waits for (materials, a skilled builder, research, another upgrade) and is taken up
   once it can be done.
 - **Hold** finishes the work under way and starts nothing more until you press **Release**.
+- **All queues** lists every queue in the colony, vehicles' too, with the materials still needed for them all. It can have a key, in the
+  game's key settings.
 - **Take off** gives back about half the materials; **Cancel the work** puts down whatever was brought.
 - **A building that can be packed up keeps its fitted upgrades**, and weighs them too: its information card lists them under Mass.
 - **Packing one up leaves what was brought on the ground.** Its queue goes with it, and goes on where you place it.
