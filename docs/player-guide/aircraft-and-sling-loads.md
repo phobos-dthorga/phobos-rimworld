@@ -141,9 +141,9 @@ says when it is not the aircraft's best, and why:
 For **aircraft that fly over the map**, such as our [Osprey and Spartan](osprey-and-spartan.md). **Fly a mission...** sends one to work over a place and brings it back.
 
 - **Over this map**: pick a point. It takes off if it must, circles there with its guns free, and takes any order meanwhile.
-- **Over another place**: pick it on the world map. **An enemy town counts this as an attack**, and it asks before you go. A town that is not your enemy is refused.
+- **Over another place**: pick it on the world map. **An enemy town counts this as an attack**, and it asks before you go. **A town that is not your enemy becomes one** as the aircraft arrives, even if it never fires; the question says so.
 - **It comes home** when you press **Come home**, when it is out of ammunition, or when its fuel is down to what the way home needs.
-- **One that cannot lift straight up** must stand at the start of a clear strip first: press **Taxi to the start**, and it finds the nearest one long enough and lines up.
+- **One that cannot lift straight up** taxis to the nearest clear strip long enough for it, then goes. Another order on the way calls the mission off. **Taxi to the start** lines it up without a mission.
 
 ## Stands and coming home
 

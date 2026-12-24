@@ -339,8 +339,10 @@ public partial class CompPhobosFlight
         VehiclePawn v = Vehicle;
         if (!v.Drafted || v.vehiclePather.Moving)
         {
-            // Switched off or driven away: the turn is dropped where it began.
+            // Switched off or driven away: the turn is dropped where it began, and with it the taxi it was the end of (Framework 0.897.0: before,
+            // the taxi went on and began the same turn again and again).
             EndTurn(v);
+            EndTaxi();
             return;
         }
         float share = Mathf.Clamp01((now - turnStart) / (float)turnTicks);
@@ -349,7 +351,7 @@ public partial class CompPhobosFlight
         if (FlightRules.StandRefusal(v, v.Position, turnTo) is { } blocked)
         {
             EndTurn(v);
-            taxi = TaxiFor.None;
+            EndTaxi();
             if (v.Faction == Faction.OfPlayer)
                 Messages.Message("PhobosAircraftOrders_RefuseTurnBlocked".Translate(v.LabelShort.Named("VEHICLE"), blocked.Named("WHY")).Resolve(), v, MessageTypeDefOf.RejectInput, historical: false);
             return;
@@ -422,13 +424,13 @@ public partial class CompPhobosFlight
         VehiclePawn v = Vehicle;
         if (v.vehiclePather.Moving)
         {
-            if (!VehicleAutoDrive.HeadingFor(v, taxiCell)) taxi = TaxiFor.None;
+            if (!VehicleAutoDrive.HeadingFor(v, taxiCell)) EndTaxi();
             return;
         }
         if (v.Position != taxiCell)
         {
             if (VehicleAutoDrive.HeadingFor(v, taxiCell)) return;
-            taxi = TaxiFor.None;
+            EndTaxi();
             if (v.Faction == Faction.OfPlayer)
                 Messages.Message("PhobosAircraftOrders_MsgTaxiShort".Translate(v.LabelShort.Named("VEHICLE")).Resolve(), v, MessageTypeDefOf.CautionInput, historical: false);
             return;
@@ -438,6 +440,8 @@ public partial class CompPhobosFlight
             BeginTurn(taxiRot);
             return;
         }
+        // A mission waits at the start for the last of its engines to light.
+        if (MissionWaits && EnginesStarting) return;
         TaxiFor what = taxi;
         taxi = TaxiFor.None;
         if (what == TaxiFor.Start) LinedUp(v);
@@ -454,10 +458,17 @@ public partial class CompPhobosFlight
         else if ((now + Vehicle.thingIDNumber) % TaxiLookTicks == 0) TaxiLook();
     }
 
+    /// <summary>Drops a taxi under way, and the mission it was for, said.</summary>
+    void EndTaxi()
+    {
+        taxi = TaxiFor.None;
+        EndMissionWait(say: true);
+    }
+
     /// <summary>Drops a turn or a taxi under way.</summary>
     void EndGroundWork()
     {
-        taxi = TaxiFor.None;
+        EndTaxi();
         if (turnTicks > 0) EndTurn(Vehicle);
     }
 
@@ -471,6 +482,7 @@ public partial class CompPhobosFlight
         return taxi switch
         {
             TaxiFor.Stand => "PhobosAircraftOrders_InspectTaxiStand".Translate().Resolve(),
+            TaxiFor.Start when MissionWaits => "PhobosMission_InspectTaxi".Translate().Resolve(),
             TaxiFor.Start => "PhobosAircraftOrders_InspectTaxiStart".Translate().Resolve(),
             _ => null,
         };

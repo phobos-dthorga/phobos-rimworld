@@ -293,7 +293,8 @@ cell of the map once: for an order, never for a frame. **Taxi to the start** (`C
 
 **Missions** (`Missions.cs`, `CompPhobosFlight.Mission.cs`; Framework 0.892.0): `onMission` is a standing order that only a landing, coming home or a journey ends.
 `ArrivalAction_PhobosMission` is Vehicle Framework's attack arrival, marked before the aircraft comes in over the edge. `MissionLook` begins the circle and judges the fuel for home
-(`MissionRule`) once a second.
+(`MissionRule`) once a second. **One that must roll taxis first** (Framework 0.897.0): `MissionNeedsTaxi` decides, `TaxiForMission` keeps the errand in `waitingCell` or
+`waitingPlace`, and `SetOutFromStart` flies it from the strip. Every way a taxi can end early goes through `EndTaxi`, which drops the errand and says so.
 
 ## How it works
 

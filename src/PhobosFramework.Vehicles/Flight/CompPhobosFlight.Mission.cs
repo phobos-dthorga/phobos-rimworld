@@ -6,6 +6,7 @@ using RimWorld.Planet;
 using UnityEngine;
 using Vehicles;
 using Verse;
+using RollVerdict = Phobos.Framework.Rules.RollVerdict;
 
 namespace Phobos.VehicleSystems;
 
@@ -19,12 +20,23 @@ public partial class CompPhobosFlight
     /// <summary>The point it was sent to, until it circles it.</summary>
     IntVec3 missionCell = IntVec3.Invalid;
 
+    // The mission it is taxiing to a strip for (Framework 0.897.0): a point of this map, or another place. Neither when it waits for none.
+    IntVec3 waitingCell = IntVec3.Invalid;
+    MapParent? waitingPlace;
+
     public bool OnMission => onMission;
+
+    /// <summary>Whether it is on its way to a strip to set out on a mission from.</summary>
+    bool MissionWaits => waitingCell.IsValid || waitingPlace != null;
 
     void ExposeMission()
     {
         Scribe_Values.Look(ref onMission, "PhobosFlight_OnMission");
         Scribe_Values.Look(ref missionCell, "PhobosFlight_MissionCell", IntVec3.Invalid);
+        Scribe_Values.Look(ref waitingCell, "PhobosFlight_MissionWaitingCell", IntVec3.Invalid);
+        // A place gone since is not written: a reference to it could not be found on the next load.
+        if (Scribe.mode == LoadSaveMode.Saving && waitingPlace is { Destroyed: true }) waitingPlace = null;
+        Scribe_References.Look(ref waitingPlace, "PhobosFlight_MissionWaitingPlace");
     }
 
     void EndMission()
@@ -40,7 +52,67 @@ public partial class CompPhobosFlight
     MissionRule MissionFuel => new(ForwardFuelPerSecond(), Props.speedCellsPerSecond * LoadSpeedShare);
 
     /// <summary>Why it cannot set out on a mission from where it is, or null.</summary>
-    public string? MissionRefusal() => homeBound ? "PhobosAircraftOrders_RefuseHomeAlready".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve() : DepartRefusal();
+    public string? MissionRefusal()
+    {
+        if (homeBound) return "PhobosAircraftOrders_RefuseHomeAlready".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
+        return MissionNeedsTaxi ? GroundRefusal(taxisFirst: true) ?? StartRefusal(evenIfThere: true) : DepartRefusal();
+    }
+
+    /// <summary>
+    /// Whether it stands on the ground and must taxi before it can set out (Framework 0.897.0, the owner's card of 24 Dec 2026: one press does
+    /// both): it must roll, and has no clear strip ahead or its engines are off.
+    /// </summary>
+    public bool MissionNeedsTaxi
+    {
+        get
+        {
+            if (!Vehicle.Spawned || Airborne || !CanRoll) return false;
+            (RollVerdict verdict, int cells, _) = RollNeed();
+            return verdict == RollVerdict.Rolls && (!Vehicle.Drafted || StripAheadRefusal(cells) != null);
+        }
+    }
+
+    /// <summary>Whether its engines are still lighting one after another.</summary>
+    bool EnginesStarting => Vehicle.Drafted && CompPhobosVehicleSystems.Of(Vehicle)?.StartSequence.Refusal() != null;
+
+    /// <summary>Sends it taxiing to the nearest strip, to set out from there over a point of this map or another place. It says so, or why not.</summary>
+    internal void TaxiForMission(IntVec3 cell, MapParent? place)
+    {
+        VehiclePawn v = Vehicle;
+        if ((MissionRefusal() ?? BeginTaxiToStart()) is { } refused)
+        {
+            Messages.Message(refused, v, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        waitingCell = cell;
+        waitingPlace = place;
+        Messages.Message("PhobosMission_MsgTaxi".Translate(v.LabelShort.Named("VEHICLE")).Resolve(), v, MessageTypeDefOf.SilentInput, historical: false);
+    }
+
+    /// <summary>Forgets the mission it was taxiing for; said when it was stopped on the way.</summary>
+    void EndMissionWait(bool say)
+    {
+        if (!MissionWaits) return;
+        waitingCell = IntVec3.Invalid;
+        waitingPlace = null;
+        VehiclePawn v = Vehicle;
+        if (say && v.Spawned && v.Faction == Faction.OfPlayer)
+            Messages.Message("PhobosMission_MsgTaxiStopped".Translate(v.LabelShort.Named("VEHICLE")).Resolve(), v, MessageTypeDefOf.CautionInput, historical: false);
+    }
+
+    /// <summary>Lined up on its strip: it sets out on the mission it taxied for, if there is one. Whatever stops it now is said.</summary>
+    void SetOutFromStart(VehiclePawn v)
+    {
+        if (!MissionWaits) return;
+        IntVec3 cell = waitingCell;
+        MapParent? place = waitingPlace;
+        EndMissionWait(say: false);
+        if (cell.IsValid) FlyMissionHere(cell, taxied: true);
+        else if (DepartRefusal() is { } refused) Messages.Message(refused, v, MessageTypeDefOf.RejectInput, historical: false);
+        else Missions.SetOut(v, place, v.Map.Tile, v.CompVehicleLauncher.Launch);
+        if ((Airborne || Departing) && Seen.Wants("aircraft.mission-taxi", v, cell.IsValid ? "here" : "away"))
+            Seen.Note("aircraft.mission-taxi", v, variant: cell.IsValid ? "here" : "away");
+    }
 
     /// <summary>Why it has not the fuel for a mission from one tile over another and home, or null.</summary>
     public string? MissionFuelRefusal(PlanetTile from, PlanetTile target)
@@ -56,12 +128,13 @@ public partial class CompPhobosFlight
     /// <summary>Cells it flies over maps on the way out of one and into another: a colony map across (authored; the maps are not open yet).</summary>
     const double MapCells = 250;
 
-    /// <summary>Sends it to circle a point of this map and work there; it takes off first if it stands on the ground.</summary>
-    public void FlyMissionHere(IntVec3 cell)
+    /// <summary>Sends it to circle a point of this map and work there; it takes off first if it stands on the ground, and taxis to a strip before
+    /// that if it must, unless it just has (<paramref name="taxied"/>).</summary>
+    public void FlyMissionHere(IntVec3 cell, bool taxied = false)
     {
         VehiclePawn v = Vehicle;
         NamedArgument who = v.LabelShort.Named("VEHICLE");
-        string? refused = MissionRefusal();
+        string? refused = taxied ? DepartRefusal() : MissionRefusal();
         if (refused == null && !cell.InBounds(v.Map)) refused = "PhobosFlight_RefuseOffMap".Translate(who).Resolve();
         if (refused == null && v.CompFueledTravel is { } fuel)
         {
@@ -72,6 +145,11 @@ public partial class CompPhobosFlight
         if (refused != null)
         {
             Messages.Message(refused, v, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        if (!taxied && MissionNeedsTaxi)
+        {
+            TaxiForMission(cell, null);
             return;
         }
         if (Airborne) CancelDeparture();

@@ -481,17 +481,18 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
     int stripTick = -1, stripCellsAsked;
     string? stripRefusal;
 
-    /// <summary>Why it may not leave the ground in any way now (crew, fuel, roof, the systems), or null: everything but its weight.</summary>
-    string? GroundRefusal()
+    /// <summary>Why it may not leave the ground in any way now (crew, fuel, roof, the systems), or null: everything but its weight. With
+    /// <paramref name="taxisFirst"/>, neither the roof it stands under nor engines switched off: a taxi to a strip sees to both.</summary>
+    string? GroundRefusal(bool taxisFirst = false)
     {
         VehiclePawn v = Vehicle;
         NamedArgument who = v.LabelShort.Named("VEHICLE");
         if (!v.Spawned || Airborne) return "PhobosFlight_RefuseNotOnGround".Translate(who).Resolve();
         if (v.vehiclePather.Moving) return "PhobosFlight_RefuseRolling".Translate(who).Resolve();
-        if (!v.Drafted) return "PhobosFlight_RefuseEnginesOff".Translate(who).Resolve();
+        if (!taxisFirst && !v.Drafted) return "PhobosFlight_RefuseEnginesOff".Translate(who).Resolve();
         if (!v.HasEnoughOperators) return "PhobosFlight_RefuseCrew".Translate(who).Resolve();
         if (v.CompFueledTravel is { } fuel && fuel.Fuel <= 0f) return "PhobosFlight_RefuseNoFuel".Translate(who).Resolve();
-        if (FootprintRoofed(v.Position, v.Rotation)) return "PhobosFlight_RefuseRoof".Translate(who).Resolve();
+        if (!taxisFirst && FootprintRoofed(v.Position, v.Rotation)) return "PhobosFlight_RefuseRoof".Translate(who).Resolve();
         // Framework 0.174.0 (the audit of 19 Nov 2026, finding 4, after VTOL Vehicle): no air to fly in over a map in space, unless Vehicle
         // Framework's own launcher says this aircraft flies in space.
         if (v.Map.Tile.LayerDef is { isSpace: true } && v.CompVehicleLauncher is not { SpaceFlight: true })

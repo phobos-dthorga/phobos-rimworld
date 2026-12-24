@@ -132,8 +132,7 @@ public static class AircraftOrderGizmos
     {
         CameraJumper.TryJump(CameraJumper.GetWorldTarget(new GlobalTargetInfo(from)));
         Find.WorldTargeter.BeginTargeting(target => Missions.OrderAway(vehicle, target.WorldObject, from, send), canTargetTiles: true, mouseAttachment: Icon("FlyMission"),
-            extraLabelGetter: target => target.IsValid ? (Missions.PlaceRefusal(vehicle, target.WorldObject, from)
-                ?? vehicle.GetComp<CompPhobosFlight>()?.MissionFuelRefusal(from, target.Tile)) ?? "PhobosMission_PickGood".Translate(target.WorldObject!.LabelCap.Named("PLACE")).Resolve() : null);
+            extraLabelGetter: target => target.IsValid ? Missions.PickLabel(vehicle, target.WorldObject, from) : null);
     }
 
     /// <summary>The come home dry switch, on an aircraft that carries a weapon that can run dry.</summary>

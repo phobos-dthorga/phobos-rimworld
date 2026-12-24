@@ -17,7 +17,7 @@ namespace Phobos.VehicleSystems;
 
 /// <summary>
 /// Arriving over another place on a mission: its map opened as walking in would open it, the aircraft flying in over the edge to circle its middle.
-/// An enemy town whose map this opens is attacked by it, exactly as by Vehicle Framework's own attack, whose words and consequences these are.
+/// A town whose map this opens is attacked by it, enemy or not, exactly as by Vehicle Framework's own attack, whose words and consequences these are.
 /// </summary>
 public class ArrivalAction_PhobosMission : ArrivalAction_AttackSettlement
 {
@@ -50,12 +50,16 @@ public static class Missions
         if (place.EnterCooldownBlocksEntering()) return "PhobosMission_RefuseCooldown".Translate(where).Resolve();
         if (place is Settlement town)
         {
-            if (town.Faction is not { } faction || !faction.HostileTo(Faction.OfPlayer)) return "PhobosMission_RefuseFriendly".Translate(where).Resolve();
             FloatMenuAcceptanceReport may = ArrivalAction_AttackSettlement.CanAttack(vehicle, town);
             return may.Accepted ? null : may.FailReason.NullOrEmpty() ? "PhobosMission_RefusePlace".Translate(where).Resolve() : may.FailReason;
         }
         return Vehicles.Compatibility.AerialVehicleCompatibility.CanLandIn(place) ? null : "PhobosMission_RefusePlace".Translate(where).Resolve();
     }
+
+    /// <summary>The faction a mission over this place would make an enemy of, or null: its town's map can only be opened by attacking it (the
+    /// owner's card of 24 Dec 2026: allowed, after a warning).</summary>
+    public static Faction? MakesEnemyOf(MapParent place) =>
+        place is Settlement { HasMap: false, Faction: { IsPlayer: false } faction } && !faction.HostileTo(Faction.OfPlayer) ? faction : null;
 
     /// <summary>What Vehicle Framework says flying so many tiles burns, with the holding rule's tiles in hand.</summary>
     public static double WorldBurn(VehiclePawn vehicle, double tiles) =>
@@ -78,17 +82,43 @@ public static class Missions
         var place = (MapParent)target!;
         void Go()
         {
-            var data = new TargetData<GlobalTargetInfo>();
-            data.targets.Add(new GlobalTargetInfo(place.Tile));
-            send(data, new ArrivalAction_PhobosMission(vehicle));
-            if (Seen.Wants("aircraft.mission", vehicle, "sent")) Seen.Note("aircraft.mission", vehicle, place.LabelCap, "sent");
+            if (flight.MissionNeedsTaxi) flight.TaxiForMission(IntVec3.Invalid, place);
+            else SetOut(vehicle, place, from, send);
         }
         if (place.HasMap) Go();
         else
         {
-            Find.WindowStack.Add(new Dialog_MessageBox("PhobosMission_AskOpen".Translate(who, place.LabelCap.Named("PLACE")).Resolve(),
-                "PhobosMission_AskOpenGo".Translate().Resolve(), Go, "CancelButton".Translate().Resolve()));
+            string ask = MakesEnemyOf(place) is { } faction
+                ? "PhobosMission_AskOpenFriendly".Translate(who, place.LabelCap.Named("PLACE"), faction.NameColored.Named("FACTION")).Resolve()
+                : "PhobosMission_AskOpen".Translate(who, place.LabelCap.Named("PLACE")).Resolve();
+            Find.WindowStack.Add(new Dialog_MessageBox(ask, "PhobosMission_AskOpenGo".Translate().Resolve(), Go, "CancelButton".Translate().Resolve()));
         }
         return true;
+    }
+
+    /// <summary>Sets off for another place, asked about already. Looked at once more, since it may have taxied first; whatever stops it is said.</summary>
+    internal static void SetOut(VehiclePawn vehicle, MapParent? place, PlanetTile from, Action<TargetData<GlobalTargetInfo>, IArrivalAction> send)
+    {
+        if ((PlaceRefusal(vehicle, place, from) ?? vehicle.GetComp<CompPhobosFlight>()?.MissionFuelRefusal(from, place!.Tile)) is { } refused)
+        {
+            Messages.Message(refused, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        var data = new TargetData<GlobalTargetInfo>();
+        data.targets.Add(new GlobalTargetInfo(place!.Tile));
+        send(data, new ArrivalAction_PhobosMission(vehicle));
+        if (!Seen.On) return;
+        if (Seen.Wants("aircraft.mission", vehicle, "sent")) Seen.Note("aircraft.mission", vehicle, place.LabelCap, "sent");
+        if (MakesEnemyOf(place) != null && Seen.Wants("aircraft.mission", vehicle, "not an enemy")) Seen.Note("aircraft.mission", vehicle, place.LabelCap, "not an enemy");
+    }
+
+    /// <summary>What the cursor says over a place on the world map: why not, that it would make an enemy, or that it may go.</summary>
+    public static string PickLabel(VehiclePawn vehicle, WorldObject? target, PlanetTile from)
+    {
+        if ((PlaceRefusal(vehicle, target, from) ?? vehicle.GetComp<CompPhobosFlight>()?.MissionFuelRefusal(from, target!.Tile)) is { } refused) return refused;
+        var place = (MapParent)target!;
+        NamedArgument where = place.LabelCap.Named("PLACE");
+        return MakesEnemyOf(place) is { } faction ? "PhobosMission_PickFriendly".Translate(where, faction.NameColored.Named("FACTION")).Resolve()
+            : "PhobosMission_PickGood".Translate(where).Resolve();
     }
 }

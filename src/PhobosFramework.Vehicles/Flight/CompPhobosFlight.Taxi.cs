@@ -24,7 +24,10 @@ public partial class CompPhobosFlight
     [Unsaved] int noStripTick = -NoStripTicks;
 
     /// <summary>Why it cannot taxi to the start of a strip now, or null. Cheap: the map is not looked over for it.</summary>
-    public string? TaxiToStartRefusal()
+    public string? TaxiToStartRefusal() => StartRefusal(evenIfThere: false);
+
+    /// <summary>The same; with <paramref name="evenIfThere"/>, standing lined up already is no bar.</summary>
+    string? StartRefusal(bool evenIfThere)
     {
         VehiclePawn v = Vehicle;
         NamedArgument who = v.LabelShort.Named("VEHICLE");
@@ -34,7 +37,7 @@ public partial class CompPhobosFlight
         (RollVerdict verdict, int cells, float margin) = RollNeed();
         if (verdict == RollVerdict.Straight) return "PhobosAircraftOrders_RefuseStartStraight".Translate(who).Resolve();
         if (verdict != RollVerdict.Rolls) return TooHeavy(margin);
-        if (StripAheadRefusal(cells) == null) return "PhobosAircraftOrders_RefuseStartThere".Translate(who).Resolve();
+        if (StripAheadRefusal(cells) == null) return evenIfThere ? null : "PhobosAircraftOrders_RefuseStartThere".Translate(who).Resolve();
         return Find.TickManager.TicksGame - noStripTick < NoStripTicks ? NoStrip(cells) : null;
     }
 
@@ -43,19 +46,16 @@ public partial class CompPhobosFlight
     /// <summary>The player's Taxi to the start.</summary>
     public void TaxiToStart()
     {
-        VehiclePawn v = Vehicle;
-        string? why = TaxiToStartRefusal();
-        if (why == null)
-        {
-            int cells = RollNeed().Cells;
-            if (NearestStart(cells) is { } start) why = BeginTaxi(TaxiFor.Start, start.Cell, start.Rot);
-            else
-            {
-                noStripTick = Find.TickManager.TicksGame;
-                why = NoStrip(cells);
-            }
-        }
-        if (why != null) Messages.Message(why, v, MessageTypeDefOf.RejectInput, historical: false);
+        if ((TaxiToStartRefusal() ?? BeginTaxiToStart()) is { } why) Messages.Message(why, Vehicle, MessageTypeDefOf.RejectInput, historical: false);
+    }
+
+    /// <summary>Looks the map over for the nearest strip and sets off for its start. Returns why not, or null when it is on its way.</summary>
+    string? BeginTaxiToStart()
+    {
+        int cells = RollNeed().Cells;
+        if (NearestStart(cells) is { } start) return BeginTaxi(TaxiFor.Start, start.Cell, start.Rot);
+        noStripTick = Find.TickManager.TicksGame;
+        return NoStrip(cells);
     }
 
     /// <summary>The start of the nearest clear strip it can drive to and stand at, its own heading first between two as near; null when there is none.</summary>
@@ -71,15 +71,16 @@ public partial class CompPhobosFlight
         return null;
     }
 
-    /// <summary>At the start and square to it: it says whether the strip still lies clear ahead.</summary>
+    /// <summary>At the start and square to it: it says whether the strip still lies clear ahead, or sets out on the mission it taxied for.</summary>
     void LinedUp(VehiclePawn v)
     {
         (RollVerdict verdict, int cells, _) = RollNeed();
         bool clear = verdict == RollVerdict.Straight || (verdict == RollVerdict.Rolls && StripAheadRefusal(cells) == null);
-        Messages.Message((clear ? "PhobosAircraftOrders_MsgLinedUp" : "PhobosAircraftOrders_MsgLinedUpBlocked").Translate(v.LabelShort.Named("VEHICLE")).Resolve(), v,
+        if (!MissionWaits) Messages.Message((clear ? "PhobosAircraftOrders_MsgLinedUp" : "PhobosAircraftOrders_MsgLinedUpBlocked").Translate(v.LabelShort.Named("VEHICLE")).Resolve(), v,
             clear ? MessageTypeDefOf.SilentInput : MessageTypeDefOf.CautionInput, historical: false);
         string variant = clear ? "clear" : "blocked";
         if (Seen.Wants("aircraft.taxi-start", v, variant))
             Seen.Note("aircraft.taxi-start", v, variant: variant, values: new List<KeyValuePair<string, double>> { new("cells", cells) });
+        SetOutFromStart(v);
     }
 }

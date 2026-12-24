@@ -4,6 +4,26 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.897.0] - 2026-12-24 - Draft
+
+Missions as the owner chose on 24 Dec 2026, by three cards (docs/development/aircraft-orders.md); the fuel kept for the way home stays as it was. The words
+are agent-authored. No setting is added, removed or given a new default.
+
+### Changed
+
+- **Fly a mission takes one press for an aircraft that must roll.** It starts its engines, taxis to the nearest clear strip, takes off and goes, from under a hangar
+  roof too. Any other order on the way calls the mission off, and a message says so.
+- **You can send a mission over a town that is not your enemy.** It counts as an attack and makes them your enemy as soon as the aircraft arrives, so it warns you and
+  asks first.
+
+### Fixed
+
+- **An aircraft whose engines are switched off as it lines up no longer keeps trying to turn.** Its taxi ends there.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.896.0] - 2026-12-24 - Draft
 
 Crews that fly and crews that fetch (slice wl-s5; docs/development/world-lines.md, WL19 to WL21; the owner's go of 24 Dec 2026). It completes the world lines.

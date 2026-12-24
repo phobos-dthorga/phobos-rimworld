@@ -3,7 +3,8 @@
 **Status (24 Dec 2026):** `ao-s1` is built (Framework 0.891.0): turning on the spot, coming home, coming home dry and aircraft stands, AO3 to AO5
 ([what was built and what differs](#what-ao-s1-built)). `ao-s2` is built (Framework 0.892.0): Fly a
 mission, here and across the world, AO1 and AO6 ([its section](#what-ao-s2-built)). `ao-s3` is built (Framework 0.893.0): Taxi
-to the start, AO2 ([its section](#what-ao-s3-built)). Questions still open are cards (`ao-` ids).
+to the start, AO2 ([its section](#what-ao-s3-built)). The owner's three mission answers are built (Framework 0.897.0:
+[what they changed](#the-mission-answers)). No question is open.
 
 ## The owner's choices (9 Dec 2026, by card in the Companion)
 
@@ -20,6 +21,14 @@ to the start, AO2 ([its section](#what-ao-s3-built)). Questions still open are c
 - **The stand's paint** [O]: a picture made on the owner's PC (offered: the script's paint, a paid picture). It is in the graphics card's queue for the night
   of 24 Dec 2026 (`n45-stand-marking`), and the script's paint stays until the owner picks one. The outline stays the script's, since it is a plain line
   drawn to each aircraft's size.
+
+**24 Dec 2026, three cards about missions** (built in Framework 0.897.0):
+
+- **A mission over a town that is not your enemy** [O]: **allowed after a warning** that it makes them your enemy (not the agent's lean, which was to refuse it; also
+  offered: only while its map is open).
+- **Fuel kept for the way home** [O]: as built, 15% more, two tiles and a minute of flying (offered: more in hand; less).
+- **An aircraft that must roll** [O]: **one press does both**: it taxis, takes off and goes, and stopping it ends the mission (offered: two presses; ask when it is not
+  lined up).
 
 The owner, 9 Dec 2026: the Osprey and our related code "need the ability to do the following: Sortie, Line up, Return when munitions
 are spent, Turn 90 degrees, Parking spot (maybe?)", studying the third-party VTOL mods' code, with "original wording when it comes to
@@ -170,7 +179,7 @@ Framework 0.892.0, 24 Dec 2026. Code: `Flight/Missions.cs`, `Flight/CompPhobosFl
 - **A mission is a standing order.** Another circle, a flight to a point or an attack run does not end it; landing, coming home or leaving for elsewhere does.
 - **Another place** is reached through Vehicle Framework's own attack arrival, so a town's anger, the letter and the map it opens are the game's. It then circles
   the middle. A place whose map is closed is asked about each time, as the card `ar-map-opens` says.
-- **Refused**, each with its reason: an empty tile (Hold station does that), a town that is not an enemy, a place on another layer, one that is on its guard, too little fuel.
+- **Refused**, each with its reason: an empty tile (Hold station does that), a town that is not an enemy (allowed after a warning since 0.897.0), a place on another layer, one that is on its guard, too little fuel.
 - **Fuel for home** is `BingoRule.Hold` for the world's share, the cells to the edge or the landing, and 60 seconds of flight. It is looked at once a second.
   An attack run is ended by it, since one flown again and again would burn the way home.
 - **For the sortie's slice** (`ar-s3`): time over the target (AR30) goes into `MissionRule.LeastOverTargetSeconds`' place, and the reach rings (AR29) read `MissionFuelRefusal`'s sum.
@@ -194,6 +203,19 @@ Framework 0.893.0, 24 Dec 2026. Code: `Flight/CompPhobosFlight.Taxi.cs`, on `Cle
 - **Differs from the design:** the button is not greyed for want of a strip until a press has looked for one. That look reads the whole map, too much for a button drawn every
   frame. A look that found none greys it, with the length needed, for 1,200 ticks.
 - **Other factions** do not use it; a captured aircraft does.
+
+## The mission answers
+
+Framework 0.897.0, 24 Dec 2026: the owner's three cards above. Figures are unchanged.
+
+- **One press.** One that must roll, and has no clear strip ahead or its engines off, goes by Taxi to the start and sets out from there. The roof of its stand and engines
+  switched off are no bar, since the taxi sees to both. At the strip it waits for its last engine to light. [A]
+- **The place, the fuel and the strip are looked at again as it sets out.** Whatever has changed is said, and the mission is off. It does not look for a second strip. [A]
+- **Any other order on the way calls the mission off**, said in a message.
+- **The question about opening a place comes before the taxi.** The one about air defences on the way is asked at take-off, as for every flight. [A]
+- **A town that is not an enemy**: the cursor and the question both say who it makes an enemy of. It happens as the aircraft arrives, through the game's own attack. A
+  town whose map is open already is not attacked by arriving, so it is not asked about.
+- **Other factions** do not use missions. **A captured aircraft** does.
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X17: orders given from a desk on the data network.
 
