@@ -105,4 +105,18 @@ public class TroposcatterRuleTests
         Assert.Equal(3.0, At(90), 6);
         Assert.Equal(3.0, At(180), 6);
     }
+
+    [Theory]
+    [InlineData(300, 0, 300)]
+    [InlineData(1150, 0, 1150)]
+    [InlineData(1150, 1, 150)]
+    [InlineData(2350, 1, 1350)]
+    [InlineData(2350, 2, 350)]
+    [InlineData(300, 1, 300)]
+    [InlineData(-20, 0, 0)]
+    public void SetsAtAMastAreFedInTurn(double spareWatts, int setsBefore, double left)
+    {
+        // A set there is not enough for draws nothing.
+        Assert.Equal(left, TroposcatterRule.WattsLeft(spareWatts, System.Linq.Enumerable.Repeat(1000.0, setsBefore)));
+    }
 }

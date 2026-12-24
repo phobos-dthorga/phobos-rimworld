@@ -210,7 +210,10 @@ public static class Mailboxes
 {
     static List<ThingDefCountClass> Costs => RadioRulesDef.Current.mailboxCosts;
 
-    static string CostText => Costs.Select(static cost => cost.Summary).ToCommaList(useAnd: true);
+    /// <summary>The research it still waits for, or null.</summary>
+    public static ResearchProjectDef? Awaits => RadioMailDefOf.PhobosRadio_HfData.IsFinished ? null : RadioMailDefOf.PhobosRadio_HfData;
+
+    public static string CostText => Costs.Select(static cost => cost.Summary).ToCommaList(useAnd: true);
 
     static IEnumerable<Thing> Carried(Caravan caravan, ThingDef what) => CaravanInventoryUtility.AllInventoryItems(caravan).Where(thing => thing.def == what);
 

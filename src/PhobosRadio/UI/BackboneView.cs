@@ -32,8 +32,9 @@ public static class BackboneText
         _ => "PhobosRadioMw_WordDown".Translate(),
     }).Resolve();
 
-    /// <summary>Why a link is not up, as a sentence; <paramref name="place"/> is the end at fault, where it is one end's.</summary>
-    public static string Reason(BackboneState state, string place) => (state switch
+    /// <summary>Why a link is not up, as a sentence; <paramref name="place"/> is the end at fault, where it is one end's,
+    /// and <paramref name="wanting"/> the end a troposcatter set is wanting at, where that is why.</summary>
+    public static string Reason(BackboneState state, string place, SetShort? wanting = null) => (state switch
     {
         BackboneState.Aiming => "PhobosRadioMw_ReasonAiming".Translate(),
         BackboneState.NoDish => "PhobosRadioMw_ReasonNoDish".Translate(place.Named("PLACE")),
@@ -46,15 +47,16 @@ public static class BackboneText
         BackboneState.Ground => "PhobosRadioMw_ReasonGround".Translate(),
         BackboneState.Rain => "PhobosRadioMw_ReasonRain".Translate(),
         BackboneState.Weak => "PhobosRadioMw_ReasonWeak".Translate(),
-        BackboneState.NoSet => "PhobosRadioMw_ReasonNoSet".Translate(),
-        BackboneState.NoSetPower => "PhobosRadioMw_ReasonNoSetPower".Translate(),
+        BackboneState.NoSet => "PhobosRadioMw_ReasonNoSet".Translate((wanting?.Place.LabelCap ?? place).Named("PLACE")),
+        BackboneState.NoSetPower => "PhobosRadioMw_ReasonNoSetPower".Translate((wanting?.Place.LabelCap ?? place).Named("PLACE"), (wanting?.Needs ?? 0f).ToString("N0").Named("NEED"),
+            (wanting?.Has ?? 0f).ToString("N0").Named("HAS")),
         _ => "PhobosRadioMw_ReasonNone".Translate(),
     }).Resolve();
 
     /// <summary>Why a link is not up, with how long is left while its dishes are still being seen to.</summary>
     public static string Reason(BackboneLink link)
     {
-        string reason = Reason(link.State, link.Fault?.Label ?? "");
+        string reason = Reason(link.State, link.Fault?.Label ?? "", link.State is BackboneState.NoSet or BackboneState.NoSetPower ? Backbone.SetShortOf(link) : null);
         int left = link.readyTick - Find.TickManager.TicksGame;
         return link.State == BackboneState.Aiming && left > 0 ? reason + " " + "PhobosRadioMw_Left".Translate(left.ToStringTicksToPeriod().Named("TIME")).Resolve() : reason;
     }
@@ -67,6 +69,11 @@ public static class BackboneText
         : (("PhobosRadioMw_Light" + link.Light).Translate().Resolve(),
             ("PhobosRadioMw_Light" + link.Light + "Tip").Translate(link.band!.LabelCap.Named("BAND")).Resolve(),
             link.OnLight ? PhobosWidgets.Good : PhobosWidgets.Caution);
+
+    /// <summary>The laser's line in the list of bands (Radio 0.552.0): it is never chosen, it takes over by itself, and the list says so and how it stands.</summary>
+    public static string LaserChoice(BackboneLink link, bool heads) =>
+        (Light(link) is { } light ? "PhobosRadioMw_BandLaser".Translate(light.Word.Named("STATE"))
+            : heads ? "PhobosRadioMw_BandLaserWaits".Translate() : "PhobosRadioMw_BandLaserNone".Translate()).Resolve();
 
     /// <summary>A link in one line for an inspect pane, from one of its ends.</summary>
     public static string Line(BackboneLink link, WorldObject here)

@@ -9,7 +9,7 @@ pals, savings and loans, joint research, help from other factions, client states
 
 One of House D'thorga's mods (also spelt dthorga). Formerly D'thorga Radio Framework.
 
-Version 0.551.0, built 24 December 2026 for House D'thorga.
+Version 0.552.0, built 24 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -186,7 +186,7 @@ something is selected; then it works for 1.5 ms of each frame, and again only wh
 | Link beam | Mast | 10.5 dBi toward one place you aim it at: 7.5 dB more than the mast alone, 4.5 more than with the longer collinear; every other way as before | 20 steel, 1 component |
 | Dish tower | Both microwave dishes | 6 m or 8 m to 20 m up; counts at home only | 120 steel, 1 component |
 | One-watt dish radio | Both microwave dishes | 0.1 W to 1 W, 10 dB, on every band | 10 steel, 3 components |
-| Troposcatter set | Large microwave dish | Links past the horizon, about 120 tiles on flat ground, up to 6 Mbit/s; both dishes need one; 1,000 W more; homes and repeater sites. After high-power amplifiers | 60 steel, 8 components, 2 advanced components |
+| Troposcatter set | Large microwave dish | Links past the horizon, about 120 tiles on flat ground, up to 6 Mbit/s; both dishes need one; 1,000 W more; homes, repeater sites, and repeater masts with the generators for it. After high-power amplifiers | 60 steel, 8 components, 2 advanced components |
 | Adaptive array | Mast | 10 dBi toward everyone it talks to on 2 m and 70 cm, and 10 dB less noise and jamming; nothing toward satellites. 150 W up the coax. After adaptive arrays | 80 steel, 8 components, 3 advanced components |
 | Superconducting coils | The four shortened dipoles | As good as a full-size dipole; capacity hats then add nothing. 80 W up the coax. After superconducting radio | 20 steel, 10 gold, 2 advanced components |
 | Preamplifier cooler | The six antennas that look up, after the antenna preamplifier | About 2 dB more on 70 cm toward a quiet sky, half a decibel on 2 m. 80 W up the coax. After superconducting radio | 15 steel, 2 components, 1 advanced component |

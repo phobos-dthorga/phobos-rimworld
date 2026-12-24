@@ -154,4 +154,13 @@ public class OverHorizonRuleTests
         Assert.InRange(behind.First, 12, 18);
         Assert.InRange(behind.Last, 0, 2);
     }
+
+    [Theory]
+    [InlineData(0, "000°")]
+    [InlineData(45, "045°")]
+    [InlineData(-45, "315°")]
+    [InlineData(359.6, "000°")]
+    [InlineData(360, "000°")]
+    [InlineData(405, "045°")]
+    public void ABearingIsAlwaysThreeFigures(double degrees, string words) => Assert.Equal(words, OverHorizonRule.BearingWords(degrees));
 }

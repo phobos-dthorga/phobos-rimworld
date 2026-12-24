@@ -154,7 +154,7 @@ says when it is not the aircraft's best, and why:
 ## On the world map
 
 - **In flight its systems keep running**: the cab heated or cooled, the battery charged, wear and faults in the air.
-- **Select it in flight** to see how many more tiles its fuel flies; zoom out for the amber circle.
+- **Select it in flight** to see its altitude and how many more tiles its fuel flies; zoom out for the amber circle.
 - **Where an aircraft cannot go, the text beside the mouse says why.**
 
 ### Aircraft kept off the ground (the C-17, the Warbird, the Smuggler)

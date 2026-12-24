@@ -6,6 +6,7 @@ using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
+using UnityEngine;
 using Verse;
 
 namespace Phobos.Radio.Services;
@@ -36,7 +37,7 @@ public enum BackboneState
     Weak,
     /// <summary>A dish has no troposcatter set, and its band needs one at both ends (Radio 0.187.0).</summary>
     NoSet,
-    /// <summary>A troposcatter set asks for more power than a relay mast has.</summary>
+    /// <summary>A troposcatter set asks for more power than its place has to spare: a relay mast's generators, or a radar site's (Radio 0.552.0).</summary>
     NoSetPower,
 }
 
@@ -55,10 +56,20 @@ public interface IDishSite
     Thing? TakeDish(Thing packed);
     /// <summary>What keeps all its dishes from working, or null.</summary>
     BackboneState? DishFault { get; }
-    /// <summary>Whether it has the power for a troposcatter set (Radio 0.187.0): a post's keepers run a generator [simplification, not modelled]; a mast's small
-    /// panel cannot.</summary>
+    /// <summary>Whether it has the power for a troposcatter set (Radio 0.187.0): a post's keepers run a generator [simplification, not modelled]. A place that
+    /// counts its watts says so by <see cref="IDishPowerSite"/> instead.</summary>
     bool PowersScatter { get; }
 }
+
+/// <summary>A place with dishes that runs their troposcatter sets on electricity of its own, counted in watts (Radio 0.552.0): a relay mast, by the generators left at it.</summary>
+public interface IDishPowerSite : IDishSite
+{
+    /// <summary>What it has for its dishes' troposcatter sets once all else there is fed, in watts.</summary>
+    float ScatterSpareWatts { get; }
+}
+
+/// <summary>The end a troposcatter set is wanting at (Radio 0.552.0): what the set asks for and what the place has left for it, in watts; both 0 where the set itself is missing.</summary>
+public sealed record SetShort(WorldObject Place, float Needs, float Has);
 
 /// <summary>One end of a microwave link: the place, and the dish there. A home's dish is a building; a mast's and a post's are told apart only by kind. Saved.</summary>
 public sealed class BackboneEnd : IExposable
@@ -184,7 +195,8 @@ public readonly record struct DishFit(float HeightMetres, float Watts, bool Scat
 }
 
 /// <summary>What aiming two dishes at each other on a band would give: the link dry and in heavy rain, or why it would not work.</summary>
-public sealed record BackbonePrediction(BandDef Band, BackboneState State, double DryBps, double HeavyRainBps);
+/// <param name="Short">The end a troposcatter set is wanting at, when that is why.</param>
+public sealed record BackbonePrediction(BandDef Band, BackboneState State, double DryBps, double HeavyRainBps, SetShort? Short = null);
 
 /// <summary>
 /// The colony's microwave links (Radio 0.151.0; docs/development/radio-data-links.md, slice 4, DL22 to DL28; the owner's cards of 3 Dec 2026, "Microwave
@@ -365,12 +377,51 @@ public static class Backbone
         if (DishOf(end, link) is not { } dish) return BackboneState.NoDish;
         BackboneState? fault = end.building == null ? ((IDishSite)end.place!).DishFault
             : dish.Spawned ? dish.TryGetComp<CompMicrowaveDish>()?.Fault : BackboneState.NoDish;
-        return fault ?? SetFault(end.place, dish, link.band!);
+        return fault ?? SetFault(end.place, dish, end.kind!, link.band!, link)?.State;
     }
 
     /// <summary>What keeps a dish from working a band that needs a troposcatter set, or null.</summary>
-    static BackboneState? SetFault(WorldObject? place, Thing? dish, BandDef band) => !band.scatter ? null
-        : place is IDishSite { PowersScatter: false } ? BackboneState.NoSetPower : DishFit.Of(dish).Scatter ? null : BackboneState.NoSet;
+    static (BackboneState State, SetShort Short)? SetFault(WorldObject? place, Thing? dish, ThingDef kind, BandDef band, BackboneLink? link)
+    {
+        if (!band.scatter || place == null) return null;
+        if (!DishFit.Of(dish).Scatter) return (BackboneState.NoSet, new SetShort(place, 0f, 0f));
+        float needs = ScatterAsks(kind);
+        if (place is IDishPowerSite site)
+        {
+            float has = Mathf.Max(0f, ScatterLeft(site, link));
+            return has >= needs ? null : (BackboneState.NoSetPower, new SetShort(place, needs, has));
+        }
+        return place is IDishSite { PowersScatter: false } ? (BackboneState.NoSetPower, new SetShort(place, needs, 0f)) : null;
+    }
+
+    /// <summary>The end of a link a troposcatter set is wanting at, for its words; null when nothing about its sets is wrong (Radio 0.552.0).</summary>
+    public static SetShort? SetShortOf(BackboneLink link) =>
+        link.Fault is { kind: { } kind } end ? SetFault(end.place, DishOf(end, link), kind, link.band!, link)?.Short : null;
+
+    /// <summary>What a troposcatter set on this kind of dish draws, in watts: the same at home and away.</summary>
+    static float ScatterAsks(ThingDef kind) => kind.GetCompProperties<CompProperties_MicrowaveDish>()!.scatterDrawWatts;
+
+    /// <summary>
+    /// What a place has left for one link's troposcatter set, in watts (Radio 0.552.0): the sets of the links put on it before are fed first, each that
+    /// there is enough for. A link not on it yet comes after them all, as does no link.
+    /// </summary>
+    static float ScatterLeft(IDishPowerSite site, BackboneLink? forLink)
+    {
+        var place = (WorldObject)site;
+        IEnumerable<BackboneLink> before = links.Where(link => link.band!.scatter && link.Has(place)).TakeWhile(link => link != forLink);
+        return (float)TroposcatterRule.WattsLeft(site.ScatterSpareWatts, before.Select(link => (double)ScatterAsks(link.At(place).kind!)));
+    }
+
+    /// <summary>What the first dish here with a troposcatter set asks for it, in watts, or null with none (Radio 0.552.0).</summary>
+    public static float? ScatterNeed(IDishSite site)
+    {
+        foreach (Thing packed in site.PackedDishes)
+            if (KindOf(packed) is { } kind && DishFit.Of(packed).Scatter) return ScatterAsks(kind);
+        return null;
+    }
+
+    /// <summary>What the troposcatter sets at a place draw of its electricity now, in watts.</summary>
+    public static float ScatterWattsAt(IDishPowerSite site) => links.Count == 0 ? 0f : site.ScatterSpareWatts - ScatterLeft(site, null);
 
     /// <summary>Whether an end is gone for good: its place off the world map, or its dish destroyed.</summary>
     static bool Gone(BackboneEnd end) => end.building != null ? end.building.Destroyed : end.place == null || end.place.Destroyed;
@@ -565,9 +616,9 @@ public static class Backbone
     public static BackbonePrediction Predict(BackboneDish from, BackboneDish to, BandDef band)
     {
         RadioRulesDef rules = RadioRulesDef.Current;
-        if ((SetFault(from.Place, from.Building ?? from.Packed, band) ?? SetFault(to.Place, to.Building ?? to.Packed, band)) is { } missing)
-            return new BackbonePrediction(band, missing, 0, 0);
         if (band.scatter && !WorldPlaces.SameLayer(from.Place.Tile, to.Place.Tile)) return new BackbonePrediction(band, BackboneState.Horizon, 0, 0);
+        if ((SetFault(from.Place, from.Building ?? from.Packed, from.Kind, band, from.Link) ?? SetFault(to.Place, to.Building ?? to.Packed, to.Kind, band, to.Link)) is { } missing)
+            return new BackbonePrediction(band, missing.State, 0, 0, missing.Short);
         RelayNode a = NodeOf(from.Place, from.Building ?? from.Packed, from.Kind, band), b = NodeOf(to.Place, to.Building ?? to.Packed, to.Kind, band);
         if (LinkBudgetService.EvaluateWorld(a, b, rules) is not { } link) return new BackbonePrediction(band, BackboneState.Horizon, 0, 0);
         double rainDb = BackboneWeather.FadeDb(band, from.Place.Tile, to.Place.Tile, link.DistanceMetres, rules);
@@ -578,22 +629,29 @@ public static class Backbone
         return new BackbonePrediction(band, state, Math.Min(dryThere, dryBack), Math.Min(wetThere, wetBack));
     }
 
-    /// <summary>The band a new link starts on: the fastest that heavy rain does not cut, else the fastest there is. Null when none works; then the second is why.</summary>
-    public static (BackbonePrediction? Best, BackboneState Why) BestBand(BackboneDish from, BackboneDish to)
+    /// <summary>
+    /// The band a new link starts on: the fastest that heavy rain does not cut, else the fastest there is. Null when none works; then the second is why.
+    /// Where they are past each other's sight and either dish has a troposcatter set, that is what keeps the set from working (Radio 0.552.0).
+    /// </summary>
+    public static (BackbonePrediction? Best, BackbonePrediction Why) BestBand(BackboneDish from, BackboneDish to)
     {
-        BackbonePrediction? best = null;
-        BackboneState why = BackboneState.Weak;
+        BackbonePrediction? best = null, wanting = null;
+        var why = new BackbonePrediction(Bands[0], BackboneState.Weak, 0, 0);
         bool round = false;
         foreach (BandDef band in Bands)
         {
             BackbonePrediction one = Predict(from, to, band);
-            if (one.State is BackboneState.NoSet or BackboneState.NoSetPower) continue;
+            if (one.Short != null)
+            {
+                if (from.Fit.Scatter || to.Fit.Scatter) wanting = one;
+                continue;
+            }
             round |= band.scatter;
-            if (one.State != BackboneState.Up) why = one.State;
+            if (one.State != BackboneState.Up) why = one;
             else if (best == null || (one.HeavyRainBps, one.DryBps).CompareTo((best.HeavyRainBps, best.DryBps)) > 0) best = one;
         }
         // Where they were tried past the horizon too, it is the distance that stops them.
-        return (best, round ? BackboneState.Weak : why);
+        return (best, round ? why with { State = BackboneState.Weak } : wanting != null && why.State != BackboneState.Rain ? wanting : why);
     }
 
     /// <summary>
@@ -633,6 +691,8 @@ public static class Backbone
     {
         if (link.band == band) return;
         link.band = band;
+        // Radio 0.552.0: the last in the row, so a set put on a mast's generators later never takes the power of one that runs already (ScatterLeft).
+        if (band.scatter && links.Remove(link)) links.Add(link);
         link.readyTick = Find.TickManager.TicksGame + (int)(RadioRulesDef.Current.backboneRefitHours * GenDate.TicksPerHour);
         Changed();
         Look();
@@ -686,6 +746,13 @@ public static class Backbone
 
     static void NoteUp(BackboneLink link)
     {
+        // Test row 3076: a troposcatter link through a mast's own generators (Radio 0.552.0).
+        if (link.band!.scatter && (link.a.place as IDishPowerSite ?? link.b.place as IDishPowerSite) is { } powered && Seen.Wants("radio.scatter-at-mast"))
+            Seen.Note("radio.scatter-at-mast", null, Names(link), null, new[]
+            {
+                new KeyValuePair<string, double>("drawWatts", ScatterWattsAt(powered)), new KeyValuePair<string, double>("spareWatts", powered.ScatterSpareWatts),
+                new KeyValuePair<string, double>("megabitsPerSecond", link.SlowerWay / 1e6),
+            });
         // Test row 2012: a dish link between the ground and orbit (Radio 0.260.0, OH10).
         if (link.Evaluation is { } up && link.a.place is { } one && link.b.place is { } two && !WorldPlaces.SameLayer(one.Tile, two.Tile)
             && Seen.Wants("radio.backbone-orbit"))

@@ -38,9 +38,12 @@ public static class DataRelays
         return Kit.Cost.Select(line => (line.what, line.count * radios)).ToList();
     }
 
-    static string CostTextAt(IDataRelaySite site) => CostAt(site).Select(static line => new ThingDefCountClass(line.what, line.count).Summary).ToCommaList(useAnd: true);
+    public static string CostTextAt(IDataRelaySite site) => CostAt(site).Select(static line => new ThingDefCountClass(line.what, line.count).Summary).ToCommaList(useAnd: true);
 
     static IEnumerable<Thing> Carried(Caravan caravan, ThingDef what) => CaravanInventoryUtility.AllInventoryItems(caravan).Where(thing => thing.def == what);
+
+    /// <summary>The research it still waits for, or null.</summary>
+    public static ResearchProjectDef? Awaits => Kit.Researched ? null : Kit.researchPrerequisite;
 
     /// <summary>Why a caravan cannot fit one now, or null.</summary>
     public static string? Refusal(Caravan caravan, IDataRelaySite site)

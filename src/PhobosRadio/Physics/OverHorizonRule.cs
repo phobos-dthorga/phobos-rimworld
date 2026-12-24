@@ -87,6 +87,9 @@ public static class OverHorizonRule
     public static bool InView(double km, double bearingDegrees, double facingDegrees, double quarterDegrees, double nearestKm, double farthestKm) =>
         km >= nearestKm && km <= farthestKm && Math.Abs(Off(bearingDegrees, facingDegrees)) <= quarterDegrees / 2.0;
 
+    /// <summary>A bearing in whole degrees clockwise from north, always three figures as radar people write it: "045°"; north is "000°".</summary>
+    public static string BearingWords(double degrees) => (((int)Math.Round(degrees) % 360 + 360) % 360).ToString("000") + "°";
+
     /// <summary>One bearing from another, -180 to 180.</summary>
     public static double Off(double bearingDegrees, double fromDegrees)
     {

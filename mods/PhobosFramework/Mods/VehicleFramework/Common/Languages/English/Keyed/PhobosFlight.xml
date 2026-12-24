@@ -130,7 +130,7 @@
   <PhobosFlight_StateHoisting>working the hoist</PhobosFlight_StateHoisting>
   <PhobosFlight_StateTakeoffRoll>rolling to take off</PhobosFlight_StateTakeoffRoll>
   <PhobosFlight_StateRollingLanding>landing on a strip</PhobosFlight_StateRollingLanding>
-  <PhobosFlight_InspectPlain>Flight: {DOING}.</PhobosFlight_InspectPlain>
+  <PhobosFlight_InspectPlain>Flight: {DOING}, {METRES} m up.</PhobosFlight_InspectPlain>
   <PhobosFlight_InspectFigures>Flight: {DOING}, {METRES} m up, {SPEED} cells a second.</PhobosFlight_InspectFigures>
   <PhobosFlight_InspectMargin>Power to hover: {MARGIN} of what it needs.</PhobosFlight_InspectMargin>
 </LanguageData>

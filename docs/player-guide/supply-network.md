@@ -57,6 +57,7 @@ Your colony is in the hills; a mining outpost (or a depot) is 35 tiles away, pas
   **Take a generator** brings it back. Raiders who knock a mast down carry its generators off.
 - **Or fit a cavity combiner, which needs no power**: with two repeater radios, press **Fit a cavity combiner** (30 steel, 4 components). Each radio
   loses half as much in sharing the antenna, so calls reach further with no generator at all; with one there as well, it needs only about 41 W.
+- **What a mast can be given** is behind its **Fittings** button; a caravan standing there fits it.
 - **A mast with a generator can run a weather station**: press **Fit a weather station** (15 steel, 2 components). Upwind of a home that reaches
   the mast by radio, its readings sharpen that home's forecast, as a friendly town's readings do.
 - **A mast with a generator can run a radio beacon**: press **Fit a radio beacon** (20 steel, 2 components; 25 W). A caravan of

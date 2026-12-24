@@ -42,8 +42,17 @@
   <PhobosRadio_CavityCombinerLine>Two repeater radios share its antenna through a cavity combiner: {CHANNELS} channels, each losing {LOSS} dB in it.</PhobosRadio_CavityCombinerLine>
   <PhobosRadio_SecondRadioLine>Two repeater radios share its antenna through a combiner: {CHANNELS} channels, each sending at half its power.</PhobosRadio_SecondRadioLine>
   <!-- A generator left at a mast (Radio 0.488.0; docs/development/rtg-carried.md, RC9). -->
-  <PhobosRadio_MastSetGeneratorDesc>Leave a packed radioisotope generator this caravan carries at {MAST}. With two repeater radios, its power drives their amplifiers harder, making up what they lose in the combiner, so calls through the mast reach as far as with one radio. They need about {NEED} W for all of it; less makes up part. With one radio it has nothing to make up yet. It can be taken back.</PhobosRadio_MastSetGeneratorDesc>
-  <PhobosRadio_MastGeneratorOneRadio>Generators: {WATTS} W, for the amplifiers a second repeater radio would need.</PhobosRadio_MastGeneratorOneRadio>
+  <PhobosRadio_MastSetGeneratorDesc>Leave a packed radioisotope generator this caravan carries at {MAST}. With two repeater radios, its power drives their amplifiers harder, making up what they lose in the combiner, so calls through the mast reach as far as with one radio. They need about {NEED} W for all of it; less makes up part. With one radio it has nothing to make up yet. It also runs a troposcatter set on a dish here, a weather station, a listening post and a radio beacon. It can be taken back.</PhobosRadio_MastSetGeneratorDesc>
+  <PhobosRadio_MastGeneratorOneRadio>Generators: {WATTS} W.</PhobosRadio_MastGeneratorOneRadio>
+  <PhobosRadio_MastScatterRuns>Troposcatter draws {WATTS} W from the generators.</PhobosRadio_MastScatterRuns>
+  <PhobosRadio_MastScatterNeeds>A troposcatter set here needs {NEED} W while a link uses it; the generators have {HAS} W to spare.</PhobosRadio_MastScatterNeeds>
+  <PhobosRadio_MastFittings>Fittings</PhobosRadio_MastFittings>
+  <PhobosRadio_MastFittingsDesc>What {MAST} can be given, a listening post among them: what each takes, and what it has already. A caravan at the mast fits them, with the buttons it shows there.</PhobosRadio_MastFittingsDesc>
+  <PhobosRadio_MastFittingsSend>Send a caravan here with the goods, then select the caravan to fit one</PhobosRadio_MastFittingsSend>
+  <PhobosRadio_MastFittingsHere>{CARAVAN} is here: click one to select it, then press its button</PhobosRadio_MastFittingsHere>
+  <PhobosRadio_MastFittingHas>{FITTING}: it has this</PhobosRadio_MastFittingHas>
+  <PhobosRadio_MastFittingTakes>{FITTING}: {COST}</PhobosRadio_MastFittingTakes>
+  <PhobosRadio_MastFittingGenerator>{FITTING}: a packed radioisotope generator (it has {COUNT} of {MOST})</PhobosRadio_MastFittingGenerator>
   <PhobosRadio_MastGeneratorAmplified>Generators: {WATTS} W of the {NEED} W its amplifiers need. They make up {SHARE} of what the combiner takes.</PhobosRadio_MastGeneratorAmplified>
   <!-- A weather station at a mast (Radio 0.488.0; docs/development/rtg-carried.md, RC10). -->
   <PhobosRadio_MastWeatherFit>Fit a weather station</PhobosRadio_MastWeatherFit>

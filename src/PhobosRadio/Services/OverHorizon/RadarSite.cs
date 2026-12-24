@@ -63,6 +63,8 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
     }
     /// <summary>Its generators run the radar, never the relay radios' amplifiers.</summary>
     public override float AmplifierWatts => 0f;
+    /// <summary>What the radar at its best leaves over (Radio 0.552.0).</summary>
+    public override float ScatterSpareWatts => Mathf.Max(0f, Watts - Site.fullWatts);
     protected override void GeneratorsChanged()
     {
         base.GeneratorsChanged();
@@ -263,6 +265,7 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
         get
         {
             var lines = new List<string> { Silent ?? OverHorizon.Doing(this) };
+            if (OverHorizon.BearingText(this) is { } bearing) lines.Add(bearing);
             if (Finished && Silent == null && OverHorizon.PartnerText(this) is { } partner) lines.Add(partner);
             if (Role == RadarSiteRole.Sender && Finished && Silent == null && RadarNoise.Line(this) is { } noise) lines.Add(noise);
             if (Watts > 0f)

@@ -35,6 +35,9 @@ public static class SecondRelayRadios
         return lines;
     }
 
+    /// <summary>What fitting one takes at this mast, as players read it.</summary>
+    public static string CostTextAt(WorldObject_PhobosRelayMast mast) => Text(Cost(mast));
+
     static string Text(IEnumerable<(ThingDef What, int Count)> lines) => lines.Select(static line => new ThingDefCountClass(line.What, line.Count).Summary).ToCommaList(useAnd: true);
 
     static string Text(List<ThingDefCountClass> lines) => MastFittings.CostText(lines);

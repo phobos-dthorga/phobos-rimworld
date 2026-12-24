@@ -376,7 +376,7 @@ goes from relay to relay by radio, which takes two channels in and two out, and 
 satellite radio. It needs a microwave way to a home, and for mail nothing of the relay's own radio or channels. Since Radio 0.181.0 calls between such a relay and a satellite go by that antenna and radio, and take a place at the relay as any relayed call does.
 
 **Leaned on by the link beam and troposcatter** ([as built](radio-upgrades-review.md#slice-4-as-built-radio-01870), Radio 0.187.0): a mast's beam at home may be aimed at a relay, which hears it better and needs nothing new; a relay
-post may run a troposcatter dish, and a relay mast may not, for want of power.
+post may run a troposcatter dish, and since Radio 0.552.0 a relay mast may too, on the generators left at it.
 
 **Since 0.208.0 towns change** ([a living region](living-region.md#slice-2-as-built-radio-02080-5-dec-2026)): a town's new set, its silence or a whisper from it is noticed only where a home's station hears the town. It needs nothing new of relays.
 

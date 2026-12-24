@@ -453,7 +453,7 @@
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeTroposcatter</defName>
     <label>troposcatter set</label>
-    <description>A cabinet beside the dish with a strong amplifier and a quiet receiver. The dish can then be aimed just over the horizon at another with a set of its own, and the air high between them turns a little of the beam down: several times farther than by sight, with hills in the way or not, at a few megabits a second. Aimed that way it draws a thousand watts more. It works from a home or a repeater site; a repeater mast has not the power.</description>
+    <description>A cabinet beside the dish with a strong amplifier and a quiet receiver. The dish can then be aimed just over the horizon at another with a set of its own, and the air high between them turns a little of the beam down: several times farther than by sight, with hills in the way or not, at a few megabits a second. Aimed that way it draws a thousand watts more. It works from a home, a repeater site, or a repeater mast with radioisotope generators to spare a thousand watts.</description>
     <buildings>
       <li>PhobosRadio_MicrowaveDishLarge</li>
     </buildings>

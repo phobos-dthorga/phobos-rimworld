@@ -49,6 +49,8 @@
   <PhobosRadarSite_NoSender>Ready, but there is nothing to hear: no sender stands {LEAST} to {MOST} tiles away.</PhobosRadarSite_NoSender>
   <PhobosRadarSite_SenderSilent>Hears nothing: the {SENDER} is not working.</PhobosRadarSite_SenderSilent>
   <PhobosRadarSite_Sends>Sends at {SHARE} power for {RECEIVER}.</PhobosRadarSite_Sends>
+  <PhobosRadarSite_Bearing>Bearing {BEARING}: it watches from {FROM} round to {TO}.</PhobosRadarSite_Bearing>
+  <PhobosRadarSite_BearingSends>Sends on a bearing of {BEARING}, as its receivers look.</PhobosRadarSite_BearingSends>
   <PhobosRadarSite_Partner>Its sender stands {TILES} tiles away, at {SHARE} power.</PhobosRadarSite_Partner>
   <PhobosRadarSite_Blind>Looks {SIDE}. The sky brings nothing back at this hour.</PhobosRadarSite_Blind>
   <PhobosRadarSite_Watches>Looks {SIDE}, from {NEAREST} km out: now sees big aircraft to {BIG} km and raids of ten drop pods to {RAID} km, on {MHZ} MHz.</PhobosRadarSite_Watches>

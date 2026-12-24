@@ -115,9 +115,9 @@ public class Window_Backbone : KitPanel
         foreach (BackboneDish target in Backbone.Targets(dish))
         {
             string km = WorldDistance.Text(WorldDistance.Km(dish.Place.Tile, target.Place.Tile));
-            (BackbonePrediction? best, BackboneState why) = Backbone.BestBand(dish, target);
+            (BackbonePrediction? best, BackbonePrediction why) = Backbone.BestBand(dish, target);
             options.Add(best == null
-                ? new FloatMenuOption("PhobosRadioMw_AimRefused".Translate(target.Place.LabelCap.Named("PLACE"), km.Named("KM"), BackboneText.Reason(why, "").Named("REASON")), null)
+                ? new FloatMenuOption("PhobosRadioMw_AimRefused".Translate(target.Place.LabelCap.Named("PLACE"), km.Named("KM"), BackboneText.Reason(why.State, "", why.Short).Named("REASON")), null)
                 : new FloatMenuOption("PhobosRadioMw_AimAt".Translate(target.Place.LabelCap.Named("PLACE"), km.Named("KM"), best.Band.LabelCap.Named("BAND"),
                     BackboneText.Speed(best.DryBps).Named("SPEED")), () => Backbone.Aim(dish, target, best.Band)));
         }
@@ -178,7 +178,8 @@ public class Window_Backbone : KitPanel
         Tile("PhobosRadioMw_TileRain".Translate(), link.RainMm > 0 ? "PhobosRadioMw_RainNow".Translate(link.RainMm.ToString("0").Named("RAIN")).Resolve()
             : "PhobosRadioMw_RainNone".Translate().Resolve(), link.RainMm > 0 ? PhobosWidgets.Caution : Color.white, "PhobosRadioMw_TileRainTip".Translate());
         double limit = link.Evaluation is { } weighed ? RadioData.Of(weighed).Forward.LimitBps : 0;
-        Tile("PhobosRadioMw_TileLimit".Translate(), BackboneText.Speed(limit), Color.white, "PhobosRadioMw_TileLimitTip".Translate());
+        // On light the link runs past what its radio ever could, so the tile says whose limit it is (Radio 0.552.0).
+        Tile((link.OnLight ? "PhobosRadioMw_TileLimitRadio" : "PhobosRadioMw_TileLimit").Translate(), BackboneText.Speed(limit), Color.white, "PhobosRadioMw_TileLimitTip".Translate());
         at += (TileHeight + Gap) * 2f;
         if (reason)
         {
@@ -237,8 +238,9 @@ public class Window_Backbone : KitPanel
             options.Add(would.State == BackboneState.Up
                 ? new FloatMenuOption("PhobosRadioMw_BandWould".Translate(band.LabelCap.Named("BAND"), BackboneText.Speed(would.DryBps).Named("DRY"),
                     BackboneText.Speed(would.HeavyRainBps).Named("WET")), () => Backbone.ChangeBand(link, band))
-                : new FloatMenuOption("PhobosRadioMw_BandRefused".Translate(band.LabelCap.Named("BAND"), BackboneText.Reason(would.State, "").Named("REASON")), null));
+                : new FloatMenuOption("PhobosRadioMw_BandRefused".Translate(band.LabelCap.Named("BAND"), BackboneText.Reason(would.State, "", would.Short).Named("REASON")), null));
         }
+        options.Add(new FloatMenuOption(BackboneText.LaserChoice(link, from.Fit.Laser && to.Fit.Laser), null));
         return options;
     }
 

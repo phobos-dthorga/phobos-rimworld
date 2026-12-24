@@ -20,8 +20,8 @@
   <PhobosRadioMw_ReasonGround>High ground is in the way.</PhobosRadioMw_ReasonGround>
   <PhobosRadioMw_ReasonRain>Rain is in the way. It comes back by itself when the rain stops.</PhobosRadioMw_ReasonRain>
   <PhobosRadioMw_ReasonWeak>Too far for dishes of this size.</PhobosRadioMw_ReasonWeak>
-  <PhobosRadioMw_ReasonNoSet>Both dishes need a troposcatter set to work past the horizon.</PhobosRadioMw_ReasonNoSet>
-  <PhobosRadioMw_ReasonNoSetPower>A repeater mast has not the power for a troposcatter set. Use a repeater site or a home.</PhobosRadioMw_ReasonNoSetPower>
+  <PhobosRadioMw_ReasonNoSet>The dish at {PLACE} has no troposcatter set. Both dishes need one.</PhobosRadioMw_ReasonNoSet>
+  <PhobosRadioMw_ReasonNoSetPower>{PLACE} has {HAS} W to spare, and a troposcatter set needs {NEED} W. Bring it a stronger radioisotope generator by caravan.</PhobosRadioMw_ReasonNoSetPower>
   <PhobosRadioMw_ReasonNone>Nothing is wrong.</PhobosRadioMw_ReasonNone>
   <PhobosRadioMw_Left>Ready in {TIME}.</PhobosRadioMw_Left>
   <PhobosRadioMw_LinkLost>The microwave link from {PLACE} is gone: the dish at {OTHER} no longer stands.</PhobosRadioMw_LinkLost>
@@ -89,12 +89,16 @@
   <PhobosRadioMw_RainNone>none</PhobosRadioMw_RainNone>
   <PhobosRadioMw_TileRainTip>At the wetter end of the link. Wet places have rain more often; snow and freezing air count as dry.</PhobosRadioMw_TileRainTip>
   <PhobosRadioMw_TileLimit>The most there is</PhobosRadioMw_TileLimit>
+  <PhobosRadioMw_TileLimitRadio>The most by radio</PhobosRadioMw_TileLimitRadio>
   <PhobosRadioMw_TileLimitTip>The fastest anything could run with this signal and this width. Real radios fall short of it.</PhobosRadioMw_TileLimitTip>
   <PhobosRadioMw_ChangeBand>Change band...</PhobosRadioMw_ChangeBand>
   <PhobosRadioMw_ChangeBandTip>Both dishes' radios are changed over, and the link is down for {HOURS} hours while they are.</PhobosRadioMw_ChangeBandTip>
   <PhobosRadioMw_BandNow>{BAND} (now)</PhobosRadioMw_BandNow>
   <PhobosRadioMw_BandWould>{BAND}: {DRY} when dry, {WET} in heavy rain</PhobosRadioMw_BandWould>
   <PhobosRadioMw_BandRefused>{BAND}: {REASON}</PhobosRadioMw_BandRefused>
+  <PhobosRadioMw_BandLaser>Laser: {STATE}. You need not choose it: with a laser head on both dishes it carries the link by itself whenever they see each other through clear air.</PhobosRadioMw_BandLaser>
+  <PhobosRadioMw_BandLaserWaits>Laser: both dishes have a laser head. It takes over by itself once the link is up.</PhobosRadioMw_BandLaserWaits>
+  <PhobosRadioMw_BandLaserNone>Laser: fit a laser head to both dishes, and it carries the link by itself whenever they see each other through clear air.</PhobosRadioMw_BandLaserNone>
   <PhobosRadioMw_Details>Link details</PhobosRadioMw_Details>
   <PhobosRadioMw_DetailsTip>The whole sum: the dishes, the distance, the ground, the rain and the noise.</PhobosRadioMw_DetailsTip>
   <PhobosRadioMw_Show>Show the far end</PhobosRadioMw_Show>

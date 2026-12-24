@@ -375,7 +375,7 @@ public sealed class RelayMastSource : IRelaySource
 /// mast with a relay radio, built by a convoy at a halt, passing calls on until it is taken down. Its radio is a thing it holds (never on a
 /// map), so a hop to it goes through the one link budget like any other. No power, weather or wear: a simplification of this first slice.
 /// </summary>
-public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSite, IDataRelaySite, IMailboxSite
+public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSite, IDataRelaySite, IMailboxSite, IDishPowerSite
 {
     // Radio 0.188.0 (docs/development/radio-mail.md, ML9): a mailbox that holds the colony's mail and sends it on.
     bool mailbox;
@@ -439,6 +439,8 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
     protected virtual void GeneratorsChanged()
     {
         DataWays.Forget();
+        // Radio 0.552.0: and what runs its dishes' troposcatter sets.
+        Backbone.MarkDirty();
         // F13 (fault-read 16 Dec 2026): what runs its beacon and its listening post has changed too.
         MastFittings.Forget();
     }
@@ -446,8 +448,12 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
     /// <summary>What its generators give now, in watts; a radar site says what it has in all.</summary>
     public virtual float GeneratorWatts => Generators.Sum(MastGenerators.WattsOf);
 
-    /// <summary>What runs the relay radios' amplifiers, in watts: its generators. A radar site's run the radar instead.</summary>
-    public virtual float AmplifierWatts => Generators.Count == 0 ? 0f : Mathf.Max(0f, GeneratorWatts - ExtrasWatts);
+    /// <summary>What its generators leave for its dishes' troposcatter sets (Radio 0.552.0): what its fitted extras do not take. The relay radios' amplifiers
+    /// come after the sets, as they only make up a loss.</summary>
+    public virtual float ScatterSpareWatts => Generators.Count == 0 ? 0f : Mathf.Max(0f, GeneratorWatts - ExtrasWatts);
+
+    /// <summary>What runs the relay radios' amplifiers, in watts: its generators, once its extras and its troposcatter sets are fed. A radar site's run the radar instead.</summary>
+    public virtual float AmplifierWatts => Generators.Count == 0 ? 0f : Mathf.Max(0f, ScatterSpareWatts - Backbone.ScatterWattsAt(this));
 
     /// <summary>What the combiner costs each transmitter now, in dB: nothing with one radio, less with power for the amplifiers.</summary>
     public float CombinerLossDb => !secondRadio ? 0f
@@ -546,7 +552,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
     public void AddDish(Thing packed) => DishesHeld.TryAdd(packed, canMergeWithExistingStacks: false);
 
     public Thing? TakeDish(Thing packed) => DishesHeld.Remove(packed) ? packed : null;
-    public bool PowersScatter => false;
+    public bool PowersScatter => ScatterSpareWatts > 0f;
     /// <summary>How sound the mast is, 1 new (Radio 0.37.0): it wears in the weather while the losses setting is on.</summary>
     float condition = 1f;
     /// <summary>How sound it is, for its own report (Radio 0.189.0).</summary>
@@ -740,6 +746,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
     {
         foreach (Gizmo gizmo in base.GetGizmos()) yield return gizmo;
         foreach (Gizmo gizmo in UI.BackboneButtons.ForPlace(this)) yield return gizmo;
+        if (UI.MastFittingsMenu.Button(this) is { } fittings) yield return fittings;
         var takeDown = new Command_Action
         {
             defaultLabel = "PhobosRadio_RelayTakeDown".Translate(def.label.Named("KIND")),
@@ -767,6 +774,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         line += "\n" + DataRelays.Line(this);
         if (SecondRelayRadios.Line(this) is { } second) line += "\n" + second;
         if (MastGenerators.Line(this) is { } amplifier) line += "\n" + amplifier;
+        if (MastGenerators.ScatterLine(this) is { } scatter) line += "\n" + scatter;
         if (MastGenerators.WeatherLine(this) is { } weather) line += "\n" + weather;
         if (MastBeacons.Line(this) is { } beaconLine) line += "\n" + beaconLine;
         if (MastListening.Line(this) is { } listening) line += "\n" + listening;

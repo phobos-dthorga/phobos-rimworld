@@ -106,7 +106,11 @@ The game picks the fastest band that heavy rain does not cut. **Change band...**
 - It reaches about **120 tiles** over flat ground. Hills weaken it and do not stop it.
 - It is slow: 1 to 6 Mbit/s, plenty for calls, mail and a camera.
 - It draws **1,000 W more at each home**.
-- A repeater site can use one; a repeater mast cannot.
+- **A repeater site** can use one as it is.
+- **A repeater mast needs 1,000 W to spare for each set in use**: leave one 1,200 W radioisotope generator there, or two of 600 W. Two sets at one mast take two of 1,200 W.
+  What it has and needs is in its info box.
+
+**The laser is never in the list to choose.** It takes over by itself, and **Change band...** says how it stands.
 
 ## Road cameras
 

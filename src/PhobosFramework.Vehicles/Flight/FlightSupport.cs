@@ -613,8 +613,8 @@ public static class FlightText
             _ => "PhobosFlight_StateHover".Translate().Resolve(),
         };
         DisplayMode mode = VehicleSystemsMod.Settings.displayMode;
-        if (mode == DisplayMode.Plain) return "PhobosFlight_InspectPlain".Translate(doing.Named("DOING")).Resolve();
-        float metres = flight.Climb * flight.Props.flightHeightMetres;
+        float metres = flight.HeightMetresNow;
+        if (mode == DisplayMode.Plain) return "PhobosFlight_InspectPlain".Translate(doing.Named("DOING"), metres.ToString("0").Named("METRES")).Resolve();
         string line = "PhobosFlight_InspectFigures".Translate(doing.Named("DOING"), metres.ToString("0").Named("METRES"),
             flight.Speed.ToString("0.0").Named("SPEED")).Resolve();
         if (mode != DisplayMode.Engineer || float.IsNaN(flight.Margin)) return line;

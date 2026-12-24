@@ -322,6 +322,20 @@ public static class OverHorizon
     public static string? PartnerText(WorldObject_PhobosRadarSite site) => site.Role == RadarSiteRole.Receiver && SenderOf(site) is { } sender
         ? "PhobosRadarSite_Partner".Translate(sender.Label.Named("SENDER"), WorldPlaces.TilesApart(site.Tile, sender.Tile).ToString("0.#").Named("TILES"), Share(sender).Named("SHARE")).Resolve() : null;
 
+    /// <summary>
+    /// Which way a site looks, in degrees as a compass has them (Radio 0.552.0): a receiver's own bearing and the two edges of what it watches, whatever state
+    /// it is in; a sender's is each of its receivers', as it lights up what they look at. Null for a sender with none.
+    /// </summary>
+    public static string? BearingText(WorldObject_PhobosRadarSite site)
+    {
+        double half = OverHorizonRulesDef.Current.quarterDegrees / 2.0;
+        if (site.Role == RadarSiteRole.Receiver)
+            return "PhobosRadarSite_Bearing".Translate(OverHorizonRule.BearingWords(site.Facing).Named("BEARING"), OverHorizonRule.BearingWords(site.Facing - half).Named("FROM"),
+                OverHorizonRule.BearingWords(site.Facing + half).Named("TO")).Resolve();
+        List<string> bearings = ReceiversOf(site).Select(static receiver => OverHorizonRule.BearingWords(receiver.Facing)).Distinct().ToList();
+        return bearings.Count == 0 ? null : "PhobosRadarSite_BearingSends".Translate(bearings.ToCommaList(useAnd: true).Named("BEARING")).Resolve();
+    }
+
     /// <summary>How a receiver's picture comes to each home, a line each.</summary>
     public static IEnumerable<string> HomeLines(WorldObject_PhobosRadarSite receiver)
     {

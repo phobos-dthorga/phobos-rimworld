@@ -61,6 +61,18 @@ public static class TroposcatterRule
             - VariationDb(percent, path.HeightMetres);
     }
 
+    /// <summary>
+    /// What is left of a place's spare electricity after the sets put on it before, in watts (Radio 0.552.0): each is fed in turn, and one there is not enough for
+    /// draws nothing, so it never starves the next.
+    /// </summary>
+    public static double WattsLeft(double spareWatts, IEnumerable<double> setsBefore)
+    {
+        double left = Math.Max(0.0, spareWatts);
+        foreach (double asks in setsBefore)
+            if (asks <= left) left -= asks;
+        return left;
+    }
+
     /// <summary>How much better than usual (below 0, worse) it is for so much of the time, in dB: equation 6.</summary>
     public static double VariationDb(double percent, double crossingMetres)
     {

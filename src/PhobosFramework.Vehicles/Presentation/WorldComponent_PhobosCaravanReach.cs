@@ -1,5 +1,7 @@
+using Phobos.Framework;
 using Phobos.Framework.Interface;
 using Phobos.Framework.Kit;
+using Phobos.Framework.Rules;
 using Phobos.Framework.Vehicles.Rules;
 using Phobos.Framework.WorldMap;
 using RimWorld;
@@ -64,8 +66,9 @@ public class WorldObjectComp_PhobosFlightRange : WorldObjectComp
         try
         {
             if (parent is not AerialVehicleInFlight aircraft || aircraft.Faction != Faction.OfPlayer) return null;
+            string? height = HeightLine(aircraft);
             FlightRange range = FlightRange.Of(aircraft);
-            if (!range.Any) return null;
+            if (!range.Any) return height;
             NamedArgument tiles = ((int)range.Tiles).ToString("N0").Named("TILES");
             string line = (range.Anywhere ? "PhobosVehicleSystems_FlightRangeAnywhere" : "PhobosVehicleSystems_FlightRange").Translate(tiles).Resolve();
             if (range.WithCargo) line += " " + "PhobosVehicleSystems_FlightRangeWithCargo".Translate().Resolve();
@@ -73,9 +76,26 @@ public class WorldObjectComp_PhobosFlightRange : WorldObjectComp
             if (aircraft.Vehicle?.GetComp<CompPhobosVehicleSystems>() is { LandedRefuelUntil: > 0 } held)
                 line += "\n" + "PhobosVehicleSystems_FlightRefuelDown".Translate(
                     System.Math.Max(0, held.LandedRefuelUntil - Find.TickManager.TicksGame).ToStringTicksToPeriod().Named("TIME")).Resolve();
-            return line;
+            return height == null ? line : height + "\n" + line;
         }
         catch (System.Exception e) { KitGuard.Report(GuardKey, e); return null; }
+    }
+
+    /// <summary>
+    /// How high it flies now (Framework 0.881.0), over the sea and over the ground beneath it: the one height our radars, its radios and enemy radars go by
+    /// (<see cref="AirCombat.MetresOverGround"/>). Null while it stands on the ground to refuel, and off the planet's surface.
+    /// </summary>
+    static string? HeightLine(AerialVehicleInFlight aircraft)
+    {
+        if (aircraft.Vehicle is not { } vehicle || vehicle.GetComp<CompPhobosVehicleSystems>() is { LandedRefuelUntil: > 0 }) return null;
+        PlanetTile under = FlightPlace.TileUnder(aircraft);
+        if (!WorldPlaces.OnSurface(under)) return null;
+        double ground = AirCombat.MetresOverGround(vehicle, under), sea = ground + TileAir.ElevationMetres(under);
+        if (Seen.Wants("aircraft.height-line", vehicle))
+            Seen.Note("aircraft.height-line", vehicle, values: new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, double>>
+                { new("overSeaMetres", sea), new("overGroundMetres", ground) });
+        return "PhobosVehicleSystems_FlightHeight".Translate(((float)sea).ToString("N0").Named("METRES"), ((float)(sea / ParachuteRule.MetresPerFoot)).ToString("N0").Named("FEET"),
+            ((float)ground).ToString("N0").Named("GROUND")).Resolve();
     }
 }
 

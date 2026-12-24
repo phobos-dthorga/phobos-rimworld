@@ -365,7 +365,7 @@ an enemy's scout over your zone. Tribal and medieval factions never do. **Whoeve
 
 - **It is two places away from home**, a **sender** and a **receiver**, 3 to 6 tiles apart. Caravans build them.
 - **It sees nothing nearer than 17 tiles.** Stand the receiver **about 17 tiles behind your home, looking over it**, and raids are followed almost to your door.
-- **It looks one way for good.** You choose when you found the receiver; the menu says how many enemy towns lie there.
+- **It looks one way for good.** You choose when you found the receiver; the menu says how many enemy towns lie there. Its info box gives the bearing.
 - **It never sees raiders on foot.**
 - **The sky decides how far it sees.** Dusk is best; summer noon and the sun's quiet years are poor; a solar flare shuts it by day.
 

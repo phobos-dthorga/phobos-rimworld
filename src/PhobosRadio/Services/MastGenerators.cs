@@ -86,6 +86,15 @@ public static class MastGenerators
         };
     }
 
+    /// <summary>The mast's line about the troposcatter sets on its dishes, while it has any (Radio 0.552.0): what they draw, or what its generators have for one.</summary>
+    public static string? ScatterLine(WorldObject_PhobosRelayMast mast)
+    {
+        if (Backbone.ScatterNeed(mast) is not { } need) return null;
+        float draws = Backbone.ScatterWattsAt(mast);
+        return (draws > 0f ? "PhobosRadio_MastScatterRuns".Translate(draws.ToString("N0").Named("WATTS"))
+            : "PhobosRadio_MastScatterNeeds".Translate(need.ToString("N0").Named("NEED"), mast.ScatterSpareWatts.ToString("N0").Named("HAS"))).Resolve();
+    }
+
     // ---- A weather station (RC10) ----
 
     static RadioRulesDef Rules => RadioRulesDef.Current;

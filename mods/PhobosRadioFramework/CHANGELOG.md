@@ -5,6 +5,30 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.552.0] - 2026-12-24 - Draft
+
+Troposcatter at repeater masts (RU13 in docs/development/radio-upgrades-review.md), and three things that worked but were never said where one looks: the laser, the listening post and a radar site's bearing. Troposcatter had been refused at every mast since 0.187.0, and stayed so after masts took generators in 0.488.0. No setting is added, removed or given a new default.
+
+### Added
+
+- **A repeater mast can run a troposcatter link.** Leave radioisotope generators there with 1,000 W to spare for each set in use: one of 1,200 W, or two of 600 W. A radar site can too, with what its radar leaves over.
+- **Fittings, a button on every repeater mast**, lists what it can be given and what each costs: a listening post, a weather station, a radio beacon and the rest. A caravan at the mast still fits them.
+- **An over-the-horizon radar site states its bearing**: a receiver's, with the two edges of what it watches, and the bearing its sender sends on.
+
+### Changed
+
+- **A troposcatter link that cannot work says which end is short, and of what**: the watts a mast has and needs, or the dish with no set. Aiming a dish past the horizon now says so too, where it only spoke of the planet's curve.
+- **Change band... says how the laser stands.** It was never one to choose: with a laser head on both dishes it carries the link by itself in clear air.
+- **On light, a link's tile reads The most by radio**, as light runs far past it.
+
+### Balance
+
+- A mast's generators feed its weather station, listening post and beacon first, then troposcatter, then its repeater radios' amplifiers.
+
+### Save compatibility
+
+- Safe to update mid-game. Dishes with a set already at a mast need only the generators.
+
 ## [0.551.0] - 2026-12-24 - Draft
 
 Missile batteries laid out freely, and a battery that says what it is missing (RD37 in docs/development/radar-and-air-defence.md). The reach, cost and texts are the agent's, for the owner to revise. No setting is added, removed or given a new default.

@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.881.0] - 2026-12-24 - Draft
+
+An aircraft's altitude in its info box. No setting is added, removed or given a new default.
+
+### Added
+
+- **An aircraft in flight on the world map states its altitude**, in metres and feet above the sea and in metres over the ground below.
+
+### Changed
+
+- **An aircraft flying about a map says how high it is in every display mode.** The plain one had left it out.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.880.0] - 2026-12-23 - Draft
 
 How a submarine is lost, with her crew (slice sub-ls-s1, SB63 and LS1 to LS9; docs/development/strategic-submarine-loss.md), on the owner's go of 16 Dec 2026 and
