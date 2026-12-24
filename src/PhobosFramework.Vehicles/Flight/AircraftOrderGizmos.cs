@@ -50,6 +50,18 @@ public static class AircraftOrderGizmos
         // Greyed only when neither way will do; the order says why one way will not.
         if (flight.TurnRefusal(clockwise: true) is { } refused && flight.TurnRefusal(clockwise: false) != null) turn.Disable(refused);
         yield return turn;
+        if (flight.CanRoll)
+        {
+            var start = new Command_Action
+            {
+                defaultLabel = "PhobosAircraftOrders_Start".Translate(),
+                defaultDesc = "PhobosAircraftOrders_StartDesc".Translate(who),
+                icon = Icon("Taxi"),
+                action = flight.TaxiToStart,
+            };
+            if (flight.TaxiToStartRefusal() is { } startRefused) start.Disable(startRefused);
+            yield return start;
+        }
         yield return Mission(flight, who);
         yield return Stand(flight, who);
         if (HomeDry(flight, who) is { } dry) yield return dry;

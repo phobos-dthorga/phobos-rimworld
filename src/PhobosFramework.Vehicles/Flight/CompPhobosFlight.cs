@@ -279,7 +279,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
     float ForwardShare => Profile?.forwardFlightShare ?? 0.6f;
     float RollingShare => Profile?.rollingShare ?? float.NaN;
     /// <summary>Whether it can roll along a strip at all: an aeroplane always; a rotorcraft whose flight profile gives a rolling share.</summary>
-    bool CanRoll => !Props.canHover || !float.IsNaN(RollingShare);
+    public bool CanRoll => !Props.canHover || !float.IsNaN(RollingShare);
     float HeightCells => Props.flightHeightMetres / FlightRules.MetresPerCell;
 
     // ---- Saving ----

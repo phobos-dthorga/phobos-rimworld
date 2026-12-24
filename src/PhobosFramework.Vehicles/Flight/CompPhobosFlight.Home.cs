@@ -30,6 +30,8 @@ public enum TaxiFor
     None,
     /// <summary>Its stand: it shuts down there.</summary>
     Stand,
+    /// <summary>The start of a strip (Framework 0.893.0, AO2): it stands there lined up, its engines running.</summary>
+    Start,
 }
 
 /// <summary>
@@ -431,13 +433,14 @@ public partial class CompPhobosFlight
                 Messages.Message("PhobosAircraftOrders_MsgTaxiShort".Translate(v.LabelShort.Named("VEHICLE")).Resolve(), v, MessageTypeDefOf.CautionInput, historical: false);
             return;
         }
-        if (v.FullRotation != new Rot8(taxiRot))
+        if (v.Rotation != taxiRot || !Mathf.Approximately(v.Angle, 0f))
         {
             BeginTurn(taxiRot);
             return;
         }
         TaxiFor what = taxi;
         taxi = TaxiFor.None;
+        if (what == TaxiFor.Start) LinedUp(v);
         if (what != TaxiFor.Stand) return;
         VehicleAutoDrive.StopEngine(v);
         Messages.Message("PhobosAircraftOrders_MsgParked".Translate(v.LabelShort.Named("VEHICLE")).Resolve(), v, MessageTypeDefOf.SilentInput, historical: false);
@@ -465,6 +468,11 @@ public partial class CompPhobosFlight
     string? GroundInspect()
     {
         if (turnTicks > 0) return "PhobosAircraftOrders_InspectTurning".Translate().Resolve();
-        return taxi == TaxiFor.Stand ? "PhobosAircraftOrders_InspectTaxiStand".Translate().Resolve() : null;
+        return taxi switch
+        {
+            TaxiFor.Stand => "PhobosAircraftOrders_InspectTaxiStand".Translate().Resolve(),
+            TaxiFor.Start => "PhobosAircraftOrders_InspectTaxiStart".Translate().Resolve(),
+            _ => null,
+        };
     }
 }

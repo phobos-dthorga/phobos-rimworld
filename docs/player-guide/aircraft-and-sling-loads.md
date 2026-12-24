@@ -143,7 +143,7 @@ For **aircraft that fly over the map**, such as our [Osprey and Spartan](osprey-
 - **Over this map**: pick a point. It takes off if it must, circles there with its guns free, and takes any order meanwhile.
 - **Over another place**: pick it on the world map. **An enemy town counts this as an attack**, and it asks before you go. A town that is not your enemy is refused.
 - **It comes home** when you press **Come home**, when it is out of ammunition, or when its fuel is down to what the way home needs.
-- **One that cannot lift straight up** must stand at the start of a clear strip first.
+- **One that cannot lift straight up** must stand at the start of a clear strip first: press **Taxi to the start**, and it finds the nearest one long enough and lines up.
 
 ## Stands and coming home
 

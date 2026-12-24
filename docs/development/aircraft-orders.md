@@ -2,7 +2,8 @@
 
 **Status (24 Dec 2026):** `ao-s1` is built (Framework 0.891.0): turning on the spot, coming home, coming home dry and aircraft stands, AO3 to AO5
 ([what was built and what differs](#what-ao-s1-built)). `ao-s2` is built (Framework 0.892.0): Fly a
-mission, here and across the world, AO1 and AO6 ([its section](#what-ao-s2-built)). `ao-s3` has the owner's go of 24 Dec 2026 and follows. Questions still open are cards (`ao-` ids).
+mission, here and across the world, AO1 and AO6 ([its section](#what-ao-s2-built)). `ao-s3` is built (Framework 0.893.0): Taxi
+to the start, AO2 ([its section](#what-ao-s3-built)). Questions still open are cards (`ao-` ids).
 
 ## The owner's choices (9 Dec 2026, by card in the Companion)
 
@@ -183,6 +184,16 @@ Framework 0.892.0, 24 Dec 2026. Code: `Flight/Missions.cs`, `Flight/CompPhobosFl
 | Turn, taxi, missions | Not used | Not used | Work |
 
 **Not built:** a raiders' gunship that stays and fights, which would leave when dry. None exists yet; `DryWatchRule` is ready for it.
+
+## What ao-s3 built
+
+Framework 0.893.0, 24 Dec 2026. Code: `Flight/CompPhobosFlight.Taxi.cs`, on `ClearGroundRule` and the taxi of `ao-s1`.
+
+- **The strip is as long as it needs now** (`RollNeed`), and the nearest by where it starts, its own heading first between two as near. Up to 12 are tried for a way over the ground.
+- **At the start it squares up and keeps its engines running.** It says if something has come onto the strip meanwhile.
+- **Differs from the design:** the button is not greyed for want of a strip until a press has looked for one. That look reads the whole map, too much for a button drawn every
+  frame. A look that found none greys it, with the length needed, for 1,200 ticks.
+- **Other factions** do not use it; a captured aircraft does.
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X17: orders given from a desk on the data network.
 

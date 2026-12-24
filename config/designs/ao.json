@@ -59,7 +59,9 @@
       ],
       "rows": [
         "AO2"
-      ]
+      ],
+      "tests": ["3129", "3130"],
+      "built": [{"mod": "PhobosFramework", "version": "0.893.0"}]
     }
   ]
 }

@@ -50,6 +50,31 @@
    "why": "Two of the three figures are the ones every aircraft of ours already flies by",
    "from": "docs/development/aircraft-orders.md",
    "asked": "2026-12-24"
+  },
+  {
+   "id": "ao-mission-taxi",
+   "question": "An aircraft that must roll cannot start a mission from its stand: you press Taxi to the start first, then Fly a mission. Should one press do both?",
+   "options": [
+    {
+     "id": "two",
+     "label": "Two presses",
+     "detail": "As now: you see the strip before it goes"
+    },
+    {
+     "id": "one",
+     "label": "One press does both",
+     "detail": "It taxis, takes off and goes; stopping it ends the mission"
+    },
+    {
+     "id": "ask",
+     "label": "Ask when it is not lined up",
+     "detail": "The mission's button offers to taxi first"
+    }
+   ],
+   "lean": "one",
+   "why": "A mission is one errand to the player, and the taxi is already safe to do by itself",
+   "from": "docs/development/aircraft-orders.md",
+   "asked": "2026-12-24"
   }
  ]
 }

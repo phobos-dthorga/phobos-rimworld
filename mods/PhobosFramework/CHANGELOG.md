@@ -4,6 +4,21 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.893.0] - 2026-12-24 - Draft
+
+An aircraft finds its own way to a strip (slice ao-s3; docs/development/aircraft-orders.md, AO2, on the owner's go of 24 Dec 2026). The words are
+agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **Taxi to the start takes an aircraft to the nearest strip long enough for it**, and lines it up for take-off. The strip is judged by its weight as it is loaded
+  now. The button is greyed, saying why, when it is light enough to lift straight up, lined up already, or too heavy to roll at all.
+- **When there is no strip it says how long one must be**, so you know what to clear.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.892.0] - 2026-12-24 - Draft
 
 Aircraft sent to work over a place, here or across the world (slice ao-s2; docs/development/aircraft-orders.md, AO1 and AO6, on the owner's go of 24

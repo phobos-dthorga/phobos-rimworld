@@ -289,7 +289,7 @@ carries vehicles off the map behind a ramp. The C-17 flies our pass only (`onlyI
 lands through `ReturnFlight.Landing`, whose `ArrivalAction_PhobosComeHome` arrives as `ArrivalIntent.Home`. **Any new way home goes through these two.**
 `homeBound` marks the order under way; every other order clears it (`CancelDeparture`). After touchdown `HomeAndDown` taxis on to the stand with
 `VehicleAutoDrive`. While it taxis or turns the comp ticks on the ground (`GroundBusy`), looking every 15 ticks. Strips are found by `StripsNear`, which reads every
-cell of the map once: for an order, never for a frame.
+cell of the map once: for an order, never for a frame. **Taxi to the start** (`CompPhobosFlight.Taxi.cs`) uses it too, and remembers a look that found none.
 
 **Missions** (`Missions.cs`, `CompPhobosFlight.Mission.cs`; Framework 0.892.0): `onMission` is a standing order that only a landing, coming home or a journey ends.
 `ArrivalAction_PhobosMission` is Vehicle Framework's attack arrival, marked before the aircraft comes in over the edge. `MissionLook` begins the circle and judges the fuel for home

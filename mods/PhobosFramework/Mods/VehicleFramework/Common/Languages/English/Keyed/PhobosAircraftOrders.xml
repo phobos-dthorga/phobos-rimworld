@@ -46,6 +46,16 @@
   <PhobosAircraftOrders_StandGiveUp>Give up its stand</PhobosAircraftOrders_StandGiveUp>
   <PhobosAircraftOrders_RefuseOnStand>The {VEHICLE} is already on its stand.</PhobosAircraftOrders_RefuseOnStand>
 
+  <!-- Taxiing to the start of a strip (Framework 0.893.0, AO2). -->
+  <PhobosAircraftOrders_Start>Taxi to the start</PhobosAircraftOrders_Start>
+  <PhobosAircraftOrders_StartDesc>Taxi the {VEHICLE} to the start of the nearest clear strip long enough for it as it is loaded now, and line it up for take-off.</PhobosAircraftOrders_StartDesc>
+  <PhobosAircraftOrders_RefuseStartStraight>The {VEHICLE} is light enough to lift straight up. It needs no strip.</PhobosAircraftOrders_RefuseStartStraight>
+  <PhobosAircraftOrders_RefuseStartThere>The {VEHICLE} is lined up already, with a clear strip ahead.</PhobosAircraftOrders_RefuseStartThere>
+  <PhobosAircraftOrders_RefuseStartNone>The {VEHICLE} finds no clear, straight strip of {CELLS} cells here that it can taxi to. Clear one as wide as the aircraft, or make it lighter.</PhobosAircraftOrders_RefuseStartNone>
+  <PhobosAircraftOrders_InspectTaxiStart>Taxiing to the start of a strip.</PhobosAircraftOrders_InspectTaxiStart>
+  <PhobosAircraftOrders_MsgLinedUp>The {VEHICLE} is lined up and ready to take off.</PhobosAircraftOrders_MsgLinedUp>
+  <PhobosAircraftOrders_MsgLinedUpBlocked>The {VEHICLE} is lined up, but something lies on the strip ahead.</PhobosAircraftOrders_MsgLinedUpBlocked>
+
   <!-- Taxiing. -->
   <PhobosAircraftOrders_RefuseTaxiBlocked>The {VEHICLE} cannot stand there: {WHY}.</PhobosAircraftOrders_RefuseTaxiBlocked>
   <PhobosAircraftOrders_RefuseTaxiNoWay>The {VEHICLE} finds no way there over the ground.</PhobosAircraftOrders_RefuseTaxiNoWay>
