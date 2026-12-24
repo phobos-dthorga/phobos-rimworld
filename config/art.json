@@ -6,7 +6,7 @@
     "assets",
     "mods"
   ],
-  "waiting": ["assets/phobos-sounds/requests/night-44-sounds-again.json"],
+  "waiting": [],
   "sets": [
     {
       "id": "phobos-radio",

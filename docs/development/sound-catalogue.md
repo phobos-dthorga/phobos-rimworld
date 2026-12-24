@@ -467,8 +467,20 @@ are advisory. **A pick here ships nothing by itself**: record it in `assets/phob
 | `launch-far` | None: "DEEPER reverb? More thunderous?" | Asked for again |
 | `modem` | None: too harsh in the high frequencies | Asked for again |
 
-The three asked for again have two wordings each, four tries a wording: `assets/phobos-sounds/requests/night-44-sounds-again.json`, waiting in
-D'thorga Companion's art and sound plugin. Night 41's words asked every sound to be "dry and clean", which forbids the very reverb the launch needed.
+The three asked for again have two wordings each, four tries a wording: `assets/phobos-sounds/requests/night-44-sounds-again.json`, made on
+24 Dec 2026. Night 41's words asked every sound to be "dry and clean", which forbids the very reverb the launch needed.
+
+**The owner's picks of night 44 (24 Dec 2026)**: all six wordings have a pick, in `assets/phobos-sounds/picks.json`. Where several tries are named, every one ships,
+in that order. Nothing uses them yet.
+
+| Sound | Picked | Mind at export |
+| --- | --- | --- |
+| `n44-ballast-vent-sea` | 441, 442, 443 | |
+| `n44-ballast-vent-low` | 441 (443 liked next, not shipped) | Both are clipped, which the export refuses: mend the peaks or make it again |
+| `n44-launch-far-thunder` | 442, 441 | 442's peaks stand 21 dB above its loudness, which can startle |
+| `n44-launch-far-valley` | 443, 442 | |
+| `n44-modem-muffled` | 441, 443 | |
+| `n44-modem-warm` | 443, 444, 442 | 443 has a narrow tone near 16 kHz, which the export refuses: low-pass it |
 
 | Group | Sounds |
 | --- | --- |

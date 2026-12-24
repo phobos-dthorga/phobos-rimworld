@@ -1011,6 +1011,84 @@
       "picked": "2026-12-24",
       "use": "Fossor: grapple closing on something loose",
       "notes": "Shipped in Vehicles 0.176.0 (slice fossor-s7)."
+    },
+    {
+      "candidate": "n44-ballast-vent-sea/n44-ballast-vent-sea-441.flac",
+      "picked": "2026-12-24",
+      "use": "Submarine: ballast tanks venting, from the sea",
+      "notes": "Speculative (night 44): ships nothing until something uses it. The owner: every one ships, in the order 441, 442, 443 (one SoundDef, all files)."
+    },
+    {
+      "candidate": "n44-ballast-vent-sea/n44-ballast-vent-sea-442.flac",
+      "picked": "2026-12-24",
+      "use": "Submarine: ballast tanks venting, from the sea (alternate)",
+      "notes": "Speculative (night 44): ships nothing until something uses it. The owner: every one ships, in the order 441, 442, 443 (one SoundDef, all files)."
+    },
+    {
+      "candidate": "n44-ballast-vent-sea/n44-ballast-vent-sea-443.flac",
+      "picked": "2026-12-24",
+      "use": "Submarine: ballast tanks venting, from the sea (alternate)",
+      "notes": "Speculative (night 44): ships nothing until something uses it. The owner: every one ships, in the order 441, 442, 443 (one SoundDef, all files)."
+    },
+    {
+      "candidate": "n44-ballast-vent-low/n44-ballast-vent-low-441.flac",
+      "picked": "2026-12-24",
+      "use": "Submarine: ballast tanks venting, low and soft",
+      "notes": "Speculative (night 44): ships nothing until something uses it. The owner: the first ships; 443 was liked next. Clipped at the source: the export refuses it as it is, so it needs its peaks mended or a remake."
+    },
+    {
+      "candidate": "n44-launch-far-thunder/n44-launch-far-thunder-442.flac",
+      "picked": "2026-12-24",
+      "use": "Launch: far away, like thunder",
+      "notes": "Speculative (night 44): ships nothing until something uses it. The owner: every one ships, in the order 442, 441 (one SoundDef, all files). Its peaks stand 21 dB above its loudness, which can startle: check it at export."
+    },
+    {
+      "candidate": "n44-launch-far-thunder/n44-launch-far-thunder-441.flac",
+      "picked": "2026-12-24",
+      "use": "Launch: far away, like thunder (alternate)",
+      "notes": "Speculative (night 44): ships nothing until something uses it. The owner: every one ships, in the order 442, 441 (one SoundDef, all files)."
+    },
+    {
+      "candidate": "n44-launch-far-valley/n44-launch-far-valley-443.flac",
+      "picked": "2026-12-24",
+      "use": "Launch: far away, across a valley",
+      "notes": "Speculative (night 44): ships nothing until something uses it. The owner: every one ships, in the order 443, 442 (one SoundDef, all files)."
+    },
+    {
+      "candidate": "n44-launch-far-valley/n44-launch-far-valley-442.flac",
+      "picked": "2026-12-24",
+      "use": "Launch: far away, across a valley (alternate)",
+      "notes": "Speculative (night 44): ships nothing until something uses it. The owner: every one ships, in the order 443, 442 (one SoundDef, all files)."
+    },
+    {
+      "candidate": "n44-modem-muffled/n44-modem-muffled-441.flac",
+      "picked": "2026-12-24",
+      "use": "Computers: modem connecting, muffled",
+      "notes": "Speculative (night 44): ships nothing until something uses it. The owner: every one ships, in the order 441, 443 (one SoundDef, all files)."
+    },
+    {
+      "candidate": "n44-modem-muffled/n44-modem-muffled-443.flac",
+      "picked": "2026-12-24",
+      "use": "Computers: modem connecting, muffled (alternate)",
+      "notes": "Speculative (night 44): ships nothing until something uses it. The owner: every one ships, in the order 441, 443 (one SoundDef, all files)."
+    },
+    {
+      "candidate": "n44-modem-warm/n44-modem-warm-443.flac",
+      "picked": "2026-12-24",
+      "use": "Computers: modem connecting, warm and low",
+      "notes": "Speculative (night 44): ships nothing until something uses it. The owner: every one ships, in the order 443, 444, 442 (one SoundDef, all files). A narrow tone near 16 kHz, which the export refuses: low-pass it at export, as the owner asked for no harsh highs."
+    },
+    {
+      "candidate": "n44-modem-warm/n44-modem-warm-444.flac",
+      "picked": "2026-12-24",
+      "use": "Computers: modem connecting, warm and low (alternate)",
+      "notes": "Speculative (night 44): ships nothing until something uses it. The owner: every one ships, in the order 443, 444, 442 (one SoundDef, all files)."
+    },
+    {
+      "candidate": "n44-modem-warm/n44-modem-warm-442.flac",
+      "picked": "2026-12-24",
+      "use": "Computers: modem connecting, warm and low (alternate)",
+      "notes": "Speculative (night 44): ships nothing until something uses it. The owner: every one ships, in the order 443, 444, 442 (one SoundDef, all files)."
     }
   ],
   "runners_up": [
