@@ -12,7 +12,8 @@
       "touches": ["src/PhobosFramework/Upgrades/", "src/PhobosFramework/Rules/UpgradeQueueRule.cs"],
       "state": "firm",
       "go": {"date": "2026-12-24", "words": "Record, then everything"},
-      "rows": ["UQ1-UQ9"]
+      "rows": ["UQ1-UQ9"],
+      "built": [{"mod": "PhobosFramework", "version": "0.884.0"}]
     },
     {
       "id": "uq-s2",

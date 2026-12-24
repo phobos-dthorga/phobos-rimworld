@@ -7,46 +7,6 @@ namespace Phobos.Framework.Rules.Tests;
 public class BuildingUpgradeRuleTests
 {
     [Fact]
-    public void AnUpgradeWithEverythingInPlaceCanBeOrdered() =>
-        Assert.Equal(UpgradeRefusal.None, BuildingUpgradeRule.CanOrder(fitted: false, prerequisiteFitted: true, researched: true, anotherOrder: false));
-
-    [Fact]
-    public void AFittedUpgradeSaysSoBeforeAnythingElse() =>
-        Assert.Equal(UpgradeRefusal.Fitted, BuildingUpgradeRule.CanOrder(fitted: true, prerequisiteFitted: false, researched: false, anotherOrder: true));
-
-    [Fact]
-    public void OnePieceOfWorkAtATime() =>
-        Assert.Equal(UpgradeRefusal.Busy, BuildingUpgradeRule.CanOrder(fitted: false, prerequisiteFitted: true, researched: true, anotherOrder: true));
-
-    [Fact]
-    public void TheUpgradeItBuildsOnComesBeforeResearch() =>
-        Assert.Equal(UpgradeRefusal.NeedsFirst, BuildingUpgradeRule.CanOrder(fitted: false, prerequisiteFitted: false, researched: false, anotherOrder: false));
-
-    [Fact]
-    public void UnresearchedIsRefused() =>
-        Assert.Equal(UpgradeRefusal.Research, BuildingUpgradeRule.CanOrder(fitted: false, prerequisiteFitted: true, researched: false, anotherOrder: false));
-
-    [Fact]
-    public void OneThatFillsTheSamePlaceComesOffFirst()
-    {
-        Assert.Equal(UpgradeRefusal.InPlaceOf, BuildingUpgradeRule.CanOrder(fitted: false, prerequisiteFitted: false, researched: false, anotherOrder: false, rivalFitted: true));
-        Assert.Equal(UpgradeRefusal.Busy, BuildingUpgradeRule.CanOrder(fitted: false, prerequisiteFitted: true, researched: true, anotherOrder: true, rivalFitted: true));
-        Assert.Equal(UpgradeRefusal.None, BuildingUpgradeRule.CanOrder(fitted: false, prerequisiteFitted: true, researched: true, anotherOrder: false));
-    }
-
-    [Fact]
-    public void AnUpgradeAnotherBuildsOnStaysOn() =>
-        Assert.Equal(UpgradeRemoveRefusal.Needed, BuildingUpgradeRule.CanRemove(fitted: true, anotherFittedNeedsIt: true, anotherOrder: false));
-
-    [Fact]
-    public void OnlyAFittedUpgradeComesOff() =>
-        Assert.Equal(UpgradeRemoveRefusal.NotFitted, BuildingUpgradeRule.CanRemove(fitted: false, anotherFittedNeedsIt: false, anotherOrder: false));
-
-    [Fact]
-    public void AFreeFittedUpgradeComesOff() =>
-        Assert.Equal(UpgradeRemoveRefusal.None, BuildingUpgradeRule.CanRemove(fitted: true, anotherFittedNeedsIt: false, anotherOrder: false));
-
-    [Fact]
     public void MissingLeavesOutLinesAlreadyMet()
     {
         var delivered = new Dictionary<string, int> { ["steel"] = 40, ["components"] = 1 };

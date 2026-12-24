@@ -23,13 +23,20 @@ public class CompProperties_PhobosBuildingUpgrades : CompProperties
 }
 
 /// <summary>
-/// Which upgrades a building has fitted, and the one piece of work under way on it: an upgrade being fitted, with the materials brought so
+/// Which upgrades a building has fitted, those queued for it (<see cref="Queue"/>, 0.884.0), and the one piece of work under way: an upgrade being fitted, with the materials brought so
 /// far, or one being taken off (D'thorga Framework 0.210.0; <see cref="PhobosBuildingUpgradeDef"/>). Its own comps ask "is this fitted" and
 /// "what does this figure read" from a kept list, so nothing is worked out each tick. Buttons and the window read this and call
 /// <see cref="BuildingUpgrades"/>; nothing here changes the building's state but through it.
 /// </summary>
-public class CompPhobosBuildingUpgrades : ThingComp, IBuildingWork, IPhobosFittedParts
+public class CompPhobosBuildingUpgrades : ThingComp, IBuildingWork, IPhobosFittedParts, ISteadyLook
 {
+    BuildingUpgradeQueue? queue;
+
+    /// <summary>Every upgrade ordered, the one under way too, in order (0.884.0; docs/development/upgrade-queues.md).</summary>
+    public BuildingUpgradeQueue Queue => queue ??= new BuildingUpgradeQueue(this);
+
+    void ISteadyLook.SteadyLook() => Queue.Look();
+
     List<PhobosBuildingUpgradeDef> fitted = new();
 
     /// <summary>The upgrades fitted, for a launcher that takes this item up (Framework 0.617.0).</summary>
@@ -133,11 +140,13 @@ public class CompPhobosBuildingUpgrades : ThingComp, IBuildingWork, IPhobosFitte
 
     // ---- Changed only through BuildingUpgrades ----
 
-    internal void SetOrder(PhobosBuildingUpgradeDef def, bool remove)
+    /// <summary>Takes up a job, with what was brought and done for it before it was set aside.</summary>
+    internal void SetOrder(PhobosBuildingUpgradeDef def, bool remove, Dictionary<ThingDef, int> brought, float work)
     {
         ordered = def;
         removing = remove;
-        workDone = 0f;
+        delivered = brought;
+        workDone = work;
     }
 
     /// <summary>Ends the order; returns what had been brought, for the service to put down.</summary>
@@ -209,6 +218,8 @@ public class CompPhobosBuildingUpgrades : ThingComp, IBuildingWork, IPhobosFitte
         base.PostSpawnSetup(respawningAfterLoad);
         RebuildGrants();
         MapRegistry<IBuildingWork>.Add(parent.Map, this);
+        MapRegistry<IUpgradeWork>.Add(parent.Map, Queue);
+        MapRegistry<ISteadyLook>.Add(parent.Map, this);
         // A building put up with upgrades already on it was packed and moved, as a new one has none. A gravship's landing is no such move.
         if (!respawningAfterLoad && fitted.Count > 0 && !parent.BeingTransportedOnGravship && Seen.Wants("framework.upgraded-moved", parent, parent.def.defName))
             Seen.Note("framework.upgraded-moved", parent, parent.def.label + ", " + fitted.Count + " upgrades, " + parent.GetStatValue(StatDefOf.Mass).ToString("0.#") + " kg", parent.def.defName);
@@ -218,9 +229,12 @@ public class CompPhobosBuildingUpgrades : ThingComp, IBuildingWork, IPhobosFitte
     {
         base.PostDeSpawn(map, mode);
         MapRegistry<IBuildingWork>.Remove(map, this);
+        MapRegistry<IUpgradeWork>.Remove(map, Queue);
+        MapRegistry<ISteadyLook>.Remove(map, this);
         // Taken down, moved or destroyed with work under way: what was brought for it is put down where the building stood. Fitted
-        // upgrades stay with the building, so a building moved keeps them.
+        // upgrades stay with the building, so a building moved keeps them; so does its queue, which starts again where it is put down (0.884.0).
         if (ordered != null) BuildingWorks.PutDown(ClearOrder(), parent.Position, map);
+        Queue.Left(map, parent.Position);
     }
 
     public override void PostExposeData()
@@ -231,6 +245,7 @@ public class CompPhobosBuildingUpgrades : ThingComp, IBuildingWork, IPhobosFitte
         Scribe_Values.Look(ref removing, "PhobosUpgradesRemoving");
         Scribe_Values.Look(ref workDone, "PhobosUpgradesWorkDone");
         Scribe_Collections.Look(ref delivered, "PhobosUpgradesDelivered", LookMode.Def, LookMode.Value);
+        Queue.ExposeData("PhobosUpgradeQueue");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             // An upgrade whose Def has gone (its mod removed) is dropped quietly: there is nothing left to say what it did.
@@ -301,6 +316,11 @@ public class CompPhobosBuildingUpgrades : ThingComp, IBuildingWork, IPhobosFitte
             if (text.Length > 0) text.AppendLine();
             text.Append(BuildingUpgrades.OrderLine(this));
         }
+        if (Queue.RestLine() is { } rest)
+        {
+            if (text.Length > 0) text.AppendLine();
+            text.Append(rest);
+        }
         return text.Length == 0 ? null : text.ToString();
     }
 
@@ -313,7 +333,7 @@ public class CompPhobosBuildingUpgrades : ThingComp, IBuildingWork, IPhobosFitte
             defaultLabel = "PhobosUpgrade_Button".Translate(),
             defaultDesc = "PhobosUpgrade_ButtonDesc".Translate(),
             icon = BuildingUpgrades.Icon,
-            action = () => Find.WindowStack.Add(new Dialog_PhobosBuildingUpgrades(this)),
+            action = Queue.Open,
         };
     }
 }

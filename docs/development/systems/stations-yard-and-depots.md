@@ -93,7 +93,7 @@ and fitted by colonists doing Construction work.
 | Second roller set | Dyno bay | 80 steel, 3 components; Construction 6; Vehicle tuning | Two turns of the yard's line |
 | Faster pump | Depot bay | 15 steel, 1 component; Construction 4 | Pumps 60 an hour |
 
-One piece of work at a time on a building; a prerequisite comes first; where two upgrades set a figure, the larger wins. Taking
+One piece of work at a time on a building, the rest in its queue ([upgrade queues](../upgrade-queues.md)); a prerequisite comes first; where two upgrades set a figure, the larger wins. Taking
 one off refunds half and takes half the work. A moved building keeps its upgrades.
 
 ### Bay trips
@@ -291,7 +291,7 @@ The yard's, bays' and upgrades' figures are not settings; they are in the Defs.
 - **A depot bay** saves its vehicle (`PhobosDepotBayVehicle`); a vehicle's own bay is found again each rare tick.
 - **A bay trip** saves whether it is kept out, its stage and next look always, and its bay, stand, timings, partner and whether the
   player ordered it only while on a trip (`PhobosBayTrip*`; `PhobosBayTripByOrder` since 0.276.4, off in older saves). The stage is an enumeration whose values are only ever appended.
-- **Building upgrades** save what is fitted, ordered, being removed, the work done and what was delivered (`PhobosUpgrades*`).
+- **Building upgrades** save what is fitted, ordered, being removed, the work done and what was delivered (`PhobosUpgrades*`), and the queue (`PhobosUpgradeQueue*`).
 - **Storage switches** save "may load" and "may unload"; stockpile marks are kept by zone ID in a game component.
 - **A depot** saves its vehicles and goods, and its fuel clock, finding and carried fractions (`PhobosSlingWreck_*`,
   `PhobosDepot_*`); **a garage** its parked vehicles (`PhobosGarage_Parked`, deep), with the outposts library's own data.

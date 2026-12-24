@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Upgrade queues (Framework 0.884.0): docs/development/upgrade-queues.md. One name for one thing: "queue" and "Hold". -->
+  <PhobosUpgradeQueue_Heading>Queue: {COUNT} to do</PhobosUpgradeQueue_Heading>
+  <PhobosUpgradeQueue_Hold>Hold</PhobosUpgradeQueue_Hold>
+  <PhobosUpgradeQueue_HoldTip>The work under way is finished, and nothing after it starts until you press Release.</PhobosUpgradeQueue_HoldTip>
+  <PhobosUpgradeQueue_Release>Release</PhobosUpgradeQueue_Release>
+  <PhobosUpgradeQueue_ReleaseTip>The queue goes on.</PhobosUpgradeQueue_ReleaseTip>
+  <PhobosUpgradeQueue_HeldLine>Held: nothing new starts until you press Release.</PhobosUpgradeQueue_HeldLine>
+  <PhobosUpgradeQueue_UnderWay>{UPGRADE} (under way)</PhobosUpgradeQueue_UnderWay>
+  <PhobosUpgradeQueue_TakeOffLabel>Take off the {UPGRADE}</PhobosUpgradeQueue_TakeOffLabel>
+  <PhobosUpgradeQueue_Ready>Ready for its turn.</PhobosUpgradeQueue_Ready>
+  <PhobosUpgradeQueue_Earlier>Earlier in the queue. Work already under way is not broken off.</PhobosUpgradeQueue_Earlier>
+  <PhobosUpgradeQueue_Later>Later in the queue.</PhobosUpgradeQueue_Later>
+  <PhobosUpgradeQueue_OutTip>Take it out of the queue.</PhobosUpgradeQueue_OutTip>
+  <PhobosUpgradeQueue_StopTip>Stop the work under way and take it out of the queue. What was brought for it is put down here.</PhobosUpgradeQueue_StopTip>
+
+  <PhobosUpgradeQueue_WaitMaterials>Waits for {MATERIALS}: there is not enough here.</PhobosUpgradeQueue_WaitMaterials>
+  <PhobosUpgradeQueue_WaitBuilder>Waits for a builder of Construction level {LEVEL} or more: nobody here has it.</PhobosUpgradeQueue_WaitBuilder>
+  <PhobosUpgradeQueue_WaitResearch>Waits for the research {RESEARCH}.</PhobosUpgradeQueue_WaitResearch>
+  <PhobosUpgradeQueue_WaitFirst>Builds on the {FIRST}, which is neither fitted nor in the queue.</PhobosUpgradeQueue_WaitFirst>
+  <PhobosUpgradeQueue_WaitFirstQueued>Waits for the {FIRST}, which is in the queue.</PhobosUpgradeQueue_WaitFirstQueued>
+  <PhobosUpgradeQueue_WaitInPlaceOf>Waits for the {OTHER} to come off: it fills the same place.</PhobosUpgradeQueue_WaitInPlaceOf>
+  <PhobosUpgradeQueue_WaitNeeded>Waits for the {OTHER} to come off: it builds on this.</PhobosUpgradeQueue_WaitNeeded>
+
+  <PhobosUpgradeQueue_InspectMore>{COUNT} more in the upgrade queue.</PhobosUpgradeQueue_InspectMore>
+  <PhobosUpgradeQueue_InspectHeld>{COUNT} in the upgrade queue, held.</PhobosUpgradeQueue_InspectHeld>
+  <PhobosUpgradeQueue_InspectWaits>{COUNT} in the upgrade queue. {REASON}</PhobosUpgradeQueue_InspectWaits>
+  <PhobosUpgradeQueue_AllDone>{THING}: every upgrade in its queue is done, {COUNT} in all.</PhobosUpgradeQueue_AllDone>
+</LanguageData>

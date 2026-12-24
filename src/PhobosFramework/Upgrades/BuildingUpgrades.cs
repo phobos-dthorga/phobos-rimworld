@@ -21,70 +21,74 @@ public static class BuildingUpgrades
 
     // ---- What may be done ----
 
-    /// <summary>Why this upgrade cannot be ordered now, in the player's words, or null.</summary>
+    /// <summary>Why this upgrade cannot join the building's queue, in the player's words, or null. One whose research or earlier upgrade is not done
+    /// may: it waits its turn (0.884.0).</summary>
     public static string? Refusal(CompPhobosBuildingUpgrades comp, PhobosBuildingUpgradeDef def)
     {
         PhobosBuildingUpgradeDef? rival = comp.Fitted.FirstOrDefault(def.Rival);
-        UpgradeRefusal refusal = BuildingUpgradeRule.CanOrder(comp.Has(def), def.prerequisite == null || comp.Has(def.prerequisite), def.Researched,
-            comp.Ordered != null, rival != null);
+        PhobosBuildingUpgradeDef? rivalQueued = DefDatabase<PhobosBuildingUpgradeDef>.AllDefsListForReading.FirstOrDefault(other => def.Rival(other) && comp.Queue.Has(other.defName, remove: false));
+        UpgradeQueueRefusal refusal = UpgradeQueueRule.CanQueueFitting(comp.Has(def), comp.Queue.Find(def.defName) != null, rival != null,
+            rival != null && comp.Queue.Has(rival.defName, remove: true), rivalQueued != null);
         return refusal switch
         {
-            UpgradeRefusal.Fitted => "PhobosUpgrade_RefuseFitted".Translate(def.label.Named("UPGRADE")).Resolve(),
-            UpgradeRefusal.Busy => "PhobosUpgrade_RefuseBusy".Translate(comp.Ordered!.label.Named("UPGRADE")).Resolve(),
-            UpgradeRefusal.InPlaceOf => "PhobosUpgrade_RefuseInPlaceOf".Translate(rival!.label.Named("OTHER"), def.label.Named("UPGRADE")).Resolve(),
-            UpgradeRefusal.NeedsFirst => "PhobosUpgrade_RefuseNeedsFirst".Translate(def.prerequisite!.label.Named("FIRST")).Resolve(),
-            UpgradeRefusal.Research => "PhobosUpgrade_RefuseResearch".Translate(def.researchPrerequisite!.label.Named("RESEARCH")).Resolve(),
+            UpgradeQueueRefusal.Done => "PhobosUpgrade_RefuseFitted".Translate(def.label.Named("UPGRADE")).Resolve(),
+            UpgradeQueueRefusal.Queued => "PhobosUpgrade_RefuseQueued".Translate(def.label.Named("UPGRADE")).Resolve(),
+            UpgradeQueueRefusal.RivalFitted => "PhobosUpgrade_RefuseInPlaceOf".Translate(rival!.label.Named("OTHER"), def.label.Named("UPGRADE")).Resolve(),
+            UpgradeQueueRefusal.RivalQueued => "PhobosUpgrade_RefuseRivalQueued".Translate(rivalQueued!.label.Named("OTHER")).Resolve(),
             _ => null,
         };
     }
 
-    /// <summary>Why this fitted upgrade cannot be taken off now, or null.</summary>
+    /// <summary>Why taking this fitted upgrade off cannot join the queue, or null.</summary>
     public static string? RemoveRefusal(CompPhobosBuildingUpgrades comp, PhobosBuildingUpgradeDef def)
     {
-        PhobosBuildingUpgradeDef? dependant = comp.Fitted.FirstOrDefault(other => other.prerequisite == def);
-        UpgradeRemoveRefusal refusal = BuildingUpgradeRule.CanRemove(comp.Has(def), dependant != null, comp.Ordered != null);
+        PhobosBuildingUpgradeDef? dependant = comp.Fitted.FirstOrDefault(other => other.prerequisite == def && !comp.Queue.Has(other.defName, remove: true));
+        UpgradeQueueRefusal refusal = UpgradeQueueRule.CanQueueRemoval(comp.Has(def), comp.Queue.Find(def.defName) != null, dependant != null, needingComingOff: false);
         return refusal switch
         {
-            UpgradeRemoveRefusal.NotFitted => "PhobosUpgrade_RefuseNotFitted".Translate(def.label.Named("UPGRADE")).Resolve(),
-            UpgradeRemoveRefusal.Busy => "PhobosUpgrade_RefuseBusy".Translate(comp.Ordered!.label.Named("UPGRADE")).Resolve(),
-            UpgradeRemoveRefusal.Needed => "PhobosUpgrade_RefuseNeeded".Translate(dependant!.label.Named("OTHER")).Resolve(),
+            UpgradeQueueRefusal.Done => "PhobosUpgrade_RefuseNotFitted".Translate(def.label.Named("UPGRADE")).Resolve(),
+            UpgradeQueueRefusal.Queued => "PhobosUpgrade_RefuseQueued".Translate(def.label.Named("UPGRADE")).Resolve(),
+            UpgradeQueueRefusal.Needed => "PhobosUpgrade_RefuseNeeded".Translate(dependant!.label.Named("OTHER")).Resolve(),
             _ => null,
         };
     }
+
+    /// <summary>Whether ordering this now would add it to the queue rather than start it: something is before it, or it cannot go ahead yet.</summary>
+    public static bool WouldWait(CompPhobosBuildingUpgrades comp, PhobosBuildingUpgradeDef def, bool remove) =>
+        comp.Queue.Any || comp.Queue.Held || comp.Queue.Barred(def, remove) != null;
 
     // ---- The player's orders ----
 
-    public static void Order(CompPhobosBuildingUpgrades comp, PhobosBuildingUpgradeDef def)
+    /// <summary>Orders an upgrade: started at once where nothing is before it, else at the end of the queue.</summary>
+    public static void Order(CompPhobosBuildingUpgrades comp, PhobosBuildingUpgradeDef def) => Join(comp, def, remove: false, Refusal(comp, def));
+
+    public static void OrderRemoval(CompPhobosBuildingUpgrades comp, PhobosBuildingUpgradeDef def) => Join(comp, def, remove: true, RemoveRefusal(comp, def));
+
+    static void Join(CompPhobosBuildingUpgrades comp, PhobosBuildingUpgradeDef def, bool remove, string? refused)
     {
-        if (Refusal(comp, def) is { } refused)
+        if (refused != null)
         {
             Messages.Message(refused, comp.parent, MessageTypeDefOf.RejectInput, historical: false);
             return;
         }
-        comp.SetOrder(def, remove: false);
-        Messages.Message("PhobosUpgrade_Ordered".Translate(def.label.Named("UPGRADE"), comp.parent.LabelShort.Named("BUILDING"), def.CostText.Named("COST")).Resolve(),
-            comp.parent, MessageTypeDefOf.SilentInput, historical: false);
+        comp.Queue.Add(def.defName, remove);
+        NamedArgument upgrade = def.label.Named("UPGRADE"), building = comp.parent.LabelShort.Named("BUILDING");
+        string says = comp.Ordered != def
+            ? "PhobosUpgrade_Queued".Translate(upgrade, building, comp.Queue.PlaceOf(def.defName).Named("PLACE")).Resolve()
+            : remove ? "PhobosUpgrade_RemovalOrdered".Translate(upgrade, building).Resolve()
+            : "PhobosUpgrade_Ordered".Translate(upgrade, building, def.CostText.Named("COST")).Resolve();
+        Messages.Message(says, comp.parent, MessageTypeDefOf.SilentInput, historical: false);
+        if (comp.Ordered != def && Seen.Wants("framework.upgrade-queue.queued", comp.parent, def.defName))
+            Seen.Note("framework.upgrade-queue.queued", comp.parent, def.label + ", place " + comp.Queue.PlaceOf(def.defName), def.defName);
     }
 
-    public static void OrderRemoval(CompPhobosBuildingUpgrades comp, PhobosBuildingUpgradeDef def)
+    /// <summary>Takes an upgrade out of the queue; one under way is stopped, and what was brought for it is put down beside the building.</summary>
+    public static void Cancel(CompPhobosBuildingUpgrades comp, PhobosBuildingUpgradeDef def)
     {
-        if (RemoveRefusal(comp, def) is { } refused)
-        {
-            Messages.Message(refused, comp.parent, MessageTypeDefOf.RejectInput, historical: false);
-            return;
-        }
-        comp.SetOrder(def, remove: true);
-        Messages.Message("PhobosUpgrade_RemovalOrdered".Translate(def.label.Named("UPGRADE"), comp.parent.LabelShort.Named("BUILDING")).Resolve(),
-            comp.parent, MessageTypeDefOf.SilentInput, historical: false);
-    }
-
-    /// <summary>Cancels the work under way; what was brought for it is put down beside the building.</summary>
-    public static void Cancel(CompPhobosBuildingUpgrades comp)
-    {
-        if (comp.Ordered is not { } def) return;
-        if (comp.parent.Spawned) BuildingWorks.PutDown(comp.ClearOrder(), comp.parent.Position, comp.parent.Map);
-        else comp.ClearOrder();
-        Messages.Message("PhobosUpgrade_Cancelled".Translate(def.label.Named("UPGRADE")).Resolve(), comp.parent, MessageTypeDefOf.SilentInput, historical: false);
+        bool underWay = comp.Ordered == def;
+        comp.Queue.TakeOut(def.defName);
+        Messages.Message((underWay ? "PhobosUpgrade_Cancelled" : "PhobosUpgrade_TakenOut").Translate(def.label.Named("UPGRADE")).Resolve(), comp.parent,
+            MessageTypeDefOf.SilentInput, historical: false);
     }
 
     /// <summary>
@@ -121,6 +125,13 @@ public static class BuildingUpgrades
     }
 
     static void Finish(CompPhobosBuildingUpgrades comp)
+    {
+        FinishOrder(comp);
+        // The next in the queue starts at once (0.884.0).
+        comp.Queue.Look();
+    }
+
+    static void FinishOrder(CompPhobosBuildingUpgrades comp)
     {
         PhobosBuildingUpgradeDef def = comp.Ordered!;
         bool removing = comp.Removing;

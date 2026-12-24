@@ -2,10 +2,12 @@
 <LanguageData>
   <!-- Building upgrades (Framework 0.210.0): docs/development/vehicle-service-yard.md, "Building upgrades". -->
   <PhobosUpgrade_Button>Upgrades</PhobosUpgrade_Button>
-  <PhobosUpgrade_ButtonDesc>See the upgrades this building can take, order one fitted, or have one taken off.</PhobosUpgrade_ButtonDesc>
+  <PhobosUpgrade_ButtonDesc>See the upgrades this can take, and queue those to be fitted or taken off.</PhobosUpgrade_ButtonDesc>
   <PhobosUpgrade_WindowTitle>{BUILDING}: upgrades</PhobosUpgrade_WindowTitle>
   <PhobosUpgrade_NameFitted>{UPGRADE} (fitted)</PhobosUpgrade_NameFitted>
   <PhobosUpgrade_NameOrdered>{UPGRADE} (ordered)</PhobosUpgrade_NameOrdered>
+  <PhobosUpgrade_NameQueued>{UPGRADE} (queued)</PhobosUpgrade_NameQueued>
+  <PhobosUpgrade_NameQueuedOff>{UPGRADE} (queued to come off)</PhobosUpgrade_NameQueuedOff>
   <PhobosUpgrade_NameRemoving>{UPGRADE} (being taken off)</PhobosUpgrade_NameRemoving>
   <PhobosUpgrade_Cost>Costs {COST}.</PhobosUpgrade_Cost>
   <PhobosUpgrade_CostNothing>nothing</PhobosUpgrade_CostNothing>
@@ -15,6 +17,11 @@
   <PhobosUpgrade_FitButton>Fit</PhobosUpgrade_FitButton>
   <PhobosUpgrade_PictureTip>How {BUILDING} will look with this on it.</PhobosUpgrade_PictureTip>
   <PhobosUpgrade_FitTip>Builders bring {COST} here, then fit it.</PhobosUpgrade_FitTip>
+  <PhobosUpgrade_QueueButton>Add to queue</PhobosUpgrade_QueueButton>
+  <PhobosUpgrade_QueueTip>Joins the queue. When its turn comes, builders bring {COST} here, then fit it.</PhobosUpgrade_QueueTip>
+  <PhobosUpgrade_QueueRemoveButton>Queue taking off</PhobosUpgrade_QueueRemoveButton>
+  <PhobosUpgrade_TakeOutButton>Out of the queue</PhobosUpgrade_TakeOutButton>
+  <PhobosUpgrade_TakeOutTip>Takes it out of the queue. Anything already brought for it is put down beside the building.</PhobosUpgrade_TakeOutTip>
   <PhobosUpgrade_RemoveButton>Take off</PhobosUpgrade_RemoveButton>
   <PhobosUpgrade_RemoveTip>A builder takes it off. About {PERCENT}% of what it cost comes back.</PhobosUpgrade_RemoveTip>
   <PhobosUpgrade_CancelButton>Cancel the work</PhobosUpgrade_CancelButton>
@@ -22,14 +29,15 @@
 
   <PhobosUpgrade_RefuseFitted>The {UPGRADE} is fitted already.</PhobosUpgrade_RefuseFitted>
   <PhobosUpgrade_RefuseNotFitted>The {UPGRADE} is not fitted.</PhobosUpgrade_RefuseNotFitted>
-  <PhobosUpgrade_RefuseBusy>Work on the {UPGRADE} is under way here. Let it finish, or cancel it, first.</PhobosUpgrade_RefuseBusy>
-  <PhobosUpgrade_RefuseNeedsFirst>It builds on the {FIRST}, which must be fitted first.</PhobosUpgrade_RefuseNeedsFirst>
-  <PhobosUpgrade_RefuseResearch>Needs the research {RESEARCH} first.</PhobosUpgrade_RefuseResearch>
+  <PhobosUpgrade_RefuseQueued>The {UPGRADE} is in the queue already.</PhobosUpgrade_RefuseQueued>
+  <PhobosUpgrade_RefuseRivalQueued>The {OTHER} fills its place, and is in the queue. Take that out of the queue first.</PhobosUpgrade_RefuseRivalQueued>
   <PhobosUpgrade_RefuseNeeded>The {OTHER} builds on it: take that off first.</PhobosUpgrade_RefuseNeeded>
   <PhobosUpgrade_RefuseInPlaceOf>The {OTHER} fills its place: take that off first, and the {UPGRADE} goes there instead.</PhobosUpgrade_RefuseInPlaceOf>
   <PhobosUpgrade_InPlaceOf>In place of: {OTHER}.</PhobosUpgrade_InPlaceOf>
 
   <PhobosUpgrade_Ordered>The {UPGRADE} is to be fitted to the {BUILDING}. Builders will bring {COST}.</PhobosUpgrade_Ordered>
+  <PhobosUpgrade_Queued>The {UPGRADE} joins the queue for the {BUILDING}, in place {PLACE}.</PhobosUpgrade_Queued>
+  <PhobosUpgrade_TakenOut>The {UPGRADE} is out of the queue.</PhobosUpgrade_TakenOut>
   <PhobosUpgrade_RemovalOrdered>The {UPGRADE} is to be taken off the {BUILDING}.</PhobosUpgrade_RemovalOrdered>
   <PhobosUpgrade_Cancelled>The work on the {UPGRADE} was cancelled.</PhobosUpgrade_Cancelled>
   <PhobosUpgrade_Fitted>The {UPGRADE} is fitted to the {BUILDING}.</PhobosUpgrade_Fitted>
@@ -37,6 +45,8 @@
 
   <PhobosUpgrade_InspectFitted>Upgrades: {UPGRADES}.</PhobosUpgrade_InspectFitted>
   <PhobosUpgrade_StatFitted>Fitted upgrades: {WEIGHT}</PhobosUpgrade_StatFitted>
+  <PhobosUpgrade_LineQueued>In the queue, place {PLACE}.</PhobosUpgrade_LineQueued>
+  <PhobosUpgrade_LineQueuedWaits>In the queue, place {PLACE}. {REASON}</PhobosUpgrade_LineQueuedWaits>
   <PhobosUpgrade_LineWaiting>Fitting the {UPGRADE}: waiting for {MATERIALS}.</PhobosUpgrade_LineWaiting>
   <PhobosUpgrade_LineFitting>Fitting the {UPGRADE}: {DONE} done.</PhobosUpgrade_LineFitting>
   <PhobosUpgrade_LineRemoving>Taking off the {UPGRADE}: {DONE} done.</PhobosUpgrade_LineRemoving>

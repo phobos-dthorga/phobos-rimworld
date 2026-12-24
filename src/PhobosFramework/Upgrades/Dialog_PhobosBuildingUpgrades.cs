@@ -6,7 +6,6 @@ using Phobos.Framework.Kit;
 using RimWorld;
 using UnityEngine;
 using Verse;
-using Verse.Sound;
 
 namespace Phobos.Framework.Upgrades;
 
@@ -36,10 +35,13 @@ public class Dialog_PhobosBuildingUpgrades : KitDialog
 
     readonly Dictionary<PhobosBuildingUpgradeDef, Shown> shown = new();
     readonly KitScroll scroll = new();
+    /// <summary>What is ordered, in order (0.884.0).</summary>
+    readonly UpgradeQueueView queue;
 
     public Dialog_PhobosBuildingUpgrades(CompPhobosBuildingUpgrades comp)
     {
         this.comp = comp;
+        queue = new UpgradeQueueView(comp.Queue);
         doCloseButton = true;
     }
 
@@ -54,18 +56,9 @@ public class Dialog_PhobosBuildingUpgrades : KitDialog
             Close();
             return;
         }
-        float y = inRect.y;
-        if (comp.Ordered != null)
-        {
-            y += Line(inRect.x, y, inRect.width, BuildingUpgrades.OrderLine(comp), KitColours.Quiet);
-            var cancel = new Rect(inRect.xMax - ButtonWidth, y, ButtonWidth, ButtonHeight - 4f);
-            if (Widgets.ButtonText(cancel, "PhobosUpgrade_CancelButton".Translate())) BuildingUpgrades.Cancel(comp);
-            TooltipHandler.TipRegion(cancel, "PhobosUpgrade_CancelTip".Translate());
-            y += ButtonHeight + 2f;
-        }
-        var outer = new Rect(inRect.x, y, inRect.width, inRect.yMax - y - CloseButSize.y - 8f);
+        var outer = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - CloseButSize.y - 8f);
         Rect view = scroll.Begin(outer);
-        float rowY = 0f;
+        float rowY = queue.Draw(new Rect(0f, 0f, view.width, 0f));
         List<PhobosBuildingUpgradeDef> upgrades = comp.Available;
         for (int i = 0; i < upgrades.Count; i++) rowY += DrawRow(new Rect(0f, rowY, view.width, 0f), upgrades[i]) + RowGap;
         scroll.End(rowY);
@@ -78,15 +71,18 @@ public class Dialog_PhobosBuildingUpgrades : KitDialog
         bool fitted = comp.Has(def);
         // 0.353.1: the upgrade under way, being fitted or taken off, and what it waits for.
         string? order = comp.Ordered == def ? BuildingUpgrades.OrderLine(comp) : null;
+        // 0.884.0: its place in the queue, and what it waits for there.
+        int place = order == null ? comp.Queue.PlaceOf(def.defName) : 0;
+        if (place > 0) order = QueuedLine(def, place);
         Shown extras = ShownFor(def);
-        float words = Mathf.Max(Words(at, def, textWidth, fitted, order, comp.Removing, extras.Notes, draw: false) + 12f, ButtonHeight + 34f);
+        float words = Mathf.Max(Words(at, def, textWidth, fitted, order, place, extras.Notes, draw: false) + 12f, ButtonHeight + 34f);
         float pixels = extras.Pieces == null ? 0f : Mathf.Min(MostPixelsACell, (at.width - 24f) / extras.Bounds.width, TallestPicture / extras.Bounds.height);
         float picture = extras.Pieces == null ? 0f : extras.Bounds.height * pixels + 18f;
         float height = words + picture;
         var card = new Rect(at.x, at.y, at.width, height);
         Widgets.DrawMenuSection(card);
-        if (order != null) Widgets.DrawHighlightSelected(card);
-        Words(at, def, textWidth, fitted, order, comp.Removing, extras.Notes, draw: true);
+        if (order != null && place == 0) Widgets.DrawHighlightSelected(card);
+        Words(at, def, textWidth, fitted, order, place, extras.Notes, draw: true);
         if (extras.Pieces != null)
         {
             var frame = new Rect(card.x + 6f, card.y + words, card.width - 12f, picture - 6f);
@@ -98,30 +94,45 @@ public class Dialog_PhobosBuildingUpgrades : KitDialog
         var button = new Rect(card.xMax - ButtonWidth - 8f, card.y + 8f, ButtonWidth, ButtonHeight);
         if (order != null)
         {
-            if (Widgets.ButtonText(button, "PhobosUpgrade_CancelButton".Translate())) BuildingUpgrades.Cancel(comp);
-            TooltipHandler.TipRegion(button, "PhobosUpgrade_CancelTip".Translate());
+            if (KitButtons.Act(button, (place > 0 ? "PhobosUpgrade_TakeOutButton" : "PhobosUpgrade_CancelButton").Translate(), null,
+                    (place > 0 ? "PhobosUpgrade_TakeOutTip" : "PhobosUpgrade_CancelTip").Translate()))
+            {
+                BuildingUpgrades.Cancel(comp, def);
+                queue.Pressed();
+            }
         }
         else if (fitted)
         {
             string? refused = BuildingUpgrades.RemoveRefusal(comp, def);
-            if (KitButtons.Act(button, "PhobosUpgrade_RemoveButton".Translate(), refused, "PhobosUpgrade_RemoveTip".Translate(Mathf.RoundToInt(def.refundShare * 100f).Named("PERCENT")).Resolve()))
+            if (KitButtons.Act(button, (BuildingUpgrades.WouldWait(comp, def, remove: true) ? "PhobosUpgrade_QueueRemoveButton" : "PhobosUpgrade_RemoveButton").Translate(), refused,
+                    "PhobosUpgrade_RemoveTip".Translate(Mathf.RoundToInt(def.refundShare * 100f).Named("PERCENT")).Resolve()))
             {
                 BuildingUpgrades.OrderRemoval(comp, def);
-                if (comp.Ordered == def) SoundDefOf.Tick_High.PlayOneShotOnCamera();
+                queue.Pressed();
             }
             if (refused != null) KitButtons.Reason(new Rect(button.x, button.yMax + 2f, button.width, 16f), refused);
         }
         else
         {
             string? refused = BuildingUpgrades.Refusal(comp, def);
-            if (KitButtons.Act(button, "PhobosUpgrade_FitButton".Translate(), refused, "PhobosUpgrade_FitTip".Translate(def.CostText.Named("COST")).Resolve()))
+            bool waits = BuildingUpgrades.WouldWait(comp, def, remove: false);
+            if (KitButtons.Act(button, (waits ? "PhobosUpgrade_QueueButton" : "PhobosUpgrade_FitButton").Translate(), refused,
+                    (waits ? "PhobosUpgrade_QueueTip" : "PhobosUpgrade_FitTip").Translate(def.CostText.Named("COST")).Resolve()))
             {
                 BuildingUpgrades.Order(comp, def);
-                if (comp.Ordered == def) SoundDefOf.Tick_High.PlayOneShotOnCamera();
+                queue.Pressed();
             }
             if (refused != null) KitButtons.Reason(new Rect(button.x, button.yMax + 2f, button.width, 16f), refused);
         }
         return height;
+    }
+
+    /// <summary>A queued upgrade's place, and what it waits for.</summary>
+    string QueuedLine(PhobosBuildingUpgradeDef def, int place)
+    {
+        string? waits = queue.Lines.Find(line => line.Id == def.defName) is { Waits: true } line ? line.Says : null;
+        NamedArgument at = place.Named("PLACE");
+        return waits == null ? "PhobosUpgrade_LineQueued".Translate(at).Resolve() : "PhobosUpgrade_LineQueuedWaits".Translate(at, waits.Named("REASON")).Resolve();
     }
 
     /// <summary>An upgrade's picture and notes, worked out about once a second while the window is open.</summary>
@@ -137,13 +148,13 @@ public class Dialog_PhobosBuildingUpgrades : KitDialog
     }
 
     /// <summary>The card's words: measured only, or drawn. Returns their height.</summary>
-    static float Words(Rect at, PhobosBuildingUpgradeDef def, float width, bool fitted, string? order, bool removing, List<string> notes, bool draw)
+    float Words(Rect at, PhobosBuildingUpgradeDef def, float width, bool fitted, string? order, int place, List<string> notes, bool draw)
     {
         float x = at.x + 8f;
         float y = at.y + 6f;
         NamedArgument label = def.label.CapitalizeFirst().Named("UPGRADE");
         string name = order != null
-            ? (removing ? "PhobosUpgrade_NameRemoving" : "PhobosUpgrade_NameOrdered").Translate(label).Resolve()
+            ? (place > 0 ? (fitted ? "PhobosUpgrade_NameQueuedOff" : "PhobosUpgrade_NameQueued") : comp.Removing ? "PhobosUpgrade_NameRemoving" : "PhobosUpgrade_NameOrdered").Translate(label).Resolve()
             : fitted ? "PhobosUpgrade_NameFitted".Translate(label).Resolve() : def.label.CapitalizeFirst();
         y += Line(x, y, width, name, order != null ? PhobosWidgets.Caution : fitted ? PhobosWidgets.Good : Color.white, draw);
         if (order != null) y += Line(x, y, width, order, PhobosWidgets.Caution, draw);

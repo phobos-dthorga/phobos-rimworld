@@ -4,6 +4,34 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.884.0] - 2026-12-24 - Draft
+
+Upgrades can be queued on buildings and on satellites awaiting launch (slice uq-s1; docs/development/upgrade-queues.md, UQ1 to UQ9). The words are
+agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **Queue upgrades.** In a building's Upgrades window, order as many as you like, to fit or to take off. They are done one after another. The same goes
+  for a satellite lying at home before its launch.
+- **A stuck upgrade does not hold up the rest.** When the one at the front lacks materials or a skilled builder, the next that can be done goes ahead.
+  The stuck one keeps its place, says what it waits for, and is taken up once it can be done.
+- **Queue what you cannot build yet.** An upgrade that needs research, or another upgrade first, waits in the queue until it can go ahead.
+- **Hold** finishes the work under way and starts nothing more until you press **Release**. The arrows change the order, and the cross takes one out.
+
+### Changed
+
+- **Packing up or hauling something no longer cancels its upgrades.** What was brought for them is put down, and the queue goes on where you set it down.
+- **Materials are brought for one upgrade at a time**, so a long queue does not tie up your steel.
+
+### For modders
+
+- A building's upgrades comp has a Queue, which BuildingUpgrades.Order and OrderRemoval add to; Cancel now takes the upgrade. The rules CanOrder and
+  CanRemove are gone: UpgradeQueueRule says what may join a queue and which job is next.
+
+### Save compatibility
+
+- Safe to update mid-game. An upgrade already under way joins the queue as its first.
+
 ## [0.883.0] - 2026-12-24 - Draft
 
 A safeguard for maps left open after their place has gone (docs/development/leftover-places.md), after the owner's black screen of 24 Dec 2026. Its words are
