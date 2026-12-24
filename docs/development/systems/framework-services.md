@@ -327,6 +327,7 @@ All under `src/PhobosFramework/` unless named.
 | `WorldMap/`, `Environment/` | World places, seasons, ground and air; environment helpers |
 | `Debug/`, `Uninstall/CleanupService.cs` | Seen in play, timing, the patched Defs dump, dev actions; the uninstall sweep |
 | `external/phobos-log/src/` | The shared logging core, compiled into this assembly |
+| `external/phobos-scope/recording/` | Phobos Scope's recorder, compiled into this assembly; `Debug/TimingCaptures` is its adapter |
 
 ## Defs and XML
 

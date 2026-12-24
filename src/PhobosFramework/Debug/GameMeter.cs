@@ -70,11 +70,13 @@ public static class GameMeter
         lastTick = -1;
         sinceCount = CountEvery;
         GameMeterMaps.NewGame();
+        TimingCaptures.WorldChanged();
     }
 
     /// <summary>Once a frame while a game is loaded, from the framework's per-frame update.</summary>
     public static void OnFrame()
     {
+        TimingCaptures.OnFrame();
         if (meter == null)
         {
             if (failed) return;

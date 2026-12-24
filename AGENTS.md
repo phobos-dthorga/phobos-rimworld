@@ -116,6 +116,7 @@ Use the tool before reading raw files; how to use each is in [`scripts/AGENTS.md
 | Where our own code could cost less, with its file and line | `python scripts/perf.py savings` |
 | What each kind of our machines (and the vehicles' looks) costs a tick and for one, from any recording made with Framework 0.898.0 or newer | `python scripts/perf.py sections` (`--budget 0.05`) |
 | The same from the game's own dev-mode timing; nothing attaches to the game | `python -m phobos_modkit timing read --game-log rimworld` (from `external/phobos-modkit/python`; `--budget 0.05`, `--all`), after the owner's debug-menu click "Machines: timing report" with dev mode on |
+| A timing capture the game kept (dev mode's "Machines: start a timing capture"), and two of them against each other: fewer calls, or cheaper ones | `python scripts/timing-captures.py` (`read`, `compare`) |
 | How long the game takes to start | `python scripts/startup-impact.py` |
 | What the living economy's figures would have made of a save's whole past, and what a changed figure would | `python scripts/economy-replay.py` (`--set`, `--sweep`) |
 | What the sea would have done to coasters near home over a save's past (held in port, turned back, caught out), and what a changed look or limit would | `python scripts/sea-replay.py` (`totals --set`, `--sweep`, `--region`) |

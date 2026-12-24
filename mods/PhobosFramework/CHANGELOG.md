@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.901.0] - 2026-12-24 - Draft
+
+Timing captures kept as files, to compare one day's play with another's (slice ms-s9; docs/development/timing-and-phobos-scope.md; the owner's card of 22 Dec 2026).
+Nothing changes in play. The words are agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **In dev mode, the debug menu can record what our machines, vehicles and radio cost and keep it as a file**: totals over five minutes, or every single call for 15 seconds.
+  The file is written beside your saves, in the folder DthorgaTiming, and is never deleted by us. When it ends, a message says what the recording itself cost.
+
+### For modders
+
+- Work you wrap in PhobosTiming.Measure is in a capture too, with no change to your code.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved in your game.
+
+
 ## [0.900.0] - 2026-12-24 - Draft
 
 A line transformer has oil that warms, and a work table of ours wears without code (slice ms-s8.2; docs/development/machine-systems.md). The owner's go of 24 Dec 2026

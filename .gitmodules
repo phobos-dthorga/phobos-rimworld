@@ -4,3 +4,6 @@
 [submodule "external/phobos-log"]
 	path = external/phobos-log
 	url = https://github.com/phobos-dthorga/phobos-log.git
+[submodule "external/phobos-scope"]
+	path = external/phobos-scope
+	url = https://github.com/phobos-dthorga/phobos-scope.git

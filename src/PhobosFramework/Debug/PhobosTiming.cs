@@ -11,11 +11,12 @@ namespace Phobos.Framework.Debug;
 
 /// <summary>
 /// A dev-mode timing accumulator for any Phobos mod (docs/development/vehicle-health-design.md, "Performance"): wrap a piece of work
-/// in <c>using (PhobosTiming.Measure("label"))</c> and a dev action reads the totals. Costs two bool tests while nothing measures (the
+/// in <c>using (PhobosTiming.Measure("label"))</c> and a dev action reads the totals. Costs three bool tests while nothing measures (the
 /// scope is an empty struct then), and a dictionary lookup and a few additions while something does; never anything else. Nothing is
 /// saved. Labels are short and stable, such as "vehicle rare tick / full".
 /// <para><b>What switches it on</b> (Framework 0.898.0): dev mode, or a tool outside the game listening to <see cref="SectionMeter"/>'s counters.
-/// That is a performance recording, and also a long memory watch, which listens for as long as it runs.</para>
+/// That is a performance recording, and also a long memory watch, which listens for as long as it runs. A timing capture switches it on too
+/// (<see cref="TimingCaptures"/>, Framework 0.901.0).</para>
 /// </summary>
 public static class PhobosTiming
 {
@@ -59,7 +60,15 @@ public static class PhobosTiming
     internal static bool Listening;
 
     /// <summary>Starts timing a piece of work; dispose the result to stop. Empty, and free, while nothing measures.</summary>
-    public static Scope Measure(string label) => Listening || Prefs.DevMode ? new Scope(label, Stopwatch.GetTimestamp()) : default;
+    public static Scope Measure(string label) => Listening || TimingCaptures.On || Prefs.DevMode ? new Scope(label) : default;
+
+    /// <summary>Every section timed so far, and every kind counted now, whether it has run yet or not.</summary>
+    internal static IEnumerable<string> Labels()
+    {
+        var known = new List<string>(entries.Keys);
+        known.AddRange(Counted(null).Keys);
+        return known;
+    }
 
     // The game tick the counts began at (Framework 0.841.0, slice ms-s6): the first timed work after a reset, -1 before any.
     static int startTick = -1;
@@ -152,7 +161,7 @@ public static class PhobosTiming
     }
 
     /// <summary>What every counter counts now. One that fails stops nothing, and is named in <paramref name="text"/> where one is given.</summary>
-    static Dictionary<string, int> Counted(StringBuilder? text)
+    internal static Dictionary<string, int> Counted(StringBuilder? text)
     {
         var counted = new Dictionary<string, int>();
         foreach (Action<Dictionary<string, int>> counter in counters)
@@ -236,16 +245,21 @@ public static class PhobosTiming
     {
         readonly string? label;
         readonly long start;
+        /// <summary>The same section in a timing capture; empty while none records.</summary>
+        readonly Phobos.Scope.Recording.TimingScope captured;
 
-        public Scope(string label, long start)
+        internal Scope(string label)
         {
             this.label = label;
-            this.start = start;
+            captured = TimingCaptures.Open(label);
+            start = Stopwatch.GetTimestamp();
         }
 
         public void Dispose()
         {
-            if (label != null) Add(label, Stopwatch.GetTimestamp() - start);
+            if (label == null) return;
+            Add(label, Stopwatch.GetTimestamp() - start);
+            captured.Dispose();
         }
     }
 }

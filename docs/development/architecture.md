@@ -240,7 +240,7 @@ reach `WorldComponentUpdate`, and a dev-only gas overlay.
 - **Caches recomputed on events, never saved** (`src/AGENTS.md`, "Derived state is never saved"). The one granted exception
   is a history ring for the vehicle graphs (`src/PhobosFramework/Persistence/ScribeHistory.cs`).
 - **Measure, don't guess.** `using (PhobosTiming.Measure("label"))` (`src/PhobosFramework/Debug/PhobosTiming.cs`) costs two
-  bool tests while nothing measures. **A recording switches it on by listening** (`SectionMeter`, Framework 0.898.0), and `python
+  or three bool tests while nothing measures. **A recording switches it on by listening** (`SectionMeter`, Framework 0.898.0), and `python
   scripts/perf.py sections` reads a cost line for each kind; dev mode does too, and a dev action prints the totals. `python
   scripts/perf.py` records the running game (ask the owner first).
 

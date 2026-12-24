@@ -14,6 +14,7 @@ on:
     paths:
       - "src/**"
       - "external/phobos-log"
+      - "external/phobos-scope"
       - "docs/framework-modding.md"
       - "docs/vehicle-systems-modding.md"
       - "docs/vehicle-features-modding.md"
@@ -40,7 +41,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          submodules: true  # external/phobos-modkit (the C# scanner the script uses) and external/phobos-log (compiled into the framework)
+          submodules: true  # external/phobos-modkit (the C# scanner the script uses) and external/phobos-log and external/phobos-scope (compiled into the framework)
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
         with:
           dotnet-version: 10.0.x

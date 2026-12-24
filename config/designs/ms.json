@@ -109,9 +109,11 @@
       "name": "Phobos Scope's recorder behind PhobosTiming's present calls: captures kept as files, runs compared, a short timeline",
       "touches": ["src/PhobosFramework/Debug/", "Directory.Build.targets", "record: docs/development/timing-and-phobos-scope.md"],
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-24", "words": "I want you to go through, ms-s6, towards, ms-s11, sequentially, if need be"},
       "after": ["ms-s6"],
-      "rows": ["MS15"]
+      "rows": ["MS15"],
+      "tests": ["3137"],
+      "built": [{"mod": "PhobosFramework", "version": "0.901.0"}]
     },
     {
       "id": "ms-s10",

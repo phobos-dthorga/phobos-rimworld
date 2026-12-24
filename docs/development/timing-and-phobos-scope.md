@@ -1,9 +1,8 @@
 # Dev-mode timing and Phobos Scope (20 Dec 2026)
 
-**Status (22 Dec 2026):** the game's part is designed and waits. **Scope's Rust recorder for D'thorga Companion is built** (slice
+**Status (24 Dec 2026):** the game's part is built (D'thorga Framework 0.901.0, slice `ms-s9`; [as built](#as-built-in-the-game)). **Scope's Rust recorder for D'thorga Companion is built** (slice
 `sp-s1.1`, phobos-scope 0.5.0; [as built](#as-built-phobos-scope-050)). **The owner chose route 3** (card `timing-scope-route`, 22 Dec 2026): Phobos
-Scope's recorder behind PhobosTiming's present calls. It is slice `ms-s9` in `config/designs/ms.json`, and waits until slice ms-s6's
-cost lines are taken. Routes 1 and 2, below, were the other two options.
+Scope's recorder behind PhobosTiming's present calls. Routes 1 and 2, below, were the other two options.
 
 ## Gotchas first
 
@@ -133,3 +132,33 @@ this is what `sp-s1.2` and the game's `ms-s9` need to know.
   run: about 110 ns a scope, and about 1.4 microseconds with four threads doing nothing but measuring [measured 22 Dec 2026].
 - **Scope's C# recorder does not state its cost yet** [A: worth adding with `ms-s9`, since the shared rule asks it of a game's meter
   first of all]. Its reports now say so.
+
+## As built in the game
+
+D'thorga Framework 0.901.0, 24 Dec 2026, slice `ms-s9`, on the owner's go the same day. **No call site changed.**
+
+**How to use it.** With dev mode on, in the debug menu under D'thorga:
+
+| Action | What it does |
+| --- | --- |
+| **Machines: start a timing capture (totals, 5 minutes)** | Listens for 20 seconds, then records what every section took |
+| **Machines: start a timing capture (timeline, 15 seconds)** | The same, with every call kept in its order, to see what met in one slow frame |
+| **Machines: stop the timing capture and keep it** | Ends it early |
+
+Then `python scripts/timing-captures.py` lists the captures, `read` reports the newest, and `compare BEFORE AFTER` parts fewer calls from cheaper ones.
+
+**What differs from the design, all [A]:**
+
+- **Scope's source is compiled into the Framework**, as phobos-log is, and not shipped as a DLL of its own. So whether the game loads a .NET Standard 2.1 file from a mod
+  no longer matters, and no other mod's copy can clash with ours. Scope is pinned at `external/phobos-scope` (0.5.0) and unchanged.
+- **It listens before it records.** Scope wants every section's name before a capture starts, and ours are made as they are first used. After 20 seconds, over 1,000 ticks at
+  normal speed, the machines' slow looks have come round. A section first seen later goes to one shared line, "other sections", so its time is not lost.
+- **PhobosTiming's own sums stay**, so the log's block, `timing read` and an outside recording's cost lines (slice ms-s6) work as before, also during a capture.
+- **A capture states its own cost**: a thousand empty sections are timed before it starts, and the capture carries the cost of one. The message at its end gives the share of the time.
+  Scope's own C# recorder still does not state it, so a next game must do the same in its adapter.
+- **It ends at a load or a new game**, since two games' figures must not mix. **Closing the game during a capture loses it.**
+- **What goes in the file**: the game's version, our mods' versions, how many mods and maps, and dev mode. No save, colony or folder name.
+
+- **Lets** two versions be compared from play. **Stops**, **changes** and **noticed by**: nothing in play, by choice. **Risk**: none.
+- **Cost while no capture runs**: one comparison a frame, and one more bool test for each section.
+- **What a next game would need**: an adapter of about this size (start, stop, poll, export) and its own words for speed and counts.

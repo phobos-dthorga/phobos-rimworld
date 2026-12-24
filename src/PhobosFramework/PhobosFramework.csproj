@@ -9,11 +9,13 @@
     <AssemblyName>PhobosFramework</AssemblyName>
     <ModFolder>PhobosFramework</ModFolder>
     <UsesHarmony>true</UsesHarmony>
-    <Version>0.900.0</Version>
+    <Version>0.901.0</Version>
   </PropertyGroup>
   <ItemGroup>
     <!-- The shared logging core, pinned as a submodule and compiled in, so every Phobos mod shares one copy through this assembly. -->
     <Compile Include="../../external/phobos-log/src/Phobos.Log/*.cs" Link="PhobosLog/%(Filename)%(Extension)" />
+    <!-- Phobos Scope's recorder (Framework 0.900.0, slice ms-s9), compiled in the same way: a timing capture kept as a file. -->
+    <Compile Include="../../external/phobos-scope/recording/Phobos.Scope.Recording/*.cs" Exclude="../../external/phobos-scope/recording/Phobos.Scope.Recording/AssemblyInfo.cs" Link="PhobosScope/%(Filename)%(Extension)" />
   </ItemGroup>
 
 </Project>
