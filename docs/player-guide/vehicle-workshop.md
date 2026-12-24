@@ -376,7 +376,10 @@ below.
   away up to two. A survey or drill rig takes the same number of operators. Vehicle Framework's own setting for more than one
   colonist per job must be on (it is by default).
 - **An upgrade waiting for research names the project**, and can be [queued](working-vehicles.md#upgrades) until it is done. In **Fittings and tunes**, a fitting, grade or tune your
-  research has not reached shows faded with **Needs research** across its foot; rest the mouse on it for the project's name.
+  research has not reached shows faded with **Needs research** across its foot; rest the mouse on it for the project's name. **Press it
+  to queue it** until the research is done.
+- **Hold Shift as you press** to put work after what is already ordered on that part. **Queue**, at the top of the window, shows the
+  order, what each job waits for, and **Hold**, which stops new fitting work but not repairs.
 
 How fittings and upgrades work underneath is in the reference page on [upgrades and
 fittings](../development/systems/upgrades-and-fittings.md), and the buildings in [stations, the yard and

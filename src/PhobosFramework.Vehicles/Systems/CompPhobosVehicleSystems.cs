@@ -748,6 +748,10 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         // After a load, once every thing stands: the old hidden pipes earlier versions laid are taken back once and made visible, and the pipes and conduits
         // are laid as the vehicle stands. Never from here directly (AGENTS.md: nothing is spawned from PostSpawnSetup).
         if (respawningAfterLoad && Usable) LongEventHandler.ExecuteWhenFinished(SettlePipesAfterLoad);
+        // Framework 0.887.0: its later fittings are looked at every 250 ticks, and the queue's screens find it.
+        if (!Usable) return;
+        Phobos.Framework.Environment.MapRegistry<Phobos.Framework.Environment.ISteadyLook>.Add(parent.Map, Fittings.Queue);
+        Phobos.Framework.Environment.MapRegistry<Phobos.Framework.Upgrades.IUpgradeWork>.Add(parent.Map, Fittings.Queue);
     }
 
     // ---- The pipes beneath it: VehiclePipeUnderlays (Framework 0.804.4, split by concern) ----
@@ -788,6 +792,11 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         engineSound?.End();
         if (Vehicle != null) VehicleMotionFx.Unregister(Vehicle, map);
         base.PostDeSpawn(map, mode);
+        if (fittings != null)
+        {
+            Phobos.Framework.Environment.MapRegistry<Phobos.Framework.Environment.ISteadyLook>.Remove(map, fittings.Queue);
+            Phobos.Framework.Environment.MapRegistry<Phobos.Framework.Upgrades.IUpgradeWork>.Remove(map, fittings.Queue);
+        }
         if (Vehicle != null) spawned.Remove(Vehicle);
     }
 

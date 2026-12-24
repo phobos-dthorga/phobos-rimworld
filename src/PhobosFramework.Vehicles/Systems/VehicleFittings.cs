@@ -170,6 +170,17 @@ public sealed class VehicleFittings
     public VehicleFittings(CompPhobosVehicleSystems comp)
     {
         this.comp = comp;
+        Queue = new FittingQueue(comp, this);
+    }
+
+    /// <summary>The order the work is done in, what comes later, and its hold (Framework 0.887.0).</summary>
+    public FittingQueue Queue { get; }
+
+    /// <summary>The orders in the player's order (<see cref="FittingQueue"/>): the same ones, set out afresh.</summary>
+    internal void PutInOrder(List<FitOrder> inOrder)
+    {
+        orders = inOrder;
+        comp.Repairs.Invalidate();
     }
 
     static VehicleSystemsSettings Settings => VehicleSystemsMod.Settings;
@@ -235,6 +246,7 @@ public sealed class VehicleFittings
         Scribe_Collections.Look(ref tunes, "PhobosVehicleSystems_Tunes", LookMode.Def);
         Scribe_Collections.Look(ref orders, "PhobosVehicleSystems_FitOrders", LookMode.Deep);
         Scribe_Collections.Look(ref graded, "PhobosVehicleSystems_Grades", LookMode.Deep);
+        Queue.ExposeData();
         Scribe_Values.Look(ref setRolled, "PhobosVehicleSystems_FitSetRolled", false);
         Scribe_Values.Look(ref olderSaveFitsSettled, "PhobosVehicleSystems_OlderSaveFitsSettled", false);
         // Left null when the save has none: GiveOlderSaveFittings starts it from the settled mark.
@@ -272,6 +284,7 @@ public sealed class VehicleFittings
         lost.Clear();
         tunes.Clear();
         orders.Clear();
+        Queue.Clear();
         DropDisplayCaches();
         statFactors = null;
         parameterFactors = null;
@@ -540,7 +553,7 @@ public sealed class VehicleFittings
     public int SetSize(PhobosVehicleFittingDef def) => SetGroups(def).Select(g => g.Count).DefaultIfEmpty(1).Max();
 
     /// <summary>The parts a fitting goes on as a matched set: the group holding this part. One part for an ordinary fitting.</summary>
-    List<VehicleComponent> SetPartsFor(VehicleComponent part, PhobosVehicleFittingDef def) =>
+    internal List<VehicleComponent> SetPartsFor(VehicleComponent part, PhobosVehicleFittingDef def) =>
         def.matchedSet ? SetGroups(def).FirstOrDefault(g => g.Any(p => p.props.key == part.props.key)) ?? new List<VehicleComponent> { part }
             : new List<VehicleComponent> { part };
 

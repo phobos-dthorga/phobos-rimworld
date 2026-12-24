@@ -45,7 +45,12 @@ public readonly record struct UpgradeVerdict(UpgradeWait Wait, string? Says)
 /// <param name="UnderWay">Whether it is being done now.</param>
 /// <param name="Waits">Whether it is held up.</param>
 /// <param name="Needs">The materials still to be brought for it.</param>
-public sealed record UpgradeLine(string Id, string Label, string Says, bool UnderWay, bool Waits, List<(ThingDef what, int count)> Needs);
+public sealed record UpgradeLine(string Id, string Label, string Says, bool UnderWay, bool Waits, List<(ThingDef what, int count)> Needs)
+{
+    /// <summary>Whether it may go earlier, or later, where the list has parts of its own that do not mix (0.887.0).</summary>
+    public bool Up { get; init; } = true;
+    public bool Down { get; init; } = true;
+}
 
 /// <summary>
 /// A thing with upgrades ordered, as the queue's screens see it (Framework 0.884.0; docs/development/upgrade-queues.md, UQ14). Each is kept on

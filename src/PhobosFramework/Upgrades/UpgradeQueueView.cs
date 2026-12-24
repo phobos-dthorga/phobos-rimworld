@@ -84,8 +84,8 @@ public sealed class UpgradeQueueView
         Wrapped(textX, at.y + 21f, textWidth, line.Says, GameFont.Tiny, line.Waits ? KitColours.Caution : KitColours.Quiet);
 
         float x = at.xMax - Icon * 3f - 4f;
-        if (index > 0 && Press(new Rect(x, at.y + 1f, Icon, Icon), TexButton.ReorderUp, "PhobosUpgradeQueue_Earlier")) work.Move(line.Id, -1);
-        if (index < count - 1 && Press(new Rect(x + Icon, at.y + 1f, Icon, Icon), TexButton.ReorderDown, "PhobosUpgradeQueue_Later")) work.Move(line.Id, 1);
+        if (index > 0 && line.Up && Press(new Rect(x, at.y + 1f, Icon, Icon), TexButton.ReorderUp, "PhobosUpgradeQueue_Earlier")) work.Move(line.Id, -1);
+        if (index < count - 1 && line.Down && Press(new Rect(x + Icon, at.y + 1f, Icon, Icon), TexButton.ReorderDown, "PhobosUpgradeQueue_Later")) work.Move(line.Id, 1);
         if (Press(new Rect(x + Icon * 2f, at.y + 1f, Icon, Icon), TexButton.Delete, line.UnderWay ? "PhobosUpgradeQueue_StopTip" : "PhobosUpgradeQueue_OutTip")) work.TakeOut(line.Id);
         return height;
     }

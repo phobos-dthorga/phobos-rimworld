@@ -427,8 +427,15 @@ public sealed class VehicleRepairs
     /// <summary>Whether this work could start now: paid for, and within reach of a tuning rig if it needs one.</summary>
     bool Workable(RepairWork repair) => AffordableOption(repair) != null && (!repair.NeedsRig || comp.Fittings.AtRig());
 
+    /// <summary>Whether this work could start now, a held queue aside: for the queue's own lines.</summary>
+    internal bool CouldStart(RepairWork repair) => Workable(repair);
+
+    /// <summary>Whether the player's hold on this vehicle's fittings keeps this from being begun or its goods from being fetched (Framework 0.887.0). A job
+    /// already begun is finished: <see cref="Find"/> does not ask.</summary>
+    bool HeldBack(RepairWork repair) => repair.Kind == RepairKind.Fitting && comp.Fittings.Queue.Held;
+
     /// <summary>The first repair that could start now, or null.</summary>
-    public RepairWork? Ready => Pending.FirstOrDefault(Workable);
+    public RepairWork? Ready => Pending.FirstOrDefault(r => !HeldBack(r) && Workable(r));
 
     /// <summary>The first repair that could start now and this mechanic has the skill for, or null. Since Framework 0.330.0 the skill counts as
     /// lifted where someone talks the mechanic through it (<see cref="SkillLifts"/>: the Radio Framework's advice by radio).</summary>
@@ -437,13 +444,13 @@ public sealed class VehicleRepairs
         // A mechanoid has no skills to read: the game gives it a fixed level instead.
         int skill = mechanic.skills != null ? SkillLifts.Level(mechanic, SkillDefOf.Construction, SkillActs.VehicleRepair)
             : mechanic.RaceProps.IsMechanoid ? mechanic.RaceProps.mechFixedSkillLevel : 0;
-        return Pending.FirstOrDefault(r => FittingRule.SkilledEnough(skill, r.MinSkill) && Workable(r));
+        return Pending.FirstOrDefault(r => FittingRule.SkilledEnough(skill, r.MinSkill) && !HeldBack(r) && Workable(r));
     }
 
     /// <summary>The first repair a friendly town's mechanic of this skill could do now, or null (Framework 0.404.0): its supplies aboard, no tuning rig
     /// needed; a rough fix in the field only when there is nothing better to do.</summary>
     public RepairWork? TownReady(int skill) =>
-        Pending.Where(r => !r.NeedsRig && FittingRule.SkilledEnough(skill, r.MinSkill) && AffordableOption(r) != null)
+        Pending.Where(r => !r.NeedsRig && !HeldBack(r) && FittingRule.SkilledEnough(skill, r.MinSkill) && AffordableOption(r) != null)
             .OrderBy(r => r.Kind == RepairKind.FieldFix).FirstOrDefault();
 
     /// <summary>The repair of this key, if it is still wanted and could still start.</summary>
@@ -454,7 +461,7 @@ public sealed class VehicleRepairs
     {
         foreach (RepairWork repair in Pending)
         {
-            if (AffordableOption(repair) == null) yield return repair.Options[0].Select(line => (line.def, line.count));
+            if (!HeldBack(repair) && AffordableOption(repair) == null) yield return repair.Options[0].Select(line => (line.def, line.count));
         }
     }
 
@@ -463,7 +470,7 @@ public sealed class VehicleRepairs
     {
         foreach (RepairWork repair in Pending)
         {
-            if ((AffordableOption(repair) ?? repair.Options.FirstOrDefault()) is { } option) yield return option.Select(line => (line.def, line.count));
+            if (!HeldBack(repair) && (AffordableOption(repair) ?? repair.Options.FirstOrDefault()) is { } option) yield return option.Select(line => (line.def, line.count));
         }
     }
 
@@ -486,7 +493,8 @@ public sealed class VehicleRepairs
         if (comp.RepairsPaused) return "PhobosVehicleSystems_RepairPausedLine".Translate().Resolve();
         // A patch nobody asked for is on offer in a caravan, but the vehicle is not waiting for it.
         List<RepairWork> waiting = Pending.Where(r => r.Kind != RepairKind.FieldFix || fieldFixRequested).ToList();
-        if (waiting.Count == 0) return null;
+        int held = waiting.RemoveAll(HeldBack);
+        if (waiting.Count == 0) return held > 0 ? "PhobosUpgradeQueue_InspectHeld".Translate(comp.Fittings.Queue.Count.Named("COUNT")).Resolve() : null;
         RepairWork? ready = waiting.FirstOrDefault(Workable);
         if (ready != null) return "PhobosVehicleSystems_RepairWaitingMechanic".Translate(ready.Label.CapitalizeFirst().Named("WORK")).Resolve();
         return NeedsLine(waiting[0]);

@@ -45,4 +45,13 @@
   <PhobosUpgradeQueue_Bringing>Still to be brought: {MATERIALS}.</PhobosUpgradeQueue_Bringing>
   <PhobosUpgradeQueue_Progress>{DONE} done.</PhobosUpgradeQueue_Progress>
   <PhobosUpgradeQueue_CalledOffHeld>{THING}: {UPGRADE} called off. The rest of its queue is held until you press Release.</PhobosUpgradeQueue_CalledOffHeld>
+
+  <!-- A vehicle's fittings, tunes and grades (0.887.0). -->
+  <PhobosUpgradeQueue_WaitAfter>Comes after this work on the same part: {WORK}.</PhobosUpgradeQueue_WaitAfter>
+  <PhobosUpgradeQueue_LaterAdded>{WORK}: put in the queue. {REASON}</PhobosUpgradeQueue_LaterAdded>
+  <PhobosUpgradeQueue_LaterLabel>Later: {WORK}</PhobosUpgradeQueue_LaterLabel>
+  <PhobosUpgradeQueue_SetLabel>{WORK}, and {COUNT} more parts with it</PhobosUpgradeQueue_SetLabel>
+  <PhobosUpgradeQueue_StripLabel>take off what is on the {PART}</PhobosUpgradeQueue_StripLabel>
+  <PhobosUpgradeQueue_ForMechanic>Ready for a mechanic.</PhobosUpgradeQueue_ForMechanic>
+  <PhobosUpgradeQueue_WithReplacement>Done as the destroyed part is replaced.</PhobosUpgradeQueue_WithReplacement>
 </LanguageData>

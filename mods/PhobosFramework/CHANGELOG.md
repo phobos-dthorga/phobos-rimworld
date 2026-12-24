@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.887.0] - 2026-12-24 - Draft
+
+A vehicle's fittings, tunes and grades have an order, a hold and work for later (slice uq-s4; docs/development/upgrade-queues.md, UQ13). The words
+are agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **Put a second job on a busy part.** In Fittings and tunes, hold Shift as you press, and it comes after what is already ordered there. So a part can
+  be stripped and given something else in one go.
+- **Queue a fitting, tune or grade that needs research.** Press one marked Needs research, and it is ordered once the research is done.
+- **Queue**, a button in Fittings and tunes while there is work, lists it all: what each job waits for and what is still to be brought. Change the
+  order, take one out, or press **Hold**.
+- **Hold** lets mechanics finish what they have begun, and nothing more is started or fetched for fittings until you press **Release**. Repairs go on.
+
+### Save compatibility
+
+- Safe to update mid-game. Work already ordered keeps its place.
+
 ## [0.886.0] - 2026-12-24 - Draft
 
 A vehicle's upgrades can be queued (slice uq-s3; docs/development/upgrade-queues.md, UQ11 and UQ12). The words are agent-authored. No setting is

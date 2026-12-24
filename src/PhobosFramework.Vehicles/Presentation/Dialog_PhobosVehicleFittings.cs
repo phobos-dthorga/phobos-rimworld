@@ -36,6 +36,9 @@ public class Dialog_PhobosVehicleFittings : KitPanel
     const float SectionHeight = 30f;
     const float ButtonWidth = 118f;
     const float ButtonHeight = 28f;
+    const float QueueButtonWidth = 130f;
+    /// <summary>Whether a press puts the work after what is already ordered on that part (Framework 0.887.0), as Shift queues a colonist's orders.</summary>
+    static bool AfterThat => Event.current.shift;
     const float Gap = 6f;
 
     readonly CompPhobosVehicleSystems comp;
@@ -149,10 +152,19 @@ public class Dialog_PhobosVehicleFittings : KitPanel
         float y = inRect.y;
         string intro = "PhobosVehicleSystems_FitWindowIntro".Translate();
         if (Fittings.RigMissing) intro += " " + "PhobosVehicleSystems_FitNoRigNote".Translate(VehicleFittings.RigReach.Named("CELLS")).Resolve();
+        intro += " " + "PhobosVehicleSystems_FitQueueHint".Translate().Resolve();
+        // Framework 0.887.0: the work in order, while there is any.
+        float introWidth = inRect.width;
+        if (Fittings.Queue.Any)
+        {
+            introWidth -= QueueButtonWidth + 8f;
+            var open = new Rect(inRect.xMax - QueueButtonWidth, y, QueueButtonWidth, ButtonHeight);
+            if (KitButtons.Act(open, "PhobosUpgradeQueue_Heading".Translate(Fittings.Queue.Count.Named("COUNT")), null, "PhobosUpgradeQueue_GizmoDesc".Translate())) Fittings.Queue.Open();
+        }
         using (new TextBlock(GameFont.Tiny))
         {
-            float height = Text.CalcHeight(intro, inRect.width);
-            Widgets.Label(new Rect(inRect.x, y, inRect.width, height), intro);
+            float height = Text.CalcHeight(intro, introWidth);
+            Widgets.Label(new Rect(inRect.x, y, introWidth, height), intro);
             y += height + 8f;
         }
 
@@ -223,7 +235,7 @@ public class Dialog_PhobosVehicleFittings : KitPanel
             if (isCurrent) Widgets.DrawBoxSolid(new Rect(button.x + 2f, button.yMax - 4f, button.width - 4f, 3f), PhobosWidgets.Good);
             // Framework 0.375.0 (the owner's report of 28 Nov 2026: a power tune ordered on the Busbar looked as if nothing had happened): the
             // tune waiting for its work carries the amber bar a waiting fitting's button has, besides the line under the row.
-            else if (order?.tune == tune) Widgets.DrawBoxSolid(new Rect(button.x + 2f, button.yMax - 4f, button.width - 4f, 3f), PhobosWidgets.Caution);
+            else if (order?.tune == tune || Fittings.Queue.LaterTune(tune)) Widgets.DrawBoxSolid(new Rect(button.x + 2f, button.yMax - 4f, button.width - 4f, 3f), PhobosWidgets.Caution);
             float textX = button.x + 4f;
             if (tune.Icon is { } icon)
             {
@@ -234,8 +246,8 @@ public class Dialog_PhobosVehicleFittings : KitPanel
             GUI.color = before;
             if (refusal != null) PhobosWidgets.RefusalMark(button, NeedsResearchMark);
             if (!isCurrent && Mouse.IsOver(button)) previewTune = tune;
-            if (!isCurrent && Widgets.ButtonInvisible(button)) Fittings.OrderTune(tune);
-            if (Mouse.IsOver(button)) hoverDetails = TuneTip(tune) + (refusal != null ? "\n\n" + refusal.Colorize(PhobosWidgets.Bad) : "");
+            if ((!isCurrent || (AfterThat && order != null)) && Widgets.ButtonInvisible(button)) Fittings.Queue.Ask(new FitOrder { tune = tune }, AfterThat);
+            if (Mouse.IsOver(button)) hoverDetails = TuneTip(tune) + (refusal != null ? "\n\n" + refusal.Colorize(PhobosWidgets.Bad) + QueueNote : "");
             x += ButtonWidth + Gap;
         }
         // What the setting it runs on now changes, or the one the mouse rests on would, unless work on it is ordered.
@@ -328,19 +340,21 @@ public class Dialog_PhobosVehicleFittings : KitPanel
         using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft)) Widgets.Label(nameRect, name);
         if (nameTip != null) TooltipHandler.TipRegion(nameRect, nameTip);
         float x = PartNameWidth;
+        // One press on an axle asks for each of its wheels, and is answered once.
+        bool told = false;
         bool hoverFitting = false;
         PhobosVehicleFittingDef? hovered = null;
         if (fitButtons > 0)
         {
             var none = new Rect(x, y, PhobosWidgets.ChoiceWidth(null, noneLabel, PictureButton), PictureButton);
-            bool noneClicked = Choice(none, null, noneLabel, !anyFitted, null, orders.Any(o => o.remove), out bool overNone);
+            bool noneClicked = Choice(none, null, noneLabel, !anyFitted && !(AfterThat && orders.Count > 0), null, orders.Any(o => o.remove) || Fittings.Queue.LaterOn(parts, null), out bool overNone);
             // A choice's details are put together only while the mouse rests on it, not for every button every frame.
             if (overNone) hoverDetails = common != null ? "PhobosVehicleSystems_FitRemove".Translate(common.label.Named("FITTING")).Resolve() : "PhobosVehicleSystems_FitPartNone".Translate().CapitalizeFirst().Resolve();
             if (noneClicked)
             {
                 for (int i = 0; i < parts.Count; i++)
                 {
-                    if (fitted[i] != null) Fittings.OrderRemoval(parts[i]);
+                    if (fitted[i] != null || (AfterThat && Fittings.OrderOn(parts[i].props.key) != null)) Fittings.Queue.Ask(new FitOrder { partKey = parts[i].props.key, remove = true }, AfterThat, ref told);
                 }
             }
             if (anyFitted && Mouse.IsOver(none)) hoverFitting = true;
@@ -353,14 +367,18 @@ public class Dialog_PhobosVehicleFittings : KitPanel
                 // Framework 0.375.0 (the owner's word of 28 Nov 2026, "needs to be made clear"): a turbocharger the engine has as built is lit,
                 // marked "Built in", where before it was only dimmed with the reason in its details.
                 bool builtIn = !all && Fittings.BuiltIn(def);
-                bool clicked = Choice(button, def.Icon, def.LabelCap, all || builtIn, builtIn ? null : refusal, orders.Any(o => o.fitting == def), def.researchPrerequisite, out bool over);
+                // Framework 0.887.0: one that only its research holds back can be pressed too, and waits for it in the queue.
+                bool forLater = refusal != null && !builtIn && FittingQueue.WaitsForResearch(new FitOrder { fitting = def });
+                bool ordered = orders.Any(o => o.fitting == def) || Fittings.Queue.LaterOn(parts, def);
+                bool clicked = Choice(button, def.Icon, def.LabelCap, (all && !(AfterThat && orders.Count > 0)) || builtIn, builtIn ? null : refusal, ordered, def.researchPrerequisite, out bool over);
+                if (forLater && !all && !ordered && Widgets.ButtonInvisible(button)) clicked = true;
                 if (builtIn) PhobosWidgets.RefusalMark(button, "PhobosVehicleSystems_MarkBuiltIn".Translate());
-                if (over) hoverDetails = FittingTip(def, refusal);
+                if (over) hoverDetails = FittingTip(def, refusal) + (forLater ? QueueNote : "");
                 if (clicked)
                 {
                     for (int i = 0; i < parts.Count; i++)
                     {
-                        if (fitted[i] != def) Fittings.OrderFitting(parts[i], def);
+                        if (fitted[i] != def || (AfterThat && Fittings.OrderOn(parts[i].props.key) != null)) Fittings.Queue.Ask(new FitOrder { partKey = parts[i].props.key, fitting = def }, AfterThat, ref told);
                     }
                 }
                 if (!all && !builtIn && Mouse.IsOver(button))
@@ -377,13 +395,16 @@ public class Dialog_PhobosVehicleFittings : KitPanel
             var button = new Rect(x, y, PhobosWidgets.ChoiceWidth(grade.Icon, grade.LabelCap, PictureButton), PictureButton);
             bool lit = parts.All(part => Fittings.GradeOf(part.props.key) == grade && part.Health > 0f);
             string? refusal = parts.Select(part => Fittings.Refusal(grade, part)).FirstOrDefault(r => r != null);
-            bool clicked = Choice(button, grade.Icon, grade.LabelCap, lit, refusal, orders.Any(o => o.grade == grade), grade.researchPrerequisite, out bool over);
-            if (over) hoverDetails = GradeTip(parts, grade, refusal);
+            bool forLater = refusal != null && FittingQueue.WaitsForResearch(new FitOrder { grade = grade });
+            bool ordered = orders.Any(o => o.grade == grade) || Fittings.Queue.LaterOn(parts, grade);
+            bool clicked = Choice(button, grade.Icon, grade.LabelCap, lit, refusal, ordered, grade.researchPrerequisite, out bool over);
+            if (forLater && !lit && !ordered && Widgets.ButtonInvisible(button)) clicked = true;
+            if (over) hoverDetails = GradeTip(parts, grade, refusal) + (forLater ? QueueNote : "");
             if (clicked)
             {
                 foreach (VehicleComponent part in parts)
                 {
-                    if (Fittings.GradeOf(part.props.key) != grade || part.Health <= 0f) Fittings.OrderGrade(part, grade);
+                    if (Fittings.GradeOf(part.props.key) != grade || part.Health <= 0f) Fittings.Queue.Ask(new FitOrder { partKey = part.props.key, grade = grade }, AfterThat, ref told);
                 }
             }
             x += button.width + 2f;
@@ -509,6 +530,9 @@ public class Dialog_PhobosVehicleFittings : KitPanel
         out bool over) =>
         PhobosWidgets.ChoiceButton(rect, icon, label, lit, refusal != null, ordered, research is { IsFinished: false } ? NeedsResearchMark : null, out over);
 
+    /// <summary>What a press does on a choice its research holds back (Framework 0.887.0).</summary>
+    static string QueueNote => "\n\n" + "PhobosVehicleSystems_FitQueueNote".Translate().Resolve();
+
     /// <summary>The word across a choice's foot while research holds it back (the owner's card of 25 Nov 2026: dimmed alone, it "looked normal").</summary>
     static string NeedsResearchMark => "PhobosVehicleSystems_MarkNeedsResearch".Translate();
 
@@ -592,12 +616,13 @@ public class Dialog_PhobosVehicleFittings : KitPanel
             string? refusal = Fittings.Refusal(def, part);
             PhobosVehicleFittingDef captured = def;
             string text = refusal == null ? label : label + ": " + refusal;
-            Action? act = refusal == null ? () => Fittings.OrderFitting(part, captured) : null;
+            var asked = new FitOrder { partKey = part.props.key, fitting = captured };
+            Action? act = refusal == null || FittingQueue.WaitsForResearch(asked) ? () => Fittings.Queue.Ask(asked, AfterThat) : null;
             options.Add(def.Icon is { } icon
                 ? new FloatMenuOption(text, act, icon, Color.white, mouseoverGuiAction: rect => TooltipHandler.TipRegion(rect, tip))
                 : new FloatMenuOption(text, act, mouseoverGuiAction: rect => TooltipHandler.TipRegion(rect, tip)));
         }
-        if (on != null) options.Add(new FloatMenuOption("PhobosVehicleSystems_FitRemove".Translate(on.label.Named("FITTING")), () => Fittings.OrderRemoval(part)));
+        if (on != null) options.Add(new FloatMenuOption("PhobosVehicleSystems_FitRemove".Translate(on.label.Named("FITTING")), () => Fittings.Queue.Ask(new FitOrder { partKey = part.props.key, remove = true }, AfterThat)));
         return options;
     }
 
@@ -612,7 +637,8 @@ public class Dialog_PhobosVehicleFittings : KitPanel
             string? refusal = Fittings.Refusal(grade, part);
             PhobosVehiclePartGradeDef captured = grade;
             string text = refusal == null ? label : label + ": " + refusal;
-            Action? act = refusal == null ? () => Fittings.OrderGrade(part, captured) : null;
+            var asked = new FitOrder { partKey = part.props.key, grade = captured };
+            Action? act = refusal == null || FittingQueue.WaitsForResearch(asked) ? () => Fittings.Queue.Ask(asked, AfterThat) : null;
             options.Add(grade.Icon is { } icon
                 ? new FloatMenuOption(text, act, icon, Color.white, mouseoverGuiAction: rect => TooltipHandler.TipRegion(rect, tip))
                 : new FloatMenuOption(text, act, mouseoverGuiAction: rect => TooltipHandler.TipRegion(rect, tip)));
