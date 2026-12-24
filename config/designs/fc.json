@@ -25,11 +25,13 @@
    "state": "firm",
    "go": "waits",
    "waits": [
-    "three proposed molecules with their estimated figures and the neutron step's design, for the owner's pick (the owner's answers to fc-name and fc-molecule, 24 Dec 2026)",
-    "thermo and chemicals installed by the owner, or the estimator written from the methods' papers"
+    "the bare boron cage's measured figures, read at their papers (card fc-boron-figures)",
+    "a Benson method of our own, or the choice to leave it out: thermo has none (read 24 Dec 2026)"
    ],
    "rows": [
-    "FC2-FC5"
+    "FC2-FC5",
+    "FC52",
+    "FC56"
    ]
   },
   {
@@ -45,7 +47,10 @@
    "go": "waits",
    "after": [
     "fc-s1",
-    "ms-s11"
+    "ms-s11",
+    "fc-s18",
+    "fc-s19",
+    "fc-s20"
    ],
    "waits": [
     "paid pictures for the kettle and the amination bed, a card each"
@@ -244,6 +249,43 @@
    ],
    "rows": [
     "FC51"
+   ]
+  },
+  {
+   "id": "fc-s18",
+   "name": "Nuclear steps in the engine: an isotope in a formula, the neutron as a substance, the balance of protons and neutrons, heat from published nuclear masses, and the share of a batch that is turned",
+   "state": "sketch",
+   "after": [
+    "fc-s1"
+   ],
+   "rows": [
+    "FC53-FC55",
+    "FC59"
+   ]
+  },
+  {
+   "id": "fc-s19",
+   "name": "Neutrons of our own: heavy water three ways (an upgrade to the hydrogen cell, a plant of its own, and bought), the fusor, a sealed source, the tie to another mod's research reactor, and the dose near them behind its setting, on",
+   "state": "sketch",
+   "rows": [
+    "FC57",
+    "FC58"
+   ],
+   "touches": [
+    "config/trade-stock.json"
+   ]
+  },
+  {
+   "id": "fc-s20",
+   "name": "Boron from the ground: borate ore in the hills and as a deep lump, and its refining through boric acid and the boron hydrides to the cage neutroamine is built on",
+   "touches": [
+    "mods/PhobosChemistry/Common/Defs/",
+    "config/trade-stock.json",
+    "record: docs/development/chemistry-fine-chemicals.md"
+   ],
+   "state": "sketch",
+   "rows": [
+    "FC60-FC62"
    ]
   }
  ]

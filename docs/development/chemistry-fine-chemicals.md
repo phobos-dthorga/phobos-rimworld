@@ -1,6 +1,6 @@
 # The fine chemicals works: making what does not exist (24 Dec 2026)
 
-**Status (24 Dec 2026):** design only; nothing is built. Its slices are listed in `config/designs/fc.json` (fc-s1 to fc-s16), and three it asks of the shared machine model in `config/designs/ms.json` (ms-s11 to ms-s13). **The owner answered all sixteen cards on 24 Dec 2026** ([their answers](#the-owners-answers-24-dec-2026)): neutroamine is an amine made with neutrons, the agent proposes three molecules for the owner to pick from, and one new card waits, `fc-prisoner-exception`.
+**Status (24 Dec 2026):** design only; nothing is built. Its slices are listed in `config/designs/fc.json` (fc-s1 to fc-s20), and three it asks of the shared machine model in `config/designs/ms.json` (ms-s11 to ms-s13). **The owner answered all sixteen cards on 24 Dec 2026** ([their answers](#the-owners-answers-24-dec-2026)): neutroamine is an amine made with neutrons, the agent proposes three molecules for the owner to pick from, and a seventeenth, `fc-prisoner-exception`, the same day: an order may start a deadly dependency on anyone, a prisoner costs less blame and needs no order. **Three molecules and the neutron step were proposed the same day** ([the neutron step](#the-neutron-step-three-molecules-to-pick-from-24-dec-2026)), **and the owner picked the lithium amine**, a boron cage, with boron dug as ore and refined; three new cards wait (the molecule's figures, how deep the refining goes, how much more a batch gives).
 
 **The owner's words**, 24 Dec 2026: "it's for process chemistry buildings and machines for things that don't exist in the real world yet do
 inside the game of Rimworld, with neutroamine being one particular thing I wish to target. So let's open the floodgates!" The same day, by card
@@ -19,20 +19,21 @@ check**, and to be read at a source before any figure of it reaches a Def.
 ## Read this first
 
 - **Nothing is built, and nothing is promised.** Every row below is a proposal. The first sixteen choices are answered
-  ([the owner's answers](#the-owners-answers-24-dec-2026)); one card waits.
+  ([the owner's answers](#the-owners-answers-24-dec-2026)), and six more since; three cards wait.
 - **Neutroamine is already made six ways in the owner's game** [Defs]. A seventh is worth having as chemistry to play.
   **Ours asks more (neutrons, from fission or fusion power) and so makes more** [O, 24 Dec 2026]. It is **a works of general vessels**,
   whose first product is neutroamine and whose later ones are the medicines.
 - **Invented substance, real chemistry.** A thing that does not exist gets a declared molecule, and its figures are **estimated the way real
   engineers estimate a compound nobody has measured**. The reaction engine then runs unchanged, atoms balanced.
 - **The molecule is drawn once**, before any Def: a save holds a substance by its name and by the mole. **The agent proposes three and the
-  owner picks** [O]: an amine, "maybe even a semi-complex one", with neutrons in its making.
+  owner picks** [O]: an amine, "maybe even a semi-complex one", with neutrons in its making. **The owner picked the lithium amine**
+  [O, 24 Dec 2026]: a boron cage with an amine on it, one boron atom split by a neutron into lithium and helium.
 - **The works is built on [the one systems model](machine-systems.md)**, not beside it. What it needs that the model lacks is asked of the model.
 - **The decent route always exists, and always costs more.** Every dark act is the player's own order, with its whole consequence.
 - **Most of the dark rows wait on things not built**: sickness in towns, a person to hold, batch identity. Each row names its wait.
 - **A stopping point is planned**: after the first kettle makes neutroamine, play it, and decide whether the rest earns its art and its code.
 - **A player's own explicit order may start a dependency that kills when it stops** [O, card `fc-own-order`]; doctors acting by rule
-  still never do. The owner added "Prisoners get the exception": what that means is card `fc-prisoner-exception`.
+  still never do, **except to prisoners**: a prisoner brings less blame and needs no separate order [O, card `fc-prisoner-exception`].
 
 ## What is there already
 
@@ -92,7 +93,7 @@ from an amine, maybe even a semi-complex one ^ ^ Perhaps given the 'neutro' as w
 therefore, we could use fusion/fission power as a source of those and given the likely energy/resource demands and all the other neutroamine
 mods out there and how they work, to give ours balance, we'll simply make ours produce more in the end."
 
-What follows from that, each still to be designed with the three proposed molecules (slice fc-s1):
+What follows from that; **the three proposed molecules and the neutron step are [below](#the-neutron-step-three-molecules-to-pick-from-24-dec-2026)**:
 
 - **The works makes the amine by ordinary chemistry; neutrons finish it** [A, the agent's reading of the owner's words]. The neutron step is
   then the route's invented, closing step (FC17).
@@ -115,6 +116,216 @@ At the item's 0.02 kg [Defs] and this formula's 89.1 g a mole, one vial is 0.22 
 of ammonia in, and 28 g of water out**. The gas holder's 3 kg of hydrogen [R: [chemistry](chemistry.md)] would be some 600 vials. The figures
 change with the real molecule; the lesson holds: **hydrogen, not ammonia, is what a vial costs**. No heat or yield is given here, as those
 come from the estimate (FC3) and are never typed.
+
+## The neutron step: three molecules to pick from (24 Dec 2026)
+
+**Design only; nothing is built.** The owner's words, 24 Dec 2026: "I'm thinking that in the future, chemistry can include not only the
+change of bonds, but also the change of atomic weights as you proceed through a reaction ^ ^", and "even if we have to game-ify it to an
+extent, I think this would be something fun to explore". And, of the colony's coast: "My colony is near the ocean too, which has plenty of
+D2O :)". The pick was card `fc-molecule-pick`; four more cards went with it.
+
+**All five were answered by the owner on 24 Dec 2026** [O] ([the answers](#the-owners-answers-24-dec-2026)):
+
+- **Neutroamine is molecule 3, the lithium amine.** With it the owner asked for more: "Maybe we can include our excavator and the like,
+  along with its diggable layer, for some interesting ore refining chemistry? The reward for the player going through all this is greatly
+  increased production/yields." That is [boron from the ground](#boron-from-the-ground-fc60-to-fc62), below.
+- **A small share of a vial is turned** (FC59).
+- **Neutrons come from a fusor, a sealed source and the research reactor tie** (FC58).
+- **Heavy water is got all three ways**: the cell's upgrade, a building of its own, and bought (FC57).
+- **The key is what steers** (FC52).
+
+The table of three molecules is kept as it was offered, so the pick can be read against what it was chosen over.
+
+New marks in this part: **[L]** a figure read on 24 Dec 2026 from the installed libraries (thermo 0.6.1, chemicals 1.5.2, RDKit 2026.09.3),
+whose own sources are named beside it; the rest as above.
+
+### The idea (FC52)
+
+**Real chemistry builds an amine; a real nuclear reaction changes one atom in it; and one invented skill, steering, keeps the molecule whole
+while that happens.** [A]
+
+- **It already happens at the edges** [C]. An atom in a molecule that catches a neutron recoils and can tear out of its bond (the
+  Szilard-Chalmers effect, 1934); the recoiling "hot" atom can force its way into a new bond; and a bond made with a muon can pull two nuclei
+  close enough to fuse. So the record's earlier line, that neutrons change nuclei and never bonds, was too strong: the recoil changes bonds.
+- **Why it is not routine**: a bond is worth a few electron-volts and a nuclear change a few million [C]. Today the event mostly destroys the
+  molecule round it. **Steering that energy is the invented part**, and it is the same thing as the key (FC16): the poor key researched at
+  home steers badly, the found one well [O, 24 Dec 2026, card `fc-steering-key`: "Yes, the key is what steers"].
+- **A tier of its own**, between an invented molecule and physics we do not have: **real chemistry and real nuclear physics, joined by one
+  invented skill.**
+
+### What the engine needs (FC53 to FC55)
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Kind and cost | Risk |
+| --- | --- | --- | --- | --- | --- |
+| FC53 | **An isotope in a formula, and the neutron as a substance** | A formula may name a nuclide (boron-10, carbon-14, heavy hydrogen), and the neutron is a substance with no formula of atoms | **Lets** a reaction say which atom is changed. **Stops** nothing. **Noticed by** the guide, the modder pages | The formula reader and the table of weights (`Substance.cs`) [code] | None |
+| FC54 | **A nuclear step balances protons and neutrons** | Today the gate refuses a reaction whose atoms do not balance. A step marked nuclear may change an element, and must balance two deeper counts: protons, and protons with neutrons together | **Lets** an element change mid-reaction, honestly. **Stops** a step that makes matter from nothing | One more check at start-up | None |
+| FC55 | **Its heat comes from published nuclear masses** | As a chemical step's heat comes from heats of formation, a nuclear step's comes from the mass lost, read from a published table of atomic masses [C: such tables exist; which one is to be read] | **Lets** the vessel's heat be worked out, never typed. **Changes** what cooling a works needs | A small table of the nuclides we use | The heat itself: FC59 |
+
+A nuclear step runs **only in a vessel that has neutrons** (the one-vessel rule already asked of the engine).
+
+### The three molecules (FC56)
+
+Each is a real nuclear reaction [C: from memory; each read at a source before use]. What the libraries hold is marked [L].
+
+| | **1. The heavy amine** | **2. The turned amine** | **3. The lithium amine** |
+| --- | --- | --- | --- |
+| **The amine made first** | A cage amine of the adamantane kind: 1-aminoadamantane, C10H17N, 151.3 g a mole [L] | A cage with two nitrogens: 1,4-diazabicyclo[2.2.2]octane, C6H12N2, 112.2 g a mole [L] | A boron cage with an amine on it: an aminocarborane, C2B10H13N, about 159 g a mole [C] |
+| **The nuclear step** | Hydrogen catches a neutron and becomes heavy hydrogen | One nitrogen-14 catches a neutron and becomes **carbon-14**, throwing off a proton, which stays as the new carbon's hydrogen | One boron-10 catches a neutron and splits into **lithium-7 and helium-4** |
+| **Balanced** | 1H + n → 2H. Protons 1 and 1; all 2 and 2 | 14N + n → 14C + 1H. Protons 7 and 7; all 15 and 15 | 10B + n → 7Li + 4He. Protons 5 and 5; all 11 and 11 |
+| **Neutroamine is then** | The same cage with heavy hydrogens | **Quinuclidine with one carbon-14**: C6H12N2 + n → C7H13N. The cage at the heart of quinine, the old malaria medicine [C] | The cage opened by one corner, holding lithium: C2B9LiH13N, and helium off |
+| **Does an element change?** | No: the same element, heavier | **Yes, in place** | **Yes**, and a gas leaves |
+| **Is the product radioactive?** | No | **Yes.** With every molecule turned, one vial would hold about 11 curies of carbon-14 [C: from 62.4 millicuries a millimole]. It works only if a small share is turned (FC59) | No: both products are stable |
+| **By-product** | None | None | **Helium**, for the [weather station](weather-station.md)'s balloons |
+| **Its figures** | Estimate only: no measured heat of formation in the library; Joback gives -8.8 kJ a mole [L] | **Measured, no estimate needed**: heats of formation of +76.1 and -4.3 kJ a mole for the gases (NIST Chemistry WebBook, through chemicals) [L] | **None**: Joback's method has no boron groups, and the library holds no figure for the cage [L]. Figures would have to come from a paper, or be authored |
+| **Why it would be a medicine base** | Bonds to heavy hydrogen break more slowly, so a drug lasts longer; a medicine of this kind is approved [C] | A cage no ordinary route reaches from that feed; the antimalarial tie suits penoxycyline | Lithium is a medicine and boron with neutrons is a cancer treatment [C] |
+| **Weak point** | **With heavy water from the sea it needs no neutrons**: plain chemistry swaps the hydrogens (FC57). It becomes the route without neutrons | Every vial and all its waste is radioactive | Boron is a new raw good (none in the owner's game [Defs]); and it cannot meet the owner's answer that figures are estimated by named methods |
+
+**The owner picked molecule 3** [O, 24 Dec 2026]. **Its figures are still to be found**: the card said they "would come from a paper, or the
+turned amine is taken", and no paper is read yet ([the figures](#the-lithium-amines-figures), below; card `fc-boron-figures`).
+
+**The agent's lean as it was offered [A]: molecule 3 if its figures can be read from published measurements of the cage; otherwise molecule 2.** Boron is the
+one element here that neutrons change cleanly: stable products, a useful by-product, and a feed that catches neutrons so readily it shields
+its own vessel [C]. But the tools serve molecule 2 best: both its molecules are real and measured, so nothing about it is estimated at all,
+and it is the truest to "an element changes mid-reaction". Molecule 1 is the gentlest and, with the sea at hand, hardly needs the step.
+
+**What the libraries taught on the first day** [L]:
+
+- **thermo's Joback method works** on a molecule drawn for RDKit, and gives heat of formation, free energy, boiling and melting points and heat
+  capacity. **It has no Benson method**: that one is ours to write, or to leave out.
+- **Joback is poor for cage amines.** For the two cages with measured values it was out by 78 and by 44 kJ a mole (+154.2 against +76.1; +39.5
+  against -4.3). So the estimator (FC3) **uses a measured value wherever the library has one, and says how far its method misses on measured
+  relatives of the molecule**.
+- **It cannot estimate anything with boron.**
+- **Chemistry against nuclear, for molecule 2**: the bonds' share of the step is about 80 kJ a mole; the nucleus's is about 60 million [L, C].
+
+### The lithium amine's figures
+
+**Nothing here is a figure we may use yet.** What was found on 24 Dec 2026, by another session's one pass of searching, which the agent has
+not read at the sources itself [C]:
+
+| Thing | What was found |
+| --- | --- |
+| The bare cage (ortho-carborane, C2B10H12) | DECHEMA's DETHERM database lists measured heats of combustion and of formation (solid and gas); the values were not shown. The NIST Chemistry WebBook gives only its heat of sublimation, 65.4 kJ a mole, citing Pilcher and Skinner (1983) and Miroshnichenko and others (1976): two leads for a heat of formation, not read |
+| The cage with its amine (C2B10H13N), and the lithium product | Nothing found |
+| Boric acid and boron trioxide | **Measured and in the chemicals library**: boric acid, solid, -1094.3 kJ a mole; boron trioxide, solid, -1273.5. So the ore end of the route can have real figures |
+| A warning | **chemicals 1.5.2 gives wrong formulas for some boron cages** (C2H2B10 for ortho-carborane, B10 for decaborane): never take a formula or a weight for a boron cage from it without a check |
+
+So the way to the figures is a choice [card `fc-boron-figures`; the agent's lean first]:
+
+| Option | What it means |
+| --- | --- |
+| **Measured for the cage, estimated from it for the rest** (the lean) | Read the bare cage's heat of formation at its papers. Work out the amine and the lithium product from it by a named difference method: what an amine group adds, taken from measured pairs of other compounds. The estimator says how far that method misses on measured relatives, as FC3 asks |
+| **Authored, and marked so, for this one molecule** | Quicker, and against the owner's answer that figures are estimated by named methods |
+| **Take the turned amine after all** | Wholly measured; every vial faintly radioactive; boron from the ground is then dropped |
+
+### Heavy water from the sea (FC57)
+
+A tonne of seawater holds about 33 g of heavy hydrogen, nearly all of it in water with one heavy atom, not two [C]. Any water holds almost as
+much; the sea's gift is that it never runs out.
+
+**Heavy water was first made at scale as a by-product of splitting water for ammonia fertiliser** (Norsk Hydro's plant at Vemork [C]): ordinary
+hydrogen leaves a cell first, so the water left behind grows richer. Our works has that cell feeding that converter. So heavy water is **an
+upgrade to the hydrogen cell** [A]: a cascade that keeps the enriched water, drawn on the cell as the upgrade rule
+asks. Vemork was raided in 1943 for exactly this [C], which suits the works as a prize (FC44).
+
+| Lets | Stops | Changes | Who notices |
+| --- | --- | --- | --- |
+| A colony by any water make fuel for a neutron source, and molecule 1 without neutrons | Nothing | What the hydrogen cell's waste water is worth | The cell's picture; raiders who have seen it |
+
+**The owner chose all three ways** [O, 24 Dec 2026, card `fc-heavy-water`: "All three of your suggestions ^,==,^"]:
+
+| Way | What it is | Its place [A] |
+| --- | --- | --- |
+| **The cell's upgrade** | As above: a little, as a by-product of hydrogen the works makes anyway | The first and the cheapest; slow |
+| **A building of its own** | A heavy water plant: tall exchange towers that pass water against a gas, hot and cold, so the heavy hydrogen gathers [C: the real large plants worked so, with hydrogen sulphide, a poison gas] | Much more, for much power and a real hazard; one more picture and cutaway |
+| **Bought** | From a trader or a town that makes it | For a colony far from water, or in a hurry. **Needs a row in `config/trade-stock.json` when built**, as every new good does |
+
+With the lithium amine picked, heavy water's one use at the works is **fuel for the fusor** (FC58); molecule 1 is not made.
+
+### Where the neutrons come from (FC58)
+
+| Source | Needs | Strength | Real basis [C] |
+| --- | --- | --- | --- |
+| **A fusor** (ours) | Much power, and heavy hydrogen from FC57 | Weak in truth; ours by the Framework alone | A real tabletop device that fuses heavy hydrogen and gives neutrons, never net power |
+| **A sealed source** (ours) | Bought or salvaged: the [survey truck](vehicle-survey-truck.md)'s californium, or plutonium with beryllium ([the carried generator](rtg-carried.md) uses plutonium) | Tiny: a trickle for a first batch | Real well-logging and laboratory sources |
+| **Rimatomics' Research Reactor** (a tie) | That mod active, which it is in the owner's game [Defs] | Strong | Real research reactors exist to supply neutrons |
+| **A pile of our own on natural uranium** (later, recorded only) | Heavy water lets uranium work without enriching it | Strong | Treads on Rimatomics' ground: not proposed |
+
+- **Lets** the works' strongest route exist. **Stops** running it beside the bedrooms. **Changes** what spare power, and a research reactor,
+  are for. **Noticed by** whoever stands near, the doctor, the alert.
+- **Risk: moderate** [A]. A neutron source gives a dose to people near it, slowly, and the player is warned. Our radiation model gives one
+  dose for gamma rays and neutrons together, and already says steel is poor against neutrons [R: [nuclear strike effects](nuclear-strike-effects.md)];
+  so shielding is water, wax or boron, never steel. Setting **Neutron sources give a dose**, **on** [A].
+- **The owner chose the first three rows** [O, 24 Dec 2026, card `fc-neutron-source`]: the fusor, the sealed source and the research
+  reactor tie. The pile of our own stays recorded only.
+
+### How much is turned, and the heat (FC59)
+
+**This is where it must be game-ified, and the record says so plainly.**
+
+- **The rate.** One vial with every molecule turned wants a tenth to a fifth of a mole of neutrons: about what a large power reactor makes in
+  several minutes [C, rough]. A fusor makes a vanishing fraction of that. **The rate is ours, set for play.**
+- **The heat.** With every molecule turned, one vial's nuclear steps give off about 3 megawatt-hours for molecule 2 and about 9 for
+  molecule 3 [C, rough, from the reactions' energies].
+
+So a choice, which the owner made: **a small share** [O, 24 Dec 2026, card `fc-turned-share`]. As it was offered:
+
+| Option | What it means |
+| --- | --- |
+| **A small share is turned** (the lean) | One molecule in some thousands takes the step; the rest is the plain amine that carries it. A vial's heat is a kettle's, and molecule 2's vial is faintly radioactive, not deadly. The turned share is what an assay reads (FC14) |
+| **Every molecule is turned** | The vessel is a boiler: it must be cooled hard, and could give power back. Molecule 2 is then too radioactive to be a medicine |
+| **The heat is left out** | The step is a closed one, as tier three: no sums, and the honest check of FC54 still holds |
+
+**Balance** [O]: the route costs more power and more to build than any other mod's maker, and gives more a batch. **The long way is
+rewarded with yield** [O, 24 Dec 2026]: "The reward for the player going through all this is greatly increased production/yields." How
+much is "greatly" is card `fc-yield-size`. Factory Additions' bills give
+6 from 20 human meat, and 5 from 25 neutroaleaves, in about 5,000 ticks [Defs]; Rimefeller's refiner is not read. The figure is authored, and
+set against those at the build.
+
+### Boron from the ground (FC60 to FC62)
+
+**Design only.** The owner's words with the pick, 24 Dec 2026: "Maybe we can include our excavator and the like, along with its diggable
+layer, for some interesting ore refining chemistry?" Asked which ground was meant, the owner answered the same day, in the session that
+asked: **"Surface ore, with deep ore as a second source ^ ^"** [O, passed on by that session]. Boron-bearing soil was offered and not chosen.
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Kind and cost | Risk |
+| --- | --- | --- | --- | --- | --- |
+| FC60 | **Borate ore in the hills** [O] | A mineable ore in rock, as steel and jade are: mined by hand or by [the excavator](vehicle-excavator.md), which already works ore through the game's own mining marks and loads its truck [R] | **Lets** a colony feed the works from its own hillside. **Stops** nothing. **Changes** which hills are worth a road. **Noticed by** the miner, the excavator's driver | One ore Def and its picture; the game's own map generation places it. No code of ours [A] | Low: one more ore on new maps. How common is authored, and open |
+| FC61 | **Borate ore deep down** [O] | The same ore as a deep lump, found by [the survey truck](vehicle-survey-truck.md) or a ground scanner and drilled by [the drill rig](vehicle-drill-rig.md) or a deep drill | **Lets** a colony with no ore in its hills still make it, and a worked-out hill go on. **Stops** nothing | One entry in the game's own list of deep ores. **No second grid**: the drill rig's record warns one would be "a value loop waiting to happen and a save burden" [R] | Low |
+| FC62 | **Refining: from ore to the cage** | A chain of the works' own vessels, below | **Lets** the works make the cage neutroamine is built on. **Stops** a colony with no acid, chlorine or power. **Changes** what sulphuric acid and chlorine are for | Reactions in data on vessels the works has; the boranes ask a sealed line of their own | **High** in the middle: the boron hydrides burn in air and are poisons [C]. Leak and burn need no setting here (the owner, 16 Dec 2026) |
+
+**The chain** [C, from the agent's memory; each step read at a source before use]. Each line balances.
+
+| Step | Reaction | Notes |
+| --- | --- | --- |
+| 1. Leach | Ca2B6O11·5H2O + 2 H2SO4 + 6 H2O → 2 CaSO4·2H2O + 6 H3BO3 | Colemanite, a real borate ore, with sulphuric acid: boric acid in solution, **gypsum filtered off** (a by-product for plaster). The works' kettle and filter |
+| 2. Dry | 2 H3BO3 → B2O3 + 3 H2O | Heat alone gives boron trioxide, a glass |
+| 3. Chlorinate | B2O3 + 3 C + 3 Cl2 → 2 BCl3 + 3 CO | Hot, with carbon and chlorine: boron trichloride, a fuming gas, and carbon monoxide to burn or vent |
+| 4. To the hydride | Boron trichloride and a metal hydride give diborane, B2H6 | Which hydride is to be chosen at a source. **Diborane catches fire in air** |
+| 5. Build the cage's frame | 5 B2H6 → B10H14 + 8 H2 | Diborane heated with care gives decaborane; the hydrogen goes back to the works |
+| 6. Close the cage | B10H14 + C2H2 → C2B10H12 + 2 H2 | With acetylene and a helper that is recovered: the carborane cage |
+| 7. The amine | The cage gains its amine group: C2B10H13N | The amine neutroamine is made from, before its neutron |
+
+- **It suits the owner's ask.** Steps 1 and 2 are ore refining as mines do it. Steps 3 to 6 are the deep and dangerous part, and have a
+  history: boron hydrides were made by the tonne in the 1950s as a jet fuel, which burned with a green flame and was given up [C].
+- **Only one boron atom in five is the kind that catches a neutron** (boron-10) [C]. With a small share turned, the ore need not be
+  enriched; an assay reads the share that was.
+- **The first kettle** (fc-s2) now needs the cage, so it waits on this chain too. That lengthens the way to the stopping point. How deep the
+  chain is played is card `fc-boron-chain`: every step a batch of its own (the lean, as the owner asked for interesting refining), or the
+  middle steps as one sealed line, or ore to cage in one closed step.
+- **Not read**: Realistic Ore Generation, on the owner's list, and how it would place a new ore; world industry's mines as places
+  ([slice 4](world-industry-slice-4.md)), where a town might sell borate ore or boric acid.
+
+### The rows, gathered
+
+| # | Row | Slice |
+| --- | --- | --- |
+| FC52 | The idea: bonds by chemistry, one atom by a nuclear step, steering invented | fc-s1 |
+| FC53 to FC55 | Isotopes and the neutron; the balance of protons and neutrons; heat from nuclear masses | fc-s18 |
+| FC56 | The molecule, by the owner's pick | fc-s1 |
+| FC57, FC58 | Heavy water; neutron sources and their dose | fc-s19 |
+| FC59 | The share turned, and the heat | fc-s18 |
+| FC60 to FC62 | Borate ore in the hills and deep down; refining it to the cage | fc-s20 |
 
 ## Part two: the works
 
@@ -278,8 +489,14 @@ cares about** [O, card `fc-cruelty`], so that it stays a choice.
 
 **Medical's rule is kept**: doctors acting by rule never start a dependency that kills when it stops [R: care needs]. **The player's own
 explicit order may** [O, card `fc-own-order`: "Yes, by explicit order only"], with its whole consequence and no net beneath it, so FC36's last
-rung, FC37 and FC40 may be designed. The owner added "Prisoners get the exception >:D"; the agent does not know which exception is meant, and
-asks (card `fc-prisoner-exception`). Until then the rows are designed for a prisoner, which every reading allows.
+rung, FC37 and FC40 may be designed. The owner added "Prisoners get the exception >:D", and said which on 24 Dec 2026
+[O, card `fc-prisoner-exception`]: "Both of these, actually: * Anyone by order; a prisoner costs less * Anyone by order; a prisoner needs no order". So:
+
+- **Anyone may be ordered**: a colonist, a guest, an ally, a leader, a prisoner. The leash on a leader (FC40) stays.
+- **A prisoner costs less**: less blame in mood, beliefs and standing than the same order on anyone else. How much less is the agent's
+  to propose in the slice that builds it [A].
+- **A prisoner needs no order**: Medical's rule does not protect prisoners, so a care rule the player sets may start one on them. What
+  that care rule looks like on screen is not designed [A].
 
 ## Generations ahead
 
@@ -348,8 +565,8 @@ lots; goods of the game's own kind stay, plain.
 | Slice | What | Rows | Waits on |
 | --- | --- | --- | --- |
 | **ms-s11** | Stepped work in the model | MS21 | A go |
-| **fc-s1** | Invented substances: the mark, the estimator, the gate step, neutroamine's molecule | FC2 to FC5 | **Three proposed molecules and the neutron step's design, for the owner's pick**; thermo and chemicals installed |
-| **fc-s2** | **The first kettle**: neutroamine from the works' own gases, with the amination bed and the chemist's batch | FC6 to FC8, FC17, FC23 | fc-s1, ms-s11; measured after it stands, not before [O] |
+| **fc-s1** | Invented substances: the mark, the estimator, the gate step, neutroamine's molecule | FC2 to FC5 | Card `fc-boron-figures`; the cage's measured figures read at their papers; a Benson method of our own, or none (thermo, chemicals and RDKit are installed, 24 Dec 2026) |
+| **fc-s2** | **The first kettle**: neutroamine from the works' own gases, with the amination bed and the chemist's batch | FC6 to FC8, FC17, FC23 | fc-s1, ms-s11, fc-s18, fc-s19, fc-s20; card `fc-yield-size`; measured after it stands, not before [O] |
 | | **Stop here and play it** | | The owner's verdict |
 | fc-s3 | Parting and purifying: mixer-settler, crystalliser and filter, campaigns; routes two and three | FC9, FC10, FC12, FC18, FC19 | Two liquid layers in the engine |
 | fc-s4 | Lots and the assay | FC13, FC14 | ms-s13; the analyser bench's AB1 |
@@ -357,15 +574,18 @@ lots; goods of the game's own kind stay, plain.
 | fc-s6 | The fermenter; penoxycyline, go-juice, wake-up | FC11, FC20, FC21 | ms-s12 |
 | fc-s7 | The real medicines, made in mass | FC22 | **On the back bench** [O, 24 Dec 2026] |
 | fc-s8 | The spine | FC26 to FC29 | fc-s4 |
-| fc-s9 | Luciferium | FC30, FC31, FC34, FC35 | fc-s8; card `fc-prisoner-exception` |
+| fc-s9 | Luciferium | FC30, FC31, FC34, FC35 | fc-s8 |
 | fc-s10 | Glitterworld medicine, and the two lines together | FC32, FC33 | fc-s9 |
 | fc-s11 | Runaways, fumes and waste | FC24, FC25 | fc-s2 |
-| fc-s12 | Dealings at home | FC36 to FC38, FC42 | fc-s4; card `fc-prisoner-exception` |
-| fc-s13 | Dealings with the world | FC39 to FC41 | The sickness measure; a person to hold; fc-s4; card `fc-prisoner-exception` |
+| fc-s12 | Dealings at home | FC36 to FC38, FC42 | fc-s4 |
+| fc-s13 | Dealings with the world | FC39 to FC41 | The sickness measure; a person to hold; fc-s4 |
 | fc-s14 | Both ways, the works as a prize, stealing a seed | FC43 to FC45 | `wi-s6`, `wi-s7` |
 | fc-s15 | The mock-up page | FC48 | A go; best before fc-s2 |
 | fc-s16 | A check of atoms; a vessel aboard; keys as world goods | FC46, FC47, FC49 | Later |
 | fc-s17 | The mech serums: a closed step each for healer and resurrector serum | FC51 | Not designed; fc-s10 |
+| fc-s18 | Nuclear steps in the engine: isotopes, the neutron, the balance of protons and neutrons, heat from nuclear masses, the share turned | FC53 to FC55, FC59 | fc-s1 |
+| fc-s19 | Neutrons of our own: heavy water three ways (the hydrogen cell's upgrade, a plant of its own, bought), the fusor, a sealed source, the research reactor tie, and the dose near them | FC57, FC58 | A go |
+| fc-s20 | Boron from the ground: borate ore in the hills and deep down, and its refining to the cage | FC60 to FC62 | Card `fc-boron-chain`; the chain read at sources |
 
 **What a next game would need:** its own vessels, rooms and pictures, and its own list of products. The estimator, the steps, the lots and
 the living quantities come as they are.
@@ -384,7 +604,8 @@ where the owner wrote words, they are quoted whole.
 | `fc-real-routes` | Real routes for Prussian blue, vitamin D and potassium iodide? | Beside today's drug lab recipes · Replace the recipes when the works is active · Leave them as they are | **Beside today's recipes, and on the back bench**: "Actually, given that, we'll put these on the backbench for now. But when we do come around to these, which we eventually will, this will be the manufacturing route for producing a mass-amount instead to balance things in the end." |
 | `fc-first-route` | Which route to neutroamine first? | From the works' own gases · From living things · From neutroaleaf | **From the works' own gases** |
 | `fc-key` | How is the key (catalyst, culture, pattern) come by? | Found, bought or earned; never researched alone · Researched, at a high cost · Both | **Both**: research gives a poor key; a found one is better |
-| `fc-own-order` | May the player's own order start a dependency that kills when it stops? | Yes, by explicit order only, with its whole consequence; doctors by rule never · Only for a prisoner, never a colonist or an ally · Never, by any route | **Yes, by explicit order only**: "Prisoners get the exception >:D". What the exception is, is asked again (card `fc-prisoner-exception`) |
+| `fc-own-order` | May the player's own order start a dependency that kills when it stops? | Yes, by explicit order only, with its whole consequence; doctors by rule never · Only for a prisoner, never a colonist or an ally · Never, by any route | **Yes, by explicit order only**: "Prisoners get the exception >:D". What the exception is was asked again, and answered (below) |
+| `fc-prisoner-exception` | On `fc-own-order` the owner wrote "Prisoners get the exception". Which is meant? | An order may start one on anyone, and on a prisoner it costs less blame · Only a prisoner may be ordered; never a colonist, guest, ally or leader · Anyone by order, and a prisoner needs no order: Medical's rule does not protect them | **The first and the third together**: "Both of these, actually: * Anyone by order; a prisoner costs less * Anyone by order; a prisoner needs no order" |
 | `fc-dark-settings` | Do the dark acts have settings? | One setting for the lot, on, since each is the player's own order · None, as pouring waste in the river · One each | **One each** |
 | `fc-cruelty` | How should cruelty weigh against the decent route? | Faster, and worse in another way · Simply better, with its consequences · Never better in any way | **Faster, and worse in another way** |
 | `fc-both-ways` | May towns deal with the player as the player may with them? | Yes, behind its own setting, off · Yes, always · No: only the player | **Yes, behind its own setting, off** |
@@ -397,25 +618,43 @@ where the owner wrote words, they are quoted whole.
 **Where the owner chose against the agent's lean**: the name and who draws the molecule; the key (both); a setting for each dark act; seed
 theft (yes, now); the mech serums (in); the first kettle (built before the cost line).
 
+**Five more, on the neutron step, answered on the Decisions page the same day**, and one asked and answered in a session:
+
+| Card | Question | Options offered | Answer [O] |
+| --- | --- | --- | --- |
+| `fc-molecule-pick` | Which of the three proposed molecules is neutroamine? | The lithium amine, if its figures can be read from published measurements, else the turned amine · The turned amine (nitrogen to carbon-14) · The heavy amine (heavy hydrogen) | **The lithium amine**: "Maybe we can include our excavator and the like, along with its diggable layer, for some interesting ore refining chemistry? The reward for the player going through all this is greatly increased production/yields." |
+| `fc-turned-share` | How much of a vial takes the nuclear step? | A small share · Every molecule: the vessel is a boiler · The heat is left out: a closed step | **A small share** |
+| `fc-neutron-source` | Where do a colony's neutrons come from? | A fusor of ours, a sealed source for a first batch, and Rimatomics' research reactor as a stronger tie · The research reactor only · A sealed source only | **A fusor, a sealed source, and the research reactor tie** |
+| `fc-heavy-water` | How is heavy water got? | An upgrade to the hydrogen cell · A building of its own · Bought only | **All three**: "All three of your suggestions ^,==,^" |
+| `fc-steering-key` | Is steering the same thing as the key? | Yes: the key is what steers · No: steering is research alone, and the key stays for handedness | **Yes, the key is what steers** |
+| (asked in a session, no card) | Which ground is the "diggable layer"? | Surface ore in the hillsides, with deep ore as a second source · The ground itself: boron-bearing soil the excavator digs · Deep ore only | **"Surface ore, with deep ore as a second source ^ ^"** (passed on by the session that asked) |
+
+**Against the lean**: heavy water (all three ways, not the upgrade alone).
+
 ### What waits now
 
 In `config/decisions.json`:
 
 | Card | Question | Options |
 | --- | --- | --- |
-| `fc-prisoner-exception` | On `fc-own-order` the owner wrote "Prisoners get the exception". Which is meant? | **An order may start one on anyone, and on a prisoner it costs less blame** · Only a prisoner may be ordered; never a colonist, guest, ally or leader · Anyone by order, and a prisoner needs no order: Medical's rule does not protect them |
+| `fc-boron-figures` | How are the lithium amine's figures found? | **Measured for the bare cage, and estimated from it for the amine and the lithium product by a named difference method** · Authored and marked so, for this one molecule · Take the turned amine after all |
+| `fc-boron-chain` | How deep is the refining of borate ore played? | **Every step a batch of its own: leach, dry, chlorinate, hydride, frame, cage, amine** · Ore to boric acid in the open, then the hydride steps as one sealed line · Ore to cage in one closed step |
+| `fc-yield-size` | How much more neutroamine does a batch give than the best other maker's? | **About three times** · About twice · About five times · About ten times |
 
-Not cards yet, and the next work on this record (slice fc-s1): **three proposed molecules with their estimated figures, for the owner to pick
-from**, and with them **the neutron step**: what the neutrons do to the amine, and where a colony gets them.
+All three are from [the neutron step](#the-neutron-step-three-molecules-to-pick-from-24-dec-2026).
 
 ## Limits and unknowns
 
 - **Everything marked [C] is unsourced** and is the agent's own: the owner is asked to correct it, and each is read at a source before use.
-- **Whether thermo and chemicals carry the estimating methods was not confirmed.** If not, the estimator is ours to write from the methods' papers.
 - **Group methods are rough**: an estimated heat of formation can be out by tens of kilojoules a mole [C]. The record's claim is honesty about
   how a figure was got, not accuracy.
-- **What neutrons do to an amine, and where a colony gets them, is not designed.** Neutrons change nuclei, not bonds [C]; the proposals must
-  say honestly which part is real and which is ours.
+- **The neutron step's rate and heat are game-ified**, and the record says where (FC59). Its nuclear reactions and their energies are from
+  the agent's memory [C], to be read at a source; the table of nuclear masses is not chosen.
+- **The lithium amine, the owner's pick, has no figures the tools can give.** Measured values for the bare cage are listed in a database
+  and not yet read; nothing is found for the amine or the lithium product (card `fc-boron-figures`).
+- **The refining chain (FC62) is from the agent's memory** [C]; which hydride makes diborane, and every condition, is to be read at a source.
+- **How common borate ore is, and what a batch yields, are authored and open.**
+- **thermo has no Benson method**, and its Joback method missed two measured cage amines by 78 and 44 kJ a mole [L].
 - **A person to hold** (FC40) does not exist in the game as we use it: no faction leader has health. It may prove too much to build.
 - **Lots on goods** are untried: how they behave in stockpiles, caravans, trade and other mods' bills is not read.
 - **Not read**: how the game's cleanliness is best turned into one figure; whether Ideology's precepts can be read for a trial on a person;
@@ -430,4 +669,10 @@ from**, and with them **the neutron step**: what the neutrons do to the amine, a
   6-aminopenicillanic acid; doxycycline's making; Prussian blue's history (Diesbach, about 1706) and its reaction; vitamin D from wool grease
   under ultraviolet light; iodine from seaweed ash (Courtois, 1811); one-handed catalysts (the 2001 Nobel Prize in Chemistry) and enzymes
   (Savile and others, Science, 2010, for sitagliptin); the US Chemical Safety Board on T2 Laboratories (2007).
+- **Read through the installed libraries on 24 Dec 2026** [L]: thermo 0.6.1 and chemicals 1.5.2 (Caleb Bell and contributors, MIT) and RDKit
+  2026.09.3 (BSD): Joback's estimates; and, through chemicals, the NIST Chemistry WebBook's heats of formation for
+  1,4-diazabicyclo[2.2.2]octane and quinuclidine. None endorses this record.
+- **Also from memory, to be read before use** [C]: the Szilard-Chalmers effect and hot-atom chemistry; muon-catalysed fusion; the three
+  neutron reactions and their energies; carbon-14's activity; heavy hydrogen in seawater; Norsk Hydro's Vemork plant and the raid of
+  1943; fusors; sealed neutron sources; heavy-water reactors on natural uranium; deuterated medicines; boron neutron capture therapy.
 - **Other authors' mods** are named for what their Defs hold in the owner's game; none endorses this record.

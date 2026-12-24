@@ -105,7 +105,7 @@ source.
 
 | | Option | What it meant |
 | --- | --- | --- |
-| **Chosen** [O] | **thermo / chemicals** (Caleb Bell; the agent's lean) | Real boiling points, vapour pressures and heats of reaction for recipes and gases; the owner installs them; licences read first. [The fine chemicals works](chemistry-fine-chemicals.md) (24 Dec 2026) would also use them to **estimate** an invented molecule's figures, if they carry the group methods: not confirmed |
+| **Chosen** [O] | **thermo / chemicals** (Caleb Bell; the agent's lean) | Real boiling points, vapour pressures and heats of reaction for recipes and gases; the owner installs them; licences read first. [The fine chemicals works](chemistry-fine-chemicals.md) (24 Dec 2026) would also use them to **estimate** an invented molecule's figures, and does so since 24 Dec 2026, with **RDKit** to read a drawn molecule: thermo's Joback method works; it has no Benson method; it cannot estimate boron compounds; and it missed two measured cage amines by 78 and 44 kJ a mole, so a measured value is used wherever chemicals holds one |
 | | Those plus Cantera | Also equilibrium and combustion figures (Cantera, BSD-3-Clause), for fires, burners and reactions |
 | | Not now | Keep the current authored values |
 
@@ -139,6 +139,7 @@ conditions attach to copies of the software, which we never ship.
 | scikit-image | [`LICENSE.txt`](https://github.com/scikit-image/scikit-image/blob/main/LICENSE.txt) | BSD-3-Clause (the scikit-image team), with a few files under BSD-2-Clause and MIT | The notice when it is redistributed; we only run it |
 | thermo | [`LICENSE.txt`](https://github.com/CalebBell/thermo/blob/master/LICENSE.txt) | MIT, © Caleb Bell | The notice in copies of the software |
 | chemicals | [`LICENSE.txt`](https://github.com/CalebBell/chemicals/blob/master/LICENSE.txt) | MIT, © Caleb Bell; its README asks, but does not require, a citation | The same; cite it where a value is used (our attribution rule asks it anyway) |
+| RDKit (added 24 Dec 2026, for [the fine chemicals works](chemistry-fine-chemicals.md)) | Its package says BSD-3-Clause; **its licence file is not read yet** | BSD-3-Clause by the installed package's own description (2026.9.3) | We only run it, on the owner's PC; the game never loads it and nothing of it is shipped |
 | Mermaid (Companion 0.154.0) | Each of the 115 packages' `license` | MIT, with d3 (ISC), DOMPurify (MPL-2.0 or Apache-2.0) and others listed in the Companion's `THIRD_PARTY_NOTICES.md` | **elkjs (EPL-2.0 or GPL-3.0) is left out of the build**: the Companion carries nothing copyleft |
 
 **Still open:**
@@ -154,7 +155,7 @@ conditions attach to copies of the software, which we never ship.
 | Step | What | Waits on |
 | --- | --- | --- |
 | 1 | Read the licence files: P.528, ft8_lib, scikit-image, thermo, chemicals | **Done 6 Dec 2026**, two points open (above) |
-| 2 | The owner installs scikit-image, thermo and chemicals (`pip install`), and gives the word to build P.528 in WSL | scikit-image **installed 7 Dec 2026** (0.26.0, on the owner's go); thermo, chemicals and P.528 still the owner's |
+| 2 | The owner installs scikit-image, thermo and chemicals (`pip install`), and gives the word to build P.528 in WSL | scikit-image **installed 7 Dec 2026** (0.26.0, on the owner's go); thermo (0.6.1), chemicals (1.5.2) and RDKit (2026.9.3) **installed 24 Dec 2026** by the owner; P.528 still the owner's |
 | 3 | SSIM in the kit's screen checks (phobos-modkit) | **Built**, kit 1.207.0 (7 Dec 2026). Measured on a 1280x720 screen of text: full-size SSIM gave a one-pixel shift 0.77 and smoothing (0.953) less than five reworded lines (0.961), so the claim above that it "ignores one-pixel shifts" did not hold. On copies a quarter the size, smoothing and brightness score 0.996 or more and every real change 0.975 or less, so it decides there at 0.99 (agent default). A whole-screen one-pixel shift still counts as a change (0.944) |
 | 4 | P.528 tables for aircraft and radar | Step 2 |
 | 5 | Mermaid, flame graphs and FTS5 search in the Companion, in that order (the owner's card, 6 Dec 2026: "Mermaid, flame, Search"), each its own version | Mermaid **built** (Companion 0.154.0); flame graphs **built** (Companion 0.155.0, kit 1.204.0); Search **built** (Companion 0.160.0, kit 1.214.0) |

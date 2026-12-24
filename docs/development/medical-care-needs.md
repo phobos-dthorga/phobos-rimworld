@@ -239,7 +239,9 @@ above their floors. Added:
 2. **Never start a dependency that kills when it stops** (luciferium and its kin). Someone already dependent is the game's own
    schedule to keep supplied; we never begin one. **This covers what doctors do by rule.** A player's own explicit order may begin one
    (the owner, 24 Dec 2026, by card `fc-own-order` of [the fine chemicals works](chemistry-fine-chemicals.md)), with its whole
-   consequence; that order is that record's design, not built.
+   consequence; that order is that record's design, not built. **Prisoners are outside this rule's protection where the player's own
+   care rule says so** (the owner, 24 Dec 2026, card `fc-prisoner-exception`: "Anyone by order; a prisoner needs no order"): a care rule
+   the player sets may begin one on a prisoner, which is that record's design too, and not built. As built today the rule protects everyone.
 3. **A reserve.** Prevention and before-exposure needs may not take an item below the number the player keeps back, so they cannot
    empty the shelf before an emergency; treatment may use the last one (the owner's card 3).
 4. **Rare items are kept for saving a life.** An item worth 300 silver or more (triage's own mark) is given only for a

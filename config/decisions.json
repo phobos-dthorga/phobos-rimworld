@@ -2,33 +2,92 @@
  "schemaVersion": 1,
  "decisions": [
   {
-   "id": "fc-prisoner-exception",
-   "question": "On the card about your own order starting a dependency that kills when it stops (luciferium), you chose \"Yes, by explicit order only\" and wrote \"Prisoners get the exception\". Which did you mean?",
+   "id": "fc-boron-figures",
+   "question": "You picked the lithium amine. Our tools can give no figures for a boron cage. How should its figures be found?",
    "options": [
     {
-     "id": "anyone-prisoner-lighter",
-     "label": "Anyone by order; a prisoner costs less",
-     "detail": "Your order may start one on a colonist, guest, ally, leader or prisoner; on a prisoner it brings less blame (mood, beliefs, standing) than on the others"
+     "id": "measured-then-estimated",
+     "label": "Measured for the cage, estimated for the rest",
+     "detail": "Read the bare cage's measured heat of formation at its papers; work out the amine and the lithium product from it by a named difference method, and say how far that method misses on measured relatives"
     },
     {
-     "id": "prisoners-only",
-     "label": "Only a prisoner may be ordered",
-     "detail": "Never a colonist, guest, ally or leader, even by order; the leash on a faction's leader is then dropped"
+     "id": "authored",
+     "label": "Authored, and marked so",
+     "detail": "Quicker, for this one molecule only; it goes against your answer that figures are estimated by named methods"
     },
     {
-     "id": "prisoner-no-order",
-     "label": "Anyone by order; a prisoner needs no order",
-     "detail": "Medical's rule does not protect prisoners: a care rule you set may start one on them without a separate order each time"
+     "id": "turned",
+     "label": "Take the turned amine after all",
+     "detail": "Wholly measured; every vial faintly radioactive; boron from the ground is then dropped"
     }
    ],
-   "lean": "anyone-prisoner-lighter",
-   "why": "You chose the first answer and not \"Only for a prisoner\", and the game already weighs harm to prisoners more lightly; but your words could mean any of the three",
+   "lean": "measured-then-estimated",
+   "why": "It keeps your pick and your answer on estimates both; a database lists measured values for the bare cage, not yet read",
    "from": "docs/development/chemistry-fine-chemicals.md",
    "asked": "2026-12-24",
    "slices": [
-    "fc-s9",
-    "fc-s12",
-    "fc-s13"
+    "fc-s1"
+   ]
+  },
+  {
+   "id": "fc-boron-chain",
+   "question": "Borate ore is refined to the boron cage in about seven real steps, the middle ones dangerous (boron hydrides burn in air). How deep should the player go?",
+   "options": [
+    {
+     "id": "every-step",
+     "label": "Every step a batch of its own",
+     "detail": "Leach with acid, dry, chlorinate, make the hydride, build the frame, close the cage, add the amine. The most to play and the most to build; the first kettle comes later"
+    },
+    {
+     "id": "sealed-line",
+     "label": "Ore to boric acid, then one sealed line",
+     "detail": "The mine's end is played in the open; the dangerous hydride steps are one building with its own hazards"
+    },
+    {
+     "id": "one-step",
+     "label": "Ore to cage in one closed step",
+     "detail": "The quickest to a first kettle; little refining chemistry to play"
+    }
+   ],
+   "lean": "every-step",
+   "why": "You asked for interesting ore refining chemistry, and rewarded the long way with yield",
+   "from": "docs/development/chemistry-fine-chemicals.md",
+   "asked": "2026-12-24",
+   "slices": [
+    "fc-s20"
+   ]
+  },
+  {
+   "id": "fc-yield-size",
+   "question": "You said the reward for the long route is greatly increased yield. How much more neutroamine should a batch give than the best other maker's (another mod gives 6 in about 5,000 ticks)?",
+   "options": [
+    {
+     "id": "three",
+     "label": "About three times",
+     "detail": "Clearly worth the works, without making every other route pointless"
+    },
+    {
+     "id": "two",
+     "label": "About twice",
+     "detail": "A modest reward"
+    },
+    {
+     "id": "five",
+     "label": "About five times",
+     "detail": "The works ends the need for any other route"
+    },
+    {
+     "id": "ten",
+     "label": "About ten times",
+     "detail": "Neutroamine stops being scarce at all; its price in trade would need a look"
+    }
+   ],
+   "lean": "three",
+   "why": "A round figure to start from; it is authored and set again once the first kettle is played",
+   "from": "docs/development/chemistry-fine-chemicals.md",
+   "asked": "2026-12-24",
+   "slices": [
+    "fc-s2"
    ]
   }
  ]
