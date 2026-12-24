@@ -9,11 +9,11 @@
     {
       "id": "ll-s1",
       "name": "The trailer: a held machine on a tri-axle tag trailer, driven on and off, chained, drawn on its deck, weighed as the hitch weighs; towed vehicles tell other mods they moved",
-      "touches": ["src/PhobosFramework.Vehicles/Hitch/", "src/PhobosFramework.Vehicles/Hold/", "src/PhobosFramework.Vehicles/Sling/SlingDrawing.cs", "mods/PhobosVehicles/Defs/Phobos/Vehicles/LowLoader/", "mods/PhobosVehicles/Textures/"],
+      "touches": ["src/PhobosFramework.Vehicles/Hitch/", "src/PhobosFramework.Vehicles/Hold/", "src/PhobosFramework.Vehicles/Sling/SlingDrawing.cs", "src/PhobosFramework.Vehicles/Dig/CompPhobosToolArm.cs", "src/PhobosFramework.Vehicles/Systems/CompPhobosNodeLooks.cs", "src/PhobosFramework.Vehicles/Systems/CompPhobosSetUp.cs", "src/PhobosFramework.Vehicles/Service/FleetService.cs", "mods/PhobosVehicles/Defs/Phobos/Vehicles/LowLoader/", "mods/PhobosVehicles/Textures/"],
       "state": "firm",
       "go": "waits",
       "waits": ["the trailer's picture, a paid pick"],
-      "rows": ["LL1-LL12"]
+      "rows": ["LL1-LL12", "LL17-LL26"]
     },
     {
       "id": "ll-s2",
