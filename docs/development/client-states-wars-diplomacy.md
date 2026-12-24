@@ -1365,3 +1365,5 @@ Each slice waits for the owner's word.
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X20: orders to client states from any desk on the data network; in a war, a cut cable or a taken desk matters.
 
 **Linked from [keeping the F-35B](vehicle-f35b-keeping.md)** (23 Dec 2026, design only): JK19, JK21 and JK22: a jet is bought before one can be built (the owner's answer of 23 Dec 2026), from a close ally for less or an arms dealer for more (JK23, card `f35-seller`, the same day), and a seller may later hold back spares; CS9's landing field is a forward base (JT26); overflight by a jet nobody can see is left to row JT28.
+
+**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): a dependency part beside loyalty, trust ledger entries, a sickness call, and stimulants for levies. Nothing here changes until that record's cards are answered.

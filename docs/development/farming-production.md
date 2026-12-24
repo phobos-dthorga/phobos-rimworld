@@ -159,3 +159,5 @@ Answered by card on 3 Dec 2026. The agent's lean is first in each row.
 - **Canola Council of Canada**, ["Processing canola"](https://canolacouncil.org/about-canola/processing/): pressing, and the expeller's richer meal.
 - **Pennsylvania State University**, EGEE 439, ["The reaction of biodiesel: transesterification"](https://courses.ems.psu.edu/egee439/book/export/html/684).
 - **Wikipedia** (secondary), [Sugar beet](https://en.wikipedia.org/wiki/Sugar_beet), [Soap](https://en.wikipedia.org/wiki/Soap).
+
+**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): wool grease, sugar and bran as feeds for the works. Nothing here changes until that record's cards are answered.

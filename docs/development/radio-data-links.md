@@ -1746,3 +1746,5 @@ inference, simplified models and authored figures are marked as such where they 
 for the East–West route; a title for the ITU's recommendation on designing line-of-sight links.
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): RMD1 and RMD16: what crosses the way out is a DL2 transfer, and the way-finder gives `DataWays` an end with no map.
+
+**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): a joint research result that is a thing, not research points (DL75; card fc-culture-result). Nothing here changes until that record's cards are answered.

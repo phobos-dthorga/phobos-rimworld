@@ -1,4 +1,453 @@
 {
-  "schemaVersion": 1,
-  "decisions": []
+ "schemaVersion": 1,
+ "decisions": [
+  {
+   "id": "fc-name",
+   "question": "What does \"neutroamine\" mean in the world of the game?",
+   "options": [
+    {
+     "id": "free-base",
+     "label": "The neutral form of an amine",
+     "detail": "An amine is a salt in water or its neutral form in oil; neutroamine is the neutral one, a liquid that keeps in a vial"
+    },
+    {
+     "id": "scaffold",
+     "label": "A neutral scaffold",
+     "detail": "One building block for many medicines, as one real compound is for the penicillins"
+    },
+    {
+     "id": "carrier",
+     "label": "A carrier",
+     "detail": "It gets other drugs into the body"
+    }
+   ],
+   "lean": "free-base",
+   "why": "It fits the name, the picture of a vial, and gives the mixer-settler its chemistry",
+   "from": "docs/development/chemistry-fine-chemicals.md",
+   "asked": "2026-12-24",
+   "slices": [
+    "fc-s1"
+   ]
+  },
+  {
+   "id": "fc-molecule",
+   "question": "Who draws neutroamine's molecule? It is fixed for good before the first Def, since saves hold it by the mole.",
+   "options": [
+    {
+     "id": "owner",
+     "label": "I draw it",
+     "detail": "You are the chemist: you give the structure and the agent works out its figures"
+    },
+    {
+     "id": "pick",
+     "label": "Propose three, I pick",
+     "detail": "The agent draws three candidates with their figures and you choose or change one"
+    },
+    {
+     "id": "agent",
+     "label": "The agent draws it",
+     "detail": "The agent chooses and you may veto"
+    }
+   ],
+   "lean": "owner",
+   "why": "The owner is a chemist and the molecule cannot be changed later",
+   "from": "docs/development/chemistry-fine-chemicals.md",
+   "asked": "2026-12-24",
+   "slices": [
+    "fc-s1"
+   ]
+  },
+  {
+   "id": "fc-estimates",
+   "question": "How should an invented molecule get its heat, entropy and heat capacity figures?",
+   "options": [
+    {
+     "id": "estimated",
+     "label": "Estimated by named methods",
+     "detail": "Benson's and Joback's group methods through a kit tool, with a gate step that refuses a Def whose figures differ"
+    },
+    {
+     "id": "authored",
+     "label": "Authored by hand",
+     "detail": "Typed by the agent and marked authored"
+    },
+    {
+     "id": "fixed",
+     "label": "No figures",
+     "detail": "A fixed recipe outside the reaction engine, as an ordinary bench bill"
+    }
+   ],
+   "lean": "estimated",
+   "why": "It is what real engineers do for an unmeasured compound, and the engine then needs no special case",
+   "from": "docs/development/chemistry-fine-chemicals.md",
+   "asked": "2026-12-24",
+   "slices": [
+    "fc-s1"
+   ]
+  },
+  {
+   "id": "fc-lots",
+   "question": "Which goods should remember the batch they came from? Goods of different batches do not stack together.",
+   "options": [
+    {
+     "id": "high-end",
+     "label": "Only our own high-end goods",
+     "detail": "Cultures, seeds and the potent medicines; the game's neutroamine stays plain, so stacks, pipes and other mods' bills are untouched"
+    },
+    {
+     "id": "all",
+     "label": "Everything the works makes",
+     "detail": "Neutroamine too; stockpiles fill with separate stacks and piped neutroamine loses its batch"
+    },
+    {
+     "id": "none",
+     "label": "Nothing",
+     "detail": "No batch identity; then no bad batch can exist and mail's batch certificates have nothing to stand on"
+    }
+   ],
+   "lean": "high-end",
+   "why": "It keeps the game's own goods as they are and still lets a fault be traced where it matters",
+   "from": "docs/development/chemistry-fine-chemicals.md",
+   "asked": "2026-12-24",
+   "slices": [
+    "fc-s4",
+    "ms-s13"
+   ]
+  },
+  {
+   "id": "fc-real-routes",
+   "question": "Prussian blue, vitamin D tablets and potassium iodide have real routes. Prussian blue's recipe (steel and neutroamine) was your choice of 22 Nov 2026. What should the works do?",
+   "options": [
+    {
+     "id": "beside",
+     "label": "A real route beside today's recipes",
+     "detail": "The drug lab recipes stay; the works offers the real chemistry as a second way"
+    },
+    {
+     "id": "replace",
+     "label": "Replace the recipes when the works is active",
+     "detail": "With D'thorga Chemistry active the drug lab recipes go and only the real route makes them"
+    },
+    {
+     "id": "leave",
+     "label": "Leave them as they are",
+     "detail": "No real route; the works makes only invented things"
+    }
+   ],
+   "lean": "beside",
+   "why": "Nobody loses a recipe they use, and your earlier choice stands",
+   "from": "docs/development/chemistry-fine-chemicals.md",
+   "asked": "2026-12-24",
+   "slices": [
+    "fc-s7"
+   ]
+  },
+  {
+   "id": "fc-first-route",
+   "question": "Which route to neutroamine should be built first?",
+   "options": [
+    {
+     "id": "works",
+     "label": "From the works' own gases",
+     "detail": "Carbon dioxide, hydrogen and ammonia: limestone, air and water again; needs no other mod and no farm"
+    },
+    {
+     "id": "living",
+     "label": "From living things",
+     "detail": "Meat or grain in a fermenter; cheap and slow"
+    },
+    {
+     "id": "leaf",
+     "label": "From neutroaleaf",
+     "detail": "Acid and base extraction; only with Farmable Neutroamine active"
+    }
+   ],
+   "lean": "works",
+   "why": "It stands on what D'thorga Chemistry already makes and needs the fewest new vessels",
+   "from": "docs/development/chemistry-fine-chemicals.md",
+   "asked": "2026-12-24",
+   "slices": [
+    "fc-s2"
+   ]
+  },
+  {
+   "id": "fc-key",
+   "question": "The works can make both mirror forms of a medicine; making only the right one needs a key (a rare catalyst, a culture, a pattern). How is a key come by?",
+   "options": [
+    {
+     "id": "found",
+     "label": "Found, bought or earned",
+     "detail": "In an old works, from an exotic trader, or by joint research with a town; never by research alone"
+    },
+    {
+     "id": "researched",
+     "label": "Researched",
+     "detail": "At a high cost at the colony's own bench"
+    },
+    {
+     "id": "both",
+     "label": "Both",
+     "detail": "Research gives a poor key; a found one is better"
+    }
+   ],
+   "lean": "found",
+   "why": "It explains why no rim colony makes these things, and gives a reason to travel",
+   "from": "docs/development/chemistry-fine-chemicals.md",
+   "asked": "2026-12-24",
+   "slices": [
+    "fc-s5"
+   ]
+  },
+  {
+   "id": "fc-own-order",
+   "question": "Medical's rule that doctors never start a dependency that kills when it stops (luciferium) covers automatic dosing. May the player's own order start one, on a prisoner, a host or a leader?",
+   "options": [
+    {
+     "id": "order",
+     "label": "Yes, by explicit order only",
+     "detail": "With its whole consequence and no net beneath it; doctors acting by rule still never do"
+    },
+    {
+     "id": "prisoner",
+     "label": "Only for a prisoner",
+     "detail": "Never a colonist, a guest or an ally"
+    },
+    {
+     "id": "never",
+     "label": "Never, by any route",
+     "detail": "The trial on a person, the living host and the leash are dropped"
+    }
+   ],
+   "lean": "order",
+   "why": "The game already lets the player order worse, and you asked for the dark side; but this one is yours alone to say",
+   "from": "docs/development/chemistry-fine-chemicals.md",
+   "asked": "2026-12-24",
+   "slices": [
+    "fc-s9",
+    "fc-s12",
+    "fc-s13"
+   ]
+  },
+  {
+   "id": "fc-dark-settings",
+   "question": "Should the dark dealings (a trial on a person, a living host, the leash, a spoiled batch sold) have settings of their own?",
+   "options": [
+    {
+     "id": "one",
+     "label": "One setting for the lot, on",
+     "detail": "Each is the player's own order, so it starts on; one switch removes the orders for those who want none of it"
+    },
+    {
+     "id": "none",
+     "label": "No setting",
+     "detail": "As pouring waste in the river: it only ever happens when ordered"
+    },
+    {
+     "id": "each",
+     "label": "One each",
+     "detail": "A switch for every act"
+    }
+   ],
+   "lean": "one",
+   "why": "A player's own order needs no protection from itself, but some players will want the buttons gone",
+   "from": "docs/development/chemistry-fine-chemicals.md",
+   "asked": "2026-12-24",
+   "slices": [
+    "fc-s12",
+    "fc-s13"
+   ]
+  },
+  {
+   "id": "fc-cruelty",
+   "question": "How should a cruel route weigh against the decent one?",
+   "options": [
+    {
+     "id": "faster",
+     "label": "Faster, and worse in another way",
+     "detail": "It wins on time and loses on mood, beliefs, standing or what can be found out, so it stays a choice"
+    },
+    {
+     "id": "better",
+     "label": "Simply better",
+     "detail": "Stronger in every measure, and paid for only by its consequences"
+    },
+    {
+     "id": "never",
+     "label": "Never better",
+     "detail": "The dark routes exist but gain nothing a decent one cannot"
+    }
+   ],
+   "lean": "faster",
+   "why": "If cruelty wins on every count it stops being a choice; if it wins on none nobody is tempted",
+   "from": "docs/development/chemistry-fine-chemicals.md",
+   "asked": "2026-12-24",
+   "slices": [
+    "fc-s12"
+   ]
+  },
+  {
+   "id": "fc-both-ways",
+   "question": "May towns with an apothecary or a chemical works deal with you as you may with them: sell you a drifted batch, withhold a cure, leash one of your people?",
+   "options": [
+    {
+     "id": "setting-off",
+     "label": "Yes, behind its own setting, off",
+     "detail": "High risk: bought medicine can no longer be trusted unread, so you choose it"
+    },
+    {
+     "id": "always",
+     "label": "Yes, always",
+     "detail": "The world answers in kind from the start"
+    },
+    {
+     "id": "no",
+     "label": "No",
+     "detail": "Only the player has these dealings"
+    }
+   ],
+   "lean": "setting-off",
+   "why": "You asked for an edge over enemies and allies; a world that never answers makes it one-sided, but the risk is high",
+   "from": "docs/development/chemistry-fine-chemicals.md",
+   "asked": "2026-12-24",
+   "slices": [
+    "fc-s14"
+   ]
+  },
+  {
+   "id": "fc-seed-theft",
+   "question": "May a caravan steal a culture or a key from another town's works? Your earlier answer was that a caravan at a place may see and trade.",
+   "options": [
+    {
+     "id": "later",
+     "label": "Not yet",
+     "detail": "Recorded for world industry's visits slice, and asked again there"
+    },
+    {
+     "id": "yes",
+     "label": "Yes",
+     "detail": "Designed with this record's dealings"
+    },
+    {
+     "id": "never",
+     "label": "Never",
+     "detail": "Keys are only found, bought or earned"
+    }
+   ],
+   "lean": "later",
+   "why": "It goes past an answer you have already given, so it should wait for the slice that builds visits",
+   "from": "docs/development/chemistry-fine-chemicals.md",
+   "asked": "2026-12-24",
+   "slices": [
+    "fc-s14"
+   ]
+  },
+  {
+   "id": "fc-culture-result",
+   "question": "Joint research with a town gives research points today, and nothing is traded. May it also give a thing: a culture, a key or a pattern?",
+   "options": [
+    {
+     "id": "given",
+     "label": "Yes, as a new kind of result",
+     "detail": "Given at the end of a project, not bought; the first result that is not research points"
+    },
+    {
+     "id": "points",
+     "label": "Only research points",
+     "detail": "As today; keys come from ruins and traders"
+    },
+    {
+     "id": "bought",
+     "label": "Only bought",
+     "detail": "A town sells one once the project is done"
+    }
+   ],
+   "lean": "given",
+   "why": "It gives towns a part in the story without turning research into a shop",
+   "from": "docs/development/chemistry-fine-chemicals.md",
+   "asked": "2026-12-24",
+   "slices": [
+    "fc-s5"
+   ]
+  },
+  {
+   "id": "fc-tier-three",
+   "question": "Which things of physics we do not have should the works ever make? Each gets a closed step: a seed multiplied or a pattern followed, never explained.",
+   "options": [
+    {
+     "id": "two",
+     "label": "Luciferium and glitterworld medicine",
+     "detail": "The two you named; each with one unique heart"
+    },
+    {
+     "id": "serums",
+     "label": "Those and the mech serums",
+     "detail": "Healer and resurrector serums too"
+    },
+    {
+     "id": "none",
+     "label": "None",
+     "detail": "Invented molecules only"
+    }
+   ],
+   "lean": "two",
+   "why": "Two hearts can play off each other; the serums are archotech and no honest step reaches them",
+   "from": "docs/development/chemistry-fine-chemicals.md",
+   "asked": "2026-12-24",
+   "slices": [
+    "fc-s9",
+    "fc-s10"
+   ]
+  },
+  {
+   "id": "fc-wait-cost",
+   "question": "Should the first kettle wait for the machine model's cost line, which needs your timing run (dev mode: Machines: reset timing, about a day of play, Machines: timing report)?",
+   "options": [
+    {
+     "id": "wait",
+     "label": "Yes, wait for the timing run",
+     "detail": "The model's cost is unmeasured for works, and its vehicle side ran at four times its budget on 10 Dec"
+    },
+    {
+     "id": "build",
+     "label": "Build it, measure after",
+     "detail": "The kettle is one more machine; measure once it stands"
+    }
+   ],
+   "lean": "wait",
+   "why": "Building more on a model before its cost is known is how a budget is broken",
+   "from": "docs/development/chemistry-fine-chemicals.md",
+   "asked": "2026-12-24",
+   "slices": [
+    "fc-s2"
+   ]
+  },
+  {
+   "id": "fc-model-slices",
+   "question": "You asked about merging the one systems model for vehicles and buildings into this. Where should the model's new needs (stepped work, a living quantity, lots) live?",
+   "options": [
+    {
+     "id": "model",
+     "label": "In the model's own record and list",
+     "detail": "New slices ms-s11 to ms-s13 there; the works is built on them, and vehicles or boats can use them later"
+    },
+    {
+     "id": "fold",
+     "label": "Folded into this record",
+     "detail": "The model's record and its open slices move under the works"
+    },
+    {
+     "id": "beside",
+     "label": "In the reaction engine alone",
+     "detail": "Batch work added to Chemistry's plant code, beside the model"
+    }
+   ],
+   "lean": "model",
+   "why": "The model serves vehicles, computers and the submarine too, and its slice ids are never reused",
+   "from": "docs/development/chemistry-fine-chemicals.md",
+   "asked": "2026-12-24",
+   "slices": [
+    "ms-s11"
+   ]
+  }
+ ]
 }

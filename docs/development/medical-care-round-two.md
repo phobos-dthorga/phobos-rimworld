@@ -108,7 +108,7 @@ and immunity never ends.
 | Viral | Flu, animal flu, necroa, scaria infection, developing scaria | Biological Warfare classes flu, necroa and scaria as viruses |
 | Protozoan | Malaria, sleeping sickness | Both are protozoa (*Plasmodium*, *Trypanosoma*); Biological Warfare calls them parasites |
 | Worms | Gut worms, muscle parasites, exoworm infestation | Helminths, or their like from another world |
-| Mechanites | Fibrous mechanites, sensory mechanites | Machines, not germs: no drug chemistry touches them |
+| Mechanites | Fibrous mechanites, sensory mechanites | Machines, not germs: no drug chemistry touches them ([the fine chemicals works](chemistry-fine-chemicals.md) keeps to this: its luciferium culture is machines copying themselves, a closed step, design only) |
 | None | Abasia, blood rot, organ decay, infant illness | No cause the Defs name |
 
 ## The slices

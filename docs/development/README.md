@@ -219,7 +219,8 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 
 ## New ground
 
-- [D'thorga Chemistry](chemistry.md) (3 Dec 2026): lime and urea, plumes in the ground, clean-up, CH1 to CH39. Slice 1 built (0.1.0), untested.
+- [D'thorga Chemistry](chemistry.md) (3 Dec 2026): lime and urea, plumes in the ground, clean-up, CH1 to CH39. Slice 1 built (0.1.0); later slices wait.
+- [The fine chemicals works](chemistry-fine-chemicals.md) (24 Dec 2026): neutroamine, the medicines and dealings with them, FC1 to FC50. Design only.
 - [Fractional distillation](fractional-distillation.md) (13 Dec 2026): crude oil's cuts for rocket fuel, gas, asphalt and hydrogen. FD1 to FD4 built.
 - [The tank farm](tank-farm.md) (16 Dec 2026): Chemistry's tanks, cold sphere and bulk silo. TF1 to TF8 built; plants join pipes at any edge.
 - [Building systems](building-systems.md) (3 Dec 2026): works with parts, heat and real reactions. Built (Framework 0.438.0), untested.

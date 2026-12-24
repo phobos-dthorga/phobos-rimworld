@@ -1197,3 +1197,5 @@ python scripts/query-defs.py show CBF_Plan_Metropolis
 python scripts/query-patches.py who "SettlementDefeatUtility.IsDefeated"
 grep -rn "SettlementRadios\." src --include=*.cs
 ```
+
+**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): a town's sickness as a kept fact, remembered. Nothing here changes until that record's cards are answered.

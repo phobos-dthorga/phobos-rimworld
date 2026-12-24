@@ -1,7 +1,7 @@
 # D'thorga Chemistry: making things, and living with it (3 Dec 2026)
 
-**Status (4 Dec 2026):** slice 1 is built, as D'thorga Chemistry 0.1.0 (CH1 to CH8, and six upgrades of CH9). Not installed yet and not tested in game. How the buildings work is in
-[building systems](building-systems.md). Later slices each wait for the owner's word.
+**Status (24 Dec 2026):** slice 1 is built, as D'thorga Chemistry 0.1.0 (CH1 to CH8, and six upgrades of CH9); the mod has since reached 0.27.0, and what those versions built is in its changelog, [the tank farm](tank-farm.md) and [fractional distillation](fractional-distillation.md). How the buildings work is in
+[building systems](building-systems.md). Slices 2 to 5 here each wait for the owner's word. [The fine chemicals works](chemistry-fine-chemicals.md) (24 Dec 2026) is a further part, a record of its own with its cards waiting: neutroamine and the medicines.
 
 **The owner's words**, 3 Dec 2026, on the agent's suggestion: "Oooh, and we could have the tie-in of Chemistry with our Farming, at least, for
 the start? Yes, write the design record for D'thorga Chemistry please! ^ ^" The mod itself has been planned since 11 Nov 2026, when the parts
@@ -33,7 +33,7 @@ chemist, to check**.
 | --- | --- | --- |
 | **No ammonia, nitrate, acid, lime or fertiliser item** | The owner's 389 active mods, all item Defs [Defs]. The one fertiliser is Dubs Bad Hygiene's **biosolids** | The ground is clear. Dubs' biosolids stay a fertiliser of their own |
 | **Potash, soda ash, glass sand, plastic film** | D'thorga Framework's glass chain [Defs] | Potash is already the **K** of N, P and K. Lime was left "for later" there by the owner; this is the later |
-| **Oil, plastics, neutroamine, explosive for shells** | Rimefeller (updated 22 Oct 2026, 1.7) | It owns oil. We take its products as feeds and never refine crude |
+| **Oil, plastics, neutroamine, explosive for shells** | Rimefeller (updated 22 Oct 2026, 1.7) | It owns oil. We take its products as feeds and never refine crude (as written on 3 Dec 2026; since then [fractional distillation](fractional-distillation.md) gave us a crude column where Rimefeller is active, and [the fine chemicals works](chemistry-fine-chemicals.md) proposes a neutroamine route of our own beside its refiner) |
 | **Deepchem and chemfuel pipes** | Vanilla Chemfuel Expanded (14 Oct 2026, 1.7) | Chemfuel is a feed |
 | **Polluted ground, yes or no for each cell**, and pumps that clean it | The game's Biotech DLC; Vanilla Recycling Expanded's faster pumps [code, Defs] | That is the **surface**. Ours is what is **under** it. They never double up (CH22) |
 | **Wells with a pollution figure** | Dubs Bad Hygiene: each well adds up the pollution in its reach every 1,500 ticks, and past 50 its water counts as contaminated (`CompBaseWell`, `SanitationUtil.PollutionInCell`) [code] | One figure to add to: our plume joins the sum, and Dubs' own sickness, alert and water treatment do the rest |
@@ -203,7 +203,7 @@ flowchart LR
 | CH13 | **Nitric acid and ammonium nitrate** | Ammonia burned over a catalyst → nitric acid → a stronger fertiliser, and a store that can go up in a fire | **High risk, its setting starts off** (CH18) |
 | CH14 | **Weed killer and blight treatment** | For Farming's [sprayer](farming-machines.md), which is designed and waits | The sprayer |
 | CH15 | **Soap, methanol, biodiesel** | With the [farm's press and mill](farming-production.md): oil and potash lye → soap and glycerol; oil and methanol → biodiesel and glycerol | The oil press |
-| CH16 | **Catalysts as goods** | Iron, vanadium, platinum, mined or salvaged: rare, recoverable, worth stealing | CH6 in play first |
+| CH16 | **Catalysts as goods** | Iron, vanadium, platinum, mined or salvaged: rare, recoverable, worth stealing. [The fine chemicals works](chemistry-fine-chemicals.md) proposes one more kind: a key that makes one mirror form of a medicine (its FC16) | CH6 in play first |
 
 ## Part two: when it goes wrong
 
@@ -368,6 +368,7 @@ paddocks keep what was already spread.
 | **4. Acid and phosphate** | Sulphur, sulphuric acid, superphosphate | CH11, CH12 | Finishes N, P and K |
 | **5. The world** | The river, old works, lost processes, water contracts | CH34 to CH37 | Wants the rest beneath it |
 | Later | Ammonium nitrate, sprays, soap and biodiesel, catalysts | CH13 to CH16, CH18 | Each on the owner's word |
+| Its own record | **The fine chemicals works**: neutroamine, the medicines, and dealings with them | [FC1 to FC50](chemistry-fine-chemicals.md), slices `fc-s1` to `fc-s16` | Design only (24 Dec 2026); its cards wait. It builds on CH16, CH34 (an order with its whole consequence) and CH36 (a lost process found) |
 
 **Inside slice 1**, built in this order and installed as one [A]: the reaction sums (**done**); then [building systems' order of work](building-systems.md#an-order-of-work),
 which ends with the five buildings; the goods, Farming's care steps and the chemist beside it. **Until slice 3 brings leaks**, emptying a run indoors only wastes the gas.

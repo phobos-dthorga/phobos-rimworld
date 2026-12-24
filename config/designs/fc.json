@@ -1,0 +1,236 @@
+{
+ "schemaVersion": 1,
+ "project": {
+  "id": "fc",
+  "title": "The fine chemicals works",
+  "records": [
+   "docs/development/chemistry-fine-chemicals.md"
+  ],
+  "since": {
+   "PhobosChemistry": "0.28.0",
+   "PhobosFramework": "0.884.0",
+   "PhobosMedical": "0.57.0"
+  }
+ },
+ "slices": [
+  {
+   "id": "fc-s1",
+   "name": "Invented substances: the mark on a substance, the estimator in the kit, the gate step that holds the two together, and neutroamine's molecule",
+   "touches": [
+    "src/PhobosFramework/Plants/",
+    "src/PhobosFramework/Rules/",
+    "mods/PhobosChemistry/Common/Defs/",
+    "record: docs/development/chemistry-fine-chemicals.md"
+   ],
+   "state": "firm",
+   "go": "waits",
+   "waits": [
+    "thermo and chemicals installed by the owner, or the estimator written from the methods' papers"
+   ],
+   "rows": [
+    "FC2-FC5"
+   ]
+  },
+  {
+   "id": "fc-s2",
+   "name": "The first kettle: neutroamine from the works' own gases, with the amination bed and the chemist's batch; then stop and play it",
+   "touches": [
+    "mods/PhobosChemistry/Common/Defs/",
+    "src/PhobosFramework/Plants/",
+    "config/trade-stock.json",
+    "record: docs/development/chemistry-fine-chemicals.md"
+   ],
+   "state": "firm",
+   "go": "waits",
+   "after": [
+    "fc-s1",
+    "ms-s11",
+    "ms-s6"
+   ],
+   "waits": [
+    "paid pictures for the kettle and the amination bed, a card each"
+   ],
+   "rows": [
+    "FC6-FC8",
+    "FC17",
+    "FC23"
+   ]
+  },
+  {
+   "id": "fc-s3",
+   "name": "Parting and purifying: the mixer-settler with two liquid layers, the crystalliser and filter, campaigns and cleaning, and the routes from living things and from neutroaleaf",
+   "state": "sketch",
+   "after": [
+    "fc-s2"
+   ],
+   "rows": [
+    "FC9",
+    "FC10",
+    "FC12",
+    "FC18",
+    "FC19"
+   ]
+  },
+  {
+   "id": "fc-s4",
+   "name": "Lots and the assay: what a batch became, kept on our own high-end goods, and a sample read at the analyser bench",
+   "state": "sketch",
+   "after": [
+    "ms-s13"
+   ],
+   "waits": [
+    "the analyser bench's AB1 (docs/development/analyser-bench.md), which is on no list yet"
+   ],
+   "rows": [
+    "FC13",
+    "FC14"
+   ]
+  },
+  {
+   "id": "fc-s5",
+   "name": "Handedness and the key: half the make the wrong hand, and a catalyst or culture that is found, bought or earned",
+   "state": "sketch",
+   "after": [
+    "fc-s3"
+   ],
+   "rows": [
+    "FC15",
+    "FC16"
+   ]
+  },
+  {
+   "id": "fc-s6",
+   "name": "The fermenter, and penoxycyline, go-juice and wake-up",
+   "state": "sketch",
+   "after": [
+    "ms-s12",
+    "fc-s3"
+   ],
+   "rows": [
+    "FC11",
+    "FC20",
+    "FC21"
+   ]
+  },
+  {
+   "id": "fc-s7",
+   "name": "The real medicines beside today's recipes: Prussian blue, vitamin D, potassium iodide",
+   "state": "sketch",
+   "after": [
+    "fc-s3"
+   ],
+   "rows": [
+    "FC22"
+   ]
+  },
+  {
+   "id": "fc-s8",
+   "name": "The spine for potent medicines: clean room, broth kitchen, sterile filling, cold store",
+   "state": "sketch",
+   "after": [
+    "fc-s4"
+   ],
+   "rows": [
+    "FC26-FC29"
+   ]
+  },
+  {
+   "id": "fc-s9",
+   "name": "Luciferium: a mechanite culture from a seed dose, its lineage and drift, stray mechanites and an escape, behind its setting, off",
+   "state": "sketch",
+   "after": [
+    "fc-s8",
+    "ms-s12"
+   ],
+   "rows": [
+    "FC30",
+    "FC31",
+    "FC34",
+    "FC35"
+   ]
+  },
+  {
+   "id": "fc-s10",
+   "name": "Glitterworld medicine's template assembler, and the two lines feeding each other",
+   "state": "sketch",
+   "after": [
+    "fc-s9"
+   ],
+   "rows": [
+    "FC32",
+    "FC33"
+   ]
+  },
+  {
+   "id": "fc-s11",
+   "name": "What goes wrong: a runaway batch behind its setting, off; solvent, fumes and waste",
+   "state": "sketch",
+   "after": [
+    "fc-s2"
+   ],
+   "rows": [
+    "FC24",
+    "FC25"
+   ]
+  },
+  {
+   "id": "fc-s12",
+   "name": "Dealings at home: the trial ladder, a living host, stimulants as policy, witnesses",
+   "state": "sketch",
+   "after": [
+    "fc-s4"
+   ],
+   "rows": [
+    "FC36-FC38",
+    "FC42"
+   ]
+  },
+  {
+   "id": "fc-s13",
+   "name": "Dealings with the world: the cure withheld, the leash, the spoiled batch",
+   "state": "sketch",
+   "after": [
+    "fc-s4"
+   ],
+   "waits": [
+    "a measure of sickness in towns (docs/development/living-economy.md, its slice 2, not designed)",
+    "a person to hold: no faction leader has health (docs/development/client-states-wars-diplomacy.md)",
+    "diseases that spread (docs/development/medical-care-round-two.md, its slice 4)"
+   ],
+   "rows": [
+    "FC39-FC41"
+   ]
+  },
+  {
+   "id": "fc-s14",
+   "name": "Both ways, the works as a prize, and stealing a seed",
+   "state": "sketch",
+   "after": [
+    "fc-s13",
+    "wi-s6",
+    "wi-s7"
+   ],
+   "rows": [
+    "FC43-FC45"
+   ]
+  },
+  {
+   "id": "fc-s15",
+   "name": "A mock-up page that runs the real rules, before a vessel is drawn or built",
+   "state": "sketch",
+   "rows": [
+    "FC48"
+   ]
+  },
+  {
+   "id": "fc-s16",
+   "name": "Later: a check of every batch's atoms from a save, a vessel aboard a vehicle or boat, keys as world goods",
+   "state": "sketch",
+   "rows": [
+    "FC46",
+    "FC47",
+    "FC49"
+   ]
+  }
+ ]
+}

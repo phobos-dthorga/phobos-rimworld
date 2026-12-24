@@ -131,3 +131,5 @@ is asleep. To check against the 1.7 decompile when it is built.
 
 Our own reading of the game's Defs and the owner's mod list; no outside figures are used. The owner's idea and rules are recorded in
 the project memory and [AGENTS.md](../../AGENTS.md).
+
+**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): the clean room and the fume hood as one subject. Nothing here changes until that record's cards are answered.

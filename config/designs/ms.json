@@ -109,6 +109,29 @@
       "go": {"date": "2026-12-23", "words": "go ahead with ms-s10, but as a new session"},
       "after": ["ms-s2"],
       "rows": ["MS17-MS20"]
+    },
+    {
+      "id": "ms-s11",
+      "name": "Stepped work: a machine works through named steps in order, each with its conditions, and a quantity of dirt that builds up and is cleaned away",
+      "touches": ["src/PhobosFramework/Machines/", "src/PhobosFramework/Rules/", "record: docs/development/machine-systems.md", "record: docs/development/chemistry-fine-chemicals.md"],
+      "state": "firm",
+      "go": "waits",
+      "after": ["ms-s4"],
+      "rows": ["MS21"]
+    },
+    {
+      "id": "ms-s12",
+      "name": "A quantity that lives: it grows, drifts by generation and can die (a culture)",
+      "state": "sketch",
+      "after": ["ms-s11"],
+      "rows": ["MS22"]
+    },
+    {
+      "id": "ms-s13",
+      "name": "Lots: what a machine made, when and from what, written to the one log and carried by the goods",
+      "state": "sketch",
+      "after": ["ms-s11"],
+      "rows": ["MS23"]
     }
   ]
 }

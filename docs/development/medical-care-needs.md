@@ -531,3 +531,5 @@ patched Defs file, read with a throwaway script for every item that gives a cond
 consciousness or a blood capacity.
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X6: prevention planned from the patient's chart; RMD9 to RMD15 are the chart itself, a paper one at the bed in D'thorga Medical.
+
+**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): a sentence on what the lethal-dependency rule covers, on the owner's answer to card fc-own-order. Nothing here changes until that record's cards are answered.

@@ -105,7 +105,7 @@ source.
 
 | | Option | What it meant |
 | --- | --- | --- |
-| **Chosen** [O] | **thermo / chemicals** (Caleb Bell; the agent's lean) | Real boiling points, vapour pressures and heats of reaction for recipes and gases; the owner installs them; licences read first |
+| **Chosen** [O] | **thermo / chemicals** (Caleb Bell; the agent's lean) | Real boiling points, vapour pressures and heats of reaction for recipes and gases; the owner installs them; licences read first. [The fine chemicals works](chemistry-fine-chemicals.md) (24 Dec 2026) would also use them to **estimate** an invented molecule's figures, if they carry the group methods: not confirmed |
 | | Those plus Cantera | Also equilibrium and combustion figures (Cantera, BSD-3-Clause), for fires, burners and reactions |
 | | Not now | Keep the current authored values |
 
