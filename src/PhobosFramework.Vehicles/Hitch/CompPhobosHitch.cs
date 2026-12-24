@@ -322,8 +322,15 @@ public sealed partial class CompPhobosHitch : VehicleComp
         if (HoldsTowed)
         {
             // Back on a map after a journey (slice 3): set it down behind. Off the map nothing needs doing.
-            if (Vehicle.Spawned) SetDownHeld();
-            else Vehicle.RequestTickStop(this);
+            if (!Vehicle.Spawned)
+            {
+                Vehicle.RequestTickStop(this);
+                return;
+            }
+            SetDownHeld();
+            // Framework 0.898.1 (LL18): no room for it yet, and somebody may be sitting in it.
+            if (HoldsTowed) riders.Tick(Vehicle);
+            else riders.Rest();
             return;
         }
         if (winchTarget != null) WinchTick();

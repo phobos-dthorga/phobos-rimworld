@@ -34,7 +34,7 @@ public sealed class CompProperties_PhobosSling : CompProperties
 /// setting off); when the helicopter launches through Vehicle Framework's own flight, the load leaves the map with it, held in this comp;
 /// when it lands anywhere, the load is set down beside it. Added to a vehicle whose loadout names a hook rating.
 /// </summary>
-public sealed class CompPhobosSling : VehicleComp, IThingHolder, IKeepsTicking
+public sealed class CompPhobosSling : VehicleComp, IThingHolder, IKeepsTicking, IPhobosVehicleHolder
 {
     /// <summary>The ability a fitting grants for this to work.</summary>
     public const string HookAbility = "CargoHook";
@@ -131,8 +131,20 @@ public sealed class CompPhobosSling : VehicleComp, IThingHolder, IKeepsTicking
 
     bool HasSlingSet => Vehicle.inventory?.innerContainer.Any(t => t.def == VehicleSystemsThingDefOf.PhobosVehicleSystems_SlingSet) == true;
 
-    /// <summary>Whether it still needs its tick (fault-read W11): a landing waits to be dealt with, or a lift or set-down from a hover.</summary>
-    public bool WantsTicks => landed || NeedsOwnThinking;
+    /// <summary>Whether it still needs its tick (fault-read W11): a landing waits to be dealt with, a lift or set-down from a hover, or somebody
+    /// sits in the vehicle on the hook (Framework 0.898.1).</summary>
+    public bool WantsTicks => landed || NeedsOwnThinking || CarriesPeople;
+
+    /// <summary>The vehicle on the hook, for <see cref="HeldRiders"/> (Framework 0.898.1).</summary>
+    public IEnumerable<VehiclePawn> HeldVehicles
+    {
+        get { if (Carried is { } load) yield return load; }
+    }
+
+    /// <summary>Anyone inside the vehicle on the hook, while the helicopter is on a map (Framework 0.898.1, LL18).</summary>
+    readonly HeldRiders.Watch riders = new();
+
+    bool CarriesPeople => Vehicle.Spawned && Carried != null && HeldRiders.Any(Vehicle);
 
     /// <summary>Whether a cargo hook is fitted: what a sling load and a water bucket both hang from.</summary>
     public bool HookFitted => Systems?.Fittings.Grants(HookAbility) == true;
@@ -518,6 +530,8 @@ public sealed class CompPhobosSling : VehicleComp, IThingHolder, IKeepsTicking
             return;
         }
         liftedFrom = stood;
+        // Framework 0.898.1 (LL18): lifted on a map by a helicopter that flies it, whoever sits in the load is looked after from now on.
+        if (CarriesPeople) Vehicle.RequestTickStart(this);
         Say("PhobosSling_Lifted".Translate(Vehicle.LabelShort.Named("HELICOPTER"), load.LabelShort.Named("LOAD"),
             KilogramsOf(load).ToString("N0").Named("WEIGHT")).Resolve(), MessageTypeDefOf.PositiveEvent);
         if (load is VehicleBuilding) Seen.Note("vehicles.sling-hull", Vehicle, variant: "lifted");
@@ -570,14 +584,18 @@ public sealed class CompPhobosSling : VehicleComp, IThingHolder, IKeepsTicking
             return;
         }
         if (!respawningAfterLoad) landed = true;
-        if (landed) Vehicle.RequestTickStart(this);
+        if (landed || CarriesPeople) Vehicle.RequestTickStart(this);
     }
 
-    /// <summary>Runs only while a landing waits to be dealt with (Vehicle Framework ticks this comp on request). A helicopter that flies on
+    /// <summary>Runs only while a landing waits to be dealt with, or while somebody sits in the vehicle on the hook (Vehicle Framework ticks this comp on request). A helicopter that flies on
     /// the map by itself (the Hind) arrives in the air at the map's edge and flies in to land: the load waits on the hook until it is down.</summary>
     public override void CompTick()
     {
         base.CompTick();
+        // Framework 0.898.1 (LL18): the people in the vehicle on the hook live on, and get down once the helicopter has stood long enough.
+        bool people = CarriesPeople;
+        if (people) riders.Tick(Vehicle);
+        else riders.Rest();
         // Framework 0.165.0: a lift or set-down from a hover by a helicopter on another flight (the Hind), every half second.
         if (NeedsOwnThinking)
         {
@@ -586,8 +604,11 @@ public sealed class CompPhobosSling : VehicleComp, IThingHolder, IKeepsTicking
         }
         if (landed && !Vehicle.Spawned) return;
         if (landed && OnMapFlight.Airborne(Vehicle)) return;
-        Vehicle.RequestTickStop(this);
-        if (!landed) return;
+        if (!landed)
+        {
+            if (!people) Vehicle.RequestTickStop(this);
+            return;
+        }
         landed = false;
         try
         {
@@ -598,6 +619,7 @@ public sealed class CompPhobosSling : VehicleComp, IThingHolder, IKeepsTicking
             // The load stays on the hook or where it was put; the player still has "Set the load down".
             VehicleSystemsMod.Logger.Error($"A slung load could not be dealt with after {Vehicle.LabelShort} landed: {e}");
         }
+        if (!WantsTicks) Vehicle.RequestTickStop(this);
     }
 
     /// <summary>After a crash the load falls beside the helicopter; on the map the player is looking at, the game pauses and asks where to
@@ -1078,6 +1100,7 @@ public sealed class CompPhobosSling : VehicleComp, IThingHolder, IKeepsTicking
         Scribe_Values.Look(ref awaitingCrew, "PhobosSling_AwaitingCrew");
         Scribe_Values.Look(ref crashing, "PhobosSling_Crashing");
         Scribe_Values.Look(ref landed, "PhobosSling_Landed");
+        riders.Expose("PhobosSling_RidersIdle");
         Scribe_Values.Look(ref dropCell, "PhobosSling_DropCell", IntVec3.Invalid);
         Scribe_Values.Look(ref dropRot, "PhobosSling_DropRot", Rot4.North);
         Scribe_Values.Look(ref approaches, "PhobosSling_Approaches");

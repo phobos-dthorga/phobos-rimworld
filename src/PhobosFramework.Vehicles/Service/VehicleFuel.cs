@@ -58,7 +58,7 @@ public static class VehicleFuel
         // An aircraft whose fuel follows its engines (Framework 0.132.0) has what its frameworks burn counted in its own log already.
         if (comp.Powertrain is { MapFuelFollowed: true }) return 0;
         if (vehicle.Spawned) return FuelRateRule.FrameworkPerDay(fuel.FuelEfficiency, vehicle.Drafted, vehicle.vehiclePather is { Moving: true });
-        Vehicles.World.VehicleCaravan? caravan = vehicle.GetVehicleCaravan();
+        Vehicles.World.VehicleCaravan? caravan = vehicle.OwnCaravan();
         bool moving = caravan?.vehiclePather != null && caravan.vehiclePather.MovingNow;
         return moving ? fuel.ConsumptionRateWorldPerTick * FuelRateRule.TicksPerDay : 0;
     }

@@ -58,6 +58,7 @@ still waiting to be fixed when written up here.
 | A letter's "Yes" still works after what it asks about is gone, and then nothing happens | The answer never looks again at what it asks about | Grey the answer with the reason, and refuse in the service as well |
 | Something saved inside your object is `null` for a moment during a load, in a save from before you added it | The game reads a missing node as `null`, and your fallback runs only after the load | Make the fallback while loading, right after the `Scribe_Deep` line |
 | A feature never happens for anyone, with no error and a clean log | A question that always has an answer was compared with `null` | Ask the yes-or-no question by its own name |
+| A vehicle carried inside another is drawn as a bare body, and the people in it freeze | Overlays laid at spawn, and needs run by whoever ticks the pawn: held, it has neither | Lay the pictures for the carry, and tick and list the people from the holder |
 | A building that should turn into another thing is simply gone | It was destroyed before the new thing was placed, and placing it failed | Take it off the map first, keep it, and put it back if placing fails; try again later |
 | A thing costs two engines, or steel on top of steel, with another mod active | Both mods write its cost at start-up, and the second adds to the first | Copy the XML cost in `ResolveReferences`, check again once all start-up code has run |
 | Pressing 1, 2 or 3 in your window changes the game's speed instead of doing what your window says | The game's speed buttons use those keys before any window is drawn | Don't give the number keys a job in a window; use the arrows, Enter or a key binding of your own |
@@ -866,6 +867,21 @@ several conditions at once, log which of them said no, so "always no" shows up.
 
 **Ours:** D'thorga Industry's halls. No town could start one from 0.2.0 on, and any hall made another way would have closed at the next quadrum. Found on
 23 Dec 2026 by reading the code before copying it, and fixed in Industry 0.4.1; `tests/test_town_occupied_question.py` refuses the pattern.
+
+## A vehicle inside a vehicle: bare, with frozen people
+
+**What you see.** Your trailer or helicopter carries another vehicle. It is drawn without its fittings, and whoever sat inside it stops being
+hungry or tired and is missing from the caravan. Nothing appears in the log.
+
+**Why.** A thing kept in your comp's container is not on a map, so the game no longer runs it. Pictures a comp laid at `PostSpawnSetup` were taken off
+at `PostDeSpawn`. A caravan lists only the people aboard its own vehicles (Vehicle Framework's `VehicleCaravan.RecacheVehicles`), and a pawn in no
+caravan and on no map has its needs stopped.
+
+**The fix.** Whoever holds a thing answers for it. Lay the pictures again for the carry, but don't call the held vehicle's `PostDraw`: Vehicle
+Framework's fuel comp reads the map there. Add the people to the caravan's list after it is rebuilt, and tick their seats yourself. With D'thorga
+Framework, make your comp an `IPhobosVehicleHolder` and draw with `CarriedLooks.Draw`; it does all of this.
+
+**Ours:** the hitch, the recovery tow and the sling. Found on 24 Dec 2026 by reading the code for a new trailer, and fixed in Framework 0.898.1.
 
 ## Catching these before players do
 

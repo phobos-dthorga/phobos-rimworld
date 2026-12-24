@@ -148,6 +148,8 @@ Any land vehicle can tow a trailer such as the [Pintle flatbed](trailers.md#pint
 - **The engine pulls the trailer and load too**: lower gears, more heat, more fuel. The trailer adds no grip. The inspect panel,
   Dashboard and Systems tab say what holds it back.
 - **Only vehicles the drivetrain model works out can tow**, unless you turn on **Vehicles without the drivetrain model can tow**.
+- **Anyone left in a towed vehicle travels with the convoy**: they eat, sleep and count with everyone else. They get down by
+  themselves once the towing vehicle has stood on a map for about five hours.
 - **A trailer's tyres wear like a vehicle's.** A **tyre set** and a constructor renew them; worn-through tyres can burst and damage
   the axles.
 - **A towing or towed vehicle cannot be slung**, and **a set-up trailer or vehicle cannot be hitched**.

@@ -57,7 +57,7 @@ public static class VehicleTrips
     public static bool Away(VehiclePawn vehicle)
     {
         if (vehicle.Spawned) return false;
-        if (vehicle.GetCaravan() != null) return true;
+        if (vehicle.OwnCaravan() != null) return true;
         return vehicle.ParentHolder is AerialVehicleInFlight || vehicle.ParentHolder is ThingOwner { Owner: AerialVehicleInFlight };
     }
 

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- People in a vehicle that another one tows, slings or carries (Framework 0.898.1). -->
+  <PhobosHeldRiders_GotDown>Whoever was in {LOAD} has got down beside {VEHICLE}: it has stood still for hours.</PhobosHeldRiders_GotDown>
+  <PhobosHeldRiders_CameForward>Nobody was left in the lead vehicles of {CONVOY}. {PERSON}, who was riding behind, has come forward, and the convoy goes on.</PhobosHeldRiders_CameForward>
+
+</LanguageData>

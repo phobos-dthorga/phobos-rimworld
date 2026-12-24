@@ -67,18 +67,14 @@ public static class SlingDrawing
     static Material Strop => stropMaterial ??= SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.13f, 0.13f, 0.12f));
 
     // Vehicle Framework's build names Unity's types from another Unity version, so the compiler refuses its members that take or return a
-    // Vector3, though at run time it is the one Vector3 (as OverlayPosition and VehiclePicture found). These two are called by name.
-    static MethodInfo? drawAt;
+    // Vector3, though at run time it is the one Vector3 (as OverlayPosition and VehiclePicture found). This one is called by name.
     static MethodInfo? trueCentre;
     static bool resolved;
-    static readonly object[] drawArguments = new object[3];
 
     static void Resolve()
     {
         resolved = true;
-        drawAt = AccessTools.Method(typeof(VehiclePawn), "DrawAt", new[] { typeof(Vector3).MakeByRefType(), typeof(Rot8), typeof(float) });
         trueCentre = AccessTools.Method(typeof(VehiclePawn), "TrueCenter", new[] { typeof(IntVec3), typeof(float?) });
-        if (drawAt == null) VehicleSystemsMod.Logger.Warn("A vehicle's drawing call could not be found, so a slung load is not drawn under its helicopter. The load itself is carried as before.");
     }
 
     /// <summary>Draws the load of the helicopter this stand-in flies, if it has one. Guarded: it runs every frame (KitGuard).</summary>
@@ -91,7 +87,6 @@ public static class SlingDrawing
         try
         {
             if (!resolved) Resolve();
-            if (drawAt == null) return;
             Vector3 hook = ((Thing)flight).DrawPos;
             if (sling.pictureFlight != flight.thingIDNumber)
             {
@@ -137,8 +132,9 @@ public static class SlingDrawing
         float length;
         if (picture != null)
         {
-            Rot8 facing = load is VehiclePawn ? picture.FullRotation : new Rot8(load.Rotation);
-            if (!DrawVehicle(picture, at, facing)) return;
+            // Framework 0.898.1 (LL17): a vehicle is drawn whole, with its fittings, its arm and its damage; a hull by its body alone.
+            bool drawn = load is VehiclePawn ? CarriedLooks.Draw(picture, at, picture.FullRotation) : CarriedLooks.DrawBody(picture, at, new Rot8(load.Rotation));
+            if (!drawn) return;
             length = picture.VehicleDef.Size.z;
         }
         else
@@ -155,19 +151,6 @@ public static class SlingDrawing
         var middle = new Vector3(at.x, between, at.z);
         DrawStrop(from, middle + along);
         DrawStrop(from, middle - along);
-    }
-
-    /// <summary>Draws a vehicle that is not on the map (held by a sling, or flying a water drop run) at a place and facing, through Vehicle
-    /// Framework's own drawing. False when that drawing call could not be found.</summary>
-    internal static bool DrawVehicle(VehiclePawn vehicle, Vector3 at, Rot8 facing)
-    {
-        if (!resolved) Resolve();
-        if (drawAt == null) return false;
-        drawArguments[0] = at;
-        drawArguments[1] = facing;
-        drawArguments[2] = 0f;
-        drawAt.Invoke(vehicle, drawArguments);
-        return true;
     }
 
     /// <summary>One strop or line from a hook to what it holds.</summary>

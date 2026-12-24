@@ -22,9 +22,9 @@ public static class LostConvoyStays
     public static void Prefix(VehicleCaravan __instance, Pawn member)
     {
         if (!VehicleSystemsMod.Settings.FlagOn("lostConvoysStay") || __instance.Faction != Faction.OfPlayer || !__instance.Spawned) return;
-        // Vehicle Framework's own test for the end: no vehicle left with a living owner aboard besides the one who died.
-        bool ownerLeft = __instance.PawnsListForReading.Any(p => p is VehiclePawn v && !v.Dead && v.AllPawnsAboard.Any(o => o != member && __instance.IsOwner(o)));
-        if (ownerLeft) return;
+        // Vehicle Framework's own test for the end: no vehicle left with a living owner aboard besides the one who died. Framework 0.898.1:
+        // nor anyone in a vehicle it tows or carries, who comes forward instead.
+        if (HeldRiders.OwnerLeft(__instance, member)) return;
         List<VehiclePawn> vehicles = __instance.VehiclesListForReading.Where(v => v != null && !v.Dead && !v.Destroyed).ToList();
         if (vehicles.Count == 0) return;
         PlanetTile tile = __instance.Tile;

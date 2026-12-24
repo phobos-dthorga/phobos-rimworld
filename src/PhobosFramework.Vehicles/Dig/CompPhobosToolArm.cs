@@ -146,7 +146,7 @@ public class CompProperties_PhobosToolArm : VehicleCompProperties
 /// stretched) and the tool at the arm's end, each turned with the house. The arm turns but never lifts: the game turns pictures only flat. What the
 /// arm does is the job's, which only asks it to turn, how far it reaches and how sharp its tool is. Presentation reads state and changes none.
 /// </summary>
-public class CompPhobosToolArm : VehicleComp, IThingHolder
+public class CompPhobosToolArm : VehicleComp, IThingHolder, ICarriedLook
 {
     const string OverlayKey = "PhobosToolArm";
     const string ToolKey = "PhobosArmTool";
@@ -643,8 +643,15 @@ public class CompPhobosToolArm : VehicleComp, IThingHolder
     /// <summary>Lays the house, the arm for the reach and the tool on the vehicle again, when what is drawn has changed.</summary>
     void Draw()
     {
+        Lay(pose);
+        Turn(Vehicle.FullRotation, Heading, pose);
+    }
+
+    /// <summary>The pictures for one arm pose: on the map, or carried and shown (Framework 0.898.1, LL17).</summary>
+    void Lay(ArmPose pose)
+    {
         GraphicOverlayRenderer? renderer = Vehicle.DrawTracker?.overlayRenderer;
-        if (renderer == null || !Vehicle.Spawned) return;
+        if (renderer == null || !CarriedLooks.Shown(Vehicle)) return;
         RemoveOverlays();
         if (Props.house != null) renderer.AddOverlay(OverlayKey, houseOverlay = GraphicOverlay.Create(Props.house, Vehicle));
         if (ArmLook(pose) is { } arm) renderer.AddOverlay(OverlayKey, armOverlay = GraphicOverlay.Create(arm, Vehicle));
@@ -667,12 +674,23 @@ public class CompPhobosToolArm : VehicleComp, IThingHolder
             if (Seen.Wants("vehicles.house-look.drawn", Vehicle, extra.node))
                 Seen.Note("vehicles.house-look.drawn", Vehicle, extra.node, variant: extra.node);
         }
-        if (armOverlay != null && Seen.Wants("vehicles.tool-arm.drawn", Vehicle, pose.ToString()))
+        if (Vehicle.Spawned && armOverlay != null && Seen.Wants("vehicles.tool-arm.drawn", Vehicle, pose.ToString()))
             Seen.Note("vehicles.tool-arm.drawn", Vehicle, pose.ToString(), variant: pose.ToString());
         drawnPose = pose;
         drawnTool = Tool;
         drawnLooks = LooksShown();
-        Turn();
+    }
+
+    /// <summary>
+    /// Carried by another vehicle (Framework 0.898.1, LL17): its arm drawn in and pointing straight ahead, as a real machine rides, whatever it
+    /// was last doing. The arm's own heading and pose are left as they were, so it takes its work up again from there.
+    /// </summary>
+    public int DrawCarried(Rot8 facing)
+    {
+        if (drawnPose != ArmPose.Tucked || drawnTool != Tool) Lay(ArmPose.Tucked);
+        if (houseOverlay == null && armOverlay == null) return 0;
+        Turn(facing, facing.AsAngle, ArmPose.Tucked);
+        return (houseOverlay != null ? 1 : 0) + (armOverlay != null ? 1 : 0) + (toolOverlay != null ? 1 : 0) + houseLookOverlays.Count + armLookOverlays.Count;
     }
 
     /// <summary>Keeps the pictures turned with the house: a few field writes a frame, nothing worked out.</summary>
@@ -681,7 +699,7 @@ public class CompPhobosToolArm : VehicleComp, IThingHolder
         base.PostDraw();
         if (!Vehicle.Spawned) return;
         if (drawnPose != pose || drawnTool != Tool || (Find.TickManager.TicksGame % 250 == 0 && drawnLooks != LooksShown())) Draw();
-        else Turn();
+        else Turn(Vehicle.FullRotation, Heading, pose);
     }
 
     /// <summary>Which of the house's upgrade pictures are due, as bits: read a few times a minute while drawn, to pick up an upgrade fitted.</summary>
@@ -712,26 +730,25 @@ public class CompPhobosToolArm : VehicleComp, IThingHolder
         return new Vector3(from.x + turned.x, 0f, from.z + turned.z);
     }
 
-    void Turn()
+    void Turn(Rot8 facing, float heading, ArmPose pose)
     {
-        Rot8 facing = Vehicle.FullRotation;
-        float turned = Heading - facing.AsAngle;
+        float turned = heading - facing.AsAngle;
         (float x, float z) pivot = HingeRule.Rotate(Props.pivotX, Props.pivotZ, facing.AsAngle);
         var at = new Vector3(pivot.x, 0f, pivot.z);
         if (houseOverlay != null) Place(houseOverlay, turned, at);
-        foreach ((GraphicOverlay overlay, HouseLook look) in houseLookOverlays) Place(overlay, turned, Out(at, look.x, look.z, Heading));
+        foreach ((GraphicOverlay overlay, HouseLook look) in houseLookOverlays) Place(overlay, turned, Out(at, look.x, look.z, heading));
         // The arm out along the house's heading, its foot on the house's pin; the tool beyond the arm's end by the reach of the arm drawn.
-        if (armOverlay != null) Place(armOverlay, turned, Out(at, 0f, ArmAt(pose), Heading));
+        if (armOverlay != null) Place(armOverlay, turned, Out(at, 0f, ArmAt(pose), heading));
         if (armLookOverlays.Count > 0)
         {
             // The arm picture's foot: its middle less half its length, as the arm is drawn pointing north along the heading.
             float foot = ArmAt(pose) - (ArmLook(pose)?.graphicData?.drawSize.y ?? 0f) / 2f;
-            foreach ((GraphicOverlay overlay, ArmLook look) in armLookOverlays) Place(overlay, turned, Out(at, 0f, foot + look.fromFoot, Heading));
+            foreach ((GraphicOverlay overlay, ArmLook look) in armLookOverlays) Place(overlay, turned, Out(at, 0f, foot + look.fromFoot, heading));
         }
         if (toolOverlay != null)
         {
             float reach = (float)DigRule.ToolDistance(pose, Props.tuckedReach, Props.workingReach, Props.stretchedReach);
-            Place(toolOverlay, turned, Out(at, 0f, reach + Props.toolBeyond, Heading));
+            Place(toolOverlay, turned, Out(at, 0f, reach + Props.toolBeyond, heading));
         }
     }
 

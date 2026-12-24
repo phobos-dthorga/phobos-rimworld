@@ -25,6 +25,14 @@ public class WorldObjectComp_PhobosVehicleCaravan : WorldObjectComp
 {
     VehicleCaravan? Caravan => parent as VehicleCaravan;
 
+    /// <summary>The towed, slung or carried vehicles somebody rides in (Framework 0.898.1, <see cref="HeldRiders"/>), found again whenever
+    /// Vehicle Framework lists the convoy's people. Never saved.</summary>
+    internal List<VehiclePawn>? Ridden;
+
+    /// <summary>One of those riders and how full they were at the last look, for the test list. Never saved.</summary>
+    internal Pawn? FoodOf;
+    internal float FoodWas;
+
     /// <summary>Whether the convoy runs its engines while it stands (Framework 0.397.0); <see cref="CaravanIdling"/> decides and sets it. Saved.</summary>
     public bool RunEngines;
 
@@ -212,12 +220,15 @@ public class WorldObjectComp_PhobosVehicleCaravan : WorldObjectComp
     /// <summary>Framework 0.137.0: the player's caravans top their tanks up from their cargo, at the rare interval, staggered by caravan.</summary>
     public override void CompTick()
     {
+        // Framework 0.898.1 (LL18): whoever rides in a towed, slung or carried vehicle lives on, as in any other seat of the convoy.
+        if (Ridden is { Count: > 0 } ridden) HeldRiders.TickSeats(ridden);
         bool rare = (Find.TickManager.TicksGame + parent.ID) % GenTicks.TickRareInterval == 0;
         if ((!rare && !LookSoon) || Caravan is not { } caravan) return;
         // Framework 0.407.0: the player's order to a convoy with nobody aboard, at once and at each look.
         LookSoon = false;
         if (caravan.Faction == Faction.OfPlayer) RoadOrders.Look(caravan, this);
         if (!rare) return;
+        HeldRiders.LookAt(caravan, this);
         using (PhobosTiming.Measure("caravan refuel from cargo")) CargoRefuel.Tick(caravan);
         // Framework 0.397.0: a convoy that ran its engines at a halt lets the switch go once it moves.
         if (RunEngines) CaravanIdling.Look(caravan);

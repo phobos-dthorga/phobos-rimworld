@@ -613,7 +613,7 @@ public sealed class Powertrain
             BrakeFadeLoss = comp.TryGetQuantity("brakeTemperature", out float brakeHeat) ? DescentRule.FadeLoss(brakeHeat) : 0,
         };
         LastTrainKg = ownKg + towedKg;
-        Vehicles.World.VehicleCaravan? caravan = vehicle.GetVehicleCaravan();
+        Vehicles.World.VehicleCaravan? caravan = vehicle.OwnCaravan();
         if (vehicle.Spawned && vehicle.vehiclePather != null && vehicle.vehiclePather.Moving)
         {
             Vector3 position = SubCellPosition(vehicle);

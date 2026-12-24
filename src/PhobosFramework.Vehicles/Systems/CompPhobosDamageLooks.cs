@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Phobos.Framework.Machines;
 using Phobos.Framework.Rules;
+using SmashTools;
 using Vehicles;
 using Verse;
 
@@ -31,18 +32,22 @@ public class CompProperties_PhobosDamageLooks : VehicleCompProperties
 /// comparison per picture, and nothing saved, so a load shows what the parts' health calls for. Works on any faction's vehicle.
 /// Presentation only. Draws through <see cref="DamageLookDrawer"/>, as the tank's damage looks do.
 /// </summary>
-public class CompPhobosDamageLooks : VehicleComp
+public class CompPhobosDamageLooks : VehicleComp, ICarriedLook
 {
     const string KeyPrefix = "PhobosDamageLook_";
     /// <summary>Which looks are drawn now: derived from part health, so not saved.</summary>
     readonly DamageMarkSet shown = new();
+    /// <summary>Whether this carry's looks are laid (Framework 0.898.1). Never saved.</summary>
+    bool laidCarried;
 
     CompProperties_PhobosDamageLooks Props => (CompProperties_PhobosDamageLooks)props;
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
         base.PostSpawnSetup(respawningAfterLoad);
-        shown.Clear();
+        // Whatever a carry laid comes off first, so no look is ever laid twice (Framework 0.898.1).
+        DamageLookDrawer.Clear(Vehicle, Props.looks, shown, KeyPrefix);
+        laidCarried = false;
         LongEventHandler.ExecuteWhenFinished(Sync);
     }
 
@@ -55,7 +60,19 @@ public class CompPhobosDamageLooks : VehicleComp
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
     {
         DamageLookDrawer.Clear(Vehicle, Props.looks, shown, KeyPrefix);
+        laidCarried = false;
         base.PostDeSpawn(map, mode);
+    }
+
+    /// <summary>Carried by another vehicle, its damage shows as it did on the ground (Framework 0.898.1, LL17).</summary>
+    public int DrawCarried(Rot8 facing)
+    {
+        if (CarriedLooks.LayNow(Vehicle, laidCarried))
+        {
+            Sync();
+            laidCarried = true;
+        }
+        return DamageLookDrawer.Count(shown, Props.looks.Count);
     }
 
     void Sync() => DamageLookDrawer.Sync(Vehicle, Props.looks, shown, KeyPrefix);
@@ -70,13 +87,14 @@ public static class DamageLookDrawer
 {
     /// <summary>
     /// Shows each look while its part is below its share, and, where <paramref name="applies"/> is given, while that says the look applies
-    /// (the tank's looks, for the kind of tank fitted). Does nothing until the vehicle is spawned and drawn.
+    /// (the tank's looks, for the kind of tank fitted). Does nothing unless the vehicle
+    /// is on a map, or carried and drawn by its carrier (<see cref="CarriedLooks.Shown"/>).
     /// </summary>
     public static void Sync<T>(VehiclePawn vehicle, IReadOnlyList<T> looks, DamageMarkSet shown, string keyPrefix, Func<T, bool>? applies = null)
         where T : DamageLook
     {
         GraphicOverlayRenderer? renderer = vehicle.DrawTracker?.overlayRenderer;
-        if (renderer == null || !vehicle.Spawned || looks.Count == 0) return;
+        if (renderer == null || !CarriedLooks.Shown(vehicle) || looks.Count == 0) return;
         for (int i = 0; i < looks.Count; i++)
         {
             T look = looks[i];
@@ -87,6 +105,17 @@ public static class DamageLookDrawer
             if (show) renderer.AddOverlay(keyPrefix + i, GraphicOverlay.Create(look.overlay!, vehicle));
             else renderer.RemoveOverlays(keyPrefix + i);
         }
+    }
+
+    /// <summary>How many of a list's looks are laid now (Framework 0.898.1).</summary>
+    public static int Count(DamageMarkSet shown, int looks)
+    {
+        int laid = 0;
+        for (int i = 0; i < looks; i++)
+        {
+            if (shown.IsShown(i)) laid++;
+        }
+        return laid;
     }
 
     /// <summary>Takes every look away, as when the vehicle leaves the map or must be drawn again from nothing.</summary>

@@ -89,10 +89,14 @@ public class CompProperties_PhobosNodeLooks : VehicleCompProperties
 /// else. Vehicle Framework's own node overlays can only add a picture, never take the stock one away, which is why this exists. Nothing is
 /// saved: the pictures are set again from the fitted upgrades at every spawn.
 /// </summary>
-public class CompPhobosNodeLooks : VehicleComp
+public class CompPhobosNodeLooks : VehicleComp, ICarriedLook
 {
     const string KeyPrefix = "PhobosNodeLook_";
     bool registered;
+    /// <summary>Whether the pictures are laid now, so a carry lays them once (Framework 0.898.1). Never saved.</summary>
+    bool laid;
+    /// <summary>How many pictures are laid now. Never saved.</summary>
+    int shownCount;
     /// <summary>The fittings' change count when the pictures were last set; -1 to set them again. Never saved.</summary>
     int fittingsVersion = -1;
     /// <summary>Which fittings' state looks were shown when the pictures were last set, one bit each in slot order. Never saved.</summary>
@@ -153,6 +157,8 @@ public class CompPhobosNodeLooks : VehicleComp
         {
             foreach (NodeLookSlot slot in Props.slots) renderer.RemoveOverlays(KeyPrefix + slot.key);
         }
+        following.Clear();
+        laid = false;
         fittingsVersion = -1;
         base.PostDeSpawn(map, mode);
     }
@@ -184,16 +190,20 @@ public class CompPhobosNodeLooks : VehicleComp
         fittingsVersion = fittings?.Version ?? -1;
         if (Props.WatchesFittingStates) statesShown = FittingStates();
         following.Clear();
+        // On the map, or carried and shown (Framework 0.898.1, LL17).
+        laid = CarriedLooks.Shown(Vehicle);
+        shownCount = 0;
         foreach (NodeLookSlot slot in Props.slots)
         {
             string key = KeyPrefix + slot.key;
             renderer.RemoveOverlays(key);
-            if (!Vehicle.Spawned) continue;
+            if (!laid) continue;
             int chosen = NodeLookRule.Choose(slot.looks.Select(l => l.Stock ? (bool?)null : Met(l, fittings)).ToList());
             GraphicDataOverlay? look = chosen < 0 ? null : slot.looks[chosen].look;
             if (look == null) continue;
             GraphicOverlay overlay = GraphicOverlay.Create(look, Vehicle);
             renderer.AddOverlay(key, overlay);
+            shownCount++;
             if (slot.ofFitting && Seen.Wants("vehicles.fitting-picture", Vehicle, slot.key)) Seen.Note("vehicles.fitting-picture", Vehicle, Vehicle.LabelShort, slot.key);
             // A fitting's picture for a state of it, shown (Framework 0.494.0, row 1975): the radar mast up at a halt.
             if (slot.ofFitting && slot.looks[chosen].when is { } state && Seen.Wants("vehicles.fitting-state-look", Vehicle, state))
@@ -203,7 +213,7 @@ public class CompPhobosNodeLooks : VehicleComp
             // A picture that turns with a turret, shown (Framework 0.296.0, row 536): the gun shield.
             if (Seen.Wants("vehicles.turret-follow", Vehicle, slot.key)) Seen.Note("vehicles.turret-follow", Vehicle, Vehicle.LabelShort, slot.key);
         }
-        if (following.Count > 0) Follow();
+        if (following.Count > 0) Follow(Vehicle.FullRotation);
     }
 
     /// <summary>
@@ -213,14 +223,21 @@ public class CompPhobosNodeLooks : VehicleComp
     public override void PostDraw()
     {
         base.PostDraw();
-        if (following.Count > 0) Follow();
+        if (following.Count > 0) Follow(Vehicle.FullRotation);
     }
 
-    void Follow()
+    /// <summary>Carried by another vehicle: the same pictures, the turret-following ones by the way it is drawn (Framework 0.898.1).</summary>
+    public int DrawCarried(Rot8 facing)
+    {
+        if (CarriedLooks.LayNow(Vehicle, laid)) Refresh();
+        if (following.Count > 0) Follow(facing);
+        return laid ? shownCount : 0;
+    }
+
+    void Follow(Rot8 facing)
     {
         IReadOnlyList<VehicleTurret>? turrets = Vehicle.CompVehicleTurrets?.Turrets;
         if (turrets == null) return;
-        Rot8 facing = Vehicle.FullRotation;
         foreach ((NodeLookSlot slot, GraphicOverlay overlay) in following)
         {
             VehicleTurret? gun = null;

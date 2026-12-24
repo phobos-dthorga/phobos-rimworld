@@ -4,6 +4,34 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.898.1] - 2026-12-24 - Draft
+
+Two faults found by reading the code while the low loader was planned, not seen in play (docs/development/vehicle-low-loader.md, LL17 and LL18). When people
+get down by themselves is the owner's choice of 24 Dec 2026; the words are agent-authored. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **People in a towed or slung vehicle live on during the journey.** They were frozen until it was set down, and missing from the convoy's list of people. Now
+  they eat, sleep and count like everyone else in the convoy.
+- **They get down by themselves** once the vehicle carrying theirs has stood on a map for about five hours, and a message says so.
+- **A convoy goes on when the last person in front dies but somebody is alive in a towed vehicle.** They come forward and take over. Before, the convoy was
+  lost with them in it.
+- **Nobody is shut inside a towed vehicle that is parked on the world map or put in a garage.** They get out first.
+- **A vehicle on a helicopter's hook is drawn whole**: an excavator with its cab and arm, any vehicle with its upgrades and its damage. It used to hang there
+  bare, an excavator as only its tracks.
+- **People laid in the cargo of a vehicle inside an aircraft's hold live on too** while the aircraft stands on a map.
+
+### For modders
+
+- A comp of yours that lays pictures over a vehicle can show them while it is carried: implement ICarriedLook. To draw a carried vehicle, call
+  CarriedLooks.Draw, never its comps' own drawing.
+- A vehicle comp that holds other vehicles implements IPhobosVehicleHolder, and the people in them are kept alive and counted in the convoy.
+- Vehicle Framework's GetVehicleCaravan now names the convoy for a towed, slung or carried vehicle too. OwnCaravan answers only for one that drives itself.
+
+### Save compatibility
+
+- Safe to update mid-game. Anyone frozen in a towed vehicle is back with the convoy as soon as the save loads.
+
 ## [0.898.0] - 2026-12-24 - Draft
 
 A recording gives a cost line for each kind of machine, with no dev mode (slice ms-s6.3; docs/development/machine-systems.md, MS15). Nothing changes in play. The words are

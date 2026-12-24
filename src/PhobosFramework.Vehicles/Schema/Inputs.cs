@@ -841,7 +841,7 @@ public class Input_TrackTravel : VehicleSystemInput
         // MovingNow (Framework 0.793.0): another faction's vehicle, advanced on the light tier, moves by its pather, as no full look runs for it.
         if (!context.Comp.MovingNow) return 0f;
         VehiclePawn vehicle = context.Vehicle;
-        bool carried = TrackWearRule.Carried(vehicle.Spawned, vehicle.ParentHolder is RimWorld.Planet.Caravan || vehicle.GetVehicleCaravan() != null);
+        bool carried = TrackWearRule.Carried(vehicle.Spawned, vehicle.ParentHolder is RimWorld.Planet.Caravan || vehicle.OwnCaravan() != null);
         Powertrain? train = context.Comp.Powertrain;
         // On the light tier nobody measures its speed, so it counts at its own pace (Travel's 1 for an unmeasured speed).
         bool lite = context.Comp.Tier == DetailTier.Lite;

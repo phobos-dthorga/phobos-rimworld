@@ -63,6 +63,8 @@ game loaded when this was written; check one against the 1.7 build before acting
   caravan list at `:87565-87599`]. The fix, needed by every trailer that carries people or animals: **riders of a towed vehicle join
   the caravan's list** while it travels. The hitch record already lists "riders of a towed vehicle while travelling" as unchecked
   (`vehicle-hitch-design.md:271`); this record makes it a requirement.
+  **Mended** (D'thorga Framework 0.898.1, 24 Dec 2026): `HeldRiders` adds them to the caravan's people and keeps their seats running
+  ([low loader](vehicle-low-loader.md), LL18).
 
 ## What the player does
 

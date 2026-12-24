@@ -12,7 +12,7 @@ namespace Phobos.VehicleSystems;
 /// map as the sling holds its load; its weight stays on the drivetrain model, so the caravan's speed and fuel feel it. When the vehicle is
 /// next put on a map, the trailer is set down behind it at its next tick (never from inside its spawning: AGENTS.md), still hitched.
 /// </summary>
-public sealed partial class CompPhobosHitch : IThingHolder
+public sealed partial class CompPhobosHitch : IThingHolder, IPhobosVehicleHolder
 {
     /// <summary>How long a forecast is kept for the same candidate while the player chooses (the mouse label asks every frame).</summary>
     const int OutlookTicks = 60;
@@ -264,6 +264,12 @@ public sealed partial class CompPhobosHitch : IThingHolder
 
     public ThingOwner GetDirectlyHeldThings() => Held;
 
+    /// <summary>What it tows while that travels with it off the map (Framework 0.898.1): <see cref="HeldRiders"/> looks after anyone inside.</summary>
+    public IEnumerable<VehiclePawn> HeldVehicles => held != null ? held.InnerListForReading : System.Linq.Enumerable.Empty<VehiclePawn>();
+
+    /// <summary>Anyone inside what it tows, while that waits on a map for room to be set down (Framework 0.898.1, LL18).</summary>
+    readonly HeldRiders.Watch riders = new();
+
     public void GetChildHolders(List<IThingHolder> outChildren)
     {
         if (held != null) ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, held);
@@ -290,5 +296,6 @@ public sealed partial class CompPhobosHitch : IThingHolder
     {
         Scribe_Deep.Look(ref held, "PhobosHitch_Held", this);
         Scribe_Values.Look(ref nextSetDownTry, "PhobosHitch_NextSetDownTry");
+        riders.Expose("PhobosHitch_RidersIdle");
     }
 }

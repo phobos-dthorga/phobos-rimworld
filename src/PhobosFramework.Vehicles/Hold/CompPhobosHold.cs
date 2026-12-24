@@ -36,7 +36,7 @@ public sealed class CompProperties_PhobosHold : CompProperties
 /// as carried load. Their crew rides in the carrier's seats. Only the player's vehicles, nothing nested, no aircraft, within its size and
 /// weight. They leave by the ramp, or by parachute (Airdrop). Destroyed, it puts them out beside it.
 /// </summary>
-public sealed class CompPhobosHold : VehicleComp, IThingHolder, IVehicleCarriedLoad, IPhobosVehicleHolder
+public sealed class CompPhobosHold : VehicleComp, IThingHolder, IVehicleCarriedLoad, IPhobosVehicleHolder, IKeepsTicking
 {
     ThingOwner<VehiclePawn> held;
 
@@ -48,6 +48,32 @@ public sealed class CompPhobosHold : VehicleComp, IThingHolder, IVehicleCarriedL
     public IReadOnlyList<VehiclePawn> Held => held.InnerListForReading;
 
     public IEnumerable<VehiclePawn> HeldVehicles => held.InnerListForReading;
+
+    /// <summary>Ticked only while somebody is inside a vehicle it holds, on a map (Framework 0.898.1, LL18). Its crew rides in the carrier's
+    /// seats, but whoever was laid in its cargo goes into the hold with it.</summary>
+    public override bool TickByRequest => true;
+
+    public bool WantsTicks => Vehicle.Spawned && held.Count > 0 && HeldRiders.Any(Vehicle);
+
+    readonly HeldRiders.Watch riders = new();
+
+    public override void PostSpawnSetup(bool respawningAfterLoad)
+    {
+        base.PostSpawnSetup(respawningAfterLoad);
+        if (WantsTicks) Vehicle.RequestTickStart(this);
+    }
+
+    public override void CompTick()
+    {
+        base.CompTick();
+        if (WantsTicks)
+        {
+            riders.Tick(Vehicle);
+            return;
+        }
+        riders.Rest();
+        Vehicle.RequestTickStop(this);
+    }
 
     public ThingOwner GetDirectlyHeldThings() => held;
 
@@ -67,6 +93,7 @@ public sealed class CompPhobosHold : VehicleComp, IThingHolder, IVehicleCarriedL
     {
         base.PostExposeData();
         Scribe_Deep.Look(ref held, "PhobosHold_Held", this);
+        riders.Expose("PhobosHold_RidersIdle");
         if (Scribe.mode == LoadSaveMode.PostLoadInit) held ??= new ThingOwner<VehiclePawn>(this);
     }
 
@@ -144,6 +171,7 @@ public sealed class CompPhobosHold : VehicleComp, IThingHolder, IVehicleCarriedL
         map.GetDetachedMapComponent<VehiclePositionManager>()?.ReleaseClaimed(other);
         held.TryAdd(other, canMergeWithExistingStacks: false);
         CarriedLoads.Changed(v);
+        if (WantsTicks) v.RequestTickStart(this);
         Seen.Note("vehicle.hold", v, variant: "loaded");
         Messages.Message("PhobosHold_MsgLoaded".Translate(other.LabelShort.Named("LOAD"), v.LabelShort.Named("VEHICLE")).Resolve(), v,
             MessageTypeDefOf.SilentInput, historical: false);

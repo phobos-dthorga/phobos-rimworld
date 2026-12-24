@@ -274,7 +274,8 @@ internal sealed class VehicleUpdate
         CompFueledTravel? fuel = vehicle.CompFueledTravel;
         bool hasFuel = fuel == null || !fuel.EmptyTank;
         bool flying = vehicle.CompVehicleLauncher?.inFlight ?? false;
-        Vehicles.World.VehicleCaravan? caravan = vehicle.GetVehicleCaravan();
+        // Its own convoy: one towed or carried along runs no engine of its own (Framework 0.898.1).
+        Vehicles.World.VehicleCaravan? caravan = vehicle.OwnCaravan();
         comp.Air.RefreshAir(vehicle, caravan);
         bool caravanMoving = caravan != null && caravan.vehiclePather != null && caravan.vehiclePather.MovingNow;
         bool drafted = vehicle.Spawned && vehicle.Drafted;

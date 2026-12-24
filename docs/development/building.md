@@ -135,7 +135,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFarming` | 8 | 0 | 0 | 0 |
 | `PhobosFramework` | 68 | 12 | 1 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
-| `PhobosFramework.Vehicles` | 138 | 23 | 1 | 0 |
+| `PhobosFramework.Vehicles` | 143 | 23 | 1 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Rimefeller` | 1 | 0 | 0 | 0 |
@@ -161,7 +161,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 5 | 0 | 0 | 0 |
 
-331 patched methods named in attributes, 56 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+336 patched methods named in attributes, 56 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -295,7 +295,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework.Vehicles</code>: 138 patched methods, 23 by name</summary>
+<details><summary><code>PhobosFramework.Vehicles</code>: 143 patched methods, 23 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework.Vehicles/`) |
 | --- | --- | --- |
@@ -311,6 +311,8 @@ Every HarmonyPatch attribute was read.
 | `Building_Trap.CheckSpring` | prefix | `Service/VehicleTraps.cs` |
 | `Caravan.AllOwnersDowned (getter)` | postfix | `Remote/RemoteControl.cs` |
 | `Caravan.AllOwnersHaveMentalBreak (getter)` | postfix | `Remote/RemoteControl.cs` |
+| `Caravan.ContainsPawn` | postfix | `Service/HeldRiders.cs` |
+| `Caravan.IsOwner` | postfix | `Service/HeldRiders.cs` |
 | `Caravan.NightResting (getter)` | postfix | `Camp/NightDriving.cs` |
 | `Caravan_BedsTracker.GetUsableBeds` | postfix | `Camp/Berths.cs` |
 | `Caravan_BedsTracker.RecalculateUsedBeds` | postfix | `Camp/Berths.cs` |
@@ -336,6 +338,7 @@ Every HarmonyPatch attribute was read.
 | `Dialog_FormCaravan.DoWindowContents` | prefix | `Hitch/CaravanForming.cs` |
 | `Dialog_FormCaravan.TrySend` | prefix | `Service/ReformCargo.cs` |
 | `Explosion.StartExplosion` | postfix | `Service/GlassBlastPatch.cs` |
+| `Ext_Vehicles.GetVehicleCaravan` | postfix | `Service/HeldRiders.cs` |
 | `Ext_Vehicles.TryDropAllOutsideVehicle` | prefix | `Flight/FlightPatches.cs` |
 | `Ext_Vehicles.TryDropOutsideVehicle` | prefix | `Flight/FlightPatches.cs` |
 | `FireUtility.TryAttachFire` | prefix, postfix | `Flight/FlightPatches.cs`, `Service/FireFighting.cs` |
@@ -376,6 +379,7 @@ Every HarmonyPatch attribute was read.
 | `ResearchManager.StopProject` | postfix | `Service/FieldResearchPatches.cs` |
 | `RoleHelper.GetHandlerFor` | postfix | `Visits/VisitSeats.cs` |
 | `ShortCircuitUtility.DoShortCircuit` | prefix | `Service/ShortCircuits.cs` |
+| `StashedVehicle.Create` | prefix | `Service/HeldRiders.cs` |
 | `TendUtility.CalculateBaseTendQuality` | postfix | `Camp/CrewMachines.cs` |
 | `ThingListGroupHelper.Includes` | postfix | `Tanks/PasteTapFoodSourcePatch.cs` |
 | `ThingOwnerUtility.TryGetFixedTemperature` | postfix | `Service/Patches.cs` |
@@ -384,7 +388,8 @@ Every HarmonyPatch attribute was read.
 | `TurretShotReport.HitReportFor` | postfix | `Service/TurretPacePatches.cs` |
 | `VehicleCaravan.GetInspectString` | postfix | `Camp/WayFindingConvoys.cs` |
 | `VehicleCaravan.Launch` | prefix | `Flight/EnemySkies.cs` |
-| `VehicleCaravan.Notify_MemberDied` | prefix | `Service/LostConvoys.cs` |
+| `VehicleCaravan.Notify_MemberDied` | prefix | `Service/HeldRiders.cs`, `Service/LostConvoys.cs` |
+| `VehicleCaravan.RecacheVehicles` | postfix | `Service/HeldRiders.cs` |
 | `VehicleCaravan_PathFollower.SetupMoveIntoNextTile` | postfix | `Camp/WayFindingConvoys.cs`, `Service/SubmersiblePatches.cs` |
 | `VehicleCaravan_PathFollower.StartPath` | prefix, postfix | `Remote/RoadOrders.cs` |
 | `VehicleCaravanPathingHelper.EstimatedTicksToArrive` | prefix, postfix, finalizer | `Camp/NightDriving.cs` |

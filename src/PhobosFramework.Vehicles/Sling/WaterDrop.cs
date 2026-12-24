@@ -368,7 +368,7 @@ public class PhobosWaterRun : Thing, IThingHolder
         double dx = ahead.X - point.X, dz = ahead.Z - point.Z;
         if (dx * dx + dz * dz > 0.0001) facing = FacingOf(System.Math.Atan2(dx, dz) * 180.0 / System.Math.PI);
         Vector3 at = HelicopterAt(point);
-        if (!SlingDrawing.DrawVehicle(helicopter, at, facing)) return;
+        if (!CarriedLooks.Draw(helicopter, at, facing)) return;
         if (point.Height <= 0.2) return;
         // The bucket hangs below on its strop, one layer under the helicopter, never below the ground under it.
         float hang = Mathf.Min(WaterDrops.StropCells, (float)point.Height * WaterDrops.CruiseCells);

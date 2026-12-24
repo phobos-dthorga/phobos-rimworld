@@ -165,6 +165,9 @@ drivetrains](engines-and-drivetrain.md); how the vehicle code is laid out is in 
   or too heavy to hover with. **Overload and weather are warnings**: the lift goes ahead and strains the hook mount by the
   overload share, plus 0.25 in bad weather.
 - **Slung flight** is 0.7 of speed on the map and between tiles, and burns 1.3 × fuel a tile (authored).
+- **The load is drawn whole** (`CarriedLooks.Draw`, Framework 0.898.1): its fittings, its arm drawn in, its damage. **People inside it**
+  live on while the helicopter is on a map, and get down after 12,500 ticks of it standing there (`HeldRiders`); between tiles they
+  wait as the pilot does.
 - **From a hover** (our flight, or a VTOL-framework helicopter: the Hind, Chinook, Caracal) the aircraft flies to beside the load and hooks it, sets it down from the air, or
   releases it. A drop does nothing at 2 m or less and destroys the load at 40 m or more; a release from cruise is from 30 m, a
   crash drop from 15 m. Released over the world map, the load becomes a wreck site a caravan can recover. A hull can hang too.

@@ -313,6 +313,7 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
     {
         // Leaving the map, for a caravan or a launch, takes the hoses in.
         ShowHoses(false);
+        damageLaidCarried = false;
         deployed = false;
         this.mode = TankPumpMode.Hold;
         base.PostDeSpawn(map, mode);
@@ -1217,6 +1218,21 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
         }
         Tell("PhobosVehicleSystems_TankPurged".Translate(Vehicle.LabelShort.Named("VEHICLE")), MessageTypeDefOf.TaskCompletion);
         return true;
+    }
+
+    /// <summary>Whether this carry's damage is laid (Framework 0.898.1). Never saved.</summary>
+    bool damageLaidCarried;
+
+    /// <summary>Carried by another vehicle, the tank's damage shows as it did on the ground (Framework 0.898.1, LL17).</summary>
+    public override int DrawCarried(Rot8 facing)
+    {
+        int pictures = base.DrawCarried(facing);
+        if (CarriedLooks.LayNow(Vehicle, damageLaidCarried))
+        {
+            RedrawDamage();
+            damageLaidCarried = true;
+        }
+        return pictures + DamageLookDrawer.Count(damageShown, Props.damageOverlays.Count);
     }
 
     /// <summary>Starts the damage overlays again from nothing, after spawning.</summary>

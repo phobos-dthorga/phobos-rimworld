@@ -36,7 +36,9 @@ trips, which use the recovery tow and pushing, are on [stations, yard and depots
 - **Couplings default to "universal".** None of D'thorga Vehicles' trailers or trucks names a coupling, so they join anything;
   only D'thorga Farming's Defs name them.
 - **Off the map, a trailer is held inside its tractor's hitch**, not in the caravan. The game's food, water and pack lists never
-  see it, so our patches add its cargo back; it has no ticks of its own, and its tractor's rare tick catches it up.
+  see it, so our patches add its cargo back; it has no ticks of its own, and its tractor's rare tick catches it up. **People aboard it
+  are the exception** (Framework 0.898.1): `HeldRiders` adds them to the caravan's people and ticks their seats. So
+  `GetVehicleCaravan` answers for a towed vehicle; ask `OwnCaravan` for what its own engine and wheels do.
 - **In the Form caravan window a trailer follows its hitch** (Framework 0.303.1): an unhitched one cannot be ticked, and a hitched
   one is ticked exactly when its tractor is. When the caravan leaves, no trailer is a member: a hitched one goes in its hitch, an
   unhitched one stays. See [Forming a caravan](#forming-a-caravan).
@@ -219,6 +221,8 @@ for 0.25 chemfuel when hot.
 - **The caravan's speed** comes from the tractor's speed cap. The world map shows "{tractor} tows {trailer}: {weight} kg".
 - **Towed tanks refuel the caravan; towed kitchens cook**; a towed trailer can be left at a depot; a lost convoy keeps its
   trailers with its tractors.
+- **People in a towed vehicle** (Framework 0.898.1, `Service/HeldRiders.cs`) eat, rest and count with the convoy. If nobody is
+  left in front they come forward; they get down before a convoy is parked or garaged, and after 12,500 ticks of standing on a map.
 
 ### Forming a caravan
 
@@ -313,6 +317,7 @@ All under `src/PhobosFramework.Vehicles/` unless named.
 | `Hitch/Chains.cs`, `Hitch/Recovery.cs` | Chains (head, behind, loops, weight, room); the winch and the recovery tow |
 | `Hitch/TowRoute.cs`, `Hitch/TowClearanceCosts.cs`, `Rules/TowRouteRule.cs` | The wider way round: the route check; the cost grid in Vehicle Framework's path finder; the clearance costs |
 | `Hitch/TowTravel.cs` | The forecast; taking a trailer along, holding it and setting it down |
+| `Service/HeldRiders.cs`, `Service/CarriedLooks.cs`, `Rules/HeldVehicleRules.cs` | People inside a towed, slung or carried vehicle; drawing one whole |
 | `Hitch/CompPhobosTrailer.cs`, `Hitch/Articulated.cs` | The trailer comp (no engine, drawbar, pipes); the articulated vehicle |
 | `Hitch/Couplings.cs`, `Rules/CouplingRule.cs` | Coupling Defs, the extension and adapters; the match |
 | `Hitch/HitchJobs.cs`, `Hitch/TrailerSetUp.cs` | The coupling job; set-up and pack-up by hand |
@@ -384,6 +389,8 @@ The traps setting covers towed trailers. The "trailer cold box" load is a per-ve
 
 - **The hitch** saves its trailer and pending order, the trailer's axle and heading, the winch's target and wait, and the held
   trailer (deep) with its next set-down try, under `PhobosHitch_*` keys (`CompPhobosHitch.cs:511-517`; `TowTravel.cs:248-249`).
+- **The wait before people in a held vehicle get down** is saved by its holder: `PhobosHitch_RidersIdle`, `PhobosSling_RidersIdle`,
+  `PhobosHold_RidersIdle`.
 - **The trailer** saves its pipes (`PhobosTrailer_PipeUnderlays`); the articulated vehicle whether it is assembled.
 - **Set-up** saves whether it is deployed, its side, a stall and the hand order (`PhobosTrailerSetUp_Deployed` and its kin);
   **set-out** its packed pieces (deep), placed pieces, structure, roof, power point and side (`PhobosSetOut_*`).

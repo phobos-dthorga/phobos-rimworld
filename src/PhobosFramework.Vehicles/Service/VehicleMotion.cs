@@ -8,7 +8,7 @@ namespace Phobos.VehicleSystems;
 public static class VehicleMotion
 {
     public static bool Moving(VehiclePawn vehicle) =>
-        vehicle.GetVehicleCaravan() is { } caravan ? caravan.vehiclePather is { MovingNow: true } : vehicle.vehiclePather is { Moving: true };
+        vehicle.OwnCaravan() is { } caravan ? caravan.vehiclePather is { MovingNow: true } : vehicle.vehiclePather is { Moving: true };
 
     /// <summary>Whether a caravan is travelling now: a convoy by Vehicle Framework's own pather, a caravan on foot by the game's (Framework
     /// 0.353.0, moved here from RoadWork in 0.399.0). Paused for the night or a halt is not travelling.</summary>

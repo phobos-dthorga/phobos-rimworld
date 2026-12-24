@@ -57,7 +57,7 @@ public class SetUpMovingPart
 /// A vehicle that sets up to work: while set up it can be neither driven nor drafted (utility vehicles, principle 3). Each vehicle says what setting up means and keeps its
 /// own saved key; everything that holds it still lives here.
 /// </summary>
-public abstract class CompPhobosSetUp : VehicleComp
+public abstract class CompPhobosSetUp : VehicleComp, ICarriedLook
 {
     const string LookKey = "PhobosSetUpLook";
     const string PartKey = "PhobosSetUpPart";
@@ -166,7 +166,7 @@ public abstract class CompPhobosSetUp : VehicleComp
     {
         List<SetUpMovingPart>? parts = MovingParts;
         GraphicOverlayRenderer? renderer = Vehicle.DrawTracker?.overlayRenderer;
-        if (parts == null || renderer == null || !Vehicle.Spawned) return;
+        if (parts == null || renderer == null || !CarriedLooks.Shown(Vehicle)) return;
         RemoveMovingParts();
         foreach (SetUpMovingPart part in parts)
         {
@@ -177,8 +177,15 @@ public abstract class CompPhobosSetUp : VehicleComp
                 if (extra.look != null && extra.node != null && VehicleUpgrades.Unlocked(Vehicle, extra.node)) AddPartOverlay(renderer, part, extra.look);
             }
         }
-        if (deployed) sweptCells = new HashSet<IntVec3>(parts.SelectMany(p => SweepOf(p, swingSide)));
+        if (deployed && Vehicle.Spawned) sweptCells = new HashSet<IntVec3>(parts.SelectMany(p => SweepOf(p, swingSide)));
         Pose(deployed ? 1f : 0f);
+    }
+
+    /// <summary>Carried by another vehicle, its folded parts are drawn as on the ground (Framework 0.898.1, LL17): a crane keeps its boom.</summary>
+    public virtual int DrawCarried(Rot8 facing)
+    {
+        if (CarriedLooks.LayNow(Vehicle, partOverlays.Count > 0)) AddMovingParts();
+        return partOverlays.Count;
     }
 
     void AddPartOverlay(GraphicOverlayRenderer renderer, SetUpMovingPart part, GraphicDataOverlay look)
