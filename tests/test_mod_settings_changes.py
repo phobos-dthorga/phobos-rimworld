@@ -55,6 +55,21 @@ class SettingChangesTests(unittest.TestCase):
         self.assertEqual(0, settings.report_changes(['--since', 'HEAD'], out))
         self.assertIn('HEAD', out.getvalue())
 
+    def test_the_defaults_are_told_with_each_settings_label(self):
+        kept = settings.read_tree, settings.keyed_texts, settings.window_labels, settings.mods_of_paths
+        settings.read_tree = lambda: read(source(A, C3))
+        settings.keyed_texts = lambda: {'PhobosTest_SettingC': 'How many'}
+        settings.window_labels = lambda: {'Test': {'PhobosTest_A': 'Turn it on'}}
+        settings.mods_of_paths = lambda paths: {name: 'Test' for name in paths[0]}
+        try:
+            out = io.StringIO()
+            self.assertEqual(0, settings.main(['defaults', '--json'], out))
+        finally:
+            settings.read_tree, settings.keyed_texts, settings.window_labels, settings.mods_of_paths = kept
+        told, = json.loads(out.getvalue())['classes'].values()
+        self.assertEqual(('True', 'Turn it on'), (told['PhobosTest_A']['default'], told['PhobosTest_A']['label']))
+        self.assertEqual(('3', 'How many'), (told['PhobosTest_C']['default'], told['PhobosTest_C']['label']))
+
     def test_a_bad_revision_is_refused(self):
         self.assertEqual(2, settings.report_changes(['--since', 'no-such-revision-anywhere'], io.StringIO()))
 

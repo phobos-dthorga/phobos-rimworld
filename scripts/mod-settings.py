@@ -19,6 +19,8 @@ come from the options, then the environment, then .local/install-settings.json, 
                                                          the commit and time of each, oldest first, and what is not committed yet
                                                          last (D'thorga Companion's Mods page and Timeline read it; each commit is
                                                          read once and kept in the kit's cache)
+    python scripts/mod-settings.py defaults --json       every setting of ours as the code has it now: its default and the label the
+                                                         settings window shows (D'thorga Companion's Settings in play reads it)
 
 The owner asked on 10 Nov 2026 to be told whenever a setting of ours is added or changed, so they can look at it or set it;
 `changes` is how a session finds out, reading only the repository's history, never the game.
@@ -410,12 +412,31 @@ def defaults_document(root=ROOT, sources=None, classes=None):
     return document
 
 
+def report_defaults(argv, out=None):
+    """defaults_document of the working tree with each key's settings window label, for a program (config/installs.json names it)."""
+    out = out or sys.stdout
+    if argv != ['--json']:
+        print('usage: mod-settings.py defaults --json', file=sys.stderr)
+        return 2
+    read = read_tree()
+    mods, texts, window = mods_of_paths([read['paths']]), keyed_texts(), window_labels()
+    document = {**read['document'], 'classes': {}}
+    for cls, entries in read['document']['classes'].items():
+        labels = window.get(mods.get(cls) or '')
+        document['classes'][cls] = {key: {**entry, 'label': setting_label(key, texts, labels)} for key, entry in entries.items()}
+    json.dump(document, out)
+    out.write('\n')
+    return 0
+
+
 def main(argv=None, out=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv[:1] == ['changes']:
         return report_changes(argv[1:], out)
     if argv[:1] == ['history']:
         return report_history(argv[1:], out)
+    if argv[:1] == ['defaults']:
+        return report_defaults(argv[1:], out)
     try:
         _modkit.ensure()
     except _modkit.MissingModKit as missing:

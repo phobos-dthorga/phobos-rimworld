@@ -33,13 +33,18 @@ def row_number(value):
     return int(re.match(r'\s*(\d+)', str(value)).group(1))
 
 
+def is_watch(entry):
+    """A name of the game's that our tools copy: watched like a patch's fault, with its reason and no row in the register."""
+    return bool(entry.get('why')) and entry['row'] == 'watch'
+
+
 class TemporaryPatchesListTests(unittest.TestCase):
     def setUp(self):
         self.rows = register_rows(REGISTER.read_text(encoding='utf-8'))
         self.listed = json.loads(LIST.read_text(encoding='utf-8'))
 
     def test_every_temporary_row_is_watched_or_says_why_not(self):
-        watched = {row_number(entry['row']) for entry in self.listed['patches']}
+        watched = {row_number(entry['row']) for entry in self.listed['patches'] if not is_watch(entry)}
         excused = {int(row) for row in self.listed.get('notWatched', {})}
         self.assertEqual([], sorted(set(self.rows) - watched - excused),
                          'add these rows to config/temporary-patches.json, or to its notWatched with the reason')
@@ -47,10 +52,12 @@ class TemporaryPatchesListTests(unittest.TestCase):
     def test_every_listed_row_is_in_the_register_and_names_its_patch(self):
         for entry in self.listed['patches']:
             with self.subTest(row=entry['row']):
+                self.assertTrue(entry['members'] and entry['file'].endswith('.dll'))
+                if is_watch(entry):
+                    continue
                 number = row_number(entry['row'])
                 self.assertIn(number, self.rows, 'a row the register no longer has: remove it from the list')
                 self.assertIn(entry['patch'], self.rows[number])
-                self.assertTrue(entry['members'] and entry['file'].endswith('.dll'))
 
     def test_the_parser_reads_the_table(self):
         rows = register_rows('x\n' + SECTION + '\n\n| # | Patch |\n| --- | --- |\n| 2 | A |\n| 12 | B |\n\n## Next\n| 30 | C |\n')

@@ -46,6 +46,8 @@ flowchart LR
 - **`config/installs.json`** opts this repository in: the game, the mods folder, the backups folder (deploy's), the settings file
   naming the game's folder, the folders every mod shares (`src`, `external/phobos-log`), and the install command
   (`scripts/deploy.py --build --apply {mod}`).
+- **`settingsDefaults`** there tells Settings in play, on D'thorga Companion's Mod list, what each of our settings starts at and what
+  the settings window calls it (`scripts/mod-settings.py defaults --json`).
 - **The install record**: every deploy writes `InstallRecord.json` into the installed copy (never the repository's): the commit,
   the time, and any files with uncommitted changes under the mod's folder or the shared ones. Status shows how many commits have
   touched the mod since. Copies installed before 18 November 2026 have none.

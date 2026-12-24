@@ -16,5 +16,6 @@
   },
   "settingsChanges": ["{python}", "scripts/mod-settings.py", "changes", "--since", "{commit}", "--json"],
   "settingsInputs": ["src/**/*.cs", "src/*/*.csproj", "mods/**/Languages/*/Keyed/*.xml", "config/doc-tables.json", "scripts/mod-settings.py", "scripts/_csharp.py", "scripts/_modkit.py", "scripts/deploy.py", "external/phobos-modkit/python/phobos_modkit/**/*.py"],
-  "settingsHistory": ["{python}", "scripts/mod-settings.py", "history", "--json"]
+  "settingsHistory": ["{python}", "scripts/mod-settings.py", "history", "--json"],
+  "settingsDefaults": ["{python}", "scripts/mod-settings.py", "defaults", "--json"]
 }
