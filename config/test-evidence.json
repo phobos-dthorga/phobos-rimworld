@@ -113,14 +113,15 @@
       "they sit down by themself for half an hour": {"needs": "the job, and how long"},
       "they feel better for four days": {"needs": "the memory's length read back"}}},
     "1855": ["radio.therapy-brought"],
-    "1856": {"claims": "da4c1da470", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "1856": {"claims": "da4c1da470", "read": "Third reader of ta-s4 test claims", "parts": {
       "somebody hears one and feels better": {"proof": "result", "evidence": [{"key": "radio.therapy-reached", "variant": "heard", "expect": {"mood": "> 0"}}]},
       "a tape lies by the station each time": {"needs": "a note as the tape is put down"},
-      "the second hears it over their radio with nobody near": {"needs": "how it was heard, in the note"},
-      "to the third the words are read out": {"needs": "a note of the words read out"}}},
+      "somebody well goes to it, and the second hears it over their radio with nobody near": {"needs": "how it was heard, in the note"},
+      "the words are read out to somebody": {"proof": "result", "evidence": [{"key": "radio.therapy-reached", "variant": "read out"}]},
+      "they are read out because no tape could be played to them": {"needs": "whether it came as a tape, and why it was not played, in the note"}}},
     "1857": [{"key": "radio.therapy-reached", "variant": "from a distance"}],
     "1858": {"parts": {"The breakdown ends": [{"key": "radio.therapy-breakthrough", "variant": "breakdown"}], "their worst memory is gone": [{"key": "radio.therapy-breakthrough", "variant": "low"}]}},
-    "1860": {"claims": "0cc965df85", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "1860": {"claims": "0cc965df85", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "3428cbbc07"}, "parts": {
       "an answer comes as a voice": {"proof": "result", "evidence": [{"key": "radio.therapy-answer", "variant": "Voice"}]},
       "a tape for a bad day is at least a voice": {"needs": "whether it was asked for a bad day, in the note"},
       "nobody is sent to hear it": {"needs": "a note that it is kept for a bad day"},
@@ -211,7 +212,7 @@
     "1955": {"parts": {
       "One letter": ["radio.satellite-turning"]
     }},
-    "1983": {"claims": "459dd1b8d3", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "1983": {"claims": "459dd1b8d3", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "456c2db05d"}, "parts": {
       "the mast passes calls on 4 channels": {"proof": "figure", "evidence": [{"key": "radio.second-relay-radio", "must": {"channels": "= 4"}}]},
       "two radios through a combiner work at half power each": {"needs": "the power of each, read back"},
       "the caravan pays what the button named": {"needs": "the goods before and after"},
@@ -225,7 +226,7 @@
     }},
     "1987": [{"key": "radio.calls-group", "variant": "AtDesk"}],
     "1988": [{"key": "radio.calls-group", "variant": "Pictures"}],
-    "1992": {"claims": "6358a7693a", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "1992": {"claims": "6358a7693a", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "e54a6f5f53"}, "parts": {
       "the window opens": {"proof": "result", "evidence": [{"key": "radio.calls-window"}]},
       "it opens without pausing": {"needs": "whether the game ran on"},
       "each town in reach has its line, and each out of reach its reason": {"needs": "the lists checked as they open"},
@@ -633,7 +634,7 @@
       "by hand": [{"key": "framework.bill-made", "variant": "PhobosRadio_MakeCarbonPaperByHand"}],
       "at the bench": [{"key": "framework.bill-made", "variant": "PhobosRadio_CoatCarbonPaper"}]
     }},
-    "2296": {"claims": "3421fe7bce", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "2296": {"claims": "3421fe7bce", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "c988d21b53"}, "parts": {
       "a town's trade is noted": {"proof": "result", "evidence": [{"key": "radio.gazette-noted", "variant": "Trade"}]},
       "a town hit is noted": {"proof": "result", "evidence": [{"key": "radio.gazette-noted", "variant": "TownHit"}]},
       "a town's harvest is noted": {"proof": "result", "evidence": [{"key": "radio.gazette-noted", "variant": "*Harvest"}]},
@@ -725,7 +726,7 @@
       "no red error": {"proof": "clean"}}},
     "2342": [{"key": "radio.watcher-launch"}],
     "2343": [{"key": "radio.watcher-overhead"}],
-    "2344": {"claims": "e419643935", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "2344": {"claims": "e419643935", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "821eafac3c"}, "parts": {
       "another faction's satellite pictures a home": {"proof": "result", "evidence": [{"key": "radio.watcher-picture"}]},
       "it is hostile, and the message names it": {"needs": "its faction's standing, and whether the message was sent"},
       "once a pass, and never at night": {"needs": "the hour, and the time since the last by that satellite"},
@@ -756,8 +757,8 @@
     "2446": [{"key": "radio.treaty-record", "expect": {"treaties": "> 0"}}],
     "2447": [{"key": "radio.rimpacts-moved", "variant": "clean", "expect": {"mercenaries": "> 0"}}, {"key": "radio.rimpacts-wars-moved", "variant": "keep"}],
     "2448": [{"key": "radio.rimpacts-moved", "variant": "clean"}, {"key": "radio.rimpacts-wars-moved", "variant": "end"}],
-    "2449": {"claims": "c692947d6b", "read": "Second-reader pass on ta-s4 test claims", "parts": {
-      "the client states are there after the load": {"proof": "figure", "evidence": [{"key": "radio.rimpacts-gone", "must": {"clients": ">= 1"}}]},
+    "2449": {"claims": "c692947d6b", "read": "Third reader of ta-s4 test claims", "parts": {
+      "a client state is there after the load": {"proof": "result", "evidence": [{"key": "radio.rimpacts-gone", "expect": {"clients": ">= 1"}}]},
       "each has its towns and its governor": {"needs": "both read back after the load"},
       "no faction is missing or unnamed": {"needs": "the factions checked after the load"},
       "wars and occupied towns stand as moved": {"needs": "both counted before and after the move"},
@@ -928,7 +929,7 @@
       "red for carbon monoxide": [{"key": "medical.alarm-strobe", "variant": "CarbonMonoxide"}],
       "white for smoke": [{"key": "medical.alarm-strobe", "variant": "Smoke"}]
     }},
-    "2810": {"claims": "fc312c15ee", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "2810": {"claims": "fc312c15ee", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "64cc46bd9a"}, "parts": {
       "the lamp is lit on a machine in trouble": {"proof": "result", "evidence": [{"key": "framework.plant-trip-lamp"}]},
       "it lights as the machine trips": {"needs": "the time since the trip, in the note"},
       "it goes out once the reading is fine, or the power is cut": {"needs": "a note as it goes out, and why"},
@@ -983,7 +984,7 @@
       "blocks": [{"key": "framework.heated-giveback", "variant": "blocks", "detail": "PhobosChemistry_HeatedPipe*", "expect": {"blocks": ">= 1"}}]
     }},
     "2703": [{"key": "framework.piped-fuel", "detail": "PhobosFramework_GeneratorHall*", "expect": {"kilograms": "> 0"}}],
-    "2704": {"claims": "f36ed5813c", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "2704": {"claims": "f36ed5813c", "read": "Third reader of ta-s4 test claims", "parts": {
       "the burner is fitted": {"proof": "result", "evidence": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosChemistry_UpgradeOilBurner"}]},
       "the burner is drawn": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosChemistry_UpgradeOilBurner"}]},
       "fitting it opens the kiln's asphalt port": {"proof": "result", "evidence": [{"key": "framework.upgrade-port", "variant": "PhobosChemistry_LimeKiln"}]},
@@ -991,6 +992,7 @@
       "before it, the kiln takes no asphalt and nobody is asked to light it for oil": {"needs": "a check of a kiln without one"},
       "lime is made on asphalt alone, about 11 kg a day": {"needs": "the asphalt burnt in a day, and the lime"},
       "banked it burns about half, and out it stops": {"needs": "the same by how it is fired"},
+      "the fire box and the shaft reach burning heat, and the tank's gauge falls by what is burnt": {"needs": "both temperatures, and the tank before and after"},
       "the burner over the fire door, and in the window": {"owner": "look"}}},
     "2701": {"parts": {
       "tank": [{"key": "framework.heated-room", "variant": "store", "detail": "PhobosChemistry_AsphaltTank", "expect": {"watts": "> 0"}}],
@@ -1001,7 +1003,7 @@
       "page": [{"key": "radio.industry-page", "expect": {"towns": "> 0"}}]
     }},
     "2706": [{"key": "radio.industry-broken"}],
-    "2707": {"claims": "73f8d3a597", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "2707": {"claims": "73f8d3a597", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "64ecac92c8"}, "parts": {
       "a hauler loads what is missing": {"proof": "result", "evidence": [{"key": "factory.hand-load"}]},
       "several stacks are gathered into one load": {"proof": "result", "evidence": [{"key": "factory.hand-load", "expect": {"stacks": "> 1"}}]},
       "off, nothing is carried": {"needs": "a check of loads with the button off"},
@@ -1386,7 +1388,7 @@
       "regular": [{"key": "radio.market-memory", "variant": "regular"}],
       "offer": [{"key": "radio.market-memory", "variant": "offer"}]
     }},
-    "2149": {"claims": "6344995a76", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "2149": {"claims": "6344995a76", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "3363592c9b"}, "parts": {
       "a party sets out": {"proof": "result", "evidence": [{"key": "radio.ground-traffic", "variant": "sent"}]},
       "one is heard on the radio": {"proof": "result", "evidence": [{"key": "radio.ground-traffic", "variant": "radio"}]},
       "one is seen": {"proof": "result", "evidence": [{"key": "radio.ground-traffic", "variant": "seen"}]},
@@ -1575,13 +1577,15 @@
     "1965": {"parts": {"Within a few seconds the patient shows": ["medical.litter-oxygen"]}},
     "1964": {"parts": {"Near the edge the aircraft still dodges": ["vehicles.warning-burn-through"]}},
     "1963": {"parts": {"Behind the rack set the whip and the wire get through less well": [{"key": "radio.vehicle-hf-untuned", "expect": {"lossDb": "1..12"}}], "the halt wire still works on 80 and 40 m": ["radio.vehicle-hf-beyond-tuner"]}},
-    "1962": {"claims": "8389f1166a", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "1962": {"claims": "8389f1166a", "read": "Third reader of ta-s4 test claims", "parts": {
       "the warning receiver hears a radar": {"proof": "result", "evidence": ["aircraft.warning-receiver-heard"]},
       "well before any tracking warning": {"needs": "the time from one to the other"},
       "the tracking, lock-on and launch warnings still come": {"needs": "those warnings' notes for the same flight"},
       "its direction points at the site": {"needs": "the direction told beside the true one"},
       "each site is told once while it stays heard": {"needs": "the time since the last for that site"},
       "flying low or behind a ridge it is heard later": {"needs": "the distance beside the height"},
+      "it hears one that has not seen the aircraft yet": {"proof": "result", "evidence": [{"key": "aircraft.warning-receiver-heard", "variant": "unseen"}]},
+      "the message says whose and what it is, and whether it can see the aircraft": {"needs": "the message's words beside the site's own"},
       "no red error": {"proof": "clean"}}},
     "1961": {"parts": {
       "Up to three windows are listed": ["radio.satellite-windows"],
@@ -1724,7 +1728,7 @@
     }},
     "1314": [{"key": "radio.mailed-advice", "variant": "home"}],
     "1316": [{"key": "radio.mail-asked", "expect": {"sent": "> 1"}}],
-    "1317": {"claims": "bf2b9f20c3", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "1317": {"claims": "bf2b9f20c3", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "325ffe2efd"}, "parts": {
       "a town's price list comes": {"proof": "result", "evidence": [{"key": "radio.mail-prices", "expect": {"sells": "> 0"}}]},
       "it tells their silver, and when new stock comes": {"needs": "both, in the note"},
       "the prices are what the town asks and pays": {"needs": "a price beside the town's own at a visit"},
@@ -1835,10 +1839,11 @@
       "a mix of its own": ["radio.town-mix"]
     }},
     "1564": [{"key": "radio.town-kept", "expect": {"kept": ">= 1"}}],
-    "1565": {"claims": "daf77a00e8", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "1565": {"claims": "daf77a00e8", "read": "Third reader of ta-s4 test claims", "parts": {
       "a band is found out by listening": {"proof": "result", "evidence": ["radio.town-heard"]},
       "the pane's On the air line shows the band": {"needs": "the pane's line, in a note"},
-      "the rest still says not heard yet": {"needs": "what is not heard, in the note"}}},
+      "the rest still says not heard yet": {"needs": "what is not heard, in the note"},
+      "it is the band you spoke on": {"needs": "whether it was a call or overheard, and the call's band, in the note"}}},
     "1566": {"claims": "5443009d84", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "checked": {"by": "Second-reader pass on ta-s4 test claims", "as": "bdd36a10e8"}, "parts": {
       "visitors tell of their town": {"proof": "result", "evidence": [{"key": "radio.town-told", "variant": "visitors"}]},
       "the town's tab has nothing left as not heard yet": {"needs": "what is left, in the note"}}},
@@ -1916,8 +1921,9 @@
     }},
     "1641": [{"key": "framework.forecast-page"}],
     "1642": [{"key": "framework.weather-read"}],
-    "1643": {"claims": "0f54f53447", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "1643": {"claims": "0f54f53447", "read": "Third reader of ta-s4 test claims", "parts": {
       "a day's forecast is judged": {"proof": "result", "evidence": [{"key": "framework.forecast-judged"}]},
+      "how often it was right is counted from the days kept": {"needs": "the page's figure beside the days it counts, in a note"},
       "the bands, the temperature and the dial, and later each day's bar and how often it was right, are easy to read": {"owner": "look"}}},
     "1644": [{"key": "framework.frost-warning"}],
     "1645": {"parts": {
@@ -1995,21 +2001,22 @@
       "1,200 W": [{"key": "framework.radioisotope.gives", "variant": "PhobosFramework_Radioisotope1200W", "expect": {"watts": "> 1100"}}]
     }},
     "1294": [{"key": "framework.radioisotope.cracked", "variant": "generator", "expect": {"cells": "> 0"}}],
-    "1391": {"claims": "42c4b0375a", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "1391": {"claims": "42c4b0375a", "read": "Third reader of ta-s4 test claims", "parts": {
       "the gap-filler is drawn on its tower": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeRadarTower", "detail": "*GapFiller*"}]},
-      "the air-search radar is drawn on its tower": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeRadarTower", "detail": "*AirSearch*"}]},
+      "the ground under the air-search radar's tower is drawn": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeRadarTower", "detail": "*AirSearch*"}]},
       "the long-range radar is drawn on its tower": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeRadarTowerTall"}]},
       "the window tells how far off a low aircraft is seen, without and with it": {"needs": "both figures, in a note"},
-      "no antenna floats, sinks or goes under anything": {"owner": "look"}}},
-    "1392": {"claims": "f29836c512", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+      "the air-search radar's tower itself is drawn": {"needs": "the tower's own picture noted: only the first of the upgrade's two pictures, the ground, writes a note"},
+      "each antenna turns at the top while it has power, none floats, sinks or goes under anything, and the window shows the same": {"owner": "look"}}},
+    "1392": {"claims": "f29836c512", "read": "Third reader of ta-s4 test claims", "parts": {
       "the medium-range radar's flat array is drawn": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradePhasedArray", "detail": "*PhasedArrayMediumRange"}]},
       "the long-range radar's flat array is drawn": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradePhasedArray", "detail": "*PhasedArrayLongRange"}]},
-      "the short-range radar's camera is drawn": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeOpticalTracker", "detail": "short-range*"}]},
-      "the medium-range radar's camera is drawn": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeOpticalTracker", "detail": "medium-range*"}]},
-      "the long-range radar's camera is drawn": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeOpticalTracker", "detail": "long-range*"}]},
+      "the short-range radar's camera stand is drawn": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeOpticalTracker", "detail": "short-range*"}]},
+      "the medium-range radar's camera stand is drawn": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeOpticalTracker", "detail": "medium-range*"}]},
+      "the long-range radar's camera stand is drawn": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeOpticalTracker", "detail": "long-range*"}]},
       "the camera swings to what is shot at": {"needs": "its bearing beside the target's"},
-      "it reads as an antenna": {"owner": "look"}}},
-    "1393": {"claims": "d0ca40f31f", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+      "the array reads as an antenna and does not turn, and the small camera is on its stand": {"owner": "look"}}},
+    "1393": {"claims": "d0ca40f31f", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "8da62ab29c"}, "parts": {
       "the short-range launcher's rack is drawn": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeReadyRack", "detail": "*ReadyRackShortRange"}]},
       "the medium-range launcher's rack is drawn": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeReadyRack", "detail": "*ReadyRackMediumRange"}]},
       "the long-range launcher's rack is drawn": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeReadyRack", "detail": "*ReadyRackLongRange"}]},
@@ -2043,12 +2050,13 @@
       "the array gives the station 10 dBi or a little more": {"proof": "result", "evidence": [{"key": "radio.adaptive-array", "expect": {"gainDbi": "> 9"}}]},
       "the colony's own noise there is 10 dB less": {"needs": "the noise with and without it"},
       "nothing changes on the aviation or marine bands, or toward satellites": {"needs": "a note of those links"}}},
-    "1457": {"claims": "fc701e8fb2", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "1457": {"claims": "fc701e8fb2", "read": "Third reader of ta-s4 test claims", "parts": {
       "a link runs on light": {"proof": "result", "evidence": [{"key": "radio.laser-link", "variant": "on", "expect": {"megabits": "> 600"}}]},
-      "bad weather puts it back on the radio": {"proof": "result", "evidence": [{"key": "radio.laser-link", "variant": "back to the radio"}]},
+      "in bad weather it runs on the radio": {"proof": "result", "evidence": [{"key": "radio.laser-link", "variant": "back to the radio", "detail": "*, Weather", "expect": {"megabits": "> 0"}}]},
       "it goes back to light by itself": {"needs": "the change back after bad weather, told apart from the first"},
       "the reason is the weather there": {"needs": "the reason beside the weather"},
-      "no call is cut by it": {"needs": "a check of calls as it changes over"}}},
+      "no call is cut by it": {"needs": "a check of calls as it changes over"},
+      "in smoke it runs on the radio": {"proof": "result", "evidence": [{"key": "radio.laser-link", "variant": "back to the radio", "detail": "*, Smoke", "expect": {"megabits": "> 0"}}]}}},
     "1458": {"parts": {
       "a call answered, and nobody woken": [{"key": "radio.watch-heard", "variant": "operator"}],
       "somebody woken for danger": [{"key": "radio.watch-heard", "variant": "operator woke"}]
@@ -2058,7 +2066,7 @@
     "1295": [{"key": "framework.radioisotope.dose"}],
     "1263": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeLinkBeam"}],
     "1264": [{"key": "radio.link-beam", "expect": {"moreDb": "> 0"}}],
-    "1265": {"claims": "5d367e491e", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "1265": {"claims": "5d367e491e", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "98990f5a47"}, "parts": {
       "the large dish is drawn on its tower": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeDishTower", "detail": "*DishTowerLarge"}]},
       "the small dish is drawn on its tower": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeDishTower", "detail": "*DishTower"}]},
       "the dish stands at the top turned toward its partner, does not float, sink or go under anything, and the window shows the same": {"owner": "look"}}},
@@ -2124,7 +2132,7 @@
       "the kiln burns on": {"needs": "the kiln read back in the cut"},
       "all starts again by itself, and the grid does not flicker": {"needs": "a note as the power comes back, and how often it switched"},
       "one sound of cutting out": {"owner": "sound"}}},
-    "2640": {"claims": "3817e2667f", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "2640": {"claims": "3817e2667f", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "f7c70d01e9"}, "parts": {
       "kerosene is brought into the fuel tank": {"proof": "result", "evidence": [{"key": "framework.hatch-both", "variant": "in", "detail": "fuel tank*kerosene*"}]},
       "kerosene is carried out of the fuel tank": {"proof": "result", "evidence": [{"key": "framework.hatch-both", "variant": "out", "detail": "fuel tank*kerosene*"}]},
       "the tank's window is opened": {"proof": "result", "evidence": [{"key": "framework.plant-window", "variant": "PhobosChemistry_FuelTank"}]},
@@ -2278,7 +2286,7 @@
       "with tracking": [{"key": "radio.satellite-doppler", "variant": "tracked"}]
     }},
     "888": [{"key": "radio.satellite-passes"}],
-    "887": {"claims": "55b6f1fa7a", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "887": {"claims": "55b6f1fa7a", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "c047ee0b0e"}, "parts": {
       "a radio is in touch with a satellite": {"proof": "result", "evidence": [{"key": "radio.satellite-hop", "variant": "up"}]},
       "during the pass the convoy reaches home through it": {"needs": "the convoy's whole path home, in a note"},
       "two satellites are linked": {"proof": "result", "evidence": [{"key": "radio.satellite-hop", "variant": "crosslink"}]},
@@ -2319,7 +2327,7 @@
       "Engineer": [{"key": "radio.net-tab-look", "variant": "Engineer"}],
       "the on-air lamp lit": [{"key": "radio.net-tab-on-air"}]
     }},
-    "883": {"claims": "b45a33834b", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "883": {"claims": "b45a33834b", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "00f0227740"}, "parts": {
       "drawn in Plain": {"proof": "result", "evidence": [{"key": "radio.link-sheet-look", "variant": "Plain"}]},
       "drawn in Operator": {"proof": "result", "evidence": [{"key": "radio.link-sheet-look", "variant": "Operator"}]},
       "drawn in Engineer": {"proof": "result", "evidence": [{"key": "radio.link-sheet-look", "variant": "Engineer"}]},
@@ -2339,7 +2347,7 @@
       "the front panel": ["radio.log-tab-panel"],
       "power through an amplifier": [{"key": "radio.log-tab-power", "expect": {"peakWatts": "> 0"}}]
     }},
-    "875": {"claims": "f234b2bc97", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "875": {"claims": "f234b2bc97", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "58717e7b6a"}, "parts": {
       "a meter under S9 is drawn": {"proof": "result", "evidence": [{"key": "radio.log-tab-smeter", "variant": "below-s9"}]},
       "a meter at S9 or over is drawn": {"proof": "result", "evidence": [{"key": "radio.log-tab-smeter", "variant": "over-s9"}]},
       "Plain shows a word and no decibels": {"needs": "a note of the meter in Plain"},
@@ -2347,7 +2355,7 @@
       "clicking opens the world map on it": {"needs": "a note as it is clicked"},
       "the rows, their pills and bars": {"owner": "look"},
       "no red error": {"proof": "clean"}}},
-    "876": {"claims": "f58773e3a8", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "876": {"claims": "f58773e3a8", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "f80c319eba"}, "parts": {
       "the log is drawn by day": {"proof": "result", "evidence": [{"key": "radio.log-tab-view", "variant": "by-day"}]},
       "the log is drawn as a logbook": {"proof": "result", "evidence": [{"key": "radio.log-tab-view", "variant": "columns"}]},
       "the new QSL card's entry fills its call, band, mode, report and power": {"needs": "the cells filled, in the note"},
@@ -2375,7 +2383,7 @@
     "423": {"parts": {"grit at a stock launch or landing": [{"key": "aircraft.strip-debris", "variant": "stock"}]}},
     "191": {"parts": {"a batch takes Billy's water": ["trailers.kettle-water-drawn"]}},
     "180": {"parts": {"an accessory comes back off": [{"key": "vehicles.accessory-returned", "variant": "removed"}]}},
-    "119": {"claims": "00682e0f62", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "119": {"claims": "00682e0f62", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "8353858636"}, "parts": {
       "a wreck's own parts count as gone while its mount stands": {"proof": "result", "evidence": [{"key": "vehicles.wreck-own-parts-gone", "expect": {"own parts": "< 0.01"}}]},
       "it is then destroyed": {"needs": "a note as it goes"},
       "nobody has to smash the bracket": {"needs": "a note that it was destroyed, with what was left of the bracket"},
@@ -2420,13 +2428,16 @@
       "other cargo spilled into it reads as overloaded": [{"key": "vehicles.ammo-locker", "variant": "spilled"}]}},
     "576": {"parts": {"a fitted turbo becomes a part": [{"key": "vehicles.turbo-part-set", "variant": "fitted"}],
       "it builds boost and wears on it": [{"key": "vehicles.stage.turboBoost", "variant": "on boost"}]}},
-    "577": {"claims": "8c39402ba0", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "577": {"claims": "8c39402ba0", "read": "Third reader of ta-s4 test claims", "parts": {
       "a turbo reads worn": {"proof": "result", "evidence": [{"key": "vehicles.stage.turboCondition", "variant": "worn"}]},
       "a turbo reads failing": {"proof": "result", "evidence": [{"key": "vehicles.stage.turboCondition", "variant": "failing"}]},
       "a turbo reads failed": {"proof": "result", "evidence": [{"key": "vehicles.stage.turboCondition", "variant": "failed"}]},
       "low oil starves it": {"proof": "result", "evidence": [{"key": "vehicles.stage.turboOilFeed", "variant": "starved"}]},
       "the engine loses its boost, and takes a 15% knock with the setting on": {"needs": "the boost and the engine's health read back"},
       "a mechanic replaces the dead turbo": {"needs": "a note as the new one goes on"},
+      "it reads worn below half and failing below a fifth": {"needs": "the turbocharger part's condition, in the note"},
+      "a worn turbo burns oil, with a message": {"needs": "the oil before and after, and a note of the message"},
+      "low oil reads starved before the wear begins": {"needs": "the two notes' order on one vehicle"},
       "a worn turbo smokes blue": {"owner": "look"}}},
     "578": {"parts": {"steam from an overheating engine": [{"key": "vehicles.fx-sign", "variant": "Steam"}],
       "blue oil smoke": [{"key": "vehicles.fx-sign", "variant": "OilSmoke"}],
@@ -2458,9 +2469,10 @@
       "navigation lights": [{"key": "vehicles.fx-lamps", "variant": "navigationLights"}],
       "recovery beacons": [{"key": "vehicles.fx-lamps", "variant": "recoveryBeacons"}]}},
     "603": {"parts": {"shimmer behind a turboshaft": [{"key": "vehicles.fx-shimmer", "variant": "Turboshaft"}]}},
-    "604": {"claims": "ca11a8386a", "read": "Second-reader pass on ta-s4 test claims", "parts": {
-      "a salvo's flares are thrown": {"proof": "result", "evidence": ["aircraft.fx-flares"]},
-      "three bright flares (six from the C-17 and C-27J) behind and to both sides with smoke, and a glitter of chaff": {"owner": "look"}}},
+    "604": {"claims": "ca11a8386a", "read": "Third reader of ta-s4 test claims", "parts": {
+      "three flares are thrown": {"proof": "result", "evidence": [{"key": "aircraft.fx-flares", "variant": "short", "detail": "*: 3 flares"}]},
+      "six from the C-17 and the C-27J": {"proof": "result", "evidence": [{"key": "aircraft.fx-flares", "variant": "long", "detail": "*: 6 flares"}]},
+      "the flares go behind and to both sides, slow, burn about five seconds with smoke, and a glitter of chaff follows": {"owner": "look"}}},
     "594": {"parts": {"the read ore is laid on a new map": ["vehicles.read-ground"]}},
     "595": {"parts": {"a quarry gives chunks": ["vehicles.road-quarry"]}},
     "596": {"parts": {"a trailer is hooked up from a depot": ["vehicles.depot-hook"]}},
@@ -2560,39 +2572,42 @@
     "1095": [{"key": "radio.chokes-noise", "expect": {"cutDb": "= 3"}}],
     "1094": [{"key": "radio.notch-filter", "expect": {"cutDb": "= 15"}}],
     "1093": [{"key": "radio.noise-canceller", "expect": {"quieterDb": "> 0"}}],
-    "1065": {"claims": "85065a7448", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "1065": {"claims": "85065a7448", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "5e7640b82b"}, "parts": {
       "a place names the machine that makes the most of its noise": {"proof": "result", "evidence": [{"key": "radio.noise-culprit"}]},
       "an antenna's text and the link sheet both name it": {"needs": "where it was shown, in the note"},
       "that machine really stands there and is on": {"needs": "the machine read back as it is named"},
       "at the cursor the line changes, and says a quiet spot far away": {"needs": "a note while placing"},
       "the terminal hears less of the console than the desk does": {"needs": "both levels"},
       "the game does not stutter while placing": {"needs": "the line's cost, measured"}}},
-    "1066": {"claims": "8729018fc1", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "1066": {"claims": "8729018fc1", "read": "Third reader of ta-s4 test claims", "parts": {
       "a project is shared with a town": {"proof": "result", "evidence": [{"key": "radio.joint-started"}]},
       "the work gathered grows as people research": {"needs": "the work read twice"},
       "no project is listed that could not be begun": {"needs": "the list checked as it opens"},
       "a very small project says they could add nothing": {"needs": "a note of that line"},
       "the window says what it waits for": {"needs": "a note of that line"},
+      "each town has a researcher with a name and a manner": {"needs": "both, in a note as a town is clicked"},
       "the time told is believable, and no text is cut off": {"owner": "words"}}},
     "1067": {"parts": {
       "the papers sent": [{"key": "radio.joint-sent", "expect": {"work": "> 0", "part": "> 0"}}],
       "a letter back": ["radio.joint-letter"]
     }},
-    "1068": {"claims": "b0d3041919", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "1068": {"claims": "b0d3041919", "read": "Third reader of ta-s4 test claims", "parts": {
       "notes read in add points": {"proof": "result", "evidence": [{"key": "radio.joint-read", "expect": {"points": ">= 1"}}]},
       "the project gains exactly what the message says, once": {"needs": "the project's points before and after"},
       "before any other research": {"needs": "the job chosen while other research waits"},
+      "it takes about half an hour at a powered bench": {"needs": "the time spent reading, in the note"},
       "their part of the bar in another colour": {"owner": "look"}}},
     "1069": {"claims": "b011be1540", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "checked": {"by": "Second-reader pass on ta-s4 test claims", "as": "2eb237ac52"}, "parts": {
       "the town's problem is worked and done": {"proof": "result", "evidence": [{"key": "radio.joint-ask-done", "variant": "PhobosRadio_AskBench", "expect": {"points": "> 0"}}]},
       "its bar goes on from where it was left": {"needs": "the progress read as the work is taken up again"},
       "your own project gains nothing from it": {"needs": "its points before and after"},
       "only then does the next round go": {"needs": "the order of the two"}}},
-    "1071": {"claims": "ffaae0b682", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "1071": {"claims": "ffaae0b682", "read": "Third reader of ta-s4 test claims", "parts": {
       "a project is finished with a share of theirs": {"proof": "result", "evidence": [{"key": "radio.joint-finished", "expect": {"theirShare": "> 0"}}]},
       "a last letter comes": {"needs": "a note as the letter is sent"},
       "goodwill rises by 6, once": {"needs": "goodwill read before and after"},
-      "the letters, their trust and points left over are as they were after loading": {"needs": "all three read after loading"}}},
+      "the letters, their trust and points left over are as they were after loading": {"needs": "all three read after loading"},
+      "a message says how much of it they did": {"needs": "the message's figure beside the project's cost"}}},
     "1074": {"claims": "157f948b85", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "checked": {"by": "Second-reader pass on ta-s4 test claims", "as": "862ac11334"}, "parts": {
       "a town's own field makes the plan better": {"proof": "result", "evidence": [{"key": "radio.joint-field", "expect": {"extra": "> 0"}}]},
       "its fields are the same in both places and after loading": {"needs": "the fields read again after loading"},
@@ -2607,13 +2622,14 @@
       "it is shelved, and the colonist named on it has a mood for it": {"needs": "the shelf and the mood read back"},
       "both authors are right, and the figure does what the summary says": {"needs": "the paper read beside the project"},
       "the papers read well": {"owner": "words"}}},
-    "1076": {"claims": "63caaef1e6", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "1076": {"claims": "63caaef1e6", "read": "Third reader of ta-s4 test claims", "parts": {
       "a paper gives a project its start": {"proof": "result", "evidence": [{"key": "radio.joint-paper-start", "expect": {"points": "> 0"}}]},
       "the project gains 2% of its cost": {"needs": "its points before and after, beside its cost"},
       "the paper says its start is used": {"needs": "the paper's text after the reading"},
       "the second reading gives nothing": {"needs": "a note of a second reading"},
-      "with other research in hand it gives nothing, and waits": {"needs": "a note of it waiting"}}},
-    "1077": {"claims": "781cdd2f6e", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+      "with other research in hand it gives nothing, and waits": {"needs": "a note of it waiting"},
+      "it takes about an hour's reading": {"needs": "the time spent reading, in the note"}}},
+    "1077": {"claims": "781cdd2f6e", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "fe515c7622"}, "parts": {
       "papers are in the folder": {"proof": "figure", "evidence": [{"key": "radio.joint-folder", "must": {"papers": ">= 1"}}]},
       "the folder takes one place on the shelf": {"needs": "the shelf's room before and after"},
       "papers are taken out": {"proof": "result", "evidence": [{"key": "radio.joint-paper-out", "expect": {"papers": "> 0"}}]},
@@ -2734,20 +2750,20 @@
       "it follows a satellite": [{"key": "radio.sky-mount", "detail": "heavy tracking beam*"}],
       "a link through it": [{"key": "radio.sky-antenna", "variant": "Even", "detail": "heavy tracking beam*", "expect": {"marginDb": "> 0"}}]
     }},
-    "1058": {"claims": "86a16f15e3", "read": "Second-reader pass on ta-s4 test claims", "parts": {
-      "it is aimed at one that passes": {"proof": "result", "evidence": [{"key": "radio.sky-mount", "variant": "passing", "detail": "*tracking beam*"}]},
-      "it is rested on one that stands still": {"proof": "result", "evidence": [{"key": "radio.sky-mount", "variant": "geostationary", "detail": "*tracking beam*"}]},
+    "1058": {"claims": "86a16f15e3", "read": "Third reader of ta-s4 test claims", "parts": {
+      "it is aimed at one that passes": {"proof": "result", "evidence": [{"key": "radio.sky-mount", "variant": "passing", "detail": "tracking beam*"}]},
+      "it is rested on one that stands still": {"proof": "result", "evidence": [{"key": "radio.sky-mount", "variant": "geostationary", "detail": "tracking beam*"}]},
       "its pane names the satellite, with its direction and height": {"needs": "a note of the pane's line"},
       "with no power it stands still and says why": {"needs": "a note as it loses power"},
       "it turns and tilts smoothly, and looks right from every side": {"owner": "look"}}},
-    "1059": {"claims": "cd81778a2e", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "1059": {"claims": "cd81778a2e", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "28a57ce932"}, "parts": {
       "overhead, an upright antenna loses 3 dB or more": {"proof": "result", "evidence": [{"key": "radio.upright-overhead", "expect": {"lossDb": ">= 3"}}]},
       "low in the sky it loses less": {"needs": "the loss beside the satellite's height, small ones too"},
       "a geostationary satellite is out of reach": {"needs": "a note of that link refused for it"},
       "on One speed both are as they were": {"needs": "a note with that setting"},
       "the reason says the antenna looks along the ground": {"needs": "the reason shown, in the note"}}},
-    "1060": {"claims": "6e0ac2fe90", "read": "Second-reader pass on ta-s4 test claims", "parts": {
-      "a preamplifier counts in what the station hears through its antenna": {"proof": "result", "evidence": [{"key": "radio.sky-antenna", "expect": {"preampDb": "> 0"}}]},
+    "1060": {"claims": "6e0ac2fe90", "read": "Third reader of ta-s4 test claims", "parts": {
+      "a ground station whose antenna has a preamplifier is in touch with a satellite": {"proof": "result", "evidence": [{"key": "radio.sky-antenna", "expect": {"preampDb": "> 0"}}]},
       "clearly better on 70 cm and a little on 2 m": {"needs": "the gain by band, in the note"},
       "what the satellite hears of you is the same": {"needs": "the way up read with and without it"}}},
     "1061": [{"key": "radio.bounce-town-beam", "expect": {"marginDb": "> 0"}}],
@@ -2868,13 +2884,14 @@
       "the dish opened": [{"key": "radio.satellite-dish", "variant": "opened"}]
     }},
     "1213": [{"key": "radio.sky-road", "variant": "flat"}],
-    "1215": {"claims": "006eeb09c6", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "1215": {"claims": "006eeb09c6", "read": "Third reader of ta-s4 test claims", "parts": {
       "a routine letter waits with the lamp": {"proof": "result", "evidence": [{"key": "framework.mail-told", "variant": "Lamp", "detail": "Routine*"}]},
       "a priority letter comes at the side": {"proof": "result", "evidence": [{"key": "framework.mail-told", "variant": "Letter", "detail": "Priority*"}]},
       "an immediate one opens the mail by itself": {"proof": "result", "evidence": [{"key": "framework.mail-told", "variant": "PopUp", "detail": "Immediate*"}]},
       "a flash opens the mail by itself": {"proof": "result", "evidence": [{"key": "framework.mail-told", "variant": "PopUp", "detail": "Flash*"}]},
       "a flash pauses the game if your own options would": {"needs": "whether it paused beside the option"},
       "a stranger's is marked, and only lights the lamp": {"needs": "a note of a stranger's letter"},
+      "clicking the priority letter opens the mail at it": {"needs": "a note as it is clicked"},
       "the paper-coloured letter at the side": {"owner": "look"}}},
     "1216": {"claims": "3c13f37dab", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "checked": {"by": "Second-reader pass on ta-s4 test claims", "as": "4a06076278"}, "parts": {
       "the lamp is lit for unread mail": {"proof": "result", "evidence": ["radio.mail-lamp"]},
@@ -3344,7 +3361,7 @@
       "a trade is counted": {"proof": "result", "evidence": [{"key": "radio.economy-measured", "variant": "traded"}]},
       "towns you have not heard of are counted at the foot, not shown": {"needs": "the rows beside the towns heard"},
       "the rows, the graph and its marks": {"owner": "look"}}},
-    "2164": {"claims": "19fc533bed", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "2164": {"claims": "19fc533bed", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "7b98b0fba5"}, "parts": {
       "a town's times are learnt": {"proof": "result", "evidence": [{"key": "radio.economy-heard"}]},
       "they come in a letter": {"needs": "how they were learnt, in the note"},
       "the week's market report comes": {"proof": "result", "evidence": [{"key": "radio.economy-report"}]},
@@ -3372,7 +3389,7 @@
       "its saving counted": [{"key": "radio.forecast-saved", "variant": "subscriber"}],
       "a wrong forecast counted": [{"key": "radio.forecast-missed"}]
     }},
-    "2217": {"claims": "719676d51b", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "2217": {"claims": "719676d51b", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "47b6614457"}, "parts": {
       "a stretch beyond every town is worth part of a round": {"proof": "result", "evidence": [{"key": "radio.joint-stretch", "expect": {"part": "< 1", "worth": "> 0"}}]},
       "it is offered, and the tooltip says 50%": {"needs": "a note of the offer and the figure shown"},
       "the plan's hours together are a little better than alone": {"needs": "the hours with and without them"},
@@ -3629,7 +3646,7 @@
     "857": ["framework.standby-battery.solar"],
     "860": [{"key": "radio.fan-dipole", "variant": "PhobosRadio_Dipole40Flat"}],
     "861": ["radio.digital-reach"],
-    "862": {"claims": "ead333ba29", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "862": {"claims": "ead333ba29", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "2d2ebd0f4d"}, "parts": {
       "a town out of voice's reach is found by digital": {"proof": "result", "evidence": ["radio.digital-faction"]},
       "it is in the call menu and can be called": {"needs": "a note as it is called"},
       "the call offers the trader, aid and check-in only": {"needs": "the choices offered, in the note"},
@@ -3658,11 +3675,13 @@
     "913": {"parts": {"announced": ["radio.contest-announced"], "contacts made": [{"key": "radio.contest-contact", "expect": {"contacts": ">= 1"}}],
       "placed": [{"key": "radio.contest-result", "expect": {"placing": ">= 1"}}]}},
     "914": {"parts": {"call for help passed on": [{"key": "radio.person-relay", "variant": "help"}], "sighting passed on": [{"key": "radio.person-relay", "variant": "sighting"}]}},
-    "915": {"claims": "d004be0977", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "915": {"claims": "d004be0977", "read": "Third reader of ta-s4 test claims", "parts": {
       "a message is passed on": {"proof": "result", "evidence": [{"key": "radio.regional-net", "expect": {"goodwill": ">= 1"}}]},
       "both factions' goodwill is up by 2": {"needs": "both read before and after"},
       "the two think a little better of each other": {"proof": "result", "evidence": [{"key": "radio.regional-net", "variant": "closer"}]},
       "a letter asks, and with Answer neighbours ticked none does": {"needs": "a note of how it was agreed"},
+      "the letter names both settlements and the best colonist with people": {"needs": "the letter's names beside the colonists' skills"},
+      "yes sends them to the radio for about half an hour": {"needs": "the time from the answer to the message passed on"},
       "no red error": {"proof": "clean"}}},
     "916": {"claims": "597d6b91da", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "checked": {"by": "Second-reader pass on ta-s4 test claims", "as": "5b524d4e40"}, "parts": {
       "settlements speak on the net": {"proof": "result", "evidence": [{"key": "radio.trade-net", "expect": {"settlements": ">= 1"}}]},
@@ -3679,7 +3698,7 @@
       "no red error": {"proof": "clean"}}},
     "918": {"parts": {"a numbers station": [{"key": "radio.strange-signal", "variant": "numbers"}], "a dead band or the dead": [{"key": "radio.strange-signal", "variant": "deadband"}, {"key": "radio.strange-signal", "variant": "thedead"}]}},
     "920": [{"key": "radio.watch-roster"}],
-    "921": {"claims": "2b32845914", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "921": {"claims": "2b32845914", "read": "Third reader of ta-s4 test claims", "parts": {
       "the radar gives its alarm": {"proof": "result", "evidence": ["radio.radar-alarm"]},
       "the contact is called on the net": {"proof": "result", "evidence": [{"key": "radio.radar-net", "variant": "held"}]},
       "the landing is called": {"proof": "result", "evidence": [{"key": "radio.radar-net", "variant": "landing"}]},
@@ -3687,6 +3706,8 @@
       "those caught unawares are given theirs": {"proof": "result", "evidence": [{"key": "radio.radar-memories", "expect": {"caught": "> 0"}}]},
       "the alarm wakes a sleeper": {"needs": "the sleeper read back"},
       "non-fighters in touch go indoors": {"needs": "a note as they are sent in"},
+      "the call says who, how many, which side and how long": {"needs": "the call's words beside the raid's own figures"},
+      "the lamp keys as they call": {"needs": "a note of the lamp as the call starts"},
       "no red error": {"proof": "clean"}}},
     "922": {"claims": "4458200c53", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "checked": {"by": "Second-reader pass on ta-s4 test claims", "as": "1123660874"}, "parts": {
       "the morning band report is given": {"proof": "result", "evidence": [{"key": "radio.band-report"}]},
@@ -3725,7 +3746,7 @@
       "the message counts who heard and who was spared": {"needs": "the counts beside the people"},
       "no red error": {"proof": "clean"}}},
     "946": [{"key": "radio.propaganda", "variant": "countered"}],
-    "1025": {"claims": "ee08c6bdd2", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "1025": {"claims": "ee08c6bdd2", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "4711c8a9a2"}, "parts": {
       "a data speed is worked out for a link": {"proof": "result", "evidence": [{"key": "radio.data-speed", "expect": {"sendingBps": "> 0"}}]},
       "the sheet shows both speeds": {"needs": "a note as the sheet draws them"},
       "1.2 kbit/s by hand-held, faster with a modem, slower farther out": {"needs": "the speed beside the radio, modem and distance"},
@@ -3841,7 +3862,7 @@
     "676": {"parts": {"worn out": [{"key": "radio.relay-mast-lost", "variant": "worn"}],
       "raided": [{"key": "radio.relay-mast-lost", "variant": "raided"}],
       "serviced": [{"key": "radio.relay-mast-lost", "variant": "serviced"}]}},
-    "677": {"claims": "0ca4c09c6f", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "677": {"claims": "0ca4c09c6f", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "1b904804a9"}, "parts": {
       "a thing is selected on the world map, where rings are drawn": {"proof": "result", "evidence": ["radio.reach-drawn"]},
       "the reach is drawn on the world map": {"needs": "a note where a ring is really drawn: today's is written for anything selected there"},
       "the ring is wider on a hill": {"needs": "the ring's size beside the ground's height"},
@@ -3856,11 +3877,13 @@
       "the game runs as before": {"needs": "the drawing's cost, measured"},
       "bright near the colony, dark red where too weak, darker behind a range": {"owner": "look"}}},
     "701": [{"key": "radio.world-cover-network", "variant": "PhobosRadioCover_Vehicle"}],
-    "712": {"claims": "a2c34dc177", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "712": {"claims": "a2c34dc177", "read": "Third reader of ta-s4 test claims", "parts": {
       "the window opens on a path": {"proof": "result", "evidence": ["radio.world-link-sheet"]},
       "the words name the ground that decides and how far off it is": {"needs": "the ground named beside the path's own"},
       "Show that ground looks at its tile": {"needs": "a note as it is pressed"},
       "a path through a relay shows one picture a hop": {"needs": "the hops drawn, in the note"},
+      "the button's bars show the convoy's reach": {"needs": "the button's outcome beside the path's own"},
+      "the convoy's own line gives the ground's distance": {"needs": "a note of that line"},
       "hills as columns, the line between the aerials, and the deciding ground in orange": {"owner": "look"}}},
     "720": {"parts": {"sits on a chair at the desk": [{"key": "radio.desk-seat", "variant": "chair"}],
       "stands with no chair": [{"key": "radio.desk-seat", "variant": "standing"}]}},
@@ -3901,7 +3924,7 @@
       "each stands right on its pole, mast or tower, its wires from the tops": {"owner": "look"}}},
     "788": ["radio.carried-handheld"],
     "796": ["framework.raid-hold-once"],
-    "808": {"claims": "2cdbe9788f", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "808": {"claims": "2cdbe9788f", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "a571d34bf3"}, "parts": {
       "the scope is opened": {"proof": "result", "evidence": ["radio.radar-scope"]},
       "a contact in reach is found": {"proof": "result", "evidence": ["radio.radar-contact"]},
       "the radar's text gives its band, its height and how far it sees a fighter and a drop": {"needs": "those figures, in a note"},
@@ -3927,7 +3950,7 @@
     "848": ["radio.sam-raid-turned-back"],
     "882": ["radio.orbit-found"],
     "881": {"parts": {"the game's own turrets": [{"key": "radio.radar-gun", "variant": "game"}], "Combat Extended's turrets": [{"key": "radio.radar-gun", "variant": "Combat Extended"}]}},
-    "814": {"claims": "aa76013bcb", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "814": {"claims": "aa76013bcb", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "9fc33d36a9"}, "parts": {
       "a pod jams over a map": {"proof": "result", "evidence": [{"key": "radio.jam-pod", "variant": "over a map"}]},
       "the station's coverage shrinks under it": {"needs": "the tiles in reach before and under it"},
       "off or landed, it does nothing": {"needs": "a note as it stops, and why"},
@@ -3947,7 +3970,7 @@
       "with an operator it drafts and drives": {"needs": "a note as it drives"},
       "the button stays greyed and never flickers": {"owner": "look"}}},
     "911": [{"key": "radio.colony-noise-world", "variant": "hf"}],
-    "902": {"claims": "7c8c47cc94", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "902": {"claims": "7c8c47cc94", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "ad1cf12b1d"}, "parts": {
       "a named machine makes its noise": {"proof": "result", "evidence": [{"key": "radio.machine-noise", "variant": "named"}]},
       "a machine is judged by what it does": {"proof": "result", "evidence": [{"key": "radio.machine-noise", "variant": "function"}]},
       "a machine is judged by its build menu": {"proof": "result", "evidence": [{"key": "radio.machine-noise", "variant": "group"}]},
@@ -3975,13 +3998,15 @@
       "the HF bands tab in dev mode": ["radio.hf-band-panel"],
       "the band rose on the world map in dev mode": ["radio.hf-band-rose"]
     }},
-    "778": {"claims": "0dcbf63561", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "778": {"claims": "0dcbf63561", "read": "Third reader of ta-s4 test claims", "parts": {
       "a colonist working alone chats on the air": {"proof": "result", "evidence": [{"key": "radio.air-chat", "variant": "lone"}]},
       "a colonist with others near chats on the air": {"proof": "result", "evidence": [{"key": "radio.air-chat", "variant": "company"}]},
       "on a faint link a chat is taken as a slight": {"proof": "result", "evidence": [{"key": "radio.air-chat", "variant": "misheard"}]},
       "their social log shows the chat": {"needs": "the log's entry, read after the chat"},
       "the station's lamp lights and its text names both while they talk": {"needs": "a note of the lamp and the line as a chat starts"},
-      "with the setting off, nobody chats": {"needs": "a count of chats with it off"}}},
+      "with the setting off, nobody chats and the lamp blinks by its old rhythm": {"needs": "a count of chats and the lamp's rhythm with it off"},
+      "the two are out of earshot of each other": {"needs": "the distance between them, in the note"},
+      "the one working alone chats most often": {"needs": "chats counted beside how many work alone"}}},
     "779": {"parts": {
       "an evening call goes through": ["radio.air-evening-call"],
       "an evening call cannot get through": ["radio.air-no-answer"]
@@ -4072,7 +4097,7 @@
     "765": {"parts": {"the aircraft page opens": [{"key": "vehicles.schematic.opened", "detail": "PhobosVehicleSchematic_Turb*Aircraft"}], "an engine's tab is pressed": ["vehicles.schematic.engine-tab"]}},
     "713": [{"key": "radio.world-cover-network", "variant": "PhobosRadioCover_RelayMast"}],
     "714": ["radio.world-cover-full-relay"],
-    "704": {"claims": "417179c054", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "704": {"claims": "417179c054", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "18652095c3"}, "parts": {
       "it is finished in the background": {"proof": "result", "evidence": [{"key": "radio.coverage-finished", "variant": "background"}]},
       "it is finished while shown": {"proof": "result", "evidence": [{"key": "radio.coverage-finished", "variant": "shown"}]},
       "coming back, it never starts again at 0%": {"needs": "the share done as it is looked at again"},
@@ -4090,7 +4115,7 @@
     "718": {"parts": {"an antigrain blast doses people": [{"key": "health.radiation-burst", "variant": "Antimatter", "detail": "*Antigrain*"}],
       "the nuclear boiler doses people": [{"key": "health.radiation-burst", "variant": "Nuclear", "detail": "RefuseNuclearBoiler*"}]}},
     "719": {"parts": {"Legion's strike doses by distance": [{"key": "health.radiation-burst", "variant": "Nuclear", "detail": "DMSL_AerialSupport_NuclearStrike*"}]}},
-    "710": {"claims": "7efe0f4c67", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "710": {"claims": "7efe0f4c67", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "ed4371dbd6"}, "parts": {
       "an upgraded station works more bands": {"proof": "result", "evidence": [{"key": "radio.aviation-bands", "variant": "station"}]},
       "an upgraded mast antenna works more bands": {"proof": "result", "evidence": [{"key": "radio.aviation-bands", "variant": "antenna", "detail": "mast antenna*"}]},
       "the new bands are the aviation ones": {"needs": "which bands, in the note"},
@@ -4104,8 +4129,8 @@
       "radios": [{"key": "vehicles.jammer-mode", "variant": "Radios"}],
       "radar and radios": [{"key": "vehicles.jammer-mode", "variant": "Both"}],
       "off": [{"key": "vehicles.jammer-mode", "variant": "Off"}]}},
-    "707": {"claims": "1195856a07", "read": "Second-reader pass on ta-s4 test claims", "parts": {
-      "the colony's own jammer is heard by a radio": {"proof": "result", "evidence": [{"key": "radio.jamming", "variant": "ours"}]},
+    "707": {"claims": "1195856a07", "read": "Third reader of ta-s4 test claims", "parts": {
+      "the Busbar's jammer counts in the map's radio noise": {"proof": "result", "evidence": [{"key": "radio.jamming", "variant": "ours", "detail": "Busbar*"}]},
       "a jammed radio burns through": {"proof": "result", "evidence": [{"key": "radio.jammed-link", "variant": "burns through"}]},
       "a jammed radio is lost": {"proof": "result", "evidence": [{"key": "radio.jammed-link", "variant": "lost"}]},
       "it is the near one that burns through and the far one that is lost": {"needs": "the distance to the jammer, in the note"},
@@ -4247,14 +4272,16 @@
       "re-glazed": [{"key": "vehicles.glass", "variant": "reglazed"}],
       "the alert": ["vehicles.glass-alert"]
     }},
-    "374": {"claims": "a7cb9dbf28", "read": "Second-reader pass on ta-s4 test claims", "parts": {
-      "a doctor is found the right medicine to give": {"proof": "result", "evidence": [{"key": "radiation.medicine", "variant": "given"}]},
+    "374": {"claims": "a7cb9dbf28", "read": "Third reader of ta-s4 test claims", "parts": {
+      "a doctor is found anti-sickness tablets to give": {"proof": "result", "evidence": [{"key": "radiation.medicine", "variant": "given", "detail": "*Antiemetic"}]},
       "a marrow stimulant is in the body during the course": {"proof": "result", "evidence": [{"key": "radiation.medicine", "variant": "marrow"}]},
       "it was given within the first day": {"proof": "result", "evidence": [{"key": "radiation.medicine", "variant": "marrow", "detail": "*in time*"}]},
       "the tablets stop the vomiting": {"needs": "the sickness read before and after"},
       "Prussian blue makes the dose inside fall faster": {"needs": "the dose inside read before and after"},
       "the right-click says why where no medicine is in reach": {"needs": "a note of the reason shown"},
       "no doctor brings the same medicine again and again": {"needs": "a count of the same medicine to one patient in a day"},
+      "a doctor is found a marrow stimulant to give": {"proof": "result", "evidence": [{"key": "radiation.medicine", "variant": "given", "detail": "*MarrowStimulant"}]},
+      "a doctor is found Prussian blue to give the dusted one": {"proof": "result", "evidence": [{"key": "radiation.medicine", "variant": "given", "detail": "*PrussianBlue"}]},
       "no red error": {"proof": "clean"}}},
     "373": {"parts": {
       "dust gathered and breathed": ["radiation.dust"],
@@ -4652,17 +4679,18 @@
     }},
     "141": ["aircraft.launch-warning"],
     "142": ["aircraft.closed-sky"],
-    "143": {"claims": "83eec57245", "read": "Second-reader pass on ta-s4 test claims", "parts": {
-      "her dodge is cut below its author's": {"proof": "result", "evidence": ["aircraft.evasion-reduced"]},
+    "143": {"claims": "83eec57245", "read": "Third reader of ta-s4 test claims", "parts": {
+      "her dodge is cut below its author's": {"proof": "result", "evidence": [{"key": "aircraft.evasion-reduced", "detail": "Harrier*"}]},
       "it is the damage that cuts it": {"needs": "what cut it, in the note"},
-      "the button fires a salvo in the air": {"proof": "result", "evidence": ["aircraft.map-salvo"]},
+      "she fires a salvo in the air": {"proof": "result", "evidence": [{"key": "aircraft.map-salvo", "detail": "Harrier*"}]},
       "sound, she dodges as before": {"needs": "a note of a dodge with nothing damaged"},
       "a salvo uses four cartridges and says how many are left": {"needs": "the count before and after"},
-      "disabled, the button says why": {"needs": "a note of the reason shown"}}},
+      "disabled, the button says why": {"needs": "a note of the reason shown"},
+      "the button fires it, and only in the air": {"needs": "whether the button or the dispensers fired it, in the note, and a note of the refusal on the ground"}}},
     "145": ["aircraft.altitude-hypoxia"],
     "146": ["vehicles.cranked-turret-aims-worse", "vehicles.cranked-sway-widened"],
     "147": ["aircraft.systems-run-in-flight"],
-    "149": {"claims": "21948f36b2", "read": "Second-reader pass on ta-s4 test claims", "parts": {
+    "149": {"claims": "21948f36b2", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "e08bab7b80"}, "parts": {
       "the grid carries a heavy load": {"proof": "result", "evidence": [{"key": "vehicles.grid-hook-up", "expect": {"loadsA": ">= 20", "W": ">= 500"}}]},
       "the turret draws it, and less while it only charges": {"needs": "the turret's own draw, in the note"},
       "the grid charges the battery": {"proof": "result", "evidence": [{"key": "vehicles.grid-hook-up", "expect": {"chargingA": ">= 1"}}]},

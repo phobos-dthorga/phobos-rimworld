@@ -349,6 +349,23 @@ nothing shows. That is the weaker way as the owner chose it, and it still says s
   note yet shows the small dish on its tower.
 - **710 and 1059 are now accepted as seen often**, as neither has a claim left for the owner.
 
+**The third reading, of those 56** (23 to 24 Dec 2026, another session, against the owner's own notes and the code) [C]. **It agreed with 31 and
+corrected 25**, which wait for a reader once more. No row is newly accepted by proof: 442, 1106 and 1452 are still the only three.
+
+| What was wrong (a row can have two) | Rows |
+| --- | --- |
+| **Something the row says had no claim** | 577, 712, 778, 915, 921, 1066, 1068, 1071, 1076, 1215, 1565, 1643, 1962, 2704 |
+| **A claim said more than its note shows** | 143, 707, 1060, 1391, 1392, 1457 |
+| **A claim was met by notes of others**, or stood for several things | 143, 374, 707, 1058, 1457 |
+| **A figure or note that was there went unused** | 604 (how many flares), 1856 (the words read out), 1962 (heard before it sees her) |
+| **A `must` that a player's own choice could miss** | 2449: letting the last client state go is no fault, so it is a result now |
+
+- **1058's notes were all of the heavy tracking beam**, which is row 1088's. The ordinary one has not been noted once.
+- **1391 can't show the air-search radar's tower as noted today**: the upgrade draws two pictures there, and only the first, the ground, writes a note.
+- **143's notes were partly the A-10's and the Hind's**, and a salvo is noted alike whether the button or the dispensers fired it.
+- **374 has no note of Prussian blue being given**, only of the tablets and the marrow stimulant.
+- **143, 374 and 1457 are no longer accepted as seen often**: 143 has 2 notes of a Harrier that count, 374 lacks the Prussian blue, and 1457 has no note of smoke.
+
 **The agent's advice** [A]: do not read the remaining rows for proof yet. Give notes to the 40 rows one claim short first, and write new
 notes to read the result back from the game. The choice is card `ta-after-measure`.
 
