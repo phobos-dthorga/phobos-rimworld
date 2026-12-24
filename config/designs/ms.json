@@ -131,9 +131,10 @@
       "name": "Stepped work: a machine works through named steps in order, each with its conditions, and a quantity of dirt that builds up and is cleaned away",
       "touches": ["src/PhobosFramework/Machines/", "src/PhobosFramework/Rules/", "record: docs/development/machine-systems.md", "record: docs/development/chemistry-fine-chemicals.md"],
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-24", "words": "I want you to go through, ms-s6, towards, ms-s11, sequentially, if need be"},
       "after": ["ms-s4"],
-      "rows": ["MS21"]
+      "rows": ["MS21"],
+      "built": [{"mod": "PhobosFramework", "version": "0.903.0"}]
     },
     {
       "id": "ms-s12",

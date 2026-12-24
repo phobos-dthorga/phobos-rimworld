@@ -21,6 +21,14 @@ public static class MachineDebugActions
     [DebugAction(DebugCategory.Name, "Machines: set a reading of the selected machine...", allowedGameStates = AllowedGameStates.PlayingOnMap)]
     public static void SetReading() => DebugChoices.Open(Choices(), "Select one building with a machine of ours first.");
 
+    /// <summary>Starts a run on a machine that works in steps, as its mod's own job or button would.</summary>
+    [DebugAction(DebugCategory.Name, "Machines: start the selected machine's steps", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    public static void StartSteps()
+    {
+        bool started = Find.Selector.SingleSelectedThing is ThingWithComps thing && thing.GetComp<CompPhobosMachine>()?.Steps is { } steps && SteppedWorker.Start(steps);
+        if (!started) Messages.Message("Select one machine that works in steps and is not at work.", MessageTypeDefOf.RejectInput, false);
+    }
+
     static IEnumerable<FloatMenuOption> Choices()
     {
         if (Find.Selector.SingleSelectedThing is not ThingWithComps thing || thing.GetComp<CompPhobosMachine>() is not { } machine) yield break;

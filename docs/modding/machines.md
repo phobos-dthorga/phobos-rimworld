@@ -236,6 +236,43 @@ Every field of each is on the reference site's [XML types](https://phobos-dthorg
 your own: derive from `MachineInput`, `MachineCondition` or `MachineEffect`, and name your class in full. For sums the XML cannot say, name
 your own `workerClass`, derived from `MachineSystemWorker`.
 
+## Work in steps
+
+From Framework 0.903.0 a machine can work through **steps in a set order**, each with its conditions: charge, heat, hold, cool, discharge, clean.
+Give the system the worker `Phobos.Framework.Machines.SteppedWorker`, and one reading whose stages are its steps:
+
+```xml
+<workerClass>Phobos.Framework.Machines.SteppedWorker</workerClass>
+<quantities>
+  <li>
+    <name>myKilnStep</name>
+    <label>firing</label>
+    <startsAt>Empty</startsAt>
+    <max>4</max>
+    <stages>
+      <li Class="Phobos.Framework.Machines.StepSpec">
+        <from>1</from><to>2</to><name>heat</name><label>heating</label>
+        <until Class="Phobos.VehicleSystems.When_QuantityAbove"><quantity>myKilnHeat</quantity><value>900</value></until>
+        <needs>
+          <li><when Class="Phobos.Framework.Machines.When_SwitchedOn" /><waits>it waits to be switched on</waits></li>
+        </needs>
+      </li>
+      <li Class="Phobos.Framework.Machines.StepSpec"><from>2</from><to>3</to><name>hold</name><label>holding</label><hours>6</hours></li>
+      <li Class="Phobos.Framework.Machines.StepSpec"><from>3</from><to>4</to><name>clean</name><label>cleaning</label><hours>1</hours></li>
+    </stages>
+  </li>
+</quantities>
+```
+
+- **The first step runs from 1 to 2**, the second from 2 to 3. `max` is one more than the number of steps. At 0 nothing runs.
+- **A step ends** once its `hours` are done and its `until` holds. Give one, or both.
+- **While a need does not hold, the step stands still**, and the machine says that need's `waits` words.
+- **A step is a stage**, so it takes `effects`, shows on the Machine tab, and with `logged` it is written in the log.
+- **`Phobos.Framework.Machines.When_Step`** runs a flow in some `steps` only, by name, and not while the step waits (`evenWaiting` changes that). For
+  dirt, fill a reading in the working steps and drain it in the cleaning one.
+- **Somebody starts the run**: your own job or button calls `SteppedWorker.Start(machine.Steps)`. `Abandon` ends one. In dev mode, **Machines: start the
+  selected machine's steps** does it.
+
 ## A work table
 
 The game never tells the machine that somebody is working, so your table's class says it. **With no code**, give the table our class (from

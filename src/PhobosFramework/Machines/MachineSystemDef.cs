@@ -162,6 +162,9 @@ public class MachineSystemWorker
     /// a station with no standby battery. Its readings still run.</summary>
     public virtual bool Shown(MachineContext context) => true;
 
+    /// <summary>Whether it is at work of its own, so the machine must not rest however steady its readings (Framework 0.903.0, stepped work).</summary>
+    public virtual bool Busy(MachineContext context) => false;
+
     // Framework 0.831.0 (card ms-plant-readings-as-quantities): what a system whose readings are worked out elsewhere (a Chemistry works') may say
     // for itself. Each default is what every other system does.
 

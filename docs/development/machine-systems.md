@@ -883,7 +883,7 @@ On paper only, from step 2 [A]:
 
 ## What the fine chemicals works asks of the model (24 Dec 2026)
 
-**Design only; nothing is built.** The owner asked on 24 Dec 2026 whether this model could be merged into
+**Stepped work (MS21) is built ([below](#stepped-work-as-built)); MS22 and MS23 are design.** The owner asked on 24 Dec 2026 whether this model could be merged into
 [the fine chemicals works](chemistry-fine-chemicals.md): "we can perhaps merge the partially built, 'One systems model for vehicles and
 buildings', into this." The owner's answer [O, card `fc-model-slices`, 24 Dec 2026: "In the model's own record and list"]: **the works is built on the model, and the
 two records and lists stay apart**, since the model also serves vehicles, the computers kit and the submarine. What the works needs that the model lacks is
@@ -902,6 +902,20 @@ asked here, as three rows and three slices (ms-s11 to ms-s13). Each is game-free
 - **Cost**: the works' first vessel does **not** wait on slice ms-s6's cost line [O, card `fc-wait-cost`, 24 Dec 2026: "Build it, measure
   after"]; it is measured once it stands.
 - **Later, because of these**: a vehicle, a boat or a gravship carrying a stepped machine or a cold store, once a host allows it.
+
+### Stepped work, as built
+
+MS21, Framework 0.903.0, 24 Dec 2026, slice ms-s11, on the owner's go the same day.
+
+- **A step is a stage** of one reading, and that reading holds everything: 0 while nothing runs, 2.5 half-way through the second step. So it is saved as any reading is, and the Machine tab,
+  the log and the stages' effects need nothing new.
+- **A step has** a least time, what ends it, and what it needs. While a need does not hold it stands still, and the machine says that one thing.
+- **Dirt needs no new kind** [A]: an ordinary reading, filled by a flow in the working steps and drained by one in the cleaning step (`When_Step`).
+- **A long absence is caught up** a quarter of an hour at a time, so the steps still follow one another.
+- **A machine at work never rests** its looks, however steady its readings.
+- **Nobody uses it in play yet.** Its first user is the fine chemicals works' first vessel (slice fc-s2), which also brings the job that starts a run. Dev mode can start one on any machine that has steps.
+- **Lets** work with a beginning and an end. **Stops** nothing. **Changes** a machine to a rhythm. **Noticed by** the Machine tab and the log. **Risk**: none.
+- **What a next game would need**: `StepRule` as it is, and its own conditions.
 
 ## Answered on the Decisions page
 

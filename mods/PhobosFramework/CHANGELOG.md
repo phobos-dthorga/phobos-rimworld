@@ -4,6 +4,17 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.903.0] - 2026-12-24 - Draft
+
+Machines can work through steps in order (slice ms-s11; docs/development/machine-systems.md, MS21). Nothing changes in play yet: the fine chemicals works will be its first
+user. The words are agent-authored. No setting is added, removed or given a new default.
+
+### For modders
+
+- A building's machine can work through named steps in a set order, such as charge, heat, hold, cool and clean, each with a least time, what ends it and what it needs. While it waits,
+  the Machine tab says for what. It is written in XML; your own job or button starts a run.
+- A flow can run in some steps only, so dirt can build up as it works and be cleaned away.
+
 ## [0.902.1] - 2026-12-24 - Draft
 
 More of what you play is noted by itself, for testing (slice ta-s10, slice ta-s4.3 and slice ta-s6.1; docs/development/accepting-tests.md; the owner's go of 24 Dec 2026).
@@ -17,6 +28,8 @@ The words are agent-authored. No setting is added, removed or given a new defaul
 ### Save compatibility
 
 - Safe to update mid-game.
+
+
 
 ## [0.902.0] - 2026-12-24 - Draft
 

@@ -122,6 +122,20 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
         return reading[system];
     }
 
+    /// <summary>Its system that works in steps (<see cref="SteppedWorker"/>, Framework 0.903.0), to start, read or abandon a run through; null without one.</summary>
+    public MachineContext? Steps
+    {
+        get
+        {
+            EnsureStates();
+            for (int s = 0; s < states!.Count; s++)
+            {
+                if (states[s].Spec.Worker is SteppedWorker) return reading[s];
+            }
+            return null;
+        }
+    }
+
     /// <summary>The service a builder is wanted for, or null.</summary>
     public MachineService? Service => service;
 
@@ -431,6 +445,7 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
             KeepHistory();
             service?.Look();
             bool sideRests = workedShare <= 0f && (service == null || !service.Wanted) && (partWork == null || partWork.orders.Count == 0);
+            for (int s = 0; s < states.Count && sideRests; s++) sideRests = !states[s].Spec.Worker.Busy(reading[s]);
             rest.Settle(sideRests, states, hours, parent, Ambient, fuel?.Fuel ?? 0f);
         }
         finally
