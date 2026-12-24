@@ -73,7 +73,7 @@ Some of our buildings take upgrades.
 
 - **The queue** is listed at the top: the arrows change its order, and the cross takes one out.
 - **One that is stuck is passed over.** It says what it waits for (materials, a skilled builder, research, another upgrade) and is taken up
-  once it can be done.
+  once it can be done. One already under way keeps its turn for 18 hours before the next goes ahead.
 - **Hold** finishes the work under way and starts nothing more until you press **Release**.
 - **All queues** lists every queue in the colony, vehicles' too, with the materials still needed for them all. It can have a key, in the
   game's key settings.

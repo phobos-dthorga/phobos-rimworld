@@ -1,6 +1,6 @@
 # Upgrade queues
 
-**Status (24 Dec 2026):** uq-s1 is built (Framework 0.884.0): the shared queue, buildings and items; uq-s2 (Framework 0.885.0, Radio 0.553.0): the launch waits for a satellite's queue; uq-s3 (Framework 0.886.0): vehicles' upgrade trees; uq-s4 (Framework 0.887.0): fittings, tunes and grades; uq-s5 (Framework 0.888.0): the colony's list. Every slice is built; five choices of the agent's wait as cards (uq-patience, uq-fittings-press, uq-cancel-holds, uq-fittings-fetch, uq-list-key).
+**Status (24 Dec 2026):** uq-s1 is built (Framework 0.884.0): the shared queue, buildings and items; uq-s2 (Framework 0.885.0, Radio 0.553.0): the launch waits for a satellite's queue; uq-s3 (Framework 0.886.0): vehicles' upgrade trees; uq-s4 (Framework 0.887.0): fittings, tunes and grades; uq-s5 (Framework 0.888.0): the colony's list. Every slice is built. **The owner answered its five cards on 24 Dec 2026**: a stuck upgrade is given most of a day (built, Framework 0.890.0), and four things stay as built: a plain press replaces and Shift queues, Cancel holds the rest, fittings fetch for all orders at once, and the list's key is unset.
 
 The owner asked (24 Dec 2026): "I want for the ability to queue upgrades whether it's for our satellites, vehicles, buildings, etc. and perhaps too,
 it could work with our, 'One systems model for vehicles and buildings', as well which is only partially built."
@@ -33,7 +33,7 @@ only for the job under way; a satellite is not loaded for launch until its queue
 | --- | --- | --- | --- | --- |
 | UQ1 | **One list to a thing, in order** | Every job is in the list, the one under way too, each once. A job is fitting or taking off | **Lets** the player plan a whole outfit at once. **Changes** a visit after every upgrade into one | Low |
 | UQ2 | **The first that can be done is done** [O] | A job waits for research, an earlier upgrade, materials, a builder of the skill, or a rival upgrade to come off. If none can go ahead, the first short only of materials or a builder is taken up, so that goods are fetched as they arrive | **Stops** one missing component holding up the rest. **Noticed by** the line under the thing | Low |
-| UQ3 | **Set aside after an hour** [A: 2,500 ticks] | A job under way that lacks materials (none lie loose on the map) or a builder for an hour gives way, if another can be done. It keeps its place. A building's job keeps what was brought; Vehicle Framework's is put down beside the vehicle | **Stops** a hauler's short trip counting as stuck | Low |
+| UQ3 | **Set aside after most of a day** [O; A: 18 hours, 45,000 ticks] | A job under way that lacks materials (none lie loose on the map) or a builder for that long gives way, if another can be done. It keeps its place. A building's job keeps what was brought; Vehicle Framework's is put down beside the vehicle | **Stops** a hauler's short trip counting as stuck, and something still being made from losing its turn. A vehicle stays parked meanwhile: Cancel frees it | Low |
 | UQ4 | **Never set aside once it is being worked** | A job with everything brought and a builder able to do it runs to its end | **Stops** two jobs swapping for ever | Low |
 | UQ5 | **Queue what is not ready yet** [A] | Unresearched, or building on an upgrade that is not fitted: it waits and says why. A rival of a fitted one may be queued once that one's removal is queued | **Lets** a plan run ahead of research | Low |
 | UQ6 | **Hold** [O] | The job under way finishes; nothing new starts until Hold is released | **Lets** a vehicle be kept free for a trip | Low |
@@ -41,9 +41,9 @@ only for the job under way; a satellite is not loaded for launch until its queue
 | UQ8 | **Materials for one job at a time** [A] | Only the job under way has goods brought. The list shows the total still needed | **Stops** a long queue tying up the steel | Low |
 | UQ9 | **A thing moved keeps its list** | Packed, carried or flown, what was brought for its jobs is put down; the list goes with it and starts again where it stands | **Changes** packing, which used to cancel the work | Low |
 | UQ10 | **Satellites wait for their list** [A] | Nobody loads a satellite with jobs left; the silo says so. A held list still counts: finish it or take the jobs out | **Stops** a launch without the camera that was ordered | Low |
-| UQ11 | **Vehicles start only parked** [O] | At home, undrafted, still and with nobody aboard. With nothing in the queue, the player's own press on **Upgrade** starts at once, as Vehicle Framework has it; with jobs in it, the press joins them. Vehicle Framework's **Cancel** holds the rest [A] | **Stops** a crew being turned out by the queue | Medium: it starts work by itself, so Hold and a message go with it |
+| UQ11 | **Vehicles start only parked** [O] | At home, undrafted, still and with nobody aboard. With nothing in the queue, the player's own press on **Upgrade** starts at once, as Vehicle Framework has it; with jobs in it, the press joins them. Vehicle Framework's **Cancel** holds the rest [O] | **Stops** a crew being turned out by the queue | Medium: it starts work by itself, so Hold and a message go with it |
 | UQ12 | **Any vehicle with a tree** | Our comp goes on every vehicle Def with an upgrade tree, other authors' too. It takes no part in their trees and starts work through Vehicle Framework's own call | **Lets** one habit serve every vehicle | Low |
-| UQ13 | **Fittings keep working together** [A] | Orders on different parts still run at once, their goods fetched together, as before. New: their order, and a **later** list for a second job on a busy part (Shift and press, as the game queues a colonist's orders [A]) or one that waits for research. Hold stops fittings, never repairs | **Lets** a part be stripped and refitted in one go | Low |
+| UQ13 | **Fittings keep working together** [A] | Orders on different parts still run at once, their goods fetched together, as before. New: their order, and a **later** list for a second job on a busy part (Shift and press, as the game queues a colonist's orders [O]) or one that waits for research. Hold stops fittings, never repairs | **Lets** a part be stripped and refitted in one go | Low |
 | UQ14 | **One list for the colony** [O] | Every thing with jobs, its state, what each job waits for, the total materials; Hold, order and take out from there; a click goes to the thing | **Lets** a shortage be seen before it bites | Low |
 
 ## How it is built
@@ -94,6 +94,6 @@ Captured, it starts empty and takes jobs like any other. A vehicle lost with a l
 
 ## Known limits
 
-- Goods lying loose on the map are counted for each thing separately: two things may both expect the same steel, and one then waits its hour.
+- Goods lying loose on the map are counted for each thing separately: two things may both expect the same steel, and one then waits its 18 hours.
 - Goods on a conveyor or in another mod's hidden store may not be counted; then the job waits as if short, and goes ahead when a builder finds them.
 - The later list for fittings starts a job only when its part is free.

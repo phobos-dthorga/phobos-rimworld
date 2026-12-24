@@ -49,8 +49,9 @@ public enum UpgradeQueueRefusal
 /// </summary>
 public static class UpgradeQueueRule
 {
-    /// <summary>How long a job under way may lack its materials or a builder before another takes its turn: one hour [authored].</summary>
-    public const int PatienceTicks = 2500;
+    /// <summary>How long a job under way may lack its materials or a builder before another takes its turn: most of a day (the owner's card
+    /// uq-patience, 24 Dec 2026; one hour before Framework 0.890.0), taken as 18 hours of 2,500 ticks [authored].</summary>
+    public const int PatienceTicks = 18 * 2500;
 
     /// <summary>Whether a job may be taken up while it waits for this: goods and people come and go, so it then stands ready for them.</summary>
     public static bool MayStand(UpgradeWait wait) => wait is UpgradeWait.Materials or UpgradeWait.Builder;

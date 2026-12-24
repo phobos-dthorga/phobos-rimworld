@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.890.0] - 2026-12-24 - Draft
+
+A stuck upgrade is given longer before the queue goes past it (docs/development/upgrade-queues.md, UQ3; the owner's answer to card uq-patience, 24 Dec
+2026: most of a day; the 18 hours are the agent's figure). No setting is added, removed or given a new default.
+
+### Changed
+
+- **An upgrade short of materials or a skilled builder now keeps its turn for 18 hours**, not one, before the next in the queue goes ahead. There is time to
+  make what it lacks. A vehicle stays parked meanwhile; press Cancel in its Upgrades tab if you need to drive it.
+
+### Save compatibility
+
+- Safe to update mid-game. An upgrade already waiting keeps the time it has waited.
+
 ## [0.889.0] - 2026-12-24 - Draft
 
 What a player of one small mod does not use stays out of the way (slice fwc-s1; docs/development/framework-cost-when-unused.md, the owner's
