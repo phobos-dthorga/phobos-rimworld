@@ -66,6 +66,44 @@ public static class LineMachines
     static bool Hovers(VehiclePawn vehicle) => !FlightRules.NeverHovers(vehicle)
         && (vehicle.GetComp<CompPhobosFlight>() != null || vehicle.GetComp<CompPhobosSling>() != null || vehicle.CompVehicleLauncher?.launchProtocol is VTOLTakeoff);
 
+    // ---- By air (Framework 0.896.0, WL19) ----
+
+    /// <summary>
+    /// An aircraft that can go from tile to tile with a crew and come down anywhere. It is asked how it flies: one that hovers, or one held up by rotors by its own figures, though it has no hook to raise
+    /// anything with.
+    /// </summary>
+    static bool GoesTileToTile(VehiclePawn vehicle) => vehicle.VehicleDef.type == VehicleType.Air && vehicle.CompVehicleLauncher is { FlightSpeed: > 0f }
+        && (Hovers(vehicle) || !FlightRules.NeverHovers(vehicle) && vehicle.GetComp<CompPhobosVehicleSystems>()?.Props.loadout?.Cruise is { lift: CruiseLift.Rotor });
+
+    /// <summary>Whether everybody in a convoy is aboard an aircraft.</summary>
+    public static bool AllAircraft(VehicleCaravan convoy) => convoy.VehiclesListForReading.Count > 0 && convoy.DismountedPawnsListForReading.Count == 0
+        && convoy.VehiclesListForReading.TrueForAll(static vehicle => vehicle.VehicleDef.type == VehicleType.Air);
+
+    public static bool Flies(VehicleCaravan convoy) => AllAircraft(convoy) && convoy.VehiclesListForReading.TrueForAll(GoesTileToTile);
+
+    /// <summary>Why a crew of aircraft does not fly on, or null: the first that cannot, by name.</summary>
+    public static string? WhyGrounded(VehicleCaravan convoy)
+    {
+        var rules = PhobosWorldLineRulesDef.Current;
+        foreach (VehiclePawn vehicle in convoy.VehiclesListForReading)
+            if ((KeepsTheRest(vehicle, rules) ? "PhobosLineMachine_KeptForHome".Translate().Resolve() : Idle(vehicle, rules, Hovers(vehicle))) is { } why) return "PhobosLineMachine_Holds".Translate(vehicle.LabelShortCap.Named("VEHICLE"), why.Named("REASON")).Resolve();
+        return null;
+    }
+
+    /// <summary>What it burns in a tick between places, as Vehicle Framework counts it.</summary>
+    static float FlightBurn(VehiclePawn vehicle) => vehicle.CompFueledTravel is { } fuel ? fuel.ConsumptionRatePerTick * (vehicle.CompVehicleLauncher?.FuelConsumptionWorldMultiplier ?? 1f) : 0f;
+
+    public static bool HasFuelFor(VehiclePawn vehicle, int tiles, float ticksPerTile) => vehicle.CompFueledTravel is not { } fuel
+        || AirHopRule.Reaches(fuel.Fuel, fuel.FuelCapacity * PhobosWorldLineRulesDef.Current.fuelKept, FlightBurn(vehicle), ticksPerTile, tiles);
+
+    public static void BurnInFlight(VehiclePawn vehicle, int ticks)
+    {
+        if (vehicle.CompFueledTravel is { } fuel) VehicleFuel.Burn(vehicle, Mathf.Min(fuel.Fuel, FlightBurn(vehicle) * ticks), FuelUse.Flight);
+    }
+
+    /// <summary>Whether it digs or raises too, so that it is missed when it is away.</summary>
+    public static bool OfUseBesidesCarrying(VehiclePawn vehicle) => Machine(vehicle, atSea: false) is { } machine && (machine.Dig > 1f || machine.Raise > 1f);
+
     static float Digs(VehiclePawn vehicle, PhobosWorldLineRulesDef rules)
     {
         float best = 1f;
@@ -75,12 +113,15 @@ public static class LineMachines
         return best;
     }
 
+    /// <summary>Its tank is down to what is kept to travel on.</summary>
+    static bool KeepsTheRest(VehiclePawn vehicle, PhobosWorldLineRulesDef rules) => vehicle.CompFueledTravel is { } fuel && fuel.Fuel <= fuel.FuelCapacity * rules.fuelKept;
+
     static string? Idle(VehiclePawn vehicle, PhobosWorldLineRulesDef rules, bool hovers)
     {
         if (!vehicle.HasEnoughOperators) return "PhobosLineMachine_NoCrew".Translate().Resolve();
         if (MoveRefusals.For(vehicle) is { } refusal) return refusal;
-        if (vehicle.CompFueledTravel is { } fuel && fuel.Fuel <= fuel.FuelCapacity * rules.fuelKept)
-            return (fuel.Props.electricPowered ? "PhobosLineMachine_LowCharge" : "PhobosLineMachine_LowFuel").Translate().Resolve();
+        if (KeepsTheRest(vehicle, rules))
+            return (vehicle.CompFueledTravel.Props.electricPowered ? "PhobosLineMachine_LowCharge" : "PhobosLineMachine_LowFuel").Translate().Resolve();
         if (!vehicle.CanMoveFinal) return "PhobosLineMachine_Broken".Translate().Resolve();
         if (hovers && !FlightRules.WouldHoverWith(vehicle, 0)) return "PhobosLineMachine_TooHeavy".Translate().Resolve();
         return null;

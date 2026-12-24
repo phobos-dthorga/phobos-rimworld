@@ -21,7 +21,7 @@
    "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/PipeLines",
    "size": "one cell each, 64 px in game at normal zoom; each is near 500 px here",
    "why": "both are built and stand on the map, so in the game world and the paid route (assets/AGENTS.md); until picked they borrow the game's moisture pump by path, nothing of the game's shipped",
-   "note": "two on one sheet, to spend less; a script cuts them apart. Neither turns. Two tries",
+   "note": "two on one sheet, to spend less; a script cuts them apart. Each stands on its own square slab, so it can turn. One try was made, and picked",
    "cut": "ai",
    "sheet": [
     2,

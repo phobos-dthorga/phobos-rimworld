@@ -230,6 +230,7 @@ Defs and their fields, and the classes in this table.
 | `WorldLineTexts`, `WorldLineTile`, `WorldLineCards`, `WorldLineButtons` | Its words, a figure on its card, the cards and the buttons |
 | `WorldComponent_PhobosWorldLines`, `WorldLineNets` | Your lines in the loaded world; whose lines are drawn |
 | `CaravanMachines`, `LineMachine` | A machine of yours that helps a caravan along any line: say so once at start-up with `CaravanMachines.Register` |
+| `CrewFetch` | How a crew that runs short sends for more (from 0.896.0). The vehicles part fills it |
 
 ## Try it
 

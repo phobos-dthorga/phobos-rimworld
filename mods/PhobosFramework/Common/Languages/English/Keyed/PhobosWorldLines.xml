@@ -48,6 +48,7 @@
   <PhobosLines_Stuck>{CARAVAN} has stopped on its way along the {LINE}: {REASON}</PhobosLines_Stuck>
   <PhobosLines_JobStuck>Stopped on its way along the {LINE}: {REASON}</PhobosLines_JobStuck>
   <PhobosLines_JobGoing>On its way: {WORK}.</PhobosLines_JobGoing>
+  <PhobosLines_JobFlying>On its way by air: {WORK}.</PhobosLines_JobFlying>
   <PhobosLines_JobHeld>Waits at the {LINE}: {REASON}</PhobosLines_JobHeld>
   <PhobosLines_JobLay>Laying the {LINE}: this tile {SHARE} done, {LEFT} to go.</PhobosLines_JobLay>
   <PhobosLines_JobMend>Mending the {LINE}: this tile {SHARE} done, {LEFT} to go.</PhobosLines_JobMend>

@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.555.1] - 2026-12-24 - Draft
+
+Follows D'thorga Framework 0.896.0, which it needs (slice wl-s5; docs/development/world-lines.md, WL21). No setting is added, removed or given a new default.
+
+### Changed
+
+- **Machines help build a far radar site**: a drill rig, an excavator or a helicopter with the people there speeds up each stage, for its fuel.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.555.0] - 2026-12-24 - Draft
 
 Calls by telephone cable (slice wl-s4; docs/development/world-lines.md, WL16 to WL18; the owner's go of 24 Dec 2026). It needs D'thorga Framework 0.895.0.

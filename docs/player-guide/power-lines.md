@@ -43,6 +43,8 @@ for it. [Back to the guide](README.md).
 
 - **They burn fuel for it**, and need their crew aboard. A machine whose tank is down to **a quarter** stops helping, so that it can still travel. The people go on by hand.
 - **Machines help** is a button on a caravan at work. Switch it off to save the fuel.
+- **With everybody aboard helicopters, the caravan flies** from tile to tile, over sea and mountains too. It lands when a tank is down to a quarter.
+- **Send for more** is on from the start: a caravan that runs short sends one vehicle home and waits. It needs **a second vehicle**, and a driver aboard the one that goes, or a route kit and nobody aboard. Colonists at home load it.
 - **Point at Stop the line work** to see how far the tile is, who helps, and why one does not.
 - **A caravan that stops on its way says why.** Put it right, and it goes on by itself.
 

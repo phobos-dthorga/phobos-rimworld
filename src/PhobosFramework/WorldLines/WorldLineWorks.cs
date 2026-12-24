@@ -71,8 +71,12 @@ public abstract class WorldLineWorks<TStretch> where TStretch : class, IWorldStr
     public string JobText(LineJob job)
     {
         if (job.stuck != null) return Texts.Of("JobStuck", job.stuck.Named("REASON"));
-        if (job.caravan!.Tile != job.stand) return Texts.Of("JobGoing", Texts.Work(job.kind).Named("WORK"));
-        if (job.heldUp != null) return Texts.Of("JobHeld", job.heldUp.Named("REASON"));
+        if (job.caravan!.Tile != job.stand)
+        {
+            NamedArgument work = Texts.Work(job.kind).Named("WORK");
+            return CaravanTravel.ByAir?.Invoke(job.caravan) == true ? Texts.Of("JobFlying", work) : Texts.Of("JobGoing", work);
+        }
+        if (job.heldUp != null) return Texts.Of("JobHeld", job.heldUp.Named("REASON")) + (job.fetching == null ? "" : "\n" + job.fetching);
         float share = Between(job) is { } stretch ? Mathf.Clamp01(job.done / HoursOf(job.kind, stretch)) : 0f;
         string text = Texts.Job(job.kind, share.ToStringPercent().Named("SHARE"), Stretches.Count(one => Wants(job, one)).Named("LEFT"));
         return job.machines == null ? text : text + "\n" + job.machines;
@@ -113,9 +117,9 @@ public abstract class WorldLineWorks<TStretch> where TStretch : class, IWorldStr
             return;
         }
         // A caravan told to work by hand keeps to it from one kind of work to the next.
-        bool byHand = JobOf(caravan) is { byHand: true };
+        LineJob? before = JobOf(caravan);
         Jobs.RemoveAll(job => job.caravan == caravan);
-        var job = new LineJob { caravan = caravan, kind = kind, startedTick = Find.TickManager.TicksGame, byHand = byHand };
+        var job = new LineJob { caravan = caravan, kind = kind, startedTick = Find.TickManager.TicksGame, byHand = before is { byHand: true }, staysTogether = before is { staysTogether: true } };
         Jobs.Add(job);
         GoOn(job);
         Changed();
@@ -134,6 +138,34 @@ public abstract class WorldLineWorks<TStretch> where TStretch : class, IWorldStr
         job.machines = use && job.caravan != null && Between(job) is { } stretch ? Crew(job, stretch).Text() : null;
         Changed();
     }
+
+    /// <summary>Whether it sends a vehicle home for more when it runs short, or waits for the player (Framework 0.896.0).</summary>
+    public void SendForMore(LineJob job, bool send)
+    {
+        (job.staysTogether, job.fetching, job.fetchSteps) = (!send, null, 0);
+        Changed();
+    }
+
+    /// <summary>About once an hour while it is short: something of the caravan's goes for more, for all the work it can reach and at least the next tile.</summary>
+    void Fetch(LineJob job, Caravan caravan, TStretch next)
+    {
+        if (job.staysTogether || CrewFetch.Send is not { } send || job.fetchSteps++ % FetchEvery != 0) return;
+        (bool sea, bool land) = CaravanMachines.CrossedBy(caravan);
+        var all = new List<ThingDefCountClass>();
+        foreach (TStretch stretch in Stretches)
+        {
+            if (!Wants(job, stretch) || !LineWaterRule.Reaches(AtSea(stretch), sea, land)) continue;
+            foreach (ThingDefCountClass cost in CostOf(job.kind, stretch))
+                if (all.Find(one => one.thingDef == cost.thingDef) is { } sum) sum.count += cost.count;
+                else all.Add(new ThingDefCountClass(cost.thingDef, cost.count));
+        }
+        List<ThingDefCountClass> Lacks(IEnumerable<ThingDefCountClass> wanted) =>
+            wanted.Select(one => new ThingDefCountClass(one.thingDef, one.count - Stacks.Count(Carried(caravan, one.thingDef)))).Where(static one => one.count > 0).ToList();
+        job.fetching = send(caravan, Lacks(all), Lacks(CostOf(job.kind, next)));
+    }
+
+    /// <summary>Steps of 250 ticks between two askings.</summary>
+    const int FetchEvery = 10;
 
     LineCrew Crew(LineJob job, TStretch stretch)
     {
@@ -193,6 +225,7 @@ public abstract class WorldLineWorks<TStretch> where TStretch : class, IWorldStr
     {
         Caravan caravan = job.caravan!;
         (job.done, job.heldUp, job.stuck, job.stuckSteps) = (0f, null, null, 0);
+        (job.fetching, job.fetchSteps) = (null, 0);
         if (Next(caravan, job.kind, job.startedTick) is not { } next)
         {
             End(job, Texts.Done(job.kind, caravan.LabelCap.Named("CARAVAN"), job.finished.Named("COUNT")), MessageTypeDefOf.TaskCompletion);
@@ -239,9 +272,10 @@ public abstract class WorldLineWorks<TStretch> where TStretch : class, IWorldStr
         {
             if (held != job.heldUp) Messages.Message(Texts.Of("HeldUp", caravan.LabelCap.Named("CARAVAN"), held.Named("REASON")), caravan, MessageTypeDefOf.NeutralEvent, historical: false);
             job.heldUp = held;
+            if (pace > 0f) Fetch(job, caravan, stretch);
             return;
         }
-        job.heldUp = null;
+        (job.heldUp, job.fetching, job.fetchSteps) = (null, null, 0);
         float hours = Step / (float)GenDate.TicksPerHour;
         LineCrew? crew = job.byHand ? null : Crew(job, stretch);
         job.machines = crew?.Text();

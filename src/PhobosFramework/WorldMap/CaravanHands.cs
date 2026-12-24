@@ -54,6 +54,9 @@ public static class CaravanTravel
     public static Func<Caravan, bool?>? ConvoyUnderWay;
     public static Func<Caravan, PlanetTile, bool?>? SendConvoy;
 
+    /// <summary>For a convoy: whether it is on its way by air (Framework 0.896.0).</summary>
+    public static Func<Caravan, bool>? ByAir;
+
     /// <summary>For a convoy: why it stands though it is on its way, or null when nothing holds it (Framework 0.849.0).</summary>
     public static Func<Caravan, string?>? ConvoyStuck;
 

@@ -94,6 +94,8 @@
   <!-- The machines of a caravan, along a line of any kind (Framework 0.849.0). -->
   <PhobosLines_Machines>Machines help</PhobosLines_Machines>
   <PhobosLines_MachinesDesc>Vehicles and aircraft in this caravan help along the line: they carry, dig or raise, each what it can. That burns their fuel. One whose tank is down to {SHARE} stops helping, so that it can still travel.\n\nOff: the people do it all by hand, and no fuel is used for the work.</PhobosLines_MachinesDesc>
+  <PhobosLines_Fetch>Send for more</PhobosLines_Fetch>
+  <PhobosLines_FetchDesc>When the caravan runs out of materials, one of its vehicles goes home for more and comes back by itself. It needs people aboard who can drive it, or a route kit and nobody aboard. Colonists at home load it. What it carried stays with the caravan.\n\nWith this off, the caravan waits for you to bring more.</PhobosLines_FetchDesc>
   <PhobosLines_Helping>Machines: {MACHINES}. {TIMES} times as fast as by hand.</PhobosLines_Helping>
   <PhobosLines_Idle>{MACHINE} does not help: {REASON}</PhobosLines_Idle>
   <PhobosLines_Carries>carries</PhobosLines_Carries>

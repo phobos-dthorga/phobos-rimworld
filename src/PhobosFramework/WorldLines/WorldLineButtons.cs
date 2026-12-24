@@ -13,6 +13,7 @@ namespace Phobos.Framework.WorldLines;
 public static class WorldLineTextures
 {
     public static readonly Texture2D Machines = ContentFinder<Texture2D>.Get("Phobos/Framework/UI/PowerLines/LineMachines", reportFailure: false) ?? BaseContent.WhiteTex;
+    public static readonly Texture2D Fetch = ContentFinder<Texture2D>.Get("Phobos/Framework/UI/PowerLines/LineFetch", reportFailure: false) ?? BaseContent.WhiteTex;
 }
 
 /// <summary>The buttons for any kind of line (Framework 0.849.0; docs/development/world-lines.md, WL4 and WL9). Presentation only: <see cref="WorldLineNet{TStretch}"/> decides.</summary>
@@ -57,6 +58,15 @@ public static class WorldLineButtons
                 isActive = () => !busy.byHand,
                 toggleAction = () => net.UseMachines(busy, busy.byHand),
             };
+            if (CrewFetch.HasAny(caravan))
+                yield return new Command_Toggle
+                {
+                    defaultLabel = "PhobosLines_Fetch".Translate(),
+                    defaultDesc = "PhobosLines_FetchDesc".Translate().Resolve() + (busy.fetching == null ? "" : "\n\n" + busy.fetching),
+                    icon = WorldLineTextures.Fetch,
+                    isActive = () => !busy.staysTogether,
+                    toggleAction = () => net.SendForMore(busy, busy.staysTogether),
+                };
         }
         foreach (LineWorkKind kind in net.Open())
         {

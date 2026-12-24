@@ -78,7 +78,7 @@ public class WorldObject_PhobosPowerStation : WorldObject
     {
         base.Tick();
         if (Destroyed || Build.Finished || (Find.TickManager.TicksGame + ID) % GenDate.TicksPerHour != 0) return;
-        if (Build.Work(People, 1f / GenDate.HoursPerDay)) FinishStage(built: true);
+        if (Build.Work(People, 1f / GenDate.HoursPerDay, Tile)) FinishStage(built: true);
     }
 
     internal void FinishStage(bool quietly = false, bool built = false)
@@ -148,7 +148,7 @@ public class WorldObject_PhobosPowerStation : WorldObject
             if (Sound < 0.999f) said.Add("PhobosPowerStation_Worn".Translate(Sound.ToStringPercent().Named("SHARE")).Resolve());
             if (lines is { } at && !at.TouchingAll(Tile).Any(static span => span.built)) said.Add("PhobosPowerStation_NoLine".Translate().Resolve());
         }
-        if (!Build.Finished) said.Add(Build.StageText(People));
+        if (!Build.Finished) said.Add(Build.StageText(People, Tile));
         return string.Join("\n", said);
     }
 

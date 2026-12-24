@@ -6,7 +6,7 @@
     "assets",
     "mods"
   ],
-  "waiting": ["assets/phobos-sounds/requests/night-44-sounds-again.json", "assets/phobos-framework/requests/line-pumps-paid.json"],
+  "waiting": ["assets/phobos-sounds/requests/night-44-sounds-again.json"],
   "sets": [
     {
       "id": "phobos-radio",

@@ -4,6 +4,30 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.896.0] - 2026-12-24 - Draft
+
+Crews that fly and crews that fetch (slice wl-s5; docs/development/world-lines.md, WL19 to WL21; the owner's go of 24 Dec 2026). It completes the world lines.
+The figures and the words are agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **A caravan all in helicopters flies along the line it lays**, over sea and mountains too, for the fuel it burns in flight. With a truck or anybody on foot
+  along, it goes by road as before. It lands when a tank is down to a quarter, and says which aircraft.
+- **A caravan that runs short sends a vehicle home for more by itself.** Colonists there load it, and it comes back to wherever the caravan is by then. It
+  needs a second vehicle, and a driver aboard the one that goes, or a route kit. The caravan's new button, Send for more, turns it off.
+- **The pumps have pictures of their own**: orange for fuel, blue for water. They turn as you place them. Made with AI, and picked by the owner.
+- **Machines help build far places**: a drill rig, an excavator or a helicopter with the people at a power place or a far radar site speeds up each stage,
+  for its fuel. The place's text says who helps.
+
+### For modders
+
+- CrewFetch is how a crew sends for more. SiteBuild's Work and StageText can take the place's tile, and then count the machines there.
+- PhobosWorldLineRulesDef has "site" shares for the work at a place.
+
+### Save compatibility
+
+- Safe to update mid-game. Going back to an older version while a truck is fetching leaves that truck with a supply run you can stop.
+
 ## [0.895.0] - 2026-12-24 - Draft
 
 Cables under the sea (slice wl-s4; docs/development/world-lines.md, WL16 to WL18; the owner's go of 24 Dec 2026). The telephone cable comes with D'thorga

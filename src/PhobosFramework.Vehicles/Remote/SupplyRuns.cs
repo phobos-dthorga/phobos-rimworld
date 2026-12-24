@@ -152,6 +152,15 @@ public sealed class CompPhobosSupplyRun : VehicleComp
     /// <summary>The rings round its target it looks for room to park in, nearest first (the player's own spot is tried on the spot first).</summary>
     const int ParkRings = 8;
 
+    /// <summary>
+    /// It fetches materials for a crew at work on the world map (Framework 0.896.0; docs/development/world-lines.md, WL20): its first stop is wherever the crew is, where it joins it again, and its
+    /// second the home it is loaded at. <see cref="errand"/> stays set when the crew is gone, so that it can be said.
+    /// </summary>
+    Caravan? crew;
+    bool errand;
+
+    public Caravan? FetchesFor => errand && running ? crew : null;
+
     public IReadOnlyList<SupplyStop> Stops => stops;
     public bool Running => running;
     /// <summary>It drives with nobody aboard, by its route kit: Vehicle Framework's crew check reads this.</summary>
@@ -173,6 +182,7 @@ public sealed class CompPhobosSupplyRun : VehicleComp
 
     public void BeginPlan()
     {
+        (crew, errand) = (null, false);
         if (tradeAsk != null) tradeAsk.Withdrawn = true;
         tradeAsk = null;
         tradeAsked = false;
@@ -269,6 +279,8 @@ public sealed class CompPhobosSupplyRun : VehicleComp
 
     public void Stop()
     {
+        if (errand) stops.Clear();
+        (crew, errand) = (null, false);
         if (tradeAsk != null) tradeAsk.Withdrawn = true;
         tradeAsk = null;
         tradeAsked = false;
@@ -315,7 +327,7 @@ public sealed class CompPhobosSupplyRun : VehicleComp
 
     /// <summary>Why it cannot set off now, or null: someone to drive (a driver, or the route kit working), fuel, and reach home for a crewless
     /// run on the world map (both settings ask it to set off in reach).</summary>
-    string? LeaveRefusal(VehicleCaravan? convoy)
+    internal string? LeaveRefusal(VehicleCaravan? convoy)
     {
         // Framework 0.404.0: a friendly town's people are at work on it.
         if (TownHelp.WaitFor(convoy) is { } help) return help;
@@ -326,8 +338,71 @@ public sealed class CompPhobosSupplyRun : VehicleComp
         return null;
     }
 
+    // ---- Fetching for a crew (Framework 0.896.0) ----
+
+    /// <summary>Sets off home for a crew, already a convoy of its own; it comes back to the crew by itself.</summary>
+    internal void FetchFor(VehicleCaravan forCrew, VehicleCaravan convoy, MapParent home, List<ThingDefCountClass> load)
+    {
+        stops = new List<SupplyStop>
+        {
+            new() { tile = forCrew.Tile, action = SupplyStopAction.Wait, waitTicks = 0 },
+            new() { tile = home.Tile, place = home, action = SupplyStopAction.Wait, waitTicks = RoundRule.WaitTicks(LineFetch.HoursAtHome), load = load },
+        };
+        (crew, errand, running) = (forCrew, true, true);
+        crewless = !RemoteControl.CrewDrives(Vehicle);
+        Head(convoy, 1);
+    }
+
+    /// <summary>Whether its crew is still there to go back to; if not it says so and stays where it is.</summary>
+    bool CrewIsThere()
+    {
+        if (!errand || crew is { Destroyed: false }) return true;
+        Stop();
+        Messages.Message("PhobosFetch_CrewGone".Translate(Vehicle.LabelShort.Named("VEHICLE")), Vehicle, MessageTypeDefOf.CautionInput, false);
+        return false;
+    }
+
+    void FetchOver()
+    {
+        (crew, errand, running, crewless) = (null, false, false, false);
+        (at, waitUntil, waitingWhy, heldForLink) = (-1, -1, null, false);
+        stops.Clear();
+    }
+
+    /// <summary>Keeps its way to wherever the crew is by now, and joins it there. True once it has.</summary>
+    bool BackWithCrew(VehicleCaravan convoy)
+    {
+        if (!errand || crew == null) return false;
+        // The player put it back with the crew by hand.
+        if (convoy == crew)
+        {
+            FetchOver();
+            return true;
+        }
+        PlanetTile was = stops[0].tile;
+        stops[0].tile = crew.Tile;
+        if (at != 0 || detour.Valid) return false;
+        if (convoy.Tile != crew.Tile)
+        {
+            if (was != crew.Tile && convoy.vehiclePather.Moving && convoy.vehiclePather.Destination == was) Head(convoy, 0);
+            return false;
+        }
+        Caravan to = crew;
+        int brought = Vehicle.inventory.innerContainer.Sum(static thing => thing.stackCount);
+        convoy.vehiclePather.StopDead();
+        FetchOver();
+        convoy.pawns.TryTransferAllToContainer(to.pawns);
+        convoy.Destroy();
+        to.Notify_Merged(new List<Caravan> { convoy });
+        Messages.Message("PhobosFetch_Back".Translate(Vehicle.LabelShortCap.Named("VEHICLE"), to.LabelCap.Named("CARAVAN")), to, MessageTypeDefOf.TaskCompletion, false);
+        bool held = Vehicle.GetVehicleCaravan() == to;
+        if (Seen.WantsResult("vehicles.line-fetch.back", held, Vehicle)) Seen.Result("vehicles.line-fetch.back", held, Vehicle, brought + " things", null, new[] { new KeyValuePair<string, double>("brought", brought) });
+        return true;
+    }
+
     void LookOnMap()
     {
+        if (!CrewIsThere()) return;
         Map map = Vehicle.Map;
         int here = stops.FindIndex(s => s.tile == map.Tile);
         // Framework 0.408.0: on a map it was sent to by hand, it stays its time and then goes back to its run.
@@ -659,6 +734,7 @@ public sealed class CompPhobosSupplyRun : VehicleComp
             if (!convoy.vehiclePather.Moving) crewless = false;
             return;
         }
+        if (!CrewIsThere() || BackWithCrew(convoy)) return;
         if (!RouteControl.On)
         {
             Waits("PhobosRound_RefuseSettingOff".Translate().Resolve());
@@ -902,6 +978,8 @@ public sealed class CompPhobosSupplyRun : VehicleComp
             if (!running || stops.Count == 0) return null;
             if (waitingWhy != null) return "PhobosSupplyRun_DoingWaiting".Translate(waitingWhy.Named("REASON")).Resolve();
             SupplyStop stop = stops[Mathf.Clamp(at, 0, stops.Count - 1)];
+            if (FetchesFor is { } waiting && !detour.Valid)
+                return (at == 1 ? "PhobosFetch_DoingOut" : "PhobosFetch_DoingBack").Translate(waiting.LabelCap.Named("CARAVAN"), stops[1].Label.Named("HOME")).Resolve();
             if (detour.Valid)
                 return (waitUntil >= 0 ? "PhobosSupplyRun_DoingDetourStay" : "PhobosSupplyRun_DoingDetour").Translate(SupplyStop.LabelOf(detour).Named("PLACE"),
                     stop.Label.Named("STOP")).Resolve();
@@ -970,6 +1048,8 @@ public sealed class CompPhobosSupplyRun : VehicleComp
         Scribe_Values.Look(ref parked, "PhobosRunParked");
         Scribe_Values.Look(ref leaving, "PhobosRunLeaving", PlanetTile.Invalid);
         Scribe_Values.Look(ref detour, "PhobosRunDetour", PlanetTile.Invalid);
+        Scribe_Values.Look(ref errand, "PhobosRunErrand");
+        if (errand) Scribe_References.Look(ref crew, "PhobosRunCrew");
         if (Scribe.mode == LoadSaveMode.PostLoadInit) stops ??= new List<SupplyStop>();
     }
 }

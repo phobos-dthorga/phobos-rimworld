@@ -77,31 +77,6 @@
    "asked": "2026-12-24"
   },
   {
-   "id": "wl-far-well",
-   "question": "A fuel or water line joins two of your homes now. Should there also be a far well: a place with a pump and no home, that caravans build in stages as a power place is?",
-   "options": [
-    {
-     "id": "yes-both",
-     "label": "Yes, for water and for oil",
-     "detail": "Water from a river or lake tile; fuel only from a tile with oil, where a mod that has oil says there is some"
-    },
-    {
-     "id": "yes-water",
-     "label": "Yes, for water only",
-     "detail": "Smaller: a pump house beside water. Fuel still starts at a home"
-    },
-    {
-     "id": "no",
-     "label": "No, homes are enough",
-     "detail": "A small second home with a pump does the same"
-    }
-   ],
-   "lean": "yes-water",
-   "why": "The design speaks of a far well. Water needs no other mod and no map of its own, so nobody has to live there; oil needs each oil mod to be read",
-   "from": "docs/development/world-lines.md",
-   "asked": "2026-12-24"
-  },
-  {
    "id": "wl-cable-hut",
    "question": "A telephone cable starts from any home that has a radio station, with nothing more to build. Should it end at a building of its own there?",
    "options": [
@@ -118,6 +93,26 @@
    ],
    "lean": "no",
    "why": "The hut would be true to life, and one more thing to lose in a raid; but the cable already has its cost in steel and crew time",
+   "from": "docs/development/world-lines.md",
+   "asked": "2026-12-24"
+  },
+  {
+   "id": "wl-fetch-first",
+   "question": "A caravan laying a line that runs out of materials now sends one of its vehicles home for more by itself. Should it do that from the start?",
+   "options": [
+    {
+     "id": "on",
+     "label": "Yes, on from the start",
+     "detail": "As now. The caravan's button Send for more turns it off, for that caravan"
+    },
+    {
+     "id": "off",
+     "label": "No, only when I turn it on",
+     "detail": "The caravan waits, and its button offers to send one"
+    }
+   ],
+   "lean": "on",
+   "why": "The design says it goes by itself, and it goes only when a vehicle can be spared. But a truck alone on the road can be ambushed, and you may not want that",
    "from": "docs/development/world-lines.md",
    "asked": "2026-12-24"
   }

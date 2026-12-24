@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Items;
+using Phobos.Framework.WorldLines;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -65,14 +66,36 @@ public sealed class SiteBuild
     static bool Builds(Pawn pawn) => pawn.skills != null && !pawn.WorkTypeIsDisabled(WorkTypeDefOf.Construction);
     static int SkillOf(Pawn pawn) => pawn.skills.GetSkill(SkillDefOf.Construction).Level;
 
+    /// <summary>The machines of a caravan that has halted there (Framework 0.896.0; docs/development/world-lines.md, WL21), which help its own people as they do along a line.</summary>
+    static IEnumerable<(Caravan Caravan, LineCrew Crew)> Machines(PlanetTile at)
+    {
+        if (!at.Valid) yield break;
+        foreach (WorldObject here in Find.WorldObjects.ObjectsAt(at))
+            if (here is Caravan { Faction.IsPlayer: true } caravan && CaravanTravel.Halted(caravan) && LineCrew.Of(caravan, PhobosWorldLineRulesDef.Current.site, atSea: false) is { } crew)
+                yield return (caravan, crew);
+    }
+
     /// <summary>Whoever is there builds for some days, once what the stage takes has been brought. True when that finishes it: the place then calls <see cref="Finish"/>.</summary>
-    public bool Work(IReadOnlyList<Pawn> people, float days)
+    /// <param name="at">Where the place is: the machines of caravans there help.</param>
+    public bool Work(IReadOnlyList<Pawn> people, float days, PlanetTile at)
     {
         if (Stage is not { } stage || !paid && !Pay(stage) || !people.Any(pawn => Builds(pawn) && SkillOf(pawn) >= stage.skill)) return false;
         // The valley telescope's own rule: one person of middling skill does about a day's work in a day.
-        worked += people.Where(Builds).Sum(static pawn => 0.4f + 0.075f * SkillOf(pawn)) * days / stage.personDays;
+        static float Pace(IEnumerable<Pawn> hands) => hands.Where(Builds).Sum(static pawn => 0.4f + 0.075f * SkillOf(pawn));
+        float pace = Pace(people);
+        foreach ((Caravan caravan, LineCrew crew) in Machines(at))
+        {
+            if (!crew.Any || Pace(CaravanHands.All(caravan)) is not (> 0f and float own)) continue;
+            pace += own * (crew.SpeedUp - 1f);
+            crew.Work(days * GenDate.HoursPerDay);
+            if (Seen.Wants("framework.site-machines")) Seen.Note("framework.site-machines", null, WorldPlaces.Describe(at) + ": " + crew.Text());
+        }
+        worked += pace * days / stage.personDays;
         return worked >= 1f;
     }
+
+    /// <summary>The same with nobody's machines counted, for code built before Framework 0.896.0.</summary>
+    public bool Work(IReadOnlyList<Pawn> people, float days) => Work(people, days, PlanetTile.Invalid);
 
     public void Finish() => (done, worked, paid) = (done + 1, 0f, false);
 
@@ -162,15 +185,17 @@ public sealed class SiteBuild
     }
 
     /// <summary>How the stage that is being built stands, or what it waits for.</summary>
-    public string StageText(IReadOnlyList<Pawn> people)
+    public string StageText(IReadOnlyList<Pawn> people, PlanetTile at)
     {
         if (Stage is not { } stage) return "";
         NamedArgument label = stage.label.Named("STAGE"), number = (done + 1).Named("NUMBER"), all = stages.Count.Named("ALL"), part = worked.ToStringPercent().Named("DONE");
         if (!paid) return "PhobosSite_Lacks".Translate(label, number, all, Text(Wanting(nextStageOnly: true)).Named("MISSING")).Resolve();
         if (!people.Any(Builds)) return "PhobosSite_NoPeople".Translate(label, number, all, part).Resolve();
-        return people.Any(pawn => Builds(pawn) && SkillOf(pawn) >= stage.skill) ? "PhobosSite_Building".Translate(label, number, all, part).Resolve()
+        return people.Any(pawn => Builds(pawn) && SkillOf(pawn) >= stage.skill) ? string.Join("\n", Machines(at).Select(static one => one.Crew.Text()).Where(static text => text != null).Prepend("PhobosSite_Building".Translate(label, number, all, part).Resolve()))
             : "PhobosSite_NoSkill".Translate(label, number, all, stage.skill.Named("SKILL")).Resolve();
     }
+
+    public string StageText(IReadOnlyList<Pawn> people) => StageText(people, PlanetTile.Invalid);
 
     /// <summary>The stages, a line each, for what is said before one is founded.</summary>
     public static string StagesText(List<SiteStage> stages) => string.Concat(stages.Select(static stage => "\n  - " + "PhobosSite_FoundStage".Translate(stage.label.CapitalizeFirst().Named("STAGE"),

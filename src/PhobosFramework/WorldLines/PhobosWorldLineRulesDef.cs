@@ -29,6 +29,9 @@ public class PhobosWorldLineRulesDef : PhobosRulesDef
     /// <summary>Any work at a stretch under the sea (Framework 0.895.0): the boat brings the cable, it is dug into the bed, and it goes over the side or comes back up.</summary>
     public LineWorkShares sea = new() { carry = 0.5f, dig = 0.3f, raise = 0.2f };
 
+    /// <summary>Building a place on the world map in stages, such as a radar site (Framework 0.896.0, WL21): its materials are brought by hand-over, so there is less to carry than along a line.</summary>
+    public LineWorkShares site = new() { carry = 0.2f, dig = 0.3f, raise = 0.5f };
+
     // ---- How many times as fast as by hand ----
     /// <summary>What a person walks, in cells a second: a vehicle carries as much faster as it is than this, up to the limit.</summary>
     public float walkingSpeed = 4.6f;
@@ -57,7 +60,7 @@ public class PhobosWorldLineRulesDef : PhobosRulesDef
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
-        foreach (LineWorkShares shares in new[] { lay, mend, tend, takeDown, sea })
+        foreach (LineWorkShares shares in new[] { lay, mend, tend, takeDown, sea, site })
             if (!shares.Valid) yield return LineWorkShares.Error;
         if (walkingSpeed <= 0f) yield return "walkingSpeed must be above 0";
         if (fuelKept is < 0f or >= 1f) yield return "fuelKept must be from 0 to below 1";

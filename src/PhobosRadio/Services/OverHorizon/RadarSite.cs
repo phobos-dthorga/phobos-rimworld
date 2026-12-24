@@ -133,7 +133,7 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
         base.Tick();
         if (airAgainAt > 0 && !Destroyed && AirAgainTicks == 0) Take(RadarJob.Air);
         if (Destroyed || Finished || (Find.TickManager.TicksGame + ID) % HourTicks != 0) return;
-        if (Build.Work(People, 1f / GenDate.HoursPerDay)) FinishStage(built: true);
+        if (Build.Work(People, 1f / GenDate.HoursPerDay, Tile)) FinishStage(built: true);
     }
 
     /// <summary>A stage stands. Quietly, for a developer's whole radar at once: no letters.</summary>
@@ -253,7 +253,7 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
     {
         get
         {
-            if (!Finished) return Build.StageText(People);
+            if (!Finished) return Build.StageText(People, Tile);
             if (!Works) return "PhobosRadarSite_WornOut".Translate().Resolve();
             return Watts < Site.leastWatts
                 ? "PhobosRadarSite_NoPower".Translate(Watts.ToString("0").Named("HAS"), Site.leastWatts.ToString("0").Named("LEAST"), Site.fullWatts.ToString("0").Named("FULL")).Resolve() : null;

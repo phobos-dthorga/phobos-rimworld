@@ -127,6 +127,20 @@ def machines(d):
     pole(d, 34, 82, 116)
 
 
+def fetch(d):
+    """A house, a truck, and the way there and back."""
+    d.polygon([(px * S, py * S) for px, py in ((8, 46), (34, 20), (60, 46))], fill=STEEL)
+    d.rectangle([15 * S, 46 * S, 53 * S, 72 * S], fill=STEEL)
+    d.rectangle([28 * S, 54 * S, 40 * S, 72 * S], fill=INK)
+    d.rectangle([58 * S, 80 * S, 96 * S, 104 * S], fill=GO)
+    d.rectangle([98 * S, 88 * S, 116 * S, 104 * S], fill=GO)
+    for x in (70, 106):
+        shapes.disc(d, (x, 106), 9, STEEL)
+    line(d, [(70, 32), (96, 32), (96, 62)], 7, GO)
+    line(d, [(84, 52), (96, 66), (108, 52)], 7, GO)
+    line(d, [(46, 98), (24, 98), (24, 84)], 7, GO)
+
+
 def coin(d, x, y, r):
     shapes.disc(d, (x, y), r, SILVER)
     shapes.disc(d, (x, y), r - 9, (176, 184, 192), lit=False)
@@ -217,6 +231,7 @@ PICTURES = {
     "UI/PowerLines/TakeDownPowerLine": (button(take_down), "the button that has a caravan take lines down"),
     "UI/PowerLines/StopPowerLine": (button(stop), "the button that stops a caravan's work on a line"),
     "UI/PowerLines/LineMachines": (button(machines), "the button that says whether a caravan's machines help along a line"),
+    "UI/PowerLines/LineFetch": (button(fetch), "the button that says whether a crew sends a vehicle home for more"),
     "UI/PowerLines/PowerContract": (button(contract), "the button that offers a town power"),
     "UI/PowerLines/PowerSilver": (button(collect), "the button that takes the silver a town owes"),
     "UI/PowerLines/TransformerMode": (button(mode), "the button that has a transformer send or take"),

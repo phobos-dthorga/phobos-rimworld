@@ -38,7 +38,7 @@ SHARED = keyed(KEYED_FOLDER / 'PhobosWorldLines.xml')
 POWER = keyed(KEYED_FOLDER / 'PhobosPowerLines.xml')
 PIPES = keyed(KEYED_FOLDER / 'PhobosPipeLines.xml')
 # Sentences that name no line at all, so every kind of line says them alike and a power line needs no copy.
-ANY_LINE = {'FireHome', 'FireRained', 'NoShore', 'NeedsBoat', 'NeedsLandCrew'}
+ANY_LINE = {'FireHome', 'FireRained', 'NoShore', 'NeedsBoat', 'NeedsLandCrew', 'JobFlying'}
 
 
 def asked():

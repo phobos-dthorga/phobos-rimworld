@@ -4,9 +4,28 @@
   <PhobosLineMachine_NoCrew>it has too few people aboard to work it.</PhobosLineMachine_NoCrew>
   <PhobosLineMachine_LowFuel>what fuel it has left is kept for travelling.</PhobosLineMachine_LowFuel>
   <PhobosLineMachine_LowCharge>what charge it has left is kept for travelling.</PhobosLineMachine_LowCharge>
+  <PhobosLineMachine_KeptForHome>what it has left is kept for flying home. It goes on once it is refuelled.</PhobosLineMachine_KeptForHome>
   <PhobosLineMachine_NoFuel>its tank is empty.</PhobosLineMachine_NoFuel>
   <PhobosLineMachine_NoCharge>it has no charge left.</PhobosLineMachine_NoCharge>
   <PhobosLineMachine_Broken>it is too damaged to move.</PhobosLineMachine_Broken>
   <PhobosLineMachine_TooHeavy>it is too heavy to hover here.</PhobosLineMachine_TooHeavy>
   <PhobosLineMachine_Holds>{VEHICLE}: {REASON}</PhobosLineMachine_Holds>
+
+  <!-- One goes home for more when the crew runs short (Framework 0.896.0). The reasons that begin with "it" follow a vehicle's name and a colon. -->
+  <PhobosFetch_Sent>{CARAVAN} has run short and sent the {VEHICLE} to {HOME} for {GOODS}.</PhobosFetch_Sent>
+  <PhobosFetch_Away>{VEHICLE} has gone home for more.</PhobosFetch_Away>
+  <PhobosFetch_Back>{VEHICLE} is back with {CARAVAN}.</PhobosFetch_Back>
+  <PhobosFetch_CrewGone>The {VEHICLE} was fetching materials for a caravan that is no longer there. It stays where it is.</PhobosFetch_CrewGone>
+  <PhobosFetch_DoingOut>fetching materials from {HOME} for {CARAVAN}</PhobosFetch_DoingOut>
+  <PhobosFetch_DoingBack>bringing materials to {CARAVAN}</PhobosFetch_DoingBack>
+  <PhobosFetch_Nobody>Nothing goes home for more. {REASON}</PhobosFetch_Nobody>
+  <PhobosFetch_OnlyVehicle>The caravan has only the one vehicle.</PhobosFetch_OnlyVehicle>
+  <PhobosFetch_HasRun>it has a supply run of its own planned.</PhobosFetch_HasRun>
+  <PhobosFetch_Hitched>it is hitched to another vehicle.</PhobosFetch_Hitched>
+  <PhobosFetch_CannotDrive>the people aboard are too few to drive it.</PhobosFetch_CannotDrive>
+  <PhobosFetch_NoBuilderLeft>nobody who can build would be left here.</PhobosFetch_NoBuilderLeft>
+  <PhobosFetch_NoRoomElsewhere>the other vehicles have no room for what it carries.</PhobosFetch_NoRoomElsewhere>
+  <PhobosFetch_NoStock>no home of yours has enough of what is missing, or it cannot carry what one tile takes.</PhobosFetch_NoStock>
+  <PhobosFetch_NoWay>it cannot drive to {HOME}.</PhobosFetch_NoWay>
+  <PhobosFetch_NoFuel>it has too little fuel to get to {HOME}.</PhobosFetch_NoFuel>
 </LanguageData>

@@ -65,6 +65,7 @@
 
   <ThingDef ParentName="PhobosFramework_LinePumpBase">
     <defName>PhobosFramework_WaterLinePump</defName>
+    <graphicData><texPath>Phobos/Framework/PipeLines/WaterLinePump</texPath></graphicData>
     <label>water line pump</label>
     <description>The end of a water line at home. It either sends your water out along the line or takes in what arrives.\n\nPlan a line from it on the world map, and send a caravan with steel to lay it. Each end needs a pump, and plumbing with a water tower under the pump or against its side.</description>
     <uiOrder>2062</uiOrder>

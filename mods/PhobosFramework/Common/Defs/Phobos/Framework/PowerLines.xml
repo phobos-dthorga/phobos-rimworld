@@ -91,6 +91,8 @@
     <takeDown><carry>0.5</carry><dig>0</dig><raise>0.5</raise></takeDown>
     <!-- Under the sea, whatever the work (Framework 0.895.0). Real cables are laid from a ship and ploughed into the bed near the shore, and mended with a remote vehicle. -->
     <sea><carry>0.5</carry><dig>0.3</dig><raise>0.2</raise></sea>
+    <!-- Building a place on the world map in stages (Framework 0.896.0). -->
+    <site><carry>0.2</carry><dig>0.3</dig><raise>0.5</raise></site>
     <walkingSpeed>4.6</walkingSpeed>
     <mostCarry>4</mostCarry>
     <leastCargoKilograms>100</leastCargoKilograms>

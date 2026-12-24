@@ -56,7 +56,25 @@
       "state": "firm",
       "go": {"date": "2026-12-24", "words": "I want you to go through, wl-s3, towards, wl-s5, sequentially, if need be. One after the other"},
       "after": ["wl-s1"],
-      "rows": ["WL19-WL21"]
+      "rows": ["WL19-WL21"],
+      "tests": ["3107", "3108", "3109"],
+      "built": [{"mod": "PhobosFramework", "version": "0.896.0"}, {"mod": "PhobosRadioFramework", "version": "0.555.1"}]
+    },
+    {
+      "id": "wl-s6",
+      "name": "Far wells: a place with a pump and no home, built in stages, for water beside a river or lake and for crude where a mod says there is oil, with a crude line to bring it home",
+      "touches": ["src/PhobosFramework/WorldLines/", "src/PhobosFramework/WorldMap/SiteBuild.cs", "mods/PhobosFramework/Common/Defs/"],
+      "state": "sketch",
+      "after": ["wl-s3", "wl-s5"],
+      "rows": ["WL22-WL26"]
+    },
+    {
+      "id": "wl-s7",
+      "name": "Oil rigs at sea, in shallow water first and deep water last, with a pipe on the sea bed, built and served by boats, submersibles and aircraft",
+      "touches": ["src/PhobosFramework/WorldLines/", "src/PhobosFramework.Vehicles/Service/"],
+      "state": "sketch",
+      "after": ["wl-s4", "wl-s6"],
+      "rows": ["WL27-WL28"]
     }
   ]
 }

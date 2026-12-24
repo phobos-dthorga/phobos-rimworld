@@ -35,6 +35,9 @@ public sealed class LineJob : IExposable
     /// <summary>Told to do it by hand, and leave the machines and their fuel alone (Framework 0.849.0).</summary>
     public bool byHand;
 
+    /// <summary>Told not to send a vehicle home for more when it runs short (Framework 0.896.0).</summary>
+    public bool staysTogether;
+
     /// <summary>What holds it up now, said once when it changes; not saved.</summary>
     public string? heldUp;
     /// <summary>Why it does not get to the next stretch; not saved.</summary>
@@ -43,6 +46,9 @@ public sealed class LineJob : IExposable
     public int stuckSteps;
     /// <summary>What the machines with it do now, in words, worked out at each step; not saved.</summary>
     public string? machines;
+    /// <summary>Who fetches more for it, or why nobody does; and how many steps ago that was asked. Not saved.</summary>
+    public string? fetching;
+    public int fetchSteps;
 
     public void ExposeData()
     {
@@ -55,5 +61,6 @@ public sealed class LineJob : IExposable
         Scribe_Values.Look(ref startedTick, "PhobosLineStarted");
         Scribe_Values.Look(ref finished, "PhobosLineFinished");
         Scribe_Values.Look(ref byHand, "PhobosLineByHand");
+        Scribe_Values.Look(ref staysTogether, "PhobosLineStaysTogether");
     }
 }

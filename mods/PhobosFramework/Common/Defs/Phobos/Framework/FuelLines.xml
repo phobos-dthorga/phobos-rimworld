@@ -78,7 +78,7 @@
     <label>fuel spilled from a broken line</label>
   </HistoryEventDef>
 
-  <!-- What the pumps of every pipe share. The picture is the game's own moisture pump until theirs is chosen. -->
+  <!-- What the pumps of every pipe share. Each has a picture of its own, on a square slab, so it turns with the building. -->
   <ThingDef Name="PhobosFramework_LinePumpBase" ParentName="BuildingBase" Abstract="True">
     <techLevel>Industrial</techLevel>
     <tradeTags>
@@ -86,10 +86,8 @@
     </tradeTags>
     <thingClass>Building</thingClass>
     <graphicData>
-      <texPath>Things/Building/Misc/MoisturePump</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <shadowData><volume>(0.58, 0.35, 0.25)</volume><offset>(0,0,-0.1)</offset></shadowData>
-      <damageData><rect>(0.2,0.2,0.6,0.6)</rect></damageData>
+      <damageData><rect>(0.12,0.12,0.76,0.76)</rect></damageData>
     </graphicData>
     <drawerType>MapMeshAndRealTime</drawerType>
     <altitudeLayer>Building</altitudeLayer>
@@ -126,6 +124,7 @@
 
   <ThingDef ParentName="PhobosFramework_LinePumpBase">
     <defName>PhobosFramework_FuelLinePump</defName>
+    <graphicData><texPath>Phobos/Framework/PipeLines/FuelLinePump</texPath></graphicData>
     <label>fuel line pump</label>
     <description>The end of a fuel line at home. It either sends your chemfuel out along the line or takes in what arrives.\n\nPlan a line from it on the world map, and send a caravan with steel to lay it. Each end needs a pump. Haulers fill the one that sends. If it stands on a pipe that carries chemfuel, it draws on that by itself.</description>
     <uiOrder>2061</uiOrder>

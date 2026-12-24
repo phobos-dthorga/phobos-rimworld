@@ -373,7 +373,7 @@ an enemy's scout over your zone. Tribal and medieval factions never do. **Whoeve
 
 1. Research **over-the-horizon radar** (4,000 points), after long-range radar and HF radio.
 2. Stop a caravan on open land and press **Found a radar site**. The window says what every stage takes before you pay.
-3. **Leave people there.** Each of three stages is about 2 days' work for three; the last two need **Construction 6**. Bring more with **Hand over materials**.
+3. **Leave people there.** Each of three stages is about 2 days' work for three; the last two need **Construction 6**. Bring more with **Hand over materials**. A drill rig, an excavator or a helicopter with them speeds it up, for its fuel.
 4. **Bring electricity**: packed **radioisotope generators** (ours or Rimatomics') with **Set up a generator**, or a [power line](power-lines.md) from home.
 5. Have a working **radar console** at home.
 

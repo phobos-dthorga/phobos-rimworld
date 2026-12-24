@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosFramework/Common/Textures/Phobos/Framework/PipeLines/WaterLinePump.png",
+  "source": "assets/phobos-framework/generated/line-pumps/line-pumps-1.png",
+  "source_sha256": "3749b1c9424aa5b0377834bee769baab258c9420ad27348c4ee4f294e790d320",
+  "target_sha256": "34f4e045758c10fdb310880c85aca7116f41c519b3d66cc1b610f49752f1103a",
+  "size": [
+    128,
+    128
+  ],
+  "square": 2,
+  "date": "2026-12-24T17:02:35",
+  "tool": "cut_sheet.py: one object of a sheet, through the background AI's masks"
+}

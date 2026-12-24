@@ -1,6 +1,6 @@
 # World lines: one kit for everything laid across the world map (22 Dec 2026)
 
-**Status:** slices 1 to 4 are built. Slice 1 (Framework 0.849.0) is the crews' half of the kit, with a caravan's machines helping; slice 2 (0.853.0) is the rest of it, open to other modders; slice 3 (0.894.0) is fuel and water lines; slice 4 (0.895.0) is cables under the sea, for power and for calls. Slice 5 has the owner's go of 24 Dec 2026.
+**Status:** all five slices are built. Slice 1 (Framework 0.849.0) is the crews' half of the kit, with a caravan's machines helping; slice 2 (0.853.0) is the rest of it, open to other modders; slice 3 (0.894.0) is fuel and water lines; slice 4 (0.895.0) is cables under the sea, for power and for calls. Slice 5 (0.896.0) has crews that fly and crews that fetch, and machines that help at places being built.
 
 **Where it came from:** the owner, 22 Dec 2026, after an Osprey caravan laid a power line across the map by itself ("very surprised and happy"), asked for three things:
 
@@ -108,7 +108,7 @@ The owner's go is of 24 Dec 2026, for slices 3 to 5: "I want you to go through, 
 - **Contaminated water is never sent.**
 - **A broken stretch loses what it holds and half of what stands in its neighbours.** Fuel leaves puddles at the edge of a home where the pipe ends, costs 10 goodwill with a town within 3 tiles, and may burn: 15 in 100 broken by itself, 50 in 100 when cut. **That is a die** because the game holds nothing that says whether a leak meets a spark.
 - **Its button waits for the first pump**, so a player who never builds one sees nothing new on the world map.
-- **A far well** is, for now, any home of the colony's with a pump and a water tower. A well founded as a place of its own is a card, `wl-far-well`.
+- **A far well** is, for now, any home of the colony's with a pump and a water tower. Wells that are places of their own are slices 6 and 7, below.
 
 **The four questions.** *Rare things:* an older or longer line breaks sooner, and an enemy's cut near a home is the one that brings fire. *Side by side:* the plan window shows both kinds of pipe with what each brings in a day. *Lasting traces:* puddles, burnt ground and lost goodwill. *Tie-ins:* Rimefeller, D'thorga Chemistry and Dubs Bad Hygiene, all optional.
 
@@ -140,9 +140,7 @@ The owner's go is of 24 Dec 2026, for slices 3 to 5: "I want you to go through, 
 
 **Cost in play:** nothing without a cable. With one, which stretch touches which is kept until a stretch changes.
 
-## The next slices
-
-### Slice 5: aircraft that fly the line, and crews that fetch
+## Slice 5 as built: crews that fly, and crews that fetch (Framework 0.896.0)
 
 | Row | What |
 | --- | --- |
@@ -150,9 +148,43 @@ The owner's go is of 24 Dec 2026, for slices 3 to 5: "I want you to go through, 
 | **WL20** | A crew that runs short sends one vehicle home for more by itself, by the crewless supply runs that exist |
 | **WL21** | The same machines help build places on the world map in stages: radar sites and power places (`SiteBuild`) |
 
+### What was chosen on the way [A]
+
+- **Vehicle Framework moves a caravan over the ground only**, and flies one aircraft at a time from place to place [C]. So the Framework keeps the way itself (`LineFlight`): tile by tile, straight over whatever lies between, at the slowest aircraft's own speed and for the fuel each burns in flight.
+- **All in aircraft that can come down anywhere**: ours that hover, any with a hook, one that lifts off straight up, or one whose own figures say rotors hold it up. So the Apache and the Alligator fly along, though they raise nothing.
+- **Over land it stops where it is** when a tank is down to the quarter that is kept, and says which. Over the sea it does not stop, so it sets out over water only with fuel for the whole way.
+- **They work on land only.** A stretch under water still wants a boat: nobody lays cable for hours from a hover.
+- **Who goes for more**: a vehicle that has a supply run to use, with nobody aboard and a working route kit, or with its own driver. First the empty ones, then those that only carry, then the roomiest. Never the only vehicle, one on a hitch, one with a run of its own planned, or the last builder's.
+- **What it carries stays with the crew**, and it goes only where the others have room for it.
+- **It brings the same share of every material**, and at least what the next tile takes (`FetchRule`). It waits a day at home to be loaded, then comes back to wherever the crew is by then, and joins it.
+- **It is on from the start**, with a button on the caravan to turn it off. A card asks whether that is right, `wl-fetch-first`.
+- **At a place being built** a caravan's machines help its own people, who divide the work into 0.2 carrying, 0.3 digging and 0.5 raising. The materials are handed over there, so there is less to carry than along a line.
+
+**The four questions.** *Rare things:* a crew that flies to an island. *Side by side:* the caravan's text says who helps, and who is away. *Lasting traces:* none new. *Tie-ins:* the supply runs, the radio's reach for a truck with nobody aboard, and Signals and Society's radar sites.
+
+**Cost in play:** nothing while nobody flies or runs short. A crew that is short asks once a game hour whether something can go.
+
+## Slices 6 and 7, not built: far wells and oil rigs
+
+The owner's answer of 24 Dec 2026 to the card `wl-far-well`: "Yes, for water and for oil", and "I was already thinking of oil rigs, even ones for deep water later on ^ ^" [O]. The rows below are a sketch [A] for the session that plans them.
+
+| Row | What |
+| --- | --- |
+| **WL22** | **A far well is a place on the world map with a pump and no home** [O], founded and built in stages as a power place is (`SiteBuild`). Caravans bring the materials, and their machines help |
+| **WL23** | **A water well** stands beside a river or a lake, and sends litres along a water line. It comes with Dubs Bad Hygiene, as the line does |
+| **WL24** | **An oil well stands only where there is oil** [O], as told by a mod that has oil. What comes up is crude, so it wants a crude line, a third kind of pipe: written in XML like the other two, and joined to Rimefeller's pipeline and D'thorga Chemistry's crude column. With no such mod there is no oil well |
+| **WL25** | **It wants power**: a power line that ends there, or an engine of its own that burns what it is brought |
+| **WL26** | **It wears, and can be raided.** An oil well broken by an enemy spills and may burn, as a cut fuel line does (WL15) |
+| **WL27** | **An oil rig stands in the sea** [O], in shallow water first. Boats bring it and what it is built of, aircraft and boats serve it, and its pipe lies on the bed as a cable does (slice 4) |
+| **WL28** | **Deep water comes last** [O]: a rig that floats, dearer to build and to keep, whose pipe only a submersible can lay |
+
+**To read before planning them** [C, these records exist]: the oil under sandstone in [the world's industry](world-industry.md), so the well and the industry's own ground agree; crude's five cuts in [fractional distillation](fractional-distillation.md); [places that sleep](places-that-sleep.md), for a rig somebody lives on; and [the strategic submarine](strategic-submarine.md), for what works on the sea bed.
+
+**To find out**: how the oil mods say which tile has oil, without opening a map there.
+
 ## Choices made
 
-The owner answered all four cards on 22 Dec 2026: the machines' figures stay (WL6, WL7), aircraft fly when the whole caravan is aboard them (WL19), a fuel line carries chemfuel and water (WL13), and there is an undersea cable for power and one for calls (WL16). None is open.
+The owner answered all four cards on 22 Dec 2026: the machines' figures stay (WL6, WL7), aircraft fly when the whole caravan is aboard them (WL19), a fuel line carries chemfuel and water (WL13), and there is an undersea cable for power and one for calls (WL16). On 24 Dec 2026 they chose far wells for water and for oil (WL22 to WL28).
 
 ## What a next game would need
 
