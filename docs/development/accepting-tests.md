@@ -4,7 +4,8 @@
 owner's word of the same day: "Yes to the wording, and go ahead and start building, all as a new session though". The yes is to the exact
 words in [TA9](#ta9-the-shared-rule). [What was built, and what differs from the plan](#as-built-ta-s1-to-ta-s3). **Pieces `ta-s4.1` and
 `ta-s4.2` are built too**: 156 rows' claims are written, and [the measure is poor](#as-built-ta-s41-and-ta-s42-and-the-measure): none
-could be proven today. `ta-s4.3` and slices `ta-s5` to `ta-s9` wait for a go of their own. The owner answered all six cards on the day it was designed ([the answers](#the-cards)). Slices:
+could be proven today. **`ta-s10` has the owner's go** (24 Dec 2026): the one missing note for each row a
+single note short of proof. `ta-s4.3` and slices `ta-s5` to `ta-s9` wait for a go of their own. The owner answered all six cards on the day it was designed ([the answers](#the-cards)). Slices:
 `config/designs/ta.json`.
 
 **The answer first.** A test row leaves the owner's list by itself in one of two ways, each with a label of its own, and neither is ever
@@ -367,7 +368,12 @@ corrected 25**, which wait for a reader once more. No row is newly accepted by p
 - **143, 374 and 1457 are no longer accepted as seen often**: 143 has 2 notes of a Harrier that count, 374 lacks the Prussian blue, and 1457 has no note of smoke.
 
 **The agent's advice** [A]: do not read the remaining rows for proof yet. Give notes to the 40 rows one claim short first, and write new
-notes to read the result back from the game. The choice is card `ta-after-measure`.
+notes to read the result back from the game. **The owner chose exactly that** [O, card `ta-after-measure`, 24 Dec 2026]: it is slice `ta-s10`.
+
+**The rows for `ta-s10`: 31 on 24 Dec 2026** [C], counted from `config/test-evidence.json` after the third reading, as the rows with exactly
+one claim that still has a `needs` (the first measure's 40 came before two readings corrected them). Count again before starting: 447, 750, 884,
+897, 943, 1084, 1136, 1177, 1181, 1193, 1195, 1217, 1259, 1269, 1282, 1298, 1299, 1321, 1392, 1566, 1643, 1796, 1861, 2032, 2062, 2114, 2163,
+2202, 2341, 2467 and 2644. For each, its `needs` says what the note must show. A corrected row still waits for a reader who did not write its claims.
 
 ## What the owner would see
 
@@ -421,6 +427,9 @@ when a row was read, a figure that cannot fail, or a row seen often that never d
 | `ta-s7` | The sheet of looks, a sketch | `ta-s5`; game runs' pictures |
 | `ta-s8` | Overnight runs that prove rows (GR8), a sketch | `ta-s2`, `ta-s3` |
 | `ta-s9` | The 1,595 rows seen seldom or never yet, a sketch | What `ta-s4` teaches |
+| `ta-s10` | The one missing note for each row a single note short, read back from the game; then stop and measure ([the rows](#as-built-ta-s41-and-ta-s42-and-the-measure)) | Nothing: it has the owner's go |
+
+`ta-s10` comes next, before any more reading: it shows whether proof is worth its cost.
 
 `ta-s3` can start beside `ta-s1`: it changes no rule, and every day it runs gathers better evidence.
 
@@ -471,6 +480,13 @@ chosen one first.
    - **Chosen: A count of its own beside it** (the lean).
    - Count as seen.
    - Not show at all.
+
+Asked on D'thorga Companion's Decisions page on 23 Dec 2026, answered 24 Dec 2026 [O]:
+
+7. **Reading 156 rows' claims proved none of them. What should come next?** (`ta-after-measure`)
+   - **Chosen: Finish the 40 rows one note short** (the lean). A session adds that one note to each, reading the result back from the game.
+   - Read the other rows first: writes down what each claims, with no code.
+   - Leave them as seen often: only new rows, and rows a fault takes back, get claims and proof.
 
 ## Agent choices, owner to revise [A]
 

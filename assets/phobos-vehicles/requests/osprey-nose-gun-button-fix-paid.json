@@ -1,0 +1,28 @@
+[
+ {
+  "name": "osprey-nose-gun-button-fix",
+  "engine": "fal",
+  "model": "fal-ai/nano-banana-pro/edit",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3
+  ],
+  "references": [
+   {
+    "image": "assets/phobos-vehicles/generated/osprey-nose-gun-button/osprey-nose-gun-button-1.png",
+    "role": "Image 1 is our own picture to correct: keep everything in it but the number of tubes"
+   }
+  ],
+  "art_plan": {
+   "title": "The Osprey's nose gun: its button, with three barrels",
+   "item": "The Osprey's nose gun button",
+   "vehicle": "Phobos_Osprey",
+   "upgrade_node": "NoseGun",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/NoseGun.png",
+   "this_request": "one targeted correction of try 1 of osprey-nose-gun-button-paid.json, which drew four barrels; the gun has three",
+   "design": "docs/development/aircraft-attack-runs.md, AR42; slice ar-s5.2"
+  },
+  "prompt": "Edit Image 1. Keep the same view, object, position, outline, colours, shading and plain pure white background. Change ONE thing only: the bundle at the lower right has four tubes, and it must have exactly THREE tubes, arranged in a triangle, one on top and two side by side below, a little thicker so that they fill the same round bands. Three round open ends are seen at the lower right, no more. Behind each band the same three tubes carry on back to the housing.\n\nThe light grey rounded fairing, the dark housing with its bolts, the ribbed curved chute and the two steel bands stay exactly as they are. Add nothing else. No text, no shadow outside the object."
+ }
+]

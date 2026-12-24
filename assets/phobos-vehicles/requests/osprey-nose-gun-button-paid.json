@@ -1,0 +1,33 @@
+[
+ {
+  "name": "osprey-nose-gun-button",
+  "engine": "fal",
+  "model": "fal-ai/nano-banana-pro/edit",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/BellyGun.png",
+    "role": "Image 1 is our own approved button from the same set: match its three-quarter view, outline weight, shading and finish only; do not copy its shape"
+   },
+   {
+    "image": "assets/phobos-vehicles/generated/osprey-nose-gun-piece/osprey-nose-gun-piece-1.png",
+    "role": "Image 2 is this very object, our own approved art, seen from above: keep its parts, order and colours, turned to Image 1's view"
+   }
+  ],
+  "art_plan": {
+   "title": "The Osprey's nose gun: its button in the Upgrades tab",
+   "item": "The Osprey's nose gun button",
+   "vehicle": "Phobos_Osprey",
+   "upgrade_node": "NoseGun",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/NoseGun.png",
+   "this_request": "two tries; the owner picks one. Replaces the stand-in shrunk from the gun's own top view. The eight local tries of the night of 23 to 24 Dec 2026 were all turned down by the owner on the Picks page, 24 Dec 2026: \"We'll have to go with a paid solution, these look just terrible XD\"",
+   "design": "docs/development/aircraft-attack-runs.md, AR42; slice ar-s5.2"
+  },
+  "prompt": "THREE-QUARTER VIEW from slightly above, the object pointing towards the lower right, as in Image 1.\n\nThe background is one plain pure white area with nothing else on it.\n\nCreate an ORIGINAL game button picture of one compact metal object, centred, filling about 85 percent of the canvas from corner to corner. Image 1 is our own approved button: match its view, outline weight, shading and finish only. Do NOT copy its shape. Image 2 is this very object seen from above: keep its parts, their order and their colours, and turn it to Image 1's view.\n\nThe object, from the lower right to the upper left: exactly three straight dark steel tubes in a tight bundle, equal in length, their three round open ends facing us; one thick steel band across the three tubes near their ends and a second halfway back; a round-shouldered dark steel housing, wider than the bundle, with a few large bolts; behind it a smooth rounded light grey metal fairing, closed at its rear. A short curved ribbed metal chute joins the housing on its near side.\n\nKeep it chunky and simple, so it still reads when shown very small: short thick tubes, few large details.\n\nStyle: an item picture for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, rounded corners, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo ceiling mount, disc, round plate, handles, grip, stand, post, box, wheels, aircraft, people, smoke, flame, damage, dirt, text, letters, numbers, logos or symbols. No shadow outside the object."
+ }
+]

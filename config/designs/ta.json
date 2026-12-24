@@ -214,7 +214,7 @@
         "date": "2026-12-23",
         "words": "The owner's go is my starting this session; it covers these two pieces only (ta-s4.1 and ta-s4.2)"
       },
-      "waits": ["a go of its own for ta-s4.3, once the owner has read the measure in the record"],
+      "waits": ["a go of its own for ta-s4.3, after ta-s10 shows whether proof is worth its cost (the owner's answer to card ta-after-measure, 24 Dec 2026)"],
       "after": [
         "ta-s2"
       ],
@@ -352,6 +352,28 @@
       ],
       "rows": [
         "TA8"
+      ]
+    },
+    {
+      "id": "ta-s10",
+      "name": "The missing note for each row one short of proof, read back from the game; then stop and measure",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-24",
+        "words": "Finish the 40 rows one note short (card ta-after-measure)"
+      },
+      "after": [
+        "ta-s2",
+        "ta-s3"
+      ],
+      "rows": [
+        "TA1",
+        "TA3"
+      ],
+      "touches": [
+        "config/test-evidence.json",
+        "docs/development/in-game-test-pass.md",
+        "src/"
       ]
     }
   ]
