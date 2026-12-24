@@ -1,0 +1,44 @@
+{
+  "file": "osprey-nose-gun-button-1.png",
+  "sha256": "d089da89c64cd0d2ac5b2ff31f42a1d0cf8e46b59997f1f380f5c341a9342523",
+  "date": "2026-12-24T11:28:28",
+  "prompt": "THREE-QUARTER VIEW from slightly above, the object pointing towards the lower right, as in Image 1.\n\nThe background is one plain pure white area with nothing else on it.\n\nCreate an ORIGINAL game button picture of one compact metal object, centred, filling about 85 percent of the canvas from corner to corner. Image 1 is our own approved button: match its view, outline weight, shading and finish only. Do NOT copy its shape. Image 2 is this very object seen from above: keep its parts, their order and their colours, and turn it to Image 1's view.\n\nThe object, from the lower right to the upper left: exactly three straight dark steel tubes in a tight bundle, equal in length, their three round open ends facing us; one thick steel band across the three tubes near their ends and a second halfway back; a round-shouldered dark steel housing, wider than the bundle, with a few large bolts; behind it a smooth rounded light grey metal fairing, closed at its rear. A short curved ribbed metal chute joins the housing on its near side.\n\nKeep it chunky and simple, so it still reads when shown very small: short thick tubes, few large details.\n\nStyle: an item picture for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, rounded corners, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo ceiling mount, disc, round plate, handles, grip, stand, post, box, wheels, aircraft, people, smoke, flame, damage, dirt, text, letters, numbers, logos or symbols. No shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-vehicles/requests/osprey-nose-gun-button-paid.json",
+  "generator": "Google Nano Banana Pro (Gemini 3 Pro Image), with references, through fal.ai (paid per image)",
+  "engine": "fal",
+  "model": "fal-ai/nano-banana-pro/edit",
+  "seed_note": "an attempt number naming the file, also sent to the model as its seed",
+  "ai_disclosure": "Made with generative AI: Google Nano Banana Pro (Gemini 3 Pro Image), with references, through fal.ai, prompted by the Phobos art scripts.",
+  "terms": "fal Terms of Service (last updated 8 Sep 2026) and API Services Terms, read in part on 2026-11-18: the customer keeps its inputs; the part read has no sentence saying the customer owns outputs, and says fal does not warrant that outputs are original; access is \"for your own personal or internal business use\". fal's FAQ: \"Most models on fal are available for commercial use and are marked with a Commercial use badge on the model page\". API Services Terms 2(d): fal \"will not use Client Content to create, train, develop\" its products. Inputs and outputs are kept on the platform for 90 days by default. Each model also falls under its maker's own terms, not read. The owner confirms the current text.",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "request_id": "01a2a572-b744-7da1-98cd-a3a71c3c8a5a",
+  "usage": null,
+  "cost_usd": 0.15,
+  "cost_is_estimate": true,
+  "cost_note": "the table's ceiling for this model and size; fal's answers carry no price",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "asked_resolution": "1K",
+  "asked_aspect_ratio": "1:1",
+  "sent_seed": 1,
+  "seconds": 22.0,
+  "references": [
+    {
+      "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/BellyGun.png",
+      "sha256": "8fb4b1c1e341f42f52e3246ba080f539054d245bf2117e328bc041d53015d5a3",
+      "role": "Image 1 is our own approved button from the same set: match its three-quarter view, outline weight, shading and finish only; do not copy its shape"
+    },
+    {
+      "image": "assets/phobos-vehicles/generated/osprey-nose-gun-piece/osprey-nose-gun-piece-1.png",
+      "sha256": "9df6d3b5085a43fbf50276d9936b3eca582a2d0fe840b44b57911560a4038176",
+      "role": "Image 2 is this very object, our own approved art, seen from above: keep its parts, order and colours, turned to Image 1's view"
+    }
+  ]
+}
