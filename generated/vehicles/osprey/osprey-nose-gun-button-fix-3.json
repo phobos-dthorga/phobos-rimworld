@@ -1,0 +1,39 @@
+{
+  "file": "osprey-nose-gun-button-fix-3.png",
+  "sha256": "3491d1d44b92da3ca834924533080bdb36c5d84f345079fe0855fa180ee9dd1b",
+  "date": "2026-12-24T11:30:47",
+  "prompt": "Edit Image 1. Keep the same view, object, position, outline, colours, shading and plain pure white background. Change ONE thing only: the bundle at the lower right has four tubes, and it must have exactly THREE tubes, arranged in a triangle, one on top and two side by side below, a little thicker so that they fill the same round bands. Three round open ends are seen at the lower right, no more. Behind each band the same three tubes carry on back to the housing.\n\nThe light grey rounded fairing, the dark housing with its bolts, the ribbed curved chute and the two steel bands stay exactly as they are. Add nothing else. No text, no shadow outside the object.",
+  "seed": 3,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-vehicles/requests/osprey-nose-gun-button-fix-paid.json",
+  "generator": "Google Nano Banana Pro (Gemini 3 Pro Image), with references, through fal.ai (paid per image)",
+  "engine": "fal",
+  "model": "fal-ai/nano-banana-pro/edit",
+  "seed_note": "an attempt number naming the file, also sent to the model as its seed",
+  "ai_disclosure": "Made with generative AI: Google Nano Banana Pro (Gemini 3 Pro Image), with references, through fal.ai, prompted by the Phobos art scripts.",
+  "terms": "fal Terms of Service (last updated 8 Sep 2026) and API Services Terms, read in part on 2026-11-18: the customer keeps its inputs; the part read has no sentence saying the customer owns outputs, and says fal does not warrant that outputs are original; access is \"for your own personal or internal business use\". fal's FAQ: \"Most models on fal are available for commercial use and are marked with a Commercial use badge on the model page\". API Services Terms 2(d): fal \"will not use Client Content to create, train, develop\" its products. Inputs and outputs are kept on the platform for 90 days by default. Each model also falls under its maker's own terms, not read. The owner confirms the current text.",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "request_id": "01a2a574-d694-7443-a69e-135bef954953",
+  "usage": null,
+  "cost_usd": 0.15,
+  "cost_is_estimate": true,
+  "cost_note": "the table's ceiling for this model and size; fal's answers carry no price",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "asked_resolution": "1K",
+  "asked_aspect_ratio": "1:1",
+  "sent_seed": 3,
+  "seconds": 22.2,
+  "references": [
+    {
+      "image": "assets/phobos-vehicles/generated/osprey-nose-gun-button/osprey-nose-gun-button-1.png",
+      "sha256": "d089da89c64cd0d2ac5b2ff31f42a1d0cf8e46b59997f1f380f5c341a9342523",
+      "role": "Image 1 is our own picture to correct: keep everything in it but the number of tubes"
+    }
+  ]
+}
