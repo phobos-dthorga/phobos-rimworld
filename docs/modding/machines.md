@@ -17,7 +17,8 @@ small generator; every marked example is taken word for word from its files. The
   never runs.**
 - **Some classes are in `Phobos.Framework.Machines`, others in `Phobos.VehicleSystems`**, since vehicles share the model. Copy the full
   name from the tables below. Anything in the [vehicle guide](../vehicle-systems-modding.md) and not on this page is for vehicles.
-- **A work table must say when it is worked at**, which takes [a few lines of code](#a-work-table). Without them `Input_Worked` stays at 0.
+- **A work table must say when it is worked at**: [name our table class, or write a few lines of code](#a-work-table). Without either `Input_Worked`
+  stays at 0.
 - **Give every reading a name of its own.** `Input_Quantity` looks through all the building's systems and takes the first match.
 - **Saves hold each system's `defName` and each reading's `name`.** Rename either and that reading starts afresh. You may add readings
   at any time, and add the comp to a building already in a save: its readings begin at their start.
@@ -198,6 +199,7 @@ Each service, `Phobos.Framework.Machines.MachineServiceSpec`:
 | `Phobos.Framework.Machines.Input_PowerOn` | 1 while its power is on, else 0 |
 | `Phobos.Framework.Machines.Input_Fuel` | Its fuel, as a share of its tank |
 | `Phobos.Framework.Machines.Input_Generating` | What it gives, as a share of its rated output |
+| `Phobos.Framework.Machines.Input_PowerCarried` | The power it gives or draws, as a share of its field `ratedWatts`; it may pass 1 |
 | `Phobos.Framework.Machines.Input_NetLoad` | The share of its net's supply that is used. Only for a building that gives power |
 | `Phobos.Framework.Machines.Input_Stopped` | 1 while it is stopped, else 0 |
 | `Phobos.VehicleSystems.Input_Ambient` | The air around it, in °C |
@@ -237,7 +239,8 @@ your own `workerClass`, derived from `MachineSystemWorker`.
 
 ## A work table
 
-The game never tells the machine that somebody is working, so your table's class says it:
+The game never tells the machine that somebody is working, so your table's class says it. **With no code**, give the table our class (from
+Framework 0.900.0): `<thingClass>Phobos.Framework.Buildings.Building_PhobosWorkTable</thingClass>`. With a class of your own:
 
 ```csharp
 using Phobos.Framework.Machines;
@@ -259,8 +262,8 @@ public class Building_MyLoom : Building_WorkTable
 }
 ```
 
-`Effect_WorkSpeed` then slows its bills by itself, through the game's own work speed for tables. **With no code at all**, use
-`Input_PowerOn`: the table then wears while it has power, busy or not. The
+`Effect_WorkSpeed` then slows its bills by itself, through the game's own work speed for tables. **`Input_PowerOn`** in its place
+wears the table while it has power, busy or not. The
 [wood chipper](../../mods/PhobosFarming/Common/Defs/Phobos/Farming/WoodChipper.xml) is a whole one to read.
 
 ## Only when the Framework is there

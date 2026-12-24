@@ -29,7 +29,7 @@ namespace Phobos.Framework.Machines;
 /// building writes to as well. Since Framework 0.831.0 a works' readings are one of its systems (<c>PlantReadingsWorker</c>, given at start-up): their stages
 /// carry the model's effects, and a works alone has a machine comp of its own, looked at by the works (<see cref="LookFor"/>).
 /// </remarks>
-public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, IMachineNotices, IBuildingMachine
+public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, IMachineNotices, IBuildingMachine, Buildings.IPhobosWorkUse
 {
     /// <summary>The longest step the integrator takes, in hours (as the vehicles' default, 1.5 minutes).</summary>
     const double StepHoursUsed = 0.025;
@@ -190,6 +190,12 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
         workedTicks += ticks;
         lastWorkedTick = Find.TickManager.TicksGame;
     }
+
+    /// <summary>A tick of work at one of our work tables (<see cref="Buildings.Building_PhobosWorkTable"/>, Framework 0.900.0): it wears with no code of its own.</summary>
+    void Buildings.IPhobosWorkUse.WorkUsed() => Worked();
+
+    /// <summary>What its power comp carries now, in watts, given or drawn alike (Framework 0.900.0): a line's transformer; nought while its power is off.</summary>
+    public float WattsCarried => power is { PowerOn: true } ? Mathf.Abs(power.PowerOutput) : 0f;
 
     // ---- Life ----
 

@@ -27,6 +27,9 @@
   <PhobosLine_StateNoLine>No line comes here yet. Plan one, and send a caravan to lay it.</PhobosLine_StateNoLine>
   <PhobosLine_StateTakes>Takes {WATTS} of the {SET} it is set to.</PhobosLine_StateTakes>
   <PhobosLine_StateHeld>Not sending: the batteries hold less than {SHARE}, and home comes first.</PhobosLine_StateHeld>
+  <PhobosLine_StateCutOff>Cut off: its oil is too hot. It starts again below {DEGREES}.</PhobosLine_StateCutOff>
+  <PhobosLine_OilHot>The oil of {MACHINE} is hot. Any hotter and it cuts itself off. Cool the air round it, carry less, or share the load with a second one.</PhobosLine_OilHot>
+  <PhobosLine_OilTooHot>{MACHINE} has cut itself off: its oil is too hot. It starts again by itself once it has cooled.</PhobosLine_OilTooHot>
   <PhobosLine_StateNoPower>Not sending: this home cannot spare the {WATTS} the line would draw.</PhobosLine_StateNoPower>
   <PhobosLine_StateSends>Sends {WATTS} of the {SET} it may.</PhobosLine_StateSends>
 

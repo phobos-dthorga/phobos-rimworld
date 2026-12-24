@@ -171,6 +171,7 @@
     <canOverlapZones>false</canOverlapZones>
     <rotatable>true</rotatable>
     <size>(2,2)</size>
+    <tickerType>Rare</tickerType>
     <leaveResourcesWhenKilled>true</leaveResourcesWhenKilled>
     <designationCategory>PhobosDthorga</designationCategory>
     <uiOrder>2060</uiOrder>
@@ -195,8 +196,80 @@
         <transmitsPower>true</transmitsPower>
         <shortCircuitInRain>false</shortCircuitInRain>
         <showPowerNeededIfOff>false</showPowerNeededIfOff>
+        <oilQuantity>transformerOil</oilQuantity>
+        <backBelow>85</backBelow>
       </li>
       <li Class="CompProperties_Breakdownable" />
+      <!-- Framework 0.900.0 (slice ms-s8): its oil, on the shared machine model. -->
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosMachine">
+        <costKind>line transformer</costKind>
+        <systems>
+          <li>PhobosFramework_TransformerOil</li>
+        </systems>
+      </li>
     </comps>
   </ThingDef>
+
+  <!--
+    The transformer's oil (docs/development/machine-systems.md, slice ms-s8). A transformer's windings warm its oil by the square of the load, and the oil gives
+    the heat to the air round it. The shape is physics; the figures are authored [A], near a small oil-filled transformer's: 65 degrees over the air at a full
+    25,000 W (general knowledge: ratings allow about 55 to 65), closing 40% of the gap an hour (oil takes hours to warm). So on a mild day a full load is
+    within its means, on a hot day it is hot, and in a heat wave or a closed hot room it cuts itself off at 105 until the oil is below 85. At 15,000 W it never does.
+    Left out as a simplification: the small heat of standing idle, the oil's ageing, and the heat it gives its room.
+  -->
+  <Phobos.Framework.Machines.PhobosBuildingSystemDef>
+    <defName>PhobosFramework_TransformerOil</defName>
+    <label>oil</label>
+    <quantities>
+      <li>
+        <name>transformerOil</name>
+        <label>oil temperature</label>
+        <description>How hot the oil round the windings is. It warms by the square of the power carried, so half the power warms it a quarter as much, and cools to the air round it. Too hot, the transformer cuts itself off until it has cooled.</description>
+        <unit>Celsius</unit>
+        <min>-80</min>
+        <max>160</max>
+        <startsAt>Ambient</startsAt>
+        <stages>
+          <li>
+            <from>95</from>
+            <to>105</to>
+            <label>hot</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_Message"><message>PhobosLine_OilHot</message></li>
+            </effects>
+          </li>
+          <li>
+            <from>105</from>
+            <label>too hot</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.Framework.Machines.Effect_StopMachine" />
+              <li Class="Phobos.VehicleSystems.Effect_Message"><message>PhobosLine_OilTooHot</message></li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+    </quantities>
+    <flows>
+      <!-- 26 degrees an hour at a full load: 65 over the air, times the 0.4 below. The load comes twice, for its square. -->
+      <li>
+        <name>windings</name>
+        <quantity>transformerOil</quantity>
+        <kind>Into</kind>
+        <factor>26</factor>
+        <inputs>
+          <li Class="Phobos.Framework.Machines.Input_PowerCarried"><ratedWatts>25000</ratedWatts></li>
+          <li Class="Phobos.Framework.Machines.Input_PowerCarried"><ratedWatts>25000</ratedWatts></li>
+        </inputs>
+      </li>
+      <li>
+        <name>cooling</name>
+        <quantity>transformerOil</quantity>
+        <kind>Toward</kind>
+        <factor>0.4</factor>
+        <target Class="Phobos.VehicleSystems.Input_Ambient" />
+      </li>
+    </flows>
+  </Phobos.Framework.Machines.PhobosBuildingSystemDef>
 </Defs>

@@ -92,7 +92,17 @@
       "name": "The candidates measured after step 4, in their order, radio last",
       "touches": ["src/PhobosFramework/Machines/", "record: docs/development/machine-systems.md"],
       "state": "firm",
-      "after": ["ms-s6"]
+      "go": {"date": "2026-12-24", "words": "I want you to go through, ms-s6, towards, ms-s11, sequentially, if need be"},
+      "tests": ["3135", "3136"],
+      "pieces": [
+        {"id": "ms-s8.1", "name": "The pulp vat, the stencil duplicator and the rotary press wear by the work done at them", "tests": ["3135"],
+         "built": [{"mod": "PhobosFarming", "version": "0.23.0"}, {"mod": "PhobosRadioFramework", "version": "0.557.0"}]},
+        {"id": "ms-s8.2", "name": "A line transformer's oil warms by its load", "tests": ["3136"],
+         "built": [{"mod": "PhobosFramework", "version": "0.900.0"}]},
+        {"id": "ms-s8.3", "name": "Medical's oxygen machines, once the card is answered", "waits": ["the owner's answer to card ms-oxygen-filters"]},
+        {"id": "ms-s8.4", "name": "Radio amplifiers, jammers and transmitters, once the card is answered", "waits": ["the owner's answer to card ms-radio-heat"]},
+        {"id": "ms-s8.5", "name": "Radars, launchers, dishes and telescopes, only if the card asks for it", "waits": ["the owner's answer to card ms-turning-gear"]}
+      ]
     },
     {
       "id": "ms-s9",

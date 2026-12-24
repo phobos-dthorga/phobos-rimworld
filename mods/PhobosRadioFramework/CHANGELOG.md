@@ -5,6 +5,22 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.557.0] - 2026-12-24 - Draft
+
+Needs D'thorga Framework 0.900.0. The newspaper's two printers wear (slice ms-s8.1 of docs/development/machine-systems.md); figures and words are agent-authored. No
+setting is new: D'thorga Framework's "Parts of working machines wear" and "How fast they wear" govern it.
+
+### Added
+
+- **Ink dries on the stencil duplicator's drum as copies are printed.** After about 20 hours of printing it goes slower until a builder cleans it, which takes no
+  materials.
+- **The rotary press wears its rollers.** After about 40 hours of printing it goes slower, and a builder covers them again for 15 cloth and 5 steel.
+
+### Save compatibility
+
+- Safe to update mid-game. Printers already standing begin clean and new.
+
+
 ## [0.555.1] - 2026-12-24 - Draft
 
 Follows D'thorga Framework 0.896.0, which it needs (slice wl-s5; docs/development/world-lines.md, WL21). No setting is added, removed or given a new default.

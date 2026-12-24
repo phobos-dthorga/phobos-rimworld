@@ -435,6 +435,13 @@
       <li Class="Phobos.Radio.CompProperties_PhobosGazettePrinter">
         <stencils>true</stencils>
       </li>
+      <!-- On D'thorga Framework's shared machine model (slice ms-s8): wears by the work done at it. -->
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosMachine">
+        <costKind>stencil duplicator</costKind>
+        <systems>
+          <li>PhobosRadio_DuplicatorDrum</li>
+        </systems>
+      </li>
     </comps>
     <modExtensions>
       <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
@@ -445,6 +452,65 @@
       </li>
     </modExtensions>
   </ThingDef>
+
+  <!--
+    The duplicator's drum (docs/development/machine-systems.md, slice ms-s8). Ink dries on it as copies are printed. Figures authored [A]: 3% an hour of work, so
+    clogged after 20 hours of printing and caked after 30; cleaning is 500 work, with no materials and no skill.
+  -->
+  <Phobos.Framework.Machines.PhobosBuildingSystemDef>
+    <defName>PhobosRadio_DuplicatorDrum</defName>
+    <label>ink drum</label>
+    <quantities>
+      <li>
+        <name>duplicatorInk</name>
+        <wears>Rises</wears>
+        <label>dried ink</label>
+        <description>How much old ink has dried on the drum and its pad. It builds up only while copies are printed; clogged, the drum prints slower, and a builder cleans it.</description>
+        <unit>Fraction</unit>
+        <startsAt>Empty</startsAt>
+        <stages>
+          <li>
+            <from>0.6</from>
+            <to>0.9</to>
+            <label>clogged</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.Framework.Machines.Effect_WorkSpeed"><factor>0.8</factor></li>
+            </effects>
+          </li>
+          <li>
+            <from>0.9</from>
+            <label>caked</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.Framework.Machines.Effect_WorkSpeed"><factor>0.55</factor></li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+    </quantities>
+    <flows>
+      <li>
+        <name>working</name>
+        <quantity>duplicatorInk</quantity>
+        <kind>Into</kind>
+        <factor>0.03</factor>
+        <inputs>
+          <li Class="Phobos.Framework.Machines.Input_Worked" />
+        </inputs>
+      </li>
+    </flows>
+    <services>
+      <li>
+        <quantity>duplicatorInk</quantity>
+        <above>0.6</above>
+        <value>0</value>
+        <label>clean the ink drum</label>
+        <work>500</work>
+        <constructionSkill>0</constructionSkill>
+      </li>
+    </services>
+  </Phobos.Framework.Machines.PhobosBuildingSystemDef>
 
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeDuplicatorMotor</defName>
@@ -550,8 +616,76 @@
       <li Class="Phobos.Radio.CompProperties_PhobosGazettePrinter">
         <needsRoom>true</needsRoom>
       </li>
+      <!-- On D'thorga Framework's shared machine model (slice ms-s8): wears by the work done at it. -->
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosMachine">
+        <costKind>rotary press</costKind>
+        <systems>
+          <li>PhobosRadio_PressRollers</li>
+        </systems>
+      </li>
     </comps>
   </ThingDef>
+
+  <!--
+    The press's inking rollers (docs/development/machine-systems.md, slice ms-s8). Their covers wear while the press runs. Figures authored [A]: 1.5% an hour of
+    work, so worn after 40 hours of printing and bare after 60; new covers are 15 cloth, 5 steel, 1,200 work and Construction 5 (cloth stands in for the rubber or
+    composition of real rollers, a simplification).
+  -->
+  <Phobos.Framework.Machines.PhobosBuildingSystemDef>
+    <defName>PhobosRadio_PressRollers</defName>
+    <label>inking rollers</label>
+    <quantities>
+      <li>
+        <name>pressRollerWear</name>
+        <wears>Rises</wears>
+        <label>roller wear</label>
+        <description>How far the soft covers of the inking rollers are worn. They wear only while the press runs; worn, it must run slower to print cleanly, and a builder covers them again.</description>
+        <unit>Fraction</unit>
+        <startsAt>Empty</startsAt>
+        <stages>
+          <li>
+            <from>0.6</from>
+            <to>0.9</to>
+            <label>worn</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.Framework.Machines.Effect_WorkSpeed"><factor>0.8</factor></li>
+            </effects>
+          </li>
+          <li>
+            <from>0.9</from>
+            <label>bare</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.Framework.Machines.Effect_WorkSpeed"><factor>0.5</factor></li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+    </quantities>
+    <flows>
+      <li>
+        <name>working</name>
+        <quantity>pressRollerWear</quantity>
+        <kind>Into</kind>
+        <factor>0.015</factor>
+        <inputs>
+          <li Class="Phobos.Framework.Machines.Input_Worked" />
+        </inputs>
+      </li>
+    </flows>
+    <services>
+      <li>
+        <quantity>pressRollerWear</quantity>
+        <above>0.6</above>
+        <value>0</value>
+        <label>cover the inking rollers</label>
+        <work>1200</work>
+        <constructionSkill>5</constructionSkill>
+        <costList><Cloth>15</Cloth><Steel>5</Steel></costList>
+      </li>
+    </services>
+  </Phobos.Framework.Machines.PhobosBuildingSystemDef>
 
   <WorkGiverDef>
     <defName>PhobosRadio_DoBillsPress</defName>

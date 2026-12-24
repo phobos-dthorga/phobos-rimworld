@@ -4,6 +4,21 @@ Maintained from 20 November 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-24 - Draft
+
+Needs D'thorga Framework 0.900.0. The pulp vat wears (slice ms-s8.1 of docs/development/machine-systems.md); figures and words are agent-authored. No setting is
+new: D'thorga Framework's "Parts of working machines wear" and "How fast they wear" govern it.
+
+### Added
+
+- **The pulp vat's roll wears as pulp is beaten.** After about 60 hours of work it grinds slower, and a builder fits new ribs for 10 steel. Its Machine tab shows
+  how worn it is.
+
+### Save compatibility
+
+- Safe to update mid-game. A vat already standing begins with a new roll.
+
+
 ## [0.22.0] - 2026-12-20 - Draft
 
 Needs D'thorga Framework 0.810.0. Slice fx-s1 of docs/development/more-effects.md, on the owner's go of 20 Dec 2026 ("What slices can be run in unison? If you can propose them as new sessions") and their cards fx-s1-scope ("All of it, FX1 to FX11") and fx-vent-look ("Honest, and always something"). Looks only; no setting is new, and D'thorga

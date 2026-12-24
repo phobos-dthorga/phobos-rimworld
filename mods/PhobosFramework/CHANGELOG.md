@@ -4,6 +4,26 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.900.0] - 2026-12-24 - Draft
+
+A line transformer has oil that warms, and a work table of ours wears without code (slice ms-s8.2; docs/development/machine-systems.md). The owner's go of 24 Dec 2026
+covers ms-s6 to ms-s11; the figures and words are agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **A line transformer's oil warms by the power it carries**, and its Machine tab shows how hot it is. At a full 25,000 W it gets hot on a hot day, and in a heat
+  wave or a closed hot room it cuts itself off until it has cooled. At 15,000 W or less it never does.
+- **"Machine needs seeing to" names a transformer whose oil is hot** before it cuts itself off. Cool the air round it, carry less, or share the load with a second.
+
+### For modders
+
+- A work table with our class Building_PhobosWorkTable tells its machine comp when it is worked at, so it wears with no code.
+- Input_PowerCarried reads the power a building gives or draws as a share of a full load.
+
+### Save compatibility
+
+- Safe to update mid-game. A transformer already standing begins with its oil at the air's temperature.
+
 ## [0.899.0] - 2026-12-24 - Draft
 
 The strategic submarine's own machines decide how far off she is heard (slice sub-s7.3; docs/development/strategic-submarine-hull.md, SH24, and

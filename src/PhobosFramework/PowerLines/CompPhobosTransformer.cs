@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Rules;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -17,9 +18,14 @@ public enum TransformerMode
     Take,
 }
 
-/// <summary>The end of a power line at a home: it sends the home's power out along the line, or takes in what arrives (Framework 0.455.0). It has no fields beyond the game's own for power; basePowerConsumption must be below 0.</summary>
+/// <summary>The end of a power line at a home: it sends the home's power out along the line, or takes in what arrives (Framework 0.455.0). Its basePowerConsumption must be below 0.</summary>
 public class CompProperties_PhobosTransformer : CompProperties_Power
 {
+    /// <summary>The reading of its machine that is its oil's temperature (Framework 0.900.0); empty: its oil is not followed.</summary>
+    public string? oilQuantity;
+    /// <summary>Cut off by hot oil, it comes back once the oil is below this, in °C: well under the level that cuts it off, so it does not flicker.</summary>
+    public float backBelow = 85f;
+
     public CompProperties_PhobosTransformer() => compClass = typeof(CompPhobosTransformer);
 
     public override IEnumerable<string> ConfigErrors(ThingDef parentDef)
@@ -47,17 +53,22 @@ public class CompPhobosTransformer : CompPowerTrader
 
     float flow;
     bool held;
+    /// <summary>Cut off by its own hot oil (Framework 0.900.0; slice ms-s8), until the oil has cooled below <see cref="CompProperties_PhobosTransformer.backBelow"/>.</summary>
+    bool cutOff;
+    Machines.CompPhobosMachine? machine;   // a cache of its own comp, not saved
 
     public PlanetTile Tile => parent.MapHeld?.Tile ?? PlanetTile.Invalid;
-    public bool Sends => mode == TransformerMode.Send && !held && parent.Spawned && !parent.IsBrokenDown();
-    public bool Takes => mode == TransformerMode.Take && parent.Spawned && !parent.IsBrokenDown();
+    public bool Sends => mode == TransformerMode.Send && !held && !cutOff && parent.Spawned && !parent.IsBrokenDown();
+    public bool Takes => mode == TransformerMode.Take && !cutOff && parent.Spawned && !parent.IsBrokenDown();
     public bool Held => held;
+    public bool CutOff => cutOff;
     /// <summary>What it gives the home now, or draws from it (below 0), in watts.</summary>
     public float Flow => flow;
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
         base.PostSpawnSetup(respawningAfterLoad);
+        machine = parent.GetComp<Machines.CompPhobosMachine>();
         WorldComponent_PhobosPowerLines.Current?.Join(this);
     }
 
@@ -76,7 +87,26 @@ public class CompPhobosTransformer : CompPowerTrader
         Scribe_Values.Look(ref keep, "PhobosTransformerKeep");
         Scribe_Values.Look(ref held, "PhobosTransformerHeld");
         Scribe_Values.Look(ref flow, "PhobosTransformerFlow");
+        Scribe_Values.Look(ref cutOff, "PhobosTransformerCutOff");
     }
+
+    /// <summary>
+    /// Its oil, looked at every 250 ticks (Framework 0.900.0; docs/development/machine-systems.md, slice ms-s8): a stage that stops its machine cuts it
+    /// off, and it comes back once the oil is well below that. What flows is worked out again only when either happens.
+    /// </summary>
+    public override void CompTickRare()
+    {
+        base.CompTickRare();
+        if (machine == null || !parent.Spawned || Transformer.oilQuantity is not { Length: > 0 } oil || !machine.TryGetQuantity(oil, out float degrees)) return;
+        bool now = CutOutRule.CutOff(cutOff, machine.Stopped, degrees, Transformer.backBelow);
+        if (now == cutOff) return;
+        cutOff = now;
+        if (Seen.Wants("machines.transformer-oil", parent, cutOff ? "cut off" : "back"))
+            Seen.Note("machines.transformer-oil", parent, degrees.ToString("0") + " C", cutOff ? "cut off" : "back");
+        WorldComponent_PhobosPowerLines.Current?.Changed();
+    }
+
+    CompProperties_PhobosTransformer Transformer => (CompProperties_PhobosTransformer)props;
 
     /// <summary>The game sets the output back to the Def's here, each time it joins a power net.</summary>
     public override void SetUpPowerVars()
@@ -141,6 +171,7 @@ public class CompPhobosTransformer : CompPowerTrader
     {
         if (mode == TransformerMode.Off) return "PhobosLine_StateOff".Translate().Resolve();
         if (lines == null || !lines.TouchingAll(Tile).Any(static span => span.built)) return "PhobosLine_StateNoLine".Translate().Resolve();
+        if (cutOff) return "PhobosLine_StateCutOff".Translate(Transformer.backBelow.ToStringTemperature("F0").Named("DEGREES")).Resolve();
         NamedArgument set = LineText.Watts(watts).Named("SET");
         if (mode == TransformerMode.Take) return "PhobosLine_StateTakes".Translate(LineText.Watts(flow).Named("WATTS"), set).Resolve();
         if (held) return "PhobosLine_StateHeld".Translate(keep.ToStringPercent().Named("SHARE")).Resolve();

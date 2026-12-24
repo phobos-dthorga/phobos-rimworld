@@ -77,6 +77,13 @@
       <li Class="Phobos.Framework.Power.CompProperties_PhobosUpgradeMotor">
         <grant>VatMotor</grant>
       </li>
+      <!-- On D'thorga Framework's shared machine model (slice ms-s8): wears by the work done at it. -->
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosMachine">
+        <costKind>pulp vat</costKind>
+        <systems>
+          <li>PhobosFarming_BeaterRoll</li>
+        </systems>
+      </li>
     </comps>
     <modExtensions>
       <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
@@ -87,6 +94,67 @@
       </li>
     </modExtensions>
   </ThingDef>
+
+  <!--
+    The vat's beater roll (docs/development/machine-systems.md, slice ms-s8). Its ribs wear while pulp is beaten, by hand or by the motor. Figures authored [A]: 1% an
+    hour of work, so worn after 60 hours of beating and smooth after 90; new ribs are 10 steel, 1,000 work and Construction 3. Wear follows "Parts of working
+    machines wear" and "How fast they wear".
+  -->
+  <Phobos.Framework.Machines.PhobosBuildingSystemDef>
+    <defName>PhobosFarming_BeaterRoll</defName>
+    <label>beater roll</label>
+    <quantities>
+      <li>
+        <name>vatRollWear</name>
+        <wears>Rises</wears>
+        <label>roll wear</label>
+        <description>How far the roll's ribs are worn down. They wear only while pulp is beaten; worn, they grind slower, and a builder fits new ones.</description>
+        <unit>Fraction</unit>
+        <startsAt>Empty</startsAt>
+        <stages>
+          <li>
+            <from>0.6</from>
+            <to>0.9</to>
+            <label>worn</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.Framework.Machines.Effect_WorkSpeed"><factor>0.8</factor></li>
+            </effects>
+          </li>
+          <li>
+            <from>0.9</from>
+            <label>smooth</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.Framework.Machines.Effect_WorkSpeed"><factor>0.55</factor></li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+    </quantities>
+    <flows>
+      <li>
+        <name>working</name>
+        <quantity>vatRollWear</quantity>
+        <kind>Into</kind>
+        <factor>0.01</factor>
+        <inputs>
+          <li Class="Phobos.Framework.Machines.Input_Worked" />
+        </inputs>
+      </li>
+    </flows>
+    <services>
+      <li>
+        <quantity>vatRollWear</quantity>
+        <above>0.6</above>
+        <value>0</value>
+        <label>fit new ribs to the beater roll</label>
+        <work>1000</work>
+        <constructionSkill>3</constructionSkill>
+        <costList><Steel>10</Steel></costList>
+      </li>
+    </services>
+  </Phobos.Framework.Machines.PhobosBuildingSystemDef>
 
   <RecipeDef>
     <defName>PhobosFarming_BeatPulp</defName>

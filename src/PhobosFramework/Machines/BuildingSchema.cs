@@ -17,6 +17,18 @@ public class Input_PowerOn : MachineInput
     protected override float Raw(MachineContext context) => context is BuildingContext { Comp.PowerOn: true } ? 1f : 0f;
 }
 
+/// <summary>
+/// The power its power comp carries now, given or drawn alike, as a share of <see cref="ratedWatts"/> (Framework 0.900.0): a transformer's oil
+/// warms by the load on it. 0 while its power is off. It may pass 1: what is overloaded reads so.
+/// </summary>
+public class Input_PowerCarried : MachineInput
+{
+    /// <summary>What it carries at a full load, in watts.</summary>
+    public float ratedWatts = 1000f;
+
+    protected override float Raw(MachineContext context) => context is BuildingContext building && ratedWatts > 0f ? building.Comp.WattsCarried / ratedWatts : 0f;
+}
+
 /// <summary>Its fuel as a share of its tank, 0 to 1 (0 without a tank).</summary>
 public class Input_Fuel : MachineInput
 {

@@ -115,6 +115,101 @@
    "why": "Her generators now decide how far off she is heard, so an order for quiet that leaves them running does little while she charges. A flat battery should never follow from it",
    "from": "docs/development/submarine-finding-and-depth.md",
    "asked": "2026-12-24"
+  },
+  {
+   "id": "ms-oxygen-filters",
+   "question": "Should oxygen concentrators and the other breathing machines have filters that clog while a patient uses them, for a builder to clean?",
+   "options": [
+    {
+     "id": "filters",
+     "label": "Yes, clogging only in use",
+     "detail": "An alert long before it matters. A clogged one gives a little less and is never stopped by it"
+    },
+    {
+     "id": "message",
+     "label": "Yes, but it only warns",
+     "detail": "The filter is a chore with no effect on the patient"
+    },
+    {
+     "id": "leave",
+     "label": "Leave them as they are",
+     "detail": "They run on power alone, as now"
+    }
+   ],
+   "lean": "leave",
+   "why": "You have 26 concentrators. It is cheap to run, but it adds cleaning work to patient care for little to decide",
+   "from": "docs/development/machine-systems.md",
+   "asked": "2026-12-24"
+  },
+  {
+   "id": "ms-radio-heat",
+   "question": "Should radio amplifiers, jammers and the big transmitters heat up by the power they send?",
+   "options": [
+    {
+     "id": "heat",
+     "label": "Yes",
+     "detail": "Long sending at full power gets hot. A hot one sends at lower power until it cools; a cool room or shorter sending avoids it"
+    },
+    {
+     "id": "big",
+     "label": "Only the big ones",
+     "detail": "The heavy amplifier, the jammers and the ELF and VLF transmitters"
+    },
+    {
+     "id": "leave",
+     "label": "Leave them",
+     "detail": "Jammers keep the heat they have; the rest have none"
+    }
+   ],
+   "lean": "big",
+   "why": "Heat is the real limit on a big transmitter, and few of them stand on a map.",
+   "from": "docs/development/machine-systems.md",
+   "asked": "2026-12-24"
+  },
+  {
+   "id": "ms-turning-gear",
+   "question": "Should radars, launchers, steered dishes and great telescopes wear their turning gear and need greasing?",
+   "options": [
+    {
+     "id": "leave",
+     "label": "Leave them",
+     "detail": "They already break down now and then, and by use if you switch that on"
+    },
+    {
+     "id": "wear",
+     "label": "Yes",
+     "detail": "Worn gear turns slower, and a builder greases it"
+    }
+   ],
+   "lean": "leave",
+   "why": "Slower turning is hard to notice, and running days cover their breakdowns",
+   "from": "docs/development/machine-systems.md",
+   "asked": "2026-12-24"
+  },
+  {
+   "id": "ms-transformer-oil",
+   "question": "A line transformer at 25,000 W now cuts itself off once the air round it is about 40 degrees. Is that right?",
+   "options": [
+    {
+     "id": "keep",
+     "label": "Keep it",
+     "detail": "Hot at about 30 degrees, off at about 40. Never at 15,000 W or less"
+    },
+    {
+     "id": "gentler",
+     "label": "Gentler",
+     "detail": "Off only at about 55 degrees, so only in a closed hot room"
+    },
+    {
+     "id": "warn",
+     "label": "Warn, never cut off",
+     "detail": "The alert stays, and nothing stops"
+    }
+   ],
+   "lean": "keep",
+   "why": "It is close to what a real one stands, and a second transformer or a lower setting avoids it",
+   "from": "docs/development/machine-systems.md",
+   "asked": "2026-12-24"
   }
  ]
 }

@@ -343,8 +343,8 @@ add cost and nothing else. The last column is the [look ahead](#looking-a-few-ge
 | Dry dock gate and its pumps | Own comp | **Joins once hydraulics are shared** (step 1's first building) | A lock or lift uses the same |
 | Submarine air and water machines (7) | `CompPhobosAirPlant` beside the model | **Joins before they get wear**, so it is never written twice | The strategic submarine needs it |
 | Fuel pump, depot bay, tuning rig | Own comps | **Joins** when next touched: pump wear, hoses | Chargers for electric machines |
-| Pulp vat, stencil duplicator (motors by upgrade), rotary press | Own comps | **After measuring**: motor, rollers that wear | – |
-| Line transformers | Own comp | **After measuring**: oil heat by load suits it well | Longer lines want it |
+| Pulp vat, stencil duplicator (motors by upgrade), rotary press | On the model | **Done** ([step 5](#step-5-the-candidates-slice-ms-s8-24-dec-2026)) | – |
+| Line transformers | On the model beside their own comp | **Done** (step 5) | An oil cooler as an upgrade |
 | Oxygen concentrator, electrolyser, liquid oxygen store, ventilator, hyperbaric chamber, anaesthesia machine | Own comps | **After measuring**. Filters and compressors wear; **a patient's machine warns long before it slows, and is never stopped by wear** | – |
 | Radio amplifiers, jammers, ELF and VLF transmitters | Own comps; jammers keep their own heat | **After measuring, last**: heat by power sent is the real limit. Performance is the radio's first rule | Solid-state sets only change figures |
 | Radars, fire control, launchers, silos, steered dishes and beams, great telescopes | Own comps | **After measuring, last**: turning gear and cooling | – |
@@ -708,6 +708,38 @@ so the kinds cannot be parted. Figures are µs a tick, with the ms over the 60 s
 - **Six server racks stood there**, the first computers in a recording, and still every machine's look together came to about 4 µs a tick. About
   85 machines share those 4 µs, so **one machine costs about a twentieth of a microsecond a tick**, and about 11 µs each time it looks. That
   ceiling is enough to choose slice ms-s8's machines by, and is what that slice uses.
+
+### Step 5: the candidates (slice ms-s8, 24 Dec 2026)
+
+The owner's go [O, 24 Dec 2026]: "go through, ms-s6, towards, ms-s11 ... One after the other". **Four machines are built; the rest are cards**, since each changes
+a patient's care or the radio.
+
+**What each would cost** [worked out from the recording of 24 Dec 2026, not measured one by one]: a look costs about 11 µs and comes every 250 ticks, so one machine
+costs about 0.044 µs a tick. Counted in the owner's save PG9.
+
+| Candidate | In PG9 | About, µs a tick | Verdict |
+| --- | --- | --- | --- |
+| Pulp vat, stencil duplicator, rotary press | 4 vats | 0.2 | **Built** (Farming 0.23.0, Signals and Society 0.557.0): they wear by work |
+| Line transformers | 9 | 0.4 | **Built** (Framework 0.900.0): oil heat by load |
+| Oxygen concentrators | 26 | 1.1 | Cheap enough. Card `ms-oxygen-filters` |
+| Electrolyser, liquid oxygen store, ventilator, hyperbaric chamber, anaesthesia machine | Not counted | Under 0.5 for ten | The same card |
+| Radio amplifiers | 18 | 0.8 | Cheap enough. Card `ms-radio-heat` |
+| Jammers, ELF and VLF transmitters | 4 jammers | 0.2 | The same card |
+| Radars, launchers, silos, steered dishes, great telescopes | 4 radar consoles, 9 silos | 0.6 | Card `ms-turning-gear`; the lean is to leave them |
+
+- **Cost was never the obstacle**: every candidate together would add about 3 µs a tick, under a tenth of the 50 µs budget. What decides is whether a player gains by it.
+- **Each built machine has its own cost line** (`costKind`), so the next recording replaces these estimates.
+
+**As built:**
+
+- **A machine comp hears its work table** (`IPhobosWorkUse`), so the three tables are XML alone.
+- **The transformer's oil** warms by the square of its load and cools to the air: 65 degrees over the air at 25,000 W. It is hot at 95, cuts itself off at 105 and is back below
+  85 (`CutOutRule`, game-free, so it does not flicker). The transformer still decides nothing: it asks for the lines to be worked out again only when it trips or comes back.
+- **Lets**: running lines at the full rating, knowingly. **Stops**: one transformer at full load in a heat wave. **Changes**: a second one, or a cool spot, is worth its steel.
+  **Noticed by**: builders, the alert, and the homes and towns at the far end, which go dark as when a home has no power to spare.
+- **Risk: low**, so no setting of its own: nothing is damaged, and it comes back by itself.
+- **Left out** [A]: an oil cooler as an upgrade (it wants a picture), the oil's ageing, and the heat a transformer gives its room.
+- **What a next game would need**: nothing for the rule; its own reading of what a building carries.
 
 ### Slice 5 planned: other mods' and the game's buildings (slice ms-s5, 23 Dec 2026)
 

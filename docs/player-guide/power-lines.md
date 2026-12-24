@@ -96,6 +96,13 @@ For calls and mail there is the [telephone cable](telephone-cables.md), with D't
 
 **If your home cannot spare what the line would draw**, the transformer goes off and comes on again by itself once it can.
 
+**Its oil warms as it carries power**, and its **Machine** tab shows how hot it is.
+
+- **Half the power warms it a quarter as much.** At 15,000 W or less it never gets too hot.
+- **At a full 25,000 W** it is hot at 95 °C once the air round it is about 30 °C, and an alert says so. At 105 °C, in air of about 40 °C, it **cuts itself off** and
+  comes back below 85 °C.
+- **To keep it going**: cool the air round it, set it to carry less, or build a second one to share the load.
+
 ## Selling power to a town
 
 **Who buys**: towns of people with industry who are not your enemies. The **Power lines** window lists the nearer ones, with what they would take and pay.

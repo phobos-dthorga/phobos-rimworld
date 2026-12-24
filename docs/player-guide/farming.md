@@ -158,7 +158,8 @@ what a full cover adds there.
    **Beat pulp** bill grinds 10 units of wood chips into 9 of pulp. A colonist turns its crank; the **vat motor** upgrade (after
    Electricity) turns it two and a half times as fast while it has power, and the crank takes over when the power goes. **With Dubs Bad
    Hygiene the vat needs plumbing with a water tower**, beneath it or against its side: its bills wait without water. The vat can be
-   heard too: build it away from bedrooms, or with a wall between.
+   heard too: build it away from bedrooms, or with a wall between. **Its roll wears**: after about 60 hours of work it grinds slower, and a
+   builder fits new ribs (10 steel).
 2. **Press it.** Build a **paper press** under **Architect > D'thorga > Radio**: **Press paper** turns 10 units of pulp into 10 of
    **wet paper**.
 3. **Hang it to dry.** Build a **drying rack** (3 by 1). Haulers bring wet paper to it and take the newsprint to storage by
@@ -211,6 +212,8 @@ what a full cover adds there.
 4. **Research Rotary printing** (after Duplicating and Machining) for the **rotary press** (3 by 2, 2 kW): up to **200 copies** of the
    newest issue a batch, on the same paper and ink. **It must stand in a room**, it is **loud**, and it wants **two colonists**: one at
    the bill, and a second who comes to help by themselves (Crafting work); one alone prints at half the pace.
+   **Printers want looking after**: a duplicator prints slower after about 20 hours of work until a builder cleans its drum, and a press after
+   about 40 until its rollers are covered again (15 cloth, 5 steel).
 5. **Setting**: **The duplicator prints from typed stencils** (on). Off, the duplicator prints the newest issue with no stencil, and the
    stencil bills are not offered; it takes effect after a restart.
 
