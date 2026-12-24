@@ -183,6 +183,17 @@ the train's weight in Engineer.
 - **Pipes**: a parked trailer lays its own pipes beneath it, looking every eighth rare tick (about 2,000 ticks) and at once on
   hitching, letting go or set-up.
 
+### A deck that carries a vehicle
+
+Framework 0.905.0 ([the low loader's record](../vehicle-low-loader.md)). A trailer with a hold and a deck comp carries a land vehicle.
+
+- **The ramps are its set-up**, done by hand by as many colonists as come, and the only set-up done while hitched. Ramps down holds it still.
+- **A vehicle drives up them** with a driver and fuel, within the hold's reach. Its people stay in it, or get down into the truck's free
+  passenger seats and beside the trailer. It comes down backwards with no driver.
+- **Nothing goes on or off without a truck hitched**, or rear legs, since a heavy load on the ramps would tip a trailer with its axles at the back.
+- **The chains go on as the ramps go up.** An unchained load can't leave. A caravan that forms around the truck puts both right by itself.
+- **On the deck it is frozen**: no wear, no fuel, no rot, and no shot can reach it. People who stay in it are looked after (`HeldRiders`).
+
 ### The trailers we ship
 
 All Pintle-family trailers in D'thorga Vehicles, none of them tested in game beyond row 441:
@@ -328,6 +339,7 @@ All under `src/PhobosFramework.Vehicles/` unless named.
 | `Hitch/HitchPatches.cs`, `Hitch/TowedLarder.cs` | A held trailer stays held; the drawn place; food in tow |
 | `Hitch/CaravanForming.cs` | Trailers in the Form caravan window, while it forms and as it leaves |
 | `SetOut/CompPhobosSetOut.cs`, `SetOut/SetOutDefs.cs`, `SetOut/CompPhobosTrailerSetUp.cs` | Set-out pieces and rooms; a plain trailer set-up |
+| `Hold/CompPhobosDeck.cs`, `Rules/DeckRule.cs` | A trailer's deck: ramps, chains, the climb and what is drawn; its game-free rules |
 | `SetOut/ColdInTow.cs`, `Systems/CompPhobosSetUp.cs` | The cold box on the lead and goods ageing; the shared set-up base |
 | `Rules/HitchRule.cs`, `Rules/TowRule.cs`, `Rules/RecoveryRule.cs`, `Rules/PushRule.cs` | The game-free rules |
 | `Jobs/PushVehicle.cs`, `Presentation/TowText.cs` | Pushing by hand; the forecast's words (read only) |
@@ -395,6 +407,8 @@ The traps setting covers towed trailers. The "trailer cold box" load is a per-ve
   trailer (deep) with its next set-down try, under `PhobosHitch_*` keys (`CompPhobosHitch.cs:511-517`; `TowTravel.cs:248-249`).
 - **The wait before people in a held vehicle get down** is saved by its holder: `PhobosHitch_RidersIdle`, `PhobosSling_RidersIdle`,
   `PhobosHold_RidersIdle`.
+- **The deck** saves whether its ramps are down, its hand order, and a vehicle on its ramps with where it set off from (`PhobosDeck_*`); the
+  hold beside it saves the load (`PhobosHold_Held`). Unload a trailer before removing the mod that adds it, or its load goes with it.
 - **The trailer** saves its pipes (`PhobosTrailer_PipeUnderlays`); the articulated vehicle whether it is assembled.
 - **Set-up** saves whether it is deployed, its side, a stall and the hand order (`PhobosTrailerSetUp_Deployed` and its kin);
   **set-out** its packed pieces (deep), placed pieces, structure, roof, power point and side (`PhobosSetOut_*`).

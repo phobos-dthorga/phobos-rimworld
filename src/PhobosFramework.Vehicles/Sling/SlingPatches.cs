@@ -158,6 +158,6 @@ public static class Patch_AerialVehicles_Sling
 {
     public static void Postfix(AerialVehicleInFlight __instance, ref IEnumerable<VehiclePawn> __result)
     {
-        if (SlingLoads.Of(__instance.Vehicle) != null) __result = SlingLoads.WithLoads(__result);
+        if (__instance.Vehicle is { } vehicle && SlingLoads.CarriesAny(vehicle)) __result = SlingLoads.WithLoads(__result);
     }
 }

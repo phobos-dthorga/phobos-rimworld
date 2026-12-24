@@ -25,17 +25,51 @@ public static class SlingLoads
     /// <summary>The vehicle hanging from this one's sling, or null.</summary>
     public static VehiclePawn? Of(VehiclePawn? carrier) => carrier?.GetComp<CompPhobosSling>()?.Carried;
 
-    /// <summary>The same vehicles, each followed by the load on its sling.</summary>
+    /// <summary>How deep a vehicle within a vehicle is followed: a machine on the deck of a trailer behind a truck (a guard, authored).</summary>
+    const int MostDeep = 16;
+
+    /// <summary>The same vehicles, each followed by what it carries off the map: the load on its sling, what it tows along, and since
+    /// Framework 0.905.0 (LL23) the vehicles in its holds or on its deck, and what those carry in turn.</summary>
     public static IEnumerable<VehiclePawn> WithLoads(IEnumerable<VehiclePawn> vehicles)
     {
         foreach (VehiclePawn vehicle in vehicles)
         {
             yield return vehicle;
-            if (Of(vehicle) is { } load) yield return load;
-            // A trailer or a towed vehicle taken along off the map by the hitch (Framework 0.104.0).
-            if (CompPhobosHitch.TowedAlong(vehicle) is { } towed) yield return towed;
+            foreach (VehiclePawn carried in CarriedBy(vehicle)) yield return carried;
         }
     }
+
+    public static bool CarriesAny(VehiclePawn vehicle)
+    {
+        foreach (VehiclePawn _ in CarriedBy(vehicle)) return true;
+        return false;
+    }
+
+    /// <summary>What this vehicle carries off the map, and what that carries in turn.</summary>
+    public static IEnumerable<VehiclePawn> CarriedBy(VehiclePawn vehicle, int deep = 0)
+    {
+        if (deep >= MostDeep) yield break;
+        if (Of(vehicle) is { } load)
+        {
+            yield return load;
+            foreach (VehiclePawn within in CarriedBy(load, deep + 1)) yield return within;
+        }
+        // A trailer or a towed vehicle taken along off the map by the hitch (Framework 0.104.0).
+        if (CompPhobosHitch.TowedAlong(vehicle) is { } towed)
+        {
+            yield return towed;
+            foreach (VehiclePawn within in CarriedBy(towed, deep + 1)) yield return within;
+        }
+        foreach (VehiclePawn held in VehicleHolds.Held(vehicle))
+        {
+            yield return held;
+            foreach (VehiclePawn within in CarriedBy(held, deep + 1)) yield return within;
+        }
+    }
+
+    /// <summary>The vehicle this one is slung under or aboard, or null when it stands, drives or is towed.</summary>
+    public static VehiclePawn? CarrierOf(VehiclePawn vehicle) =>
+        vehicle.ParentHolder is ThingComp { parent: VehiclePawn carrier } comp and not CompPhobosHitch ? carrier : null;
 
     /// <summary>The vehicles a world object itself holds: an aircraft in flight, or a convoy's.</summary>
     public static IEnumerable<VehiclePawn> CarriersIn(WorldObject? place) => place switch

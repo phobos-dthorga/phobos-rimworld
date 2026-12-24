@@ -23,6 +23,10 @@ held vehicle's weight counts: it does (below).
 - **Unloading** (`VehicleHolds.PutOut`): the vehicle drives out behind the ramp, facing away, onto the nearest clear spot within 20 cells.
   Roofed ground will do, so a carrier in a hangar can unload; a slung load set down from the air still needs open sky. If no spot is
   found, the vehicle stays aboard and a message says so. **Never in the air, by any mod's flight** (Framework 0.854.1).
+- **A trailer's deck** (Framework 0.905.0) uses the same tab in its own words. Its load goes up and comes down the ramps one at a time, and a
+  greyed button gives the deck's own reasons ([the low loader](vehicle-low-loader.md)).
+- **The lists** (Framework 0.905.0): the fleet board, a caravan's Vehicles tab and the list of upgrade queues show what a hold or a deck carries,
+  as "aboard" its carrier.
 - **The weight**: a held vehicle already counted. Our hold is a carried load (`IVehicleCarriedLoad`), and the C-17's hold is weighed
   through its loadout's `heldMassComps` (Framework 0.254.0), so a laden carrier cannot climb as high, and burns more where that brings it down. Vehicle Framework's "Mass
   carried" in the Cargo tab counts only the cargo itself, so the tab says the weight counts.

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A low loader's deck (Framework 0.905.0; docs/development/vehicle-low-loader.md). -->
+<LanguageData>
+  <PhobosDeck_HeldRampsDown>{VEHICLE} cannot move while its ramps are down. Put them up first.</PhobosDeck_HeldRampsDown>
+  <PhobosDeck_RefuseMoving>{VEHICLE} is moving. Stop first.</PhobosDeck_RefuseMoving>
+  <PhobosDeck_RefuseWouldTip>Hitch a truck to {VEHICLE} first: a vehicle on its ramps would tip it. Rear support legs would hold it up without a truck.</PhobosDeck_RefuseWouldTip>
+  <PhobosDeck_RefuseRampsUp>The ramps of {VEHICLE} are up. Let them down first.</PhobosDeck_RefuseRampsUp>
+  <PhobosDeck_RefuseClimbing>{LOAD} is on the ramps of {VEHICLE}.</PhobosDeck_RefuseClimbing>
+  <PhobosDeck_RefuseTooBig>{LOAD} is too big for the deck of {VEHICLE}, which takes up to {WIDTH} by {LENGTH} cells.</PhobosDeck_RefuseTooBig>
+  <PhobosDeck_RefuseFull>The deck of {VEHICLE} is full.</PhobosDeck_RefuseFull>
+  <PhobosDeck_RefuseTooHeavy>{LOAD} weighs {KILOGRAMS} kg; the deck can take {ROOM} kg more.</PhobosDeck_RefuseTooHeavy>
+  <PhobosDeck_RefuseEmpty>The deck of {VEHICLE} is empty.</PhobosDeck_RefuseEmpty>
+  <!-- The ramps and the chains. -->
+  <PhobosDeck_GizmoDown>Let ramps down</PhobosDeck_GizmoDown>
+  <PhobosDeck_GizmoDownDesc>Take the chains off anything on the deck, then let the ramps down, so a vehicle can drive on or off. Several colonists can do it together. The trailer cannot move while its ramps are down.</PhobosDeck_GizmoDownDesc>
+  <PhobosDeck_GizmoUp>Put ramps up</PhobosDeck_GizmoUp>
+  <PhobosDeck_GizmoUpDesc>Chain down anything on the deck, then put the ramps up, ready for the road. Several colonists can do it together.</PhobosDeck_GizmoUpDesc>
+  <PhobosDeck_GizmoCancel>Leave the ramps</PhobosDeck_GizmoCancel>
+  <PhobosDeck_OrderedDown>Colonists will let the ramps of {VEHICLE} down.</PhobosDeck_OrderedDown>
+  <PhobosDeck_OrderedUp>Colonists will put the ramps of {VEHICLE} up.</PhobosDeck_OrderedUp>
+  <PhobosDeck_OrderedUpLoaded>Colonists will chain down the load on {VEHICLE} and put its ramps up.</PhobosDeck_OrderedUpLoaded>
+  <PhobosDeck_MsgHydraulicDown>{VEHICLE} let its ramps down.</PhobosDeck_MsgHydraulicDown>
+  <PhobosDeck_MsgHydraulicUp>{VEHICLE} put its ramps up.</PhobosDeck_MsgHydraulicUp>
+  <PhobosDeck_MsgPacked>The ramps of {VEHICLE} are up for the caravan.</PhobosDeck_MsgPacked>
+  <PhobosDeck_MsgPackedLoaded>The load on {VEHICLE} is chained down and its ramps are up for the caravan.</PhobosDeck_MsgPackedLoaded>
+  <!-- Driving on and off. -->
+  <PhobosDeck_CrewRide>Crew gets down and rides in {TRUCK}</PhobosDeck_CrewRide>
+  <PhobosDeck_CrewWalk>Crew gets down and stands beside the trailer ({WALKING})</PhobosDeck_CrewWalk>
+  <PhobosDeck_CrewSome>Crew gets down: {RIDING} ride in {TRUCK}, {WALKING} stand beside the trailer</PhobosDeck_CrewSome>
+  <PhobosDeck_CrewStay>Crew stays inside {LOAD}</PhobosDeck_CrewStay>
+  <PhobosDeck_MsgGoingUp>{LOAD} is driving up the ramps of {VEHICLE}.</PhobosDeck_MsgGoingUp>
+  <PhobosDeck_MsgAboard>{LOAD} is on the deck of {VEHICLE}. Put the ramps up to chain it down.</PhobosDeck_MsgAboard>
+  <PhobosDeck_MsgNoRoom>There is no room behind the ramps of {VEHICLE}: {LOAD} stays on the deck.</PhobosDeck_MsgNoRoom>
+  <PhobosDeck_MsgUnloaded>{LOAD} came down off {VEHICLE}.</PhobosDeck_MsgUnloaded>
+  <!-- Its lines when selected. -->
+  <PhobosDeck_InspectWaitingDown>Waiting for a colonist to let the ramps down</PhobosDeck_InspectWaitingDown>
+  <PhobosDeck_InspectWaitingUp>Waiting for a colonist to put the ramps up</PhobosDeck_InspectWaitingUp>
+  <PhobosDeck_InspectWaitingUpLoaded>Waiting for a colonist to chain down the load and put the ramps up</PhobosDeck_InspectWaitingUpLoaded>
+  <PhobosDeck_InspectGoingUp>{LOAD} is driving up the ramps</PhobosDeck_InspectGoingUp>
+  <PhobosDeck_InspectComingDown>{LOAD} is backing down the ramps</PhobosDeck_InspectComingDown>
+  <PhobosDeck_InspectRampsDown>Ramps down: it cannot move</PhobosDeck_InspectRampsDown>
+  <PhobosDeck_InspectChained>Load chained down</PhobosDeck_InspectChained>
+  <PhobosDeck_InspectEmpty>Deck: empty (takes one vehicle up to {KILOGRAMS} kg)</PhobosDeck_InspectEmpty>
+  <PhobosDeck_Inspect>On the deck: {VEHICLES} ({KILOGRAMS} of {LIMIT} kg)</PhobosDeck_Inspect>
+  <!-- The Hold tab, for a deck. -->
+  <PhobosDeck_TabTitle>The deck of {VEHICLE}</PhobosDeck_TabTitle>
+  <PhobosDeck_TabCounts>A vehicle on the deck counts toward the weight the truck pulls. Its tracks or wheels do not wear and it burns no fuel while it is carried.</PhobosDeck_TabCounts>
+  <PhobosDeck_LoadDesc>Choose a vehicle of yours behind the ramps of {VEHICLE} to drive onto the deck. The deck takes land vehicles up to {WIDTH} by {LENGTH} cells and {KILOGRAMS} kg, but nothing that is towing, carrying or holding another vehicle. It needs a driver and fuel, and its crew can stay inside or get down.</PhobosDeck_LoadDesc>
+  <PhobosDeck_UnloadDesc>Bring everything on the deck of {VEHICLE} down the ramps. No driver is needed.</PhobosDeck_UnloadDesc>
+  <PhobosDeck_TabUnloadOneDesc>Bring {LOAD} down the ramps. No driver is needed.</PhobosDeck_TabUnloadOneDesc>
+</LanguageData>

@@ -116,6 +116,7 @@
   <PhobosHold_RefuseNotOnGround>{VEHICLE} must be on the ground.</PhobosHold_RefuseNotOnGround>
   <PhobosHold_RefuseNotOurs>{LOAD} is not one of your vehicles here.</PhobosHold_RefuseNotOurs>
   <PhobosHold_RefuseAircraft>{LOAD} is an aircraft: aircraft are not carried in a hold.</PhobosHold_RefuseAircraft>
+  <PhobosHold_RefuseKind>{LOAD} is not a kind of vehicle that {VEHICLE} carries.</PhobosHold_RefuseKind>
   <PhobosHold_RefuseNested>{LOAD} is carrying, towing or holding another vehicle.</PhobosHold_RefuseNested>
   <PhobosHold_RefuseTooBig>{LOAD} is too big for the hold of {VEHICLE}, which takes up to {WIDTH} by {LENGTH} cells.</PhobosHold_RefuseTooBig>
   <PhobosHold_RefuseFull>The hold of {VEHICLE} is full.</PhobosHold_RefuseFull>

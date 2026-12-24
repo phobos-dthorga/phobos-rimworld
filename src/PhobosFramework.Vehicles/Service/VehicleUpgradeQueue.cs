@@ -25,6 +25,7 @@ public static class UpgradeQueueSetup
     {
         // Vehicles on the road keep their queues, and the colony's list shows them (0.888.0).
         UpgradeQueues.Away.Add(OnTheRoad);
+        UpgradeQueues.Away.Add(Aboard);
         foreach (VehicleDef def in DefDatabase<VehicleDef>.AllDefsListForReading)
         {
             if (def.GetCompProperties<CompProperties_UpgradeTree>()?.def == null || def.GetCompProperties<CompProperties_PhobosUpgradeQueue>() != null) continue;
@@ -39,12 +40,30 @@ public static class UpgradeQueueSetup
         foreach (RimWorld.Planet.Caravan caravan in Find.WorldObjects.Caravans)
         {
             if (caravan is not Vehicles.World.VehicleCaravan { IsPlayerControlled: true } convoy) continue;
-            foreach (VehiclePawn vehicle in convoy.VehiclesListForReading)
+            // With what they tow, sling and carry (Framework 0.905.0, LL23).
+            foreach (VehiclePawn vehicle in SlingLoads.WithLoads(convoy.VehiclesListForReading))
             {
-                if (vehicle.GetComp<CompPhobosUpgradeQueue>() is { } tree) yield return tree.Queue;
-                if (vehicle.GetComp<CompPhobosVehicleSystems>() is { Usable: true } systems) yield return systems.Fittings.Queue;
+                foreach (IUpgradeWork work in WorkOf(vehicle)) yield return work;
             }
         }
+    }
+
+    /// <summary>A vehicle in a hold or on a deck, or on a sling, of one that stands on a map keeps its queues too, and is on no map itself.</summary>
+    static IEnumerable<IUpgradeWork> Aboard()
+    {
+        foreach (Map map in Find.Maps)
+        {
+            foreach (VehiclePawn carrier in map.mapPawns.AllPawnsSpawned.OfType<VehiclePawn>().Where(v => v.Faction == Faction.OfPlayer))
+            {
+                foreach (IUpgradeWork work in SlingLoads.CarriedBy(carrier).SelectMany(WorkOf)) yield return work;
+            }
+        }
+    }
+
+    static IEnumerable<IUpgradeWork> WorkOf(VehiclePawn vehicle)
+    {
+        if (vehicle.GetComp<CompPhobosUpgradeQueue>() is { } tree) yield return tree.Queue;
+        if (vehicle.GetComp<CompPhobosVehicleSystems>() is { Usable: true } systems) yield return systems.Fittings.Queue;
     }
 }
 

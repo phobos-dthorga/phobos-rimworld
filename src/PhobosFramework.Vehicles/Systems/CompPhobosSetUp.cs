@@ -434,13 +434,22 @@ public abstract class CompPhobosSetUp : VehicleComp, ICarriedLook
     /// <summary>What a colonist has been asked to do at this vehicle by hand. Saved; cleared when the work is done or called off.</summary>
     HandSetUpOrder handOrder;
 
+    /// <summary>Whether the work is done while it is hitched (Framework 0.905.0, LL21): a deck's ramps, which a truck holds steady. Every other
+    /// trailer is unhitched to work.</summary>
+    protected virtual bool WorksHitched => false;
+
+    /// <summary>What the player is told when the work is ordered.</summary>
+    protected virtual string OrderedMessage(bool on) => on
+        ? "PhobosTrailer_SetUpOrdered".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve()
+        : "PhobosTrailer_PackUpOrdered".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
+
     /// <summary>Whether a colonist sets it up and packs it up by hand: a trailer, which has no crew or engine of its own.</summary>
     public bool SetUpByHand => Vehicle.GetComp<CompPhobosTrailer>() != null;
 
     public HandSetUpOrder HandOrder => handOrder;
 
     /// <summary>The work the waiting order takes, at a colonist's construction speed: set by the trailer's Def.</summary>
-    public float HandWork
+    public virtual float HandWork
     {
         get
         {
@@ -465,9 +474,7 @@ public abstract class CompPhobosSetUp : VehicleComp, ICarriedLook
         }
         handOrder = on ? HandSetUpOrder.SetUp : HandSetUpOrder.PackUp;
         HandSetUps.Note(this, true);
-        NamedArgument name = Vehicle.LabelShort.Named("VEHICLE");
-        Messages.Message(on ? "PhobosTrailer_SetUpOrdered".Translate(name).Resolve() : "PhobosTrailer_PackUpOrdered".Translate(name).Resolve(),
-            Vehicle, MessageTypeDefOf.SilentInput, historical: false);
+        Messages.Message(OrderedMessage(on), Vehicle, MessageTypeDefOf.SilentInput, historical: false);
         return true;
     }
 
@@ -476,19 +483,26 @@ public abstract class CompPhobosSetUp : VehicleComp, ICarriedLook
     {
         if (handOrder == HandSetUpOrder.None) return;
         bool wasSetUp = handOrder == HandSetUpOrder.SetUp;
-        PhobosResumableVehicleWork.ForgetOrder(Vehicle, VehicleSystemsJobDefOf.PhobosVehicleSystems_TrailerSetUp, handOrder.ToString());
-        handOrder = HandSetUpOrder.None;
-        HandSetUps.Note(this, false);
+        CallOffHandOrder();
         NamedArgument name = Vehicle.LabelShort.Named("VEHICLE");
         Messages.Message(wasSetUp ? "PhobosTrailer_SetUpCancelled".Translate(name).Resolve() : "PhobosTrailer_PackUpCancelled".Translate(name).Resolve(),
             Vehicle, MessageTypeDefOf.SilentInput, historical: false);
+    }
+
+    /// <summary>Calls off a waiting order without a word, for a caller that tells the player what happened instead.</summary>
+    protected void CallOffHandOrder()
+    {
+        if (handOrder == HandSetUpOrder.None) return;
+        PhobosResumableVehicleWork.ForgetOrder(Vehicle, VehicleSystemsJobDefOf.PhobosVehicleSystems_TrailerSetUp, handOrder.ToString());
+        handOrder = HandSetUpOrder.None;
+        HandSetUps.Note(this, false);
     }
 
     /// <summary>Why a colonist cannot do the waiting order now, or null: read before the job starts and again when the work is done.</summary>
     public string? HandOrderRefusal()
     {
         if (handOrder == HandSetUpOrder.None) return null;
-        if (Hitches.Towing(Vehicle) is { } towedBy)
+        if (!WorksHitched && Hitches.Towing(Vehicle) is { } towedBy)
         {
             return "PhobosTrailer_SetUpWhileTowed".Translate(Vehicle.LabelShort.Named("VEHICLE"), towedBy.Vehicle.LabelShort.Named("TRACTOR")).Resolve();
         }
@@ -541,7 +555,7 @@ public abstract class CompPhobosSetUp : VehicleComp, ICarriedLook
     }
 
     /// <summary>The inspect line while a colonist is awaited, or null.</summary>
-    protected string? HandOrderLine => handOrder switch
+    protected virtual string? HandOrderLine => handOrder switch
     {
         HandSetUpOrder.SetUp => "PhobosTrailer_InspectSetUpWaiting".Translate().Resolve(),
         HandSetUpOrder.PackUp => "PhobosTrailer_InspectPackUpWaiting".Translate().Resolve(),

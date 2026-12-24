@@ -73,10 +73,11 @@ public static class VehicleHolds
     public static string? UnloadRefusal(VehiclePawn carrier)
     {
         NamedArgument who = carrier.LabelShort.Named("VEHICLE");
-        if (!Held(carrier).Any()) return "PhobosHold_RefuseEmpty".Translate(who).Resolve();
+        if (!Held(carrier).Any()) return (carrier.GetComp<CompPhobosDeck>() != null ? "PhobosDeck_RefuseEmpty" : "PhobosHold_RefuseEmpty").Translate(who).Resolve();
         if (!carrier.Spawned || OnMapFlight.Airborne(carrier)) return "PhobosHold_RefuseNotOnGround".Translate(who).Resolve();
         if (carrier.Faction != Faction.OfPlayer) return "PhobosHold_RefuseNotYours".Translate(who).Resolve();
-        return null;
+        // A trailer's deck has its ramps and its tipping to ask about first (Framework 0.905.0).
+        return carrier.GetComp<CompPhobosDeck>()?.RampRefusal();
     }
 
     /// <summary>
@@ -91,9 +92,20 @@ public static class VehicleHolds
             return false;
         }
         if (load.holdingOwner == null || !Holders(carrier).Contains(load.holdingOwner)) return false;
+        // Off a deck it comes down the ramps first, and stands on the ground at their foot (Framework 0.905.0).
+        if (carrier.GetComp<CompPhobosDeck>() is { } deck) return deck.StartDown(load, say);
+        return SetDown(carrier, load, carrier.Rotation.Opposite, say);
+    }
+
+    /// <summary>Whether there is room behind the ramp for a vehicle facing this way, and where.</summary>
+    internal static bool RoomBehind(VehiclePawn carrier, VehiclePawn load, Rot4 facing, out IntVec3 spot) =>
+        SlingPlacement.TryFindClear(load.VehicleDef, facing, carrier.Map, RampCell(carrier), PutOutRadius, carrier.VehicleRect(), out spot, underRoof: true);
+
+    /// <summary>Stands a held vehicle on the ground behind the ramp; false, and it stays aboard, when there is no room.</summary>
+    internal static bool SetDown(VehiclePawn carrier, VehiclePawn load, Rot4 facing, bool say)
+    {
         Map map = carrier.Map;
-        Rot4 facing = carrier.Rotation.Opposite;
-        if (!SlingPlacement.TryFindClear(load.VehicleDef, facing, map, RampCell(carrier), PutOutRadius, carrier.VehicleRect(), out IntVec3 spot, underRoof: true))
+        if (!RoomBehind(carrier, load, facing, out IntVec3 spot))
         {
             if (say) Messages.Message("PhobosHold_MsgNoRoomOne".Translate(load.LabelShort.Named("LOAD"), carrier.LabelShort.Named("VEHICLE")).Resolve(),
                 carrier, MessageTypeDefOf.RejectInput, historical: false);
@@ -102,7 +114,7 @@ public static class VehicleHolds
         load.holdingOwner.Remove(load);
         GenSpawn.Spawn(load, spot, map, facing, WipeMode.Vanish);
         CarriedLoads.Changed(carrier);
-        Seen.Note("vehicle.hold", carrier, carrier.def.defName, "unloaded");
+        if (carrier.GetComp<CompPhobosDeck>() == null) Seen.Note("vehicle.hold", carrier, carrier.def.defName, "unloaded");
         if (say) Messages.Message("PhobosHold_MsgUnloaded".Translate(load.LabelShort.Named("LOAD"), carrier.LabelShort.Named("VEHICLE")).Resolve(),
             load, MessageTypeDefOf.SilentInput, historical: false);
         return true;
@@ -114,6 +126,11 @@ public static class VehicleHolds
         if (UnloadRefusal(carrier) is { } refused)
         {
             Messages.Message(refused, carrier, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        if (carrier.GetComp<CompPhobosDeck>() is { } deck)
+        {
+            deck.EmptyDeck();
             return;
         }
         int stayed = 0;

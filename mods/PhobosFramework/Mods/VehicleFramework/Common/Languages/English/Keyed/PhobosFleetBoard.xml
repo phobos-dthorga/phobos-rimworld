@@ -30,6 +30,7 @@
   <PhobosFleet_DoingTowing>{DOING}, towing {TRAILER}</PhobosFleet_DoingTowing>
   <PhobosFleet_DoingTowed>towed by {TRACTOR}</PhobosFleet_DoingTowed>
   <PhobosFleet_DoingSlung>slung under {CARRIER}</PhobosFleet_DoingSlung>
+  <PhobosFleet_DoingAboard>aboard {CARRIER}</PhobosFleet_DoingAboard>
   <PhobosFleet_DoingRoad>on the road</PhobosFleet_DoingRoad>
   <PhobosFleet_DoingRoadFar>on the road, {DISTANCE} so far</PhobosFleet_DoingRoadFar>
   <PhobosFleet_DoingHalted>stopped on the way</PhobosFleet_DoingHalted>

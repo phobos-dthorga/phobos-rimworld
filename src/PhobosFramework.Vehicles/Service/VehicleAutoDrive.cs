@@ -32,7 +32,11 @@ public static class VehicleAutoDrive
     /// As <see cref="CannotDrive(VehiclePawn)"/>; with <paramref name="needsDriver"/> false, everything but the crew: whether the errand could
     /// run once a driver is aboard, for an order that waits for one (Framework 0.177.0, DriverCalls).
     /// </summary>
-    public static string? CannotDrive(VehiclePawn vehicle, bool needsDriver)
+    public static string? CannotDrive(VehiclePawn vehicle, bool needsDriver) => CannotDrive(vehicle, needsDriver, errand: true);
+
+    /// <summary>As the other; with <paramref name="errand"/> false, for a drive that is no errand (up a deck's ramps), which the test list must
+    /// not take for one.</summary>
+    public static string? CannotDrive(VehiclePawn vehicle, bool needsDriver, bool errand)
     {
         NamedArgument name = vehicle.LabelShort.Named("VEHICLE");
         if (!vehicle.Spawned) return "PhobosAutoDrive_NotOnMap".Translate().Resolve();
@@ -42,7 +46,7 @@ public static class VehicleAutoDrive
         }
         if (MoveRefusals.For(vehicle) is { } refused)
         {
-            if (Seen.Wants("vehicles.errand-refused", vehicle)) Seen.Note("vehicles.errand-refused", vehicle, refused);
+            if (errand && Seen.Wants("vehicles.errand-refused", vehicle)) Seen.Note("vehicles.errand-refused", vehicle, refused);
             return refused;
         }
         if (OutOfFuel(vehicle)) return "PhobosAutoDrive_NoFuel".Translate(name).Resolve();
@@ -55,7 +59,7 @@ public static class VehicleAutoDrive
         }
         if (!vehicle.CanMoveFinal) return "PhobosAutoDrive_NoDriver".Translate(name).Resolve();
         // Seen in play (Framework 0.399.0): an errand may set off on the battery with an empty tank.
-        if (vehicle.CompFueledTravel is { EmptyTank: true } && Seen.Wants("vehicles.errand-on-battery", vehicle)) Seen.Note("vehicles.errand-on-battery", vehicle);
+        if (errand && vehicle.CompFueledTravel is { EmptyTank: true } && Seen.Wants("vehicles.errand-on-battery", vehicle)) Seen.Note("vehicles.errand-on-battery", vehicle);
         return null;
     }
 

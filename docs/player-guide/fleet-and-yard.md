@@ -18,7 +18,7 @@ workshop](vehicle-workshop.md#the-workshop-buildings). [Back to vehicles on the 
 **The fleet button** on the bottom bar lists every vehicle you own, wherever it is, grouped by place.
 
 - **Each row** shows the vehicle, what it is doing, the one thing it most needs, its fuel and its worst part. A trailer sits under
-  what pulls it; followers under their leader.
+  what pulls it; followers under their leader. A vehicle in an aircraft's hold or on a trailer's deck is listed too, as **aboard** it.
 - **At the bottom**: vehicles lost on the world map, hulls waiting to be taken apart, and other factions' vehicles standing unguarded
   that you could claim. Depots are listed too.
 - **Choose a row** (a click, or the arrow keys) and the pane shows where it is hurt, its faults and their causes, its regular driver

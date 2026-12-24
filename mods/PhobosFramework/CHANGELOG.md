@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.905.0] - 2026-12-24 - Draft
+
+A trailer that carries a vehicle: the deck of the low loader, the second piece toward slice ll-s1 (docs/development/vehicle-low-loader.md, LL3, LL5, LL7 to
+LL9, LL11, LL12, LL20, LL21, LL23, LL25). The trailer itself comes in D'thorga Vehicles. The figures and the words are agent-authored. No setting is
+added, removed or given a new default.
+
+### Added
+
+- **A trailer can carry a vehicle on its deck.** Colonists let its ramps down, the vehicle drives up them, and it is chained down as the ramps go up. Its
+  crew stays inside or gets down, as you choose. Its tracks don't wear while it rides. The low loader that uses this comes with D'thorga Vehicles.
+- **The fleet board, a caravan's Vehicles tab and the list of upgrade queues show vehicles that are being carried**, in an aircraft's hold or on a deck.
+  Before, a vehicle inside an aircraft was in none of them.
+
+### For modders
+
+- CompProperties_PhobosDeck, beside a CompProperties_PhobosHold and a CompProperties_PhobosTrailer, makes a trailer of yours carry vehicles, in
+  XML alone. See "A deck on a trailer" in the vehicle features page.
+- CompProperties_PhobosHold has a new kinds list: the kinds of vehicle it takes. Empty, as before, it takes any but aircraft.
+
+### Save compatibility
+
+- Safe to update mid-game. A trailer with a deck saves whether its ramps are down and what is on them. Unload one before removing the mod that adds it.
+
 ## [0.904.0] - 2026-12-24 - Draft
 
 Towing made ready for the low loader trailer: the first piece toward slice ll-s1 (docs/development/vehicle-low-loader.md, LL19 and LL22; the owner's go of

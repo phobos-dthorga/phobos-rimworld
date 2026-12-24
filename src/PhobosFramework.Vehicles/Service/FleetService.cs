@@ -193,9 +193,11 @@ public static class FleetService
                     Add(Entry(vehicle, FleetKind.Own, where, new GlobalTargetInfo(vehicle), yard == null ? key : key + "/yard/" + yard.ID,
                         yard == null ? where : YardGroupLabel(where, yard), order)).Yard = yard;
                     // A load still on a landed helicopter's sling is on no map of its own: it is found through the helicopter.
-                    if (SlingLoads.Of(vehicle) is { } slung)
+                    // So is a vehicle in its hold or on its deck (Framework 0.905.0, LL23).
+                    foreach (VehiclePawn carried in SlingLoads.CarriedBy(vehicle))
                     {
-                        Add(Entry(slung, FleetKind.Own, where, new GlobalTargetInfo(vehicle), key, where, order)).Carrier = vehicle;
+                        if (carried.Faction == Faction.OfPlayer && !byVehicle.ContainsKey(carried))
+                            Add(Entry(carried, FleetKind.Own, where, new GlobalTargetInfo(vehicle), key, where, order)).Carrier = SlingLoads.CarrierOf(carried);
                     }
                     AddSlungHull(vehicle, where, new GlobalTargetInfo(vehicle));
                 }
@@ -229,7 +231,7 @@ public static class FleetService
                 if (vehicle.Faction != Faction.OfPlayer || byVehicle.ContainsKey(vehicle)) continue;
                 FleetEntry entry = Add(Entry(vehicle, kind, where, new GlobalTargetInfo(place), key, label, order));
                 entry.Place = place;
-                if (!vehicles.Contains(vehicle)) entry.Carrier = vehicles.FirstOrDefault(v => SlingLoads.Of(v) == vehicle);
+                if (!vehicles.Contains(vehicle)) entry.Carrier = SlingLoads.CarrierOf(vehicle);
                 AddSlungHull(vehicle, where, new GlobalTargetInfo(place));
             }
         }
@@ -400,7 +402,12 @@ public static class FleetService
         if (entry.Kind == FleetKind.Claimable) return "PhobosFleet_DoingClaimable".Translate();
         if (entry.Kind == FleetKind.Lost) return "PhobosFleet_DoingLost".Translate();
         VehiclePawn vehicle = entry.Vehicle!;
-        if (entry.Carrier != null) return "PhobosFleet_DoingSlung".Translate(entry.Carrier.LabelShort.Named("CARRIER"));
+        if (entry.Carrier != null)
+        {
+            if (SlingLoads.Of(entry.Carrier) == vehicle) return "PhobosFleet_DoingSlung".Translate(entry.Carrier.LabelShort.Named("CARRIER"));
+            if (Seen.Wants("vehicles.fleet-aboard", vehicle)) Seen.Note("vehicles.fleet-aboard", vehicle, entry.Carrier.def.defName);
+            return "PhobosFleet_DoingAboard".Translate(entry.Carrier.LabelShort.Named("CARRIER"));
+        }
         if (entry.TowedBy != null) return "PhobosFleet_DoingTowed".Translate(entry.TowedBy.Label.Named("TRACTOR"));
         return WithTow(vehicle, Alone(entry, vehicle));
     }

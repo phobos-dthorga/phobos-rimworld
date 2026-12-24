@@ -585,8 +585,44 @@ From the Osprey (`mods/PhobosVehicles/Patches/Osprey/Airdrop_Osprey.xml`):
 | `maxKg` | The most it carries in all, kilograms (2500). |
 | `slots` | How many vehicles at once (1). |
 | `rampReachCells` | How far behind its ramp a vehicle may be taken aboard from, in cells (6, authored). |
+| `kinds` | The kinds of vehicle it takes, such as `Land` (empty: any). An aircraft is refused either way. |
 
 `maxSize`, `maxKg` and `slots` must be positive (a config error otherwise).
+
+### A deck on a trailer
+
+`CompProperties_PhobosDeck` makes that hold the open deck of a trailer: ramps let down by hand, a vehicle that drives up them and is drawn
+whole on the deck, and chains put on as the ramps go up. **Gotchas first:**
+
+- **It needs a `CompProperties_PhobosHold` and a `CompProperties_PhobosTrailer` beside it** (a config error otherwise). The hold says what the
+  deck takes.
+- **The trailer is held still while the ramps are down**, and nothing goes on or off unless a truck is hitched or `legsNode` is fitted.
+- **It is the trailer's set-up**: don't add `CompProperties_PhobosTrailerSetUp` or a tank as well.
+- **Pictures follow it** through `CompProperties_PhobosNodeLooks`: `<when>` takes `rampsUp`, `rampsDown`, `chained`, and `chainedBinders` for a
+  trailer with the `binderNode` fitted. Give the chains a height above the load, which is drawn 0.1 above the trailer.
+- **Sounds**: the keys `Ramps` and `Chains` in its `PhobosVehicleSoundsExtension`; with none it is silent.
+
+```xml
+<li Class="Phobos.VehicleSystems.CompProperties_PhobosHold">
+  <maxSize>(3, 5)</maxSize>
+  <maxKg>24000</maxKg>
+  <kinds><li>Land</li></kinds>
+</li>
+<li Class="Phobos.VehicleSystems.CompProperties_PhobosDeck">
+  <loadAt>0.4</loadAt>
+  <rampEnd>-4</rampEnd>
+</li>
+```
+
+| Field | What it does (default) |
+| --- | --- |
+| `loadAt`, `rampEnd` | Where a load's middle rests, and where the ramps meet the ground, in cells ahead of the picture's middle (0.4, -4). `rampEnd` must be behind `loadAt`. |
+| `rampWork` | The work to let the ramps down or put them up (700, authored). |
+| `chainWork`, `unchainWork` | The work to chain a load down, and to take the chains off (1600 and 800, authored). |
+| `climbTicks` | How long a vehicle takes up the ramps or down (420, authored). |
+| `hydraulicNode` | The upgrade that moves the ramps with no hand work while a truck with its engine running is hitched (none). |
+| `legsNode` | The upgrade that lets a vehicle go on or off with no truck hitched (none). |
+| `binderNode`, `binderWorkFactor` | The upgrade that makes chaining quicker, and the share of the work it leaves (none, 0.5). |
 
 ---
 
