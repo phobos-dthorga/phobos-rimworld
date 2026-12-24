@@ -4,6 +4,18 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.176.1] - 2026-12-24 - Draft
+
+Needs D'thorga Framework 0.882.0. The owner's pick of 24 Dec 2026 for the button of the Osprey's nose gun (docs/development/aircraft-attack-runs.md, "The nose gun"), in place of the stand-in. No setting is added, removed or given a new default.
+
+### Changed
+
+- **The Osprey's nose gun has a button picture of its own**, in the Upgrades tab and among her gun buttons. It showed the gun from above before, which was hard to make out at that size.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.176.0] - 2026-12-24 - Draft
 
 Needs D'thorga Framework 0.882.0. The Fossor's own sounds (slice fossor-s7; docs/development/vehicle-excavator.md, "Its sounds as built"), the owner's picks of 23

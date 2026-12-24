@@ -429,8 +429,8 @@ A fixed three-barrelled .50 beneath the Osprey's nose, as an upgrade of its own:
   in flight, with her generators turning.
 - **Its flash is at its muzzle** (Framework 0.879.1). A fixed gun's flash was put at half the length of the cells she takes, and her picture is much
   longer than those.
-- **Its button in the bar and on the upgrade is the gun's own picture for now** [O, by card: "Ship now, swap later"], until the owner picks one of
-  eight tries made in the night of 23 to 24 Dec 2026.
+- **Its button in the bar and on the upgrade has its own picture** (Vehicles 0.176.1), the owner's pick of 24 Dec 2026. The gun's own picture stood in
+  until then [O, by card: "Ship now, swap later"]; the eight local tries of the night before were turned down.
 - **Other factions**: a raid's Osprey comes with no upgrade, and only the player orders a run. One on another faction's aircraft would never fire.
 
 What it stands on [S]: in 2000 General
