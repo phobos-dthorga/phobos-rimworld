@@ -4,6 +4,21 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.176.0] - 2026-12-24 - Draft
+
+Needs D'thorga Framework 0.882.0. The Fossor's own sounds (slice fossor-s7; docs/development/vehicle-excavator.md, "Its sounds as built"), the owner's picks of 23
+and 24 Dec 2026. Loudness and reach are the agent's, as our other vehicles'. No setting is added, removed or given a new default.
+
+### Added
+
+- **The Fossor has a voice of its own**: its engine starting, idling, working, stopping and running dry, and its cab door.
+- **Each of its tools sounds like itself.** The buckets scrape, the ripper tears, the shear cuts and the breaker hammers. You also hear the house
+  turning, loose things being lifted, and the quick coupler locking on a tool.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.175.1] - 2026-12-23 - Draft
 
 Needs D'thorga Framework 0.879.1. The owner's picks of 23 Dec 2026 on the Picks page, made with our aircraft sound model (docs/development/sound-lora-pilot.md). Loudness is as before. No setting is added, removed or given a new default.

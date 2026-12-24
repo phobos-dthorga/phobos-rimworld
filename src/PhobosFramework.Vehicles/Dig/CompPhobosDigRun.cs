@@ -395,7 +395,11 @@ public partial class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDema
     public override void CompTick()
     {
         base.CompTick();
-        if (phase != DigPhase.Digging || !Vehicle.Spawned) return;
+        if (phase != DigPhase.Digging || !Vehicle.Spawned)
+        {
+            Quiet();
+            return;
+        }
         // Timed while digging (Framework 0.841.0, slice ms-s6): the house's turn and each dig.
         using (PhobosTiming.Measure(DiggingTiming)) DigWork();
     }
@@ -408,8 +412,15 @@ public partial class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDema
         // The house turns smoothly between digs: one small sum a tick, and only while digging; towards the truck while a bucketful is on its way.
         if (Arm is { } arm)
         {
-            if (bucketCell.IsValid) arm.TurnTo(bucketCell, 1);
-            else if (Current is { IsValid: true } order && StillWanted(order, arm.ToolFigures)) arm.TurnTo(NearestCell(order, arm.Pivot), 1);
+            IntVec3 aim = bucketCell;
+            if (!aim.IsValid && Current is { IsValid: true } order && StillWanted(order, arm.ToolFigures)) aim = NearestCell(order, arm.Pivot);
+            double left = 0;
+            if (aim.IsValid)
+            {
+                left = arm.DegreesTo(aim);
+                arm.TurnTo(aim, 1);
+            }
+            Sounds(arm, left);
         }
         if (Vehicle.IsHashIntervalTick(Props.digTicks)) DigTick();
     }
@@ -539,11 +550,10 @@ public partial class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDema
         double pace = DigRule.DriverPace(driver.GetStatValue(StatDefOf.ConstructionSpeed), grade);
         double work = DigRule.Work(Props.digTicks, rate, pace, power, arm.Sharpness);
         if (work <= 0) return;
-        lastDugTick = Find.TickManager.TicksGame;
+        Worked();
         // Wear for the time the bucket worked, at the pace it worked, on this ground (ToolWearRule by hardness).
         arm.Wear(Props.digTicks / (double)GenDate.TicksPerHour, pace * power, groundNow);
         driver.skills?.Learn(SkillDefOf.Construction, 0.25f * Props.digTicks);
-        VehicleWorkSounds.Loop(Vehicle, "Dig", true);
         AddWork(driver, (float)work);
     }
 
@@ -617,11 +627,10 @@ public partial class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDema
         double pace = DigRule.DriverPace(driver.GetStatValue(StatDefOf.MiningSpeed), grade);
         double blow = QuarryRule.MiningDamage(Props.digTicks, rate, pace, power, arm.Sharpness, rock.def.building?.isNaturalRock ?? false);
         if (blow <= 0) return;
-        lastDugTick = Find.TickManager.TicksGame;
+        Worked();
         arm.Wear(Props.digTicks / (double)GenDate.TicksPerHour, pace * power, groundNow);
         // The game's own mining skill gain for a miner at work, over the same ticks.
         driver.skills?.Learn(SkillDefOf.Mining, 0.07f * Props.digTicks);
-        VehicleWorkSounds.Loop(Vehicle, "Dig", true);
         blowOwed += blow;
         int whole = (int)blowOwed;
         if (whole <= 0) return;
@@ -813,7 +822,7 @@ public partial class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDema
         Current = DigOrder.None;
         groundNow = null;
         ClearBucket();
-        VehicleWorkSounds.Loop(Vehicle, "Dig", false);
+        Quiet();
         if (was == DigPhase.ToStand && standCell.IsValid && Vehicle.Spawned) HaltDrive();
         HandBack(why is not (DigEnd.Orders or DigEnd.EngineOff or DigEnd.Threat));
         NamedArgument name = Vehicle.LabelShort.Named("VEHICLE");
@@ -847,6 +856,7 @@ public partial class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDema
             phase = DigPhase.Idle;
             Current = DigOrder.None;
             ClearBucket();
+            Quiet();
         }
         base.PostDeSpawn(map, mode);
     }

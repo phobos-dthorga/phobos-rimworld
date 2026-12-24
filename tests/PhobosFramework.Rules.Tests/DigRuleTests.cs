@@ -116,4 +116,14 @@ public class DigRuleTests
         Assert.False(DigRule.QuickSwapDone(1000, 1249, 250));
         Assert.True(DigRule.QuickSwapDone(1000, 1250, 250));
     }
+
+    [Fact]
+    public void The_slew_is_heard_on_a_real_swing_and_until_it_points_at_its_work()
+    {
+        Assert.False(DigRule.SlewHeard(false, 10)); // a nudge along a trench
+        Assert.True(DigRule.SlewHeard(false, 90));
+        Assert.True(DigRule.SlewHeard(true, 10));   // the same swing, nearly there
+        Assert.False(DigRule.SlewHeard(true, DigRule.AimTolerance));
+        Assert.False(DigRule.SlewHeard(true, 0));
+    }
 }

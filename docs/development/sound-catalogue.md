@@ -126,6 +126,28 @@ clip for getting in and out, with two or three takes so a crew boarding does not
 | S51 | A portion dropping down the cuttings chute | Code | |
 | S52 | Winding down when the ground is spent | Code | |
 
+### Fossor excavator (`Phobos_Fossor`; tracked diesel, hydraulic arm)
+
+All **shipped** in Vehicles 0.176.0 ([how they are played](vehicle-excavator.md#its-sounds-as-built-24-dec-2026)): the owner's picks of 24 Dec 2026, the coupler's of
+23 Dec 2026. The hydraulic pump under its work is S110.
+
+| ID | Sound | Hook | The pick |
+| --- | --- | --- | --- |
+| S260 | Engine start | XML | `fossor-start` 473 |
+| S261 | Engine idling (loop) | XML | `fossor-idle` 471 |
+| S262 | Engine working (loop) | XML | `fossor-load` 471 |
+| S263 | Engine stop | XML | `fossor-stop` 474 |
+| S264 | Cab door | XML | `fossor-door` 471 |
+| S265 | Out of fuel | XML | `fossor-sputter` 471 |
+| S266 | Bucket digging (loop) | Code (dig) | `fossor-dig` 473 |
+| S267 | House turning (loop) | Code (dig) | `fossor-slew` 472 |
+| S268 | Ripper (loop) | Code (dig) | `fossor-ripper` 472 |
+| S269 | Demolition shear (loop) | Code (dig) | `fossor-shear` 471 |
+| S270 | Bucket lifting something loose | Code (gather) | `fossor-bucket-grab` 473 |
+| S271 | Rock breaker (loop), three takes | Code (dig) | `n41-breaker` 412, 414 and 411 |
+| S272 | Grapple closing | Code (gather) | `n41-grapple` 411 |
+| S273 | Quick coupler locking | Code (tool change) | `n41-quick-coupler` 411 |
+
 ### Survey truck (`Phobos_SurveyTruck`; light 4x4 diesel)
 
 | ID | Sound | Hook | Note |

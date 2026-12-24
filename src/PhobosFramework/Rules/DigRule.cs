@@ -93,6 +93,13 @@ public static class DigRule
     /// <summary>Whether the house points close enough to its target for the bucket to bite.</summary>
     public static bool Aimed(double current, double target) => Math.Abs(Difference(current, target)) <= AimTolerance;
 
+    /// <summary>How far the house must have to turn before its turning is heard, in degrees [A]: a nudge along a trench is not a slew.</summary>
+    public const double SlewHeardFrom = 15.0;
+
+    /// <summary>Whether the house's turning is heard with this many degrees left: it starts on a real swing and, once heard, lasts until the house
+    /// points at its work.</summary>
+    public static bool SlewHeard(bool heardNow, double degreesLeft) => degreesLeft > (heardNow ? AimTolerance : SlewHeardFrom);
+
     // ---- Demolishing and clearing (Framework 0.813.0, slice F3: docs/development/vehicle-excavator.md, "3. Demolish and clear") ----
 
     /// <summary>The fewest and most work a deconstruction takes: the game's own (read in its JobDriver_Deconstruct, 20 Dec 2026), so a machine

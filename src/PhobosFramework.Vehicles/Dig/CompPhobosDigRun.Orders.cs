@@ -178,11 +178,11 @@ public partial class CompPhobosDigRun
     void Grab(Pawn driver, Thing loose, CompPhobosToolArm arm, PhobosToolExtension figures, double power)
     {
         if (power <= 0) return;
-        lastDugTick = Find.TickManager.TicksGame;
+        Worked(gathering: true);
         orderWorkDone += (float)(Props.digTicks * System.Math.Min(1, power));
-        VehicleWorkSounds.Loop(Vehicle, "Dig", true);
         if (orderWorkDone < figures.gatherTicks) return;
         arm.Wear(figures.gatherTicks / (double)GenDate.TicksPerHour, 1, groundNow);
+        VehicleWorkSounds.Play(Vehicle, "Grab" + figures.purpose, "Grab");
         bucket.Add((loose, loose.stackCount));
         Current = DigOrder.None;
         AimAtTruck();
@@ -215,11 +215,10 @@ public partial class CompPhobosDigRun
         double pace = DigRule.DriverPace(driver.GetStatValue(StatDefOf.ConstructionSpeed), grade);
         double work = DigRule.Work(Props.digTicks, rate, pace, power, arm.Sharpness);
         if (work <= 0) return;
-        lastDugTick = Find.TickManager.TicksGame;
+        Worked();
         arm.Wear(Props.digTicks / (double)GenDate.TicksPerHour, pace * power, groundNow);
         // The game's own: a builder learns construction taking down what had a cost.
         if (building.def.CostListAdjusted(building.Stuff).Count > 0) driver.skills?.Learn(SkillDefOf.Construction, 0.25f * Props.digTicks);
-        VehicleWorkSounds.Loop(Vehicle, "Dig", true);
         orderWorkDone += (float)work;
         workDone += (float)work;
         if (orderWorkDone < DemolishWork(building)) return;
@@ -251,10 +250,9 @@ public partial class CompPhobosDigRun
         double pace = DigRule.DriverPace(driver.GetStatValue(StatDefOf.ConstructionSpeed), grade);
         double work = DigRule.Work(Props.digTicks, rate, pace, power, arm.Sharpness);
         if (work <= 0) return;
-        lastDugTick = Find.TickManager.TicksGame;
+        Worked();
         arm.Wear(Props.digTicks / (double)GenDate.TicksPerHour, pace * power, groundNow);
         driver.skills?.Learn(SkillDefOf.Construction, 0.1f * Props.digTicks);
-        VehicleWorkSounds.Loop(Vehicle, "Dig", true);
         orderWorkDone += (float)work;
         workDone += (float)work;
         if (orderWorkDone < DigRule.FloorRemovalWork) return;

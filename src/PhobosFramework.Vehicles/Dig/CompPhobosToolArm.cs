@@ -229,6 +229,13 @@ public class CompPhobosToolArm : VehicleComp, IThingHolder
         return DigRule.Aimed(heading, target);
     }
 
+    /// <summary>How far the house still has to turn to point at a cell, in degrees either way.</summary>
+    public double DegreesTo(IntVec3 cell)
+    {
+        Vector3 pivot = Pivot;
+        return System.Math.Abs(DigRule.Difference(Heading, DigRule.Heading(cell.x + 0.5f - pivot.x, cell.z + 0.5f - pivot.z)));
+    }
+
     /// <summary>Wears the tool for this much work on this ground (ToolWearRule, by the ground's hardness against the tool's own ground, and the
     /// wear settings). A tool worn to nothing stays on the arm, worn out, until renewed.</summary>
     public void Wear(double hours, double pace, PhobosGroundKindDef? ground)
@@ -405,6 +412,8 @@ public class CompPhobosToolArm : VehicleComp, IThingHolder
             else GenPlace.TryPlaceThing(old, fromSeat ? Vehicle.Position : at, map, ThingPlaceMode.Near);
         }
         tool.TryAdd(want);
+        // The coupler's lock is what is heard; a tool pinned on by hand has none.
+        if (HasQuickCoupler) VehicleWorkSounds.Play(Vehicle, "Coupler");
         wantedTool = null;
         swapWorkDone = 0f;
         quickSwapStarted = -1;

@@ -9889,5 +9889,779 @@
         "Staff Sgt. Steven Engle, Ohio National Guard"
       ]
     }
+  },
+  "FossorEngineStart": {
+    "name": "FossorEngineStart",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/Fossor/EngineStart.ogg",
+    "sha256": "0863d2c8cdfb08faeee36fbaf17aed3960156d2dbc964f02831635d8a6ac2c3c",
+    "master_sha256": "7630e5b1b56a82b23aa8877ea100969c14467c98966f1a772b65148b62da4c9b",
+    "fingerprint": "ca2eb48e03c11748445a452fd5227f415e046bf754d7b4e7a86d22ec02e5609d",
+    "date": "2026-12-24",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "loudness, to -18.94 LUFS",
+      "gain_db": 4.66
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -19.1,
+      "true_peak": -1.6,
+      "seconds": 6.1,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 473,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "Starting an excavator's four-cylinder turbo diesel engine with a hydraulic pump whining softly on it, deep and governed: the starter motor cranks briefly, the engine catches and settles into a steady low idle. Outdoors, close. No voices, no music. Length: 6 seconds"
+    }
+  },
+  "FossorEngineIdle": {
+    "name": "FossorEngineIdle",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/Fossor/EngineIdle.ogg",
+    "sha256": "55e095ae0a430fff4e7da4d9f5f18b2b45b5857275b5967f0c5987520bbb11b4",
+    "master_sha256": "ec675f5531a0bda398c2f69d82c81075812e992a4208125608baa027dc0b4119",
+    "fingerprint": "18230de9cbc859223c8803605b3164bdd30e7ddc1966f853094e12296d724a69",
+    "date": "2026-12-24",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        6.3467
+      ],
+      "loop_match": 0.363,
+      "loop_crossfade_s": 0.25,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "levelled_by": "loudness, to -18.94 LUFS",
+      "gain_db": 4.96
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -19.0,
+      "true_peak": -4.6,
+      "seconds": 5.9,
+      "flags": [],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 471,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "An excavator's four-cylinder turbo diesel engine with a hydraulic pump whining softly on it, deep and governed, idling steadily, a low even throb, unchanging, no revving, continuous. Outdoors, a few metres away. No voices, no music. Length: 8 seconds"
+    }
+  },
+  "FossorEngineLoad": {
+    "name": "FossorEngineLoad",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/Fossor/EngineLoad.ogg",
+    "sha256": "bff63b9d75672520902e26031a495a9ac894d1cc37a4a91cd90fa4471f492ef5",
+    "master_sha256": "ce8f2cedd1f4d1a42168fcccd1f9583c62eac5d015c8e1f2f4dc39dfd75e5d63",
+    "fingerprint": "a0afa64ed66de726d4fc7e03c143bad5e5e3b2df665e355eba7e5aa6409c353a",
+    "date": "2026-12-24",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        6.0478
+      ],
+      "loop_match": 0.425,
+      "loop_crossfade_s": 0.5,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "levelled_by": "loudness, to -15.94 LUFS",
+      "gain_db": 11.0
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -16.2,
+      "true_peak": -1.0,
+      "seconds": 5.35,
+      "flags": [],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 471,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "An excavator's four-cylinder turbo diesel engine with a hydraulic pump whining softly on it, deep and governed, held at one steady working speed under heavy load, a full low growl with a hydraulic hum over it, even and unchanging, no gear changes, continuous. Outdoors, a few metres away. No voices, no music. Length: 8 seconds"
+    }
+  },
+  "FossorEngineStop": {
+    "name": "FossorEngineStop",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/Fossor/EngineStop.ogg",
+    "sha256": "91ae204ad8a4ae73de50e2e37fb744d0e596b403846d5b5b4d283c81931ba1e7",
+    "master_sha256": "c92edf288bdb5ff73890b39f12f471753023ab43045a64aa9e4abbcbfca1d7ef",
+    "fingerprint": "37c0702959e95a56a13fc6c9f63efdfffe8b5cf0e4d7d2bd3c0bcf7dd26f2ffc",
+    "date": "2026-12-24",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "loudness, to -18.94 LUFS",
+      "gain_db": 8.26
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -19.0,
+      "true_peak": -2.3,
+      "seconds": 4.32,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 474,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "Shutting off an excavator's four-cylinder turbo diesel engine with a hydraulic pump whining softly on it, deep and governed: the steady idle drops, the engine shudders once and stops, and hydraulic pressure sighs away. Outdoors, close. No voices, no music. Length: 5 seconds"
+    }
+  },
+  "FossorDoor": {
+    "name": "FossorDoor",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/Fossor/Door.ogg",
+    "sha256": "6e1095392a50b317ca6f0865a73c4cc38e96aacc8598af1e56201426dadbbb77",
+    "master_sha256": "ab7fb8c405790630b0327967d5c3b28d7400fe9cba3053cbd45d5361c6e6cfc1",
+    "fingerprint": "eece93e113d3fb7a2c6e5fc14852aedcfbca0878c82ccb6e4a2dbb47ecf4cd8a",
+    "date": "2026-12-24",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "true peak, to -10.58 dBTP",
+      "gain_db": -8.18
+    },
+    "reference": {
+      "defName": "Metal_Drop",
+      "effective": "peak -22.7 dB",
+      "volume": [
+        25.0,
+        25.0
+      ],
+      "distance": null,
+      "channels": 1
+    },
+    "result": {
+      "lufs": -35.0,
+      "true_peak": -10.3,
+      "seconds": 0.97,
+      "flags": [
+        "highs",
+        "spiky"
+      ],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 471,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "The light steel and glass door of an excavator cab swung open and shut firmly once: a latch click, a rattle of glass and a solid clack. Close, outdoors. Low and warm, no ringing metal, no echo, nothing shrill. No voices, no music. Length: 3 seconds"
+    }
+  },
+  "FossorSputter": {
+    "name": "FossorSputter",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/Fossor/Sputter.ogg",
+    "sha256": "f89573e0993debef5b5267db2ac9702500cf7927a5979ad61974e127e6f73069",
+    "master_sha256": "72e6890caa0716c94177d0167973003d7704758afa74855ce641f022e4fe8c63",
+    "fingerprint": "ea4026c2e9e70907fce434e42820bfb927a2e21a4a27fe7048301331da5909fc",
+    "date": "2026-12-24",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "loudness, to -22.6 LUFS",
+      "gain_db": 7.2
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -22.7,
+      "true_peak": -1.4,
+      "seconds": 4.64,
+      "flags": [
+        "spiky"
+      ],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 471,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "An excavator's four-cylinder turbo diesel engine with a hydraulic pump whining softly on it, deep and governed, running out of fuel: it stumbles, hunts up and down, coughs, then dies. Outdoors, close. No voices, no music. Length: 5 seconds"
+    }
+  },
+  "FossorSlew": {
+    "name": "FossorSlew",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/Fossor/Slew.ogg",
+    "sha256": "ceeef50bd4aaaedc64461f5d35e9baacb66e688a12d70ff30602161e82988585",
+    "master_sha256": "085f2b65ae93f8b8b7fd60ab59a507a228179f30b4b12fd31f6b26f33a38aabc",
+    "fingerprint": "7d93522c06889c09b85450912a4c08f295bc05861b117a9611ad7cdcf39f1379",
+    "date": "2026-12-24",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        5.7854
+      ],
+      "loop_match": 0.17,
+      "loop_crossfade_s": 0.25,
+      "loop_curve": "equal gain",
+      "loop_seam_dip_db": 2.73,
+      "levelled_by": "loudness, to -21.78 LUFS",
+      "gain_db": 3.82
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -21.9,
+      "true_peak": -6.2,
+      "seconds": 5.34,
+      "flags": [],
+      "seam_dip_db": 2.97,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 472,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A hydraulic slewing motor turning a heavy machine smoothly: a soft steady low whirr with a faint gear rumble, one even level, no start and no stop, continuous. Gentle, a few metres away. Low and warm, no ringing metal, no echo, nothing shrill. No voices, no music. Length: 8 seconds"
+    }
+  },
+  "FossorRipper": {
+    "name": "FossorRipper",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/Fossor/Ripper.ogg",
+    "sha256": "7867d29da200664ee4abef584c487d59eedacc4551d0c069b3a09275e7cdaa62",
+    "master_sha256": "c822c61fe95cce288fc2e0f9dc9edf35c55f2920b885fd9cbc45ad21724aa32d",
+    "fingerprint": "429cc69708eff799231679db013167b0742ce42b08f27d2fcc4e6ab3dab40bfe",
+    "date": "2026-12-24",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        8.5222
+      ],
+      "loop_match": 0.102,
+      "loop_crossfade_s": 0.25,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "levelled_by": "loudness, to -25.44 LUFS",
+      "gain_db": 13.56
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -25.7,
+      "true_peak": -1.5,
+      "seconds": 8.07,
+      "flags": [
+        "highs",
+        "spiky"
+      ],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.1
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 472,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "Hard stony ground being torn slowly and without pause by a steel tooth: a deep steady grinding rumble with small stones cracking all the time, one even level, no silences, continuous. Low and dull, a few metres away. Low and warm, no ringing metal, no echo, nothing shrill. No voices, no music. Length: 9 seconds"
+    }
+  },
+  "FossorBucketGrab": {
+    "name": "FossorBucketGrab",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/Fossor/BucketGrab.ogg",
+    "sha256": "592d5bd466ea363a901f29d42ac02a9e637b275ab4eb71f70862a37a492798ec",
+    "master_sha256": "fe6c27e0aa8b6a9981602de39f4dd2aa707ccfe7fe57cf7fd6acc9f717ada389",
+    "fingerprint": "f3f904f00f7399ff4449e25f75292c9a9fbbe07d521eb1fb44caed4d2d45e8cd",
+    "date": "2026-12-24",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "true peak, to -10.66 dBTP",
+      "gain_db": -8.26
+    },
+    "reference": {
+      "defName": "Metal_Drop",
+      "effective": "peak -22.7 dB",
+      "volume": [
+        25.0,
+        25.0
+      ],
+      "distance": null,
+      "channels": 1
+    },
+    "result": {
+      "lufs": -35.8,
+      "true_peak": -10.6,
+      "seconds": 3.96,
+      "flags": [
+        "spiky"
+      ],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 473,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A big steel bucket scooping up loose rock once: a gritty scrape, stones tumbling in, then a short rattle as it lifts. Soft and distant, well below full volume. Outdoors. Low and warm, no ringing metal, no echo, nothing shrill. No voices, no music. Length: 5 seconds"
+    }
+  },
+  "FossorBreakerA": {
+    "name": "FossorBreakerA",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/Fossor/BreakerA.ogg",
+    "sha256": "910f131f6b74c8d161741664a9986dbfebcba3c6bdcdb3a374c67b6729923f47",
+    "master_sha256": "612809fa08d62e1c27055830edf5b4618e47bca3bf6f5f66e967a3d025fc5b0c",
+    "fingerprint": "0ccab82102836c9ca1b27038f9be1b44666e80ab065734c8674286ce53030b31",
+    "date": "2026-12-24",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        6.2971
+      ],
+      "loop_match": 0.523,
+      "loop_crossfade_s": 0.5,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 1.88,
+      "levelled_by": "loudness, to -27.86 LUFS",
+      "gain_db": 9.64
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -27.9,
+      "true_peak": -3.3,
+      "seconds": 5.6,
+      "flags": [
+        "spiky"
+      ],
+      "seam_dip_db": 1.85,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 412,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A hydraulic rock breaker hammering concrete from a distance: a steady dull knocking. Continuous, not harsh. Dry and clean, no voices, no music. Not loud, not alarming. Length: 8 seconds"
+    }
+  },
+  "FossorBreakerB": {
+    "name": "FossorBreakerB",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/Fossor/BreakerB.ogg",
+    "sha256": "f2c15749070b5750f595b5222ab867a6f964a1ef7408f951b86e05705d6811df",
+    "master_sha256": "fe7ed3fb1d3e9f40c48e4f109452ceca3eb2c7b1027705e48562e08eef692341",
+    "fingerprint": "7ad4301cc447e1585ceec770a438a968b12735631bfc8cb6e0a3a350f68fe67d",
+    "date": "2026-12-24",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.3,
+        6.2272
+      ],
+      "loop_match": 0.471,
+      "loop_crossfade_s": 0.25,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "levelled_by": "loudness, to -27.86 LUFS",
+      "gain_db": 11.34
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -27.9,
+      "true_peak": -1.5,
+      "seconds": 5.68,
+      "flags": [
+        "spiky"
+      ],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.1
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 414,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A hydraulic rock breaker hammering concrete from a distance: a steady dull knocking. Continuous, not harsh. Dry and clean, no voices, no music. Not loud, not alarming. Length: 8 seconds"
+    }
+  },
+  "FossorBreakerC": {
+    "name": "FossorBreakerC",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/Fossor/BreakerC.ogg",
+    "sha256": "4f57cd20cab8f49e9aa09a63a5324160c412c2429689d8be648e083dcfa9ae5d",
+    "master_sha256": "cd1bec9b12d68d14b6c655fa880e5b7a36e90a9ff8789adbaa35c5375172c752",
+    "fingerprint": "1e1bbf5455be3ac5e6c5f5f20c4e9b66586c0872877d4ec97d37adf3b938fc71",
+    "date": "2026-12-24",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        5.8258
+      ],
+      "loop_match": 0.394,
+      "loop_crossfade_s": 0.25,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "levelled_by": "loudness, to -27.86 LUFS",
+      "gain_db": 11.3
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -28.0,
+      "true_peak": -1.2,
+      "seconds": 5.38,
+      "flags": [
+        "spiky"
+      ],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.1
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 411,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A hydraulic rock breaker hammering concrete from a distance: a steady dull knocking. Continuous, not harsh. Dry and clean, no voices, no music. Not loud, not alarming. Length: 8 seconds"
+    }
+  },
+  "FossorGrappleGrab": {
+    "name": "FossorGrappleGrab",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/Fossor/GrappleGrab.ogg",
+    "sha256": "35b6ffac094b7c2e520ccb7fc8997eeaffeb8375bca9f2f30bf209c6c2b7327c",
+    "master_sha256": "3684e5aaf01c075668ff10455f9e3f37ebe8194f3a127683e6bdf2590a6b36b9",
+    "fingerprint": "94e2306a2fa5fcb7d8100610f10a3f0fc2350e5d1c1d8621f570d50b402d2624",
+    "date": "2026-12-24",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "true peak, to -10.66 dBTP",
+      "gain_db": -0.16
+    },
+    "reference": {
+      "defName": "Metal_Drop",
+      "effective": "peak -22.7 dB",
+      "volume": [
+        25.0,
+        25.0
+      ],
+      "distance": null,
+      "channels": 1
+    },
+    "result": {
+      "lufs": -27.3,
+      "true_peak": -11.0,
+      "seconds": 4.12,
+      "flags": [
+        "highs"
+      ],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 411,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A heavy steel grapple closing its tines around a pile of rubble: scraping stone, creaking hydraulics. Dry and clean, no voices, no music. Not loud, not alarming. Length: 5 seconds"
+    }
+  },
+  "FossorCoupler": {
+    "name": "FossorCoupler",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/Fossor/Coupler.ogg",
+    "sha256": "86d701ce051c90ac4604d567c346c04452a6d17385db10f86ef7ba37c0162ac5",
+    "master_sha256": "3d52a7e48fa7b14b12edbfebc82ba4fae2467efa3499d19c0463137ff0a455a4",
+    "fingerprint": "b8b4956a84a7d37e65e8de0c0934044c5d8887289bc6005c9211a54008076406",
+    "date": "2026-12-24",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "true peak, to -10.66 dBTP",
+      "gain_db": -7.56
+    },
+    "reference": {
+      "defName": "Metal_Drop",
+      "effective": "peak -22.7 dB",
+      "volume": [
+        25.0,
+        25.0
+      ],
+      "distance": null,
+      "channels": 1
+    },
+    "result": {
+      "lufs": -32.1,
+      "true_peak": -11.2,
+      "seconds": 3.98,
+      "flags": [
+        "spiky"
+      ],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 411,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "An excavator quick coupler locking onto a new tool: a hydraulic hiss, a heavy steel clack, and a solid latch. Dry and clean, no voices, no music. Not loud, not alarming. Length: 4 seconds"
+    }
+  },
+  "FossorDig": {
+    "name": "FossorDig",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/Fossor/Dig.ogg",
+    "sha256": "72582cae181718272fe64f6f232f7dceb92a1832bb6204c7f44d723404f1f5e6",
+    "master_sha256": "e5100c2255de5ba64292b4c474e67ee1f72dc003d45efe7ea6cfdff683b77591",
+    "fingerprint": "ff939118424fc6a529d80db162d31339444a6189e1dae446f977e79a22234a0c",
+    "date": "2026-12-24",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        7.178
+      ],
+      "loop_match": 0.06,
+      "loop_crossfade_s": 0.25,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "filter": "dynaudnorm=f=100:g=3:p=0.9:m=100",
+      "levelled_by": "loudness, to -18.78 LUFS",
+      "gain_db": -1.08
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -19.0,
+      "true_peak": -2.1,
+      "seconds": 6.73,
+      "flags": [
+        "highs"
+      ],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 473,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A big steel bucket digging slowly and without pause through earth and small stones: a steady heavy scrape, soil crumbling and gravel pouring, one even level, low and dull, continuous. Outdoors, a few metres away. Low and warm, no ringing metal, no echo, nothing shrill. No voices, no music. Length: 9 seconds"
+    }
+  },
+  "FossorShear": {
+    "name": "FossorShear",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/Fossor/Shear.ogg",
+    "sha256": "41cd9399e5ae841de52b38bae34eabdd107c0b842581e2de8be708093467b243",
+    "master_sha256": "6fe8fb4315229eae115f463f1efeffb261eff820a7baf539621493cea84d71d4",
+    "fingerprint": "0b093b51681da654aa5b652fccde3dc00fba419029b73b31f451e437debe7f43",
+    "date": "2026-12-24",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.7,
+        7.6349
+      ],
+      "loop_match": 0.218,
+      "loop_crossfade_s": 0.25,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "filter": "lowpass=f=12000,lowpass=f=12000,lowpass=f=12000,lowpass=f=12000",
+      "levelled_by": "loudness, to -18.78 LUFS",
+      "gain_db": 4.0
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -22.7,
+      "true_peak": -1.7,
+      "seconds": 6.68,
+      "flags": [
+        "spiky"
+      ],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 471,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "Large hydraulic jaws crushing concrete and thin steel slowly and without pause: a steady low hydraulic strain, concrete crumbling and metal creaking all the time, one even level, no silences, continuous. A few metres away. Low and warm, no ringing metal, no echo, nothing shrill. No voices, no music. Length: 9 seconds"
+    }
   }
 }

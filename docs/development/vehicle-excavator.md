@@ -1,6 +1,7 @@
 # The Fossor excavator, and the machines that work beside it (18 Dec 2026)
 
-**Status (22 Dec 2026):** slices F0 to F4 are built; F5 and F6 are not, and its own sounds are not made yet (slice fossor-s7). **F4 (22 Dec 2026,
+**Status (24 Dec 2026):** slices F0 to F4 are built, and so are its own sounds (slice fossor-s7, Framework 0.882.0, Vehicles 0.176.0;
+[its sounds as built](#its-sounds-as-built-24-dec-2026)); F5 and F6 are not. **F4 (22 Dec 2026,
 Framework 0.848.0; [F4 as built](#f4-as-built-22-dec-2026))**: ditches, earth banks, firing pits with a vehicle's **Dig in**, and bunds that hold a
 burst fuel tank's burning pool (job 4), dug by hand or by the Fossor faster. **F3 (20 Dec 2026,
 Framework 0.813.0, Vehicles 0.170.0; [F3 as built](#f3-as-built-20-dec-2026))**: it knocks down buildings marked to deconstruct and tears up
@@ -350,7 +351,7 @@ fossor-defs-before-art); the ground hardness figures stay as built, soil 1, pack
 | Research and bill | `Research.xml` (tracked excavator, 2,400, after tipper hauler); `Fossor/Bill_Fossor.xml` | Built from parts by role, as our other vehicles [A] |
 | Upgrade tree | `Fossor/UpgradeTree_Fossor.xml` | Grade control only, for now |
 
-**Not yet:** its own engine and digging sounds (it uses the shared hydraulic pump and the default vehicle sounds); the other upgrade nodes; jobs 1, 3
+**Not yet, as of F1:** its own engine and digging sounds ([built since](#its-sounds-as-built-24-dec-2026)); the other upgrade nodes; jobs 1, 3
 and 4.
 
 ## F2 as built (19 Dec 2026)
@@ -463,3 +464,24 @@ filling with rain.
 
 The rules (rate by ground and tool, fill, loading, balance) are game-free. A next game brings its own ground, its own orders and its own way of
 drawing an arm.
+
+## Its sounds as built (24 Dec 2026)
+
+**Slice fossor-s7, Framework 0.882.0 and Vehicles 0.176.0.** Sixteen sounds, made with Stable Audio 3 Small SFX: eleven of the owner's picks of
+24 Dec 2026, and the breaker, grapple and quick coupler of night 41. Each has an ID in the [sound catalogue](sound-catalogue.md). Loudness, reach and the
+figures here are [A].
+
+| Heard | When | Key the Def names |
+| --- | --- | --- |
+| Engine starting, idling, working, stopping, running dry; cab door | As our other vehicles: idling and working are blended by load, pitched by rpm | `PhobosEngineSoundExtension`, `soundOneShotsOnEvent` |
+| The tool on its ground (loop) | While it digs, breaks, rips, shears or tears up a floor | `Dig` with the tool's purpose (`DigBreaking`, `DigRipping`, `DigShearing`), else `Dig` |
+| The house turning (loop) | From a swing of 15 degrees or more until it points at its work, so a nudge along a trench is silent | `Slew` |
+| Something loose lifted | Once, as it comes up | `GrabGrappling`, else `Grab` |
+| The quick coupler locking | Once, as a tool goes on; a tool pinned on by hand has no sound | `Coupler` |
+
+- **The pump runs under the tool and the turning** without a break between them, and ends when it drives on. Before this it growled until the
+  whole order was done.
+- **The breaker has three takes**, every one the owner picked: the game chooses one each time it starts hammering, never the same twice running.
+- **Digging was evened out at export**, as its loop dipped for 0.4 s at a time, and a whine near 16 kHz was cut from the shear.
+- **Left silent on purpose:** the loop while it reaches for loose things (`Gather`) has a key but no sound, so only the pump is heard until the lift.
+- **Code:** `CompPhobosDigRun.Sounds.cs`; `DigRule.SlewHeard`. Any mod's digging machine can name the same keys.

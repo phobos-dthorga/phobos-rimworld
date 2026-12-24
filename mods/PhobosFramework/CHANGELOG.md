@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.882.0] - 2026-12-24 - Draft
+
+A digging machine's sounds follow what it is doing (slice fossor-s7; docs/development/vehicle-excavator.md, "Its sounds as built"). No setting is added, removed or
+given a new default.
+
+### Added
+
+- **A digging machine can sound like the tool it carries**, and can be heard turning its house, lifting something loose and locking on a tool. The
+  Fossor in D'thorga Vehicles uses all of these.
+
+### Fixed
+
+- **A digging machine's hydraulic pump goes quiet while it drives between two places to dig.** It used to growl until the whole order was done.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.881.0] - 2026-12-24 - Draft
 
 An aircraft's altitude in its info box. No setting is added, removed or given a new default.

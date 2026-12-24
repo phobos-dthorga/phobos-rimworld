@@ -776,7 +776,7 @@
       "candidate": "n41-quick-coupler/n41-quick-coupler-411.flac",
       "picked": "2026-12-23",
       "use": "Fossor: quick coupler locking",
-      "notes": "Speculative (night 41): ships nothing until something uses it."
+      "notes": "Speculative when made (night 41); shipped in Vehicles 0.176.0."
     },
     {
       "candidate": "n41-mine-lift/n41-mine-lift-413.flac",
@@ -921,6 +921,96 @@
       "picked": "2026-12-23",
       "use": "S157: C-27J engine start",
       "notes": "Made with the aircraft sound LoRA; shipped in Vehicles 0.175.1."
+    },
+    {
+      "candidate": "fossor-start/fossor-start-473.flac",
+      "picked": "2026-12-24",
+      "use": "Fossor: engine start",
+      "notes": "Shipped in Vehicles 0.176.0 (slice fossor-s7)."
+    },
+    {
+      "candidate": "fossor-idle/fossor-idle-471.flac",
+      "picked": "2026-12-24",
+      "use": "Fossor: engine idling (blended by load, pitched by rpm)",
+      "notes": "Shipped in Vehicles 0.176.0 (slice fossor-s7)."
+    },
+    {
+      "candidate": "fossor-load/fossor-load-471.flac",
+      "picked": "2026-12-24",
+      "use": "Fossor: engine labouring (blended by load, pitched by rpm)",
+      "notes": "Shipped in Vehicles 0.176.0 (slice fossor-s7)."
+    },
+    {
+      "candidate": "fossor-stop/fossor-stop-474.flac",
+      "picked": "2026-12-24",
+      "use": "Fossor: engine stop",
+      "notes": "Shipped in Vehicles 0.176.0 (slice fossor-s7)."
+    },
+    {
+      "candidate": "fossor-door/fossor-door-471.flac",
+      "picked": "2026-12-24",
+      "use": "Fossor: cab door",
+      "notes": "Shipped in Vehicles 0.176.0 (slice fossor-s7)."
+    },
+    {
+      "candidate": "fossor-sputter/fossor-sputter-471.flac",
+      "picked": "2026-12-24",
+      "use": "Fossor: out of fuel",
+      "notes": "Shipped in Vehicles 0.176.0 (slice fossor-s7)."
+    },
+    {
+      "candidate": "fossor-dig/fossor-dig-473.flac",
+      "picked": "2026-12-24",
+      "use": "Fossor: bucket digging",
+      "notes": "Shipped in Vehicles 0.176.0 (slice fossor-s7)."
+    },
+    {
+      "candidate": "fossor-slew/fossor-slew-472.flac",
+      "picked": "2026-12-24",
+      "use": "Fossor: house turning on its slewing motor",
+      "notes": "Shipped in Vehicles 0.176.0 (slice fossor-s7)."
+    },
+    {
+      "candidate": "fossor-ripper/fossor-ripper-472.flac",
+      "picked": "2026-12-24",
+      "use": "Fossor: ripper tooth tearing ground",
+      "notes": "Shipped in Vehicles 0.176.0 (slice fossor-s7)."
+    },
+    {
+      "candidate": "fossor-shear/fossor-shear-471.flac",
+      "picked": "2026-12-24",
+      "use": "Fossor: demolition shear cutting",
+      "notes": "Shipped in Vehicles 0.176.0 (slice fossor-s7)."
+    },
+    {
+      "candidate": "fossor-bucket-grab/fossor-bucket-grab-473.flac",
+      "picked": "2026-12-24",
+      "use": "Fossor: bucket lifting something loose",
+      "notes": "Shipped in Vehicles 0.176.0 (slice fossor-s7)."
+    },
+    {
+      "candidate": "n41-breaker/n41-breaker-412.flac",
+      "picked": "2026-12-24",
+      "use": "Fossor: rock breaker hammering, take A",
+      "notes": "Shipped in Vehicles 0.176.0 (slice fossor-s7)."
+    },
+    {
+      "candidate": "n41-breaker/n41-breaker-414.flac",
+      "picked": "2026-12-24",
+      "use": "Fossor: rock breaker hammering, take B",
+      "notes": "Shipped in Vehicles 0.176.0 (slice fossor-s7)."
+    },
+    {
+      "candidate": "n41-breaker/n41-breaker-411.flac",
+      "picked": "2026-12-24",
+      "use": "Fossor: rock breaker hammering, take C",
+      "notes": "Shipped in Vehicles 0.176.0 (slice fossor-s7)."
+    },
+    {
+      "candidate": "n41-grapple/n41-grapple-411.flac",
+      "picked": "2026-12-24",
+      "use": "Fossor: grapple closing on something loose",
+      "notes": "Shipped in Vehicles 0.176.0 (slice fossor-s7)."
     }
   ],
   "runners_up": [

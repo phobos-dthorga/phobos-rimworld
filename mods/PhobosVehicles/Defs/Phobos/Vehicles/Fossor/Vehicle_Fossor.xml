@@ -333,14 +333,27 @@
         <emptyKilograms>21300</emptyKilograms>
         <ratedKilowatts>117</ratedKilowatts>
       </li>
-      <!-- While it digs, the pump growls under its rams (the tipper's pump sound, the same physical thing). A digging sound of its own is still to be
-           made (docs/development/vehicle-excavator.md, F1 as built). -->
+      <li Class="Phobos.VehicleSystems.PhobosEngineSoundExtension">
+        <idleSound>PhobosVehicles_FossorEngineIdle</idleSound>
+        <loadSound>PhobosVehicles_FossorEngineLoad</loadSound>
+      </li>
+      <!-- Its work (Sounds_Fossor.xml): each tool on its ground (the buckets share Dig), the house turning, loose things lifted, the coupler's lock.
+           While it digs or its house turns, the pump growls under its rams (the tipper's pump sound, the same physical thing). -->
       <li Class="Phobos.VehicleSystems.PhobosVehicleSoundsExtension">
         <sounds>
+          <li><key>Dig</key><sound>PhobosVehicles_FossorDig</sound></li>
+          <li><key>DigRipping</key><sound>PhobosVehicles_FossorRipper</sound></li>
+          <li><key>DigShearing</key><sound>PhobosVehicles_FossorShear</sound></li>
+          <li><key>DigBreaking</key><sound>PhobosVehicles_FossorBreaker</sound></li>
+          <li><key>Slew</key><sound>PhobosVehicles_FossorSlew</sound></li>
+          <li><key>Grab</key><sound>PhobosVehicles_FossorBucketGrab</sound></li>
+          <li><key>GrabGrappling</key><sound>PhobosVehicles_FossorGrappleGrab</sound></li>
+          <li><key>Coupler</key><sound>PhobosVehicles_FossorCoupler</sound></li>
           <li><key>Hydraulics</key><sound>PhobosVehicles_HydraulicPump</sound></li>
         </sounds>
         <hydraulicLoops>
           <li>Dig</li>
+          <li>Slew</li>
         </hydraulicLoops>
       </li>
     </modExtensions>
@@ -539,6 +552,29 @@
         <gradeControlNode>GradeControl</gradeControlNode>
       </li>
     </comps>
+    <!-- Its own voice in place of the inherited draft blips; the engine loops are played by D'thorga Framework from the extension above. -->
+    <soundOneShotsOnEvent Inherit="False">
+      <li>
+        <key>IgnitionOn</key>
+        <value>PhobosVehicles_FossorEngineStart</value>
+      </li>
+      <li>
+        <key>IgnitionOff</key>
+        <value>PhobosVehicles_FossorEngineStop</value>
+      </li>
+      <li>
+        <key>PawnEntered</key>
+        <value>PhobosVehicles_FossorDoor</value>
+      </li>
+      <li>
+        <key>PawnExited</key>
+        <value>PhobosVehicles_FossorDoor</value>
+      </li>
+      <li>
+        <key>OutOfFuel</key>
+        <value>PhobosVehicles_FossorSputter</value>
+      </li>
+    </soundOneShotsOnEvent>
   </Vehicles.VehicleDef>
 
   <Vehicles.VehicleBuildDef ParentName="VehicleBaseBuildable">

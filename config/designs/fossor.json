@@ -50,7 +50,7 @@
       "state": "firm",
       "go": {"date": "2026-12-20", "words": "Yes, propose it (its own session; it asks your go before generating)"},
       "after": ["fossor-s1"],
-      "waits": ["the owner's go before generating sounds, as they may be playing"]
+      "built": [{"mod": "D'thorga Framework", "version": "0.882.0"}, {"mod": "D'thorga Vehicles", "version": "0.176.0"}]
     },
     {
       "id": "fossor-s5",

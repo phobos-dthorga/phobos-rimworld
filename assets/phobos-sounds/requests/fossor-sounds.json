@@ -1,0 +1,206 @@
+[
+  {
+    "name": "fossor-start",
+    "title": "Fossor: engine starting",
+    "engine": "sa3-sfx",
+    "seconds": 6,
+    "seeds": [
+      471,
+      472,
+      473,
+      474
+    ],
+    "prompt": "Starting an excavator's four-cylinder turbo diesel engine with a hydraulic pump whining softly on it, deep and governed: the starter motor cranks briefly, the engine catches and settles into a steady low idle. Outdoors, close. No voices, no music. Length: 6 seconds",
+    "art_plan": {
+      "group": "fossor",
+      "item": "Fossor: engine starting",
+      "why": "Slice fossor-s7 (docs/development/vehicle-excavator.md); the owner, 20 Dec 2026: \"Yes, propose it (its own session; it asks your go before generating)\""
+    }
+  },
+  {
+    "name": "fossor-idle",
+    "title": "Fossor: engine idling (loop)",
+    "engine": "sa3-sfx",
+    "seconds": 8,
+    "seeds": [
+      471,
+      472,
+      473,
+      474
+    ],
+    "loop": true,
+    "prompt": "An excavator's four-cylinder turbo diesel engine with a hydraulic pump whining softly on it, deep and governed, idling steadily, a low even throb, unchanging, no revving, continuous. Outdoors, a few metres away. No voices, no music. Length: 8 seconds",
+    "art_plan": {
+      "group": "fossor",
+      "item": "Fossor: engine idling (loop)",
+      "why": "Slice fossor-s7 (docs/development/vehicle-excavator.md); the owner, 20 Dec 2026: \"Yes, propose it (its own session; it asks your go before generating)\""
+    }
+  },
+  {
+    "name": "fossor-load",
+    "title": "Fossor: engine working (loop)",
+    "engine": "sa3-sfx",
+    "seconds": 8,
+    "seeds": [
+      471,
+      472,
+      473,
+      474
+    ],
+    "loop": true,
+    "prompt": "An excavator's four-cylinder turbo diesel engine with a hydraulic pump whining softly on it, deep and governed, held at one steady working speed under heavy load, a full low growl with a hydraulic hum over it, even and unchanging, no gear changes, continuous. Outdoors, a few metres away. No voices, no music. Length: 8 seconds",
+    "art_plan": {
+      "group": "fossor",
+      "item": "Fossor: engine working (loop)",
+      "why": "Slice fossor-s7 (docs/development/vehicle-excavator.md); the owner, 20 Dec 2026: \"Yes, propose it (its own session; it asks your go before generating)\""
+    }
+  },
+  {
+    "name": "fossor-stop",
+    "title": "Fossor: engine stopping",
+    "engine": "sa3-sfx",
+    "seconds": 5,
+    "seeds": [
+      471,
+      472,
+      473,
+      474
+    ],
+    "prompt": "Shutting off an excavator's four-cylinder turbo diesel engine with a hydraulic pump whining softly on it, deep and governed: the steady idle drops, the engine shudders once and stops, and hydraulic pressure sighs away. Outdoors, close. No voices, no music. Length: 5 seconds",
+    "art_plan": {
+      "group": "fossor",
+      "item": "Fossor: engine stopping",
+      "why": "Slice fossor-s7 (docs/development/vehicle-excavator.md); the owner, 20 Dec 2026: \"Yes, propose it (its own session; it asks your go before generating)\""
+    }
+  },
+  {
+    "name": "fossor-door",
+    "title": "Fossor: cab door",
+    "engine": "sa3-sfx",
+    "seconds": 3,
+    "seeds": [
+      471,
+      472,
+      473,
+      474
+    ],
+    "prompt": "The light steel and glass door of an excavator cab swung open and shut firmly once: a latch click, a rattle of glass and a solid clack. Close, outdoors. Low and warm, no ringing metal, no echo, nothing shrill. No voices, no music. Length: 3 seconds",
+    "art_plan": {
+      "group": "fossor",
+      "item": "Fossor: cab door",
+      "why": "Slice fossor-s7 (docs/development/vehicle-excavator.md); the owner, 20 Dec 2026: \"Yes, propose it (its own session; it asks your go before generating)\" Worded after the owner's picks of 23 Dec 2026: they turned down ringing metal and harsh highs."
+    }
+  },
+  {
+    "name": "fossor-sputter",
+    "title": "Fossor: out of fuel",
+    "engine": "sa3-sfx",
+    "seconds": 5,
+    "seeds": [
+      471,
+      472,
+      473,
+      474
+    ],
+    "prompt": "An excavator's four-cylinder turbo diesel engine with a hydraulic pump whining softly on it, deep and governed, running out of fuel: it stumbles, hunts up and down, coughs, then dies. Outdoors, close. No voices, no music. Length: 5 seconds",
+    "art_plan": {
+      "group": "fossor",
+      "item": "Fossor: out of fuel",
+      "why": "Slice fossor-s7 (docs/development/vehicle-excavator.md); the owner, 20 Dec 2026: \"Yes, propose it (its own session; it asks your go before generating)\""
+    }
+  },
+  {
+    "name": "fossor-dig",
+    "title": "Fossor: bucket digging (loop)",
+    "engine": "sa3-sfx",
+    "seconds": 9,
+    "seeds": [
+      471,
+      472,
+      473,
+      474
+    ],
+    "loop": true,
+    "prompt": "A big steel bucket digging slowly and without pause through earth and small stones: a steady heavy scrape, soil crumbling and gravel pouring, one even level, low and dull, continuous. Outdoors, a few metres away. Low and warm, no ringing metal, no echo, nothing shrill. No voices, no music. Length: 9 seconds",
+    "art_plan": {
+      "group": "fossor",
+      "item": "Fossor: bucket digging (loop)",
+      "why": "Slice fossor-s7 (docs/development/vehicle-excavator.md); the owner, 20 Dec 2026: \"Yes, propose it (its own session; it asks your go before generating)\" Worded after the owner's picks of 23 Dec 2026: they turned down ringing metal and harsh highs."
+    }
+  },
+  {
+    "name": "fossor-slew",
+    "title": "Fossor: house turning (loop)",
+    "engine": "sa3-sfx",
+    "seconds": 8,
+    "seeds": [
+      471,
+      472,
+      473,
+      474
+    ],
+    "loop": true,
+    "prompt": "A hydraulic slewing motor turning a heavy machine smoothly: a soft steady low whirr with a faint gear rumble, one even level, no start and no stop, continuous. Gentle, a few metres away. Low and warm, no ringing metal, no echo, nothing shrill. No voices, no music. Length: 8 seconds",
+    "art_plan": {
+      "group": "fossor",
+      "item": "Fossor: house turning (loop)",
+      "why": "Night 41's four were one-shots and all clipped. Slice fossor-s7 (docs/development/vehicle-excavator.md); the owner, 20 Dec 2026: \"Yes, propose it (its own session; it asks your go before generating)\" Worded after the owner's picks of 23 Dec 2026: they turned down ringing metal and harsh highs."
+    }
+  },
+  {
+    "name": "fossor-ripper",
+    "title": "Fossor: ripper in stony ground (loop)",
+    "engine": "sa3-sfx",
+    "seconds": 9,
+    "seeds": [
+      471,
+      472,
+      473,
+      474
+    ],
+    "loop": true,
+    "prompt": "Hard stony ground being torn slowly and without pause by a steel tooth: a deep steady grinding rumble with small stones cracking all the time, one even level, no silences, continuous. Low and dull, a few metres away. Low and warm, no ringing metal, no echo, nothing shrill. No voices, no music. Length: 9 seconds",
+    "art_plan": {
+      "group": "fossor",
+      "item": "Fossor: ripper in stony ground (loop)",
+      "why": "Night 41's four all had gaps. Slice fossor-s7 (docs/development/vehicle-excavator.md); the owner, 20 Dec 2026: \"Yes, propose it (its own session; it asks your go before generating)\" Worded after the owner's picks of 23 Dec 2026: they turned down ringing metal and harsh highs."
+    }
+  },
+  {
+    "name": "fossor-shear",
+    "title": "Fossor: demolition shear (loop)",
+    "engine": "sa3-sfx",
+    "seconds": 9,
+    "seeds": [
+      471,
+      472,
+      473,
+      474
+    ],
+    "loop": true,
+    "prompt": "Large hydraulic jaws crushing concrete and thin steel slowly and without pause: a steady low hydraulic strain, concrete crumbling and metal creaking all the time, one even level, no silences, continuous. A few metres away. Low and warm, no ringing metal, no echo, nothing shrill. No voices, no music. Length: 9 seconds",
+    "art_plan": {
+      "group": "fossor",
+      "item": "Fossor: demolition shear (loop)",
+      "why": "Night 41's were single bites; this goes round while it works. Slice fossor-s7 (docs/development/vehicle-excavator.md); the owner, 20 Dec 2026: \"Yes, propose it (its own session; it asks your go before generating)\" Worded after the owner's picks of 23 Dec 2026: they turned down ringing metal and harsh highs."
+    }
+  },
+  {
+    "name": "fossor-bucket-grab",
+    "title": "Fossor: bucket scooping loose rock",
+    "engine": "sa3-sfx",
+    "seconds": 5,
+    "seeds": [
+      471,
+      472,
+      473,
+      474
+    ],
+    "prompt": "A big steel bucket scooping up loose rock once: a gritty scrape, stones tumbling in, then a short rattle as it lifts. Soft and distant, well below full volume. Outdoors. Low and warm, no ringing metal, no echo, nothing shrill. No voices, no music. Length: 5 seconds",
+    "art_plan": {
+      "group": "fossor",
+      "item": "Fossor: bucket scooping loose rock",
+      "why": "Night 41's four all clipped. Slice fossor-s7 (docs/development/vehicle-excavator.md); the owner, 20 Dec 2026: \"Yes, propose it (its own session; it asks your go before generating)\" Worded after the owner's picks of 23 Dec 2026: they turned down ringing metal and harsh highs."
+    }
+  }
+]
