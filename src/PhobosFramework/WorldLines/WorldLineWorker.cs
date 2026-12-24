@@ -18,14 +18,25 @@ public class WorldLineWorker
 
     public PhobosWorldLineDef Kind => Net.Kind;
 
+    /// <summary>Whether it is spoken of at all yet (Framework 0.894.0): while it is not, and none is planned or stands, homes and caravans have no button for it. A pipe waits for the first pump. Asked every
+    /// frame while a home or a caravan is selected.</summary>
+    public virtual bool Offered => true;
+
     /// <summary>Why a line cannot be planned from this tile now, in the player's words, or null. Asked while a caravan or a home is selected.</summary>
     public virtual string? PlanRefusal(PlanetTile from) => null;
 
     /// <summary>What else to tell the player of a route before it is planned.</summary>
     public virtual IEnumerable<string> RouteNotes(WorldLineFigures figures) => Enumerable.Empty<string>();
 
+    /// <summary>What a route takes laid with one thing, and what it would be worth (Framework 0.894.0); null for the kit's own words, which say what it takes.</summary>
+    public virtual string? MaterialText(PhobosWorldLineMaterialDef material, WorldLineFigures figures) => null;
+
     /// <summary>A caravan has laid, mended, gone over or taken down a stretch; it is changed already. The caravan is null for a developer's click.</summary>
     public virtual void Worked(WorldStretch stretch, LineWorkKind kind, Caravan? caravan) { }
+
+    /// <summary>A stretch has just come down, and the letter about it is being written (Framework 0.894.0): another title for it and what to add to it, or nulls. What else comes of it is done here.
+    /// <paramref name="worst"/> is a developer's click, asking for the worst that can.</summary>
+    public virtual (string? Title, string? Text) WhatElse(WorldStretch stretch, Settlement? cutBy, bool worst) => (null, null);
 
     /// <summary>A stretch has come down, by itself or cut by this town's people.</summary>
     public virtual void Fell(WorldStretch stretch, Settlement? cutBy) { }
@@ -61,6 +72,9 @@ public sealed class WorldLineNet : WorldLineNet<WorldStretch>, IExposable
 
     public WorldLineWorker Worker => DefWorkers.Made(ref worker, Kind.workerClass, typeof(WorldLineWorker), this, static (made, net) => made.Net = net);
 
+    /// <summary>Whether homes and caravans have its buttons.</summary>
+    public bool Offered => InUse || OthersCode.Ask(Kind, () => Worker.Offered, false);
+
     /// <summary>Why a line cannot be planned from here now, or null.</summary>
     public string? PlanRefusal(PlanetTile from) =>
         Kind.Wants is { } project ? Texts.Of("Research", project.LabelCap.Named("PROJECT")) : OthersCode.Ask(Kind, () => Worker.PlanRefusal(from), null);
@@ -78,6 +92,12 @@ public sealed class WorldLineNet : WorldLineNet<WorldStretch>, IExposable
         OthersCode.Run(Kind, () => Worker.Fell(stretch, cutBy));
         Note(cutBy == null ? "fell" : "cut", WorldPlaces.Describe(stretch.a));
     }
+
+    protected override (string? Title, string? Text) WhatElse(WorldStretch stretch, Settlement? cutBy, bool worst) =>
+        OthersCode.Ask<(string?, string?)>(Kind, () => Worker.WhatElse(stretch, cutBy, worst), (null, null));
+
+    protected override string MaterialText(PhobosWorldLineMaterialDef material, WorldLineFigures figures) =>
+        OthersCode.Ask(Kind, () => Worker.MaterialText(material, figures), null) ?? base.MaterialText(material, figures);
 
     protected override IEnumerable<string> RouteNotes(WorldLineFigures figures) => OthersCode.Ask(Kind, () => Worker.RouteNotes(figures).ToList(), new List<string>());
 

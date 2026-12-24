@@ -56,6 +56,8 @@
   <PhobosLines_Fell>Your {LINE} has broken {PLACE}. It is of no use beyond there until it is mended.\n\nSend a caravan with {COST}, select it on the world map and choose "Mend the {LINE}".</PhobosLines_Fell>
   <PhobosLines_CutLabel>{LINECAP} cut</PhobosLines_CutLabel>
   <PhobosLines_WasCut>People from {TOWN} ({FACTION}) have cut your {LINE} {PLACE}. It is of no use beyond there until it is mended.\n\nSend a caravan with {COST}, select it on the world map and choose "Mend the {LINE}". What keeps farther from them is left alone.</PhobosLines_WasCut>
+  <PhobosLines_FireHome>The fire has reached {HOME}.</PhobosLines_FireHome>
+  <PhobosLines_FireRained>At {HOME} the rain put it out.</PhobosLines_FireRained>
   <PhobosLines_AlertFallen>{LINE}, {PLACE}</PhobosLines_AlertFallen>
 
   <!-- The window. -->

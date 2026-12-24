@@ -22,6 +22,14 @@ public static class PowerLineDebugActions
         else Say("No line stands.");
     }
 
+    [DebugAction(DebugCategory.Name, "World lines: burst a full pipe, and have it burn if it can", allowedGameStates = AllowedGameStates.Playing)]
+    public static void Burst()
+    {
+        if ((WorldComponent_PhobosWorldLines.Current?.Nets ?? new List<WorldLineNet>()).SelectMany(static net => net.All.Where(static stretch => stretch.Live && stretch is PipeStretch).Select(stretch => (net, stretch)))
+            .TryRandomElement(out (WorldLineNet Net, WorldStretch Stretch) one)) one.Net.Fall(one.Stretch, worst: true);
+        else Say("No pipe stands.");
+    }
+
     static void Say(string text) => Messages.Message(text, MessageTypeDefOf.TaskCompletion, historical: false);
 
     [DebugAction(DebugCategory.Name, "Power lines: finish every planned line and mend every fallen one", allowedGameStates = AllowedGameStates.Playing)]

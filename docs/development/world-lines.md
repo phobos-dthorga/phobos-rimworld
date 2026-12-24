@@ -1,6 +1,6 @@
 # World lines: one kit for everything laid across the world map (22 Dec 2026)
 
-**Status:** slices 1 and 2 are built. Slice 1 (Framework 0.849.0) is the crews' half of the kit, with a caravan's machines helping; slice 2 (Framework 0.853.0) is the rest of it, open to other modders. Slices 3 to 5 are designs and wait for a go; the owner has answered their cards.
+**Status:** slices 1 to 3 are built. Slice 1 (Framework 0.849.0) is the crews' half of the kit, with a caravan's machines helping; slice 2 (0.853.0) is the rest of it, open to other modders; slice 3 (0.894.0) is fuel and water lines. Slices 4 and 5 have the owner's go of 24 Dec 2026.
 
 **Where it came from:** the owner, 22 Dec 2026, after an Osprey caravan laid a power line across the map by itself ("very surprised and happy"), asked for three things:
 
@@ -88,15 +88,33 @@ The owner's go is of 22 Dec 2026: "build slice wl-s2 of world lines: the second 
 - **A text of the line's own wins over the kit's**, by one short name each, so that a line speaks for itself where it matters and nowhere else.
 - **Land only, and no leave asked of towns.** Routes over water come with slice 4. Asking a town for leave stays the power lines' own until another line wants it.
 
-## The next slices
+## Slice 3 as built: fuel lines and water lines (Framework 0.894.0)
 
-### Slice 3: fuel lines
+The owner's go is of 24 Dec 2026, for slices 3 to 5: "I want you to go through, `wl-s3`, towards, `wl-s5`, sequentially, if need be."
 
 | Row | What |
 | --- | --- |
 | **WL13** | **It carries chemfuel and water** [O], card of 22 Dec 2026: "The rest can come later ^ ^". A pipe between two homes, or from a far well to one, with a pump at the sending end that wants power. What arrives falls with length unless there are pumps on the way |
 | **WL14** | Digging matters more: the pipe is buried, so a Fossor or a drill rig is worth more than a helicopter |
 | **WL15** | A cut pipe leaks and can burn. In RimWorld that is part of the game and needs no setting (the owner's rule of 16 Dec 2026) |
+
+### What was chosen on the way [A]
+
+- **Two lines, a pipe for each.** The fuel line is in the Framework, the water line only with Dubs Bad Hygiene, whose litres it carries. One worker, `WorldPipeWorker`, serves both and any pipe a modder writes.
+- **How far, how much.** By the Hazen-Williams formula the flow goes with length to the power of -0.54. One tile carries 1,500 chemfuel or 6,000 L a day (authored). Hills are left out.
+- **Pumps on the way** are a second kind of pipe, one at every fifth tile. The pump that sends powers them: no wire is laid beside the pipe (a simplification).
+- **A pipe is filled first**: 8 chemfuel or 40 L a tile. Nothing is lost on the way, and a note in play checks that each hour.
+- **What feeds a pump**: haulers and the game's own fuel tank; Rimefeller's pipeline; D'thorga Chemistry's chemfuel pipes; Dubs' plumbing. Vanilla Chemfuel Expanded's pipes can fill a pump and cannot take from one [C]. With no pipes at the far end, chemfuel is set out round the pump and nowhere farther.
+- **Contaminated water is never sent.**
+- **A broken stretch loses what it holds and half of what stands in its neighbours.** Fuel leaves puddles at the edge of a home where the pipe ends, costs 10 goodwill with a town within 3 tiles, and may burn: 15 in 100 broken by itself, 50 in 100 when cut. **That is a die** because the game holds nothing that says whether a leak meets a spark.
+- **Its button waits for the first pump**, so a player who never builds one sees nothing new on the world map.
+- **A far well** is, for now, any home of the colony's with a pump and a water tower. A well founded as a place of its own is a card, `wl-far-well`.
+
+**The four questions.** *Rare things:* an older or longer line breaks sooner, and an enemy's cut near a home is the one that brings fire. *Side by side:* the plan window shows both kinds of pipe with what each brings in a day. *Lasting traces:* puddles, burnt ground and lost goodwill. *Tie-ins:* Rimefeller, D'thorga Chemistry and Dubs Bad Hygiene, all optional.
+
+**Cost in play:** nothing without a pipe. With one, a search from each pump that takes, once a game hour.
+
+## The next slices
 
 ### Slice 4: undersea cables
 

@@ -156,6 +156,9 @@ public class BellWireWorker : WorldLineWorker
 | `Fell(stretch, cutBy)` | A tile has come down. `cutBy` is the town that cut it, or null |
 | `PlanRefusal(from)` | Why no line can be planned from this tile, in the player's words, or null. **Asked every frame while a home or a caravan is selected**, so keep it cheap |
 | `RouteNotes(figures)` | What else to say of a route before it is planned |
+| `MaterialText(material, figures)` | What a route takes laid with one thing, and what it would be worth; null for the kit's words (from 0.894.0) |
+| `WhatElse(stretch, cutBy, worst)` | A tile is coming down and its letter is being written: another title and what to add, or nulls (from 0.894.0) |
+| `Offered` | False while homes and caravans should have no button for it yet. **Asked every frame**, as above (from 0.894.0) |
 | `Tile(run)` | One figure for a standing line's card in the window, or null |
 
 **`Net` is your lines in the loaded world**, and `WorldComponent_PhobosWorldLines.Of(yourDef)` gives the same from anywhere:
@@ -171,6 +174,18 @@ What a worker keeps:
 - **One worker is made for each world, and nothing of it is saved.**
 - What a tile must remember goes in a `stretchClass` of yours. Call the base's `ExposeData`, and give your keys names of your own.
 - If your code throws, the log names your Def once, your code rests until a save is loaded, and the line stays.
+
+## A pipe of your own (from Framework 0.894.0)
+
+**A pipe needs no code.** Our fuel line is all XML: copy `Common/Defs/Phobos/Framework/FuelLines.xml` from the Framework's folder. It takes:
+
+1. `WorldPipeWorker` as the line's `workerClass`, and `PipeStretch` as its `stretchClass`.
+2. `PhobosWorldPipe` among its `modExtensions`: `perDayAtOneTile`, `heldPerTile`, and what comes of a break (`spill`, `fireChance`, `fireChanceCut`, `goodwill`).
+3. A building with `CompProperties_PhobosLinePump`, which names the `line`. It needs power, and a `tank` or the game's own fuel tank.
+4. A `PipeAmount` text, which gives your numbers their unit.
+
+- A material's part is **a pump on the way**.
+- `networks` are the pipes at home it joins, by name: `Rimefeller:chemfuel`, `DubsBadHygiene:water`, or one of yours, registered with `PlantNetworks.Register`.
 
 ## Texts of your own
 
@@ -211,6 +226,7 @@ Defs and their fields, and the classes in this table.
 | `WorldLineNet`, `WorldLineNet<TStretch>`, `IWorldLineNet` | The lines of one kind: kept, planned, worn and worked on |
 | `WorldStretch`, `WorldLineRun<TStretch>`, `LineJob`, `LineWorkKind` | A tile's worth of line; a whole line as a list shows it; a caravan at work, and at what |
 | `WorldLineFigures`, `WorldLineRoutes`, `WorldLinePlanner` | What a route takes; where one can go; choosing it on the world map |
+| `WorldPipeWorker`, `PipeStretch`, `PhobosWorldPipe`, `CompProperties_PhobosLinePump` | A pipe and its pumps, in XML (from 0.894.0) |
 | `WorldLineTexts`, `WorldLineTile`, `WorldLineCards`, `WorldLineButtons` | Its words, a figure on its card, the cards and the buttons |
 | `WorldComponent_PhobosWorldLines`, `WorldLineNets` | Your lines in the loaded world; whose lines are drawn |
 | `CaravanMachines`, `LineMachine` | A machine of yours that helps a caravan along any line: say so once at start-up with `CaravanMachines.Register` |

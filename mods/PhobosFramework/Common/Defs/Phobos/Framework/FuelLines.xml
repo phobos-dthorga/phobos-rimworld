@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Fuel lines across the world map (Framework 0.894.0; docs/development/world-lines.md, WL13 to WL15): chemfuel through a buried steel pipe, with a pump at each end. The water line beside it needs Dubs Bad
+       Hygiene and is in Mods/DubsBadHygiene. How the flow falls with length is Hazen and Williams' formula (Rules/PipeLineRule.cs); how much one tile carries, and every price, time and chance, is authored. -->
+  <Phobos.Framework.WorldLines.PhobosWorldLineDef>
+    <defName>PhobosFramework_FuelLine</defName>
+    <label>fuel line</label>
+    <description>A buried steel pipe that carries chemfuel from tile to tile across the country.</description>
+    <texts>PhobosFuelLine_</texts>
+    <workerClass>Phobos.Framework.WorldLines.WorldPipeWorker</workerClass>
+    <stretchClass>Phobos.Framework.WorldLines.PipeStretch</stretchClass>
+    <researchPrerequisites><li>BiofuelRefining</li></researchPrerequisites>
+    <!-- More work than a power line, and half of it digging: a Fossor or a drill rig is worth more here than a helicopter. -->
+    <layHours>26</layHours>
+    <mendHours>7</mendHours>
+    <tendHours>1.5</tendHours>
+    <takeDownHours>14</takeDownHours>
+    <layShares><carry>0.3</carry><dig>0.5</dig><raise>0.2</raise></layShares>
+    <mendShares><carry>0.3</carry><dig>0.5</dig><raise>0.2</raise></mendShares>
+    <takeDownShares><carry>0.3</carry><dig>0.6</dig><raise>0.1</raise></takeDownShares>
+    <mendCost><Steel>20</Steel></mendCost>
+    <takeDownReturns>0.6</takeDownReturns>
+    <!-- Underground, no storm reaches it: rust brings it down, well under half as often as wire on poles. -->
+    <fallChancePerDay>0.00015</fallChancePerDay>
+    <cutEveryDays>45</cutEveryDays>
+    <enemyTiles>4</enemyTiles>
+    <pictures>
+      <window>Phobos/Framework/UI/PipeLines/FuelLines</window>
+      <plan>Phobos/Framework/UI/PipeLines/PlanFuelLine</plan>
+      <lay>Phobos/Framework/UI/PipeLines/LayFuelLine</lay>
+      <mend>Phobos/Framework/UI/PipeLines/MendFuelLine</mend>
+      <tend>Phobos/Framework/UI/PipeLines/TendFuelLine</tend>
+      <takeDown>Phobos/Framework/UI/PipeLines/TakeUpFuelLine</takeDown>
+      <stop>Phobos/Framework/UI/PipeLines/StopFuelLine</stop>
+    </pictures>
+    <look>
+      <texture>Phobos/Framework/World/PipeLine</texture>
+      <plannedTexture>Phobos/Framework/World/PipeLinePlanned</plannedTexture>
+      <standing>(0.93, 0.62, 0.30, 0.95)</standing>
+    </look>
+    <modExtensions>
+      <li Class="Phobos.Framework.WorldLines.PhobosWorldPipe">
+        <perDayAtOneTile>1500</perDayAtOneTile>
+        <heldPerTile>8</heldPerTile>
+        <spill>Filth_Fuel</spill>
+        <spillSpots>5</spillSpots>
+        <fireChance>0.15</fireChance>
+        <fireChanceCut>0.5</fireChanceCut>
+        <fireSpots>4</fireSpots>
+        <fireSize>0.6</fireSize>
+        <goodwill>-10</goodwill>
+        <goodwillEvent>PhobosFramework_FuelLineLeak</goodwillEvent>
+      </li>
+    </modExtensions>
+  </Phobos.Framework.WorldLines.PhobosWorldLineDef>
+
+  <Phobos.Framework.WorldLines.PhobosWorldLineMaterialDef>
+    <defName>PhobosFramework_FuelPipeSteel</defName>
+    <label>steel pipe</label>
+    <description>Welded steel pipe in a trench. The pump at the sending end does all the work.</description>
+    <line>PhobosFramework_FuelLine</line>
+    <order>0</order>
+    <cost><Steel>80</Steel></cost>
+  </Phobos.Framework.WorldLines.PhobosWorldLineMaterialDef>
+  <Phobos.Framework.WorldLines.PhobosWorldLineMaterialDef>
+    <defName>PhobosFramework_FuelPipePumped</defName>
+    <label>steel pipe with pumps on the way</label>
+    <description>The same pipe with a small pump at every fifth tile, so that a long line brings nearly as much as a short one. The pump at the sending end powers them all.</description>
+    <line>PhobosFramework_FuelLine</line>
+    <order>10</order>
+    <cost><Steel>80</Steel></cost>
+    <partCost><Steel>60</Steel><ComponentIndustrial>2</ComponentIndustrial></partCost>
+    <partEvery>5</partEvery>
+  </Phobos.Framework.WorldLines.PhobosWorldLineMaterialDef>
+
+  <HistoryEventDef>
+    <defName>PhobosFramework_FuelLineLeak</defName>
+    <label>fuel spilled from a broken line</label>
+  </HistoryEventDef>
+
+  <!-- What the pumps of every pipe share. The picture is the game's own moisture pump until theirs is chosen. -->
+  <ThingDef Name="PhobosFramework_LinePumpBase" ParentName="BuildingBase" Abstract="True">
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Misc/MoisturePump</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shadowData><volume>(0.58, 0.35, 0.25)</volume><offset>(0,0,-0.1)</offset></shadowData>
+      <damageData><rect>(0.2,0.2,0.6,0.6)</rect></damageData>
+    </graphicData>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <rotatable>true</rotatable>
+    <leaveResourcesWhenKilled>true</leaveResourcesWhenKilled>
+    <designationCategory>PhobosDthorga</designationCategory>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>4000</WorkToBuild>
+      <Mass>60</Mass>
+      <Flammability>0.5</Flammability>
+      <Beauty>-8</Beauty>
+    </statBases>
+    <costList><Steel>120</Steel><ComponentIndustrial>3</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <building><destroySound>BuildingDestroyed_Metal_Small</destroySound></building>
+    <constructEffect>ConstructMetal</constructEffect>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>50</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosFramework_LinePumpBase">
+    <defName>PhobosFramework_FuelLinePump</defName>
+    <label>fuel line pump</label>
+    <description>The end of a fuel line at home. It either sends your chemfuel out along the line or takes in what arrives.\n\nPlan a line from it on the world map, and send a caravan with steel to lay it. Each end needs a pump. Haulers fill the one that sends. If it stands on a pipe that carries chemfuel, it draws on that by itself.</description>
+    <uiOrder>2061</uiOrder>
+    <researchPrerequisites><li>BiofuelRefining</li></researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Refuelable">
+        <fuelLabel>Chemfuel</fuelLabel>
+        <fuelFilter><thingDefs><li>Chemfuel</li></thingDefs></fuelFilter>
+        <fuelCapacity>250</fuelCapacity>
+        <autoRefuelPercent>0.5</autoRefuelPercent>
+        <initialFuelPercent>0</initialFuelPercent>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <targetFuelLevelConfigurable>false</targetFuelLevelConfigurable>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
+        <drawFuelGaugeInMap>false</drawFuelGaugeInMap>
+        <canEjectFuel>true</canEjectFuel>
+      </li>
+      <li Class="Phobos.Framework.WorldLines.CompProperties_PhobosLinePump">
+        <line>PhobosFramework_FuelLine</line>
+        <networks><li>Rimefeller:chemfuel</li></networks>
+        <pipedGood>PhobosLiquid_Chemfuel</pipedGood>
+        <kilogramsPerUnit>0.8</kilogramsPerUnit>
+        <idleWatts>50</idleWatts>
+        <sendWatts>400</sendWatts>
+        <onTheWayWatts>200</onTheWayWatts>
+        <modeIcon>Phobos/Framework/UI/PipeLines/FuelPumpMode</modeIcon>
+        <keepIcon>Phobos/Framework/UI/PipeLines/FuelPumpKeep</keepIcon>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

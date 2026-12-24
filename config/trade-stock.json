@@ -202,6 +202,28 @@
       ],
       "note": "by its trade tag VehicleParts, as the vehicles' engine parts (Framework 0.722.0; owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml); our merchants by the same tag (slice 5, card ts-merchants)"
     },
+    "PhobosFramework_FuelLinePump": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag VehicleParts, as the line transformer beside it (Framework 0.894.0, wl-s3)"
+    },
+    "PhobosFramework_WaterLinePump": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag VehicleParts, as the line transformer; only with Dubs Bad Hygiene (Framework 0.894.0, wl-s3)"
+    },
     "PhobosFramework_LineTransformer": {
       "sellers": [
         "Base_Outlander_Standard",

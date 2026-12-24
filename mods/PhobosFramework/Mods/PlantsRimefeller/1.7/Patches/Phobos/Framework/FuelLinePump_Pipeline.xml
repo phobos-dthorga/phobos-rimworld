@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The fuel line's pump on Rimefeller's oil pipeline (Framework 0.894.0; docs/development/world-lines.md, WL13), loaded only with Rimefeller: Rimefeller's own pipe part, so that its pipes join through the
+       pump and the pump draws on, and gives to, the pipeline's chemfuel tanks. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosFramework_FuelLinePump"]/comps</xpath>
+    <value>
+      <li Class="Rimefeller.CompProperties_Pipe" />
+    </value>
+  </Operation>
+</Patch>

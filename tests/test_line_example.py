@@ -30,9 +30,15 @@ def blanks(text):
     return set(re.findall(r'\{(\w+)\}', text))
 
 
-KIT_CODE = '\n'.join(path.read_text(encoding='utf-8') for path in sorted(KIT.glob('*.cs')))
+# A pipe and its pumps have texts of their own, in their own file: a power line shows none of them.
+PIPE_FILES = ('WorldPipes.cs', 'CompPhobosLinePump.cs')
+PIPE_CODE = '\n'.join((KIT / name).read_text(encoding='utf-8') for name in PIPE_FILES)
+KIT_CODE = '\n'.join(path.read_text(encoding='utf-8') for path in sorted(KIT.glob('*.cs')) if path.name not in PIPE_FILES)
 SHARED = keyed(KEYED_FOLDER / 'PhobosWorldLines.xml')
 POWER = keyed(KEYED_FOLDER / 'PhobosPowerLines.xml')
+PIPES = keyed(KEYED_FOLDER / 'PhobosPipeLines.xml')
+# Sentences that name no line at all, so every kind of line says them alike and a power line needs no copy.
+ANY_LINE = {'FireHome', 'FireRained'}
 
 
 def asked():
@@ -90,13 +96,23 @@ class TheTexts(unittest.TestCase):
         # The alert is for every line together, and asked for by its whole key.
         self.assertEqual({key.removeprefix('PhobosLines_') for key in SHARED}, names | {'Alert', 'AlertText'})
 
+    def test_pipes_have_every_text_they_ask_for_and_no_other(self):
+        names = set(re.findall(r'(?:Of\(|=> )"((?:Pipe|Pump)[A-Z]\w+)"', PIPE_CODE))
+        self.assertGreater(len(names), 25)
+        self.assertEqual({key.removeprefix('PhobosLines_') for key in PIPES if key.startswith('PhobosLines_')}, names)
+        self.assertEqual(set(PIPES) & set(SHARED), set())
+
+    def test_a_sentence_every_line_shares_names_no_line(self):
+        for name in ANY_LINE:
+            self.assertNotRegex(SHARED['PhobosLines_' + name], r'(?i)LINE|wire|pipe', name)
+
     def test_the_power_lines_have_their_own_for_all_they_show(self):
         """Without one, a power line would suddenly speak in the kit's words."""
-        self.assertEqual({name for name in asked() - XML_ONLY if 'PhobosLine_' + name not in POWER}, set())
+        self.assertEqual({name for name in asked() - XML_ONLY - ANY_LINE if 'PhobosLine_' + name not in POWER}, set())
 
     def test_a_text_asks_for_nothing_the_other_is_not_given(self):
         given = {'LINE', 'LINECAP'}
-        for name in asked() - XML_ONLY - {'TileWireTip', 'RouteWire'}:
+        for name in asked() - XML_ONLY - ANY_LINE - {'TileWireTip', 'RouteWire'}:
             self.assertEqual(blanks(SHARED['PhobosLines_' + name]) - given, blanks(POWER['PhobosLine_' + name]), name)
 
 

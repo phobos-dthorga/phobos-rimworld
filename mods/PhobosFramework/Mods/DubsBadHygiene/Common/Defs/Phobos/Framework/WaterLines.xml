@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Water lines across the world map (Framework 0.894.0; docs/development/world-lines.md, WL13), loaded only with Dubs Bad Hygiene, whose plumbing they join: litres from one home's water towers to another's.
+       Made as the fuel line is (Common/Defs/Phobos/Framework/FuelLines.xml); water never burns, and nobody minds a puddle of it. Every price, time and amount is authored. -->
+  <Phobos.Framework.WorldLines.PhobosWorldLineDef>
+    <defName>PhobosFramework_WaterLine</defName>
+    <label>water line</label>
+    <description>A buried steel pipe that carries water from tile to tile across the country.</description>
+    <texts>PhobosWaterLine_</texts>
+    <workerClass>Phobos.Framework.WorldLines.WorldPipeWorker</workerClass>
+    <stretchClass>Phobos.Framework.WorldLines.PipeStretch</stretchClass>
+    <researchPrerequisites><li>Electricity</li></researchPrerequisites>
+    <layHours>26</layHours>
+    <mendHours>7</mendHours>
+    <tendHours>1.5</tendHours>
+    <takeDownHours>14</takeDownHours>
+    <layShares><carry>0.3</carry><dig>0.5</dig><raise>0.2</raise></layShares>
+    <mendShares><carry>0.3</carry><dig>0.5</dig><raise>0.2</raise></mendShares>
+    <takeDownShares><carry>0.3</carry><dig>0.6</dig><raise>0.1</raise></takeDownShares>
+    <mendCost><Steel>20</Steel></mendCost>
+    <takeDownReturns>0.6</takeDownReturns>
+    <fallChancePerDay>0.00015</fallChancePerDay>
+    <cutEveryDays>45</cutEveryDays>
+    <enemyTiles>4</enemyTiles>
+    <pictures>
+      <window>Phobos/Framework/UI/PipeLines/WaterLines</window>
+      <plan>Phobos/Framework/UI/PipeLines/PlanWaterLine</plan>
+      <lay>Phobos/Framework/UI/PipeLines/LayWaterLine</lay>
+      <mend>Phobos/Framework/UI/PipeLines/MendWaterLine</mend>
+      <tend>Phobos/Framework/UI/PipeLines/TendWaterLine</tend>
+      <takeDown>Phobos/Framework/UI/PipeLines/TakeUpWaterLine</takeDown>
+      <stop>Phobos/Framework/UI/PipeLines/StopWaterLine</stop>
+    </pictures>
+    <look>
+      <texture>Phobos/Framework/World/PipeLine</texture>
+      <plannedTexture>Phobos/Framework/World/PipeLinePlanned</plannedTexture>
+      <standing>(0.38, 0.72, 0.95, 0.95)</standing>
+    </look>
+    <modExtensions>
+      <li Class="Phobos.Framework.WorldLines.PhobosWorldPipe">
+        <perDayAtOneTile>6000</perDayAtOneTile>
+        <heldPerTile>40</heldPerTile>
+      </li>
+    </modExtensions>
+  </Phobos.Framework.WorldLines.PhobosWorldLineDef>
+
+  <Phobos.Framework.WorldLines.PhobosWorldLineMaterialDef>
+    <defName>PhobosFramework_WaterPipeSteel</defName>
+    <label>steel pipe</label>
+    <description>Welded steel pipe in a trench. The pump at the sending end does all the work.</description>
+    <line>PhobosFramework_WaterLine</line>
+    <order>0</order>
+    <cost><Steel>80</Steel></cost>
+  </Phobos.Framework.WorldLines.PhobosWorldLineMaterialDef>
+  <Phobos.Framework.WorldLines.PhobosWorldLineMaterialDef>
+    <defName>PhobosFramework_WaterPipePumped</defName>
+    <label>steel pipe with pumps on the way</label>
+    <description>The same pipe with a small pump at every fifth tile, so that a long line brings nearly as much as a short one. The pump at the sending end powers them all.</description>
+    <line>PhobosFramework_WaterLine</line>
+    <order>10</order>
+    <cost><Steel>80</Steel></cost>
+    <partCost><Steel>60</Steel><ComponentIndustrial>2</ComponentIndustrial></partCost>
+    <partEvery>5</partEvery>
+  </Phobos.Framework.WorldLines.PhobosWorldLineMaterialDef>
+
+  <ThingDef ParentName="PhobosFramework_LinePumpBase">
+    <defName>PhobosFramework_WaterLinePump</defName>
+    <label>water line pump</label>
+    <description>The end of a water line at home. It either sends your water out along the line or takes in what arrives.\n\nPlan a line from it on the world map, and send a caravan with steel to lay it. Each end needs a pump, and plumbing with a water tower under the pump or against its side.</description>
+    <uiOrder>2062</uiOrder>
+    <researchPrerequisites><li>Electricity</li></researchPrerequisites>
+    <comps>
+      <li Class="Phobos.Framework.WorldLines.CompProperties_PhobosLinePump">
+        <line>PhobosFramework_WaterLine</line>
+        <tank>1000</tank>
+        <networks><li>DubsBadHygiene:water</li></networks>
+        <idleWatts>50</idleWatts>
+        <sendWatts>400</sendWatts>
+        <onTheWayWatts>200</onTheWayWatts>
+        <modeIcon>Phobos/Framework/UI/PipeLines/WaterPumpMode</modeIcon>
+        <keepIcon>Phobos/Framework/UI/PipeLines/WaterPumpKeep</keepIcon>
+      </li>
+      <li Class="Phobos.Framework.Hygiene.CompProperties_PhobosPipeUnderlay" />
+    </comps>
+  </ThingDef>
+</Defs>

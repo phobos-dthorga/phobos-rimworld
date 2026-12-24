@@ -1,0 +1,47 @@
+[
+ {
+  "name": "line-pumps",
+  "title": "The pumps at the ends of fuel and water lines (one cell each)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/PowerLines/LineTransformer.png",
+    "role": "our approved line transformer from the same game, seen from above: these two machines belong to its family; match its camera, outline weight, shading and finish only; do not draw the transformer"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosFramework_FuelLinePump and PhobosFramework_WaterLinePump, one cell each (docs/development/world-lines.md, WL13; Framework 0.894.0)",
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/PipeLines",
+   "size": "one cell each, 64 px in game at normal zoom; each is near 500 px here",
+   "why": "both are built and stand on the map, so in the game world and the paid route (assets/AGENTS.md); until picked they borrow the game's moisture pump by path, nothing of the game's shipped",
+   "note": "two on one sheet, to spend less; a script cuts them apart. Neither turns. Two tries",
+   "cut": "ai",
+   "sheet": [
+    2,
+    1
+   ],
+   "pieces": [
+    {
+     "name": "FuelLinePump",
+     "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/PipeLines/FuelLinePump.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "WaterLinePump",
+     "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/PipeLines/WaterLinePump.png",
+     "size": 128,
+     "square": true
+    }
+   ]
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate ORIGINAL game sprites of TWO SQUARE OBJECTS, each a single floor tile seen from straight above. Image 1 is our approved electrical machine from the same game: match its camera, outline weight, shading and finish only; draw completely different machines.\n\nLandscape canvas, plain pure white background, holding a SHEET OF 2 SEPARATE SQUARE OBJECTS in 2 equal columns in one row. Each object is a square, centred in its own column, fills about 80 percent of its width, and touches no other: wide clear white lies between them. Nothing joins them. LEFT: a small SQUARE PUMP seen from above: a square frame of worn grey steel, on it a ribbed cylindrical electric motor lying on its side, joined to a round snail-shaped pump casing painted faded orange, and one short thick steel pipe stub with a bolted ring flange that ends inside the frame. RIGHT: the same family of machine, turned the other way round so that the two differ at a glance: the ribbed motor, a larger round pump casing painted muted blue, a small round pressure vessel beside it with a domed top, and one short thick steel pipe stub with a bolted ring flange that ends inside the frame.\n\nMaterials: worn grey steel, darker steel, faded orange paint on the left, muted blue paint on the right, black rubber feet.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. Each must read at once when drawn only 64 pixels wide.\n\nNo liquid, spills, smoke, fire, glow, people, text, letters, numbers, logos, dials, gauges, screens, lamps, loose cables or tools. No floor, concrete, slab, grid lines, ground or shadow outside the objects, no perspective or tilt."
+ }
+]

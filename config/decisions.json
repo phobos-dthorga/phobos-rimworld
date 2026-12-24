@@ -75,6 +75,31 @@
    "why": "A mission is one errand to the player, and the taxi is already safe to do by itself",
    "from": "docs/development/aircraft-orders.md",
    "asked": "2026-12-24"
+  },
+  {
+   "id": "wl-far-well",
+   "question": "A fuel or water line joins two of your homes now. Should there also be a far well: a place with a pump and no home, that caravans build in stages as a power place is?",
+   "options": [
+    {
+     "id": "yes-both",
+     "label": "Yes, for water and for oil",
+     "detail": "Water from a river or lake tile; fuel only from a tile with oil, where a mod that has oil says there is some"
+    },
+    {
+     "id": "yes-water",
+     "label": "Yes, for water only",
+     "detail": "Smaller: a pump house beside water. Fuel still starts at a home"
+    },
+    {
+     "id": "no",
+     "label": "No, homes are enough",
+     "detail": "A small second home with a pump does the same"
+    }
+   ],
+   "lean": "yes-water",
+   "why": "The design speaks of a far well. Water needs no other mod and no map of its own, so nobody has to live there; oil needs each oil mod to be read",
+   "from": "docs/development/world-lines.md",
+   "asked": "2026-12-24"
   }
  ]
 }

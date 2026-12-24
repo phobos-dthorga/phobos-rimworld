@@ -4,6 +4,31 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.894.0] - 2026-12-24 - Draft
+
+Chemfuel and water by pipe between homes (slice wl-s3; docs/development/world-lines.md, WL13 to WL15; the owner's go of 24 Dec 2026). The figures and the
+words are agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **Fuel lines: pump chemfuel from one home to another**, day and night, through a buried pipe across the world map. Build a fuel line pump at each home,
+  plan the line from one, and send a caravan with steel to lay it. The longer it is, the less it brings in a day, and the window says how much first.
+- **Water lines, with Dubs Bad Hygiene**: the same from one home's water towers to another's. Contaminated water is never sent.
+- **Pipe with pumps on the way**, for long lines: it costs more, and brings as much over 50 tiles as over 5.
+- **Pumps join the pipes you have**: Rimefeller's pipeline, D'thorga Chemistry's chemfuel pipes, and Dubs Bad Hygiene's plumbing. Without any, haulers fill the
+  fuel pump at one end, and it sets chemfuel out beside itself at the other.
+- **A broken fuel line leaks and may burn.** At a home it leaves puddles of fuel at the edge of the map, and a town close by thinks less of you.
+- **Machines that dig help most here**, as half the work is the trench.
+
+### For modders
+
+- A pipe of your own needs no code: WorldPipeWorker, PipeStretch, PhobosWorldPipe and CompProperties_PhobosLinePump ([the guide](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/modding/world-lines.md)).
+- WorldLineWorker gains Offered, MaterialText and WhatElse, and IPlantNetwork gains Refusal; none need be overridden. PlantNetworks has "DubsBadHygiene:water".
+
+### Save compatibility
+
+- Safe to update mid-game. A save holds the new lines and pumps by name, so taking the Framework out later loses them, as it does power lines.
+
 ## [0.893.0] - 2026-12-24 - Draft
 
 An aircraft finds its own way to a strip (slice ao-s3; docs/development/aircraft-orders.md, AO2, on the owner's go of 24 Dec 2026). The words are

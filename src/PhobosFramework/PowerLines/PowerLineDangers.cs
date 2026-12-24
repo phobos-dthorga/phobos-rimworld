@@ -54,31 +54,13 @@ public static class PowerLineDangers
         var said = new List<string> { "PhobosLine_Fire".Translate(burnt.Count.Named("COUNT")).Resolve() };
 
         // At a home of ours where a burning stretch ends: the fire comes in from that side.
-        foreach (Map home in Find.Maps.Where(map => map.IsPlayerHome && !map.IsPocketMap && ends.Contains(map.Tile)))
-        {
-            PlanetTile from = burnt.First(one => one.Touches(home.Tile)).Other(home.Tile);
-            NamedArgument name = home.Parent.LabelCap.Named("HOME");
-            if (home.weatherManager.RainRate > 0.1f) said.Add("PhobosLine_FireRained".Translate(name).Resolve());
-            else if (Light(home, Rot4.FromAngleFlat(Find.WorldGrid.GetHeadingFromTo(home.Tile, from))) > 0) said.Add("PhobosLine_FireHome".Translate(name).Resolve());
-        }
+        said.AddRange(WorldLineHarm.FiresAtHomes(burnt, lines.Works.Texts, rules.fireSpots, rules.fireSize));
 
         // Near a town of somebody's: they know whose wire it was.
-        foreach (IGrouping<Faction, Settlement> whose in PowerTowns.Near(ends.Distinct().ToList()).Where(static town => !town.Faction.HostileTo(Faction.OfPlayer)).GroupBy(static town => town.Faction).ToList())
-        {
-            whose.Key.TryAffectGoodwillWith(Faction.OfPlayer, rules.fireGoodwill, canSendMessage: false, canSendHostilityLetter: true, PowerLineDefOf.PhobosFramework_PowerLineFire);
-            said.Add("PhobosLine_FireTown".Translate(whose.First().LabelCap.Named("TOWN"), whose.Key.Name.Named("FACTION"), rules.fireGoodwill.ToStringWithSign().Named("GOODWILL")).Resolve());
-        }
+        said.AddRange(WorldLineHarm.Anger(PowerTowns.Near(ends.Distinct().ToList()), rules.fireGoodwill, PowerLineDefOf.PhobosFramework_PowerLineFire,
+            (town, faction, goodwill) => lines.Works.Texts.Of("FireTown", town, faction, goodwill)));
         if (Seen.Wants("framework.power-line", null, "fire")) Seen.Note("framework.power-line", null, WorldPlaces.Describe(span.a) + ", " + burnt.Count + " stretches", "fire");
         return string.Join("\n\n", said);
-    }
-
-    static int Light(Map home, Rot4 side)
-    {
-        int lit = 0;
-        for (int i = 0; i < Rules.fireSpots; i++)
-            if (CellFinder.TryFindRandomEdgeCellWith(cell => !cell.Fogged(home) && FireUtility.ChanceToStartFireIn(cell, home) > 0f, home, side, 0f, out IntVec3 spot)
-                && FireUtility.TryStartFireIn(spot, home, Rules.fireSize, null)) lit++;
-        return lit;
     }
 
     // ---- Enemies ----

@@ -45,9 +45,7 @@ public class Port_DubsPlumbing : TankPort
             reason = "PhobosVehicleSystems_WaterNoPlumbing".Translate().Resolve();
             return 0f;
         }
-        // The plumbing refuses outright a push larger than the towers' free space, so offer only what fits: the last of the room fills too.
-        float push = Math.Min(most, net.WaterTowers.Where(tower => tower.WorkingNow).Sum(tower => tower.space));
-        float given = push - net.PushWater(push);
+        float given = PlumbingFeed.PushInto(net, most);
         if (given <= 0f)
         {
             reason = "PhobosVehicleSystems_TankTowersFull".Translate().Resolve();
@@ -71,20 +69,5 @@ public class Port_DubsPlumbing : TankPort
         }
     }
 
-    static PlumbingNet? FindNet(CompPhobosTank tank)
-    {
-        Map map = tank.Vehicle.Map;
-        foreach (IntVec3 cell in tank.ContactCells())
-        {
-            if (!cell.InBounds(map)) continue;
-            List<Thing> things = cell.GetThingList(map);
-            for (int i = 0; i < things.Count; i++)
-            {
-                CompPipe? pipe = things[i].TryGetComp<CompPipe>();
-                if (pipe == null || pipe.mode != PipeType.Sewage || pipe.closed || pipe.pipeNet is not { } net) continue;
-                if (net.WaterTowers.Count > 0) return net;
-            }
-        }
-        return null;
-    }
+    static PlumbingNet? FindNet(CompPhobosTank tank) => PlumbingFeed.TowerNet(tank.ContactCells(), tank.Vehicle.Map);
 }

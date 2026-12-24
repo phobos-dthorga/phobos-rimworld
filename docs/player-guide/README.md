@@ -146,6 +146,7 @@ the same way; each mod's README lists its own.
 | [Aircraft and sling loads](aircraft-and-sling-loads.md) | D'thorga Framework, with VF | Take-off checks, engines, fuel and height, the sling, air defence |
 | [Drops and rescue from the air](air-drops-and-rescue.md) | D'thorga Framework, with VF | Parachute drops, allies' supply drops, water drops, the air ambulance |
 | [Help from other factions](help-from-other-factions.md) | D'thorga Framework | Supply drops, and parts, fuel or a mechanic for a gravship, vehicle or convoy that cannot go on |
+| [Fuel and water lines](fuel-and-water-lines.md) | D'thorga Framework | Chemfuel and water by pipe between your homes, across the world map; water needs Dubs Bad Hygiene |
 | [Power lines](power-lines.md) | D'thorga Framework | Your power across the world map: to other homes, far radar sites and towns that pay; no vehicles needed |
 | [The generator hall](generator-hall.md) | D'thorga Framework | A big diesel plant for a whole colony: two sizes, fuel by its energy, looking after it, repairs done inside, shedding before flat |
 | [Setting up a supply network](supply-network.md) | D'thorga Framework and Signals and Society, with VF | A worked example: depots, supply runs, repeaters and radio reach, helicopter rounds with a cargo net |

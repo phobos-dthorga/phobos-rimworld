@@ -32,16 +32,18 @@
       "name": "Fuel lines: a buried pipe between homes or from a far well, with pumps that want power, that leaks and burns where it is cut",
       "touches": ["src/PhobosFramework/WorldLines/", "mods/PhobosFramework/Common/Defs/"],
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-24", "words": "I want you to go through, wl-s3, towards, wl-s5, sequentially, if need be. One after the other"},
       "after": ["wl-s2"],
-      "rows": ["WL13-WL15"]
+      "rows": ["WL13-WL15"],
+      "tests": ["3100", "3101", "3102", "3103"],
+      "built": [{"mod": "PhobosFramework", "version": "0.894.0"}]
     },
     {
       "id": "wl-s4",
       "name": "Undersea cables: routes over water, laid by boats and dug in and mended by submersibles, for power and calls",
       "touches": ["src/PhobosFramework/WorldLines/", "src/PhobosFramework.Vehicles/Service/LineMachines.cs", "src/PhobosRadio/"],
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-24", "words": "I want you to go through, wl-s3, towards, wl-s5, sequentially, if need be. One after the other"},
       "after": ["wl-s2"],
       "rows": ["WL16-WL18"]
     },
@@ -50,7 +52,7 @@
       "name": "Aircraft that fly from tile to tile along a line, crews that send a vehicle home for more material, and machines that help build places on the world map",
       "touches": ["src/PhobosFramework/WorldLines/", "src/PhobosFramework/WorldMap/SiteBuild.cs", "src/PhobosFramework.Vehicles/Service/"],
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-24", "words": "I want you to go through, wl-s3, towards, wl-s5, sequentially, if need be. One after the other"},
       "after": ["wl-s1"],
       "rows": ["WL19-WL21"]
     }

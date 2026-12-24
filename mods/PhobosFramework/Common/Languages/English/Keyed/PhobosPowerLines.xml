@@ -87,8 +87,6 @@
   <PhobosLine_WasCut>People from {TOWN} ({FACTION}) have cut your power line {PLACE}. Nothing goes through it until it is mended.\n\nSend a caravan with {COST}, select it on the world map and choose "Mend fallen lines". A line that keeps farther from them is left alone.</PhobosLine_WasCut>
   <PhobosLine_FireLabel>Power line fire</PhobosLine_FireLabel>
   <PhobosLine_Fire>It was live when it came down, and the dry country has caught fire. Tiles of line brought down: {COUNT}.</PhobosLine_Fire>
-  <PhobosLine_FireHome>The fire has reached {HOME}.</PhobosLine_FireHome>
-  <PhobosLine_FireRained>At {HOME} the rain put it out.</PhobosLine_FireRained>
   <PhobosLine_FireTown>{TOWN} has had to fight it, and knows whose wire it was. Goodwill with {FACTION}: {GOODWILL}.</PhobosLine_FireTown>
   <PhobosLine_TapFoundLabel>Somebody took your power</PhobosLine_TapFoundLabel>
   <PhobosLine_TapFound>A wire that is not yours hung on the line {PLACE}: people of {FACTION} have been taking up to {WATTS}. It is off now.\n\nThey may try again, as long as the line passes close to them.</PhobosLine_TapFound>

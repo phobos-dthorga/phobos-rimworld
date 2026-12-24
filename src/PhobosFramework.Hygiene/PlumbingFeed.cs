@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using DubsBadHygiene;
 using Verse;
 
@@ -88,6 +90,32 @@ public sealed class PlumbingFeed
             }
         }
         return withEmptyTower;
+    }
+
+    /// <summary>The first plumbing with a water tower on it under or beside a building, whatever it holds, or null (Framework 0.894.0). Null in lite mode.</summary>
+    public static PlumbingNet? TowerNet(Thing building) => LiteMode || !building.Spawned ? null : TowerNet(FeedCells(building), building.Map);
+
+    /// <summary>The first plumbing with a water tower on it that touches any of these cells, or null.</summary>
+    public static PlumbingNet? TowerNet(IEnumerable<IntVec3> cells, Map map)
+    {
+        foreach (IntVec3 cell in cells)
+        {
+            if (!cell.InBounds(map)) continue;
+            List<Thing> things = cell.GetThingList(map);
+            for (int i = 0; i < things.Count; i++)
+                if (things[i].TryGetComp<CompPipe>() is { mode: PipeType.Sewage, closed: false, pipeNet: { WaterTowers.Count: > 0 } net }) return net;
+        }
+        return null;
+    }
+
+    /// <summary>The litres its towers still have room for.</summary>
+    public static float RoomIn(PlumbingNet net) => net.WaterTowers.Where(static tower => tower.WorkingNow).Sum(static tower => tower.space);
+
+    /// <summary>Pumps water into its towers and returns the litres they took. The plumbing refuses outright a push larger than their room, so only what fits is offered: the last of the room fills too.</summary>
+    public static float PushInto(PlumbingNet net, float litres)
+    {
+        float push = Math.Min(litres, RoomIn(net));
+        return push <= 0f ? 0f : push - net.PushWater(push);
     }
 
     static IEnumerable<IntVec3> FeedCells(Thing building)

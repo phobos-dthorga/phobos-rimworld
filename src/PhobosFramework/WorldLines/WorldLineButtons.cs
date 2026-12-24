@@ -90,6 +90,7 @@ public class WorldObjectComp_PhobosWorldLines : WorldObjectComp
         if (parent.Faction != Faction.OfPlayer || Find.WorldSelector.SingleSelectedObject != parent || WorldComponent_PhobosWorldLines.Current is not { } lines) yield break;
         foreach (WorldLineNet net in lines.Nets)
         {
+            if (!net.Offered) continue;
             if (net.InUse && parent is Caravan caravan)
                 foreach (Gizmo gizmo in WorldLineButtons.ForCaravan(net, caravan)) yield return gizmo;
             yield return WorldLineButtons.Plan(net, parent.Tile, net.PlanRefusal(parent.Tile));

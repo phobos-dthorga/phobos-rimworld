@@ -25,6 +25,8 @@ public interface IPlantNetwork
     double Give(Thing building, double units);
     /// <summary>The network's name as players read it: "Rimefeller's oil pipeline".</summary>
     string Label { get; }
+    /// <summary>Why it gives the building nothing though it may hold enough, in the player's words, or null (Framework 0.894.0): water gone bad.</summary>
+    string? Refusal(Thing building) => null;
 }
 
 /// <summary>The networks the loaded tie-ins offer, by name.</summary>

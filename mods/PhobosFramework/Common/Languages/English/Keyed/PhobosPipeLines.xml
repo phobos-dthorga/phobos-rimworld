@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Pipes across the world map and the pumps at their ends (Framework 0.894.0; docs/development/world-lines.md, WL13 to WL15). PhobosLines_ keys are for any pipe, and are given LINE and LINECAP, its label. A
+       pipe's own key is the beginning its Def gives and the same name: PhobosFuelLine_ and PhobosWaterLine_ below. AMOUNT is always a PipeAmount: a number with its unit. -->
+
+  <PhobosLines_PipeAmount>{COUNT}</PhobosLines_PipeAmount>
+  <PhobosFuelLine_PipeAmount>{COUNT} chemfuel</PhobosFuelLine_PipeAmount>
+  <PhobosWaterLine_PipeAmount>{COUNT} L</PhobosWaterLine_PipeAmount>
+  <PhobosLines_PipePerDay>{AMOUNT} a day</PhobosLines_PipePerDay>
+
+  <!-- Planning. -->
+  <PhobosFuelLine_PlanDesc>Choose where a fuel line should go from here. It carries chemfuel between two homes of yours, with a pump at each end.\n\nThe route is shown with what it takes, and what it can bring in a day, before anything is decided. Then a caravan carrying the materials lays it. The pipe is buried, so a machine that digs helps most.</PhobosFuelLine_PlanDesc>
+  <PhobosWaterLine_PlanDesc>Choose where a water line should go from here. It carries water between the plumbing of two homes of yours, with a pump at each end.\n\nThe route is shown with what it takes, and what it can bring in a day, before anything is decided. Then a caravan carrying the materials lays it. The pipe is buried, so a machine that digs helps most.</PhobosWaterLine_PlanDesc>
+  <PhobosLines_PipeRoute>{WIRE}: {COST}. It brings up to {AMOUNT} a day.</PhobosLines_PipeRoute>
+  <PhobosLines_PipeRouteFill>The pipe itself holds {AMOUNT}, and is filled before anything arrives. The longer it is, the less it brings in a day. Pumps on the way help, and draw their power from the pump that sends.</PhobosLines_PipeRouteFill>
+
+  <!-- On its card in the window. -->
+  <PhobosLines_PipeTile>Flows now</PhobosLines_PipeTile>
+  <PhobosLines_PipeTileTip>It can carry up to {MOST} a day over this length. In the pipe now: {HELD}.</PhobosLines_PipeTileTip>
+
+  <!-- Added to the letter when it breaks. -->
+  <PhobosLines_PipeLeaked>{AMOUNT} ran out before the pipe was empty there.</PhobosLines_PipeLeaked>
+  <PhobosLines_PipeSpilled>Some of it lies in puddles at the edge of {HOME}, and will burn if anything lights it.</PhobosLines_PipeSpilled>
+  <PhobosLines_PipeFireLabel>{LINECAP} on fire</PhobosLines_PipeFireLabel>
+  <PhobosLines_PipeFire>What ran out has caught fire.</PhobosLines_PipeFire>
+  <PhobosLines_PipeTown>{TOWN} has it on their land, and knows whose pipe it was. Goodwill with {FACTION}: {GOODWILL}.</PhobosLines_PipeTown>
+
+  <!-- The pump. -->
+  <PhobosLines_PumpOff>Pump: off</PhobosLines_PumpOff>
+  <PhobosLines_PumpSend>Pump: sends</PhobosLines_PumpSend>
+  <PhobosLines_PumpTake>Pump: takes in</PhobosLines_PumpTake>
+  <PhobosFuelLine_PumpModeDesc>Send this home's chemfuel along the line, take in what arrives, or neither.\n\nOne that sends draws on the pipes it stands on, and haulers fill it too. One that takes in gives what arrives to those pipes. Where there are none, it sets chemfuel out beside itself until there is no more room.</PhobosFuelLine_PumpModeDesc>
+  <PhobosWaterLine_PumpModeDesc>Send this home's water along the line, take in what arrives, or neither.\n\nBoth need plumbing with a water tower under the pump or against its side. Contaminated water is never sent.</PhobosWaterLine_PumpModeDesc>
+  <PhobosLines_PumpModeDesc>Send along the line, take in what arrives, or neither.</PhobosLines_PumpModeDesc>
+  <PhobosLines_PumpKeepNone>Leaves nothing at home</PhobosLines_PumpKeepNone>
+  <PhobosLines_PumpKeep>Leaves {AMOUNT} at home</PhobosLines_PumpKeep>
+  <PhobosLines_PumpKeepDesc>How much to leave in the tanks this pump draws on. It sends only what they hold above that.</PhobosLines_PumpKeepDesc>
+  <PhobosFuelLine_PumpKeepDesc>How much to leave in the tanks of the oil pipeline this pump draws on. It sends only what they hold above that.\n\nD'thorga Chemistry's fuel tanks each keep a level of their own, set in their windows.</PhobosFuelLine_PumpKeepDesc>
+  <PhobosLines_PumpKeepOnlySends>Only a pump that sends needs this.</PhobosLines_PumpKeepOnlySends>
+  <PhobosLines_PumpKeepNoPipe>It stands on no pipes with tanks of this kind.</PhobosLines_PumpKeepNoPipe>
+  <PhobosLines_PumpHolds>Holds {AMOUNT} of {MOST}</PhobosLines_PumpHolds>
+  <PhobosLines_PumpStateOff>Neither sends nor takes in</PhobosLines_PumpStateOff>
+  <PhobosLines_PumpStateNoLine>No {LINE} ends here yet: plan one, and send a caravan to lay it</PhobosLines_PumpStateNoLine>
+  <PhobosLines_PumpStateNoPower>Stands still: no power, or broken down</PhobosLines_PumpStateNoPower>
+  <PhobosLines_PumpStateSends>Sends {AMOUNT} a day</PhobosLines_PumpStateSends>
+  <PhobosLines_PumpStateEmpty>Has nothing to send</PhobosLines_PumpStateEmpty>
+  <PhobosLines_PumpStateNobody>Sends nothing: no pump at the other end takes any in, or the pipe is broken</PhobosLines_PumpStateNobody>
+  <PhobosLines_PumpStateTakes>Takes in {AMOUNT} a day</PhobosLines_PumpStateTakes>
+  <PhobosLines_PumpStateFull>Full: there is no more room for what arrives</PhobosLines_PumpStateFull>
+  <PhobosLines_PumpStateWaits>Waits: the pipe is filling, or nothing is being sent</PhobosLines_PumpStateWaits>
+  <PhobosLines_PumpStateUnreached>No whole pipe joins it to a pump that sends</PhobosLines_PumpStateUnreached>
+
+  <!-- Plumbing as a network. -->
+  <PhobosPipe_Plumbing>the plumbing</PhobosPipe_Plumbing>
+  <PhobosPipe_WaterBad>The water here is contaminated, so none is sent</PhobosPipe_WaterBad>
+</LanguageData>
