@@ -136,6 +136,15 @@ says when it is not the aircraft's best, and why:
 - **A jet flown low is slower and thirstier**: a Harrier with its oxygen set out flies at about 84% and burns about 40% more.
 - **An engine lost on the way**: a twin flies on lower if it can, or turns back to where it last stopped, and says why.
 
+## Flying a mission
+
+For **aircraft that fly over the map**, such as our [Osprey and Spartan](osprey-and-spartan.md). **Fly a mission...** sends one to work over a place and brings it back.
+
+- **Over this map**: pick a point. It takes off if it must, circles there with its guns free, and takes any order meanwhile.
+- **Over another place**: pick it on the world map. **An enemy town counts this as an attack**, and it asks before you go. A town that is not your enemy is refused.
+- **It comes home** when you press **Come home**, when it is out of ammunition, or when its fuel is down to what the way home needs.
+- **One that cannot lift straight up** must stand at the start of a clear strip first.
+
 ## Stands and coming home
 
 For **aircraft that fly over the map**, such as our [Osprey and Spartan](osprey-and-spartan.md).

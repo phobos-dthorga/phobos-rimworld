@@ -2,8 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
+using RimWorld.Planet;
+using SmashTools.Targeting;
 using UnityEngine;
 using Vehicles;
+using Vehicles.World;
 using Verse;
 
 namespace Phobos.VehicleSystems;
@@ -47,6 +50,7 @@ public static class AircraftOrderGizmos
         // Greyed only when neither way will do; the order says why one way will not.
         if (flight.TurnRefusal(clockwise: true) is { } refused && flight.TurnRefusal(clockwise: false) != null) turn.Disable(refused);
         yield return turn;
+        yield return Mission(flight, who);
         yield return Stand(flight, who);
         if (HomeDry(flight, who) is { } dry) yield return dry;
     }
@@ -63,7 +67,61 @@ public static class AircraftOrderGizmos
         };
         if (flight.ComeHomeRefusal() is { } refused) home.Disable(refused);
         yield return home;
+        yield return Mission(flight, who);
         if (HomeDry(flight, who) is { } dry) yield return dry;
+    }
+
+    /// <summary>Come home and Fly a mission for one crossing the world (AO1): the same two orders, given there.</summary>
+    public static IEnumerable<Gizmo> OnWorld(AerialVehicleInFlight inFlight, VehiclePawn vehicle)
+    {
+        if (!inFlight.Flying || !CompPhobosFlight.FliesOnOurs(vehicle) || vehicle.GetComp<CompPhobosFlight>() is not { } flight) yield break;
+        NamedArgument who = vehicle.LabelShort.Named("VEHICLE");
+        // One holding, scouting or escorting has its own End button, which brings it home too.
+        if (HoldStation.Of(inFlight) != null) yield break;
+        var home = new Command_Action
+        {
+            defaultLabel = "PhobosAircraftOrders_Home".Translate(),
+            defaultDesc = "PhobosAircraftOrders_HomeDesc".Translate(who),
+            icon = Icon("ComeHome"),
+            action = () => AircraftHome.FromWorld(inFlight, flight),
+        };
+        if (AircraftHome.WorldRefusal(inFlight, flight) is { } refused) home.Disable(refused);
+        yield return home;
+        yield return new Command_Action
+        {
+            defaultLabel = "PhobosMission_Gizmo".Translate(),
+            defaultDesc = "PhobosMission_GizmoDesc".Translate(who),
+            icon = Icon("FlyMission"),
+            action = () => PickPlace(vehicle, FlightPlace.TileUnder(inFlight), inFlight.Launch),
+        };
+    }
+
+    /// <summary>Fly a mission: over a point of this map, or over another place.</summary>
+    static Gizmo Mission(CompPhobosFlight flight, NamedArgument who)
+    {
+        VehiclePawn vehicle = flight.Vehicle;
+        var mission = new Command_Action
+        {
+            defaultLabel = "PhobosMission_Gizmo".Translate(),
+            defaultDesc = "PhobosMission_GizmoDesc".Translate(who),
+            icon = Icon("FlyMission"),
+            action = () => Find.WindowStack.Add(new FloatMenu(new List<FloatMenuOption>
+            {
+                new("PhobosMission_Here".Translate().Resolve(),
+                    () => Find.Targeter.BeginTargeting(new TargetingParameters { canTargetLocations = true, canTargetPawns = false, canTargetBuildings = false }, target => flight.FlyMissionHere(target.Cell))),
+                new("PhobosMission_Away".Translate().Resolve(), () => PickPlace(vehicle, vehicle.Map.Tile, vehicle.CompVehicleLauncher.Launch)),
+            })),
+        };
+        if (flight.MissionRefusal() is { } refused) mission.Disable(refused);
+        return mission;
+    }
+
+    static void PickPlace(VehiclePawn vehicle, PlanetTile from, Action<TargetData<GlobalTargetInfo>, IArrivalAction> send)
+    {
+        CameraJumper.TryJump(CameraJumper.GetWorldTarget(new GlobalTargetInfo(from)));
+        Find.WorldTargeter.BeginTargeting(target => Missions.OrderAway(vehicle, target.WorldObject, from, send), canTargetTiles: true, mouseAttachment: Icon("FlyMission"),
+            extraLabelGetter: target => target.IsValid ? (Missions.PlaceRefusal(vehicle, target.WorldObject, from)
+                ?? vehicle.GetComp<CompPhobosFlight>()?.MissionFuelRefusal(from, target.Tile)) ?? "PhobosMission_PickGood".Translate(target.WorldObject!.LabelCap.Named("PLACE")).Resolve() : null);
     }
 
     /// <summary>The come home dry switch, on an aircraft that carries a weapon that can run dry.</summary>

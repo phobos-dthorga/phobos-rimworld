@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.892.0] - 2026-12-24 - Draft
+
+Aircraft sent to work over a place, here or across the world (slice ao-s2; docs/development/aircraft-orders.md, AO1 and AO6, on the owner's go of 24
+Dec 2026). The words are agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **Fly a mission sends an aircraft to work over a place, and brings it back by itself.** Choose a point of this map, or another place on the world map. It
+  takes off, flies there and circles with its guns free, and takes every order you give it.
+- **A mission ends** when you press Come home, when its fuel is down to what the way home needs, or when it is out of ammunition if that is on.
+- **It asks before it opens a place's map**, with Go and Cancel. Over an enemy town this is an attack on it. A town that is not your enemy is refused.
+- **The fuel is worked out before it goes**: there, a while over the place, and home. If it has too little, it says how much it needs.
+- **Come home and Fly a mission can be ordered on the world map** too, for an aircraft on its way somewhere.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.891.0] - 2026-12-24 - Draft
 
 Aircraft that park, turn and come home by themselves (slice ao-s1; docs/development/aircraft-orders.md, AO3 to AO5, on the owner's go of 24 Dec

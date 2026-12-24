@@ -291,6 +291,10 @@ lands through `ReturnFlight.Landing`, whose `ArrivalAction_PhobosComeHome` arriv
 `VehicleAutoDrive`. While it taxis or turns the comp ticks on the ground (`GroundBusy`), looking every 15 ticks. Strips are found by `StripsNear`, which reads every
 cell of the map once: for an order, never for a frame.
 
+**Missions** (`Missions.cs`, `CompPhobosFlight.Mission.cs`; Framework 0.892.0): `onMission` is a standing order that only a landing, coming home or a journey ends.
+`ArrivalAction_PhobosMission` is Vehicle Framework's attack arrival, marked before the aircraft comes in over the edge. `MissionLook` begins the circle and judges the fuel for home
+(`MissionRule`) once a second.
+
 ## How it works
 
 ```mermaid
@@ -344,6 +348,7 @@ All under `src/PhobosFramework.Vehicles/` unless named.
 | `Rules/AvionicsRule.cs`, `AirCombatRule.cs`, `JamFieldRule.cs` | Fit values and amps; aim, dodge, countermeasures, lopsided thrust; fields |
 | `Flight/CompPhobosFlight.cs` (and `.Lines`, `.Raider`, `.Rotors`) | The flight comp: states, orders, ticks, lines, a raider's flight, rotors |
 | `Flight/CompPhobosFlight.Home.cs`, `AircraftStands.cs`, `AircraftOrderGizmos.cs`, `AircraftWeapons.cs` | Coming home, taxi and turning; stands and where home is; their buttons; what is left to fire |
+| `Flight/Missions.cs`, `CompPhobosFlight.Mission.cs`; `Rules/MissionRule.cs` | Where a mission may go and sending it; the standing order; its fuel |
 | `Flight/FlightSupport.cs`, `FlightJourneys.cs`, `FlightPatches.cs` | Registry, buttons, inspect text, strip; leaving and arriving; the map patches |
 | `Flight/RaiderFlight.cs`, `FlightGroupOrders.cs`, `LandingSurface.cs` | Air assault; group spread; dust and grass fires |
 | `Service/OnMapFlight.cs`, `HoverLimits.cs`, `LandingCheck.cs`, `RoughLandings.cs` | Others' airborne state; lift limits; journey's end |

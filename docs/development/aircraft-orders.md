@@ -1,7 +1,8 @@
 # Aircraft orders: missions, the take-off line, coming home dry, turning on the spot, stands (9 Dec 2026)
 
 **Status (24 Dec 2026):** `ao-s1` is built (Framework 0.891.0): turning on the spot, coming home, coming home dry and aircraft stands, AO3 to AO5
-([what was built and what differs](#what-ao-s1-built)). `ao-s2` and `ao-s3` have the owner's go of 24 Dec 2026 and follow. Questions still open are cards (`ao-` ids).
+([what was built and what differs](#what-ao-s1-built)). `ao-s2` is built (Framework 0.892.0): Fly a
+mission, here and across the world, AO1 and AO6 ([its section](#what-ao-s2-built)). `ao-s3` has the owner's go of 24 Dec 2026 and follows. Questions still open are cards (`ao-` ids).
 
 ## The owner's choices (9 Dec 2026, by card in the Companion)
 
@@ -159,7 +160,29 @@ Framework 0.891.0, 24 Dec 2026. Code: `Flight/CompPhobosFlight.Home.cs`, `Aircra
 - **A turn on the spot** takes 60 ticks and 30 for each cell of its longest side, and waits at its end while anyone stands on its new cells.
 - **Differs from the design:** the switch reads "Come home when out of ammunition", as "dry" says nothing to most players. The button is one with a right-click, not a
   left and a right one. The stand sits on the motor pool's menu, beside the depot bay.
-- **Still to come:** a raider's aircraft leaving when dry (AO6, `ao-s2`).
+
+## What ao-s2 built
+
+Framework 0.892.0, 24 Dec 2026. Code: `Flight/Missions.cs`, `Flight/CompPhobosFlight.Mission.cs` and the game-free `Rules/MissionRule.cs`. All figures are [A].
+
+- **One button, two choices**: over this map, or over another place. On the world map the same button and Come home are on the flight itself.
+- **A mission is a standing order.** Another circle, a flight to a point or an attack run does not end it; landing, coming home or leaving for elsewhere does.
+- **Another place** is reached through Vehicle Framework's own attack arrival, so a town's anger, the letter and the map it opens are the game's. It then circles
+  the middle. A place whose map is closed is asked about each time, as the card `ar-map-opens` says.
+- **Refused**, each with its reason: an empty tile (Hold station does that), a town that is not an enemy, a place on another layer, one that is on its guard, too little fuel.
+- **Fuel for home** is `BingoRule.Hold` for the world's share, the cells to the edge or the landing, and 60 seconds of flight. It is looked at once a second.
+  An attack run is ended by it, since one flown again and again would burn the way home.
+- **For the sortie's slice** (`ar-s3`): time over the target (AR30) goes into `MissionRule.LeastOverTargetSeconds`' place, and the reach rings (AR29) read `MissionFuelRefusal`'s sum.
+
+**Other factions (AO6), checked across the orders:**
+
+| Order | A raid on us | At a base we attack | Captured |
+| --- | --- | --- | --- |
+| Come home dry | A raiders' aircraft carries people: it goes as soon as they are out, guns empty or not. None of ours stays to fight, so there is nothing to call off | Stands on the ground | Works, on at first |
+| Stands | None of theirs | No base is built with aircraft of ours on it, so none has a stand. A stand answers only its own faction's aircraft | Has no stand until you give it one |
+| Turn, taxi, missions | Not used | Not used | Work |
+
+**Not built:** a raiders' gunship that stays and fights, which would leave when dry. None exists yet; `DryWatchRule` is ready for it.
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X17: orders given from a desk on the data network.
 

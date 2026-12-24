@@ -31,7 +31,7 @@
       "state": "firm",
       "touches": [
         "src/PhobosFramework.Vehicles/Flight/",
-        "src/PhobosFramework.Vehicles/World/",
+        "src/PhobosFramework.Vehicles/Service/CaravanComp.cs",
         "record: docs/development/aircraft-orders.md"
       ],
       "go": {"date": "2026-12-24", "words": "I want you to go through, `ao-s1`, towards, `ao-s3`, sequentially, if need be."},
@@ -41,7 +41,9 @@
       "rows": [
         "AO1",
         "AO6"
-      ]
+      ],
+      "tests": ["3125", "3126", "3127", "3128"],
+      "built": [{"mod": "PhobosFramework", "version": "0.892.0"}]
     },
     {
       "id": "ao-s3",

@@ -313,6 +313,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         ExposeDrop();
         ExposeRun();
         ExposeHome();
+        ExposeMission();
         if (Scribe.mode == LoadSaveMode.PostLoadInit && departNodes is { Count: 0 }) departNodes = null;
     }
 
@@ -369,6 +370,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         drop = null;
         EndRun(RunEnd.Quiet);
         homeBound = false;
+        EndMission();
         StopTicking();
     }
 
@@ -621,6 +623,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
             return;
         }
         homeBound = false;
+        EndMission();
         // Framework 0.876.0 (AR12): a journey ends an attack run.
         EndRun(RunEnd.Order);
         if (OnLaidDrop) EndDrop("PhobosAirdrop_MsgPassCalledOff");
@@ -879,6 +882,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
             return;
         }
         CancelDeparture();
+        EndMission();
         landCell = cell;
         landRot = rot;
         landRolling = NeedsRollingLanding();
@@ -1086,6 +1090,8 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         // Framework 0.891.0: a way home that came to nothing is tried again; and, on a rare tick, whether her guns have run dry.
         if (homeBound && v.Spawned && Airborne && (now + v.thingIDNumber) % JudgeEveryTicks == 0) HomeLook();
         if (v.Spawned && Airborne && (now + v.thingIDNumber) % DryLookTicks == DryLookOffset) DryLook();
+        // Framework 0.892.0 (AO1): on a mission, its circle begun and its fuel for home.
+        if (onMission && v.Spawned && Airborne && (now + v.thingIDNumber) % JudgeEveryTicks == 30) MissionLook();
         if (raider != null && v.Spawned && Airborne && (now + v.thingIDNumber) % RaiderThinkTicks == 0) RaiderThink();
         // Framework 0.161.0: a load to lift or set down from a hover.
         if (v.Spawned && Airborne && (now + v.thingIDNumber) % RaiderThinkTicks == 15) v.GetComp<CompPhobosSling>()?.FlightThink(this);
@@ -1472,6 +1478,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         VehiclePawn v = Vehicle;
         EndRun(RunEnd.Quiet);
         homeBound = false;
+        EndMission();
         if (!HasTarget && speed > 0f)
         {
             // Framework 0.153.0: circling, it has no point ahead; it glides on along its course while it comes down.
@@ -1794,7 +1801,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         if (!Airborne) return GroundInspect() ?? base.CompInspectStringExtra();
         string text = FlightText.Inspect(this);
         if (RunInspect() is { } onRun) text += "\n" + onRun;
-        if (HomeInspect() is { } home) text += "\n" + home;
+        if ((HomeInspect() ?? MissionInspect()) is { } errand) text += "\n" + errand;
         return text;
     }
 

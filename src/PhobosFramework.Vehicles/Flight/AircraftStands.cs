@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Environment;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -146,20 +147,51 @@ public static class AircraftHome
         return vehicle.GetComp<CompPhobosFlight>()?.LeftFrom(map) is { } left ? new HomeSpot(left.Cell, left.Rot, false) : null;
     }
 
+    /// <summary>Why it cannot turn for home from its flight across the world, or null.</summary>
+    public static string? WorldRefusal(AerialVehicleInFlight flight, CompPhobosFlight comp)
+    {
+        VehiclePawn v = comp.Vehicle;
+        NamedArgument who = v.LabelShort.Named("VEHICLE");
+        if (flight.flightPath?.ArrivalAction is ArrivalAction_PhobosComeHome) return "PhobosAircraftOrders_RefuseHomeAlready".Translate(who).Resolve();
+        PlanetTile here = FlightPlace.TileUnder(flight);
+        if (!here.Valid || PlaceFor(comp, null, here) is not { HasMap: true } home || !WorldPlaces.SameLayer(here, home.Tile))
+            return "PhobosAircraftOrders_RefuseNoHome".Translate(who).Resolve();
+        return ReturnFlight.EnoughFuel(v, here, home.Tile) ? null : "PhobosAircraftOrders_RefuseHomeFuel".Translate(who, home.LabelCap.Named("PLACE")).Resolve();
+    }
+
+    /// <summary>Turns it for home from its flight across the world.</summary>
+    public static void FromWorld(AerialVehicleInFlight flight, CompPhobosFlight comp)
+    {
+        VehiclePawn v = comp.Vehicle;
+        if (WorldRefusal(flight, comp) is { } refused)
+        {
+            Messages.Message(refused, flight, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        MapParent home = PlaceFor(comp, null, FlightPlace.TileUnder(flight))!;
+        flight.OrderFlyToTiles(new List<FlightNode> { new(new GlobalTargetInfo(home.Tile)) }, ReturnFlight.Landing(v, home, IntVec3.Invalid, Rot4.North));
+        Messages.Message("PhobosAircraftOrders_MsgHome".Translate(v.LabelShort.Named("VEHICLE")).Resolve(), flight, MessageTypeDefOf.SilentInput, historical: false);
+        if (Seen.Wants("aircraft.come-home", v, "called")) Seen.Note("aircraft.come-home", v, home.LabelCap, "called");
+    }
+
     /// <summary>
     /// The place it comes home to from the map it is over: this map if it has a stand here; else a home of the player's where it has one; else the
     /// place it last took off from; else the nearest home. Null when there is none.
     /// </summary>
-    public static MapParent? PlaceFor(CompPhobosFlight flight)
+    public static MapParent? PlaceFor(CompPhobosFlight flight) => PlaceFor(flight, flight.Vehicle.Map, flight.Vehicle.Map.Tile);
+
+    /// <summary>The same from anywhere: over this map, or none while it crosses the world; the nearest home is the nearest to this tile.</summary>
+    public static MapParent? PlaceFor(CompPhobosFlight flight, Map? here, PlanetTile near)
     {
         VehiclePawn v = flight.Vehicle;
-        Map here = v.Map;
-        if (AircraftStands.Of(v, here) != null) return here.Parent;
+        if (AircraftStands.Of(v, here) != null) return here!.Parent;
         foreach (Map map in Find.Maps)
         {
             if (map.IsPlayerHome && map.Parent != null && AircraftStands.Of(v, map) != null) return map.Parent;
         }
-        return flight.LeftPlace ?? HoldStation.NearestHome(here.Tile);
+        // Still standing at a home of the player's, that is where it will have left from.
+        if (!flight.Airborne && here is { IsPlayerHome: true }) return here.Parent;
+        return flight.LeftPlace ?? HoldStation.NearestHome(near);
     }
 }
 

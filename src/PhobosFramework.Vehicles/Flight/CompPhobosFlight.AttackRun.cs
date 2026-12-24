@@ -236,7 +236,7 @@ public partial class CompPhobosFlight
         VehiclePawn v = Vehicle;
         if (v.CompFueledTravel is not { } fuel) return null;
         Powertrain? train = CompPhobosVehicleSystems.Of(v)?.Powertrain;
-        double forward = train?.MapFuelPerSecond(v, PhaseReader_OwnFlight.Forward) ?? fuel.ConsumptionRatePerTickRaw * TicksPerSecond;
+        double forward = ForwardFuelPerSecond();
         double onRun = Profile?.Phase(kind.fuelPhase) != null ? train!.MapFuelPerSecond(v, kind.fuelPhase) : forward;
         return new RunFuelFigures(onRun, forward * kind.fuelReserveSeconds, fuel.Fuel);
     }

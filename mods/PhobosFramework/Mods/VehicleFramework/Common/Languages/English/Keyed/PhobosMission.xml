@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Fly a mission (Framework 0.892.0; docs/development/aircraft-orders.md, AO1). Words are the agent's, for the owner to revise. -->
+  <PhobosMission_Gizmo>Fly a mission...</PhobosMission_Gizmo>
+  <PhobosMission_GizmoDesc>Send the {VEHICLE} to work over a point of this map, or over another place. It circles there with its guns free to fire, and takes any order you give it.\n\nIt comes home when you press Come home, when its fuel is down to what the way home needs, or when it is out of ammunition, if that is on.</PhobosMission_GizmoDesc>
+  <PhobosMission_Here>Over this map...</PhobosMission_Here>
+  <PhobosMission_Away>Over another place...</PhobosMission_Away>
+  <PhobosMission_PickGood>Fly a mission over {PLACE}</PhobosMission_PickGood>
+  <PhobosMission_AskOpen>Send the {VEHICLE} over {PLACE}?\n\nIts people do not expect you, and it will be a moment before you see the place: arriving opens it as walking in would. If enemies live there, this is an attack on them.</PhobosMission_AskOpen>
+  <PhobosMission_AskOpenGo>Go</PhobosMission_AskOpenGo>
+  <PhobosMission_RefuseEmpty>There is nothing there to fly a mission over. Choose a place, or have an aircraft hold station over open ground.</PhobosMission_RefuseEmpty>
+  <PhobosMission_RefuseLayer>{PLACE} is out of reach from here.</PhobosMission_RefuseLayer>
+  <PhobosMission_RefuseCooldown>{PLACE} is watching for you after the last time. Wait before you go back.</PhobosMission_RefuseCooldown>
+  <PhobosMission_RefuseFriendly>{PLACE} is not your enemy, and an armed aircraft over it would make it one.</PhobosMission_RefuseFriendly>
+  <PhobosMission_RefusePlace>An aircraft cannot come in over {PLACE}.</PhobosMission_RefusePlace>
+  <PhobosMission_RefuseFuel>The {VEHICLE} needs {NEEDED} fuel to get there, work a while and come home. It has {ABOARD}.</PhobosMission_RefuseFuel>
+  <PhobosMission_MsgSent>The {VEHICLE} is on its way.</PhobosMission_MsgSent>
+  <PhobosMission_MsgBingo>The {VEHICLE} has the fuel for the way home and little more, and is coming back.</PhobosMission_MsgBingo>
+  <PhobosMission_InspectOut>On its way to work over a place.</PhobosMission_InspectOut>
+  <PhobosMission_InspectOver>On a mission here until its fuel runs low.</PhobosMission_InspectOver>
+</LanguageData>

@@ -20,8 +20,8 @@ public enum HomeCause
     Called,
     /// <summary>Its weapons fired their last round.</summary>
     Dry,
-    /// <summary>It arrived over its home from another place.</summary>
-    Arrived,
+    /// <summary>On a mission, its fuel left only the way home (Framework 0.892.0).</summary>
+    Bingo,
 }
 
 /// <summary>What an aircraft taxis for (saved).</summary>
@@ -115,6 +115,7 @@ public partial class CompPhobosFlight
     {
         EndGroundWork();
         heldRounds = false;
+        EndMission();
         if (v.Map?.Parent is not { } place || (!v.Map.IsPlayerHome && LeftPlace is { } known && known != place)) return;
         leftPlace = place;
         leftCell = v.Position;
@@ -172,7 +173,7 @@ public partial class CompPhobosFlight
         }
         if (cause == HomeCause.Called)
             Messages.Message("PhobosAircraftOrders_MsgHome".Translate(who).Resolve(), v, MessageTypeDefOf.SilentInput, historical: false);
-        string variant = cause == HomeCause.Dry ? "dry" : "called";
+        string variant = cause switch { HomeCause.Dry => "dry", HomeCause.Bingo => "bingo", _ => "called" };
         if (Seen.Wants("aircraft.come-home", v, variant)) Seen.Note("aircraft.come-home", v, home.LabelCap, variant);
         return true;
     }

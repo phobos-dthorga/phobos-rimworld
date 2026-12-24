@@ -337,6 +337,8 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
         if (parent is AerialVehicleInFlight flight)
         {
             foreach (Gizmo gizmo in HoldStation.Gizmos(flight, comp.Vehicle)) yield return gizmo;
+            // Framework 0.892.0 (AO1): come home, and fly a mission.
+            foreach (Gizmo gizmo in AircraftOrderGizmos.OnWorld(flight, comp.Vehicle)) yield return gizmo;
         }
     }
 }

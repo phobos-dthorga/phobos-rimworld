@@ -1,4 +1,55 @@
 {
  "schemaVersion": 1,
- "decisions": []
+ "decisions": [
+  {
+   "id": "ao-mission-friendly",
+   "question": "A mission over a town that is not your enemy is refused, since its map can only be opened by attacking it. Should it be allowed?",
+   "options": [
+    {
+     "id": "refuse",
+     "label": "Refuse it",
+     "detail": "As now, saying why"
+    },
+    {
+     "id": "warn",
+     "label": "Allow it after a warning",
+     "detail": "The question says that this makes them your enemy"
+    },
+    {
+     "id": "open",
+     "label": "Only while its map is open",
+     "detail": "As now for closed ones; an open one is never refused"
+    }
+   ],
+   "lean": "refuse",
+   "why": "The attack button is already there for starting a war on purpose",
+   "from": "docs/development/aircraft-orders.md",
+   "asked": "2026-12-24"
+  },
+  {
+   "id": "ao-mission-reserve",
+   "question": "An aircraft on a mission keeps the fuel for the way home, 15% more, two tiles and a minute of flying. Is that enough?",
+   "options": [
+    {
+     "id": "keep",
+     "label": "Keep it",
+     "detail": "The same margins as holding station, and a minute for a second try at landing"
+    },
+    {
+     "id": "more",
+     "label": "More in hand",
+     "detail": "Turns back earlier: safer in bad weather"
+    },
+    {
+     "id": "less",
+     "label": "Less",
+     "detail": "Longer over the target, and some forced landings"
+    }
+   ],
+   "lean": "keep",
+   "why": "Two of the three figures are the ones every aircraft of ours already flies by",
+   "from": "docs/development/aircraft-orders.md",
+   "asked": "2026-12-24"
+  }
+ ]
 }
