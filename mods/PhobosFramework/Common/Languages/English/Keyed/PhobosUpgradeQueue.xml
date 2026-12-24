@@ -27,4 +27,7 @@
   <PhobosUpgradeQueue_InspectHeld>{COUNT} in the upgrade queue, held.</PhobosUpgradeQueue_InspectHeld>
   <PhobosUpgradeQueue_InspectWaits>{COUNT} in the upgrade queue. {REASON}</PhobosUpgradeQueue_InspectWaits>
   <PhobosUpgradeQueue_AllDone>{THING}: every upgrade in its queue is done, {COUNT} in all.</PhobosUpgradeQueue_AllDone>
+
+  <!-- Beside a launcher it could be loaded into (0.885.0). -->
+  <PhobosUpgradeQueue_NotReady>the {THING} still has upgrades in its queue ({COUNT}): finish them, or take them out</PhobosUpgradeQueue_NotReady>
 </LanguageData>

@@ -136,6 +136,8 @@ public interface IPhobosFittedParts
     /// <summary>Fits again, to an item just taken out of a launcher, the parts it went in with, by their Def names (Framework 0.871.0). A comp puts back only
     /// those that are its own; one that does not answer leaves them off.</summary>
     void PutBack(IReadOnlyCollection<string> parts) { }
+    /// <summary>Why it is not to be loaded into a launcher yet, in words, or null (Framework 0.885.0): upgrades still in its queue.</summary>
+    string? NotReady => null;
 }
 
 /// <summary>

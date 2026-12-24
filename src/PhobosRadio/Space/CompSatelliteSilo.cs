@@ -81,6 +81,8 @@ public class CompSatelliteSilo : CompPhobosLauncher
         string text = SiloLines.Name(parent as Building).CapitalizeFirst();
         if (LoadedKind is { } loaded) text += "\n" + "PhobosRadioSat_LoadedKind".Translate(SiloLines.Package(loaded, LoadedFitted).CapitalizeFirst().Named("KIND")).Resolve();
         if (takes != null) text += "\n" + "PhobosSatSilo_TakesOnly".Translate(takes.label.Named("KIND")).Resolve();
+        // Radio 0.553.0: the one it takes is here, but not ready (UQ10).
+        if (LoadedKind == null && LauncherLoading.HeldBack(parent.Map, takes) is { } held) text += "\n" + held.CapitalizeFirst() + ".";
         return text;
     }
 

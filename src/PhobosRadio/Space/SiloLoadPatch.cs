@@ -27,7 +27,8 @@ public static class SiloFuelPatch
         Unmet = null;
         if (refuelable.TryGetComp<CompSatelliteSilo>()?.Takes is not { } kind) return;
         IReadOnlyCollection<string>? parts = WorldComponent_PhobosMissions.Current?.PartsAskedFor(refuelable, kind);
-        bool Fits(Thing one) => parts == null || PackageRule.Fit(kind.defName, CompPhobosLauncher.PartsOn(one), kind.defName, parts) == PackageFit.Fits;
+        // Radio 0.553.0: one with upgrades still in its queue is not loaded (docs/development/upgrade-queues.md, UQ10).
+        bool Fits(Thing one) => LauncherLoading.MayLoad(one) && (parts == null || PackageRule.Fit(kind.defName, CompPhobosLauncher.PartsOn(one), kind.defName, parts) == PackageFit.Fits);
         if (__result?.def != kind || !Fits(__result))
         {
             __result = !refuelable.TryGetComp<CompRefuelable>().Props.fuelFilter.Allows(kind) ? null
@@ -50,7 +51,7 @@ public static class SiloNoFuelReasonPatch
     {
         if (SiloFuelPatch.Unmet == null) return;
         if (!__result && SiloFuelPatch.Unmet == t && t.TryGetComp<CompSatelliteSilo>()?.Takes is { } kind)
-            JobFailReason.Is("PhobosSatSilo_NoneInStock".Translate(SiloLines.Package(kind, WorldComponent_PhobosMissions.Current?.PartsAskedFor(t, kind)).Named("KIND")));
+            JobFailReason.Is(LauncherLoading.HeldBack(t.Map, kind) ?? "PhobosSatSilo_NoneInStock".Translate(SiloLines.Package(kind, WorldComponent_PhobosMissions.Current?.PartsAskedFor(t, kind)).Named("KIND")).Resolve());
         SiloFuelPatch.Unmet = null;
     }
 }

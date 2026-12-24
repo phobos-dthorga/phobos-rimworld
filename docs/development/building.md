@@ -133,7 +133,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFactory` | 14 | 0 | 0 | 0 |
 | `PhobosFactory.Hygiene` | 4 | 0 | 0 | 0 |
 | `PhobosFarming` | 8 | 0 | 0 | 0 |
-| `PhobosFramework` | 66 | 12 | 1 | 0 |
+| `PhobosFramework` | 68 | 12 | 1 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
 | `PhobosFramework.Vehicles` | 136 | 23 | 1 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
@@ -161,7 +161,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 5 | 0 | 0 | 0 |
 
-327 patched methods named in attributes, 50 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+329 patched methods named in attributes, 50 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -212,7 +212,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework</code>: 66 patched methods, 12 by name</summary>
+<details><summary><code>PhobosFramework</code>: 68 patched methods, 12 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework/`) |
 | --- | --- | --- |
@@ -267,6 +267,8 @@ Every HarmonyPatch attribute was read.
 | `PlayDataLoader.ClearAllPlayData` | postfix | `Defs/DefReloads.cs` |
 | `PlaySettings.DoPlaySettingsGlobalControls` | postfix | `Health/FalloutOverlay.cs`, `WorldMap/TerritoryView.cs` |
 | `Projectile_Explosive.Explode` | prefix | `Health/RadiationBurstPatches.cs` |
+| `RefuelWorkGiverUtility.CanRefuel` | postfix | `Upgrades/LauncherReadyPatches.cs` |
+| `RefuelWorkGiverUtility.FindBestFuel` | postfix | `Upgrades/LauncherReadyPatches.cs` |
 | `Region.DangerFor` | postfix | `Gases/BadAirPatches.cs` |
 | `Scenario.GetFirstConfigPage` | postfix | `Setup/Page_PhobosColonySetup.cs` |
 | `Settlement.GetCaravanGizmos` | postfix | `Identity/IdentityPatches.cs` |

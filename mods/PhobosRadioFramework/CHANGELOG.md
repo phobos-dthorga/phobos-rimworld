@@ -5,6 +5,21 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.553.0] - 2026-12-24 - Draft
+
+The launch silo waits for a satellite whose upgrades are not finished (slice uq-s2; docs/development/upgrade-queues.md, UQ10). It needs D'thorga
+Framework 0.885.0. The words are agent-authored. No setting is added, removed or given a new default.
+
+### Changed
+
+- **Queue a satellite's upgrades, and the silo waits for them.** Order several on a satellite lying at home, and they are fitted one after another.
+  Colonists load it once the queue is empty.
+- **The silo says so** while the only satellite it can take still has upgrades to come, instead of saying there is none in stock.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.552.0] - 2026-12-24 - Draft
 
 Troposcatter at repeater masts (RU13 in docs/development/radio-upgrades-review.md), and three things that worked but were never said where one looks: the laser, the listening post and a radar site's bearing. Troposcatter had been refused at every mast since 0.187.0, and stayed so after masts took generators in 0.488.0. No setting is added, removed or given a new default.

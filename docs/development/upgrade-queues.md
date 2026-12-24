@@ -1,6 +1,6 @@
 # Upgrade queues
 
-**Status (24 Dec 2026):** uq-s1 is built (Framework 0.884.0): the shared queue, buildings and items. uq-s2 to uq-s5 have the owner's go and are being built.
+**Status (24 Dec 2026):** uq-s1 is built (Framework 0.884.0): the shared queue, buildings and items; uq-s2 (Framework 0.885.0, Radio 0.553.0): the launch waits for a satellite's queue. uq-s3 to uq-s5 have the owner's go and are being built.
 
 The owner asked (24 Dec 2026): "I want for the ability to queue upgrades whether it's for our satellites, vehicles, buildings, etc. and perhaps too,
 it could work with our, 'One systems model for vehicles and buildings', as well which is only partially built."

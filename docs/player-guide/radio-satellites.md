@@ -19,6 +19,7 @@
 3. Make a satellite at the **fabrication bench**. Colonists load it into the silo.
    - **With several kinds in store, tell each silo what it takes.** Press **Load** on the silo and pick a satellite: colonists then
      bring only that kind. On **any satellite**, as every silo starts, they bring whichever is nearest to them.
+   - **A satellite with upgrades still in its queue is not loaded.** Finish them, or take them out of the queue; the silo says when it waits for this.
    - One already inside stays until it is launched or unloaded.
    - **Unload satellite** on the silo takes it out and sets it down beside it, with everything fitted to it (from Radio 0.549.0). Colonists then
      load nothing there until you pick a load again under **Load**, or switch automatic refuelling back on.

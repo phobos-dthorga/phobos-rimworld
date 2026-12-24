@@ -42,6 +42,9 @@ public class CompPhobosBuildingUpgrades : ThingComp, IBuildingWork, IPhobosFitte
     /// <summary>The upgrades fitted, for a launcher that takes this item up (Framework 0.617.0).</summary>
     IEnumerable<Def> IPhobosFittedParts.FittedParts => fitted;
 
+    /// <summary>An item with upgrades still to be fitted is not loaded for launch (0.885.0, UQ10).</summary>
+    string? IPhobosFittedParts.NotReady => Queue.Any ? "PhobosUpgradeQueue_NotReady".Translate(parent.LabelShort.Named("THING"), Queue.Count.Named("COUNT")).Resolve() : null;
+
     void IPhobosFittedParts.PutBack(IReadOnlyCollection<string> parts)
     {
         foreach (string name in parts)

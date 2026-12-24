@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.885.0] - 2026-12-24 - Draft
+
+A satellite is not loaded for launch while upgrades are still in its queue (slice uq-s2; docs/development/upgrade-queues.md, UQ10). The words are
+agent-authored. No setting is added, removed or given a new default.
+
+### Changed
+
+- **A satellite waits for its upgrades.** Colonists do not load one into a silo while its queue holds anything, so it never leaves without the camera
+  you ordered. A held queue counts too: finish it, or take the upgrades out.
+
+### For modders
+
+- IPhobosFittedParts.NotReady says why an item is not to be loaded into a launcher yet, and LauncherLoading.MayLoad asks it. A mod with its own
+  search for a payload asks MayLoad for each item.
+
+### Save compatibility
+
+- Safe to update mid-game. A satellite already in a silo is not touched.
+
 ## [0.884.0] - 2026-12-24 - Draft
 
 Upgrades can be queued on buildings and on satellites awaiting launch (slice uq-s1; docs/development/upgrade-queues.md, UQ1 to UQ9). The words are
