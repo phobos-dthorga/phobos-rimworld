@@ -5,6 +5,24 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.551.0] - 2026-12-24 - Draft
+
+Missile batteries laid out freely, and a battery that says what it is missing (RD37 in docs/development/radar-and-air-defence.md). The reach, cost and texts are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Missile launchers can stand anywhere on your map.** Fit buried launch cables (150 steel, 4 components) to a fire-control radar, and it guides its launchers, and helps your gun turrets aim at aircraft and falling pods, however far off they stand.
+- **An alert when a missile launcher can never fire.** It names each launcher with no fire-control radar of its own kind in reach, and says what to build or move.
+- **Rings and links while you place a battery.** Green reaches, red is too far, and planned buildings count, so a whole battery can be laid out at once.
+
+### Changed
+
+- **Launchers and fire-control radars name what they wait for**: the exact radar or launcher, its reach, and how far off the nearest one is.
+
+### Save compatibility
+
+- Safe to add to a running colony. Batteries already built keep their reach until you fit the cables.
+
 ## [0.550.1] - 2026-12-23 - Draft
 
 Joint research and the Osprey's nose gun, a new project of D'thorga Vehicles 0.175.0 (slice ar-s5.2; docs/development/aircraft-attack-runs.md). No setting is added, removed or given a new default.

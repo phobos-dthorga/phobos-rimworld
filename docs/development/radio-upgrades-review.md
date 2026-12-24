@@ -408,6 +408,8 @@ Costs, work and the figures not sourced below are authored [A], for the owner to
 | Optical tracker | The three fire-control radars | 40 steel, 5 components, 1 advanced component | 4,000, 8 | Surface-to-air missiles |
 | Ready rack | The three launchers | 100 steel, 2 components | 3,000, 6 | Surface-to-air missiles |
 
+**Added since:** buried launch cables for the three fire-control radars (Radio 0.551.0, [RD37](radar-and-air-defence.md#rd37-a-battery-laid-out-freely-23-dec-2026)).
+
 ## Slice 6 as built (Radio 0.194.0)
 
 Costs, work, watts, research and the figures not sourced below are authored [A], for the owner to revise. What shows from outside is drawn on the building by

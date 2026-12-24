@@ -229,7 +229,7 @@ public class MapComponent_PhobosAirDefence : MapComponent
     /// maps the player's may also be on).</summary>
     public static bool Linked(CompFireControlRadar control, CompSamLauncher launcher) =>
         launcher.Props.system == control.Props.system && launcher.parent.Faction == control.parent.Faction
-        && launcher.parent.Position.InHorDistOf(control.parent.Position, control.Props.linkCells);
+        && control.Reaches(launcher.parent.Position);
 
     /// <summary>Whether it is the player's: only the player's fire by the colony's radar picture, at raids on their way in and by mistake.</summary>
     static bool Ours(ThingComp comp) => comp.parent.Faction == Faction.OfPlayer;
@@ -251,6 +251,30 @@ public class MapComponent_PhobosAirDefence : MapComponent
             any ??= control;
         }
         return any;
+    }
+
+    /// <summary>The nearest fire-control radar of a launcher's own system and side, in reach or not; null with none on the map.</summary>
+    public CompFireControlRadar? NearestOfItsKind(CompSamLauncher launcher)
+    {
+        CompFireControlRadar? nearest = null;
+        foreach (CompFireControlRadar control in controls)
+        {
+            if (control.Props.system != launcher.Props.system || control.parent.Faction != launcher.parent.Faction) continue;
+            if (nearest == null || launcher.parent.Position.DistanceToSquared(control.parent.Position) < launcher.parent.Position.DistanceToSquared(nearest.parent.Position))
+                nearest = control;
+        }
+        return nearest;
+    }
+
+    /// <summary>A launch only the buried cables made possible, for the test list (Radio 0.551.0).</summary>
+    private static void NoteCables(CompFireControlRadar control, CompSamLauncher launcher)
+    {
+        float cells = (launcher.parent.Position - control.parent.Position).LengthHorizontal;
+        if (!control.ReachesWholeMap || cells <= control.LinkCells || !Seen.Wants("radio.launch-cables", launcher.parent)) return;
+        Seen.Note("radio.launch-cables", launcher.parent, cells.ToString("0") + " cells from " + control.parent.LabelShort, null, new[]
+        {
+            new KeyValuePair<string, double>("cells", cells), new KeyValuePair<string, double>("beyond", cells - control.LinkCells),
+        });
     }
 
     /// <summary>A battery that is free to fire at something this high, with a missile to fire, or null (Radio 0.212.0, FD22).</summary>
@@ -362,6 +386,7 @@ public class MapComponent_PhobosAirDefence : MapComponent
         control.AimAt((target.DrawPos - control.parent.DrawPos).AngleFlat(), arrives);
         pick.Launched(now, (target.DrawPos - pick.parent.DrawPos).AngleFlat());
         engaged.Add(target);
+        NoteCables(control, pick);
         string kind = !Ours(control) ? "enemy" : aircraft ? "aircraft" : "pod";
         if (Seen.Wants("radio.sam-launch", pick.parent, kind))
             Seen.Note("radio.sam-launch", pick.parent, "at " + target.LabelShort + ", chance " + chance.ToString("0.00"), kind);
@@ -478,6 +503,7 @@ public class MapComponent_PhobosAirDefence : MapComponent
                 control.TryTakeChannel(now, now + pick.Props.cycleTicks);
                 control.AimAt(raid.bearing, now + pick.Props.cycleTicks);
                 pick.Launched(now, raid.bearing);
+                NoteCables(control, pick);
                 string kind = raid.air ? "air" : "drop";
                 if (Seen.Wants("radio.sam-launch-inbound", pick.parent, kind))
                     Seen.Note("radio.sam-launch-inbound", pick.parent, AirDefence.Distance(ground) + " out, chance " + chance.ToString("0.00"), kind);

@@ -26,7 +26,7 @@ public static class RadarGuns
         float metresPerCell = RadioMod.Settings.metresPerCell;
         foreach (CompFireControlRadar control in defence.Controls)
         {
-            if (!control.Working || !gun.Position.InHorDistOf(control.parent.Position, control.Props.linkCells)) continue;
+            if (!control.Working || !control.Reaches(gun.Position)) continue;
             if (!control.Tracks((control.parent.Position - target.Position).LengthHorizontal * metresPerCell)) continue;
             return control;
         }
@@ -40,7 +40,7 @@ public static class RadarGuns
         foreach (Building building in control.parent.Map.listerBuildings.allBuildingsColonist)
         {
             if (building is Building_Turret && building.def.building?.IsMortar != true && building.GetComp<CompSamLauncher>() == null
-                && building.Position.InHorDistOf(control.parent.Position, control.Props.linkCells))
+                && control.Reaches(building.Position))
                 count++;
         }
         return count;

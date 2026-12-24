@@ -364,6 +364,9 @@
     <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
     <designationCategory>PhobosRadio_Architect</designationCategory>
     <tickerType>Rare</tickerType>
+    <placeWorkers>
+      <li>Phobos.Radio.UI.PlaceWorker_Battery</li>
+    </placeWorkers>
     <building>
       <destroySound>BuildingDestroyed_Metal_Big</destroySound>
     </building>
@@ -374,7 +377,7 @@
   <ThingDef ParentName="PhobosRadio_AirDefenceBase">
     <defName>PhobosRadio_LauncherShortRange</defName>
     <label>short-range missile launcher</label>
-    <description>A small launcher with four short-range missiles on its rails. It fires at hostile drop pods and aircraft over the colony, and at air raids in their last few kilometres, when a short-range fire-control radar within 25 cells has a free channel and a radar station sees the target. It cannot reach above 3 km, so it does nothing to a drop's carrier on its way in. Needs open sky over all of it.</description>
+    <description>A small launcher with four short-range missiles on its rails. It fires at hostile drop pods and aircraft over the colony, and at air raids in their last few kilometres, when a short-range fire-control radar within 25 cells (or anywhere on the map, with buried launch cables) has a free channel and a radar station sees the target. It cannot reach above 3 km, so it does nothing to a drop's carrier on its way in. Needs open sky over all of it.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/AirDefence/LauncherShortRange</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -487,7 +490,7 @@
   <ThingDef ParentName="PhobosRadio_AirDefenceBase">
     <defName>PhobosRadio_FireControlShortRange</defName>
     <label>short-range fire-control radar</label>
-    <description>A small tracking radar on a trailer. A radar station finds a target; this one holds a narrow beam on it and steers a short-range missile along that line. It guides one missile at one target at a time, for every short-range launcher within 25 cells; the second tracker upgrade makes it two. Needs open sky over all of it.</description>
+    <description>A small tracking radar on a trailer. A radar station finds a target; this one holds a narrow beam on it and steers a short-range missile along that line. It guides one missile at one target at a time, for every short-range launcher within 25 cells, or anywhere on the map with buried launch cables; the second tracker upgrade makes it two. Needs open sky over all of it.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/AirDefence/FireControlShortRange</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -556,7 +559,7 @@
   <ThingDef ParentName="PhobosRadio_AirDefenceBase">
     <defName>PhobosRadio_LauncherMediumRange</defName>
     <label>medium-range missile launcher</label>
-    <description>A towed launcher with three medium-range missiles. It fires at drop and air raids while they are still on their way in, from about 25 km out, when a medium-range illuminator radar within 30 cells has a free channel and the raid has been identified. Its missiles take too long to arm to fire over the colony itself. Needs open sky over all of it.</description>
+    <description>A towed launcher with three medium-range missiles. It fires at drop and air raids while they are still on their way in, from about 25 km out, when a medium-range illuminator radar within 30 cells (or anywhere on the map, with buried launch cables) has a free channel and the raid has been identified. Its missiles take too long to arm to fire over the colony itself. Needs open sky over all of it.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/AirDefence/LauncherMediumRange</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -676,7 +679,7 @@
   <ThingDef ParentName="PhobosRadio_AirDefenceBase">
     <defName>PhobosRadio_FireControlMediumRange</defName>
     <label>medium-range illuminator radar</label>
-    <description>A pair of dishes that keep a steady beam on one target, so a medium-range missile can home on the echo. It lights one target at a time for every medium-range launcher within 30 cells; the second tracker upgrade makes it two, the phased array four. Needs open sky over all of it.</description>
+    <description>A pair of dishes that keep a steady beam on one target, so a medium-range missile can home on the echo. It lights one target at a time for every medium-range launcher within 30 cells, or anywhere on the map with buried launch cables; the second tracker upgrade makes it two, the phased array four. Needs open sky over all of it.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/AirDefence/FireControlMediumRange</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -752,7 +755,7 @@
   <ThingDef ParentName="PhobosRadio_AirDefenceBase">
     <defName>PhobosRadio_LauncherLongRange</defName>
     <label>long-range missile launcher</label>
-    <description>A single rail for one long-range missile, on a turning base. It fires at a drop's carrier while it is still far out, from about 35 km, when a long-range guidance radar within 40 cells has a free channel and the raid has been identified. It cannot reach anything flying below about 450 m, so low air raids pass under it, and it cannot fire over the colony itself. One launcher holds one missile: a battery is several. Needs open sky over all of it.</description>
+    <description>A single rail for one long-range missile, on a turning base. It fires at a drop's carrier while it is still far out, from about 35 km, when a long-range guidance radar within 40 cells (or anywhere on the map, with buried launch cables) has a free channel and the raid has been identified. It cannot reach anything flying below about 450 m, so low air raids pass under it, and it cannot fire over the colony itself. One launcher holds one missile: a battery is several. Needs open sky over all of it.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/AirDefence/LauncherLongRange</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -860,7 +863,7 @@
   <ThingDef ParentName="PhobosRadio_AirDefenceBase">
     <defName>PhobosRadio_FireControlLongRange</defName>
     <label>long-range guidance radar</label>
-    <description>A van with two fan-beam antennas that sweep a slice of sky, track a target in it, and steer a long-range missile to it by radio. It guides missiles at one target at a time for every long-range launcher within 40 cells; the second tracker upgrade makes it two, the phased array four. Needs open sky over all of it.</description>
+    <description>A van with two fan-beam antennas that sweep a slice of sky, track a target in it, and steer a long-range missile to it by radio. It guides missiles at one target at a time for every long-range launcher within 40 cells, or anywhere on the map with buried launch cables; the second tracker upgrade makes it two, the phased array four. Needs open sky over all of it.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/AirDefence/FireControlLongRange</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -1028,6 +1031,28 @@
     <researchPrerequisite>PhobosRadio_AirDefence</researchPrerequisite>
     <figures>
       <li><name>opticalTracker</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- Radio 0.551.0 (docs/development/radar-and-air-defence.md, RD37). Under the ground, so nothing of it is drawn. Reach, cost, work and skill authored. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeLaunchCables</defName>
+    <label>buried launch cables</label>
+    <description>Armoured signal cables in a deep trench, filled in again, from the radar to wherever its launchers and guns stand. It guides launchers of its own kind, and lays gun turrets on aircraft and falling pods, anywhere on the map. It does not reach another colony. No jammer can touch a cable.</description>
+    <buildings>
+      <li>PhobosRadio_FireControlShortRange</li>
+      <li>PhobosRadio_FireControlMediumRange</li>
+      <li>PhobosRadio_FireControlLongRange</li>
+    </buildings>
+    <costList>
+      <Steel>150</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <work>5000</work>
+    <constructionSkill>6</constructionSkill>
+    <researchPrerequisite>PhobosRadio_AirDefence</researchPrerequisite>
+    <figures>
+      <li><name>launchCables</name><value>1</value></li>
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 

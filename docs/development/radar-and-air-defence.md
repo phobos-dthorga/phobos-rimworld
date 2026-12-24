@@ -8,7 +8,7 @@ the sum; Radio Framework 0.79.0, D'thorga Framework 0.386.0, test rows 829 to 83
 picked pictures (paid art, about US$1.13 in all, 29 Nov 2026). One rule was built before them,
 as a fix to code already built: RD7's one hold per raid (Framework 0.383.0, test row 796). **Slice 4, part 1 is built** (RD10 and RD11: three missile batteries; Radio Framework 0.85.0,
 D'thorga Framework 0.388.0, test rows 845 to 849, **buildable from Radio Framework 0.91.0**, with the owner's picked pictures (paid art, about US$1.66 in all, 30 Nov 2026);
-[as built](#slice-4-as-built-30-nov-2026)). **The data link between colonies has a speed since Radio Framework 0.173.0** ([as built](radio-data-links.md#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)). **Parts 2 and 3 are built** (RD13 radar-aimed guns, RD33 orbital surveillance; Radio Framework 0.96.0, test rows 881 and 882). **RD14's batteries on the world map are built** (Framework 0.460.0, [with the dispatches](faction-dispatches.md#your-own-aircraft-and-your-own-batteries)). **RD14's batteries on a town's own map are built** (Radio 0.453.0, [as built](#rd14-on-the-map-as-built-radio-04530-framework-06620-13-dec-2026)). **RD35, a call on guard before a site fires, is built** (Framework 0.691.0, Signals and Society 0.478.0, [as built](#rd35-a-call-on-guard-before-a-site-fires-15-dec-2026)). **RD36, a bluff when an enemy calls on guard, is built** (Framework 0.693.0, Signals and Society 0.479.0, [as built](#rd36-a-bluff-when-an-enemy-calls-on-guard-15-dec-2026)). Of slice 4 only RD34 (enemy gravships) remains; it and slices 5 to 11 are proposals, each on the
+[as built](#slice-4-as-built-30-nov-2026)). **The data link between colonies has a speed since Radio Framework 0.173.0** ([as built](radio-data-links.md#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)). **Parts 2 and 3 are built** (RD13 radar-aimed guns, RD33 orbital surveillance; Radio Framework 0.96.0, test rows 881 and 882). **RD14's batteries on the world map are built** (Framework 0.460.0, [with the dispatches](faction-dispatches.md#your-own-aircraft-and-your-own-batteries)). **RD14's batteries on a town's own map are built** (Radio 0.453.0, [as built](#rd14-on-the-map-as-built-radio-04530-framework-06620-13-dec-2026)). **RD35, a call on guard before a site fires, is built** (Framework 0.691.0, Signals and Society 0.478.0, [as built](#rd35-a-call-on-guard-before-a-site-fires-15-dec-2026)). **RD36, a bluff when an enemy calls on guard, is built** (Framework 0.693.0, Signals and Society 0.479.0, [as built](#rd36-a-bluff-when-an-enemy-calls-on-guard-15-dec-2026)). **RD37, a battery laid out freely, is built** (Signals and Society 0.551.0, [as built](#rd37-a-battery-laid-out-freely-23-dec-2026)). Of slice 4 only RD34 (enemy gravships) remains; it and slices 5 to 11 are proposals, each on the
 owner's word ([order of slices](#an-order-of-slices-agents-default)). **Amended 6 Dec 2026** ([radar on the move](radar-on-the-move.md)):
 RD8's contacts on the world map become clickable, labelled marks with one selected object (the owner's card), not a world object each;
 radars carried by vehicles, aircraft and boats (with RD30's marine radar) are designed there.
@@ -841,6 +841,28 @@ The decision itself reads figures RD35 already worked out. No recording: none is
 "nearby"; a subpersona never bluffs; a faction picked once a contact and kept while it stays plausible; an industrial bar for a
 faction below industrial. **Not built**: the bluff's own icon (the next art batch); a bluff by another faction's aircraft; a
 claimed faction's own air defence knowing the aircraft is none of theirs.
+
+
+## RD37: a battery laid out freely (23 Dec 2026)
+
+**Built in Signals and Society 0.551.0** (test rows 3074 and 3075). The owner's colony had five medium-range launchers with no illuminator radar, a new
+one planned 50 cells from them, and two short-range launchers beside a medium-range radar. Nothing in the game said why none could fire. The owner, 23 Dec 2026: document
+it "in the appropriate places", "with the necessary upgrades to allow players the freedom to place buildings wherever they wish".
+
+| Part | How |
+| --- | --- |
+| **Buried launch cables** | An upgrade for the three fire-control radars (figure `launchCables`). The radar serves launchers of its own system, and lays guns (RD13), anywhere on its map: 150 steel, 4 components, 5,000 work, skill 6, after surface-to-air missiles |
+| **Placing preview** | `PlaceWorker_Battery`: the rings, a green line to each partner in reach, a red line from a launcher to the nearest radar of its kind too far off. Planned and half-built ones count. It never blocks placement |
+| **Alert** | `Alert_PhobosLauncherUnguided`: "Missile launcher unguided", naming each launcher and what to build or move |
+| **Inspect lines** | A launcher names the radar it needs as the build menu does, how far off the nearest is, or that its radar is not working. A radar names the launcher it waits for |
+
+- **What it lets, stops and changes**: it lets launchers stand anywhere; it stops nothing; it changes base layout, since a battery no longer has to stand in one block.
+  **Noticed by** nothing beyond the battery, by choice. **Risk**: none, so no setting.
+- **Agent's choices, for the owner to revise**: the whole map rather than a longer ring; the cost; guns included, so that a radar has one reach and not two; cables rather than a radio link. Cables
+  are under the ground, so nothing of them has to be drawn, and no jammer reaches them. That one upgrade covers any distance at one price is a simplification.
+- **Left as it is**: a battery serves its own map only, and each system needs its own radar. Towns' batteries take no upgrades, so theirs are unchanged.
+- **Cost** [not measured]: the upgrade is read when fitted or taken off and once a rare tick, then kept, so a battery's look asks one stored value where it measured a distance. The
+  alert is a list count a map with no launcher, else launchers by radars, a few of each. The preview runs only while placing.
 
 ## Questions for the owner
 

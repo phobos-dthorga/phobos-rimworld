@@ -9,7 +9,7 @@ pals, savings and loans, joint research, help from other factions, client states
 
 One of House D'thorga's mods (also spelt dthorga). Formerly D'thorga Radio Framework.
 
-Version 0.550.1, built 23 December 2026 for House D'thorga.
+Version 0.551.0, built 24 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -196,6 +196,7 @@ something is selected; then it works for 1.5 ms of each frame, and again only wh
 | Moving-target filter | Radars | An aircraft below 100 m is seen as well as one in clear sky; little flies that low | 20 steel, 5 components |
 | Watch alarm | Radar console | A bell for an unknown aircraft, missile or shell with nobody at the scope | 10 steel, 1 component |
 | Optical tracker | Fire-control radars | A camera that tracks through any jamming to 3.4, 12.5 or 17.5 km; blind in rain, snow and fog | 40 steel, 5 components, 1 advanced component |
+| Buried launch cables | Fire-control radars | Guides its launchers, and helps gun turrets aim, anywhere on its map instead of within 25, 30 or 40 cells | 150 steel, 4 components |
 | Ready rack | Missile launchers | Twice the missiles held, half the time between launches | 100 steel, 2 components |
 | Passive radar | Radio terminal | Sees aircraft and drops to about 100 km by a town's broadcast, sending nothing; needs a VHF antenna away from the machines | 20 steel, 6 components, 1 advanced component |
 | Morse key | Radio desk, HF station, terminal | Keeps a convoy in touch by Morse far beyond voice; the HF manpack has a key of its own | 8 steel, 1 component |

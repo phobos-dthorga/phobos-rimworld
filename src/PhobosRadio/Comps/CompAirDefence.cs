@@ -76,6 +76,9 @@ public class CompFireControlRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpg
     private readonly TurningPart turning = new();
     private readonly TurningPart cameraTurning = new();
 
+    /// <summary>Not saved: read from the fitted upgrades as it spawns, so also after a load (<see cref="Look"/>).</summary>
+    private bool wholeMap;
+
     /// <summary>Weather that costs a gunner more of their aim than this leaves (fog, mostly) hides a target from a camera too [authored].</summary>
     private const float ClearWeatherAccuracy = 0.95f;
 
@@ -89,6 +92,16 @@ public class CompFireControlRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpg
     public bool HoldFire => holdFire;
 
     public bool Working => parent.Spawned && (power == null || power.PowerOn) && (flick == null || flick.SwitchIsOn) && !roofed && !parent.IsBrokenDown();
+
+    /// <summary>How far its launchers and guns may stand from it without buried cables, in cells.</summary>
+    public float LinkCells => Props.linkCells;
+
+    /// <summary>Whether cables buried to its launchers and guns let them stand anywhere on its map (Radio 0.551.0, RD37). Kept, since every look of a
+    /// battery asks it: read again when an upgrade is fitted or taken off, and once a rare tick.</summary>
+    public bool ReachesWholeMap => wholeMap;
+
+    /// <summary>Whether it serves a launcher or gun standing here, on its own map.</summary>
+    public bool Reaches(IntVec3 cell) => wholeMap || cell.InHorDistOf(parent.Position, Props.linkCells);
 
     /// <summary>How far it tracks through the jammers round it, in metres; infinite when none jams it.</summary>
     public double BurnThroughMetres => burnThroughMetres;
@@ -165,6 +178,7 @@ public class CompFireControlRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpg
     {
         if (!parent.Spawned) return;
         roofed = AirDefence.AnyRoofOver(parent);
+        wholeMap = RadioUpgrades.Figure(parent, RadioUpgrades.LaunchCables, 0f) >= 1f;
         burnThroughMetres = RadarJamming.ThroughMetres(parent, RadarJamming.Resistance(parent, Props.peakPowerWatts, Props.antennaGainDbi));
         WeatherManager weather = parent.Map.weatherManager;
         clearForCamera = weather.RainRate <= 0.01f && weather.SnowRate <= 0.01f && weather.CurWeatherAccuracyMultiplier >= ClearWeatherAccuracy;
@@ -236,15 +250,30 @@ public class CompFireControlRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpg
 
     /// <summary>How far it would track through the jamming on it now by hopping, and how far a camera here would see (Radio 0.192.0).</summary>
     public string? UpgradeNote(PhobosBuildingUpgradeDef def, UpgradeView without, UpgradeView with) =>
+        without.Figure(RadioUpgrades.LaunchCables, 0f) != with.Figure(RadioUpgrades.LaunchCables, 0f) ? CablesNote() :
         without.Figure(RadioUpgrades.OpticalTracker, 0f) != with.Figure(RadioUpgrades.OpticalTracker, 0f)
             ? "PhobosAirDefence_CameraNote".Translate(AirDefence.Distance(Props.cameraMetres).Named("RANGE")).Resolve()
             : RadarJamming.HoppingNote(parent, burnThroughMetres, without, with);
+
+    /// <summary>How many launchers of its kind stand on this map, and how many of them its ring reaches without cables.</summary>
+    private string? CablesNote()
+    {
+        if (!parent.Spawned) return null;
+        int all = 0, near = 0;
+        foreach (CompSamLauncher launcher in MapComponent_PhobosAirDefence.For(parent.Map).Launchers)
+        {
+            if (launcher.Props.system != Props.system || launcher.parent.Faction != parent.Faction) continue;
+            all++;
+            if (launcher.parent.Position.InHorDistOf(parent.Position, Props.linkCells)) near++;
+        }
+        return "PhobosAirDefence_CablesNote".Translate(near.Named("NEAR"), all.Named("ALL")).Resolve();
+    }
 
     public override void PostDrawExtraSelectionOverlays()
     {
         base.PostDrawExtraSelectionOverlays();
         if (!parent.Spawned) return;
-        if (Props.linkCells < GenRadial.MaxRadialPatternRadius) GenDraw.DrawRadiusRing(parent.Position, Props.linkCells);
+        if (!wholeMap && Props.linkCells < GenRadial.MaxRadialPatternRadius) GenDraw.DrawRadiusRing(parent.Position, Props.linkCells);
         foreach (CompSamLauncher launcher in MapComponent_PhobosAirDefence.For(parent.Map).LaunchersOf(this))
             GenDraw.DrawLineBetween(parent.TrueCenter(), launcher.parent.TrueCenter(), SimpleColor.Green);
     }
@@ -264,8 +293,11 @@ public class CompFireControlRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpg
         int channels = Channels;
         string text = "PhobosAirDefence_ControlInspect".Translate(Props.bandLabel.Named("BAND"),
             FreeChannels(Find.TickManager.TicksGame).Named("FREE"), channels.Named("CHANNELS"), launchers.Named("LAUNCHERS"), missiles.Named("MISSILES"));
-        if (launchers == 0) text += "\n" + "PhobosAirDefence_ControlNoLauncher".Translate(Props.linkCells.ToString("0").Named("CELLS"));
+        if (launchers == 0) text += "\n" + (wholeMap
+            ? "PhobosAirDefence_ControlNoLauncherOnMap".Translate(LauncherName.Named("LAUNCHER"))
+            : "PhobosAirDefence_ControlNoLauncher".Translate(LauncherName.Named("LAUNCHER"), Props.linkCells.ToString("0").Named("CELLS")));
         else if (MapComponent_PhobosRadar.For(parent.Map) is { WorkingRadarCount: 0, Passive.Count: 0 }) text += "\n" + "PhobosAirDefence_NoSearchRadar".Translate();
+        if (wholeMap) text += "\n" + "PhobosAirDefence_ControlCables".Translate();
         int guns = RadarGuns.GunsWithin(this);
         if (guns > 0) text += "\n" + "PhobosAirDefence_ControlGuns".Translate(guns.Named("GUNS"));
         if (holdFire) text += "\n" + "PhobosAirDefence_HoldingFire".Translate();
@@ -276,6 +308,8 @@ public class CompFireControlRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpg
                 : "PhobosAirDefence_CameraBlind".Translate());
         return text;
     }
+
+    private string LauncherName => BatteryKinds.Launchers(Props.system) is { Count: > 0 } kinds ? kinds[0].label : parent.def.label;
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
@@ -518,9 +552,21 @@ public class CompSamLauncher : ThingComp, IPhobosUpgradePicture
             AirDefence.Distance(Props.maxHeightMetres).Named("HIGH"));
         if (!FiresOverMap) text += "\n" + "PhobosAirDefence_LauncherNotOverMap".Translate();
         CompFireControlRadar? control = MapComponent_PhobosAirDefence.For(parent.Map).ControlOf(this);
-        text += "\n" + (control == null
-            ? "PhobosAirDefence_LauncherNoControl".Translate()
-            : "PhobosAirDefence_LauncherLinked".Translate(control.parent.LabelShort.Named("RADAR")));
+        text += "\n" + (control == null ? Unguided()
+            : (control.Working ? "PhobosAirDefence_LauncherLinked" : "PhobosAirDefence_LauncherControlOff").Translate(control.parent.LabelShort.Named("RADAR")).Resolve());
         return text;
+    }
+
+    /// <summary>Why no radar guides it, and what to build or move (Radio 0.551.0, RD37): the radar by the name the build menu gives it. For its inspect
+    /// line and the alert.</summary>
+    public string Unguided()
+    {
+        if (MapComponent_PhobosAirDefence.For(parent.Map).NearestOfItsKind(this) is { } far)
+            return "PhobosAirDefence_LauncherTooFar".Translate(far.parent.LabelShort.Named("RADAR"),
+                Mathf.CeilToInt((parent.Position - far.parent.Position).LengthHorizontal).Named("AWAY"), far.LinkCells.ToString("0").Named("CELLS")).Resolve();
+        List<ThingDef> kinds = BatteryKinds.Controls(Props.system);
+        return kinds.Count == 0 ? "PhobosAirDefence_LauncherNoControl".Translate().Resolve()
+            : "PhobosAirDefence_LauncherNeeds".Translate(kinds[0].label.Named("RADAR"),
+                (kinds[0].GetCompProperties<CompProperties_FireControlRadar>()?.linkCells ?? 0f).ToString("0").Named("CELLS")).Resolve();
     }
 }

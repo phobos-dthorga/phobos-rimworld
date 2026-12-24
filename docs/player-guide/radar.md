@@ -10,6 +10,7 @@
 - **Any roof over a radar, a launcher or a dish stops it.** An alert says so.
 - **Raids that walk in are seen only by a radar with the moving-target filter**, and not far out: see [raiders on foot](#raiders-on-foot).
 - **The radar console needs no cable.** It sees every working radar on its map.
+- **A launcher obeys only the fire-control radar of its own size**, on its own map and within its ring. Without one it never fires, and an alert says so.
 - **A battery fires only at what the radar has identified as hostile.** Give somebody **Radar watch**.
 - **Put jammers off while your own trucks or aircraft are out.** They drown your radios too.
 - **A declared air defence zone may fire at a neutral's aircraft that says nothing** and comes at your home, which costs goodwill. Keep somebody on **radio watch** while it is declared, or turn off **Air defence zones fire at silent flights**.
@@ -208,7 +209,15 @@ ground and at sea** (off), shared with the traders on the ground.
 
 1. **A radar station**, which finds the targets.
 2. **A fire-control radar**, which guides the missiles: **one target at a time**, two with the **second tracker**, four with the **phased-array antenna**.
-3. **Launchers of the same system** within its ring. Select it to see the ring and the links.
+3. **Launchers of the same system** within its ring: **25 cells** for short-range, **30** for medium-range, **40** for long-range.
+
+**A short-range radar cannot guide a medium-range launcher, nor any other mix.** While you place either one, the rings and links show:
+**green** reaches, **red** is too far. Planned ones count, so you can lay out a whole battery at once. A launcher with no radar says why it
+cannot fire, and what to build.
+
+**To put launchers wherever you like, fit buried launch cables** to the fire-control radar (**Upgrades** on the radar). It then reaches
+its launchers and gun turrets anywhere on its map. **Every map needs its own battery**: cables do not reach another colony, and firing at
+aircraft and pods overhead needs a radar station on that same map.
 
 Make **missiles** at the fabrication bench. Colonists haul them to the launcher.
 
@@ -229,13 +238,14 @@ out of the ring. The setting **Launch backblasts hurt people** (D'thorga Framewo
 - **A pod that is hit still lands**, with everyone inside downed.
 - **Pods that fall with no warning are not fired on**, unless you turn on **Air defence fires at unidentified contacts**. Friends and neutrals are never fired at on purpose, outside an [air defence zone](#air-defence-zones).
 - **Hold fire** stops its launchers. Use it when a friend flies in, if [mistakes](help-from-other-factions.md#your-own-missiles) are on.
-- **Gun turrets within a fire-control radar's ring aim better** at aircraft and falling pods.
+- **Gun turrets within a fire-control radar's ring aim better** at aircraft and falling pods; with buried launch cables, all on the map.
 - **Raiders' aircraft fire chaff and flares at your launches**, with D'thorga Framework's vehicles. Flares may draw off a short-range
   missile, chaff a medium- or long-range one. Chaff shows on the scope as flickering speckles. **Chaff and flares can draw your
   missiles off** turns it off.
 
 | Upgrade | What it does |
 | --- | --- |
+| **Buried launch cables** (fire-control radar) | Reaches its launchers and gun turrets anywhere on its map |
 | **Ready rack** (launcher) | Holds twice as many missiles, and half the time between launches |
 | **Optical tracker** (fire-control radar) | Follows a target when jammed, to 3.4, 12.5 or 17.5 km. **Rain, snow and fog blind it** |
 

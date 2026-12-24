@@ -97,6 +97,8 @@ public static class RadioUpgrades
     public const string TapeCamera = "tapeCamera";
     /// <summary>1 with a camera that tracks beside a fire-control radar (Radio 0.192.0, RU29).</summary>
     public const string OpticalTracker = "opticalTracker";
+    /// <summary>1 with cables buried from a fire-control radar to its launchers and guns (Radio 0.551.0, RD37): it serves them anywhere on its map.</summary>
+    public const string LaunchCables = "launchCables";
     /// <summary>1 when a flat array steers a fire-control radar's beam, so nothing turns (Radio 0.192.0).</summary>
     public const string PhasedArray = "phasedArray";
     /// <summary>1 with missiles kept beside a launcher's rails (Radio 0.192.0, RU31): as many again, and half the time between launches.</summary>

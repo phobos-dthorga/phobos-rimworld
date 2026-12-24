@@ -6,9 +6,12 @@
   <PhobosAirDefence_Roofed>Under a roof: it cannot work. It needs open sky over all of it.</PhobosAirDefence_Roofed>
   <PhobosAirDefence_Off>Not working: it needs power.</PhobosAirDefence_Off>
   <PhobosAirDefence_ControlInspect>{BAND} fire-control radar. Free to guide at {FREE} of {CHANNELS} targets. Launchers linked: {LAUNCHERS}, with {MISSILES} missiles ready.</PhobosAirDefence_ControlInspect>
-  <PhobosAirDefence_ControlNoLauncher>Waiting for a launcher of its own kind within {CELLS} cells.</PhobosAirDefence_ControlNoLauncher>
+  <PhobosAirDefence_ControlNoLauncher>Waiting for a {LAUNCHER} within {CELLS} cells. It guides no other kind.</PhobosAirDefence_ControlNoLauncher>
+  <PhobosAirDefence_ControlNoLauncherOnMap>Waiting for a {LAUNCHER} anywhere on this map. It guides no other kind.</PhobosAirDefence_ControlNoLauncherOnMap>
+  <PhobosAirDefence_ControlCables>Buried cables link it to its launchers and guns anywhere on this map.</PhobosAirDefence_ControlCables>
+  <PhobosAirDefence_CablesNote>Here: {NEAR} of the {ALL} launchers of its kind on this map are in reach without cables. With them, all are.</PhobosAirDefence_CablesNote>
   <PhobosAirDefence_NoSearchRadar>Waiting for a radar station: it fires only at what a working radar station sees.</PhobosAirDefence_NoSearchRadar>
-  <PhobosAirDefence_ControlGuns>Lays {GUNS} gun turrets near by on aircraft and falling pods, so they hit them more often.</PhobosAirDefence_ControlGuns>
+  <PhobosAirDefence_ControlGuns>Lays {GUNS} gun turrets on aircraft and falling pods, so they hit them more often.</PhobosAirDefence_ControlGuns>
   <PhobosAirDefence_HoldingFire>Holding fire.</PhobosAirDefence_HoldingFire>
   <PhobosAirDefence_Jammed>Jammed: it tracks only out to {RANGE}.</PhobosAirDefence_Jammed>
   <PhobosAirDefence_CameraClear>Its camera tracks to {RANGE}, jammed or not.</PhobosAirDefence_CameraClear>
@@ -18,7 +21,12 @@
   <PhobosAirDefence_HoldFireDesc>While on, the launchers this radar guides fire at nothing. Turn it on to save missiles, or while friends you cannot be sure of are in the air.</PhobosAirDefence_HoldFireDesc>
   <PhobosAirDefence_LauncherInspect>Reaches targets from {MIN} to {MAX} away, between {LOW} and {HIGH} up.</PhobosAirDefence_LauncherInspect>
   <PhobosAirDefence_LauncherNotOverMap>Its missiles need room to arm: it fires at raids while they are still on their way in, never over the colony itself.</PhobosAirDefence_LauncherNotOverMap>
-  <PhobosAirDefence_LauncherNoControl>Waiting for a fire-control radar of its own kind near by: without one it cannot fire.</PhobosAirDefence_LauncherNoControl>
+  <PhobosAirDefence_LauncherNoControl>Cannot fire: it waits for a fire-control radar of its own kind.</PhobosAirDefence_LauncherNoControl>
+  <PhobosAirDefence_LauncherNeeds>Cannot fire: it needs a {RADAR} within {CELLS} cells. No other kind can guide it.</PhobosAirDefence_LauncherNeeds>
+  <PhobosAirDefence_LauncherTooFar>Cannot fire: the nearest {RADAR} is {AWAY} cells away and reaches {CELLS}. Build one closer, or fit buried launch cables to that radar.</PhobosAirDefence_LauncherTooFar>
+  <PhobosAirDefence_LauncherControlOff>Cannot fire: its {RADAR} is not working.</PhobosAirDefence_LauncherControlOff>
+  <PhobosAirDefence_AlertUnguided>Missile launcher unguided</PhobosAirDefence_AlertUnguided>
+  <PhobosAirDefence_AlertUnguidedDesc>A missile launcher fires only when a fire-control radar of its own kind guides it. These have none in reach:</PhobosAirDefence_AlertUnguidedDesc>
   <PhobosAirDefence_LauncherLinked>Guided by {RADAR}.</PhobosAirDefence_LauncherLinked>
 
   <!-- Raids on their way in. -->

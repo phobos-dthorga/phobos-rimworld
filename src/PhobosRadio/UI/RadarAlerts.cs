@@ -71,6 +71,46 @@ public class Alert_PhobosRadarFarInbound : Alert
     public override AlertReport GetReport() => RadarInbound.Report(near: false);
 }
 
+/// <summary>
+/// A missile launcher no fire-control radar guides can never fire (Radio 0.551.0; docs/development/radar-and-air-defence.md, RD37): the alert names
+/// each, and says what to build or move.
+/// <para>Cost: with no launcher, a list count a map each time the game asks its alerts; otherwise the launchers by the fire-control radars, a few of each.</para>
+/// </summary>
+public class Alert_PhobosLauncherUnguided : Alert
+{
+    private readonly List<Thing> culprits = new();
+    private readonly List<CompSamLauncher> unguided = new();
+
+    public Alert_PhobosLauncherUnguided() => defaultLabel = "PhobosAirDefence_AlertUnguided".Translate();
+
+    public override TaggedString GetExplanation()
+    {
+        var text = new StringBuilder("PhobosAirDefence_AlertUnguidedDesc".Translate());
+        foreach (CompSamLauncher launcher in unguided)
+            if (launcher.parent.Spawned) text.AppendLine().Append("  - ").Append(launcher.parent.LabelShortCap).Append(": ").Append(launcher.Unguided());
+        return text.ToString();
+    }
+
+    public override AlertReport GetReport()
+    {
+        culprits.Clear();
+        unguided.Clear();
+        foreach (Map map in Find.Maps)
+        {
+            if (map.GetComponent<MapComponent_PhobosAirDefence>() is not { Launchers.Count: > 0 } defence || !WorldPlaces.PlayersPlace(map)) continue;
+            foreach (CompSamLauncher launcher in defence.Launchers)
+            {
+                if (launcher.parent.Faction != Faction.OfPlayer || defence.ControlOf(launcher) != null) continue;
+                unguided.Add(launcher);
+                culprits.Add(launcher.parent);
+            }
+        }
+        if (culprits.Count == 0) return AlertReport.Inactive;
+        if (Seen.Wants("radio.launcher-unguided", culprits[0])) Seen.Note("radio.launcher-unguided", culprits[0], culprits.Count + " unguided");
+        return AlertReport.CulpritsAre(culprits);
+    }
+}
+
 /// <summary>A radar station under a roof sees nothing (Radio 0.74.0, row RD3): the alert names it, as the game's "cannot be used roofed" does.</summary>
 public class Alert_PhobosRadarRoofed : Alert
 {
