@@ -263,7 +263,7 @@ a save does not hold, for phobos-modkit's mood report. It runs while the game wr
   loaded, one line "tick|mod name|version" for every running D'thorga mod whose version changed since its last line. phobos-modkit's
   test-pass reads the lines from saves, so an event a vehicle saved names the version that recorded it, and evidence older than a
   test row's change is never fresh ([test automation](../test-automation.md)). Nothing runs during play.
-- **`PhobosTiming`**: a dev-mode timing scope, free outside dev mode.
+- **`PhobosTiming`**: a timing scope, free while nothing measures: on in dev mode, or while a tool listens (`SectionMeter`, Framework 0.898.0).
 - **The game's own figures for outside tools** (`GameMeter`, Framework 0.380.0, no setting): a .NET meter, `DThorga.RimWorld`, with
   ticks and frames (counters, so a tool shows them per second), the worst frame since the last reading, the game speed, spawned
   pawns and maps. Fed from the framework's per-frame update; Microsoft's dotnet-counters reads it through the runtime's own pipe,

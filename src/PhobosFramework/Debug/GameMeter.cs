@@ -21,7 +21,9 @@ namespace Phobos.Framework.Debug;
 /// <item><c>rimworld.speed</c>: the game speed (0 paused, 1 normal, 2 fast, 3 superfast, 4 ultrafast);</item>
 /// <item><c>rimworld.pawns</c> and <c>rimworld.maps</c>: spawned pawns on every map, and maps, counted every 60 frames;</item>
 /// <item><c>rimworld.map.ms</c>: each map's own milliseconds, by map and by work (Framework 0.725.0, <see cref="GameMeterMaps"/>), timed only
-/// while a tool listens.</item>
+/// while a tool listens;</item>
+/// <item><c>rimworld.section.ms</c>, <c>rimworld.section.calls</c> and <c>rimworld.section.things</c>: what each timed section of our mods costs, a
+/// kind of machine at a time (Framework 0.898.0, <see cref="SectionMeter"/>), timed only while a tool listens or with dev mode on.</item>
 /// </list>
 ///
 /// Cost: one timestamp and a few field writes a frame, from the framework's per-frame update; nothing else runs unless a tool listens,
@@ -51,6 +53,7 @@ public static class GameMeter
             meter.CreateObservableGauge("rimworld.pawns", () => Volatile.Read(ref pawns), "{pawn}", "Spawned pawns on every map");
             meter.CreateObservableGauge("rimworld.maps", () => Volatile.Read(ref maps), "{map}", "Maps");
             GameMeterMaps.AddTo(meter);
+            SectionMeter.AddTo(meter);
         }
         catch (Exception error)
         {
@@ -98,6 +101,7 @@ public static class GameMeter
         Volatile.Write(ref pawns, spawned);
         Volatile.Write(ref maps, all.Count);
         GameMeterMaps.Look();
+        SectionMeter.Look();
     }
 
     static void KeepWorst(long took)

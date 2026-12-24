@@ -1413,7 +1413,7 @@ code with `PlaceRest.LetPocketMapsRest(map => ...)`.
 | `Rules/SupplyRules` | What several jobs' needs still lack against stock |
 | `Rules/CombatExtendedRules` | How Combat Extended reads hit weights and blast penetration, without a reference to its assembly |
 | `Debug/DebugSelection` | The selected things, comps and world objects, for dev actions |
-| `Debug/PhobosTiming` | A dev-mode timing accumulator (`PhobosTiming.Measure("label")` in a `using`), free outside dev mode |
+| `Debug/PhobosTiming` | A timing accumulator (`PhobosTiming.Measure("label")` in a `using`), on in dev mode or while a performance recording listens, free otherwise. Your own section gets a line in the recording |
 | `Logging/GameLogKeeper`, `Logging/HostLog`, `Rules/GameLogRules` | The game's log turned back on after its 10,000-message limit, within a bounded number of revivals (a setting, on by default), and lines written under our own engine category |
 
 **Namespaces**: the `UI/` folder's helpers are in `Phobos.Framework.Interface`, and `WorldMap/` is `Phobos.Framework.WorldMap`.

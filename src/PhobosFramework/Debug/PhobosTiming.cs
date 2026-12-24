@@ -3,30 +3,63 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.Text;
+using System.Threading;
+using Phobos.Framework.Rules;
 using Verse;
 
 namespace Phobos.Framework.Debug;
 
 /// <summary>
 /// A dev-mode timing accumulator for any Phobos mod (docs/development/vehicle-health-design.md, "Performance"): wrap a piece of work
-/// in <c>using (PhobosTiming.Measure("label"))</c> and a dev action reads the totals. Costs one bool test when dev mode is off (the
-/// scope is an empty struct then), and a dictionary lookup and a few additions when it is on; never anything else. Nothing is
+/// in <c>using (PhobosTiming.Measure("label"))</c> and a dev action reads the totals. Costs two bool tests while nothing measures (the
+/// scope is an empty struct then), and a dictionary lookup and a few additions while something does; never anything else. Nothing is
 /// saved. Labels are short and stable, such as "vehicle rare tick / full".
+/// <para><b>What switches it on</b> (Framework 0.898.0): dev mode, or a tool outside the game listening to <see cref="SectionMeter"/>'s counters.
+/// That is a performance recording, and also a long memory watch, which listens for as long as it runs.</para>
 /// </summary>
 public static class PhobosTiming
 {
     sealed class Entry
     {
-        public long Ticks;
+        public string Label = "";
+        /// <summary>These two only ever grow: a tool reads them as counters. What a report shows is what came since the last reset.</summary>
+        public long Ticks, Calls;
+        public long TicksAtReset, CallsAtReset;
         public long Worst;
-        public int Calls;
+        /// <summary>How many things it runs for, as last counted; -1 while nothing counts them.</summary>
+        public int Things = -1;
+
+        public long TicksSince => SectionMeterRule.Since(Ticks, TicksAtReset);
+        public long CallsSince => SectionMeterRule.Since(Calls, CallsAtReset);
+    }
+
+    /// <summary>One section as a tool reads it: its label, its sums since the game started, and how many things it runs for (-1: not counted).</summary>
+    internal readonly struct Reading
+    {
+        public readonly string Label;
+        public readonly long Ticks, Calls;
+        public readonly int Things;
+
+        public Reading(string label, long ticks, long calls, int things)
+        {
+            Label = label;
+            Ticks = ticks;
+            Calls = calls;
+            Things = things;
+        }
     }
 
     static readonly Dictionary<string, Entry> entries = new();
     static readonly double millisecondsPerTick = 1000.0 / Stopwatch.Frequency;
 
-    /// <summary>Starts timing a piece of work; dispose the result to stop. Empty, and free, outside dev mode.</summary>
-    public static Scope Measure(string label) => Prefs.DevMode ? new Scope(label, Stopwatch.GetTimestamp()) : default;
+    /// <summary>Every entry, for the thread a tool reads from: replaced whole when one is added, never changed in place.</summary>
+    static volatile Entry[] shown = Array.Empty<Entry>();
+
+    /// <summary>Whether a tool outside the game is reading the sections now; set by <see cref="SectionMeter"/> alone, on the main thread.</summary>
+    internal static bool Listening;
+
+    /// <summary>Starts timing a piece of work; dispose the result to stop. Empty, and free, while nothing measures.</summary>
+    public static Scope Measure(string label) => Listening || Prefs.DevMode ? new Scope(label, Stopwatch.GetTimestamp()) : default;
 
     // The game tick the counts began at (Framework 0.841.0, slice ms-s6): the first timed work after a reset, -1 before any.
     static int startTick = -1;
@@ -41,20 +74,99 @@ public static class PhobosTiming
     static void Add(string label, long elapsed)
     {
         if (startTick < 0) startTick = GameNow.Ticks();
-        if (!entries.TryGetValue(label, out Entry? entry))
-        {
-            entry = new Entry();
-            entries[label] = entry;
-        }
-        entry.Ticks += elapsed;
-        entry.Calls++;
+        AddTo(EntryOf(label), elapsed);
+    }
+
+    /// <summary>Written on the main thread alone; a tool's own thread only reads the sums.</summary>
+    static void AddTo(Entry entry, long elapsed)
+    {
+        Volatile.Write(ref entry.Ticks, entry.Ticks + elapsed);
+        Volatile.Write(ref entry.Calls, entry.Calls + 1);
         if (elapsed > entry.Worst) entry.Worst = elapsed;
     }
 
+    static Entry EntryOf(string label)
+    {
+        if (entries.TryGetValue(label, out Entry? entry)) return entry;
+        entry = new Entry { Label = label };
+        entries[label] = entry;
+        Entry[] before = shown;
+        var after = new Entry[before.Length + 1];
+        Array.Copy(before, after, before.Length);
+        after[before.Length] = entry;
+        shown = after;
+        return entry;
+    }
+
+    /// <summary>Starts the counts again from now. The sums a tool reads go on growing, so a reset during a recording changes nothing in it.</summary>
     public static void Reset()
     {
-        entries.Clear();
+        foreach (Entry entry in shown)
+        {
+            entry.TicksAtReset = entry.Ticks;
+            entry.CallsAtReset = entry.Calls;
+            entry.Worst = 0;
+        }
         startTick = -1;
+    }
+
+    /// <summary>
+    /// Counts the things each section runs for, and gives a section that has not run yet its line at nothing: a tool sees only how a counter
+    /// moves, so a machine looked at once in 250 ticks would otherwise lose its first look of a recording.
+    /// </summary>
+    internal static void CountThings()
+    {
+        Dictionary<string, int> counted = Counted(null);
+        foreach (KeyValuePair<string, int> pair in counted) EntryOf(pair.Key);
+        foreach (Entry entry in shown)
+        {
+            // A kind counted before and gone now stands at none; one nothing counts stays "not counted".
+            if (counted.TryGetValue(entry.Label, out int things)) Volatile.Write(ref entry.Things, things);
+            else if (entry.Things > 0) Volatile.Write(ref entry.Things, 0);
+        }
+    }
+
+    /// <summary>Every section as it stands, for a tool's own thread.</summary>
+    internal static IEnumerable<Reading> Readings()
+    {
+        foreach (Entry entry in shown)
+        {
+            yield return new Reading(entry.Label, Volatile.Read(ref entry.Ticks), Volatile.Read(ref entry.Calls), Volatile.Read(ref entry.Things));
+        }
+    }
+
+    /// <summary>What one timed section costs, in clock ticks: empty ones timed as a real one is, into an entry nobody reads.</summary>
+    internal static double CostOfOne()
+    {
+        const string label = "calibration";
+        var scratch = new Dictionary<string, Entry> { [label] = new Entry() };
+        long started = 0;
+        for (int run = -SectionMeterRule.WarmUpRuns; run < SectionMeterRule.CalibrationRuns; run++)
+        {
+            if (run == 0) started = Stopwatch.GetTimestamp();
+            long from = Stopwatch.GetTimestamp();
+            long elapsed = Stopwatch.GetTimestamp() - from;
+            if (scratch.TryGetValue(label, out Entry? entry)) AddTo(entry, elapsed);
+        }
+        return SectionMeterRule.CostOfOne(Stopwatch.GetTimestamp() - started, SectionMeterRule.CalibrationRuns);
+    }
+
+    /// <summary>What every counter counts now. One that fails stops nothing, and is named in <paramref name="text"/> where one is given.</summary>
+    static Dictionary<string, int> Counted(StringBuilder? text)
+    {
+        var counted = new Dictionary<string, int>();
+        foreach (Action<Dictionary<string, int>> counter in counters)
+        {
+            try
+            {
+                counter(counted);
+            }
+            catch (Exception error)
+            {
+                text?.Append("\nA counter failed: ").Append(error.GetType().Name).Append(": ").Append(error.Message);
+            }
+        }
+        return counted;
     }
 
     /// <summary>
@@ -68,22 +180,10 @@ public static class PhobosTiming
         text.Append("Timing");
         if (startTick >= 0 && now > startTick) text.Append(" over ").Append(now - startTick).Append(" ticks");
         text.Append(" (dev mode on while the work ran):\n").Append(Report());
-        var counted = new Dictionary<string, int>();
-        foreach (Action<Dictionary<string, int>> counter in counters)
-        {
-            try
-            {
-                counter(counted);
-            }
-            catch (Exception error)
-            {
-                text.Append("\nA counter failed: ").Append(error.GetType().Name).Append(": ").Append(error.Message);
-            }
-        }
         var pairs = new List<string>();
-        foreach (KeyValuePair<string, int> pair in counted)
+        foreach (KeyValuePair<string, int> pair in Counted(text))
         {
-            if (entries.ContainsKey(pair.Key)) pairs.Add(pair.Key + " = " + pair.Value);
+            if (entries.TryGetValue(pair.Key, out Entry? timed) && timed.CallsSince > 0) pairs.Add(pair.Key + " = " + pair.Value);
         }
         pairs.Sort(StringComparer.Ordinal);
         if (pairs.Count > 0) text.Append("\nCounted: ").Append(string.Join("; ", pairs));
@@ -97,7 +197,7 @@ public static class PhobosTiming
         long ticks = 0;
         foreach (KeyValuePair<string, Entry> pair in entries)
         {
-            if (counted(pair.Key)) ticks += pair.Value.Ticks;
+            if (counted(pair.Key)) ticks += pair.Value.TicksSince;
         }
         return ticks * millisecondsPerTick;
     }
@@ -116,21 +216,22 @@ public static class PhobosTiming
     /// <summary>One line per label: total milliseconds, calls, the average and the worst call in microseconds.</summary>
     public static string Report()
     {
-        if (entries.Count == 0) return "nothing timed yet (dev mode must be on while the work runs)";
         var text = new StringBuilder();
         foreach (KeyValuePair<string, Entry> pair in entries)
         {
             Entry e = pair.Value;
-            double total = e.Ticks * millisecondsPerTick;
-            double average = e.Calls > 0 ? total * 1000.0 / e.Calls : 0;
+            long calls = e.CallsSince;
+            if (calls == 0) continue;
+            double total = e.TicksSince * millisecondsPerTick;
+            double average = total * 1000.0 / calls;
             if (text.Length > 0) text.Append('\n');
-            text.Append(pair.Key).Append(": ").Append(total.ToString("0.000", CultureInfo.InvariantCulture)).Append(" ms over ").Append(e.Calls).Append(" calls, average ")
+            text.Append(pair.Key).Append(": ").Append(total.ToString("0.000", CultureInfo.InvariantCulture)).Append(" ms over ").Append(calls).Append(" calls, average ")
                 .Append(average.ToString("0.0", CultureInfo.InvariantCulture)).Append(" us, worst ").Append((e.Worst * millisecondsPerTick * 1000.0).ToString("0.0", CultureInfo.InvariantCulture)).Append(" us");
         }
-        return text.ToString();
+        return text.Length == 0 ? "nothing timed yet (dev mode must be on while the work runs)" : text.ToString();
     }
 
-    /// <summary>A running measurement. A default scope (dev mode off) does nothing.</summary>
+    /// <summary>A running measurement. A default scope (nothing measuring) does nothing.</summary>
     public readonly struct Scope : IDisposable
     {
         readonly string? label;

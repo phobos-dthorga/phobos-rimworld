@@ -1,6 +1,6 @@
 # One systems model for vehicles and buildings (11 Dec 2026)
 
-**Status (23 Dec 2026):** partly carried out; its slices are listed in `config/designs/ms.json` (ms-s1 to ms-s13; ms-s11 to ms-s13 are [what the fine chemicals works asks](#what-the-fine-chemicals-works-asks-of-the-model-24-dec-2026), added 24 Dec 2026; their cards were answered the same day): [an audit of every machine of ours and the plan to finish](#the-audit-of-18-dec-2026). Slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slice 2's first part built (Framework 0.629.0, the wood chipper: [as built](#slice-2-first-part-as-built-framework-06290)); slice 2's second part built (Framework 0.631.0: parts by role, a building's own draw, shedding, the one alert, a tab for every machine: [as built](#slice-2-second-part-as-built-framework-06310)); slice 3's first part built (Framework 0.722.0: the power-net ledger and the generator hall: [as built](#slice-3-first-part-as-built-framework-07220)); slice 3 finished (Framework 0.795.0, Signals and Society 0.523.0: radioisotope generators, standby batteries, upgrades that move a machine's parameters: [as built](#step-2-as-built)); a second recording read for step 4 (20 Dec 2026: [the figures](#the-recording-of-20-dec-2026-after-steps-1-and-2)), the kinds it lacks still wanting one; slice 4 built (Framework 0.812.0: Chemistry's works as one kind of building machine, with one log, one alert and one mending rule: [as built](#step-3-as-built)); a works' readings made quantities of the model, with a Machine tab (Framework 0.831.0, the owner's card ms-plant-readings-as-quantities: [as built](#readings-as-quantities-as-built)); step 4, a cost line for each kind of machine, has its timing built (Framework 0.841.0, slice ms-s6.1: [as built](#step-4-first-piece-as-built-framework-08410)) and its cost lines wait for the owner's timing run, though the recordings of 22 Dec 2026 give the works and a ceiling for the rest ([the figures](#step-4-second-piece-what-the-recordings-of-22-dec-2026-say)); noise is design; slice 5 is decided (23 Dec 2026: [other authors' buildings](#slice-5-planned-other-mods-and-the-games-buildings-slice-ms-s5-23-dec-2026) stay off the model) and its page for other authors is written, with an example mod ([as built](#slice-5-as-built-the-page-for-other-authors)); breakdowns that follow use, slice ms-s10, are designed for our own machines first and have the owner's go, in a session of their own ([the owner's answers](#slice-5s-cards)). Rows MS1 to MS20. The owner answered its five questions on 12 Dec 2026, each the
+**Status (23 Dec 2026):** partly carried out; its slices are listed in `config/designs/ms.json` (ms-s1 to ms-s13; ms-s11 to ms-s13 are [what the fine chemicals works asks](#what-the-fine-chemicals-works-asks-of-the-model-24-dec-2026), added 24 Dec 2026; their cards were answered the same day): [an audit of every machine of ours and the plan to finish](#the-audit-of-18-dec-2026). Slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slice 2's first part built (Framework 0.629.0, the wood chipper: [as built](#slice-2-first-part-as-built-framework-06290)); slice 2's second part built (Framework 0.631.0: parts by role, a building's own draw, shedding, the one alert, a tab for every machine: [as built](#slice-2-second-part-as-built-framework-06310)); slice 3's first part built (Framework 0.722.0: the power-net ledger and the generator hall: [as built](#slice-3-first-part-as-built-framework-07220)); slice 3 finished (Framework 0.795.0, Signals and Society 0.523.0: radioisotope generators, standby batteries, upgrades that move a machine's parameters: [as built](#step-2-as-built)); a second recording read for step 4 (20 Dec 2026: [the figures](#the-recording-of-20-dec-2026-after-steps-1-and-2)), the kinds it lacks still wanting one; slice 4 built (Framework 0.812.0: Chemistry's works as one kind of building machine, with one log, one alert and one mending rule: [as built](#step-3-as-built)); a works' readings made quantities of the model, with a Machine tab (Framework 0.831.0, the owner's card ms-plant-readings-as-quantities: [as built](#readings-as-quantities-as-built)); step 4, a cost line for each kind of machine, has its timing built (Framework 0.841.0, slice ms-s6.1: [as built](#step-4-first-piece-as-built-framework-08410)) and **an ordinary recording now gives its cost lines**, with no dev mode (Framework 0.898.0: [how](#step-4-third-piece-an-ordinary-recording-gives-the-lines-framework-08980)); the recordings of 22 and 24 Dec 2026 give the works and a ceiling for the rest ([the figures](#step-4-second-piece-what-the-recordings-of-22-dec-2026-say)); noise is design; slice 5 is decided (23 Dec 2026: [other authors' buildings](#slice-5-planned-other-mods-and-the-games-buildings-slice-ms-s5-23-dec-2026) stay off the model) and its page for other authors is written, with an example mod ([as built](#slice-5-as-built-the-page-for-other-authors)); breakdowns that follow use, slice ms-s10, are designed for our own machines first and have the owner's go, in a session of their own ([the owner's answers](#slice-5s-cards)). Rows MS1 to MS20. The owner answered its five questions on 12 Dec 2026, each the
 agent's lean ([answered](#answered-on-the-decisions-page)): power and the chipper first, heat as a system of the model, a cost limit set after measuring.
 
 **The owner's words**, 11 Dec 2026: "I wish to explore the idea of giving buildings the ability to work much like our vehicles do already with
@@ -679,6 +679,35 @@ another mod's building would cost on the model, since it would carry systems of 
 **What the timing run needs, as the save stands** (PG7): dev mode on; the chippers chipping, the Fossor digging, the works running; **"Machines: reset
 timing"**, about an in-game day of play, one 60 s recording during it, then **"Machines: timing report"**. A computer and a generator hall get a line only if
 one is built and working; otherwise their line reads "not on the map".
+
+#### Step 4, third piece: an ordinary recording gives the lines (Framework 0.898.0)
+
+Slice ms-s6.3, 24 Dec 2026 [A: the agent's choice, after the owner said there was no need to ask for more recordings]. **The dev-mode run
+kept not happening, because it asked the owner to change how they play.** So the timing now comes to the recording instead.
+
+- **What was built**: `SectionMeter` (`src/PhobosFramework/Debug/`) publishes every `PhobosTiming` section on the game meter: milliseconds, calls,
+  and how many things each ran for. While a tool listens the sections are timed, **dev mode or not**. phobos-modkit 1.327.0 reads them:
+  **`python scripts/perf.py sections --budget 0.05`**, and every recording's report has the table.
+- **What the owner does**: nothing new. **The next recording made with Framework 0.898.0 or newer carries a cost line for each kind.** The two dev
+  actions stay, for a figure with nothing attached.
+- **Its own cost** (the shared measuring rule): nobody pays it in play, where a section costs one more bool test. While a tool listens, a section
+  costs two clock reads and a lookup; that is measured as listening begins, and shown on a line of its own. **Two things listen**: a
+  recording, and a memory watch for as long as it runs.
+- **A reset no longer empties the sums**, since a counter must never step back: a report shows what came since the reset, as before.
+
+**The owner's recording of 24 Dec 2026** ("Performance recording for ms-s6", 17:11, 60 s, 35 ticks a second, save PG9, Framework 0.889.0). Dev mode was off,
+so the kinds cannot be parted. Figures are µs a tick, with the ms over the 60 s in brackets.
+
+| Line | 24 Dec | Against 22 Dec |
+| --- | --- | --- |
+| Vehicles' look | 94 (197) | 80 to 94: flat |
+| Standby power | 36 (75) | 34 to 59 |
+| Chemistry's works | 41 (86) | 24 to 30: **up by half**; a works at work costs more than one at rest, and there are more of them |
+| Every building machine's look together, the works' own machines included | 4 (8) | under 1 to 10 |
+
+- **Six server racks stood there**, the first computers in a recording, and still every machine's look together came to about 4 µs a tick. About
+  85 machines share those 4 µs, so **one machine costs about a twentieth of a microsecond a tick**, and about 11 µs each time it looks. That
+  ceiling is enough to choose slice ms-s8's machines by, and is what that slice uses.
 
 ### Slice 5 planned: other mods' and the game's buildings (slice ms-s5, 23 Dec 2026)
 

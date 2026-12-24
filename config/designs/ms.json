@@ -70,12 +70,14 @@
       "touches": ["src/PhobosFramework/Machines/", "record: docs/development/machine-systems.md"],
       "state": "firm",
       "go": {"date": "2026-12-20", "words": "Go: build ms-s6.1"},
-      "waits": ["the owner's timing run on their save, with dev mode on: Machines: reset timing, about an in-game day with a chipper at work, the Fossor digging and the Chemistry works running (on a cold map if there is one), one 60 s recording during it, then Machines: timing report (a computer and a generator hall only if one is built)"],
+      "waits": ["the owner's next ordinary recording with D'thorga Framework 0.898.0 or newer installed: nothing to switch on, and nothing to click"],
       "rows": ["MS15"],
       "pieces": [
         {"id": "ms-s6.1", "name": "A timing label for each kind of machine, the missing sections, and one Framework report a tool reads", "rows": ["MS15"],
          "built": [{"mod": "PhobosFramework", "version": "0.841.0"}]},
-        {"id": "ms-s6.2", "name": "The owner's timing runs on their save, and a cost line for each kind in the record", "rows": ["MS15"]}
+        {"id": "ms-s6.2", "name": "A cost line for each kind in the record, read from a recording that carries them", "rows": ["MS15"]},
+        {"id": "ms-s6.3", "name": "An ordinary recording carries the cost lines: no dev mode, no clicks", "rows": ["MS15"],
+         "built": [{"mod": "PhobosFramework", "version": "0.898.0"}]}
       ]
     },
     {

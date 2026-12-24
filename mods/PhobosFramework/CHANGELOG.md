@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.898.0] - 2026-12-24 - Draft
+
+A recording gives a cost line for each kind of machine, with no dev mode (slice ms-s6.3; docs/development/machine-systems.md, MS15). Nothing changes in play. The words are
+agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **A performance recording now says what each kind of our machines and vehicles costs**, one line for each: a wood chipper, a server rack, a works at rest or at
+  work. Nothing has to be switched on first, and nothing is timed while no recording runs.
+
+### For modders
+
+- Work you wrap in PhobosTiming.Measure gets a line of its own in a performance recording.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.897.0] - 2026-12-24 - Draft
 
 Missions as the owner chose on 24 Dec 2026, by three cards (docs/development/aircraft-orders.md); the fuel kept for the way home stays as it was. The words
