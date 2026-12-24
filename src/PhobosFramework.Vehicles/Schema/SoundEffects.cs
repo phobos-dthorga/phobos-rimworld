@@ -57,6 +57,8 @@ public static class VehicleSystemSounds
         VehiclePawn vehicle = comp.Vehicle;
         if (sound == null || !Allowed(vehicle) || Settling(comp)) return;
         sound.PlayOneShot(new TargetInfo(vehicle.Position, vehicle.Map));
+        // Test row 447: each of the systems' sounds as it is started, by its Def.
+        Seen.Note("vehicles.sound.once", vehicle, null, sound.defName);
     }
 
     /// <summary>Keeps one loop of this vehicle's, named by key, playing while on holds.</summary>
@@ -64,7 +66,9 @@ public static class VehicleSystemSounds
     {
         Dictionary<object, SustainedSound> loops = Loops.GetOrCreateValue(comp);
         if (!loops.TryGetValue(key, out SustainedSound? loop)) loops[key] = loop = new SustainedSound();
+        bool before = loop.Playing;
         loop.Set(sound, on && Allowed(comp.Vehicle), comp.Vehicle);
+        if (!before && loop.Playing) Seen.Note("vehicles.sound.loop", comp.Vehicle, null, sound!.defName);
     }
 
     /// <summary>Ends every loop of this vehicle's, when it leaves the map.</summary>

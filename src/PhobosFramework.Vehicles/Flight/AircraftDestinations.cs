@@ -126,10 +126,20 @@ public static class Patch_CanTarget_SayWhy
 {
     public static void Postfix(CompVehicleLauncher __instance, GlobalTargetInfo target, ref TargetValidation __result)
     {
+        if (!__result.isValid && target.IsValid && Seen.On) NoteWords(__instance.Vehicle, __result);
         if (!__result.isValid || !__result.Tooltip.NullOrEmpty() || !target.IsValid) return;
         if (__instance.Vehicle is not { } vehicle || vehicle.Faction != Faction.OfPlayer) return;
         if (__instance.OptionsAt(target).Any()) return;
         __result = TargetValidation.Failed with { Tooltip = AircraftDestinations.RefusalText(vehicle, target) };
         if (Seen.Wants("aircraft.destination-refused-why", vehicle)) Seen.Note("aircraft.destination-refused-why", vehicle, variant: AircraftDestinations.Kind(target).ToString());
+        if (Seen.On) NoteWords(vehicle, __result);
+    }
+
+    /// <summary>Test row 2202: every place refused, by Vehicle Framework or here, shows a reason in words.</summary>
+    static void NoteWords(VehiclePawn? vehicle, TargetValidation refused)
+    {
+        if (vehicle?.Faction != Faction.OfPlayer) return;
+        bool said = !refused.Tooltip.NullOrEmpty();
+        if (Seen.WantsResult("aircraft.refusal-in-words", said, vehicle)) Seen.Result("aircraft.refusal-in-words", said, vehicle, refused.Tooltip);
     }
 }

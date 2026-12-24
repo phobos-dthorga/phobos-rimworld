@@ -539,7 +539,12 @@ public static class RoadWork
             sharpness = (float)ToolWearRule.WorkFactor(ToolWearRule.Share(bit.Health, bit.MaxHealth));
             double hardness = Digging.HardnessFor(Digging.KindOfTile(caravan.Tile), DrillBitGround);
             float loss = (float)ToolWearRule.Loss(BitWearPerDrillHour, hours, pace, hardness, MachineWear.Factor);
+            float before = bit.Health;
             if (loss > 0f) bit.SetHealth(Mathf.Max(0f, bit.Health - loss));
+            // Test row 2754: what an hour's drilling at this hand's pace took off the bit, read back from it, by the ground's kind.
+            string ground = Digging.KindOfTile(caravan.Tile)?.defName ?? "none";
+            if (before > bit.Health && Seen.Wants("vehicles.bit-worn", rig, ground))
+                Seen.Note("vehicles.bit-worn", rig, ground, ground, new[] { new KeyValuePair<string, double>("healthPerHour", (before - bit.Health) / (hours * pace)), new KeyValuePair<string, double>("hardness", hardness) });
         }
         hand.skills.Learn(SkillDefOf.Mining, LearnPerTick * Interval);
         rig.CompFueledTravel?.ConsumeFuel(BoreFuelPerHour * hours);

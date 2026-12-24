@@ -303,7 +303,7 @@ public static class CarriedRadarPictures
                 Tile = place.tile,
             });
             if (Seen.Wants("radio.carried-radar-over-map", vehicle))
-                Seen.Note("radio.carried-radar-over-map", vehicle, target.Thing.LabelShortCap + ", " + metres.ToString("0") + " m");
+                Seen.Note("radio.carried-radar-over-map", vehicle, target.Thing.LabelShortCap + ", " + metres.ToString("0") + " m", radar == CarriedRadars.BuiltIn(vehicle) ? "built in" : "fitted");
         }
     }
 

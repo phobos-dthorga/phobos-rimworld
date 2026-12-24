@@ -159,10 +159,32 @@ public static class RadioBeacons
             onBand.Sort((a, b) => a.Km.CompareTo(b.Km));
             heard.AddRange(onBand);
         }
+        if (Seen.On) NoteHours(heard, station.parent);
         if (heard.Count > 0 && Seen.Wants("radio.beacon-steps", station.parent))
             Seen.Note("radio.beacon-steps", station.parent, heard.Count + " beacons heard, weakest step " + heard.Min(h => h.WeakestWatts).ToString("0.#") + " W",
                 null, new[] { new KeyValuePair<string, double>("weakestWatts", heard.Min(h => h.WeakestWatts)) });
         return heard;
+    }
+
+    /// <summary>The first step each beacon was heard at by a station this session, and the hour, for test row 897. Filled only while notes are taken.</summary>
+    static readonly Dictionary<(int Station, string Call, BandDef Band), (int Hour, double Watts)> firstSteps = new();
+
+    static void NoteHours(List<BeaconHeard> heard, Thing station)
+    {
+        if (!Seen.Wants("radio.beacon-hours", station)) return;
+        int hour = Find.TickManager.TicksGame / GenDate.TicksPerHour;
+        foreach (BeaconHeard each in heard)
+        {
+            var key = (station.thingIDNumber, each.Call, each.Band);
+            if (!firstSteps.TryGetValue(key, out (int Hour, double Watts) first)) firstSteps[key] = (hour, each.WeakestWatts);
+            else if (hour != first.Hour && System.Math.Abs(each.WeakestWatts - first.Watts) > 0.001 && Seen.On)
+            {
+                Seen.Note("radio.beacon-hours", station, each.Call + " on " + each.Band.label, null, new[] { new KeyValuePair<string, double>("firstWatts", first.Watts),
+                    new KeyValuePair<string, double>("laterWatts", each.WeakestWatts), new KeyValuePair<string, double>("hoursApart", hour - first.Hour) });
+                firstSteps.Clear();
+                return;
+            }
+        }
     }
 
     /// <summary>What every beacon monitor on a map hears this hour, for the world map's marks: each beacon once, at its best band.</summary>

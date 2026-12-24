@@ -745,6 +745,8 @@ public class CompPhobosTipper : CompPhobosSetUp, IVehicleEngineDemand, IVehicleG
                 if (counts[j] <= 0) continue;
                 Thing held = jaws[j];
                 Building_Storage? from = VehicleLoadOut.StoredIn(held);
+                ThingDef kind = held.def;
+                int aboard = Seen.On && from == null && !grabForRun ? Vehicle.inventory.innerContainer.TotalStackCountOfDef(kind) : -1;
                 int moved = Vehicle.AddOrTransfer(held, counts[j]);
                 if (moved <= 0)
                 {
@@ -753,6 +755,7 @@ public class CompPhobosTipper : CompPhobosSetUp, IVehicleEngineDemand, IVehicleG
                     return;
                 }
                 if (from != null) Seen.Note("vehicles.grab-from-storage", Vehicle, from.LabelShort);
+                if (aboard >= 0) NoteLifted(kind, aboard, lots[j].Item2);
                 lotsTaken++;
                 units += moved;
                 kilograms += moved * (float)lots[j].Item2;
@@ -765,6 +768,17 @@ public class CompPhobosTipper : CompPhobosSetUp, IVehicleEngineDemand, IVehicleG
             }
             VehicleWorkSounds.Play(Vehicle, "Slide");
         }
+    }
+
+    /// <summary>Test row 175: what a lift from the bare ground added to the cargo, counted there before and after.</summary>
+    void NoteLifted(ThingDef kind, int before, double kilogramsEach)
+    {
+        int gained = Vehicle.inventory.innerContainer.TotalStackCountOfDef(kind) - before;
+        if (gained > 0 && Seen.Wants("vehicles.grab-from-ground", Vehicle))
+            Seen.Note("vehicles.grab-from-ground", Vehicle, kind.defName, null, new[]
+            {
+                new KeyValuePair<string, double>("things", gained), new KeyValuePair<string, double>("kg", gained * kilogramsEach),
+            });
     }
 
     /// <summary>

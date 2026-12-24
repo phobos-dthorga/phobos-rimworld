@@ -210,6 +210,31 @@
    "why": "It is close to what a real one stands, and a second transformer or a lower setting avoids it",
    "from": "docs/development/machine-systems.md",
    "asked": "2026-12-24"
+  },
+  {
+   "id": "ta-often-words",
+   "question": "98 test rows ran many times with no fault, and a session read that all they still ask of you is whether some wording is right, such as a message or a tooltip. Should they stay on your list?",
+   "options": [
+    {
+     "id": "but-words",
+     "label": "Accept them but for their words",
+     "detail": "They leave the list as seen often. Their wording waits under Yours to look at, last, for when you feel like reading"
+    },
+    {
+     "id": "wait",
+     "label": "Keep them waiting for you",
+     "detail": "As now: none is accepted until you have read its wording"
+    },
+    {
+     "id": "tool",
+     "label": "Let our words check judge wording",
+     "detail": "A session's check for plain, true wording stands in for you. Only looks and sounds stay yours"
+    }
+   ],
+   "lean": "but-words",
+   "why": "Wording you dislike is easy to change later and harms no colony, while 98 rows waiting on it hide the looks and sounds that need you",
+   "from": "docs/development/accepting-tests.md",
+   "asked": "2026-12-24"
   }
  ]
 }

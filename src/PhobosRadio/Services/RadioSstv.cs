@@ -265,12 +265,15 @@ public static class RadioSstv
                 if (RadioFriends.Of(colonist)?.Friend is not { Dead: false, Faction: { } faction } friend) continue;
                 if (FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map), faction) is not { } link) continue;
                 bool portrait = Rand.Chance(rules.sstvPortraitChance);
-                Add(new SstvPicture { Kind = portrait ? SstvKind.Portrait : SstvKind.Place, From = friend.LabelShort, Call = QslCalls.Of(link.Settlement),
+                SstvPicture sent = Add(new SstvPicture { Kind = portrait ? SstvKind.Portrait : SstvKind.Place, From = friend.LabelShort, Call = QslCalls.Of(link.Settlement),
                     Settlement = link.Settlement, TileId = link.Settlement.Tile.tileId, Subject = portrait ? friend : null, MarginDb = (float)link.MarginDb });
                 string text = "PhobosRadioSstv_FriendSent".Translate(friend.LabelShort.Named("FRIEND"), colonist.LabelShort.Named("COLONIST"),
                     listener.LabelShort.Named("LISTENER")).Resolve();
                 RadioLog.Add(RadioLogKind.Friend, text);
                 Messages.Message(text, new LookTargets(listener), MessageTypeDefOf.PositiveEvent, historical: false);
+                // Test row 943: the album read back.
+                bool kept = album.Exists(p => p.Id == sent.Id && p.From == friend.LabelShort);
+                if (Seen.WantsResult("radio.sstv-friend-kept", kept, colonist)) Seen.Result("radio.sstv-friend-kept", kept, colonist, friend.LabelShort);
                 if (Seen.Wants("radio.sstv-friend", colonist)) Seen.Note("radio.sstv-friend", colonist, friend.LabelShort);
                 return;
             }

@@ -164,8 +164,30 @@ public static class TownPast
         held.past = Make(town);
         if (Seen.Wants("radio.town-past", null, held.past.Count > 2 ? "both times" : "before"))
             Seen.Note("radio.town-past", null, town.LabelCap + ": " + string.Join("; ", held.past.Select(static each => each.year + " " + each.def.label)), held.past.Count > 2 ? "both times" : "before");
+        if (Seen.On) NoteNeighbours(town, held.past);
         return held.past;
     }
+
+    /// <summary>Test row 1582: other towns whose pasts, each worked out and kept by itself, hold the same hard year, and how far off the nearest is. Only while notes are taken.</summary>
+    static void NoteNeighbours(Settlement town, List<TownEvent> past)
+    {
+        if (!Seen.Wants("radio.town-hard-year")) return;
+        foreach (TownEvent hard in past)
+        {
+            if (HardOf(hard) is not { } what) continue;
+            List<Settlement> same = Find.WorldObjects.Settlements.Where(other => other != town && WorldPlaces.SameLayer(other.Tile, town.Tile)
+                && TownRadios.HeldOf(other)?.past is { } theirs && theirs.Exists(each => each.year == hard.year && HardOf(each) == what)).ToList();
+            if (same.Count == 0 || !Seen.On) continue;
+            Seen.Note("radio.town-hard-year", null, what.label + " " + hard.year + ": " + town.LabelCap + ", " + string.Join(", ", same.Select(static each => each.LabelCap)), null, new[]
+            {
+                new KeyValuePair<string, double>("others", same.Count), new KeyValuePair<string, double>("nearestTiles", same.Min(other => WorldPlaces.TilesApart(other.Tile, town.Tile))),
+            });
+            return;
+        }
+    }
+
+    /// <summary>The hard year a happening tells of, itself or what came of it; null for any other.</summary>
+    static PhobosTownEventDef? HardOf(TownEvent of) => of.def.time == TownEventTime.HardYear ? of.def : of.def.cameOf is { time: TownEventTime.HardYear } came ? came : null;
 
     /// <summary>What is told next of a town: why its radio is as it is first, then the rest in an order of its own. Null with nothing left.</summary>
     internal static TownEvent? Next(Settlement town, TownRadio held)

@@ -102,7 +102,18 @@ public class Building_PhobosTapeShelf : Building_Bookcase, IHaulSource, IThingHo
     public override void Kill(DamageInfo? dinfo = null, Hediff? exactCulprit = null)
     {
         burnt = dinfo?.Def == DamageDefOf.Flame || this.IsBurning();
+        List<(Book Book, int Tapes)>? held = burnt && Seen.On ? HeldBooks.Select(static book => (book, book is PhobosTapeWallet wallet ? wallet.Count : book is PhobosTape ? 1 : 0)).ToList() : null;
         base.Kill(dinfo, exactCulprit);
+        if (held != null) NoteBurnt(held);
+    }
+
+    /// <summary>Test row 1870: what is left, once it has burnt down, of the tapes it held.</summary>
+    void NoteBurnt(List<(Book Book, int Tapes)> held)
+    {
+        int tapes = held.Sum(static each => each.Tapes), left = held.Where(static each => !each.Book.Destroyed).Sum(static each => each.Tapes);
+        bool gone = Destroyed && left == 0;
+        if (tapes > 0 && Seen.WantsResult("framework.tape-shelf-burnt", gone, this))
+            Seen.Result("framework.tape-shelf-burnt", gone, this, null, null, new[] { new KeyValuePair<string, double>("held", tapes), new KeyValuePair<string, double>("left", left) });
     }
 
     public override void DeSpawn(DestroyMode mode = DestroyMode.Vanish)

@@ -36,6 +36,12 @@ static class SignalPicture
             TooltipHandler.TipRegion(rect, Tip(line, hour, now) + (key[0] == 'T' ? " " + "PhobosRadioSignal_TipTown".Translate().Resolve() : ""));
         }
         if (Seen.Wants("radio.signal-past", null, Kind(key))) Seen.Note("radio.signal-past", null, key, Kind(key), new[] { new KeyValuePair<string, double>("hours", line.Count) });
+        // Test row 1816: what the picture has for the hours the home's stations had no power.
+        if (Seen.Wants("radio.signal-no-power", null, Kind(key)) && SignalBook.WithoutPower(key, line) is { Off: >= 3 } night && Seen.WantsResult("radio.signal-no-power", night.Empty == night.Off, null, Kind(key)))
+            Seen.Result("radio.signal-no-power", night.Empty == night.Off, null, key, Kind(key), new[]
+            {
+                new KeyValuePair<string, double>("hoursOff", night.Off), new KeyValuePair<string, double>("empty", night.Empty), new KeyValuePair<string, double>("failed", night.Failed),
+            });
         return true;
     }
 

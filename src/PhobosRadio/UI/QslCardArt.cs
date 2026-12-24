@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Phobos.Framework.Interface;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
@@ -22,8 +23,36 @@ public static class QslCardArt
     static readonly CardPictures pictures = new();
 
     /// <summary>The card's front picture, painted on first use.</summary>
-    public static Texture2D Front(QslCard card) =>
-        pictures.Get((card.Settlement?.ID ?? -1) + ":" + card.Tick, () => CardLandscape.Texture(Pixels(card)));
+    public static Texture2D Front(QslCard card)
+    {
+        string key = (card.Settlement?.ID ?? -1) + ":" + card.Tick;
+        Texture2D front = pictures.Get(key, () =>
+        {
+            painting = true;
+            return CardLandscape.Texture(Pixels(card));
+        });
+        if (Seen.On) NotePainted(key);
+        painting = false;
+        return front;
+    }
+
+    /// <summary>For test row 750: whether the last picture asked for was painted, and how often the card being watched was shown and painted. Kept only while notes are taken.</summary>
+    static bool painting;
+    static string watched = "";
+    static int shown, painted;
+
+    /// <summary>One card at a time is watched through a few hundred frames of being shown: painted once, it was painted at the first of them only.</summary>
+    static void NotePainted(string key)
+    {
+        if (watched.Length == 0 && painting) (watched, shown, painted) = (key, 0, 0);
+        if (key != watched) return;
+        shown++;
+        if (painting) painted++;
+        if (shown < 300) return;
+        if (Seen.WantsResult("radio.qsl-card-painted", painted == 1))
+            Seen.Result("radio.qsl-card-painted", painted == 1, null, null, null, new[] { new KeyValuePair<string, double>("shown", shown), new KeyValuePair<string, double>("painted", painted) });
+        watched = "";
+    }
 
     /// <summary>The card's front as pixels, <see cref="Width"/> by <see cref="Height"/>, bottom row first (Radio 0.133.0: an SSTV picture of a
     /// place starts from them, as the texture is not kept readable).</summary>

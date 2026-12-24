@@ -101,6 +101,19 @@ public class WITab_PhobosTownRadio : KitWorldTab
         using (new TextBlock(KitColours.Quiet)) Paragraph(Hint(town), area, ref y);
         DrawPast(town, TownRadios.CardOf(town), new Rect(area.xMax + Between, area.y, RightWidth, area.height));
         if (years > 0f) TownYearsView.Draw(town, new Rect(rect.x, area.yMax, rect.width, years));
+        if (Seen.On && Event.current.type == EventType.Repaint && town.Faction?.HostileTo(Faction.OfPlayer) == true) NoteEnemy(town);
+    }
+
+    /// <summary>Test row 1735: an enemy's town that would save for something tells nothing of it: no line of its state is the one about savings, and there is no button for gifts.</summary>
+    static void NoteEnemy(Settlement town)
+    {
+        string opening = "PhobosRadioTown_Saving".Translate("|".Named("SET"), "|".Named("ALONG")).Resolve().Split('|')[0];
+        bool line = opening.Length > 0 && (TownRadios.CardOf(town).State ?? "").Split('\n').Any(each => each.StartsWith(opening, System.StringComparison.Ordinal)), button = TownSavings.Purposes(town).Count > 0;
+        if (!Seen.WantsResult("radio.enemy-savings", !line && !button) || TownSavings.Next(town, TownRadios.HeldOf(town)) is not { } next || !Seen.On) return;
+        Seen.Result("radio.enemy-savings", !line && !button, null, town.LabelCap + ", " + next.label, null, new[]
+        {
+            new KeyValuePair<string, double>("line", line ? 1 : 0), new KeyValuePair<string, double>("button", button ? 1 : 0),
+        });
     }
 
     // ---- What the player may do (Radio 0.208.0) ----

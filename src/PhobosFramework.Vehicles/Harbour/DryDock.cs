@@ -316,6 +316,7 @@ public sealed class CompPhobosDryDock : ThingComp
         }
         pumping = now;
         held = DockRefusal.None;
+        rested = false;
         carry = 0f;
         Forget();
         SetDraw();
@@ -351,6 +352,7 @@ public sealed class CompPhobosDryDock : ThingComp
         float powerToWork = MachineWorkPower.Of(machine);
         if (powerToWork < HydraulicWorkFloor)
         {
+            rested = true;
             if (held != DockRefusal.HydraulicsResting)
             {
                 held = DockRefusal.HydraulicsResting;
@@ -369,7 +371,26 @@ public sealed class CompPhobosDryDock : ThingComp
         Move(cells, flooding);
         Forget();
         DockFacts after = Look();
+        if (rested) NoteCarriedOn(System.Math.Abs(after.FloodedCells - f.FloodedCells), flooding, powerToWork);
         if (flooding ? after.FloodedCells >= after.BasinCells : after.FloodedCells == 0) Finish();
+    }
+
+    bool rested; // not saved: the pumps were held for the hydraulics since they last moved water, for the note below
+
+    /// <summary>Test row 2737: the pumps at work again after a hold for the gate's hydraulics, by the cells that changed in the basin.</summary>
+    void NoteCarriedOn(int cells, bool flooding, float powerToWork)
+    {
+        if (cells <= 0) return;
+        rested = false;
+        string variant = flooding ? "flooding" : "draining";
+        if (!Seen.Wants("vehicles.dry-dock.carried-on", parent, variant)) return;
+        float oil = 0f;
+        bool read = machine?.TryGetQuantity("hydraulicOilTemperature", out oil) == true;
+        Seen.Note("vehicles.dry-dock.carried-on", parent, read ? "oil read" : "no oil reading", variant, new[]
+        {
+            new KeyValuePair<string, double>("cells", cells), new KeyValuePair<string, double>("oil", oil),
+            new KeyValuePair<string, double>("power", powerToWork),
+        });
     }
 
     /// <summary>Floods or drains up to this many cells, in the rule's order; how many changed.</summary>

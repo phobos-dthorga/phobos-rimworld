@@ -196,7 +196,23 @@ public sealed class CompPhobosDispensers : VehicleComp, IThingHolder
     {
         // Only the player's own: their people cannot count another faction's cartridges.
         if (Vehicle?.Faction != Faction.OfPlayer || Capacity <= 0) return "";
+        if (Seen.On && Vehicle.Spawned) sizeOnMap = Capacity;
         return "PhobosAirCombat_MagazineInspect".Translate(Held.Named("HELD"), Capacity.Named("CAPACITY"));
+    }
+
+    /// <summary>The magazine's size as last shown on a map, kept only while the seen-in-play notes are on. Never saved.</summary>
+    int sizeOnMap;
+
+    /// <summary>Test row 963: the magazine's size read in flight over the world, beside the size its inspect line showed on the map.</summary>
+    internal void NoteSizeInFlight()
+    {
+        if (sizeOnMap <= 0 || !Seen.Wants("aircraft.magazine-size", Vehicle)) return;
+        int size = Capacity;
+        Seen.Note("aircraft.magazine-size", Vehicle, null, null, new[]
+        {
+            new KeyValuePair<string, double>("onMap", sizeOnMap), new KeyValuePair<string, double>("inFlight", size),
+            new KeyValuePair<string, double>("difference", size - sizeOnMap), new KeyValuePair<string, double>("overLoadout", size - Props.capacity),
+        });
     }
 
     // ---- Holding ----

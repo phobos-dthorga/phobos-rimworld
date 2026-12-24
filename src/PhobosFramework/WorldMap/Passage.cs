@@ -174,7 +174,12 @@ public class WorldObjectComp_PhobosPassage : WorldObjectComp
             icon = Icon,
             action = () => Find.WindowStack.Add(new FloatMenu(Options(caravan, town))),
         };
-        if (Passages.Refusal?.Invoke(caravan) is { Length: > 0 } why) command.Disable(why);
+        if (Passages.Refusal?.Invoke(caravan) is { Length: > 0 } why)
+        {
+            command.Disable(why);
+            // Test row 2235: the order as the caravan's bar gets it, greyed, at a town whose skippers sail.
+            if (command.Disabled && Seen.Wants("framework.passage", null, "refused")) Seen.Note("framework.passage", null, town.LabelCap + ": " + command.disabledReason, "refused");
+        }
         yield return command;
     }
 

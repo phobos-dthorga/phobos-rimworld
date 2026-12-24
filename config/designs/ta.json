@@ -211,10 +211,9 @@
       "name": "Claims read for the 402 rows seen often",
       "state": "firm",
       "go": {
-        "date": "2026-12-23",
-        "words": "The owner's go is my starting this session; it covers these two pieces only (ta-s4.1 and ta-s4.2)"
+        "date": "2026-12-24",
+        "words": "I want you to go through, ta-s4, towards, ta-s6, sequentially, if need be"
       },
-      "waits": ["a go of its own for ta-s4.3, after ta-s10 shows whether proof is worth its cost (the owner's answer to card ta-after-measure, 24 Dec 2026)"],
       "after": [
         "ta-s2"
       ],
@@ -257,7 +256,8 @@
             "config/test-evidence.json",
             "docs/development/in-game-test-pass.md",
             "src/"
-          ]
+          ],
+          "built": [{"mod": "PhobosFramework", "version": "0.902.1"}, {"mod": "PhobosRadioFramework", "version": "0.557.1"}]
         }
       ]
     },
@@ -265,7 +265,11 @@
       "id": "ta-s5",
       "name": "The Tests page's four shelves, Take back, and the spot check",
       "state": "firm",
-      "go": "waits",
+      "go": {
+        "date": "2026-12-24",
+        "words": "I want you to go through, ta-s4, towards, ta-s6, sequentially, if need be"
+      },
+      "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.334.0"}],
       "after": [
         "ta-s2"
       ],
@@ -292,7 +296,10 @@
       "id": "ta-s6",
       "name": "The 514 rows with no evidence: sorted by reading, then given notes and save checks",
       "state": "firm",
-      "go": "waits",
+      "go": {
+        "date": "2026-12-24",
+        "words": "I want you to go through, ta-s4, towards, ta-s6, sequentially, if need be"
+      },
       "after": [
         "ta-s2",
         "ta-s3"
@@ -307,7 +314,8 @@
           "touches": [
             "config/test-evidence.json",
             "docs/development/in-game-test-pass.md"
-          ]
+          ],
+          "built": [{"mod": "PhobosFramework", "version": "0.902.1"}, {"mod": "PhobosRadioFramework", "version": "0.557.1"}, {"mod": "PhobosFactoryAdditions", "version": "0.23.1"}]
         },
         {
           "id": "ta-s6.2",
@@ -362,6 +370,7 @@
         "date": "2026-12-24",
         "words": "Finish the 40 rows one note short (card ta-after-measure)"
       },
+      "built": [{"mod": "PhobosFramework", "version": "0.902.1"}, {"mod": "PhobosRadioFramework", "version": "0.557.1"}],
       "after": [
         "ta-s2",
         "ta-s3"

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -46,6 +47,13 @@ static class TownYearsView
         if (years.Savings != null)
             TimeStrip.Line(new Rect(rect.x, strip.yMax + 4f, rect.width, Savings), "PhobosRadioTown_YearsSavings".Translate(), years.SavingsTip, new[] { years.Savings }, years.From, years.To, Labels, every, 0f, 1f);
         if (Seen.Wants("radio.town-years")) Seen.Note("radio.town-years", null, town.LabelCap, null, new[] { new KeyValuePair<string, double>("marks", years.Rows.Sum(static row => row.Marks.Count)) });
+        // Test row 1813: the rows drawn with their marks, and whether the last mark of the owners' row names who holds the town now.
+        if (years.Rows.Find(static row => row.Key == "Owners") is { } owners && Seen.Wants("radio.town-years-owners"))
+            Seen.Note("radio.town-years-owners", null, town.LabelCap + ": " + string.Join(", ", years.Rows.Select(static row => row.Key + " " + row.Marks.Count)), null, new[]
+            {
+                new KeyValuePair<string, double>("owners", owners.Marks.Count),
+                new KeyValuePair<string, double>("namesHolder", TownHolders.Of(town)?.Name is { Length: > 0 } holder && owners.Marks[owners.Marks.Count - 1].Tip.Contains(holder) ? 1 : 0),
+            });
     }
 
     static string Ago(int ticks) => "PhobosRadio_Ago".Translate(ticks.ToStringTicksToPeriod(allowSeconds: false, shortForm: false, canUseDecimals: false, allowYears: true).Named("TIME")).Resolve();

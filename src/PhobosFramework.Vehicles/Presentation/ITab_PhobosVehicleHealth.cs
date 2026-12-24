@@ -803,6 +803,9 @@ public class ITab_PhobosVehicleHealth : KitTab
             if (leaking && HasReactor<Reactor_FuelLeak>(part)) row.Conditions.Add(new ConditionRow { Label = "PhobosVehicleSystems_HealthLeaking".Translate(), Colour = PhobosWidgets.Bad });
             if (systems != null) foreach (SystemState state in systems) row.Conditions.AddRange(Stages(state));
             AddConditions(comp, part, figures, row);
+            // Test row 102: the avionics bay we append, listed among the tab's parts, by its vehicle's Def.
+            if (part.props.key == "PhobosAvionicsBay" && Seen.Wants("vehicles.avionics-bay-listed", comp.Vehicle))
+                Seen.Note("vehicles.avionics-bay-listed", comp.Vehicle, comp.Vehicle.def.defName + ", " + row.Label + " " + row.HealthText);
             return row;
         }
 

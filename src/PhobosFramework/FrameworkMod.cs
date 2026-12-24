@@ -403,7 +403,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.902.0";
+    public const string ModVersion = "0.902.1";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -550,6 +550,23 @@ public class FrameworkMod : SettingsBookMod
         Tick("framework.mailPromisesBreak", "MailPromisesBreak", () => Settings.mailPromisesBreak, v => Settings.mailPromisesBreak = v, Defaults.mailPromisesBreak);
     }
 
+    /// <summary>Test row 789: how many pawn races carry the part, counted in the loaded Defs, and how many of them are not humanlike (none before 0.381.1).</summary>
+    static void NotePatientRaces()
+    {
+        int races = 0, humanlike = 0;
+        foreach (ThingDef def in DefDatabase<ThingDef>.AllDefsListForReading)
+        {
+            if (def.race == null || !def.HasComp(typeof(CompPhobosPatient))) continue;
+            races++;
+            if (def.race.Humanlike) humanlike++;
+        }
+        Seen.Note("framework.patient-races", null, null, null, new[]
+        {
+            new KeyValuePair<string, double>("races", races), new KeyValuePair<string, double>("added", PatientCompInjector.Added),
+            new KeyValuePair<string, double>("notHumanlike", races - humanlike),
+        });
+    }
+
     static void LogLoaded()
     {
         var report = new LoadReport(LogPrefix, ModVersion);
@@ -573,6 +590,7 @@ public class FrameworkMod : SettingsBookMod
         report.On("own room gases: " + ownGases + " Def" + (ownGases == 1 ? "" : "s") + ", source mode " + Settings.gasSourceMode);
         // Mods register their care choices after this line is written, so it names only the comp; each mod's own line names its choice.
         report.On("patient comp on " + PatientCompInjector.Added + " pawn race" + (PatientCompInjector.Added == 1 ? "" : "s"));
+        if (Seen.Wants("framework.patient-races")) NotePatientRaces();
         string keeper = "the game's log turned back on after its 10,000-message limit (at most " + Rules.GameLogRule.MaxRevivals + " times a session)";
         if (!Settings.keepGameLogAlive) report.Off(keeper, "setting");
         else if (Logging.GameLogKeeper.NotListening != null) report.On(keeper + ", without naming the loudest message: " + Logging.GameLogKeeper.NotListening);

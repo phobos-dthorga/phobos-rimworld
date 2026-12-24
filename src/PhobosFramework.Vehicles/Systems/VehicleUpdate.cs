@@ -217,6 +217,7 @@ internal sealed class VehicleUpdate
             comp.HookUp.UpdateHookUp();
             if (comp.ClosedCab && comp.TryGetQuantity("cabTemperature", out float cab)) CabClimate.Set(comp.Vehicle, cab);
             else CabClimate.Forget(comp.Vehicle);
+            if (Seen.On) CabClimate.NoteOnTheRoad(comp);
             SettleRest(hours);
         }
         finally

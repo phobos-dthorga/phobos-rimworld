@@ -130,6 +130,22 @@ public static partial class LinkBudgetService
             Seen.Note("radio.adaptive-array", station.Thing, link.Band.label + ", " + station.AntennaLabel, null, Db("gainDbi", station.GainOn(link.Band)));
     }
 
+    /// <summary>The gain each kind of ground-plane had on the last link by it, in dBi, for test row 466. Filled only while notes are taken.</summary>
+    private static float compactDbi = float.NaN, fullSizeDbi = float.NaN;
+
+    /// <summary>Test row 466: what the two kinds of ground-plane gain, as links by them had it. With no tune-up or array on them, which would add to it.</summary>
+    private static void NoteWhip(RadioEndpoint station, BandDef band)
+    {
+        if (station.TunedDb != 0f || station.ArrayDbi > 0f || !UnityData.IsInMainThread || station.Thing is not { Spawned: true, Map: { } map } || !station.Cell.InBounds(map)) return;
+        foreach (Thing thing in station.Cell.GetThingList(map))
+        {
+            if (thing.def.defName == "PhobosRadio_Whip") compactDbi = station.GainOn(band);
+            else if (thing.def.defName == "PhobosRadio_WhipFullSize") fullSizeDbi = station.GainOn(band);
+        }
+        if (!float.IsNaN(compactDbi) && !float.IsNaN(fullSizeDbi) && Seen.Wants("radio.ground-plane-gain"))
+            Seen.Note("radio.ground-plane-gain", null, band.label, null, new[] { new KeyValuePair<string, double>("compactDbi", compactDbi), new KeyValuePair<string, double>("fullSizeDbi", fullSizeDbi) });
+    }
+
     private static KeyValuePair<string, double>[] Db(string figure, double db) => new[] { new KeyValuePair<string, double>(figure, db) };
 
     public static LinkEvaluation? Evaluate(Map map, RadioEndpoint a, RadioEndpoint b, NoiseService noise, RadioRulesDef rules,
@@ -336,6 +352,11 @@ public static partial class LinkBudgetService
             NoteProcessor(b, best);
             NoteArray(a, best);
             NoteArray(b, best);
+            if (Seen.On)
+            {
+                NoteWhip(a, best.Band);
+                NoteWhip(b, best.Band);
+            }
         }
         if (best != null && localAtA is { } nearNoise) NoteCures(a, nearNoise, best.Band);
         if (best != null && localAtB is { } farNoise) NoteCures(b, farNoise, best.Band);

@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.23.1] - 2026-12-24 - Draft
+
+One more thing is noted by itself, for testing (slice ta-s6.1; docs/development/accepting-tests.md; the owner's go of 24 Dec 2026). The words are agent-authored. No setting is added, removed or given a new default, and nothing plays differently.
+
+### Changed
+
+- **With Seen in play on, a machine that takes its ingredient from a stack behind another notes it**, so the test needs your word less.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.23.0] - 2026-12-20 - Draft
 
 Needs D'thorga Framework 0.810.0. Slice fx-s1 of docs/development/more-effects.md, on the owner's go of 20 Dec 2026 ("What slices can be run in unison? If you can propose them as new sessions") and their cards fx-s1-scope ("All of it, FX1 to FX11") and fx-vent-look ("Honest, and always something"). Looks only; no setting is new, and D'thorga

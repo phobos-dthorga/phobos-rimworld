@@ -47,15 +47,54 @@ public static class SignalBook
     /// <summary>Once a game hour: how the microwave links stand, and once a day what is all over is let go of.</summary>
     internal static void Hourly()
     {
+        if (Seen.On) NoteOff();
         foreach (BackboneLink link in Backbone.All)
             if (link.State != BackboneState.Aiming) Note(Link(link), link.Up ? link.Evaluation?.MarginDb : null);
         if (Hour % GenDate.HoursPerDay != 0) return;
         foreach (string over in lines.Where(static each => Hour - each.Value.Last >= SignalLine.Keep).Select(static each => each.Key).ToList()) lines.Remove(over);
     }
 
+    // ---- For test row 1816 ----
+
+    /// <summary>The hours in which no station of a home worked as the hour was looked at, by the home's number. Filled only while notes are taken, and not saved.</summary>
+    static readonly Dictionary<int, HashSet<int>> off = new();
+
+    static void NoteOff()
+    {
+        foreach (Map map in Find.Maps)
+        {
+            if (!map.IsPlayerHome || RadioNet.For(map).Stations.Count > 0) continue;
+            if (!off.TryGetValue(map.uniqueID, out HashSet<int>? hours)) off[map.uniqueID] = hours = new HashSet<int>();
+            hours.Add(Hour);
+        }
+    }
+
+    /// <summary>What a home's line shows for the hours its stations were all without power, those left out for which what was heard last still stands: how many there are, how many of
+    /// them are empty and how many say that nothing got through. Nothing for a line that is no home's.</summary>
+    internal static (int Off, int Empty, int Failed) WithoutPower(string key, SignalLine line)
+    {
+        int end = key.IndexOf(':'), without = 0, empty = 0, failed = 0;
+        if (key[0] is not ('T' or 'B') || end < 2 || !int.TryParse(key.Substring(1, end - 1), out int home) || !off.TryGetValue(home, out HashSet<int>? hours)) return (0, 0, 0);
+        foreach (int hour in hours)
+        {
+            bool whole = hour > Hour - SignalLine.Keep && hours.Contains(hour + 1);
+            for (int before = 1; whole && before <= SignalLine.Stands + 1; before++) whole = hours.Contains(hour - before);
+            if (!whole) continue;
+            without++;
+            SignalHour at = line.At(hour);
+            if (!at.Looked) empty++;
+            else if (!at.Heard) failed++;
+        }
+        return (without, empty, failed);
+    }
+
     // ---- Saved ----
 
-    public static void Clear() => lines = new Dictionary<string, SignalLine>();
+    public static void Clear()
+    {
+        lines = new Dictionary<string, SignalLine>();
+        off.Clear();
+    }
 
     public static void ExposeData()
     {

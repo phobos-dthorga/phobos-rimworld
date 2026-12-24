@@ -99,6 +99,14 @@ public static class HomeReach
         Note(start, chain, nodes);
         if (chain.WorstMarginDb < rules.workableDb && Seen.Wants("radio.faint-home", start.End.Thing))
             Seen.Note("radio.faint-home", start.End.Thing, start.Label, null, new[] { new KeyValuePair<string, double>("marginDb", chain.WorstMarginDb) });
+        // Test row 1193: the number the pane shows, read out of its line, beside what is to spare.
+        if (chain.WorstMarginDb < rules.workableDb && Seen.On)
+        {
+            string said = FaintText(chain.WorstMarginDb), words = SpeechLines.InHundred(chain.WorstMarginDb);
+            if (Seen.WantsResult("radio.faint-words", said.Contains(words), start.End.Thing))
+                Seen.Result("radio.faint-words", said.Contains(words), start.End.Thing, said.Trim(), null,
+                    new[] { new KeyValuePair<string, double>("words", double.Parse(words)), new KeyValuePair<string, double>("marginDb", chain.WorstMarginDb) });
+        }
         return new ConvoyReach(true, metres / 1000.0, horizon / 1000.0, chain.WorstMarginDb, line + FaintText(chain.WorstMarginDb), home.Tile,
             Faint: chain.WorstMarginDb < rules.workableDb);
     }

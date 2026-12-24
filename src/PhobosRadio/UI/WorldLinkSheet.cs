@@ -260,6 +260,12 @@ public static class WorldLinkView
         bool inTouch = link?.InTouch == true;
         if ((!inTouch || depth == DisplayMode.Plain) && WorldLinkText.Reason(path, RadioRulesDef.Current) is { } reason)
             y = LinkSheetView.Note(reason, inTouch ? PhobosWidgets.Caution : PhobosWidgets.Bad, width, y);
+        // Test row 884: out of touch, the sheet gives its reason.
+        if (!inTouch && Seen.On)
+        {
+            string? why = WorldLinkText.Reason(path, RadioRulesDef.Current);
+            if (Seen.WantsResult("radio.world-sheet-reason", why != null, null, depth.ToString())) Seen.Result("radio.world-sheet-reason", why != null, null, why, depth.ToString());
+        }
         // Beside the horizon it is weighed against, so on the same scale, and named as the radio's where the world is squeezed for it.
         var distance = path.Squeezed
             ? new SheetTile("PhobosRadioWorld_TileRadioDistance".Translate(), LinkSheetView.Distance(path.Metres), Color.white, "PhobosRadioWorld_TileRadioDistanceTip".Translate())

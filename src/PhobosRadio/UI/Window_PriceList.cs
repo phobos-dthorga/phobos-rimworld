@@ -173,6 +173,10 @@ public sealed class Window_PriceList : KitPanel
     {
         bool old = TownPrices.AgeOf(sheet) == PriceAge.Old;
         Settlement town = sheet.town!;
+        // Test row 1320: a town drawn as old, how long after its day for new stock, and how many are.
+        if (old && Seen.Wants("radio.price-old"))
+            Seen.Note("radio.price-old", null, town.LabelCap, null, new[] { new KeyValuePair<string, double>("hoursPast", (Find.TickManager.TicksAbs - sheet.restockAt) / (double)GenDate.TicksPerHour),
+                new KeyValuePair<string, double>("old", towns.Count(static each => TownPrices.AgeOf(each) == PriceAge.Old)), new KeyValuePair<string, double>("towns", towns.Count) });
         Widgets.DrawBoxSolid(rect, RowFill);
         Widgets.DrawHighlightIfMouseover(rect);
         if (town.Faction is { } faction)

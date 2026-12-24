@@ -104,6 +104,9 @@ public class CompPhobosNodeLooks : VehicleComp, ICarriedLook
     /// <summary>The pictures shown now that follow a turret, set again at each refresh (Framework 0.296.0). Never saved.</summary>
     readonly List<(NodeLookSlot slot, GraphicOverlay overlay)> following = new();
 
+    /// <summary>The fittings' slots with a picture since this was loaded. Never saved.</summary>
+    readonly HashSet<string> fittingShown = new();
+
     CompProperties_PhobosNodeLooks Props => (CompProperties_PhobosNodeLooks)props;
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
@@ -200,7 +203,10 @@ public class CompPhobosNodeLooks : VehicleComp, ICarriedLook
             if (!laid) continue;
             int chosen = NodeLookRule.Choose(slot.looks.Select(l => l.Stock ? (bool?)null : Met(l, fittings)).ToList());
             GraphicDataOverlay? look = chosen < 0 ? null : slot.looks[chosen].look;
+            // Test row 1136: a fitting's picture shown before, and none in its slot now.
+            if (slot.ofFitting && look == null && fittingShown.Remove(slot.key)) Seen.Note("vehicles.fitting-picture-gone", Vehicle, null, slot.key);
             if (look == null) continue;
+            if (slot.ofFitting) fittingShown.Add(slot.key);
             GraphicOverlay overlay = GraphicOverlay.Create(look, Vehicle);
             renderer.AddOverlay(key, overlay);
             shownCount++;

@@ -216,7 +216,11 @@ public class CompFireControlRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpg
         if (!ShowsCamera(view)) return;
         cameraMat ??= MaterialPool.MatFrom(Props.cameraTexPath, ShaderDatabase.Cutout);
         // With nothing to follow it looks where it last did.
-        DrawTurned(cameraMat, Props.cameraOffset, Props.cameraDrawSize, cameraTurning.Follow(parent, aimAngle, AimDegreesPerTick));
+        float turned = cameraTurning.Follow(parent, aimAngle, AimDegreesPerTick);
+        DrawTurned(cameraMat, Props.cameraOffset, Props.cameraDrawSize, turned);
+        // Test row 1392: the camera drawn on the bearing of what is shot at, once it has swung there.
+        if (aiming && Mathf.Abs(Mathf.DeltaAngle(turned, aimAngle)) < 3f && Seen.Wants("radio.camera-on-target", parent))
+            Seen.Note("radio.camera-on-target", parent, null, null, new[] { new KeyValuePair<string, double>("cameraDegrees", Mathf.Repeat(turned, 360f)), new KeyValuePair<string, double>("targetDegrees", Mathf.Repeat(aimAngle, 360f)) });
     }
 
     /// <summary>A piece at its place on the picture, turned with the building (Radio 0.507.1); its angle is its own aim, never the building's.</summary>

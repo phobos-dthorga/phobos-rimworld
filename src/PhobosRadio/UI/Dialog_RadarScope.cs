@@ -360,6 +360,10 @@ public class Dialog_RadarScope : KitPanel
             Text.Font = GameFont.Tiny;
             Widgets.Label(line, (sent.Live ? "PhobosRadar_FarLive".Translate(sent.Home.Parent.LabelCap.Named("COLONY"))
                 : "PhobosRadar_FarEvery".Translate(sent.Home.Parent.LabelCap.Named("COLONY"), Minutes(sent.RefreshTicks).Named("MINUTES"))).Resolve());
+            // Test row 1177: what the scope says of a far colony's picture, by what it comes over.
+            string over = sent.AsData ? "data" : "speech";
+            if (sent.Bps > 0 && Seen.Wants("radio.far-picture-every", null, over))
+                Seen.Note("radio.far-picture-every", null, sent.Home.Parent.LabelCap, over, new[] { new KeyValuePair<string, double>("minutes", sent.RefreshTicks / (GenDate.TicksPerHour / 60.0)), new KeyValuePair<string, double>("bps", sent.Bps) });
             Text.Font = GameFont.Small;
             TooltipHandler.TipRegion(line, (sent.Bps > 0 ? "PhobosRadar_FarTip".Translate(RadioData.Speed(sent.Bps).Named("SPEED")) : "PhobosRadar_FarTipPlots".Translate()).Resolve());
             y += 20f;
@@ -425,6 +429,9 @@ public class Dialog_RadarScope : KitPanel
             GUI.color = Color.white;
             Rect name = new(line.x + 16f, line.y, line.width - 16f, 22f);
             string title = contact.Title;
+            // Test row 1796: a flight somebody heard on the air is named with its towns. One still unknown, or a missile, says neither.
+            if (Seen.On && contact.Key is SkyFlight { heard: true, fromName.Length: > 0 } heard && contact.Label == heard.Label(places: true) && Seen.Wants("radio.scope-town-names"))
+                Seen.Note("radio.scope-town-names", null, title);
             Widgets.Label(name, title.Truncate(name.width));
             if (Mouse.IsOver(line))
             {

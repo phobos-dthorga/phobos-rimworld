@@ -64,6 +64,9 @@ public class Dialog_PhobosBuildingUpgrades : KitDialog
         List<PhobosBuildingUpgradeDef> upgrades = comp.Available;
         for (int i = 0; i < upgrades.Count; i++) rowY += DrawRow(new Rect(0f, rowY, view.width, 0f), upgrades[i]) + RowGap;
         scroll.End(rowY);
+        // Test row 1262: the window drawn, for which building and with which upgrades in it.
+        if (Seen.Wants("framework.upgrade-window", comp.parent, comp.parent.def.defName))
+            Seen.Note("framework.upgrade-window", comp.parent, string.Join(", ", upgrades.ConvertAll(static def => def.defName)), comp.parent.def.defName);
     }
 
     /// <summary>One upgrade's card; returns the height it took.</summary>

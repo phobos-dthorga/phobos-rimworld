@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.902.1] - 2026-12-24 - Draft
+
+More of what you play is noted by itself, for testing (slice ta-s10, slice ta-s4.3 and slice ta-s6.1; docs/development/accepting-tests.md; the owner's go of 24 Dec 2026).
+The words are agent-authored. No setting is added, removed or given a new default, and nothing plays differently.
+
+### Changed
+
+- **With Seen in play on, the game notes more of what it did**: which sounds of a machine played, what drilling took off a bit, a fitting's picture gone with
+  its part, why an aircraft can't go somewhere, the air in a cab on the road, a grab's lift, a round flown with nobody aboard, and more. Each is read back from the game, so fewer tests need your word.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.902.0] - 2026-12-24 - Draft
 
 Our machines can break down by how long they have run, not by chance (slice ms-s10; docs/development/machine-systems.md, MS17 to MS20; the owner's cards and go of

@@ -112,7 +112,13 @@ public static class MailPaper
                 using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Faded(ink, PaperRule.QuietShare))) Widgets.Label(new Rect(Pad, y + 28f, 260f, 20f), message.signed);
             }
             // Radio 0.197.0 (ML28): nobody on its way could read it.
-            if (message.isSealed) Seal(new Rect(view.width - Pad - SealSize - 12f, y, SealSize, SealSize), message);
+            if (message.isSealed)
+            {
+                Seal(new Rect(view.width - Pad - SealSize - 12f, y, SealSize, SealSize), message);
+                // Test row 1508: a letter that came sealed, by its kind, and the pair it went between.
+                string sealedKind = message.kind?.defName ?? "";
+                if (Seen.Wants("radio.mail-sealed", null, sealedKind)) Seen.Note("radio.mail-sealed", null, message.from + " to " + message.homeName, sealedKind);
+            }
         }
         finally
         {

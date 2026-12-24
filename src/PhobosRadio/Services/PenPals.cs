@@ -76,7 +76,14 @@ public static class PenPals
         foreach ((PhobosCorrespondence pair, PenPalWorker worker) in All)
             if (worker.AreFriends && pair.ours == colonist && pair.other == friend)
             {
+                float before = pair.trust;
                 Correspondences.Closer(pair, PenPalRule.TrustPerHour * hours);
+                // Test row 1896: the trust of the two who write, before their talk by radio and after.
+                if (Seen.Wants("radio.pen-talked", colonist))
+                    Seen.Note("radio.pen-talked", colonist, friend.LabelShort, null, new[]
+                    {
+                        new KeyValuePair<string, double>("before", before), new KeyValuePair<string, double>("after", pair.trust), new KeyValuePair<string, double>("gained", pair.trust - before),
+                    });
                 return;
             }
     }

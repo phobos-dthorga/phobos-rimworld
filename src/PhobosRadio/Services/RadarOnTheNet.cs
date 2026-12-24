@@ -22,6 +22,9 @@ public static class RadarOnTheNet
         var rules = RadioRulesDef.Current;
         // Radio 0.200.0: one seen over the horizon, hours beyond any other radar's warning, is no reason to wake anybody.
         if (!raid.overHorizon || raid.fireTick - Find.TickManager.TicksGame <= rules.radarMaximumWarningHours * GenDate.TicksPerHour) Alarm(map);
+        // Test row 1543: held over the horizon only, and the alarm left alone.
+        else if (Seen.Wants("radio.far-raid-quiet"))
+            Seen.Note("radio.far-raid-quiet", null, map.Parent.LabelCap, null, new[] { new KeyValuePair<string, double>("hours", (raid.fireTick - Find.TickManager.TicksGame) / (double)GenDate.TicksPerHour) });
         if (Caller(map) is not { } caller) return;
         string side = RadarWarning.CompassOf(raid.bearing);
         string who = raid.identified && raid.faction != null ? raid.faction.Name : "PhobosRadar_UnknownContacts".Translate().Resolve();

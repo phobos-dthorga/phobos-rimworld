@@ -498,6 +498,9 @@ public static class TownRadios
         foreach (TownDown each in Held(town).down) each.known = true;
         TownYearsRule.Learn(Held(town).did, null);
         Version++;
+        // Test row 1566: what the town's tab would still call not heard, read from its card.
+        int left = Seen.On ? CardOf(town).Parts.Count(static each => each.Known == TownRadioKnown.NotHeard) : 0;
+        if (Seen.WantsResult("radio.town-all-told", left == 0, null, how)) Seen.Result("radio.town-all-told", left == 0, null, town.LabelCap, how, new[] { new KeyValuePair<string, double>("left", left) });
         if (Seen.Wants("radio.town-told", null, how)) Seen.Note("radio.town-told", null, town.LabelCap + ": " + NamesOf(OwnedBy(town)), how);
         return true;
     }

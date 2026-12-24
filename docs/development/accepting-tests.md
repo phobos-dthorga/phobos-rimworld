@@ -5,7 +5,9 @@ owner's word of the same day: "Yes to the wording, and go ahead and start buildi
 words in [TA9](#ta9-the-shared-rule). [What was built, and what differs from the plan](#as-built-ta-s1-to-ta-s3). **Pieces `ta-s4.1` and
 `ta-s4.2` are built too**: 156 rows' claims are written, and [the measure is poor](#as-built-ta-s41-and-ta-s42-and-the-measure): none
 could be proven today. **`ta-s10` has the owner's go** (24 Dec 2026): the one missing note for each row a
-single note short of proof. `ta-s4.3` and slices `ta-s5` to `ta-s9` wait for a go of their own. The owner answered all six cards on the day it was designed ([the answers](#the-cards)). Slices:
+single note short of proof. **That note is written for 23 of the 31 rows, and `ta-s4.3` and `ta-s6.1` are built** (Framework 0.902.1 and Radio Framework 0.557.1, on the
+owner's go of 24 Dec 2026: "go through, `ta-s4`, towards, `ta-s6`"): [what they showed](#as-built-ta-s43-ta-s61-and-ta-s10). `ta-s5` is in the
+kit (1.334.0); its page follows in D'thorga Companion 0.222.0. `ta-s6.2` has its first batch, and 283 rows of it are left. Slices `ta-s7` to `ta-s9` wait for a go. The owner answered all six cards on the day it was designed ([the answers](#the-cards)). Slices:
 `config/designs/ta.json`.
 
 **The answer first.** A test row leaves the owner's list by itself in one of two ways, each with a label of its own, and neither is ever
@@ -390,6 +392,47 @@ one claim that still has a `needs` (the first measure's 40 came before two readi
 897, 943, 1084, 1136, 1177, 1181, 1193, 1195, 1217, 1259, 1269, 1282, 1298, 1299, 1321, 1392, 1566, 1643, 1796, 1861, 2032, 2062, 2114, 2163,
 2202, 2341, 2467 and 2644. For each, its `needs` says what the note must show. A corrected row still waits for a reader who did not write its claims.
 
+## As built: `ta-s4.3`, `ta-s6.1` and `ta-s10`
+
+On the owner's go of 24 Dec 2026 [O]. **The answer: every row that has run, or has no evidence, is now read, and reading is done.** What is left is
+notes, play, and one card. All counts are from the owner's own notes that day [C].
+
+- **`ta-s4.3`: the 270 other rows seen often** now have claims, about 2,030 of them. 917 still have nothing that shows them, and only 4 rest on a
+  figure that must hold: proof stays as dear as [the first measure](#as-built-ta-s41-and-ta-s42-and-the-measure) said.
+- **Reading made the shorter list longer again.** Accepted as seen often fell from 326 rows to 130, and 98 of those that left did so because reading found
+  a claim about wording alone. That is the rule working as written, but it may ask too much of the owner: card `ta-often-words` asks.
+- **`ta-s10`: 23 of the 31 rows have their note**, read back from the game. They need play, then the measure: how many are proven.
+- **None of these claims has had its second reader**, so none can be proven yet. The session that wrote them does not check them. **12 rows lack
+  only that reader and then the owner's look**: 434, 727, 1189, 1226, 1329, 1742, 1858, 1919, 1933, 2064, 2240 and 2714.
+
+**The eight rows of `ta-s10` with no note, and why** [A]: a note would only repeat the code's own sum (1217, 1259, 1321, 1643), or the row needs
+several readings that belong in a note each (1084, 2032, 2341, 2644).
+
+### `ta-s6.1`: the 516 rows with no evidence, sorted
+
+| What the row needs | Rows | Of them small |
+| --- | --- | --- |
+| A note | 290 | 267, and 10 whose note was there already |
+| The owner's look, and nothing else | 96 | |
+| A run on a copy of a save (`ta-s8`) | 84 | 67 |
+| A save check | 39 | |
+| Nothing: what it asks about is gone | 7 | |
+
+- **The seven are closed**, not passed: 82, 489, 899, 1959, 2243, 2245 and 2459, each naming the row that replaced it. A closed row leaves every count
+  (kit 1.334.0).
+- **Each row's claims and what each still needs are in `config/test-evidence.json`**, so the next batch starts from the `needs`, not from the row.
+- **`ta-s6.2`'s first batch: 36 rows**, those a single note short; 420 and 554 were too, but each needs more than a note. The rest go by area, best together: one note at the start-up vehicle bindings report
+  serves 427, 429, 430, 431, 723, 770 and 773; one with the peak dose at recovery serves 755 and 759.
+
+### What the readers found on the way [C, from the code and notes, not from play]
+
+| What | Rows |
+| --- | --- |
+| **The row's words are out of date** and want rewriting from what the mod does now | 53, 87, 114, 367, 477, 478, 484, 620, 622, 658, 705, 770, 774, 785, 821, 859, 890, 892, 908, 1137, 1270, 1302, 1547, 1620, 1733, 1742, 1771, 1862, 1881, 1939, 1946, 1961, 2106, 2150, 2244, 2375, 2515, 2739, 2936, 3022 |
+| **Accepted on another case than its own**, now corrected | 339, 482, 816, 1493, 1841, 1867, 1969, 2227 |
+| **A note shows less than it says** | 117 (only fluids kits seen), 151 (written before the shot), 974 (written though nobody heard), 1543 (not which radar), 2118 (the net switch, never its case), 2382 (never for two desktops) |
+| **Perhaps a fault in a mod**, each to be looked into before it is called one | 65, 258, 385, 390, 412, 448, 691, 696, 926, 1011, 1093, 1795, 1816 (hours with no power may show red), 2213, 2464, 2514, 2573, 2842, 2972 (a removed mod's aircraft flies on until its route ends) |
+
 ## What the owner would see
 
 The Tests page in D'thorga Companion, in this order:
@@ -436,15 +479,15 @@ when a row was read, a figure that cannot fail, or a row seen often that never d
 | `ta-s1` | The shared rule in the owner's wording, everywhere it is stated | Their yes to the words in TA9 |
 | `ta-s2` | The kit: both ways of being accepted, taken back, claims and `must`; the gate holds new rows to claims | `ta-s1` |
 | `ta-s3` | The game writes failures, errors of ours and session starts | Agreed turns with `sp-s3.6` on `SeenInPlay.cs` |
-| `ta-s4` | Claims read for the 402 rows seen often: those with a look word first, then the 44 with figures (both [built](#as-built-ta-s41-and-ta-s42-and-the-measure)), then the rest | `ta-s2`; its last piece `ta-s3` and a go |
+| `ta-s4` | Claims read for the 402 rows seen often: those with a look word first, then the 44 with figures (both [built](#as-built-ta-s41-and-ta-s42-and-the-measure)), then the rest ([built](#as-built-ta-s43-ta-s61-and-ta-s10)) | `ta-s2`, `ta-s3` |
 | `ta-s5` | The Tests page's four shelves, Take back, the spot check | `ta-s2` |
 | `ta-s6` | The 514 rows with no evidence: sorted, then given notes and checks | `ta-s2`, `ta-s3` |
 | `ta-s7` | The sheet of looks, a sketch | `ta-s5`; game runs' pictures |
 | `ta-s8` | Overnight runs that prove rows (GR8), a sketch | `ta-s2`, `ta-s3` |
 | `ta-s9` | The 1,595 rows seen seldom or never yet, a sketch | What `ta-s4` teaches |
-| `ta-s10` | The one missing note for each row a single note short, read back from the game; then stop and measure ([the rows](#as-built-ta-s41-and-ta-s42-and-the-measure)) | Nothing: it has the owner's go |
+| `ta-s10` | The one missing note for each row a single note short, read back from the game; then stop and measure ([the rows](#as-built-ta-s41-and-ta-s42-and-the-measure)) | Its notes are built; the measure waits for play |
 
-`ta-s10` comes next, before any more reading: it shows whether proof is worth its cost.
+`ta-s10`'s notes now wait for play and a second reader: how many of its rows are then proven shows whether proof is worth its cost.
 
 `ta-s3` can start beside `ta-s1`: it changes no rule, and every day it runs gathers better evidence.
 

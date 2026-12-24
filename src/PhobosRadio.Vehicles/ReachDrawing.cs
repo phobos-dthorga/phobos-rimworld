@@ -80,6 +80,9 @@ public static class ReachDrawing
         if (LastHeard.Of(selected) is not { places: { Count: > 0 } places } track) return;
         for (int i = 1; i < places.Count; i++)
             if (places[i - 1].tile.Layer == places[i].tile.Layer) Arc(Find.WorldGrid.GetTileCenter(places[i - 1].tile), Find.WorldGrid.GetTileCenter(places[i].tile), TrailMaterial, 0.6f);
+        // Test row 1299: it has gone on since home last heard it, and the trail stops where it was heard.
+        if (selected.Tile != places[places.Count - 1].tile && places[places.Count - 1].tile.Layer == selected.Tile.Layer && Seen.Wants("radio.trail-stops", track.lead))
+            Seen.Note("radio.trail-stops", track.lead, track.name, null, new[] { new KeyValuePair<string, double>("tilesPast", WorldPlaces.TilesApart(places[places.Count - 1].tile, selected.Tile)) });
         if (Seen.Wants("radio.trail-drawn", track.lead) && places.Count > 1) Seen.Note("radio.trail-drawn", track.lead, track.name + ", " + places.Count + " places");
     }
 

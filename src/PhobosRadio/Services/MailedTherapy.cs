@@ -298,6 +298,10 @@ public static class MailedTherapy
                 PhobosMail.AddResult(came, new MailResult(RadioResultDefOf.PhobosRadioResult_Care, hours, "PhobosRadioCare_ResultComa".Translate(who, Mathf.RoundToInt(hours).Named("HOURS")).Resolve(), patient.MapHeld?.Parent));
         }
         if (Seen.Wants("radio.therapy-reached", patient, how)) Seen.Note("radio.therapy-reached", patient, counsellor, how, new[] { new KeyValuePair<string, double>("mood", mood), new KeyValuePair<string, double>("hoursOffComa", hours) });
+        // Test row 1861: the mood they have of it now, read back from them, by how the words reached them (a video with its picture counts for more than a voice).
+        string way = kind > 1.5f ? "seen" : kind > 1f ? "heard" : "read";
+        if (Seen.Wants("radio.therapy-mood", patient, way) && Counselled(patient) is { } felt)
+            Seen.Note("radio.therapy-mood", patient, counsellor + ", " + how, way, new[] { new KeyValuePair<string, double>("mood", felt.MoodOffset()), new KeyValuePair<string, double>("quality", quality) });
         if (broken || worst != null)
         {
             // One roll decides. The storyteller's kindness counts as spent only where it made the difference.
@@ -344,6 +348,8 @@ public static class MailedTherapy
         Answered(item, home, town, counsellor, CareWritten.Now(patient) with { Form = form }, forBadDay);
         return null;
     }
+
+    static Thought_Memory? Counselled(Pawn who) => who.needs?.mood?.thoughts?.memories?.GetFirstMemoryOfDef(CareDefOf.PhobosRadio_Counselled);
 }
 
 /// <summary>What a kind of mail to a counsellor asks for.</summary>

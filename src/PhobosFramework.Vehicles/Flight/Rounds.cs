@@ -500,6 +500,10 @@ public sealed class CompPhobosRound : VehicleComp
     public void LinkLook(AerialVehicleInFlight flight)
     {
         if (!running || !crewless || !flight.Flying || at < 0 || at >= stops.Count) return;
+        // Test row 757: in the air on its round with nobody aboard, and the kit's own electrical load running.
+        if (Seen.Wants("aircraft.crewless-on-kit", Vehicle) && Vehicle.AllPawnsAboard.Count == 0 && Vehicle.GetComp<CompPhobosVehicleSystems>() is { } systems
+            && Feeds.ForAbility(systems, KitGrant)?.load is { } load && systems.LoadActive(load))
+            Seen.Note("aircraft.crewless-on-kit", Vehicle, load);
         VehicleSystemsSettings settings = VehicleSystemsMod.Settings;
         if (!settings.crewlessFlightLink || !AircraftSenses.Registered)
         {

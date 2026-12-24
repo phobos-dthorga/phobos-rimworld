@@ -172,6 +172,7 @@ public sealed class MailMap
             foreach (MailMapWay way in ways)
                 if (way != shown) Envelope(way, inside, shown == null ? 1f : 0.6f);
             if (shown != null) Envelope(shown, inside, 1f);
+            if (Seen.On && !map.ByHand && OwnLegend == null && Event.current.type == EventType.Repaint) NoteEnds(ways, inside);
             return clicked != null;
         }, foot =>
         {
@@ -179,6 +180,24 @@ public sealed class MailMap
             else Legend(foot, ways, shown);
         });
         return clicked;
+    }
+
+    /// <summary>Test row 1827: while the map fits itself, where both ends of all that is under way come out on it, and how many lie outside. An end that is not on the ground has no place on it.</summary>
+    void NoteEnds(IReadOnlyList<MailMapWay> ways, Rect inside)
+    {
+        int ends = 0, outside = 0;
+        foreach (MailMapWay way in ways)
+        {
+            if (way.Item == null || way.Legs.Count == 0) continue;
+            foreach (PlanetTile end in new[] { way.Legs[0].From, way.Legs[way.Legs.Count - 1].To })
+            {
+                if (map.Towards(end, inside) == null) continue;
+                ends++;
+                if (map.At(end, inside) == null) outside++;
+            }
+        }
+        if (ends > 0 && Seen.WantsResult("radio.mail-map-ends", outside == 0))
+            Seen.Result("radio.mail-map-ends", outside == 0, null, null, null, new[] { new KeyValuePair<string, double>("ends", ends), new KeyValuePair<string, double>("outside", outside) });
     }
 
     // ---- Lines ----

@@ -110,6 +110,27 @@ public sealed class HfWeek
         return read;
     }
 
+    /// <summary>Test row 1323: a call by HF speech to a town a letter tells of, on the very band the letter has open for speech at this hour. Only while notes are taken.</summary>
+    internal static void NoteCall(FactionDoctorLink link, Pawn caller)
+    {
+        if (link.Way != null || link.Direct is not { InTouch: true } direct || direct.Band.path != BandPath.Hf || RadioMorse.IsMorse(link.Mode) || !Seen.Wants("radio.hf-week-held", caller)) return;
+        PlanetTile home = RemoteReach.TileOf(caller);
+        long now = Find.TickManager.TicksAbs;
+        foreach (PhobosMessage letter in PhobosMail.Messages)
+        {
+            if (letter.kind != AskedDefOf.PhobosRadio_Openings || Of(letter) is not { } week || week.from != home || now < week.Start) continue;
+            long look = (now - week.Start) / (GenDate.TicksPerDay / AskedRule.Slots);
+            if (look >= AskedRule.Looks || week.Places.Find(place => place.tile == link.Settlement.Tile) is not { } there) continue;
+            while (there.Days * AskedRule.Slots <= look && week.Work()) { }
+            if (there.Looks[look] != HfCarry.Speech || there.Bands[look] != direct.Band || !Seen.On) continue;
+            Seen.Note("radio.hf-week-held", caller, link.Settlement.LabelCap + ", " + direct.Band.label, null, new[]
+            {
+                new KeyValuePair<string, double>("marginDb", direct.MarginDb), new KeyValuePair<string, double>("daysOn", (now - week.Start) / (double)GenDate.TicksPerDay),
+            });
+            return;
+        }
+    }
+
     /// <summary>Works out one more day of one place; whether there was one to do.</summary>
     public bool Work()
     {

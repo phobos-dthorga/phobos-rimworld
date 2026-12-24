@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Phobos.Framework.Buildings;
 using Phobos.Framework.Upgrades;
 using RimWorld;
@@ -56,7 +57,19 @@ public class CompPhobosUpgradeMotor : CompAutoPowered, IPhobosWorkUse
         if (!fitted && compPowerCached is { PowerOn: true }) parent.BroadcastCompSignal(AutoPoweredWantsOffSignal);
     }
 
-    public void WorkUsed() => Seen.Note("framework.upgrade-motor", parent, null, Driving ? "motor" : "hand");
+    public void WorkUsed()
+    {
+        string variant = Driving ? "motor" : "hand";
+        if (!Seen.Wants("framework.upgrade-motor", parent, variant)) return;
+        // Test row 2310: the table's work speed as the game gives it now, beside what the crank alone gives.
+        double speed = parent.GetStatValue(StatDefOf.WorkTableWorkSpeedFactor);
+        double crank = parent.def.GetStatValueAbstract(StatDefOf.WorkTableWorkSpeedFactor) * (parent.def.building?.unpoweredWorkTableWorkSpeedFactor ?? 0f);
+        Seen.Note("framework.upgrade-motor", parent, null, variant, new[]
+        {
+            new KeyValuePair<string, double>("speed", speed), new KeyValuePair<string, double>("crank", crank),
+            new KeyValuePair<string, double>("timesCrank", crank > 0 ? speed / crank : 0),
+        });
+    }
 
     public override string CompInspectStringExtra() =>
         (!fitted ? "PhobosFramework_MotorNone" : Driving ? "PhobosFramework_MotorDriving" : "PhobosFramework_MotorNoPower").Translate().Resolve();

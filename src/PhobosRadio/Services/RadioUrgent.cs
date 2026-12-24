@@ -188,6 +188,14 @@ public static class RadioUrgent
             Seen.Note("radio.urgent-lost", speaker, speaker.LabelShort, what, new[] { new KeyValuePair<string, double>("marginDb", way.HopMarginDb) });
     }
 
+    /// <summary>Test row 1195: the line a garbled call was shown as says who called, and not what was lost.</summary>
+    private static void NoteWords(Pawn speaker, string line, string who, string lost, string what)
+    {
+        if (!Seen.On) return;
+        bool held = line.Contains(who) && !line.Contains(lost);
+        if (Seen.WantsResult("radio.urgent-words", held, speaker, what)) Seen.Result("radio.urgent-words", held, speaker, line, what);
+    }
+
     /// <summary>An urgent over from a colonist in touch by kit, carried by the station that serves them (if one does yet).</summary>
     private static void BeginUrgent(Pawn speaker, OverKind kind, RadioNet net, RadioRulesDef rules, int now)
     {
@@ -250,6 +258,7 @@ public static class RadioUrgent
                 listener.LabelShort.Named("LISTENER")).Resolve()
             : "PhobosRadioUrgent_HelpHeard".Translate(name.Named("CALLER"), what.Named("WHAT"), listener.LabelShort.Named("LISTENER")).Resolve();
         Messages.Message(heard, new LookTargets(pawn), MessageTypeDefOf.NegativeHealthEvent, historical: false);
+        if (call.Garbled) NoteWords(pawn, heard, name, TroubleText(call.Trouble), "help");
         RadioLog.Add(RadioLogKind.Urgent, heard);
         string variant = call.Trouble.ToString().ToLowerInvariant();
         if (Seen.Wants("radio.help-call", pawn, variant)) Seen.Note("radio.help-call", pawn, "heard by " + listener.LabelShort, variant);
@@ -506,6 +515,7 @@ public static class RadioUrgent
                 what.Named("WHAT"), side.Named("SIDE")).Resolve();
         }
         Messages.Message(text, new LookTargets(reporter, first), MessageTypeDefOf.ThreatSmall, historical: false);
+        if (garbled) NoteWords(reporter, text, RadioOperators.Name(reporter), side, "sighting");
         RadioLog.Add(RadioLogKind.Urgent, text);
         string variant = animals ? "animals" : first.Faction != null ? "raiders" : "others";
         if (Seen.Wants("radio.sighting", reporter, variant))

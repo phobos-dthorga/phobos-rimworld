@@ -208,6 +208,21 @@ public static class TelescopeFinds
                 MessageTypeDefOf.SilentInput, historical: false);
         if (Seen.Wants("radio.telescope-read", reader, tape.subject.ToString()))
             Seen.Note("radio.telescope-read", reader, TelescopeSky.JobText(tape.Job), tape.subject.ToString(), new[] { new KeyValuePair<string, double>("points", points * Share) });
+        if (Seen.On) NoteExpertise(reader);
+    }
+
+    /// <summary>Test row 1479: how fast a reader with the expertise works tapes out, and its level as the game's own account of that speed gives it ("Radio astronomy (3): +30%").</summary>
+    static void NoteExpertise(Pawn reader)
+    {
+        StatDef stat = TelescopeDefOf.PhobosRadio_TapeSpeed;
+        float speed = reader.GetStatValue(stat);
+        if (speed <= 1f || !Seen.Wants("radio.tape-expertise", reader)) return;
+        var level = System.Text.RegularExpressions.Regex.Match(stat.Worker.GetExplanationUnfinalized(StatRequest.For(reader), ToStringNumberSense.Absolute), @"([^\r\n]+) \((\d+)\): ");
+        if (!level.Success || !int.TryParse(level.Groups[2].Value, out int levels) || levels <= 0 || !Seen.On) return;
+        Seen.Note("radio.tape-expertise", reader, level.Groups[1].Value.Trim(), null, new[]
+        {
+            new KeyValuePair<string, double>("speed", speed), new KeyValuePair<string, double>("level", levels), new KeyValuePair<string, double>("percentEach", Math.Round((speed - 1f) * 100.0 / levels, 1)),
+        });
     }
 
     static void Oven(SkyTape tape, Pawn reader)
@@ -380,7 +395,17 @@ public static class TelescopeFinds
         }
         float goes = Mathf.Min(held, Left(project));
         held -= goes;
+        float before = Find.ResearchManager.GetProgress(project);
         if (goes > 0f) Find.ResearchManager.AddProgress(project, goes, reader);
+        // Test row 1341: which project a molecule's points went to, its progress before and after, and whether another was in hand.
+        string whose = chemistry && Seen.On && ChemistsProjects.Is(project) ? "chemist" : "other";
+        if (chemistry && goes > 0f && Seen.Wants("radio.telescope-chemistry", reader, whose))
+            Seen.Note("radio.telescope-chemistry", reader, project.label, whose, new[]
+            {
+                new KeyValuePair<string, double>("before", before), new KeyValuePair<string, double>("after", Find.ResearchManager.GetProgress(project)),
+                new KeyValuePair<string, double>("gained", Find.ResearchManager.GetProgress(project) - before),
+                new KeyValuePair<string, double>("otherInHand", Find.ResearchManager.GetProject() is { } inHand && inHand != project ? 1 : 0),
+            });
         return great + "PhobosRadioSky_PointsGiven".Translate(goes.ToString("N0").Named("POINTS"), project.label.Named("PROJECT")).Resolve();
     }
 

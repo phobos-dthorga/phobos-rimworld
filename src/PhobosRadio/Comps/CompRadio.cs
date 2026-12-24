@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using Phobos.Framework;
 using Phobos.Framework.Items;
@@ -196,7 +197,9 @@ public class CompRadio : ThingComp
             if (bands.Count > Props.bands.Count && Seen.Wants("radio.aviation-bands", parent, "station") && AddsSendingBand(bands))
                 Seen.Note("radio.aviation-bands", parent, bands.Count + " bands", "station");
             if (bands.Count > Props.bands.Count && RadioUpgrades.AnyHearsOnlyBand && Seen.Wants("radio.mf-receiver", parent) && AddsHearingBand(bands))
-                Seen.Note("radio.mf-receiver", parent, bands.Count + " bands, the receive-only ones through an antenna on its coax");
+                Seen.Note("radio.mf-receiver", parent, bands.Count + " bands, the receive-only ones through an antenna on its coax: "
+                    + string.Join(", ", bands.Where(band => band.upgradeHearsOnly && !Props.bands.Contains(band)).Select(static band => band.label)),
+                    values: new[] { new KeyValuePair<string, double>("ownStillThere", Props.bands.Count(bands.Contains) == Props.bands.Count ? 1 : 0) });
             return bands;
         }
     }

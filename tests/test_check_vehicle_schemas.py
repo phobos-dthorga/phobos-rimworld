@@ -549,12 +549,17 @@ class OneFileTests(unittest.TestCase):
             self.assertEqual(bundle([os.path.join(ROOT, 'scripts/check-vehicle-schemas.py'), '--python', '3.9', '--out', str(one)],
                                     out=io.StringIO()), 0)
             args = ['--root', ROOT, '--mod', str(Path(ROOT, 'examples/DthorgaExampleMod')), '--ours', str(Path(ROOT, 'mods')), '--json']
-            alone = subprocess.run([sys.executable, '-I', str(one)] + args, cwd=str(temp), capture_output=True, text=True)
-            self.assertEqual(alone.stderr, '')
-            with contextlib.redirect_stdout(io.StringIO()) as here:
-                sys.argv = ['check'] + args
-                code = schemas.main()
-            self.assertEqual(alone.returncode, code)
+            # The gate builds our assemblies beside this test. In a fresh copy one may appear between the two readings, so a pair
+            # that disagrees is read again; a real difference disagrees every time.
+            for _ in range(5):
+                alone = subprocess.run([sys.executable, '-I', str(one)] + args, cwd=str(temp), capture_output=True, text=True)
+                self.assertEqual(alone.stderr, '')
+                with contextlib.redirect_stdout(io.StringIO()) as here:
+                    sys.argv = ['check'] + args
+                    code = schemas.main()
+                self.assertEqual(alone.returncode, code)
+                if alone.stdout and json.loads(alone.stdout) == json.loads(here.getvalue()):
+                    break
             self.assertEqual(json.loads(alone.stdout), json.loads(here.getvalue()))
         finally:
             sys.argv = argv

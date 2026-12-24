@@ -149,10 +149,21 @@ public sealed class CompPhobosTrailer : VehicleComp, VehiclePipes.IHost
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
+        if (Seen.On) NoteUndraftable();
         if (Vehicle.Faction != Faction.OfPlayer || TowedBy is not { } hitch) yield break;
         // Framework 0.195.0: an articulated vehicle's rear half offers no Unhitch.
         if (Couplings.Permanent(Vehicle)) yield break;
         yield return hitch.UnhitchGizmo();
+    }
+
+    /// <summary>Test row 133: an unhitched trailer selected on the map, by Vehicle Framework's own answer (what greys its draft button) and its
+    /// own state: refused, and not drafted.</summary>
+    void NoteUndraftable()
+    {
+        if (Vehicle.Faction != Faction.OfPlayer || !Vehicle.Spawned || TowedBy != null) return;
+        AcceptanceReport draft = Vehicle.CanDraft();
+        bool refused = !draft.Accepted && !Vehicle.Drafted;
+        if (Seen.WantsResult("trailers.lone-not-drafted", refused, Vehicle)) Seen.Result("trailers.lone-not-drafted", refused, Vehicle, draft.Reason);
     }
 
     public override string? CompInspectStringExtra()

@@ -169,7 +169,7 @@ Every HarmonyPatch attribute was read.
 
 | Patched method | Kinds | Where (in `src/PhobosFactory/`) |
 | --- | --- | --- |
-| `AdvancedProcessorsManager.AddIngredient` | prefix | `Patches/BillRepairPatches.cs` |
+| `AdvancedProcessorsManager.AddIngredient` | prefix, postfix | `Patches/BillRepairPatches.cs` |
 | `Building_Conveyor.PeriodicCacheCheck` | postfix | `Patches/PeriodicCacheCheckPatch.cs` |
 | `Building_Conveyor.Tick` | prefix | `Patches/ConveyorTickPatch.cs` |
 | `Building_Conveyor.TryPullFromDir` | prefix, postfix | `Patches/TryPullFromDirPatch.cs` |

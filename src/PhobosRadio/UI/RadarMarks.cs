@@ -136,7 +136,11 @@ internal sealed class RadarContactSelection : IKitGlobeSelection
         // LR53 (Radio 0.460.0): what a ship's AIS says of her.
         if (contact.Says is { } says) lines.Add(says);
         if (contact.ReportedBy is { } town)
+        {
             lines.Add("PhobosRadarMark_ReportedBy".Translate(town.Named("TOWN"), contact.AgeTicks.ToStringTicksToPeriod().Named("AGO")).Resolve());
+            // Test row 2062: the line a selected mark shows, and how old it says the report is.
+            if (Seen.Wants("radio.town-radar-line")) Seen.Note("radio.town-radar-line", null, lines[lines.Count - 1], null, new[] { new KeyValuePair<string, double>("ageTicks", contact.AgeTicks) });
+        }
         else if (contact.Ais)
         {
             lines.Add("PhobosRadarMark_HeardByAis".Translate(home.Parent.LabelCap.Named("HOME"), AirDefence.Distance(contact.RangeMetres).Named("RANGE"),

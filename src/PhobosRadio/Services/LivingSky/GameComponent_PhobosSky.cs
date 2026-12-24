@@ -137,7 +137,28 @@ public sealed class GameComponent_PhobosSky : GameComponent
         if (flight.def.radio != null) flight.hearAt = SkyHearing.When(flight);
         flights.Add(flight);
         if (Seen.Wants("radio.sky-flight", null, flight.def.reason.ToString())) Seen.Note("radio.sky-flight", null, flight.Label(places: true), flight.def.reason.ToString());
+        if (Seen.On) NoteCraft(flight);
         return flight;
+    }
+
+    /// <summary>Test rows 1807 and 2972: the aircraft in the game a flight in the air is named after, with its mod, and its level beside the faction's. One with a plain name
+    /// of the flight's own says nothing; one with a name that is neither is an aircraft of a mod that is not on.</summary>
+    static void NoteCraft(SkyFlight flight)
+    {
+        if (flight.def.craft.Contains(flight.craft)) return;
+        List<ThingDef> named = flight.def.vehicles.Select(static name => DefDatabase<ThingDef>.GetNamedSilentFail(name)).Where(def => def != null && def.label == flight.craft).ToList();
+        bool here = named.Count > 0;
+        string which = here ? named[0].defName : flight.craft;
+        if (Seen.WantsResult("radio.sky-craft-mod", here, null, which))
+            Seen.Result("radio.sky-craft-mod", here, null, flight.craft + ", " + (here ? named[0].modContentPack?.Name ?? "?" : "in no mod that is on"), which);
+        // Of two with one name nobody can say which it is.
+        if (named.Count != 1) return;
+        int craft = (int)named[0].techLevel, faction = (int)flight.faction.def.techLevel;
+        if (Seen.WantsResult("radio.sky-craft-level", craft <= faction, null, which))
+            Seen.Result("radio.sky-craft-level", craft <= faction, null, flight.Label(places: false), which, new[]
+            {
+                new KeyValuePair<string, double>("aircraftLevel", craft), new KeyValuePair<string, double>("factionLevel", faction),
+            });
     }
 
     // ---- What comes by timetable ----

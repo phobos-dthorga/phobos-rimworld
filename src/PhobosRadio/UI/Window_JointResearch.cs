@@ -118,9 +118,24 @@ public class Window_JointResearch : KitPanel
                     ResearchProjectDef? wanted = JointNet.CallOf(town)?.wanted;
                     project = (choices.FirstOrDefault(choice => choice.Refusal == null && choice.Project == wanted) ?? choices.FirstOrDefault(choice => choice.Refusal == null))?.Project;
                 }
+                if (Seen.On) NoteBeyond();
             }
         }
         if (lists) ReadPlan();
+    }
+
+    /// <summary>Test row 2218: at a town less advanced than the best, how many projects its list refuses as beyond it, and how many of those are beyond every town there is.</summary>
+    void NoteBeyond()
+    {
+        if (town?.Faction is not { } faction || faction.def.techLevel >= JointResearch.BestInWorld || !Seen.Wants("radio.joint-beyond")) return;
+        string beyond = "PhobosRadioJoint_BeyondThem".Translate(town.Label.Named("TOWN")).Resolve();
+        List<JointChoice> refused = choices.Where(choice => choice.Refusal == beyond).ToList();
+        int nobody = refused.Count(static choice => choice.Project.techLevel > JointResearch.BestInWorld);
+        if (nobody > 0 && Seen.On)
+            Seen.Note("radio.joint-beyond", null, town.LabelCap + ": " + refused.First(static choice => choice.Project.techLevel > JointResearch.BestInWorld).Project.label, null, new[]
+            {
+                new KeyValuePair<string, double>("beyondThem", refused.Count), new KeyValuePair<string, double>("beyondAll", nobody),
+            });
     }
 
     static string Lines(params string[] lines) => string.Join("\n", lines.Where(line => line.Length > 0));

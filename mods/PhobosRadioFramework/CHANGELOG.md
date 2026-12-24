@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.557.1] - 2026-12-24 - Draft
+
+More of what you play is noted by itself, for testing (slice ta-s10, slice ta-s4.3 and slice ta-s6.1; docs/development/accepting-tests.md; the owner's go of 24 Dec 2026).
+The words are agent-authored. No setting is added, removed or given a new default, and nothing plays differently.
+
+### Changed
+
+- **With Seen in play on, the game notes more of what it did**: beacons heard hours apart, mail lost with its HF link, a town's radar and all it told you, a
+  friend's picture kept, a raid seen far out with the alarm kept quiet, tapes read faster, and more. Each is read back from the game.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.557.0] - 2026-12-24 - Draft
 
 Needs D'thorga Framework 0.900.0. The newspaper's two printers wear (slice ms-s8.1 of docs/development/machine-systems.md); figures and words are agent-authored. No

@@ -182,6 +182,8 @@ public sealed class FarRadarPicture : SentPicture
 {
     public Map Home { get; }
     public readonly List<CompRadar> Radars = new();
+    /// <summary>Whether it comes by the stations' data modems, faster than any other way it has.</summary>
+    public bool AsData;
 
     public FarRadarPicture(Map home) => Home = home;
 
@@ -540,10 +542,11 @@ public class MapComponent_PhobosRadar : MapComponent
             List<RelayNode> there = FactionDoctors.StationEnds(other);
             var way = there.Count == 0 || here.Count == 0 ? null : RelayNodes.BestChain(there, here, relays, leaseHolder: (this, "PhobosRadarDataLink"));
             bool reached = way != null;
+            string how = "relays";
             // Radio 0.132.0 (EM6): or a bounce off an object in orbit the two colonies share.
-            if (!reached && RadioEme.Linked(other, map)) reached = true;
+            if (!reached && RadioEme.Linked(other, map)) (reached, how) = (true, "bounce");
             // Radio 0.210.0: or the power line between them.
-            if (!reached && WireWays.SpeedBetween(other.Parent, map.Parent) > 0) reached = true;
+            if (!reached && WireWays.SpeedBetween(other.Parent, map.Parent) > 0) (reached, how) = (true, "power line");
             if (!reached) continue;
             linked.AddRange(sharing);
             FarRadarPicture sent = before.FirstOrDefault(p => p.Home == other) ?? new FarRadarPicture(other);
@@ -551,7 +554,7 @@ public class MapComponent_PhobosRadar : MapComponent
             sent.Radars.AddRange(sharing);
             SetSpeed(sent, way);
             far.Add(sent);
-            if (Seen.Wants("radio.radar-datalink")) Seen.Note("radio.radar-datalink", sharing[0].parent, "to " + map.Parent.LabelCap);
+            if (Seen.Wants("radio.radar-datalink", sharing[0].parent, how)) Seen.Note("radio.radar-datalink", sharing[0].parent, "to " + map.Parent.LabelCap, how);
         }
         return linked;
     }
@@ -583,7 +586,8 @@ public class MapComponent_PhobosRadar : MapComponent
         double asData = DataWays.Between(sent.Home, map.Parent)?.Speed.There ?? 0;
         double beam = Backbone.Fastest(sent.Home.Parent, map.Parent)?.Worth ?? 0;
         sent.Bps = Math.Max(Math.Max(Math.Max(byRadio, asData), beam), WireWays.SpeedBetween(sent.Home.Parent, map.Parent));
-        if (asData > byRadio && asData > beam && Seen.Wants("radio.radar-as-data"))
+        sent.AsData = asData > byRadio && asData > beam;
+        if (sent.AsData && Seen.Wants("radio.radar-as-data"))
             Seen.Note("radio.radar-as-data", sent.Radars[0].parent, "to " + map.Parent.LabelCap, null,
                 new[] { new KeyValuePair<string, double>("bps", asData), new KeyValuePair<string, double>("tonesBps", byRadio) });
         sent.RefreshTicks = PictureRule.RefreshTicks(rules.radarPictureKilobytes * 8000.0, sent.Bps, rules.radarPictureSlowestTicks);

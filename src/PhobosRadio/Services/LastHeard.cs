@@ -395,7 +395,13 @@ public static class LastHeard
     public static IEnumerable<string> Lines(WorldObject at)
     {
         if (Of(at) is not { } track) yield break;
-        if (Line(track) is { } heard) yield return heard;
+        if (Line(track) is { } heard)
+        {
+            // Test row 1298: the line its pane shows, by how it travels.
+            string how = track.aloft ? "flight" : track.lead != null ? "convoy" : "foot";
+            if (Seen.Wants("radio.heard-line", track.lead, how)) Seen.Note("radio.heard-line", track.lead, track.name + ": " + heard, how);
+            yield return heard;
+        }
         if (MailLine(track) is { } mail) yield return mail;
     }
 

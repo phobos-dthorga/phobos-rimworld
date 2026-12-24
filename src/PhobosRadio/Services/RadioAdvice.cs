@@ -721,6 +721,13 @@ public static class RadioAdvice
     {
         if (FarLink(offer) is not { } link) return;
         RadioQsl.Worked(link, offer.Carer, RemoteReach.TileOf(offer.Carer), QslContact.Advice);
+        // Test row 873: the way another faction's helper is talked to, and whether the carer is out with a convoy.
+        string way = link.Way != null ? "satellite" : link.Band is { path: BandPath.Hf } ? "hf" : "other";
+        if (Seen.Wants("radio.faction-doctor-way", offer.Carer, way))
+            Seen.Note("radio.faction-doctor-way", offer.Carer, link.Settlement.LabelCap + ", " + offer.Def.skill.label + (link.Band is { } band ? ", " + band.label : ""), way, new[]
+            {
+                new KeyValuePair<string, double>("inConvoy", offer.Carer.GetCaravan() != null ? 1 : 0), new KeyValuePair<string, double>("level", offer.Level),
+            });
     }
 
     /// <summary>The link to another faction's settlement an offer's call goes over, or null for advice from one of our own.</summary>
@@ -744,9 +751,19 @@ public static class RadioAdvice
         if (!SpeechLines.ByWords || double.IsNaN(offer.SpeechDb) || SpeechRule.Through(offer.SpeechDb) >= 1.0 || !Seen.Wants("radio.advice-words", offer.Carer)) return;
         Seen.Note("radio.advice-words", offer.Carer, offer.Def.skill.label + " " + offer.Level, null, new[]
         {
+            // Test row 1181: how much of the gap between the two the lift closes.
+            new KeyValuePair<string, double>("shareOfGap", ShareOfGap(offer)),
             new KeyValuePair<string, double>("marginDb", offer.SpeechDb), new KeyValuePair<string, double>("words", SpeechRule.Words(offer.SpeechDb)),
             new KeyValuePair<string, double>("pace", offer.WorkPace),
         });
+    }
+
+    /// <summary>How much of the gap between a carer's own skill and their adviser's the call closes.</summary>
+    private static double ShareOfGap(AdviceOffer offer)
+    {
+        int own = SkillLifts.OwnLevel(offer.Carer, offer.Def.skill), theirs = SkillLifts.OwnLevel(offer.Adviser, offer.Def.skill);
+        if (offer.Faction is { } people && offer.Place != AdvicePlace.InPerson) theirs = FactionDoctors.Counted(people, theirs, offer.Def.skill);
+        return theirs > own ? (offer.Level - own) / (double)(theirs - own) : 0.0;
     }
 
     /// <summary>The carer thinks the better of the adviser for it.</summary>

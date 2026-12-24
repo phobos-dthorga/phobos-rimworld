@@ -82,6 +82,9 @@ public class ITab_PhobosHold : KitTab
             rowY += RowHeight;
         }
         scroll.End(rowY);
+        // Test row 2976: in the air with a vehicle aboard, whether the reason that greys every Unload stands, against the flight's own reading.
+        if (Seen.On && OnMapFlight.Airborne(carrier) && Seen.WantsResult("vehicle.hold-shut-in-air", unloadRefused != null, carrier))
+            Seen.Result("vehicle.hold-shut-in-air", unloadRefused != null, carrier, carrier.def.defName);
         if (Seen.Wants("vehicle.hold-tab", carrier)) Seen.Note("vehicle.hold-tab", carrier, carrier.def.defName, ours != null ? "ours" : "other");
     }
 

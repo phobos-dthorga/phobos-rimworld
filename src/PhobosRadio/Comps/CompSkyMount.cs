@@ -245,7 +245,11 @@ public class CompSkyMount : ThingComp, IPhobosUpgradePicture
         // One that never had anything to follow rests where its own number says, so a row of them does not stand in step.
         if (!HasPower || SkyMounts.Target(this) is not { } target) return (bearing.Rest(parent.thingIDNumber * 37f), elevation.Rest(WaitingDegrees));
         (float at, float high) = target.Up ? SkyMounts.AimAt(parent.Map.Tile, target) : (SkyMounts.RisesAt(parent.Map.Tile, target), WaitingDegrees);
-        return (bearing.Follow(parent, at, Props.degreesPerTick), elevation.Follow(parent, high, Props.degreesPerTick));
+        (float Bearing, float Elevation) drawn = (bearing.Follow(parent, at, Props.degreesPerTick), elevation.Follow(parent, high, Props.degreesPerTick));
+        // Test row 1209: how high the beam is drawn pointing once it has turned to a ship overhead, which it follows only with no satellite up.
+        if (target.Object == parent.Map.Parent && target.BounceTo == null && Mathf.Abs(drawn.Elevation - high) < 0.5f && Seen.Wants("radio.sky-mount-ship", parent))
+            Seen.Note("radio.sky-mount-ship", parent, target.Label, null, new[] { new KeyValuePair<string, double>("elevation", drawn.Elevation) });
+        return drawn;
     }
 
     public override string CompInspectStringExtra()

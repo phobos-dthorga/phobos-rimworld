@@ -58,6 +58,10 @@ public sealed partial class MainTabWindow_PhobosLedger
             }
             economyRows.Add(new(LivingEconomy.KeyOf(town), town.LabelCap, place, true));
         }
+        // Test row 2163: no town the colony has not heard of has a row.
+        int towns = economyRows.Count(static row => row.Town), unheard = economyRows.Count(static row => row.Town && LivingEconomy.KnownCount(row.Place) < 1);
+        if (economyHidden > 0 && Seen.WantsResult("radio.economy-hidden", unheard == 0))
+            Seen.Result("radio.economy-hidden", unheard == 0, null, null, null, new[] { new KeyValuePair<string, double>("shown", towns), new KeyValuePair<string, double>("hidden", economyHidden) });
         if (economyChosen == null || economyRows.All(row => row.Key != economyChosen)) economyChosen = economyRows.FirstOrDefault()?.Key;
     }
 

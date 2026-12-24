@@ -195,6 +195,9 @@ public sealed class WorldComponent_PhobosBackboneView : WorldComponent
         return colour;
     }
 
+    /// <summary>Whether a letter's crossing by HF was drawn last frame, for test row 1282.</summary>
+    bool hfDrawn;
+
     public override void WorldComponentUpdate()
     {
         if (!RadioMod.Settings.showMicrowaveBeams || !WorldRendererUtility.WorldSelected) return;
@@ -208,11 +211,16 @@ public sealed class WorldComponent_PhobosBackboneView : WorldComponent
             else DrawSky(Find.WorldGrid.GetTileCenter(up == null ? hop.A.Tile : hop.B.Tile), (up ?? down)!.DrawPos, mail: false);
         }
         // Radio 0.188.0: mail crossing by HF, the whole way over the planet.
+        bool crossed = hfDrawn;
+        hfDrawn = false;
         foreach ((PlanetTile a, PlanetTile b) in MailSteps.Carrying())
         {
+            hfDrawn = true;
             DrawData(Find.WorldGrid.GetTileCenter(a), Find.WorldGrid.GetTileCenter(b), Hf);
             if (Seen.Wants("radio.mail-hf-drawn")) Seen.Note("radio.mail-hf-drawn");
         }
+        // Test row 1282: a line drawn a frame ago, and none now.
+        if (crossed && !hfDrawn && Seen.Wants("radio.mail-hf-gone")) Seen.Note("radio.mail-hf-gone");
         // Radio 0.179.0: satellite mail going up and coming down, at whichever place it does.
         foreach ((WorldObject_PhobosSatellite satellite, PlanetTile tile) in SatelliteSky.Carrying()) DrawSky(Find.WorldGrid.GetTileCenter(tile), satellite.DrawPos, mail: true);
         foreach (BackboneLink link in Backbone.All)

@@ -268,6 +268,7 @@ public static class RadioDiplomacy
         // Radio 0.92.0: a call from the road is worked from the caravan's own tile; from the air (0.139.0), from the tile beneath.
         RadioQsl.Worked(link, negotiator, RemoteReach.TileOf(negotiator), QslContact.FactionCall);
         if (Seen.Wants("radio.faction-call", negotiator, what)) Seen.Note("radio.faction-call", negotiator, faction.Name, what);
+        if (Seen.On) HfWeek.NoteCall(link, negotiator);
         // Radio 0.177.0: a call too weak to be workable, which only counting words lets through.
         if (SpeechLines.Counts(link) && link.MarginDb < RadioRulesDef.Current.workableDb && Seen.Wants("radio.faint-call", negotiator, what))
             Seen.Note("radio.faint-call", negotiator, link.Settlement.LabelCap, what, Figures(link, SpeechLines.MishearChance(link)));

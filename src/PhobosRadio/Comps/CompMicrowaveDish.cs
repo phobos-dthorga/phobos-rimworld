@@ -93,6 +93,10 @@ public class CompMicrowaveDish : ThingComp, IPhobosUpgradePicture, IPhobosUpgrad
         float output = -power.Props.PowerConsumption - (Backbone.LinkOf(parent)?.band is { scatter: true } ? Props.scatterDrawWatts : 0f)
             - RadioUpgrades.Figure(parent, RadioUpgrades.ExtraWatts, 0f);
         if (power.PowerOutput != output) power.PowerOutput = output;
+        // Test row 1269: what a pad with a troposcatter set draws, by whether its link is on that band.
+        if (!Seen.On || !DishFit.Of(parent).Scatter) return;
+        string now = Backbone.LinkOf(parent)?.band is { scatter: true } ? "troposcatter" : "otherwise";
+        if (Seen.Wants("radio.scatter-power", parent, now)) Seen.Note("radio.scatter-power", parent, null, now, new[] { new KeyValuePair<string, double>("watts", -power.PowerOutput) });
     }
 
     public override void ReceiveCompSignal(string signal)

@@ -22,4 +22,11 @@ public static class Seen
     /// <summary>Notes a feature seen working, with the thing it was seen on, which case and its figures.</summary>
     public static void Note(string key, Thing? on = null, string? what = null, string? variant = null,
         IReadOnlyList<KeyValuePair<string, double>>? values = null) => Notes.Note(key, on, what, variant, values);
+
+    /// <summary>Whether this result would be written now: one that did not hold is, even after a good one.</summary>
+    public static bool WantsResult(string key, bool held, Thing? on = null, string? variant = null) => Notes.WantsResult(key, held, on, variant);
+
+    /// <summary>Notes how something read back from the game turned out (Radio 0.556.0): seen working when it <paramref name="held"/>, else that it went wrong.</summary>
+    public static void Result(string key, bool held, Thing? on = null, string? what = null, string? variant = null,
+        IReadOnlyList<KeyValuePair<string, double>>? values = null) => Notes.Result(key, held, on, what, variant, values);
 }

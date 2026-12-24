@@ -149,8 +149,12 @@ public static class TownHappenings
         TownRadios.Changed();
         TownRadios.Say("PhobosRadioTown_Silent".Translate(town.LabelCap.Named("TOWN"), NamesOf(missed).Named("PARTS"), DateOf(town, missed.Min(static each => each.from)).Named("DATE"), why.Named("WHY")).Resolve(),
             town, MessageTypeDefOf.NeutralEvent);
-        if (Seen.Wants("radio.town-silent", null, "noticed")) Seen.Note("radio.town-silent", null, town.LabelCap + ": " + NamesOf(missed), "noticed");
+        if (Seen.Wants("radio.town-silent", null, "noticed")) Seen.Note("radio.town-silent", null, town.LabelCap + ": " + NamesOf(missed), "noticed", NearestHome(town));
     }
+
+    /// <summary>For test row 1734: how far a town is from the nearest home, in tiles; null with no home on the ground.</summary>
+    static KeyValuePair<string, double>[]? NearestHome(Settlement town) => SkyPlans.Homes() is { Count: > 0 } homes && WorldPlaces.OnSurface(town.Tile)
+        ? new[] { new KeyValuePair<string, double>("homeTiles", homes.Min(home => WorldPlaces.TilesApart(home, town.Tile))) } : null;
 
     static TownEvent? Cause(TownRadio held) => held.past?.FindLast(static each => each.def.breaks != TownBreaks.None);
 

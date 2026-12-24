@@ -20,6 +20,7 @@ public static class LineHumView
     public static float Panel(Thing station, IReadOnlyList<HfBoardBand> bands, float width, float y)
     {
         List<HfBoardBand> spoilt = bands.Where(static band => band.HumDb > 0).ToList();
+        if (Seen.On) NoteGone(station, bands, spoilt);
         if (spoilt.Count == 0) return y;
         float years = LineHum.YearsAt(station.MapHeld.Tile);
         string text = "PhobosLineHum_Panel".Translate(spoilt.Select(static band => "PhobosRadarNoise_PanelBand".Translate(band.Band.ShortLabel.Named("BAND"), band.HumDb.ToString("0").Named("DB")).Resolve())
@@ -27,5 +28,21 @@ public static class LineHumView
         if (Seen.Wants("radio.line-hum", station))
             Seen.Note("radio.line-hum", station, text, null, new[] { new KeyValuePair<string, double>("db", spoilt.Max(static band => band.HumDb)), new KeyValuePair<string, double>("years", years) });
         return LinkSheetView.Note(text, Ink, width, y);
+    }
+
+    /// <summary>The hum last shown at each station, in dB, and the years of its line then, for test row 1694. Filled only while notes are taken.</summary>
+    static readonly Dictionary<int, (double Db, float Years)> hummed = new();
+
+    /// <summary>Test row 1694: it hummed here, a line still carries power here, somebody has seen to it since, and no band hums now.</summary>
+    static void NoteGone(Thing station, IReadOnlyList<HfBoardBand> bands, List<HfBoardBand> spoilt)
+    {
+        float years = LineHum.YearsAt(station.MapHeld.Tile);
+        if (spoilt.Count > 0) hummed[station.thingIDNumber] = (spoilt.Max(static band => band.HumDb), years);
+        else if (bands.Count > 0 && years > 0f && hummed.TryGetValue(station.thingIDNumber, out (double Db, float Years) was) && years < was.Years && Seen.Wants("radio.line-hum-gone", station))
+            Seen.Note("radio.line-hum-gone", station, null, null, new[]
+            {
+                new KeyValuePair<string, double>("dbBefore", was.Db), new KeyValuePair<string, double>("db", bands.Max(static band => band.HumDb)),
+                new KeyValuePair<string, double>("yearsBefore", was.Years), new KeyValuePair<string, double>("years", years),
+            });
     }
 }

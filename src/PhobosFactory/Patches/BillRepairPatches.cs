@@ -66,13 +66,54 @@ public static class BillRepairResetPatch
 [HarmonyPatch(typeof(AdvancedProcessorsManager), nameof(AdvancedProcessorsManager.AddIngredient))]
 public static class AddIngredientGuardPatch
 {
-    public static bool Prefix(CompAdvancedResourceProcessor comp, Thing thing)
+    public static bool Prefix(CompAdvancedResourceProcessor comp, Thing thing, out StackSeen? __state)
     {
+        __state = Seen.On ? StackSeen.Of(thing) : null;
         Process? process = comp?.Process;
         if (process == null || thing?.def == null) return false;
         if (process.GetOwnerFor(thing.def) != null) return true;
         List<ThingCategoryDef>? categories = thing.def.thingCategories;
         return categories != null && process.GetOwnerForCategory(categories) != null;
+    }
+
+    /// <summary>Only for the seen-in-play notes; nothing is read or kept with them off.</summary>
+    public static void Postfix(CompAdvancedResourceProcessor comp, Thing thing, StackSeen? __state)
+    {
+        if (__state == null || comp?.parent == null) return;
+        int taken = __state.Count - (thing.Destroyed ? 0 : thing.stackCount);
+        string variant = __state.Ahead > 0 ? "behind" : "first";
+        // Test row P3: what the stack lost to the machine, read back from it, and how many stacks lay ahead of it on the input cell.
+        if (taken > 0 && Seen.Wants("factory.input-stack-taken", comp.parent, variant))
+            Seen.Note("factory.input-stack-taken", comp.parent, thing.def.label + " from " + __state.Holder, variant, new[]
+            {
+                new KeyValuePair<string, double>("taken", taken), new KeyValuePair<string, double>("ahead", __state.Ahead),
+                new KeyValuePair<string, double>("stacks", __state.Stacks),
+            });
+    }
+
+    /// <summary>A stack on an input cell before the machine takes from it: its size, and its place among the cell's stacks.</summary>
+    public sealed class StackSeen
+    {
+        public int Count;
+        public int Ahead;
+        public int Stacks;
+        public string Holder = "";
+
+        /// <summary>Null for a thing not lying on the map, as one a pawn carries to the machine.</summary>
+        public static StackSeen? Of(Thing? thing)
+        {
+            if (thing is not { Spawned: true }) return null;
+            var seen = new StackSeen { Count = thing.stackCount, Holder = thing.Position.GetEdifice(thing.Map)?.def.defName ?? "the ground" };
+            bool passed = false;
+            foreach (Thing other in thing.Position.GetThingList(thing.Map))
+            {
+                if (other == thing) passed = true;
+                if (other.def.category != ThingCategory.Item) continue;
+                seen.Stacks++;
+                if (!passed) seen.Ahead++;
+            }
+            return seen;
+        }
     }
 }
 
