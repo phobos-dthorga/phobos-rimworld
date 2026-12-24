@@ -1,7 +1,8 @@
 # Drawn patterns: surfaces that repeat, drawn by a script, coloured from AI (19 Dec 2026)
 
-**Status (20 Dec 2026):** design only; nothing is built. Its slices are listed in `config/designs/pt.json` (`pt-s1` to `pt-s4`). Both
-cards are answered (the owner, by card: **all three of her floors at once**, and **the mix**), and every slice still waits for a go.
+**Status (24 Dec 2026):** the drawer is built (`pt-s1`, phobos-modkit 1.329.0) and takes colours and grain from a picture (`pt-s2.1`,
+1.329.0), on the owner's go of 24 Dec 2026. **Her three floors are drawn, three tries each, and wait for the owner's picks on the
+Companion's Picks page** (`pt-s2.2`); nothing in a mod has changed yet. Slices: `config/designs/pt.json`; [as built](#as-built-24-dec-2026).
 
 The owner's idea (19 Dec 2026, after her floors had to be trimmed and blended to lay without seams): "Maybe in the future, this is the
 type of thing that would be more suited to a deterministic art-style? Or even a mix thereof involving both AI and deterministic?", and
@@ -47,23 +48,45 @@ doubled them. Her deck plating (`hull_structure.py`) was tiled the same way. Eac
 | **PT7 Every game** | The drawer (`patterns` in phobos-modkit) knows no game. A game gives it data: pixels a cell, the texture sizes it wants (RimWorld: square, a power of two, or heights with many factors of two for the mip chains the owner's Waylith unpacks; `scripts/AGENTS.md`), whether a tile is opaque, and where its pictures ship | [A] |
 | **PT8 What a next game needs** | Its row of data (PT7), and its own route to ship and record a picture, as `scripts/art/` is RimWorld's today. Phobos Ostranauts' floor and wall tiles, and any later game's floors, are the likely next users [I] | [A] |
 
+## As built (24 Dec 2026)
+
+- **The drawer is the kit's `patterns` command** (`external/phobos-modkit/docs/patterns.md`): `stripes`, `planks` and `tread`. It draws four
+  times larger on a canvas that wraps round, then averages whole blocks. `tiles` and `grating` (PT2) wait for a surface that needs one [A].
+- **Colour and grain (PT3)**: a colour may be a number, the source picture's tone so far up from its darkest. Grain is a patch of one of its
+  boards or ribs, chosen by the seed. Tread takes colours only, since its source's bars are drawn into its steel [A].
+- **RimWorld's half is `scripts/art/draw_patterns.py`** (PT4, PT5): it draws the tries a request describes, records each and offers them. A
+  picked try goes in through `ship_picks.py` or the Companion's own press, only if its description still draws the very picture picked.
+- **The floors' request is `assets/phobos-submarines/requests/floor-patterns.json`**. Each floor's tile is the whole 1,024 pixel picture (16
+  cells), so its boards, plates and shades do not repeat cell by cell. The colours come from the masters of the pictures that ship now: try 1
+  of `hull-structure` for the plating, try 1 of `hull-floors` for the mat, and try 2 for the wood.
+
+| Floor | Try 1 | Try 2 | Try 3 |
+| --- | --- | --- | --- |
+| Deck plating | One plate to a cell, as now | Plates two cells by two | Plates two cells by one, laid like bricks |
+| Rubber mat | 16 ribs to a cell | 12 | 8 |
+| Wood deck | Boards 4 to a cell, two cells long | 8 to a cell, two cells long | 4 to a cell, four cells long |
+
+**When a pick is answered**: put it in (`ship_picks.py REQUEST.json NAME=TRY`), settle it, give D'thorga Submarines its next version and mark
+`pt-s2.2` built in the same commit. `hull_floors.py` and `hull_structure.py` then no longer make a floor that was replaced: take it out of them.
+
 ## Slices of this design
 
 | Slice | What | Waits on |
 | --- | --- | --- |
-| `pt-s1` | The drawer in phobos-modkit: `stripes`, `planks` and `tread`, seamless by construction, with tests on drawn tiles (PT1, PT2, PT7) | A go |
-| `pt-s2` | All three of her floors drawn together at the scale used now, her mat and wood deck with colour and grain from an AI try, offered on the Picks page beside the shipped ones and judged in play (PT3, PT4, PT5, PT6) | A go; `pt-s1` |
+| `pt-s1` | The drawer in phobos-modkit: `stripes`, `planks` and `tread`, seamless by construction, with tests on drawn tiles (PT1, PT2, PT7) | Built, phobos-modkit 1.329.0 |
+| `pt-s2` | All three of her floors drawn together at the scale used now, her mat and wood deck with colour and grain from an AI try, offered on the Picks page beside the shipped ones and judged in play (PT3, PT4, PT5, PT6). Two pieces: `pt-s2.1`, the kit's colour and grain; `pt-s2.2`, her floors | `pt-s2.1` built, phobos-modkit 1.329.0; `pt-s2.2`: the owner's picks |
 | `pt-s3` | Merged into `pt-s2` on the owner's answers of 20 Dec 2026: with all three floors drawn at once, colour and grain from an AI try is part of the first try | Merged |
 | `pt-s4` | A next game's floors (PT8) | A sketch |
 
 ## The cards
 
-Both answered by the owner on the Decisions page, and acted on here on 20 Dec 2026.
+The first two were answered by the owner on the Decisions page, and acted on here on 20 Dec 2026; `pt-plant-room` waits there.
 
 | Card | Question | Options | The agent's lean [A] | The owner's answer [O] |
 | --- | --- | --- | --- | --- |
 | `pt-first-try` | Try drawn patterns first on her deck plating? | Her deck plating at three scales; all three of her floors at once; not now | Her deck plating: pure geometry, and it settles the scale for every floor | **All three of her floors at once** |
 | `pt-mix` | Should a drawn pattern take its colours and grain from an AI try? | The mix: colours and grain from a try; drawn alone, colours from the style's palette; decide per surface | The mix: it keeps the hand-painted look RimWorld's own floors have | **The mix** |
+| `pt-plant-room` | Her plant room has deck plating of its own, still an AI picture trimmed to lay without seams. Draw it as a pattern too? | Yes, matching the main deck; decide after seeing the first floors in play; no, leave it | Yes, matching: the two platings meet at the plant room's door | Waiting |
 
 ## Who chose what
 
@@ -72,6 +95,8 @@ Both answered by the owner on the Decisions page, and acted on here on 20 Dec 20
 - **The owner (by card, acted on 20 Dec 2026):** all three of her floors at once, at the scale used now; the mix.
 - **The agent's, for the owner to revise:** every row's detail; the drawer in phobos-modkit; the kinds of pattern; merging `pt-s3` into
   `pt-s2`, which follows from the two answers. Not taken up: her deck plating alone first, and three scales of 48, 64 and 96.
+
+- **The agent's (24 Dec 2026), for the owner to revise:** the three tries of each floor, and splitting `pt-s2` in two pieces.
 
 ## Limits and unknowns
 

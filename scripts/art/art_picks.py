@@ -50,14 +50,17 @@ def _try(try_id: str, label: str, path: Path, note: str, also=()) -> dict:
 
 
 def offer(name: str, title: str, kind: str, tries: list[tuple], in_use: str | None = None,
-          context: str = "", source: str = "", root: Path = ROOT, slot: str | None = None) -> dict:
+          context: str = "", source: str = "", root: Path = ROOT, slot: str | None = None,
+          slices: list[str] | None = None) -> dict:
     """Offers one pick: tries as (id, label, file, note), and as a fifth up to four (label, file) that stand beside it and never ship
     (phobos-modkit 1.176.0; a sound's copy with the highs moved down, its picture). Offering the same name again replaces it, for tries made again.
 
     `slot` is the file the tries ship as (phobos-modkit 1.125.0, the owner's choice "One pick per file"): cards with the same slot,
-    such as one icon asked in several wordings, are one pick on the Companion's Picks page, and picking one answers them all."""
+    such as one icon asked in several wordings, are one pick on the Companion's Picks page, and picking one answers them all. `slices` are the design slices the pick holds up."""
     item = {"id": item_id(name, kind), "title": title, "kind": kind, "inUse": in_use, "context": context, "from": source,
             "tries": [_try(*found) for found in tries]}
     if slot:
         item["slot"] = slot
+    if slices:
+        item["slices"] = slices
     return _picks().offer(root, item, grounds=GROUNDS if kind == "picture" else None)

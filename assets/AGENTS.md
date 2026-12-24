@@ -54,6 +54,11 @@ standing rules for every picture and sound the mods ship or the tools generate. 
   copied the round hitch and cab heater icons they were given. Both changes were made together, on one icon, so how much each helped is
   not known. **When every try of a subject fails the same way, change the wording and the references, not only the seeds**; if that
   fails too, it goes to the paid route.
+- **A floor, deck plate, mat or other surface that repeats is drawn by script, never asked of an image model** (owner, by cards of 20 Dec
+  2026: "All three of her floors at once" and "The mix"; `docs/development/drawn-patterns.md`): a request entry with `"cut": "pattern"`
+  gives its spacing, its colours and grain come from a generated picture of ours, and `python scripts/art/draw_patterns.py REQUEST.json`
+  draws the tries and offers them. It meets itself at every edge with nothing trimmed or blended. `python -m phobos_modkit patterns
+  seams PICTURE --tile 64x64` (from `external/phobos-modkit/python`) says whether any picture does.
 - **Draw the owner's picture cards with `python scripts/art/review_cards.py`** (owner's yes, 22 Nov 2026, after cards drawn by hand
   hid ragged edges): `sprites REQUEST.json` exports every attempt as it would ship and shows it at three times without smoothing and at
   actual size, on soil and stone; `overlays --vehicle Folder/Name --candidate LABEL=PATH` lays exported gear on the vehicle, tinted in

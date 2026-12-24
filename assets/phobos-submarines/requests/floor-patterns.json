@@ -1,0 +1,71 @@
+[
+ {
+  "name": "floor-deck-plating",
+  "title": "The strategic submarine's deck plating, drawn as a repeating pattern",
+  "engine": "pattern",
+  "seeds": [1, 2, 3],
+  "art_plan": {
+   "item": "her steel deck plating, under every cell of her plan (docs/development/drawn-patterns.md, PT6)",
+   "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/DeckPlating.png",
+   "cut": "pattern",
+   "slices": ["pt-s2.2"],
+   "pixels": 1024,
+   "pattern": {
+    "kind": "tread", "tile": [1024, 1024], "pitch": 8, "bar": [5.5, 2], "seam": 1, "edge": 0.75, "rivet": 1.25, "vary": 3, "seed": 1,
+    "from": {"picture": "hull-structure/hull-structure-1.png", "box": [570, 565, 965, 965]},
+    "colours": {"plate": 50, "bar": 92, "shade": 10, "light": 86, "seam": 0}
+   },
+   "tries": {
+    "1": {"says": "One plate to a cell, as it ships now", "pattern": {"plate": [64, 64]}},
+    "2": {"says": "Large plates, two cells by two", "pattern": {"plate": [128, 128]}},
+    "3": {"says": "Long plates, two cells by one, laid like bricks", "pattern": {"plate": [128, 64], "stagger": "half"}}
+   }
+  }
+ },
+ {
+  "name": "floor-rubber-mat",
+  "title": "The strategic submarine's rubber deck mat, drawn as a repeating pattern",
+  "engine": "pattern",
+  "seeds": [1, 2, 3],
+  "art_plan": {
+   "item": "her ribbed rubber mat, laid by the player over her deck plating (docs/development/drawn-patterns.md, PT6)",
+   "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/RubberMat.png",
+   "cut": "pattern",
+   "slices": ["pt-s2.2"],
+   "pixels": 1024,
+   "pattern": {
+    "kind": "stripes", "tile": [1024, 1024], "pitch": 4, "raised": 2.5, "edge": 0.5, "grain": 1, "seed": 1,
+    "from": {"picture": "hull-floors/hull-floors-1.png", "box": [50, 180, 690, 825], "runs": "down"},
+    "colours": {"raised": 75, "groove": 8, "light": 97, "shade": 45}
+   },
+   "tries": {
+    "1": {"says": "Fine ribs, 16 to a cell", "pattern": {}},
+    "2": {"says": "Middling ribs, 12 to a cell", "pattern": {"pitch": 5.333333333333333, "raised": 3.5}},
+    "3": {"says": "Broad ribs, 8 to a cell", "pattern": {"pitch": 8, "raised": 5, "edge": 0.75}}
+   }
+  }
+ },
+ {
+  "name": "floor-wood-deck",
+  "title": "The strategic submarine's wood deck, drawn as a repeating pattern",
+  "engine": "pattern",
+  "seeds": [1, 2, 3],
+  "art_plan": {
+   "item": "her varnished wood deck, laid by the player over her deck plating (docs/development/drawn-patterns.md, PT6)",
+   "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/WoodDeck.png",
+   "cut": "pattern",
+   "slices": ["pt-s2.2"],
+   "pixels": 1024,
+   "pattern": {
+    "kind": "planks", "tile": [1024, 1024], "width": 16, "length": 128, "seam": 1, "edge": 0.75, "vary": 4, "grain": 1, "seed": 3,
+    "from": {"picture": "hull-floors/hull-floors-2.png", "box": [890, 205, 1490, 815]},
+    "colours": {"plank": 60, "seam": 1, "light": 97}
+   },
+   "tries": {
+    "1": {"says": "Boards 4 to a cell, two cells long", "pattern": {}},
+    "2": {"says": "Narrow boards, 8 to a cell, two cells long", "pattern": {"width": 8, "seam": 0.75, "edge": 0.5}},
+    "3": {"says": "Boards 4 to a cell, four cells long", "pattern": {"length": 256}}
+   }
+  }
+ }
+]

@@ -40,6 +40,31 @@
    "why": "The design says it goes by itself, and it goes only when a vehicle can be spared. But a truck alone on the road can be ambushed, and you may not want that",
    "from": "docs/development/world-lines.md",
    "asked": "2026-12-24"
+  },
+  {
+   "id": "pt-plant-room",
+   "question": "The strategic submarine's plant room has deck plating of its own, still an AI picture that was trimmed to lay without seams. Should it be drawn as a pattern too?",
+   "options": [
+    {
+     "id": "match",
+     "label": "Yes, matching the main deck",
+     "detail": "The layout you pick for her main deck, in the plant room's own colours"
+    },
+    {
+     "id": "after-play",
+     "label": "Decide after seeing the first floors in play",
+     "detail": "Nothing changes there until you have walked the new main deck"
+    },
+    {
+     "id": "leave",
+     "label": "No, leave it as it is",
+     "detail": "The plant room keeps its painted plating"
+    }
+   ],
+   "lean": "match",
+   "why": "The two platings meet at the plant room's door, so one drawn and one painted would show there; and the drawer and its settings already exist, so it costs little",
+   "from": "docs/development/drawn-patterns.md",
+   "asked": "2026-12-24"
   }
  ]
 }

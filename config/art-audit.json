@@ -11,6 +11,8 @@
     "mirrors": {"mods": "assets/records"}
   },
   "kinds": [
+    {"kind": "pattern", "label": "Drawn pattern, its colours perhaps from a generated picture", "listed": false,
+     "patterns": ["drawn by script from a pattern description"]},
     {"kind": "generated", "label": "Generated",
      "patterns": ["AI-generated", "\\bFLUX\\b", "ComfyUI", "gpt-image", "OpenAI'?s? image API", "image generator was", "/generated/"]},
     {"kind": "code-drawn", "label": "Drawn in code", "listed": true,

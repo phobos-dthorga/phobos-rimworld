@@ -12,7 +12,7 @@
       "id": "pt-s1",
       "name": "The drawer in phobos-modkit: stripes, planks and tread, seamless by construction, for every game",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-24", "words": "go through, `pt-s1`, towards, `pt-s2`, sequentially"},
       "rows": [
         "PT1",
         "PT2",
@@ -27,13 +27,14 @@
           "repository": "phobos-modkit",
           "path": "docs/"
         }
-      ]
+      ],
+      "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.329.0"}]
     },
     {
       "id": "pt-s2",
       "name": "All three of her floors drawn together at the scale used now, colour and grain from an AI try, offered on the Picks page and judged in play",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-24", "words": "go through, `pt-s1`, towards, `pt-s2`, sequentially"},
       "after": [
         "pt-s1"
       ],
@@ -43,16 +44,29 @@
         "PT5",
         "PT6"
       ],
-      "touches": [
-        "scripts/art/",
-        "config/art-audit.json",
-        "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/",
-        "assets/records/PhobosSubmarines/",
-        "assets/phobos-submarines/requests/",
-        "mods/PhobosSubmarines/CHANGELOG.md",
+      "pieces": [
         {
-          "repository": "phobos-modkit",
-          "path": "python/phobos_modkit/"
+          "id": "pt-s2.1",
+          "name": "The kit's part: a pattern's colours and grain taken from a painted picture",
+          "rows": ["PT3"],
+          "touches": [
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/patterns.py"},
+            {"repository": "phobos-modkit", "path": "docs/patterns.md"}
+          ],
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.329.0"}]
+        },
+        {
+          "id": "pt-s2.2",
+          "name": "Her three floors drawn, three tries each, and the picked ones put in",
+          "rows": ["PT4", "PT5", "PT6"],
+          "touches": [
+            "scripts/art/",
+            "config/art-audit.json",
+            "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/",
+            "assets/records/PhobosSubmarines/",
+            "assets/phobos-submarines/requests/",
+            "mods/PhobosSubmarines/CHANGELOG.md"
+          ]
         }
       ]
     },
