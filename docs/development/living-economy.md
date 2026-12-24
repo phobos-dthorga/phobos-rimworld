@@ -652,4 +652,4 @@ Asked by question cards after this read; each card as put, the chosen option fir
 - **When a faction's event fires**: the thresholds for each cause (a famine: how far below trend, for how many quadrums), tuned with the
   replay tool.
 
-**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): the measure of sickness in towns that withholding a cure waits on. Nothing here changes until that record's cards are answered.
+**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): the measure of sickness in towns that withholding a cure waits on. That record's cards were answered on 24 Dec 2026; rows here change with the slice that builds them.

@@ -333,4 +333,4 @@ Asked in `config/decisions.json` with the agent's lean, every option kept here; 
   in discussion only ([Physics Forums](https://www.physicsforums.com/threads/can-lead-acid-batteries-and-sea-water-create-chlorine-gas-in-submarines.875215/));
   no navy manual was found.
 
-**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): the causticiser as one of the works' general vessels. Nothing here changes until that record's cards are answered.
+**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): the causticiser as one of the works' general vessels. That record's cards were answered on 24 Dec 2026; rows here change with the slice that builds them.

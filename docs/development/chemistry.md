@@ -1,7 +1,7 @@
 # D'thorga Chemistry: making things, and living with it (3 Dec 2026)
 
 **Status (24 Dec 2026):** slice 1 is built, as D'thorga Chemistry 0.1.0 (CH1 to CH8, and six upgrades of CH9); the mod has since reached 0.27.0, and what those versions built is in its changelog, [the tank farm](tank-farm.md) and [fractional distillation](fractional-distillation.md). How the buildings work is in
-[building systems](building-systems.md). Slices 2 to 5 here each wait for the owner's word. [The fine chemicals works](chemistry-fine-chemicals.md) (24 Dec 2026) is a further part, a record of its own with its cards waiting: neutroamine and the medicines.
+[building systems](building-systems.md). Slices 2 to 5 here each wait for the owner's word. [The fine chemicals works](chemistry-fine-chemicals.md) (24 Dec 2026) is a further part, a record of its own, its first cards answered on 24 Dec 2026: neutroamine and the medicines.
 
 **The owner's words**, 3 Dec 2026, on the agent's suggestion: "Oooh, and we could have the tie-in of Chemistry with our Farming, at least, for
 the start? Yes, write the design record for D'thorga Chemistry please! ^ ^" The mod itself has been planned since 11 Nov 2026, when the parts
@@ -368,7 +368,7 @@ paddocks keep what was already spread.
 | **4. Acid and phosphate** | Sulphur, sulphuric acid, superphosphate | CH11, CH12 | Finishes N, P and K |
 | **5. The world** | The river, old works, lost processes, water contracts | CH34 to CH37 | Wants the rest beneath it |
 | Later | Ammonium nitrate, sprays, soap and biodiesel, catalysts | CH13 to CH16, CH18 | Each on the owner's word |
-| Its own record | **The fine chemicals works**: neutroamine, the medicines, and dealings with them | [FC1 to FC50](chemistry-fine-chemicals.md), slices `fc-s1` to `fc-s16` | Design only (24 Dec 2026); its cards wait. It builds on CH16, CH34 (an order with its whole consequence) and CH36 (a lost process found) |
+| Its own record | **The fine chemicals works**: neutroamine, the medicines, and dealings with them | [FC1 to FC51](chemistry-fine-chemicals.md), slices `fc-s1` to `fc-s17` | Design only (24 Dec 2026); its sixteen cards answered the same day, three molecules to be proposed next. It builds on CH16, CH34 (an order with its whole consequence) and CH36 (a lost process found) |
 
 **Inside slice 1**, built in this order and installed as one [A]: the reaction sums (**done**); then [building systems' order of work](building-systems.md#an-order-of-work),
 which ends with the five buildings; the goods, Farming's care steps and the chemist beside it. **Until slice 3 brings leaks**, emptying a run indoors only wastes the gas.

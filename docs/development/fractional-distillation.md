@@ -206,4 +206,4 @@ authored [A].
 - Rimefeller's own pipes are read only when it is active, by its pipe part and its pipe network (`PullOil`, `PushFuel`), read in its code [code].
 - The shares are typical of a medium crude; Rimefeller's crude has no assay of its own, so these stand for it [A].
 
-**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): the stills reused by the works for parting and purifying. Nothing here changes until that record's cards are answered.
+**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): the stills reused by the works for parting and purifying. That record's cards were answered on 24 Dec 2026; rows here change with the slice that builds them.

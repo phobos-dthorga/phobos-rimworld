@@ -25,6 +25,7 @@
    "state": "firm",
    "go": "waits",
    "waits": [
+    "three proposed molecules with their estimated figures and the neutron step's design, for the owner's pick (the owner's answers to fc-name and fc-molecule, 24 Dec 2026)",
     "thermo and chemicals installed by the owner, or the estimator written from the methods' papers"
    ],
    "rows": [
@@ -44,8 +45,7 @@
    "go": "waits",
    "after": [
     "fc-s1",
-    "ms-s11",
-    "ms-s6"
+    "ms-s11"
    ],
    "waits": [
     "paid pictures for the kettle and the amination bed, a card each"
@@ -88,7 +88,7 @@
   },
   {
    "id": "fc-s5",
-   "name": "Handedness and the key: half the make the wrong hand, and a catalyst or culture that is found, bought or earned",
+   "name": "Handedness and the key: half the make the wrong hand, and a catalyst or culture that research gives poorly and that is better found, bought or earned",
    "state": "sketch",
    "after": [
     "fc-s3"
@@ -114,13 +114,16 @@
   },
   {
    "id": "fc-s7",
-   "name": "The real medicines beside today's recipes: Prussian blue, vitamin D, potassium iodide",
+   "name": "The real medicines beside today's recipes, made in mass: Prussian blue, vitamin D, potassium iodide",
    "state": "sketch",
    "after": [
     "fc-s3"
    ],
    "rows": [
     "FC22"
+   ],
+   "waits": [
+    "on the back bench by the owner's word (24 Dec 2026, card fc-real-routes)"
    ]
   },
   {
@@ -230,6 +233,17 @@
     "FC46",
     "FC47",
     "FC49"
+   ]
+  },
+  {
+   "id": "fc-s17",
+   "name": "The mech serums: a closed step each for healer and resurrector serum (in scope by the owner's answer, not designed)",
+   "state": "sketch",
+   "after": [
+    "fc-s10"
+   ],
+   "rows": [
+    "FC51"
    ]
   }
  ]

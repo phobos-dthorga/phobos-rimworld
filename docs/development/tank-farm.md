@@ -708,4 +708,4 @@ blueprints and pictures; the hatch both ways and the leak rule are written game-
 networks are the same rules as the gas pipe's; a next game needs its own pipe thing and its map's hook to find its ports. The heated
 line's sums are game-free (`HeatedLineRule`); a next game needs a place to keep each cell's heat and a way to draw its power.
 
-**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): tanks for solvent and waste liquor. Nothing here changes until that record's cards are answered.
+**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): tanks for solvent and waste liquor. That record's cards were answered on 24 Dec 2026; rows here change with the slice that builds them.

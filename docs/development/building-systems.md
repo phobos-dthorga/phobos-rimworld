@@ -426,4 +426,4 @@ the heat capacities of liquid ammonia and the melts, the speed of every reaction
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X15, a control room: the plant's machines read from a desk on the data network.
 
-**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): batch work, cleaning and lots, which come through the one systems model (BS14). Nothing here changes until that record's cards are answered.
+**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): batch work, cleaning and lots, which come through the one systems model (BS14). That record's cards were answered on 24 Dec 2026; rows here change with the slice that builds them.

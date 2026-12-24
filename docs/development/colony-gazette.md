@@ -626,4 +626,4 @@ Every option offered is here; what was chosen is bold.
 
 **Linked from [the F-35B](vehicle-f35b.md)** (23 Dec 2026, design only): a strike, a raid thinned in the air, a lost jet and a pilot brought home are stories the gazette may tell, from what was seen (JS15).
 
-**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): story kinds for a cure given or withheld and a poisoning traced. Nothing here changes until that record's cards are answered.
+**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): story kinds for a cure given or withheld and a poisoning traced. That record's cards were answered on 24 Dec 2026; rows here change with the slice that builds them.

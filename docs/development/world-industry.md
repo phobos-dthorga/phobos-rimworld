@@ -460,4 +460,4 @@ Read on 17 Dec 2026. Wikipedia's pages are community-edited and stand for the te
 
 **Linked from [the F-35B's stores](vehicle-f35b-stores.md)** (23 Dec 2026, design only): JW20 and JW21: munitions are made from parts by role and each has its trade row; they get a goods tag of their own, `DThorga_Munitions` (the owner's answer of 23 Dec 2026), which this record's halls can then make and sell.
 
-**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): halls and places that hold a key, and towns dealing as the player does (slices wi-s6 and wi-s7). Nothing here changes until that record's cards are answered.
+**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): halls and places that hold a key, and towns dealing as the player does (slices wi-s6 and wi-s7). The owner answered on 24 Dec 2026: towns may, behind a setting that starts off; and a caravan may steal a culture or a key from a town's works, which goes past "see and trade" (card wi4-visit) by their later word. Rows here change with those slices.

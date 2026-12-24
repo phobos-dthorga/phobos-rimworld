@@ -575,4 +575,4 @@ No source outside the game and our own code was read for this record.
 - **[C] Our code**, read on 7 Dec 2026: `TownNews`, `TownLossNews`, `MailPaper`, `Window_RadioMail` (Write and Inbox), `PhobosMailDefs`, `PhobosMessage`, `PhobosMail`, `SatelliteMail`, `WorldPost`, `WorldLetters`, `HomeDataWorkers`, `RadioMail`, `Correspondences`, `TownKinds`, `LandQuality`, `TownRadios`, `TownHappenings`, `TownSavings`, `TownLosses`, `RadarTracks`, `RadioJamming`, `MailMap` and the UI kit, where this record names them.
 - **[S] The owner's other sessions**, by message on 7 Dec 2026, and the living-world handoff of that day.
 
-**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): a plague letter with priced replies. Nothing here changes until that record's cards are answered.
+**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): a plague letter with priced replies. That record's cards were answered on 24 Dec 2026; rows here change with the slice that builds them.

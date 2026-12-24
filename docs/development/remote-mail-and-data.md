@@ -304,4 +304,4 @@ switches machines (card 10).
 - **[A]** Every row, figure, grade and name; the record-file kind; all fifty cross-links and their slices; the order after slice 1;
   the four questions and their leans; X15's grade and setting.
 
-**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): cross-link rows for an unassayed dose, a culture host and a dependency on a chart that travels. Nothing here changes until that record's cards are answered.
+**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): cross-link rows for an unassayed dose, a culture host and a dependency on a chart that travels. That record's cards were answered on 24 Dec 2026; rows here change with the slice that builds them.

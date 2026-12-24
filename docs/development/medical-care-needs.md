@@ -237,7 +237,9 @@ above their floors. Added:
 
 1. **No addiction for a small need.** An addictive item is given only for a serious or life-threatening need (the owner's card 6).
 2. **Never start a dependency that kills when it stops** (luciferium and its kin). Someone already dependent is the game's own
-   schedule to keep supplied; we never begin one.
+   schedule to keep supplied; we never begin one. **This covers what doctors do by rule.** A player's own explicit order may begin one
+   (the owner, 24 Dec 2026, by card `fc-own-order` of [the fine chemicals works](chemistry-fine-chemicals.md)), with its whole
+   consequence; that order is that record's design, not built.
 3. **A reserve.** Prevention and before-exposure needs may not take an item below the number the player keeps back, so they cannot
    empty the shelf before an emergency; treatment may use the last one (the owner's card 3).
 4. **Rare items are kept for saving a life.** An item worth 300 silver or more (triage's own mark) is given only for a
@@ -532,4 +534,4 @@ consciousness or a blood capacity.
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X6: prevention planned from the patient's chart; RMD9 to RMD15 are the chart itself, a paper one at the bed in D'thorga Medical.
 
-**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): a sentence on what the lethal-dependency rule covers, on the owner's answer to card fc-own-order. Nothing here changes until that record's cards are answered.
+**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): a sentence on what the lethal-dependency rule covers, written into rule 2 on 24 Dec 2026 on the owner's answer to card fc-own-order.

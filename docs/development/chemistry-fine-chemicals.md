@@ -1,6 +1,6 @@
 # The fine chemicals works: making what does not exist (24 Dec 2026)
 
-**Status (24 Dec 2026):** design only; nothing is built. Its slices are listed in `config/designs/fc.json` (fc-s1 to fc-s16), and three it asks of the shared machine model in `config/designs/ms.json` (ms-s11 to ms-s13). Sixteen cards wait, ids `fc-`.
+**Status (24 Dec 2026):** design only; nothing is built. Its slices are listed in `config/designs/fc.json` (fc-s1 to fc-s16), and three it asks of the shared machine model in `config/designs/ms.json` (ms-s11 to ms-s13). **The owner answered all sixteen cards on 24 Dec 2026** ([their answers](#the-owners-answers-24-dec-2026)): neutroamine is an amine made with neutrons, the agent proposes three molecules for the owner to pick from, and one new card waits, `fc-prisoner-exception`.
 
 **The owner's words**, 24 Dec 2026: "it's for process chemistry buildings and machines for things that don't exist in the real world yet do
 inside the game of Rimworld, with neutroamine being one particular thing I wish to target. So let's open the floodgates!" The same day, by card
@@ -18,18 +18,21 @@ check**, and to be read at a source before any figure of it reaches a Def.
 
 ## Read this first
 
-- **Nothing is built, and nothing is promised.** Every row below is a proposal. Each open choice is a card.
-- **Neutroamine is already made six ways in the owner's game** [Defs]. A seventh is worth having only as chemistry to play, never as supply.
-  So this is **a works of general vessels**, whose first product is neutroamine and whose later ones are the medicines.
+- **Nothing is built, and nothing is promised.** Every row below is a proposal. The first sixteen choices are answered
+  ([the owner's answers](#the-owners-answers-24-dec-2026)); one card waits.
+- **Neutroamine is already made six ways in the owner's game** [Defs]. A seventh is worth having as chemistry to play.
+  **Ours asks more (neutrons, from fission or fusion power) and so makes more** [O, 24 Dec 2026]. It is **a works of general vessels**,
+  whose first product is neutroamine and whose later ones are the medicines.
 - **Invented substance, real chemistry.** A thing that does not exist gets a declared molecule, and its figures are **estimated the way real
   engineers estimate a compound nobody has measured**. The reaction engine then runs unchanged, atoms balanced.
-- **The molecule is drawn once, by the owner**, before any Def: a save holds a substance by its name and by the mole.
+- **The molecule is drawn once**, before any Def: a save holds a substance by its name and by the mole. **The agent proposes three and the
+  owner picks** [O]: an amine, "maybe even a semi-complex one", with neutrons in its making.
 - **The works is built on [the one systems model](machine-systems.md)**, not beside it. What it needs that the model lacks is asked of the model.
 - **The decent route always exists, and always costs more.** Every dark act is the player's own order, with its whole consequence.
 - **Most of the dark rows wait on things not built**: sickness in towns, a person to hold, batch identity. Each row names its wait.
 - **A stopping point is planned**: after the first kettle makes neutroamine, play it, and decide whether the rest earns its art and its code.
-- **One question needs the owner's word before luciferium goes further** (card `fc-own-order`): may a player's own order start a dependency
-  that kills?
+- **A player's own explicit order may start a dependency that kills when it stops** [O, card `fc-own-order`]; doctors acting by rule
+  still never do. The owner added "Prisoners get the exception": what that means is card `fc-prisoner-exception`.
 
 ## What is there already
 
@@ -37,7 +40,7 @@ check**, and to be read at a source before any figure of it reaches a Def.
 | --- | --- | --- |
 | **Six makers of neutroamine** | Rimefeller's neutroamine refiner; Vanilla Furniture Expanded - Factory's synthesizer, with our Factory Additions' bills for it (from human meat, from neutroaleaves); Farmable Neutroamine; Ushankas Glittertech Expansion's extractor; two recipes of The Dead Man's Switch [Defs] | Supply is solved. None is replaced or patched by this record |
 | **Neutroamine itself** | The game's item: worth 6 silver, 0.02 kg, bought and never made in the plain game. Medicine is 1 herbal medicine, 1 neutroamine and 3 cloth at the drug lab; penoxycyline is made there too, worth 18; glitterworld medicine is worth 50 and is Ultra technology [Defs] | The product is **this item**, so every mod's bills take ours |
-| **Our own medicines, all from neutroamine at the drug lab** | D'thorga Medical: four vaccines, Prussian blue (1 steel and 1 neutroamine for 2, **the owner's choice** of 22 Nov 2026), vitamin D tablets, anti-sickness tablets, marrow stimulant, a bronchodilator, a burn dressing [Defs, R: Medical's records] | A real route sits beside these unless the owner says replace (card `fc-real-routes`) |
+| **Our own medicines, all from neutroamine at the drug lab** | D'thorga Medical: four vaccines, Prussian blue (1 steel and 1 neutroamine for 2, **the owner's choice** of 22 Nov 2026), vitamin D tablets, anti-sickness tablets, marrow stimulant, a bronchodilator, a burn dressing [Defs, R: Medical's records] | A real route will sit beside these [O], for making them in mass; it is on the back bench (the owner, 24 Dec 2026) |
 | **A reaction engine that wants real figures** | Each substance carries a formula of real elements, a heat of formation, an entropy and heat capacities; a reaction whose atoms do not balance is refused at start-up [code: `src/PhobosFramework/Rules/`, `Plants/PlantDefs.cs`] | The real question of this record: neutroamine has none of these |
 | **No batch work in that engine** | No charge, hold or discharge; every liquid in a vessel is one mixture; every reaction on a plant's list runs in every vessel; nothing carries over as dirt; no mark for an invented substance [code] | Asked of the shared model, below |
 | **Ammonia, hydrogen, carbon dioxide, and two stills** | [D'thorga Chemistry](chemistry.md) slice 1; [fractional distillation](fractional-distillation.md) [R] | The works already makes what an amine needs, and already has its still |
@@ -68,9 +71,12 @@ check**, and to be read at a source before any figure of it reaches a Def.
 | **2. An invented molecule of real atoms** | A structure we draw, made of ordinary groups | Neutroamine, penoxycyline, go-juice, wake-up | A declared formula; figures **estimated**; real reactions up to the last step |
 | **3. Physics we do not have** | Machines too small to see, patterns from glitterworlds | Luciferium's mechanites, glitterworld medicine's active part | **A closed step, never explained**: a seed is multiplied, a pattern is followed. The vessel round it is ordinary and honest |
 
-Left out, and said so: healer and resurrector serums (archotech: no honest step reaches them); real street drugs, which are other mods' items
-(ours stay with invented molecules and real medicines); psychite, smokeleaf and ambrosia, which are plants and cooking [A]. Card `fc-tier-three`
-asks which tier-three things are ever in scope.
+**In scope for tier three** [O, card `fc-tier-three`]: luciferium, glitterworld medicine **and the mech serums** (healer and resurrector). The
+agent had left the serums out as archotech that no honest step reaches; the owner put them in, so each gets a closed step of its own (FC51,
+not designed).
+
+Left out, and said so: real street drugs, which are other mods' items (ours stay with invented molecules and real medicines); psychite,
+smokeleaf and ambrosia, which are plants and cooking [A].
 
 ### The rows
 
@@ -81,15 +87,27 @@ asks which tier-three things are ever in scope.
 | FC4 | **The gate holds the two together** | A gate step works the estimate again and refuses a Def whose figures differ | **Stops** drift between the drawing and the Def | One check | None |
 | FC5 | **The molecule is drawn once** | Its formula and structure are fixed before the first Def ships. A formula of real atoms will match real compounds; **the structure is what is ours** | **Stops** a redrawn molecule changing the weight of every stored batch | A decision, not code | Low: a late change is an incompatible one |
 
-**What the name means** [A, three readings; card `fc-name`]:
+**What the name means** [O, card `fc-name`, 24 Dec 2026]: **"amine" is an amine, and "neutro" is neutrons.** The owner's words: "we start
+from an amine, maybe even a semi-complex one ^ ^ Perhaps given the 'neutro' as well, we could use that as a sign that neutrons are involved and
+therefore, we could use fusion/fission power as a source of those and given the likely energy/resource demands and all the other neutroamine
+mods out there and how they work, to give ours balance, we'll simply make ours produce more in the end."
 
-- **The free base** (the lean). An amine is either a salt, at home in water, or its neutral form, at home in oil [C]. "Neutro-amine" is the
-  neutral form: a liquid that keeps, in a vial, as its picture shows.
-- **A neutral scaffold**: one building block for many medicines, as 6-aminopenicillanic acid is for the semi-synthetic penicillins [C].
-- **A carrier** that gets other drugs into the body.
+What follows from that, each still to be designed with the three proposed molecules (slice fc-s1):
 
-**A worked example of the atoms only**, with a stand-in formula, C4H11NO, **which is not the proposal**: the owner draws the molecule (card
-`fc-molecule`). From the works' own gases:
+- **The works makes the amine by ordinary chemistry; neutrons finish it** [A, the agent's reading of the owner's words]. The neutron step is
+  then the route's invented, closing step (FC17).
+- **What neutrons really do** is change a nucleus, not a bond: a neutron taken up makes a heavier form of the same element, and the
+  radiation with it can break and remake bonds [C]. Whichever the proposals use must be said plainly, marked as ours where it is ours.
+- **Where a colony gets neutrons** is open [A]: the owner named fission and fusion power. Rimatomics, whose reactors are on the owner's
+  list, would be an optional tie; D'thorga Chemistry needs D'thorga Framework alone [R], so a source of our own is wanted too. Sources of
+  ours in other records: the plutonium of [the carried generator](rtg-carried.md), and the survey truck's californium-252 logging source
+  ([the survey truck](vehicle-survey-truck.md)), each small. **A neutron source near people is a radiation risk**, to be graded with it.
+- **Balance** [O]: the route costs more power and more to build than any other mod's maker, and so gives more neutroamine a batch.
+
+The agent's three earlier readings, none chosen: the neutral free base of an amine; a neutral scaffold for many medicines; a carrier.
+
+**A worked example of the atoms only**, with a stand-in formula, C4H11NO, **which is not the proposal**: the agent proposes three molecules
+and the owner picks (card `fc-molecule`). From the works' own gases, before any neutron step:
 
 4 CO2 + NH3 + 11 H2 → C4H11NO + 7 H2O. Carbon 4 and 4; nitrogen 1 and 1; hydrogen 25 and 25; oxygen 8 and 8.
 
@@ -102,8 +120,8 @@ come from the estimate (FC3) and are never typed.
 
 ### What it asks of the one systems model
 
-The owner asked whether the model could be merged into this. **The agent's lean [A]: build the works on the model, and keep the two records
-and their lists apart.** The model serves vehicles, the computers kit and the submarine, and its slice ids are never reused. What the works
+The owner asked whether the model could be merged into this. **The owner's answer [O, card `fc-model-slices`]: build the works on the model,
+and keep the two records and their lists apart.** The model serves vehicles, the computers kit and the submarine, and its slice ids are never reused. What the works
 needs is mostly something the model already has words for:
 
 | The works needs | In the model's terms | Asked as |
@@ -118,8 +136,9 @@ needs is mostly something the model already has words for:
 
 **Two things stay on the reaction side** [code]: two liquid layers in one vessel, and a reaction kept to one vessel.
 
-**The first works slice waits on the model's cost line** (slice ms-s6, which waits on the owner's timing run) [A; card `fc-wait-cost`]: the
-vehicles' side ran at four times its budget on 10 Dec 2026, and no works has ever stood in the owner's save [R: machine systems].
+**The first works slice does not wait on the model's cost line** [O, card `fc-wait-cost`: "Build it, measure after"; the owner is making
+performance recordings meanwhile]. The agent had leaned to wait: the vehicles' side ran at four times its budget on 10 Dec 2026, and no
+works has ever stood in the owner's save [R: machine systems]. So the kettle is measured as soon as it stands (slice ms-s6's cost line).
 
 **Later, because of this**: a vessel aboard a vehicle, a boat or a gravship (FC47). The model's record already says "a vehicle's boiler could
 carry one later".
@@ -139,13 +158,13 @@ painted cutaway, with no stand-ins [R: [building systems](building-systems.md)].
 | FC10 | **Crystalliser and filter** | Cool the liquor, grow crystals, filter and dry them | **Lets** a solid, weighed product. **Changes** how pure it is, by how slowly it was cooled | A plant | Low |
 | FC11 | **The fermenter** | A stirred tank of broth and a living culture, with air, kept warm and clean | **Lets** living things do the chemistry. **Stops** nothing. **Changes** what meat, grain and sugar are worth. **Noticed by** the room, the cook | A plant; its culture a quantity (MS22) | Low; a spoiled broth is lost |
 | FC12 | **Campaigns and cleaning** | A vessel makes one product at a time. Changing product, or leaving it dirty, carries dirt into the next batch, where it lowers the make or spoils it. Cleaning takes a hauler, water and time | **Lets** one small works make many things. **Stops** switching for nothing. **Changes** the week's plan | The model's quantity | Low |
-| FC13 | **A lot** | What one batch became: what it is, when and where it was made, from what, at what conditions, and what its assay found. **Kept only on our own high-end goods**: cultures, seeds and the potent medicines. **The game's neutroamine stays plain**, so stacks merge, pipes carry it and other mods' bills take it [A; card `fc-lots`] | **Lets** a fault be traced (MD4) and a bad batch exist. **Stops** nothing for plain goods. **Noticed by** the doctor, the buyer, the log | MS23, and a small comp on those goods; goods of different lots do not stack | Low |
+| FC13 | **A lot** | What one batch became: what it is, when and where it was made, from what, at what conditions, and what its assay found. **Kept only on our own high-end goods**: cultures, seeds and the potent medicines. **The game's neutroamine stays plain**, so stacks merge, pipes carry it and other mods' bills take it [O, card `fc-lots`] | **Lets** a fault be traced (MD4) and a bad batch exist. **Stops** nothing for plain goods. **Noticed by** the doctor, the buyer, the log | MS23, and a small comp on those goods; goods of different lots do not stack | Low |
 | FC14 | **The assay** | A sample of the batch to the analyser bench (its new row AB8): what it is, how much, and what else is in it. Slow, exact, and harms nobody | **Lets** the player know before anyone swallows it. **Changes** what the analyser bench is for | A bill at the bench; waits on AB1 | None |
 | FC15 | **Handedness** | Many molecules come in two mirror forms, and the body wants one [C]. The plain route makes both: **half the make is the wrong hand**, to throw away or send round again | **Lets** skill and equipment double a works. **Stops** nothing | A share on the reaction | None |
-| FC16 | **The key** | What makes one hand only: **a catalyst** of rare metal ([CH16](chemistry.md)), or **an enzyme from a culture** [C: both are real ways]. It cannot be researched alone. It is **found** in an old works ([CH36](chemistry.md)), **bought** from an exotic trader, or **earned** by joint research (card `fc-key`) | **Lets** the rim's one missing piece be a story. **Changes** why to travel. **Noticed by** traders, towns, raiders | An item, a part and a lot of its own | Low; worth stealing |
+| FC16 | **The key** | What makes one hand only: **a catalyst** of rare metal ([CH16](chemistry.md)), or **an enzyme from a culture** [C: both are real ways]. **Research gives a poor key; a found one is better** [O, card `fc-key`: "Both"]. The better kind is **found** in an old works ([CH36](chemistry.md)), **bought** from an exotic trader, or **earned** by joint research, which may give a thing [O, card `fc-culture-result`]. How much poorer the researched key is, is not set | **Lets** the rim's one missing piece be a story. **Changes** why to travel. **Noticed by** traders, towns, raiders | An item, a part and a lot of its own | Low; worth stealing |
 
-**The in-world answer to an old question** [A]: why can no rim colony make neutroamine? It can make the molecule, both hands of it. It lacks
-the key.
+**The in-world answer to an old question** [A]: why does no rim colony make neutroamine well? It lacks neutrons, and it lacks a good key: its
+own research gives only a poor one.
 
 ### Three routes to neutroamine (FC17 to FC19)
 
@@ -168,7 +187,7 @@ flowchart LR
 
 | # | Route | The real part [C] | The invented part [A] | Feeds | Why choose it |
 | --- | --- | --- | --- | --- | --- |
-| FC17 | **From the works** (the lean for first; card `fc-first-route`) | Carbon dioxide and hydrogen to methanol over a copper catalyst; methanol and ammonia to a mix of three amines, the unwanted ones sent round again | The step that builds the skeleton and closes the molecule | Limestone, air, water, power | Needs no other mod and no farm: the fertiliser works grown one step |
+| FC17 | **From the works** (built first [O, card `fc-first-route`]) | Carbon dioxide and hydrogen to methanol over a copper catalyst; methanol and ammonia to a mix of three amines, the unwanted ones sent round again | The step that builds the skeleton and closes the molecule: **the neutron step** [O: neutrons; its design is open] | Limestone, air, water, power, and neutrons | Needs no other mod and no farm: the fertiliser works grown one step |
 | FC18 | **From living things** | Protein broken to amino acids; an amine split off each by taking its acid group away. The amine from the amino acid lysine is called **cadaverine**, after where it was first found | The culture that makes ours, not that one | Meat, fish, insect meat, grain | Cheap, slow, and fits the bills other mods already offer |
 | FC19 | **From a plant** | Acid and base extraction, as alkaloids are won from leaves | That neutroaleaf holds it | Neutroaleaves, where Farmable Neutroamine is active | The mixer-settler's show-piece |
 
@@ -178,7 +197,7 @@ flowchart LR
 | --- | --- | --- | --- |
 | FC20 | **Penoxycyline** | An invented molecule. Its nearest real medicine is doxycycline [R: [Medical's round two](medical-care-round-two.md)], which is made from a fermented antibiotic by a step with hydrogen over a metal catalyst [C]. So: fermenter, then kettle, then crystalliser. Medical's rule already gives it in an outbreak [R] | FC11; our hydrogen; CH16 |
 | FC21 | **Go-juice and wake-up** | Invented molecules from neutroamine, each one more kettle step. Not medical, so Medical's care rules never give them [R: [care needs](medical-care-needs.md)] | FC7 |
-| FC22 | **The real ones, beside today's recipes** | **Prussian blue**: an iron salt and a ferrocyanide, 4 FeCl3 + 3 K4Fe(CN)6 → Fe4[Fe(CN)6]3 + 12 KCl; the ferrocyanide was first made from blood, potash and iron [C]. **Vitamin D**: a compound from wool grease, changed by ultraviolet light and then by gentle heat, the same atoms before and after [C]; a lamp in a vessel, as water splits only between a cell's plates. **Potassium iodide**: iodine from seaweed ash [C], only where Rimatomics, whose item it is, is active | Card `fc-real-routes`: beside, or replacing. Prussian blue's recipe is the owner's choice |
+| FC22 | **The real ones, beside today's recipes** | **Prussian blue**: an iron salt and a ferrocyanide, 4 FeCl3 + 3 K4Fe(CN)6 → Fe4[Fe(CN)6]3 + 12 KCl; the ferrocyanide was first made from blood, potash and iron [C]. **Vitamin D**: a compound from wool grease, changed by ultraviolet light and then by gentle heat, the same atoms before and after [C]; a lamp in a vessel, as water splits only between a cell's plates. **Potassium iodide**: iodine from seaweed ash [C], only where Rimatomics, whose item it is, is active | **Beside today's recipes, as the way to make them in mass** [O, card `fc-real-routes`]; **on the back bench** by the owner's word of 24 Dec 2026. Prussian blue's recipe is the owner's choice |
 
 ### Who works it (FC23)
 
@@ -230,6 +249,8 @@ flowchart TB
 | FC34 | **They endanger each other** | Sharing a room saves a second clean room and risks **stray mechanites in another line's batch**: a dose of medicine that begins a dependency in whoever takes it | **Stops** the cheap layout being free. **Noticed by** the assay, if it was done; the patient, if it was not | **High**: a person, and hard to see. Setting **Potent medicines can go wrong**, **off** [A] |
 | FC35 | **An escape into the room** | A broken culture vessel lets its mechanites into the air of the room, where the unprotected take a dose | **Changes** who may enter, and in what | **High**, within the same setting |
 
+| FC51 | **The mech serums** | Healer and resurrector serums, in scope by the owner's answer [O, card `fc-tier-three`]. **Not designed**: each needs a closed step and a heart of its own, kept unlike the other two ("few, unique, parts to each" [O]) | To be written with its design | To be graded with its design |
+
 **All of part three follows from conditions the player could have read**: the room's figure, the culture's generation, the assay. Never dice
 (the shared rule). Glitterworld Medicine Production already makes the medicine by a plain bill in the owner's game; ours stands beside it.
 
@@ -237,8 +258,10 @@ flowchart TB
 
 **One rule [A]: the decent route always exists, and always costs more**: slower, dearer, or a machine not owned yet. So nobody is forced into
 cruelty, and desperation does the tempting. Each act below is the player's own order, with its whole consequence, as pouring waste in the river
-is ([CH34](chemistry.md)); whether each also has a setting is card `fc-dark-settings`. The agent's caution, card `fc-cruelty`: cruelty should
-win on speed and lose on something the player cares about, so that it stays a choice.
+is ([CH34](chemistry.md)). **Each dark act has a setting of its own** [O, card `fc-dark-settings`: "One each"]: a trial on a person, a living
+host, the leash, a spoiled batch sold. Whether each starts on or off was not asked; the agent's default [A] is **on**, since each only ever
+happens by the player's own order, for the owner to revise when the first is built. **Cruelty wins on speed and loses on something the player
+cares about** [O, card `fc-cruelty`], so that it stays a choice.
 
 | # | Row | What it is | The edge | The cost | Waits on |
 | --- | --- | --- | --- | --- | --- |
@@ -249,12 +272,14 @@ win on speed and lose on something the player cares about, so that it stays a ch
 | FC40 | **The leash** | A leader made dependent on luciferium, their supply rationed | A hold no treaty gives | If it comes out, or the supply fails, that faction is lost for good | **A person to hold**: no faction leader has health today; new entries in the trust ledger (DS7); card `fc-own-order` [R] |
 | FC41 | **The spoiled batch** | A drifted or tainted lot, sold or given to an enemy, or to a friend grown too strong | A rival weakened | Traced to the colony by anyone who can really assay it; the player always sees what came of it (MA11: "Nothing's happening invisibly to them" [O]) | FC13; a ledger entry for it ([FA12](faction-attacks.md)) |
 | FC42 | **Witnesses** | A deed is known by who really saw it: the chemist who was ordered, a prisoner later released, a visitor who stood in the room, the colony's own gazette | None: this is the price of the rest | Honest data: no deed is found out by a roll | The gazette's story kinds; patient records that travel (X12) [R] |
-| FC43 | **Both ways** | Towns with an apothecary or a chemical works may do the same to the player: sell a drifted lot, withhold, even leash one of the player's people. The assay bench is then a defence | None: it is the world answering | Bought medicine can no longer be trusted unread | **High**: setting **Others deal as you do**, **off** [A]; card `fc-both-ways`; world industry's dealings slice (`wi-s6`) |
+| FC43 | **Both ways** | Towns with an apothecary or a chemical works may do the same to the player: sell a drifted lot, withhold, even leash one of the player's people. The assay bench is then a defence | None: it is the world answering | Bought medicine can no longer be trusted unread | **High**: setting **Others deal as you do**, **off** [O, card `fc-both-ways`]; world industry's dealings slice (`wi-s6`) |
 | FC44 | **The works as a prize** | Raiders who live by raiding come for a culture or a key **they have really seen** ([FA16](faction-attacks.md), FA24: "Unknown is no target") | None | Hiding the works must work | The storyteller keeps the clock; one gate for strikes (FA110) [R] |
-| FC45 | **Stealing a seed** | A caravan at another town's works takes its culture | Years of work skipped | A ledger entry, if seen | Goes past the owner's answer that a caravan at a place may "see and trade" (card `wi4-visit`): card `fc-seed-theft`; `wi-s7` |
+| FC45 | **Stealing a seed** | A caravan at another town's works takes its culture | Years of work skipped | A ledger entry, if seen | **Allowed** [O, card `fc-seed-theft`: "Yes"], designed with this record's dealings. It goes past the owner's earlier answer that a caravan at a place may "see and trade" (card `wi4-visit`), by their later word; `wi-s7` |
 
-**Medical's rule is kept**: doctors acting by rule never start a dependency that kills when it stops [R: care needs]. Only the player's own
-explicit order could, and whether it may is the owner's to say (card `fc-own-order`). Until then FC36's last rung, FC37 and FC40 go no further.
+**Medical's rule is kept**: doctors acting by rule never start a dependency that kills when it stops [R: care needs]. **The player's own
+explicit order may** [O, card `fc-own-order`: "Yes, by explicit order only"], with its whole consequence and no net beneath it, so FC36's last
+rung, FC37 and FC40 may be designed. The owner added "Prisoners get the exception >:D"; the agent does not know which exception is meant, and
+asks (card `fc-prisoner-exception`). Until then the rows are designed for a prisoner, which every reading allows.
 
 ## Generations ahead
 
@@ -270,7 +295,10 @@ The owner asked for several generations of thought. Beyond what the rows already
 
 ## What each other record gains
 
-Rows there change only once the owner answers the cards. Until then each record carries one line pointing here.
+The cards were answered on 24 Dec 2026. Each record still carries one line pointing here, and its own rows change with the slice that
+builds them. Changed with the answers: [machine systems](machine-systems.md) (the model keeps its own record; the first kettle does not wait
+for the cost line), [care needs](medical-care-needs.md) (what the lethal-dependency rule covers) and [joint research](radio-data-links.md) (a
+result that is a thing).
 
 | Record | What it would gain |
 | --- | --- |
@@ -280,7 +308,7 @@ Rows there change only once the owner answers the cards. Until then each record 
 | [Analyser bench](analyser-bench.md) | AB8, assaying a batch (written with this record, design only) |
 | [Mail and data connections](mail-and-data-connections.md) | MD4 names this record as the batch-quality design it waits for |
 | [Medical's round two](medical-care-round-two.md) | A pointer beside "Machines, not germs" |
-| [Care needs](medical-care-needs.md) | A sentence on what the lethal-dependency rule covers, **only on the owner's answer** to `fc-own-order` |
+| [Care needs](medical-care-needs.md) | A sentence on what the lethal-dependency rule covers (written 24 Dec 2026, on the owner's answer to `fc-own-order`) |
 | [Mail and data from anywhere](remote-mail-and-data.md) | Cross-link rows: an unassayed dose, a culture host, a dependency on a chart that travels |
 | [Third-party libraries](third-party-libraries-2026-12-06.md) | thermo and chemicals as the estimator, once confirmed |
 | [Cross-links](soft-dependency-crosslinks.md) | "Luciferium stays out" narrowed to Luciferium Expansion in Factory Additions, which is what the owner decided on 28 Oct 2026 |
@@ -288,9 +316,9 @@ Rows there change only once the owner answers the cards. Until then each record 
 | [Living economy](living-economy.md) | The sickness measure, free of any other mod, that FC39 waits on |
 | [Client states](client-states-wars-diplomacy.md) | A dependency part beside loyalty, or a stated reason it stays outside; trust ledger entries; a sickness call; stimulants for levies |
 | [Faction attacks](faction-attacks.md) | Reasons "poisoned" and "cut off"; the works as a kind of target; learning by assay |
-| [World industry](world-industry.md) | Halls and places that hold a key; FC43's dealings in `wi-s6`; FC45 in `wi-s7` |
+| [World industry](world-industry.md) | Halls and places that hold a key; FC43's dealings in `wi-s6`, behind their setting, off [O]; FC45, stealing a seed, in `wi-s7`, allowed [O] |
 | [Living region](living-region.md), [mail answers](radio-mail-answers.md), [gazette](colony-gazette.md) | A town's sickness remembered; a plague letter with priced replies; story kinds for a cure given or withheld |
-| [Joint research](radio-data-links.md) | A result that is a thing, not research points (its DL75), and how that sits with "Nothing is traded" (card `fc-culture-result`) |
+| [Joint research](radio-data-links.md) | A result that is a thing, not research points (its DL75): given at a project's end and never bought [O, card `fc-culture-result`], so "Nothing is traded" stands |
 
 ## Where it lives
 
@@ -320,49 +348,65 @@ lots; goods of the game's own kind stay, plain.
 | Slice | What | Rows | Waits on |
 | --- | --- | --- | --- |
 | **ms-s11** | Stepped work in the model | MS21 | A go |
-| **fc-s1** | Invented substances: the mark, the estimator, the gate step, neutroamine's molecule | FC2 to FC5 | Cards `fc-name`, `fc-molecule`, `fc-estimates`; thermo and chemicals installed |
-| **fc-s2** | **The first kettle**: neutroamine from the works' own gases, with the amination bed and the chemist's batch | FC6 to FC8, FC17, FC23 | fc-s1, ms-s11, ms-s6; card `fc-first-route` |
+| **fc-s1** | Invented substances: the mark, the estimator, the gate step, neutroamine's molecule | FC2 to FC5 | **Three proposed molecules and the neutron step's design, for the owner's pick**; thermo and chemicals installed |
+| **fc-s2** | **The first kettle**: neutroamine from the works' own gases, with the amination bed and the chemist's batch | FC6 to FC8, FC17, FC23 | fc-s1, ms-s11; measured after it stands, not before [O] |
 | | **Stop here and play it** | | The owner's verdict |
 | fc-s3 | Parting and purifying: mixer-settler, crystalliser and filter, campaigns; routes two and three | FC9, FC10, FC12, FC18, FC19 | Two liquid layers in the engine |
-| fc-s4 | Lots and the assay | FC13, FC14 | ms-s13; the analyser bench's AB1; card `fc-lots` |
-| fc-s5 | Handedness and the key | FC15, FC16 | Card `fc-key` |
+| fc-s4 | Lots and the assay | FC13, FC14 | ms-s13; the analyser bench's AB1 |
+| fc-s5 | Handedness and the key: a poor one researched, a better one found, bought or earned | FC15, FC16 | fc-s3 |
 | fc-s6 | The fermenter; penoxycyline, go-juice, wake-up | FC11, FC20, FC21 | ms-s12 |
-| fc-s7 | The real medicines | FC22 | Card `fc-real-routes` |
+| fc-s7 | The real medicines, made in mass | FC22 | **On the back bench** [O, 24 Dec 2026] |
 | fc-s8 | The spine | FC26 to FC29 | fc-s4 |
-| fc-s9 | Luciferium | FC30, FC31, FC34, FC35 | fc-s8; cards `fc-tier-three`, `fc-own-order` |
+| fc-s9 | Luciferium | FC30, FC31, FC34, FC35 | fc-s8; card `fc-prisoner-exception` |
 | fc-s10 | Glitterworld medicine, and the two lines together | FC32, FC33 | fc-s9 |
 | fc-s11 | Runaways, fumes and waste | FC24, FC25 | fc-s2 |
-| fc-s12 | Dealings at home | FC36 to FC38, FC42 | Cards `fc-own-order`, `fc-dark-settings`, `fc-cruelty` |
-| fc-s13 | Dealings with the world | FC39 to FC41 | The sickness measure; a person to hold; fc-s4 |
-| fc-s14 | Both ways, the works as a prize, stealing a seed | FC43 to FC45 | `wi-s6`, `wi-s7`; cards `fc-both-ways`, `fc-seed-theft` |
+| fc-s12 | Dealings at home | FC36 to FC38, FC42 | fc-s4; card `fc-prisoner-exception` |
+| fc-s13 | Dealings with the world | FC39 to FC41 | The sickness measure; a person to hold; fc-s4; card `fc-prisoner-exception` |
+| fc-s14 | Both ways, the works as a prize, stealing a seed | FC43 to FC45 | `wi-s6`, `wi-s7` |
 | fc-s15 | The mock-up page | FC48 | A go; best before fc-s2 |
 | fc-s16 | A check of atoms; a vessel aboard; keys as world goods | FC46, FC47, FC49 | Later |
+| fc-s17 | The mech serums: a closed step each for healer and resurrector serum | FC51 | Not designed; fc-s10 |
 
 **What a next game would need:** its own vessels, rooms and pictures, and its own list of products. The estimator, the steps, the lots and
 the living quantities come as they are.
 
-## Cards for the owner
+## The owner's answers (24 Dec 2026)
 
-In `config/decisions.json`. The agent's lean is first in each row; every option offered is listed.
+All sixteen cards were answered by the owner on the Decisions page on 24 Dec 2026. Every option offered is listed, the agent's lean first;
+where the owner wrote words, they are quoted whole.
+
+| Card | Question | Options offered | Answer [O] |
+| --- | --- | --- | --- |
+| `fc-name` | What does "neutroamine" mean in the world? | The neutral free base of an amine · A neutral scaffold for many medicines · A carrier for other drugs | **None of the three, in the owner's words**: "Given that there is 'amine' within the name, I suggest we start from an amine, maybe even a semi-complex one ^ ^ Perhaps given the 'neutro' as well, we could use that as a sign that neutrons are involved and therefore, we could use fusion/fission power as a source of those and given the likely energy/resource demands and all the other neutroamine mods out there and how they work, to give ours balance, we'll simply make ours produce more in the end." |
+| `fc-molecule` | Who draws neutroamine's molecule? | The owner draws it · The agent proposes three, the owner picks · The agent draws it | **The agent proposes three, the owner picks**, with the same words as above: an amine, maybe a semi-complex one, with neutrons in its making |
+| `fc-estimates` | How are an invented molecule's figures found? | Estimated by named methods, through a kit tool, held by the gate · Authored by hand and marked so · No figures: a fixed recipe outside the engine | **Estimated by named methods** |
+| `fc-lots` | Which goods remember their batch? | Only our own high-end goods; the game's neutroamine stays plain · Everything the works makes, neutroamine too · Nothing: no batch identity | **Only our own high-end goods** |
+| `fc-real-routes` | Real routes for Prussian blue, vitamin D and potassium iodide? | Beside today's drug lab recipes · Replace the recipes when the works is active · Leave them as they are | **Beside today's recipes, and on the back bench**: "Actually, given that, we'll put these on the backbench for now. But when we do come around to these, which we eventually will, this will be the manufacturing route for producing a mass-amount instead to balance things in the end." |
+| `fc-first-route` | Which route to neutroamine first? | From the works' own gases · From living things · From neutroaleaf | **From the works' own gases** |
+| `fc-key` | How is the key (catalyst, culture, pattern) come by? | Found, bought or earned; never researched alone · Researched, at a high cost · Both | **Both**: research gives a poor key; a found one is better |
+| `fc-own-order` | May the player's own order start a dependency that kills when it stops? | Yes, by explicit order only, with its whole consequence; doctors by rule never · Only for a prisoner, never a colonist or an ally · Never, by any route | **Yes, by explicit order only**: "Prisoners get the exception >:D". What the exception is, is asked again (card `fc-prisoner-exception`) |
+| `fc-dark-settings` | Do the dark acts have settings? | One setting for the lot, on, since each is the player's own order · None, as pouring waste in the river · One each | **One each** |
+| `fc-cruelty` | How should cruelty weigh against the decent route? | Faster, and worse in another way · Simply better, with its consequences · Never better in any way | **Faster, and worse in another way** |
+| `fc-both-ways` | May towns deal with the player as the player may with them? | Yes, behind its own setting, off · Yes, always · No: only the player | **Yes, behind its own setting, off** |
+| `fc-seed-theft` | May a caravan steal a culture from another town's works? | Not yet: recorded for the visits slice · Yes · Never | **Yes** |
+| `fc-culture-result` | May joint research with a town give a thing (a culture, a pattern)? | Yes, as a new kind of result, given and not traded · Only research points, as today · Only bought | **Yes, as a new kind of result** |
+| `fc-tier-three` | Which things of unknown physics are ever in scope? | Luciferium and glitterworld medicine · Those and the mech serums · None: invented molecules only | **Those and the mech serums** |
+| `fc-wait-cost` | Does the first kettle wait for the model's cost line? | Yes, wait for the timing run · Build it, measure after | **Build it, measure after**: "I've been making plenty of performance recordings in the meantime already and am planning more today." |
+| `fc-model-slices` | Where do the model's new needs live? | In the model's own record and list, built on by the works · Folded into this record · In the reaction engine alone, beside the model | **In the model's own record and list** |
+
+**Where the owner chose against the agent's lean**: the name and who draws the molecule; the key (both); a setting for each dark act; seed
+theft (yes, now); the mech serums (in); the first kettle (built before the cost line).
+
+### What waits now
+
+In `config/decisions.json`:
 
 | Card | Question | Options |
 | --- | --- | --- |
-| `fc-name` | What does "neutroamine" mean in the world? | **The neutral free base of an amine** · A neutral scaffold for many medicines · A carrier for other drugs |
-| `fc-molecule` | Who draws neutroamine's molecule? | **The owner draws it** · The agent proposes three, the owner picks · The agent draws it |
-| `fc-estimates` | How are an invented molecule's figures found? | **Estimated by named methods, through a kit tool, held by the gate** · Authored by hand and marked so · No figures: a fixed recipe outside the engine |
-| `fc-lots` | Which goods remember their batch? | **Only our own high-end goods; the game's neutroamine stays plain** · Everything the works makes, neutroamine too · Nothing: no batch identity |
-| `fc-real-routes` | Real routes for Prussian blue, vitamin D and potassium iodide? | **Beside today's drug lab recipes** · Replace the recipes when the works is active · Leave them as they are |
-| `fc-first-route` | Which route to neutroamine first? | **From the works' own gases** · From living things · From neutroaleaf |
-| `fc-key` | How is the key (catalyst, culture, pattern) come by? | **Found, bought or earned; never researched alone** · Researched, at a high cost · Both |
-| `fc-own-order` | May the player's own order start a dependency that kills when it stops? | **Yes, by explicit order only, with its whole consequence; doctors by rule never** · Only for a prisoner, never a colonist or an ally · Never, by any route |
-| `fc-dark-settings` | Do the dark acts have settings? | **One setting for the lot, on, since each is the player's own order** · None, as pouring waste in the river · One each |
-| `fc-cruelty` | How should cruelty weigh against the decent route? | **Faster, and worse in another way** · Simply better, with its consequences · Never better in any way |
-| `fc-both-ways` | May towns deal with the player as the player may with them? | **Yes, behind its own setting, off** · Yes, always · No: only the player |
-| `fc-seed-theft` | May a caravan steal a culture from another town's works? | **Not yet: recorded for the visits slice** · Yes · Never |
-| `fc-culture-result` | May joint research with a town give a thing (a culture, a pattern)? | **Yes, as a new kind of result, given and not traded** · Only research points, as today · Only bought |
-| `fc-tier-three` | Which things of unknown physics are ever in scope? | **Luciferium and glitterworld medicine** · Those and the mech serums · None: invented molecules only |
-| `fc-wait-cost` | Does the first kettle wait for the model's cost line? | **Yes, wait for the timing run** · Build it, measure after |
-| `fc-model-slices` | Where do the model's new needs live? | **In the model's own record and list, built on by the works** · Folded into this record · In the reaction engine alone, beside the model |
+| `fc-prisoner-exception` | On `fc-own-order` the owner wrote "Prisoners get the exception". Which is meant? | **An order may start one on anyone, and on a prisoner it costs less blame** · Only a prisoner may be ordered; never a colonist, guest, ally or leader · Anyone by order, and a prisoner needs no order: Medical's rule does not protect them |
+
+Not cards yet, and the next work on this record (slice fc-s1): **three proposed molecules with their estimated figures, for the owner to pick
+from**, and with them **the neutron step**: what the neutrons do to the amine, and where a colony gets them.
 
 ## Limits and unknowns
 
@@ -370,6 +414,8 @@ In `config/decisions.json`. The agent's lean is first in each row; every option 
 - **Whether thermo and chemicals carry the estimating methods was not confirmed.** If not, the estimator is ours to write from the methods' papers.
 - **Group methods are rough**: an estimated heat of formation can be out by tens of kilojoules a mole [C]. The record's claim is honesty about
   how a figure was got, not accuracy.
+- **What neutrons do to an amine, and where a colony gets them, is not designed.** Neutrons change nuclei, not bonds [C]; the proposals must
+  say honestly which part is real and which is ours.
 - **A person to hold** (FC40) does not exist in the game as we use it: no faction leader has health. It may prove too much to build.
 - **Lots on goods** are untried: how they behave in stockpiles, caravans, trade and other mods' bills is not read.
 - **Not read**: how the game's cleanliness is best turned into one figure; whether Ideology's precepts can be read for a trial on a person;

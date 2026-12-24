@@ -481,7 +481,8 @@ for our QSL cards and added excellent depth and character just where it needs to
 
 ### Joint research: read this first
 
-- **Nothing is traded** [A]. No research is bought or sold, for silver, goodwill or other research. A town does part of the work on a project
+- **Nothing is traded** [A]. A project may one day end in a thing given, never bought (a culture, a key or a pattern: the owner, 24 Dec 2026,
+  card `fc-culture-result` of [the fine chemicals works](chemistry-fine-chemicals.md); design only). No research is bought or sold, for silver, goodwill or other research. A town does part of the work on a project
   the colony is researching itself, and is paid in things only that colony can make. So there is no price to work round.
 - **The gain is a share of the colony's own bench work.** With nobody at a bench there is nothing to send, and nothing comes back.
 - **A round is mail** [C: built]. It uses the mail window, the satellites, the microwave links, the channels and the speeds that exist. A faster
@@ -1747,4 +1748,4 @@ for the East–West route; a title for the ITU's recommendation on designing lin
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): RMD1 and RMD16: what crosses the way out is a DL2 transfer, and the way-finder gives `DataWays` an end with no map.
 
-**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): a joint research result that is a thing, not research points (DL75; card fc-culture-result). Nothing here changes until that record's cards are answered.
+**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): a joint research result that is a thing, not research points (DL75). The owner answered card fc-culture-result on 24 Dec 2026: yes, as a new kind of result, given and not bought; noted beside "Nothing is traded". Design only.

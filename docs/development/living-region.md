@@ -1198,4 +1198,4 @@ python scripts/query-patches.py who "SettlementDefeatUtility.IsDefeated"
 grep -rn "SettlementRadios\." src --include=*.cs
 ```
 
-**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): a town's sickness as a kept fact, remembered. Nothing here changes until that record's cards are answered.
+**Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): a town's sickness as a kept fact, remembered. That record's cards were answered on 24 Dec 2026; rows here change with the slice that builds them.
