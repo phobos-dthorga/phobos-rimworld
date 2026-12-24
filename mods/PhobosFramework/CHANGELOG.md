@@ -4,6 +4,33 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.899.0] - 2026-12-24 - Draft
+
+The strategic submarine's own machines decide how far off she is heard (slice sub-s7.3; docs/development/strategic-submarine-hull.md, SH24, and
+docs/development/submarine-finding-and-depth.md). With D'thorga Submarines 0.27.0. The figures and the words are agent-authored. No setting is added, removed or
+given a new default.
+
+### Added
+
+- **A submarine's running generators can be heard from outside.** They burn fuel, so they run at the surface or on the snorkel: a boat is easiest to find while it
+  charges. Going slower does not hide them.
+- **The caravan's text and Her window say what gives her away**: her machines, or her own way through the water.
+- **Generators from the game and other mods are heard too**, by how much power they make.
+
+### Fixed
+
+- **Rig for quiet reaches the rooms aboard.** It switches off the computers there, also in a room opened later or after a load. Until now nothing in her rooms heard
+  the order, and the button named machines it never stopped; its text now says what it does.
+
+### For modders
+
+- A generator that burns fuel and has no CompProperties_PhobosLoud is counted by its output. Give it one to set its own figure.
+- FindingRule gains InWater and a SourceLevel that takes the machinery, and LoudnessRule gains GeneratorLevel.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.898.1] - 2026-12-24 - Draft
 
 Two faults found by reading the code while the low loader was planned, not seen in play (docs/development/vehicle-low-loader.md, LL17 and LL18). When people

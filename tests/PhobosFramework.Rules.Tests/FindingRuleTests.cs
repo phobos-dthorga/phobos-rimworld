@@ -44,6 +44,36 @@ public class FindingRuleTests
         Assert.InRange(FindingRule.HeardWithin(115, 70, 15, 10, 200), 300, 600);
     }
 
+    // Her generators (100 dB at a metre, a hull that keeps in 40) put 121.5 dB into the water: louder than her creep by far, lost in her best speed.
+    [Fact]
+    public void HerMachinesDecideHowLoudSheIsOnceSheIsSlow()
+    {
+        double machines = FindingRule.InWater(60, F);
+        Assert.Equal(121.5, machines, 6);
+        double silence = double.NegativeInfinity;
+        Assert.Equal(machines, FindingRule.SourceLevel(130, 0.1, false, false, silence, machines, F), 1);
+        Assert.InRange(FindingRule.SourceLevel(130, 1, false, false, silence, machines, F), 130.1, 131);
+        // Rigging for quiet and lying on the bottom take nothing off machines left running.
+        Assert.Equal(machines, FindingRule.SourceLevel(130, 0.1, true, true, silence, machines, F), 1);
+    }
+
+    [Fact]
+    public void NoMachineRunningChangesNothing()
+    {
+        double silence = double.NegativeInfinity;
+        Assert.True(double.IsNegativeInfinity(FindingRule.InWater(0, F)));
+        Assert.Equal(FindingRule.SourceLevel(130, 0.5, false, false, silence, F), FindingRule.SourceLevel(130, 0.5, false, false, silence, FindingRule.InWater(0, F), F), 9);
+    }
+
+    // Ten decibels of rafting: heard about a tenth as far, once the sound spreads like a cylinder.
+    [Fact]
+    public void RaftingHerMachinesCutsHowFarSheIsHeardToATenth()
+    {
+        double as_built = FindingRule.HeardWithin(121.5, 60, 15, 10, 200), rafted = FindingRule.HeardWithin(111.5, 60, 15, 10, 200);
+        Assert.InRange(as_built, 20_000, 25_000);
+        Assert.Equal(as_built / 10, rafted, 0);
+    }
+
     [Fact]
     public void TheLayerDeepensWithTheSeaAndTheColdAndIsCapped()
     {

@@ -65,6 +65,56 @@
    "why": "The two platings meet at the plant room's door, so one drawn and one painted would show there; and the drawer and its settings already exist, so it costs little",
    "from": "docs/development/drawn-patterns.md",
    "asked": "2026-12-24"
+  },
+  {
+   "id": "sf-measure-when",
+   "question": "A recording of how much time the search for vessels at sea takes in your game is still outstanding from 16 December. When should it be taken?",
+   "options": [
+    {
+     "id": "once-she-sails",
+     "label": "Once your submarine is at sea",
+     "detail": "With a listening array fitted. A session asks you first, after a save. Until then nothing waits on it"
+    },
+    {
+     "id": "coaster-and-listener",
+     "label": "As soon as any ship and any listener are at sea",
+     "detail": "Earlier, with a smaller boat of yours that has a listening array, but it measures less of the real load"
+    },
+    {
+     "id": "drop",
+     "label": "Drop it",
+     "detail": "It is a few sums once a game hour. The game's own timing report would still show it if it ever grew"
+    }
+   ],
+   "lean": "once-she-sails",
+   "why": "In your newest save (PG9) no ship, boat or listener is at sea, so the search stops at its first check and a recording now would measure nothing. Taking the wait off the slice lets it count as finished",
+   "from": "docs/development/submarine-finding-and-depth.md",
+   "asked": "2026-12-24"
+  },
+  {
+   "id": "sub-quiet-plant",
+   "question": "Rig for quiet slows the submarine and switches off the computers in her open rooms. Should it also stop her generators and printing presses, the loudest things aboard?",
+   "options": [
+    {
+     "id": "unless-low",
+     "label": "Yes, unless her charge is low",
+     "detail": "They stop with the order and start again when it is lifted. With her batteries nearly flat the generators keep running, and she says so"
+    },
+    {
+     "id": "always",
+     "label": "Yes, always",
+     "detail": "Quietest, but an order left on can flatten her batteries"
+    },
+    {
+     "id": "no",
+     "label": "No, I switch them off myself",
+     "detail": "As it works now. The button's text says so"
+    }
+   ],
+   "lean": "unless-low",
+   "why": "Her generators now decide how far off she is heard, so an order for quiet that leaves them running does little while she charges. A flat battery should never follow from it",
+   "from": "docs/development/submarine-finding-and-depth.md",
+   "asked": "2026-12-24"
   }
  ]
 }

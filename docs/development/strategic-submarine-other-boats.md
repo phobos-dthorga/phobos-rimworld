@@ -3,7 +3,7 @@
 **Status (20 Dec 2026):** **the first two pieces of slice `sub-s11` are built** (Framework 0.804.0, D'thorga Submarines 0.11.0): every
 industrial faction with a coast town keeps one of her sisters in a ledger on the world map, graded by its own yards, and she lies moored in
 its town's water when the player comes to it, where she can be taken. **How such a boat decides at sea** (OB10 to OB12) **and boarding her at
-sea** (OB13) **are not built**: they wait on her finding by sums (`sub-s7`), as the owner chose for OB10 (card `ob-patrols`, 20 Dec 2026). **Pirates keep
+sea** (OB13) **are not built**: the owner chose for OB10 to wait on finding by sums (card `ob-patrols`, 20 Dec 2026), **which is built since 24 Dec 2026** (`sub-s7`, Framework 0.899.0), so its design can begin; her maker's grade is now heard by those sums. **Pirates keep
 one too**, as built (card `ob-pirates`, 20 Dec 2026), and **both boats read by her class's name**, given by the colony's first boat (card
 `sh-class-name`; D'thorga Submarines 0.12.0). This record is Part J (SB58 to SB62) of
 [the strategic submarine](strategic-submarine.md); rows OB1 to OB14. Her hull and her sister are in [Part B](strategic-submarine-hull.md).

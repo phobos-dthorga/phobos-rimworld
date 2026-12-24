@@ -4,6 +4,25 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.27.0] - 2026-12-24 - Draft
+
+An upgrade that quietens her machines, now that they are heard (slice sub-s7.3; docs/development/strategic-submarine-hull.md, SH24; the owner's answer to card
+sh-her-tree). With D'thorga Framework 0.899.0. The figures and the words are agent-authored. No setting is new or changed.
+
+### Added
+
+- **Rafted machinery, an upgrade for the strategic submarine and her sister.** With her generators running, listeners hear her about a tenth as far away. It costs 400
+  steel and 6 components, and does nothing for the noise she makes by moving.
+
+### Changed
+
+- **Her generators now give her away while they run**, however slowly she goes. Choose where she comes up to charge.
+- **A sister built in better yards is harder to hear**, and one from poorer yards easier, once her machines run.
+
+### Save compatibility
+
+- Safe to add. A boat already afloat can take the upgrade.
+
 ## [0.26.0] - 2026-12-23 - Draft
 
 The strategic submarine can be lost, with her crew (slice sub-ls-s1, SB63 and LS1 to LS9; docs/development/strategic-submarine-loss.md). With D'thorga Framework

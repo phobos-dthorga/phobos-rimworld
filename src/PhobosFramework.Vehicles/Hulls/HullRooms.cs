@@ -188,6 +188,7 @@ public class CompPhobosHullRooms : ThingComp, IPhobosRoomHost, IPhobosHullHost
         else
         {
             open[key] = map;
+            if (Submersibles.CompOf(Vehicle) is { RiggedQuiet: true }) QuietOrders.Set(map, true);
             if (Spec(key)?.plan is { } plan) HullMaps.Note(map, plan);
         }
     }
@@ -266,7 +267,11 @@ public class CompPhobosHullRooms : ThingComp, IPhobosRoomHost, IPhobosHullHost
         foreach (string key in open.Where(static pair => pair.Value == null).Select(static pair => pair.Key).ToList()) open.Remove(key);
         // The placement rule is told again which maps are hers.
         foreach ((string key, Map map) in OpenRooms())
+        {
             if (Spec(key)?.plan is { } plan) HullMaps.Note(map, plan);
+            // Rig for quiet is saved on her, not on her rooms' maps.
+            if (Submersibles.CompOf(Vehicle) is { RiggedQuiet: true }) QuietOrders.Set(map, true);
+        }
         RoomHosts.Register(this);
     }
 }
@@ -571,6 +576,7 @@ public static class HullRooms
             {
                 if (place.thing is not { } thing || place.fixedPiece) continue;
                 if (thing is Pawn { Dead: false } pawn && pawn.RaceProps.IsFlesh) breathers++;
+                if (thing is ThingWithComps resting && HullReserves.RunningShut(comp, resting) is > 0 and var watts) decibels.Add(GeneratorDecibels(resting, watts));
                 (int column, int row) = HullLayout.PlanCell(plan, new IntVec3(place.x, 0, place.z));
                 masses.Add(Mass(thing, at ?? (column, row), middle));
             }
@@ -594,8 +600,28 @@ public static class HullRooms
                 new KeyValuePair<string, double>("massKg", worked.MassKg), new KeyValuePair<string, double>("weightShare", worked.WeightShare),
                 new KeyValuePair<string, double>("trimShare", worked.TrimShare), new KeyValuePair<string, double>("listShare", worked.ListShare),
             });
+        double machinery = InWater(worked);
+        // Not behind whose she is: any faction's hull with rooms gives her machines away by the same count.
+        if (machinery > 0 && Seen.Wants("sub.machinery-heard", comp.Vehicle, RaftedVariant(comp, figures)))
+            Seen.Note("sub.machinery-heard", comp.Vehicle, $"{decibels.Count} machines, {machinery:0} dB in the water", RaftedVariant(comp, figures), new[]
+            {
+                new KeyValuePair<string, double>("machineryDb", machinery), new KeyValuePair<string, double>("hullQuietDb", figures.HullQuietDecibels),
+                new KeyValuePair<string, double>("machines", decibels.Count),
+            });
         return worked;
     }
+
+    /// <summary>Whether her upgrades quieten her, as the note's case: "rafted" or "as built".</summary>
+    static string RaftedVariant(CompPhobosHullRooms comp, HullBudgetFigures figures) =>
+        figures.HullQuietDecibels > comp.Props.hullQuietDecibels + comp.yardQuietDecibels ? "rafted" : "as built";
+
+    static double InWater(HullBudgets budgets) => FindingRule.InWater(budgets.NoiseDecibels, Framework.Sea.SeaFinding.Figures);
+
+    /// <summary>
+    /// What the machines running in her rooms put into the water, in dB, by her last census (SH24, Framework 0.899.0): their noise together, less
+    /// what her hull and its upgrades keep in, as a level in water. Silence (negative infinity) with no rooms, no census yet or nothing loud running.
+    /// </summary>
+    public static double MachineryInWater(VehiclePawn vehicle) => Of(vehicle)?.Budgets is { } budgets ? InWater(budgets) : double.NegativeInfinity;
 
     /// <summary>
     /// Everyone in her rooms and where on each room's plan (her window, SB8): from an open room's map, or a closed room's ledger, as the census
@@ -636,7 +662,8 @@ public static class HullRooms
     static void Machine(ThingWithComps machine, ref double made, ref double drawn, ref double air, List<double> decibels)
     {
         bool on = true;
-        if (machine.GetComp<CompPowerTrader>() is { } power)
+        CompPowerTrader? power = machine.GetComp<CompPowerTrader>();
+        if (power != null)
         {
             on = power.PowerOn;
             if (on)
@@ -647,8 +674,20 @@ public static class HullRooms
         }
         if (!on) return;
         if (machine.GetComp<CompPhobosAirPlant>()?.props is CompProperties_PhobosAirPlant plant) air += plant.people;
-        if (machine.GetComp<CompPhobosLoud>()?.props is CompProperties_PhobosLoud loud) decibels.Add(loud.decibels);
+        // A generator is heard while it gives power: by its own figure, or, for one that burns fuel, by what it makes. Any other machine is heard only
+        // by a figure of its own, while it runs (SB16).
+        if (power is CompPowerPlant)
+        {
+            if (power.PowerOutput > 0 && (machine.GetComp<CompPhobosLoud>() != null || machine.GetComp<CompRefuelable>() != null))
+                decibels.Add(GeneratorDecibels(machine, power.PowerOutput));
+        }
+        else if (machine.GetComp<CompPhobosLoud>() is { RunningNow: true } loud) decibels.Add(loud.Props.decibels);
     }
+
+    /// <summary>How loud a running generator is at a metre: its Def's own figure, else by what it makes (<see cref="LoudnessRule.GeneratorLevel"/>), so
+    /// the game's and other mods' generators are heard too.</summary>
+    static double GeneratorDecibels(ThingWithComps generator, double watts) =>
+        generator.GetComp<CompPhobosLoud>() is { } loud ? loud.Props.decibels : LoudnessRule.GeneratorLevel(watts);
 
     /// <summary>Why her budgets refuse a dive, or null: only weight, trim and list ever refuse anything, and only a dive (the owner's card sh-over-budget).</summary>
     public static string? DiveRefusal(VehiclePawn vehicle)
@@ -684,6 +723,8 @@ public static class HullRooms
             HullDive.Slow => "PhobosHullRooms_DiveSlow".Translate().Resolve(),
             _ => DiveRefusal(comp.Vehicle) ?? "",
         };
+        // Her machines against her own way through the water, as finding hears them: which of the two gives her away.
+        double machinery = InWater(b), way = Submersibles.CompOf(comp.Vehicle)?.WayNoiseNow ?? double.NegativeInfinity;
         if (plain)
         {
             lines.Add(dive);
@@ -691,9 +732,8 @@ public static class HullRooms
             if (b.CoolingShare > 1) lines.Add("PhobosHullRooms_PlainHot".Translate().Resolve());
             if (b.PlantHeldShare < 1) lines.Add("PhobosHullRooms_PlainPlantHeld".Translate().Resolve());
             if (b.Breathers > b.AirServesPeople) lines.Add("PhobosHullRooms_PlainAirShort".Translate().Resolve());
-            string heard = b.NoiseDecibels <= 0 ? "PhobosHullRooms_PlainSilent".Translate().Resolve()
-                : b.NoiseDecibels < 30 ? "PhobosHullRooms_PlainQuiet".Translate().Resolve() : "PhobosHullRooms_PlainHeard".Translate().Resolve();
-            lines.Add(heard);
+            lines.Add(machinery <= 0 ? "PhobosHullRooms_PlainSilent".Translate().Resolve()
+                : machinery <= way ? "PhobosHullRooms_PlainQuiet".Translate().Resolve() : "PhobosHullRooms_PlainHeard".Translate().Resolve());
             return string.Join("\n", lines);
         }
         lines.Add("PhobosHullRooms_Weight".Translate(b.MassKg.ToString("N0").Named("KG"), Percent(b.WeightShare).Named("SHARE")).Resolve());
@@ -702,7 +742,9 @@ public static class HullRooms
         lines.Add("PhobosHullRooms_Cooling".Translate(b.HeatWatts.ToString("N0").Named("HEAT"), b.CoolingWatts.ToString("N0").Named("COOLING")).Resolve());
         if (b.PlantHeldShare < 1) lines.Add("PhobosHullRooms_PlantHeld".Translate(Percent(b.PlantHeldShare).Named("SHARE")).Resolve());
         lines.Add("PhobosHullRooms_Air".Translate(b.Breathers.Named("PEOPLE"), b.AirServesPeople.ToString("0.#").Named("SERVES")).Resolve());
-        lines.Add("PhobosHullRooms_Noise".Translate(b.NoiseDecibels.ToString("0").Named("DB")).Resolve());
+        lines.Add(machinery <= 0 ? "PhobosHullRooms_PlainSilent".Translate().Resolve()
+            : double.IsNegativeInfinity(way) ? "PhobosHullRooms_Noise".Translate(machinery.ToString("0").Named("DB")).Resolve()
+            : "PhobosHullRooms_NoiseAgainst".Translate(machinery.ToString("0").Named("DB"), way.ToString("0").Named("WAY")).Resolve());
         return string.Join("\n", lines);
     }
 

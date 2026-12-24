@@ -11,7 +11,7 @@
   <PhobosSubmersible_GizmoStayDown>Stay down</PhobosSubmersible_GizmoStayDown>
   <PhobosSubmersible_GizmoStayDownDesc>When this is on, the boat stays under after its air and charge run out, instead of coming up. The crew then breathes stale air and gets steadily worse until they die. Once nobody aboard can work the boat, the order can no longer be changed and nothing aboard can bring it up.</PhobosSubmersible_GizmoStayDownDesc>
   <PhobosSubmersible_GizmoQuiet>Rig for quiet</PhobosSubmersible_GizmoQuiet>
-  <PhobosSubmersible_GizmoQuietDesc>Hold the boat at its slowest speed and switch off its noisy machines, the workshop, galley and laundry among them, so listeners hear it much less far away. The crew eats cold food until the order is lifted.</PhobosSubmersible_GizmoQuietDesc>
+  <PhobosSubmersible_GizmoQuietDesc>Hold the boat at its slowest speed, so listeners hear it much less far away, and switch off the computers in its open rooms. Generators and other machines run on until you switch them off yourself.</PhobosSubmersible_GizmoQuietDesc>
 
   <PhobosSubmersible_GizmoSettle>Settle on bottom</PhobosSubmersible_GizmoSettle>
   <PhobosSubmersible_GizmoLiftOff>Lift off</PhobosSubmersible_GizmoLiftOff>
@@ -96,5 +96,6 @@
   <PhobosSubmersible_ToldBrokeIce>{VEHICLE} has broken up through the ice, loudly.</PhobosSubmersible_ToldBrokeIce>
   <PhobosSubmersible_IceOverhead>Ice overhead: about {ICE} m; the hull can break {BREAKS} m.</PhobosSubmersible_IceOverhead>
   <PhobosSubmersible_OwnNoise>A typical listening array would hear it within about {KM} km now.</PhobosSubmersible_OwnNoise>
+  <PhobosSubmersible_OwnNoiseMachines>Most of that is the machines running inside. Going slower does not quieten them.</PhobosSubmersible_OwnNoiseMachines>
   <PhobosSeaFinding_Heard>{LISTENER}'s listening array hears a vessel to the {DIRECTION}.</PhobosSeaFinding_Heard>
 </LanguageData>

@@ -64,6 +64,31 @@
           <ComponentIndustrial>6</ComponentIndustrial>
         </ingredients>
       </li>
+      <!-- Rafted machinery, as hers (D'thorga Submarines 0.27.0): same key, figures and goods as her node. -->
+      <li>
+        <key>RaftedMachinery</key>
+        <label>Rafted machinery</label>
+        <displayLabel>true</displayLabel>
+        <description>Her machines are set on rafts that rest on rubber mounts, so less of their noise reaches the sea. Her hull keeps in 10 dB more of it: with her generators running, listeners hear her about a tenth as far away. It does nothing for the noise she makes by moving.</description>
+        <icon>Phobos/VehicleSystems/Fittings/HeavySprings</icon>
+        <work>6000</work>
+        <gridCoordinate>(13, 2)</gridCoordinate>
+        <drawSize>(80, 80)</drawSize>
+        <upgrades>
+          <li Class="Vehicles.StatUpgrade">
+            <vehicleStats>
+              <li>
+                <def>Phobos_HullQuiet</def>
+                <value>10</value>
+              </li>
+            </vehicleStats>
+          </li>
+        </upgrades>
+        <ingredients>
+          <Steel>400</Steel>
+          <ComponentIndustrial>6</ComponentIndustrial>
+        </ingredients>
+      </li>
     </nodes>
   </Vehicles.UpgradeTreeDef>
 </Defs>

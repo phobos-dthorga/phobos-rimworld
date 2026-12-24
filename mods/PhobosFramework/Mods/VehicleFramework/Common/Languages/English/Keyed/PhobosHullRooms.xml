@@ -30,15 +30,16 @@
   <PhobosHullRooms_PlantStarted>{VEHICLE} has started her generators again: they have air.</PhobosHullRooms_PlantStarted>
   <PhobosHullRooms_TankReturned>{VEHICLE} runs on her batteries and her generators now, with no fuel tank of her own to move by: the {COUNT} chemfuel that was in it is set down beside her.</PhobosHullRooms_TankReturned>
   <PhobosHullRooms_PlainAirShort>More people aboard than her air serves.</PhobosHullRooms_PlainAirShort>
-  <PhobosHullRooms_PlainSilent>Silent: no machine running.</PhobosHullRooms_PlainSilent>
-  <PhobosHullRooms_PlainQuiet>Quiet: hard to hear from outside her.</PhobosHullRooms_PlainQuiet>
-  <PhobosHullRooms_PlainHeard>Loud: her machines can be heard from outside her.</PhobosHullRooms_PlainHeard>
+  <PhobosHullRooms_PlainSilent>No loud machine is running aboard.</PhobosHullRooms_PlainSilent>
+  <PhobosHullRooms_PlainQuiet>Her machines are quieter than her own way through the water.</PhobosHullRooms_PlainQuiet>
+  <PhobosHullRooms_PlainHeard>Her machines give her away: they are louder than her own way through the water.</PhobosHullRooms_PlainHeard>
   <PhobosHullRooms_Weight>Weight aboard: {KG} kg, {SHARE} of what her ballast tanks lift.</PhobosHullRooms_Weight>
   <PhobosHullRooms_Level>Trim: {TRIM} of her tanks' reach, list: {LIST}. {DIVE}</PhobosHullRooms_Level>
   <PhobosHullRooms_Power>Power: {DRAWN} W drawn, {MADE} W made.</PhobosHullRooms_Power>
   <PhobosHullRooms_Cooling>Heat: {HEAT} W made, {COOLING} W taken away by the sea.</PhobosHullRooms_Cooling>
   <PhobosHullRooms_Air>Air: {PEOPLE} people aboard, enough for {SERVES}.</PhobosHullRooms_Air>
-  <PhobosHullRooms_Noise>Heard outside her: {DB} dB.</PhobosHullRooms_Noise>
+  <PhobosHullRooms_Noise>Her machines: {DB} dB in the water.</PhobosHullRooms_Noise>
+  <PhobosHullRooms_NoiseAgainst>Noise in the water: {DB} dB from her machines, {WAY} dB from her own way through it.</PhobosHullRooms_NoiseAgainst>
   <PhobosHullRooms_Yard>Built in the yards of {FACTION}: {DB} dB of quiet against her class.</PhobosHullRooms_Yard>
   <PhobosHullRooms_YardQuieter>Built in the yards of {FACTION}: a little quieter than others of her class.</PhobosHullRooms_YardQuieter>
   <PhobosHullRooms_YardLouder>Built in the yards of {FACTION}: a little louder than others of her class.</PhobosHullRooms_YardLouder>

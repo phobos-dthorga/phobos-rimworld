@@ -20,6 +20,17 @@ public static class LoudnessRule
     /// <summary>Distances under this many metres count as this: the sound is given at a metre, and nobody stands inside the machine.</summary>
     const double Nearest = 1;
 
+    /// <summary>The generator the figure below is measured from: a large diesel set, unhoused, watts and decibels at a metre (the generator hall's own figures).</summary>
+    const double KnownSetWatts = 5000, KnownSetDecibels = 100;
+
+    /// <summary>
+    /// How loud a generator that burns fuel is at a metre, decibels, from what it makes, for one whose Def gives no figure of its own (Framework 0.899.0): the
+    /// generator hall's, with ten times the power ten decibels louder, as sound power goes with the power it comes from [A: a simplification; no
+    /// single set's figure]. Making nothing: silent (negative infinity).
+    /// </summary>
+    public static double GeneratorLevel(double watts) =>
+        watts <= 0 ? double.NegativeInfinity : KnownSetDecibels + 10 * Math.Log10(watts / KnownSetWatts);
+
     /// <summary>How loud a machine of <paramref name="atMetre"/> decibels at a metre is <paramref name="metres"/> away, through so many walls.</summary>
     public static double Level(double atMetre, double metres, int walls) =>
         atMetre - 20 * Math.Log10(Math.Max(metres, Nearest)) - Math.Max(walls, 0) * WallLoss;

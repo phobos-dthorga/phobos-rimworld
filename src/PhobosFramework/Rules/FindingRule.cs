@@ -62,6 +62,9 @@ public sealed class FindingFigures
     public double blowingBallastDb = 155;
     /// <summary>A hull breaking up on its way down, the loudest of all (authored; LS3, Framework 0.880.0).</summary>
     public double breakingUpDb = 190;
+    /// <summary>What the same sound's figure in air gains when it is given in water, in dB: 26 for the two references (20 micropascals in air, 1 in water) and
+    /// 35.5 for water's density and speed of sound (DOSITS, "How does sound in air differ from sound in water?"). Not a figure to tune.</summary>
+    public double airToWaterDb = 61.5;
     /// <summary>The shallowest two bearings may cross at and still make a place, in degrees (direction finding's own figure, Radio 0.262.0; SF13).</summary>
     public double fixMinCrossDegrees = 30;
 
@@ -194,6 +197,18 @@ public static class FindingRule
         if (settled) level -= f.settledDropDb;
         return AddPowers(level, loudMomentDb);
     }
+
+    /// <summary>
+    /// The same, with the noise of the machines running inside her that gets out through her hull, already in water's decibels
+    /// (<see cref="InWater"/>), added as power (Framework 0.899.0; SH24, SB16). Neither her speed nor rigging for quiet nor the bottom takes
+    /// anything off it: it stops when they do, and only her hull's own quiet makes it less.
+    /// </summary>
+    public static double SourceLevel(double atBestSpeedDb, double speedShare, bool riggedQuiet, bool settled, double loudMomentDb, double machineryDb, FindingFigures f) =>
+        AddPowers(SourceLevel(atBestSpeedDb, speedShare, riggedQuiet, settled, loudMomentDb, f), machineryDb);
+
+    /// <summary>What a noise given as in air (a machine's decibels at a metre, less what her hull keeps in) is in water, in dB. Nothing heard (0 or
+    /// less): silence. The hull is taken to pass it on as it is, at every pitch alike [A: a simplification].</summary>
+    public static double InWater(double inAirDb, FindingFigures f) => inAirDb > 0 ? inAirDb + f.airToWaterDb : double.NegativeInfinity;
 
     /// <summary>A listener's detection threshold, in dB: the set's own, better with a skilled ear (0 to 20) and the person's hearing (1 is ordinary;
     /// none: not heard at all).</summary>

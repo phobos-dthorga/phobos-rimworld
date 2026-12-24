@@ -5,7 +5,7 @@ missile tubes ahead of the sail. She lies at a berth, modest outside and large i
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.26.0, built 23 December 2026 for House D'thorga.
+Version 0.27.0, built 24 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -26,7 +26,7 @@ Version 0.26.0, built 23 December 2026 for House D'thorga.
 
 | Thing | What it is | Where to find it |
 | --- | --- | --- |
-| **Strategic submarine** | Her own boat, drawn as her own bare hull: a helmsman's place and room for eight crew, the patrol boat's four depths, eight missile tubes loaded from her hold ([her tubes](../../docs/player-guide/submarines.md#her-tubes)), her main deck and plant room to go aboard and fit out, and **Larger ballast tanks** on her Upgrades tab | Her frame's fourth stage (below); in development mode also **Vehicle systems: spawn a submersible** |
+| **Strategic submarine** | Her own boat, drawn as her own bare hull: a helmsman's place and room for eight crew, the patrol boat's four depths, eight missile tubes loaded from her hold ([her tubes](../../docs/player-guide/submarines.md#her-tubes)), her main deck and plant room to go aboard and fit out, and **Larger ballast tanks**, **Larger sea-water exchangers** and **Rafted machinery** on her Upgrades tab. Her running generators decide how far off she is heard ([how far](../../docs/player-guide/submarines.md#how-far-off-she-is-heard)) | Her frame's fourth stage (below); in development mode also **Vehicle systems: spawn a submersible** |
 | **Her class's name** | The name you give your first strategic submarine becomes her class's: she and every sister then read by it, as "Audeamus-class submarine" for a first boat named Audeamus, yours and other factions' alike. Until then both read "strategic submarine". Rename her and the class follows; once she is lost it keeps her name. Only a boat your own dock builds names it, never one taken from another faction | Rename her with the pencil button on her inspect pane |
 | **Her sister** | Another boat of her class, read by her class's name too: her own picture (ducted propellers, a broad stern cross), every figure, room, tube and depth of the strategic submarine's, and her own Upgrades tab. **Every industrial faction with a coast keeps one** at its largest coast town, a little quieter or louder by the yards that built her; take the town and you can claim her | Moored at an industrial faction's coast town; in development mode also **Vehicle systems: spawn a submersible** |
 | **Her window** | Her deck from end to end without going aboard: each compartment and who is in it, her rooms, and her weight, balance, power, cooling and air | The **Her window** button on her or her sister |

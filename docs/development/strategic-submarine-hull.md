@@ -1,6 +1,6 @@
 # Her hull and her rooms: Part B of the strategic submarine (16 Dec 2026)
 
-**Status (20 Dec 2026):** **her berth and anchoring are built** (Framework 0.828.0: posts joined into one long berth, and lying at anchor off a
+**Status (24 Dec 2026):** **her quiet decides how far off she is heard** (Framework 0.899.0, D'thorga Submarines 0.27.0, piece `sub-s7.3`; [as built](#as-built-her-quiet-24-dec-2026)). **Her berth and anchoring are built** (Framework 0.828.0: posts joined into one long berth, and lying at anchor off a
 coast; [as built](#as-built-her-berth-and-anchoring-20-dec-2026)), which finishes Part B's slice. **Her plan is built as data** (Framework 0.782.0: `PhobosHullPlanDef`, `HullPlanRule`, `HullBudgetRule`;
 D'thorga Submarines 0.7.0: `HerPlan.xml`, her plan, her plant room's plan, her fixed pieces and her three floors; [as built](#as-built-her-plan-18-dec-2026)).
 D'thorga Submarines 0.1.0 built the mod's frame with **the measuring hull**: a plain 9 by 45 hull on no build menu, for the hub's third
@@ -247,11 +247,11 @@ pick of 19 Dec 2026:
   ballast tanks**, 40 t more lift, for Steel and components standing in for her own parts until the hull shop makes them (YD11 to YD13).
   Framework 0.798.0 gives every hull with rooms three stats an upgrade adds to its Def's figures (`Phobos_HullLift`, `Phobos_HullCooling`,
   `Phobos_HullQuiet`; `CompPhobosHullRooms.Figures`). **Only lift had a node at first**, since it alone decided anything (a dive): her cooling held
-  nothing back and her quiet changes nobody's hearing yet, so a node for either would promise what nothing reads. **Her tree grows with each
+  nothing back and her quiet changed nobody's hearing then, so a node for either would have promised what nothing read. **Her tree grows with each
   system** [O, card `sh-her-tree`, 20 Dec 2026: "Add nodes with each system", as the agent leaned]: a node comes in the slice that first
   reads its figure, never before. **Larger sea-water exchangers** (`Phobos_HullCooling`, +10,000 W) came with her plant, once her cooling
-  held the plant back (`sub-s12.4`, D'thorga Submarines 0.22.0); **rafted machinery** (`Phobos_HullQuiet`) comes once her census's quiet decides how soon she is found
-  (`sub-s7.3`); and **each visible upgrade SH6 plans** (masts raised, the towed array, the sail strengthened for ice, a snorkel) comes
+  held the plant back (`sub-s12.4`, D'thorga Submarines 0.22.0); **rafted machinery** (`Phobos_HullQuiet`, +10 dB) came once her census's quiet decided how soon she is found
+  (`sub-s7.3`, D'thorga Submarines 0.27.0; [as built](#as-built-her-quiet-24-dec-2026)); and **each visible upgrade SH6 plans** (masts raised, the towed array, the sail strengthened for ice, a snorkel) comes
   once its overlay is drawn. The tree is not designed ahead of them.
 
 <!-- upgrade-tree: PhobosSubmarines_StrategicSubmarine_UpgradeTree -->
@@ -259,6 +259,7 @@ pick of 19 Dec 2026:
 flowchart TB
   LargerBallastTanks["Larger ballast tanks"]
   LargerSeaWaterExchangers["Larger sea-water exchangers"]
+  RaftedMachinery["Rafted machinery"]
 ```
 
 - **No paint yet; her band will take the paint** [O, card `sh-her-paint`, 20 Dec 2026: "Paint the band only", as the agent leaned].
@@ -334,6 +335,7 @@ boat's look (card `sh-hull-variant`, 19 Dec 2026: another hull of her class, suc
 flowchart TB
   LargerBallastTanks["Larger ballast tanks"]
   LargerSeaWaterExchangers["Larger sea-water exchangers"]
+  RaftedMachinery["Rafted machinery"]
 ```
 
 ### As built: her class's name (20 Dec 2026)
@@ -408,7 +410,7 @@ Audeamus. **The owner also chose, by the three cards that followed** (20 Dec 202
 | **SH21** | **Power** | Watts from the plant room (SB22), and her batteries' charge (SB23) | Every running machine on her decks, by its own power comp | Shedding by the machine model, comforts first, as the shared rule on stored charge says; slower when her motors get less |
 | **SH22** | **Cooling** | What her sea-water exchangers can take away, by her hull and upgrades; less in warm seas [A] | The heat of her plant (twice what it makes, at a third efficient [A]) and of every machine, from their power drawn | Her plant is held back to what can be cooled, and says so (built, Framework 0.837.0, SP33) |
 | **SH23** | **Air** | Air made and cleaned, in people: the electrolyser, scrubbers, burners (SB28); candles and canisters for a bad day (SB29) | Each person and animal aboard who breathes; a fire (SB24) | Below, her stale air rises; the window says how many people her air serves and how many are aboard |
-| **SH24** | **Quiet** | Her hull's own quiet, by her upgrades (rafted machinery, tiles) | Each running machine's noise (SB16); her speed; a pump or a loose fitting | She is found sooner (SB40): never a refusal |
+| **SH24** | **Quiet** | Her hull's own quiet, by her upgrades (rafted machinery, tiles) | Each running machine's noise (SB16); her speed; a pump or a loose fitting | She is found sooner (SB40): never a refusal (machines and rafting built, Framework 0.899.0, [as built](#as-built-her-quiet-24-dec-2026); tiles and loose fittings are not) |
 
 **Weight, trim and list are one budget with three figures** [O, card `sh-trim`: "Weight, trim and list"; against the agent's lean of
 weight and trim]. Weight decides whether she can dive; trim and list decide how the player lays her out. The real boats pump water fore
@@ -422,6 +424,51 @@ player's own whims" [O] and lets a player knowingly build a loud, comfortable bo
 
 **The figures are authored** [A] and are set in their own parts' records: the air's by Part D, power and cooling by Part C, quiet
 with Part F's finding. Each figure from a real relationship is labelled with its source; none is given here.
+
+### As built: her quiet (24 Dec 2026)
+
+Piece `sub-s7.3` (Framework 0.899.0, D'thorga Submarines 0.27.0). Until now her census added up her machines' noise and nothing but her window read it. **Now it
+goes into her source level, so whoever listens for her hears her machines as well as her way through the water.** Every choice here is the agent's [A]
+except the node itself, which the owner's answer to `sh-her-tree` asked for [O].
+
+| | |
+| --- | --- |
+| **What it lets the player do** | Choose when to be loud: charge where nobody listens, then shut her generators down and creep; buy rafted machinery to charge closer to trouble |
+| **What it stops them doing** | Hiding a running generator by going slowly, by rigging for quiet, by lying on the bottom, or by closing the room it stands in |
+| **How it changes the way they play** | Fuel generators run only while she can breathe, so **charging is the loudest thing she does**, and where she comes up matters as much as how fast she goes |
+| **Who else notices** | Every listener within reach, by the finding service's sums; her own listening array, deafened by her own noise; her caravan line and her window, which both say it; other factions' boats, whose yards' grade is now heard |
+
+**What is counted** (`HullRooms.Machine`, `HullReserves.RunningShut`):
+
+- **A generator that burns fuel, while it gives power.** By its own figure where its Def has one, else worked out from what it makes: 100 dB at a metre for
+  5,000 W, and ten decibels for each ten times the power (`LoudnessRule.GeneratorLevel`, from the generator hall's own figure) [A]. **Only our own halls had
+  figures, so without this rule nearly every real boat would have counted as silent.** The game's and other mods' generators need nothing done to them.
+- **Any other machine with a noise figure of its own, while it runs** (`CompPhobosLoud.RunningNow`), such as a printing press.
+- **A closed room's fuel generators**, for the hours she can breathe: its plant is summed as having run for those hours when it opens (SP37), so it is heard for them too.
+- **Not counted**: benches, stoves and other electric machines with no figure. It takes about 110 dB in the water to be heard on her own world tile, and they
+  would never come near it.
+
+**The sum** (`FindingRule.InWater`, `FindingRule.SourceLevel`, both game-free and tested): the machines' decibels are added as powers; her hull keeps in 40 dB [A], her
+yard's grade and her upgrades more; **61.5 dB** is added to turn a figure in air into one in water [S: DOSITS, below]; and the result joins her way through the water as power.
+
+| Running aboard | In the water | Heard by a typical array within (60 dB sea, 200 m deep) |
+| --- | --- | --- |
+| Nothing, creeping | 70 dB | Under 1 km |
+| One generator of 1,000 W | 114.5 dB | About 4.5 km |
+| Generators at 100 dB together | 121.5 dB | About 22 km |
+| The same, with rafted machinery | 111.5 dB | About 2.2 km |
+| Nothing, at her best speed | 130 dB | About 160 km |
+
+- **Rafted machinery** is her third upgrade and her sister's: +10 dB, 400 steel, 6 industrial components, 6,000 work [A].
+- **Rigging for quiet now reaches her rooms.** Its button promised that the loud machines aboard stop, but no host had told her rooms so (SF7, SP17). Machines with a
+  `quietRank` in her open rooms stop with the order, and in a room that opens later. **Only our desktop computer and server rack have one today** [C], and neither has a noise figure, so the order
+  makes no difference to her machines' sum yet. **Her generators and a printing press run on**; card `sub-quiet-plant` asks whether they should stop.
+- **Told to the player**: her window sets her machines against her own way through the water (in Plain mode, in words), and her caravan line says when most of what is
+  heard is her machines.
+- **Risk and settings**: none. It makes her easier to hear, never worse than her own noise at speed, and loses nothing. No setting is new.
+- **Other factions' boats**: the same sums, whoever owns her. They lie at their berths until OB10, so no sum runs for them yet.
+- **Cost** [I, not measured]: no new look. The hourly census and the hourly finding look add a few logarithms.
+- **What another game would need**: `FindingRule` and `LoudnessRule` hold no game type; a host gives each vessel's level and each machine's decibels.
 
 ### Where the player sees them
 
@@ -601,4 +648,8 @@ depend on her length.
 - OpenAI's image API sizes (3 to 1 at most, 3,840 pixels at most): the API reference, as cited in `scripts/art/openai_images.py`.
 - Vehicle Framework's behaviour with large hulls: the workboat's code read, [working boats](working-boats.md#what-vehicle-framework-does-with-a-hull-this-size-code),
   and its author's comment of 1 Aug 2026 quoted there.
+- A sound's figure in water against air, 61.5 dB (26 for the reference pressures, 35.5 for water's density and speed of sound):
+  [DOSITS, How does sound in air differ from sound in water?](https://dosits.org/science/sounds-in-the-sea/how-does-sound-in-air-differ-from-sound-in-water/)
+  (University of Rhode Island and Marine Acoustics), read on 24 Dec 2026 **through a summary of the page, its wording not checked word for word**. That her hull passes every
+  pitch alike, and every decibel of machine and hull, are our own simplifications.
 - RimWorld's `BuildingProperties.IsDeconstructible`: read in the game's 1.7 code with `scripts/query-code.py` on 16 Dec 2026.

@@ -543,6 +543,16 @@
           "name": "Her census's quiet read by finding, so her own noise decides how soon she is found, with rafted machinery as a node (the owner's answer to sh-her-tree)",
           "rows": [
             "SH24"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.899.0"
+            },
+            {
+              "mod": "D'thorga Submarines",
+              "version": "0.27.0"
+            }
           ]
         }
       ]

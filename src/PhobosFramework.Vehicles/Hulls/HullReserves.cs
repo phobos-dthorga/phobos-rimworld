@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Phobos.Framework;
+using Phobos.Framework.Machines;
 using Phobos.Framework.Rooms;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Settling;
@@ -37,7 +38,31 @@ public readonly record struct HullCharge(double StoredWattDays, double MaxWattDa
 [StaticConstructorOnStartup]
 public static class HullReserves
 {
-    static HullReserves() => DiveReserves.Register(Read);
+    static HullReserves()
+    {
+        DiveReserves.Register(Read);
+        DiveReserves.RegisterQuiet(RigRooms);
+    }
+
+    /// <summary>Rigs her open rooms for quiet, or lifts the order (SF7, SP17): the machines there with a quiet rank see it at their next look. A room
+    /// that opens later takes the order as it stands (<see cref="HullRooms.Open"/>, and after a load).</summary>
+    static void RigRooms(VehiclePawn vehicle, bool on)
+    {
+        if (HullRooms.Of(vehicle) is not { } comp) return;
+        foreach ((string _, Map map) in comp.OpenRooms()) QuietOrders.Set(map, on);
+    }
+
+    /// <summary>
+    /// What a generator resting in a closed room is running at, in watts, or 0: its rating while it has fuel and is switched on (or was stopped only
+    /// for want of air) and she can breathe. Its room is summed as having run for those hours when it opens (SP37), so it is heard for them too
+    /// (Framework 0.899.0) [A].
+    /// </summary>
+    internal static double RunningShut(CompPhobosHullRooms comp, ThingWithComps machine)
+    {
+        if (machine.GetComp<CompPowerPlant>() is not { } plant || machine.GetComp<CompRefuelable>() is not { HasFuel: true } || machine.IsBrokenDown()) return 0;
+        if (machine.GetComp<CompFlickable>() is { SwitchIsOn: false } && !comp.stoppedForAir.Contains(machine.ThingID)) return 0;
+        return Submersibles.CompOf(comp.Vehicle) is { } sub && !CanBreathe(sub) ? 0 : Math.Max(0, -plant.Props.PowerConsumption);
+    }
 
     /// <summary>Her reserve from her rooms, or null for a hull with no rooms or no battery aboard.</summary>
     public static DiveReserveReading? Read(VehiclePawn vehicle)

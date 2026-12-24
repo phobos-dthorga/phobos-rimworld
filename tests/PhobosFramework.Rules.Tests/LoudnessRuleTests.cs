@@ -7,6 +7,15 @@ namespace Phobos.Framework.Rules.Tests;
 public class LoudnessRuleTests
 {
     [Fact]
+    public void AGeneratorWithNoFigureOfItsOwnIsAsLoudAsWhatItMakes()
+    {
+        Assert.Equal(100, LoudnessRule.GeneratorLevel(5000), 6);
+        Assert.Equal(93.01, LoudnessRule.GeneratorLevel(1000), 2);
+        Assert.Equal(103.8, LoudnessRule.GeneratorLevel(12000), 1);
+        Assert.True(double.IsNegativeInfinity(LoudnessRule.GeneratorLevel(0)));
+    }
+
+    [Fact]
     public void SoundFallsSixDecibelsEachTimeTheDistanceDoubles()
     {
         Assert.Equal(105, LoudnessRule.Level(105, 1, 0), 6);

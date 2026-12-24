@@ -32,12 +32,16 @@ public class CompPhobosLoud : ThingComp, IPhobosWorkUse
     /// <summary>Hearing at or below this is deaf.</summary>
     const float Deaf = 0.05f;
 
-    int nextLook;
+    int nextLook; // not saved: set again at the first look it runs in
 
     public CompProperties_PhobosLoud Props => (CompProperties_PhobosLoud)props;
 
     /// <summary>A colonist works the table it stands on: it runs.</summary>
     public void WorkUsed() => Running();
+
+    /// <summary>Whether it has run within the last two looks, for what counts the noise of a place now and then (a hull's census). Not saved: a machine at
+    /// work says so again within a look of a load.</summary>
+    public bool RunningNow => parent.Spawned && nextLook > 0 && Find.TickManager.TicksGame < nextLook + LookTicks;
 
     /// <summary>The machine is running this tick.</summary>
     public void Running()

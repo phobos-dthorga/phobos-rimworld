@@ -4,11 +4,11 @@
     Her first upgrade (D'thorga Submarines 0.8.0; docs/development/strategic-submarine-hull.md, "Her own vehicle"): a refit inside her hull that
     moves her lift through D'thorga Framework's hull stat Phobos_HullLift, which her census adds to her Def's figure, and her lift decides whether
     she may dive. Larger sea-water exchangers (Phobos_HullCooling) joined in D'thorga Submarines 0.22.0, once her cooling held her plant back (SH22,
-    card sh-her-tree): what her cooling cannot take away now holds her plant's output down. Rafted machinery (Phobos_HullQuiet) joins once her quiet
-    decides how soon she is found; today it is only a figure in her window, so a node would promise what nothing reads. Nothing
+    card sh-her-tree): what her cooling cannot take away now holds her plant's output down. Rafted machinery (Phobos_HullQuiet) joined in D'thorga Submarines 0.27.0,
+    once the noise of the machines in her rooms decided how soon she is found (SH24). Nothing
     here is seen from outside, so no overlay; the visible upgrades the record plans (masts raised, the towed array, the sail strengthened for ice,
     a snorkel) wait for their own pictures. The rest of her tree is designed with her systems (card sh-her-tree). Figures authored [A]; the goods stand in for her own parts, as her stages' do, until the hull shop makes them
-    (YD11 to YD13). Its icon is ours, borrowed from the tank fittings, until her own are drawn. Node keys are saved in the game: never rename or remove one.
+    (YD11 to YD13). Their icons are ours, borrowed from the vehicle fittings, until her own are drawn. Node keys are saved in the game: never rename or remove one.
   -->
   <Vehicles.UpgradeTreeDef>
     <defName>PhobosSubmarines_StrategicSubmarine_UpgradeTree</defName>
@@ -61,6 +61,30 @@
         </upgrades>
         <ingredients>
           <Steel>300</Steel>
+          <ComponentIndustrial>6</ComponentIndustrial>
+        </ingredients>
+      </li>
+      <li>
+        <key>RaftedMachinery</key>
+        <label>Rafted machinery</label>
+        <displayLabel>true</displayLabel>
+        <description>Her machines are set on rafts that rest on rubber mounts, so less of their noise reaches the sea. Her hull keeps in 10 dB more of it: with her generators running, listeners hear her about a tenth as far away. It does nothing for the noise she makes by moving.</description>
+        <icon>Phobos/VehicleSystems/Fittings/HeavySprings</icon>
+        <work>6000</work>
+        <gridCoordinate>(13, 2)</gridCoordinate>
+        <drawSize>(80, 80)</drawSize>
+        <upgrades>
+          <li Class="Vehicles.StatUpgrade">
+            <vehicleStats>
+              <li>
+                <def>Phobos_HullQuiet</def>
+                <value>10</value>
+              </li>
+            </vehicleStats>
+          </li>
+        </upgrades>
+        <ingredients>
+          <Steel>400</Steel>
           <ComponentIndustrial>6</ComponentIndustrial>
         </ingredients>
       </li>

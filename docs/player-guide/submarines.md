@@ -165,7 +165,8 @@ button **DEV: Lay down strategic submarine on the blocks**, which lays her frame
   build work** halves or doubles it.
 - **Once the fourth stage stands she becomes the strategic submarine**, her own boat, lying in the drained dock where the frame was.
   Name her, go aboard and fit her out there; **she cannot move until the dock is flooded.** Her **Upgrades** tab has **Larger ballast
-  tanks**, which let her carry 40 tonnes more before she is too heavy to dive.
+  tanks** (40 tonnes more before she is too heavy to dive), **Larger sea-water exchangers** (more cooling, so her generators are held back
+  less) and **Rafted machinery** ([below](#how-far-off-she-is-heard)).
 - **The name you give your first boat becomes her class's**: name her Audeamus and she and every sister, other factions' included, read
   "Audeamus-class submarine". Until then both read "strategic submarine". Rename her while she is yours and the class follows; once she is
   lost, the class keeps her name. A sister you take from another faction never names the class.
@@ -180,6 +181,19 @@ button **DEV: Lay down strategic submarine on the blocks**, which lays her frame
 - **Each room drawn from end to end**, with a dot for each person aboard. Point at a compartment for its name and who is in it.
 - **Her rooms**, each open, closed with everything kept, or not yet opened, with a **Look inside** button for each.
 - **How she stands**: her weight, trim, list, power, heat and air as gauges.
+
+## How far off she is heard
+
+**Her generators are the loudest thing aboard.** They burn fuel, so they run only at the surface or with her snorkel up: **she is
+easiest to find while she charges.**
+
+- **Going slower does not quieten them**, nor does lying on the bottom, closing their room or **Rig for quiet**. Switch them off, or fit
+  **Rafted machinery**: listeners then hear them about a tenth as far away.
+- **Rig for quiet** holds her to a creep and switches off the computers in her open rooms. **Nothing else stops by itself**: see to her
+  generators and presses yourself.
+- **Her caravan's text at sea** says how far off she can be heard, and whether most of it is her machines. **Her window** sets her machines
+  against her own way through the water.
+- **Her own noise deafens her listening array** too.
 
 ## When she is holed, and lost
 

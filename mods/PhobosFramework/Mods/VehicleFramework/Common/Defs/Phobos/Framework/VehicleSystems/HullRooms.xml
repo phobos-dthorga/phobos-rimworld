@@ -43,7 +43,7 @@
   <Vehicles.VehicleStatDef>
     <defName>Phobos_HullQuiet</defName>
     <label>extra quieting</label>
-    <description>What her upgrades add to how much her hull quietens the machines running inside her, so she is harder to hear.</description>
+    <description>What her upgrades add to how much her hull quietens the machines running inside her, so listeners hear them less far away.</description>
     <category>VehicleBasics</category>
     <defaultBaseValue>0</defaultBaseValue>
     <toStringStyle>FloatOne</toStringStyle>

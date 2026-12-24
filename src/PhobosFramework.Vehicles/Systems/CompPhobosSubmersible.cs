@@ -905,11 +905,19 @@ public class CompPhobosSubmersible : VehicleComp
     /// <summary>How deep it is now for the sums of finding: its rung, or the shallower of the two it moves between.</summary>
     public double DepthNow => DepthOf(System.Math.Min(rung, targetRung));
 
-    /// <summary>How loud it is now, in dB (SF8): its figure at best speed, at its speed now, less when settled on the bottom.</summary>
-    public double SourceLevelNow => FindingRule.SourceLevel(Props.sourceLevelDb, UnderWay ? SpeedShare : 0f, riggedQuiet, settled, LoudNow, SeaFinding.Figures);
+    /// <summary>How loud it is now, in dB (SF8): its figure at best speed, at its speed now, less when settled on the bottom, with the machines running
+    /// in its rooms (<see cref="MachineryNow"/>).</summary>
+    public double SourceLevelNow => FindingRule.SourceLevel(Props.sourceLevelDb, UnderWay ? SpeedShare : 0f, riggedQuiet, settled, LoudNow, MachineryNow, SeaFinding.Figures);
+
+    /// <summary>What the machines running in its rooms put into the water, in dB, as its last census counted them (SH24, Framework 0.899.0); silence
+    /// (negative infinity) for a hull with no rooms or nothing loud running.</summary>
+    public double MachineryNow => HullRooms.MachineryInWater(Vehicle);
+
+    /// <summary>What its own way through the water makes now, in dB, with no machine and no loud moment: what <see cref="MachineryNow"/> is held against.</summary>
+    public double WayNoiseNow => FindingRule.SourceLevel(Props.sourceLevelDb, UnderWay ? SpeedShare : 0f, riggedQuiet, settled, double.NegativeInfinity, SeaFinding.Figures);
 
     /// <summary>How loud it would be under way at this share of its best speed, in dB, with no loud moment: what the speed slider shows.</summary>
-    double SourceLevelAt(float share) => FindingRule.SourceLevel(Props.sourceLevelDb, share, riggedQuiet, settled, double.NegativeInfinity, SeaFinding.Figures);
+    double SourceLevelAt(float share) => FindingRule.SourceLevel(Props.sourceLevelDb, share, riggedQuiet, settled, double.NegativeInfinity, MachineryNow, SeaFinding.Figures);
 
     /// <summary>The loud moment it still makes, in dB, or none.</summary>
     double LoudNow => Find.TickManager.TicksGame < loudUntilTick ? loudDb : double.NegativeInfinity;
@@ -1038,6 +1046,7 @@ public class CompPhobosSubmersible : VehicleComp
         }
         double km = ownNoiseKm;
         line += "\n" + "PhobosSubmersible_OwnNoise".Translate(km.ToString(km < 10 ? "0.0" : "0").Named("KM")).Resolve();
+        if (MachineryNow > WayNoiseNow) line += "\n" + "PhobosSubmersible_OwnNoiseMachines".Translate().Resolve();
         double ice = IceOverhead;
         if (ice > 0) line += "\n" + "PhobosSubmersible_IceOverhead".Translate(ice.ToString("0.0").Named("ICE"), Props.iceBreakingMetres.ToString("0.0").Named("BREAKS")).Resolve();
         return line;
