@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.882.0, built 24 December 2026 for House D'thorga.
+Version 0.883.0, built 24 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -36,6 +36,8 @@ Version 0.882.0, built 24 December 2026 for House D'thorga.
   animals have eaten from its storage (and go hungry if it ran out), healed a little and grown older, and its plants have grown. The
   order and the place's **Resting** tab say how many days of food it holds; turn off **People live on in resting places** to have
   them stand still instead.
+- **The alert Place left open** means a map stayed behind after its place left the world map, as when a gravship leaves a site a satellite is still
+  watching. Click it to see what is there and close it: left open, it holds up raids and other events.
 - **Safe to add to a running colony.** It saves the carbon monoxide in rooms and the care choices you set; a save without it loads
   with no gas.
 - **Before removing it** (after the mods that need it): if vehicles used the systems, load the colony, press **Remove the added

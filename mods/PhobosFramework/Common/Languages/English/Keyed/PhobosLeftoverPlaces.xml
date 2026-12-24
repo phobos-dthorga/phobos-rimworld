@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A place left open after it has gone from the world map (Framework 0.883.0; docs/development/leftover-places.md): the alert, the question, and
+       how closing it went. -->
+  <PhobosLeftover_Alert>Place left open</PhobosLeftover_Alert>
+  <PhobosLeftover_AlertDesc>A place you have left is gone from the world map, but it was never closed behind you. While it stays open, raids, illnesses and other events may not come as they should, and once the game has been saved and loaded, looking at it shows only a black screen.</PhobosLeftover_AlertDesc>
+  <PhobosLeftover_AlertClick>Click to see what is still there and close it.</PhobosLeftover_AlertClick>
+
+  <PhobosLeftover_Title>Place left open</PhobosLeftover_Title>
+  <PhobosLeftover_Lost>This place no longer stands anywhere on the world map, so it cannot be shown. It was left open when you moved on.</PhobosLeftover_Lost>
+  <PhobosLeftover_Left>{PLACE} is gone from the world map, but it was left open when you moved on.</PhobosLeftover_Left>
+  <PhobosLeftover_StillThere>These are still there: {NAMES}. Closing this place would lose them for good, so it stays open.</PhobosLeftover_StillThere>
+  <PhobosLeftover_Nothing>None of your people are there, and no goods lie there.</PhobosLeftover_Nothing>
+  <PhobosLeftover_Goods>None of your people are there. These goods would be lost with it, with everything built there:</PhobosLeftover_Goods>
+  <PhobosLeftover_GoodsLine>{THING} x{COUNT}</PhobosLeftover_GoodsLine>
+  <PhobosLeftover_GoodsMore>and {COUNT} other kinds</PhobosLeftover_GoodsMore>
+  <PhobosLeftover_Question>Close it now? This cannot be undone.</PhobosLeftover_Question>
+  <PhobosLeftover_Close>Close this place</PhobosLeftover_Close>
+  <PhobosLeftover_Closed>The place left open is closed.</PhobosLeftover_Closed>
+  <PhobosLeftover_HeldOpen>Something still holds this place open, such as a satellite watching it. Stop that first, then close it again.</PhobosLeftover_HeldOpen>
+</LanguageData>

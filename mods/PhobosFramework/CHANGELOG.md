@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.883.0] - 2026-12-24 - Draft
+
+A safeguard for maps left open after their place has gone (docs/development/leftover-places.md), after the owner's black screen of 24 Dec 2026. Its words are
+agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **A place left open after you have moved on can be closed.** The alert Place left open appears when a map stays behind though its place is gone from
+  the world map, as when a gravship leaves a site a satellite is still watching. Click it to see what is left there and close it. It never closes by
+  itself, nor while anyone of yours is there.
+
+### Fixed
+
+- **Looking at such a place no longer leaves you with a black screen.** The view turns to another of your maps and asks whether to close it.
+
+### Save compatibility
+
+- Safe to update mid-game. It works on maps already left open in a save.
+
 ## [0.882.0] - 2026-12-24 - Draft
 
 A digging machine's sounds follow what it is doing (slice fossor-s7; docs/development/vehicle-excavator.md, "Its sounds as built"). No setting is added, removed or
