@@ -367,6 +367,21 @@ corrected 25**, which wait for a reader once more. No row is newly accepted by p
 - **374 has no note of Prussian blue being given**, only of the tablets and the marrow stimulant.
 - **143, 374 and 1457 are no longer accepted as seen often**: 143 has 2 notes of a Harrier that count, 374 lacks the Prussian blue, and 1457 has no note of smoke.
 
+**The fourth reading, of those 25 and rows 3074 and 3075** (24 Dec 2026, another session, the same way) [C]. **It agreed with 16 of the 27 and corrected
+11**, which wait for a reader once more. No row is newly accepted by proof: 442, 1106 and 1452 are still the only three.
+
+| What was wrong (a row can have two) | Rows |
+| --- | --- |
+| **Something the row says had no claim** | 577 (failed at nothing), 915 (the Log's line; no pair to relay between), 921 (the Log's line), 1076 (the message), 1215 (the alert), 1392 (the dishes are gone), 1962 (told again after flying out of hearing and back) |
+| **A claim said more than its note shows** | 778: the note says a chat was misheard, never that the link was faint. 3075: a launcher no radar guides may have one too far off, not none |
+| **A claim was met by notes of others** | 1856: a video tape is noted as heard just as a voice is |
+| **A note that was there went unused** | 577 (`vehicles.part-replaced`, for the new turbo), 1962 (`aircraft.warning-receiver`, for all three old warnings), 3074 (the upgrade taken off) |
+| **A `must` that could never miss** | 3074: its note is written only for a launcher beyond the radar's reach, so it is a result now |
+| **What a claim needs was out of date** | 921: a note of people sent indoors exists, but reads alike for a landing and a sighting |
+
+- **3074 and 3075 leave plain facts to the owner still**: how many launchers the window counts, what the far launcher and the alert say, and that the alert goes once
+  a radar guides the launcher. A new row may not say what it lacks, so each needs its note first, in the next version that touches air defence.
+
 **The agent's advice** [A]: do not read the remaining rows for proof yet. Give notes to the 40 rows one claim short first, and write new
 notes to read the result back from the game. **The owner chose exactly that** [O, card `ta-after-measure`, 24 Dec 2026]: it is slice `ta-s10`.
 
