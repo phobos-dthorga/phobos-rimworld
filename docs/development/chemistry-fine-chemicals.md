@@ -1,6 +1,6 @@
 # The fine chemicals works: making what does not exist (24 Dec 2026)
 
-**Status (24 Dec 2026):** design only; nothing is built. Its slices are listed in `config/designs/fc.json` (fc-s1 to fc-s20), and three it asks of the shared machine model in `config/designs/ms.json` (ms-s11 to ms-s13). **The owner answered all sixteen cards on 24 Dec 2026** ([their answers](#the-owners-answers-24-dec-2026)): neutroamine is an amine made with neutrons, the agent proposes three molecules for the owner to pick from, and a seventeenth, `fc-prisoner-exception`, the same day: an order may start a deadly dependency on anyone, a prisoner costs less blame and needs no order. **Three molecules and the neutron step were proposed the same day** ([the neutron step](#the-neutron-step-three-molecules-to-pick-from-24-dec-2026)), **and the owner picked the lithium amine**, a boron cage, with boron dug as ore and refined; three new cards wait (the molecule's figures, how deep the refining goes, how much more a batch gives).
+**Status (24 Dec 2026):** design only; nothing is built. Its slices are listed in `config/designs/fc.json` (fc-s1 to fc-s20), and three it asks of the shared machine model in `config/designs/ms.json` (ms-s11 to ms-s13). **The owner answered all sixteen cards on 24 Dec 2026** ([their answers](#the-owners-answers-24-dec-2026)): neutroamine is an amine made with neutrons, the agent proposes three molecules for the owner to pick from, and a seventeenth, `fc-prisoner-exception`, the same day: an order may start a deadly dependency on anyone, a prisoner costs less blame and needs no order. **Three molecules and the neutron step were proposed the same day** ([the neutron step](#the-neutron-step-three-molecules-to-pick-from-24-dec-2026)), **and the owner picked the lithium amine**, a boron cage, with boron dug as ore and refined in seven batches, the dangerous ones kept, and a batch giving about three times the best other maker's. **No card waits**; the cage's measured figures are still to be read at their papers.
 
 **The owner's words**, 24 Dec 2026: "it's for process chemistry buildings and machines for things that don't exist in the real world yet do
 inside the game of Rimworld, with neutroamine being one particular thing I wish to target. So let's open the floodgates!" The same day, by card
@@ -19,7 +19,7 @@ check**, and to be read at a source before any figure of it reaches a Def.
 ## Read this first
 
 - **Nothing is built, and nothing is promised.** Every row below is a proposal. The first sixteen choices are answered
-  ([the owner's answers](#the-owners-answers-24-dec-2026)), and six more since; three cards wait.
+  ([the owner's answers](#the-owners-answers-24-dec-2026)), and nine more since; no card waits.
 - **Neutroamine is already made six ways in the owner's game** [Defs]. A seventh is worth having as chemistry to play.
   **Ours asks more (neutrons, from fission or fusion power) and so makes more** [O, 24 Dec 2026]. It is **a works of general vessels**,
   whose first product is neutroamine and whose later ones are the medicines.
@@ -181,7 +181,7 @@ Each is a real nuclear reaction [C: from memory; each read at a source before us
 | **Weak point** | **With heavy water from the sea it needs no neutrons**: plain chemistry swaps the hydrogens (FC57). It becomes the route without neutrons | Every vial and all its waste is radioactive | Boron is a new raw good (none in the owner's game [Defs]); and it cannot meet the owner's answer that figures are estimated by named methods |
 
 **The owner picked molecule 3** [O, 24 Dec 2026]. **Its figures are still to be found**: the card said they "would come from a paper, or the
-turned amine is taken", and no paper is read yet ([the figures](#the-lithium-amines-figures), below; card `fc-boron-figures`).
+turned amine is taken", and no paper is read yet ([the figures](#the-lithium-amines-figures), below, where the owner's answer is).
 
 **The agent's lean as it was offered [A]: molecule 3 if its figures can be read from published measurements of the cage; otherwise molecule 2.** Boron is the
 one element here that neutrons change cleanly: stable products, a useful by-product, and a feed that catches neutrons so readily it shields
@@ -210,7 +210,32 @@ not read at the sources itself [C]:
 | Boric acid and boron trioxide | **Measured and in the chemicals library**: boric acid, solid, -1094.3 kJ a mole; boron trioxide, solid, -1273.5. So the ore end of the route can have real figures |
 | A warning | **chemicals 1.5.2 gives wrong formulas for some boron cages** (C2H2B10 for ortho-carborane, B10 for decaborane): never take a formula or a weight for a boron cage from it without a check |
 
-So the way to the figures is a choice [card `fc-boron-figures`; the agent's lean first]:
+The way to the figures was put as a choice [card `fc-boron-figures`; the agent's lean first]. **The owner's answer is the first: measured
+for the cage, estimated for the rest** [O, 24 Dec 2026, by two steps]. On the Decisions page the owner first chose "Take the turned amine
+after all". Then, told in the session that asked what that meant (no helium, and every vial faintly radioactive), the owner said: "Let's
+go back to how it was then" [O, passed on by that session], on a way back worded as: "Its figures would be measured for the bare cage, if
+the papers can be read, and estimated for the rest." **So the turned amine was chosen for a short while and set aside; the Decisions
+page's saved answer to this card is not the last word.** The molecule is not switched by an agent.
+
+**Where nothing is published, a figure may be authored** [O, 24 Dec 2026, passed on by that session, after it reported leads for the
+bare cage and nothing for the amine or the lithium product]: "It's okay if you can't find anything more, I did say some gameification is
+fine ^ ^". So, in order: **a measured value where a paper gives one; an estimate from measured relatives where a named method can; an
+authored figure for the rest; each marked as what it is** in the Def's `source` and in the estimator's note. The owner, the same day: "The only reason I changed was the lack of published research" [O, passed on].
+
+**Leads to the cage's figures, found later the same day by that session from search summaries; neither paper is opened, and no figure
+here may be used until it is read** [C]:
+
+- **Measured, gas**: a 1972 review by Zakharkin in Pure and Applied Chemistry (volume 29, page 513) is summarised as giving the
+  ortho cage about -110 kJ a mole (-26.4 kcal).
+- **Computed, gas**: a University of Toronto study of the three cages by a high-level method is summarised as giving the ortho cage
+  about -134 kJ a mole (-31.97 kcal). The two differ by some 23 kJ a mole, which is itself a measure of how far a method misses.
+- **Measured relatives** for a difference method: DECHEMA lists entries for the cage with a methyl, a methanol and an acid group; their
+  values were not shown.
+- **Formulas**: PubChem gives the same wrong formula for the cage as the chemicals library (C2H2B10); NIST and DECHEMA give C2H12B10.
+- **A quantum chemistry program on the owner's PC** was raised as a named method for the amine and the lithium product. The owner did not
+  take it up, and authored figures are allowed, so it is not asked for.
+
+The choice, as offered:
 
 | Option | What it means |
 | --- | --- |
@@ -277,8 +302,9 @@ So a choice, which the owner made: **a small share** [O, 24 Dec 2026, card `fc-t
 | **The heat is left out** | The step is a closed one, as tier three: no sums, and the honest check of FC54 still holds |
 
 **Balance** [O]: the route costs more power and more to build than any other mod's maker, and gives more a batch. **The long way is
-rewarded with yield** [O, 24 Dec 2026]: "The reward for the player going through all this is greatly increased production/yields." How
-much is "greatly" is card `fc-yield-size`. Factory Additions' bills give
+rewarded with yield** [O, 24 Dec 2026]: "The reward for the player going through all this is greatly increased production/yields." **A
+batch gives about three times the best other maker's** [O, 24 Dec 2026, card `fc-yield-size`]: about 18 against Factory Additions' 6 [A:
+authored from that answer, and set again once the first kettle is played]. Factory Additions' bills give
 6 from 20 human meat, and 5 from 25 neutroaleaves, in about 5,000 ticks [Defs]; Rimefeller's refiner is not read. The figure is authored, and
 set against those at the build.
 
@@ -310,9 +336,10 @@ asked: **"Surface ore, with deep ore as a second source ^ ^"** [O, passed on by 
   history: boron hydrides were made by the tonne in the 1950s as a jet fuel, which burned with a green flame and was given up [C].
 - **Only one boron atom in five is the kind that catches a neutron** (boron-10) [C]. With a small share turned, the ore need not be
   enriched; an assay reads the share that was.
-- **The first kettle** (fc-s2) now needs the cage, so it waits on this chain too. That lengthens the way to the stopping point. How deep the
-  chain is played is card `fc-boron-chain`: every step a batch of its own (the lean, as the owner asked for interesting refining), or the
-  middle steps as one sealed line, or ore to cage in one closed step.
+- **Every step is a batch of its own** [O, 24 Dec 2026, card `fc-boron-chain`], and **the dangerous steps stay**: "I want to keep the
+  dangerous boron steps XD" [O, passed on by the session that asked].
+- **The first kettle** (fc-s2) needs the cage, so it waits on this chain too. That lengthens the way to the stopping point, by the
+  owner's choice of the full chain.
 - **Not read**: Realistic Ore Generation, on the owner's list, and how it would place a new ore; world industry's mines as places
   ([slice 4](world-industry-slice-4.md)), where a town might sell borate ore or boric acid.
 
@@ -565,8 +592,8 @@ lots; goods of the game's own kind stay, plain.
 | Slice | What | Rows | Waits on |
 | --- | --- | --- | --- |
 | **ms-s11** | Stepped work in the model | MS21 | A go |
-| **fc-s1** | Invented substances: the mark, the estimator, the gate step, neutroamine's molecule | FC2 to FC5 | Card `fc-boron-figures`; the cage's measured figures read at their papers; a Benson method of our own, or none (thermo, chemicals and RDKit are installed, 24 Dec 2026) |
-| **fc-s2** | **The first kettle**: neutroamine from the works' own gases, with the amination bed and the chemist's batch | FC6 to FC8, FC17, FC23 | fc-s1, ms-s11, fc-s18, fc-s19, fc-s20; card `fc-yield-size`; measured after it stands, not before [O] |
+| **fc-s1** | Invented substances: the mark, the estimator, the gate step, neutroamine's molecule | FC2 to FC5 | The cage's measured figures read at their papers; the rest estimated from them or authored and marked so [O]; a Benson method of our own, or none (thermo, chemicals and RDKit are installed, 24 Dec 2026) |
+| **fc-s2** | **The first kettle**: neutroamine from the works' own gases, with the amination bed and the chemist's batch | FC6 to FC8, FC17, FC23 | fc-s1, ms-s11, fc-s18, fc-s19, fc-s20; measured after it stands, not before [O] |
 | | **Stop here and play it** | | The owner's verdict |
 | fc-s3 | Parting and purifying: mixer-settler, crystalliser and filter, campaigns; routes two and three | FC9, FC10, FC12, FC18, FC19 | Two liquid layers in the engine |
 | fc-s4 | Lots and the assay | FC13, FC14 | ms-s13; the analyser bench's AB1 |
@@ -585,7 +612,7 @@ lots; goods of the game's own kind stay, plain.
 | fc-s17 | The mech serums: a closed step each for healer and resurrector serum | FC51 | Not designed; fc-s10 |
 | fc-s18 | Nuclear steps in the engine: isotopes, the neutron, the balance of protons and neutrons, heat from nuclear masses, the share turned | FC53 to FC55, FC59 | fc-s1 |
 | fc-s19 | Neutrons of our own: heavy water three ways (the hydrogen cell's upgrade, a plant of its own, bought), the fusor, a sealed source, the research reactor tie, and the dose near them | FC57, FC58 | A go |
-| fc-s20 | Boron from the ground: borate ore in the hills and deep down, and its refining to the cage | FC60 to FC62 | Card `fc-boron-chain`; the chain read at sources |
+| fc-s20 | Boron from the ground: borate ore in the hills and deep down, and its refining to the cage | FC60 to FC62 | The chain read at sources |
 
 **What a next game would need:** its own vessels, rooms and pictures, and its own list of products. The estimator, the steps, the lots and
 the living quantities come as they are.
@@ -631,17 +658,23 @@ theft (yes, now); the mech serums (in); the first kettle (built before the cost 
 
 **Against the lean**: heavy water (all three ways, not the upgrade alone).
 
+**Three more the same day:**
+
+| Card | Question | Options offered | Answer [O] |
+| --- | --- | --- | --- |
+| `fc-boron-figures` | How are the lithium amine's figures found? | Measured for the bare cage, and estimated from it for the rest by a named difference method · Authored and marked so, for this one molecule · Take the turned amine after all | **Measured for the cage, estimated for the rest, authored where nothing is published**, by three steps: first "Take the turned amine after all" on the Decisions page; then, in the session that asked, "Let's go back to how it was then"; then "It's okay if you can't find anything more, I did say some gameification is fine ^ ^" (both passed on by that session) |
+| `fc-boron-chain` | How deep is the refining of borate ore played? | Every step a batch of its own · Ore to boric acid in the open, then the hydride steps as one sealed line · Ore to cage in one closed step | **Every step a batch of its own**; and, in the session that asked: "I want to keep the dangerous boron steps XD" |
+| `fc-yield-size` | How much more neutroamine does a batch give than the best other maker's? | About three times · About twice · About five times · About ten times | **About three times** |
+
+**The turned amine, chosen for a short while and set aside** (24 Dec 2026). Between the two steps above, the session that asked put a
+further question by card: how a refining chain could stay if neutroamine held no boron. Options offered: turned amine with boron as
+shielding · turned amine first, lithium later · turned amine and no boron · back to the lithium amine. The owner chose the first, then
+asked that the dangerous steps stay, then went back to the lithium amine altogether. Boron refined only as shielding, and two grades
+of shield, were proposals of that hour and are not part of this design.
+
 ### What waits now
 
-In `config/decisions.json`:
-
-| Card | Question | Options |
-| --- | --- | --- |
-| `fc-boron-figures` | How are the lithium amine's figures found? | **Measured for the bare cage, and estimated from it for the amine and the lithium product by a named difference method** · Authored and marked so, for this one molecule · Take the turned amine after all |
-| `fc-boron-chain` | How deep is the refining of borate ore played? | **Every step a batch of its own: leach, dry, chlorinate, hydride, frame, cage, amine** · Ore to boric acid in the open, then the hydride steps as one sealed line · Ore to cage in one closed step |
-| `fc-yield-size` | How much more neutroamine does a batch give than the best other maker's? | **About three times** · About twice · About five times · About ten times |
-
-All three are from [the neutron step](#the-neutron-step-three-molecules-to-pick-from-24-dec-2026).
+**No card waits** (24 Dec 2026). Every choice put to the owner so far is answered above.
 
 ## Limits and unknowns
 
@@ -651,7 +684,7 @@ All three are from [the neutron step](#the-neutron-step-three-molecules-to-pick-
 - **The neutron step's rate and heat are game-ified**, and the record says where (FC59). Its nuclear reactions and their energies are from
   the agent's memory [C], to be read at a source; the table of nuclear masses is not chosen.
 - **The lithium amine, the owner's pick, has no figures the tools can give.** Measured values for the bare cage are listed in a database
-  and not yet read; nothing is found for the amine or the lithium product (card `fc-boron-figures`).
+  and not yet read; nothing is found for the amine or the lithium product, which are to be estimated from the cage, or authored and marked so where no method serves [O].
 - **The refining chain (FC62) is from the agent's memory** [C]; which hydride makes diborane, and every condition, is to be read at a source.
 - **How common borate ore is, and what a batch yields, are authored and open.**
 - **thermo has no Benson method**, and its Joback method missed two measured cage amines by 78 and 44 kJ a mole [L].
