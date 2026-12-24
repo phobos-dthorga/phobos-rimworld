@@ -41,6 +41,8 @@ public enum ArrivalIntent
     Edge,
     /// <summary>Holds just inside the edge, and the player picks where to land.</summary>
     Targeted,
+    /// <summary>Comes home (Framework 0.891.0): to its stand or the spot chosen, or as near as it can land, taxiing on to its stand.</summary>
+    Home,
 }
 
 /// <summary>
@@ -131,6 +133,9 @@ public static class FlightArrival
                 break;
             case ArrivalIntent.Land:
                 flight.Land(landCell, landRot);
+                break;
+            case ArrivalIntent.Home:
+                if (!flight.ArriveHome(landCell, landRot)) flight.FlyTo(inside);
                 break;
             case ArrivalIntent.Centre:
                 flight.FlyTo(map.Center);
@@ -260,7 +265,8 @@ public static class Patch_LandToCell_Flight
     public static bool Prefix(ArrivalAction_LandToCell __instance, VehiclePawn ___vehicle, MapParent ___mapParent, IntVec3 ___landingCell, Rot4 ___landingRot)
     {
         if (__instance is ArrivalAction_CrashInMap || !FlightArrival.Flies(___vehicle) || ___mapParent?.Map is not { } map) return true;
-        return !FlightArrival.Enter(___vehicle, map, ArrivalIntent.Land, ___landingCell, ___landingRot);
+        ArrivalIntent intent = __instance is ArrivalAction_PhobosComeHome ? ArrivalIntent.Home : ArrivalIntent.Land;
+        return !FlightArrival.Enter(___vehicle, map, intent, ___landingCell, ___landingRot);
     }
 }
 

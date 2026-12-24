@@ -114,10 +114,7 @@ public class ArrivalAction_PhobosHoldStation : VehicleArrivalAction
         if (scouting) HoldStation.ScoutDone(flight, vehicle, knownAtStart);
         if (home is { HasMap: true } && ReturnFlight.EnoughFuel(vehicle, centre, home.Tile))
         {
-            IArrivalAction landing = homeCell.IsValid
-                ? new ArrivalAction_LandToCell(vehicle, home, homeCell, homeRot)
-                : new ArrivalAction_LandToCaravan(vehicle);
-            flight.OrderFlyToTiles(new List<FlightNode> { new(new GlobalTargetInfo(home.Tile)) }, landing);
+            flight.OrderFlyToTiles(new List<FlightNode> { new(new GlobalTargetInfo(home.Tile)) }, ReturnFlight.Landing(vehicle, home, homeCell, homeRot));
             return;
         }
         Messages.Message("PhobosAirdrop_MsgNoFuelHome".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve(), MessageTypeDefOf.NegativeEvent);

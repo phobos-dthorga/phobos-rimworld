@@ -4,6 +4,41 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.891.0] - 2026-12-24 - Draft
+
+Aircraft that park, turn and come home by themselves (slice ao-s1; docs/development/aircraft-orders.md, AO3 to AO5, on the owner's go of 24 Dec
+2026). The words are agent-authored, and the stand's paint and the Come home picture are drawn by script. No setting is added, removed or given a
+new default. One key can be set in the game's key settings.
+
+### Added
+
+- **Aircraft have stands of their own.** Paint an aircraft stand from the motor pool menu and give it to one aircraft: its outline is painted to fit. One that
+  can hover comes home straight onto it. One that cannot lands on the nearest clear strip and taxis over. A stand needs no materials, may lie under a
+  roof, and can be painted any colour.
+- **Come home**, a button in the air, brings an aircraft to its stand, or to where it last took off from. From another place it flies home over the
+  world. If its spot is taken it lands as near as it can.
+- **Come home when out of ammunition**, on for every armed aircraft. Once every gun and launcher is empty, and none of its rounds are left aboard, it comes home
+  and a letter says why. An attack run is finished first. Turn it off on the aircraft itself.
+- **Turn on the spot**, a button on the ground, turns an aircraft a quarter turn; right-click for the other way. It says why when there is no room. Its
+  key, "turn an aircraft on the spot", has none set at first; Shift with it turns the other way.
+- **Stand...**, a button on the ground, taxis an aircraft to its stand or chooses one.
+
+### Changed
+
+- **Aircraft coming home from holding, scouting, escorting, drops and rounds go to their stand** where they have one.
+- **Vehicles leaving a depot bay or a yard keep off aircraft stands.**
+
+### For modders
+
+- PhobosNotAWeaponExtension on a turret's Def keeps it out of the count when an aircraft looks whether it is out of ammunition. Our smoke discharger
+  marker already does.
+- CompPhobosAssignedPlace is a base for a building kept for one vehicle, and AssignedPlaces says whose place is whose. Depot bays and stands both use it.
+
+### Save compatibility
+
+- Safe to update mid-game. Depot bays keep their vehicles. An aircraft already away has no spot to come home to until its next take-off, so it goes to its
+  stand, or to your nearest colony.
+
 ## [0.890.0] - 2026-12-24 - Draft
 
 A stuck upgrade is given longer before the queue goes past it (docs/development/upgrade-queues.md, UQ3; the owner's answer to card uq-patience, 24 Dec

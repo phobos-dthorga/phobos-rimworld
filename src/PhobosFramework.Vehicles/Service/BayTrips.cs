@@ -398,6 +398,8 @@ public static class BayTrips
         var keepClear = new List<CellRect>();
         foreach (CompPhobosTuningRig rig in CompPhobosTuningRig.PlayersOn(map)) keepClear.Add(rig.parent.OccupiedRect().ExpandedBy(rig.Props.reach));
         foreach (CompPhobosDepotBay depot in DepotBays.On(map)) keepClear.Add(depot.Pad);
+        // Framework 0.891.0: and of every aircraft stand.
+        foreach (CompPhobosAircraftStand stand in AircraftStands.On(map)) keepClear.Add(stand.Footprint);
         int length = Mathf.Max(vehicle.def.size.x, vehicle.def.size.z);
         int wayTests = 0;
         Rot4[] facings = { vehicle.Rotation, vehicle.Rotation.Rotated(RotationDirection.Clockwise) };

@@ -31,11 +31,10 @@ public sealed class CompProperties_PhobosDepotBay : CompProperties
 }
 
 /// <summary>A vehicle's home (docs/development/vehicle-stations.md): one vehicle to a bay, a pad it parks on, a pump that fuels it and a shelf for its parts. Buttons read this and call <see cref="DepotBays"/>.</summary>
-public sealed class CompPhobosDepotBay : ThingComp
+public sealed class CompPhobosDepotBay : CompPhobosAssignedPlace
 {
     const float HoursPerRareTick = GenTicks.TickRareInterval / (float)GenDate.TicksPerHour;
 
-    VehiclePawn? assigned;
     CompRefuelable? tank;
     CompPowerTrader? power;
     Phobos.Framework.Upgrades.CompPhobosBuildingUpgrades? upgrades;
@@ -44,7 +43,7 @@ public sealed class CompPhobosDepotBay : ThingComp
     string? status;
 
     public CompProperties_PhobosDepotBay Props => (CompProperties_PhobosDepotBay)props;
-    public VehiclePawn? Assigned => assigned is { Destroyed: false } ? assigned : null;
+    protected override string SavedKey => "PhobosDepotBayVehicle";
     public CellRect Pad => PadFor(parent.Position, parent.Rotation, Props);
 
     /// <summary>The pad's cells: from the row in front of the bay out to its length, its width centred on the bay. Built from its two
@@ -66,16 +65,6 @@ public sealed class CompPhobosDepotBay : ThingComp
     }
 
     public bool Holds(VehiclePawn vehicle) => vehicle.Spawned && vehicle.Map == parent.Map && Pad.Contains(vehicle.Position);
-
-    internal void SetAssigned(VehiclePawn? vehicle) => assigned = vehicle;
-
-    public override void PostExposeData()
-    {
-        base.PostExposeData();
-        // A vehicle destroyed since it was assigned is not written: a reference to it could not be found on the next load.
-        if (Scribe.mode == LoadSaveMode.Saving && assigned is { Destroyed: true }) assigned = null;
-        Scribe_References.Look(ref assigned, "PhobosDepotBayVehicle");
-    }
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
@@ -136,25 +125,10 @@ public static class DepotBays
 {
     /// <summary>The player's bays on a map (Framework 0.130.0, step S8: from the map's own list; every vehicle asks on every rare tick, and
     /// walking every colony building for it showed in the owner's recording of 18 Nov 2026).</summary>
-    public static IEnumerable<CompPhobosDepotBay> On(Map map)
-    {
-        IReadOnlyList<CompPhobosDepotBay> bays = MapRegistry<CompPhobosDepotBay>.On(map);
-        for (int i = 0; i < bays.Count; i++)
-        {
-            if (bays[i].parent.Faction == Faction.OfPlayer) yield return bays[i];
-        }
-    }
+    public static IEnumerable<CompPhobosDepotBay> On(Map map) => AssignedPlaces<CompPhobosDepotBay>.On(map, Faction.OfPlayer);
 
-    public static CompPhobosDepotBay? Of(VehiclePawn vehicle)
-    {
-        if (!vehicle.Spawned) return null;
-        IReadOnlyList<CompPhobosDepotBay> bays = MapRegistry<CompPhobosDepotBay>.On(vehicle.Map);
-        for (int i = 0; i < bays.Count; i++)
-        {
-            if (bays[i].Assigned == vehicle && bays[i].parent.Faction == Faction.OfPlayer) return bays[i];
-        }
-        return null;
-    }
+    public static CompPhobosDepotBay? Of(VehiclePawn vehicle) =>
+        vehicle.Spawned ? AssignedPlaces<CompPhobosDepotBay>.Of(vehicle, vehicle.Map, Faction.OfPlayer) : null;
 
     /// <summary>The player's vehicles on this bay's map, for choosing one.</summary>
     public static IEnumerable<VehiclePawn> Candidates(CompPhobosDepotBay bay) =>
@@ -163,14 +137,7 @@ public static class DepotBays
     /// <summary>Makes this vehicle the bay's, taking it from any other bay first: a bay holds one vehicle, and a vehicle has one bay.</summary>
     public static void Assign(CompPhobosDepotBay bay, VehiclePawn? vehicle)
     {
-        if (vehicle != null)
-        {
-            foreach (CompPhobosDepotBay other in On(bay.parent.Map))
-            {
-                if (other.Assigned == vehicle) other.SetAssigned(null);
-            }
-        }
-        bay.SetAssigned(vehicle);
+        AssignedPlaces<CompPhobosDepotBay>.Assign(bay, vehicle);
         Messages.Message(vehicle != null
             ? "PhobosVehicleSystems_BayAssigned".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve()
             : "PhobosVehicleSystems_BayCleared".Translate().Resolve(), bay.parent, MessageTypeDefOf.SilentInput, historical: false);

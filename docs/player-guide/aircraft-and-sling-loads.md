@@ -136,6 +136,20 @@ says when it is not the aircraft's best, and why:
 - **A jet flown low is slower and thirstier**: a Harrier with its oxygen set out flies at about 84% and burns about 40% more.
 - **An engine lost on the way**: a twin flies on lower if it can, or turns back to where it last stopped, and says why.
 
+## Stands and coming home
+
+For **aircraft that fly over the map**, such as our [Osprey and Spartan](osprey-and-spartan.md).
+
+- **Give each aircraft a stand.** Build an **aircraft stand** from the motor pool menu (vehicle parts research, no materials), turned the way it should face, and
+  press **Give to an aircraft...**. Its outline is painted to fit, and the paint tool changes its colour.
+- **Come home**, in the air, brings it to its stand, or to where it last took off from. From another place it flies home over the world.
+- **If it can hover it sets down on the stand. If not, it lands on a clear strip and taxis over**, so leave a way between them.
+- **A stand under a roof is fine**: it lands outside and taxis in.
+- **Come home when out of ammunition** (on, for each armed aircraft): with every gun empty and no rounds in the hold, it comes home and a letter says so. **It leaves people
+  you landed behind**: turn it off when it is their way out.
+- **Turn on the spot**, on the ground: click for clockwise, right-click for the other way. It needs room for its length.
+- **Stand...**, on the ground, taxis it to its stand or gives it another.
+
 ## Thin air and hot days
 
 | Height | Gas turbine's power | A helicopter needs, to hover |
@@ -325,3 +339,5 @@ answers claims to be flying for another faction, one the enemy is not at war wit
 - **Flares can start fires** where they land on dry grass, a setting that is off to start.
 
 How flight works underneath: [flight](../development/systems/flight.md).
+
+<!-- guide covers: PhobosVehicles_AircraftStand at stands-and-coming-home -->

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Aircraft orders (Framework 0.891.0; docs/development/aircraft-orders.md, AO3 to AO5). Words are the agent's, for the owner to revise. -->
+
+  <!-- Turning on the spot. -->
+  <PhobosAircraftOrders_Turn>Turn on the spot</PhobosAircraftOrders_Turn>
+  <PhobosAircraftOrders_TurnDesc>Turn the {VEHICLE} a quarter turn where it stands, by brake and engine or on its skids. Right-click to turn it the other way.\n\nA long aircraft takes longer. It needs clear ground for its length and width the other way round.</PhobosAircraftOrders_TurnDesc>
+  <PhobosAircraftOrders_RefuseTurnBusy>The {VEHICLE} is already taxiing or turning.</PhobosAircraftOrders_RefuseTurnBusy>
+  <PhobosAircraftOrders_RefuseTurnBlocked>The {VEHICLE} has no room to turn here: {WHY}.</PhobosAircraftOrders_RefuseTurnBlocked>
+  <PhobosAircraftOrders_InspectTurning>Turning on the spot.</PhobosAircraftOrders_InspectTurning>
+
+  <!-- Coming home. -->
+  <PhobosAircraftOrders_Home>Come home</PhobosAircraftOrders_Home>
+  <PhobosAircraftOrders_HomeDesc>Bring the {VEHICLE} home to its stand, or to where it last took off from if it has none. From another place it flies home over the world. If it cannot hover it lands on the nearest clear strip and taxis to its stand.</PhobosAircraftOrders_HomeDesc>
+  <PhobosAircraftOrders_MsgHome>The {VEHICLE} is coming home.</PhobosAircraftOrders_MsgHome>
+  <PhobosAircraftOrders_InspectHome>Coming home.</PhobosAircraftOrders_InspectHome>
+  <PhobosAircraftOrders_RefuseHomeOnGround>The {VEHICLE} is on the ground.</PhobosAircraftOrders_RefuseHomeOnGround>
+  <PhobosAircraftOrders_RefuseHomeAlready>The {VEHICLE} is already coming home.</PhobosAircraftOrders_RefuseHomeAlready>
+  <PhobosAircraftOrders_RefuseNoHome>The {VEHICLE} has no home to go to: you have no colony it could land at.</PhobosAircraftOrders_RefuseNoHome>
+  <PhobosAircraftOrders_RefuseHomeFuel>The {VEHICLE} has not the fuel to reach {PLACE}.</PhobosAircraftOrders_RefuseHomeFuel>
+  <PhobosAircraftOrders_MsgHomeNoRoom>The {VEHICLE} finds nowhere clear to land at home, and keeps flying. Clear some ground, or choose where it lands.</PhobosAircraftOrders_MsgHomeNoRoom>
+  <PhobosAircraftOrders_MsgHomeGivenUp>The {VEHICLE} could not land at home: its way down was blocked each time. It keeps flying until you choose where it lands.</PhobosAircraftOrders_MsgHomeGivenUp>
+
+  <!-- Coming home dry. -->
+  <PhobosAircraftOrders_Dry>Come home when out of ammunition</PhobosAircraftOrders_Dry>
+  <PhobosAircraftOrders_DryDesc>On: once every gun and launcher aboard the {VEHICLE} has fired its last round, and none is left in its hold, it comes home by itself and a letter tells you. An attack run under way is finished first.\n\nOff: it stays where it is until you order it.</PhobosAircraftOrders_DryDesc>
+  <PhobosAircraftOrders_LetterDryLabel>Out of ammunition: {VEHICLE}</PhobosAircraftOrders_LetterDryLabel>
+  <PhobosAircraftOrders_LetterDry>The {VEHICLE} has fired its last round and is coming home to rearm.\n\nTo keep it on station instead, give it another order. Its button Come home when out of ammunition turns this off for good.</PhobosAircraftOrders_LetterDry>
+
+  <!-- Aircraft stands. -->
+  <PhobosAircraftOrders_StandOf>Stand of: {VEHICLE}</PhobosAircraftOrders_StandOf>
+  <PhobosAircraftOrders_StandEmpty>No aircraft has this stand yet.</PhobosAircraftOrders_StandEmpty>
+  <PhobosAircraftOrders_StandAssign>Give to an aircraft...</PhobosAircraftOrders_StandAssign>
+  <PhobosAircraftOrders_StandAssignDesc>Choose the aircraft this stand is for. Its outline is painted to fit, and the aircraft comes home here.</PhobosAircraftOrders_StandAssignDesc>
+  <PhobosAircraftOrders_StandNobody>No aircraft</PhobosAircraftOrders_StandNobody>
+  <PhobosAircraftOrders_StandNoAircraft>You have no aircraft here.</PhobosAircraftOrders_StandNoAircraft>
+  <PhobosAircraftOrders_MsgStandCleared>The stand is free for any aircraft.</PhobosAircraftOrders_MsgStandCleared>
+  <PhobosAircraftOrders_MsgStandAssigned>The {VEHICLE} has this stand now.</PhobosAircraftOrders_MsgStandAssigned>
+  <PhobosAircraftOrders_MsgStandAssignedBlocked>The {VEHICLE} has this stand now, but could not stand on it yet: {WHY}.</PhobosAircraftOrders_MsgStandAssignedBlocked>
+  <PhobosAircraftOrders_Stand>Stand...</PhobosAircraftOrders_Stand>
+  <PhobosAircraftOrders_StandDesc>Send the {VEHICLE} taxiing to its stand, or choose which stand it has.</PhobosAircraftOrders_StandDesc>
+  <PhobosAircraftOrders_NoStands>There is no aircraft stand here. Build one from the motor pool menu.</PhobosAircraftOrders_NoStands>
+  <PhobosAircraftOrders_StandGo>Taxi to its stand</PhobosAircraftOrders_StandGo>
+  <PhobosAircraftOrders_StandChoice>Give it the stand {CELLS} cells away ({KEPT})</PhobosAircraftOrders_StandChoice>
+  <PhobosAircraftOrders_StandFree>free</PhobosAircraftOrders_StandFree>
+  <PhobosAircraftOrders_StandGiveUp>Give up its stand</PhobosAircraftOrders_StandGiveUp>
+  <PhobosAircraftOrders_RefuseOnStand>The {VEHICLE} is already on its stand.</PhobosAircraftOrders_RefuseOnStand>
+
+  <!-- Taxiing. -->
+  <PhobosAircraftOrders_RefuseTaxiBlocked>The {VEHICLE} cannot stand there: {WHY}.</PhobosAircraftOrders_RefuseTaxiBlocked>
+  <PhobosAircraftOrders_RefuseTaxiNoWay>The {VEHICLE} finds no way there over the ground.</PhobosAircraftOrders_RefuseTaxiNoWay>
+  <PhobosAircraftOrders_InspectTaxiStand>Taxiing to its stand.</PhobosAircraftOrders_InspectTaxiStand>
+  <PhobosAircraftOrders_MsgTaxiShort>The {VEHICLE} could not taxi all the way: something is in its road.</PhobosAircraftOrders_MsgTaxiShort>
+  <PhobosAircraftOrders_MsgStandNoTaxi>The {VEHICLE} is down, but not on its stand. {WHY}</PhobosAircraftOrders_MsgStandNoTaxi>
+  <PhobosAircraftOrders_MsgParked>The {VEHICLE} is on its stand.</PhobosAircraftOrders_MsgParked>
+</LanguageData>

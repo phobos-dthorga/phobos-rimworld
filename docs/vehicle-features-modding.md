@@ -2085,6 +2085,23 @@ From `mods/PhobosVehicles/Defs/Phobos/Vehicles/Turrets_SmokeDischargers.xml`, tr
 | --- | --- |
 | `switchIcon` | The switch's button picture (none: ours). |
 
+### Weapons that run dry
+
+An armed aircraft on our flight comes home once every weapon aboard is empty. A turret counts when its Def has `ammunition`. **Put
+`PhobosNotAWeaponExtension` on a turret that should not count**, such as a flare launcher; `PhobosSmokeDischargerExtension` is one already.
+
+```xml
+<modExtensions>
+  <li Class="Phobos.VehicleSystems.PhobosNotAWeaponExtension" />
+</modExtensions>
+```
+
+### A place kept for one vehicle
+
+`CompPhobosAssignedPlace` (C#) is the base of the depot bay's and the aircraft stand's comps: it holds and saves one vehicle. A subclass gives its `SavedKey` and
+joins `MapRegistry<T>` as it spawns; `AssignedPlaces<T>` then says whose place is whose, one to a vehicle on each map. `CompProperties_PhobosAircraftStand`
+makes any one-cell building a stand: `linePath` is a cell of its painted outline (white, tinted by the building's colour), `lineWidth` how wide (0.25).
+
 ### Upgrade research (retired)
 
 `PhobosEnforceUpgradeResearch` **does nothing**: Vehicle Framework enforces the research on every upgrade tree's nodes itself. It is

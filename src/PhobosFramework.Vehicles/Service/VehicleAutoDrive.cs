@@ -221,7 +221,8 @@ public static class VehicleAutoDrive
     /// <summary>Turns a standing vehicle to face this way, as Vehicle Framework does when one arrives.</summary>
     public static void Face(VehiclePawn vehicle, Rot4 rot)
     {
-        if (vehicle.Rotation != rot) vehicle.FullRotation = Full(rot);
+        // Framework 0.891.0: the full heading is compared, so one standing on a diagonal is turned square as well.
+        if (vehicle.FullRotation != Full(rot)) vehicle.FullRotation = Full(rot);
     }
 
     static Rot8 Full(Rot4 rot) => rot.AsInt switch

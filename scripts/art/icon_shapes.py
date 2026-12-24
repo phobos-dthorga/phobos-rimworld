@@ -84,11 +84,12 @@ def arrowhead(d: ImageDraw.ImageDraw, tip, direction, size, fill):
     d.polygon(points, fill=shade(fill, 0))
 
 
-def ship(big: Image.Image, folder: Path, name: str, art_paths, record: str, target_folder: str | None) -> Path:
+def ship(big: Image.Image, folder: Path, name: str, art_paths, record: str, target_folder: str | None,
+         size: tuple[int, int] = (SIZE, SIZE)) -> Path:
     """Saves the master and the shipped size to the art working folder, and, given a folder, the icon there with its record."""
     folder.mkdir(parents=True, exist_ok=True)
     big.save(folder / f'{name}-master.png')
-    small = big.resize((SIZE, SIZE), Image.LANCZOS)
+    small = big.resize(size, Image.LANCZOS)
     small.save(folder / f'{name}.png')
     print(folder / f'{name}.png')
     if not target_folder:

@@ -18,7 +18,7 @@ namespace Phobos.VehicleSystems;
 /// Marks a turret Def as a smoke discharger of ours (Framework 0.319.0): a vehicle that can carry one gets <see cref="CompPhobosSmoke"/>, which
 /// pops it when the vehicle is hit under threat. <see cref="switchIcon"/> is the switch's button picture, falling back to ours.
 /// </summary>
-public class PhobosSmokeDischargerExtension : DefModExtension
+public class PhobosSmokeDischargerExtension : PhobosNotAWeaponExtension
 {
     public string? switchIcon;
 }

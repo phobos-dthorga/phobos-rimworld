@@ -30,7 +30,17 @@ public static class ReturnFlight
     public static (List<FlightNode>?, IArrivalAction?) Home(VehiclePawn vehicle, MapParent? home, IntVec3 cell, Rot4 rot, PlanetTile from)
     {
         if (home is not { HasMap: true } || home.Tile == from || !EnoughFuel(vehicle, from, home.Tile)) return (null, null);
-        return (new List<FlightNode> { new(new GlobalTargetInfo(home.Tile)) }, new ArrivalAction_LandToCell(vehicle, home, cell, rot));
+        return (new List<FlightNode> { new(new GlobalTargetInfo(home.Tile)) }, Landing(vehicle, home, cell, rot));
+    }
+
+    /// <summary>
+    /// How it lands at home (Framework 0.891.0; docs/development/aircraft-orders.md, AO5): on its stand there when it has one, else on this cell,
+    /// else where it last took off from there; as a caravan at that place when none is known.
+    /// </summary>
+    public static IArrivalAction Landing(VehiclePawn vehicle, MapParent home, IntVec3 cell, Rot4 rot)
+    {
+        if (home.Map is { } map && AircraftHome.SpotOn(vehicle, map, cell, rot) is { } spot) return new ArrivalAction_PhobosComeHome(vehicle, home, spot.Cell, spot.Rot);
+        return new ArrivalAction_LandToCaravan(vehicle);
     }
 
     /// <summary>After a job on a tile: on home, or down where it is as a caravan when it lacks the fuel (as the C-17 does).</summary>

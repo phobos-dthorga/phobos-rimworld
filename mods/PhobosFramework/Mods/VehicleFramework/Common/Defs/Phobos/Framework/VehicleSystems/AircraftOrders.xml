@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Aircraft orders (Framework 0.891.0; docs/development/aircraft-orders.md, AO4 and AO5). -->
+
+  <!-- An aircraft's stand: paint on the ground, one cell with a facing, whose outline follows the aircraft it is kept for. It is no edifice, so everything
+       walks, rolls and lands over it. Authored: its work and its research. Paint and nothing more, so it costs no materials. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosVehicles_AircraftStand</defName>
+    <label>aircraft stand</label>
+    <description>A painted place for one aircraft, with an arrow for the way it faces. Give it an aircraft and its outline is painted to fit. One that can hover comes home straight onto it; one that cannot lands on the nearest clear strip and taxis over. It may lie under a roof, for an aircraft that can taxi in.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Phobos/VehicleSystems/Stations/AircraftStand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Transparent</shaderType>
+      <drawSize>(1,1)</drawSize>
+      <color>(226,186,72)</color>
+    </graphicData>
+    <uiIconColor>(226,186,72)</uiIconColor>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <drawerType>MapMeshOnly</drawerType>
+    <passability>Standable</passability>
+    <pathCost>0</pathCost>
+    <fillPercent>0</fillPercent>
+    <techLevel>Industrial</techLevel>
+    <tickerType>Never</tickerType>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+    <clearBuildingArea>false</clearBuildingArea>
+    <canOverlapZones>true</canOverlapZones>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <statBases>
+      <WorkToBuild>400</WorkToBuild>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>0</Beauty>
+    </statBases>
+    <designationCategory>PhobosVehicles_MotorPool</designationCategory>
+    <uiOrder>125</uiOrder>
+    <researchPrerequisites>
+      <li>PhobosResearch_VehicleParts</li>
+    </researchPrerequisites>
+    <building>
+      <isEdifice>false</isEdifice>
+      <isInert>true</isInert>
+      <deconstructible>true</deconstructible>
+      <paintable>true</paintable>
+    </building>
+    <placeWorkers>
+      <li>Phobos.VehicleSystems.PlaceWorker_PhobosAircraftStand</li>
+    </placeWorkers>
+    <comps>
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosAircraftStand" />
+    </comps>
+  </ThingDef>
+
+  <!-- The key that turns an aircraft on the spot. No key is set at first: nearly all are taken by the game or other mods. -->
+  <KeyBindingDef>
+    <defName>PhobosAircraft_TurnOnSpot</defName>
+    <label>turn an aircraft on the spot (with Shift, the other way)</label>
+    <category>Game</category>
+  </KeyBindingDef>
+</Defs>

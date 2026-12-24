@@ -283,6 +283,14 @@ carries vehicles off the map behind a ramp. The C-17 flies our pass only (`onlyI
 `AuthorDrops` puts our wind and landing risks on the C-130's and C-295's own map drops, behind `authorDropsOurRules`, off by default
 (Framework 0.857.0; [our rules on his drops](../c130-airdrops-beside-ours.md#our-rules-on-his-drops)).
 
+### Coming home, stands and turning on the spot
+
+`CompPhobosFlight.Home.cs` (Framework 0.891.0; [the design](../aircraft-orders.md)). `AircraftHome.PlaceFor` picks the place and `SpotOn` the spot; every way home
+lands through `ReturnFlight.Landing`, whose `ArrivalAction_PhobosComeHome` arrives as `ArrivalIntent.Home`. **Any new way home goes through these two.**
+`homeBound` marks the order under way; every other order clears it (`CancelDeparture`). After touchdown `HomeAndDown` taxis on to the stand with
+`VehicleAutoDrive`. While it taxis or turns the comp ticks on the ground (`GroundBusy`), looking every 15 ticks. Strips are found by `StripsNear`, which reads every
+cell of the map once: for an order, never for a frame.
+
 ## How it works
 
 ```mermaid
@@ -335,6 +343,7 @@ All under `src/PhobosFramework.Vehicles/` unless named.
 | `Rules/RotorRule.cs`, `TiltrotorRule.cs`, `LandingSurfaceRule.cs`, `PhaseReachRule.cs`, `FormationRule.cs` | Rotor spin, nacelles, dust, phases, rings |
 | `Rules/AvionicsRule.cs`, `AirCombatRule.cs`, `JamFieldRule.cs` | Fit values and amps; aim, dodge, countermeasures, lopsided thrust; fields |
 | `Flight/CompPhobosFlight.cs` (and `.Lines`, `.Raider`, `.Rotors`) | The flight comp: states, orders, ticks, lines, a raider's flight, rotors |
+| `Flight/CompPhobosFlight.Home.cs`, `AircraftStands.cs`, `AircraftOrderGizmos.cs`, `AircraftWeapons.cs` | Coming home, taxi and turning; stands and where home is; their buttons; what is left to fire |
 | `Flight/FlightSupport.cs`, `FlightJourneys.cs`, `FlightPatches.cs` | Registry, buttons, inspect text, strip; leaving and arriving; the map patches |
 | `Flight/RaiderFlight.cs`, `FlightGroupOrders.cs`, `LandingSurface.cs` | Air assault; group spread; dust and grass fires |
 | `Service/OnMapFlight.cs`, `HoverLimits.cs`, `LandingCheck.cs`, `RoughLandings.cs` | Others' airborne state; lift limits; journey's end |

@@ -60,6 +60,7 @@ the bulk bunker and the loading chute. All figures are authored.
 ### Depot bays
 
 - **One vehicle to a bay and one bay to a vehicle**: "Assign vehicle" on the bay; assigning takes the vehicle from any other bay.
+  The assignment is `CompPhobosAssignedPlace` and `AssignedPlaces<T>` (`Systems/AssignedPlaces.cs`), shared with [aircraft stands](flight.md).
 - **"Go to bay"** on the vehicle drafts it and drives it to the parking cell, and undrafts it there. It refuses when already
   there, when the vehicle cannot drive or be drafted, or cannot reach.
 - **The pad** is 3 wide and 6 long from the bay's front row (C# defaults); the vehicle parks with its middle on it.

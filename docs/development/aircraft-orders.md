@@ -1,6 +1,7 @@
 # Aircraft orders: missions, the take-off line, coming home dry, turning on the spot, stands (9 Dec 2026)
 
-**Status (9 Dec 2026):** designed, AO1 to AO6; nothing built yet. The owner's four cards are answered (below).
+**Status (24 Dec 2026):** `ao-s1` is built (Framework 0.891.0): turning on the spot, coming home, coming home dry and aircraft stands, AO3 to AO5
+([what was built and what differs](#what-ao-s1-built)). `ao-s2` and `ao-s3` have the owner's go of 24 Dec 2026 and follow. Questions still open are cards (`ao-` ids).
 
 ## The owner's choices (9 Dec 2026, by card in the Companion)
 
@@ -8,6 +9,15 @@
 - **Come home dry** [O]: on by default for each armed aircraft.
 - **Turn on the spot** [O]: aircraft only.
 - **Fly a mission** [O]: **both at once**, this map and the world in one slice (not the agent's lean of this map first).
+
+**24 Dec 2026, four cards about `ao-s1`:**
+
+- **A stand costs** [O]: work only, as built (offered: a little dye or steel; work only with no research).
+- **A quarter turn on the spot** [O]: one second, and half a second more for each cell of length, as built (offered: twice as fast, twice as slow).
+- **Out of ammunition over somebody else's place** [O]: it comes home at once, as built (offered: circle and ask; only over your own places).
+- **The stand's paint** [O]: a picture made on the owner's PC (offered: the script's paint, a paid picture). It is in the graphics card's queue for the night
+  of 24 Dec 2026 (`n45-stand-marking`), and the script's paint stays until the owner picks one. The outline stays the script's, since it is a plain line
+  drawn to each aircraft's size.
 
 The owner, 9 Dec 2026: the Osprey and our related code "need the ability to do the following: Sortie, Line up, Return when munitions
 are spent, Turn 90 degrees, Parking spot (maybe?)", studying the third-party VTOL mods' code, with "original wording when it comes to
@@ -131,6 +141,25 @@ in D'thorga Framework's Vehicle Framework part. The stand's floor marking is sti
 4. AO1 Fly a mission, this map and the world together [O].
 5. AO2 Taxi to the start.
 6. AO6 checked across all of them.
+
+## What ao-s1 built
+
+Framework 0.891.0, 24 Dec 2026. Code: `Flight/CompPhobosFlight.Home.cs`, `AircraftStands.cs`, `AircraftOrderGizmos.cs`, `AircraftWeapons.cs`,
+`Systems/AssignedPlaces.cs`, and the game-free `Rules/AircraftOrderRules.cs` and the core's `Rules/ClearGroundRule.cs`. All figures are [A].
+
+- **One way home for every reason.** In order: the stand on this map; the stand at another colony; where it last took off from; the nearest colony.
+  Holding, scouting, escorts, airdrops and a round's first stop go through the same landing, so they reach the stand too.
+- **"Where it took off from" is a home of the player's when it has left one.** A landing in the field does not become its home.
+- **One that can hover** sets down on the spot, or the nearest clear ground within 25 cells. **One that cannot** takes the strip it left by, or, with a
+  stand, the clear strip that ends nearest it, then taxis. A blocked way down is planned again four times; then it holds and says so.
+- **A stand is paint** (one cell, no edifice, no materials), so everything rolls, walks and lands over it, and it may lie under a roof for one that taxis in. A roofed
+  stand is therefore no spot to set down on: one that can hover lands beside it and taxis in.
+- **Dry** is looked at every 250 ticks. Rounds in the hold that a gun takes count as not dry, since its crew loads them. An attack run or a drop is finished
+  first. One sent up empty never runs dry.
+- **A turn on the spot** takes 60 ticks and 30 for each cell of its longest side, and waits at its end while anyone stands on its new cells.
+- **Differs from the design:** the switch reads "Come home when out of ammunition", as "dry" says nothing to most players. The button is one with a right-click, not a
+  left and a right one. The stand sits on the motor pool's menu, beside the depot bay.
+- **Still to come:** a raider's aircraft leaving when dry (AO6, `ao-s2`).
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X17: orders given from a desk on the data network.
 

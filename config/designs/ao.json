@@ -16,12 +16,14 @@
         "src/PhobosFramework.Vehicles/Flight/",
         "record: docs/development/aircraft-orders.md"
       ],
-      "go": "waits",
+      "go": {"date": "2026-12-24", "words": "I want you to go through, `ao-s1`, towards, `ao-s3`, sequentially, if need be."},
       "rows": [
         "AO3",
         "AO4",
         "AO5"
-      ]
+      ],
+      "tests": ["3120", "3121", "3122", "3123", "3124"],
+      "built": [{"mod": "PhobosFramework", "version": "0.891.0"}]
     },
     {
       "id": "ao-s2",
@@ -32,7 +34,7 @@
         "src/PhobosFramework.Vehicles/World/",
         "record: docs/development/aircraft-orders.md"
       ],
-      "go": "waits",
+      "go": {"date": "2026-12-24", "words": "I want you to go through, `ao-s1`, towards, `ao-s3`, sequentially, if need be."},
       "after": [
         "ao-s1"
       ],
@@ -49,7 +51,7 @@
         "src/PhobosFramework.Vehicles/Flight/",
         "record: docs/development/aircraft-orders.md"
       ],
-      "go": "waits",
+      "go": {"date": "2026-12-24", "words": "I want you to go through, `ao-s1`, towards, `ao-s3`, sequentially, if need be."},
       "after": [
         "ao-s1"
       ],

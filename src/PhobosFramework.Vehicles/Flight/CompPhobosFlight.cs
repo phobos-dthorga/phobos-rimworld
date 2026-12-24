@@ -196,7 +196,7 @@ public class CompProperties_PhobosFlight : VehicleCompProperties
 public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
 {
     /// <summary>Whether it still needs its tick (fault-read W11): in the air, or a raiders' aircraft unloading on the ground.</summary>
-    public bool WantsTicks => Vehicle.Spawned && (Airborne || raider != null || RotorsWantTicks);
+    public bool WantsTicks => Vehicle.Spawned && (Airborne || raider != null || RotorsWantTicks || GroundBusy);
 
     const float TicksPerSecond = 60f;
     const int JudgeEveryTicks = 60;
@@ -312,6 +312,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         ExposeRaider();
         ExposeDrop();
         ExposeRun();
+        ExposeHome();
         if (Scribe.mode == LoadSaveMode.PostLoadInit && departNodes is { Count: 0 }) departNodes = null;
     }
 
@@ -325,7 +326,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         {
             // A raiders' aircraft loaded on the ground, its raiders stepping out: it goes on thinking (Framework 0.157.0); and one with its
             // engines running turns its rotors (Framework 0.173.0).
-            if (raider != null || RotorsWantTicks) StartTicking();
+            if (raider != null || RotorsWantTicks || GroundBusy) StartTicking();
             return;
         }
         // An aircraft spawned in the air: after a load (Transform's turn is not saved) or on the map it was on. Never from anywhere else.
@@ -355,6 +356,8 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         // Fault-read F2 (Framework 0.163.0): taken off the map in the air by anything but its own hand-over (a caravan formed with it, the map
         // removed), it is put back in the ground state, its people off the lines and aboard, so it never comes back "airborne" at old points.
         if (state != FlightState.Ground) Grounded();
+        // Framework 0.891.0: and off the map on the ground, a turn or a taxi under way is over.
+        EndGroundWork();
     }
 
     /// <summary>Back to the ground state with nothing under way: no target, landing, circle, roll, journey or raid.</summary>
@@ -365,6 +368,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         raider = null;
         drop = null;
         EndRun(RunEnd.Quiet);
+        homeBound = false;
         StopTicking();
     }
 
@@ -521,6 +525,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
     void BeginTakeOff()
     {
         VehiclePawn v = Vehicle;
+        NoteLeft(v);
         v.vehiclePather.StopDead();
         Vector3 centre = v.TrueCenter();
         x = centre.x;
@@ -565,6 +570,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
                 new("cells", cells), new("kg", MassKgNow()), new("maxTakeoffKg", Props.maxTakeoffKilograms),
             });
         }
+        NoteLeft(v);
         v.vehiclePather.StopDead();
         Vector3 centre = v.TrueCenter();
         x = rollFromX = centre.x;
@@ -614,6 +620,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         {
             return;
         }
+        homeBound = false;
         // Framework 0.876.0 (AR12): a journey ends an attack run.
         EndRun(RunEnd.Order);
         if (OnLaidDrop) EndDrop("PhobosAirdrop_MsgPassCalledOff");
@@ -665,6 +672,8 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
     /// <summary>A new order on the map ends a departure under way, and says so.</summary>
     void CancelDeparture()
     {
+        // Framework 0.891.0: and a way home, for the same reason.
+        homeBound = false;
         // Framework 0.876.0 (AR12): any other order ends an attack run.
         if (run != null) EndRun(RunEnd.Order);
         // Framework 0.879.0: and a drop pass laid on the placer, which steers her until it is over.
@@ -708,6 +717,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         // Framework 0.288.0: a drop cut short by the edge ends here; what did not go stays aboard for home.
         EndDrop(null);
         EndRun(RunEnd.Quiet);
+        homeBound = false;
         ResetToGround();
         StopTicking();
         Seen.Note("aircraft.flight-departed", v);
@@ -992,10 +1002,12 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
                 if ((now + v.thingIDNumber) % RaiderThinkTicks == 0) RaiderThink();
                 return;
             }
-            // Framework 0.173.0: on the ground, the rotors turn while the engines run and run down after.
-            if (v.Spawned && RotorsWantTicks)
+            // Framework 0.173.0: on the ground, the rotors turn while the engines run and run down after. Framework 0.891.0: a turn on the
+            // spot or a taxi of ours under way.
+            if (v.Spawned && (RotorsWantTicks || GroundBusy))
             {
                 RotorStep();
+                if (GroundBusy) GroundStep(now);
                 return;
             }
             StopTicking();
@@ -1071,6 +1083,9 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         if (drop != null && v.Spawned && Airborne) DropStep(dt);
         // Framework 0.876.0: once a second with a run ordered, her fuel, and her turn on a run several fly.
         if (run != null && v.Spawned && Airborne && (now + v.thingIDNumber) % AttackRunFigures.LookEveryTicks == 0) RunLook();
+        // Framework 0.891.0: a way home that came to nothing is tried again; and, on a rare tick, whether her guns have run dry.
+        if (homeBound && v.Spawned && Airborne && (now + v.thingIDNumber) % JudgeEveryTicks == 0) HomeLook();
+        if (v.Spawned && Airborne && (now + v.thingIDNumber) % DryLookTicks == DryLookOffset) DryLook();
         if (raider != null && v.Spawned && Airborne && (now + v.thingIDNumber) % RaiderThinkTicks == 0) RaiderThink();
         // Framework 0.161.0: a load to lift or set down from a hover.
         if (v.Spawned && Airborne && (now + v.thingIDNumber) % RaiderThinkTicks == 15) v.GetComp<CompPhobosSling>()?.FlightThink(this);
@@ -1456,6 +1471,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         if (state == FlightState.ComingDown) return;
         VehiclePawn v = Vehicle;
         EndRun(RunEnd.Quiet);
+        homeBound = false;
         if (!HasTarget && speed > 0f)
         {
             // Framework 0.153.0: circling, it has no point ahead; it glides on along its course while it comes down.
@@ -1637,6 +1653,8 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
     {
         if (raider != null || v.Faction != Faction.OfPlayer || !v.Spawned) return;
         if (v.vehiclePather.Moving) v.vehiclePather.StopDead();
+        // Framework 0.891.0: come home and down short of its stand, it taxis there first and shuts down on it.
+        if (HomeAndDown(v)) return;
         if (!v.Drafted) return;
         v.ignition.Drafted = false;
         if (v.Drafted)
@@ -1668,7 +1686,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         v.vehiclePather.ResetToCurrentPosition();
         v.DrawTracker.tweener.ResetTweenedPosToRoot();
         // A raiders' aircraft goes on thinking on the ground (Framework 0.157.0); rotors still turning run down first (Framework 0.173.0).
-        if (raider == null && !RotorsWantTicks) StopTicking();
+        if (!WantsTicks) StopTicking();
         // Framework 0.161.0: down with a load still on the hook (its release off when it came down): set down beside it.
         v.GetComp<CompPhobosSling>()?.OnFlightLanded();
     }
@@ -1773,8 +1791,11 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
 
     public override string CompInspectStringExtra()
     {
-        if (!Airborne) return base.CompInspectStringExtra();
-        return RunInspect() is { } onRun ? FlightText.Inspect(this) + "\n" + onRun : FlightText.Inspect(this);
+        if (!Airborne) return GroundInspect() ?? base.CompInspectStringExtra();
+        string text = FlightText.Inspect(this);
+        if (RunInspect() is { } onRun) text += "\n" + onRun;
+        if (HomeInspect() is { } home) text += "\n" + home;
+        return text;
     }
 
     /// <summary>Draws its shadow on the ground beneath it while it is up.</summary>

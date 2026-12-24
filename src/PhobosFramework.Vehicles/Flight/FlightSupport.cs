@@ -156,20 +156,41 @@ public static class FlightRules
 
     /// <summary>The same, for an aircraft whose crew know the ground (a raid's, fault-read F8's split, Framework 0.163.0): unseen ground is no
     /// bar, but everything else is asked as of a chosen landing.</summary>
-    public static string? SpotRefusal(VehiclePawn vehicle, IntVec3 cell, Rot4 rot, bool forced, bool knowsGround)
+    public static string? SpotRefusal(VehiclePawn vehicle, IntVec3 cell, Rot4 rot, bool forced, bool knowsGround) =>
+        Says(SpotFaultAt(vehicle, cell, rot, forced, knowsGround));
+
+    /// <summary>
+    /// Why the vehicle could not stand on this cell facing this way on its wheels, as words, or null (Framework 0.891.0, AO4): as for a landing,
+    /// but a roof is no bar (it may turn or park in a hangar), nor is ground nobody sees, nor the band its flight keeps in from the map's edge.
+    /// </summary>
+    public static string? StandRefusal(VehiclePawn vehicle, IntVec3 cell, Rot4 rot)
     {
         Map map = vehicle.Map;
-        if (map == null || !cell.IsValid) return "PhobosFlight_SpotEdge".Translate().Resolve();
+        if (map == null || !cell.IsValid) return Says(SpotFault.Edge);
+        VehiclePositionManager claims = map.GetDetachedMapComponent<VehiclePositionManager>();
+        foreach (IntVec3 c in vehicle.VehicleRect(cell, rot))
+        {
+            SpotFault fault = CellFault(vehicle, map, claims, c, forced: false, needsFloor: false, knowsGround: true, roofed: true);
+            if (fault != SpotFault.None) return Says(fault);
+        }
+        return null;
+    }
+
+    static SpotFault SpotFaultAt(VehiclePawn vehicle, IntVec3 cell, Rot4 rot, bool forced, bool knowsGround)
+    {
+        Map map = vehicle.Map;
+        if (map == null || !cell.IsValid) return SpotFault.Edge;
         // Fault-read F4 (Framework 0.163.0): a chosen spot's centre must be where its flight can bring it, inside the edge band. Not asked of a
         // forced landing, which comes down where its held-in centre already is (its cell's centre may round half a cell outward).
-        if (!forced && !InsideEdge(vehicle, map, cell, rot)) return "PhobosFlight_SpotEdge".Translate().Resolve();
+        if (!forced && !InsideEdge(vehicle, map, cell, rot)) return SpotFault.Edge;
         VehiclePositionManager claims = map.GetDetachedMapComponent<VehiclePositionManager>();
         // Fault-read F10: Vehicle Framework's own rect (the game's is a row or column off for an even side facing south or west).
         foreach (IntVec3 c in vehicle.VehicleRect(cell, rot))
         {
-            if (CellRefusal(vehicle, map, claims, c, forced, needsFloor: false, knowsGround) is { } why) return why;
+            SpotFault fault = CellFault(vehicle, map, claims, c, forced, needsFloor: false, knowsGround);
+            if (fault != SpotFault.None) return fault;
         }
-        return null;
+        return SpotFault.None;
     }
 
     /// <summary>Whether the vehicle's centre, standing at this cell facing this way, lies inside the band its flight holds it in: half its
@@ -182,25 +203,72 @@ public static class FlightRules
         return c.x >= edge - 0.01f && c.x <= map.Size.x - edge + 0.01f && c.z >= edge - 0.01f && c.z <= map.Size.z - edge + 0.01f;
     }
 
-    /// <summary>Why one cell will not take the vehicle on the ground, as words finishing "it cannot land there:", or null.</summary>
-    static string? CellRefusal(VehiclePawn vehicle, Map map, VehiclePositionManager claims, IntVec3 c, bool forced, bool needsFloor, bool knowsGround = false)
+    /// <summary>What is wrong with a cell, before any words are made of it: a look over a whole map asks this of every cell.</summary>
+    enum SpotFault
     {
-        if (!c.InBounds(map)) return "PhobosFlight_SpotEdge".Translate().Resolve();
-        if (!forced && !knowsGround && c.Fogged(map)) return "PhobosFlight_SpotUnseen".Translate().Resolve();
-        if (c.Roofed(map)) return "PhobosFlight_SpotRoof".Translate().Resolve();
+        None, Edge, Unseen, Roof, Building, Vehicle, Obstructed, Ground, NoFloor,
+    }
+
+    /// <summary>A fault as words finishing "it cannot land there:", or null for none.</summary>
+    static string? Says(SpotFault fault) => fault switch
+    {
+        SpotFault.None => null,
+        SpotFault.Edge => "PhobosFlight_SpotEdge".Translate().Resolve(),
+        SpotFault.Unseen => "PhobosFlight_SpotUnseen".Translate().Resolve(),
+        SpotFault.Roof => "PhobosFlight_SpotRoof".Translate().Resolve(),
+        SpotFault.Building => "PhobosFlight_SpotBuilding".Translate().Resolve(),
+        SpotFault.Vehicle => "PhobosFlight_SpotVehicle".Translate().Resolve(),
+        SpotFault.Obstructed => "PhobosFlight_SpotObstructed".Translate().Resolve(),
+        SpotFault.NoFloor => "PhobosFlight_SpotNoFloor".Translate().Resolve(),
+        _ => "PhobosFlight_SpotGround".Translate().Resolve(),
+    };
+
+    /// <summary>Why one cell will not take the vehicle on the ground, or none.</summary>
+    static SpotFault CellFault(VehiclePawn vehicle, Map map, VehiclePositionManager claims, IntVec3 c, bool forced, bool needsFloor, bool knowsGround = false,
+        bool roofed = false)
+    {
+        if (!c.InBounds(map)) return SpotFault.Edge;
+        if (!forced && !knowsGround && c.Fogged(map)) return SpotFault.Unseen;
+        if (!roofed && c.Roofed(map)) return SpotFault.Roof;
         // Framework 0.171.1: a trap is a building a vehicle drives over, so it refuses an ordered landing but does not wreck a forced one,
         // which lands hard on it (and may set it off, as on the ground).
-        if (c.GetEdifice(map) is { } edifice && !(forced && edifice is Building_Trap)) return "PhobosFlight_SpotBuilding".Translate().Resolve();
-        if (claims.ClaimedBy(c) is { } other && other != vehicle) return "PhobosFlight_SpotVehicle".Translate().Resolve();
+        if (c.GetEdifice(map) is { } edifice && !(forced && edifice is Building_Trap)) return SpotFault.Building;
+        if (claims.ClaimedBy(c) is { } other && other != vehicle) return SpotFault.Vehicle;
         if (!c.Standable(vehicle, map))
         {
             // Fault-read F8 (Framework 0.163.0): trees, bushes or rubble refuse an ordered landing, said as such; they do not wreck a forced
             // one, which wrecks only on impassable or deep-water ground (and a building or another vehicle, above).
-            if (forced) return c.Walkable(map) ? null : "PhobosFlight_SpotGround".Translate().Resolve();
-            return c.Walkable(map) ? "PhobosFlight_SpotObstructed".Translate().Resolve() : "PhobosFlight_SpotGround".Translate().Resolve();
+            if (forced) return c.Walkable(map) ? SpotFault.None : SpotFault.Ground;
+            return c.Walkable(map) ? SpotFault.Obstructed : SpotFault.Ground;
         }
-        if (needsFloor && !c.GetTerrain(map).layerable) return "PhobosFlight_SpotNoFloor".Translate().Resolve();
-        return null;
+        if (needsFloor && !c.GetTerrain(map).layerable) return SpotFault.NoFloor;
+        return SpotFault.None;
+    }
+
+    /// <summary>
+    /// The clear strips on the vehicle's map for a roll of so many cells, nearest to a place first (Framework 0.891.0; AO2 and AO5): by where they
+    /// start, or with <paramref name="byEnd"/> by where they end. Every cell is looked at once as the first is asked for, so this is for an order,
+    /// never for each frame.
+    /// </summary>
+    public static IEnumerable<(IntVec3 Start, Rot4 Rot)> StripsNear(VehiclePawn vehicle, IntVec3 near, int cells, bool needsFloor, bool byEnd, Rot4 firstFacing)
+    {
+        Map map = vehicle.Map;
+        if (map == null || !near.InBounds(map)) yield break;
+        VehiclePositionManager claims = map.GetDetachedMapComponent<VehiclePositionManager>();
+        var ground = new ClearGround(map.Size.x, map.Size.z,
+            (x, z) => CellFault(vehicle, map, claims, new IntVec3(x, 0, z), forced: false, needsFloor) == SpotFault.None);
+        var body = new Reach[4];
+        for (int f = 0; f < 4; f++)
+        {
+            CellRect rect = vehicle.VehicleRect(IntVec3.Zero, new Rot4(f));
+            body[f] = new Reach(rect.minX, rect.minZ, rect.maxX, rect.maxZ);
+        }
+        foreach (StripPlace place in StripSearchRule.Nearest(ground, body, cells, near.x, near.z, byEnd, firstFacing.AsInt))
+        {
+            var start = new IntVec3(place.X, 0, place.Z);
+            var rot = new Rot4(place.Facing);
+            if (InsideEdge(vehicle, map, start, rot) && InsideEdge(vehicle, map, start + rot.FacingCell * cells, rot)) yield return (start, rot);
+        }
     }
 
     /// <summary>
@@ -236,10 +304,11 @@ public static class FlightRules
         VehiclePositionManager claims = map.GetDetachedMapComponent<VehiclePositionManager>();
         foreach (IntVec3 c in StripCells(vehicle, start, rot, cells))
         {
-            if (CellRefusal(vehicle, map, claims, c, forced: false, needsFloor) is { } why)
+            SpotFault fault = CellFault(vehicle, map, claims, c, forced: false, needsFloor);
+            if (fault != SpotFault.None)
             {
                 blockedAt = c;
-                return why;
+                return Says(fault);
             }
         }
         return null;
@@ -295,6 +364,7 @@ public static class FlightGizmos
             };
             if (flight.TakeOffRefusal() is { } refused) takeOff.Disable(refused);
             yield return takeOff;
+            foreach (Gizmo gizmo in AircraftOrderGizmos.OnGround(flight)) yield return gizmo;
             // Framework 0.876.0 (AR1): her run buttons are shown on the ground too, greyed with the reason.
             foreach (Gizmo gizmo in RunGizmos(flight)) yield return gizmo;
             yield break;
@@ -318,6 +388,7 @@ public static class FlightGizmos
         };
         if (flight.HoldRefusal() is { } holdRefused) hold.Disable(holdRefused);
         yield return hold;
+        foreach (Gizmo gizmo in AircraftOrderGizmos.InAir(flight)) yield return gizmo;
 
         // Framework 0.185.0 (EM29, the owner's "warn, then allow"): the engines cut in the air, and it falls. Its text says so plainly.
         var cut = new Command_Action

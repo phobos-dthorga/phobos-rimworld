@@ -452,8 +452,15 @@ public sealed class CompPhobosRound : VehicleComp
     /// an ally's town it gives everything aboard as it lands, or lands to trade (Framework 0.315.0).</summary>
     IArrivalAction ArrivalFor(RoundStop stop) =>
         stop.Town is { } town && stop.action == RoundStopAction.Gift ? new ArrivalAction_PhobosRoundGift(Vehicle, town)
-            : stop.Town == null && stop.OnMap ? new ArrivalAction_LandToCell(Vehicle, stop.parent!, stop.cell, stop.rot)
+            : stop.Town == null && stop.OnMap ? LandingAt(stop)
             : new ArrivalAction_LandToCaravan(Vehicle);
+
+    /// <summary>On a place's map: the spot picked; at the round's first stop, where it was planned from, its own stand if it has one there
+    /// (Framework 0.891.0, AO5).</summary>
+    IArrivalAction LandingAt(RoundStop stop) =>
+        stops.Count > 0 && stop == stops[0] && AircraftStands.Of(Vehicle, stop.parent!.Map) != null
+            ? ReturnFlight.Landing(Vehicle, stop.parent, stop.cell, stop.rot)
+            : new ArrivalAction_LandToCell(Vehicle, stop.parent!, stop.cell, stop.rot);
 
     void Fly(int next, VehicleCaravan? caravan)
     {
