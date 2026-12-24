@@ -30,4 +30,19 @@
 
   <!-- Beside a launcher it could be loaded into (0.885.0). -->
   <PhobosUpgradeQueue_NotReady>the {THING} still has upgrades in its queue ({COUNT}): finish them, or take them out</PhobosUpgradeQueue_NotReady>
+
+  <!-- A vehicle's queue (0.886.0). -->
+  <PhobosUpgradeQueue_WindowTitle>Upgrade queue: {THING}</PhobosUpgradeQueue_WindowTitle>
+  <PhobosUpgradeQueue_Empty>Nothing is in the queue.</PhobosUpgradeQueue_Empty>
+  <PhobosUpgradeQueue_Gizmo>Upgrade queue ({COUNT})</PhobosUpgradeQueue_Gizmo>
+  <PhobosUpgradeQueue_GizmoDesc>Shows the upgrades queued for this vehicle: change their order, take one out, or hold them.</PhobosUpgradeQueue_GizmoDesc>
+  <PhobosUpgradeQueue_AddTip>Adds this to the vehicle's queue. It starts once the work before it is done.</PhobosUpgradeQueue_AddTip>
+  <PhobosUpgradeQueue_WaitHome>Waits for the vehicle to be at home.</PhobosUpgradeQueue_WaitHome>
+  <PhobosUpgradeQueue_WaitParked>Waits for the vehicle to stand free: undrafted, with nobody aboard, nothing hooked to it and no work of its own.</PhobosUpgradeQueue_WaitParked>
+  <PhobosUpgradeQueue_WaitEnemies>Waits for the enemies here to be gone.</PhobosUpgradeQueue_WaitEnemies>
+  <PhobosUpgradeQueue_WaitOther>Cannot be fitted to this vehicle as it now is.</PhobosUpgradeQueue_WaitOther>
+  <PhobosUpgradeQueue_VehicleStarts>{VEHICLE}: next in its queue, {UPGRADE}. It stays parked until the work is done.</PhobosUpgradeQueue_VehicleStarts>
+  <PhobosUpgradeQueue_Bringing>Still to be brought: {MATERIALS}.</PhobosUpgradeQueue_Bringing>
+  <PhobosUpgradeQueue_Progress>{DONE} done.</PhobosUpgradeQueue_Progress>
+  <PhobosUpgradeQueue_CalledOffHeld>{THING}: {UPGRADE} called off. The rest of its queue is held until you press Release.</PhobosUpgradeQueue_CalledOffHeld>
 </LanguageData>

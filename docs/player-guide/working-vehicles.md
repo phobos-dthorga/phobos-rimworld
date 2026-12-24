@@ -99,6 +99,12 @@ three, the survey truck's six (geophone array to groundwater), and the generator
 
 - **Fit them in Vehicle Framework's Upgrades tab.** A truck's own upgrades are on the left, its armour kits on the right; a tree too
   tall for the tab scrolls. Each shows on the vehicle's picture.
+- **Queue several**, on any vehicle with that tab. **Upgrade** starts the first; on the others the button reads **Add to queue**, and each
+  shows its place. One that waits for research or for another upgrade can be queued too.
+- **The queue starts the next only while the vehicle is parked at home**: undrafted, empty, nothing hooked to it, no enemies about, and
+  its materials in stock. It cannot be driven while an upgrade is being fitted.
+- **Upgrade queue** on the vehicle opens the list: change the order, take one out, or press **Hold**. **Cancel** in the tab holds the
+  rest too, until you press **Release**.
 - **They cost what D'thorga Framework's fittings do**: several hours' work and steel and components, more on a heavier vehicle. The
   settings *Time to fit and tune* and *Materials to fit and tune* scale both.
 

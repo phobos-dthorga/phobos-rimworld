@@ -4,6 +4,28 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.886.0] - 2026-12-24 - Draft
+
+A vehicle's upgrades can be queued (slice uq-s3; docs/development/upgrade-queues.md, UQ11 and UQ12). The words are agent-authored. No setting is
+added, removed or given a new default.
+
+### Added
+
+- **Queue upgrades on any vehicle with an Upgrades tab**, other authors' vehicles too. While one is being fitted, or when one has to wait, the
+  Upgrade button reads **Add to queue**. Each queued upgrade shows its place on its picture.
+- **The queue starts the next only while the vehicle is parked at home**: undrafted, with nobody aboard, nothing hooked to it, no enemies about, and
+  everything for the upgrade in stock. Nobody is turned out of a vehicle in use.
+- **Upgrade queue**, a button on the vehicle while it has one, opens the list: change the order, take one out, or press **Hold**.
+
+### Changed
+
+- **An upgrade that waits for research, or for another upgrade first, can be queued** instead of being refused. The message still names what it waits for.
+- **Cancel on the upgrade being fitted holds the rest of the queue**, so the next does not start at once.
+
+### Save compatibility
+
+- Safe to update mid-game. An upgrade already under way joins its vehicle's queue as the first.
+
 ## [0.885.0] - 2026-12-24 - Draft
 
 A satellite is not loaded for launch while upgrades are still in its queue (slice uq-s2; docs/development/upgrade-queues.md, UQ10). The words are

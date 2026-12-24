@@ -99,6 +99,8 @@ public abstract class UpgradeQueue : IUpgradeWork
     protected abstract bool Workable { get; }
     /// <summary>Whether a job short of materials may be taken up to stand ready for them. Not on a vehicle, which could not be driven meanwhile.</summary>
     protected virtual bool Stands => true;
+    /// <summary>Whether a job called off by the host's own button holds the rest (0.886.0): where a start turns people out, so a cancel is not answered by the next job.</summary>
+    protected virtual bool HoldsWhenCalledOff => false;
     protected abstract void Start(UpgradeJob job);
     /// <summary>Stops the job under way for another to go first, keeping in it what can be kept.</summary>
     protected abstract void PutAside(UpgradeJob job);
@@ -251,7 +253,16 @@ public abstract class UpgradeQueue : IUpgradeWork
         if (under is { } now && Find(now.key) == null) jobs.Insert(0, new UpgradeJob { key = now.key, remove = now.remove });
         else if (under is { } same && Find(same.key) is { } known) known.remove = same.remove;
         // Under way at the last look, and nothing is now: done (dropped below), or called off.
-        if (under == null && last != null && Find(last) is { } gone && Judge(gone).Wait != UpgradeWait.Done) Drop(gone);
+        if (under == null && last != null && Find(last) is { } gone && Judge(gone).Wait != UpgradeWait.Done)
+        {
+            Drop(gone);
+            if (HoldsWhenCalledOff && !held && jobs.Count > 0)
+            {
+                held = true;
+                Messages.Message("PhobosUpgradeQueue_CalledOffHeld".Translate(Thing.LabelShortCap.Named("THING"), LabelOf(gone).Named("UPGRADE")).Resolve(), Thing,
+                    MessageTypeDefOf.SilentInput, historical: false);
+            }
+        }
         for (int i = jobs.Count - 1; i >= 0; i--)
         {
             if (jobs[i].key == under?.key || Judge(jobs[i]).Wait != UpgradeWait.Done) continue;

@@ -75,7 +75,8 @@ class ReadOnceTests(unittest.TestCase):
         self.write(source(A, C3))
 
         def git(*args):
-            subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@example.org', '-c', 'commit.gpgsign=false',
+            # No file watcher: one that hangs leaves the test waiting for ever (24 Dec 2026).
+            subprocess.run(['git', '-c', 'core.fsmonitor=false', '-c', 'user.name=t', '-c', 'user.email=t@example.org', '-c', 'commit.gpgsign=false',
                             '-c', 'core.hooksPath=', *args], cwd=self.root, check=True, capture_output=True)
         git('init', '-q')
         git('add', '-A')

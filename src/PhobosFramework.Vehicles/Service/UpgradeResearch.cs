@@ -69,6 +69,8 @@ public static class UpgradeRefusalButtonPatch
         VehiclePawn? vehicle = VehicleOf(__instance);
         CompUpgradeTree? tree = vehicle?.CompUpgradeTree;
         if (tree == null || ___selectedNode == null || tree.NodeUnlocking == ___selectedNode) return true;
+        // Framework 0.886.0: with work before it, or something it waits for, it joins the vehicle's queue (docs/development/upgrade-queues.md, UQ11).
+        if (UpgradeTabQueue.Button(rect, vehicle!, tree, ___selectedNode)) return false;
         if (tree.NodeUnlocked(___selectedNode))
         {
             string? held = UpgradeAnyOf.RemovalRefusal(tree, ___selectedNode);

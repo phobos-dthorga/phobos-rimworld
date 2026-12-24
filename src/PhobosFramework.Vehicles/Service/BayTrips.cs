@@ -128,7 +128,7 @@ public static class BayTrips
     /// Whether the vehicle is in use, so no trip of ours may take it: anyone aboard, its engine on, moving, forbidden, burning, part of a
     /// caravan forming, towing or towed or waiting to be coupled, set up for work, or on another errand of ours.
     /// </summary>
-    public static bool Busy(VehiclePawn vehicle, CompPhobosBayTrip self)
+    public static bool Busy(VehiclePawn vehicle, CompPhobosBayTrip? self)
     {
         if (vehicle.Drafted || !VehicleMotion.AtRest(vehicle) || vehicle.AllPawnsAboard.Count > 0) return true;
         if (vehicle.IsForbidden(Faction.OfPlayer) || AttachedFires.OnFire(vehicle) || vehicle.GetLord() != null) return true;

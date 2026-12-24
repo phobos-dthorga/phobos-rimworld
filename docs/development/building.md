@@ -135,7 +135,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFarming` | 8 | 0 | 0 | 0 |
 | `PhobosFramework` | 68 | 12 | 1 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
-| `PhobosFramework.Vehicles` | 136 | 23 | 1 | 0 |
+| `PhobosFramework.Vehicles` | 138 | 23 | 1 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Rimefeller` | 1 | 0 | 0 | 0 |
@@ -161,7 +161,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 5 | 0 | 0 | 0 |
 
-329 patched methods named in attributes, 56 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+331 patched methods named in attributes, 56 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -295,7 +295,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework.Vehicles</code>: 136 patched methods, 23 by name</summary>
+<details><summary><code>PhobosFramework.Vehicles</code>: 138 patched methods, 23 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework.Vehicles/`) |
 | --- | --- | --- |
@@ -351,6 +351,8 @@ Every HarmonyPatch attribute was read.
 | `ITab_Vehicle_Upgrades.DrawButtons` | prefix | `Service/UpgradeResearch.cs` |
 | `ITab_Vehicle_Upgrades.DrawGrid` | prefix | `Presentation/UpgradeTabScroll.cs` |
 | `ITab_Vehicle_Upgrades.DrawPrerequisites` | postfix | `Service/UpgradeAnyOf.cs` |
+| `ITab_Vehicle_Upgrades.DrawUpgradeNodes` | postfix | `Service/UpgradeTabQueue.cs` |
+| `ITab_Vehicle_Upgrades.FillTab` | postfix | `Service/UpgradeTabQueue.cs` |
 | `JobDriver_RepairVehicle.WorkComplete` | postfix | `Service/Patches.cs` |
 | `JobGiver_GetFood.TryGiveJob` | postfix | `Visits/VisitReasons.cs` |
 | `JobGiver_GetRest.TryGiveJob` | postfix | `Cabins/DeckTents.cs`, `Camp/BunkSleep.cs`, `Visits/VisitReasons.cs` |

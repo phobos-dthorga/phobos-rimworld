@@ -1,6 +1,6 @@
 # Upgrade queues
 
-**Status (24 Dec 2026):** uq-s1 is built (Framework 0.884.0): the shared queue, buildings and items; uq-s2 (Framework 0.885.0, Radio 0.553.0): the launch waits for a satellite's queue. uq-s3 to uq-s5 have the owner's go and are being built.
+**Status (24 Dec 2026):** uq-s1 is built (Framework 0.884.0): the shared queue, buildings and items; uq-s2 (Framework 0.885.0, Radio 0.553.0): the launch waits for a satellite's queue; uq-s3 (Framework 0.886.0): vehicles' upgrade trees. uq-s4 and uq-s5 have the owner's go and are being built.
 
 The owner asked (24 Dec 2026): "I want for the ability to queue upgrades whether it's for our satellites, vehicles, buildings, etc. and perhaps too,
 it could work with our, 'One systems model for vehicles and buildings', as well which is only partially built."
@@ -41,7 +41,7 @@ only for the job under way; a satellite is not loaded for launch until its queue
 | UQ8 | **Materials for one job at a time** [A] | Only the job under way has goods brought. The list shows the total still needed | **Stops** a long queue tying up the steel | Low |
 | UQ9 | **A thing moved keeps its list** | Packed, carried or flown, what was brought for its jobs is put down; the list goes with it and starts again where it stands | **Changes** packing, which used to cancel the work | Low |
 | UQ10 | **Satellites wait for their list** [A] | Nobody loads a satellite with jobs left; the silo says so. A held list still counts: finish it or take the jobs out | **Stops** a launch without the camera that was ordered | Low |
-| UQ11 | **Vehicles start only parked** [O] | At home, undrafted, still and with nobody aboard. The player's own press on **Upgrade** starts at once, as Vehicle Framework has it | **Stops** a crew being turned out by the queue | Medium: it starts work by itself, so Hold and a message go with it |
+| UQ11 | **Vehicles start only parked** [O] | At home, undrafted, still and with nobody aboard. With nothing in the queue, the player's own press on **Upgrade** starts at once, as Vehicle Framework has it; with jobs in it, the press joins them. Vehicle Framework's **Cancel** holds the rest [A] | **Stops** a crew being turned out by the queue | Medium: it starts work by itself, so Hold and a message go with it |
 | UQ12 | **Any vehicle with a tree** | Our comp goes on every vehicle Def with an upgrade tree, other authors' too. It takes no part in their trees and starts work through Vehicle Framework's own call | **Lets** one habit serve every vehicle | Low |
 | UQ13 | **Fittings keep working together** [A] | Orders on different parts still run at once, their goods fetched together, as before. New: their order, and a **later** list for a second job on a busy part | **Lets** a part be stripped and refitted in one go | Low |
 | UQ14 | **One list for the colony** [O] | Every thing with jobs, its state, what each job waits for, the total materials; Hold, order and take out from there; a click goes to the thing | **Lets** a shortage be seen before it bites | Low |
