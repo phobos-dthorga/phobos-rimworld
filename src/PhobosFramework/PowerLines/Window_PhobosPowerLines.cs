@@ -53,7 +53,7 @@ public class Window_PhobosPowerLines : KitPanel
         if (readVersion == lines.Version && now >= readTick && now - readTick < WorldComponent_PhobosPowerLines.Step) return;
         (readTick, readVersion) = (now, lines.Version);
         runs = lines.Runs().OrderBy(static run => run.Fallen == 0).ThenBy(static run => run.Built).ThenByDescending(static run => run.Into).ToList();
-        asks = PowerTowns.ToAsk(lines).Select(town => (town, PowerTowns.LeavePrice(town, lines.Spans), PowerTowns.LeaveRefusal(lines, town))).ToList();
+        asks = PowerTowns.ToAsk(lines).Select(town => (town, PowerTowns.LeavePrice(town, lines.Works.All), PowerTowns.LeaveRefusal(lines, town))).ToList();
         List<PlanetTile> ends = lines.Transformers.Select(static one => one.Tile).Concat(lines.Spans.SelectMany(static span => new[] { span.a, span.b })).Distinct().ToList();
         buyers = Find.WorldObjects.Settlements.Where(town => PowerTowns.Buys(town) && PowerTowns.ContractOf(lines, town) == null)
             .Select(town => (town, ends.Select(end => WorldPlaces.TilesApart(end, town.Tile)).DefaultIfEmpty(float.PositiveInfinity).Min())).Where(static one => one.Item2 <= OfferTiles)
@@ -154,9 +154,10 @@ public class Window_PhobosPowerLines : KitPanel
     static float RunCard(WorldComponent_PhobosPowerLines lines, PowerRun run, float width, float y)
     {
         bool carries = run.Into > 0f;
+        PowerLineWorks net = lines.NetOf(run.First);
         var tiles = new List<WorldLineTile>
         {
-            Laid(lines.Works.Texts, run, "PhobosLine_TileWireTip".Translate(WorldPlaces.DistanceText(run.Stretches.Count).Named("DISTANCE"), run.Ohms.ToString("N0").Named("OHMS"),
+            Laid(net.Texts, run, "PhobosLine_TileWireTip".Translate(WorldPlaces.DistanceText(run.Stretches.Count).Named("DISTANCE"), run.Ohms.ToString("N0").Named("OHMS"),
                 LineText.Watts((float)PowerLineRule.Carries(run.Ohms, PhobosPowerLineRulesDef.Current.volts)).Named("MOST")).Resolve()),
         };
         if (run.Built)
@@ -168,8 +169,8 @@ public class Window_PhobosPowerLines : KitPanel
             if (odd) tip += "\n\n" + "PhobosLine_TileLostOdd".Translate(LineText.Watts(run.Warms).Named("WARMS")).Resolve();
             tiles.Add(new WorldLineTile("PhobosLine_TileLost".Translate(), carries ? LineText.Watts(run.Lost) : "-", tip, odd ? PhobosWidgets.Caution : null));
         }
-        else tiles.Add(Needs(lines.Works.Texts, run));
-        return Run(lines.Works, run, carries ? ("PhobosLine_RunCarries".Translate(), PhobosWidgets.Good) : ("PhobosLine_RunIdle".Translate(), PhobosWidgets.Off), tiles, width, y);
+        else tiles.Add(Needs(net.Texts, run));
+        return Run(net, run, carries ? ("PhobosLine_RunCarries".Translate(), PhobosWidgets.Good) : ("PhobosLine_RunIdle".Translate(), PhobosWidgets.Off), tiles, width, y);
     }
 
     static float ContractCard(WorldComponent_PhobosPowerLines lines, PowerContract contract, float width, float y)

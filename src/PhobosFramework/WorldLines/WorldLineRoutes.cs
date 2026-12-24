@@ -24,10 +24,23 @@ public static class WorldLineRoutes
 
     public static bool CanCross(PhobosWorldLineDef line, PlanetTile tile) => WorldPlaces.OnSurface(tile) && Find.WorldGrid[tile] is { } ground && line.ground.Allows(ground);
 
+    /// <summary>Whether a tile lies under water: the sea, or a lake.</summary>
+    public static bool Water(PlanetTile tile) => tile.Valid && Find.WorldGrid[tile] is { WaterCovered: true };
+
+    /// <summary>Whether a line may begin or end at a tile (Framework 0.895.0): where it may pass, and for one that lies in water also on the land beside it.</summary>
+    public static bool CanEnd(PhobosWorldLineDef line, PlanetTile tile)
+    {
+        if (CanCross(line, tile)) return true;
+        if (line.ground.water != LineWater.Only || !WorldPlaces.OnSurface(tile) || Find.WorldGrid[tile] is not { } ground || ground.hilliness == Hilliness.Impassable) return false;
+        var beside = new List<PlanetTile>();
+        tile.Layer.GetTileNeighbors(tile, beside);
+        return beside.Exists(next => CanCross(line, next));
+    }
+
     /// <summary>The way for a kind of line from one tile to another, both among it, or null.</summary>
     public static List<PlanetTile>? Between(PhobosWorldLineDef line, PlanetTile from, PlanetTile to)
     {
-        if (!WorldPlaces.SameLayer(from, to) || !CanCross(line, to)) return null;
+        if (!WorldPlaces.SameLayer(from, to) || !CanEnd(line, to) || line.ground.water == LineWater.Only && !CanEnd(line, from)) return null;
         PlanetLayer layer = from.Layer;
         var beside = new List<PlanetTile>();
         IEnumerable<int> Beside(int id)
@@ -38,10 +51,12 @@ public static class WorldLineRoutes
         double Enter(int id)
         {
             var tile = new PlanetTile(id, layer);
-            return CanCross(line, tile) ? WorldLineRule.WorkFactor(Steepness(tile)) : double.PositiveInfinity;
+            return tile == to || CanCross(line, tile) ? WorldLineRule.WorkFactor(Steepness(tile)) : double.PositiveInfinity;
         }
         // The straight distance is a little more than the steps it takes at times: nine tenths of it never is.
         List<int>? way = TileRouteRule.Find(from.tileId, to.tileId, Beside, Enter, id => 0.9 * WorldPlaces.TilesApart(new PlanetTile(id, layer), to));
+        // From one beach straight to the next is no way through water.
+        if (line.ground.water == LineWater.Only && way is { Count: 2 } && !Water(from) && !Water(to)) return null;
         return way?.Select(id => new PlanetTile(id, layer)).ToList();
     }
 

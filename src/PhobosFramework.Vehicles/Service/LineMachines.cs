@@ -19,7 +19,20 @@ namespace Phobos.VehicleSystems;
 [StaticConstructorOnStartup]
 public static class LineMachines
 {
-    static LineMachines() => CaravanMachines.Register(Of);
+    static LineMachines()
+    {
+        CaravanMachines.Register(Of);
+        CaravanMachines.Crosses = Crosses;
+        CaravanMachines.AnyBoats = DefDatabase<VehicleDef>.AllDefsListForReading.Exists(static def => def.type is VehicleType.Sea or VehicleType.Universal);
+    }
+
+    /// <summary>A convoy goes where its every vehicle can: one boat keeps it to the water and the shore.</summary>
+    static (bool Sea, bool Land) Crosses(Caravan caravan)
+    {
+        if (caravan is not VehicleCaravan { VehiclesListForReading: { Count: > 0 } vehicles }) return (false, true);
+        return (vehicles.TrueForAll(static vehicle => vehicle.VehicleDef.type is VehicleType.Sea or VehicleType.Universal),
+            vehicles.TrueForAll(static vehicle => vehicle.VehicleDef.type != VehicleType.Sea));
+    }
 
     static IEnumerable<LineMachine> Of(Caravan caravan, bool atSea)
     {
@@ -39,6 +52,11 @@ public static class LineMachines
         else machine.Carry = (float)LineCrewRule.Carries(vehicle.GetStatValue(VehicleStatDefOf.MoveSpeed) * vehicle.WorldSpeedMultiplier, rules.walkingSpeed, rules.mostCarry);
         if (vehicle.GetStatValue(VehicleStatDefOf.CargoCapacity) < rules.leastCargoKilograms) machine.Carry = 1f;
         if (!atSea) machine.Dig = Digs(vehicle, rules);
+        else if (!hovers)
+        {
+            machine.Raise = rules.boatRaises;
+            if (vehicle.GetComp<CompPhobosSubmersible>() != null) machine.Dig = rules.submersibleDigs;
+        }
         machine.Idle = Idle(vehicle, rules, hovers);
         machine.Use = hours => Burn(vehicle, hours, flying: hovers);
         return machine;

@@ -383,7 +383,7 @@ public sealed class Window_RadioCalls : KitPanel
         x += KitRows.Pill(x, row.y + (row.height - KitRows.PillHeight) / 2f, LinkText.OutcomeLabel(outcome), RadioPathView.OutcomeColor(outcome)) + 8f;
         string through = call.Via is not { } via ? "" : onTheGo != null ? HandheldCalls.ThroughText(onTheGo, via)
             : "PhobosRadioGo_Through".Translate(via.LabelShort.Named("STATION")).Resolve();
-        string route = (link.Band?.ShortLabel ?? "") + (through.Length > 0 ? "  ·  " + through : "");
+        string route = (link.ByCable ? "PhobosRadioCable_Short".Translate().Resolve() : link.Band?.ShortLabel ?? "") + (through.Length > 0 ? "  ·  " + through : "");
         using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, KitColours.Quiet))
             Widgets.Label(new Rect(x, row.y, row.xMax - CallWidth - 12f - x, row.height), route.Truncate(row.xMax - CallWidth - 12f - x));
         string tip = FactionCallText.Call(link, home!.Tile);

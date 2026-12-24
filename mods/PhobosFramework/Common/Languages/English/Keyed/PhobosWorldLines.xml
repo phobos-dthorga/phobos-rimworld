@@ -10,6 +10,7 @@
   <PhobosLines_PlanDesc>Choose where it should go from here. The route is shown with what it takes before anything is decided. Then a caravan carrying the materials lays it.\n\nIt may end anywhere, to be carried on later. It follows what is there already for nothing.</PhobosLines_PlanDesc>
   <PhobosLines_Research>This wants research first: {PROJECT}.</PhobosLines_Research>
   <PhobosLines_NoGround>There is no ground here to lay it on.</PhobosLines_NoGround>
+  <PhobosLines_NoShore>This begins where land meets the sea, and there is no sea beside this tile.</PhobosLines_NoShore>
   <PhobosLines_NoRoute>It cannot be laid to there: ground it cannot cross lies between.</PhobosLines_NoRoute>
   <PhobosLines_LookAt>{TILES} tiles: {COST}</PhobosLines_LookAt>
   <PhobosLines_RouteTitle>{LINECAP}</PhobosLines_RouteTitle>
@@ -34,6 +35,8 @@
   <PhobosLines_NobodyBuilds>Nobody in the caravan can build.</PhobosLines_NobodyBuilds>
   <PhobosLines_Nothing>There is nothing left of this to do.</PhobosLines_Nothing>
   <PhobosLines_NothingHere>Nothing here wants seeing to.</PhobosLines_NothingHere>
+  <PhobosLines_NeedsBoat>What is left lies under water. A boat has to do it.</PhobosLines_NeedsBoat>
+  <PhobosLines_NeedsLandCrew>What is left lies on land. A caravan that travels by land has to do it.</PhobosLines_NeedsLandCrew>
   <PhobosLines_Short>The next tile takes {COST}, and the caravan carries less.</PhobosLines_Short>
   <PhobosLines_HeldUp>{CARAVAN} waits at the {LINE}: {REASON}</PhobosLines_HeldUp>
   <PhobosLines_NoWay>{CARAVAN} cannot get to where the {LINE} goes on, {PLACE}. The work stops here.</PhobosLines_NoWay>

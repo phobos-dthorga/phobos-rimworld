@@ -45,7 +45,7 @@ public static class PowerLineDangers
         var ends = new List<PlanetTile> { span.a, span.b };
         for (int i = 0; i < rules.firePoles; i++)
         {
-            if (!Rand.Chance(rules.firePoleChance) || ends.SelectMany(lines.TouchingAll).FirstOrDefault(static next => next.Live) is not { } next) break;
+            if (!Rand.Chance(rules.firePoleChance) || ends.SelectMany(lines.Works.TouchingAll).FirstOrDefault(static next => next.Live) is not { } next) break;
             next.down = true;
             burnt.Add(next);
             ends.Add(next.a);
@@ -91,7 +91,7 @@ public static class PowerLineDangers
     /// <summary>They hang a wire of their own on it. No people have more than one tap, and only a line that carries something is worth it.</summary>
     static bool Tap(WorldComponent_PhobosPowerLines lines, Settlement town, List<PowerSpan> near)
     {
-        if (lines.Spans.Any(span => span.tappedBy == town.Faction)
+        if (lines.Works.All.Any(span => span.tappedBy == town.Faction)
             || !near.Where(static span => span.Live && span.tappedBy == null && span.flow is { Flow: > 0 }).TryRandomElement(out PowerSpan chosen)) return false;
         (chosen.tappedBy, chosen.tapWatts) = (town.Faction, Rules.tapWatts.RandomInRange / 100 * 100);
         lines.Changed();
@@ -114,7 +114,7 @@ public static class PowerLineDangers
     // ---- For trying them ----
 
     static string Dev(WorldComponent_PhobosPowerLines lines, System.Func<WorldComponent_PhobosPowerLines, Settlement, List<PowerSpan>, bool> what, string done, string none) =>
-        Find.WorldObjects.Settlements.Where(WorldLineEnemies.Hostile).TryRandomElement(out Settlement town) && what(lines, town, lines.Spans.Where(static span => span.Live).ToList()) ? done : none;
+        Find.WorldObjects.Settlements.Where(WorldLineEnemies.Hostile).TryRandomElement(out Settlement town) && what(lines, town, lines.Works.All.Where(static span => span.Live).ToList()) ? done : none;
 
     internal static string DevCut(WorldComponent_PhobosPowerLines lines) => Dev(lines, Cut, "Cut.", "No enemy town, or no line away from your people.");
 
@@ -123,7 +123,7 @@ public static class PowerLineDangers
 
     internal static string DevBurn(WorldComponent_PhobosPowerLines lines)
     {
-        if (!lines.Spans.Where(static span => span.Live).TryRandomElement(out PowerSpan span)) return "No line stands.";
+        if (!lines.Works.All.Where(static span => span.Live).TryRandomElement(out PowerSpan span)) return "No line stands.";
         lines.Works.Fall(span, worst: true);
         return "Burning.";
     }

@@ -36,6 +36,7 @@ public static class PowerLineStartup
     static PowerLineStartup()
     {
         WorldLineNets.Register(static () => WorldComponent_PhobosPowerLines.Current?.Works);
+        WorldLineNets.Register(static () => WorldComponent_PhobosPowerLines.Current?.Cable);
         WorldLineStartup.GiveComp(static () => new WorldObjectCompProperties_PhobosPowerLines());
     }
 }

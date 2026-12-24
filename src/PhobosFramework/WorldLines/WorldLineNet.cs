@@ -101,7 +101,8 @@ public abstract class WorldLineNet<TStretch> : WorldLineWorks<TStretch>, IWorldL
     public override IEnumerable<TStretch> Stretches => stretches;
     public override List<LineJob> Jobs => jobs;
     public override WorldLineTexts Texts => Kind.Texts;
-    protected override LineWorkShares SharesOf(LineWorkKind kind) => Kind.SharesOf(kind);
+    protected override LineWorkShares SharesOf(LineWorkKind kind, bool atSea) => Kind.SharesOf(kind, atSea);
+    protected override bool AtSea(TStretch stretch) => Kind.AtSea(stretch.a, stretch.b);
     IEnumerable<WorldStretch> IWorldLineNet.AllStretches => stretches;
     public virtual IReadOnlyList<PhobosWorldLineMaterialDef> Materials => Kind.Materials;
 

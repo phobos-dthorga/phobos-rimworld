@@ -3,6 +3,7 @@ using System.Linq;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
+using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using Verse;
 
@@ -30,6 +31,7 @@ public static class WorldLineButtons
         };
         if (refusal != null) command.Disable(refusal);
         else if (!WorldPlaces.OnSurface(from)) command.Disable(texts.Of("NoGround"));
+        else if (net.Kind.ground.water == LineWater.Only && !WorldLineRoutes.CanEnd(net.Kind, from)) command.Disable(texts.Of("NoShore"));
         return command;
     }
 

@@ -32,6 +32,14 @@ public static class CaravanMachines
 {
     static readonly List<Func<Caravan, bool, IEnumerable<LineMachine>>> sources = new();
 
+    /// <summary>What a caravan can cross, sea and land, from whoever knows its boats (Framework 0.895.0; the vehicles part). Without one, every caravan keeps to land.</summary>
+    public static Func<Caravan, (bool Sea, bool Land)>? Crosses { get; set; }
+
+    /// <summary>Whether there is any boat in the game to lay something at sea with. Without one, nothing that lies only in water is spoken of.</summary>
+    public static bool AnyBoats { get; set; }
+
+    internal static (bool Sea, bool Land) CrossedBy(Caravan caravan) => Crosses?.Invoke(caravan) ?? (false, true);
+
     /// <summary>From now on this is asked which machines a caravan has for work along a line, on land or (true) at sea. Asked every 250 ticks while one works.</summary>
     public static void Register(Func<Caravan, bool, IEnumerable<LineMachine>> machines) => sources.Add(machines);
 

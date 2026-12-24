@@ -30,7 +30,7 @@ for it. [Back to the guide](README.md).
 | | |
 | --- | --- |
 | **Work for a tile** | 18 hours of one builder of middling skill: three of them do it in half a working day. Hills and mountains take longer |
-| **Where it cannot go** | Open water, and mountains nobody can cross |
+| **Where it cannot go** | Open water, unless by [undersea cable](#under-the-sea), and mountains nobody can cross |
 | **Forks** | A line may start from, join or cross another. Where wire is already there, nothing is paid twice |
 
 **Bring machines, and it goes sooner:**
@@ -68,6 +68,21 @@ for it. [Back to the guide](README.md).
 - **Twice the power loses about four times as much.** Twice the distance loses twice as much.
 - **No place is brought more than the wire can give it without losing more than half.** Over 10 tiles of steel that is 24,000 W, over 50 tiles about 4,900 W.
 - **If there is not enough for all**: towns that pay come first, then far places, then your own homes that take power. Among those of a kind, the nearer is served first.
+
+## Under the sea
+
+**An undersea power cable carries a line from one shore to another.** It needs boats, so another mod that brings some.
+
+1. **Bring a power line to a tile beside the sea**, on each side. The cable ends on those tiles, and the power goes on in it by itself.
+2. Select your home, or a caravan or boat, **at the sea or beside it**, and press **Plan an undersea power cable**. Click the other shore.
+3. **Send a boat with the materials**: 120 steel for each tile, and a component at every fourth. Press **Lay the planned undersea power cable**.
+
+- **A submersible makes it go much faster**: it digs the cable into the bed.
+- **It loses half as much as aluminium wire.** No storm wears it, nobody taps it, and no town minds it.
+- **It cannot cross sea ice or a lake.**
+- With **Enemies cut power lines** on, a hostile town within 3 tiles may haul it up, about once in 90 days. A boat with 30 steel and a component mends it.
+
+For calls and mail there is the [telephone cable](telephone-cables.md), with D'thorga Signals and Society.
 
 ## The transformer's three buttons
 

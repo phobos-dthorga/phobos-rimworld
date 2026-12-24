@@ -18,13 +18,11 @@ public class PhobosPowerWireDef : PhobosWorldLineMaterialDef
 
     public double OhmsPerTile => PowerLineRule.TileOhms(ohmsPerKilometre);
 
-    public static List<PhobosPowerWireDef> All => DefDatabase<PhobosPowerWireDef>.AllDefsListForReading.OrderBy(static wire => wire.order).ToList();
-
-    /// <summary>A wire is for power lines without saying so.</summary>
+    /// <summary>A wire is for power lines without saying so; one for the undersea cable names that as its line.</summary>
     public override void ResolveReferences()
     {
         base.ResolveReferences();
-        line = DefDatabase<PhobosWorldLineDef>.GetNamed(nameof(PowerLineDefOf.PhobosFramework_PowerLine));
+        line ??= DefDatabase<PhobosWorldLineDef>.GetNamed(nameof(PowerLineDefOf.PhobosFramework_PowerLine));
     }
 
     public override IEnumerable<string> ConfigErrors()
@@ -105,6 +103,7 @@ public class PhobosPowerLineRulesDef : PhobosRulesDef
 public static class PowerLineDefOf
 {
     public static PhobosWorldLineDef PhobosFramework_PowerLine = null!;
+    public static PhobosWorldLineDef PhobosFramework_PowerCable = null!;
     public static HistoryEventDef PhobosFramework_PowerLineCrossed = null!;
     public static HistoryEventDef PhobosFramework_PowerCutOff = null!;
     public static HistoryEventDef PhobosFramework_PowerSteady = null!;

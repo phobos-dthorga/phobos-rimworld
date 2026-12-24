@@ -35,6 +35,9 @@ public sealed record FactionDoctorLink(Faction Faction, Settlement Settlement, d
     /// <summary>The whole link as one hop on the air (Radio 0.173.0), or null where relays, microwave or satellites carry it: what may carry data.</summary>
     public LinkEvaluation? Direct { get; init; }
 
+    /// <summary>It goes along a telephone cable (Radio 0.555.0, <see cref="CableWays"/>): no radio carries it, so <see cref="Band"/> and <see cref="Our"/> are null.</summary>
+    public bool ByCable { get; init; }
+
     /// <summary>The satellites a call to a far town goes through (Radio 0.139.0), or null for every other way.</summary>
     public SatelliteWay? Way { get; init; }
 

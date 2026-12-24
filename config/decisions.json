@@ -100,6 +100,26 @@
    "why": "The design speaks of a far well. Water needs no other mod and no map of its own, so nobody has to live there; oil needs each oil mod to be read",
    "from": "docs/development/world-lines.md",
    "asked": "2026-12-24"
+  },
+  {
+   "id": "wl-cable-hut",
+   "question": "A telephone cable starts from any home that has a radio station, with nothing more to build. Should it end at a building of its own there?",
+   "options": [
+    {
+     "id": "no",
+     "label": "No, the station is enough",
+     "detail": "As now. The station's desk is where you call from anyway"
+    },
+    {
+     "id": "hut",
+     "label": "Yes, a cable hut",
+     "detail": "A small building with power, which a raid can wreck and a crew can mend. It needs a picture of its own"
+    }
+   ],
+   "lean": "no",
+   "why": "The hut would be true to life, and one more thing to lose in a raid; but the cable already has its cost in steel and crew time",
+   "from": "docs/development/world-lines.md",
+   "asked": "2026-12-24"
   }
  ]
 }

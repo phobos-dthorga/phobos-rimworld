@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A telephone cable across the world map (Radio 0.555.0; docs/development/world-lines.md, WL16 to WL18; the owner's card of 22 Dec 2026: "Both, one cable each"). It is buried on land and lies on the bed of
+       the sea, so one cable goes from a home to a town wherever either is. A buried repeater every fifth tile keeps the speech clear, as in real ones. Every price, time and chance is authored. -->
+  <Phobos.Framework.WorldLines.PhobosWorldLineDef>
+    <defName>PhobosRadio_TelephoneCable</defName>
+    <label>telephone cable</label>
+    <description>A cable that carries calls and mail, buried on land and laid on the bed of the sea.</description>
+    <texts>PhobosRadioCable_</texts>
+    <workerClass>Phobos.Radio.Services.TelephoneCableWorker</workerClass>
+    <researchPrerequisites><li>MicroelectronicsBasics</li></researchPrerequisites>
+    <!-- Thin, light and quickly ploughed in: less work than any other line. -->
+    <layHours>12</layHours>
+    <mendHours>6</mendHours>
+    <tendHours>1</tendHours>
+    <takeDownHours>8</takeDownHours>
+    <layShares><carry>0.3</carry><dig>0.6</dig><raise>0.1</raise></layShares>
+    <mendShares><carry>0.3</carry><dig>0.6</dig><raise>0.1</raise></mendShares>
+    <takeDownShares><carry>0.3</carry><dig>0.6</dig><raise>0.1</raise></takeDownShares>
+    <mendCost><Steel>10</Steel></mendCost>
+    <takeDownReturns>0.6</takeDownReturns>
+    <!-- No storm reaches it and nothing in it moves: it fails only when somebody digs it up. -->
+    <fallChancePerDay>0</fallChancePerDay>
+    <cutEveryDays>60</cutEveryDays>
+    <enemyTiles>3</enemyTiles>
+    <ground>
+      <water>Also</water>
+      <!-- No boat gets through ice, or onto a lake. -->
+      <neverIn><li>SeaIce</li><li>Lake</li></neverIn>
+    </ground>
+    <pictures>
+      <window>Phobos/Radio/UI/Cables/TelephoneCables</window>
+      <plan>Phobos/Radio/UI/Cables/PlanTelephoneCable</plan>
+      <lay>Phobos/Radio/UI/Cables/LayTelephoneCable</lay>
+      <mend>Phobos/Radio/UI/Cables/MendTelephoneCable</mend>
+      <takeDown>Phobos/Radio/UI/Cables/TakeUpTelephoneCable</takeDown>
+      <stop>Phobos/Radio/UI/Cables/StopTelephoneCable</stop>
+    </pictures>
+    <look>
+      <width>0.16</width>
+      <standing>(0.80, 0.62, 0.95, 0.95)</standing>
+    </look>
+  </Phobos.Framework.WorldLines.PhobosWorldLineDef>
+
+  <Phobos.Framework.WorldLines.PhobosWorldLineMaterialDef>
+    <defName>PhobosRadio_TelephoneCableArmoured</defName>
+    <label>armoured cable</label>
+    <description>A few wires under steel armour, with a repeater at every fifth tile.</description>
+    <line>PhobosRadio_TelephoneCable</line>
+    <cost><Steel>30</Steel></cost>
+    <partCost><ComponentIndustrial>1</ComponentIndustrial></partCost>
+    <partEvery>5</partEvery>
+  </Phobos.Framework.WorldLines.PhobosWorldLineMaterialDef>
+</Defs>

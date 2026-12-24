@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The undersea power cable (Framework 0.895.0; docs/development/world-lines.md, WL16 to WL18; the owner's card of 22 Dec 2026: "Both, one cable each"). It begins and ends on a tile beside the sea, where a
+       power line ends too: what flows knows no difference. Boats lay it. Every price, time and chance is authored; real cables this long carry direct current for the same reason they lose so little. -->
+  <Phobos.Framework.WorldLines.PhobosWorldLineDef>
+    <defName>PhobosFramework_PowerCable</defName>
+    <label>undersea power cable</label>
+    <description>A thick armoured cable on the bed of the sea, from one shore to another.</description>
+    <texts>PhobosCable_</texts>
+    <keptElsewhere>true</keptElsewhere>
+    <layHours>24</layHours>
+    <mendHours>12</mendHours>
+    <tendHours>1.5</tendHours>
+    <takeDownHours>16</takeDownHours>
+    <mendCost><Steel>30</Steel><ComponentIndustrial>1</ComponentIndustrial></mendCost>
+    <takeDownReturns>0.6</takeDownReturns>
+    <!-- No storm, no rain and no tree reaches it. Only somebody who hauls it up brings it down. -->
+    <fallChancePerDay>0</fallChancePerDay>
+    <cutEveryDays>90</cutEveryDays>
+    <enemyTiles>3</enemyTiles>
+    <ground>
+      <water>Only</water>
+      <!-- No boat gets through ice, or onto a lake. -->
+      <neverIn><li>SeaIce</li><li>Lake</li></neverIn>
+    </ground>
+    <pictures>
+      <plan>Phobos/Framework/UI/PowerLines/PlanPowerCable</plan>
+      <lay>Phobos/Framework/UI/PowerLines/LayPowerCable</lay>
+      <mend>Phobos/Framework/UI/PowerLines/MendPowerCable</mend>
+      <takeDown>Phobos/Framework/UI/PowerLines/TakeUpPowerCable</takeDown>
+      <stop>Phobos/Framework/UI/PowerLines/StopPowerCable</stop>
+    </pictures>
+    <look>
+      <width>0.2</width>
+      <standing>(0.99, 0.83, 0.35, 0.95)</standing>
+    </look>
+  </Phobos.Framework.WorldLines.PhobosWorldLineDef>
+
+  <Phobos.Framework.PowerLines.PhobosPowerWireDef>
+    <defName>PhobosFramework_PowerCableArmoured</defName>
+    <label>armoured cable</label>
+    <description>A heavy core under steel armour. It loses half as much as aluminium wire, and takes more metal than any line on land.</description>
+    <line>PhobosFramework_PowerCable</line>
+    <ohmsPerKilometre>1.4</ohmsPerKilometre>
+    <cost><Steel>120</Steel></cost>
+    <partCost><ComponentIndustrial>1</ComponentIndustrial></partCost>
+    <partEvery>4</partEvery>
+  </Phobos.Framework.PowerLines.PhobosPowerWireDef>
+</Defs>

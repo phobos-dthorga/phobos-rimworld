@@ -17,7 +17,8 @@ public static class FactionCallText
     {
         // Radio 0.252.0 (MC12): a satellite by its name only beyond Plain mode, where the name says nothing to a newcomer.
         bool plain = RadioMod.Settings.displayMode == DisplayMode.Plain;
-        string how = link.Band == null ? ""
+        string how = link.ByCable ? "PhobosRadioCable_How".Translate().Resolve()
+            : link.Band == null ? ""
             : link.Way is { Ground: { } ground } far ? plain
                 ? "PhobosRadioCall_HowGroundStationPlain".Translate(link.Band.label.Named("BAND"), ground.Label.Named("PLACE")).Resolve()
                 : "PhobosRadioCall_HowGroundStation".Translate(link.Band.label.Named("BAND"), far.Names.Named("SATELLITES"), ground.Label.Named("PLACE")).Resolve()

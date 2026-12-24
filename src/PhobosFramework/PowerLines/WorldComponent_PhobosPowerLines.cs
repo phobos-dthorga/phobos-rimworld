@@ -29,11 +29,21 @@ public sealed class WorldComponent_PhobosPowerLines : WorldComponent
     readonly Dictionary<PlanetTile, PowerPlace> places = new();
     List<WorldObject_PhobosPowerStation>? stations;
     bool changed = true;
+    PowerLineWorks cable;
+    [Unsaved] List<PowerSpan>? spans;
+    [Unsaved] Dictionary<PlanetTile, int>? nets;
 
-    public WorldComponent_PhobosPowerLines(World world) : base(world) => Works = new PowerLineWorks(this);
+    public WorldComponent_PhobosPowerLines(World world) : base(world) => (Works, cable) = (new PowerLineWorks(this), new PowerLineWorks(this, undersea: true));
 
     /// <summary>The lines themselves, and the caravans' work along them.</summary>
     public PowerLineWorks Works { get; }
+
+    /// <summary>The undersea power cable (Framework 0.895.0; docs/development/world-lines.md, WL16): a net of its own that boats lay. What flows knows no difference: a line that comes to the shore goes on in the cable
+    /// that begins there.</summary>
+    public PowerLineWorks Cable => cable;
+
+    /// <summary>The net a stretch belongs to.</summary>
+    public PowerLineWorks NetOf(PowerSpan span) => span.material?.line == cable.Kind ? cable : Works;
 
     static readonly KeptWorldPart<WorldComponent_PhobosPowerLines> kept = new();
 
@@ -41,10 +51,10 @@ public sealed class WorldComponent_PhobosPowerLines : WorldComponent
     public static WorldComponent_PhobosPowerLines? Current => kept.Get();
 
     /// <summary>Raised by one whenever a stretch, a job or a contract changes, for whatever keeps what it read.</summary>
-    public int Version => Works.Version;
+    public int Version => Works.Version + cable.Version;
 
-    public IReadOnlyList<PowerSpan> Spans => Works.All;
-    public List<LineJob> Jobs => Works.Jobs;
+    /// <summary>Every stretch, over land and under the sea.</summary>
+    public IReadOnlyList<PowerSpan> Spans => cable.All.Count == 0 ? Works.All : spans ??= Works.All.Concat(cable.All).ToList();
     public List<PowerLeave> Leaves => leaves;
     public List<PowerContract> Contracts => contracts;
     public IEnumerable<CompPhobosTransformer> Transformers => transformers;
@@ -52,7 +62,8 @@ public sealed class WorldComponent_PhobosPowerLines : WorldComponent
     /// <summary>What a place on the lines sends and gets now, or null for one no line touches.</summary>
     public PowerPlace? At(PlanetTile tile) => places.TryGetValue(tile, out PowerPlace? place) ? place : null;
 
-    public IEnumerable<PowerSpan> TouchingAll(PlanetTile tile) => Works.TouchingAll(tile);
+    /// <summary>What touches a tile, over land and under the sea.</summary>
+    public IEnumerable<PowerSpan> TouchingAll(PlanetTile tile) => Spans.Where(span => span.Touches(tile));
 
     /// <summary>The places that only make power (Framework 0.457.0).</summary>
     public List<WorldObject_PhobosPowerStation> Stations => stations ??= Find.WorldObjects.AllWorldObjects.OfType<WorldObject_PhobosPowerStation>().Where(static station => !station.Destroyed).ToList();
@@ -67,13 +78,19 @@ public sealed class WorldComponent_PhobosPowerLines : WorldComponent
     public static void RegisterLineUser(System.Func<bool> wants) => lineUsers.Add(wants);
 
     /// <summary>Whether standing wire joins two places (Framework 0.457.0, RP7). Power need not flow.</summary>
-    public bool Joined(PlanetTile a, PlanetTile b) => Works.Joined(a, b);
+    public bool Joined(PlanetTile a, PlanetTile b)
+    {
+        if (cable.All.Count == 0) return Works.Joined(a, b);
+        nets ??= WorldLineRule.Nets(Spans.Where(static span => span.Live).Select(static span => (span.a, span.b)));
+        return nets.TryGetValue(a, out int one) && nets.TryGetValue(b, out int other) && one == other;
+    }
 
     /// <summary>The years since anybody saw to the oldest stretch at a place that carries power now, and 0 where none does (Framework 0.457.0, RP8: an old line hums).</summary>
     public float YearsUntendedAt(PlanetTile tile)
     {
         float years = 0f;
-        foreach (PowerSpan span in Spans)
+        // Over land only: nothing hums under the sea.
+        foreach (PowerSpan span in Works.All)
             if (span.Touches(tile) && span.Live && span.flow is { Flow: > 0 }) years = Mathf.Max(years, span.YearsUntended);
         return years;
     }
@@ -84,7 +101,7 @@ public sealed class WorldComponent_PhobosPowerLines : WorldComponent
     public void Changed() => Works.Changed();
 
     /// <summary>The same, from the lines themselves.</summary>
-    internal void FlowChanged() => changed = true;
+    internal void FlowChanged() => (changed, spans, nets) = (true, null, null);
 
     /// <summary>A power place was founded, loaded or given up.</summary>
     public void StationsChanged()
@@ -112,6 +129,7 @@ public sealed class WorldComponent_PhobosPowerLines : WorldComponent
         int now = Find.TickManager.TicksGame;
         if (now % Step != 0 || contracts.Count == 0 && !InUse) return;
         Works.AdvanceAll();
+        cable.AdvanceAll();
         foreach (CompPhobosTransformer transformer in transformers)
             if (transformer.LookAtBatteries()) changed = true;
         bool hour = now % GenDate.TicksPerHour == 0;
@@ -119,6 +137,7 @@ public sealed class WorldComponent_PhobosPowerLines : WorldComponent
         {
             Works.Wear();
             PowerLineDangers.Day(this);
+            WorldLineEnemies.Day(cable);
         }
         if (changed || hour) Settle();
         if (hour) PowerTowns.Hour(this);
@@ -202,6 +221,7 @@ public sealed class WorldComponent_PhobosPowerLines : WorldComponent
                 ? (float)(served.Gets * contract.watts / served.Wants) : 0f;
         Works.Settled();
         Note(feeders);
+        NoteCable();
     }
 
     static float Share(List<FlowFeeder> feeders, CompPhobosTransformer sender, Dictionary<PlanetTile, int> number) =>
@@ -216,16 +236,30 @@ public sealed class WorldComponent_PhobosPowerLines : WorldComponent
             new[] { new KeyValuePair<string, double>("sent", sent), new KeyValuePair<string, double>("arrives", gets) });
     }
 
+    /// <summary>Power crosses the sea: what goes in at one shore, and what is lost under water.</summary>
+    void NoteCable()
+    {
+        if (cable.All.Count == 0 || !cable.All.Any(static span => span.flow is { Flow: > 0 })) return;
+        double into = cable.All.Max(static span => span.flow?.Flow ?? 0), lost = cable.All.Sum(static span => span.flow?.Lost ?? 0);
+        bool held = lost >= 0 && lost <= into;
+        if (!Seen.WantsResult("framework.power-cable.carries", held)) return;
+        Seen.Result("framework.power-cable.carries", held, null, into.ToString("0") + " W into the sea, " + lost.ToString("0") + " W lost under it, over "
+            + cable.All.Count(static span => span.flow is { Flow: > 0 }) + " tiles", null, new[] { new KeyValuePair<string, double>("into", into), new KeyValuePair<string, double>("lost", lost) });
+    }
+
     // ---- For lists ----
 
     /// <summary>Every line as a list shows it.</summary>
-    public List<PowerRun> Runs() => Works.Runs().Select(static run => new PowerRun(run)).ToList();
+    public List<PowerRun> Runs() => Works.Runs().Concat(cable.Runs()).Select(static run => new PowerRun(run)).ToList();
 
     // ---- Saving ----
 
     public override void ExposeData()
     {
         Works.Expose();
+        // Nothing is written for a cable nobody has planned.
+        if (Scribe.mode != LoadSaveMode.Saving || cable.All.Count > 0 || cable.Jobs.Count > 0) Scribe_Deep.Look(ref cable, "PhobosPowerCable", this, true);
+        cable ??= new PowerLineWorks(this, undersea: true);
         Scribe_Collections.Look(ref leaves, "PhobosLineLeaves", LookMode.Deep);
         Scribe_Collections.Look(ref contracts, "PhobosLineContracts", LookMode.Deep);
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
@@ -233,6 +267,6 @@ public sealed class WorldComponent_PhobosPowerLines : WorldComponent
         contracts ??= new List<PowerContract>();
         leaves.RemoveAll(static leave => leave?.town == null);
         contracts.RemoveAll(static contract => contract?.town == null);
-        changed = true;
+        FlowChanged();
     }
 }

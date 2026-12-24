@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Items;
+using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
@@ -43,10 +44,10 @@ public abstract class WorldLineWorks<TStretch> where TStretch : class, IWorldStr
     public abstract WorldLineTexts Texts { get; }
 
     /// <summary>How the work divides into carrying, digging and raising.</summary>
-    protected virtual LineWorkShares SharesOf(LineWorkKind kind) => PhobosWorldLineRulesDef.Current.SharesOf(kind);
+    protected virtual LineWorkShares SharesOf(LineWorkKind kind, bool atSea) => atSea ? PhobosWorldLineRulesDef.Current.sea : PhobosWorldLineRulesDef.Current.SharesOf(kind);
 
-    /// <summary>Whether it is laid at sea, where boats and submersibles help and trucks do not.</summary>
-    protected virtual bool AtSea => false;
+    /// <summary>Whether a stretch is worked at from the water, where boats and submersibles do it and nobody on land can.</summary>
+    protected virtual bool AtSea(TStretch stretch) => false;
 
     /// <summary>A job began, ended or went on; for whatever keeps what it read.</summary>
     public virtual void Changed() { }
@@ -94,8 +95,12 @@ public abstract class WorldLineWorks<TStretch> where TStretch : class, IWorldStr
     public string? Refusal(Caravan caravan, LineWorkKind kind)
     {
         if (CaravanHands.BuildingPace(caravan) <= 0f) return Texts.Of("NobodyBuilds");
-        if (Next(caravan.Tile, kind, Find.TickManager.TicksGame) is not { } next) return Texts.Of(kind == LineWorkKind.Tend ? "NothingHere" : "Nothing");
-        return Short(caravan, kind, next.Stretch);
+        int now = Find.TickManager.TicksGame;
+        if (Next(caravan, kind, now) is { } next) return Short(caravan, kind, next.Stretch);
+        if (kind == LineWorkKind.Tend) return Texts.Of("NothingHere");
+        // What is left wants another kind of crew: a boat, or people ashore.
+        return Stretches.FirstOrDefault(stretch => Wants(kind, stretch, now)) is not { } left ? Texts.Of("Nothing")
+            : AtSea(left) ? Texts.Of("NeedsBoat") : Texts.Of("NeedsLandCrew");
     }
 
     // ---- What the player asks for ----
@@ -126,8 +131,14 @@ public abstract class WorldLineWorks<TStretch> where TStretch : class, IWorldStr
     public void UseMachines(LineJob job, bool use)
     {
         job.byHand = !use;
-        job.machines = use && job.caravan != null ? LineCrew.Of(job.caravan, SharesOf(job.kind), AtSea).Text() : null;
+        job.machines = use && job.caravan != null && Between(job) is { } stretch ? Crew(job, stretch).Text() : null;
         Changed();
+    }
+
+    LineCrew Crew(LineJob job, TStretch stretch)
+    {
+        bool atSea = AtSea(stretch);
+        return LineCrew.Of(job.caravan!, SharesOf(job.kind, atSea), atSea);
     }
 
     // ---- The work ----
@@ -139,8 +150,14 @@ public abstract class WorldLineWorks<TStretch> where TStretch : class, IWorldStr
     }
 
     /// <summary>The nearest stretch that wants this work and the end to work at it from: along the line from where the caravan stands, or else the nearest anywhere (never to go over another line).</summary>
-    (TStretch Stretch, PlanetTile Stand)? Next(PlanetTile from, LineWorkKind kind, int startedTick)
+    /// <para>Only what this caravan can get to: a boat works at sea and a crew on foot or in trucks on land (Framework 0.895.0).</para>
+    (TStretch Stretch, PlanetTile Stand)? Next(Caravan caravan, LineWorkKind kind, int startedTick)
     {
+        PlanetTile from = caravan.Tile;
+        (bool sea, bool land) = CaravanMachines.CrossedBy(caravan);
+        bool Suits(TStretch stretch) => Wants(kind, stretch, startedTick) && LineWaterRule.Reaches(AtSea(stretch), sea, land);
+        // A boat stays afloat where it can: from the shore only where it lies there already.
+        PlanetTile Stand(TStretch stretch, PlanetTile at) => at != from && AtSea(stretch) && !WorldLineRoutes.Water(at) ? Other(stretch, at) : at;
         List<TStretch> all = Stretches.ToList();
         var seen = new HashSet<PlanetTile> { from };
         var open = new Queue<PlanetTile>();
@@ -151,7 +168,7 @@ public abstract class WorldLineWorks<TStretch> where TStretch : class, IWorldStr
             foreach (TStretch stretch in all)
             {
                 if (stretch.A != at && stretch.B != at) continue;
-                if (Wants(kind, stretch, startedTick)) return (stretch, at);
+                if (Suits(stretch)) return (stretch, Stand(stretch, at));
                 if (seen.Add(Other(stretch, at))) open.Enqueue(Other(stretch, at));
             }
         }
@@ -160,12 +177,12 @@ public abstract class WorldLineWorks<TStretch> where TStretch : class, IWorldStr
         float best = float.PositiveInfinity;
         foreach (TStretch stretch in all)
         {
-            if (!Wants(kind, stretch, startedTick)) continue;
+            if (!Suits(stretch)) continue;
             foreach (PlanetTile end in new[] { stretch.A, stretch.B })
             {
                 float tiles = WorldPlaces.TilesApart(from, end);
                 if (tiles >= best) continue;
-                (nearest, best) = ((stretch, end), tiles);
+                (nearest, best) = ((stretch, Stand(stretch, end)), tiles);
             }
         }
         return nearest;
@@ -176,7 +193,7 @@ public abstract class WorldLineWorks<TStretch> where TStretch : class, IWorldStr
     {
         Caravan caravan = job.caravan!;
         (job.done, job.heldUp, job.stuck, job.stuckSteps) = (0f, null, null, 0);
-        if (Next(caravan.Tile, job.kind, job.startedTick) is not { } next)
+        if (Next(caravan, job.kind, job.startedTick) is not { } next)
         {
             End(job, Texts.Done(job.kind, caravan.LabelCap.Named("CARAVAN"), job.finished.Named("COUNT")), MessageTypeDefOf.TaskCompletion);
             return;
@@ -226,7 +243,7 @@ public abstract class WorldLineWorks<TStretch> where TStretch : class, IWorldStr
         }
         job.heldUp = null;
         float hours = Step / (float)GenDate.TicksPerHour;
-        LineCrew? crew = job.byHand ? null : LineCrew.Of(caravan, SharesOf(job.kind), AtSea);
+        LineCrew? crew = job.byHand ? null : Crew(job, stretch);
         job.machines = crew?.Text();
         job.done += pace * hours * (crew?.SpeedUp ?? 1f);
         crew?.Work(hours);

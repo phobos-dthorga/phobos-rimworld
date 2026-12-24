@@ -4,6 +4,28 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.895.0] - 2026-12-24 - Draft
+
+Cables under the sea (slice wl-s4; docs/development/world-lines.md, WL16 to WL18; the owner's go of 24 Dec 2026). The telephone cable comes with D'thorga
+Signals and Society 0.555.0. The figures and the words are agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **Undersea power cables: carry a power line from one shore to another**, with a mod that has boats. Bring a line to the shore on each side, plan the cable
+  between them, and send a boat with steel and components. It loses half as much power as aluminium wire over the same way, and no storm wears it.
+- **Submersibles dig a cable into the sea bed**, which makes the work much faster. A boat without one can still lay it.
+- **A truck convoy and a boat can lay the two halves of one line at once.** Each does only the part it can reach, and says so when the rest needs the other.
+- **Enemies may haul a cable up**, only with "Enemies cut power lines" on. A boat with some steel and a component mends it.
+
+### For modders
+
+- A kind of line says whether it goes into water: ground's new "water" is Never (as before), Also or Only ([the guide](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/modding/world-lines.md)).
+- The rules Def has "sea" shares of the work, "boatRaises" and "submersibleDigs". A Def written before this works as it did.
+
+### Save compatibility
+
+- Safe to update mid-game. Cables are saved apart from the power lines, so a save without any is as it was.
+
 ## [0.894.0] - 2026-12-24 - Draft
 
 Chemfuel and water by pipe between homes (slice wl-s3; docs/development/world-lines.md, WL13 to WL15; the owner's go of 24 Dec 2026). The figures and the

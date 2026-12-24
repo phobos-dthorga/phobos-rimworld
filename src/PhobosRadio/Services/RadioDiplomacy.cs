@@ -48,6 +48,8 @@ public static class RadioDiplomacy
         // Radio 0.138.0 (HP4): a hostile faction too, to parley, where the setting allows it.
         bool talks = FactionDoctors.Talks(faction);
         if (!talks && !RadioParley.Answers(faction)) return null;
+        // Radio 0.555.0 (WL18): a cable first, where one leads to them: as clear as a call can be, and nobody overhears it.
+        if (CableWays.Reach(map, faction) is { } cable) return cable;
         FactionDoctorLink? link = BestReach(map, faction, caller);
         // Radio 0.138.0 (HP1): an antenna carries one call at a time, so one somebody is on is passed over for the next best.
         if (link != null && RadioOnAir.Blocking(map, link, caller) != null)
@@ -201,7 +203,7 @@ public static class RadioDiplomacy
         if (favour) RadioFavours.Spend(faction);
         faction.lastTraderRequestTick = Find.TickManager.TicksGame;
         int arrive = Find.TickManager.TicksGame + TravelTicks(link.Settlement.Tile, map.Tile);
-        (int ambush, Faction? by) = Ambush(map);
+        (int ambush, Faction? by) = CableWays.Unheard(negotiator, link) ? (0, null) : Ambush(map);
         GameComponent_PhobosRadioDiplomacy.Current?.Order(new RadioTraderOrder(faction, map, kind, arrive, ambush, by, link.Settlement.LabelCap) { free = favour });
         return "PhobosRadioCall_TraderSent".Translate(faction.Name.Named("FACTION"), link.Settlement.LabelCap.Named("SETTLEMENT"),
             (arrive - Find.TickManager.TicksGame).ToStringTicksToPeriod().Named("TIME")).Resolve();

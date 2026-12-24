@@ -1,6 +1,6 @@
 # World lines: one kit for everything laid across the world map (22 Dec 2026)
 
-**Status:** slices 1 to 3 are built. Slice 1 (Framework 0.849.0) is the crews' half of the kit, with a caravan's machines helping; slice 2 (0.853.0) is the rest of it, open to other modders; slice 3 (0.894.0) is fuel and water lines. Slices 4 and 5 have the owner's go of 24 Dec 2026.
+**Status:** slices 1 to 4 are built. Slice 1 (Framework 0.849.0) is the crews' half of the kit, with a caravan's machines helping; slice 2 (0.853.0) is the rest of it, open to other modders; slice 3 (0.894.0) is fuel and water lines; slice 4 (0.895.0) is cables under the sea, for power and for calls. Slice 5 has the owner's go of 24 Dec 2026.
 
 **Where it came from:** the owner, 22 Dec 2026, after an Osprey caravan laid a power line across the map by itself ("very surprised and happy"), asked for three things:
 
@@ -114,15 +114,33 @@ The owner's go is of 24 Dec 2026, for slices 3 to 5: "I want you to go through, 
 
 **Cost in play:** nothing without a pipe. With one, a search from each pump that takes, once a game hour.
 
-## The next slices
-
-### Slice 4: undersea cables
+## Slice 4 as built: cables under the sea (Framework 0.895.0, Signals and Society 0.555.0)
 
 | Row | What |
 | --- | --- |
 | **WL16** | **Both power and calls from the start, one cable each** [O], card of 22 Dec 2026. Routes over water, laid by boats and submersibles, from a shore end on each side |
 | **WL17** | A boat carries and lays; a submersible digs the cable in and mends it, as real cables are buried by a plough or a remote vehicle near the shore [unverified]. The strategic submarine and the Seabed Crawler would have a use here |
 | **WL18** | Power by sea, and Signals and Society's calls by cable, which nobody can jam or listen to without going down to it |
+
+### What was chosen on the way [A]
+
+- **The kit learnt about water.** A line's `ground` says whether it goes into water: `Never`, `Also`, or `Only` with its ends on the beach. The rule is `LineWaterRule`, which knows no game.
+- **Each stretch is worked at from land or from the water.** One with water at either end wants a boat. A crew takes only what it can reach, so a truck convoy and a boat can lay the two halves of one cable at once.
+- **The power cable lies only in the sea.** It ends on a tile beside it, where a power line ends too, and what flows knows no difference. It is a second net beside the lines, saved apart, so an old save loads as it was.
+- **The telephone cable goes over land and sea alike.** A home or a town inland can have one with no second kind of line. It also works with no boats at all, over land.
+- **No storm wears either of them.** Only an enemy within 3 tiles brings one down, with the setting "Enemies cut power lines" on. There is no going over them.
+- **A home needs no building for a telephone cable**: its radio station is the end of it. A card asks whether it should have a hut of its own, `wl-cable-hut`.
+- **A call by cable is always the clearest**, costs the least goodwill, is never overheard and goes before every radio way. A hand-held talks to the station by radio first, so that call can still be overheard. No QSL card is earned: nobody was on the air.
+- **Data by cable goes at 64,000 bits a second**, one digital telephone channel. Mail, radar pictures and own post take it as they take wire.
+- **Nobody taps the power cable, and towns do not mind it.** It lies on the bed of the sea.
+- **Not in a lake or under sea ice**: Vehicle Framework's boats reach neither [C].
+- **A boat stands at the water's end of a landing**, and lays from the shore only where it lies there already.
+
+**The four questions.** *Rare things:* an enemy town by the shore. *Side by side:* the plan window has what arrives for 1,000, 5,000 and 20,000 W, and a call menu names the cable. *Lasting traces:* the cable on the map. *Tie-ins:* boats of any mod that Vehicle Framework runs; Submarines' boat digs.
+
+**Cost in play:** nothing without a cable. With one, which stretch touches which is kept until a stretch changes.
+
+## The next slices
 
 ### Slice 5: aircraft that fly the line, and crews that fetch
 

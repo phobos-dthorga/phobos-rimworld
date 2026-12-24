@@ -45,7 +45,9 @@
       "state": "firm",
       "go": {"date": "2026-12-24", "words": "I want you to go through, wl-s3, towards, wl-s5, sequentially, if need be. One after the other"},
       "after": ["wl-s2"],
-      "rows": ["WL16-WL18"]
+      "rows": ["WL16-WL18"],
+      "tests": ["3104", "3105", "3106"],
+      "built": [{"mod": "PhobosFramework", "version": "0.895.0"}, {"mod": "PhobosRadioFramework", "version": "0.555.0"}]
     },
     {
       "id": "wl-s5",

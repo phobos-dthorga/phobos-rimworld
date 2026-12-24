@@ -70,7 +70,7 @@ public class WorldLineLook
     public Material Choosing => choosingLine ??= MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.WorldOverlayTransparent, planned, WorldMaterials.DynamicObjectRenderQueue);
 }
 
-/// <summary>Where a kind of line may go. Never over open water, over mountains nobody can cross, or in space.</summary>
+/// <summary>Where a kind of line may go. Never over mountains nobody can cross, or in space; into water only where <see cref="water"/> says so.</summary>
 public class WorldLineGround
 {
     /// <summary>The steepest ground it is laid over.</summary>
@@ -79,8 +79,14 @@ public class WorldLineGround
     public List<BiomeDef> onlyIn = new();
     /// <summary>Never through these.</summary>
     public List<BiomeDef> neverIn = new();
+    /// <summary>Whether it goes through water (Framework 0.895.0): never, as well as over land, or only there, with its ends ashore.</summary>
+    public LineWater water = LineWater.Never;
 
-    public bool Allows(Tile ground) => ground.hilliness != Hilliness.Impassable && ground.hilliness <= steepest && !ground.WaterCovered
+    /// <summary>Whether it may pass through such a tile.</summary>
+    public bool Allows(Tile ground) => LineWaterRule.Passes(water, ground.WaterCovered) && Suits(ground);
+
+    /// <summary>Whether the country is of a kind it is laid in, water or not.</summary>
+    internal bool Suits(Tile ground) => ground.hilliness != Hilliness.Impassable && ground.hilliness <= steepest
         && (onlyIn.Count == 0 || onlyIn.Contains(ground.PrimaryBiome)) && !neverIn.Contains(ground.PrimaryBiome);
 }
 
@@ -133,8 +139,12 @@ public class PhobosWorldLineDef : Def
     /// <summary>Its texts: its own, and the kit's for the rest.</summary>
     public WorldLineTexts Texts => words ??= new WorldLineTexts(texts, () => label);
 
-    public LineWorkShares SharesOf(LineWorkKind kind) =>
-        kind switch { LineWorkKind.Lay => layShares, LineWorkKind.Mend => mendShares, LineWorkKind.Tend => tendShares, _ => takeDownShares } ?? PhobosWorldLineRulesDef.Current.SharesOf(kind);
+    /// <summary>How the work at a stretch divides. At sea it is <see cref="PhobosWorldLineRulesDef.sea"/>, whatever is laid.</summary>
+    public LineWorkShares SharesOf(LineWorkKind kind, bool atSea = false) => atSea ? PhobosWorldLineRulesDef.Current.sea
+        : kind switch { LineWorkKind.Lay => layShares, LineWorkKind.Mend => mendShares, LineWorkKind.Tend => tendShares, _ => takeDownShares } ?? PhobosWorldLineRulesDef.Current.SharesOf(kind);
+
+    /// <summary>Whether the stretch between two tiles is laid and mended from the water, by boats (Framework 0.895.0).</summary>
+    public bool AtSea(PlanetTile a, PlanetTile b) => ground.water != LineWater.Never && LineWaterRule.AtSea(WorldLineRoutes.Water(a), WorldLineRoutes.Water(b));
 
     /// <summary>The hours by hand between two tiles, by the steeper of them.</summary>
     public float HoursOf(LineWorkKind kind, PlanetTile a, PlanetTile b)

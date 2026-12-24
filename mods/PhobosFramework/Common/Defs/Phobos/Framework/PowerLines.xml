@@ -89,12 +89,16 @@
     <mend><carry>0.5</carry><dig>0.1</dig><raise>0.4</raise></mend>
     <tend><carry>0.9</carry><dig>0</dig><raise>0.1</raise></tend>
     <takeDown><carry>0.5</carry><dig>0</dig><raise>0.5</raise></takeDown>
+    <!-- Under the sea, whatever the work (Framework 0.895.0). Real cables are laid from a ship and ploughed into the bed near the shore, and mended with a remote vehicle. -->
+    <sea><carry>0.5</carry><dig>0.3</dig><raise>0.2</raise></sea>
     <walkingSpeed>4.6</walkingSpeed>
     <mostCarry>4</mostCarry>
     <leastCargoKilograms>100</leastCargoKilograms>
     <drillRigDigs>4</drillRigDigs>
     <toolArmDigs>5</toolArmDigs>
     <hoveringRaises>3</hoveringRaises>
+    <boatRaises>3</boatRaises>
+    <submersibleDigs>5</submersibleDigs>
     <mostTogether>8</mostTogether>
     <fuelKept>0.25</fuelKept>
     <stuckSteps>4</stuckSteps>

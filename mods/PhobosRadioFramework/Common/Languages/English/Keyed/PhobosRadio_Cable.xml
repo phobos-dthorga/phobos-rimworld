@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The telephone cable across the world map (Radio 0.555.0). What is not here is D'thorga Framework's PhobosWorldLines.xml. -->
+  <PhobosRadioCable_Open>Telephone cables</PhobosRadioCable_Open>
+  <PhobosRadioCable_OpenDesc>Every telephone cable of yours: where each goes, what state it is in, and what a planned one still takes.</PhobosRadioCable_OpenDesc>
+  <PhobosRadioCable_Plan>Plan a telephone cable</PhobosRadioCable_Plan>
+  <PhobosRadioCable_PlanDesc>Choose where a telephone cable should go from here: to a town, to another home of yours, or to a far radio or radar site. Calls and mail go along it. Nobody can jam it, and nobody can listen in.\n\nIt goes over land and through the sea. A caravan lays the part on land and a boat the part under water. The route is shown with what it takes before anything is decided.\n\nEach end of yours needs a radio station.</PhobosRadioCable_PlanDesc>
+  <PhobosRadioCable_NoRoute>No cable can be laid to there: ice, a lake or mountains that cannot be crossed lie between.</PhobosRadioCable_NoRoute>
+  <PhobosRadioCable_RouteTitle>A telephone cable</PhobosRadioCable_RouteTitle>
+  <PhobosRadioCable_WorkLayDesc>The caravan goes to the nearest planned piece it can reach and lays it, tile after tile, with the materials it carries. On land a machine that digs is worth the most; at sea it takes a boat, and a submersible digs the cable in.\n\nIt rests at night as it always does, and can be stopped and go on later.</PhobosRadioCable_WorkLayDesc>
+  <PhobosRadioCable_WasCut>People from {TOWN} ({FACTION}) have dug up your telephone cable {PLACE} and cut it. No call and no mail goes beyond there until it is mended.\n\nSend a caravan with {COST}, or a boat where it lies under water. Select it on the world map and choose "Mend the {LINE}". What keeps farther from them is left alone.</PhobosRadioCable_WasCut>
+
+  <PhobosRadioCable_TownAnswers>{TOWN} ({FACTION}) answers once the cable is whole.</PhobosRadioCable_TownAnswers>
+  <PhobosRadioCable_TownHostile>{TOWN} belongs to {FACTION}, your enemy: nobody there answers.</PhobosRadioCable_TownHostile>
+  <PhobosRadioCable_TownMute>{TOWN} ({FACTION}) has nobody who would answer.</PhobosRadioCable_TownMute>
+
+  <!-- How a call goes, in the menus of calls. -->
+  <PhobosRadioCable_How>by telephone cable, where nobody can listen</PhobosRadioCable_How>
+  <PhobosRadioCable_Short>Cable</PhobosRadioCable_Short>
+</LanguageData>

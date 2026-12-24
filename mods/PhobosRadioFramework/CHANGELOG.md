@@ -5,6 +5,23 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.555.0] - 2026-12-24 - Draft
+
+Calls by telephone cable (slice wl-s4; docs/development/world-lines.md, WL16 to WL18; the owner's go of 24 Dec 2026). It needs D'thorga Framework 0.895.0.
+The figures and the words are agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **Lay a telephone cable to a town and call it without a radio signal.** Nothing is misheard, nobody jams it, and no enemy overhears you. Plan it from a home
+  with a radio station, and send a caravan with steel; it needs Microelectronics.
+- **A trader you ask for by cable cannot be waylaid** by an enemy who heard you call. Call from the desk, as a hand-held is still heard on the way to it.
+- **It crosses the sea too**, with a mod that has boats: a boat lays that part, and a submersible digs it in.
+- **It carries mail, radar pictures and orders between your own places**, over 50 times as fast as a power line does.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.554.0] - 2026-12-24 - Draft
 
 Client states and Silence the Witnesses, on the owner's word of 24 Dec 2026 (CS15 in docs/development/client-states-wars-diplomacy.md). Nothing changes without that mod. The figures and the words are agent-authored. No setting is added, removed or given a new default.

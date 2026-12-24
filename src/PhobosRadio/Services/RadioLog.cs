@@ -516,6 +516,14 @@ public static class RadioQsl
     public static void Worked(FactionDoctorLink link, Pawn colonist, PlanetTile from, QslContact kind = QslContact.FirstContact)
     {
         Settlement settlement = link.Settlement;
+        if (link.ByCable)
+        {
+            // Radio 0.555.0: no radio was used, so no beam turns, no set of theirs was heard, and nobody sends a card.
+            TownOwners.Answered(settlement, colonist);
+            if (kind is QslContact.FirstContact or QslContact.FactionCall or QslContact.Neighbour) TownRadios.Chatted(settlement, colonist);
+            if (Seen.Wants("radio.cable-call", null, "talked")) Seen.Note("radio.cable-call", null, colonist.LabelShort + " with " + settlement.LabelCap, "talked");
+            return;
+        }
         // Radio 0.109.0 (slice F): every call with a settlement turns the colony's beams toward it, card or no card.
         RadioBeams.Heard(from, settlement.Tile, link.MarginDb);
         // Radio 0.139.0: and one through satellites takes its channels there.

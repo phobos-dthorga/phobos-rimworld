@@ -36,7 +36,7 @@ public static class PowerLineDebugActions
     public static void Finish()
     {
         if (WorldComponent_PhobosPowerLines.Current is not { } lines) return;
-        int count = lines.Works.DevFinish();
+        int count = lines.Works.DevFinish() + lines.Cable.DevFinish();
         lines.Settle();
         Say(count + " stretches stand.");
     }
@@ -45,7 +45,7 @@ public static class PowerLineDebugActions
     public static void Fall()
     {
         if (WorldComponent_PhobosPowerLines.Current is not { } lines) return;
-        if (lines.Spans.Where(static span => span.Live).TryRandomElement(out PowerSpan span)) lines.Works.Fall(span);
+        if (lines.Spans.Where(static span => span.Live).TryRandomElement(out PowerSpan span)) lines.NetOf(span).Fall(span);
         else Say("No line stands.");
     }
 
@@ -63,7 +63,7 @@ public static class PowerLineDebugActions
             Say("No town that would buy can be reached.");
             return;
         }
-        lines.Works.Plan(way, PhobosPowerWireDef.All[0]);
+        lines.Works.Plan(way, lines.Works.Materials[0]);
         PowerTowns.Agree(lines, town, PowerTowns.WantsWatts(town));
         lines.Works.DevFinish();
         lines.Settle();
@@ -114,7 +114,7 @@ public static class PowerLineDebugActions
             Say("No ground for one within 25 tiles.");
             return;
         }
-        if (WorldLineRoutes.Between(lines.Works.Kind, home.Tile, station.Tile) is { } way) lines.Works.Plan(way, PhobosPowerWireDef.All[0]);
+        if (WorldLineRoutes.Between(lines.Works.Kind, home.Tile, station.Tile) is { } way) lines.Works.Plan(way, lines.Works.Materials[0]);
         lines.Works.DevFinish();
         lines.Settle();
         CameraJumper.TryJumpAndSelect(station);

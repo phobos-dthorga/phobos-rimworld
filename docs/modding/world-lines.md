@@ -83,7 +83,7 @@ homes: copy it, rename it, build it, and see it in the game. Every example below
 | `tendAfterDays` | A tile seen to more lately than this is passed by | 5 |
 | `fallChancePerDay` | A new tile's chance of falling in a day, where a metre of rain falls in a year. Age, rain and trees make it more | 0: never |
 | `cutEveryDays`, `enemyTiles` | How often a hostile town so near cuts it, in days on average | 0: never; 5 tiles |
-| `ground` | `steepest` (`Flat`, `SmallHills`, `LargeHills`, `Mountainous`), and `onlyIn` and `neverIn`, lists of biomes | All land that can be crossed |
+| `ground` | `steepest` (`Flat`, `SmallHills`, `LargeHills`, `Mountainous`), and `onlyIn` and `neverIn`, lists of biomes. `water`: `Never`, `Also`, or `Only` with its ends ashore; a stretch in water wants a boat | All land that can be crossed |
 | `pictures` | Paths under `Textures` for the buttons: `window`, `plan`, `lay`, `mend`, `tend`, `takeDown`, `stop` | The power lines' |
 | `look` | On the world map: `texture` and `plannedTexture`, laid once along each tile; `width` beside its length; the colours `standing`, `fallen`, `leaving` and `planned` | As a power line |
 | `keptElsewhere` | True for a line your own world component keeps ([below](#keeping-the-line-yourself)) | False: the kit keeps, saves and shows it |
@@ -111,7 +111,7 @@ homes: copy it, rename it, build it, and see it in the game. Every example below
 - `cost` is for each tile.
 - **Give several, and the player chooses as the route is planned**, in their `order`. The one that comes first is shown under the mouse.
 - **Another mod can add one to your line, or to ours.** A wire for power lines is a `PhobosPowerWireDef`, which has `ohmsPerKilometre` as
-  well and needs no `<line>` ([power lines](../framework-modding.md#power-lines-across-the-world-map-framework-04550)).
+  well and needs no `<line>`, or `PhobosFramework_PowerCable` for the undersea cable ([power lines](../framework-modding.md#power-lines-across-the-world-map-framework-04550)).
 
 ## What it does
 

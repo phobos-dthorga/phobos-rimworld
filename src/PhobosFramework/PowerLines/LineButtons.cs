@@ -36,11 +36,13 @@ public class WorldObjectComp_PhobosPowerLines : WorldObjectComp
             yield break;
         }
         yield return LineButtons.Plan(lines, parent.Tile);
+        if (LineButtons.PlanCable(lines, parent.Tile) is { } cable) yield return cable;
         yield return LineButtons.Open();
     }
 
     public override string CompInspectStringExtra() =>
-        parent is Caravan caravan && WorldComponent_PhobosPowerLines.Current is { Jobs.Count: > 0 } lines && lines.Works.JobOf(caravan) is { } job ? lines.Works.JobText(job) : "";
+        parent is Caravan caravan && WorldComponent_PhobosPowerLines.Current is { } lines
+            ? lines.Works.JobOf(caravan) is { } job ? lines.Works.JobText(job) : lines.Cable.JobOf(caravan) is { } atSea ? lines.Cable.JobText(atSea) : "" : "";
 }
 
 /// <summary>The buttons of power lines. Presentation only: <see cref="PowerLineWorks"/> and <see cref="PowerTowns"/> decide.</summary>
@@ -56,6 +58,10 @@ public static class LineButtons
 
     public static Command_Action Plan(WorldComponent_PhobosPowerLines lines, PlanetTile from) => WorldLineButtons.Plan(lines.Works, from);
 
+    /// <summary>Plans an undersea cable (Framework 0.895.0): only at the sea or beside it, and where there are boats in the game to lay one. Anywhere else it would be one more grey button.</summary>
+    public static Command_Action? PlanCable(WorldComponent_PhobosPowerLines lines, PlanetTile from) =>
+        CaravanMachines.AnyBoats && WorldLineRoutes.CanEnd(lines.Cable.Kind, from) ? WorldLineButtons.Plan(lines.Cable, from) : null;
+
     /// <summary>Plan, greyed out, before any power place stands: it says what comes first (Framework 0.497.2).</summary>
     public static Command_Action PlanBeforeAny(WorldComponent_PhobosPowerLines lines, PlanetTile from) =>
         WorldLineButtons.Plan(lines.Works, from, PowerStationFounding.ResearchRefusal() ?? "PhobosLine_NoStationYet".Translate().Resolve());
@@ -63,7 +69,9 @@ public static class LineButtons
     public static IEnumerable<Gizmo> ForCaravan(WorldComponent_PhobosPowerLines lines, Caravan caravan)
     {
         foreach (Gizmo gizmo in WorldLineButtons.ForCaravan(lines.Works, caravan)) yield return gizmo;
+        foreach (Gizmo gizmo in WorldLineButtons.ForCaravan(lines.Cable, caravan)) yield return gizmo;
         yield return Plan(lines, caravan.Tile);
+        if (PlanCable(lines, caravan.Tile) is { } cable) yield return cable;
         yield return Open();
         if (Find.WorldObjects.SettlementAt(caravan.Tile) is not { } town) yield break;
         if (!PowerTowns.Buys(town))

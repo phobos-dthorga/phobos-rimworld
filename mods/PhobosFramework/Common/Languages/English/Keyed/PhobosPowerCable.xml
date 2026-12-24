@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The undersea power cable (Framework 0.895.0). What is not here is PhobosWorldLines.xml's. -->
+  <PhobosCable_Plan>Plan an undersea power cable</PhobosCable_Plan>
+  <PhobosCable_PlanDesc>Choose where a power cable should go from here, through the sea. It ends on a tile beside the sea, and a power line that comes to the same tile goes on in it.\n\nA boat with the materials lays it. A submersible with it digs it into the bed faster.</PhobosCable_PlanDesc>
+  <PhobosCable_NoRoute>No cable can be laid to there. It has to end on land beside the sea, with open water all the way between.</PhobosCable_NoRoute>
+  <PhobosCable_RouteTitle>An undersea power cable</PhobosCable_RouteTitle>
+  <PhobosCable_Route>From {FROM} to {TO}: {DISTANCE}, and {TILES} tiles of new cable. Three good builders in a boat lay it in about {DAYS} days of work, and the voyage is on top of that.</PhobosCable_Route>
+  <PhobosCable_Planned>{TILES} tiles of undersea power cable planned. Send a boat with the materials to lay it.</PhobosCable_Planned>
+  <PhobosCable_WorkLayDesc>The boat goes to the nearest planned piece and lays it, tile after tile, with the materials it carries. A submersible with it digs the cable in, which goes faster still. The crew rests at night as it always does, and can be stopped and go on later.</PhobosCable_WorkLayDesc>
+  <PhobosCable_WorkMendDesc>The boat goes to the nearest break, lifts the cable and mends it, then goes to the next.</PhobosCable_WorkMendDesc>
+  <PhobosCable_WasCut>People from {TOWN} ({FACTION}) have hauled up your undersea power cable {PLACE} and cut it. No power crosses until it is mended.\n\nSend a boat with {COST}, select it on the world map and choose "Mend the {LINE}". A cable that keeps farther from them is left alone.</PhobosCable_WasCut>
+</LanguageData>

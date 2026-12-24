@@ -26,6 +26,9 @@ public class PhobosWorldLineRulesDef : PhobosRulesDef
     public LineWorkShares tend = new() { carry = 0.9f, raise = 0.1f };
     public LineWorkShares takeDown = new() { carry = 0.5f, raise = 0.5f };
 
+    /// <summary>Any work at a stretch under the sea (Framework 0.895.0): the boat brings the cable, it is dug into the bed, and it goes over the side or comes back up.</summary>
+    public LineWorkShares sea = new() { carry = 0.5f, dig = 0.3f, raise = 0.2f };
+
     // ---- How many times as fast as by hand ----
     /// <summary>What a person walks, in cells a second: a vehicle carries as much faster as it is than this, up to the limit.</summary>
     public float walkingSpeed = 4.6f;
@@ -35,6 +38,9 @@ public class PhobosWorldLineRulesDef : PhobosRulesDef
     public float drillRigDigs = 4f;
     public float toolArmDigs = 5f;
     public float hoveringRaises = 3f;
+    /// <summary>At sea (Framework 0.895.0): a boat puts the cable over the side and lifts it again, and a submersible digs it into the bed and finds the break.</summary>
+    public float boatRaises = 3f;
+    public float submersibleDigs = 5f;
     /// <summary>The most all machines together make of any one step.</summary>
     public float mostTogether = 8f;
 
@@ -51,7 +57,7 @@ public class PhobosWorldLineRulesDef : PhobosRulesDef
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
-        foreach (LineWorkShares shares in new[] { lay, mend, tend, takeDown })
+        foreach (LineWorkShares shares in new[] { lay, mend, tend, takeDown, sea })
             if (!shares.Valid) yield return LineWorkShares.Error;
         if (walkingSpeed <= 0f) yield return "walkingSpeed must be above 0";
         if (fuelKept is < 0f or >= 1f) yield return "fuelKept must be from 0 to below 1";

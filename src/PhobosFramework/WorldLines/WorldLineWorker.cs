@@ -73,7 +73,7 @@ public sealed class WorldLineNet : WorldLineNet<WorldStretch>, IExposable
     public WorldLineWorker Worker => DefWorkers.Made(ref worker, Kind.workerClass, typeof(WorldLineWorker), this, static (made, net) => made.Net = net);
 
     /// <summary>Whether homes and caravans have its buttons.</summary>
-    public bool Offered => InUse || OthersCode.Ask(Kind, () => Worker.Offered, false);
+    public bool Offered => InUse || (Kind.ground.water != Rules.LineWater.Only || CaravanMachines.AnyBoats) && OthersCode.Ask(Kind, () => Worker.Offered, false);
 
     /// <summary>Why a line cannot be planned from here now, or null.</summary>
     public string? PlanRefusal(PlanetTile from) =>

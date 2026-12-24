@@ -122,9 +122,9 @@ public static class PowerTowns
 
     /// <summary>The planned lines' towns that should still be asked.</summary>
     public static List<Settlement> ToAsk(WorldComponent_PhobosPowerLines lines) =>
-        Near(lines.Spans.Where(static span => !span.built).SelectMany(static span => new[] { span.a, span.b }).Distinct().ToList()).Where(town => MustAsk(lines, town)).ToList();
+        Near(lines.Works.All.Where(static span => !span.built).SelectMany(static span => new[] { span.a, span.b }).Distinct().ToList()).Where(town => MustAsk(lines, town)).ToList();
 
-    public static string? LeaveRefusal(WorldComponent_PhobosPowerLines lines, Settlement town) => TalkRefusal(town) ?? PayRefusal(town, LeavePrice(town, lines.Spans));
+    public static string? LeaveRefusal(WorldComponent_PhobosPowerLines lines, Settlement town) => TalkRefusal(town) ?? PayRefusal(town, LeavePrice(town, lines.Works.All));
 
     public static void AskLeave(WorldComponent_PhobosPowerLines lines, Settlement town)
     {
@@ -133,7 +133,7 @@ public static class PowerTowns
             Messages.Message(why, town, MessageTypeDefOf.RejectInput, historical: false);
             return;
         }
-        int price = LeavePrice(town, lines.Spans);
+        int price = LeavePrice(town, lines.Works.All);
         Pay(town, price);
         LeaveOf(lines, town).given = true;
         lines.Changed();

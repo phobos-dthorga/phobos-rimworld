@@ -4,7 +4,7 @@
   <name>D'thorga Framework</name>
   <author>Phobos A. D'thorga</author>
   <url>https://github.com/phobos-dthorga/phobos-rimworld</url>
-  <modVersion>0.894.0</modVersion>
+  <modVersion>0.895.0</modVersion>
   <description>The shared library the D'thorga mods build on. It also changes some things in your game by itself, listed here; most have a setting to turn them off.
 
 What it changes by itself:

@@ -126,7 +126,7 @@ public static class ElfLines
         {
             if (path.Count > best.Count) best = new List<PlanetTile>(path);
             if (path.Count > most || --steps <= 0) return;
-            foreach (PowerSpan span in lines.TouchingAll(at))
+            foreach (PowerSpan span in lines.Works.TouchingAll(at))
             {
                 if (!span.Live) continue;
                 PlanetTile next = span.Other(at);
