@@ -122,7 +122,9 @@
       "state": "firm",
       "go": {"date": "2026-12-23", "words": "go ahead with ms-s10, but as a new session"},
       "after": ["ms-s2"],
-      "rows": ["MS17-MS20"]
+      "rows": ["MS17-MS20"],
+      "tests": ["3138", "3139"],
+      "built": [{"mod": "PhobosFramework", "version": "0.902.0"}]
     },
     {
       "id": "ms-s11",

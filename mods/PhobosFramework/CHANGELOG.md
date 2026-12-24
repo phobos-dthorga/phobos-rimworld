@@ -4,6 +4,30 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.902.0] - 2026-12-24 - Draft
+
+Our machines can break down by how long they have run, not by chance (slice ms-s10; docs/development/machine-systems.md, MS17 to MS20; the owner's cards and go of
+23 Dec 2026). The figures and words are agent-authored. **One setting is new, off by default**: "Machines break down by use, not by chance" (General).
+
+### Added
+
+- **"Machines break down by use, not by chance"**, a new setting, off until you switch it on (Mod settings, D'thorga Framework, General). It covers D'thorga buildings only.
+  - Each building that can break down does so once it has run long enough with power: 228 days on average, as in the game, some much sooner and some later.
+  - Switched off, a building does not age. In a room above 40 °C it ages half as fast again.
+  - Near the end its text says so, and a builder services it for 10 steel, which starts its count again.
+  - A building whose own parts wear as it works no longer breaks down by chance at all: its wear stands in.
+- Buildings already standing begin part-way through their lives, so they do not all fail together.
+
+### For modders
+
+- The machine model's names are now promised: the fields, inputs, conditions and effects on the Machines page of the modders' guide.
+- A machine comp on a building whose tickerType is Long now gives a config error at load, since the machine would never run.
+
+### Save compatibility
+
+- Safe to update mid-game, and to switch the setting on or off whenever you like. Running days are counted either way.
+
+
 ## [0.901.0] - 2026-12-24 - Draft
 
 Timing captures kept as files, to compare one day's play with another's (slice ms-s9; docs/development/timing-and-phobos-scope.md; the owner's card of 22 Dec 2026).

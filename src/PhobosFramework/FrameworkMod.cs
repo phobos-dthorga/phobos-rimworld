@@ -165,6 +165,8 @@ public class FrameworkSettings : ModSettings
     /// <summary>Parts of a works' machines wear, and their adjustment drifts (Plants/; the owner's words of 4 Dec 2026: "put that behind a gated setting ... By default,
     /// parts should wear though"). Off, nothing wears and blows to a machine spare its parts; what is already worn stays so until it is mended.</summary>
     public bool plantPartsWear = true;
+    /// <summary>Our own buildings break down by how long they have run, not by the game's dice (Framework 0.901.0, MS17 to MS20); off by default, the owner's card.</summary>
+    public bool breakdownsByUse;
     /// <summary>How fast, against what is written for each part (agent default: as written).</summary>
     public float plantWearPace = 1f;
     /// <summary>
@@ -359,6 +361,7 @@ public class FrameworkSettings : ModSettings
         guideRead ??= new Dictionary<string, string>();
         Scribe_Values.Look(ref guideSaid, "PhobosFramework_GuideSaid", false);
         Scribe_Values.Look(ref plantPartsWear, "PhobosFramework_PlantPartsWear", true);
+        Scribe_Values.Look(ref breakdownsByUse, "PhobosFramework_BreakdownsByUse");
         Scribe_Values.Look(ref plantWearPace, "PhobosFramework_PlantWearPace", 1f);
         Scribe_Values.Look(ref storeHeaterTimes, "PhobosFramework_StoreHeaterTimes", 1f);
         Scribe_Values.Look(ref machinesSlowWhenHot, "PhobosFramework_MachinesSlowWhenHot", true);
@@ -400,7 +403,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.901.0";
+    public const string ModVersion = "0.902.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -470,6 +473,8 @@ public class FrameworkMod : SettingsBookMod
             }, Defaults.rainSoaksFields);
         Setup.SetupSettings.Tick("framework.plantPartsWear", this, () => "PhobosFramework_SettingPlantPartsWear".Translate(),
             () => "PhobosFramework_SettingPlantPartsWearDesc".Translate(), () => Settings.plantPartsWear, v => Settings.plantPartsWear = v, Defaults.plantPartsWear);
+        Setup.SetupSettings.Tick("framework.breakdownsByUse", this, () => "PhobosFramework_SettingBreakdownsByUse".Translate(),
+            () => "PhobosFramework_SettingBreakdownsByUseDesc".Translate(), () => Settings.breakdownsByUse, v => Settings.breakdownsByUse = v, Defaults.breakdownsByUse);
         Setup.SetupSettings.Tick("framework.machinesSlowWhenHot", this, () => "PhobosFramework_SettingMachinesSlowWhenHot".Translate(),
             () => "PhobosFramework_SettingMachinesSlowWhenHotDesc".Translate(), () => Settings.machinesSlowWhenHot, v => Settings.machinesSlowWhenHot = v, Defaults.machinesSlowWhenHot);
         // Framework 0.790.0 (wm-track-figures): its question, PhobosSetupQ_TrackFigures, is asked only with Vehicle Framework.
@@ -730,6 +735,9 @@ public class FrameworkMod : SettingsBookMod
         }
         list.Check("PhobosFramework_SettingRecallInTime".Translate(), ref s.recallInTime, Defaults.recallInTime, "PhobosFramework_SettingRecallInTimeDesc".Translate());
         list.Check("PhobosFramework_SettingReclaimWrecks".Translate(), ref s.reclaimWrecks, Defaults.reclaimWrecks, "PhobosFramework_SettingReclaimWrecksDesc".Translate());
+
+        // Always shown: the Framework's own line transformer breaks down.
+        list.Check("PhobosFramework_SettingBreakdownsByUse".Translate(), ref s.breakdownsByUse, Defaults.breakdownsByUse, "PhobosFramework_SettingBreakdownsByUseDesc".Translate());
 
         // Only where some mod brings such machines (D'thorga Chemistry, or a building on the machine model), or vehicles, whose wear it
         // covers too (Framework 0.627.0).

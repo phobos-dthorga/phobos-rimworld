@@ -10,7 +10,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.901.0, built 24 December 2026 for House D'thorga.
+Version 0.902.0, built 24 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -170,6 +170,7 @@ offers to restart). RimWorld saves only what you change.
 | General | Fallen power lines start fires | A live line that comes down in hot, dry country can burn: more of the line, the edge of a home it ends at, and goodwill with a town close by | Off |
 | General | Enemies cut power lines | A hostile town within 5 tiles cuts a line about once in 30 days, or pulls down a power place nobody guards. As often as your storyteller allows | Off |
 | General | Enemies tap power lines | A hostile town takes part of what a line near it carries, and nobody tells you. As often as your storyteller allows | Off |
+| General | Machines break down by use, not by chance | For D'thorga buildings only. One that can break down fails once it has run long enough with power (228 days on average, some sooner and some later), and a builder can service it first for 10 steel. Off: by chance, as the game has it | Off |
 | General | Parts of working machines wear | The parts of a lime kiln, a hydrogen cell and the like wear as they work, catalysts age and the machine's adjustment drifts, for builders and researchers to see to; a vehicle's tread, brake pads, clutch, filters, batteries and turbine wear too, and a worn part sometimes breaks. Off: none of it happens, though a vehicle's damage still harms it. Shown while a mod has such a machine, or with Vehicle Framework | On |
 | General | How fast they wear (under the one above) | Slow (half), normal or fast (twice), for buildings and vehicles alike | Normal |
 | General | Heaters in heated tanks and pipes | How strong the heater of a heated tank is, such as the asphalt tank's 2 kW, and the heating cable of a heated pipe: as built, or 2, 3 or 5 times as strong. A stronger one warms a cold tank or a set line sooner; once hot, any draws only what is lost. Shown while a mod has such a tank or pipe | As built |

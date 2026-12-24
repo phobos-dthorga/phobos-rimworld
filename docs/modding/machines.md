@@ -13,8 +13,7 @@ small generator; every marked example is taken word for word from its files. The
   they are unless their author adds the comp.
 - **Your mod needs D'thorga Framework**, loaded before it. This page is written from 0.863.0. To keep it optional, see
   [Only when the Framework is there](#only-when-the-framework-is-there).
-- **`tickerType` must be `Rare` or `Normal`.** With `Never` the game says so at load. **With `Long` nothing warns you, and the machine
-  never runs.**
+- **`tickerType` must be `Rare` or `Normal`.** With `Never` or `Long` the machine never runs, and the game says so at load.
 - **Some classes are in `Phobos.Framework.Machines`, others in `Phobos.VehicleSystems`**, since vehicles share the model. Copy the full
   name from the tables below. Anything in the [vehicle guide](../vehicle-systems-modding.md) and not on this page is for vehicles.
 - **A work table must say when it is worked at**: [name our table class, or write a few lines of code](#a-work-table). Without either `Input_Worked`
@@ -315,5 +314,8 @@ builder come. A time away from the map is caught up when it returns, up to 24 ho
 
 ## What you can rely on
 
-Names a save holds are kept, as everywhere in our mods. The rest of the machine model's names **may still change until breakdowns that follow
-use are built**, and the Framework's changelog says so under "For modders". After that they are promised, in [stability](stability.md).
+**The machine model's names are promised from Framework 0.902.0**: the fields, inputs, conditions and effects on this page, and the public names
+of `CompPhobosMachine` it uses ([stability](stability.md)). A field or an input may be added. Names a save holds are kept, as everywhere in our mods.
+
+**Breakdowns are not part of it.** The player's setting **Machines break down by use, not by chance** reaches our own buildings only; yours break
+down as the game has it.

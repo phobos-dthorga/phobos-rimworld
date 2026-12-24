@@ -146,7 +146,8 @@ public class CompProperties_PhobosMachine : CompProperties
     {
         foreach (string error in base.ConfigErrors(parentDef)) yield return error;
         if (systems.Count == 0) yield return "a machine comp with no systems";
-        if (parentDef.tickerType == TickerType.Never && !lookedBySibling) yield return "a machine comp on a building that never ticks: its systems would never run";
+        if (parentDef.tickerType is TickerType.Never or TickerType.Long && !lookedBySibling)
+            yield return "a machine comp on a building whose tickerType is " + parentDef.tickerType + ": its systems would never run (it must be Rare or Normal)";
         if (shedRank < 0 || shedRank > MachineShedding.Ranks) yield return "shedRank runs from 0 (never shed) to " + MachineShedding.Ranks;
         if (quietRank < 0) yield return "quietRank runs from 0 (stays on when rigged for quiet) up";
         foreach (string? name in new[] { drawQuantity, speedQuantity })
