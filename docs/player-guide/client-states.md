@@ -75,6 +75,15 @@ graph with a point each quadrum.
 | Old ties | **+3** a year since it was founded, **+15** at most |
 | Protection | [Calls for help](#calls-for-help) in the last two years: **+6** for each answered, **−10** for each ignored |
 
+## What its people see at your colony
+
+**With Silence the Witnesses, a client above loyalty 20 keeps your secrets.** Its page says whether it does.
+
+- **What you do to others, they never saw**: skulls, bodies, captives, killings. They are not marked as witnesses and tell nobody.
+- **What you do to their own people still costs goodwill**, but less the more loyal they are: about half at loyalty 65, a quarter at 100.
+- **At 20 or below they talk**, as any other faction's people would.
+- **Other factions' visitors still talk.** One loose skull in the open is enough, so bury or burn it.
+
 ## What you can ask
 
 **Goods from what its towns make, never silver from nothing, and people for as long as you need them.**

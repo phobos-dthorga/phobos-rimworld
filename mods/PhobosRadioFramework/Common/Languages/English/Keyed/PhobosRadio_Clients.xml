@@ -120,6 +120,10 @@
   <PhobosRadioClients_PartNameTip>How it thinks of your colony, and the towns your colony razed in the last two years.</PhobosRadioClients_PartNameTip>
   <PhobosRadioClients_PartTime>Old ties {VALUE}</PhobosRadioClients_PartTime>
   <PhobosRadioClients_PartTimeTip>The years since it was founded: old ties hold better.</PhobosRadioClients_PartTimeTip>
+  <!-- Shown with Silence the Witnesses (CS15). -->
+  <PhobosRadioClients_KeepsQuiet>Its people keep quiet about what they see at your colony.</PhobosRadioClients_KeepsQuiet>
+  <PhobosRadioClients_Talks>Its people talk about what they see at your colony.</PhobosRadioClients_Talks>
+  <PhobosRadioClients_KeepsQuietTip>Above loyalty {LINE}, its people say nothing of what your colony does to others, and hold less against you for what is done to their own: the more loyal, the less. At {LINE} or below, they talk as any other faction's would.</PhobosRadioClients_KeepsQuietTip>
   <PhobosRadioClients_GraphLoyalty>Loyalty</PhobosRadioClients_GraphLoyalty>
   <PhobosRadioClients_GraphQuadrum>Quadrum</PhobosRadioClients_GraphQuadrum>
   <PhobosRadioClients_GraphSoon>Its loyalty is drawn over time from the second quadrum's end.</PhobosRadioClients_GraphSoon>

@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.554.0] - 2026-12-24 - Draft
+
+Client states and Silence the Witnesses, on the owner's word of 24 Dec 2026 (CS15 in docs/development/client-states-wars-diplomacy.md). Nothing changes without that mod. The figures and the words are agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **Client states keep your secrets, with Silence the Witnesses.** While a client's loyalty is above 20, its people are no witnesses to what your colony does to others: skulls, bodies, captives and killings. Word of a skull already on its way to such a client is dropped as it arrives.
+- **What you do to a client's own people costs less goodwill the more loyal it is**: about half at loyalty 65, a quarter at 100.
+- **The Client states page says whether a client's people keep quiet.** At loyalty 20 or below they talk, as any other faction's would.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.553.0] - 2026-12-24 - Draft
 
 The launch silo waits for a satellite whose upgrades are not finished (slice uq-s2; docs/development/upgrade-queues.md, UQ10). It needs D'thorga

@@ -187,6 +187,7 @@ Hard dependencies: D'thorga Framework and Vanilla Expanded Framework.
 | Vanilla Achievements Expanded (`vanillaexpanded.achievements`) | Eight achievements, on incidents that do nothing. XML only | `Mods/VanillaAchievementsExpanded` |
 | Vanilla Books Expanded (`VanillaExpanded.VBooksE`) | A great find on a newspaper's front page. A patch on `VBE_Newspaper` and its text | `Mods/VanillaBooksExpanded` |
 | D'thorga Farming (`PhobosDthorga.Farming`) | The colony gazette (0.405.0, GZ15): old copies of the colony's paper pulped back into wood pulp at its pulp vat, twenty-five copies for four units ([the colony gazette](colony-gazette.md)). XML only, kept in the Radio, which owns the copy | `Mods/PhobosFarming` |
+| Silence the Witnesses (`metinuas.silencethewitnesses`) | A client state that keeps quiet is no witness to what the colony did to others, and holds less against it for its own (0.554.0, CS15 in [client states](client-states-wars-diplomacy.md)). Patches on seven of its methods, found by name | C# only: `ClientWitnesses` in `src/PhobosRadio/Services/ClientStates` |
 | RimTalk (`cj.rimtalk`) | The newest great find is among what colonists may talk about, by its public `RimTalkPromptAPI` | C# only |
 
 ## D'thorga Water Tap

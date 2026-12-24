@@ -129,7 +129,7 @@ copied) and its installed Defs. Its figures are wowgag's authored balance, not o
 Each row answers the four questions of the shared design rules: what it **lets** the player do, what it **stops**, what it **changes**,
 and what else **notices** it.
 
-### A. Client states (CS1 to CS14)
+### A. Client states (CS1 to CS15)
 
 | Row | What | The four questions | Cost |
 | --- | --- | --- | --- |
@@ -147,6 +147,7 @@ and what else **notices** it.
 | CS12 | **Orders travel** [O, card 4]. An order reaches a client by radio if it has a set the colony can reach (our radio links, LR1), or by courier or caravan otherwise (its real travel time). A client the colony cannot reach acts on its governor's judgement | **Lets** radio links matter at the world's scale. **Stops** instant command over a continent. **Changes** where the colony builds masts and relays. **Noticed by** the radio log, the governor | One link check per order |
 | CS13 | **Its page** [A]. A window of ours (the UI kit): Overview (loyalty and its parts, with **graphs over time**, as the owner asked for the economy), Towns, Governor, Works, Asks (both ways), Wars. Every button stays in view, greyed with its reason, when it cannot be used now (the shared rule) | **Lets** the player read a client at a glance. **Noticed by** the player | Drawn only when open |
 | CS14 | **Its end** [A]. A client ends when it has lost its last town, or breaks away (CS7), or is granted independence. Its people do not vanish: a beaten client's towns go to whoever took them, as `TownOwners` already follows | **Noticed by** the world, the gazette | Once |
+| CS15 | **What its people see, they keep to themselves** [O, 24 Dec 2026; the figures A]. The owner, playing with Silence the Witnesses (Metinuas), lost 15 goodwill with the Protectorate when a visitor of its saw a skull: clients would be "much more willing to go along with your atrocities being under your thumb and rule". With that mod, a client above the loyalty at which it stops giving what is asked (20, CS10) is no witness to what the colony did to others, and forgives part of what was done to its own, up to three quarters at loyalty 100. At 20 or below it talks as anyone would. The line is the asks' own, not the half that war needs (WA11): the owner's Protectorate stood at 32 [C, PG9] | **Lets** a loyal sphere be a safe place to be seen. **Stops** a client telling on its protector. **Changes** what loyalty is worth. **Noticed by** its page, which says whether it keeps quiet; other factions' visitors are untouched. **Built, Signals and Society 0.554.0** (`ClientWitnesses`) | At a crime, and at that mod's own looks for evidence |
 
 ### B. Moving a save off RimPacts (MV1 to MV7)
 

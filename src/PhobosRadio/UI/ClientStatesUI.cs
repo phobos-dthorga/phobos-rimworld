@@ -426,6 +426,16 @@ static class ClientsPage
             TooltipHandler.TipRegion(cell, parts[i].Tip);
         }
         y += 2 * Line + 4f;
+        // What its people say of what they see at the colony (CS15): only with the mod that has witnesses carry word home.
+        if (ClientWitnesses.Works)
+        {
+            bool quiet = ClientWitnesses.KeepsQuiet(client);
+            var cell = new Rect(0f, y, w, Line);
+            using (new TextBlock(GameFont.Tiny, quiet ? KitColours.Good : KitColours.Bad))
+                Widgets.Label(cell, (quiet ? "PhobosRadioClients_KeepsQuiet" : "PhobosRadioClients_Talks").Translate());
+            TooltipHandler.TipRegion(cell, "PhobosRadioClients_KeepsQuietTip".Translate(ClientStates.F.asksLoyaltyLeast.ToString("0").Named("LINE")));
+            y += Line + 4f;
+        }
         if (client.history.Count >= 2)
         {
             List<float> line = client.history.ToList();
