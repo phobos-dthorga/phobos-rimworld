@@ -1,6 +1,6 @@
 # The low loader trailer (19 Dec 2026)
 
-**Status (24 Dec 2026):** the trailer is not built; its first slice, `ll-s1`, is planned and waits on the owner's go
+**Status (24 Dec 2026):** the trailer is not built; its first slice, `ll-s1`, is planned and has the owner's go
 ([the plan](#the-plan-for-ll-s1)). Built apart from it: **LL16**, the aircraft holds weighing a vehicle by our own figures (D'thorga Framework
 0.797.1); and **LL17 and LL18**, a carried vehicle drawn whole and people in a towed or slung one kept with the convoy (0.898.1). `ll-s1` reuses all three. Three slices (`ll-s1`, `ll-s2`, `ll-s3`) in `config/designs/ll.json`. The owner answered the first ten cards on
 19 Dec 2026 and the plan's four on 24 Dec 2026 ([their choices](#the-owners-choices)); none is open.
@@ -218,7 +218,7 @@ sees it coming, and it is a loss of time, not of the machine.
 
 | Slice | What | Rows | Waits on | Done when |
 | --- | --- | --- | --- | --- |
-| **ll-s1** | The trailer: a held machine on a tri-axle tag trailer, driven on and off, chained, drawn on its deck, weighed as the hitch weighs; towed vehicles tell other mods they moved | LL1-LL12, LL17-LL26 | A go; the trailer's picture (a paid pick). The aircraft holds' weighing fix (LL16), which it reuses, is done | A Fossor rides to another tile with its tracks' wear unchanged |
+| **ll-s1** | The trailer: a held machine on a tri-axle tag trailer, driven on and off, chained, drawn on its deck, weighed as the hitch weighs; towed vehicles tell other mods they moved | LL1-LL12, LL17-LL26 | The trailer's picture (a paid pick, asked for apart). **The go is given** (24 Dec 2026: "Yes, go ahead and build ll-s1 but as a new session") [O]. The aircraft holds' weighing fix (LL16), which it reuses, is done | A Fossor rides to another tile with its tracks' wear unchanged |
 | **ll-s2** | A machine that cannot move, winched aboard; the logbook's carried distance; contracts and mines that reckon the trailer's speed | LL7, LL13, LL14 | `ll-s1`; a go; Fossor slice F5 for the contracts | A Fossor with a thrown track is brought home |
 | **ll-s3** | A prime mover and a gooseneck low loader on its fifth wheel, the load's weight on its driven axles | LL15 | `ll-s1`; a go; its own plan and cards when opened; two pictures (the prime mover, the low loader) | A Fossor crosses the world behind our own prime mover, faster up hills than behind a Talus |
 
@@ -242,7 +242,7 @@ ankle bone) keep the family of our other names; Haulwright sounds the most like 
 - **Owner**: the low loader among the Fossor's sketches; the held-machine requirement; other mods told of towed moves the next time towing is
   worked on; the nine answers above (19 Dec 2026), among them the tag trailer and the gooseneck both, the crew's choice at loading, and a
   commercial-like brand name, then **Haulwright** of the three offered (`ll-brand`); on 24 Dec 2026, the trailer before the prime mover, its three
-  upgrades, loading only with a truck hitched until rear legs are fitted, and people aboard counted with the convoy.
+  upgrades, loading only with a truck hitched until rear legs are fitted, people aboard counted with the convoy, and the go for `ll-s1`.
 - **Agent**: the tri-axle tag trailer as the first of the two, every figure in the rows, the slices and their order, the loading order, the
   reading of the two crew answers as a choice at loading, and the three brand names offered. On 24 Dec 2026: rows LL17 to LL26, the speed table, the
   plan's order.
