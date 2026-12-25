@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23T21:18:49Z",
+ "checked": "2026-12-25T21:18:34Z",
  "clonesRead": 46,
  "days": 30,
  "findings": [
@@ -22,6 +22,16 @@
    "ours": "src/PhobosRadio.Irbm/IrbmInterception.cs:166",
    "repository": "https://github.com/AobaKuma/Fortified-Framework",
    "subject": "BVR system migration"
+  },
+  {
+   "commit": "2e35d0173",
+   "date": "2026-12-23",
+   "link": "https://github.com/CombatExtended-Continued/CombatExtended/commit/2e35d0173",
+   "member": "ProjectileCE.launcher",
+   "mod": "Combat Extended",
+   "ours": "src/PhobosFramework.Vehicles/Service/AirborneEvasion.cs:158",
+   "repository": "https://github.com/CombatExtended-Continued/CombatExtended",
+   "subject": "Fix CIWS failing after saving with projectiles in flight (#4841)"
   },
   {
    "commit": "cf74d0d",
