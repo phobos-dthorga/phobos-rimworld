@@ -16,6 +16,7 @@
         {
           "id": "cg-s1.1",
           "name": "One route for the button and the R key, a forced reading past kept answers and running readings, every page saying how it is read again, and Publish and Game files keeping what they hold",
+          "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.217.0"}],
           "rows": ["CG1", "CG2", "CG3", "CG4", "CG6"],
           "touches": [
             {"repository": "phobos-companion", "path": "src/App.svelte"},
@@ -40,6 +41,7 @@
         {
           "id": "cg-s1.2",
           "name": "After cg-s1.1: the Mod list's Edit board reads again keeping unsaved changes, a mod gone from the disk leaves the draft with a line, and the look for changes sees a new Workshop subscription",
+          "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.217.0"}],
           "rows": ["CG4", "CG5"],
           "touches": [
             {"repository": "phobos-companion", "path": "src/lib/modlist/"},
@@ -56,6 +58,7 @@
     {
       "id": "cg-s3",
       "name": "The panel on the right stays in view and never makes a page longer",
+      "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.218.0"}],
       "state": "firm",
       "go": {"date": "2026-12-23", "words": "Everything, in order; and of the panel, by card: Stays in view"},
       "after": ["cg-s1"],
@@ -79,6 +82,7 @@
         {
           "id": "cg-s2.1",
           "name": "The kit's part: one row a mod with its copies, a two-copies finding, one place for the _steam rule, the remembered mods and the mod review keeping each copy, and each mod's links as data",
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.335.0"}],
           "rows": ["CG9", "CG10", "CG11", "CG12"],
           "touches": [
             {"repository": "phobos-modkit", "path": "python/phobos_modkit/mod_list.py"},
@@ -96,6 +100,7 @@
         {
           "id": "cg-s2.2",
           "name": "Companion's part, after cg-s2.1 and the new pin: one host opener and one part for a mod's links (Steam, browser, copy), both IDs labelled, and filters and Go to anything matching a Workshop number or pasted link",
+          "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.219.0"}],
           "rows": ["CG12", "CG13"],
           "touches": [
             {"repository": "phobos-companion", "path": "src/lib/modlist/"},
@@ -129,6 +134,7 @@
         {
           "id": "cg-s5.1",
           "name": "The kit: packing flushes and checks before it removes, sweeps its leftovers, can pack again harder and checks the room first; the packing rules and the two reversed choices written into the docs",
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.336.0"}],
           "rows": ["CG14", "CG15"],
           "touches": [
             {"repository": "phobos-modkit", "path": "python/phobos_modkit/packed.py"},
@@ -141,6 +147,7 @@
         {
           "id": "cg-s5.2",
           "name": "The kit, after cg-s5.1: safe copies read both forms everywhere and keep a hash at packing; earlier save copies packed each alone inside the daily run, never while a game runs, for every game; the copies' own records packed; the real first run left to the owner's press",
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.336.0"}],
           "rows": ["CG16", "CG17"],
           "touches": [
             {"repository": "phobos-modkit", "path": "python/phobos_modkit/safe_copies.py"},
@@ -155,6 +162,7 @@
         {
           "id": "cg-s5.3",
           "name": "The kit, after cg-s5.1: recordings older than 14 days packed again at the strongest setting, their indexes packed, the folder's time put back so Clean up's clock is not reset",
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.336.0"}],
           "rows": ["CG18"],
           "touches": [
             {"repository": "phobos-modkit", "path": "python/phobos_modkit/games/rimworld/"},
@@ -165,6 +173,7 @@
         {
           "id": "cg-s5.4",
           "name": "The kit, after cg-s5.1: install backups kept store-once, read by going back, comparing and the peeks, with an export as a zip; the zips there converted only on the owner's press",
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.336.0"}],
           "rows": ["CG19"],
           "touches": [
             {"repository": "phobos-modkit", "path": "python/phobos_modkit/installs.py"},
@@ -183,6 +192,7 @@
         {
           "id": "cg-s5.6",
           "name": "The kit, after cg-s5.1: a mod's newest upload copy stays a plain folder, older ones go into a store apart from the candidates, and Send again rebuilds one that still matches its receipt",
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.336.0"}],
           "rows": ["CG20"],
           "touches": [
             {"repository": "phobos-modkit", "path": "python/phobos_modkit/steam/publish/stage.py"},
@@ -202,6 +212,7 @@
         {
           "id": "cg-s5.8",
           "name": "Companion's part, after the kit's pieces and the new pin: packed and plain sizes on Safe copies and Clean up, the Mods page's backups read from the store, and the stale docs corrected",
+          "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.221.0"}],
           "rows": ["CG22"],
           "touches": [
             {"repository": "phobos-companion", "path": "src/lib/mods/"},
@@ -227,6 +238,7 @@
         {
           "id": "cg-s4.1",
           "name": "Companion: the Mod list's four views become real tabs, old addresses still working",
+          "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.220.0"}],
           "rows": ["CG23"],
           "touches": [
             {"repository": "phobos-companion", "path": "src/lib/modlist/ModListPage.svelte"},
@@ -239,6 +251,7 @@
         {
           "id": "cg-s4.2",
           "name": "The kit: the settings reader declares a surface, answers for one mod, reads HugsLib's file, rebuilds each date from the dated copies and marks values that look like keys; a new safe-copies set for HugsLib's folder, its size told to the owner first",
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.336.0"}],
           "rows": ["CG24", "CG25", "CG26", "CG27"],
           "touches": [
             {"repository": "phobos-modkit", "path": "python/phobos_modkit/games/rimworld/settings.py"},
@@ -252,6 +265,7 @@
         {
           "id": "cg-s4.3",
           "name": "The kit, after cg-s4.2: one settings file put back from a dated copy, as a preview and then an apply, refused while the game runs, the replaced file kept",
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.336.0"}],
           "rows": ["CG28"],
           "touches": [
             {"repository": "phobos-modkit", "path": "python/phobos_modkit/safe_copies.py"},
@@ -263,6 +277,7 @@
         {
           "id": "cg-s4.4",
           "name": "Companion, after cg-s4.1, cg-s4.2 and the new pin: the Settings in play tab with its sub-tabs Values, What changed and Left behind, and filters for our mods and other authors'",
+          "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.220.0"}],
           "rows": ["CG27", "CG29"],
           "touches": [
             {"repository": "phobos-companion", "path": "src/lib/modlist/"},
@@ -278,6 +293,7 @@
         {
           "id": "cg-s4.5",
           "name": "Companion, after cg-s4.3 and cg-s4.4: Put a file back, on a press and a yes naming the mod, the file and both dates, with the game closed",
+          "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.220.0"}],
           "rows": ["CG30"],
           "touches": [
             {"repository": "phobos-companion", "path": "src/lib/modlist/"},

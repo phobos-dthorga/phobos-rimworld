@@ -48,6 +48,10 @@ flowchart LR
   (`scripts/deploy.py --build --apply {mod}`).
 - **`settingsDefaults`** there tells Settings in play, on D'thorga Companion's Mod list, what each of our settings starts at and what
   the settings window calls it (`scripts/mod-settings.py defaults --json`).
+- **Backups keep each file once** (kit 1.336.0; the owner's card of 23 Dec 2026, which reverses "One zip per backup"): after an
+  install the replaced copy, moved to `.local/deploy-backups` as a folder, becomes a small `.list` file naming files in the `store`
+  folder beside it. Never edit or delete anything in `store`: it holds every backup's files. Restore on the Mods page, or
+  `installs export` for one zip. Clean up lets go of what no backup names any more.
 - **The install record**: every deploy writes `InstallRecord.json` into the installed copy (never the repository's): the commit,
   the time, and any files with uncommitted changes under the mod's folder or the shared ones. Status shows how many commits have
   touched the mod since. Copies installed before 18 November 2026 have none.

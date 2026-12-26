@@ -616,8 +616,9 @@ def main(argv=None):
 
 def tidy_backups(mods, root=ROOT, log=print):
     """
-    Removes the installed mods' repeated backups, keeping the oldest of each run: phobos-modkit's installs.tidy, which Companion's
-    go-back runs too, with the same kinds as its Remove repeated backups button. The install has already succeeded, so a failure is
+    Removes the installed mods' repeated backups, keeping the oldest of each run, and keeps each file of the rest once, however many
+    backups hold it (slice cg-s5.5): phobos-modkit's installs.tidy, which Companion's go-back runs too, with the same kinds as its
+    Remove repeated backups button. The install has already succeeded, so a failure is
     reported, never raised. Returns what was removed.
     """
     from phobos_modkit import installs

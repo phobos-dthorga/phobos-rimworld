@@ -1,9 +1,11 @@
 # D'thorga Companion: seven things that built up (23 Dec 2026)
 
-**Status (23 Dec 2026):** record only. Eight slices are designed, rows CG1 to CG42, in `config/designs/cg.json`. **Six have the
-owner's go** (23 Dec 2026, by card: "Everything, in order"), each built in a session of its own; `cg-s8` and `cg-s9` follow
-from the owner's two card answers the same evening, which the agent read as their go [A]; `cg-s7` (editing values) is a sketch
-with no go. No card is open. This record is updated by each session that builds a piece.
+**Status (27 Dec 2026):** `cg-s1` to `cg-s5` are built: Look again, the panel, IDs and links, copies and packing, Settings in play
+(D'thorga Companion 0.217.0 to 0.221.0, phobos-modkit 1.335.0 and 1.336.0). `cg-s6`, `cg-s8` and `cg-s9` have the owner's go
+(23 Dec 2026, by card: "Everything, in order"; the last two read as their go by the agent [A]) and are not built; `cg-s7` (editing
+values) is a sketch with no go. Three small cards wait in phobos-companion (`cg-left-behind`, `cg-settings-next-game`,
+`cg-small-files`). Rows CG1 to CG42, list `config/designs/cg.json`. This record is updated by each
+session that builds a piece.
 
 This is about **D'thorga Companion and its tool kit**: the Mod list page, the panel on the right, other authors' mod settings,
 copies and packing, and Ask a session. Every piece is built in phobos-companion or phobos-modkit (one piece changes this
@@ -420,6 +422,21 @@ Companion, the same evening)
     D:, which a sync client rewrites; never on a game's or a Workshop folder.
   - `cg-s5.7` **measures it on copies in a scratch folder and reports**; using it is `cg-s8` (CG38, CG39), on the owner's card
     answer.
+  - **Measured, 24 Dec 2026** (`cg-s5.7`), on copies in a scratch folder [C]. One run, with other work going on, so times are rough;
+    each read back whole in 0.1 to 0.4 s, from memory rather than the disk:
+
+    | What was copied | Files | MB | `xpress16k`: MB on disk, times smaller, seconds | `lzx`: the same |
+    | --- | --- | --- | --- | --- |
+    | Newest copy of a save | 1 | 346.9 | 63.6, 5.5, 1.8 | 46.0, 7.5, 9.2 |
+    | Save indexes | 2 | 208.0 | 57.3, 3.6, 0.4 | 38.9, 5.3, 5.5 |
+    | Code indexes | 4 | 271.6 | 80.4, 3.4, 1.0 | 64.1, 4.2, 5.1 |
+    | A game run's save | 1 | 368.1 | 68.8, 5.4, 3.4 | 49.5, 7.4, 11.4 |
+    | Decompiled code | 495 | 2.2 | 1.1, 2.0, 5.4 | 1.0, 2.2, 5.4 |
+    | Copies of Workshop mods | 499 | 33.8 | 17.4, 1.9, 11.7 | 15.1, 2.2, 11.8 |
+
+  - **What it says for `cg-s8`** [A]: good for the plain save copies and the indexes, with `xpress16k`, whose speed matters more than
+    `lzx`'s last quarter. Many small files gain only half and take long: 500 took 5 to 12 seconds, so 50,366 decompiled files would
+    take many minutes for a small gain, and are better left.
 - **CG22. Companion's part**: the pin; Safe copies and Clean up show packed and plain sizes; the Mods page's backups read from
   the store; `README.md:72` and the release audit corrected to Python 3.14; `docs/later.md:145` ("Saves backup") closed.
 
@@ -608,6 +625,15 @@ changelog entry, then the pins); their wording is the agent's, for the owner to 
 - **A value sent to an AI cannot be taken back** (CG41): so that route shows only plainly harmless values, and its switch
   starts off.
 - **Steam**: no route here ends in an upload, a subscribe, an unsubscribe or a public page.
+
+## What was built differently [A]
+
+- **Settings in play and the packing pages swapped places**: Companion 0.220.0 is `cg-s4`, 0.221.0 is `cg-s5.8`. Nothing else moved.
+- **The settings page reads a summary, then one mod at a time**: every value at once was 28 MB.
+- **Our own mods' defaults come from this repository**, through `settingsDefaults` in `config/installs.json`.
+- **Clean up says what a packed backup holds beside what removing it frees**, and lets go of the files only it held.
+- **The kit knows where HugsLib's settings are by a setting of its own**, `rimworldHugsLibPath`, which defaults to the folder beside
+  the Config folder.
 
 ## The slices
 

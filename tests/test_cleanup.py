@@ -59,6 +59,15 @@ class Rules(unittest.TestCase):
         self.assertEqual(['PhobosFramework-20261101-090000', 'PhobosFramework-20261107-130954', 'PhobosTriage-20261107-131000'],
                          self.chosen('Install backups', backups))
 
+    def test_a_backup_kept_as_a_list_counts_like_the_rest_and_the_files_kept_once_never_do(self):
+        backups = self.root / 'backups'
+        for name in ('PhobosFramework-20261107-130954.zip', 'PhobosFramework-20261108-145928.list', 'PhobosFramework-20261109-100000.list'):
+            make(backups / name)
+        make(backups / 'store', folder=True)
+        make(self.root / 'mods' / 'PhobosFramework' / 'About' / 'About.xml')
+        self.assertEqual(['PhobosFramework-20261107-130954.zip', 'PhobosFramework-20261108-145928.list'],
+                         self.chosen('Install backups', backups))
+
     def test_finds_only_the_tests_repositories(self):
         for name in ('archive-test-abc123', 'phobos-artwork-archive-test-x', 'someone-elses', 'tmp.ABCDEFGHIJ'):
             make(self.root / name, folder=True)
