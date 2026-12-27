@@ -70,6 +70,7 @@ still waiting to be fixed when written up here.
 | A copy of another mod's job, under a work type of yours, never gives anyone work | The other mod's work giver checks the name of its own Def | Ask the other mod's Def for the work, instead of using its class again |
 | Each of several alike buildings ends up holding a different item, seemingly at random | Its "fuel" filter allows several items, and haulers bring whichever they reach first | Let the player choose what each building takes, and show what each holds |
 | Now and then, a null reference while a town's stock is made | Your own crate Def has a trade tag, so a trader stocks it empty | Tag the buildings, never the crate |
+| One broken item in one town stops your whole daily round | Your loop reads other mods' things with nothing round each one | Guard each one: log it once, leave it out, go on |
 
 ## Red errors when another mod is missing
 
@@ -892,7 +893,8 @@ Framework, make your comp an `IPhobosVehicleHolder` and draw with `CarriedLooks.
 ## An empty crate in a trader's stock
 
 **What you see.** A null reference in `MinifiedThing.CanStackWith`, under `Settlement_TraderTracker.RegenerateStock`. It comes now and then, whenever
-something first asks what a town has for sale, and the error names whoever asked. The next tick throws the broken stock away, so no save shows it.
+something first asks what a town has for sale, and the error names whoever asked. From a colony's 30th day the next tick throws the broken stock away,
+and a load drops empty crates, so you won't find one afterwards.
 
 **Why.** Your buildings pack into a crate Def of your own (their `minifiedDef`), and that crate has a trade tag or a thing category. A stock line that
 goes by tag or category then picks the crate itself, and the game makes it with `ThingMaker`, with nothing inside. The game packs the shop's real buildings
@@ -904,6 +906,20 @@ category, make sure no stock line for it can sell: Combat Extended's packed turr
 
 **Ours:** D'thorga Signals and Society's packed wire antenna, given the antennas' trade tag with them on 14 Dec 2026. The trade net met it on 27 Dec 2026,
 and 0.559.1 took the tag off; `tests/test_def_checks.py` refuses it now.
+
+## One broken item that stops the whole round
+
+**What you see.** A red error from your own daily or hourly code, on a day when some mod's item is broken. Everything your code would have done after
+it in that call doesn't happen either, and nothing says so.
+
+**Why.** Reading a thing runs its mod's code. `MarketValue` and `LabelNoCount` can throw, and so can a town's `StockListForReading`, which makes the
+stock when first asked. The game catches an error in `GameComponentTick` only round the whole call, so the first one ends it.
+
+**The fix.** Put the `try` round each item and each town, not round the loop. Log the error in full once, with whose item it was, leave that one out and
+go on. Never catch it in silence, and still look for the broken item: the guard only keeps the damage small.
+
+**Ours:** the evening trade net. On 27 Dec 2026 the empty crate above, in one town's stock, silenced every town and skipped the rest of that hour's
+radio work. Guarded in D'thorga Signals and Society 0.571.1 (`TradeNetRule`, `RadioTradeNet.CallOut`).
 
 ## A detector that measures itself
 

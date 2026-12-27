@@ -5,6 +5,21 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.571.1] - 2026-12-28 - Draft
+
+The second half of the mend for the error that stopped the trade net on 27 Dec 2026 (test row 916; docs/modding/mistakes.md, "One broken item that stops the whole round").
+0.559.1 took away its cause, an empty antenna crate in a town's stock; this keeps any other broken item, of any mod's, from doing the same. No setting is added, removed or
+given a new default.
+
+### Fixed
+
+- **One broken item in one town no longer silences the evening trade net.** The item, or the town if none of its goods can be read, is left out, and every other town is still
+  heard. The game's log names the first one it meets. The same goes for a town's news letters and for calls from a town you deal with often.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.571.0] - 2026-12-28 - Draft
 
 An aircraft told to be quiet keeps to its beam and only listens to the rest, and one that jams is heard: slice f35-s6 of the F-35B's design

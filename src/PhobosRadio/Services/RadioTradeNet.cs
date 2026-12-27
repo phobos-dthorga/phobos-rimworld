@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using Phobos.Framework.WorldMap;
 using System.Linq;
+using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -17,6 +19,9 @@ namespace Phobos.Radio.Services;
 /// <para>Cost (the record's, stated before building): once a game day a home map: the reach list (kept an hour); for each settlement in
 /// reach, one walk over its stock and the rules' goods against its trader kind. Nothing is saved: after a load the net is next heard at its
 /// hour.</para>
+/// <para>What cannot be read is left out (Radio 0.571.1; test row 916's fault of 27 Dec 2026): a town's goods can be any mod's, and an empty
+/// crate among them once threw as the stock was made, which silenced every town and skipped the rest of that hour's radio work. A stack that
+/// throws is passed over, and a town that throws is left out of the day's net. The first of each in a session is logged in full.</para>
 /// </summary>
 public static class RadioTradeNet
 {
@@ -71,14 +76,33 @@ public static class RadioTradeNet
         return null;
     }
 
-    /// <summary>What a settlement calls out: its costliest stacks and what it is short of, or null with no trader or nothing to say.</summary>
+    /// <summary>
+    /// What a settlement calls out: its costliest stacks and what it is short of, or null with no trader or nothing to say, or where its goods
+    /// cannot be read. It never throws, so whoever asks town after town goes on to the next.
+    /// </summary>
     public static (string Plenty, string Short)? CallOut(Settlement settlement, RadioRulesDef rules)
     {
-        if (settlement.trader is not { CanTradeNow: true } trader || trader.TraderKind is not { } kind) return null;
-        List<Thing> stock = trader.StockListForReading;
-        var plenty = stock.Where(thing => thing.def != ThingDefOf.Silver && thing.def.category == ThingCategory.Item)
-            .OrderByDescending(thing => thing.MarketValue * thing.stackCount).Take(System.Math.Max(0, rules.tradeNetPlenty))
-            .Select(thing => "PhobosRadioTrade_Stack".Translate(thing.LabelNoCount.Named("THING"), thing.stackCount.Named("COUNT")).Resolve()).ToList();
+        try
+        {
+            return WhatItSays(settlement, rules);
+        }
+        catch (Exception fault)
+        {
+            // Mostly the game making the stock, which it does when first asked. It throws a half-made stock away by itself, and makes another when next asked.
+            RadioMod.Logger.ErrorOnce("Trade net: what " + settlement.Label + " has for sale could not be read, so it is left out and the other towns are still heard: " + fault);
+            return null;
+        }
+    }
+
+    static (string Plenty, string Short)? WhatItSays(Settlement settlement, RadioRulesDef rules)
+    {
+        if (settlement.trader is not { CanTradeNow: true } trader || trader.TraderKind is null) return null;
+        List<string> plenty = TradeNetRule.Costliest(
+            trader.StockListForReading.Where(static thing => thing?.def is { category: ThingCategory.Item } def && def != ThingDefOf.Silver), rules.tradeNetPlenty,
+            static thing => thing.MarketValue * thing.stackCount,
+            static thing => "PhobosRadioTrade_Stack".Translate(thing.LabelNoCount.Named("THING"), thing.stackCount.Named("COUNT")).Resolve(),
+            (thing, fault) => RadioMod.Logger.ErrorOnce("Trade net: " + thing.ThingID + " (" + (thing.def.modContentPack?.Name ?? "no mod named") + ") in the goods of "
+                + settlement.Label + " could not be read, so it is passed over: " + fault));
         List<string> shortOf = ShortOf(settlement, rules).ConvertAll(static good => good.label);
         if (plenty.Count == 0 && shortOf.Count == 0) return null;
         string nothing = "PhobosRadioTrade_Nothing".Translate().Resolve();
@@ -104,7 +128,7 @@ public static class RadioTradeNet
         {
             if (shortOf.Contains(good)) continue;
             if (shortOf.Count >= rules.tradeNetShort) break;
-            if (!kind.WillTrade(good) || stock.Any(thing => thing.def == good)) continue;
+            if (!kind.WillTrade(good) || stock.Any(thing => thing?.def == good)) continue;
             shortOf.Add(good);
         }
         return shortOf;

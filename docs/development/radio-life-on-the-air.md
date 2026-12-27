@@ -924,6 +924,10 @@ sum (`RelayRule.BestByClass`, tested).
   orders the factions in reach by whether they were heard in the last game day. **A side effect, labelled**: a settlement whose stock
   the net made first no longer shows the game's "restocked since your last visit" until its next restock, as if it had been visited.
   Who was heard is not saved [A]. Dev action "Trade net now". Seen in play: `radio.trade-net`, with the settlements counted. Test row 916.
+- **What cannot be read is left out** (Radio 0.571.1): a stack whose price or name throws is passed over and the next takes its place
+  (`TradeNetRule`, `Physics/`), and a town whose stock cannot be made is left out of that day's net. The first of each in a session is
+  one red error, in full, with the town and the mod the stack is from. The fault of 27 Dec 2026 behind it was an empty antenna crate, mended in 0.559.1
+  ([the mistakes page](../modding/mistakes.md#an-empty-crate-in-a-traders-stock)).
 
 ### RN31, guests and prisoners (Radio Framework 0.123.0)
 

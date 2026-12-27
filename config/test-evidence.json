@@ -4076,11 +4076,12 @@
       "the Log says traffic was passed on": {"needs": "the Log's line read back"},
       "with no pair to relay between, the dev action says so": {"needs": "a note of that message"},
       "no red error": {"proof": "clean"}}},
-    "916": {"claims": "597d6b91da", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "checked": {"by": "Second-reader pass on ta-s4 test claims", "as": "5b524d4e40"}, "parts": {
+    "916": {"claims": "884ac6667c", "read": "RadioTradeNet CallOut NullReferenceException", "parts": {
       "settlements speak on the net": {"proof": "result", "evidence": [{"key": "radio.trade-net", "expect": {"settlements": ">= 1"}}]},
       "the Log names three goods in plenty and up to three short": {"needs": "the line's goods, in the note"},
       "with nobody listening the Log says it was missed": {"needs": "a note of a missed net"},
       "the trader order asks a faction heard on the net first": {"needs": "a note of whom it asked"},
+      "what cannot be read is left out, and the other towns still speak": {"needs": "a broken item in a town's stock, which a healthy game has none of: tests/PhobosRadio.Physics.Tests/TradeNetRuleTests.cs holds the rule"},
       "no red error": {"proof": "clean"}}},
     "917": {"claims": "adc2d6338d", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "checked": {"by": "Second-reader pass on ta-s4 test claims", "as": "3f2a9769da"}, "parts": {
       "a guest calls home": {"proof": "result", "evidence": [{"key": "radio.guest-call", "expect": {"goodwill": ">= 1"}}]},
