@@ -128,9 +128,11 @@
     <tickerType>Rare</tickerType>
     <terrainAffordanceNeeded>PhobosVehicles_DockFloor</terrainAffordanceNeeded>
     <techLevel>Industrial</techLevel>
+    <!-- Five sections and what joins them (Vehicles 0.181.0): the same materials as before, 600 steel and 6 components in all. -->
     <costList>
-      <Steel>600</Steel>
-      <ComponentIndustrial>6</ComponentIndustrial>
+      <PhobosVehicles_DockGateSection>5</PhobosVehicles_DockGateSection>
+      <Steel>100</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
     </costList>
     <statBases>
       <WorkToBuild>12000</WorkToBuild>
@@ -185,9 +187,11 @@
     <buildings>
       <li>PhobosVehicles_DryDockGate</li>
     </buildings>
+    <!-- Two pump sets, their pipes and their switches (Vehicles 0.181.0): the same materials as before, 150 steel and 8 components in all. -->
     <costList>
-      <Steel>150</Steel>
-      <ComponentIndustrial>8</ComponentIndustrial>
+      <PhobosVehicles_DockPumpSet>2</PhobosVehicles_DockPumpSet>
+      <Steel>30</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
     </costList>
     <work>6000</work>
     <constructionSkill>6</constructionSkill>

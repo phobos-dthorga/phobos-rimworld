@@ -17,7 +17,8 @@ LOOK = re.compile(r'Scribe_\w+\.Look\(\s*ref\s+\w+!?\s*,\s*"(\w+)"')
 # Industry 0.2.0. A new kind or choice is added here; one released is never taken out or renamed.
 KINDS = {'PhobosHall_' + name for name in (
     'PreservingHouse', 'Brewhouse', 'MasonsYard', 'Joinery', 'Tannery', 'WeavingMill', 'Foundry', 'FuelWorks', 'ChemicalWorks', 'TailorsHall',
-    'Apothecary', 'Armoury', 'Gunsmith', 'MachineShop', 'EngineeringWorks', 'ComponentWorks', 'ProstheticsWorkshop')}
+    'Apothecary', 'Armoury', 'Gunsmith', 'MachineShop', 'EngineeringWorks', 'ComponentWorks', 'ProstheticsWorkshop',
+    'Shipyard')}
 CHOICES = {'PhobosHallChoice_Build': ['plans', 'builds'], 'PhobosHallChoice_Grow': ['builds'], 'PhobosHallChoice_Close': ['winds'],
            # Industry 0.7.0: a place's closing stands with a hall's.
            'PhobosPlaceChoice_Close': ['winds'],

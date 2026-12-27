@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The twenty families of goods (world industry IN10, docs/development/world-industry.md; Framework 0.769.0). The number is the owner's, the list and
+<!-- The twenty families of goods, and one for boats (world industry IN10, docs/development/world-industry.md; Framework 0.769.0). The number is the owner's, the list and
      every figure the agent's [A]. Each family names one of the five kinds ships reckon in (cargo). Names in the lists are plain strings: one no installed
      mod has is nothing. makeShare: the share of an ordinary town's output; needShare: of a person's needs; leastPlace and leastTech: the smallest place
      and the least tech level that make it in full (IN14). A modder's PhobosGoodsFamilyExtension on a ThingDef wins over all of this.
@@ -262,6 +262,21 @@
     </weakCategories>
     <makeShare>0.03</makeShare>
     <needShare>0.03</needShare>
+    <leastPlace>Town</leastPlace>
+    <leastTech>Industrial</leastTech>
+  </Phobos.Framework.WorldMap.PhobosGoodsFamilyDef>
+
+  <!-- Boats' and ships' parts, and a dock's gear (Framework 0.936.0; YD25 and YD26 of docs/development/strategic-submarine-yard.md): what a town's shipyard makes.
+       Each good says so itself (PhobosGoodsFamilyExtension), so no list here names one. It comes with D'thorga Vehicles, whose dock gear is the first of them, so
+       that a world with no such goods is never short of any. Its shares are small [A]: a hundredth of what a town makes and wants, on top of the twenty's, which
+       add up to the whole. -->
+  <Phobos.Framework.WorldMap.PhobosGoodsFamilyDef ParentName="PhobosGoodsFamilyBase" MayRequire="PhobosDthorga.Vehicles">
+    <defName>PhobosGoods_BoatParts</defName>
+    <label>boat and ship parts</label>
+    <description>Hull pieces, dock gear and the heavy fittings of boats and ships.</description>
+    <cargo>Made</cargo>
+    <makeShare>0.01</makeShare>
+    <needShare>0.01</needShare>
     <leastPlace>Town</leastPlace>
     <leastTech>Industrial</leastTech>
   </Phobos.Framework.WorldMap.PhobosGoodsFamilyDef>

@@ -46,7 +46,7 @@
     "PhobosFramework.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.935.0",
+      "value": "0.936.0",
       "description": "D'thorga Framework's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -242,7 +242,7 @@
     "PhobosVehicles.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.180.0",
+      "value": "0.181.0",
       "description": "D'thorga Vehicles's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -366,7 +366,7 @@
     "PhobosIndustry.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.10.0",
+      "value": "0.11.0",
       "description": "D'thorga Industry's version: About.xml, its project, its ModVersion constant, both READMEs and its Workshop page",
       "targets": [
         {
@@ -402,7 +402,7 @@
     "PhobosSubmarines.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.31.0",
+      "value": "0.32.0",
       "description": "D'thorga Submarines' version: About.xml, its project, its ModVersion constant, both READMEs and its Workshop page",
       "targets": [
         {

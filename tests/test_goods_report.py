@@ -52,14 +52,17 @@ DEFS = '''<Defs>
 
 
 class GoodsReportTests(unittest.TestCase):
-    def test_the_families_file_has_twenty_families_each_naming_a_cargo_kind(self):
+    def test_the_families_file_has_twenty_one_families_each_naming_a_cargo_kind(self):
         families = gr.read_families()
-        self.assertEqual(len(families), 20)
-        self.assertEqual(len({f['key'] for f in families}), 20)
+        self.assertEqual(len(families), 21)
+        self.assertEqual(len({f['key'] for f in families}), 21)
         for family in families:
             self.assertIn(family['cargo'], CARGO, family['key'])
-        self.assertAlmostEqual(sum(f['makeShare'] for f in families), 1.0, places=6)
-        self.assertAlmostEqual(sum(f['needShare'] for f in families), 1.0, places=6)
+        # The twenty every world has share out a town's whole output and needs; boats, there only with D'thorga Vehicles, are a hundredth on top.
+        boats = [f for f in families if f['key'] == 'PhobosGoods_BoatParts']
+        self.assertEqual([(f['makeShare'], f['needShare']) for f in boats], [(0.01, 0.01)])
+        for share in ('makeShare', 'needShare'):
+            self.assertAlmostEqual(sum(f[share] for f in families if f not in boats), 1.0, places=6)
         self.assertEqual(sum(f['fuels'] for f in families), 1)
         self.assertEqual(sum(f['explosives'] for f in families), 1)
         self.assertEqual(sum(f['buildings'] for f in families), 1)

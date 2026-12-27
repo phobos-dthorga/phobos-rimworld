@@ -21,6 +21,8 @@ public sealed class HallKindFigures
 {
     public string Key = "", Family = "";
     public int LeastPlace, LeastTech;
+    /// <summary>Only a town by the sea or on a river may have one (Framework 0.936.0): a shipyard has to launch what it builds.</summary>
+    public bool NeedsWater;
     /// <summary>The worth of the goods it turns out a quadrum with all its inputs met, by <see cref="HallSize"/>.</summary>
     public double[] Goods = { 0, 0, 0 };
     /// <summary>What it costs in silver to reach each size from the one before.</summary>
@@ -369,15 +371,16 @@ public static class HallRule
     /// <summary>
     /// The hall a town would build next: of the kinds it may have and has none of, the best by its score: how far its inputs are within reach, how
     /// much of its goods somebody near is short of, whether its work earns its cost back, and its ground. Its facts come with it, cleared or not; a
-    /// null kind where it may have none. A tie falls by <paramref name="seed"/>, through <see cref="InitiativeRule.Pick"/>.
+    /// null kind where it may have none. A tie falls by <paramref name="seed"/>, through <see cref="InitiativeRule.Pick"/>. Only a town
+    /// <paramref name="byWater"/> weighs a kind that needs it; true for a caller that does not know, so nothing is left out unsaid.
     /// </summary>
     public static HallPlan Build(string town, int place, int tech, IReadOnlyList<double>? ground, IReadOnlyCollection<string> has, HallMarket market,
-        IReadOnlyList<HallKindFigures> kinds, IReadOnlyList<GoodsFamilyFigures> families, int seed, HallFigures f)
+        IReadOnlyList<HallKindFigures> kinds, IReadOnlyList<GoodsFamilyFigures> families, int seed, HallFigures f, bool byWater = true)
     {
         if (has.Count >= Most(place, f)) return new HallPlan();
         var plans = new List<HallPlan>();
         foreach (HallKindFigures kind in kinds)
-            if (kind.CanWork && place >= kind.LeastPlace && tech >= kind.LeastTech && !has.Contains(kind.Key))
+            if (kind.CanWork && place >= kind.LeastPlace && tech >= kind.LeastTech && (byWater || !kind.NeedsWater) && !has.Contains(kind.Key))
                 plans.Add(Weigh(town, kind, ground, market, families, f));
         int pick = InitiativeRule.Pick(plans.Select(static p => p.Score).ToList(), plans.Select(static _ => double.MinValue).ToList(), seed);
         return pick < 0 ? new HallPlan() : plans[pick];

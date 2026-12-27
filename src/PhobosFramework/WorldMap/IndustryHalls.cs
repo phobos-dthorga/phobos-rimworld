@@ -41,6 +41,15 @@ public static class IndustryHalls
 
     public static IReadOnlyList<HallAt>? At(int town) => keeper?.At(town);
 
+    /// <summary>The size of a town's largest hall that makes a family of goods, or null where it has none (Framework 0.936.0): for what only a hall sells.</summary>
+    public static HallSize? Making(int town, string family)
+    {
+        HallSize? largest = null;
+        foreach (HallAt hall in keeper?.At(town) ?? System.Array.Empty<HallAt>())
+            if (hall.Kind.Family == family && !(largest >= hall.Size)) largest = hall.Size;
+        return largest;
+    }
+
     public static void Ran(int quadrum, IReadOnlyDictionary<int, HallsRun> runs) => keeper?.Ran(quadrum, runs);
 
     public static IReadOnlyList<string> Lines(Settlement town) => keeper?.Lines(town) ?? System.Array.Empty<string>();

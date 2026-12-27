@@ -282,6 +282,8 @@ another. **A hall closes by itself** when its inputs are met under its line, or 
 
 - **Seventeen kinds of hall**, none for crops, timber, animal goods or salvage: those come from the land, which is slice 4. Two kinds share fibre and leather (the
   tannery and the weaving mill). **A kind names no single good yet**: nothing would read it.
+- **An eighteenth kind came on 28 Dec 2026**: the **shipyard** (Industry 0.11.0), only in a town by the water, whose goods a caravan can buy
+  ([her yard](strategic-submarine-yard.md#as-built-who-sells-what-yd24-to-yd26-28-dec-2026)).
 - **Only the work is new worth.** What a hall is made from leaves its families and comes back in the product (`HallRule.Run`), and its
   own family is left out of its inputs. Where the recipes give no work worth the name (tannery, weaving mill, fuel works, chemical works), the Def says 15 in 100.
 - **People come first, then what the town's deals have promised, then its halls**, which share the rest. Without the second, halls tripled

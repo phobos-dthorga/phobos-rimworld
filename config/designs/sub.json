@@ -1482,6 +1482,24 @@
       "rows": [
         "SB69",
         "YD24-YD26"
+      ],
+      "built": [
+        {
+          "mod": "D'thorga Framework",
+          "version": "0.936.0"
+        },
+        {
+          "mod": "D'thorga Submarines",
+          "version": "0.32.0"
+        },
+        {
+          "mod": "D'thorga Vehicles",
+          "version": "0.181.0"
+        },
+        {
+          "mod": "D'thorga Industry",
+          "version": "0.11.0"
+        }
       ]
     },
     {

@@ -116,6 +116,9 @@ Every answer was the agent's lean but one.
 - **Our own traffic**: road parties and radio trade calls already draw from `caravanTraderKinds`, so they meet our caravans; `GoodsWanted`
   asks a kind's stock lines, so coasters and trucks of our kinds want our goods. Nothing in `src/PhobosFramework/Trade/` assumed only the
   game's kinds. Radio trade by a waiting vehicle and town trucks still deal with a town's own trader (the owner's card below).
+- **A shop may ask for a hall** (28 Dec 2026, Framework 0.936.0): with `hallMaking` it stands in any town with a hall of D'thorga Industry's that makes that family,
+  whatever its faction, and `traderKindsByHall` gives each size of hall a trader kind. The **shipyard** is the first
+  ([her yard](strategic-submarine-yard.md#as-built-who-sells-what-yd24-to-yd26-28-dec-2026)).
 - **The table**: every tagged good's sellers gained the merchants that read its tag (205 rows), and the 8 satellite rows moved from
   undecided to `PhobosTrader_PartsTraderShip`; no row is undecided now, and every promise holds in `trade-stock list`.
 - **No setting** (agent default, as before): buying puts nothing of the player's at risk.
@@ -289,6 +292,8 @@ carry more than one tag.
 | `DThorga_VehicleParts` | Vehicle parts and fittings, both mods' | 52 |
 | `DThorga_CampGear` | Camp furniture, heater, lantern, kitchen box, parachutes and the rigger's table, the water bottle tap | 20 |
 | `DThorga_Munitions` | Aircraft bombs, their cases and guidance kits, gun pods, pylons and rails [O, card `f35-munitions-tag`, 23 Dec 2026]. **Not read by any trader yet**: its lines wait with the first of them, for combat suppliers and industrial towns ([stores](vehicle-f35b-stores.md), JW21) | 12 |
+| `DThorga_HarbourGear` | A dry dock's gate sections, pump sets and keel blocks (28 Dec 2026, [her yard](strategic-submarine-yard.md#as-built-who-sells-what-yd24-to-yd26-28-dec-2026), YD26) | 3 |
+| `DThorga_HullParts` | The great pieces of a submarine's hull; only a town's shipyard reads it (28 Dec 2026, YD25) | 12 |
 
 Spacecraft (satellites), missiles, the heavy machines (generators, jammers, base stations) and paper goods have their own cards below.
 

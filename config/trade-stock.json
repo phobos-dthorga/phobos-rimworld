@@ -2820,43 +2820,130 @@
       "note": "by its trade tag DThorga_LabChemicals, as a boat's stores (the owner's answer to card sp-candle-source, 16 Dec 2026: \"Traders and D'thorga Chemistry\"; Submarines 0.3.0); our merchants by the same tag"
     },
     "PhobosSubmarines_KeelBlock": {
-      "nobody": "made at our own hull shop; only towns with a shipyard hall are to sell a hull's sections (the owner's card yd-sections-source, slice sub-yd-s6), never a trader's hold [A] (docs/development/strategic-submarine-yard.md, YD13 and YD25)"
+      "sellers": [
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip",
+        "PhobosTrader_ShipyardLarge",
+        "PhobosTrader_ShipyardMedium",
+        "PhobosTrader_ShipyardSmall"
+      ],
+      "note": "a dock's gear for any boat, by its trade tag DThorga_HarbourGear: our parts traders and a town's shipyard (docs/development/strategic-submarine-yard.md, YD26 [A]; Framework 0.936.0)"
     },
     "PhobosSubmarines_HullSection": {
-      "nobody": "made at our own hull shop; only towns with a shipyard hall are to sell a hull's sections (the owner's card yd-sections-source, slice sub-yd-s6), never a trader's hold [A] (docs/development/strategic-submarine-yard.md, YD13 and YD25)"
+      "sellers": [
+        "PhobosTrader_ShipyardLarge",
+        "PhobosTrader_ShipyardMedium",
+        "PhobosTrader_ShipyardSmall"
+      ],
+      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
     },
     "PhobosSubmarines_BulkheadRing": {
-      "nobody": "made at our own hull shop; only towns with a shipyard hall are to sell a hull's sections (the owner's card yd-sections-source, slice sub-yd-s6), never a trader's hold [A] (docs/development/strategic-submarine-yard.md, YD13 and YD25)"
+      "sellers": [
+        "PhobosTrader_ShipyardLarge",
+        "PhobosTrader_ShipyardMedium",
+        "PhobosTrader_ShipyardSmall"
+      ],
+      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
     },
     "PhobosSubmarines_OuterPanel": {
-      "nobody": "made at our own hull shop; only towns with a shipyard hall are to sell a hull's sections (the owner's card yd-sections-source, slice sub-yd-s6), never a trader's hold [A] (docs/development/strategic-submarine-yard.md, YD13 and YD25)"
+      "sellers": [
+        "PhobosTrader_ShipyardLarge",
+        "PhobosTrader_ShipyardMedium",
+        "PhobosTrader_ShipyardSmall"
+      ],
+      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
     },
     "PhobosSubmarines_SailSection": {
-      "nobody": "made at our own hull shop; only towns with a shipyard hall are to sell a hull's sections (the owner's card yd-sections-source, slice sub-yd-s6), never a trader's hold [A] (docs/development/strategic-submarine-yard.md, YD13 and YD25)"
+      "sellers": [
+        "PhobosTrader_ShipyardLarge",
+        "PhobosTrader_ShipyardMedium",
+        "PhobosTrader_ShipyardSmall"
+      ],
+      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
     },
     "PhobosSubmarines_TubeSection": {
-      "nobody": "made at our own hull shop; only towns with a shipyard hall are to sell a hull's sections (the owner's card yd-sections-source, slice sub-yd-s6), never a trader's hold [A] (docs/development/strategic-submarine-yard.md, YD13 and YD25)"
+      "sellers": [
+        "PhobosTrader_ShipyardLarge",
+        "PhobosTrader_ShipyardMedium",
+        "PhobosTrader_ShipyardSmall"
+      ],
+      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
     },
     "PhobosSubmarines_DoorSet": {
-      "nobody": "made at our own hull shop; only towns with a shipyard hall are to sell a hull's sections (the owner's card yd-sections-source, slice sub-yd-s6), never a trader's hold [A] (docs/development/strategic-submarine-yard.md, YD13 and YD25)"
+      "sellers": [
+        "PhobosTrader_ShipyardLarge",
+        "PhobosTrader_ShipyardMedium",
+        "PhobosTrader_ShipyardSmall"
+      ],
+      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
     },
     "PhobosSubmarines_ShaftSet": {
-      "nobody": "made at our own hull shop; only towns with a shipyard hall are to sell a hull's sections (the owner's card yd-sections-source, slice sub-yd-s6), never a trader's hold [A] (docs/development/strategic-submarine-yard.md, YD13 and YD25)"
+      "sellers": [
+        "PhobosTrader_ShipyardLarge",
+        "PhobosTrader_ShipyardMedium",
+        "PhobosTrader_ShipyardSmall"
+      ],
+      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
     },
     "PhobosSubmarines_StationConsole": {
-      "nobody": "made at our own vehicle parts bench; only towns with a shipyard hall are to sell a hull's sections (the owner's card yd-sections-source, slice sub-yd-s6), never a trader's hold [A] (docs/development/strategic-submarine-yard.md, YD13 and YD25)"
+      "sellers": [
+        "PhobosTrader_ShipyardLarge",
+        "PhobosTrader_ShipyardMedium",
+        "PhobosTrader_ShipyardSmall"
+      ],
+      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
     },
     "PhobosSubmarines_SwitchboardSet": {
-      "nobody": "made at our own vehicle parts bench; only towns with a shipyard hall are to sell a hull's sections (the owner's card yd-sections-source, slice sub-yd-s6), never a trader's hold [A] (docs/development/strategic-submarine-yard.md, YD13 and YD25)"
+      "sellers": [
+        "PhobosTrader_ShipyardLarge",
+        "PhobosTrader_ShipyardMedium",
+        "PhobosTrader_ShipyardSmall"
+      ],
+      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
     },
     "PhobosSubmarines_BallastPump": {
-      "nobody": "made at our own vehicle parts bench; only towns with a shipyard hall are to sell a hull's sections (the owner's card yd-sections-source, slice sub-yd-s6), never a trader's hold [A] (docs/development/strategic-submarine-yard.md, YD13 and YD25)"
+      "sellers": [
+        "PhobosTrader_ShipyardLarge",
+        "PhobosTrader_ShipyardMedium",
+        "PhobosTrader_ShipyardSmall"
+      ],
+      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
     },
     "PhobosSubmarines_BatteryCell": {
-      "nobody": "made at our own vehicle parts bench; only towns with a shipyard hall are to sell a hull's sections (the owner's card yd-sections-source, slice sub-yd-s6), never a trader's hold [A] (docs/development/strategic-submarine-yard.md, YD13 and YD25)"
+      "sellers": [
+        "PhobosTrader_ShipyardLarge",
+        "PhobosTrader_ShipyardMedium",
+        "PhobosTrader_ShipyardSmall"
+      ],
+      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
     },
     "PhobosSubmarines_MastSet": {
-      "nobody": "made at our own vehicle parts bench; only towns with a shipyard hall are to sell a hull's sections (the owner's card yd-sections-source, slice sub-yd-s6), never a trader's hold [A] (docs/development/strategic-submarine-yard.md, YD13 and YD25)"
+      "sellers": [
+        "PhobosTrader_ShipyardLarge",
+        "PhobosTrader_ShipyardMedium",
+        "PhobosTrader_ShipyardSmall"
+      ],
+      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
+    },
+    "PhobosVehicles_DockPumpSet": {
+      "sellers": [
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip",
+        "PhobosTrader_ShipyardLarge",
+        "PhobosTrader_ShipyardMedium",
+        "PhobosTrader_ShipyardSmall"
+      ],
+      "note": "a dock's gear, by its trade tag DThorga_HarbourGear: our parts traders and a town's shipyard (docs/development/strategic-submarine-yard.md, YD26 [A]; Framework 0.936.0)"
+    },
+    "PhobosVehicles_DockGateSection": {
+      "sellers": [
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip",
+        "PhobosTrader_ShipyardLarge",
+        "PhobosTrader_ShipyardMedium",
+        "PhobosTrader_ShipyardSmall"
+      ],
+      "note": "a dock's gear, by its trade tag DThorga_HarbourGear: our parts traders and a town's shipyard (docs/development/strategic-submarine-yard.md, YD26 [A]; Framework 0.936.0)"
     }
   }
 }

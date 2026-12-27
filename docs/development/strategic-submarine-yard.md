@@ -8,7 +8,9 @@ vehicle since D'thorga Submarines 0.8.0** ([her hull](strategic-submarine-hull.m
 before she is in commission** (YD5's stage 5 and YD9: Framework 0.933.0, D'thorga Submarines 0.29.0;
 [as built](#as-built-her-machinery-and-her-trials-yd5-and-yd9-28-dec-2026)). **She is laid down by a button, after her research, and built from parts of her own** (YD11 to
 YD16: Framework 0.934.0, D'thorga Submarines 0.30.0, D'thorga Vehicles 0.180.0; [as built](#as-built-her-parts-and-her-research-yd11-to-yd16-28-dec-2026)). **She wears, and is refitted and overhauled, with two
-crews and shore power** (YD17 to YD23: Framework 0.935.0, D'thorga Submarines 0.31.0; [as built](#as-built-keeping-her-yd17-to-yd23-28-dec-2026)). **The
+crews and shore power** (YD17 to YD23: Framework 0.935.0, D'thorga Submarines 0.31.0; [as built](#as-built-keeping-her-yd17-to-yd23-28-dec-2026)). **Towns with a shipyard
+sell her parts, and parts traders a dock's gear** (YD24 to YD26: Framework 0.936.0, D'thorga Submarines 0.32.0, D'thorga Vehicles 0.181.0, D'thorga Industry 0.11.0;
+[as built](#as-built-who-sells-what-yd24-to-yd26-28-dec-2026)). **The
 rest is designed, not yet built**. The owner answered the second slice's five cards on 18 Dec 2026, all as the agent leaned. It is Part L (SB66 to SB72) of [the strategic submarine](strategic-submarine.md),
 which the owner opened for building toward feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as
 feature-complete as soon as possible"). Rows YD1 to YD34. **The owner answered all eleven cards on 17 Dec 2026** ([the cards](#the-cards)):
@@ -41,8 +43,8 @@ upkeep), who sells what, what building her does to a region, tools, and a contra
   her dock's floor becomes water was read before building** (YD8) [C]: the game's own temporary terrain layer lays the dock's water over
   the floor and takes it off again, and Vehicle Framework's path grid follows by itself ([how it was read](#how-the-dock-becomes-water-c)).
 - **Her hull sections are made at our hull shop, and also sold by towns with a shipyard hall** [O, card `yd-sections-source`, against the
-  agent's lean of "made only"], never by a trader's hold: a section is bought where a yard really stands. World industry has no
-  shipyard hall yet (its halls, IN9, name a tannery, mill, foundry, cannery and gunsmith), so **that hall is added there first** (YD25).
+  agent's lean of "made only"], never by a trader's hold: a section is bought where a yard really stands. World industry had no
+  shipyard hall, so **that hall was added there first** (YD25, built 28 Dec 2026).
 - **The contract for other authors** (YD32 to YD34) **is promised on the [stability page](../modding/stability.md) only once she is
   public**, as the hub says (SB72).
 
@@ -162,7 +164,7 @@ draw; and **who notices** is the power net (2,000 W while pumping), anyone who s
 boat left in a drained dock is only stranded until it is flooded again.
 
 **Trade stock:** none needed. The gate is not packed up (no `minifiedDef`), and the basin, floor and water are terrains, never goods.
-YD26 (harbour gear sold by a tag) waits for a fitting that is a good.
+YD26 (harbour gear sold by a tag) has its goods since 28 Dec 2026: gate sections and pump sets.
 
 **Its picture:** the gate's own, the owner's pick of 19 Dec 2026, cut to its 11 cells
 (`assets/phobos-vehicles/requests/dry-dock-gate-paid.json`; D'thorga Vehicles 0.169.1); until then it borrowed our steel mooring fender. The terrains use the game's packed dirt,
@@ -358,7 +360,7 @@ her research). Every figure is authored [A].
   there is the card `yd-plan-field`.
 - **She is laid down from the gate** [A]: **Lay down: strategic submarine**, greyed with its reason (research, the dock not drained or not fit, no room). It costs nothing, and its tooltip lists every
   stage. The dev button stays for tests.
-- **None of the thirteen is in any trader's hold** (YD25): each has a `nobody` row until the shipyard hall.
+- **None of the thirteen was in any trader's hold** (YD25) until the shipyard hall came, the same day (slice sub-yd-s6).
 - **Pictures**: borrowed ones until the owner has run and picked `assets/phobos-submarines/requests/hull-parts-paid.json` (two sheets and the hull shop).
 
 ## Part three: keeping her (SB68; YD17 to YD23)
@@ -419,6 +421,23 @@ makes it**. None is made by this record; this is the plan [A].
 | YD26 | The dock's own fittings (gate, pumps, keel blocks for any boat) | Our parts traders, by a new tag for harbour gear [A] | A dock is useful for any boat; nothing strategic about it |
 
 Missiles and warheads stay sold by nobody (the hub's SB69); candles and canisters keep their rows (SP21).
+
+### As built: who sells what (YD24 to YD26, 28 Dec 2026)
+
+D'thorga Framework 0.936.0, Submarines 0.32.0, Vehicles 0.181.0 and Industry 0.11.0 (slice sub-yd-s6). **Every price, count and cost is authored [A].**
+
+- **A shipyard is a hall of D'thorga Industry's** (`PhobosHall_Shipyard`), its eighteenth kind, in a town of the industrial age or later. **Only a town by the sea, a lake or a river weighs one**
+  (`needsWater`, read from the game's own coast and rivers) [A]. It costs a third more than other halls and turns out more; it takes metals, timber, components and parts. Its family of goods,
+  **boat parts** (`PhobosGoods_BoatParts`), comes with D'thorga Vehicles.
+- **A town with the hall has a second shop** (`PhobosTownShop_Shipyard`, the radio dealer's machinery), and what it stocks goes by the hall's size. A small yard has one or two kinds of hull part, one of each;
+  a large one four to seven kinds, one to four of each. **They sell at about twice their worth** (the game's own price step "Expensive"), so her 16 middle sections are never simply bought at once.
+- **Two trade tags of ours** [A, beside the owner's eight]: `DThorga_HullParts`, which nothing but a shipyard's shop reads, and `DThorga_HarbourGear`, which the parts traders read too.
+- **A dock's gear is goods now** (YD26): the gate is built from five **gate sections**, the pumps fitted from two **pump sets**, made at the vehicle parts bench after Dry docks. The materials in all are what
+  they were; the bench work is new. Keel block sets carry the same tag, since any boat in a dock can lie on them.
+- **No yard without Industry**: without it no town keeps halls, so her parts are made at the hull shop or not at all, as the first design had it.
+- **What the replay cannot say**: `economy-replay.py` counts every town as one by the water, so it would open more shipyards than the game.
+- **Other factions** (the vehicles' rule): a hall is its town's, so an enemy town with a shipyard sells to nobody of ours, and taking the town ends it, as with every hall.
+- **Pictures**: borrowed until the owner has run and picked `assets/phobos-vehicles/requests/harbour-gear-paid.json` (one sheet, two goods).
 
 ## Part five: what building her does to a region (SB70; YD27 to YD29)
 

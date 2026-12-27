@@ -27,6 +27,8 @@ public class PhobosHallKindDef : Def
     /// <summary>The smallest town that holds one, and the least tech level.</summary>
     public TownSize leastPlace = TownSize.Village;
     public TechLevel leastTech = TechLevel.Undefined;
+    /// <summary>Only a town by the sea, a lake or a river builds one (0.11.0).</summary>
+    public bool needsWater;
     /// <summary>The worth in silver of what it turns out a quadrum with all its inputs met, small, medium and large.</summary>
     public List<float> goods = new();
     /// <summary>What a town pays from its purse to reach each size from the one before.</summary>
@@ -71,7 +73,7 @@ public class PhobosHallKindDef : Def
 
     HallKindFigures ToFigures() => new()
     {
-        Key = defName, Family = family!.defName, LeastPlace = (int)leastPlace, LeastTech = (int)leastTech,
+        Key = defName, Family = family!.defName, LeastPlace = (int)leastPlace, LeastTech = (int)leastTech, NeedsWater = needsWater,
         Goods = goods.Select(static g => (double)g).ToArray(), Cost = cost.ToArray(),
         Smoke = smoke.Select(static s => (double)s).ToArray(), MetalsShare = metalsShare,
         Row = HallRule.RowOf(family.defName, GoodsFamilies.InputsOf(family.defName), workShare,

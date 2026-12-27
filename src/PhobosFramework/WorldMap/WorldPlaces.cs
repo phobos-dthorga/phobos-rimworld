@@ -25,6 +25,10 @@ public static class WorldPlaces
     /// <summary>Whether a tile is on the planet's ground rather than in space (Odyssey's orbit); false when it is unknown.</summary>
     public static bool OnSurface(PlanetTile tile) => tile.Valid && tile.LayerDef != null && !tile.LayerDef.isSpace;
 
+    /// <summary>Whether a tile on the ground lies by the sea or a lake, or has a river (Framework 0.936.0): where a boat could be launched.</summary>
+    public static bool ByWater(PlanetTile tile) =>
+        OnSurface(tile) && (TileSea.WaterFor(tile).Valid || Find.WorldGrid[tile] is SurfaceTile { Rivers: { Count: > 0 } });
+
     /// <summary>
     /// Whether a map is a place of the player's (Framework 0.564.0, the owner's report of 9 Dec 2026: every radio at a camp fell silent once
     /// camp was made): a home, or a map whose world object the player's faction holds, such as Odyssey's camp, which the game never counts as

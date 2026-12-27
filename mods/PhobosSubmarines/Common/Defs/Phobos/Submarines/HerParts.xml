@@ -9,8 +9,8 @@
     Each is a heavy good: one or a few to a stack. The game carries by the room a thing takes, not by its weight, so one person brings a section to
     the dock in one trip (Pawn_CarryTracker.MaxStackSpaceEver, read 28 Dec 2026); its weight counts in caravans and in a vehicle's load.
 
-    None is stocked by any trader (tradeability Sellable: the colony may sell one, and no hold carries them); only towns with a shipyard hall are to sell
-    them (the owner's card yd-sections-source). Every cost, work and weight here is authored [A]: about 123 days of one person's work at the benches in all,
+    No trader carries them: only a town with a shipyard hall sells them (the owner's card yd-sections-source; Submarines 0.32.0), by the trade tag DThorga_HullParts,
+    which no trader kind but the shipyard's reads. The keel block set is a dock's gear for any boat, by DThorga_HarbourGear (YD26). Every cost, work and weight here is authored [A]: about 123 days of one person's work at the benches in all,
     near the 120 of the yard's table. The pictures are borrowed until her parts have their own (assets/phobos-submarines/requests/hull-parts-paid.json);
     config/art-audit.json says so.
   -->
@@ -19,13 +19,20 @@
     <soundInteract>Metal_Drop</soundInteract>
     <soundDrop>Standard_Drop</soundDrop>
     <healthAffectsPrice>false</healthAffectsPrice>
-    <tradeability>Sellable</tradeability>
+    <tradeTags>
+      <li>DThorga_HullParts</li>
+    </tradeTags>
     <statBases>
       <DeteriorationRate>0.5</DeteriorationRate>
     </statBases>
     <thingCategories>
       <li>PhobosCategory_VehicleParts</li>
     </thingCategories>
+    <modExtensions>
+      <li Class="Phobos.Framework.WorldMap.PhobosGoodsFamilyExtension">
+        <family>PhobosGoods_BoatParts</family>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <ThingDef ParentName="PhobosSubmarines_HullPartBase">
@@ -33,6 +40,9 @@
     <label>keel block set</label>
     <description>Steel cradles capped with timber, set out along a dock floor to carry a long hull while she is built. The timber gives a little, so her weight lies evenly.</description>
     <techLevel>Industrial</techLevel>
+    <tradeTags Inherit="False">
+      <li>DThorga_HarbourGear</li>
+    </tradeTags>
     <graphicData>
       <texPath>Things/Building/Ship/ShipBeam</texPath>
       <graphicClass>Graphic_Multi</graphicClass>

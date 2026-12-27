@@ -5,7 +5,7 @@ Manufacturing, trade and enterprise across a living world.
 One of House D'thorga's mods (also spelt dthorga). Needs D'thorga Framework and D'thorga Signals and Society. It is safe to add to a
 running colony and safe to remove.
 
-Version 0.10.0, built 27 December 2026 for House D'thorga.
+Version 0.11.0, built 28 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -33,8 +33,8 @@ Once a quadrum every other people's town looks at what it makes and lacks, and m
 | **Clean its ground** | Smoke costs it a tenth of its harvest or more. It takes a year and 400 silver, and half the smoke's dirt goes |
 | **Close a place on its land** | For six quadrums it had nobody to spare for it, or hardly anybody wanted what it gave |
 
-- **Seventeen kinds of hall**: preserving house, brewhouse, mason's yard, joinery, tannery, weaving mill, foundry, fuel works, chemical
-  works, tailors' hall, apothecary, armoury, gunsmith, machine shop, engineering works, component works and prosthetics workshop. The
+- **Eighteen kinds of hall**: preserving house, brewhouse, mason's yard, joinery, tannery, weaving mill, foundry, fuel works, chemical
+  works, tailors' hall, apothecary, armoury, gunsmith, machine shop, engineering works, component works, prosthetics workshop and, by the water with D'thorga Vehicles, shipyard. The
   bigger and more advanced ones need a bigger or more advanced town.
 - **A village has room for one hall, a town for two, a city for three.**
 - **They pay from a purse of their own**, a little of what they make each quadrum. What they save for radios is never touched.

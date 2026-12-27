@@ -197,6 +197,12 @@
         <thingDefCountRange>6~10</thingDefCountRange>
         <countRange>1~3</countRange>
       </li>
+      <!-- A dock's gear (Framework 0.936.0; YD26 of docs/development/strategic-submarine-yard.md): useful to any boat. -->
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_HarbourGear</tradeTag>
+        <thingDefCountRange>1~2</thingDefCountRange>
+        <countRange>1~3</countRange>
+      </li>
       <li Class="StockGenerator_Tag">
         <tradeTag>DThorga_LabChemicals</tradeTag>
         <thingDefCountRange>1~3</thingDefCountRange>
@@ -274,5 +280,107 @@
       </li>
     </stockGenerators>
   </TraderKindDef>
+
+  <!-- ===== Shipyard: a dock's gear and the great pieces of a hull, only at a town whose own hall is a shipyard ===== -->
+  <!-- Framework 0.936.0; YD25 of docs/development/strategic-submarine-yard.md, the owner's card yd-sections-source: hull sections are "also sold by towns with a
+       shipyard hall", and by nobody else. The halls are D'thorga Industry's, so without it no town has one. A yard sells what its size can turn out, and hull pieces
+       at twice their worth (the game's own price "Expensive"): dear and rare [A]. It buys what a yard is built from. It comes with D'thorga Vehicles, as the family of
+       goods does (GoodsFamilies.xml). -->
+
+  <TraderKindDef Name="PhobosTraderShipyardBase" Abstract="True" MayRequire="PhobosDthorga.Vehicles">
+    <label>shipyard</label>
+    <stockGenerators>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Steel</thingDef>
+        <countRange>100~300</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>WoodLog</thingDef>
+        <countRange>100~250</countRange>
+      </li>
+      <li Class="StockGenerator_BuySingleDef">
+        <thingDef>Plasteel</thingDef>
+      </li>
+      <li Class="StockGenerator_BuySingleDef">
+        <thingDef>ComponentIndustrial</thingDef>
+      </li>
+    </stockGenerators>
+  </TraderKindDef>
+
+  <TraderKindDef ParentName="PhobosTraderShipyardBase" MayRequire="PhobosDthorga.Vehicles">
+    <defName>PhobosTrader_ShipyardSmall</defName>
+    <stockGenerators>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Silver</thingDef>
+        <countRange>500~900</countRange>
+      </li>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_HarbourGear</tradeTag>
+        <thingDefCountRange>1~3</thingDefCountRange>
+        <countRange>1~2</countRange>
+      </li>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_HullParts</tradeTag>
+        <thingDefCountRange>1~2</thingDefCountRange>
+        <countRange>1~1</countRange>
+        <price>Expensive</price>
+      </li>
+    </stockGenerators>
+  </TraderKindDef>
+
+  <TraderKindDef ParentName="PhobosTraderShipyardBase" MayRequire="PhobosDthorga.Vehicles">
+    <defName>PhobosTrader_ShipyardMedium</defName>
+    <stockGenerators>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Silver</thingDef>
+        <countRange>900~1600</countRange>
+      </li>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_HarbourGear</tradeTag>
+        <thingDefCountRange>2~3</thingDefCountRange>
+        <countRange>1~4</countRange>
+      </li>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_HullParts</tradeTag>
+        <thingDefCountRange>2~4</thingDefCountRange>
+        <countRange>1~2</countRange>
+        <price>Expensive</price>
+      </li>
+    </stockGenerators>
+  </TraderKindDef>
+
+  <TraderKindDef ParentName="PhobosTraderShipyardBase" MayRequire="PhobosDthorga.Vehicles">
+    <defName>PhobosTrader_ShipyardLarge</defName>
+    <stockGenerators>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Silver</thingDef>
+        <countRange>1600~2800</countRange>
+      </li>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_HarbourGear</tradeTag>
+        <thingDefCountRange>3~3</thingDefCountRange>
+        <countRange>2~6</countRange>
+      </li>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_HullParts</tradeTag>
+        <thingDefCountRange>4~7</thingDefCountRange>
+        <countRange>1~4</countRange>
+        <price>Expensive</price>
+      </li>
+    </stockGenerators>
+  </TraderKindDef>
+
+  <Phobos.Framework.Trade.PhobosTownShopDef MayRequire="PhobosDthorga.Vehicles">
+    <defName>PhobosTownShop_Shipyard</defName>
+    <label>shipyard</label>
+    <traderKind>PhobosTrader_ShipyardSmall</traderKind>
+    <hallMaking>PhobosGoods_BoatParts</hallMaking>
+    <traderKindsByHall>
+      <li>PhobosTrader_ShipyardSmall</li>
+      <li>PhobosTrader_ShipyardMedium</li>
+      <li>PhobosTrader_ShipyardLarge</li>
+    </traderKindsByHall>
+    <oneTownIn>1</oneTownIn>
+  </Phobos.Framework.Trade.PhobosTownShopDef>
 
 </Defs>

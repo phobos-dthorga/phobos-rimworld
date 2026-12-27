@@ -305,7 +305,7 @@ Settings: **A living economy**, on; **Show every town's economy**, off; **People
 
 ### Towns' own halls
 
-With **D'thorga Industry**, other people's towns build **halls** inside their walls: a tannery, a foundry, a gunsmith and fourteen more kinds.
+With **D'thorga Industry**, other people's towns build **halls** inside their walls: a tannery, a foundry, a gunsmith and fifteen more kinds.
 
 - **A town builds** where it or its neighbours have the makings and somebody near wants the goods; **enlarges** a hall that did well for three
   quadrums; and **closes** one that did badly for three.
@@ -314,6 +314,8 @@ With **D'thorga Industry**, other people's towns build **halls** inside their wa
   line of it. Openings and closings reach the radio log and your newspaper.
 - **To help one build, give it a gift.** A quarter of the gift's worth goes to its works, on top of what the gift does for its radio.
 - **A hall short of something slows down.** Its town wants more of that, and pays more for it: a good place to sell yours.
+- **A shipyard has a shop of its own**, in a town by the water, with D'thorga Vehicles: a caravan there presses **Trade with the shipyard** for a
+  [dry dock's](harbour.md#the-dry-dock) gear and a [submarine's parts](strategic-submarine.md#making-her-parts).
 
 ### Towns' mines, farms, mills and salvage yards
 

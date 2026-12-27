@@ -54,7 +54,7 @@ class SavedSums(unittest.TestCase):
 
     def test_every_kind_of_hall_is_read_with_its_parents_figures(self):
         kinds = {kind['key']: kind for kind in replay.hall_kinds([{'family': 'PhobosGoods_Metals', 'workShare': 0.2, 'shares': {'PhobosGoods_Fuels': 1.0}}])}
-        self.assertEqual(len(kinds), 17)
+        self.assertEqual(len(kinds), 18)
         for kind in kinds.values():
             self.assertEqual((len(kind['goods']), len(kind['cost'])), (3, 3))
         self.assertEqual(kinds['PhobosHall_Tannery']['inputs']['PhobosGoods_AnimalGoods'], 0.7)
@@ -171,7 +171,7 @@ class IndustryInputsTests(unittest.TestCase):
         goods = replay._script('goods-report.py', 'goods_report_for_test')
         found = replay.industry_families(goods, {'PhobosGoods_Metals': 4.0})
         families = {family['key']: family for family in found['families']}
-        self.assertEqual(len(families), 20)
+        self.assertEqual(len(families), 21)
         self.assertEqual(families['PhobosGoods_Metals']['groundYields'], ['Ore'])
         self.assertEqual(families['PhobosGoods_Components']['groundYields'], [])
         self.assertEqual(found['worthPerKg'], {'PhobosGoods_Metals': 4.0})

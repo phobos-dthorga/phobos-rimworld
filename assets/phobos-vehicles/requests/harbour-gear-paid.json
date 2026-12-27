@@ -1,0 +1,47 @@
+[
+ {
+  "name": "harbour-gear-goods",
+  "title": "A dry dock's gear: pump set and gate section",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/DryDockGate.png",
+    "role": "our approved dry dock gate, the owner's pick of 19 Dec 2026, which both goods are built into: match its outline weight, shading, steel colours and bolts; do not draw it again"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosVehicles_DockPumpSet and PhobosVehicles_DockGateSection (docs/development/strategic-submarine-yard.md, YD26; D'thorga Vehicles 0.181.0)",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Parts",
+   "size": "one cell each on the ground, 64 px in game at normal zoom",
+   "why": "goods that lie on the ground in the game world take the paid service (assets/AGENTS.md)",
+   "note": "two on one sheet, to spend less; a script cuts them apart. Until picked they borrow our hydraulic ram and the gate itself (config/art-audit.json)",
+   "cut": "ai",
+   "sheet": [
+    2,
+    1
+   ],
+   "pieces": [
+    {
+     "name": "DockPumpSet",
+     "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Parts/DockPumpSet.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "DockGateSection",
+     "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Parts/DockGateSection.png",
+     "size": 128,
+     "square": true
+    }
+   ]
+  },
+  "prompt": "SLIGHTLY TILTED TOP-DOWN VIEW, as the game RimWorld draws an item lying on the ground: mostly from above, with a little of the front side showing.\n\nCreate TWO ORIGINAL item sprites on one sheet, side by side, each alone in the middle of its own half with plenty of empty space round it, on a plain pure white background. Image 1 is our approved dry dock gate from the same game: match its outline weight, shading, steel colours and bolts only; do not draw the gate.\n\nLEFT: a dock pump set. Two stout electric pumps side by side on one flat steel bed frame, each a short round grey-blue motor with cooling ribs joined to a rounded dark iron pump casing, with one thick pipe with a bolted flange coming out of each at the front and a small muted orange hand valve on top of each pipe.\n\nRIGHT: a dock gate section. One stiffened steel box, a little wider than it is deep, about as deep as it is high: grey-blue riveted plate with two raised stiffening ribs across its top, a heavy black rubber seal along its front edge on a strip of brown timber, and bolt holes along both ends where the next section joins.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. They must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals, boats, water or ground, and no shadow outside the objects."
+ }
+]

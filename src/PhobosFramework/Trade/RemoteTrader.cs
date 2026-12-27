@@ -118,8 +118,9 @@ public sealed class RemoteTradeAsk
 /// Framework 0.690.0 one of its shops), with the ask's caravan as the player's side, so the game's own trade window works with a negotiator who is not with the goods. The game's town trade starts from the
 /// negotiator's own caravan (Settlement_TraderTracker); this never does, so Vehicle Framework's patches on that tracker are not reached.
 /// People and animals are neither sold nor bought (the agent's rule: nobody beside the goods can look after them).
+/// Its prices are the town's, as they are to somebody standing there (Framework 0.936.0; a mod that moves towns' prices saw no town before).
 /// </summary>
-public sealed class RemoteTrader : ITrader
+public sealed class RemoteTrader : ITownPricedTrader
 {
     readonly RemoteTradeAsk ask;
     readonly Settlement_TraderTracker? seller;
@@ -134,6 +135,8 @@ public sealed class RemoteTrader : ITrader
     }
 
     public RemoteTradeAsk Ask => ask;
+
+    public Settlement? PricesOf => ask.Town ?? (place as ITownPricedTrader)?.PricesOf;
 
     /// <summary>Who sells at a town: its own trader, or one of its shops; null at a trader place, which sells itself.</summary>
     public Settlement_TraderTracker? Seller => seller;

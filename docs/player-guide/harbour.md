@@ -71,6 +71,9 @@ out, and be worked on out of the water. Any boat may use it.
    cannot be placed. The dock is the gate's width, **11 cells**, and runs **49 cells** back from its seaward edge, its own two rows included.
 4. **Fit the dock pumps** to the gate, from its Upgrades window.
 
+**Its gate takes five gate sections and its pumps two pump sets.** Make them at the vehicle parts bench, or buy them from a parts trader or a town
+with a shipyard (D'thorga Industry).
+
 - **Walls**: wall both sides of the basin and across its head with any wall, rock or anything built solid; a door counts as watertight.
 - **Placing or selecting the gate draws the dock**: the basin in **blue**, its walls **green** where they hold and **red** where one is
   missing, and, as at a mooring post, a **blue square** where a hull of 45 by 9 could turn and a **white line** out to the map's edge.

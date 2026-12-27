@@ -34,6 +34,8 @@
      "reason": "the game's own column, comms console and battery, by path and tinted, on D'thorga Submarines' tubes, stations and switchboard inside her, and the game's door blueprint on her watertight door: never built by the player, and kept until those pieces have pictures of their own (her wall, bulkheads, doors and hatches took the owner's pick of the paid sheet hull-structure on 19 Dec 2026; docs/development/strategic-submarine-hull.md); and the game's fabrication bench, stretched, on her hull shop until assets/phobos-submarines/requests/hull-parts-paid.json is painted (28 Dec 2026)"},
     {"texture": "Phobos/Vehicles/Parts/*", "owner": "PhobosSubmarines_*",
      "reason": "our own armour panel, hydraulic ram and track set, borrowed for her outer panels, ballast pumps and masts until her parts have pictures of their own: asked for in assets/phobos-submarines/requests/hull-parts-paid.json (28 Dec 2026)"},
+    {"texture": "Phobos/Vehicles/Parts/HydraulicActuator", "owner": "PhobosVehicles_DockPumpSet",
+     "reason": "our own hydraulic ram, borrowed for the dock pump set until it has a picture of its own: asked for in assets/phobos-vehicles/requests/harbour-gear-paid.json (28 Dec 2026)"},
     {"texture": "Phobos/Radio/Things/SkyGear/SatelliteMissileHatch", "owner": "PhobosSubmarines_*",
      "reason": "our own satellite missile hatch, borrowed for her launch tube sections until they have their own (hull-parts-paid.json, 28 Dec 2026)"},
     {"texture": "UI/Gizmos/ExtractOxygen_Gizmo",

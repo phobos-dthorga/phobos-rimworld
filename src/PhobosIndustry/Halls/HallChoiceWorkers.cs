@@ -52,7 +52,7 @@ static class HallScores
         if (Market() is not { } near || GameComponent_PhobosHalls.Current is not { } book || town.Faction == null) return plan = new HallPlan();
         return plan = HallRule.Build(LivingEconomy.KeyOf(town), (int)(TownKinds.Of(town)?.Size ?? TownSize.Town), (int)town.Faction.def.techLevel,
             WorldIndustry.GroundOf(town), book.Of(town.ID).Select(static hall => hall.State.Kind).ToList(), near, PhobosHallKindDef.Kinds, GoodsFamilies.Figures,
-            TownKinds.SeedOf(town), Figures);
+            TownKinds.SeedOf(town), Figures, WorldPlaces.ByWater(town.Tile));
     }
 
     public static List<HallState> States(InitiativeActor actor) => (GameComponent_PhobosHalls.Current?.Of(actor.Id) ?? new List<TownHall>()).Select(static hall => hall.State).ToList();

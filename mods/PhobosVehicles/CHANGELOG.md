@@ -4,6 +4,23 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.181.0] - 2026-12-28 - Draft
+
+A dry dock's gate and pumps are built from goods you can make or buy (slice sub-yd-s6; docs/development/strategic-submarine-yard.md, YD26). With D'thorga Framework 0.936.0. The goods, their work
+and the words are agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **Dock gate sections and dock pump sets**, made at the vehicle parts bench after Dry docks, or bought from parts traders and from towns with a shipyard.
+
+### Changed
+
+- **The dry dock gate is built from five gate sections, and its pumps from two pump sets.** The steel and components in all are what they were. The making of them is new work.
+
+### Save compatibility
+
+- Safe to update mid-game. A gate already built stays as it is. A gate still waiting for its goods now asks for the sections as well.
+
 ## [0.180.0] - 2026-12-28 - Draft
 
 Needs D'thorga Framework 0.934.0. The dry dock has research of its own (slice sub-yd-s4; docs/development/strategic-submarine-yard.md, YD14; the owner's card yd-research-field). What it

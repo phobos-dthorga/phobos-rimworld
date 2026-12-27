@@ -4,6 +4,24 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-28 - Draft
+
+Towns by the water may build shipyards (slice sub-yd-s6; docs/development/strategic-submarine-yard.md, YD25; the owner's card yd-sections-source). Needs D'thorga Framework 0.936.0. What a
+shipyard costs, takes and makes is agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **A town by the sea, a lake or a river may build a shipyard.** It takes metal, timber, components and parts, and it sells a dock's gear and the great pieces of a hull. With D'thorga Vehicles.
+- **The Industry page says when a hall has a shop of its own** for your caravans.
+
+### For modders
+
+- PhobosHallKindDef has needsWater: only a town by water builds that kind.
+
+### Save compatibility
+
+- Safe to update mid-game. Towns weigh the new kind at their next look, once a quadrum.
+
 ## [0.10.0] - 2026-12-27 - Draft
 
 A caravan can buy at a place and strip an abandoned one, and wasters lean to salvage yards: slice wi-s4.9 (docs/development/world-industry-slice-4.md,

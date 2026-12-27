@@ -42,6 +42,8 @@ why when it is greyed. Laying her down costs nothing.
   several on the Smithing work type. It is loud, and its rolls need grinding now and then.
 - **The vehicle parts bench** makes what is wired or fitted: consoles, the switchboard, ballast pumps, battery cells, masts and motors.
 - **All her parts take about 123 days of one person's work**, 9,500 steel and 940 plasteel. Start making them long before you lay her down.
+- **Or buy some.** A town with a **shipyard** sells them at about twice their worth, a few at a time, with D'thorga Industry: press **Trade with the
+  shipyard** with a caravan there. No other trader has them, but parts traders carry keel block sets.
 - **One person carries a hull section to the dock.** In a caravan or a vehicle each weighs 130 kg.
 
 | Stage | Parts it waits for |

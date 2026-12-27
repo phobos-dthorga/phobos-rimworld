@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -29,6 +30,15 @@ public sealed class PhobosTownShopDef : Def
     /// <summary>The least tech level a faction found by <see cref="factionsLike"/> has [A].</summary>
     public TechLevel minTechLevel = TechLevel.Industrial;
 
+    /// <summary>
+    /// The family of goods a hall of the town's must make for it to keep this shop (Framework 0.936.0; a shipyard's, YD25 of
+    /// docs/development/strategic-submarine-yard.md), whatever its faction unless <see cref="factions"/> says so. None: a hall is not asked for. Where no
+    /// mod keeps halls (D'thorga Industry does), no town has one.
+    /// </summary>
+    public PhobosGoodsFamilyDef? hallMaking;
+    /// <summary>What the shop sells by the size of that hall, small to large; <see cref="traderKind"/> for a size this has none for.</summary>
+    public List<TraderKindDef> traderKindsByHall = new();
+
     FactionChoice? choice;
 
     FactionChoice Choice => choice ??= new FactionChoice { factions = factions, like = factionsLike, minTechLevel = minTechLevel };
@@ -37,14 +47,25 @@ public sealed class PhobosTownShopDef : Def
 
     /// <summary>Whether this town keeps the shop now: a faction of its list, not the player's, and picked by the rule.</summary>
     public bool KeptAt(Settlement town) =>
-        traderKind != null && town.Faction is { IsPlayer: false } faction && Choice.Takes(faction.def) && TownShopRule.Keeps(town.ID, defName, oneTownIn);
+        traderKind != null && town.Faction is { IsPlayer: false } faction && (AnyFaction || Choice.Takes(faction.def)) && TownShopRule.Keeps(town.ID, defName, oneTownIn)
+        && (hallMaking == null || HallAt(town) != null);
+
+    bool AnyFaction => hallMaking != null && factions.Count == 0 && factionsLike.Count == 0;
+
+    /// <summary>The size of the town's hall this shop sells for, or null where it has none or the shop asks for none.</summary>
+    public HallSize? HallAt(Settlement town) => hallMaking == null ? null : IndustryHalls.Making(town.ID, hallMaking.defName);
+
+    /// <summary>What the shop stocks and buys at a hall of this size.</summary>
+    public TraderKindDef? KindAt(HallSize? hall) => hall is { } size && (int)size < traderKindsByHall.Count ? traderKindsByHall[(int)size] : traderKind;
 
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
         if (traderKind == null) yield return "has no traderKind";
-        else if (traderKind.orbital) yield return $"traderKind {traderKind.defName} is orbital: a town's shop needs a trader kind of the ground";
-        if (factions.Count == 0 && factionsLike.Count == 0) yield return "names no factions";
+        foreach (TraderKindDef kind in traderKindsByHall.Prepend(traderKind!))
+            if (kind is { orbital: true }) yield return $"trader kind {kind.defName} is orbital: a town's shop needs a trader kind of the ground";
+        if (factions.Count == 0 && factionsLike.Count == 0 && hallMaking == null) yield return "names no factions, and asks for no hall";
+        if (traderKindsByHall.Count > 0 && hallMaking == null) yield return "traderKindsByHall needs hallMaking";
         if (oneTownIn < 1) yield return "oneTownIn is below 1";
     }
 }
@@ -57,13 +78,19 @@ public sealed class PhobosTownShopDef : Def
 public sealed class TownShop : Settlement_TraderTracker
 {
     public PhobosTownShopDef? def;
+    // The size of the hall it sells for. Not saved: read again each time the town's shops are asked for, which every sale and order begins with.
+    HallSize? hall;
 
     /// <summary>For loading: the town is passed in, the shop's Def read back.</summary>
     public TownShop(Settlement settlement) : base(settlement) { }
 
     public TownShop(Settlement settlement, PhobosTownShopDef def) : base(settlement) => this.def = def;
 
-    public TraderKindDef? Kind => def?.traderKind;
+    /// <summary>What it stocks and buys now. A hall that grew is told in the next stock; what is on its shelves stays.</summary>
+    public TraderKindDef? Kind => def?.KindAt(hall);
+
+    /// <summary>Reads its hall's size again, for <see cref="TownShops.At"/>.</summary>
+    internal void Look() => hall = def?.HallAt(settlement);
 
     /// <summary>The town's price seed, mixed with the shop's own, so the shop's prices are not the town trader's.</summary>
     public int PriceSeed => Gen.HashCombineInt(RandomPriceFactorSeed, (int)TownShopRule.StableHash(def?.defName ?? ""));
@@ -93,15 +120,18 @@ public static class Patch_SettlementTraderTracker_TraderKind_TownShop
 
 /// <summary>
 /// The go-between the game's trade window opens on for a shop (Framework 0.689.0): the town's faction and price seed, the shop's kind,
-/// stock and name. Built as the game's town is a trader, by passing each question to its tracker.
+/// stock and name. Built as the game's town is a trader, by passing each question to its tracker. Since Framework 0.936.0 it sells at its town's
+/// prices, where a mod keeps any, as the town's own trader does.
 /// </summary>
-public sealed class TownShopTrader : ITrader
+public sealed class TownShopTrader : ITownPricedTrader
 {
     readonly TownShop shop;
 
     public TownShopTrader(TownShop shop) => this.shop = shop;
 
     public TownShop Shop => shop;
+
+    public Settlement? PricesOf => shop.settlement;
 
     public TraderKindDef TraderKind => shop.TraderKind;
 
@@ -155,7 +185,9 @@ public class WorldObjectComp_PhobosTownShops : WorldObjectComp
             var trade = new Command_Action
             {
                 defaultLabel = "PhobosTownShop_Trade".Translate(shop.def!.label.Named("SHOP")),
-                defaultDesc = "PhobosTownShop_TradeDesc".Translate(shop.def!.label.Named("SHOP"), town.LabelCap.Named("TOWN")),
+                defaultDesc = shop.def!.hallMaking == null
+                    ? "PhobosTownShop_TradeDesc".Translate(shop.def.label.Named("SHOP"), town.LabelCap.Named("TOWN"))
+                    : "PhobosTownShop_TradeHallDesc".Translate(shop.def.label.Named("SHOP"), town.LabelCap.Named("TOWN")),
                 icon = TradeIcon,
                 action = () => TownShops.Open(shop, negotiator!),
             };
@@ -201,7 +233,11 @@ public static class TownShops
             shops = comp.shops;
         }
         if (shops != null)
-            foreach (TownShop shop in shops) shop.TraderTrackerTick(); // the game's own expiry of old stock, run when looked at instead of each tick
+            foreach (TownShop shop in shops)
+            {
+                shop.Look();
+                shop.TraderTrackerTick(); // the game's own expiry of old stock, run when looked at instead of each tick
+            }
         return (IReadOnlyList<TownShop>?)shops ?? [];
     }
 
@@ -225,7 +261,11 @@ public static class TownShops
     {
         if (Refusal(shop, negotiator.GetCaravan(), negotiator) != null) return;
         Find.WindowStack.Add(new Dialog_Trade(negotiator, new TownShopTrader(shop)));
-        if (Seen.Wants("framework.town-shop", negotiator, shop.def!.defName)) Seen.Note("framework.town-shop", negotiator, shop.settlement.LabelCap, shop.def!.defName);
+        if (Seen.Wants("framework.town-shop", negotiator, shop.def!.defName))
+            Seen.Note("framework.town-shop", negotiator, shop.settlement.LabelCap, shop.def!.defName, shop.def.HallAt(shop.settlement) is { } hall ? new[]
+            {
+                new KeyValuePair<string, double>("hallSize", (int)hall + 1), new KeyValuePair<string, double>("goods", shop.StockListForReading.Count),
+            } : null);
     }
 
     /// <summary>After a load: a shop whose Def is gone (a mod removed) is closed, its stock with it.</summary>

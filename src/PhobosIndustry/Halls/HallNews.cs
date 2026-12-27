@@ -1,7 +1,9 @@
 using System.Collections.Generic;
+using System.Linq;
 using Phobos.Framework;
 using Phobos.Framework.Initiatives;
 using Phobos.Framework.Rules;
+using Phobos.Framework.Trade;
 using Phobos.Radio.Services;
 using RimWorld;
 using RimWorld.Planet;
@@ -141,6 +143,13 @@ static class HallNews
         return mapLine = MakeMapLine(town);
     }
 
+    /// <summary>The shop a hall sells from, where a mod gives its kind one (0.11.0: a shipyard's); null for most.</summary>
+    static PhobosTownShopDef? SellsAt(Settlement town, TownHall hall)
+    {
+        string? family = PhobosHallKindDef.Of(hall.State.Kind)?.Family;
+        return TownShops.ShopDefs.FirstOrDefault(shop => shop.hallMaking != null && shop.hallMaking.defName == family && shop.KeptAt(town));
+    }
+
     /// <summary>The page's lines: each hall with its size, how it does and why it opened; each place on the world map likewise; the work afoot; what it would do and cannot.</summary>
     static IReadOnlyList<string> MakeLines(Settlement town)
     {
@@ -150,6 +159,7 @@ static class HallNews
             lines.Add("PhobosIndustry_PageHall".Translate(PhobosHallKindDef.LabelOf(hall.State.Kind).CapitalizeFirst().Named("HALL"), SizeLabel(hall.State.Size).Named("SIZE"),
                 Doing(town, hall).Named("DOING")).Resolve());
             if (hall.Why.Length > 0) lines.Add("PhobosIndustry_PageWhy".Translate(hall.Why.Named("REASON")).Resolve());
+            if (SellsAt(town, hall) is { } shop) lines.Add("PhobosIndustry_PageSells".Translate(shop.label.Named("SHOP")).Resolve());
         }
         Places.PlaceWords.PageLines(town, lines);
         if (Places.SmokeWords.Page(town) is { } smoke) lines.Add(smoke);

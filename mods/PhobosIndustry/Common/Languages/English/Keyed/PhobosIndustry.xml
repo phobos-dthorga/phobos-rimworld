@@ -74,6 +74,7 @@
   <!-- The Ledger's Industry page and the world map. -->
   <PhobosIndustry_PageHall>{HALL} ({SIZE}): {DOING}</PhobosIndustry_PageHall>
   <PhobosIndustry_PageWhy>    Opened because {REASON}.</PhobosIndustry_PageWhy>
+  <PhobosIndustry_PageSells>    Its {SHOP} sells to callers: stop a caravan at the town, or order its goods by radio.</PhobosIndustry_PageSells>
   <PhobosIndustry_HallNew>just opened.</PhobosIndustry_HallNew>
   <PhobosIndustry_HallFull>in full work.</PhobosIndustry_HallFull>
   <PhobosIndustry_HallShort>at {SHARE} of its work, {REASON}.</PhobosIndustry_HallShort>

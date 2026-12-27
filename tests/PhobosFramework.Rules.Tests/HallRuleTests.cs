@@ -119,6 +119,18 @@ public class HallRuleTests
     }
 
     [Fact]
+    public void AKindThatNeedsWaterIsOnlyForATownThatHasIt()
+    {
+        (_, HallMarket market) = Two();
+        HallKindFigures yard = Tannery();
+        yard.NeedsWater = true;
+        Assert.Null(HallRule.Build("herders", 1, 4, null, Array.Empty<string>(), market, new[] { yard }, Families(), 7, F, byWater: false).Kind);
+        Assert.Equal("Tannery", HallRule.Build("herders", 1, 4, null, Array.Empty<string>(), market, new[] { yard }, Families(), 7, F, byWater: true).Kind!.Key);
+        // And one that needs none is not held back by dry land.
+        Assert.Equal("Tannery", HallRule.Build("herders", 1, 4, null, Array.Empty<string>(), market, new[] { Tannery() }, Families(), 7, F, byWater: false).Kind!.Key);
+    }
+
+    [Fact]
     public void WithoutItsMainInputItIsNotBuiltAndTheLackIsNamed()
     {
         (_, HallMarket market) = Two();

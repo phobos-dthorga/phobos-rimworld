@@ -4,6 +4,34 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.936.0] - 2026-12-28 - Draft
+
+A town's shipyard sells what a dock and a hull are built from (slice sub-yd-s6; docs/development/strategic-submarine-yard.md, YD24 to YD26; the owner's card yd-sections-source). What it
+stocks, what it charges and the words are agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **A town with a shipyard sells hull sections and dock gear.** Send a caravan there and press Trade with the shipyard. A bigger yard has more of them. Needs D'thorga Industry, whose towns build
+  the shipyards, and D'thorga Vehicles.
+- **Parts traders carry a dock's gear**: pump sets, gate sections and keel blocks.
+
+### Changed
+
+- **A town's shop sells at its town's prices**, as the town's own trader does, where a living economy moves them. The radio dealers' shops do too, and so does trading with a town by radio.
+
+### For modders
+
+- PhobosTownShopDef has hallMaking (a goods family): the shop stands in any town with a hall that makes it. traderKindsByHall gives a small, medium and large hall a trader kind each. With hallMaking
+  the shop needs no factions.
+- Two new trade tags: DThorga_HarbourGear, for what any dock can use, and DThorga_HullParts, for the great pieces of a hull, which only a shipyard reads.
+- New goods family PhobosGoods_BoatParts. A good joins it with PhobosGoodsFamilyExtension.
+- WorldPlaces.ByWater says whether a tile lies by the sea or a lake, or has a river.
+- TownShopTrader is an ITownPricedTrader, so a mod that keeps prices for towns finds a shop's town as it finds a mine's.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.935.0] - 2026-12-28 - Draft
 
 A great hull wears, is refitted and overhauled, takes shore power and has two crews (slice sub-yd-s5; docs/development/strategic-submarine-yard.md, YD17 to YD23; the owner's cards

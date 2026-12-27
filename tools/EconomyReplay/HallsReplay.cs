@@ -85,6 +85,7 @@ sealed class HallsReplay
                 Row = HallRule.RowOf(family, new GoodsInputRow { Family = family, Shares = Shares("measuredInputs"), WorkShare = (double?)k["measuredWork"] ?? 0 },
                     (double?)k["work"] ?? 0, Shares("inputs")),
                 Smoke = (k["smoke"]?.AsArray() ?? new JsonArray()).Select(static v => v!.GetValue<double>()).ToArray(), MetalsShare = (double?)k["metalsShare"] ?? 0,
+                NeedsWater = (bool?)k["needsWater"] ?? false,
             };
             for (int i = 0; i < kind.Goods.Length; i++) kind.Goods[i] *= Play.goodsScale;
             for (int i = 0; i < kind.Cost.Length; i++) kind.Cost[i] = (int)(kind.Cost[i] * Play.costScale);

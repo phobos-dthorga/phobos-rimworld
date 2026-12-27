@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    A dock's gear as goods (D'thorga Vehicles 0.181.0; docs/development/strategic-submarine-yard.md, YD26): the pump sets the dry dock's pumps are fitted from, and
+    the sections its gate is built from (DryDock.xml). Made at the vehicle parts bench, or bought: our parts traders and any town with a shipyard sell them, by the
+    trade tag DThorga_HarbourGear (D'thorga Framework's Traders_Merchants.xml). The dock's whole cost in materials is what it was before [A]: 600 steel and 6
+    components for the gate, 150 steel and 8 components for the pumps; what is new is the bench work. Every figure is authored [A].
+
+    Pictures: borrowed until they have their own (assets/phobos-vehicles/requests/harbour-gear-paid.json); config/art-audit.json says so.
+  -->
+
+  <ThingDef Name="PhobosVehicles_HarbourGearBase" ParentName="ResourceBase" Abstract="True">
+    <techLevel>Industrial</techLevel>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <tradeTags>
+      <li>DThorga_HarbourGear</li>
+    </tradeTags>
+    <statBases>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>PhobosCategory_VehicleParts</li>
+    </thingCategories>
+    <modExtensions>
+      <li Class="Phobos.Framework.WorldMap.PhobosGoodsFamilyExtension">
+        <family>PhobosGoods_BoatParts</family>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosVehicles_HarbourGearBase">
+    <defName>PhobosVehicles_DockPumpSet</defName>
+    <label>dock pump set</label>
+    <description>A pair of electric pumps on one steel bed, with their valves and strainers. Two sets empty a dry dock in half a day.</description>
+    <graphicData>
+      <texPath>Phobos/Vehicles/Parts/HydraulicActuator</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <stackLimit>2</stackLimit>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Mass>60</Mass>
+      <Flammability>0.1</Flammability>
+      <WorkToMake>12000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>60</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <researchPrerequisite>PhobosResearch_DryDocks</researchPrerequisite>
+      <recipeUsers>
+        <li>PhobosVehicles_PartsBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosVehicles_HarbourGearBase">
+    <defName>PhobosVehicles_DockGateSection</defName>
+    <label>dock gate section</label>
+    <description>A stiffened steel box, a fifth of a dry dock's gate, with a timber and rubber face along its edge to keep the sea out.</description>
+    <graphicData>
+      <texPath>Phobos/Vehicles/Harbour/DryDockGate</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,0.4)</drawSize>
+    </graphicData>
+    <stackLimit>2</stackLimit>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Mass>90</Mass>
+      <Flammability>0.1</Flammability>
+      <WorkToMake>9000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>100</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <researchPrerequisite>PhobosResearch_DryDocks</researchPrerequisite>
+      <recipeUsers>
+        <li>PhobosVehicles_PartsBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+</Defs>

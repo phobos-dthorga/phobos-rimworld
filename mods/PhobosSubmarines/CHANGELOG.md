@@ -4,6 +4,21 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.32.0] - 2026-12-28 - Draft
+
+Her parts can be bought at a town with a shipyard (slice sub-yd-s6; docs/development/strategic-submarine-yard.md, YD25 and YD26; the owner's card yd-sections-source). With D'thorga Framework
+0.936.0 and D'thorga Vehicles 0.181.0. What a yard has and what it charges are agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **Buy her hull sections and her other parts from a town with a shipyard**, at about twice what they are worth. A small yard has one or two kinds at a time, a large one up to seven. Needs D'thorga
+  Industry.
+- **Keel block sets are sold by parts traders too**, since any boat in a dock can lie on them.
+
+### Save compatibility
+
+- Safe to update.
+
 ## [0.31.0] - 2026-12-28 - Draft
 
 Keeping her: wear, refits, her overhaul and her two crews (slice sub-yd-s5; docs/development/strategic-submarine-yard.md, YD17 to YD23; the owner's cards yd-hull-fatigue, yd-refit-where and

@@ -260,6 +260,7 @@ def hall_kinds(table, path=None):
             'work': float(text('workShare', '0')),
             'inputs': {li.findtext('family'): float(li.findtext('share')) for li in (e.find('inputs') if e.find('inputs') is not None else [])},
             'smoke': [float(li.text) for li in of('smoke')] if of('smoke') is not None else [], 'metalsShare': float(text('metalsShare', '0')),
+            'needsWater': text('needsWater', 'false').lower() == 'true',
             'measuredWork': row.get('workShare', 0), 'measuredInputs': row.get('shares', {}),
         })
     return kinds
@@ -277,7 +278,8 @@ def industry_inputs(save, ids, people=None):
     worth a kilogram from the patched Defs (goods-report.py's own reading, through tools/GoodsReport), and each town's place on the planet in tiles,
     its owner and its owner's tech level, so the runner can run the same pass the game runs after each quadrum. Answers (industry or None, notes)."""
     notes = ['**World industry** runs after each quadrum as in the game, watch only. **Not in it**: the ground (every town\'s counts as neutral, '
-             'as no ground sheet is worked out here) and relations (every faction at peace, so no deal breaks for war). **Town sizes** are read back '
+             'as no ground sheet is worked out here) and relations (every faction at peace, so no deal breaks for war); and '
+             'every town counts as one by the water, so a shipyard may open where the game would not let it. **Town sizes** are read back '
              'from the people each town\'s own outputs speak for; one with none saved counts as a town.']
     people = people or {}
     goods = _script('goods-report.py', 'goods_report')
