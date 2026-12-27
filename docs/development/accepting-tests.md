@@ -6,8 +6,8 @@ words in [TA9](#ta9-the-shared-rule). [What was built, and what differs from the
 `ta-s4.2` are built too**: 156 rows' claims are written, and [the measure is poor](#as-built-ta-s41-and-ta-s42-and-the-measure): none
 could be proven today. **`ta-s10` has the owner's go** (24 Dec 2026): the one missing note for each row a
 single note short of proof. **That note is written for 23 of the 31 rows, and `ta-s4.3` and `ta-s6.1` are built** (Framework 0.902.1 and Radio Framework 0.557.1, on the
-owner's go of 24 Dec 2026: "go through, `ta-s4`, towards, `ta-s6`"): [what they showed](#as-built-ta-s43-ta-s61-and-ta-s10). `ta-s5` is in the
-kit (1.334.0); its page follows in D'thorga Companion 0.222.0. `ta-s6.2` has its first batch, and 283 rows of it are left. Slices `ta-s7` to `ta-s9` wait for a go. The owner answered all six cards on the day it was designed ([the answers](#the-cards)). Slices:
+owner's go of 24 Dec 2026: "go through, `ta-s4`, towards, `ta-s6`"): [what they showed](#as-built-ta-s43-ta-s61-and-ta-s10). **`ta-s5` is built**
+(kit 1.334.0; the page in D'thorga Companion 0.222.0, whose design record says how it works). `ta-s6.2` has its first batch, and 283 rows of it are left. Slices `ta-s7` to `ta-s9` wait for a go. The owner answered all six cards on the day it was designed ([the answers](#the-cards)). Slices:
 `config/designs/ta.json`.
 
 **The answer first.** A test row leaves the owner's list by itself in one of two ways, each with a label of its own, and neither is ever
@@ -480,7 +480,7 @@ when a row was read, a figure that cannot fail, or a row seen often that never d
 | `ta-s2` | The kit: both ways of being accepted, taken back, claims and `must`; the gate holds new rows to claims | `ta-s1` |
 | `ta-s3` | The game writes failures, errors of ours and session starts | Agreed turns with `sp-s3.6` on `SeenInPlay.cs` |
 | `ta-s4` | Claims read for the 402 rows seen often: those with a look word first, then the 44 with figures (both [built](#as-built-ta-s41-and-ta-s42-and-the-measure)), then the rest ([built](#as-built-ta-s43-ta-s61-and-ta-s10)) | `ta-s2`, `ta-s3` |
-| `ta-s5` | The Tests page's four shelves, Take back, the spot check | `ta-s2` |
+| `ta-s5` | The Tests page's four shelves, Take back, the spot check (built: kit 1.334.0, Companion 0.222.0) | `ta-s2` |
 | `ta-s6` | The 514 rows with no evidence: sorted, then given notes and checks | `ta-s2`, `ta-s3` |
 | `ta-s7` | The sheet of looks, a sketch | `ta-s5`; game runs' pictures |
 | `ta-s8` | Overnight runs that prove rows (GR8), a sketch | `ta-s2`, `ta-s3` |

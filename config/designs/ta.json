@@ -269,7 +269,10 @@
         "date": "2026-12-24",
         "words": "I want you to go through, ta-s4, towards, ta-s6, sequentially, if need be"
       },
-      "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.334.0"}],
+      "built": [
+        {"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.334.0"},
+        {"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.222.0"}
+      ],
       "after": [
         "ta-s2"
       ],
