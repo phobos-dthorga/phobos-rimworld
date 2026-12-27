@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework;
 using RimWorld;
+using UnityEngine;
 using Vehicles;
 using Verse;
 using Verse.AI;
@@ -250,10 +251,31 @@ public class JobDriver_PhobosServiceVehicle : PhobosVehicleWorkDriver
 {
     protected override JobDef JobDef => VehicleSystemsJobDefOf.PhobosVehicleSystems_ServiceVehicle;
 
-    protected override float TotalWork => (Vehicle.GetComp<CompPhobosVehicleSystems>()?.ReadyService()?.Def.service?.work ?? 1f) * (Systems?.BayWorkFactor ?? 1f);
+    /// <summary>Whose service this job is at (Framework 0.935.0): it works, resumes and finishes that one, whatever else becomes ready before it is done.</summary>
+    string? system;
+
+    protected override float TotalWork => Mathf.Max(1f, system == null ? 1f : Systems?.Servicing.WorkOf(system) ?? 1f) * (Systems?.BayWorkFactor ?? 1f);
 
     /// <summary>Each kind of service keeps its own work.</summary>
-    protected override string ResumeOrder => Systems?.ReadyService()?.Def.defName ?? "";
+    protected override string ResumeOrder => system ?? "";
+
+    /// <summary>The job is tied to one service as its work begins, as a repair is to one repair.</summary>
+    protected override void ResetWork()
+    {
+        system = Systems?.ReadyService()?.Def.defName;
+        if (system == null)
+        {
+            EndJobWith(JobCondition.Incompletable);
+            return;
+        }
+        base.ResetWork();
+    }
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Values.Look(ref system, "PhobosVehicleSystems_ServiceSystem");
+    }
 
     protected override StatDef Stat => StatDefOf.ConstructionSpeed;
 
@@ -263,20 +285,25 @@ public class JobDriver_PhobosServiceVehicle : PhobosVehicleWorkDriver
     {
         // Framework 0.139.1: repairs stood down from this vehicle end the job for anyone still at it, without a second report.
         this.FailOn(() => Systems?.RepairsPaused == true);
+        // Framework 0.935.0: another service took its supplies, or she left the dock. The job ends with its work kept for when they are back. Looked at now and then.
+        this.FailOn(() => system != null && pawn.IsHashIntervalTick(LookEveryTicks) && Systems?.Servicing.ReadyServiceOf(system) == null);
         foreach (Toil toil in base.MakeNewToils()) yield return toil;
     }
 
+    const int LookEveryTicks = 60;
+
     protected override void WorkComplete(Pawn actor)
     {
-        // Framework 0.139.1: no service is ready any more (another mechanic did it, or it now waits for the dyno bay or its supplies):
+        // Framework 0.139.1: it is not ready any more (another mechanic did it, or it now waits for the dyno bay or its supplies):
         // the job ends quietly. Only a service that is ready and still cannot be done is a stall worth standing repairs down for.
+        // A job saved before it was tied to a service has none: it does what is ready, as it did.
         CompPhobosVehicleSystems? systems = Systems;
-        if (systems?.ReadyService() == null)
+        if ((system == null ? systems?.ReadyService() : systems?.Servicing.ReadyServiceOf(system)) == null)
         {
             EndJobWith(JobCondition.Incompletable);
             return;
         }
-        Finished(actor, systems.CompleteService(actor));
+        Finished(actor, systems!.CompleteService(actor, system));
     }
 }
 

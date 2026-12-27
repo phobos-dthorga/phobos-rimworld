@@ -225,7 +225,7 @@ internal sealed class VehicleSystemsGizmos
                 action = () => Find.WindowStack.Add(new Dialog_PhobosVehicleFittings(comp)),
             };
         }
-        if (VehicleFittings.RigReach > 0)
+        if (VehicleFittings.RigReach > 0 && !comp.Props.hull)
         {
             // Any vehicle can be diagnosed once the player has a tuning rig to do it at; the button says what it waits for.
             string? waiting = comp.Diagnostics.Requested ? comp.Diagnostics.WaitingFor() : null;
@@ -238,7 +238,8 @@ internal sealed class VehicleSystemsGizmos
                 toggleAction = () => comp.Diagnostics.SetRequested(!comp.Diagnostics.Requested),
             };
         }
-        if (comp.Servicing.AllServices().Any())
+        if (comp.Props.hull) yield return HullRefits.Gizmo(comp);
+        else if (comp.Servicing.AllServices().Any())
         {
             yield return new Command_Toggle
             {

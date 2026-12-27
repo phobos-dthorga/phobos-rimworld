@@ -1443,7 +1443,7 @@
     {
       "id": "sub-yd-s5",
       "name": "Keeping her: refits, wear and upkeep (Part three)",
-      "touches": ["src/PhobosSubmarines/Yard/", "src/PhobosFramework/Machines/MachineWear.cs"],
+      "touches": ["src/PhobosFramework.Vehicles/Hulls/", "mods/PhobosSubmarines/Common/Defs/Phobos/Submarines/HerSystems.xml"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -1455,6 +1455,16 @@
       "rows": [
         "SB68",
         "YD17-YD23"
+      ],
+      "built": [
+        {
+          "mod": "D'thorga Framework",
+          "version": "0.935.0"
+        },
+        {
+          "mod": "D'thorga Submarines",
+          "version": "0.31.0"
+        }
       ]
     },
     {

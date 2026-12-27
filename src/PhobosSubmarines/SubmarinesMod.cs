@@ -35,6 +35,13 @@ public class SubmarinesSettings : ModSettings
     /// </summary>
     public bool sicknessInSharedAir = true;
 
+    /// <summary>
+    /// "Dives tire her hull" (0.31.0; docs/development/strategic-submarine-yard.md, YD18, card yd-hull-fatigue, "Settings with their risk": low risk, on):
+    /// each dive uses some of what her last inspection allows, and past it she keeps one rung above her deepest until she is inspected in a dry
+    /// dock. Off, only her systems wear.
+    /// </summary>
+    public bool divesTireHull = true;
+
     public override void ExposeData()
     {
         base.ExposeData();
@@ -42,6 +49,7 @@ public class SubmarinesSettings : ModSettings
         Scribe_Values.Look(ref monthsBelow, "PhobosSubmarines_MonthsBelow", true);
         Scribe_Values.Look(ref shortWatchTires, "PhobosSubmarines_ShortWatchTires", true);
         Scribe_Values.Look(ref sicknessInSharedAir, "PhobosSubmarines_SicknessInSharedAir", true);
+        Scribe_Values.Look(ref divesTireHull, "PhobosSubmarines_DivesTireHull", true);
     }
 }
 
@@ -55,7 +63,7 @@ public class SubmarinesMod : SettingsBookMod
     public const string PackageId = "PhobosDthorga.Submarines";
     /// <summary>The Harmony ID is the packageId; never change it once the mod is published. Nothing is patched yet.</summary>
     public const string HarmonyId = PackageId;
-    public const string ModVersion = "0.30.0";
+    public const string ModVersion = "0.31.0";
     public const string LogPrefix = "[D'thorga Submarines]";
 
     public static readonly Phobos.Logging.PhobosLog Logger = Framework.Logging.Logs.For("D'thorga Submarines");
@@ -85,23 +93,28 @@ public class SubmarinesMod : SettingsBookMod
             () => "PhobosSubmarines_SettingShortWatchDesc".Translate(), () => Settings.shortWatchTires, x => Settings.shortWatchTires = x, true);
         Framework.Setup.SetupSettings.Tick("submarines.sicknessInSharedAir", this, () => "PhobosSubmarines_SettingSharedAir".Translate(),
             () => "PhobosSubmarines_SettingSharedAirDesc".Translate(), () => Settings.sicknessInSharedAir, x => Settings.sicknessInSharedAir = x, true);
+        Framework.Setup.SetupSettings.Tick("submarines.divesTireHull", this, () => "PhobosSubmarines_SettingDivesTire".Translate(),
+            () => "PhobosSubmarines_SettingDivesTireDesc".Translate(), () => Settings.divesTireHull, x => Settings.divesTireHull = x, true);
     }
 
-    /// <summary>Saves the settings, then gives her stages the pace chosen, so it takes effect without a restart.</summary>
+    /// <summary>Saves the settings, then gives her stages the pace chosen and her hull its choice, so both take effect without a restart.</summary>
     public override void WriteSettings()
     {
         base.WriteSettings();
         ApplyPace();
     }
 
-    /// <summary>Writes the pace into every staged build of this mod's (her frame, and the stages worked round her): the Framework reads it from their Defs.</summary>
+    /// <summary>Writes the pace into every staged build of this mod's (her frame, and the stages worked round her), and whether dives tire her hull: the
+    /// Framework reads both from their Defs.</summary>
     void ApplyPace()
     {
         float scale = StagedBuildRule.Scale(Settings.buildPace);
         foreach (ThingDef def in content.AllDefs.OfType<ThingDef>())
         {
             if (def.GetModExtension<PhobosStagedBuildExtension>() is { } stages) stages.workScale = scale;
-            if (def.GetCompProperties<VehicleSystems.CompProperties_PhobosHullYard>() is { } yard) yard.workScale = scale;
+            if (def.GetCompProperties<VehicleSystems.CompProperties_PhobosHullYard>() is not { } yard) continue;
+            yard.workScale = scale;
+            yard.divesTire = Settings.divesTireHull;
         }
     }
 
@@ -112,6 +125,7 @@ public class SubmarinesMod : SettingsBookMod
         list.Radio("PhobosSubmarines_SettingBuildPace".Translate(), ref s.buildPace, BuildPace.Normal, (BuildPace[])System.Enum.GetValues(typeof(BuildPace)),
             x => ("PhobosSubmarines_BuildPace" + x).Translate(), x => ("PhobosSubmarines_BuildPace" + x + "Desc").Translate(),
             "PhobosSubmarines_SettingBuildPaceDesc".Translate());
+        list.Check("PhobosSubmarines_SettingDivesTire".Translate(), ref s.divesTireHull, true, "PhobosSubmarines_SettingDivesTireDesc".Translate());
         list.Section("PhobosSubmarines_SectionCrew".Translate());
         list.Check("PhobosSubmarines_SettingMonthsBelow".Translate(), ref s.monthsBelow, true, "PhobosSubmarines_SettingMonthsBelowDesc".Translate());
         list.Check("PhobosSubmarines_SettingShortWatch".Translate(), ref s.shortWatchTires, true, "PhobosSubmarines_SettingShortWatchDesc".Translate());

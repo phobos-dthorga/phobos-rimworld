@@ -59,13 +59,13 @@ public static class FireFighting
     // ---- At start-up ----
 
     /// <summary>
-    /// Appends the extinguisher's bracket to every design with a loadout but trailers, and the suppression systems' parts: to a design whose
+    /// Appends the extinguisher's bracket to every design with a loadout but trailers and hulls with rooms, and the suppression systems' parts: to a design whose
     /// upgrade tree has suppression nodes (ours), and to another author's design that counts as armoured, as mounts its fittings go on.
     /// Appended last, after the glass, so the saved order of every earlier part stays as it was.
     /// </summary>
     internal static void Apply(VehicleDef def, CompProperties_PhobosVehicleSystems props)
     {
-        if (props.trailer || def.components == null) return;
+        if (props.trailer || props.hull || def.components == null) return;
         string cab = props.roleKeys.ContainsKey("Cabin") ? "Cabin" : "Engine";
         Append(def, props, BracketKey, BracketRole, Rules.bracketLabel, Rules.bracketHealth, cab);
         FireZones nodes = NodeZones(def);

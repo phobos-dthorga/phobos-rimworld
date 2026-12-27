@@ -15,7 +15,7 @@ namespace Phobos.VehicleSystems;
 /// A hull's own window (Framework 0.804.0; SB8 in docs/development/strategic-submarine.md, slice sub-s10.2): closed is most of her life, so this is
 /// where she is run from without opening her. Each room's plan drawn as a cutaway (her deck bow to the right, its compartments in their own
 /// shades, her fixed pieces and hatches), a dot for each person in it, open or closed; each room's state with a button to look inside; and her
-/// five budgets as gauges with the census's lines beneath. The plot of contacts, the posts of her watch bill and her plant's own figures join it
+/// five budgets as gauges with the census's lines beneath. Since Framework 0.935.0 her refit list, her overhaul and her two crews stand above them. The plot of contacts, the posts of her watch bill and her plant's own figures join it
 /// with their own slices (sub-s7, sub-pe-s2, sub-s12). Presentation only: every order is a call to <see cref="HullRooms"/>.
 /// </summary>
 public class Window_PhobosHull : KitPanel
@@ -36,7 +36,7 @@ public class Window_PhobosHull : KitPanel
     };
 
     readonly CompPhobosHullRooms comp;
-    Vector2 scroll;
+    readonly KitScroll scroll = new();
 
     protected override Vector2 WantedSize => new(1100f, 620f);
     protected override string Title => "PhobosHullWindow_Title".Translate(comp.Vehicle.LabelShortCap.Named("VEHICLE")).Resolve();
@@ -154,9 +154,11 @@ public class Window_PhobosHull : KitPanel
 
     // ---- Her rooms and budgets ----
 
-    void DrawSide(Rect rect)
+    void DrawSide(Rect side)
     {
-        float y = rect.y;
+        // The whole side scrolls as one (Framework 0.935.0): her refit list is as long as she is worn.
+        Rect rect = scroll.Begin(side);
+        float y = 0f;
         foreach (HullRoomSpec spec in comp.Props.rooms)
         {
             var row = new Rect(rect.x, y, rect.width, RoomRow);
@@ -177,10 +179,19 @@ public class Window_PhobosHull : KitPanel
             }
             y += RoomRow + 4f;
         }
+        if (HullCrewsButton is { } bill)
+        {
+            var row = new Rect(rect.x, y, rect.width, RoomRow);
+            TooltipHandler.TipRegion(row, "PhobosHullCrews_OpenDesc".Translate().Resolve());
+            if (Widgets.ButtonText(row, "PhobosHullCrews_Open".Translate())) Window_PhobosHullCrews.Show(bill);
+            y += RoomRow + 4f;
+        }
+        DrawUpkeep(ref y, rect);
         PhobosWidgets.Section(ref y, rect.x, rect.width, "PhobosHullWindow_Budgets".Translate());
         if (comp.Budgets is not { } b)
         {
             Widgets.Label(new Rect(rect.x, y, rect.width, 48f), "PhobosHullWindow_NoCensus".Translate());
+            scroll.End(y + 48f);
             return;
         }
         Gauge(ref y, rect, "PhobosHullWindow_GaugeWeight".Translate(), b.WeightShare);
@@ -190,12 +201,58 @@ public class Window_PhobosHull : KitPanel
         Gauge(ref y, rect, "PhobosHullWindow_GaugeCooling".Translate(), b.CoolingShare);
         Gauge(ref y, rect, "PhobosHullWindow_GaugeAir".Translate(), b.AirServesPeople <= 0 ? (b.Breathers > 0 ? double.PositiveInfinity : 0) : b.Breathers / b.AirServesPeople);
         y += Gap;
-        var lines = new Rect(rect.x, y, rect.width, rect.yMax - y);
         string text = HullRooms.Inspect(comp);
-        var inner = new Rect(0f, 0f, lines.width - 16f, Text.CalcHeight(text, lines.width - 16f));
-        Widgets.BeginScrollView(lines, ref scroll, inner);
-        Widgets.Label(inner, text);
-        Widgets.EndScrollView();
+        float height = Text.CalcHeight(text, rect.width);
+        Widgets.Label(new Rect(rect.x, y, rect.width, height), text);
+        scroll.End(y + height);
+    }
+
+    CompPhobosWatchBill? HullCrewsButton => comp.Vehicle.GetComp<CompPhobosWatchBill>();
+
+    /// <summary>
+    /// Keeping her (Framework 0.935.0; YD19 and YD21): each worn system with how worn it is and the person-days its refit takes, what waits for the dock said
+    /// so, the order for the refit, and her long overhaul with its reason when it cannot start.
+    /// </summary>
+    void DrawUpkeep(ref float y, Rect rect)
+    {
+        if (comp.Vehicle.GetComp<CompPhobosVehicleSystems>() is not { Usable: true } systems) return;
+        List<RefitItem> wanted = HullRefits.Wanted(comp.Vehicle);
+        PhobosWidgets.Section(ref y, rect.x, rect.width, "PhobosHullYard_Upkeep".Translate());
+        if (wanted.Count == 0) y += PhobosWidgets.WrappedLine(rect.x, y, rect.width, "PhobosHullYard_NothingWorn".Translate().Resolve()) + 4f;
+        else
+        {
+            foreach (RefitItem item in wanted.OrderByDescending(static item => item.Wear))
+            {
+                Color colour = item.Wear >= 1f ? PhobosWidgets.Bad : item.Wear >= 0.75f ? PhobosWidgets.Caution : Color.white;
+                Rect row = PhobosWidgets.FigureRow(ref y, rect.x, rect.width, item.State.Def.LabelCap, item.Wear.ToStringPercent(), item.PersonDays.ToString("0.#"), colour);
+                TooltipHandler.TipRegion(row, (item.Service.inDock ? "PhobosHullYard_RefitLineDock" : "PhobosHullYard_RefitLine").Translate(item.State.Def.label.Named("SYSTEM"),
+                    item.Wear.ToStringPercent().Named("WORN"), item.PersonDays.ToString("0.#").Named("DAYS")).Resolve() + "\n\n" + item.State.Def.description);
+            }
+            y += PhobosWidgets.WrappedLine(rect.x, y, rect.width, "PhobosHullYard_RefitList".Translate(HullRefits.WorkWords(wanted).Named("WORK")).Resolve()) + 4f;
+        }
+        var order = new Rect(rect.x, y, rect.width, RoomRow);
+        if (HullRefits.Refusal(systems) is { } nothing) KitRows.Unusable(order, "PhobosHullYard_Refit".Translate(), nothing);
+        else if (KitRows.Switch(order, "PhobosHullYard_Refit".Translate(), systems.ServiceRequested, "PhobosHullYard_RefitDesc".Translate())) systems.SetServiceRequested(!systems.ServiceRequested);
+        y += RoomRow + 4f;
+        if (HullYards.Of(comp.Vehicle) is { Props.overhaul.Count: > 0 } yard)
+        {
+            var overhaul = new Rect(rect.x, y, rect.width, RoomRow);
+            if (yard.Overhauling)
+            {
+                if (Widgets.ButtonText(overhaul, "PhobosHullYard_StopOverhaul".Translate()))
+                    Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("PhobosHullYard_StopOverhaulSure".Translate(comp.Vehicle.LabelShort.Named("VEHICLE")), yard.StopOverhaul, destructive: true));
+            }
+            else if (yard.OverhaulRefusal() is { } why) KitRows.Unusable(overhaul, "PhobosHullYard_StartOverhaul".Translate(), why);
+            else
+            {
+                TooltipHandler.TipRegion(overhaul, "PhobosHullYard_StartOverhaulDesc".Translate(comp.Vehicle.LabelShort.Named("VEHICLE")).Resolve());
+                if (Widgets.ButtonText(overhaul, "PhobosHullYard_StartOverhaul".Translate()))
+                    Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("PhobosHullYard_StartOverhaulSure".Translate(comp.Vehicle.LabelShort.Named("VEHICLE"),
+                        yard.OverhaulGoods().Named("GOODS")), () => yard.StartOverhaul()));
+            }
+            y += RoomRow + 4f;
+        }
+        y += Gap;
     }
 
     /// <summary>A budget's share of its limit as a gauge: green under the census's slow mark, amber to the limit, red past it.</summary>

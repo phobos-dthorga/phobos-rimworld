@@ -50,7 +50,7 @@ public static class MachineAttention
 }
 
 /// <summary>A message when the stage starts, at most once in the host's cooldown. Key arguments: {VEHICLE} and {MACHINE}, both the machine's
-/// short label. A warning stage's words are said by the side's standing alert while it holds instead ("Vehicles need attention", "Machine needs
+/// short label, and {SYSTEM}, the worn system's own label (Framework 0.935.0). A warning stage's words are said by the side's standing alert while it holds instead ("Vehicles need attention", "Machine needs
 /// seeing to"); only a stage that stops or harms the machine, or a vehicle part condition's, still sends them as a message.</summary>
 public class Effect_Message : MachineEffect
 {
@@ -75,13 +75,13 @@ public class Effect_Message : MachineEffect
         if (!notices.MayNotify(context.StageKey, notices.MessageCooldownHours)) return;
         string key = notices.Words(message, hotAirMessage);
         string label = thing.LabelShort;
-        string text = key.Translate(label.Named("VEHICLE"), label.Named("MACHINE"));
+        string text = key.Translate(label.Named("VEHICLE"), label.Named("MACHINE"), context.Machine.Spec.label.Named("SYSTEM"));
         if (notice != null) PhobosNotices.Send(notice, text, thing);
         else Messages.Message(text, thing, type ?? MessageTypeDefOf.NegativeEvent);
     }
 }
 
-/// <summary>A letter when the stage starts, for the rare and costly (a seized engine). Key arguments: {VEHICLE} and {MACHINE}.</summary>
+/// <summary>A letter when the stage starts, for the rare and costly (a seized engine). Key arguments: {VEHICLE}, {MACHINE} and {SYSTEM}.</summary>
 public class Effect_Letter : MachineEffect
 {
     public string label = "";
@@ -98,9 +98,9 @@ public class Effect_Letter : MachineEffect
         if (thing.Faction != Faction.OfPlayer || context.Host is not IMachineNotices notices) return;
         if (!notices.MayNotify(context.StageKey + ":letter", notices.LetterCooldownHours)) return;
         string name = thing.LabelShort;
-        NamedArgument vehicle = name.Named("VEHICLE"), machine = name.Named("MACHINE");
+        NamedArgument vehicle = name.Named("VEHICLE"), machine = name.Named("MACHINE"), system = context.Machine.Spec.label.Named("SYSTEM");
         string body = notices.Words(text, hotAirText);
-        if (notice != null) PhobosNotices.Send(notice, label.Translate(vehicle, machine), thing, words: body.Translate(vehicle, machine), grade: MailGrade.Priority);
-        else Find.LetterStack.ReceiveLetter(label.Translate(vehicle, machine), body.Translate(vehicle, machine), letter ?? LetterDefOf.NegativeEvent, thing);
+        if (notice != null) PhobosNotices.Send(notice, label.Translate(vehicle, machine, system), thing, words: body.Translate(vehicle, machine, system), grade: MailGrade.Priority);
+        else Find.LetterStack.ReceiveLetter(label.Translate(vehicle, machine, system), body.Translate(vehicle, machine, system), letter ?? LetterDefOf.NegativeEvent, thing);
     }
 }

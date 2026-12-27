@@ -122,6 +122,8 @@ public class CompPhobosHullRooms : ThingComp, IPhobosRoomHost, IPhobosHullHost
 
     /// <summary>Her batteries and plant as her last census counted them (SH22). Derived, not saved.</summary>
     public HullCharge? Charge => charge;
+    /// <summary>What she took from the shore at her last look, in watts (Framework 0.935.0). Not saved: the next look counts again.</summary>
+    internal double shoreWatts;
     internal HullCharge? charge; // not saved: the next census counts again
     int lastChargeTick = -1; // not saved: the first look after a load draws nothing
 
@@ -159,11 +161,14 @@ public class CompPhobosHullRooms : ThingComp, IPhobosRoomHost, IPhobosHullHost
         get
         {
             HullBudgetFigures own = Props.Figures;
+            // What her worn systems take from her (Framework 0.935.0, YD17): her air plant, her sea-water circuit and her quiet.
+            HullFaults worn = HullFaults.Of(Vehicle);
             return own with
             {
+                AirServesPeople = System.Math.Max(0, own.AirServesPeople - worn.AirServesFewer),
                 LiftKg = own.LiftKg + Vehicle.GetStatValue(HullRoomDefOf.Phobos_HullLift),
-                CoolingWatts = own.CoolingWatts + Vehicle.GetStatValue(HullRoomDefOf.Phobos_HullCooling),
-                HullQuietDecibels = own.HullQuietDecibels + Vehicle.GetStatValue(HullRoomDefOf.Phobos_HullQuiet) + yardQuietDecibels,
+                CoolingWatts = System.Math.Max(0, own.CoolingWatts + Vehicle.GetStatValue(HullRoomDefOf.Phobos_HullCooling) - worn.CoolingLostWatts),
+                HullQuietDecibels = own.HullQuietDecibels + Vehicle.GetStatValue(HullRoomDefOf.Phobos_HullQuiet) + yardQuietDecibels - worn.LouderDecibels,
             };
         }
     }
@@ -475,11 +480,11 @@ public static class HullRooms
         return OpenRefusal(comp, first.key);
     }
 
-    /// <summary>Why nobody may go through this hatch now, or null: out, she must stand on a map; on, the room beyond must open.</summary>
+    /// <summary>Why nobody may go through this hatch now, or null: out, she must stand on a map and not be under the water; on, the room beyond must open.</summary>
     public static string? ThroughRefusal(CompPhobosHullRooms comp, Building_PhobosHullHatch hatch)
     {
         if (hatch.leadsTo == HullPlanRule.Outside)
-            return comp.Vehicle.Spawned ? null : "PhobosHullRooms_OutUnderWay".Translate(comp.Vehicle.LabelShort.Named("VEHICLE")).Resolve();
+            return comp.Vehicle.Spawned && !Submersibles.IsHidden(comp.Vehicle) ? null : "PhobosHullRooms_OutUnderWay".Translate(comp.Vehicle.LabelShort.Named("VEHICLE")).Resolve();
         if (comp.Spec(hatch.leadsTo) == null) return "PhobosHullRooms_NoSuchRoom".Translate().Resolve();
         return comp.Open(hatch.leadsTo) != null ? null : OpenRefusal(comp, hatch.leadsTo);
     }
@@ -754,6 +759,7 @@ public static class HullRooms
         bool plain = VehicleSystemsMod.Settings.displayMode == DisplayMode.Plain;
         if (Yard(comp, plain) is { } yard) lines.Add(yard);
         lines.AddRange(HullPlant.Lines(comp));
+        if (HullShorePower.Line(comp) is { } shore) lines.Add(shore);
         if (comp.Budgets is not { } b) return string.Join("\n", lines);
         string dive = b.Dive switch
         {
@@ -799,17 +805,7 @@ public static class HullRooms
     }
 
     /// <summary>Whether she lies in a dry dock's basin on her map (YD6's "In dock"): read from the docks, changing nothing.</summary>
-    public static bool InDock(VehiclePawn vehicle)
-    {
-        if (!vehicle.Spawned) return false;
-        foreach (CompPhobosDryDock dock in CompPhobosDryDock.On(vehicle.Map))
-        {
-            if (dock.parent.def.GetModExtension<PhobosDryDockExtension>() is not { } shape) continue;
-            DockBasin basin = DockBasin.Of(dock.parent, shape);
-            if (CellRect.FromLimits(basin.At(0, 0), basin.At(basin.length - 1, basin.width - 1)).Contains(vehicle.Position)) return true;
-        }
-        return false;
-    }
+    public static bool InDock(VehiclePawn vehicle) => CompPhobosDryDock.Holding(vehicle) != null;
 
     // ---- The orders ----
 

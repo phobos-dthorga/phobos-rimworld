@@ -48,6 +48,9 @@ internal sealed class VehicleStatFactors
     /// into the move speed factor.</summary>
     public float EnginePowerFactor { get; private set; } = 1f;
 
+    /// <summary>What a hull's worn systems take from her now (Framework 0.935.0; derived, never saved).</summary>
+    public HullFaults Hull { get; private set; } = HullFaults.None;
+
     /// <summary>Whether lost engine power is carried by the drivetrain model (full mode, a ground drivetrain) rather than as lost speed.</summary>
     public bool PowerLossInModel => comp.Powertrain is { Full: true, Ground: true };
 
@@ -82,6 +85,7 @@ internal sealed class VehicleStatFactors
         float flightFuel = 1f;
         float engineFuel = 1f;
         float enginePower = 1f;
+        HullFaults hull = HullFaults.None;
         foreach ((SystemContext context, StageSpec stage, string _) in comp.StagesInForce())
         {
             foreach (MachineEffect shared in stage.effects)
@@ -93,6 +97,7 @@ internal sealed class VehicleStatFactors
                 flightFuel *= effect.FlightFuelFactor;
                 engineFuel *= effect.EngineFuelFactor;
                 enginePower *= effect.EnginePowerFactor;
+                if (effect.Fault is { } fault) hull = hull.With(fault);
                 // Step S8: the effect names its one stat, where every stat in the game was asked in turn before.
                 if (effect.FactorStat is not { } stat) continue;
                 float factor = effect.StatFactor(stat);
@@ -100,6 +105,7 @@ internal sealed class VehicleStatFactors
             }
         }
         ChargeFactor = charge;
+        Hull = hull;
         // Gap T-3 (Framework 0.132.0): flying between tiles follows the engines too, through the same factor the stages use.
         FlightFuelFactor = flightFuel * (float)(comp.Powertrain?.WorldFlightFuelShare() ?? 1);
         EngineFuelFactor = engineFuel;

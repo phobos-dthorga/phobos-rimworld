@@ -34,7 +34,7 @@ public static class Glass
     /// An open design takes it only where it is marked as having a windscreen alone (Framework 0.268.0, the open-top Humvee).</summary>
     internal static void Apply(VehicleDef def, CompProperties_PhobosVehicleSystems props)
     {
-        if (props.trailer || def.components == null || def.components.Any(p => p.key == Key)) return;
+        if (props.trailer || props.hull || def.components == null || def.components.Any(p => p.key == Key)) return;
         PhobosFittedEquipmentExtension? fitted = def.GetModExtension<PhobosFittedEquipmentExtension>();
         bool windscreen = (fitted?.glass ?? props.loadout?.glass) == GlassKind.Windscreen;
         if ((!Cabins.Closed(def, props.loadout) && !windscreen) || fitted?.noGlass == true) return;

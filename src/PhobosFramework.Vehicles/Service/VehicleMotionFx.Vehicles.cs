@@ -35,7 +35,7 @@ public sealed partial class VehicleMotionFx
         int was = indicatorSide;
         indicatorSide = 0;
         // A land vehicle driving on the map, whose electrics have power; a trailer's lamps follow the vehicle towing it, which is not modelled.
-        if (!onGround || comp.IsTrailer || !comp.LoadsPowered) return;
+        if (!onGround || comp.IsTrailer || comp.Props.hull || !comp.LoadsPowered) return;
         if (v.vehiclePather is not { Moving: true, curPath: { IsValid: true } path }) return;
         int ahead = Mathf.Min(Rules.indicatorAheadNodes, path.NodesLeft - 1);
         if (ahead < 1) return;
@@ -55,7 +55,7 @@ public sealed partial class VehicleMotionFx
 
     void LookAtCab(VehiclePawn v)
     {
-        cabLit = !comp.IsTrailer && comp.LoadsPowered && When_Dark.IsDark(v) && v.AllPawnsAboard.Count > 0;
+        cabLit = !comp.IsTrailer && !comp.Props.hull && comp.LoadsPowered && When_Dark.IsDark(v) && v.AllPawnsAboard.Count > 0;
         if (cabLit && Seen.Wants("vehicles.fx-cab", v)) Seen.Note("vehicles.fx-cab", v, v.AllPawnsAboard.Count + " aboard");
     }
 

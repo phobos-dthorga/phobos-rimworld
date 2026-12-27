@@ -1549,7 +1549,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     public SystemState? ReadyService() => Servicing.ReadyService();
     public bool WaitsForRig(SystemState state) => Servicing.WaitsForRig(state);
     public SystemState? ServiceWaitingForRig() => Servicing.ServiceWaitingForRig();
-    public bool CompleteService(Pawn mechanic) => Servicing.CompleteService(mechanic);
+    public bool CompleteService(Pawn mechanic, string? system = null) => Servicing.CompleteService(mechanic, system);
     public bool CompleteServiceByHelper(string system, string helper) => Servicing.CompleteServiceByHelper(system, helper);
 
     // ---- Jump-starting: VehicleJumpStarts (Framework 0.804.1, split by concern) ----

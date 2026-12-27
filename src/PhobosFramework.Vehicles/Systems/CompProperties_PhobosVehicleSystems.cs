@@ -110,6 +110,8 @@ public class CompProperties_PhobosVehicleSystems : VehicleCompProperties
     public int originalPartCount;
     /// <summary>The design is a trailer (Framework 0.133.0): no engine, crew or hitch of its own; it moves when what tows it moves.</summary>
     public bool trailer;
+    /// <summary>The design is a hull with rooms (Framework 0.935.0; <see cref="PhobosVehicleLoadoutDef.hull"/>): no cab, no dashboard, and her own mending.</summary>
+    public bool hull;
     /// <summary>The loadout's drivetrain (with its overrides) and flight profile, if any.</summary>
     public LoadoutDrivetrain? drivetrain;
     public PhobosVehicleFlightProfileDef? flightProfile;

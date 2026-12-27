@@ -13,7 +13,7 @@ build her in a [dry dock](harbour.md#the-dry-dock), stage by stage. How any subm
 5. Put strike missiles in her hold, press **Load tubes from the hold**, then **Launch from a tube**.
 
 **What bites**: **her parts are most of the work**, so make them before you lay her down. **The dock stays shut until she is finished.**
-**Below her depth, or holed, she can be lost with everyone aboard.**
+**Below her depth, or holed, she can be lost with everyone aboard.** **Refit her after each patrol**: some of it needs the dock.
 
 ## Read this first (gotchas)
 
@@ -138,6 +138,39 @@ With D'thorga Signals and Society, press **Launch control** among her buttons an
 - **Each room drawn from end to end**, with a dot for each person aboard. Point at a compartment for its name and who is in it.
 - **Her rooms**, each open, closed with everything kept, or not yet opened, with a **Look inside** button for each.
 - **How she stands**: her weight, trim, list, power, heat and air as gauges.
+- **Keeping her**: what is worn, what its refit takes, and her overhaul.
+- **Her two crews**, to name and to call aboard.
+
+**Fill the watches** splits whoever is aboard into three watches of eight hours, fewer and longer with too few hands. **Name her captain** picks who
+commands her and stands no watch. She will not go deeper with nobody able to stand her helm or her ballast panel.
+
+## Keeping her
+
+**She wears at sea, and never sinks for it.** A worn system costs her something, and she can always hide just under the surface and come home.
+
+| What wears | By what | Worn, she |
+| --- | --- | --- |
+| Motors | Speed; creeping hardly wears them | is slower |
+| Ballast pumps | Time under, faster deep down | takes longer to change depth |
+| Masts | Time with them up | cannot raise them: no snorkel, no radio from below |
+| Sonar | Time under | hears less |
+| Air plant | People breathing below | has air for fewer |
+| Switchboard | Time at sea | gets less of her plant's power |
+| Sea-water circuit | Time at sea | is cooled less |
+| **Shaft seals** (dock) | Time at sea, faster deep down | is louder, then one depth shallower |
+| **Propellers and tiles** (dock) | Time in the water, at her berth too | is louder, then slower |
+| **Pressure hulls** (dock) | Dives: about 25 to her deepest, more if shallower | is one depth shallower until inspected |
+
+- **Press Refit her** once she is home. Mechanics bring the parts and do everything worn, several at once; a half-worn system takes half the work.
+- **Those marked (dock) wait until she stands in a drained dry dock.** The rest is done wherever she lies.
+- **After a month's hard patrol** two people need about two weeks, ten people three or four days.
+- **Shore power**: moored at [steel bollards](harbour.md#the-mooring-post) with a conduit run to them, or in a dry dock, she charges from your power net, up to 10,000 W. She takes only what
+  you make to spare and leaves your batteries half full.
+- **As she ages, a refit leaves more wear behind**, and passes over what it would hardly better. An **overhaul** makes her new: 100 days of one person's work in four stages in the drained dock, with a
+  shaft set, pumps, battery cells, a switchboard, consoles, a mast and panels. She cannot sail until it is done.
+- **Two crews**: put people in **Blue** and **Gold**, then call one aboard while she lies still on the surface; the other goes ashore. One sails while the other rests and refits.
+- **Coming home** from three days or more at sea lifts everyone aboard for a while, more after two weeks.
+- **Dives tire her hull** (mod settings, on) turns the pressure hulls' wear off.
 
 ## How far off she is heard
 

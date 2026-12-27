@@ -240,6 +240,60 @@
         <airServesPeople>6</airServesPeople>
         <hullQuietDecibels>40</hullQuietDecibels>
       </li>
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosWatchBill" />
+      <!-- Keeping her, as hers; no stages of building and no trials, since she was built in another yard (Submarines 0.31.0). -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosHullYard">
+        <cellsPerHand>4</cellsPerHand>
+        <mostHands>12</mostHands>
+        <trialSealedHours>0</trialSealedHours>
+        <!-- Keeping her (Submarines 0.31.0; Part three, YD18 and YD21): twenty-five dives to her test depth use up what an inspection allows, a dive
+             just under the surface a quarter of one; and her long overhaul, a staged build of its own in the drained dock. [A] throughout. -->
+        <fatigueQuantity>hullFatigue</fatigueQuantity>
+        <fatigueCycles>25</fatigueCycles>
+        <ageQuantity>hullAge</ageQuantity>
+        <ageSeaDays>240</ageSeaDays>
+        <homeThought>PhobosSubmarines_HomeFromPatrol</homeThought>
+        <overhaul>
+          <li>
+            <label>opening her up</label>
+            <personDays>20</personDays>
+            <skill>6</skill>
+            <cost>
+              <Steel>200</Steel>
+            </cost>
+          </li>
+          <li>
+            <label>motors, shafts and pumps</label>
+            <personDays>30</personDays>
+            <skill>8</skill>
+            <cost>
+              <PhobosSubmarines_ShaftSet>1</PhobosSubmarines_ShaftSet>
+              <PhobosSubmarines_BallastPump>2</PhobosSubmarines_BallastPump>
+              <ComponentIndustrial>30</ComponentIndustrial>
+            </cost>
+          </li>
+          <li>
+            <label>batteries, cables and consoles</label>
+            <personDays>30</personDays>
+            <skill>8</skill>
+            <cost>
+              <PhobosSubmarines_BatteryCell>8</PhobosSubmarines_BatteryCell>
+              <PhobosSubmarines_SwitchboardSet>1</PhobosSubmarines_SwitchboardSet>
+              <PhobosSubmarines_StationConsole>2</PhobosSubmarines_StationConsole>
+              <PhobosSubmarines_MastSet>1</PhobosSubmarines_MastSet>
+            </cost>
+          </li>
+          <li>
+            <label>closing and tiling</label>
+            <personDays>20</personDays>
+            <skill>8</skill>
+            <cost>
+              <PhobosSubmarines_OuterPanel>8</PhobosSubmarines_OuterPanel>
+              <Plasteel>40</Plasteel>
+            </cost>
+          </li>
+        </overhaul>
+      </li>
     </comps>
   </Vehicles.VehicleDef>
 

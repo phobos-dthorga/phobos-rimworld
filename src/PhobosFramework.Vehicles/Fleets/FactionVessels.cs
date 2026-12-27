@@ -250,6 +250,8 @@ public class MapComponent_PhobosVesselBerth : MapComponent
             HullRooms.Of(vehicle)?.SetYard(faction, vessel.quietDecibels);
             Rot4 facing = spot.AlongX ? Rot4.East : Rot4.North;
             GenSpawn.Spawn(vehicle, new IntVec3(spot.CentreX, 0, spot.CentreZ), map, facing);
+            // Framework 0.935.0 (YD17): she is as worn as a boat her age would be, between her patrols and her refits.
+            HullUpkeep.AsKept(vehicle, (Find.TickManager.TicksGame - vessel.built) / (double)GenDate.TicksPerDay);
             berthed.Add(vehicle);
             ledgerTowns.Add(vessel.town);
             ledgerKinds.Add(kind.defName);

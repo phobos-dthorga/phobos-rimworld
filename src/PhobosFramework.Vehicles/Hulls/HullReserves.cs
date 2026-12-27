@@ -244,13 +244,17 @@ public static class HullReserves
                 if ((place.thing as ThingWithComps)?.GetComp<CompPowerBattery>() is { } battery) batteries.Add(battery);
         }
 
+        // Her batteries take shore power at a berth with services, or in a dock (Framework 0.935.0, YD20).
+        HullShorePower.Look(comp, batteries, hours);
         double stored = 0, full = 0;
         foreach (CompPowerBattery battery in batteries)
         {
             stored += battery.StoredEnergy;
             full += battery.Props.storedEnergyMax;
         }
-        var charge = new HullCharge(stored, full, rated, burnsAir, budgets.PowerDrawnWatts, budgets.PlantHeldShare, batteries.Count, steady);
+        var charge = new HullCharge(stored, full, rated, burnsAir, budgets.PowerDrawnWatts,
+            // A worn switchboard passes on only part of what her plant makes (Framework 0.935.0, YD17).
+            budgets.PlantHeldShare * HullFaults.Of(comp.Vehicle).Plant, batteries.Count, steady);
         CompPhobosSubmersible? diver = Submersibles.CompOf(comp.Vehicle);
         // A closed room's plant rests while she is rigged for quiet, as it does without air (SF7, slice sub-s14).
         if (hours > 0 && (diver == null || (CanBreathe(diver) && !HullPlant.RestsForQuiet(comp, diver)))) CountBreath(comp, hours);

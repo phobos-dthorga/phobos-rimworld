@@ -122,6 +122,7 @@ public static class VehicleSystems
             drivetrain = loadout.drivetrain,
             flightProfile = loadout.flightProfile,
             trailer = LoadoutSelector.IsTrailer(def),
+            hull = loadout.hull,
             // Framework 0.369.0: the design's class, from its Def alone.
             vehicleClass = VehicleClasses.Of(def, loadout),
         };
@@ -337,10 +338,11 @@ public static class VehicleSystems
             else def.inspectorTabs.Add(typeof(ITab_PhobosVehicleHealth));
         }
         // A trailer has no driver, engine or gauges, so no Dashboard (Framework 0.133.0); its Systems tab lists its tyres' wear and service.
-        if (!props.trailer && !def.inspectorTabs.Contains(typeof(ITab_VehicleDashboard))) def.inspectorTabs.Add(typeof(ITab_VehicleDashboard));
+        // A hull is run from her own window (Framework 0.935.0), so she has neither; her Systems tab lists what is worn.
+        if (!props.trailer && !props.hull && !def.inspectorTabs.Contains(typeof(ITab_VehicleDashboard))) def.inspectorTabs.Add(typeof(ITab_VehicleDashboard));
         // The systems schematic's own tab (Framework 0.378.0; the owner's card of 28 Nov 2026), after the Dashboard; shown only where a page
         // serves the vehicle (ITab_PhobosVehicleSchematic.IsVisible).
-        if (!props.trailer && !def.inspectorTabs.Contains(typeof(ITab_PhobosVehicleSchematic))) def.inspectorTabs.Add(typeof(ITab_PhobosVehicleSchematic));
+        if (!props.trailer && !props.hull && !def.inspectorTabs.Contains(typeof(ITab_PhobosVehicleSchematic))) def.inspectorTabs.Add(typeof(ITab_PhobosVehicleSchematic));
         if (!def.inspectorTabs.Contains(typeof(ITab_VehicleSystems))) def.inspectorTabs.Add(typeof(ITab_VehicleSystems));
         // The Hold tab (Framework 0.584.0; the owner's card of 10 Dec 2026): every vehicle with a hold, ours or another mod's named by its
         // airdrop extension or loadout (the C-17's), lists what it carries and unloads one at a time.

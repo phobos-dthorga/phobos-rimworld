@@ -225,7 +225,7 @@ Each service, `Phobos.Framework.Machines.MachineServiceSpec`:
 | `Phobos.Framework.Machines.Effect_WorkSpeed` | Work at it goes at `factor` of its speed |
 | `Phobos.Framework.Machines.Effect_PowerOutput` | A generator gives `factor` of its rated output |
 | `Phobos.Framework.Machines.Effect_StopMachine` | It stops: work goes at nothing, a generator gives nothing, and a building with a `drawQuantity` draws nothing |
-| `Phobos.VehicleSystems.Effect_Message`, `Effect_Letter` | Says the text of a language key when the stage starts. `{MACHINE}` is the building's name |
+| `Phobos.VehicleSystems.Effect_Message`, `Effect_Letter` | Says the text of a language key when the stage starts. `{MACHINE}` is the building's name and `{SYSTEM}` the system's label |
 | `Phobos.VehicleSystems.Effect_PushHeat` | Warms its room by `heatPerSecond` |
 | `Phobos.VehicleSystems.Effect_PushGas` | Puts a gas in its room, `gramsPerHour` |
 | `Phobos.VehicleSystems.Effect_AddQuantity`, `Effect_SetQuantity` | Changes a reading once, when the stage starts |

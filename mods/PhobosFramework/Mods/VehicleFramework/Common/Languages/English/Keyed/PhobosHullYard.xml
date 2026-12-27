@@ -9,4 +9,52 @@
   <PhobosHullYard_TrialBudgets>weight, level, power, cooling and air all good at once while she is below</PhobosHullYard_TrialBudgets>
   <PhobosHullYard_CommissionedLabel>In commission: {VEHICLE}</PhobosHullYard_CommissionedLabel>
   <PhobosHullYard_CommissionedText>{VEHICLE} has finished her sea trials. She has been to every depth she was made for, lain a full day below on her own power and her own air, and come back up with nothing worse than tired people.\n\nShe is no longer fitting out. From today the colony has a {KIND} in commission.</PhobosHullYard_CommissionedText>
+  <!-- Keeping her (Framework 0.935.0; YD17 to YD23): wear, her refit, shore power, her overhaul and coming home. -->
+  <PhobosHullYard_Upkeep>Keeping her</PhobosHullYard_Upkeep>
+  <PhobosHullYard_Refit>Refit her</PhobosHullYard_Refit>
+  <PhobosHullYard_RefitDesc>Have mechanics refit everything of hers that is worn. Each worn system needs its parts, brought from your stores, and work by how worn it is; several people can work on her at once. What lies above her waterline is done wherever she lies at home. Her shaft seals, her propellers and tiles, and the inspection of her pressure hulls wait until she stands in a drained dry dock.</PhobosHullYard_RefitDesc>
+  <PhobosHullYard_RefitList>To refit: {WORK}.</PhobosHullYard_RefitList>
+  <PhobosHullYard_RefitLine>{SYSTEM}: {WORN} worn, {DAYS} person-days to refit</PhobosHullYard_RefitLine>
+  <PhobosHullYard_RefitLineDock>{SYSTEM}: {WORN} worn, {DAYS} person-days to refit, in the dry dock</PhobosHullYard_RefitLineDock>
+  <PhobosHullYard_NothingWorn>Nothing of hers is worn enough to refit.</PhobosHullYard_NothingWorn>
+  <PhobosHullYard_WorkBerth>{BERTH} person-days at her berth</PhobosHullYard_WorkBerth>
+  <PhobosHullYard_WorkDock>{DOCK} person-days in the dry dock</PhobosHullYard_WorkDock>
+  <PhobosHullYard_WorkBoth>{BERTH} person-days at her berth and {DOCK} in the dry dock</PhobosHullYard_WorkBoth>
+  <PhobosHullYard_WaitsForDock>Waits for a drained dry dock: {WORK}</PhobosHullYard_WaitsForDock>
+  <PhobosHullYard_RefuseRungWorn>{VEHICLE} cannot go to {RUNG}: worn as she is, {DEEPEST} is as deep as it is safe to take her. A refit in the dry dock puts that right.</PhobosHullYard_RefuseRungWorn>
+  <PhobosHullYard_ShorePower>Charging from the shore: {WATTS} W</PhobosHullYard_ShorePower>
+  <PhobosHullYard_HomeSound>{VEHICLE} is home after {DAYS} days at sea, with nothing worn enough to refit.</PhobosHullYard_HomeSound>
+  <PhobosHullYard_HomeRefit>{VEHICLE} is home after {DAYS} days at sea. Her refit wants {WORK}: see her window.</PhobosHullYard_HomeRefit>
+  <PhobosHullYard_StartOverhaul>Overhaul her...</PhobosHullYard_StartOverhaul>
+  <PhobosHullYard_StartOverhaulDesc>Take {VEHICLE} apart in the drained dock and build her up again as new: every worn system, her hull's dives and her age. It is a season's work in stages, each waiting for its goods, and she is no boat in commission until it is done.</PhobosHullYard_StartOverhaulDesc>
+  <PhobosHullYard_StartOverhaulSure>Overhaul {VEHICLE}? She cannot sail and the dock cannot flood until the last stage is done.\n\nIt takes {GOODS}.\n\nYou can call it off, but the work done and the goods already built in are lost.</PhobosHullYard_StartOverhaulSure>
+  <PhobosHullYard_StopOverhaul>Call off her overhaul...</PhobosHullYard_StopOverhaul>
+  <PhobosHullYard_StopOverhaulSure>Call off {VEHICLE}'s overhaul? The stages done and the goods built in are lost, and she stays as worn as she was. Goods brought for the stage under way are set down beside her.</PhobosHullYard_StopOverhaulSure>
+  <PhobosHullYard_OverhaulNeedsDock>{VEHICLE} must stand in a dry dock with the water out.</PhobosHullYard_OverhaulNeedsDock>
+  <PhobosHullYard_OverhaulUnderWay>{VEHICLE} is being overhauled.</PhobosHullYard_OverhaulUnderWay>
+  <PhobosHullYard_InOverhaul>Being overhauled.</PhobosHullYard_InOverhaul>
+  <PhobosHullYard_OverhaulStarted>{VEHICLE}'s overhaul has begun. Bring the goods for its first stage.</PhobosHullYard_OverhaulStarted>
+  <PhobosHullYard_OverhaulStopped>{VEHICLE}'s overhaul is called off.</PhobosHullYard_OverhaulStopped>
+  <PhobosHullYard_OverhauledLabel>Overhauled: {VEHICLE}</PhobosHullYard_OverhauledLabel>
+  <PhobosHullYard_OverhauledText>{VEHICLE}'s overhaul is finished. Everything in her that wears has been renewed, her pressure hulls have been inspected end to end, and she is as good as the day she was launched.\n\nFlood the dock when you are ready to take her out.</PhobosHullYard_OverhauledText>
+  <!-- Her systems worn past use (their own Defs are the mod's that builds her). -->
+  <PhobosHullYard_MsgWearing>{VEHICLE} wants a refit of her {SYSTEM} before long.</PhobosHullYard_MsgWearing>
+  <PhobosHullYard_FailedLabel>Worn out: {SYSTEM}</PhobosHullYard_FailedLabel>
+  <PhobosHullYard_FailedText>{VEHICLE} has gone too long without a refit of her {SYSTEM}, and it has caught up with her. She will not sink for it, and she can still come home, but she will not be herself until that work is done.\n\nHer window lists what her refit needs.</PhobosHullYard_FailedText>
+  <!-- Her two crews (YD22). -->
+  <PhobosHullCrews_Open>Her two crews...</PhobosHullCrews_Open>
+  <PhobosHullCrews_OpenDesc>Name two crews for her, Blue and Gold, so one can take her out while the other rests ashore and does her refit.</PhobosHullCrews_OpenDesc>
+  <PhobosHullCrews_Title>{VEHICLE}'s two crews</PhobosHullCrews_Title>
+  <PhobosHullCrews_How>Put people in Blue or Gold. Calling a crew brings it aboard and sends the other ashore; anyone in neither stays where they are. She must be here for a crew to change over.</PhobosHullCrews_How>
+  <PhobosHullCrews_Blue>Blue</PhobosHullCrews_Blue>
+  <PhobosHullCrews_Gold>Gold</PhobosHullCrews_Gold>
+  <PhobosHullCrews_Aboard>aboard</PhobosHullCrews_Aboard>
+  <PhobosHullCrews_Away>away</PhobosHullCrews_Away>
+  <PhobosHullCrews_Call>Call {CREW} aboard</PhobosHullCrews_Call>
+  <PhobosHullCrews_CallDesc>Everyone in {CREW} who is here comes aboard now, and the other crew goes ashore. Fill her watches again once they are aboard.</PhobosHullCrews_CallDesc>
+  <PhobosHullCrews_AtSea>{VEHICLE} is at sea: a crew changes over while she lies still on the surface.</PhobosHullCrews_AtSea>
+  <PhobosHullCrews_StillAboard>{VEHICLE} has put to sea with {NAMES} still aboard. They were to go ashore.</PhobosHullCrews_StillAboard>
+  <PhobosHullCrews_NobodyIn>Nobody is in {CREW} yet.</PhobosHullCrews_NobodyIn>
+  <PhobosHullCrews_Called>{CREW} is called: {COMING} coming aboard, {LEAVING} going ashore.</PhobosHullCrews_Called>
+  <PhobosHullCrews_Missing>Not able to come: {NAMES}.</PhobosHullCrews_Missing>
 </LanguageData>

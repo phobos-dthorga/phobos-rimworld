@@ -172,6 +172,19 @@ public sealed class CompPhobosDryDock : ThingComp
 
     public static IReadOnlyList<CompPhobosDryDock> On(Map map) => MapRegistry<CompPhobosDryDock>.On(map);
 
+    /// <summary>The dock whose basin a vehicle lies in, flooded or drained, or null (Framework 0.935.0).</summary>
+    public static CompPhobosDryDock? Holding(VehiclePawn vehicle)
+    {
+        if (!vehicle.Spawned) return null;
+        foreach (CompPhobosDryDock dock in On(vehicle.Map))
+        {
+            if (dock.parent.def.GetModExtension<PhobosDryDockExtension>() is not { } shape) continue;
+            DockBasin basin = DockBasin.Of(dock.parent, shape);
+            if (CellRect.FromLimits(basin.At(0, 0), basin.At(basin.length - 1, basin.width - 1)).Contains(vehicle.Position)) return dock;
+        }
+        return null;
+    }
+
     public DockBasin Basin => DockBasin.Of(parent, Shape);
     public DockPumping Pumping => pumping;
     public bool PumpsFitted => upgrades?.Grants(Pumps) == true;
@@ -257,7 +270,7 @@ public sealed class CompPhobosDryDock : ThingComp
                     if (things[i] is VehiclePawn hull && hull != asked)
                     {
                         asked = hull;
-                        if (HullYards.Standing(hull) == HullStanding.Building) building ??= hull;
+                        if (HullYards.Standing(hull) is HullStanding.Building or HullStanding.Overhaul) building ??= hull;
                     }
                     switch (Below(things[i]))
                     {

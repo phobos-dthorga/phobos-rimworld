@@ -31,6 +31,8 @@ public enum HullStanding
     /// <summary>Built, and fitting out until her sea trials are done.</summary>
     FittingOut,
     InCommission,
+    /// <summary>In the dock for her long overhaul (Framework 0.935.0, YD21).</summary>
+    Overhaul,
 }
 
 /// <summary>The stages of a hull's build that are worked round her once she is a vehicle, and what her sea trials ask. Every figure is authored [A].</summary>
@@ -49,6 +51,25 @@ public class CompProperties_PhobosHullYard : VehicleCompProperties, IPhobosStage
     /// <summary>The tale her commissioning leaves, told by whoever commands her; none by default.</summary>
     public TaleDef? commissionedTale;
 
+    // ---- Keeping her (Framework 0.935.0, YD17 to YD23) ----
+
+    /// <summary>The stages of her long overhaul in the dock; none for a class that has none.</summary>
+    public List<PhobosMapStage> overhaul = new();
+    /// <summary>The reading her dives tire, and how many dives to her test depth bring it to its end.</summary>
+    public string? fatigueQuantity;
+    public float fatigueCycles = 25f;
+    /// <summary>Whether her dives tire her; the owning mod's setting writes it here, as it does the pace of her stages.</summary>
+    public bool divesTire = true;
+    /// <summary>The reading her days at sea age, and how many bring it to its end: for a boat other people keep, whose age is worked out.</summary>
+    public string? ageQuantity;
+    public float ageSeaDays = 240f;
+    /// <summary>The days at sea that wear out a system of a boat other people keep.</summary>
+    public float keptWearsOutDays = 60f;
+    /// <summary>How long at sea counts as a patrol to come home from, and as a long one.</summary>
+    public float patrolHours = 72f, longPatrolHours = 360f;
+    /// <summary>The memory everyone aboard keeps of coming home; its second stage is for a long patrol. None by default.</summary>
+    public ThoughtDef? homeThought;
+
     public CompProperties_PhobosHullYard() => compClass = typeof(CompPhobosHullYard);
 
     public override IEnumerable<string> ConfigErrors(ThingDef parentDef)
@@ -56,12 +77,14 @@ public class CompProperties_PhobosHullYard : VehicleCompProperties, IPhobosStage
         foreach (string error in base.ConfigErrors(parentDef)) yield return error;
         if (stages.Count > 0)
             foreach (string error in Phobos.Framework.WorldMap.SiteStage.Errors(stages.Cast<Phobos.Framework.WorldMap.SiteStage>().ToList())) yield return error;
+        if (overhaul.Count > 0)
+            foreach (string error in Phobos.Framework.WorldMap.SiteStage.Errors(overhaul.Cast<Phobos.Framework.WorldMap.SiteStage>().ToList())) yield return "overhaul: " + error;
         if (trialSealedHours > 0f && parentDef.GetCompProperties<CompProperties_PhobosSubmersible>() == null) yield return "sea trials need CompProperties_PhobosSubmersible";
     }
 }
 
 /// <summary>A hull's unfinished stages and her trials. Every default is a finished hull in commission, so an older save's boat stays as she was.</summary>
-public class CompPhobosHullYard : VehicleComp, IBuildingWork, IBuildingWorkHands
+public partial class CompPhobosHullYard : VehicleComp, IBuildingWork, IBuildingWorkHands
 {
     bool building, trials;
     List<int> rungsReached = new();
@@ -69,11 +92,15 @@ public class CompPhobosHullYard : VehicleComp, IBuildingWork, IBuildingWorkHands
     bool budgetsHeld;
     readonly StagedWork work;
 
-    public CompPhobosHullYard() => work = new StagedWork(() => Props.stages, () => Props.workScale, () => Props.stagesBefore);
+    public CompPhobosHullYard()
+    {
+        work = new StagedWork(() => Props.stages, () => Props.workScale, () => Props.stagesBefore);
+        overhaul = new StagedWork(() => Props.overhaul, () => Props.workScale);
+    }
 
     public CompProperties_PhobosHullYard Props => (CompProperties_PhobosHullYard)props;
-    public StagedWork StageWork => work;
-    public HullStanding Standing => building ? HullStanding.Building : trials ? HullStanding.FittingOut : HullStanding.InCommission;
+    public StagedWork StageWork => Current;
+    public HullStanding Standing => building ? HullStanding.Building : overhauling ? HullStanding.Overhaul : trials ? HullStanding.FittingOut : HullStanding.InCommission;
     public float SealedHours => sealedHours;
     public bool BudgetsHeld => budgetsHeld;
     public IReadOnlyList<int> RungsReached => rungsReached;
@@ -93,16 +120,16 @@ public class CompPhobosHullYard : VehicleComp, IBuildingWork, IBuildingWorkHands
 
     ThingWithComps IBuildingWork.Building => parent;
     public int Hands => ManyHandsRule.ByLength(Mathf.Max(parent.def.size.x, parent.def.size.z), Props.cellsPerHand, Props.mostHands);
-    public List<(ThingDef what, int count)> Missing() => building ? work.Missing() : new List<(ThingDef, int)>();
-    public bool ReadyForWork => building && parent.Spawned && work.Ready;
-    public int SkillNeeded => work.SkillNeeded;
-    public float Progress => work.Share;
-    public void Brought(ThingDef what, int count) => work.Brought(what, count);
+    public List<(ThingDef what, int count)> Missing() => AtWork ? Current.Missing() : new List<(ThingDef, int)>();
+    public bool ReadyForWork => AtWork && parent.Spawned && Current.Ready;
+    public int SkillNeeded => Current.SkillNeeded;
+    public float Progress => Current.Share;
+    public void Brought(ThingDef what, int count) => Current.Brought(what, count);
 
     public bool Work(Pawn pawn, float amount)
     {
-        if (!building) return true;
-        if (!work.Work(amount)) return false;
+        if (!AtWork) return true;
+        if (!Current.Work(amount)) return false;
         FinishStage();
         return true;
     }
@@ -110,6 +137,13 @@ public class CompPhobosHullYard : VehicleComp, IBuildingWork, IBuildingWorkHands
     /// <summary>The stage under way stands. Also the dev button's.</summary>
     public void FinishStage()
     {
+        if (overhauling)
+        {
+            if (overhaul.FinishStage() is not { } renewed) return;
+            Messages.Message(overhaul.StoodMessage(Vehicle.LabelShort, renewed, last: false), parent, MessageTypeDefOf.PositiveEvent);
+            if (overhaul.AllBuilt) EndOverhaul();
+            return;
+        }
         if (!building || work.FinishStage() is not { } stage) return;
         if (work.AllBuilt)
         {
@@ -143,6 +177,7 @@ public class CompPhobosHullYard : VehicleComp, IBuildingWork, IBuildingWorkHands
     /// <summary>The time since the last look at her below, asked as her dive is brought up to date, on a map or in a caravan.</summary>
     internal void Look(CompPhobosSubmersible sub, float hours)
     {
+        LookAtPatrol(hours);
         if (!OnTrials) return;
         if (!sub.MovingRungs) Reached(sub.Rung);
         if (!OnTrials) return;
@@ -190,7 +225,7 @@ public class CompPhobosHullYard : VehicleComp, IBuildingWork, IBuildingWorkHands
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
         base.PostSpawnSetup(respawningAfterLoad);
-        if (Props.stages.Count > 0) MapRegistry<IBuildingWork>.Add(parent.Map, this);
+        if (Props.stages.Count > 0 || Props.overhaul.Count > 0) MapRegistry<IBuildingWork>.Add(parent.Map, this);
     }
 
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
@@ -211,6 +246,7 @@ public class CompPhobosHullYard : VehicleComp, IBuildingWork, IBuildingWorkHands
             Scribe_Values.Look(ref sealedHours, "PhobosHullYard_SealedHours");
             Scribe_Values.Look(ref budgetsHeld, "PhobosHullYard_BudgetsHeld");
         }
+        ExposeUpkeep();
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         rungsReached ??= new List<int>();
         // A Def that lost her last stages leaves nothing to build.
@@ -220,7 +256,8 @@ public class CompPhobosHullYard : VehicleComp, IBuildingWork, IBuildingWorkHands
     // ---- What the player sees ----
 
     /// <summary>Why she will not move now: an unfinished hull has no motors.</summary>
-    public string? MoveRefusal => building ? "PhobosHullYard_RefuseMove".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve() : null;
+    public string? MoveRefusal => building ? "PhobosHullYard_RefuseMove".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve()
+        : overhauling ? "PhobosHullYard_OverhaulUnderWay".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve() : null;
 
     public override AcceptanceReport CanMove(FloatMenuContext context) => MoveRefusal is { } refused ? refused : base.CanMove(context);
 
@@ -229,9 +266,10 @@ public class CompPhobosHullYard : VehicleComp, IBuildingWork, IBuildingWorkHands
     /// <summary>Her last stages, or what her trials still want; nothing once she is in commission.</summary>
     public IEnumerable<string> Lines()
     {
-        if (building)
+        if (AtWork)
         {
-            foreach (string line in work.InspectLines(Hands)) yield return line;
+            if (overhauling) yield return "PhobosHullYard_InOverhaul".Translate().Resolve();
+            foreach (string line in Current.InspectLines(Hands)) yield return line;
             yield break;
         }
         if (!trials || Vehicle.Faction != Faction.OfPlayer || Submersibles.CompOf(Vehicle) is not { } sub) yield break;
@@ -249,8 +287,9 @@ public class CompPhobosHullYard : VehicleComp, IBuildingWork, IBuildingWorkHands
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
         if (!DebugSettings.ShowDevGizmos) yield break;
-        if (building) yield return new Command_Action { defaultLabel = "DEV: Finish this stage", action = FinishStage };
+        if (AtWork) yield return new Command_Action { defaultLabel = "DEV: Finish this stage", action = FinishStage };
         else if (trials) yield return new Command_Action { defaultLabel = "DEV: Finish her trials", action = Commission };
+        if (Systems != null) yield return new Command_Action { defaultLabel = "DEV: A month's patrol", action = DevPatrol };
     }
 }
 
@@ -266,6 +305,19 @@ public static class HullYards
 
     /// <summary>Where she stands: in commission, for any hull with no yard work of ours.</summary>
     public static HullStanding Standing(VehiclePawn vehicle) => Of(vehicle)?.Standing ?? HullStanding.InCommission;
+
+    /// <summary>Whether she is at sea: in a caravan, or on a map under the surface or under way.</summary>
+    public static bool AtSea(VehiclePawn vehicle)
+    {
+        if (!vehicle.Spawned) return vehicle.GetVehicleCaravan() != null;
+        return Submersibles.CompOf(vehicle) is { } sub ? sub.Down || sub.UnderWay : vehicle.vehiclePather is { Moving: true };
+    }
+
+    /// <summary>Whether there is water under her: true anywhere but on dry ground, such as a drained dock's floor.</summary>
+    public static bool InWater(VehiclePawn vehicle) => !vehicle.Spawned || vehicle.Position.GetTerrain(vehicle.Map).IsWater;
+
+    /// <summary>Whether she stands in a dry dock with the water out, where what lies below her waterline can be worked on.</summary>
+    public static bool InDryDock(VehiclePawn vehicle) => vehicle.Spawned && !InWater(vehicle) && HullRooms.InDock(vehicle);
 
     public static bool InCommission(VehiclePawn vehicle) => Standing(vehicle) == HullStanding.InCommission;
 

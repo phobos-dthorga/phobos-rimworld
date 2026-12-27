@@ -30,7 +30,7 @@ public static class VehicleAttention
                 foreach (MachineEffect effect in stage.effects)
                 {
                     if (effect is not Effect_Message { message: not "" } said) continue;
-                    string sentence = HotAir.Pick(comp, said.message, said.hotAirMessage).Translate(vehicle).Resolve();
+                    string sentence = HotAir.Pick(comp, said.message, said.hotAirMessage).Translate(vehicle, state.Def.label.Named("SYSTEM")).Resolve();
                     if (!into.Contains(sentence)) into.Add(sentence);
                 }
             }

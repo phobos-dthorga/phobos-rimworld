@@ -4,6 +4,40 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.935.0] - 2026-12-28 - Draft
+
+A great hull wears, is refitted and overhauled, takes shore power and has two crews (slice sub-yd-s5; docs/development/strategic-submarine-yard.md, YD17 to YD23; the owner's cards
+yd-hull-fatigue, yd-refit-where and yd-second-crew). The figures and the words are agent-authored. No setting of this mod is added, removed or given a new default.
+
+### Added
+
+- **A hull with rooms is kept up by your people.** Her worn systems are listed in her window with the work each one takes. Most are refitted at her berth, and what lies under the water waits for a
+  drained dry dock.
+- **A long overhaul in the dry dock makes an old hull new**, in stages with their own goods. The dock keeps its water out until it is done.
+- **Two crews, Blue and Gold.** Name them in her window, then call one aboard and the other goes ashore.
+- **Shore power for a hull's batteries**, at steel bollards with a conduit run to them, or in a dry dock. She takes only what your net has to spare and leaves its batteries half full.
+
+### Changed
+
+- **A hull under way shows a wake, and her diving and surfacing show on the water**, as other boats' do.
+- **Nobody steps out of a hull's rooms while she is under water.**
+
+### Fixed
+
+- **A mechanic finishes the service they began, on every vehicle.** When another service's supplies came in meanwhile, that one was finished instead, and the first had to be worked again.
+
+### For modders
+
+- PhobosVehicleLoadoutDef has hull, for a hull with rooms: systems that wear and are serviced, with no cab, Dashboard or schematic. A service has inDock, workByWear and skipBelow, and a restore has floorQuantity
+  and floorFactor.
+- New inputs Input_HullWay, Input_HullDepth and Input_HullPeople, conditions When_HullAtSea, When_HullUnder, When_HullMasts and When_HullInWater, and the effect Effect_HullFault.
+- CompProperties_PhobosHullYard has overhaul (stages), fatigueQuantity, fatigueCycles, divesTire, ageQuantity, ageSeaDays, patrolHours, longPatrolHours and homeThought.
+- Effect_Message and Effect_Letter give their text {SYSTEM}, the system's own label. Effect_HullFault has severe, for a stage that has failed.
+
+### Save compatibility
+
+- Safe to update mid-game. A hull you already have starts with no wear, whatever her age.
+
 ## [0.934.0] - 2026-12-28 - Draft
 
 A great hull laid down from the dock by a button of its own, and paid for in made parts (slice sub-yd-s4; docs/development/strategic-submarine-yard.md, YD11 and YD14). The words are

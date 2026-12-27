@@ -6,6 +6,8 @@
   <PhobosSubmarines_SectionYard>Her yard</PhobosSubmarines_SectionYard>
   <PhobosSubmarines_SettingBuildPace>Submarine build work</PhobosSubmarines_SettingBuildPace>
   <PhobosSubmarines_SettingBuildPaceDesc>How much work each stage of building her takes. As designed, ten builders of middling skill build her in about two quadrums, benches included. A change applies at once, to the work still to do.</PhobosSubmarines_SettingBuildPaceDesc>
+  <PhobosSubmarines_SettingDivesTire>Dives tire her hull</PhobosSubmarines_SettingDivesTire>
+  <PhobosSubmarines_SettingDivesTireDesc>Each dive uses up some of what her last inspection allows, a deep one far more than a shallow one: about twenty-five to her test depth. Past that she is held one step above her deepest until her pressure hulls are inspected in a drained dry dock. Off, her systems still wear, but her hull never needs inspecting.</PhobosSubmarines_SettingDivesTireDesc>
   <PhobosSubmarines_SectionCrew>Her crew</PhobosSubmarines_SectionCrew>
   <PhobosSubmarines_SettingMonthsBelow>Months below weigh on her crew</PhobosSubmarines_SettingMonthsBelow>
   <PhobosSubmarines_SettingMonthsBelowDesc>People riding in her while she is under the surface miss the open air, as they would anywhere indoors, instead of coming home refreshed. A daylight panel aboard, or coming up to the surface, eases it. Off, they are treated as if outdoors, and people shut in her closed rooms come out with their need for the open air and their recreation as they went in.</PhobosSubmarines_SettingMonthsBelowDesc>
@@ -19,6 +21,7 @@
   <PhobosSubmarines_BuildPaceNormalDesc>The work as designed: about two quadrums for ten builders.</PhobosSubmarines_BuildPaceNormalDesc>
   <PhobosSubmarines_BuildPaceDouble>Double</PhobosSubmarines_BuildPaceDouble>
   <PhobosSubmarines_BuildPaceDoubleDesc>Twice the work: about four quadrums for ten builders.</PhobosSubmarines_BuildPaceDoubleDesc>
+  <PhobosSubmarines_MsgOldBoat>{VEHICLE} is an old boat now. A refit leaves some of her wear behind; a long overhaul in a dry dock would make her new.</PhobosSubmarines_MsgOldBoat>
   <!-- Her class's name (0.12.0; docs/development/strategic-submarine-hull.md, "As built: her class's name"): the name the colony gives its first boat. -->
   <PhobosSubmarines_ClassLabel>{NAME}-class submarine</PhobosSubmarines_ClassLabel>
   <PhobosSubmarines_ClassNamed>Her class is named for {VEHICLE}: she and her sisters, other factions' too, now read as "{LABEL}".</PhobosSubmarines_ClassNamed>

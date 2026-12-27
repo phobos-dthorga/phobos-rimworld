@@ -221,6 +221,30 @@
       "why": "SF24 (docs/development/submarine-finding-and-depth.md; built with her plant, Framework 0.734.0): her own hull Def names it since D'thorga Submarines 0.8.0, and her sister boat's since 0.9.0, with her ladder (Phobos_DepthLadder_Patrol); no DiveReserves reader is registered for her until her plant room's batteries are counted (Part C), so the line stays planned. What it asks is not a system or a part role but the submersible comp's depthLadder and a DiveReserves reader for the hull, so the audit lists it and checks nothing until then."
     },
     {
+      "line": "VS24",
+      "label": "a hull's systems wear and are refitted, at her berth or in the dock",
+      "status": "built",
+      "kinds": [],
+      "vehicles": [
+        "PhobosSubmarines_StrategicSubmarine",
+        "PhobosSubmarines_SisterBoat"
+      ],
+      "systems": [
+        "PhobosSubmarines_System_Motors",
+        "PhobosSubmarines_System_ShaftSeals",
+        "PhobosSubmarines_System_BallastPumps",
+        "PhobosSubmarines_System_Masts",
+        "PhobosSubmarines_System_SonarArray",
+        "PhobosSubmarines_System_AirPlant",
+        "PhobosSubmarines_System_Switchboard",
+        "PhobosSubmarines_System_SeaWaterCircuit",
+        "PhobosSubmarines_System_PropellersAndTiles",
+        "PhobosSubmarines_System_PressureHulls",
+        "PhobosSubmarines_System_Age"
+      ],
+      "why": "YD17 to YD23 (docs/development/strategic-submarine-yard.md; Framework 0.935.0, D'thorga Submarines 0.31.0): her own loadout, with hull set, so she has no Dashboard, schematic, cab glass or extinguisher bracket."
+    },
+    {
       "line": "VS6",
       "label": "each engine's own fuel feed and fuel pump",
       "status": "built",

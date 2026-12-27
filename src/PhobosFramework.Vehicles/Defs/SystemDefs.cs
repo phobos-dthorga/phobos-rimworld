@@ -74,6 +74,10 @@ public class QuantityRestore
     /// <summary>Sets the quantity to <see cref="value"/> only where it stands above it (Framework 0.374.0): a partial fix, such as rinsing a fuel
     /// filter back to half, never makes a cleaner one dirtier.</summary>
     public bool onlyLowers;
+    /// <summary>The service leaves at least this quantity's value times <see cref="floorFactor"/> (Framework 0.935.0): an old hull never comes out of
+    /// a refit as new, whatever is renewed on her. None: the value as written.</summary>
+    public string? floorQuantity;
+    public float floorFactor;
 }
 
 /// <summary>
@@ -106,6 +110,14 @@ public class ServiceSpec : Phobos.Framework.Defs.IConfigChecked
     /// Framework 0.124.0; owner, 17 Nov 2026): machining a cylinder head, a turbine's hot-section overhaul. The player's "tunes and changes
     /// of grade need a dyno bay" setting covers it too (VehicleFittings.AtRig). Supplies are still loaded wherever the vehicle is.</summary>
     public bool needsRig;
+    /// <summary>Work on what lies under the water, so it waits until she stands in a drained dry dock (Framework 0.935.0; YD19 of
+    /// docs/development/strategic-submarine-yard.md). Supplies are still loaded wherever she lies.</summary>
+    public bool inDock;
+    /// <summary>Its work goes by how worn the system is: <see cref="dueQuantity"/>'s value times <see cref="work"/>, a tenth of it at least.</summary>
+    public bool workByWear;
+    /// <summary>A service the player asks for passes this one over while <see cref="dueQuantity"/> stands below this: what is hardly worn is left
+    /// alone. NaN: every service is done when asked for.</summary>
+    public float skipBelow = float.NaN;
     public List<QuantityRestore> restores = new();
     public List<ThingDefCountClass> supplies = new();
     /// <summary>What the service took before its kit existed (S4, Framework 0.74.0): taken instead of <c>supplies</c> while the colony
@@ -892,6 +904,12 @@ public class PhobosVehicleLoadoutDef : Def
     public SlingSpec? sling;
     /// <summary>A land vehicle of this loadout gets no hitch (Framework 0.101.0): for a design that should never tow.</summary>
     public bool noHitch;
+    /// <summary>
+    /// A hull with rooms, not a driven vehicle (Framework 0.935.0; docs/development/strategic-submarine-yard.md, YD17): the systems wear and are
+    /// serviced, but she has no cab, so no cab glass, extinguisher bracket, Dashboard, schematic or diagnosis, and her parts are mended as the
+    /// game mends them, since her hull's own sums decide what a hit does.
+    /// </summary>
+    public bool hull;
     /// <summary>How well its electrics are guarded against EMP (Framework 0.109.0); by class unless set: armed is military, else civilian.</summary>
     public EmpHardening empHardening = EmpHardening.ByClass;
     /// <summary>Groups loadouts in the settings window: CombustionLand, Aircraft, Boat, Electric, Rail, Heavy.</summary>

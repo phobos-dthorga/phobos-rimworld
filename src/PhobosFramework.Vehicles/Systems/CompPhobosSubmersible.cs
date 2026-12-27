@@ -242,8 +242,12 @@ public class CompPhobosSubmersible : VehicleComp
     {
         if (!WaterHidesHere) return 0;
         (double floor, int cap) = WaterHere();
-        return System.Math.Min(cap, DepthLadderRule.DeepestUsable(Rungs, floor, Ladder?.keelClearanceMetres ?? 0f, HullLimit));
+        return System.Math.Min(System.Math.Min(cap, WornCap), DepthLadderRule.DeepestUsable(Rungs, floor, Ladder?.keelClearanceMetres ?? 0f, HullLimit));
     }
+
+    /// <summary>The deepest rung her worn systems leave her (Framework 0.935.0; YD18): all of them while nothing is worn, and never less than her first
+    /// rung below the surface, so a worn boat can still hide and come home. Her hull's own limit is another matter and stays as it was.</summary>
+    int WornCap => HullUpkeepRule.DeepestAfterLoss(LastRung, HullFaults.Of(Vehicle).RungsLost);
 
     /// <summary>Why this rung cannot be held here, or null.</summary>
     string? ReachRefusal(int index)
@@ -252,6 +256,11 @@ public class CompPhobosSubmersible : VehicleComp
         if (!WaterHidesHere) return Shallow;
         (double floor, int cap) = WaterHere();
         if (index > cap) return Shallow;
+        if (index > WornCap)
+        {
+            if (Seen.Wants("vehicles.hull-refit.depth-lost", Vehicle)) Seen.Note("vehicles.hull-refit.depth-lost", Vehicle, RungLabel(index), null, new[] { new KeyValuePair<string, double>("deepest", WornCap) });
+            return "PhobosHullYard_RefuseRungWorn".Translate(Vehicle.LabelShort.Named("VEHICLE"), RungLabel(index).Named("RUNG"), RungLabel(WornCap).Named("DEEPEST")).Resolve();
+        }
         return DepthLadderRule.Bar(DepthOf(index), floor, Ladder?.keelClearanceMetres ?? 0f, HullLimit) switch
         {
             RungBar.Floor => "PhobosSubmersible_RefuseRungFloor".Translate(Vehicle.LabelShort.Named("VEHICLE"), RungLabel(index).Named("RUNG"), floor.ToString("0").Named("FLOOR")).Resolve(),
@@ -733,6 +742,8 @@ public class CompPhobosSubmersible : VehicleComp
         bool wasHidden = Hidden;
         // Through the setting, as IceOverhead is: with "Boats can be trapped under ice" off there is no ice to break (C7).
         bool throughIce = IceAbove > 0 && ComesUpThroughIce(targetRung) && !ComesUpThroughIce(rung);
+        // What the change of depth asks of her hull (Framework 0.935.0, YD18), while she still knows where she came from.
+        HullYards.Of(Vehicle)?.Dived(DepthOf(rung), DepthOf(targetRung), Props.testDepthMetres);
         rung = targetRung;
         phase = PhaseNow;
         phaseStartTick = Find.TickManager.TicksGame;
@@ -893,7 +904,10 @@ public class CompPhobosSubmersible : VehicleComp
 
     /// <summary>Whether its masts are up (Framework 0.807.0, FX21): under, at a rung where masts can be raised, or moving between two such rungs. A hull
     /// with no ladder raises none under.</summary>
-    public bool MastsUp => Down && RungAt(rung).Masts && RungAt(targetRung).Masts;
+    public bool MastsUp => AtMastDepth && !HullFaults.Of(Vehicle).MastsDown;
+
+    /// <summary>Whether it lies under at a depth masts are raised from, whether or not hers still go up (Framework 0.935.0).</summary>
+    public bool AtMastDepth => Down && RungAt(rung).Masts && RungAt(targetRung).Masts;
 
     /// <summary>Whether it snorkels now (FX23): charging under with its masts up, by a plant that burns air. As of the last rare tick.</summary>
     public bool Snorkelling => snorkelling;

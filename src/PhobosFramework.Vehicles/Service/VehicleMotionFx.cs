@@ -64,9 +64,10 @@ public sealed partial class VehicleMotionFx : IFxSource
         float density = (float)FxRule.Density(level, false, Rules.lightShare);
         string? kind = comp.Props.loadout?.kind;
         bool aircraft = kind == "Aircraft";
+        bool afloat = kind == "Boat" || comp.Props.hull;
         bool airborne = OnMapFlight.Airborne(v);
         // Braking is judged only between two looks on the ground in a row; a jump or a return to the screen starts afresh.
-        LookAtLamps(v, speed, !aircraft && kind != "Boat" && !airborne && !jumped && !fresh);
+        LookAtLamps(v, speed, !aircraft && !afloat && !airborne && !jumped && !fresh);
         HeatShimmer(fx, v, density, ticks, aircraft);
         airSpeed = jumped ? 0f : speed;
         if (aircraft)
@@ -75,7 +76,7 @@ public sealed partial class VehicleMotionFx : IFxSource
             return;
         }
         // Boats: their wake, bow wave, churn and spray, and a submarine's dive and masts (Framework 0.807.0; VehicleMotionFx.Wakes.cs).
-        if (kind == "Boat")
+        if (afloat)
         {
             Water(fx, map, v, speed, jumped, fresh, density, ticks);
             return;

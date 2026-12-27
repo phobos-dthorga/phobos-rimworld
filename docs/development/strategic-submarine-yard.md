@@ -7,7 +7,8 @@ stage 4** (YD6: Framework 0.782.0, D'thorga Submarines 0.7.0; [as built](#as-bui
 vehicle since D'thorga Submarines 0.8.0** ([her hull](strategic-submarine-hull.md#as-built-her-own-vehicle-19-dec-2026)). **Her machinery is worked round her in the dock, the dock holds its flooding until it stands, and she has sea trials
 before she is in commission** (YD5's stage 5 and YD9: Framework 0.933.0, D'thorga Submarines 0.29.0;
 [as built](#as-built-her-machinery-and-her-trials-yd5-and-yd9-28-dec-2026)). **She is laid down by a button, after her research, and built from parts of her own** (YD11 to
-YD16: Framework 0.934.0, D'thorga Submarines 0.30.0, D'thorga Vehicles 0.180.0; [as built](#as-built-her-parts-and-her-research-yd11-to-yd16-28-dec-2026)). **The
+YD16: Framework 0.934.0, D'thorga Submarines 0.30.0, D'thorga Vehicles 0.180.0; [as built](#as-built-her-parts-and-her-research-yd11-to-yd16-28-dec-2026)). **She wears, and is refitted and overhauled, with two
+crews and shore power** (YD17 to YD23: Framework 0.935.0, D'thorga Submarines 0.31.0; [as built](#as-built-keeping-her-yd17-to-yd23-28-dec-2026)). **The
 rest is designed, not yet built**. The owner answered the second slice's five cards on 18 Dec 2026, all as the agent leaned. It is Part L (SB66 to SB72) of [the strategic submarine](strategic-submarine.md),
 which the owner opened for building toward feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as
 feature-complete as soon as possible"). Rows YD1 to YD34. **The owner answered all eleven cards on 17 Dec 2026** ([the cards](#the-cards)):
@@ -371,6 +372,40 @@ her research). Every figure is authored [A].
 | YD21 | **A long overhaul** [A] | After many patrols, or to change her grade or her tubes' loads, a refit in the dock that rebuilds her worn systems and fits new upgrades. **It can stall for want of parts**, as TK-208's ran from 1990 to 2002 [S]: the overhaul is a staged build of its own (YD3), and waits for its goods like any stage | **Lets** an old boat become a new one. **Changes** a season's work again. **Noticed by** every faction: she is not at sea | None |
 | YD22 | **Two crews** [O, card `yd-second-crew`: "Two named crews, Blue and Gold"] | A second watch bill, Gold beside Blue, as every US missile boat has [S]: the second crew takes her out while the first rests ashore and does the refit. No new code past naming the lists: any colonist may be in either | **Lets** a large colony keep her out more of the year. **Changes** the deterrence gap (SB53) from a rule into a choice of people. **Noticed by** moods (a crew home from a patrol), the watch bill | None |
 | YD23 | **A boat left too long** [A] | No refit for too long and her systems fail one by one, by the machine model; nothing breaks her at once | **Stops** a boat being forgotten for free. **Noticed by** her window, a letter | Low |
+
+### As built: keeping her (YD17 to YD23, 28 Dec 2026)
+
+D'thorga Framework 0.935.0 and D'thorga Submarines 0.31.0 (slice sub-yd-s5). **Every figure is authored [A]**; no navy's or yard's maintenance figure was opened.
+
+- **Her systems are the vehicles' own** (YD17), by a loadout of hers with `hull` set (`HerSystems.xml`), shared with her sister. Days to wear right out, at the use named, and
+  person-days for a refit from there:
+
+| System | Days | Where | Work | Three quarters worn | Worn out |
+| --- | --- | --- | --- | --- | --- |
+| Motors | 60 at best speed (by the square of speed) | Berth | 9 | speed ×0.85 | ×0.6 |
+| Shaft seals | 90 at sea, 45 at test depth | **Dock** | 8 | 2 dB louder | one rung, 4 dB |
+| Ballast pumps | 75 under, 37 at test depth | Berth | 6 | dive control ×0.75 | ×0.45 |
+| Masts | 30 up | Berth | 3 | a warning | jammed down |
+| Sonar | 90 under | Berth | 6 | hearing ×0.8 | ×0.5 |
+| Air plant | 45 under with 6 people | Berth | 5 | serves 2 fewer | 4 fewer |
+| Switchboard | 100 at sea | Berth | 7 | plant ×0.85 | ×0.6 |
+| Sea-water circuit | 60 at sea | Berth | 6 | 5 kW less cooling | 10 kW less |
+| Propellers and tiles | 75 in the water | **Dock** | 9 | 3 dB louder | 6 dB, speed ×0.9 |
+| Pressure hulls | 25 dives to test depth | **Dock** | 6 | a warning | one rung |
+
+- **A dive's cost** (YD18) is a quarter of a deepest one just under the surface, rising by the square of depth (`HullUpkeepRule.DiveWeight`); only going deeper counts, so a dive and its surfacing
+  are one cycle. Setting **Dives tire her hull**, on.
+- **A refit's work goes by the wear** (YD19), a tenth at least, and a system it would take less than a tenth off is left alone, counted from what her age would leave of it. It never leaves one worse. All ten half worn are 32 person-days [sum]: two mechanics take about half a
+  month's patrol, which is YD19's ratio.
+- **Shore power** (YD20) is settled with her batteries' hourly sums, not by a cable under her: up to 10 kW, from what the net makes to spare and from its batteries above half. Water and fuel at the berth
+  were there already (`VehiclePipes`).
+- **Her overhaul** (YD21) is a second staged build on her own comp, four stages and 100 person-days, in a drained dock, which holds its flooding meanwhile. It waits for its goods as any stage does. Her age is
+  what asks for it: 240 days at sea to its end, and a refit leaves up to two fifths of it behind. No refit runs beside it, and it ends one that was asked for. **Changing her grade there is not built**: her upgrades are fitted as any vehicle's.
+- **Two crews** (YD22) are two lists of names on her watch bill, called aboard from her window while she lies still on the surface. Whoever is in neither stays put. Coming home after 72 hours or more leaves a good memory with everyone aboard.
+- **Left too long** (YD23) each system fails by itself, said by the attention alert at three quarters and by letter when worn out. She always keeps her first rung below the surface.
+- **Her watch bill is hers now**: until this slice only the measuring hull carried it.
+- **Other factions' boats** (the vehicles' rule): one moored at a town we attack is as worn as her age makes her, between two refits, the same each time it is asked; one in a raid keeps the wear she came with; one we
+  capture keeps her wear and is refitted as ours is.
 
 ## Part four: who sells what (SB69; YD24 to YD26)
 

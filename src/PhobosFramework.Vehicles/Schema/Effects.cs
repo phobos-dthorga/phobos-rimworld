@@ -59,6 +59,8 @@ public abstract class VehicleSystemEffect : MachineEffect
     public virtual VehicleStatDef? FactorStat => null;
     /// <summary>A factor on how fast an electric vehicle charges from the grid while the stage lasts (1 for no change).</summary>
     public virtual float ChargeFactor => 1f;
+    /// <summary>What a worn system takes from a hull while the stage lasts (Framework 0.935.0), or null for nothing.</summary>
+    public virtual HullFaults? Fault => null;
 }
 
 /// <summary>The vehicle cannot be started; the reason is a translation key with {VEHICLE}.</summary>

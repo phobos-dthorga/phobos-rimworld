@@ -26,7 +26,7 @@ public class CompProperties_PhobosWatchBill : CompProperties
 
 /// <summary>
 /// A hull's watch bill (Framework 0.817.0; SB32, SB20, PE1 to PE11): her crew in three sections of eight hours at her posts, her captain named on
-/// her roster, and while she is closed the bill as sums. Saved: her captain and the closed sums. Everything else is worked out again.
+/// her roster, and while she is closed the bill as sums. Saved: her captain, her two crews' names and the closed sums. Everything else is worked out again.
 /// </summary>
 public class CompPhobosWatchBill : ThingComp, IPhobosPostHost
 {
@@ -36,6 +36,8 @@ public class CompPhobosWatchBill : ThingComp, IPhobosPostHost
     public int closedSections = -1;
     public List<PostKind> closedEmpty = new();
     public double closedEars = 1;
+    /// <summary>Her two crews, and whoever has been told to go ashore for the other (Framework 0.935.0, YD22; <see cref="HullCrews"/>).</summary>
+    internal List<Pawn> blueCrew = new(), goldCrew = new(), goingAshore = new();
 
     public VehiclePawn Vehicle => (VehiclePawn)parent;
     public CompPhobosHullRooms? Rooms => parent.TryGetComp<CompPhobosHullRooms>();
@@ -153,6 +155,7 @@ public class CompPhobosWatchBill : ThingComp, IPhobosPostHost
     public override void CompTickRare()
     {
         base.CompTickRare();
+        if (goingAshore.Count > 0) HullCrews.LookAshore(this);
         if (parent.IsHashIntervalTick(GenDate.TicksPerHour)) HerWatch.ClosedLook(this);
     }
 
@@ -172,7 +175,15 @@ public class CompPhobosWatchBill : ThingComp, IPhobosPostHost
         Scribe_Values.Look(ref closedSections, "PhobosCrew_ClosedSections", -1);
         Scribe_Collections.Look(ref closedEmpty, "PhobosCrew_ClosedEmpty", LookMode.Value);
         Scribe_Values.Look(ref closedEars, "PhobosCrew_ClosedEars", 1);
-        if (Scribe.mode == LoadSaveMode.PostLoadInit) closedEmpty ??= new List<PostKind>();
+        Scribe_Collections.Look(ref blueCrew, "PhobosCrew_Blue", LookMode.Reference);
+        Scribe_Collections.Look(ref goldCrew, "PhobosCrew_Gold", LookMode.Reference);
+        Scribe_Collections.Look(ref goingAshore, "PhobosCrew_GoingAshore", LookMode.Reference);
+        if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        closedEmpty ??= new List<PostKind>();
+        blueCrew ??= new List<Pawn>();
+        goldCrew ??= new List<Pawn>();
+        goingAshore ??= new List<Pawn>();
+        foreach (List<Pawn> crew in new[] { blueCrew, goldCrew, goingAshore }) crew.RemoveAll(static pawn => pawn == null);
     }
 }
 

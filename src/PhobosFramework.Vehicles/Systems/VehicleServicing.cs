@@ -34,7 +34,7 @@ internal sealed class VehicleServicing
     {
         ServiceSpec? service = state.Def.service;
         if (service == null || !comp.Enabled(state)) return false;
-        if (comp.serviceRequested && !comp.servicedThisRequest.Contains(state.Def.defName)) return true;
+        if (comp.serviceRequested && !comp.servicedThisRequest.Contains(state.Def.defName) && !HardlyWorn(state)) return true;
         if (comp.conditions != null && comp.conditions.AnyClearedBy(service)) return true;
         int index = state.Def.QuantityIndex(service.dueQuantity);
         if (index >= 0 && ThresholdRule.Passes(state.values[index], service.dueAbove, service.dueBelow)) return true;
@@ -51,6 +51,38 @@ internal sealed class VehicleServicing
         return false;
     }
 
+    /// <summary>Whether a service that was asked for passes this system over, since there is hardly any wear it would take off (Framework 0.935.0): on an old
+    /// hull, whose refits leave some behind, that is counted from what it would leave.</summary>
+    internal bool HardlyWorn(SystemState state)
+    {
+        if (state.Def.service is not { } service || float.IsNaN(service.skipBelow) || state.Def.QuantityIndex(service.dueQuantity) is not (>= 0 and var index)) return false;
+        QuantityRestore? restore = service.restores.Find(each => each.quantity == service.dueQuantity);
+        float age = 0f;
+        if (restore?.floorQuantity is { } floor) comp.TryGetQuantity(floor, out age);
+        return !HullUpkeepRule.WorthRefit(state.values[index], service.skipBelow, restore?.value ?? 0f, age, restore?.floorFactor ?? 0f);
+    }
+
+    /// <summary>Whether her yard has her in hand (Framework 0.935.0): being built or overhauled, a hull is not serviced, since her stages renew it all.</summary>
+    bool InTheYard => HullYards.Standing(comp.Vehicle) is HullStanding.Building or HullStanding.Overhaul;
+
+    /// <summary>Whether asking for service would find anything to do now.</summary>
+    internal bool AnythingToService
+    {
+        get
+        {
+            comp.EnsureStates();
+            return comp.states != null && comp.states.Any(state => state.Def.service != null && comp.Enabled(state) && !HardlyWorn(state));
+        }
+    }
+
+    /// <summary>The work a service takes now: its own figure, or for one worked by wear, its share by how worn the system is.</summary>
+    internal float WorkOf(SystemState state)
+    {
+        ServiceSpec service = state.Def.service!;
+        if (!service.workByWear || state.Def.QuantityIndex(service.dueQuantity) is not (>= 0 and var index)) return service.work;
+        return (float)HullUpkeepRule.RefitWork(service.work, state.values[index]);
+    }
+
     /// <summary>The first system whose service is due, or null.</summary>
     public SystemState? DueService()
     {
@@ -61,7 +93,7 @@ internal sealed class VehicleServicing
     /// <summary>Every system whose service is due, in the loadout's order.</summary>
     public IEnumerable<SystemState> DueServices()
     {
-        if (!comp.Usable) yield break;
+        if (!comp.Usable || InTheYard) yield break;
         comp.EnsureStates();
         if (comp.states == null) yield break;
         foreach (SystemState state in comp.states)
@@ -157,7 +189,7 @@ internal sealed class VehicleServicing
     {
         foreach (SystemState state in DueServices())
         {
-            if (state.Def.service != null && SuppliesAboard(state) && WaterReady(state, out _) && !WaitsForRig(state)) return state;
+            if (state.Def.service != null && SuppliesAboard(state) && WaterReady(state, out _) && !WaitsForRig(state) && !WaitsForDock(state)) return state;
         }
         return null;
     }
@@ -165,13 +197,31 @@ internal sealed class VehicleServicing
     /// <summary>Whether a due service is serious work this vehicle must be at a tuning rig for and is not (cross-links S3, Framework 0.124.0).</summary>
     public bool WaitsForRig(SystemState state) => state.Def.service is { needsRig: true } && !comp.Fittings.AtRig();
 
+    /// <summary>Whether a due service is work on what lies under the water, and she stands in no drained dock (Framework 0.935.0, YD19).</summary>
+    public bool WaitsForDock(SystemState state) => state.Def.service is { inDock: true } && !HullYards.InDryDock(comp.Vehicle);
+
+    /// <summary>The first due service that waits only for a drained dry dock, for the inspect line; null when none does.</summary>
+    public SystemState? ServiceWaitingForDock() => DueServices().FirstOrDefault(WaitsForDock);
+
     /// <summary>The first due service that waits only for a tuning rig, for the inspect line; null when none does.</summary>
     public SystemState? ServiceWaitingForRig() => DueServices().FirstOrDefault(WaitsForRig);
 
-    /// <summary>Uses the supplies from the cargo, restores the quantities, and says so.</summary>
-    public bool CompleteService(Pawn mechanic)
+    /// <summary>This system's service, while it is due and can be done now; null once it can't (Framework 0.935.0). A mechanic finishes the service they worked
+    /// on, whichever others became ready meanwhile.</summary>
+    internal SystemState? ReadyServiceOf(string system)
     {
-        SystemState? state = ReadyService();
+        foreach (SystemState state in DueServices())
+            if (state.Def.defName == system) return state.Def.service != null && SuppliesAboard(state) && WaterReady(state, out _) && !WaitsForRig(state) && !WaitsForDock(state) ? state : null;
+        return null;
+    }
+
+    /// <summary>The work this system's service takes, due or not; 0 for one she has not got.</summary>
+    internal float WorkOf(string system) => comp.states?.Find(state => state.Def.defName == system) is { Def.service: not null } state ? WorkOf(state) : 0f;
+
+    /// <summary>Uses the supplies from the cargo, restores the quantities, and says so. <paramref name="system"/>: whose service was worked on; null for whichever is ready.</summary>
+    public bool CompleteService(Pawn mechanic, string? system = null)
+    {
+        SystemState? state = system == null ? ReadyService() : ReadyServiceOf(system);
         if (state?.Def.service == null) return false;
         float water = ServiceWater(state);
         if (water > 0f && !VehicleWater.TryDraw(comp.Vehicle, water)) return false;
@@ -184,12 +234,17 @@ internal sealed class VehicleServicing
     {
         comp.UpdateNow();
         SystemState? state = comp.states?.Find(s => s.Def.defName == system && comp.Enabled(s));
-        return state?.Def.service != null && SuppliesAboard(state) && !WaitsForRig(state) && FinishService(state, null, helper);
+        return state?.Def.service != null && SuppliesAboard(state) && !WaitsForRig(state) && !WaitsForDock(state) && FinishService(state, null, helper);
     }
+
+    /// <summary>Whether the service the player asked for still has a system to see to: one not done yet, switched on, and worn enough to be worth it.</summary>
+    bool StillAsked() => comp.Props.systems.Any(s => s.def.service != null && !comp.servicedThisRequest.Contains(s.def.defName)
+        && !VehicleSystemsMod.Settings.disabledSystems.Contains(s.def.defName) && !(comp.states?.Find(state => state.Def == s.def) is { } state && HardlyWorn(state)));
 
     bool FinishService(SystemState state, Pawn? mechanic, string name)
     {
         ServiceSpec service = state.Def.service!;
+        comp.TryGetQuantity(service.dueQuantity, out float wornBefore);
         foreach (ThingDefCountClass supply in service.SuppliesNow) comp.TakeFromCargo(supply.thingDef, supply.count);
         // Seen in play (Framework 0.301.0, row 37): a service that takes kits or raw materials, done with whichever the colony's choice says.
         if (service.rawSupplies.Count > 0) Seen.Note("vehicles.service-kit-used", comp.Vehicle, service.label, GameComponent_PhobosServiceKits.RawAccepted ? "raw" : "kit");
@@ -210,15 +265,21 @@ internal sealed class VehicleServicing
                 if (Seen.Wants("vehicles.part-restored", comp.Vehicle)) Seen.Note("vehicles.part-restored", comp.Vehicle, restore.quantity + ": " + parts);
                 continue;
             }
-            comp.SetQuantity(restore.quantity, restore.value);
+            comp.SetQuantity(restore.quantity, restore.floorQuantity != null && comp.TryGetQuantity(restore.floorQuantity, out float floor) && comp.TryGetQuantity(restore.quantity, out float worn)
+                ? (float)HullUpkeepRule.RestoredTo(worn, restore.value, floor, restore.floorFactor) : restore.value);
         }
         comp.Conditions.ClearBy(service);
         comp.servicedThisRequest.Add(state.Def.defName);
         comp.RecordEvent(VehicleEventKind.Service, state.Def.defName);
         VehicleStory.Repaired(comp, mechanic, name, service.label, service: true);
         if (service.needsRig) Seen.Note("vehicles.rig-service-done", comp.Vehicle, service.label);
-        if (comp.serviceRequested && !comp.Props.systems.Any(s => s.def.service != null && !comp.servicedThisRequest.Contains(s.def.defName)
-                                                         && !VehicleSystemsMod.Settings.disabledSystems.Contains(s.def.defName)))
+        if (service.workByWear && Seen.Wants("vehicles.hull-refit.done", comp.Vehicle, service.inDock ? "dock" : "berth"))
+        {
+            comp.TryGetQuantity(service.dueQuantity, out float wornAfter);
+            Seen.Note("vehicles.hull-refit.done", comp.Vehicle, service.label, service.inDock ? "dock" : "berth",
+                new[] { new KeyValuePair<string, double>("before", wornBefore), new KeyValuePair<string, double>("after", wornAfter) });
+        }
+        if (comp.serviceRequested && !StillAsked())
         {
             comp.serviceRequested = false;
             comp.servicedThisRequest.Clear();

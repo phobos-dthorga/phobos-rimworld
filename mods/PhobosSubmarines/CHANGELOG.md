@@ -4,6 +4,28 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.31.0] - 2026-12-28 - Draft
+
+Keeping her: wear, refits, her overhaul and her two crews (slice sub-yd-s5; docs/development/strategic-submarine-yard.md, YD17 to YD23; the owner's cards yd-hull-fatigue, yd-refit-where and
+yd-second-crew). With D'thorga Framework 0.935.0. Every figure and word is agent-authored. One new setting, Dives tire her hull, on.
+
+### Added
+
+- **The strategic submarine wears at sea, and your people refit her.** Ten systems, from her motors to her tiles, each wear by what works them. Press Refit her once she is home. Her shaft seals, her propellers
+  and tiles, and her pressure hulls need the dry dock. Worn out, she is slower, louder, shallower or deafer, but she never sinks for it.
+- **Her dives tire her hull.** About twenty-five to her deepest, and she is held one depth shallower until she is inspected in the dock. The setting Dives tire her hull turns this off.
+- **A long overhaul makes an old boat new**, in four stages in the drained dock.
+- **She has watches and two crews.** Fill the watches and Name her captain are on her and her sister now, and her window names a Blue crew and a Gold crew.
+- **Coming home from a patrol lifts her people's mood**, more after a long one.
+
+### Changed
+
+- **Another faction's boat is as worn as her age makes her**, so one you capture may want a refit first.
+
+### Save compatibility
+
+- Safe to update. A submarine you already have starts with nothing worn.
+
 ## [0.30.0] - 2026-12-28 - Draft
 
 The strategic submarine can be built in an ordinary colony: her research, her hull shop and her own parts (slice sub-yd-s4; docs/development/strategic-submarine-yard.md, YD11 to YD16; the owner's

@@ -225,7 +225,8 @@ public sealed class VehicleRepairs
         // its panes as a destroyed part waits for supplies, under the same setting. From 0.238.0 only its own goods mended it, at any damage.
         if (part.props.key == Glass.Key) return part.Health <= 0f && Settings.destroyedPartsNeedSupplies && PlayersVehicle;
         if (OwnGoodsParts.Is(part.props.key)) return true;
-        if ((part.Health > 0f && !Refitted(part)) || !Settings.destroyedPartsNeedSupplies || !PlayersVehicle) return false;
+        // A hull's parts are mended as the game mends them (Framework 0.935.0): what a hit does to her is her hull's own sum (HullHits).
+        if (comp.Props.hull || (part.Health > 0f && !Refitted(part)) || !Settings.destroyedPartsNeedSupplies || !PlayersVehicle) return false;
         return ReplacementOptions(part, out _).Count > 0;
     }
 
@@ -257,7 +258,7 @@ public sealed class VehicleRepairs
         _ = comp.States;    // the conditions' stages are worked out with the systems'
         // A request outlives nothing it was for: once no condition can be patched, the next one must wait to be asked for.
         if (fieldFixRequested && !AnyFieldWork()) fieldFixRequested = false;
-        if (Settings.destroyedPartsNeedSupplies)
+        if (Settings.destroyedPartsNeedSupplies && !comp.Props.hull)
         {
             foreach (VehicleComponent part in comp.Vehicle.statHandler.components)
             {

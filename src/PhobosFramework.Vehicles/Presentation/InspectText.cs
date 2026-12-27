@@ -138,6 +138,12 @@ public static class InspectText
         {
             return "PhobosVehicleSystems_RepairNeedsRig".Translate(rigWork.label.CapitalizeFirst().Named("WORK"), VehicleFittings.RigReach.Named("CELLS")).Resolve();
         }
+        // Work on what lies under the water waits for a drained dock (Framework 0.935.0, YD19).
+        if (comp.Servicing.ServiceWaitingForDock()?.Def.service is { } dockWork)
+        {
+            if (Seen.Wants("vehicles.hull-refit.waits-dock", comp.Vehicle)) Seen.Note("vehicles.hull-refit.waits-dock", comp.Vehicle, dockWork.label);
+            return "PhobosHullYard_WaitsForDock".Translate(dockWork.label.CapitalizeFirst().Named("WORK")).Resolve();
+        }
         return !comp.WaterReady(out string? waterReason) && waterReason != null
             ? "PhobosVehicleSystems_InspectServiceWater".Translate(due.Def.service.label.Named("SERVICE"), waterReason.Named("REASON")).Resolve()
             : "PhobosVehicleSystems_InspectServiceDue".Translate(due.Def.service.label.Named("SERVICE")).Resolve();

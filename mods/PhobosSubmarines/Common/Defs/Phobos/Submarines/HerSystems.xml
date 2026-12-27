@@ -1,0 +1,1061 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Keeping her (D'thorga Submarines 0.31.0; docs/development/strategic-submarine-yard.md, Part three, YD17 to YD23): what wears on her, by what, and what
+    its refit takes. By D'thorga Framework's machine model, the one every vehicle's systems use, so other authors may patch any of it. She and her
+    sister share the loadout: they are one class.
+
+    Every figure is authored [A], labelled so in the record; no navy's or yard's maintenance figure was opened. A system's days are to worn right out at
+    the use its comment names; at half worn it is due a refit, at three quarters it shows, and worn out it does what its last stage says. None of
+    it sinks her or stops her: she can always hide at her first rung below the surface and come home (YD23). A refit's work goes by how worn
+    a system is, so all ten half worn take about 32 person-days: two mechanics about half as long as a month's patrol, ten people three or four days.
+
+    Quantity names are saved and are read across her systems, so each is one of a kind: never rename them.
+  -->
+  <!-- Her motors: 60 days at her best speed; at half speed, a quarter as fast. -->
+  <Phobos.VehicleSystems.PhobosVehicleSystemDef>
+    <defName>PhobosSubmarines_System_Motors</defName>
+    <label>motors</label>
+    <description>The electric motors that turn her propellers. They wear by how hard they are driven, so a boat that creeps wears hers slowly.</description>
+    <quantities>
+      <li>
+        <name>hullMotorWear</name>
+        <wears>Rises</wears>
+        <description>How worn her motors are. Worn, they drive her slower.</description>
+        <wearTrend>true</wearTrend>
+        <label>wear</label>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <startsAt>Empty</startsAt>
+        <stages>
+          <li>
+            <from>0.5</from>
+            <to>0.75</to>
+            <label>due for a refit</label>
+          </li>
+          <li>
+            <from>0.75</from>
+            <to>1</to>
+            <label>wearing badly</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_StatFactor">
+                <stat>MoveSpeed</stat>
+                <factor>0.85</factor>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_Message">
+                <message>PhobosHullYard_MsgWearing</message>
+                <type>CautionInput</type>
+              </li>
+            </effects>
+          </li>
+          <li>
+            <from>1</from>
+            <label>worn out</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_StatFactor">
+                <stat>MoveSpeed</stat>
+                <factor>0.6</factor>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_Letter">
+                <label>PhobosHullYard_FailedLabel</label>
+                <text>PhobosHullYard_FailedText</text>
+                <letter>NegativeEvent</letter>
+              </li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+    </quantities>
+    <flows>
+      <li>
+        <name>wear</name>
+        <quantity>hullMotorWear</quantity>
+        <kind>Into</kind>
+        <!-- 60 days [A]. -->
+        <factor>0.0006944</factor>
+        <inputs>
+          <li Class="Phobos.VehicleSystems.Input_HullWay" />
+        </inputs>
+      </li>
+    </flows>
+    <service>
+      <label>motors rewound</label>
+      <dueQuantity>hullMotorWear</dueQuantity>
+      <dueAbove>0.5</dueAbove>
+      <workByWear>true</workByWear>
+      <skipBelow>0.1</skipBelow>
+      <restores>
+        <li>
+          <quantity>hullMotorWear</quantity>
+          <value>0</value>
+          <floorQuantity>hullAge</floorQuantity>
+          <floorFactor>0.4</floorFactor>
+        </li>
+      </restores>
+      <supplies>
+        <ComponentIndustrial>8</ComponentIndustrial>
+        <Steel>60</Steel>
+      </supplies>
+      <!-- 9 person-days for one worn right out [A]. -->
+      <work>270000</work>
+    </service>
+  </Phobos.VehicleSystems.PhobosVehicleSystemDef>
+
+  <!-- Her shaft seals: 90 days at sea near the surface, half that at her test depth. Under water, so in the dock (YD19). -->
+  <Phobos.VehicleSystems.PhobosVehicleSystemDef>
+    <defName>PhobosSubmarines_System_ShaftSeals</defName>
+    <label>shaft seals</label>
+    <description>The seals where her propeller shafts pass through the pressure hulls. They wear while she is at sea, faster the deeper she lies, and they can only be reached in a dry dock.</description>
+    <quantities>
+      <li>
+        <name>hullSealWear</name>
+        <wears>Rises</wears>
+        <description>How worn the seals round her shafts are. Worn, they weep and rumble: she is louder, and in the end no longer safe at her deepest.</description>
+        <wearTrend>true</wearTrend>
+        <label>wear</label>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <startsAt>Empty</startsAt>
+        <stages>
+          <li>
+            <from>0.5</from>
+            <to>0.75</to>
+            <label>due for a refit</label>
+          </li>
+          <li>
+            <from>0.75</from>
+            <to>1</to>
+            <label>wearing badly</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_HullFault">
+                <louderDecibels>2</louderDecibels>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_Message">
+                <message>PhobosHullYard_MsgWearing</message>
+                <type>CautionInput</type>
+              </li>
+            </effects>
+          </li>
+          <li>
+            <from>1</from>
+            <label>worn out</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_HullFault">
+                <severe>true</severe>
+                <rungsLost>1</rungsLost>
+                <louderDecibels>4</louderDecibels>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_Letter">
+                <label>PhobosHullYard_FailedLabel</label>
+                <text>PhobosHullYard_FailedText</text>
+                <letter>NegativeEvent</letter>
+              </li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+    </quantities>
+    <flows>
+      <li>
+        <name>wear</name>
+        <quantity>hullSealWear</quantity>
+        <kind>Into</kind>
+        <!-- 90 days [A]. -->
+        <factor>0.0004630</factor>
+        <inputs>
+          <li Class="Phobos.VehicleSystems.Input_Condition">
+            <condition Class="Phobos.VehicleSystems.When_HullAtSea" />
+          </li>
+          <li Class="Phobos.VehicleSystems.Input_HullDepth">
+            <atSurface>1</atSurface>
+            <atTestDepth>2</atTestDepth>
+          </li>
+        </inputs>
+      </li>
+    </flows>
+    <service>
+      <label>new shaft seals</label>
+      <dueQuantity>hullSealWear</dueQuantity>
+      <dueAbove>0.5</dueAbove>
+      <workByWear>true</workByWear>
+      <skipBelow>0.1</skipBelow>
+      <inDock>true</inDock>
+      <restores>
+        <li>
+          <quantity>hullSealWear</quantity>
+          <value>0</value>
+          <floorQuantity>hullAge</floorQuantity>
+          <floorFactor>0.4</floorFactor>
+        </li>
+      </restores>
+      <supplies>
+        <ComponentIndustrial>4</ComponentIndustrial>
+        <Plasteel>20</Plasteel>
+      </supplies>
+      <!-- 8 person-days for one worn right out [A]. -->
+      <work>240000</work>
+    </service>
+  </Phobos.VehicleSystems.PhobosVehicleSystemDef>
+
+  <!-- Her ballast pumps: 75 days under near the surface, half that at her test depth. -->
+  <Phobos.VehicleSystems.PhobosVehicleSystemDef>
+    <defName>PhobosSubmarines_System_BallastPumps</defName>
+    <label>ballast pumps</label>
+    <description>The pumps that take in and force out the water she dives and rises by. They work while she is under, harder the deeper she is.</description>
+    <quantities>
+      <li>
+        <name>hullPumpWear</name>
+        <wears>Rises</wears>
+        <description>How worn her ballast pumps are. Worn, she takes longer to change depth.</description>
+        <wearTrend>true</wearTrend>
+        <label>wear</label>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <startsAt>Empty</startsAt>
+        <stages>
+          <li>
+            <from>0.5</from>
+            <to>0.75</to>
+            <label>due for a refit</label>
+          </li>
+          <li>
+            <from>0.75</from>
+            <to>1</to>
+            <label>wearing badly</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_StatFactor">
+                <stat>Phobos_DiveControl</stat>
+                <factor>0.75</factor>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_Message">
+                <message>PhobosHullYard_MsgWearing</message>
+                <type>CautionInput</type>
+              </li>
+            </effects>
+          </li>
+          <li>
+            <from>1</from>
+            <label>worn out</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_StatFactor">
+                <stat>Phobos_DiveControl</stat>
+                <factor>0.45</factor>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_Letter">
+                <label>PhobosHullYard_FailedLabel</label>
+                <text>PhobosHullYard_FailedText</text>
+                <letter>NegativeEvent</letter>
+              </li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+    </quantities>
+    <flows>
+      <li>
+        <name>wear</name>
+        <quantity>hullPumpWear</quantity>
+        <kind>Into</kind>
+        <!-- 75 days [A]. -->
+        <factor>0.0005556</factor>
+        <inputs>
+          <li Class="Phobos.VehicleSystems.Input_Condition">
+            <condition Class="Phobos.VehicleSystems.When_HullUnder" />
+          </li>
+          <li Class="Phobos.VehicleSystems.Input_HullDepth">
+            <atSurface>1</atSurface>
+            <atTestDepth>2</atTestDepth>
+          </li>
+        </inputs>
+      </li>
+    </flows>
+    <service>
+      <label>ballast pumps renewed</label>
+      <dueQuantity>hullPumpWear</dueQuantity>
+      <dueAbove>0.5</dueAbove>
+      <workByWear>true</workByWear>
+      <skipBelow>0.1</skipBelow>
+      <restores>
+        <li>
+          <quantity>hullPumpWear</quantity>
+          <value>0</value>
+          <floorQuantity>hullAge</floorQuantity>
+          <floorFactor>0.4</floorFactor>
+        </li>
+      </restores>
+      <supplies>
+        <PhobosSubmarines_BallastPump>1</PhobosSubmarines_BallastPump>
+        <ComponentIndustrial>2</ComponentIndustrial>
+      </supplies>
+      <!-- 6 person-days for one worn right out [A]. -->
+      <work>180000</work>
+    </service>
+  </Phobos.VehicleSystems.PhobosVehicleSystemDef>
+
+  <!-- Her masts: 30 days raised. -->
+  <Phobos.VehicleSystems.PhobosVehicleSystemDef>
+    <defName>PhobosSubmarines_System_Masts</defName>
+    <label>masts</label>
+    <description>The masts in her sail: periscope, aerials and the snorkel. They wear while they are raised at sea.</description>
+    <quantities>
+      <li>
+        <name>hullMastWear</name>
+        <wears>Rises</wears>
+        <description>How worn her masts and their hoists are. Worn out, they jam down, and she must surface to breathe, to look or to talk.</description>
+        <wearTrend>true</wearTrend>
+        <label>wear</label>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <startsAt>Empty</startsAt>
+        <stages>
+          <li>
+            <from>0.5</from>
+            <to>0.75</to>
+            <label>due for a refit</label>
+          </li>
+          <li>
+            <from>0.75</from>
+            <to>1</to>
+            <label>wearing badly</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_Message">
+                <message>PhobosHullYard_MsgWearing</message>
+                <type>CautionInput</type>
+              </li>
+            </effects>
+          </li>
+          <li>
+            <from>1</from>
+            <label>worn out</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_HullFault">
+                <severe>true</severe>
+                <mastsDown>true</mastsDown>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_Letter">
+                <label>PhobosHullYard_FailedLabel</label>
+                <text>PhobosHullYard_FailedText</text>
+                <letter>NegativeEvent</letter>
+              </li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+    </quantities>
+    <flows>
+      <li>
+        <name>wear</name>
+        <quantity>hullMastWear</quantity>
+        <kind>Into</kind>
+        <!-- 30 days [A]. -->
+        <factor>0.0013889</factor>
+        <inputs>
+          <li Class="Phobos.VehicleSystems.Input_Condition">
+            <condition Class="Phobos.VehicleSystems.When_HullMasts" />
+          </li>
+        </inputs>
+      </li>
+    </flows>
+    <service>
+      <label>masts overhauled</label>
+      <dueQuantity>hullMastWear</dueQuantity>
+      <dueAbove>0.5</dueAbove>
+      <workByWear>true</workByWear>
+      <skipBelow>0.1</skipBelow>
+      <restores>
+        <li>
+          <quantity>hullMastWear</quantity>
+          <value>0</value>
+          <floorQuantity>hullAge</floorQuantity>
+          <floorFactor>0.4</floorFactor>
+        </li>
+      </restores>
+      <supplies>
+        <PhobosSubmarines_MastSet>1</PhobosSubmarines_MastSet>
+      </supplies>
+      <!-- 3 person-days for one worn right out [A]. -->
+      <work>90000</work>
+    </service>
+  </Phobos.VehicleSystems.PhobosVehicleSystemDef>
+
+  <!-- Her sonar: 90 days under. -->
+  <Phobos.VehicleSystems.PhobosVehicleSystemDef>
+    <defName>PhobosSubmarines_System_SonarArray</defName>
+    <label>sonar array</label>
+    <description>Her hearing under water: the hydrophones along her hull and the sets that read them. They wear while she is under.</description>
+    <quantities>
+      <li>
+        <name>hullSonarWear</name>
+        <wears>Rises</wears>
+        <description>How worn her sonar is. Worn, she hears other vessels less well.</description>
+        <wearTrend>true</wearTrend>
+        <label>wear</label>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <startsAt>Empty</startsAt>
+        <stages>
+          <li>
+            <from>0.5</from>
+            <to>0.75</to>
+            <label>due for a refit</label>
+          </li>
+          <li>
+            <from>0.75</from>
+            <to>1</to>
+            <label>wearing badly</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_HullFault">
+                <ears>0.8</ears>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_Message">
+                <message>PhobosHullYard_MsgWearing</message>
+                <type>CautionInput</type>
+              </li>
+            </effects>
+          </li>
+          <li>
+            <from>1</from>
+            <label>worn out</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_HullFault">
+                <severe>true</severe>
+                <ears>0.5</ears>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_Letter">
+                <label>PhobosHullYard_FailedLabel</label>
+                <text>PhobosHullYard_FailedText</text>
+                <letter>NegativeEvent</letter>
+              </li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+    </quantities>
+    <flows>
+      <li>
+        <name>wear</name>
+        <quantity>hullSonarWear</quantity>
+        <kind>Into</kind>
+        <!-- 90 days [A]. -->
+        <factor>0.0004630</factor>
+        <inputs>
+          <li Class="Phobos.VehicleSystems.Input_Condition">
+            <condition Class="Phobos.VehicleSystems.When_HullUnder" />
+          </li>
+        </inputs>
+      </li>
+    </flows>
+    <service>
+      <label>sonar refitted</label>
+      <dueQuantity>hullSonarWear</dueQuantity>
+      <dueAbove>0.5</dueAbove>
+      <workByWear>true</workByWear>
+      <skipBelow>0.1</skipBelow>
+      <restores>
+        <li>
+          <quantity>hullSonarWear</quantity>
+          <value>0</value>
+          <floorQuantity>hullAge</floorQuantity>
+          <floorFactor>0.4</floorFactor>
+        </li>
+      </restores>
+      <supplies>
+        <PhobosSubmarines_StationConsole>1</PhobosSubmarines_StationConsole>
+        <ComponentIndustrial>4</ComponentIndustrial>
+      </supplies>
+      <!-- 6 person-days for one worn right out [A]. -->
+      <work>180000</work>
+    </service>
+  </Phobos.VehicleSystems.PhobosVehicleSystemDef>
+
+  <!-- Her air plant: 45 days under with as many aboard as her hull's own air was made for; more people, faster. -->
+  <Phobos.VehicleSystems.PhobosVehicleSystemDef>
+    <defName>PhobosSubmarines_System_AirPlant</defName>
+    <label>air plant</label>
+    <description>The fans, filters and pipes that carry her air. They wear by how many people breathe it while she is under.</description>
+    <quantities>
+      <li>
+        <name>hullAirWear</name>
+        <wears>Rises</wears>
+        <description>How worn her air plant is. Worn, her air serves fewer people.</description>
+        <wearTrend>true</wearTrend>
+        <label>wear</label>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <startsAt>Empty</startsAt>
+        <stages>
+          <li>
+            <from>0.5</from>
+            <to>0.75</to>
+            <label>due for a refit</label>
+          </li>
+          <li>
+            <from>0.75</from>
+            <to>1</to>
+            <label>wearing badly</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_HullFault">
+                <airServesFewer>2</airServesFewer>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_Message">
+                <message>PhobosHullYard_MsgWearing</message>
+                <type>CautionInput</type>
+              </li>
+            </effects>
+          </li>
+          <li>
+            <from>1</from>
+            <label>worn out</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_HullFault">
+                <severe>true</severe>
+                <airServesFewer>4</airServesFewer>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_Letter">
+                <label>PhobosHullYard_FailedLabel</label>
+                <text>PhobosHullYard_FailedText</text>
+                <letter>NegativeEvent</letter>
+              </li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+    </quantities>
+    <flows>
+      <li>
+        <name>wear</name>
+        <quantity>hullAirWear</quantity>
+        <kind>Into</kind>
+        <!-- 45 days [A]. -->
+        <factor>0.0009259</factor>
+        <inputs>
+          <li Class="Phobos.VehicleSystems.Input_Condition">
+            <condition Class="Phobos.VehicleSystems.When_HullUnder" />
+          </li>
+          <li Class="Phobos.VehicleSystems.Input_HullPeople" />
+        </inputs>
+      </li>
+    </flows>
+    <service>
+      <label>air plant refitted</label>
+      <dueQuantity>hullAirWear</dueQuantity>
+      <dueAbove>0.5</dueAbove>
+      <workByWear>true</workByWear>
+      <skipBelow>0.1</skipBelow>
+      <restores>
+        <li>
+          <quantity>hullAirWear</quantity>
+          <value>0</value>
+          <floorQuantity>hullAge</floorQuantity>
+          <floorFactor>0.4</floorFactor>
+        </li>
+      </restores>
+      <supplies>
+        <ComponentIndustrial>4</ComponentIndustrial>
+        <Cloth>40</Cloth>
+        <Steel>30</Steel>
+      </supplies>
+      <!-- 5 person-days for one worn right out [A]. -->
+      <work>150000</work>
+    </service>
+  </Phobos.VehicleSystems.PhobosVehicleSystemDef>
+
+  <!-- Her switchboard: 100 days at sea. -->
+  <Phobos.VehicleSystems.PhobosVehicleSystemDef>
+    <defName>PhobosSubmarines_System_Switchboard</defName>
+    <label>switchboard</label>
+    <description>The breakers and cables that carry her plant's power to her machines. They wear all the time she is at sea.</description>
+    <quantities>
+      <li>
+        <name>hullPowerWear</name>
+        <wears>Rises</wears>
+        <description>How worn her switchboard is. Worn, less of her plant's power reaches her machines.</description>
+        <wearTrend>true</wearTrend>
+        <label>wear</label>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <startsAt>Empty</startsAt>
+        <stages>
+          <li>
+            <from>0.5</from>
+            <to>0.75</to>
+            <label>due for a refit</label>
+          </li>
+          <li>
+            <from>0.75</from>
+            <to>1</to>
+            <label>wearing badly</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_HullFault">
+                <plant>0.85</plant>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_Message">
+                <message>PhobosHullYard_MsgWearing</message>
+                <type>CautionInput</type>
+              </li>
+            </effects>
+          </li>
+          <li>
+            <from>1</from>
+            <label>worn out</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_HullFault">
+                <severe>true</severe>
+                <plant>0.6</plant>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_Letter">
+                <label>PhobosHullYard_FailedLabel</label>
+                <text>PhobosHullYard_FailedText</text>
+                <letter>NegativeEvent</letter>
+              </li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+    </quantities>
+    <flows>
+      <li>
+        <name>wear</name>
+        <quantity>hullPowerWear</quantity>
+        <kind>Into</kind>
+        <!-- 100 days [A]. -->
+        <factor>0.0004167</factor>
+        <inputs>
+          <li Class="Phobos.VehicleSystems.Input_Condition">
+            <condition Class="Phobos.VehicleSystems.When_HullAtSea" />
+          </li>
+        </inputs>
+      </li>
+    </flows>
+    <service>
+      <label>switchboard renewed</label>
+      <dueQuantity>hullPowerWear</dueQuantity>
+      <dueAbove>0.5</dueAbove>
+      <workByWear>true</workByWear>
+      <skipBelow>0.1</skipBelow>
+      <restores>
+        <li>
+          <quantity>hullPowerWear</quantity>
+          <value>0</value>
+          <floorQuantity>hullAge</floorQuantity>
+          <floorFactor>0.4</floorFactor>
+        </li>
+      </restores>
+      <supplies>
+        <PhobosSubmarines_SwitchboardSet>1</PhobosSubmarines_SwitchboardSet>
+        <ComponentIndustrial>2</ComponentIndustrial>
+      </supplies>
+      <!-- 7 person-days for one worn right out [A]. -->
+      <work>210000</work>
+    </service>
+  </Phobos.VehicleSystems.PhobosVehicleSystemDef>
+
+  <!-- Her sea-water circuit: 60 days at sea. -->
+  <Phobos.VehicleSystems.PhobosVehicleSystemDef>
+    <defName>PhobosSubmarines_System_SeaWaterCircuit</defName>
+    <label>sea-water circuit</label>
+    <description>The pumps, strainers and exchangers that carry her heat out to the sea. Weed and scale foul them while she is at sea.</description>
+    <quantities>
+      <li>
+        <name>hullCoolingWear</name>
+        <wears>Rises</wears>
+        <description>How fouled her sea-water circuit is. Fouled, it carries less heat away.</description>
+        <wearTrend>true</wearTrend>
+        <label>fouling</label>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <startsAt>Empty</startsAt>
+        <stages>
+          <li>
+            <from>0.5</from>
+            <to>0.75</to>
+            <label>due for a refit</label>
+          </li>
+          <li>
+            <from>0.75</from>
+            <to>1</to>
+            <label>wearing badly</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_HullFault">
+                <coolingLostWatts>5000</coolingLostWatts>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_Message">
+                <message>PhobosHullYard_MsgWearing</message>
+                <type>CautionInput</type>
+              </li>
+            </effects>
+          </li>
+          <li>
+            <from>1</from>
+            <label>worn out</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_HullFault">
+                <severe>true</severe>
+                <coolingLostWatts>10000</coolingLostWatts>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_Letter">
+                <label>PhobosHullYard_FailedLabel</label>
+                <text>PhobosHullYard_FailedText</text>
+                <letter>NegativeEvent</letter>
+              </li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+    </quantities>
+    <flows>
+      <li>
+        <name>wear</name>
+        <quantity>hullCoolingWear</quantity>
+        <kind>Into</kind>
+        <!-- 60 days [A]. -->
+        <factor>0.0006944</factor>
+        <inputs>
+          <li Class="Phobos.VehicleSystems.Input_Condition">
+            <condition Class="Phobos.VehicleSystems.When_HullAtSea" />
+          </li>
+        </inputs>
+      </li>
+    </flows>
+    <service>
+      <label>sea-water circuit cleaned</label>
+      <dueQuantity>hullCoolingWear</dueQuantity>
+      <dueAbove>0.5</dueAbove>
+      <workByWear>true</workByWear>
+      <skipBelow>0.1</skipBelow>
+      <restores>
+        <li>
+          <quantity>hullCoolingWear</quantity>
+          <value>0</value>
+          <floorQuantity>hullAge</floorQuantity>
+          <floorFactor>0.4</floorFactor>
+        </li>
+      </restores>
+      <supplies>
+        <ComponentIndustrial>3</ComponentIndustrial>
+        <Steel>40</Steel>
+      </supplies>
+      <!-- 6 person-days for one worn right out [A]. -->
+      <work>180000</work>
+    </service>
+  </Phobos.VehicleSystems.PhobosVehicleSystemDef>
+
+  <!-- Her propellers and tiles: 75 days in the water, at her berth or at sea alike. Under water, so in the dock (YD19). -->
+  <Phobos.VehicleSystems.PhobosVehicleSystemDef>
+    <defName>PhobosSubmarines_System_PropellersAndTiles</defName>
+    <label>propellers and tiles</label>
+    <description>Her propellers and the rubber tiles that quiet her casing. Weed grows and tiles lift all the time she is in the water, and both are dealt with in a dry dock.</description>
+    <quantities>
+      <li>
+        <name>hullTileWear</name>
+        <wears>Rises</wears>
+        <description>How fouled her propellers and casing are. Fouled, she is louder and slower.</description>
+        <wearTrend>true</wearTrend>
+        <label>fouling</label>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <startsAt>Empty</startsAt>
+        <stages>
+          <li>
+            <from>0.5</from>
+            <to>0.75</to>
+            <label>due for a refit</label>
+          </li>
+          <li>
+            <from>0.75</from>
+            <to>1</to>
+            <label>wearing badly</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_HullFault">
+                <louderDecibels>3</louderDecibels>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_Message">
+                <message>PhobosHullYard_MsgWearing</message>
+                <type>CautionInput</type>
+              </li>
+            </effects>
+          </li>
+          <li>
+            <from>1</from>
+            <label>worn out</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_HullFault">
+                <severe>true</severe>
+                <louderDecibels>6</louderDecibels>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_StatFactor">
+                <stat>MoveSpeed</stat>
+                <factor>0.9</factor>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_Letter">
+                <label>PhobosHullYard_FailedLabel</label>
+                <text>PhobosHullYard_FailedText</text>
+                <letter>NegativeEvent</letter>
+              </li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+    </quantities>
+    <flows>
+      <li>
+        <name>wear</name>
+        <quantity>hullTileWear</quantity>
+        <kind>Into</kind>
+        <!-- 75 days [A]. -->
+        <factor>0.0005556</factor>
+        <inputs>
+          <li Class="Phobos.VehicleSystems.Input_Condition">
+            <condition Class="Phobos.VehicleSystems.When_HullInWater" />
+          </li>
+        </inputs>
+      </li>
+    </flows>
+    <service>
+      <label>casing scraped and tiled</label>
+      <dueQuantity>hullTileWear</dueQuantity>
+      <dueAbove>0.5</dueAbove>
+      <workByWear>true</workByWear>
+      <skipBelow>0.1</skipBelow>
+      <inDock>true</inDock>
+      <restores>
+        <li>
+          <quantity>hullTileWear</quantity>
+          <value>0</value>
+          <floorQuantity>hullAge</floorQuantity>
+          <floorFactor>0.4</floorFactor>
+        </li>
+      </restores>
+      <supplies>
+        <PhobosSubmarines_OuterPanel>2</PhobosSubmarines_OuterPanel>
+        <Chemfuel>60</Chemfuel>
+      </supplies>
+      <!-- 9 person-days for one worn right out [A]. -->
+      <work>270000</work>
+    </service>
+  </Phobos.VehicleSystems.PhobosVehicleSystemDef>
+
+  <!-- Her pressure hulls (YD18; card yd-hull-fatigue): no wear by the hour. Each dive adds to it, in code (CompProperties_PhobosHullYard, fatigueCycles). Under water, so in the dock. -->
+  <Phobos.VehicleSystems.PhobosVehicleSystemDef>
+    <defName>PhobosSubmarines_System_PressureHulls</defName>
+    <label>pressure hulls</label>
+    <description>The two steel hulls that hold the sea out. Each dive squeezes them and each return lets them go, and after enough dives they must be inspected in a dry dock before she goes deep again.</description>
+    <quantities>
+      <li>
+        <name>hullFatigue</name>
+        <wears>Rises</wears>
+        <description>How much of what her last inspection allows her dives have used. Past it, she is not safe at her deepest until her hulls are inspected in the dock.</description>
+        <wearTrend>true</wearTrend>
+        <label>dives since inspection</label>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <startsAt>Empty</startsAt>
+        <stages>
+          <li>
+            <from>0.5</from>
+            <to>0.75</to>
+            <label>inspection due</label>
+          </li>
+          <li>
+            <from>0.75</from>
+            <to>1</to>
+            <label>wearing badly</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_Message">
+                <message>PhobosHullYard_MsgWearing</message>
+                <type>CautionInput</type>
+              </li>
+            </effects>
+          </li>
+          <li>
+            <from>1</from>
+            <label>worn out</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_HullFault">
+                <severe>true</severe>
+                <rungsLost>1</rungsLost>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_Letter">
+                <label>PhobosHullYard_FailedLabel</label>
+                <text>PhobosHullYard_FailedText</text>
+                <letter>NegativeEvent</letter>
+              </li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+    </quantities>
+    <service>
+      <label>pressure hulls inspected</label>
+      <dueQuantity>hullFatigue</dueQuantity>
+      <dueAbove>0.5</dueAbove>
+      <workByWear>true</workByWear>
+      <skipBelow>0.1</skipBelow>
+      <inDock>true</inDock>
+      <restores>
+        <li>
+          <quantity>hullFatigue</quantity>
+          <value>0</value>
+          <floorQuantity>hullAge</floorQuantity>
+          <floorFactor>0.4</floorFactor>
+        </li>
+      </restores>
+      <supplies>
+        <Steel>30</Steel>
+        <ComponentIndustrial>1</ComponentIndustrial>
+      </supplies>
+      <!-- 6 person-days for one worn right out [A]. -->
+      <work>180000</work>
+    </service>
+  </Phobos.VehicleSystems.PhobosVehicleSystemDef>
+
+  <!-- Her age (YD21): the days she has spent at sea, 240 [A] to its end. It harms nothing by itself, but a refit of an old boat leaves some of the wear,
+       up to two fifths of it, and only a long overhaul in the dock makes her new. No service of its own. -->
+  <Phobos.VehicleSystems.PhobosVehicleSystemDef>
+    <defName>PhobosSubmarines_System_Age</defName>
+    <label>age</label>
+    <description>The days she has spent at sea since she was built or last overhauled. The older she is, the less a refit can put right, until a long overhaul makes her new.</description>
+    <quantities>
+      <li>
+        <name>hullAge</name>
+        <wears>Rises</wears>
+        <description>How far she is from new. A refit of an old boat leaves some of her wear behind.</description>
+        <wearTrend>true</wearTrend>
+        <label>since her overhaul</label>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <startsAt>Empty</startsAt>
+        <stages>
+          <li>
+            <from>0.75</from>
+            <label>an old boat</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_Message">
+                <message>PhobosSubmarines_MsgOldBoat</message>
+                <type>CautionInput</type>
+              </li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+    </quantities>
+    <flows>
+      <li>
+        <name>age</name>
+        <quantity>hullAge</quantity>
+        <kind>Into</kind>
+        <!-- 240 days [A]. -->
+        <factor>0.0001736</factor>
+        <inputs>
+          <li Class="Phobos.VehicleSystems.Input_Condition">
+            <condition Class="Phobos.VehicleSystems.When_HullAtSea" />
+          </li>
+        </inputs>
+      </li>
+    </flows>
+  </Phobos.VehicleSystems.PhobosVehicleSystemDef>
+
+  <Phobos.VehicleSystems.PhobosVehicleLoadoutDef>
+    <defName>PhobosSubmarines_Loadout</defName>
+    <label>strategic submarine</label>
+    <kind>Submarine</kind>
+    <priority>Vehicle</priority>
+    <hull>true</hull>
+    <noHitch>true</noHitch>
+    <selector>
+      <vehicleDefs>
+        <li>PhobosSubmarines_StrategicSubmarine</li>
+        <li>PhobosSubmarines_SisterBoat</li>
+      </vehicleDefs>
+    </selector>
+    <systems>
+      <li>
+        <def>PhobosSubmarines_System_Motors</def>
+      </li>
+      <li>
+        <def>PhobosSubmarines_System_ShaftSeals</def>
+      </li>
+      <li>
+        <def>PhobosSubmarines_System_BallastPumps</def>
+      </li>
+      <li>
+        <def>PhobosSubmarines_System_Masts</def>
+      </li>
+      <li>
+        <def>PhobosSubmarines_System_SonarArray</def>
+      </li>
+      <li>
+        <def>PhobosSubmarines_System_AirPlant</def>
+      </li>
+      <li>
+        <def>PhobosSubmarines_System_Switchboard</def>
+      </li>
+      <li>
+        <def>PhobosSubmarines_System_SeaWaterCircuit</def>
+      </li>
+      <li>
+        <def>PhobosSubmarines_System_PropellersAndTiles</def>
+      </li>
+      <li>
+        <def>PhobosSubmarines_System_PressureHulls</def>
+      </li>
+      <li>
+        <def>PhobosSubmarines_System_Age</def>
+      </li>
+    </systems>
+  </Phobos.VehicleSystems.PhobosVehicleLoadoutDef>
+
+  <!-- Home from a patrol (YD22): everyone aboard remembers it, a longer one more. Valid while despawned: a closed deck's people are off every map.
+       Agent-authored text and figures, held for the owner's review. -->
+  <ThoughtDef>
+    <defName>PhobosSubmarines_HomeFromPatrol</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>home from a patrol</label>
+        <description>The lines are on, the hatch is open, and there is a sky up there. I had forgotten that wind has a smell.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+      <li>
+        <label>home from a long patrol</label>
+        <description>Weeks in a steel tube with the same faces and the same air. Then the hatch opened. I stood on the quay and did nothing at all for a while, and it was wonderful.</description>
+        <baseMoodEffect>9</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>
