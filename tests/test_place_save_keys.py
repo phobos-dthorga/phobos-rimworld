@@ -17,14 +17,15 @@ SETTINGS = ROOT / 'src' / 'PhobosIndustry' / 'IndustryMod.cs'
 LOOK = re.compile(r'Scribe_\w+\.Look\(\s*ref\s+\w+!?\s*,\s*"(\w+)"')
 
 # Industry 0.4.0. A new key is added here; one released is never taken out or renamed.
-# 0.5.0: Closed, Shut, Holder, and the last place each town closed. 0.6.0: Gave and Could. 0.7.0: Idle.
+# 0.5.0: Closed, Shut, Holder, and the last place each town closed. 0.6.0: Gave and Could. 0.7.0: Idle. 0.10.0: Stock and Stripped.
 BOOK_KEYS = {'PhobosIndustryPlaces_Places', 'PhobosIndustryPlaces_ClosedQuadrum', 'PhobosIndustryPlaces_ClosedCount', 'PhobosIndustryPlaces_Closed'}
 CLOSED_KEYS = {'PhobosIndustryClosed_' + name for name in ('Town', 'What', 'Why', 'When')}
 # Why a place is shut is saved by these names (PlaceLand), and the choices by theirs, in the initiative kit's ledger.
 SHUT_NAMES = ['Kept', 'Passes', 'Held', 'Nobodys', 'Colonys']
 CHOICES = {'PhobosPlaceChoice_' + name: 'PhobosPlace_' + name for name in ('Mine', 'Farm', 'Mill', 'SalvageYard')}
 PLACE_KEYS = {'PhobosIndustryPlace_' + name for name in (
-    'Kind', 'Tile', 'Town', 'Family', 'Ground', 'Digs', 'Stage', 'StageSince', 'Founded', 'Deposit', 'Worked', 'Left', 'Was', 'Why', 'Shut', 'Holder', 'Gave', 'Could', 'Idle')}
+    'Kind', 'Tile', 'Town', 'Family', 'Ground', 'Digs', 'Stage', 'StageSince', 'Founded', 'Deposit', 'Worked', 'Left', 'Was', 'Why', 'Shut', 'Holder', 'Gave', 'Could', 'Idle', 'Stock', 'Stripped')}
+STOCK_KEYS = {'PhobosIndustryStock_Things', 'PhobosIndustryStock_Made'}
 
 
 def class_body(text, declaration):
@@ -43,6 +44,19 @@ class PlaceSaveKeys(unittest.TestCase):
         self.assertEqual(PLACE_KEYS, set(LOOK.findall(place)))
         self.assertEqual(BOOK_KEYS, set(LOOK.findall(book)))
         self.assertEqual(CLOSED_KEYS, set(LOOK.findall(class_body(text, 'public sealed class ClosedPlace : IExposable'))))
+
+    def test_what_a_place_sells_keeps_its_keys(self):
+        # 0.10.0: kept with its place, and only once a caravan has asked.
+        text = (PLACES / 'PlaceTrade.cs').read_text(encoding='utf-8')
+        self.assertEqual(STOCK_KEYS, set(LOOK.findall(class_body(text, 'public sealed class PlaceStock : IExposable'))))
+        self.assertEqual(STOCK_KEYS, set(LOOK.findall(text)))
+
+    def test_nobody_is_sent_to_trade_for_a_place(self):
+        # Its trader kind is for the trade window alone: never a ship, never a faction's caravan.
+        text = (DEFS / 'WorldObjects.xml').read_text(encoding='utf-8')
+        body = re.search(r'<TraderKindDef>(.*?)</TraderKindDef>', text, re.S).group(1)
+        self.assertIn('<commonality>0</commonality>', body)
+        self.assertNotIn('<orbital>', body)
 
     def test_surveys_keep_their_keys(self):
         # 0.8.0: the tiles surveyed, and a survey under way, which its caravan saves.

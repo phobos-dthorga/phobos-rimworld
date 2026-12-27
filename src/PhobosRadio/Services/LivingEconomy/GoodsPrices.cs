@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Phobos.Framework.Rules;
+using Phobos.Framework.Trade;
 using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
@@ -82,9 +83,9 @@ public static class GoodsPrices
     static bool windowCaravan;
 
     /// <summary>
-    /// Whose prices a trader carries, by town key, or null for one that keeps the game's: a town its own; our road party its home town; a visiting
-    /// caravan the town of its faction nearest the colony (the owner's card <c>wi2-caravan-home</c>: the game's trader caravans keep no home town);
-    /// a trade ship in orbit, or anything else, none (the owner's card <c>ec-which-traders</c>).
+    /// Whose prices a trader carries, by town key, or null for one that keeps the game's: a town its own; our road party its home town; a
+    /// town's place out on its land that town's (<see cref="ITownPricedTrader"/>); a visiting caravan the town of its faction nearest the colony (the
+    /// owner's card <c>wi2-caravan-home</c>: the game's trader caravans keep no home town); a trade ship in orbit, or anything else, none (the owner's card <c>ec-which-traders</c>).
     /// </summary>
     internal static string? TownOf(ITrader? trader, out bool caravan)
     {
@@ -96,6 +97,9 @@ public static class GoodsPrices
             case RoadPartyTrader party when party.ParentHolder is WorldObject_PhobosRoadTraveller { from: { Destroyed: false } from }:
                 caravan = true;
                 return LivingEconomy.KeyOf(from);
+            // A place of a town's, such as D'thorga Industry's mines and farms (Radio 0.563.0): its town's own.
+            case ITownPricedTrader { PricesOf: { Destroyed: false } town }:
+                return LivingEconomy.KeyOf(town);
             case Pawn { Faction: { IsPlayer: false } faction } pawn when pawn.MapHeld is { } map:
                 caravan = true;
                 return NearestTown(faction, map.Tile) is { } home ? LivingEconomy.KeyOf(home) : null;

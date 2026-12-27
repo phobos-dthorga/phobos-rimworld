@@ -599,4 +599,58 @@ public class IndustryPlaceRuleTests
         var either = new PlaceWant("stone", Of(("Stone", 0.5), ("Obsidian", 0.5)));
         Assert.Equal("Obsidian", IndustryPlaceRule.Leading(either, Of(("Stone", 1), ("Obsidian", 1))));
     }
+
+    [Fact]
+    public void APlaceSellsWhatItGaveUpToAMost()
+    {
+        Assert.Equal(635, IndustryPlaceRule.StockWorth(635, F), 9);
+        Assert.Equal(2000, IndustryPlaceRule.StockWorth(9000, F), 9);
+        // Before its first quadrum its figure is -1: it has nothing to sell.
+        Assert.Equal(0, IndustryPlaceRule.StockWorth(-1, F));
+        Assert.Equal(0, IndustryPlaceRule.StockWorth(double.NaN, F));
+    }
+
+    [Fact]
+    public void AStockIsSharedByWeightAndNeverComesToMoreThanItsWorth()
+    {
+        Assert.Equal(new[] { 100, 10 }, IndustryPlaceRule.Counts(400, new[] { (2.0, 1.0), (20.0, 1.0) }));
+        // Dearer than its part of 100, and still within what is left of the whole: there is one.
+        Assert.Equal(new[] { 25, 1 }, IndustryPlaceRule.Counts(200, new[] { (4.0, 1.0), (100.5 - 1.0, 0.98) }));
+        // Dearer than everything that is left: none.
+        Assert.Equal(new[] { 25, 0 }, IndustryPlaceRule.Counts(200, new[] { (4.0, 1.0), (150.0, 1.0) }));
+        Assert.Equal(new[] { 0, 0, 5 }, IndustryPlaceRule.Counts(10, new[] { (0.0, 1.0), (2.0, 0.0), (2.0, 1.0) }));
+        Assert.Empty(IndustryPlaceRule.Counts(100, Array.Empty<(double, double)>()));
+        foreach (double worth in new[] { 0.0, 1.0, 37.5, 635.0, 2000.0 })
+        {
+            var goods = new[] { (1.9, 0.6), (32.0, 0.25), (1.2, 0.15) };
+            int[] counts = IndustryPlaceRule.Counts(worth, goods);
+            Assert.True(counts.Select((count, i) => count * goods[i].Item1).Sum() <= worth + 1e-6);
+        }
+    }
+
+    [Fact]
+    public void WhatIsLeftOfAPlaceFallsAwayOverItsYearAndIsTakenOnce()
+    {
+        Assert.Equal(1, IndustryPlaceRule.LeftNow(0, 1, stripped: false), 9);
+        Assert.Equal(0.5, IndustryPlaceRule.LeftNow(0.5, 1, stripped: false), 9);
+        Assert.Equal(0, IndustryPlaceRule.LeftNow(3, 1, stripped: false));
+        Assert.Equal(0, IndustryPlaceRule.LeftNow(0, 1, stripped: true));
+        Assert.Equal(0, IndustryPlaceRule.LeftNow(0, 0, stripped: false));
+        Assert.Equal(180, IndustryPlaceRule.StripWorth(600, 1, F), 9);
+        Assert.Equal(90, IndustryPlaceRule.StripWorth(600, 0.5, F), 9);
+    }
+
+    [Fact]
+    public void AnEmptyPlaceIsSalvageForATownThatTakesIt()
+    {
+        Dictionary<string, double> ground = Of(("Salvage", 0.2), ("Ore", 0.7));
+        Assert.Equal(0.6, IndustryPlaceRule.WithLeft(ground, 1, F)["Salvage"], 9);
+        Assert.Equal(0.7, IndustryPlaceRule.WithLeft(ground, 1, F)["Ore"], 9);
+        // Never less than the ground gives by itself, and the ground's own yields are left as they were.
+        Assert.Equal(0.2, IndustryPlaceRule.WithLeft(ground, 0.1, F)["Salvage"], 9);
+        Assert.Equal(0.2, ground["Salvage"], 9);
+        // Half its year gone, there is just enough for a yard; later there is not.
+        Assert.True(IndustryPlaceRule.WithLeft(Of(), 0.5, F)["Salvage"] >= F.leastGround);
+        Assert.True(IndustryPlaceRule.WithLeft(Of(), 0.45, F)["Salvage"] < F.leastGround);
+    }
 }

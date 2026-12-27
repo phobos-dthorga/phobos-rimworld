@@ -7,6 +7,10 @@
                       counts (0 to 1; the best one decides), and metalsShare, the share of its smoke that is metals and never fades.
                       Yields are the ground sheet's (GroundSheet.xml in D'thorga Framework, and Ore, Fields and Water power) and two of the biome's:
                       Forest and Grassland.
+         sells        in one of its works: what a caravan can buy there, each with its part of the worth. None given: what it digs, or the common goods of the
+                      family. On an abandoned place it is what stripping it gives (0.10.0).
+         leanGenes, leanTimes   whose towns lean to the kind, and how many times over they count it (0.10.0): those of a faction at least half of whose
+                      people carry one of these genes. They also take over places others left.
          movesMost    the most of its town's output it moves into its family. It adds none.
          years        how long its ground lasts, on the barest and on the richest. None given: it never runs out.
          smoke        the part of a tile's pollution it puts out in a quadrum of full work.
@@ -54,6 +58,16 @@
       <closeMoved>0.25</closeMoved>
       <closeUsed>0.25</closeUsed>
       <closeAfter>6</closeAfter>
+      <!-- What a place sells to a caravan (0.10.0): goods worth this share of what it gave its town last quadrum, up to stockMost in silver, of so many
+           kinds, made again after so many days. -->
+      <stockShare>1</stockShare>
+      <stockMost>2000</stockMost>
+      <stockKinds>4</stockKinds>
+      <stockDays>30</stockDays>
+      <!-- What a caravan gets by stripping an abandoned place, as a share of the silver it cost to open, and what such a place counts for as salvage to a
+           town that takes them over. Both fall to nothing over its year. -->
+      <stripShare>0.3</stripShare>
+      <leftSalvage>0.6</leftSalvage>
     </figures>
     <!-- What you know of the ground (0.8.0). A survey takes somebody with this much Mining: a day on the tile, or a flight over it. -->
     <surveyMining>6</surveyMining>
@@ -159,14 +173,27 @@
         <yields>
           <li><yield>Salvage</yield></li>
         </yields>
+        <!-- What it takes things apart for: the family itself is mostly relics and waste, which no yard keeps by the heap. -->
+        <sells>
+          <li><thing>Steel</thing><share>0.6</share></li>
+          <li><thing>ComponentIndustrial</thing><share>0.4</share></li>
+        </sells>
       </li>
       <li>
         <family>PhobosGoods_Components</family>
         <yields>
           <li><yield>Salvage</yield><counts>0.5</counts></li>
         </yields>
+        <sells>
+          <li><thing>ComponentIndustrial</thing></li>
+        </sells>
       </li>
     </works>
+    <!-- Wasters: they live on what others throw away (world industry IN44). -->
+    <leanGenes>
+      <li MayRequire="Ludeon.RimWorld.Biotech">PollutionRush</li>
+    </leanGenes>
+    <leanTimes>2</leanTimes>
     <years>3~8</years>
     <smoke>0.01</smoke>
   </Phobos.Industry.PhobosPlaceKindDef>
@@ -177,7 +204,14 @@
     <label>abandoned place</label>
     <description>Its people have gone. What they left behind can still be salvaged, until the weather has it.</description>
     <works>
-      <li><family>PhobosGoods_Salvage</family></li>
+      <li>
+        <family>PhobosGoods_Salvage</family>
+        <sells>
+          <li><thing>Steel</thing><share>0.6</share></li>
+          <li><thing>ComponentIndustrial</thing><share>0.25</share></li>
+          <li><thing>WoodLog</thing><share>0.15</share></li>
+        </sells>
+      </li>
     </works>
     <movesMost>0</movesMost>
     <years>1~1</years>

@@ -8,7 +8,8 @@ Framework 0.867.0; [what it settled](#what-piece-2-settled)), without their pict
 0.560.0; [what it settled](#what-piece-5-settled)), **and piece 6, running down and abandoning** (Industry 0.7.0, Framework 0.909.0, Signals and Society
 0.561.0; [what it settled](#what-piece-6-settled)), **and piece 7, surveys** (Industry 0.8.0, Framework 0.911.0, Signals and Society 0.562.0;
 [what it settled](#what-piece-7-settled)), **and piece 8, smoke and the clean-up** (Industry 0.9.0, Framework 0.912.0;
-[what it settled](#what-piece-8-settled)). **Until a kind has its picture, a place's mark draws nothing.** It plans slice 4 of
+[what it settled](#what-piece-8-settled)), **and piece 9, wasters and caravans** (Industry 0.10.0, Framework 0.913.0, Signals and Society 0.563.0;
+[what it settled](#what-piece-9-settled)). **Every piece is built; only the pictures are left.** **Until a kind has its picture, a place's mark draws nothing.** It plans slice 4 of
 [world industry](world-industry.md#slices-proposed-a), **"Places"**: mines, farms, mills and salvage yards as places on the world map, and
 smoke (IN24, IN28 to IN32, IN42 to IN45). Planned 18 Dec 2026, when [the owner answered its six cards](#the-owners-answers-18-dec-2026);
 **checked against the built code on 23 Dec 2026**, which changed ten things
@@ -510,6 +511,23 @@ under 1 in 100 of it: few towns run a foundry.
   a row an item, needs none. Goodwill and hostility are the town's. An abandoned place may be
   stripped for a share of its salvage, once. **Attacking a place, or walking it on a map, is slice 7.**
 
+#### What piece 9 settled
+
+Built 27 Dec 2026, Industry 0.10.0, Framework 0.913.0 and Signals and Society 0.563.0: `PlaceTrade.cs`, and the Framework's `ITownPricedTrader`. Each is
+the agent's [A], for the owner to revise.
+
+| Question | What was built |
+| --- | --- |
+| **Who is a waster** | A faction at least half of whose people carry the gene for pollution stimulus, so another mod's wasters lean too. The game's own are 72 in 100. Their towns' land, prices and silver are as anybody's |
+| **What leaning does** | Doubles what a yard is worth to the town, against its line and against its other choices. **The world's cap still goes by the place's own worth**, so a leaning town pushes no better place out |
+| **Abandoned places** | Count as salvage for a leaning town, 0.6 on the day its people left, falling to nothing over the year: enough for a yard in the first half. The old place goes as the new one is founded. A stripped one is left alone |
+| **How much a place sells** | Goods worth what it gave its town last quadrum, up to 2,000 silver: about 635 for the replay's average place. Two quadrums pass between stocks, so a caravan that always comes buys at most half of what it gives. The town's own sums do not notice |
+| **Which goods** | A mine: what it digs, a quarry as blocks. **A salvage yard: steel and components, not its family's goods**, since that family is mostly relics and waste packs. A farm or mill: four of its family's goods that come by the heap, drawn by how common they are; never people's meat or leather |
+| **Buying from you** | Nothing. A mine is no market, and what a caravan brings has the town itself to go to. The trade window's own list of what a trader takes still names the few goods the place has, since the game asks one question for both |
+| **A silver mine** | Sells nothing: silver for silver is no trade. Its button says so |
+| **Stripping** | At once, by anybody who can work: the travel is the price. 30 in 100 of what the place cost to open (180 silver of a 600 silver place), falling evenly to nothing over its year |
+| **Prices** | The town's own, by family, through the one place a price is asked for. The negotiator counts as at a town |
+
 ## Settings
 
 Told to the owner with the build, as every setting change is (`scripts/mod-settings.py changes`).
@@ -653,7 +671,9 @@ farms and scrapyards around a survivor camp would fit it [A]; only the world obj
 | 2, the kinds | Built, Industry 0.3.0; their pictures wait for the owner's picks |
 | 3, the place and the cap | Built, Industry 0.4.0 and Framework 0.868.0; shown on screen once the owner has picked the pictures |
 | 4 | Built, Industry 0.5.0 and Framework 0.875.0 |
-| 5 | Piece 3. Slice 2's carried loads and trips are built |
-| 6, 7 and 9 | Pieces 3 to 5 |
-| 8 | Piece 3 |
+| 5 | Built, Industry 0.6.0, Framework 0.907.0 and Signals and Society 0.560.0 |
+| 6 | Built, Industry 0.7.0, Framework 0.909.0 and Signals and Society 0.561.0 |
+| 7 | Built, Industry 0.8.0, Framework 0.911.0 and Signals and Society 0.562.0 |
+| 8 | Built, Industry 0.9.0 and Framework 0.912.0 |
+| 9 | Built, Industry 0.10.0, Framework 0.913.0 and Signals and Society 0.563.0 |
 | The recording | The owner's yes, the game saved first |

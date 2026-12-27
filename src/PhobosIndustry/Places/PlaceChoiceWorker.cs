@@ -18,7 +18,16 @@ readonly record struct PlaceAnswer(PhobosPlaceKindDef Kind, PlaceSite Site, Plac
 {
     /// <summary>How short somebody is of what it would give, whether or not the town has a tile for it.</summary>
     public double Wanted { get; init; }
+
+    /// <summary>How many times over the town counts it: more than 1 for a kind its people lean to (0.10.0).</summary>
+    public double Lean { get; init; }
+
+    /// <summary>What it is worth to the town, which its choice goes by. The world's cap goes by the site's own score, so a leaning town pushes nobody out for it.</summary>
+    public double Score => Site.Score * Lean;
 }
+
+/// <summary>One kind a town looks over its land for: who is short of what, how much it wants it, how far it leans to it, and the search.</summary>
+readonly record struct PlaceAsked(PhobosPlaceKindDef Kind, Dictionary<string, PlaceLack> Lacks, double Wanted, double Lean, PlaceSearch Search);
 
 /// <summary>
 /// The facts towns weigh their places by (D'thorga Industry 0.5.0; piece 4 of docs/development/world-industry-slice-4.md): each town's own land, looked over
@@ -94,13 +103,14 @@ static class PlaceScores
             || WorldIndustry.Settled() is not { } world || !world.Sums.TryGetValue(LivingEconomy.KeyOf(town), out IndustryTownSums? sums)) return;
         IndustryPlaceFigures f = PhobosPlaceKindDef.F;
         List<string> has = book.Of(town.ID).Where(static place => !place.Abandoned).Select(static place => place.family).ToList();
-        var asked = new List<(PhobosPlaceKindDef Kind, Dictionary<string, PlaceLack> Lacks, double Wanted, PlaceSearch Search)>();
+        var asked = new List<PlaceAsked>();
         foreach (PhobosPlaceKindDef kind in PhobosPlaceKindDef.Opened)
         {
             Dictionary<string, PlaceLack> wants = IndustryPlaceRule.Lacks(LivingEconomy.KeyOf(town), kind.Figures, sums.Output, has, market, f);
-            double most = wants.Count == 0 ? 0.0 : wants.Values.Max(static one => one.Share);
+            double lean = kind.LeanOf(town.Faction?.def);
+            double most = wants.Count == 0 ? 0.0 : lean * wants.Values.Max(static one => one.Share);
             // Ground counts at most in full, so nothing nobody is short enough of can clear the line: its land is not looked over.
-            if (InitiativeRule.Clears(most, LineOf(kind))) asked.Add((kind, wants, most, new PlaceSearch(kind.Figures, f, Shares(wants))));
+            if (InitiativeRule.Clears(most, LineOf(kind))) asked.Add(new PlaceAsked(kind, wants, most, lean, new PlaceSearch(kind.Figures, f, Shares(wants))));
         }
         if (asked.Count == 0) return;
         Gather(now);
@@ -109,20 +119,24 @@ static class PlaceScores
         foreach ((int id, int steps) in land)
         {
             bool stands = taken.Contains(id);
-            bool rough = PlaceGround.Quick(new PlanetTile(id, surface), yields);
-            foreach (var one in asked) one.Search.Look(id, steps, yields, stands, rough);
+            var tile = new PlanetTile(id, surface);
+            bool rough = PlaceGround.Quick(tile, yields);
+            foreach (PlaceAsked one in asked)
+                if (stands && one.Lean > 1.0 && book.TakesOver(one.Kind, town, tile) is { } left)
+                    one.Search.Look(id, steps, IndustryPlaceRule.WithLeft(yields, PlaceTrade.LeftNow(left), f), rough: rough);
+                else one.Search.Look(id, steps, yields, stands, rough);
         }
         // Whether the world has room is asked only for what would open, and before any sheet is worked out: in a full world most towns' would be for nothing.
-        PlaceRefusal Room(int i, PlaceSite site) => site.Why == PlaceSiting.Found && InitiativeRule.Clears(site.Score, LineOf(asked[i].Kind))
+        PlaceRefusal Room(int i, PlaceSite site) => site.Why == PlaceSiting.Found && InitiativeRule.Clears(site.Score * asked[i].Lean, LineOf(asked[i].Kind))
             ? book.May(asked[i].Kind, town, new PlanetTile(site.Tile, surface), site.Score, LackNow, out _) : PlaceRefusal.None;
         var sites = asked.Select(static one => one.Search.Best).ToList();
         PlaceRefusal[] refusals = sites.Select((site, i) => Room(i, site)).ToArray();
-        int settled = Settle(town, asked, sites, refusals, surface, f);
+        int settled = Settle(book, town, asked, sites, refusals, surface, f);
         if (settled >= 0) refusals[settled] = Room(settled, sites[settled]);
         for (int i = 0; i < asked.Count; i++)
         {
-            (PhobosPlaceKindDef kind, Dictionary<string, PlaceLack> wants, double most, _) = asked[i];
-            look[kind.defName] = new PlaceAnswer(kind, sites[i], wants.TryGetValue(sites[i].Family, out PlaceLack lack) ? lack : default, refusals[i]) { Wanted = most };
+            (PhobosPlaceKindDef kind, Dictionary<string, PlaceLack> wants, double most, double lean, _) = asked[i];
+            look[kind.defName] = new PlaceAnswer(kind, sites[i], wants.TryGetValue(sites[i].Family, out PlaceLack lack) ? lack : default, refusals[i]) { Wanted = most, Lean = lean };
         }
     }
 
@@ -133,13 +147,14 @@ static class PlaceScores
     /// reading out settles it. One that does not leaves the town looking over its land until its next look, which knows that tile. A town that cannot pay
     /// works out none: its choice waits for the silver, and says how much. Nor does one the world has no room for. Answers which site its sheet bore out, -1 for none.
     /// </summary>
-    static int Settle(Settlement town, List<(PhobosPlaceKindDef Kind, Dictionary<string, PlaceLack> Lacks, double Wanted, PlaceSearch Search)> asked, List<PlaceSite> sites,
+    static int Settle(GameComponent_PhobosIndustryPlaces book, Settlement town, List<PlaceAsked> asked, List<PlaceSite> sites,
         PlaceRefusal[] refusals, PlanetLayer surface, IndustryPlaceFigures f)
     {
         int best = -1, settled = -1;
+        double Score(int i) => sites[i].Score * asked[i].Lean;
         bool Open(int i) => sites[i] is { Why: PlaceSiting.Found, Rough: true } && refusals[i] == PlaceRefusal.None;
         for (int i = 0; i < sites.Count; i++)
-            if (Open(i) && sites[i] is var site && InitiativeRule.Clears(site.Score, LineOf(asked[i].Kind)) && (best < 0 || site.Score > sites[best].Score)
+            if (Open(i) && InitiativeRule.Clears(Score(i), LineOf(asked[i].Kind)) && (best < 0 || Score(i) > Score(best))
                 && TownPurses.ShortBy(town, OpenPlaceWorker.ChoiceOf(asked[i].Kind)!.cost) == 0) best = i;
         if (best < 0) return -1;
         for (int i = 0; i < sites.Count; i++)
@@ -148,6 +163,7 @@ static class PlaceScores
             PlaceSite site = sites[i];
             if (i == best && PlaceGround.Of(new PlanetTile(site.Tile, surface)) is { } known)
             {
+                if (book.TakesOver(asked[i].Kind, town, new PlanetTile(site.Tile, surface)) is { } left) known = IndustryPlaceRule.WithLeft(known, PlaceTrade.LeftNow(left), f);
                 int steps = land.Find(one => one.Tile == site.Tile).Steps;
                 PlaceSite sure = IndustryPlaceRule.Site(asked[i].Kind.Figures, new[] { new PlaceTile(site.Tile, steps, known) }, f, Shares(asked[i].Lacks));
                 if (sure.Why == PlaceSiting.Found && sure.Score >= site.Score * NearEnough)
@@ -218,8 +234,8 @@ public sealed class OpenPlaceWorker : InitiativeWorker, ITownWork
         return answer.Site.Why switch
         {
             // Under its line with a tile found: nobody is short enough for what the ground gives, so there is nothing to say.
-            PlaceSiting.Found when !InitiativeRule.Clears(answer.Site.Score, def.line) => double.NaN,
-            PlaceSiting.Found when answer.Refusal == PlaceRefusal.None => answer.Site.Score,
+            PlaceSiting.Found when !InitiativeRule.Clears(answer.Score, def.line) => double.NaN,
+            PlaceSiting.Found when answer.Refusal == PlaceRefusal.None => answer.Score,
             PlaceSiting.Found => def.line - JustUnder,
             PlaceSiting.NotKnownYet => def.line - JustUnder,
             PlaceSiting.NoGround or PlaceSiting.AllTaken => Math.Min(answer.Wanted, def.line) * NoTileCounts,

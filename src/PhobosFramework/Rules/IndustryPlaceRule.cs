@@ -77,6 +77,17 @@ public sealed class IndustryPlaceFigures
     /// </summary>
     public double closeMoved = 0.25, closeUsed = 0.25;
     public int closeAfter = 6;
+    /// <summary>
+    /// What a place sells to a caravan (Framework 0.913.0): goods worth this share of what it gave its town last quadrum, up to a most in silver, of so many
+    /// kinds at once, made again after so many days, as the game's towns make theirs.
+    /// </summary>
+    public double stockShare = 1.0, stockMost = 2000.0;
+    public int stockKinds = 4;
+    public double stockDays = 30.0;
+    /// <summary>What a caravan gets by stripping a place the day its people left, as a share of the silver it cost to open; it falls to nothing by the day it is gone.</summary>
+    public double stripShare = 0.3;
+    /// <summary>What a place its people have just left counts for as ground that gives salvage, for a town that takes such places over; it falls the same way.</summary>
+    public double leftSalvage = 0.6;
 }
 
 /// <summary>A place standing, as the cap weighs it: its tile, whether its town is near a colony, what it is worth now, whether nobody works it, and its
@@ -234,6 +245,9 @@ public static class IndustryPlaceRule
 
     /// <summary>The two yields the ground sheet does not have, which come from a tile's biome (<see cref="Yields"/>). A kind's Def names them so.</summary>
     public const string ForestYield = "Forest", GrasslandYield = "Grassland";
+
+    /// <summary>The yield of ground with things lying on it to take apart, by the ground sheet's name for it.</summary>
+    public const string SalvageYield = "Salvage";
 
     /// <summary>
     /// What a tile's ground gives a place, by name: its ground sheet's yields, and its biome's forest and grassland (Framework 0.867.0). Grassland is what
@@ -476,6 +490,56 @@ public static class IndustryPlaceRule
 
     /// <summary>Whether a place's ground is worked out.</summary>
     public static bool WorkedOut(int deposit, int worked) => deposit > 0 && worked >= deposit;
+
+    // ---- What a caravan may do at one, and what is left of one (Framework 0.913.0; piece 9) ----
+
+    /// <summary>What a place has to sell, in silver, by what it gave its town last quadrum: nothing before its first.</summary>
+    public static double StockWorth(double gave, IndustryPlaceFigures f) => Math.Min(Clean(gave) * Clean(f.stockShare), Clean(f.stockMost));
+
+    /// <summary>
+    /// How many of each good make up a worth, each good given its part of it by its weight. A good dearer than its part is there once while the worth still
+    /// covers it, so what a place has never comes to more than it is worth.
+    /// </summary>
+    /// <param name="goods">Each good's own worth in silver, and its weight. One worth nothing, or of no weight, counts none.</param>
+    public static int[] Counts(double worth, IReadOnlyList<(double Each, double Weight)> goods)
+    {
+        var counts = new int[goods.Count];
+        double weights = 0.0, left = Clean(worth);
+        foreach ((double each, double weight) in goods)
+            if (each > 0.0) weights += Clean(weight);
+        if (weights <= 0.0) return counts;
+        double whole = left;
+        for (int i = 0; i < goods.Count; i++)
+        {
+            if (goods[i].Each <= 0.0 || Clean(goods[i].Weight) <= 0.0) continue;
+            // A hair over, so a part worth exactly so many of a good is not one short by rounding.
+            counts[i] = (int)Math.Min(1_000_000.0, Math.Floor(whole * Clean(goods[i].Weight) / weights / goods[i].Each + 1e-9));
+            left -= counts[i] * goods[i].Each;
+        }
+        for (int i = 0; i < goods.Count; i++)
+            if (counts[i] == 0 && goods[i].Each > 0.0 && Clean(goods[i].Weight) > 0.0 && goods[i].Each <= left)
+            {
+                counts[i] = 1;
+                left -= goods[i].Each;
+            }
+        return counts;
+    }
+
+    /// <summary>How much of what was left behind is still there, 1 on the day its people went to 0 on the day the place is gone; 0 once it has been stripped.</summary>
+    /// <param name="stood">The years since its people left.</param>
+    /// <param name="stands">The years what is left stands before it is gone.</param>
+    public static double LeftNow(double stood, double stands, bool stripped) => stripped || stands <= 0.0 ? 0.0 : 1.0 - Share(Math.Max(0.0, stood) / stands);
+
+    /// <summary>What stripping a place gives, in silver's worth of goods.</summary>
+    public static double StripWorth(double cost, double left, IndustryPlaceFigures f) => Clean(cost) * Share(f.stripShare) * Share(left);
+
+    /// <summary>A tile's yields with a place left standing on it: as much salvage as is left of it, where the ground itself gives less.</summary>
+    public static Dictionary<string, double> WithLeft(IReadOnlyDictionary<string, double> yields, double left, IndustryPlaceFigures f)
+    {
+        var with = new Dictionary<string, double>(yields, StringComparer.Ordinal);
+        Give(with, SalvageYield, Share(f.leftSalvage) * Share(left));
+        return with;
+    }
 
     /// <summary>Whether a quadrum's work was of no use to its town: it had nobody to spare for it, or hardly anybody wanted what it gave.</summary>
     public static bool Idle(PlaceRun run, IndustryPlaceFigures f) =>

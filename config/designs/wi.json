@@ -614,6 +614,20 @@
           ],
           "touches": [
             "src/PhobosIndustry/Places/"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.913.0"
+            },
+            {
+              "mod": "D'thorga Industry",
+              "version": "0.10.0"
+            },
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.563.0"
+            }
           ]
         }
       ],

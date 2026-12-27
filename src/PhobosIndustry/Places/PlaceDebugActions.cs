@@ -129,6 +129,22 @@ public static class PlaceDebugActions
         Log.Message($"{IndustryMod.LogPrefix} A year goes by for {name}: {place.worked} of {place.deposit} quadrums worked" + (place.Abandoned ? ", and its people have left." : "."));
     }
 
+    /// <summary>The place on the selected tile has goods to sell, as after a good quadrum: what it gave is set, and its stock is made anew when next asked for.</summary>
+    [DebugAction(DebugCategory.Name, "Industry: give this place goods to sell", allowedGameStates = AllowedGameStates.Playing)]
+    public static void StockPlace()
+    {
+        PlanetTile tile = Selected();
+        if (!tile.Valid || GameComponent_PhobosIndustryPlaces.Current?.At(tile.tileId) is not { Abandoned: false } place)
+        {
+            Log.Message(IndustryMod.LogPrefix + " Select a tile with a place at work on it first.");
+            return;
+        }
+        (place.gave, place.could) = (600f, 600f);
+        place.stock?.Things.ClearAndDestroyContents();
+        place.stock = null;
+        Log.Message($"{IndustryMod.LogPrefix} {PlaceWords.Name(place)} has goods worth 600 silver to sell" + (PlaceTrade.State(place) is { } why ? ", but: " + why : "."));
+    }
+
     [DebugAction(DebugCategory.Name, "Industry: survey the selected tile", allowedGameStates = AllowedGameStates.Playing)]
     public static void SurveyHere()
     {

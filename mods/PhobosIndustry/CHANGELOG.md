@@ -4,6 +4,35 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-27 - Draft
+
+A caravan can buy at a place and strip an abandoned one, and wasters lean to salvage yards: slice wi-s4.9 (docs/development/world-industry-slice-4.md,
+piece 9), on the owner's go of 23 Dec 2026 and their cards "See and trade" and that wasters take what lies on their own land (IN32, IN44). It is the last
+of the nine pieces of the places' slice; their pictures are still being made. Every text and figure here is agent-authored, held for the owner's review. No setting is
+added, removed or given a new default. Needs D'thorga Framework 0.913.0 and D'thorga Signals and Society 0.563.0.
+
+### Added
+
+- **A caravan can buy at a town's mine, farm, mill or salvage yard**, at that town's prices. How much there is goes by what the place gave its town last
+  quadrum, and new goods come after 30 days. A mine sells what it digs, a salvage yard steel and components, a farm or a mill a few of its own goods. A place
+  buys nothing from you, and people hostile to you do not sell.
+- **A caravan can strip an abandoned place, once**, for steel, components and wood. On the day its people left there is about a third of what the place
+  cost, and less each day until its year is out.
+- **Wasters look for salvage first.** With Biotech, a town whose people live on pollution counts a salvage yard twice as much as others do. It also takes
+  over abandoned places on its own land, unless you strip them first.
+- **A place's text says what a caravan can do there.**
+
+### Save compatibility
+
+- Safe to update mid-game. A place's goods are saved with it, once a caravan has asked for them. Places and their goods go with this mod if it is removed.
+
+### For modders
+
+- **A place kind's works have a sells list**: what a caravan can buy there, each good with its share. On an abandoned kind it is what stripping gives.
+- **PhobosPlaceKindDef has leanGenes and leanTimes**: towns of a faction at least half of whose people carry one of the genes count the kind so many times
+  over, and take over abandoned places for it.
+- **The rules Def for places has new figures**: stockShare, stockMost, stockKinds, stockDays, stripShare and leftSalvage.
+
 ## [0.9.0] - 2026-12-27 - Draft
 
 Halls and places smoke, and the wind carries it (slice wi-s4.8; docs/development/world-industry-slice-4.md, piece 8), on the owner's go of 23 Dec 2026 and

@@ -331,6 +331,8 @@ With **D'thorga Industry**, a town may also open a place on its own land, where 
   a person aboard surveys what it passes over, and so does a recon satellite's close look.
 - **Halls, mines, mills and yards smoke**, and pollute their own ground and what lies downwind. A polluted town harvests less, and may pay to clean up. With
   Biotech a letter warns you a quadrum before smoke first falls on your home's ground. How much is a setting, **Halls and places pollute**.
+- **Stop a caravan at one to buy what it works for**, at its town's prices. It has what it gave its town last quadrum, new goods come after 30 days, and it
+  buys nothing. **An abandoned place can be stripped once**, and holds less each day. With Biotech, wasters' towns take such places over for salvage yards.
 - **They have no pictures on the world map yet.**
 
 ## When a trader calls ahead

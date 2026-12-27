@@ -108,14 +108,16 @@ static class PlaceWords
             IndustryPlaceRule.GrasslandYield => "PhobosIndustry_GroundGrassland".Translate().Resolve(),
             IndustryPlaceRule.ForestYield => "PhobosIndustry_GroundForest".Translate().Resolve(),
             GroundSheetRule.WaterPowerYield => "PhobosIndustry_GroundWaterPower".Translate().Resolve(),
-            "Salvage" => "PhobosIndustry_GroundSalvage".Translate().Resolve(),
+            IndustryPlaceRule.SalvageYield => "PhobosIndustry_GroundSalvage".Translate().Resolve(),
             _ => "PhobosIndustry_GroundOther".Translate().Resolve(),
         };
     }
 
     /// <summary>Why a town opens a place: what its ground holds, who wants more of it, and the player's gifts where they paid for part.</summary>
     public static string Why(Settlement town, PhobosPlaceKindDef kind, PlaceAnswer answer, int cost) => Halls.TownWorkWords.Both(
-        Holds(kind, answer.Site.Family, PlaceGround.Of(new PlanetTile(answer.Site.Tile, Find.WorldGrid.Surface))), answer.Site.Family, answer.Lack.Buyer) + Halls.TownWorkWords.Gift(town, cost);
+        GameComponent_PhobosIndustryPlaces.Current?.TakesOver(kind, town, new PlanetTile(answer.Site.Tile, Find.WorldGrid.Surface)) is { } left
+            ? "PhobosIndustry_GroundLeft".Translate(Find.ActiveLanguageWorker.WithIndefiniteArticle(What(left)).Named("PLACE")).Resolve()
+            : Holds(kind, answer.Site.Family, PlaceGround.Of(new PlanetTile(answer.Site.Tile, Find.WorldGrid.Surface))), answer.Site.Family, answer.Lack.Buyer) + Halls.TownWorkWords.Gift(town, cost);
 
     /// <summary>What a town would open and why it does not; only what it would open where the silver alone is missing. Follows "It", with no full stop.</summary>
     public static string WhyNot(PhobosPlaceKindDef kind, PlaceAnswer answer)
@@ -188,6 +190,15 @@ static class PlaceWords
             : "PhobosIndustry_PlaceGave".Translate(silver, Goods(place.family))).Resolve();
     }
 
+    /// <summary>What a place sells, in words: the goods it digs or its kind names, else its family's.</summary>
+    public static string SellsWords(IndustryPlace place) => PlaceTrade.Named(place) is { Count: > 0 } named
+        ? named.Select(static good => good.label).ToCommaList(useAnd: true) : DefDatabase<PhobosGoodsFamilyDef>.GetNamedSilentFail(place.family)?.label ?? place.family;
+
+    /// <summary>What a caravan could do at it, where it could do anything: buy what it sells, or strip what is left.</summary>
+    static string Offers(IndustryPlace place) => place.Abandoned
+        ? place.stripped ? "PhobosIndustry_PlaceStripped".Translate().Resolve() : PlaceTrade.AnythingLeft(place) ? "PhobosIndustry_PlaceStrips".Translate().Resolve() : ""
+        : PlaceTrade.State(place) == null ? "PhobosIndustry_PlaceSells".Translate(SellsWords(place).Named("GOODS")).Resolve() : "";
+
     /// <summary>The lines its mark shows: how it does, what it gave, and why it was opened.</summary>
     public static IEnumerable<string> Lines(IndustryPlace place)
     {
@@ -196,6 +207,7 @@ static class PlaceWords
         if (Ending(place) is { Length: > 0 } ending) yield return ending;
         if (SurveyWords.Place(place) is { Length: > 0 } surveyed) yield return surveyed;
         if (place.why.Length > 0 && !place.Abandoned) yield return "PhobosIndustry_PlaceWhy".Translate(place.why.Named("REASON")).Resolve();
+        if (Offers(place) is { Length: > 0 } offers) yield return offers;
     }
 
     /// <summary>The Ledger's Industry page: a town's places, each with how it does and why it was opened.</summary>
@@ -278,6 +290,14 @@ public class WorldObject_PhobosIndustryPlace : WorldObject
     public override Texture2D ExpandingIcon => place?.Kind?.ExpandingPicture ?? BaseContent.ClearTex;
 
     public override Color ExpandingIconColor => Color.white;
+
+    /// <summary>What a caravan standing here may do (0.10.0).</summary>
+    public override IEnumerable<Gizmo> GetCaravanGizmos(Caravan caravan)
+    {
+        foreach (Gizmo each in base.GetCaravanGizmos(caravan)) yield return each;
+        if (place == null || !caravan.IsPlayerControlled) yield break;
+        foreach (Gizmo each in PlaceTrade.Buttons(place, caravan)) yield return each;
+    }
 
     public override string GetInspectString()
     {

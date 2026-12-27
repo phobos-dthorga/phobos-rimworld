@@ -15,4 +15,16 @@
     <selectable>true</selectable>
     <saved>false</saved>
   </WorldObjectDef>
+
+  <!-- What a place is in the game's trade window (0.10.0). No faction sends it and no ship is it: only a caravan standing at a place opens it, and the goods
+       are the place's own. -->
+  <TraderKindDef>
+    <defName>PhobosIndustry_PlaceTrader</defName>
+    <label>goods of the place</label>
+    <commonality>0</commonality>
+    <hideThingsNotWillingToTrade>true</hideThingsNotWillingToTrade>
+    <stockGenerators>
+      <li Class="Phobos.Industry.Places.StockGenerator_PhobosPlace" />
+    </stockGenerators>
+  </TraderKindDef>
 </Defs>

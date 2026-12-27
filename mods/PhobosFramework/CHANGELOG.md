@@ -4,6 +4,17 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.913.0] - 2026-12-27 - Draft
+
+What a caravan may do at a place, for D'thorga Industry: slice wi-s4.9 (docs/development/world-industry-slice-4.md, piece 9). The figures are agent-authored.
+No setting is added, removed or given a new default.
+
+### For modders
+
+- **ITownPricedTrader**: a trader of yours that is no town sells at a town's prices by naming the town.
+- **IndustryPlaceRule** gains StockWorth, Counts, LeftNow, StripWorth and WithLeft, and its figures stockShare, stockMost, stockKinds, stockDays, stripShare
+  and leftSalvage.
+
 ## [0.912.0] - 2026-12-27 - Draft
 
 Where smoke goes, for D'thorga Industry: slice wi-s4.8 (docs/development/world-industry-slice-4.md, piece 8). The figures are agent-authored. No setting is

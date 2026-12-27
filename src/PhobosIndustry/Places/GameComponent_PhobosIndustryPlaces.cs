@@ -53,6 +53,10 @@ public sealed class IndustryPlace : IExposable
     public float gave = -1f, could = -1f;
     /// <summary>How many quadrums running its work has been of no use to its town (0.7.0; <see cref="IndustryPlaceRule.Idle"/>).</summary>
     public int idle;
+    /// <summary>What it has to sell, once a caravan has traded with it (0.10.0; <see cref="PlaceTrade"/>); null before that.</summary>
+    public PlaceStock? stock;
+    /// <summary>Whether a caravan has stripped it since its people left (0.10.0): it gives nothing more.</summary>
+    public bool stripped;
 
     public PhobosPlaceKindDef? Kind => PhobosPlaceKindDef.Of(kind);
     public bool Abandoned => left >= 0;
@@ -82,6 +86,9 @@ public sealed class IndustryPlace : IExposable
         Scribe_Values.Look(ref gave, "PhobosIndustryPlace_Gave", -1f);
         Scribe_Values.Look(ref could, "PhobosIndustryPlace_Could", -1f);
         Scribe_Values.Look(ref idle, "PhobosIndustryPlace_Idle");
+        Scribe_Values.Look(ref stripped, "PhobosIndustryPlace_Stripped");
+        // Left out while it has none, as nearly every place has.
+        if (Scribe.mode != LoadSaveMode.Saving || stock != null) Scribe_Deep.Look(ref stock, "PhobosIndustryPlace_Stock");
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         kind ??= "";
         family ??= "";
@@ -208,11 +215,12 @@ public sealed class GameComponent_PhobosIndustryPlaces : GameComponent
         if (tile.Layer != Find.WorldGrid.Surface || Territory.TownAt(tile) != town) return PlaceRefusal.NotItsLand;
         if (Territory.Occupied(tile)) return PlaceRefusal.HeldUntilPeace;
         if (!Territory.IsLand(tile)) return PlaceRefusal.BadGround;
-        if (byTile.ContainsKey(tile.tileId) || Find.WorldObjects.AnyWorldObjectAt(tile)) return PlaceRefusal.Taken;
+        IndustryPlace? takesOver = TakesOver(kind, town, tile);
+        if (takesOver == null && (byTile.ContainsKey(tile.tileId) || Find.WorldObjects.AnyWorldObjectAt(tile))) return PlaceRefusal.Taken;
         IndustryPlaceFigures f = PhobosPlaceKindDef.F;
         List<PlanetTile> homes = Homes();
         var standing = new List<PlaceStanding>(places.Count);
-        foreach (IndustryPlace each in places)
+        foreach (IndustryPlace each in places.Where(each => each != takesOver))
             standing.Add(new PlaceStanding(each.tile, Near(TownOf(each), homes, f),
                 IndustryPlaceRule.Standing(each.ground, IndustryPlaceRule.Depth(each.deposit, each.worked, f), lack?.Invoke(each) ?? 1.0), each.Abandoned, each.kind));
         room = IndustryPlaceRule.Room(Cap, standing, Near(town, homes, f), score, Quadrum == closedQuadrum ? closedCount : 0, f, kind.defName);
@@ -223,6 +231,18 @@ public sealed class GameComponent_PhobosIndustryPlaces : GameComponent
             PlaceRoom.ClosedEnough => PlaceRefusal.ClosedEnough,
             _ => PlaceRefusal.None,
         };
+    }
+
+    /// <summary>
+    /// What is left of a place on a tile, where a town would take it over for one of its own (0.10.0; the owner, card wi4-wasters: wasters "take what lies on
+    /// their own land"): its people have left it, nobody has stripped it, and the town leans to the kind. Null for any other tile.
+    /// </summary>
+    public IndustryPlace? TakesOver(PhobosPlaceKindDef kind, Settlement town, PlanetTile tile)
+    {
+        if (At(tile.tileId) is not { Abandoned: true } left || kind.LeanOf(town.Faction?.def) <= 1.0 || PlaceTrade.LeftNow(left) <= 0.0) return null;
+        foreach (WorldObject each in Find.WorldObjects.ObjectsAt(tile))
+            if (each is not WorldObject_PhobosIndustryPlace) return null;
+        return left;
     }
 
     static int Quadrum => Find.TickManager.TicksGame / GenDate.TicksPerQuadrum;
@@ -247,6 +267,8 @@ public sealed class GameComponent_PhobosIndustryPlaces : GameComponent
             holder = HolderKey(Territory.HolderIdAt(tile)),
         };
         string? madeWay = null;
+        IndustryPlace? takenOver = TakesOver(kind, town, tile);
+        if (takenOver != null) Remove(takenOver);
         if (room.Room == PlaceRoom.MakesWay && At(room.Closes) is { } weakest)
         {
             madeWay = PlaceWords.Name(weakest);
@@ -266,6 +288,9 @@ public sealed class GameComponent_PhobosIndustryPlaces : GameComponent
                 new KeyValuePair<string, double>("cap", Cap),
                 new KeyValuePair<string, double>("ground", place.ground),
             });
+        if (how == "town" && kind.LeanOf(town.Faction?.def) is > 1.0 and var lean && Seen.Wants("industry.wasters-yard", null, takenOver != null ? "taken over" : "own ground"))
+            Seen.Note("industry.wasters-yard", null, PlaceWords.Name(place) + (takenOver != null ? " in place of an " + PlaceWords.What(takenOver) : ""), takenOver != null ? "taken over" : "own ground",
+                new[] { new KeyValuePair<string, double>("lean", lean), new KeyValuePair<string, double>("ground", place.ground) });
         return new PlaceOpened(place, PlaceRefusal.None, madeWay);
     }
 
@@ -364,6 +389,9 @@ public sealed class GameComponent_PhobosIndustryPlaces : GameComponent
             return;
         }
         (place.was, place.kind, place.why) = (place.kind, leaves.defName, why);
+        // They take their goods with them.
+        place.stock?.Things.ClearAndDestroyContents();
+        place.stock = null;
         (place.left, place.stage, place.shut, place.gave, place.could, place.idle) = (Find.TickManager.TicksGame, "", "", -1f, -1f, 0);
         MarkOf(place)?.SetFaction(null);
         Redraw();
@@ -473,6 +501,8 @@ public sealed class GameComponent_PhobosIndustryPlaces : GameComponent
 
     void Remove(IndustryPlace place)
     {
+        place.stock?.Things.ClearAndDestroyContents();
+        place.stock = null;
         places.Remove(place);
         byTile.Remove(place.tile);
         if (byTown.TryGetValue(place.town, out List<IndustryPlace>? had) && had.Remove(place) && had.Count == 0) byTown.Remove(place.town);
@@ -583,6 +613,8 @@ public static class IndustryDefOf
 {
     /// <summary>The mark of a place on the world map: never saved.</summary>
     public static WorldObjectDef PhobosIndustry_Place = null!;
+    /// <summary>What a place is as a trader, in the game's trade window.</summary>
+    public static TraderKindDef PhobosIndustry_PlaceTrader = null!;
 
     static IndustryDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(IndustryDefOf));
 }

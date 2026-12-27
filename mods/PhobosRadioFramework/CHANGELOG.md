@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.563.0] - 2026-12-27 - Draft
+
+A town's prices hold at its mines and farms too, for D'thorga Industry: slice wi-s4.9 (docs/development/world-industry-slice-4.md, piece 9). The words are
+agent-authored. No setting is added, removed or given a new default. Needs D'thorga Framework 0.913.0.
+
+### Added
+
+- **What you buy at a town's mine, farm, mill or salvage yard costs what it costs in that town**: dear where the town is short of it, cheap where it has
+  plenty. This needs D'thorga Industry.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.562.0] - 2026-12-27 - Draft
 
 A recon satellite's close look also surveys the ground: slice wi-s4.7 (docs/development/world-industry-slice-4.md, piece 7). The words are agent-authored. No

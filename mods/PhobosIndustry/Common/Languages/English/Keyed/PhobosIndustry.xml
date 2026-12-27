@@ -60,6 +60,7 @@
   <PhobosIndustry_GroundForest>it has forest to cut</PhobosIndustry_GroundForest>
   <PhobosIndustry_GroundWaterPower>it has a river to turn a wheel</PhobosIndustry_GroundWaterPower>
   <PhobosIndustry_GroundSalvage>there are ruins on its land to take apart</PhobosIndustry_GroundSalvage>
+  <PhobosIndustry_GroundLeft>{PLACE} stands on its land to take apart</PhobosIndustry_GroundLeft>
   <PhobosIndustry_GroundOther>its land suits the work</PhobosIndustry_GroundOther>
   <PhobosIndustry_Lack>short of {INPUT}</PhobosIndustry_Lack>
   <PhobosIndustry_LackSince>short of {INPUT} since its deal with {SELLER} broke</PhobosIndustry_LackSince>
@@ -135,6 +136,26 @@
   <PhobosIndustry_SurveyedFromOrbit>A picture from {BY} shows the ground. {FOUND}</PhobosIndustry_SurveyedFromOrbit>
   <PhobosIndustry_SurveyingFromAir>{PAWN} looks over the ground as {AIRCRAFT} flies: every place it passes over will be surveyed.</PhobosIndustry_SurveyingFromAir>
   <PhobosIndustry_PlaceWhy>Opened because {REASON}.</PhobosIndustry_PlaceWhy>
+  <!-- What a caravan may do at a place (0.10.0). -->
+  <PhobosIndustry_PlaceSells>A caravan here can buy {GOODS}.</PhobosIndustry_PlaceSells>
+  <PhobosIndustry_PlaceStrips>A caravan here can strip what is left. The longer it stands, the less there is.</PhobosIndustry_PlaceStrips>
+  <PhobosIndustry_PlaceStripped>It has been stripped: nothing worth taking is left.</PhobosIndustry_PlaceStripped>
+  <PhobosIndustry_Trade>Trade with the {PLACE}</PhobosIndustry_Trade>
+  <PhobosIndustry_TradeDesc>Buy {GOODS} at {PLACE}, at its town's prices. How much it has goes by what it gave its town last quadrum. It buys nothing from you.</PhobosIndustry_TradeDesc>
+  <PhobosIndustry_TradeLeft>Its people have gone.</PhobosIndustry_TradeLeft>
+  <PhobosIndustry_TradeNotOpen>It is not open yet.</PhobosIndustry_TradeNotOpen>
+  <PhobosIndustry_TradeShut>It is shut: its town cannot work it now.</PhobosIndustry_TradeShut>
+  <PhobosIndustry_TradeHostile>{FACTION} is hostile to you.</PhobosIndustry_TradeHostile>
+  <PhobosIndustry_TradeSilver>It digs silver, and its town keeps that.</PhobosIndustry_TradeSilver>
+  <PhobosIndustry_TradeNothing>It has nothing to sell: it gave its town next to nothing last quadrum, or has not worked one yet.</PhobosIndustry_TradeNothing>
+  <PhobosIndustry_TradeSoldOut>It is sold out. New goods in {TIME}.</PhobosIndustry_TradeSoldOut>
+  <PhobosIndustry_PlaceMoving>Your caravan has to stop here first.</PhobosIndustry_PlaceMoving>
+  <PhobosIndustry_Strip>Strip what is left</PhobosIndustry_Strip>
+  <PhobosIndustry_StripDesc>Take what is still good from the {PLACE}: {GOODS}. It can be done once.</PhobosIndustry_StripDesc>
+  <PhobosIndustry_StripNone>nothing</PhobosIndustry_StripNone>
+  <PhobosIndustry_StripNothing>Nothing worth taking is left.</PhobosIndustry_StripNothing>
+  <PhobosIndustry_StripNobody>Your caravan has nobody who can work.</PhobosIndustry_StripNobody>
+  <PhobosIndustry_Stripped>{CARAVAN} stripped the {PLACE} and took {GOODS}.</PhobosIndustry_Stripped>
   <PhobosIndustry_PagePlace>{PLACE}: {DOING}</PhobosIndustry_PagePlace>
   <PhobosIndustry_PlaceMadeWay>{TOWN} closed its {PLACE}: {BETTER} took its place among the world's {CAP} places.</PhobosIndustry_PlaceMadeWay>
   <!-- The land under a place moved (0.5.0): the radio log. -->

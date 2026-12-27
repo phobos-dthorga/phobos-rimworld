@@ -5,7 +5,7 @@ Manufacturing, trade and enterprise across a living world.
 One of House D'thorga's mods (also spelt dthorga). Needs D'thorga Framework and D'thorga Signals and Society. It is safe to add to a
 running colony and safe to remove.
 
-Version 0.9.0, built 27 December 2026 for House D'thorga.
+Version 0.10.0, built 27 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -54,6 +54,10 @@ Once a quadrum every other people's town looks at what it makes and lacks, and m
 - **When its people leave**, for that or any other reason, what is left stands abandoned for a year.
 - **Survey ground to know what it holds.** Stop a caravan on it and press **Survey the ground**: it takes a day and somebody with Mining 6 or more. A flight
   surveys what it passes over, with such a person aboard; so does a recon satellite's close look, once read.
+- **A caravan can buy at a place**, at its town's prices: what it digs, or some of what it grows or makes. How much there is goes by what it gave its town
+  last quadrum, and new goods come after 30 days. It buys nothing from you.
+- **A caravan can strip an abandoned place, once**, for steel, components and wood. The sooner after its people left, the more there is.
+- **Wasters lean to salvage yards** with Biotech: their towns count one twice as much, and take over abandoned places on their own land.
 - **Places have no picture yet**, so a place's mark on the world map cannot be seen. They are being made.
 
 ### Smoke

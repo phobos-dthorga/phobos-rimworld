@@ -5,6 +5,7 @@ using Phobos.Framework.Defs;
 using Phobos.Framework.Initiatives;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
+using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -46,6 +47,18 @@ public sealed class PlaceWork
     public PhobosGoodsFamilyDef? family;
     public List<PlaceYield> yields = new();
     public float metalsShare;
+    /// <summary>
+    /// What a caravan gets of it here, each with its part of the worth (0.10.0): what a place at work sells, or what stripping one its people left gives.
+    /// None named: a place sells what it digs, or the common goods of the family.
+    /// </summary>
+    public List<PlaceGood> sells = new();
+}
+
+/// <summary>One good a place has for a caravan, and its part of the worth of them all.</summary>
+public sealed class PlaceGood
+{
+    public ThingDef? thing;
+    public float share = 1f;
 }
 
 /// <summary>
@@ -64,6 +77,12 @@ public class PhobosPlaceKindDef : Def
     public FloatRange years = FloatRange.Zero;
     /// <summary>The part of a tile's pollution it puts out in a quadrum of full work.</summary>
     public float smoke;
+    /// <summary>
+    /// Whose towns lean to it (0.10.0; world industry IN44): those of a faction at least half of whose people carry one of these genes, and how many times
+    /// over such a town counts it. They also take over places others left. Found by the genes, so another mod's faction of the same people leans too.
+    /// </summary>
+    public List<GeneDef> leanGenes = new();
+    public float leanTimes = 1f;
     /// <summary>The stages it opens in, in order. A stage's key is saved: never rename one.</summary>
     public List<PhobosInitiativeStage> stages = new();
     /// <summary>The kind it becomes when it is worked out or left; null to leave nothing.</summary>
@@ -112,6 +131,23 @@ public class PhobosPlaceKindDef : Def
     /// <summary>The figures every place goes by.</summary>
     public static IndustryPlaceFigures F => PhobosRulesDef.Current<PhobosIndustryPlaceRulesDef>().figures;
 
+    readonly Dictionary<FactionDef, bool> leans = new();
+
+    /// <summary>How many times over a faction's towns count this kind; 1 for one that does not lean to it. Worked out once a faction.</summary>
+    public double LeanOf(FactionDef? faction)
+    {
+        if (faction == null || leanGenes.Count == 0) return 1.0;
+        if (!leans.TryGetValue(faction, out bool lean))
+        {
+            double share = 0.0;
+            if (faction.xenotypeSet is { } people)
+                for (int i = 0; i < people.Count; i++)
+                    if (people[i].xenotype?.genes is { } genes && genes.Any(leanGenes.Contains)) share += people[i].chance;
+            leans[faction] = lean = share >= 0.5;
+        }
+        return lean ? leanTimes : 1.0;
+    }
+
     static List<PhobosPlaceKindDef>? opened;
 
     /// <summary>Every kind a town may open, in defName order.</summary>
@@ -138,11 +174,13 @@ public class PhobosPlaceKindDef : Def
             if (!abandoned && work.yields.Count == 0) yield return "wants no ground for " + work.family + ": no town could ever open one for it";
             foreach (PlaceYield one in work.yields)
                 if (one.yield.NullOrEmpty() || one.counts is <= 0f or > 1f) yield return "a yield it wants has no name, or counts " + one.counts + ": give a share above 0, to 1";
+            if (work.sells.Any(static good => good.thing == null || good.share <= 0f)) yield return "a good it sells has no thing, or no share above 0";
             if (work.metalsShare is < 0f or > 1f) yield return "metalsShare " + work.metalsShare + " is not a share from 0 to 1";
         }
         if (works.Where(static work => work.family != null).GroupBy(static work => work.family).Any(static group => group.Count() > 1)) yield return "names one family of goods twice";
         if (movesMost is < 0f or > 1f) yield return "movesMost " + movesMost + " is not a share from 0 to 1";
         if (years.min < 0f || years.max < years.min) yield return "years " + years + " is not a range from 0 up, least first";
+        if (leanTimes < 1f) yield return "leanTimes " + leanTimes + " is below 1: a town that leans to it would count it for less";
         if (smoke is < 0f or > 1f) yield return "smoke " + smoke + " is not a part of a tile's pollution, 0 to 1";
         if (abandoned)
         {
