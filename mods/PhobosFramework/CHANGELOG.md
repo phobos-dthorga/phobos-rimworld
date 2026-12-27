@@ -4,6 +4,26 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.941.0] - 2026-12-28 - Draft
+
+The figures of two data links an aircraft can carry: slice f35-s5.3 of the F-35B's design (docs/development/vehicle-f35b-signature-sensors.md, "Her sensors, as built"). What they do is in
+D'thorga Signals and Society 0.570.0; without it they do nothing. No aircraft of ours carries one yet; dev mode gives any aircraft both to try. Every figure is the agent's, set for play.
+No setting is added, removed or given a new default.
+
+### Added
+
+- **An escort warns of what another aircraft sees**, when the two share a data link.
+- **Dev mode's test sensors now include both data links.**
+
+### For modders
+
+- An aircraft's sensors list takes the kinds NarrowLink and WideLink, each with its figures in link, in its avionics or on a fitting.
+- A contact from the aircraft's senses says who told it, when it is another aircraft's.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.940.0] - 2026-12-28 - Draft
 
 A message after an attack run says what was seen of it, and an aircraft can carry a camera: slice f35-s5.2 of the F-35B's design (docs/development/vehicle-f35b-signature-sensors.md,

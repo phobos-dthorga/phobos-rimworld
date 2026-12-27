@@ -79,6 +79,9 @@ public static class VehicleRadios
         // Slice 11 of the 6 Dec 2026 round (RMV9): a carried radar that transmits is an emitter too, and other factions hear it.
         Phobos.Framework.Emitters.EmitterList.Register(CarriedRadarEmitters.OnMap);
         Phobos.Framework.Emitters.EmitterList.RegisterWorld(CarriedRadarEmitters.Overhead);
+        // Radio 0.570.0 (JS14): and a data link that sends.
+        Phobos.Framework.Emitters.EmitterList.Register(DataLinks.OnMap);
+        Phobos.Framework.Emitters.EmitterList.RegisterWorld(DataLinks.Overhead);
         RadioNet.Ticked += CarriedRadarHearing.Tick;
         // Radio 0.569.0 (JS9): an aircraft's camera pictures what it passes on the world map, and brings it home.
         RadioNet.Ticked += AircraftCamera.Tick;

@@ -89,7 +89,8 @@ public static class CarriedRadarFleet
 /// plots it holds, with whose they are where it has told them apart. It comes over any radio of the vehicle's that reaches the home's stations,
 /// through relays (<see cref="RelayNodes.BestChain"/>, the search a far colony's radar data link uses) [A: no data link part to fit, since plots
 /// are small]; while data links follow the signal, as often as its way's speed carries a whole picture. A vehicle standing on that home's map
-/// sends it at once.
+/// sends it at once. Since Radio 0.570.0 (JS14) one whose data net reaches the home by a wide link sends it by that, at that link's speed, before any radio is
+/// tried, and what its net sees comes with it.
 /// </summary>
 public sealed class CarriedSentPicture : SentPicture
 {
@@ -176,6 +177,18 @@ public sealed class CarriedPictureSource : ISentPictureSource
             picture.Reached = true;
             return;
         }
+        if (DataLinks.HomeBps(vehicle, home) is { } bps)
+        {
+            picture.Reached = true;
+            if (RadioMod.Settings.dataSpeed == DataSpeedChoice.Shannon)
+            {
+                picture.Bps = bps;
+                picture.RefreshTicks = PictureRule.RefreshTicks(rules.radarPictureKilobytes * 8000.0, bps, rules.radarPictureSlowestTicks);
+            }
+            if (Seen.Wants("radio.data-link-home", vehicle))
+                Seen.Note("radio.data-link-home", vehicle, home.Parent.LabelCap, null, new[] { new KeyValuePair<string, double>("bps", bps), new KeyValuePair<string, double>("everyTicks", picture.RefreshTicks) });
+            return;
+        }
         List<RelayNode> starts = Ends(vehicle);
         homeEnds ??= RelayNodes.HomeEnds(home);
         if (starts.Count == 0 || homeEnds.Count == 0) return;
@@ -231,7 +244,8 @@ public static class CarriedRadarMarks
             WorldObject? owner = CarriedRadarFleet.PlaceOf(vehicle);
             foreach (RadarContact contact in picture.Contacts)
             {
-                if (!keys.Add(contact.Key)) continue;
+                // What another told it (Radio 0.570.0) is marked by the one that sees it.
+                if (contact.Found == ContactSense.Link || !keys.Add(contact.Key)) continue;
                 KitGlobe.Mark(RadarMarks.For(contact, picture.Place.tile, owner, new CarriedContactSelection(contact, vehicle, picture)));
                 marked++;
             }

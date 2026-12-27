@@ -99,6 +99,8 @@ public enum ContactSense
     Radar,
     /// <summary>A heat sensor, which sends nothing: by its engines or its motor.</summary>
     Heat,
+    /// <summary>Another aircraft or vehicle sees it and says so by data link (Radio 0.570.0; JS14); <see cref="RadarContact.By"/> names it.</summary>
+    Link,
 }
 
 /// <summary>One contact on a colony's scope: what, whose, where from the colony and how high.</summary>
@@ -117,7 +119,7 @@ public sealed class RadarContact
     public double HeightMetres;
     /// <summary>Seen only by a radar of another colony, through the data link, or since Radio 0.257.0 by a vehicle's own radar, over its radios.</summary>
     public bool Remote;
-    /// <summary>The vehicle whose own radar sent it home (Radio 0.257.0), or null.</summary>
+    /// <summary>The vehicle whose own radar sent it home (Radio 0.257.0), or that told this one by data link (Radio 0.570.0), or null.</summary>
     public string? By;
     /// <summary>The town whose radar report placed it (Radio 0.309.0; docs/development/radio-mail-answers.md, MA24), or null.</summary>
     public string? ReportedBy;

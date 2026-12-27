@@ -25,6 +25,7 @@ public enum EmissionLevel
 /// [A]; once the player has switched it back on by hand, it keeps radiating until told to go silent again. Since the Radio's UA26 a crewless
 /// aircraft's control link is heard too while it answers home; silent, it only listens for orders, so it keeps its link and is not heard.
 /// <para>Framework 0.939.0 (JS8): one whose radar can be turned down has a level between, <see cref="EmissionLevel.Quiet"/>.</para>
+/// <para>Framework 0.941.0 (JS14): silent, its data links send nothing either; it still hears what others send on the wide one.</para>
 /// <para>Cost: one or two looks in a table, empty until the player uses it.</para>
 /// </summary>
 public static class EmissionControl

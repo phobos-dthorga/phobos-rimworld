@@ -22,7 +22,10 @@ namespace Phobos.Radio.Vehicles;
 /// </summary>
 public sealed class CarriedRadarPicture
 {
+    /// <summary>Everything it knows of now: what its own sensors see, and since Radio 0.570.0 what others tell it by data link.</summary>
     public readonly List<RadarContact> Contacts = new();
+    /// <summary>What its own sensors see, which is what it tells others (JS14).</summary>
+    internal readonly List<RadarContact> Own = new();
     /// <summary>Where its antenna was at the last look.</summary>
     public DevicePlace Place = DevicePlace.Nowhere;
     /// <summary>Which way it looked, in degrees from north: the vehicle's heading.</summary>
@@ -39,7 +42,7 @@ public sealed class CarriedRadarPicture
     /// in metres; infinite where none jams it.</summary>
     public double ThroughMetres = double.PositiveInfinity;
 
-    internal int lookedTick = -999999;
+    internal int lookedTick = -999999, ownTick = -999999;
     internal Vector3? lastAt;
     internal readonly Dictionary<object, int> firstSeen = new();
     /// <summary>What it saw and sees no more (UA2): each where it was last seen, <see cref="RadarContact.AgeTicks"/> since then, for as long as
@@ -66,6 +69,8 @@ internal sealed class CarriedPlot
 /// <para>Radio 0.568.0 (JS7, JS8, JS10 and JS12 in docs/development/vehicle-f35b-signature-sensors.md): every radar it carries looks, each by its own sum and
 /// sector, and at less power while it is turned down; and a heat sensor adds what is hot, in the same picture, each contact with what found it. A heat
 /// sensor sends nothing, so it sees with the radars silent.</para>
+/// <para>Radio 0.570.0 (JS14): and what the others in its data net see by their own sensors, told once each (<see cref="DataLinks"/>). A look at one is then a look at
+/// each of its net, at the same throttle, however many ask.</para>
 /// <para>Cost: nothing while nobody looks. Worked out only while its scope is open, at most every <c>radarLookTicks</c> (30), from the shared
 /// list of what flies (<see cref="RadarTargets.InFlight"/>, gathered once a tick for every radar).</para>
 /// <para>Since Radio 0.257.0 its contacts are drawn on the world map (<see cref="CarriedRadarMarks"/>) and its picture is sent home over its
@@ -85,8 +90,9 @@ public static class CarriedRadarPictures
     static readonly Dictionary<VehiclePawn, CarriedRadarPicture> pictures = new();
     static readonly PerGame game = new(() => pictures.Clear());
 
-    /// <summary>Whether it carries anything that gives a picture: a radar, or a heat sensor.</summary>
-    public static bool Offered(VehiclePawn vehicle) => CarriedRadars.Of(vehicle) != null || AircraftSensors.First(vehicle, SensorKind.HeatWarning) != null;
+    /// <summary>Whether it carries anything that gives a picture: a radar, a heat sensor, or a data link, by which others tell it what they see.</summary>
+    public static bool Offered(VehiclePawn vehicle) =>
+        CarriedRadars.Of(vehicle) != null || AircraftSensors.First(vehicle, SensorKind.HeatWarning) != null || DataLinks.Carries(vehicle);
 
     static readonly List<CarriedRadarExtension> radars = new();
     static readonly HashSet<object> held = new();
@@ -97,18 +103,83 @@ public static class CarriedRadarPictures
         game.Check();
         // UA33 (Radio 0.366.0): a pulse tripped the vehicle's sets, its radar among them: no picture until it is back.
         if (!Offered(vehicle) || RadioPulse.Tripped(vehicle)) return null;
+        int now = Find.TickManager.TicksGame;
+        RadioRulesDef rules = RadioRulesDef.Current;
+        CarriedRadarPicture picture = OwnLook(vehicle, now, rules);
+        if (now - picture.lookedTick < rules.radarLookTicks && now >= picture.lookedTick) return picture;
+        picture.lookedTick = now;
+        picture.Contacts.Clear();
+        picture.Contacts.AddRange(picture.Own);
+        Told(vehicle, picture, now, rules);
+        Follow(picture, picture.Place, now);
+        return picture;
+    }
+
+    /// <summary>Its picture with its own sensors looked through lately, by whoever asks first: itself, or another of its data net.</summary>
+    static CarriedRadarPicture OwnLook(VehiclePawn vehicle, int now, RadioRulesDef rules)
+    {
         if (!pictures.TryGetValue(vehicle, out CarriedRadarPicture? picture))
         {
             if (pictures.Count > 32) pictures.RemoveAll(p => p.Key.Destroyed);
             pictures[vehicle] = picture = new CarriedRadarPicture();
         }
-        int now = Find.TickManager.TicksGame;
-        RadioRulesDef rules = RadioRulesDef.Current;
-        if (now - picture.lookedTick < rules.radarLookTicks && now >= picture.lookedTick) return picture;
-        picture.lookedTick = now;
+        if (now - picture.ownTick < rules.radarLookTicks && now >= picture.ownTick) return picture;
+        picture.ownTick = now;
         Work(vehicle, CarriedRadars.Of(vehicle), picture, now, rules);
-        Follow(picture, picture.Place, now);
         return picture;
+    }
+
+    static readonly HashSet<object> known = new();
+
+    /// <summary>
+    /// What the others in its data net see and it does not (Radio 0.570.0; JS14): each thing once, from whoever tells it first, with its bearing and range from
+    /// here and whose it is as the one that sees it has told it apart. Its own aircraft is never a contact.
+    /// </summary>
+    static void Told(VehiclePawn vehicle, CarriedRadarPicture picture, int now, RadioRulesDef rules)
+    {
+        IReadOnlyList<VehiclePawn> tellers = DataLinks.Tellers(vehicle);
+        if (tellers.Count == 0 || !picture.Place.Valid) return;
+        known.Clear();
+        foreach (RadarContact own in picture.Own) known.Add(own.Key);
+        DevicePlace place = picture.Place;
+        object? flight = VehicleDevices.FlightOf(vehicle);
+        Vector3 here = picture.lastAt ?? Find.WorldGrid.GetTileCenter(place.tile);
+        int told = 0;
+        for (int i = 0; i < tellers.Count; i++)
+        {
+            VehiclePawn teller = tellers[i];
+            if (teller.Destroyed || RadioPulse.Tripped(teller)) continue;
+            foreach (RadarContact contact in OwnLook(teller, now, rules).Own)
+            {
+                if (contact.Key == vehicle || contact.Key == flight || !contact.Tile.Valid || !WorldPlaces.SameLayer(place.tile, contact.Tile) || !known.Add(contact.Key)) continue;
+                (float bearing, double metres) = From(vehicle, place, here, contact, rules);
+                if (!picture.firstSeen.ContainsKey(contact.Key)) picture.firstSeen[contact.Key] = now;
+                picture.Contacts.Add(new RadarContact
+                {
+                    Key = contact.Key, Found = ContactSense.Link, By = teller.LabelShort, Kind = contact.Kind, Identity = contact.Identity, Label = contact.Label,
+                    Faction = contact.Faction, BearingDegrees = bearing, RangeMetres = metres, HeightMetres = contact.HeightMetres, Tile = contact.Tile, At = contact.At,
+                    Ordinary = contact.Ordinary, Rough = contact.Rough,
+                });
+                told++;
+            }
+        }
+        if (told > 0 && Seen.Wants("radio.data-link-contact", vehicle, picture.ByRadar ? "radar on" : "radar silent"))
+            Seen.Note("radio.data-link-contact", vehicle, picture.Contacts[picture.Contacts.Count - 1].Title + " by " + picture.Contacts[picture.Contacts.Count - 1].By,
+                picture.ByRadar ? "radar on" : "radar silent",
+                new[] { new KeyValuePair<string, double>("told", told), new KeyValuePair<string, double>("own", picture.Own.Count), new KeyValuePair<string, double>("tellers", tellers.Count) });
+    }
+
+    /// <summary>Which way and how far another's contact is from here: by the cells of the map both stand over, else over the globe.</summary>
+    static (float Bearing, double Metres) From(VehiclePawn vehicle, DevicePlace place, Vector3 here, RadarContact contact, RadioRulesDef rules)
+    {
+        if (place.OnMap && contact.Key is Thing { Spawned: true } thing && thing.Map == place.map)
+        {
+            Vector3 offset = (thing.Position - vehicle.Position).ToVector3();
+            return ((Mathf.Atan2(offset.x, offset.z) * Mathf.Rad2Deg + 360f) % 360f, offset.magnitude * RadioMod.Settings.metresPerCell);
+        }
+        (float bearing, float tiles) = contact.At is { } at ? RadarPlaces.From(here, at)
+            : (place.tile == contact.Tile ? 0f : Find.WorldGrid.GetHeadingFromTo(place.tile, contact.Tile), WorldPlaces.TilesApart(place.tile, contact.Tile));
+        return (bearing, tiles * rules.radarMetresPerWorldTile);
     }
 
     /// <summary>How high a heat sensor sits on an aircraft standing on the ground, in metres [authored].</summary>
@@ -116,7 +187,7 @@ public static class CarriedRadarPictures
 
     static void Work(VehiclePawn vehicle, CarriedRadarExtension? first, CarriedRadarPicture picture, int now, RadioRulesDef rules)
     {
-        picture.Contacts.Clear();
+        picture.Own.Clear();
         picture.ByRadar = false;
         picture.HeatMetres = 0.0;
         picture.FighterMetres = 0.0;
@@ -149,7 +220,7 @@ public static class CarriedRadarPictures
     /// <summary>Adds a contact, unless another of its sensors holds it already.</summary>
     static void Add(CarriedRadarPicture picture, RadarContact contact)
     {
-        if (held.Add(contact.Key)) picture.Contacts.Add(contact);
+        if (held.Add(contact.Key)) picture.Own.Add(contact);
     }
 
     /// <summary>What one of its radars sees now, by its own sum, at the power it sends.</summary>
@@ -168,7 +239,7 @@ public static class CarriedRadarPictures
         picture.FighterMetres = System.Math.Max(picture.FighterMetres, Reach(radar, peak, floor, FighterSquareMetres, FighterMetres, place.heightMetres, rain, rules, through));
         if (!CarriedRadars.Transmitting(vehicle, radar)) return;
         picture.ByRadar = true;
-        int before = picture.Contacts.Count;
+        int before = picture.Own.Count;
         foreach (RadarTarget target in RadarTargets.InFlight())
         {
             if (!WorldPlaces.SameLayer(place.tile, target.Tile) || target.Key == (object?)flight || target.Key == vehicle) continue;
@@ -205,8 +276,8 @@ public static class CarriedRadarPictures
         if (radar.seesVessels) Vessels(vehicle, radar, picture, place, here, peak, floor, rain, now, rules, through);
         if (place.OnMap) OverMap(vehicle, radar, picture, place, peak, floor, rain, now, rules, sector, through);
 
-        if (picture.Contacts.Count > before && Seen.Wants("radio.carried-radar-contact", vehicle, radar.kind.ToString()))
-            Seen.Note("radio.carried-radar-contact", vehicle, picture.Contacts.Count - before + " in sight, " + place.heightMetres.ToString("0") + " m up", radar.kind.ToString());
+        if (picture.Own.Count > before && Seen.Wants("radio.carried-radar-contact", vehicle, radar.kind.ToString()))
+            Seen.Note("radio.carried-radar-contact", vehicle, picture.Own.Count - before + " in sight, " + place.heightMetres.ToString("0") + " m up", radar.kind.ToString());
     }
 
     /// <summary>
@@ -478,7 +549,7 @@ public static class CarriedRadarPictures
             RadarContact last = pair.Value.Last;
             picture.Lost.Add(new RadarContact
             {
-                Key = last.Key, Found = last.Found, Kind = last.Kind, Identity = last.Identity, Label = last.Label, Faction = last.Faction, BearingDegrees = last.BearingDegrees,
+                Key = last.Key, Found = last.Found, By = last.By, Kind = last.Kind, Identity = last.Identity, Label = last.Label, Faction = last.Faction, BearingDegrees = last.BearingDegrees,
                 RangeMetres = last.RangeMetres, HeightMetres = last.HeightMetres, Tile = last.Tile, At = last.At, Ordinary = last.Ordinary, AgeTicks = since,
             });
         }
@@ -597,7 +668,7 @@ public static class CarriedRadarHearing
             if (CarriedRadars.Of(vehicle) is not { } radar) continue;
             DevicePlace place = CarriedRadars.Place(vehicle, radar);
             // Radio 0.568.0 (JS8): turned down, it is heard less far, by the square root of the power it still sends.
-            if (place.Valid) Hear(skies, sites, vehicle, place, link: false, rules, CarriedRadars.Loudest(vehicle));
+            if (place.Valid) Hear(skies, sites, vehicle, place, Loud.Radar, rules, CarriedRadars.Loudest(vehicle));
         }
         // UA26 (Radio 0.374.0): a crewless aircraft's control link is on the air too, its replies going home all the while it is in touch,
         // and heard by the same sum [the agent's lean, taken by the owner on 10 Dec 2026: no new figure]. Quiet, it only listens for orders.
@@ -607,14 +678,22 @@ public static class CarriedRadarHearing
             if (!FlightRadio.Crewless(vehicle) || EmissionControl.Silent(vehicle) || RadioPulse.Tripped(vehicle)) continue;
             if (FlightRadio.Of(flight) is not { CarriesOrders: true }) continue;
             DevicePlace place = VehicleDevices.PlaceOf(vehicle, 0f);
-            if (place.Valid) Hear(skies, sites, vehicle, place, link: true, rules);
+            if (place.Valid) Hear(skies, sites, vehicle, place, Loud.Orders, rules);
         }
+        // Radio 0.570.0 (JS14): the data links. A beam is heard only from beside it, the wide link as far as the horizon.
+        foreach ((VehiclePawn vehicle, DevicePlace place, bool wide, double heardMetres) in DataLinks.Heard())
+            Hear(skies, sites, vehicle, place, wide ? Loud.WideLink : Loud.NarrowLink, rules, withinMetres: heardMetres);
     }
+
+    /// <summary>What of a vehicle's another side heard.</summary>
+    enum Loud { Radar, Orders, WideLink, NarrowLink }
 
     /// <summary>Whether an enemy site hears this vehicle transmit from where it is, by the radar sites' listening sum; a site that hears it warns
     /// its faction, sends an aircraft to look, and the player is told what was heard.</summary>
     /// <param name="share">The share of a site's listening distance it is heard at: 1 for a radar at full power.</param>
-    static void Hear(WorldComponent_PhobosSkies skies, IReadOnlyList<SkySite> sites, VehiclePawn vehicle, DevicePlace place, bool link, RadioRulesDef rules, double share = 1.0)
+    /// <param name="withinMetres">How far off it is heard at all, by its own power, for a data link.</param>
+    static void Hear(WorldComponent_PhobosSkies skies, IReadOnlyList<SkySite> sites, VehiclePawn vehicle, DevicePlace place, Loud what, RadioRulesDef rules, double share = 1.0,
+        double withinMetres = double.PositiveInfinity)
     {
         {
             foreach (SkySite site in sites)
@@ -624,14 +703,26 @@ public static class CarriedRadarHearing
                 float tiles = WorldPlaces.TilesApart(site.Tile, place.tile);
                 if (listensTiles <= 0.0 || tiles > listensTiles) continue;
                 double metres = tiles * rules.radarMetresPerWorldTile;
+                if (metres > withinMetres) continue;
                 if (metres > RadarRule.SeenRangeMetres(listensTiles * rules.radarMetresPerWorldTile, place.heightMetres, SkyRule.AntennaMetres)) continue;
                 if (MapComponent_PhobosRadar.Shadowed(site.Tile, place.tile, SkyRule.AntennaMetres, place.heightMetres, metres, rules)) continue;
                 if (!skies.NoteHeard(faction, vehicle, HeardHours * GenDate.TicksPerHour)) continue;
-                if (link && Seen.Wants("radio.crewless-link-heard", vehicle))
+                if (what is Loud.WideLink or Loud.NarrowLink && Seen.Wants("radio.data-link-heard", vehicle, what.ToString()))
+                    Seen.Note("radio.data-link-heard", vehicle, site.Says, what.ToString(), new[]
+                    {
+                        new KeyValuePair<string, double>("tiles", tiles), new KeyValuePair<string, double>("metresUp", place.heightMetres),
+                    });
+                if (what == Loud.Orders && Seen.Wants("radio.crewless-link-heard", vehicle))
                     Seen.Note("radio.crewless-link-heard", vehicle, site.Says + ", " + tiles.ToString("0.0") + " tiles off, " + place.heightMetres.ToString("0") + " m up");
-                else if (!link && Seen.Wants("radio.carried-radar-heard", vehicle))
+                else if (what == Loud.Radar && Seen.Wants("radio.carried-radar-heard", vehicle))
                     Seen.Note("radio.carried-radar-heard", vehicle, site.Says + ", " + tiles.ToString("0.0") + " tiles off, " + place.heightMetres.ToString("0") + " m up");
-                string text = (link ? "PhobosCrewlessLink_Heard" : "PhobosCarriedRadar_Heard").Translate(site.Says.Named("SITE"), vehicle.LabelShort.Named("VEHICLE"),
+                string text = (what switch
+                {
+                    Loud.Orders => "PhobosCrewlessLink_Heard",
+                    Loud.WideLink => "PhobosDataLink_HeardWide",
+                    Loud.NarrowLink => "PhobosDataLink_HeardNarrow",
+                    _ => "PhobosCarriedRadar_Heard",
+                }).Translate(site.Says.Named("SITE"), vehicle.LabelShort.Named("VEHICLE"),
                     HeardHours.Named("HOURS")).Resolve();
                 // Radio 0.259.0 (RMV9): and its faction sends an aircraft to look.
                 if (CarriedRadarSorties.Send(site, faction, vehicle, place)) text += " " + "PhobosCarriedRadar_SortieSent".Translate(faction.Name.Named("FACTION")).Resolve();
@@ -681,8 +772,8 @@ public class CompPhobosCarriedRadar : VehicleComp
         foreach (Gizmo gizmo in AircraftCamera.Buttons(Vehicle)) yield return gizmo;
     }
 
-    /// <summary>Radio 0.569.0 (JS9): the pictures its camera has aboard.</summary>
-    public override string CompInspectStringExtra() => AircraftCamera.Inspect(Vehicle) ?? base.CompInspectStringExtra();
+    /// <summary>Who it shares what it sees with (Radio 0.570.0; JS14), and the pictures its camera has aboard (Radio 0.569.0; JS9).</summary>
+    public override string CompInspectStringExtra() => DataLinks.InspectWithCamera(Vehicle) ?? base.CompInspectStringExtra();
 
     /// <summary>Radio 0.262.0 (EW12): a direction-finding set's bearings, drawn while the vehicle is selected.</summary>
     public override void PostDrawExtraSelectionOverlays()

@@ -25,7 +25,7 @@ public static class SensorDebugActions
         }
         bool given = false;
         foreach (VehiclePawn each in aircraft) given = AircraftSensors.GiveOrTakeTest(each);
-        Messages.Message(given ? "Test sensors given to " + aircraft.Count + " aircraft: a radar with a quiet mode, a heat warning, listening gear and a camera, until the save is loaded again."
+        Messages.Message(given ? "Test sensors given to " + aircraft.Count + " aircraft: a radar with a quiet mode, a heat warning, listening gear, a camera and two data links, until the save is loaded again."
             : "Test sensors taken off " + aircraft.Count + " aircraft.", MessageTypeDefOf.NeutralEvent, historical: false);
     }
 }

@@ -25,9 +25,10 @@ public enum SensedSide
     Hostile,
 }
 
-/// <summary>One contact on an aircraft's own sensors: what, whose, which way from it, how far and how high (UA1).</summary>
+/// <summary>One contact on an aircraft's own sensors, or since Framework 0.941.0 on those of another it shares a data link with, which <paramref name="By"/> then
+/// names (JS14): what, whose, which way from it, how far and how high (UA1).</summary>
 public readonly record struct SensedContact(object Key, SensedKind Kind, SensedSide Side, string Label, float BearingDegrees, double RangeMetres,
-    double HeightMetres, PlanetTile Tile);
+    double HeightMetres, PlanetTile Tile, string? By = null);
 
 /// <summary>
 /// The sensors flight code may ask of an aircraft (UA1, Framework 0.540.0; docs/development/autonomous-aircraft.md). The sensors are D'thorga
@@ -41,7 +42,8 @@ public interface IAircraftSenses
     /// <summary>Whether it carries a radar that can give a picture.</summary>
     bool HasRadar(VehiclePawn vehicle);
 
-    /// <summary>Its radar's contacts now, added to <paramref name="into"/> (cleared first); none without a radar, or with it off.</summary>
+    /// <summary>Its contacts now, added to <paramref name="into"/> (cleared first): its own sensors', and what others tell it by data link, so what one sees
+    /// another may act on (JS14); none without a sensor or a link, or with them off.</summary>
     void Contacts(VehiclePawn vehicle, List<SensedContact> into);
 
     /// <summary>Whether its direction-finding set works now.</summary>

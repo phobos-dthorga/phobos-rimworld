@@ -218,7 +218,9 @@
         {
           "id": "f35-s5.3",
           "name": "The narrow link between jets and the wide link home",
-          "rows": ["JS14"]
+          "rows": ["JS14"],
+          "tests": ["3250", "3251", "3252", "3253"],
+          "built": [{"mod": "PhobosFramework", "version": "0.941.0"}, {"mod": "PhobosRadioFramework", "version": "0.570.0"}]
         },
         {
           "id": "f35-s5.4",

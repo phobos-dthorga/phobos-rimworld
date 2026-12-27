@@ -15,7 +15,7 @@ namespace Phobos.Radio.Vehicles;
 /// </summary>
 public sealed class AircraftSensesRadio : IAircraftSenses
 {
-    /// <summary>A radar carried, or since Radio 0.568.0 a heat sensor, and not tripped by a pulse (UA33, Radio 0.366.0).</summary>
+    /// <summary>A radar carried, or since Radio 0.568.0 a heat sensor and since Radio 0.570.0 a data link, and not tripped by a pulse (UA33, Radio 0.366.0).</summary>
     public bool HasRadar(VehiclePawn vehicle) => CarriedRadarPictures.Offered(vehicle) && !RadioPulse.Tripped(vehicle);
 
     public void Contacts(VehiclePawn vehicle, List<SensedContact> into)
@@ -24,7 +24,7 @@ public sealed class AircraftSensesRadio : IAircraftSenses
         if (CarriedRadarPictures.Look(vehicle) is not { } picture) return;
         foreach (RadarContact contact in picture.Contacts)
             into.Add(new SensedContact(contact.Key, Kind(contact.Kind), Side(contact.Identity), contact.Label, contact.BearingDegrees,
-                contact.RangeMetres, contact.HeightMetres, contact.Tile));
+                contact.RangeMetres, contact.HeightMetres, contact.Tile, contact.Found == ContactSense.Link ? contact.By : null));
     }
 
     public bool FindsDirection(VehiclePawn vehicle) => VehicleDirectionFinding.Works(vehicle);

@@ -18,6 +18,11 @@ public enum SensorKind
     Listening,
     /// <summary>A camera that looks at one place at a time, by day and by its heat at night (JS9).</summary>
     Camera,
+    /// <summary>A data link in a beam, between aircraft near each other: what one sees the others see, and hardly anybody else hears it (JS14). Its figures
+    /// are in <see cref="AircraftSensorSpec.link"/>.</summary>
+    NarrowLink,
+    /// <summary>A data link that sends every way, to other aircraft, vehicles and home, as far as the horizon: anybody listening hears it (JS14).</summary>
+    WideLink,
 }
 
 /// <summary>
@@ -44,6 +49,8 @@ public class AircraftSensorSpec
     public bool lightsTargets;
     /// <summary>A radar's figures.</summary>
     public CarriedRadarExtension? radar;
+    /// <summary>A data link's figures.</summary>
+    public DataLinkSpec? link;
 
     public IEnumerable<string> ConfigErrors(Func<string, bool>? hasLoad = null, Func<string, bool>? hasRole = null)
     {
@@ -57,6 +64,8 @@ public class AircraftSensorSpec
         if (kind != SensorKind.Camera && lightsTargets) yield return "only a camera lights targets (lightsTargets)";
         if (kind == SensorKind.Radar && radar == null) yield return "a sensor of the kind Radar needs its figures (radar)";
         if (radar != null) foreach (string error in radar.ConfigErrors()) yield return error;
+        if (kind is SensorKind.NarrowLink or SensorKind.WideLink && link == null) yield return "a sensor of the kind " + kind + " needs its figures (link)";
+        if (link != null) foreach (string error in link.ConfigErrors()) yield return error;
     }
 }
 
@@ -103,6 +112,16 @@ public static class AircraftSensors
                 kind = CarriedRadarKind.Nose, megahertz = 9700f, peakWatts = 20000f, gainDbi = 36f, bandwidthHz = 30000f, noiseFigureDb = 4f, sectorDegrees = 120f, mountMetres = 1.8f,
                 tellsMoving = true, seesGround = true, seesVessels = true, showsRain = true, quietWatts = 200f, quietSectorDegrees = 60f,
             },
+        },
+        new AircraftSensorSpec
+        {
+            kind = SensorKind.NarrowLink,
+            link = new DataLinkSpec { megahertz = 15000f, watts = 2f, gainDbi = 18f, asideDbi = -10f, bandwidthHz = 10000000f, noiseFigureDb = 5f, neededDb = 10f, bitsPerSecond = 1000000f },
+        },
+        new AircraftSensorSpec
+        {
+            kind = SensorKind.WideLink,
+            link = new DataLinkSpec { megahertz = 1060f, watts = 200f, gainDbi = 3f, asideDbi = 3f, bandwidthHz = 3000000f, noiseFigureDb = 6f, neededDb = 8f, bitsPerSecond = 100000f },
         },
     };
 
@@ -181,7 +200,8 @@ public static class AircraftSensors
 
     static readonly List<AircraftSensorSpec> listed = new();
 
-    /// <summary>What she carries beside her radar and whether each works: "Sensors: heat warning on, listening gear off". Null with no list.</summary>
+    /// <summary>What she carries beside her radar and whether each works: "Sensors: heat warning on, listening gear off". Null with no list. Her data links
+    /// have a line of their own, from D'thorga Signals and Society, which says who they reach.</summary>
     public static string? Inspect(VehiclePawn vehicle)
     {
         if (AirCombat.Systems(vehicle) is not { Usable: true } comp) return null;

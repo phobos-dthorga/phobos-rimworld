@@ -194,6 +194,8 @@ public class WorldObjectComp_PhobosFlightHf : WorldObjectComp
     {
         if (parent is not AerialVehicleInFlight flight) return null;
         string? reach = FlightRadio.Of(flight)?.Line;
+        // Radio 0.570.0 (JS14): who it shares what it sees with.
+        if (flight.Vehicle is { } linked && DataLinks.Inspect(linked) is { } links) reach = reach == null ? links : reach + "\n" + links;
         // UA33 (Radio 0.366.0): its radios and avionics knocked off the air by a pulse, and when they are back.
         if (flight.Vehicle is { } aboard && VehiclePulseLines.Of(aboard) is { } pulse) reach = reach == null ? pulse : pulse + "\n" + reach;
         // Radio 0.189.0: when home last heard it.

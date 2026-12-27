@@ -18,6 +18,9 @@ the other sensors are on [radar and sensors](radar-and-sensors.md).
   is deliberate; the reasons are in the [decision log](../decisions/radio-links.md).
 - **One service weighs every link**: `LinkBudgetService` (`src/PhobosRadio/Services/LinkBudgetService.cs`). A display choice changes
   only what the UI shows. A new use of the radio is a new ledger kind with its own mode, never a second system of frequencies.
+- **The aircraft data links have their own sum** (`DataLinkRule` in the Framework, F-35B JS14, Radio 0.570.0), from the same free space, noise and horizon. They carry a
+  radar's picture, so they count the radars' **30 km a tile**. No ledger channel, no repeater, no mode: see
+  [radar and sensors](radar-and-sensors.md).
 - **The worse direction decides** (`LinkBudget`). A link is two-way.
 - **Margin, not range, is the answer.** Margin = received power − noise floor − the mode's required signal-to-noise. 0 dB is
   marginal, 6 dB workable, 15 dB clean (`marginalDb`, `workableDb`, `cleanDb` in Rules.xml).
@@ -172,6 +175,8 @@ its reach is worked again. A station's filler choice changes only its draw. VLF 
 | Repeater mast; repeater site | | | 25 W at 10 m; 50 W at 20 m | | | Built |
 | Hand-held | | | 5 W | | | Built |
 | Crewless aircraft control link | Military UHF (aviation radio), VHF (dual-band) | as the voice way home | | | | Built, first slice (UA4, Radio 0.333.0): `FlightRadio.Of`'s way home; asks no ledger channel yet |
+| Narrow data link (F-35B JS14) | 15 GHz, one beam | its own sum | 2 W | 5 dB | 18 dBi, −10 dBi to the side | Built (Radio 0.570.0); on no aircraft of ours yet |
+| Wide data link (F-35B JS14) | 1,060 MHz | its own sum, 100 kbit/s | 200 W | 6 dB | 3 dBi every way | Built (Radio 0.570.0); on no aircraft of ours yet |
 
 Fittings: `mods/PhobosRadioFramework/Common/Defs/Radio/Fittings.xml` and the Vehicle Framework folder's Defs. The repeater kit adds
 a duplexer and repeaters only while its vehicle stands still on the world map.

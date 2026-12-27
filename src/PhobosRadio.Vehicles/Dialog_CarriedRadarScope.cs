@@ -56,7 +56,9 @@ public class Dialog_CarriedRadarScope : KitPanel
             .Translate(("PhobosCarriedRadar_Kind" + radar.kind).Translate().Named("KIND"), RadioUnits.Distance(picture.Place.heightMetres).Named("HEIGHT")).Resolve());
         // Radio 0.568.0 (JS10): what it sees by heat, which sends nothing.
         if (picture.HeatMetres > 0.0) state += (state.Length > 0 ? "\n" : "") + "PhobosCarriedRadar_HeatSees".Translate(RadioUnits.Distance(picture.HeatMetres).Named("DISTANCE")).Resolve();
-        bool blind = !picture.ByRadar && picture.HeatMetres <= 0.0;
+        // Radio 0.570.0 (JS14): who tells it what they see, and then it is not blind though nothing of its own looks.
+        if (DataLinks.Inspect(vehicle) is { } links) state += (state.Length > 0 ? "\n" : "") + links;
+        bool blind = !picture.ByRadar && picture.HeatMetres <= 0.0 && DataLinks.Tellers(vehicle).Count == 0;
         if (radar is { showsRain: true })
             state += "\n" + (picture.RainMmPerHour is not { } rain ? "PhobosCarriedRadar_RainUnknown".Translate().Resolve()
                 : rain > 0.05f ? "PhobosCarriedRadar_Rain".Translate(rain.ToString("0.#").Named("MM")).Resolve() : "PhobosCarriedRadar_NoRain".Translate().Resolve());
@@ -91,6 +93,7 @@ public class Dialog_CarriedRadarScope : KitPanel
                 if (contact.Motion is { } motion)
                     line += ", " + "PhobosCarriedRadar_Moving".Translate(motion.Kmh.ToString("0").Named("SPEED"), RadarWarning.CompassOf(motion.Heading).Named("HEADING")).Resolve();
                 if (contact.Found == ContactSense.Heat) line += ", " + "PhobosCarriedRadar_ByHeat".Translate().Resolve();
+                if (contact.Found == ContactSense.Link && contact.By is { } teller) line += ", " + "PhobosCarriedRadar_ByLink".Translate(teller.Named("VEHICLE")).Resolve();
                 Widgets.Label(row, line.Truncate(row.width));
                 GUI.color = Color.white;
                 Widgets.DrawHighlightIfMouseover(row);

@@ -880,6 +880,62 @@
    "slices": [
     "f35-s5"
    ]
+  },
+  {
+   "id": "f35-link-home-end",
+   "question": "What should a home need before an aircraft's wide data link reaches it?",
+   "options": [
+    {
+     "id": "any",
+     "label": "Any working radio station or radar",
+     "detail": "As built. A home that has either takes part by itself, on its highest antenna."
+    },
+    {
+     "id": "upgrade",
+     "label": "An upgrade for one of its radio stations",
+     "detail": "One more thing to research and fit, so a home joins the net only once you have prepared it. It needs a small upgrade picture."
+    },
+    {
+     "id": "terminal",
+     "label": "A terminal of its own to build",
+     "detail": "A building with its own antenna, power and picture. The most to do, and it can be hit in a raid."
+    }
+   ],
+   "lean": "any",
+   "why": "The home already has the antenna and the people at it, and what matters in play is where you fly and what you let others hear.",
+   "from": "docs/development/vehicle-f35b-signature-sensors.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "f35-s5"
+   ]
+  },
+  {
+   "id": "f35-link-fitting",
+   "question": "Which of your other vehicles should be able to carry the wide data link, as a fitting?",
+   "options": [
+    {
+     "id": "aircraft-and-masts",
+     "label": "Aircraft, and vehicles with a radar on a mast",
+     "detail": "The vehicles that see far and those that use what is seen. One aircraft high up with a radar can then be the eyes of all the others."
+    },
+    {
+     "id": "every",
+     "label": "Every vehicle with a radio",
+     "detail": "Tanks and trucks too. They would see aircraft and convoys on the scope, but few of them could do anything about it."
+    },
+    {
+     "id": "none",
+     "label": "None: the F-35B alone",
+     "detail": "A link then only matters once you own two of her, or for telling home what she sees."
+    }
+   ],
+   "lean": "aircraft-and-masts",
+   "why": "A link is worth little with nobody to talk to, and these are the vehicles that have something to tell or a use for what they are told.",
+   "from": "docs/development/vehicle-f35b-signature-sensors.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "f35-s5"
+   ]
   }
  ]
 }

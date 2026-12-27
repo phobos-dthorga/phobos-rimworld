@@ -1071,6 +1071,35 @@
           <seesCells>9</seesCells>
           <lightsTargets>true</lightsTargets>
         </li>
+        <!-- Her two data links (JS14). Every figure is [A], in the bands and powers such links are said to have: the narrow one's real band is not confirmed. -->
+        <li>
+          <kind>NarrowLink</kind>
+          <load>narrowLink</load>
+          <link>
+            <megahertz>15000</megahertz>
+            <watts>2</watts>
+            <gainDbi>18</gainDbi>
+            <asideDbi>-10</asideDbi>
+            <bandwidthHz>10000000</bandwidthHz>
+            <noiseFigureDb>5</noiseFigureDb>
+            <neededDb>10</neededDb>
+            <bitsPerSecond>1000000</bitsPerSecond>
+          </link>
+        </li>
+        <li>
+          <kind>WideLink</kind>
+          <load>wideLink</load>
+          <link>
+            <megahertz>1060</megahertz>
+            <watts>200</watts>
+            <gainDbi>3</gainDbi>
+            <asideDbi>3</asideDbi>
+            <bandwidthHz>3000000</bandwidthHz>
+            <noiseFigureDb>6</noiseFigureDb>
+            <neededDb>8</neededDb>
+            <bitsPerSecond>100000</bitsPerSecond>
+          </link>
+        </li>
       </sensors>
       <sight>Full</sight>
       <nightSight>true</nightSight>
@@ -1118,6 +1147,26 @@
         <toggle>true</toggle>
         <iconPath>Phobos/VehicleSystems/Flight/CameraSwitch</iconPath>
         <shedOrder>3</shedOrder>
+        <when Class="Phobos.VehicleSystems.When_EngineRunning" />
+      </li>
+      <li>
+        <name>narrowLink</name>
+        <label>narrow data link</label>
+        <description>A radio beam to other aircraft within about 125 km that carry the same set. What one of them sees, they all see. Hardly anybody else can hear it: a listener has to be within two or three kilometres.</description>
+        <amps>2</amps>
+        <toggle>true</toggle>
+        <iconPath>Phobos/VehicleSystems/Flight/NarrowLink</iconPath>
+        <shedOrder>2</shedOrder>
+        <when Class="Phobos.VehicleSystems.When_EngineRunning" />
+      </li>
+      <li>
+        <name>wideLink</name>
+        <label>wide data link</label>
+        <description>A radio link to everybody with the same set as far as the horizon, and home, where a radio station or a radar must be working. What one of them sees, they all see, and home's radar picture shows it too. Anybody who listens hears it as far as the horizon.</description>
+        <amps>12</amps>
+        <toggle>true</toggle>
+        <iconPath>Phobos/VehicleSystems/Flight/WideLink</iconPath>
+        <shedOrder>1</shedOrder>
         <when Class="Phobos.VehicleSystems.When_EngineRunning" />
       </li>
     </loads>

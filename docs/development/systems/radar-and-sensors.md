@@ -25,7 +25,9 @@ any change to the sensing it describes.** Why it is this way is in the [decision
   `CarriedRadars.Of` when no fitted radar stands; it works while the avionics' `radar` does, with no standby switch. The C-17, C-27J
   and Prowler carry the weather radar's figures [authored].
 - **An aircraft may carry several radars and sensors** (F-35B JS7, Framework 0.939.0, Radio 0.568.0): `CarriedRadars.All` lists its radars, `AircraftSensors`
-  the rest. `CarriedRadars.Of` still gives the first. One picture holds what all of them find (`RadarContact.Found`: radar or heat).
+  the rest. `CarriedRadars.Of` still gives the first. One picture holds what all of them find (`RadarContact.Found`: radar, heat, or told by data link).
+- **A picture holds what others see too** (F-35B JS14, Radio 0.570.0): `CarriedRadarPicture.Contacts` is its own sensors' (`Own`) and what its data net tells it, with
+  `RadarContact.By`. Pass on `Own`, never `Contacts`, or a contact goes round for ever.
 - **A radar's power is not a constant**: ask `CarriedRadars.Watts` and `Sector`, which know whether it is turned down.
 - **Carried pictures have no tracks**: no speed, heading or memory of a lost contact. Only colonies keep `RadarTracks`.
 - **Is it in the air, and how high?** Always ask `OnMapFlight` (`FliesItself`, `Airborne`, `Climb`;
@@ -119,7 +121,8 @@ sight; anything else is Unknown for `radarIdentifyBaseTicks` (2,500) times a sha
 | Carried radar over a local map; pictures for built-in radars | | Planned: UA3 |
 | World-map marks | `CarriedRadarMarks` | Built |
 | Picture sent home over relays | `CarriedSentPicture` through `RelayNodes.BestChain`; 200 kB a picture (see [radio links](radio-links.md#data-speed)) | Built |
-| Picture sent up to an aircraft from home | none | Planned: UA1 |
+| Data links between vehicles, and home (F-35B JS14) | `DataLinks` over `DataLinkRule`: a narrow beam (about 126 km) and a wide link (to the horizon). Joined ones are a net and share their contacts; a net that reaches a home sends its picture at the link's speed, before any radio is tried. A silent one still hears the wide link. Looked at every 250 ticks | Built (Radio 0.570.0) |
+| Picture sent up to an aircraft from home | none: a home answers on the wide link but tells it nothing yet | Planned: UA1 |
 | Early warning that holds a raid (one hold a raid) | `RadarWarning`, `RaidHolds` | Built |
 | Over-the-horizon radar: blind under 17 tiles, sees 17 to 100, up to a day's warning | `src/PhobosRadio/Services/OverHorizon/` | Built |
 | Passive radar | `PassiveRadar.cs` | Built |
@@ -129,7 +132,8 @@ sight; anything else is Unknown for `radarIdentifyBaseTicks` (2,500) times a sha
 
 `CarriedRadarHearing` (every 250 ticks): enemy sites hear a transmitting carried radar, warn their faction for 6 hours (`NoteHeard`) and
 send a look-see flight (`CarriedRadarSorties`, `SkySorties`). `CarriedRadarFleet` lists transmitting vehicles (kept 60 ticks), shared with
-direction finding. Enemy sites use the radio's full sums through `EnemyRadars` (`SkySight`), so terrain and clutter apply to them too.
+direction finding. A **data link** is heard too (JS14, Radio 0.570.0): the wide one as far as the site listens and the horizon allows, a beam only from beside it
+(`DataLinkRule.HeardMetres`). Enemy sites use the radio's full sums through `EnemyRadars` (`SkySight`), so terrain and clutter apply to them too.
 Our jammers hide our aircraft near home from other factions' radars (`Jammers.RadarSeesThroughTiles`, JAM7). Raiders hunting our emitters
 (EW15 / RD17) and enemy aircraft that turn away or fly low when heard (RD16's other half): Planned.
 
@@ -164,7 +168,7 @@ Our jammers hide our aircraft near home from other factions' radars (`Jammers.Ra
 | --- | --- |
 | `src/PhobosFramework/Rules/RadarRule.cs`, `BurnThroughRule.cs`, `SkyRule.cs` | The sums, shared with the Framework |
 | `src/PhobosFramework.Vehicles/Service/CarriedRadars.cs`, `OnMapFlight.cs`, `Transponder.cs`, `AirCombat.cs` | Carried radar data, airborne state, identity, aircraft combat |
-| `src/PhobosRadio.Vehicles/CarriedRadar.cs`, `CarriedRadarLink.cs`, `CarriedRadarSorties.cs`, `AircraftRadarTargets.cs`, `DirectionFinding.cs` | Carried pictures, sending home, being heard, targets, direction finding |
+| `src/PhobosRadio.Vehicles/CarriedRadar.cs`, `CarriedRadarLink.cs`, `DataLinks.cs`, `CarriedRadarSorties.cs`, `AircraftRadarTargets.cs`, `DirectionFinding.cs` | Carried pictures, sending home, data links, being heard, targets, direction finding |
 | `src/PhobosRadio/Services/RadarPicture.cs`, `EnemyRadars.cs`, `PassiveRadar.cs`, `RadarWarning.cs`, `LivingSky/RadarTracks.cs`, `OverHorizon/` | Colony radar, enemy radar, tracks, early warning |
 
 ## Defs and XML

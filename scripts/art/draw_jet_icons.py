@@ -44,6 +44,8 @@ WHAT = {
     'CameraKeep': "the button that keeps the camera on a place, the same ball between four muted sky blue corner marks",
     'CameraFree': "the button that lets the camera go again, the same ball with a muted sky blue arrow under it pointing down",
     'CameraPictures': "the switch of the pictures it takes over the world map, a pale print of a hill under an amber sun with the ball at its corner",
+    'NarrowLink': "the switch of the narrow data link (JS14), two small steel jets side by side with a single muted sky blue beam between them",
+    'WideLink': "the switch of the wide data link (JS14), one small steel jet at the top with three muted sky blue arcs spreading under it",
 }
 
 
@@ -160,8 +162,38 @@ def camera_pictures():
     return big
 
 
+def jet(d, x, y, size):
+    """A small jet seen from above, its nose up."""
+    s = shapes.SCALE
+    points = [(0, -1.3), (0.22, -0.5), (1.0, 0.35), (1.0, 0.6), (0.26, 0.45), (0.5, 1.05), (-0.5, 1.05), (-0.26, 0.45), (-1.0, 0.6), (-1.0, 0.35), (-0.22, -0.5)]
+    scaled = [((x + px * size) * s, (y + py * size) * s) for px, py in points]
+    r = shapes.OUTLINE_PX * s
+    d.line(scaled + scaled[:2], fill=shapes.OUTLINE, width=2 * r, joint='curve')
+    for px, py in scaled:
+        d.ellipse((px - r, py - r, px + r, py + r), fill=shapes.OUTLINE)
+    d.polygon(scaled, fill=shapes.shade(STEEL, 0))
+    d.polygon([scaled[0]] + scaled[6:], fill=shapes.shade(STEEL, -28))
+
+
+def narrow_link():
+    big, d = shapes.canvas()
+    shapes.pipe(d, [(36, 88), (92, 40)], WAVE, width=10)
+    jet(d, 28, 90, 22)
+    jet(d, 100, 36, 22)
+    return big
+
+
+def wide_link():
+    big, d = shapes.canvas()
+    for radius in (34, 51, 68):
+        points = [(64 + radius * math.cos(math.radians(a)), 38 + radius * math.sin(math.radians(a))) for a in range(40, 141, 5)]
+        shapes.pipe(d, points, WAVE, width=8)
+    jet(d, 64, 36, 24)
+    return big
+
+
 ICONS = {'DumpFuel': dump, 'DumpFuelStop': dump_stop, 'HeatWarning': heat_warning, 'Listening': listening, 'CameraSwitch': camera_switch,
-         'CameraKeep': camera_keep, 'CameraFree': camera_free, 'CameraPictures': camera_pictures}
+         'CameraKeep': camera_keep, 'CameraFree': camera_free, 'CameraPictures': camera_pictures, 'NarrowLink': narrow_link, 'WideLink': wide_link}
 
 
 def main(argv=None) -> int:

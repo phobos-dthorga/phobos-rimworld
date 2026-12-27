@@ -5,6 +5,32 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.570.0] - 2026-12-28 - Draft
+
+Data links between aircraft, and home: slice f35-s5.3 of the F-35B's design (docs/development/vehicle-f35b-signature-sensors.md, "Her sensors, as built"; test rows 3250 to 3253). Needs
+D'thorga Framework 0.941.0. No aircraft that carries a link has shipped yet. No setting is added, removed or given a new default.
+
+### Added
+
+- **What one aircraft sees, the others see.** Aircraft and vehicles joined by data link share what their own radars and heat warnings find. Each contact is on the radar scope once, and says
+  who sees it. A link passes on through as many as it takes.
+- **The narrow link** is a beam between two that are within about four world tiles of each other. Hardly anybody else can hear it.
+- **The wide link** reaches everybody with the same set as far as the horizon: about 26 tiles between two high aircraft. Anybody who listens hears it as far.
+- **The wide link reaches home**, about 13 tiles from a high aircraft, if the home has a working radio station or radar. What the aircraft and those joined to it see is then on the home's
+  radar picture, at once or nearly so.
+- **An aircraft told to keep silent still sees what others see.** It sends nothing, so nobody hears it, but it still listens to the wide link.
+- **Other factions' radar sites hear a wide link** as they hear a radar, and warn their missile sites. The message says it was the link.
+- **The aircraft's text says who it shares with**, and why a link does not work.
+
+### Compatibility and limits
+
+- High ground between two aircraft cuts a link. A hostile jamming field over a map drowns the wide link, but not the beam.
+- The pictures an aircraft's camera takes still come home in the aircraft.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved: who is joined is worked out again after a load.
+
 ## [0.569.0] - 2026-12-28 - Draft
 
 Pictures an aircraft takes on its way over the world map: slice f35-s5.2 of the F-35B's design (docs/development/vehicle-f35b-signature-sensors.md, "Her sensors, as built"; test row

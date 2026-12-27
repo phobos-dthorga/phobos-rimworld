@@ -14,7 +14,7 @@ UA17) and UA16 (Framework 0.567.0: an **Escort** order on an aircraft in flight,
 of the colony's once it moves 1.5 tiles [A], so the flying relay (EW7) carries the trucks' orders from over them with no new radio code; it
 ends home when the charge leaves the world map, or on the hold's bingo; it warns, once each, of hostile or unidentified aircraft, missiles
 and moving convoys its own radar sees within 4 tiles of the charge [A], through the sensor seam, UA1's first reader for contacts; an
-escort with no radar, or with it off, warns of nothing. A player's order, like a hold, so a crewless escort's link is not judged under it,
+escort with no radar, or with it off, warns of nothing, unless another aircraft tells it by data link what it sees (F-35B JS14, Framework 0.941.0: `SensedContact.By`). A player's order, like a hold, so a crewless escort's link is not judged under it,
 as UA4 leaves a player's hold alone. UA2's motion still waits for a reader: the warning needs no heading. Other factions do not escort.
 The relays it leans on: [radio advice and relays](radio-advice-and-relays.md#relays)); and from step 5, UA10 (Framework 0.569.0, Vehicles
 0.149.0: a load marked `followsTerrain`, the Osprey's terrain radar, now a switch off by default [A], flies each leg at
