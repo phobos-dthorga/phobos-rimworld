@@ -37,6 +37,7 @@ public partial class CompPhobosFlight
         // A place gone since is not written: a reference to it could not be found on the next load.
         if (Scribe.mode == LoadSaveMode.Saving && waitingPlace is { Destroyed: true }) waitingPlace = null;
         Scribe_References.Look(ref waitingPlace, "PhobosFlight_MissionWaitingPlace");
+        ExposeSortie();
     }
 
     void EndMission()
@@ -78,7 +79,8 @@ public partial class CompPhobosFlight
     /// <summary>Whether its engines are still lighting one after another.</summary>
     bool EnginesStarting => Vehicle.Drafted && CompPhobosVehicleSystems.Of(Vehicle)?.StartSequence.Refusal() != null;
 
-    /// <summary>Sends it taxiing to the nearest strip, to set out from there over a point of this map or another place. It says so, or why not.</summary>
+    /// <summary>Sends it taxiing to the nearest strip, to set out from there over a point of this map, or over another place (with
+    /// <paramref name="cell"/> the point there it circles, or none for the middle). It says so, or why not.</summary>
     internal void TaxiForMission(IntVec3 cell, MapParent? place)
     {
         VehiclePawn v = Vehicle;
@@ -87,16 +89,14 @@ public partial class CompPhobosFlight
             if (NoStripLately && Vehicle.Drafted && MayGoStraightUp && DepartRefusal() == null)
             {
                 // Framework 0.918.0 (JT12): no strip for the roll it would rather take, and light enough to go straight up from where it stands.
-                waitingCell = cell;
-                waitingPlace = place;
+                (waitingCell, waitingPlace, waitingPoint) = place == null ? (cell, null, IntVec3.Invalid) : (IntVec3.Invalid, place, cell);
                 SetOutFromStart(v);
                 return;
             }
             Messages.Message(refused, v, MessageTypeDefOf.RejectInput, historical: false);
             return;
         }
-        waitingCell = cell;
-        waitingPlace = place;
+        (waitingCell, waitingPlace, waitingPoint) = place == null ? (cell, null, IntVec3.Invalid) : (IntVec3.Invalid, place, cell);
         Messages.Message("PhobosMission_MsgTaxi".Translate(v.LabelShort.Named("VEHICLE")).Resolve(), v, MessageTypeDefOf.SilentInput, historical: false);
     }
 
@@ -104,7 +104,7 @@ public partial class CompPhobosFlight
     void EndMissionWait(bool say)
     {
         if (!MissionWaits) return;
-        waitingCell = IntVec3.Invalid;
+        waitingCell = waitingPoint = IntVec3.Invalid;
         waitingPlace = null;
         VehiclePawn v = Vehicle;
         if (say && v.Spawned && v.Faction == Faction.OfPlayer)
@@ -115,25 +115,24 @@ public partial class CompPhobosFlight
     void SetOutFromStart(VehiclePawn v)
     {
         if (!MissionWaits) return;
-        IntVec3 cell = waitingCell;
+        IntVec3 cell = waitingCell, point = waitingPoint;
         MapParent? place = waitingPlace;
         EndMissionWait(say: false);
         if (cell.IsValid) FlyMissionHere(cell, taxied: true);
         else if (DepartRefusal() is { } refused) Messages.Message(refused, v, MessageTypeDefOf.RejectInput, historical: false);
-        else Missions.SetOut(v, place, v.Map.Tile, v.CompVehicleLauncher.Launch);
+        else Missions.SetOut(v, place, v.Map.Tile, point, v.CompVehicleLauncher.Launch);
         if ((Airborne || Departing) && Seen.Wants("aircraft.mission-taxi", v, cell.IsValid ? "here" : "away"))
             Seen.Note("aircraft.mission-taxi", v, variant: cell.IsValid ? "here" : "away");
     }
 
-    /// <summary>Why it has not the fuel for a mission from one tile over another and home, or null.</summary>
+    /// <summary>Why it has not the fuel for a mission from one tile over another and home, with the least time over it, or null.</summary>
     public string? MissionFuelRefusal(PlanetTile from, PlanetTile target)
     {
-        VehiclePawn v = Vehicle;
-        if (v.CompFueledTravel is not { } fuel || AircraftHome.PlaceFor(this, v.Spawned ? v.Map : null, target) is not { } home) return null;
-        double tiles = WorldPlaces.TilesApart(from, target) + (WorldPlaces.SameLayer(target, home.Tile) ? WorldPlaces.TilesApart(target, home.Tile) : 0);
-        double needed = MissionFuel.Out(MapCells, Missions.WorldBurn(v, tiles));
-        return needed <= fuel.Fuel ? null : "PhobosMission_RefuseFuel".Translate(v.LabelShort.Named("VEHICLE"), Mathf.CeilToInt((float)needed).Named("NEEDED"),
-            Mathf.FloorToInt(fuel.Fuel).Named("ABOARD")).Resolve();
+        if (SortieFuel(from, target, SortieRule.LeastHours) is not { Enough: false } sum) return null;
+        // Between the outer two rings of its reach it could go, and never come back (AR29): said, so the dotted line is understood.
+        bool oneWay = Sortie()!.Value.Needed(WorldPlaces.TilesApart(from, target), 0) <= sum.Aboard;
+        return (oneWay ? "PhobosMission_RefuseFuelOneWay" : "PhobosMission_RefuseFuel").Translate(Vehicle.LabelShort.Named("VEHICLE"),
+            Mathf.CeilToInt((float)sum.Needed).Named("NEEDED"), Mathf.FloorToInt((float)sum.Aboard).Named("ABOARD")).Resolve();
     }
 
     /// <summary>Cells it flies over maps on the way out of one and into another: a colony map across (authored; the maps are not open yet).</summary>
@@ -172,11 +171,13 @@ public partial class CompPhobosFlight
         Messages.Message("PhobosMission_MsgSent".Translate(who).Resolve(), v, MessageTypeDefOf.SilentInput, historical: false);
     }
 
-    /// <summary>In over the edge of the place a mission was sent to: it goes on to circle the middle.</summary>
-    internal void ArriveOnMission(Map map)
+    /// <summary>In over the edge of the place a mission was sent to: it goes on to circle the point the player picked there, or the middle.</summary>
+    internal void ArriveOnMission(Map map, IntVec3 point, bool opened)
     {
         onMission = true;
-        missionCell = map.Center;
+        missionCell = point.IsValid && point.InBounds(map) ? point : map.Center;
+        // Nobody could pick a point of a place that was not open; now they can.
+        if (opened) Messages.Message("PhobosMission_MsgOverMiddle".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve(), Vehicle, MessageTypeDefOf.NeutralEvent, historical: false);
     }
 
     /// <summary>Once a second on a mission: its circle begun, and its fuel for the way home.</summary>
@@ -191,10 +192,26 @@ public partial class CompPhobosFlight
             Circle(cell);
             string variant = v.Map.IsPlayerHome ? "here" : "away";
             if (Seen.Wants("aircraft.mission", v, variant)) Seen.Note("aircraft.mission", v, v.Map.Parent?.LabelCap, variant);
+            // Near the edge its circle is moved in, so the point is somewhere inside it rather than at its middle.
+            float off = new Vector2(orbitX - cell.x - 0.5f, orbitZ - cell.z - 0.5f).magnitude;
+            bool over = state == FlightState.Orbit && off <= orbitRadius;
+            if (variant == "away" && Seen.WantsResult("aircraft.sortie-over-point", over, v))
+            {
+                Seen.Result("aircraft.sortie-over-point", over, v, v.Map.Parent?.LabelCap,
+                    values: new List<KeyValuePair<string, double>> { new("cellsOff", off), new("radius", orbitRadius) });
+            }
             return;
         }
-        // A drop under way is finished first; an attack run is ended, since one flown again and again would burn the way home.
-        if (Dropping || LinesOutRefusal() != null || v.CompFueledTravel is not { } fuel || AircraftHome.PlaceFor(this, v.Map, v.Map.Tile) is not { } home) return;
+        // A drop under way is finished first.
+        if (Dropping || LinesOutRefusal() != null || MissionKeeps() is not { } keeps || keeps.Aboard > keeps.Keep) return;
+        MissionAtBingo(v, keeps);
+    }
+
+    /// <summary>What it must keep for the way home from here, what is aboard, and where home is; null for one that burns no fuel or has no home.</summary>
+    (double Keep, double Aboard, MapParent Home)? MissionKeeps()
+    {
+        VehiclePawn v = Vehicle;
+        if (v.CompFueledTravel is not { } fuel || AircraftHome.PlaceFor(this, v.Map, v.Map.Tile) is not { } home) return null;
         double cells, burn = 0;
         if (home == v.Map.Parent)
         {
@@ -206,15 +223,30 @@ public partial class CompPhobosFlight
             cells = Mathf.Max(v.Map.Size.x, v.Map.Size.z);
             burn = Missions.WorldBurn(v, WorldPlaces.TilesApart(v.Map.Tile, home.Tile));
         }
+        // One that burns nothing never must go home for it.
         MissionRule rule = MissionFuel;
-        if (!rule.Bingo(fuel.Fuel, cells, burn)) return;
+        return rule.PerSecond > 0 ? (rule.Home(cells, burn), fuel.Fuel, home) : null;
+    }
+
+    /// <summary>Whether it is on a mission and time to turn for home, so no new pass is begun.</summary>
+    bool MissionOver => onMission && MissionKeeps() is { } keeps && keeps.Aboard <= keeps.Keep;
+
+    /// <summary>Its fuel says home: a pass nearly flown is flown out first (AR32, Framework 0.922.0), and none is begun after it.</summary>
+    void MissionAtBingo(VehiclePawn v, (double Keep, double Aboard, MapParent Home) keeps)
+    {
+        (double keep, double aboard, MapParent home) = keeps;
         if (run != null)
         {
+            if (MayFinishPass())
+            {
+                if (Seen.Wants("aircraft.sortie-last-pass", v))
+                    Seen.Note("aircraft.sortie-last-pass", v, values: new List<KeyValuePair<string, double>> { new("aboard", aboard), new("keep", keep) });
+                return;
+            }
             // Home at the next look, once it flies steadily again.
             EndRun(RunEnd.Bingo);
             return;
         }
-        double keep = rule.Home(cells, burn), aboard = fuel.Fuel;
         // Acted on once: if it cannot go, ComeHome says why, and it stays the player's.
         EndMission();
         if (!ComeHome(HomeCause.Bingo)) return;

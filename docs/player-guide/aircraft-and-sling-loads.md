@@ -141,8 +141,10 @@ says when it is not the aircraft's best, and why:
 For **aircraft that fly over the map**, such as our [Osprey and Spartan](osprey-and-spartan.md). **Fly a mission...** sends one to work over a place and brings it back.
 
 - **Over this map**: pick a point. It takes off if it must, circles there with its guns free, and takes any order meanwhile.
-- **Over another place**: pick it on the world map. **An enemy town counts this as an attack**, and it asks before you go. **A town that is not your enemy becomes one** as the aircraft arrives, even if it never fires; the question says so.
-- **It comes home** when you press **Come home**, when it is out of ammunition, or when its fuel is down to what the way home needs.
+- **Over another place**: pick it on the world map. Three lines show how far it can go: inside the **whole** line it can work there and come home, inside the **dashed** one it only gets
+  there and home, and inside the **dotted** one it gets there and never comes back. Choose how long to keep fuel for, from 1 hour to 8. If the place is open already, you then pick the point it circles; if not, it circles the middle.
+- **An enemy town counts this as an attack**, and it asks before you go. **A town that is not your enemy becomes one** as the aircraft arrives, even if it never fires; the question says so.
+- **It comes home** when you press **Come home**, when it is out of ammunition, or when its fuel is down to what the way home needs. It finishes an attack run it has nearly flown first.
 - **One that cannot lift straight up** taxis to the nearest clear strip long enough for it, then goes. Another order on the way calls the mission off. **Taxi to the start** lines it up without a mission.
 
 ## Stands and coming home

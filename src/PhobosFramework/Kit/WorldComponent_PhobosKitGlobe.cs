@@ -89,7 +89,7 @@ public class WorldComponent_PhobosKitGlobe : WorldComponent
                 bool over = area.ExpandedBy(HoverMargin).Contains(mouse);
                 if (click)
                 {
-                    if (!over || Find.WindowStack.GetWindowAt(mouse) != null) continue;
+                    if (!over || mark.ReadOnly || Find.WindowStack.GetWindowAt(mouse) != null) continue;
                     KitGlobe.Select(mark);
                     current.Use();
                     return;

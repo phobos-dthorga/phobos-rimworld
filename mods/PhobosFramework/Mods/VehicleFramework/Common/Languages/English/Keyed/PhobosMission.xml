@@ -2,19 +2,45 @@
 <LanguageData>
   <!-- Fly a mission (Framework 0.892.0; docs/development/aircraft-orders.md, AO1). Words are the agent's, for the owner to revise. -->
   <PhobosMission_Gizmo>Fly a mission...</PhobosMission_Gizmo>
-  <PhobosMission_GizmoDesc>Send the {VEHICLE} to work over a point of this map, or over another place. It circles there with its guns free to fire, and takes any order you give it.\n\nIt comes home when you press Come home, when its fuel is down to what the way home needs, or when it is out of ammunition, if that is on.\n\nIf it must roll to take off and is not lined up, it taxis to the nearest clear strip first. Another order on the way calls the mission off.</PhobosMission_GizmoDesc>
+  <PhobosMission_GizmoDesc>Send the {VEHICLE} to work over a point of this map, or over another place. It circles there with its guns free to fire, and takes any order you give it.\n\nOver another place you choose how long to keep fuel for, and lines on the world map show how far it can go.\n\nIt comes home when you press Come home, when its fuel is down to what the way home needs, or when it is out of ammunition, if that is on.\n\nIf it must roll to take off and is not lined up, it taxis to the nearest clear strip first. Another order on the way calls the mission off.</PhobosMission_GizmoDesc>
   <PhobosMission_Here>Over this map...</PhobosMission_Here>
   <PhobosMission_Away>Over another place...</PhobosMission_Away>
   <PhobosMission_PickGood>Fly a mission over {PLACE}</PhobosMission_PickGood>
   <PhobosMission_PickFriendly>Attack {PLACE}: this makes {FACTION} your enemy</PhobosMission_PickFriendly>
-  <PhobosMission_AskOpen>Send the {VEHICLE} over {PLACE}?\n\nIts people do not expect you, and it will be a moment before you see the place: arriving opens it as walking in would. If enemies live there, this is an attack on them.</PhobosMission_AskOpen>
-  <PhobosMission_AskOpenFriendly>Send the {VEHICLE} over {PLACE}?\n\n{FACTION} are not your enemy. This is an attack on their town, and it makes them your enemy as soon as the {VEHICLE} arrives, even if it never fires.</PhobosMission_AskOpenFriendly>
-  <PhobosMission_AskOpenGo>Go</PhobosMission_AskOpenGo>
+  <!-- The order window and the reach drawn on the world map (Framework 0.922.0; docs/development/aircraft-attack-runs.md, AR28 to AR30). -->
+  <PhobosMission_PickSum>Fuel: {THERE} there, {OVER} for {TIME} over it, {HOME} home and in hand. {LEFT} left.</PhobosMission_PickSum>
+  <PhobosMission_PickSumShort>Fuel: {THERE} there, {OVER} for {TIME} over it, {HOME} home and in hand. {SHORT} short, so it can stay less long.</PhobosMission_PickSumShort>
+  <PhobosMission_RingFight>Work there for {TIME}, and home</PhobosMission_RingFight>
+  <PhobosMission_RingHome>There and home</PhobosMission_RingHome>
+  <PhobosMission_RingOneWay>One way</PhobosMission_RingOneWay>
+  <PhobosMission_HourOne>1 hour</PhobosMission_HourOne>
+  <PhobosMission_Hours>{HOURS} hours</PhobosMission_Hours>
+  <PhobosMission_Fuel>{FUEL} fuel</PhobosMission_Fuel>
+  <PhobosMission_AskTitle>A mission over {PLACE}</PhobosMission_AskTitle>
+  <PhobosMission_AskOver>The {VEHICLE} flies there and circles a point you pick next. It takes your orders while it is there.</PhobosMission_AskOver>
+  <PhobosMission_AskOpen>The {VEHICLE} flies there and circles the middle of the place. Arriving opens the place, as walking in would, and that can take a while.</PhobosMission_AskOpen>
+  <PhobosMission_AskAttack>Its people do not expect you. If enemies live there, this is an attack on them.</PhobosMission_AskAttack>
+  <PhobosMission_AskOpenFriendly>{FACTION} are not your enemy. This is an attack on their town, and it makes them your enemy as soon as the {VEHICLE} arrives, even if it never fires.</PhobosMission_AskOpenFriendly>
+  <PhobosMission_AskTime>Keep fuel to work there for at least:</PhobosMission_AskTime>
+  <PhobosMission_SumThere>There, {DISTANCE}</PhobosMission_SumThere>
+  <PhobosMission_SumOver>Over the place, {TIME}</PhobosMission_SumOver>
+  <PhobosMission_SumOverTip>An hour of flight passes in about {SECONDS} seconds at normal speed. With fuel to spare it stays longer.</PhobosMission_SumOverTip>
+  <PhobosMission_SumHome>Home, {DISTANCE}, and some in hand</PhobosMission_SumHome>
+  <PhobosMission_SumHomeTip>The {VEHICLE} turns for home when its fuel is down to this. It is a little more than the way takes, so there is time to land.</PhobosMission_SumHomeTip>
+  <PhobosMission_SumLeft>Left over, of {ABOARD} aboard</PhobosMission_SumLeft>
+  <PhobosMission_SumShort>Short, with {ABOARD} aboard</PhobosMission_SumShort>
+  <PhobosMission_SumNone>The {VEHICLE} needs no fuel for this, or has no home to keep it for.</PhobosMission_SumNone>
+  <PhobosMission_AskShort>The {VEHICLE} is {SHORT} fuel short of {TIME} there. Choose less time, or fill it up.</PhobosMission_AskShort>
+  <PhobosMission_AskGo>Send the {VEHICLE}</PhobosMission_AskGo>
+  <PhobosMission_MsgPickPoint>Pick the point the {VEHICLE} circles.</PhobosMission_MsgPickPoint>
+  <PhobosMission_MsgOverMiddle>The {VEHICLE} is over the edge, and goes on to circle the middle. Press Circle here to send it to another point.</PhobosMission_MsgOverMiddle>
+  <PhobosMission_RefuseGone>The {VEHICLE} is no longer where it could set out from.</PhobosMission_RefuseGone>
   <PhobosMission_RefuseEmpty>There is nothing there to fly a mission over. Choose a place, or have an aircraft hold station over open ground.</PhobosMission_RefuseEmpty>
   <PhobosMission_RefuseLayer>{PLACE} is out of reach from here.</PhobosMission_RefuseLayer>
   <PhobosMission_RefuseCooldown>{PLACE} is watching for you after the last time. Wait before you go back.</PhobosMission_RefuseCooldown>
   <PhobosMission_RefusePlace>An aircraft cannot come in over {PLACE}.</PhobosMission_RefusePlace>
   <PhobosMission_RefuseFuel>The {VEHICLE} needs {NEEDED} fuel to get there, work a while and come home. It has {ABOARD}.</PhobosMission_RefuseFuel>
+  <PhobosMission_RefuseFuelOneWay>The {VEHICLE} has the fuel to get there, but not to come home. It needs {NEEDED} for both, and has {ABOARD}.</PhobosMission_RefuseFuelOneWay>
   <PhobosMission_MsgSent>The {VEHICLE} is on its way.</PhobosMission_MsgSent>
   <PhobosMission_MsgTaxi>The {VEHICLE} is taxiing to a strip, and sets out on its mission from there.</PhobosMission_MsgTaxi>
   <PhobosMission_MsgTaxiStopped>The {VEHICLE} was stopped before it reached its strip, so its mission is called off.</PhobosMission_MsgTaxiStopped>

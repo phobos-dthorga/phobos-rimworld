@@ -99,6 +99,10 @@ public sealed class KitGlobeMark
     /// <summary>What the selected-mark object shows for it: inspect text and buttons.</summary>
     public IKitGlobeSelection? Selection;
 
+    /// <summary>Only to be read (Framework 0.922.0): a click on it goes to what lies under it, so words beside a line never take a click meant for a
+    /// place while one is being picked.</summary>
+    public bool ReadOnly;
+
     public KitGlobeMark(object key, Vector3 at, PlanetTile tile)
     {
         Key = key;

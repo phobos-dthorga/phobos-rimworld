@@ -4,6 +4,32 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.922.0] - 2026-12-28 - Draft
+
+Sending an aircraft to work over another place: slice ar-s3 (AR28 to AR34; docs/development/aircraft-attack-runs.md; test rows 3210 to 3214), on the owner's go of 28 Dec 2026. The
+words, the hours and the look of the lines are the agent's, for the owner to revise. No setting is added.
+
+### Added
+
+- **See how far your aircraft can go before you send it.** While you pick a place for Fly a mission..., three lines stand round it on the world map: it can work there and come home,
+  it can only get there and home, or it gets there and never comes back. Point at a place to see the fuel it takes.
+- **Choose how long it keeps fuel for over the place**: 1, 2, 4 or 8 hours. The window adds up the fuel there, over the place and home, and what is left.
+- **Pick the point it circles** when the place is already open, such as a camp of yours or a site your caravan is at.
+
+### Changed
+
+- **An aircraft over another place finishes the attack run it has nearly flown** before it goes home on low fuel, and begins no other.
+- **A place your aircraft could reach and never come home from is refused**, and the words say so.
+
+### For modders
+
+- Dialog_PhobosOrder is a small order window for anything with a few answers and a sum: rows of figures, warnings, Go and Cancel. KitGlobe.Loop draws a whole, dashed or dotted line round
+  a point of the world map. Both are on trial; docs/modding/ui-kit.md has them.
+
+### Save compatibility
+
+- Safe to update mid-game. An aircraft away on a mission carries on, over the middle of its place.
+
 ## [0.921.0] - 2026-12-28 - Draft
 
 An aircraft too heavy to hover asks how it should come down, fuel can be dumped in flight, and the shared parts of a jet's lift system and hot exhaust: slice f35-s2.1 of the F-35B's

@@ -16,24 +16,32 @@ namespace Phobos.VehicleSystems;
 // another place, circling there with its guns free, until it is called home, its fuel says so or its guns are empty.
 
 /// <summary>
-/// Arriving over another place on a mission: its map opened as walking in would open it, the aircraft flying in over the edge to circle its middle.
+/// Arriving over another place on a mission: its map opened as walking in would open it, the aircraft flying in over the edge to circle its middle, or
+/// the point the player picked where the map was open already (Framework 0.922.0).
 /// A town whose map this opens is attacked by it, enemy or not, exactly as by Vehicle Framework's own attack, whose words and consequences these are.
 /// </summary>
 public class ArrivalAction_PhobosMission : ArrivalAction_AttackSettlement
 {
+    /// <summary>The point of the place it circles; none for the middle.</summary>
+    IntVec3 point = IntVec3.Invalid;
+
     public ArrivalAction_PhobosMission()
     {
     }
 
-    public ArrivalAction_PhobosMission(VehiclePawn vehicle) : base(vehicle, AerialVehicleArrivalModeDefOf.CenterDrop)
+    public ArrivalAction_PhobosMission(VehiclePawn vehicle, IntVec3 point) : base(vehicle, AerialVehicleArrivalModeDefOf.CenterDrop) => this.point = point;
+
+    public override void ExposeData()
     {
+        base.ExposeData();
+        Scribe_Values.Look(ref point, "phobosPoint", IntVec3.Invalid);
     }
 
     protected override void MapLoaded(Map map, bool generatedMap)
     {
         // A map already open was attacked, or not, when it was opened; a site is no town.
         if (generatedMap && map.Parent is Settlement) base.MapLoaded(map, generatedMap);
-        vehicle.GetComp<CompPhobosFlight>()?.ArriveOnMission(map);
+        vehicle.GetComp<CompPhobosFlight>()?.ArriveOnMission(map, point, generatedMap);
     }
 }
 
@@ -65,39 +73,8 @@ public static class Missions
     public static double WorldBurn(VehiclePawn vehicle, double tiles) =>
         vehicle.CompVehicleLauncher is { } launcher ? launcher.FuelNeededToLaunchAtDist((float)BingoRule.Hold.Tiles(tiles)) : 0;
 
-    /// <summary>
-    /// Sends it to another place, from a map or from its flight across the world, <paramref name="send"/> being whichever launch it has. A place
-    /// whose map is not open yet is asked about first, each time (the owner's card of 23 Dec 2026).
-    /// </summary>
-    public static bool OrderAway(VehiclePawn vehicle, WorldObject? target, PlanetTile from, Action<TargetData<GlobalTargetInfo>, IArrivalAction> send)
-    {
-        if (vehicle.GetComp<CompPhobosFlight>() is not { } flight) return false;
-        NamedArgument who = vehicle.LabelShort.Named("VEHICLE");
-        string? refused = PlaceRefusal(vehicle, target, from) ?? flight.MissionFuelRefusal(from, target!.Tile);
-        if (refused != null)
-        {
-            Messages.Message(refused, MessageTypeDefOf.RejectInput, historical: false);
-            return false;
-        }
-        var place = (MapParent)target!;
-        void Go()
-        {
-            if (flight.MissionNeedsTaxi) flight.TaxiForMission(IntVec3.Invalid, place);
-            else SetOut(vehicle, place, from, send);
-        }
-        if (place.HasMap) Go();
-        else
-        {
-            string ask = MakesEnemyOf(place) is { } faction
-                ? "PhobosMission_AskOpenFriendly".Translate(who, place.LabelCap.Named("PLACE"), faction.NameColored.Named("FACTION")).Resolve()
-                : "PhobosMission_AskOpen".Translate(who, place.LabelCap.Named("PLACE")).Resolve();
-            Find.WindowStack.Add(new Dialog_MessageBox(ask, "PhobosMission_AskOpenGo".Translate().Resolve(), Go, "CancelButton".Translate().Resolve()));
-        }
-        return true;
-    }
-
     /// <summary>Sets off for another place, asked about already. Looked at once more, since it may have taxied first; whatever stops it is said.</summary>
-    internal static void SetOut(VehiclePawn vehicle, MapParent? place, PlanetTile from, Action<TargetData<GlobalTargetInfo>, IArrivalAction> send)
+    internal static void SetOut(VehiclePawn vehicle, MapParent? place, PlanetTile from, IntVec3 point, Action<TargetData<GlobalTargetInfo>, IArrivalAction> send)
     {
         if ((PlaceRefusal(vehicle, place, from) ?? vehicle.GetComp<CompPhobosFlight>()?.MissionFuelRefusal(from, place!.Tile)) is { } refused)
         {
@@ -106,9 +83,16 @@ public static class Missions
         }
         var data = new TargetData<GlobalTargetInfo>();
         data.targets.Add(new GlobalTargetInfo(place!.Tile));
-        send(data, new ArrivalAction_PhobosMission(vehicle));
+        send(data, new ArrivalAction_PhobosMission(vehicle, point));
         if (!Seen.On) return;
         if (Seen.Wants("aircraft.mission", vehicle, "sent")) Seen.Note("aircraft.mission", vehicle, place.LabelCap, "sent");
+        if (vehicle.GetComp<CompPhobosFlight>() is { } flight && flight.SortieFuel(from, place.Tile, flight.SortieHours) is { } sum && Seen.Wants("aircraft.sortie-sum", vehicle))
+        {
+            Seen.Note("aircraft.sortie-sum", vehicle, place.LabelCap, values: new List<KeyValuePair<string, double>>
+            {
+                new("hours", flight.SortieHours), new("there", sum.There), new("over", sum.Over), new("home", sum.Home), new("aboard", sum.Aboard), new("left", sum.Left),
+            });
+        }
         if (MakesEnemyOf(place) != null && Seen.Wants("aircraft.mission", vehicle, "not an enemy")) Seen.Note("aircraft.mission", vehicle, place.LabelCap, "not an enemy");
     }
 
@@ -118,7 +102,14 @@ public static class Missions
         if ((PlaceRefusal(vehicle, target, from) ?? vehicle.GetComp<CompPhobosFlight>()?.MissionFuelRefusal(from, target!.Tile)) is { } refused) return refused;
         var place = (MapParent)target!;
         NamedArgument where = place.LabelCap.Named("PLACE");
-        return MakesEnemyOf(place) is { } faction ? "PhobosMission_PickFriendly".Translate(where, faction.NameColored.Named("FACTION")).Resolve()
+        string label = MakesEnemyOf(place) is { } faction ? "PhobosMission_PickFriendly".Translate(where, faction.NameColored.Named("FACTION")).Resolve()
             : "PhobosMission_PickGood".Translate(where).Resolve();
+        if (vehicle.GetComp<CompPhobosFlight>() is not { } flight || flight.SortieFuel(from, place.Tile, flight.SortieHours) is not { } sum) return label;
+        // The sum for the time last chosen (AR29); where that falls short a shorter one still does, or it would have been refused above.
+        NamedArgument there = Mathf.CeilToInt((float)sum.There).Named("THERE"), over = Mathf.CeilToInt((float)sum.Over).Named("OVER"),
+            home = Mathf.CeilToInt((float)sum.Home).Named("HOME"), time = Sorties.HoursText(flight.SortieHours).Named("TIME");
+        return label + "\n" + (sum.Enough
+            ? "PhobosMission_PickSum".Translate(there, over, time, home, Mathf.FloorToInt((float)sum.Left).Named("LEFT")).Resolve()
+            : "PhobosMission_PickSumShort".Translate(there, over, time, home, Mathf.CeilToInt((float)-sum.Left).Named("SHORT")).Resolve());
     }
 }

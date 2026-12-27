@@ -4,7 +4,8 @@
 ([what was built and what differs](#what-ao-s1-built)). `ao-s2` is built (Framework 0.892.0): Fly a
 mission, here and across the world, AO1 and AO6 ([its section](#what-ao-s2-built)). `ao-s3` is built (Framework 0.893.0): Taxi
 to the start, AO2 ([its section](#what-ao-s3-built)). The owner's three mission answers are built (Framework 0.897.0:
-[what they changed](#the-mission-answers)). No question is open.
+[what they changed](#the-mission-answers)). No question is open. Since Framework 0.922.0 a mission over another place shows its reach, asks how long to keep fuel for
+and circles a point you pick ([attack runs and sorties](../aircraft-attack-runs.md#what-ar-s3-built-and-how-it-differs-from-the-design)).
 
 ## The owner's choices (9 Dec 2026, by card in the Companion)
 

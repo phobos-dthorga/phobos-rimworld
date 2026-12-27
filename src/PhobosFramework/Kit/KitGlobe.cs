@@ -6,6 +6,9 @@ using Verse;
 
 namespace Phobos.Framework.Kit;
 
+/// <summary>How a <see cref="KitGlobe.Loop"/> is drawn: three patterns told apart without their colours (Framework 0.922.0).</summary>
+public enum KitLinePattern { Whole, Dashed, Dotted }
+
 /// <summary>
 /// The world map kit (GAT1 and GAT2 in docs/development/frameworks-to-gather-2026-12-06.md; the owner's card of 6 Dec 2026): one way to
 /// draw on the globe (arcs, rings, lines from a home, blips, rough patches, labels and hover cards) and one way to go there (a click on a
@@ -90,6 +93,41 @@ public static class KitGlobe
             GenDraw.DrawWorldLineBetween(edge, next, material, width);
             edge = next;
         }
+    }
+
+    /// <summary>How many pieces a <see cref="Loop"/> is cut into (authored): both patterns come out even in it.</summary>
+    public const int LoopPieces = 150;
+
+    /// <summary>
+    /// A closed line round a place whose distance differs with the way you look (Framework 0.922.0; an aircraft's reach where home is not where it
+    /// stands, AR29 in docs/development/aircraft-attack-runs.md), in one of three patterns so several can be told apart without their colours.
+    /// <paramref name="radiansAt"/> gives the distance for a bearing, both in radians, the bearing measured from the way to <paramref name="towards"/>;
+    /// a piece whose distance is 0, or half way round the planet, is left out. Drawn at once, as <see cref="Ring"/> is.
+    /// </summary>
+    public static void Loop(Vector3 centre, Vector3 towards, System.Func<double, double> radiansAt, Material material, float width, KitLinePattern pattern)
+    {
+        (int length, int drawn) = pattern switch { KitLinePattern.Dashed => (5, 3), KitLinePattern.Dotted => (3, 1), _ => (1, 1) };
+        double before = radiansAt(0);
+        Vector3 edge = PointFrom(centre, towards, 0, before);
+        for (int i = 0; i < LoopPieces; i++)
+        {
+            double bearing = 2 * System.Math.PI * (i + 1) / LoopPieces, distance = radiansAt(bearing);
+            Vector3 next = PointFrom(centre, towards, bearing, distance);
+            if (i % length < drawn && Drawn(before) && Drawn(distance)) GenDraw.DrawWorldLineBetween(edge, next, material, width);
+            (edge, before) = (next, distance);
+        }
+    }
+
+    static bool Drawn(double radians) => radians is > 0 and < System.Math.PI;
+
+    /// <summary>The point so far from another over the ground (radians), on a bearing measured from the way to <paramref name="towards"/>, or from north
+    /// when that is the same place; <see cref="Lift"/> above the globe.</summary>
+    public static Vector3 PointFrom(Vector3 centre, Vector3 towards, double bearing, double radians)
+    {
+        Vector3 up = centre.normalized, across = Vector3.Cross(up, towards.normalized);
+        if (across.sqrMagnitude < 1e-8f) across = Vector3.Cross(up, Mathf.Abs(up.y) < 0.9f ? Vector3.up : Vector3.right);
+        Vector3 there = Quaternion.AngleAxis((float)radians * Mathf.Rad2Deg, across.normalized) * up;
+        return Quaternion.AngleAxis((float)bearing * Mathf.Rad2Deg, up) * there * (centre.magnitude + Lift);
     }
 
     /// <summary>

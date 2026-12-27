@@ -592,6 +592,34 @@
    "slices": [
     "f35-s8"
    ]
+  },
+  {
+   "id": "ar-over-hours",
+   "question": "Sending an aircraft to work over another place: which times may you choose for the fuel it keeps?",
+   "options": [
+    {
+     "id": "hours",
+     "label": "1, 2, 4 or 8 hours",
+     "detail": "In the game now, 2 at first. An hour of the game is 42 seconds of flight, about ten attack runs"
+    },
+    {
+     "id": "longer",
+     "label": "2, 6, 12 or 24 hours",
+     "detail": "Longer stays, which only an aircraft with big tanks or one refuelled in the air can use"
+    },
+    {
+     "id": "runs",
+     "label": "By attack runs instead",
+     "detail": "You choose 1, 3, 6 or 12 runs, and it works out the fuel. Nothing then says how long it can wait for a target"
+    }
+   ],
+   "lean": "hours",
+   "why": "The design said 5 to 40 minutes, which is only 3 to 28 seconds of flight, less than one run at the short end. Hours are what the rest of the game counts in",
+   "from": "docs/development/aircraft-attack-runs.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "ar-s3"
+   ]
   }
  ]
 }

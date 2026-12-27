@@ -106,7 +106,7 @@ public static class AircraftOrderGizmos
             defaultLabel = "PhobosMission_Gizmo".Translate(),
             defaultDesc = "PhobosMission_GizmoDesc".Translate(who),
             icon = Icon("FlyMission"),
-            action = () => PickPlace(vehicle, FlightPlace.TileUnder(inFlight), inFlight.Launch),
+            action = () => Sorties.PickPlace(vehicle, Icon("FlyMission"), inFlight.Launch),
         };
     }
 
@@ -123,18 +123,11 @@ public static class AircraftOrderGizmos
             {
                 new("PhobosMission_Here".Translate().Resolve(),
                     () => Find.Targeter.BeginTargeting(new TargetingParameters { canTargetLocations = true, canTargetPawns = false, canTargetBuildings = false }, target => flight.FlyMissionHere(target.Cell))),
-                new("PhobosMission_Away".Translate().Resolve(), () => PickPlace(vehicle, vehicle.Map.Tile, vehicle.CompVehicleLauncher.Launch)),
+                new("PhobosMission_Away".Translate().Resolve(), () => Sorties.PickPlace(vehicle, Icon("FlyMission"), vehicle.CompVehicleLauncher.Launch)),
             })),
         };
         if (flight.MissionRefusal() is { } refused) mission.Disable(refused);
         return mission;
-    }
-
-    static void PickPlace(VehiclePawn vehicle, PlanetTile from, Action<TargetData<GlobalTargetInfo>, IArrivalAction> send)
-    {
-        CameraJumper.TryJump(CameraJumper.GetWorldTarget(new GlobalTargetInfo(from)));
-        Find.WorldTargeter.BeginTargeting(target => Missions.OrderAway(vehicle, target.WorldObject, from, send), canTargetTiles: true, mouseAttachment: Icon("FlyMission"),
-            extraLabelGetter: target => target.IsValid ? Missions.PickLabel(vehicle, target.WorldObject, from) : null);
     }
 
     /// <summary>The come home dry switch, on an aircraft that carries a weapon that can run dry.</summary>

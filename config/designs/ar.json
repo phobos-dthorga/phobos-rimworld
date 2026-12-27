@@ -52,18 +52,21 @@
       "state": "firm",
       "touches": [
         "src/PhobosFramework.Vehicles/Flight/",
-        "src/PhobosFramework.Vehicles/World/",
+        "src/PhobosFramework.Vehicles/Rules/SortieRule.cs",
+        "src/PhobosFramework/Kit/",
         "record: docs/development/aircraft-attack-runs.md",
         "record: docs/development/archive/aircraft-orders.md"
       ],
-      "go": "waits",
+      "go": {"date": "2026-12-28", "words": "I want you to go through, `ar-s2`, towards, `ar-s4`, sequentially, if need be. One after the other"},
       "after": [
         "ar-s1",
         "ao-s2"
       ],
       "rows": [
         "AR28-AR34"
-      ]
+      ],
+      "tests": ["3210", "3211", "3212", "3213", "3214"],
+      "built": [{"mod": "PhobosFramework", "version": "0.922.0"}]
     },
     {
       "id": "ar-s4",

@@ -598,6 +598,12 @@ public partial class CompPhobosFlight
     void PassFlown(AttackRun r)
     {
         r.passes++;
+        if (MissionOver)
+        {
+            // That was the last one its fuel allowed (Framework 0.922.0, AR32).
+            EndRun(RunEnd.Bingo);
+            return;
+        }
         RunWeapon? weapon = AttackRunWeapons.Find(this, r.weaponKey);
         if (!runAgain || weapon == null || weapon.Refusal() != null)
         {

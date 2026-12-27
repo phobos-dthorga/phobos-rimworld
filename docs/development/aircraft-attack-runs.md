@@ -1,6 +1,6 @@
 # Attack runs and sorties, for any aircraft of ours (23 Dec 2026)
 
-**Status (28 Dec 2026):** slice `ar-s1` is built (Framework 0.876.0, Vehicles 0.173.0): the run kit and the gun line, AR1 to AR19 ([what was built and what differs](#what-ar-s1-built-and-how-it-differs-from-the-design)). **`ar-s5` is built** (Framework 0.879.0 and 0.879.1, Vehicles 0.174.0 and 0.175.0, Patches 0.67.0): the Osprey's belly minigun flies the gun line, so does a fixed .50 nose gun as a new upgrade, guns are filled by many hands, and the drop pass is laid on the same placer ([what was built](#what-ar-s5-built-and-how-it-differs-from-the-design)). **`ar-s2` is built** (Framework 0.919.0): rockets, plain bombs, fire bombs, cluster bombs, guided bombs and missiles at a radar, AR20 to AR25, flown with test loads until an aircraft carries its own ([what was built](#what-ar-s2-built-and-how-it-differs-from-the-design)). AR26 to AR40 and AR43 to AR46 are designed, not built. **The owner answered its six cards the same day** ([the answers](#open-questions-as-cards)). This is tracker row MV10 (attack runs, damage and fire on a
+**Status (28 Dec 2026):** slice `ar-s1` is built (Framework 0.876.0, Vehicles 0.173.0): the run kit and the gun line, AR1 to AR19 ([what was built and what differs](#what-ar-s1-built-and-how-it-differs-from-the-design)). **`ar-s5` is built** (Framework 0.879.0 and 0.879.1, Vehicles 0.174.0 and 0.175.0, Patches 0.67.0): the Osprey's belly minigun flies the gun line, so does a fixed .50 nose gun as a new upgrade, guns are filled by many hands, and the drop pass is laid on the same placer ([what was built](#what-ar-s5-built-and-how-it-differs-from-the-design)). **`ar-s2` is built** (Framework 0.919.0): rockets, plain bombs, fire bombs, cluster bombs, guided bombs and missiles at a radar, AR20 to AR25, flown with test loads until an aircraft carries its own ([what was built](#what-ar-s2-built-and-how-it-differs-from-the-design)). **`ar-s3` is built** (Framework 0.922.0): the sortie, with its reach drawn on the world map, the fuel for the time over the place chosen before she goes, and the point she circles picked where the place is open, AR28 to AR34 ([what was built](#what-ar-s3-built-and-how-it-differs-from-the-design)). AR26, AR27, AR35 to AR40 and AR43 to AR46 are designed, not built. **The owner answered its six cards the same day** ([the answers](#open-questions-as-cards)). This is tracker row MV10 (attack runs, damage and fire on a
 shoot-down, an emergency landing, wobble), designed as a shared kit in D'thorga Framework. Its slices are in `config/designs/ar.json`, and what is
 still open is a card on the Decisions page (`ar-` ids). Its first user is [the F-35B](vehicle-f35b.md).
 
@@ -307,7 +307,7 @@ In `config/designs/ar.json`; each is its own session.
 | --- | --- | --- |
 | `ar-s1` | **Built** (Framework 0.876.0). The run kit: placer, preview, join (from beyond the edge too), firing limits, pull-out, fuel phase, the gun line, kinds as Defs (AR1 to AR19) | - |
 | `ar-s2` | **Built** (Framework 0.919.0). Things that are released: rockets, plain bombs, incendiaries, cluster bombs, guided bombs, missiles at the ground (AR20 to AR25), against a small store interface the jet's stores then fill | `ar-s1` |
-| `ar-s3` | The sortie: reach rings, time over the target, over the target, going home (AR28 to AR34) | `ar-s1`, `ao-s2` |
+| `ar-s3` | **Built** (Framework 0.922.0). The sortie: reach rings, time over the target, over the target, going home (AR28 to AR34) | `ar-s1`, `ao-s2` |
 | `ar-s4` | Being shot at over a map: disable before destroy, the emergency landing, fire, wobble, behind its setting, which starts on; players told first (AR35 to AR40, AR45) | `ar-s1` |
 | `ar-s5` | **Built** (Framework 0.879.0 and 0.879.1). Rearming guns by many hands; the Osprey's belly gun on the gun line, then her fixed nose gun; the drop pass on the new placer (AR41, AR42) | `ar-s1` |
 | `ar-s6` | Sketch: side guns in a circle, the dive, other authors' aircraft, and the kinds the jet leaves: rockets on the Osprey, incendiaries and cluster bombs on the C-27J (AR26, AR27, AR43, AR46) | `ar-s2` |
@@ -475,6 +475,35 @@ transmitter four times a second. The placer lays its picture again when the cell
 
 **What it leaves**: the radar buildings above; pictures for the unexploded bomblet and for each real store, with the aircraft that first carries it; a target light
 a person can carry (the designator AR24 names), which needs an item, its research and who sells it.
+
+## What ar-s3 built, and how it differs from the design
+
+Slice `ar-s3` (Framework 0.922.0; the owner's go of 28 Dec 2026, the same words as `ar-s2`'s). **Not seen**: none of it was watched in the running game by
+the agent; the order window was drawn by the preview tool and looked at. Test rows 3210 to 3214.
+
+| Row | What was built | What differs, or was simplified [A] |
+| --- | --- | --- |
+| AR28 | A place whose map is open: the view goes there, the player picks the point she circles, and the view comes back; closing the picking sends nothing. A place with no map: one window says that arriving opens it, every time, with **Send the ...** and **Cancel**. The map she is over already is a mission here | **Over a place that opens she circles the middle**, since nobody can point at what is not there yet; a message on arrival says so, and how to choose another point |
+| AR29 | Three lines round her while a place is picked: whole for "work there for so long, and home", dashed for "there and home", dotted for "one way". Pointing at a place gives the sum | **They are not circles where home is somewhere else**: every point of a line has the same way out and home together, so it is drawn out towards home. A place between the outer two is refused with its own words: she could get there and never come back |
+| AR30 | The time over the place: 1, 2, 4 or 8 hours of the game, 2 at first, kept for each aircraft. The window shows the fuel there, over the place, home and left, and greys a time the fuel does not allow | **Hours, not 5 to 40 minutes**: an hour of the game is 42 seconds of flight, and 5 minutes would be 3 seconds, less than one run. Card `ar-over-hours`. The time is **what she keeps fuel for at least**, not when she leaves: with fuel to spare she stays (AR32 names three reasons to go home, and the clock is none of them) |
+| AR31 | Nothing new was needed: over the place she takes every order she takes at home (AO1, AO6) | - |
+| AR32 | At the fuel for the way home, a pass that has something left to fire is flown out if the rest of it takes no more than half of the minute of flight she keeps in hand; no other pass is begun | "Marked as her main weapons" waits for an aircraft with more than guns (the jet's stores): **Come home dry** still means every gun empty |
+| AR33 | Nothing new was needed: the map closes by the game's rule, and a town's own people lost on its map are counted against that town by `TownLosses` (0.802.0), whoever killed them | What is destroyed there (guns, stores of food) goes with the map; a town keeps no list of its buildings |
+| AR34 | Not built, as designed | - |
+
+**One sum for the lines and the refusal** (`SortieRule`, game-free, with tests): a line is the farthest place whose sum still comes out, found by halving, so the
+two cannot disagree. A result note checks that they agree at every place picked.
+
+**The order window is the Framework's, for any order** (`Dialog_PhobosOrder`): a question with a few answers, what each comes to, and Go or Cancel.
+
+**The screen's seven lines** (the shared rule, `designs.md`): its parts are named as they happen (there, over the place, home); no colour stands alone (each line has its own
+pattern and words, and the last figure says "left over" or "short"); every figure has its unit; the last line of the sum says the whole; one name for each thing on the
+map, the window and the guide; Enter sends her and Esc closes it, as in the game's own windows, and Cancel is a button; there is no empty state, since the window opens
+only for a place that may be ordered.
+
+**Its cost**: while a place is picked, the reach is worked out twice a second and 450 short lines are drawn a frame at most; nothing at any other time. **Not measured.**
+
+**What it leaves**: marking which weapons bring her home when spent, with the jet's stores (`f35-s3`).
 
 ## What a next game would need
 
