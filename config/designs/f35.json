@@ -80,7 +80,9 @@
         {
           "id": "f35-s2.3",
           "name": "Two researches, and a research that goes faster with one to study",
-          "rows": ["JK21"]
+          "rows": ["JK21"],
+          "tests": ["3229"],
+          "built": [{"mod": "PhobosFramework", "version": "0.927.0"}]
         },
         {
           "id": "f35-s2.4",

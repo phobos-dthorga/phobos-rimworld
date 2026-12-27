@@ -1,6 +1,6 @@
 # Keeping the F-35B: her ground, her upkeep, her pilot and her wreck (23 Dec 2026)
 
-**Status (28 Dec 2026):** designed 23 Dec 2026, rows JK1 to JK23. Buying an aircraft whole (JK19, JK23) is built in D'thorga Framework 0.925.0 for any aircraft; the rest is not built. A part of [the F-35B's record](vehicle-f35b.md); its slices are
+**Status (28 Dec 2026):** designed 23 Dec 2026, rows JK1 to JK23. Buying an aircraft whole (JK19, JK23) is built in D'thorga Framework 0.925.0 for any aircraft, and a research that goes faster with one to study (JK21) in 0.927.0 for any project; the rest is not built. A part of [the F-35B's record](vehicle-f35b.md); its slices are
 `f35-s2` (getting one: JK19, JK21, JK23), `f35-s5` (her helmet display: JK15), `f35-s8` (JK1 to JK9), `f35-s9` (JK10 to JK14, JK16, JK17), `f35-s10` (her
 colours: JK20) and `f35-s11` (fuel in the air) in `config/designs/f35.json`.
 
@@ -139,8 +139,11 @@ The window opened from the comms console, against the shared rule's seven lines:
   her, and making her spares. **The second, to build one**: `PhobosResearch_F35BBuild`, 12,000, after the first. It allows her shell and parts at
   home, by role, as our other aircraft are built. **It can be done alone, and goes faster with one to study** [O, card `f35-build-unlock`,
   23 Dec 2026, as the agent leaned]: half as fast again while we own a jet or hold a wreck of one, ours or theirs, never more for
-  having several [A: the figure]. The research's page says whether it is being helped, and by which. **Not checked in code**: how a single
-  project's speed is changed.
+  having several [A: the figure]. The research's page says whether it is being helped, and by which. **Built (Framework 0.927.0) for any project**
+  (`ResearchStudyExtension`); her two researches come with her own Defs. How, read in the code: all research at a bench goes through one method of the game
+  (`ResearchManager.ResearchPerformed`), so what it is given is multiplied for that project alone. One of ours counts wherever it is, on a map, in a
+  caravan, in tow or in flight; a wreck counts at a home of ours [A]. Looked up once an hour, and as the research window opens. What a computer adds
+  is not changed [A].
 - **JK22. A seller's hold** [A, later, in sketch `f35-s12`]: real F-35s are sold only to trusted allies, with the seller keeping hold of spares and software
   [C]. A seller who falls out with us may stop selling spares, a lever in diplomacy
   ([client states, wars and diplomacy](client-states-wars-diplomacy.md)); spares made at home, after the first research, are the way out of it.

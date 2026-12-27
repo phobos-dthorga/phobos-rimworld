@@ -938,6 +938,30 @@ words live in XML: translators can override them, and other mods can add kinds. 
 - To show the tab on a thing of your own, add `Phobos.Framework.Interface.ITab_PhobosLogbook` to its `inspectorTabs`; it shows only
   where a comp's `Logbook` is not null.
 
+## Research that goes faster with one to study
+
+Put `ResearchStudyExtension` on a project and it goes faster while the colony has one of the things you name (Framework 0.927.0). One is enough, and more give nothing
+more. The project's page says whether it is helped now, and by which.
+
+```xml
+<modExtensions>
+  <li Class="Phobos.Framework.Research.ResearchStudyExtension">
+    <things><li>MyMod_MyAircraft</li></things>
+    <wrecks><li>MyMod_MyAircraft_Blueprint</li></wrecks>
+    <faster>1.5</faster>
+  </li>
+</modExtensions>
+```
+
+| Field | What it does (default) |
+| --- | --- |
+| `things` | Kinds the colony must own, on any of its maps. A vehicle counts in a caravan, in tow, inside another or in flight too |
+| `wrecks` | What one leaves when destroyed: one at a home of the colony's will do, whoever's it was. For a vehicle, its build Def |
+| `faster` | How many times as fast it goes (1.5). Never below 1 |
+
+- **Research at a bench is what goes faster**, a laboratory aboard a vehicle included. Points given another way, such as a computer's, are not changed.
+- A kind that lives somewhere of your own, off every map, adds a look to `ResearchStudy.Elsewhere`.
+
 ## Research that replaces older research
 
 When your research project takes over what an older project gave (yours makes medicine, so it replaces the game's Medicine production),

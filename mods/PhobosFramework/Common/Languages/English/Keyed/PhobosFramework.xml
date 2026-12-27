@@ -426,6 +426,11 @@
 
   <PhobosFramework_ResearchGranted>Your engineers and doctors wrote up what the colony already knows: {COUNT} research projects are complete.</PhobosFramework_ResearchGranted>
 
+  <!-- A research that goes faster with one to study (Framework 0.927.0). -->
+  <PhobosResearchStudy_None>Something to study: with one {THING} of your own, or the wreck of one at your home, this goes {PERCENT} faster. You have neither yet.</PhobosResearchStudy_None>
+  <PhobosResearchStudy_Have>Something to study: this goes {PERCENT} faster while you have your {WHICH}.</PhobosResearchStudy_Have>
+  <PhobosResearchStudy_Wreck>Something to study: this goes {PERCENT} faster while the wreck at your home is there to look over ({WHICH}).</PhobosResearchStudy_Wreck>
+
   <!-- History graphs (Framework 0.83.1): what shows where the pointer rests on a graph. -->
   <PhobosFramework_GraphHour>Hour</PhobosFramework_GraphHour>
   <PhobosFramework_GraphValue>{VALUE} {UNIT}</PhobosFramework_GraphValue>

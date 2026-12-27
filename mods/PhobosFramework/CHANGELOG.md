@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.927.0] - 2026-12-28 - Draft
+
+A research can go faster while the colony has one of the things to study: slice f35-s2.3 of the F-35B's design (docs/development/vehicle-f35b-keeping.md, JK21; test row 3229). No project uses it
+yet: the first is the one that lets the colony build an F-35B, which comes with her. No setting is added, removed or given a new default.
+
+### For modders
+
+- ResearchStudyExtension on a ResearchProjectDef makes it go faster while the colony owns one of the things you name, or has its wreck at home. The project's page says whether it is helped, and
+  by which.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing is saved.
+
 ## [0.925.0] - 2026-12-28 - Draft
 
 An aircraft can be bought whole and flown in by its seller: slice f35-s2.2 of the F-35B's design (docs/development/vehicle-f35b-keeping.md, JK19 and JK23; test rows 3226 to 3228).

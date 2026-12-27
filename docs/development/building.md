@@ -133,7 +133,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFactory` | 14 | 0 | 0 | 0 |
 | `PhobosFactory.Hygiene` | 4 | 0 | 0 | 0 |
 | `PhobosFarming` | 8 | 0 | 0 | 0 |
-| `PhobosFramework` | 69 | 12 | 1 | 0 |
+| `PhobosFramework` | 71 | 12 | 1 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
 | `PhobosFramework.Vehicles` | 145 | 23 | 1 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
@@ -161,7 +161,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 5 | 0 | 0 | 0 |
 
-339 patched methods named in attributes, 56 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+341 patched methods named in attributes, 56 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -212,7 +212,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework</code>: 69 patched methods, 12 by name</summary>
+<details><summary><code>PhobosFramework</code>: 71 patched methods, 12 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework/`) |
 | --- | --- | --- |
@@ -254,6 +254,7 @@ Every HarmonyPatch attribute was read.
 | `LordManager.RemoveLord` | prefix | `WorldMap/ColonyHarms.cs` |
 | `MainMenuDrawer.MainMenuOnGUI` | postfix | `Setup/Page_PhobosColonySetup.cs` |
 | `MainTabWindow_Architect.CacheDesPanels` | postfix | `UI/ArchitectSubTabs.cs` |
+| `MainTabWindow_Research.PreOpen` | postfix | `Research/ResearchStudy.cs` |
 | `Messages.Message` | prefix | `UI/HeldAfterLoad.cs` |
 | `MusicManagerPlay.ChooseNextSong` | prefix | `Sounds/SongChoiceGuard.cs` |
 | `Need_Outdoors.NeedInterval` | prefix | `Mood/Daylight.cs` |
@@ -271,6 +272,7 @@ Every HarmonyPatch attribute was read.
 | `RefuelWorkGiverUtility.CanRefuel` | postfix | `Upgrades/LauncherReadyPatches.cs` |
 | `RefuelWorkGiverUtility.FindBestFuel` | postfix | `Upgrades/LauncherReadyPatches.cs` |
 | `Region.DangerFor` | postfix | `Gases/BadAirPatches.cs` |
+| `ResearchManager.ResearchPerformed` | prefix | `Research/ResearchStudy.cs` |
 | `Scenario.GetFirstConfigPage` | postfix | `Setup/Page_PhobosColonySetup.cs` |
 | `Settlement.GetCaravanGizmos` | postfix | `Identity/IdentityPatches.cs` |
 | `Settlement_TraderTracker.TraderKind (getter)` | postfix | `Trade/TownShops.cs` |
