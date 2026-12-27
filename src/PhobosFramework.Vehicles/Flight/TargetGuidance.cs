@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Phobos.Framework.Emitters;
+using Phobos.Framework.Rules;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -8,7 +9,8 @@ namespace Phobos.VehicleSystems;
 
 /// <summary>
 /// What lights a target for a laser-guided bomb (AR24; Framework 0.919.0; docs/development/aircraft-attack-runs.md): an aircraft of the same side
-/// over the map, or a person, that carries a <see cref="PhobosTargetLightExtension"/>, near enough and with a clear line to it. Smoke on the
+/// over the map, or a person, that carries a <see cref="PhobosTargetLightExtension"/>, near enough and with a clear line to it; since Framework 0.940.0
+/// also an aircraft's camera that carries a light, unless it is kept on another place. Smoke on the
 /// target, a roof over it and heavy weather break the line; a person also needs to see it past walls. Asked while a run is laid, as a bomb leaves,
 /// and four times a second while one is falling.
 /// </summary>
@@ -31,25 +33,23 @@ public static class TargetLights
             why = "PhobosAttackRun_LightNone".Translate().Resolve();
             return false;
         }
-        WeatherManager weather = map.weatherManager;
-        if (weather.CurWeatherAccuracyMultiplier < LeastSight || weather.SnowRate >= HeaviestSnow)
+        StrikeUnseen hidden = StrikeSight.HiddenBy(map, cell);
+        if (hidden != StrikeUnseen.None)
         {
-            why = "PhobosAttackRun_LightWeather".Translate(weather.CurWeatherPerceived.label.Named("WEATHER")).Resolve();
+            why = (hidden == StrikeUnseen.Weather ? "PhobosAttackRun_LightWeather".Translate(map.weatherManager.CurWeatherPerceived.label.Named("WEATHER"))
+                : "PhobosAttackRun_LightSmoke".Translate()).Resolve();
             return false;
         }
-        if (cell.AnyGas(map, GasType.BlindSmoke) || SmokeScreens.Hides(map, cell))
-        {
-            why = "PhobosAttackRun_LightSmoke".Translate().Resolve();
-            return false;
-        }
-        bool any = false;
+        bool any = false, elsewhere = false;
         if (!cell.Roofed(map))
         {
             List<CompPhobosFlight> flights = FlightRegistry.Over(map);
             for (int i = 0; i < flights.Count; i++)
             {
-                float reach = flights[i].TargetLightCells;
-                if (reach <= 0f || flights[i].Vehicle.Faction != side) continue;
+                if (flights[i].Vehicle.Faction != side) continue;
+                float reach = flights[i].TargetLightCells(cell, out bool kept);
+                elsewhere |= kept;
+                if (reach <= 0f) continue;
                 any = true;
                 if (Near(flights[i].Pose.X - cell.x - 0.5, flights[i].Pose.Z - cell.z - 0.5, reach)) return true;
             }
@@ -64,7 +64,7 @@ public static class TargetLights
                 if (pawn.Position.InHorDistOf(cell, reach) && GenSight.LineOfSight(pawn.Position, cell, map, skipFirstCell: true)) return true;
             }
         }
-        why = (any ? "PhobosAttackRun_LightFar" : "PhobosAttackRun_LightNone").Translate().Resolve();
+        why = (elsewhere ? "PhobosAttackRun_LightElsewhere" : any ? "PhobosAttackRun_LightFar" : "PhobosAttackRun_LightNone").Translate().Resolve();
         return false;
     }
 

@@ -22,6 +22,8 @@ FUEL = (214, 170, 84)     # a pale amber: fuel
 STOP = (188, 74, 62)      # a muted red: stop
 GLASS = (52, 60, 70)      # a dark window
 WAVE = (120, 196, 220)    # a muted sky blue: a signal, as on the quiet switch
+PAPER = (222, 216, 200)   # a print's pale edge
+HILL = (104, 128, 92)     # the ground in it
 
 RECORD = """# {name}
 
@@ -38,6 +40,10 @@ WHAT = {
     'DumpFuelStop': "the button that stops it, the same wing with one amber drop under it, crossed by a muted red bar",
     'HeatWarning': "the switch of the heat warning (JS10), a round steel window of dark glass with an amber flame in it",
     'Listening': "the switch of the listening gear (JS11), a pair of steel headphones with a muted sky blue wave coming in between the cups",
+    'CameraSwitch': "the switch of the camera (JS9), a steel ball on a short mount with a round dark window in it",
+    'CameraKeep': "the button that keeps the camera on a place, the same ball between four muted sky blue corner marks",
+    'CameraFree': "the button that lets the camera go again, the same ball with a muted sky blue arrow under it pointing down",
+    'CameraPictures': "the switch of the pictures it takes over the world map, a pale print of a hill under an amber sun with the ball at its corner",
 }
 
 
@@ -111,7 +117,51 @@ def listening():
     return big
 
 
-ICONS = {'DumpFuel': dump, 'DumpFuelStop': dump_stop, 'HeatWarning': heat_warning, 'Listening': listening}
+def ball(d, x, y, r):
+    """The camera: a steel ball with its round window, looking a little to one side."""
+    shapes.disc(d, (x, y), r, STEEL)
+    shapes.disc(d, (x - r * 0.16, y + r * 0.2), r * 0.5, GLASS, lit=False)
+    s, gx, gy, g = shapes.SCALE, x - r * 0.34, y + r * 0.04, r * 0.14      # a glint on the glass
+    d.ellipse([v * s for v in (gx - g, gy - g, gx + g, gy + g)], fill=WAVE)
+
+
+def camera_switch():
+    big, d = shapes.canvas()
+    shapes.block(d, (38, 14, 90, 34), (112, 118, 126))
+    ball(d, 64, 72, 40)
+    return big
+
+
+def camera_keep():
+    big, d = shapes.canvas()
+    ball(d, 64, 64, 30)
+    for sx, sy in ((1, 1), (-1, 1), (1, -1), (-1, -1)):
+        corner = [(64 + sx * 26, 64 + sy * 50), (64 + sx * 50, 64 + sy * 50), (64 + sx * 50, 64 + sy * 26)]
+        shapes.pipe(d, corner, WAVE, width=9)
+    return big
+
+
+def camera_free():
+    big, d = shapes.canvas()
+    ball(d, 64, 40, 30)
+    shapes.pipe(d, [(64, 82), (64, 112)], WAVE, width=9)
+    shapes.pipe(d, [(46, 97), (64, 114), (82, 97)], WAVE, width=9)
+    return big
+
+
+def camera_pictures():
+    big, d = shapes.canvas()
+    s = shapes.SCALE
+    shapes.block(d, (12, 20, 104, 92), PAPER)
+    d.rectangle([v * s for v in (22, 30, 94, 82)], fill=(134, 170, 190))
+    d.ellipse([v * s for v in (70, 36, 84, 50)], fill=FUEL)
+    d.polygon([(px * s, py * s) for px, py in ((22, 82), (22, 68), (44, 48), (62, 66), (74, 58), (94, 74), (94, 82))], fill=HILL)
+    ball(d, 94, 90, 24)
+    return big
+
+
+ICONS = {'DumpFuel': dump, 'DumpFuelStop': dump_stop, 'HeatWarning': heat_warning, 'Listening': listening, 'CameraSwitch': camera_switch,
+         'CameraKeep': camera_keep, 'CameraFree': camera_free, 'CameraPictures': camera_pictures}
 
 
 def main(argv=None) -> int:

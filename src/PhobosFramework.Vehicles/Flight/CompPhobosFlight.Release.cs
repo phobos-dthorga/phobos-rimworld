@@ -18,9 +18,6 @@ public partial class CompPhobosFlight
     /// <summary>How long before the first may leave its holder is told to make ready, on top of what it says it needs, ticks.</summary>
     const int ReadyMarginTicks = 60;
 
-    /// <summary>How far a light aboard her reaches for a laser-guided bomb, cells; 0 without one (AR24).</summary>
-    public float TargetLightCells => testLight ? TestLightCells : Vehicle.def.GetModExtension<PhobosTargetLightExtension>()?.reachCells ?? 0f;
-
     /// <summary>Lets go of everything now due (AR10): a bomb or a rocket inside the kind's degrees and cells of the line, a guided one with its target
     /// inside its reach and, where it follows a light or a transmitter, with that there. What is not let go stays aboard.</summary>
     void ReleaseDue(AttackRun r, PhobosAttackRunKindDef kind, double open, double close)

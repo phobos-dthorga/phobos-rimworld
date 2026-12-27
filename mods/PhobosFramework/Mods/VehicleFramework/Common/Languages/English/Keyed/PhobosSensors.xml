@@ -5,6 +5,7 @@
   <PhobosSensor_Line>Sensors: {SENSORS}.</PhobosSensor_Line>
   <PhobosSensor_HeatWarning>heat warning</PhobosSensor_HeatWarning>
   <PhobosSensor_Listening>listening gear</PhobosSensor_Listening>
+  <PhobosSensor_Camera>camera</PhobosSensor_Camera>
   <PhobosSensor_Out>{SENSOR} ({WHY})</PhobosSensor_Out>
   <PhobosSensor_WhyDamaged>out: damaged</PhobosSensor_WhyDamaged>
   <PhobosSensor_WhyOff>switched off</PhobosSensor_WhyOff>

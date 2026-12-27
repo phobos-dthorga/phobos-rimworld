@@ -205,7 +205,9 @@ class SatelliteSaveKeys(unittest.TestCase):
                                                   'PhobosReconSharpness', 'PhobosReconTasked', 'PhobosReconBy', 'PhobosReconQuickDown', 'PhobosReconDown',
                                                   'PhobosReconQuick', 'PhobosReconHome', 'PhobosReconSeen',
                                                   # Radio 0.402.0: what took it.
-                                                  'PhobosReconSense'},
+                                                  'PhobosReconSense',
+                                                  # Radio 0.569.0 (JS9): taken by an aircraft's camera.
+                                                  'PhobosReconFromAircraft'},
             ('ReconPicture.cs', 'ReconTask'): {'PhobosReconTaskTile', 'PhobosReconTaskAsked'},
             ('ReconPicture.cs', 'ReconMark'): {'PhobosReconMarkTile', 'PhobosReconMarkPlace', 'PhobosReconMarkTaken', 'PhobosReconMarkRead',
                                                'PhobosReconMarkReader', 'PhobosReconMarkFirst', 'PhobosReconMarkQuick', 'PhobosReconMarkLines',

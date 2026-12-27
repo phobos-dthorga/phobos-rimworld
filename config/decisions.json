@@ -857,6 +857,29 @@
    "slices": [
     "f35-s5"
    ]
+  },
+  {
+   "id": "f35-camera-pictures",
+   "question": "Should an aircraft with a camera picture the towns, camps and convoys it passes on the world map from the start, or only once you switch it on?",
+   "options": [
+    {
+     "id": "off",
+     "label": "Only once you switch it on",
+     "detail": "As built. Each picture takes a researcher about two hours to read, so a flight past twelve places is a day's work you chose."
+    },
+    {
+     "id": "on",
+     "label": "From the start",
+     "detail": "Every flight brings home up to twelve pictures, and your researchers read them without being asked. You can still switch it off for each aircraft."
+    }
+   ],
+   "lean": "off",
+   "why": "Reading takes your researchers away from research, and a delivery flight should not cause that by surprise.",
+   "from": "docs/development/vehicle-f35b-signature-sensors.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "f35-s5"
+   ]
   }
  ]
 }

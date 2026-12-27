@@ -393,6 +393,7 @@ public partial class CompPhobosFlight
         if (run is not { } ended) return;
         VehiclePawn v = Vehicle;
         bool flying = !ended.waiting;
+        GunPassOver(ended);
         if (AttackRunWeapons.Find(this, ended.weaponKey)?.Turret is { } gun) RunGuns.Release(gun);
         run = null;
         runLayout = null;
@@ -523,6 +524,7 @@ public partial class CompPhobosFlight
             && (weapon.Turret is not { } gun || (gun.ReloadTicks <= 0 && RunGuns.PointsAhead(gun, heading, kind.maxDegreesOff)));
         float height = GunLineLanding.HeightCells(this, kind);
         int countBefore = weapon.Rounds, firedBefore = r.fired;
+        if (r.fired == 0 && may && weapon.Rounds > 0) WatchGunPass(r, kind, line, plan, height);
         while (r.fired + r.held < due)
         {
             int round = r.fired + r.held;
@@ -606,6 +608,7 @@ public partial class CompPhobosFlight
     void PassFlown(AttackRun r)
     {
         r.passes++;
+        GunPassOver(r);
         if (MissionOver)
         {
             // That was the last one its fuel allowed (Framework 0.922.0, AR32).

@@ -5,6 +5,27 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.569.0] - 2026-12-28 - Draft
+
+Pictures an aircraft takes on its way over the world map: slice f35-s5.2 of the F-35B's design (docs/development/vehicle-f35b-signature-sensors.md, "Her sensors, as built"; test row
+3249). Needs D'thorga Framework 0.940.0. No aircraft that carries a camera has shipped yet. No setting is added, removed or given a new default.
+
+### Added
+
+- **An aircraft with a camera pictures what it passes on the world map**: towns, camps, convoys, fights, wrecks and ruins within a tile and a half. By day the pictures are in light, by
+  night in heat. They are sharp, because the aircraft is near. It holds twelve, and takes no second picture of a place within 12 hours.
+- **Picture places passed**, a switch on the aircraft and on its flight. It starts off, because a researcher needs about two hours for each picture.
+- **The pictures come home in the aircraft.** Once it stands on a home map they are on the home's data store, or its shelf, and are read at the same research benches and computers as a
+  satellite's. What is found goes on the world map with its date, and the place counts as surveyed from the air.
+
+### Changed
+
+- **Marks from pictures are forgotten in time even with no recon satellite in orbit.** Until now nothing cleared them away then.
+
+### Save compatibility
+
+- Safe to update mid-game. The pictures aboard and the switch are saved with the colony's other pictures.
+
 ## [0.568.0] - 2026-12-28 - Draft
 
 What an aircraft's new sensors find: slice f35-s5.1 of the F-35B's design (docs/development/vehicle-f35b-signature-sensors.md; test rows 3243 to 3246). Needs D'thorga Framework 0.939.0.

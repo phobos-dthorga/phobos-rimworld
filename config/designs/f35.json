@@ -211,7 +211,9 @@
         {
           "id": "f35-s5.2",
           "name": "Her camera, the picture of a place she passes, and strike reports that say what was seen",
-          "rows": ["JS9", "JS15"]
+          "rows": ["JS9", "JS15"],
+          "tests": ["3247", "3248", "3249"],
+          "built": [{"mod": "PhobosFramework", "version": "0.940.0"}, {"mod": "PhobosRadioFramework", "version": "0.569.0"}]
         },
         {
           "id": "f35-s5.3",

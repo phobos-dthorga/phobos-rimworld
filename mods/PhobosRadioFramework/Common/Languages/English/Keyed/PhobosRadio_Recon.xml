@@ -46,6 +46,18 @@
   <PhobosRadioRecon_ReadingHeat>reading a heat picture of {PLACE}.</PhobosRadioRecon_ReadingHeat>
   <PhobosRadioRecon_ReadingRadar>reading a radar picture of {PLACE}.</PhobosRadioRecon_ReadingRadar>
   <PhobosRadioRecon_ReadingSignals>reading a signals log of {PLACE}.</PhobosRadioRecon_ReadingSignals>
+  <!-- Radio 0.569.0: the same from an aircraft that passed the place and brought the picture home (JS9 in docs/development/vehicle-f35b-signature-sensors.md). -->
+  <PhobosRadioRecon_ReadAirLight>{PAWN} read the picture of {PLACE} taken from the air {AGO} ago: {FOUND}.</PhobosRadioRecon_ReadAirLight>
+  <PhobosRadioRecon_ReadAirHeat>{PAWN} read the heat picture of {PLACE} taken from the air {AGO} ago: {FOUND}.</PhobosRadioRecon_ReadAirHeat>
+  <PhobosRadioRecon_FileAirLight>aircraft picture of {PLACE}</PhobosRadioRecon_FileAirLight>
+  <PhobosRadioRecon_FileAirHeat>aircraft heat picture of {PLACE}</PhobosRadioRecon_FileAirHeat>
+  <PhobosRadioRecon_ReadingAirLight>reading a picture of {PLACE} taken from the air.</PhobosRadioRecon_ReadingAirLight>
+  <PhobosRadioRecon_ReadingAirHeat>reading a heat picture of {PLACE} taken from the air.</PhobosRadioRecon_ReadingAirHeat>
+  <PhobosRadioRecon_AirSwitch>Picture places passed</PhobosRadioRecon_AirSwitch>
+  <PhobosRadioRecon_AirSwitchDesc>On a flight over the world map, take a sharp picture of each town, camp, convoy and wreck passed: in light by day, in heat by night. The pictures are the home's once the aircraft stands there. A researcher then reads each at a research bench in about two hours, and what is seen goes on the world map.\n\nPictures aboard: {COUNT} of {MOST}. When it is full, no more are taken.</PhobosRadioRecon_AirSwitchDesc>
+  <PhobosRadioRecon_AirAboard>Pictures aboard: {COUNT} of {MOST}.</PhobosRadioRecon_AirAboard>
+  <PhobosRadioRecon_AirHome>Pictures the {VEHICLE} took on its way are home, ready to be read at a research bench: {COUNT}.</PhobosRadioRecon_AirHome>
+  <PhobosRadioRecon_AirHomeLost>Pictures the {VEHICLE} took on its way are home, ready to be read at a research bench: {COUNT}. Lost because the data store is full: {LOST}.</PhobosRadioRecon_AirHomeLost>
   <PhobosRadioRecon_FoundNothing>nothing an eye could make out</PhobosRadioRecon_FoundNothing>
   <PhobosRadioRecon_SeenTown>the town of {NAME}</PhobosRadioRecon_SeenTown>
   <PhobosRadioRecon_SeenCamp>a camp, {NAME}</PhobosRadioRecon_SeenCamp>

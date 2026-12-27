@@ -16,6 +16,8 @@ public enum SensorKind
     HeatWarning,
     /// <summary>Hears radars and radios and tells which way they are, and where from two bearings (JS11), as a fitted direction-finding set does.</summary>
     Listening,
+    /// <summary>A camera that looks at one place at a time, by day and by its heat at night (JS9).</summary>
+    Camera,
 }
 
 /// <summary>
@@ -36,6 +38,10 @@ public class AircraftSensorSpec
     /// <summary>Listening gear: how far a bearing may be off either way, degrees, and the weakest signal it reads.</summary>
     public float errorDegrees = 3f;
     public float floorDbm = -110f;
+    /// <summary>A camera over a map: how far off it looks, how much of the ground its picture covers, cells round, and whether it lights a target for a
+    /// laser-guided bomb where it looks.</summary>
+    public float reachCells, seesCells;
+    public bool lightsTargets;
     /// <summary>A radar's figures.</summary>
     public CarriedRadarExtension? radar;
 
@@ -47,6 +53,8 @@ public class AircraftSensorSpec
         if (sectorDegrees is <= 0f or > 360f) yield return "a sensor's sector must be above 0 and at most 360 degrees";
         if (kind == SensorKind.HeatWarning && kilometres <= 0f) yield return "a heat sensor needs how far it sees (kilometres)";
         if (kind == SensorKind.Listening && errorDegrees <= 0f) yield return "listening gear needs an error above 0 degrees";
+        if (kind == SensorKind.Camera && (reachCells <= 0f || seesCells is <= 0f or > 25f)) yield return "a camera needs how far it looks (reachCells) and how much it shows (seesCells, 25 at most)";
+        if (kind != SensorKind.Camera && lightsTargets) yield return "only a camera lights targets (lightsTargets)";
         if (kind == SensorKind.Radar && radar == null) yield return "a sensor of the kind Radar needs its figures (radar)";
         if (radar != null) foreach (string error in radar.ConfigErrors()) yield return error;
     }
@@ -86,6 +94,7 @@ public static class AircraftSensors
     {
         new AircraftSensorSpec { kind = SensorKind.HeatWarning, kilometres = 40f },
         new AircraftSensorSpec { kind = SensorKind.Listening, errorDegrees = 1f, floorDbm = -120f },
+        new AircraftSensorSpec { kind = SensorKind.Camera, reachCells = 120f, seesCells = 9f, lightsTargets = true },
         new AircraftSensorSpec
         {
             kind = SensorKind.Radar,
@@ -177,7 +186,7 @@ public static class AircraftSensors
     {
         if (AirCombat.Systems(vehicle) is not { Usable: true } comp) return null;
         List<string>? says = null;
-        for (SensorKind kind = SensorKind.HeatWarning; kind <= SensorKind.Listening; kind++)
+        for (SensorKind kind = SensorKind.HeatWarning; kind <= SensorKind.Camera; kind++)
         {
             Carried(vehicle, kind, listed);
             if (listed.Count == 0) continue;
@@ -194,6 +203,10 @@ public static class AircraftSensors
         string? seen = AircraftSignature.Inspect(vehicle), sensors = Inspect(vehicle);
         return seen.NullOrEmpty() ? sensors : sensors == null ? seen : seen + "\n" + sensors;
     }
+
+    /// <summary>Why the sensor of this kind she carries does not work; null where it does, or she carries none.</summary>
+    public static string? WhyOut(VehiclePawn vehicle, SensorKind kind) =>
+        AirCombat.Systems(vehicle) is { Usable: true } comp && First(vehicle, kind) is { } sensor && !Works(comp, sensor) ? Why(comp, sensor) : null;
 
     static string Why(CompPhobosVehicleSystems comp, AircraftSensorSpec sensor) =>
         (comp.PartEfficiency(sensor.role, 1f) < WorkingFrom ? "PhobosSensor_WhyDamaged"

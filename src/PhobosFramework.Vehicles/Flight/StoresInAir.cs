@@ -108,9 +108,10 @@ public sealed class MapComponent_PhobosAttackRuns : MapComponent
     List<StoreInAir> falling = new();
     List<StoreAfter> after = new();
 
-    public MapComponent_PhobosAttackRuns(Map map) : base(map)
-    {
-    }
+    public MapComponent_PhobosAttackRuns(Map map) : base(map) => Reports = new StrikeReports(map);
+
+    /// <summary>What is still to be told of the runs over this map (Framework 0.940.0; JS15). Saved with it.</summary>
+    public StrikeReports Reports { get; }
 
     public static MapComponent_PhobosAttackRuns? Of(Map? map) => RememberedPart.Of<MapComponent_PhobosAttackRuns>(map);
 
@@ -121,6 +122,7 @@ public sealed class MapComponent_PhobosAttackRuns : MapComponent
     {
         Scribe_Collections.Look(ref falling, "PhobosAttackRuns_Falling", LookMode.Deep);
         Scribe_Collections.Look(ref after, "PhobosAttackRuns_After", LookMode.Deep);
+        Reports.ExposeData();
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         falling ??= new List<StoreInAir>();
         after ??= new List<StoreAfter>();
@@ -133,7 +135,7 @@ public sealed class MapComponent_PhobosAttackRuns : MapComponent
 
     public override void MapComponentTick()
     {
-        if (falling.Count == 0 && after.Count == 0) return;
+        if (falling.Count == 0 && after.Count == 0 && Reports.Idle) return;
         int now = Find.TickManager.TicksGame;
         for (int i = falling.Count - 1; i >= 0; i--)
         {
@@ -164,7 +166,11 @@ public sealed class MapComponent_PhobosAttackRuns : MapComponent
             if (kind.shape == RunShape.Fire) Light(next, figures);
             else Bomblet(next, figures);
         }
+        if (!Reports.Idle) Reports.Tick(now, Pending);
     }
+
+    /// <summary>Whether something this aircraft let go is still to come down, to burn or to burst.</summary>
+    bool Pending(VehiclePawn? from) => falling.Exists(one => one.from == from) || after.Exists(one => one.from == from);
 
     // ---- Guidance (AR24, AR25) ----
 
@@ -209,7 +215,10 @@ public sealed class MapComponent_PhobosAttackRuns : MapComponent
         IntVec3 cell = GunLineLanding.CellAt(at.X, at.Z);
         if (!cell.InBounds(map)) return;
         RunShape shape = figures.kind!.shape;
-        if (Shielded(cell, store.from, shape is RunShape.Rockets))
+        bool shielded = Shielded(cell, store.from, shape is RunShape.Rockets);
+        // What stands there is noted before anything happens to it (Framework 0.940.0; JS15).
+        Reports.ComesDown(store, figures, at, cell, shielded);
+        if (shielded)
         {
             if (Seen.Wants("aircraft.run-shielded", store.from)) Seen.Note("aircraft.run-shielded", store.from, store.store?.label);
             return;

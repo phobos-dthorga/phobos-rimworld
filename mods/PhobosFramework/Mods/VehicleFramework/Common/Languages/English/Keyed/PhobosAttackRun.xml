@@ -54,6 +54,7 @@
   <PhobosAttackRun_WarnNoSignal>NO NAVIGATION SIGNAL: the {WEAPON} cannot find its own way. One falls as a plain bomb where the aircraft aims it, and the rest stay aboard.</PhobosAttackRun_WarnNoSignal>
   <PhobosAttackRun_LightNone>nothing here can light it: that takes an aircraft or a person carrying a target light</PhobosAttackRun_LightNone>
   <PhobosAttackRun_LightFar>every target light is too far away or has no clear line to it</PhobosAttackRun_LightFar>
+  <PhobosAttackRun_LightElsewhere>the aircraft's camera would light it, but is kept on another place</PhobosAttackRun_LightElsewhere>
   <PhobosAttackRun_LightSmoke>smoke hides it</PhobosAttackRun_LightSmoke>
   <PhobosAttackRun_LightWeather>the weather hides it: {WEATHER}</PhobosAttackRun_LightWeather>
 

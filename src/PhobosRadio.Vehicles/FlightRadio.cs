@@ -184,8 +184,10 @@ public class WorldObjectComp_PhobosFlightHf : WorldObjectComp
         if (parent is not AerialVehicleInFlight flight) yield break;
         foreach (Gizmo gizmo in FlightRadio.Gizmos(flight)) yield return gizmo;
         // Slice 11 of the 6 Dec 2026 round (RMV7): its radar's scope, in flight too.
-        if (flight.Vehicle is { } vehicle)
-            foreach (Gizmo gizmo in CarriedRadarButtons.For(vehicle)) yield return gizmo;
+        if (flight.Vehicle is not { } vehicle) yield break;
+        foreach (Gizmo gizmo in CarriedRadarButtons.For(vehicle)) yield return gizmo;
+        // Radio 0.569.0 (JS9): its camera's pictures of what it passes.
+        foreach (Gizmo gizmo in AircraftCamera.Buttons(vehicle)) yield return gizmo;
     }
 
     public override string? CompInspectStringExtra()

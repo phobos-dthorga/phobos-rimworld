@@ -4,6 +4,32 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.940.0] - 2026-12-28 - Draft
+
+A message after an attack run says what was seen of it, and an aircraft can carry a camera: slice f35-s5.2 of the F-35B's design (docs/development/vehicle-f35b-signature-sensors.md,
+"Her sensors, as built"; test rows 3247 and 3248). The message is for every aircraft of yours that flies a run. No aircraft of ours carries the camera yet; dev mode gives any aircraft
+one to try. Every figure is the agent's, set for play. No setting is added, removed or given a new default.
+
+### Added
+
+- **A strike report.** A few seconds after an attack run, a message says who saw it (the aircraft's camera, its crew or people nearby), how many bombs, rockets or missiles were seen to
+  come down, and what was left: buildings destroyed or burning, vehicles brought to a stop, people and animals down. Pressing it shows you the place.
+- **What nobody saw is not reported.** Smoke, fog, heavy snow, darkness and distance hide it, and the message says which. A crew sees 80 cells by day, and at night only with a night
+  sight; your people see 40 cells with a clear view, by day. A fire lights what it burns.
+- **A camera for aircraft**, which looks at one place at a time, up to 120 cells away, by day and by heat at night. **Keep camera on** holds it on a spot, a person or a vehicle, and it
+  follows what moves. Left alone, it looks at the ground beneath the aircraft and turns to the target of a run. It uncovers open ground you have not seen before, but never what is
+  under a roof.
+- **The camera lights the target of a laser-guided bomb**, unless you keep it on another place. The run's label then says so.
+
+### For modders
+
+- An aircraft's sensors list takes the kind Camera, with reachCells, seesCells and lightsTargets, in its avionics or on a fitting.
+
+### Save compatibility
+
+- Safe to update mid-game. A run being reported on is saved with its map. Where a camera is kept is not saved: after a load it looks beneath the aircraft. Removing D'thorga Framework is
+  no riskier than before.
+
 ## [0.939.0] - 2026-12-28 - Draft
 
 An aircraft can carry several sensors, each with its own part and switch, and its radar can be turned down: slice f35-s5.1 of the F-35B's design

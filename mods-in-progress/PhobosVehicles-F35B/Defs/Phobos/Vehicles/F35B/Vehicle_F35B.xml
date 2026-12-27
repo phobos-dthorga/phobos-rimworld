@@ -1050,7 +1050,8 @@
            The heat warning (JS10): six windows, together all round; an aircraft at full power is seen from 40 km in clear air, one with its engines idling
            from 13, and a missile while its motor burns from 57. Fog and rain take from it what they take from aim.
            The listening gear (JS11): antennas along her edges, so a bearing is good to a degree, against the 3 of a fitted direction-finding set, and it
-           reads a signal ten times weaker. -->
+           reads a signal ten times weaker.
+           The camera (JS9): a turning head under the nose, by day and by heat at night, one place at a time. It carries the light for her guided bombs. -->
       <sensors>
         <li>
           <kind>HeatWarning</kind>
@@ -1062,6 +1063,13 @@
           <load>listeningGear</load>
           <errorDegrees>1</errorDegrees>
           <floorDbm>-120</floorDbm>
+        </li>
+        <li>
+          <kind>Camera</kind>
+          <load>camera</load>
+          <reachCells>120</reachCells>
+          <seesCells>9</seesCells>
+          <lightsTargets>true</lightsTargets>
         </li>
       </sensors>
       <sight>Full</sight>
@@ -1100,6 +1108,16 @@
         <toggle>true</toggle>
         <iconPath>Phobos/VehicleSystems/Flight/Listening</iconPath>
         <shedOrder>4</shedOrder>
+        <when Class="Phobos.VehicleSystems.When_EngineRunning" />
+      </li>
+      <li>
+        <name>camera</name>
+        <label>camera</label>
+        <description>A camera in a turning head under the nose, which sees by day and, by heat, at night. It is kept on one place at a time, lights that place for a laser-guided bomb, and pictures what the aircraft passes on the world map. Smoke, fog and heavy snow blind it.</description>
+        <amps>4</amps>
+        <toggle>true</toggle>
+        <iconPath>Phobos/VehicleSystems/Flight/CameraSwitch</iconPath>
+        <shedOrder>3</shedOrder>
         <when Class="Phobos.VehicleSystems.When_EngineRunning" />
       </li>
     </loads>

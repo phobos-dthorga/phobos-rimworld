@@ -89,6 +89,7 @@ public static class ReconPictures
     {
         (waiting, marks, nextId, flying, byTile) = (new List<ReconPicture>(), new List<ReconMark>(), 1, false, null);
         ReconTracks.Clear();
+        AircraftPictures.Clear();
     }
 
     public static void ExposeData()
@@ -97,6 +98,7 @@ public static class ReconPictures
         Scribe_Collections.Look(ref marks, "PhobosReconMarks", LookMode.Deep);
         Scribe_Values.Look(ref nextId, "PhobosReconNextId", 1);
         ReconTracks.ExposeData();
+        AircraftPictures.ExposeData();
         if (Scribe.mode is not (LoadSaveMode.LoadingVars or LoadSaveMode.PostLoadInit)) return;
         waiting ??= new List<ReconPicture>();
         marks ??= new List<ReconMark>();
@@ -199,7 +201,7 @@ public static class ReconPictures
         foreach (WorldObjectComp_ReconCamera camera in Cameras())
             foreach (ReconPicture picture in camera.Aboard)
                 if (picture.tile == tile && picture.sense == sense && picture.taken >= since) return true;
-        return false;
+        return AircraftPictures.PicturedSince(tile, since, sense);
     }
 
     /// <summary>A camera took a picture: noted for the tests.</summary>
@@ -224,7 +226,12 @@ public static class ReconPictures
     /// <summary>Every recon satellite sends what it has down where it can. Called each 250 ticks, after the mail's and the telescopes' looks.</summary>
     public static void Look()
     {
-        if (!flying) return;
+        if (!flying)
+        {
+            // Radio 0.569.0: an aircraft's pictures leave marks too, with no satellite up.
+            Forget();
+            return;
+        }
         bool any = false;
         foreach (WorldObjectComp_ReconCamera camera in Cameras())
         {
@@ -269,7 +276,7 @@ public static class ReconPictures
             picture.quickDown += (float)takes;
             picture.down += (float)takes;
             bits -= takes;
-            if (picture.quickDown >= quickBits - 1) Home(camera, picture.QuickCopy(map.Parent));
+            if (picture.quickDown >= quickBits - 1) Home(picture.QuickCopy(map.Parent));
         }
         foreach (ReconPicture picture in camera.Aboard.OrderByDescending(one => one.tasked).ThenBy(one => one.taken).ToList())
         {
@@ -282,24 +289,28 @@ public static class ReconPictures
             picture.home = map.Parent;
             picture.quick = false;
             waiting.RemoveAll(one => one.id == picture.id && one.quick);
-            Home(camera, picture);
+            Home(picture);
         }
     }
 
-    static void Home(WorldObjectComp_ReconCamera camera, ReconPicture picture)
+    /// <summary>A picture has come to the home it names, from a satellite or (Radio 0.569.0) in an aircraft; whether it is there to be read.</summary>
+    internal static bool Home(ReconPicture picture)
     {
         // A quick look of a picture whose mark is already as new is not worth a reader's time.
-        if (picture.quick && marks.Any(mark => mark.tile == picture.tile && mark.taken >= picture.taken)) return;
+        if (picture.quick && marks.Any(mark => mark.tile == picture.tile && mark.taken >= picture.taken)) return false;
         // Radio 0.427.0 (computers kit, CK14): a file of its home's, which a full store may lose, as its setting says.
-        if (!Phobos.Framework.Computing.DataFiles.Arrive(picture.home?.Map, picture)) return;
+        if (!Phobos.Framework.Computing.DataFiles.Arrive(picture.home?.Map, picture)) return false;
         waiting.Add(picture);
+        // An aircraft says what it brought in one message, and notes it apart.
+        if (picture.fromAircraft) return true;
         if (Seen.Wants("radio.recon-home", null, picture.quick ? "quick" : picture.look.ToString()))
-            Seen.Note("radio.recon-home", null, camera.Satellite.Label + " to " + picture.home?.Label + ", " + picture.place, picture.quick ? "quick" : picture.look.ToString());
+            Seen.Note("radio.recon-home", null, picture.by + " to " + picture.home?.Label + ", " + picture.place, picture.quick ? "quick" : picture.look.ToString());
         if (!picture.quick && picture.tasked)
             Find.LetterStack.ReceiveLetter("PhobosRadioRecon_TaskedHomeLabel".Translate(picture.place.Named("PLACE")),
-                "PhobosRadioRecon_TaskedHome".Translate(picture.place.Named("PLACE"), camera.Satellite.Label.Named("CALL"), (picture.home?.Label ?? "").Named("HOME"),
+                "PhobosRadioRecon_TaskedHome".Translate(picture.place.Named("PLACE"), picture.by.Named("CALL"), (picture.home?.Label ?? "").Named("HOME"),
                     (Find.TickManager.TicksGame - picture.taken).ToStringTicksToPeriod().Named("AGO")).Resolve(),
                 LetterDefOf.PositiveEvent, new GlobalTargetInfo(picture.tile));
+        return true;
     }
 
     /// <summary>Loses a picture at home unread, to make room on a full store (Radio 0.427.0); whether it was there.</summary>
@@ -441,12 +452,12 @@ public static class ReconPictures
             byTile = null;
         }
         // Radio 0.562.0 (world industry IN28): a whole close look by light or by radar shows the ground itself, so it surveys the tile it was asked for.
-        if (!picture.quick && picture.look == ReconLook.Close && picture.sense is ReconSense.Light or ReconSense.Radar) GroundSurveys.Survey(picture.tile, GroundSurveyWay.FromOrbit, picture.by);
+        if (!picture.quick && picture.look == ReconLook.Close && picture.sense is ReconSense.Light or ReconSense.Radar) GroundSurveys.Survey(picture.tile, picture.fromAircraft ? GroundSurveyWay.FromTheAir : GroundSurveyWay.FromOrbit, picture.by);
         string found = lines.Count == 0 ? "PhobosRadioRecon_FoundNothing".Translate().Resolve() : string.Join("; ", lines);
         string ago = (Find.TickManager.TicksGame - picture.taken).ToStringTicksToPeriod();
         string text = machine
             ? "PhobosRadioRecon_WorkedUp".Translate(reader.Named("MACHINE"), picture.FileLabel.Named("FILE"), ago.Named("AGO"), found.Named("FOUND")).Resolve() + changed
-            : ("PhobosRadioRecon_Read" + picture.sense).Translate(reader.Named("PAWN"), picture.place.Named("PLACE"), ago.Named("AGO"), found.Named("FOUND")).Resolve();
+            : picture.Words("Read").Translate(reader.Named("PAWN"), picture.place.Named("PLACE"), ago.Named("AGO"), found.Named("FOUND")).Resolve();
         RadioLog.Add(RadioLogKind.World, text);
         string variant = Variant(picture.sense, picture.quick ? "quick" : picture.look.ToString());
         if (machine)
@@ -458,6 +469,12 @@ public static class ReconPictures
             return text;
         }
         Messages.Message(text, new GlobalTargetInfo(picture.tile), MessageTypeDefOf.NeutralEvent);
+        if (picture.fromAircraft)
+        {
+            if (Seen.Wants("radio.aircraft-picture-read", by, picture.sense.ToString()))
+                Seen.Note("radio.aircraft-picture-read", by, picture.place + ": " + found, picture.sense.ToString(), new[] { new KeyValuePair<string, double>("found", lines.Count) });
+            return text;
+        }
         if (Seen.Wants("radio.recon-read", by, variant))
             Seen.Note("radio.recon-read", by, picture.place + ": " + found, variant, new[] { new KeyValuePair<string, double>("found", lines.Count) });
         return text;
@@ -492,8 +509,9 @@ public static class ReconPictures
     /// <summary>Marks too old to matter are forgotten (RS11).</summary>
     static void Forget()
     {
-        if (marks.Count == 0) return;
         int before = Find.TickManager.TicksGame - Mathf.RoundToInt(ForgetDays * GenDate.TicksPerDay);
+        AircraftPictures.Forget(before);
+        if (marks.Count == 0) return;
         if (marks.RemoveAll(mark => mark.taken < before) > 0) byTile = null;
     }
 

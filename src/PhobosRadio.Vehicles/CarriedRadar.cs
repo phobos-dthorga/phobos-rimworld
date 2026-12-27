@@ -677,7 +677,12 @@ public class CompPhobosCarriedRadar : VehicleComp
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
         foreach (Gizmo gizmo in CarriedRadarButtons.For(Vehicle)) yield return gizmo;
+        // Radio 0.569.0 (JS9): the pictures its camera takes over the world map, radar or none.
+        foreach (Gizmo gizmo in AircraftCamera.Buttons(Vehicle)) yield return gizmo;
     }
+
+    /// <summary>Radio 0.569.0 (JS9): the pictures its camera has aboard.</summary>
+    public override string CompInspectStringExtra() => AircraftCamera.Inspect(Vehicle) ?? base.CompInspectStringExtra();
 
     /// <summary>Radio 0.262.0 (EW12): a direction-finding set's bearings, drawn while the vehicle is selected.</summary>
     public override void PostDrawExtraSelectionOverlays()

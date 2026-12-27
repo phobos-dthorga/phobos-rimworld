@@ -89,7 +89,7 @@ public class JobDriver_PhobosReadReconPicture : JobDriver_PhobosAtResearchBench
 
     /// <summary>What it is reading, by what took it (Radio 0.402.0): a picture, a heat or radar picture, or a signals log.</summary>
     public override string GetReport() => Picture is { } picture
-        ? ("PhobosRadioRecon_Reading" + picture.sense).Translate(picture.place.Named("PLACE")).Resolve()
+        ? picture.Words("Reading").Translate(picture.place.Named("PLACE")).Resolve()
         : job.def.reportString.Formatted("?".Named("PLACE")).Resolve();
 
     protected override IEnumerable<Toil> MakeNewToils()

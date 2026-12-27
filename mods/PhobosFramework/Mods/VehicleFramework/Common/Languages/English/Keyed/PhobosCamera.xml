@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- An aircraft's camera over a map, and what was seen of a strike (Framework 0.940.0; JS9 and JS15 in
+       docs/development/vehicle-f35b-signature-sensors.md). -->
+  <PhobosCamera_Keep>Keep camera on</PhobosCamera_Keep>
+  <PhobosCamera_KeepDesc>Keep the camera on a spot, a person or a vehicle within {CELLS} cells. It follows what moves, by day and, by heat, at night, and uncovers open ground it has not seen before. Smoke, fog and heavy snow blind it, and it sees through no roof.\n\nLeft alone, it looks at the ground beneath the aircraft and turns to the target of an attack run.</PhobosCamera_KeepDesc>
+  <PhobosCamera_KeepDescLight>It lights the target of a laser-guided bomb, unless it is kept on another place.</PhobosCamera_KeepDescLight>
+  <PhobosCamera_Free>Let camera go</PhobosCamera_Free>
+  <PhobosCamera_FreeDesc>Stop keeping the camera on one place. It looks at the ground beneath the aircraft again, and turns to the target of an attack run.</PhobosCamera_FreeDesc>
+  <PhobosCamera_RefuseOut>The {VEHICLE}'s camera cannot look: {WHY}.</PhobosCamera_RefuseOut>
+  <PhobosCamera_RefuseFar>Too far away: the camera sees {CELLS} cells from the aircraft.</PhobosCamera_RefuseFar>
+  <PhobosCamera_MsgKept>The {VEHICLE}'s camera is on {TARGET}.</PhobosCamera_MsgKept>
+  <PhobosCamera_ASpot>a spot on the ground</PhobosCamera_ASpot>
+  <PhobosCamera_InspectSees>Camera on {TARGET}.</PhobosCamera_InspectSees>
+  <PhobosCamera_InspectFar>Camera kept on {TARGET}, too far away to see.</PhobosCamera_InspectFar>
+  <PhobosCamera_InspectSmoke>Camera kept on {TARGET}, hidden by smoke.</PhobosCamera_InspectSmoke>
+  <PhobosCamera_InspectWeather>Camera kept on {TARGET}, hidden by the weather.</PhobosCamera_InspectWeather>
+  <PhobosCamera_InspectOut>Camera kept on {TARGET}, but not working.</PhobosCamera_InspectOut>
+
+  <!-- HOW is one of the three PhobosStrike_How lines, FELL one of the three that follow, RESULT one of the three results, PARTS a list of the four counts.
+       UNITS and GONE are the run's own words: bombs, released. -->
+  <PhobosStrike_Seen>The {VEHICLE}'s run, seen by {HOW}: {FELL}. {RESULT}</PhobosStrike_Seen>
+  <PhobosStrike_Unseen>Nobody saw what the {VEHICLE}'s run did: {WHY}.</PhobosStrike_Unseen>
+  <PhobosStrike_HowCamera>its camera</PhobosStrike_HowCamera>
+  <PhobosStrike_HowCrew>its crew</PhobosStrike_HowCrew>
+  <PhobosStrike_HowPeople>people nearby</PhobosStrike_HowPeople>
+  <PhobosStrike_Fell>{SEEN} of {COUNT} {UNITS} seen to come down</PhobosStrike_Fell>
+  <PhobosStrike_FellStopped>{SEEN} of {COUNT} {UNITS} seen to come down, {STOPPED} of them stopped by a shield</PhobosStrike_FellStopped>
+  <PhobosStrike_Fired>{COUNT} {UNITS} {GONE}</PhobosStrike_Fired>
+  <PhobosStrike_Result>Seen afterwards: {PARTS}.</PhobosStrike_Result>
+  <PhobosStrike_ResultNone>No damage was seen afterwards.</PhobosStrike_ResultNone>
+  <PhobosStrike_ResultUnseen>What was left was not seen: {WHY}.</PhobosStrike_ResultUnseen>
+  <PhobosStrike_Destroyed>buildings destroyed: {COUNT}</PhobosStrike_Destroyed>
+  <PhobosStrike_Burning>buildings burning: {COUNT}</PhobosStrike_Burning>
+  <PhobosStrike_Halted>vehicles brought to a stop: {COUNT}</PhobosStrike_Halted>
+  <PhobosStrike_Down>people and animals down: {COUNT}</PhobosStrike_Down>
+  <PhobosStrike_WhySmoke>smoke lay over the place</PhobosStrike_WhySmoke>
+  <PhobosStrike_WhyWeather>the weather hid it</PhobosStrike_WhyWeather>
+  <PhobosStrike_WhyDark>it was too dark for eyes</PhobosStrike_WhyDark>
+  <PhobosStrike_WhyFar>nobody was near enough</PhobosStrike_WhyFar>
+  <PhobosStrike_WhyNoCrew>nobody was aboard to look, and it has no camera that works</PhobosStrike_WhyNoCrew>
+  <PhobosStrike_WhyCameraElsewhere>its camera was kept on another place</PhobosStrike_WhyCameraElsewhere>
+</LanguageData>

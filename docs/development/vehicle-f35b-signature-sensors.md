@@ -1,8 +1,8 @@
 # The F-35B's signature, sensors and jamming (23 Dec 2026)
 
 **Status (28 Dec 2026):** designed, rows JS1 to JS19. **Slice `f35-s4` is built** (Framework 0.931.0: [how she is seen, as built](#how-she-is-seen-as-built)); her
-skin's wear waits for `f35-s8`. **Of `f35-s5`, the first piece is built** (Framework 0.939.0, Signals and Society 0.568.0: [her sensors, as
-built](#her-sensors-as-built)). The rest is not built. A part of [the F-35B's record](vehicle-f35b.md); its slices are
+skin's wear waits for `f35-s8`. **Of `f35-s5`, two pieces are built** (Framework 0.939.0 and 0.940.0, Signals and Society 0.568.0 and 0.569.0:
+[her sensors, as built](#her-sensors-as-built)); the links and the helmet display are not. `f35-s6` is not built. A part of [the F-35B's record](vehicle-f35b.md); its slices are
 `f35-s4` (signature), `f35-s5` (sensors) and `f35-s6` (jamming) in `config/designs/f35.json`. The radio framework's rule holds here:
 **performance first**, and [its cost](#its-cost) is stated below.
 
@@ -138,17 +138,24 @@ a dev action gives any aircraft her set to try. Every figure is authored.
 | --- | --- |
 | JS7 | `AvionicsFit.sensors`, or `AircraftSensorExtension` on a fitting: the kind, the part it sits on, the load it runs from, how wide it looks and how far. `AircraftSensors` says which work. `CarriedRadars.All` gives every radar aboard; a fitted one still stands in for the built-in one |
 | JS8 | Her radar sees a 5 m² fighter from about 67 km in 120 degrees and is heard from about 690. **Turned down** to 200 W it looks 60 degrees wide, sees 21 km and is heard from 69: a hundredth of the power sees a third as far and is heard a tenth as far, so quiet always loses less than it gains. It counts echoes in a band of 30 kHz, not a pulse's 1 MHz: at 1 MHz she saw 28 km, less than half of the fleet's early-warning radar (73 km, all round) |
+| JS9 | **Over a map** (0.940.0): 120 cells from her, a picture 9 cells round, day and night. The player keeps it on a spot, a person or a vehicle and it follows; let go, it looks beneath her and turns to what a run is laid on. It lifts the game's fog from open ground, never under a roof. It lights a guided bomb's target, unless it is kept more than 3 cells from it. Smoke, fog and hard snow blind it. **Over the world map** (Signals and Society 0.569.0): switched on, it takes one close picture of each town, camp, convoy, fight, wreck and ruin within a tile and a half, in light by day and in heat by night, twelve at most, none of a place pictured in the last 12 hours. They are the home's once she stands on it, and are read, dated and forgotten as a satellite's are |
 | JS10 | Aircraft by their engines, missiles by their motors, all round: 40 km for an engine at full power, by the square root of the heat (13 km stopped, 120 with the afterburner), cut by what fog and rain do to aim on a map, by the horizon and by high ground. **Any launch at her is known at once by its flare** |
 | JS11 | The direction finders' own rule and look, with her gear's figures: a degree instead of three, −120 dBm instead of −110. A station it fixes on the world map goes to the knowledge kit, as sure as the sine of the angle the bearings crossed at, and the station's text says so. Bearings stay on the direction finders' own display |
 | JS12 | One picture: her radars' and her heat warning's contacts in the picture the scope, the world map and home already read, each thing once, with what found it |
 | JS13 | Built before this, by the attack runs' slice `ar-s2`: `NavigationSignal.On(map)` is the one question |
+| JS15 | For **every aircraft of the player's that flies an attack run** (0.940.0), not hers alone. What stands where each bomb comes down is noted before it bursts; two and a half seconds after the last, the place is looked at and a message says who saw it, how many came down, and what was left: buildings destroyed or burning, vehicles stopped, people down. `StrikeSightRule`: her camera as far as it reaches; her crew to 80 cells by day, or at night with a night sight; our people to 40 cells with a clear view, by day; a fire lights its own surroundings. Smoke, thick weather, darkness and distance hide it, and then the message says that and no more. A gun's rounds are not counted one by one |
 | JS18 | The three levels, Open, Quiet and Silent, for a radar that can be turned down. Links and transponder join in `f35-s6` |
 
 **Corrected 28 Dec 2026**: JS10 said the warning receiver "hears only radars, so a heat-seeking missile is a silent one". In the code it warns of every launch,
 whatever the missile homes on. So the heat warning helps while that receiver is jammed, shot out or absent, and by showing hot contacts.
 
-**Its cost, as built**: nothing ticks. A picture is worked out only when a scope, the world map or home asks, at most every 30 ticks. The timing report with one
-jet and with six is still owed.
+**What JS15 leaves out** [A]: "a later picture may correct it". Over a map nothing keeps a strike for a later look to correct, and the player can look at the
+map for themself; a place on the world map is corrected by any newer picture, as a satellite's mark is.
+
+**Its cost, as built**: no radar, heat or listening sensor ticks. A picture is worked out only when a scope, the world map or home asks, at most every 30 ticks.
+The camera looks over some 250 cells every 30 ticks, only while she is in the air over a map. A strike's ground is walked once as each bomb comes down and once for
+its report. Pictures over the world map cost one walk of the world's objects every 60 ticks for each aircraft in flight that has them switched on. The timing
+report with one jet and with six is still owed.
 
 ## Jamming and silence
 
@@ -198,5 +205,6 @@ Every option offered is listed; the agent's lean is in bold.
 
 | Card | Question | Options | State |
 | --- | --- | --- | --- |
+| `f35-camera-pictures` | Does an aircraft with a camera picture what it passes on the world map from the start? | **Only once the player switches it on** · From the start | Waiting (asked 28 Dec 2026) |
 | `f35-older-sensors` | Should aircraft the player already has get these sensors? | **The Prowler gets listening gear** · That, and a launch-only heat warning for the military transports · None: hers alone | Waiting (asked 28 Dec 2026) |
 | `f35-open-doors` | How plain is she while a bay door is open? | **Plainer than anything she can hang: 1.0 m²** · As plain as one bomb on its pylon: 0.25 m² | Waiting (asked 28 Dec 2026) |

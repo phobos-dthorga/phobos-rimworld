@@ -56,7 +56,7 @@ public sealed class ReconPicture : IExposable, Phobos.Framework.Computing.IDataF
     // ---- As a file of its home's (Radio 0.427.0; the computers kit's CK13, the owner's card of 13 Dec 2026: "Recon pictures") ----
 
     public string FileKey => "picture:" + ReconPictures.JobKey(this);
-    public string FileLabel => ("PhobosRadioRecon_File" + sense + (quick ? "Quick" : "")).Translate(place.Named("PLACE")).Resolve();
+    public string FileLabel => (Words("File") + (quick ? "Quick" : "")).Translate(place.Named("PLACE")).Resolve();
     /// <summary>At home, what came down: the quick look's bits, or the whole's.</summary>
     public double FileBits => quick ? quickDown : down;
     public Phobos.Framework.Computing.DataFileKind FileKind => Phobos.Framework.Computing.DataFileKind.Picture;
@@ -76,8 +76,10 @@ public sealed class ReconPicture : IExposable, Phobos.Framework.Computing.IDataF
     public float sharpness;
     /// <summary>Whether the player asked for it (a close look): such a picture is never pushed out for room (RS6).</summary>
     public bool tasked;
-    /// <summary>The satellite that took it, by call sign.</summary>
+    /// <summary>The satellite that took it, by call sign, or the aircraft, by name.</summary>
     public string by = "";
+    /// <summary>Taken from an aircraft that passed the place and brought it home (Radio 0.569.0; <see cref="AircraftPictures"/>).</summary>
+    public bool fromAircraft;
     /// <summary>How many bits of its quick look and of the whole are down so far.</summary>
     public float quickDown, down;
     /// <summary>At home: whether this is only its quick look, and the home it came to.</summary>
@@ -96,6 +98,7 @@ public sealed class ReconPicture : IExposable, Phobos.Framework.Computing.IDataF
         Scribe_Values.Look(ref sharpness, "PhobosReconSharpness");
         Scribe_Values.Look(ref tasked, "PhobosReconTasked");
         Scribe_Values.Look(ref by, "PhobosReconBy", "");
+        Scribe_Values.Look(ref fromAircraft, "PhobosReconFromAircraft");
         Scribe_Values.Look(ref quickDown, "PhobosReconQuickDown");
         Scribe_Values.Look(ref down, "PhobosReconDown");
         Scribe_Values.Look(ref quick, "PhobosReconQuick");
@@ -105,6 +108,9 @@ public sealed class ReconPicture : IExposable, Phobos.Framework.Computing.IDataF
         seen ??= new List<ReconSeen>();
         seen.RemoveAll(one => one == null);
     }
+
+    /// <summary>The key of its words for this ("Read", "Reading", "File"): by its sense, and apart for one from an aircraft.</summary>
+    public string Words(string what) => "PhobosRadioRecon_" + what + (fromAircraft ? "Air" : "") + sense;
 
     /// <summary>The sharpness a reader works from: the whole's, or its quick look's.</summary>
     public double ReadSharpness => quick ? ReconRule.Quick(sharpness) : sharpness;
