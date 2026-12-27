@@ -303,6 +303,7 @@
   <!-- Framework 0.910.0: how the machine stands, at the top of its tab. -->
   <PhobosFramework_MachineInOrder>In working order.</PhobosFramework_MachineInOrder>
   <PhobosFramework_MachineSlowed>Working at {SPEED} of its full speed.</PhobosFramework_MachineSlowed>
+  <PhobosFramework_MachineWornParts>Works, but with parts worn down: {COUNT}.</PhobosFramework_MachineWornParts>
   <PhobosFramework_MachineSwitchedOff>Switched off.</PhobosFramework_MachineSwitchedOff>
   <PhobosFramework_MachineNoPower>No power reaches it.</PhobosFramework_MachineNoPower>
   <PhobosFramework_MachineLogAgo>{TIME} ago</PhobosFramework_MachineLogAgo>

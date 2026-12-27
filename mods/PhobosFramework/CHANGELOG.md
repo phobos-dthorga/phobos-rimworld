@@ -4,6 +4,15 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.913.2] - 2026-12-27 - Draft
+
+A small fix to the Machine tab, seen in a drawing of it. The words are agent-authored. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **A machine with worn-out parts no longer says it is in working order.** The top of its Machine tab says that it works, and how many of its parts are
+  worn down. The words beside a worn part have more room, so they are no longer cut short.
+
 ## [0.913.1] - 2026-12-27 - Draft
 
 A small fix to the UI kit's gallery, found by drawing our screens without the game (phobos-modkit's screen-preview). No setting is added, removed or given

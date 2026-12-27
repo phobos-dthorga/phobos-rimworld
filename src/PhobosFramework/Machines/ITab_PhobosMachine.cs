@@ -34,6 +34,8 @@ public class ITab_PhobosMachine : KitTab
     int shownThing = -1, dialsRead = -9999;
     /// <summary>Whether its kit says the parts in it now will not do: then what it waits for is a refusal, not a wait.</summary>
     bool partsRefuse;
+    /// <summary>Fitted parts too worn to give their whole.</summary>
+    int partsNotWhole;
 
     /// <summary>The fitted parts of one kind and role, taken together.</summary>
     struct PartKind
@@ -118,11 +120,14 @@ public class ITab_PhobosMachine : KitTab
         dialKeys.Clear();
         for (int i = 0; i < dials.Count; i++) dialKeys.Add(i + dials[i].Label);
         partsRefuse = false;
+        partsNotWhole = 0;
         if (machine.PartKit is not { } kit) return;
         var fitted = new List<ThingDef>();
         foreach (MachinePart part in machine.Parts)
         {
-            if (part.def != null && part.working > 0f) fitted.Add(part.def);
+            if (part.def == null) continue;
+            if (part.working > 0f) fitted.Add(part.def);
+            if (part.working < 1f) partsNotWhole++;
         }
         partsRefuse = kit.Verdict(machine, fitted) is { State: KitLampState.Bad };
     }
@@ -134,8 +139,9 @@ public class ITab_PhobosMachine : KitTab
         if (!machine.SwitchedOn) return (KitLampState.NotModelled, "PhobosFramework_MachineSwitchedOff".Translate().Resolve());
         if (!machine.Running) return (KitLampState.Bad, "PhobosFramework_MachineNoPower".Translate().Resolve());
         float speed = machine.WorkSpeedFactor;
-        return speed < 0.9999f
-            ? (KitLampState.Waiting, "PhobosFramework_MachineSlowed".Translate(speed.ToStringPercent().Named("SPEED")).Resolve())
+        if (speed < 0.9999f) return (KitLampState.Waiting, "PhobosFramework_MachineSlowed".Translate(speed.ToStringPercent().Named("SPEED")).Resolve());
+        return partsNotWhole > 0
+            ? (KitLampState.Waiting, "PhobosFramework_MachineWornParts".Translate(partsNotWhole.Named("COUNT")).Resolve())
             : (KitLampState.Good, "PhobosFramework_MachineInOrder".Translate().Resolve());
     }
 
@@ -212,7 +218,7 @@ public class ITab_PhobosMachine : KitTab
             GUI.color = kind.Def.uiIconColor;
             GUI.DrawTexture(new Rect(6f, y + 2f, PartHeight - 4f, PartHeight - 4f), KitIcons.Or(kind.Def.uiIcon), ScaleMode.ScaleToFit);
             GUI.color = Color.white;
-            const float wearWidth = 150f;
+            const float wearWidth = 180f;
             float x = PartHeight + 12f, wide = width - x - wearWidth - 14f;
             string name = kind.Count > 1 ? kind.Def.LabelCap.Resolve() + " x" + kind.Count : kind.Def.LabelCap.Resolve();
             KitText.Cut(new Rect(x, y + 1f, wide, 20f), name, tip: false);
