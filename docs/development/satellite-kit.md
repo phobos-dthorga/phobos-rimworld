@@ -20,7 +20,7 @@ Markers: [O] the owner's words or choice; [A] the agent's default, for the owner
 - **Two rules were called `OrbitRule`** [C] (the space one is `SpaceSightRule` since Framework 0.593.0): `src/PhobosRadio/Physics/OrbitRule.cs` (space: slant range, horizon, footprint) and
   `src/PhobosFramework/Rules/OrbitRule.cs` (an aircraft circling). The kit's copy of the space rule takes a new name (SK3), so the
   Framework never holds two.
-- **The Framework holds no content** ([mod consolidation](mod-consolidation.md)). The kit is code and Def types; every satellite,
+- **The Framework holds no content** ([mod consolidation](archive/mod-consolidation.md)). The kit is code and Def types; every satellite,
   rocket and silo a player builds ships in a mod. The owner's card of 10 Dec 2026 settles the launcher the same way: the kit has
   the part, mods ship the buildings (SK8).
 - **The pattern is the UI kit's** [C]: its own folder and namespace, a test that holds it apart

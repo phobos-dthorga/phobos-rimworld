@@ -2,8 +2,8 @@
 
 Real faults from the D'thorga mods (also spelt dthorga), written up so your mod can skip them. Each one says what you see, why it
 happens and how to fix it. The game's behaviour described here was read from the code of RimWorld 1.7, by Ludeon Studios; the faults and fixes are ours.
-Most came from one bug hunt, on 14 Dec 2026 ([its record](../development/bug-hunt-2026-12-14.md)), and a fault-read of the code on 16 Dec 2026
-([its record](../development/fault-read-2026-12-16.md)). The fault-read's cases were found by reading the code, not seen in play, and were
+Most came from one bug hunt, on 14 Dec 2026 ([its record](../development/archive/bug-hunt-2026-12-14.md)), and a fault-read of the code on 16 Dec 2026
+([its record](../development/archive/fault-read-2026-12-16.md)). The fault-read's cases were found by reading the code, not seen in play, and were
 still waiting to be fixed when written up here.
 
 ## At a glance

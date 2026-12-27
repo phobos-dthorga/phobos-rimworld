@@ -76,4 +76,4 @@ log](health-layer.md); the radiation control line's own rows are in the [gases a
 [sd]: ../soft-dependency-crosslinks.md
 [m261]: ../../../mods/PhobosMedical/CHANGELOG.md
 [rg]: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=baa68c79-5f3d-468a-a510-58b9e978cd50
-[ga]: ../guide-audit-decisions.md
+[ga]: ../archive/guide-audit-decisions.md

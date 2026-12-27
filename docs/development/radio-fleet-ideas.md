@@ -1,6 +1,6 @@
 # The fleet on the air: ideas after trading by radio (1 Dec 2026)
 
-**Status (4 Dec 2026):** idea 1, position beacons, is built in Radio 0.189.0 and not yet tested in game ([as built](radio-mail.md#slice-3-as-built)). The rest are ideas only. The owner picked four to keep for design later ("Just document these for now but OMG DO
+**Status (4 Dec 2026):** idea 1, position beacons, is built in Radio 0.189.0 ([as built](radio-mail.md#slice-3-as-built)). The rest are ideas only. The owner picked four to keep for design later ("Just document these for now but OMG DO
 I LOVE THEM"); each is designed with question cards before anything is built, the radio's rules first (its cost stated, performance first).
 
 Written after [trading by radio](autonomous-vehicles.md#step-11-trading-by-radio-designed-1-dec-2026) (Framework 0.400.0, Radio 0.136.0),

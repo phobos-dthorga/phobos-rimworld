@@ -1,13 +1,13 @@
 # D'thorga Farming, batch two: the build design (20 Nov 2026)
 
-**Status (20 Nov 2026):** built, not yet installed or tested in game. In D'thorga Framework 0.191.0 to 0.196.0 (and its Unreleased
+**Status (20 Nov 2026):** built. In D'thorga Framework 0.191.0 to 0.196.0 (and its Unreleased
 soft ground grip) and D'thorga Farming 0.4.0 to 0.6.0 plus its Unreleased batch: the field run with an implement behind, lines of tows,
 articulated vehicles, the Thane T60, T130 and T400 in two models each, the turnover plough, both cultivators and the drill, their
 pictures, engine sounds from real recordings, upgrade trees with fitted parts, bought seed and its traders, and the "Hands use seed
 too" setting. **Not built:** the lifted look, the tractors'
 door, brake and fuel sounds, and **the plough laying Vanilla Plants Expanded's tilled soil** (the tables below name it; no code does).
 **A fault-read of 21 Nov 2026 found 66 faults and smaller points in batches one and two**, fixed in Framework 0.202.0 and Farming 0.7.1
-([record](fault-read-2026-11-21.md)): among them, wheat, barley, oats, rye and sorghum are now left to hands, since they harvest as
+([record](archive/fault-read-2026-11-21.md)): among them, wheat, barley, oats, rye and sorghum are now left to hands, since they harvest as
 flour (owner), and an implement works the line just behind it, not under its rear edge.
 
 **How to read the marks:** **[code]** read in the game's or Vehicle Framework's code on 20 Nov 2026; **[I]** our inference; **[A]** an

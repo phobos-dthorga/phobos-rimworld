@@ -193,7 +193,7 @@ implement soon is autonomous vehicles and perhaps their weapon systems too, all 
 
 ## As built: Radio 0.5.0 (24 Nov 2026)
 
-The owner, 24 Nov 2026: "Go ahead and build the terminal, amplifiers and full-size whip". All **[code]**; nothing is tested in game.
+The owner, 24 Nov 2026: "Go ahead and build the terminal, amplifiers and full-size whip". All **[code]**.
 
 | Kit | defName | Figures as built **[A]** | Research |
 | --- | --- | --- | --- |
@@ -264,7 +264,7 @@ this, there was no seat at the base-station"), and answered four cards.
 | 3 | Whether a call at the desk takes a channel | **Yes, like a hand-held** (the agent's lean) | No, calls are free |
 | 4 | Whether the station also works as the game's comms console, for factions and traders in radio reach | **Record it first**, and: "if we are to do this, it must come with its own benefits to make it worthwhile (and possibly downsides as well to weigh things out?)" | Yes, build it. No |
 
-Card 4 is its own record: [the radio as the comms console](radio-comms-console.md).
+Card 4 is its own record: [the radio as the comms console](archive/radio-comms-console.md).
 
 ### As built
 

@@ -1,6 +1,6 @@
 # The prisoner transport trailer (13 Nov 2026)
 
-**A research and design record. Nothing is built, and nothing here is tested in game.** The owner, 13 November 2026: "Something to
+**A research and design record. Nothing is built.** The owner, 13 November 2026: "Something to
 transport prisoners with." The owner chose all four parts the same day: **capture straight into it** with no prisoner bed;
 **raiders use them on us** and carry downed colonists off; **captives to free at enemy bases**; and **harsh conditions matter**,
 with upgrades that cost materials and fuel. It is trailer **Q2** in [vehicle-trailers.md](vehicle-trailers.md). Marks as there:
@@ -10,7 +10,7 @@ inference. Vehicle Framework references are from its **1.6** decompile.
 How hitches and trailers work now: [systems/hitches-and-trailers.md](systems/hitches-and-trailers.md); this record keeps its history.
 
 **Vehicle Framework, 17 Nov 2026:** VF's own 1.7 build shipped on 14 Nov 2026, and D'thorga Framework 0.111.1 builds against it
-([the dependency audit](dependency-audit-2026-11-16.md)). The VF references in this record were read from its 1.6 build, which the
+([the dependency audit](archive/dependency-audit-2026-11-16.md)). The VF references in this record were read from its 1.6 build, which the
 game loaded when this was written; check one against the 1.7 build before acting on it.
 
 ## Read this first

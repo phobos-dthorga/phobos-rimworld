@@ -48,7 +48,7 @@ the general engineering rules there (parts bills, pipes beneath, optional tie-in
   least, the vehicles standing at a base the player attacks. Each vehicle design record has a section saying what the mechanic does on a vehicle
   in a raid on us, on one parked at a base we attack, and on one we capture; it works on any faction's vehicle unless the record says why not,
   and costs little with several on a map. How other factions come to have vehicles is in `docs/development/vehicle-framework-mechanics.md`;
-  `docs/development/vehicle-other-factions-audit.md` stands in for the section in older records until each is next touched.
+  `docs/development/archive/vehicle-other-factions-audit.md` stands in for the section in older records until each is next touched.
 - **Design every submarine mechanic for enemy submarines** (owner, 10 Nov 2026: coming "not later, but very soon"). Each mechanic works for any
   faction's boat, costs little per hull with several hostile ones on a map, and never shows the player what their own crew could not know.
   Submarines get no walkable gravship-style interior, because of its performance cost; our own interfaces and mechanics stand in for it.
@@ -71,4 +71,4 @@ the general engineering rules there (parts bills, pipes beneath, optional tie-in
   Seabed Crawler is off the build menu and its parts off the bench, and its research tab is out of view in a colony that never started
   it ("visible for colonies with pre-existing data"). Nothing is removed: a boat already built keeps working, and a fix to something
   broken is still fine when the owner reports it. **The strategic submarine's record** is `docs/development/strategic-submarine.md`. **Its first slice, rooms that close, has the owner's go** (15 Dec 2026: "continue with
-  the start of the implementation"; `docs/development/strategic-submarine-handoff.md`): its rules and ledger service are built (Framework 0.706.0), and the Osprey's cabin is its first host (Framework 0.713.0), built with the owner's go without the recording (CB0). **The second slice, walk-in machines with a generator hall of ours, has the go too** (owner, 15 Dec 2026; `docs/development/walk-in-machines.md`); **there is no reactor of ours** (the owner: nuclear power is well covered by other mods; RTGs stay ours). Since 16 Dec 2026 later slices need no separate word (above).
+  the start of the implementation"; `docs/development/archive/strategic-submarine-handoff.md`): its rules and ledger service are built (Framework 0.706.0), and the Osprey's cabin is its first host (Framework 0.713.0), built with the owner's go without the recording (CB0). **The second slice, walk-in machines with a generator hall of ours, has the go too** (owner, 15 Dec 2026; `docs/development/walk-in-machines.md`); **there is no reactor of ours** (the owner: nuclear power is well covered by other mods; RTGs stay ours). Since 16 Dec 2026 later slices need no separate word (above).

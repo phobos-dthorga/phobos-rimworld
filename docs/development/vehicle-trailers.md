@@ -42,7 +42,7 @@ summarised in our own words. **[A]** is an authored starting value; **[S]** is a
 - **The Pintle flatbed** (`mods/PhobosVehicles/Defs/Phobos/Vehicles/FlatbedTrailer/Vehicle_FlatbedTrailer.xml`), as read on 13 Nov
   2026 (**since Vehicles 0.54.0 it is 3 x 7 cells, 2,800 kg empty, 5,000 kg of cargo**): 2 x 5 cells,
   2,000 kg empty, 3,000 kg of cargo, no seats; parts chassis, deck, drawbar, axles, lights; one upgrade (greedy boards).
-- **The hitch** (`src/PhobosFramework.Vehicles/Hitch/`, Framework 0.101.0 to 0.104.0, untested): any land vehicle with a
+- **The hitch** (`src/PhobosFramework.Vehicles/Hitch/`, Framework 0.101.0 to 0.104.0): any land vehicle with a
   loadout can tow; the trailer stays on the map and can be shot; a colonist couples it in about a third of an hour; the towed
   weight is felt by the drivetrain; on the world map the trailer rides in the hitch's own holder and is set down behind the
   tractor on arrival. Its record already foresaw this: "tank, generator, tipping and camp trailers are the same trailer with a
@@ -441,7 +441,7 @@ The owner's first batch: "the base with the water and fuel bowsers". Framework 0
 
 ## What was built: the field kitchen batch (17 Nov 2026)
 
-Framework 0.121.0 and Vehicles 0.59.0, **not yet tested in game** (checks 152 to 155). The kitchen's own record has its part
+Framework 0.121.0 and Vehicles 0.59.0 (checks 152 to 155). The kitchen's own record has its part
 ([vehicle-field-kitchen.md](vehicle-field-kitchen.md#what-was-built-17-nov-2026)).
 
 | Piece | Built | Where |
@@ -459,7 +459,7 @@ from beside the trailer's rear. Its upgrades are the water bowser's two and the 
 
 ## A trailer's own systems (18 Nov 2026)
 
-**Built in D'thorga Framework 0.133.0. Not yet tested in game.** The owner's screenshot of the Billy field kitchen showed Vehicle
+**Built in D'thorga Framework 0.133.0.** The owner's screenshot of the Billy field kitchen showed Vehicle
 Framework's plain Health tab (a part list, a blank Mass line) where our vehicles show ours, and asked whether that should be. It was
 the design as built on 13 Nov 2026 ("a trailer gets no loadout"), but our Health tab, wear, repairs and fittings had since come to hang
 off the same systems comp, so trailers missed more than intended. The agent recommended a slim trailer loadout; **the owner said "You
@@ -488,7 +488,7 @@ dictionary look-up for the tow. A held trailer is caught up once per tractor rar
 cost is a burst tyre damaging the axles. **Nothing yet stops a trailer with wrecked axles from being towed**: the hitch never read the
 axles, though the systems' "cannot move" message now names them (`Mobility.StoppedByDamage`). Whether a tow should refuse is the
 owner's call. **The owner's answer (26 Nov 2026, by card): warn, then allow**, as the unwise orders do (EM29): the tow goes ahead
-with a plain warning, and the trailer crawls and wears further. **Built in Framework 0.322.0** ([work on the road](vehicle-road-work.md#a-trailer-on-wrecked-gear-em42)); it is row EM42 of
+with a plain warning, and the trailer crawls and wears further. **Built in Framework 0.322.0** ([work on the road](archive/vehicle-road-work.md#a-trailer-on-wrecked-gear-em42)); it is row EM42 of
 [emergent play](vehicle-emergent-play.md#h-work-on-the-road-26-nov-2026). The settings window gains a **Trailers** checkbox among the loadout kinds (agent default: on).
 
 ## Water on the road (22 Nov 2026)

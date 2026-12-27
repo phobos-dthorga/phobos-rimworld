@@ -46,7 +46,7 @@ walk-in machine.
 | What it lets the player do | Build a large generator hall that feeds the colony, and walk into it to repair it by hand when it breaks badly |
 | What it stops them doing | Treating a large plant's big repair as a click: a cracked crankshaft takes a team inside for hours |
 | How it changes the way they play | A colony's power rests on one large machine that wants fuel, cooling and care, not on many small ones |
-| Who else notices | The radio (a big engine makes noise: [machine noise](radio-machine-noise.md)), raiders who want the colony dark, towns that buy its power ([power for far places](remote-power.md)) |
+| Who else notices | The radio (a big engine makes noise: [machine noise](radio-machine-noise.md)), raiders who want the colony dark, towns that buy its power ([power for far places](archive/remote-power.md)) |
 
 ## The rows
 

@@ -1,6 +1,6 @@
 # Farm production: the mill, the press and our own crops (3 Dec 2026)
 
-**Status (3 Dec 2026):** design only, for the owner to steer; each slice waits for the owner's word. Nothing here is tested in game.
+**Status (3 Dec 2026):** design only, for the owner to steer; each slice waits for the owner's word.
 
 **The owner's words** [O]:
 
@@ -100,7 +100,7 @@ Chosen by one test [A]: **nobody on the list grows it, and it does something no 
 | --- | --- | --- | --- | --- |
 | FP13 | **Our own bread** | Without Vanilla Cooking, flour is no use. So one plain recipe: a loaf, made at any stove, that keeps for days and is better than a simple meal is dull | **Lets** the mill stand alone. **Stops** nothing. With Vanilla Cooking active it is not offered | None |
 | FP14 | **The smell of it** | A mill or a bakery at work in the morning: a small good feeling for those who live near | **Lets** a farm be a nice place. **Noticed by** everyone downwind | None |
-| FP15 | **A standing order** | A friendly town takes so many kilograms of flour, oil or feed a quadrum for a fair price and steady goodwill; carried by truck, parts allowed, as [contracts](vehicle-contracts.md) are now. Miss two and they look elsewhere | **Lets** a farm have customers. **Changes** a road into a route. **Noticed by** the town, its people, whoever waits on the road | Low: goodwill, told ahead |
+| FP15 | **A standing order** | A friendly town takes so many kilograms of flour, oil or feed a quadrum for a fair price and steady goodwill; carried by truck, parts allowed, as [contracts](archive/vehicle-contracts.md) are now. Miss two and they look elsewhere | **Lets** a farm have customers. **Changes** a road into a route. **Noticed by** the town, its people, whoever waits on the road | Low: goodwill, told ahead |
 | FP16 | **Flour dust** | Dust in the air of a closed mill burns at once. Vents, cleaning and no flames keep it safe | **Lets** care matter. **Changes** the mill's walls. **Noticed by** all, once | **High**: a building and a miller at once. Setting **Flour dust can explode**, **off** |
 | FP17 | **Harvest supper** | When the last paddock is in, people sit down together, if the player likes | **Noticed by** everyone; a memory with the year on it | None |
 

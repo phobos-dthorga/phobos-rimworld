@@ -132,7 +132,7 @@ From `python scripts/query-save.py components` on the owner's newest save, 433 M
   changed before the colony loads. In the owner's game that is 102 of 114 vehicle designs. For a Chemistry player this is the
   largest surprise of all.
 - **Our own page says otherwise.** The mod's About text opens: "On its own it changes almost nothing". That was true once and is not
-  now. The [mod consolidation](mod-consolidation.md) record of 7 Nov 2026 also says the Framework "must stay free of content".
+  now. The [mod consolidation](archive/mod-consolidation.md) record of 7 Nov 2026 also says the Framework "must stay free of content".
 - **D'thorga Chemistry has no code of its own**, and uses only the Framework's plants, reactions, pipes, machines, upgrades and setup pages. None of
   the changes above are needed by it.
 

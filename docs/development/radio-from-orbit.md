@@ -1,10 +1,10 @@
 # Radio from a home in orbit (6 Dec 2026)
 
 **Status (6 Dec 2026):** **slice 1 (OH1, OH2) is built** in Radio Framework 0.249.0, and
-**slice 2 (OH4) in 0.251.0** (row 1984, untested), and **slice 3 (OH3, OH5) in 0.258.0** (rows 2010, 2011, untested), and
-**slice 4 (OH10) in 0.260.0** (rows 2012, 2013, untested), and
-**slice 5 (OH6) in 0.261.0** (rows 2014, 2015, untested), and
-**slice 6 (OH9) in 0.264.0** (rows 2016, 2017, untested); OH7 and OH8 are designed, not built (OH10 added on the owner's "Yes, add OH10", 6 Dec 2026, after a review of what still
+**slice 2 (OH4) in 0.251.0** (row 1984), and **slice 3 (OH3, OH5) in 0.258.0** (rows 2010, 2011), and
+**slice 4 (OH10) in 0.260.0** (rows 2012, 2013), and
+**slice 5 (OH6) in 0.261.0** (rows 2014, 2015), and
+**slice 6 (OH9) in 0.264.0** (rows 2016, 2017); OH7 and OH8 are designed, not built (OH10 added on the owner's "Yes, add OH10", 6 Dec 2026, after a review of what still
 worked from the ground only). The owner chose by card what to build (all of them) and how; the order of slices below is the agent's, for the
 owner to revise. Each slice is built on the owner's word (slice 1: "Go ahead with slice 1"; slice 2: "Go ahead with slice 2", both 6 Dec 2026).
 
@@ -41,7 +41,7 @@ Every card as it was put, the chosen option first and marked [O].
 
 **1. Where an orbital home stands.** The owner answered with a question: "I think a proper orbital mode was implemented recently? Or was
 planned to be done soon, anyway ^ ^ We might need to move it up in priority." Nothing circling had been built or planned for
-homes; what was built today is the [satellite planner](satellite-planner.md)'s turning planet under **satellites'** orbits (SPL1 to
+homes; what was built today is the [satellite planner](archive/satellite-planner.md)'s turning planet under **satellites'** orbits (SPL1 to
 SPL4, Radio 0.235.0). The options put:
 - Stays put; circling later as a setting (the agent's lean).
 - Stays put, never circling.
@@ -90,7 +90,7 @@ footprint"** (the agent's lean). The options put:
 | **OH5** | **The station holds mail** (a mailbox in orbit) | An orbital home is a mail holder for the colony's homes and friendly towns in its footprint, with no caravan needed to fit a mailbox: what they leave with it goes on by whatever the station reaches. Real: amateur store-and-forward satellites (PACSATs) did just this, up for about 14 minutes four or five times a day ([radio-data-links S12](radio-data-links.md#sources)); Mir and the space station carried packet mailboxes [unverified] | As a holder today |
 | **OH6** | **A circling orbital home** [O: a setting, on by default, in the wizard] | Setting **Orbital homes circle the planet** (Radio Framework settings, and the Radio's wizard page). On: the home has an orbit as a satellite has (`SatelliteOrbit`): a great circle through the tile it parked over, at a heading from its map's ID, one lap at the satellites' own lap setting (6 hours by default), turning from the tick it parked; a new orbit when it moves. Its contacts with the ground become **passes**: mail, calls, faction calls and the convoy's reach wait for them, and Doppler applies (the tracking upgrade). Off: it stays over its tile, as today. The world map still draws the ship where the game parked it [simplification]; its inspect line says what it is over now and its next pass. Real: the space station laps in 90 to 93 minutes, and a contact lasts about 10 ([S14, S15](radio-data-links.md#sources)) | Its place from the clock when asked; passes found once a day and kept, as satellites' (SPL3) |
 | **OH7** | **Deploy satellites from orbit** [O] | A small **satellite deployer** built on an orbital home: a satellite loaded in it is pushed out with no rocket and no silo. It takes the station's height and, with OH6 on, its plane; it cannot reach geostationary orbit (that stays the silo's, with its rocket). Real: CubeSats are pushed out of the space station [unverified]. **Needs a picture** (paid art, the owner's pick) | As a launch today |
-| **OH8** | **A space radio telescope** [O] | A radio telescope may stand on an orbital home: no air above it, and the station's own machines still count as noise. With one of the colony's ground telescopes also working, the two are **one telescope as wide as the distance between them** (space VLBI: Japan's HALCA, 1997, and Russia's RadioAstron, 2011 [unverified]): the pair counts as the next size up for what it can make out [A: the exact gain is to be fitted to the [huge telescopes](radio-huge-telescopes.md)' rules before it is built] | One check of the pair when a strip is worked |
+| **OH8** | **A space radio telescope** [O] | A radio telescope may stand on an orbital home: no air above it, and the station's own machines still count as noise. With one of the colony's ground telescopes also working, the two are **one telescope as wide as the distance between them** (space VLBI: Japan's HALCA, 1997, and Russia's RadioAstron, 2011 [unverified]): the pair counts as the next size up for what it can make out [A: the exact gain is to be fitted to the [huge telescopes](archive/radio-huge-telescopes.md)' rules before it is built] | One check of the pair when a strip is worked |
 | **OH9** | **Contests from orbit** [O] | An orbital home takes part in a contest on VHF and UHF, scoring the stations in its footprint (or in its passes, with OH6). HF contests stay on the ground: they are skywave. Real: satellite contacts, and the space station's school contacts (ARISS) [unverified] | As a contest today |
 | **OH10** | **The rest works from orbit** [O] | Four places still assumed the ground (review of 6 Dec 2026, with the other sessions): (1) **a dish link of the backbone, and a link dish's aim, reach a home in orbit** while it is in view, as a ground station tracks a space station (`Backbone`, `CompLinkBeam`'s refusal); with OH6 on, only during its passes; (2) **a Yagi may be aimed at it** the same way (`CompYagi`); (3) **a jammer in orbit drowns the towns in its footprint** (`Jammers`' allies, by `SpacePath.InView` in place of tiles apart); (4) **a pirate station speaks to a home in orbit on VHF** when the home is in view above it (`RadioPropaganda.AirOf`), since HF mostly cannot reach it (OH4). With them, **a place is described as above the town beneath it** rather than far from every one (`WorldDistance`). Warnings of hostile towns "near" stay the ground's: nothing on the ground is near a station 400 km up [A] | As each is today: one more in-view check where a layer check stood |
 

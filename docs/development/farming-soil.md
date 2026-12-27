@@ -16,7 +16,7 @@ This record is the soil side of [farm machines](farming-machines.md) and [farms 
 **How to read the marks:** **[code]** was read in code on 19 Nov 2026, never run; **[code, checked]** was read by the agent writing
 this; **[Defs]** comes from the Def tools; **[S]** a secondary source, and **[S, summary]** one read only as a search summary, not
 the page; **[C]** textbook chemistry stated from the agent's own knowledge, for the owner, a chemist, to check; **[I]** our
-inference; **[A]** an authored figure or choice for the owner to revise. **None of it is tested in game.**
+inference; **[A]** an authored figure or choice for the owner to revise.
 
 How farming works now: [systems/farming.md](systems/farming.md); this record keeps its history.
 

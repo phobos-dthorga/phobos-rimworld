@@ -198,7 +198,7 @@ repeaters through its dual-band radio, else its aviation radio, from cruise heig
 | Geostationary (35,786 km) | UHF + military UHF, 50 W, 13 dBi, 4 conversations | `Satellites.xml` | Built |
 | Big dish | 50 W, 30 dBi, 12 conversations | `Satellites.xml` | Built |
 | Satellite dome on a vehicle | 9 dBi circular, NF 3, vehicles of 2,000 kg or more; flat antenna (SG12) for smaller | `PhobosRadio.Vehicles/SatelliteDome.cs` | Built |
-| Satellite planner | SPL1 to SPL13 | [satellite planner](../satellite-planner.md) | Built |
+| Satellite planner | SPL1 to SPL13 | [satellite planner](../archive/satellite-planner.md) | Built |
 | Deploying satellites from orbit; space telescope | OH7, OH8 | [radio from orbit](../radio-from-orbit.md) | Planned |
 | Recon satellites: pictures as files, a live view | RS1 to RS24 | [recon satellites](../recon-satellites.md) | Planned |
 | The orbit core as a Framework kit for modders | SK1 to SK14 | [the satellite kit](../satellite-kit.md) | Planned |
@@ -215,7 +215,7 @@ repeaters through its dual-band radio, else its aviation radio, from cruise heig
 | Calls off a map | VHF control data, reply at −90 dBm, NF 8 (EW18) | `JammedCalls.Jammed` (`Services/RadioJamming.cs`) | Built |
 | Named as the cause | When jamming raises the floor by more than 6 dB (`jammingRaisesFloorDb`) | `LinkEvaluation.JammingLimits` | Built |
 | Which bands a jammer covers | Bands, then slices of a band | `RadioJamming.BandsIn`, `SlicesIn` (JAM3) | Built |
-| Aimed array, radar horns, over-printing, protected gap, amplifier | JAM6, JAM7, JAM10, JAM5, JAM11 | [radio jammers](../radio-jammers.md) | Built (Radio 0.325.0) |
+| Aimed array, radar horns, over-printing, protected gap, amplifier | JAM6, JAM7, JAM10, JAM5, JAM11 | [radio jammers](../archive/radio-jammers.md) | Built (Radio 0.325.0) |
 | Aircraft jamming fields | `JamFieldRule.Share`, `Blinds`, `RadarReach` (√share) | `src/PhobosFramework.Vehicles/` | Built |
 | Raiders' nets jammed | A raid's net works its home town's bands; our aircraft overhead drowning every band hold it 3 h, our map's jammers drowning all where it comes in leave VehicleRaid vehicles 1 h behind, a band covered counts as drowned [simplification] (NR1 to NR3, NR5) | `Services/RaidNets.cs`, [NPC radios](../npc-radios.md) | Built (Radio 0.335.0) |
 | Drones lose their link under jamming | EW22, RD23 | [electronic warfare](../electronic-warfare.md), [radar and air defence](../radar-and-air-defence.md) | Planned: UA25 |
@@ -245,7 +245,7 @@ microwave (`Backbone/Defs/Microwave.xml`).
 
 ## Settings
 
-`dataSpeed` (the only physics setting), `satelliteLapMinutes`, and the jamming settings in [radio jammers](../radio-jammers.md). The full
+`dataSpeed` (the only physics setting), `satelliteLapMinutes`, and the jamming settings in [radio jammers](../archive/radio-jammers.md). The full
 list is in the settings reference (`python scripts/mod-settings.py`).
 
 ## Saved data and removal
@@ -295,7 +295,7 @@ The sums are ours, built on these; each Def figure names its own source in the f
 
 [Decision log](../decisions/radio-links.md); [radio framework design](../radio-framework-design.md); [data links](../radio-data-links.md);
 [world coverage](../radio-world-coverage.md); [HF](../radio-hf.md); [orbit and satellites](../archive/radio-orbit-and-satellites.md);
-[electronic warfare](../electronic-warfare.md); [radio jammers](../radio-jammers.md).
+[electronic warfare](../electronic-warfare.md); [radio jammers](../archive/radio-jammers.md).
 
 **Records kept in place:** every `radio-*.md` record in `docs/development/`, [electronic warfare](../electronic-warfare.md),
-[radio jammers](../radio-jammers.md), [satellite planner](../satellite-planner.md) and [autonomous aircraft](../autonomous-aircraft.md).
+[radio jammers](../archive/radio-jammers.md), [satellite planner](../archive/satellite-planner.md) and [autonomous aircraft](../autonomous-aircraft.md).

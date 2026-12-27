@@ -12,7 +12,7 @@ owner's docs rewrite, step 4. It says how the code works now; the design records
   call only one core rule, `PowerUnits`; to use another, add its file to that project's `Compile` list.
 - **Namespaces do not follow folders, and must not be "tidied".** Saves name classes by namespace. The vehicle systems' code is
   `Phobos.VehicleSystems` in almost every folder (279 files), their rules `Phobos.Framework.Vehicles.Rules`, and D'thorga
-  Medical keeps each former mod's namespace (`Phobos.BurnsAndSmoke`, `Phobos.Triage` …) ([why](mod-consolidation.md)).
+  Medical keeps each former mod's namespace (`Phobos.BurnsAndSmoke`, `Phobos.Triage` …) ([why](archive/mod-consolidation.md)).
 - **The vehicle systems live in D'thorga Framework, not D'thorga Vehicles.** `PhobosFramework.Vehicles` is a tie-in assembly
   that loads only with Vehicle Framework. D'thorga Vehicles has no C# at all: it is Defs, patches and art. The systems attach
   to **every** mod's vehicles, not just ours (see [the worked example](#worked-example-a-brake-pad-wearing-down)).
@@ -399,7 +399,7 @@ and each README. Two mods have a button:
 - [Tie-ins with other mods](tie-in-register.md) and [patches for other authors' faults](temporary-patches.md). Living.
 - [Every setting of every mod](settings-reference.md) (generated) and [Framework services](systems/framework-services.md):
   settings pages, logging and the rest of the core's shared services; [seen-in-play checks](seen-in-play-checks.md).
-- [Mod consolidation](mod-consolidation.md): why namespaces and keys outlived the mods that named them.
+- [Mod consolidation](archive/mod-consolidation.md): why namespaces and keys outlived the mods that named them.
 - [Analysis tooling](analysis-tooling.md): which tool answers which question.
 - [The modders' reference site](https://phobos-dthorga.github.io/phobos-rimworld/), generated from the code (built, not yet
   published on 23 Nov 2026; [reference site](reference-site.md)).

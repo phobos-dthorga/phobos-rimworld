@@ -248,5 +248,5 @@ for when they are.
 [b2]: ../farming-batch-two.md
 [fs]: ../farming-soil.md
 [rf]: ../farming-remote-farms.md
-[tr]: ../farming-tractor-recordings.md
-[fr]: ../fault-read-2026-11-21.md
+[tr]: ../archive/farming-tractor-recordings.md
+[fr]: ../archive/fault-read-2026-11-21.md

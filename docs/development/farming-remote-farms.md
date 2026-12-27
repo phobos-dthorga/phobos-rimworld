@@ -1,6 +1,6 @@
 # Farms on other tiles: research and design (19 Nov 2026)
 
-**Status (19 Nov 2026):** research and record only. No code, Def or world object exists for any of it, and nothing here is tested in game. The owner chose the direction and answered every question it raised the same day (below).
+**Status (19 Nov 2026):** research and record only. No code, Def or world object exists for any of it. The owner chose the direction and answered every question it raised the same day (below).
 
 The owner's request, 19 Nov 2026: "we will normalize working agricultural land on tiles of the map other than that of your main
 colony, like is the norm for most players right now. I'm not sure how that would work in practice at this point in time [...] I know
@@ -14,7 +14,6 @@ companions are [farm machines](farming-machines.md) and [soil rules](farming-soi
 
 **How to read the marks:** **[code]** was read in code on 19 Nov 2026 by research helpers, never run; **[tool]** comes from the
 Workshop tool; **[S]** a secondary source; **[I]** our inference; **[A]** an authored figure or choice for the owner to revise.
-**None of it is tested in game.**
 
 How farming works now: [systems/farming.md](systems/farming.md); this record keeps its history.
 

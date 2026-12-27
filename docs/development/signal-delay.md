@@ -6,7 +6,7 @@ as a hook in Framework 0.687.0 and Radio 0.474.0 (the owner's card, 14 Dec 2026:
 every outcome in play is as before; [below](#what-the-build-found-lt3-to-lt5-14-dec-2026)); LT4 waits for UA17's console; LT6 designed, not built. It designs in full the delay row of
 [autonomous aircraft](autonomous-aircraft.md) (UA24), which the owner chose on 8 Dec 2026, and takes the owner's guidance of
 14 Dec 2026 that it must not hurt play too much. **The owner answered both open questions the same day**: mostly slower, a little less
-accurate; and no setting. LT1 and LT2 have a [hand-off](signal-delay-handoff.md) (14 Dec 2026).
+accurate; and no setting. LT1 and LT2 have a [hand-off](archive/signal-delay-handoff.md) (14 Dec 2026).
 
 ## Read this first
 

@@ -1,6 +1,6 @@
 # Medical save bridge: research and decisions (3 Nov 2026)
 
-**Since 7 November 2026 this mod is a part of [D'thorga Medical](../../../mods/PhobosMedical/README.md)** ([why](../mod-consolidation.md)); paths below are updated, the rest is as recorded.
+**Since 7 November 2026 this mod is a part of [D'thorga Medical](../../../mods/PhobosMedical/README.md)** ([why](mod-consolidation.md)); paths below are updated, the rest is as recorded.
 
 The record behind [D'thorga Medical Save Bridge](../../../mods/PhobosMedical/README.md). **The first load was tested in game
 by the owner on 3 November 2026**, with 0.1.0 and again with 0.1.1 (results at the end), then saved and reloaded; a new colony is not. The

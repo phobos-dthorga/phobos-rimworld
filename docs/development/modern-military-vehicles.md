@@ -21,8 +21,7 @@ How to read this file:
 - **Many primary sites refuse automated reading** (the US Air Force, Navy and Marine Corps, NAVAIR, the FAA, the RAAF
   and Australia's Department of Defence), so several entries rest on makers' pages and secondary sources. Each entry
   says which.
-- Every claim about Vehicle Framework or another mod's code was read from that code, never run. **Nothing in this
-  record is tested in game.**
+- Every claim about Vehicle Framework or another mod's code was read from that code, never run.
 
 ## Read this first
 
@@ -142,7 +141,7 @@ Four things a crewless design of ours must handle **[code]**:
    One helper of ours should read "can this move with nobody aboard", so a change there is fixed in one place.
 
 Our seatless trailers already count as crewless this way, an open check in
-[the dependency audit](dependency-audit-2026-11-16.md).
+[the dependency audit](archive/dependency-audit-2026-11-16.md).
 
 ### Flying on the map: two other frameworks
 
@@ -395,7 +394,7 @@ the radar nose.
 | Where | What happens |
 | --- | --- |
 | A raid on us | Only if something brings one. VTOL Raids brings aircraft already flying at the map edge; a tiltrotor of ours there would be a troop carrier that lands and unloads, which that mod's "combat landing" behaviour already describes ([air-defence tie-ins](air-defence-tie-ins.md)) |
-| A base we attack | Parked, on the lite tier: hits are counted, nothing else runs ([other factions audit](vehicle-other-factions-audit.md)) |
+| A base we attack | Parked, on the lite tier: hits are counted, nothing else runs ([other factions audit](archive/vehicle-other-factions-audit.md)) |
 | One we capture | Claimed with the claim order; it moves to the full model and works for us at once |
 
 ### Art

@@ -118,7 +118,7 @@ After the lock was taken out, `GetComp` still had one slow step. When a thing ha
 
 ### Our own map lookups
 
-`Map.GetComponent` walks every mod's map components, and there are hundreds. Ours asked it about 0.3 s in 60: where the fallout is, a room's gases, the protective gear lines, who is visiting a vehicle. `RememberedPart` finds each once. A [code guard](code-tidy-2026-12-01.md) keeps new ones from walking. **Left**: the radar's and the radar warnings' own (0.08 s in 60), as other sessions
+`Map.GetComponent` walks every mod's map components, and there are hundreds. Ours asked it about 0.3 s in 60: where the fallout is, a room's gases, the protective gear lines, who is visiting a vehicle. `RememberedPart` finds each once. A [code guard](archive/code-tidy-2026-12-01.md) keeps new ones from walking. **Left**: the radar's and the radar warnings' own (0.08 s in 60), as other sessions
 were at work in the radio.
 
 ### Apex Mechanoids' search for its repair stations

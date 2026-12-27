@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "Rules this repository keeps in one place (the owner's cards of 1 Dec 2026: lock in the code tidy, and a new copy fails the gate). The rounds that gathered them: docs/development/code-tidy-2026-12-01.md and docs/development/radio-on-the-go.md.",
+  "description": "Rules this repository keeps in one place (the owner's cards of 1 Dec 2026: lock in the code tidy, and a new copy fails the gate). The rounds that gathered them: docs/development/archive/code-tidy-2026-12-01.md and docs/development/radio-on-the-go.md.",
   "guards": [
     {
       "id": "vehicle-at-rest",
@@ -780,7 +780,7 @@
     {
       "id": "underside-valve-counts",
       "rule": "Which of two pieces left on one cell counts (the valve) is decided once (the owner's card pu-one-rule, 18 Dec 2026).",
-      "use": "UndersideRule.ValveCounts (UndersideRule (src/PhobosFramework/Rules/UndersideRule.cs); the record is docs/development/pipe-undersides.md)",
+      "use": "UndersideRule.ValveCounts (UndersideRule (src/PhobosFramework/Rules/UndersideRule.cs); the record is docs/development/archive/pipe-undersides.md)",
       "pattern": "is\\s+Building_PhobosGasValve\\s*&&\\s*\\w+\\s+is\\s+not\\s+Building_PhobosGasValve",
       "files": [
         "src/**/*.cs"
@@ -789,7 +789,7 @@
     {
       "id": "underside-piece-beneath",
       "rule": "Whether a pipe beneath a building or a vehicle counts as part of the network is decided once: never under a building that owns that pipe, always under a vehicle (the owner's card pu-one-rule, 18 Dec 2026).",
-      "use": "UndersideRule.PieceBeneathJoins (UndersideRule (src/PhobosFramework/Rules/UndersideRule.cs); the record is docs/development/pipe-undersides.md)",
+      "use": "UndersideRule.PieceBeneathJoins (UndersideRule (src/PhobosFramework/Rules/UndersideRule.cs); the record is docs/development/archive/pipe-undersides.md)",
       "pattern": "if\\s*\\(\\s*!\\s*\\w+\\.PortsOf\\(\\s*Kind\\s*\\)\\.Any\\(\\)\\s*\\)\\s*continue",
       "files": [
         "src/PhobosFramework/Plants/Pipes/**/*.cs"
@@ -822,7 +822,7 @@
     {
       "id": "territory-wave",
       "rule": "Territory grows over the world graph and shrinks back by one grow-and-shrink wave; no new step of the territory rule writes its own wave (card rv-merge-territory-wave: a guard now, the copies as touched).",
-      "use": "One wave in TerritoryRule (src/PhobosFramework/Rules/TerritoryRule.cs), gathered from CloseGaps and NarrowSea when the territory rule next changes, with the territory replay run before and after; the record is docs/development/mid-work-review-2026-12-20.md",
+      "use": "One wave in TerritoryRule (src/PhobosFramework/Rules/TerritoryRule.cs), gathered from CloseGaps and NarrowSea when the territory rule next changes, with the territory replay run before and after; the record is docs/development/archive/mid-work-review-2026-12-20.md",
       "pattern": "new\\s+Queue<\\s*\\(\\s*int\\s+Node\\s*,\\s*int\\s+Group\\s*,\\s*int\\s+Seed\\s*,\\s*int\\s+Steps\\s*\\)\\s*>",
       "files": [
         "src/**/*.cs"
@@ -837,7 +837,7 @@
     {
       "id": "role-average",
       "rule": "A figure averaged over the parts filling one role (health, efficiency, work given), with a fallback when the role has none, is written once for vehicles and buildings, which share one systems model (card rv-merge-role-average: a guard now, the copies as touched).",
-      "use": "One role average beside the systems model's IMachineHost, gathered from VehiclePartWear and CompPhobosMachine when either next changes; the record is docs/development/mid-work-review-2026-12-20.md",
+      "use": "One role average beside the systems model's IMachineHost, gathered from VehiclePartWear and CompPhobosMachine when either next changes; the record is docs/development/archive/mid-work-review-2026-12-20.md",
       "pattern": "count\\s*==\\s*0\\s*\\?\\s*missing\\s*:\\s*sum\\s*/\\s*count\\b",
       "files": [
         "src/**/*.cs"
@@ -856,7 +856,7 @@
     {
       "id": "repeater-site-fit",
       "rule": "A caravan pays for a thing it fits at a repeater site (a relay mast or a relay post) through the shared fitting, never by spending its goods by hand (card rv-merge-repeater-site-fit: a guard now, the copies as touched).",
-      "use": "MastFittings.Refusal and MastFittings.Pay (src/PhobosRadio/Services/MastFittings.cs), as the beacon, the weather station and the cavity combiner fit; the record is docs/development/mid-work-review-2026-12-20.md",
+      "use": "MastFittings.Refusal and MastFittings.Pay (src/PhobosRadio/Services/MastFittings.cs), as the beacon, the weather station and the cavity combiner fit; the record is docs/development/archive/mid-work-review-2026-12-20.md",
       "pattern": "Stacks\\.Spend\\s*\\(\\s*Carried\\s*\\(\\s*caravan\\b",
       "files": [
         "src/PhobosRadio/**/*.cs",

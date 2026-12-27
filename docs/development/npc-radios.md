@@ -21,7 +21,7 @@ performance first (`src/PhobosRadio/AGENTS.md`): nothing ticks.
 - **EW3, jamming on links between tiles**: each end hears its own map's jammers and any jammer flying over its tile. So our own jamming already drowned
   our listening (NR3 only says so), and an aircraft with a jamming pod (EW10) or a Prowler (EW4) over the raiders' tile drowns theirs.
 - **LR1, each town its own radios** ([living-region.md](living-region.md)): `TownRadios.PartsOf(town)`, the bands each town works.
-- **LM1, a raid's home town** ([location-matters-lessons.md](location-matters-lessons.md)), and VR14 (the overheard letter names it).
+- **LM1, a raid's home town** ([location-matters-lessons.md](archive/location-matters-lessons.md)), and VR14 (the overheard letter names it).
 
 ## The rows
 

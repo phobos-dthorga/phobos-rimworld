@@ -17,13 +17,12 @@ It follows the Phobos Ostranauts and Phobos Kenshi guides, adapted to RimWorld.
 ## The README shape
 
 1. **Title and one line**: what the mod does, in the player's words.
-2. **Version line**: "Version N, <date>. Not yet tested in game." until the owner says otherwise.
+2. **Version line**: "Version N, <date>." Never a word on testing (the shared rule).
 3. **Read this first (gotchas):**
    - requirements (Harmony, D'thorga Framework, DLCs, other mods) and where it goes in the load order;
    - the game versions it supports (RimWorld 1.7 only, since 8 November 2026);
    - whether it is safe to add to and remove from a save, and what to do first;
-   - settings to decide before starting a colony;
-   - **whether it is tested in game.**
+   - settings to decide before starting a colony.
 4. **What it adds**, in a few plain bullets, linking the player guide's chapter for detail, with a table where there are numbers.
    No version-tagged feature lists ("(0.125.0)", "Since 0.144.0"): what a version brought is in the changelog (the owner's audit,
    23 Nov 2026).

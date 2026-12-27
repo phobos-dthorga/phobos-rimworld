@@ -1,6 +1,6 @@
 # Listening to the ground: seismographs and geophones (5 Dec 2026)
 
-**Status (5 Dec 2026):** design only, nothing built. The owner has answered its three questions, below. The weather station's first slice, which this was to follow, is built and not yet tested in game.
+**Status (5 Dec 2026):** design only, nothing built. The owner has answered its three questions, below. The weather station's first slice, which this was to follow, is built.
 
 **Where it came from:** the agent's suggestion of brand new ground, after the huge telescopes. The owner: "write the ground-listening design for now and do the weather as
 well, all step-wise if necessary ^ ^".

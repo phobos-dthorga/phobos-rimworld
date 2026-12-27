@@ -382,5 +382,5 @@ None of these is a test in game, bar the rows marked passed.
   UH-60](../archive/uh60-blackhawk.md), [the C-17](../archive/c17-globemaster.md); with [vehicle damage](vehicle-damage.md),
   [Vehicle Framework's fires](../archive/vehicle-framework-fires.md).
 - **The register**: [patches for other authors' faults](../temporary-patches.md), living and gate-checked.
-- **Records kept in place** (they cover Patches and another system): [soldiers keep their guns](../soldiers-keep-their-guns.md),
+- **Records kept in place** (they cover Patches and another system): [soldiers keep their guns](../archive/soldiers-keep-their-guns.md),
   [nuclear strikes, vehicles and people](../nuclear-strike-effects.md), [air-defence tie-ins](../air-defence-tie-ins.md).

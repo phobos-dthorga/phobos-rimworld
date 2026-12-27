@@ -115,5 +115,5 @@ overturns an earlier one says so.
 [uv]: ../utility-vehicles-design.md
 [ms]: ../vehicle-militarised-service-vehicles.md
 [rg]: ../archive/research-gates-audit-2026-11-17.md
-[da]: ../dependency-audit-2026-11-18.md
+[da]: ../archive/dependency-audit-2026-11-18.md
 [ag]: ../../../src/PhobosFramework.Vehicles/AGENTS.md

@@ -461,6 +461,6 @@ None of these is a test in game.
 - **Records kept in place** (they cover farming and another system, or designs not yet built): [farm
   machines](../farming-machines.md), [farming batch one](../farming-batch-one.md), [farming batch two](../farming-batch-two.md),
   [soil rules](../farming-soil.md), [farms on other tiles](../farming-remote-farms.md), [the fault-read of D'thorga
-  Farming](../fault-read-2026-11-21.md).
-- **Also cited**: [tractor recordings](../farming-tractor-recordings.md) (the engine sounds' sources), [what four new mods teach
+  Farming](../archive/fault-read-2026-11-21.md).
+- **Also cited**: [tractor recordings](../archive/farming-tractor-recordings.md) (the engine sounds' sources), [what four new mods teach
   us](../archive/four-mods-study-2026-11-21.md) (the side-industry ideas).

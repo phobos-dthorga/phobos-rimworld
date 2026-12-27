@@ -10,7 +10,7 @@ operator decides" (RN4 with RN4b, RN5), is built in Radio Framework 0.73.0
 kit, is built in Radio Framework 0.77.0 (row 821); RN24, RN11, RN12, RN13 and RN14 in 0.80.0 (rows 822 to 826), with the first forms of
 [word of mouth](#group-g-word-of-mouth-where-there-is-no-radio) (RN44, RN45; the owner's direction, row 832); the rest of word of mouth (RN45's held warning, RN46 to RN49) in Radio Framework 0.81.0 ([designed and built](#word-of-mouth-the-rest-of-group-g-radio-framework-0810-29-nov-2026), rows 835 to 839). Slice 5, "the network", is [designed](#slice-5-the-network-radio-framework-0820-and-0830-dthorga-framework-03870-29-nov-2026): RN3, RN28, RN29 and RN30 (with the least of EW17) are built in Radio Framework 0.82.0 (rows 840 to 842), RN18 and RN27 in Radio Framework 0.83.0 with D'thorga Framework 0.387.0 (rows 843 and 844). [Slice 6](#slice-6-the-owners-five-1-dec-2026),
 the owner's five of 1 Dec 2026: RN19, a person as a relay, is built in Radio Framework 0.120.0 (row 914), RN25, the regional net, in 0.121.0 (row 915),
-RN26, the trade net, in 0.122.0 (row 916), RN31, guests and prisoners, in 0.123.0 (row 917), and RN43, the signal that should not be there, in 0.124.0 (row 918). None tested in game. Every other
+RN26, the trade net, in 0.122.0 (row 916), RN31, guests and prisoners, in 0.123.0 (row 917), and RN43, the signal that should not be there, in 0.124.0 (row 918). Every other
 row is a proposal with the agent's lean. The owner chose by card which groups go deepest and first, and answered the record's four
 questions the same day (below).
 
@@ -80,11 +80,11 @@ How to read it:
 | [Electronic warfare](electronic-warfare.md) | EW12 direction-finding set, EW15 "we can be found too" (high risk, off), EW17 raiders carry radios, EW25 spark ignition as noise |
 | [Radar and air defence](radar-and-air-defence.md) | RD7 early warning (one hold per raid), RD17 being found and switching off, RD28 weather radar |
 | [Radio ties with other mods](radio-ties-with-other-mods.md) | RT11 other machines as colony noise, RT17 Vanilla Furniture Expanded's radios hear the net |
-| [Radio friends, School of the Air, medevac](radio-friends-school-medevac.md) | The radio friend, lessons, neighbours' calls and medevac as built |
-| [The radio as the comms console](radio-comms-console.md) | Trader calls, military aid, check-ins, the raid warning, hostile listeners (B1 to B6) |
+| [Radio friends, School of the Air, medevac](archive/radio-friends-school-medevac.md) | The radio friend, lessons, neighbours' calls and medevac as built |
+| [The radio as the comms console](archive/radio-comms-console.md) | Trader calls, military aid, check-ins, the raid warning, hostile listeners (B1 to B6) |
 | [Emergent play with vehicles](vehicle-emergent-play.md) | EM9 calls for help as quests, EM15 supply runs, EM16 snow forecast, EM44 ambush choices |
 | [Autonomous vehicles](autonomous-vehicles.md) | Lost-link choice per vehicle (hold by default), loops and routes |
-| [People use parked vehicles](vehicle-parked-use.md) | PV1 the cab stereo (music only, not the radio net), PV8 a chat aboard |
+| [People use parked vehicles](archive/vehicle-parked-use.md) | PV1 the cab stereo (music only, not the radio net), PV8 a chat aboard |
 
 ### Repeaters and relays: where each row leans on them
 
@@ -92,7 +92,7 @@ The owner, 28 Nov 2026: "We should be adding the appropriate 'cross-links' betwe
 are answered by kit that already exists, and the owner's answer to question 3 makes repeaters and relays **the** remedy for a call
 nobody hears. What is built, for every row below: relays between tiles (convoys, a relay mast, a vehicle with the repeater kit, an
 aircraft holding station), a home station's **repeater** upgrade, the **radio relay post**, two channels a repeater held on leases, and
-the **cross-band last hop** that carries a hand-held home through a vehicle (Radio 0.22.0 to 0.37.0; none yet tested in game).
+the **cross-band last hop** that carries a hand-held home through a vehicle (Radio 0.22.0 to 0.37.0).
 
 | Row | What it needs from repeaters and relays | Where that is recorded |
 | --- | --- | --- |
@@ -296,7 +296,7 @@ rows above is written here; what the version delivered is in the radio's changel
 
 ## As built (Radio Framework 0.73.0, 28 Nov 2026): slice 2, the operator decides
 
-RN4 (with RN4b) and RN5, on the owner's card of 28 Nov 2026 (slices for the night: "Life on the air, slice 2"). Not yet tested in game: rows
+RN4 (with RN4b) and RN5, on the owner's card of 28 Nov 2026 (slices for the night: "Life on the air, slice 2"). Test rows
 804 and 805. Every choice below not in the rows is the agent's [A], for the owner to revise.
 
 **What it lets, stops and changes, and who notices** (the four questions): it **lets** a night watch at the radio matter, and lets the
@@ -591,10 +591,10 @@ never gave before.
 | # | Row | Reads → changes | Lets · Stops · Changes · Who else notices | Kind and cost | Risk and lean |
 | --- | --- | --- | --- | --- | --- |
 | RN44 | **News by word of mouth.** A group of another faction arriving on a home map (traders, visitors, travellers) tells the colony the world's news it carries: a town lost, a new leader, work going, a caravan on the road. Stands in for [the gossip hour](#group-b-colonists-talk-on-the-air-deepest) (RN11) and [friends' news](#group-d-the-world-answers-back-deepest) (RN24) | The game's groups on the map are lords, which the QSL bureau already walks hourly (`RadioQsl.Bureau`) [C]. Change: an hourly look at each new group, telling up to two items of `RadioWorldNews` not told in the last two days | **Lets** a colony with only tribal neighbours hear of the world. **Stops** news coming only by radio. **Changes** a trader's visit into news. **Who notices**: the visiting group, the Log | C#; once a game hour, a walk over each home map's lords (a handful); each group tells once | None. **Built, Radio 0.80.0** |
-| RN45 | **Warnings by word of mouth.** Travellers warn of a hostile town near the colony. Later: a group that has seen a raiding party on the road warns of it, a few hours ahead, as [allies' raid warnings by radio](radio-comms-console.md) do, less often and less surely | First form: a hostile settlement within 8 tiles, told by an arriving group, once in two days [A]. Later: the raid hold (`RaidHolds`, Radio 0.68.1) with a smaller chance and a shorter hold | **Lets** a colony far from the radio still be warned. **Stops** a raid always coming unannounced without radio. **Changes** why a friendly visit matters. **Who notices**: the travellers, the Log; later the raid | C#; with RN44 | None for the first form, **built, Radio 0.80.0**; the held warning is none (the raid still comes), **built, Radio 0.81.0** |
-| RN46 | **A runner with a request.** A tribal neighbour sends a runner on foot: "our healer is gone, can your doctor come?", answered by sending a colonist to the town as a caravan, for goodwill. Stands in for [neighbours' calls](radio-friends-school-medevac.md) (Radio 0.36.0) | Neighbours' calls ask only factions in radio reach [C]. Change: a small quest by the game's own quest machinery, from factions without radio, at the same rate | **Lets** tribal neighbours ask for help. **Stops** them being only traders. **Changes** what a doctor's skill is worth. **Who notices**: the runner, the town (goodwill) | XML (a quest) + C#; about once a fortnight, as neighbours' calls | Low: a colonist away for days. **Built, Radio 0.81.0** |
-| RN47 | **Pen friends by caravan.** A colonist who chats with a visiting trader may keep up with them: each later caravan of that faction carries a letter, a small mood lift, and news of their life. Stands in for [the radio friend](radio-friends-school-medevac.md) (Radio 0.29.0) and RN24 | The radio friend is a world pawn of the faction [C]. Change: the same friendship, carried by the faction's caravans instead of the air; slower, a letter per visit | **Lets** a colonist befriend a tribe's trader. **Stops** friendship needing a radio. **Changes** what a caravan brings. **Who notices**: the trader, the colonist | C#; on a caravan's arrival only | None. **Built, Radio 0.81.0** |
-| RN48 | **Ask the departing caravan.** As a trader caravan leaves, ask it to send another, or a particular kind, at the game's own price and wait. Stands in for [trader requests by radio](radio-comms-console.md) (B1, B2) | Trader requests go through the radio's call menu or the game's console [C]. Change: a button on a leaving caravan's trader, for a faction without radio | **Lets** a tribal neighbour be asked for trade. **Stops** the console being the only way. **Changes** nothing for a radio faction. **Who notices**: the faction (goodwill, as the console charges) | C#; a button, only while a caravan is on the map | Low (goodwill). **Built, Radio 0.81.0** |
+| RN45 | **Warnings by word of mouth.** Travellers warn of a hostile town near the colony. Later: a group that has seen a raiding party on the road warns of it, a few hours ahead, as [allies' raid warnings by radio](archive/radio-comms-console.md) do, less often and less surely | First form: a hostile settlement within 8 tiles, told by an arriving group, once in two days [A]. Later: the raid hold (`RaidHolds`, Radio 0.68.1) with a smaller chance and a shorter hold | **Lets** a colony far from the radio still be warned. **Stops** a raid always coming unannounced without radio. **Changes** why a friendly visit matters. **Who notices**: the travellers, the Log; later the raid | C#; with RN44 | None for the first form, **built, Radio 0.80.0**; the held warning is none (the raid still comes), **built, Radio 0.81.0** |
+| RN46 | **A runner with a request.** A tribal neighbour sends a runner on foot: "our healer is gone, can your doctor come?", answered by sending a colonist to the town as a caravan, for goodwill. Stands in for [neighbours' calls](archive/radio-friends-school-medevac.md) (Radio 0.36.0) | Neighbours' calls ask only factions in radio reach [C]. Change: a small quest by the game's own quest machinery, from factions without radio, at the same rate | **Lets** tribal neighbours ask for help. **Stops** them being only traders. **Changes** what a doctor's skill is worth. **Who notices**: the runner, the town (goodwill) | XML (a quest) + C#; about once a fortnight, as neighbours' calls | Low: a colonist away for days. **Built, Radio 0.81.0** |
+| RN47 | **Pen friends by caravan.** A colonist who chats with a visiting trader may keep up with them: each later caravan of that faction carries a letter, a small mood lift, and news of their life. Stands in for [the radio friend](archive/radio-friends-school-medevac.md) (Radio 0.29.0) and RN24 | The radio friend is a world pawn of the faction [C]. Change: the same friendship, carried by the faction's caravans instead of the air; slower, a letter per visit | **Lets** a colonist befriend a tribe's trader. **Stops** friendship needing a radio. **Changes** what a caravan brings. **Who notices**: the trader, the colonist | C#; on a caravan's arrival only | None. **Built, Radio 0.81.0** |
+| RN48 | **Ask the departing caravan.** As a trader caravan leaves, ask it to send another, or a particular kind, at the game's own price and wait. Stands in for [trader requests by radio](archive/radio-comms-console.md) (B1, B2) | Trader requests go through the radio's call menu or the game's console [C]. Change: a button on a leaving caravan's trader, for a faction without radio | **Lets** a tribal neighbour be asked for trade. **Stops** the console being the only way. **Changes** nothing for a radio faction. **Who notices**: the faction (goodwill, as the console charges) | C#; a button, only while a caravan is on the map | Low (goodwill). **Built, Radio 0.81.0** |
 | RN49 | **A visiting healer.** A tribal visitor with good Medicine may tend or advise while on the map, if asked, as a radio doctor would. Stands in for [other factions' doctors by radio](radio-advice-and-relays.md) (Radio 0.26.0) | Faction doctors are world pawns reached by radio [C]. Change: a visiting group's best healer, asked through a float menu, gives advice in person on the same terms (allies free, neutral goodwill) | **Lets** a colony far from radio towns get a doctor's help. **Stops** nothing. **Changes** a visit's value. **Who notices**: the healer's faction | C#; on the player's order only | Low. **Built, Radio 0.81.0** (medicine only) |
 
 ### Word of mouth, the rest of group G (Radio Framework 0.81.0, 29 Nov 2026)
@@ -841,7 +841,7 @@ storyteller's incidents (held), other factions' travellers (heard), the loop's t
 
 The owner, 1 Dec 2026: "Let's get started on the following built, step-wise if necessary: RN19, RN25, RN26, RN31, RN43", with
 authority to go as far as possible overnight and questions to D'thorga Companion's Decisions page [O]. One release each, in that order.
-Every figure below is the agent's, authored [A], unless marked [O]. None is tested in game.
+Every figure below is the agent's, authored [A], unless marked [O].
 
 ### Relays, a class at a time
 

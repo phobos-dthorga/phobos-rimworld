@@ -126,7 +126,7 @@ The handbook's HF radar equation [H] is used as it stands:
 | Row | What | Lets, stops, changes; who notices | Risk |
 | --- | --- | --- | --- |
 | OH1 | **The sum**, as above: a game-free rule beside `PassiveRadarRule` [C], with tests | The ground for the rest | None |
-| OH2 | **Two sites, built by caravan** [O]. Each is a place on the world map of the relay mast's kind, with no map of its own. Each grows by stages from what caravans bring, as [the valley telescope](radio-huge-telescopes.md#the-valley-is-a-site-like-a-relay-post) does. **They must stand 3 to 6 tiles apart**, and the sender offers the tiles that fit. Founded on land that is not mountainous: the arrays are kilometres long [A] | **Lets** a colony have a great work that is not inside its walls. **Stops** nothing. **Changes** where caravans go. **Noticed by** towns near it and anybody on HF | See [OH12](#d-keeping-it) |
+| OH2 | **Two sites, built by caravan** [O]. Each is a place on the world map of the relay mast's kind, with no map of its own. Each grows by stages from what caravans bring, as [the valley telescope](archive/radio-huge-telescopes.md#the-valley-is-a-site-like-a-relay-post) does. **They must stand 3 to 6 tiles apart**, and the sender offers the tiles that fit. Founded on land that is not mountainous: the arrays are kilometres long [A] | **Lets** a colony have a great work that is not inside its walls. **Stops** nothing. **Changes** where caravans go. **Noticed by** towns near it and anybody on HF | See [OH12](#d-keeping-it) |
 | OH3 | **The quarter it faces.** 90° [A]; one American sender covers 64° [FAS]. **Chosen when the receiver is founded, and fixed.** The window shows the ring and the quarter on the world map before anything is paid, with how many known hostile towns are in it and whether home is | **Lets** you choose whom to watch. **Stops** you watching everyone. **Changes** where you stand it | None: it is shown first |
 | OH4 | **One job at a time** [O], set at the radar console at home: air, ships, the sea, or the bands. It goes on until it is changed. A change takes an hour [A]. The real one serves them in turn too, and each takes time from the others [T] | **Changes** the day: watching the sea for a convoy is a day without raid warnings. **Noticed by** whoever is on radar watch | Low: the console says in plain words what is not being watched |
 
@@ -187,7 +187,7 @@ The handbook's HF radar equation [H] is used as it stands:
 
 ## What it costs
 
-**All [A], for the owner to revise.** Next to [the valley telescope](radio-huge-telescopes.md#what-they-cost-a), which is the greatest work there is, this is a little less in all.
+**All [A], for the owner to revise.** Next to [the valley telescope](archive/radio-huge-telescopes.md#what-they-cost-a), which is the greatest work there is, this is a little less in all.
 
 | | The sender | The receiver |
 | --- | --- | --- |
@@ -200,7 +200,7 @@ The handbook's HF radar equation [H] is used as it stands:
 - **Together:** 1,700 steel, 76 components and 10 advanced, in six stages. The steel alone is 850 kg, so it asks for a lorry or a long string of pack animals.
 - **Research:** `Over-the-horizon radar`, 4,000 points, after the long-range radar (3,000) and HF.
 - **Service:** 2 components a site, for a relay mast's 1.
-- **Electricity:** radioisotope generators carried there [O]: 1,000 to 3,600 W for the sender, 500 W for the receiver [A]. A receiving site of the American kind has a 500 kVA supply [FR], so this is a simplification. [Power lines](remote-power.md) are another way, since Radio 0.206.0.
+- **Electricity:** radioisotope generators carried there [O]: 1,000 to 3,600 W for the sender, 500 W for the receiver [A]. A receiving site of the American kind has a 500 kVA supply [FR], so this is a simplification. [Power lines](archive/remote-power.md) are another way, since Radio 0.206.0.
 
 ### Cost in play
 
@@ -268,7 +268,7 @@ It is to be measured with `scripts/perf.py` before it is called cheap. That asks
 ### In code
 
 - **`Physics/OverHorizonRule.cs`**: the sum, the patches and a raid followed hour by hour. Game-free, with tests.
-- **`Services/OverHorizon/`**: `WorldObject_PhobosRadarSite` is a relay mast with more to it, so relays, dishes, wear, raids and the world map's lines came with it. `OverHorizon` holds the pairs and the pictures, `RadarSites` the founding and the people, `SitePowers` the [electricity from elsewhere](remote-power.md), `TravellingPodTargets` the pods.
+- **`Services/OverHorizon/`**: `WorldObject_PhobosRadarSite` is a relay mast with more to it, so relays, dishes, wear, raids and the world map's lines came with it. `OverHorizon` holds the pairs and the pictures, `RadarSites` the founding and the people, `SitePowers` the [electricity from elsewhere](archive/remote-power.md), `TravellingPodTargets` the pods.
 - **`RadarPicture`**: a far picture is a `SentPicture`, whether another home's or this one's.
 - **`RadarWarning.TryHold`**: the four hours stand for every other radar. One hold for a raid, as before.
 - **Defs**: `OverHorizon/Defs/OverHorizonRules.xml` has every figure, `OverHorizonSites.xml` the research, stages and costs.
@@ -344,7 +344,7 @@ Nothing. **Both questions were answered by the owner on 4 Dec 2026:**
 | | Question | The options, as put | The agent's lean | The answer |
 | --- | --- | --- | --- | --- |
 | 1 | Is its sound made from your own recording? | Yes, the recording itself · A made sound with its 12 sweeps a second · No sound, only the noise figure | **A made sound, modelled on it**: it can loop cleanly, be as faint or strong as the path is, and is ours without question | **A made sound, modelled on it**: "The former". Built with slice 3 |
-| 2 | What powers the sites? | Their own kit, always, as relay masts have · Chemfuel brought by caravan · Their own kit, or better with fuel | **Their own kit**: a simplification said plainly. A caravan for fuel every few days would make a chore of it | **None of these: our own radioisotope generators.** "Perhaps we can use our RTG design? It might need a few, but yeah. Or alternatively (or even as well), we can design a remote power solution and transmission towers." Built so; the power lines are [a record of their own](remote-power.md) |
+| 2 | What powers the sites? | Their own kit, always, as relay masts have · Chemfuel brought by caravan · Their own kit, or better with fuel | **Their own kit**: a simplification said plainly. A caravan for fuel every few days would make a chore of it | **None of these: our own radioisotope generators.** "Perhaps we can use our RTG design? It might need a few, but yeah. Or alternatively (or even as well), we can design a remote power solution and transmission towers." Built so; the power lines are [a record of their own](archive/remote-power.md) |
 
 ## Links with other records
 

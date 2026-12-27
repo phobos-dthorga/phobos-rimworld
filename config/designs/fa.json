@@ -5,9 +5,9 @@
     "title": "Factions that plan their attacks",
     "records": [
       "docs/development/faction-attacks.md",
-      "docs/development/faction-attacks-handoff.md",
-      "docs/development/faction-attacks-slice-2-handoff.md",
-      "docs/development/faction-attacks-slice-3-handoff.md",
+      "docs/development/archive/faction-attacks-handoff.md",
+      "docs/development/archive/faction-attacks-slice-2-handoff.md",
+      "docs/development/archive/faction-attacks-slice-3-handoff.md",
       "docs/development/rtg-carried.md"
     ],
     "since": {
@@ -394,7 +394,7 @@
       "id": "fa-s10",
       "name": "How long a raid warning lasts: each source that hears raiders on foot has a most of its own",
       "go": {"date": "2026-12-23", "words": "Go to build, by card: Raid warnings"},
-      "touches": ["src/PhobosFramework/Incidents/RaidHolds.cs", "src/PhobosFramework/WorldMap/RaidColumns.cs", "src/PhobosRadio/Services/RadioNews.cs", "src/PhobosRadio/Services/RadioNetwork.cs", "src/PhobosRadio/Services/TownPost.cs", "src/PhobosRadio/Services/MastListening.cs", "src/PhobosRadio/Services/RadarWarning.cs", "src/PhobosRadio/Services/RaidNets.cs", "mods/PhobosRadioFramework/Common/Defs/Radio/Rules.xml", "record: docs/development/raid-warnings.md"],
+      "touches": ["src/PhobosFramework/Incidents/RaidHolds.cs", "src/PhobosFramework/WorldMap/RaidColumns.cs", "src/PhobosRadio/Services/RadioNews.cs", "src/PhobosRadio/Services/RadioNetwork.cs", "src/PhobosRadio/Services/TownPost.cs", "src/PhobosRadio/Services/MastListening.cs", "src/PhobosRadio/Services/RadarWarning.cs", "src/PhobosRadio/Services/RaidNets.cs", "mods/PhobosRadioFramework/Common/Defs/Radio/Rules.xml", "record: docs/development/archive/raid-warnings.md"],
       "state": "firm",
       "after": [
         "fa-s5",

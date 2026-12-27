@@ -14,7 +14,7 @@ The owner answered all three choices on D'thorga Companion's Decisions page, eac
 
 ## Owner intent and scope
 
-The owner asked for ways enemies, allies and other NPCs could use handhelds, manpacks and vehicle radios, especially through existing D'thorga mods and optional third-party connections. They then asked how a player would see measured effects that would otherwise be invisible or indistinguishable. Finally, they requested this record and a [Claude handoff](npc-radio-claude-handoff.md).
+The owner asked for ways enemies, allies and other NPCs could use handhelds, manpacks and vehicle radios, especially through existing D'thorga mods and optional third-party connections. They then asked how a player would see measured effects that would otherwise be invisible or indistinguishable. Finally, they requested this record and a [Claude handoff](archive/npc-radio-claude-handoff.md).
 
 - **Owner direction:** explore both coordination and other uses; connect existing systems; make consequences legible.
 - **Agent proposals:** every catalogue entry, equipment role, presentation example, implementation order and risk grade below. Asking to record the ideas does not select them for implementation.

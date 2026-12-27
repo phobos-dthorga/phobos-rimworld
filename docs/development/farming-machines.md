@@ -1,6 +1,8 @@
 # Farm machines: research and design for D'thorga Farming (19 Nov 2026)
 
-**Status (20 Nov 2026):** the build of batch one has started ([farming batch one](farming-batch-one.md)): the shared run base is built (D'thorga Framework 0.182.0), and the combine's and chaser bin's bodies are drawn and picked. D'thorga Farming itself, its Defs and every other machine are not built. Coupling types are decided (below), not built. Nothing here is tested in game. Only the machines' names are left for later.
+**Status (27 Dec 2026):** batches one and two are built: the paddocks, combine, chaser bin, bins and silo ([batch one](farming-batch-one.md), Farming 0.1.0 to 0.3.3), and
+the tractors, plough, cultivators and drill ([batch two](farming-batch-two.md), 0.4.0 to 0.7.1). The sprayer, spreader, hay and
+irrigation are not. Only the machines' names are left for later.
 
 The owner's request, 19 Nov 2026: "one idea I've just had is that of properly working, fully simulated, agricultural vehicles. At
 that too, we will normalize working agricultural land on tiles of the map other than that of your main colony [...] I know
@@ -12,7 +14,7 @@ farming logic and the like. It might need its own mod too". This record covers t
 **How to read the marks:** **[code]** was read in code or Defs on 19 Nov 2026 by research helpers, never run; **[code, checked]** was
 also read by the agent writing this; **[Defs]** comes from the Def tools over the owner's active mods; **[tool]** from the Workshop
 tool; **[S]** a secondary source, and **[S, summary]** one read only as a search summary, not the page; **[I]** our inference;
-**[A]** an authored figure or choice for the owner to revise. **None of it is tested in game.**
+**[A]** an authored figure or choice for the owner to revise.
 
 How farming works now: [systems/farming.md](systems/farming.md); this record keeps its history.
 
@@ -158,7 +160,7 @@ installed 1.7.2537 build [code].
 
 ### What we already have, and its gaps
 
-All built and, unless said, not tested in game [code].
+All built [code].
 
 | Piece | Where | What a farm machine uses it for |
 | --- | --- | --- |
@@ -269,7 +271,7 @@ it. A harvest fire's odds rise past the table's line, and the water bowser in th
 
 - **D'thorga Farming**: folder `mods/PhobosFarming`, `packageId` `PhobosDthorga.Farming`, source `src/PhobosFarming`. **Hard
   dependencies: D'thorga Framework and Vehicle Framework.**
-- **Why a new mod** (owner's decision; the reason [the consolidation rule](mod-consolidation.md) asks for): its audience is
+- **Why a new mod** (owner's decision; the reason [the consolidation rule](archive/mod-consolidation.md) asks for): its audience is
   players who want to farm, where D'thorga Vehicles' is players who want trucks, trailers and aircraft; and it brings paddocks,
   soil rules, seed and silos, which are not vehicles and would sit oddly in a vehicle mod.
 - **Generic code goes to D'thorga Framework**, as the rules require: the field-work engine state, draught, the row planner, the

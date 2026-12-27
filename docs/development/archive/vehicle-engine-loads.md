@@ -149,7 +149,7 @@ These are why a step back is needed. Each makes a general load chain awkward, or
 | 6 | Displays that disagree | World-map range ignores stage fuel factors and the loads' fuel; the Engineer line shows the model's fuel power while the default burns the flat rate | `Service/VehicleRange.cs:57`†; `Presentation/InspectText.cs:168-169`† |
 | 7 | Two "accessories load the engine" routes | Cross-link 5 sits outside the engine model; turbine bleed air sits inside it | `CompPhobosVehicleSystems.cs:940`; `Powertrain.cs:436-438`† |
 | 8 | Performance already over its line | The one measurement had a full-model vehicle's rare tick at 0.131 ms against 0.1 ms | [vehicle health](vehicle-health-design.md), the measurement table |
-| 9 | Records behind the code | Stale status lines; the grid hook-up (Framework 0.120.0) has no design record | [the documentation audit](../docs-audit-2026-11-17.md) |
+| 9 | Records behind the code | Stale status lines; the grid hook-up (Framework 0.120.0) has no design record | [the documentation audit](docs-audit-2026-11-17.md) |
 
 ## How big the loads are (worked figures)
 
@@ -350,7 +350,7 @@ loads large enough to keep, and the rest could stay as figures on the Engineer l
 ## Other factions' vehicles
 
 - **In a raid on us:** other factions' vehicles run the light model, which has no engine model and no loads
-  ([the audit](../vehicle-other-factions-audit.md)), so nothing here applies and none is slowed or run dry sooner. Vehicle Framework
+  ([the audit](vehicle-other-factions-audit.md)), so nothing here applies and none is slowed or run dry sooner. Vehicle Framework
   already burns their fuel while they stand drafted; we add nothing to it. Agent default, following the owner's standing decision to
   keep the light model.
 - **Parked at a base we attack:** the same. A parked vehicle's tank is as Vehicle Framework left it.

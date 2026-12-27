@@ -1,14 +1,14 @@
 # Medical care, round two: the gaps left after the care needs (27 Nov 2026)
 
 **Status (27 Nov 2026):** slice 1, sharper dosing, is built in D'thorga Medical 0.33.0 ([as built](#as-built-medical-0330)), and
-slice 2, who is covered, in 0.34.0 with Framework 0.351.0 ([as built](#as-built-medical-0340)), not yet tested in game (rows 691 to
+slice 2, who is covered, in 0.34.0 with Framework 0.351.0 ([as built](#as-built-medical-0340)) (rows 691 to
 695). Slice 5 is done: the request to Search and Rescue's author was checked against its newest source and handed to the owner
 ([as done](#done-the-request-to-search-and-rescues-author)). Slice 3, prevention of our own, is built in 0.35.0 ([as built](#as-built-medical-0350)).
 Slice 4 waits, on the owner's "1, 2, 3, and 5, step-wise if necessary"; slice 4, diseases
 that spread, waits. The owner answered all eleven question cards on 27 Nov 2026
 ([the answers](#the-owners-answers-27-nov-2026-by-card-with-every-option-offered)).
 
-The owner, 27 Nov 2026, of the gaps and suggestions listed once the [care needs](medical-care-needs.md) were finished: "I wish for all
+The owner, 27 Nov 2026, of the gaps and suggestions listed once the [care needs](archive/medical-care-needs.md) were finished: "I wish for all
 of these gaps and suggestions to be fulfilled", then "Go ahead and write the record with the question cards". How care works today:
 [injuries and care](systems/medical-injuries-and-care.md). Every figure and class marked [A] is the agent's, authored, for the owner to
 revise.
@@ -91,7 +91,7 @@ Slice 1, as designed below, with these differences and findings.
 | Item on the list | What was found (27 Nov 2026) | So |
 | --- | --- | --- |
 | Triage's three open points | **All three are built**, in D'thorga Medical 0.7.0: the needle decompression kit, the button beside the health tab's medicine choice, and the expectant tag shown as an icon (the owner's answers of 7 Nov 2026, [the triage record](archive/triage.md#open-points-and-upstream)). The agent's note saying they were open was three weeks stale | Nothing to build. Not yet tested in game, as the rest of triage |
-| Medevac by radio | **The owner chose it on 27 Nov 2026 and another session is building it** ([radio friends, School of the Air, the medevac](radio-friends-school-medevac.md#the-flying-doctor-flies-a-medevac)): a convoy button, the Flying Doctor as its model | Left to that record. Nothing here |
+| Medevac by radio | **The owner chose it on 27 Nov 2026 and another session is building it** ([radio friends, School of the Air, the medevac](archive/radio-friends-school-medevac.md#the-flying-doctor-flies-a-medevac)): a convoy button, the Flying Doctor as its model | Left to that record. Nothing here |
 | Evacuation to a vehicle | **Ours is built**: Take casualties aboard carries the downed to a parked aircraft's litters, in doctors' work and in Search and Rescue's field rescue work. What is missing is Search and Rescue's own planner ending a rescue at a vehicle: its list of places is fixed in its code | A request for its author, drafted in the [soft-dependency record](soft-dependency-crosslinks.md). Card 11 |
 | Diseases that spread | **Vanilla Expanded Framework, which D'thorga Medical already requires, has a spreading comp** (`VEF.Hediffs.HediffCompProperties_Spreadable`): a radius, a chance, an interval, line of sight, spread within a caravan and in a chat, the game's own immunity factor, and **apparel or a stat that stops it**. No disease in the owner's game carries it | The model exists. This slice is mostly Defs, and masks come with it. Prevention in an outbreak (0.28.0) already treats a condition with this comp as an outbreak |
 | Items only used, never swallowed | The one medical item is the **healer mech serum** (1,300 silver). **The game has an operation that gives it** (`AdministerMechSerumHealer`), and triage already queues operations | No new job: triage queues that operation, under a rule of its own. Card 3 |

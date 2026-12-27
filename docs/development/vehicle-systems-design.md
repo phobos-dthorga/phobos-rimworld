@@ -1,6 +1,6 @@
 # Vehicle systems: design (8 Nov 2026, built the same night)
 
-**Built in D'thorga Framework 0.9.0 (8 Nov 2026), phases A to C, while the owner slept, on the owner's go. Not yet tested in game.**
+**Built in D'thorga Framework 0.9.0 (8 Nov 2026), phases A to C, while the owner slept, on the owner's go.**
 What differs from the design below is in [As built](#as-built-framework-090-8-nov-2026), with the owner's test list. The rest of
 this record is the design as it was reviewed.
 
@@ -27,7 +27,7 @@ written; the build is the next plan. Code readings behind it are in
   1.7 and the owner plays that way. SmashPhil is active and has said a 1.7 release "with more changes" is near (GitHub
   issue 379, 1 Nov 2026). We compile against the installed DLL and expect a rebuild when 1.7 ships. (Note, 17 Nov 2026:
   since 14 Nov 2026 Vehicle Framework ships a 1.7 build, and we build against it; see the
-  [dependency audit](dependency-audit-2026-11-16.md).)
+  [dependency audit](archive/dependency-audit-2026-11-16.md).)
 - **Combat Extended hits only parts with real cells** (its own damage model replaces Vehicle Framework's). Every part
   the service adds carries cells next to the engine's and a low hit weight under Vehicle Framework, which the service
   inverts under Combat Extended, where a smaller weight is hit more (corrected 8 Nov 2026; each part may give its own

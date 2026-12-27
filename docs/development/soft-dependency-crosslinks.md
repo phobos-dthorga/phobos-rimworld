@@ -178,7 +178,7 @@ One row per unbuilt proposal that names another author's mod. The design stays i
 - SD1 and SD2 touch only the player's vehicles: Vehicles at Work drives colonists' vehicles.
 - SD9 (EMP on electrics) works on any faction's vehicle under the part-hit rule, and is the one row here that changes a raid: EMP against
   raiders' vehicles drains their batteries too. Other factions' vehicles run the lite tier
-  ([audit](vehicle-other-factions-audit.md)), so the part rule must be confirmed to run there before this is claimed.
+  ([audit](archive/vehicle-other-factions-audit.md)), so the part rule must be confirmed to run there before this is claimed.
 - SD4, SD5 and SD7 need a parked, player-owned vehicle; a captured tanker joins them as any of ours.
 
 ## Cost per tick

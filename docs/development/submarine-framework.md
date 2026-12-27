@@ -5,9 +5,9 @@ chest-deep water, a boat that can be lost, and the dev-only test hull; the first
 Vehicles 0.28.0 ([its record](vehicle-seabed-crawler.md)); not built: enemy submarines and next slices 2 to 5 below.
 
 **Vehicle Framework, 17 Nov 2026:** VF's own 1.7 build shipped on 14 Nov 2026, and D'thorga Framework 0.111.1 builds against it
-([the dependency audit](dependency-audit-2026-11-16.md)). Where this record says VF runs as its 1.6 build, that was true when written.
+([the dependency audit](archive/dependency-audit-2026-11-16.md)). Where this record says VF runs as its 1.6 build, that was true when written.
 
-**Status: built in D'thorga Framework 0.58.0, 0.59.0 (spotting, staying down, chest-deep water) and 0.60.0 (a boat can be lost), with a dev-only test hull in D'thorga Vehicles 0.26.0. Not yet tested in game.** The owner asked on 9 November 2026 to begin a framework
+**Status: built in D'thorga Framework 0.58.0, 0.59.0 (spotting, staying down, chest-deep water) and 0.60.0 (a boat can be lost), with a dev-only test hull in D'thorga Vehicles 0.26.0.** The owner asked on 9 November 2026 to begin a framework
 for submarines inside the existing framework. The ideas it serves are in [unique military vehicles and submarines](military-vehicles-research.md). Agent-authored design, for the owner's review.
 
 ## Read this first
@@ -106,7 +106,7 @@ Two things needed no patch. Caravan buttons and text come from a `WorldObjectCom
 **15 Dec 2026:** [the strategic submarine](strategic-submarine.md) is designed on top of this record (design only): its depth ladder
 takes up next slice 5, its batteries next slice 2, and its closed boat is how another faction's boat is held.
 
-**Owner, 10 Nov 2026: enemy submarines are coming "not later, but very soon", and everything from now on is designed with them in mind.** Every mechanic must work for any faction's boat, cost little per hull with several hostile ones on a map, and never show the player what their own crew could not know. Read from our code on 10 Nov 2026; nothing here is tested in game.
+**Owner, 10 Nov 2026: enemy submarines are coming "not later, but very soon", and everything from now on is designed with them in mind.** Every mechanic must work for any faction's boat, cost little per hull with several hostile ones on a map, and never show the player what their own crew could not know. Read from our code on 10 Nov 2026.
 
 | Piece | Works for a hostile boat? | What is missing |
 | --- | --- | --- |

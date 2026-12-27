@@ -23,7 +23,7 @@ its six `sh-` cards answered): **D'thorga Submarines 0.1.0 exists** (`mods/Phobo
 menu, and her outside and structure wait as a paid request for the owner. The boat herself (SB9 to SB73) is otherwise not begun:
 no Def of hers, picture or setting exists. The owner's
 four card answers and four directions of 15 Dec 2026 are recorded [below](#the-owners-choices-15-dec-2026), and so are the nine answers from the
-Decisions page ([the cards](#the-cards)); the last card (`sb-first-host`) answered the same day: the large workboat is not built, so rooms that close are proved first on the Osprey's cabin. **The owner gave the go for the first slice, rooms that close** (15 Dec 2026: "continue with the start of the implementation"), and is measuring the Osprey's cabin; [the hand-off](strategic-submarine-handoff.md) says where to begin. Since 16 Dec 2026 every later slice is open too. Other submarine building (the Seabed Crawler) stays set aside (20 Nov 2026). **Since 19 Dec 2026 her slices and how far each has come are kept in `config/designs/sub.json`** (slice dp-s5), which `design-progress list` reads; this line stays for a person.
+Decisions page ([the cards](#the-cards)); the last card (`sb-first-host`) answered the same day: the large workboat is not built, so rooms that close are proved first on the Osprey's cabin. **The owner gave the go for the first slice, rooms that close** (15 Dec 2026: "continue with the start of the implementation"), and is measuring the Osprey's cabin; [the hand-off](archive/strategic-submarine-handoff.md) says where to begin. Since 16 Dec 2026 every later slice is open too. Other submarine building (the Seabed Crawler) stays set aside (20 Nov 2026). **Since 19 Dec 2026 her slices and how far each has come are kept in `config/designs/sub.json`** (slice dp-s5), which `design-progress list` reads; this line stays for a person.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today (with
 `scripts/query-code.py`, the game's 1.7 build), **[S]** a source says so ([sources](#sources)), **[I]** the agent's inference.
@@ -420,7 +420,7 @@ record.**
 ## Her own mod
 
 The owner [O]: "its own, fully dedicated, mod, that pulls from our other mods and third-party ones as necessary, either as soft or
-hard dependencies." The rule on [fewer, broader mods](mod-consolidation.md) asks a new mod for its reason: **different hard
+hard dependencies." The rule on [fewer, broader mods](archive/mod-consolidation.md) asks a new mod for its reason: **different hard
 dependencies, and a weight of art and code that players of the other mods should not carry.**
 
 | | The owner's answers [O] where marked; the rest the agent's lean [A], for the owner to revise |
@@ -430,7 +430,7 @@ dependencies, and a weight of art and code that players of the other mods should
 | **Works with, never needs** | D'thorga Medical (dose), Chemistry (air and fuels), Water Tap, Weather, Patches; Rimatomics, InterRim Ballistic Missile, The Dead Man's Switch, Combat Extended, Hospitality; every DLC |
 | **What does not go into it** | **Anything another mod could use goes to D'thorga Framework's core**, by the rules in `src/AGENTS.md`: rooms that close, the ledger and census, walk-in machines, the bridges between rooms, finding a vessel. The submersible code stays where it is |
 | **The Seabed Crawler** | Stays in D'thorga Vehicles for now: saves hold it. Moving it is a later question |
-| **The land pieces** | The VLF station and the ELF line are the radio's. The silo is the launch kit's. **The generator hall** ([walk-in machines](walk-in-machines.md)) is in D'thorga Framework, beside our radioisotope generators ([there since 0.441.0](rtg.md)). No reactor of ours [O, 15 Dec 2026] |
+| **The land pieces** | The VLF station and the ELF line are the radio's. The silo is the launch kit's. **The generator hall** ([walk-in machines](walk-in-machines.md)) is in D'thorga Framework, beside our radioisotope generators ([there since 0.441.0](archive/rtg.md)). No reactor of ours [O, 15 Dec 2026] |
 | **Made (16 Dec 2026, Submarines 0.1.0)** | By `rules/builds.md`, `licences.md` and `brand.md`: the project (`src/PhobosSubmarines`), the About file with the needs above, the products list, the release constants and a README opening with "dthorga". **Still to come**, with her first buildable thing: a Workshop page with its cards, and a chapter in the player guide |
 
 ## The order of slices

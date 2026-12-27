@@ -2,7 +2,7 @@
 
 **Request**: [ro-kit-paid.json](ro-kit-paid.json). **Why**: the owner's idea and cards of 26 Nov 2026, a reverse-osmosis kit for the water
 bowser and the Ullage "with its own, unique, art", and a membrane cartridge item with its own picture, made with the kit's pilot
-([work on the road](../../../docs/development/vehicle-road-work.md)). Both appear in the game world, so both went to the paid route
+([work on the road](../../../docs/development/archive/vehicle-road-work.md)). Both appear in the game world, so both went to the paid route
 (`assets/AGENTS.md`).
 
 | | |

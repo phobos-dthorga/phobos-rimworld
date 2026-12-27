@@ -31,7 +31,7 @@ brake's icon, whose house-look try waits for the owner to clear it with a friend
 both looks, the hydraulic pump (S110) and the turbo whistle (S114); each wants a fresh wording on a later night.
 
 **Old mod names below.** On 7 Nov 2026 Medical Equipment, Burns and Smoke, Emergency Dosing and Triage became parts of D'thorga Medical,
-and D'thorga Vehicle Patches became part of D'thorga Patches ([mod consolidation](mod-consolidation.md)). The rows keep the names they
+and D'thorga Vehicle Patches became part of D'thorga Patches ([mod consolidation](archive/mod-consolidation.md)). The rows keep the names they
 were written with.
 
 **Update, 12 Nov 2026: most of this list is done.** The owner judged night 3's candidates and picked the medical second set, the

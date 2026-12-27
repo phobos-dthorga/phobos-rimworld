@@ -234,7 +234,7 @@ The owner, 7 Dec 2026: **"Okay, let's implement Slices #1 and #2"**, meaning the
   the jammer's, the hand-helds' and a vehicle's own checks; the network then works without it. Nothing is broken and no part loses
   health.
 - **PU2**: "Reset sets the pulse tripped", radio watch work, first in its list: a quarter of an hour at the set; or by itself after a
-  day (the owner's card 1). **One pair of hands** (one front panel; `docs/development/many-hands.md`).
+  day (the owner's card 1). **One pair of hands** (one front panel; `docs/development/archive/many-hands.md`).
 - **PU3**: every station has **Unplug antennas** (a toggle) and **Unplug every antenna** / **Plug every antenna back in** (every
   station on the map). An unplugged station is off the air and cannot be tripped; the letter counts it as spared. The buttons borrow
   our coax pictures until their own are drawn in a local night run (`assets/phobos-radio/requests/pulse-buttons-icons.json`).

@@ -1,6 +1,6 @@
 # Radio on the go: hand-held calls while working, and one route for every call (1 Dec 2026)
 
-**Status (3 Dec 2026):** built in Radio Framework 0.135.0 (with D'thorga Framework 0.399.0's split attention), and the cross-band link and calls through home in 0.141.0 ([round three](#round-three-the-link-fitting-and-calls-through-home-radio-framework-01410-3-dec-2026)); not driving (OG11). Nothing is tested in game.
+**Status (3 Dec 2026):** built in Radio Framework 0.135.0 (with D'thorga Framework 0.399.0's split attention), and the cross-band link and calls through home in 0.141.0 ([round three](#round-three-the-link-fitting-and-calls-through-home-radio-framework-01410-3-dec-2026)); not driving (OG11).
 
 The owner, 1 Dec 2026: **"I want colonists to interact with their handheld radios simply while they're doing other tasks, just as you
 would in real life. It's really easy to multitask and talk on a handheld all at the same time, even while driving. [...] when it comes

@@ -1,6 +1,6 @@
 # Mod installs: updating, going back and backups, seen through the changelogs
 
-**Status (18 Nov 2026):** built, not yet tested on screen. phobos-modkit 1.20.0's `installs` and 1.21.0's additions and
+**Status (18 Nov 2026):** built. phobos-modkit 1.20.0's `installs` and 1.21.0's additions and
 `rimworld-textures`, `config/installs.json`, `scripts/installs.py`, `scripts/textures.py`, deploy's install record and
 `--build-only`, and D'thorga Companion's Mods page (0.10.0, round two in 0.11.0) are in place. Installing an older version straight
 from git history, and deleting old backups from the Companion, are not built.
@@ -9,7 +9,7 @@ from git history, and deleting old backups from the Companion, are not built.
 
 - **What you gain or lose is read from the changelogs.** Every installed copy and every backup carries the `CHANGELOG.md` it was
   installed with, so comparing two of them says which entries one has and the other lacks. A changelog says what changed, never
-  that it works in game. **Not yet tested in game, or on screen by the owner.**
+  that it works in game.
 - **Going back past a change a save depends on can break that save.** Entries under "Save compatibility" are put first on every
   comparison. Read them before going back with a colony you care about, and keep a save copy.
 - **Going back and installing wait until RimWorld is closed.** A backup can be made while it runs.

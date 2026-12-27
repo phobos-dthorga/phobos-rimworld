@@ -249,7 +249,7 @@ laptop, one battery draw every 250 ticks. Not measured yet: a recording with `sc
 - **[Radio mail](radio-mail.md)**: what all of it shows, and slice 6 for a laptop that falls into other hands.
 - **[Care, friends and frenemies by mail](radio-care-mail.md#c-tapes-the-shelf-the-wallet-and-the-recorder-step-2)** (design approved 5 Dec 2026): what counts as a screen for a video is a list in XML (its row CL20), so a laptop becomes one by data alone.
 - **[Radio advice and relays](radio-advice-and-relays.md#relays)**: a pocket terminal's text goes by the relays that carry data, and the phone's masts stand beside them.
-- **[Radio on the go](radio-on-the-go.md)** and **[radio everywhere](radio-everywhere.md)**: calls from wherever somebody is. Text is their quieter half.
+- **[Radio on the go](radio-on-the-go.md)** and **[radio everywhere](archive/radio-everywhere.md)**: calls from wherever somebody is. Text is their quieter half.
 - **[Data over the radio](radio-data-links.md)**: the speeds and sizes.
 
 ## Who chose what

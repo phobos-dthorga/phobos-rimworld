@@ -156,7 +156,7 @@ a save does not hold, for phobos-modkit's mood report. It runs while the game wr
 - **Dispatches** (0.448.0): what other factions send when asked. A `PhobosDispatchDef` is a kind; `DispatchOffers.For` gives its offers as
   plain data to whatever shows them; `GameComponent_PhobosDispatches` keeps the orders on their way, looks at them every 250 ticks, and has the
   first `PhobosCourierDef` that can go there bring the goods. A target is looked for on arrival, so a gravship is followed. The design is
-  [dispatches](../faction-dispatches.md).
+  [dispatches](../archive/faction-dispatches.md).
 - **`DispatchTalk`** (0.453.0) lays the pages out in a negotiation window: as it is for the comms console, and with the line's prices, favours and the
   reading back for a radio call (the Radio Framework's `RadioDispatchTalk`).
 - **Help with a breakdown** (0.449.0) is a dispatch whose goods are worked out: each `PhobosTroubleSourceDef` says which of the player's things
@@ -195,7 +195,7 @@ a save does not hold, for phobos-modkit's mood report. It runs while the game wr
 - **`PhobosWorkTypeSeedExtension`** on a WorkTypeDef (`Work/WorkTypeSeeding.cs`, Framework 0.354.0): the first time a save runs with
   the work type, each of the player's pawns starts it at its priority for the first listed work type it is able to do (rule
   `WorkTypeSeedRule`; a source the player switched off keeps it off). Once per save, by `GameComponent_PhobosWorkTypeSeeding`, which
-  keeps only the names done. D'thorga Patches' Rearm and refuel is the first user ([record](../rearm-and-refuel-work.md)).
+  keeps only the names done. D'thorga Patches' Rearm and refuel is the first user ([record](../archive/rearm-and-refuel-work.md)).
 
 ### Saves and data
 
@@ -214,7 +214,7 @@ a save does not hold, for phobos-modkit's mood report. It runs while the game wr
 - **`WorldPlaces`** names places in the player's words ("near Amber Anchorage", else the biome) and real distances (a tile about
   30 km, the owner's figure); **`WorldSeasons`** says when snow comes or lifts at a tile; **`BiomeGround`** reads a tile's typical
   terrain from the game's Defs; **`TileAir`** gives a tile's height above the sea.
-- **Power lines** (0.455.0, `PowerLines/`, [the record](../remote-power.md)): `WorldComponent_PhobosPowerLines` holds the stretches, the caravans at work and the
+- **Power lines** (0.455.0, `PowerLines/`, [the record](../archive/remote-power.md)): `WorldComponent_PhobosPowerLines` holds the stretches, the caravans at work and the
   towns' contracts, and settles who gets what (`PowerFlowRule`, game-free) when something changed and once a game hour. **`CaravanTravel`** answers whether a
   caravan or a convoy stands or travels, and sends either on. From 0.457.0: **`SiteBuild`** (`WorldMap/`), a place on the world map built in stages from what caravans
   bring, for the power places and the radio's radar sites; `PowerStations` and `PowerLineDangers`.
@@ -222,12 +222,12 @@ a save does not hold, for phobos-modkit's mood report. It runs while the game wr
   `PhobosWorldLineDef` and what it does a `WorldLineWorker`; `WorldComponent_PhobosWorldLines` keeps them. A line that is part of something larger subclasses `WorldLineNet<TStretch>` and keeps itself, as `PowerLineWorks`
   does. Under it is `WorldLineWorks<TStretch>`, a caravan working by itself along it. **`CaravanMachines.Register`** says which machines a caravan has for it, `LineCrew` what they make of the work
   (`LineCrewRule`, game-free, as `WorldLineRule` is for wear and the country). `CaravanTravel.Stuck` says why a caravan on its way does not move.
-- **The dangers of the air** (0.458.0, `Skies/`, [the record](../faction-dispatches.md#the-way-there-and-what-is-on-it)): `SkyWay` is a way across the world map, `Skies.Along` says what threatens
+- **The dangers of the air** (0.458.0, `Skies/`, [the record](../archive/faction-dispatches.md#the-way-there-and-what-is-on-it)): `SkyWay` is a way across the world map, `Skies.Along` says what threatens
   it, and `WorldComponent_PhobosSkies` holds the factions' radar stations and what the player knows of. `SkyRule` is the sum, game-free. `SkySight` (0.460.0) is where a fuller radar sum near the player's
   aircraft joins. **`CrashSites`** (0.459.0) puts the
   place where a flight came down on the world map, with its people and goods. **`StoryMercy`** (0.458.0, `Incidents/`) is the
   chosen storyteller's share in any chance of trouble that is not on its own list, as kind or unkind as that one is. **`FactionWars`** (0.461.0) says who is at war with whom: RimPacts' own list where it is, hostility elsewhere.
-- **How things changed** (0.461.0, [the record](../history-views.md)): `TrackLine` keeps a way on the globe as its corners, `TimeStrip` draws rows of marks over time (and since 0.462.0 an amount below them, `TimeStrip.Line`), and `WhatIsNew.Mark` puts a dot
+- **How things changed** (0.461.0, [the record](../archive/history-views.md)): `TrackLine` keeps a way on the globe as its corners, `TimeStrip` draws rows of marks over time (and since 0.462.0 an amount below them, `TimeStrip.Line`), and `WhatIsNew.Mark` puts a dot
   on a row that says something else than when the player last looked.
 - **`ItemFinder`** finds a tool a job needs, on the map or aboard a caravan; **`PackedThings`** lets a list of supplies name a
   building that packs up, found packed in storage or cargo. **`PawnGear`** (0.381.0) lists a comp's kind on what a pawn wears, then
@@ -244,7 +244,7 @@ a save does not hold, for phobos-modkit's mood report. It runs while the game wr
   battery model, game-free in `StorageBatteryRule`. Its building drives it: it calls `Step` on its rare tick with its draw, whether
   it runs off the grid and whether the grid could charge it, takes `GridWatts` from the grid, and asks `Carries(mostWatts)` when the grid
   is down. First used by the radio's stations. **Since 0.440.0** the upgrade figure `standbySteadyWatts` is a source that never rests
-  (`SteadySourceRule`, [radioisotope power](../rtg.md)): it carries the draw first, charges with the rest, and warms the room; and a battery that cut
+  (`SteadySourceRule`, [radioisotope power](../archive/rtg.md)): it carries the draw first, charges with the rest, and warms the room; and a battery that cut
   out waits until a tenth above its low warning. **Since 0.441.1** that source can crack when its building is wrecked (`RadioisotopeCapsule`, shared with the
   generators); `steadyDustCells` 0 on the comp's properties is for a source that cannot.
 - **`RaidHolds`** (0.383.0): one hold per raid. A mod of ours that holds a raid back for a warning (the radio's allied warning;
@@ -462,5 +462,5 @@ None of these is a test in game.
   [Logging](../../framework-modding.md#logging), [Tools for developers](../../framework-modding.md#tools-for-developers) and
   [Pictures, fades and progress bars](../../framework-modding.md#pictures-fades-and-progress-bars).
 - **Records kept in place** (they cover services and another system, or services not built): [seen-in-play
-  checks](../seen-in-play-checks.md), [mod consolidation](../mod-consolidation.md), [sound generation](../sound-generation.md), [a
+  checks](../seen-in-play-checks.md), [mod consolidation](../archive/mod-consolidation.md), [sound generation](../sound-generation.md), [a
   setup wizard on first load](../first-load-setup-wizard.md), [alternate looks](../alternate-looks.md).

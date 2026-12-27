@@ -4,7 +4,7 @@
     "id": "ao",
     "title": "Aircraft orders",
     "records": [
-      "docs/development/aircraft-orders.md"
+      "docs/development/archive/aircraft-orders.md"
     ]
   },
   "slices": [
@@ -14,7 +14,7 @@
       "state": "firm",
       "touches": [
         "src/PhobosFramework.Vehicles/Flight/",
-        "record: docs/development/aircraft-orders.md"
+        "record: docs/development/archive/aircraft-orders.md"
       ],
       "go": {"date": "2026-12-24", "words": "I want you to go through, `ao-s1`, towards, `ao-s3`, sequentially, if need be."},
       "rows": [
@@ -32,7 +32,7 @@
       "touches": [
         "src/PhobosFramework.Vehicles/Flight/",
         "src/PhobosFramework.Vehicles/Service/CaravanComp.cs",
-        "record: docs/development/aircraft-orders.md"
+        "record: docs/development/archive/aircraft-orders.md"
       ],
       "go": {"date": "2026-12-24", "words": "I want you to go through, `ao-s1`, towards, `ao-s3`, sequentially, if need be."},
       "after": [
@@ -51,7 +51,7 @@
       "state": "firm",
       "touches": [
         "src/PhobosFramework.Vehicles/Flight/",
-        "record: docs/development/aircraft-orders.md"
+        "record: docs/development/archive/aircraft-orders.md"
       ],
       "go": {"date": "2026-12-24", "words": "I want you to go through, `ao-s1`, towards, `ao-s3`, sequentially, if need be."},
       "after": [

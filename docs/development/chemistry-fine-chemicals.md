@@ -434,7 +434,7 @@ flowchart LR
 | # | Row | What it is | Needs |
 | --- | --- | --- | --- |
 | FC20 | **Penoxycyline** | An invented molecule. Its nearest real medicine is doxycycline [R: [Medical's round two](medical-care-round-two.md)], which is made from a fermented antibiotic by a step with hydrogen over a metal catalyst [C]. So: fermenter, then kettle, then crystalliser. Medical's rule already gives it in an outbreak [R] | FC11; our hydrogen; CH16 |
-| FC21 | **Go-juice and wake-up** | Invented molecules from neutroamine, each one more kettle step. Not medical, so Medical's care rules never give them [R: [care needs](medical-care-needs.md)] | FC7 |
+| FC21 | **Go-juice and wake-up** | Invented molecules from neutroamine, each one more kettle step. Not medical, so Medical's care rules never give them [R: [care needs](archive/medical-care-needs.md)] | FC7 |
 | FC22 | **The real ones, beside today's recipes** | **Prussian blue**: an iron salt and a ferrocyanide, 4 FeCl3 + 3 K4Fe(CN)6 → Fe4[Fe(CN)6]3 + 12 KCl; the ferrocyanide was first made from blood, potash and iron [C]. **Vitamin D**: a compound from wool grease, changed by ultraviolet light and then by gentle heat, the same atoms before and after [C]; a lamp in a vessel, as water splits only between a cell's plates. **Potassium iodide**: iodine from seaweed ash [C], only where Rimatomics, whose item it is, is active | **Beside today's recipes, as the way to make them in mass** [O, card `fc-real-routes`]; **on the back bench** by the owner's word of 24 Dec 2026. Prussian blue's recipe is the owner's choice |
 
 ### Who works it (FC23)
@@ -541,7 +541,7 @@ The owner asked for several generations of thought. Beyond what the rows already
 
 The cards were answered on 24 Dec 2026. Each record still carries one line pointing here, and its own rows change with the slice that
 builds them. Changed with the answers: [machine systems](machine-systems.md) (the model keeps its own record; the first kettle does not wait
-for the cost line), [care needs](medical-care-needs.md) (what the lethal-dependency rule covers) and [joint research](radio-data-links.md) (a
+for the cost line), [care needs](archive/medical-care-needs.md) (what the lethal-dependency rule covers) and [joint research](radio-data-links.md) (a
 result that is a thing).
 
 | Record | What it would gain |
@@ -552,7 +552,7 @@ result that is a thing).
 | [Analyser bench](analyser-bench.md) | AB8, assaying a batch (written with this record, design only) |
 | [Mail and data connections](mail-and-data-connections.md) | MD4 names this record as the batch-quality design it waits for |
 | [Medical's round two](medical-care-round-two.md) | A pointer beside "Machines, not germs" |
-| [Care needs](medical-care-needs.md) | A sentence on what the lethal-dependency rule covers (written 24 Dec 2026, on the owner's answer to `fc-own-order`) |
+| [Care needs](archive/medical-care-needs.md) | A sentence on what the lethal-dependency rule covers (written 24 Dec 2026, on the owner's answer to `fc-own-order`) |
 | [Mail and data from anywhere](remote-mail-and-data.md) | Cross-link rows: an unassayed dose, a culture host, a dependency on a chart that travels |
 | [Third-party libraries](third-party-libraries-2026-12-06.md) | thermo and chemicals as the estimator, once confirmed |
 | [Cross-links](soft-dependency-crosslinks.md) | "Luciferium stays out" narrowed to Luciferium Expansion in Factory Additions, which is what the owner decided on 28 Oct 2026 |

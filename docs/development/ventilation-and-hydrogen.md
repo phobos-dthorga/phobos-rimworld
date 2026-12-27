@@ -56,7 +56,7 @@ like the framework's gas mix. A vent works only where it can reach outdoors, whi
 
 | Question | For |
 | --- | --- |
-| Which mod holds the vent buildings? Agent lean: **D'thorga Burns and Smoke**, which owns room hazards (smoke, carbon monoxide), with the services in the framework. The alternatives are Medical Equipment (beside the electrolyser) or a small new mod. **Since 7 Nov 2026 Burns and Smoke and Medical Equipment are both parts of [D'thorga Medical](../../mods/PhobosMedical/README.md)** ([why](mod-consolidation.md)), so either answer means D'thorga Medical | Owner |
+| Which mod holds the vent buildings? Agent lean: **D'thorga Burns and Smoke**, which owns room hazards (smoke, carbon monoxide), with the services in the framework. The alternatives are Medical Equipment (beside the electrolyser) or a small new mod. **Since 7 Nov 2026 Burns and Smoke and Medical Equipment are both parts of [D'thorga Medical](../../mods/PhobosMedical/README.md)** ([why](archive/mod-consolidation.md)), so either answer means D'thorga Medical | Owner |
 | Should a flash fire also damage pawns in the room directly, or only through the game's fire? | Owner, after play |
 | Do the game's own vents (Odyssey's, vanilla's) count as passive vents for our gases? Inference first, under the gas rule | Agent, from the code |
 | The hydrogen figures above, before any Def carries them | Agent: find sources |
@@ -66,7 +66,7 @@ like the framework's gas mix. A vent works only where it can reach outdoors, whi
 *Merged into this record on 17 Nov 2026 from `workstation-environmental-effects.md`; kept as written.*
 
 
-A design record. **Nothing is built and nothing is tested in game.** The owner asked for it on 7 November 2026 ("design record now");
+A design record. **Nothing is built.** The owner asked for it on 7 November 2026 ("design record now");
 building waits for the owner's go. The idea is the owner's, from 5 November 2026: workstations give off gases and other environmental
 effects, and players can switch them on a kind at a time in a running colony.
 

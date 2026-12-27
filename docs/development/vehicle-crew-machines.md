@@ -1,7 +1,6 @@
 # Crew machines on vehicles and trailers (23 Nov 2026)
 
-**Status (23 Nov 2026):** partly built. CM1, CM2 and CM5 are built in D'thorga Framework 0.265.0 ([what was built](#built-cm1-cm2-and-cm5-23-nov-2026)),
-not yet tested in game; CM3 and CM4 are not built. The figures and every "agent default" below wait for the owner's word.
+**Status (23 Nov 2026):** partly built. CM1, CM2 and CM5 are built in D'thorga Framework 0.265.0 ([what was built](#built-cm1-cm2-and-cm5-23-nov-2026)); CM3 and CM4 are not built. The figures and every "agent default" below wait for the owner's word.
 
 How camping and life aboard work now: [systems/camping-and-life-aboard.md](systems/camping-and-life-aboard.md); this record keeps its history.
 

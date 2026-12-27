@@ -1,6 +1,6 @@
 # Rooms that close (15 Dec 2026)
 
-**Status (15 Dec 2026):** steps 1 and 2 of [the hand-off](strategic-submarine-handoff.md#the-steps-a-the-agents-proposal-for-you-and-the-owner-to-revise)
+**Status (15 Dec 2026):** steps 1 and 2 of [the hand-off](archive/strategic-submarine-handoff.md#the-steps-a-the-agents-proposal-for-you-and-the-owner-to-revise)
 built in D'thorga Framework 0.706.0 (the game-free rules with their tests, and the ledger service in the core), the first slice of
 [the strategic submarine](strategic-submarine.md#part-a-closed-first-sb1-to-sb8-and-sb74), with the owner's go of 15 Dec 2026
 ("continue with the start of the implementation"); see [as built](#as-built). **Slice sub-s1 is built** (23 Dec 2026): the owner

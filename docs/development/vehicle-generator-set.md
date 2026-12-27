@@ -11,11 +11,10 @@ generator-set sketch in [utility vehicles](utility-vehicles-design.md) and follo
 1.7 game loads) and are summarised in our own words; everything the record says will happen in play is a proposal.
 
 **Vehicle Framework, 17 Nov 2026:** VF's own 1.7 build shipped on 14 Nov 2026, and D'thorga Framework 0.111.1 builds against it
-([the dependency audit](dependency-audit-2026-11-16.md)). "The build the 1.7 game loads" above was true when written.
+([the dependency audit](archive/dependency-audit-2026-11-16.md)). "The build the 1.7 game loads" above was true when written.
 
 **Jammer mast (Vehicles 0.100.0, Framework 0.227.0; owner, 22 Nov 2026):** a new node, `GroundJammer`, jams within 18 cells while the set
-is set up and running, taking 800 W off the top of its output; designed in [the EA-6B Prowler's record](archive/ea6b-prowler.md), step 4. Not yet
-tested in game. Until its own icon is drawn it borrows the Osprey's infrared jammer icon, and it has no overlay on the truck until the
+is set up and running, taking 800 W off the top of its output; designed in [the EA-6B Prowler's record](archive/ea6b-prowler.md), step 4. Until its own icon is drawn it borrows the Osprey's infrared jammer icon, and it has no overlay on the truck until the
 mast's art exists (Vehicles 0.105.1: the icon it first named was not drawn, which stopped the Customize tab drawing at it).
 
 ## Read this first

@@ -137,7 +137,7 @@ bookshelf (an item), towns that trade almanacs.
 | AL3 | **The almanac page**: a Ledger page by year, each line clickable to the town and quadrum that caused it; and a book item on the colony's shelf, readable, made at the year's end if a home has a radio desk heard from the region [A] | **Noticed by** readers (a small joy of reading, as books already give) | Drawn only while open | None |
 | AL4 | **The year on the air**: the radio station's region news ([E. with your own station](living-region.md#e-with-your-own-station), [the broadcast station](radio-broadcast-station.md)) reads the year's summary; the weather almanac (WX11) supplies the colony's own climate lines | **Noticed by** listeners | One letter, once a year | None |
 | AL5 | **Only what was heard**: towns the colony never heard of appear as "a town to the north" (EC6's listening rule); world and faction lines are public | **Stops** the almanac from knowing more than the colony | As EC6 | None |
-| AL6 | **Pictures** ([how things changed](history-views.md)): the year's strip of output with its bands, drawn with `PhobosWidgets.PeriodGraph` | **Lets** the story be seen | As EC6 | None |
+| AL6 | **Pictures** ([how things changed](archive/history-views.md)): the year's strip of output with its bands, drawn with `PhobosWidgets.PeriodGraph` | **Lets** the story be seen | As EC6 | None |
 
 **New:** an `AlmanacRule` (game-free: facts to ranked lines and a name) and a year record saved per year. **Cost:** once a game year.
 **Save:** about 1 KB a year [A, to measure], kept for the colony's life or capped (question AL-b). **A next game needs:** a year, places, and

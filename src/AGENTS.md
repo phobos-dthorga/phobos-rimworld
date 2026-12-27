@@ -71,7 +71,7 @@ for word; the root's rules apply here too.
   the authoritative rule; extract duplication when you meet it, not later.
 - **Code kept in one place is held by a code guard**: the shared rule, `external/phobos-modkit/rules/one-place.md` (moved there on the
   owner's card of 1 Dec 2026, "Yes, every repository"). This repository's guards are `config/code-guards.json`; its first record is
-  `docs/development/code-tidy-2026-12-01.md`.
+  `docs/development/archive/code-tidy-2026-12-01.md`.
 - **Generic functions go to the Framework core** (owner, 8 November 2026). Any function that can reasonably be made
   generic, or that more than one Phobos mod or part uses, goes into D'thorga Framework's core (`src/PhobosFramework`,
   `mods/PhobosFramework`'s root folders) in the same change as its first consumer, even while only one consumer exists:
@@ -87,7 +87,7 @@ for word; the root's rules apply here too.
   uninstall sweep) and goes through its `PhobosGases` for any gas; never a second gas model. Existing mods
   adopt the helpers when next touched, not in a sweep.
 - **Fewer, broader mods** (owner, 7 November 2026: "an absolute metric tonne of disparate mods" had become hard to maintain;
-  `docs/development/mod-consolidation.md`). A new feature joins the existing mod for its audience as a part, with its own section in
+  `docs/development/archive/mod-consolidation.md`). A new feature joins the existing mod for its audience as a part, with its own section in
   that mod's settings and README, rather than becoming a mod: medical work goes in D'thorga Medical, a fix or patch for another
   author's mod goes in D'thorga Patches under that mod's `IfModActive` folder. A new mod needs a different audience or different hard
   dependencies, and says why in its design record. A merge keeps every namespace, class name, defName, language key and saved
@@ -164,7 +164,7 @@ for word; the root's rules apply here too.
   anything in code, none is named in a text players read, and where nothing is known of one, no kindness of ours is added.**
 - **Never override the storyteller's choices without a strong reason** (owner, 6 Dec 2026: "the storyteller should never be overridden
   except [with] a strong exception otherwise", after Location Matters showed what doing so does to other mods;
-  `docs/development/location-matters-lessons.md`). When a threat comes, which kind it is, who sends it and how large it is stay the
+  `docs/development/archive/location-matters-lessons.md`). When a threat comes, which kind it is, who sends it and how large it is stay the
   storyteller's. Our mods may give a threat an origin, warn of it, hold it back for that warning, and deal with what follows; the
   player's own defences may thin or turn back a raid on its way in, since that happens to the raid, not to the choice. They never
   cancel, swap, resize or add a threat to balance the game, and **a look ahead puts back what it chose** (`RaidChoices`). An exception
@@ -176,7 +176,7 @@ for word; the root's rules apply here too.
   layer per spot or per part), and materials go to it from several haulers. One pawn only where the task truly is one pair of hands
   (a single seat, a console, one tool or one place to stand) or the game itself allows one, and the code says why. The shared-work
   mechanism lives once, in D'thorga Framework's core (`ResumableWork`'s shared figure, `ManyHandsRule`). Existing tasks take this up
-  when next touched, not in a sweep (the owner's choice, 7 Dec 2026); `docs/development/many-hands.md` lists which still need it.
+  when next touched, not in a sweep (the owner's choice, 7 Dec 2026); `docs/development/archive/many-hands.md` lists which still need it.
 - **Cheap to run** (design principle 8). Recalculate when something changes, not every tick; cache and
   invalidate on events (hardware built or destroyed, weather, time-of-day band); use rare or long ticks.
   The owner's mod list is large, so a fraction of a millisecond per tick matters.

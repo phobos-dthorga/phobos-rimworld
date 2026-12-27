@@ -2,7 +2,7 @@
 
 **Status (28 Nov 2026):** living; written from the code at D'thorga Medical 0.25.0 and D'thorga Patches 0.40.0, the course's restart
 rule at Medical 0.26.1, and the course's end, the smallest dose shown and the caesium figures at Medical 0.38.0 (the owner's
-cards of 28 Nov 2026, [what writing the guides found](../guide-audit-decisions.md)). Built: the dose in
+cards of 28 Nov 2026, [what writing the guides found](../archive/guide-audit-decisions.md)). Built: the dose in
 grays and its repair, the course of radiation sickness, care that moves who lives, the harshness presets, a doctor's estimate or
 the exact dose, Dubs Rimatomics' doses taken and its old conditions converted, the strike's dose, worn shielding, fallout dust and
 the thyroid, the three medicines, late effects, harm in pregnancy, the radiation control point and area, and the dev actions.

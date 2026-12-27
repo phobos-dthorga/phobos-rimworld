@@ -18,7 +18,7 @@ approaching completely new territory." [O]
 - **Towns have a kind and a size already, in the owner's game** [O, C]: "metropolis", "large town", "modern village", "vicus". All of them come from one mod, Custom Base Framework. We read it where it is installed, and have sizes of our own where it is not.
 - **Towns change hands by default where a mod does that** [O], and keep their radio, their voices and your fans. **Nothing of ours ever wipes a town off the map, not even a nuclear strike** [O]: it would cheat the player.
 - **A nuked town stays, too** [O, seen in play]: it usually passes to the owner's side or an ally's, with the ground polluted and radioactive. [Why, in the code](#what-becomes-of-a-beaten-or-a-nuked-town).
-- **Other factions fly**, since Radio Framework 0.213.0, and [the radar remembers what it saw](history-views.md).
+- **Other factions fly**, since Radio Framework 0.213.0, and [the radar remembers what it saw](archive/history-views.md).
 - **Missiles between factions are there with the ballistic missile mod, but only in a nuclear war at its default settings**, which are the owner's today. So our small, ordinary crossfire (0.213.0) was new.
 - **Your storyteller sets the pace** [O]. Nothing here is a second storyteller.
 - **A gotcha of our two scales**: in tiles, an air band radio hears aircraft **thirty times farther** than a radar sees them. [LR8](#b-traffic-in-the-air) says what to do about it.
@@ -246,16 +246,16 @@ So **traffic has to pass near you to be seen**. Flights are drawn for the region
 
 #### Slice 4, the sky, as built (Radio 0.213.0)
 
-The owner, 5 Dec 2026: "Go for the sky ^ ^" [O], with a worry about history that became [a record of its own](history-views.md). LR6 to LR9, LR11 to LR13 and LR16.
+The owner, 5 Dec 2026: "Go for the sky ^ ^" [O], with a worry about history that became [a record of its own](archive/history-views.md). LR6 to LR9, LR11 to LR13 and LR16.
 
-**Where it is:** `Services/LivingSky/` (`GameComponent_PhobosSky`, `SkyFlight`, `SkyPlans`, `SkyHearing`, `SkyCrossfire`, `RadarTracks`), the game-free `Physics/SkyTrafficRule.cs`, and the flights in `Defs/Radio/SkyTraffic.xml`. In the Framework: `FactionWars` (who is at war, RimPacts' own list where it is). The scope, the world map and the dots are in [the history record](history-views.md#hv1-hv2-and-hv6-as-built).
+**Where it is:** `Services/LivingSky/` (`GameComponent_PhobosSky`, `SkyFlight`, `SkyPlans`, `SkyHearing`, `SkyCrossfire`, `RadarTracks`), the game-free `Physics/SkyTrafficRule.cs`, and the flights in `Defs/Radio/SkyTraffic.xml`. In the Framework: `FactionWars` (who is at war, RimPacts' own list where it is). The scope, the world map and the dots are in [the history record](archive/history-views.md#hv1-hv2-and-hv6-as-built).
 
 | The design said | What was built, and why [A] |
 | --- | --- |
 | LR6: names of aircraft in your game | Each kind of flight lists aircraft by name; one the game has, and the faction's level allows, gives its name, height and size. Without any, "cargo aeroplane" and the like |
 | LR6: flies by its level | Industrial factions and above. Tribes fly nothing |
 | LR6: drawn for the region | Towns within 40 tiles of a home, and only ways that pass within 14. **Nothing flies while no home has a radar or a station**: nobody would notice |
-| LR6 | **Nobody flies by choice where they would be shot at**, where [the dangers of the sky](faction-dispatches.md#the-way-there-and-what-is-on-it) are switched on |
+| LR6 | **Nobody flies by choice where they would be shot at**, where [the dangers of the sky](archive/faction-dispatches.md#the-way-there-and-what-is-on-it) are switched on |
 | LR7: the radar's own sum | As it was, and unknown until it answers or is identified. Civil flights answer every radar. **The sky's ordinary life calls nobody to the scope and rings no bell** |
 | LR8: heard once, as a line | When it passes nearest to a home within 40 tiles, by the ordinary link sum, on the air band or military UHF. A regular flight is written down twice, and then everybody knows its voice |
 | LR9: one Thursday it does not come | After three sightings it is known. It fails to come 5 times in 100, and always while its town is silent or was struck within 3 days. A word when it does not, when it is back and when it stops. Regular flights last 20 to 45 days |
@@ -332,7 +332,7 @@ flowchart LR
 Asked by the owner after seeing World Map in Motion (another author's mod) draw NPC caravans walking between towns, and taking it
 for ours: "we've been striving to implement this". The owner is turning that mod off, expecting it to clash. Nothing here is
 built, and before this section no record of ours had trader caravans that move on the world map: "{FACTION} trader on the move"
-(word of mouth) is a letter only, and [radar-on-the-move](radar-on-the-move.md) works out a horizon for caravans that did not yet
+(word of mouth) is a letter only, and [radar-on-the-move](archive/radar-on-the-move.md) works out a horizon for caravans that did not yet
 exist. The owner's answers to the four cards are [below](#ground-traffic-the-owners-answers).
 
 | Row | What | Lets, stops, changes; who notices | Cost | Risk and setting |
@@ -343,7 +343,7 @@ exist. The owner's answers to the four cards are [below](#ground-traffic-the-own
 | LR35 | **Routes follow the roads** [O], worked out once and kept, measured before anything is promised. **A setting lets the game's own world pathfinder route them instead** [O], for players who want ground and rivers respected | **Changes** what a road is worth: it is where traders pass | Route once for each trip; the pathfinder setting costs more | None. Setting: roads (default) or pathfinder |
 | LR36 | **Habits and absences**: the weekly trader from a town, and the week it does not come. A town hurt (LR14) sends none for a while [A] Since Signals and Society 0.531.0 (world industry slice 2, piece 5, card `wi2-route-dice` [O]) a run **from a deal lasts while the deal does**, its hour comes from a seed, never the dice, and a week is missed **only for a cause the colony is told** | **Lets** an absence be news, as LR9 does in the air | None beyond LR32 | None |
 | LR37 | **Meeting them**: your caravan crosses theirs to trade, help or fight. Attacking one costs goodwill with its faction, and its friends hear of it by radio [A] | **Lets** a choice of trade or piracy. **Noticed by** the faction, for good or ill | The game's own caravan meetings where they fit | Moderate, by the player's choice |
-| LR38 | **Ties**: the air band and VHF hear their chatter; a radar sees them by [radar-on-the-move](radar-on-the-move.md)'s horizon; mail mentions them; [VehicleRaid](vehicleraid-tie-in.md)'s town-sized vehicles may ride with them [A] | **Lets** every system we have see the same traffic | Reading only | None |
+| LR38 | **Ties**: the air band and VHF hear their chatter; a radar sees them by [radar-on-the-move](archive/radar-on-the-move.md)'s horizon; mail mentions them; [VehicleRaid](vehicleraid-tie-in.md)'s town-sized vehicles may ride with them [A] | **Lets** every system we have see the same traffic | Reading only | None |
 
 **Open for the build, not for the owner** [A]: whether a world object per caravan stays cheap enough with hundreds of mods (the
 radio's first rule is performance; a cap and region-only drawing are the plan), and how removing the mod from a save leaves its
@@ -469,7 +469,7 @@ does not need something different. **The owner answered its four questions on 11
 ([the answers](#traffic-at-sea-the-owners-answers-11-dec-2026)), and asked for the work to continue the same day ("Handoff, please, for
 another session to continue this work"), read as the go for LR39 to LR45. **LR46's go came on 13 Dec 2026**, with its four cards.
 
-**Why it is needed** [C, read 11 Dec 2026]: no world object of the game's is a ship. The marine radar (RMV5, [radar-on-the-move](radar-on-the-move.md#rmv5-as-built-slice-22-8-dec-2026))
+**Why it is needed** [C, read 11 Dec 2026]: no world object of the game's is a ship. The marine radar (RMV5, [radar-on-the-move](archive/radar-on-the-move.md#rmv5-as-built-slice-22-8-dec-2026))
 can only see boat convoys; ships that call ([working boats](working-boats.md), WB48) are made at the colony's map edge out of nothing on the
 world map; and ST2's town-to-town sea partners have nothing to feed them. Coasters are the missing traffic.
 
@@ -705,7 +705,7 @@ need, in any unit.
 
 #### Slice I2: the colony's coast station (LR51 to LR56)
 
-**A hand-off for the session that builds it** (13 Dec 2026): [coast-station-handoff.md](coast-station-handoff.md), with its cards, its order and what to know first. Most of all: coasters already read the true sea 48 hours ahead, so LR52's forecast saves nothing until a skipper without one sees less. **The cards are answered** (13 Dec 2026, [the owner's answers](#traffic-at-sea-the-coast-station-slice-i2s-answers-13-dec-2026)): a skipper's own look of 12 hours, a weather radar that warns ships at sea (LR66, new), a mast of its own, the ports paying, a button to relay, AIS on the map and the scope, and MF's night sky wave modelled.
+**A hand-off for the session that builds it** (13 Dec 2026): [coast-station-handoff.md](archive/coast-station-handoff.md), with its cards, its order and what to know first. Most of all: coasters already read the true sea 48 hours ahead, so LR52's forecast saves nothing until a skipper without one sees less. **The cards are answered** (13 Dec 2026, [the owner's answers](#traffic-at-sea-the-coast-station-slice-i2s-answers-13-dec-2026)): a skipper's own look of 12 hours, a weather radar that warns ships at sea (LR66, new), a mast of its own, the ports paying, a button to relay, AIS on the map and the scope, and MF's night sky wave modelled.
 
 | Row | What | Lets, stops, changes; who notices | Cost | Risk and setting |
 | --- | --- | --- | --- | --- |
@@ -925,7 +925,7 @@ own ships, its own way of reading the sea along a lane, and a one-way hearing fr
 
 ##### LR66, the weather radar warns ships at sea, as built (Radio 0.469.0)
 
-Built from the [hand-off](lr66-weather-radar-handoff.md) on 14 Dec 2026, with Framework 0.678.0, on five cards answered the same day
+Built from the [hand-off](archive/lr66-weather-radar-handoff.md) on 14 Dec 2026, with Framework 0.678.0, on five cards answered the same day
 ([the answers](#lr66-the-weather-radar-the-answers-14-dec-2026)). Rows 2509 and 2510.
 
 **What it is:**
@@ -1046,7 +1046,7 @@ that hear a place.
 
 #### Traffic at sea: the coast station, slice I2's answers (13 Dec 2026)
 
-**Seven cards, answered by card in the session on 13 Dec 2026** [O]: the five the [hand-off](coast-station-handoff.md#ask-the-owner-first-the-cards)
+**Seven cards, answered by card in the session on 13 Dec 2026** [O]: the five the [hand-off](archive/coast-station-handoff.md#ask-the-owner-first-the-cards)
 listed, and two that followed from reading the code. Every option offered is kept, the answer in bold and first.
 
 **What reading the code showed first** [code]: a coaster looks ahead for **the hours left of her trip**, at least 6 and at most 48
@@ -1071,7 +1071,7 @@ gains a night sky-wave model for MF, built before the band. **Setting expected**
 
 #### LR66, the weather radar: the answers (14 Dec 2026)
 
-**Five cards, answered by card in the session on 14 Dec 2026** [O]: the four the [hand-off](lr66-weather-radar-handoff.md#ask-the-owner-first-the-cards)
+**Five cards, answered by card in the session on 14 Dec 2026** [O]: the four the [hand-off](archive/lr66-weather-radar-handoff.md#ask-the-owner-first-the-cards)
 listed, and one that followed from the sea replay. Every option offered is kept, the answer in bold and first.
 
 | Card | Question | Options offered | The owner's answer |
@@ -1170,8 +1170,8 @@ It is to be measured with `scripts/perf.py` before it is called cheap, and that 
 
 - **[Mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X40: a town's own cells used by its leave, where the region's towns have them.
 - **[Mail that answers back](radio-mail-answers.md#c-the-new-features-in-the-mail)** (7 Dec 2026, design only): towns that write what really happened to them, with answers that mend them (MA17, MA18: the letters of LR13 and LR14); listeners who write, and mail that feeds the news (MA36, MA37: LR20 to LR23); a fate told by mail (MA38). Each says which slice here it waits for.
-- **[Dispatches](faction-dispatches.md)** (4 Dec 2026): help and goods one faction sends another, with or without you at either end. What may happen to them on the way (FD20 to FD24) is built in part in Framework 0.458.0, for anything here that flies: the sites and the sums (`Skies`), and **the storyteller's say in trouble that is not on its own list (`StoryMercy`), which LR17 and LR18 should use**. **LR10's place exists** (0.459.0, `CrashSites.Make`): what is left of LR10 is the distress call and why it fell. [The way there](faction-dispatches.md#the-way-there-and-what-is-on-it).
-- **[How things changed](history-views.md)** (5 Dec 2026): what the radars remember, trails, and what is planned for towns, links, prices and the log.
+- **[Dispatches](archive/faction-dispatches.md)** (4 Dec 2026): help and goods one faction sends another, with or without you at either end. What may happen to them on the way (FD20 to FD24) is built in part in Framework 0.458.0, for anything here that flies: the sites and the sums (`Skies`), and **the storyteller's say in trouble that is not on its own list (`StoryMercy`), which LR17 and LR18 should use**. **LR10's place exists** (0.459.0, `CrashSites.Make`): what is left of LR10 is the distress call and why it fell. [The way there](archive/faction-dispatches.md#the-way-there-and-what-is-on-it).
+- **[How things changed](archive/history-views.md)** (5 Dec 2026): what the radars remember, trails, and what is planned for towns, links, prices and the log.
 - **[The radio station](radio-broadcast-station.md)**: what towns hear, and who rings in.
 - **[Life on the air](radio-life-on-the-air.md#rn32-each-settlements-own-kit-built-radio-0770)** (RN32): towns' kits as they are.
 - **[Radar and air defence](radar-and-air-defence.md#part-2-what-a-radar-tells-the-colony)** (RD8, RD9): contacts, and friend or foe. Our own air defence, when it comes, must not shoot down the Thursday shuttle.

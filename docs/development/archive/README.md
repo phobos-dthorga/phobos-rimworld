@@ -222,3 +222,94 @@ work is all built or decided, and dated one-offs whose work is done. Each keeps 
 - [The turbocharger as a part and a system](vehicle-turbocharger.md) (26 Nov 2026): its part, readings, wear and failure.
 - [Working boats slice 2a hand-off](working-boats-2a-handoff.md) (10 Dec 2026): slice 2a from her name (WB58); done as far as passage (Framework 0.600.0).
 - [Working boats hand-off](working-boats-handoff.md) (10 Dec 2026): the rest of slice 1, in order; done, all four built (Framework 0.586.0 to 0.589.0).
+
+## Finished records, archived on 27 Dec 2026
+
+Archived when the owner asked for the design files to be tidied (27 Dec 2026): records whose work is all built, and hand-offs,
+audits and fault-reads whose work is done. What a few of them leave is in [outstanding work](../outstanding-work.md), "Left by archived
+records". Each keeps its last status line.
+
+- [A satellite planner](satellite-planner.md) (6 Dec 2026): the planet turns under orbits; needs, cover, launch windows; SPL1 to SPL13. All built.
+- [Aircraft countermeasures](aircraft-countermeasures.md) (6 Dec 2026): flares and chaff that look and work like the real thing; ACM1 to ACM18. All built.
+- [Aircraft destinations](aircraft-destinations.md) (10 Dec 2026): attack and land-here for the C-17 and kin; every refusal says why. Built.
+- [Aircraft orders](aircraft-orders.md) (9 Dec 2026): missions, taxiing, coming home dry, turning on the spot, stands, AO1-AO6. All built.
+- [An intake separator](vehicle-inlet-separator.md) (28 Nov 2026): a turbine aircraft's dust switch; the barrier clogs, IS1 to IS6. Built.
+- [Bug hunt, 11 to 14 Dec](bug-hunt-2026-12-14.md) (14 Dec 2026): 21 faults fixed, ten questions answered.
+- [Buildings that cannot turn hand-off](buildings-turn-handoff.md) (13 Dec 2026): the owner's "Make all fifteen turn". Done, but the harbour board's side pictures.
+- [Care needs](medical-care-needs.md) (26 Nov 2026): every medical item given or taken by rule, by need. Built (Medical 0.28.0 to 0.32.0).
+- [Carried RTG hand-off](rtg-carried-handoff.md) (15 Dec 2026): where things are and gotchas for RC1 to RC15. Built.
+- [Claude: NPC radio handoff](npc-radio-claude-handoff.md) (8 Dec 2026): scope, slices and boundaries for the trader call, since built (Radio 0.339.0, 0.340.0).
+- [Coast station hand-off](coast-station-handoff.md) (13 Dec 2026): slice I2 of traffic at sea (LR51 to LR56, LR66). All five steps built.
+- [Code tidy, vehicles and Framework](code-tidy-2026-12-01.md) (1 Dec 2026): ten repeated rules and the owner's cards. Both rounds built.
+- [Contracts](vehicle-contracts.md) (26 Nov 2026): settlements hire the player's trucks through the quest window; EM45 with EM9. Built.
+- [Crash record: stack overflow](crash-2026-11-09-stack-overflow.md) (9 Nov 2026): Prison Labor's loop, fixed by its author.
+- [Dependency audit](dependency-audit-2026-11-16.md) (16 Nov 2026): what the mods we build on changed during the owner's break. Decisions answered.
+- [Dependency audit, VF 1.7.2537](dependency-audit-2026-11-18.md) (18 Nov 2026): VF now enforces upgrade research; nothing of ours broke.
+- [Design handoffs](design-handoffs.md) (19 Dec 2026): a Hand off prompt per slice, and which slices can run together. Built.
+- [Diplomacy hand-off](diplomacy-handoff.md) (15 Dec 2026): slice 7's step 1 (WA11, trust, five treaties, the page). Built (Radio 0.480.0).
+- [Dispatches](faction-dispatches.md) (5 Dec 2026): help from other factions, and dangers on its way; FD1 to FD24. All built.
+- [Docs and pictures audit](docs-pictures-audit.md) (28 Nov 2026): pictures, diagrams and icons the docs and game lacked. What is left is in outstanding work.
+- [Doctors replace missing body parts](triage-replacement-parts.md) (1 Dec 2026): Triage fits parts from stock by grade and belief. Built 0.40.0.
+- [Documentation audit](docs-audit-2026-11-17.md) (17 Nov 2026): the checklist for cleaning up these documents. Followed by the clean-up of 23 Dec.
+- [Documentation clean-up](docs-clean-up.md) (23 Dec 2026): pages tightened, 38 records archived, word budgets in the gate. Done.
+- [Every radio counts](radio-everywhere.md) (3 Dec 2026): vehicles, aircraft and satellites on the radio, RV1 to RV6, all built.
+- [Faction attacks hand-off](faction-attacks-handoff.md) (15 Dec 2026): for the session that starts slice 1, the knowledge kit; done.
+- [Faction attacks, slice 2 hand-off](faction-attacks-slice-2-handoff.md) (15 Dec 2026): slice 2's first half, a raid's cause in its letter; done.
+- [Faction attacks, slice 3 hand-off](faction-attacks-slice-3-handoff.md) (15 Dec 2026): the rest of slice 3, steps 2 to 5; built, as far as the cards allow.
+- [Faction attacks, slice 4 hand-off](faction-attacks-slice-4-handoff.md) (19 Dec 2026): slice fa-s4, motor pools, the way in and means lost; built.
+- [Fault-read of D'thorga Farming](fault-read-2026-11-21.md) (21 Nov 2026): 66 faults in farming batches one and two. Fixed, a few left open.
+- [Fault-read of the Osprey's first batch](fault-read-2026-11-19.md) (19 Nov 2026): 30 faults in the Osprey, flight and armour work. Fixed.
+- [Fault-read of the vehicle work since 12 Nov](fault-read-2026-11-17.md) (17 Nov 2026): 36 faults in the vehicle code since 12 November. Fixed (Framework 0.120.5).
+- [Fault-read of the work since 14 Dec](fault-read-2026-12-16.md) (16 Dec 2026): 95 faults in seven areas and the log. Fixed, all but two.
+- [Fault-read of the work since 21 Nov](fault-read-2026-11-25.md) (25 Nov 2026): 51 faults in six areas. Fixed.
+- [Gathering runs](vehicle-gathering-runs.md) (19 Nov 2026): a vehicle fetching loose things by itself, by filter; the Talus first. Built.
+- [Headlights that light the ground](vehicle-headlights.md) (12 Nov 2026): a beam of the game's own light ahead of every vehicle. Built.
+- [HF in vehicles](radio-vehicle-hf.md) (30 Nov 2026): sets, antennas and bays, calls and aircraft. Built (Radio 0.90.0 to 0.95.0).
+- [How deep each vehicle fitting runs](vehicle-fittings-depth.md) (6 Dec 2026): how deeply each fitting is modelled, FDP1 to FDP14. All built; the table is `config/fitting-depth.json`.
+- [How long a raid warning lasts](raid-warnings.md) (23 Dec 2026): a ladder of warnings for raids on foot, RH1 to RH18. Built (Radio 0.546.0).
+- [How things changed](history-views.md) (5 Dec 2026): trails, rewind, strips of time, what is new; HV1 to HV7. All built.
+- [Huge radio telescopes](radio-huge-telescopes.md) (4 Dec 2026): a dish, a bowl, a valley off the map; HT1 to HT17. Built (0.193.0; ties 0.195.0).
+- [Identity](identity-cards.md) (5 Dec 2026): a tab of cards for every person, strangers too, drawn like QSL cards; ID1 to ID16. All built.
+- [Location Matters: what we learn](location-matters-lessons.md) (6 Dec 2026): raid home towns, their losses, news of them; LM1 to LM7, LM11 built.
+- [Logbook, QSL cards, SSTV, Morse](radio-logbook-qsl-sstv-morse.md) (27 Nov 2026): four more radio features on the owner's cards. Built (0.38.0 to 0.40.0).
+- [LR66 weather radar hand-off](lr66-weather-radar-handoff.md) (14 Dec 2026): step 5, a weather radar warning ships at sea; built (Radio 0.469.0).
+- [Many hands on one task](many-hands.md) (7 Dec 2026): several colonists share one vehicle or building job; every task of ours sorted. Built.
+- [Mid-work review](mid-work-review-2026-12-20.md) (20 Dec 2026): drifted copies, new save code, the owner's log and save; ten faults fixed. Done.
+- [Mod consolidation](mod-consolidation.md) (7 Nov 2026): eleven mods into six, how identities and settings were kept. Done.
+- [Mods we tie into without 1.7](mods-without-1.7-2026-12-22.md) (22 Dec 2026): who still looks after the 14, and forks. Cards answered; the IRBM fork taken.
+- [More effects](more-effects.md) (20 Dec 2026): signs for warning sounds, building lamps, wakes, aircraft and vehicles round two. All six slices built.
+- [One pipe model for vehicles and buildings](pipe-undersides.md) (18 Dec 2026): machines clear pipes; tankers join; no load error. All four slices built.
+- [Other factions' vehicles: an audit](vehicle-other-factions-audit.md) (11 Nov 2026): every player-faction check against the owner's rule. Built.
+- [People use parked vehicles](vehicle-parked-use.md) (25 Nov 2026): colonists use a parked vehicle by themselves. Built.
+- [Places left open](leftover-places.md) (24 Dec 2026): a map whose place has gone, its alert and closing it. Built (Framework 0.883.0).
+- [Player docs refresh](docs-refresh.md) (5 Dec 2026): new hero and guide pictures, shorter guides. What is left is in outstanding work.
+- [Power for far places](remote-power.md) (4 Dec 2026): power lines and power places, RP1 to RP12. All built (Framework 0.457.0).
+- [QSL cards in play](radio-qsl-in-play.md) (28 Nov 2026): cards as books, the bureau, the wall, awards, rare stations. Built (0.66.0 to 0.70.0).
+- [Radar on the move](radar-on-the-move.md) (6 Dec 2026): radars on vehicles, contacts to click on the world map; RMV1 to RMV16. All built.
+- [Radio friends, School of the Air, medevac](radio-friends-school-medevac.md) (27 Nov 2026): four radio features, owner's cards. Built.
+- [Radio jammers](radio-jammers.md) (6 Dec 2026): from a barrage to a slice of a band, and their console; JAM1 to JAM12. All built (Radio 0.247.0 to 0.328.0).
+- [Radio menus made clear](radio-menus-clear.md) (5 Dec 2026): rare stations as quests, short menus, a calls window; MC1 to MC16. Built.
+- [Radio: what to look at first](radio-first-look.md) (27 Nov 2026): five checks first, then rows 699 to 731 as met in play. A guide of its day.
+- [Radioisotope power](rtg.md) (4 Dec 2026): the radio stations' 70 W cell and four generators of our own. Built.
+- [Rearm and refuel](rearm-and-refuel-work.md) (27 Nov 2026): a work type of its own for rearming and refuelling, ucas included. Built.
+- [Rows still without evidence](test-automation-rows.md) (25 Nov 2026): 188 waiting rows sorted; its work moved to tests that accept themselves.
+- [Signal delay hand-off](signal-delay-handoff.md) (14 Dec 2026): LT1 and LT2, working out the delay and showing it. Built (Radio 0.461.0).
+- [Smoke run on a lean profile](smoke-run-design.md) (18 Nov 2026): our mods alone on the quick-test map before an install. Mostly built another way, as game runs.
+- [Soldiers keep their guns](soldiers-keep-their-guns.md) (19 Nov 2026): why soldiers fought with grenades under CE, and the fix. Built.
+- [Strategic submarine hand-off](strategic-submarine-handoff.md) (15 Dec 2026): starting rooms that close. Every step built.
+- [Territories hand-off](territories-handoff.md) (15 Dec 2026): where things are and gotchas for building territories. Both parts built.
+- [The Apache and Alligator](attack-helicopters.md) (22 Dec 2026): two attack helicopters in the fold; every third-party vehicle checked. Built.
+- [The C-130's hold and airdrops beside ours](c130-airdrops-beside-ours.md) (22 Dec 2026): weight, world-map drops, and our wind on their own. Built.
+- [The charge reserve](charge-reserve.md) (9 Dec 2026): loads switch off in order before a battery runs flat, keeping the start. Built.
+- [The Chinook and Caracal](transport-helicopters.md) (1 Dec 2026): two transport helicopters in the fold; real engines, hooks, bills. Built.
+- [The fittings audit](fittings-audit.md) (27 Nov 2026): which fittings' promises were only partly modelled. Five gaps found, all closed.
+- [The Hold tab](vehicle-hold-tab.md) (10 Dec 2026): every vehicle hold in one tab, unloaded one vehicle at a time. Built.
+- [The house battery, made honest](house-battery.md) (27 Nov 2026): charge with the battery, two on 24 V, lead-acid and lithium, frost. Built.
+- [The radio as the comms console](radio-comms-console.md) (27 Nov 2026): four shapes, six benefits, five downsides; the owner's two built (0.53.0, 0.64.0).
+- [The radio at a friendly town](town-help-by-radio.md) (3 Dec 2026): calls, cargo, fuel and repairs by townsfolk, TH1 to TH4. Built.
+- [Tractor recordings](farming-tractor-recordings.md) (20 Nov 2026): openly licensed tractor recordings by size. Picked and shipped.
+- [Trade merchants hand-off](trade-merchants-handoff.md) (15 Dec 2026): slice 5 of trade stock, our three merchants; done 15 Dec 2026.
+- [Upgrade queues](upgrade-queues.md) (24 Dec 2026): one queue rule for buildings, satellites and vehicles, UQ1 to UQ14. All five slices built.
+- [Wars of ours hand-off](wars-of-ours-handoff.md) (14 Dec 2026): slice 6 (WA1 to WA13) in six steps; built, the sixth with diplomacy.
+- [What writing the modding guides found](guide-audit-decisions.md) (28 Nov 2026): 16 findings, the owner's card answers.
+- [Work on the road](vehicle-road-work.md) (26 Nov 2026): surveys, bores, RO kit, test holes, tipping, ambushes, wrecked trailers, relays. Built.

@@ -1,11 +1,11 @@
 # The V-22 Osprey: design (18 Nov 2026)
 
-**Status (19 Nov 2026):** built and not yet passed in game: its Def (Vehicles 0.69.0), its rotors and tilting nacelles (0.70.0, Framework
+**Status (19 Nov 2026):** built: its Def (Vehicles 0.69.0), its rotors and tilting nacelles (0.70.0, Framework
 0.146.0 and 0.148.0), our own flight over the map (Framework 0.147.0 and 0.149.0, built by the flight work) and its upgrade tree (Vehicles
 0.72.0, Framework 0.150.0: second hook, armour kit, infrared jammer, terrain radar, inlet barrier), the rolling take-off (Vehicles 0.73.0,
 Framework 0.151.0) its guns (Vehicles 0.74.0, Framework 0.152.0: either ramp gun and the belly gun), circling (Vehicles 0.75.0, Framework 0.153.0) and a
 fast-rope bar and rescue hoist, as fittings (Vehicles 0.77.0, Framework 0.155.0), armour by class (Vehicles 0.78.0, Framework 0.156.0) and
-what it lands on (Framework 0.159.0). A [fault-read](fault-read-2026-11-19.md) before the first test found the guns could not
+what it lands on (Framework 0.159.0). A [fault-read](archive/fault-read-2026-11-19.md) before the first flight found the guns could not
 be fitted and the spinning rotors would not show, among others: its own faults are fixed in Vehicles 0.82.0 with Framework 0.163.0. Not built: the terrain radar's night-and-weather rule, sounds and drawn icons. The owner flew slice 1 in dev mode: "It does
 work but is extremely bare bones" (19 Nov 2026).
 

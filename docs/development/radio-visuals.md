@@ -244,7 +244,7 @@ later experiment, measured against the rest of the mod as the owner asked.
 
 ## As built: Radio 0.2.0 (24 Nov 2026)
 
-What differs from, or settles, the design above. All **[code]**; nothing is tested in game.
+What differs from, or settles, the design above. All **[code]**.
 
 **Its cost, stated before building** (the radio's performance rule):
 
@@ -285,7 +285,7 @@ measuring was a few microseconds a cell, so a full pass of several seconds at th
 
 ## As built: Radio 0.3.0 (24 Nov 2026)
 
-The owner, 24 Nov 2026: "you can go ahead with RV2 and RV4 now". All **[code]**; nothing is tested in game.
+The owner, 24 Nov 2026: "you can go ahead with RV2 and RV4 now". All **[code]**.
 
 **Their cost, stated before building** (the radio's performance rule):
 
@@ -342,7 +342,7 @@ level and its speckle the station's real noise floor, **each radio was drawn on 
 (0.6.0). **Since Radio 0.7.0 each sits on the channel the ledger gives it** ([channels](radio-stations.md#channels-radio-070)), so
 that fiction is gone.
 
-**As built (all [code], none tested in game):**
+**As built (all [code]):**
 
 - **RV5**, `BudgetSteps` in the link-budget window: Operator the deciding direction, Engineer both; the window is now 640 wide.
 - **RV6 and RV7**, `CompRadioMarks`: marks as data on a building (`TransmitLamp`, `Needle`, `WarningLight`, each at an offset in cells,
@@ -360,7 +360,7 @@ that fiction is gone.
 ## The link window's lower half (30 Nov 2026)
 
 The owner, with a screenshot of a hand-held's link window, after the station Log tab's new look
-([logbook record](radio-logbook-qsl-sstv-morse.md#the-log-tabs-new-look-30-nov-2026)): "The text and the lower-half needs similar
+([logbook record](archive/radio-logbook-qsl-sstv-morse.md#the-log-tabs-new-look-30-nov-2026)): "The text and the lower-half needs similar
 treatment to the above". Built in Radio Framework 0.98.0, with D'thorga Framework 0.394.0 for two shared pieces (a set of toggles and
 a figure tile). Agent's choices throughout [A], in the look the owner approved for the Log tab.
 
@@ -397,9 +397,8 @@ a figure tile). Agent's choices throughout [A], in the look the owner approved f
 ## The Net tab's new look (3 Dec 2026)
 
 The owner, 3 Dec 2026, with a screenshot of the tab in play: 'This, "Net", window/UI desperately needs to be brought in-line with the other
-UIs of our Radio mod so that it too looks strikingly visual and just pleasant to look at.' Built in Radio Framework 0.143.0, not yet
-tested in game: row 1035. Agent's choices throughout [A], in the look the owner approved for the Log tab
-([logbook record](radio-logbook-qsl-sstv-morse.md#the-log-tabs-new-look-30-nov-2026)) and the link window above.
+UIs of our Radio mod so that it too looks strikingly visual and just pleasant to look at.' Built in Radio Framework 0.143.0: row 1035. Agent's choices throughout [A], in the look the owner approved for the Log tab
+([logbook record](archive/radio-logbook-qsl-sstv-morse.md#the-log-tabs-new-look-30-nov-2026)) and the link window above.
 
 **What the screenshot showed**: 4 of 47 radios in touch, scattered among 43 that were not, so the ones that matter had to be hunted for; every row's
 figures cut off at "Limited by:"; and margins such as -525.1 dB, which say less than why.

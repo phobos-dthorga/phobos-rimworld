@@ -1,6 +1,6 @@
 # Missile patches: research and decisions (7 Nov 2026)
 
-**Since 7 November 2026 this mod is a part of [D'thorga Patches](../../../mods/PhobosPatches/README.md)** ([why](../mod-consolidation.md)); paths below are updated, the rest is as recorded.
+**Since 7 November 2026 this mod is a part of [D'thorga Patches](../../../mods/PhobosPatches/README.md)** ([why](mod-consolidation.md)); paths below are updated, the rest is as recorded.
 
 **Merged here on 17 Nov 2026**, each kept as written: [Strategic strike: design and decisions](#strategic-strike-design-and-decisions-7-nov-2026). **Moved out the same day**, as written: the RimPacts section to [RimPacts patches](rimpacts-patches.md), the Visit Settlements sections to [Visit Settlements patches](visit-settlements-patches.md).
 

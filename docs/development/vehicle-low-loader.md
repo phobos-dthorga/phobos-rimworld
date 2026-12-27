@@ -195,7 +195,7 @@ the people helper looks only at caravans that hold, tow or sling a vehicle.
 | [Keeping the F-35B](vehicle-f35b-keeping.md) JK16 | A jet that cannot fly, or her wreck, carried home. The deck refuses aircraft in `ll-s1`, but by its data, not in code (LL20). A wreck is a building, not a vehicle, so the holder must be able to take both before any save holds one |
 | [Trailers](vehicle-trailers.md) | A boat trailer is the same deck with "boats" in its data and a slip for ramps |
 | [The Fossor](vehicle-excavator.md) F5, F6 | Contracts reckon the trailer's pace (`ll-s2`), from the table above and not a flat speed. Raiders who dig could tow a digger in: the deck works for any faction, and unloads under their own driver |
-| [Upgrade queues](upgrade-queues.md) | A machine aboard keeps its queue, which waits and says why (LL23) |
+| [Upgrade queues](archive/upgrade-queues.md) | A machine aboard keeps its queue, which waits and says why (LL23) |
 | The prime mover and HW50 (`ll-s3`) | The deck, chains, ramps, riders and drawing are reused whole; only the coupling and the shared weight are new |
 
 **Generations ahead** [A]: a deck that carries two small vehicles; a machine that works from its deck; a convoy that knows which roads suit

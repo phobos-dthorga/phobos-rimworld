@@ -1,11 +1,11 @@
 # Vaccines and prevention for healthy pawns: design (7 Nov 2026)
 
-A design record for D'thorga Medical. **Nothing is built and nothing is tested in game.** The owner asked for it on 7 November 2026
+A design record for D'thorga Medical. **Nothing is built.** The owner asked for it on 7 November 2026
 ("design record now"); building waits for the owner's go.
 
 How injuries and care works now: [systems/medical-injuries-and-care.md](systems/medical-injuries-and-care.md); this record keeps its history.
 
-**Proposal 1 was taken into [care needs](medical-care-needs.md) on 26 Nov 2026**, as its "prevention in an outbreak" need, and built
+**Proposal 1 was taken into [care needs](archive/medical-care-needs.md) on 26 Nov 2026**, as its "prevention in an outbreak" need, and built
 there in D'thorga Medical 0.28.0; proposals 2 to 4 stay here, designed and not built. One finding from that
 build corrects this record: Biological Warfare's vaccines and antiserums name the game's own plague, flu, malaria and sleeping
 sickness (its Defs as patched, read 26 Nov 2026), not separate diseases as the first bullet below says.

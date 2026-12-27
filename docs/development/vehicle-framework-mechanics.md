@@ -9,7 +9,7 @@ XML on GitHub. Read 8 Nov 2026.
 
 **Note (17 Nov 2026):** since 14 Nov 2026 Vehicle Framework ships a 1.7 build on the Workshop, and D'thorga Framework builds against
 it. Where this record says VF on Steam is a 1.6 build, that the 1.7 game loads the 1.6 build, or that 1.7 is still to come, that was
-true on 8 Nov 2026 and is no longer. What changed for us is in the [dependency audit](dependency-audit-2026-11-16.md).
+true on 8 Nov 2026 and is no longer. What changed for us is in the [dependency audit](archive/dependency-audit-2026-11-16.md).
 
 ## Read this first
 

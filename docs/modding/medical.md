@@ -284,7 +284,7 @@ Keep an ingestible out of automatic dosing:
 
 ### Care needs
 
-The record: [care needs](../development/medical-care-needs.md). Every reason for a dose is a `PhobosCareNeedDef`
+The record: [care needs](../development/archive/medical-care-needs.md). Every reason for a dose is a `PhobosCareNeedDef`
 (`Common/Defs/Phobos/Dosing/CareNeeds.xml`): `order` (lowest first), `seriousness` (`Minor`, `Serious`, `LifeThreatening`),
 `defaultMode` (`Off`, `DoctorsOnly`, `DoctorsAndSelf`), `usesReserve`, `alertWhenUnmet` and a `workerClass` deriving from
 `Phobos.Dosing.Needs.CareNeedWorker`. Add a need with a Def and a worker of your own.
@@ -360,7 +360,7 @@ queue on their own, says so with this extension:
 </modExtensions>
 ```
 
-**Replacement parts** ([record](../development/triage-replacement-parts.md)) are found by their worker instead:
+**Replacement parts** ([record](../development/archive/triage-replacement-parts.md)) are found by their worker instead:
 
 - **Which recipes**: any whose worker is the game's `Recipe_InstallArtificialBodyPart` (or a subclass) with an added part, or
   `Recipe_InstallNaturalBodyPart`, by the body parts in its `appliedOnFixedBodyParts`.
@@ -868,7 +868,7 @@ which shares `Common/Defs/Phobos/Medical/Buildings_Nebuliser.xml` with the nebul
 
 The record: [The save bridge](../development/archive/medical-save-bridge.md).
 
-- **The bridge asks first**: convert now, not now, or never for this save ([mod consolidation](../development/mod-consolidation.md)).
+- **The bridge asks first**: convert now, not now, or never for this save ([mod consolidation](../development/archive/mod-consolidation.md)).
 - **It acts only while the gate is open**: a mod that adds body parts is active, and the save's own mod list does not include it.
 - Its log lines start with [D'thorga Medical: save bridge].
 

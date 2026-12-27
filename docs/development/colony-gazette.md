@@ -54,7 +54,7 @@ setting or settings."
 | --- | --- | --- |
 | The almanac: a named year, the year's facts, a Ledger page and a book item [C] | `AlmanacRule.cs`, `AlmanacBook.cs`, `MainTabWindow_PhobosLedger.Almanac.cs` | The pattern: a game-free rule turns saved facts into ranked lines. A `Book` subclass is read for recreation. The Ledger keeps the archive |
 | The living economy's saved history, quadrum by quadrum, with causes [C] | `EconomyRule.cs`, `LivingEconomy.*` | Most of the region's news. **The paper reads 5-day periods, finer than the quadrum**: see GZ1 |
-| How things changed: graphs, time strips and trails [C] | [history views](history-views.md), `HistoryRing`, `TimeStrip` | A paper can carry a small graph of a price or a harvest (GZ5) |
+| How things changed: graphs, time strips and trails [C] | [history views](archive/history-views.md), `HistoryRing`, `TimeStrip` | A paper can carry a small graph of a price or a harvest (GZ5) |
 | Broadcast evenings: a colonist on the air once a day [C] | `RadioBroadcast` in `Services/RadioWorld.cs`, its recreation in `Work/RadioEvenings.cs` (RN12) | Reads the latest issue (GZ9) |
 | Propaganda stations, and our evening as the answer [C] | `RadioPropaganda.cs` | Towns' papers with a slant (GZ27) follow the same ideoligion lines |
 | The broadcast station record [O, design only] | [radio-broadcast-station.md](radio-broadcast-station.md) | When built, its news hour reads the paper too |

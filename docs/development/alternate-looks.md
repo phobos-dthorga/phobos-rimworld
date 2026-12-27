@@ -1,6 +1,6 @@
 # Alternate looks: our good pictures as choices, not leftovers (19 Nov 2026)
 
-**Status (19 Nov 2026):** the owner's idea, recorded with what exists to build it on, and **held for later** at the owner's word: pursued when they have the tokens to do it properly, and only for the pictures it suits best. Nothing is built; nothing is tested in game.
+**Status (19 Nov 2026):** the owner's idea, recorded with what exists to build it on, and **held for later** at the owner's word: pursued when they have the tokens to do it properly, and only for the pictures it suits best. Nothing is built.
 
 The owner, later the same day: "when I have the tokens and such to pursue it properly, I guess we'll reserve it for the assets and the
 like it would work most appropriately for", and: "it's not really a design direction, per se, just a side effect of trying to make

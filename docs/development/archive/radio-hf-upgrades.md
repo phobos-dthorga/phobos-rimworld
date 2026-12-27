@@ -181,7 +181,7 @@ channel, as no digital use is counted on the map's ledger yet.
   room and a flat lead-acid battery become a thing to watch. Outside notices: the colony's calls for help during a blackout; a message
   when it runs low.
 - **Cost:** one sum a station each rare tick (every 250 ticks), only on stations with a battery fitted.
-- **Since Radio 0.186.0** a station may carry a radioisotope cell as well, and a battery that cut out waits for some charge before it gives power again ([radioisotope power](../rtg.md)).
+- **Since Radio 0.186.0** a station may carry a radioisotope cell as well, and a battery that cut out waits for some charge before it gives power again ([radioisotope power](rtg.md)).
 
 ### Off-grid solar [O]
 
@@ -396,7 +396,7 @@ Each slice its own commit and version, untested until the owner says so.
   **checked** (`radio-reference-checks.md`).
 - The Radiocommunications (Amateur Stations) Class Licence 2023 (Australia): bands, **checked** (`radio-reference-checks.md`).
 - VOACAP and LFMF: as [HF, the radio's Phase 2](../radio-hf.md#sources).
-- [The house battery, made honest](../house-battery.md): the battery's chemistry, cut-offs, wear and freezing, with its own sources.
+- [The house battery, made honest](house-battery.md): the battery's chemistry, cut-offs, wear and freezing, with its own sources.
 - The NCDXF/IARU International Beacon Project, [ncdxf.org/beacon](https://www.ncdxf.org/beacon/): the dashes' powers, bands and cycle,
   **read** 30 Nov 2026.
 - Named, not read: MIL-STD-188-141 (ALE); the ARRL Antenna Book's mismatched-line loss.

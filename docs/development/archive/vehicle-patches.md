@@ -1,6 +1,6 @@
 # Vehicle patches: research and decisions (2 Nov 2026)
 
-**Since 7 November 2026 this mod is a part of [D'thorga Patches](../../../mods/PhobosPatches/README.md)** ([why](../mod-consolidation.md)); paths below are updated, the rest is as recorded.
+**Since 7 November 2026 this mod is a part of [D'thorga Patches](../../../mods/PhobosPatches/README.md)** ([why](mod-consolidation.md)); paths below are updated, the rest is as recorded.
 
 **Moved out on 17 Nov 2026**, each kept as written: the RimPacts sections, with the Harrier's parts list and the draft reports that shared one, to [RimPacts patches](rimpacts-patches.md).
 

@@ -34,7 +34,7 @@ ahead"; and "let's make this a research and record purview! When it comes to imp
 - **The planner does not pick a silo at random. The player picks blind, and nothing says so** (LC1). Every silo on a home reads the
   same in its menu, the planner never shows what a silo holds, and a new trial starts on the first silo ever built.
 - **The orbit does not depend on which silo launches.** A satellite's track depends on the launch tile and the heading alone
-  ([the planner's record](satellite-planner.md), SPL9), and every silo on one home stands on one tile. So a plan can name the
+  ([the planner's record](archive/satellite-planner.md), SPL9), and every silo on one home stands on one tile. So a plan can name the
   home and the package, and leave the pad to the screen (LC8). This is the centre of the design.
 - **Everything the screen paints or searches takes only spare time** [O] (LC38 to LC44), as the mail's map does: at most 2 ms a
   frame while the game runs, 10 ms while it is paused, kept until something changes.
@@ -245,7 +245,7 @@ what was built otherwise:
 **For `lc-s2`:** `SpacePlans.Matches(launcher, item, fitted)` and `Fit`; `CompPhobosLauncher.PadNumber` and `PadLabel`; the silo's chosen load is
 `CompSatelliteSilo.Takes`, set by `Choose(kind)` (null: any). `SatelliteChoices.SiloFor` finds the lowest-numbered silo holding a kind.
 
-**Not measured yet:** the cost above is reasoned; a recording with the planner open is still owed from [the planner's record](satellite-planner.md).
+**Not measured yet:** the cost above is reasoned; a recording with the planner open is still owed from [the planner's record](archive/satellite-planner.md).
 
 ### Part B. One launch point, one mission (`lc-s2`)
 
@@ -1593,7 +1593,7 @@ names and best time are from the owner's three pictures; which kind each satelli
 
 ## Links
 
-- [A satellite planner](satellite-planner.md): the present planner, SPL1 to SPL13, which this design replaces the screen of and
+- [A satellite planner](archive/satellite-planner.md): the present planner, SPL1 to SPL13, which this design replaces the screen of and
   keeps the sums of.
 - [The satellite kit](satellite-kit.md): SK8 the launcher part, SK10 the planner's pieces; LC7 and LC14 build on them.
 - [One launch kit](archive/launch-kit.md): the looks, the weather holds and the propellant the lamps read.

@@ -1,7 +1,7 @@
 # Identity: keepsakes, and people who exist twice (5 Dec 2026)
 
 **Status (5 Dec 2026):** all five slices built (D'thorga Framework 0.473.0, Radio Framework 0.229.0),
-rows 1923 to 1932. What differs from the design is under [As built](#as-built-5-dec-2026). A follow-up to [Identity](../identity-cards.md)
+rows 1923 to 1932. What differs from the design is under [As built](#as-built-5-dec-2026). A follow-up to [Identity](identity-cards.md)
 (ID1 to ID16, built in Framework 0.472.0). Both its questions are answered by the owner (DU3 cracks; KS7 the storyteller chooses).
 
 **Where it came from:** the owner, on 5 Dec 2026, asked what happens to the cards when somebody "is sent to the crematorium, or made

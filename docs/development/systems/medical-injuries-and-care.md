@@ -441,7 +441,7 @@ guests never. With "any repair", a condition classed other is queued when an ope
 - **Replacement parts** (Medical 0.40.0) are indexed apart (`PartIndex`): every recipe fitting an artificial or natural part, by the
   body part it fits. A missing part with nothing fitted over it gets one on its own switch (by group, and per person as
   `PhobosTriage_Parts`), at or above the grade set, natural parts always and artificial ones unless the patient's beliefs object
-  (`PartBeliefs`). The grade set goes first, then the best part of that grade (Medical 0.45.0). Our part bills are withdrawn once the part is no longer missing ([record](../triage-replacement-parts.md)).
+  (`PartBeliefs`). The grade set goes first, then the best part of that grade (Medical 0.45.0). Our part bills are withdrawn once the part is no longer missing ([record](../archive/triage-replacement-parts.md)).
 - **The choice** (`OperationChoiceRule`): the highest expected success (the recipe's factor times the best qualifying doctor's
   chance, clamped at 0.98 as the game clamps), then the cheapest. **Refusals**, nearest to fixable first, so the message names
   one thing to change: a missing item, skill, no doctor, research, too risky, care level, a violation, a rare tool, no recipe.
@@ -653,7 +653,7 @@ Every tie-in is in the [tie-in register](../tie-in-register.md). None is require
   until someone reads what it claims to be.
 - **Prevention reaches only what an item already prevents, and only once a disease is in the colony.** Our own vaccines and hygiene
   against worms are built (0.35.0); masks wait for diseases that spread ([round two](../medical-care-round-two.md)). Every slice of the [care
-  needs](../medical-care-needs.md) is built; blood loss is left to More Injuries.
+  needs](../archive/medical-care-needs.md) is built; blood loss is left to More Injuries.
 - **Effects in another mod's code are read only through a named reader**: the addiction treatments, the regrowth comp and the biogel
   reservoir are named in the rules Def by class. A rename in that mod stops them being found; the reservoir and refill readers say so
   once in the log, the class lists do not.
@@ -698,4 +698,4 @@ None of these is a test in game.
   cross-links](../soft-dependency-crosslinks.md) (the drip stand, Search and Rescue's medics), [vaccines and
   prevention](../vaccines-and-prevention.md) (designed, not built). Also cited: [medical save
   bridge](../archive/medical-save-bridge.md) (More Injuries beside Medical Surgery Expanded 2), [the sound
-  catalogue](../sound-catalogue.md) (coughing) and [mod consolidation](../mod-consolidation.md) (how the five mods became one).
+  catalogue](../sound-catalogue.md) (coughing) and [mod consolidation](../archive/mod-consolidation.md) (how the five mods became one).

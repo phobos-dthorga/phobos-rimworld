@@ -1,7 +1,7 @@
 # A radioisotope generator that works where it is carried (15 Dec 2026)
 
 **Status (23 Dec 2026):** the vehicle part (RC1 to RC8) is built, in Framework 0.707.0 ([as built](#as-built-the-vehicle-rc1-to-rc8)), and the mast's first two extras, in Signals and Society 0.488.0 ([as built](#as-built-the-mast-step-7-rc9-rc10)), with the cavity combiner the owner then asked for in Signals and Society 0.490.0; RC11, the listening post, is built, in Signals and Society 0.545.0 ([the plan](#the-listening-post-as-planned-rc11-slice-fa-s9), rows RC17 to RC24, slice `fa-s9`; [as built](#as-built-the-listening-post-rc11-rc17-to-rc24)), on the owner's go of 23 Dec 2026 ("You have permission to build afterwards too"); its one recording waits for the owner's word. RC12, the beacon, is built for convoys (Signals and Society 0.495.0). The caravan (RC14, RC15) is built, in Framework 0.708.0 ([as built](#as-built-the-caravan-rc14-rc15)); RC16 waits, as the owner chose. Rows RC1 to RC24. The owner answered all five cards the same day ([their answers](#the-owners-answers)): RC1 to RC15
-are to be built as one piece of work, vehicle, then mast, then caravan; RC16 waits until after the rest. [The hand-off](rtg-carried-handoff.md) says where to begin.
+are to be built as one piece of work, vehicle, then mast, then caravan; RC16 waits until after the rest. [The hand-off](archive/rtg-carried-handoff.md) says where to begin.
 
 **The owner's request**, 15 Dec 2026, with a picture of the relay mast at Crockett: "You should be given the option to setup an RTG of ours (provided it's in your vehicles' cargo for
 instance) for various effects/boosts/etc without having to necessarily rely on an extraneous power line. What are your thoughts regarding this and do you have any ideas, suggestions, etc. of
@@ -9,16 +9,16 @@ your own?" On reading the answer: "Write down all of this, please, and give me t
 
 How to read it: **[O]** the owner's words or choice, **[A]** the agent's proposal or figure, for the owner to revise, **[C]** read in code, **[D]** from a Def, **[authored]** a figure we make
 up and label, **[unverified]** from memory, with no source read. **RTG** is a radioisotope thermoelectric generator: something radioactive keeps itself hot, and thermocouples turn a little of
-that heat into power. How ours are built is in [Radioisotope power](rtg.md).
+that heat into power. How ours are built is in [Radioisotope power](archive/rtg.md).
 
 ## Read this first
 
 - **The idea is good, and most of the engineering is there** [A]. Our four generators already pack up, and a packed one already powers the radar's far sites (`WattsNow`, Framework 0.447.0)
   [C: `RadarSites.cs`]. This record makes "a packed generator that does something" a general thing.
-- **The gift is steady heat, not more watts** [A]. A real RTG turns about 5 to 7% of its heat into power ([rtg.md](rtg.md#what-the-real-ones-are), from Wikipedia's page): a "150 W" one sheds
+- **The gift is steady heat, not more watts** [A]. A real RTG turns about 5 to 7% of its heat into power ([rtg.md](archive/rtg.md#what-the-real-ones-are), from Wikipedia's page): a "150 W" one sheds
   2 to 3 kW of heat all the time. That is why the people at Lia in 2001 were burned: they warmed themselves by a bare source. **So the design is built round cold, darkness and places nobody
   looks after.**
-- **A relay mast needs no power, by the owner's card** (5 Dec 2026, [Power for far places](remote-power.md)): it runs on its own kit, and its ground station on its own solar panel [C:
+- **A relay mast needs no power, by the owner's card** (5 Dec 2026, [Power for far places](archive/remote-power.md)): it runs on its own kit, and its ground station on its own solar panel [C:
   `GroundStations.cs`, a simplification]. **Anything an RTG adds at a mast is an extra, never a new need**, or every mast the owner already has would stop.
 - **No speed or fighting boosts** [A]. A 150 W trickle cannot push a truck; calling it one would break the realism the owner cares about.
 - **It goes through the one machine-systems model** ([machine systems](machine-systems.md)): one input that reads what a carried generator makes, feeding the readings the vehicle already has.
@@ -31,10 +31,10 @@ that heat into power. How ours are built is in [Radioisotope power](rtg.md).
 | Four generators: 150, 300, 600 and 1,200 W | Pack up; packed, they age but warm nothing and power nothing. In a vehicle's cargo one is a heavy box | [C: `CompPhobosRadioisotope.cs`] |
 | The radar's far sites | Take what packed generators carried there still make | [C: `RadarSites.cs`] |
 | Cracking | A capsule can crack below a third of its health and when destroyed; Mild, Realistic (default) or Harsh | [C: `RadioisotopeCapsule.cs`] |
-| A vehicle's power | House battery (lead-acid or lithium), a 200 W solar panel, shore power, a power outlet, the 12-volt fridge, camp lights, frost on batteries | [house-battery.md](house-battery.md) |
+| A vehicle's power | House battery (lead-acid or lithium), a 200 W solar panel, shore power, a power outlet, the 12-volt fridge, camp lights, frost on batteries | [house-battery.md](archive/house-battery.md) |
 | A relay mast | Needs no power. With a second radio, both share its antenna through a combiner, each sending at half its power | [D: `PhobosRadio_Data.xml`] |
 
-Weights, from [rtg.md](rtg.md#the-four-authored-but-for-rimatomics-figure-of-120-plutonium-for-1200-w): the 150 W is 120 kg with uranium, 50 kg with plutonium; the 300 W 220 kg or 80 kg.
+Weights, from [rtg.md](archive/rtg.md#the-four-authored-but-for-rimatomics-figure-of-120-plutonium-for-1200-w): the 150 W is 120 kg with uranium, 50 kg with plutonium; the 300 W 220 kg or 80 kg.
 
 ## The rows
 
@@ -58,7 +58,7 @@ Weights, from [rtg.md](rtg.md#the-four-authored-but-for-rimatomics-figure-of-120
 | RC9 | **An amplifier at the mast**, the first extra [O]: with an RTG left there, each relay radio runs a stronger amplifier, making up what it loses in the combiner, so calls reach as far as with one radio | A combiner that halves the power is a loss of about 3 dB [unverified]. **The honest alternative needs no power**: a low-loss cavity combiner, as real repeater sites use [unverified]. Both could be offered [A] |
 | RC10 | **A weather station**: the mast's tile and its neighbours report real weather to home, sharpening forecasts there | Honest data: it reports what the game holds for those tiles, never dice. What a tile with no map holds is the question to answer first |
 | RC11 | **A listening post**: hears raid and caravan traffic of factions within reach, an early warning | Ties into [factions that plan their attacks](faction-attacks.md): what a post hears is knowledge the attacker gives away. [Planned](#the-listening-post-as-planned-rc11-slice-fa-s9) in rows RC17 to RC24 |
-| RC12 | **A beacon**: convoys and aircraft near it find their way better (less lost time, a landing aid at night) | Real Soviet lighthouse RTGs did this ([rtg.md](rtg.md#what-the-real-ones-are)) |
+| RC12 | **A beacon**: convoys and aircraft near it find their way better (less lost time, a landing aid at night) | Real Soviet lighthouse RTGs did this ([rtg.md](archive/rtg.md#what-the-real-ones-are)) |
 | RC13 | **The ground station through the polar night** | Only if the ground station's own solar panel is ever made honest; today it is a simplification and never runs out, so this row does nothing yet [A] |
 
 ### In a caravan
@@ -72,7 +72,7 @@ Weights, from [rtg.md](rtg.md#the-four-authored-but-for-rimatomics-figure-of-120
 
 | Row | What | Notes |
 | --- | --- | --- |
-| RC16 | **People who come for an unguarded RTG**: a scavenger party heads for a mast or a far site with one; a raider may go for a parked vehicle's cradle. **A scavenger who opens a cracked one is hurt**, and a letter says so (Lia) | **Later, after the rest** [O]. Already an idea for later in [rtg.md](rtg.md#the-generators-as-built). **It follows the storyteller** as power-line cuts do (`StoryMercy`), and is honest data: only where a faction is near enough to know |
+| RC16 | **People who come for an unguarded RTG**: a scavenger party heads for a mast or a far site with one; a raider may go for a parked vehicle's cradle. **A scavenger who opens a cracked one is hurt**, and a letter says so (Lia) | **Later, after the rest** [O]. Already an idea for later in [rtg.md](archive/rtg.md#the-generators-as-built). **It follows the storyteller** as power-line cuts do (`StoryMercy`), and is honest data: only where a faction is near enough to know |
 
 ## The four questions
 
@@ -179,7 +179,7 @@ Signals and Society 0.488.0, 15 Dec 2026. What the built code does, and where it
   much an upwind reading is worth, and the station gives exactly that, never a roll of its own.
 - **RC11, the listening post, waits for slice 3 of [factions that plan their attacks](faction-attacks.md)** [O: card `rc-listening-post`]: once raids have stages (scouting,
   gathering, setting off), a post in reach hears each and gives the player a chance to spoil it. It is then a small reader of those stages, not a warning system of its own.
-  [The slice's hand-off](faction-attacks-slice-3-handoff.md) says so.
+  [The slice's hand-off](archive/faction-attacks-slice-3-handoff.md) says so.
 - **RC12, the beacon, is built for convoys** (Signals and Society 0.495.0) [O: card `rc-beacon`, "Build way-finding first"]: way-finding was designed first, in
   [a record of its own](way-finding.md), and its slice 1 made caravans lose time in the dark; the beacon, fitted at a mast and run by its generators, takes that loss away for
   a caravan of the colony's whose radio hears it ([as built](way-finding.md#as-built-slice-2-the-beacon)). Aircraft homing on it is way-finding's slice 3.

@@ -1,6 +1,6 @@
 # Medical equipment: research and decisions (5 Nov 2026, updated 7 Nov 2026)
 
-**Since 7 November 2026 this mod is a part of [D'thorga Medical](../../../mods/PhobosMedical/README.md)** ([why](../mod-consolidation.md)); paths below are updated, the rest is as recorded.
+**Since 7 November 2026 this mod is a part of [D'thorga Medical](../../../mods/PhobosMedical/README.md)** ([why](mod-consolidation.md)); paths below are updated, the rest is as recorded.
 
 The record behind [D'thorga Medical Equipment](../../../mods/PhobosMedical/README.md). **The owner reports a patient's breathing improving on the concentrator (5 Nov 2026, on 0.1.0) and the burn unit bed working (6 Nov 2026, on 0.2.0); the bedside stand and everything added in 0.3.0 are not yet tested in game.** The wider plan's medical half, with the oxygen chain, is [at the end of this record](#the-first-designs-medical-half-4-to-5-nov-2026); its art half is in the [art pipeline](../art-pipeline.md).
 

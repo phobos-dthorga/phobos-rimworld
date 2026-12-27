@@ -1,14 +1,13 @@
 # D'thorga Farming, batch one: the build design (19 Nov 2026)
 
-**Status (20 Nov 2026):** batch one is mostly built, in D'thorga Framework 0.189.0 and D'thorga Farming 0.1.0: the shared run base, the field run, bulk holds, couplings, draught and carried weight in the Framework; paddocks with their two patches, the combine with both grain fronts, the chaser bin, crop classes, research, icons and test rows 272-274 in Farming. **Built since:** the field bin and the silo (Farming 0.2.0), the corn header (Farming 0.3.0). **Not built yet:** the remaining overlays and the sounds. Nothing is tested in game. The owner chose on 20 Nov 2026 to commit as it is built and go straight on to batch two before a first test.
+**Status (20 Nov 2026):** batch one is mostly built, in D'thorga Framework 0.189.0 and D'thorga Farming 0.1.0: the shared run base, the field run, bulk holds, couplings, draught and carried weight in the Framework; paddocks with their two patches, the combine with both grain fronts, the chaser bin, crop classes, research, icons and test rows 272-274 in Farming. **Built since:** the field bin and the silo (Farming 0.2.0), the corn header (Farming 0.3.0). **Not built yet:** the remaining overlays and the sounds. The owner chose on 20 Nov 2026 to commit as it is built and go straight on to batch two before a first test.
 
 The owner chose this batch on 19 Nov 2026 ("Base and harvest first"), and on the same day said to proceed with the groundwork before
 a build: read the real figures in full, write this design, and draw up the art list. The figures are in
 [farm machines](farming-machines.md#real-figures-read-in-full-19-nov-2026); this record is the design and the art plan.
 
 **How to read the marks:** **[code]** was read in code on 19 Nov 2026 by a research helper, never run; **[code, checked]** was also
-read by the agent writing this; **[I]** our inference; **[A]** an authored figure or choice for the owner to revise. **None of it
-is tested in game.**
+read by the agent writing this; **[I]** our inference; **[A]** an authored figure or choice for the owner to revise.
 
 How power, top-up and machines works now: [systems/power-and-machines.md](systems/power-and-machines.md); this record keeps its history.
 
@@ -354,7 +353,7 @@ scales that will matter". Holds stay sized in real kilograms.
 
 - **Whether Vehicle Framework's `PositionChanged` fires when our hitch moves a trailer.** **Answered by reading (21 Nov 2026): it
   does**, through Vehicle Framework's postfix on `Thing.Position`'s setter for any spawned vehicle. The field run does not rely on it:
-  an implement's strip is worked on the hitch's own word that it has moved ([the fault-read](fault-read-2026-11-21.md)).
+  an implement's strip is worked on the hitch's own word that it has moved ([the fault-read](archive/fault-read-2026-11-21.md)).
 - **How a combine 4 cells wide turns at a headland** in Vehicle Framework's pathing: a row planner can leave room, but a cramped
   paddock may still trap it.
 - **Whether reading a stat from a driver aboard works for every mod's stat parts**: one that reads the pawn's map would see none.

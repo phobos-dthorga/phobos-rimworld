@@ -5,8 +5,7 @@ and MN2, MN6, MN7 and MN8 in Radio Framework 0.115.0 (the four layers in the gam
 [as built](#mn2-mn6-mn7-and-mn8-as-built-radio-01150)), and MN4 and MN5 in 0.117.0 (the blanker cuts clicks alone, noise by band, world
 links hear the colony, [as built](#mn4-and-mn5-as-built-radio-01170)). **The levels were checked
 against real limits on 3 Dec 2026 and were too loud** ([the check](#the-levels-against-real-limits-checked-3-dec-2026)), and were set afresh the
-same day in 0.158.0, with MN11, MN12 and the model's faults ([as built](#the-noise-worked-out-afresh-as-built-radio-01580); rows 1064 and 1065,
-not yet tested). MN3, MN9 and MN10 are not built. The owner asked for this record the same day, and answered its
+same day in 0.158.0, with MN11, MN12 and the model's faults ([as built](#the-noise-worked-out-afresh-as-built-radio-01580); rows 1064 and 1065). MN3, MN9 and MN10 are not built. The owner asked for this record the same day, and answered its
 seven choices the same day ([the owner's choices](#the-owners-choices)).
 
 **The owner's idea**, 30 Nov 2026: "In order to handle as many things as possible within a player's game that could be sources of

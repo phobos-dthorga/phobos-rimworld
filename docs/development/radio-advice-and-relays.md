@@ -2,8 +2,7 @@
 
 **Status (27 Nov 2026):** partly built. Relays between world tiles are built in Radio Framework 0.22.0 (halted convoys and depot
 vehicles with the repeater kit, the relay mast, site height by hilliness, plane-earth fading).
-Radio advice is built in Radio Framework 0.23.0 with D'thorga Framework 0.330.0 ([as built](#as-built-radio-0230-26-nov-2026)); not yet
-tested in game: rows 620 to 624. Home stations and outposts as relays, and channels at relays, are built in Radio Framework 0.24.0
+Radio advice is built in Radio Framework 0.23.0 with D'thorga Framework 0.330.0 ([as built](#as-built-radio-0230-26-nov-2026)): rows 620 to 624. Home stations and outposts as relays, and channels at relays, are built in Radio Framework 0.24.0
 ([as built](#as-built-radio-0240-27-nov-2026)). The hand-held's cross-band hop through a vehicle
 is built in Radio Framework 0.25.0 ([as built](#as-built-radio-0250-27-nov-2026-the-cross-band-last-hop)).
 The Elmer and other factions' doctors are built in Radio Framework 0.26.0 with D'thorga Framework 0.336.0, their mechanics in 0.27.0
@@ -249,7 +248,7 @@ The owner's cards are 11 to 14 in [the cards as put](#the-cards-as-put).
 
 ## Relays
 
-**Leaned on by the warnings of raids on foot** ([RH3, RH4 and RH13](raid-warnings.md#as-built), built in Radio 0.546.0): a listening post, another home, a halted
+**Leaned on by the warnings of raids on foot** ([RH3, RH4 and RH13](archive/raid-warnings.md#as-built), built in Radio 0.546.0): a listening post, another home, a halted
 caravan and a radar truck each get their word home through the repeaters, by the one search the listening post had (`TownEars.CarriesHome`). It needs nothing new of them.
 
 **Leaned on by the submarine's signals** ([VL18](submarine-signals.md#part-four-the-other-side-and-the-boat-sb44-to-sb46), design only,
@@ -285,7 +284,7 @@ that carried the link best, where one did ([MA34 as built](radio-mail-answers.md
 whoever answers at home does so through the aircraft's way home, relays and all, while that way carries orders. The call itself, between the town and the
 aircraft, goes straight, as guard calls do. It needs nothing new of them.
 
-**Not carried by relays yet: a weakened town heard on the radio** ([Location Matters, LM5](location-matters-lessons.md#the-rows), built in Radio
+**Not carried by relays yet: a weakened town heard on the radio** ([Location Matters, LM5](archive/location-matters-lessons.md#the-rows), built in Radio
 0.253.0): the colony hears the town's own radio only from its stations directly, as overheard raiders are. A relay that carried it is a later step.
 
 **Leaned on by a shared mast** ([sharing a relay mast](relay-mast-sharing.md), built in Radio 0.250.0): a second relay radio doubles a mast's channels on its node, through a combiner that costs both radios 3 dB of transmit power.
@@ -295,7 +294,7 @@ aircraft, goes straight, as guard calls do. It needs nothing new of them.
 **Leaned on by a listening post at a mast** ([as built](rtg-carried.md#as-built-the-listening-post-rc11-rc17-to-rc24), RC17 to RC24, built in Signals and Society 0.545.0): a receiver at a mast, with a tall antenna or a long HF wire of its own, hears a hostile town's
 net grow busy, and its word reaches home through the relays here (`RelayNodes.BestChain`), as the weather station's readings do. It needs nothing new of them.
 
-**Leaned on by radar on the move** ([RMV7](radar-on-the-move.md#how-it-works), designed 6 Dec 2026, not built): a vehicle's radar
+**Leaned on by radar on the move** ([RMV7](archive/radar-on-the-move.md#how-it-works), designed 6 Dec 2026, not built): a vehicle's radar
 picture reaches home only over a data link, through the relays here (`RelayNodes.BestChain`), as a colony's radar data link does; it needs
 nothing new of them.
 
@@ -307,7 +306,7 @@ it is in view, so it can join the backbone as one more node.
 **Leaned on by a pass over us** ([MA32 as built](radio-mail-answers.md#step-3-as-built-radar-and-weather-by-mail), Radio 0.307.0): a town short of
 satellite time asks the colony to put one over it, and a satellite that passes over it is the answer; it needs nothing new of them.
 
-**Leaned on by the satellite planner** ([satellite planner](satellite-planner.md), designed 6 Dec 2026, not built): satellites are relays,
+**Leaned on by the satellite planner** ([satellite planner](archive/satellite-planner.md), designed 6 Dec 2026, not built): satellites are relays,
 and the planner shows each one's cover through the day once the planet turns under its orbit; it needs nothing new of them.
 
 **Leaned on by the research net** ([DL77](radio-data-links.md#the-research-net-as-built-radio-framework-01760-3-dec-2026), built in 0.176.0): a town these relays or a satellite bring into reach by voice
@@ -319,11 +318,11 @@ a colonist who stays in a town reads papers home through any relays here, as eve
 **Leaned on by help by radio** ([help by radio](archive/radio-help-and-favours.md#help-by-radio)): a town that asked for someone to come can be talked through it
 once any relays here bring its faction into reach by voice; it needs nothing new of them.
 
-**Leaned on by the clearer call menus** ([radio menus made clear](radio-menus-clear.md#repeaters-and-relays), designed 5 Dec 2026,
+**Leaned on by the clearer call menus** ([radio menus made clear](archive/radio-menus-clear.md#repeaters-and-relays), designed 5 Dec 2026,
 not built): a place out of reach is listed with the kit that would bring it in, a repeater, relay or antenna first; it reads the reasons
 the faction call search already gives, and needs nothing new of them.
 
-**Leaned on by what other factions send** ([dispatches by radio](faction-dispatches.md#the-rescue-from-your-side), built in Radio 0.204.0): a town these relays bring into reach can be asked for
+**Leaned on by what other factions send** ([dispatches by radio](archive/faction-dispatches.md#the-rescue-from-your-side), built in Radio 0.204.0): a town these relays bring into reach can be asked for
 supplies or for help with a breakdown; it needs nothing new of them.
 
 **Leaned on by care by mail** ([care, friends and frenemies by mail](radio-care-mail.md#how-it-plays), designed 5 Dec 2026, not built): whether a counsellor's reply comes as a letter,
@@ -351,10 +350,10 @@ nothing new of them; a camp far from home will often need one.
 **Would be leaned on by a pocket terminal and a mobile phone** ([design only](radio-pocket-computers.md)): text to one person by the relays that carry data, and phone masts beside them.
 **Would be leaned on by a radio station** ([design only](radio-broadcast-station.md#callers-come-back-on-the-radios-you-already-have)): a relay repeats the programme onward, for a channel while it is on, and carries a caller home.
 **And by a living region** ([built in 0.199.0](living-region.md#a-each-town-its-own-mix)): with each town on bands of its own, a relay that changes bands is worth more; it needs nothing new of them.
-**Would be leaned on by rescue from a breakdown** ([dispatches](faction-dispatches.md), FD9, 4 Dec 2026): the call for help goes out as any call does, relays included; it needs nothing new of them.
+**Would be leaned on by rescue from a breakdown** ([dispatches](archive/faction-dispatches.md), FD9, 4 Dec 2026): the call for help goes out as any call does, relays included; it needs nothing new of them.
 **Leaned on by HF across the planet** ([how a call finds its way](archive/radio-hf-planet.md#how-a-call-finds-its-way)): a call tries relays
 near home first, now from every antenna at once, then HF straight; it needs nothing new of them.
-**Leaned on by every radio counts** ([how a call finds its way](radio-everywhere.md#how-a-call-finds-its-way)): a vehicle's repeater kit passes
+**Leaned on by every radio counts** ([how a call finds its way](archive/radio-everywhere.md#how-a-call-finds-its-way)): a vehicle's repeater kit passes
 on calls through every voice radio it carries, and a call to a far town books a satellite's channel when it is made.
 **Leaned on by data over the radio** ([microwave links, as built in Radio 0.151.0](radio-data-links.md#slice-4-as-built-radio-framework-01510-3-dec-2026);
 satellite mail, built in Radio 0.144.0, uses no relay: a satellite's own memory carries it):
@@ -446,7 +445,7 @@ flowchart LR
   solar panel let a repeater station keep passing calls on through a blackout, so **a relay site needs no generator**. Digital, like
   Morse, is not carried by relays: they are voice repeaters.
 
-**HF in vehicles leans on the cross-band last hop** ([HF in vehicles](radio-vehicle-hf.md#calls-passed-on-o), Radio 0.90.0): a
+**HF in vehicles leans on the cross-band last hop** ([HF in vehicles](archive/radio-vehicle-hf.md#calls-passed-on-o), Radio 0.90.0): a
 hand-held's call a vehicle's dual-band radio takes goes home by the vehicle's HF set when its VHF chain finds none. It needs nothing
 new from the relays: HF goes straight to a home HF station and is never passed on by a repeater, a mast or a post, which are VHF and
 UHF.

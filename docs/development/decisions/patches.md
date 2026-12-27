@@ -152,7 +152,7 @@ without naming who made it. A later row that overturns an earlier one says so. A
 [rp]: ../archive/rimpacts-patches.md
 [vs]: ../archive/visit-settlements-patches.md
 [mr]: ../archive/mech-recharging-real-power.md
-[kg]: ../soldiers-keep-their-guns.md
+[kg]: ../archive/soldiers-keep-their-guns.md
 [tp]: ../temporary-patches.md
 [nk]: ../nuclear-strike-effects.md
 [ad]: ../air-defence-tie-ins.md

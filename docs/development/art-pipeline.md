@@ -156,7 +156,7 @@ wait for night runs from the plugin), a try whose original is not on this PC, an
 *Moved here on 17 Nov 2026 from `art-automation-and-medical-equipment.md` ("Art automation and medical equipment: design"); kept as written. Its tables of where everything stood and of decisions, and its open questions, were split by row: the art rows are here (the table of where everything stands is as of 7 Nov 2026), the medical rows went with its medical half to [medical equipment](archive/medical-equipment.md#the-first-designs-medical-half-4-to-5-nov-2026).*
 
 **Status (17 Nov 2026):** the table under "Where everything stands" is as of 7 Nov 2026. Since then the five medical mods have been
-parts of D'thorga Medical and the two patch mods parts of D'thorga Patches (7 Nov; [mod consolidation](mod-consolidation.md)), so there
+parts of D'thorga Medical and the two patch mods parts of D'thorga Patches (7 Nov; [mod consolidation](archive/mod-consolidation.md)), so there
 are seven mods, not ten. Every medical machine and item has its own generated picture (Medical 0.14.1, 12 Nov) and the liquid oxygen
 store's frost is drawn in code (Medical 0.15.0). The pipeline ran more local nights (8 and 10 Nov), and vehicle bodies come from the
 OpenAI image API since 8 Nov ([paid generation rules](paid-image-generation-rules.md)). Style model v3's training was cut off by the

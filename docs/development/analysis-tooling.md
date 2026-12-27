@@ -202,7 +202,7 @@ hand-written script over eight copies.
 
 ### 9. Crash dumps
 
-**Built, 9 Nov 2026 (phobos-modkit 1.4.0), at the owner's suggestion after a stack overflow left nothing in the log.** `python scripts/crash-dump.py` reads the newest RimWorld minidump, with no debugger or symbols: the exception, the thread, a call loop that ran away (how big one level is, how many times it repeats, whether every level held the same objects) and which modules the stack points at. A small dump cannot name .NET methods, so the report says how to get them. The first case is [the crash of 9 Nov](crash-2026-11-09-stack-overflow.md).
+**Built, 9 Nov 2026 (phobos-modkit 1.4.0), at the owner's suggestion after a stack overflow left nothing in the log.** `python scripts/crash-dump.py` reads the newest RimWorld minidump, with no debugger or symbols: the exception, the thread, a call loop that ran away (how big one level is, how many times it repeats, whether every level held the same objects) and which modules the stack points at. A small dump cannot name .NET methods, so the report says how to get them. The first case is [the crash of 9 Nov](archive/crash-2026-11-09-stack-overflow.md).
 
 **Full dumps name the methods (phobos-modkit 1.22.0, 18 Nov 2026, owner's go-ahead).** When a dump holds the game's full memory,
 crash-dump asks Microsoft's dotnet-dump which method and assembly each code address on the failing stack falls in: the loop's

@@ -3,7 +3,6 @@
 **Status (26 Nov 2026):** built in D'thorga Framework 0.288.0 and D'thorga Vehicles 0.120.0, with the owner's ten answers: the drop
 pass and hover drop, the world-map arrival, the parachutes and rigger's table, the hold, the wind, the raids and the C-17's tie-in; round
 three (drop zone markers with smoke and lights, allied supply drops, the sounds) in Framework 0.306.0, art and sounds the owner's picks.
-to 517, 542 to 544).
 
 The owner asked on 25 Nov 2026: "The C-17 Globetrotter has the ability to eject cargo and vehicles out of its backside and allow them to
 drop to the ground safely via parachute. I wish for you to study this code and [add] it as an ability to our own Framework and where ever
@@ -20,8 +19,8 @@ figure. Owner choices, agent defaults and agent choices are labelled as such.
 - **One drop, many aircraft.** Any aircraft whose Def carries `Phobos.VehicleSystems.PhobosAirdropExtension` can drop: people from its
   passenger seats, its cargo in bundles, and vehicles from its hold. The Osprey carries it now; the C-17 does, behind a setting that
   starts **off**; the C-27J does. The C-130 and C-295 do on the world map only, behind the same setting
-  ([their record](c130-airdrops-beside-ours.md#world-map-drops-as-built); Framework 0.855.0). Their author's own drops over a map can follow
-  our wind and landings, behind [a setting of its own](c130-airdrops-beside-ours.md#our-rules-on-his-drops) that starts off (0.857.0).
+  ([their record](archive/c130-airdrops-beside-ours.md#world-map-drops-as-built); Framework 0.855.0). Their author's own drops over a map can follow
+  our wind and landings, behind [a setting of its own](archive/c130-airdrops-beside-ours.md#our-rules-on-his-drops) that starts off (0.857.0).
 - **Two ways to drop.** A **drop pass** (any aircraft, fixed-wing too): it crosses the map in a straight line, releases upwind of the
   target so the wind carries everything onto it, and flies out the far edge and home. A **hover drop** (aircraft that hover): it climbs to
   its drop height where it hovers, drops, and comes back down.
@@ -197,7 +196,7 @@ Read from the decompile `.local/decompiled/C17Globemaster-1.7-2026-11-22` (the i
 - **Loading**: a "Load into hold" order on the carrier, then click a vehicle of ours beside its ramp (within a few cells of the back
   of the carrier, **[A]**); it is taken aboard by its driver, who joins the carrier's seats. **Unloading**: "Unload hold" puts each vehicle
   out behind the ramp, facing away. Since Framework 0.584.0 both orders are on the carrier's Hold tab, which also unloads one vehicle at
-  a time, for the C-17's hold too ([the Hold tab](vehicle-hold-tab.md)).
+  a time, for the C-17's hold too ([the Hold tab](archive/vehicle-hold-tab.md)).
 - The limits proposed by the read of 18 Nov 2026 (agent defaults then, kept): nobody aboard a held vehicle (crew in the carrier's seats);
   the player's vehicles only; no nesting (nothing slinging, towing, holding or being towed, and no aircraft); a size limit in cells
   (`maxSize`) and a weight limit (`maxKg`).
@@ -283,7 +282,7 @@ skill rule "gated by a setting, disabled by default".
 
 Read in code on 25 Nov 2026 **[code]** (the read the design owed: "make sure it works against anti-aircraft guns, CIWS, etc.").
 Two things are in the air during a drop: **the aircraft on its pass** (a vehicle spawned on the map) and **each falling load** (a
-skyfaller and active transporter). Nothing below is tested in game.
+skyfaller and active transporter).
 
 | System | The aircraft on its pass | Falling loads | Done (Framework 0.293.0, Patches 0.43.0) |
 | --- | --- | --- | --- |
@@ -329,7 +328,7 @@ at half. A raid's crew gains nothing from our markers.
 
 ### Allied supply drops
 
-**Since Framework 0.448.0 they run on the shared core of [dispatches](faction-dispatches.md)** (FD7): the same offer, price and goods, now without Vehicle Framework and in orbit too, by drop pods. Their figures and words are in `Common/Defs/Phobos/Dispatches.xml`. to 1607).
+**Since Framework 0.448.0 they run on the shared core of [dispatches](archive/faction-dispatches.md)** (FD7): the same offer, price and goods, now without Vehicle Framework and in orbit too, by drop pods. Their figures and words are in `Common/Defs/Phobos/Dispatches.xml`. to 1607).
 
 **Owner's cards: a comms console request, and the player chooses the kind.** An industrial-or-better ally (the game's own "must be an
 ally") offers **Request a supply drop** for 15 goodwill (military aid costs 25), once a day per faction **[A]**: food (survival packs, or

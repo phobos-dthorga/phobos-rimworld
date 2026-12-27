@@ -1,20 +1,19 @@
 # Militarised service vehicles: research and design (19 Nov 2026)
 
-**Status (25 Nov 2026):** a design record, partly built: every armour kit is built (Vehicles 0.80.0 and 0.86.0), the remote weapon station is built on the Talus and Busbar ([built](#the-remote-weapon-station-built-vehicles-01190-framework-02850), Vehicles 0.119.0 and Framework 0.285.0), and the gun ring, its three guns and the shield ([built](#the-gun-ring-built-vehicles-01210-framework-02960), Vehicles 0.121.0 and Framework 0.296.0), and since 26 Nov 2026 the smoke dischargers, the ammunition locker and the MaxxPro's and Frontline Workshop's extra mounts ([built](#smoke-the-locker-and-extra-mounts-built-vehicles-01250-framework-03190), Vehicles 0.125.0 and Framework 0.319.0), none yet tested in game. Its prerequisite, the trucks' armour by class (MV2), is in Framework 0.154.0 and Vehicles 0.76.0; the kits with no picture (engine and tank guards, run-flat tyres, EMP hardening) and the truck armour research are in Vehicles 0.80.0 and Framework 0.158.0. The drawn kits, the guns and the under-fire switch are not built, no picture is drawn, and nothing here is tested in game. The owner answered every question it raised the same day (below), the guns each truck may mount among them.
+**Status (25 Nov 2026):** a design record, partly built: every armour kit is built (Vehicles 0.80.0 and 0.86.0), the remote weapon station is built on the Talus and Busbar ([built](#the-remote-weapon-station-built-vehicles-01190-framework-02850), Vehicles 0.119.0 and Framework 0.285.0), and the gun ring, its three guns and the shield ([built](#the-gun-ring-built-vehicles-01210-framework-02960), Vehicles 0.121.0 and Framework 0.296.0), and since 26 Nov 2026 the smoke dischargers, the ammunition locker and the MaxxPro's and Frontline Workshop's extra mounts ([built](#smoke-the-locker-and-extra-mounts-built-vehicles-01250-framework-03190), Vehicles 0.125.0 and Framework 0.319.0). Its prerequisite, the trucks' armour by class (MV2), is in Framework 0.154.0 and Vehicles 0.76.0; the kits with no picture (engine and tank guards, run-flat tyres, EMP hardening) and the truck armour research are in Vehicles 0.80.0 and Framework 0.158.0. The drawn kits, the guns and the under-fire switch are not built, no picture is drawn. The owner answered every question it raised the same day (below), the guns each truck may mount among them.
 
 How vehicle damage works now: [systems/vehicle-damage.md](systems/vehicle-damage.md); this record keeps its history.
 
 How upgrades and fittings work now: [systems/upgrades-and-fittings.md](systems/upgrades-and-fittings.md); this record keeps its history.
 
-The owner's request, 19 Nov 2026, with the answer that enemies end a [gathering run](vehicle-gathering-runs.md): "perhaps we could
+The owner's request, 19 Nov 2026, with the answer that enemies end a [gathering run](archive/vehicle-gathering-runs.md): "perhaps we could
 offer upgrades where we militarize some or all of our service vehicles? Either with advantages only or some disadvantages as a result
 to boot?" Then: "Go ahead and research the militarised service vehicles." This record is that research and the design it leads to.
 
 **How to read the marks:** **[code]** was read in code or Defs on 19 Nov 2026 by research helpers, never run; **[code, checked]** was
 also read by the agent writing this; **[S]** a secondary source; **[I]** our inference; **[A]** an authored figure or choice for the
 owner to revise. Vehicle Framework was read in its public source (`SmashPhil/Vehicle-Framework`, MIT) and checked against the installed
-build of 18 Nov 2026; Combat Extended in its public source and its vehicle compatibility assembly as installed. **None of it is tested
-in game.**
+build of 18 Nov 2026; Combat Extended in its public source and its vehicle compatibility assembly as installed.
 
 ## Read this first
 

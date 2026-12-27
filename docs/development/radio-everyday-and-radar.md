@@ -2,7 +2,7 @@
 
 **Status (1 Dec 2026):** built overnight in Radio Framework 0.126.0 to 0.131.0: every row of "work at the desk", "gear and surroundings"
 and "radar and radio together" except **RR4** (talked down in bad weather), which waits for our own flight. Recreation (RE1 to RE6) is
-recorded only, on the owner's word. None is tested in game ([as built](#as-built)).
+recorded only, on the owner's word. [As built](#as-built).
 
 The owner, 1 Dec 2026: "I want to work on more emergent gameplay involving our current radio functionality, things like pawns
 interacting with radios available to them either in their gear or environs whether it's for recreation or other uses. I want some

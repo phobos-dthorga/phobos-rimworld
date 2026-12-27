@@ -284,11 +284,11 @@ drift while its drawn height falls, so Combat Extended's CIWS leads and hits it 
 at a fifth of its real length (`ParachuteRule`), on the map's wind (`PhobosWind`: Combat Extended's, else ours). `CompPhobosHold`
 carries vehicles off the map behind a ramp. The C-17 flies our pass only (`onlyInDrops`) and only with its setting on.
 `AuthorDrops` puts our wind and landing risks on the C-130's and C-295's own map drops, behind `authorDropsOurRules`, off by default
-(Framework 0.857.0; [our rules on his drops](../c130-airdrops-beside-ours.md#our-rules-on-his-drops)).
+(Framework 0.857.0; [our rules on his drops](../archive/c130-airdrops-beside-ours.md#our-rules-on-his-drops)).
 
 ### Coming home, stands and turning on the spot
 
-`CompPhobosFlight.Home.cs` (Framework 0.891.0; [the design](../aircraft-orders.md)). `AircraftHome.PlaceFor` picks the place and `SpotOn` the spot; every way home
+`CompPhobosFlight.Home.cs` (Framework 0.891.0; [the design](../archive/aircraft-orders.md)). `AircraftHome.PlaceFor` picks the place and `SpotOn` the spot; every way home
 lands through `ReturnFlight.Landing`, whose `ArrivalAction_PhobosComeHome` arrives as `ArrivalIntent.Home`. **Any new way home goes through these two.**
 `homeBound` marks the order under way; every other order clears it (`CancelDeparture`). After touchdown `HomeAndDown` taxis on to the stand with
 `VehicleAutoDrive`. While it taxis or turns the comp ticks on the ground (`GroundBusy`), looking every 15 ticks. Strips are found by `StripsNear`, which reads every
@@ -530,7 +530,7 @@ None of these is a test in game.
   map](../archive/vehicle-flight-over-the-map.md), [avionics](../archive/vehicle-avionics.md), [sling
   loads](../archive/vehicle-sling-design.md), [power and lift](../archive/vehicle-power-and-lift-design.md), [Close Air Support's
   jets](../archive/close-air-support-jets.md), [the EA-6B Prowler](../archive/ea6b-prowler.md), [the UH-60M Black
-  Hawk](../archive/uh60-blackhawk.md), [the C-17](../archive/c17-globemaster.md), [the Chinook and Caracal](../transport-helicopters.md), and, with [upgrades and
+  Hawk](../archive/uh60-blackhawk.md), [the C-17](../archive/c17-globemaster.md), [the Chinook and Caracal](../archive/transport-helicopters.md), and, with [upgrades and
   fittings](upgrades-and-fittings.md), [aircraft service-life upgrades](../archive/aircraft-service-life-upgrades.md).
 - **Records kept in place** (they cover flight and another system): [thin air, turbines and aircraft
   fuel](../vehicle-altitude-and-turbines.md), [refuelling from cargo](../archive/vehicle-cargo-refuel.md), [air-defence

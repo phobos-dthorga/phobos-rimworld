@@ -7,7 +7,7 @@ too: [the war replay](#the-war-replay-15-dec-2026) came first (Framework 0.698.0
 20, and since Framework 0.718.0 the working-out says which towns' land faces which, read in the game by Signals and Society's `WarFronts`,
 `WorldWarKeeper` and `WarTensions` through `Territory.Faces` and `Territory.SharedBorder` (carried into main with Framework 0.721.0 and Signals
 and Society 0.495.0, 16 Dec 2026). Designed with the owner's seven answers by card (T1 to T7, [below](#the-cards));
-**the owner gave the go to build** (15 Dec 2026), and [the hand-off](territories-handoff.md) says where things are. **Passage** (slice 7 of [client states, wars and diplomacy](client-states-wars-diplomacy.md)) is
+**the owner gave the go to build** (15 Dec 2026), and [the hand-off](archive/territories-handoff.md) is done. **Passage** (slice 7 of [client states, wars and diplomacy](client-states-wars-diplomacy.md)) is
 built on it since 16 Dec 2026 (the owner's card passage-treaty, "Build it now"): [PA1 to PA12](#passage-16-dec-2026). **A home on another's land** is worked
 out since the same day (the owner's card territory-land-cause): [below](#whose-land-a-home-is-on-16-dec-2026). **Filling between towns and
 factions** (the owner's words with card `wi4-land`, 18 Dec 2026) is designed with the owner's four answers, and **the owner gave the go to build

@@ -189,7 +189,7 @@ built, at our map scale; his are named only to show that the kinds differ.
 
 ## Away: the sortie
 
-Built on "Fly a mission" ([aircraft orders](aircraft-orders.md), AO1), which already designs the order, the fuel check and the circling.
+Built on "Fly a mission" ([aircraft orders](archive/aircraft-orders.md), AO1), which already designs the order, the fuel check and the circling.
 
 - **AR28. Where she may go** [A]:
 

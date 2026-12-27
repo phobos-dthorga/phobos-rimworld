@@ -1,5 +1,5 @@
 {
-  "description": "Our vehicle fittings, tunes and upgrade nodes: every grant, figure, mount, carried store and node key they declare, and whether a Def or our C# reads it (the fittings audit of 27 Nov 2026, docs/development/fittings-audit.md). Engine mounts Engine1 to Engine8 are named in code (Powertrain.MaxEngines).",
+  "description": "Our vehicle fittings, tunes and upgrade nodes: every grant, figure, mount, carried store and node key they declare, and whether a Def or our C# reads it (the fittings audit of 27 Nov 2026, docs/development/archive/fittings-audit.md). Engine mounts Engine1 to Engine8 are named in code (Powertrain.MaxEngines).",
   "data": ["mods/**/*.xml"],
   "skip": ["mods/**/Languages/**/*.xml"],
   "code": ["src/**/*.cs"],

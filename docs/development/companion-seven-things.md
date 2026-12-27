@@ -581,7 +581,7 @@ tells the owner each one, its default and where it is.
 | Design or record | Relation | What changes, and where |
 | --- | --- | --- |
 | **`sp`, Companion's speed** ([record](companion-speed.md)) | `cg-s1` extends SP5 and obeys SP18; `sp-s6` (no go) shares `lib.rs`, `lanes.rs` and `FollowAlong.svelte` | `sp-s6` is `after` `cg-s1` and `cg-s3` in `config/designs/sp.json`; a line at SP5, SP18 and SP29 points here |
-| **`ho`, design handoffs** ([record](design-handoffs.md)) | "The handoff never starts a session by itself"; card `ho-ide-start-session` | **Not reopened**: a note takes the same route (CG36). A line there says so. HO10 hands each `cg` piece to its repository |
+| **`ho`, design handoffs** ([record](archive/design-handoffs.md)) | "The handoff never starts a session by itself"; card `ho-ide-start-session` | **Not reopened**: a note takes the same route (CG36). A line there says so. HO10 hands each `cg` piece to its repository |
 | **`dp`, design progress** ([record](design-progress.md)) | DP6, DP7 | Each open card names its piece. A build session readies this repository's commit marking a piece built before a changelog names it |
 | **`sp-s9` and `sp-s10`** (sketches there) | "Reopen where you were" would keep the Edit board's and Publish's unsaved work on disk; "Quiet while playing" needs the same "a game is running" look as CG17 | None now. Whoever firms them reads CG4 and CG17 first, so the rule lives once |
 | **`ta`, accepting tests** | `ta-s5` (no go) shares Companion's `docs/test-list.md` | None. Companion's rows are looks and take no claims; rows from 22 are claimed at build |

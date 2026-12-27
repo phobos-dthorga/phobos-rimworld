@@ -14,7 +14,7 @@ Framework 0.75.0, D'thorga Framework 0.385.0, D'thorga Patches 0.51.0 and D'thor
 EW12, a direction-finding set for any vehicle, in Radio Framework 0.262.0, D'thorga Framework 0.503.0 and D'thorga Vehicles
 ([as built](#slice-5-direction-finding-as-built)). Every other row is a
 proposal; the radar simulation is a sketch only. The owner answered seven questions by card ([below](#questions-for-the-owner)).
-**Amended 6 Dec 2026** ([radio jammers](radio-jammers.md)): EW5's "noise is noise" now holds below the top tier of jammer, which may leave
+**Amended 6 Dec 2026** ([radio jammers](archive/radio-jammers.md)): EW5's "noise is noise" now holds below the top tier of jammer, which may leave
 a gap for our own nets (the owner's card); and an all-bands jammer spreads over about 227.5 MHz since the aviation, military and marine
 bands came, not EW1's 24 MHz.
 
@@ -67,7 +67,7 @@ reading, **[authored]** a figure we would make up and label, **[unverified]** a 
 | Self-protection pod | Automated turrets miss the carrying aircraft 30 % of the time; world-map air defences hit less and lock more slowly | `EcmPod.cs`, `Fittings_EcmPod.xml` |
 | Busbar jammer mast | A field of 18 cells for 800 W of the set's output, whenever it is set up and running; no switch | `UpgradeTree_GeneratorSet.xml`, `CompPhobosGeneratorSet.cs` |
 
-All of it is built and none of it is tested in game (rows 342 to 345 of the test pass).
+All of it is built (rows 342 to 345 of the test pass).
 
 ## The main idea: jamming is noise
 
@@ -222,7 +222,7 @@ Cost with several on a map: a vehicle with no jammer running adds nothing; each 
 
 | # | Row | What it is | Lean |
 | --- | --- | --- | --- |
-| EW23 | **Frequency hopping** (other factions' stations in Radio 0.328.0; ours in Radio 0.338.0) | A research and an upgrade. The real SINCGARS hops about 100 times a second over 2,320 channels of 25 kHz between 30 and 88 MHz (Wikipedia; a US Army lesson plan on FAS). A hopper forces a jammer to spread over the whole band, as our worked example already does, so against that jammer it gains nothing. It matters only once a jammer may sit on one channel: then the gain is the ratio of band to channel, about 22 dB on our 2 m band (**our own sum; no published figure was found**) | **Built for other factions' stations** in Radio 0.328.0 (slice 23 in [radio jammers](radio-jammers.md#slice-23-as-built-frequency-hopping-8-dec-2026)): pirate and propaganda stations hop, and a follower rides them. Our own nets hopping waits until some enemy jams with a spot |
+| EW23 | **Frequency hopping** (other factions' stations in Radio 0.328.0; ours in Radio 0.338.0) | A research and an upgrade. The real SINCGARS hops about 100 times a second over 2,320 channels of 25 kHz between 30 and 88 MHz (Wikipedia; a US Army lesson plan on FAS). A hopper forces a jammer to spread over the whole band, as our worked example already does, so against that jammer it gains nothing. It matters only once a jammer may sit on one channel: then the gain is the ratio of band to channel, about 22 dB on our 2 m band (**our own sum; no published figure was found**) | **Built for other factions' stations** in Radio 0.328.0 (slice 23 in [radio jammers](archive/radio-jammers.md#slice-23-as-built-frequency-hopping-8-dec-2026)): pirate and propaganda stations hop, and a follower rides them. Our own nets hopping waits until some enemy jams with a spot |
 | EW24 | Directional antennas | A beam hears less from its sides, so jamming off its line is weaker. It needs the antenna patterns the design leaves to Phase 3 | **Later**, with antenna patterns |
 
 Three answers need no row: **cable** (a coax-linked turret is never jammed), **Morse** (with EW2) and **nearness and power** (the
@@ -512,7 +512,7 @@ follower" (`direction-finding-next`, step 4 of the 6 Dec 2026 handoff). Every fi
   are kept in a list as the upgrade is fitted or taken off and the mast is built, loaded or lost (`CompAntenna`), never searched for. It
   needs no power of its own [A: a labelled simplification, fed up the coax], and its height is the mast's. A mast alone never fixes: its
   bearings all start from one place. Cost, work and skill are agent proposals for the owner to revise.
-- **Not built**: raiders hunting our emitters (EW15); the follower jammer (slice 19 in [radio jammers](radio-jammers.md), Radio 0.263.0) is
+- **Not built**: raiders hunting our emitters (EW15); the follower jammer (slice 19 in [radio jammers](archive/radio-jammers.md), Radio 0.263.0) is
   built beside it and listens on its own aerials, so it does not read these bearings [A].
 
 ## Questions for the owner

@@ -2,7 +2,7 @@
 
 **Status (28 Nov 2026):** slice 1 is built in Radio 0.62.0 ([as designed](#slice-1-as-designed-28-nov-2026-a)): the kit (an HF station,
 three kinds of dipole for 40 m and 20 m, a manpack), the ground wave between tiles from NTIA's LFMF, the sky's noise and the sun's cycle
-from VOACAP's tables, and the band panel and rose in dev mode. Not tested in game (row 769). The grey line and skip-zone pictures are built in 0.71.0, and the radio's own flare (card 4) with the flare's wash in 0.72.0 (stations work through the game's flare; HF's sky blacked out where its path's midpoint is in daylight; row 801); all pictures off until picked. Slice 2, the skywave, settlements on HF and S3, is built in 0.64.0 ([as built](#slice-2-as-built-radio-0640-a)); not tested (rows 781, 782). The owner chose by card on 27 Nov 2026 to write it ("HF, Phase 2") and
+from VOACAP's tables, and the band panel and rose in dev mode. Test row 769. The grey line and skip-zone pictures are built in 0.71.0, and the radio's own flare (card 4) with the flare's wash in 0.72.0 (stations work through the game's flare; HF's sky blacked out where its path's midpoint is in daylight; row 801); all pictures off until picked. Slice 2, the skywave, settlements on HF and S3, is built in 0.64.0 ([as built](#slice-2-as-built-radio-0640-a)) (rows 781, 782). The owner chose by card on 27 Nov 2026 to write it ("HF, Phase 2") and
 answered its questions on 28 Nov ([first round](#the-owners-answers-28-nov-2026)): HF at the world's scale, VOACAP's predictions
 shipped as tables, 40 m and 20 m first, the radio's own flare, no licence tiers. In a [second round](#the-owners-second-round-28-nov-2026)
 the same day the owner opened **building for everything but HF's reach in play**: the tables (voacapl under WSL, installed on 28
@@ -389,7 +389,7 @@ round the colony, high for far places. **As built (Radio 0.64.0)**: two upgrades
 from their parts into the map's mesh (`Building_PhobosDipole`, laid out by the game-free `DipoleLayout`, tested), since a picture for
 every dipole, mast and facing would hold about 160 MB of graphics memory; the parts hold under 1 MB, and the placement ghost's pictures
 (48 px a cell, the pole) about 1 MB. The lattice tower is paid (US$0.110 for two tries, try 2 shipped until the owner picks on the
-Picks page); the telescopic mast is the wire mast's try 1, the pole its try 2. Not tested in game (row 783).
+Picks page); the telescopic mast is the wire mast's try 1, the pole its try 2. Test row 783.
 
 **The reader** [A]: `HfTable` (`src/PhobosRadio/Physics/HfTable.cs`, game-free, tests in `HfTableTests`) reads format 1 and looks up a
 path's MUF, share of days open, loss, fade and the noise at the far end, between the grid's points in every axis: the year and the hour
@@ -479,7 +479,7 @@ m. Nothing runs per tick.
   source, the owner's pick of 28 Nov 2026, **not yet read**.
 - ITU-R [P.533](https://www.itu.int/rec/R-REC-P.533/en) (HF propagation prediction) with its reference software
   ([ITURHFProp](https://github.com/ITU-R-Study-Group-3/ITU-R-HF)), and ITU-R P.372 (radio noise): references, **not yet read**.
-- Our records: [radio ties](radio-ties-with-other-mods.md) (RT6, RT18), [the comms console](radio-comms-console.md) (S3),
+- Our records: [radio ties](radio-ties-with-other-mods.md) (RT6, RT18), [the comms console](archive/radio-comms-console.md) (S3),
   [radio visuals](radio-visuals.md) (RV9 to RV13), [world elevation](world-elevation-and-descents.md) ("HF does not care" about
   elevation), [project direction](project-direction.md) (the tile scales).
 

@@ -1,9 +1,10 @@
 # The game running itself: checks and pictures overnight
 
-**Status (6 Dec 2026):** slice 1 built and run (night 27); **GR3 and GR4 built, not yet run** (the owner's go of 6 Dec 2026: "The
+**Status (27 Dec 2026):** GR1 to GR4 are built, and so is the Companion's Game runs page (0.150.0). As it stood on 6 Dec 2026: slice 1
+built and run (night 27); **GR3 and GR4 built** (the owner's go of 6 Dec 2026: "The
 very latest save should be good enough, and let's proceed with these slices"): the Framework's `screens` kind loads the standard
 save and saves a picture of each of 25 screens in `config/game-runs.json`; phobos-modkit 1.197.0 copies the standard save
-(`game-runs standard`), compares, accepts, flags and publishes. The Companion's Game runs page is not built yet. Slice 1: the run harness in D'thorga Framework (`GameRuns`,
+(`game-runs standard`), compares, accepts, flags and publishes. Slice 1: the run harness in D'thorga Framework (`GameRuns`,
 `-dthorga-run=KIND:FOLDER`, unreleased), phobos-modkit 1.194.0's `game-runs` with its log guard, GR1's start-up check
 (`scripts/game-runs.py`, the advisory gate step "game runs", the night step `take --kind startup --stale --apply`, and the
 Workshop upload's refusal), and the picture run on a data folder of its own under the same guard. Its first run is night 27, after
@@ -148,7 +149,7 @@ flowchart LR
 - **When**: due like the start-up run of ours, after an install of ours or a new game build. **A night plan names it as a step of its
   own**: `{"run": ["scripts/game-runs.py", "take", "--kind", "colony", "--stale", "--apply"]}`. It starts RimWorld: the night queue or
   the owner's word only, never while they play.
-- **Not yet**: spawning one of every thing of ours, as the [smoke run design](smoke-run-design.md) planned, and a colony with the
+- **Not yet**: spawning one of every thing of ours, as the [smoke run design](archive/smoke-run-design.md) planned, and a colony with the
   whole mod list.
 
 ### The round-trip run (rooms that close, step 5, 16 Dec 2026)
@@ -208,7 +209,7 @@ flowchart LR
 - **GR4** publishes only **accepted** pictures, never a flagged one: docs pictures to `docs/player-guide/images/screens/`, for the
   caller to commit through the gate; Workshop ones offered on Picks (none named yet). No cropping beyond the window's own edges yet:
   a window's picture is already cut to the window.
-- **Not built yet:** the Companion's Game runs page with Accept and Flag (until then, `game-runs accept` and `flag`), a guide page
+- **Not built yet:** a guide page
   showing the screens (after the first accepted set, so its pictures exist), and a night step for screens.
 
 ### GR5, the contact sheet

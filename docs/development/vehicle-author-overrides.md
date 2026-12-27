@@ -1,6 +1,6 @@
 # The authors' override contract (13 Nov 2026)
 
-**A research and design record. Nothing is built, and nothing here is tested in game.** The owner, 13 November 2026: "I'm planning
+**A research and design record. Nothing is built.** The owner, 13 November 2026: "I'm planning
 on providing for a system, that authors will be able to take advantage of, where they can give overrides as needed through some kind
 of definitions file, such as XML", and "the author will be able to publish their overrides through a Steam Workshop publication or
 through a pre-existing one already, such as with their own vehicle mod." It is the first of three records of the cross-links round

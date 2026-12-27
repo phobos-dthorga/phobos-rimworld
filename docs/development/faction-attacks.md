@@ -3,16 +3,16 @@
 **Status (22 Dec 2026):** rows FA1 to FA124 designed. The owner's three card answers of 15 Dec 2026 are recorded
 [below](#the-owners-choices-15-dec-2026), and so are the seven answers to the cards this record raised ([the cards](#the-cards)); no card
 waits. **Slice 1, the knowledge kit, is built** (the owner's go of 15 Dec 2026: "Create a handoff for another session to start slice 1";
-[the hand-off](faction-attacks-handoff.md); [as built](#slice-1-as-built-15-dec-2026)): D'thorga Framework 0.700.0 and Signals and Society
+[the hand-off](archive/faction-attacks-handoff.md); [as built](#slice-1-as-built-15-dec-2026)): D'thorga Framework 0.700.0 and Signals and Society
 0.485.0, with radars heard, satellite pictures and found emitters' fixes moved onto it and nothing changed in play. Its before and after
 measurement waits for the owner's word on a recording. **The first half of slice 2 is built** (15 Dec 2026, by card: "The independent part
-now"; [its hand-off](faction-attacks-slice-2-handoff.md); [as built](#slice-2-first-half-as-built-15-dec-2026)): D'thorga Framework 0.701.0
+now"; [its hand-off](archive/faction-attacks-slice-2-handoff.md); [as built](#slice-2-first-half-as-built-15-dec-2026)): D'thorga Framework 0.701.0
 (FA10, FA11, FA12, FA14, FA15, FA19 by time and by the thing given back, FA20, FA82's first half, FA83 without its commander) and Signals and
 Society 0.486.0 (FA13 as the war named, FA17, FA18 as the cause only). A raid from an enemy with a town says why it came; one card waits
 (where the raids' accounts are shown). **The second half of slice 2 is built** (the owner's go of 15 Dec 2026: "I want you to create a new
 session where you work on the next several slices, as far as you can go, without my input until I wakeup next";
 [as built](#slice-2-second-half-as-built-15-dec-2026)): D'thorga Framework 0.709.0 and Signals and Society 0.489.0 (FA16, FA22's "carried home
-by a raid's survivors", FA82's "what the colony saw"). FA18's aim moves to slice 3's one aiming step (FA119). **Slice 3's first step is built** (the same go; [its hand-off](faction-attacks-slice-3-handoff.md) has the rest;
+by a raid's survivors", FA82's "what the colony saw"). FA18's aim moves to slice 3's one aiming step (FA119). **Slice 3's first step is built** (the same go; [its hand-off](archive/faction-attacks-slice-3-handoff.md) has the rest;
 [as built](#slice-3-first-step-as-built-15-dec-2026)): D'thorga Framework 0.710.0, plans that look, gather and ripen, and a ripe plan
 becoming the raid's home (FA1, FA2, FA3's home, FA5, FA7, FA8), with the setting **Enemies plan their raids**, on. **The rest of slice 3 is
 built** (the owner's go of 15 Dec 2026: "Get another session going with Slice #3"; [as built](#slice-3-steps-2-to-5-as-built-15-dec-2026)):
@@ -20,7 +20,7 @@ D'thorga Framework 0.714.0 and Signals and Society 0.492.0, the colony learning 
 faction's last raids in Your colony's wars (FA35, FA84, FA82; the owner's two cards), one aiming step (FA119's first half) and an attack on
 the gathering town spoiling its plan (FA29, FA36, until slice 4). **FA18's aim is built** (card `fa-plan-aim`, owner's choice, 15 Dec 2026: "Go for the
 stores, then assault"; [as built](#fa18s-aim-as-built-15-dec-2026)): D'thorga Framework 0.716.0 and Signals and Society 0.494.0. **Slice 4 is
-built** ([its hand-off](faction-attacks-slice-4-handoff.md); [as built](#slice-4-as-built-19-dec-2026)): step 1, a town's motor pool
+built** ([its hand-off](archive/faction-attacks-slice-4-handoff.md); [as built](#slice-4-as-built-19-dec-2026)): step 1, a town's motor pool
 kept (FA37), is built in D'thorga Framework 0.799.0 and Signals and Society 0.524.0; step 2, raid vehicles only from it (FA38), in
 Framework 0.800.0; step 3, air assaults only from a town's aircraft in reach (FA46), in Framework 0.801.0; step 4, means lost
 slowing or ending a plan (FA29, FA36), in Framework 0.802.0. **Slice 6, the tools, is built** ([as built](#slice-6-the-tools-as-built-19-dec-2026)): the plans
@@ -814,7 +814,7 @@ by the session "faction attacks slice 3", on the owner's card `fa-plan-aim` [O]:
 ## Slice 4 as built (19 Dec 2026)
 
 **Built** by the session "fa-s4-motor-pool" under the owner's go of 19 Dec 2026 (card `fa-later-slices-go`: "They have my go"), in four steps
-([its hand-off](faction-attacks-slice-4-handoff.md) has the plan and what is left out).
+([its hand-off](archive/faction-attacks-slice-4-handoff.md) has the plan and what is left out).
 
 ### Step 1: a town's motor pool is kept (FA37)
 
@@ -969,7 +969,7 @@ Slice `fa-s5` (FA30, FA31, FA39), on the owner's go of 19 Dec 2026 (card `fa-lat
 - **Cost**: one search for a way for each raid held, then a few sums every 250 ticks for one world object, for the hours of the hold.
 - **Limits** [A]: the flight and the boats of FA30 are not columns. A raid by air is already a radar contact that batteries can thin, and nothing lands from the sea yet. A column is not
   overheard on its net again, nor struck from the air, while it walks. The warnings are short, so a caravan must already be near:
-  [how long a raid warning lasts](raid-warnings.md#as-built) was built for that the same day.
+  [how long a raid warning lasts](archive/raid-warnings.md#as-built) was built for that the same day.
 - **FA112's registry of holds was not built**: every hold already meets in `MarkHeld`, so nothing had to register.
 - **For trying it**: the dev action **Raids: hold one for 12 hours, on the road here** puts one a few tiles out, as the dev tools' own raids are never held.
 - **Test rows**: 2993 to 2997.
@@ -1128,7 +1128,7 @@ the first is built to be added to and never reworked. **All five are the agent's
 | **5. Move is the hold** (built, [as built](#slice-5-move-is-the-hold-as-built-23-dec-2026)) | FA30, FA31, FA39; the registry of holds (FA112) was not needed | A warned raid is a column on the map that can be met | Slice 3 |
 | **6. The tools** | FA121 to FA124 | The replay that sets the figures | Slice 3 |
 | **The listening post at a repeater mast** (`fa-s9`) | RC11 of [rtg-carried.md](rtg-carried.md): a post and a working radioisotope generator at a mast, within reach of the sending town, hear a plan's stages as the town's radio does, and note the fact for the colony. Moved out of slice 3 on 19 Dec 2026 (the owner's yes, as its own session) | An early word of a plan gathering, from a mast far from home | Slice 3 (built). [Built](rtg-carried.md#as-built-the-listening-post-rc11-rc17-to-rc24) on 23 Dec 2026 (RC17 to RC24, Signals and Society 0.545.0), on the owner's go that day ("You have permission to build afterwards too") |
-| **How long a warning lasts** (`fa-s10`) | [raid-warnings.md](raid-warnings.md), RH1 to RH18: each source of warning for a raid on foot has a most of its own. From the owner's answer to card `fa-s5-notice` | Time to go out and meet a column, for a colony that built the ears | Slice 5 and `fa-s9` (both built). **Built** 23 Dec 2026 (Signals and Society 0.546.0, Framework 0.865.0) |
+| **How long a warning lasts** (`fa-s10`) | [raid-warnings.md](archive/raid-warnings.md), RH1 to RH18: each source of warning for a raid on foot has a most of its own. From the owner's answer to card `fa-s5-notice` | Time to go out and meet a column, for a colony that built the ears | Slice 5 and `fa-s9` (both built). **Built** 23 Dec 2026 (Signals and Society 0.546.0, Framework 0.865.0) |
 | **Then** | The four Ex rows the owner chose (FA40, FA41, FA49, FA52), each behind its own setting, off; commanders (generation 2) | — | Slices 3 to 5 |
 
 **Slices 4 to 6 have the owner's go** (card `fa-later-slices-go`, 19 Dec 2026: "They have my go"): the overnight go of 15 Dec 2026 covers
@@ -1141,7 +1141,7 @@ slices 4 to 6 do not wait on it. It was built on 23 Dec 2026 in Signals and Soci
 The owner asked "Can slice 2 be worked on in unison?" with slice 1. **Mostly** [C]: nine of its eleven reason rows read stores slice 1
 never touches. Three things need slice 1's store: a prize they have seen (FA16), aiming at food "where they know it is kept" (FA18),
 and the account's "what the colony saw and when" (FA82). So slice 2 is built in two halves, and
-[the hand-off](faction-attacks-slice-2-handoff.md) says row by row which half each is in.
+[the hand-off](archive/faction-attacks-slice-2-handoff.md) says row by row which half each is in.
 
 | Card | Options offered | Agent's lean | The owner's answer |
 | --- | --- | --- | --- |
@@ -1225,7 +1225,7 @@ find them again.
 | [Territories](territories.md) | TE17's fronts are read by FA91; `Territory.HolderAt` by FA14 and FA93 |
 | [VehicleRaid tie-in](vehicleraid-tie-in.md) | `TownVehicles` becomes a kept motor pool (FA37) |
 | [Colony gazette](colony-gazette.md) | New story kinds (FA85); GZ12 becomes a way of learning (FA22); GZ30 gains the other side's telling (FA86) |
-| [Identity cards](identity-cards.md) | A small store of "met before" beside the cards (FA74) |
+| [Identity cards](archive/identity-cards.md) | A small store of "met before" beside the cards (FA74) |
 | `systems/radar-and-sensors.md` | **Found out of date on RD17** while reading for this record; to be mended by whoever next works there |
 
 ## Saves and removal

@@ -1,10 +1,10 @@
 # Client states, wars and diplomacy (12 Dec 2026)
 
-**Status (15 Dec 2026):** slice 1 is built (Radio Framework 0.408.0): client states of ours, CS1, CS2, CS4 to CS6, CS8, CS10, CS13 and
+**Status (27 Dec 2026):** **slices 1 to 4 and 6 are built, and slice 7's first step with passage**; towns asking to join or breaking away
+(CS3, CS7) and the trade treaty's stock and verdict are not. In order: slice 1 is built (Radio Framework 0.408.0): client states of ours, CS1, CS2, CS4 to CS6, CS8, CS10, CS13 and
 CS14, behind the owner's setting **Client states** (on), [as built](#slice-1-as-built-radio-framework-04080) below. **Slice 2, the sphere's
 reach, is built** (Radio Framework 0.411.0 with Framework 0.628.0): works, calls for help and orders that travel (CS9, CS11, CS12),
-[as built](#slice-2-as-built-radio-framework-04110) below. Not built: towns asking to join and breaking away (CS3, CS7),
-wars (WR1 to WR8) and diplomacy (DY1 to DY6). **The owner's seven answers are in** (12 Dec 2026, [below](#the-owners-answers-12-dec-2026)):
+[as built](#slice-2-as-built-radio-framework-04110) below. Wars (WR1 to WR8) and diplomacy (DY1 to DY6) followed as slices 3, 6 and 7. **The owner's seven answers are in** (12 Dec 2026, [below](#the-owners-answers-12-dec-2026)):
 six as the agent leaned, and the move off RimPacts offers the player a choice to keep or end a World War, so ours needs a World War
 of its own (WR8) before that move. **Slice 1's four answers are in too** ([below](#slice-1-the-owners-answers-12-dec-2026)).
 **Slice 3, a World War of ours, is designed** (WW1 to WW12, with the owner's five answers of 12 Dec 2026;
@@ -20,11 +20,11 @@ also a save check (phobos-modkit 1.237.0). **The owner's save has made the move*
 Ryūmon Protectorate is a client of ours with its towns, and the World War went on as ours ([as built](#slice-4-as-built)). So slice 4
 is finished: the look as a Companion page from the save (part of MV1) was dropped by the owner on 15 Dec 2026 [O].
 **Slice 6, wars of ours, is designed** (WA1 to WA13, 13 Dec 2026; [below](#slice-6-wars-of-ours-designed-13-dec-2026)) **and being built** from
-[the hand-off](wars-of-ours-handoff.md): step 1, tension and old losses (WA1, WA2, WA10's first line), is built (Radio Framework 0.456.0,
+[the hand-off](archive/wars-of-ours-handoff.md): step 1, tension and old losses (WA1, WA2, WA10's first line), is built (Radio Framework 0.456.0,
 Framework 0.664.0), step 2, a war begins (WA3, two of WA13's three settings, WA10's next lines; Radio Framework 0.458.0, Framework
 0.667.0), step 3, fought by fronts (WA4, WA5; Radio Framework 0.459.0, Framework 0.668.0), and step 4, ending from exhaustion (WA6; Radio Framework
 0.463.0, Framework 0.671.0), and step 5, the colony's own wars (WA7 to WA9, WA13's third setting, WA4's last line; Radio Framework 0.468.0,
-Framework 0.676.0; [as built](#slice-6-as-built)). Not yet: clients in wars (WA11), step 6, which now goes with diplomacy's first step.
+Framework 0.676.0; [as built](#slice-6-as-built)). Clients in wars (WA11), step 6, went with diplomacy's first step.
 **Slice 7, diplomacy, is reviewed by card** (DP1 to DP14, the owner's fourteen answers of 14 Dec 2026;
 [below](#slice-7-diplomacy-a-design-review-14-dec-2026)): the five treaties, then tribute; trust from a ledger of promises; a Diplomacy page
 a radio desk opens. **Its step 1 is designed** (DS1 to DS14, the owner's ten answers of 15 Dec 2026;
@@ -120,7 +120,7 @@ copied) and its installed Defs. Its figures are wowgag's authored balance, not o
 | `TownSavings` (LR29), `MarketMemory` | A town's money and the colony's trade with it, measured |
 | The living economy (EC1 to EC7, built) | Each town's output and its verdict (hard times, ordinary, boom), measured |
 | Ground traffic (LR32 to LR38), traffic at sea (LR39 to LR45) | Caravans and ships really moving between towns, robbed or met |
-| [Help at a friendly town](town-help-by-radio.md), [help by radio and favours](archive/radio-help-and-favours.md) | Towns that call the colony, and favours owed both ways |
+| [Help at a friendly town](archive/town-help-by-radio.md), [help by radio and favours](archive/radio-help-and-favours.md) | Towns that call the colony, and favours owed both ways |
 | The colony gazette, the Ledger's Almanac | Where the colony reads what happened |
 | `StoryMercy` | The storyteller's own measure, for anything that must follow its pace |
 
@@ -787,7 +787,7 @@ Asked by card in the session; all seven as the agent leaned [O], and an eighth a
 
 ### Slice 6 as built
 
-Built from [the hand-off](wars-of-ours-handoff.md) a step at a time, each its own commit. The figures are `WarFigures` on the radio's rules
+Built from [the hand-off](archive/wars-of-ours-handoff.md) a step at a time, each its own commit. The figures are `WarFigures` on the radio's rules
 Def (`wars`), every one [A].
 
 **Step 1: tension and old losses (WA1, WA2, WA10's first line; Radio Framework 0.456.0, Framework 0.664.0).**
@@ -1185,12 +1185,12 @@ Treaties themselves need no setting: none is signed without the player's yes.
 
 **Design first** of step 1, as slice 6's was: the trust ledger's entries and how fast they fade, each treaty's effects in full
 (non-aggression closes the pair to WA1's wars both ways; trade and passage read by traders, caravans and the sea; defence and alliance as
-cards 7 and 8), and the page. Each step waits for the owner's word. **Its hand-off** (15 Dec 2026): [diplomacy-handoff.md](diplomacy-handoff.md).
+cards 7 and 8), and the page. Each step waits for the owner's word. **Its hand-off** (15 Dec 2026): [diplomacy-handoff.md](archive/diplomacy-handoff.md).
 **Designed** (15 Dec 2026): [below](#slice-7-step-1-designed-15-dec-2026).
 
 ## Slice 7, step 1: designed (15 Dec 2026)
 
-From [the hand-off](diplomacy-handoff.md), the owner's card 14 ("WA11 with treaties first"). Rows DS1 to DS14 fill in WA11 (slice 6's last
+From [the hand-off](archive/diplomacy-handoff.md), the owner's card 14 ("WA11 with treaties first"). Rows DS1 to DS14 fill in WA11 (slice 6's last
 row) and DP1, DP3 to DP6 and DP13 for step 1. **The owner answered its ten cards on 15 Dec 2026** (S1 to S10, [below](#step-1-the-cards-as-put)):
 nine as the agent leaned, and passage with the owner's own words, so **passage waits for territories of ours**, a slice of its own (S1, S5).
 A row marked [O] follows the owner's card; its figures stay [A], to be tried on the owner's world once built. **Nothing here is built; building

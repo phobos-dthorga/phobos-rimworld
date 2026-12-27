@@ -218,7 +218,7 @@ All under `src/PhobosFramework/` unless named.
 | `Bills/BillDefs.cs`, `Bills/PartsBills.cs`, `Rules/BuildBillRule.cs` | Role supplies and bills; applying them at start-up; the game-free bill |
 | `Research/ResearchGrant.cs`, `Research/SetAsideResearch.cs` | The grant and its game component; set-aside tabs |
 | `Rules/ResearchRules.cs`, `Rules/SetAsideRule.cs` | The grant decision, gate waits, field-laboratory research; set-aside |
-| `Persistence/PipeUnderlay.cs`, `Rules/UndersideRule.cs` | The pieces a thing laid; every underside rule, for buildings and vehicles (docs/development/pipe-undersides.md) |
+| `Persistence/PipeUnderlay.cs`, `Rules/UndersideRule.cs` | The pieces a thing laid; every underside rule, for buildings and vehicles (docs/development/archive/pipe-undersides.md) |
 | `src/PhobosFramework.Hygiene/PipeUnderlays.cs`, `PlumbingFeed.cs` | Dubs' pipes beneath buildings; drawing water |
 | `src/PhobosFramework.Hygiene/BedWater.cs`, `Rules/BedWaterRule.cs` | Water for whoever lies in a linked bed |
 | `Environment/MapComponent_PhobosSteadyLooks.cs`, `Rules/SteadyLookRule.cs` | A turn every 250 ticks for a comp whose building may not tick it |

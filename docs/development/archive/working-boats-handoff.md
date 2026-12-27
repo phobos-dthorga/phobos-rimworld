@@ -71,7 +71,7 @@ that keeps the boat **until the crew comes back**, and, at a friendly coastal to
 
 ### 3. WB19, cargo by sea from coastal towns
 
-New kinds in the contracts we have: `src/PhobosFramework.Vehicles/Contracts/PhobosContractDef.cs` and [vehicle-contracts.md](../vehicle-contracts.md).
+New kinds in the contracts we have: `src/PhobosFramework.Vehicles/Contracts/PhobosContractDef.cs` and [vehicle-contracts.md](vehicle-contracts.md).
 **Cargo first**, offered only by a town on a coast, with a destination a boat can reach. **People to carry wait**: the Trawler takes only one
 passenger. A tow, a search and stores to a lighthouse wait for their own rows (WB13, WB12, WB20).
 

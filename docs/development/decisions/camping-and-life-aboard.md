@@ -194,4 +194,4 @@ overturns an earlier one says so.
 [cm]: ../vehicle-crew-machines.md
 [wm]: ../vehicle-world-map-design.md
 [fk]: ../vehicle-field-kitchen.md
-[pu]: ../vehicle-parked-use.md
+[pu]: ../archive/vehicle-parked-use.md

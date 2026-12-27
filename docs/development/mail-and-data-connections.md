@@ -455,7 +455,7 @@ becomes a regular. Read [trade price mods](trade-price-mods.md) first: many mods
 - **Prices:** the game's own price rules, read without the trade window (`BulkOrders.cs` is the pattern), plus a delivery charge by way and
   distance [A].
 - **One goods service** with 1b and MD3: what is wanted, how many, at what price, and now **which way it comes**.
-- **Delivery is a dispatch** (`PhobosDispatchDef`, [faction dispatches](faction-dispatches.md)): one order record, couriers, danger on the
+- **Delivery is a dispatch** (`PhobosDispatchDef`, [faction dispatches](archive/faction-dispatches.md)): one order record, couriers, danger on the
   way (FD20), crash sites (FD21), the storyteller's part (FD23). The ways, each offered only by a town that really has it:
 
 | Way | Who offers it | Notes |

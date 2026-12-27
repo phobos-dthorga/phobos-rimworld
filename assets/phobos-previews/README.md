@@ -18,5 +18,5 @@ Candidates stay in the ignored `generated/` folder until the owner picks one. A 
 mod's `About/` folder, as every shipped image does. See the [art backlog](../../docs/development/art-backlog.md).
 
 The player guide's chapter scenes use the same recipe and the same titling script: `requests/night-18-docs.json` (28 Nov 2026),
-with the reasons in [the docs and pictures audit](../../docs/development/docs-pictures-audit.md). Never put "RimWorld mod preview"
+with the reasons in [the docs and pictures audit](../../docs/development/archive/docs-pictures-audit.md). Never put "RimWorld mod preview"
 in a prompt: on night 4 it made schnell paint a fake game logo.

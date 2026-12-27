@@ -17,9 +17,9 @@ patched mods and for anyone taking a patch over.
   drops.
 - [Close Air Support's A-10 and Su-25](../development/archive/close-air-support-jets.md), [UH-60M Black
   Hawk](../development/archive/uh60-blackhawk.md), [C-17 Globemaster III](../development/archive/c17-globemaster.md) and [the Chinook and
-  Caracal](../development/transport-helicopters.md): each
+  Caracal](../development/archive/transport-helicopters.md): each
   aircraft brought into the fold.
-- [Soldiers keep their guns](../development/soldiers-keep-their-guns.md), [mech rechargers that draw real
+- [Soldiers keep their guns](../development/archive/soldiers-keep-their-guns.md), [mech rechargers that draw real
   power](../development/archive/mech-recharging-real-power.md) and [drones called
   home](../development/archive/drone-recall-design.md).
 - [The register of temporary patches](../development/temporary-patches.md): what would make each temporary part unnecessary.

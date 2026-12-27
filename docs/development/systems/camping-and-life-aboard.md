@@ -58,7 +58,7 @@ loads to them.
   5 % a month by itself.
 - **Loads marked `campLoad`** (the fridge, the outlet and, since Framework 0.276.3, the camp lights) draw only on the house battery
   when one is fitted, and stop at its cutoff rather than being shed. The cut-off is the fitted battery system's own `houseCutoff`
-  (Framework 0.333.0; [the house battery record](../house-battery.md)).
+  (Framework 0.333.0; [the house battery record](../archive/house-battery.md)).
 - **The charge travels with the battery** (Framework 0.333.0): the battery kit holds its charge (`CompPhobosCharges`, shown as a
   percentage), fitting takes it over and taking it off gives it back (`kitCarries`). **A 24-volt vehicle takes two 12-volt batteries
   in series** (`unitVolts`): twice the cost, weight and what comes back, for 100 Ah at 24 V.
@@ -178,7 +178,7 @@ Every 250 ticks the vehicle looks at its riders, on a map and on the road (`Life
 
 ### People use parked vehicles
 
-Colonists go to the colony's parked vehicles by themselves (`Visits/`; record: [people use parked vehicles](../vehicle-parked-use.md)).
+Colonists go to the colony's parked vehicles by themselves (`Visits/`; record: [people use parked vehicles](../archive/vehicle-parked-use.md)).
 A **visit** walks them over, climbs them into a free passenger seat (never a driver's or a gunner's), and ends by itself; the
 rest of this page's life aboard then applies to them.
 

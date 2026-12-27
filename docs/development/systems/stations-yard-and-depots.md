@@ -94,7 +94,7 @@ and fitted by colonists doing Construction work.
 | Second roller set | Dyno bay | 80 steel, 3 components; Construction 6; Vehicle tuning | Two turns of the yard's line |
 | Faster pump | Depot bay | 15 steel, 1 component; Construction 4 | Pumps 60 an hour |
 
-One piece of work at a time on a building, the rest in its queue ([upgrade queues](../upgrade-queues.md)); a prerequisite comes first; where two upgrades set a figure, the larger wins. Taking
+One piece of work at a time on a building, the rest in its queue ([upgrade queues](../archive/upgrade-queues.md)); a prerequisite comes first; where two upgrades set a figure, the larger wins. Taking
 one off refunds half and takes half the work. A moved building keeps its upgrades.
 
 ### Bay trips

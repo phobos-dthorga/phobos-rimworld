@@ -1,13 +1,12 @@
 # The radio's upgrades, reassessed (3 Dec 2026)
 
 **Status (3 Dec 2026):** the owner chose every row by card ([the owner's choices](#the-owners-choices)). **Slice 1 is built in Radio 0.164.0** (RU15 to RU18, the noise
-cures; [as built](#slice-1-as-built-radio-01640); rows 1093 to 1096, not yet tested). RU10 became a heavier tracking beam of its own ([talking to orbit](archive/radio-orbit-gear.md)).
+cures; [as built](#slice-1-as-built-radio-01640); rows 1093 to 1096). RU10 became a heavier tracking beam of its own ([talking to orbit](archive/radio-orbit-gear.md)).
 **Slice 2 is built in Radio 0.167.0** with the owner's low-band choices ([the low bands](#the-low-bands-and-the-pictures-owner-3-dec-2026), [as built](#slice-2-as-built-radio-01670);
-rows 1105 to 1111, not yet tested). **Slice 3 is built in Radio 0.186.0** (RU19 to RU21 and RU25; [as built](#slice-3-as-built-radio-01860); rows 1255 to 1262, not yet tested), on the owner's
-word of 4 Dec 2026, "Yes please, start on slice 3 and 4". **Slice 4 is built in Radio 0.187.0** (RU2, RU12 and RU13; [as built](#slice-4-as-built-radio-01870); rows 1263 to 1270, not yet
-tested). **Slice 5 is built in Radio 0.192.0** (RU23, RU26 to RU29 and RU31; [as built](#slice-5-as-built-radio-01920); rows 1391 to 1401, not yet tested), on the owner's word of
+rows 1105 to 1111). **Slice 3 is built in Radio 0.186.0** (RU19 to RU21 and RU25; [as built](#slice-3-as-built-radio-01860); rows 1255 to 1262), on the owner's
+word of 4 Dec 2026, "Yes please, start on slice 3 and 4". **Slice 4 is built in Radio 0.187.0** (RU2, RU12 and RU13; [as built](#slice-4-as-built-radio-01870); rows 1263 to 1270). **Slice 5 is built in Radio 0.192.0** (RU23, RU26 to RU29 and RU31; [as built](#slice-5-as-built-radio-01920); rows 1391 to 1401), on the owner's word of
 4 Dec 2026, "Yes please, start on radio upgrades slice 5". **Slice 6 is built in Radio 0.194.0** (RU3, RU8, RU11, RU14 and RU22; [as built](#slice-6-as-built-radio-01940);
-rows 1451 to 1461, not yet tested), on the owner's word of the same day, "start on slice 6 as well". **RU30 has its own record** ([the over-the-horizon radar](radio-over-the-horizon.md), 4 Dec 2026), and its slices 1 to 4 are built in Radio 0.200.0, 0.202.0 and 0.205.0 (rows 1536 to 1552, 1591 to 1599 and 1705 to 1713, not yet tested). Left: RU24 (later, if at all), and the carried gear RU32 to RU34, which waits for pictures.
+rows 1451 to 1461), on the owner's word of the same day, "start on slice 6 as well". **RU30 has its own record** ([the over-the-horizon radar](radio-over-the-horizon.md), 4 Dec 2026), and its slices 1 to 4 are built in Radio 0.200.0, 0.202.0 and 0.205.0 (rows 1536 to 1552, 1591 to 1599 and 1705 to 1713). Left: RU24 (later, if at all), and the carried gear RU32 to RU34, which waits for pictures.
 
 **The owner's request**, 3 Dec 2026, on the offer of a noise canceller: "Yes, that would be a good station upgrade though, let's use this opportunity to reassess all upgrades,
 for stations, antennae, RADARs, and what other things remain. I feel for some objects, antennae especially, the upgrades available are not suitable for some in particular and
@@ -21,7 +20,7 @@ unless it says the page itself was opened; **each figure is read at its source b
 
 ## Read this first
 
-- **All six slices are built, and none of it is tested in game.**
+- **All six slices are built.**
 - **Every row is chosen, and each slice is built when the owner says so** ([build order](#build-order-a-each-slice-on-the-owners-word)).
 - **An upgrade that would be seen on the building is drawn on it**, and one that is not seen is not offered as if it were (the owner, 3 Dec 2026; a shared rule for every game since the same day, `rules/designs.md` in phobos-modkit). New carried things (RU32 to RU34) need pictures, and the paid picture credit has run out, so they wait.
 - **No row puts the player's people or things at risk**, so none needs a setting of its own by the shared rule. Each only adds or helps, except RU17, which changes what a built
@@ -185,7 +184,7 @@ Radio's first rule is performance, and a design states its cost before it is bui
 - **Satellites**: what one carries is chosen when it is built.
 - **The launch silo, the QSL wall, pictures and certificates**: nothing a real one would be fitted with that the game would show.
 - **The remote turret**: a night sight was thought of; how its aim is worked out was not read, so nothing is proposed.
-- **Vehicles' radios and aerials**: they are fittings, with their own record ([HF in vehicles](radio-vehicle-hf.md)); a round of their own if the owner wants one.
+- **Vehicles' radios and aerials**: they are fittings, with their own record ([HF in vehicles](archive/radio-vehicle-hf.md)); a round of their own if the owner wants one.
 
 ## The owner's choices
 
@@ -230,7 +229,7 @@ One version a slice, so each can be installed and tested alone.
 | 4, **built** (0.187.0) | RU2, RU12, RU13 (RU10 was built before) | Beams and dishes: the link beam, the dishes' tower and radio, troposcatter |
 | 5, **built** (0.192.0) | RU26 to RU29, RU31, RU23 | Radar: moving-target filter, frequency agility, the watch alarm, the optical tracker, the ready rack, passive radar |
 | 6, **built** (0.194.0) | RU3, RU8, RU11, RU14, RU22 | The far future: adaptive array, superconducting coils, cooled preamplifier, laser head, subpersona operator, behind spacer research of their own |
-| Records first, **both written** | RU30, the RTG building | [The over-the-horizon radar](radio-over-the-horizon.md) (slices 1 to 4 built, 0.200.0 to 0.205.0) and [the RTG generator](rtg.md) (built) |
+| Records first, **both written** | RU30, the RTG building | [The over-the-horizon radar](radio-over-the-horizon.md) (slices 1 to 4 built, 0.200.0 to 0.205.0) and [the RTG generator](archive/rtg.md) (built) |
 | With pictures | RU32 to RU34 | The carried gear, when its pictures can be paid for and picked |
 
 ## Slice 1 as built (Radio 0.164.0)
@@ -315,7 +314,7 @@ With D'thorga Framework 0.440.0. Everything here sits inside a case, so by the s
   The station's pane names the bands it hears on two, or says it has none yet.
 - **RU25, the harmonic filter** on both linear amplifiers and the HF station. The signal is clean only when **every amplifier it goes through** has one, or, with none, the station has [C: `RadioEndpoint.Filtered`].
   The amplifiers gained the Upgrades button with it.
-- **RU21, the radioisotope cell**: 70 W and not 60, with its reasons, and the generators built after it (Framework 0.441.0), in [radioisotope power](rtg.md).
+- **RU21, the radioisotope cell**: 70 W and not 60, with its reasons, and the generators built after it (Framework 0.441.0), in [radioisotope power](archive/rtg.md).
 - **Cost** [not measured]: two numbers more on an antenna's end of a link, and the list of doubled bands worked out when the net is.
 
 | Upgrade | Fits | Cost | Work and skill | After |

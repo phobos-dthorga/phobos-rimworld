@@ -295,7 +295,7 @@ flatbed's pattern. New: driving a vehicle onto a trailer, weight passed to the t
 ### Floodlight tower trailer
 
 A mast, four lamps and a small generator. Lights a work site at night so nobody digs at a darkness penalty, and burns fuel doing it. With Directional
-Lights Framework its lamps throw real cones; without, round pools ([headlights](vehicle-headlights.md#directional-lights-framework-18-dec-2026)).
+Lights Framework its lamps throw real cones; without, round pools ([headlights](archive/vehicle-headlights.md#directional-lights-framework-18-dec-2026)).
 The smallest of the five to build, and it draws on the generator set's parts.
 
 ## Build slices [A]
@@ -307,7 +307,7 @@ The smallest of the five to build, and it draws on the generator set's parts.
 | **F2** (**built** 19 Dec 2026, Framework 0.796.0, Vehicles 0.169.0: [as built](#f2-as-built-19-dec-2026)) | Quarrying and loading a Talus (job 1); the breaker and the auxiliary circuit | A marked hillside goes into trucks |
 | **F3** (**built** 20 Dec 2026, Framework 0.813.0, Vehicles 0.170.0: [as built](#f3-as-built-20-dec-2026)) | Quick coupler, rack, remaining tools; demolition (job 3); a bucket gathering loose rock in reach (the owner's card fossor-loose-rock) | A ruin comes down into a truck |
 | **F4** (**built** 22 Dec 2026, Framework 0.848.0: [as built](#f4-as-built-22-dec-2026)) | Ditches, banks, firing positions, bunds (job 4) | A raid meets a ditch |
-| **F5** | World map: quarry halts and contracts ([road work](vehicle-road-work.md)), and world industry's mines ([world industry](world-industry.md)) | A contract names it |
+| **F5** | World map: quarry halts and contracts ([road work](archive/vehicle-road-work.md)), and world industry's mines ([world industry](world-industry.md)) | A contract names it |
 | **F6** (after F4) | Raiders who dig, behind its setting | A sapper raid brings one |
 
 Digging comes before quarrying because it is the smaller half and pays off at once in the dock.

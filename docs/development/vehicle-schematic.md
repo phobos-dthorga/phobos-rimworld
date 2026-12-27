@@ -8,7 +8,7 @@ Framework 0.374.0 (row 768). Made prominent (a command button, its own tab, warn
 (F1), a turbofan's own section, pages for boats, electric vehicles and steam locomotives (with a boiler cutaway), and the vehicle
 standard's line, VS16, and a land gas turbine's page (the M1A2) in Framework 0.382.0 (rows 790 to 794 and 802). Every powered vehicle of
 ours has a page; the thruster pods are excused. The missing parts M1 to M3 have records of their own, built in Framework 0.365.0:
-[the fuel filter](archive/vehicle-fuel-filter.md), [the intake separator](vehicle-inlet-separator.md) and
+[the fuel filter](archive/vehicle-fuel-filter.md), [the intake separator](archive/vehicle-inlet-separator.md) and
 [the chip detector](archive/vehicle-chip-detector.md).
 
 ## Read this first
@@ -17,7 +17,7 @@ ours has a page; the thruster pods are excused. The missing parts M1 to M3 have 
   drawing is the kind that code does well: flat shapes, lines and state colours. The limit is draughtsmanship, one believable
   section per kind of engine.
 - **The mock-up is a drawing in a browser, not the game**: <https://claude.ai/artifact/U1bHEYWoUDudPwcvN9vdQM> (private to the
-  owner). Its source is not in this repository. **Nothing here is tested in game or on screen in the game.**
+  owner). Its source is not in this repository.
 - **It shows steady readings.** The game moves each figure over hours; the page shows where each settles. Its simplifications are
   listed under [The mock-up page](#the-mock-up-page).
 - **An earlier record argued against movement**: [how our vehicle features look](vehicle-presentation-design.md) set aside

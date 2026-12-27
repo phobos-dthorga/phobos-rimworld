@@ -11,7 +11,7 @@ the ideas; the owner picks what, if anything, is built.
 
 **How to read the marks:** **[code]** was read from decompiled code or a mod's Defs with `scripts/query-code.py` and
 `scripts/query-defs.py` on 17 Nov 2026, with its file and line; **[A]** is a figure or choice we authored; **[I]** is our inference
-from what was read; **[S]** is a secondary source such as a Workshop comment. **None of it is tested in game.**
+from what was read; **[S]** is a secondary source such as a Workshop comment.
 
 How power, top-up and machines works now: [systems/power-and-machines.md](systems/power-and-machines.md); this record keeps its history.
 

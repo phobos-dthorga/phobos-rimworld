@@ -3,7 +3,7 @@
   "project": {
     "id": "uq",
     "title": "Upgrade queues",
-    "records": ["docs/development/upgrade-queues.md"]
+    "records": ["docs/development/archive/upgrade-queues.md"]
   },
   "slices": [
     {

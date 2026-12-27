@@ -1072,7 +1072,7 @@ That calls may become slower on a poor link is the owner's card, "Follows the li
 - **Cost, as built.** Nothing each tick. A few powers for each answer, and an offer of advice keeps its pace. For a faction with no workable line and no Morse, one more search when a call menu opens, kept a game hour as the others are: the same chain search and the same
   HF search with a lower least. **Not measured yet.**
 - **Risk** (`designs.md`): low. More can be asked for from further off, at the console's price and a one in four chance it is wasted, and the window says so before anything is spent.
-- **It leans on relays** ([relays](radio-advice-and-relays.md#relays)) and on [calling other factions](radio-comms-console.md).
+- **It leans on relays** ([relays](radio-advice-and-relays.md#relays)) and on [calling other factions](archive/radio-comms-console.md).
 
 ## Faint lines everywhere, as built (Radio Framework 0.178.0, 4 Dec 2026)
 

@@ -11,7 +11,7 @@ How stations, yard and depots work now: [systems/stations-yard-and-depots.md](sy
 Work' as a soft dependency. How might we benefit from that both as a soft-dep and perhaps learning from as well? With the latter, I think
 we are always doing such regarding the Agricultural mod but it might be applicable to other parts of our RimWorld mods too." This record
 answers both halves. It gathers what the [soft-dependency cross-links](soft-dependency-crosslinks.md) (SD1 to SD3), the
-[universal hoppers](universal-hoppers.md) (UH4), the [gathering runs](vehicle-gathering-runs.md) and the
+[universal hoppers](universal-hoppers.md) (UH4), the [gathering runs](archive/vehicle-gathering-runs.md) and the
 [farm machines](farming-machines.md) records already say about the mod, and adds a full read of its code.
 
 How to read it:
@@ -25,7 +25,7 @@ How to read it:
   research pass; the lines behind F1 and F2 were read a second time. Decompiles stay in `.local/` and are summarised in our words.
 - **[page]** is its Workshop description and 50 of its 116 comments (10 to 19 Nov 2026), read with `scripts/workshop-research.py`.
   **The 66 older comments were not seen**: the tool shows 50 and has no option for more (a tool gap, below).
-- **[A]** is the agent's choice or figure, for the owner to revise; **[I]** is our inference. **Nothing here is tested in game.**
+- **[A]** is the agent's choice or figure, for the owner to revise; **[I]** is our inference.
 - **VW rows** are proposals, in the cross-links record's layout; each says what it **lets** the player do, what it **stops** and how it
   **changes** play (owner rule, 8 Nov 2026). Kinds: **XML**, **C#** (by name), **assembly**, **hook**.
 

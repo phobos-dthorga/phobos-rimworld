@@ -176,7 +176,7 @@ that overturns an earlier one says so. Engine rows from the same records are in 
 [c17]: ../archive/c17-globemaster.md
 [drop]: ../airdrop.md
 [c27]: ../vehicle-c27j.md
-[th]: ../transport-helicopters.md
+[th]: ../archive/transport-helicopters.md
 [cas]: ../archive/close-air-support-jets.md
 [pr]: ../archive/ea6b-prowler.md
 [pl]: ../archive/vehicle-power-and-lift-design.md

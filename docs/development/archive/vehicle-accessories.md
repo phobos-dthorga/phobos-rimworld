@@ -13,7 +13,7 @@ decompile, the only one we hold; its 1.7 build may differ.
 **Merged here on 17 Nov 2026**, each kept as written: [Sleeping berths: roof tents, cab bunks and driving through the night](#sleeping-berths-roof-tents-cab-bunks-and-driving-through-the-night-13-nov-2026).
 
 **Vehicle Framework, 17 Nov 2026:** VF's own 1.7 build shipped on 14 Nov 2026, and D'thorga Framework 0.111.1 builds against it
-([the dependency audit](../dependency-audit-2026-11-16.md)). The VF references in this record were read from its 1.6 build, which the
+([the dependency audit](dependency-audit-2026-11-16.md)). The VF references in this record were read from its 1.6 build, which the
 game loaded when this was written; check one against the 1.7 build before acting on it.
 
 ## Read this first
@@ -957,7 +957,7 @@ and are summarised in our own words; **[A]** is authored; **[I]** is our inferen
 drag.
 
 **Vehicle Framework, 17 Nov 2026:** VF's own 1.7 build shipped on 14 Nov 2026, and D'thorga Framework 0.111.1 builds against it
-([the dependency audit](../dependency-audit-2026-11-16.md)). The VF references in this record were read from its 1.6 build, which the
+([the dependency audit](dependency-audit-2026-11-16.md)). The VF references in this record were read from its 1.6 build, which the
 game loaded when this was written; check one against the 1.7 build before acting on it.
 
 ### Read this first

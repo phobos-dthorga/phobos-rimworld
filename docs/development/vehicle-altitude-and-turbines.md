@@ -6,8 +6,7 @@ between tiles and on a map (T-3). Not built: thin air for other factions' vehicl
 the light model, water boiling lower, brake cooling, and descents (held). The landing check at a
 journey's end is built in Framework 0.140.0 ([below](#the-landing-check-at-a-journeys-end-framework-01400))
 (row 198). A flight's own cruising height between tiles is built in Framework 0.141.0, in
-[our own flight over the map](archive/vehicle-flight-over-the-map.md#built-18-nov-2026-the-cruising-height-and-phases-that-follow-the-hover), **not yet
-tested in game** (row 199). Upgrades that move Vehicle Framework's fuel rate now reach a flight mod's own on-map rate (20 Nov 2026,
+[our own flight over the map](archive/vehicle-flight-over-the-map.md#built-18-nov-2026-the-cruising-height-and-phases-that-follow-the-hover) (row 199). Upgrades that move Vehicle Framework's fuel rate now reach a flight mod's own on-map rate (20 Nov 2026,
 [below](#their-20-nov-2026-updates-the-harriers-armour-fuel-is-handed-back-on-a-map)).
 
 How engines and drivetrains work now: [systems/engines-and-drivetrain.md](systems/engines-and-drivetrain.md); this record keeps its history.

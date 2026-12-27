@@ -408,4 +408,4 @@ None of these is a test in game, bar the rows marked passed.
 - **The guide**: [the player guide's Factory chapter](../../player-guide/factory.md).
 - **Records kept in place** (they cover the factory and another system): [universal hoppers](../universal-hoppers.md).
 - **Also cited**: [patches for other authors' faults](../temporary-patches.md), [the crash record of 9
-  Nov](../crash-2026-11-09-stack-overflow.md) (the bills 0.12.1 removed).
+  Nov](../archive/crash-2026-11-09-stack-overflow.md) (the bills 0.12.1 removed).

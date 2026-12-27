@@ -1154,7 +1154,7 @@ D'thorga Vehicles' service trucks and their `Mods/CombatExtended/Patches/*_Armou
 
 ## Gathering runs
 
-A vehicle can fetch loose things about the map by itself ([the design](development/vehicle-gathering-runs.md)). Give it
+A vehicle can fetch loose things about the map by itself ([the design](development/archive/vehicle-gathering-runs.md)). Give it
 two comps: a worker that picks things up where it stands, and `Phobos.VehicleSystems.CompProperties_PhobosGatherRun`, which drives it
 and decides what is wanted.
 
@@ -1831,7 +1831,7 @@ Gotchas:
 - A `TowVehicle` contract is offered only where the asking faction could own one of our land vehicles.
 - How often the quest comes is a player setting.
 
-The design is in [the contracts record](development/vehicle-contracts.md).
+The design is in [the contracts record](development/archive/vehicle-contracts.md).
 
 ### Visits to parked vehicles
 
@@ -1866,7 +1866,7 @@ they may stay, and a worker class that says what the vehicle offers and when the
 
 Visits happen only on the player's parked vehicles open to the colony (the vehicle's switch), within `visitReachCells` (60) on
 `PhobosVehicleRulesDef`, never with danger on the map, and never for someone who should be in a sick bed. The design is in
-[the parked-use record](development/vehicle-parked-use.md).
+[the parked-use record](development/archive/vehicle-parked-use.md).
 
 ## Attack runs
 

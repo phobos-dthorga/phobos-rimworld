@@ -45,7 +45,7 @@ appreciated". Read only what each task names, and use the tools before reading c
 | A real boat of another side's on the map | `SeaCallers`, `TownTruckRun` with `bySea` (Vehicles `Harbour/`, `Dispatches/`) | Come in by the way out (`Waterways.WayIn`), tie up, skipper ashore, board, sail out |
 | Names and ports | `BoatRegistry.Called(boat)`, `CompPhobosRegistry.SetPort` | "Audeamus, out of Amber Eyrie" in every line |
 | The ledger | `HarbourLedger` (Vehicles `Harbour/`) | `Add` a `PhobosLogEntryDef` (XML) with subject, who, detail; one line an event |
-| Town help by radio | [town-help-by-radio.md](town-help-by-radio.md) | For WB12 |
+| Town help by radio | [town-help-by-radio.md](archive/town-help-by-radio.md) | For WB12 |
 
 ## The tasks, in order
 
@@ -82,7 +82,7 @@ sail, calls, or waits for a coast. The row says "on EM1's alert and the halt job
 ### 5. WB12, being fetched
 
 A Mayday or a Pan-Pan, heard by whoever is in reach (your station, another boat of yours, a coastal friend), who answers with a time and comes.
-On [town help by radio](town-help-by-radio.md). **Message 6d first.**
+On [town help by radio](archive/town-help-by-radio.md). **Message 6d first.**
 
 ### 6. WB24, the sea forecast
 

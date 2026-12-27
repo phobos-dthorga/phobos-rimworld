@@ -1,6 +1,6 @@
 # Building systems: works with parts, heat and real reactions (3 Dec 2026)
 
-**Status (4 Dec 2026):** built whole, as D'thorga Chemistry 0.1.0 on D'thorga Framework 0.438.0. Not installed yet and not tested in game: rows 1238 to 1250 and 1254 of [the test
+**Status (4 Dec 2026):** built whole, as D'thorga Chemistry 0.1.0 on D'thorga Framework 0.438.0. Rows 1238 to 1250 and 1254 of [the test
 list](in-game-test-pass.md). What each version brought is in the two changelogs. Later machines wait for the owner's word.
 
 **The owner's words**, 3 Dec 2026: "While working with the chemistry side-of-things, I want buildings to act similarly to our vehicles and their sub-systems so we

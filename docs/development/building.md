@@ -5,7 +5,7 @@
 builds into `mods/<Mod>/Mods/<Other>/1.7/Assemblies/` instead. Two other mods we reference still ship only a 1.6 build (VFE
 Factory and InterRim Ballistic Missile, checked 17 Nov 2026); they are referenced from that folder, which the 1.7 game loads too.
 Vehicle Framework shipped its 1.7 build on 14 Nov 2026, and we build against it
-([dependency audit](dependency-audit-2026-11-16.md)).
+([dependency audit](archive/dependency-audit-2026-11-16.md)).
 `Directory.Build.targets` at the root turns the target into the game version, the output folder, the game and Harmony
 references and the Workshop folders of other mods' assemblies, so a project file only names its mod folder (`ModFolder`), its
 tie-in folder if any (`TieInFolder`) and whether it patches (`UsesHarmony`). `python scripts/deploy.py --build --apply --all`
@@ -92,7 +92,7 @@ What the table cannot read from the files, kept by hand:
   mods' members by name. `PhobosPatches.Classical` and `.NiceResearchTab` patch only the game's own methods. The
   [Harmony patch list](#harmony-patches) says which methods each project patches.
 
-- **D'thorga Medical is one project with a folder per former mod** (`BurnsAndSmoke/`, `Dosing/`, `Triage/`, `Equipment/`, `SaveBridge/`), each keeping its namespace, because saves name classes by namespace (7 November 2026, [why](mod-consolidation.md)).
+- **D'thorga Medical is one project with a folder per former mod** (`BurnsAndSmoke/`, `Dosing/`, `Triage/`, `Equipment/`, `SaveBridge/`), each keeping its namespace, because saves name classes by namespace (7 November 2026, [why](archive/mod-consolidation.md)).
 - **No project's DLL is copied beside another mod's**: `Directory.Build.targets` makes every project reference `Private=false` by default, transitive ones included. Before 7 November 2026 a transitive copy of `PhobosFramework.dll` shipped in Medical Equipment's Dubs Bad Hygiene folder.
 - **Other mods' assemblies are referenced from the installed mod and never copied** (`Private=false`): their licences do not
   let us redistribute them (VEF is CC BY-NC-ND 4.0; VFE Factory and Dubs Bad Hygiene publish none). That is also why the

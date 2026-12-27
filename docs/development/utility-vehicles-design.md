@@ -22,7 +22,7 @@ Our other vehicles have records of their own outside this family: the Pintle tra
 the Fathom seabed crawler ([seabed crawler](vehicle-seabed-crawler.md)). The player guide's chapter for all of them is
 [working vehicles](../player-guide/working-vehicles.md).
 
-**Vehicle Framework, 17 Nov 2026:** VF's own 1.7 build shipped on 14 Nov 2026 (1.7.2534), and D'thorga Framework 0.111.1 builds against it ([the dependency audit](dependency-audit-2026-11-16.md)). Where this record speaks of VF's 1.6 build as the one the game loads, or of a "VF 1.7 gate", that was true when written.
+**Vehicle Framework, 17 Nov 2026:** VF's own 1.7 build shipped on 14 Nov 2026 (1.7.2534), and D'thorga Framework 0.111.1 builds against it ([the dependency audit](archive/dependency-audit-2026-11-16.md)). Where this record speaks of VF's 1.6 build as the one the game loads, or of a "VF 1.7 gate", that was true when written.
 
 **Reversed by the owner, 9 Nov 2026:** our part items always exist and set what a repair costs, whichever mods are installed; RimThunder's and Vanilla Vehicles Expanded's parts are substitutes, accepted per role where they make sense. [Parts bills](archive/parts-bills.md) owns this rule now; the provider-first wording here is history.
 
@@ -299,7 +299,7 @@ already do it (IDs in the mechanics record); the lean is the agent's.
 ## Vehicle Framework 1.7 gate and the build plan
 
 **Note, 17 Nov 2026: the gate is passed.** VF 1.7 (1.7.2534) shipped on 14 Nov 2026; D'thorga Framework 0.111.1 builds against it
-and fixed the two things that broke ([the dependency audit](dependency-audit-2026-11-16.md)).
+and fixed the two things that broke ([the dependency audit](archive/dependency-audit-2026-11-16.md)).
 
 - **1.7 only.** One build target; no `1.6` folder; `supportedVersions` 1.7.
 - Defs follow the schema VF's 1.6 build reads, which is what the 1.7 game loads today; C# compiles against the installed

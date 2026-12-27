@@ -33,7 +33,7 @@ knowledge, **[code]** read in code. **Unverified** means not read on its own pag
 - **JK1. A heat-proof pad** [A]: a floor that takes a vertical landing's exhaust without wear or fire, on the real decks' coating
   ([Breaking Defense](https://breakingdefense.com/2013/08/7646/) [S]). On other ground the hub's row JT14 holds. Sized for her footprint
   with room to walk round.
-- **JK2. A strip** [A]: the take-off line and runway of [aircraft orders](aircraft-orders.md) (AO2). Her roll is short for an aeroplane and
+- **JK2. A strip** [A]: the take-off line and runway of [aircraft orders](archive/aircraft-orders.md) (AO2). Her roll is short for an aeroplane and
   grows with her load; the load screen gives it in cells.
 - **JK3. A ramp** [A]: a ski-jump at a strip's end shortens the roll, or lets her leave heavier on the same roll, by the sum the real ones
   rest on [C]: she leaves the ramp climbing and has seconds more to reach flying speed. A building; a later ship's deck carries the same.

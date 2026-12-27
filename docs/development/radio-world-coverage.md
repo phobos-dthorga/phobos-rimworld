@@ -1,6 +1,6 @@
 # Radio cover on the world map, and high ground between tiles (27 Nov 2026)
 
-**Status (27 Nov 2026):** all three pieces are built and none is tested in game: high ground between tiles (Radio Framework 0.41.0,
+**Status (27 Nov 2026):** all three pieces are built: high ground between tiles (Radio Framework 0.41.0,
 row 699), the cover picture for one site (0.42.0, row 700) and the picture of the whole network (0.43.0, row 701). So are caravans on
 foot calling home by hand-held, from the owner's second round of cards (0.44.0 with Framework 0.353.0, row 702), and the third
 round's four pieces (0.48.0, rows 712 to 714): the path home seen from the side, the ground in the way named, a relay planner and

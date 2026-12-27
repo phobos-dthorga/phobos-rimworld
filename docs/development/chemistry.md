@@ -283,7 +283,7 @@ The agent's "what if" of 3 Dec 2026: **what if the planet was already contaminat
 | --- | --- | --- | --- | --- |
 | CH35 | **Old works** | Some ruins, on a world-map site of ours, sit on an old plume. Its mix of substances is a fingerprint: spent catalyst and ammonium say fertiliser; lead and acid say batteries | **Lets** a chemist read what a dead factory made. **Changes** why to visit ruins. **Noticed by** the world map | CH20 to CH26 |
 | CH36 | **The lost process** | Name the works rightly from enough samples and the colony recovers a step of its craft: research progress, a better catalyst, or a piece of plant worth hauling home | **Lets** lost technology be found by thinking, not by shooting. **Noticed by** the research tab, the story | CH35 |
-| CH37 | **Other people's water** | Settlements ask for a water test or a clean-up as a contract, pay in goodwill, and a town doing [joint research by radio](radio-data-links.md#group-i-joint-research-with-friendly-towns) may ask for soil samples: it asks for samples already | **Lets** a chemist travel. **Noticed by** towns | The [contracts](vehicle-contracts.md), which exist |
+| CH37 | **Other people's water** | Settlements ask for a water test or a clean-up as a contract, pay in goodwill, and a town doing [joint research by radio](radio-data-links.md#group-i-joint-research-with-friendly-towns) may ask for soil samples: it asks for samples already | **Lets** a chemist travel. **Noticed by** towns | The [contracts](archive/vehicle-contracts.md), which exist |
 
 **How it meets other mods' ruins is not read yet.** Real Ruins builds its maps from other players' colonies, so a works there would have to be placed by us, on
 a site of our own first [A].

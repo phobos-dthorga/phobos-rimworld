@@ -10327,7 +10327,7 @@ HF bays on vehicles
 ### Added
 
 - **An HF radio bay and an HF antenna mount on every powered vehicle**
-  ([HF in vehicles](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-vehicle-hf.md)): land vehicles,
+  ([HF in vehicles](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/archive/radio-vehicle-hf.md)): land vehicles,
   boats and aircraft, for the Radio Framework 0.90.0's HF sets and antennas. An aircraft's mount is an HF aerial mount, for a wire
   rather than a whip. Without the Radio Framework the bays stand empty.
 
@@ -12442,7 +12442,7 @@ People use parked vehicles: the radio, a smoke, a warm cab, a nap and the stores
   by themselves. Bored, they sit in with the radio on or join friends to hotbox; hurt by the cold or heat with no safe room, they warm
   up in the cab (the night heater runs for them); tired with no bed, they nap sitting up rather than on the ground. They climb out by
   themselves, and before the vehicle sets off. How it works:
-  [the design](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/vehicle-parked-use.md).
+  [the design](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/archive/vehicle-parked-use.md).
 - **Food and water from a parked vehicle**: when the map has nothing for them, hungry colonists eat from a vehicle's cargo, as the game
   already lets them eat from a pack animal's packs, and thirsty ones drink from its crew water tank (Dubs Bad Hygiene).
 - **Open to the colony**, a switch on each vehicle (on), keeps its stores for the road; **two settings** in Cabs, camps and caravans:

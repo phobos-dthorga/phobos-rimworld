@@ -51,7 +51,7 @@
         "src/PhobosFramework.Vehicles/Flight/",
         "src/PhobosFramework.Vehicles/World/",
         "record: docs/development/aircraft-attack-runs.md",
-        "record: docs/development/aircraft-orders.md"
+        "record: docs/development/archive/aircraft-orders.md"
       ],
       "go": "waits",
       "after": [

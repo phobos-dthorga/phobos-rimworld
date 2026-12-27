@@ -7,8 +7,7 @@ in Framework 0.280.0 and Radio 0.15.0; step 7a, [the route level](#step-7a-the-r
 Vehicles 0.119.0 and Framework 0.285.0 ([its record](vehicle-militarised-service-vehicles.md#the-remote-weapon-station-built-vehicles-01190-framework-02850)).
 Since then (26 Nov 2026): loops work at their stops (Framework 0.299.0 to 0.305.0), the base turret (Radio 0.18.0 to 0.20.0), and
 [step 9, an aircraft's round between places](#step-9-an-aircrafts-round-between-places-framework-03070) (Framework 0.307.0). Left: the
-buttons' own pictures (queued for night 16), crewless rounds, and the turret radio's measurement.
-Nothing is tested in game. [Step 10, crewless trucks in a caravan](#step-10-crewless-trucks-in-a-caravan-designed-1-dec-2026-not-built), is designed (the owner's cards of 1 Dec 2026), not built.
+buttons' own pictures (queued for night 16), crewless rounds, and the turret radio's measurement. [Step 10, crewless trucks in a caravan](#step-10-crewless-trucks-in-a-caravan-designed-1-dec-2026-not-built), is designed (the owner's cards of 1 Dec 2026), not built.
 [Step 11, trading by radio](#step-11-trading-by-radio-designed-1-dec-2026), is built (Framework 0.400.0, Radio 0.136.0; the owner's cards of 1 Dec 2026). The owner, 3 Dec 2026: "trading by proxy works fantastically well".
 [Step 12, sending crewless trucks by hand](#step-12-sending-crewless-trucks-by-hand-3-dec-2026), and trades and orders on a hand-held, are built (Framework 0.407.0
 and 0.408.0, Radio 0.146.0 and 0.148.0; the owner's word and two answers of 3 Dec 2026).
@@ -30,7 +29,7 @@ beside it. **[A]** an agent's default or authored figure, for the owner to revis
 
 - **Built so far: steps 1 to 5**: the ledger's kinds and pre-emption, radios fitted to vehicles, driving from a station, **the
   remote control kit as an upgrade on the five service trucks** (after the research "remote vehicle control") and **the colonist at
-  the console** (the work type "Remote operation"), with the kit's antenna drawn on the cab. Nothing is tested in game.
+  the console** (the work type "Remote operation"), with the kit's antenna drawn on the cab.
 - **The owner's four cards of 24 Nov 2026 [O]:** our **service trucks get a remote-control kit first**; **a colonist works the
   console** while vehicles are driven; **lost link is chosen per vehicle, hold by default**; **remote guns fire only while an
   operator has a picture link**, with a setting, **off by default**, that lets them fire on their own.
@@ -1018,7 +1017,7 @@ thing in a caravan (there would still be signal, bandwidth, etc. requirements as
 - **The signal must be clean** [the owner's "signal" requirement; the figure is the camera kit's for advice]: the rules' clean margin on the weakest hop, where a
   spoken order needs only contact. Straight or through relays, from any voice radio the convoy works; its own vehicle must have one.
 - **Bandwidth**: one voice channel at each relay on the way, as a call takes. That is what slow scan is: a still picture in about a minute through a voice channel
-  ([the camera kit's record](radio-logbook-qsl-sstv-morse.md#a-picture-for-the-doctor-sstv)). A relay with no room for a call has none for this.
+  ([the camera kit's record](archive/radio-logbook-qsl-sstv-morse.md#a-picture-for-the-doctor-sstv)). A relay with no room for a call has none for this.
 - **A passenger is chosen before a station** where both reach, since they have nothing else to do.
 - **A spoken order is as it was**: a truck with a route kit needs one call, and anybody in a caravan with a radio may make it.
 - **Its camera serves as a carried kit does**, for the convoy's people and within 8 cells of the parked vehicle: for advice by radio and for a picture sent on a hand-held.
