@@ -5,6 +5,19 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.559.2] - 2026-12-27 - Draft
+
+The cable hut has its own picture (slice wl-s8; docs/development/world-lines.md, WL29): the owner's pick of 27 Dec 2026, AI-generated, in place of the stand-in. No setting
+is added, removed or given a new default.
+
+### Changed
+
+- **The cable hut has a painted picture of its own**: a small brick hut with a green steel door, and the telephone cables going into the ground beside it.
+
+### Save compatibility
+
+- Safe to update mid-game. A hut already built shows the new picture.
+
 ## [0.559.1] - 2026-12-27 - Draft
 
 The error that stopped the trade net on 27 Dec 2026 (test row 916): the packed wire antenna, the crate a dipole travels in, had the antennas' trade tag since

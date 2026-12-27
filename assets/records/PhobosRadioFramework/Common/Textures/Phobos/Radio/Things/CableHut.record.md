@@ -1,8 +1,6 @@
 # CableHut
 
-**A stand-in**, cut by script on 27 Dec 2026 (`assets/phobos-radio/cut_cable_hut.py`) from our own AI-generated VLF station: the small brick hut beside its hall, on a square canvas, for the cable hut (Signals and Society 0.558.0; docs/development/world-lines.md, WL29). How the station's picture was made is in `VlfStationHall.record.md` beside this. No game or other author's art was used.
+Made with OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image): **AI-generated**. Cable hut, a small brick hut where a telephone cable ends (2 by 2 cells). Picked by the owner on the Picks page (try 1). The request is `assets/phobos-radio/requests/cable-hut-paid.json`. Its references were our own approved art, for style only; no game or other author's art was uploaded or used. Exported by `scripts/art/export_sprite.py` at 256 px after the background AI had looked at the master, by `scripts/art/ship_picks.py`. The master and its record go to the `art-masters` branch, the other tries to `art-references`.
 
-It goes once the owner picks one of the paid tries asked for in `assets/phobos-radio/requests/cable-hut-paid.json`, which ships under the same name.
-
-- Source `VlfStationHall.png`: SHA-256 `636f70744b0122c47accf66d5eac56c493c4961b92c55f29fffe364e52c7417e`
-- `CableHut.png`: SHA-256 `46e6e52b9578ea05195cd8358b91c22dd1c572fbdfd5ad59e6ff00cebdd94437`
+- Master: `cable-hut-1`, SHA-256 `be3af4d060cb3fe49734228701fd15776fcf31f3c9105ad7d4ad856b682a2554`
+- `CableHut.png`: SHA-256 `dfab63e333d3a749eeea45983fb8ea56e7d07af574db0691cc1046dcbb1fcd71` (see its export.json)

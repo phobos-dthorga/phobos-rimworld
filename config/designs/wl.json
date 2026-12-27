@@ -83,8 +83,9 @@
       "state": "firm",
       "go": {"date": "2026-12-27", "words": "please do what you can to process them here and handoff the rest to the appropriate sessions (with their answer to card wl-cable-hut, \"Yes, a cable hut\")"},
       "after": ["wl-s4"],
-      "waits": ["the hut's picture, made paid: a request the owner runs in the Companion, then their pick"],
-      "rows": ["WL29"]
+      "rows": ["WL29"],
+      "tests": ["3160", "3161"],
+      "built": [{"mod": "PhobosRadioFramework", "version": "0.559.2"}]
     }
   ]
 }

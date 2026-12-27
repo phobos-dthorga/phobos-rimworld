@@ -1,6 +1,6 @@
 # World lines: one kit for everything laid across the world map (22 Dec 2026)
 
-**Status:** the first five slices are built. Slice 1 (Framework 0.849.0) is the crews' half of the kit, with a caravan's machines helping; slice 2 (0.853.0) is the rest of it, open to other modders; slice 3 (0.894.0) is fuel and water lines; slice 4 (0.895.0) is cables under the sea, for power and for calls. Slice 5 (0.896.0) has crews that fly and crews that fetch, and machines that help at places being built. **Slice 8, a cable hut, is in the game with a stand-in picture** (Signals and Society 0.558.0); it is done once the owner has picked one. Slices 6 and 7 are sketches.
+**Status:** slices 1 to 5 and slice 8 are built. Slice 1 (Framework 0.849.0) is the crews' half of the kit, with a caravan's machines helping; slice 2 (0.853.0) is the rest of it, open to other modders; slice 3 (0.894.0) is fuel and water lines; slice 4 (0.895.0) is cables under the sea, for power and for calls. Slice 5 (0.896.0) has crews that fly and crews that fetch, and machines that help at places being built. Slice 8 is a cable hut at home (Signals and Society 0.558.0, its picture in 0.559.2). Slices 6 and 7 are sketches.
 
 **Where it came from:** the owner, 22 Dec 2026, after an Osprey caravan laid a power line across the map by itself ("very surprised and happy"), asked for three things:
 
@@ -182,7 +182,7 @@ The owner's answer of 24 Dec 2026 to the card `wl-far-well`: "Yes, for water and
 
 **To find out**: how the oil mods say which tile has oil, without opening a map there.
 
-## Slice 8: a cable hut (Signals and Society 0.558.0; its picture waits)
+## Slice 8 as built: a cable hut (Signals and Society 0.558.0; its picture 0.559.2)
 
 The owner's answer of 27 Dec 2026 to the card `wl-cable-hut` [O], against the agent's lean of leaving it at the station.
 
@@ -202,7 +202,7 @@ The owner's answer of 27 Dec 2026 to the card `wl-cable-hut` [O], against the ag
 - **Who says why**: the station's text, the hut's own, the call menu where a cable would reach them, the Telephone cables window, the route before it is planned, and one message as the hut is wrecked. When its power goes there is no message: the station says it, and lights that flicker would send many.
 - **The mail window stays open** while the hut is dark, so that a way in does not go away with the lights.
 - **100 steel, 3 components, 60 W, 300 hit points**, all authored. It does not pack up, so no trader has it.
-- **The picture** is a small brick hut in the style of our VLF station's hall. Until one is picked, the hut beside that hall stands in, cut out by script (`assets/phobos-radio/cut_cable_hut.py`). The request is `assets/phobos-radio/requests/cable-hut-paid.json`, two tries. **It does not turn yet**: it is drawn from slightly in front, so it gets side pictures made to match the pick, as the owner chose for such buildings on 17 Dec 2026 (`buildings-turn-2026-12-17.md`).
+- **The picture** is a small brick hut in the style of our VLF station's hall. The owner picked it on 27 Dec 2026 (`assets/phobos-radio/requests/cable-hut-paid.json`, one try). **It does not turn yet**: it is drawn from slightly in front, so it needs its back and its side too, as the owner chose for such buildings on 17 Dec 2026 (`buildings-turn-2026-12-17.md`). They are asked for, made to match the pick, in `assets/phobos-radio/requests/cable-hut-sides-paid.json`; how they go in is in that file.
 
 **The four questions.** *What it lets you do:* have a cable whose weak spot you can guard, power and double. *What it stops:* calling by cable from a home whose hut is dark or wrecked. *What it changes:* where the hut stands and what feeds it matter in a raid. *Who notices:* raiders, who can wreck it, and builders, who mend it; with the cable out, an enemy can overhear a call that must go by radio.
 
