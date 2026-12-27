@@ -1,6 +1,6 @@
 # Keeping the F-35B: her ground, her upkeep, her pilot and her wreck (23 Dec 2026)
 
-**Status (28 Dec 2026):** designed 23 Dec 2026, rows JK1 to JK23. Buying an aircraft whole (JK19, JK23) is built in D'thorga Framework 0.925.0 for any aircraft, and a research that goes faster with one to study (JK21) in 0.927.0 for any project; the rest is not built. A part of [the F-35B's record](vehicle-f35b.md); its slices are
+**Status (28 Dec 2026):** designed 23 Dec 2026, rows JK1 to JK23. Buying an aircraft whole (JK19, JK23) is built in D'thorga Framework 0.925.0 for any aircraft, and a research that goes faster with one to study (JK21) in 0.927.0 for any project; her helmet display (JK15) works since 0.942.0, and its fitting waits in her draft; the rest is not built. A part of [the F-35B's record](vehicle-f35b.md); its slices are
 `f35-s2` (getting one: JK19, JK21, JK23), `f35-s5` (her helmet display: JK15), `f35-s8` (JK1 to JK9), `f35-s9` (JK10 to JK14, JK16, JK17), `f35-s10` (her
 colours: JK20) and `f35-s11` (fuel in the air) in `config/designs/f35.json`.
 
@@ -78,7 +78,9 @@ knowledge, **[code]** read in code. **Unverified** means not read on its own pag
   pilot, wear, swap or fetch back. With it her sensors' picture is shown to the pilot (JS16): the all-round view, and runs by night. Without it
   she flies, and those two are greyed with the reason. [A]: one bought comes with it fitted; one built has it as her first fitting to add; it is
   lost or saved with the cockpit, never with the pilot. It is inside, so it needs no overlay. Built with the sensors it shows (`f35-s5`), so it
-  never promises something nothing reads.
+  never promises something nothing reads. **Built (Framework 0.942.0)**: `PhobosFitting_HelmetDisplay` in her draft, on the role `PilotDisplay`, which only she
+  has, bound to her cockpit; 8 plasteel, 4 components, 3 advanced components, 5,000 work, construction 8, her first research, 5 A [A]. One sold has it by
+  `PhobosAircraftSaleDef.fittings`. What it does is JS16. Its rows in `config/fitting-depth.json` and the guide are written when she ships.
 
 ## Her wreck
 

@@ -225,7 +225,9 @@
         {
           "id": "f35-s5.4",
           "name": "The helmet display, a vehicle fitting that shows the pilot what her sensors see",
-          "rows": ["JS16", "JK15"]
+          "rows": ["JS16", "JK15"],
+          "tests": ["3254", "3255"],
+          "built": [{"mod": "PhobosFramework", "version": "0.942.0"}]
         }
       ]
     },

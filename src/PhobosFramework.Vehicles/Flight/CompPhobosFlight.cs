@@ -1040,6 +1040,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         RotorStep();
         SwingStep(dt);
         CameraStep(now);
+        ViewStep(now);
         // Framework 0.174.0: the sound of its flight, except while Vehicle Framework's own launch sound plays for a journey.
         if (!flightSoundOn && !Departing) StartFlightSound();
         if (v.vehiclePather.Moving) v.vehiclePather.StopDead();
@@ -1870,6 +1871,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         if (!Vehicle.Spawned || Vehicle.Faction != Faction.OfPlayer || !Active) yield break;
         foreach (Gizmo gizmo in FlightGizmos.For(this)) yield return gizmo;
         foreach (Gizmo gizmo in CameraButtons.For(this)) yield return gizmo;
+        if (PilotView.MissingButton(Vehicle) is { } missing) yield return missing;
     }
 
     public override string CompInspectStringExtra()
@@ -1880,6 +1882,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         if (RunInspect() is { } onRun) text += "\n" + onRun;
         if ((HeavyInspect() ?? HomeInspect() ?? MissionInspect()) is { } errand) text += "\n" + errand;
         if (CameraInspect() is { } camera) text += "\n" + camera;
+        if (PilotView.Inspect(Vehicle) is { } view) text += "\n" + view;
         return text;
     }
 

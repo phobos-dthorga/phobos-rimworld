@@ -4,6 +4,30 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.942.0] - 2026-12-28 - Draft
+
+What an aircraft's sensors see, shown to its pilot by a helmet display: slice f35-s5.4 of the F-35B's design (docs/development/vehicle-f35b-signature-sensors.md, "Her sensors, as built"; test
+rows 3254 and 3255). No aircraft of ours has the display yet: it comes with the F-35B. Dev mode gives any aircraft one to try. Every figure is the agent's, set for play.
+No setting is added, removed or given a new default.
+
+### Added
+
+- **The all-round view.** With a helmet display and a working heat warning, hidden ground in the open within 45 cells of the aircraft is uncovered as it flies, by day, in the dark and
+  through cloud. Fog and rain shorten it. What lies under a roof or in smoke stays hidden.
+- **Attack runs in the dark, for an aircraft made to be flown by such a display.** Without a working one its run buttons are greyed at night and say why. If night falls while it is on its way
+  to its line, it ends the run and says so. Every other aircraft makes its runs at night as before.
+- **An aircraft sold whole can come with fittings.** The F-35B will come with its helmet display.
+- **Dev mode: give or take a test helmet display**, for an aircraft that has the test sensors.
+
+### For modders
+
+- An aircraft's sensors list, or a fitting's, takes the kind PilotView with reachCells. In an aircraft's avionics, needsPilotView says it is made to be flown by one.
+- An aircraft's sale takes a list of fittings it comes with.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.941.0] - 2026-12-28 - Draft
 
 The figures of two data links an aircraft can carry: slice f35-s5.3 of the F-35B's design (docs/development/vehicle-f35b-signature-sensors.md, "Her sensors, as built"). What they do is in

@@ -1,8 +1,8 @@
 # The F-35B's signature, sensors and jamming (23 Dec 2026)
 
 **Status (28 Dec 2026):** designed, rows JS1 to JS19. **Slice `f35-s4` is built** (Framework 0.931.0: [how she is seen, as built](#how-she-is-seen-as-built)); her
-skin's wear waits for `f35-s8`. **Of `f35-s5`, three pieces are built** (Framework 0.939.0 to 0.941.0, Signals and Society 0.568.0 to 0.570.0:
-[her sensors, as built](#her-sensors-as-built)); the helmet display is not. `f35-s6` is not built. A part of [the F-35B's record](vehicle-f35b.md); its slices are
+skin's wear waits for `f35-s8`. **Slice `f35-s5` is built** (Framework 0.939.0 to 0.942.0, Signals and Society 0.568.0 to 0.570.0:
+[her sensors, as built](#her-sensors-as-built)); its timing report is owed. `f35-s6` is not built. A part of [the F-35B's record](vehicle-f35b.md); its slices are
 `f35-s4` (signature), `f35-s5` (sensors) and `f35-s6` (jamming) in `config/designs/f35.json`. The radio framework's rule holds here:
 **performance first**, and [its cost](#its-cost) is stated below.
 
@@ -145,6 +145,7 @@ a dev action gives any aircraft her set to try. Every figure is authored.
 | JS13 | Built before this, by the attack runs' slice `ar-s2`: `NavigationSignal.On(map)` is the one question |
 | JS14 | **The narrow link** (0.941.0, Signals and Society 0.570.0): 15 GHz, 2 W, a beam of 18 dBi, so about 126 km between two, and heard from only 2 km by a station of 10 dBi that reads −90 dBm. **The wide link**: 1,060 MHz, 200 W, 3 dBi every way, 100 kbit/s: as far as the horizon (780 km between two jets at 9,000 m, about 400 to a home's 15 m antenna) and heard as far. Two sets of one kind join when the sum closes both ways, the horizon allows and no high ground stands between. Whoever is joined, directly or through others, is **one net**: what one sees by its own sensors the others see too, each thing once, with who sees it. A net that reaches a home with a working radio station or radar puts it all on that home's radar picture, at the link's speed. **Silent, she sends nothing and is in no net, but still hears the wide link of a net in reach**, so she sees what the others see while nobody hears her. A jamming field over a map drowns the wide link and leaves the beam |
 | JS15 | For **every aircraft of the player's that flies an attack run** (0.940.0), not hers alone. What stands where each bomb comes down is noted before it bursts; two and a half seconds after the last, the place is looked at and a message says who saw it, how many came down, and what was left: buildings destroyed or burning, vehicles stopped, people down. `StrikeSightRule`: her camera as far as it reaches; her crew to 80 cells by day, or at night with a night sight; our people to 40 cells with a clear view, by day; a fire lights its own surroundings. Smoke, thick weather, darkness and distance hide it, and then the message says that and no more. A gun's rounds are not counted one by one |
+| JS16 | **All round** (0.942.0): with her helmet display (a fitting, JK15) and her heat warning working and someone awake aboard, hidden ground in the open within 45 cells of her is uncovered, by day, in the dark and under cloud. Fog and rain take from the 45 what they take from aim, to a quarter at worst; what lies under a roof or in smoke stays hidden. **Attack runs in the dark**: without a working display, or with neither heat warning nor camera to feed it, each run's button is greyed and says why; one on its way to its line when night falls, or when the display goes, ends with a message, and a pass that has begun is flown out. "Dark" is the glow that already blunts an aircraft's aim (A10). With it her crew also sees what a strike did at night (JS15). `PilotViewRule` decides, `PilotView` asks, `CompPhobosFlight.PilotView.cs` lifts the fog |
 | JS18 | The three levels, Open, Quiet and Silent, for a radar that can be turned down. Links and transponder join in `f35-s6` |
 
 **Corrected 28 Dec 2026**: JS10 said the warning receiver "hears only radars, so a heat-seeking missile is a silent one". In the code it warns of every launch,
@@ -158,8 +159,13 @@ The contact says who sees it, not by which sensor. Nothing yet shoots at a conta
 **What JS15 leaves out** [A]: "a later picture may correct it". Over a map nothing keeps a strike for a later look to correct, and the player can look at the
 map for themself; a place on the world map is corrected by any newer picture, as a satellite's mark is.
 
+**What JS16 leaves out** [A]: **only an aircraft made to be flown by a display** (`AvionicsFit.needsPilotView`, hers alone) needs one for a run in the dark. Every
+other aircraft of the player's still makes its runs by night as by day, with a night sight or without, as before (card `f35-night-runs`). No other aircraft of
+ours is offered the display: it would need a heat warning to show.
+
 **Its cost, as built**: no radar, heat or listening sensor ticks. A picture is worked out only when a scope, the world map or home asks, at most every 30 ticks.
-The camera looks over some 250 cells every 30 ticks, only while she is in the air over a map. A strike's ground is walked once as each bomb comes down and once for
+The camera looks over some 250 cells every 30 ticks, only while she is in the air over a map. The pilot's view reads the fog of
+some 6,000 cells twice a second while she moves over a map, and every four seconds while she hangs in one place. A strike's ground is walked once as each bomb comes down and once for
 its report. **The links**: every 250 ticks at most, and only when a picture, home, the inspect pane or the hearing asks, one pass over the player's vehicles; then one
 sum for each two that carry a link (15 for six jets), one for each jet and home, and the ground between only for those the sum and the horizon let through. A jet's picture
 then takes in each other's of its net, each worked out once in 30 ticks however many ask. Pictures over the world map cost one walk of the world's objects every 60 ticks for each aircraft in flight that has them switched on. The timing
@@ -213,6 +219,7 @@ Every option offered is listed; the agent's lean is in bold.
 
 | Card | Question | Options | State |
 | --- | --- | --- | --- |
+| `f35-night-runs` | May the player's other aircraft make attack runs in the dark without a night sight? | Yes, as well as by day · **Yes, but they hit less well** · No, a night sight is needed | Waiting (asked 28 Dec 2026) |
 | `f35-link-home-end` | What does a home need to be on the wide data link? | **Any working radio station or radar** · An upgrade for one of its radio stations · A terminal of its own to build | Waiting (asked 28 Dec 2026) |
 | `f35-link-fitting` | Which of the player's other vehicles may carry the wide data link, as a fitting? | **Aircraft, and vehicles with a radar on a mast** · Every vehicle with a radio · None: the F-35B alone | Waiting (asked 28 Dec 2026) |
 | `f35-camera-pictures` | Does an aircraft with a camera picture what it passes on the world map from the start? | **Only once the player switches it on** · From the start | Waiting (asked 28 Dec 2026) |

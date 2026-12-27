@@ -66,6 +66,8 @@
   <PhobosAttackRun_MsgBrokenOff>The {VEHICLE} breaks off its run.</PhobosAttackRun_MsgBrokenOff>
   <PhobosAttackRun_MsgBingo>The {VEHICLE} ends its run: its fuel is down to what it keeps back.</PhobosAttackRun_MsgBingo>
   <PhobosAttackRun_MsgEmpty>The {VEHICLE} ends its run: the weapon is empty or out of action.</PhobosAttackRun_MsgEmpty>
+  <!-- Framework 0.942.0: WHY is one of the reasons in PhobosPilotView.xml. -->
+  <PhobosAttackRun_MsgDark>The {VEHICLE} ends its run: it is dark, and {WHY}.</PhobosAttackRun_MsgDark>
   <PhobosAttackRun_MsgMoreFriends>The {VEHICLE} is on its line with {NOW} of ours inside, up from {BEFORE} when the run was ordered. It will not hold fire for them: break off to stop it.</PhobosAttackRun_MsgMoreFriends>
 
   <!-- Inspect text -->

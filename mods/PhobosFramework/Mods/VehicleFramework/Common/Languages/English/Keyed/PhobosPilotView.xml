@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- What a helmet display shows an aircraft's pilot: the ground all round, and attack runs in the dark (Framework 0.942.0; JS16 in
+       docs/development/vehicle-f35b-signature-sensors.md). WHY is one of the reasons below, never a sentence of its own. -->
+  <PhobosPilotView_Button>All-round view</PhobosPilotView_Button>
+  <PhobosPilotView_ButtonDesc>Shows the pilot the ground all round the {VEHICLE}, by day, in the dark and through cloud, so hidden ground in the open near it is uncovered. It takes a helmet display.</PhobosPilotView_ButtonDesc>
+  <PhobosPilotView_FitOne>{WHY}. Fit one in its Fittings window.</PhobosPilotView_FitOne>
+  <PhobosPilotView_RefuseNightRun>The {VEHICLE} cannot make an attack run in the dark: {WHY}.</PhobosPilotView_RefuseNightRun>
+  <PhobosPilotView_Inspect>All-round view: {CELLS} cells.</PhobosPilotView_Inspect>
+  <PhobosPilotView_InspectOut>No all-round view: {WHY}.</PhobosPilotView_InspectOut>
+  <PhobosPilotView_WhyNoDisplay>no helmet display is fitted</PhobosPilotView_WhyNoDisplay>
+  <PhobosPilotView_WhyDisplayOut>the helmet display does not work ({WHY})</PhobosPilotView_WhyDisplayOut>
+  <PhobosPilotView_WhyNoHeat>the heat warning does not work</PhobosPilotView_WhyNoHeat>
+  <PhobosPilotView_WhyNoPicture>neither the heat warning nor the camera works</PhobosPilotView_WhyNoPicture>
+  <PhobosPilotView_WhyNobody>nobody aboard is awake to look</PhobosPilotView_WhyNobody>
+</LanguageData>

@@ -1101,6 +1101,9 @@
           </link>
         </li>
       </sensors>
+      <!-- She has no sight glass of the old kind: her pilot is shown all of this by the helmet display, a fitting (Fittings_F35B.xml; JS16, JK15). Without one
+           she flies, and makes no attack run in the dark. -->
+      <needsPilotView>true</needsPilotView>
       <sight>Full</sight>
       <nightSight>true</nightSight>
       <warning>true</warning>
@@ -1220,6 +1223,11 @@
       <li>
         <role>Cabin</role>
         <find><li><key>ForwardFuselage</key></li></find>
+      </li>
+      <!-- Where her helmet display goes (JK15): lost or saved with the cockpit. No other aircraft of ours has this role, so none is offered one. -->
+      <li>
+        <role>PilotDisplay</role>
+        <find><li><key>Cockpit</key></li></find>
       </li>
     </partRoles>
   </Phobos.VehicleSystems.PhobosVehicleLoadoutDef>

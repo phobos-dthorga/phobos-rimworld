@@ -8,11 +8,15 @@
   <Phobos.VehicleSystems.PhobosAircraftSaleDef>
     <defName>PhobosSale_F35B</defName>
     <label>F-35B Lightning II for sale</label>
-    <description>A single-seat jet that radar can hardly see. It leaves by a short roll and lands straight down. It comes without weapons.</description>
+    <description>A single-seat jet that radar can hardly see. It leaves by a short roll and lands straight down. It comes with its helmet display and without weapons.</description>
     <aircraft>Phobos_F35B</aircraft>
     <research>
       <li>PhobosResearch_F35B</li>
     </research>
+    <!-- One built here has it as her first fitting to add (JK15). -->
+    <fittings>
+      <li>PhobosFitting_HelmetDisplay</li>
+    </fittings>
     <wear>
       <li><role>Engine</role><lifeHours>2000</lifeHours></li>
       <li><role>LiftFan</role><lifeHours>2500</lifeHours></li>

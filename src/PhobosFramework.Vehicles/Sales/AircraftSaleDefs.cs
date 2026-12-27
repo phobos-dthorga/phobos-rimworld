@@ -50,6 +50,9 @@ public class PhobosAircraftSaleDef : Def
     /// <summary>What the hours on it have worn.</summary>
     public List<SoldWear> wear = new();
 
+    /// <summary>What it comes with, fitted (Framework 0.942.0; JK15), beside what every new one leaves the factory with; one built here has to be given them.</summary>
+    public List<PhobosVehicleFittingDef> fittings = new();
+
     /// <summary>Whether the colony may buy one: its researches done.</summary>
     public bool Known => (!devOnly || Prefs.DevMode) && aircraft != null && research.All(static r => r == null || r.IsFinished);
 

@@ -936,6 +936,34 @@
    "slices": [
     "f35-s5"
    ]
+  },
+  {
+   "id": "f35-night-runs",
+   "question": "May your other aircraft make attack runs in the dark without a night sight?",
+   "options": [
+    {
+     "id": "as-now",
+     "label": "Yes, as well as by day",
+     "detail": "As it is today. A night sight then helps their guns in ordinary fire, but changes nothing about a run."
+    },
+    {
+     "id": "wider",
+     "label": "Yes, but they hit less well",
+     "detail": "Rounds and bombs land wider in the dark unless the aircraft has a working night sight, as its guns already aim worse at night. The preview would show it before you order the run."
+    },
+    {
+     "id": "refuse",
+     "label": "No, a night sight is needed",
+     "detail": "The run buttons are greyed at night without one, as they are on the F-35B without her helmet display."
+    }
+   ],
+   "lean": "wider",
+   "why": "It gives the night sight a use on a run, matches how the guns already aim at night, and never takes away a run you need.",
+   "from": "docs/development/vehicle-f35b-signature-sensors.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "f35-s5"
+   ]
   }
  ]
 }

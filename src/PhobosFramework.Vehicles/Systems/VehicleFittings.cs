@@ -1674,6 +1674,20 @@ public sealed class VehicleFittings
                 comp.Vehicle, MessageTypeDefOf.NeutralEvent, historical: false);
     }
 
+    /// <summary>What an aircraft was sold with (Framework 0.942.0): each on the first free part it suits, once, as it is flown in. Nothing is said: the offer
+    /// said it.</summary>
+    internal void GiveSold(List<PhobosVehicleFittingDef> list)
+    {
+        bool any = false;
+        foreach (PhobosVehicleFittingDef def in list)
+        {
+            if (def == null || Has(def) || !Suits(def) || FreePartFor(def) is not { } key) continue;
+            fitted.Add(new FittedPart { partKey = key, def = def });
+            any = true;
+        }
+        if (any) Changed();
+    }
+
     void GiveFactory(List<PhobosVehicleFittingDef> list, ref List<string>? given)
     {
         foreach (PhobosVehicleFittingDef def in list)

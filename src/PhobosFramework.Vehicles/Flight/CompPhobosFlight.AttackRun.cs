@@ -182,6 +182,8 @@ public enum RunEnd
     Bingo,
     /// <summary>The weapon is empty or out of action.</summary>
     Empty,
+    /// <summary>It is dark, and her pilot is not shown the ground (Framework 0.942.0, JS16).</summary>
+    Dark,
     /// <summary>She is coming down, landed or gone: nothing to say or do.</summary>
     Quiet,
 }
@@ -309,7 +311,7 @@ public partial class CompPhobosFlight
         if (Dropping) return "PhobosAirdrop_RefuseBusy".Translate(who).Resolve();
         if (!v.HasEnoughOperators) return "PhobosFlight_RefuseCrew".Translate(who).Resolve();
         if (v.GetComp<CompPhobosSling>() is { Load: { } load }) return "PhobosAttackRun_RefuseLoad".Translate(who, load.LabelShort.Named("LOAD")).Resolve();
-        return weapon.Refusal();
+        return PilotView.NightRunRefusal(v) ?? weapon.Refusal();
     }
 
     // ---- Orders ----
@@ -346,6 +348,7 @@ public partial class CompPhobosFlight
         run.SetPath(layout.Path);
         runLayout = null;
         if (!run.waiting) BeginRunFlight();
+        if (PilotView.Needed(v) && PilotView.Dark(v.Map) && Seen.Wants("aircraft.night-run", v)) Seen.Note("aircraft.night-run", v, weapon.Kind.defName);
         if (Seen.Wants("aircraft.attack-run-ordered", v, run.waiting ? "waiting" : "first"))
         {
             Seen.Note("aircraft.attack-run-ordered", v, variant: run.waiting ? "waiting" : "first",
@@ -412,10 +415,11 @@ public partial class CompPhobosFlight
                 RunEnd.BrokenOff => "PhobosAttackRun_MsgBrokenOff".Translate(who).Resolve(),
                 RunEnd.Bingo => "PhobosAttackRun_MsgBingo".Translate(who).Resolve(),
                 RunEnd.Empty => "PhobosAttackRun_MsgEmpty".Translate(who).Resolve(),
+                RunEnd.Dark => "PhobosAttackRun_MsgDark".Translate(who, (PilotView.WhyNoNightRun(v) ?? "").Named("WHY")).Resolve(),
                 _ => "PhobosAttackRun_MsgDone".Translate(who, ended.fired.Named("FIRED"), ended.held.Named("HELD"), ended.kind!.unitsLabel.Named("UNITS"),
                     ended.kind.goneLabel.Named("GONE")).Resolve(),
             };
-            Messages.Message(text, v, why == RunEnd.Bingo ? MessageTypeDefOf.CautionInput : MessageTypeDefOf.SilentInput, historical: false);
+            Messages.Message(text, v, why is RunEnd.Bingo or RunEnd.Dark ? MessageTypeDefOf.CautionInput : MessageTypeDefOf.SilentInput, historical: false);
         }
         if (!flying || state != FlightState.Moving) return;
         if (!float.IsNaN(ended.homeX))
@@ -621,6 +625,11 @@ public partial class CompPhobosFlight
             EndRun(weapon != null && weapon.Rounds <= 0 ? RunEnd.Empty : RunEnd.Done);
             return;
         }
+        if (PilotView.WhyNoNightRun(Vehicle) != null)
+        {
+            EndRun(RunEnd.Dark);
+            return;
+        }
         RunLayout again = RunLayout.Build(this, weapon, r.Line, runDense, Pose, r.Aims);
         if (again.Refusal != null)
         {
@@ -646,6 +655,12 @@ public partial class CompPhobosFlight
         if (RunFuel(kind) is { } fuel && fuel.Aboard <= fuel.Reserve)
         {
             EndRun(RunEnd.Bingo);
+            return;
+        }
+        // Night fell, or the display went, before she let anything go; a pass already begun is flown out.
+        if (r.fired == 0 && PilotView.WhyNoNightRun(v) != null)
+        {
+            EndRun(RunEnd.Dark);
             return;
         }
         if (!r.waiting) return;

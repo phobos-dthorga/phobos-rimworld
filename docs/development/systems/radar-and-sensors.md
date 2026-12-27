@@ -158,6 +158,7 @@ Our jammers hide our aircraft near home from other factions' radars (`Jammers.Ra
 | Searchlight aimed by a flight computer, no crew | | | Planned: UA8 |
 | Landing lights | Read by `RoughLandings.DarkUnlit` | `PhobosFitting_LandingLights` | Built |
 | Night sight | An infrared camera in words; changes aim only (`AvionicsAimRule`) | avionics | Built |
+| Pilot's display (F-35B JS16) | With a working heat warning, lifts the game's fog in the open 45 cells round the aircraft, by day and in the dark; fog and rain shorten it. An aircraft made to be flown by one (`needsPilotView`) makes no attack run in the dark without it | `Sensors/PilotView.cs`, `Flight/CompPhobosFlight.PilotView.cs`, `PilotViewRule` | Built (Framework 0.942.0); no aircraft ships with one yet |
 | Heat camera as a sensor and picture source | | | Planned: UA8 |
 | Darkness and weather | `When_Dark`, `When_Night`, `When_PoorVisibility` (night, or the weather's accuracy below a threshold; off a map only night counts) | `src/PhobosFramework.Vehicles/Schema/Conditions.cs` | Built |
 | Radio landing beacon homed on by direction finding | | | Planned: UA31 |

@@ -23,6 +23,9 @@ public enum SensorKind
     NarrowLink,
     /// <summary>A data link that sends every way, to other aircraft, vehicles and home, as far as the horizon: anybody listening hears it (JS14).</summary>
     WideLink,
+    /// <summary>No sensor, but what shows them to the pilot: a display in the cockpit (JS16, JK15). With a working heat warning it shows the ground all round, as
+    /// far as <see cref="AircraftSensorSpec.reachCells"/>; <see cref="PilotView"/> reads it.</summary>
+    PilotView,
 }
 
 /// <summary>
@@ -44,7 +47,7 @@ public class AircraftSensorSpec
     public float errorDegrees = 3f;
     public float floorDbm = -110f;
     /// <summary>A camera over a map: how far off it looks, how much of the ground its picture covers, cells round, and whether it lights a target for a
-    /// laser-guided bomb where it looks.</summary>
+    /// laser-guided bomb where it looks. A pilot's display: reachCells is how far round the aircraft it shows the ground in clear air.</summary>
     public float reachCells, seesCells;
     public bool lightsTargets;
     /// <summary>A radar's figures.</summary>
@@ -61,6 +64,7 @@ public class AircraftSensorSpec
         if (kind == SensorKind.HeatWarning && kilometres <= 0f) yield return "a heat sensor needs how far it sees (kilometres)";
         if (kind == SensorKind.Listening && errorDegrees <= 0f) yield return "listening gear needs an error above 0 degrees";
         if (kind == SensorKind.Camera && (reachCells <= 0f || seesCells is <= 0f or > 25f)) yield return "a camera needs how far it looks (reachCells) and how much it shows (seesCells, 25 at most)";
+        if (kind == SensorKind.PilotView && reachCells is <= 0f or > 55f) yield return "a pilot's display needs how far round it shows the ground (reachCells, 55 at most)";
         if (kind != SensorKind.Camera && lightsTargets) yield return "only a camera lights targets (lightsTargets)";
         if (kind == SensorKind.Radar && radar == null) yield return "a sensor of the kind Radar needs its figures (radar)";
         if (radar != null) foreach (string error in radar.ConfigErrors()) yield return error;
@@ -96,7 +100,7 @@ public static class AircraftSensors
 
     // ---- A set to try on any aircraft, from dev mode; kept in memory only, never saved ----
 
-    static readonly HashSet<int> tested = new();
+    static readonly HashSet<int> tested = new(), shown = new();
 
     /// <summary>What dev mode gives: the F-35B's own figures, needing no load.</summary>
     static readonly List<AircraftSensorSpec> testSet = new()
@@ -125,16 +129,27 @@ public static class AircraftSensors
         },
     };
 
-    /// <summary>A dev action: gives this aircraft the test set in place of its own list, or takes it away. Whether it has it now.</summary>
+    /// <summary>The same set with the pilot's display, which on a real one is a fitting (JK15).</summary>
+    static readonly List<AircraftSensorSpec> testSetShown = new(testSet) { new AircraftSensorSpec { kind = SensorKind.PilotView, reachCells = 45f } };
+
+    /// <summary>A dev action: gives this aircraft the test set in place of its own list, or takes it away with its display. Whether it has it now.</summary>
     internal static bool GiveOrTakeTest(VehiclePawn vehicle)
     {
+        shown.Remove(vehicle.thingIDNumber);
         if (tested.Remove(vehicle.thingIDNumber)) return false;
         return tested.Add(vehicle.thingIDNumber);
     }
 
+    /// <summary>A dev action: gives an aircraft with the test set a pilot's display too, or takes it away. Whether it has it now; null without the test set.</summary>
+    internal static bool? GiveOrTakeTestDisplay(VehiclePawn vehicle) =>
+        !Testing(vehicle) ? null : !shown.Remove(vehicle.thingIDNumber) && shown.Add(vehicle.thingIDNumber);
+
+    /// <summary>Whether she carries dev mode's test set.</summary>
+    internal static bool Testing(VehiclePawn vehicle) => tested.Count > 0 && tested.Contains(vehicle.thingIDNumber);
+
     /// <summary>Her own list: her loadout's, or the test set.</summary>
     static List<AircraftSensorSpec> Own(CompPhobosVehicleSystems comp) =>
-        tested.Count > 0 && tested.Contains(comp.Vehicle.thingIDNumber) ? testSet : comp.Props.loadout?.avionics?.sensors ?? none;
+        Testing(comp.Vehicle) ? shown.Contains(comp.Vehicle.thingIDNumber) ? testSetShown : testSet : comp.Props.loadout?.avionics?.sensors ?? none;
 
     /// <summary>Every sensor of this kind she carries, working or not, added to <paramref name="into"/> (cleared first).</summary>
     public static void Carried(VehiclePawn? vehicle, SensorKind kind, List<AircraftSensorSpec> into)

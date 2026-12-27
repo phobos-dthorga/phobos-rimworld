@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Her helmet display [O, card f35-helmet, 23 Dec 2026: a vehicle fitting, never apparel] (JK15, docs/development/vehicle-f35b-keeping.md; JS16,
+    docs/development/vehicle-f35b-signature-sensors.md; Framework 0.942.0). In her cockpit it stays with the jet and serves whoever flies her. With it
+    her heat warning's picture is shown to the pilot: hidden ground in the open within 45 cells is uncovered, by day, in the dark and under cloud, and she
+    makes attack runs in the dark. Fog and rain take from the 45 what they take from aim. It is inside, so it has no overlay.
+    When she ships: its row in config/fitting-depth.json (full: PilotView.cs, CompPhobosFlight.PilotView.cs) and in the guide's fittings tables
+    (config/doc-tables.json). Every figure is [A].
+  -->
+  <Phobos.VehicleSystems.PhobosVehicleFittingDef>
+    <defName>PhobosFitting_HelmetDisplay</defName>
+    <label>helmet display</label>
+    <description>A helmet for whoever flies the aircraft, made to be worn with the cameras and heat sensors in its skin. It puts their picture on the visor, whichever way the pilot looks: hidden ground in the open all round is uncovered, by day, in the dark and through cloud, and the aircraft can make attack runs in the dark. It stays in the cockpit when the pilot leaves.</description>
+    <iconPath>Phobos/VehicleSystems/Flight/HelmetDisplay</iconPath>
+    <roles><li>PilotDisplay</li></roles>
+    <kinds><li>Aircraft</li></kinds>
+    <materials><Plasteel>8</Plasteel><ComponentIndustrial>4</ComponentIndustrial><ComponentSpacer>3</ComponentSpacer></materials>
+    <kilograms>5</kilograms>
+    <work>5000</work>
+    <minSkill>8</minSkill>
+    <researchPrerequisite>PhobosResearch_F35B</researchPrerequisite>
+    <loads>
+      <li>
+        <name>helmetDisplay</name>
+        <label>helmet display</label>
+        <description>The helmet's display and the computer that turns its picture with the pilot's head. Off, the pilot sees only what is ahead by day: no ground is uncovered all round, and no attack run is made in the dark.</description>
+        <amps>5</amps>
+        <toggle>true</toggle>
+        <iconPath>Phobos/VehicleSystems/Flight/HelmetDisplay</iconPath>
+        <shedOrder>2</shedOrder>
+        <when Class="Phobos.VehicleSystems.When_EngineRunning" />
+      </li>
+    </loads>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.AircraftSensorExtension">
+        <sensors>
+          <li>
+            <kind>PilotView</kind>
+            <role>PilotDisplay</role>
+            <load>helmetDisplay</load>
+            <reachCells>45</reachCells>
+          </li>
+        </sensors>
+      </li>
+    </modExtensions>
+  </Phobos.VehicleSystems.PhobosVehicleFittingDef>
+</Defs>

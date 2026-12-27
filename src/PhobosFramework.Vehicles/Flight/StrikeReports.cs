@@ -16,8 +16,11 @@ public static class StrikeSight
     {
         WeatherManager weather = map.weatherManager;
         if (weather.CurWeatherAccuracyMultiplier < TargetLights.LeastSight || weather.SnowRate >= TargetLights.HeaviestSnow) return StrikeUnseen.Weather;
-        return cell.AnyGas(map, GasType.BlindSmoke) || SmokeScreens.Hides(map, cell) ? StrikeUnseen.Smoke : StrikeUnseen.None;
+        return Smoky(map, cell) ? StrikeUnseen.Smoke : StrikeUnseen.None;
     }
+
+    /// <summary>Whether smoke lies over it, which hides it from heat as from eyes.</summary>
+    internal static bool Smoky(Map map, IntVec3 cell) => cell.AnyGas(map, GasType.BlindSmoke) || SmokeScreens.Hides(map, cell);
 
     /// <summary>Who sees this cell now: the aircraft's camera, her crew, or our people near it.</summary>
     public static (StrikeSeenBy By, StrikeUnseen Why) Look(Map map, IntVec3 cell, VehiclePawn? from)
@@ -30,13 +33,13 @@ public static class StrikeSight
             (view.overMap, view.cells) = (true, Math.Sqrt(dx * dx + dz * dz));
             if (flight.Camera is { } camera) (view.cameraReach, view.cameraElsewhere) = (camera.reachCells, !flight.CameraCovers(cell, camera.seesCells));
             view.crew = SomeoneSees(from);
-            view.nightSight = AirCombat.Works(from, AirCombat.NightSightQuantity);
+            view.nightSight = AirCombat.Works(from, AirCombat.NightSightQuantity) || PilotView.ReachCells(from) > 0;
         }
         view.peopleNear = PeopleSee(map, cell);
         return StrikeSightRule.Sees(view);
     }
 
-    static bool SomeoneSees(VehiclePawn vehicle)
+    internal static bool SomeoneSees(VehiclePawn vehicle)
     {
         foreach (Pawn pawn in vehicle.AllPawnsAboard)
             if (Sees(pawn)) return true;

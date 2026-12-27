@@ -550,6 +550,9 @@ public class AvionicsFit
     /// <summary>Her sensors beside that radar (Framework 0.939.0; JS7 in docs/development/vehicle-f35b-signature-sensors.md): each a row with the part it sits
     /// on, the load it runs from and how far it sees. Read by <see cref="AircraftSensors"/>.</summary>
     public List<AircraftSensorSpec> sensors = new();
+    /// <summary>She was made to be flown by a display that shows her pilot what those sensors see (Framework 0.942.0; JS16), which is a fitting: without a
+    /// working one she flies, but makes no attack run in the dark and is not shown the ground all round. Read by <see cref="PilotView"/>.</summary>
+    public bool needsPilotView;
     /// <summary>The chance, 0 to 1, that a shot at the aircraft misses while it is in the air on a map, for an aircraft whose own mod gives it
     /// no dodge (Framework 0.203.0; owner, 21 Nov 2026: Close Air Support's jets). Scaled by its flight controls and warning receiver, with a
     /// salvo's bonus, as the Harrier's own figure is. 0, the default, leaves shots alone: never set it where the aircraft's mod has a dodge.</summary>
@@ -1012,6 +1015,8 @@ public class PhobosVehicleLoadoutDef : Def
         }
         foreach (AircraftSensorSpec sensor in avionics?.sensors ?? new List<AircraftSensorSpec>())
             foreach (string error in sensor.ConfigErrors(loadNames.Contains, roles.Contains)) yield return error;
+        if (avionics is { needsPilotView: true } && !avionics.sensors.Exists(static s => s.kind is SensorKind.HeatWarning or SensorKind.Camera))
+            yield return "needsPilotView is set, but the avionics list no heat warning and no camera for a display to show";
     }
 }
 

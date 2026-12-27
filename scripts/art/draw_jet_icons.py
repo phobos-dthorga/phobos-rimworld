@@ -46,6 +46,8 @@ WHAT = {
     'CameraPictures': "the switch of the pictures it takes over the world map, a pale print of a hill under an amber sun with the ball at its corner",
     'NarrowLink': "the switch of the narrow data link (JS14), two small steel jets side by side with a single muted sky blue beam between them",
     'WideLink': "the switch of the wide data link (JS14), one small steel jet at the top with three muted sky blue arcs spreading under it",
+    'HelmetDisplay': "the switch of the helmet display (JS16), a pilot's steel helmet from the front with a wide dark visor, on it a muted sky blue "
+                     "horizon and a small ring",
 }
 
 
@@ -192,8 +194,21 @@ def wide_link():
     return big
 
 
+def helmet_display():
+    big, d = shapes.canvas()
+    s = shapes.SCALE
+    shapes.block(d, (44, 88, 84, 118), (112, 118, 126))                   # the mask under the visor
+    shapes.disc(d, (64, 58), 48, STEEL)
+    shapes.block(d, (20, 44, 108, 84), GLASS)
+    d.line([v * s for v in (30, 68, 50, 68)], fill=WAVE, width=6 * s)      # the horizon, broken where the ring is
+    d.line([v * s for v in (78, 68, 98, 68)], fill=WAVE, width=6 * s)
+    d.ellipse([v * s for v in (54, 54, 74, 74)], outline=WAVE, width=5 * s)
+    return big
+
+
 ICONS = {'DumpFuel': dump, 'DumpFuelStop': dump_stop, 'HeatWarning': heat_warning, 'Listening': listening, 'CameraSwitch': camera_switch,
-         'CameraKeep': camera_keep, 'CameraFree': camera_free, 'CameraPictures': camera_pictures, 'NarrowLink': narrow_link, 'WideLink': wide_link}
+         'CameraKeep': camera_keep, 'CameraFree': camera_free, 'CameraPictures': camera_pictures, 'NarrowLink': narrow_link, 'WideLink': wide_link,
+         'HelmetDisplay': helmet_display}
 
 
 def main(argv=None) -> int:

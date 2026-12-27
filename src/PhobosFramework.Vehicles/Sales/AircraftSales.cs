@@ -350,12 +350,13 @@ public static class AircraftSales
         else fuel.Refuel(wanted - fuel.Fuel);
     }
 
-    /// <summary>The wear its hours say.</summary>
+    /// <summary>The wear its hours say, and the fittings it is sold with.</summary>
     static void Worn(VehiclePawn vehicle, AircraftOrder order)
     {
         if (CompPhobosVehicleSystems.Anywhere(vehicle) is not { } systems) return;
         foreach (SoldWear each in order.def.wear)
             systems.PartWear.WearAll(each.role, (float)AircraftSaleRule.WornShare(order.hours, each.lifeHours), 1f - (float)AircraftSaleRule.MostWorn);
+        systems.Fittings.GiveSold(order.def.fittings);
     }
 
     // ---- Handing it over ----
