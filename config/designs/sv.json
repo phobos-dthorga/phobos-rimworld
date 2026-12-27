@@ -55,12 +55,21 @@
   },
   {
    "id": "sv-s3",
-   "name": "A standby battery for their life support, casket bays on a vehicle, and blasts that reach people held in caskets",
-   "state": "sketch",
+   "name": "A standby battery that holds a gestator's sleeve and a casket's sleeper, a casket bay on a vehicle, and radiation that reaches people inside containers",
+   "state": "firm",
    "rows": [
     "SV25",
     "SV36",
-    "SV45"
+    "SV45",
+    "SV94-SV100"
+   ],
+   "touches": [
+    "src/PhobosFramework/Power/CompPhobosStandbyBattery.cs",
+    "mods/PhobosRadioFramework/Common/Defs/Radio/Upgrades.xml",
+    "src/PhobosFramework/Strikes/NuclearStrikeWork.cs",
+    "src/PhobosFramework.Vehicles/Litter/CompPhobosLitter.cs",
+    "src/PhobosFramework.Vehicles/Systems/VehicleChargeReserve.cs",
+    "config/patch-watch.json"
    ]
   },
   {

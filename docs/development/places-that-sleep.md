@@ -336,4 +336,4 @@ recording (M2), asked first; then the first slice, rest in place, after the owne
 - The patch lists are `query-patches.py` over the owner's 402 active mods on 16 Dec 2026; the measurements are the owner's recordings and
   saves of 15 Dec 2026.
 
-**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV25 and SV45: a far place that holds powered sleeve caskets needs their power in its ledger.
+**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV25 and SV45: a far place that holds powered sleeve caskets needs their power in its ledger. Its plan is [here](altered-carbon-plans.md#life-support-through-a-power-cut-sv-s3) (28 Dec 2026).
