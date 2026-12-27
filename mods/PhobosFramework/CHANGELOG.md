@@ -97,7 +97,7 @@ The words are agent-authored. No setting is added, removed or given a new defaul
 ### Changed
 
 - **With Seen in play on, the game notes more of what it did**: which sounds of a machine played, what drilling took off a bit, a fitting's picture gone with
-  its part, why an aircraft can't go somewhere, the air in a cab on the road, a grab's lift, a round flown with nobody aboard, and more. Each is read back from the game, so fewer tests need your word.
+  its part, why an aircraft can't go somewhere, the air in a cab on the road, a grab's lift, a round flown with nobody aboard, and more. It is for testing, changes nothing in play and is off by default: the setting is Note features as they are seen working.
 
 ### Save compatibility
 
@@ -272,7 +272,7 @@ The figures and the words are agent-authored. No setting is added, removed or gi
   along, it goes by road as before. It lands when a tank is down to a quarter, and says which aircraft.
 - **A caravan that runs short sends a vehicle home for more by itself.** Colonists there load it, and it comes back to wherever the caravan is by then. It
   needs a second vehicle, and a driver aboard the one that goes, or a route kit. The caravan's new button, Send for more, turns it off.
-- **The pumps have pictures of their own**: orange for fuel, blue for water. They turn as you place them. Made with AI, and picked by the owner.
+- **The pumps have pictures of their own**: orange for fuel, blue for water. They turn as you place them. The pictures were made with AI.
 - **Machines help build far places**: a drill rig, an excavator or a helicopter with the people at a power place or a far radar site speeds up each stage,
   for its fuel. The place's text says who helps.
 

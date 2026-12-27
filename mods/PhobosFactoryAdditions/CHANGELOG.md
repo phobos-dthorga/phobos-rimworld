@@ -38,7 +38,7 @@ One more thing is noted by itself, for testing (slice ta-s6.1; docs/development/
 
 ### Changed
 
-- **With Seen in play on, a machine that takes its ingredient from a stack behind another notes it**, so the test needs your word less.
+- **With Seen in play on, a machine that takes its ingredient from a stack behind another notes it** in the game's log. It is for testing and off by default: the setting is Note features as they are seen working, in D'thorga Framework.
 
 ### Save compatibility
 
