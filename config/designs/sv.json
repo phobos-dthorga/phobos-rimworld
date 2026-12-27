@@ -4,7 +4,8 @@
   "id": "sv",
   "title": "Altered Carbon 2 tie-ins: minds on our links, bodies kept by our machines",
   "records": [
-   "docs/development/altered-carbon-tie-ins.md"
+   "docs/development/altered-carbon-tie-ins.md",
+   "docs/development/altered-carbon-plans.md"
   ]
  },
  "slices": [
@@ -23,17 +24,33 @@
     "date": "2026-12-27",
     "words": "All six picks, each planned (card sv-first-steps)"
    },
-   "built": [{"commit": "bf5c550de"}]
+   "built": [
+    {
+     "commit": "bf5c550de"
+    }
+   ]
   },
   {
    "id": "sv-s2",
    "name": "One answer to 'who is this person' in the Framework, so a person's records follow the mind to a new body; a copied mind read as a duplicate",
-   "state": "sketch",
+   "state": "firm",
    "after": [
     "sv-s1"
    ],
    "rows": [
-    "SV37"
+    "SV37",
+    "SV84-SV93"
+   ],
+   "touches": [
+    "src/PhobosFramework/Identity/",
+    "src/PhobosFramework/Persistence/Practice.cs",
+    "src/PhobosFramework/Correspondence/Correspondences.cs",
+    "src/PhobosFramework/Settling/HeldMemories.cs",
+    "src/PhobosRadio/Services/RadioLicences.cs",
+    "mods/PhobosFramework/LoadFolders.xml",
+    "config/code-guards.json",
+    "config/patch-watch.json",
+    "record: docs/development/tie-in-register.md"
    ]
   },
   {

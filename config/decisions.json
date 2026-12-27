@@ -1,4 +1,84 @@
 {
  "schemaVersion": 1,
- "decisions": []
+ "decisions": [
+  {
+   "id": "sv2-kept-letters",
+   "question": "With Altered Carbon 2: somebody's body has died, but their stack is safe on a shelf. What should their pen pals notice until they wake in a new body?",
+   "options": [
+    {
+     "id": "silence",
+     "label": "Silence, then an explanation",
+     "detail": "Letters to them wait unanswered. When they wake they answer, and say why they were gone"
+    },
+    {
+     "id": "told",
+     "label": "They are told at once",
+     "detail": "The colony writes: 'between bodies, back soon'. Nobody worries, and nobody wonders"
+    },
+    {
+     "id": "ended",
+     "label": "It ends, as a death does today",
+     "detail": "The friendship closes with the body and has to be started again"
+    }
+   ],
+   "lean": "silence",
+   "why": "A stack on a shelf cannot write, so silence is what a friend far away would really see; and coming back from it is a letter worth reading",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s2"
+   ]
+  },
+  {
+   "id": "sv2-new-hands",
+   "question": "In a new body, do a person's hours of practice (radio, driving, flying) come back whole?",
+   "options": [
+    {
+     "id": "whole",
+     "label": "Whole, at once",
+     "detail": "The mind knows how. Their mod already makes a new sleeve clumsy for a time"
+    },
+    {
+     "id": "over-a-quadrum",
+     "label": "Half at once, the rest over a quadrum",
+     "detail": "The hands have to learn: 15 days until the last hour counts again"
+    }
+   ],
+   "lean": "whole",
+   "why": "Altered Carbon has sleeve shock for exactly this, and paying twice for one thing feels like a fault",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s2"
+   ]
+  },
+  {
+   "id": "sv-go-s2",
+   "question": "Altered Carbon 2, slice sv-s2: one answer to 'who is this person', so a licence, callsign, practice hours, papers and pen pals follow someone to a new body. Build it?",
+   "options": [
+    {
+     "id": "go",
+     "label": "Go, build it",
+     "detail": "Three steps. The first two change nothing you can see; the third mends the fault"
+    },
+    {
+     "id": "later",
+     "label": "Not yet",
+     "detail": "Until then, a new body costs somebody all of those"
+    },
+    {
+     "id": "change",
+     "label": "Change the plan first",
+     "detail": "Say what in a note"
+    }
+   ],
+   "lean": "go",
+   "why": "It mends a real fault, and four of the other slices stand on it",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s2"
+   ]
+  }
+ ]
 }

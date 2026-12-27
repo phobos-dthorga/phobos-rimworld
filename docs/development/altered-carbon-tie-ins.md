@@ -22,6 +22,8 @@ search excerpt on 27 Dec 2026 with the paper itself not opened; **[unverified]**
 
 ## Read this first
 
+- **The picks are being planned in a record of their own**, [the plans](altered-carbon-plans.md) (28 Dec 2026). Where a row here and its plan
+  differ, the plan is right: it was checked closer.
 - **Nothing here is built but the checks.** Each other row waits for the owner's word, a slice at a time.
 - **One idea under all of it** [A]: their mod makes a person into data and a body into equipment. Our mods move data honestly
   (links, bit rates, delay, jamming, stores) and keep equipment honestly (power, heat, wear, parts). So a tie is nearly always one
@@ -111,7 +113,7 @@ starts off. Every grade here is the agent's [A].
 
 | # | Row | What it is | Rests on | How far; risk |
 | --- | --- | --- | --- | --- |
-| SV23 | **What follows the mind, what follows the body** | **The first check.** Our records hang off a person three ways [C]: licence, searched and keepsake marks, copies' papers and gazette readers by `thingIDNumber`; hours of practice by load ID; live correspondences by the pawn. A new sleeve is a new pawn, so some would be lost. They belong to the mind; the chart of wounds belongs to the body. **The remedy proposed [A]: one "who is this person" service in the Framework**, game-free, which a tie-in answers by the mind's number, held by a code guard (the one-place rule). `Practice.CopyAll` is the precedent | [Identity cards](archive/identity-cards.md); their `stackGroupID` and `ModCompatibilityEntry` | Near; fixes a fault |
+| SV23 | **What follows the mind, what follows the body** | **[Planned](altered-carbon-plans.md#who-is-this-person-sv-s2)**, and wider than this row says. **The first check.** Our records hang off a person three ways [C]: licence, searched and keepsake marks, copies' papers and gazette readers by `thingIDNumber`; hours of practice by load ID; live correspondences by the pawn. A new sleeve is a new pawn, so some would be lost. They belong to the mind; the chart of wounds belongs to the body. **The remedy proposed [A]: one "who is this person" service in the Framework**, game-free, which a tie-in answers by the mind's number, held by a code guard (the one-place rule). `Practice.CopyAll` is the precedent | [Identity cards](archive/identity-cards.md); their `stackGroupID` and `ModCompatibilityEntry` | Near; fixes a fault |
 | SV24 | **Empty sleeves are not people** | Triage, care needs, helper jobs, gazette head counts and town counts must not take an empty sleeve for a colonist. To check | Their `IsEmptySleeve` | Near; none |
 | SV25 | **A standby battery for life support** | Our standby battery, an upgrade only radio stations use so far, offered on gestators, sleeve caskets and the matrix, with a warning of hours left. A gestator loses its sleeve after a day without power | `CompPhobosStandbyBattery`; upgrade queues | Near; lowers a risk |
 | SV26 | **A logbook for each sleeve** | A sleeve has a record as a machine has: when grown, its grade, who has worn it, what it has been through | The chart's body part (RMD9, as added below) | Middle; none |
