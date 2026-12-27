@@ -5,7 +5,7 @@ Manufacturing, trade and enterprise across a living world.
 One of House D'thorga's mods (also spelt dthorga). Needs D'thorga Framework and D'thorga Signals and Society. It is safe to add to a
 running colony and safe to remove.
 
-Version 0.7.0, built 27 December 2026 for House D'thorga.
+Version 0.8.0, built 27 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -51,6 +51,8 @@ Once a quadrum every other people's town looks at what it makes and lacks, and m
   promised others comes first: a town with little to spare gets less. A place's text says what it gave last quadrum.
 - **Mines and salvage yards run out**: a mine in 5 to 15 years, a yard in 3 to 8, giving a little less each year. The radio log warns you a year ahead.
 - **When its people leave**, for that or any other reason, what is left stands abandoned for a year.
+- **Survey ground to know what it holds.** Stop a caravan on it and press **Survey the ground**: it takes a day and somebody with Mining 6 or more. A flight
+  surveys what it passes over, with such a person aboard; so does a recon satellite's close look, once read.
 - **Places have no picture yet**, so a place's mark on the world map cannot be seen. They are being made.
 
 ## Where to read it

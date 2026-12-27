@@ -440,6 +440,8 @@ public static class ReconPictures
                 (picture.place, picture.taken, Find.TickManager.TicksGame, reader, first is { } kind ? (int)kind : -1, picture.quick, lines);
             byTile = null;
         }
+        // Radio 0.562.0 (world industry IN28): a whole close look by light or by radar shows the ground itself, so it surveys the tile it was asked for.
+        if (!picture.quick && picture.look == ReconLook.Close && picture.sense is ReconSense.Light or ReconSense.Radar) GroundSurveys.Survey(picture.tile, GroundSurveyWay.FromOrbit, picture.by);
         string found = lines.Count == 0 ? "PhobosRadioRecon_FoundNothing".Translate().Resolve() : string.Join("; ", lines);
         string ago = (Find.TickManager.TicksGame - picture.taken).ToStringTicksToPeriod();
         string text = machine

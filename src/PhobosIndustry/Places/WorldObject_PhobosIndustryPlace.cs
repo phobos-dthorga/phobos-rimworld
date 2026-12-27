@@ -194,6 +194,7 @@ static class PlaceWords
         yield return Doing(place);
         if (Gave(place) is { Length: > 0 } gave) yield return gave;
         if (Ending(place) is { Length: > 0 } ending) yield return ending;
+        if (SurveyWords.Place(place) is { Length: > 0 } surveyed) yield return surveyed;
         if (place.why.Length > 0 && !place.Abandoned) yield return "PhobosIndustry_PlaceWhy".Translate(place.why.Named("REASON")).Resolve();
     }
 

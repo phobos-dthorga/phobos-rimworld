@@ -273,13 +273,17 @@ public static class Patch_PlaySettings_DoPlaySettingsGlobalControls_Territory
     }
 }
 
-/// <summary>A world tile's inspect text gains one line: whose land it is, from which town, or nobody's (TE9). A postfix: the text is the game's own.</summary>
+/// <summary>
+/// A world tile's inspect text gains one line: whose land it is, from which town, or nobody's (TE9); and then whatever other parts and mods say of the tile
+/// (<see cref="TileLines"/>, Framework 0.911.0), so no second patch is written there. A postfix: the text is the game's own.
+/// </summary>
 [HarmonyPatch(typeof(WorldInspectPane), "TileInspectString", MethodType.Getter)]
 public static class Patch_WorldInspectPane_TileInspectString_Territory
 {
     public static void Postfix(ref string __result)
     {
-        if (Find.WorldSelector?.SelectedTile is not { Valid: true } tile || TerritoryPicture.Line(tile) is not { } line) return;
-        __result = __result + "\n" + line;
+        if (Find.WorldSelector?.SelectedTile is not { Valid: true } tile) return;
+        if (TerritoryPicture.Line(tile) is { } line) __result = __result + "\n" + line;
+        TileLines.Add(tile, ref __result);
     }
 }

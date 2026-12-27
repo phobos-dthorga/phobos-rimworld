@@ -43,7 +43,7 @@ public class IndustryMod : SettingsBookMod
     public const string PackageId = "PhobosDthorga.Industry";
     /// <summary>The Harmony ID is the packageId; never change it once the mod is published. Nothing is patched yet.</summary>
     public const string HarmonyId = PackageId;
-    public const string ModVersion = "0.7.0";
+    public const string ModVersion = "0.8.0";
     public const string LogPrefix = "[D'thorga Industry]";
 
     public static readonly Phobos.Logging.PhobosLog Logger = Framework.Logging.Logs.For("D'thorga Industry");
@@ -73,7 +73,7 @@ public class IndustryMod : SettingsBookMod
         SetupSettings.Choice("industry.placesOnMap", this, () => "PhobosIndustry_SettingPlacesOnMapName".Translate(),
             () => "PhobosIndustry_SettingPlacesOnMapDesc".Translate(), () => Settings.placesOnMap, x => Settings.placesOnMap = x, Defaults.placesOnMap,
             PlacesAnswers, x => x.ToString());
-        LongEventHandler.ExecuteWhenFinished(() => new LoadReport(LogPrefix, ModVersion).On("halls in towns").On("places on the world map").Log());
+        LongEventHandler.ExecuteWhenFinished(() => new LoadReport(LogPrefix, ModVersion).On("halls in towns").On("places on the world map").On("ground surveys").Log());
     }
 
     static void DrawGeneral(SettingsList list)

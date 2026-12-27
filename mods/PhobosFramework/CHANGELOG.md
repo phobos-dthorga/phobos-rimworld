@@ -4,6 +4,17 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.911.0] - 2026-12-27 - Draft
+
+Surveys of the ground, for D'thorga Industry: slice wi-s4.7 (docs/development/world-industry-slice-4.md, piece 7). The words are agent-authored. No setting is
+added, removed or given a new default.
+
+### For modders
+
+- **GroundSurveys**: say that a tile was surveyed, or register who keeps the surveys. A flight tells it the tiles it passes over.
+- **TileLines.Register**: add a line to a world tile's own text, with no patch of yours.
+- **RealisticOres.Scanned**: whether Realistic Ore Generation's scanners have looked at a tile.
+
 ## [0.910.0] - 2026-12-27 - Draft
 
 A machine's tab and its parts window, drawn afresh (docs/development/ui-kit-2026-12-06.md, "One machine's screen"), after the owner's pictures of 27 Dec

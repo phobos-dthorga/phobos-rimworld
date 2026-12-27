@@ -6,7 +6,8 @@ Framework 0.867.0; [what it settled](#what-piece-2-settled)), without their pict
 0.4.0, Framework 0.868.0; [what it settled](#what-piece-3-settled)), **and piece 4, towns found places** (Industry 0.5.0, Framework 0.875.0;
 [what it settled](#what-piece-4-settled)), **and piece 5, what a place gives** (Industry 0.6.0, Framework 0.907.0, Signals and Society
 0.560.0; [what it settled](#what-piece-5-settled)), **and piece 6, running down and abandoning** (Industry 0.7.0, Framework 0.909.0, Signals and Society
-0.561.0; [what it settled](#what-piece-6-settled)). **Until a kind has its picture, a place's mark draws nothing.** It plans slice 4 of
+0.561.0; [what it settled](#what-piece-6-settled)), **and piece 7, surveys** (Industry 0.8.0, Framework 0.911.0, Signals and Society 0.562.0;
+[what it settled](#what-piece-7-settled)). **Until a kind has its picture, a place's mark draws nothing.** It plans slice 4 of
 [world industry](world-industry.md#slices-proposed-a), **"Places"**: mines, farms, mills and salvage yards as places on the world map, and
 smoke (IN24, IN28 to IN32, IN42 to IN45). Planned 18 Dec 2026, when [the owner answered its six cards](#the-owners-answers-18-dec-2026);
 **checked against the built code on 23 Dec 2026**, which changed ten things
@@ -406,6 +407,21 @@ end, since the weakest make way first. No silver from nothing and no shortage ma
 - **Saved**: the surveyed tiles, a list of tile numbers in Industry's component. A survey of a tile never expires: the ground does
   not change (IN31 says the game decides it).
 - **With Realistic Ore Generation**, its own surveys stand in for ours (the record's rule): our button says so and opens nothing.
+
+#### What piece 7 settled
+
+Built 27 Dec 2026, Industry 0.8.0, Framework 0.911.0 and Signals and Society 0.562.0: `GroundSurvey.cs`, and the Framework's `GroundSurveys` and
+`TileLines`. Each is the agent's [A], for the owner to revise.
+
+| Question | What was built |
+| --- | --- |
+| **What is plain to see** | A yield of 0.7 or more: ore ("metal country"), fields, grazing (added: farms want it), timber, scrap. The words are in the rules Def |
+| **What a survey gives** | The three commonest ores with their shares, how long a mine or a yard would last, and how good the ground is for each family of goods a place may work for |
+| **From the air** | By itself: every tile an aircraft of yours passes over, with somebody of Mining 6 aboard. Told once a flight. One with nobody aboard surveys nothing: reading its pictures is a later slice's |
+| **By satellite** | A recon satellite's whole close look, by camera or radar, once read. Its wide looks are too coarse, and a quick look is a small copy |
+| **On foot** | The caravan must stop and stay. Moving on gives the survey up, and says so |
+| **Realistic Ore Generation** | Its scanned tiles count as surveyed. Ours are not made while it answers |
+| **The world map's tab** | Still not built: a place's own lines say all a tab would |
 
 ### 8. Smoke (IN42, IN43, IN45)
 

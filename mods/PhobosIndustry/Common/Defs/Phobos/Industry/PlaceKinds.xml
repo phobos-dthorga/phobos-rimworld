@@ -51,6 +51,18 @@
       <closeUsed>0.25</closeUsed>
       <closeAfter>6</closeAfter>
     </figures>
+    <!-- What you know of the ground (0.8.0). A survey takes somebody with this much Mining: a day on the tile, or a flight over it. -->
+    <surveyMining>6</surveyMining>
+    <surveyDays>1</surveyDays>
+    <!-- What anybody sees on a tile that gives at least this much of one thing. -->
+    <plainAt>0.7</plainAt>
+    <plain>
+      <li><yield>Ore</yield><words>metal country</words></li>
+      <li><yield>Fields</yield><words>good farmland</words></li>
+      <li><yield>Grassland</yield><words>open grazing</words></li>
+      <li><yield>Forest</yield><words>plenty of timber</words></li>
+      <li><yield>Salvage</yield><words>scrap lying about</words></li>
+    </plain>
   </Phobos.Industry.PhobosIndustryPlaceRulesDef>
 
   <Phobos.Industry.PhobosPlaceKindDef Name="PhobosPlaceKindBase" Abstract="True">

@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.562.0] - 2026-12-27 - Draft
+
+A recon satellite's close look also surveys the ground: slice wi-s4.7 (docs/development/world-industry-slice-4.md, piece 7). The words are agent-authored. No
+setting is added, removed or given a new default.
+
+### Added
+
+- **A close look shows the ground it was taken of**: once somebody has read the whole picture, by camera or by radar, its tile is surveyed. This needs
+  D'thorga Industry.
+
+### Save compatibility
+
+- Safe to update mid-game. Pictures already read survey nothing; the next one does.
+
 ## [0.561.0] - 2026-12-27 - Draft
 
 World industry works out how much of what each town's places gave was used or sold: slice wi-s4.6 (docs/development/world-industry-slice-4.md, piece 6). Only

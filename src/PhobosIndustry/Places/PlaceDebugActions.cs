@@ -129,6 +129,14 @@ public static class PlaceDebugActions
         Log.Message($"{IndustryMod.LogPrefix} A year goes by for {name}: {place.worked} of {place.deposit} quadrums worked" + (place.Abandoned ? ", and its people have left." : "."));
     }
 
+    [DebugAction(DebugCategory.Name, "Industry: survey the selected tile", allowedGameStates = AllowedGameStates.Playing)]
+    public static void SurveyHere()
+    {
+        PlanetTile tile = Selected();
+        bool done = tile.Valid && GameComponent_PhobosGroundSurveys.Current?.Add(tile, GroundSurveyWay.OnFoot) == true;
+        Log.Message(IndustryMod.LogPrefix + (done ? $" Tile {tile} is surveyed." : " Nothing surveyed: select a land tile that is not surveyed yet."));
+    }
+
     [DebugAction(DebugCategory.Name, "Industry: list places", allowedGameStates = AllowedGameStates.Playing)]
     public static void ListPlaces()
     {

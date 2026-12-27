@@ -4,6 +4,33 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-27 - Draft
+
+You can survey the ground of the world map (slice wi-s4.7; docs/development/world-industry-slice-4.md, piece 7), on the owner's go of 23 Dec 2026 and their
+word "roughly known; a survey gives figures" (IN28). Every text and figure here is agent-authored, held for the owner's review. No setting is added, removed
+or given a new default. Needs D'thorga Framework 0.911.0 and D'thorga Signals and Society 0.562.0.
+
+### Added
+
+- **A tile says what is plain to see**: metal country, good farmland, open grazing, plenty of timber, or scrap lying about.
+- **Survey the ground**, a button on your caravan: somebody with Mining 6 or more spends a day on the tile. You then know which ores lie there, how long a
+  mine would last, and how good the land is for each kind of work. Ground once surveyed stays known.
+- **A flight surveys what it passes over**, with somebody aboard who has Mining 6 or more.
+- **A close look from a recon satellite surveys its tile** once somebody has read the picture.
+- **A place on ground you have surveyed says how good its ground is**, and how long the work there will last.
+
+### Compatibility
+
+- **With Realistic Ore Generation its ore scanner does the surveying.** What it has scanned counts as surveyed, and the button is greyed and says so.
+
+### Save compatibility
+
+- Safe to update mid-game. The surveyed tiles are saved, and a survey under way is saved with its caravan.
+
+### For modders
+
+- **The rules Def for places has new figures**: surveyMining, surveyDays, plainAt, and plain, the words a tile earns for a yield.
+
 ## [0.7.0] - 2026-12-27 - Draft
 
 Towns' places run down, close and are abandoned (slice wi-s4.6; docs/development/world-industry-slice-4.md, piece 6), on the owner's go of 23 Dec 2026 and

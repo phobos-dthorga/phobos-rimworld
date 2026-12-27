@@ -15,6 +15,22 @@ namespace Phobos.Industry;
 public class PhobosIndustryPlaceRulesDef : PhobosRulesDef
 {
     public IndustryPlaceFigures figures = new();
+    /// <summary>The Mining somebody needs to read the ground, on foot or from the air, and the days a caravan must stay on a tile to survey it (0.8.0).</summary>
+    public int surveyMining = 6;
+    public float surveyDays = 1f;
+    /// <summary>How well a tile must give something, 0 to 1, for it to be plain to anybody who looks, and the words then said, by the yield's name.</summary>
+    public float plainAt = 0.7f;
+    public List<PlaceGroundWord> plain = new();
+
+    /// <summary>The Def in play.</summary>
+    public static PhobosIndustryPlaceRulesDef Rules => Current<PhobosIndustryPlaceRulesDef>();
+}
+
+/// <summary>What anybody can see of a tile that gives plenty of one thing: "metal country" (0.8.0).</summary>
+public sealed class PlaceGroundWord
+{
+    public string yield = "";
+    [MustTranslate] public string words = "";
 }
 
 /// <summary>One thing the ground gives that a kind of place wants, by its name on the ground sheet, and how much it counts, above 0 to 1.</summary>

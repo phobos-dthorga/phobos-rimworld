@@ -19,8 +19,12 @@ public static class RealisticOres
     public const string GeneratorType = "RabiSquare.RealisticOreGeneration.WorldOreDataGenerator";
 
     static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework", "Ground");
-    static bool looked;
-    static PropertyInfo? instance;
+    /// <summary>What keeps which tiles its scanners have looked at.</summary>
+    public const string RecorderType = "RabiSquare.RealisticOreGeneration.WorldOreInfoRecorder";
+
+    static bool looked, lookedScans;
+    static PropertyInfo? instance, scans;
+    static MethodInfo? scannedSurface;
     static MethodInfo? tileOreData;
 
     public static bool Active => OptionalMods.IsActive(PackageId);
@@ -40,6 +44,32 @@ public static class RealisticOres
         {
             Logger.WarnOnce("Realistic Ore Generation's ore for a tile could not be read, so the ground sheet uses the world's own field: " + (e.InnerException ?? e).Message);
             return (null, null);
+        }
+    }
+
+    /// <summary>
+    /// Whether its own scanners have looked at a tile's surface (Framework 0.911.0), always so where its setting does without them; null without it, or when
+    /// it cannot answer. Where it answers, its surveys stand in for any of ours, so the two never disagree.
+    /// </summary>
+    public static bool? Scanned(PlanetTile tile)
+    {
+        if (!Active) return null;
+        if (!lookedScans)
+        {
+            lookedScans = true;
+            Type? type = OptionalMods.TypeNamed(RecorderType);
+            scans = type?.GetProperty("Instance", BindingFlags.Public | BindingFlags.Static | BindingFlags.FlattenHierarchy);
+            scannedSurface = type?.GetMethod("IsTileScannedSurface", BindingFlags.Public | BindingFlags.Instance, null, new[] { typeof(PlanetTile) }, null);
+            if (scans == null || scannedSurface == null) Logger.WarnOnce("Realistic Ore Generation is active but its surveys are not where they were, so the colony's own surveys are used.");
+        }
+        try
+        {
+            return scans?.GetValue(null) is { } recorder && scannedSurface != null ? scannedSurface.Invoke(recorder, new object[] { tile }) as bool? : null;
+        }
+        catch (Exception e)
+        {
+            Logger.WarnOnce("Realistic Ore Generation's surveys could not be read, so the colony's own are used: " + (e.InnerException ?? e).Message);
+            return null;
         }
     }
 

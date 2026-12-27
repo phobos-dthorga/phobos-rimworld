@@ -96,6 +96,30 @@
   <PhobosIndustry_PlaceLeftWhy>Its people left {AGO} ago: {REASON}.</PhobosIndustry_PlaceLeftWhy>
   <PhobosIndustry_PlaceEnding>Its ground will be worked out in about {TIME}.</PhobosIndustry_PlaceEnding>
   <PhobosIndustry_NewsEnding>{TOWN}'s {PLACE} is nearly worked out: about {TIME} of work is left in it.</PhobosIndustry_NewsEnding>
+  <!-- What you know of the ground (0.8.0): a selected tile's lines, and what a survey adds to a place's. -->
+  <PhobosIndustry_GroundNotSurveyed>Its ground is not surveyed.</PhobosIndustry_GroundNotSurveyed>
+  <PhobosIndustry_GroundShare>{WHAT} {SHARE}</PhobosIndustry_GroundShare>
+  <PhobosIndustry_GroundOres>Of the ore in its rock: {ORES}.</PhobosIndustry_GroundOres>
+  <PhobosIndustry_GroundLasts>{PLACE} here would last about {TIME}.</PhobosIndustry_GroundLasts>
+  <PhobosIndustry_GroundGood>How good its ground is, against the best there is: {GOODS}.</PhobosIndustry_GroundGood>
+  <PhobosIndustry_GroundPoor>Its ground is too poor for a mine, a farm, a mill or a salvage yard.</PhobosIndustry_GroundPoor>
+  <PhobosIndustry_PlaceGroundLasts>Your survey: its ground is {SHARE} as good as the best, with about {TIME} of work left.</PhobosIndustry_PlaceGroundLasts>
+  <PhobosIndustry_PlaceGroundKeeps>Your survey: its ground is {SHARE} as good as the best, and never runs out.</PhobosIndustry_PlaceGroundKeeps>
+  <!-- Surveying: the caravan's button and what came of it. -->
+  <PhobosIndustry_Survey>Survey the ground</PhobosIndustry_Survey>
+  <PhobosIndustry_SurveyDesc>The caravan stops here for {TIME} while somebody with Mining {NEEDED} or more looks at the rock and the soil.\n\nYou then know which ore lies here, how long a mine would last and how good the land is. Ground once surveyed stays known.</PhobosIndustry_SurveyDesc>
+  <PhobosIndustry_SurveyStop>Stop surveying</PhobosIndustry_SurveyStop>
+  <PhobosIndustry_SurveyStopDesc>Give up the survey of this ground. The time spent on it is lost.</PhobosIndustry_SurveyStopDesc>
+  <PhobosIndustry_Surveying>Surveying the ground: {TIME} left.</PhobosIndustry_Surveying>
+  <PhobosIndustry_SurveyNoGround>There is no ground here to survey.</PhobosIndustry_SurveyNoGround>
+  <PhobosIndustry_SurveyKnown>You know this ground already.</PhobosIndustry_SurveyKnown>
+  <PhobosIndustry_SurveyScanner>An ore scanner at one of your homes finds what lies here: a survey on foot would add nothing.</PhobosIndustry_SurveyScanner>
+  <PhobosIndustry_SurveyMoving>The caravan must stop first.</PhobosIndustry_SurveyMoving>
+  <PhobosIndustry_SurveyNobody>It takes somebody with Mining {NEEDED} or more. The best here has {BEST}.</PhobosIndustry_SurveyNobody>
+  <PhobosIndustry_SurveyLeft>{CARAVAN} moved on before the survey was done.</PhobosIndustry_SurveyLeft>
+  <PhobosIndustry_SurveyedOnFoot>{BY} has surveyed the ground. {FOUND}</PhobosIndustry_SurveyedOnFoot>
+  <PhobosIndustry_SurveyedFromOrbit>A picture from {BY} shows the ground. {FOUND}</PhobosIndustry_SurveyedFromOrbit>
+  <PhobosIndustry_SurveyingFromAir>{PAWN} looks over the ground as {AIRCRAFT} flies: every place it passes over will be surveyed.</PhobosIndustry_SurveyingFromAir>
   <PhobosIndustry_PlaceWhy>Opened because {REASON}.</PhobosIndustry_PlaceWhy>
   <PhobosIndustry_PagePlace>{PLACE}: {DOING}</PhobosIndustry_PagePlace>
   <PhobosIndustry_PlaceMadeWay>{TOWN} closed its {PLACE}: {BETTER} took its place among the world's {CAP} places.</PhobosIndustry_PlaceMadeWay>

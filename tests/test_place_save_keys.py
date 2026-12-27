@@ -44,6 +44,12 @@ class PlaceSaveKeys(unittest.TestCase):
         self.assertEqual(BOOK_KEYS, set(LOOK.findall(book)))
         self.assertEqual(CLOSED_KEYS, set(LOOK.findall(class_body(text, 'public sealed class ClosedPlace : IExposable'))))
 
+    def test_surveys_keep_their_keys(self):
+        # 0.8.0: the tiles surveyed, and a survey under way, which its caravan saves.
+        text = (PLACES / 'GroundSurvey.cs').read_text(encoding='utf-8')
+        self.assertEqual({'PhobosIndustrySurveys_Tiles'}, set(LOOK.findall(class_body(text, 'public sealed class GameComponent_PhobosGroundSurveys : GameComponent'))))
+        self.assertEqual({'PhobosIndustrySurvey_Since', 'PhobosIndustrySurvey_Tile'}, set(LOOK.findall(class_body(text, 'public class WorldObjectComp_PhobosGroundSurvey : WorldObjectComp'))))
+
     def test_why_a_place_is_shut_keeps_its_names(self):
         rule = (ROOT / 'src' / 'PhobosFramework' / 'Rules' / 'IndustryPlaceRule.cs').read_text(encoding='utf-8')
         body = re.sub(r'///.*', '', re.search(r'public enum PlaceLand\s*\{(.*?)\}', rule, re.S).group(1))

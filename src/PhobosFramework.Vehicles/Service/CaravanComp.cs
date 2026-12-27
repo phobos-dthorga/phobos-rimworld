@@ -284,6 +284,8 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
             return;
         }
         PlanetTile here = FlightPlace.TileUnder(flight);
+        // Framework 0.911.0: whoever aboard can read the ground looks at what passes beneath, where a mod keeps surveys.
+        if (GroundSurveys.Kept) GroundSurveys.FlownOver(skyFrom.Valid ? skyFrom : here, here, flight, vehicle.AllPawnsAboard, first: !skyFrom.Valid);
         if (!skyFrom.Valid)
         {
             skyFrom = here;
