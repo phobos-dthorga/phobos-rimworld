@@ -163,6 +163,90 @@
    "slices": [
     "sv-s3"
    ]
+  },
+  {
+   "id": "sv4-grades",
+   "question": "When a needlecast rides one of our data links, should a slow link give a poorer body, or no cast at all?",
+   "options": [
+    {
+     "id": "three",
+     "label": "Three grades",
+     "detail": "Full on a microwave path; poor sight and slow hands on wide data; only walking, carrying and fetching on a slow modem"
+    },
+    {
+     "id": "two",
+     "label": "Two grades",
+     "detail": "Full, or orders only"
+    },
+    {
+     "id": "one",
+     "label": "Full or nothing",
+     "detail": "A link either carries a whole cast or none. Simplest to understand"
+    }
+   ],
+   "lean": "three",
+   "why": "Every step up in your links then shows in a person, and even the first modem is good for something",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s4"
+   ]
+  },
+  {
+   "id": "sv4-default",
+   "question": "The link to a cast body has dropped, and it has one hour left to act on its own. What should it do, unless you told it otherwise?",
+   "options": [
+    {
+     "id": "home",
+     "label": "Go home",
+     "detail": "To the nearest bed, vehicle or camp of yours, and lie down there"
+    },
+    {
+     "id": "hold",
+     "label": "Lie down where it is",
+     "detail": "Safest in a building; a poor choice in a field in winter"
+    },
+    {
+     "id": "carry-on",
+     "label": "Carry on with its work",
+     "detail": "Useful for hauling, dangerous near a fight"
+    }
+   ],
+   "lean": "home",
+   "why": "A body that falls in the open is the one that is lost, and an hour is usually enough to reach a roof",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s4"
+   ]
+  },
+  {
+   "id": "sv-go-s4",
+   "question": "Altered Carbon 2, slice sv-s4: past their own range, a needlecast rides our data links, as good as the link is. Build it, after sv-s2?",
+   "options": [
+    {
+     "id": "go",
+     "label": "Go, build it",
+     "detail": "First between places that each have a station. Caravans and satellites follow later"
+    },
+    {
+     "id": "later",
+     "label": "Not yet",
+     "detail": "Casts keep their own range only"
+    },
+    {
+     "id": "change",
+     "label": "Change the plan first",
+     "detail": "Say what in a note"
+    }
+   ],
+   "lean": "go",
+   "why": "It gives dishes and repeaters a new reason to exist, and touches none of their balance",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s4"
+   ]
   }
  ]
 }

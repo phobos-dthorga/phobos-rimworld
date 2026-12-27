@@ -74,11 +74,22 @@
   },
   {
    "id": "sv-s4",
-   "name": "A cast on our links: the second road, grades by bit rate, delay felt in the hands, and what a body does when the link drops",
-   "state": "sketch",
+   "name": "A cast on our links: the second road, three grades by speed, delay felt in the hands, and an hour's grace when the link drops",
+   "state": "firm",
+   "after": [
+    "sv-s2"
+   ],
    "rows": [
     "SV1-SV3",
-    "SV12"
+    "SV12",
+    "SV101-SV108"
+   ],
+   "touches": [
+    "src/PhobosRadio/Services/DataWays.cs",
+    "src/PhobosRadio/Services/RoundTrips.cs",
+    "src/PhobosFramework.Vehicles/Remote/RemoteControl.cs",
+    "mods/PhobosRadioFramework/LoadFolders.xml",
+    "record: docs/development/signal-delay.md"
    ]
   },
   {

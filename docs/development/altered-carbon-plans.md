@@ -1,6 +1,6 @@
 # Altered Carbon 2: the plans for the owner's picks (28 Dec 2026)
 
-**Status (28 Dec 2026):** nothing here is built. Planned, each waiting for its cards and the owner's go: `sv-s2`, `sv-s3`. The ideas and the
+**Status (28 Dec 2026):** nothing here is built. Planned, each waiting for its cards and the owner's go: `sv-s2`, `sv-s3`, `sv-s4`. The ideas and the
 owner's answers are in [Altered Carbon 2 tie-ins](altered-carbon-tie-ins.md) (SV1 to SV83); the list is `config/designs/sv.json`.
 
 **The owner's go** [O], card `sv-first-steps`, 27 Dec 2026: "All six picks, each planned". **It is a go to plan, not to build.**
@@ -16,6 +16,7 @@ anybody resleeved, copied or cast yet, so what is said of play is the code's wor
 | --- | --- | --- | --- | --- | --- |
 | `sv-s2` | [Who is this person](#who-is-this-person-sv-s2) | SV84 to SV93, with SV23 and SV37 | Nothing. **First: four others stand on it** | `sv2-kept-letters`, `sv2-new-hands`, `sv-go-s2` | None |
 | `sv-s3` | [Life support through a power cut](#life-support-through-a-power-cut-sv-s3) | SV94 to SV100, with SV25, SV36 and SV45 | Nothing | `sv3-which`, `sv3-bay`, `sv-go-s3` | None |
+| `sv-s4` | [A cast on our links](#a-cast-on-our-links-sv-s4) | SV101 to SV108, with SV1 to SV3 and SV12 | `sv-s2` | `sv4-grades`, `sv4-default`, `sv-go-s4` | "Casts may use radio links", **on** |
 
 - **Whatever needs their mod loads only with it**, looks their names up, and switches itself off with one log line when one has moved. The
   few parts every player would get say so. Nothing of theirs is copied: their licence allows patches and forbids copies.
@@ -177,3 +178,80 @@ after its charge controller) carries either of them with some to spare. [A: arit
 - **The submarine's sick bay** can take the same bay as a fitting later; she has a hull battery of her own.
 - **A next game** needs its own list of machines that keep someone alive; the battery is already game-free.
 - **Their mod updates:** two places are looked up by name (the gestator's count, the casket's stasis), each with a row in the patch watch.
+
+## A cast on our links (`sv-s4`)
+
+**In one line:** where their own range ends, a needlecast may go on over our data links, as good as the link's speed and delay allow, and
+a link that drops gives the body an hour to do what it was told before the cast ends.
+
+### What the plan found [C]
+
+- **One small hook is enough.** Their code answers why a cast cannot hold in a fixed order: the caster, the body, the matrix, its power,
+  and **range last**. Our patch acts only when the answer is "out of range", and turns it to "connected" when a link of ours carries it.
+  So the matrix, its power and the caster in a cryptosleep casket stay needed, as they are today, and their range and the
+  Range Settings add-on are never touched.
+- **SV3's three bands of delay are not needed.** [Signal delay](signal-delay.md) already has the curve, set on 15 Dec 2026: nothing below
+  0.2 s; by 2 s, aiming twice as slow and four fifths of the accuracy at a moving target; by hand not at all past that. A cast is its first user.
+- **The way-finder this row leaned on (RMD16) is not built**, and today's search starts at a home with a map and ends at a home, a town or a
+  relay. So the first version casts **between places with a station**. A caravan on the move waits for RMD16 and RMD17, and **satellites
+  wait too**: today's search leaves them and HF out. They come with the way-finder (RMD20) or a relay in orbit (`sv-s5`).
+- **The choice for a dropped link is in the vehicle part today** (hold, come back, carry on). It moves to the Framework's core, so a body
+  can have it without Vehicle Framework.
+- **Nobody but the player casts**, so all of this is the player's alone.
+
+### Three grades, by the speed from the body home
+
+The body sends far more than it is sent, so the **way home** sets the grade, and the way out needs only 1,200 bit/s.
+
+| Grade | The way home needs | What gives it today | What the body can do |
+| --- | --- | --- | --- |
+| **Full** | 20 Mbit/s [A: two eyes at about ten million bits a second each, S] | A microwave path of 6 GHz or higher | Everything, slowed only by delay |
+| **Narrow** | About 158 kbit/s [C: what our rules ask for one whole moving picture] | Two wide data modems with a strong signal; the slowest microwave | Sight at most half; aim and fine work poor; no surgery |
+| **Orders only** | 1,200 bit/s [C: the slowest data link there is] | A data modem on VHF or UHF | Walks, carries, fetches. Cannot be drafted, talk for the colony, or do skilled work |
+
+**Better links make better bodies**, so a second dish or a repeater is worth building for a person and not only for mail. Card `sv4-grades`.
+
+### The rows
+
+| # | Row | What it is | Cost | Risk |
+| --- | --- | --- | --- | --- |
+| SV101 | **One question, answered from what is kept** | "Does our link carry this cast?" reads the way we already found, kept a game hour, and whether it still works | A look at a kept answer every 30 ticks for each cast out of their range; nothing with none | None |
+| SV102 | **Both ends need a station with a data modem** | The matrix's map and the body's map. The body's own receiver reaches the station's map and no farther | As any data way | None |
+| SV103 | **Grade and delay worn as one condition** | One condition on the far body, "Thin link", with its sight, hands and barred work by grade, and aim and surgery by the round trip. It says the link's speed and delay | Set when the grade changes | None |
+| SV104 | **A cast fills the link** | While it is up it takes its share of the way, so mail and pictures slow. **Calls still come first**, as they do over all our data | One entry in the ways' ledger | None |
+| SV105 | **An hour's grace** (SV12) | When our link drops, the cast does not end at once. For **one game hour** [A] the body does what it was told, and a returning link takes it up again. Then their own ending runs, sickness and all | A timer on that cast | **Lowers one**: today such a body simply falls |
+| SV106 | **What the body was told** | Hold (lie down where it is), go home (nearest bed, own vehicle or camp), or carry on with its work. Chosen for each body; card `sv4-default` picks where it starts | One order | Low |
+| SV107 | **The list says why** | Where they list the people a cast can reach, one reached by our link shows the way, its grade and its delay. One that cannot be reached is greyed with the reason and **which repeater would bridge it** | While the list is open | None |
+| SV108 | **Its line in the desk** | The link sheet and the station's channels show a cast as they show mail: who, where, how fast, since when | While open | None |
+
+### The screens, against the seven lines
+
+Each part has a name; the grade is a word and never only a colour; the speed and delay carry their units; the last line says the whole
+("Barrera could work this body with poor sight and slow hands, by the ridge repeater"); one name in each display mode; a list with nobody in it says to
+fit a data modem at both places. **There are no steps and no new keys**, so those two lines do not apply.
+
+### The four questions, risk and setting
+
+- **Lets** a surgeon at home operate at a second colony, and a body do heavy work where nobody should stand. **Stops** nothing of theirs;
+  a thin link stops full work. **Changes** where masts, dishes and repeaters are worth putting. **Noticed by** the station's channels
+  and mail, which slow; and, from `sv-s5`, by whoever listens or jams.
+- **Risk: moderate** [A]: a body can be lost far away, with a warning and an hour. **Setting: "Casts may use radio links", on.**
+- **In play, no text names a mod or a setting.** "Thin link" is the world's own word for it.
+
+### What this asks of repeaters
+
+**Repeaters are the first answer to a cast out of reach**, as to a call. A chain is as good as its slowest hop, at most three, and each
+hop needs a data relay; the same three hops apply here. It asks nothing new of
+[radio advice and repeaters](radio-advice-and-relays.md#relays): the list names the one that would do.
+
+### Checked against what comes later
+
+| What | How this fits |
+| --- | --- |
+| Jamming, code books, casting relays in orbit and on vehicles (`sv-s5`) | They change the link, not this. The cast already takes its grade from whatever the link gives |
+| The way-finder (RMD16, RMD17, RMD20) | Replaces SV101's one question when built; caravans, vehicles and satellites follow with no other change |
+| UA17's hand-over between vehicles | Untouched: a cast uses the delay rule and the round trip, never the vehicles' remote control |
+| The dived submarine (SV8) | Gets orders only, or nothing, from the same table |
+| Embassy sleeves and the specialist on call (SV48, SV49) | A town's end already counts as an end of a way |
+| Who is this person (`sv-s2`) | **Goes first**, so the caster's hours and callsign count in the far body |
+| **A next game** | The three grades and the hour are a rule with no RimWorld in it: a speed and a delay in, a grade out |
