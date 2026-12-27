@@ -37,6 +37,7 @@ still waiting to be fixed when written up here.
 | A stopped generator still heats its room | The game's powered heat pusher asks only whether power is on | A heat pusher that also asks your output |
 | The power button shows the wrong state, and the player's choice is ignored | Only half of `CompFlickable`'s switch was set | Set both halves |
 | Death a few minutes after "stops short of death" | A hediff capped just below lethal, with the need left empty | Cap with real time to spare |
+| Something runs ten times faster than its description says | A speed-up written into both the rate and the work it is divided by | Put the speed-up in one place, and work out the result by hand |
 | Animals starve beside the food they eat | Food sorted without each eater's diet | Match the food's type to the eater's |
 | Eggs that should never rot do | Rot written directly, skipping the game's checks | Ask `CompRottable.Active`, and use the thing's own temperature |
 | The real step has your effect, the estimate doesn't | One overload patched; the game calls another | Find every overload's callers first |
@@ -929,6 +930,18 @@ that mod's own field in a tie-in.
 
 **Ours:** the missile-defence guns of the IRBM mod counted as radio noise at full power day and night from 0.158.0 on, in a rule written for them by name. Found on 27 Dec 2026 by
 reading their class, and fixed in 0.563.1 with the rule doors use, as they wait nearly all the time.
+
+## A speed-up counted twice
+
+**What you see.** A machine works far faster than its description says. There's no error, and everything else about it is right.
+
+**Why.** Time taken is work divided by rate. Make the rate ten times higher **and** the work ten times smaller, and the machine is a hundred times faster. Each change
+looks right on its own.
+
+**The fix.** Change one of the two. Then work out one real case by hand, from the Def to the finished item, and compare it with the words players read.
+
+**Ours:** one change on 9 Nov 2026 gave the drill rig a rate of 10 and cut its work for a unit of deepchem from 60 to 6. Its description was found to be wrong on 28 Dec 2026, and
+checking the true figure in the code showed the fault. Framework 0.914.2 put the work back to 60.
 
 ## Catching these before players do
 

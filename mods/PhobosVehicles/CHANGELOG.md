@@ -4,6 +4,20 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.176.2] - 2026-12-28 - Draft
+
+Needs D'thorga Framework 0.914.2, which sets the rate itself (docs/development/vehicle-drill-rig.md). The words are agent-authored. No setting is added, removed or given a new
+default.
+
+### Fixed
+
+- **The Kelly drill rig's deepchem head gives its real rate.** With Vanilla Chemfuel Expanded, its description said a pumpjack's rate at best; the rig raises deepchem
+  at ten times that.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.176.1] - 2026-12-24 - Draft
 
 Needs D'thorga Framework 0.882.0. The owner's pick of 24 Dec 2026 for the button of the Osprey's nose gun (docs/development/aircraft-attack-runs.md, "The nose gun"), in place of the stand-in. No setting is added, removed or given a new default.

@@ -25,8 +25,10 @@ public class CompProperties_PhobosDrillRig : CompProperties_PhobosRigWork
     public float unlitFactor = 0.8f;
     /// <summary>Deep resources that are piped and never come up as items (owner, 9 Nov 2026): skipped until a head is fitted, then raised into the buffer.</summary>
     public List<ThingDef> pipedResources = new();
-    /// <summary>The work to raise one unit of a piped resource: a tenth of the deepchem pumpjack's 60 ticks a unit (the owner's order of magnitude, 9 Nov 2026).</summary>
-    public float pipedWorkPerUnit = 6f;
+    /// <summary>The work to raise one unit of a piped resource: the deepchem pumpjack's own 60 ticks a unit. <c>Phobos_DrillRate</c> (10 on the bare rig)
+    /// already multiplies the work, so that alone makes the rig ten times a pumpjack (the owner's order of magnitude, 9 Nov 2026). It was 6 from Framework
+    /// 0.49.1 to 0.914.1, which counted the ten twice.</summary>
+    public float pipedWorkPerUnit = 60f;
     /// <summary>How far from the hole, in cells, a storage building may stand and still be filled straight from the rig (Framework 0.126.0,
     /// UH3). Authored: a short chute from the rig's shaker, enough for a hopper or a bulk bunker set beside the rig.</summary>
     public float storageReach = 3f;

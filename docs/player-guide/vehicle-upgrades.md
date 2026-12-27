@@ -37,7 +37,7 @@ other mods' aircraft. [Back to working vehicles](working-vehicles.md).
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/DrillRig/Upgrades/TallMast.png" width="48" alt=""> | **Tall mast** | The string can be walked further from the hole, from about 2.6 cells to about 3.6, at some cost in stability |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/DrillRig/Upgrades/ElectricPowerPack.png" width="48" alt=""> | **Electric power pack** | Beside a powered grid the rig drills on the grid with its engine off, burning no fuel |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/DrillRig/Upgrades/WorkLights.png" width="48" alt=""> | **Work lights** | Without them, drilling at night goes at 80% of the rate |
-| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/DrillRig/Upgrades/DeepchemHead.png" width="48" alt=""> | **Deepchem head** (with Vanilla Chemfuel Expanded) | A sealed head and a small tank |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/DrillRig/Upgrades/DeepchemHead.png" width="48" alt=""> | **Deepchem head** (with Vanilla Chemfuel Expanded) | The rig raises deepchem into a 300-unit buffer at ten times a pumpjack's rate |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/DrillRig/Upgrades/WellDrillingKit.png" width="48" alt=""> | **Oil well kit** (with Rimefeller) | Set up over oil with steel in its cargo, the rig sinks a well as a derrick would, and leaves the well head behind for a derrick to pump |
 
 ## Talus tipper truck

@@ -4,8 +4,8 @@
 its engine, instead of the 0.6 rate; and the engine is 300 kW against 20 tonnes, the real road figure, not the model's 600.
 
 **As rebalanced, 9 Nov 2026 (Framework 0.49.1, owner's rule: an order of magnitude over what a vehicle copies unless it feels like cheating):** the bare rig
-drills at 10x a deep drill (`Phobos_DrillRate` 10), the diamond bit 20x, the hammer 18x on ore and 30x on stone (owner's choice of 10 and 20); the deepchem head at a
-tenth of the pumpjack's 60 ticks a unit; **the insect odds scale with the rate**, so the risk per portion of ore is the game's and a faster rig only meets the hives
+drills at 10x a deep drill (`Phobos_DrillRate` 10), the diamond bit 20x, the hammer 18x on ore and 30x on stone (owner's choice of 10 and 20); the deepchem head at ten
+times a pumpjack's rate, from that same 10x (Framework 0.914.2; until then the work per unit was cut to a tenth as well, so it ran at about 100x); **the insect odds scale with the rate**, so the risk per portion of ore is the game's and a faster rig only meets the hives
 sooner (owner's choice; `DrillRule.InsectMtbDays`). The oil well kit is the exception, unchanged: Rimefeller's 150 steel at 2,000 ticks (about 5 days) and 300 at 3,000
 (about 15) are what the owner finds right. **Against the automated drill platform** on the owner's list (VFE Factory with Kim's processes: 45 steel every 19,120 ticks,
 about 142 a day, from nothing, forever, unattended): the rig at 10x gives about 2,700 steel a day from a found lump of 6,000 to 9,000 with a colonist, so the lump is

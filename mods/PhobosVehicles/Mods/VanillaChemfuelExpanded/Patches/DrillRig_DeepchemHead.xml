@@ -8,7 +8,7 @@
         <key>DeepchemHead</key>
         <label>Deepchem head</label>
         <displayLabel>true</displayLabel>
-        <description>A sealed head and a small tank. The rig can raise deepchem, at the rate of a pumpjack at best, into a 300-unit buffer that a tanker parked beside it can load from, or that runs into a pipe laid to it.</description>
+        <description>A sealed head and a small tank. The rig raises deepchem into a 300-unit buffer at ten times a pumpjack's rate. A tanker parked beside it can load from the buffer, or it runs into a pipe laid to the rig.</description>
         <icon>Phobos/Vehicles/DrillRig/Upgrades/DeepchemHead</icon>
         <work>2500</work>
         <gridCoordinate>(7, 12)</gridCoordinate>

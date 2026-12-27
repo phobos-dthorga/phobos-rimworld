@@ -1486,7 +1486,7 @@ Every field of [the shared rig fields](#shared-fields-of-the-set-up-rigs), and:
 | `electricWatts` | Watts drawn from the grid with the electric drill fitted (300, authored). |
 | `unlitFactor` | Work rate in the dark with no work lights fitted (0.8). |
 | `pipedResources` | Deep resources that are piped, never items: skipped until a head is fitted, then raised into the buffer (empty). |
-| `pipedWorkPerUnit` | Work to raise one unit of a piped resource (6, a tenth of the deepchem pumpjack's). |
+| `pipedWorkPerUnit` | Work to raise one unit of a piped resource (60, the deepchem pumpjack's ticks a unit). `Phobos_DrillRate` multiplies the work. |
 | `storageReach` | How far from the hole, in cells, a storage building may stand and be filled straight from the rig (3, authored). |
 | `bufferOutlets` | Where the buffer can empty itself, besides a tanker drawing from it (empty). |
 | `sideJobs` | Other work at the hole, offered by tie-ins, tried when no ore is in reach (empty). |

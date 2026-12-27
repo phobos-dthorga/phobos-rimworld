@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.914.2] - 2026-12-28 - Draft
+
+A fault read from code on 28 Dec 2026, not seen in play: 0.49.1 counted the drill rig's ten times twice. The owner's choice the same day, by card: ten times, as
+designed (docs/development/vehicle-drill-rig.md). No setting is added, removed or given a new default.
+
+### Fixed
+
+- **The drill rig raises deepchem at ten times a pumpjack's rate, as its guide says.** It ran at about a hundred times and filled its 300-unit buffer in seconds. A
+  diamond bit now makes it twenty times. Ore, stone and oil wells are unchanged.
+
+### For modders
+
+- **pipedWorkPerUnit now defaults to 60, not 6**: the drilling rate multiplies the work, so a rig at 10 raises a unit every 6 ticks. A rig of your own that sets the
+  field keeps its rate.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.914.1] - 2026-12-28 - Draft
 
 Two small faults read from code on 27 Dec 2026 and not seen in play: rows SV38 and SV24 of docs/development/altered-carbon-tie-ins.md. The words are

@@ -60,8 +60,6 @@ Labels: **[O]** the owner's word, **[A]** an agent's default, for the owner to r
 - **The lagged tank keeps three rows** [A]: fuel, paste and water each gain something different from it.
 - **Fourteen rows have no picture**: eight extra guns, the third shower and the wash-up basin show another mod's picture in the game, and
   four aircraft fittings have no icon there either (FG9).
-- **The deepchem head shows its first sentence** [A]: the second still gives the rate it had before 9 Nov 2026. Pick it once the
-  description is put right.
 
 ## The radio page, built 28 Dec 2026
 
