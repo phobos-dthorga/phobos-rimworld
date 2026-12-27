@@ -181,7 +181,8 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
   `config/update-check.json`, which check-targets.py reads too.
 - **A row added to `docs/development/temporary-patches.md` gets its line in `config/temporary-patches.json`** (the members its
   fault lives in) or under its `notWatched` with the reason, in the same change; `tests/test_temporary_patches_list.py` holds
-  them together.
+  them together. **A row the check calls `not-found` was never compared** (kit 1.337.0): correct its `mod` from the names it gives,
+  or add the mod's `packageId`, which outlasts a renamed mod.
 - **Answer which mods patch a method with `python scripts/query-patches.py`** (owner, 8 Nov 2026), before decompiling a mod to
   look for patches, and before adding a patch of ours, to see who else is there.
 
