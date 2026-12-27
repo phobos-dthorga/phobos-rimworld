@@ -1,0 +1,49 @@
+{
+  "target": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/DeckPlatingLarge.png",
+  "source": "assets/phobos-submarines/generated/floor-deck-plating/floor-deck-plating-2.png",
+  "source_sha256": "a855099b7313b5de0a891e541205b1f9c40cc182fed64752f19a950bd57c4bb3",
+  "target_sha256": "a855099b7313b5de0a891e541205b1f9c40cc182fed64752f19a950bd57c4bb3",
+  "size": [
+    1024,
+    1024
+  ],
+  "date": "2026-12-27T17:04:37",
+  "tool": "draw_patterns.py: drawn from its description, seamless by construction",
+  "description": {
+    "kind": "tread",
+    "tile": [
+      1024,
+      1024
+    ],
+    "pitch": 8,
+    "bar": [
+      5.5,
+      2
+    ],
+    "seam": 1,
+    "edge": 0.75,
+    "rivet": 1.25,
+    "vary": 3,
+    "seed": 1,
+    "from": {
+      "picture": "hull-structure/hull-structure-1.png",
+      "box": [
+        570,
+        565,
+        965,
+        965
+      ]
+    },
+    "colours": {
+      "plate": 50,
+      "bar": 92,
+      "shade": 10,
+      "light": 86,
+      "seam": 0
+    },
+    "plate": [
+      128,
+      128
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "target": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/RubberMatBroad.png",
+  "source": "assets/phobos-submarines/generated/floor-rubber-mat/floor-rubber-mat-3.png",
+  "source_sha256": "db7a58714cbbfbdceb12b95e7099b8d836b5783032e1c265a028a8d7b243c2fa",
+  "target_sha256": "db7a58714cbbfbdceb12b95e7099b8d836b5783032e1c265a028a8d7b243c2fa",
+  "size": [
+    1024,
+    1024
+  ],
+  "date": "2026-12-27T17:04:37",
+  "tool": "draw_patterns.py: drawn from its description, seamless by construction",
+  "description": {
+    "kind": "stripes",
+    "tile": [
+      1024,
+      1024
+    ],
+    "pitch": 8,
+    "raised": 5,
+    "edge": 0.75,
+    "grain": 1,
+    "seed": 1,
+    "from": {
+      "picture": "hull-floors/hull-floors-1.png",
+      "box": [
+        50,
+        180,
+        690,
+        825
+      ],
+      "runs": "down"
+    },
+    "colours": {
+      "raised": 75,
+      "groove": 8,
+      "light": 97,
+      "shade": 45
+    }
+  }
+}

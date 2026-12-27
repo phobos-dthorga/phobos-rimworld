@@ -4,6 +4,27 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.28.0] - 2026-12-27 - Draft
+
+Her floors drawn as repeating patterns (slice pt-s2.2 and slice pt-s5; docs/development/drawn-patterns.md, PT4 to PT6 and PT9): every try the owner picked on 27 Dec
+2026 for her plating, mat and wood deck, and her plant room's plating to match by their answer to card pt-plant-room. Drawn by script, with colours and grain from
+AI-generated pictures of ours. What the two extra platings cost, and the words, are agent-authored. No setting is new or changed.
+
+### Added
+
+- **More floors for the strategic submarine.** Broad-ribbed rubber mat, wood deck in long boards, and steel plating in large or long plates, beside the mat and
+  wood deck she had. The platings cost 2 steel a tile and look different only.
+
+### Changed
+
+- **Her floors have new pictures**, in her main deck and her plant room, that lay edge to edge with no seams.
+- **All her floors share one button** in the Floors menu: right-click it to choose.
+- **One of her floors can be laid straight over another**, with nothing taken up first.
+
+### Save compatibility
+
+- Safe to add. Floors already laid keep their place and take the new pictures.
+
 ## [0.27.0] - 2026-12-24 - Draft
 
 An upgrade that quietens her machines, now that they are heard (slice sub-s7.3; docs/development/strategic-submarine-hull.md, SH24; the owner's answer to card

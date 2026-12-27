@@ -66,7 +66,9 @@
             "assets/records/PhobosSubmarines/",
             "assets/phobos-submarines/requests/",
             "mods/PhobosSubmarines/CHANGELOG.md"
-          ]
+          ],
+          "tests": ["3158"],
+          "built": [{"mod": "PhobosSubmarines", "version": "0.28.0"}]
         }
       ]
     },
@@ -84,6 +86,17 @@
       "rows": [
         "PT8"
       ]
+    },
+    {
+      "id": "pt-s5",
+      "name": "Her plant room's deck plating drawn to match her main deck's, in its own colours",
+      "state": "firm",
+      "go": {"date": "2026-12-27", "words": "I've answered/chosen all of the questions/picks in Companion so please do what you can to process them here and handoff the rest to the appropriate sessions (with their answer to card pt-plant-room, Yes, matching the main deck)"},
+      "after": ["pt-s2"],
+      "rows": ["PT9"],
+      "touches": ["assets/phobos-submarines/requests/", "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/PlantRoom/"],
+      "tests": ["3158"],
+      "built": [{"mod": "PhobosSubmarines", "version": "0.28.0"}]
     }
   ]
 }

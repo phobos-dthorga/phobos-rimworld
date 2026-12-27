@@ -462,7 +462,7 @@ yard's grade and her upgrades more; **61.5 dB** is added to turn a figure in air
 - **Rafted machinery** is her third upgrade and her sister's: +10 dB, 400 steel, 6 industrial components, 6,000 work [A].
 - **Rigging for quiet now reaches her rooms.** Its button promised that the loud machines aboard stop, but no host had told her rooms so (SF7, SP17). Machines with a
   `quietRank` in her open rooms stop with the order, and in a room that opens later. **Only our desktop computer and server rack have one today** [C], and neither has a noise figure, so the order
-  makes no difference to her machines' sum yet. **Her generators and a printing press run on**; card `sub-quiet-plant` asks whether they should stop.
+  makes no difference to her machines' sum yet. **Her generators and a printing press run on** until slice `sub-s14`: the owner chose that they stop too, unless her charge is low (card `sub-quiet-plant`, 27 Dec 2026).
 - **Told to the player**: her window sets her machines against her own way through the water (in Plain mode, in words), and her caravan line says when most of what is
   heard is her machines.
 - **Risk and settings**: none. It makes her easier to hear, never worse than her own noise at speed, and loses nothing. No setting is new.
@@ -575,8 +575,9 @@ her figures and keeps her plan; industrial factions with a coast sail her ([Part
   deck plating is tiled at about 64 pixels a cell [I: terrain has no UVs in code, so the scale is read from the shader's world tiling].
   **Pieces already laid keep their old pieces**; a plan laid again lays the new ones.
 - **Her two other floors** (`hull-floors`, D'thorga Submarines 0.7.2): the owner chose one from each try (19 Dec 2026, in session: "Use Try
-  2's Wooden Deck and Try 1's Rubber Mat"). `scripts/art/hull_floors.py` cuts each, trims the faint edge line the generator drew round each
-  tile, blends it across its own edges so it lays without a seam, and lays it as her deck plating is. Both masters go to `art-masters`.
+  2's Wooden Deck and Try 1's Rubber Mat"). `scripts/art/hull_floors.py` cut each, trimmed the faint edge line the generator drew round each
+  tile, blended it across its own edges so it laid without a seam, and laid it as her deck plating was. Both masters are on `art-masters`.
+  **Since D'thorga Submarines 0.28.0 all her floors are drawn as patterns** ([drawn patterns](drawn-patterns.md)), four more layouts among them.
 
 | Picture | Request | Its size [A] | Card first |
 | --- | --- | --- | --- |

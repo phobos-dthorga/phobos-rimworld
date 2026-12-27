@@ -387,6 +387,24 @@
         "docs/development/in-game-test-pass.md",
         "src/"
       ]
+    },
+    {
+      "id": "ta-s11",
+      "name": "Wording alone no longer keeps a row from being accepted as seen often: it is kept as what is left, last under Yours to look at",
+      "state": "firm",
+      "go": {"date": "2026-12-27", "words": "please do what you can to process them here and handoff the rest to the appropriate sessions (with their answer to card ta-often-words, \"Accept them but for their words\")"},
+      "after": [
+        "ta-s5"
+      ],
+      "rows": [
+        "TA2",
+        "TA6"
+      ],
+      "touches": [
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/testpass_accept.py"},
+        {"repository": "phobos-companion", "path": "src/lib/tests/"},
+        "docs/development/in-game-test-pass.md"
+      ]
     }
   ]
 }

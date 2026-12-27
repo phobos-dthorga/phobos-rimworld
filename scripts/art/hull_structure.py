@@ -15,9 +15,9 @@ Each try's sheet is cut as cut_sheet.py cuts it (art_plan.cut "ai": through the 
 - the bulkhead's atlas the same way from its piece (its bar turned upright first), with no curve;
 - the watertight door's mover: the door's left half on a clear right half, as the game draws two leaves, the second mirrored, sliding apart
   (Building_Door.DrawMovers), so a shut door shows the whole picture;
-- her deck plating as a terrain: the deck plate at 64 px a cell, 16 by 16 on one 1,024 px picture (the agent's reading [I] that the game draws
-  terrain at about 64 px a cell; the shader keeps its scale, so it is to be looked at in play);
 - the pieces themselves where a Def shows them whole: the hatch, and the menu icons.
+
+Her deck plating was built here until 27 Dec 2026; it is drawn as a repeating pattern now (draw_patterns.py), its colours from the same sheet.
 """
 import argparse
 import datetime as dt
@@ -48,15 +48,13 @@ CURVE_DARK = 165  # The curve's band, straps and rivets included, is darker than
 EDGE = 10  # The frame's width and a little more, left out where the curve's band is measured.
 GROUND = (40, 42, 46, 255)  # Under every wall cell: a wall covers the floor, so a clear pixel at a piece's edge would show black. The frame's own
 # near-black steel, so the frame reads on unchanged.
-TERRAIN_CELL = 64  # Pixels a cell of terrain, as the agent reads the game's floors [I].
-TERRAIN_CELLS = 16  # Cells across the terrain picture: 1,024 px.
 
 # What each try makes, and where. Corner is where the curved piece's arc is centred, as it was drawn.
 TRIES = {
     '1': {'corner': 'se', 'folder': OUT, 'why': "her main deck's structure: the owner's pick of 19 Dec 2026 (try 1)",
-          'make': ['wall', 'bulkhead', 'door', 'deck', 'hatch', 'icons']},
+          'make': ['wall', 'bulkhead', 'door', 'hatch', 'icons']},
     '2': {'corner': 'nw', 'folder': OUT + '/PlantRoom', 'why': "her plant room's structure: the other try, on the owner's note on the pick, "
-          '"Maybe the both of these will turn out useful too?"', 'make': ['wall', 'deck', 'hatch', 'icons']},
+          '"Maybe the both of these will turn out useful too?"', 'make': ['wall', 'hatch', 'icons']},
 }
 
 
@@ -190,14 +188,6 @@ def mover(door):
     return Image.fromarray(a)
 
 
-def terrain(plate):
-    """The deck plate at TERRAIN_CELL a cell, TERRAIN_CELLS by TERRAIN_CELLS, fully opaque."""
-    small = plate.convert('RGBa').resize((TERRAIN_CELL, TERRAIN_CELL), Image.LANCZOS).convert('RGBA')
-    ground = Image.new('RGBA', small.size, GROUND)
-    ground.alpha_composite(small)
-    return Image.fromarray(np.tile(np.asarray(ground), (TERRAIN_CELLS, TERRAIN_CELLS, 1)))
-
-
 def build(pick):
     """Every picture a try makes, as {relative path: (picture, how it was made)}."""
     plan = TRIES[pick]
@@ -213,8 +203,6 @@ def build(pick):
     if 'door' in plan['make']:
         made[f'{folder}/WatertightDoor_Mover.png'] = (mover(p['WatertightDoor']), "the door's left half, for the game's two sliding leaves")
         made[f'{folder}/WatertightDoor.png'] = (p['WatertightDoor'], 'the door piece whole, for its icon')
-    if 'deck' in plan['make']:
-        made[f'{folder}/DeckPlating.png'] = (terrain(p['DeckPlate']), f'the deck plate at {TERRAIN_CELL} px a cell, {TERRAIN_CELLS} by {TERRAIN_CELLS}')
     if 'hatch' in plan['make']:
         made[f'{folder}/Hatch.png'] = (p['Hatch'], 'the hatch piece whole')
     if 'icons' in plan['make']:

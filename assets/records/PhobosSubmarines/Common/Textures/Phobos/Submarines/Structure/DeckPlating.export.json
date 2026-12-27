@@ -1,12 +1,49 @@
 {
   "target": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/DeckPlating.png",
-  "source": "assets/phobos-submarines/generated/hull-structure/hull-structure-1.png",
-  "source_sha256": "f20eee92733cfceb8ad67a199fc0093615249acb1de1d2383715b10724d941a9",
-  "target_sha256": "732d3cef50989ea48c7fdfa97ae84f36a226bea4801d5f2517c87b7e34a28bda",
+  "source": "assets/phobos-submarines/generated/floor-deck-plating/floor-deck-plating-1.png",
+  "source_sha256": "a571c89ba45441908275b5c6d57795add3cb540c530aaadef0ffaafb7e3e15f0",
+  "target_sha256": "a571c89ba45441908275b5c6d57795add3cb540c530aaadef0ffaafb7e3e15f0",
   "size": [
     1024,
     1024
   ],
-  "date": "2026-12-19T20:58:24",
-  "tool": "hull_structure.py: the deck plate at 64 px a cell, 16 by 16"
+  "date": "2026-12-27T17:04:36",
+  "tool": "draw_patterns.py: drawn from its description, seamless by construction",
+  "description": {
+    "kind": "tread",
+    "tile": [
+      1024,
+      1024
+    ],
+    "pitch": 8,
+    "bar": [
+      5.5,
+      2
+    ],
+    "seam": 1,
+    "edge": 0.75,
+    "rivet": 1.25,
+    "vary": 3,
+    "seed": 1,
+    "from": {
+      "picture": "hull-structure/hull-structure-1.png",
+      "box": [
+        570,
+        565,
+        965,
+        965
+      ]
+    },
+    "colours": {
+      "plate": 50,
+      "bar": 92,
+      "shade": 10,
+      "light": 86,
+      "seam": 0
+    },
+    "plate": [
+      64,
+      64
+    ]
+  }
 }

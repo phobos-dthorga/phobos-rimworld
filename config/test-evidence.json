@@ -4997,6 +4997,7 @@
     "3155": {"claims": "2bfaa1cdcf", "read": "Factory output guard cut", "parts": {"the hopper fills to the last item while the rest waits": {"proof": "result", "evidence": [{"key": "factory.hopper-filled-rest-waits"}]}, "the mincer says its output hopper is too full, and the words go when the last is out": {"owner": "words"}, "the meat adds up to one corpse's": {"owner": "look"}}},
     "3156": {"claims": "6044e11102", "read": "Factory output guard cut", "parts": {"what the hopper holds stays there while the gun waits": {"proof": "result", "evidence": [{"key": "factory.full-hopper-left-alone"}]}, "nothing is thrown out beside it": {"owner": "look"}, "the bay says its output hopper is too full, and the words go": {"owner": "words"}, "the gun comes out once the steel is gone": {"owner": "look"}}},
     "3157": {"claims": "5c3dbaec8c", "read": "Factory output guard cut", "parts": {"the log says what was left goes on": {"owner": "words"}, "that much comes out and no more": {"owner": "look"}, "the mincer takes the next corpse": {"owner": "look"}}},
+    "3158": {"claims": "c4408401e0", "read": "Companion picks handoff", "parts": {"the plating shows no grid or seams, at a sensible size": {"owner": "look"}, "the two platings match at the plant room's door": {"owner": "look"}, "each of the six can be laid and looks as its name says": {"owner": "look"}, "none can be laid outside her": {"owner": "look"}}},
     "195": ["vehicles.upgrade-needs-research"],
     "197": ["aircraft.landed-refuel", "aircraft.landed-refuel-lift-off"],
     "198": {"parts": {

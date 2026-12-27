@@ -1,6 +1,6 @@
 # World lines: one kit for everything laid across the world map (22 Dec 2026)
 
-**Status:** all five slices are built. Slice 1 (Framework 0.849.0) is the crews' half of the kit, with a caravan's machines helping; slice 2 (0.853.0) is the rest of it, open to other modders; slice 3 (0.894.0) is fuel and water lines; slice 4 (0.895.0) is cables under the sea, for power and for calls. Slice 5 (0.896.0) has crews that fly and crews that fetch, and machines that help at places being built.
+**Status:** the first five slices are built. Slice 1 (Framework 0.849.0) is the crews' half of the kit, with a caravan's machines helping; slice 2 (0.853.0) is the rest of it, open to other modders; slice 3 (0.894.0) is fuel and water lines; slice 4 (0.895.0) is cables under the sea, for power and for calls. Slice 5 (0.896.0) has crews that fly and crews that fetch, and machines that help at places being built. **Next: slice 8, a cable hut** (its go is of 27 Dec 2026). Slices 6 and 7 are sketches.
 
 **Where it came from:** the owner, 22 Dec 2026, after an Osprey caravan laid a power line across the map by itself ("very surprised and happy"), asked for three things:
 
@@ -129,7 +129,7 @@ The owner's go is of 24 Dec 2026, for slices 3 to 5: "I want you to go through, 
 - **The power cable lies only in the sea.** It ends on a tile beside it, where a power line ends too, and what flows knows no difference. It is a second net beside the lines, saved apart, so an old save loads as it was.
 - **The telephone cable goes over land and sea alike.** A home or a town inland can have one with no second kind of line. It also works with no boats at all, over land.
 - **No storm wears either of them.** Only an enemy within 3 tiles brings one down, with the setting "Enemies cut power lines" on. There is no going over them.
-- **A home needs no building for a telephone cable**: its radio station is the end of it. A card asks whether it should have a hut of its own, `wl-cable-hut`.
+- **A home needs no building for a telephone cable**: its radio station is the end of it. **That changes with slice 8**: it gets a hut of its own [O, card `wl-cable-hut`, 27 Dec 2026].
 - **A call by cable is always the clearest**, costs the least goodwill, is never overheard and goes before every radio way. A hand-held talks to the station by radio first, so that call can still be overheard. No QSL card is earned: nobody was on the air.
 - **Data by cable goes at 64,000 bits a second**, one digital telephone channel. Mail, radar pictures and own post take it as they take wire.
 - **Nobody taps the power cable, and towns do not mind it.** It lies on the bed of the sea.
@@ -157,7 +157,7 @@ The owner's go is of 24 Dec 2026, for slices 3 to 5: "I want you to go through, 
 - **Who goes for more**: a vehicle that has a supply run to use, with nobody aboard and a working route kit, or with its own driver. First the empty ones, then those that only carry, then the roomiest. Never the only vehicle, one on a hitch, one with a run of its own planned, or the last builder's.
 - **What it carries stays with the crew**, and it goes only where the others have room for it.
 - **It brings the same share of every material**, and at least what the next tile takes (`FetchRule`). It waits a day at home to be loaded, then comes back to wherever the crew is by then, and joins it.
-- **It is on from the start**, with a button on the caravan to turn it off. A card asks whether that is right, `wl-fetch-first`.
+- **It is on from the start**, with a button on the caravan to turn it off. The owner keeps it so [O, card `wl-fetch-first`, 27 Dec 2026].
 - **At a place being built** a caravan's machines help its own people, who divide the work into 0.2 carrying, 0.3 digging and 0.5 raising. The materials are handed over there, so there is less to carry than along a line.
 
 **The four questions.** *Rare things:* a crew that flies to an island. *Side by side:* the caravan's text says who helps, and who is away. *Lasting traces:* none new. *Tie-ins:* the supply runs, the radio's reach for a truck with nobody aboard, and Signals and Society's radar sites.
@@ -182,9 +182,27 @@ The owner's answer of 24 Dec 2026 to the card `wl-far-well`: "Yes, for water and
 
 **To find out**: how the oil mods say which tile has oil, without opening a map there.
 
+## Slice 8, not built: a cable hut
+
+The owner's answer of 27 Dec 2026 to the card `wl-cable-hut` [O], against the agent's lean of leaving it at the station.
+
+| Row | What |
+| --- | --- |
+| **WL29** | **A telephone cable ends at a cable hut** [O]: a small building with power, which a raid can wreck and a crew can mend. It needs a picture of its own, made paid like any building. With the hut wrecked or dark, calls and data by that cable stop and go another way, and the station says why [A] |
+
+- **For the session that builds it** [A]: say what becomes of a cable laid before the hut existed. The lean: it goes on working, and only a new one asks for a hut, so no save loses a line it paid for.
+- A town's end needs none: its own exchange is not on a map.
+
 ## Choices made
 
 The owner answered all four cards on 22 Dec 2026: the machines' figures stay (WL6, WL7), aircraft fly when the whole caravan is aboard them (WL19), a fuel line carries chemfuel and water (WL13), and there is an undersea cable for power and one for calls (WL16). On 24 Dec 2026 they chose far wells for water and for oil (WL22 to WL28).
+
+On 27 Dec 2026 they answered two more. Every option offered is listed, the chosen one first:
+
+| Card | Chosen [O] | Not chosen |
+| --- | --- | --- |
+| `wl-cable-hut`: should a telephone cable end at a building of its own at home? | **Yes, a cable hut**: with power, wrecked by a raid, mended by a crew, a picture of its own | No, the station is enough (the lean) |
+| `wl-fetch-first`: should a crew that runs short send for more from the start? | **Yes, on from the start** (the lean), with **Send for more** to turn it off for a caravan | No, only when turned on |
 
 ## What a next game would need
 

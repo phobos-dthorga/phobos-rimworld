@@ -10,10 +10,10 @@
     Marks: # her wall, = a bulkhead, D a watertight door, T a tube, h helm and planes, b ballast panel, s sonar, o the plot, f fire control,
     g signals, W the switchboard, H her hatch to her berth, P the trunk to her plant room, . her free floor (the player's).
 
-    Pictures: her wall, bulkheads, doors, hatches and deck plating are the owner's pick of 19 Dec 2026 from the paid sheet hull-structure
-    (assets/phobos-submarines/requests/hull-paid.json), try 1 on her main deck and try 2 in her plant room, built into linked walls, a door's
-    leaves and a deck by scripts/art/hull_structure.py (Submarines 0.7.1). Her mat and wood deck are the owner's choice from hull-floors
-    (Submarines 0.7.2). Her stations, tubes and switchboard have no request yet: until then they borrow the game's own pictures by path, tinted (config/art-audit.json); nothing
+    Pictures: her wall, bulkheads, doors and hatches are the owner's pick of 19 Dec 2026 from the paid sheet hull-structure
+    (assets/phobos-submarines/requests/hull-paid.json), try 1 on her main deck and try 2 in her plant room, built into linked walls and a door's
+    leaves by scripts/art/hull_structure.py (Submarines 0.7.1). Her floors are drawn as repeating patterns, their colours from those sheets and
+    from hull-floors (scripts/art/draw_patterns.py, Submarines 0.28.0). Her stations, tubes and switchboard have no request yet: until then they borrow the game's own pictures by path, tinted (config/art-audit.json); nothing
     of the game's is shipped.
 
     These defNames are saved keys once a save holds her deck: never rename them.
@@ -46,7 +46,7 @@
     <uiOrder>2600</uiOrder>
   </TerrainDef>
 
-  <!-- Her plant room's deck plating: the same as her main deck's, in the other try's look. Laid by its plan only. -->
+  <!-- Her plant room's deck plating: laid out as her main deck's, in its own colours (card pt-plant-room). Laid by its plan only. -->
   <TerrainDef ParentName="FloorBase">
     <defName>PhobosSubmarines_PlantDeckPlating</defName>
     <label>plant room plating</label>
@@ -67,9 +67,13 @@
     <uiOrder>2603</uiOrder>
   </TerrainDef>
 
-  <!-- Her two other floors (SH11, card sh-free-floor: only floors of ours made for her), laid by the player over her plating only. Their
-       pictures are the owner's choice of 19 Dec 2026 from the paid sheet hull-floors: the rubber mat from try 1, the wood deck from try 2
-       (scripts/art/hull_floors.py). -->
+  <!-- Her other floors (SH11, card sh-free-floor: only floors of ours made for her), laid by the player over her plating only. Each layout is a
+       try the owner picked on 27 Dec 2026, every one to ship (docs/development/drawn-patterns.md, PT6). They share one button in the menu, and one
+       can be laid straight over another: each gives the deck's own affordance, and the game keeps her plating beneath. What the plating of larger and longer plates costs is the agent's figure [A]. -->
+  <DesignatorDropdownGroupDef>
+    <defName>PhobosSubmarines_HerFloors</defName>
+    <label>submarine floors</label>
+  </DesignatorDropdownGroupDef>
   <TerrainDef ParentName="FloorBase">
     <defName>PhobosSubmarines_RubberMat</defName>
     <label>rubber deck mat</label>
@@ -77,6 +81,9 @@
     <texturePath>Phobos/Submarines/Structure/RubberMat</texturePath>
     <renderPrecedence>255</renderPrecedence>
     <terrainAffordanceNeeded>PhobosSubmarines_HerDeck</terrainAffordanceNeeded>
+    <affordances>
+      <li>PhobosSubmarines_HerDeck</li>
+    </affordances>
     <statBases>
       <WorkToBuild>200</WorkToBuild>
       <Beauty>1</Beauty>
@@ -87,7 +94,31 @@
       <Chemfuel>2</Chemfuel>
     </costList>
     <constructEffect>ConstructDirt</constructEffect>
+    <designatorDropdown>PhobosSubmarines_HerFloors</designatorDropdown>
     <uiOrder>2601</uiOrder>
+  </TerrainDef>
+  <TerrainDef ParentName="FloorBase">
+    <defName>PhobosSubmarines_RubberMatBroad</defName>
+    <label>broad-ribbed rubber mat</label>
+    <description>Rubber matting with broad ribs for a submarine's deck: quieter underfoot and easier on the feet than bare plating. It can be laid only on her deck.</description>
+    <texturePath>Phobos/Submarines/Structure/RubberMatBroad</texturePath>
+    <renderPrecedence>257</renderPrecedence>
+    <terrainAffordanceNeeded>PhobosSubmarines_HerDeck</terrainAffordanceNeeded>
+    <affordances>
+      <li>PhobosSubmarines_HerDeck</li>
+    </affordances>
+    <statBases>
+      <WorkToBuild>200</WorkToBuild>
+      <Beauty>1</Beauty>
+      <Cleanliness>0.1</Cleanliness>
+      <Flammability>0.3</Flammability>
+    </statBases>
+    <costList>
+      <Chemfuel>2</Chemfuel>
+    </costList>
+    <constructEffect>ConstructDirt</constructEffect>
+    <designatorDropdown>PhobosSubmarines_HerFloors</designatorDropdown>
+    <uiOrder>2602</uiOrder>
   </TerrainDef>
 
   <TerrainDef ParentName="FloorBase">
@@ -97,6 +128,9 @@
     <texturePath>Phobos/Submarines/Structure/WoodDeck</texturePath>
     <renderPrecedence>256</renderPrecedence>
     <terrainAffordanceNeeded>PhobosSubmarines_HerDeck</terrainAffordanceNeeded>
+    <affordances>
+      <li>PhobosSubmarines_HerDeck</li>
+    </affordances>
     <statBases>
       <WorkToBuild>120</WorkToBuild>
       <Beauty>2</Beauty>
@@ -106,9 +140,76 @@
       <WoodLog>3</WoodLog>
     </costList>
     <constructEffect>ConstructWood</constructEffect>
-    <uiOrder>2602</uiOrder>
+    <designatorDropdown>PhobosSubmarines_HerFloors</designatorDropdown>
+    <uiOrder>2603</uiOrder>
   </TerrainDef>
 
+  <TerrainDef ParentName="FloorBase">
+    <defName>PhobosSubmarines_WoodDeckLong</defName>
+    <label>long-board wood deck</label>
+    <description>Varnished wooden decking in long boards for a submarine's mess and quarters, a little comfort far from home. It can be laid only on her deck.</description>
+    <texturePath>Phobos/Submarines/Structure/WoodDeckLong</texturePath>
+    <renderPrecedence>258</renderPrecedence>
+    <terrainAffordanceNeeded>PhobosSubmarines_HerDeck</terrainAffordanceNeeded>
+    <affordances>
+      <li>PhobosSubmarines_HerDeck</li>
+    </affordances>
+    <statBases>
+      <WorkToBuild>120</WorkToBuild>
+      <Beauty>2</Beauty>
+      <Flammability>0.22</Flammability>
+    </statBases>
+    <costList>
+      <WoodLog>3</WoodLog>
+    </costList>
+    <constructEffect>ConstructWood</constructEffect>
+    <designatorDropdown>PhobosSubmarines_HerFloors</designatorDropdown>
+    <uiOrder>2604</uiOrder>
+  </TerrainDef>
+  <TerrainDef ParentName="FloorBase">
+    <defName>PhobosSubmarines_DeckPlatingLarge</defName>
+    <label>large deck plating</label>
+    <description>Steel deck plating for a submarine in large plates, two tiles by two, with fewer seams than her own. It can be laid only on her deck.</description>
+    <texturePath>Phobos/Submarines/Structure/DeckPlatingLarge</texturePath>
+    <renderPrecedence>253</renderPrecedence>
+    <terrainAffordanceNeeded>PhobosSubmarines_HerDeck</terrainAffordanceNeeded>
+    <affordances>
+      <li>PhobosSubmarines_HerDeck</li>
+    </affordances>
+    <statBases>
+      <WorkToBuild>300</WorkToBuild>
+      <Beauty>0</Beauty>
+      <Cleanliness>0.2</Cleanliness>
+    </statBases>
+    <costList>
+      <Steel>2</Steel>
+    </costList>
+    <constructEffect>ConstructMetal</constructEffect>
+    <designatorDropdown>PhobosSubmarines_HerFloors</designatorDropdown>
+    <uiOrder>2605</uiOrder>
+  </TerrainDef>
+  <TerrainDef ParentName="FloorBase">
+    <defName>PhobosSubmarines_DeckPlatingLong</defName>
+    <label>long deck plating</label>
+    <description>Steel deck plating for a submarine in long plates, two tiles by one, laid like bricks. It can be laid only on her deck.</description>
+    <texturePath>Phobos/Submarines/Structure/DeckPlatingLong</texturePath>
+    <renderPrecedence>254</renderPrecedence>
+    <terrainAffordanceNeeded>PhobosSubmarines_HerDeck</terrainAffordanceNeeded>
+    <affordances>
+      <li>PhobosSubmarines_HerDeck</li>
+    </affordances>
+    <statBases>
+      <WorkToBuild>300</WorkToBuild>
+      <Beauty>0</Beauty>
+      <Cleanliness>0.2</Cleanliness>
+    </statBases>
+    <costList>
+      <Steel>2</Steel>
+    </costList>
+    <constructEffect>ConstructMetal</constructEffect>
+    <designatorDropdown>PhobosSubmarines_HerFloors</designatorDropdown>
+    <uiOrder>2606</uiOrder>
+  </TerrainDef>
   <!-- Her fixed pieces (SB13): part of her, never built, moved or taken down by the player. A piece can be broken and mended (SH13 to SH18). -->
   <ThingDef Name="PhobosSubmarines_FixedPieceBase" ParentName="BuildingBase" Abstract="True">
     <rotatable>true</rotatable>
@@ -467,7 +568,11 @@
     <floor>PhobosSubmarines_DeckPlating</floor>
     <floors>
       <li>PhobosSubmarines_RubberMat</li>
+      <li>PhobosSubmarines_RubberMatBroad</li>
       <li>PhobosSubmarines_WoodDeck</li>
+      <li>PhobosSubmarines_WoodDeckLong</li>
+      <li>PhobosSubmarines_DeckPlatingLarge</li>
+      <li>PhobosSubmarines_DeckPlatingLong</li>
     </floors>
     <rows>
           <li>#######################</li>
@@ -588,6 +693,7 @@
     <floor>PhobosSubmarines_PlantDeckPlating</floor>
     <floors>
       <li>PhobosSubmarines_RubberMat</li>
+      <li>PhobosSubmarines_RubberMatBroad</li>
     </floors>
     <rows>
           <li>###############</li>

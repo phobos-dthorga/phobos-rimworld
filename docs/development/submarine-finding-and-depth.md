@@ -1,12 +1,12 @@
 # Depth, being found and being hit: Part F of the strategic submarine (15 Dec 2026)
 
-**Status (24 Dec 2026):** **her machines are in the sums since Framework 0.899.0** (piece `sub-s7.3`, SH24), so every piece of slice `sub-s7` is built and only its recording (SF23) waits. **Built in Framework 0.729.0:** the depth ladder in data (SF1 to SF3), and finding any vessel by sums as a world
+**Status (24 Dec 2026):** **her machines are in the sums since Framework 0.899.0** (piece `sub-s7.3`, SH24), so slice `sub-s7` is built. Its recording (SF23) is taken once the strategic submarine is at sea with a listening array (the owner, 27 Dec 2026), and nothing waits on it. **Built in Framework 0.729.0:** the depth ladder in data (SF1 to SF3), and finding any vessel by sums as a world
 service (SF8, SF11, SF12, SF17), with the layer (SF4), the crew's own-noise estimate (SF14) and the dice gone from on-map spotting and a
 hunter's ping (SF9, SF10); SF22 is counted. **Built in Framework 0.731.0:** what a crew is told on a map (SF14's map side), speed by a slider on the map and the world map (SF5's slider), under the ice and loud moments (SF15, SF16, with SF21's ice setting), and the coasters as vessels and one picture of contacts (SF11's coasters, SF13, SF17's coasters; with Signals and Society 0.499.0). **Built in Framework 0.734.0, with her plant** ([its record](strategic-submarine-plant.md), SP13 to SP18): the reserve from real batteries
 as a hook a host registers, shedding, rising to charge and rig for quiet (SF5 to SF7), and the vehicle standard's line VS22 (SF24); until
 her rooms' host registers, a hull keeps its endurance stat. **Built in Framework 0.833.0, with Submarines 0.20.0:** being hit and
 its setting (SF18 to SF21, slice sub-s13; [what it became](#what-is-built)); her loss when the hull fails is the loss slice's
-([its record](strategic-submarine-loss.md)). The measurement (SF23) was answered "once the coasters are vessels" (card `sf-measure`, 16 Dec 2026), which they are since Framework 0.731.0: **the recording is due, and was asked of the owner on 16 Dec 2026**, after a save. [What is built](#what-is-built) says what each row became. The owner
+([its record](strategic-submarine-loss.md)). The measurement (SF23) was answered "once the coasters are vessels" (card `sf-measure`, 16 Dec 2026), which they are since Framework 0.731.0, and then "once your submarine is at sea" (card `sf-measure-when`, 27 Dec 2026). [What is built](#what-is-built) says what each row became. The owner
 opened the strategic submarine for building toward feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod
 as feature-complete as soon as possible"). It is Part F (SB38 to SB42) of [the strategic submarine](strategic-submarine.md) and two of
 its slices: **"Depth as a ladder; the reserve from real batteries"** and **"Finding a vessel by sums; one picture of contacts"**. Rows
@@ -271,8 +271,8 @@ Rows not built are each a card in `config/decisions.json` (16 Dec 2026), with ev
 | Card | Rows | Question | Options | The agent's lean |
 | --- | --- | --- | --- | --- |
 | `sf-measure` | SF23 | Measure the finding service's hour on your world with a recording (asked first, after a save)? | Once the coasters are vessels; now; not needed (under a hundred sums an hour) | **Once the coasters are vessels**: until then there are almost no vessels to sum. **The owner's answer, 16 Dec 2026: the same**; the coasters are vessels since Framework 0.731.0, so the recording is asked now |
-| `sf-measure-when` (24 Dec 2026) | SF23 | When should the finding recording be taken? | Once she sails with a listening array; as soon as a coaster and a listener are at sea; drop it | **Once she sails**: in the newest save (PG9) no ship, boat or listener is at sea, so the hourly look ends at its first check and a recording would measure nothing |
-| `sub-quiet-plant` (24 Dec 2026) | SF7, SH24 | Should rigging for quiet also stop her generators and presses? | Yes, unless her charge is low; yes, always; no | **Yes, unless her charge is low**: they are the loudest things aboard, only computers stop today, and SF7 says her plant is held low; a flat battery must not follow from it |
+| `sf-measure-when` (24 Dec 2026) | SF23 | When should the finding recording be taken? | Once she sails with a listening array; as soon as a coaster and a listener are at sea; drop it | **Once she sails**: in the newest save (PG9) no ship, boat or listener is at sea, so the hourly look ends at its first check and a recording would measure nothing. **The owner's answer, 27 Dec 2026: the same.** A session asks first, after a save; nothing waits on it |
+| `sub-quiet-plant` (24 Dec 2026) | SF7, SH24 | Should rigging for quiet also stop her generators and presses? | Yes, unless her charge is low; yes, always; no | **Yes, unless her charge is low**: they are the loudest things aboard, only computers stop today, and SF7 says her plant is held low; a flat battery must not follow from it. **The owner's answer, 27 Dec 2026: the same**: slice `sub-s14` |
 
 
 ## The cards
@@ -330,7 +330,7 @@ offered is kept here.
 | # | What |
 | --- | --- |
 | SF22 | **Done** 16 Dec 2026: [the owner's sea by depth](#what-is-built). The kit's terrain report leaves water out; a sea section there would answer it for any save |
-| SF23 | Measure the finding service's hour on the owner's world, with the coasters (cards `sf-measure`, `sf-measure-when`). In PG9 nothing is at sea, so there is nothing to measure yet |
+| SF23 | Measure the finding service's hour on the owner's world, with the coasters (cards `sf-measure`, `sf-measure-when`). Taken once she is at sea with a listening array [O, 27 Dec 2026]; ask first, after a save |
 
 ## Sources
 

@@ -1,6 +1,6 @@
 # DeckPlating
 
-Made with OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image): **AI-generated**. The strategic submarine's structure inside: wall straight and curved, bulkhead, watertight door, deck plate, hatch (one cell each), try 1: her main deck's structure: the owner's pick of 19 Dec 2026 (try 1). The request is `assets/phobos-submarines/requests/hull-paid.json`. Its references were our own approved art, for style only; no game or other author's art was uploaded or used. Cut by `scripts/art/cut_sheet.py` through the background AI's masks, then the deck plate at 64 px a cell, 16 by 16 by `scripts/art/hull_structure.py`. The master and its record go to the `art-masters` branch.
+Drawn by script from a pattern description; its colours are taken from `hull-structure-1`, a picture of ours. That one was made with OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image): **AI-generated**. The strategic submarine's deck plating, drawn as a repeating pattern. Picked by the owner on the Picks page (try 1: One plate to a cell, as it ships now). The request, with the description, is `assets/phobos-submarines/requests/floor-patterns.json`. No game or other author's art was used. Drawn by `scripts/art/draw_patterns.py` with phobos-modkit's `patterns`, which draws the same picture from the same description, so no original of it is archived.
 
-- Master: `hull-structure-1`, SHA-256 `f20eee92733cfceb8ad67a199fc0093615249acb1de1d2383715b10724d941a9`
-- `DeckPlating.png`: SHA-256 `732d3cef50989ea48c7fdfa97ae84f36a226bea4801d5f2517c87b7e34a28bda` (see its export.json)
+- Colours from: `hull-structure-1`, SHA-256 `f20eee92733cfceb8ad67a199fc0093615249acb1de1d2383715b10724d941a9`, on the `art-masters` branch
+- `DeckPlating.png`: SHA-256 `a571c89ba45441908275b5c6d57795add3cb540c530aaadef0ffaafb7e3e15f0` (see its export.json)

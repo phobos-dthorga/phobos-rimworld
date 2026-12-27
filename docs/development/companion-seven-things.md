@@ -3,8 +3,8 @@
 **Status (27 Dec 2026):** `cg-s1` to `cg-s5` are built: Look again, the panel, IDs and links, copies and packing, Settings in play
 (D'thorga Companion 0.217.0 to 0.221.0, phobos-modkit 1.335.0 and 1.336.0). `cg-s6`, `cg-s8` and `cg-s9` have the owner's go
 (23 Dec 2026, by card: "Everything, in order"; the last two read as their go by the agent [A]) and are not built; `cg-s7` (editing
-values) is a sketch with no go. Three small cards wait in phobos-companion (`cg-left-behind`, `cg-settings-next-game`,
-`cg-small-files`). Rows CG1 to CG42, list `config/designs/cg.json`. This record is updated by each
+values) is a sketch with no go. The three small cards were answered on 27 Dec 2026 ([the answers](#three-more-answers-27-dec-2026)).
+Rows CG1 to CG42, list `config/designs/cg.json`. This record is updated by each
 session that builds a piece.
 
 This is about **D'thorga Companion and its tool kit**: the Mod list page, the panel on the right, other authors' mod settings,
@@ -436,7 +436,7 @@ Companion, the same evening)
 
   - **What it says for `cg-s8`** [A]: good for the plain save copies and the indexes, with `xpress16k`, whose speed matters more than
     `lzx`'s last quarter. Many small files gain only half and take long: 500 took 5 to 12 seconds, so 50,366 decompiled files would
-    take many minutes for a small gain, and are better left.
+    take many minutes for a small gain, and are better left. **The owner agreed** [O, card `cg-small-files`, 27 Dec 2026]: only the big files.
 - **CG22. Companion's part**: the pin; Safe copies and Clean up show packed and plain sizes; the Mods page's backups read from
   the store; `README.md:72` and the release audit corrected to Python 3.14; `docs/later.md:145` ("Saves backup") closed.
 
@@ -670,6 +670,16 @@ repository: `python -m phobos_modkit design-progress handoff cg-sN --root ../../
 9. **Finish**: the gate, a commit of named paths, a push, the slice marked built in `config/designs/cg.json` as the handoff
    says, any GitHub release its repository's release document asks for, and your claims released. A question for the owner
    becomes a card in `config/decisions.json` with your lean; carry on with what does not depend on it.
+
+## Three more answers (27 Dec 2026)
+
+Asked in phobos-companion on 24 Dec 2026, each answered as the agent leaned [O]. The chosen option first.
+
+| Card | Chosen | Not chosen |
+| --- | --- | --- |
+| `cg-small-files`: which files `cg-s8` keeps small | **Only the big files**: save copies and the indexes | The small ones too, some 50,000 decompiled files |
+| `cg-left-behind`: settings files of mods no longer here | **Only list them**, as built in `cg-s4` | Put one away, on a press and a yes; a group in Clean up |
+| `cg-settings-next-game`: the next game for Settings in play | **None for now** | Project Zomboid; Ostranauts; Kenshi |
 
 ## The cards still open
 

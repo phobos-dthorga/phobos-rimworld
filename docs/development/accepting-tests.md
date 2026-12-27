@@ -121,7 +121,7 @@ look". It leaves the main list and joins the looks (TA6).
 
 1. It reaches the seen-often bar: 10 notes, on 3 days, from 2 saves or things, with every part seen.
 2. No fault stands against it: no order rule broken, no save check's finding, no `must` missed and no error of ours from its code.
-3. **It asks for no look, sound or wording.** Until a session has read its claims, the kit goes by a word search, and a row with such a
+3. **It asks for no look, sound or wording** (from slice `ta-s11`, wording no longer counts: card 8 below). Until a session has read its claims, the kit goes by a word search, and a row with such a
    word waits to be read. That search finds one in 114 of the 402 rows seen often, so **about 288 could be accepted on the first
    day** [C, a rough search].
 
@@ -400,7 +400,7 @@ notes, play, and one card. All counts are from the owner's own notes that day [C
 - **`ta-s4.3`: the 270 other rows seen often** now have claims, about 2,030 of them. 917 still have nothing that shows them, and only 4 rest on a
   figure that must hold: proof stays as dear as [the first measure](#as-built-ta-s41-and-ta-s42-and-the-measure) said.
 - **Reading made the shorter list longer again.** Accepted as seen often fell from 326 rows to 130, and 98 of those that left did so because reading found
-  a claim about wording alone. That is the rule working as written, but it may ask too much of the owner: card `ta-often-words` asks.
+  a claim about wording alone. That is the rule working as written, and the owner has since changed it: **wording alone no longer holds a row back** (card `ta-often-words`, slice `ta-s11`).
 - **`ta-s10`: 23 of the 31 rows have their note**, read back from the game. They need play, then the measure: how many are proven.
 - **None of these claims has had its second reader**, so none can be proven yet. The session that wrote them does not check them. **12 rows lack
   only that reader and then the owner's look**: 434, 727, 1189, 1226, 1329, 1742, 1858, 1919, 1933, 2064, 2240 and 2714.
@@ -472,6 +472,16 @@ flowchart LR
 **Risk to a colony: none** [A]; notes are written behind the present setting. **The real risk is a false acceptance**: a claim missed
 when a row was read, a figure that cannot fail, or a row seen often that never did what it says. TA7 is there for that, and will not catch everything.
 
+Asked on the Decisions page on 24 Dec 2026, answered 27 Dec 2026 [O]:
+
+8. **98 rows ran many times with no fault and still ask only whether some wording is right. Should they stay on your list?** (`ta-often-words`)
+   - **Chosen: Accept them but for their words** (the lean). They leave the list as seen often. Their wording waits under Yours to look at, last.
+   - Keep them waiting: none is accepted until its wording is read.
+   - Let the words check judge wording, so only looks and sounds stay the owner's.
+
+   **Slice `ta-s11` builds it.** What is asked of a row changes in one place, the kit's `testpass_accept.py`: a claim of wording no longer
+   stops "seen often", and is kept as what is left, as proof already keeps a look. A look, a sound or a feel still stops it [A].
+
 ## Slices
 
 | Slice | What | Waits for |
@@ -485,6 +495,7 @@ when a row was read, a figure that cannot fail, or a row seen often that never d
 | `ta-s7` | The sheet of looks, a sketch | `ta-s5`; game runs' pictures |
 | `ta-s8` | Overnight runs that prove rows (GR8), a sketch | `ta-s2`, `ta-s3` |
 | `ta-s9` | The 1,595 rows seen seldom or never yet, a sketch | What `ta-s4` teaches |
+| `ta-s11` | Wording alone no longer keeps a row from being accepted as seen often; it waits last under Yours to look at (TA2, card `ta-often-words`) | Nothing: its go is of 27 Dec 2026 |
 | `ta-s10` | The one missing note for each row a single note short, read back from the game; then stop and measure ([the rows](#as-built-ta-s41-and-ta-s42-and-the-measure)) | Its notes are built; the measure waits for play |
 
 `ta-s10`'s notes now wait for play and a second reader: how many of its rows are then proven shows whether proof is worth its cost.

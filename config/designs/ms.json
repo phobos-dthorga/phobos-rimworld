@@ -99,9 +99,9 @@
          "built": [{"mod": "PhobosFarming", "version": "0.23.0"}, {"mod": "PhobosRadioFramework", "version": "0.557.0"}]},
         {"id": "ms-s8.2", "name": "A line transformer's oil warms by its load", "tests": ["3136"],
          "built": [{"mod": "PhobosFramework", "version": "0.900.0"}]},
-        {"id": "ms-s8.3", "name": "Medical's oxygen machines, once the card is answered", "waits": ["the owner's answer to card ms-oxygen-filters"]},
-        {"id": "ms-s8.4", "name": "Radio amplifiers, jammers and transmitters, once the card is answered", "waits": ["the owner's answer to card ms-radio-heat"]},
-        {"id": "ms-s8.5", "name": "Radars, launchers, dishes and telescopes, only if the card asks for it", "waits": ["the owner's answer to card ms-turning-gear"]}
+        {"id": "ms-s8.3", "name": "Medical's oxygen machines, once the card is answered", "state": "dropped", "why": "the owner chose to leave them as they are (card ms-oxygen-filters, 27 Dec 2026)"},
+        {"id": "ms-s8.4", "name": "The heavy amplifier, the jammers and the ELF and VLF transmitters heat by the power they send; a hot one sends at lower power until it cools (card ms-radio-heat, Only the big ones, 27 Dec 2026)", "touches": ["src/PhobosRadio/Comps/", "mods/PhobosRadioFramework/Common/Defs/"]},
+        {"id": "ms-s8.5", "name": "Radars, launchers, dishes and telescopes, only if the card asks for it", "state": "dropped", "why": "the owner chose to leave them (card ms-turning-gear, 27 Dec 2026)"}
       ]
     },
     {

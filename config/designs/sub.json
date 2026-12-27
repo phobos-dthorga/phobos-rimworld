@@ -491,9 +491,6 @@
         "date": "2026-12-16",
         "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
       },
-      "waits": [
-        "the recording SF23 (card sf-measure), asked of the owner on 16 Dec 2026"
-      ],
       "rows": [
         "SB39-SB41",
         "SF4",
@@ -1167,6 +1164,21 @@
       "rows": [
         "SB54",
         "WM15-WM20"
+      ]
+    },
+    {
+      "id": "sub-s14",
+      "name": "Rig for quiet stops her generators and printing presses too, unless her charge is low: then the generators run on and she says so",
+      "touches": ["src/PhobosFramework/Machines/QuietOrders.cs", "src/PhobosFramework.Vehicles/Hulls/HullRooms.cs", "src/PhobosFramework.Vehicles/Systems/CompPhobosSubmersible.cs", "mods/PhobosRadioFramework/Common/Defs/", "record: docs/development/submarine-finding-and-depth.md"],
+      "state": "firm",
+      "go": {"date": "2026-12-27", "words": "please do what you can to process them here and handoff the rest to the appropriate sessions (with their answer to card sub-quiet-plant, \"Yes, unless her charge is low\")"},
+      "after": [
+        "sub-s7",
+        "sub-s9"
+      ],
+      "rows": [
+        "SF7",
+        "SH24"
       ]
     },
     {

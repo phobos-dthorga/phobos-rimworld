@@ -711,8 +711,8 @@ so the kinds cannot be parted. Figures are µs a tick, with the ms over the 60 s
 
 ### Step 5: the candidates (slice ms-s8, 24 Dec 2026)
 
-The owner's go [O, 24 Dec 2026]: "go through, ms-s6, towards, ms-s11 ... One after the other". **Four machines are built; the rest are cards**, since each changes
-a patient's care or the radio.
+The owner's go [O, 24 Dec 2026]: "go through, ms-s6, towards, ms-s11 ... One after the other". **Four machines are built, one piece is left (`ms-s8.4`), and the owner
+left the rest as they are** (27 Dec 2026, [the cards](#answered-on-the-decisions-page)).
 
 **What each would cost** [worked out from the recording of 24 Dec 2026, not measured one by one]: a look costs about 11 µs and comes every 250 ticks, so one machine
 costs about 0.044 µs a tick. Counted in the owner's save PG9.
@@ -721,11 +721,11 @@ costs about 0.044 µs a tick. Counted in the owner's save PG9.
 | --- | --- | --- | --- |
 | Pulp vat, stencil duplicator, rotary press | 4 vats | 0.2 | **Built** (Farming 0.23.0, Signals and Society 0.557.0): they wear by work |
 | Line transformers | 9 | 0.4 | **Built** (Framework 0.900.0): oil heat by load |
-| Oxygen concentrators | 26 | 1.1 | Cheap enough. Card `ms-oxygen-filters` |
-| Electrolyser, liquid oxygen store, ventilator, hyperbaric chamber, anaesthesia machine | Not counted | Under 0.5 for ten | The same card |
-| Radio amplifiers | 18 | 0.8 | Cheap enough. Card `ms-radio-heat` |
-| Jammers, ELF and VLF transmitters | 4 jammers | 0.2 | The same card |
-| Radars, launchers, silos, steered dishes, great telescopes | 4 radar consoles, 9 silos | 0.6 | Card `ms-turning-gear`; the lean is to leave them |
+| Oxygen concentrators | 26 | 1.1 | **Left as they are** [O, `ms-oxygen-filters`] |
+| Electrolyser, liquid oxygen store, ventilator, hyperbaric chamber, anaesthesia machine | Not counted | Under 0.5 for ten | The same answer |
+| Radio amplifiers | 18 | 0.8 | **Only the heavy one heats** [O, `ms-radio-heat`]: `ms-s8.4` |
+| Jammers, ELF and VLF transmitters | 4 jammers | 0.2 | **They heat** [O, the same card]: `ms-s8.4` |
+| Radars, launchers, silos, steered dishes, great telescopes | 4 radar consoles, 9 silos | 0.6 | **Left as they are** [O, `ms-turning-gear`] |
 
 - **Cost was never the obstacle**: every candidate together would add about 3 µs a tick, under a tenth of the 50 µs budget. What decides is whether a player gains by it.
 - **Each built machine has its own cost line** (`costKind`), so the next recording replaces these estimates.
@@ -935,6 +935,15 @@ Answered on the Decisions page, 19 Dec 2026, each the agent's lean (step 2's two
 | --- | --- | --- |
 | **The halls' radiator fan** (`ms-radiator-fan`) | Keep as built (35% harder cooling, 15 steel and 1 component; 30 and 2 for the large hall; no draw of its own) · Keep, with a small draw · Keep, stronger and dearer (about 60%, twice the cost) · Drop it | **Keep as built** |
 | **A hot room and a radioisotope generator** (`ms-rtg-hot-room`) | Yes, a little (a few per cent less in a hot room, more in a cold one, shown on the Machine tab) · No | **Yes, a little**: built in Framework 0.797.0 |
+
+Answered on the Decisions page, 27 Dec 2026, each the agent's lean (step 5's cards). The chosen option first.
+
+| Question | Options | Answer [O] |
+| --- | --- | --- |
+| **Filters in breathing machines** (`ms-oxygen-filters`) | Leave them as they are · Clogging only in use, giving a little less · A filter that only warns | **Leave them as they are** |
+| **Heat in transmitters** (`ms-radio-heat`) | Only the big ones: the heavy amplifier, the jammers and the ELF and VLF transmitters · All of them · None beyond the jammers' own | **Only the big ones**: long sending at full power gets hot, and a hot one sends at lower power until it cools. A cool room or shorter sending avoids it (`ms-s8.4`) |
+| **Turning gear** (`ms-turning-gear`) | Leave them · Worn gear turns slower and wants grease | **Leave them** |
+| **A line transformer's cut-out** (`ms-transformer-oil`) | Keep it: hot at about 30 degrees round it, off at about 40, never at 15,000 W or less · Off only at about 55 · Warn, never cut off | **Keep it** |
 
 ## What a next game would need
 

@@ -13,7 +13,6 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts' / 'art'))
 import draw_patterns  # noqa: E402
-import hull_structure  # noqa: E402
 import ship_picks  # noqa: E402
 
 FLOORS = ROOT / 'assets/phobos-submarines/requests/floor-patterns.json'
@@ -77,10 +76,20 @@ class DrawPatternsTests(unittest.TestCase):
         for entry in json.loads(FLOORS.read_text(encoding='utf-8')):
             with self.subTest(entry['name']):
                 plan = entry['art_plan']
-                self.assertEqual(plan['pixels'], hull_structure.TERRAIN_CELL * hull_structure.TERRAIN_CELLS)
+                self.assertEqual(plan['pixels'], draw_patterns.TERRAIN_CELL * draw_patterns.TERRAIN_CELLS)
                 self.assertEqual(ship_picks.cut_of(entry), draw_patterns.CUT)
                 self.assertEqual(sorted(plan['tries']), sorted(map(str, entry['seeds'])))
-                self.assertTrue((ROOT / plan['ships_as']).is_file())
+                for pick in plan['tries']:
+                    if pick in plan.get('ships_tries', {}) or pick == '1':
+                        self.assertTrue((ROOT / ship_picks.target_of(entry, pick)).is_file())
+
+    def test_a_floor_chosen_by_a_card_never_says_it_was_picked_on_the_picks_page(self):
+        self.entry['art_plan']['chosen_by'] = "The owner's answer to a card"
+        landed = self.root / 'Floor.png'
+        landed.write_bytes(b'floor')
+        text = draw_patterns.record_text(self.entry, 1, 'r.json', landed, landed, self.generated / 'boards/boards-1.png')
+        self.assertIn("The owner's answer to a card. The request", text)
+        self.assertNotIn('Picks page', text)
 
 
 if __name__ == '__main__':

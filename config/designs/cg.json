@@ -412,7 +412,7 @@
       "pieces": [
         {
           "id": "cg-s8.1",
-          "name": "The kit: a place is kept small by its file system's own compression where cg-s5.7's figures say it is worth it, by Windows' way on NTFS and by each Linux file system's own way, saying in words where there is none; the nightly run packs again what was rewritten; never a game's folder, a Workshop folder or a synced drive",
+          "name": "The kit: a place of large files (save copies and the indexes, never the many small decompiled files: card cg-small-files) is kept small by its file system's own compression where cg-s5.7's figures say it is worth it, by Windows' way on NTFS and by each Linux file system's own way, saying in words where there is none; the nightly run packs again what was rewritten; never a game's folder, a Workshop folder or a synced drive",
           "rows": ["CG21", "CG38", "CG39"],
           "touches": [
             {"repository": "phobos-modkit", "path": "python/phobos_modkit/file_compression.py"},

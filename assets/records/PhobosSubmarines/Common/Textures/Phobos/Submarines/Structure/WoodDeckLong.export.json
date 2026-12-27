@@ -1,0 +1,40 @@
+{
+  "target": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/WoodDeckLong.png",
+  "source": "assets/phobos-submarines/generated/floor-wood-deck/floor-wood-deck-3.png",
+  "source_sha256": "317e0e5d431fd77b6c5cfe9a858b6c0b957746c1e5e4d79e5d5fff513633eeb3",
+  "target_sha256": "317e0e5d431fd77b6c5cfe9a858b6c0b957746c1e5e4d79e5d5fff513633eeb3",
+  "size": [
+    1024,
+    1024
+  ],
+  "date": "2026-12-27T17:04:38",
+  "tool": "draw_patterns.py: drawn from its description, seamless by construction",
+  "description": {
+    "kind": "planks",
+    "tile": [
+      1024,
+      1024
+    ],
+    "width": 16,
+    "length": 256,
+    "seam": 1,
+    "edge": 0.75,
+    "vary": 4,
+    "grain": 1,
+    "seed": 3,
+    "from": {
+      "picture": "hull-floors/hull-floors-2.png",
+      "box": [
+        890,
+        205,
+        1490,
+        815
+      ]
+    },
+    "colours": {
+      "plank": 60,
+      "seam": 1,
+      "light": 97
+    }
+  }
+}

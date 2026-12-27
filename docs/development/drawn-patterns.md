@@ -1,8 +1,9 @@
 # Drawn patterns: surfaces that repeat, drawn by a script, coloured from AI (19 Dec 2026)
 
-**Status (24 Dec 2026):** the drawer is built (`pt-s1`, phobos-modkit 1.329.0) and takes colours and grain from a picture (`pt-s2.1`,
-1.329.0), on the owner's go of 24 Dec 2026. **Her three floors are drawn, three tries each, and wait for the owner's picks on the
-Companion's Picks page** (`pt-s2.2`); nothing in a mod has changed yet. Slices: `config/designs/pt.json`; [as built](#as-built-24-dec-2026).
+**Status (27 Dec 2026):** the drawer is built (`pt-s1`, phobos-modkit 1.329.0) and takes colours and grain from a picture (`pt-s2.1`,
+1.329.0). **Her floors are in the mod** (`pt-s2.2` and `pt-s5`, D'thorga Submarines 0.28.0): every try the owner picked, and her plant
+room's plating to match. What is left is a next game's floors (`pt-s4`, a sketch). Slices: `config/designs/pt.json`;
+[as built](#as-built-24-dec-2026); [her floors in the mod](#her-floors-in-the-mod-27-dec-2026).
 
 The owner's idea (19 Dec 2026, after her floors had to be trimmed and blended to lay without seams): "Maybe in the future, this is the
 type of thing that would be more suited to a deterministic art-style? Or even a mix thereof involving both AI and deterministic?", and
@@ -21,7 +22,7 @@ agent's inference.
 - **The first try is all three of her floors at once** [O, card `pt-first-try`, answered "All three of her floors at once"; the
   agent's lean was her deck plating alone, at three scales]: her deck plating, rubber mat and wood deck are drawn together, **at the
   scale used now**. So the three-scale try is not made, and how many pixels the game draws a cell of floor at stays the agent's
-  reading [I]: 64, used by all three (`scripts/art/hull_structure.py`, `TERRAIN_CELL`).
+  reading [I]: 64, used by all three (`scripts/art/draw_patterns.py`, `TERRAIN_CELL`).
 - **The tool is written for every game from the start** (the shared rule, `external/phobos-modkit/rules/every-session.md`, "Every game
   from the start"): the drawing goes in phobos-modkit, game-free, and what RimWorld needs is data (PT7).
 - **The risk** [I]: RimWorld's own floors are hand-painted, so a drawn floor can look too clean beside them. The mix is the answer to
@@ -31,7 +32,7 @@ agent's inference.
 
 Her two other floors came from the paid sheet `hull-floors`, the owner choosing the rubber mat of try 1 and the wood deck of try 2
 (D'thorga Submarines 0.7.2). Laid four by four, each showed a grid: the generator had drawn a faint line round every tile, and its ribs
-and planks did not repeat at an exact spacing. `scripts/art/hull_floors.py` trims 3% off every edge and blends each tile across its
+and planks did not repeat at an exact spacing. `scripts/art/hull_floors.py` (since removed) trimmed 3% off every edge and blends each tile across its
 own edges with itself rolled half a tile. That removed the grid, and left a faint wobble in a few of the mat's ribs where the blend
 doubled them. Her deck plating (`hull_structure.py`) was tiled the same way. Each fix was after the fact; a drawn pattern needs none.
 
@@ -66,27 +67,37 @@ doubled them. Her deck plating (`hull_structure.py`) was tiled the same way. Eac
 | Rubber mat | 16 ribs to a cell | 12 | 8 |
 | Wood deck | Boards 4 to a cell, two cells long | 8 to a cell, two cells long | 4 to a cell, four cells long |
 
-**When a pick is answered**: put it in (`ship_picks.py REQUEST.json NAME=TRY`), settle it, give D'thorga Submarines its next version and mark
-`pt-s2.2` built in the same commit. `hull_floors.py` and `hull_structure.py` then no longer make a floor that was replaced: take it out of them.
+### Her floors in the mod (27 Dec 2026)
+
+**The owner's picks [O]: every one ships, in this order.** Plating 1, 2, 3; mat 1, 3; wood deck 1, 3. What was made of the order is the agent's [A]:
+
+- **The first of each is the floor she had**, with its new picture, so laid floors change by themselves. The deck under everything is plating try 1.
+- **Each other try is a floor of its own**, laid by the player: `PhobosSubmarines_DeckPlatingLarge`, `DeckPlatingLong`, `RubberMatBroad` and
+  `WoodDeckLong`. A mat or deck costs what its first layout does; the platings cost 2 steel and change nothing but the look.
+- **All six share one button** in the Floors menu, and one can be laid straight over another [C, `GenConstruct.CanBuildOnTerrain`]: each gives the deck's affordance.
+- **PT9, her plant room's plating** [O, card `pt-plant-room`: "Yes, matching the main deck"]: try 1's layout, its colours from the painted
+  sheet her plant room was made from. It wanted no pick, so its request says who chose it (`chosen_by`), and so does its record. Her broad mat may be laid there too.
+- `hull_floors.py` is gone and `hull_structure.py` no longer makes a deck: nothing they made of floors ships now.
 
 ## Slices of this design
 
 | Slice | What | Waits on |
 | --- | --- | --- |
 | `pt-s1` | The drawer in phobos-modkit: `stripes`, `planks` and `tread`, seamless by construction, with tests on drawn tiles (PT1, PT2, PT7) | Built, phobos-modkit 1.329.0 |
-| `pt-s2` | All three of her floors drawn together at the scale used now, her mat and wood deck with colour and grain from an AI try, offered on the Picks page beside the shipped ones and judged in play (PT3, PT4, PT5, PT6). Two pieces: `pt-s2.1`, the kit's colour and grain; `pt-s2.2`, her floors | `pt-s2.1` built, phobos-modkit 1.329.0; `pt-s2.2`: the owner's picks |
+| `pt-s2` | All three of her floors drawn together at the scale used now, her mat and wood deck with colour and grain from an AI try, offered on the Picks page beside the shipped ones and judged in play (PT3, PT4, PT5, PT6). Two pieces: `pt-s2.1`, the kit's colour and grain; `pt-s2.2`, her floors | `pt-s2.1` built, phobos-modkit 1.329.0; `pt-s2.2`: built, D'thorga Submarines 0.28.0 |
 | `pt-s3` | Merged into `pt-s2` on the owner's answers of 20 Dec 2026: with all three floors drawn at once, colour and grain from an AI try is part of the first try | Merged |
 | `pt-s4` | A next game's floors (PT8) | A sketch |
+| `pt-s5` | Her plant room's plating drawn to match her main deck's (PT9) | Built, D'thorga Submarines 0.28.0 |
 
 ## The cards
 
-The first two were answered by the owner on the Decisions page, and acted on here on 20 Dec 2026; `pt-plant-room` waits there.
+The first two were answered by the owner on the Decisions page, and acted on here on 20 Dec 2026; `pt-plant-room` was answered and acted on on 27 Dec 2026.
 
 | Card | Question | Options | The agent's lean [A] | The owner's answer [O] |
 | --- | --- | --- | --- | --- |
 | `pt-first-try` | Try drawn patterns first on her deck plating? | Her deck plating at three scales; all three of her floors at once; not now | Her deck plating: pure geometry, and it settles the scale for every floor | **All three of her floors at once** |
 | `pt-mix` | Should a drawn pattern take its colours and grain from an AI try? | The mix: colours and grain from a try; drawn alone, colours from the style's palette; decide per surface | The mix: it keeps the hand-painted look RimWorld's own floors have | **The mix** |
-| `pt-plant-room` | Her plant room has deck plating of its own, still an AI picture trimmed to lay without seams. Draw it as a pattern too? | Yes, matching the main deck; decide after seeing the first floors in play; no, leave it | Yes, matching: the two platings meet at the plant room's door | Waiting |
+| `pt-plant-room` | Her plant room has deck plating of its own, still an AI picture trimmed to lay without seams. Draw it as a pattern too? | Yes, matching the main deck; decide after seeing the first floors in play; no, leave it | Yes, matching: the two platings meet at the plant room's door | **Yes, matching the main deck** |
 
 ## Who chose what
 

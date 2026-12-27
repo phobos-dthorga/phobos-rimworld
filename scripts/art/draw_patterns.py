@@ -7,9 +7,10 @@ A request entry says how in `art_plan`: `cut` "pattern", `pattern` (the descript
 `generated/`), and `tries`, each with `says` (its few words on the card) and `pattern` (what it changes of the description). Each try is drawn
 as its original, `generated/NAME/NAME-TRY.png`, with a record of its description and the picture its colours came from, so everything that
 handles a generated try handles this one: `ship_picks.py REQUEST.json NAME=TRY` puts it in, and so does the Companion's own press.
+Where the owner chose a floor by a card and not by a pick, `chosen_by` says so in its record.
 
-RimWorld's own figures are here and nowhere in the kit (PT7): a floor's picture is hull_structure.TERRAIN_CELLS cells of
-hull_structure.TERRAIN_CELL pixels across, and opaque. A tile smaller than that is laid until it fills it, so it must divide it.
+RimWorld's own figures are here and nowhere in the kit (PT7): a floor's picture is TERRAIN_CELLS cells of TERRAIN_CELL pixels across,
+and opaque. A tile smaller than that is laid until it fills it, so it must divide it.
 """
 import argparse
 import datetime as dt
@@ -32,6 +33,8 @@ import art_paths  # noqa: E402
 import art_picks  # noqa: E402
 
 CUT = 'pattern'
+TERRAIN_CELL = 64  # Pixels a cell of terrain, as the agent reads the game's floors [I].
+TERRAIN_CELLS = 16  # Cells across the terrain picture: 1,024 px.
 CLOSE = 256  # Pixels of a floor shown close up beside a try: four cells by four.
 OPENING = 'Drawn by script from a pattern description'  # What config/art-audit.json knows such a record by.
 
@@ -109,8 +112,10 @@ def record_text(entry, pick, request, target, landed, source, note=''):
         grain = ' and its grain are' if description(entry, pick).get('grain') else ' are'
         mixed = f"; its colours{grain} taken from `{source.stem}`, a picture of ours. {made.replace('Made with', 'That one was made with', 1)}"
     says = entry['art_plan'].get('tries', {}).get(str(pick), {}).get('says')
+    # A floor the owner chose by a card, with no pick of its own, says so in its request (art_plan.chosen_by).
+    chosen = entry['art_plan'].get('chosen_by') or f"Picked by the owner on the Picks page (try {pick}{f': {says}' if says else ''})"
     lines = [f'# {target.stem}', '',
-             f"{OPENING}{mixed or '.'} {entry['title']}. Picked by the owner on the Picks page (try {pick}{f': {says}' if says else ''}). The request, with "
+             f"{OPENING}{mixed or '.'} {entry['title']}. {chosen}. The request, with "
              f"the description, is `{request}`.{(' ' + note) if note else ''} No game or other author's art was used. Drawn by "
              "`scripts/art/draw_patterns.py` with phobos-modkit's `patterns`, which draws the same picture from the same description, so no "
              'original of it is archived.', '',
