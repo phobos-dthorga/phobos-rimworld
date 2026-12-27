@@ -23,6 +23,9 @@ public interface IMachineHost
     /// <summary>The temperature around it in degrees Celsius, as read at this look.</summary>
     float Ambient { get; }
 
+    /// <summary>Its fuel as a share of its tank, 0 to 1, or an electric vehicle's charge as a share of its drive battery; 0 without either.</summary>
+    float FuelShare { get; }
+
     /// <summary>A quantity of any of its running systems by name.</summary>
     bool TryGetQuantity(string name, out float value);
 

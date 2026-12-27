@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.916.0] - 2026-12-28 - Draft
+
+Test row 71's save check could never read an electric vehicle's night camp: it looked among parked vehicles, for a battery that electric vehicles do not have. It now reads
+what the night heater took from the drive battery, which this version saves (docs/development/test-automation.md). No setting is added, removed or given a new default.
+
+### Added
+
+- **An electric vehicle remembers its drive battery's charge over the last day**, and when its night heater drew on it, also after you save and load. Engineer mode's graphs
+  on the Systems tab show both.
+
+### For modders
+
+- Input_Fuel reads a vehicle's fuel too, or an electric one's charge, as a share of its tank or battery. It used to read 0 on any vehicle. IMachineHost has a new member for it, FuelShare.
+
+### Save compatibility
+
+- Safe to update mid-game. The two records start empty and fill as you play.
+
 ## [0.915.0] - 2026-12-28 - Draft
 
 The owner's direction of 28 Dec 2026: data cables "just like vanilla power conduits in ALL respects", and hidden cables and pipes "hidden from view until you go to build with" them

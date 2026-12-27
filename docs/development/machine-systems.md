@@ -255,7 +255,7 @@ works (D'thorga Farming 0.16.0).
 | Row | What was built | Where |
 | --- | --- | --- |
 | MS4 | `CompPhobosMachine`, a host, with `CompProperties_PhobosMachine` naming its systems and `PhobosBuildingSystemDef` (the shared spec and a builder's services) [A: the names]. A look on the building's rare tick (or once every 250 ticks by its id, for a building that ticks every tick); its readings saved under `PhobosMachine_Values`, its log under `PhobosMachine_Log`. The vehicles' rest (U1) and stage walk were lifted into the core for both: `MachineRest`, `MachineStages`, `StageBounds` | `src/PhobosFramework/Machines/` |
-| MS5 | What a building reads: `Input_Worked` (the share of the time worked at, which the building's own code reports through `Worked`), `Input_PowerOn`, `Input_Fuel`, `When_Worked`, `When_SwitchedOn`. The room's heat is the host's air | `BuildingSchema.cs` |
+| MS5 | What a building reads: `Input_Worked` (the share of the time worked at, which the building's own code reports through `Worked`), `Input_PowerOn`, `Input_Fuel` (a vehicle's too since Framework 0.916.0, through the host's `FuelShare`), `When_Worked`, `When_SwitchedOn`. The room's heat is the host's air | `BuildingSchema.cs` |
 | MS6, in part | `Effect_WorkSpeed` through the game's work-speed stat for work tables (`StatPart_PhobosMachine`, added by `Patches/Phobos/Framework/MachineWorkSpeed.xml`). Heat and gas are the shared `Effect_PushHeat` and `Effect_PushGas` | the same |
 | MS9 | A builder's service (`MachineService`, an `IBuildingWork`): wanted past a reading's level, the way it wears; done by the builders' own jobs | `MachineService.cs` |
 | MS10, in part | The building's log over `MachineLog`: stages entered and services done | `CompPhobosMachine.cs` |

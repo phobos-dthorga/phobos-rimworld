@@ -287,6 +287,8 @@
         <min>0</min>
         <max>1</max>
         <hidden>true</hidden>
+        <!-- Framework 0.916.0: its day is saved, so a save check reads the charge only where the heater really drew on it (row 71). -->
+        <keepHistory>true</keepHistory>
         <derivedFrom>
           <li Class="Phobos.VehicleSystems.Input_Condition">
             <condition Class="Phobos.VehicleSystems.When_LoadActive"><load>nightHeater</load></condition>
@@ -306,6 +308,21 @@
             </effects>
           </li>
         </stages>
+      </li>
+      <li>
+        <!-- The pack's charge, which Vehicle Framework keeps as the vehicle's fuel. Its day is saved, so a save check can read what a night's
+             heating took (row 71; Framework 0.916.0). Nothing acts on it. -->
+        <name>packCharge</name>
+        <description>How full the drive battery is.</description>
+        <label>drive battery charge</label>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <hidden>true</hidden>
+        <keepHistory>true</keepHistory>
+        <derivedFrom>
+          <li Class="Phobos.Framework.Machines.Input_Fuel" />
+        </derivedFrom>
       </li>
       <li>
         <!-- The cab's heater and air conditioner draw on the pack, not on an engine's waste heat. -->

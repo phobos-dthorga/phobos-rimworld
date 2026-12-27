@@ -29,10 +29,11 @@ public class Input_PowerCarried : MachineInput
     protected override float Raw(MachineContext context) => context is BuildingContext building && ratedWatts > 0f ? building.Comp.WattsCarried / ratedWatts : 0f;
 }
 
-/// <summary>Its fuel as a share of its tank, 0 to 1 (0 without a tank).</summary>
+/// <summary>Its fuel as a share of its tank, 0 to 1 (0 without a tank). Since Framework 0.916.0 a vehicle's too, an electric one's being the
+/// charge of its drive battery: the one input here that reads any host.</summary>
 public class Input_Fuel : MachineInput
 {
-    protected override float Raw(MachineContext context) => context is BuildingContext building ? building.Comp.FuelShare : 0f;
+    protected override float Raw(MachineContext context) => context.Host.FuelShare;
 }
 
 /// <summary>Whether it was worked at in the last look's span.</summary>

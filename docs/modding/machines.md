@@ -196,7 +196,7 @@ Each service, `Phobos.Framework.Machines.MachineServiceSpec`:
 | --- | --- |
 | `Phobos.Framework.Machines.Input_Worked` | The share of the time since the last look it was worked at ([a work table](#a-work-table)) |
 | `Phobos.Framework.Machines.Input_PowerOn` | 1 while its power is on, else 0 |
-| `Phobos.Framework.Machines.Input_Fuel` | Its fuel, as a share of its tank |
+| `Phobos.Framework.Machines.Input_Fuel` | Its fuel, as a share of its tank. On a vehicle too, an electric one's being its drive battery's charge |
 | `Phobos.Framework.Machines.Input_Generating` | What it gives, as a share of its rated output |
 | `Phobos.Framework.Machines.Input_PowerCarried` | The power it gives or draws, as a share of its field `ratedWatts`; it may pass 1 |
 | `Phobos.Framework.Machines.Input_NetLoad` | The share of its net's supply that is used. Only for a building that gives power |

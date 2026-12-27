@@ -266,24 +266,26 @@
       "source": "save",
       "select": {
         "class": "*VehiclePawn",
-        "place": "world object"
+        "place": "world pawn"
       },
       "read": {
-        "heater": "PhobosVehicleSystems_Loads[nightHeater]",
-        "charge": "PhobosVehicleSystems_History_PhobosVehicleSystem_Electrical_charge",
-        "pack": "PhobosVehicleSystems_History_PhobosVehicleSystem_TractionBattery_packTemperature"
+        "burning": "PhobosVehicleSystems_History_PhobosVehicleSystem_TractionBattery_nightHeaterDraw",
+        "charge": "PhobosVehicleSystems_History_PhobosVehicleSystem_TractionBattery_packCharge",
+        "pack": "PhobosVehicleSystems_History_PhobosVehicleSystem_TractionBattery_packTemperature",
+        "brakes": "PhobosVehicleSystems_History_PhobosVehicleSystem_Brakes_brakeTemperature"
       },
-      "when": "ofPlayer and heater == True and pack != None and count(samples(charge, 0, 1)) >= 100 and max(diffs(tail(samples(charge, 0, 1), 100))) <= 0.0005",
+      "when": "ofPlayer and count(samples(burning, 0, 1)) >= 20 and min(tail(samples(burning, 0, 1), 20)) > 0.5 and count(samples(charge, 0, 1)) >= 20 and max(diffs(tail(samples(charge, 0, 1), 20))) <= 0.0005 and last(samples(charge, 0, 1)) > 0",
       "note": {
         "key": "check.vehicle.camp-electric",
         "mod": "D'thorga Framework",
         "figures": {
-          "fall10h": "round(first(tail(samples(charge, 0, 1), 100)) - last(samples(charge, 0, 1)), 3)",
-          "pack": "round(last(samples(pack, -60, 200)), 1)"
+          "fall10h": "round((first(tail(samples(charge, 0, 1), 20)) - last(samples(charge, 0, 1))) * 100 / 19, 3)",
+          "air": "round(last(samples(brakes, -60, 700)), 1)",
+          "pack": "round(last(samples(pack, -60, 200)), 1) if last(samples(brakes, -60, 700)) >= -20 and last(samples(brakes, -60, 700)) <= 5 else None"
         }
       },
       "row": "71",
-      "why": "Figures for row 71, from the saved graph histories (kit 1.130.0). nightHeaterShare is 0.02 of the charge an hour, about a fifth over ten hours, and nightHeaterPackTarget 15 C (Systems_Electric.xml). Read only when the charge never rose over the last ten hours (no charging in between) and the vehicle is a world object with its night heater on: the player's caravan. Ranges: charge 0..1 (Systems_Electrical.xml), pack -60..200 (Systems_Electric.xml)."
+      "why": "Figures for row 71, from the saved graph histories (kit 1.130.0). The heater draws nightHeaterShare, 0.02 of the drive battery's charge an hour, so about a fifth over ten hours, and holds the pack toward nightHeaterPackTarget 15 C (Systems_Electric.xml). Read only where it drew for the last two hours without a break, as row 27's rule is, and the charge never rose: a night's rest is 8 hours (22h to 6h), so a ten-hour window took in driving. The fall over those 20 samples (19 steps of a tenth of an hour) is scaled to ten hours; the draw is steady, so two hours show it. An empty battery is left out, as it can fall no further. nightHeaterDraw and packCharge are saved since Framework 0.916.0; packCharge is Vehicle Framework's fuel over its capacity, and the 12 V battery (AuxiliaryElectrical) is not what pays. The pack is judged only in air of -20 to 5 C: warmer, the heater may have nothing to do; colder, its rate of 2 against the insulation's 0.3 settles below 10 C, rightly. The air is read from the brakes, which stand within minutes of it when parked (Systems_Chassis.xml, brakeCoolRate 14 x 0.4 an hour). A caravan's vehicle is a world pawn; a world object holds only parked ones. Ranges: charge and draw 0..1, pack -60..200 (Systems_Electric.xml), brakes -60..700 (Systems_Chassis.xml)."
     },
     {
       "id": "worn-engine-oil",

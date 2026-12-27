@@ -38,6 +38,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     // read. Each answers as the comp's own member of that name did before, so nothing a vehicle does changes.
 
     Thing IMachineHost.Thing => Vehicle;
+    float IMachineHost.FuelShare => Vehicle.CompFueledTravel is { FuelCapacity: > 0f } fuel ? fuel.Fuel / fuel.FuelCapacity : 0f;
     float IMachineHost.RoleEfficiency(string role, float missing) => DriveShare(role, missing);
     void IMachineHost.WearRole(string role, float amount, float shareOfHealth) => WearRole(role, amount, shareOfHealth);
     bool IMachineHost.FlagOn(string setting) => VehicleSystemsMod.Settings.FlagOn(setting);
