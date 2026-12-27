@@ -692,6 +692,17 @@
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_AircraftShotDown</defName>
+    <label>Can an aircraft be shot down over a map?</label>
+    <description>Hits wear an aircraft's flight controls, engines and airframe, and one that can no longer stay up comes down. With somebody at the controls you choose the ground it slides to a stop on. Everyone aboard is hurt, and its fuel may burn. It holds for raiders' aircraft as for yours. Without it, only lost engines, fuel or crew bring one down.</description>
+    <topic>PhobosSetupTopic_Vehicles</topic>
+    <order>32</order>
+    <risk>high</risk>
+    <setting>vehicles.aircraftShotDown</setting>
+    <gentle>false</gentle>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_FuelDepots</defName>
     <label>How much should a fuel depot ask?</label>
     <description>Fuel in a depot ages, and weather wears the depot.</description>

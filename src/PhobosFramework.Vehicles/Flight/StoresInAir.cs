@@ -373,7 +373,9 @@ public sealed class MapComponent_PhobosAttackRuns : MapComponent
 
     public override void MapComponentOnGUI()
     {
-        if (map == Find.CurrentMap && !WorldRendererUtility.WorldRendered) AttackRunView.OnGUI(map);
+        if (map != Find.CurrentMap || WorldRendererUtility.WorldRendered) return;
+        AttackRunView.OnGUI(map);
+        EmergencyDrawing.Words(map);
     }
 }
 

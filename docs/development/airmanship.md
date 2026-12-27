@@ -1,6 +1,7 @@
 # Airmanship: aircraft crews who act on their warnings (14 Dec 2026)
 
-**Status (15 Dec 2026):** design only; nothing in AM1 to AM9 is built. The owner answered all seven questions on 14 Dec 2026, each the
+**Status (28 Dec 2026):** design only, but for one half of AM1: **over an open map** an aircraft that cannot stay up glides, may be pointed at other
+ground and slides to a stop, since Framework 0.923.0 ([attack runs](aircraft-attack-runs.md#what-ar-s4-built-and-how-it-differs-from-the-design), `ar-s4`). Its glide figures (`glideFigure`, `glideMetresPerSecond`) are the ones AM1's half between places is to read. The rest of AM1, and AM2 to AM9, are not built. The owner answered all seven questions on 14 Dec 2026, each the
 agent's lean (see [The owner's answers](#the-owners-answers)). It grows from the C-17's forced landing of 14 Dec 2026 and its fix in
 D'thorga Framework 0.683.1.
 
@@ -237,6 +238,6 @@ All seven cards were answered on 14 Dec 2026, on the Companion's Decisions page 
 | The seven answers above | The owner [O], 14 Dec 2026 |
 | Winds aloft left to a record of their own | The owner [O], 14 Dec 2026 (`am-winds-aloft`) |
 
-**Linked from [attack runs and sorties](aircraft-attack-runs.md)** (23 Dec 2026, design only): AR37: the emergency landing over a map uses AM1's glide; MV10's half is built by `ar-s4`. A single-engine jet ([the F-35B](vehicle-f35b.md)) is where AM7 and AM8, the relight, matter most. These rows now have a design list, `config/designs/am.json` (`am-s1` to `am-s4`).
+**Linked from [attack runs and sorties](aircraft-attack-runs.md)** (23 Dec 2026): AR37: the emergency landing over a map uses AM1's glide; MV10's half is built (`ar-s4`, Framework 0.923.0). A single-engine jet ([the F-35B](vehicle-f35b.md)) is where AM7 and AM8, the relight, matter most. These rows now have a design list, `config/designs/am.json` (`am-s1` to `am-s4`).
 
 **Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV39: a lost stack's beacon follows the practice of a Mayday's own.

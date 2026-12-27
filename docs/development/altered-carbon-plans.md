@@ -320,7 +320,7 @@ to find the exact place." In each display mode it has one name. No new keys. Wit
 
 | What | How this fits |
 | --- | --- |
-| Search and rescue (UA14), the F-35B's pilot (`f35-s9`), forced landings (`ar-s4`) | They light the same beacon, at a real one's 5 W. None waits for this, and **whichever is built first builds SV110** |
+| Search and rescue (UA14), the F-35B's pilot (`f35-s9`), forced landings (`ar-s4`, built 28 Dec 2026 without one) | They light the same beacon, at a real one's 5 W. None waits for this, and **whichever is built first builds SV110**: `ar-s4` left it, since an aircraft down over an open map is in plain view |
 | The life raft (WB11) and the submarine's buoy (`sub-ls-s3`, LS17) | The same kind, on the sea |
 | The submarine's wreck (`sub-ls-s4`, LS29) | Her stacks stay in her wreck, which is already a place. They are not taken out of it by SV109 |
 | Backup (`sv-s7`) | A stack found after its person was restored is a second of them: card `sv7-two` |

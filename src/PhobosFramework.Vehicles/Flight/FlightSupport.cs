@@ -368,6 +368,9 @@ public static class FlightGizmos
     {
         VehiclePawn vehicle = flight.Vehicle;
         NamedArgument who = vehicle.LabelShort.Named("VEHICLE");
+        // Framework 0.923.0 (AR40): how she is, first on her bar; and while she glides down, where to.
+        if (flight.Sign() is { } sign) yield return new Command_PhobosFlightSign(sign.Letter, sign.Word, sign.Tip, sign.Bad);
+        if (flight.Down != DownHow.None) yield return EmergencyGizmos.PointDown(flight, who);
         if (!flight.Airborne)
         {
             var takeOff = new Command_PhobosTakeOff(flight)
@@ -668,7 +671,7 @@ public static class FlightDrawing
         IntVec2 size = flight.Vehicle.VehicleDef.Size;
         float climb = flight.Climb;
         (double ox, double oz) = FlightPathRule.ShadowOffset(climb, flight.Props.flightHeightMetres / FlightRules.MetresPerCell);
-        Vector3 centre = flight.TrueCenter;
+        Vector3 centre = flight.DrawnCenter;
         var at = new Vector3(centre.x + (float)ox, AltitudeLayer.Shadows.AltitudeFor(), centre.z + (float)oz);
         float shrink = 1f - 0.3f * climb;
         var scale = new Vector3(size.x * shrink, 1f, size.z * shrink);

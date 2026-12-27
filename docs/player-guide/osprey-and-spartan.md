@@ -64,10 +64,10 @@ straight, firing down it, and turns away.
 
 **The Osprey does it with her belly gun**, which swings ahead and is yours again after its last round, **or her nose gun**.
 
-1. **Press Run:** and the weapon's name. It must be flying; on the ground the button says so.
+1. **Press Run:** and the weapon's name. It must be flying.
 2. **Lay the line.** Press where it starts, or press and drag to point it. By keys: the arrows move it a cell (the view moves with it),
    the rotate keys turn it 15 degrees, **Enter** orders it, **Escape** leaves. Hold **Shift** and press on a person, animal or building to
-   lay it on that target; it then follows the target until the aircraft's last turn.
+   lay it on that target; it follows the target until the last turn.
 3. **Read the label before you press.** It says how many rounds go over how many cells, when the guns open, and **how many of yours are
    inside**. Your own people and buildings on the line are outlined. **The press gives the order: nothing asks again, and the aircraft
    never holds fire for them.**
@@ -77,7 +77,7 @@ straight, firing down it, and turns away.
 - **Walls and roofs.** Shells come down at a slant from the aircraft's side of the line, so a wall takes them and the 3 to 4 cells behind
   it are out of reach from that side. A roof takes the round. Under a mountain the run is refused.
 - **Near the map's edge it turns in from outside**, where nobody on the map can shoot at it.
-- **It fires only when lined up**, within 4 degrees and a cell of the line.
+- **It fires only when lined up**, within 4 degrees and a cell of the line. [Worn controls or a gale](aircraft-and-sling-loads.md#shot-down-over-a-map) swing it off.
 - **Runs:** chooses **short and dense** or **long and thin** (the same rounds over twice the cells), and **once** or **again until
   empty**. **Break off**, any other order, low fuel or an empty gun ends a run.
 - **Several aircraft** selected together fly one run, one after another.

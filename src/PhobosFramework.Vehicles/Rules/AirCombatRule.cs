@@ -137,12 +137,15 @@ public static class AirCombatRule
         return (count, each);
     }
 
+    /// <summary>The least its flight controls may answer for it to stay up, 0 to 1: Vehicle Framework's own floor for a launch.</summary>
+    public const double LeastFlightControl = 0.35;
+
     /// <summary>
     /// Whether a damaged aircraft can stay up (AD3: owner, 17 Nov 2026: "down only if unflyable"): its flight controls answer at least the
     /// launch floor, it has an engine turning, and its airframe has not failed.
     /// </summary>
     public static bool StaysUp(double flightControl, int enginesWorking, int engines, bool airframeFailed) =>
-        !airframeFailed && flightControl >= 0.35 && (engines <= 0 || enginesWorking > 0);
+        !airframeFailed && flightControl >= LeastFlightControl && (engines <= 0 || enginesWorking > 0);
 
     /// <summary>
     /// The cartridges another faction's aircraft arrives with (Framework 0.180.0; owner, 20 Nov 2026: "partly full"): a share of its magazine

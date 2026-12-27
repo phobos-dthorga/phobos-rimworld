@@ -20,6 +20,7 @@ guide](README.md).
   or in fog. **The launch button refuses and says why.** Unload, repair, or wait for cooler air or daylight.
 - **An aircraft idling on the ground with its pilot aboard burns fuel**, and a hover burns more. **Take the pilot out, or undraft it.**
 - **A sling load that is too heavy, or lifted in a gale, strains the hook's mount: repair the mount before it gives way.**
+- **[An aircraft can be shot down over a map](#shot-down-over-a-map)**, yours and raiders'. This starts on. **You then have seconds to choose where it comes down.**
 - **Cut the engines drops the aircraft where it is.** Switch the engines off the ordinary way to land first.
 - **A long sea crossing needs the fuel in the tank**: aircraft refuel from cargo only by landing.
 
@@ -247,6 +248,35 @@ air-defence sites were found while it searched. **End scouting** sends it home a
 **Cut the engines**, in the air: **it falls where it is.** Everyone aboard is hurt, a load on the hook drops, and over a building,
 rough ground or water it is wrecked. **To land safely, switch the engines off the ordinary way.**
 
+## Shot down over a map
+
+For **aircraft that fly over the map**, such as our [Osprey and Spartan](osprey-and-spartan.md), and raiders' own. **It starts on**; to switch it off, see the last line here.
+
+**A hurt aircraft carries a sign on its bar**: **H** hurt, **C** coming down, **D** down. Point at it to read what is wrong.
+
+| What is hurt | What it does |
+| --- | --- |
+| An engine | It flies slower and turns wider |
+| Flight controls | It swings off its line, worse in wind, and **holds its fire while it is off**. Under 35% it comes down |
+| Airframe | Under 20% it comes down, and glides less far the worse it is |
+| No fuel, no engines, nobody to fly it | It comes down |
+
+**When it comes down, the game sends a letter.** Pause, and look at the map:
+
+1. **With somebody at the controls it glides**, and its crew pick the best ground they can reach. The line, the slide and where it stops are drawn.
+2. **To choose better ground, press Put down over here**, then click inside the **blue** line. **Green** stops in the open, **orange** hits something,
+   **red** is a wreck. People of yours in the way are ringed in yellow. You can choose again until it is nearly down.
+3. **With nobody to steer it, or no controls, it falls where it is.** That is far worse for the aircraft.
+
+- **It slides**: further on a smooth floor or ice, less over sand, mud, water or snow. **Walls, trees and rock stop it**, and people in its way are struck.
+- **On open ground it can be mended where it stands.** Where it hits too hard, or rests on deep water or among walls, it is wrecked.
+- **Everyone aboard is hurt**, a little on open ground and badly against a wall. **Its fuel spills and may burn**: the more aboard, the likelier. Get everyone out.
+- **Badly damaged, it refuses to take off** until it is mended.
+- **A fast aircraft is harder to hit** when it crosses in front of the gun, not when it flies straight at it. Combat Extended has its own way for this.
+- **A raiders' aircraft that comes down is always a wreck**, never yours.
+
+**Aircraft can be shot down over a map**, in the settings under **Aircraft and sling loads**, turns it off. Then only lost engines, fuel or crew bring one down, straight down.
+
 ## Carrying on a sling
 
 1. **Fit the helicopter a cargo hook** (Fittings and tunes). The Cherokee, Louie, Hind, Chinook, Caracal, Griffon, and RimArrow's Ka-27PS and
@@ -281,7 +311,7 @@ with the load on**.
 ## Air defence, chaff and flares
 
 **With The Dead Man's Switch - Expedition, your aircraft can be shot at on the world map** near a defended settlement. A hit damages it
-and can hurt people in its seats. **It comes down at a crash site only if it can no longer fly.**
+and can hurt people in its seats. **It comes down at a crash site only if it can no longer fly.** ([Over a map](#shot-down-over-a-map) it is another matter.)
 
 - **A prompt names the danger** before you send it near one.
 - **Warning receivers** (the Harrier, Hind, Mongoose, Apache, Alligator, Chinook and Caracal) tell you when a radar tracks, locks on or

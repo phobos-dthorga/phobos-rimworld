@@ -26,6 +26,11 @@ drivetrains](engines-and-drivetrain.md); how the vehicle code is laid out is in 
 - **One figure runs our flight: the hover margin** (1 means just enough lift). At 1 or more it hovers. Down to
   `forwardFlightShare` (0.6) it can only fly forward. Down to `rollingShare` (the Osprey's 0.886) it can leave the ground rolling.
   Below that it falls or is refused. The margin comes from the engine model.
+- **Damage brings an aircraft down over a map too** (Framework 0.923.0, "Aircraft can be shot down over a map", on): flight controls under 0.35 or an airframe
+  under its share, besides engines, fuel and crew. It then glides, or falls with nobody to steer it, and slides to a stop
+  (`CompPhobosFlight.Emergency.cs`, `ForcedLandingRule`). With the setting off, or the engines cut by order, it falls as it did.
+- **Where it is drawn is not always where it is**: worn controls and gusts swing it (`DrawnCenter`), and a weapon's limits are held to that. Its
+  saved true centre stays on the course.
 - **The margin exists only with the drivetrain on Full.** Below Full it reads as "can hover" everywhere, so no flight limit
   applies, not even every engine lost. Only an empty tank or a lost crew brings an aircraft down then.
 - **The hover-limit setting reshapes the thresholds.** "Refuse it" (the default) applies them. "Allow it, at a cost" lets an
@@ -376,7 +381,7 @@ All under `src/PhobosFramework.Vehicles/` unless named.
 
 The modders' types, linked to [the reference site](https://phobos-dthorga.github.io/phobos-rimworld/):
 
-- **[`CompProperties_PhobosFlight`][f1]**: speed, acceleration, turn, climb, descent and fall seconds, `flightHeightMetres`, roll
+- **[`CompProperties_PhobosFlight`][f1]**: speed, acceleration, turn, climb, descent and fall seconds, its glide, `flightHeightMetres`, roll
   lengths, `needsBuiltFloor`, `liftOffSpeedShare`, circling, `workHeightMetres`, ropes and hoist, `onlyWithStockSetting`,
   `flightSound`, rotor speeds. `ConfigErrors` refuses non-positive speeds and times, roll lengths out of order, a work height
   above the flight height and a circle tighter than speed over turn rate. Shipped on four Defs.

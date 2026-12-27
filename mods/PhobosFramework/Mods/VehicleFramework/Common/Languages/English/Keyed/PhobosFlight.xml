@@ -84,6 +84,8 @@
   <PhobosFlight_WhyNoFuel>its fuel has run out</PhobosFlight_WhyNoFuel>
   <PhobosFlight_WhyEngines>its engines cannot keep it in the air</PhobosFlight_WhyEngines>
   <PhobosFlight_WhyCrewLost>nobody aboard can fly it</PhobosFlight_WhyCrewLost>
+  <PhobosFlight_WhyControls>its flight controls no longer answer</PhobosFlight_WhyControls>
+  <PhobosFlight_WhyAirframe>its airframe has failed</PhobosFlight_WhyAirframe>
   <PhobosFlight_WhyCannotHover>its engines cannot hold it in a hover</PhobosFlight_WhyCannotHover>
 
   <!-- Messages -->
@@ -94,6 +96,44 @@
   <PhobosFlight_MsgEnginesKept>The {VEHICLE}'s engines cannot be stopped in the air, and there is nowhere clear to land nearby: they are kept running. Land it first.</PhobosFlight_MsgEnginesKept>
   <PhobosFlight_MsgSpotBlocked>The {VEHICLE} could not set down: {WHY}. It has climbed back up and is holding in a hover; pick another spot.</PhobosFlight_MsgSpotBlocked>
   <PhobosFlight_MsgComingDown>The {VEHICLE} is coming down: {WHY}.</PhobosFlight_MsgComingDown>
+  <PhobosFlight_RefuseUnfit>The {VEHICLE} is too badly damaged to fly: {WHY}. Mend it first.</PhobosFlight_RefuseUnfit>
+
+  <!-- Coming down (Framework 0.923.0). -->
+  <PhobosFlight_LetterDownLabel>{VEHICLE} coming down</PhobosFlight_LetterDownLabel>
+  <PhobosFlight_LetterDown>The {VEHICLE} cannot stay in the air: {WHY}.\n\n{HOW}</PhobosFlight_LetterDown>
+  <PhobosFlight_DownFalls>Nobody can steer it. It falls where it is.</PhobosFlight_DownFalls>
+  <PhobosFlight_DownGlides>It can still be steered, and touches down in about {SECONDS} seconds. Where its crew are taking it: {WHERE}\n\nTo send it to other ground, select it and press Put down over here. The line it follows, its slide and where it comes to rest are drawn on the map.</PhobosFlight_DownGlides>
+  <PhobosFlight_DownOpen>open ground. It can be mended there.</PhobosFlight_DownOpen>
+  <PhobosFlight_DownHits>it hits something as it slides, but it can be mended there.</PhobosFlight_DownHits>
+  <PhobosFlight_DownWrecked>it is wrecked there: {WHY}.</PhobosFlight_DownWrecked>
+  <PhobosFlight_DownTooHard>too much stands in its way</PhobosFlight_DownTooHard>
+  <PhobosFlight_DownInTheWay>{COUNT} of our own, or our friends, are in its way.</PhobosFlight_DownInTheWay>
+  <PhobosFlight_PointDown>Put down over here</PhobosFlight_PointDown>
+  <PhobosFlight_PointDownDesc>Point the {VEHICLE} at the ground it should come down on. The blue line is as far as it can glide. Its slide is drawn too: green where it stops in the open, orange where it hits something, red where it would be wrecked. Anyone of ours in the way is marked in yellow.</PhobosFlight_PointDownDesc>
+  <PhobosFlight_PointFar>too far to glide to</PhobosFlight_PointFar>
+  <PhobosFlight_PointNear>too close: it cannot come down that steeply</PhobosFlight_PointNear>
+  <PhobosFlight_PointEdge>too close to the edge of the map</PhobosFlight_PointEdge>
+  <PhobosFlight_RefuseTooLow>The {VEHICLE} is too low to turn now.</PhobosFlight_RefuseTooLow>
+  <PhobosFlight_RefuseCannotSteer>Nobody can steer the {VEHICLE}.</PhobosFlight_RefuseCannotSteer>
+  <PhobosFlight_MsgPointRefused>The {VEHICLE} cannot come down there: {WHY}.</PhobosFlight_MsgPointRefused>
+  <PhobosFlight_MsgDownMendable>The {VEHICLE} is down. It is damaged and those aboard are hurt, but it can be mended.</PhobosFlight_MsgDownMendable>
+  <PhobosFlight_MsgDownBurning>The {VEHICLE} is down, and its spilt fuel is burning. Get everyone out.</PhobosFlight_MsgDownBurning>
+  <PhobosFlight_InspectDownGlides>It glides: down in about {SECONDS} seconds.</PhobosFlight_InspectDownGlides>
+  <PhobosFlight_InspectDownFalls>Nobody can steer it: down in about {SECONDS} seconds.</PhobosFlight_InspectDownFalls>
+  <PhobosFlight_OverComingDown>Coming down: {SECONDS} s</PhobosFlight_OverComingDown>
+  <PhobosFlight_OverSliding>Down, sliding</PhobosFlight_OverSliding>
+  <PhobosFlight_SignHurt>Hurt</PhobosFlight_SignHurt>
+  <PhobosFlight_SignComing>Coming down</PhobosFlight_SignComing>
+  <PhobosFlight_SignDown>Down</PhobosFlight_SignDown>
+  <PhobosFlight_SignHurtTip>What is wrong with the {VEHICLE}, and what it costs. Press for its health.</PhobosFlight_SignHurtTip>
+  <PhobosFlight_SignComingTip>The {VEHICLE} cannot stay in the air. It can still be steered: press Put down over here to choose the ground.</PhobosFlight_SignComingTip>
+  <PhobosFlight_SignComingTipFalls>The {VEHICLE} cannot stay in the air, and nobody can steer it.</PhobosFlight_SignComingTipFalls>
+  <PhobosFlight_SignDownTip>The {VEHICLE} stands where it came down. Mend it, and it can fly again. Press for its health.</PhobosFlight_SignDownTip>
+  <PhobosFlight_SignEngines>{WORKING} of {ENGINES} engines running: it flies at {SPEED} of its speed, and turns as much slower.</PhobosFlight_SignEngines>
+  <PhobosFlight_SignControls>Flight controls at {SHARE}: it swings off its line, worse in wind. Under {LEAST} it comes down.</PhobosFlight_SignControls>
+  <PhobosFlight_SignAirframe>Airframe at {SHARE}. Under {LEAST} it comes down.</PhobosFlight_SignAirframe>
+  <PhobosFlight_LetterFirstFireLabel>{VEHICLE} under fire</PhobosFlight_LetterFirstFireLabel>
+  <PhobosFlight_LetterFirstFire>Somebody is aiming at the {VEHICLE}. An aircraft can be shot down.\n\nHits wear its flight controls, its engines and its airframe. A hurt one flies slower and swings off its line, and a sign on its bar says what is wrong. Once it can no longer stay up it comes down. With somebody at the controls you may choose the ground. Everyone aboard is hurt by the landing, and its fuel may burn.\n\nWhile it still flies well, it can break off, fly out of range, or go home.</PhobosFlight_LetterFirstFire>
   <PhobosFlight_MsgHardLanding>The {VEHICLE} came down hard. Its undercarriage and airframe are damaged, and everyone aboard was shaken about.</PhobosFlight_MsgHardLanding>
   <PhobosFlight_MsgWrecked>The {VEHICLE} came down where it could not land ({WHY}) and was wrecked.</PhobosFlight_MsgWrecked>
 
@@ -145,7 +185,7 @@
   <!-- The afterburner, and a dash between tiles (Framework 0.918.0, JT10) -->
   <PhobosFlight_AfterburnerNeeded>Afterburner: as needed</PhobosFlight_AfterburnerNeeded>
   <PhobosFlight_AfterburnerNever>Afterburner: never</PhobosFlight_AfterburnerNever>
-  <PhobosFlight_AfterburnerDesc>The {VEHICLE}'s afterburner gives much more thrust for a great deal more fuel. As needed: it is opened for a take-off along a runway too short without it, and for a dash between tiles. Never: it stays shut, and it does without either.</PhobosFlight_AfterburnerDesc>
+  <PhobosFlight_AfterburnerDesc>The {VEHICLE}'s afterburner gives much more thrust for a great deal more fuel. As needed: it is opened for a take-off along a runway too short without it, for the climb out of an attack run under fire, and for a dash between tiles. Never: it stays shut, and it does without them.</PhobosFlight_AfterburnerDesc>
   <PhobosFlight_MsgAfterburnerNeeded>The {VEHICLE} opens its afterburner when it needs to.</PhobosFlight_MsgAfterburnerNeeded>
   <PhobosFlight_MsgAfterburnerNever>The {VEHICLE} keeps its afterburner shut from now on.</PhobosFlight_MsgAfterburnerNever>
   <PhobosFlight_Dash>Dash</PhobosFlight_Dash>

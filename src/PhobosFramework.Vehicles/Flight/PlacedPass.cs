@@ -159,6 +159,9 @@ public sealed class PlacedAttackRun : PlacedPass
             }
             text.AppendLine((fail > 0 ? "PhobosAttackRun_PlacerBombletsFail" : "PhobosAttackRun_PlacerBomblets").Translate(all.Named("COUNT"), fail.Named("FAIL")).Resolve());
         }
+        // Framework 0.923.0 (AR39): what her swing would hold back, by the wind and her controls now.
+        double onLine = Flight.ShareOnLine(kind);
+        if (!kind.Targeted && onLine < 0.995) text.AppendLine("PhobosAttackRun_PlacerOffLine".Translate(((float)(1 - onLine)).ToStringPercent().Named("SHARE")).Resolve());
         if (kind.shape == RunShape.Fire && now.Plan.StripShare < 0.995f)
             text.AppendLine("PhobosAttackRun_PlacerWeather".Translate(now.Plan.StripShare.ToStringPercent().Named("SHARE")).Resolve());
         if (!now.Path.Inside(Flight.RunBounds())) text.AppendLine("PhobosAttackRun_PlacerEdge".Translate().Resolve());

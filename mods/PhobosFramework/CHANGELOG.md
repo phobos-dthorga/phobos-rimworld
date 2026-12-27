@@ -4,6 +4,35 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.923.0] - 2026-12-28 - Draft
+
+Being shot at over a map: slice ar-s4 (AR35 to AR40 and AR45; docs/development/aircraft-attack-runs.md; test rows 3300 to 3311), on the owner's go of 28 Dec 2026. The setting and its
+default are the owner's choice of 23 Dec 2026. The words, the figures and the look of the lines and signs are the agent's, for the owner to revise.
+
+### Added
+
+- **Aircraft can be shot down over a map**, yours and raiders'. Hits wear the flight controls, the engines and the airframe, and an aircraft that can no longer stay up comes down.
+- **You choose where it comes down.** With somebody at the controls it glides. The way down, the slide and where it stops are drawn on the map, and **Put down over here** points it at other ground.
+- **It slides to a stop and can be mended there**, if it finds open ground. Walls, trees and rock break or stop it, and everyone aboard is hurt by how hard it lands. Spilt fuel may burn.
+- **A sign on a hurt aircraft's bar**: H hurt, C coming down, D down, with what is wrong and what it costs.
+- **A letter the first time somebody aims at a crewed aircraft of yours**, saying what may happen and what you can do.
+- **A new setting, Aircraft can be shot down over a map**, under Aircraft and sling loads. It is on to start, and the setup asks about it. Off, only lost engines, fuel or crew bring one down.
+
+### Changed
+
+- **A hurt aircraft flies worse.** An engine out slows it and widens its turns. Worn flight controls and gusts swing it off its line, and it holds its fire while it is off.
+- **A fast aircraft is harder to hit as it crosses in front of a gun**, and no harder when it flies straight at it. With Combat Extended nothing changes: it has its own way.
+- **An aircraft too badly damaged to fly refuses to take off** and says why.
+- **An aircraft with an afterburner opens it to climb out of an attack run** while somebody aims at it.
+
+### For modders
+
+- CompProperties_PhobosFlight takes glideFigure and glideMetresPerSecond, for how far and how fast an aircraft glides without power. Left out, it glides as any aircraft on wings or on rotors would.
+
+### Save compatibility
+
+- Safe to update mid-game. **It reaches aircraft you already own.** An aircraft already coming down when you update falls as it did before.
+
 ## [0.922.0] - 2026-12-28 - Draft
 
 Sending an aircraft to work over another place: slice ar-s3 (AR28 to AR34; docs/development/aircraft-attack-runs.md; test rows 3210 to 3214), on the owner's go of 28 Dec 2026. The

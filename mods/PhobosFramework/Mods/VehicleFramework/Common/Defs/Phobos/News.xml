@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    News of the vehicle part (Framework 0.923.0; AR45 of docs/development/aircraft-attack-runs.md): this change starts on and reaches aircraft a player
+    already owns, so it is told before the first shot. Agent-authored. How to write news: docs/modding/news.md.
+  -->
+  <Phobos.Framework.News.PhobosNewsDef>
+    <defName>PhobosNews_AircraftShotDown</defName>
+    <label>aircraft can be shot down over a map</label>
+    <description>An aircraft that flies over the map, such as the Osprey or the Spartan, can now be brought down by what hits it. This starts on, for aircraft you already own too, and for raiders' as well.</description>
+    <version>0.923.0</version>
+    <date>2026-12-28</date>
+    <sections>
+      <li>
+        <heading>What may happen</heading>
+        <lines>
+          <li>Hits wear its flight controls, engines and airframe. A hurt aircraft is slower and swings off its line, and a sign on its bar says what is wrong.</li>
+          <li>One that can no longer stay up comes down. With somebody at the controls it glides, and you can press Put down over here to choose the ground.</li>
+          <li>It slides to a stop. On open ground it can be mended there. Against walls, it is wrecked.</li>
+          <li>Everyone aboard is hurt by the landing, and spilt fuel may burn.</li>
+        </lines>
+      </li>
+      <li>
+        <heading>What you can do</heading>
+        <lines>
+          <li>Break off, fly out of range or go home while it still flies well. A letter says so the first time somebody aims at one of yours.</li>
+          <li>To have it as it was, untick Aircraft can be shot down over a map in D'thorga Framework's settings, under Vehicles, Aircraft and sling loads.</li>
+        </lines>
+      </li>
+    </sections>
+    <links>
+      <li>
+        <label>Player guide</label>
+        <url>https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/player-guide/aircraft-and-sling-loads.md#shot-down-over-a-map</url>
+      </li>
+    </links>
+  </Phobos.Framework.News.PhobosNewsDef>
+</Defs>

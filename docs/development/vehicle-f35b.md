@@ -146,7 +146,7 @@ Read in our code on 23 Dec 2026 [code]. Each is a shared change in D'thorga Fram
   the destination picker shows the fuel a dash costs before it is chosen. It makes her hot: heat seekers find her from further
   ([signature and sensors](vehicle-f35b-signature-sensors.md)). A switch on her bar reads **Afterburner: as needed / never**.
   **Built (Framework 0.918.0)**: the switch, the take-off roll and the dash, which the range circle and every fuel figure of the picker count. **The climb out of a run
-  under fire has its hook only** (`RunWantsAfterburner`); the attack runs set it in `ar-s4`. On the roll it is opened only on a runway roll (lift system out, or chosen):
+  under fire** follows since Framework 0.923.0 (`ar-s4`): past its last shot, with something aiming at her (`RunWantsAfterburner`). On the roll it is opened only on a runway roll (lift system out, or chosen):
   her short roll already uses the lift system's full thrust [A].
 - **JT11. The lift system is its own system and its own parts** [A]: the lift fan, its shaft and clutch, the swivelling nozzle, the roll posts,
   the doors. Each is a part by role, wears by use (the machine model's slice `ms-s10`, breakdowns from use and never dice), and shows on the

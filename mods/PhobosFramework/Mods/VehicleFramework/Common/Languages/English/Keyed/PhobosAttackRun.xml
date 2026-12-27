@@ -71,6 +71,7 @@
   <PhobosAttackRun_InspectWaiting>Attack run: waiting its turn on the line ({WEAPON}).</PhobosAttackRun_InspectWaiting>
   <PhobosAttackRun_InspectJoining>Attack run: turning in, {LEAVES} in {SECONDS} s ({WEAPON}).</PhobosAttackRun_InspectJoining>
   <PhobosAttackRun_InspectFiring>Attack run: {FIRED} of {ROUNDS} {UNITS} {GONE}, {HELD} held back ({WEAPON}).</PhobosAttackRun_InspectFiring>
+  <PhobosAttackRun_InspectOffLine>Holding fire: off the line.</PhobosAttackRun_InspectOffLine>
   <PhobosAttackRun_InspectBeyondEdge>It is beyond the map's edge, turning back in.</PhobosAttackRun_InspectBeyondEdge>
 
   <!-- The placer's label, top to bottom -->
@@ -79,6 +80,7 @@
   <PhobosAttackRun_PlacerStopped>{WALLS} cells of wall stop rounds short; {ROOFS} roofed cells take rounds on the roof.</PhobosAttackRun_PlacerStopped>
   <PhobosAttackRun_PlacerPartsStores>Lead-in {LEADIN} cells, then {LEAVES}, then a run-out of {RUNOUT} cells.</PhobosAttackRun_PlacerPartsStores>
   <PhobosAttackRun_PlacerStoppedStores>{WALLS} burst on a wall short of their place; {ROOFS} go through a roof, which falls in.</PhobosAttackRun_PlacerStoppedStores>
+  <PhobosAttackRun_PlacerOffLine>It swings off its line: about {SHARE} will be held back.</PhobosAttackRun_PlacerOffLine>
   <PhobosAttackRun_PlacerBomblets>{COUNT} bomblets, each marked where it falls. A roof stops them.</PhobosAttackRun_PlacerBomblets>
   <PhobosAttackRun_PlacerBombletsFail>{COUNT} bomblets, each marked where it falls. A roof stops them. {FAIL} (crossed) will not go off, and lie as a hazard to anyone who steps there.</PhobosAttackRun_PlacerBombletsFail>
   <PhobosAttackRun_PlacerWeather>Wet or snowy ground shortens the fire to {SHARE} of its dry length.</PhobosAttackRun_PlacerWeather>

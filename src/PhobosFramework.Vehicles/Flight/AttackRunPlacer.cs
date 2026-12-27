@@ -297,6 +297,7 @@ public static class AttackRunView
         {
             CompPhobosFlight flight = flights[i];
             if (flight.OnLaidDrop && flight.DropLayoutNow() is { } laid) AttackRunDrawing.Draw(laid, flight.LaidDropAlong);
+            if (flight.Vehicle.Faction == Faction.OfPlayer && flight.DownLayoutNow() is { } way) EmergencyDrawing.Draw(flight, way);
             if (flight.Run is not { } run || flight.RunLayoutNow() is not { } layout) continue;
             AttackRunDrawing.Draw(layout, map, run.waiting ? 0 : run.along, run.fired + run.held);
         }

@@ -396,6 +396,7 @@ public partial class CompPhobosFlight
         if (AttackRunWeapons.Find(this, ended.weaponKey)?.Turret is { } gun) RunGuns.Release(gun);
         run = null;
         runLayout = null;
+        RunWantsAfterburner = false;
         if (why != RunEnd.Quiet && Seen.Wants("aircraft.attack-run-ended", v))
         {
             Seen.Note("aircraft.attack-run-ended", v, variant: why.ToString(),
@@ -439,7 +440,7 @@ public partial class CompPhobosFlight
     double FollowWay(RunPath path, ref float along, double wantedSpeed, float dt)
     {
         speed = (float)FlightPathRule.NextSpeed(speed, 1e6, wantedSpeed, Props.accelerationCellsPerSecond, dt);
-        (double now, double turned) = AttackRunRule.Steer(path, along, Pose, speed, Props.turnDegreesPerSecond * dt);
+        (double now, double turned) = AttackRunRule.Steer(path, along, Pose, speed, TurnRate * dt);
         along = (float)now;
         heading = (float)turned;
         double rad = heading * Math.PI / 180;
@@ -472,6 +473,8 @@ public partial class CompPhobosFlight
             RecountFriends(r);
         }
         HoldGun(r, AttackRunRule.GunHeld(r.Path, r.along, close));
+        // Framework 0.923.0 (JT10): shot at on her way out, she asks for all the thrust there is.
+        RunWantsAfterburner = along >= close && UnderFire;
         if (r.fired + r.held < r.rounds)
         {
             if (plan.Stores) ReleaseDue(r, kind, open, close);
@@ -516,7 +519,7 @@ public partial class CompPhobosFlight
             return;
         }
         // A gun that turns fires only once it points ahead of her, and no gun fires while it is being reloaded (Framework 0.879.0).
-        bool may = AttackRunRule.MayFire(line, Pose, kind.maxDegreesOff, kind.maxCellsAside)
+        bool may = AttackRunRule.MayFire(line, SwungPose, kind.maxDegreesOff, kind.maxCellsAside)
             && (weapon.Turret is not { } gun || (gun.ReloadTicks <= 0 && RunGuns.PointsAhead(gun, heading, kind.maxDegreesOff)));
         float height = GunLineLanding.HeightCells(this, kind);
         int countBefore = weapon.Rounds, firedBefore = r.fired;
@@ -690,6 +693,8 @@ public partial class CompPhobosFlight
         }
         else line = "PhobosAttackRun_InspectFiring".Translate(weapon.Named("WEAPON"), r.fired.Named("FIRED"), r.rounds.Named("ROUNDS"), r.held.Named("HELD"),
             kind.unitsLabel.Named("UNITS"), kind.goneLabel.Named("GONE")).Resolve();
+        // Framework 0.923.0 (AR39): swinging too far to fire, said while it is so.
+        if (r.along >= path.Length && r.fired + r.held < r.rounds && OffTheLine(kind)) line += "\n" + "PhobosAttackRun_InspectOffLine".Translate().Resolve();
         return BeyondEdge ? line + "\n" + "PhobosAttackRun_InspectBeyondEdge".Translate().Resolve() : line;
     }
 }

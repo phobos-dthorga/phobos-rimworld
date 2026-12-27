@@ -124,6 +124,10 @@ public class VehicleSystemsSettings : ModSettings
     /// AR23 of docs/development/aircraft-attack-runs.md; the owner's card ar-duds: a setting, off by default). High risk: our own people, long
     /// after the raid. Live: a run keeps what it was ordered with.</summary>
     public bool clusterDuds;
+    /// <summary>An aircraft over a map can be shot down: its worn controls, its airframe, its engines and its crew decide whether it stays up, and it is
+    /// steered down, slides and may burn (Framework 0.923.0; AR36 to AR40 of docs/development/aircraft-attack-runs.md; the owner's card
+    /// ar-shot-down: a setting, on by default). High risk: an aircraft and its crew at once. Live: one already coming down finishes.</summary>
+    public bool aircraftShotDown = true;
     /// <summary>An aircraft landing in poor visibility without its instruments, or with its flight controls shot about, may land hard and
     /// damage its landing gear (avionics A4; aircraft service-life upgrades, 21 Nov 2026). Moderate risk (agent's grade: damage to a part,
     /// never the crew, after the player's own choice to land), so on. Live.</summary>
@@ -463,6 +467,7 @@ public class VehicleSystemsSettings : ModSettings
         "altitudeHypoxia" => altitudeHypoxia,
         "flaresStartFires" => flaresStartFires,
         "clusterDuds" => clusterDuds,
+        "aircraftShotDown" => aircraftShotDown,
         "airDefenceSeesAircraft" => airDefenceSeesAircraft,
         "roughLandings" => roughLandings,
         "avionicsAim" => avionicsAim,
@@ -571,6 +576,7 @@ public class VehicleSystemsSettings : ModSettings
         Scribe_Values.Look(ref altitudeHypoxia, "PhobosVehicleSystems_AltitudeHypoxia", false);
         Scribe_Values.Look(ref flaresStartFires, "PhobosVehicleSystems_FlaresStartFires", false);
         Scribe_Values.Look(ref clusterDuds, "PhobosVehicleSystems_ClusterDuds", false);
+        Scribe_Values.Look(ref aircraftShotDown, "PhobosVehicleSystems_AircraftShotDown", true);
         Scribe_Values.Look(ref roughLandings, "PhobosVehicleSystems_RoughLandings", true);
         Scribe_Values.Look(ref avionicsAim, "PhobosVehicleSystems_AvionicsAim", true);
         Scribe_Values.Look(ref vehicleCabins, "PhobosVehicleSystems_VehicleCabins", true);
@@ -851,6 +857,7 @@ public class VehicleSystemsMod : SettingsBookMod
         Tick("vehicles.slingHeatDerating", "PhobosSling_SettingHeat", () => Settings.slingHeatDerating, x => Settings.slingHeatDerating = x, Defaults.slingHeatDerating);
         Tick("vehicles.slingWeather", "PhobosSling_SettingWeather", () => Settings.slingWeather, x => Settings.slingWeather = x, Defaults.slingWeather);
         Tick("vehicles.slingSlowFlight", "PhobosSling_SettingSlowFlight", () => Settings.slingSlowFlight, x => Settings.slingSlowFlight = x, Defaults.slingSlowFlight);
+        Tick("vehicles.aircraftShotDown", "PhobosVehicleSystems_SettingShotDown", () => Settings.aircraftShotDown, x => Settings.aircraftShotDown = x, Defaults.aircraftShotDown);
         Tick("vehicles.slingGroundCrew", "PhobosSling_SettingCrew", () => Settings.slingGroundCrew, x => Settings.slingGroundCrew = x, Defaults.slingGroundCrew);
         Tick("vehicles.depotFuelAgeing", "PhobosDepot_SettingFuelAgeing", () => Settings.depotFuelAgeing, x => Settings.depotFuelAgeing = x, Defaults.depotFuelAgeing);
         Tick("vehicles.depotWeather", "PhobosDepot_SettingWeather", () => Settings.depotWeather, x => Settings.depotWeather = x, Defaults.depotWeather);
@@ -1099,6 +1106,7 @@ public class VehicleSystemsMod : SettingsBookMod
         list.Check("PhobosVehicleSystems_SettingAltitudeHypoxia".Translate(), ref s.altitudeHypoxia, d.altitudeHypoxia, "PhobosVehicleSystems_SettingAltitudeHypoxiaDesc".Translate());
         // Framework 0.482.0 (ACM18): flares may start fires where they land, off until turned on.
         list.Check("PhobosVehicleSystems_SettingFlaresStartFires".Translate(), ref s.flaresStartFires, d.flaresStartFires, "PhobosVehicleSystems_SettingFlaresStartFiresDesc".Translate());
+        list.Check("PhobosVehicleSystems_SettingShotDown".Translate(), ref s.aircraftShotDown, d.aircraftShotDown, "PhobosVehicleSystems_SettingShotDownDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingClusterDuds".Translate(), ref s.clusterDuds, d.clusterDuds, "PhobosVehicleSystems_SettingClusterDudsDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingRoughLandings".Translate(), ref s.roughLandings, d.roughLandings, "PhobosVehicleSystems_SettingRoughLandingsDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingAvionicsAim".Translate(), ref s.avionicsAim, d.avionicsAim, "PhobosVehicleSystems_SettingAvionicsAimDesc".Translate());

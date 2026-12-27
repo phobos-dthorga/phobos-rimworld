@@ -206,6 +206,19 @@ public class CompProperties_PhobosFlight : VehicleCompProperties
     /// <summary>Seconds for its rotors to run down to rest once the engines stop (authored; a real rotor takes longer without a brake).</summary>
     public float rotorRunDownSeconds = 10f;
 
+    /// <summary>
+    /// How far it glides with no engine, metres forward for each metre down, and how fast, metres a second (Framework 0.923.0; AR37 in
+    /// docs/development/aircraft-attack-runs.md). Left out: 14 at 62 on wings, as a transport's; 4 at 30 on rotors, a helicopter's descent with its
+    /// rotor turned by the air (all authored). How far that is over a map follows from its height and its circling speed.
+    /// </summary>
+    public float glideFigure = float.NaN;
+    public float glideMetresPerSecond = float.NaN;
+
+    /// <summary>Whether it flies on wings between its hovers, or never hovers.</summary>
+    public bool OnWings => !canHover || wingBorne;
+    public float GlideFigure => !float.IsNaN(glideFigure) ? glideFigure : OnWings ? 14f : 4f;
+    public float GlideMetresPerSecond => !float.IsNaN(glideMetresPerSecond) ? glideMetresPerSecond : OnWings ? 62f : 30f;
+
     /// <summary>The strip a rolling landing needs, cells.</summary>
     public int LandingRollCells => landingRollCells > 0 ? landingRollCells : fullRollCells;
 
@@ -232,6 +245,7 @@ public class CompProperties_PhobosFlight : VehicleCompProperties
         if (dashSpeedFactor < 1f) yield return "dashSpeedFactor may not be under 1";
         if (fuelDumpPerSecond < 0f) yield return "fuelDumpPerSecond may not be negative";
         foreach (ExhaustSpot spot in exhaust) if (spot.radius <= 0f || spot.heat <= 0f) yield return "an exhaust spot needs a radius and a heat above 0";
+        if (glideFigure <= 0f || glideMetresPerSecond <= 0f) yield return "glideFigure and glideMetresPerSecond must be above 0, or left out";
         if (landingRollCells > 0 && landingRollCells < shortestRollCells) yield return "landingRollCells may not be shorter than shortestRollCells";
         if (orbitRadiusCells < tightest) yield return $"orbitRadiusCells {orbitRadiusCells} is tighter than it can turn at its circling speed ({tightest:0.0} cells)";
     }
@@ -304,8 +318,9 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
     /// <summary>Its height now, metres.</summary>
     public float HeightMetresNow => Climb * Props.flightHeightMetres;
 
-    /// <summary>The share of its speed it flies at now: less with a load hanging (the sling's slung flight, Framework 0.161.0).</summary>
-    float LoadSpeedShare => Vehicle.GetComp<CompPhobosSling>()?.MapSpeedShare ?? 1f;
+    /// <summary>The share of its speed it flies at now: less with a load hanging (the sling's slung flight, Framework 0.161.0), and with an engine out
+    /// (Framework 0.923.0, AR39).</summary>
+    float LoadSpeedShare => (Vehicle.GetComp<CompPhobosSling>()?.MapSpeedShare ?? 1f) * EngineShare;
 
     /// <summary>How far it has climbed: 0 on the ground to 1 at its flight height.</summary>
     public float Climb => state == FlightState.Ground ? 0f : climb;
@@ -377,6 +392,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         ExposeHome();
         ExposeMission();
         ExposeHeavy();
+        ExposeEmergency();
         if (Scribe.mode == LoadSaveMode.PostLoadInit && departNodes is { Count: 0 }) departNodes = null;
     }
 
@@ -462,6 +478,10 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         departAction = null;
         inTransit = false;
         hoverCosted = false;
+        down = DownHow.None;
+        downLayout = null;
+        slideGround = null;
+        RunWantsAfterburner = false;
         Vehicle.Transform.rotation = 0f;
         FlightRegistry.Remove(this);
     }
@@ -517,6 +537,12 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         }
         if (CompPhobosVehicleSystems.Of(v)?.LaunchRefusal() is { } systems) return systems;
         if (LaunchChecks.Refusal(v) is { } other) return other;
+        // Framework 0.923.0 (AR36): what could not stay up may not leave the ground.
+        if (UnfitWhy() is { } unfit)
+        {
+            Seen.Note("aircraft.unfit-refused", v, unfit);
+            return "PhobosFlight_RefuseUnfit".Translate(who, unfit.Named("WHY")).Resolve();
+        }
         return null;
     }
 
@@ -977,7 +1003,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         }
         if (climb < 1f) climb = Mathf.Min(1f, climb + dt / Props.climbSeconds);
         double wanted = OrbitRule.Heading(x, z, orbitX, orbitZ, orbitRadius, OrbitClockwise, heading);
-        heading = (float)FlightPathRule.TurnToward(heading, wanted, Props.turnDegreesPerSecond * dt);
+        heading = (float)FlightPathRule.TurnToward(heading, wanted, TurnRate * dt);
         speed = (float)FlightPathRule.NextSpeed(speed, 1e6, Props.OrbitSpeed * LoadSpeedShare, Props.accelerationCellsPerSecond, dt);
         MoveAlongHeading(speed * dt);
     }
@@ -1012,6 +1038,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         }
         float dt = 1f / TicksPerSecond;
         RotorStep();
+        SwingStep(dt);
         // Framework 0.174.0: the sound of its flight, except while Vehicle Framework's own launch sound plays for a journey.
         if (!flightSoundOn && !Departing) StartFlightSound();
         if (v.vehiclePather.Moving) v.vehiclePather.StopDead();
@@ -1069,6 +1096,12 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
                 if (climb <= 0f) TouchDown();
                 break;
             case FlightState.ComingDown:
+                // Framework 0.923.0 (AR37): steered down along its glide, sliding, or falling with nobody to steer it.
+                if (down != DownHow.None)
+                {
+                    DownStep(dt);
+                    break;
+                }
                 if (speed > 0f && HasTarget) Step(dt);
                 climb = Mathf.Max(0f, climb - dt / Props.fallSeconds);
                 if (climb <= 0f) ForcedLanding();
@@ -1086,10 +1119,16 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         if (v.Spawned && Airborne && (now + v.thingIDNumber) % DryLookTicks == DryLookOffset) DryLook();
         // Framework 0.892.0 (AO1): on a mission, its circle begun and its fuel for home.
         if (onMission && v.Spawned && Airborne && (now + v.thingIDNumber) % JudgeEveryTicks == 30) MissionLook();
-        if (raider != null && v.Spawned && Airborne && (now + v.thingIDNumber) % RaiderThinkTicks == 0) RaiderThink();
+        // One coming down has nothing left to decide (Framework 0.923.0: a glide outlasts the fall it was).
+        if (raider != null && v.Spawned && Airborne && state != FlightState.ComingDown && (now + v.thingIDNumber) % RaiderThinkTicks == 0) RaiderThink();
+        // Framework 0.923.0 (AR45): once a second, whether anything aims at it.
+        if (v.Spawned && Airborne && (now + v.thingIDNumber) % JudgeEveryTicks == AimLookOffset) AimLook();
         // Framework 0.161.0: a load to lift or set down from a hover.
         if (v.Spawned && Airborne && (now + v.thingIDNumber) % RaiderThinkTicks == 15) v.GetComp<CompPhobosSling>()?.FlightThink(this);
     }
+
+    /// <summary>Its look for anything aiming at it falls between its other looks of each second.</summary>
+    const int AimLookOffset = 45;
 
     bool HasTarget => !float.IsNaN(targetX);
 
@@ -1168,6 +1207,12 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         }
         // Coming down onto a strip already: it rolls in whatever the margin.
         if (state == FlightState.RollingLanding) return;
+        // Framework 0.923.0 (AR36): its flight controls no longer answer, or its airframe has failed.
+        if (UnfitWhy() is { } unfit)
+        {
+            BeginFall(unfit);
+            return;
+        }
         if (hold == FlightHold.Falling)
         {
             // Framework 0.316.0: an aeroplane with every engine out comes down.
@@ -1227,7 +1272,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         float dx = targetX - x, dz = targetZ - z;
         float distance = Mathf.Sqrt(dx * dx + dz * dz);
         double wanted = FlightPathRule.HeadingTo(dx, dz, heading);
-        heading = (float)FlightPathRule.TurnToward(heading, wanted, Props.turnDegreesPerSecond * dt);
+        heading = (float)FlightPathRule.TurnToward(heading, wanted, TurnRate * dt);
         double share = FlightPathRule.TurnSpeedShare(FlightPathRule.Turn(heading, wanted));
         bool mustKeepMoving = (KeepsFlying && state == FlightState.Moving) || Departing || raider is { stage: RaiderStage.Leaving };
         // An aircraft that cannot hover flies its leg through at speed; it does not brake to stop where it cannot hold.
@@ -1511,6 +1556,12 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         if (state == FlightState.LineWork) DropLines();
         state = FlightState.ComingDown;
         landCell = IntVec3.Invalid;
+        // Framework 0.923.0 (AR37): it is steered down as far as anything of it still answers. Engines cut by order keep the fall that order names.
+        if (Emergencies && !enginesCut)
+        {
+            StartDown(why);
+            return;
+        }
         if (v.Faction == Faction.OfPlayer)
         {
             Messages.Message("PhobosFlight_MsgComingDown".Translate(v.LabelShort.Named("VEHICLE"), why.Named("WHY")).Resolve(), v, MessageTypeDefOf.ThreatSmall);
@@ -1535,33 +1586,10 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         enginesCut = false;
         HurtAboard(v, (float)FlightPathRule.ForcedLandingHarm(m));
         string? wreck = FlightRules.SpotRefusal(v, cell, rot, forced: true);
-        bool wasRaider = IsRaider;
         NamedArgument who = v.LabelShort.Named("VEHICLE");
         if (wreck != null || IsRaider)
         {
-            if (IsRaider)
-            {
-                // Framework 0.157.0: a raiders' aircraft that comes down is always a wreck, never a prize (the owner's choice).
-                LostToHome();
-                raider = null;
-                Seen.Note("aircraft.raider", v, variant: "shot-down");
-                Messages.Message("PhobosFlight_MsgRaiderDown".Translate(who, (v.Faction?.Name ?? "").Named("FACTION")).Resolve(), new TargetInfo(cell, v.Map),
-                    v.Faction != null && v.Faction.HostileTo(Faction.OfPlayer) ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NegativeEvent);
-            }
-            else
-            {
-                Seen.Note("aircraft.flight-forced", v, wreck, "wrecked");
-                if (v.Faction == Faction.OfPlayer) Messages.Message("PhobosFlight_MsgWrecked".Translate(who, wreck!.Named("WHY")).Resolve(), new TargetInfo(cell, v.Map), MessageTypeDefOf.NegativeEvent);
-            }
-            bool prize = raider == null && !wasRaider;
-            state = FlightState.Ground;
-            FlightRegistry.Remove(this);
-            StopTicking();
-            UnloadBeforeWreck(v, cell);
-            // Fault-read W9 (Framework 0.167.0): through Vehicle Framework's own destruction, its wreck left as the design says; a raiders'
-            // aircraft leaves none, so it is never a prize.
-            // Framework 0.187.0: with hulls left on, a raiders' aircraft still leaves none (the owner's choice: never a prize).
-            using (prize ? null : VehicleHulls.Suppress()) v.Kill(null, DestroyMode.KillFinalize, spawnWreckage: prize);
+            Wreck(cell, wreck);
             return;
         }
         PutDown(cell, rot);
@@ -1580,6 +1608,36 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         // Framework 0.185.0 (EM23, EM13): the logbook, and a tale for everyone who walks away from it.
         VehicleStory.HardLanding(v);
         EnginesOffAfterLanding(v);
+    }
+
+    /// <summary>It is lost where it came down: said, its cargo set down beside it, and destroyed through Vehicle Framework.</summary>
+    void Wreck(IntVec3 cell, string? wreck)
+    {
+        VehiclePawn v = Vehicle;
+        NamedArgument who = v.LabelShort.Named("VEHICLE");
+        bool wasRaider = IsRaider;
+        if (wasRaider)
+        {
+            // Framework 0.157.0: a raiders' aircraft that comes down is always a wreck, never a prize (the owner's choice).
+            LostToHome();
+            raider = null;
+            Seen.Note("aircraft.raider", v, variant: "shot-down");
+            Messages.Message("PhobosFlight_MsgRaiderDown".Translate(who, (v.Faction?.Name ?? "").Named("FACTION")).Resolve(), new TargetInfo(cell, v.Map),
+                v.Faction != null && v.Faction.HostileTo(Faction.OfPlayer) ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NegativeEvent);
+        }
+        else
+        {
+            Seen.Note("aircraft.flight-forced", v, wreck, "wrecked");
+            if (v.Faction == Faction.OfPlayer) Messages.Message("PhobosFlight_MsgWrecked".Translate(who, wreck!.Named("WHY")).Resolve(), new TargetInfo(cell, v.Map), MessageTypeDefOf.NegativeEvent);
+        }
+        state = FlightState.Ground;
+        FlightRegistry.Remove(this);
+        StopTicking();
+        UnloadBeforeWreck(v, cell);
+        // Fault-read W9 (Framework 0.167.0): through Vehicle Framework's own destruction, its wreck left as the design says; a raiders'
+        // aircraft leaves none, so it is never a prize.
+        // Framework 0.187.0: with hulls left on, a raiders' aircraft still leaves none (the owner's choice: never a prize).
+        using (wasRaider ? VehicleHulls.Suppress() : null) v.Kill(null, DestroyMode.KillFinalize, spawnWreckage: !wasRaider);
     }
 
     /// <summary>
@@ -1816,6 +1874,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
     {
         if (!Airborne) return GroundInspect() ?? base.CompInspectStringExtra();
         string text = FlightText.Inspect(this);
+        if (EmergencyInspect() is { } comingDown) text += "\n" + comingDown;
         if (RunInspect() is { } onRun) text += "\n" + onRun;
         if ((HeavyInspect() ?? HomeInspect() ?? MissionInspect()) is { } errand) text += "\n" + errand;
         return text;

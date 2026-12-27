@@ -195,7 +195,7 @@ public sealed partial class VehicleMotionFx : IFxSource
         double strength = FxRule.Downwash(flight.RotorShare, flight.HeightMetresNow, r.downwashReachMetres) * density;
         int count = Mathf.Min(12, FxRule.Count(r.downwashPerHour * strength, ticks, Rand.Value));
         if (count <= 0) return;
-        Vector3 centre = flight.Airborne ? flight.TrueCenter : v.DrawPos;
+        Vector3 centre = flight.Airborne ? flight.DrawnCenter : v.DrawPos;
         (float halfLength, _) = VehicleFx.Half(v);
         string? seen = null;
         for (int i = 0; i < count; i++)

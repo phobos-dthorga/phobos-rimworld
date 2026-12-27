@@ -620,6 +620,34 @@
    "slices": [
     "ar-s3"
    ]
+  },
+  {
+   "id": "ar-raider-down",
+   "question": "A raiders' aircraft now glides and slides to a stop as yours does. When it comes to rest whole, what should become of it?",
+   "options": [
+    {
+     "id": "gone",
+     "label": "Lost, with nothing left of it",
+     "detail": "In the game now, as you chose for raiders' aircraft before. Its people and its cargo are left on the ground, and the people are hurt"
+    },
+    {
+     "id": "hull",
+     "label": "A hull to take apart",
+     "detail": "The same, and the hull stays where it stopped. Your people can salvage parts and steel from it, but never fly it"
+    },
+    {
+     "id": "prize",
+     "label": "Yours to capture and mend",
+     "detail": "Shooting one down over open ground could win you an aircraft worth thousands, badly damaged"
+    }
+   ],
+   "lean": "gone",
+   "why": "You chose earlier that a raiders' aircraft is never a prize. A hull would look better after a slide you have just watched, but parts for an Osprey are worth a lot, so it is yours to say",
+   "from": "docs/development/aircraft-attack-runs.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "ar-s4"
+   ]
   }
  ]
 }

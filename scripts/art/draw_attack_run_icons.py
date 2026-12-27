@@ -6,7 +6,7 @@ an unexploded bomblet lies as.
 
 Why by script (agent's choice, 23 Dec 2026, for the owner to revise; docs/development/aircraft-attack-runs.md, slice ar-s1): buttons only,
 drawn the same way as the quiet switch's and the systems schematic's, with no graphics card, the same files every time. Shapes come from
-icon_shapes.py. The six kinds of slice ar-s2 were added on 28 Dec 2026, each showing the weapon itself, so they are told apart at a glance.
+icon_shapes.py. The six kinds of slice ar-s2 were added on 28 Dec 2026, each showing the weapon itself, so they are told apart at a glance; the one that points an aircraft coming down, the same day.
 The unexploded bomblet is a stand-in: it lies in the world, where the final picture is the owner's to pick.
 """
 from __future__ import annotations
@@ -26,6 +26,7 @@ PATH = (120, 196, 220)    # a muted sky blue: the way she flies
 STRIKE = (204, 72, 60)    # a muted red: stopped
 BOMB = (104, 116, 92)     # a muted olive: what she lets go of
 FIRE = (222, 112, 48)     # a muted orange: flame
+EARTH = (110, 86, 62)     # a muted brown: the ground
 
 RECORD = """# {name}
 
@@ -52,24 +53,25 @@ WHAT = {
     'RunCluster': "an attack run's button for cluster bombs (AR23), a case open in two halves over an oval of bomblets",
     'RunGuided': "an attack run's button for guided bombs (AR24), a bomb falling into a red aiming ring",
     'RunSeeker': "an attack run's button for missiles that follow a radar (AR25), a missile flying at a dish that is transmitting",
+    'PointDown': "the Put down over here button of an aircraft that is coming down (AR37), its nose lowered toward the ground and its way there",
     'UnexplodedBomblet': "a bomblet from a cluster bomb that did not go off (AR23), a small round bomb with its tail ribbon, half dug into the "
                          "earth",
 }
 
 # The day each was drawn where it was not the first, 23 Dec 2026; the size where it is not a button's; and those that only stand in.
-WHEN = {name: '28 Dec 2026' for name in ('RunRockets', 'RunBombs', 'RunFire', 'RunCluster', 'RunGuided', 'RunSeeker', 'UnexplodedBomblet')}
+WHEN = {name: '28 Dec 2026' for name in ('RunRockets', 'RunBombs', 'RunFire', 'RunCluster', 'RunGuided', 'RunSeeker', 'PointDown', 'UnexplodedBomblet')}
 SIZES = {'UnexplodedBomblet': 64}
 STAND_INS = {'UnexplodedBomblet'}
 
 
-def aircraft(d, nose, size=1.0):
-    """An aircraft seen from above, pointing up and right, its nose at <nose>: a body, swept wings and a tail."""
+def aircraft(d, nose, size=1.0, down=False):
+    """An aircraft seen from above, pointing up and right (down and right with <down>), its nose at <nose>: a body, swept wings and a tail."""
     nx, ny = nose
 
     def p(along, aside):
         # along: back from the nose down the body; aside: to its right. The body runs down and left at 45 degrees.
         k = 0.7071 * size
-        return (nx - along * k + aside * k, ny + along * k + aside * k)
+        return (nx - along * k + aside * k, ny - (along + aside) * k if down else ny + (along + aside) * k)
 
     shapes.pipe(d, [p(44, -26), p(22, 0), p(44, 26)], STEEL, width=int(9 * size))     # the wings
     shapes.pipe(d, [p(62, -11), p(56, 0), p(62, 11)], STEEL, width=int(6 * size))     # the tail
@@ -208,6 +210,15 @@ def run_seeker():
     return big
 
 
+def point_down():
+    big, d = shapes.canvas()
+    shapes.block(d, (8, 100, 120, 120), EARTH)                                     # the ground
+    shapes.pipe(d, [(68, 64), (84, 80)], PATH, width=7)                            # the way down to it
+    shapes.arrowhead(d, (98, 94), (12, 12), 18, PATH)
+    aircraft(d, (60, 56), size=0.82, down=True)
+    return big
+
+
 def unexploded_bomblet():
     big, d = shapes.canvas()
     shapes.pipe(d, [(72, 40), (88, 24), (84, 10), (102, 8)], STRIKE, width=8)     # its ribbon
@@ -216,13 +227,13 @@ def unexploded_bomblet():
     # The earth it lies in, over its lower part.
     s = shapes.SCALE
     d.ellipse((14 * s, 76 * s, 112 * s, 116 * s), fill=shapes.OUTLINE)
-    d.ellipse((19 * s, 81 * s, 107 * s, 111 * s), fill=shapes.shade((110, 86, 62), 0))
+    d.ellipse((19 * s, 81 * s, 107 * s, 111 * s), fill=shapes.shade(EARTH, 0))
     return big
 
 
 ICONS = {'GunLine': gun_line, 'BreakOff': break_off, 'RunSettings': run_settings, 'RunLines': run_lines, 'RunRockets': run_rockets,
          'RunBombs': run_bombs, 'RunFire': run_fire, 'RunCluster': run_cluster, 'RunGuided': run_guided, 'RunSeeker': run_seeker,
-         'UnexplodedBomblet': unexploded_bomblet}
+         'PointDown': point_down, 'UnexplodedBomblet': unexploded_bomblet}
 
 
 def main(argv=None) -> int:

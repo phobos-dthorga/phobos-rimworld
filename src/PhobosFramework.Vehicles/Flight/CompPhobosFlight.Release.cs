@@ -56,7 +56,7 @@ public partial class CompPhobosFlight
     {
         PhobosAttackRunKindDef kind = weapon.Kind;
         if (weapon.Refusal() != null || weapon.Holder.TicksToReady(weapon.Def) > 0) return false;
-        if (!plan.Targeted) return AttackRunRule.MayFire(r.Line, Pose, kind.maxDegreesOff, kind.maxCellsAside);
+        if (!plan.Targeted) return AttackRunRule.MayFire(r.Line, SwungPose, kind.maxDegreesOff, kind.maxCellsAside);
         LocalTargetInfo target = TargetOf(r, index);
         Vector3 there = ReleaseLanding.TargetPoint(target);
         if (!ReleaseRule.InsideReach(Pose, there.x, there.z, weapon.Figures.reachCells, kind.noseDegrees)) return false;

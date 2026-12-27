@@ -118,6 +118,7 @@ public partial class CompPhobosFlight
         EndGroundWork();
         ForgetHeavy();
         heldRounds = false;
+        downed = false;
         EndMission();
         if (v.Map?.Parent is not { } place || (!v.Map.IsPlayerHome && LeftPlace is { } known && known != place)) return;
         leftPlace = place;

@@ -1,6 +1,6 @@
 # Attack runs and sorties, for any aircraft of ours (23 Dec 2026)
 
-**Status (28 Dec 2026):** slice `ar-s1` is built (Framework 0.876.0, Vehicles 0.173.0): the run kit and the gun line, AR1 to AR19 ([what was built and what differs](#what-ar-s1-built-and-how-it-differs-from-the-design)). **`ar-s5` is built** (Framework 0.879.0 and 0.879.1, Vehicles 0.174.0 and 0.175.0, Patches 0.67.0): the Osprey's belly minigun flies the gun line, so does a fixed .50 nose gun as a new upgrade, guns are filled by many hands, and the drop pass is laid on the same placer ([what was built](#what-ar-s5-built-and-how-it-differs-from-the-design)). **`ar-s2` is built** (Framework 0.919.0): rockets, plain bombs, fire bombs, cluster bombs, guided bombs and missiles at a radar, AR20 to AR25, flown with test loads until an aircraft carries its own ([what was built](#what-ar-s2-built-and-how-it-differs-from-the-design)). **`ar-s3` is built** (Framework 0.922.0): the sortie, with its reach drawn on the world map, the fuel for the time over the place chosen before she goes, and the point she circles picked where the place is open, AR28 to AR34 ([what was built](#what-ar-s3-built-and-how-it-differs-from-the-design)). AR26, AR27, AR35 to AR40 and AR43 to AR46 are designed, not built. **The owner answered its six cards the same day** ([the answers](#open-questions-as-cards)). This is tracker row MV10 (attack runs, damage and fire on a
+**Status (28 Dec 2026):** slice `ar-s1` is built (Framework 0.876.0, Vehicles 0.173.0): the run kit and the gun line, AR1 to AR19 ([what was built and what differs](#what-ar-s1-built-and-how-it-differs-from-the-design)). **`ar-s5` is built** (Framework 0.879.0 and 0.879.1, Vehicles 0.174.0 and 0.175.0, Patches 0.67.0): the Osprey's belly minigun flies the gun line, so does a fixed .50 nose gun as a new upgrade, guns are filled by many hands, and the drop pass is laid on the same placer ([what was built](#what-ar-s5-built-and-how-it-differs-from-the-design)). **`ar-s2` is built** (Framework 0.919.0): rockets, plain bombs, fire bombs, cluster bombs, guided bombs and missiles at a radar, AR20 to AR25, flown with test loads until an aircraft carries its own ([what was built](#what-ar-s2-built-and-how-it-differs-from-the-design)). **`ar-s3` is built** (Framework 0.922.0): the sortie, with its reach drawn on the world map, the fuel for the time over the place chosen before she goes, and the point she circles picked where the place is open, AR28 to AR34 ([what was built](#what-ar-s3-built-and-how-it-differs-from-the-design)). **`ar-s4` is built** (Framework 0.923.0): an aircraft can be shot down over a map, and glides, is pointed at open ground and slides to a stop, AR35 to AR40 and AR45, behind its setting, which starts on ([what was built](#what-ar-s4-built-and-how-it-differs-from-the-design)). AR26, AR27, AR43 and AR46 are designed, not built. **The owner answered its six cards the same day** ([the answers](#open-questions-as-cards)). This is tracker row MV10 (attack runs, damage and fire on a
 shoot-down, an emergency landing, wobble), designed as a shared kit in D'thorga Framework. Its slices are in `config/designs/ar.json`, and what is
 still open is a card on the Decisions page (`ar-` ids). Its first user is [the F-35B](vehicle-f35b.md).
 
@@ -308,7 +308,7 @@ In `config/designs/ar.json`; each is its own session.
 | `ar-s1` | **Built** (Framework 0.876.0). The run kit: placer, preview, join (from beyond the edge too), firing limits, pull-out, fuel phase, the gun line, kinds as Defs (AR1 to AR19) | - |
 | `ar-s2` | **Built** (Framework 0.919.0). Things that are released: rockets, plain bombs, incendiaries, cluster bombs, guided bombs, missiles at the ground (AR20 to AR25), against a small store interface the jet's stores then fill | `ar-s1` |
 | `ar-s3` | **Built** (Framework 0.922.0). The sortie: reach rings, time over the target, over the target, going home (AR28 to AR34) | `ar-s1`, `ao-s2` |
-| `ar-s4` | Being shot at over a map: disable before destroy, the emergency landing, fire, wobble, behind its setting, which starts on; players told first (AR35 to AR40, AR45) | `ar-s1` |
+| `ar-s4` | **Built** (Framework 0.923.0). Being shot at over a map: disable before destroy, the emergency landing, fire, wobble, behind its setting, which starts on; players told first (AR35 to AR40, AR45) | `ar-s1` |
 | `ar-s5` | **Built** (Framework 0.879.0 and 0.879.1). Rearming guns by many hands; the Osprey's belly gun on the gun line, then her fixed nose gun; the drop pass on the new placer (AR41, AR42) | `ar-s1` |
 | `ar-s6` | Sketch: side guns in a circle, the dive, other authors' aircraft, and the kinds the jet leaves: rockets on the Osprey, incendiaries and cluster bombs on the C-27J (AR26, AR27, AR43, AR46) | `ar-s2` |
 
@@ -504,6 +504,41 @@ only for a place that may be ordered.
 **Its cost**: while a place is picked, the reach is worked out twice a second and 450 short lines are drawn a frame at most; nothing at any other time. **Not measured.**
 
 **What it leaves**: marking which weapons bring her home when spent, with the jet's stores (`f35-s3`).
+
+## What ar-s4 built, and how it differs from the design
+
+Slice `ar-s4` (Framework 0.923.0; the owner's go of 28 Dec 2026, the same words as `ar-s2`'s). **Not seen**: none of it was watched in the running game by
+the agent. Test rows 3300 to 3311. It builds UA32 and UA40 of [autonomous aircraft](autonomous-aircraft.md) and AM1 of [airmanship](airmanship.md) **over an
+open map**; between places on the world map nothing changed.
+
+| Row | What was built | What differs, or was simplified [A] |
+| --- | --- | --- |
+| AR35 | A shot's chance to hit is lessened by her speed across the shooter's view: a half at 8 cells a second, nothing for one that hovers or comes straight at the gun. It is in the game's own shot report and Vehicle Framework's, so the game's tip shows the figure. For anyone's aircraft on our flight. Nothing under Combat Extended | - |
+| AR36 | She comes down when her flight controls answer under 35%, her airframe is under its share, her engines cannot hold her, her fuel is gone or nobody aboard can fly her. The first two are new over a map. As badly hurt on the ground, she refuses to take off | The limits are the ones that held between places already |
+| AR37 | With control left she glides, and her crew take the best ground in reach: open before walls, away from our people. The player may point her elsewhere, as often as they like, until she is nearly down. She touches down and slides; the slide follows her speed and the ground; what stands in her way breaks or stops her. With nobody to steer her, or no controls, she falls where she is | **Her glide is in metres and seconds, the map in cells**: her height and glide figure say how long she has, and her speed over the map how far that is. **A failed airframe still glides**, up to half as long. On wings she touches down at her lift-off speed, on rotors at two fifths of her circling speed |
+| AR38 | The share of her fuel that her parts lost is spilt round her and may catch, likelier the more there is; already burning, it always does. From there the game's own fire and the mods' cook-off carry on | - |
+| AR39 | Worn controls and gusts swing her to each side of her course; both together are worse than their sum. She is drawn there, her weapons' limits are held to it, and a run says "holding fire: off the line". An engine out slows her by the cube root of the share left, and her turn with it | The run's label gives the share of its shots she can expect to get off, before it is ordered |
+| AR40 | A sign on her bar, a letter in a shape with a word: H hurt, C coming down, D down; what is wrong is in its tip. Over any aircraft coming down, the word and the seconds left. The smoke of a hurt or burning engine was there already (FX25) | No new warning tone: the letter is the game's own, and stops the game where the player has it so |
+| AR45 | A page of the update's news, a question in the setup wizard, and once in a game a letter, when somebody first aims at a crewed aircraft of the player's | - |
+
+**The hook the F-35B left is used** (`RunWantsAfterburner`): on the way out of a run, with something aiming at her, an aircraft with an afterburner opens it.
+
+**The way she is told is the way she goes** (`SlideGround`, `DownLayout`): what is drawn and what happens read the same ground through the same sum, and a figure note keeps the
+length drawn beside the length slid.
+
+**Other choices of the agent's, for the owner to revise**: **Cut the engines** keeps its old fall, since it is the player's own order; **raiders' aircraft** glide and slide as ours do and
+**always end as a wreck** (card `ar-raider-down`); a crewless one gives a message where a crewed one gives a letter; "hurt" is an engine out, controls under 85% or an airframe
+under half; the swing is up to 2 cells for worn controls, 0.6 for gusts and 1.5 more for both, from 14 to 37 knots of wind, over 5 seconds; the glide is 14 at 62 m/s on wings and 4 at
+30 m/s on rotors, **authored figures, not any aircraft's own**.
+
+**The screen's seven lines** (the shared rule, `designs.md`): the parts of coming down are named as they happen (gliding, sliding, down); every colour has a word or a letter with it (the label at
+the mouse says what green, orange and red mean at that spot); every time is in seconds and every share in percent; the letter's last line says what to do; one name for each thing
+in the letter, the button and the guide; Escape leaves the pointing and she keeps the way she had; with nothing in reach she goes straight on, and says so by where the line ends.
+
+**Its cost**: her fitness once a second, a look at who aims at her once a second, and the crew's search for ground once as she starts down (at most 133 ways laid out). The way down is drawn from
+one layout, its people counted once a second. Nothing for an aircraft on the ground that is not selected. **Not measured.**
+
+**What it leaves**: a deep-water ditching is a wreck (the raft is WB11's); a beacon (SV110), since she is in plain view; the pilot's ejection and the wreck to be salvaged, with the jet (`f35-s9`).
 
 ## What a next game would need
 

@@ -1812,7 +1812,9 @@ The Osprey's (`Patches/Osprey/Flight_Osprey.xml`) is the rotorcraft example, wit
 | `turnDegreesPerSecond` | How fast it turns (45). |
 | `climbSeconds` | Seconds from the ground to flight height (6). |
 | `descentSeconds` | Seconds from flight height to a landing spot (8). |
-| `fallSeconds` | Seconds to the ground when it cannot stay up (3). |
+| `fallSeconds` | Seconds to the ground when it cannot stay up and nobody can steer it (3). |
+| `glideFigure` | Metres it goes forward for each metre it comes down, with no engine (left out: 14 on wings, 4 on rotors; authored). |
+| `glideMetresPerSecond` | Its real speed as it glides, which with the figure says how long it takes to come down (left out: 62 on wings, 30 on rotors; authored). |
 | `flightHeightMetres` | The one height it flies a map at: what ropes, hoist and shadow read (60). |
 | `shortestRollCells` | Shortest take-off roll, just too heavy to lift straight up (5). |
 | `fullRollCells` | Full roll at its rolling share, and a rolling landing's strip (20). |

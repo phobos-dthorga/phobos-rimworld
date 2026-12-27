@@ -50,7 +50,7 @@ public static class Patch_VehicleDrawTracker_DrawPos_Flight
     public static void Postfix(VehiclePawn ___vehicle, ref Vector3 __result)
     {
         if (!FlightRegistry.Any || FlightRegistry.Get(___vehicle) is not { } flight) return;
-        Vector3 centre = flight.TrueCenter;
+        Vector3 centre = flight.DrawnCenter;
         __result = new Vector3(centre.x, flight.Climb > 0f ? SkyDrawing.InSkyAltitude : __result.y, centre.z);
     }
 }

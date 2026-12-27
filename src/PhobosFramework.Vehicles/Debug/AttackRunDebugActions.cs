@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using LudeonTK;
@@ -5,6 +6,7 @@ using Phobos.Framework.Debug;
 using Phobos.Framework.Emitters;
 using Phobos.Framework.Skies;
 using RimWorld;
+using UnityEngine;
 using Vehicles;
 using Verse;
 
@@ -137,5 +139,52 @@ public static class AttackRunDebugActions
         List<string> found = map.listerThings.AllThings.Where(t => GroundSeekers.Finds(map, Faction.OfPlayer, t)).Select(t => t.LabelShort + " at " + t.Position).ToList();
         Messages.Message(found.Count == 0 ? "Nothing hostile on this map is transmitting." : "Transmitting now: " + found.ToCommaList() + ".",
             MessageTypeDefOf.NeutralEvent, historical: false);
+    }
+    /// <summary>Hurts the selected aircraft in one way, or mends it, so each way down can be seen without waiting to be shot at (Framework 0.923.0).</summary>
+    [DebugAction(DebugCategory.Name, "Aircraft: hurt it, or bring it down...", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    static void Hurt()
+    {
+        List<CompPhobosFlight> flights = Selected();
+        if (flights.Count == 0)
+        {
+            Messages.Message("Select an aircraft that flies over the map first.", MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        var options = new List<FloatMenuOption>();
+        void Add(string label, Action<VehiclePawn, CompPhobosVehicleSystems> act) => options.Add(new FloatMenuOption(label, () =>
+        {
+            foreach (CompPhobosFlight flight in flights)
+            {
+                if (CompPhobosVehicleSystems.Of(flight.Vehicle) is { } comp) act(flight.Vehicle, comp);
+            }
+        }));
+        Add("One engine out", (_, comp) =>
+        {
+            if (comp.PartsOf("Engine").FirstOrDefault(p => p.Health > 0f) is { } engine) comp.BreakPart(engine);
+        });
+        Add("Every engine out", (_, comp) =>
+        {
+            foreach (VehicleComponent engine in comp.PartsOf("Engine").ToList()) comp.BreakPart(engine);
+        });
+        Add("Flight controls at 60%", (v, comp) => SetControls(v, comp, 0.6f));
+        Add("Flight controls gone", (v, comp) => SetControls(v, comp, 0f));
+        Add("Airframe failed", (v, comp) =>
+        {
+            HashSet<VehicleComponent> kept = comp.PartsOf("Engine").Concat(Controls(v)).ToHashSet();
+            foreach (VehicleComponent part in v.statHandler.components.Where(p => !kept.Contains(p)).ToList()) comp.BreakPart(part, Mathf.Max(0f, part.HealthPercent - 0.05f));
+        });
+        Add("Every part mended", (v, comp) =>
+        {
+            foreach (VehicleComponent part in v.statHandler.components.ToList()) comp.RestorePart(part, 1f);
+        });
+        Find.WindowStack.Add(new FloatMenu(options));
+    }
+
+    static IEnumerable<VehicleComponent> Controls(VehiclePawn v) =>
+        v.statHandler.components.Where(p => p.props.categories?.Contains(VehicleStatDefOf.FlightControl) == true);
+
+    static void SetControls(VehiclePawn v, CompPhobosVehicleSystems comp, float share)
+    {
+        foreach (VehicleComponent part in Controls(v).ToList()) comp.BreakPart(part, Mathf.Max(0f, part.HealthPercent - share));
     }
 }
