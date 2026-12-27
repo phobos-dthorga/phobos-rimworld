@@ -1,6 +1,6 @@
 # ships-at-sea
 
-**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-15) for a Workshop page, from `workshop/PhobosRadioFramework/cards.json`: layout `grid`. Its
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-27) for a Workshop page, from `workshop/PhobosRadioFramework/cards.json`: layout `grid`. Its
 words were laid on by script, never generated. Its card in the list: SHA-256 `56ab71c74cae173335b75a95a7134ea75998548ea35b086f19934cb96670970e`. Sources:
 
 - `mods/PhobosFramework/Common/Textures/Phobos/Framework/World/Coaster.png`: SHA-256 `174beadd75566d99eea900511d165b68f2e6ac668b90142c4ae2fffc1c2160c7`

@@ -1,27 +1,24 @@
 [h1]D'thorga Farming[/h1]
+[img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosFarming/images/header.jpg[/img]
 [b]Version:[/b] 0.23.0
 [b]Publication status:[/b] Not published yet - draft held for the owner's review
+
+Machines that work your fields. Mark a growing zone as a paddock, and tractors plough, cultivate and sow it, and a combine harvester cuts it, row by row, by themselves.
 
 [h2]Read this first (gotchas)[/h2]
 [list]
 [*][b]Needs Vehicle Framework and D'thorga Framework[/b] (0.202.0 or later), on [b]RimWorld 1.7 only[/b]. Load it after both. The mod asks for that order itself, so RimSort sorts it for you.
+[*][b]Safe to add to a running colony.[/b] [b]Removing it:[/b] paddocks become plain growing zones, and every combine, tractor, implement, chaser bin, field bin and silo vanishes with the mod, with the grain and seed in them. Empty them first.
+[*][b]Settings to decide before you start[/b] (Options > Mod settings > D'thorga Farming): Hands may help on new paddocks (off), A machine's driver can fail a harvest, as by hand (on), and Hands use seed too (off).
 [*][b]A combine has no front until you fit one.[/b] Research mechanised harvesting, build the Reaper combine harvester (Architect > D'thorga > Farming), then fit the standard grain front from its upgrades. Without a front it refuses to harvest and says why.
-[*][b]Mark the field first.[/b] Select a growing zone and press Machine-worked. Colonists then keep off it, unless Hands may help is on.
-[*][b]Tractors do nothing alone.[/b] They carry or pull an implement, and an implement or a cart moves only on a hitch. Research tillage and sowing (and articulated tractors for the T400), build a Thane tractor and an implement, and hitch it. Then the Plough, Cultivate or Sow a paddock order appears.
-[*][b]The Thane T400 is built in two halves.[/b] Its blueprint is the front half: leave room behind it, where the rear half is set down when it is finished.
-[*][b]A seed drill needs seed in its hopper:[/b] the crop's own grain kept back from a harvest, or seed grain bought from bulk goods traders.
-[*][b]Each front cuts only the crops it really could.[/b] The grain fronts take cereals, pulses and oilseeds; the corn header takes corn and sunflowers. Potatoes, hay and cotton need harvesters that come later, and stay for hands. With Vanilla Cooking Expanded, wheat, barley, oats, rye and sorghum stay for hands too, as they give flour straight from the plant.
-[*][b]A combine's tank holds one kind of grain at a time.[/b] With another crop's grain still in it, it refuses the paddock and says so: pour it out first.
-[*][b]A full combine needs somewhere to empty:[/b] a Garner chaser bin parked near the paddock, a field bin, or a grain silo. The silo keeps grain four times as long, [b]but only while its fan has power[/b]. [b]Empty a bin or silo before taking it down.[/b]
-[*][b]Settings to decide before you start[/b] (Options > Mod settings > D'thorga Farming): Hands may help on new paddocks (off), A machine's driver can fail a harvest, as by hand (on), and Hands use seed too (off). With The Dead Man's Switch - Legion, also Agricultural Frame: hay only from straw crops (on).
-[*][b]Safe to add to a running colony.[/b]
-[*][b]Removing it:[/b] paddocks become plain growing zones, and every combine, tractor, implement, chaser bin, field bin and silo vanishes with the mod, with the grain and seed in them. Empty them first.
+[*][b]Tractors do nothing alone.[/b] They carry or pull an implement, and an implement or a cart moves only on a hitch.
+[*][b]Each front cuts only the crops it really could.[/b] The grain fronts take cereals, pulses and oilseeds; the corn header takes corn and sunflowers. Potatoes, hay and cotton stay for hands.
 [/list]
+[b]Every other gotcha, step by step,[/b] is in the [url=https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/player-guide/farming.md]player guide's Farming chapter[/url].
 
 [h2]What it does[/h2]
-Machines that work your fields. Mark a growing zone as a paddock, and tractors plough, cultivate and sow it, and a combine harvester cuts it, row by row, by themselves.
-
 [img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosFarming/images/fields-and-machines.png[/img]
+
 [h3]Work the fields[/h3]
 [list]
 [*][b]Paddocks:[/b] Mark a growing zone for machines.
@@ -30,6 +27,22 @@ Machines that work your fields. Mark a growing zone as a paddock, and tractors p
 [*][b]Cultivator:[/b] Prepare the ground.
 [*][b]Seed drill:[/b] Sow with seed from its hopper.
 [*][b]Combine:[/b] Harvest in rows with a front.
+[/list]
+
+[h3]Ploughing and sowing[/h3]
+[list]
+[*]Tractors in three sizes, from 60 to 400 kW (the largest bends in the middle), carry a turnover plough or a cultivator on a three-point linkage and pull a seed drill.
+[*]Ploughing clears weeds and wild plants, never a sown crop.
+[*]A seed drill needs seed in its hopper: the crop's own grain kept back from a harvest, or seed grain bought from bulk goods traders.
+[*]The Thane T400 is built in two halves. Its blueprint is the front half: leave room behind it for the rear half.
+[/list]
+
+[h3]Harvesting[/h3]
+[list]
+[*]Mark the field first: select a growing zone and press Machine-worked. Colonists then keep off it, unless Hands may help is on.
+[*]The Reaper combine harvester lays the paddock out in rows and cuts every ripe plant its front covers. The driver's harvesting skill sets the yield, as it does by hand.
+[*]When its tank is full it drives to the nearest chaser bin, field bin or silo with room, empties it through its auger, and goes back to the rows.
+[*]Its tank holds one kind of grain at a time: with another crop's grain still in it, pour it out first.
 [/list]
 
 [img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosFarming/images/grain-and-soil.png[/img]
@@ -42,6 +55,8 @@ Machines that work your fields. Mark a growing zone as a paddock, and tractors p
 [*][b]Lime and feed:[/b] Improve a cared-for field.
 [*][b]Machine upgrades:[/b] Fit fronts and wider implements.
 [/list]
+
+Grain is held by weight, not in stacks: the combine holds 9 tonnes of one crop (12 with the tank extension), the chaser bin 12 tonnes, the field bin 25 and the silo 60. The silo keeps grain four times as long, but only while its fan has power. Empty a bin or silo before taking it down.
 
 [img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosFarming/images/wood-and-pulp.png[/img]
 [h3]Wood chips and pulp[/h3]
@@ -61,15 +76,6 @@ Machines that work your fields. Mark a growing zone as a paddock, and tractors p
 [*][b]3[/b] grain storage kinds.
 [*][b]3[/b] combine front choices.
 [*][b]2[/b] cultivator models.
-[/list]
-
-[list]
-[*][b]Tractors[/b] in three sizes, from 60 to 400 kW (the largest bends in the middle), carry a turnover plough or a cultivator on a three-point linkage and pull a seed drill. Ploughing clears weeds and wild plants, never a sown crop.
-[*][b]The Reaper combine harvester[/b] lays the paddock out in rows and cuts every ripe plant its front covers. Unripe plants are left standing. The driver's harvesting skill sets the yield, as it does by hand. With nobody aboard, it calls a colonist with Drive work.
-[*][b]When its tank is full[/b] it drives to the nearest chaser bin, field bin or silo with room, empties it through its auger, and goes back to the rows.
-[*][b]Grain is held by weight[/b], not in stacks, and it weighs on the engine that carries it. Pour it onto the ground, where colonists haul it as usual, or into another bin.
-[*][b]How much each holds:[/b] combine 9 tonnes of one crop (12 with the tank extension), chaser bin 12 tonnes, field bin 25 tonnes, silo 60 tonnes.
-[*][b]Upgrades:[/b] tyre ballast, front weights, dual wheels and a saddle tank on the tractors; wing extensions on every implement and a bigger hopper on the drill; a tank extension and a straw chopper on the combine, and a fast auger on the chaser bin.
 [/list]
 
 Every figure is authored, to tune in play. Other mods' crops are taken once they are placed in a crop class, with one short patch each; [url=https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/modding/farming.md]the page for modders[/url] shows how.

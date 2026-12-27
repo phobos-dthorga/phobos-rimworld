@@ -1,8 +1,16 @@
 {
   "changelog": "mods/PhobosFarming/CHANGELOG.md",
-  "doc": "Workshop cards from the mod’s own shipped textures.",
+  "crest": "docs/reference/images/dthorga-crest.png",
+  "doc": "A header scene, a painted section for each system (their points are the bullets under them on the page) and grids of the mod’s own textures.",
   "folder": "images",
   "cards": [
+    {
+      "name": "header",
+      "layout": "header",
+      "source": "assets/phobos-previews/generated/hero-farming/hero-farming-1.png",
+      "title": "Farming",
+      "line": "Machines that work your fields"
+    },
     {
       "name": "fields-and-machines",
       "layout": "grid",

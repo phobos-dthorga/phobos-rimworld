@@ -1,6 +1,6 @@
 # factory-overview
 
-**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-15) for a Workshop page, from `workshop/PhobosFactoryAdditions/cards.json`: layout `grid`. Its
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-27) for a Workshop page, from `workshop/PhobosFactoryAdditions/cards.json`: layout `grid`. Its
 words were laid on by script, never generated. Its card in the list: SHA-256 `369cc8cca998bd755cf0e7d725ed0584139d9701941bd6b4baea0c821b6c2836`. Sources:
 
 - `workshop/PhobosFactoryAdditions/pictures/storage-belts.png`: SHA-256 `8c0e990758ace9266616def6eb66c20faa7c549a98652e3b6f492dfb75343d36`

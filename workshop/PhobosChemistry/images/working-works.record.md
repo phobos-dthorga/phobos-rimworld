@@ -1,6 +1,6 @@
 # working-works
 
-**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-20) for a Workshop page, from `workshop/PhobosChemistry/cards.json`: layout `grid`. Its
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-27) for a Workshop page, from `workshop/PhobosChemistry/cards.json`: layout `grid`. Its
 words were laid on by script, never generated. Its card in the list: SHA-256 `f9ba94003e8bffb75013798e97b037d6d00f98c14a03d3bfa534a6609458f690`. Sources:
 
 - `mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/UI/GasPipe.png`: SHA-256 `3a20a8744d3d8d273e65753c009359a4e8853d9f094af67cb422752faa93586b`

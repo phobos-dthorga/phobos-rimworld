@@ -1,6 +1,6 @@
 # triage-and-treatment
 
-**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-14) for a Workshop page, from `workshop/PhobosMedical/cards.json`: layout `grid`. Its
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-27) for a Workshop page, from `workshop/PhobosMedical/cards.json`: layout `grid`. Its
 words were laid on by script, never generated. Its card in the list: SHA-256 `1748a9d19003035f7de6419b394d97f5c64557426ac653f770fac146c4bf8995`. Sources:
 
 - `mods/PhobosMedical/Common/Textures/Phobos/Triage/UI/TriageTag.png`: SHA-256 `02e503f6e851871b1caa6760e7803ef48f6141e148335b401121e1eff98574d6`

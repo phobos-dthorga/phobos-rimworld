@@ -1,8 +1,38 @@
 {
   "changelog": "mods/PhobosMedical/CHANGELOG.md",
-  "doc": "Workshop cards from the mod’s own shipped textures.",
+  "crest": "docs/reference/images/dthorga-crest.png",
+  "doc": "A header scene, a painted section for each system (their points are the bullets under them on the page) and grids of the mod’s own textures.",
   "folder": "images",
   "cards": [
+    {
+      "name": "header",
+      "layout": "header",
+      "source": "assets/phobos-previews/generated/hero-medical/hero-medical-2.png",
+      "title": "Medical",
+      "line": "Burns, dosing, triage and hospital kit"
+    },
+    {
+      "name": "burns-smoke-gas",
+      "layout": "section",
+      "source": "assets/phobos-previews/generated/guide-burns-and-smoke/guide-burns-and-smoke-1.png",
+      "headline": "Burns, smoke and gas",
+      "line": "Fire, smoke and bad air",
+      "points": [
+        {
+          "label": "Burn shock",
+          "line": "Every burn adds up to a burned body fraction; past about a sixth of the body, burn shock kills within days unless the burns are tended, the patient rests and gets fluids"
+        },
+        "Airway burns swell over hours and can close the throat; smoke damages the lungs for days",
+        {
+          "label": "Carbon monoxide",
+          "line": "Fires make it in closed rooms, where it lingers; gas masks do not stop it"
+        },
+        {
+          "label": "Tox gas and acid",
+          "line": "Tox gas injures eyes, throat, lungs and skin; acid keeps burning until a safety shower washes it off"
+        }
+      ]
+    },
     {
       "name": "care-and-equipment",
       "layout": "grid",
@@ -41,6 +71,46 @@
       ]
     },
     {
+      "name": "hospital-machines",
+      "layout": "shot",
+      "source": "docs/player-guide/images/medical-machines.png",
+      "box": [
+        0,
+        0,
+        728,
+        370
+      ],
+      "headline": "Hospital equipment",
+      "line": "Machines for the hospital",
+      "points": [
+        "Bedside machines go touching a hospital bed; one can serve two beds",
+        "Nobody has to be told: a patient who needs oxygen gets it, and doctors use the kits as Doctor work",
+        {
+          "label": "With Vanilla Gravship Expanded",
+          "line": "A bedside oxygen stand, a hyperbaric chamber, a field oxygen kit, an oxygen electrolyser and a liquid oxygen store"
+        }
+      ]
+    },
+    {
+      "name": "triage-tags",
+      "layout": "shot",
+      "source": "docs/player-guide/images/triage-tags.png",
+      "headline": "The worst case first",
+      "line": "A tag on each patient",
+      "points": [
+        "Each patient's tag shows by their name on the map, and a doctor goes to the worst case first",
+        {
+          "label": "Operations queued",
+          "line": "Doctors queue the life-saving operation a patient needs, never riskier than you allow"
+        },
+        "When no one can operate, a message says what is missing",
+        {
+          "label": "How far doctors may go",
+          "line": "A button on each person sets what they may do without orders"
+        }
+      ]
+    },
+    {
       "name": "triage-and-treatment",
       "layout": "grid",
       "headline": "Triage and treatment",
@@ -73,6 +143,25 @@
         {
           "label": "Save bridge",
           "line": "Add body-part mods to a colony"
+        }
+      ]
+    },
+    {
+      "name": "radiation",
+      "layout": "section",
+      "source": "assets/phobos-previews/generated/guide-radiation/guide-radiation-3.png",
+      "headline": "Radiation",
+      "line": "Doses, sickness and keeping people alive",
+      "points": [
+        "Radiation sickness in its real course, where care decides who lives",
+        {
+          "label": "Late effects",
+          "line": "Each is a setting"
+        },
+        "Three medicines that doctors give by themselves",
+        {
+          "label": "With Dubs Rimatomics",
+          "line": "A line where colonists suit up before going in"
         }
       ]
     },

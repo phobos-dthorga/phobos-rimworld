@@ -1,8 +1,16 @@
 {
   "changelog": "mods/PhobosWeather/CHANGELOG.md",
-  "doc": "Workshop cards from the mod’s own shipped textures.",
+  "crest": "docs/reference/images/dthorga-crest.png",
+  "doc": "A header scene, a painted section for each system (their points are the bullets under them on the page) and grids of the mod’s own textures.",
   "folder": "images",
   "cards": [
+    {
+      "name": "header",
+      "layout": "header",
+      "source": "assets/phobos-previews/generated/hero-weather-screen/hero-weather-screen-5.png",
+      "title": "Weather",
+      "line": "The days ahead, with honest odds"
+    },
     {
       "name": "weather-overview",
       "layout": "grid",
@@ -38,6 +46,19 @@
           "line": "Explore the forecast by hour",
           "icon": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Weather/Page.png"
         }
+      ]
+    },
+    {
+      "name": "the-card",
+      "layout": "shot",
+      "source": "docs/player-guide/images/weather-skies.png",
+      "headline": "Reading the card",
+      "line": "The days ahead as small pictures",
+      "points": [
+        "Each day is a picture of its likeliest sky, with the chance of rain, snow or thunder at some time in it",
+        "Under them is tonight's low, with a frost mark at 0 °C or below",
+        "The card stands where you like, or not at all",
+        "Click the card for the station's page"
       ]
     },
     {

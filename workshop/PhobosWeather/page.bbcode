@@ -1,21 +1,22 @@
 [h1]D'thorga Weather[/h1]
+[img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosWeather/images/header.jpg[/img]
 [b]Version:[/b] 0.5.0
 [b]Publication status:[/b] Not published yet - draft held for the owner's review
+
+A small weather station that tells you the days ahead, with odds you can trust: a barometer, and a weather screen that somebody reads each morning.
 
 [h2]Read this first (gotchas)[/h2]
 [list]
 [*][b]Needs D'thorga Framework[/b] (0.456.2 or later), on [b]RimWorld 1.7 only[/b]. Load it after the Framework. The mod asks for that order itself, so RimSort sorts it for you.
+[*][b]Safe to add to a running colony.[/b] Removing it takes its two buildings and nothing else.
 [*][b]It can be wrong, on purpose.[/b] Of all the days given 70%, about seven in ten are wet.
 [*][b]The weather screen must stand in the open.[/b] Walls, roofs, fires and hot machines near it spoil what it reads. The words at your mouse say how truly it would read before you build.
 [*][b]Somebody must read the screen each morning[/b], between eight and noon. It is Research work.
-[*][b]Raids, flashstorms, eclipses and solar flares are not weather[/b], and it does not foretell them.
 [*][b]Another mod that chooses the weather itself[/b] may make the forecast wrong. None has been tried with it.
-[*][b]Safe to add to a running colony.[/b] Removing it takes its two buildings and nothing else.
 [/list]
+[b]Every other gotcha, step by step,[/b] is in the [url=https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/player-guide/weather.md]player guide's Weather chapter[/url].
 
 [h2]What it does[/h2]
-A small weather station that tells you the days ahead, with odds you can trust.
-
 [img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosWeather/images/weather-overview.png[/img]
 The weather mast needs Vehicle Framework. The screen needs open ground and morning readings.
 [h3]Your weather station[/h3]
@@ -28,6 +29,29 @@ The weather mast needs Vehicle Framework. The screen needs open ground and morni
 [*][b]Station page:[/b] Explore the forecast by hour.
 [/list]
 
+[h3]The two instruments[/h3]
+[list]
+[*]Barometer: what the weather does next, and in about how many hours. No power, no research, nobody's help: a tribe can have one on its first day.
+[*]Weather screen: three days, the temperature hour by hour, and tonight's low. Somebody walks out and reads it each morning.
+[*]One of each is enough. Where there are more, the best one counts.
+[/list]
+
+[img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosWeather/images/the-card.png[/img]
+[h3]Reading the card[/h3]
+[list]
+[*]Each day is a picture of its likeliest sky, with the chance of rain, snow or thunder at some time in it.
+[*]Under them is tonight's low, with a frost mark at 0 °C or below.
+[*]The card stands where you like, or not at all.
+[*]Click the card for the station's page.
+[/list]
+
+[h3]The station's page, and frost[/h3]
+[list]
+[*]The station's page: each hour's chances as bands of colour, the temperature to come, a dial, and how often the last month's forecasts were right.
+[*]Frost, the evening before: which crops would die, about how many, and which are safe.
+[*]The frost warning needs a weather screen that has been read.
+[/list]
+
 [img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosWeather/images/weather-facts.png[/img]
 [h3]Weather at a glance[/h3]
 [list]
@@ -35,14 +59,6 @@ The weather mast needs Vehicle Framework. The screen needs open ground and morni
 [*][b]3[/b] forecast days.
 [*][b]3[/b] readings for best reach.
 [*][b]1[/b] vehicle mast fitting.
-[/list]
-
-[list]
-[*][b]Barometer:[/b] what the weather does next, and in about how many hours. No power, no research, nobody's help: a tribe can have one on its first day.
-[*][b]Weather screen:[/b] three days, the temperature hour by hour, and tonight's low. Somebody walks out and reads it each morning.
-[*][b]The card:[/b] the days ahead as small pictures with the chance of rain or snow. It stands where you like, or not at all.
-[*][b]The station's page:[/b] each hour's chances as bands of colour, the temperature to come, a dial, and how often the last month's forecasts were right.
-[*][b]Frost, the evening before:[/b] which crops would die, about how many, and which are safe.
 [/list]
 
 [b]The weather stays the game's own.[/b] It is chosen a few days early, by the same odds as always. A fire, a drought or something unnatural still changes it, and the station says so when nobody could have seen it coming.

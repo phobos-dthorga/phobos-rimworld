@@ -1,6 +1,6 @@
 # weather-overview
 
-**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-14) for a Workshop page, from `workshop/PhobosWeather/cards.json`: layout `grid`. Its
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-27) for a Workshop page, from `workshop/PhobosWeather/cards.json`: layout `grid`. Its
 words were laid on by script, never generated. Its card in the list: SHA-256 `2870705fce7205fbe5827fced022def5312f58c212f9a8bb6b0fb5a14619995f`. Sources:
 
 - `mods/PhobosWeather/Common/Textures/Phobos/Weather/Things/Barometer.png`: SHA-256 `67dc219195b106c0d220c7fd2fca93017b49f8d08eadede0aa56cf7e36e1f4ac`

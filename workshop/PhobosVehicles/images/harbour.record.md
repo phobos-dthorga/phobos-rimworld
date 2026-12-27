@@ -1,6 +1,6 @@
 # harbour
 
-**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-14) for a Workshop page, from `workshop/PhobosVehicles/cards.json`: layout `grid`. Its
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-27) for a Workshop page, from `workshop/PhobosVehicles/cards.json`: layout `grid`. Its
 words were laid on by script, never generated. Its card in the list: SHA-256 `0eae481672127bb704a5b3cfb138ef02fda909f7a58f89e6a6488856e19de7b5`. Sources:
 
 - `mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/PostTimber.png`: SHA-256 `4d92a340c18606e3849572820ead987189cc17a45c3bbf7d1f55a24205aa8a60`

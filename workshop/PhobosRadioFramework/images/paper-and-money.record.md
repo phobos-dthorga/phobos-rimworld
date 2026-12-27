@@ -1,6 +1,6 @@
 # paper-and-money
 
-**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-15) for a Workshop page, from `workshop/PhobosRadioFramework/cards.json`: layout `grid`. Its
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-27) for a Workshop page, from `workshop/PhobosRadioFramework/cards.json`: layout `grid`. Its
 words were laid on by script, never generated. Its card in the list: SHA-256 `c6a984622a872da98e112bdf4a5ca8b97b35e4ca59b81347045024b34f04ceff`. Sources:
 
 - `mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/Copy.png`: SHA-256 `d8b0a0e6e8164aa17ed6e598bbbedaccbaeb156693d964532a048c449663260b`

@@ -1,6 +1,6 @@
 # wood-and-pulp
 
-**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-15) for a Workshop page, from `workshop/PhobosFarming/cards.json`: layout `grid`. Its
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-27) for a Workshop page, from `workshop/PhobosFarming/cards.json`: layout `grid`. Its
 words were laid on by script, never generated. Its card in the list: SHA-256 `d1a1a87199bfcd2e3db3e8cdca24e723740a0bb2b4fc65e5b1913af23c982f9d`. Sources:
 
 - `mods/PhobosFarming/Common/Textures/Phobos/Farming/WoodChipper/WoodChipper.png`: SHA-256 `661a83cefef896fe4d159d1671901178037c7d6d0ddafce9b873a007a10d88bb`

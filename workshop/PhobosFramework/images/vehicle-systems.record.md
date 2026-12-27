@@ -1,6 +1,6 @@
 # vehicle-systems
 
-**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-14) for a Workshop page, from `workshop/PhobosFramework/cards.json`: layout `grid`. Its
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-27) for a Workshop page, from `workshop/PhobosFramework/cards.json`: layout `grid`. Its
 words were laid on by script, never generated. Its card in the list: SHA-256 `22621dcf80fad2d9def7e4b785902228d70ef4d9fd20a7be12474e2a93db353e`. Sources:
 
 - `mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Dash/Battery.png`: SHA-256 `4340d067095f03bf3e885402a4ec68c3f666ad53dc9c51dd15cfc58243dfbce6`

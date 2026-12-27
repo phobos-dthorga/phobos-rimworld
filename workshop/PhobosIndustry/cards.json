@@ -1,0 +1,61 @@
+{
+  "changelog": "mods/PhobosIndustry/CHANGELOG.md",
+  "crest": "docs/reference/images/dthorga-crest.png",
+  "folder": "images",
+  "cards": [
+    {
+      "name": "header",
+      "layout": "header",
+      "source": "assets/phobos-previews/generated/hero-industry-foundry-hall/hero-industry-foundry-hall-1.png",
+      "title": "Industry",
+      "line": "Enterprise across a living world"
+    },
+    {
+      "name": "halls",
+      "layout": "section",
+      "source": "assets/phobos-previews/generated/hero-industry-town-dusk/hero-industry-town-dusk-3.png",
+      "headline": "Halls inside towns",
+      "line": "Seventeen kinds, each small, medium or large",
+      "points": [
+        "Seventeen kinds, a tannery, a foundry and a gunsmith among them, each small, medium or large",
+        {
+          "label": "Build, enlarge, close",
+          "line": "A town builds where it or its neighbours have the makings and somebody near wants the goods; it enlarges a hall that did well for three quadrums, and closes one that did badly for three"
+        },
+        "A hall short of something slows down. Its town wants more of that, and pays more for it: a good place to sell yours"
+      ]
+    },
+    {
+      "name": "places",
+      "layout": "section",
+      "source": "assets/phobos-previews/generated/hero-industry-mine-caravan/hero-industry-mine-caravan-3.png",
+      "headline": "Places on their own land",
+      "line": "Mines, farms, mills and salvage yards",
+      "points": [
+        "Mines, farms, mills and salvage yards, opened where the ground holds what somebody is short of",
+        {
+          "label": "Goods for the town",
+          "line": "A town with a mine is less short of metal, and sells more of it"
+        },
+        "A place goes with its land: another people that takes the land takes the place",
+        "A mine runs out in 5 to 15 years, a salvage yard in 3 to 8; the radio log tells you a year ahead"
+      ]
+    },
+    {
+      "name": "purse",
+      "layout": "section",
+      "source": "assets/phobos-previews/generated/hero-industry-valley-works/hero-industry-valley-works-3.png",
+      "headline": "A purse of their own",
+      "line": "Towns pay for their own works",
+      "points": [
+        "Towns pay for their works from a share of what they make",
+        {
+          "label": "Your gifts help",
+          "line": "A quarter of a gift's worth goes to the town's works"
+        },
+        "It takes time: a town saves up first and starts one work in two years at most"
+      ]
+    }
+  ],
+  "doc": "A header scene, a painted section for each system (their points are the bullets under them on the page) and grids of the mod’s own textures."
+}

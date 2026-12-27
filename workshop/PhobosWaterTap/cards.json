@@ -1,8 +1,16 @@
 {
   "changelog": "mods/PhobosWaterTap/CHANGELOG.md",
-  "doc": "Workshop cards from the mod’s own shipped textures.",
+  "crest": "docs/reference/images/dthorga-crest.png",
+  "doc": "A header scene, a painted section for each system (their points are the bullets under them on the page) and grids of the mod’s own textures.",
   "folder": "images",
   "cards": [
+    {
+      "name": "header",
+      "layout": "header",
+      "source": "assets/phobos-previews/generated/hero-watertap/hero-watertap-2.png",
+      "title": "Water Tap",
+      "line": "Bottled water on tap for Dubs Bad Hygiene"
+    },
     {
       "name": "water-tap",
       "layout": "grid",

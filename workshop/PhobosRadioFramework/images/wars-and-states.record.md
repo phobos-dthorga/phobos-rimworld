@@ -1,6 +1,6 @@
 # wars-and-states
 
-**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-15) for a Workshop page, from `workshop/PhobosRadioFramework/cards.json`: layout `grid`. Its
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-27) for a Workshop page, from `workshop/PhobosRadioFramework/cards.json`: layout `grid`. Its
 words were laid on by script, never generated. Its card in the list: SHA-256 `ee589b0ad2eed4ca3c7cfee57c393aeb7b3049ce3e6ed954617179c833aebb50`. Sources:
 
 - `mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/WorldWarSides.png`: SHA-256 `9c594684b179ad21e2caa0a1aa4a74ad579c0148ed9eff78debbc36951c764c2`

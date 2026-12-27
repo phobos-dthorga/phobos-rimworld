@@ -1,6 +1,6 @@
 # water-tap
 
-**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-15) for a Workshop page, from `workshop/PhobosWaterTap/cards.json`: layout `grid`. Its
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-27) for a Workshop page, from `workshop/PhobosWaterTap/cards.json`: layout `grid`. Its
 words were laid on by script, never generated. Its card in the list: SHA-256 `35344bb654afa14e9d2314628438c7be31f07275c1b689b46a135c0d19fb78ca`. Sources:
 
 - `mods/PhobosWaterTap/Common/Textures/Phobos/WaterTap/BottleTap.png`: SHA-256 `0acad8c50b4c8e95ee525c88c44b7761e56817c164a0f4719feed79b4be2b570`

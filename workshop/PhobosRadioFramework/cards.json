@@ -1,8 +1,16 @@
 {
   "changelog": "mods/PhobosRadioFramework/CHANGELOG.md",
-  "doc": "Dense Workshop cards drawn from Radio Framework’s own shipped textures and player guide.",
+  "crest": "docs/reference/images/dthorga-crest.png",
+  "doc": "A header scene, a painted section for each system (their points are the bullets under them on the page) and grids of the mod’s own textures.",
   "folder": "images",
   "cards": [
+    {
+      "name": "header",
+      "layout": "header",
+      "source": "assets/phobos-previews/generated/hero-radio-road/hero-radio-road-1.png",
+      "title": "Signals and Society",
+      "line": "Radio, diplomacy and the world"
+    },
     {
       "name": "on-the-air",
       "layout": "grid",
@@ -41,6 +49,20 @@
       ]
     },
     {
+      "name": "talking",
+      "layout": "section",
+      "source": "assets/phobos-previews/generated/guide-radio-desk/guide-radio-desk-5.png",
+      "headline": "Talking on the radio",
+      "line": "Calls, watches and company on the air",
+      "points": [
+        {
+          "label": "Call a faction",
+          "line": "Ask for a trader caravan, military aid or peace"
+        },
+        "Allies in reach warn of raids, about three hours ahead"
+      ]
+    },
+    {
       "name": "far-reach",
       "layout": "grid",
       "headline": "Further afield",
@@ -75,6 +97,31 @@
           "line": "Study the sky for research",
           "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Telescopes/GreatDishIcon.png"
         }
+      ]
+    },
+    {
+      "name": "hf",
+      "layout": "section",
+      "source": "assets/phobos-previews/generated/guide-radio-hf/guide-radio-hf-5.png",
+      "headline": "HF radio",
+      "line": "Round the world by the sky",
+      "points": [
+        "Towns answer anywhere on the planet",
+        {
+          "label": "HF bands",
+          "line": "Bands open and shut with the hour, the season and the sun"
+        }
+      ]
+    },
+    {
+      "name": "raid-warning",
+      "layout": "section",
+      "source": "assets/phobos-previews/generated/guide-radar/guide-radar-3.png",
+      "headline": "Seeing a raid before it lands",
+      "line": "Radar, missiles and jamming",
+      "points": [
+        "A radar sees drop pods and aircraft long before they land, and holds the raid back",
+        "A battery fires only at what the radar has identified as hostile"
       ]
     },
     {

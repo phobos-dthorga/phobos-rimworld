@@ -1,8 +1,16 @@
 {
   "changelog": "mods/PhobosPatches/CHANGELOG.md",
-  "doc": "Workshop cards, using only this mod’s shipped textures.",
+  "crest": "docs/reference/images/dthorga-crest.png",
+  "doc": "A header scene, a painted section for each system (their points are the bullets under them on the page) and grids of the mod’s own textures.",
   "folder": "images",
   "cards": [
+    {
+      "name": "header",
+      "layout": "header",
+      "source": "assets/phobos-previews/generated/hero-patches/hero-patches-1.png",
+      "title": "Patches",
+      "line": "Fixes for other authors' mods"
+    },
     {
       "name": "patches-overview",
       "layout": "grid",
@@ -48,6 +56,50 @@
           "label": "Nice Research Tab",
           "line": "Guard against blank entries",
           "icon": "workshop/PhobosPatches/pictures/nice-research-tab.png"
+        }
+      ]
+    },
+    {
+      "name": "bombs",
+      "layout": "grid",
+      "headline": "Bombs under Combat Extended",
+      "tiles": [
+        {
+          "label": "Mk. 82 bomb case",
+          "line": "An empty steel case, then filled",
+          "icon": "mods/PhobosPatches/Mods/AircraftMunitions/Textures/Phobos/VehiclePatches/BombCaseMk82.png"
+        },
+        {
+          "label": "Mk. 84 bomb case",
+          "line": "For incendiary, EMP and smoke bombs",
+          "icon": "mods/PhobosPatches/Mods/HarrierVtol/Textures/Phobos/VehiclePatches/BombCaseMk84.png"
+        },
+        {
+          "label": "Missile seeker head",
+          "line": "Make it first, for missiles",
+          "icon": "mods/PhobosPatches/Mods/AircraftMunitions/Textures/Phobos/VehiclePatches/SeekerHead.png"
+        }
+      ]
+    },
+    {
+      "name": "nuclear",
+      "layout": "section",
+      "source": "assets/phobos-previews/generated/guide-radiation/guide-radiation-3.png",
+      "headline": "Nuclear strikes and radiation",
+      "line": "A blast that no longer freezes the game",
+      "points": [
+        {
+          "label": "InterRim Ballistic Missile",
+          "line": "A strategic warhead no longer freezes the game: the blast crosses the map a slice at a time and ends in seconds"
+        },
+        "Overhead mountain shelters what is under it",
+        {
+          "label": "Extinction-class warhead",
+          "line": "It strikes with a fireball, a blast zone and a heat zone, with Dubs Rimatomics' fallout where it is active"
+        },
+        {
+          "label": "Radiation",
+          "line": "With D'thorga Medical's radiation model, nuclear and antimatter weapons give a dose by distance and cover"
         }
       ]
     },

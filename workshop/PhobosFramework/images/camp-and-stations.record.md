@@ -1,6 +1,6 @@
 # camp-and-stations
 
-**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-14) for a Workshop page, from `workshop/PhobosFramework/cards.json`: layout `grid`. Its
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-27) for a Workshop page, from `workshop/PhobosFramework/cards.json`: layout `grid`. Its
 words were laid on by script, never generated. Its card in the list: SHA-256 `3ce01d8e2eabc257ec8db50d2b017a0c4162a53402f09e92ed64a67c557691a8`. Sources:
 
 - `mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Camp/CamperBed_south.png`: SHA-256 `d0d6ae108d025f3d7764d7765d98d840b261a8804e121a88f36e40dd8fba1bf5`

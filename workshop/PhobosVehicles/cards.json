@@ -1,8 +1,16 @@
 {
   "changelog": "mods/PhobosVehicles/CHANGELOG.md",
-  "doc": "Fleet cards assembled from the mod’s shipped vehicle textures and paint masks.",
+  "crest": "docs/reference/images/dthorga-crest.png",
+  "doc": "A header scene, a painted section for each system (their points are the bullets under them on the page) and grids of the mod’s own textures.",
   "folder": "images",
   "cards": [
+    {
+      "name": "header",
+      "layout": "header",
+      "source": "assets/phobos-previews/generated/hero-vehicles/hero-vehicles-2.png",
+      "title": "Vehicles",
+      "line": "Working trucks that need looking after"
+    },
     {
       "name": "working-fleet",
       "layout": "grid",
@@ -147,6 +155,44 @@
               }
             ]
           }
+        }
+      ]
+    },
+    {
+      "name": "parts-and-upgrades",
+      "layout": "section",
+      "source": "assets/phobos-previews/generated/guide-vehicle-workshop/guide-vehicle-workshop-1.png",
+      "headline": "Built from parts",
+      "line": "Research, a parts bench and an upgrade tree each",
+      "points": [
+        "Each vehicle has its own research on the D'thorga tab, after vehicle parts",
+        "Make the engine assembly, transmission and kits at the vehicle parts bench, then build from the Architect's motor pool tab",
+        {
+          "label": "Upgrade trees",
+          "line": "Every vehicle has one; an upgrade costs several hours' work and much steel and components"
+        },
+        "Queue several upgrades on one vehicle, and change their order or hold them"
+      ]
+    },
+    {
+      "name": "armour",
+      "layout": "section",
+      "source": "assets/phobos-previews/generated/guide-damage-repairs/guide-damage-repairs-1.png",
+      "headline": "Armour, kit by kit",
+      "line": "Civilian trucks made harder to stop",
+      "points": [
+        "The five service trucks are civilian trucks, armoured part by part and as thin as the real thing",
+        {
+          "label": "Armour kits",
+          "line": "Fitted as upgrades after truck armour research; their weight rides as cargo"
+        },
+        {
+          "label": "Gun ring and smoke",
+          "line": "A gun ring puts a gunner on the roof, and smoke hides the truck"
+        },
+        {
+          "label": "With Combat Extended",
+          "line": "Each part is 2 mm of steel, and an armoured cab can take a spall liner"
         }
       ]
     },
@@ -336,6 +382,36 @@
             ]
           }
         }
+      ]
+    },
+    {
+      "name": "on-the-road",
+      "layout": "section",
+      "source": "assets/phobos-previews/generated/guide-on-the-road-zimage/guide-on-the-road-zimage-316.png",
+      "headline": "On the road",
+      "line": "Towing, air brakes and a sound for every engine",
+      "points": [
+        {
+          "label": "Towing",
+          "line": "Any land vehicle can tow a trailer; the flatbed carries 5,000 kg"
+        },
+        {
+          "label": "Air brakes",
+          "line": "A heavy truck that has stood for hours must idle a few minutes before it will drive"
+        },
+        "Every vehicle has its own engine, door and work sounds"
+      ]
+    },
+    {
+      "name": "in-the-air",
+      "layout": "section",
+      "source": "assets/phobos-previews/generated/guide-aircraft/guide-aircraft-3.png",
+      "headline": "In the air",
+      "line": "A tiltrotor and a turboprop transport",
+      "points": [
+        "The V-22 Osprey lifts off like a helicopter and crosses the world like an aeroplane; its cargo hook slings 4,536 kg",
+        "The C-27J Spartan flies from rough strips and drops by parachute",
+        "A laden helicopter may refuse to lift off on a hot day or with an engine out; the launch button says why"
       ]
     },
     {

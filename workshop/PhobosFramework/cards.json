@@ -1,6 +1,6 @@
 {
   "changelog": "mods/PhobosFramework/CHANGELOG.md",
-  "doc": "D'thorga Framework's Workshop page pictures, drawn by phobos-modkit's workshop-cards draw (the owner's choice of 30 Nov 2026: pictures first, text behind). Scene sources are the owner's picks of 30 Nov 2026 from the paid tries (assets/phobos-previews/requests/workshop-framework-paid.json); their masters are on the art-masters branch, so a fresh clone draws again after fetching them from there. Screenshots are the owner's own.",
+  "doc": "A header scene, a painted section for each system (their points are the bullets under them on the page) and grids of the mod’s own textures.",
   "crest": "docs/reference/images/dthorga-crest.png",
   "folder": "images",
   "cards": [
@@ -18,7 +18,14 @@
       "source": "assets/phobos-previews/generated/workshop-framework-gases/workshop-framework-gases-1.png",
       "made": "AI-generated (paid: OpenAI's image model, medium quality), the owner's pick of 30 Nov 2026 (try 1).",
       "headline": "Smoke and carbon monoxide",
-      "line": "Fires fill rooms; only sealed helmets keep it out"
+      "line": "Fires fill rooms; only sealed helmets keep it out",
+      "points": [
+        {
+          "label": "Room gases",
+          "line": "Burning roofed rooms fill with smoke, and carbon monoxide from fires passes through open doors and vents"
+        },
+        "It tells other mods what a colonist breathes through their mask or helmet"
+      ]
     },
     {
       "name": "power",
@@ -26,7 +33,30 @@
       "source": "assets/phobos-previews/generated/workshop-framework-power/workshop-framework-power-2.png",
       "made": "AI-generated (paid: OpenAI's image model, medium quality), the owner's pick of 30 Nov 2026 (try 2).",
       "headline": "Standby power",
-      "line": "Idle benches draw a tenth; empty rooms go dark"
+      "line": "Idle benches draw a tenth; empty rooms go dark",
+      "points": [
+        {
+          "label": "Standby power",
+          "line": "Benches, televisions, turrets, hydroponics basins, monitors and powered doors draw full power only while in use, and a tenth while idle"
+        },
+        "Indoor lights go dark when no one is in the room",
+        "It stands down while LightsOut or Turn It On and Off - RePowered is active"
+      ]
+    },
+    {
+      "name": "help",
+      "layout": "section",
+      "source": "assets/phobos-previews/generated/guide-help-from-others/guide-help-from-others-3.png",
+      "headline": "Help from other factions",
+      "line": "Goods and parts when you are stuck",
+      "points": [
+        {
+          "label": "Supply drops from allies",
+          "line": "At any comms console, a gravship's too, an ally sends food, medicine or materials"
+        },
+        "Ask for parts or fuel for a gravship, vehicle, aircraft or convoy that cannot go on",
+        "It costs goodwill, never silver"
+      ]
     },
     {
       "name": "vehicle-systems",
@@ -62,6 +92,63 @@
           "label": "Repairs",
           "line": "Maintain vehicles on the road",
           "icon": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/CaravanRepair.png"
+        }
+      ]
+    },
+    {
+      "name": "workshop",
+      "layout": "section",
+      "source": "assets/phobos-previews/generated/guide-vehicle-workshop/guide-vehicle-workshop-1.png",
+      "headline": "The vehicle workshop",
+      "line": "Fittings, upgrades and tuning",
+      "points": [
+        {
+          "label": "Vehicle parts bench",
+          "line": "Our parts, kits and booster packs are made only there"
+        },
+        "Fitting is real work: a mechanic works for hours",
+        {
+          "label": "Dyno bay",
+          "line": "Tunes and changes of grade need a powered one close by"
+        }
+      ]
+    },
+    {
+      "name": "damage",
+      "layout": "section",
+      "source": "assets/phobos-previews/generated/guide-damage-repairs/guide-damage-repairs-1.png",
+      "headline": "Damage and repairs",
+      "line": "From a hit to a working truck",
+      "points": [
+        "A vehicle whose engine is destroyed cannot move until it has a new one",
+        {
+          "label": "Vehicle fires",
+          "line": "Put one out fast, or expect a hot engine and a radiator to repair"
+        },
+        {
+          "label": "Field repairs",
+          "line": "Away from a base, a component from the cargo patches leaks and shorts"
+        }
+      ]
+    },
+    {
+      "name": "road",
+      "layout": "section",
+      "source": "assets/phobos-previews/generated/guide-on-the-road-zimage/guide-on-the-road-zimage-316.png",
+      "headline": "Vehicles on the road",
+      "line": "Hills, towing and getting unstuck",
+      "points": [
+        {
+          "label": "Grip",
+          "line": "Loaded vehicles slow on soft ground, and rain, snow and ice take grip"
+        },
+        {
+          "label": "Towing",
+          "line": "Any land vehicle can tow a trailer"
+        },
+        {
+          "label": "Recovery winch",
+          "line": "Winch in a stuck, broken or empty vehicle, then tow it home"
         }
       ]
     },
@@ -136,6 +223,23 @@
           "label": "Drop zones",
           "line": "Mark where loads should land",
           "icon": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Airdrop/DropZoneMarker.png"
+        }
+      ]
+    },
+    {
+      "name": "supply",
+      "layout": "section",
+      "source": "assets/phobos-previews/generated/guide-supply-network-zimage/guide-supply-network-zimage-315.png",
+      "headline": "A supply network",
+      "line": "Depots, supply runs and cargo nets",
+      "points": [
+        {
+          "label": "Supply runs",
+          "line": "A truck with the route kit runs supplies between stops"
+        },
+        {
+          "label": "Depots",
+          "line": "Any tile where goods are left on the world map"
         }
       ]
     },

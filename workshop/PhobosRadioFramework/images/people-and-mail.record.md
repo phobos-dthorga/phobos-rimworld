@@ -1,6 +1,6 @@
 # people-and-mail
 
-**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-15) for a Workshop page, from `workshop/PhobosRadioFramework/cards.json`: layout `grid`. Its
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-27) for a Workshop page, from `workshop/PhobosRadioFramework/cards.json`: layout `grid`. Its
 words were laid on by script, never generated. Its card in the list: SHA-256 `ccd670479b05db45ce014e75b449659f8725de95dc66f69c28d13d24b2759863`. Sources:
 
 - `mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/QslCard.png`: SHA-256 `573d0f2662f93cb4fc526464ce849985dd8b112bca567e4c2d282fc03a357647`

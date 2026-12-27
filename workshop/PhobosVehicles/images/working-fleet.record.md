@@ -1,6 +1,6 @@
 # working-fleet
 
-**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-14) for a Workshop page, from `workshop/PhobosVehicles/cards.json`: layout `grid`. Its
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-27) for a Workshop page, from `workshop/PhobosVehicles/cards.json`: layout `grid`. Its
 words were laid on by script, never generated. Its card in the list: SHA-256 `f0cb900906ad2cf95ecf44503faa791beefe8b0573edcc2dd1cee75fd3fdfa3e`. Sources:
 
 - `mods/PhobosVehicles/Textures/Phobos/Vehicles/SurveyTruck/SurveyTruck_south.png`: SHA-256 `2b6d0a97511c09b9758fbe1fc9d0a6250715460b9e9809678ca14c2c0817e349`

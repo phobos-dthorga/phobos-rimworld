@@ -1,6 +1,6 @@
 {
   "changelog": "mods/PhobosSubmarines/CHANGELOG.md",
-  "doc": "D'thorga Submarines' Workshop page pictures, drawn by phobos-modkit's workshop-cards draw (the owner's choice of 30 Nov 2026: pictures first, text behind). Scene sources are the owner's picks of 17 Dec 2026 from night 36's local tries (assets/phobos-previews/requests/night-36-submarine-heroes.json); their masters are on the art-masters branch, so a fresh clone draws again after fetching them from there.",
+  "doc": "A header scene, a painted section for each system (their points are the bullets under them on the page) and grids of the mod’s own textures.",
   "crest": "docs/reference/images/dthorga-crest.png",
   "folder": "images",
   "cards": [
@@ -18,7 +18,16 @@
       "source": "assets/phobos-previews/generated/hero-submarine-ice/hero-submarine-ice-8.png",
       "made": "AI-generated (local: FLUX.1 schnell on ComfyUI), the owner's pick of 17 Dec 2026 (try 8).",
       "headline": "Eight missile tubes",
-      "line": "Load them from her hold, launch on the surface"
+      "line": "Load them from her hold, launch on the surface",
+      "points": [
+        "Load them from her hold, then press Launch from a tube and pick a town or camp on the world map",
+        "She launches only on the surface or at launch depth (50 m), holding steady",
+        {
+          "label": "Every launch is loud",
+          "line": "Listeners nearby can hear where she is"
+        },
+        "A faction you are not at war with becomes your enemy when the missile lands"
+      ]
     },
     {
       "name": "depths",
@@ -26,15 +35,41 @@
       "source": "assets/phobos-previews/generated/hero-submarine-deep/hero-submarine-deep-1.png",
       "made": "AI-generated (local: FLUX.1 schnell on ComfyUI), the owner's pick of 17 Dec 2026 (try 1).",
       "headline": "Four depths, down to 400 m",
-      "line": "Surfaced, periscope, launch depth and deep"
+      "line": "Surfaced, periscope, launch depth and deep",
+      "points": [
+        {
+          "label": "Four depths",
+          "line": "Surfaced, periscope depth, launch depth and deep, down to 400 m"
+        },
+        {
+          "label": "Rig for quiet",
+          "line": "Holds her to a creep and stops her generators and other loud machines"
+        },
+        "Too heavy or too deep, she blows her tanks and comes up by herself"
+      ]
     },
     {
       "name": "berth",
       "layout": "section",
       "source": "assets/phobos-previews/generated/hero-submarine-berth/hero-submarine-berth-7.png",
       "made": "AI-generated (local: FLUX.1 schnell on ComfyUI), the owner's pick of 17 Dec 2026 (try 7).",
-      "headline": "In the making",
-      "line": "Her berth and her decks are still to come"
+      "headline": "From keel to berth",
+      "line": "Four building stages, then she is yours",
+      "points": [
+        {
+          "label": "Four building stages",
+          "line": "Laying down, her pressure hulls, her outer hull with the sail and tubes, and her fixed pieces inside"
+        },
+        "Each stage's goods are brought, then up to twelve builders work on her at once",
+        {
+          "label": "Her window",
+          "line": "Her deck from end to end without going aboard: each compartment and who is in it"
+        },
+        {
+          "label": "Her sister",
+          "line": "Every industrial faction with a coast keeps one at its largest coast town; take the town and you can claim her"
+        }
+      ]
     }
   ]
 }

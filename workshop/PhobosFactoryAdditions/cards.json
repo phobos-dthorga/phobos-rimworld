@@ -1,8 +1,16 @@
 {
   "changelog": "mods/PhobosFactoryAdditions/CHANGELOG.md",
-  "doc": "Workshop cards, using only this mod’s shipped textures.",
+  "crest": "docs/reference/images/dthorga-crest.png",
+  "doc": "A header scene, a painted section for each system (their points are the bullets under them on the page) and grids of the mod’s own textures.",
   "folder": "images",
   "cards": [
+    {
+      "name": "header",
+      "layout": "header",
+      "source": "assets/phobos-previews/generated/hero-factory/hero-factory-2.png",
+      "title": "Factory Additions",
+      "line": "More for Vanilla Furniture Expanded - Factory"
+    },
     {
       "name": "factory-overview",
       "layout": "grid",

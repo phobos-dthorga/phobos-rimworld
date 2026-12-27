@@ -1,6 +1,6 @@
 # weather-facts
 
-**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-14) for a Workshop page, from `workshop/PhobosWeather/cards.json`: layout `facts`. Its
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-27) for a Workshop page, from `workshop/PhobosWeather/cards.json`: layout `facts`. Its
 words were laid on by script, never generated. Its card in the list: SHA-256 `248e29ec91296d7e029a83d1952ef1c1522800629bf0755778365a58a2ef8527`. Sources:
 
 - none: drawn from the words in the card list

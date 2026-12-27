@@ -1,42 +1,45 @@
 [h1]D'thorga Framework[/h1]
+[img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosFramework/images/header.jpg[/img]
 [b]Version:[/b] 0.913.1
 [b]Publication status:[/b] Not published yet - draft held for the owner's review
 
-[img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosFramework/images/header.jpg[/img]
+The shared library the D'thorga mods build on. It also changes some things by itself: idle machines use less power, people keep out of smoke, factions hold land and plan their raids, caravans are slower in the dark and on others' land, and our merchants visit. Most have a setting.
 
 [h2]Read this first (gotchas)[/h2]
 [list]
-[*][b]Needs Harmony[/b], which nearly every mod list already has. [b]RimWorld 1.7 only.[/b]
-[*][b]Load it before any D'thorga mod that needs it[/b], and after The Dead Man's Switch - Expedition, Rimefeller and Vanilla Expanded Framework where you have them. Its load order handles this; a tie-in loaded too early is refused.
-[*][b]The vehicle systems change every Vehicle Framework vehicle you have, from any mod.[/b] To narrow that, set Which vehicles in the D'thorga Vehicle Systems settings [b]before you load a colony[/b]: it needs a restart. Switching vehicles off later is safe.
-[*][b]Settings to decide before a colony:[/b] Which vehicles and Parts for building (both need a restart); Drivetrain shown, speeds unchanged, which keeps every vehicle at its author's speed; the rule for an aircraft too heavy or too hot to lift off; and, for steam locomotives, Boiler explosions and Realistic feed water.
-[*][b]Idle buildings use less power, and lights in empty rooms go dark[/b] (setting Idle buildings use less power, on by default). It stands down by itself while LightsOut or Turn It On and Off - RePowered is active.
-[*][b]A colonist who keeps fetching and putting away the same thing is named in a message[/b] (on by default). Usually two orders disagree, such as their sidearms and their loadout.
-[*][b]Build a vehicle parts bench early[/b] (research Vehicle parts; Architect > D'thorga > Motor pool): our parts, kits and booster packs are made only there. Tick the Vehicle parts category in a stockpile, or the bench overshoots “Do until you have X”.
-[*][b]Make a jump-start kit or a booster pack before you need one[/b], and carry one in every caravan.
-[*][b]Every storage building gets a “Vehicles may load from here” switch, off to start.[/b] Only with it on can a truck's loading grab lift goods out of it.
-[*][b]Carbon monoxide ignores gas masks.[/b] Only sealed headgear with its own air (Combat Extended's power and recon helmets) keeps it out. It lingers in a shut room for hours after a fire: open a door or a vent.
-[*][b]Combat Extended:[/b] its smoke effects setting decides whose smoke colonists breathe: on, Combat Extended's; off, the game's, which spoils aim and sight. D'thorga's own vehicles are shot at across their full width.
+[*][b]Needs Harmony[/b], on [b]RimWorld 1.7 only[/b]. [b]Load it before any D'thorga mod that needs it.[/b]
+[*][b]The vehicle systems change every Vehicle Framework vehicle you have, from any mod.[/b] To narrow that, set Which vehicles [b]before you load a colony[/b]: it and Parts for building need a restart.
+[*][b]Carbon monoxide ignores gas masks.[/b] Only sealed headgear with its own air keeps it out. It lingers in a shut room for hours: open a door or a vent.
 [*][b]Safe to add to a running colony.[/b]
-[*][b]Before removing it[/b] (after the mods that need it): if vehicles used the systems, follow [url=https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/player-guide/getting-started.md#removing-a-mod]the removal steps in order[/url]. They clear your vehicle parks, yards, garages, sling wrecks, convoys, depots, water drops, litters, extra fuel tanks, closed cabins and settlement contracts, then you press Remove the added parts from this colony's vehicles and save. Otherwise saved vehicles may fail to load, and what is left inside goes with the mod.
+[*][b]Before removing it[/b] (after the mods that need it): if vehicles used the systems, follow [url=https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/player-guide/getting-started.md#removing-a-mod]the removal steps in order[/url]. Otherwise saved vehicles may fail to load.
 [/list]
+[b]Every other gotcha[/b] is in the [url=https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/player-guide/vehicle-systems.md]player guide's Vehicle systems chapter[/url].
 
 [h2]What it does[/h2]
-The shared library the D'thorga mods build on. It also changes some things by itself: idle machines use less power, people keep out of smoke, factions hold land and plan their raids, caravans are slower in the dark and on others' land, and our merchants visit. Most have a setting.
 [img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosFramework/images/gases.jpg[/img]
+[h3]Smoke and carbon monoxide[/h3]
 [list]
-[*][b]Room gases:[/b] tells other mods what a colonist breathes through their mask or helmet, fills burning roofed rooms with smoke, and carries carbon monoxide from fires through open doors and vents. There is no air, oxygen or pressure model.
-[/list]
-[img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosFramework/images/power.jpg[/img]
-[list]
-[*][b]Standby power:[/b] workbenches, research benches, televisions, turrets, hydroponics basins, monitors and powered doors draw their full power only while in use, and a tenth while idle.
-[*][b]Care choices:[/b] holds the per-person buttons D'thorga Medical offers. On its own it adds no choice.
-[*][b]Supply drops from allies:[/b] at any comms console, a gravship's too, an ally sends food, medicine or materials for goodwill.
-[*][b]A D'thorga tab[/b] in the Architect menu and in research, and one sound volume for every D'thorga mod.
-[*][b]The game's log is turned back on[/b] when it stops itself at 10,000 messages, at most 25 times a session (a setting).
+[*][b]Room gases:[/b] Burning roofed rooms fill with smoke, and carbon monoxide from fires passes through open doors and vents.
+[*]It tells other mods what a colonist breathes through their mask or helmet.
 [/list]
 
-Vehicle systems, camping and air drops need [b]Vehicle Framework[/b].
+[img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosFramework/images/power.jpg[/img]
+[h3]Standby power[/h3]
+[list]
+[*][b]Standby power:[/b] Benches, televisions, turrets, hydroponics basins, monitors and powered doors draw full power only while in use, and a tenth while idle.
+[*]Indoor lights go dark when no one is in the room.
+[*]It stands down while LightsOut or Turn It On and Off - RePowered is active.
+[/list]
+
+[img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosFramework/images/help.jpg[/img]
+[h3]Help from other factions[/h3]
+[list]
+[*][b]Supply drops from allies:[/b] At any comms console, a gravship's too, an ally sends food, medicine or materials.
+[*]Ask for parts or fuel for a gravship, vehicle, aircraft or convoy that cannot go on.
+[*]It costs goodwill, never silver.
+[/list]
+
+Everything below needs [b]Vehicle Framework[/b].
 
 [img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosFramework/images/vehicle-systems.png[/img]
 [h3]Vehicles with working systems[/h3]
@@ -47,6 +50,30 @@ Vehicle systems, camping and air drops need [b]Vehicle Framework[/b].
 [*][b]Vehicle fittings:[/b] Choose parts for the job.
 [*][b]Fuel pumps:[/b] Refuel vehicles at a station.
 [*][b]Repairs:[/b] Maintain vehicles on the road.
+[/list]
+
+[img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosFramework/images/workshop.jpg[/img]
+[h3]The vehicle workshop[/h3]
+[list]
+[*][b]Vehicle parts bench:[/b] Our parts, kits and booster packs are made only there.
+[*]Fitting is real work: a mechanic works for hours.
+[*][b]Dyno bay:[/b] Tunes and changes of grade need a powered one close by.
+[/list]
+
+[img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosFramework/images/damage.jpg[/img]
+[h3]Damage and repairs[/h3]
+[list]
+[*]A vehicle whose engine is destroyed cannot move until it has a new one.
+[*][b]Vehicle fires:[/b] Put one out fast, or expect a hot engine and a radiator to repair.
+[*][b]Field repairs:[/b] Away from a base, a component from the cargo patches leaks and shorts.
+[/list]
+
+[img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosFramework/images/road.jpg[/img]
+[h3]Vehicles on the road[/h3]
+[list]
+[*][b]Grip:[/b] Loaded vehicles slow on soft ground, and rain, snow and ice take grip.
+[*][b]Towing:[/b] Any land vehicle can tow a trailer.
+[*][b]Recovery winch:[/b] Winch in a stuck, broken or empty vehicle, then tow it home.
 [/list]
 
 [img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosFramework/images/camp-and-stations.png[/img]
@@ -71,6 +98,13 @@ Vehicle systems, camping and air drops need [b]Vehicle Framework[/b].
 [*][b]Drop zones:[/b] Mark where loads should land.
 [/list]
 
+[img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosFramework/images/supply.jpg[/img]
+[h3]A supply network[/h3]
+[list]
+[*][b]Supply runs:[/b] A truck with the route kit runs supplies between stops.
+[*][b]Depots:[/b] Any tile where goods are left on the world map.
+[/list]
+
 [img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosFramework/images/framework-facts.png[/img]
 [h3]Framework at a glance[/h3]
 [list]
@@ -80,7 +114,11 @@ Vehicle systems, camping and air drops need [b]Vehicle Framework[/b].
 [*][b]3[/b] supply drop categories.
 [/list]
 
-[url=https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/player-guide/vehicle-systems.md]Read the vehicle systems guide[/url].
+[h3]For every D'thorga mod[/h3]
+[list]
+[*][b]A D'thorga tab[/b] in the Architect menu and in research, and one sound volume for every D'thorga mod.
+[*][b]The game's log is turned back on[/b] when it stops itself at 10,000 messages (a setting).
+[/list]
 
 [h2]Requirements[/h2]
 [list]

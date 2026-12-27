@@ -1,8 +1,16 @@
 {
   "changelog": "mods/PhobosChemistry/CHANGELOG.md",
-  "doc": "Workshop cards from Chemistry’s own shipped textures.",
+  "crest": "docs/reference/images/dthorga-crest.png",
+  "doc": "A header scene, a painted section for each system (their points are the bullets under them on the page) and grids of the mod’s own textures.",
   "folder": "images",
   "cards": [
+    {
+      "name": "header",
+      "layout": "header",
+      "source": "assets/phobos-previews/generated/hero-chemistry-yard/hero-chemistry-yard-1.png",
+      "title": "Chemistry",
+      "line": "Fertiliser from stone, wood, water and air"
+    },
     {
       "name": "chemistry-chain",
       "layout": "grid",
@@ -37,6 +45,28 @@
           "label": "Gas holder",
           "line": "Store gas for later",
           "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/GasHolder.png"
+        }
+      ]
+    },
+    {
+      "name": "look-inside",
+      "layout": "shot",
+      "source": "docs/player-guide/images/chemistry-converter-inside.png",
+      "headline": "Look inside",
+      "line": "Every machine cut open and at work",
+      "points": [
+        "Every machine has a window that shows it cut open and at work: the stone glowing in the shaft, the bubbles off the plates, the ammonia dripping off its cold coil",
+        {
+          "label": "Porthole",
+          "line": "Shows the molecules, in their true shares"
+        },
+        {
+          "label": "Readings",
+          "line": "Click one for its last two days"
+        },
+        {
+          "label": "Mending",
+          "line": "Each part has a Mend button"
         }
       ]
     },
