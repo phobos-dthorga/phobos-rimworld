@@ -128,6 +128,7 @@ Louie's upholstery, RimArrow's Ka-27PS and Mi-38's cabin fittings, and the Hind'
 nearer than their bed, until every litter is taken.
 
 - **Prisoners, guests and downed strangers who are no enemy** are carried too; anyone set to no medical care is not.
+- **An empty sleeve (Altered Carbon 2) is left where it lies**, since nobody is in it. You can still right-click it and order it carried.
 - **A downed enemy becomes your prisoner as they are put aboard**, and **their faction thinks less of you**. Right-click with a colonist:
   **Capture ... aboard**. **Litters collect downed enemies as prisoners** (on) lets carriers bring them by themselves.
 - It cannot be switched on while the helicopter moves or flies.

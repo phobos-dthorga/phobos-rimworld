@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.914.1] - 2026-12-28 - Draft
+
+Two small faults read from code on 27 Dec 2026 and not seen in play: rows SV38 and SV24 of docs/development/altered-carbon-tie-ins.md. The words are
+agent-authored. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **Nobody is lost with a closed cabin or room whose vehicle is gone.** With Altered Carbon 2, a body that dried out while its room was closed lost
+  the neural stack in it, and the person with it, with no message. Now the dead are set down first, and a stack drops beside its body.
+- **Whoever lies in a casket or a grave comes out before it is lost with its room.** A building that cannot be packed used to take them with it.
+- **Vehicles that take casualties aboard leave empty sleeves where they lie.** With Altered Carbon 2, an empty sleeve on the ground was carried to a
+  litter as a hurt stranger. You can still order one carried.
+
+### For modders
+
+- **EmptyBodies.IsEmpty**: whether a living body has nobody in it, such as another mod's empty sleeve.
+- **SettleUp.SpoilGoods and SettleUp.SpoilBodies**: the two halves of Spoil for things still off the map, the dead aged once they are set down.
+
 ## [0.914.0] - 2026-12-27 - Draft
 
 How far off a thunderstorm is, for D'thorga Signals and Society's static on HF: slice mn-s3 and slice mn-s4 (docs/development/radio-machine-noise.md). No setting is added,

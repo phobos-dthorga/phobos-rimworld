@@ -34,6 +34,8 @@ public static class OptionalMods
     public const string FortifiedFeatures = "AOBA.Framework";
     /// <summary>VehicleRaid Framework: its Auto-fill leaves out our work vehicles (Framework 0.535.0, VR5).</summary>
     public const string VehicleRaid = "gabrieel1482.raidvehicleframework";
+    /// <summary>Altered Carbon 2: ReSleeved: a mind may leave its body, and a grown body may have none (<see cref="Health.EmptyBodies"/>, Framework 0.914.1).</summary>
+    public const string AlteredCarbon = "hlx.UltratechAlteredCarbon";
 
     public static bool IsActive(string packageId)
     {

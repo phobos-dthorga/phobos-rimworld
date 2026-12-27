@@ -37,4 +37,17 @@ public class FieldCareRuleTests
 
     [Fact]
     public void MoreCarriersThanLittersLeaveNone() => Assert.Equal(0, LitterRule.FreeForNewPatients(1, 3));
+
+    [Theory]
+    [InlineData(true, false, false)]
+    [InlineData(false, true, false)]
+    [InlineData(false, false, true)]
+    public void ThePeopleTheLittersCollectAreCollectedUnlessTheBodyIsEmpty(bool colonysPerson, bool strangerInNeed, bool enemyToCapture)
+    {
+        Assert.True(LitterRule.Collects(emptyBody: false, colonysPerson, strangerInNeed, enemyToCapture));
+        Assert.False(LitterRule.Collects(emptyBody: true, colonysPerson, strangerInNeed, enemyToCapture));
+    }
+
+    [Fact]
+    public void SomeoneWhoIsNoneOfTheseIsLeft() => Assert.False(LitterRule.Collects(false, false, false, false));
 }

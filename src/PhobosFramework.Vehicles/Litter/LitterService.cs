@@ -14,6 +14,7 @@ namespace Phobos.VehicleSystems;
 /// becomes where carriers bring the downed. Every decision is here; the toggle and the work giver only call it.
 /// <list type="bullet">
 /// <item>Who: one of the colony's people (prisoners and guests included) lying on the ground, whose care setting is not "no care".</item>
+/// <item>Never an empty body (<see cref="EmptyBodies"/>, Framework 0.914.1): nobody is in it. The player may still order one carried.</item>
 /// <item>Where: the nearest switched-on vehicle on the map that can take them, when it is nearer than their bed or they have no bed
 /// (<see cref="LitterRule"/>). Litters already promised to a carrier on the way count as taken.</item>
 /// <item>When: with field medics about (Search and Rescue), a patient bleeding towards death waits for them to be treated first; without,
@@ -86,15 +87,19 @@ public static class LitterService
     {
         foreach (Pawn pawn in map.mapPawns.AllHumanlikeSpawned)
         {
-            if (!IsCasualty(pawn)) continue;
+            if (!IsCasualty(pawn))
+            {
+                if (Patients.OnTheGround(pawn) && EmptyBodies.IsEmpty(pawn)) Seen.Note("vehicles.litter-empty-body", pawn);
+                continue;
+            }
             list.Add(pawn);
             if (IsStrangerInNeed(pawn)) Seen.Note("vehicles.litter-stranger", pawn);
         }
     }
 
     static bool IsCasualty(Pawn pawn) =>
-        Patients.OnTheGround(pawn) && ((Patients.IsPlayersPerson(pawn) && Patients.CareLevel(pawn) != MedicalCareCategory.NoCare) || IsStrangerInNeed(pawn)
-            || IsEnemyToCapture(pawn));
+        Patients.OnTheGround(pawn) && LitterRule.Collects(EmptyBodies.IsEmpty(pawn),
+            Patients.IsPlayersPerson(pawn) && Patients.CareLevel(pawn) != MedicalCareCategory.NoCare, IsStrangerInNeed(pawn), IsEnemyToCapture(pawn));
 
     /// <summary>
     /// A downed enemy the game would let the player capture, while the setting allows (Framework 0.335.0, EM21(d); the owner's card of 27 Nov

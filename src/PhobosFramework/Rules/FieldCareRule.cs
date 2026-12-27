@@ -45,6 +45,14 @@ public static class LitterRule
     public static bool PrefersLitter(int litterDistanceSquared, int bedDistanceSquared) =>
         bedDistanceSquared == NoBed || litterDistanceSquared < bedDistanceSquared;
 
+    /// <summary>
+    /// Whether someone on the ground is a casualty for the litters: one of the colony's people, a stranger in need or an enemy to capture, and
+    /// somebody at all. An empty body (<c>EmptyBodies</c>) never is, whoever it belongs to (Framework 0.914.1, SV24): a rescue makes one the
+    /// colony's guest, so asking it of strangers alone would not do.
+    /// </summary>
+    public static bool Collects(bool emptyBody, bool colonysPerson, bool strangerInNeed, bool enemyToCapture) =>
+        !emptyBody && (colonysPerson || strangerInNeed || enemyToCapture);
+
     /// <summary>Litters a vehicle still has for patients not yet on their way to it.</summary>
     public static int FreeForNewPatients(int freeLitters, int carriersOnTheWay) => System.Math.Max(0, freeLitters - carriersOnTheWay);
 }

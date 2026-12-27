@@ -123,7 +123,8 @@ source opened here confirms. Arithmetic from labelled figures is called arithmet
   dead may come home as people where the game allows it.
 - **Set her dead down before their bodies are aged** (SV38, read from both mods' code on 27 Dec 2026). A stack stays in the body, and the body in
   the ledger. But when a body has dried out completely that mod drops the stack at the body's place on a map; in a closed ledger there is
-  none, and the person is lost with no message. An opening room already does it in the safe order; `RoomLedgers.SetAshore` does not.
+  none, and the person is lost with no message. An opening room does it in the safe order, and so
+  does `RoomLedgers.SetAshore` since D'thorga Framework 0.914.1 (`SettleUp.SpoilGoods`, then `SpoilBodies`).
 
 ### Another faction's boat, by the vehicle rule
 

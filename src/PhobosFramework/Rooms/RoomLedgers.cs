@@ -734,13 +734,15 @@ public static class RoomLedgers
 
     /// <summary>
     /// Empties a closed room onto a map near a cell: people stood nearby, goods set down, buildings packed where they can be; the rest (a fixed
-    /// hull's walls) named in a letter with <paramref name="reason"/>. Nobody is lost with a host.
+    /// hull's walls) named in a letter with <paramref name="reason"/>. Nobody is lost with a host: whoever lies in a building that cannot be packed
+    /// (a casket, a grave) is set down before it goes, and the dead are aged only once they lie on the map (Framework 0.914.1, SV38).
     /// </summary>
     public static void SetAshore(PhobosRoomLedger ledger, Map map, IntVec3 near, string reason)
     {
         var left = new List<string>();
-        // Its food aged while it was closed, as at an opening (fault-read A11): packs and containers too.
-        Settling.SettleUp.Spoil(ledger.Held.ToList(), Settling.SettleUp.ClosedRotTicks(ledger, map.mapTemperature.OutdoorTemp));
+        // Its food aged while it was closed, as at an opening (fault-read A11): packs and containers too. Its dead wait until they are set down.
+        int rotTicks = Settling.SettleUp.ClosedRotTicks(ledger, map.mapTemperature.OutdoorTemp);
+        List<Corpse> bodies = Settling.SettleUp.SpoilGoods(ledger.Held.ToList(), rotTicks);
         // And its people's minds, as at an opening (slice sub-pe-s3).
         Settling.MindLines.RoomMinds minds = ReadMinds(ledger);
         foreach (Thing thing in ledger.Held.ToList())
@@ -756,6 +758,9 @@ public static class RoomLedgers
             if (put.def.category != ThingCategory.Item && put is not MinifiedThing)
             {
                 left.Add(thing.LabelShort);
+                // A building that vanishes takes what it holds with it [C: Building_Casket.Destroy], people included: they come out first.
+                if (thing is IThingHolder holder && holder.GetDirectlyHeldThings() is { Count: > 0 } inside && !inside.TryDropAll(near, map, ThingPlaceMode.Near))
+                    left.AddRange(inside.Select(static kept => kept.LabelShort));
                 thing.Destroy(DestroyMode.Vanish);
                 continue;
             }
@@ -766,6 +771,17 @@ public static class RoomLedgers
             }
         }
         Phobos.Framework.Bridges.RoomBridges.Spill(ledger.Stowage, map, near);
+        if (bodies.Count > 0)
+        {
+            int offMap = Settling.SettleUp.SpoilBodies(bodies, rotTicks);
+            Thing? host = ledger.host?.RoomHost;
+            if (Seen.WantsResult("rooms.ashore-bodies", offMap == 0, host))
+                Seen.Result("rooms.ashore-bodies", offMap == 0, host, $"{bodies.Count} bodies aged {rotTicks} ticks on the map, {offMap} not on it", null, new[]
+                {
+                    new KeyValuePair<string, double>("bodies", bodies.Count), new KeyValuePair<string, double>("offMap", offMap),
+                    new KeyValuePair<string, double>("rotTicks", rotTicks),
+                });
+        }
         SettleMinds(ledger, minds);
         ledger.ClearLayers();
         ledger.closed = false;

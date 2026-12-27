@@ -79,12 +79,45 @@ public static class SettleUp
         if (rotTicks <= 0) return 0;
         int spoiled = 0;
         foreach (Thing thing in WithContents(things))
-        {
-            if (Rotting(thing) is not { } rot) continue;
-            rot.RotProgress += rotTicks;
-            spoiled++;
-        }
+            if (Age(thing, rotTicks)) spoiled++;
         return spoiled;
+    }
+
+    /// <summary>
+    /// <see cref="Spoil"/> for things still off the map (Framework 0.914.1, SV38): everything but the bodies among them, which it hands back for
+    /// <see cref="SpoilBodies"/> once they are set down. A body that dries out may drop what it carries where it lies (Altered Carbon 2 drops the
+    /// person's neural stack [C: its <c>CompRottable_Stage_Patch</c>]), and off the map that place is nowhere: the person was lost. Goods cannot
+    /// wait as bodies do: a stack set down may join one already lying there, and would then age that one too.
+    /// </summary>
+    public static List<Corpse> SpoilGoods(IEnumerable<Thing> things, int rotTicks)
+    {
+        var bodies = new List<Corpse>();
+        if (rotTicks <= 0) return bodies;
+        foreach (Thing thing in WithContents(things))
+        {
+            if (thing is Corpse body) bodies.Add(body);
+            else Age(thing, rotTicks);
+        }
+        return bodies;
+    }
+
+    /// <summary>Ages the bodies <see cref="SpoilGoods"/> handed back, each only where it is on a map; one that is not stays as fresh as it was. The number left so.</summary>
+    public static int SpoilBodies(List<Corpse> bodies, int rotTicks)
+    {
+        int offMap = 0;
+        foreach (Corpse body in bodies)
+        {
+            if (body.Destroyed || body.MapHeld == null) offMap++;
+            else Age(body, rotTicks);
+        }
+        return offMap;
+    }
+
+    static bool Age(Thing thing, int rotTicks)
+    {
+        if (Rotting(thing) is not { } rot) return false;
+        rot.RotProgress += rotTicks;
+        return true;
     }
 
     /// <summary>

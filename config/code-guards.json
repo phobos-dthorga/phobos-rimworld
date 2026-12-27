@@ -989,6 +989,22 @@
           "why": "an aircraft in flight is moved and drawn by its own flight, many times a second"
         }
       ]
+    },
+    {
+      "id": "empty-body-asked-once",
+      "rule": "Whether a living body has nobody in it (another mod's empty sleeve) is asked in one place, which knows how each mod marks one (Altered Carbon tie-ins SV24, Framework 0.914.1).",
+      "use": "EmptyBodies.IsEmpty (src/PhobosFramework/Health/EmptyBodies.cs)",
+      "pattern": "AC_EmptySleeve|IsEmptySleeve|emptySleeves",
+      "files": [
+        "src/**/*.cs"
+      ],
+      "strings": true,
+      "except": [
+        {
+          "path": "src/PhobosFramework/Health/EmptyBodies.cs",
+          "why": "the shared place itself"
+        }
+      ]
     }
   ]
 }
