@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using Phobos.Framework.Rules;
 using RimWorld;
 using Vehicles;
 using Verse;
@@ -56,13 +58,29 @@ public class CarriedRadarExtension : DefModExtension
     public bool seesGround;
     /// <summary>Whether it sees other vessels over the world map, still or moving (slice 22, RMV5: the marine radar).</summary>
     public bool seesVessels;
+    /// <summary>
+    /// Its quiet mode (Framework 0.939.0; JS8 in docs/development/vehicle-f35b-signature-sensors.md): the watts it sends then, and how wide it looks. A
+    /// hundredth of the power is heard a tenth as far and sees a third as far (<see cref="SensorRule"/>). 0 watts: it has no quiet mode. A quiet sector of 0:
+    /// as wide as before.
+    /// </summary>
+    public float quietWatts;
+    public float quietSectorDegrees;
 
-    public override System.Collections.Generic.IEnumerable<string> ConfigErrors()
+    /// <summary>Whether it can be turned down.</summary>
+    public bool HasQuietMode => quietWatts > 0f && quietWatts < peakWatts;
+
+    /// <summary>The watts it sends and how wide it looks, turned down or not.</summary>
+    public float Watts(bool quiet) => quiet && HasQuietMode ? quietWatts : peakWatts;
+    public float Sector(bool quiet) => quiet && HasQuietMode && quietSectorDegrees > 0f ? quietSectorDegrees : sectorDegrees;
+
+    public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
         if (megahertz <= 0f || peakWatts <= 0f || bandwidthHz <= 0f) yield return "a carried radar needs a frequency, a peak power and a bandwidth above 0";
         if (sectorDegrees <= 0f || sectorDegrees > 360f) yield return "a carried radar's sector must be above 0 and at most 360 degrees";
         if (mastMetres < 0f) yield return "a carried radar's mastMetres cannot be below 0";
+        if (quietWatts < 0f || quietWatts >= peakWatts && peakWatts > 0f) yield return "a carried radar's quietWatts must be 0 (no quiet mode) or below its peakWatts";
+        if (quietSectorDegrees < 0f || quietSectorDegrees > sectorDegrees) yield return "a carried radar's quietSectorDegrees must be 0 (as wide as before) or no wider than its sectorDegrees";
     }
 }
 
@@ -78,13 +96,41 @@ public static class CarriedRadars
     /// <summary>What a carried radar's fitting grants.</summary>
     public const string Grant = "CarriedRadar";
 
-    /// <summary>The carried radar on this vehicle, or null: the first fitting on a standing part that carries one.</summary>
+    static readonly List<AircraftSensorSpec> rows = new();
+
+    /// <summary>
+    /// Every radar she carries (Framework 0.939.0; JS7, which lifts the limit of one), added to <paramref name="into"/> (cleared first): each fitted one, or
+    /// the one built into her avionics where none is fitted in its place, and those in her list of sensors.
+    /// </summary>
+    public static void All(VehiclePawn? vehicle, List<CarriedRadarExtension> into)
+    {
+        into.Clear();
+        if (AirCombat.Systems(vehicle) is not { Usable: true } comp) return;
+        foreach (PhobosVehicleFittingDef def in comp.Fittings.FittedDefs())
+            if (def.GetModExtension<CarriedRadarExtension>() is { } radar) into.Add(radar);
+        if (into.Count == 0 && BuiltIn(vehicle) is { } built) into.Add(built);
+        AircraftSensors.Carried(vehicle, SensorKind.Radar, rows);
+        foreach (AircraftSensorSpec row in rows)
+            if (row.radar != null) into.Add(row.radar);
+    }
+
+    /// <summary>The row of her sensor list this radar is, or null for one of her avionics or a fitting.</summary>
+    static AircraftSensorSpec? RowOf(VehiclePawn vehicle, CarriedRadarExtension radar)
+    {
+        AircraftSensors.Carried(vehicle, SensorKind.Radar, rows);
+        foreach (AircraftSensorSpec row in rows)
+            if (row.radar == radar) return row;
+        return null;
+    }
+
+    /// <summary>The carried radar on this vehicle, or null: the first fitting on a standing part that carries one, else the one her avionics have, else the
+    /// first in her list of sensors.</summary>
     public static CarriedRadarExtension? Of(VehiclePawn? vehicle)
     {
         if (AirCombat.Systems(vehicle) is not { Usable: true } comp) return null;
         foreach (PhobosVehicleFittingDef def in comp.Fittings.FittedDefs())
             if (def.GetModExtension<CarriedRadarExtension>() is { } radar) return radar;
-        return BuiltIn(vehicle);
+        return BuiltIn(vehicle) ?? AircraftSensors.First(vehicle, SensorKind.Radar)?.radar;
     }
 
     /// <summary>The radar built into its avionics, with figures for a picture (UA3, Framework 0.547.0), or null.</summary>
@@ -99,9 +145,63 @@ public static class CarriedRadars
     /// <summary>Whether it transmits now: the player's switched on with power, another faction's whenever its part stands; one on a mast only
     /// with the vehicle at rest, the mast up.</summary>
     /// <param name="buildSystems">False from an emitter source (Framework 0.552.0): see AirCombat.RadarSetWorks.</param>
-    public static bool Transmitting(VehiclePawn vehicle, bool buildSystems = true) =>
-        Of(vehicle) is { } radar && !EmissionControl.Quiet(vehicle) && (IsBuiltIn(vehicle, radar) ? AirCombat.RadarSetWorks(vehicle, buildSystems)
-            : (vehicle.Faction != Faction.OfPlayer || Feeds.Works(vehicle, Grant)) && (radar.mastMetres <= 0f || VehicleMotion.AtRest(vehicle)));
+    public static bool Transmitting(VehiclePawn vehicle, bool buildSystems = true) => Of(vehicle) is { } radar && Transmitting(vehicle, radar, buildSystems);
+
+    /// <summary>The same of one of her radars (Framework 0.939.0).</summary>
+    public static bool Transmitting(VehiclePawn vehicle, CarriedRadarExtension radar, bool buildSystems = true)
+    {
+        if (EmissionControl.Silent(vehicle)) return false;
+        if (IsBuiltIn(vehicle, radar)) return AirCombat.RadarSetWorks(vehicle, buildSystems);
+        if (RowOf(vehicle, radar) is { } row) return AircraftSensors.Works(vehicle, row);
+        return (vehicle.Faction != Faction.OfPlayer || Feeds.Works(vehicle, Grant)) && (radar.mastMetres <= 0f || VehicleMotion.AtRest(vehicle));
+    }
+
+    static readonly List<CarriedRadarExtension> asked = new();
+
+    /// <summary>Whether any of her radars transmits now (Framework 0.939.0).</summary>
+    public static bool AnyTransmits(VehiclePawn vehicle)
+    {
+        if (Of(vehicle) == null) return false;
+        All(vehicle, asked);
+        foreach (CarriedRadarExtension radar in asked)
+            if (Transmitting(vehicle, radar)) return true;
+        return false;
+    }
+
+    /// <summary>The share of its full distance her loudest radar is heard at now: 0 with none transmitting, 1 at full power (<see cref="HeardShare"/>).</summary>
+    public static double Loudest(VehiclePawn vehicle)
+    {
+        double loudest = 0.0;
+        All(vehicle, asked);
+        foreach (CarriedRadarExtension radar in asked)
+            if (Transmitting(vehicle, radar)) loudest = System.Math.Max(loudest, HeardShare(vehicle, radar));
+        return loudest;
+    }
+
+    /// <summary>What it sends and how wide it looks now: turned down while she keeps quiet (<see cref="EmissionControl"/>).</summary>
+    public static float Watts(VehiclePawn vehicle, CarriedRadarExtension radar) => radar.Watts(EmissionControl.TurnedDown(vehicle));
+    public static float Sector(VehiclePawn vehicle, CarriedRadarExtension radar) => radar.Sector(EmissionControl.TurnedDown(vehicle));
+
+    /// <summary>The height of the fighter a radar's distance is given for, metres.</summary>
+    const double FighterMetres = 9000.0;
+
+    /// <summary>
+    /// How far off it sees a fighter, and how far off a fighter's warning receiver hears it, both in kilometres, at full power or turned down (JS8: both
+    /// shown side by side): the radar sums themselves, in clear air, from her height to one at 9,000 m, cut at the horizon.
+    /// </summary>
+    public static (double Sees, double Heard) Distances(CarriedRadarExtension radar, bool quiet, double metres)
+    {
+        PhobosAirCombatRulesDef rules = Phobos.Framework.Defs.PhobosRulesDef.Current<PhobosAirCombatRulesDef>();
+        double dbm = RadarRule.Dbm(radar.Watts(quiet)), horizon = PathLossRule.RadioHorizonMetres(metres, FighterMetres);
+        double floor = -174.0 + 10.0 * System.Math.Log10(radar.bandwidthHz) + radar.noiseFigureDb;
+        double sees = RadarRule.DetectionRangeMetres(dbm, radar.gainDbi, radar.megahertz, SignatureRule.FighterSquareMetres, floor, RadarRule.FluctuatingTargetSnrDb);
+        if (radar.aircraftMetres > 0f) sees = System.Math.Min(sees, radar.aircraftMetres);
+        double heard = RadarRule.HeardRangeMetres(dbm, radar.gainDbi, radar.megahertz, rules.warningReceiverGainDbi, rules.warningReceiverFloorDbm);
+        return (System.Math.Min(sees, horizon) / 1000.0, System.Math.Min(heard, horizon) / 1000.0);
+    }
+
+    /// <summary>The share of its full distance another side's stations hear it at now (<see cref="SensorRule.QuietHeard"/>).</summary>
+    public static double HeardShare(VehiclePawn vehicle, CarriedRadarExtension radar) => SensorRule.QuietHeard(radar.peakWatts, Watts(vehicle, radar));
 
     /// <summary>Whether its mast is up now (slice 21, RMV4): a radar on a mast, transmitting. Drawn by the mast's raised picture.</summary>
     public static bool Raised(VehiclePawn vehicle) => Of(vehicle) is { mastMetres: > 0f } && Transmitting(vehicle);
@@ -112,7 +212,7 @@ public static class CarriedRadars
     /// <summary>Why it does not transmit, in the player's words, or null when it does.</summary>
     public static string? WhyNot(VehiclePawn vehicle) =>
         Transmitting(vehicle) ? null
-            : EmissionControl.Quiet(vehicle) ? "PhobosEmissionControl_WhyNot".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve()
+            : EmissionControl.Silent(vehicle) ? "PhobosEmissionControl_WhyNot".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve()
             : VehicleDevices.WhyNot(vehicle, Grant, "PhobosCarriedRadar_What".Translate().Resolve())
             ?? (Of(vehicle) is { mastMetres: > 0f } && Feeds.Works(vehicle, Grant)
                 ? "PhobosCarriedRadar_MastDown".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve()

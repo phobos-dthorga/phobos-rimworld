@@ -177,13 +177,18 @@
       "state": "firm",
       "touches": [
         "src/PhobosFramework.Vehicles/Sensors/",
+        "src/PhobosFramework.Vehicles/Service/",
         "src/PhobosRadio/Services/",
-        "mods/PhobosVehicles/Defs/Phobos/Vehicles/F35B/",
+        "src/PhobosRadio/Recon/",
+        "src/PhobosRadio.Vehicles/",
         "record: docs/development/vehicle-f35b-signature-sensors.md",
         "config/fitting-depth.json",
         "record: docs/development/vehicle-f35b-keeping.md"
       ],
-      "go": "waits",
+      "go": {
+        "date": "2026-12-28",
+        "words": "I want you to go through, `f35-s1`, towards, `f35-s6`, sequentially, if need be"
+      },
       "after": [
         "f35-s2"
       ],
@@ -194,6 +199,30 @@
         "JS7-JS16",
         "JT18",
         "JK15"
+      ],
+      "pieces": [
+        {
+          "id": "f35-s5.1",
+          "name": "The list of sensors, a radar that can be turned down, the heat warning, the listening gear and the one picture",
+          "rows": ["JS7", "JS8", "JS10-JS13", "JT18"],
+          "tests": ["3243", "3244", "3245", "3246"],
+          "built": [{"mod": "PhobosFramework", "version": "0.939.0"}, {"mod": "PhobosRadioFramework", "version": "0.568.0"}]
+        },
+        {
+          "id": "f35-s5.2",
+          "name": "Her camera, the picture of a place she passes, and strike reports that say what was seen",
+          "rows": ["JS9", "JS15"]
+        },
+        {
+          "id": "f35-s5.3",
+          "name": "The narrow link between jets and the wide link home",
+          "rows": ["JS14"]
+        },
+        {
+          "id": "f35-s5.4",
+          "name": "The helmet display, a vehicle fitting that shows the pilot what her sensors see",
+          "rows": ["JS16", "JK15"]
+        }
       ]
     },
     {

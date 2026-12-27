@@ -24,6 +24,9 @@ any change to the sensing it describes.** Why it is this way is in the [decision
 - **Built-in radars make a picture when their loadout gives figures** (UA3, Framework 0.547.0): `AvionicsFit.radarSet`, read by
   `CarriedRadars.Of` when no fitted radar stands; it works while the avionics' `radar` does, with no standby switch. The C-17, C-27J
   and Prowler carry the weather radar's figures [authored].
+- **An aircraft may carry several radars and sensors** (F-35B JS7, Framework 0.939.0, Radio 0.568.0): `CarriedRadars.All` lists its radars, `AircraftSensors`
+  the rest. `CarriedRadars.Of` still gives the first. One picture holds what all of them find (`RadarContact.Found`: radar or heat).
+- **A radar's power is not a constant**: ask `CarriedRadars.Watts` and `Sector`, which know whether it is turned down.
 - **Carried pictures have no tracks**: no speed, heading or memory of a lost contact. Only colonies keep `RadarTracks`.
 - **Is it in the air, and how high?** Always ask `OnMapFlight` (`FliesItself`, `Airborne`, `Climb`;
   `src/PhobosFramework.Vehicles/Service/OnMapFlight.cs`). It reads our flight, the other flight frameworks and VehicleRaid's hover
@@ -91,7 +94,8 @@ seen late") is planned: UA27.
 | Early-warning dome (carried) | 3.1 GHz | 200 kW | 34 dBi | 360°; tells moving targets; aircraft of 16 t empty and more | Built |
 | Ground surveillance mast (carried) | 9.5 GHz | 2 kW | 32 dBi | 360°; 15 m mast raised at a halt; sees moving caravans | Built |
 | Marine (carried, boats) | 9.41 GHz | 10 kW | 30 dBi | 360°; 6 m up; 1 MHz, NF 5; sees vessels and aircraft; still boats count; high ground between hides a boat, by the one terrain test (`Shadowed`) | Built (RMV5, Radio 0.326.0; land hides a boat, Radio 0.525.1) |
-| Sea search from the air | reuse `seesVessels` on an aircraft radar | | | antenna height from the flight | Planned: UA15 |
+| Nose, F-35B (built in) | 9.7 GHz | 20 kW, quiet 200 W | 36 dBi | 120°, quiet 60°; 30 kHz, NF 4; tells moving targets; sees aircraft, vehicles on the move, vessels and rain | Built; the aircraft waits for its pictures |
+| Sea search from the air | reuse `seesVessels` on an aircraft radar | | | antenna height from the flight | The F-35B's does; others planned: UA15 |
 | Air defence trackers and illuminators | 20 kW, 38 dBi; 125 kW-equivalent, 42 dBi; 600 kW, 38 dBi | | | `AirDefence/Defs/AirDefence.xml` (authored) | Built |
 
 Carried radars: Defs in `Fittings_AvionicsKits.xml` and `Fittings_CarriedRadars.xml` (the Framework's Vehicle Framework folder); each is
@@ -133,8 +137,11 @@ Our jammers hide our aircraft near home from other factions' radars (`Jammers.Ra
 
 | Sensor | What it does | Where | Status |
 | --- | --- | --- | --- |
+| Heat warning (F-35B JS10) | An aircraft with one sees engines and missile motors all round and sends nothing: distance × √heat (`SensorRule.HeatMetres`), cut by a map's weather, the horizon and high ground. Every launch at it is known by its flare (`AircraftSensors.Warned`), whatever deafens the receiver | `src/PhobosFramework.Vehicles/Sensors/AircraftSensors.cs`, `CarriedRadar.cs` (`Heat`) | Built (Framework 0.939.0, Radio 0.568.0) |
+| Listening gear (F-35B JS11) | Direction finding with a set's own error and floor (`FinderPlace`): 1° and −120 dBm for the F-35B. A world fix is written into the knowledge kit (`PhobosRadio_WayListenedOut`) | `DirectionFinding.cs` | Built (Radio 0.568.0) |
 | Direction finding (EW12) | Player's vehicles and aircraft in flight; every 250 ticks (offset 125); bearings within 3°; two bearings crossing at 30° or more make a fix; kept 2 h on a map, a day over the world, never saved; a map fix lifts the fog where they cross; a world fix reveals an enemy site (`WorldComponent_PhobosSkies.Learn`); it only listens | `src/PhobosRadio.Vehicles/DirectionFinding.cs`; emitters from `EmitterList.On(map)` | Built |
 | Warning receiver | World map, player's flights: hears enemy sites (`SkyRule.HeardTiles`, `SkySight.HeardAloft`) and other aircraft's radars (`RadarRule.HeardRangeMetres`, `EmitterList.Overhead`); a message once per emitter; on a map `AirCombat.WarningHears` (Tracked, Locked, Launched) and the tone; a launch fires a salvo automatically | `src/PhobosFramework.Vehicles/Flight/WarningReceiver.cs`, `AirCombat.cs` | Built |
+| Emission control (UA9, F-35B JS18) | Silent, or sending; three levels for a radar with a quiet mode, each shown with how far it sees and is heard | `src/PhobosFramework.Vehicles/Service/EmissionControl.cs` | Built |
 | Transponder | Friends only, or answering everyone (non-enemies hold fire; enemy radars find it at full reach) | `src/PhobosFramework.Vehicles/Service/Transponder.cs` | Built |
 | Emitters | One model for every emitter (use, MHz span, watts, gain, on/standby), refreshed every 60 ticks a map | `Phobos.Framework.Emitters.Emitter`, `EmitterList` (GAT5) | Built |
 | A structured threat picture for flight code | Warning receiver and direction finding only send messages and ID lists today | | Planned: UA1 |
@@ -189,8 +196,8 @@ colony pictures. Fixed cadences: hearing and direction finding every 250 ticks, 
 
 ## Limits and known gaps
 
-The gotchas above, plus: weather does not touch world-map flight except night; a carried radar ignores jamming; nothing puts a radar on
-standby when it would be wiser (planned: UA9, emission control).
+The gotchas above, plus: weather does not touch world-map flight except night; nothing puts a crewed vehicle's
+radar on standby when it would be wiser (a crewless aircraft goes silent by itself, UA9).
 
 ## Tests
 

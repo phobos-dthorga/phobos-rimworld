@@ -1,7 +1,8 @@
 # The F-35B's signature, sensors and jamming (23 Dec 2026)
 
 **Status (28 Dec 2026):** designed, rows JS1 to JS19. **Slice `f35-s4` is built** (Framework 0.931.0: [how she is seen, as built](#how-she-is-seen-as-built)); her
-skin's wear waits for `f35-s8`. The rest is not built. A part of [the F-35B's record](vehicle-f35b.md); its slices are
+skin's wear waits for `f35-s8`. **Of `f35-s5`, the first piece is built** (Framework 0.939.0, Signals and Society 0.568.0: [her sensors, as
+built](#her-sensors-as-built)). The rest is not built. A part of [the F-35B's record](vehicle-f35b.md); its slices are
 `f35-s4` (signature), `f35-s5` (sensors) and `f35-s6` (jamming) in `config/designs/f35.json`. The radio framework's rule holds here:
 **performance first**, and [its cost](#its-cost) is stated below.
 
@@ -128,6 +129,27 @@ Built 28 Dec 2026 (Framework 0.931.0, Signals and Society 0.565.1), for every ai
   the same slice. With it, on a map her sensors reveal what a lookout at her height would see, through cloud and at night by heat. No
   new fog system: the game's own, fed by her.
 
+### Her sensors, as built
+
+Built 28 Dec 2026 (Framework 0.939.0, Signals and Society 0.568.0), for any aircraft whose Def lists them. None of ours does yet; the F-35B's draft does, and
+a dev action gives any aircraft her set to try. Every figure is authored.
+
+| Row | As built |
+| --- | --- |
+| JS7 | `AvionicsFit.sensors`, or `AircraftSensorExtension` on a fitting: the kind, the part it sits on, the load it runs from, how wide it looks and how far. `AircraftSensors` says which work. `CarriedRadars.All` gives every radar aboard; a fitted one still stands in for the built-in one |
+| JS8 | Her radar sees a 5 m² fighter from about 67 km in 120 degrees and is heard from about 690. **Turned down** to 200 W it looks 60 degrees wide, sees 21 km and is heard from 69: a hundredth of the power sees a third as far and is heard a tenth as far, so quiet always loses less than it gains. It counts echoes in a band of 30 kHz, not a pulse's 1 MHz: at 1 MHz she saw 28 km, less than half of the fleet's early-warning radar (73 km, all round) |
+| JS10 | Aircraft by their engines, missiles by their motors, all round: 40 km for an engine at full power, by the square root of the heat (13 km stopped, 120 with the afterburner), cut by what fog and rain do to aim on a map, by the horizon and by high ground. **Any launch at her is known at once by its flare** |
+| JS11 | The direction finders' own rule and look, with her gear's figures: a degree instead of three, −120 dBm instead of −110. A station it fixes on the world map goes to the knowledge kit, as sure as the sine of the angle the bearings crossed at, and the station's text says so. Bearings stay on the direction finders' own display |
+| JS12 | One picture: her radars' and her heat warning's contacts in the picture the scope, the world map and home already read, each thing once, with what found it |
+| JS13 | Built before this, by the attack runs' slice `ar-s2`: `NavigationSignal.On(map)` is the one question |
+| JS18 | The three levels, Open, Quiet and Silent, for a radar that can be turned down. Links and transponder join in `f35-s6` |
+
+**Corrected 28 Dec 2026**: JS10 said the warning receiver "hears only radars, so a heat-seeking missile is a silent one". In the code it warns of every launch,
+whatever the missile homes on. So the heat warning helps while that receiver is jammed, shot out or absent, and by showing hot contacts.
+
+**Its cost, as built**: nothing ticks. A picture is worked out only when a scope, the world map or home asks, at most every 30 ticks. The timing report with one
+jet and with six is still owed.
+
 ## Jamming and silence
 
 - **JS17. Her radar as a jammer** [A], on the aircraft jamming that exists [code: `AircraftJamming`]: a narrow, strong jam at one radar at a
@@ -176,4 +198,5 @@ Every option offered is listed; the agent's lean is in bold.
 
 | Card | Question | Options | State |
 | --- | --- | --- | --- |
+| `f35-older-sensors` | Should aircraft the player already has get these sensors? | **The Prowler gets listening gear** · That, and a launch-only heat warning for the military transports · None: hers alone | Waiting (asked 28 Dec 2026) |
 | `f35-open-doors` | How plain is she while a bay door is open? | **Plainer than anything she can hang: 1.0 m²** · As plain as one bomb on its pylon: 0.25 m² | Waiting (asked 28 Dec 2026) |

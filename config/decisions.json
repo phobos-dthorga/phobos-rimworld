@@ -829,6 +829,34 @@
    "slices": [
     "sub-yd-s7"
    ]
+  },
+  {
+   "id": "f35-older-sensors",
+   "question": "Should aircraft you already have get the new sensors too (the heat warning that sees aircraft and missiles, and the listening gear that finds radars)?",
+   "options": [
+    {
+     "id": "prowler",
+     "label": "The Prowler gets listening gear",
+     "detail": "Finding radars by their own beams is what the real EA-6B's receivers are for. It would take bearings with no direction-finding set fitted, three times as exact. Nobody else changes."
+    },
+    {
+     "id": "warnings",
+     "label": "That, and a heat warning for the military transports",
+     "detail": "The Osprey, C-27J, C-17, Hercules and Black Hawk get one that sees launches only, as the real ones' missile warners do. Their warning receivers already warn of every launch, so it matters only while a receiver is jammed or shot out."
+    },
+    {
+     "id": "none",
+     "label": "None: they are the F-35B's own",
+     "detail": "Every other aircraft stays as it is, and what she can do stays hers alone."
+    }
+   ],
+   "lean": "prowler",
+   "why": "It is the Prowler's own trade, and it costs nothing to run or draw. The transports would gain almost nothing you would notice.",
+   "from": "docs/development/vehicle-f35b-signature-sensors.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "f35-s5"
+   ]
   }
  ]
 }

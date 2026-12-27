@@ -72,4 +72,10 @@ public static class BearingRule
         double cross = Math.Clamp(crossDegrees, 1.0, 90.0) * Math.PI / 180.0;
         return Math.Abs(range) * Math.Sin(Math.Abs(errorDegrees) * Math.PI / 180.0) / Math.Sin(cross);
     }
+
+    /// <summary>
+    /// How sure a fix is, from 0 to 1, by how squarely its two bearings crossed (Framework 0.939.0; JS11 in docs/development/vehicle-f35b-signature-sensors.md):
+    /// the sine of the angle, which is the share <see cref="Spread"/> divides by. 1 where they crossed square, a half at 30 degrees.
+    /// </summary>
+    public static float Sure(double crossDegrees) => (float)Math.Sin(Math.Clamp(Math.Abs(crossDegrees), 0.0, 90.0) * Math.PI / 180.0);
 }

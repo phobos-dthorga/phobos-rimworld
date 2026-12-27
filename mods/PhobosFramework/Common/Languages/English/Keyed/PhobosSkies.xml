@@ -23,6 +23,7 @@
   <PhobosSky_TownInspect>{SITE}, reaching {DISTANCE}</PhobosSky_TownInspect>
   <PhobosSky_StationInspect>Its radar warns {FACTION}'s missiles within {DISTANCE}.</PhobosSky_StationInspect>
   <PhobosSky_StationInspectDown>Its radar is destroyed, and {FACTION}'s missiles here are no longer warned.</PhobosSky_StationInspectDown>
+  <PhobosSky_KnownBy>How we know: {WAY}, {AGO} ago, {SURE} sure of the place.</PhobosSky_KnownBy>
   <PhobosSky_TownDownLabel>Town's missiles destroyed</PhobosSky_TownDownLabel>
   <PhobosSky_TownDown>The radar that guided {TOWN}'s {SITE} is destroyed. {FACTION}'s missiles there fire at nothing that flies past, until they put up another in about {TIME}.</PhobosSky_TownDown>
   <PhobosSky_StationDownLabel>Radar station destroyed</PhobosSky_StationDownLabel>

@@ -1,0 +1,206 @@
+using System;
+using System.Collections.Generic;
+using Phobos.Framework.Rules;
+using RimWorld;
+using Vehicles;
+using Verse;
+
+namespace Phobos.VehicleSystems;
+
+/// <summary>The kinds of sensor an aircraft's list holds (JS7 in docs/development/vehicle-f35b-signature-sensors.md).</summary>
+public enum SensorKind
+{
+    /// <summary>A radar beside the one her avionics or a fitting carry: its figures are in <see cref="AircraftSensorSpec.radar"/>.</summary>
+    Radar,
+    /// <summary>Sees heat in every direction without sending: aircraft by their engines, missiles by their motors (JS10).</summary>
+    HeatWarning,
+    /// <summary>Hears radars and radios and tells which way they are, and where from two bearings (JS11), as a fitted direction-finding set does.</summary>
+    Listening,
+}
+
+/// <summary>
+/// One sensor an aircraft carries (Framework 0.939.0; JS7): what kind, which part it sits on, what it draws, which way it looks and how far. Listed in her
+/// loadout's avionics (<see cref="AvionicsFit.sensors"/>) or on a fitting (<see cref="AircraftSensorExtension"/>). Every figure of ours is [authored].
+/// </summary>
+public class AircraftSensorSpec
+{
+    public SensorKind kind;
+    /// <summary>The part it sits on, by role: below the avionics' working share it is out.</summary>
+    public string role = "Avionics";
+    /// <summary>The electrical load it runs from, by name; its amps, its switch and its place in the shedding order are the load's. Null: it needs none.</summary>
+    public string? load;
+    /// <summary>How wide it looks, degrees, centred ahead; 360 all round.</summary>
+    public float sectorDegrees = 360f;
+    /// <summary>A heat sensor's distance to an aircraft at full power in clear air, kilometres (<see cref="SensorRule.HeatMetres"/>).</summary>
+    public float kilometres;
+    /// <summary>Listening gear: how far a bearing may be off either way, degrees, and the weakest signal it reads.</summary>
+    public float errorDegrees = 3f;
+    public float floorDbm = -110f;
+    /// <summary>A radar's figures.</summary>
+    public CarriedRadarExtension? radar;
+
+    public IEnumerable<string> ConfigErrors(Func<string, bool>? hasLoad = null, Func<string, bool>? hasRole = null)
+    {
+        if (role.NullOrEmpty()) yield return "a sensor (" + kind + ") sits on no part";
+        else if (hasRole != null && !hasRole(role)) yield return "a sensor (" + kind + ") sits on the role " + role + ", which the loadout does not bind";
+        if (load != null && hasLoad != null && !hasLoad(load)) yield return "a sensor (" + kind + ") runs from the load " + load + ", which the loadout does not have";
+        if (sectorDegrees is <= 0f or > 360f) yield return "a sensor's sector must be above 0 and at most 360 degrees";
+        if (kind == SensorKind.HeatWarning && kilometres <= 0f) yield return "a heat sensor needs how far it sees (kilometres)";
+        if (kind == SensorKind.Listening && errorDegrees <= 0f) yield return "listening gear needs an error above 0 degrees";
+        if (kind == SensorKind.Radar && radar == null) yield return "a sensor of the kind Radar needs its figures (radar)";
+        if (radar != null) foreach (string error in radar.ConfigErrors()) yield return error;
+    }
+}
+
+/// <summary>Sensors a fitting adds to the aircraft it is fitted to (JS7).</summary>
+public class AircraftSensorExtension : DefModExtension
+{
+    public List<AircraftSensorSpec> sensors = new();
+
+    public override IEnumerable<string> ConfigErrors()
+    {
+        foreach (string error in base.ConfigErrors()) yield return error;
+        if (sensors.Count == 0) yield return "an AircraftSensorExtension lists no sensor";
+        foreach (AircraftSensorSpec sensor in sensors)
+            foreach (string error in sensor.ConfigErrors()) yield return error;
+    }
+}
+
+/// <summary>
+/// The sensors an aircraft carries and which of them work now (Framework 0.939.0; JS7, JS10 and JS11). What each one finds is D'thorga Signals and
+/// Society's to work out, beside her radar, in one picture; what a warning needs is answered here, so it works without it.
+/// <para>Cost: nothing ticks. A list is walked when asked; an aircraft with no list answers at once.</para>
+/// </summary>
+public static class AircraftSensors
+{
+    const float WorkingFrom = 0.6f;
+
+    static readonly List<AircraftSensorSpec> none = new();
+
+    // ---- A set to try on any aircraft, from dev mode; kept in memory only, never saved ----
+
+    static readonly HashSet<int> tested = new();
+
+    /// <summary>What dev mode gives: the F-35B's own figures, needing no load.</summary>
+    static readonly List<AircraftSensorSpec> testSet = new()
+    {
+        new AircraftSensorSpec { kind = SensorKind.HeatWarning, kilometres = 40f },
+        new AircraftSensorSpec { kind = SensorKind.Listening, errorDegrees = 1f, floorDbm = -120f },
+        new AircraftSensorSpec
+        {
+            kind = SensorKind.Radar,
+            radar = new CarriedRadarExtension
+            {
+                kind = CarriedRadarKind.Nose, megahertz = 9700f, peakWatts = 20000f, gainDbi = 36f, bandwidthHz = 30000f, noiseFigureDb = 4f, sectorDegrees = 120f, mountMetres = 1.8f,
+                tellsMoving = true, seesGround = true, seesVessels = true, showsRain = true, quietWatts = 200f, quietSectorDegrees = 60f,
+            },
+        },
+    };
+
+    /// <summary>A dev action: gives this aircraft the test set in place of its own list, or takes it away. Whether it has it now.</summary>
+    internal static bool GiveOrTakeTest(VehiclePawn vehicle)
+    {
+        if (tested.Remove(vehicle.thingIDNumber)) return false;
+        return tested.Add(vehicle.thingIDNumber);
+    }
+
+    /// <summary>Her own list: her loadout's, or the test set.</summary>
+    static List<AircraftSensorSpec> Own(CompPhobosVehicleSystems comp) =>
+        tested.Count > 0 && tested.Contains(comp.Vehicle.thingIDNumber) ? testSet : comp.Props.loadout?.avionics?.sensors ?? none;
+
+    /// <summary>Every sensor of this kind she carries, working or not, added to <paramref name="into"/> (cleared first).</summary>
+    public static void Carried(VehiclePawn? vehicle, SensorKind kind, List<AircraftSensorSpec> into)
+    {
+        into.Clear();
+        if (AirCombat.Systems(vehicle) is not { Usable: true } comp) return;
+        foreach (AircraftSensorSpec sensor in Own(comp))
+            if (sensor.kind == kind) into.Add(sensor);
+        foreach (PhobosVehicleFittingDef def in comp.Fittings.FittedDefs())
+            if (def.GetModExtension<AircraftSensorExtension>() is { } added)
+                foreach (AircraftSensorSpec sensor in added.sensors)
+                    if (sensor.kind == kind) into.Add(sensor);
+    }
+
+    /// <summary>The first sensor of this kind she carries, or null.</summary>
+    public static AircraftSensorSpec? First(VehiclePawn? vehicle, SensorKind kind, bool working = false)
+    {
+        if (AirCombat.Systems(vehicle) is not { Usable: true } comp) return null;
+        List<AircraftSensorSpec> own = Own(comp);
+        for (int i = 0; i < own.Count; i++)
+            if (own[i].kind == kind && (!working || Works(comp, own[i]))) return own[i];
+        foreach (PhobosVehicleFittingDef def in comp.Fittings.FittedDefs())
+        {
+            if (def.GetModExtension<AircraftSensorExtension>() is not { } added) continue;
+            for (int i = 0; i < added.sensors.Count; i++)
+                if (added.sensors[i].kind == kind && (!working || Works(comp, added.sensors[i]))) return added.sensors[i];
+        }
+        return null;
+    }
+
+    /// <summary>Whether a sensor works now: its part sound enough, and its load running (switched on, with power, and its own condition met: an engine that runs).</summary>
+    public static bool Works(VehiclePawn vehicle, AircraftSensorSpec sensor) => AirCombat.Systems(vehicle) is { Usable: true } comp && Works(comp, sensor);
+
+    static bool Works(CompPhobosVehicleSystems comp, AircraftSensorSpec sensor) =>
+        comp.PartEfficiency(sensor.role, 1f) >= WorkingFrom
+        && (sensor.load == null || comp.Vehicle.Faction is not { IsPlayer: true } || comp.LoadNamed(sensor.load) == null || comp.LoadActive(sensor.load));
+
+    /// <summary>The working sensor of this kind, or null.</summary>
+    public static AircraftSensorSpec? Working(VehiclePawn? vehicle, SensorKind kind) => First(vehicle, kind, working: true);
+
+    // ---- Heat (JS10) ----
+
+    /// <summary>The share of a heat sensor's distance the air leaves on this map: the game's own figure for what the weather does to aim, so fog halves it.
+    /// Between places she flies above the weather, and nothing is lost.</summary>
+    public static double Air(Map? map) => map == null ? 1.0 : Math.Min(1.0, map.weatherManager.CurWeatherAccuracyMultiplier);
+
+    /// <summary>
+    /// Whether a launch at her is seen by its flare, whatever the missile homes on: her heat warning works. It neither hears nor sends, so a jammer that deafens
+    /// her warning receiver does nothing to it.
+    /// </summary>
+    public static bool SeesLaunch(VehiclePawn vehicle) => Working(vehicle, SensorKind.HeatWarning) != null;
+
+    /// <summary>Whether her crew knows at once of a launch at her: by the warning receiver, or by the flare.</summary>
+    internal static bool Warned(VehiclePawn vehicle, bool receiver, string where)
+    {
+        if (receiver) return true;
+        if (!SeesLaunch(vehicle)) return false;
+        if (Seen.Wants("aircraft.launch-seen-by-heat", vehicle, where)) Seen.Note("aircraft.launch-seen-by-heat", vehicle, null, where);
+        return true;
+    }
+
+    // ---- In words ----
+
+    static readonly List<AircraftSensorSpec> listed = new();
+
+    /// <summary>What she carries beside her radar and whether each works: "Sensors: heat warning on, listening gear off". Null with no list.</summary>
+    public static string? Inspect(VehiclePawn vehicle)
+    {
+        if (AirCombat.Systems(vehicle) is not { Usable: true } comp) return null;
+        List<string>? says = null;
+        for (SensorKind kind = SensorKind.HeatWarning; kind <= SensorKind.Listening; kind++)
+        {
+            Carried(vehicle, kind, listed);
+            if (listed.Count == 0) continue;
+            bool works = listed.Exists(sensor => Works(comp, sensor));
+            string name = ("PhobosSensor_" + kind).Translate().Resolve();
+            (says ??= new List<string>()).Add(works ? name : "PhobosSensor_Out".Translate(name.Named("SENSOR"), Why(comp, listed[0]).Named("WHY")).Resolve());
+        }
+        return says == null ? null : "PhobosSensor_Line".Translate(says.ToCommaList().Named("SENSORS")).Resolve();
+    }
+
+    /// <summary>How plainly she shows (<see cref="AircraftSignature.Inspect"/>) and what she carries to see with, for the inspect pane; null for neither.</summary>
+    public static string? WithSignature(VehiclePawn vehicle)
+    {
+        string? seen = AircraftSignature.Inspect(vehicle), sensors = Inspect(vehicle);
+        return seen.NullOrEmpty() ? sensors : sensors == null ? seen : seen + "\n" + sensors;
+    }
+
+    static string Why(CompPhobosVehicleSystems comp, AircraftSensorSpec sensor) =>
+        (comp.PartEfficiency(sensor.role, 1f) < WorkingFrom ? "PhobosSensor_WhyDamaged"
+            : (sensor.load != null && comp.LoadNamed(sensor.load) is { } load ? comp.Switches.StateOf(load) : LoadState.NoPower) switch
+            {
+                LoadState.SwitchedOff => "PhobosSensor_WhyOff",
+                LoadState.Idle => "PhobosSensor_WhyIdle",
+                _ => "PhobosSensor_WhyPower",
+            }).Translate().Resolve();
+}

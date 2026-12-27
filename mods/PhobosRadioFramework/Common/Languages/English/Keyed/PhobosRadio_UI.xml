@@ -228,6 +228,9 @@
   <PhobosCarriedRadar_UnknownGround>Something moving on the ground</PhobosCarriedRadar_UnknownGround>
   <PhobosCarriedRadar_UnknownVessel>A vessel at sea</PhobosCarriedRadar_UnknownVessel>
   <PhobosCarriedRadar_Transmitting>{KIND}, transmitting from {HEIGHT} up. Other factions' radar sites may hear it.</PhobosCarriedRadar_Transmitting>
+  <PhobosCarriedRadar_TurnedDown>{KIND}, turned down, transmitting from {HEIGHT} up. It sees less far and is heard much less far.</PhobosCarriedRadar_TurnedDown>
+  <PhobosCarriedRadar_HeatSees>Heat warning: sees aircraft at full power within {DISTANCE}, all round, and sends nothing.</PhobosCarriedRadar_HeatSees>
+  <PhobosCarriedRadar_ByHeat>by its heat</PhobosCarriedRadar_ByHeat>
   <PhobosCarriedRadar_Rain>Rain here: {MM} mm an hour.</PhobosCarriedRadar_Rain>
   <PhobosCarriedRadar_NoRain>No rain here.</PhobosCarriedRadar_NoRain>
   <PhobosCarriedRadar_Jammed>Jammed: it sees only what is within {DISTANCE}.</PhobosCarriedRadar_Jammed>

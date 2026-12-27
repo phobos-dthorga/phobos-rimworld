@@ -13,8 +13,18 @@ namespace Phobos.Radio.Vehicles;
 /// </summary>
 public static class VehicleDirectionFinding
 {
-    /// <summary>Whether this vehicle's set works now: fitted on a standing part, switched on and powered, and not tripped by a pulse (UA33).</summary>
-    public static bool Works(VehiclePawn vehicle) => VehicleDevices.Works(vehicle, Services.DirectionFinding.Grant) && !Services.RadioPulse.Tripped(vehicle);
+    /// <summary>Whether this vehicle's set works now: fitted on a standing part, switched on and powered, and not tripped by a pulse (UA33); or, since Radio
+    /// 0.568.0, the listening gear in an aircraft's own list of sensors (JS11 in docs/development/vehicle-f35b-signature-sensors.md).</summary>
+    public static bool Works(VehiclePawn vehicle) =>
+        (VehicleDevices.Works(vehicle, Services.DirectionFinding.Grant) || AircraftSensors.Working(vehicle, SensorKind.Listening) != null) && !Services.RadioPulse.Tripped(vehicle);
+
+    /// <summary>Where it listens from, with its own gear's figures where it has any.</summary>
+    static FinderPlace From(VehiclePawn vehicle, DevicePlace place)
+    {
+        if (AircraftSensors.Working(vehicle, SensorKind.Listening) is not { } gear) return new FinderPlace(place.map, place.cell, place.tile, place.heightMetres);
+        if (Seen.Wants("radio.aircraft-listens", vehicle)) Seen.Note("radio.aircraft-listens", vehicle, place.OnMap ? "map" : "world");
+        return new FinderPlace(place.map, place.cell, place.tile, place.heightMetres, gear.errorDegrees, gear.floorDbm);
+    }
 
     /// <summary>Called once at start-up.</summary>
     public static void Register() => Services.DirectionFinding.AddFinders(static working =>
@@ -22,6 +32,6 @@ public static class VehicleDirectionFinding
         {
             if (!Works(vehicle)) return;
             DevicePlace place = VehicleDevices.PlaceOf(vehicle, 2f);
-            if (place.Valid) working.Add((vehicle, new FinderPlace(place.map, place.cell, place.tile, place.heightMetres)));
+            if (place.Valid) working.Add((vehicle, From(vehicle, place)));
         }));
 }

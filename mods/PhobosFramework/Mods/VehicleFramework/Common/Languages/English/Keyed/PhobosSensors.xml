@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- The sensors an aircraft carries beside its radar (Framework 0.939.0; JS7, JS10 and JS11 in docs/development/vehicle-f35b-signature-sensors.md).
+       SENSORS is the list; an item that does not work is written with PhobosSensor_Out, and WHY is one of the four reasons. -->
+  <PhobosSensor_Line>Sensors: {SENSORS}.</PhobosSensor_Line>
+  <PhobosSensor_HeatWarning>heat warning</PhobosSensor_HeatWarning>
+  <PhobosSensor_Listening>listening gear</PhobosSensor_Listening>
+  <PhobosSensor_Out>{SENSOR} ({WHY})</PhobosSensor_Out>
+  <PhobosSensor_WhyDamaged>out: damaged</PhobosSensor_WhyDamaged>
+  <PhobosSensor_WhyOff>switched off</PhobosSensor_WhyOff>
+  <PhobosSensor_WhyIdle>needs the engine running</PhobosSensor_WhyIdle>
+  <PhobosSensor_WhyPower>out: no power</PhobosSensor_WhyPower>
+</LanguageData>

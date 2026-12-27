@@ -285,7 +285,7 @@ public static class HoldStation
         }
         var hold = new ArrivalAction_PhobosHoldStation(vehicle, tile, NearestHome(tile), IntVec3.Invalid, Rot4.North, scouting: true);
         flight.OrderFlyToTiles(new List<FlightNode> { new(tile) }, hold);
-        bool quiet = vehicle.Faction == Faction.OfPlayer && !RemoteControl.CrewDrives(vehicle) && !EmissionControl.Quiet(vehicle) && !EmissionControl.KeptOn(vehicle);
+        bool quiet = vehicle.Faction == Faction.OfPlayer && !RemoteControl.CrewDrives(vehicle) && !EmissionControl.Silent(vehicle) && !EmissionControl.KeptOn(vehicle);
         if (quiet) EmissionControl.Set(vehicle, true);
         Messages.Message((quiet ? "PhobosScout_MsgOrderedQuiet" : "PhobosScout_MsgOrdered").Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve(), flight,
             MessageTypeDefOf.SilentInput, historical: false);

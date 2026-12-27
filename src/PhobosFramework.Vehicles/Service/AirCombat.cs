@@ -292,7 +292,7 @@ public static class AirCombat
         memory.tick = Find.TickManager.TicksGame;
         memory.flares = flares;
         memory.chaff = Math.Max(0, cartridges - flares);
-        memory.cued = Works(vehicle, WarningQuantity);
+        memory.cued = AircraftSensors.Warned(vehicle, Works(vehicle, WarningQuantity), "salvo");
     }
 
     /// <summary>The chance the last salvo, fired within <paramref name="withinTicks"/>, lures a guided weapon of this seeker (LureRule).</summary>
@@ -361,8 +361,9 @@ public static class AirCombat
     {
         VehiclePawn? vehicle = flight?.Vehicle;
         if (vehicle == null) return;
-        bool receiver = Works(vehicle, WarningQuantity);
         bool launched = warning == Warning.Launched;
+        // Framework 0.939.0 (JS10): a launch is seen by its flare too, by an aircraft with a heat warning, whatever deafens its receiver.
+        bool receiver = Works(vehicle, WarningQuantity) || launched && AircraftSensors.Warned(vehicle, false, "world");
         // Fired on the receiver's cue, or late, by eye, without it: either way a shot is answered while cartridges last.
         bool fired = launched && SpendSalvo(vehicle);
         // Spent without a receiver, the player still hears of it (Framework 0.120.5, fault-read A13): the cartridges went silently.
@@ -559,7 +560,7 @@ public static class AirCombat
         if (authorsChance <= 0f || Systems(vehicle) is not { Usable: true }) return authorsChance;
         PhobosAirCombatRulesDef rules = Rules;
         bool carriesWarning = Carries(vehicle, fit => fit.warning);
-        bool warning = !carriesWarning || WarningHears(vehicle, launcher);
+        bool warning = !carriesWarning || AircraftSensors.Warned(vehicle, WarningHears(vehicle, launcher), "dodge");
         float control = vehicle.GetStatValue(VehicleStatDefOf.FlightControl);
         float bonus = SalvoActive(vehicle) ? rules.mapSalvoEvasionBonus : 0f;
         float chance = (float)AirCombatRule.Evasion(authorsChance, control, warning, rules.noWarningEvasionFactor, bonus, Math.Max(rules.evasionCap, authorsChance));

@@ -1020,8 +1020,12 @@
       <rangeConstantKm>6078</rangeConstantKm>
     </cruise>
     <!-- Full instruments, an autopilot, a camera sight by day and night, a radar and a warning receiver, all built in [C]; flares [C] from a magazine of 60
-         cartridges [A]. Her radar [A]: X band, 20 kW peak and 36 dBi, 120 degrees ahead, telling a moving echo from the ground's. The radar cross-section
-         is her clean 0.01 square metres [A: no real figure is public]; what she carries adds to it in slice f35-s4. -->
+         cartridges [A]. The radar cross-section is her clean 0.01 square metres [A: no real figure is public]; what she carries adds to it (slice f35-s4).
+         Her radar (JS8) [A]: X band, 20 kW peak and 36 dBi, 120 degrees ahead, telling a moving echo from the ground's; it sees aircraft, vehicles on the
+         move, vessels and rain. It adds many echoes together
+         before it decides, so the noise it works against is a band of 30 kHz, not a pulse's 1 MHz: a fighter of 5 square metres is seen from about 67 km,
+         just short of what the fleet's early-warning radar sees all round (73 km), and heard from about 690 km. Turned down to 200 W it looks 60 degrees
+         wide, sees that fighter from 21 km and is heard from 69. -->
     <avionics>
       <navigation>Full</navigation>
       <autopilot>true</autopilot>
@@ -1031,12 +1035,35 @@
         <megahertz>9700</megahertz>
         <peakWatts>20000</peakWatts>
         <gainDbi>36</gainDbi>
-        <bandwidthHz>1000000</bandwidthHz>
+        <bandwidthHz>30000</bandwidthHz>
         <noiseFigureDb>4</noiseFigureDb>
         <sectorDegrees>120</sectorDegrees>
         <mountMetres>1.8</mountMetres>
         <tellsMoving>true</tellsMoving>
+        <seesGround>true</seesGround>
+        <seesVessels>true</seesVessels>
+        <showsRain>true</showsRain>
+        <quietWatts>200</quietWatts>
+        <quietSectorDegrees>60</quietSectorDegrees>
       </radarSet>
+      <!-- What she sees and hears with besides (JS7), neither of which sends anything. Every figure is [A].
+           The heat warning (JS10): six windows, together all round; an aircraft at full power is seen from 40 km in clear air, one with its engines idling
+           from 13, and a missile while its motor burns from 57. Fog and rain take from it what they take from aim.
+           The listening gear (JS11): antennas along her edges, so a bearing is good to a degree, against the 3 of a fitted direction-finding set, and it
+           reads a signal ten times weaker. -->
+      <sensors>
+        <li>
+          <kind>HeatWarning</kind>
+          <load>heatWarning</load>
+          <kilometres>40</kilometres>
+        </li>
+        <li>
+          <kind>Listening</kind>
+          <load>listeningGear</load>
+          <errorDegrees>1</errorDegrees>
+          <floorDbm>-120</floorDbm>
+        </li>
+      </sensors>
       <sight>Full</sight>
       <nightSight>true</nightSight>
       <warning>true</warning>
@@ -1052,6 +1079,30 @@
         <radarSquareMetres>0.01</radarSquareMetres>
       </airTrack>
     </avionics>
+    <!-- Her sensors' switches, on by default; they work and draw while her engine runs, so a parked jet sees with nothing and flattens nothing. The amps are
+         [A], at 24 V, in the scale of the avionics' own (a night sight's camera and cooler draw 4). -->
+    <loads>
+      <li>
+        <name>heatWarning</name>
+        <label>heat warning</label>
+        <description>Cameras looking every way at once for heat: aircraft by their engines, missiles by their motors. It sends nothing, so nobody hears it, and jamming does not blind it. Fog and rain do shorten its sight.</description>
+        <amps>6</amps>
+        <toggle>true</toggle>
+        <iconPath>Phobos/VehicleSystems/Flight/HeatWarning</iconPath>
+        <shedOrder>5</shedOrder>
+        <when Class="Phobos.VehicleSystems.When_EngineRunning" />
+      </li>
+      <li>
+        <name>listeningGear</name>
+        <label>listening gear</label>
+        <description>Antennas along the wing edges that hear radars and radios and tell which way they are. Two bearings taken from places apart show where a sender stands. It sends nothing.</description>
+        <amps>4</amps>
+        <toggle>true</toggle>
+        <iconPath>Phobos/VehicleSystems/Flight/Listening</iconPath>
+        <shedOrder>4</shedOrder>
+        <when Class="Phobos.VehicleSystems.When_EngineRunning" />
+      </li>
+    </loads>
     <!-- What does not belong on her (vehicle-standard.md, VS11): no cabin for a ferry tank, and no jamming pod, since her own radar jams (slice f35-s6). -->
     <withoutRoles>
       <li>FerryTankMount</li>

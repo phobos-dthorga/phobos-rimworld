@@ -9,6 +9,7 @@ graphics card, the same files every time. Shapes come from icon_shapes.py.
 from __future__ import annotations
 
 import argparse
+import math
 import sys
 from pathlib import Path
 
@@ -19,6 +20,8 @@ import icon_shapes as shapes  # noqa: E402
 STEEL = (150, 156, 162)   # the aircraft and the tank
 FUEL = (214, 170, 84)     # a pale amber: fuel
 STOP = (188, 74, 62)      # a muted red: stop
+GLASS = (52, 60, 70)      # a dark window
+WAVE = (120, 196, 220)    # a muted sky blue: a signal, as on the quiet switch
 
 RECORD = """# {name}
 
@@ -33,6 +36,8 @@ game or other author's art was used; running the script again draws the same fil
 WHAT = {
     'DumpFuel': "the button that lets fuel go in the air (JT13), a steel wing seen from the side at the top with three amber drops falling from it",
     'DumpFuelStop': "the button that stops it, the same wing with one amber drop under it, crossed by a muted red bar",
+    'HeatWarning': "the switch of the heat warning (JS10), a round steel window of dark glass with an amber flame in it",
+    'Listening': "the switch of the listening gear (JS11), a pair of steel headphones with a muted sky blue wave coming in between the cups",
 }
 
 
@@ -71,7 +76,42 @@ def dump_stop():
     return big
 
 
-ICONS = {'DumpFuel': dump, 'DumpFuelStop': dump_stop}
+def flame(d, x, y, size, colour):
+    """A flame, its tip up and leaning a little, with its outline."""
+    s = shapes.SCALE
+    points = [(x + size * 0.1, y - size * 1.5), (x + size * 0.62, y - size * 0.62), (x + size * 0.98, y + size * 0.1), (x + size * 0.86, y + size * 0.72),
+              (x + size * 0.4, y + size * 1.1), (x - size * 0.4, y + size * 1.1), (x - size * 0.86, y + size * 0.72), (x - size * 0.94, y + size * 0.05),
+              (x - size * 0.55, y - size * 0.35), (x - size * 0.4, y + size * 0.1), (x - size * 0.12, y - size * 0.5)]
+    scaled = [(px * s, py * s) for px, py in points]
+    r = shapes.OUTLINE_PX * s
+    d.line(scaled + scaled[:2], fill=shapes.OUTLINE, width=2 * r, joint='curve')
+    for px, py in scaled:
+        d.ellipse((px - r, py - r, px + r, py + r), fill=shapes.OUTLINE)
+    d.polygon(scaled, fill=shapes.shade(colour, 0))
+
+
+def heat_warning():
+    big, d = shapes.canvas()
+    shapes.disc(d, (64, 64), 50, STEEL)
+    shapes.disc(d, (64, 64), 36, GLASS, lit=False)
+    flame(d, 63, 68, 17, FUEL)
+    return big
+
+
+def listening():
+    big, d = shapes.canvas()
+    # The band over the top, and a cup at each end of it.
+    band = [(64 + 42 * math.cos(math.radians(a)), 66 + 42 * math.sin(math.radians(a))) for a in range(180, 361, 6)]
+    shapes.pipe(d, band, STEEL, width=11)
+    shapes.block(d, (12, 64, 34, 106), STEEL)
+    shapes.block(d, (94, 64, 116, 106), STEEL)
+    # What comes in: one wave between them.
+    wave = [(44 + i, 86 - 15 * math.sin(i / 40 * 2 * math.pi)) for i in range(0, 41, 2)]
+    shapes.pipe(d, wave, WAVE, width=7)
+    return big
+
+
+ICONS = {'DumpFuel': dump, 'DumpFuelStop': dump_stop, 'HeatWarning': heat_warning, 'Listening': listening}
 
 
 def main(argv=None) -> int:

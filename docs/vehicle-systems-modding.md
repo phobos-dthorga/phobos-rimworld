@@ -409,6 +409,8 @@ A transport helicopter, for contrast (the UH-60's, `Mods/UH60Blackhawk/Defs/Load
 | `sight` | The weapon sight, `None`, `Basic` or `Full` (`None`). A basic sight aims a little worse than a full one, none much worse. |
 | `nightSight` | An infrared camera: aim at night as well as by day (false). |
 | `radar` | Finds targets through rain, fog and snow, giving back half of what the weather takes from the aim (false). |
+| `radarSet` | The built-in radar's figures, a `CarriedRadarExtension` (none): with them it makes a picture of its own. `quietWatts` above 0 gives it a quiet mode, `quietSectorDegrees` its width then. |
+| `sensors` | A list of further sensors (empty). Each has a `kind` (`Radar`, `HeatWarning`, `Listening`), the `role` it sits on, the `load` it runs from by name (none: it needs none), `sectorDegrees` (360), and by kind `kilometres` to an engine at full power, `errorDegrees` and `floorDbm`, or a `radar`. A fitting adds the same list with `AircraftSensorExtension`. |
 | `warning` | A radar warning receiver (false). Chaff and flares fired on its cue break more shots than those fired late, by eye. |
 | `countermeasures` | Chaff and flare dispensers (false). The Framework adds their magazine to the aircraft. |
 | `countermeasureCartridges` | Cartridges the magazine holds (30). Read only with `countermeasures`. |

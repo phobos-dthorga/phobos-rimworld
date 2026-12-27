@@ -17,29 +17,45 @@ namespace Phobos.Radio.Vehicles;
 
 /// <summary>
 /// The player's vehicles whose own radars transmit now (Radio 0.257.0): on maps, in flight and in convoys on the world map. Kept
-/// <see cref="KeepTicks"/>, so the world map's marks, the pictures sent home and the hearing all read one list.
+/// <see cref="KeepTicks"/>, so the world map's marks, the pictures sent home and the hearing all read one list. Since Radio 0.568.0 those that look
+/// without sending, by heat, are gathered in the same pass (<see cref="Looking"/>).
 /// <para>Cost: a pass over the maps' pawns, the world's flights and the convoys' vehicles, at most once every <see cref="KeepTicks"/>, and only when asked.</para>
 /// </summary>
 public static class CarriedRadarFleet
 {
     const int KeepTicks = 60;
 
-    static readonly List<VehiclePawn> transmitting = new();
+    static readonly List<VehiclePawn> transmitting = new(), looking = new();
     static int gathered = -999999;
     static readonly PerGame game = new(() => gathered = -999999);
 
     public static List<VehiclePawn> Transmitting()
     {
+        Gather();
+        return transmitting;
+    }
+
+    /// <summary>Those that see anything now, by a radar that transmits or by heat, which sends nothing (Radio 0.568.0; JS10).</summary>
+    public static List<VehiclePawn> Looking()
+    {
+        Gather();
+        return looking;
+    }
+
+    static void Gather()
+    {
         game.Check();
         int now = Find.TickManager.TicksGame;
-        if (now - gathered < KeepTicks && now >= gathered) return transmitting;
+        if (now - gathered < KeepTicks && now >= gathered) return;
         gathered = now;
         transmitting.Clear();
+        looking.Clear();
         Each(static vehicle =>
         {
-            if (CarriedRadars.Of(vehicle) != null && CarriedRadars.Transmitting(vehicle)) transmitting.Add(vehicle);
+            bool sends = CarriedRadars.AnyTransmits(vehicle);
+            if (sends) transmitting.Add(vehicle);
+            if (sends || AircraftSensors.Working(vehicle, SensorKind.HeatWarning) != null) looking.Add(vehicle);
         });
-        return transmitting;
     }
 
     /// <summary>
@@ -84,7 +100,10 @@ public sealed class CarriedSentPicture : SentPicture
 
     public CarriedSentPicture(VehiclePawn vehicle, Map home) => (Vehicle, Home) = (vehicle, home);
 
-    public override bool Coming => Reached && !Vehicle.Destroyed && CarriedRadars.Transmitting(Vehicle);
+    public override bool Coming => Reached && !Vehicle.Destroyed && Sends(Vehicle);
+
+    /// <summary>Whether it has a picture to send and may send it: nothing goes out while it keeps silent.</summary>
+    internal static bool Sends(VehiclePawn vehicle) => !EmissionControl.Silent(vehicle) && CarriedRadarFleet.Looking().Contains(vehicle);
 
     public override string? Sender => Vehicle.LabelShort;
 
@@ -123,7 +142,7 @@ public sealed class CarriedSentPicture : SentPicture
 /// <summary>
 /// The vehicles' pictures sent to each home (Radio 0.257.0): one kept for each vehicle and home, so it remembers when it last came, and its
 /// way home looked at again each time the home asks (every 250 ticks, only while somebody looks at that home's radar picture).
-/// <para>Cost: nothing while no radar of ours transmits. Otherwise, every 250 ticks for each home looked at, one relay search for each vehicle
+/// <para>Cost: nothing while no vehicle of ours sees anything of its own. Otherwise, every 250 ticks for each home looked at, one relay search for each vehicle
 /// that transmits away from it (<see cref="RelayNodes.BestChain"/>, as a far colony's radar data link asks once a game hour).</para>
 /// </summary>
 public sealed class CarriedPictureSource : ISentPictureSource
@@ -134,12 +153,13 @@ public sealed class CarriedPictureSource : ISentPictureSource
     public void Collect(Map home, List<SentPicture> into)
     {
         game.Check();
-        List<VehiclePawn> fleet = CarriedRadarFleet.Transmitting();
+        List<VehiclePawn> fleet = CarriedRadarFleet.Looking();
         if (fleet.Count == 0) return;
         if (pictures.Count > 64) pictures.RemoveAll(pair => pair.Key.Item1.Destroyed || !Find.Maps.Contains(pair.Key.Item2));
         List<RelayNode>? homeEnds = null, relays = null;
         foreach (VehiclePawn vehicle in fleet)
         {
+            if (!CarriedSentPicture.Sends(vehicle)) continue;
             if (!pictures.TryGetValue((vehicle, home), out CarriedSentPicture? picture)) pictures[(vehicle, home)] = picture = new CarriedSentPicture(vehicle, home);
             Link(picture, home, ref homeEnds, ref relays);
             if (picture.Reached) into.Add(picture);
@@ -202,7 +222,7 @@ public static class CarriedRadarMarks
 {
     public static void Mark(HashSet<object> keys)
     {
-        List<VehiclePawn> fleet = CarriedRadarFleet.Transmitting();
+        List<VehiclePawn> fleet = CarriedRadarFleet.Looking();
         if (fleet.Count == 0) return;
         int marked = 0;
         foreach (VehiclePawn vehicle in fleet)
@@ -237,7 +257,7 @@ internal sealed class CarriedContactSelection : IKitGlobeSelection
                 ("PhobosRadar_Identity" + contact.Identity).Translate().Named("IDENTITY")).Resolve(),
         };
         if (contact.Kind is not (RadarContactKind.Ground or RadarContactKind.Vessel)) lines.Add("PhobosRadarMark_Height".Translate(contact.HeightMetres.ToString("0").Named("HEIGHT")).Resolve());
-        lines.Add("PhobosRadarMark_SeenByVehicle".Translate(vehicle.LabelShort.Named("VEHICLE"), AirDefence.Distance(contact.RangeMetres).Named("RANGE"),
+        lines.Add((contact.Found == ContactSense.Heat ? "PhobosRadarMark_SeenByHeat" : "PhobosRadarMark_SeenByVehicle").Translate(vehicle.LabelShort.Named("VEHICLE"), AirDefence.Distance(contact.RangeMetres).Named("RANGE"),
             RadarWarning.CompassOf(contact.BearingDegrees).Named("BEARING")).Resolve());
         if (picture.firstSeen.TryGetValue(contact.Key, out int first))
             lines.Add("PhobosRadarMark_Since".Translate((Find.TickManager.TicksGame - first).ToStringTicksToPeriod().Named("AGO")).Resolve());

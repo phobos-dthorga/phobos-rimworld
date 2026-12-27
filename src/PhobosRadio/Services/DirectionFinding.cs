@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Phobos.Framework;
 using Phobos.Framework.Emitters;
+using Phobos.Framework.Knowledge;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Skies;
 using Phobos.Framework.Upgrades;
@@ -20,8 +21,11 @@ public readonly struct FinderPlace
     public readonly IntVec3 cell;
     public readonly PlanetTile tile;
     public readonly double heightMetres;
+    /// <summary>How far its bearings may be off either way, degrees, and the weakest signal it reads (Radio 0.568.0: a set may be better than the common one).</summary>
+    public readonly double errorDegrees, floorDbm;
 
-    public FinderPlace(Map? map, IntVec3 cell, PlanetTile tile, double heightMetres) => (this.map, this.cell, this.tile, this.heightMetres) = (map, cell, tile, heightMetres);
+    public FinderPlace(Map? map, IntVec3 cell, PlanetTile tile, double heightMetres, double errorDegrees = DirectionFinding.ErrorDegrees, double floorDbm = DirectionFinding.SetFloorDbm) =>
+        (this.map, this.cell, this.tile, this.heightMetres, this.errorDegrees, this.floorDbm) = (map, cell, tile, heightMetres, errorDegrees, floorDbm);
 
     public bool OnMap => map != null;
 }
@@ -39,7 +43,7 @@ public readonly struct FinderPlace
 /// the skies' own <see cref="WorldComponent_PhobosSkies.Learn"/>, which says so.</item>
 /// </list>
 /// <para>Bearings are kept in memory only, never saved [A]: a load starts the count again. Each is read off by up to
-/// <see cref="ErrorDegrees"/> either way [A]. Over the world the crossing angle alone decides a fix, a labelled simplification: a site is
+/// <see cref="ErrorDegrees"/> either way [A], or by the set's own figure (<see cref="FinderPlace.errorDegrees"/>). Over the world the crossing angle alone decides a fix, a labelled simplification: a site is
 /// put on the map whole, so where the lines cross is not needed.</para>
 /// <para>It only listens: it adds no emitter, and nothing hears it (EW15, being found, is not built).</para>
 /// <para>Since Radio 0.332.0 this lives in the Radio core, so a mast's array works without Vehicle Framework: the masts carrying it are kept
@@ -59,7 +63,7 @@ public static class DirectionFinding
     const int LookTicks = 250;
     const int LookOffset = 125;
 
-    /// <summary>How far a set's bearing may be off, either way, in degrees [authored: a good field set reads within a few degrees].</summary>
+    /// <summary>How far a common set's bearing may be off, either way, in degrees [authored: a good field set reads within a few degrees].</summary>
     public const double ErrorDegrees = 3.0;
     /// <summary>The least angle two bearings must cross at to fix a place [authored: an operator distrusts a shallower cut].</summary>
     public const double MinCrossDegrees = 20.0;
@@ -68,7 +72,8 @@ public static class DirectionFinding
     /// <summary>How long a bearing over the world map is kept, in ticks: a game day [authored], since aircraft and convoys cross tiles slowly.</summary>
     const int WorldHoldTicks = GenDate.TicksPerDay;
     /// <summary>The set's aerial gain and the weakest signal it reads, for the one-way sum [authored].</summary>
-    const double SetGainDbi = 0.0, SetFloorDbm = -110.0;
+    const double SetGainDbi = 0.0;
+    public const double SetFloorDbm = -110.0;
     /// <summary>What a signal of no stated frequency is taken at, in MHz: the 2 m band [authored].</summary>
     const double DefaultMegahertz = 146.0;
     /// <summary>How far round a fix the fog lifts, in cells [authored].</summary>
@@ -84,8 +89,10 @@ public static class DirectionFinding
         public readonly double bearing;
         public readonly int tick;
         public readonly int by;
+        public readonly double error;
 
-        public Line(Vector3 from, PlanetTile tile, double bearing, int tick, int by) => (this.from, this.tile, this.bearing, this.tick, this.by) = (from, tile, bearing, tick, by);
+        public Line(Vector3 from, PlanetTile tile, double bearing, int tick, int by, double error) =>
+            (this.from, this.tile, this.bearing, this.tick, this.by, this.error) = (from, tile, bearing, tick, by, error);
     }
 
     static readonly Dictionary<string, List<Line>> lines = new();
@@ -156,10 +163,10 @@ public static class DirectionFinding
             if (!emitter.on || (emitter.use & (EmitterUse.Talks | EmitterUse.Radar | EmitterUse.Jams)) == 0) continue;
             if (emitter.source is not { Spawned: true } source || source == vehicle || emitter.faction is { IsPlayer: true }) continue;
             double metres = (emitter.centre - here).MagnitudeHorizontal() * metresPerCell;
-            if (!Heard(emitter, metres)) continue;
+            if (!Heard(emitter, metres, place.floorDbm)) continue;
             string key = "m" + map.uniqueID + ":" + source.thingIDNumber;
-            double bearing = BearingRule.Read(BearingRule.Bearing(here.x, here.z, emitter.centre.x, emitter.centre.z), ErrorDegrees, Unit(vehicle, key, now));
-            Line line = new(here, PlanetTile.Invalid, bearing, now, vehicle.thingIDNumber);
+            double bearing = BearingRule.Read(BearingRule.Bearing(here.x, here.z, emitter.centre.x, emitter.centre.z), place.errorDegrees, Unit(vehicle, key, now));
+            Line line = new(here, PlanetTile.Invalid, bearing, now, vehicle.thingIDNumber, place.errorDegrees);
             if (Add(key, line) && Seen.Wants("radio.direction-bearing", vehicle))
                 Seen.Note("radio.direction-bearing", vehicle, source.LabelShort + " at " + bearing.ToString("0") + " degrees", "Map");
             if (fixedKeys.Contains(key) || !Crossing(key, line, out double x, out double z, out double angle)) continue;
@@ -175,7 +182,7 @@ public static class DirectionFinding
             // Radio 0.310.0 (MA30): the operator writes the fix down, with how far it may be off at this range.
             double rangeKm = System.Math.Sqrt((x - here.x) * (x - here.x) + (z - here.z) * (z - here.z)) * metresPerCell / 1000.0;
             FixNotes.Write(map, map.Tile, source.LabelShort, FixNotes.Band(emitter.mhz), "PhobosRadioFix_AtHome".Translate(map.Parent.LabelCap.Named("PLACE")).Resolve(),
-                BearingRule.Spread(rangeKm, ErrorDegrees, angle), angle, vehicle.LabelShort);
+                BearingRule.Spread(rangeKm, place.errorDegrees, angle), angle, vehicle.LabelShort);
         }
     }
 
@@ -192,24 +199,31 @@ public static class DirectionFinding
             if (float.IsInfinity(tiles) || tiles <= 0f || tiles > SkyRule.HeardTiles(listens, place.heightMetres)) continue;
             if (!SkySight.HeardAloft(site.Tile, listens, place.tile, tiles, place.heightMetres)) continue;
             string key = "s" + site.Key;
-            double bearing = BearingRule.Read(Find.WorldGrid.GetHeadingFromTo(place.tile, site.Tile), ErrorDegrees, Unit(vehicle, key, now));
-            Line line = new(Vector3.zero, place.tile, bearing, now, vehicle.thingIDNumber);
+            double bearing = BearingRule.Read(Find.WorldGrid.GetHeadingFromTo(place.tile, site.Tile), place.errorDegrees, Unit(vehicle, key, now));
+            Line line = new(Vector3.zero, place.tile, bearing, now, vehicle.thingIDNumber, place.errorDegrees);
             if (Add(key, line) && Seen.Wants("radio.direction-bearing", vehicle))
                 Seen.Note("radio.direction-bearing", vehicle, site.Says + " at " + bearing.ToString("0") + " degrees", "World");
             if (!CrossingOverhead(key, line, out double angle)) continue;
             if (Seen.Wants("radio.direction-fix", vehicle)) Seen.Note("radio.direction-fix", vehicle, site.Says, "World");
             skies.Learn(site, "fixed", say: true);
+            // Radio 0.568.0 (JS11): written into what the colony knows, and how sure it is: wholly where the bearings crossed square.
+            if (site.Object is { } found)
+            {
+                float sure = BearingRule.Sure(angle);
+                GameComponent_PhobosKnowledge.Current?.Note(Known.Of(Faction.OfPlayer), Known.Of(found), RadioKnowledgeDefOf.PhobosRadio_WayListenedOut, now, KnowledgeRule.Never, sure: sure);
+                if (Seen.Wants("radio.listened-out", vehicle)) Seen.Note("radio.listened-out", vehicle, site.Says, values: new List<KeyValuePair<string, double>> { new("sure", sure) });
+            }
             FixNotes.Write(null, site.Tile, site.Says, "PhobosRadioFix_RadarBand".Translate().Resolve(), WorldDistance.Where(site.Tile),
-                BearingRule.Spread(WorldDistance.Km(place.tile, site.Tile), ErrorDegrees, angle), angle, vehicle.LabelShort);
+                BearingRule.Spread(WorldDistance.Km(place.tile, site.Tile), place.errorDegrees, angle), angle, vehicle.LabelShort);
         }
     }
 
     /// <summary>Whether an emitter on a map is loud enough to take a bearing on at this distance. A jammer of radar alone (no watts given) is always.</summary>
-    static bool Heard(Emitter emitter, double metres)
+    static bool Heard(Emitter emitter, double metres, double floorDbm)
     {
         if (emitter.watts <= 0f) return emitter.jamRadius > 0f;
         double megahertz = emitter.mhz is { Count: > 0 } bands ? bands[0].Average : DefaultMegahertz;
-        return metres <= RadarRule.HeardRangeMetres(RadarRule.Dbm(emitter.watts), emitter.gainDbi, megahertz, SetGainDbi, SetFloorDbm);
+        return metres <= RadarRule.HeardRangeMetres(RadarRule.Dbm(emitter.watts), emitter.gainDbi, megahertz, SetGainDbi, floorDbm);
     }
 
     /// <summary>The set's error for this look, from -1 to 1: the same within one look, new at the next.</summary>
@@ -309,7 +323,7 @@ public static class DirectionFinding
                 if (!BearingRule.Cross(a.from.x, a.from.z, a.bearing, b.from.x, b.from.z, b.bearing, MinCrossDegrees, out double x, out double z)) continue;
                 double range = System.Math.Max(System.Math.Sqrt((x - a.from.x) * (x - a.from.x) + (z - a.from.z) * (z - a.from.z)),
                     System.Math.Sqrt((x - b.from.x) * (x - b.from.x) + (z - b.from.z) * (z - b.from.z)));
-                best = System.Math.Min(best, BearingRule.Spread(range, ErrorDegrees, BearingRule.CrossingAngle(a.bearing, b.bearing)));
+                best = System.Math.Min(best, BearingRule.Spread(range, System.Math.Max(a.error, b.error), BearingRule.CrossingAngle(a.bearing, b.bearing)));
                 sumX += x;
                 sumZ += z;
                 pairs++;

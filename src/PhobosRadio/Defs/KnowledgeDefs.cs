@@ -13,6 +13,9 @@ public static class RadioKnowledgeDefOf
     /// <summary>An emitter's place, fixed by its signal (<see cref="Services.EmitterHunt"/>).</summary>
     public static PhobosWayOfLearningDef PhobosRadio_WayFixedBySignal = null!;
 
+    /// <summary>The colony's own direction finding fixed another side's station by its signal (Radio 0.568.0; JS11 in docs/development/vehicle-f35b-signature-sensors.md).</summary>
+    public static PhobosWayOfLearningDef PhobosRadio_WayListenedOut = null!;
+
     /// <summary>A recon picture of a town gathering for an attack (<see cref="Services.PlanSigns"/>, Radio 0.492.0).</summary>
     public static PhobosWayOfLearningDef PhobosRadio_WayGatherPictured = null!;
 

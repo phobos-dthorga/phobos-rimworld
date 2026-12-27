@@ -27,6 +27,10 @@ public sealed class CarriedRadarPicture
     public DevicePlace Place = DevicePlace.Nowhere;
     /// <summary>Which way it looked, in degrees from north: the vehicle's heading.</summary>
     public float HeadingDegrees;
+    /// <summary>Whether a radar of its own looks now, and how far its heat sensor sees an aircraft at full power from here, in metres; 0 with none working
+    /// (Radio 0.568.0).</summary>
+    public bool ByRadar;
+    public double HeatMetres;
     /// <summary>The rain where it is, in mm an hour: its map's, or over the world map the tile's beneath (UA11); null where it has no place.</summary>
     public float? RainMmPerHour;
     /// <summary>The farthest it would see a fighter of 5 m² at its own height, in metres: the scope's scale.</summary>
@@ -59,6 +63,9 @@ internal sealed class CarriedPlot
 /// clutter costs it as it costs a home radar with no moving-target filter (RD4's rule, [A]: these sets have none); rain where it is (on a
 /// map) shortens it; the horizon and high ground between hide what they hide. A nose radar looks in a sector ahead; a weather radar shows
 /// aircraft only close. Its own aircraft is never a contact.
+/// <para>Radio 0.568.0 (JS7, JS8, JS10 and JS12 in docs/development/vehicle-f35b-signature-sensors.md): every radar it carries looks, each by its own sum and
+/// sector, and at less power while it is turned down; and a heat sensor adds what is hot, in the same picture, each contact with what found it. A heat
+/// sensor sends nothing, so it sees with the radars silent.</para>
 /// <para>Cost: nothing while nobody looks. Worked out only while its scope is open, at most every <c>radarLookTicks</c> (30), from the shared
 /// list of what flies (<see cref="RadarTargets.InFlight"/>, gathered once a tick for every radar).</para>
 /// <para>Since Radio 0.257.0 its contacts are drawn on the world map (<see cref="CarriedRadarMarks"/>) and its picture is sent home over its
@@ -78,12 +85,18 @@ public static class CarriedRadarPictures
     static readonly Dictionary<VehiclePawn, CarriedRadarPicture> pictures = new();
     static readonly PerGame game = new(() => pictures.Clear());
 
-    /// <summary>Its picture now, or null with no radar carried.</summary>
+    /// <summary>Whether it carries anything that gives a picture: a radar, or a heat sensor.</summary>
+    public static bool Offered(VehiclePawn vehicle) => CarriedRadars.Of(vehicle) != null || AircraftSensors.First(vehicle, SensorKind.HeatWarning) != null;
+
+    static readonly List<CarriedRadarExtension> radars = new();
+    static readonly HashSet<object> held = new();
+
+    /// <summary>Its picture now, or null with nothing carried that gives one.</summary>
     public static CarriedRadarPicture? Look(VehiclePawn vehicle)
     {
         game.Check();
         // UA33 (Radio 0.366.0): a pulse tripped the vehicle's sets, its radar among them: no picture until it is back.
-        if (CarriedRadars.Of(vehicle) is not { } radar || RadioPulse.Tripped(vehicle)) return null;
+        if (!Offered(vehicle) || RadioPulse.Tripped(vehicle)) return null;
         if (!pictures.TryGetValue(vehicle, out CarriedRadarPicture? picture))
         {
             if (pictures.Count > 32) pictures.RemoveAll(p => p.Key.Destroyed);
@@ -93,15 +106,21 @@ public static class CarriedRadarPictures
         RadioRulesDef rules = RadioRulesDef.Current;
         if (now - picture.lookedTick < rules.radarLookTicks && now >= picture.lookedTick) return picture;
         picture.lookedTick = now;
-        Work(vehicle, radar, picture, now, rules);
+        Work(vehicle, CarriedRadars.Of(vehicle), picture, now, rules);
         Follow(picture, picture.Place, now);
         return picture;
     }
 
-    static void Work(VehiclePawn vehicle, CarriedRadarExtension radar, CarriedRadarPicture picture, int now, RadioRulesDef rules)
+    /// <summary>How high a heat sensor sits on an aircraft standing on the ground, in metres [authored].</summary>
+    const float SensorMountMetres = 2f;
+
+    static void Work(VehiclePawn vehicle, CarriedRadarExtension? first, CarriedRadarPicture picture, int now, RadioRulesDef rules)
     {
         picture.Contacts.Clear();
-        DevicePlace place = CarriedRadars.Place(vehicle, radar);
+        picture.ByRadar = false;
+        picture.HeatMetres = 0.0;
+        picture.FighterMetres = 0.0;
+        DevicePlace place = first != null ? CarriedRadars.Place(vehicle, first) : VehicleDevices.PlaceOf(vehicle, SensorMountMetres);
         picture.Place = place;
         if (!place.Valid)
         {
@@ -118,15 +137,38 @@ public static class CarriedRadarPictures
         if (place.OnMap) picture.HeadingDegrees = vehicle.FullRotation.AsAngle;
         else if (picture.lastAt is { } before && (here - before).sqrMagnitude > 1e-8f) picture.HeadingDegrees = RadarPlaces.From(before, here).Bearing;
         picture.lastAt = here;
-        double floor = NoiseFloor.ThermalDbm(radar.bandwidthHz, radar.noiseFigureDb), peak = Decibels.FromWatts(radar.peakWatts);
+        picture.ThroughMetres = double.PositiveInfinity;
+        held.Clear();
+        CarriedRadars.All(vehicle, radars);
+        for (int i = 0; i < radars.Count; i++)
+            Radar(vehicle, radars[i], picture, i == 0 ? place : CarriedRadars.Place(vehicle, radars[i]), here, flight, now, rules);
+        Heat(vehicle, picture, place, here, flight, now, rules);
+        if (picture.firstSeen.Count > 256) picture.firstSeen.Clear();
+    }
+
+    /// <summary>Adds a contact, unless another of its sensors holds it already.</summary>
+    static void Add(CarriedRadarPicture picture, RadarContact contact)
+    {
+        if (held.Add(contact.Key)) picture.Contacts.Add(contact);
+    }
+
+    /// <summary>What one of its radars sees now, by its own sum, at the power it sends.</summary>
+    static void Radar(VehiclePawn vehicle, CarriedRadarExtension radar, CarriedRadarPicture picture, DevicePlace place, Vector3 here, AerialVehicleInFlight? flight,
+        int now, RadioRulesDef rules)
+    {
+        float watts = CarriedRadars.Watts(vehicle, radar), sector = CarriedRadars.Sector(vehicle, radar);
+        double floor = NoiseFloor.ThermalDbm(radar.bandwidthHz, radar.noiseFigureDb), peak = Decibels.FromWatts(watts);
         double rain = picture.RainMmPerHour ?? 0.0;
         // UA27: a hostile jammer on its map drowns all but what is near, as it does a radar station's (RadarJamming, RD5).
-        picture.ThroughMetres = place.OnMap ? RadarJamming.ThroughMetres(vehicle, RadarJamming.Resistance(vehicle, radar.peakWatts, radar.gainDbi))
-            : double.PositiveInfinity;
-        if (!double.IsPositiveInfinity(picture.ThroughMetres) && Seen.Wants("radio.carried-radar-burn-through", vehicle))
-            Seen.Note("radio.carried-radar-burn-through", vehicle, values: new List<KeyValuePair<string, double>> { new("metres", picture.ThroughMetres) });
-        picture.FighterMetres = Reach(radar, peak, floor, FighterSquareMetres, FighterMetres, place.heightMetres, rain, rules, picture.ThroughMetres);
-        if (!CarriedRadars.Transmitting(vehicle)) return;
+        double through = place.OnMap ? RadarJamming.ThroughMetres(vehicle, RadarJamming.Resistance(vehicle, watts, radar.gainDbi)) : double.PositiveInfinity;
+        // Of several radars, what the scope says is the first one's.
+        if (radar == radars[0]) picture.ThroughMetres = through;
+        if (!double.IsPositiveInfinity(through) && Seen.Wants("radio.carried-radar-burn-through", vehicle))
+            Seen.Note("radio.carried-radar-burn-through", vehicle, values: new List<KeyValuePair<string, double>> { new("metres", through) });
+        picture.FighterMetres = System.Math.Max(picture.FighterMetres, Reach(radar, peak, floor, FighterSquareMetres, FighterMetres, place.heightMetres, rain, rules, through));
+        if (!CarriedRadars.Transmitting(vehicle, radar)) return;
+        picture.ByRadar = true;
+        int before = picture.Contacts.Count;
         foreach (RadarTarget target in RadarTargets.InFlight())
         {
             if (!WorldPlaces.SameLayer(place.tile, target.Tile) || target.Key == (object?)flight || target.Key == vehicle) continue;
@@ -136,15 +178,15 @@ public static class CarriedRadarPictures
             if (target.Kind == RadarContactKind.Vessel && !radar.seesVessels) continue;
             (float bearing, float tiles) = target.At is { } at ? RadarPlaces.From(here, at)
                 : (place.tile == target.Tile ? 0f : Find.WorldGrid.GetHeadingFromTo(place.tile, target.Tile), WorldPlaces.TilesApart(place.tile, target.Tile));
-            if (radar.sectorDegrees < 360f && Mathf.Abs(Mathf.DeltaAngle(picture.HeadingDegrees, bearing)) > radar.sectorDegrees / 2f) continue;
+            if (!SensorRule.Covers(picture.HeadingDegrees, sector, bearing)) continue;
             double metres = tiles * rules.radarMetresPerWorldTile;
-            if (metres > Reach(radar, peak, floor, target.SquareMetres, target.HeightMetres, place.heightMetres, rain, rules, picture.ThroughMetres)) continue;
+            if (metres > Reach(radar, peak, floor, target.SquareMetres, target.HeightMetres, place.heightMetres, rain, rules, through)) continue;
             if (MapComponent_PhobosRadar.Shadowed(place.tile, target.Tile, place.heightMetres, target.HeightMetres, metres, rules)) continue;
             if (!picture.firstSeen.ContainsKey(target.Key)) picture.firstSeen[target.Key] = now;
             if (target.Key is WorldObject_PhobosShip coaster) SeaTraffic.SeenByRadar(coaster);
             RadarIdentity identity = target.Civil ? MapComponent_PhobosRadar.Standing(target.Faction)
                 : MapComponent_PhobosRadar.Identify(target.Faction, target.Transponder, now - picture.firstSeen[target.Key], null, rules);
-            picture.Contacts.Add(new RadarContact
+            Add(picture, new RadarContact
             {
                 Key = target.Key,
                 Kind = target.Kind,
@@ -159,14 +201,108 @@ public static class CarriedRadarPictures
                 Tile = target.Tile,
             });
         }
-        if (radar.seesGround) Ground(vehicle, radar, picture, place, here, peak, floor, rain, now, rules);
-        if (radar.seesVessels) Vessels(vehicle, radar, picture, place, here, peak, floor, rain, now, rules);
-        if (place.OnMap) OverMap(vehicle, radar, picture, place, peak, floor, rain, now, rules);
-        if (picture.firstSeen.Count > 256) picture.firstSeen.Clear();
+        if (radar.seesGround) Ground(vehicle, radar, picture, place, here, peak, floor, rain, now, rules, through);
+        if (radar.seesVessels) Vessels(vehicle, radar, picture, place, here, peak, floor, rain, now, rules, through);
+        if (place.OnMap) OverMap(vehicle, radar, picture, place, peak, floor, rain, now, rules, sector, through);
 
-        if (picture.Contacts.Count > 0 && Seen.Wants("radio.carried-radar-contact", vehicle, radar.kind.ToString()))
-            Seen.Note("radio.carried-radar-contact", vehicle, picture.Contacts.Count + " in sight, " + place.heightMetres.ToString("0") + " m up", radar.kind.ToString());
+        if (picture.Contacts.Count > before && Seen.Wants("radio.carried-radar-contact", vehicle, radar.kind.ToString()))
+            Seen.Note("radio.carried-radar-contact", vehicle, picture.Contacts.Count - before + " in sight, " + place.heightMetres.ToString("0") + " m up", radar.kind.ToString());
     }
+
+    /// <summary>
+    /// What its heat sensor sees now (Radio 0.568.0; JS10): aircraft by how hot their engines run (<see cref="AircraftSignature.Heat"/>; about 9 with an open
+    /// afterburner against 1 at full power, so seen three times as far), missiles by their motors and pods by their fall, all round, by <see cref="SensorRule.HeatMetres"/>. Fog and rain on a map
+    /// shorten it; high ground and the horizon hide. An aircraft of a town's sky whose engines nobody models counts as one at full power [A].
+    /// <para>[A], a labelled simplification: it places what it sees, where one such sensor alone gives a direction and only a rough distance. It never tells
+    /// whose it is by a transponder, which takes a radar's question; civil flights, which tell everyone, are known.</para>
+    /// <para>Cost: as the radar's look, over the same lists, at the same throttle; nothing without a working sensor.</para>
+    /// </summary>
+    static void Heat(VehiclePawn vehicle, CarriedRadarPicture picture, DevicePlace place, Vector3 here, AerialVehicleInFlight? flight, int now, RadioRulesDef rules)
+    {
+        if (AircraftSensors.Working(vehicle, SensorKind.HeatWarning) is not { } sensor) return;
+        double clear = sensor.kilometres * 1000.0, air = AircraftSensors.Air(place.map);
+        picture.HeatMetres = SensorRule.HeatMetres(clear, 1.0, air);
+        int found = 0;
+        foreach (RadarTarget target in RadarTargets.InFlight())
+        {
+            if (!WorldPlaces.SameLayer(place.tile, target.Tile) || target.Key == (object?)flight || target.Key == vehicle || HeatOf(target.Key, target.Kind) is not { } heat) continue;
+            (float bearing, float tiles) = target.At is { } at ? RadarPlaces.From(here, at)
+                : (place.tile == target.Tile ? 0f : Find.WorldGrid.GetHeadingFromTo(place.tile, target.Tile), WorldPlaces.TilesApart(place.tile, target.Tile));
+            double metres = tiles * rules.radarMetresPerWorldTile;
+            if (!SensorRule.Covers(picture.HeadingDegrees, sensor.sectorDegrees, bearing)
+                || metres > RadarRule.SeenRangeMetres(SensorRule.HeatMetres(clear, heat, air), place.heightMetres, target.HeightMetres)
+                || MapComponent_PhobosRadar.Shadowed(place.tile, target.Tile, place.heightMetres, target.HeightMetres, metres, rules)) continue;
+            if (!picture.firstSeen.ContainsKey(target.Key)) picture.firstSeen[target.Key] = now;
+            RadarIdentity identity = target.Civil ? MapComponent_PhobosRadar.Standing(target.Faction)
+                : MapComponent_PhobosRadar.Identify(target.Faction, false, now - picture.firstSeen[target.Key], null, rules);
+            if (!held.Contains(target.Key)) found++;
+            Add(picture, new RadarContact
+            {
+                Key = target.Key,
+                Found = ContactSense.Heat,
+                Kind = target.Kind,
+                Identity = identity,
+                Label = identity == RadarIdentity.Unknown && target.Unknown is { } unknown ? unknown : target.Label,
+                Faction = target.Faction,
+                BearingDegrees = bearing,
+                RangeMetres = metres,
+                Ordinary = target.Ordinary,
+                At = target.At,
+                HeightMetres = target.HeightMetres,
+                Tile = target.Tile,
+            });
+        }
+        if (place.OnMap) found += HeatOverMap(vehicle, sensor, picture, place, clear, air, now, rules);
+        if (found > 0 && Seen.Wants("radio.heat-contact", vehicle, place.OnMap ? "map" : "world"))
+            Seen.Note("radio.heat-contact", vehicle, picture.ByRadar ? "with its radar on" : "with its radar silent", place.OnMap ? "map" : "world",
+                new[] { new KeyValuePair<string, double>("found", found), new KeyValuePair<string, double>("reachKm", picture.HeatMetres / 1000.0) });
+    }
+
+    static int HeatOverMap(VehiclePawn vehicle, AircraftSensorSpec sensor, CarriedRadarPicture picture, DevicePlace place, double clear, double air, int now, RadioRulesDef rules)
+    {
+        mapTargets.Clear();
+        RadarTargets.OverMap(place.map!, mapTargets);
+        int found = 0;
+        foreach (MapRadarTarget target in mapTargets)
+        {
+            if (target.Thing == vehicle || !target.Thing.Spawned || held.Contains(target.Thing) || HeatOf(target.Thing, target.Kind) is not { } heat) continue;
+            Vector3 offset = (target.Thing.Position - vehicle.Position).ToVector3();
+            float bearing = (Mathf.Atan2(offset.x, offset.z) * Mathf.Rad2Deg + 360f) % 360f;
+            double metres = offset.magnitude * RadioMod.Settings.metresPerCell;
+            if (!SensorRule.Covers(picture.HeadingDegrees, sensor.sectorDegrees, bearing) || metres > SensorRule.HeatMetres(clear, heat, air)) continue;
+            if (!picture.firstSeen.ContainsKey(target.Thing)) picture.firstSeen[target.Thing] = now;
+            found++;
+            Add(picture, new RadarContact
+            {
+                Key = target.Thing,
+                Found = ContactSense.Heat,
+                Kind = target.Kind,
+                Identity = MapComponent_PhobosRadar.Identify(target.Faction, false, now - picture.firstSeen[target.Thing], null, rules),
+                Label = target.Thing.LabelShortCap,
+                Faction = target.Faction,
+                BearingDegrees = bearing,
+                RangeMetres = metres,
+                Ordinary = target.Faction == Faction.OfPlayer,
+                HeightMetres = target.HeightMetres,
+                Tile = place.tile,
+            });
+        }
+        return found;
+    }
+
+    /// <summary>How hot something is to a heat sensor, against an aircraft at full power; null for what gives none (a shell, a raid on foot, a ship).</summary>
+    static double? HeatOf(object key, RadarContactKind kind) => kind switch
+    {
+        RadarContactKind.Aircraft => key switch
+        {
+            VehiclePawn flying => AircraftSignature.Heat(flying),
+            AerialVehicleInFlight { Vehicle: { } flown } => AircraftSignature.Heat(flown),
+            _ => 1.0,
+        },
+        RadarContactKind.Missile => SensorRule.MissileHeat,
+        RadarContactKind.Falling => 1.0,
+        _ => null,
+    };
 
     /// <summary>
     /// Convoys and caravans on the move within its reach over the world map (slice 21, RMV4: the ground surveillance mast). Each is a target on the
@@ -176,7 +312,7 @@ public static class CarriedRadarPictures
     /// <para>Cost: only while its scope is open and it transmits; a pass over the world's caravans, a distance each, the sum for the near ones.</para>
     /// </summary>
     static void Ground(VehiclePawn vehicle, CarriedRadarExtension radar, CarriedRadarPicture picture, DevicePlace place, Vector3 here, double peak,
-        double floor, double rain, int now, RadioRulesDef rules)
+        double floor, double rain, int now, RadioRulesDef rules, double through)
     {
         Caravan? own = vehicle.GetVehicleCaravan();
         float radarGround = TileAir.ElevationMetres(place.tile);
@@ -187,13 +323,13 @@ public static class CarriedRadarPictures
             double metres = tiles * rules.radarMetresPerWorldTile;
             double size = caravan is VehicleCaravan ? ConvoySquareMetres : OnFootSquareMetres;
             double above = place.heightMetres + System.Math.Max(0.0, radarGround - TileAir.ElevationMetres(caravan.Tile));
-            if (metres > Reach(radar, peak, floor, size, GroundTargetMetres, above, rain, rules, picture.ThroughMetres)) continue;
+            if (metres > Reach(radar, peak, floor, size, GroundTargetMetres, above, rain, rules, through)) continue;
             if (metres > 0.0 && MapComponent_PhobosRadar.Shadowed(place.tile, caravan.Tile, place.heightMetres, GroundTargetMetres, metres, rules)) continue;
             Vector3 at = Find.WorldGrid.GetTileCenter(caravan.Tile);
             float bearing = place.tile == caravan.Tile ? 0f : RadarPlaces.From(here, at).Bearing;
             if (!picture.firstSeen.ContainsKey(caravan)) picture.firstSeen[caravan] = now;
             RadarIdentity identity = MapComponent_PhobosRadar.Identify(caravan.Faction, caravan.Faction == Faction.OfPlayer, now - picture.firstSeen[caravan], null, rules);
-            picture.Contacts.Add(new RadarContact
+            Add(picture, new RadarContact
             {
                 Key = caravan,
                 Kind = RadarContactKind.Ground,
@@ -225,7 +361,7 @@ public static class CarriedRadarPictures
     /// and the terrain walk for those within reach (the same walk each coaster already takes).</para>
     /// </summary>
     static void Vessels(VehiclePawn vehicle, CarriedRadarExtension radar, CarriedRadarPicture picture, DevicePlace place, Vector3 here, double peak,
-        double floor, double rain, int now, RadioRulesDef rules)
+        double floor, double rain, int now, RadioRulesDef rules, double through)
     {
         Caravan? own = vehicle.GetVehicleCaravan();
         foreach (Caravan caravan in Find.WorldObjects.Caravans)
@@ -234,7 +370,7 @@ public static class CarriedRadarPictures
                 || !convoy.VehiclesListForReading.Exists(v => v.VehicleDef.type == VehicleType.Sea)) continue;
             float tiles = place.tile == caravan.Tile ? 0f : WorldPlaces.TilesApart(place.tile, caravan.Tile);
             double metres = tiles * rules.radarMetresPerWorldTile;
-            if (metres > Reach(radar, peak, floor, VesselSquareMetres, VesselTargetMetres, place.heightMetres, rain, rules, picture.ThroughMetres)) continue;
+            if (metres > Reach(radar, peak, floor, VesselSquareMetres, VesselTargetMetres, place.heightMetres, rain, rules, through)) continue;
             // Radio 0.525.1 (card rv-marine-radar-land): land between hides a boat, as it hides a coaster and a convoy on the ground.
             if (metres > 0.0 && MapComponent_PhobosRadar.Shadowed(place.tile, caravan.Tile, place.heightMetres, VesselTargetMetres, metres, rules))
             {
@@ -246,7 +382,7 @@ public static class CarriedRadarPictures
             float bearing = place.tile == caravan.Tile ? 0f : RadarPlaces.From(here, at).Bearing;
             if (!picture.firstSeen.ContainsKey(caravan)) picture.firstSeen[caravan] = now;
             RadarIdentity identity = MapComponent_PhobosRadar.Identify(caravan.Faction, caravan.Faction == Faction.OfPlayer, now - picture.firstSeen[caravan], null, rules);
-            picture.Contacts.Add(new RadarContact
+            Add(picture, new RadarContact
             {
                 Key = caravan,
                 Kind = RadarContactKind.Vessel,
@@ -274,7 +410,7 @@ public static class CarriedRadarPictures
     /// <para>Cost: only while it transmits over a map, at the radar's look throttle; one pass over the map's flying things.</para>
     /// </summary>
     static void OverMap(VehiclePawn vehicle, CarriedRadarExtension radar, CarriedRadarPicture picture, DevicePlace place, double peak, double floor,
-        double rain, int now, RadioRulesDef rules)
+        double rain, int now, RadioRulesDef rules, float sector, double through)
     {
         mapTargets.Clear();
         RadarTargets.OverMap(place.map!, mapTargets);
@@ -284,12 +420,12 @@ public static class CarriedRadarPictures
             if (target.Thing == vehicle || !target.Thing.Spawned) continue;
             Vector3 offset = (target.Thing.Position - vehicle.Position).ToVector3();
             float bearing = (Mathf.Atan2(offset.x, offset.z) * Mathf.Rad2Deg + 360f) % 360f;
-            if (radar.sectorDegrees < 360f && Mathf.Abs(Mathf.DeltaAngle(picture.HeadingDegrees, bearing)) > radar.sectorDegrees / 2f) continue;
+            if (!SensorRule.Covers(picture.HeadingDegrees, sector, bearing)) continue;
             double metres = offset.magnitude * metresPerCell;
-            if (metres > Reach(radar, peak, floor, target.SquareMetres, target.HeightMetres, place.heightMetres, rain, rules, picture.ThroughMetres)) continue;
+            if (metres > Reach(radar, peak, floor, target.SquareMetres, target.HeightMetres, place.heightMetres, rain, rules, through)) continue;
             if (!picture.firstSeen.ContainsKey(target.Thing)) picture.firstSeen[target.Thing] = now;
             RadarIdentity identity = MapComponent_PhobosRadar.Identify(target.Faction, target.Transponder, now - picture.firstSeen[target.Thing], null, rules);
-            picture.Contacts.Add(new RadarContact
+            Add(picture, new RadarContact
             {
                 Key = target.Thing,
                 Kind = target.Kind,
@@ -342,7 +478,7 @@ public static class CarriedRadarPictures
             RadarContact last = pair.Value.Last;
             picture.Lost.Add(new RadarContact
             {
-                Key = last.Key, Kind = last.Kind, Identity = last.Identity, Label = last.Label, Faction = last.Faction, BearingDegrees = last.BearingDegrees,
+                Key = last.Key, Found = last.Found, Kind = last.Kind, Identity = last.Identity, Label = last.Label, Faction = last.Faction, BearingDegrees = last.BearingDegrees,
                 RangeMetres = last.RangeMetres, HeightMetres = last.HeightMetres, Tile = last.Tile, At = last.At, Ordinary = last.Ordinary, AgeTicks = since,
             });
         }
@@ -362,7 +498,7 @@ public static class CarriedRadarPictures
         if (CarriedRadars.Of(vehicle) is not { seesGround: true } radar || CarriedRadars.Place(vehicle, radar) is not { Valid: true } place || !WorldPlaces.SameLayer(place.tile, tile)) return false;
         RadioRulesDef rules = RadioRulesDef.Current;
         CarriedRadarPicture? picture = Look(vehicle);
-        double floor = NoiseFloor.ThermalDbm(radar.bandwidthHz, radar.noiseFigureDb), peak = Decibels.FromWatts(radar.peakWatts);
+        double floor = NoiseFloor.ThermalDbm(radar.bandwidthHz, radar.noiseFigureDb), peak = Decibels.FromWatts(CarriedRadars.Watts(vehicle, radar));
         double metres = place.tile == tile ? 0.0 : WorldPlaces.TilesApart(place.tile, tile) * rules.radarMetresPerWorldTile;
         if (metres > Reach(radar, peak, floor, OnFootSquareMetres, GroundTargetMetres, place.heightMetres, picture?.RainMmPerHour ?? 0.0, rules,
             picture?.ThroughMetres ?? double.PositiveInfinity)) return false;
@@ -395,8 +531,8 @@ public static class CarriedRadarEmitters
         IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
         for (int i = 0; i < pawns.Count; i++)
         {
-            if (pawns[i] is not VehiclePawn vehicle || CarriedRadars.Of(vehicle) is not { } radar || !CarriedRadars.Transmitting(vehicle, buildSystems: false)) continue;
-            yield return Of(vehicle, radar);
+            if (pawns[i] is not VehiclePawn vehicle || CarriedRadars.Of(vehicle) == null) continue;
+            foreach (Emitter radar in Of(vehicle)) yield return radar;
         }
     }
 
@@ -405,15 +541,24 @@ public static class CarriedRadarEmitters
         if (Find.WorldObjects == null) yield break;
         foreach (WorldObject place in Find.WorldObjects.AllWorldObjects)
         {
-            if (place is not AerialVehicleInFlight { Flying: true, Vehicle: { } vehicle } || CarriedRadars.Of(vehicle) is not { } radar
-                || !CarriedRadars.Transmitting(vehicle, buildSystems: false)) continue;
-            yield return Of(vehicle, radar);
+            if (place is not AerialVehicleInFlight { Flying: true, Vehicle: { } vehicle } || CarriedRadars.Of(vehicle) == null) continue;
+            foreach (Emitter radar in Of(vehicle)) yield return radar;
         }
     }
 
-    static Emitter Of(VehiclePawn vehicle, CarriedRadarExtension radar) =>
-        VehicleDevices.AsEmitter(vehicle, CarriedRadars.Place(vehicle, radar), EmitterUse.Radar, radar.peakWatts,
-            new[] { new FloatRange(radar.megahertz, radar.megahertz) }, radar.gainDbi, true);
+    static readonly List<CarriedRadarExtension> carried = new();
+
+    /// <summary>Each of its radars that transmits, at the power it sends now (Radio 0.568.0: every one it carries, and turned down where it is).</summary>
+    static List<Emitter> Of(VehiclePawn vehicle)
+    {
+        var sending = new List<Emitter>();
+        CarriedRadars.All(vehicle, carried);
+        foreach (CarriedRadarExtension radar in carried)
+            if (CarriedRadars.Transmitting(vehicle, radar, buildSystems: false))
+                sending.Add(VehicleDevices.AsEmitter(vehicle, CarriedRadars.Place(vehicle, radar), EmitterUse.Radar, CarriedRadars.Watts(vehicle, radar),
+                    new[] { new FloatRange(radar.megahertz, radar.megahertz) }, radar.gainDbi, true));
+        return sending;
+    }
 }
 
 /// <summary>
@@ -451,14 +596,15 @@ public static class CarriedRadarHearing
         {
             if (CarriedRadars.Of(vehicle) is not { } radar) continue;
             DevicePlace place = CarriedRadars.Place(vehicle, radar);
-            if (place.Valid) Hear(skies, sites, vehicle, place, link: false, rules);
+            // Radio 0.568.0 (JS8): turned down, it is heard less far, by the square root of the power it still sends.
+            if (place.Valid) Hear(skies, sites, vehicle, place, link: false, rules, CarriedRadars.Loudest(vehicle));
         }
         // UA26 (Radio 0.374.0): a crewless aircraft's control link is on the air too, its replies going home all the while it is in touch,
         // and heard by the same sum [the agent's lean, taken by the owner on 10 Dec 2026: no new figure]. Quiet, it only listens for orders.
         foreach (WorldObject thing in Find.WorldObjects.AllWorldObjects)
         {
             if (thing is not AerialVehicleInFlight { Flying: true, Vehicle: { } vehicle } flight || vehicle.Faction != Faction.OfPlayer) continue;
-            if (!FlightRadio.Crewless(vehicle) || EmissionControl.Quiet(vehicle) || RadioPulse.Tripped(vehicle)) continue;
+            if (!FlightRadio.Crewless(vehicle) || EmissionControl.Silent(vehicle) || RadioPulse.Tripped(vehicle)) continue;
             if (FlightRadio.Of(flight) is not { CarriesOrders: true }) continue;
             DevicePlace place = VehicleDevices.PlaceOf(vehicle, 0f);
             if (place.Valid) Hear(skies, sites, vehicle, place, link: true, rules);
@@ -467,13 +613,14 @@ public static class CarriedRadarHearing
 
     /// <summary>Whether an enemy site hears this vehicle transmit from where it is, by the radar sites' listening sum; a site that hears it warns
     /// its faction, sends an aircraft to look, and the player is told what was heard.</summary>
-    static void Hear(WorldComponent_PhobosSkies skies, IReadOnlyList<SkySite> sites, VehiclePawn vehicle, DevicePlace place, bool link, RadioRulesDef rules)
+    /// <param name="share">The share of a site's listening distance it is heard at: 1 for a radar at full power.</param>
+    static void Hear(WorldComponent_PhobosSkies skies, IReadOnlyList<SkySite> sites, VehiclePawn vehicle, DevicePlace place, bool link, RadioRulesDef rules, double share = 1.0)
     {
         {
             foreach (SkySite site in sites)
             {
                 if (site.Faction is not { } faction || !faction.HostileTo(Faction.OfPlayer)) continue;
-                double listensTiles = System.Math.Max(site.Def.radarTiles, site.Def.warnsTiles);
+                double listensTiles = System.Math.Max(site.Def.radarTiles, site.Def.warnsTiles) * share;
                 float tiles = WorldPlaces.TilesApart(site.Tile, place.tile);
                 if (listensTiles <= 0.0 || tiles > listensTiles) continue;
                 double metres = tiles * rules.radarMetresPerWorldTile;
@@ -501,7 +648,7 @@ public static class CarriedRadarButtons
 {
     public static IEnumerable<Gizmo> For(VehiclePawn vehicle)
     {
-        if (vehicle.Faction != Faction.OfPlayer || CarriedRadars.Of(vehicle) == null) yield break;
+        if (vehicle.Faction != Faction.OfPlayer || !CarriedRadarPictures.Offered(vehicle)) yield break;
         var scope = new Command_Action
         {
             defaultLabel = "PhobosCarriedRadar_Scope".Translate(),

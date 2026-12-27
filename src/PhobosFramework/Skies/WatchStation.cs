@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Kit;
+using Phobos.Framework.Knowledge;
+using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
@@ -24,6 +26,12 @@ public sealed class WorldObject_PhobosWatchStation : Site
         if (Station is not { } station) return text;
         string line = (station.Stands ? "PhobosSky_StationInspect" : "PhobosSky_StationInspectDown").Translate(station.faction.Name.Named("FACTION"),
             WorldPlaces.DistanceText(station.def.warnsTiles).Named("DISTANCE")).Resolve();
+        // Framework 0.939.0: how the colony came to know of it, where the knowledge kit holds it (an aircraft that listened, JS11).
+        if (GameComponent_PhobosKnowledge.Current is { } known)
+            foreach (PhobosKnownFact fact in known.About(Known.Of(this)))
+                if (Known.FactionOf(fact) is { IsPlayer: true } && PhobosWayOfLearningDef.Named(fact.way) is { } way)
+                    line += "\n" + "PhobosSky_KnownBy".Translate(way.LabelCap.Named("WAY"), (Find.TickManager.TicksGame - fact.learned).ToStringTicksToPeriod().Named("AGO"),
+                        fact.sure.ToStringPercent().Named("SURE")).Resolve();
         return text.NullOrEmpty() ? line : text + "\n" + line;
     }
 

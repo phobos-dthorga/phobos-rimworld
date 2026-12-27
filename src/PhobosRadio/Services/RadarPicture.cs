@@ -93,10 +93,20 @@ public interface IMapRadarTargetSource
     void Collect(Map map, List<MapRadarTarget> into);
 }
 
+/// <summary>What found a contact (Radio 0.568.0; JS12 in docs/development/vehicle-f35b-signature-sensors.md): one picture, whatever sees it.</summary>
+public enum ContactSense
+{
+    Radar,
+    /// <summary>A heat sensor, which sends nothing: by its engines or its motor.</summary>
+    Heat,
+}
+
 /// <summary>One contact on a colony's scope: what, whose, where from the colony and how high.</summary>
 public sealed class RadarContact
 {
     public object Key = null!;
+    /// <summary>What found it.</summary>
+    public ContactSense Found;
     public RadarContactKind Kind;
     public RadarIdentity Identity;
     public string Label = "";

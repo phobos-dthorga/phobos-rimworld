@@ -4,6 +4,31 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.939.0] - 2026-12-28 - Draft
+
+An aircraft can carry several sensors, each with its own part and switch, and its radar can be turned down: slice f35-s5.1 of the F-35B's design
+(docs/development/vehicle-f35b-signature-sensors.md, "Her sensors, as built"; test rows 3243 to 3246). What each sensor finds needs D'thorga Signals and Society 0.568.0. No aircraft
+of ours has them yet; dev mode gives any aircraft a set to try. Every figure is the agent's, set for play. No setting is added, removed or given a new default.
+
+### Added
+
+- **A heat warning**: cameras that look every way at once and send nothing. An aircraft that has one knows of a missile the moment it is launched, by its flare, even while its warning
+  receiver is jammed or shot out. Its flares then go in time.
+- **Listening gear**: antennas that hear radars and radios and tell which way they are. It sends nothing.
+- **A radar with a quiet mode**. For an aircraft that has one, the quiet switch offers three choices: open, quiet and silent. Beside each stands how far the radar sees and how far off
+  it can be heard. Turned down, it looks less wide and sees a third as far, but is heard only a tenth as far.
+- **The aircraft's text says which of its sensors work**, and why one does not: damaged, switched off, without power or with the engine stopped.
+- **A radar station on the world map says how you came to know of it**, how long ago and how sure the place is, where your own direction finding found it.
+
+### For modders
+
+- An aircraft's avionics take a list named sensors; PhobosFramework.Vehicles' AircraftSensors says which of them work. A fitting adds sensors with AircraftSensorExtension.
+- A carried radar takes quietWatts and quietSectorDegrees. CarriedRadars.All gives every radar an aircraft carries; it was one at most.
+
+### Save compatibility
+
+- Safe to update mid-game. One new value is saved for each aircraft whose radar you turned down. Removing D'thorga Framework is no riskier than before.
+
 ## [0.938.0] - 2026-12-28 - Draft
 
 Tools for what is built in stages (slice sub-yd-s8; docs/development/strategic-submarine-yard.md, YD30 and YD31). Nothing in play changes. No setting is added, removed or given a new default.

@@ -132,6 +132,7 @@
   <PhobosRadarMark_HeardByAis>Heard by the AIS receiver of {HOME}, with no radar: {BEARING}, {RANGE} out.</PhobosRadarMark_HeardByAis>
   <PhobosRadarMark_SeenByLink>Seen for {HOME} by another colony's radar, over the data link: {BEARING}, {RANGE} out.</PhobosRadarMark_SeenByLink>
   <PhobosRadarMark_SeenByVehicle>Seen by {VEHICLE}'s own radar: {BEARING}, {RANGE} out.</PhobosRadarMark_SeenByVehicle>
+  <PhobosRadarMark_SeenByHeat>Seen by {VEHICLE}'s heat warning, which sends nothing: {BEARING}, {RANGE} out.</PhobosRadarMark_SeenByHeat>
   <PhobosRadarMark_SeenByVehicleLink>Seen for {HOME} by {VEHICLE}'s own radar, sent over its radio: {BEARING}, {RANGE} out from {HOME}.</PhobosRadarMark_SeenByVehicleLink>
   <PhobosRadarMark_SeenOverHorizon>Seen for {HOME} over the horizon: {BEARING}, about {RANGE} out.</PhobosRadarMark_SeenOverHorizon>
   <PhobosRadarMark_Since>Followed for {AGO}.</PhobosRadarMark_Since>

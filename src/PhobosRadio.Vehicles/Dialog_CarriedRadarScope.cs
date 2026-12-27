@@ -34,7 +34,7 @@ public class Dialog_CarriedRadarScope : KitPanel
             return;
         }
         Find.WindowStack.Add(new Dialog_CarriedRadarScope(vehicle));
-        if (Seen.Wants("radio.carried-radar-scope", vehicle)) Seen.Note("radio.carried-radar-scope", vehicle, CarriedRadars.Of(vehicle)?.kind.ToString() ?? "none");
+        if (Seen.Wants("radio.carried-radar-scope", vehicle)) Seen.Note("radio.carried-radar-scope", vehicle, CarriedRadars.Of(vehicle)?.kind.ToString() ?? "Heat");
     }
 
     Dialog_CarriedRadarScope(VehiclePawn vehicle) => this.vehicle = vehicle;
@@ -45,33 +45,38 @@ public class Dialog_CarriedRadarScope : KitPanel
 
     protected override void DrawBody(Rect inRect, Rect whole)
     {
-        if (vehicle.Destroyed || CarriedRadars.Of(vehicle) is not { } radar || CarriedRadarPictures.Look(vehicle) is not { } picture)
+        CarriedRadarExtension? radar = CarriedRadars.Of(vehicle);
+        if (vehicle.Destroyed || CarriedRadarPictures.Look(vehicle) is not { } picture)
         {
             Close();
             return;
         }
-        Rect header = new(inRect.x, inRect.y, inRect.width, HeaderHeight);
-        string? why = CarriedRadars.WhyNot(vehicle);
-        string state = why ?? "PhobosCarriedRadar_Transmitting".Translate(("PhobosCarriedRadar_Kind" + radar.kind).Translate().Named("KIND"),
-            RadioUnits.Distance(picture.Place.heightMetres).Named("HEIGHT")).Resolve();
-        if (radar.showsRain)
+        string? why = radar == null ? null : CarriedRadars.WhyNot(vehicle);
+        string state = why ?? (radar == null ? "" : (EmissionControl.TurnedDown(vehicle) && radar.HasQuietMode ? "PhobosCarriedRadar_TurnedDown" : "PhobosCarriedRadar_Transmitting")
+            .Translate(("PhobosCarriedRadar_Kind" + radar.kind).Translate().Named("KIND"), RadioUnits.Distance(picture.Place.heightMetres).Named("HEIGHT")).Resolve());
+        // Radio 0.568.0 (JS10): what it sees by heat, which sends nothing.
+        if (picture.HeatMetres > 0.0) state += (state.Length > 0 ? "\n" : "") + "PhobosCarriedRadar_HeatSees".Translate(RadioUnits.Distance(picture.HeatMetres).Named("DISTANCE")).Resolve();
+        bool blind = !picture.ByRadar && picture.HeatMetres <= 0.0;
+        if (radar is { showsRain: true })
             state += "\n" + (picture.RainMmPerHour is not { } rain ? "PhobosCarriedRadar_RainUnknown".Translate().Resolve()
                 : rain > 0.05f ? "PhobosCarriedRadar_Rain".Translate(rain.ToString("0.#").Named("MM")).Resolve() : "PhobosCarriedRadar_NoRain".Translate().Resolve());
         // UA27: a hostile jammer on its map leaves it only what is near.
         if (why == null && !double.IsPositiveInfinity(picture.ThroughMetres))
             state += "\n" + "PhobosCarriedRadar_Jammed".Translate(RadioUnits.Distance(picture.ThroughMetres).Named("DISTANCE")).Resolve();
-        using (new TextBlock(why != null ? KitColours.Quiet : Color.white)) Widgets.Label(header, state);
+        // As high as its lines need (Radio 0.568.0): the scope under it gives up the room.
+        Rect header = new(inRect.x, inRect.y, inRect.width, Mathf.Max(HeaderHeight, Text.CalcHeight(state, inRect.width) + 4f));
+        using (new TextBlock(blind ? KitColours.Quiet : Color.white)) Widgets.Label(header, state);
 
-        float size = Mathf.Min(ScopeSize, inRect.height - HeaderHeight);
+        float size = Mathf.Min(ScopeSize, inRect.height - header.height);
         Rect scope = new(inRect.x, header.yMax, size, size);
-        float maxKm = RadarPlanDisplay.ScaleKm(Mathf.Max((float)(picture.FighterMetres / 1000.0),
+        float maxKm = RadarPlanDisplay.ScaleKm(Mathf.Max((float)(System.Math.Max(picture.FighterMetres, picture.HeatMetres) / 1000.0),
             picture.Contacts.Count == 0 ? 0f : (float)(picture.Contacts.Max(c => c.RangeMetres) / 1000.0)) * 1.1f);
-        RadarContact? clicked = RadarPlanDisplay.Draw(scope, picture.Contacts, maxKm, why != null, null, picture.HeadingDegrees, radar.sectorDegrees);
+        RadarContact? clicked = RadarPlanDisplay.Draw(scope, picture.Contacts, maxKm, blind, null, picture.HeadingDegrees, radar == null || !picture.ByRadar ? 360f : CarriedRadars.Sector(vehicle, radar));
 
         Rect side = new(scope.xMax + 12f, header.yMax, inRect.xMax - scope.xMax - 12f, size);
         if (picture.Contacts.Count == 0 && picture.Lost.Count == 0)
         {
-            using (new TextBlock(KitColours.Quiet)) Widgets.Label(side, why != null ? "PhobosCarriedRadar_NothingStandby".Translate() : "PhobosCarriedRadar_Nothing".Translate());
+            using (new TextBlock(KitColours.Quiet)) Widgets.Label(side, blind ? "PhobosCarriedRadar_NothingStandby".Translate() : "PhobosCarriedRadar_Nothing".Translate());
         }
         else
         {
@@ -85,10 +90,11 @@ public class Dialog_CarriedRadarScope : KitPanel
                 string line = contact.Title + ", " + RadioUnits.Distance(contact.RangeMetres) + ", " + RadioUnits.Distance(contact.HeightMetres);
                 if (contact.Motion is { } motion)
                     line += ", " + "PhobosCarriedRadar_Moving".Translate(motion.Kmh.ToString("0").Named("SPEED"), RadarWarning.CompassOf(motion.Heading).Named("HEADING")).Resolve();
-                Widgets.Label(row, line);
+                if (contact.Found == ContactSense.Heat) line += ", " + "PhobosCarriedRadar_ByHeat".Translate().Resolve();
+                Widgets.Label(row, line.Truncate(row.width));
                 GUI.color = Color.white;
                 Widgets.DrawHighlightIfMouseover(row);
-                TooltipHandler.TipRegion(row, "PhobosRadarMark_ScopeClickTip".Translate());
+                TooltipHandler.TipRegion(row, line + "\n\n" + "PhobosRadarMark_ScopeClickTip".Translate());
                 if (Widgets.ButtonInvisible(row)) clicked = contact;
                 y += RowHeight;
             }

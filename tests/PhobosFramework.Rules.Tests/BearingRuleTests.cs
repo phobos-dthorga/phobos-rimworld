@@ -61,6 +61,13 @@ public class BearingRuleTests
     [Fact]
     public void ASquareCutSpreadsByTheSidewaysError() => Assert.Equal(1000 * System.Math.Sin(3 * System.Math.PI / 180), BearingRule.Spread(1000, 3, 90), 6);
 
+    [Theory]
+    [InlineData(90, 1)]
+    [InlineData(30, 0.5)]
+    [InlineData(0, 0)]
+    [InlineData(-90, 1)]
+    public void AFixIsAsSureAsItsBearingsCrossSquare(double cross, double sure) => Assert.Equal(sure, BearingRule.Sure(cross), 5);
+
     [Fact]
     public void AShallowCutSpreadsFurther() => Assert.True(BearingRule.Spread(1000, 3, 20) > 2.9 * BearingRule.Spread(1000, 3, 90));
 }

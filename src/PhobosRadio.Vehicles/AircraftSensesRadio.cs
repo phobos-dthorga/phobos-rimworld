@@ -15,8 +15,8 @@ namespace Phobos.Radio.Vehicles;
 /// </summary>
 public sealed class AircraftSensesRadio : IAircraftSenses
 {
-    /// <summary>A radar carried and not tripped by a pulse (UA33, Radio 0.366.0).</summary>
-    public bool HasRadar(VehiclePawn vehicle) => CarriedRadars.Of(vehicle) != null && !RadioPulse.Tripped(vehicle);
+    /// <summary>A radar carried, or since Radio 0.568.0 a heat sensor, and not tripped by a pulse (UA33, Radio 0.366.0).</summary>
+    public bool HasRadar(VehiclePawn vehicle) => CarriedRadarPictures.Offered(vehicle) && !RadioPulse.Tripped(vehicle);
 
     public void Contacts(VehiclePawn vehicle, List<SensedContact> into)
     {

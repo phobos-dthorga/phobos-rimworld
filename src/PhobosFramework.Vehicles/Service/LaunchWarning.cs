@@ -9,7 +9,8 @@ namespace Phobos.VehicleSystems;
 /// <summary>
 /// The warning receiver's tone when a guided missile is launched at the player's own aircraft (Framework 0.502.0; ACM7 in
 /// docs/development/aircraft-countermeasures.md, owed from slice 12; S247 in docs/development/sound-catalogue.md). Over a map, when a guided
-/// shot is launched at it in the air and its receiver hears the launcher (<see cref="AirCombat.WarningHears"/>, so a jammed one stays quiet);
+/// shot is launched at it in the air and its receiver hears the launcher (<see cref="AirCombat.WarningHears"/>, so a jammed one stays quiet),
+/// or its heat warning sees the flare (<see cref="AircraftSensors.SeesLaunch"/>, which nothing jams);
 /// on the world map, at each launch its receiver warns of (<see cref="AirCombat.Heard"/>). Heard on the camera, quietly, under the one
 /// sound volume setting; over a map, only while that map is looked at. Not repeated within <see cref="GapTicks"/> for one aircraft, so a
 /// volley gives one tone.
@@ -30,7 +31,7 @@ public static class LaunchWarning
     public static void OnMap(VehiclePawn vehicle, Thing? launcher)
     {
         if (vehicle.Faction is not { IsPlayer: true } || !vehicle.Spawned || vehicle.Map != Find.CurrentMap || WorldRendererUtility.WorldSelected) return;
-        if (!OnMapFlight.Airborne(vehicle) || !AirCombat.WarningHears(vehicle, launcher)) return;
+        if (!OnMapFlight.Airborne(vehicle) || !AircraftSensors.Warned(vehicle, AirCombat.WarningHears(vehicle, launcher), "map")) return;
         Sound(vehicle, "map");
     }
 

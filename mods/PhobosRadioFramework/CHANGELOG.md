@@ -5,6 +5,28 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.568.0] - 2026-12-28 - Draft
+
+What an aircraft's new sensors find: slice f35-s5.1 of the F-35B's design (docs/development/vehicle-f35b-signature-sensors.md; test rows 3243 to 3246). Needs D'thorga Framework 0.939.0.
+No aircraft that carries them has shipped yet. No setting is added, removed or given a new default.
+
+### Added
+
+- **Aircraft and missiles seen by their heat**, by an aircraft with a heat warning, with its radar off the air. The hotter the engine, the further off it is seen: an open afterburner
+  from about three times as far, a stopped engine from a third as far. Fog and rain over a map shorten it. What it finds is on the same scope and world map as what a radar finds, and says so.
+- **Better direction finding from an aircraft with listening gear**: a bearing good to a degree instead of three, on signals ten times weaker.
+- **What direction finding finds on the world map is written into what your colony knows**, with how sure it is.
+
+### Changed
+
+- **The radar scope shows the contacts of all an aircraft's radars and of its heat warning together**, each thing once. Its heading grows with what it has to say, and a line too long for
+  its row can be read in full by hovering over it.
+- **A radar turned down is heard from less far** by other factions' stations, by the same rule as every transmitter.
+
+### Save compatibility
+
+- Safe to update mid-game. What your colony learned by listening is saved with the rest of what it knows.
+
 ## [0.567.0] - 2026-12-28 - Draft
 
 What a colony's great works and its own trade do to its region (slice sub-yd-s7; docs/development/strategic-submarine-yard.md, YD27 to YD29; the owner's card yd-region-notice). Needs D'thorga

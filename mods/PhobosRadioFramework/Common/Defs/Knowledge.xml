@@ -46,6 +46,15 @@
     <colonyTold>true</colonyTold>
   </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
 
+  <!-- Radio 0.568.0 (JS11 in docs/development/vehicle-f35b-signature-sensors.md): the colony's own direction finding, on a vehicle, an aircraft or a mast,
+       fixed another side's station by two bearings. How sure it is goes by how well they crossed. The station's own text on the world map says so. -->
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosRadio_WayListenedOut</defName>
+    <label>found by listening</label>
+    <description>Our direction finding took two bearings on its signal, and they crossed there.</description>
+    <newer>Replace</newer>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+
   <!-- Radio 0.492.0 (FA32, slice 3 of docs/development/faction-attacks.md): what the colony learns of an enemy's plan. The colony is the knower and
        the plan the subject; each way tells only what it could, and a newer sign by the same way takes the older one's place. Kept until the plan
        leaves the ledger. -->
