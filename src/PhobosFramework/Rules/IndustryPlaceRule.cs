@@ -43,8 +43,10 @@ public sealed class IndustryPlaceFigures
     public double smokeStays = 0.5;
     /// <summary>The part of our soot on a tile that is gone each quadrum; metals never go by themselves.</summary>
     public double sootFades = 0.05;
-    /// <summary>What a clean-up takes of both.</summary>
-    public double cleanUpTakes = 0.5;
+    /// <summary>What a clean-up takes of both, and the share of its harvest a town must lose to our smoke on its tile before it thinks of one.</summary>
+    public double cleanUpTakes = 0.5, cleanUpAt = 0.1;
+    /// <summary>How many times the light smoke halls and places give with the setting "Halls and places pollute" at "As the game's machines".</summary>
+    public double smokeAsMachines = 4.0;
     /// <summary>
     /// How thick a biome's trees, and the plants grazing animals eat, must stand to count as a full share of forest and of grassland, in the game's own
     /// plant density (Framework 0.867.0). The game's boreal forest has 0.11 of trees and its temperate forest 0.07; its grasslands have 1 of grazing.
@@ -503,10 +505,46 @@ public static class IndustryPlaceRule
     }
 
     /// <summary>A quadrum on a tile: some of the soot there fades, then the new smoke falls, <paramref name="metalsShare"/> of it as metals.</summary>
-    public static PlaceSmoke Turn(PlaceSmoke on, double falls, double metalsShare, IndustryPlaceFigures f)
+    public static PlaceSmoke Turn(PlaceSmoke on, double falls, double metalsShare, IndustryPlaceFigures f) => Fall(Fade(on, f), falls, metalsShare);
+
+    /// <summary>What is left of our smoke on a tile after a quadrum: part of the soot is gone, and the metals stay.</summary>
+    public static PlaceSmoke Fade(PlaceSmoke on, IndustryPlaceFigures f) => new(Clean(on.Soot) * (1.0 - Share(f.sootFades)), Clean(on.Metals));
+
+    /// <summary>New smoke on a tile, <paramref name="metalsShare"/> of it as metals.</summary>
+    public static PlaceSmoke Fall(PlaceSmoke on, double falls, double metalsShare)
     {
         double metals = Clean(falls) * Share(metalsShare);
-        return new PlaceSmoke(Clean(on.Soot) * (1.0 - Share(f.sootFades)) + Clean(falls) - metals, Clean(on.Metals) + metals);
+        return new PlaceSmoke(Clean(on.Soot) + Clean(falls) - metals, Clean(on.Metals) + metals);
+    }
+
+    /// <summary>
+    /// A tile's pollution once our own part of it changes from <paramref name="before"/> to <paramref name="after"/> (Framework 0.912.0). What is not ours is
+    /// left as it is. A tile holds no more than 1, so what of ours would not fit is gone. Hold <paramref name="before"/> to the tile first (<see cref="Held"/>).
+    /// </summary>
+    public static (double Tile, PlaceSmoke Ours) OnTile(double tilePollution, PlaceSmoke before, PlaceSmoke after)
+    {
+        double others = Math.Min(1.0, Math.Max(0.0, Clean(tilePollution) - before.All));
+        PlaceSmoke ours = Held(after, 1.0 - others);
+        return (others + ours.All, ours);
+    }
+
+    /// <summary>The share of a tile's harvest our smoke on it costs, by the living economy's own rule for pollution.</summary>
+    public static double HarvestLost(PlaceSmoke on) => Math.Min(1.0, on.All) * EconomyRule.LostToPollution;
+
+    /// <summary>
+    /// The smoke of several works in one place as one: how much, and the share of it that is metals. Each is its smoke at full work, how much of its work it
+    /// did (0 to 1) and its own share of metals.
+    /// </summary>
+    public static (double Smoke, double MetalsShare) Together(IEnumerable<(double Smoke, double Worked, double MetalsShare)> works)
+    {
+        double all = 0.0, metals = 0.0;
+        foreach ((double smoke, double worked, double share) in works)
+        {
+            double one = Clean(smoke) * Share(worked);
+            all += one;
+            metals += one * Share(share);
+        }
+        return (all, all <= 0.0 ? 0.0 : metals / all);
     }
 
     /// <summary>

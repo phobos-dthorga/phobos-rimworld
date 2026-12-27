@@ -5,7 +5,7 @@ Manufacturing, trade and enterprise across a living world.
 One of House D'thorga's mods (also spelt dthorga). Needs D'thorga Framework and D'thorga Signals and Society. It is safe to add to a
 running colony and safe to remove.
 
-Version 0.8.0, built 27 December 2026 for House D'thorga.
+Version 0.9.0, built 27 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -30,6 +30,7 @@ Once a quadrum every other people's town looks at what it makes and lacks, and m
 | **Enlarge a hall**, from small to medium to large | For three quadrums the hall had what it needed and sold what it made |
 | **Open a mine, farm, mill or salvage yard** | Its own land holds what it or somebody near is short of |
 | **Close a hall** | For three quadrums it had too little to work with, or hardly anybody bought its goods |
+| **Clean its ground** | Smoke costs it a tenth of its harvest or more. It takes a year and 400 silver, and half the smoke's dirt goes |
 | **Close a place on its land** | For six quadrums it had nobody to spare for it, or hardly anybody wanted what it gave |
 
 - **Seventeen kinds of hall**: preserving house, brewhouse, mason's yard, joinery, tannery, weaving mill, foundry, fuel works, chemical
@@ -55,6 +56,17 @@ Once a quadrum every other people's town looks at what it makes and lacks, and m
   surveys what it passes over, with such a person aboard; so does a recon satellite's close look, once read.
 - **Places have no picture yet**, so a place's mark on the world map cannot be seen. They are being made.
 
+### Smoke
+
+- **Halls, mines, mills and salvage yards pollute their own ground and what lies downwind**, a little each quadrum. Farms do not. It is the game's own
+  pollution, so **a factory town can starve itself**: the more polluted its ground, the less it harvests.
+- **Soot fades over years. Metals stay**, a tenth of what metal mines and foundries put out, until a town pays to clean its ground.
+- **A letter warns you a quadrum before smoke first falls on your home's ground** (with Biotech), then the side facing it is polluted a little more each
+  quadrum. Your people can clean it.
+- **With Biotech, pollution within 4 tiles of your home can bring noxious haze**, by the game's own rule. A letter tells you when a mine, mill or yard is
+  founded that near.
+- **Removing this mod leaves the pollution where it is**, as the game's own.
+
 ## Where to read it
 
 - **The Ledger's Industry page**: a town's halls, how each does and why it opened; what the town is at work on; and what it would build
@@ -65,13 +77,15 @@ Once a quadrum every other people's town looks at what it makes and lacks, and m
 
 ## Settings
 
-In **Options > Mod settings > D'thorga Industry**, under **Towns act** and **Places**. Nothing has to be decided before you start a colony.
+In **Options > Mod settings > D'thorga Industry**, under **Towns act**, **Places** and **Smoke**. Nothing has to be decided before you start a colony.
 
 | Setting | What it does | Default |
 | --- | --- | --- |
 | Towns build halls | Other people's towns build, enlarge and close halls. Off: halls already standing stay and work, and nothing new is started | On |
 | How busy towns are | The least time between one town's works, a hall or a place on its land: Off (none), Slow (four years), Ordinary (two years) or Busy (one year) | Ordinary |
 | Places on the world map | How many mines, farms, mills and salvage yards all the world's towns may have on the world map together, from 0 to 100, with buttons for 20, 40 and 80. When that many stand, a new one opens only if it is clearly better than the weakest, which then closes. A quarter are kept for towns near your colony. 0: none are opened. Towns open them by themselves, on their own land | 40 |
+| Halls and places pollute | How much towns' halls, mines, mills and salvage yards pollute their own ground and what lies downwind: Off, Light, or As the game's machines (four times Light). Off: no more is made, and soot already there goes on fading | Light |
+| Smoke warns before reaching your home | A letter a quadrum before smoke first falls on your home's own ground, and one when a place that smokes is founded within 4 tiles of it. Needs Biotech | On |
 
 ## For modders
 

@@ -7,11 +7,14 @@
          goods       the worth in silver of what it turns out a quadrum with all its inputs, small, medium and large.
          cost        what a town pays from its purse to reach each size from the one before.
          workShare   the share of its goods' worth its work adds, only where the game's recipes give none or none worth the name; else theirs is used.
+         smoke       the part of a tile's pollution it puts out in a quadrum of full work, small, medium and large (the owner: light). None given: it is clean.
+         metalsShare the share of its smoke that is metals, which never fade (the owner: a tenth, for metal works).
          inputs      what it is made from, as shares, only where the recipes' own would mislead; else theirs is used. -->
   <Phobos.Industry.PhobosHallKindDef Name="PhobosHallKindBase" Abstract="True">
     <leastPlace>Village</leastPlace>
     <goods><li>250</li><li>600</li><li>1200</li></goods>
     <cost><li>200</li><li>500</li><li>1000</li></cost>
+    <smoke><li>0.0025</li><li>0.005</li><li>0.01</li></smoke>
   </Phobos.Industry.PhobosHallKindDef>
   <Phobos.Industry.PhobosHallKindDef ParentName="PhobosHallKindBase">
     <defName>PhobosHall_PreservingHouse</defName>
@@ -66,6 +69,7 @@
     <label>foundry</label>
     <description>Melts ore and scrap, and casts metal in bars and sheets.</description>
     <family>PhobosGoods_Metals</family>
+    <metalsShare>0.1</metalsShare>
     <leastPlace>Town</leastPlace>
     <leastTech>Medieval</leastTech>
   </Phobos.Industry.PhobosHallKindDef>

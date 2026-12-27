@@ -152,6 +152,7 @@ static class HallNews
             if (hall.Why.Length > 0) lines.Add("PhobosIndustry_PageWhy".Translate(hall.Why.Named("REASON")).Resolve());
         }
         Places.PlaceWords.PageLines(town, lines);
+        if (Places.SmokeWords.Page(town) is { } smoke) lines.Add(smoke);
         PhobosInitiativeBook? book = GameComponent_PhobosInitiatives.Current?.BookOf(town.ID);
         if (Working(book) is { } work) lines.Add(work);
         else if (Cannot(book) is { } cannot)

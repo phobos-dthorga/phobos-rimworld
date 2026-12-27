@@ -259,6 +259,7 @@ def hall_kinds(table, path=None):
             'goods': [float(li.text) for li in of('goods')], 'cost': [int(li.text) for li in of('cost')],
             'work': float(text('workShare', '0')),
             'inputs': {li.findtext('family'): float(li.findtext('share')) for li in (e.find('inputs') if e.find('inputs') is not None else [])},
+            'smoke': [float(li.text) for li in of('smoke')] if of('smoke') is not None else [], 'metalsShare': float(text('metalsShare', '0')),
             'measuredWork': row.get('workShare', 0), 'measuredInputs': row.get('shares', {}),
         })
     return kinds

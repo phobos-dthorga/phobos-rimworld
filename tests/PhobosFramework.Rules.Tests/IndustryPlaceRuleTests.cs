@@ -376,6 +376,60 @@ public class IndustryPlaceRuleTests
         Assert.Equal(0, IndustryPlaceRule.Held(new PlaceSmoke(0.15, 0.05), 0).All);
     }
 
+    [Fact]
+    public void FadingAndFallingAreAQuadrumBetweenThem()
+    {
+        var on = new PlaceSmoke(0.2, 0.05);
+        Assert.Equal(IndustryPlaceRule.Turn(on, 0.01, 0.1, F), IndustryPlaceRule.Fall(IndustryPlaceRule.Fade(on, F), 0.01, 0.1));
+        Assert.Equal(new PlaceSmoke(0.19, 0.05), IndustryPlaceRule.Fade(on, F));
+    }
+
+    [Fact]
+    public void WhatIsNotOursOnATileIsLeftAloneAndItNeverHoldsMoreThanAll()
+    {
+        // 0.3 from a crashed ship, 0.1 ours that fades to 0.08.
+        (double tile, PlaceSmoke ours) = IndustryPlaceRule.OnTile(0.4, new PlaceSmoke(0.1, 0), new PlaceSmoke(0.08, 0));
+        Assert.Equal(0.38, tile, 9);
+        Assert.Equal(0.08, ours.All, 9);
+        (tile, ours) = IndustryPlaceRule.OnTile(0.99, default, new PlaceSmoke(0.03, 0.01));
+        Assert.Equal(1.0, tile, 9);
+        Assert.Equal(0.01, ours.All, 9);
+        Assert.Equal(0.0025, ours.Metals, 9);
+        Assert.Equal(0.0, IndustryPlaceRule.OnTile(0.1, new PlaceSmoke(0.1, 0), default).Tile, 9);
+    }
+
+    [Fact]
+    public void SmokeCostsHarvestByTheEconomysOwnRule()
+    {
+        var on = new PlaceSmoke(0.15, 0.05);
+        Assert.Equal(0.1, IndustryPlaceRule.HarvestLost(on), 6);
+        float clean = EconomyRule.HarvestShare(10, 10, 15, 1f, 0f, new EconomyFigures()), smoked = EconomyRule.HarvestShare(10, 10, 15, 1f, 0.2f, new EconomyFigures());
+        Assert.Equal(1.0 - IndustryPlaceRule.HarvestLost(on), smoked / clean, 5);
+    }
+
+    [Fact]
+    public void ATownsHallsSmokeAsOneByTheWorkTheyDid()
+    {
+        // A foundry at full work and a mill at half of the same smoke: two thirds of it is the foundry's.
+        (double smoke, double metals) = IndustryPlaceRule.Together(new[] { (0.01, 1.0, 0.1), (0.01, 0.5, 0.0) });
+        Assert.Equal(0.015, smoke, 9);
+        Assert.Equal(0.1 / 1.5, metals, 9);
+        Assert.Equal((0.0, 0.0), IndustryPlaceRule.Together(new[] { (0.01, 0.0, 0.1) }));
+    }
+
+    [Fact]
+    public void ASavesLineOfSmokeReadsBack()
+    {
+        var had = new Dictionary<int, PlaceSmoke> { [12345] = new(0.18765, 0.0123), [7] = new(0.0005, 0) };
+        string text = SmokeBook.ToText(had);
+        Assert.Equal("12345:18765:1230;7:50:0;", text);
+        Assert.Equal(had, SmokeBook.Parse(text, out int dropped));
+        Assert.Equal(0, dropped);
+        Assert.Single(SmokeBook.Parse("5:10:0;rubbish;6:1;-3:1:1;", out dropped));
+        Assert.Equal(3, dropped);
+        Assert.Empty(SmokeBook.Parse(null, out _));
+    }
+
     // ---- The cap (Framework 0.868.0; piece 3; the owner's cards wi4-cap-full and wi4-near-share) ----
 
     static List<PlaceStanding> Standing(int near, int far, double score = 0.5)

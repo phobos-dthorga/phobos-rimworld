@@ -20,6 +20,17 @@
   <PhobosIndustry_SettingPlacesOnMapName>Places on the world map</PhobosIndustry_SettingPlacesOnMapName>
   <PhobosIndustry_SettingPlacesOnMap>Places on the world map: {COUNT}</PhobosIndustry_SettingPlacesOnMap>
   <PhobosIndustry_SettingPlacesOnMapDesc>How many mines, farms, mills and salvage yards all the world's towns may have on the world map together, abandoned ones counted. Towns open them by themselves, on their own land, where the ground holds what they or a neighbour are short of. When that many stand, a new one opens only if it is clearly better than the weakest, which then closes. A quarter are kept for towns near your colony. 0: none are opened. Lowered below what stands, places stay until they close by themselves. A place stands only on its town's own land, so with Factions hold land off (D'thorga Framework's settings) none is opened.</PhobosIndustry_SettingPlacesOnMapDesc>
+  <PhobosIndustry_SectionSmoke>Smoke</PhobosIndustry_SectionSmoke>
+  <PhobosIndustry_SettingPollute>Halls and places pollute</PhobosIndustry_SettingPollute>
+  <PhobosIndustry_SettingPolluteDesc>Towns' halls, mines, mills and salvage yards pollute their own ground and what lies downwind, a little each quadrum. Farms do not. A polluted town harvests less. Soot fades over years; metals from mines and foundries stay until a town pays to clean its ground. With Biotech, pollution within 4 tiles of your home can bring noxious haze, by the game's own rule.</PhobosIndustry_SettingPolluteDesc>
+  <PhobosIndustry_PolluteOff>Off</PhobosIndustry_PolluteOff>
+  <PhobosIndustry_PolluteOffDesc>No more is made. Soot already there goes on fading.</PhobosIndustry_PolluteOffDesc>
+  <PhobosIndustry_PolluteLight>Light</PhobosIndustry_PolluteLight>
+  <PhobosIndustry_PolluteLightDesc>A mine at work puts out as much in a quadrum as 20 toxic wastepacks left to dissolve on the world map.</PhobosIndustry_PolluteLightDesc>
+  <PhobosIndustry_PolluteMachines>As the game's machines</PhobosIndustry_PolluteMachines>
+  <PhobosIndustry_PolluteMachinesDesc>Four times that. Factory towns can lose much of their harvest.</PhobosIndustry_PolluteMachinesDesc>
+  <PhobosIndustry_SettingSmokeWarns>Smoke warns before reaching your home</PhobosIndustry_SettingSmokeWarns>
+  <PhobosIndustry_SettingSmokeWarnsDesc>A letter a quadrum before smoke from a town or a place first falls on your home's own ground, and one when a place that smokes is founded within 4 tiles of it. Off: it comes unannounced. Both need Biotech, without which no map shows pollution.</PhobosIndustry_SettingSmokeWarnsDesc>
 
   <PhobosIndustry_SizeSmall>small</PhobosIndustry_SizeSmall>
   <PhobosIndustry_SizeMedium>medium</PhobosIndustry_SizeMedium>
@@ -67,6 +78,9 @@
   <PhobosIndustry_HallShort>at {SHARE} of its work, {REASON}.</PhobosIndustry_HallShort>
   <PhobosIndustry_WorkBuild>New {HALL}, {STAGE}: {REASON}.</PhobosIndustry_WorkBuild>
   <PhobosIndustry_WorkGrow>Enlarging its {HALL}, {STAGE}: {REASON}.</PhobosIndustry_WorkGrow>
+  <PhobosIndustry_WorkClean>Cleaning its ground: {REASON}.</PhobosIndustry_WorkClean>
+  <PhobosIndustry_WhyClean>smoke has cost it {SHARE} of its harvest</PhobosIndustry_WhyClean>
+  <PhobosIndustry_WouldClean>would clean its ground of smoke</PhobosIndustry_WouldClean>
   <PhobosIndustry_WorkClose>Closing its {HALL}: {REASON}.</PhobosIndustry_WorkClose>
   <PhobosIndustry_WouldBuild>would build {HALL}</PhobosIndustry_WouldBuild>
   <PhobosIndustry_WouldBuildLacks>would build {HALL}, but there is too little {INPUT} near</PhobosIndustry_WouldBuildLacks>
@@ -139,8 +153,17 @@
   <PhobosIndustry_PlaceWhyFallen>its town is gone</PhobosIndustry_PlaceWhyFallen>
   <PhobosIndustry_PlaceWhyNoHands>the town had nobody to spare for it</PhobosIndustry_PlaceWhyNoHands>
   <PhobosIndustry_PlaceWhyStopped>the work was given up before it opened</PhobosIndustry_PlaceWhyStopped>
+  <PhobosIndustry_PageSmoke>Smoke on its ground costs it {SHARE} of its harvest.</PhobosIndustry_PageSmoke>
   <PhobosIndustry_Cannot>It {WHAT}.</PhobosIndustry_Cannot>
   <PhobosIndustry_CannotShort>It {WHAT}, but is {SILVER} short.</PhobosIndustry_CannotShort>
   <PhobosIndustry_MapHall>Its {HALL} ({SIZE}) opened because {REASON}.</PhobosIndustry_MapHall>
   <PhobosIndustry_MapShort>Its {HALL} is at {SHARE} of its work, {REASON}.</PhobosIndustry_MapShort>
+
+  <!-- Smoke (0.9.0). -->
+  <PhobosIndustry_SmokeOfHalls>the halls of {TOWN}</PhobosIndustry_SmokeOfHalls>
+  <PhobosIndustry_SmokeComing>Smoke on the wind</PhobosIndustry_SmokeComing>
+  <PhobosIndustry_SmokeComingText>The wind carries smoke from {SOURCE} towards {HOME}.\n\nFrom next quadrum, soot will settle on your land and pollute the ground on that side, to the {SIDE}, a little more each quadrum for as long as the work goes on. Your people can clean polluted ground.</PhobosIndustry_SmokeComingText>
+  <PhobosIndustry_SmokeNear>Smoke near home</PhobosIndustry_SmokeNear>
+  <PhobosIndustry_SmokeNearText>{PLACE} is being opened {TILES} tiles from {HOME}, to the {SIDE}.\n\nIt will smoke once it is at work. Pollution that near your home can bring noxious haze now and then.</PhobosIndustry_SmokeNearText>
+  <PhobosIndustry_NewsCleaned>{TOWN} has cleaned its ground: half the soot and metals its smoke left there are gone.</PhobosIndustry_NewsCleaned>
 </LanguageData>

@@ -89,4 +89,52 @@
       </li>
     </answers>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <!-- Smoke (0.9.0): light is the owner's; the rest and every word are the agent's [A]. -->
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_IndustryPollute</defName>
+    <label>Should halls, mines and mills pollute?</label>
+    <description>They pollute their own ground and what lies downwind, a little each quadrum. A polluted town harvests less, and may pay to clean up. With Biotech, pollution within 4 tiles of your home can bring noxious haze.</description>
+    <topic>PhobosSetupTopic_Trade</topic>
+    <order>48</order>
+    <whenAnswers>
+      <li><question>PhobosSetupQ_TradeWorldIndustry</question><answers><li>true</li></answers></li>
+    </whenAnswers>
+    <answers>
+      <li>
+        <key>off</key>
+        <label>No</label>
+        <description>None of them pollutes.</description>
+        <styles><li>gentle</li></styles>
+        <sets><li><setting>industry.pollute</setting><value>Off</value></li></sets>
+      </li>
+      <li>
+        <key>light</key>
+        <label>Light</label>
+        <description>A mine puts out as much in a quadrum as 20 toxic wastepacks.</description>
+        <styles><li>standard</li></styles>
+        <recommended>true</recommended>
+        <sets><li><setting>industry.pollute</setting><value>Light</value></li></sets>
+      </li>
+      <li>
+        <key>machines</key>
+        <label>As the game's machines</label>
+        <description>Four times that. Factory towns can lose much of their harvest.</description>
+        <styles><li>harsh</li></styles>
+        <sets><li><setting>industry.pollute</setting><value>Machines</value></li></sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_IndustrySmokeWarns</defName>
+    <label>Should a letter warn you before smoke reaches your home?</label>
+    <description>One comes a quadrum before smoke first falls on your home's own ground, and one when a place that smokes is founded within 4 tiles of it. It needs Biotech.</description>
+    <topic>PhobosSetupTopic_Trade</topic>
+    <order>49</order>
+    <whenAnswers>
+      <li><question>PhobosSetupQ_IndustryPollute</question><answers><li>light</li><li>machines</li></answers></li>
+    </whenAnswers>
+    <setting>industry.smokeWarns</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 </Defs>

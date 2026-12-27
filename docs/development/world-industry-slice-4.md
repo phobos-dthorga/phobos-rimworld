@@ -7,7 +7,8 @@ Framework 0.867.0; [what it settled](#what-piece-2-settled)), without their pict
 [what it settled](#what-piece-4-settled)), **and piece 5, what a place gives** (Industry 0.6.0, Framework 0.907.0, Signals and Society
 0.560.0; [what it settled](#what-piece-5-settled)), **and piece 6, running down and abandoning** (Industry 0.7.0, Framework 0.909.0, Signals and Society
 0.561.0; [what it settled](#what-piece-6-settled)), **and piece 7, surveys** (Industry 0.8.0, Framework 0.911.0, Signals and Society 0.562.0;
-[what it settled](#what-piece-7-settled)). **Until a kind has its picture, a place's mark draws nothing.** It plans slice 4 of
+[what it settled](#what-piece-7-settled)), **and piece 8, smoke and the clean-up** (Industry 0.9.0, Framework 0.912.0;
+[what it settled](#what-piece-8-settled)). **Until a kind has its picture, a place's mark draws nothing.** It plans slice 4 of
 [world industry](world-industry.md#slices-proposed-a), **"Places"**: mines, farms, mills and salvage yards as places on the world map, and
 smoke (IN24, IN28 to IN32, IN42 to IN45). Planned 18 Dec 2026, when [the owner answered its six cards](#the-owners-answers-18-dec-2026);
 **checked against the built code on 23 Dec 2026**, which changed ten things
@@ -469,6 +470,34 @@ Built 27 Dec 2026, Industry 0.8.0, Framework 0.911.0 and Signals and Society 0.5
   Biotech. The harvest reads it either way.
 - **A clean-up is a choice** (IN45): a town whose harvest has fallen by a tenth to its tile's pollution may choose `CleanUp` [A: the figure],
   paid from its purse, taking a year, lowering its tile's figure by half. Told as any choice is.
+
+#### What piece 8 settled
+
+Built 27 Dec 2026, Industry 0.9.0 and Framework 0.912.0: `Smoke.cs`, and the Framework's `SmokeBook`. Each is the agent's [A], for the owner to revise.
+
+| Question | What was built |
+| --- | --- |
+| **How much smoke for how much work** | A place by what it gave of what it could; a hall by how its inputs were met. A place shut, or a hall with nothing to work with, is clean |
+| **When** | Once a quadrum each, in the hour its number falls in, so the world's smoke is spread over the quadrum and nothing waits in a save |
+| **As the game's machines** | Four times light: 80 wastepacks a quadrum from a mine at full work, where light is 20 (a wastepack is 0.0005 of a tile [C]) |
+| **On your own map** | The game's `PolluteWorldAtTile` is **not** used after all: it dirties a map's whole figure again in new cells at each call [C, `PolluteMapToPercent`], so small smoke would have grown out of hand. Ours pollutes only what is added, inward from the edge facing the source, and keeps no figure of it: what is on your map is yours to clean |
+| **Without Biotech** | Your tile is treated as any other, with no letter: no map shows pollution then |
+| **The letters** | One for each source and home, a quadrum ahead. A second kind when a place that smokes is founded within 4 tiles. Both under one setting |
+| **A clean-up** | 400 silver and a year, at a town's ordinary pace. It scores how many times over a tenth of the harvest is lost, so it goes before a new hall or place, and before enlarging one at twice that |
+| **Ground that takes none** | Sea, and a biome that allows no pollution: what blows there is gone |
+
+**The replay** (the owner's 21 years, 469 towns, a town's own halls on its own tile only; the harvest lost is reported, not taken from its output):
+
+| Setting | Year | Half the towns lose at most | Nine in ten | The worst | Lose a tenth or more | Clean-ups by year 21 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Light | 5 | 0.5 in 100 | 0.9 | 1.2 | 0 | |
+| Light | 10 | 1.3 | 2.8 | 4.1 | 0 | |
+| Light | 20 | 1.8 | 5.9 | 10.8 | 2 | 1 |
+| As the game's machines | 10 | 5.1 | 10.6 | 16.5 | 59 | |
+| As the game's machines | 20 | 6.9 | 12.1 | 27.1 | 111 | 395 |
+
+So light is light, as the owner asked, and a clean-up is an old factory city's affair; the harsher setting makes it a regular part of the world. Metals are
+under 1 in 100 of it: few towns run a foundry.
 
 ### 9. Wasters' salvage and caravans at a place (IN44)
 

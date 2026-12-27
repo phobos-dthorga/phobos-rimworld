@@ -4,6 +4,17 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.912.0] - 2026-12-27 - Draft
+
+Where smoke goes, for D'thorga Industry: slice wi-s4.8 (docs/development/world-industry-slice-4.md, piece 8). The figures are agent-authored. No setting is
+added, removed or given a new default.
+
+### For modders
+
+- **GroundSheets.WindFrom**: the bearing the wind mostly blows from at a world tile, with no ground sheet worked out for asking.
+- **IndustryPlaceRule** gains Fade, Fall, OnTile, HarvestLost and Together, and **SmokeBook** keeps smoke as one line in a save.
+- **A kind of hall's figures have Smoke and MetalsShare.** **EconomyRule.LostToPollution** names what a wholly polluted tile loses of its harvest.
+
 ## [0.911.0] - 2026-12-27 - Draft
 
 Surveys of the ground, for D'thorga Industry: slice wi-s4.7 (docs/development/world-industry-slice-4.md, piece 7). The words are agent-authored. No setting is

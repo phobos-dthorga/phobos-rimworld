@@ -45,6 +45,9 @@ public sealed class GameComponent_PhobosHalls : GameComponent
     /// <summary>Every hall standing, by its town's ID and its kind.</summary>
     public IEnumerable<(int Town, string Kind)> All => halls.SelectMany(static pair => pair.Value.Select(hall => (pair.Key, hall.State.Kind)));
 
+    /// <summary>The IDs of the towns with a hall.</summary>
+    public IReadOnlyCollection<int> Towns => halls.Keys;
+
     /// <summary>A town's hall of a kind, or null.</summary>
     public TownHall? Of(int town, string kind) => halls.TryGetValue(town, out List<TownHall>? had) ? had.Find(hall => hall.State.Kind == kind) : null;
 

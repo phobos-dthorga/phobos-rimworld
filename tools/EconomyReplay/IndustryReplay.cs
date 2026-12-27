@@ -80,7 +80,7 @@ sealed class IndustryReplay
     /// <summary>Each figure by its name as set: the object holding it, and its field.</summary>
     IEnumerable<(string Name, object Owner, FieldInfo Field)> Fields() =>
         Of(town).Concat(Of(deals)).Concat(Of(deals.carriage)).Concat(Of(deals.manifest)).Concat(Of(switches)).Concat(Of(halls.Figures)).Concat(Of(halls.Play))
-        .Concat(Of(halls.Places.Figures, "places.")).Concat(Of(halls.Places.Play, "places."));
+        .Concat(Of(halls.Places.Figures, "places.")).Concat(Of(halls.Places.Play, "places.")).Concat(Of(halls.Smoke.Play, "smoke."));
 
     static IEnumerable<(string, object, FieldInfo)> Of(object owner, string part = "") => owner.GetType().GetFields(BindingFlags.Public | BindingFlags.Instance)
         .Where(static f => f.FieldType == typeof(double) || f.FieldType == typeof(int)).OrderBy(static f => f.MetadataToken)

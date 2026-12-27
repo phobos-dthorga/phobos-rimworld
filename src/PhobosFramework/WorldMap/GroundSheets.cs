@@ -73,6 +73,12 @@ public static class GroundSheets
         GroundSheetRule.Rough(quick, PhobosGroundSheetDef.Features, PlanetsmithClimate.Quick(tile.tileId, surface.TilesCount, planetsmith.Value), into);
     }
 
+    /// <summary>
+    /// The bearing the wind mostly blows from at a tile, degrees clockwise from north (Framework 0.912.0): the sheet's own answer, by the same two layers, with
+    /// no sheet worked out for asking. Planetsmith's where it has one; else the belt of the tile's latitude.
+    /// </summary>
+    public static double WindFrom(PlanetTile tile) => Known(tile)?.WindFrom.Value ?? PlanetsmithClimate.WindAt(tile) ?? PrevailingWindRule.PrevailingFrom(Find.WorldGrid.LongLatOf(tile).y);
+
     /// <summary>A tile's ground sheet; null in orbit, in space, or where the tile has no biome.</summary>
     public static GroundSheet? Of(PlanetTile tile)
     {

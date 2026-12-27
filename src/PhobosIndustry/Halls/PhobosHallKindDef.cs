@@ -33,6 +33,10 @@ public class PhobosHallKindDef : Def
     public List<int> cost = new();
     /// <summary>The share of its goods' worth its work adds; 0 for what the recipes of its family say.</summary>
     public float workShare;
+    /// <summary>The part of a tile's pollution it puts out in a quadrum of full work, small, medium and large (0.9.0); none given: it is clean.</summary>
+    public List<float> smoke = new();
+    /// <summary>The share of its smoke that is metals, which stay in the soil until somebody pays to clean it.</summary>
+    public float metalsShare;
     /// <summary>What it is made from; empty for what the recipes of its family say.</summary>
     public List<HallInput> inputs = new();
 
@@ -69,6 +73,7 @@ public class PhobosHallKindDef : Def
     {
         Key = defName, Family = family!.defName, LeastPlace = (int)leastPlace, LeastTech = (int)leastTech,
         Goods = goods.Select(static g => (double)g).ToArray(), Cost = cost.ToArray(),
+        Smoke = smoke.Select(static s => (double)s).ToArray(), MetalsShare = metalsShare,
         Row = HallRule.RowOf(family.defName, GoodsFamilies.InputsOf(family.defName), workShare,
             inputs.Where(static i => i.family != null).GroupBy(static i => i.family!.defName).ToDictionary(static g => g.Key, static g => (double)g.Sum(static i => i.share))),
     };
@@ -80,6 +85,8 @@ public class PhobosHallKindDef : Def
         int sizes = Enum.GetValues(typeof(HallSize)).Length;
         if (goods.Count != sizes || goods.Any(static g => g <= 0f)) yield return "goods needs " + sizes + " figures above 0, one for each size";
         if (cost.Count != sizes || cost.Any(static c => c < 0)) yield return "cost needs " + sizes + " figures of 0 or more, one for each size";
+        if (smoke.Count != 0 && smoke.Count != sizes || smoke.Any(static s => s is < 0f or > 1f)) yield return "smoke needs " + sizes + " figures from 0 to 1, one for each size, or none";
+        if (metalsShare is < 0f or > 1f) yield return "metalsShare " + metalsShare + " is not a share from 0 to 1";
         if (workShare is < 0f or >= 1f) yield return "workShare " + workShare + " is not a share from 0 to below 1";
         foreach (HallInput input in inputs)
         {

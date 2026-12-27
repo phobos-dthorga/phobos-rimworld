@@ -19,6 +19,8 @@ sealed class HallsReplay
     public readonly Playing Play = new();
     /// <summary>The towns' other choice (Framework 0.875.0): a place on their own land, from the same purse, one work at a time.</summary>
     public readonly PlacesReplay Places = new();
+    /// <summary>What the towns' halls leave on their own ground, and the clean-ups they pay for (Framework 0.912.0).</summary>
+    public readonly SmokeReplay Smoke = new();
 
     /// <summary>What a player's setting and the choices' Defs say: no halls (0) or halls, the pace, the line a build must clear, and the stages' days.</summary>
     public sealed class Playing
@@ -82,6 +84,7 @@ sealed class HallsReplay
                 Goods = k["goods"]!.AsArray().Select(static v => v!.GetValue<double>()).ToArray(), Cost = k["cost"]!.AsArray().Select(static v => v!.GetValue<int>()).ToArray(),
                 Row = HallRule.RowOf(family, new GoodsInputRow { Family = family, Shares = Shares("measuredInputs"), WorkShare = (double?)k["measuredWork"] ?? 0 },
                     (double?)k["work"] ?? 0, Shares("inputs")),
+                Smoke = (k["smoke"]?.AsArray() ?? new JsonArray()).Select(static v => v!.GetValue<double>()).ToArray(), MetalsShare = (double?)k["metalsShare"] ?? 0,
             };
             for (int i = 0; i < kind.Goods.Length; i++) kind.Goods[i] *= Play.goodsScale;
             for (int i = 0; i < kind.Cost.Length; i++) kind.Cost[i] = (int)(kind.Cost[i] * Play.costScale);
@@ -112,6 +115,7 @@ sealed class HallsReplay
                 open++;
             }
             else if (town.Work == "grow" && hall != null) { hall.Size++; larger++; }
+            else if (town.Work == "clean") Smoke.Cleaned(town.Kind, Places.Figures);
             else if (town.Work == "place") Places.Finished(town.Kind);
             else if (town.Work == "close" && hall != null) { town.Halls.Remove(hall); Count(closings, town.Why + ": " + (town.Why == HallClosing.Inputs ? hall.Lacks : hall.Kind)); shut++; }
             town.Work = "";
@@ -140,7 +144,11 @@ sealed class HallsReplay
         {
             IndustryTownSums sum = world.Sums[town.Key];
             output += sum.Output;
-            if (sum.Halls == null) continue;
+            if (sum.Halls == null)
+            {
+                Smoke.Fall(town.Key, Array.Empty<(double, double, double)>(), Places.Figures);
+                continue;
+            }
             TownHalls had = Of(town.Key);
             for (int i = 0; i < sum.Halls.Runs.Count && i < had.Halls.Count; i++)
             {
@@ -150,6 +158,7 @@ sealed class HallsReplay
                 runs++;
             }
             work += sum.Halls.Work;
+            Smoke.Fall(town.Key, had.Halls.Select(h => (byKey[h.Kind].SmokeAt(h.Size), h.LastMet ?? 0.0, byKey[h.Kind].MetalsShare)), Places.Figures);
             if (sum.Output > 0) mostShare = Math.Max(mostShare, sum.Halls.Work / sum.Output);
         }
         standing.Add(runs);
@@ -179,6 +188,14 @@ sealed class HallsReplay
                 if (!InitiativeRule.MayStart(false, had.LastStart, look, leastGap)) continue;
                 if (Play.spread != 0 && had.LastStart < 0 && look < InitiativeRule.FirstStart(id, firstDay, leastGap)) continue;
                 int grow = HallRule.Grow(had.Halls, Figures);
+                // It scores how many times over it is worth it, and growing scores 2 (HallChoiceWorkers.cs): the higher goes first.
+                double times = Smoke.Times(town.Key, Places.Figures);
+                if (times >= (grow >= 0 ? 2.0 : 1.0) && had.Purse >= Smoke.Play.cost)
+                {
+                    Start(had, "clean", town.Key, look + Smoke.Play.days, Smoke.Play.cost);
+                    had.LastStart = look;
+                    continue;
+                }
                 if (grow >= 0)
                 {
                     int more = byKey[had.Halls[grow].Kind].CostAt(had.Halls[grow].Size + 1);
@@ -205,6 +222,7 @@ sealed class HallsReplay
             }
         }
         Places.End(period);
+        Smoke.End(period);
         tooPoor.Add(poor);
     }
 
@@ -235,6 +253,7 @@ sealed class HallsReplay
             ["towns"] = p.Value.Towns, ["inputs"] = Math.Round(p.Value.Inputs / p.Value.Towns, 3), ["market"] = Math.Round(p.Value.Market / p.Value.Towns, 3),
             ["clears"] = p.Value.Clears,
         }))),
+        ["smoke"] = Smoke.Summary(),
         ["neverFed"] = towns.Values.SelectMany(static t => t.Halls).Count(static h => h.Met.Count >= HallState.Kept && h.Met.All(static m => m < 0.05)),
     };
 }

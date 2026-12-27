@@ -258,6 +258,7 @@ public sealed class GameComponent_PhobosIndustryPlaces : GameComponent
         Add(place);
         Mark(place);
         Redraw();
+        GameComponent_PhobosSmoke.Founded(place, tile);
         if (Seen.Wants("industry.place-founded", null, how))
             Seen.Note("industry.place-founded", null, PlaceWords.Name(place) + (why.Length > 0 ? ": " + why : ""), how, new[]
             {

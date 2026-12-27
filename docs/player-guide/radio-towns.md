@@ -329,6 +329,8 @@ With **D'thorga Industry**, a town may also open a place on its own land, where 
   left stands abandoned for a year.
 - **To know what ground holds, survey it.** Stop a caravan there and press **Survey the ground**: a day, and somebody with Mining 6 or more. A flight with such
   a person aboard surveys what it passes over, and so does a recon satellite's close look.
+- **Halls, mines, mills and yards smoke**, and pollute their own ground and what lies downwind. A polluted town harvests less, and may pay to clean up. With
+  Biotech a letter warns you a quadrum before smoke first falls on your home's ground. How much is a setting, **Halls and places pollute**.
 - **They have no pictures on the world map yet.**
 
 ## When a trader calls ahead

@@ -71,6 +71,21 @@ public static class PlanetsmithClimate
         }
     }
 
+    /// <summary>Its prevailing wind at a surface tile as a bearing it blows from; null without it (Framework 0.912.0).</summary>
+    public static double? WindAt(PlanetTile tile)
+    {
+        if (!Valid || Find.WorldGrid?.Surface is not { } surface || tile.Layer != surface) return null;
+        try
+        {
+            return WindFrom(tile);
+        }
+        catch (Exception e)
+        {
+            Logger.WarnOnce("Planetsmith's wind could not be read, so the wind goes by latitude: " + e.Message);
+            return null;
+        }
+    }
+
     /// <summary>One of its tables' figure for a tile, or null when the table is missing, the wrong length, or not a number there.</summary>
     static double? Figure(string table, int id, int count)
     {

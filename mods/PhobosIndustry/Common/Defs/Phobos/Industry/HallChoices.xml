@@ -44,4 +44,16 @@
       <li><key>winds</key><label>winding down</label><days>5</days></li>
     </stages>
   </Phobos.Framework.Initiatives.PhobosInitiativeDef>
+  <!-- A town cleans the ground its smoke spoiled (0.9.0; docs/development/world-industry-slice-4.md, piece 8). It scores how many times over it has lost the
+       harvest that makes one worth it (cleanUpAt in PlaceKinds.xml), so at that figure it comes before anything a town might build or open. -->
+  <Phobos.Framework.Initiatives.PhobosInitiativeDef>
+    <defName>PhobosPlaceChoice_CleanUp</defName>
+    <label>clean its ground</label>
+    <workerClass>Phobos.Industry.Places.CleanUpWorker</workerClass>
+    <line>1</line>
+    <cost>400</cost>
+    <stages>
+      <li><key>cleans</key><label>cleaning</label><days>60</days></li>
+    </stages>
+  </Phobos.Framework.Initiatives.PhobosInitiativeDef>
 </Defs>

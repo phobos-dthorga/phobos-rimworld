@@ -27,10 +27,14 @@
       <!-- What a place still gives in the last year of its ground, and how many quadrums before its end its town is warned. -->
       <lastYear>0.75</lastYear>
       <warnQuadrums>4</warnQuadrums>
-      <!-- The share of its smoke that stays on its own tile, the soot gone each quadrum, and what a clean-up takes. -->
+      <!-- The share of its smoke that stays on its own tile, the soot gone each quadrum, and what a clean-up takes (0.9.0). A town thinks of a clean-up once
+           our smoke on its tile costs it cleanUpAt of its harvest. With the setting at As the game's machines, halls and places give smokeAsMachines times
+           their smoke. -->
       <smokeStays>0.5</smokeStays>
       <sootFades>0.05</sootFades>
       <cleanUpTakes>0.5</cleanUpTakes>
+      <cleanUpAt>0.1</cleanUpAt>
+      <smokeAsMachines>4</smokeAsMachines>
       <!-- How thick trees and grazing must stand, in the game's plant density, for a full share of Forest and of Grassland. -->
       <fullForest>0.1</fullForest>
       <fullGrazing>0.6</fullGrazing>

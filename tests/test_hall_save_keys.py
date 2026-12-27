@@ -20,7 +20,9 @@ KINDS = {'PhobosHall_' + name for name in (
     'Apothecary', 'Armoury', 'Gunsmith', 'MachineShop', 'EngineeringWorks', 'ComponentWorks', 'ProstheticsWorkshop')}
 CHOICES = {'PhobosHallChoice_Build': ['plans', 'builds'], 'PhobosHallChoice_Grow': ['builds'], 'PhobosHallChoice_Close': ['winds'],
            # Industry 0.7.0: a place's closing stands with a hall's.
-           'PhobosPlaceChoice_Close': ['winds']}
+           'PhobosPlaceChoice_Close': ['winds'],
+           # Industry 0.9.0: a town cleans the ground its smoke spoiled.
+           'PhobosPlaceChoice_CleanUp': ['cleans']}
 
 
 class HallSaveKeys(unittest.TestCase):

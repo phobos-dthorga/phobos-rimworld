@@ -188,16 +188,19 @@ public static class EconomyRule
         return 1f;
     }
 
+    /// <summary>The share of its harvest a wholly polluted tile loses.</summary>
+    public const float LostToPollution = 0.5f;
+
     /// <summary>
     /// The quadrum's harvest share: growth in the temperatures the tile really had, against growth on its ordinary seasonal curve, less by world-wide
-    /// blights (a factor, 1 for none) and the tile's pollution (0 to 1, halving at the worst). A tile with too short a growing season in an ordinary
+    /// blights (a factor, 1 for none) and the tile's pollution (0 to 1, costing <see cref="LostToPollution"/> at the worst). A tile with too short a growing season in an ordinary
     /// quadrum (<see cref="EconomyFigures.growingDaysLeast"/>, by the share of the quadrum's days measured) has no harvest to fail or to flatter: 1.
     /// </summary>
     public static float HarvestShare(double realGrowth, double ordinaryGrowth, int days, float blight, float pollution, EconomyFigures f)
     {
         double least = Math.Max(0f, f.growingDaysLeast) * Math.Clamp(days, 0, QuadrumDays) / QuadrumDays;
         float share = ordinaryGrowth <= 0.0 || ordinaryGrowth < least ? 1f : (float)(realGrowth / ordinaryGrowth);
-        share *= Math.Clamp(float.IsNaN(blight) ? 1f : blight, 0f, 1f) * (1f - 0.5f * Math.Clamp(float.IsNaN(pollution) ? 0f : pollution, 0f, 1f));
+        share *= Math.Clamp(float.IsNaN(blight) ? 1f : blight, 0f, 1f) * (1f - LostToPollution * Math.Clamp(float.IsNaN(pollution) ? 0f : pollution, 0f, 1f));
         return Math.Clamp(share, f.harvestLeast, f.harvestMost);
     }
 

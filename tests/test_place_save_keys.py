@@ -104,6 +104,19 @@ class PlaceSaveKeys(unittest.TestCase):
         self.assertEqual(2, book.count('GoByTheLand()'))
         self.assertIn('Territory.WorkedOut += static () => GameComponent_PhobosIndustryPlaces.Current?.GoByTheLand();', book)
 
+    def test_smoke_keeps_its_keys_and_its_line(self):
+        text = (BOOK.parent / 'Smoke.cs').read_text(encoding='utf-8')
+        self.assertRegex(text, r'public sealed class GameComponent_PhobosSmoke\s*:\s*GameComponent\b')
+        self.assertEqual({'PhobosIndustrySmoke_Tiles', 'PhobosIndustrySmoke_Warned'}, set(LOOK.findall(text)))
+        # The line's own form is held by the rules' tests (ASavesLineOfSmokeReadsBack). The game's own pollution call grows a map's by its whole figure
+        # each time, and floods on from a full tile, so ours never uses it.
+        self.assertNotRegex(text, r'\b(?:PolluteWorldAtTile|PolluteMapToPercent)\s*\(')
+        settings = SETTINGS.read_text(encoding='utf-8')
+        self.assertRegex(settings, r'Look\(ref pollute, "PhobosIndustry_Pollute", SmokeLevel\.Light\)')
+        self.assertRegex(settings, r'Look\(ref smokeWarns, "PhobosIndustry_SmokeWarns", true\)')
+        level = re.search(r'public enum SmokeLevel\s*\{(.*?)\n\}', settings, re.S).group(1)
+        self.assertEqual(['Off', 'Light', 'Machines'], re.findall(r'(?m)^\s*(\w+),', level))
+
     def test_the_cap_setting_keeps_its_key_and_its_default(self):
         text = SETTINGS.read_text(encoding='utf-8')
         self.assertIn('PhobosIndustry_PlacesOnMap', LOOK.findall(text))

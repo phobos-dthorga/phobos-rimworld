@@ -27,12 +27,17 @@ public sealed class HallKindFigures
     public int[] Cost = { 0, 0, 0 };
     /// <summary>What it is made from and what its work adds: the kind's own where its Def gives one, else its family's row of the input table.</summary>
     public GoodsInputRow? Row;
+    /// <summary>The part of a tile's pollution it puts out in a quadrum of full work, by <see cref="HallSize"/> (Framework 0.912.0); none given, none.</summary>
+    public double[] Smoke = Array.Empty<double>();
+    /// <summary>The share of its smoke that is metals, which never fade: a tenth for a foundry (the owner, card wi4-smoke-fades).</summary>
+    public double MetalsShare;
 
     /// <summary>Whether it can work at all: its goods must be worth more than what they are made from.</summary>
     public bool CanWork => Row is { WorkShare: > 0.0 };
 
     public double GoodsAt(HallSize size) => At(Goods, size);
     public int CostAt(HallSize size) => At(Cost, size);
+    public double SmokeAt(HallSize size) => At(Smoke, size);
 
     static T At<T>(T[] values, HallSize size) => values.Length == 0 ? default! : values[Math.Clamp((int)size, 0, values.Length - 1)];
 }

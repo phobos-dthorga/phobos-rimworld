@@ -4,6 +4,36 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-27 - Draft
+
+Halls and places smoke, and the wind carries it (slice wi-s4.8; docs/development/world-industry-slice-4.md, piece 8), on the owner's go of 23 Dec 2026 and
+their words: light, downwind, and the soot fades while the metals stay (IN42, IN43, IN45, card wi4-smoke-fades). Every text and other figure here is
+agent-authored, held for the owner's review. **Two settings are new: Halls and places pollute (Light), and Smoke warns before reaching your home (On).** Needs
+D'thorga Framework 0.912.0 and D'thorga Signals and Society 0.562.0.
+
+### Added
+
+- **Towns' halls, mines, mills and salvage yards smoke.** They pollute their own ground and what lies downwind, a little each quadrum, by how hard they
+  worked. Farms do not. A polluted town harvests less, so a factory town can starve itself.
+- **Soot fades over years, and metals stay.** A tenth of what metal mines and foundries put out is metals, which lie in the soil until somebody pays to
+  clean it.
+- **A town may clean its ground** once smoke costs it a tenth of its harvest. It takes a year and 400 silver, and half of the soot and metals go.
+- **A letter comes a quadrum before smoke first falls on your home's ground**, and says whose it is and from which side. With Biotech, that side of
+  your map is then polluted a little more each quadrum.
+- **A letter when a mine, mill or yard is founded within 4 tiles of your home**, for pollution that near can bring noxious haze with Biotech.
+- **A town's Industry page says what smoke costs its harvest.**
+- **Two settings, under Smoke**: Halls and places pollute (Off, Light, or As the game's machines; Light), and Smoke warns before reaching your home (On).
+  The setup wizard asks both.
+
+### Save compatibility
+
+- Safe to update mid-game. How much smoke lies on each tile is saved. Removing this mod leaves the pollution on the world map, as the game's own.
+
+### For modders
+
+- **A PhobosHallKindDef has smoke**, a figure for each size, and metalsShare. A kind that gives none is clean.
+- **The rules Def for places has new figures**: cleanUpAt and smokeAsMachines.
+
 ## [0.8.0] - 2026-12-27 - Draft
 
 You can survey the ground of the world map (slice wi-s4.7; docs/development/world-industry-slice-4.md, piece 7), on the owner's go of 23 Dec 2026 and their

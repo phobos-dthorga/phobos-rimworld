@@ -6,6 +6,16 @@ using Verse;
 
 namespace Phobos.Industry;
 
+/// <summary>How much halls and places smoke (the setting "Halls and places pollute"). Saved by name: never rename one.</summary>
+public enum SmokeLevel
+{
+    Off,
+    /// <summary>The owner's: light, as the kinds' Defs give it.</summary>
+    Light,
+    /// <summary>Several times that (<see cref="IndustryPlaceFigures.smokeAsMachines"/>), about what the game's own waste does.</summary>
+    Machines,
+}
+
 /// <summary>D'thorga Industry's player preferences (0.2.0; docs/development/world-industry-slice-3.md, "Settings"). Saved keys are stable: never rename.</summary>
 public class IndustrySettings : ModSettings
 {
@@ -24,12 +34,20 @@ public class IndustrySettings : ModSettings
     /// </summary>
     public int placesOnMap = 40;
 
+    /// <summary>"Halls and places pollute" (0.9.0; the owner: light). Off, no more is made, and what there is still fades.</summary>
+    public SmokeLevel pollute = SmokeLevel.Light;
+
+    /// <summary>"Smoke warns before reaching your home" (0.9.0): a letter a quadrum before smoke first falls on a home of the colony's.</summary>
+    public bool smokeWarns = true;
+
     public override void ExposeData()
     {
         base.ExposeData();
         Scribe_Values.Look(ref townsBuildHalls, "PhobosIndustry_TownsBuildHalls", true);
         Scribe_Values.Look(ref howBusy, "PhobosIndustry_HowBusy", InitiativePaceKind.Ordinary);
         Scribe_Values.Look(ref placesOnMap, "PhobosIndustry_PlacesOnMap", 40);
+        Scribe_Values.Look(ref pollute, "PhobosIndustry_Pollute", SmokeLevel.Light);
+        Scribe_Values.Look(ref smokeWarns, "PhobosIndustry_SmokeWarns", true);
     }
 }
 
@@ -43,7 +61,7 @@ public class IndustryMod : SettingsBookMod
     public const string PackageId = "PhobosDthorga.Industry";
     /// <summary>The Harmony ID is the packageId; never change it once the mod is published. Nothing is patched yet.</summary>
     public const string HarmonyId = PackageId;
-    public const string ModVersion = "0.8.0";
+    public const string ModVersion = "0.9.0";
     public const string LogPrefix = "[D'thorga Industry]";
 
     public static readonly Phobos.Logging.PhobosLog Logger = Framework.Logging.Logs.For("D'thorga Industry");
@@ -54,6 +72,8 @@ public class IndustryMod : SettingsBookMod
     protected override SettingsBook Book => SettingsPages;
 
     static readonly InitiativePaceKind[] Paces = { InitiativePaceKind.Off, InitiativePaceKind.Slow, InitiativePaceKind.Ordinary, InitiativePaceKind.Busy };
+
+    static readonly SmokeLevel[] SmokeLevels = { SmokeLevel.Off, SmokeLevel.Light, SmokeLevel.Machines };
 
     /// <summary>The round figures offered for "Places on the world map": as buttons under its slider, and as the setup wizard's answers with none and the most.</summary>
     static readonly int[] PlacesButtons = { 20, 40, 80 };
@@ -73,7 +93,11 @@ public class IndustryMod : SettingsBookMod
         SetupSettings.Choice("industry.placesOnMap", this, () => "PhobosIndustry_SettingPlacesOnMapName".Translate(),
             () => "PhobosIndustry_SettingPlacesOnMapDesc".Translate(), () => Settings.placesOnMap, x => Settings.placesOnMap = x, Defaults.placesOnMap,
             PlacesAnswers, x => x.ToString());
-        LongEventHandler.ExecuteWhenFinished(() => new LoadReport(LogPrefix, ModVersion).On("halls in towns").On("places on the world map").On("ground surveys").Log());
+        SetupSettings.Choice("industry.pollute", this, () => "PhobosIndustry_SettingPollute".Translate(), () => "PhobosIndustry_SettingPolluteDesc".Translate(),
+            () => Settings.pollute, x => Settings.pollute = x, SmokeLevel.Light, SmokeLevels, x => ("PhobosIndustry_Pollute" + x).Translate());
+        SetupSettings.Tick("industry.smokeWarns", this, () => "PhobosIndustry_SettingSmokeWarns".Translate(), () => "PhobosIndustry_SettingSmokeWarnsDesc".Translate(),
+            () => Settings.smokeWarns, x => Settings.smokeWarns = x, true);
+        LongEventHandler.ExecuteWhenFinished(() => new LoadReport(LogPrefix, ModVersion).On("halls in towns").On("places on the world map").On("ground surveys").On("smoke").Log());
     }
 
     static void DrawGeneral(SettingsList list)
@@ -87,9 +111,15 @@ public class IndustryMod : SettingsBookMod
         string tip = "PhobosIndustry_SettingPlacesOnMapDesc".Translate();
         list.SliderInt("PhobosIndustry_SettingPlacesOnMap".Translate(s.placesOnMap.Named("COUNT")), ref s.placesOnMap, Defaults.placesOnMap, 0, IndustrySettings.PlacesMost, tip);
         // Round figures as buttons, beside the slider (the owner's preference for buttons and round values).
-        if (list.CustomRow("PhobosIndustry_SettingPlacesOnMapName".Translate(), tip, false, 30f) is not { } row) return;
-        float width = (row.width - 8f * (PlacesButtons.Length - 1)) / PlacesButtons.Length;
-        for (int i = 0; i < PlacesButtons.Length; i++)
-            if (Widgets.ButtonText(new UnityEngine.Rect(row.x + i * (width + 8f), row.y, width, row.height), PlacesButtons[i].ToString())) s.placesOnMap = PlacesButtons[i];
+        if (list.CustomRow("PhobosIndustry_SettingPlacesOnMapName".Translate(), tip, false, 30f) is { } row)
+        {
+            float width = (row.width - 8f * (PlacesButtons.Length - 1)) / PlacesButtons.Length;
+            for (int i = 0; i < PlacesButtons.Length; i++)
+                if (Widgets.ButtonText(new UnityEngine.Rect(row.x + i * (width + 8f), row.y, width, row.height), PlacesButtons[i].ToString())) s.placesOnMap = PlacesButtons[i];
+        }
+        list.Section("PhobosIndustry_SectionSmoke".Translate());
+        list.Radio("PhobosIndustry_SettingPollute".Translate(), ref s.pollute, SmokeLevel.Light, SmokeLevels,
+            x => ("PhobosIndustry_Pollute" + x).Translate(), x => ("PhobosIndustry_Pollute" + x + "Desc").Translate(), "PhobosIndustry_SettingPolluteDesc".Translate());
+        list.Check("PhobosIndustry_SettingSmokeWarns".Translate(), ref s.smokeWarns, true, "PhobosIndustry_SettingSmokeWarnsDesc".Translate());
     }
 }

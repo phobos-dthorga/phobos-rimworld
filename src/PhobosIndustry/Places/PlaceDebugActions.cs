@@ -137,6 +137,36 @@ public static class PlaceDebugActions
         Log.Message(IndustryMod.LogPrefix + (done ? $" Tile {tile} is surveyed." : " Nothing surveyed: select a land tile that is not surveyed yet."));
     }
 
+    static bool At(PlanetTile tile, SmokeSource source) => tile.Valid && source.Tile == tile;
+
+    /// <summary>What the work on the selected tile puts out, a quadrum of it at once, through the call each quadrum makes.</summary>
+    [DebugAction(DebugCategory.Name, "Industry: a quadrum's smoke from here", allowedGameStates = AllowedGameStates.Playing)]
+    public static void SmokeHere()
+    {
+        PlanetTile tile = Selected();
+        SmokeSource source = GameComponent_PhobosSmoke.Sources(static _ => true).FirstOrDefault(each => At(tile, each));
+        if (source.Key == null || GameComponent_PhobosSmoke.Current is not { } smoke || GameComponent_PhobosSmoke.Level <= 0.0)
+        {
+            Log.Message(IndustryMod.LogPrefix + (GameComponent_PhobosSmoke.Level <= 0.0 ? " The setting Halls and places pollute is off."
+                : " Nothing smokes there: select a town with halls, or a place at work, once a quadrum has gone by for it."));
+            return;
+        }
+        smoke.Fall(source);
+        Log.Message($"{IndustryMod.LogPrefix} {source.Name}: {source.Smoke * GameComponent_PhobosSmoke.Level:0.0000} of a tile's pollution, {source.MetalsShare:P0} of it metals, wind from "
+            + $"{GroundSheets.WindFrom(tile):0}°. The tile is {Find.WorldGrid[tile].pollution:P2} polluted, {smoke.On(tile).All:P2} of it ours, costing {IndustryPlaceRule.HarvestLost(smoke.On(tile)):P1} of its harvest.");
+    }
+
+    [DebugAction(DebugCategory.Name, "Industry: list smoke", allowedGameStates = AllowedGameStates.Playing)]
+    public static void ListSmoke()
+    {
+        if (GameComponent_PhobosSmoke.Current is not { } smoke) return;
+        var text = new StringBuilder();
+        text.AppendLine($"{IndustryMod.LogPrefix} Our smoke lies on {smoke.All.Count} tiles; {GameComponent_PhobosSmoke.Sources(static _ => true).Count()} towns and places smoke now. The most, soot and metals:");
+        foreach (KeyValuePair<int, PlaceSmoke> one in smoke.All.OrderByDescending(static one => one.Value.All).Take(20))
+            text.AppendLine($"  tile {one.Key}: {one.Value.Soot:P2} and {one.Value.Metals:P2}");
+        Log.Message(text.ToString().TrimEnd());
+    }
+
     [DebugAction(DebugCategory.Name, "Industry: list places", allowedGameStates = AllowedGameStates.Playing)]
     public static void ListPlaces()
     {
