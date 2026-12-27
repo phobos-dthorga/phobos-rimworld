@@ -28,14 +28,18 @@ with every public field and that field's default, read from our source.
 - **Four pages for modders are generated from the code and the changelogs** on every build (28 Nov 2026), so none can fall
   behind: the extension points (public interfaces and abstract classes), what we patch (the kit's Harmony reader, as doc-tables'
   patch list), the dev actions (their [DebugAction] attributes) and the changelog lines marked for modders.
+- **`verify` keeps what DocFX read from the C#** until anything it reads changes (`metadata_key`), and builds every page either way;
+  `build` keeps nothing. What the step costs and why: docs/development/reference-site.md.
 - The work folder is emptied before each build, and only when it holds this tool's marker file, so a mistyped `--work` never
   empties anything else.
 """
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 import fnmatch
+import hashlib
 import html
 import io
 import json
@@ -46,6 +50,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -54,6 +59,7 @@ import _csharp  # noqa: E402  (comments blanked with strings kept; constants)
 
 _modkit.ensure()
 from phobos_modkit.code.scan import ATTRIBUTES, declarations  # noqa: E402
+from phobos_modkit.filepieces import fresh  # noqa: E402
 from phobos_modkit.progress import Progress  # noqa: E402
 
 CONFIG = 'config/reference-site.json'
@@ -1415,11 +1421,105 @@ class DocfxRun:
 def run_docfx(step, config_path, docfx='docfx', run=subprocess.run):
     """One DocFX step ("metadata" or "build") on the work folder's docfx.json. The two run apart so the site's own warnings (a
     broken link, a cross-reference that names nothing) are not lost among the compiler's: DocFX stops logging warnings after
-    its first thousand, and reading our source without the other mods' assemblies gives thousands."""
+    its first thousand, and reading our source without the other mods' assemblies gives thousands.
+
+    The build runs with .NET's server garbage collector: it writes thousands of pages on every core, and waits far less for memory
+    to be cleared (71 s to 43 s on the owner's PC, 28 Dec 2026, for the same site and no more memory). It gains the metadata step,
+    which works on one core, nothing."""
+    environ = {'DOTNET_gcServer': '1', **os.environ} if step == 'build' else None
     result = run([docfx, step, str(config_path)], capture_output=True, text=True, encoding='utf-8', errors='replace',
-                 cwd=str(Path(config_path).parent))
+                 cwd=str(Path(config_path).parent), env=environ)
     output = (result.stdout or '') + (result.stderr or '')
     return DocfxRun(result.returncode, output, _count(r'(\d+) warning\(s\)', output), _count(r'(\d+) error\(s\)', output))
+
+
+# What DocFX read from the C# at a run, kept until anything it reads changes: a commit that touches only a guide or a changelog
+# then builds the site without the C# being read again. The newest few are kept, since sessions share the folder.
+KEPT_PATTERN = 'metadata-*.zip'
+KEPT_COUNT = 4
+
+
+def metadata_key(root, config, docfx='docfx', run=subprocess.run, git=_git):
+    """A fingerprint of everything DocFX's metadata step answers from: its settings (the sources' folders, the reference
+    assemblies' folders, which name their versions), every C# file under those folders by content, DocFX's and the .NET SDKs'
+    versions, and the branch and remote it writes into each page's source. None when a version cannot be told."""
+    whole = hashlib.sha256()
+
+    def add(text):
+        whole.update(text.encode('utf-8') + b'\0')
+
+    add(json.dumps(config['metadata'], sort_keys=True))
+    for command in ([docfx, '--version'], ['dotnet', '--list-sdks']):
+        try:
+            result = run(command, capture_output=True, text=True, encoding='utf-8', errors='replace')
+        except OSError:
+            return None
+        if result.returncode != 0:
+            return None
+        add(result.stdout)
+    add(str(git(root, 'rev-parse', '--abbrev-ref', 'HEAD')))
+    add(str(git(root, 'config', '--get', 'remote.origin.url')))
+    for item in config['metadata']:
+        for entry in item['src']:
+            folder = Path(entry['src'])
+            for path in sorted(folder.rglob('*.cs')):
+                name = path.relative_to(folder)
+                if name.parts[0] not in SKIPPED_DIRS:      # what the project's own "exclude" leaves out, and no more
+                    add(f'{folder.as_posix()}/{name.as_posix()}')
+                    whole.update(hashlib.sha256(path.read_bytes()).digest())
+        for entry in item.get('references', []):
+            for path in sorted(Path(entry['src']).glob('*.dll')):
+                info = path.stat()
+                add(f'{path.name}|{info.st_size}|{info.st_mtime_ns}')
+    return whole.hexdigest()[:24]
+
+
+def kept_archive(kept, root, config, docfx='docfx', run=subprocess.run):
+    """Where this reading of the C# is, or would be, kept; None when nothing is to be (no folder, a gate run --fresh, no version)."""
+    key = metadata_key(root, config, docfx, run) if kept and not fresh() else None
+    return Path(kept) / f'metadata-{key}.zip' if key else None
+
+
+def take_kept(archive, api):
+    """The API pages' data an earlier run kept, unpacked into the work folder; False when it does not read (each file's checksum is
+    checked). In a process of its own: thousands of small files beside the page writer, in one Python, took five times as long."""
+    result = subprocess.run([sys.executable, '-I', '-m', 'zipfile', '-e', str(archive), str(api)], capture_output=True)
+    if result.returncode != 0:
+        shutil.rmtree(api, ignore_errors=True)
+        return False
+    os.utime(archive)                # used just now, so it is not among the oldest to go
+    return True
+
+
+def keep_metadata(archive, api):
+    """One run's API data kept for the next, under its fingerprint; only the newest few stay. A folder that cannot be written costs
+    the next run its time, never this one its answer."""
+    archive = Path(archive)
+    partial = archive.with_name(f'{archive.name}.{os.getpid()}.partial')
+    try:
+        archive.parent.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(partial, 'w', zipfile.ZIP_DEFLATED, compresslevel=1) as stored:
+            for path in sorted(Path(api).rglob('*')):
+                if path.is_file():
+                    stored.write(path, path.relative_to(api).as_posix())
+        os.replace(partial, archive)
+        for old in sorted(archive.parent.glob(KEPT_PATTERN), key=lambda p: p.stat().st_mtime_ns, reverse=True)[KEPT_COUNT:]:
+            old.unlink()
+    except OSError:
+        partial.unlink(missing_ok=True)
+
+
+def read_csharp(root, config, config_path, docfx, run, archive, later):
+    """DocFX's metadata step, or what an earlier run kept of it (`archive`, named by its fingerprint; None to read and keep nothing)
+    when nothing it reads has changed since. A reading is kept only when its fingerprint is the same after it as before, so a file edited meanwhile is never kept under the wrong one; the keeping
+    itself runs in `later`, beside the site's build."""
+    api = Path(config_path).parent / 'api'
+    if archive and archive.is_file() and take_kept(archive, api):
+        return DocfxRun(0, 'Nothing DocFX reads from the C# changed since it was last read; that reading was used again.', 0, 0)
+    result = run_docfx('metadata', config_path, docfx, run)
+    if archive and result.code == 0 and kept_archive(archive.parent, root, config, docfx, run) == archive:
+        later.submit(keep_metadata, archive, api)
+    return result
 
 
 def _count(pattern, text):
@@ -1452,7 +1552,21 @@ def write_downloads(root, settings, site, log=print):
     return names
 
 
-def build(root, settings, work, site, docfx='docfx', run=subprocess.run, log=print, progress=None, restore=True):
+def build_site(work, config_path, metadata, docfx, run):
+    """DocFX's build step over a finished work folder, once its metadata step passed; both logs are kept beside the pages."""
+    (work / 'docfx-metadata.log').write_text(metadata.output, encoding='utf-8')
+    if metadata.code != 0:
+        raise SiteError(f'DocFX could not read the C# ({metadata.errors} errors); its output is in {work / "docfx-metadata.log"}')
+    site_run = run_docfx('build', config_path, docfx, run)
+    (work / 'docfx-build.log').write_text(site_run.output, encoding='utf-8')
+    if site_run.code != 0:
+        raise SiteError(f'DocFX could not build the site ({site_run.errors} errors); its output is in {work / "docfx-build.log"}')
+    return site_run
+
+
+def build(root, settings, work, site, docfx='docfx', run=subprocess.run, log=print, progress=None, restore=True, kept=None):
+    """The whole site. The C# is read by DocFX while this script writes its own pages, since neither needs the other; `kept` is a
+    folder where that reading stays for the next run (the gate's), None to read it every time."""
     root, work, site = Path(root), Path(work), Path(site)
     progress = progress or Progress()
     progress('Finding the reference assemblies', 1, 4)
@@ -1467,7 +1581,6 @@ def build(root, settings, work, site, docfx='docfx', run=subprocess.run, log=pri
         raise SiteError('missing reference assemblies: ' + ', '.join(str(f) for f, _ in missing))
     progress('Writing the generated pages', 2, 4)
     prepare_folder(work)
-    chosen, counts = write_pages(root, settings, work)
     project_config = json.loads((root / PROJECT / 'docfx.json').read_text(encoding='utf-8-sig'))
     config = effective_config(project_config, root, root / PROJECT, found)
     stamp = build_stamp(root, settings)
@@ -1476,15 +1589,13 @@ def build(root, settings, work, site, docfx='docfx', run=subprocess.run, log=pri
     config['build']['output'] = site.resolve().as_posix()
     config_path = work / 'docfx.json'
     config_path.write_text(json.dumps(config, indent=2), encoding='utf-8')
-    progress('Running DocFX (the C# reference and the site)', 3, 4)
-    metadata = run_docfx('metadata', config_path, docfx, run)
-    (work / 'docfx-metadata.log').write_text(metadata.output, encoding='utf-8')
-    if metadata.code != 0:
-        raise SiteError(f'DocFX could not read the C# ({metadata.errors} errors); its output is in {work / "docfx-metadata.log"}')
-    site_run = run_docfx('build', config_path, docfx, run)
-    (work / 'docfx-build.log').write_text(site_run.output, encoding='utf-8')
-    if site_run.code != 0:
-        raise SiteError(f'DocFX could not build the site ({site_run.errors} errors); its output is in {work / "docfx-build.log"}')
+    archive = kept_archive(kept, root, config, docfx, run)
+    with ThreadPoolExecutor(2) as pool:
+        reading = pool.submit(read_csharp, root, config, config_path, docfx, run, archive, pool)
+        chosen, counts = write_pages(root, settings, work)
+        progress('Running DocFX (the C# reference and the site)', 3, 4)
+        metadata = reading.result()
+        site_run = build_site(work, config_path, metadata, docfx, run)
     (site / MARKER).write_text('Written by phobos-rimworld scripts/reference-site.py; emptied on every build.\n', encoding='utf-8')
     write_downloads(root, settings, site, log)
     progress('Counting the pages', 4, 4)
@@ -1500,10 +1611,11 @@ def build(root, settings, work, site, docfx='docfx', run=subprocess.run, log=pri
     return pages, api, len(chosen), site_run.warnings
 
 
-def verify(root, settings, docfx='docfx', log=print, restore=True):
+def verify(root, settings, docfx='docfx', log=print, restore=True, kept=None):
     """The gate's build (the owner's card of 24 Nov 2026): the whole site into a throwaway folder of its own, so gates of several
     sessions never share one; 1 when DocFX fails or the site has any warning (a broken link, a cross-reference to nothing). The
-    compiler's warnings from other mods' unresolved types are not the site's and do not count. The folder is always removed."""
+    compiler's warnings from other mods' unresolved types are not the site's and do not count. The folder is always removed. `kept` is
+    where DocFX's reading of the C# stays for the next run (read_csharp); every page is built either way."""
     import tempfile
     scratch = Path(tempfile.mkdtemp(prefix='reference-site-'))
     try:
@@ -1512,7 +1624,8 @@ def verify(root, settings, docfx='docfx', log=print, restore=True):
         (scratch / 'work' / MARKER).write_text('throwaway\n', encoding='utf-8')
         (scratch / 'site' / MARKER).write_text('throwaway\n', encoding='utf-8')
         try:
-            *_, warnings = build(root, settings, scratch / 'work', scratch / 'site', docfx, log=lambda _line: None, restore=restore)
+            *_, warnings = build(root, settings, scratch / 'work', scratch / 'site', docfx, log=lambda _line: None, restore=restore,
+                                 kept=kept)
         except SiteError as error:
             log(f'reference-site: {error}')
             log_file = next(iter(sorted(scratch.glob('work/docfx-*.log'))), None)
@@ -1542,8 +1655,7 @@ def load_settings(root):
 
 def default_folder(name):
     from phobos_modkit.cache import folder
-    import deploy
-    return folder(CACHE_NAMESPACE, settings_file=deploy.SETTINGS_FILE) / name
+    return folder(CACHE_NAMESPACE, settings_file=ROOT / '.local' / 'install-settings.json') / name
 
 
 def check(root, settings, log=print):
@@ -1627,7 +1739,7 @@ def main(argv=None):
                   + ', '.join(f'{uid} {count}' for uid, count in counts.items()) + f'; pages written to {work}')
             return 0
         if args.command == 'verify':
-            return verify(ROOT, settings, args.docfx)
+            return verify(ROOT, settings, args.docfx, kept=default_folder('kept'))
         work = args.work or default_folder('work')
         site = args.site or default_folder('site')
         build(ROOT, settings, work, site, args.docfx, progress=Progress(), restore=not args.no_restore)

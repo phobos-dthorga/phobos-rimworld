@@ -22,8 +22,8 @@ found 232 public modder-facing types in the Framework and its vehicle systems, a
   [what writing the guides found](archive/guide-audit-decisions.md)): `addedInCode` in `config/reference-site.json` lists each with who gets
   it, and its page shows "Added for you" in place of an example to copy (`never: false` keeps the example, for a comp written by hand
   in the cases its note names). The catalogue marks them, and a test fails if a listed type stops being XML-facing.
-- **The gate builds the whole site too** (`verify`, in its own lane beside the C# builds, about a minute; the owner's card of
-  24 Nov 2026): into a throwaway folder per run, failing on any DocFX warning or error, so a broken link or cross-reference is
+- **The gate builds the whole site too** (`verify`, in its own lane beside the C# builds, one and a half to two minutes: see
+  [What the gate's step costs](#what-the-gates-step-costs-28-dec-2026); the owner's card of 24 Nov 2026): into a throwaway folder per run, failing on any DocFX warning or error, so a broken link or cross-reference is
   caught before a commit rather than on GitHub. A machine without DocFX skips the step and says so.
 - **`python scripts/reference-site.py check` is a gate step**: it fails when a modder-facing type has no `<summary>`. The 33
   types without one on 23 Nov 2026 are listed in `config/reference-site.json` (`knownGaps`), so only a new gap fails; give one a
@@ -89,6 +89,37 @@ owner's card of 28 Nov 2026, "After I try it").
 | XML pages | `scripts/reference-site.py pages` writes an XML example and a defaults table for each of the 281 XML-facing types (nine kinds: comps, vehicle comps, extensions, Defs, rules Defs, vehicle system inputs, conditions and effects, hediff comps) and an "XML types" catalogue |
 | Workflow | `.github/workflows/reference-site.yml`, its actions pinned to commits; deploy only when `PAGES_ENABLED` is `true` |
 | Clean-up | The build folders are listed in `config/cleanup.json` ("Reference site builds") |
+
+## What the gate's step costs (28 Dec 2026)
+
+The site had grown to 6,862 pages, and the step to 187 s in a gate. Where the time went, and what was done, each timed on the
+owner's PC (the "after" figures with RimWorld running, which slows them):
+
+| Part | Before | After |
+| --- | --- | --- |
+| This script's own pages (17 s of it the Harmony patches) | 33 s, first | the same, beside DocFX's reading |
+| DocFX `metadata`, reading the C# | 56 to 65 s | the same when a C# file changed; 3 s when none did |
+| DocFX `build`, writing the pages | 71 to 76 s | 43 to 52 s |
+| `verify` by itself, a C# file changed | 165 s | 122 s |
+| `verify` by itself, no C# file changed | 165 s | 80 s |
+| A commit of other scripts only | 165 s | not run |
+| **The step in a gate, all the C# read** | **187 s** | **107 s** |
+| **That whole gate** | **228 s** | **145 s** |
+
+- **The C# is read while the script writes its own pages**: neither needs the other.
+- **What DocFX read from the C# is kept** (the newest four, about 33 MB each, in the cache's `rimworld-reference-site/kept`) under a
+  fingerprint of all it reads: every C# file's content, the project's settings, the reference assemblies, DocFX's and .NET's versions,
+  the branch and the remote. Any change reads everything again; so does `check-all.py --fresh`. A file edited during the reading
+  means it is not kept. Only the gate uses it: `build`, and so the published site, always reads the C# itself.
+- **DocFX's build runs with .NET's server garbage collector**, which it gains from; its memory peak stayed the same (3.2 GB against 3.6).
+- **The step's `inputs` name the four scripts it reads**, no longer every script. `tests/test_reference_site.py` follows the imports
+  and fails when a script, a guide or a source folder is missing from the list.
+- **Every page is still built and every link checked.** On 28 Dec 2026 the kept data and the finished site were compared with the
+  old way's, file by file: identical. Four faults put in on purpose were each named and failed the step: a link to a missing page, to a
+  missing heading and to an unknown type in a guide, and a bad link in a C# summary read from the kept data.
+- **Looked at and left out**: DocFX's git lookups (7 s, but the pages lose their source links); a larger allocation budget or the server
+  collector for `metadata` (no gain, it works on one core); one reading per project (types of our other projects would go
+  unresolved); building only changed pages (a link into a page since removed would go unseen).
 
 ## What a next game would need
 

@@ -1,11 +1,17 @@
 """scripts/reference-site.py: reading XML-facing types from made-up C#, their XML examples and defaults, the summary check against
 its known gaps, the guides' links, and the DocFX project made runnable. No DocFX, no dotnet, no game."""
+import ast
+from concurrent.futures import ThreadPoolExecutor
+import fnmatch
 import importlib.util
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -655,7 +661,7 @@ class Verifying(unittest.TestCase):
     def run_verify(self, outcome):
         folders = []
 
-        def fake_build(root, settings, work, site_folder, docfx, log, restore):
+        def fake_build(root, settings, work, site_folder, docfx, log, restore, kept):
             folders.append(Path(work).parent)
             (Path(work) / 'docfx-build.log').write_text('Build succeeded with warning.\n  warning InvalidCrossReference: x\n',
                                                          encoding='utf-8')
@@ -683,6 +689,133 @@ class Verifying(unittest.TestCase):
 
     def test_a_docfx_error_fails(self):
         self.assertEqual(self.run_verify('error')[0], 1)
+
+
+class KeptReading(unittest.TestCase):
+    """What DocFX read from the C# is used again only while everything it reads is unchanged."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        for name, text in (('src/A/One.cs', 'class One {}'), ('src/A/obj/Made.cs', 'class Made {}'), ('src/A/Deep/obj/Two.cs', 'class Two {}'),
+                           ('refs/Game.dll', 'x')):
+            (self.root / name).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / name).write_text(text, encoding='utf-8')
+        self.config = {'metadata': [{'src': [{'src': (self.root / 'src' / 'A').as_posix(), 'files': ['**/*.cs']}],
+                                     'references': [{'src': (self.root / 'refs').as_posix(), 'files': ['*.dll']}]}], 'build': {}}
+        self.version, self.branch, self.readings = '2.81.0', 'main', 0
+        self.while_reading = None
+        self.work = self.root / 'work'
+        self.kept = self.root / 'kept'
+        patcher = mock.patch.dict(os.environ)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        os.environ.pop('PHOBOS_MODKIT_FRESH', None)
+
+    def run_program(self, command, **_options):
+        if command[1] == 'metadata':
+            self.readings += 1
+            (self.work / 'api').mkdir(parents=True, exist_ok=True)
+            (self.work / 'api' / 'One.yml').write_text(f'reading {self.readings}', encoding='utf-8')
+            if self.while_reading:
+                self.while_reading()
+        return SimpleNamespace(returncode=0, stdout=self.version, stderr='')
+
+    def key(self):
+        return site.metadata_key(self.root, self.config, run=self.run_program, git=lambda *_: self.branch)
+
+    def read(self, kept=True):
+        """One run's reading, in an emptied work folder; the API data it left there."""
+        site.shutil.rmtree(self.work, ignore_errors=True)
+        self.work.mkdir()
+        with ThreadPoolExecutor(1) as pool:
+            archive = site.kept_archive(self.kept if kept else None, self.root, self.config, run=self.run_program)
+            site.read_csharp(self.root, self.config, self.work / 'docfx.json', 'docfx', self.run_program, archive, pool)
+        return (self.work / 'api' / 'One.yml').read_text(encoding='utf-8')
+
+    def test_the_fingerprint_changes_with_everything_docfx_reads(self):
+        seen = [self.key()]
+        self.assertEqual(self.key(), seen[0])
+
+        def changed(what):
+            self.assertNotIn(self.key(), seen, what)
+            seen.append(self.key())
+
+        (self.root / 'src/A/One.cs').write_text('class Own {}', encoding='utf-8')
+        changed('a file of the same length')
+        (self.root / 'src/A/New.cs').write_text('', encoding='utf-8')
+        changed('a new file, though empty')
+        (self.root / 'src/A/New.cs').rename(self.root / 'src/A/Newer.cs')
+        changed('a renamed file')
+        (self.root / 'src/A/Deep/obj/Two.cs').write_text('class Too {}', encoding='utf-8')
+        changed('an obj folder further down, which the project does not leave out')
+        (self.root / 'refs/Game.dll').write_text('another', encoding='utf-8')
+        changed('a reference assembly')
+        self.config['metadata'][0]['memberLayout'] = 'separatePages'
+        changed('a setting of the project')
+        self.version = '2.82.0'
+        changed('another DocFX or .NET')
+        self.branch = 'work'
+        changed('the branch, which each page names')
+        (self.root / 'src/A/obj/Made.cs').write_text('class Remade {}', encoding='utf-8')
+        self.assertEqual(self.key(), seen[-1], 'build output is not read')
+
+    def test_an_unchanged_reading_is_used_again_and_a_changed_file_is_read(self):
+        self.assertEqual([self.read(), self.read()], ['reading 1', 'reading 1'])
+        (self.root / 'src/A/One.cs').write_text('class Other {}', encoding='utf-8')
+        self.assertEqual(self.read(), 'reading 2')
+
+    def test_a_fresh_gate_and_a_plain_build_read_it_every_time(self):
+        self.read()
+        self.assertEqual(self.read(kept=False), 'reading 2')
+        os.environ['PHOBOS_MODKIT_FRESH'] = '1'
+        self.assertEqual(self.read(), 'reading 3')
+
+    def test_a_file_edited_during_the_reading_is_not_kept(self):
+        self.while_reading = lambda: (self.root / 'src/A/One.cs').write_text(f'class Edit{self.readings} {{}}', encoding='utf-8')
+        self.read()
+        self.assertEqual(list(self.kept.glob('*')) if self.kept.exists() else [], [])
+
+    def test_a_damaged_one_is_read_again(self):
+        self.read()
+        archive, = self.kept.glob(site.KEPT_PATTERN)
+        archive.write_bytes(archive.read_bytes()[:40])
+        self.assertEqual(self.read(), 'reading 2')
+
+    def test_only_the_newest_few_are_kept(self):
+        for number in range(site.KEPT_COUNT + 2):
+            (self.root / 'src/A/One.cs').write_text(f'class N{number} {{}}', encoding='utf-8')
+            self.read()
+        self.assertEqual(len(list(self.kept.iterdir())), site.KEPT_COUNT)
+
+
+class GateInputs(unittest.TestCase):
+    """The gate passes the site's step without running it while its `inputs` are unchanged, so they name everything it reads."""
+
+    def test_the_inputs_name_every_script_and_page_the_site_reads(self):
+        steps = [step for stage in json.loads((ROOT / 'config' / 'gate.json').read_text(encoding='utf-8'))['stages'] for step in stage['steps']]
+        inputs = next(step for step in steps if step['name'] == 'reference site')['inputs']
+        settings = site.load_settings(ROOT)
+        read, waiting = set(), ['scripts/reference-site.py'] + [item['script'] for item in settings['downloads']]
+        while waiting:
+            name = waiting.pop()
+            if name in read or name.startswith('external/phobos-modkit/'):        # the kit counts whole, by its commit
+                continue
+            read.add(name)
+            for node in ast.walk(ast.parse((ROOT / name).read_text(encoding='utf-8'))):
+                modules = [a.name for a in node.names] if isinstance(node, ast.Import) else \
+                    [node.module or ''] if isinstance(node, ast.ImportFrom) else []
+                waiting += [f'scripts/{m}.py' for m in modules if (ROOT / 'scripts' / f'{m}.py').is_file()]
+        self.assertIn('scripts/_csharp.py', read)
+        project = json.loads((ROOT / site.PROJECT / 'docfx.json').read_text(encoding='utf-8'))
+        folders = [os.path.normpath(f'{site.PROJECT}/{entry["src"]}').replace('\\', '/') for item in project['metadata'] for entry in item['src']]
+        read |= {f'{folder}/Any.cs' for folder in folders if not folder.startswith('external/')}
+        self.assertEqual({f for f in folders if f.startswith('external/') and '/'.join(f.split('/')[:2]) not in inputs}, set())
+        read |= {*settings['guides'], settings['stamp']['about'], site.CONFIG, f'{site.PROJECT}/docfx.json', 'Directory.Build.targets',
+                 'mods/Any/CHANGELOG.md'}
+        self.assertEqual({name for name in read if not any(fnmatch.fnmatchcase(name, pattern) for pattern in inputs)}, set(),
+                         'add these to the reference site step in config/gate.json')
 
 
 if __name__ == '__main__':
