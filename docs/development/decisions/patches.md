@@ -85,6 +85,7 @@ without naming who made it. A later row that overturns an earlier one says so. A
 | 7 Nov | World war quest gets the game's own countdown | owner | "vanilla style" | [rp], RimPacts assaults on a struck town (7 Nov 2026, evening) |
 | 7 Nov | Count to the deciding daily check | agent choice | 0.87 days late | [rp], RimPacts assaults on a struck town (7 Nov 2026, evening) |
 | 7 Nov | The game's expiry words; no alert | agent choice | Every language | [rp], RimPacts assaults on a struck town (7 Nov 2026, evening) |
+| 27 Dec | The sortie setting skips RimPacts' own postfix; the generic replacement removed | owner | RimPacts fixed its fault | [rp], The sortie setting moved to RimPacts' new method (27 Dec 2026) |
 | 16 Nov | Patch RimPacts' empty-vehicle targets; no report | owner | patch, no report | [tp], Temporary: comes out when the author fixes it |
 | 8 Nov | Map kept open while anyone can act | agent choice | Four colonists lost | [vs], Visit Settlements closes a RimPacts battle map (8 Nov 2026) |
 | 8 Nov | Mechs count without an overseer | agent choice | They fight | [vs], Visit Settlements closes a RimPacts battle map (8 Nov 2026) |

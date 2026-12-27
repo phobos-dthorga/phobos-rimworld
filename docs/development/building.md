@@ -52,7 +52,7 @@ Generated from the project files by `python scripts/doc-tables.py --write`: chan
 | `PhobosPatches.CloseAirSupport` | `mods/PhobosPatches/Mods/CloseAirSupport/` | `PhobosFramework` | none | no | none |
 | `PhobosPatches.CombatExtended` | `mods/PhobosPatches/Mods/CombatExtended/` | `PhobosFramework` | none | yes | `PhobosPatches.Rules.Tests` |
 | `PhobosPatches.DmsLegion` | `mods/PhobosPatches/Mods/DmsLegion/` | `PhobosFramework` | none | yes | none |
-| `PhobosPatches.Harrier` | `mods/PhobosPatches/Mods/HarrierVtol/` | `PhobosFramework`, `PhobosFramework.Vehicles` | `Vehicles`, `SmashTools`, `UpdateLogTool` | yes | none |
+| `PhobosPatches.Harrier` | `mods/PhobosPatches/Mods/HarrierVtol/` | `PhobosFramework`, `PhobosFramework.Vehicles` | `Vehicles`, `SmashTools`, `UpdateLogTool` | yes | `PhobosPatches.Rules.Tests` |
 | `PhobosPatches.Irbm` | `mods/PhobosPatches/Mods/IRBM/` | `PhobosFramework` | `IRBM` | yes | `PhobosPatches.Rules.Tests` |
 | `PhobosPatches.NiceResearchTab` | `mods/PhobosPatches/Mods/NiceResearchTab/` | `PhobosFramework` | none | yes | none |
 | `PhobosPatches.Outposts` | `mods/PhobosPatches/Mods/Outposts/` | `PhobosFramework` | `Outposts`, `Vehicles`, `SmashTools` | yes | none |

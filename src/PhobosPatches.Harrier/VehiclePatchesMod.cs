@@ -9,7 +9,7 @@ namespace Phobos.VehiclePatches;
 /// <summary>
 /// D'thorga Patches' Harrier part (D'thorga Vehicle Patches until 7 November 2026; the namespace keeps the old name). Runs in the
 /// Mod constructor, not a static constructor: mods are constructed before any static constructor runs, so this is in place
-/// before RimPacts and the Harrier's flight framework patch anything.
+/// before RimPacts and the Harrier's flight framework patch anything, which the sortie setting needs (RimPactsSortieExemption).
 /// </summary>
 /// <summary>Player preferences for the Harrier part. The saved key never changes.</summary>
 public class VehiclePatchesSettings : ModSettings
@@ -41,7 +41,7 @@ public class VehiclePatchesMod : SettingsBookMod
         Settings = GetSettings<VehiclePatchesSettings>();
         AddSettingsPages();
         var harmony = new Harmony(HarmonyId);
-        RimPactsArrivalFilter.Watch(harmony);
+        RimPactsSortieExemption.Apply(harmony);
         AirborneCrewKeepsMap.Apply(harmony);
         // The attribute patches: the sortie gate's reason and the flight-control rule. A saved Harrier's new parts are created by
         // D'thorga Framework's vehicle systems (0.10.0), which load whenever Vehicle Framework does.
@@ -50,7 +50,9 @@ public class VehiclePatchesMod : SettingsBookMod
         LongEventHandler.ExecuteWhenFinished(() => DisassemblyTrace.Apply(harmony));
         // The salvo button on a map (Patches 0.21.0): D'thorga Framework shows it on the vehicles registered here, once the Harrier's types are in.
         LongEventHandler.ExecuteWhenFinished(HarrierSalvo.Register);
-        LongEventHandler.ExecuteWhenFinished(LogLoaded);
+        // One step later than the rest: mods' static constructors run in between, and RimPacts puts its landing rule on from one, so only then
+        // can the line say what is really in place.
+        LongEventHandler.ExecuteWhenFinished(() => LongEventHandler.ExecuteWhenFinished(LogLoaded));
     }
 
     static void LogLoaded()
@@ -58,8 +60,7 @@ public class VehiclePatchesMod : SettingsBookMod
         var report = new LoadReport(PatchesPart.LogPrefix, PatchesPart.ModVersion, "Harrier VTOL");
         report.On("sortie maps kept open under the jet");
         report.On("older saves' bomb cases carried over to their new names");
-        if (OptionalMods.IsActive("wowgag.RimPacts")) report.On("RimPacts' landing rule through a plain postfix" + (Settings.sortieOverUnjoinedBattle ? ", sorties exempt (setting)" : "") + ", with its reason shown");
-        else report.Off("RimPacts' landing rule through a plain postfix", "RimPacts is not active");
+        ReportRimPacts(report);
         report.On("the Harrier's fuller parts list (D'thorga Framework's flight controls rule grounds it when they are too damaged)");
         report.On("pad landings checked against the engine's hover limit (D'thorga Framework's setting: " + Phobos.VehicleSystems.VehicleSystemsMod.Settings.hoverLimit + ")");
         if (TraceLog.DebugEnabled) report.On("a temporary trace of each step when a vehicle is taken apart, to find why the Harrier cannot be");
@@ -67,6 +68,23 @@ public class VehiclePatchesMod : SettingsBookMod
         report.Log();
     }
 
+    /// <summary>RimPacts' landing rule: whether a refusal says why, and whether the player's setting lifts it for a sortie.</summary>
+    static void ReportRimPacts(LoadReport report)
+    {
+        const string refusal = "a sortie RimPacts refuses says why";
+        const string lifted = "sorties over a RimPacts battle not joined";
+        if (!OptionalMods.IsActive(RimPactsGate.PackageId))
+        {
+            report.Off(refusal, "RimPacts is not active");
+            return;
+        }
+        if (RimPactsGate.Found) report.On(refusal);
+        else report.Off(refusal, "RimPacts' landing rule has changed");
+        RimPactsSortieExemption.CheckAtStartUp();
+        if (RimPactsSortieExemption.OffBecause is { } why) report.Off(lifted, why + (Settings.sortieOverUnjoinedBattle ? "; the setting is on, with no effect" : ""));
+        else if (Settings.sortieOverUnjoinedBattle) report.On(lifted);
+        else report.Off(lifted, "its setting is off");
+    }
 
     static readonly SettingsBook SettingsPages = SettingsBook.For("PhobosDthorga.Patches", () => "PhobosPatches_SettingsBook".Translate());
     static readonly VehiclePatchesSettings Defaults = new();
@@ -81,7 +99,9 @@ public class VehiclePatchesMod : SettingsBookMod
         list.Section("PhobosVehiclePatches_SectionSorties".Translate());
         list.Check("PhobosVehiclePatches_SettingOverflight".Translate(), ref s.sortieOverUnjoinedBattle, d.sortieOverUnjoinedBattle,
             "PhobosVehiclePatches_SettingOverflightDesc".Translate());
-        list.Warning(s.sortieOverUnjoinedBattle ? "PhobosVehiclePatches_OverflightWarning".Translate().ToString() : null);
+        list.Warning(!s.sortieOverUnjoinedBattle ? null
+            : RimPactsSortieExemption.OffBecause != null ? "PhobosVehiclePatches_OverflightNoEffect".Translate().ToString()
+            : "PhobosVehiclePatches_OverflightWarning".Translate().ToString());
         list.Section("PhobosVehiclePatches_SectionDiagnostics".Translate());
         list.Note("PhobosVehiclePatches_TraceMoved".Translate());
     }

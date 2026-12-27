@@ -1,4 +1,4 @@
-# RimPacts patches: research and decisions (2 to 16 Nov 2026)
+# RimPacts patches: research and decisions (2 Nov to 27 Dec 2026)
 
 The record behind D'thorga Patches' work for RimPacts (wowgag): what was read in RimPacts' code, the owner's logs and saves, why each
 patch exists, and who chose what. Each section is kept as written in the record it came from, in date order. How to play is in the
@@ -14,6 +14,9 @@ by default), 0.11.1 (an ally's assault on a struck town faces its garrison from 
 the assault note and the quest check keep. The load fix and the empty-vehicle patch are temporary, rows 5 and 17 in
 [the register](../temporary-patches.md): row 5's report is drafted, not posted, and row 17 is not reported, at the owner's word. **Not yet
 tested in game:** checks P1 and 118 in [the test pass](../in-game-test-pass.md) wait on play.
+
+**Since then (27 Dec 2026):** RimPacts fixed the startup fault, so the load fix is gone and the sortie setting works another way, from
+Patches 0.67.1: [the last section](#the-sortie-setting-moved-to-rimpacts-new-method-27-dec-2026).
 
 **The sections:** [the startup failure](#the-startup-failure-rimpacts-and-the-harriers-framework) (2 Nov 2026);
 [sorties blocked by RimPacts battles, and the parts list](#sorties-blocked-by-rimpacts-battles-and-the-parts-list-7-nov-2026-evening)
@@ -101,7 +104,7 @@ follows the jet's own CE scale. Health figures: new parts 420 in all beside the 
 
 Written for the mods' authors.
 
-**For RimPacts (wowgag):**
+**For RimPacts (wowgag)** (no longer needed: fixed in its build of 9 Dec 2026):
 
 > Hi! RimPacts' patch on Vehicle Framework's `LaunchProtocol.GetArrivalOptions` breaks any mod that patches the same method after it. `RptVehicleBridge.Install` uses a postfix inside a generic class (`RptVfArrivalFilter<>.MakeGenericType(ArrivalOption)`). Harmony stores patches by method token, which can't hold generic arguments, so when a second patch rebuilds the method it gets the open generic back and throws: `InvalidProgramException ... GetArrivalOptions_Patch2 ... resolves to an open generic type`. It breaks the Harrier VTOL Attack Aircraft mod's flight framework here, on RimWorld 1.7 with Harmony 3.0.0-rc.3. A plain postfix in a non-generic class would fix it, for example in a small assembly that references Vehicle Framework and loads only when it's active. Thanks for RimPacts!
 
@@ -181,3 +184,27 @@ Soldiers on such a vehicle get a new target at RimPacts' next look, every 300 ti
 
 **The RimPacts load fix in the log.** With the fix working, the log shows a line starting "[D'thorga Vehicle Patches] RimPacts'
 landing rule". If RimPacts changes how it does this, the fix finds nothing to do and steps aside.
+
+## The sortie setting moved to RimPacts' new method (27 Dec 2026)
+
+**What changed in RimPacts** (its build of 9 Dec 2026, and read again in the one installed on 27 Dec, SHA-256 `f9ebc8b0d17b`):
+`RptVehicleBridge.Install` patches `LaunchProtocol.GetArrivalOptions` with a plain method, `GetArrivalOptions_Postfix(ref object __result,
+GlobalTargetInfo target)`, which hands the choices to the old generic filter through a delegate. So the startup fault is gone. Our
+replacement looked for a generic postfix, found none and did nothing, and the sortie setting, which lived inside it, did nothing either
+while the load line still called it on.
+
+**What 0.67.1 does.** The replacement is out. With the setting on, a prefix skips `GetArrivalOptions_Postfix` for a fixed-wing aircraft.
+That method is never told which aircraft is asking, so a prefix on `GetArrivalOptions` itself reads it from the `LaunchProtocol` as each
+call starts. RimPacts' rule stands for everything else.
+
+**The order matters** (found with Harmony 3.0.0-rc.4 and stand-ins of the same shape). A hook put on a postfix that is already in use did
+nothing: Harmony's built copy of `GetArrivalOptions` went on calling the old body until something built it again. So ours goes on from the
+`Mod` constructor, before RimPacts' static constructor, and patches the postfix first and `GetArrivalOptions` second, which builds the copy
+again if RimPacts ever gets there earlier. `RuleExemptionTests` runs both orders.
+
+**What the load line says.** It is written one step later than before, once every static constructor has run, and asks Harmony whether
+RimPacts' rule is really on. If the method is gone, could not be patched or was never put on, the setting is reported off with the reason, and the
+settings page says it has no effect. The refusal's own reason (`SortieGate`) needed no change of rule: it speaks only when no choice is left.
+
+**Agent choices:** no support for RimPacts builds from before 9 Dec 2026, which Steam has replaced; the setting stays off by default.
+**The proof in play** is row 3154 of [the test pass](../in-game-test-pass.md), which needs RimPacts switched on.

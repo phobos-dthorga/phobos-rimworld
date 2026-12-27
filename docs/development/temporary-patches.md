@@ -4,7 +4,7 @@ Every Phobos patch that exists because of a fault in someone else's mod: whose f
 
 ## Read this first
 
-- **Twenty-seven entries are marked temporary (one a diagnostic), seven permanent.** Every marking is the agent's, for the owner to overrule. Only the Prison Labor guard and the fires patch (row 2) were called temporary by the owner. **Row 1, the Prison Labor guard, was removed in Patches 0.19.2 (16 Nov 2026)** at the owner's word, after Prison Labor 1.7.1 fixed the fault; rows keep their numbers so other records still point right.
+- **Twenty-six entries are marked temporary (one a diagnostic), eight permanent.** Every marking is the agent's, for the owner to overrule. Only the Prison Labor guard and the fires patch (row 2) were called temporary by the owner. **Row 1, the Prison Labor guard, was removed in Patches 0.19.2 (16 Nov 2026)** at the owner's word, after Prison Labor 1.7.1 fixed the fault. **Row 5, the replacement for RimPacts' generic postfix, was removed in Patches 0.67.1 (27 Dec 2026)**, after RimPacts' build of 9 Dec 2026 fixed that one; rows keep their numbers so other records still point right.
 - **"Temporary" means it should come out when the author fixes the fault.** "Permanent" means our own design needs it, whatever the author does.
 - **Before removing one, check the fault is really gone** in the mod's new build (`python scripts/query-code.py compare OLD.dll NEW.dll`, or read the method named below). A new update date alone proves nothing.
 - **"Drafted" means the author does not have it.** The owner confirmed on 10 Nov 2026 that only the Prison Labor report has been posted, and that they post reports only for dire faults. So these patches may be needed for a long time unless an author finds the fault on their own.
@@ -33,9 +33,10 @@ More Injuries and Medical Surgery Expanded 2 were not re-checked for this regist
 
 - **Re-checked against the updates kept on 27 Dec 2026**, from the assembly archive's builds:
   - **Row 5's fault is fixed in RimPacts**, from the build kept on 9 Dec 2026: it patches `LaunchProtocol.GetArrivalOptions` from a plain
-    class now, so our patch finds nothing to do. **One thing goes with it**: the setting that lets a fixed-wing sortie fly over a battle
-    not yet joined works through that patch, so with RimPacts on it no longer has any effect, though the load line still says it is on.
-    Move the setting to RimPacts' new method, then take the rest out. RimPacts is off in the owner's list.
+    class now. **Our replacement came out the same day (Patches 0.67.1)**, and the setting that rode on it, a fixed-wing sortie over a battle
+    not yet joined, moved to RimPacts' new method (`RimPactsSortieExemption`, under Permanent below). It had done nothing since that
+    build. Read in the build installed on 27 Dec 2026 (SHA-256 `f9ebc8b0d17b`), newer than the archive's newest. RimPacts is off in the
+    owner's list.
   - **Rows 18 and 31 stay**: Combat Extended 17.8.0.0 changed both methods, but added no EMP or extinguish step, and nothing that clears a
     stuck reload mark.
   - **Row 6 is half fixed for the Hind and the Mongoose**, from their build of 21 Dec 2026: a different kind arriving no longer throws out
@@ -63,7 +64,6 @@ More Injuries and Medical Surgery Expanded 2 were not re-checked for this regist
 | 2 | Patches 0.16.6, `VehicleFires` | Vehicle Framework: attached fires are left behind on leaving a map, and only the first is ever put out | `VehiclePawn.DeSpawn` puts fires out and a vehicle keeps one | No | Drafted. [Steps](archive/vehicle-framework-fires.md) |
 | 3 | Patches, `VisitMapStaysOpen` | Visit Settlements: its downing postfix calls `DeinitializeMap` directly, skipping every rule that keeps a map open | That path goes through the game's map removal rules | Partly: off if its code has changed | Drafted, [Visit Settlements patches](archive/visit-settlements-patches.md) |
 | 4 | Patches, `SettlementEventsGuard` | Visit Settlements: the food sum reads the food need of pawns that do not eat, and throws every tick | The sum skips pawns with no food need | Partly: off if its code has changed | Drafted, [Visit Settlements patches](archive/visit-settlements-patches.md) |
-| 5 | Patches, `RimPactsArrivalFilter` | RimPacts: a postfix in a generic class on `LaunchProtocol.GetArrivalOptions`, which breaks when the next mod patches that method | RimPacts patches it from a non-generic class. **It does since its build of 9 Dec 2026**: ready to come out once the sortie setting is moved (above) | Yes, in effect: it finds no generic postfix to replace | No longer needed; was drafted, [RimPacts patches](archive/rimpacts-patches.md) |
 | 6 | Patches, `RearmOneKind` | Harrier, Hind and Mongoose, Close Air Support's A-10 and Su-25 on the Harrier's framework (Patches 0.29.0), and the EA-6B Prowler on the same (Patches 0.33.0) (one author's shared rearm code; since 26 Nov 2026 each jet mod carries its own copy, the same code, each patched, Patches 0.45.1): with no kind chosen, a colonist fetches any kind, and a different kind arriving throws the load out again | Rearming holds one kind per magazine | Partly: per aircraft, if its code is found | None found |
 | 7 | Patches, `Patch_ApplyStrategicDamage_Spread`, `MarkBlast` | InterRim Ballistic Missile: the strategic pass runs over a whole map in one frame | The mod paces it. The fork's `IRBM.dll` (read 22 Dec 2026) does not | No; a setting turns it off | **Held**: the cause was revised, see [missile patches](archive/missile-patches.md) |
 | 8 | Factory Additions, `BillRepair` and its tick and reset patches | Pipe System: a bill's ingredient owners are built once and never compared with the recipe again | A saved bill is rebuilt when its recipe changes | No | None yet: no draft written. The fault is in [bills that outlive their recipe](archive/vfe-factory-conveyors.md#bills-that-outlive-their-recipe-7-nov-2026) |
@@ -104,6 +104,7 @@ More Injuries and Medical Surgery Expanded 2 were not re-checked for this regist
 | Framework, `FlyingAircraftStayAwakePatch` | The game's six-hourly sweep is working as designed; our simulation needs aircraft kept awake in flight |
 | Patches, `AirborneCrewKeepsMap` | Sorties need a map kept open around crew inside a vehicle. **Could become temporary** if Vehicle Framework's own check starts covering crew in the air |
 | Patches, `Patch_SimpleSidearms_RetrieveWeapon` (sidearms that loop, 0.29.1) | Simple Sidearms and Combat Extended's loadouts each work as designed; a sidearm list holding more copies of a weapon than the loadout allows makes them undo each other. The owner chose that the loadout wins (21 Nov 2026; [record](soldiers-keep-their-guns.md#sidearms-that-loop)). **Could become temporary** if either mod comes to count the other's list |
+| Patches, `RimPactsSortieExemption` (0.67.1; the setting since 0.11.0) | RimPacts keeps aircraft off a battle the player has not joined, by design, and our setting lifts that for a fixed-wing sortie. It skips `RptVehicleBridge.GetArrivalOptions_Postfix` for that aircraft's call. If the method goes, the load line and the settings page say the setting has no effect ([record](archive/rimpacts-patches.md#the-sortie-setting-moved-to-rimpacts-new-method-27-dec-2026)) |
 | Patches, `ConvoyOutpostRefusal` | Has a player setting, and refuses founding that can lose vehicles (read from the code, not reproduced). **Could become temporary** if Vehicle Expanded's outposts learn to handle vehicles |
 
 Medical's save bridge is mixed: re-numbering body parts is permanent, because mods really do change bodies, while the More Injuries first-load wipe guard is a candidate for this list. Its reports are drafted in [the save bridge record](archive/medical-save-bridge.md).

@@ -7,6 +7,7 @@ result goes into that mod's changelog.
 
 ## Read this first
 
+- **A sortie over a RimPacts battle not joined (Patches 0.67.1; 27 Dec 2026): row 3154.** Only when you next play with RimPacts switched on; use a throwaway save. Tick **Seen in play** first.
 - **How far off the strategic submarine is heard (Framework 0.899.0, Submarines 0.27.0; 24 Dec 2026): rows 3133 and 3134.** Start with **3133**: run a generator in her plant room and read **Her window**. **Use a copy of the save**: she comes from development mode. Tick **Seen in play** first.
 - **Crews that fly, and crews that send for more (Framework 0.896.0; 24 Dec 2026): rows 3107 to 3109.** Start with **3108**: send two trucks to a long power line with too little steel, and watch one go home for more. Tick **Seen in play** first.
 - **Cables under the sea (Framework 0.895.0, Signals and Society 0.555.0; 24 Dec 2026): rows 3104 to 3106.** Power and telephone calls from shore to shore. Start with **3105**, which needs no boat: a telephone cable to a friendly town. Tick **Seen in play** first.
@@ -2931,6 +2932,7 @@ Numbered P1 to P4 since 17 Nov 2026; they were 4 to 7, which clashed with the ro
 | 3151 | **Its tracks do not wear on the way** (D'thorga Framework 0.905.0; slice ll-s1, LL26). As 3150, loaded and chained | Send the truck to another tile and bring the machine down there | Its track wear is the same as when it went aboard. It backs down the ramps onto the ground behind, with no driver needed |
 | 3152 | **A caravan puts the ramps up by itself** (D'thorga Framework 0.905.0; slice ll-s1, LL21). As 3149, with a machine on the deck and the ramps down | Form a caravan with the truck and the trailer | A message says the load is chained down and the ramps are up. The caravan leaves with the machine aboard |
 | 3153 | **What a vehicle carries is listed** (D'thorga Framework 0.905.0; slice ll-s1, LL23). An aircraft with a hold, such as the Osprey, or the low loader, with a vehicle aboard that has an upgrade queued | Open the fleet board at home and again on the way, the caravan's Vehicles tab, and the list of upgrade queues | The vehicle is listed on the fleet board as aboard its carrier, both times. It is in the Vehicles tab. Its queue is listed and says it waits to be home |
+| 3154 | **A sortie over a RimPacts battle not joined** (Patches 0.67.1). **On a throwaway save with RimPacts switched on**; the seen-in-play setting on | A client state is attacking a town, and you have not pressed **Join**. In D'thorga Patches' settings, Harrier jump jet page, turn on **Sorties may fly over a battle you have not joined**. Press the Harrier's **Sortie** and point at the town, then pick it. Turn the setting off and point at it again | On: the town is offered and the jet flies there. Off: it is refused, and the words beside the mouse say to join the battle first |
 
 ## Trying Vehicle Framework's development build (planned 10 Nov 2026)
 

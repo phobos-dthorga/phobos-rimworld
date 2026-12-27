@@ -6,6 +6,19 @@ says the owner tested it.
 
 ## [Unreleased]
 
+## [0.67.1] - 2026-12-27 - Draft
+
+RimPacts fixed its own fault in its build of 9 Dec 2026, so our replacement for it is gone (docs/development/temporary-patches.md, row 5), and the setting that rode on it moved to RimPacts' new method. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **Sorties may fly over a battle you have not joined works again with RimPacts.** Since RimPacts' update of 9 December 2026 the setting did nothing: a jet was still refused over a RimPacts battle you had not joined. With it on, fixed-wing aircraft may fly there again; helicopters and everything else still follow RimPacts' rule. It is on the Harrier jump jet page, and off by default.
+- **The log and the settings page say so if that setting cannot work.** If a RimPacts update changes its landing rule again, the setting is reported as off with the reason instead of on.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.67.0] - 2026-12-23 - Draft
 
 Aircraft guns and flares under Rearm and refuel (slice ar-s5.3; docs/development/rearm-and-refuel-work.md), on the owner's go of 23 Dec 2026. No setting is added, removed or given a new default.

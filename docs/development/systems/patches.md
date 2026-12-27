@@ -79,7 +79,7 @@ The parts, grouped by kind. Each names its folder (`mods/PhobosPatches/Mods/<Fol
   hands its own loop the map's repair stations instead (`RepairStationSearch`).
 
 Rows 13, 17, 19, 20, 22 and 30 stand down by themselves, in effect, once the fault is fixed; rows 3, 4, 6 and 16 only in part; rows 2,
-5, 7, 14, 15 and 23 need a check after each update ([register](../temporary-patches.md)). Rows 8 to 12, 18, 21 and 24 belong to
+7, 14, 15 and 23 need a check after each update ([register](../temporary-patches.md)). Rows 8 to 12, 18, 21 and 24 belong to
 [Factory Additions](factory.md) and D'thorga Framework.
 
 ### Fixes our own design needs (permanent)
@@ -116,7 +116,8 @@ Each cost is the airframe's shell; the engines, tanks, gear, hydraulics and avio
 - **The Prowler's jamming**: a postfix scales its jammer's radius by its ICAP upgrades, and its jamming is registered with the
   Framework's jam fields, which blind radar.
 - **Sorties over battles**: with RimPacts, a postfix on `CompVehicleLauncher.CanTarget` explains a sortie refused over a battle
-  not joined; a setting lets fixed-wing sorties fly over one anyway (off).
+  not joined; a setting lets fixed-wing sorties fly over one anyway (off), by skipping RimPacts' own postfix for that aircraft's call
+  (`RimPactsSortieExemption`, `RuleExemption`). The load line says whether it is in place.
 - **Realistic handling** (Close Air Support, the Prowler; off): a setting-gated XML patch sets top and cruise speeds by real
   figures (the A-10 0.20 and 0.16, one-engine factor 0.80; the Su-25 0.26 and 0.21; the Prowler 0.27 and 0.21). The Prowler's
   author's speeds already match, so it changes nothing today. Needs a restart.
@@ -208,7 +209,7 @@ store.
 **On the patched mod's own calls**: everything else, when the game or the mod calls the patched method: a rearm job, a sortie, a
 dodge roll, a map closing, a lord loading, a research list read (a lock, well under a microsecond uncontended).
 
-**At start-up and load**: the ammo guard, Visit Settlements' lambda search, the bomb case renames, the RimPacts arrival swap,
+**At start-up and load**: the ammo guard, Visit Settlements' lambda search, the bomb case renames, the RimPacts sortie exemption,
 every `Prepare`.
 
 **Where the numbers come from**: masses of real munitions; shell costs, ingredient counts, strike radii, the time budget, the
@@ -218,7 +219,7 @@ recharger's battery and taper are authored; dodge and hover limits are the Frame
 
 | Assembly (`src/`) | What it holds |
 | --- | --- |
-| `PhobosPatches.Harrier` (`Phobos.VehiclePatches`) | `AirborneCrewKeepsMap`, `RimPactsArrivalFilter`, `SortieGate`, `HoverGate` |
+| `PhobosPatches.Harrier` (`Phobos.VehiclePatches`) | `AirborneCrewKeepsMap`, `RimPactsSortieExemption`, `SortieGate`, `HoverGate`, `Rules/` |
 | | `HarrierEvasion`, `BombCaseRename`, `DisassemblyTrace` |
 | `PhobosPatches.AircraftRearm` | `RearmOneKind`: one kind to a magazine, per aircraft namespace; `SortieOverHome` (0.41.0): a fixed-wing sortie may strike a home map, its arrival, circling point and return judged as on a strike map; `SortieFuel` (0.42.0): the jets' own sortie fuel sum applied in Vehicle Framework 1.7's destination picker |
 | `PhobosPatches.CloseAirSupport` | `CloseAirSupportPatchesMod`: its page and the handling flag |

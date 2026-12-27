@@ -34,8 +34,11 @@ def row_number(value):
 
 
 def is_watch(entry):
-    """A name of the game's that our tools copy: watched like a patch's fault, with its reason and no row in the register."""
-    return bool(entry.get('why')) and entry['row'] == 'watch'
+    """A name our tools copy or a setting of ours rests on: watched like a patch's fault, with its reason and no row in the register.
+
+    Its row is "watch", or "watch (WHAT)" where there is more than one, so each can be marked read by itself.
+    """
+    return bool(entry.get('why')) and re.match(r'^watch( \(.+\))?$', str(entry['row'])) is not None
 
 
 class TemporaryPatchesListTests(unittest.TestCase):

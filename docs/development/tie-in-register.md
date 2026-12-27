@@ -241,7 +241,7 @@ C# lives in `src/PhobosPatches.*`. Rows marked **fault** are in [patches for oth
 | 长征工业合作社——电力系统 (`ChangzhengCoop.Power`) | Its nuclear boiler, blowing up with a payload aboard, gives a radiation dose and fallout (0.47.0) | XML | `Mods/ChangzhengPower` |
 | Dubs Rimatomics (`Dubwise.Rimatomics`) | Its nuclear strike on a map gives a radiation dose and fallout scaled by its yield, after a base's held reserve is brought out (0.60.0, with Framework 0.504.0's by-name hook on `NuclearStrike.StartStrike`) | XML (+ Framework C#) | `Mods/Rimatomics` |
 | The Dead Man's Switch - Legion (`Srxf.DeadManSwitch.Legion`) | Its nuclear strike gives our radiation by distance and shelter in place of its corrosion on everyone on the map (0.48.0; a setting) | C# + XML | `Mods/DmsLegion` |
-| RimPacts (`wowgag.RimPacts`) | War quest countdown; arrival-filter fix (**fault**); the sortie gate says why | C# | `Mods/RimPacts/1.7` |
+| RimPacts (`wowgag.RimPacts`) | War quest countdown; assaults leave empty vehicles alone (**fault**); the sortie gate says why, and a setting lifts it | C# | `Mods/RimPacts/1.7` |
 | Visit Settlements (`ninagoblin.visitsettlements`) | Visited map stays open during a battle (**fault**); food-drop guard (**fault**) | C# | `Mods/VisitSettlements/1.7` |
 | Vanilla Factions Expanded - Classical (`OskarPotocki.VFE.Classical`) | A scorpion raid saved mid-raid loads with its orders (**fault**) | C# | `Mods/Classical/1.7` |
 | Nice Research Tab (`andromeda.niceresearchtab`) | A lock and blank removal around its cached unlock list (**fault**) | C# | `Mods/NiceResearchTab/1.7` |
