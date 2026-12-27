@@ -303,6 +303,9 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
   phobos_modkit python-tests --root ../../.. --json` (from `external/phobos-modkit/python`) names the slowest five to speed up
   first. The reference site step names its `inputs` and is not run again while they are unchanged since its last pass: **a new
   file it reads goes into that list in `config/gate.json`**, or a change to it goes unseen; `check-all.py --fresh` runs everything.
+- **A gate step that opens our built DLLs goes in the stage after the builds** (28 Dec 2026), never beside them: there it met a DLL half
+  replaced, and failed at random or passed without having seen it. `tests/test_gate_order.py` holds the steps we have to it, and
+  holds `DebugType` in `Directory.Build.props`: set in the targets file, it made every build replace every DLL, changed or not.
 - **Our Python is linted for faults by ruff** (the owner's "Yes, write the record and start the Now batch", 13 Dec 2026;
   `docs/development/gate-improvements.md`, item 12): the gate's "python lint" step, with the rules in `ruff.toml`, each one a real
   fault (an undefined name, a test method defined twice, a repeated key), never style. **A finding is fixed, not excused**; a rule

@@ -13,5 +13,9 @@
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <GenerateDependencyFile>false</GenerateDependencyFile>
+    <!-- No debug files. Here, never in Directory.Build.targets: by then the SDK has already decided that a .pdb is made, and as none
+         ever was, every build compiled every project again and replaced its DLL, changed or not. The gate's checks met a DLL half
+         replaced (28 Dec 2026). -->
+    <DebugType>none</DebugType>
   </PropertyGroup>
 </Project>

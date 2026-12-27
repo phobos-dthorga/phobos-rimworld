@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "Every check before a commit (AGENTS.md): python scripts/check-all.py runs them and prints only what failed.",
+  "description": "Every check before a commit (AGENTS.md): python scripts/check-all.py runs them and prints only what failed. A step that reads our built DLLs goes in the stage after the builds (scripts/AGENTS.md).",
   "stages": [
     {
       "name": "Build and check",
@@ -49,16 +49,6 @@
                     "external/phobos-log", "external/phobos-scope"]},
         {"name": "picture edges", "run": ["{python}", "scripts/art/edge_check.py", "check"]},
         {"name": "mod layout and text keys", "run": ["{python}", "scripts/check-mod-layout.py"]},
-        {"name": "vehicle schemas", "run": ["{python}", "scripts/check-vehicle-schemas.py"]},
-        {"name": "example mod", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaExampleMod"]},
-        {"name": "mail example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaMailExample"]},
-        {"name": "identity example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaIdentityExample"]},
-        {"name": "UI kit example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaUiExample"]},
-        {"name": "satellite kit example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaSatelliteExample"]},
-        {"name": "world line example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaLineExample"]},
-        {"name": "machine example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaMachineExample"]},
-        {"name": "news example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaNewsExample"]},
-        {"name": "welcome kit example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaWelcomeExample"]},
         {"name": "upgrade trees", "run": ["{python}", "scripts/check-upgrade-trees.py"]},
         {"name": "gun labels", "run": ["{python}", "scripts/check-gun-labels.py"]},
         {"name": "python lint", "run": ["{python}", "-m", "ruff", "check", "scripts", "tests", "assets", "--no-cache", "--quiet"]},
@@ -77,18 +67,28 @@
         {"name": "changelog {dir}", "each": "mods/*/CHANGELOG.md", "lane": "changelogs",
          "run": ["{python}", "scripts/release.py", "changelog", "{path}"]},
         {"name": "shared rules", "cwd": "external/phobos-modkit/python",
-         "run": ["{python}", "-m", "phobos_modkit", "rules", "check", "--root", "../../.."]},
-        {"name": "python tests", "parser": "unittest", "cwd": "external/phobos-modkit/python",
-         "run": ["{python}", "-m", "phobos_modkit", "python-tests", "--root", "../../.."],
-         "atCommit": ["{python}", "-m", "unittest", "discover", "-s", "../../../tests", "-t", "../../../tests", "-p", "test_test_evidence.py"]}
+         "run": ["{python}", "-m", "phobos_modkit", "rules", "check", "--root", "../../.."]}
       ]
     },
     {
-      "name": "Rule tests",
+      "name": "Tests and checks of the built assemblies",
       "steps": [
         {"name": "member targets", "requires": "dotnet", "run": ["{python}", "scripts/check-targets.py"]},
         {"name": "test {stem}", "each": "tests/*/*.csproj", "lane": "dotnet", "parser": "dotnet-test", "requires": "dotnet",
-         "run": ["dotnet", "test", "{path}", "--nologo"]}
+         "run": ["dotnet", "test", "{path}", "--nologo"]},
+        {"name": "python tests", "parser": "unittest", "cwd": "external/phobos-modkit/python",
+         "run": ["{python}", "-m", "phobos_modkit", "python-tests", "--root", "../../.."],
+         "atCommit": ["{python}", "-m", "unittest", "discover", "-s", "../../../tests", "-t", "../../../tests", "-p", "test_test_evidence.py"]},
+        {"name": "vehicle schemas", "run": ["{python}", "scripts/check-vehicle-schemas.py"]},
+        {"name": "example mod", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaExampleMod"]},
+        {"name": "mail example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaMailExample"]},
+        {"name": "identity example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaIdentityExample"]},
+        {"name": "UI kit example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaUiExample"]},
+        {"name": "satellite kit example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaSatelliteExample"]},
+        {"name": "world line example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaLineExample"]},
+        {"name": "machine example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaMachineExample"]},
+        {"name": "news example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaNewsExample"]},
+        {"name": "welcome kit example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaWelcomeExample"]}
       ]
     }
   ]
