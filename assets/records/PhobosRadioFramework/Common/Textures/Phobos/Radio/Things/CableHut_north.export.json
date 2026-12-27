@@ -1,5 +1,5 @@
 {
-  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/CableHut.png",
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/CableHut_north.png",
   "source": "assets/phobos-radio/generated/cable-hut/cable-hut-1.png",
   "source_sha256": "be3af4d060cb3fe49734228701fd15776fcf31f3c9105ad7d4ad856b682a2554",
   "target_sha256": "dfab63e333d3a749eeea45983fb8ea56e7d07af574db0691cc1046dcbb1fcd71",

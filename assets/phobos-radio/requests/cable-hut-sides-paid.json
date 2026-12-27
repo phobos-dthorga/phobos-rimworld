@@ -11,7 +11,7 @@
   ],
   "references": [
    {
-    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/CableHut.png",
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/CableHut_north.png",
     "role": "the same hut seen from its front, our approved picture: keep every material, colour, proportion and line weight; draw it turned as the words say"
    }
   ],
@@ -22,7 +22,10 @@
    "cut": "sprite",
    "size": "2 by 2 cells, drawSize (2, 2), as the front",
    "why": "it stands on the map, so the paid route (assets/AGENTS.md); one try each, as the owner chose for the front",
-   "note": "once both are picked, in one change: CableHut.png is renamed CableHut_north.png with its record (the front shows while the hut faces north, as the harbour boards do, so a hut already built looks the same); graphicClass becomes Graphic_Multi; rotatable false goes; its line in config/def-checks.json goes; west is the side mirrored by the game"
+   "note": "in since Radio 0.559.3: the hut turns (Graphic_Multi). The owner picked try 1 of each, 27 Dec 2026, noting that the vent and the hatch had not turned; assets/phobos-radio/turn_cable_hut_roof.py turns them, as tries of their own",
+   "ships_tries": {
+    "1-turned": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/CableHut_south.png"
+   }
   },
   "prompt": "STEEP VIEW FROM ABOVE AND SLIGHTLY IN FRONT, EXACTLY AS IMAGE 1 IS DRAWN: the camera looks nearly straight down, so the flat roof fills the upper three quarters of the object and only a low strip of wall shows below it. No isometric angle, no diagonal edges, no second wall: every edge of the roof runs level or upright on the canvas.\n\nBACKGROUND: one flat, plain, pure white, right up to the object's black outline on every side. No dark backdrop, no gradient, no glow, no halo, no shadow on the ground.\n\nImage 1 is a small square brick hut seen from its front. Draw THE SAME HUT turned half way round, so that its BACK wall faces the bottom of the canvas and its door faces away from us, out of sight.\n\nWhat we see, from the top of the canvas to the bottom:\n1. The same roof slab, turned half way round with the hut: the round hatch lid is now LEFT of the middle and the large square ventilator is now RIGHT of the middle.\n2. Along the lower edge of the roof, the narrow dark gutter, with one grey steel downpipe running from it straight down the wall near the left corner.\n3. The back wall, a low strip of plain dark red brick. In its middle, one small wide steel air grille with three dark slots. NO door, NO cables, NO copper collars and NO concrete block: those are on the far side.\n4. The thin grey concrete step along the foot of the wall.\n\nKeep from Image 1, unchanged: the overall size and outline, the pale grey concrete roof slab with its raised rim, the ventilator and the hatch at their same size and in their same materials, the narrow dark gutter, the dark red brick with its thin mortar lines, the grey step along the foot of the wall, and the height of the wall strip.\n\nStyle: exactly as Image 1, a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read at once when drawn only 128 pixels wide.\n\nSquare canvas, the hut centred and filling about 88 percent of it. No text, letters, numbers, signs, logos, lamps, lights, dials, people, animals or plants. No mast, aerial, pole or fence, and no wires in the air."
  },
@@ -38,7 +41,7 @@
   ],
   "references": [
    {
-    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/CableHut.png",
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/CableHut_north.png",
     "role": "the same hut seen from its front, our approved picture: keep every material, colour, proportion and line weight; draw it turned as the words say"
    }
   ],
@@ -49,8 +52,36 @@
    "cut": "sprite",
    "size": "2 by 2 cells, drawSize (2, 2), as the front",
    "why": "it stands on the map, so the paid route (assets/AGENTS.md); one try each, as the owner chose for the front",
-   "note": "once both are picked, in one change: CableHut.png is renamed CableHut_north.png with its record (the front shows while the hut faces north, as the harbour boards do, so a hut already built looks the same); graphicClass becomes Graphic_Multi; rotatable false goes; its line in config/def-checks.json goes; west is the side mirrored by the game"
+   "note": "in since Radio 0.559.3: the hut turns (Graphic_Multi). The owner picked try 1 of each, 27 Dec 2026, noting that the vent and the hatch had not turned; assets/phobos-radio/turn_cable_hut_roof.py turns them, as tries of their own",
+   "ships_tries": {
+    "1-turned": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/CableHut_east.png",
+    "1-west": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/CableHut_west.png"
+   },
+   "turns_about": {
+    "1-turned": [
+     512,
+     514
+    ],
+    "1-west": [
+     512,
+     514
+    ]
+   }
   },
-  "prompt": "STEEP VIEW FROM ABOVE AND SLIGHTLY IN FRONT, EXACTLY AS IMAGE 1 IS DRAWN: the camera looks nearly straight down, so the flat roof fills the upper three quarters of the object and only a low strip of wall shows below it. No isometric angle, no diagonal edges, no second wall: every edge of the roof runs level or upright on the canvas.\n\nBACKGROUND: one flat, plain, pure white, right up to the object's black outline on every side. No dark backdrop, no gradient, no glow, no halo, no shadow on the ground.\n\nImage 1 is a small square brick hut seen from its front. Draw THE SAME HUT turned a quarter, so that we look at its RIGHT-HAND END wall: that wall faces the bottom of the canvas, and the front with the door faces the LEFT edge of the canvas, out of sight.\n\nWhat we see, from the top of the canvas to the bottom:\n1. The same roof slab, turned a quarter with the hut: the large square ventilator is now in the UPPER half of the roof and the round hatch lid is in the LOWER half, one above the other, both in the middle from left to right.\n2. Along the lower edge of the roof, a plain dark edge.\n3. The end wall, a low strip of plain dark red brick with no opening in it. NO door on it.\n4. At the far LEFT end of that strip, just past the corner, the three thick black cables seen from the side: one behind the other, so they look like a single thick black curve that comes out to the left, bends down and ends in the low square grey concrete block. They stick out only a little beyond the wall.\n5. The thin grey concrete step along the foot of the wall.\n\nKeep from Image 1, unchanged: the overall size and outline, the pale grey concrete roof slab with its raised rim, the ventilator and the hatch at their same size and in their same materials, the narrow dark gutter, the dark red brick with its thin mortar lines, the grey step along the foot of the wall, and the height of the wall strip.\n\nStyle: exactly as Image 1, a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read at once when drawn only 128 pixels wide.\n\nSquare canvas, the hut centred and filling about 88 percent of it. No text, letters, numbers, signs, logos, lamps, lights, dials, people, animals or plants. No mast, aerial, pole or fence, and no wires in the air."
+  "prompt": "STEEP VIEW FROM ABOVE AND SLIGHTLY IN FRONT, EXACTLY AS IMAGE 1 IS DRAWN: the camera looks nearly straight down, so the flat roof fills the upper three quarters of the object and only a low strip of wall shows below it. No isometric angle, no diagonal edges, no second wall: every edge of the roof runs level or upright on the canvas.\n\nBACKGROUND: one flat, plain, pure white, right up to the object's black outline on every side. No dark backdrop, no gradient, no glow, no halo, no shadow on the ground.\n\nImage 1 is a small square brick hut seen from its front. Draw THE SAME HUT turned a quarter, so that we look at its RIGHT-HAND END wall: that wall faces the bottom of the canvas, and the front with the door faces the LEFT edge of the canvas, out of sight.\n\nWhat we see, from the top of the canvas to the bottom:\n1. The same roof slab, turned a quarter with the hut: the large square ventilator is now in the UPPER half of the roof and the round hatch lid is in the LOWER half, one above the other, both in the middle from left to right.\n2. Along the lower edge of the roof, a plain dark edge.\n3. The end wall, a low strip of plain dark red brick with no opening in it. NO door on it.\n4. At the far LEFT end of that strip, just past the corner, the three thick black cables seen from the side: one behind the other, so they look like a single thick black curve that comes out to the left, bends down and ends in the low square grey concrete block. They stick out only a little beyond the wall.\n5. The thin grey concrete step along the foot of the wall.\n\nKeep from Image 1, unchanged: the overall size and outline, the pale grey concrete roof slab with its raised rim, the ventilator and the hatch at their same size and in their same materials, the narrow dark gutter, the dark red brick with its thin mortar lines, the grey step along the foot of the wall, and the height of the wall strip.\n\nStyle: exactly as Image 1, a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read at once when drawn only 128 pixels wide.\n\nSquare canvas, the hut centred and filling about 88 percent of it. No text, letters, numbers, signs, logos, lamps, lights, dials, people, animals or plants. No mast, aerial, pole or fence, and no wires in the air.",
+  "holes": {
+   "1-turned": [
+    [
+     131,
+     890
+    ]
+   ],
+   "1-west": [
+    [
+     893,
+     890
+    ]
+   ]
+  }
  }
 ]

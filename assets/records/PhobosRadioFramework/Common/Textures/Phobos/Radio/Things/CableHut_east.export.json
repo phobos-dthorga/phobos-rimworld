@@ -1,0 +1,28 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/CableHut_east.png",
+  "source": "assets/phobos-radio/generated/cable-hut-side/cable-hut-side-1-turned.png",
+  "source_sha256": "7da978b95a615d8cd4c2619af86da9c5d47b7bedf64794c02b6f208cc3acbc7f",
+  "target_sha256": "37e43b6200a4ec34a22b72713b9023f3817df38416ca43fe10253f06ee543b96",
+  "size": [
+    256,
+    256
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": null,
+  "holes": [
+    [
+      131,
+      890
+    ]
+  ],
+  "centre": [
+    512,
+    514
+  ],
+  "white_left": [],
+  "date": "2026-12-27T19:25:52",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

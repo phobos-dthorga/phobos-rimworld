@@ -5,6 +5,19 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.559.3] - 2026-12-27 - Draft
+
+The cable hut turns (slice wl-s8; docs/development/world-lines.md, WL29): its back and side are the owner's picks of 27 Dec 2026, AI-generated, with the roof's vent and hatch
+turned by script after the owner's note. No setting is added, removed or given a new default.
+
+### Changed
+
+- **The cable hut can be turned before you place it.** Its door, its back and each side have a picture of their own.
+
+### Save compatibility
+
+- Safe to update mid-game. A hut already built looks as it did.
+
 ## [0.559.2] - 2026-12-27 - Draft
 
 The cable hut has its own picture (slice wl-s8; docs/development/world-lines.md, WL29): the owner's pick of 27 Dec 2026, AI-generated, in place of the stand-in. No setting

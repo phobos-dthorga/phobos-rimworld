@@ -3,7 +3,8 @@
   <!-- The cable hut (Radio 0.558.0; docs/development/world-lines.md, WL29; the owner's card of 27 Dec 2026, wl-cable-hut: "Yes, a cable hut"): where a telephone cable across the world map ends at home. One that
        is whole enough and has power is enough for every cable that comes in. It is joined to the radio station by wire nobody has to lay, a simplification. It does not pack up: the cable comes up through its
        floor. Its cost, work, hit points, 60 W and the half at which it stops working are authored [A]: the watts are about what a rack of line amplifiers for a few pairs would take, not looked up.
-       Its picture is the owner's pick of 27 Dec 2026 (Radio 0.559.2). It does not turn until it has its other two sides (assets/phobos-radio/requests/cable-hut-sides-paid.json). -->
+       Its pictures are the owner's picks of 27 Dec 2026 (Radio 0.559.2 and 0.559.3). It turns: facing north shows its door, as the harbour boards do. The west side has a picture of its own, as the east one
+       mirrored would change the vent and the hatch over (assets/phobos-radio/turn_cable_hut_roof.py). -->
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosRadio_CableHut</defName>
     <label>cable hut</label>
@@ -11,18 +12,18 @@
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>Phobos/Radio/Things/CableHut</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(2,2)</drawSize>
       <shadowData>
         <volume>(1.7,0.6,1.7)</volume>
       </shadowData>
     </graphicData>
+    <uiIconPath>Phobos/Radio/Things/CableHut_north</uiIconPath>
     <altitudeLayer>Building</altitudeLayer>
     <passability>Impassable</passability>
     <blockWind>true</blockWind>
     <fillPercent>0.75</fillPercent>
     <canOverlapZones>false</canOverlapZones>
-    <rotatable>false</rotatable>
     <size>(2,2)</size>
     <statBases>
       <MaxHitPoints>300</MaxHitPoints>

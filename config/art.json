@@ -6,9 +6,7 @@
     "assets",
     "mods"
   ],
-  "waiting": [
-    "assets/phobos-radio/requests/cable-hut-sides-paid.json"
-  ],
+  "waiting": [],
   "sets": [
     {
       "id": "phobos-radio",

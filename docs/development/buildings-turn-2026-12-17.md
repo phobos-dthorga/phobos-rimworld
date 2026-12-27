@@ -79,6 +79,12 @@ These stay listed in `notRotatable` until their side pictures are in; **the owne
 - **A standing tower upgrade** (5): the three radars and the two microwave dishes (above).
 - **The VLF stations** (2): their own reason, fault-read F8: no turned picture and an aerial field that always lies north. Since Signals and Society 0.512.0 the stations built new take their towers' whole ground in two new Defs (4 in all), still unturned: their pictures are drawn once, hall to the south.
 
+**What the cable hut's side pictures taught** (Signals and Society 0.559.3, 27 Dec 2026; the owner's note on them):
+
+- **Say in the request which way each part on top points**, not only where it sits: the painter moved the vent and the hatch with the roof and left the slats and the handle facing as on the front.
+- **Look at west apart**: the game mirrors east for it, which changes over any two parts that lie one behind the other. Then west needs a picture of its own (`Name_west.png`).
+- **Both are mended without a new try** where the parts are flat shapes in a frame: `assets/phobos-radio/turn_cable_hut_roof.py`.
+
 ## The owner's answers (17 Dec 2026, by card in the session)
 
 | Card | Question | Agent's lean | **Owner's answer** |
