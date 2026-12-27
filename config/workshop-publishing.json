@@ -117,6 +117,15 @@
           "date": "2026-12-27",
           "visibility": "private"
         }
+      ],
+      "uploadedPage": "82a41b10017fa0e0",
+      "pageUploads": [
+        {
+          "version": "0.28.0",
+          "date": "2026-12-28",
+          "visibility": "private",
+          "tag": "PhobosSubmarines-v0.28.0-page2"
+        }
       ]
     },
     "PhobosWeather": {
@@ -150,6 +159,15 @@
           "version": "0.5.0",
           "date": "2026-12-14",
           "visibility": "private"
+        }
+      ],
+      "uploadedPage": "0702847f290116a2",
+      "pageUploads": [
+        {
+          "version": "0.5.0",
+          "date": "2026-12-28",
+          "visibility": "private",
+          "tag": "PhobosWeather-v0.5.0-page2"
         }
       ]
     },
@@ -248,6 +266,15 @@
           "date": "2026-12-23",
           "visibility": "private"
         }
+      ],
+      "uploadedPage": "97a9e18619b8c21a",
+      "pageUploads": [
+        {
+          "version": "0.27.0",
+          "date": "2026-12-28",
+          "visibility": "private",
+          "tag": "PhobosChemistry-v0.27.0-page2"
+        }
       ]
     },
     "PhobosFactoryAdditions": {
@@ -312,6 +339,15 @@
           "version": "0.23.2",
           "date": "2026-12-27",
           "visibility": "private"
+        }
+      ],
+      "uploadedPage": "fba21af2704f4df9",
+      "pageUploads": [
+        {
+          "version": "0.23.2",
+          "date": "2026-12-28",
+          "visibility": "private",
+          "tag": "PhobosFactoryAdditions-v0.23.2-page2"
         }
       ]
     },
@@ -390,6 +426,15 @@
           "version": "0.23.0",
           "date": "2026-12-27",
           "visibility": "private"
+        }
+      ],
+      "uploadedPage": "9e883925fe22dfb1",
+      "pageUploads": [
+        {
+          "version": "0.23.0",
+          "date": "2026-12-28",
+          "visibility": "private",
+          "tag": "PhobosFarming-v0.23.0-page2"
         }
       ]
     },
@@ -789,6 +834,15 @@
           "date": "2026-12-22",
           "visibility": "private"
         }
+      ],
+      "uploadedPage": "8ab893bef92fbc05",
+      "pageUploads": [
+        {
+          "version": "0.56.1",
+          "date": "2026-12-28",
+          "visibility": "private",
+          "tag": "PhobosMedical-v0.56.1-page2"
+        }
       ]
     },
     "PhobosPatches": {
@@ -842,6 +896,15 @@
           "version": "0.67.1",
           "date": "2026-12-27",
           "visibility": "private"
+        }
+      ],
+      "uploadedPage": "5a445454b2377044",
+      "pageUploads": [
+        {
+          "version": "0.67.1",
+          "date": "2026-12-28",
+          "visibility": "private",
+          "tag": "PhobosPatches-v0.67.1-page2"
         }
       ]
     },
@@ -1290,6 +1353,15 @@
           "date": "2026-12-27",
           "visibility": "private"
         }
+      ],
+      "uploadedPage": "38e033905390aed3",
+      "pageUploads": [
+        {
+          "version": "0.176.1",
+          "date": "2026-12-28",
+          "visibility": "private",
+          "tag": "PhobosVehicles-v0.176.1-page2"
+        }
       ]
     },
     "PhobosWaterTap": {
@@ -1328,6 +1400,15 @@
           "version": "0.6.1",
           "date": "2026-12-17",
           "visibility": "private"
+        }
+      ],
+      "uploadedPage": "694824663f247e26",
+      "pageUploads": [
+        {
+          "version": "0.6.1",
+          "date": "2026-12-28",
+          "visibility": "private",
+          "tag": "PhobosWaterTap-v0.6.1-page2"
         }
       ]
     }
