@@ -142,7 +142,7 @@ nothing yet.
 <!-- end generated -->
 
 - **Before you buy a noise canceller, read the antenna's pane.** *Mostly from* a machine: it will help greatly. *Loudest of many*: it will hardly help.
-- **Machines at rest are nearly silent**: workbenches with nobody at them, doors, turrets with no target.
+- **Machines at rest are nearly silent**: workbenches with nobody at them, doors, turrets with no target. **Antennas, dishes and telescopes make no noise themselves.**
 - **Repair worn machines.** Below half its hit points a machine arcs, and can be heard four times as far.
 - **The worst neighbours** are spark gaps (Tesla coils, high-voltage fishing gear), railguns, shield generators and sun lamps.
 - **Noise is far worse on HF.** Put HF antennas well away from everything.

@@ -43,21 +43,41 @@
            not loaded matches nothing. -->
       <li><things><li>DMSE_SearchRadar</li><li>DMSE_FireControlRadar</li><li>DMSE_OTHWarningRadar</li><li>IRBM_AntiMissileRadar_Basic</li><li>IRBM_AntiMissileRadar_Advanced</li></things>
         <kind>Clicks</kind><why>a radar's pulses</why></li>
-      <li><things><li>IRBM_CIWS_Guns</li></things><kind>Clicks</kind><rest>NoTarget</rest><why>traverse motors</why></li>
+      <!-- Radio 0.563.1: they wait for a missile nearly all their lives. NoTarget never held for them, as their class is no turret of the game's,
+           so they counted at full power day and night. The railgun keeps its capacitors charged, so it is not among them. -->
+      <li><things><li>IRBM_CIWS_Guns</li></things><kind>Clicks</kind><rest>Mostly</rest><why>traverse motors</why></li>
+      <li><things><li>IRBM_CIWS_Laser</li></things><kind>SteadyHash</kind><rest>Mostly</rest><why>its laser's power supply</why></li>
       <li><things><li>HotTub</li></things><kind>Clicks</kind><why>a pump and a heater</why></li>
       <li><things><li>CO_SolarArrayGenerator</li><li>SpaceshipSolarHull</li></things><kind>SteadyHash</kind><why>an inverter</why></li>
       <li><things><li>VVE_GarageAutoDoorLarge</li></things><kind>Clicks</kind><rest>Mostly</rest><why>a door motor</why></li>
       <li><things><li>PhobosVehicleHookUp</li></things><kind>SteadyHash</kind><why>a vehicle's charger</why></li>
       <li><things><li>VFE_Hydroponics_Tilable</li><li>HydroponicsBasin</li></things><kind>Clicks</kind><why>a small pump</why></li>
       <li><things><li>VacBarrier</li><li>VGE_VacBarrierTriple</li><li>GravshipShieldGenerator</li></things><kind>SteadyHash</kind><why>its field's power supply</why></li>
+      <!-- Our own other mods' (Radio 0.563.1): the pumps at a line's end; a cell that runs on heavy direct current; and a kiln, whose glow is its fire
+           and not a lamp. -->
+      <li><things><li>PhobosFramework_WaterLinePump</li><li>PhobosFramework_FuelLinePump</li></things><kind>Clicks</kind><why>a pump's motor</why></li>
+      <li><things><li>PhobosChemistry_HydrogenCell</li></things><kind>SteadyHash</kind><why>its rectifier</why></li>
+      <li><things><li>PhobosChemistry_LimeKiln</li></things><kind>Clicks</kind><why>a blower's motor</why></li>
       <li><things><li>PhobosRadio_BaseStation</li><li>PhobosRadio_HfStation</li></things><kind>Whistles</kind><why>its own synthesiser</why></li>
       <li><thingClass>RimWorld.Building_Door</thingClass><kind>Clicks</kind><rest>Mostly</rest><why>a door motor</why></li>
       <!-- Radio 0.128.0 (RR12): our own radars' pulses, impulsive, so the noise blanker cuts them. Before the generators, as the first match
            decides. -->
       <li><comp>Phobos.Radio.CompRadar</comp><kind>Clicks</kind><why>a radar's pulses</why></li>
+      <!-- Radio 0.563.1: what is built to listen is built quiet. An observatory shields the gear at its dish, or the dish would hear nothing else:
+           until then a great dish's own supply, on the very cell it listens from, was some two hundred times all the rest of the colony. After the
+           radars, whose pulses go out through the antenna itself. -->
+      <li><comp>Phobos.Radio.CompTelescope</comp><kind>Quiet</kind><why>its gear is shielded</why></li>
+      <li><comp>Phobos.Radio.CompAntenna</comp><kind>Quiet</kind><why>its gear is shielded</why></li>
       <li><comp>RimWorld.CompPowerPlantSolar</comp><kind>SteadyHash</kind><why>an inverter</why></li>
       <li><comp>RimWorld.CompPowerPlantWind</comp><kind>SteadyHash</kind><why>a generator and an inverter</why></li>
       <li><comp>RimWorld.CompPowerPlantWater</comp><kind>SteadyHash</kind><why>a generator and an inverter</why></li>
+      <!-- Radio 0.563.1: plants that take fuel and have no ignition, which the rule below would call engines. By name, as nothing in their Defs
+           tells a reactor's fuel or a boiler's from an engine's. -->
+      <li><things><li>ShipWallSmallColdNnclearGeneratorCabin</li><li>RefuseFusionReactor</li><li>Hope_GravReactor</li><li>DMS_ZeroPointReactor</li><li>APM_DynamoPoweredGenerator</li></things>
+        <kind>SteadyHash</kind><why>a reactor's generator</why></li>
+      <li><things><li>USH_SolarFlareBank</li></things><kind>SteadyHash</kind><why>its power converters</why></li>
+      <li><things><li>RefuseSubcriticalGenerator</li><li>RefuseSupercriticalGenerator</li><li>RefuseUltraGenerator</li></things>
+        <kind>SteadyHash</kind><why>a steam turbine's generator</why></li>
       <li><comp>RimWorld.CompPowerPlant</comp><with>RimWorld.CompRefuelable</with><kind>Clicks</kind><why>an engine's ignition</why></li>
       <li><comp>RimWorld.CompPowerPlant</comp><kind>SteadyHash</kind><why>a generator</why></li>
       <li><comp>RimWorld.CompPowerBattery</comp><kind>SteadyHash</kind><why>a charge controller</why></li>
@@ -103,6 +123,8 @@
       <li><group>VF_Vehicles</group><kind>Clicks</kind><why>workshop motors</why></li>
       <li><group>PhobosVehicles_MotorPool</group><kind>Clicks</kind><why>workshop motors</why></li>
       <li><group>PhobosFarming_Architect</group><kind>Clicks</kind><why>farm motors</why></li>
+      <li><group>PhobosDthorga</group><kind>SteadyHash</kind><why>power gear</why></li>
+      <li><group>PhobosChemistry_Architect</group><kind>Clicks</kind><why>compressors and pumps</why></li>
       <li><group>PhobosMedical_Architect</group><kind>Whistles</kind><why>medical electronics</why></li>
       <li><group>VGE_Fuel</group><kind>Clicks</kind><why>pumps and refinery motors</why></li>
       <li><group>CZF_Food</group><kind>Clicks</kind><why>food machinery</why></li>

@@ -245,6 +245,18 @@ public static class MachineNoise
     }
 
     /// <summary>
+    /// A machine's noise at one metre as it is now (Radio 0.158.0; here, game-free, since 0.563.1, so <c>scripts/machine-noise.py colony</c> runs the
+    /// very sum the game does): its own level (<paramref name="fixedDbm"/>, NaN for none) or one from its watts, a machine standing by at
+    /// <paramref name="restShare"/> of its power, and what its wear adds. −∞ for a machine with no power of its own to make noise with.
+    /// </summary>
+    public static double LevelNow(double fixedDbm, double perWattDbm, double capDbm, double watts, bool atRest, double restShare, double wornDb)
+    {
+        double level = double.IsNaN(fixedDbm) ? LevelDbm(perWattDbm, atRest ? watts * restShare : watts, capDbm)
+            : atRest ? fixedDbm + 10.0 * Math.Log10(Math.Max(restShare, 1e-6)) : fixedDbm;
+        return double.IsNegativeInfinity(level) ? level : level + wornDb;
+    }
+
+    /// <summary>
     /// How far a source of this level is counted, in cells (Radio 0.158.0): to where the inverse-square law brings it down to
     /// <paramref name="floorDbm"/>, a quiet receiver's own noise, held between the least and the most. −∞ reaches nothing. Until 0.158.0 it was
     /// scaled from 12 cells at -70 dBm and held to 24, so a loud machine stopped counting while still far over every receiver's floor.

@@ -27,10 +27,6 @@ public sealed class MachineNoiseProfile
     public NoiseWhen When = NoiseWhen.PowerOn;
     public bool Computer;
 
-    /// <summary>Its level at one metre for the watts it uses or makes now, in dBm in 12.5 kHz; −∞ at rest.</summary>
-    public double LevelDbm(float watts) =>
-        !float.IsNaN(FixedDbm) ? FixedDbm : MachineNoise.LevelDbm(PerWattDbm, watts, CapDbm);
-
     /// <summary>Whether it is only standing by now (Radio 0.158.0). A bench is looked at through the cell its worker stands on, so this costs a
     /// look at one cell for a bench and nothing for most machines.</summary>
     public bool AtRest(Building building) => Rest switch
@@ -56,13 +52,8 @@ public sealed class MachineNoiseProfile
         SoundHitPoints <= 0 ? 0.0 : MachineNoise.WornDb(building.HitPoints / SoundHitPoints, rules.wornBelowShare, rules.wornMostDb);
 
     /// <summary>Its level at one metre now, for the watts it uses or makes: standing by or at work, sound or worn. −∞ for none.</summary>
-    public double LevelNow(Building building, float watts, bool atRest, RadioMachineNoiseDef rules)
-    {
-        double level = LevelDbm(float.IsNaN(FixedDbm) && atRest ? watts * rules.restShare : watts);
-        if (double.IsNegativeInfinity(level)) return level;
-        if (atRest && !float.IsNaN(FixedDbm)) level += 10.0 * Math.Log10(Math.Max(rules.restShare, 1e-6f));
-        return level + WornDb(building, rules);
-    }
+    public double LevelNow(Building building, float watts, bool atRest, RadioMachineNoiseDef rules) =>
+        MachineNoise.LevelNow(FixedDbm, PerWattDbm, CapDbm, watts, atRest, rules.restShare, WornDb(building, rules));
 }
 
 /// <summary>

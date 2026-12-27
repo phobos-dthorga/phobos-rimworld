@@ -5,6 +5,24 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.563.1] - 2026-12-27 - Draft
+
+The radio noise assessment of 27 Dec 2026 (docs/development/radio-machine-noise.md, "The assessment of 27 Dec 2026"): machines the rules judged wrongly.
+Which kind of noise each makes is agent-authored. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **A great telescope no longer hears its own power supply.** Once built it deafened itself, often with a hundred times the noise of its place, so no
+  quiet spot helped. It now hears about what the mouse showed when you placed it. A tape already half full keeps what it heard so far.
+- **Satellite dishes, tracking beams and the bounce array no longer hear themselves either**, so they pick up weaker signals.
+- **Reactors and steam plants are no longer taken for engines**, and D'thorga Chemistry's plants, line pumps and line transformers no longer count as
+  unknown electronics. A noise blanker helps beside a chemical works, and not beside a reactor.
+- **Missile-defence guns and lasers are nearly silent while they wait**, as turrets are.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.563.0] - 2026-12-27 - Draft
 
 A town's prices hold at its mines and farms too, for D'thorga Industry: slice wi-s4.9 (docs/development/world-industry-slice-4.md, piece 9). The words are

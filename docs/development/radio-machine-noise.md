@@ -5,7 +5,9 @@ and MN2, MN6, MN7 and MN8 in Radio Framework 0.115.0 (the four layers in the gam
 [as built](#mn2-mn6-mn7-and-mn8-as-built-radio-01150)), and MN4 and MN5 in 0.117.0 (the blanker cuts clicks alone, noise by band, world
 links hear the colony, [as built](#mn4-and-mn5-as-built-radio-01170)). **The levels were checked
 against real limits on 3 Dec 2026 and were too loud** ([the check](#the-levels-against-real-limits-checked-3-dec-2026)), and were set afresh the
-same day in 0.158.0, with MN11, MN12 and the model's faults ([as built](#the-noise-worked-out-afresh-as-built-radio-01580); rows 1064 and 1065). MN3, MN9 and MN10 are not built. The owner asked for this record the same day, and answered its
+same day in 0.158.0, with MN11, MN12 and the model's faults ([as built](#the-noise-worked-out-afresh-as-built-radio-01580); rows 1064 and 1065). **The owner's
+colony was looked over again on 27 Dec 2026**, and the machines judged wrongly put right in 0.563.1 ([the assessment](#the-assessment-of-27-dec-2026-as-built-radio-05631); row 3175).
+MN3, MN9 and MN10 are not built. The owner asked for this record the same day, and answered its
 seven choices the same day ([the owner's choices](#the-owners-choices)).
 
 **The owner's idea**, 30 Nov 2026: "In order to handle as many things as possible within a player's game that could be sources of
@@ -458,6 +460,49 @@ dBm in 12.5 kHz:
 - **MN9 and MN10**: noise along the power grid, and the chokes and filters that stop it.
 - **MN3**: the player's own word on each machine.
 - **Noise louder on HF is not heard further** on HF: a source has one reach for every band, for the cost.
+
+## The assessment of 27 Dec 2026, as built (Radio 0.563.1)
+
+The owner, 27 Dec 2026: "let's do an overall assessment", by category or by type, from their latest save and mod list; and, on its findings, "You may proceed" for the great dish, the
+machines judged wrongly and a report that does this in one command. The kinds below are the agent's [A], for the owner to revise.
+
+### What the colony sounds like now
+
+`python scripts/machine-noise.py colony`, on the save of 27 Dec 2026 with the rules of 0.563.1 [inferred: the game's own sums over a save, not read in the game].
+
+- **3,294 machines make noise, as 809 sources** (2,797 and 663 on 3 Dec 2026).
+- **Sun lamps are half of all noise made, and no antenna hears them**: all 17 stand too far off. Where a machine stands matters more than how loud it is.
+- **What the antennas do hear**: power plants and solar panels 28%, our own radio, radar and missile gear 24%, oil and chemistry 12%, heating and fridges 11%, workbenches and farms 9%,
+  pumps 8%.
+- **On 2 m**: the northern masts hear -95 dBm, the western -98, the southern -90 and the whip -87, about as on 3 Dec 2026. 8% of the map is under a usual station's own noise.
+- **2 of the 13 stations have a cure fitted**, a noise canceller each.
+
+### Faults found, and what was done
+
+| Fault | What was done |
+| --- | --- |
+| **A great dish heard its own power supply.** Its machine noise is counted from the very cell it listens from, so its 600 W (1,800 W with its radar on) were at one metre and at the cap. The save's own tape held -86.98 dBm, the cap being -87: about 21,000 K, where its place alone gives about 180 K at noon | **What listens is quiet**: telescopes and every antenna, by their comps, with the kind Quiet. Observatories shield the gear at the dish for this very reason. Radars come before that rule, as their pulses leave by the antenna |
+| **So did every antenna that draws power**: the tracking beams, the satellite dish and the bounce array, by 4 to 8 dB | The same rule |
+| **Fuel was taken for ignition**: a cold fusion cabin, reactors and steam plants made an engine's clicks | Nine plants by name, a steady hash |
+| **Our own machines were strays**: D'thorga Chemistry's plants, the line pumps and the line transformer | Their two Architect tabs and four names |
+| **Missile-defence guns and lasers never rested.** `NoTarget` asks whether a building is the game's `Building_Turret`, and IRBM's are not, so it never held | `Mostly`: they wait nearly all their lives |
+
+**Looked at and right as it is**: microwave dishes count no machine noise at all, as recorded, since a link's end there is the radio unit in the dish and not a thing on the map.
+
+### The report
+
+`scripts/machine-noise.py` gained `colony`, and its first report was put right: it had said that no figures were written yet, gave named machines no kind, counted silent radioisotopes as noisy, and could
+not see a comp set in a properties class's constructor, so our own radars and 11 powered types were missing or misjudged. It now tells such a comp by its name, as the game names its own. **The sums are the
+game's**: `tools/NoiseReport` compiles `src/PhobosRadio/Physics`, and a machine's level moved there (`MachineNoise.LevelNow`) so that both run one formula. It warns when an antenna hears itself.
+
+**Its limits**: a save holds no live watts, so solar panels count at noon and our plants at what their Defs say.
+
+**What a next game would need** [A]: its own reader of machines, their power and where they stand. The program takes those as plain figures and knows nothing of RimWorld.
+
+### Left for later
+
+- **Running vehicles' ignition noise** (EW25) and **thunderstorms on HF**: offered to the owner on 27 Dec 2026, each to be designed first.
+- **The large microwave dish is 60% of what the bounce array hears**, from four cells off. It is not an antenna by its comp, and its supply still counts; whether it should be quiet too is open.
 
 ## Slices the agent proposes [A]
 

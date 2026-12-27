@@ -25,6 +25,18 @@ public class MachineNoiseTests
     }
 
     [Fact]
+    public void AMachineStandsByAtAShareOfItsPowerWhetherItsLevelIsItsOwnOrFromItsWatts()
+    {
+        // A twentieth of its power is 13 dB less, by either road; wear adds to what is left; a machine with no watts stays silent, worn or not.
+        Assert.Equal(-60.0, MachineNoise.LevelNow(double.NaN, -90, -50, 1000, false, 0.05, 0), 6);
+        Assert.Equal(-73.01, MachineNoise.LevelNow(double.NaN, -90, -50, 1000, true, 0.05, 0), 2);
+        Assert.Equal(-80.0, MachineNoise.LevelNow(-80, -90, -50, 0, false, 0.05, 0), 6);
+        Assert.Equal(-93.01, MachineNoise.LevelNow(-80, -90, -50, 1000, true, 0.05, 0), 2);
+        Assert.Equal(-54.0, MachineNoise.LevelNow(double.NaN, -90, -50, 1000, false, 0.05, 6), 6);
+        Assert.True(double.IsNegativeInfinity(MachineNoise.LevelNow(double.NaN, -90, -50, 0, false, 0.05, 6)));
+    }
+
+    [Fact]
     public void ReachScalesWithLevelAndIsHeldInBounds()
     {
         // To where it falls to a hand-held's own -125 dBm: 20 dB for each ten times the distance.

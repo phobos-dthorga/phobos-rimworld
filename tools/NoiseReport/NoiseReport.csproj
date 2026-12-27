@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- A colony's radio noise (docs/development/radio-machine-noise.md): a console program that compiles the radio's game-free physics straight from src/,
+       as its tests do, and runs it over machines and antennas read from a save. It needs no RimWorld and ships in no mod.
+       python scripts/machine-noise.py colony runs it. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Phobos.Tools.NoiseReport</RootNamespace>
+    <OutputPath>bin/</OutputPath>
+    <GenerateDependencyFile>true</GenerateDependencyFile>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The whole physics folder and the Framework rules it stands on, as tests/PhobosRadio.Physics.Tests lists them. -->
+    <Compile Include="../../src/PhobosRadio/Physics/*.cs" Link="Physics/%(Filename)%(Extension)" />
+    <Compile Include="../../src/PhobosFramework/Rules/PathLossRule.cs" Link="Rules/PathLossRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/RadarRule.cs" Link="Rules/RadarRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/SeededPickRule.cs" Link="Rules/SeededPickRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/CardArtRule.cs" Link="Rules/CardArtRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/CorrespondenceRule.cs" Link="Rules/CorrespondenceRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/SpanRule.cs" Link="Rules/SpanRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/Vec3.cs" Link="Rules/Vec3.cs" />
+    <Compile Include="../../src/PhobosFramework/Computing/Rules/TransferRule.cs" Link="Computing/Rules/TransferRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Computing/Rules/StoreRule.cs" Link="Computing/Rules/StoreRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Space/Rules/*.cs" Link="Space/Rules/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

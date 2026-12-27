@@ -57,7 +57,7 @@ Everything is a Def. **"The rules Def" below is the one `Phobos.Radio.RadioRules
   - Real equipment is limited to about -77 dBm (a home's) or -67 dBm (an industrial one's), so a level above those is a fault or a spark gap.
 - **A machine with no tag** is judged by `PhobosRadio_MachineNoise` (`RadioMachineNoiseDef`, `Common/Defs/Radio/MachineNoise.xml`). Patch a rule into its `function` list, where the first match decides, or your Architect tab into `groups`.
   - A rule names a `comp`, a `thingClass` or `things` (defNames; one from a mod that is not loaded is no error).
-  - It takes a `kind`, a `why`, `mostWatts` (holds only up to that power) and `rest`: `Mostly` (a door), `Unattended` (a bench with nobody at it) or `NoTarget` (a turret), when it counts a twentieth of its power.
+  - It takes a `kind` (`Quiet` for a machine that makes none, as our antennas are), a `why`, `mostWatts` (holds only up to that power) and `rest`: `Mostly` (a door), `Unattended` (a bench with nobody at it) or `NoTarget` (a turret), when it counts a twentieth of its power.
 - **A station's `whistleCutDb`** (`CompProperties_Radio`) is how much of computers' whistles its operator is spared; the radio terminal's is 15. An upgrade can set the same figure (the notch filter), `noiseBlankerDb` (clicks), `noiseCancellerDb` (the one loudest source at the station's antenna) and `chokeNoiseDb` (all the colony's noise, on HF, for a station with coax).
 - `Common/Patches` shows how the vanilla materials and generators get theirs.
 

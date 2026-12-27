@@ -58,6 +58,8 @@ still waiting to be fixed when written up here.
 | A letter's "Yes" still works after what it asks about is gone, and then nothing happens | The answer never looks again at what it asks about | Grey the answer with the reason, and refuse in the service as well |
 | Something saved inside your object is `null` for a moment during a load, in a save from before you added it | The game reads a missing node as `null`, and your fallback runs only after the load | Make the fallback while loading, right after the `Scribe_Deep` line |
 | A feature never happens for anyone, with no error and a clean log | A question that always has an answer was compared with `null` | Ask the yes-or-no question by its own name |
+| A detector reads far too much wherever it stands, though the same spot read low before you built it | It counts itself among what it measures | Leave the thing itself out, or mark it silent |
+| A rule holds for the game's own turrets, and never for another mod's guns | It asks for a class of the game's that the other mod didn't build on | Look at the class before writing the rule, and test what the thing does |
 | A vehicle carried inside another is drawn as a bare body, and the people in it freeze | Overlays laid at spawn, and needs run by whoever ticks the pawn: held, it has neither | Lay the pictures for the carry, and tick and list the people from the holder |
 | A building that should turn into another thing is simply gone | It was destroyed before the new thing was placed, and placing it failed | Take it off the map first, keep it, and put it back if placing fails; try again later |
 | A thing costs two engines, or steel on top of steel, with another mod active | Both mods write its cost at start-up, and the second adds to the first | Copy the XML cost in `ResolveReferences`, check again once all start-up code has run |
@@ -899,6 +901,34 @@ category, make sure no stock line for it can sell: Combat Extended's packed turr
 
 **Ours:** D'thorga Signals and Society's packed wire antenna, given the antennas' trade tag with them on 14 Dec 2026. The trade net met it on 27 Dec 2026,
 and 0.559.1 took the tag off; `tests/test_def_checks.py` refuses it now.
+
+## A detector that measures itself
+
+**What you see.** A machine that listens, senses or measures gives a poor reading wherever it stands. While you place it the reading is good, and once it's
+built it's bad, so it looks as if the spot was at fault.
+
+**Why.** The machine is also one of the things being measured. It draws power, so it makes noise (or heat, or pollution), and it reads from its own cell, where its
+own share is as strong as it can be. Everything around it is lost under that. Before it's built it isn't in the sum, so the preview is right.
+
+**The fix.** Leave the asking thing out of its own sum, or give things that measure no output of their own. Then compare the reading before and after
+building on one spot: the two should be about the same.
+
+**Ours:** D'thorga Signals and Society's great dish telescope heard its own power supply from 0.193.0 on: about 21,000 K of noise where its place alone gives about 180. Tracking beams,
+satellite dishes and the bounce array did the same, more quietly. An assessment of every noise source found it on 27 Dec 2026, from a tape in a save that read exactly the
+loudest a machine may be, and 0.563.1 made what listens quiet. `python scripts/machine-noise.py colony` now warns of it.
+
+## A rule for turrets that another mod's guns never meet
+
+**What you see.** Something you do for turrets works on the game's own and on most mods', and never on one mod's guns. There's no error.
+
+**Why.** `building is Building_Turret` asks what a thing was built on, not what it does. A mod can write its gun straight on `Building`, with a target and a barrel of its
+own, and the test is then quietly false. A `false` that means "not idle" reads just like a gun that is always firing.
+
+**The fix.** Before you name another mod's thing in a rule, read what its class derives from. If it isn't the class your rule asks for, use a rule that doesn't ask, or read
+that mod's own field in a tie-in.
+
+**Ours:** the missile-defence guns of the IRBM mod counted as radio noise at full power day and night from 0.158.0 on, in a rule written for them by name. Found on 27 Dec 2026 by
+reading their class, and fixed in 0.563.1 with the rule doors use, as they wait nearly all the time.
 
 ## Catching these before players do
 
