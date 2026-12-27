@@ -4,6 +4,23 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.178.0] - 2026-12-28 - Draft
+
+The V-22 Osprey can dump fuel in flight: part of slice f35-s2.1 (test rows 3223 and 3224; the Framework's half is D'thorga Framework 0.921.0). The real CV-22 and CMV-22 dump fuel too;
+how fast was not found, so 15 units a second, a full tank in 100 seconds, is the agent's figure. No setting is added, removed or given a new default.
+
+### Added
+
+- **The V-22 Osprey can dump fuel in the air**: press Dump fuel... and choose how far down. Lighter, it can hover again. It never goes below what the flight home needs.
+
+### Dependencies
+
+- Needs D'thorga Framework 0.921.0 or newer.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.176.2] - 2026-12-28 - Draft
 
 Needs D'thorga Framework 0.914.2, which sets the rate itself (docs/development/vehicle-drill-rig.md). The words are agent-authored. No setting is added, removed or given a new

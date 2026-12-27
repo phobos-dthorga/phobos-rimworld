@@ -172,6 +172,9 @@ For **aircraft that fly over the map**, such as our [Osprey and Spartan](osprey-
 - **Thin air costs a helicopter twice**: its engines give less and its rotor needs more. **Lighten it, or wait for cooler air.**
 - **Where it lands counts too**: a line warns if it would arrive too heavy to hover there, and by default it **comes in for a rolling
   landing**, which wears its undercarriage a little.
+- **Too heavy on the way home?** A letter asks what it does there: **land rolling**, **circle until it has burnt enough fuel**, or **dump
+  fuel** (the Osprey). Choose nothing and it lands rolling where a strip is clear, or circles. The Osprey also has **Dump fuel...** in the
+  air; it never goes below what the flight home needs.
 - Land vehicles: [thin air in high country](vehicles-on-the-road.md#thin-air-in-high-country). **Thin air at height** turns it off.
 
 ## On the world map

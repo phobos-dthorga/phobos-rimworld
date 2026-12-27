@@ -208,6 +208,9 @@ public class ArrivalAction_PhobosComeHome : ArrivalAction_LandToCell
     public ArrivalAction_PhobosComeHome(VehiclePawn vehicle, MapParent home, IntVec3 cell, Rot4 rot) : base(vehicle, home, cell, rot)
     {
     }
+
+    /// <summary>The place it comes home to.</summary>
+    public MapParent? Home => FlightArrival.PlaceOf(this);
 }
 
 /// <summary>Outlines, while a stand is being placed, the ground the largest aircraft on the map with no stand would take there.</summary>

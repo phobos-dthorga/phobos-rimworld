@@ -153,6 +153,18 @@ internal sealed class VehiclePartWear
         return count == 0 ? missing : sum / count;
     }
 
+    /// <summary>The efficiency of the worst part bound to any of these roles, for parts that work only together (a lift system's);
+    /// <paramref name="missing"/> when none is bound.</summary>
+    public float WeakestEfficiency(IReadOnlyList<string> roles, float missing)
+    {
+        float worst = float.NaN;
+        for (int i = 0; i < roles.Count; i++)
+        {
+            foreach (VehicleComponent part in PartsOf(roles[i])) if (float.IsNaN(worst) || part.Efficiency < worst) worst = part.Efficiency;
+        }
+        return float.IsNaN(worst) ? missing : worst;
+    }
+
     /// <summary>The average share of full health of the role's parts (how worn they are, where efficiency is what they still do),
     /// or <paramref name="missing"/> when the vehicle has none.</summary>
     public float PartHealthShare(string role, float missing)

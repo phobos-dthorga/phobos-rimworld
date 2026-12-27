@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.921.0] - 2026-12-28 - Draft
+
+An aircraft too heavy to hover asks how it should come down, fuel can be dumped in flight, and the shared parts of a jet's lift system and hot exhaust: slice f35-s2.1 of the F-35B's
+design (docs/development/vehicle-f35b.md, JT11, JT13 and JT14; test rows 3223 to 3225). The jet's own part waits for her pictures. The figures and the words are
+the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Coming home too heavy to hover, an aircraft asks you first.** A letter comes while it is still on its way, with what each answer costs: land rolling, circle until it has burnt
+  enough fuel, or dump fuel. With no answer it does what it did before: it lands rolling where a strip is clear, or circles.
+- **Dump fuel in the air**, on aircraft that can. You choose how far down, and it never goes below what the flight home needs. The V-22 Osprey can, with D'thorga Vehicles 0.178.0.
+
+### For modders
+
+- CompProperties_PhobosFlight has fuelDumpPerSecond and exhaust. An exhaust spot lights wood and carpet and wears other floors out; PhobosHeatProofFloorExtension on a TerrainDef
+  takes the heat away.
+- A jet's lift system may be parts of its own (LiftFan, LiftShaft, LiftNozzle, RollPost, LiftDoor) with PhobosVehicleSystem_LiftSystem for their wear. The worst of them decides
+  how much it can hold up, and the turbofan schematic shows it.
+
+### Save compatibility
+
+- Safe to update mid-game. An aircraft already on its way home lands as it would have.
+
 ## [0.919.0] - 2026-12-28 - Draft
 
 Attack runs with things that are let go: slice ar-s2 (AR20 to AR25; docs/development/aircraft-attack-runs.md; test rows 3200 to 3209), on the owner's go of 28 Dec 2026. No aircraft

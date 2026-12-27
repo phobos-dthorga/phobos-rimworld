@@ -32,6 +32,15 @@
          about seven hours after a soaking on a mild day. -->
     <wetAbove>0.25</wetAbove>
 
+    <!-- Hot exhaust (docs/development/vehicle-f35b.md, JT14): only an aircraft whose flight names where its exhaust falls, going straight up or
+         down. The real basis: a jet standing on its exhaust melts deck coatings and breaks up plain concrete, which is why such decks are coated.
+         A laid floor that burns catches fire where the heat is four tenths of a jet's or more; any other laid floor takes a twenty-fifth of its life each
+         time at the hottest cell, less outward, and breaks up at the end of it. Soil and bare stone take it. All authored for play. -->
+    <exhaustLightsAt>0.4</exhaustLightsAt>
+    <exhaustFireSize>0.4</exhaustFireSize>
+    <exhaustWearPerEvent>0.04</exhaustWearPerEvent>
+    <exhaustWarnAt>0.5</exhaustWarnAt>
+
     <!-- Strip debris (Framework 0.252.0, per-engine realism round two; the owner's card of 23 Nov 2026: jets and helicopters). Stones and grit
          thrown into the intakes on any ground but a floor or water: half a strike an hour of take-off roll for a fully exposed intake on
          wholly rough ground, so about one rough take-off in twenty-five strikes a Prowler; a strike costs an engine 15 % of its health, never

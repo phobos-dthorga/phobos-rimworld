@@ -745,8 +745,25 @@
         </layers>
         <outline>Phobos/VehicleSystems/Schematic/Fan/Turb/Outline</outline>
       </li>
+      <!-- Framework 0.921.0 (docs/development/vehicle-f35b.md, JT11): a jet's lift system, only on one that has it. -->
+      <li>
+        <key>liftSystem</key>
+        <label>lift system</label>
+        <rect>(420, 26, 110, 44)</rect>
+        <role>LiftFan</role>
+        <system>PhobosVehicleSystem_LiftSystem</system>
+        <quantity>liftSystem</quantity>
+      </li>
     </nodes>
     <pipes>
+      <!-- The shaft from the front of the engine to the lift fan turns only in a hover. -->
+      <li>
+        <medium>Drive</medium>
+        <points><li>(365, 110)</li><li>(365, 90)</li><li>(475, 90)</li><li>(475, 70)</li></points>
+        <from>compressor</from>
+        <to>liftSystem</to>
+        <when Class="Phobos.VehicleSystems.When_FlightPhase"><phases><li>Hover</li></phases></when>
+      </li>
       <!-- Exhaust: out of the back, behind the turbine. -->
       <li>
         <medium>Exhaust</medium>

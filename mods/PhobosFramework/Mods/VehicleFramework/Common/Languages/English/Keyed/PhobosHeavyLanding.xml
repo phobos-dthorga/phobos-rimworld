@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Coming home too heavy to land straight down, letting fuel go in the air, and what hot exhaust does to a floor (docs/development/vehicle-f35b.md,
+       JT13 and JT14). -->
+
+  <!-- The letter, on the way home -->
+  <PhobosHeavy_LetterLabel>Too heavy to hover: {VEHICLE}</PhobosHeavy_LetterLabel>
+  <PhobosHeavy_LetterText>The {VEHICLE} is on its way to {PLACE}. As it is loaded now, it will arrive about {KILOGRAMS} kg too heavy to come straight down.\n\nChoose what it does there. If you choose nothing, it lands rolling where a long enough strip is clear, and otherwise circles until you give it another order.</PhobosHeavy_LetterText>
+  <PhobosHeavy_AnswerRoll>Land rolling, on a clear strip of {CELLS} cells</PhobosHeavy_AnswerRoll>
+  <PhobosHeavy_AnswerBurn>Circle at home until it has burnt {FUEL} fuel, about {TIME}, then come straight down</PhobosHeavy_AnswerBurn>
+  <PhobosHeavy_AnswerDump>Dump {FUEL} fuel over home, about {TIME}, then come straight down (the fuel is lost)</PhobosHeavy_AnswerDump>
+  <PhobosHeavy_NoLonger>The {VEHICLE} is light enough now</PhobosHeavy_NoLonger>
+  <PhobosHeavy_WhyNeverRolls>it cannot land rolling</PhobosHeavy_WhyNeverRolls>
+  <PhobosHeavy_WhyNoStrip>no strip that long is clear there now</PhobosHeavy_WhyNoStrip>
+  <PhobosHeavy_WhyNotEnough>it would still be {KILOGRAMS} kg too heavy with only the fuel to land left</PhobosHeavy_WhyNotEnough>
+
+  <!-- Messages and what it is doing -->
+  <PhobosHeavy_MsgBurning>The {VEHICLE} is circling at home to burn off fuel. It comes straight down once it is light enough.</PhobosHeavy_MsgBurning>
+  <PhobosHeavy_MsgDumping>The {VEHICLE} is circling at home and dumping fuel. It comes straight down once it is light enough.</PhobosHeavy_MsgDumping>
+  <PhobosHeavy_MsgStillHeavy>The {VEHICLE} has only the fuel to land with left, and is still too heavy to come straight down. It will land rolling if a strip is clear.</PhobosHeavy_MsgStillHeavy>
+  <PhobosHeavy_MsgDumpingTo>The {VEHICLE} is dumping fuel, down to {FUEL}.</PhobosHeavy_MsgDumpingTo>
+  <PhobosHeavy_MsgDumped>The {VEHICLE} has stopped dumping fuel. It has {FUEL} left.</PhobosHeavy_MsgDumped>
+  <PhobosHeavy_InspectDumping>Dumping fuel.</PhobosHeavy_InspectDumping>
+  <PhobosHeavy_InspectBurning>Circling to burn off fuel before it lands.</PhobosHeavy_InspectBurning>
+
+  <!-- The button -->
+  <PhobosHeavy_Dump>Dump fuel...</PhobosHeavy_Dump>
+  <PhobosHeavy_DumpDesc>Let fuel out of the {VEHICLE} in the air to make it lighter, so that it can hover. You choose how much. It never goes below what the flight home and the landing need. The fuel is lost.</PhobosHeavy_DumpDesc>
+  <PhobosHeavy_StopDump>Stop dumping</PhobosHeavy_StopDump>
+  <PhobosHeavy_StopDumpDesc>Stop letting fuel out of the {VEHICLE} and keep what is left.</PhobosHeavy_StopDumpDesc>
+  <PhobosHeavy_DumpToHover>Until it can hover: {FUEL} fuel, about {TIME}</PhobosHeavy_DumpToHover>
+  <PhobosHeavy_DumpToThreeQuarters>Down to three quarters: {FUEL} fuel, about {TIME}</PhobosHeavy_DumpToThreeQuarters>
+  <PhobosHeavy_DumpToHalf>Down to half: {FUEL} fuel, about {TIME}</PhobosHeavy_DumpToHalf>
+  <PhobosHeavy_DumpToQuarter>Down to a quarter: {FUEL} fuel, about {TIME}</PhobosHeavy_DumpToQuarter>
+  <PhobosHeavy_DumpToHome>Down to what it needs to get home: {FUEL} fuel, about {TIME}</PhobosHeavy_DumpToHome>
+  <PhobosHeavy_WhyNeededHome>it needs that fuel to get home</PhobosHeavy_WhyNeededHome>
+  <PhobosHeavy_RefuseDumpLow>The {VEHICLE} has only the fuel it needs to get home and land.</PhobosHeavy_RefuseDumpLow>
+
+  <!-- Hot exhaust and the floor under it -->
+  <PhobosExhaust_WarnLights>Coming straight down or going straight up there, the {VEHICLE}'s exhaust will set the floor on fire.</PhobosExhaust_WarnLights>
+  <PhobosExhaust_WarnWears>The {VEHICLE}'s exhaust wears the floor there. It will break up after about {TIMES} more landings or lift-offs.</PhobosExhaust_WarnWears>
+  <PhobosExhaust_MsgLit>The {VEHICLE}'s exhaust has set the floor under it on fire.</PhobosExhaust_MsgLit>
+  <PhobosExhaust_MsgWorn>The {VEHICLE}'s exhaust has worn the floor under it: {WORN} of the way to breaking up.</PhobosExhaust_MsgWorn>
+  <PhobosExhaust_MsgBroken>The {VEHICLE}'s exhaust has broken up part of the floor under it.</PhobosExhaust_MsgBroken>
+</LanguageData>

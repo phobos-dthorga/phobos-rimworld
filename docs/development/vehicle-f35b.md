@@ -1,6 +1,6 @@
 # The F-35B Lightning II: our multirole jet (23 Dec 2026)
 
-**Status (28 Dec 2026):** the flight gaps and the engine's three ways of running (`f35-s1`, rows JT1 to JT10) are built in D'thorga Framework 0.918.0, for any aircraft; nothing of her own is in the game yet. Designed 23 Dec 2026, rows JT1 to JT32. **Her load screen exists as a private page** (slice `f35-s13`):
+**Status (28 Dec 2026):** the flight gaps and the engine's three ways of running (`f35-s1`, rows JT1 to JT10) are built in D'thorga Framework 0.918.0, for any aircraft; of `f35-s2`, what a jet's lift system, a heavy way home and hot exhaust do (JT11, JT13, JT14) in 0.921.0. Nothing of her own is in the game yet: her Defs wait for her pictures. Designed 23 Dec 2026, rows JT1 to JT32. **Her load screen exists as a private page** (slice `f35-s13`):
 [the page](https://claude.ai/artifact/VWSVYCQXh7xuvAqrzU9LCy), and [what it showed](vehicle-f35b-stores.md#what-the-page-showed). **The owner answered her 17 cards the same day**
 ([the answers](#open-questions-as-cards)); and then the seven questions those answers raised (six here, one in attack runs). This is the hub; four part records hold her weapons, her signature and
 sensors, air to air, and keeping her. Her slices are in `config/designs/f35.json`, and what is still open is on the Decisions page
@@ -151,16 +151,26 @@ Read in our code on 23 Dec 2026 [code]. Each is a shared change in D'thorga Fram
 - **JT11. The lift system is its own system and its own parts** [A]: the lift fan, its shaft and clutch, the swivelling nozzle, the roll posts,
   the doors. Each is a part by role, wears by use (the machine model's slice `ms-s10`, breakdowns from use and never dice), and shows on the
   Systems tab and its schematic page. With the lift system out she is an aeroplane: she needs a strip to land, and says so.
+  **Built (Framework 0.921.0)** as shared parts any jet's loadout takes: the roles `LiftFan`, `LiftShaft`, `LiftNozzle`, `RollPost` and `LiftDoor`,
+  worn only in a hover (the shaft fastest, about 250 straight landings from new to its worst; authored), the worst of them deciding the thrust [A].
 - **JT12. Leaving** [A]. Short take-off is the usual way: the roll grows with her weight, from the thrust rule. Vertical take-off is offered
   only under the hover weight, and shows what it costs in load. The game's "refuse the pad, use the runway" setting still applies [code].
 - **JT13. Coming back** [A]. Before a vertical landing she checks her weight against the hover limit. Too heavy, and the player is told the
   choice while she is still on her way home, with each answer's figure: **land rolling** (a strip is needed), **burn or dump fuel** down to
   the weight, or **drop stores** (they are lost, and a dropped bomb is not armed). Nothing is chosen for the player, and nothing is decided at
   the last second.
+  **Built (Framework 0.921.0) for every aircraft of ours that hovers**: a letter as it turns for home, with the figures of each answer; no
+  answer means it rolls onto a clear strip, or circles, as before [A]. **Dropping stores joins it in `f35-s3`.** Fuel is dumped only by one
+  whose Def gives a rate: the Osprey does (Vehicles 0.178.0), since the Air Force's CV-22 dumps fuel and the Navy's CMV-22B took that system
+  over ([the Pentagon's test office, 2020](https://www.dote.osd.mil/Portals/97/pub/reports/FY2020/navy/2020cmv22b.pdf) [P]). No rate was found
+  for either aircraft, so 15 units a second is authored. Fuel is never dumped below what the way home needs [A].
 - **JT14. Hot exhaust** [A]. A vertical landing or take-off heats the ground beneath her. Bare soil and stone take it; dry growth may catch, as
   a landing already may [code: `LandingSurface`]; wood and carpet burn; ordinary floors are worn. A heat-proof pad takes none
   ([keeping her](vehicle-f35b-keeping.md)). Leaks and fire need no setting in this game (the owner, 16 Dec 2026); the wear to floors is graded
   **low** (seen coming, mended with materials), so it starts on with the rest of her.
+  **Built (Framework 0.921.0)**, for an aircraft whose Def says where its exhaust falls: wood and carpet catch fire, any other laid floor is worn
+  by each straight landing or lift-off and breaks up after about 25 in its middle, and both are said before the order is given [A]. No aircraft
+  has it yet: whether the Osprey should is a card (`f35-osprey-exhaust`). A TerrainDef may say it is heat-proof, for the pad of `f35-s8`.
 - **JT15. Fuel in the air** [A]: her probe takes fuel from the Osprey's tanker kit. Both nodes already have fixed names in the Osprey's tree and
   wait in its second batch; she is their first taker.
 
@@ -362,6 +372,8 @@ Every option offered is listed, the agent's lean in bold [A]; the last column is
 | `f35-house-scheme` | Which colours is the House D'thorga template? | **The crest's** · The Dragonself's · Greys with house trim | The crest's |
 | `f35-outside-sizes` | Should what hangs outside add less to her radar cross-section? | **Smaller figures, so each store counts** · Keep them as they are | Smaller figures, so each store counts |
 | `f35-heavy-bomb` | Should she carry a 2,000 lb bomb under her wings? | **Yes, in the first batch** · Later · No | Yes, in the first batch |
+| `f35-picture-cap` | What is the most her pictures may cost, and may they be made? | **Up to US$5: her body and doors first** · Up to US$15: everything in one go · Not yet | Waiting (asked 28 Dec 2026) |
+| `f35-osprey-exhaust` | Should the Osprey's exhaust burn and wear floors too? | **Yes, once the heat-proof pad can be built** · Yes, now · No, only jets | Waiting (asked 28 Dec 2026) |
 
 ## Who chose what
 

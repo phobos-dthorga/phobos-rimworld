@@ -1,0 +1,91 @@
+"""Draw a jet's buttons by script (docs/development/vehicle-f35b.md): fuel let go in the air, and what later slices add.
+
+    python scripts/art/draw_jet_icons.py                  draw them to the art working folder
+    python scripts/art/draw_jet_icons.py --ship FOLDER    write the shipped icons into FOLDER and their records beside the mirror
+
+Why by script (agent's choice, 28 Dec 2026, for the owner to revise): buttons only, drawn as the attack run's and the afterburner's are, with no
+graphics card, the same files every time. Shapes come from icon_shapes.py.
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import art_paths  # noqa: E402
+import icon_shapes as shapes  # noqa: E402
+
+STEEL = (150, 156, 162)   # the aircraft and the tank
+FUEL = (214, 170, 84)     # a pale amber: fuel
+STOP = (188, 74, 62)      # a muted red: stop
+
+RECORD = """# {name}
+
+**Drawn by script, no image generator** (28 Dec 2026), by `scripts/art/draw_jet_icons.py`: {what}, drawn at eight times and shrunk to
+128 x 128 px with Lanczos. Drawn by script as the agent's choice, for the owner to revise, to match the other flight buttons drawn so (the
+attack run's and the afterburner's). The look follows vanilla's icons (thick near-black outline, flat two-tone shading, rounded corners). No
+game or other author's art was used; running the script again draws the same file.
+
+- `{name}.png`: SHA-256 `{{sha}}`
+"""
+
+WHAT = {
+    'DumpFuel': "the button that lets fuel go in the air (JT13), a steel wing seen from the side at the top with three amber drops falling from it",
+    'DumpFuelStop': "the button that stops it, the same wing with one amber drop under it, crossed by a muted red bar",
+}
+
+
+def drop(d, x, y, size):
+    """A falling drop, its point up, with its outline."""
+    s = shapes.SCALE
+    points = [(x, y - size * 1.5), (x + size * 0.8, y - size * 0.25), (x + size, y + size * 0.35), (x + size * 0.6, y + size), (x, y + size * 1.2),
+              (x - size * 0.6, y + size), (x - size, y + size * 0.35), (x - size * 0.8, y - size * 0.25)]
+    scaled = [(px * s, py * s) for px, py in points]
+    r = shapes.OUTLINE_PX * s
+    d.line(scaled + scaled[:2], fill=shapes.OUTLINE, width=2 * r, joint='curve')
+    for px, py in scaled:
+        d.ellipse((px - r, py - r, px + r, py + r), fill=shapes.OUTLINE)
+    d.polygon(scaled, fill=shapes.shade(FUEL, 0))
+
+
+def wing(d):
+    shapes.pipe(d, [(20, 34), (108, 26)], STEEL, width=17)
+    shapes.pipe(d, [(56, 44), (72, 43)], (112, 118, 126), width=11)      # the outlet under it
+
+
+def dump():
+    big, d = shapes.canvas()
+    drop(d, 64, 72, 9)
+    drop(d, 42, 100, 8)
+    drop(d, 88, 100, 8)
+    wing(d)
+    return big
+
+
+def dump_stop():
+    big, d = shapes.canvas()
+    drop(d, 64, 84, 13)
+    wing(d)
+    shapes.pipe(d, [(28, 112), (100, 60)], STOP, width=11)
+    return big
+
+
+ICONS = {'DumpFuel': dump, 'DumpFuelStop': dump_stop}
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--ship', help='write the icons into this folder, and their records beside the mirror')
+    parser.add_argument('--only', nargs='*', help='only these icons')
+    args = parser.parse_args(argv)
+    for name, draw in ICONS.items():
+        if args.only and name not in args.only:
+            continue
+        record = RECORD.format(name=name, what=WHAT[name])
+        shapes.ship(draw(), art_paths.work('jet-icons'), name, art_paths, record, args.ship)
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

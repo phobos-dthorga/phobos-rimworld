@@ -769,6 +769,15 @@ public class Input_VehicleStat : VehicleSystemInput
     protected override float Raw(SystemContext context) => stat == null ? 0f : context.Vehicle.GetStatValue(stat);
 }
 
+/// <summary>What the worst part bound to any of these roles still does, 0 to 1, for parts that work only together: a jet's lift system
+/// (docs/development/vehicle-f35b.md, JT11). 1 where none is bound.</summary>
+public class Input_WeakestPart : VehicleSystemInput, Phobos.Framework.Defs.IConfigChecked
+{
+    public System.Collections.Generic.List<string> roles = new();
+    protected override float Raw(SystemContext context) => context.Comp.PartWear.WeakestEfficiency(roles, 1f);
+    public string? ConfigError() => roles.Count == 0 ? "Input_WeakestPart names no roles" : null;
+}
+
 /// <summary>
 /// Bleed air from the engines (Framework 0.119.0; avionics L3): the share of an aircraft's engines turning while they run, so a flame-out takes
 /// its share of the bleed with it, and 1 while they are off (nothing is asked of the bleed, so a parked aircraft reads ready, not failed).

@@ -116,6 +116,7 @@ public partial class CompPhobosFlight
     void NoteLeft(VehiclePawn v)
     {
         EndGroundWork();
+        ForgetHeavy();
         heldRounds = false;
         EndMission();
         if (v.Map?.Parent is not { } place || (!v.Map.IsPlayerHome && LeftPlace is { } known && known != place)) return;
@@ -202,7 +203,11 @@ public partial class CompPhobosFlight
             Messages.Message(refused, v, MessageTypeDefOf.RejectInput, historical: false);
             return false;
         }
-        (IntVec3 cell, Rot4 rot) = NeedsRollingLanding() ? StripHome(spot) : ClearGroundHome(spot);
+        bool rolls = NeedsRollingLanding();
+        // JT13: too heavy to come straight down, it may be told to lighten itself first; and the player is told, if it was not on the way here.
+        if (rolls && CirclesToLighten(spot)) return true;
+        if (rolls && v.Map.Parent is { } here) LookAhead(here, 0);
+        (IntVec3 cell, Rot4 rot) = rolls ? StripHome(spot) : ClearGroundHome(spot);
         if (!cell.IsValid)
         {
             Messages.Message("PhobosAircraftOrders_MsgHomeNoRoom".Translate(who).Resolve(), v, MessageTypeDefOf.CautionInput, historical: false);
@@ -239,10 +244,21 @@ public partial class CompPhobosFlight
         return (IntVec3.Invalid, spot.Rot);
     }
 
+    /// <summary>Whether a strip long enough for its landing roll is clear near its spot at home, on any map. Every cell is looked at once: for a letter
+    /// being opened, never for each frame.</summary>
+    public bool StripClearAt(Map home)
+    {
+        if (!CanRoll) return false;
+        IntVec3 near = AircraftHome.SpotOn(Vehicle, home, IntVec3.Invalid, Rot4.North)?.Cell ?? home.Center;
+        foreach ((IntVec3, Rot4) _ in FlightRules.StripsNear(Vehicle, near, Props.LandingRollCells, Props.needsBuiltFloor, byEnd: true, Rot4.North, home)) return true;
+        return false;
+    }
+
     /// <summary>Once a second on its way home: a landing that came to nothing (its spot or strip taken) is planned afresh, a few times.</summary>
     void HomeLook()
     {
         if (landCell.IsValid || Departing || state is not (FlightState.Hover or FlightState.Orbit)) return;
+        if (StillCirclesToLighten()) return;
         int tries = homeTries + 1;
         homeBound = false;
         if (tries <= HomeTries)

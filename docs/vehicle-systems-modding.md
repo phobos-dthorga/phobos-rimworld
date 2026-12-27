@@ -768,7 +768,8 @@ Beyond the table:
 - **A jet with a lift system or an afterburner** marks those ratings. `liftOnly` (false): used only in a hover, and then the hover
   check reads the lift ratings alone. `forwardOnly` (false): an afterburner, opened only in a phase marked `afterburner`, never counted
   for a hover. `fuelFactor` (1): times the fuel its output would burn, about 2 for an afterburner. Bind the lift system's parts to the
-  role `LiftSystem`: their condition scales the hover's thrust and nothing else.
+  role `LiftSystem`, or each to its own (`LiftFan`, `LiftShaft`, `LiftNozzle`, `RollPost`, `LiftDoor`) and add
+  `PhobosVehicleSystem_LiftSystem` for their wear: the worst part's condition scales the hover's thrust and nothing else.
 - `transmissionLimit`: what a helicopter's rotor drive accepts, as a share of all engines' maximum-continuous output, scaled by the
   `RotorDrive` parts' condition. Demand above it is over-torque, which `PhobosVehicleSystem_RotorDrive` turns into wear.
 - `liftToWeightAtMaxGross`: for the `Thruster` engine kind, thrust as a multiple of empty mass plus full cargo and fuel.
@@ -1989,6 +1990,7 @@ Something an aircraft lets go of names its kind on its own ThingDef:
 | `PhobosVehicleSystem_Turbine` | turbine temperature, over the limits, hot-section life, engines out, turbine start | Engine | Hung and hot starts from the electrical system's starting power; overhaul: 10 plasteel, 3 components |
 | `PhobosVehicleSystem_WaterInjection` | injection water | | Refill: 227 litres of water |
 | `PhobosVehicleSystem_RotorDrive` | over-torque | RotorDrive | Wear while over-torqued |
+| `PhobosVehicleSystem_LiftSystem` | lift system | LiftFan, LiftShaft, LiftNozzle, RollPost, LiftDoor | Worn only in the `Hover` phase |
 | `PhobosVehicleSystem_TractionMotors` | traction motor temperature | TractionMotor | `heatAtContinuous`, `coolingRate` |
 | `PhobosVehicleSystem_Cabin` | cab temperature, night heater running | | `heaterTarget`, `coolerTarget`, `insulationRate`, `heaterRate`, `coolerRate`, `nightHeaterRate`, `nightHeaterFuelPerHour`; `needsClosedCab`, so it stands down on open vehicles; reads the loads `cabHeater`, `airConditioner` and `nightHeater`; `fireHeat` (fire on the body heats the cab); the heater and climate control's heating read `coolantTemperature` (nothing below 30 °C, full from 60; a vehicle with no such quantity reads as warm) and the WaterPump role's efficiency |
 | `PhobosVehicleSystem_Boiler` | steam pressure, water in the glass, feed water | Boiler | `firingRate`, `steamUse`, `coolingRate`, `waterUse`, `injectorRate`, `feedShare`, `feedWaterLitres`, `feedWaterLitresScaled`, `fusiblePlugFitted` (0: with the boiler explosions setting on, a dry crown sheet explodes); a water stop service |

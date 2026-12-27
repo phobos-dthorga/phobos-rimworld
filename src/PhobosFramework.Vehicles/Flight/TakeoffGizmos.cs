@@ -35,6 +35,9 @@ public class Command_PhobosTakeOff : Command_Action
                 text.Append(ways++ == 0 ? "\n\n" : "\n").Append(Line(flight, plan));
             }
             if (ways > 1) text.Append("\n\n").Append("PhobosFlight_TakeOffChoose".Translate().Resolve());
+            Vehicles.VehiclePawn vehicle = flight.Vehicle;
+            if (vehicle.Spawned && flight.PlanOf(TakeoffWay.StraightUp).Ready && HotExhaust.WarningAt(vehicle, vehicle.Map, vehicle.Position, vehicle.Rotation) is { } scorch)
+                text.Append("\n\n").Append(scorch);
             return text.ToString();
         }
     }

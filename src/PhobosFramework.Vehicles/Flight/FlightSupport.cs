@@ -260,13 +260,14 @@ public static class FlightRules
     }
 
     /// <summary>
-    /// The clear strips on the vehicle's map for a roll of so many cells, nearest to a place first (Framework 0.891.0; AO2 and AO5): by where they
-    /// start, or with <paramref name="byEnd"/> by where they end. Every cell is looked at once as the first is asked for, so this is for an order,
-    /// never for each frame.
+    /// The clear strips on the vehicle's map, or on another it is on its way to, for a roll of so many cells, nearest to a place first (Framework
+    /// 0.891.0; AO2 and AO5): by where they start, or with <paramref name="byEnd"/> by where they end. Every cell is looked at once as the first is
+    /// asked for, so this is for an order, never for each frame.
     /// </summary>
-    public static IEnumerable<(IntVec3 Start, Rot4 Rot)> StripsNear(VehiclePawn vehicle, IntVec3 near, int cells, bool needsFloor, bool byEnd, Rot4 firstFacing)
+    public static IEnumerable<(IntVec3 Start, Rot4 Rot)> StripsNear(VehiclePawn vehicle, IntVec3 near, int cells, bool needsFloor, bool byEnd, Rot4 firstFacing,
+        Map? on = null)
     {
-        Map map = vehicle.Map;
+        Map? map = on ?? vehicle.Map;
         if (map == null || !near.InBounds(map)) yield break;
         VehiclePositionManager claims = map.GetDetachedMapComponent<VehiclePositionManager>();
         var ground = new ClearGround(map.Size.x, map.Size.z,
@@ -404,6 +405,7 @@ public static class FlightGizmos
         if (flight.HoldRefusal() is { } holdRefused) hold.Disable(holdRefused);
         yield return hold;
         foreach (Gizmo gizmo in AircraftOrderGizmos.InAir(flight)) yield return gizmo;
+        foreach (Gizmo gizmo in DumpGizmos.For(flight)) yield return gizmo;
         foreach (Gizmo gizmo in BurnerGizmos.For(flight)) yield return gizmo;
 
         // Framework 0.185.0 (EM29, the owner's "warn, then allow"): the engines cut in the air, and it falls. Its text says so plainly.

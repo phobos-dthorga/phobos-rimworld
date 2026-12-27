@@ -10,4 +10,14 @@
     <flashInterval>90</flashInterval>
     <arriveSound>LetterArrive</arriveSound>
   </LetterDef>
+
+  <!-- An aircraft on its way home too heavy to land straight down (docs/development/vehicle-f35b.md, JT13): a question, answered in the letter. -->
+  <LetterDef>
+    <defName>PhobosVehicleSystems_HeavyLanding</defName>
+    <letterClass>Phobos.VehicleSystems.ChoiceLetter_PhobosHeavyLanding</letterClass>
+    <color>(204, 196, 135)</color>
+    <flashColor>(204, 196, 135)</flashColor>
+    <flashInterval>90</flashInterval>
+    <arriveSound>LetterArrive</arriveSound>
+  </LetterDef>
 </Defs>

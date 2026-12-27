@@ -82,6 +82,114 @@
     </quantities>
   </Phobos.VehicleSystems.PhobosVehicleSystemDef>
 
+  <!--
+    A jet's lift system (docs/development/vehicle-f35b.md, JT11): a fan driven from the engine by a shaft and clutch, a rear nozzle that swings
+    down, a small jet in each wing, and the doors over them. It is used only in a hover, so only a hover wears it, by use and never by chance.
+    The real basis: the F-35B's shaft and clutch, which turn about 20 MW into the fan each time she slows to land, were changed in service for
+    wear the design had not allowed for; its other parts swing or open once a landing. The hourly shares are authored. A straight landing takes
+    about a fifth of a game hour, so the shaft and clutch last about 250 of them from new to the worst state, the rest several times that. The worst
+    part decides what the whole can hold up (Powertrain.LiftSystemShare).
+  -->
+  <Phobos.VehicleSystems.PhobosVehicleSystemDef>
+    <defName>PhobosVehicleSystem_LiftSystem</defName>
+    <label>lift system</label>
+    <description>What holds a jet up in a hover: the lift fan behind the cockpit, the shaft and clutch that drive it, the nozzle that swings down at the tail, a small jet in each wing, and their doors. They work only together, so the worst of them decides how much weight it can hold up. Flying on its wings uses none of it.</description>
+    <roles>
+      <li>LiftFan</li>
+      <li>LiftShaft</li>
+      <li>LiftNozzle</li>
+      <li>RollPost</li>
+      <li>LiftDoor</li>
+    </roles>
+    <quantities>
+      <li>
+        <name>liftSystem</name>
+        <description>How well the lift system works, from the worst of its parts. Below full it holds less weight in a hover; out, the aircraft can only take off and land along a strip.</description>
+        <label>lift system</label>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <derivedFrom>
+          <li Class="Phobos.VehicleSystems.Input_WeakestPart">
+            <roles>
+              <li>LiftFan</li>
+              <li>LiftShaft</li>
+              <li>LiftNozzle</li>
+              <li>RollPost</li>
+              <li>LiftDoor</li>
+            </roles>
+          </li>
+        </derivedFrom>
+        <stages>
+          <li>
+            <to>0.05</to>
+            <label>out: it needs a strip</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_Message">
+                <message>PhobosVehicleSystems_MsgLiftSystemOut</message>
+              </li>
+            </effects>
+          </li>
+          <li>
+            <from>0.05</from>
+            <to>0.9</to>
+            <label>holds less weight up</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_DamagePart">
+                <role>LiftShaft</role>
+                <sharePerHour>0.02</sharePerHour>
+                <when Class="Phobos.VehicleSystems.When_FlightPhase"><phases><li>Hover</li></phases></when>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_DamagePart">
+                <role>LiftFan</role>
+                <sharePerHour>0.006</sharePerHour>
+                <when Class="Phobos.VehicleSystems.When_FlightPhase"><phases><li>Hover</li></phases></when>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_DamagePart">
+                <role>LiftNozzle</role>
+                <sharePerHour>0.006</sharePerHour>
+                <when Class="Phobos.VehicleSystems.When_FlightPhase"><phases><li>Hover</li></phases></when>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_DamagePart">
+                <role>LiftDoor</role>
+                <sharePerHour>0.004</sharePerHour>
+                <when Class="Phobos.VehicleSystems.When_FlightPhase"><phases><li>Hover</li></phases></when>
+              </li>
+            </effects>
+          </li>
+          <li>
+            <from>0.9</from>
+            <label>working</label>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_DamagePart">
+                <role>LiftShaft</role>
+                <sharePerHour>0.02</sharePerHour>
+                <when Class="Phobos.VehicleSystems.When_FlightPhase"><phases><li>Hover</li></phases></when>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_DamagePart">
+                <role>LiftFan</role>
+                <sharePerHour>0.006</sharePerHour>
+                <when Class="Phobos.VehicleSystems.When_FlightPhase"><phases><li>Hover</li></phases></when>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_DamagePart">
+                <role>LiftNozzle</role>
+                <sharePerHour>0.006</sharePerHour>
+                <when Class="Phobos.VehicleSystems.When_FlightPhase"><phases><li>Hover</li></phases></when>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_DamagePart">
+                <role>LiftDoor</role>
+                <sharePerHour>0.004</sharePerHour>
+                <when Class="Phobos.VehicleSystems.When_FlightPhase"><phases><li>Hover</li></phases></when>
+              </li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+    </quantities>
+  </Phobos.VehicleSystems.PhobosVehicleSystemDef>
+
   <Phobos.VehicleSystems.PhobosVehicleSystemDef>
     <defName>PhobosVehicleSystem_TractionMotors</defName>
     <label>traction motors</label>

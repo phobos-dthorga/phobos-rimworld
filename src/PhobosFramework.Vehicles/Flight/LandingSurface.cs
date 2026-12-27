@@ -57,6 +57,8 @@ public static class LandingSurface
             WearEngines(vehicle, rules, (double)loose / cells, rolling, when);
             MaybeFire(vehicle, map, rules, (double)dryCells.Count / cells, when);
             StripDebris.OnEvent(vehicle, (double)rough / cells, when);
+            // JT14: what stands on its own hot exhaust burns or wears the floor under it.
+            HotExhaust.OnEvent(vehicle, rolling, when);
         }
         catch (Exception error)
         {

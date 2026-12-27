@@ -30,6 +30,17 @@ public class PhobosLandingSurfaceRulesDef : PhobosRulesDef
     /// (Framework 0.204.0, LM2).</summary>
     public float wetAbove = 0.25f;
 
+    // ---- Hot exhaust (docs/development/vehicle-f35b.md, JT14): an aircraft whose Def names its exhaust, straight up or down ----
+
+    /// <summary>The heat at which a floor that burns catches fire, against 1 for the middle of a jet's own exhaust.</summary>
+    public float exhaustLightsAt = 0.4f;
+    /// <summary>The size of the fires it lights (the game's own scale, 0.1 to 1.75).</summary>
+    public float exhaustFireSize = 0.4f;
+    /// <summary>The wear of a floor at the middle of a jet's exhaust for one lift-off or landing: broken up at 1.</summary>
+    public float exhaustWearPerEvent = 0.04f;
+    /// <summary>The wear from which each landing and lift-off says how worn the floor is.</summary>
+    public float exhaustWarnAt = 0.5f;
+
     // ---- Strip debris (Framework 0.250.0, per-engine realism round two, step 10; the owner's card of 23 Nov 2026: jets and helicopters) ----
 
     /// <summary>Strikes an hour, for a fully exposed intake on wholly rough ground, in a flight phase weighing 1 (a take-off or landing roll).</summary>

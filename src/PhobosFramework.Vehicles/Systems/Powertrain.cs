@@ -295,11 +295,12 @@ public sealed class Powertrain
     /// <summary>The heaviest a thrust-lifted aircraft can hover at in standard air with everything in order, kilograms; NaN for a rotor.</summary>
     public double HoverLimitKg => Turbine == null ? double.NaN : TurbineModel.HoverLimitKg(Turbine);
 
-    /// <summary>What is left of its lift system, 0 to 1 (JT11); 1 for an engine with none. Read by the hover check, never by forward flight.</summary>
-    public double LiftSystemShare => Turbine is { HasLiftSystem: true } ? Math.Max(0, Math.Min(1, comp.PartEfficiency(LiftSystemRole, 1f))) : 1;
+    /// <summary>What is left of its lift system, 0 to 1 (JT11): its worst part's, since a fan with no shaft, or a nozzle that will not swing, holds
+    /// nothing up. 1 for an engine with none. Read by the hover check, never by forward flight.</summary>
+    public double LiftSystemShare => Turbine is { HasLiftSystem: true } ? Math.Max(0, Math.Min(1, comp.PartWear.WeakestEfficiency(LiftSystemRoles, 1f))) : 1;
 
-    /// <summary>The part role a loadout binds its lift system to.</summary>
-    public const string LiftSystemRole = "LiftSystem";
+    /// <summary>The part roles a loadout binds its lift system to: one for the whole, or one for each of its parts.</summary>
+    public static readonly IReadOnlyList<string> LiftSystemRoles = new[] { "LiftSystem", "LiftFan", "LiftShaft", "LiftNozzle", "RollPost", "LiftDoor" };
 
     /// <summary>Whether the engine breathes the air around it (Framework 0.132.0): a piston engine or a gas turbine. An electric motor
     /// and a thruster do not, and thin air takes nothing from them.</summary>

@@ -44,7 +44,10 @@
         "record: docs/development/vehicle-f35b.md",
         "record: docs/development/vehicle-f35b-keeping.md"
       ],
-      "go": "waits",
+      "go": {
+        "date": "2026-12-28",
+        "words": "I want you to go through, `f35-s1`, towards, `f35-s6`, sequentially, if need be"
+      },
       "after": [
         "f35-s1"
       ],
@@ -58,6 +61,30 @@
         "JK19",
         "JK21",
         "JK23"
+      ],
+      "pieces": [
+        {
+          "id": "f35-s2.1",
+          "name": "What any aircraft shares: the lift system's parts and wear, the letter for a way home too heavy to hover, dumping fuel, hot exhaust on floors",
+          "rows": ["JT11", "JT13", "JT14"],
+          "tests": ["3223", "3224", "3225"],
+          "built": [{"mod": "PhobosFramework", "version": "0.921.0"}, {"mod": "PhobosVehicles", "version": "0.178.0"}]
+        },
+        {
+          "id": "f35-s2.2",
+          "name": "Buying an aircraft whole, from a close ally or an arms dealer: half paid now and half on delivery, flown in by the seller's pilot",
+          "rows": ["JK19", "JK23"]
+        },
+        {
+          "id": "f35-s2.3",
+          "name": "Two researches, and a research that goes faster with one to study",
+          "rows": ["JK21"]
+        },
+        {
+          "id": "f35-s2.4",
+          "name": "Her own Def, loadout, parts bill, upgrade tree and the vehicle standard's lines",
+          "rows": ["JT12", "JT21", "JT23"]
+        }
       ]
     },
     {

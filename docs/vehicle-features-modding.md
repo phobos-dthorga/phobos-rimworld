@@ -1825,6 +1825,8 @@ The Osprey's (`Patches/Osprey/Flight_Osprey.xml`) is the rotorcraft example, wit
 | `dashSpeedFactor` | How many times its cruising speed it flies at on a dash between tiles (1: no dash). Needs a `Dash` phase and an afterburner. |
 | `landingRollCells` | Strip a rolling landing needs (-1: its full roll). |
 | `liftOffSpeedShare` | Speed leaving the ground at the end of a roll, as a share of top speed (0.6, authored). |
+| `fuelDumpPerSecond` | Fuel it can dump in the air, units a second: a button, and an answer when it comes home too heavy to hover (0: it cannot). |
+| `exhaust` | Where its hot exhaust falls when it lands or lifts straight, each `<li>` with `at` (`(x, y)` cells from its middle, facing north), `radius` (1.5) and `heat` (1). It lights wood and carpet and wears any other floor out; `Phobos.VehicleSystems.PhobosHeatProofFloorExtension` on a TerrainDef takes a `share` (1) of the heat away (none). |
 | `orbitSpeedCellsPerSecond` | Speed circling (left out: seven tenths of top speed, authored). |
 | `orbitRadiusCells` | Tightest circle's radius, never tighter than its turn allows (12). |
 | `workHeightMetres` | Height it comes down to for ropes and hoist (20, authored). |

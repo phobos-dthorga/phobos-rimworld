@@ -300,6 +300,51 @@
     <work>1200</work>
   </Phobos.VehicleSystems.PhobosVehiclePartSupplyDef>
 
+  <!-- A jet's lift system (docs/development/vehicle-f35b.md, JT11), each part replaced by what it mostly is, so no new item is needed: the fan is
+       a turbine without its fire, the shaft and clutch end in a gearbox, the nozzle and the doors are moved by actuators. Authored. -->
+  <Phobos.VehicleSystems.PhobosVehiclePartSupplyDef>
+    <defName>PhobosPartSupply_LiftFan</defName>
+    <label>lift fan</label>
+    <description>The fan behind the cockpit that blows cool air straight down to hold up the front of the aircraft in a hover.</description>
+    <roles>
+      <li>LiftFan</li>
+    </roles>
+    <wholePart>true</wholePart>
+    <item>PhobosVehicles_TurbineBlades</item>
+    <work>3000</work>
+  </Phobos.VehicleSystems.PhobosVehiclePartSupplyDef>
+
+  <Phobos.VehicleSystems.PhobosVehiclePartSupplyDef>
+    <defName>PhobosPartSupply_LiftShaft</defName>
+    <label>lift shaft and clutch</label>
+    <description>The shaft, clutch and gearbox that take the engine's power to the lift fan. The hardest worked part of a hover, and the first to wear.</description>
+    <roles>
+      <li>LiftShaft</li>
+    </roles>
+    <wholePart>true</wholePart>
+    <item>PhobosVehicles_ReductionGearbox</item>
+    <work>3000</work>
+  </Phobos.VehicleSystems.PhobosVehiclePartSupplyDef>
+
+  <Phobos.VehicleSystems.PhobosVehiclePartSupplyDef>
+    <defName>PhobosPartSupply_LiftActuator</defName>
+    <label>lift nozzle and doors</label>
+    <roleNotes>
+      <li><role>LiftNozzle</role><text>The nozzle at the tail that swings down to hold up the back of the aircraft in a hover. Stuck, it can only fly forward.</text></li>
+      <li><role>RollPost</role><text>A small jet under each wing that keeps the aircraft level in a hover.</text></li>
+      <li><role>LiftDoor</role><text>The doors that open over and under the lift fan. Shut, the fan has no air.</text></li>
+    </roleNotes>
+    <roles>
+      <li>LiftNozzle</li>
+      <li>RollPost</li>
+      <li>LiftDoor</li>
+    </roles>
+    <wholePart>true</wholePart>
+    <item>PhobosVehicles_HydraulicActuator</item>
+    <kit>true</kit>
+    <work>1800</work>
+  </Phobos.VehicleSystems.PhobosVehiclePartSupplyDef>
+
   <!-- Framework 0.179.0 (owner, 20 Nov 2026: make it): an electric machine, replaced whole: a traction motor, a generator set's main
        generator, or an electric motor an upgrade or fitting is built round. Before the electric drive below, so it fills the traction
        motor; a heavier vehicle's motor is two of ours, as its engine is more of ours. -->

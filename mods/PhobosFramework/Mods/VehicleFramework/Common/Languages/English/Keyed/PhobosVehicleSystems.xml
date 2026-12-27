@@ -421,6 +421,7 @@
   <PhobosVehicleSystems_MsgInjectionWaterOut>The {VEHICLE} has used its injection water; its engine is back to its dry limits until a mechanic refills the tank.</PhobosVehicleSystems_MsgInjectionWaterOut>
   <PhobosVehicleSystems_MsgLiftStrained>The {VEHICLE} lifted off beyond its engines' limits, and they took the strain.</PhobosVehicleSystems_MsgLiftStrained>
   <PhobosVehicleSystems_MsgLiftBeyond>The {VEHICLE} lifted off beyond what its engines can carry at this weight in this heat.</PhobosVehicleSystems_MsgLiftBeyond>
+  <PhobosVehicleSystems_MsgLiftSystemOut>The {VEHICLE}'s lift system is out. It cannot hover until that is mended: it can only take off and land along a strip.</PhobosVehicleSystems_MsgLiftSystemOut>
   <PhobosVehicleSystems_MsgOverTorque>The {VEHICLE}'s rotor drive is being asked for more than it can take, and is wearing. Lighten it or ease off.</PhobosVehicleSystems_MsgOverTorque>
   <PhobosVehicleSystems_MsgTractionBatteryCold>The {VEHICLE}'s traction battery is too cold to give its full power, and it takes charge only slowly until it warms.</PhobosVehicleSystems_MsgTractionBatteryCold>
   <PhobosVehicleSystems_MsgTractionBatteryHot>The {VEHICLE}'s traction battery is running hot. It gives less power and charges slowly.</PhobosVehicleSystems_MsgTractionBatteryHot>

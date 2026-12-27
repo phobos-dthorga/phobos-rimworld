@@ -63,6 +63,9 @@ public static class FlightArrival
     static readonly AccessTools.FieldRef<ArrivalAction_LandToCell, Rot4> LandingRot = AccessTools.FieldRefAccess<ArrivalAction_LandToCell, Rot4>("landingRot");
     static readonly AccessTools.FieldRef<ArrivalAction_LandToCell, MapParent> LandingMapParent = AccessTools.FieldRefAccess<ArrivalAction_LandToCell, MapParent>("mapParent");
 
+    /// <summary>The place a landing on a cell is in.</summary>
+    public static MapParent? PlaceOf(ArrivalAction_LandToCell action) => LandingMapParent(action);
+
     /// <summary>Whether a journey is only to a landing spot on the map the vehicle is on now (fault-read W4), and that spot.</summary>
     public static bool SameMapSpot(VehiclePawn vehicle, List<FlightNode> nodes, IArrivalAction action, out IntVec3 cell, out Rot4 rot)
     {

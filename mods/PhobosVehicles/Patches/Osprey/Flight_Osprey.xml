@@ -37,6 +37,10 @@
         <hoistRatedKilograms>272</hoistRatedKilograms>
         <hoistLoadedMetresPerSecond>0.7</hoistLoadedMetresPerSecond>
         <hoistEmptyMetresPerSecond>1.2</hoistEmptyMetresPerSecond>
+        <!-- Its fuel dump (Framework 0.921.0, Vehicles 0.178.0): the CV-22B dumps fuel in flight and the Navy's CMV-22B took its system over,
+             with an outlet at the lower left tail [P, the Pentagon test office's CMV-22B report for 2020]. We found no published rate: 15 units
+             a second, a full tank in 100 seconds, is authored. -->
+        <fuelDumpPerSecond>15</fuelDumpPerSecond>
       </li>
     </value>
   </Operation>

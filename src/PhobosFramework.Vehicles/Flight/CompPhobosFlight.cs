@@ -141,6 +141,12 @@ public class CompProperties_PhobosFlight : VehicleCompProperties
     public int runwayRollCells;
     /// <summary>How many times its cruising speed it flies at between tiles on a dash with its afterburner (JT10); 1 for none.</summary>
     public float dashSpeedFactor = 1f;
+    /// <summary>Fuel it can let go in the air, units a second at normal speed (docs/development/vehicle-f35b.md, JT13): the way down to a hover for one
+    /// come home too heavy. 0 for one that cannot.</summary>
+    public float fuelDumpPerSecond;
+    /// <summary>Where its hot exhaust falls when it stands on its thrust (JT14): it lights a floor that burns and wears any other, unless that is
+    /// heat-proof (<see cref="PhobosHeatProofFloorExtension"/>). Left out, none.</summary>
+    public List<ExhaustSpot> exhaust = new();
     /// <summary>The strip a rolling landing needs, cells (Framework 0.302.0); left out, its full roll.</summary>
     public int landingRollCells = -1;
     /// <summary>Its speed leaving the ground at the end of a roll, as a share of its top speed over the map (authored).</summary>
@@ -224,6 +230,8 @@ public class CompProperties_PhobosFlight : VehicleCompProperties
         if (runwayRollCells != 0 && (!canHover || runwayRollCells < shortestRollCells)) yield return "runwayRollCells is for one that can hover, and no shorter than shortestRollCells";
         if (runwayRollCells > 0 && maxTakeoffKilograms <= 0f) yield return "runwayRollCells needs maxTakeoffKilograms, the weight it is the roll at";
         if (dashSpeedFactor < 1f) yield return "dashSpeedFactor may not be under 1";
+        if (fuelDumpPerSecond < 0f) yield return "fuelDumpPerSecond may not be negative";
+        foreach (ExhaustSpot spot in exhaust) if (spot.radius <= 0f || spot.heat <= 0f) yield return "an exhaust spot needs a radius and a heat above 0";
         if (landingRollCells > 0 && landingRollCells < shortestRollCells) yield return "landingRollCells may not be shorter than shortestRollCells";
         if (orbitRadiusCells < tightest) yield return $"orbitRadiusCells {orbitRadiusCells} is tighter than it can turn at its circling speed ({tightest:0.0} cells)";
     }
@@ -368,6 +376,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         ExposeRun();
         ExposeHome();
         ExposeMission();
+        ExposeHeavy();
         if (Scribe.mode == LoadSaveMode.PostLoadInit && departNodes is { Count: 0 }) departNodes = null;
     }
 
@@ -869,6 +878,9 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         Vector3 c = Ext_Vehicles.TrueCenter(cell, new Rot8(rot), Vehicle.VehicleDef.Size, 0f);
         (targetX, targetZ) = (c.x, c.z);
         LeaveOrbit();
+        // JT14: what its exhaust will do to the floor there is said as the order is given, while another spot can still be picked.
+        if (!landRolling && Vehicle.Faction == Faction.OfPlayer && HotExhaust.WarningAt(Vehicle, Vehicle.Map, cell, rot) is { } scorch)
+            Messages.Message(scorch, new TargetInfo(cell, Vehicle.Map), MessageTypeDefOf.CautionInput, historical: false);
     }
 
     // ---- Circling (Framework 0.153.0; the design's slice 5) ----
@@ -1069,6 +1081,8 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         if (run != null && v.Spawned && Airborne && (now + v.thingIDNumber) % AttackRunFigures.LookEveryTicks == 0) RunLook();
         // Framework 0.891.0: a way home that came to nothing is tried again; and, on a rare tick, whether her guns have run dry.
         if (homeBound && v.Spawned && Airborne && (now + v.thingIDNumber) % JudgeEveryTicks == 0) HomeLook();
+        // JT13: fuel let go, its weight with it.
+        if (dumping && v.Spawned && Airborne && (now + v.thingIDNumber) % DumpEveryTicks == 0) DumpStep();
         if (v.Spawned && Airborne && (now + v.thingIDNumber) % DryLookTicks == DryLookOffset) DryLook();
         // Framework 0.892.0 (AO1): on a mission, its circle begun and its fuel for home.
         if (onMission && v.Spawned && Airborne && (now + v.thingIDNumber) % JudgeEveryTicks == 30) MissionLook();
@@ -1803,7 +1817,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         if (!Airborne) return GroundInspect() ?? base.CompInspectStringExtra();
         string text = FlightText.Inspect(this);
         if (RunInspect() is { } onRun) text += "\n" + onRun;
-        if ((HomeInspect() ?? MissionInspect()) is { } errand) text += "\n" + errand;
+        if ((HeavyInspect() ?? HomeInspect() ?? MissionInspect()) is { } errand) text += "\n" + errand;
         return text;
     }
 

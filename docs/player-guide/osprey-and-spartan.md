@@ -48,9 +48,9 @@ height where passengers need oxygen.
   comes in over the same edge, already flying.
 - **Switching its engines off in the air lands it** on the nearest clear spot within about 15 cells, or says why it cannot.
 
-**Too heavy to hover, it rolls.** On a hot day, high up or fully loaded, select it and the strip it needs is outlined ahead, **green
+**Too heavy to hover, it rolls.** Hot, high or loaded, select it and the strip it needs is outlined ahead, **green
 when clear, red when blocked**: 5 to 20 cells, longer the heavier it is. While it cannot hover it **circles** wherever it would stop,
-and **Land here** touches down and rolls on 20 cells. Heavier still, the button says how much to unload. **Right-click Take off to
+and **Land here** rolls on 20 cells. **Dump fuel** lightens it in flight. Heavier still, the button says how much to unload. **Right-click Take off to
 choose how it goes**, each with its strip and fuel.
 
 **Where it lands matters.** Each lift-off or landing on **loose, dry soil or sand** wears its engines a little: about seventy such

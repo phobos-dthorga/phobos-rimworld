@@ -39,9 +39,16 @@ public static class ReturnFlight
     /// </summary>
     public static IArrivalAction Landing(VehiclePawn vehicle, MapParent home, IntVec3 cell, Rot4 rot)
     {
+        // Every way home passes here (JT13): too heavy to come straight down at the end of it, the player is told as it turns for home.
+        if (vehicle.GetComp<CompPhobosFlight>() is { } flight && From(vehicle) is { Valid: true } from)
+            flight.LookAhead(home, CompPhobosFlight.WorldFuelBetween(vehicle, from, home.Tile));
         if (home.Map is { } map && AircraftHome.SpotOn(vehicle, map, cell, rot) is { } spot) return new ArrivalAction_PhobosComeHome(vehicle, home, spot.Cell, spot.Rot);
         return new ArrivalAction_LandToCaravan(vehicle);
     }
+
+    /// <summary>Where it is now: its map's tile, or the tile it is over between places.</summary>
+    static PlanetTile From(VehiclePawn vehicle) =>
+        vehicle.Spawned ? vehicle.Map.Tile : vehicle.ParentHolder is AerialVehicleInFlight flight ? FlightPlace.TileUnder(flight) : PlanetTile.Invalid;
 
     /// <summary>After a job on a tile: on home, or down where it is as a caravan when it lacks the fuel (as the C-17 does).</summary>
     public static void FlyHome(VehiclePawn vehicle, AerialVehicleInFlight? flight, PlanetTile from, MapParent? home, IntVec3 cell, Rot4 rot)

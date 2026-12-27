@@ -535,6 +535,63 @@
    "slices": [
     "ar-s2"
    ]
+  },
+  {
+   "id": "f35-picture-cap",
+   "question": "The F-35B's body needs paid pictures before the jet can be in the game. What is the most they may cost, and may they be made?",
+   "options": [
+    {
+     "id": "body-first",
+     "label": "Up to US$5: her body and doors first",
+     "detail": "Three facings and the moving parts, two tries each. Her weapons' pictures are asked about later"
+    },
+    {
+     "id": "all",
+     "label": "Up to US$15: everything in one go",
+     "detail": "Body, moving parts, every bomb and missile, and the pylons"
+    },
+    {
+     "id": "wait",
+     "label": "Not yet",
+     "detail": "The jet waits. The shared parts any aircraft can use are still built"
+    }
+   ],
+   "lean": "body-first",
+   "why": "The body decides everything else, so it is picked before any more money is spent. The figures are the highest estimate; past pictures cost far less",
+   "from": "docs/development/vehicle-f35b.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "f35-s2",
+    "f35-s10"
+   ]
+  },
+  {
+   "id": "f35-osprey-exhaust",
+   "question": "A jet that lands straight down will set wood floors on fire and slowly wear out other floors. Should the V-22 Osprey do this too?",
+   "options": [
+    {
+     "id": "with-the-pad",
+     "label": "Yes, once the heat-proof pad can be built",
+     "detail": "The real Osprey's exhaust is known for it. It starts when you have a floor that stands it"
+    },
+    {
+     "id": "now",
+     "label": "Yes, now",
+     "detail": "Your present landing spot starts to wear at the next update"
+    },
+    {
+     "id": "never",
+     "label": "No, only jets",
+     "detail": "The Osprey keeps landing anywhere, as today"
+    }
+   ],
+   "lean": "with-the-pad",
+   "why": "True to the real aircraft, and fair only when there is an answer to it. The pad comes in slice f35-s8",
+   "from": "docs/development/vehicle-f35b.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "f35-s8"
+   ]
   }
  ]
 }
