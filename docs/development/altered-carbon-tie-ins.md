@@ -22,7 +22,7 @@ search excerpt on 27 Dec 2026 with the paper itself not opened; **[unverified]**
 
 ## Read this first
 
-- **The picks are being planned in a record of their own**, [the plans](altered-carbon-plans.md) (28 Dec 2026). Where a row here and its plan
+- **The picks are planned in a record of their own**, [the plans](altered-carbon-plans.md) (28 Dec 2026). Where a row here and its plan
   differ, the plan is right: it was checked closer.
 - **Nothing here is built but the checks.** Each other row waits for the owner's word, a slice at a time.
 - **One idea under all of it** [A]: their mod makes a person into data and a body into equipment. Our mods move data honestly
@@ -189,7 +189,7 @@ starts off. Every grade here is the agent's [A].
 | SV66 | **Fast-time questioning** | A year alone in a server, in a day. Answers by morning | The mind comes back damaged, which anyone who reads it sees. **The decent route:** ordinary questioning, in days | SV19, SV65 |
 | SV67 | **The sleeper** | A captive's loyalty edited, then sent home, which even earns goodwill: an agent who reports by numbers station | Editing leaves damage; a cracked agent is found, and that faction is lost for good | **Spies, left for later by the owner (DY6): card `sv-spies`.** [Numbers stations](numbers-stations.md) |
 | SV68 | **Wearing their face** | Our own agent in a captured raider's body walks into their town | Their radio operators hear a wrong voice and a wrong fist (SV59, turned round) | SV67 |
-| SV69 | **The puppet leader** | A leader's stack held, and an edited one handed back: a client state with no treaty | If it comes out, lost for good; the puppet may crack | **The "person to hold" the leash (FC40) waits for** |
+| SV69 | **The puppet leader**, [sketched further](altered-carbon-plans.md#the-puppet-leader-sv-s21-a-sketch-and-it-stays-one) | A leader's stack held, and an edited one handed back: a client state with no treaty | If it comes out, lost for good; the puppet may crack | **The "person to hold" the leash (FC40) waits for** |
 | SV70 | **Roll someone back** | Last week's copy of a quarrelsome ally, a colonist who broke, or someone who learned a secret, restored. For them the quarrel never happened | Everyone else remembers the missing days; letters in their own hand they never wrote (DU5) | SV13. Never by a doctor acting by rule: the player's order only |
 | SV71 | **Safekeeping** | Allies' backups kept "for their safety". Whoever holds the copy holds the leader | A new entry in the trust ledger (DS7) if they come to see it so | SV13 |
 | SV72 | **The tapped relay** | Allies sold a place on our casting relays, and seen through | Found only by one who really checks the traffic; then trust falls hard | SV1, SV5 |

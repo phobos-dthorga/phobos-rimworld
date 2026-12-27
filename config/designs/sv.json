@@ -238,13 +238,15 @@
   },
   {
    "id": "sv-s17",
-   "name": "Spies and puppets: the sleeper, wearing their face, the puppet leader, rolling someone back, safekeeping, the tapped relay, conscripts from the shelf",
+   "name": "Spies and puppets: the sleeper, wearing their face, rolling someone back, safekeeping, the tapped relay, conscripts from the shelf",
    "state": "sketch",
    "after": [
     "sv-s7"
    ],
    "rows": [
-    "SV67-SV72",
+    "SV67",
+    "SV68",
+    "SV70-SV72",
     "SV79"
    ]
   },
@@ -285,6 +287,22 @@
    ],
    "touches": [
     "record: docs/development/chemistry-fine-chemicals.md"
+   ]
+  },
+  {
+   "id": "sv-s21",
+   "name": "The puppet leader: a leader's stack held and an edited one handed back; the 'person to hold' the leash waits for",
+   "state": "sketch",
+   "after": [
+    "sv-s2",
+    "sv-s7"
+   ],
+   "waits": [
+    "the owner's word for spies (card sv-spies: as sketches only)",
+    "client states' trust ledger (DS7, docs/development/client-states-wars-diplomacy.md)"
+   ],
+   "rows": [
+    "SV69"
    ]
   },
   {

@@ -1,6 +1,6 @@
 # Altered Carbon 2: the plans for the owner's picks (28 Dec 2026)
 
-**Status (28 Dec 2026):** nothing here is built. Planned, each waiting for its cards and the owner's go: `sv-s2`, `sv-s3`, `sv-s4`, `sv-s6`, `sv-s7`, `sv-s19` and `sv-s20`. The ideas and the
+**Status (28 Dec 2026):** nothing here is built. Planned, each waiting for its cards and the owner's go: `sv-s2`, `sv-s3`, `sv-s4`, `sv-s6`, `sv-s7`, `sv-s19` and `sv-s20`. SV69 stays a sketch. The ideas and the
 owner's answers are in [Altered Carbon 2 tie-ins](altered-carbon-tie-ins.md) (SV1 to SV83); the list is `config/designs/sv.json`.
 
 **The owner's go** [O], card `sv-first-steps`, 27 Dec 2026: "All six picks, each planned". **It is a go to plan, not to build.**
@@ -21,6 +21,7 @@ anybody resleeved, copied or cast yet, so what is said of play is the code's wor
 | `sv-s7` | [Backup by link](#backup-by-link-sv-s7) | SV119 to SV128, with SV13 and SV14 | `sv-s2` | `sv7-giving`, `sv7-two`, `sv-go-s7` | "Minds may be kept as copies", **off** |
 | `sv-s19` | [Asking a captured mind](#asking-a-captured-mind-sv-s19-sv65) | SV130 to SV134, with SV65 | Nothing | `sv-go-s19` | "Minds may be questioned", **on** |
 | `sv-s20` | [The trial sleeve](#the-trial-sleeve-sv-s20-sv74) | SV135 to SV137, with SV74 | The fine chemicals' dealings at home (`fc-s12`) | `sv-go-s20` | None |
+| `sv-s21` | [The puppet leader](#the-puppet-leader-sv-s21-a-sketch-and-it-stays-one) | SV69 | **A sketch, by the owner's word** | None | None |
 
 - **Whatever needs their mod loads only with it**, looks their names up, and switches itself off with one log line when one has moved. The
   few parts every player would get say so. Nothing of theirs is copied: their licence allows patches and forbids copies.
@@ -448,3 +449,27 @@ witness, no mark, no grief. Those whose beliefs hold a sleeve sacred would mind,
 
 **No setting, and no card.** It waits for the dealings at home (`fc-s12`), and `fc-s12`'s builder reads this first, so the ladder has room for a
 fourth rung from the start.
+
+## The puppet leader (`sv-s21`): a sketch, and it stays one
+
+**The owner's answer of 27 Dec 2026** (card `sv-spies`): spies and puppets "as sketches only". SV69 leaves `sv-s17` for a slice of its own
+because it answers a wait in another design, the leash (FC40): "a person to hold". **Nothing here is asked, firmed or built.**
+
+**In one line:** a leader's stack is taken and kept, an edited one goes home in their body, and their faction does as the colony asks with no treaty.
+
+| What it would need | Where it stands [C] |
+| --- | --- |
+| A leader with a stack | Few have one. The Empire's people carry them at 5 to 27%, pirates 5 to 20%, most towns never. **Honest: with no stack, it cannot be done** |
+| A leader who can be met | Leaders never leave home in the game. They would be taken in an attack on their town, or at a parley |
+| The same person after | `sv-s2`. An edited mind keeps its number, so friends and pen pals still write to it |
+| The real one, kept | A stack on a shelf, or a copy (`sv-s7`). **This is the "person to hold"** |
+| What a puppet does | Client states' own requests, without the treaty: a hand on votes, wars and prices, never a new power |
+| How it comes out | Someone reads that stack (SV134's mark); an old friend finds the letters wrong (SV126); the damage of editing shows; or the real one is found on our shelf |
+| What happens then | That faction is lost for good, and every faction that hears of it trusts the colony less, by the trust ledger (DS7) |
+
+**For the leash** (FC40): a faction's leader has no health in the game today. A held stack gives a hold without one, so FC40 may use either.
+**What comes generations later:** a puppet who has ruled for years is somebody in their own right, and may ask to be their own person (DU4).
+**That is the story in it**, and the reason to build it last and well.
+
+**What would have to be asked before it is firmed:** the go for spies at all, whether a player's leader can be done the same way, and
+whether a puppet knows.
