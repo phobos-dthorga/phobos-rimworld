@@ -160,6 +160,24 @@ public class LaunchRuleTests
     }
 
     [Fact]
+    public void AFlashstormHoldsForHalfAnHourAfterItEnds()
+    {
+        // It ended at tick 100,000, so the game lets no rain fall until 130,000; an hour is 2,500 ticks.
+        Assert.Equal(0.0, LaunchRule.MinutesSinceFlashstorm(100_000, 130_000, 2500));
+        Assert.Equal(29.4, LaunchRule.MinutesSinceFlashstorm(101_225, 130_000, 2500), 3);
+        Assert.Equal(LaunchHold.Lightning, LaunchRule.Hold(true, LaunchRule.MinutesSinceFlashstorm(101_225, 130_000, 2500), 0, 30, 10, -10));
+        Assert.Equal(LaunchHold.None, LaunchRule.Hold(true, LaunchRule.MinutesSinceFlashstorm(101_250, 130_000, 2500), 0, 30, 10, -10));
+    }
+
+    [Fact]
+    public void NoFlashstormNeverHolds()
+    {
+        Assert.Equal(double.PositiveInfinity, LaunchRule.MinutesSinceFlashstorm(500, 0, 2500));
+        // Something else keeps the rain off for longer than a flashstorm does.
+        Assert.Equal(double.PositiveInfinity, LaunchRule.MinutesSinceFlashstorm(100_000, 900_000, 2500));
+    }
+
+    [Fact]
     public void WindThenColdHold()
     {
         Assert.Equal(LaunchHold.Wind, LaunchRule.Hold(true, double.PositiveInfinity, 31, 30, -40, -10));

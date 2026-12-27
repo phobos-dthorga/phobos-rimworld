@@ -398,6 +398,13 @@ enough from lightning.
 
 **What a next game would need**: `LaunchRule.Hold` is game-free; a game gives its own lightning, wind and temperature readings.
 
+**Flashstorms count too** (28 Dec 2026, Framework 0.914.3, test row 3188). A flashstorm is a game condition beside the weather, with strikes of its own
+every 8 to 20 game minutes for about two hours [C: `GameCondition_Flashstorm`], so the first build, which read only the weather, let a launch go up
+through one. The owner's cards of 28 Dec 2026 [O]: launches, "Hold, and 30 min after" (offered beside: only while it lasts; leave it); the sling, "Ground
+lifts too" (offered beside: leave it), which does what a thunderstorm does there: a warning, and strain on the hook's mount if the lift goes ahead. **Its end** is
+worked back from the half day without rain that the game sets as one ends, so nothing is saved. **A water drop is not held for a flashstorm** [A, for the
+owner to revise], though a thunderstorm holds it: a flashstorm lights fires, and the drop is what fights them. **A psycast's flashstorm** holds launches as well.
+
 ## The owner's cards of 12 Dec 2026
 
 - **The order** [O: "Kit with the ASAT first"]: the kit is built with the anti-satellite missile as its first user; the satellite rocket

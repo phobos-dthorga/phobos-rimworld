@@ -4,6 +4,28 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.914.3] - 2026-12-28 - Draft
+
+A flashstorm is a game condition beside the weather, so what read only the weather missed its lightning. The owner's cards of 28 Dec 2026: "Hold, and 30 min after" for
+launches, "Ground lifts too" for the sling; leaving water drops free to fly is the agent's (docs/development/archive/launch-kit.md, "Launch weather"; test row 3188).
+No setting is added, removed or given a new default; the description of Weather can ground a lift is put right.
+
+### Fixed
+
+- **A satellite's launch is held during a flashstorm**, and for 30 minutes after it, as for a thunderstorm. The rocket used to go up through the lightning. A planned launch
+  waits for the storm to pass, or for the same time the next day.
+- **A helicopter's lift in a flashstorm now gives the same warning as in a thunderstorm**, and strains the hook's mount if you go ahead. Water drops still fly, as a
+  flashstorm lights fires.
+- **The setting Weather can ground a lift says what it does**: a lift in bad weather is warned of, not refused.
+
+### For modders
+
+- **LaunchWeather.MinutesSinceAnyLightning and LaunchWeather.Flashstorm**: lightning over a map with flashstorms counted, and whether one stands there now.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.914.2] - 2026-12-28 - Draft
 
 A fault read from code on 28 Dec 2026, not seen in play: 0.49.1 counted the drill rig's ten times twice. The owner's choice the same day, by card: ten times, as

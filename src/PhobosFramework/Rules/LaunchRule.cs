@@ -171,6 +171,20 @@ public static class LaunchRule
         return LaunchHold.None;
     }
 
+    /// <summary>How long the game lets no rain fall once a flashstorm ends, in ticks [the game: GameCondition_Flashstorm.End].</summary>
+    public const int DryAfterFlashstormTicks = 30000;
+
+    /// <summary>
+    /// Game minutes since the last flashstorm ended (Framework 0.914.3), worked back from the tick until which the game lets no rain fall: it sets that as
+    /// a flashstorm ends and keeps it in the save, so nothing of ours is saved. Infinite with none, or where something else holds the rain off for longer.
+    /// </summary>
+    public static double MinutesSinceFlashstorm(int now, int rainFrom, int ticksPerHour)
+    {
+        if (rainFrom <= 0 || ticksPerHour <= 0) return double.PositiveInfinity;
+        long since = (long)now - rainFrom + DryAfterFlashstormTicks;
+        return since < 0 ? double.PositiveInfinity : since * 60.0 / ticksPerHour;
+    }
+
     /// <summary>Minutes still to wait after lightning, rounded up: at least 1 while held.</summary>
     public static int LightningMinutesLeft(double minutesSinceLightning) =>
         minutesSinceLightning >= LightningHoldMinutes ? 0 : Math.Max(1, (int)Math.Ceiling(LightningHoldMinutes - Math.Max(0.0, minutesSinceLightning)));

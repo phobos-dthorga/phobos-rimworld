@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Launch;
+using Phobos.Framework.Rules;
 using Phobos.Framework.Space;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -121,8 +122,14 @@ public class CompSatelliteSilo : CompPhobosLauncher
     /// <summary>The kit's words for a weather hold (Radio 0.454.0), with the seen-in-play note kept here, where the radio's notes are.</summary>
     string HeldForWeather()
     {
-        if (parent.Map is { } map && WeatherNow(map) is var now && Seen.Wants("radio.launch-hold", parent, now.Hold.ToString()))
-            Seen.Note("radio.launch-hold", parent, now.Knots.ToString("0") + " kt, " + now.Celsius.ToString("0") + " °C", now.Hold.ToString());
+        if (parent.Map is { } map && WeatherNow(map) is var now)
+        {
+            if (Seen.Wants("radio.launch-hold", parent, now.Hold.ToString()))
+                Seen.Note("radio.launch-hold", parent, now.Knots.ToString("0") + " kt, " + now.Celsius.ToString("0") + " °C", now.Hold.ToString());
+            // Radio 0.564.1: a flashstorm's own hold, while it lasts and after it, told from a thunderstorm's.
+            if (now.Hold == LaunchHold.Lightning && LaunchWeather.FlashstormHolds(map) is { } when && Seen.Wants("radio.launch-flashstorm", parent, when))
+                Seen.Note("radio.launch-flashstorm", parent, now.SinceLightning.ToString("0") + " min", when);
+        }
         return WeatherSays();
     }
 

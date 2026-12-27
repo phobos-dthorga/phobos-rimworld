@@ -61,6 +61,7 @@ world map**, or from a home's **Launch** tab on the world map.
 - **Pads**: every silo, and every launch tube of a boat, as a tile grouped by place. Each has lights for being placed,
   loaded, fuelled, powered and under open sky, with the first problem in words; what it holds, or **empty**; and the time to its next launch.
   **Click a pad to unload it**: under the board are **Unload satellite** (or **Take out its load**, for a missile or a boat's tube) and **Unload fuel**.
+- **The weather can hold a satellite's launch**: lightning over the map, a flashstorm's too, and for 30 minutes after it; wind over 30 knots; or a hard frost.
 - **Strike and interceptor silos are there too** (from Radio 0.539.0). An interceptor silo's tile names the radar it fires on, and says **no
   radar** when nothing watches your sky. It fires by itself, so there is nothing to plan.
 - **Boat**: a page for [a boat with launch tubes](submarines.md#her-page-in-launch-control), while you have one.

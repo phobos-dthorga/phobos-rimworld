@@ -255,7 +255,7 @@ rough ground or water it is wrecked. **To land safely, switch the engines off th
 vehicle** in the air, and **Set load down here** to lower it. **It cannot land with a load hanging**, and **it must be able to hover
 with the load on**.
 
-- **The hook takes a set weight, less on hot days.** Heavier, or in a gale or thunderstorm, is allowed with a warning: the mount loses
+- **The hook takes a set weight, less on hot days.** Heavier, or in a gale, thunderstorm or flashstorm, is allowed with a warning: the mount loses
   health by the share over, and a mount strained to nothing **gives way**. **Repair it before it goes.**
 - **A slung flight is slower and thirstier.** A towing or towed vehicle cannot be lifted.
 - **Emergency release** drops the load where it hangs. On the world map it lands as a **wreck**: **right-click it with a caravan to

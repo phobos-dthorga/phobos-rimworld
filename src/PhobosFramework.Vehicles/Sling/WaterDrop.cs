@@ -67,7 +67,7 @@ public static class WaterDrops
         if (!helicopter.CanMoveFinal) return "PhobosWaterDrop_NoCrew".Translate().Resolve();
         if (helicopter.CompFueledTravel is { EmptyTank: true }) return "PhobosWaterDrop_NoFuel".Translate().Resolve();
         if (helicopter.OccupiedRect().Any(cell => cell.Roofed(helicopter.Map))) return "PhobosWaterDrop_Roofed".Translate().Resolve();
-        return CompPhobosSling.WeatherRefusal(helicopter.Map);
+        return CompPhobosSling.WeatherRefusal(helicopter.Map, flashstorms: false);
     }
 
     /// <summary>Why a run to this cell cannot go, or null, with the water it would dip from.</summary>

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
+using Phobos.Framework.Space;
 using RimWorld;
 using RimWorld.Planet;
 using SmashTools;
@@ -171,7 +172,11 @@ public sealed class CompPhobosSling : VehicleComp, IThingHolder, IKeepsTicking, 
     public string? Warning(Thing? load)
     {
         var lines = new List<string>();
-        if (WeatherRefusal(Vehicle.Map) is { } weather) lines.Add("PhobosSling_WarnWeather".Translate(weather.Named("WEATHER")).Resolve());
+        if (WeatherRefusal(Vehicle.Map) is { } weather)
+        {
+            lines.Add("PhobosSling_WarnWeather".Translate(weather.Named("WEATHER")).Resolve());
+            if (LaunchWeather.Flashstorm(Vehicle.Map)) Seen.Note("vehicles.sling-flashstorm", Vehicle);
+        }
         if (load != null)
         {
             double weight = KilogramsOf(load), capacity = CapacityKilograms(Vehicle.Map);
@@ -191,28 +196,19 @@ public sealed class CompPhobosSling : VehicleComp, IThingHolder, IKeepsTicking, 
     }
 
     /// <summary>Why the weather grounds a lift on this map now, or null (sling slice 2, with the player's setting): a storm with lightning, or
-    /// wind above the rules' limit.</summary>
-    public static string? WeatherRefusal(Map? map)
+    /// wind above the rules' limit. A flashstorm counts too (Framework 0.914.3; the owner's card of 28 Dec 2026, "Ground lifts too"), but not for a water
+    /// drop: a flashstorm lights fires, and the drop is what fights them [A].</summary>
+    public static string? WeatherRefusal(Map? map, bool flashstorms = true)
     {
         if (map == null || !Settings.slingWeather) return null;
         float wind = map.windManager.WindSpeed;
-        bool storm = IsStorm(map.weatherManager.curWeather);
-        if (!SlingRule.Grounded(wind, storm, Rules.slingMaxWind)) return null;
+        bool storm = LaunchWeather.HasLightning(map.weatherManager.curWeather);
+        bool flashstorm = flashstorms && !storm && LaunchWeather.Flashstorm(map);
+        if (!SlingRule.Grounded(wind, storm || flashstorm, Rules.slingMaxWind)) return null;
+        if (flashstorm) return "PhobosSling_Flashstorm".Translate().Resolve();
         return storm
             ? "PhobosSling_Storm".Translate().Resolve()
             : "PhobosSling_TooWindy".Translate(wind.ToStringPercent().Named("WIND"), Rules.slingMaxWind.ToStringPercent().Named("LIMIT")).Resolve();
-    }
-
-    /// <summary>A storm, read from what the weather does (it brings lightning), never from its name.</summary>
-    static bool IsStorm(WeatherDef? weather)
-    {
-        if (weather?.eventMakers == null) return false;
-        foreach (WeatherEventMaker maker in weather.eventMakers)
-        {
-            System.Type? kind = maker.eventClass;
-            if (kind != null && (typeof(WeatherEvent_LightningStrike).IsAssignableFrom(kind) || typeof(WeatherEvent_LightningFlash).IsAssignableFrom(kind))) return true;
-        }
-        return false;
     }
 
     /// <summary>What hangs from the hook now, kilograms (Framework 0.161.0: the engines lift it, so the hover and the cruise count it).</summary>

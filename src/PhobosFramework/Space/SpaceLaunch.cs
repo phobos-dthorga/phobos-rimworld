@@ -383,7 +383,7 @@ public class CompPhobosLauncher : ThingComp, IRenameable, IPhobosLaunchPoint, IN
     public (LaunchHold Hold, double SinceLightning, double Knots, float Celsius) WeatherNow(Map map)
     {
         if (Props.weather is not { } limits) return (LaunchHold.None, double.PositiveInfinity, 0.0, 0f);
-        double since = LaunchWeather.MinutesSinceLightning(map);
+        double since = LaunchWeather.MinutesSinceAnyLightning(map);
         double knots = WindRule.KnotsForGameWind(map.windManager.WindSpeed);
         float celsius = map.mapTemperature.OutdoorTemp;
         LaunchHold hold = LaunchRule.Hold(limits.lightning, since, knots, limits.windKnots, celsius, Props.look?.propellant?.coldestCelsius ?? -273f);
@@ -505,7 +505,8 @@ public static class LauncherLoadPatch
 
 /// <summary>
 /// Lightning over a map, as the launch rules need it (Framework 0.663.0): how long since the weather last had lightning in it. A weather has lightning
-/// when it makes the game's lightning flashes or strikes; the weather before the present one counts from when the present one began.
+/// when it makes the game's lightning flashes or strikes; the weather before the present one counts from when the present one began. A flashstorm is a
+/// game condition beside the weather, with strikes of its own, and is asked for apart (Framework 0.914.3).
 /// <para>Cost: one look at a weather's event makers the first time it is asked about, then a dictionary read.</para>
 /// </summary>
 public static class LaunchWeather
@@ -530,14 +531,33 @@ public static class LaunchWeather
     public static double HoursFromLightning(Map map)
     {
         WeatherManager weather = map.weatherManager;
-        if (HasLightning(weather.curWeather) || map.gameConditionManager.ConditionIsActive(GameConditionDefOf.Flashstorm)) return 0.0;
+        if (HasLightning(weather.curWeather) || Flashstorm(map)) return 0.0;
         double hours = MinutesSinceLightning(map) / 60.0;
         if (Forecasts.MapComponent_PhobosForecast.For(map)?.LightningBegins is { } begins)
             hours = Math.Min(hours, Math.Max(begins - Find.TickManager.TicksGame, 0) / (double)GenDate.TicksPerHour);
         return hours;
     }
 
-    /// <summary>Game minutes since lightning over this map; 0 while it storms, infinite when neither this weather nor the one before had any.</summary>
+    /// <summary>Whether a flashstorm stands over this map (Framework 0.914.3), from the storyteller, a psycast or another mod.</summary>
+    public static bool Flashstorm(Map map)
+    {
+        List<GameCondition> conditions = map.gameConditionManager.ActiveConditions;
+        for (int i = 0; i < conditions.Count; i++) if (conditions[i] is GameCondition_Flashstorm) return true;
+        return false;
+    }
+
+    /// <summary>Which part of a flashstorm holds a launch, for the test list's notes: "during", "after", or null where the weather itself does.</summary>
+    public static string? FlashstormHolds(Map map) => Flashstorm(map) ? "during" : MinutesSinceLightning(map) >= LaunchRule.LightningHoldMinutes ? "after" : null;
+
+    /// <summary>
+    /// Game minutes since any lightning over this map, a flashstorm's too (Framework 0.914.3; the owner's card of 28 Dec 2026, "Hold, and 30 min after"):
+    /// what a launch waits for. A flashstorm strikes every 8 to 20 game minutes, so it counts as 0 for as long as it stands.
+    /// </summary>
+    public static double MinutesSinceAnyLightning(Map map) => Flashstorm(map) ? 0.0
+        : Math.Min(MinutesSinceLightning(map), LaunchRule.MinutesSinceFlashstorm(Find.TickManager.TicksGame, Forecasts.WeatherPlace.RainFrom(map.weatherDecider), GenDate.TicksPerHour));
+
+    /// <summary>Game minutes since the weather had lightning in it, leaving flashstorms out; 0 while it storms, infinite when neither this weather nor the
+    /// one before had any. A launch asks <see cref="MinutesSinceAnyLightning"/>.</summary>
     public static double MinutesSinceLightning(Map map)
     {
         WeatherManager weather = map.weatherManager;

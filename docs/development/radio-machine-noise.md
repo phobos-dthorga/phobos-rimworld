@@ -568,8 +568,8 @@ In dBm in 12.5 kHz at an antenna of no gain. The sky's rows are read from our sh
   160 m to 20 m.
 - **A noise blanker does not help**, and VHF, UHF, microwave and VLF hear nothing new: whistlers stay VL12's.
 - **Shown**: a line on an HF antenna, the link sheet, the plain reason of a weak link, the HF bands tab's noise, and one line in the radio log as a storm comes and one when it is here.
-- **Kept apart**: the storm drill and lightning finding masts (RN21, [life on the air](radio-life-on-the-air.md)) are a danger to gear, not noise. A launch is
-  still not held for a flashstorm ([launch weather](../../src/PhobosFramework/Space/SpaceLaunch.cs)): seen here, left as it is.
+- **Kept apart**: the storm drill and lightning finding masts (RN21, [life on the air](radio-life-on-the-air.md)) are a danger to gear, not noise. A launch
+  is held for a flashstorm too since Framework 0.914.3 ([launch weather](archive/launch-kit.md#launch-weather-13-dec-2026)).
 
 ### The four questions, risk and cost
 

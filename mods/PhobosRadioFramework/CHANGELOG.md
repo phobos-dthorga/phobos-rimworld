@@ -5,6 +5,19 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.564.1] - 2026-12-28 - Draft
+
+The silo's part of D'thorga Framework 0.914.3 (docs/development/archive/launch-kit.md, "Launch weather"; test row 3188): its note for the test list tells a flashstorm's hold from a
+thunderstorm's. Needs that version of the Framework. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **A satellite silo holds its launch during a flashstorm**, and for 30 minutes after it, as it does for a thunderstorm. The rocket used to go up through the lightning.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.564.0] - 2026-12-27 - Draft
 
 What the radio noise assessment left open, each on the owner's card: slice mn-s1, slice mn-s2, slice mn-s3 and slice mn-s4 (docs/development/radio-machine-noise.md,
