@@ -329,6 +329,8 @@ public static partial class LivingEconomy
             Fallen(store);
             // Supply contracts met and not yet paid (CC3): paid once a caravan or an account can take it.
             SupplyContracts.Daily(store);
+            // What the colony buys for a great work of its own is talked about (Radio 0.567.0, YD29).
+            WorkTalk.Daily();
         }
         if (sampled > 0) store.Changed();
     }
@@ -607,6 +609,8 @@ public static partial class LivingEconomy
         Insure(store, judged, f, season);
         // Supply contracts (CC2): the nearest towns' asks, each a letter that answers back.
         SupplyContracts.Ask(asks);
+        // And one town that could make what the colony's great work still wants offers it (Radio 0.567.0, YD28).
+        WorkOffers.Ask();
         // People leave towns in long hard times, and come back to towns out of them (PL1 to PL3).
         PeopleMove(store, f, judged);
         var turned = new List<(string, bool, EconomyVerdict)>();

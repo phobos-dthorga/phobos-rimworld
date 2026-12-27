@@ -46,5 +46,8 @@ public static class KnowledgeDefOf
     /// <summary>A raid's people got away from one of the colony's homes and told what they saw there (<c>CarriedHome</c>, Framework 0.709.0).</summary>
     public static PhobosWayOfLearningDef PhobosFramework_WayCarriedHome = null!;
 
+    /// <summary>Somebody of theirs walked past a great work while it was built, and got home (<c>NoticedWorks</c>, Framework 0.937.0).</summary>
+    public static PhobosWayOfLearningDef PhobosFramework_WayWorkSeen = null!;
+
     static KnowledgeDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(KnowledgeDefOf));
 }

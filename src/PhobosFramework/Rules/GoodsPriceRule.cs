@@ -98,9 +98,11 @@ public sealed class GoodsPriceTable
     /// <summary>
     /// The quadrum's step: each summed town's factor moved a third of the way to its target (<see cref="GoodsPriceRule.Target"/>, with what its deals in
     /// force bring counted as had). A town not summed this quadrum leaves the table.
+    /// <para><paramref name="traded"/> (Framework 0.937.0, YD27): what the colony itself took from each town and brought it in the quadrum, by town and family
+    /// (<see cref="ColonyTradeBook.In"/>): taken counts as needed there, brought as had. Null for none.</para>
     /// </summary>
     public void Update(IReadOnlyDictionary<string, IndustryTownSums> sums, IReadOnlyList<GoodsFamilyFigures> families, GoodsPriceSpan span,
-        double share = GoodsPriceRule.StepShare)
+        double share = GoodsPriceRule.StepShare, IReadOnlyDictionary<(string Town, string Family), (double Took, double Gave)>? traded = null)
     {
         Bind(families);
         int n = families.Count;
@@ -118,6 +120,7 @@ public sealed class GoodsPriceTable
             {
                 double made = i < s.Makes.Length ? s.Makes[i] : 0.0, need = i < s.Needs.Length ? s.Needs[i] : 0.0;
                 double arriving = i < s.Has.Length ? Math.Max(0.0, s.Has[i] - made) : 0.0;
+                if (traded != null && traded.TryGetValue((each.Key, families[i].Key), out (double Took, double Gave) colony)) (need, arriving) = (need + colony.Took, arriving + colony.Gave);
                 was[i] = GoodsPriceRule.Step(was[i], GoodsPriceRule.Target(made, need, arriving, span), share);
             }
         }

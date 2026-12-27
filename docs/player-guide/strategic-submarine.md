@@ -77,6 +77,22 @@ Each stage also takes some plain steel, plasteel or components; the inspect pane
   factions do ([below](#other-factions-boats)). In development mode she is **PhobosSubmarines_SisterBoat** in **Vehicle systems: spawn a
   submersible**.
 
+### Who learns that you are building her
+
+**Others notice a hull this size.** Her inspect pane says who knows of her, and how they came to.
+
+| Who | How they learn | How to stop it |
+| --- | --- | --- |
+| **Visitors and traders** | One comes within 30 cells with a clear view, then gets home | Walls and doors round the dock |
+| **A faction with a recon satellite** | It passes over by day while most of her is in the open | A roof over the dock, or smoke |
+| **Whoever sells you metal** | You buy 4,000 silver's worth of metals from towns within 60 days, once she is laid down | Stock up first, or mine your own |
+
+- **A visitor who never gets home tells nobody.** Their people will hold their death against you, as always.
+- **Nobody raids you for it.** Raids come as they did.
+- **A town that knows may offer to supply her**: once a quadrum at most, if it is a friendly one whose own [halls](radio-towns.md#towns-own-halls)
+  make something she still needs. Choose to have it brought by caravan or to collect it. You pay when you take the goods.
+- The last two rows and the offers need D'thorga Signals and Society with its living economy; the halls need D'thorga Industry.
+
 ## Her sea trials
 
 **Once afloat she is fitting out, not yet in commission.** Her inspect pane lists what her trials still ask for:

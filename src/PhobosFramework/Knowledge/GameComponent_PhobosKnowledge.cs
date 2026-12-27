@@ -202,6 +202,22 @@ public sealed class GameComponent_PhobosKnowledge : GameComponent
         return gone;
     }
 
+    /// <summary>What anyone knows of one subject, they know of another from now on (Framework 0.937.0): a thing that became another, such as a frame its
+    /// finished vessel. The number moved.</summary>
+    public int Move(Subject from, Subject to)
+    {
+        if (from == to) return 0;
+        int moved = 0;
+        foreach (PhobosKnownFact fact in facts)
+        {
+            if (fact.Subject != from) continue;
+            (fact.subjectKind, fact.subject) = (to.Kind, to.Id);
+            moved++;
+        }
+        if (moved > 0) bySubject = null;
+        return moved;
+    }
+
     /// <summary>Forgets every fact of a way that matches. The number forgotten.</summary>
     public int ForgetWhere(PhobosWayOfLearningDef way, Predicate<PhobosKnownFact> match)
     {

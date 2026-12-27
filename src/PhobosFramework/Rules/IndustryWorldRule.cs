@@ -271,8 +271,10 @@ public sealed class IndustryWorld
     /// <summary>Each town's price factors by family (slice 2, piece 1; Framework 0.779.0): saved. Shown, not used, until piece 2.</summary>
     public readonly GoodsPriceTable Prices = new();
 
-    /// <summary>After the deliveries: every summed town's prices a third of the way to its own goods' target (<see cref="GoodsPriceTable.Update"/>).</summary>
-    public void UpdatePrices(IReadOnlyList<GoodsFamilyFigures> families, GoodsPriceSpan span) => Prices.Update(Sums, families, span);
+    /// <summary>After the deliveries: every summed town's prices a third of the way to its own goods' target (<see cref="GoodsPriceTable.Update"/>), with what
+    /// the colony itself <paramref name="traded"/> in the quadrum, where a colony plays (the replay has none).</summary>
+    public void UpdatePrices(IReadOnlyList<GoodsFamilyFigures> families, GoodsPriceSpan span,
+        IReadOnlyDictionary<(string Town, string Family), (double Took, double Gave)>? traded = null) => Prices.Update(Sums, families, span, traded: traded);
 
     /// <summary>
     /// Deals felt in towns' fortunes (slice 2, piece 6, IN18, IN22; Framework 0.783.0), after the deliveries: for every summed town, the silver its deals

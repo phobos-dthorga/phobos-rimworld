@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
+using Phobos.Framework.Buildings;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -41,6 +42,8 @@ public class WatcherSighting : IExposable
 /// roof, or under thick smoke, is not seen, and nothing is seen in the dark: the camera's own rules (RS1) run the other way (RS22). A raid the
 /// storyteller sends from that faction within days of the picture goes first for what was seen then, not for what stands there now: whatever
 /// is gone since drops out, and what was hidden was never seen. The raid itself (its size, kind and arrival) stays the storyteller's.</para>
+/// <para>Since Radio 0.567.0 (YD29) it also pictures the colony's great works while they are built (<see cref="NoticedWorks"/>): what its owners then know, by a
+/// way of its own. No raid is aimed by it: such a frame cannot be wrecked, so raiders sent for it alone would never move on (card yd-raid-aim).</para>
 /// <para>Cost: at each pass of another faction's satellite over a home in daylight, one look over the colony's buildings on that map (a list the
 /// game keeps) and a roof and smoke read for each that matters. Nothing at other times.</para>
 /// </summary>
@@ -95,8 +98,25 @@ public static class WatcherSightings
             if (satellite.KnownToPlayer && faction.HostileTo(Faction.OfPlayer) && RadioMod.Settings.betterAimedRaids)
                 Messages.Message("PhobosRadioWatch_Pictured".Translate(satellite.Label.Named("SATELLITE"), map.Parent.LabelCap.Named("HOME"),
                     seen.Count.Named("SEEN"), hidden.Named("HIDDEN")), new GlobalTargetInfo(satellite), MessageTypeDefOf.CautionInput, historical: false);
+            Works(satellite, faction, map);
             string how = hidden > 0 ? "some-hidden" : seen.Count > 0 ? "seen" : "nothing";
             if (Seen.Wants("radio.watcher-picture", null, how)) Seen.Note("radio.watcher-picture", null, satellite.Label + " over " + map.Parent.LabelCap + ": " + seen.Count + " seen, " + hidden + " hidden", how);
+        }
+    }
+
+    /// <summary>The great works being built there that lie open to the sky: their owners know of them now, and how far along each was.</summary>
+    static void Works(WorldObject_PhobosWatcherSatellite satellite, Faction faction, Map map)
+    {
+        foreach ((IPhobosNoticedWork work, _) in NoticedWorks.On(map))
+        {
+            Thing thing = work.Building;
+            bool open = NoticedWorks.SeenFromAbove(thing);
+            if (open && NoticedWorks.Learn(faction, thing, RadioKnowledgeDefOf.PhobosRadio_WayWorkPictured, work.StagesStanding, told: satellite.KnownToPlayer))
+                Messages.Message("PhobosRadioWork_Pictured".Translate(satellite.Label.Named("SATELLITE"), thing.LabelShort.Named("WORK"), faction.Name.Named("FACTION")), thing,
+                    MessageTypeDefOf.CautionInput, historical: true);
+            string how = open ? "seen" : "hidden";
+            if (Seen.Wants("radio.watcher-work", thing, how))
+                Seen.Note("radio.watcher-work", thing, satellite.Label + " of " + faction.Name, how, new[] { new KeyValuePair<string, double>("stages", work.StagesStanding) });
         }
     }
 

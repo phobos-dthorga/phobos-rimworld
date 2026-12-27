@@ -4,6 +4,21 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.33.0] - 2026-12-28 - Draft
+
+The world notices her being built (slice sub-yd-s7; docs/development/strategic-submarine-yard.md, YD27 to YD29; the owner's card yd-region-notice). With D'thorga Framework 0.937.0; satellites,
+traders' talk and towns' offers need D'thorga Signals and Society 0.567.0. The figures are agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **Other factions can learn that you are building her**: from a visitor who saw her and got home, from a satellite's picture of an open dock, or from how much metal you buy. Wall the dock against
+  visitors and roof it against satellites. Her inspect pane says who knows. No raid comes of it.
+- **A friendly town that knows may offer to supply her**, once a quadrum at most, if its own halls make something she still needs.
+
+### Save compatibility
+
+- Safe to update.
+
 ## [0.32.0] - 2026-12-28 - Draft
 
 Her parts can be bought at a town with a shipyard (slice sub-yd-s6; docs/development/strategic-submarine-yard.md, YD25 and YD26; the owner's card yd-sections-source). With D'thorga Framework

@@ -1,0 +1,236 @@
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.Environment;
+using Phobos.Framework.Knowledge;
+using Phobos.Framework.Rules;
+using Phobos.Framework.Upgrades;
+using Phobos.Framework.WorldMap;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace Phobos.Framework.Buildings;
+
+// A great work that others notice (Framework 0.937.0; YD29 of docs/development/strategic-submarine-yard.md, SB70). Who knows is kept by the knowledge
+// kit, a fact a faction with its day. Three things tell it: whoever walks past and gets home (here), a satellite's picture and the colony's buying (D'thorga
+// Signals and Society). Nothing here names a submarine: a power station or a radar site built in stages on a map takes the extension alike.
+// It only learns. Nothing here aims, sizes, times, adds or cancels a raid (src/AGENTS.md, the storyteller rule).
+
+/// <summary>On the ThingDef of a thing built in stages: others notice it while it is built. Every figure is authored [A].</summary>
+public class PhobosNoticedWorkExtension : DefModExtension
+{
+    /// <summary>How near its edge a visitor must come to make out what it is, in cells, with nothing in between.</summary>
+    public float seenCells = 30f;
+    /// <summary>The goods it swallows most of: traders talk about who buys so much of them. None: its buying tells nobody.</summary>
+    public PhobosGoodsFamilyDef? boughtFamily;
+    /// <summary>The worth bought within <see cref="boughtDays"/> days, in silver, at which they begin to talk.</summary>
+    public float boughtWorth = 4000f;
+    public int boughtDays = ColonyTradeBook.KeptDays;
+
+    public override IEnumerable<string> ConfigErrors()
+    {
+        foreach (string error in base.ConfigErrors()) yield return error;
+        if (seenCells < 0f) yield return "seenCells cannot be below 0";
+        if (boughtFamily != null && boughtWorth <= 0f) yield return "boughtWorth must be above 0";
+        if (boughtDays is < 1 or > ColonyTradeBook.KeptDays) yield return "boughtDays must be 1 to " + ColonyTradeBook.KeptDays;
+    }
+}
+
+/// <summary>Building work that is a whole great work of its own, built in stages, as others see it.</summary>
+public interface IPhobosNoticedWork : IBuildingWork
+{
+    /// <summary>Whether it is still being built.</summary>
+    bool BeingBuilt { get; }
+    /// <summary>How many of its stages stand, as the player counts them.</summary>
+    int StagesStanding { get; }
+    /// <summary>What its stages still take: the one under way less what was brought, and those after it.</summary>
+    List<(ThingDef What, int Count)> StillWanted();
+    /// <summary>The tick it was begun; below 0 for one begun before this was kept.</summary>
+    int BegunTick { get; }
+    /// <summary>It carries on a work begun as another thing, a frame that gave way to it.</summary>
+    void CarriesOn(int begunTick);
+}
+
+/// <summary>Somebody of another faction's who saw a work, and has not left with word of it yet.</summary>
+public sealed class PhobosWorkWitness : IExposable
+{
+    public Pawn? pawn;
+    public Faction? faction;
+    /// <summary>The work, by its ID number, and how many stages stood when they last saw it.</summary>
+    public int work, stages;
+
+    public void ExposeData()
+    {
+        Scribe_References.Look(ref pawn, "PhobosPawn");
+        Scribe_References.Look(ref faction, "PhobosFaction");
+        Scribe_Values.Look(ref work, "PhobosWork");
+        Scribe_Values.Look(ref stages, "PhobosStages");
+    }
+}
+
+/// <summary>
+/// The great works being built at the colony's homes, and who knows of them. A visitor who saw one tells their people once home; one who dies here, or is
+/// taken prisoner, or joins the colony, never does.
+/// <para>Cost: once a game hour, for each such work (none in most games), the other factions' people on its map, and a line of sight for each one near it.</para>
+/// </summary>
+public static class NoticedWorks
+{
+    /// <summary>The share of it that must lie under the open sky for a camera above to make it out [A].</summary>
+    public const float OpenShare = 0.25f;
+
+    /// <summary>The colony's works others may notice on a map now, with what notices them.</summary>
+    public static IEnumerable<(IPhobosNoticedWork Work, PhobosNoticedWorkExtension Rules)> On(Map map)
+    {
+        IReadOnlyList<IBuildingWork> all = MapRegistry<IBuildingWork>.On(map);
+        for (int i = 0; i < all.Count; i++)
+            if (all[i] is IPhobosNoticedWork { BeingBuilt: true } work && work.Building is { Spawned: true } thing && thing.Faction == Faction.OfPlayer
+                && thing.def.GetModExtension<PhobosNoticedWorkExtension>() is { } rules) yield return (work, rules);
+    }
+
+    /// <summary>Whether a camera above can make a large work out: more than <see cref="OpenShare"/> of it under no roof, and no thick smoke over its middle.</summary>
+    public static bool SeenFromAbove(Thing work)
+    {
+        Map map = work.Map;
+        int open = 0, all = 0;
+        foreach (IntVec3 cell in work.OccupiedRect())
+        {
+            all++;
+            if (cell.InBounds(map) && !map.roofGrid.Roofed(cell)) open++;
+        }
+        if (all == 0 || open <= all * OpenShare) return false;
+        return !map.gasGrid.CalculateGasEffects || map.gasGrid.DensityPercentAt(work.Position, GasType.BlindSmoke) < 0.25f;
+    }
+
+    // ---- What is known ----
+
+    /// <summary>
+    /// A faction learns of a work, with how many of its stages stood. <paramref name="told"/>: the colony can tell that they know. True when that is news to
+    /// the colony: it could not tell before. <paramref name="until"/> as the knowledge kit's: null for the way's own lasting.
+    /// </summary>
+    public static bool Learn(Faction faction, Thing work, PhobosWayOfLearningDef way, int stages, bool told, int? until = null)
+    {
+        if (GameComponent_PhobosKnowledge.Current is not { } kit) return false;
+        Knower knower = Known.Of(faction);
+        bool toldBefore = kit.Known(knower, Known.Of(work), way) is { } held && Told(held);
+        kit.Note(knower, Known.Of(work), way, Find.TickManager.TicksGame, until, new[] { stages, told || toldBefore ? 1 : 0 });
+        return told && !toldBefore;
+    }
+
+    /// <summary>Whether the colony can tell that a work is known by this fact.</summary>
+    static bool Told(KnownFact fact) => fact.detail.Count > 1 ? fact.detail[1] != 0 : PhobosWayOfLearningDef.Named(fact.way) is { colonyTold: true };
+
+    /// <summary>Whether a faction knows of a work now, by any way.</summary>
+    public static bool Knows(Faction faction, Thing work) =>
+        GameComponent_PhobosKnowledge.Current is { } kit && kit.About(Known.Of(work)).Any(fact => fact.Knower == Known.Of(faction));
+
+    /// <summary>Whether a faction knows of a work now by this way.</summary>
+    public static bool KnowsBy(Faction faction, Thing work, PhobosWayOfLearningDef way) =>
+        GameComponent_PhobosKnowledge.Current is { } kit && kit.Knows(Known.Of(faction), Known.Of(work), way);
+
+    /// <summary>Whether the colony can tell that a faction knows of a work: never that of what a satellite it does not know of has seen.</summary>
+    static bool ToldKnows(Faction faction, Thing work) =>
+        GameComponent_PhobosKnowledge.Current is { } kit && kit.About(Known.Of(work)).Any(fact => fact.Knower == Known.Of(faction) && Told(fact));
+
+    /// <summary>The line for its inspect pane: whom the colony can tell know of it, and how; null for nobody.</summary>
+    public static string? InspectLine(Thing work)
+    {
+        if (GameComponent_PhobosKnowledge.Current is not { } kit) return null;
+        List<string>? who = null;
+        foreach (IGrouping<int, PhobosKnownFact> each in kit.About(Known.Of(work)).Where(static fact => fact.knowerKind == KnowerKind.Faction && Told(fact)).GroupBy(static fact => fact.knower))
+        {
+            PhobosKnownFact newest = each.OrderByDescending(static fact => fact.learned).First();
+            if (Known.FactionOf(newest) is not { defeated: false } faction) continue;
+            (who ??= new List<string>()).Add("PhobosNoticedWork_One".Translate(faction.Name.Named("FACTION"), (PhobosWayOfLearningDef.Named(newest.way)?.label ?? "").Named("HOW")).Resolve());
+        }
+        return who == null ? null : "PhobosNoticedWork_KnownTo".Translate(who.ToCommaList(useAnd: true).Named("LIST")).Resolve();
+    }
+
+    /// <summary>A work now stands as another thing (a frame gave way to what it becomes): what was known of it is known of that.</summary>
+    internal static void Became(Thing was, Thing now)
+    {
+        GameComponent_PhobosKnowledge.Current?.Move(Known.Of(was), Known.Of(now));
+        foreach (PhobosWorkWitness each in Witnesses)
+            if (each.work == was.thingIDNumber) each.work = now.thingIDNumber;
+        if (was is IPhobosNoticedWork before) Of(now)?.CarriesOn(before.BegunTick);
+    }
+
+    static IPhobosNoticedWork? Of(Thing thing) => thing as IPhobosNoticedWork ?? (thing as ThingWithComps)?.AllComps.OfType<IPhobosNoticedWork>().FirstOrDefault();
+
+    /// <summary>A work, or what it became, is gone for good: what was known of it goes too.</summary>
+    public static void Gone(Thing work)
+    {
+        GameComponent_PhobosKnowledge.Current?.ForgetAll(Known.Of(work));
+        Witnesses.RemoveAll(each => each.work == work.thingIDNumber);
+    }
+
+    // ---- Whoever walks past ----
+
+    static readonly List<PhobosWorkWitness> none = new();
+    static List<PhobosWorkWitness> Witnesses => Current.Game?.GetComponent<GameComponent_PhobosStagedBuilds>()?.witnesses ?? none;
+
+    internal static void Hourly(List<PhobosWorkWitness> witnesses)
+    {
+        if (witnesses.Count > 0) Settle(witnesses);
+        foreach (Map map in Find.Maps)
+        {
+            if (!map.IsPlayerHome) continue;
+            foreach ((IPhobosNoticedWork work, PhobosNoticedWorkExtension rules) in On(map)) Look(map, work, rules, witnesses);
+        }
+    }
+
+    /// <summary>Those who saw a work and are no longer here: home with word of it, or not going home at all.</summary>
+    static void Settle(List<PhobosWorkWitness> witnesses)
+    {
+        for (int i = witnesses.Count - 1; i >= 0; i--)
+        {
+            PhobosWorkWitness each = witnesses[i];
+            // A pawn the game has let go of since a load left alive: a dead one is known below within the hour.
+            bool never = each.faction is not { defeated: false } || each.pawn is { } pawn && (pawn.Dead || pawn.Faction != each.faction || pawn.IsPrisonerOfColony || pawn.IsKidnapped());
+            if (!never && each.pawn is { MapHeld: not null }) continue;
+            witnesses.RemoveAt(i);
+            if (!never && Standing(each.work) is { } work)
+                Learn(each.faction!, work, KnowledgeDefOf.PhobosFramework_WayWorkSeen, each.stages, told: true);
+            string how = never ? "never told" : "told at home";
+            if (Seen.Wants("framework.noticed-work", null, how)) Seen.Note("framework.noticed-work", null, each.faction?.Name ?? "?", how, new[] { new KeyValuePair<string, double>("stages", each.stages) });
+        }
+    }
+
+    /// <summary>A work by its ID number, while it stands at a home of the colony's.</summary>
+    static Thing? Standing(int id)
+    {
+        foreach (Map map in Find.Maps)
+            foreach ((IPhobosNoticedWork work, _) in On(map))
+                if (work.Building.thingIDNumber == id) return work.Building;
+        return null;
+    }
+
+    static void Look(Map map, IPhobosNoticedWork work, PhobosNoticedWorkExtension rules, List<PhobosWorkWitness> witnesses)
+    {
+        ThingWithComps thing = work.Building;
+        CellRect at = thing.OccupiedRect();
+        int stages = work.StagesStanding;
+        IReadOnlyList<Pawn> people = map.mapPawns.AllPawnsSpawned;
+        for (int i = 0; i < people.Count; i++)
+        {
+            Pawn pawn = people[i];
+            if (pawn.Faction is not { IsPlayer: false, Hidden: false, temporary: false } faction || !pawn.RaceProps.Humanlike || pawn.IsPrisonerOfColony || !pawn.Awake()
+                || pawn.Downed || faction.HostileTo(Faction.OfPlayer)) continue;
+            IntVec3 near = at.ClosestCellTo(pawn.Position);
+            if (!near.InHorDistOf(pawn.Position, rules.seenCells) || !GenSight.LineOfSight(pawn.Position, near, map, CellRect.SingleCell(pawn.Position), at)) continue;
+            PhobosWorkWitness? had = witnesses.Find(each => each.pawn == pawn && each.work == thing.thingIDNumber);
+            if (had != null)
+            {
+                had.stages = stages;
+                continue;
+            }
+            // Asked of what the colony can tell: silence would give away that a satellite it does not know of has seen it.
+            bool news = !ToldKnows(faction, thing) && !witnesses.Exists(each => each.faction == faction && each.work == thing.thingIDNumber);
+            witnesses.Add(new PhobosWorkWitness { pawn = pawn, faction = faction, work = thing.thingIDNumber, stages = stages });
+            if (news)
+                Messages.Message("PhobosNoticedWork_Seen".Translate(pawn.LabelShortCap.Named("PAWN"), faction.Name.Named("FACTION"), thing.LabelShort.Named("WORK")), pawn,
+                    MessageTypeDefOf.CautionInput, historical: true);
+            if (Seen.Wants("framework.noticed-work", thing, "seen"))
+                Seen.Note("framework.noticed-work", thing, pawn.LabelShort + " of " + faction.Name, "seen", new[] { new KeyValuePair<string, double>("stages", stages) });
+        }
+    }
+}

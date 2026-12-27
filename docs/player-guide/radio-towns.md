@@ -163,7 +163,7 @@ Setting: **Towns send production orders**, on.
 | --- | --- | --- |
 | **Their caravan** | **2 silver a tile, at least 20** | It sets out at once and calls ahead before it comes. Trade with them to buy your order. Greyed, with the reason, for a town that sends no caravans or in weather they will not travel in |
 | **Their truck** | **4 silver a tile, at least 20** | **About half the caravan's time.** It calls ahead, drives in, parks near your colony, and **its driver sells you your order beside it**; once you have bought it all, or after 12 hours, it drives home. Greyed, with the reason, for a town that keeps no vehicle (towns keep vehicles only with Vehicle Framework and VehicleRaid Framework) |
-| **You collect** | **None** | The town holds the goods **15 days, 30 if it trusts you by letter**. Send a caravan there and buy them in its trade window. **Not collected in time: back on sale, -2 goodwill** |
+| **You collect** | **None** | The town holds the goods **15 days, 30 if it trusts you by letter**. Send a caravan there and buy them in its trade window. **Not collected in time: back on sale, -2 goodwill**. If the shop that holds them closes, the town's own trader has them |
 
 - **Raiders can stop a caravan or truck on the road.** The town writes to tell you, and you lose nothing you paid.
 - **A caravan or truck that leaves before you buy everything** takes the rest home: it goes back on sale there.
@@ -239,6 +239,8 @@ output is worked out from:
 
 - **A town's times reach its trading partners a quadrum later**, a little weaker at each step.
 - **The world is in hard times when towns making a fair share of all the world's output are**, and booming likewise.
+- **What you buy and sell moves a town's prices too**, from the next quadrum: buy much of its metal and metal grows dearer there; sell it much
+  and it grows cheaper. Prices stay inside the span they always had. Its shops, mines and farms count too.
 
 **What a town's times do:**
 
@@ -314,6 +316,8 @@ With **D'thorga Industry**, other people's towns build **halls** inside their wa
   line of it. Openings and closings reach the radio log and your newspaper.
 - **To help one build, give it a gift.** A quarter of the gift's worth goes to its works, on top of what the gift does for its radio.
 - **A hall short of something slows down.** Its town wants more of that, and pays more for it: a good place to sell yours.
+- **A town may write to you first**, when it knows of a great work you are building and its halls make something that work still needs:
+  [who learns of her](strategic-submarine.md#who-learns-that-you-are-building-her).
 - **A shipyard has a shop of its own**, in a town by the water, with D'thorga Vehicles: a caravan there presses **Trade with the shipyard** for a
   [dry dock's](harbour.md#the-dry-dock) gear and a [submarine's parts](strategic-submarine.md#making-her-parts).
 

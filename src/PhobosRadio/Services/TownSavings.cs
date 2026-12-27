@@ -241,7 +241,7 @@ public static class TownSavings
     internal static ThingDef KindOf(Thing thing) => (thing.GetInnerIfMinified() ?? thing).def;
 
     /// <summary>
-    /// The town a trade is with: the one traded in, by hand or by radio; the home port of a ship's skipper who called (ST2, by sea); or the nearest of a
+    /// The town a trade is with: the one traded in, by hand or by radio, or whose shop, mine or farm it is; the home port of a ship's skipper who called (ST2, by sea); or the nearest of a
     /// visiting trader's, who carries it home. Null for a ship in orbit, or the player's own.
     /// </summary>
     internal static (Settlement Town, bool Away, bool BySea)? TownOf(ITrader trader)
@@ -249,7 +249,8 @@ public static class TownSavings
         Settlement? town = trader switch
         {
             Settlement there => there,
-            RemoteTrader remote => remote.Ask.Town,
+            // By radio; and since Radio 0.567.0 a shop of the town's, or its mine or farm out on its land: the town's trade.
+            ITownPricedTrader { PricesOf: { } its } => its,
             _ => null,
         };
         if (town != null) return town.Faction is { IsPlayer: false } ? (town, true, false) : null;
@@ -267,8 +268,14 @@ public static class TownSavings
     }
 
     /// <summary>A gift by drop pod, airdrop or supply run, before the game takes it.</summary>
-    internal static void FromGift(List<ActiveTransporterInfo> pods, Settlement town) =>
-        Gifted(town, WithoutSets(town, pods.SelectMany(static pod => pod.innerContainer).Where(static thing => thing is not Pawn).Select(static thing => (KindOf(thing), thing.stackCount, thing.MarketValue)).ToList(), gift: true));
+    internal static void FromGift(List<ActiveTransporterInfo> pods, Settlement town)
+    {
+        List<(ThingDef, int, float)> goods = pods.SelectMany(static pod => pod.innerContainer).Where(static thing => thing is not Pawn)
+            .Select(static thing => (KindOf(thing), thing.stackCount, thing.MarketValue)).ToList();
+        // Radio 0.567.0 (YD27): what came counts in the town's goods.
+        ColonyTrade.Record(town, new List<(ThingDef, int, float)>(), goods);
+        Gifted(town, WithoutSets(town, goods, gift: true));
+    }
 
     // ---- What its card says, and what gifts are for ----
 
@@ -322,27 +329,30 @@ public static class TownSavingsLosses
 [HarmonyPatch(typeof(TradeDeal), nameof(TradeDeal.TryExecute))]
 public static class TownTradePatch
 {
-    public sealed record Agreed(Settlement Town, bool Away, bool Gift, List<(ThingDef Thing, int Count, float Worth)> ToThem, double ToUs, bool BySea);
+    public sealed record Agreed(Settlement Town, bool Away, bool Gift, List<(ThingDef Thing, int Count, float Worth)> ToThem, List<(ThingDef Thing, int Count, float Worth)> FromThem, bool BySea)
+    {
+        public double ToUs => FromThem.Sum(static each => (double)each.Count * each.Worth);
+    }
 
     public static void Prefix(TradeDeal __instance, out Agreed? __state)
     {
         __state = null;
         if (TradeSession.trader is not { } trader || TownSavings.TownOf(trader) is not { } place) return;
-        var toThem = new List<(ThingDef, int, float)>();
-        double toUs = 0;
+        List<(ThingDef, int, float)> toThem = new(), fromThem = new();
         foreach (Tradeable each in __instance.AllTradeables)
         {
             if (each.ActionToDo == TradeAction.None || !each.HasAnyThing || each.AnyThing is Pawn || each.IsCurrency && !TradeSession.giftMode) continue;
             int count = System.Math.Abs(each.CountToTransfer);
-            if (each.ActionToDo == TradeAction.PlayerSells) toThem.Add((TownSavings.KindOf(each.AnyThing), count, each.BaseMarketValue));
-            else toUs += count * each.BaseMarketValue;
+            (each.ActionToDo == TradeAction.PlayerSells ? toThem : fromThem).Add((TownSavings.KindOf(each.AnyThing), count, each.BaseMarketValue));
         }
-        if (toThem.Count > 0 || toUs > 0) __state = new Agreed(place.Town, place.Away, TradeSession.giftMode, toThem, toUs, place.BySea);
+        if (toThem.Count > 0 || fromThem.Count > 0) __state = new Agreed(place.Town, place.Away, TradeSession.giftMode, toThem, fromThem, place.BySea);
     }
 
     public static void Postfix(bool __result, Agreed? __state)
     {
         if (!__result || __state is not { Town.Destroyed: false } deal) return;
+        // Radio 0.567.0 (YD27): what the colony took and brought moves the town's prices, by family of goods.
+        ColonyTrade.Record(deal.Town, deal.FromThem, deal.ToThem);
         // A set sold to a visitor is their trade goods; one brought to a town goes up there.
         double value = deal.Away ? TownSavings.WithoutSets(deal.Town, deal.ToThem, deal.Gift) : deal.ToThem.Sum(static each => (double)each.Count * each.Worth);
         if (deal.Gift) TownSavings.Gifted(deal.Town, value);

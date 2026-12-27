@@ -42,6 +42,9 @@ public enum GazetteKind
     HallShort,
     /// <summary>How many more halls' stories there were than an issue prints: its figure.</summary>
     HallsMore,
+    /// <summary>Traders talk about what the colony buys for a great work of its own (Radio 0.567.0; the submarine yard's YD29): its detail is the whole
+    /// sentence, its silver the worth of what was bought.</summary>
+    WorkTalk,
 }
 
 /// <summary>Where on the page a story is printed (GZ5).</summary>

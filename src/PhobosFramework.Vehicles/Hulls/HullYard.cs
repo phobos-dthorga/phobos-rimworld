@@ -84,9 +84,10 @@ public class CompProperties_PhobosHullYard : VehicleCompProperties, IPhobosStage
 }
 
 /// <summary>A hull's unfinished stages and her trials. Every default is a finished hull in commission, so an older save's boat stays as she was.</summary>
-public partial class CompPhobosHullYard : VehicleComp, IBuildingWork, IBuildingWorkHands
+public partial class CompPhobosHullYard : VehicleComp, IPhobosNoticedWork, IBuildingWorkHands
 {
     bool building, trials;
+    int begun = -1; // the tick her frame was laid down; none in an older save
     List<int> rungsReached = new();
     float sealedHours;
     bool budgetsHeld;
@@ -119,6 +120,12 @@ public partial class CompPhobosHullYard : VehicleComp, IBuildingWork, IBuildingW
     // ---- Her stages, as the builders' jobs see them ----
 
     ThingWithComps IBuildingWork.Building => parent;
+    // As others see her (Framework 0.937.0, YD29): her long overhaul is no secret worth telling, her building is.
+    public bool BeingBuilt => building;
+    public int StagesStanding => work.NumberDone;
+    public List<(ThingDef What, int Count)> StillWanted() => building ? work.StillWanted() : new List<(ThingDef, int)>();
+    public int BegunTick => begun;
+    public void CarriesOn(int begunTick) => begun = begunTick;
     public int Hands => ManyHandsRule.ByLength(Mathf.Max(parent.def.size.x, parent.def.size.z), Props.cellsPerHand, Props.mostHands);
     public List<(ThingDef what, int count)> Missing() => AtWork ? Current.Missing() : new List<(ThingDef, int)>();
     public bool ReadyForWork => AtWork && parent.Spawned && Current.Ready;
@@ -234,12 +241,23 @@ public partial class CompPhobosHullYard : VehicleComp, IBuildingWork, IBuildingW
         base.PostDeSpawn(map, mode);
     }
 
+    public override void PostDestroy(DestroyMode mode, Map? previousMap)
+    {
+        base.PostDestroy(mode, previousMap);
+        // Lost or broken up: what others knew of her building goes with her (Framework 0.937.0). A boat that only leaves the map is never destroyed.
+        NoticedWorks.Gone(parent);
+    }
+
     public override void PostExposeData()
     {
         base.PostExposeData();
         Scribe_Values.Look(ref building, "PhobosHullYard_Building");
         Scribe_Values.Look(ref trials, "PhobosHullYard_Trials");
-        if (Scribe.mode != LoadSaveMode.Saving || building) work.Expose("PhobosHullYard");
+        if (Scribe.mode != LoadSaveMode.Saving || building)
+        {
+            work.Expose("PhobosHullYard");
+            Scribe_Values.Look(ref begun, "PhobosHullYard_Begun", -1);
+        }
         if (Scribe.mode != LoadSaveMode.Saving || trials)
         {
             Scribe_Collections.Look(ref rungsReached, "PhobosHullYard_Rungs", LookMode.Value);
@@ -270,6 +288,7 @@ public partial class CompPhobosHullYard : VehicleComp, IBuildingWork, IBuildingW
         {
             if (overhauling) yield return "PhobosHullYard_InOverhaul".Translate().Resolve();
             foreach (string line in Current.InspectLines(Hands)) yield return line;
+            if (building && NoticedWorks.InspectLine(parent) is { } known) yield return known;
             yield break;
         }
         if (!trials || Vehicle.Faction != Faction.OfPlayer || Submersibles.CompOf(Vehicle) is not { } sub) yield break;

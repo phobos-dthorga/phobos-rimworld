@@ -5,6 +5,32 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.567.0] - 2026-12-28 - Draft
+
+What a colony's great works and its own trade do to its region (slice sub-yd-s7; docs/development/strategic-submarine-yard.md, YD27 to YD29; the owner's card yd-region-notice). Needs D'thorga
+Framework 0.937.0. The figures and the words are agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **What you buy and sell moves a town's prices**, from the next quadrum. Buy much of its metal and metal grows dearer there; sell it much and it grows cheaper. Prices stay inside the span they always had.
+- **A town may offer to supply what you are building**: a dry dock's great hull, so far. It must know of it, and its halls must make something it needs. Have the goods brought by its caravan or collect them.
+- **Traders talk when you buy a great deal of metal for a hull**, and your paper prints it.
+- **Another faction's satellite pictures a great hull in an open dry dock.** A roof over it hides it.
+
+### Fixed
+
+- **Goods you ordered from a town can always be bought from the caravan that brings them.** If its kind of trader did not deal in them, they came and went unsold.
+- **What you buy and sell at a town's shop, mine or farm counts as trade with that town**, as at its own trader: towards its radio, its promises and its prices.
+- **An order held at a town's shop that has closed is handed over by the town's own trader.** It could not be collected, and cost you goodwill.
+
+### For modders
+
+- Dev actions under Great works make every people hear of a hull being built, and ask the towns for an offer at once.
+
+### Save compatibility
+
+- Safe to update mid-game. Prices take in your trades from now on, not from before.
+
 ## [0.566.0] - 2026-12-28 - Draft
 
 Where the submarines' new research falls in joint research (toward slice sub-yd-s4; docs/development/strategic-submarine-yard.md, YD15; the owner's card yd-research-field). No setting is added,

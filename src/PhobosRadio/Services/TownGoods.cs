@@ -227,6 +227,39 @@ public static class TownGoods
         return null;
     }
 
+    /// <summary>
+    /// A town supplies what it offered (Radio 0.567.0; YD28 of docs/development/strategic-submarine-yard.md): an order like any other, of goods its own works made
+    /// for the colony, at the price agreed for one. Nothing leaves its shop. Returns why it could not be done, or null.
+    /// </summary>
+    internal static string? Supply(Settlement town, Map home, ThingDef good, int count, float price, int way)
+    {
+        if (Store is not { } store) return "PhobosRadioGoods_NotTrading".Translate(town.LabelCap.Named("TOWN")).Resolve();
+        if ((Refusal(town) ?? WayRefusal(town, home, way)) is { } refused) return refused;
+        var order = new TownGoodsOrder(store.NextId(), town, home, way);
+        while (count > 0)
+        {
+            Thing made = ThingMaker.MakeThing(good);
+            made.stackCount = Math.Min(count, Math.Max(1, good.stackLimit));
+            count -= made.stackCount;
+            if (!order.held.TryAdd(made, canMergeWithExistingStacks: false))
+            {
+                made.Destroy();
+                break;
+            }
+            order.goods.Add(made);
+            order.prices.Add(price);
+        }
+        if (order.goods.Count == 0) return "PhobosRadioGoods_NothingMoved".Translate().Resolve();
+        order.charge = Charge(town, home, way);
+        order.FixPrices();
+        order.goodsText = GoodsText(order.goods);
+        store.Add(order);
+        string text = Dispatch(order, town, home);
+        Messages.Message(text, new LookTargets(town), MessageTypeDefOf.PositiveEvent, historical: true);
+        RadioLog.Add(RadioLogKind.Diplomacy, text);
+        return null;
+    }
+
     /// <summary>The order sets off: its caravan or truck on the road, or held for collection with the ledger's promise. Returns what to tell.</summary>
     static string Dispatch(TownGoodsOrder order, Settlement town, Map home)
     {
@@ -473,6 +506,10 @@ public static class TownGoods
         if (variant == "lost" && Seen.Wants("radio.town-goods", null, "lost")) Seen.Note("radio.town-goods", null, order.townName + ": " + goods, "lost");
     }
 
+    /// <summary>How many of a good are on their way to a home, or held for it, in every order (Radio 0.567.0).</summary>
+    internal static int OnOrder(Map home, ThingDef what) => Store is not { Holding: true } store ? 0
+        : store.Orders.Where(order => order.home == home).SelectMany(static order => order.goods).Where(thing => thing is { Destroyed: false } && thing.def == what).Sum(static thing => thing.stackCount);
+
     // ---- The trade window ----
 
     /// <summary>Whether any order holds goods now: every trade-window patch returns at once while none does.</summary>
@@ -570,9 +607,28 @@ public static class TownGoods
                 order.Prune();
                 if (order.goods.Count == 0) Store?.Remove(order);
                 else if (townGone) End(order, "PhobosRadioGoods_TownGone".Translate(order.townName.Named("TOWN")).Resolve(), "town gone");
+                else if (order.shop is { } shop && !shop.KeptAt(order.town!)) ShopClosed(order, order.town!, shop);
                 else if (Find.TickManager.TicksAbs > order.holdUntil) Missed(order);
                 break;
         }
+    }
+
+    /// <summary>
+    /// The shop that held an order has closed (a shipyard's hall shut; Radio 0.567.0): the town's own trader hands the goods over from now on, at the price
+    /// agreed. Where that one trades only with those who hold a title's permit, the order ends, and costs no goodwill.
+    /// </summary>
+    static void ShopClosed(TownGoodsOrder order, Settlement town, PhobosTownShopDef shop)
+    {
+        NamedArgument at = town.LabelCap.Named("TOWN"), name = shop.label.Named("SHOP"), goods = GoodsText(order.goods).Named("GOODS");
+        if (town.TraderKind is not { permitRequiredForTrading: null })
+        {
+            End(order, "PhobosRadioGoods_ShopClosedOff".Translate(name, at, goods).Resolve(), "shop closed");
+            return;
+        }
+        order.shop = null;
+        string text = "PhobosRadioGoods_ShopClosed".Translate(name, at, goods).Resolve();
+        Messages.Message(text, new LookTargets(town), MessageTypeDefOf.NeutralEvent, historical: true);
+        RadioLog.Add(RadioLogKind.Diplomacy, text);
     }
 
     /// <summary>The colony did not come in time: the goods go back on sale and the town thinks a little less of it (the owner's card).</summary>
@@ -867,6 +923,19 @@ internal static class Patch_TransferableUtility_TransferAsOne_TownGoods
     static void Postfix(Thing a, Thing b, ref bool __result)
     {
         if (__result && TownGoods.Holding && !TownGoods.SameRow(a, b)) __result = false;
+    }
+}
+
+/// <summary>
+/// An order's goods can be bought from whoever brought them, though their kind of trader does not deal in such things (Radio 0.567.0): the game's window
+/// greys out a row its trader's kind would not trade, and a caravan is rarely of the kind the goods came from. Only ever says yes, and only to an order's.
+/// </summary>
+[HarmonyPatch(typeof(Tradeable), nameof(Tradeable.TraderWillTrade), MethodType.Getter)]
+internal static class Patch_Tradeable_TraderWillTrade_TownGoods
+{
+    static void Postfix(Tradeable __instance, ref bool __result)
+    {
+        if (!__result && TownGoods.Holding && __instance.thingsTrader.Count > 0 && TownGoods.OrderOf(__instance.thingsTrader[0]) != null) __result = true;
     }
 }
 

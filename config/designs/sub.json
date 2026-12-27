@@ -1505,7 +1505,7 @@
     {
       "id": "sub-yd-s7",
       "name": "What building her does to a region (Part five)",
-      "touches": ["src/PhobosSubmarines/Yard/", "src/PhobosRadio/Services/LivingEconomy/LivingEconomy.cs"],
+      "touches": ["src/PhobosFramework/Buildings/NoticedWorks.cs", "src/PhobosRadio/Services/LivingEconomy/", "src/PhobosRadio/Space/WatcherSightings.cs"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -1517,6 +1517,20 @@
       "rows": [
         "SB70",
         "YD27-YD29"
+      ],
+      "built": [
+        {
+          "mod": "D'thorga Framework",
+          "version": "0.937.0"
+        },
+        {
+          "mod": "D'thorga Submarines",
+          "version": "0.33.0"
+        },
+        {
+          "mod": "D'thorga Signals and Society",
+          "version": "0.567.0"
+        }
       ]
     },
     {

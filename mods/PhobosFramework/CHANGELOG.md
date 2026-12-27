@@ -4,6 +4,31 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.937.0] - 2026-12-28 - Draft
+
+Others learn of a great work the colony is building (slice sub-yd-s7; docs/development/strategic-submarine-yard.md, YD29; the owner's card yd-region-notice). The figures and the words are
+agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **Visitors and traders notice a great hull being built.** One who comes within 30 cells with a clear view tells their people once home. Walls and doors keep them from seeing it. Its inspect
+  pane says who knows, and how.
+
+### Fixed
+
+- **A raid's report can name a great hull that was attacked**, once it is a vehicle.
+
+### For modders
+
+- PhobosNoticedWorkExtension on a thing built in stages makes others notice it: seenCells, and boughtFamily, boughtWorth and boughtDays for traders' talk (D'thorga Signals and Society reads those).
+- A building of your own is noticed when a comp of it implements IPhobosNoticedWork and is in MapRegistry as an IBuildingWork. Call NoticedWorks.Gone when it is lost.
+- The knowledge kit can move every fact about one thing to another: GameComponent_PhobosKnowledge.Move.
+- GoodsPriceTable.Update and IndustryWorldRule.UpdatePrices take what the colony traded, by town and family of goods.
+
+### Save compatibility
+
+- Safe to update mid-game. A visitor already on their way home when you update does not count.
+
 ## [0.936.0] - 2026-12-28 - Draft
 
 A town's shipyard sells what a dock and a hull are built from (slice sub-yd-s6; docs/development/strategic-submarine-yard.md, YD24 to YD26; the owner's card yd-sections-source). What it

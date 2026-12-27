@@ -17,6 +17,9 @@ namespace Phobos.Radio.Services;
 public sealed class GameComponent_PhobosIndustry : GameComponent
 {
     internal readonly IndustryWorld world = new();
+    /// <summary>What the colony itself traded with towns, by family of goods (Radio 0.567.0, YD27 and YD29): the last sixty days.</summary>
+    internal readonly ColonyTradeBook trade = new();
+    List<string> tradeLines = new();
     /// <summary>The last closed quadrum the pass finished, and the one it is working through with its next step (1 to 4; 0 when idle).</summary>
     internal int doneFor = -1, passFor = -1, step;
     List<string> usualKeys = new(), usualLines = new(), dealLines = new(), pendingLines = new(), priceKeys = new(), priceLines = new(), broughtKeys = new(),
@@ -55,6 +58,7 @@ public sealed class GameComponent_PhobosIndustry : GameComponent
             broughtKeys = world.BroughtUsual.Keys.ToList();
             broughtLines = broughtKeys.Select(key => world.BroughtUsual[key].ToLine()).ToList();
             (heardKeys, heardLines) = WorldIndustry.HeardLines(heardKeys, heardLines);
+            tradeLines = trade.ToLines();
         }
         Scribe_Values.Look(ref doneFor, "PhobosIndustry_DoneFor", -1);
         Scribe_Values.Look(ref passFor, "PhobosIndustry_PassFor", -1);
@@ -74,9 +78,13 @@ public sealed class GameComponent_PhobosIndustry : GameComponent
         Scribe_Collections.Look(ref heardKeys!, "PhobosIndustry_HeardTowns", LookMode.Value);
         Scribe_Collections.Look(ref heardLines!, "PhobosIndustry_Heard", LookMode.Value);
         Scribe_Collections.Look(ref hallTowns!, "PhobosIndustry_HallTowns", LookMode.Value);
+        // Radio 0.567.0: an older save has none, and starts with nothing traded.
+        Scribe_Collections.Look(ref tradeLines!, "PhobosIndustry_ColonyTrade", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             hallTowns ??= new List<string>();
+            trade.Restore(tradeLines);
+            tradeLines = new List<string>();
             world.Usual.Clear();
             for (int i = 0; i < System.Math.Min(usualKeys?.Count ?? 0, usualLines?.Count ?? 0); i++)
                 if (!string.IsNullOrEmpty(usualKeys![i])) world.Usual[usualKeys[i]] = GoodsUsual.FromLine(usualLines![i]);

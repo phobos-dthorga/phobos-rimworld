@@ -97,7 +97,7 @@
   <PhobosRadioWatch_NotHostile>not hostile to you</PhobosRadioWatch_NotHostile>
   <PhobosRadioWatch_Working>Working.</PhobosRadioWatch_Working>
   <PhobosRadioWatch_AlertLabel>Hostile satellite overhead</PhobosRadioWatch_AlertLabel>
-  <PhobosRadioWatch_AlertDesc>A hostile faction's recon satellite is over a home of yours now, high enough to see it:\n\n{LINES}\n\nBy day it sees the generators, batteries and turrets that stand under the open sky; a roof or thick smoke hides them. Launch control's timeline shows when each passes next.</PhobosRadioWatch_AlertDesc>
+  <PhobosRadioWatch_AlertDesc>A hostile faction's recon satellite is over a home of yours now, high enough to see it:\n\n{LINES}\n\nBy day it sees the generators, batteries and turrets that stand under the open sky, and anything large you are building there; a roof or thick smoke hides them. Launch control's timeline shows when each passes next.</PhobosRadioWatch_AlertDesc>
   <PhobosRadioWatch_AlertLine>{SATELLITE}, over {HOME}</PhobosRadioWatch_AlertLine>
   <!-- Radio 0.414.0 (RS20 and RS22): what a hostile satellite saw, and the raid that follows. -->
   <PhobosRadioWatch_Pictured>{SATELLITE} pictured {HOME}: {SEEN} generators, batteries or turrets under the open sky, {HIDDEN} hidden under roofs or smoke.</PhobosRadioWatch_Pictured>

@@ -196,6 +196,8 @@ satellites** (after communications satellites), make one at the fabrication benc
 - **An alert says while a hostile one is over a home of yours.**
 - **By day it pictures your generators, batteries and turrets under the open sky**, and a message says how many it saw and how many were
   hidden. **A raid from that faction within five days goes for those first**, and its letter says so.
+- **It pictures a [great hull in an open dry dock](strategic-submarine.md#who-learns-that-you-are-building-her) too**, and its faction then knows what
+  you are building. No raid aims for that.
 - **To hide from a pass**: roof them over, or smoke them; nothing is pictured at night. Launch control's timeline gives each pass's time.
 - **The satellite dazzler** (research: Satellite dazzler) blinds a hostile satellite you know of as it passes over its home, so it takes no
   picture. It needs power and the open sky: 150 W waiting, 6 kW during a pass.

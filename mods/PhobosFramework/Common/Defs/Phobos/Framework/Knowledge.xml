@@ -26,4 +26,14 @@
     <lastsHours>1440</lastsHours>
     <colonyTold>true</colonyTold>
   </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+
+  <!-- Framework 0.937.0 (YD29 in docs/development/strategic-submarine-yard.md): one of their people walked past a great work of the colony's while it was
+       built, and got home. Its detail is how many stages stood then. Nobody forgets such a sight. The colony knows, as it saw them look. -->
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosFramework_WayWorkSeen</defName>
+    <label>seen by a visitor of theirs</label>
+    <description>One of their people walked past while it was being built, and told of it at home.</description>
+    <newer>Replace</newer>
+    <colonyTold>true</colonyTold>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
 </Defs>

@@ -86,6 +86,16 @@ public sealed class StagedWork
         return missing;
     }
 
+    /// <summary>What these stages still take in all (Framework 0.937.0): the one under way less what was brought, and every one after it.</summary>
+    public List<(ThingDef What, int Count)> StillWanted()
+    {
+        var wanted = new Dictionary<ThingDef, int>();
+        for (int i = done; i < Count; i++)
+            foreach (ThingDefCountClass cost in stages()[i].cost)
+                wanted[cost.thingDef] = (wanted.TryGetValue(cost.thingDef, out int n) ? n : 0) + cost.count - (i == done ? Mathf.Min(cost.count, Has(cost.thingDef)) : 0);
+        return wanted.Where(static each => each.Value > 0).Select(static each => (each.Key, each.Value)).ToList();
+    }
+
     int Has(ThingDef what) => brought.TryGetValue(what, out int n) ? n : 0;
 
     public void Brought(ThingDef what, int count) => brought[what] = Has(what) + count;

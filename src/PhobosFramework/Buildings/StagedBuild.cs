@@ -73,13 +73,14 @@ public class PhobosStagedBuildExtension : DefModExtension, IPhobosStages
 /// and a hit takes work back off the stage under way, never a finished one (YD10). It is never destroyed by damage: what is built stays built. Its
 /// ThingDef should not be repairable (the game would mend hit points without the work behind them) and should not burn (a steel hull).
 /// </summary>
-public class Building_PhobosStagedBuild : Building, IBuildingWork, IBuildingWorkHands
+public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildingWorkHands
 {
     /// <summary>The share of a stage a hit must take before the player is told, and the hours between such messages [A].</summary>
     const float TellShare = 0.01f;
     const int TellEveryTicks = 2500;
 
     readonly StagedWork work;
+    int begun = -1; // the tick it was laid down; a frame of an older save has none
 
     int toldAt = -TellEveryTicks; // not saved: only spaces out the messages of hits
     int tilesPrinted = -1; // not saved: a cache of what the map's mesh shows
@@ -102,6 +103,12 @@ public class Building_PhobosStagedBuild : Building, IBuildingWork, IBuildingWork
     public float StageShare => work.Share;
 
     ThingWithComps IBuildingWork.Building => this;
+    // As others see it (Framework 0.937.0): a frame is always still being built, since one that stands whole gives way or is only finished.
+    public bool BeingBuilt => !AllBuilt || Stages.becomes != null;
+    public int StagesStanding => work.NumberDone;
+    public List<(ThingDef What, int Count)> StillWanted() => work.StillWanted();
+    public int BegunTick => begun;
+    public void CarriesOn(int begunTick) => begun = begunTick;
 
     public int Hands => ManyHandsRule.ByLength(Mathf.Max(def.size.x, def.size.z), Stages.cellsPerHand, Stages.mostHands);
 
@@ -110,6 +117,7 @@ public class Building_PhobosStagedBuild : Building, IBuildingWork, IBuildingWork
     public override void SpawnSetup(Map map, bool respawningAfterLoad)
     {
         base.SpawnSetup(map, respawningAfterLoad);
+        if (!respawningAfterLoad && begun < 0) begun = Find.TickManager.TicksGame;
         MapRegistry<IBuildingWork>.Add(map, this);
         SetHitPoints();
         // Framework 0.804.5: a frame that stands finished and has not become what it becomes (a failed try, or a save whose Def has since lost
@@ -133,6 +141,8 @@ public class Building_PhobosStagedBuild : Building, IBuildingWork, IBuildingWork
         // finished stages used comes back at the game's own share for taking a building down. Nothing comes back when it simply vanishes.
         if (mode == DestroyMode.Deconstruct && Spawned) BuildingWorks.PutDown(GivenBack(def.resourcesFractionWhenDeconstructed), Position, Map);
         base.Destroy(mode);
+        // What others knew of it goes with it; a frame that gave way has handed that on already (GiveWay).
+        NoticedWorks.Gone(this);
     }
 
     /// <summary>What taking it down gives back, good by good.</summary>
@@ -142,6 +152,7 @@ public class Building_PhobosStagedBuild : Building, IBuildingWork, IBuildingWork
     {
         base.ExposeData();
         work.Expose("PhobosStagedBuild");
+        Scribe_Values.Look(ref begun, "PhobosStagedBuild_Begun", -1);
     }
 
     // ---- The work, as the Framework's building-work jobs see it ----
@@ -239,6 +250,7 @@ public class Building_PhobosStagedBuild : Building, IBuildingWork, IBuildingWork
             }
             spawned = made;
         }
+        NoticedWorks.Became(this, spawned);
         // What was brought and no stage used is set down beside it (Framework 0.933.0): a frame of an older save may hold goods its stages no longer ask for.
         BuildingWorks.PutDown(work.TakeBrought(), at, map);
         Destroy(DestroyMode.Vanish);
@@ -328,6 +340,7 @@ public class Building_PhobosStagedBuild : Building, IBuildingWork, IBuildingWork
                 ? "PhobosStagedBuild_InspectBecomes".Translate(StageCount.Named("ALL"), becomes.label.Named("BECOMES")).Resolve()
                 : "PhobosStagedBuild_InspectAllBuilt".Translate(StageCount.Named("ALL")).Resolve());
         foreach (string line in work.InspectLines(Hands)) Line(line);
+        if (NoticedWorks.InspectLine(this) is { } known) Line(known);
         return text.ToString();
     }
 
@@ -430,10 +443,14 @@ public static class StagedBuildsGivingWay
     }
 }
 
-/// <summary>Ticks <see cref="StagedBuildsGivingWay"/>: saves nothing.</summary>
+/// <summary>The hourly looks of what is built in stages: <see cref="StagedBuildsGivingWay"/>, and since Framework 0.937.0 <see cref="NoticedWorks"/>, whose
+/// witnesses it saves.</summary>
 public sealed class GameComponent_PhobosStagedBuilds : GameComponent
 {
-    bool tried;
+    bool tried; // not saved: the first look after a load comes at once
+
+    /// <summary>Other factions' people who saw a great work and have not left yet.</summary>
+    internal List<PhobosWorkWitness> witnesses = new();
 
     public GameComponent_PhobosStagedBuilds(Game game) { }
 
@@ -442,5 +459,15 @@ public sealed class GameComponent_PhobosStagedBuilds : GameComponent
         if (tried && Find.TickManager.TicksGame % GenDate.TicksPerHour != 0) return;
         tried = true;
         StagedBuildsGivingWay.TryAll();
+        NoticedWorks.Hourly(witnesses);
+    }
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Collections.Look(ref witnesses, "PhobosStagedBuilds_Witnesses", LookMode.Deep);
+        if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        witnesses ??= new List<PhobosWorkWitness>();
+        witnesses.RemoveAll(static each => each == null || each.faction == null);
     }
 }

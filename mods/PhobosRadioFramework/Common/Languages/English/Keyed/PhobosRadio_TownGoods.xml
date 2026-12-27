@@ -55,6 +55,8 @@
   <PhobosRadioGoods_NeverCame>The caravan from {TOWN} could not come, so your order of {GOODS} went back on sale there.</PhobosRadioGoods_NeverCame>
   <PhobosRadioGoods_LeftUnbought>The caravan from {TOWN} has gone. What you did not buy, {GOODS}, is back on sale at {TOWN}.</PhobosRadioGoods_LeftUnbought>
   <PhobosRadioGoods_TownGone>{TOWN} no longer holds your order.</PhobosRadioGoods_TownGone>
+  <PhobosRadioGoods_ShopClosed>The {SHOP} at {TOWN} has closed. {TOWN}'s own trader now holds your order, {GOODS}, at the price agreed.</PhobosRadioGoods_ShopClosed>
+  <PhobosRadioGoods_ShopClosedOff>The {SHOP} at {TOWN} has closed, and your order there with it: {GOODS}. They do not hold it against you.</PhobosRadioGoods_ShopClosedOff>
   <PhobosRadioGoods_Missed>You did not collect {GOODS} from {TOWN} in time. The goods are back on sale ({GOODWILL} goodwill).</PhobosRadioGoods_Missed>
   <PhobosRadioGoods_LostLabel>Order lost: {TOWN}</PhobosRadioGoods_LostLabel>
   <PhobosRadioGoods_LostText>A letter from {TOWN}:\n\nWe have bad news about {GOODS}. The order was lost on the road from {TOWN}.\n\nWe had set those goods aside for you. We are sorry they did not reach you.\n\n(Nothing was paid for them.)</PhobosRadioGoods_LostText>

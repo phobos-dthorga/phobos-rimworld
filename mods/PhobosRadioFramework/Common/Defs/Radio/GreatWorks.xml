@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A town with the works to make it offers what a great work of the colony's still wants (Radio 0.567.0; docs/development/strategic-submarine-yard.md, YD28). -->
+  <LetterDef ParentName="CustomChoiceLetterBase">
+    <defName>PhobosRadio_WorkOffer</defName>
+    <letterClass>Phobos.Radio.Services.ChoiceLetter_PhobosWorkOffer</letterClass>
+  </LetterDef>
+</Defs>

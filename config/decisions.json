@@ -806,6 +806,29 @@
    "slices": [
     "sub-yd-s4"
    ]
+  },
+  {
+   "id": "yd-raid-aim",
+   "question": "When a hostile satellite has pictured the strategic submarine half-built in an open dock, should the next raid go for her first?",
+   "options": [
+    {
+     "id": "leave-her-out",
+     "label": "No, as built",
+     "detail": "Raids aim only at your pictured generators, batteries and turrets. A satellite's picture of her only tells its faction what you are building."
+    },
+    {
+     "id": "her-first",
+     "label": "Her first, for a while",
+     "detail": "They go for her before anything else for up to three hours, knocking work off the stage under way, then carry on with their assault. Only if she was pictured in the last five days, and only with 'Hostile satellites aim raids' on."
+    }
+   ],
+   "lean": "her-first",
+   "why": "She is the most telling thing in the picture, and it makes a roof over the dock matter. A finished stage is never lost and she cannot be destroyed, so it costs work, not the boat. It is out today because her frame cannot be wrecked, so raiders sent for her alone would never move on: it needs the time limit.",
+   "from": "docs/development/strategic-submarine-yard.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sub-yd-s7"
+   ]
   }
  ]
 }

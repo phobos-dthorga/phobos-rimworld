@@ -13,6 +13,27 @@
     <newer>Replace</newer>
   </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
 
+  <!-- Radio 0.567.0 (YD29 in docs/development/strategic-submarine-yard.md): a recon satellite of theirs pictured a great work of the colony's while it was built, a
+       quarter of it or more under the open sky. Its detail is how many stages stood, and whether the colony could tell (it knows of the satellite). -->
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosRadio_WayWorkPictured</defName>
+    <label>pictured from orbit</label>
+    <description>Their satellite pictured it under the open sky while it was being built.</description>
+    <newer>Replace</newer>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+
+  <!-- Radio 0.567.0 (YD29): the colony bought so much of what a great work of its own takes that the peoples who sold it guessed. Sixty days [A, authored]:
+       talk dies down, and starts again while the buying goes on. The colony hears the talk. -->
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosRadio_WayGoodsBought</defName>
+    <label>guessed from what you bought</label>
+    <description>Their traders sold the colony so much that they guessed something large was being built.</description>
+    <newer>Replace</newer>
+    <forgetWhenEnded>true</forgetWhenEnded>
+    <lastsHours>1440</lastsHours>
+    <colonyTold>true</colonyTold>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+
   <!-- A hostile faction's direction finders fixed one of the colony's jammers, radars or stations by its signal: they know where it is until the
        fix ends (jammerFoundKnownDays of the radio rules, 5 days), or a raid spends it. The hunt forgets it itself, as it also starts its trail
        again then, so the kit never drops it. The colony

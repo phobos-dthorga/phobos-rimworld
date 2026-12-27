@@ -333,6 +333,10 @@ public static class RaidAccounts
                 foreach (Map map in Find.Maps)
                     foreach (Building building in map.listerBuildings.allBuildingsColonist)
                         if (building.thingIDNumber == fact.subject) return building.LabelCap;
+                // A hull whose last stages are worked round it is a vehicle, not a building (Framework 0.937.0).
+                foreach (Map map in Find.Maps)
+                    foreach ((Buildings.IPhobosNoticedWork work, _) in Buildings.NoticedWorks.On(map))
+                        if (work.Building.thingIDNumber == fact.subject) return work.Building.LabelCap;
                 return null;
             default:
                 return null;

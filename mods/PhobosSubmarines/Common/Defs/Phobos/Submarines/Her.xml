@@ -239,6 +239,15 @@
         </categories>
       </li>
     </components>
+    <!-- While her last stage is worked round her, others still notice her (Submarines 0.33.0), as they did her frame (HerStages.xml). -->
+    <modExtensions>
+      <li Class="Phobos.Framework.Buildings.PhobosNoticedWorkExtension">
+        <seenCells>30</seenCells>
+        <boughtFamily>PhobosGoods_Metals</boughtFamily>
+        <boughtWorth>4000</boughtWorth>
+        <boughtDays>60</boughtDays>
+      </li>
+    </modExtensions>
     <comps>
       <!-- No fuel tank of her own to move by (Submarines 0.23.0; the owner's answer to card sub-her-fuel, "Her tank goes"): her motors run on her
            batteries and her generators burn their own fuel in her plant room (SP30 to SP36). What a save's tank held is set down beside her. -->

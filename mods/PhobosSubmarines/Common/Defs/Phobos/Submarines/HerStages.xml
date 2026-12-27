@@ -49,6 +49,14 @@
       <repairable>false</repairable>
     </building>
     <modExtensions>
+      <!-- Others notice her being built (Submarines 0.33.0; YD29): a visitor within thirty cells of her with nothing in between, a satellite above an open
+           dock, and traders once she has taken 4,000 silver's worth of metal in sixty days, about a seventh of what her hull takes in all [A]. -->
+      <li Class="Phobos.Framework.Buildings.PhobosNoticedWorkExtension">
+        <seenCells>30</seenCells>
+        <boughtFamily>PhobosGoods_Metals</boughtFamily>
+        <boughtWorth>4000</boughtWorth>
+        <boughtDays>60</boughtDays>
+      </li>
       <li Class="Phobos.Framework.Buildings.PhobosStagedBuildExtension">
         <cellsPerHand>4</cellsPerHand>
         <mostHands>12</mostHands>

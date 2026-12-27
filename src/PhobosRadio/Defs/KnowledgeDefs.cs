@@ -25,5 +25,11 @@ public static class RadioKnowledgeDefOf
     /// <summary>A raid's net overheard on its way in, naming the home it goes for (<see cref="Services.PlanSigns"/>, Radio 0.492.0).</summary>
     public static PhobosWayOfLearningDef PhobosRadio_WayRaidNetOverheard = null!;
 
+    /// <summary>A recon satellite's picture of a great work while it was built (<see cref="Recon.WatcherSightings"/>, Radio 0.567.0).</summary>
+    public static PhobosWayOfLearningDef PhobosRadio_WayWorkPictured = null!;
+
+    /// <summary>A great work guessed from what the colony bought for it (<see cref="Services.WorkTalk"/>, Radio 0.567.0).</summary>
+    public static PhobosWayOfLearningDef PhobosRadio_WayGoodsBought = null!;
+
     static RadioKnowledgeDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RadioKnowledgeDefOf));
 }

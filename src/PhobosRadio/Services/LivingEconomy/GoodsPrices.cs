@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Trade;
 using Phobos.Framework.WorldMap;
@@ -47,7 +48,17 @@ public static class GoodsPrices
     internal static void Build(GameComponent_PhobosIndustry store)
     {
         IReadOnlyList<GoodsFamilyFigures> families = GoodsFamilies.Figures;
-        store.world.UpdatePrices(families, Span);
+        // Radio 0.567.0 (YD27): with what the colony itself took and brought in the quadrum.
+        var traded = store.trade.In(store.passFor);
+        store.world.UpdatePrices(families, Span, traded);
+        if (traded == null) return;
+        ((string town, string family), (double took, double gave)) = traded.OrderByDescending(static each => each.Value.Took + each.Value.Gave).ThenBy(static each => each.Key.Town, System.StringComparer.Ordinal).First();
+        double factor = 1.0;
+        for (int i = 0; i < families.Count; i++)
+            if (families[i].Key == family) factor = store.world.Prices.Factor(town, i);
+        if (Seen.Wants("radio.colony-trade-prices", null))
+            Seen.Note("radio.colony-trade-prices", null, town + " " + family, null, new[]
+                { new KeyValuePair<string, double>("took", took), new KeyValuePair<string, double>("gave", gave), new KeyValuePair<string, double>("factor", factor) });
     }
 
     /// <summary>World industry turned off: the table is cleared, so prices return to the game's at once and enter again a third of the way a quadrum.</summary>

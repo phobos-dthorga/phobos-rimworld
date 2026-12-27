@@ -10,7 +10,9 @@ before she is in commission** (YD5's stage 5 and YD9: Framework 0.933.0, D'thorg
 YD16: Framework 0.934.0, D'thorga Submarines 0.30.0, D'thorga Vehicles 0.180.0; [as built](#as-built-her-parts-and-her-research-yd11-to-yd16-28-dec-2026)). **She wears, and is refitted and overhauled, with two
 crews and shore power** (YD17 to YD23: Framework 0.935.0, D'thorga Submarines 0.31.0; [as built](#as-built-keeping-her-yd17-to-yd23-28-dec-2026)). **Towns with a shipyard
 sell her parts, and parts traders a dock's gear** (YD24 to YD26: Framework 0.936.0, D'thorga Submarines 0.32.0, D'thorga Vehicles 0.181.0, D'thorga Industry 0.11.0;
-[as built](#as-built-who-sells-what-yd24-to-yd26-28-dec-2026)). **The
+[as built](#as-built-who-sells-what-yd24-to-yd26-28-dec-2026)). **What the colony buys moves prices, others learn that she is being
+built, and towns offer to supply her** (YD27 to YD29: Framework 0.937.0, D'thorga Signals and Society 0.567.0, D'thorga Submarines 0.33.0;
+[as built](#as-built-what-building-her-does-to-a-region-yd27-to-yd29-28-dec-2026)). **The
 rest is designed, not yet built**. The owner answered the second slice's five cards on 18 Dec 2026, all as the agent leaned. It is Part L (SB66 to SB72) of [the strategic submarine](strategic-submarine.md),
 which the owner opened for building toward feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as
 feature-complete as soon as possible"). Rows YD1 to YD34. **The owner answered all eleven cards on 17 Dec 2026** ([the cards](#the-cards)):
@@ -251,7 +253,7 @@ consoles, switchboard), which Part two's hull shop makes. Stage 5 (machinery, 30
 It **lets** a colony build her as a season's great work, seen growing tile by tile, with as many as twelve builders; it **stops** her being
 built in a day, or with goods not yet brought, and stops the dock flooding over her; it **changes** a build from one order into four, each
 waiting first for its goods; and **who notices** is the haulers and builders, raiders' guns (a hit undoes work), the dock's flood refusal,
-and anyone who sees the frame fill. Recon pictures of an open dock (YD29) are not built yet.
+and anyone who sees the frame fill: [who learns of her](#as-built-what-building-her-does-to-a-region-yd27-to-yd29-28-dec-2026).
 
 **Risk: moderate, no setting of ours** (as the table [below](#settings-with-their-risk-a-grades-for-the-owner-to-confirm) has it): a raid
 can undo some of one stage's work, never a stage. **Raiders do not yet aim for her** (card `yd-raid-aim`): they hit her as any building.
@@ -449,6 +451,51 @@ is the yard, and what it buys and builds is honest data the region can read.
 | YD27 | **Her steel is bought somewhere** [A] | What the colony buys for her (steel, plasteel, components) is trade that really happened, and [the living economy](living-region.md) and [world industry](world-industry.md)'s prices and deals read it (IN16, IN23): the towns that sold run short and their prices rise, within the owner's 0.8 to 1.2 span (EC8) [O, that record's] | **Lets** a colony's great work move a region's prices. **Changes** where its neighbours buy. **Noticed by** prices, the towns' cards | None |
 | YD28 | **Towns come to the yard** [A] | A town with a foundry or a shipyard hall may offer a deal to supply sections or steel for the season (world industry's IN37, "towns come to you") | **Lets** the build make a trading friend. **Noticed by** that town, the letter | None |
 | YD29 | **How the world learns of her build** [O, card `yd-region-notice`: "Recon pictures, visitors and the colony's steel buying"; the threshold A] | Each faction learns from what it saw, with its date (SB52): **a recon picture of an open dock**, by stage; **a visitor or trader who walked past it**; and **the size of the colony's steel buying**, which traders talk about [A: a threshold, authored]. A roofed dock hides only the first. Treaties may count docks, as real treaties were checked by satellite pictures [S: the hub's source on national technical means; that halls were watched is our inference, I] | **Lets** secrecy be played even before launch. **Changes** a roof from comfort into strategy. **Noticed by** the gazette, war tension (SB53 starts only with her commissioned) | None |
+
+### As built: what building her does to a region (YD27 to YD29, 28 Dec 2026)
+
+D'thorga Framework 0.937.0, Signals and Society 0.567.0 and Submarines 0.33.0 (slice sub-yd-s7). **Every figure is authored [A].** Nothing in it names a
+submarine: any work built in stages that carries `PhobosNoticedWorkExtension` is noticed the same way. **No setting is added**: prices, talk and offers go with
+the living economy and world industry, as they did.
+
+**Prices (YD27).** World industry keeps what the colony took from each town and what it brought, by family of goods and by day, for 60 days. At the quadrum's end the
+town's price table counts what was taken as wanted there and what was brought as had, beside the towns' own dealings, inside the owner's span (EC8). **It is every trade and gift of the
+colony's with a town, not only what she needs**, since a town cannot tell what its steel is for: at its own trader, its shops, its mines and farms, or through a visiting trader who carries it home. A
+tanker's bulk load is not counted.
+
+**Who learns of her (YD29)**, kept in the knowledge kit as a fact for each faction, with its day, the way it came and how many stages stood:
+
+| Way | What it takes | What hides her | Day it counts from |
+| --- | --- | --- | --- |
+| **A visitor or trader** | One of another faction's, awake and not hostile, within 30 cells with a clear line of sight | Walls and doors | The day they leave the map alive and free. One who dies, is taken prisoner, is carried off or joins the colony never tells |
+| **A recon satellite's picture** | More than a quarter of her under the open sky, in daylight | A roof, or thick smoke over her middle | The pass |
+| **Traders' talk** | 4,000 silver of metals bought from towns within 60 days, counted from the day she was laid down. It names every faction that sold a tenth of it or more | Buying less, buying before, or making it | The day the sum is reached; they forget after 60 days, and may guess again |
+
+- **The colony is told only what it could tell**: a visitor seen looking, a satellite it knows of, the talk itself. Her inspect pane lists those, and no other.
+- **What is known passes from the frame to the vehicle** at stage 4, with the day she was begun, and is forgotten if she is taken apart or lost.
+- **The paper prints the talk** as a story of its own kind.
+
+**Towns come to the yard (YD28).** Once a quadrum, the nearest town within 60 tiles that knows of her, takes orders for goods and has a hall making something she still
+wants writes a letter: how many, at what price, by its caravan or to be collected. What she wants is counted from her own stages, less what lies at home or is on order, and one step back into
+what her parts are made from, so **a foundry offers steel and a shipyard offers sections**. At most half of what a hall makes in a quadrum, or one piece where a dearer one is within its whole quadrum; 100 to 3,000 silver's worth, at a fifth over the town's
+own price. Yes makes an ordinary order for goods. **One letter a quadrum in all.**
+
+**A fault met on the way**: goods of an order could not be bought from a caravan whose kind of trader does not deal in them, so an order brought by such a caravan came and went
+unsold. Mended for every order.
+
+**The four questions.** It **lets** a great work move prices and make a trading friend, and lets a colony keep her secret; it **stops** nothing; it **changes** a roof and a wall from
+comfort into strategy; and **who notices** is every faction with eyes, traders and the paper.
+
+**Risk: none by itself.** Knowing of her starts no war and sends no raid. **A satellite's picture of her does not aim raids**, though it does for generators and turrets: her frame cannot
+be wrecked (a hit takes only work off the stage under way), so raiders sent for her alone would never move on. Whether they should go for her first for a while is the card `yd-raid-aim`.
+
+**Not built from the design's rows**: treaties that count docks. There is no treaty about boats yet to count them for; it comes with the missiles' treaties (SB53).
+
+**Other factions** (the vehicles' rule): they build out of sight, on the world map, so nothing of this runs for them; a hull captured half-built on a map we take is noticed as ours once it stands at a home.
+
+**Cost [A, not measured]**: once an hour, for each such work, the other factions' people on its map and one line of sight for each one near; once a day a walk of the trades kept; once a quadrum a walk of the towns.
+
+**Tools**: two dev actions in D'thorga Signals and Society, under **Great works**, make every people hear of her and ask the towns for an offer at once.
 
 ## Part six: tools (SB71; YD30, YD31)
 

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- What a great work of the colony's does to its region (Radio 0.567.0; YD27 to YD29 of docs/development/strategic-submarine-yard.md). -->
+  <PhobosRadioWork_Talk>Traders of {FACTIONS} are talking about all the {GOODS} you have bought. They have guessed that something large is being built: {WORK}.</PhobosRadioWork_Talk>
+  <PhobosRadioWork_TalkPaper>Traders of {FACTIONS} wonder aloud what we are building with all the {GOODS} we buy.</PhobosRadioWork_TalkPaper>
+  <PhobosRadioWork_Pictured>{SATELLITE} has pictured {WORK} while it is being built: {FACTION} knows of it now. A roof over it would have hidden it.</PhobosRadioWork_Pictured>
+  <PhobosRadioWork_OfferLabel>{TOWN} offers {GOOD}</PhobosRadioWork_OfferLabel>
+  <PhobosRadioWork_Offer>{TOWN} has heard what you are building ({WORK}), and its own works can supply part of it: {GOODS}, newly made, at {EACH} for one, {TOTAL} in all.\n\nYou pay when you take the goods, in the trade window, at the price agreed here. Their caravan can bring them, with its charge added, or they will hold them for you to collect. The offer stands for {DAYS} days.</PhobosRadioWork_Offer>
+  <PhobosRadioWork_ByCaravan>Send it with your caravan (about {TIME}, {SILVER} silver for the way)</PhobosRadioWork_ByCaravan>
+  <PhobosRadioWork_Collect>Hold it, we will collect it (within {DAYS} days)</PhobosRadioWork_Collect>
+  <PhobosRadioWork_No>No, thank you</PhobosRadioWork_No>
+</LanguageData>
