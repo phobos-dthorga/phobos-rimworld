@@ -169,6 +169,7 @@ public sealed class PlacedAttackRun : PlacedPass
         else if (aims.Thing is { Spawned: true } target) text.AppendLine("PhobosAttackRun_PlacerTarget".Translate(target.LabelShort.Named("TARGET")).Resolve());
         if (aircraft > 1) text.AppendLine("PhobosAttackRun_PlacerSeveral".Translate(aircraft.Named("COUNT")).Resolve());
         if (now.Friends.Count > 0) text.AppendLine("PhobosAttackRun_PlacerFriends".Translate(now.Friends.Count.Named("COUNT")).Resolve());
+        if (now.Notice != null) text.AppendLine(now.Notice);
         if (now.Warning != null) text.AppendLine(now.Warning);
         if (now.Refusal != null) text.AppendLine("PhobosAttackRun_PlacerRefused".Translate(now.Refusal.Named("WHY")).Resolve());
         else

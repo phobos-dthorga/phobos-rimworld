@@ -1315,6 +1315,23 @@ public sealed class Powertrain
         return most;
     }
 
+    /// <summary>
+    /// How hot she is from behind now, against full power without an afterburner (Framework 0.931.0, JS6; <see cref="SignatureRule.Heat"/>): by the fuel her
+    /// phase burns, over a map or between tiles, and by the open flame where the afterburner is. 0 with the engines stopped, 1 for one with no turbine model.
+    /// </summary>
+    public double HeatBehind()
+    {
+        if (Turbine == null || Profile == null) return 1;
+        bool overMap = comp.Vehicle.Spawned;
+        if (overMap && !comp.EngineRunningRaw) return 0;
+        CompPhobosFlight? flight = comp.Vehicle.GetComp<CompPhobosFlight>();
+        FlightPhaseSpec? open = flight == null ? null : overMap ? (flight.Afterburning ? Profile.Phase(PhaseReader_OwnFlight.Afterburner) : null)
+            : flight.Dashing ? Profile.Phase(PhaseReader_OwnFlight.Dash) : null;
+        double demand = open?.demand ?? (overMap ? FlightDemand : Profile.Phase(Profile.worldFuelPhase)?.demand ?? 1);
+        double factor = PhaseFuelFactor(open);
+        return SignatureRule.Heat(TurbineModel.FuelShare(Spec.IdleFuelShare, demand, 1, MaxFuelDemand, 1) * factor, factor > 1);
+    }
+
     /// <summary>The factor the last look carried a flight mod's own on-map rate by (derived, never saved; the seen-in-play note reads it).</summary>
     double flatRateFactor = 1;
 

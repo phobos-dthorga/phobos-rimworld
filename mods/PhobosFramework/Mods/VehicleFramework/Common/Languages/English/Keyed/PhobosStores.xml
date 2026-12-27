@@ -32,4 +32,5 @@
   <PhobosStores_MsgDropped>The {VEHICLE} has dropped what hung outside: {COUNT} things, {KILOGRAMS} kg.</PhobosStores_MsgDropped>
   <PhobosStores_MsgBurst>A hit has set off the {STORE} at the {STATION} of the {VEHICLE}.</PhobosStores_MsgBurst>
   <PhobosStores_MsgRuined>A hit has ruined the {STORE} at the {STATION} of the {VEHICLE}.</PhobosStores_MsgRuined>
+  <PhobosStores_MsgDoorsStuck>A hit has jammed the {STATION} of the {VEHICLE} with its doors open. Radar sees it from further until the bay is mended.</PhobosStores_MsgDoorsStuck>
 </LanguageData>

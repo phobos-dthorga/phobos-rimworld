@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- How plainly an aircraft shows (docs/development/vehicle-f35b-signature-sensors.md, JS1 to JS6). The term is "Radar cross-section" everywhere, and
+       how far off that is seen always stands beside it (the owner's card f35-signature-words, 23 Dec 2026). Areas are in square metres. -->
+  <PhobosSignature_LineClean>Radar cross-section {AREA} m²</PhobosSignature_LineClean>
+  <PhobosSignature_Line>Radar cross-section {AREA} m²: {PARTS}</PhobosSignature_Line>
+  <PhobosSignature_Clean>clean {AREA}</PhobosSignature_Clean>
+  <PhobosSignature_Outside>hung outside {AREA}</PhobosSignature_Outside>
+  <PhobosSignature_Doors>bay doors open {AREA}</PhobosSignature_Doors>
+  <PhobosSignature_Reflectors>reflectors {AREA}</PhobosSignature_Reflectors>
+  <PhobosSignature_Seen>A radar station sees it from {KM} km at {METRES} m.</PhobosSignature_Seen>
+  <PhobosSignature_SeenAnswering>Its transponder answers everyone, so a radar station finds it from {KM} km at {METRES} m.</PhobosSignature_SeenAnswering>
+  <PhobosSignature_Hot>Afterburner open: {TIMES} times as hot as at full power. Flares hide it less well.</PhobosSignature_Hot>
+  <PhobosSignature_WhileReleasing>Seen while releasing: with its bay doors open, a radar station would see it from {KM} km.</PhobosSignature_WhileReleasing>
+</LanguageData>

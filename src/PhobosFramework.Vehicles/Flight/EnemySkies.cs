@@ -75,11 +75,10 @@ public static class EnemySkies
     /// <summary>What the aircraft is to a radar where it flies now.</summary>
     public static SkyTraveller Traveller(VehiclePawn vehicle)
     {
-        AirTrackSpec track = AirCombat.Track(vehicle);
         // UA10: a radar sees the height over the ground beneath, not a leg's height over the sea.
         PlanetTile under = VehicleDevices.FlightOf(vehicle) is { } flight ? FlightPlace.TileUnder(flight) : PlanetTile.Invalid;
         double metres = AirCombat.MetresOverGround(vehicle, under);
-        return new SkyTraveller(vehicle.Faction, (float)metres, track.RadarSquareMetres, AirCombat.HitChanceFactor(vehicle),
+        return new SkyTraveller(vehicle.Faction, (float)metres, AircraftSignature.SquareMetres(vehicle), AirCombat.HitChanceFactor(vehicle),
             Transponder.AnswersEveryone(vehicle));
     }
 

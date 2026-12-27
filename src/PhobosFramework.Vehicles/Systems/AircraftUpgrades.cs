@@ -23,6 +23,8 @@ public static class AircraftUpgradeDefOf
     public static VehicleStatDef Phobos_Litters = null!;
     /// <summary>A roll-on fire-fighting tank's litres (Framework 0.329.0; <see cref="CompPhobosFireTank"/>); 0 with none fitted.</summary>
     public static VehicleStatDef Phobos_FireTankLitres = null!;
+    /// <summary>What fitted radar reflectors add to her radar cross-section, square metres (Framework 0.931.0; <see cref="AircraftSignature"/>); 0 with none.</summary>
+    public static VehicleStatDef Phobos_ReflectorSquareMetres = null!;
 
     static AircraftUpgradeDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(AircraftUpgradeDefOf));
 }

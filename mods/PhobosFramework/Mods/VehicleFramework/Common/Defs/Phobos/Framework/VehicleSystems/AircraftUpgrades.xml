@@ -49,6 +49,21 @@
     </showOnVehicleTypes>
   </Vehicles.VehicleStatDef>
   <Vehicles.VehicleStatDef>
+    <!-- Framework 0.931.0 (docs/development/vehicle-f35b-signature-sensors.md, JS1): square metres that reflectors fitted by a node add. -->
+    <defName>Phobos_ReflectorSquareMetres</defName>
+    <label>radar reflectors</label>
+    <description>Reflectors bolted on so that the aircraft shows on every radar, its own side's too. The figure is what they add to its radar cross-section, in square metres.</description>
+    <category>VehicleBasics</category>
+    <defaultBaseValue>0</defaultBaseValue>
+    <minValue>0</minValue>
+    <toStringStyle>FloatOne</toStringStyle>
+    <operationType>None</operationType>
+    <upgradeEffectType>None</upgradeEffectType>
+    <showOnVehicleTypes>
+      <li>Air</li>
+    </showOnVehicleTypes>
+  </Vehicles.VehicleStatDef>
+  <Vehicles.VehicleStatDef>
     <defName>Phobos_TerrainRadar</defName>
     <label>terrain-following radar</label>
     <description>A radar that lets the aircraft fly low and blind, at night and in weather.</description>

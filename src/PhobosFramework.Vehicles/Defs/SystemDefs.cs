@@ -567,13 +567,15 @@ public class AirTrackSpec
     /// and a radar's range goes as the fourth root of a target's size, so <c>5 m² × (size / 1.5)⁴</c>, with its default 1.5 as a 5 m² fighter
     /// (the worked example's source). So a C-17 (4.0) is about 250 m², a Hind (2.0) about 16 m², a Harrier (1.4) about 4 m²: inferred from
     /// authored figures, not measured ones. Set it where a source gives a real figure.
+    /// <para>Framework 0.931.0: this is how it is clean, with nothing in the open and every door shut. What hangs on it adds to it: ask
+    /// <see cref="AircraftSignature"/> for an aircraft there is, and this only for a Def alone.</para>
     /// </summary>
     public float radarSquareMetres;
 
     /// <summary>The fighter the default <see cref="size"/> stands for, in m² (the worked example's 5 m², a cited figure).</summary>
-    public const float DefaultSizeSquareMetres = 5f;
+    public const float DefaultSizeSquareMetres = (float)Phobos.Framework.Rules.SignatureRule.FighterSquareMetres;
 
-    /// <summary>Its radar size in square metres: its own figure, else worked out from <see cref="size"/>.</summary>
+    /// <summary>Its radar size in square metres when it is clean: its own figure, else worked out from <see cref="size"/>.</summary>
     public float RadarSquareMetres => radarSquareMetres > 0f ? radarSquareMetres
         : DefaultSizeSquareMetres * UnityEngine.Mathf.Pow(UnityEngine.Mathf.Max(0.1f, size) / 1.5f, 4f);
 }

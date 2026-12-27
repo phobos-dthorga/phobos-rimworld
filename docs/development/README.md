@@ -62,7 +62,7 @@ research or design with nothing built, and **living** means kept current by ever
 - [Attack runs and sorties](aircraft-attack-runs.md) (23 Dec 2026): a run for each kind of weapon, the sortie, shoot-downs; AR1 to AR46. ar-s1, ar-s5 built.
 - [The F-35B Lightning II](vehicle-f35b.md) (23 Dec 2026): our multirole jet, the hub; JT1 to JT32, tracker row MV11. Designed, not built.
 - [The F-35B's weapons and stores](vehicle-f35b-stores.md) (23 Dec 2026): stations, stores, nuclear bomb, load screen; JW1 to JW30. Designed, not built.
-- [The F-35B's signature and sensors](vehicle-f35b-signature-sensors.md) (23 Dec 2026): radar signature, sensors, jamming; JS1 to JS19. Designed, not built.
+- [The F-35B's signature and sensors](vehicle-f35b-signature-sensors.md) (23 Dec 2026): JS1 to JS19. Signature built (0.931.0); the rest designed.
 - [The F-35B against aircraft](vehicle-f35b-air-to-air.md) (23 Dec 2026): who she fights, how a meeting is settled; JA1 to JA14. Designed, not built.
 - [Keeping the F-35B](vehicle-f35b-keeping.md) (23 Dec 2026): pad, ramp, shelter, upkeep, skin, pilot, wreck, buying one; JK1 to JK23. Designed, not built.
 - [Parachute airdrops](airdrop.md) (25 Nov 2026): people, cargo and vehicles by parachute on the wind; the vehicle hold; the C-17's study.

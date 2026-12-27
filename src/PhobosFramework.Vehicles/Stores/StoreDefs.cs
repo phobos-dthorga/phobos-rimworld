@@ -117,6 +117,8 @@ public class CompProperties_PhobosStores : VehicleCompProperties
     /// <summary>How long a bay's doors take to open, ticks, and how long they stay open after the last thing has left [authored].</summary>
     public int doorTicks = 90;
     public int doorStaysTicks = 90;
+    /// <summary>What a bay adds to her radar cross-section while its doors stand open, square metres [authored].</summary>
+    public float doorsSquareMetres = 1f;
     /// <summary>The share of its health under which a bay's part is jammed: its door no longer moves.</summary>
     public float doorJamsBelow = 0.3f;
     /// <summary>The guide's page her load screen opens.</summary>
@@ -128,7 +130,7 @@ public class CompProperties_PhobosStores : VehicleCompProperties
     {
         foreach (string error in base.ConfigErrors(parentDef)) yield return error;
         foreach (string error in Errors(stations)) yield return parentDef.defName + " stores: " + error;
-        if (doorTicks < 0 || doorStaysTicks < 0) yield return parentDef.defName + " stores: doorTicks and doorStaysTicks are not below 0";
+        if (doorTicks < 0 || doorStaysTicks < 0 || doorsSquareMetres < 0f) yield return parentDef.defName + " stores: doorTicks, doorStaysTicks and doorsSquareMetres are not below 0";
         foreach (StationSpec station in stations)
         {
             if (station.part is { } part && parentDef is VehicleDef vehicle && vehicle.components.All(c => c.key != part))

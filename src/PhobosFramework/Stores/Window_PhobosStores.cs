@@ -256,7 +256,7 @@ public class Window_PhobosStores : KitPanel
                 : "PhobosStoresScreen_LeastFuel".Translate(Whole(least).Named("FUEL")).Resolve(), tooFar, "PhobosStoresScreen_LeastFuelTip".Translate()))
             desk.Fuel = Mathf.Min(least, desk.Tank);
         y += 32f;
-        y += KitTiles.Grid(new Rect(at.x, y, at.width, 0f), Tiles(answer), 2) + 6f;
+        y += KitTiles.Grid(new Rect(at.x, y, at.width, 0f), Tiles(answer, desk.Shown), 2) + 6f;
         if (desk.FuelAboard > desk.Fuel + 0.5f)
             y += KitText.Quiet(new Rect(at.x, y, at.width, 40f), "PhobosStoresScreen_MoreAboard".Translate(Whole(desk.FuelAboard - desk.Fuel).Named("FUEL")).Resolve(), GameFont.Tiny) + 4f;
         (KitLampState state, string says) = Sentence(answer);
@@ -275,23 +275,37 @@ public class Window_PhobosStores : KitPanel
         return now;
     }
 
-    IReadOnlyList<KitTile> Tiles(StoresAnswer answer)
+    IReadOnlyList<KitTile> Tiles(StoresAnswer answer, ShownView shown)
     {
         TakeoffAnswer off = answer.TakeOff;
         string leaves = off.Can ? off.Way == TakeoffWay.StraightUp ? "PhobosStoresScreen_StraightUp".Translate().Resolve() : "PhobosStoresScreen_Cells".Translate(off.Cells.Named("CELLS")).Resolve()
             : "PhobosStoresScreen_CannotLeave".Translate().Resolve();
+        double lost = answer.Aboard.OutsideLoss;
+        string reach = "PhobosStoresScreen_Km".Translate(Whole((float)answer.ReachKm).Named("KM")).Resolve();
+        if (lost > 0) reach = "PhobosStoresScreen_ReachLost".Translate(reach.Named("REACH"), lost.ToString("P0").Named("SHARE")).Resolve();
+        string radar = (double.IsNaN(shown.SeenKm) ? "PhobosStoresScreen_SquareMetres" : "PhobosStoresScreen_SquareMetresSeen").Translate(Area(shown.SquareMetres).Named("AREA"),
+            double.IsNaN(shown.SeenKm) ? "".Named("KM") : Whole((float)shown.SeenKm).Named("KM")).Resolve();
         return new[]
         {
             new KitTile("PhobosStoresScreen_TileWeight".Translate().Resolve(), Kilograms(answer.LeavesKg), Color.white,
                 answer.MostKg > 0 ? "PhobosStoresScreen_TileWeightTip".Translate(Kilograms(answer.MostKg).Named("MOST")).Resolve() : null),
             new KitTile("PhobosStoresScreen_TileLeaves".Translate().Resolve(), leaves, off.Can ? Color.white : KitColours.Bad, "PhobosStoresScreen_TileLeavesTip".Translate().Resolve()),
-            new KitTile("PhobosStoresScreen_TileReach".Translate().Resolve(), "PhobosStoresScreen_Km".Translate(Whole((float)answer.ReachKm).Named("KM")).Resolve(), answer.Gets ? Color.white : KitColours.Bad,
+            new KitTile("PhobosStoresScreen_TileReach".Translate().Resolve(), reach, !answer.Gets ? KitColours.Bad : lost > 0 ? KitColours.Caution : Color.white,
                 "PhobosStoresScreen_TileReachTip".Translate(Whole((float)(answer.ReachKm / WorldScaleRule.KilometresPerTile)).Named("TILES")).Resolve()),
-            new KitTile("PhobosStoresScreen_TileOutside".Translate().Resolve(), answer.Aboard.OutsideLoss.ToString("P0"), answer.Aboard.OutsideLoss > 0 ? KitColours.Caution : Color.white,
-                "PhobosStoresScreen_TileOutsideTip".Translate(answer.Aboard.OutsideSquareMetres.ToString("0.00").Named("METRES")).Resolve()),
+            new KitTile("PhobosStoresScreen_TileRadar".Translate().Resolve(), radar, answer.Aboard.OutsideSquareMetres > 0 || shown.Answers ? KitColours.Caution : Color.white,
+                shown.Parts + ".\n\n" + SeenTip(shown)),
             HomeTile("PhobosStoresScreen_TileHomeUsed", answer.Released),
             HomeTile("PhobosStoresScreen_TileHomeKept", answer.Kept),
         };
+    }
+
+    /// <summary>Whose radar that is, and how much further off it is seen while a bay lets something go.</summary>
+    static string SeenTip(ShownView shown)
+    {
+        string text = (shown.Answers ? "PhobosStoresScreen_TileSeenTipAnswering" : "PhobosStoresScreen_TileSeenTip").Translate().Resolve();
+        if (shown.OpenSquareMetres > 0 && !double.IsNaN(shown.OpenKm))
+            text += "\n\n" + "PhobosStoresScreen_TileSeenOpenTip".Translate(Area(shown.OpenSquareMetres).Named("AREA"), Whole((float)shown.OpenKm).Named("KM")).Resolve();
+        return text;
     }
 
     KitTile HomeTile(string label, HomeAt home) => new(label.Translate().Resolve(), Kilograms(home.Kg), home.How == HomeLanding.StraightDown ? Color.white : home.How == HomeLanding.None ? KitColours.Bad : KitColours.Caution,
@@ -318,8 +332,9 @@ public class Window_PhobosStores : KitPanel
         NamedArgument lands = LandsWords(answer.Released).Named("LANDS");
         KitLampState state = answer.Released.How == HomeLanding.StraightDown && answer.Kept.How == HomeLanding.StraightDown ? KitLampState.Good
             : answer.Released.How == HomeLanding.None ? KitLampState.Bad : KitLampState.Waiting;
-        if (!answer.Leaves || answer.Released.How == answer.Kept.How) return (state, "PhobosStoresScreen_Says".Translate(leaves, km, lands).Resolve());
-        return (state, "PhobosStoresScreen_SaysBoth".Translate(leaves, km, lands, LandsWords(answer.Kept).Named("KEPT")).Resolve());
+        string seen = double.IsNaN(desk.Shown.SeenKm) ? "" : " " + "PhobosStoresScreen_SaysSeen".Translate(Whole((float)desk.Shown.SeenKm).Named("KM")).Resolve();
+        if (!answer.Leaves || answer.Released.How == answer.Kept.How) return (state, "PhobosStoresScreen_Says".Translate(leaves, km, lands).Resolve() + seen);
+        return (state, "PhobosStoresScreen_SaysBoth".Translate(leaves, km, lands, LandsWords(answer.Kept).Named("KEPT")).Resolve() + seen);
     }
 
     static string LandsWords(HomeAt home) => home.How switch
@@ -385,6 +400,7 @@ public class Window_PhobosStores : KitPanel
 
     // ---- Figures ----
 
+    static string Area(double squareMetres) => squareMetres.ToString(squareMetres < 10 ? "0.00" : "N0");
     static string Whole(float figure) => Mathf.RoundToInt(figure).ToString("N0");
     static string Kilograms(double kilograms) => "PhobosStoresScreen_Kg".Translate(Whole((float)kilograms).Named("KILOGRAMS")).Resolve();
     static string Hours(double hours) => hours.ToString(hours < 10 ? "0.0" : "0");

@@ -56,16 +56,22 @@
   <PhobosStoresScreen_TileLeaves>Leaves by</PhobosStoresScreen_TileLeaves>
   <PhobosStoresScreen_TileLeavesTip>The clear strip it needs ahead of it at that weight, or straight up from any open spot, in the heat outside now.</PhobosStoresScreen_TileLeavesTip>
   <PhobosStoresScreen_TileReach>Out and back</PhobosStoresScreen_TileReach>
-  <PhobosStoresScreen_TileReachTip>The furthest place it can fly to and come home from without landing, with everything brought home and the usual reserve kept: about {TILES} tiles.</PhobosStoresScreen_TileReachTip>
-  <PhobosStoresScreen_TileOutside>Reach lost outside</PhobosStoresScreen_TileOutside>
-  <PhobosStoresScreen_TileOutsideTip>What hangs in the open drags, and shows. It adds {METRES} square metres to what a radar sees of the aircraft. What a bay holds costs nothing and does not show.</PhobosStoresScreen_TileOutsideTip>
+  <PhobosStoresScreen_TileReachTip>The furthest place it can fly to and come home from without landing, with everything brought home and the usual reserve kept: about {TILES} tiles. What hangs in the open drags, and takes its share of that. What a bay holds costs nothing.</PhobosStoresScreen_TileReachTip>
   <PhobosStoresScreen_TileHomeUsed>Home, stores used</PhobosStoresScreen_TileHomeUsed>
   <PhobosStoresScreen_TileHomeKept>Home, stores kept</PhobosStoresScreen_TileHomeKept>
   <PhobosStoresScreen_TileHomeTip>Its weight back at {PLACE} after a flight of that distance, worked out for {TEMPERATURE}, the temperature there now. Hotter air holds less.</PhobosStoresScreen_TileHomeTip>
+  <PhobosStoresScreen_TileRadar>Radar cross-section</PhobosStoresScreen_TileRadar>
+  <PhobosStoresScreen_SquareMetres>{AREA} m²</PhobosStoresScreen_SquareMetres>
+  <PhobosStoresScreen_SquareMetresSeen>{AREA} m², seen {KM} km</PhobosStoresScreen_SquareMetresSeen>
+  <PhobosStoresScreen_ReachLost>{REACH}, {SHARE} lost</PhobosStoresScreen_ReachLost>
+  <PhobosStoresScreen_TileSeenTip>How large it looks to a radar, and how far off a town's radar station would see it at the height it cruises at. What hangs in the open adds to it, and what a shut bay holds does not. No real figure for such an aircraft is public: ours are set for play.</PhobosStoresScreen_TileSeenTip>
+  <PhobosStoresScreen_TileSeenTipAnswering>Its transponder answers everyone, so a town's radar station finds it this far off, whatever it carries. Set the transponder to friends only to be harder to see.</PhobosStoresScreen_TileSeenTipAnswering>
+  <PhobosStoresScreen_TileSeenOpenTip>For the few seconds its bay doors are open to let something go, it is {AREA} m² and seen from {KM} km.</PhobosStoresScreen_TileSeenOpenTip>
 
   <!-- The sentence that says it all -->
   <PhobosStoresScreen_Says>It {LEAVES}, reaches {KM} km and back, and {LANDS}.</PhobosStoresScreen_Says>
   <PhobosStoresScreen_SaysBoth>It {LEAVES}, reaches {KM} km and back, and with its stores used it {LANDS}. With them brought home it {KEPT}.</PhobosStoresScreen_SaysBoth>
+  <PhobosStoresScreen_SaysSeen>A radar station sees it from {KM} km.</PhobosStoresScreen_SaysSeen>
   <PhobosStoresScreen_SaysTooFar>It {LEAVES}, but reaches only {KM} km and back, and this place is {DISTANCE} km away.</PhobosStoresScreen_SaysTooFar>
   <PhobosStoresScreen_LeavesUp>leaves straight up</PhobosStoresScreen_LeavesUp>
   <PhobosStoresScreen_LeavesRoll>leaves by a {CELLS}-cell roll</PhobosStoresScreen_LeavesRoll>

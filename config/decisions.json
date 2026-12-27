@@ -732,6 +732,29 @@
    "slices": [
     "f35-s3"
    ]
+  },
+  {
+   "id": "f35-open-doors",
+   "question": "How plainly should the F-35B show on radar for the few seconds a bay door is open to let a bomb go?",
+   "options": [
+    {
+     "id": "plainest",
+     "label": "Plainer than anything it can hang: 1.0 m²",
+     "detail": "Built now. A town's radar station then sees it from about 169 km, against 53 km clean and 119 km with one bomb on a wing"
+    },
+    {
+     "id": "one-bomb",
+     "label": "As plain as one bomb on its pylon: 0.25 m²",
+     "detail": "Seen from about 120 km while the door is open. You made what hangs outside a fifth as large as first written; this would bring the door down with it"
+    }
+   ],
+   "lean": "plainest",
+   "why": "An open bay is a deep hole with hard edges, which radar sees well, and it lasts only seconds. It also keeps the choice honest: hiding everything inside is not free at the moment of release",
+   "from": "docs/development/vehicle-f35b-signature-sensors.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "f35-s4"
+   ]
   }
  ]
 }

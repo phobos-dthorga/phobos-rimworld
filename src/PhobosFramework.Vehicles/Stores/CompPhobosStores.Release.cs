@@ -16,15 +16,33 @@ public sealed partial class CompPhobosStores : IPhobosRunStores
 {
     // The bays' doors: the tick they are fully open, and the last tick something wanted them so. Not open: below 0.
     int doorsOpenAt = -1, doorsWantedAt = -1;
+    // A hit jammed a bay while its doors were open: they stay so until it is mended.
+    bool doorsStuck;
 
     void ExposeDoors()
     {
         Scribe_Values.Look(ref doorsOpenAt, "PhobosStores_DoorsOpenAt", -1);
         Scribe_Values.Look(ref doorsWantedAt, "PhobosStores_DoorsWantedAt", -1);
+        Scribe_Values.Look(ref doorsStuck, "PhobosStores_DoorsStuck");
     }
 
     /// <summary>Whether a bay's doors stand open, or are on their way: from the moment they begin to open until they have shut again.</summary>
-    public bool DoorsOpen => doorsOpenAt >= 0 && Find.TickManager.TicksGame <= doorsWantedAt + Props.doorStaysTicks;
+    /// A bay jammed while its doors were open keeps them so (JS3).
+    public bool DoorsOpen => (doorsOpenAt >= 0 && Find.TickManager.TicksGame <= doorsWantedAt + Props.doorStaysTicks) || DoorsStuck;
+
+    /// <summary>Whether a bay is jammed with its doors open. It ends once that part is mended.</summary>
+    public bool DoorsStuck
+    {
+        get
+        {
+            if (!doorsStuck) return false;
+            for (int i = 0; i < stations.Count; i++)
+            {
+                if (stations[i].Spec is { } spec && Jammed(spec)) return true;
+            }
+            return doorsStuck = false;
+        }
+    }
 
     int TicksToOpen => DoorsOpen ? Mathf.Max(0, doorsOpenAt - Find.TickManager.TicksGame) : Props.doorTicks;
 
@@ -33,6 +51,16 @@ public sealed partial class CompPhobosStores : IPhobosRunStores
 
     /// <summary>Whether a bay's door no longer moves: its part is badly hurt.</summary>
     bool Jammed(StationSpec spec) => !spec.Outside && PartOf(spec) is { } part && part.HealthPercent < Props.doorJamsBelow;
+
+    /// <summary>A hit may have jammed a bay whose doors stand open: then they will not shut.</summary>
+    void MayStick(StationSpec spec)
+    {
+        if (doorsStuck || !DoorsOpen || !Jammed(spec)) return;
+        doorsStuck = true;
+        if (Vehicle.Faction == Faction.OfPlayer)
+            Messages.Message("PhobosStores_MsgDoorsStuck".Translate(spec.label.Named("STATION"), Vehicle.LabelShort.Named("VEHICLE")).Resolve(), Vehicle, MessageTypeDefOf.NegativeEvent);
+        if (Seen.Wants("aircraft.doors-stuck", Vehicle)) Seen.Note("aircraft.doors-stuck", Vehicle, spec.label);
+    }
 
     /// <summary>The stations by number, in the order they are emptied.</summary>
     List<int> Emptying
@@ -101,6 +129,8 @@ public sealed partial class CompPhobosStores : IPhobosRunStores
         }
         return false;
     }
+
+    string? IPhobosRunStores.Notice(ThingDef store) => InABay(store) ? AircraftSignature.DoorsWarning(Vehicle, this) : null;
 
     int IPhobosRunStores.TicksToReady(ThingDef store) => InABay(store) ? TicksToOpen : 0;
 

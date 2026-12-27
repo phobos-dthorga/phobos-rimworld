@@ -4,6 +4,36 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.931.0] - 2026-12-28 - Draft
+
+How plainly an aircraft shows on radar is worked out from what hangs on it: slice f35-s4 of the F-35B's design (docs/development/vehicle-f35b-signature-sensors.md; test rows 3239 to
+3242). No aircraft of ours has stations yet; dev mode gives any aircraft a set to try. Every size is the agent's and set for play, as no real figure for such an aircraft is public.
+No setting is added, removed or given a new default.
+
+### Added
+
+- **An aircraft's radar cross-section, in square metres**, with what makes it up: how it is clean, what hangs outside it, and its bay doors while they are open. Beside it stands how
+  far off a town's radar station sees it. Both show on the aircraft, on a map and in flight, and on the load screen as you choose.
+- **Every radar goes by it**: enemy towns that shoot at your aircraft, and your own radars. An aircraft with nothing hung on it is seen exactly as before.
+- **A run from a bay says how far off the aircraft is seen while it lets go**, with its bay doors open. A hit that jams a bay while it is open leaves it open until it is mended.
+- **An open afterburner makes flares worth less** against a missile that homes on heat. No aircraft of ours has an afterburner yet.
+
+### Changed
+
+- **The load screen's "Out and back" figure also says how much of the reach is lost to what hangs outside**, which had a figure of its own.
+- **With The Dead Man's Switch - Expedition, its radars see an aircraft as large as ours do**, and a small one counts as stealthy to them. An aircraft whose transponder answers everyone
+  is found as if it were large there too. Every other aircraft is seen as before.
+
+### For modders
+
+- AircraftSignature.Of gives an aircraft's radar cross-section now, part by part, and AircraftSignature.Heat how hot it is from behind. Ask these rather than the loadout's airTrack.
+- airTrack's radarSquareMetres is now the size of the aircraft with nothing hung on it. CompProperties_PhobosStores has doorsSquareMetres, what an open bay adds. An upgrade that fits radar
+  reflectors raises the stat Phobos_ReflectorSquareMetres.
+
+### Save compatibility
+
+- Safe to update mid-game. One new value is saved for an aircraft with bays: whether its doors are jammed open.
+
 ## [0.930.0] - 2026-12-28 - Draft
 
 A gun in a pod shoots, for any aircraft with stations: slice f35-s3.3 of the F-35B's design (docs/development/vehicle-f35b-stores.md; test rows 3236 and 3237). No aircraft of ours has

@@ -145,6 +145,9 @@ public interface IPhobosRunStores
     /// <summary>Why this thing cannot leave now, in words for the player, or null.</summary>
     string? Refusal(ThingDef store);
 
+    /// <summary>What is true of letting this thing go that the player should know before the press, in words, or null (Framework 0.931.0).</summary>
+    string? Notice(ThingDef store) => null;
+
     /// <summary>Lets one go from a station: what was aboard is one fewer. False where it did not leave; it then stays aboard, as one held.</summary>
     bool Release(ThingDef store, int station);
 

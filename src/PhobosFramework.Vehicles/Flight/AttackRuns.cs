@@ -172,6 +172,8 @@ public sealed class RunLayout : PassLayout
     public float ReachCells, SeekCells;
     /// <summary>What the player should know before the press that does not stop the run: nothing lights the target, no navigation signal.</summary>
     public string? Warning;
+    /// <summary>What letting go does besides, where something is worth saying (Framework 0.931.0): an open bay is seen from further.</summary>
+    public string? Notice;
     /// <summary>Our people, guests, prisoners, animals and buildings in the cells it reaches (AR7).</summary>
     public readonly List<Thing> Friends = new();
 
@@ -262,6 +264,7 @@ public sealed class RunLayout : PassLayout
     {
         bool thick = false;
         double height = RunPlan.HeightMetres(flight, Kind);
+        Notice = store.Holder.Notice(store.Def);
         if (Plan.Targeted) (ReachCells, SeekCells) = (store.Figures.reachCells, Kind.shape == RunShape.Seeker ? store.Figures.seekCells : 0f);
         for (int i = 0; i < Plan.Drops.Count; i++)
         {

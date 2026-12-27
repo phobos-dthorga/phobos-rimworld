@@ -10,7 +10,7 @@ namespace Phobos.Radio.Vehicles;
 
 /// <summary>
 /// Other factions' flights as the aircraft there are (Radio 0.213.0; docs/development/living-region.md, LR6): of those a flight names, one the game has and the faction is advanced enough for, called by
-/// its own name and seen as high and as large as its loadout says. None is made: it is a name and two figures. Cost: one pass over a short list as a flight sets out.
+/// its own name and seen as high and as large as its loadout says, with nothing hung on it, as no such aircraft is there to ask. None is made: it is a name and two figures. Cost: one pass over a short list as a flight sets out.
 /// </summary>
 public static class SkyAircraft
 {

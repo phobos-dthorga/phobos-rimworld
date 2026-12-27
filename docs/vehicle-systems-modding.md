@@ -368,7 +368,7 @@ crew oxygen, and how it looks to another mod's air defence.
 - **The avionics draw comes from two loads with `ampsFromAvionics`** (`avionics`, `Essential`, never shed; `missionAvionics`, `Other`,
   `shedOrder` 4), in the aircraft loadout's `loads`. A loadout that replaces its loads must keep them, or the avionics draw nothing.
 - **Carrying chaff and flares adds the dispensers' magazine for you** (see the features page, [Chaff and flare magazine](vehicle-features-modding.md#chaff-and-flare-magazine)).
-- **`airTrack` matters only with The Dead Man's Switch - Expedition**, whose air defence D'thorga Framework feeds through a tie-in loaded
+- **`airTrack` is how it looks to an air defence**: the other factions' sites and our own radars, and The Dead Man's Switch - Expedition's through a tie-in loaded
   with it. Its scales are that mod's own.
 - **Never set `mapEvasion` on an aircraft whose own mod gives it a dodge** (the Harrier, the Hind, the Mongoose): shots would be dodged twice.
 
@@ -414,7 +414,7 @@ A transport helicopter, for contrast (the UH-60's, `Mods/UH60Blackhawk/Defs/Load
 | `countermeasuresByUpgrade` | The dispensers come only with an upgrade node that raises `Phobos_Countermeasures` (false). Read only with `countermeasures`. |
 | `oxygen` | Crew oxygen from engine bleed air (false). It needs its part, power and an engine giving bleed air. |
 | `cruisesHigh` | The aircraft cruises where its crew needs oxygen (false). With its oxygen out it flies its world legs low: slower and thirstier (authored factors), unless the player's **Cruising height between places** setting governs it; and an air defence sees it at `lowCruiseMetres`. A crew whose oxygen fails while high may suffer hypoxia, by the player's setting (off by default). |
-| `airTrack` | How the aircraft looks in flight to The Dead Man's Switch - Expedition's air defence (none: the defaults below). |
+| `airTrack` | How the aircraft looks in flight to an air defence (none: the defaults below). |
 | `mapEvasion` | The chance, 0 to 1, that a shot at it misses while it is in the air on a map, for an aircraft whose own mod gives it no dodge (0: shots left alone). Scaled by its flight controls and warning receiver, with a salvo's bonus. It also gives the aircraft the salvo button. Any faction's aircraft. |
 
 `airTrack`, on The Dead Man's Switch - Expedition's own scales (every figure authored for play):
@@ -425,6 +425,7 @@ A transport helicopter, for contrast (the UH-60's, `Mods/UH60Blackhawk/Defs/Load
 | `cruiseMetres` | The height it cruises at, in metres (3000). It climbs to it over the first 1.5 tiles after take-off and comes down over the last 1.5 (`climbTiles` on `PhobosAirCombatRulesDef`), never below a tenth of it in flight. Where the player's cruising height setting governs the aircraft, the leg's own height is used instead. |
 | `lowCruiseMetres` | The height it cruises at with its oxygen out, for an aircraft that `cruisesHigh` (1500). Never above `cruiseMetres`. |
 | `size` | Multiplies the range at which a radar sees it (1.5). That mod's missiles are 1 to 2.2. |
+| `radarSquareMetres` | Its radar cross-section in square metres with nothing hung on it and every door shut (0: worked out from `size`, 5 m² for 1.5). Set, it is used in place of `size`, and the aircraft's text shows it. |
 
 The Radio Framework reads the same cruise height for an aircraft that relays radio, so a high cruise reaches further there too.
 
@@ -2013,7 +2014,12 @@ Give the vehicle the comp:
 | `aside`, `along` | Cells to the right of the aircraft's middle and ahead of it: where it shows on the picture, and where a bomb falls from. |
 | `twin` | The station opposite, which "both sides at once" fills too. |
 
-Beside the stations: `doorTicks` and `doorStaysTicks` (90 each), `doorJamsBelow` (0.3 of the part's health) and `guidePage`.
+Beside the stations: `doorTicks` and `doorStaysTicks` (90 each), `doorsSquareMetres` (what an open bay adds to its radar cross-section, 1), `doorJamsBelow` (0.3 of
+the part's health) and `guidePage`.
+
+**How it is seen** (Framework 0.931.0): `AircraftSignature.Of(vehicle)` gives its radar cross-section now, part by part: clean, hung outside, bay doors open and
+reflectors, which an upgrade adds by raising the stat `Phobos_ReflectorSquareMetres`. `AircraftSignature.Heat(vehicle)` gives how hot it is from behind, 1 at full
+power without an afterburner. Ask these for an aircraft there is, never its loadout.
 
 A store's own Def has this extension, and `PhobosStoreExtension` too when a run lets it go:
 

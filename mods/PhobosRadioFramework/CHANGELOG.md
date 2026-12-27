@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.565.1] - 2026-12-28 - Draft
+
+The radars' part of D'thorga Framework 0.931.0 (docs/development/vehicle-f35b-signature-sensors.md, "How she is seen, as built"; test row 3239). Needs that version of the Framework. No
+setting is added, removed or given a new default.
+
+### Changed
+
+- **Your radars see an aircraft by what hangs on it**: one with bombs under its wings shows from further off than a clean one. No aircraft that carries any has shipped yet, so every
+  aircraft is seen as before.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.565.0] - 2026-12-28 - Draft
 
 Needs D'thorga Framework 0.915.0. The owner's direction of 28 Dec 2026: data cables "just like vanilla power conduits in ALL respects" (docs/development/computers-kit.md, "The cable as a

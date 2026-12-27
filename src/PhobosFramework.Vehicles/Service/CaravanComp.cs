@@ -297,6 +297,9 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
         skyFrom = here;
     }
 
+    /// <summary>How plainly it shows to a radar now, where that is worth a line (Framework 0.931.0; <see cref="AircraftSignature"/>).</summary>
+    public override string? CompInspectStringExtra() => Systems() is { } systems ? AircraftSignature.Inspect(systems.Vehicle) : null;
+
     public override void PostExposeData()
     {
         base.PostExposeData();

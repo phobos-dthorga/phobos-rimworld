@@ -149,17 +149,26 @@
       "state": "firm",
       "touches": [
         "src/PhobosFramework/Rules/SignatureRule.cs",
-        "src/PhobosFramework.Vehicles/Sky/",
+        "src/PhobosFramework.Vehicles/Service/AircraftSignature.cs",
         "src/PhobosFramework.Vehicles.Dmse/AircraftTrack.cs",
         "record: docs/development/vehicle-f35b-signature-sensors.md"
       ],
-      "go": "waits",
+      "go": {
+        "date": "2026-12-28",
+        "words": "I want you to go through, `f35-s1`, towards, `f35-s6`, sequentially, if need be"
+      },
       "after": [
         "f35-s3"
       ],
       "rows": [
         "JS1-JS6",
         "JT17"
+      ],
+      "built": [
+        {
+          "mod": "PhobosFramework",
+          "version": "0.931.0"
+        }
       ]
     },
     {

@@ -1,4 +1,6 @@
+using Phobos.Framework;
 using Phobos.Framework.Persistence;
+using Phobos.Framework.Rules;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Fortified;
@@ -56,15 +58,30 @@ public sealed class AircraftTrack : IAirTrack
 
     float TilesLeft => flight.flightPath is { Empty: false } path ? path.DistanceLeft : 0f;
 
+    /// <summary>How well most of that mod's sites see through stealth: the level it gives a place's air defence when its Def says nothing.</summary>
+    static readonly int UsualAntiStealth = new WorldObjectCompProperties_AirDefense().antiStealthLevel;
+
     public AirTrackSignature Signature
     {
         get
         {
             AirTrackSpec spec = AirCombat.Track(Vehicle);
+            // Framework 0.931.0 (JS1 to JS4): both by her radar cross-section as it is now, on that mod's own scale and by its own figures, so its
+            // defences are as blind to her as ours. An aircraft of the ordinary size, with nothing hung on it, comes out as before.
+            double squareMetres = AircraftSignature.Answered(Vehicle);
+            int stealth = SignatureRule.StealthLevel(squareMetres);
+            AirDefenseTuningDef tuning = AirDefenseTuningDef.Current;
+            double size = SignatureRule.DistanceLevel(squareMetres, stealth, UsualAntiStealth, tuning.antiStealthRangeBonusPerLevel, tuning.maxAntiStealthRangeMultiplier,
+                tuning.stealthDetectFactor);
+            if (stealth > 0 && Vehicle is { } vehicle && Seen.Wants("aircraft.stealth-level", vehicle, stealth.ToString()))
+                Seen.Note("aircraft.stealth-level", vehicle, null, stealth.ToString(), new[]
+                {
+                    new KeyValuePair<string, double>("squareMetres", squareMetres), new KeyValuePair<string, double>("size", size), new KeyValuePair<string, double>("level", stealth),
+                });
             return new AirTrackSignature
             {
-                distanceLevel = spec.size,
-                stealthLevel = 0,
+                distanceLevel = (float)size,
+                stealthLevel = stealth,
                 speed = spec.speed,
                 altitude = AltitudeAt(0),
             };

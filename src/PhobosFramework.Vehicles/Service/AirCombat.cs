@@ -300,7 +300,12 @@ public static class AirCombat
     {
         if (!lastSalvo.TryGetValue(vehicle, out SalvoMemory? memory) || Find.TickManager.TicksGame - memory.tick > withinTicks) return 0.0;
         PhobosAirCombatRulesDef rules = Rules;
-        return LureRule.Chance(seeker, memory.flares, memory.chaff, memory.cued, rules.lurePerFlare, rules.lurePerChaff, rules.lureLateFactor);
+        // Framework 0.931.0 (JS6): an open afterburner outshines her flares.
+        double heat = seeker == SeekerKind.Heat ? AircraftSignature.Heat(vehicle) : 1.0;
+        double chance = LureRule.Chance(seeker, memory.flares, memory.chaff, memory.cued, rules.lurePerFlare, rules.lurePerChaff, rules.lureLateFactor, heat);
+        if (heat > SignatureRule.FlareOutshines && Seen.Wants("aircraft.flares-outshone", vehicle))
+            Seen.Note("aircraft.flares-outshone", vehicle, values: new List<KeyValuePair<string, double>> { new("heat", heat), new("flares", memory.flares), new("chance", chance) });
+        return chance;
     }
 
     /// <summary>The chance the last salvo's flares, fired within <paramref name="withinTicks"/>, draw an unguided rocket (ACM12).</summary>

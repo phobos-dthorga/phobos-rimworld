@@ -37,6 +37,7 @@ public sealed class StoresDesk : IStoresDesk
     int storesFor = -1;
     readonly Dictionary<ThingDef, int> inStock = new();
     StoresAnswer answer;
+    ShownView shown;
     int toBring, toTakeOff;
     string? shortOf;
     bool differs;
@@ -108,6 +109,19 @@ public sealed class StoresDesk : IStoresDesk
         StoresSum full = HungStoresRule.Sum(specs.SelectMany(spec => StoreStation.ForSum(spec, PlanOf(spec))));
         StoresSum after = HungStoresRule.Sum(specs.SelectMany(spec => StoreStation.ForSum(spec, Kept(PlanOf(spec)))));
         answer = flight.FlightWith(fuel, tiles * WorldScaleRule.KilometresPerTile, full, after);
+        shown = ShownWith(full);
+    }
+
+    /// <summary>How plainly she would show with these stores on: her bays shut, and with one open where something is to leave it.</summary>
+    ShownView ShownWith(StoresSum full)
+    {
+        bool answers = Transponder.AnswersEveryone(Vehicle), opens = false;
+        for (int i = 0; i < specs.Count && !opens; i++)
+            opens = !specs[i].Outside && PhobosCarriedStoreExtension.Of(PlanOf(specs[i]).Store)?.storeClass is { leaves: true };
+        double metres = AirCombat.Track(Vehicle).cruiseMetres;
+        double Km(RadarSize size) => AircraftSignature.SeenKilometres(SkyRule.AnsweredSquareMetres(size.SquareMetres, answers), metres);
+        RadarSize shut = AircraftSignature.With(Vehicle, full, 0), open = AircraftSignature.With(Vehicle, full, stores.Props.doorsSquareMetres);
+        return new ShownView(shut.SquareMetres, AircraftSignature.Parts(shut), Km(shut), opens ? open.SquareMetres : 0, opens ? Km(open) : 0, answers);
     }
 
     /// <summary>What is left on a station once what is meant to leave the aircraft has.</summary>
@@ -207,6 +221,15 @@ public sealed class StoresDesk : IStoresDesk
         {
             Look();
             return answer;
+        }
+    }
+
+    public ShownView Shown
+    {
+        get
+        {
+            Look();
+            return shown;
         }
     }
 

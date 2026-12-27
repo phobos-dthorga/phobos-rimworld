@@ -25,6 +25,7 @@ public sealed partial class CompPhobosStores
         if (stations.Count == 0 || healthLost <= 0f) return;
         for (int i = 0; i < stations.Count; i++)
         {
+            if (stations[i].Spec is { } spec && spec.part == part.props.key) MayStick(spec);
             if (stations[i].Spec?.part != part.props.key || stations[i].Hung is not { Destroyed: false } hung) continue;
             int taken = Mathf.CeilToInt((float)(healthLost * HungStoresRule.HitShare));
             if (hung.HitPoints > taken)

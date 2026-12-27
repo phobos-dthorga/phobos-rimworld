@@ -252,7 +252,15 @@ public sealed partial class CompPhobosStores : VehicleComp, IThingHolder
     /// <summary>What hangs on her, and the one thing she waits for (JW12).</summary>
     public override string CompInspectStringExtra()
     {
-        if (Vehicle?.Faction != Faction.OfPlayer || !HasStations) return "";
+        if (Vehicle?.Faction != Faction.OfPlayer) return "";
+        // How plainly she shows, by what hangs on her (JS1); before anything hangs there too.
+        string stores = StoresLine(), seen = AircraftSignature.Inspect(Vehicle) ?? "";
+        return stores.Length == 0 ? seen : seen.Length == 0 ? stores : stores + "\n" + seen;
+    }
+
+    string StoresLine()
+    {
+        if (!HasStations) return "";
         int planned = 0, ready = 0;
         for (int i = 0; i < stations.Count; i++)
         {

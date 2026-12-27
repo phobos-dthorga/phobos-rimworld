@@ -29,6 +29,14 @@ public readonly record struct StationView(string Label, StationPlace Place, stri
 /// <param name="Refused">Why it does not go there, in words; null where it does.</param>
 public readonly record struct StoreView(string Label, string Plainly, string ClassLabel, KindMarkFace Face, Color Colour, float Kilograms, int InStock, int Most, string? Refused);
 
+/// <summary>How plainly the craft would show with what is chosen (Framework 0.931.0).</summary>
+/// <param name="Parts">Its radar cross-section and what makes it up, in words.</param>
+/// <param name="SeenKm">How far off a town's radar station would see it at the height it cruises at; not a number where no side keeps one.</param>
+/// <param name="OpenSquareMetres">Its radar cross-section with a bay open to let something go; 0 where nothing leaves a bay.</param>
+/// <param name="OpenKm">How far off that is seen.</param>
+/// <param name="Answers">Whether its transponder answers everyone, so that it is found however small it is.</param>
+public readonly record struct ShownView(double SquareMetres, string Parts, double SeenKm, double OpenSquareMetres, double OpenKm, bool Answers);
+
 /// <summary>
 /// What the load screen shows and what its presses do (Framework 0.929.0; docs/development/vehicle-f35b-stores.md, "The load screen"). The screen is the
 /// core's and knows no vehicle; whoever has stations answers it. A choice is a draft until it is ordered, and every answer follows the draft at once.
@@ -54,6 +62,7 @@ public interface IStoresDesk
     // ---- This flight ----
 
     StoresAnswer Answer { get; }
+    ShownView Shown { get; }
     /// <summary>The fuel it would leave with, what is in the tank now, and what the tank holds, in the fuel's own units.</summary>
     float Fuel { get; set; }
     float FuelAboard { get; }

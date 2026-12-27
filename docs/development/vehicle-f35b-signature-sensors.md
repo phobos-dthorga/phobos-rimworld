@@ -1,6 +1,7 @@
 # The F-35B's signature, sensors and jamming (23 Dec 2026)
 
-**Status (23 Dec 2026):** designed, rows JS1 to JS19; nothing is built. A part of [the F-35B's record](vehicle-f35b.md); its slices are
+**Status (28 Dec 2026):** designed, rows JS1 to JS19. **Slice `f35-s4` is built** (Framework 0.931.0: [how she is seen, as built](#how-she-is-seen-as-built)); her
+skin's wear waits for `f35-s8`. The rest is not built. A part of [the F-35B's record](vehicle-f35b.md); its slices are
 `f35-s4` (signature), `f35-s5` (sensors) and `f35-s6` (jamming) in `config/designs/f35.json`. The radio framework's rule holds here:
 **performance first**, and [its cost](#its-cost) is stated below.
 
@@ -72,11 +73,28 @@ From general knowledge and web search summaries, 23 Dec 2026. **No maker's page 
   `f35-signature-words`, 23 Dec 2026; the agent had leaned to showing only distances in Plain]. Her inspect pane and the load screen say
   "Radar cross-section 1.01 m²: clean 0.01, doors open 1.0, skin 0.0". **The distance it means always stands beside it** [A], "a search radar
   sees her at ... km", so the term explains itself; its tip says in one sentence what it is.
-- **The Dead Man's Switch tie-in tells the truth** [code]: it reports every aircraft of ours as not stealthy today. It will pass a level
-  worked out from the same sum, so that mod's defences are as blind to her as ours.
-- **Transponder** [code]: with it on she answers as a friend and is plain to everyone, as built. Off, our own batteries may treat her as
-  unknown, by the air zones' existing settings ([air zones](air-zones-and-identification.md)). The load screen warns when she would return
-  silent into a guarded zone.
+- **The Dead Man's Switch tie-in tells the truth** [code]: it passes a size and a level of stealth worked out from the same sum, so that mod's
+  defences are as blind to her as ours. Before 0.931.0 it reported every aircraft of ours as not stealthy.
+- **Transponder** [code]: answering everyone, she is found however small she is, as built, and her line and the load screen say so. **Corrected 28 Dec
+  2026**: this said that with it off our own batteries may treat her as unknown. They never do: a battery of ours fires only at an enemy of ours, and an
+  [air zone](air-zones-and-identification.md) judges other sides' flights only. So there is nothing for the load screen to warn of.
+
+### How she is seen, as built
+
+Built 28 Dec 2026 (Framework 0.931.0, Signals and Society 0.565.1), for every aircraft: one that has no stations and no figure of its own answers its loadout's size, as before.
+
+| Row | As built |
+| --- | --- |
+| JS1 | `SignatureRule.Sum`, with every case of [the page's table](vehicle-f35b-stores.md#cases-for-the-rules-tests) as a test. Reflectors are read from a stat an upgrade raises, `Phobos_ReflectorSquareMetres`; no upgrade raises it yet |
+| JS2 | `AircraftSignature` is the one place that is asked: by the sites an aircraft flies past, by our radars on the world map and over a map, and by the Dead Man's Switch tie-in. The living region's flights are only a name and two figures, so they keep their Def's |
+| JS3 | A bay counts as open from the moment its doors start to move until they have shut. **A hit that jams a bay while it is open leaves it open** until that part is mended, with a message. Laying a run from a bay says how far off it is seen while releasing |
+| JS4 | As written there. An open bay is 1.0 m² (`doorsSquareMetres`): looked at again, as asked, and left [A], since an open bay is a deep hole with hard edges and it lasts for seconds. The card `f35-open-doors` asks the owner |
+| JS5 | The sum takes a worn skin's share. Nothing gives it one before `f35-s8`, so there is no setting yet |
+| JS6 | Heat is the fuel burnt against full power without the afterburner, times 3 for an open flame [A]: about 0.7 at cruise, 1 at full power and in a hover, 9 with the afterburner. **It is read by her own flares**: one flare outshines an engine twice as hot as at full power [A], and beyond that each is worth less, so a dash or an afterburner climb is a bad moment for a heat-seeking missile. Nothing that sees by heat is built yet; it will ask `AircraftSignature.Heat` |
+| The figure | Her line says the whole and its parts, and under it how far off a town's radar station sees her at the height she flies or would cruise at: on a map, and in flight on the world map. Shown for an aircraft with stations or a figure of its own. The load screen has one tile, "1.11 m², seen 173 km", and its closing sentence ends with the distance |
+| Dead Man's Switch | Its size is 1.5 for the ordinary 5 m² fighter and goes with the fourth root. Its levels of stealth are whole: 1 below 0.5 m², 2 below 0.05 [A]. A level shortens the distance there too, so her size is raised by as much as that mod's usual site takes off: against such a site she is seen exactly as far as our rule says, a weaker one sees her less and a better one more |
+
+**Its cost, as built**: nothing ticks. What hangs outside is summed when it changes; the rest is four figures added when a radar or a screen asks.
 
 ## Sensors
 
@@ -125,7 +143,7 @@ From general knowledge and web search summaries, 23 Dec 2026. **No maker's page 
 | Behaviour | What can be lost | Grade | Setting |
 | --- | --- | --- | --- |
 | Skin wear raises her signature | Stealth, slowly, shown as a figure, mended on the ground | Low | "The F-35B's skin wears", **on** [O, card `f35-skin`] |
-| Our own batteries fire on a silent jet | The jet | High | The air zones' existing settings; none new |
+| Our own batteries fire on a silent jet | Nothing: they fire only at enemies of ours (corrected 28 Dec 2026) | None | None |
 | A strike report may be wrong | A wasted second strike | Low | None |
 
 ## Other factions
@@ -149,5 +167,13 @@ Stated before anything is built, as the radio framework's rules ask.
 ## Who chose what
 
 **The owner**: stealth that changes with her load; all four roles designed; and by card on 23 Dec 2026, the figures as proposed, "Radar cross-section" as its
-name, a navigation constellation, and her skin's wear behind a setting, on. **Agent proposals**: every row [A] and every figure. Nothing here is
-still open: the outside sizes (JS4) were asked again and are now smaller; the constellation's own questions belong to its record.
+name, a navigation constellation, and her skin's wear behind a setting, on. **Agent proposals**: every row [A] and every figure. The outside sizes (JS4)
+were asked again and are now smaller; the constellation's own questions belong to its record.
+
+### Open questions, as cards
+
+Every option offered is listed; the agent's lean is in bold.
+
+| Card | Question | Options | State |
+| --- | --- | --- | --- |
+| `f35-open-doors` | How plain is she while a bay door is open? | **Plainer than anything she can hang: 1.0 m²** · As plain as one bomb on its pylon: 0.25 m² | Waiting (asked 28 Dec 2026) |

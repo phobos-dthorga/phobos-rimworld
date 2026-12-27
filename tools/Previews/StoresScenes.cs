@@ -121,6 +121,19 @@ public sealed class StoresScenes : IScenes
             }
         }
 
+        /// <summary>By the shipped rules, for a town's radar station (Skies.xml) and her clean figure.</summary>
+        public ShownView Shown
+        {
+            get
+            {
+                const double clean = .01, station = 10, cruise = 9000;
+                double outside = Answer.Aboard.OutsideSquareMetres;
+                static double Km(double metres) => SkyRule.SeesTiles(station, cruise, metres) * WorldScaleRule.KilometresPerTile;
+                RadarSize shut = SignatureRule.Sum(clean, outside, 0), open = SignatureRule.Sum(clean, outside, 1);
+                return new ShownView(shut.SquareMetres, "", Km(shut.SquareMetres), open.SquareMetres, Km(open.SquareMetres), false);
+            }
+        }
+
         public float Fuel { get; set; } = TankUnits;
         public float FuelAboard => TankUnits;
         public float Tank => TankUnits;

@@ -298,7 +298,7 @@ keys, a phone's width (390) and a pane's (760), the empty stock and all three di
     radars' own sums are not on the page: they hold no frequency in their Defs. The missile batteries stand in for them.
 13. **An open bay door is now plainer than four bombs outside** (found by the session that wrote up the answers): the door adds 1.0 m², two GBU-32 and
     two GBU-12 under the wings 0.88. It lasts seconds, but over a defended town those are the seconds that count. `f35-s4` should look at the
-    door's figure again beside the smaller ones.
+    door's figure again beside the smaller ones. **Done, 28 Dec 2026**: left at 1.0, with the card `f35-open-doors` ([as built](vehicle-f35b-signature-sensors.md#how-she-is-seen-as-built)).
 
 **Figures the records lack, authored for the page** [A], each for `f35-s1`, `f35-s3` or `f35-s4` to keep or change:
 
