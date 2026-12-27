@@ -187,7 +187,8 @@ flag next spawns. One ships: the Harrier's night sight and radar.
 - **28 vehicle parts bills** (12 Farming, 12 D'thorga Vehicles, 5 D'thorga Patches: the C-17, Close Air Support's two, the
   Prowler, the Harrier, the UH-60) set what a vehicle is built from, by role; size is kerb mass unless given. **13 node bills**
   fill upgrade nodes' ingredients by role (a hose reel takes a hose, the drill rig's power pack an electric motor and a hydraulic
-  pump, the Osprey's radar and jammer avionics). For a node, our part is its own materials, never a whole-build kit.
+  pump, the Osprey's radar and jammer avionics). **A staged build's stages have bills of their own** (`PhobosStageBillDef`, Framework 0.934.0: the
+  strategic submarine's five). For a node, our part is its own materials, never a whole-build kit.
 - **Six service kits** made at the bench (tyre set, brake pads, clutch kit, service kit, drive belt, hot-section kit). A colony
   begun after kits existed uses kits; an older one pays raw materials until the player turns its switch off.
 

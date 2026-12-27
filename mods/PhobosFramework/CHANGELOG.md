@@ -4,6 +4,27 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.934.0] - 2026-12-28 - Draft
+
+A great hull laid down from the dock by a button of its own, and paid for in made parts (slice sub-yd-s4; docs/development/strategic-submarine-yard.md, YD11 and YD14). The words are
+agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **A great boat is laid down from the dry dock's own gate.** The button lists what each stage takes and how many days of work it is, and is greyed with the reason while the
+  dock, the research or the room is not there.
+
+### For modders
+
+- PhobosStageBillDef is a parts bill for one stage of a staged build: a target, a stage counted from 0 and its roles. It works on a staged frame and on a vehicle with
+  CompProperties_PhobosHullYard, and is filled with other mods' parts as every parts bill is.
+- StageLists.Of and StageLists.OfWhole read a build's stages, from its first to its last, frame and vehicle together. A frame with a PhobosStagedBuildExtension that names a dock gets
+  the gate's Lay down button by itself, behind its own researchPrerequisites.
+
+### Save compatibility
+
+- Safe to update mid-game. A frame already standing keeps what was brought to it, and asks for the rest of its stage by the new list.
+
 ## [0.933.0] - 2026-12-28 - Draft
 
 A hull's last stages worked round her as a vehicle, and her sea trials (slice sub-yd-s3.2 and slice sub-yd-s3.3; docs/development/strategic-submarine-yard.md, YD5 and YD9; the owner's cards

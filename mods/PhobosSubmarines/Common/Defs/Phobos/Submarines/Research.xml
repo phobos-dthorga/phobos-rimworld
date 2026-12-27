@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Her research (D'thorga Submarines 0.30.0; docs/development/strategic-submarine-yard.md, YD14 to YD16), on the Submarines tab, after "dry docks", which is
+    D'thorga Vehicles' (the dock is its own, for any boat). Costs, prerequisites and places are authored [A]; names are stable once a save can hold them.
+    Industrial, the game's level for her real decade. Her plan follows the satellite missile,
+    the last of the missiles that leave a silo, since her tubes are silos at sea. Their fields in joint research are named in D'thorga Signals and Society's
+    JointFields.xml, as every project of ours is (YD15).
+  -->
+  <ResearchProjectDef ParentName="PhobosResearchSubmarineBase">
+    <defName>PhobosResearch_PressureHulls</defName>
+    <label>pressure hulls</label>
+    <description>Steel rings rolled true to a few millimetres and welded so that the seam is as strong as the plate: a hull that goes deep and comes back. A hull shop can make hull sections, bulkhead rings and outer panels.</description>
+    <baseCost>4000</baseCost>
+    <researchViewX>1</researchViewX>
+    <researchViewY>1</researchViewY>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <prerequisites>
+      <li>PhobosResearch_DryDocks</li>
+      <li>Fabrication</li>
+    </prerequisites>
+    <modExtensions>
+      <!-- Brand new: nothing an older colony had takes its place. -->
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef ParentName="PhobosResearchSubmarineBase">
+    <defName>PhobosResearch_StrategicSubmarine</defName>
+    <label>strategic submarine</label>
+    <description>The plan of a great missile submarine: two pressure hulls side by side, eight tubes ahead of the sail, and room for a crew to live aboard for a season. A drained dry dock can lay her keel, and she is built there stage by stage.</description>
+    <baseCost>6000</baseCost>
+    <researchViewX>2</researchViewX>
+    <researchViewY>1</researchViewY>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <prerequisites>
+      <li>PhobosResearch_PressureHulls</li>
+      <li>PhobosResearch_VehicleParts</li>
+      <li>Batteries</li>
+      <li>PhobosRadio_SatelliteMissile</li>
+    </prerequisites>
+    <modExtensions>
+      <!-- Brand new: nothing an older colony had takes its place. -->
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
+</Defs>

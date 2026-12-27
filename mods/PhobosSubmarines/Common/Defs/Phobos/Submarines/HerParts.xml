@@ -1,0 +1,749 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Her own parts, the roles they fill and her stages' bills (D'thorga Submarines 0.30.0; docs/development/strategic-submarine-yard.md, Part two, YD11 and
+    YD13). Her cost is the work of the hull shop (HullShop.xml) and the vehicle parts bench, not a heap of steel (the owner's standing rule,
+    intermediate parts over raw cost). The six heavy makings of a hull, her door sets and her shafts come from the hull shop; what is wired or fitted
+    comes from the parts bench. Her motors are the parts bench's own electric motors, so another mod's motor may stand in for them.
+
+    Each is a heavy good: one or a few to a stack. The game carries by the room a thing takes, not by its weight, so one person brings a section to
+    the dock in one trip (Pawn_CarryTracker.MaxStackSpaceEver, read 28 Dec 2026); its weight counts in caravans and in a vehicle's load.
+
+    None is stocked by any trader (tradeability Sellable: the colony may sell one, and no hold carries them); only towns with a shipyard hall are to sell
+    them (the owner's card yd-sections-source). Every cost, work and weight here is authored [A]: about 123 days of one person's work at the benches in all,
+    near the 120 of the yard's table. The pictures are borrowed until her parts have their own (assets/phobos-submarines/requests/hull-parts-paid.json);
+    config/art-audit.json says so.
+  -->
+
+  <ThingDef Name="PhobosSubmarines_HullPartBase" ParentName="ResourceBase" Abstract="True">
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>PhobosCategory_VehicleParts</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_HullPartBase">
+    <defName>PhobosSubmarines_KeelBlock</defName>
+    <label>keel block set</label>
+    <description>Steel cradles capped with timber, set out along a dock floor to carry a long hull while she is built. The timber gives a little, so her weight lies evenly.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Things/Building/Ship/ShipBeam</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,2)</drawSize>
+      <color>(150,120,85)</color>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Mass>70</Mass>
+      <Flammability>0.6</Flammability>
+      <WorkToMake>9000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>30</Steel>
+      <WoodLog>40</WoodLog>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <researchPrerequisite>PhobosResearch_DryDocks</researchPrerequisite>
+      <recipeUsers>
+        <li>PhobosSubmarines_HullShop</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>4</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_HullPartBase">
+    <defName>PhobosSubmarines_HullSection</defName>
+    <label>pressure hull section</label>
+    <description>A thick steel ring with its frames welded inside, one slice of a hull strong enough to go deep. One person can roll it along on its own frame. A great submarine takes eighteen, in two hulls of nine.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Things/Building/Ship/ShipEngine</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+      <color>(120,124,130)</color>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <Mass>130</Mass>
+      <Flammability>0.0</Flammability>
+      <WorkToMake>90000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>220</Steel>
+      <Plasteel>35</Plasteel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+  </ThingDef>
+
+  <!-- Its recipe is written out, not made by the game from a recipeMaker, because only a recipe of its own can name its worker: it notes for the test list that one
+       was made (docs/development/in-game-test-pass.md, row 3196). Its cost and work are the section's own above; keep the two the same. -->
+  <RecipeDef>
+    <defName>PhobosSubmarines_MakeHullSection</defName>
+    <label>make pressure hull section</label>
+    <description>Roll, frame and weld one ring of a submarine's pressure hull.</description>
+    <jobString>Making pressure hull section.</jobString>
+    <workerClass>Phobos.Framework.Bills.RecipeWorker_PhobosNoted</workerClass>
+    <workAmount>90000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>220</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Plasteel</li>
+          </thingDefs>
+        </filter>
+        <count>35</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li>ComponentIndustrial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <PhobosSubmarines_HullSection>1</PhobosSubmarines_HullSection>
+    </products>
+    <researchPrerequisite>PhobosResearch_PressureHulls</researchPrerequisite>
+    <recipeUsers>
+      <li>PhobosSubmarines_HullShop</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Crafting>8</Crafting>
+    </skillRequirements>
+  </RecipeDef>
+
+  <ThingDef ParentName="PhobosSubmarines_HullPartBase">
+    <defName>PhobosSubmarines_BulkheadRing</defName>
+    <label>bulkhead ring</label>
+    <description>A heavy ring that stiffens a pressure hull where one of her bulkheads will stand.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Things/Building/Ship/ShipBeam</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,1.8)</drawSize>
+      <color>(120,124,130)</color>
+    </graphicData>
+    <stackLimit>2</stackLimit>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <Mass>45</Mass>
+      <Flammability>0.0</Flammability>
+      <WorkToMake>30000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>80</Steel>
+      <Plasteel>10</Plasteel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <researchPrerequisite>PhobosResearch_PressureHulls</researchPrerequisite>
+      <recipeUsers>
+        <li>PhobosSubmarines_HullShop</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_HullPartBase">
+    <defName>PhobosSubmarines_OuterPanel</defName>
+    <label>outer hull panel</label>
+    <description>A curved steel plate for a submarine's light outer hull, faced with soft tiles that swallow sound. The tiles are made with chemfuel.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Phobos/Vehicles/Parts/SpallLinerPanel</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Mass>45</Mass>
+      <Flammability>0.3</Flammability>
+      <WorkToMake>24000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>70</Steel>
+      <Chemfuel>10</Chemfuel>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <researchPrerequisite>PhobosResearch_PressureHulls</researchPrerequisite>
+      <recipeUsers>
+        <li>PhobosSubmarines_HullShop</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_HullPartBase">
+    <defName>PhobosSubmarines_SailSection</defName>
+    <label>sail section</label>
+    <description>One part of the tall fin above a submarine's hull, where her masts stand and her watch stands on the surface.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Things/Building/Ship/ShipBeam</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.2,2)</drawSize>
+      <color>(70,74,80)</color>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Mass>80</Mass>
+      <Flammability>0.0</Flammability>
+      <WorkToMake>60000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>120</Steel>
+      <Plasteel>20</Plasteel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <researchPrerequisite>PhobosResearch_PressureHulls</researchPrerequisite>
+      <recipeUsers>
+        <li>PhobosSubmarines_HullShop</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_HullPartBase">
+    <defName>PhobosSubmarines_TubeSection</defName>
+    <label>launch tube section</label>
+    <description>A smooth steel tube with its hatch and its lining, the height of a submarine's hull, for one large missile.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/SkyGear/SatelliteMissileHatch</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Mass>75</Mass>
+      <Flammability>0.0</Flammability>
+      <WorkToMake>45000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>100</Steel>
+      <Plasteel>15</Plasteel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <researchPrerequisite>PhobosResearch_StrategicSubmarine</researchPrerequisite>
+      <recipeUsers>
+        <li>PhobosSubmarines_HullShop</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_HullPartBase">
+    <defName>PhobosSubmarines_DoorSet</defName>
+    <label>bulkhead and door set</label>
+    <description>Plates for one watertight bulkhead with its door, hinges, clips and seals, cut and drilled to go together inside a hull.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Phobos/Submarines/Structure/WatertightDoor</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <stackLimit>2</stackLimit>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <Mass>50</Mass>
+      <Flammability>0.0</Flammability>
+      <WorkToMake>30000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>90</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <researchPrerequisite>PhobosResearch_PressureHulls</researchPrerequisite>
+      <recipeUsers>
+        <li>PhobosSubmarines_HullShop</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_HullPartBase">
+    <defName>PhobosSubmarines_ShaftSet</defName>
+    <label>shaft and propeller set</label>
+    <description>A long steel shaft with its bearings and seals, and a broad propeller with many curved blades that turns slowly to stay quiet.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Phobos/Framework/GeneratorHall/Parts/Crankshaft</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Mass>105</Mass>
+      <Flammability>0.0</Flammability>
+      <WorkToMake>60000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>180</Steel>
+      <Plasteel>15</Plasteel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <researchPrerequisite>PhobosResearch_StrategicSubmarine</researchPrerequisite>
+      <recipeUsers>
+        <li>PhobosSubmarines_HullShop</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_HullPartBase">
+    <defName>PhobosSubmarines_StationConsole</defName>
+    <label>station console</label>
+    <description>A steel desk of dials, switches and lamps for one post in a submarine's control room, wired and ready to bolt down.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Things/Building/Misc/CommsConsole</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.6,1.1)</drawSize>
+      <color>(110,120,110)</color>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Mass>30</Mass>
+      <Flammability>0.4</Flammability>
+      <WorkToMake>21000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>40</Steel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <researchPrerequisite>PhobosResearch_StrategicSubmarine</researchPrerequisite>
+      <recipeUsers>
+        <li>PhobosVehicles_PartsBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_HullPartBase">
+    <defName>PhobosSubmarines_SwitchboardSet</defName>
+    <label>submarine switchboard</label>
+    <description>A tall steel cabinet of breakers and bars that shares a submarine's power between her motors, her batteries and her rooms.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Things/Building/Power/Battery</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,2)</drawSize>
+      <color>(110,120,110)</color>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Mass>75</Mass>
+      <Flammability>0.4</Flammability>
+      <WorkToMake>45000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>120</Steel>
+      <ComponentIndustrial>14</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <researchPrerequisite>PhobosResearch_StrategicSubmarine</researchPrerequisite>
+      <recipeUsers>
+        <li>PhobosVehicles_PartsBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_HullPartBase">
+    <defName>PhobosSubmarines_BallastPump</defName>
+    <label>ballast pump</label>
+    <description>A heavy sea-water pump with its valves, to empty a tank against the weight of the sea.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Phobos/Vehicles/Parts/HydraulicActuator</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Mass>30</Mass>
+      <Flammability>0.1</Flammability>
+      <WorkToMake>12000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>50</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <researchPrerequisite>PhobosResearch_PressureHulls</researchPrerequisite>
+      <recipeUsers>
+        <li>PhobosVehicles_PartsBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_HullPartBase">
+    <defName>PhobosSubmarines_BatteryCell</defName>
+    <label>submarine battery cell</label>
+    <description>A tall lead battery cell in a rubber case, one of the many that move a submarine while she is below. It holds far more than an ordinary battery of its size, and is as heavy as it looks.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Things/Building/Power/Battery</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(0.6,1.2)</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Mass>14</Mass>
+      <Flammability>0.3</Flammability>
+      <WorkToMake>4500</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>20</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <researchPrerequisite>PhobosResearch_StrategicSubmarine</researchPrerequisite>
+      <recipeUsers>
+        <li>PhobosVehicles_PartsBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_HullPartBase">
+    <defName>PhobosSubmarines_MastSet</defName>
+    <label>submarine mast</label>
+    <description>A sliding steel mast with its hoist and seals, made to carry a periscope, a breathing pipe or an aerial up through the sail.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Phobos/Vehicles/Parts/TrackSet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <stackLimit>2</stackLimit>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Mass>27</Mass>
+      <Flammability>0.1</Flammability>
+      <WorkToMake>18000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>40</Steel>
+      <ComponentIndustrial>5</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <researchPrerequisite>PhobosResearch_StrategicSubmarine</researchPrerequisite>
+      <recipeUsers>
+        <li>PhobosVehicles_PartsBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- The roles her parts fill (D'thorga Framework's parts bills). Another author's hull asks for them by role, and another mod's part may be added to one. -->
+
+  <Phobos.Framework.Bills.PhobosRoleSupplyDef>
+    <defName>PhobosSubmarines_Supply_KeelBlock</defName>
+    <label>keel block set</label>
+    <roles>
+      <li>KeelBlock</li>
+    </roles>
+    <item>PhobosSubmarines_KeelBlock</item>
+  </Phobos.Framework.Bills.PhobosRoleSupplyDef>
+
+  <Phobos.Framework.Bills.PhobosRoleSupplyDef>
+    <defName>PhobosSubmarines_Supply_HullSection</defName>
+    <label>pressure hull section</label>
+    <roles>
+      <li>PressureHullSection</li>
+    </roles>
+    <item>PhobosSubmarines_HullSection</item>
+  </Phobos.Framework.Bills.PhobosRoleSupplyDef>
+
+  <Phobos.Framework.Bills.PhobosRoleSupplyDef>
+    <defName>PhobosSubmarines_Supply_BulkheadRing</defName>
+    <label>bulkhead ring</label>
+    <roles>
+      <li>BulkheadRing</li>
+    </roles>
+    <item>PhobosSubmarines_BulkheadRing</item>
+  </Phobos.Framework.Bills.PhobosRoleSupplyDef>
+
+  <Phobos.Framework.Bills.PhobosRoleSupplyDef>
+    <defName>PhobosSubmarines_Supply_OuterPanel</defName>
+    <label>outer hull panel</label>
+    <roles>
+      <li>OuterHullPanel</li>
+    </roles>
+    <item>PhobosSubmarines_OuterPanel</item>
+  </Phobos.Framework.Bills.PhobosRoleSupplyDef>
+
+  <Phobos.Framework.Bills.PhobosRoleSupplyDef>
+    <defName>PhobosSubmarines_Supply_SailSection</defName>
+    <label>sail section</label>
+    <roles>
+      <li>SailSection</li>
+    </roles>
+    <item>PhobosSubmarines_SailSection</item>
+  </Phobos.Framework.Bills.PhobosRoleSupplyDef>
+
+  <Phobos.Framework.Bills.PhobosRoleSupplyDef>
+    <defName>PhobosSubmarines_Supply_TubeSection</defName>
+    <label>launch tube section</label>
+    <roles>
+      <li>LaunchTubeSection</li>
+    </roles>
+    <item>PhobosSubmarines_TubeSection</item>
+  </Phobos.Framework.Bills.PhobosRoleSupplyDef>
+
+  <Phobos.Framework.Bills.PhobosRoleSupplyDef>
+    <defName>PhobosSubmarines_Supply_DoorSet</defName>
+    <label>bulkhead and door set</label>
+    <roles>
+      <li>BulkheadDoorSet</li>
+    </roles>
+    <item>PhobosSubmarines_DoorSet</item>
+  </Phobos.Framework.Bills.PhobosRoleSupplyDef>
+
+  <Phobos.Framework.Bills.PhobosRoleSupplyDef>
+    <defName>PhobosSubmarines_Supply_ShaftSet</defName>
+    <label>shaft and propeller set</label>
+    <roles>
+      <li>ShaftAndPropeller</li>
+    </roles>
+    <item>PhobosSubmarines_ShaftSet</item>
+  </Phobos.Framework.Bills.PhobosRoleSupplyDef>
+
+  <Phobos.Framework.Bills.PhobosRoleSupplyDef>
+    <defName>PhobosSubmarines_Supply_StationConsole</defName>
+    <label>station console</label>
+    <roles>
+      <li>StationConsole</li>
+    </roles>
+    <item>PhobosSubmarines_StationConsole</item>
+  </Phobos.Framework.Bills.PhobosRoleSupplyDef>
+
+  <Phobos.Framework.Bills.PhobosRoleSupplyDef>
+    <defName>PhobosSubmarines_Supply_SwitchboardSet</defName>
+    <label>submarine switchboard</label>
+    <roles>
+      <li>HullSwitchboard</li>
+    </roles>
+    <item>PhobosSubmarines_SwitchboardSet</item>
+  </Phobos.Framework.Bills.PhobosRoleSupplyDef>
+
+  <Phobos.Framework.Bills.PhobosRoleSupplyDef>
+    <defName>PhobosSubmarines_Supply_BallastPump</defName>
+    <label>ballast pump</label>
+    <roles>
+      <li>BallastPump</li>
+    </roles>
+    <item>PhobosSubmarines_BallastPump</item>
+  </Phobos.Framework.Bills.PhobosRoleSupplyDef>
+
+  <Phobos.Framework.Bills.PhobosRoleSupplyDef>
+    <defName>PhobosSubmarines_Supply_BatteryCell</defName>
+    <label>submarine battery cell</label>
+    <roles>
+      <li>HullBatteryCell</li>
+    </roles>
+    <item>PhobosSubmarines_BatteryCell</item>
+  </Phobos.Framework.Bills.PhobosRoleSupplyDef>
+
+  <Phobos.Framework.Bills.PhobosRoleSupplyDef>
+    <defName>PhobosSubmarines_Supply_MastSet</defName>
+    <label>submarine mast</label>
+    <roles>
+      <li>HullMast</li>
+    </roles>
+    <item>PhobosSubmarines_MastSet</item>
+  </Phobos.Framework.Bills.PhobosRoleSupplyDef>
+
+  <!-- Her stages' goods, by role (YD11), over each stage's shell in HerStages.xml and Her.xml. Her fifth stage is the first of her own, worked round her vehicle.
+       Counts [A]: eighteen sections (two hulls of nine), eight launch tubes and seven stations, as her plan has them. -->
+
+  <Phobos.Framework.Bills.PhobosStageBillDef>
+    <defName>PhobosSubmarines_Bill_HerStageOne</defName>
+    <label>strategic submarine: laying down</label>
+    <target>PhobosSubmarines_HerFrame</target>
+    <stage>1</stage>
+    <parts>
+      <KeelBlock>6</KeelBlock>
+      <PressureHullSection>2</PressureHullSection>
+    </parts>
+  </Phobos.Framework.Bills.PhobosStageBillDef>
+
+  <Phobos.Framework.Bills.PhobosStageBillDef>
+    <defName>PhobosSubmarines_Bill_HerStageTwo</defName>
+    <label>strategic submarine: her pressure hulls</label>
+    <target>PhobosSubmarines_HerFrame</target>
+    <stage>2</stage>
+    <parts>
+      <PressureHullSection>16</PressureHullSection>
+      <BulkheadRing>8</BulkheadRing>
+    </parts>
+  </Phobos.Framework.Bills.PhobosStageBillDef>
+
+  <Phobos.Framework.Bills.PhobosStageBillDef>
+    <defName>PhobosSubmarines_Bill_HerStageThree</defName>
+    <label>strategic submarine: outer hull, sail and tubes</label>
+    <target>PhobosSubmarines_HerFrame</target>
+    <stage>3</stage>
+    <parts>
+      <OuterHullPanel>20</OuterHullPanel>
+      <SailSection>4</SailSection>
+      <LaunchTubeSection>8</LaunchTubeSection>
+    </parts>
+  </Phobos.Framework.Bills.PhobosStageBillDef>
+
+  <Phobos.Framework.Bills.PhobosStageBillDef>
+    <defName>PhobosSubmarines_Bill_HerStageFour</defName>
+    <label>strategic submarine: her fixed pieces</label>
+    <target>PhobosSubmarines_HerFrame</target>
+    <stage>4</stage>
+    <parts>
+      <BulkheadDoorSet>6</BulkheadDoorSet>
+      <StationConsole>7</StationConsole>
+      <HullSwitchboard>1</HullSwitchboard>
+    </parts>
+  </Phobos.Framework.Bills.PhobosStageBillDef>
+
+  <Phobos.Framework.Bills.PhobosStageBillDef>
+    <defName>PhobosSubmarines_Bill_HerStageFive</defName>
+    <label>strategic submarine: her machinery</label>
+    <target>PhobosSubmarines_StrategicSubmarine</target>
+    <stage>1</stage>
+    <parts>
+      <ElectricMotor>4</ElectricMotor>
+      <ShaftAndPropeller>2</ShaftAndPropeller>
+      <BallastPump>4</BallastPump>
+      <HullBatteryCell>20</HullBatteryCell>
+      <HullMast>3</HullMast>
+    </parts>
+  </Phobos.Framework.Bills.PhobosStageBillDef>
+</Defs>

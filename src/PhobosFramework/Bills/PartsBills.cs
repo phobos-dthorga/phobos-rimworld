@@ -186,9 +186,9 @@ public static class PartsBills
         text.Append("; parts for building: ").Append(OthersAllowed ? "other mods' where installed" : "always our own").Append('.');
         foreach (PhobosBillDef bill in DefDatabase<PhobosBillDef>.AllDefsListForReading)
         {
-            text.Append("\n\n").Append(bill.target?.LabelCap.ToString() ?? bill.defName).Append(" (").Append(bill.defName);
+            text.Append("\n\n").Append(bill.Title).Append(" (").Append(bill.defName);
             if (!double.IsNaN(bill.Size)) text.Append(", size ").Append(bill.Size.ToString("0.#"));
-            text.Append("): ").Append(Describe(bill.target?.costList));
+            text.Append("): ").Append(Describe(bill.Cost));
             foreach (BillRow row in bill.rows) text.Append("\n  ").Append(Describe(row));
             bill.AppendToReport(text);
         }

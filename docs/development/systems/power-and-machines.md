@@ -112,8 +112,8 @@ fittings](upgrades-and-fittings.md#parts-the-parts-bench-and-parts-bills).
   finished. When the project still has unfinished prerequisites, its progress is filled instead of finishing it, because the
   game's finish would give those prerequisites away too.
 - **Set-aside tabs** (`ResearchSetAsideExtension`): a tab set aside is out of view for a colony that has put no research into it
-  and in view, as before, for one that has. Outside a game it stays in view. Nothing is removed. The submarines' tab is the one
-  set aside today; the windows are patched in the vehicle systems (the game's and Nice Research Tab's).
+  and in view, as before, for one that has. Outside a game it stays in view. Nothing is removed. The Fathom's, **D'thorga: Seabed**, is the one
+  set aside today (it was D'thorga: Submarines until D'thorga Vehicles 0.180.0, which gave that name to the dry docks' and the strategic submarine's tab); the windows are patched in the vehicle systems (the game's and Nice Research Tab's).
 
 ### Pipes and conduits beneath our things
 

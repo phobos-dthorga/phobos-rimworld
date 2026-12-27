@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.566.0] - 2026-12-28 - Draft
+
+Where the submarines' new research falls in joint research (toward slice sub-yd-s4; docs/development/strategic-submarine-yard.md, YD15; the owner's card yd-research-field). No setting is added,
+removed or given a new default.
+
+### Added
+
+- **Dry docks and pressure hulls can be researched together with towns**, among their work on making things, and the strategic submarine's plan among their work on arms. Towns that share in it learn
+  what you are planning.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.565.1] - 2026-12-28 - Draft
 
 The radars' part of D'thorga Framework 0.931.0 (docs/development/vehicle-f35b-signature-sensors.md, "How she is seen, as built"; test row 3239). Needs that version of the Framework. No

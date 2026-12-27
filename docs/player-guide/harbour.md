@@ -63,13 +63,13 @@ would suit **each of your boats on this map**.
 **A basin at the shore that the sea is let into and pumped out of**, so a boat can sail in, settle on the floor while the water is pumped
 out, and be worked on out of the water. Any boat may use it.
 
-**Building it, in four stages:**
+**Research dry docks first**, on the **D'thorga: Submarines** tab (after Stonecutting, Machining and Electricity). **Building it, in four stages:**
 
 1. **Dig the basin** (**dug dock basin**) where the ground can be dug: soil, sand, gravel. No materials; many people can dig at once, a cell each.
-2. **Lay the dock floor** over the basin, and only there (Stonecutting; a little steel a cell).
-3. **Set the dry dock gate** on the floor at the seaward end, facing the water (Machining). Every cell just beyond it must be water, or it
+2. **Lay the dock floor** over the basin, and only there (a little steel a cell).
+3. **Set the dry dock gate** on the floor at the seaward end, facing the water. Every cell just beyond it must be water, or it
    cannot be placed. The dock is the gate's width, **11 cells**, and runs **49 cells** back from its seaward edge, its own two rows included.
-4. **Fit the dock pumps** to the gate, from its Upgrades window (Electricity).
+4. **Fit the dock pumps** to the gate, from its Upgrades window.
 
 - **Walls**: wall both sides of the basin and across its head with any wall, rock or anything built solid; a door counts as watertight.
 - **Placing or selecting the gate draws the dock**: the basin in **blue**, its walls **green** where they hold and **red** where one is

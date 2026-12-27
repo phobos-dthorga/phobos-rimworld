@@ -55,6 +55,9 @@
       <Beauty>-2</Beauty>
     </statBases>
     <constructEffect>ConstructDirt</constructEffect>
+    <researchPrerequisites>
+      <li>PhobosResearch_DryDocks</li>
+    </researchPrerequisites>
     <designationCategory>PhobosVehicles_MotorPool</designationCategory>
     <uiOrder>150</uiOrder>
     <canEverTerraform>false</canEverTerraform>
@@ -82,7 +85,7 @@
       <Steel>1</Steel>
     </costList>
     <researchPrerequisites>
-      <li>Stonecutting</li>
+      <li>PhobosResearch_DryDocks</li>
     </researchPrerequisites>
     <designationCategory>PhobosVehicles_MotorPool</designationCategory>
     <uiOrder>151</uiOrder>
@@ -136,7 +139,7 @@
     </statBases>
     <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
     <researchPrerequisites>
-      <li>Machining</li>
+      <li>PhobosResearch_DryDocks</li>
     </researchPrerequisites>
     <designationCategory>PhobosVehicles_MotorPool</designationCategory>
     <uiOrder>152</uiOrder>

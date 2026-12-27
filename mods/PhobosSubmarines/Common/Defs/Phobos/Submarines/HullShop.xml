@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The hull shop (D'thorga Submarines 0.30.0; docs/development/strategic-submarine-yard.md, YD12): a large bench for the heavy makings of a hull, at a dock's
+    head or anywhere under a roof. Its bills are long, and a crew shares each: one colonist at the bill and up to three beside it (D'thorga Framework's crew
+    at a bill, by the many-hands rule for a thing this size). General Dynamics Electric Boat's Quonset Point makes a submarine's hull sections in a shop of
+    its own and sends them to the yard to be joined; this is that work on a colony's scale (the yard record's sources).
+
+    Every figure here is authored [A]. Its picture is the game's own fabrication bench, by path, until its own is made
+    (assets/phobos-submarines/requests/hull-parts-paid.json); config/art-audit.json says so.
+  -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosSubmarines_HullShop</defName>
+    <techLevel>Industrial</techLevel>
+    <label>hull shop</label>
+    <description>Plate rolls, a frame jig and heavy welding gear on one long bed. It makes the great pieces of a hull: keel blocks, pressure hull sections, bulkhead rings, outer panels, sail and tube sections, door sets and shafts. Each is a long job, and up to four people can share it.\n\nIt is loud. Put it near the dock, so that the sections have less far to go.</description>
+    <thingClass>Phobos.Framework.Buildings.Building_PhobosWorkTable</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Production/FabricationBench</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(9,5.2)</drawSize>
+    </graphicData>
+    <size>(7,3)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.7</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <tickerType>Rare</tickerType>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-2)</interactionCellOffset>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>PhobosVehicles_MotorPool</designationCategory>
+    <uiOrder>153</uiOrder>
+    <researchPrerequisites>
+      <li>PhobosResearch_DryDocks</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <WorkToBuild>9000</WorkToBuild>
+      <Mass>900</Mass>
+      <Flammability>0.4</Flammability>
+      <Beauty>-10</Beauty>
+      <Cleanliness>-4</Cleanliness>
+      <WorkTableWorkSpeedFactor>1</WorkTableWorkSpeedFactor>
+    </statBases>
+    <!-- Its shell; its two motors and two rams come by its parts bill, below. -->
+    <costList>
+      <Steel>350</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+    <building>
+      <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+      <buildingTags>
+        <li>Production</li>
+      </buildingTags>
+    </building>
+    <constructEffect>ConstructMetal</constructEffect>
+    <placeWorkers>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>3000</basePowerConsumption>
+        <shortCircuitInRain>true</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="Phobos.Framework.Buildings.CompProperties_PhobosBillCrew" />
+      <!-- Hammer and grinder on plate, up close [gen: about 95 dB(A)]. -->
+      <li Class="Phobos.Framework.Sounds.CompProperties_PhobosLoud">
+        <decibels>95</decibels>
+      </li>
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosMachine">
+        <costKind>hull shop</costKind>
+        <systems>
+          <li>PhobosSubmarines_HullShopRolls</li>
+        </systems>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <Phobos.Framework.Bills.PhobosBillDef>
+    <defName>PhobosSubmarines_Bill_HullShop</defName>
+    <label>hull shop</label>
+    <target>PhobosSubmarines_HullShop</target>
+    <parts>
+      <ElectricMotor>2</ElectricMotor>
+      <Actuator>2</Actuator>
+    </parts>
+  </Phobos.Framework.Bills.PhobosBillDef>
+
+  <!--
+    Its rolls and welding gear, on D'thorga Framework's shared machine model as the rotary press's rollers are. Figures authored [A]: 0.6% an hour of work, so
+    worn after 100 hours at the plates and bare after 150, two or three services over a whole submarine.
+  -->
+  <Phobos.Framework.Machines.PhobosBuildingSystemDef>
+    <defName>PhobosSubmarines_HullShopRolls</defName>
+    <label>plate rolls</label>
+    <quantities>
+      <li>
+        <name>hullShopRollWear</name>
+        <wears>Rises</wears>
+        <label>roll wear</label>
+        <description>How far the plate rolls and the welding gear are worn. They wear only while the shop is worked; worn, each piece takes longer to bring true, and a builder grinds and resets them.</description>
+        <unit>Fraction</unit>
+        <startsAt>Empty</startsAt>
+        <stages>
+          <li>
+            <from>0.6</from>
+            <to>0.9</to>
+            <label>worn</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.Framework.Machines.Effect_WorkSpeed"><factor>0.8</factor></li>
+            </effects>
+          </li>
+          <li>
+            <from>0.9</from>
+            <label>out of true</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.Framework.Machines.Effect_WorkSpeed"><factor>0.5</factor></li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+    </quantities>
+    <flows>
+      <li>
+        <name>working</name>
+        <quantity>hullShopRollWear</quantity>
+        <kind>Into</kind>
+        <factor>0.006</factor>
+        <inputs>
+          <li Class="Phobos.Framework.Machines.Input_Worked" />
+        </inputs>
+      </li>
+    </flows>
+    <services>
+      <li>
+        <quantity>hullShopRollWear</quantity>
+        <above>0.6</above>
+        <value>0</value>
+        <label>grind and reset the plate rolls</label>
+        <work>2000</work>
+        <constructionSkill>6</constructionSkill>
+        <costList><Steel>25</Steel><ComponentIndustrial>1</ComponentIndustrial></costList>
+      </li>
+    </services>
+  </Phobos.Framework.Machines.PhobosBuildingSystemDef>
+
+  <WorkGiverDef>
+    <defName>PhobosSubmarines_DoBillsHullShop</defName>
+    <label>make hull parts at a hull shop</label>
+    <giverClass>WorkGiver_DoBill</giverClass>
+    <workType>Smithing</workType>
+    <priorityInType>74</priorityInType>
+    <fixedBillGiverDefs>
+      <li>PhobosSubmarines_HullShop</li>
+    </fixedBillGiverDefs>
+    <verb>work at</verb>
+    <gerund>working at</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+</Defs>

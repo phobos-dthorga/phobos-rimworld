@@ -1420,6 +1420,24 @@
       "rows": [
         "SB67",
         "YD11-YD16"
+      ],
+      "built": [
+        {
+          "mod": "D'thorga Framework",
+          "version": "0.934.0"
+        },
+        {
+          "mod": "D'thorga Submarines",
+          "version": "0.30.0"
+        },
+        {
+          "mod": "D'thorga Vehicles",
+          "version": "0.180.0"
+        },
+        {
+          "mod": "D'thorga Signals and Society",
+          "version": "0.566.0"
+        }
       ]
     },
     {

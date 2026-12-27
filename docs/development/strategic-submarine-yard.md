@@ -6,13 +6,13 @@ slice](#the-first-slice-the-dry-dock-18-dec-2026)), **and her build in stages** 
 stage 4** (YD6: Framework 0.782.0, D'thorga Submarines 0.7.0; [as built](#as-built-she-becomes-a-vehicle-yd6-18-dec-2026)), **her own
 vehicle since D'thorga Submarines 0.8.0** ([her hull](strategic-submarine-hull.md#as-built-her-own-vehicle-19-dec-2026)). **Her machinery is worked round her in the dock, the dock holds its flooding until it stands, and she has sea trials
 before she is in commission** (YD5's stage 5 and YD9: Framework 0.933.0, D'thorga Submarines 0.29.0;
-[as built](#as-built-her-machinery-and-her-trials-yd5-and-yd9-28-dec-2026)). She is laid down by a dev button until she has her research (YD14); **the
+[as built](#as-built-her-machinery-and-her-trials-yd5-and-yd9-28-dec-2026)). **She is laid down by a button, after her research, and built from parts of her own** (YD11 to
+YD16: Framework 0.934.0, D'thorga Submarines 0.30.0, D'thorga Vehicles 0.180.0; [as built](#as-built-her-parts-and-her-research-yd11-to-yd16-28-dec-2026)). **The
 rest is designed, not yet built**. The owner answered the second slice's five cards on 18 Dec 2026, all as the agent leaned. It is Part L (SB66 to SB72) of [the strategic submarine](strategic-submarine.md),
 which the owner opened for building toward feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as
 feature-complete as soon as possible"). Rows YD1 to YD34. **The owner answered all eleven cards on 17 Dec 2026** ([the cards](#the-cards)):
 ten as the agent leaned, and one against it: **her hull sections are also sold by towns with a shipyard hall** (YD25). The rows below
-carry the answers; the build may now begin. This is what makes her buildable and playable in an ordinary colony: today
-she exists only as a measuring hull on no build menu (D'thorga Submarines 0.1.0, [her hull](strategic-submarine-hull.md#the-measuring-hull)).
+carry the answers. This is what makes her buildable and playable in an ordinary colony.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today (the
 game's 1.7 build and Vehicle Framework from the decompiles in `.local/`, read with `scripts/query-code.py` and `scripts/query-defs.py`, or
@@ -25,7 +25,7 @@ upkeep), who sells what, what building her does to a region, tools, and a contra
 
 ## Read this first
 
-- **Only the dry dock is built, and no figure is measured.** Every work figure and size here is authored [A]; the real yards' figures are
+- **No figure here is measured.** Every work figure and size here is authored [A]; the real yards' figures are
   there for scale, never copied.
 - **Vehicle Framework builds a vehicle in one go** [C]: a vehicle's build Def (`VehicleBuildDef`, a ThingDef with `thingToSpawn`) is one
   frame with one cost and one work figure, and the vehicle appears when it is done. **A build in stages is ours**, in D'thorga
@@ -327,6 +327,38 @@ of steel.
 | YD14 | **Her research** [A] | Three steps on the Submarines tab: **Dry docks** (the dock, the hull shop, docking any boat), **Pressure hulls** (her sections), **Strategic submarine** (her plan, her stages). They follow the research her tubes and silos already need (Part H) and the game's own industrial steps [A: which ones, chosen when built] | **Lets** the yard come before the boat, as it did at Sevmash [S]. **Noticed by** the research tab | None |
 | YD15 | **Her research's field** [O, card `yd-research-field`: "Dock and hull shop in making, her plan in arms"] | In [joint research](radio-data-links.md) (DL63), projects fall in a field by what they unlock; the dock and hull shop fall in **making**, her plan in **arms** by its tubes; no new field. Towns that share research then learn of it (SB52) | **Changes** what neighbours know before she is launched. **Noticed by** the towns that share the field | None |
 | YD16 | **Her tech level** [A] | Industrial, the game's level for her real decade (the 1970s and 1980s), as her trade rows' `requireTech` reads it | **Lets** tribal traders never carry her goods. **Noticed by** the trade stock check | None |
+
+### As built: her parts and her research (YD11 to YD16, 28 Dec 2026)
+
+**Built** in Framework 0.934.0 (the stage bill and the gate's button), D'thorga Vehicles 0.180.0 (dry docks' research) and D'thorga Submarines 0.30.0 (the hull shop, the parts,
+her research). Every figure is authored [A].
+
+- **Her bill is one per stage** (YD11): `PhobosStageBillDef`, a parts bill with a stage, on the frame's four stages and the vehicle's fifth. The shell of each stage stays plain
+  steel, plasteel or components. Her motors are the parts bench's electric motors, so another mod's may stand in.
+
+| Stage | Parts | Shell |
+| --- | --- | --- |
+| 1 | 6 keel block sets, 2 pressure hull sections | in `HerStages.xml` |
+| 2 | 16 pressure hull sections, 8 bulkhead rings | the same |
+| 3 | 20 outer hull panels, 4 sail sections, 8 launch tube sections | the same |
+| 4 | 6 bulkhead and door sets, 7 station consoles, 1 switchboard | the same |
+| 5 | 4 electric motors, 2 shaft and propeller sets, 4 ballast pumps, 20 battery cells, 3 masts | in `Her.xml` |
+
+- **All her parts together** [sum]: 122.6 days of one person's work at the benches (the table above asked for about 120), 9,480 steel, 240 wood, 940 plasteel, 249 components and 200
+  chemfuel, besides the shells.
+- **The hull shop** (YD12) is 7 by 3 cells, 3,000 W, on the Motor pool menu. Four people share a bill (`CompProperties_PhobosBillCrew`, the many-hands rule's size for it), and its rolls
+  wear as the rotary press's do. It makes eight goods; the vehicle parts bench makes the five that are wired or fitted.
+- **One person carries one section** (YD13's open question, read in the game's code [C]): the game carries by the room a thing takes, not its weight
+  (`Pawn_CarryTracker.MaxStackSpaceEver`), so a 130 kg section goes in one trip. Its weight counts in caravans and vehicles.
+- **Three projects** (YD14) on the tab **D'thorga: Submarines**: **dry docks** (2,000; Stonecutting, Machining, Electricity; D'thorga Vehicles', given free once to a colony that is older),
+  **pressure hulls** (4,000; and Fabrication, at a hi-tech bench) and **strategic submarine** (6,000 with a multi-analyser; and vehicle parts, batteries and the satellite
+  missile, whose tubes hers follow [A]). The Fathom's own projects moved to a tab of their own, **D'thorga: Seabed**, which stays set aside.
+- **Their fields** (YD15; Signals and Society 0.566.0): dry docks and pressure hulls in making, her plan in arms, as the owner answered. A **strategic weapons** field has come since; whether her plan belongs
+  there is the card `yd-plan-field`.
+- **She is laid down from the gate** [A]: **Lay down: strategic submarine**, greyed with its reason (research, the dock not drained or not fit, no room). It costs nothing, and its tooltip lists every
+  stage. The dev button stays for tests.
+- **None of the thirteen is in any trader's hold** (YD25): each has a `nobody` row until the shipyard hall.
+- **Pictures**: borrowed ones until the owner has run and picked `assets/phobos-submarines/requests/hull-parts-paid.json` (two sheets and the hull shop).
 
 ## Part three: keeping her (SB68; YD17 to YD23)
 

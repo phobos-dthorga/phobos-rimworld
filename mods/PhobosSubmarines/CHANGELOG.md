@@ -4,6 +4,27 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.30.0] - 2026-12-28 - Draft
+
+The strategic submarine can be built in an ordinary colony: her research, her hull shop and her own parts (slice sub-yd-s4; docs/development/strategic-submarine-yard.md, YD11 to YD16; the owner's
+card yd-research-field). With D'thorga Framework 0.934.0 and D'thorga Vehicles 0.180.0. Every cost, weight, work figure and word is agent-authored. The new pieces borrow pictures until the
+owner has picked their own. No setting is new or changed.
+
+### Added
+
+- **You can build the strategic submarine yourself.** Research dry docks, pressure hulls and her own plan, then press Lay down on the dock's gate. It is about a season's work for ten people,
+  half of it at the benches.
+- **The hull shop**, a long bench for the great pieces of a hull. Up to four people share each bill. It needs 3,000 W, is loud, and its plate rolls want grinding now and then.
+- **Thirteen parts of her own**, from keel blocks and hull sections to her masts. One person can carry any of them to the dock.
+
+### Changed
+
+- **Her stages ask for made parts now**, with a little plain steel and plasteel beside them, instead of raw materials alone.
+
+### Save compatibility
+
+- Safe to update. A frame on the blocks keeps what was brought, and its stages ask for parts from now on. A finished submarine is untouched.
+
 ## [0.29.0] - 2026-12-28 - Draft
 
 Her fifth stage and her sea trials (slice sub-yd-s3.2 and slice sub-yd-s3.3; docs/development/strategic-submarine-yard.md, YD5 and YD9; the owner's cards yd-flood-before-machinery and yd-trials).

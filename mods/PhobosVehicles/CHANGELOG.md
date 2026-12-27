@@ -4,6 +4,24 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.180.0] - 2026-12-28 - Draft
+
+Needs D'thorga Framework 0.934.0. The dry dock has research of its own (slice sub-yd-s4; docs/development/strategic-submarine-yard.md, YD14; the owner's card yd-research-field). What it
+costs and the words are agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **Dry docks are researched on a tab of their own, D'thorga: Submarines.** It costs 2,000 after Stonecutting, Machining and Electricity, and the basin, the floor, the gate and the pumps
+  all wait for it. **A colony from before this version is given it free, once.**
+
+### Changed
+
+- **The Fathom seabed crawler's research moved to a tab called D'thorga: Seabed.** It stays out of view in a colony that never began it, as before. Nothing researched is lost.
+
+### Save compatibility
+
+- Safe to update mid-game. A dock already built works as before.
+
 ## [0.179.0] - 2026-12-28 - Draft
 
 The V-22 Osprey and the C-27J Spartan each have a sale, for trying out buying an aircraft whole: part of slice f35-s2.2 (test rows 3226 to 3228; the Framework's half is D'thorga

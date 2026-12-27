@@ -34,9 +34,10 @@ public enum HullStanding
 }
 
 /// <summary>The stages of a hull's build that are worked round her once she is a vehicle, and what her sea trials ask. Every figure is authored [A].</summary>
-public class CompProperties_PhobosHullYard : VehicleCompProperties
+public class CompProperties_PhobosHullYard : VehicleCompProperties, IPhobosStages
 {
     public List<PhobosMapStage> stages = new();
+    IReadOnlyList<PhobosMapStage> IPhobosStages.BuildStages => stages;
     /// <summary>How many stages stood before these, on her frame: for the player's count.</summary>
     public int stagesBefore;
     /// <summary>One builder for each this many cells of her length, and never more than <see cref="mostHands"/> at once (YD7).</summary>

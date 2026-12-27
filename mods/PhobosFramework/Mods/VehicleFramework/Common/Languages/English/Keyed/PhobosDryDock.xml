@@ -12,6 +12,17 @@
   <PhobosDryDock_AlreadyFlooding>The dock is already filling.</PhobosDryDock_AlreadyFlooding>
   <PhobosDryDock_AlreadyDraining>The dock is already being pumped out.</PhobosDryDock_AlreadyDraining>
 
+  <!-- Laying a hull down (YD14) -->
+  <PhobosDryDock_LayDownGizmo>Lay down: {HULL}</PhobosDryDock_LayDownGizmo>
+  <PhobosDryDock_LayDownGizmoDesc>Lay down a {HULL} in this dry dock. It costs nothing yet: builders bring each stage's goods and work on it in turn, and the frame can be taken down again.</PhobosDryDock_LayDownGizmoDesc>
+  <PhobosDryDock_LayDownStage>{NUMBER}. {STAGE}: {GOODS}; about {DAYS} days of one builder's work.</PhobosDryDock_LayDownStage>
+  <PhobosDryDock_LayNeedsResearch>Needs research: {RESEARCH}.</PhobosDryDock_LayNeedsResearch>
+  <PhobosDryDock_LayWater>The dock holds water: drain it first.</PhobosDryDock_LayWater>
+  <PhobosDryDock_LayTooBig>This dock is too small for a {HULL}.</PhobosDryDock_LayTooBig>
+  <PhobosDryDock_LayFloor>Part of the basin where the hull would lie has no dock floor yet.</PhobosDryDock_LayFloor>
+  <PhobosDryDock_LayBlocked>{THING} is in the way.</PhobosDryDock_LayBlocked>
+  <PhobosDryDock_LaidDown>{HULL}: laid down on the dock floor. For the first stage, builders need {GOODS}.</PhobosDryDock_LaidDown>
+
   <!-- Why it will not flood or drain -->
   <PhobosDryDock_Broken>The gate is badly damaged and would not hold the sea: repair it first.</PhobosDryDock_Broken>
   <PhobosDryDock_NoPumps>The gate has no pumps fitted yet.</PhobosDryDock_NoPumps>

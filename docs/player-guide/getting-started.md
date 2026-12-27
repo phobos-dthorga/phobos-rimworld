@@ -203,9 +203,9 @@ A home's power can be sent across the world map, to other homes of yours, far ra
 
 ## Research
 
-Our research projects sit on their own **D'thorga** tab in the research window, and the Fathom seabed crawler's on **D'thorga: Submarines**,
-which is set aside for now with her and shows only in a colony that has already researched some of it ([submarines](submarines.md)). An
-existing colony that had already researched what one of our projects replaced gets that project free, once, when it loads.
+Our research projects sit on their own **D'thorga** tab in the research window. Dry docks and the strategic submarine are on
+**D'thorga: Submarines**. The Fathom seabed crawler's are on **D'thorga: Seabed**, which is set aside for now with her and shows only in a
+colony that has already researched some of it ([submarines](submarines.md)). An existing colony that had already researched what one of our projects replaced gets that project free, once, when it loads.
 
 <!-- generated: table research -->
 <!-- Filled from the files by `python scripts/doc-tables.py --write`: the After column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
@@ -220,6 +220,7 @@ existing colony that had already researched what one of our projects replaced ge
 | Turbine engines | Fabrication, Vehicle parts | The gas turbine assembly and the turbine blade set it is built around, the reduction gearbox and the hot-section kit |
 | Tipper hauler, bulk tanker, generator truck, drill rig, survey truck | Vehicle parts, Electricity, Vehicle electrics, Deep drilling, Ground-penetrating scanner; Vehicle parts and one of the others, by vehicle | Each working vehicle ([working vehicles](working-vehicles.md)) |
 | Submersible hull and its branch | Vehicle parts, Battery | The Fathom seabed crawler and its upgrades ([submarines](submarines.md)) |
+| Dry docks, pressure hulls, strategic submarine | Stonecutting, Machining, Electricity, Fabrication, Vehicle parts, Battery, Anti-satellite missile; in that order | The dry dock and the hull shop, then a hull's sections, then the great missile boat ([the strategic submarine](strategic-submarine.md#building-her)) |
 | Clinical equipment, respiratory care, burn care, anaesthesia, bronchodilators, piped oxygen | Medicine production, Hospital bed, Vitals monitor, Drug production, Oxygen network | D'thorga Medical's equipment ([medical](medical.md#equipment)) |
 | Lime burning, nitrogen fixing, works refinement | Stonecutting, Microelectronics; in that order | The lime kiln, then the fertiliser works and its gas pipes, then its finer upgrades ([chemistry](chemistry.md)) |
 | Local radio | Microelectronics | Radios, the base station and antennas ([radio](radio.md)) |

@@ -64,7 +64,7 @@ world map**, or from a home's **Launch** tab on the world map.
 - **The weather can hold a satellite's launch**: lightning over the map, a flashstorm's too, and for 30 minutes after it; wind over 30 knots; or a hard frost.
 - **Strike and interceptor silos are there too** (from Radio 0.539.0). An interceptor silo's tile names the radar it fires on, and says **no
   radar** when nothing watches your sky. It fires by itself, so there is nothing to plan.
-- **Boat**: a page for [a boat with launch tubes](submarines.md#her-page-in-launch-control), while you have one.
+- **Boat**: a page for [a boat with launch tubes](strategic-submarine.md#her-page-in-launch-control), while you have one.
 - **The Launch tab** on the world map lists a home's pads, or a boat's tubes, with their worst light and the time to the next launch. A satellite's tab gives
   its battery and about how many days until it wears out.
 
@@ -112,7 +112,7 @@ On the world map, choose **Plan a launch** in launch control (on a colony's map,
 
 ### Planning a strike
 
-With a [strike silo](radar.md#silos-our-own-missile-and-a-missile-defence) or a [boat with launch tubes](submarines.md#her-tubes), the first step offers **Satellite** or **Strike**.
+With a [strike silo](radar.md#silos-our-own-missile-and-a-missile-defence) or a [boat with launch tubes](strategic-submarine.md#her-tubes), the first step offers **Satellite** or **Strike**.
 
 1. **What for**: choose **Strike**.
 2. **What**: the missile, with how far it reaches and how many are loaded, and which silo or boat it goes from. From a boat, also how many
@@ -126,7 +126,7 @@ With a [strike silo](radar.md#silos-our-own-missile-and-a-missile-defence) or a 
 - **It waits for them for as long as you set**, at least 2 hours. After that it waits for the same time the next day.
 - **Stand down** at the silo stops it and keeps the plan. Click the plan on the timeline to change or remove it.
 - **If the target makes peace with you first**, the strike waits until you press **Strike anyway**.
-- **From a submarine**, people aboard turn the keys, and decoys leave ahead of the missiles. [Her page](submarines.md#her-page-in-launch-control)
+- **From a submarine**, people aboard turn the keys, and decoys leave ahead of the missiles. [Her page](strategic-submarine.md#her-page-in-launch-control)
   has her patrol box and what leaves her next. Her own buttons still launch at once.
 
 **While a satellite is over two stations, they talk through it**, however far apart. That includes a convoy beyond every horizon, and [a call to a far town](radio-people.md#calling-other-factions). Satellites in sight of each other pass calls on.

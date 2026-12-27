@@ -12,7 +12,7 @@ ROOT = Path(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MODS = ROOT / 'mods'
 
 SUPPLY_TYPES = ('PhobosRoleSupplyDef', 'PhobosVehiclePartSupplyDef')
-BILL_TYPES = ('PhobosBillDef', 'PhobosVehicleBillDef')
+BILL_TYPES = ('PhobosBillDef', 'PhobosVehicleBillDef', 'PhobosStageBillDef')
 
 
 def _kind(tag, kinds):
@@ -109,7 +109,8 @@ class PartsBillsTest(unittest.TestCase):
     def test_no_two_bills_share_a_target(self):
         seen = {}
         for path, bill in self.shipped.bills:
-            target = (bill.findtext('target') or '').strip()
+            # A staged build has a bill for each of its stages (PhobosStageBillDef, Framework 0.934.0), so its target is the thing and the stage.
+            target = ((bill.findtext('target') or '').strip(), (bill.findtext('stage') or '').strip())
             self.assertNotIn(target, seen, '%s and %s both bill %s' % (self.where(path, bill), seen.get(target), target))
             seen[target] = self.where(path, bill)
 

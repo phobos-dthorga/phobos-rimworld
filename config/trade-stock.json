@@ -2818,6 +2818,45 @@
         "PhobosTrader_PartsTraderShip"
       ],
       "note": "by its trade tag DThorga_LabChemicals, as a boat's stores (the owner's answer to card sp-candle-source, 16 Dec 2026: \"Traders and D'thorga Chemistry\"; Submarines 0.3.0); our merchants by the same tag"
+    },
+    "PhobosSubmarines_KeelBlock": {
+      "nobody": "made at our own hull shop; only towns with a shipyard hall are to sell a hull's sections (the owner's card yd-sections-source, slice sub-yd-s6), never a trader's hold [A] (docs/development/strategic-submarine-yard.md, YD13 and YD25)"
+    },
+    "PhobosSubmarines_HullSection": {
+      "nobody": "made at our own hull shop; only towns with a shipyard hall are to sell a hull's sections (the owner's card yd-sections-source, slice sub-yd-s6), never a trader's hold [A] (docs/development/strategic-submarine-yard.md, YD13 and YD25)"
+    },
+    "PhobosSubmarines_BulkheadRing": {
+      "nobody": "made at our own hull shop; only towns with a shipyard hall are to sell a hull's sections (the owner's card yd-sections-source, slice sub-yd-s6), never a trader's hold [A] (docs/development/strategic-submarine-yard.md, YD13 and YD25)"
+    },
+    "PhobosSubmarines_OuterPanel": {
+      "nobody": "made at our own hull shop; only towns with a shipyard hall are to sell a hull's sections (the owner's card yd-sections-source, slice sub-yd-s6), never a trader's hold [A] (docs/development/strategic-submarine-yard.md, YD13 and YD25)"
+    },
+    "PhobosSubmarines_SailSection": {
+      "nobody": "made at our own hull shop; only towns with a shipyard hall are to sell a hull's sections (the owner's card yd-sections-source, slice sub-yd-s6), never a trader's hold [A] (docs/development/strategic-submarine-yard.md, YD13 and YD25)"
+    },
+    "PhobosSubmarines_TubeSection": {
+      "nobody": "made at our own hull shop; only towns with a shipyard hall are to sell a hull's sections (the owner's card yd-sections-source, slice sub-yd-s6), never a trader's hold [A] (docs/development/strategic-submarine-yard.md, YD13 and YD25)"
+    },
+    "PhobosSubmarines_DoorSet": {
+      "nobody": "made at our own hull shop; only towns with a shipyard hall are to sell a hull's sections (the owner's card yd-sections-source, slice sub-yd-s6), never a trader's hold [A] (docs/development/strategic-submarine-yard.md, YD13 and YD25)"
+    },
+    "PhobosSubmarines_ShaftSet": {
+      "nobody": "made at our own hull shop; only towns with a shipyard hall are to sell a hull's sections (the owner's card yd-sections-source, slice sub-yd-s6), never a trader's hold [A] (docs/development/strategic-submarine-yard.md, YD13 and YD25)"
+    },
+    "PhobosSubmarines_StationConsole": {
+      "nobody": "made at our own vehicle parts bench; only towns with a shipyard hall are to sell a hull's sections (the owner's card yd-sections-source, slice sub-yd-s6), never a trader's hold [A] (docs/development/strategic-submarine-yard.md, YD13 and YD25)"
+    },
+    "PhobosSubmarines_SwitchboardSet": {
+      "nobody": "made at our own vehicle parts bench; only towns with a shipyard hall are to sell a hull's sections (the owner's card yd-sections-source, slice sub-yd-s6), never a trader's hold [A] (docs/development/strategic-submarine-yard.md, YD13 and YD25)"
+    },
+    "PhobosSubmarines_BallastPump": {
+      "nobody": "made at our own vehicle parts bench; only towns with a shipyard hall are to sell a hull's sections (the owner's card yd-sections-source, slice sub-yd-s6), never a trader's hold [A] (docs/development/strategic-submarine-yard.md, YD13 and YD25)"
+    },
+    "PhobosSubmarines_BatteryCell": {
+      "nobody": "made at our own vehicle parts bench; only towns with a shipyard hall are to sell a hull's sections (the owner's card yd-sections-source, slice sub-yd-s6), never a trader's hold [A] (docs/development/strategic-submarine-yard.md, YD13 and YD25)"
+    },
+    "PhobosSubmarines_MastSet": {
+      "nobody": "made at our own vehicle parts bench; only towns with a shipyard hall are to sell a hull's sections (the owner's card yd-sections-source, slice sub-yd-s6), never a trader's hold [A] (docs/development/strategic-submarine-yard.md, YD13 and YD25)"
     }
   }
 }

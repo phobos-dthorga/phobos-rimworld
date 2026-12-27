@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The Submarines tab and its first project, dry docks (D'thorga Vehicles 0.180.0; docs/development/strategic-submarine-yard.md, YD14). The project is here, not in
+    D'thorga Submarines, because the dock is D'thorga Vehicles' own and takes any boat that fits it. D'thorga Submarines hangs her research from it.
+    The Seabed Crawler's projects moved to a tab of their own (SeabedCrawler/Research.xml), which stays set aside.
+  -->
+  <ResearchTabDef>
+    <defName>PhobosDthorgaSubmarines</defName>
+    <label>D'thorga: Submarines</label>
+    <generalTitle>D'thorga submarine research</generalTitle>
+    <generalDescription>Dry docks, and the great boats that are built in them and go under the water.</generalDescription>
+  </ResearchTabDef>
+
+  <ResearchProjectDef Abstract="True" Name="PhobosResearchSubmarineBase">
+    <tab>PhobosDthorgaSubmarines</tab>
+    <techLevel>Industrial</techLevel>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef ParentName="PhobosResearchSubmarineBase">
+    <defName>PhobosResearch_DryDocks</defName>
+    <label>dry docks</label>
+    <description>A basin at the shore with a gate that keeps out the sea. Flooded, it lets a boat sail in; pumped dry, it leaves her standing on its floor, where people can build a hull or work on one from below.</description>
+    <baseCost>2000</baseCost>
+    <researchViewX>0</researchViewX>
+    <researchViewY>1</researchViewY>
+    <prerequisites>
+      <li>Stonecutting</li>
+      <li>Machining</li>
+      <li>Electricity</li>
+    </prerequisites>
+    <modExtensions>
+      <!-- A colony from before this project had the dock with these three: it gets the project free, once. -->
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces>
+          <li>Stonecutting</li>
+          <li>Machining</li>
+          <li>Electricity</li>
+        </replaces>
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
+</Defs>

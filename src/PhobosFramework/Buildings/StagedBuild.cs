@@ -37,9 +37,10 @@ public class PhobosMapStage : SiteStage
 /// The stages of a building that is built in stages on a map (YD3, YD32), on the frame's ThingDef, whose thingClass is
 /// <see cref="Building_PhobosStagedBuild"/>. Every figure is authored [A].
 /// </summary>
-public class PhobosStagedBuildExtension : DefModExtension
+public class PhobosStagedBuildExtension : DefModExtension, IPhobosStages
 {
     public List<PhobosMapStage> stages = new();
+    IReadOnlyList<PhobosMapStage> IPhobosStages.BuildStages => stages;
     /// <summary>One builder for each this many cells of the frame's length (YD7) ...</summary>
     public int cellsPerHand = 4;
     /// <summary>... and never more than this many at once.</summary>

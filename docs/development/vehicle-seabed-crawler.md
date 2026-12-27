@@ -112,7 +112,7 @@ Built 10 Nov 2026 (Framework 0.65.0, Vehicles 0.29.0).
 
 **Ours would follow the same shape, written fresh** and never copied: a `DefModExtension` marking a project as field research, a saved slot in a `GameComponent` of ours, three small patches, and the vessel's research service calling `AddProgress`. This has its costs: the patches sit on the research window, where Vanilla Gravship Expanded already patches, so **the two must be checked together**. Ordinary research keeps going at home while a vessel works on its own project, which suits a boat away at sea.
 
-**The tab** (owner, 10 Nov 2026): our projects get their own, titled to match the main one for our vehicle mods. **That main tab is approved by the owner and being built by another session:** `PhobosDthorga`, labelled "D'thorga", in the Framework's always-loaded folder. Ours sits beside it as `PhobosDthorgaSubmarines`, labelled **"D'thorga: Submarines"** (owner, 10 Nov 2026). Project defNames take the prefix `PhobosResearch_`. **Every project keeps one prerequisite that always exists**: a project whose prerequisites all drop out through `MayRequire` opens at once, and `ResearchManager.FinishProject` finishes unfinished prerequisites too (`all.cs:379167`).
+**The tab** (called **D'thorga: Seabed** since D'thorga Vehicles 0.180.0, 28 Dec 2026) (owner, 10 Nov 2026): our projects get their own, titled to match the main one for our vehicle mods. **That main tab is approved by the owner and being built by another session:** `PhobosDthorga`, labelled "D'thorga", in the Framework's always-loaded folder. Ours sits beside it as `PhobosDthorgaSubmarines`, labelled **"D'thorga: Submarines"** (owner, 10 Nov 2026). Project defNames take the prefix `PhobosResearch_`. **Every project keeps one prerequisite that always exists**: a project whose prerequisites all drop out through `MayRequire` opens at once, and `ResearchManager.FinishProject` finishes unfinished prerequisites too (`all.cs:379167`).
 
 ### Aboard-only research as built
 
@@ -230,7 +230,7 @@ search radar for The Dead Man's Switch (AD8). Every other tie-in of ours is in t
 
 Short list, highest consequence first. On a map with deep water and dev mode on.
 
-1. Debug actions, "Vehicle systems: spawn a submersible", pick the Seabed Crawler and click deep water. Check the **D'thorga: Submarines** research tab shows three projects.
+1. Debug actions, "Vehicle systems: spawn a submersible", pick the Seabed Crawler and click deep water. Check the **D'thorga: Seabed** research tab shows three projects.
 2. Try the Upgrades tab without research: the wheels should refuse and name the project. With the research finished and two wheel sets on hand, fit the wheels.
 3. Dive, stop, and press **Settle on bottom**. The inspect line should say it is resting, an order to move should be refused, and **Lift off** should free it.
 4. Place a blueprint in shallow water and check it can be built there.

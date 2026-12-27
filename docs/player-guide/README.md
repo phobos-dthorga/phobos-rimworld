@@ -167,6 +167,7 @@ the same way; each mod's README lists its own.
 | [Truck armour](truck-armour.md) | D'thorga Vehicles | Kits, the gun ring, smoke dischargers and spall |
 | [The Osprey and the Spartan](osprey-and-spartan.md) | D'thorga Vehicles | Our two aircraft: flying over the map, the cabin, ropes, hoist, drops |
 | [Submarines](submarines.md) | D'thorga Vehicles and D'thorga Framework | Running a submarine: dive, hide, listen, ping, do research at sea |
+| [The strategic submarine](strategic-submarine.md) | D'thorga Submarines | Building the great missile boat in a dry dock, her sea trials, her tubes, and how she is found and lost |
 | [Medical](medical.md) | D'thorga Medical | Keeping burned, gassed or badly hurt colonists alive, triage and hospital equipment |
 | [Burns, smoke and gas](medical-fire-and-gas.md) | D'thorga Medical | Burn shock, carbon monoxide, starved fires, tox gas, acid, toxic control |
 | [Doctors who dose](medical-doses.md) | D'thorga Medical | Painkillers, cures, preventives, vaccines and long-term care |
@@ -207,7 +208,7 @@ the same way; each mod's README lists its own.
   bars and a reason in plain words, never a figure you must read. **Operator** adds the key figures. **Engineer** shows every
   figure and graph. The outcome is the same in every mode; only what you see changes.
 - **The D'thorga research tab**: our research projects have their own tab in the research window, and submarines have
-  **D'thorga: Submarines** (set aside for now: it shows only in a colony that has already researched some of it). An existing
+  **D'thorga: Submarines**. The Fathom's own, **D'thorga: Seabed**, is set aside: it shows only in a colony that has already researched some of it. An existing
   colony that had already done the game's research a project replaced gets that project free, once, so you lose nothing you could
   already build.
 

@@ -3,23 +3,24 @@
   <!-- The Seabed Crawler's research (docs/development/vehicle-seabed-crawler.md). Each upgrade has its own project (owner, 10 Nov 2026). Costs and positions are authored, gameplay choices to tune in play. Names are stable once a save can hold them. -->
 
   <ResearchTabDef>
-    <defName>PhobosDthorgaSubmarines</defName>
-    <label>D'thorga: Submarines</label>
-    <generalTitle>D'thorga submarine research</generalTitle>
+    <defName>PhobosDthorgaSeabed</defName>
+    <label>D'thorga: Seabed</label>
+    <generalTitle>D'thorga seabed research</generalTitle>
     <generalDescription>Boats that go under the water, and the gear that lets their crews work and survive there.</generalDescription>
     <!-- Set aside (owner, 20 Nov 2026: submarine work to the back burner): out of view in a colony that has put no research into it, in
-         view as before in one that has (D'thorga Framework 0.179.0). Remove this to bring it back for everyone. -->
+         view as before in one that has (D'thorga Framework 0.179.0). Remove this to bring it back for everyone.
+         A tab of its own since D'thorga Vehicles 0.180.0: the Submarines tab now holds dry docks and the strategic submarine, which are in view. -->
     <modExtensions>
       <li Class="Phobos.Framework.Research.ResearchSetAsideExtension" />
     </modExtensions>
   </ResearchTabDef>
 
-  <ResearchProjectDef Abstract="True" Name="PhobosResearchSubmarineBase">
-    <tab>PhobosDthorgaSubmarines</tab>
+  <ResearchProjectDef Abstract="True" Name="PhobosResearchSeabedBase">
+    <tab>PhobosDthorgaSeabed</tab>
     <techLevel>Industrial</techLevel>
   </ResearchProjectDef>
 
-  <ResearchProjectDef ParentName="PhobosResearchSubmarineBase">
+  <ResearchProjectDef ParentName="PhobosResearchSeabedBase">
     <defName>PhobosResearch_SubmersibleHull</defName>
     <label>submersible hull</label>
     <description>A sealed hull with ballast tanks and a battery bank: a boat that can go under the water and come back.</description>
@@ -37,7 +38,7 @@
     </modExtensions>
   </ResearchProjectDef>
 
-  <ResearchProjectDef ParentName="PhobosResearchSubmarineBase">
+  <ResearchProjectDef ParentName="PhobosResearchSeabedBase">
     <defName>PhobosResearch_SeabedRunningGear</defName>
     <label>seabed running gear</label>
     <description>Retractable wheels that let a submersible rest on the bottom and wait there, using less air and charge and making less noise.</description>
@@ -54,7 +55,7 @@
     </modExtensions>
   </ResearchProjectDef>
 
-  <ResearchProjectDef ParentName="PhobosResearchSubmarineBase">
+  <ResearchProjectDef ParentName="PhobosResearchSeabedBase">
     <defName>PhobosResearch_Hydrophones</defName>
     <label>hydrophones</label>
     <description>Underwater microphones along the hull, so that a submersible's crew can hear what moves around them, find other boats under the water and know when danger is close, without making a sound.</description>
@@ -71,7 +72,7 @@
     </modExtensions>
   </ResearchProjectDef>
 
-  <ResearchProjectDef ParentName="PhobosResearchSubmarineBase">
+  <ResearchProjectDef ParentName="PhobosResearchSeabedBase">
     <defName>PhobosResearch_AirPurification</defName>
     <label>air purification</label>
     <description>Canisters that take the carbon dioxide out of a sealed hull, so that a crew can stay under for longer and suffers more slowly when the air runs out.</description>
@@ -88,7 +89,7 @@
     </modExtensions>
   </ResearchProjectDef>
 
-  <ResearchProjectDef ParentName="PhobosResearchSubmarineBase">
+  <ResearchProjectDef ParentName="PhobosResearchSeabedBase">
     <defName>PhobosResearch_MarineScience</defName>
     <label>marine science</label>
     <description>A small laboratory fitted inside a submersible, with seats for two scientists who can carry on the colony's research at sea.</description>
@@ -106,7 +107,7 @@
   </ResearchProjectDef>
 
   <!-- The first aboard-only project (owner, 10 Nov 2026: some projects can be done only aboard). Choosing it never stops the benches' project. -->
-  <ResearchProjectDef ParentName="PhobosResearchSubmarineBase">
+  <ResearchProjectDef ParentName="PhobosResearchSeabedBase">
     <defName>PhobosResearch_AdvancedMarineScience</defName>
     <label>advanced marine science</label>
     <description>Samples from the deep, studied before they spoil: an analyser bench for a submersible's laboratory, so it can take on the work of a hi-tech research bench. Only scientists seated in a laboratory aboard can research this, on samples they gather themselves.</description>
@@ -124,7 +125,7 @@
       <li Class="Phobos.VehicleSystems.FieldResearchExtension" />
     </modExtensions>
   </ResearchProjectDef>
-  <ResearchProjectDef ParentName="PhobosResearchSubmarineBase">
+  <ResearchProjectDef ParentName="PhobosResearchSeabedBase">
     <defName>PhobosResearch_ActiveSonar</defName>
     <label>active sonar</label>
     <description>A transducer that sends a pulse of sound into the water and listens for its echoes, finding what a quiet listener cannot: things keeping still, and boats however quiet. Every ping is heard, and gives the boat away.</description>
@@ -142,7 +143,7 @@
   </ResearchProjectDef>
 
   <!-- The two hull refits exclude each other on the boat (owner, 11 Nov 2026: pilot hulls as variants on upgrade pathways). -->
-  <ResearchProjectDef ParentName="PhobosResearchSubmarineBase">
+  <ResearchProjectDef ParentName="PhobosResearchSeabedBase">
     <defName>PhobosResearch_SensorRefit</defName>
     <label>faired sensor sail</label>
     <description>A submersible's sail rebuilt as one smooth fairing around its sensors, so the water flows past quietly and the arrays hear and reach further, at the cost of deck room.</description>
@@ -159,7 +160,7 @@
     </modExtensions>
   </ResearchProjectDef>
 
-  <ResearchProjectDef ParentName="PhobosResearchSubmarineBase">
+  <ResearchProjectDef ParentName="PhobosResearchSeabedBase">
     <defName>PhobosResearch_LaboratoryRefit</defName>
     <label>laboratory hull section</label>
     <description>A section of pressure hull let into a submersible amidships to lengthen its laboratory, with room for a third scientist and better equipment, at the cost of speed.</description>

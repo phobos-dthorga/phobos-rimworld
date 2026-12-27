@@ -287,7 +287,7 @@
         <hullQuietDecibels>40</hullQuietDecibels>
       </li>
       <!-- Her last stage and her sea trials (Submarines 0.29.0; docs/development/strategic-submarine-yard.md, YD5 and YD9). Her frame's four stages
-           stand before it. The goods stand in for her own parts, as her frame's do (card yd-stage-goods); every figure is authored [A]. -->
+           stand before it. The cost here is the stage's shell; her machinery's parts are added by role (HerParts.xml); every figure is authored [A]. -->
       <li Class="Phobos.VehicleSystems.CompProperties_PhobosHullYard">
         <stagesBefore>4</stagesBefore>
         <cellsPerHand>4</cellsPerHand>
@@ -301,9 +301,8 @@
             <skill>8</skill>
             <hitPoints>1500</hitPoints>
             <cost>
-              <Steel>800</Steel>
-              <Plasteel>100</Plasteel>
-              <ComponentIndustrial>100</ComponentIndustrial>
+              <Steel>100</Steel>
+              <ComponentIndustrial>20</ComponentIndustrial>
             </cost>
           </li>
         </stages>
