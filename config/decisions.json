@@ -433,6 +433,57 @@
    "slices": [
     "sv-s7"
    ]
+  },
+  {
+   "id": "sv-go-s19",
+   "question": "Slice sv-s19: ask a prisoner over days, or read a captured stack in a night, for what that person truly knew of their faction's plans. The stack bears a mark afterwards. Build it?",
+   "options": [
+    {
+     "id": "go",
+     "label": "Go, build it",
+     "detail": "Prisoners work for every player; stacks only with Altered Carbon 2. 'Minds may be questioned' starts on"
+    },
+    {
+     "id": "prisoners",
+     "label": "Prisoners only for now",
+     "detail": "The kind half, for everybody. Stacks wait"
+    },
+    {
+     "id": "later",
+     "label": "Not yet",
+     "detail": "Plans are learned by radio and radar only, as now"
+    }
+   ],
+   "lean": "go",
+   "why": "Asking a prisoner was designed with the attack plans and never built, and the two share nearly all their work",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s19"
+   ]
+  },
+  {
+   "id": "sv-go-s20",
+   "question": "Slice sv-s20: in the fine chemicals works' trials, an empty sleeve may stand in for a prisoner. Build it together with the trials, when they come?",
+   "options": [
+    {
+     "id": "with-trials",
+     "label": "Yes, with the trials",
+     "detail": "One more rung on the ladder, in the same change"
+    },
+    {
+     "id": "after",
+     "label": "Later, by itself",
+     "detail": "The trials come first without it"
+    }
+   ],
+   "lean": "with-trials",
+   "why": "The kind way should be there from the first day the cruel one is",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s20"
+   ]
   }
  ]
 }

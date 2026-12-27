@@ -1378,4 +1378,4 @@ copied here. The save's figures came through the save index, read-only.
 
 **Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): reasons "poisoned" and "cut off", the works as a kind of target, and learning by assay. That record's cards were answered on 24 Dec 2026; rows here change with the slice that builds them.
 
-**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV51, SV65, SV80 and SV83: a questioned mind as one more way of learning; an enemy who returns remembering; raiders who have really seen the matrix.
+**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV51, SV65, SV80 and SV83: a questioned mind as one more way of learning; an enemy who returns remembering; raiders who have really seen the matrix. **FA34 (asking those who know) is in no piece of this record's list**: [slice `sv-s19`](altered-carbon-plans.md#asking-a-mind-and-the-trial-sleeve-sv-s19-and-sv-s20) plans it for prisoners and stacks alike (28 Dec 2026).

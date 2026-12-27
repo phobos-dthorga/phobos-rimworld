@@ -1,6 +1,6 @@
 # Altered Carbon 2: the plans for the owner's picks (28 Dec 2026)
 
-**Status (28 Dec 2026):** nothing here is built. Planned, each waiting for its cards and the owner's go: `sv-s2`, `sv-s3`, `sv-s4`, `sv-s6`, `sv-s7`. The ideas and the
+**Status (28 Dec 2026):** nothing here is built. Planned, each waiting for its cards and the owner's go: `sv-s2`, `sv-s3`, `sv-s4`, `sv-s6`, `sv-s7`, `sv-s19` and `sv-s20`. The ideas and the
 owner's answers are in [Altered Carbon 2 tie-ins](altered-carbon-tie-ins.md) (SV1 to SV83); the list is `config/designs/sv.json`.
 
 **The owner's go** [O], card `sv-first-steps`, 27 Dec 2026: "All six picks, each planned". **It is a go to plan, not to build.**
@@ -19,6 +19,8 @@ anybody resleeved, copied or cast yet, so what is said of play is the code's wor
 | `sv-s4` | [A cast on our links](#a-cast-on-our-links-sv-s4) | SV101 to SV108, with SV1 to SV3 and SV12 | `sv-s2` | `sv4-grades`, `sv4-default`, `sv-go-s4` | "Casts may use radio links", **on** |
 | `sv-s6` | [The stack beacon](#the-stack-beacon-sv-s6) | SV109 to SV115 and SV117, with SV39, SV41 and SV63 | `sv-s2` | `sv6-one-kind`, `sv6-whose`, `sv6-who-hears`, `sv-go-s6` | None |
 | `sv-s7` | [Backup by link](#backup-by-link-sv-s7) | SV119 to SV128, with SV13 and SV14 | `sv-s2` | `sv7-giving`, `sv7-two`, `sv-go-s7` | "Minds may be kept as copies", **off** |
+| `sv-s19` | [Asking a captured mind](#asking-a-captured-mind-sv-s19-sv65) | SV130 to SV134, with SV65 | Nothing | `sv-go-s19` | "Minds may be questioned", **on** |
+| `sv-s20` | [The trial sleeve](#the-trial-sleeve-sv-s20-sv74) | SV135 to SV137, with SV74 | The fine chemicals' dealings at home (`fc-s12`) | `sv-go-s20` | None |
 
 - **Whatever needs their mod loads only with it**, looks their names up, and switches itself off with one log line when one has moved. The
   few parts every player would get say so. Nothing of theirs is copied: their licence allows patches and forbids copies.
@@ -402,3 +404,47 @@ uses the same words. With no copies it says to choose somebody and a connector. 
 | Persona cores that go rogue (SV22) | They reach the store through the same page, within their own setting (off) |
 | Patient charts (RMD9) | The chart is a different file, smaller by a million, and stays readable while its owner is dead |
 | **A next game** | "A person as a file" needs only its size and what is in it; the store is already game-free |
+
+## Asking a mind, and the trial sleeve (`sv-s19` and `sv-s20`)
+
+**SV65 and SV74 leave `sv-s16` for slices of their own**, so each can be built when its own needs are met. The rules for dealings are the
+owner's of 24 Dec 2026 and are not asked again: each dark act is the player's order with a setting of its own; the decent route exists and
+costs more; a deed is known only by who really saw it.
+
+### Asking a captured mind (`sv-s19`, SV65)
+
+**In one line:** a captured stack can be asked what its owner truly knew, and says it by morning; it bears a mark afterwards.
+
+**What the plan found** [C]: **asking a prisoner (FA34) is not built.** It is designed among the faction attacks' plans and in no piece of
+their list. Asking a stack is the same act at another door, so **the one question, "what could this person have seen?", is built once**, and a prisoner in a cell
+and a mind on a bench both answer it. **It does not need the fine chemicals' dealings**: the knowledge kit it writes to is built.
+
+| # | Row | What it is | Cost | Risk |
+| --- | --- | --- | --- | --- |
+| SV130 | **What they could have seen** | Only what is true and theirs: the plan they marched in and its stage; their town's people and vehicles on the day they left; what their raid had learned of us. Someone who knew nothing says so | One question of the plans and the world | None |
+| SV131 | **One more way of learning** | Two rows in the knowledge kit: "asked, and told" and "read from a mind". What is learned shows in Threats we know of, with how and when, and ages as other knowledge does | A row each | None |
+| SV132 | **The decent route** | A prisoner is asked by a warden over days, and may say nothing. Being treated well shortens it; that is counted, never rolled | The warden's ordinary talks | None |
+| SV133 | **The bench** | A stack is read at their editor in one night by somebody who can. It always answers. **Its own setting, "Minds may be questioned", on** [A, as that record's dealings are] | One job | None to the colony |
+| SV134 | **The mark** | Whoever reads that stack later sees it was opened, by whom and when, as our searched mark is seen. **Given back to its people, it costs the goodwill it would have earned, and they remember** | One mark, kept on the person | Trust with that faction, by the player's order |
+
+**The four questions.** **Lets** the player buy a warning with somebody's privacy. **Stops** that stack going home clean. **Changes** what
+is done with fallen raiders before the crows come. **Noticed by** who read it, a prisoner who watched, whoever gets it back; the
+reader's own beliefs. **Later:** fast-time questioning (SV66) speeds SV133 and does harm; allies' dead (SV80) reads SV134's mark; a commander taken
+alive (FA77) is asked by SV132. **A next game** supplies what its people can have seen.
+
+### The trial sleeve (`sv-s20`, SV74)
+
+**In one line:** in the fine chemicals' trials and cultures, an empty sleeve may stand where a prisoner would: nobody is harmed, and it
+costs 19 days and 228 neutroamine.
+
+| # | Row | What it is | Cost | Risk |
+| --- | --- | --- | --- | --- |
+| SV135 | **A fourth rung on the trial ladder** (FC36) | Between the animal and the person. A sleeve tells **everything a body can tell** by morning. **It cannot tell what a dose does to a mind**: craving, mood, a breakdown. So a sleeve clears a batch for the body only, and says so | As the ladder | None |
+| SV136 | **A host with nobody in it** (FC37) | A culture grows in an empty sleeve as fast as in a person. The sleeve is used up, and worn out for wearing | As the living host | None |
+| SV137 | **It is known by what it is** | Any body with nobody in it, by `EmptyBodies.IsEmpty`, never by a mod's name | None | None |
+
+**The four questions.** **Lets** a decent player keep up. **Stops** nothing. **Changes** what a gestator is for. **Noticed by** nobody, which is the point: no
+witness, no mark, no grief. Those whose beliefs hold a sleeve sacred would mind, and their mod has that belief already.
+
+**No setting, and no card.** It waits for the dealings at home (`fc-s12`), and `fc-s12`'s builder reads this first, so the ladder has room for a
+fourth rung from the start.

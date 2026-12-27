@@ -185,7 +185,7 @@ starts off. Every grade here is the agent's [A].
 
 | # | The act | The edge | The cost, and who can find out | Rests on |
 | --- | --- | --- | --- | --- |
-| SV65 | **Question a captured mind** | What that raider truly knew: the plan they were part of, their town's strength | A mark a reader can find on the stack afterwards, as our searched mark is; whoever ran it | The knowledge kit, as one more way of learning (a data row) |
+| SV65 | **Question a captured mind**, [planned](altered-carbon-plans.md#asking-a-mind-and-the-trial-sleeve-sv-s19-and-sv-s20) | What that raider truly knew: the plan they were part of, their town's strength | A mark a reader can find on the stack afterwards, as our searched mark is; whoever ran it | The knowledge kit, as one more way of learning (a data row) |
 | SV66 | **Fast-time questioning** | A year alone in a server, in a day. Answers by morning | The mind comes back damaged, which anyone who reads it sees. **The decent route:** ordinary questioning, in days | SV19, SV65 |
 | SV67 | **The sleeper** | A captive's loyalty edited, then sent home, which even earns goodwill: an agent who reports by numbers station | Editing leaves damage; a cracked agent is found, and that faction is lost for good | **Spies, left for later by the owner (DY6): card `sv-spies`.** [Numbers stations](numbers-stations.md) |
 | SV68 | **Wearing their face** | Our own agent in a captured raider's body walks into their town | Their radio operators hear a wrong voice and a wrong fist (SV59, turned round) | SV67 |
@@ -194,7 +194,7 @@ starts off. Every grade here is the agent's [A].
 | SV71 | **Safekeeping** | Allies' backups kept "for their safety". Whoever holds the copy holds the leader | A new entry in the trust ledger (DS7) if they come to see it so | SV13 |
 | SV72 | **The tapped relay** | Allies sold a place on our casting relays, and seen through | Found only by one who really checks the traffic; then trust falls hard | SV1, SV5 |
 | SV73 | **Expendables** | The worst sleeves cast into fire, gas, radiation or the front rank. The service sold: towns pay to have their ground cleaned | Bodies and neutroamine; what dying again and again does to the one casting | SV1; world industry's smoke and clean-up (wi-s4.8) |
-| SV74 | **The trial sleeve** | An empty sleeve as the test body for a new batch, a gas, a crash. **The decent route made flesh:** nobody is harmed, and it costs 19 days and 228 neutroamine where a prisoner costs nothing and tells by morning | The price itself | The trial ladder (FC36) and the living host (FC37) |
+| SV74 | **The trial sleeve**, [planned](altered-carbon-plans.md#asking-a-mind-and-the-trial-sleeve-sv-s19-and-sv-s20) | An empty sleeve as the test body for a new batch, a gas, a crash. **The decent route made flesh:** nobody is harmed, and it costs 19 days and 228 neutroamine where a prisoner costs nothing and tells by morning | The price itself | The trial ladder (FC36) and the living host (FC37) |
 | SV75 | **Spare parts** | Awful sleeves grown for their organs | The organ price falls as it is flooded; beliefs | The living economy |
 | SV76 | **The copy mill** | Their skilltrainers kill the donor. So the best crafter is copied and the copies fed in, for ever | Each copy is a person and knows what they are for; witnesses; beliefs; the original's mood | SV37; trade stock |
 | SV77 | **Ten of your best** | Ten copies of one researcher, kept on racks, working | They can go wrong as a persona core can; the same setting guards it | SV17 |

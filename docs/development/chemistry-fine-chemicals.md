@@ -530,7 +530,7 @@ rung, FC37 and FC40 may be designed. The owner added "Prisoners get the exceptio
   that care rule looks like on screen is not designed [A].
 
 **Where minds are kept in stacks** (added 27 Dec 2026 from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#g-a-mind-held-is-a-lever-sv65-to-sv83);
-only with Altered Carbon 2 active) [A]:
+only with Altered Carbon 2 active) [A]: **`fc-s12`'s builder reads [the trial sleeve](altered-carbon-plans.md#asking-a-mind-and-the-trial-sleeve-sv-s19-and-sv-s20) first**, so the ladder has room for a fourth rung.
 
 - **A held stack is a person to hold.** FC40's wait is that no faction leader has health. A leader's stack in the colony's hands is that
   person, by another road (SV69). **The wait itself stays**, for a game without that mod.

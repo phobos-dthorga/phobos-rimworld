@@ -224,12 +224,12 @@
   },
   {
    "id": "sv-s16",
-   "name": "Dealings with minds held: questioning, fast-time questioning, expendables, the trial sleeve, spare parts, the copy mill, ten of your best, sentences on the shelf, allies' dead, neutroamine as a lever, the burning",
+   "name": "Dealings with minds held: fast-time questioning, expendables, spare parts, the copy mill, ten of your best, sentences on the shelf, allies' dead, neutroamine as a lever, the burning",
    "state": "sketch",
    "rows": [
-    "SV65",
     "SV66",
-    "SV73-SV78",
+    "SV73",
+    "SV75-SV78",
     "SV80-SV82"
    ],
    "waits": [
@@ -256,6 +256,35 @@
     "SV83",
     "SV118",
     "SV129"
+   ]
+  },
+  {
+   "id": "sv-s19",
+   "name": "Asking what a person truly knew: a prisoner over days, or a captured mind in a night, with a mark left on it",
+   "state": "firm",
+   "rows": [
+    "SV65",
+    "SV130-SV134"
+   ],
+   "touches": [
+    "src/PhobosFramework/Knowledge/",
+    "mods/PhobosFramework/Common/Defs/Phobos/Framework/Knowledge.xml",
+    "record: docs/development/faction-attacks.md"
+   ]
+  },
+  {
+   "id": "sv-s20",
+   "name": "The trial sleeve: a body with nobody in it as a rung on the trial ladder and as a living host",
+   "state": "firm",
+   "after": [
+    "fc-s12"
+   ],
+   "rows": [
+    "SV74",
+    "SV135-SV137"
+   ],
+   "touches": [
+    "record: docs/development/chemistry-fine-chemicals.md"
    ]
   },
   {
