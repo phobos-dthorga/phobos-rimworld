@@ -5,6 +5,31 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.565.0] - 2026-12-28 - Draft
+
+Needs D'thorga Framework 0.915.0. The owner's direction of 28 Dec 2026: data cables "just like vanilla power conduits in ALL respects" (docs/development/computers-kit.md, "The cable as a
+conduit"; test rows 2381, 2382 and 3189 to 3191). The cable's figures are the game's own conduits'; the waterproof cable's words and picture are the agent's. No setting is added, removed or
+given a new default.
+
+### Added
+
+- **Waterproof data cable** crosses shallow water and mud, for 10 steel a cell.
+- **Deconstruct data cable**, a tool in the Radio tab, takes up cable and nothing else, and shows what lies under the floor.
+
+### Changed
+
+- **Data cable is laid just like a power conduit**: it joins every computer and radio station it touches, at any length, with no switch. Place one kind over another to swap it.
+- **Data cable is as tough as a power conduit**, and data cable under the floor as a hidden one: it does not burn, and raiders leave it alone. It takes twice as long to lay as before.
+- **A network switch is only for cutting a network in two.** Switched off or without power, it stops the cable there.
+
+### Balance
+
+- Deconstructing data cable gives no steel back, as with power conduits.
+
+### Save compatibility
+
+- Safe to update mid-game. Cable already laid takes on the new figures, and a run that joined nothing for want of a switch now joins.
+
 ## [0.564.1] - 2026-12-28 - Draft
 
 The silo's part of D'thorga Framework 0.914.3 (docs/development/archive/launch-kit.md, "Launch weather"; test row 3188): its note for the test list tells a flashstorm's hold from a

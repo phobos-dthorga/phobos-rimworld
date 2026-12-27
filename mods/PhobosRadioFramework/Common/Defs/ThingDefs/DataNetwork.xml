@@ -2,13 +2,13 @@
 <Defs>
   <!--
     The colony's data network (Radio 0.424.0; docs/development/computers-kit.md, CK19 to CK21 and CK28): data cable, laid like a power conduit or
-    hidden under the floor (the owner's card of 13 Dec 2026, "Like conduit, plus hidden"), and a switch that joins runs. Which things reach one
-    another is D'thorga Framework's rule (DataNetRule): cable joins two things, a switch with power joins many, and a run is at most 100 cells
-    [authored]. The cable carries a gigabit a second, as copper Ethernet does (IEEE 802.3ab, 1000BASE-T).
+    hidden under the floor (the owner's card of 13 Dec 2026, "Like conduit, plus hidden"), and a switch that carries a run on or stops it. Which things
+    reach one another is D'thorga Framework's rule (DataNetRule). Since Radio 0.565.0 the cable is the game's power conduit in every respect but what it
+    carries (the owner's direction of 28 Dec 2026: "just like vanilla power conduits in ALL respects"): any number of things on a run of any length, three
+    kinds as the game has three conduits, and their costs, work, hit points, beauty and burning are the conduits' own [C: Core, 1.7]. The cable carries a gigabit a second, as copper Ethernet does (IEEE 802.3ab, 1000BASE-T).
 
-    Costs, work, hit points and the switch's draw are authored [A], for the owner to revise: the visible cable costs as the game's power conduit
-    does, the hidden one more and four times the work, as our gas pipe under the floor; the switch draws 20 W, about what a small office switch
-    with a fan draws.
+    The switch's cost, work, hit points and draw are authored [A], for the owner to revise: it draws 20 W, about what a small office switch with a fan
+    draws.
   -->
 
   <ThingDef ParentName="BuildingBase" Name="PhobosRadio_DataCableBase" Abstract="True">
@@ -51,6 +51,10 @@
     <placeWorkers>
       <li>Phobos.Framework.Computing.PlaceWorker_PhobosDataCable</li>
     </placeWorkers>
+    <replaceTags>
+      <li>PhobosRadio_DataCable</li>
+    </replaceTags>
+    <resourcesFractionWhenDeconstructed>0</resourcesFractionWhenDeconstructed>
     <rotatable>false</rotatable>
     <selectable>true</selectable>
     <neverMultiSelect>true</neverMultiSelect>
@@ -64,14 +68,14 @@
   <ThingDef ParentName="PhobosRadio_DataCableBase">
     <defName>PhobosRadio_DataCable</defName>
     <label>data cable</label>
-    <description>Network cable that joins the colony's computers, so they can share their disks and their work. One run joins two things; where three or more share a run, a switch with power must stand on it. A run may be up to 100 cells long, then it needs a switch. It carries a gigabit a second, never the slow part of a colony's network. It goes under walls and doors, and fire, a careless demolition or raiders can cut it.</description>
+    <description>Network cable that joins the colony's computers, so they can share their disks and their work. It joins every computer and radio station it touches. It carries a gigabit a second, seldom the slow part of a colony's network. Can be placed under walls and other buildings.</description>
     <drawerType>MapMeshOnly</drawerType>
     <uiOrder>2113</uiOrder>
     <statBases>
-      <MaxHitPoints>40</MaxHitPoints>
+      <MaxHitPoints>80</MaxHitPoints>
       <WorkToBuild>35</WorkToBuild>
       <Flammability>0.7</Flammability>
-      <Beauty>-1</Beauty>
+      <Beauty>-2</Beauty>
     </statBases>
     <costList>
       <Steel>1</Steel>
@@ -79,20 +83,49 @@
   </ThingDef>
 
   <ThingDef ParentName="PhobosRadio_DataCableBase">
+    <defName>PhobosRadio_DataCableWaterproof</defName>
+    <label>waterproof data cable</label>
+    <description>Network cable in a sealed jacket, for crossing shallow water or mud. It joins ordinary data cable at either bank.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Linked/DataCableWaterproof_Atlas</texPath>
+    </graphicData>
+    <uiIconPath>Phobos/Radio/UI/DataCableWaterproof</uiIconPath>
+    <drawerType>MapMeshOnly</drawerType>
+    <uiOrder>2115</uiOrder>
+    <terrainAffordanceNeeded>WaterproofConduitable</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>35</WorkToBuild>
+      <Flammability>0.7</Flammability>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <costList>
+      <Steel>10</Steel>
+    </costList>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_DataCableBase">
     <defName>PhobosRadio_DataCableUnderFloor</defName>
     <label>data cable under the floor</label>
-    <description>The same network cable, laid in a channel under the floor where nobody sees it or trips over it. It shows while data cable, computers or switches are being placed.</description>
+    <description>The same network cable, laid in a channel under the floor where nobody sees it or trips over it. It shows while anything that joins data cable is being placed. Tougher than ordinary cable, slower to lay, and dearer.</description>
     <drawerType>None</drawerType>
     <uiOrder>2114</uiOrder>
     <statBases>
-      <MaxHitPoints>40</MaxHitPoints>
-      <WorkToBuild>140</WorkToBuild>
-      <Flammability>0.7</Flammability>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToBuild>280</WorkToBuild>
+      <Flammability>0</Flammability>
       <Beauty>0</Beauty>
     </statBases>
     <costList>
       <Steel>2</Steel>
     </costList>
+    <constructEffect>ConstructDirt</constructEffect>
+    <building>
+      <ai_neverTrashThis>true</ai_neverTrashThis>
+      <isTargetable>false</isTargetable>
+      <expandHomeArea>false</expandHomeArea>
+      <canBeDamagedByAttacks>false</canBeDamagedByAttacks>
+    </building>
   </ThingDef>
 
   <ThingDef ParentName="BuildingBase">
@@ -102,7 +135,7 @@
       <li>DThorga_Computing</li>
     </tradeTags>
     <label>network switch</label>
-    <description>A small box of sockets that joins the runs of data cable that touch it, and lets three or more computers share one run. It needs power: without it, the runs it joined fall apart and the computers on them lose one another.</description>
+    <description>A small box of sockets that carries data cable on while it has power. Switch it off, or let its power fail, and the cable is cut there: use it to part a network in two when you want to. An ordinary network needs none.</description>
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>Phobos/Radio/Things/Computers/DataSwitch</texPath>
@@ -121,7 +154,7 @@
     <canOverlapZones>false</canOverlapZones>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <designationCategory>PhobosRadio_Architect</designationCategory>
-    <uiOrder>2115</uiOrder>
+    <uiOrder>2116</uiOrder>
     <tickerType>Rare</tickerType>
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>

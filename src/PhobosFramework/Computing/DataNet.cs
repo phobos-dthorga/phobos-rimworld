@@ -14,7 +14,7 @@ namespace Phobos.Framework.Computing;
 
 /// <summary>
 /// For modders (Framework 0.637.0; docs/development/computers-kit.md, CK19 to CK21, CK28): a building on the data network. A computer
-/// (<c>Machine</c>) joins through a cable card fitted in its machine; a switch (<c>Switch</c>) joins the runs it touches while it has power; a way
+/// (<c>Machine</c>) joins through a cable card fitted in its machine; a switch (<c>Switch</c>) carries the cable on while it has power and stops it without; a way
 /// out (<c>Gateway</c>, a radio station of the Radio Framework's) is on the network whenever cable touches it.
 /// </summary>
 public class CompProperties_PhobosDataPort : CompProperties
@@ -186,12 +186,25 @@ public class CompPhobosDataPort : ThingComp, IMachinePartsWatcher
 
 /// <summary>
 /// One cell of data cable (Framework 0.637.0; CK20): laid like a power conduit, under walls and doors, or in a trench under the floor where nobody sees
-/// it but while cable or things on the network are being placed. It joins the cable beside it. It saves nothing of its own.
+/// it but while cable or things on the network are being placed. It joins the cable beside it. Since 0.915.0 it is the game's power conduit in every respect but what
+/// it carries (the owner's direction of 28 Dec 2026): its kinds replace one another, and its picture reaches out to what it joins. It saves nothing of its own.
 /// </summary>
 public class Building_PhobosDataCable : Building
 {
     /// <summary>It lies under the floor, and is seen only while cable or things on the network are being placed.</summary>
     public bool UnderFloor => def.drawerType == DrawerType.None;
+
+    /// <summary>Whether a Def is data cable, of any kind.</summary>
+    public static bool Is(ThingDef? def) => typeof(Building_PhobosDataCable).IsAssignableFrom(def?.thingClass);
+
+    Graphic? linked;
+    public override Graphic Graphic => linked ??= base.Graphic is Graphic_Linked own ? new Graphic_PhobosDataCable(own.SubGraphic) : base.Graphic;
+
+    public override void Notify_ColorChanged()
+    {
+        linked = null;
+        base.Notify_ColorChanged();
+    }
 
     public override void SpawnSetup(Map map, bool respawningAfterLoad)
     {
@@ -214,6 +227,15 @@ public class Building_PhobosDataCable : Building
     }
 }
 
+/// <summary>The cable's picture, joined to the cable beside it and to the machines on the network it lies against, as a conduit's is to a battery (Framework 0.915.0).</summary>
+public sealed class Graphic_PhobosDataCable : Graphic_Linked
+{
+    public Graphic_PhobosDataCable(Graphic subGraphic) : base(subGraphic) { }
+
+    public override bool ShouldLinkWith(IntVec3 c, Thing parent) =>
+        parent.Spawned && c.InBounds(parent.Map) && parent.Map.GetComponent<MapComponent_PhobosDataNet>().Meets(c);
+}
+
 /// <summary>
 /// A map's data network (Framework 0.637.0; CK19): which things on its cable reach one another, by <see cref="DataNetRule"/>. Worked out again only when
 /// asked after a change (cable laid or taken up, a thing on the network built or gone, a card fitted or taken out, a switch's power), so a map with no
@@ -224,6 +246,8 @@ public sealed class MapComponent_PhobosDataNet : MapComponent
     readonly Dictionary<PipeCell, Building_PhobosDataCable> laid = new();
     readonly List<CompPhobosDataPort> ports = new();
     readonly Dictionary<CompPhobosDataPort, int> indexOf = new();
+    /// <summary>The cells things on the network stand on, for the cable's picture. Derived, never saved.</summary>
+    readonly HashSet<IntVec3> portCells = new();
     DataNetResult? result;
     bool dirty = true;
 
@@ -249,14 +273,31 @@ public sealed class MapComponent_PhobosDataNet : MapComponent
     public void Add(CompPhobosDataPort port)
     {
         if (!ports.Contains(port)) ports.Add(port);
+        foreach (IntVec3 cell in port.parent.OccupiedRect()) portCells.Add(cell);
+        RedrawAround(port);
         Changed();
     }
 
     public void Remove(CompPhobosDataPort port)
     {
         ports.Remove(port);
+        portCells.Clear();
+        foreach (CompPhobosDataPort other in ports) portCells.UnionWith(other.parent.OccupiedRect());
+        RedrawAround(port);
         Changed();
     }
+
+    /// <summary>The cable beside a thing that came or went reaches out to it, or no longer does.</summary>
+    void RedrawAround(CompPhobosDataPort port)
+    {
+        foreach (IntVec3 cell in port.parent.OccupiedRect().ExpandedBy(1))
+        {
+            if (laid.ContainsKey(Cell(cell)) && cell.InBounds(map)) map.mapDrawer.MapMeshDirty(cell, MapMeshFlagDefOf.Things);
+        }
+    }
+
+    /// <summary>Whether cable beside this cell joins something on it: more cable, or a thing on the network.</summary>
+    public bool Meets(IntVec3 cell) => HasCable(cell) || portCells.Contains(cell);
 
     public void Changed() => dirty = true;
 
@@ -295,10 +336,24 @@ public sealed class MapComponent_PhobosDataNet : MapComponent
             if (network.Gateways > 0 && network.Machines > 0 && Seen.Wants("computing.network-way-out", first))
                 Seen.Note("computing.network-way-out", first, network.Gateways + " ways out");
         }
-        for (int d = 0; d < worked.Why.Length; d++)
+        if (worked.Networks.Count > 1)
         {
-            if (worked.Why[d] is DataDeviceFault.SwitchOff && ports[d].Props.kind != DataDeviceKind.Switch && Seen.Wants("computing.network-switch-off", ports[d].parent))
-                Seen.Note("computing.network-switch-off", ports[d].parent, "split by a switch without power");
+            for (int d = 0; d < worked.Why.Length; d++)
+            {
+                if (worked.Why[d] is DataDeviceFault.SwitchOff && ports[d].Props.kind == DataDeviceKind.Switch && Seen.Wants("computing.network-switch-off", ports[d].parent))
+                    Seen.Note("computing.network-switch-off", ports[d].parent, worked.Networks.Count + " networks, with a switch without power");
+            }
+        }
+        foreach (DataRun run in worked.Runs)
+        {
+            // Framework 0.915.0: longer than a run could be before, and more on it than could share one.
+            int joining = run.Devices.Count(d => ports[d].Joins), switches = run.Devices.Count(d => ports[d].Props.kind == DataDeviceKind.Switch);
+            if (joining < 2 || switches > 0) continue;
+            Thing first = ports[run.Devices[0]].parent;
+            if (joining > 2 && Seen.Wants("computing.network-shared", first))
+                Seen.Note("computing.network-shared", first, joining + " on one run with no switch", values: new[] { new KeyValuePair<string, double>("things", joining) });
+            if (run.Cells.Count > 100 && Seen.Wants("computing.network-long", first))
+                Seen.Note("computing.network-long", first, run.Cells.Count + " cells", values: new[] { new KeyValuePair<string, double>("cells", run.Cells.Count) });
         }
     }
 
@@ -331,8 +386,6 @@ public sealed class MapComponent_PhobosDataNet : MapComponent
         return why switch
         {
             DataDeviceFault.NoCard => "PhobosComputing_NetNoCard".Translate().Resolve(),
-            DataDeviceFault.RunTooLong => "PhobosComputing_NetRunTooLong".Translate(DataNetFigures.Cable.MostCellsARun.Named("MOST")).Resolve(),
-            DataDeviceFault.NeedsSwitch => "PhobosComputing_NetNeedsSwitch".Translate().Resolve(),
             DataDeviceFault.SwitchOff when port.Props.kind == DataDeviceKind.Switch => "PhobosComputing_NetSwitchNoPower".Translate().Resolve(),
             DataDeviceFault.SwitchOff => "PhobosComputing_NetSwitchOff".Translate().Resolve(),
             // A way out with no cable says nothing: most radio stations are on no network, and need none.
@@ -347,46 +400,57 @@ public sealed class MapComponent_PhobosDataNet : MapComponent
         return line + "\n" + way;
     }
 
-    /// <summary>A cable's line: the run it is in, how long, what it joins, or why it joins nothing.</summary>
+    /// <summary>A cable's line: the run it is in, how long, and what it joins; or that the switch over it lets nothing past.</summary>
     public string RunLine(IntVec3 cell)
     {
         DataNetResult worked = Result();
-        if (!worked.RunOf.TryGetValue(Cell(cell), out int r)) return "";
+        if (!worked.RunOf.TryGetValue(Cell(cell), out int r)) return "PhobosComputing_RunSwitchOff".Translate().Resolve();
         DataRun run = worked.Runs[r];
-        return run.Fault switch
-        {
-            DataRunFault.TooLong => "PhobosComputing_RunTooLong".Translate(run.Cells.Count.Named("CELLS"), DataNetFigures.Cable.MostCellsARun.Named("MOST")).Resolve(),
-            DataRunFault.NeedsSwitch => "PhobosComputing_RunNeedsSwitch".Translate(run.Cells.Count.Named("CELLS"), run.Devices.Count.Named("COUNT")).Resolve(),
-            DataRunFault.SwitchOff => "PhobosComputing_RunSwitchOff".Translate(run.Cells.Count.Named("CELLS")).Resolve(),
-            _ => "PhobosComputing_RunJoins".Translate(run.Cells.Count.Named("CELLS"), run.Devices.Count.Named("COUNT")).Resolve(),
-        };
+        return "PhobosComputing_RunJoins".Translate(run.Cells.Count.Named("CELLS"), run.Devices.Count.Named("COUNT")).Resolve();
     }
 
     // ---- What is shown while cable or things on the network are placed ----
 
-    /// <summary>Shows the cable that lies under floors. Call on a frame while something that joins the network is being placed.</summary>
+    /// <summary>
+    /// Shows every run of cable over whatever stands on it, buried or not, as the game shows its conduits (Framework 0.915.0; before it, only what lay under
+    /// floors). Call on a frame while cable or something that joins it is being placed or taken up.
+    /// </summary>
     public void DrawWhilePlacing()
     {
         CellRect view = Find.CameraDriver.CurrentViewRect;
         foreach (Building_PhobosDataCable cable in laid.Values)
         {
-            if (cable.UnderFloor && view.Contains(cable.Position))
-                Graphics.DrawMesh(MeshPool.plane10, cable.Position.ToVector3ShiftedWithAltitude(AltitudeLayer.MetaOverlays), Quaternion.identity, cable.Graphic.MatSingleFor(cable), 0);
+            if (!view.Contains(cable.Position)) continue;
+            if (cable.UnderFloor && Seen.Wants("framework.hidden-shown", cable)) Seen.Note("framework.hidden-shown", cable, cable.def.defName, "data cable");
+            Graphics.DrawMesh(MeshPool.plane10, cable.Position.ToVector3ShiftedWithAltitude(AltitudeLayer.MetaOverlays), Quaternion.identity, cable.Graphic.MatSingleFor(cable), 0);
         }
     }
 }
 
-/// <summary>Where data cable may go: not on other cable; and while it is placed, the cable under floors shows.</summary>
+/// <summary>
+/// Where data cable may go, as the game's own conduits: anywhere but on cable of its own kind, laid or planned. Another kind takes its place (their shared replace
+/// tag): a cable sunk under the floor, or brought back up. While it is placed, all the cable shows.
+/// </summary>
 public class PlaceWorker_PhobosDataCable : PlaceWorker
 {
-    public override AcceptanceReport AllowsPlacing(BuildableDef checkingDef, IntVec3 loc, Rot4 rot, Map map, Thing? thingToIgnore = null, Thing? thing = null) =>
-        map.GetComponent<MapComponent_PhobosDataNet>().HasCable(loc) ? new AcceptanceReport("PhobosComputing_CableHere".Translate()) : AcceptanceReport.WasAccepted;
+    public override AcceptanceReport AllowsPlacing(BuildableDef checkingDef, IntVec3 loc, Rot4 rot, Map map, Thing? thingToIgnore = null, Thing? thing = null)
+    {
+        List<Thing> here = loc.GetThingList(map);
+        for (int i = 0; i < here.Count; i++)
+        {
+            if (here[i] == thingToIgnore) continue;
+            ThingDef? built = here[i].def.entityDefToBuild as ThingDef ?? here[i].def;
+            if (Building_PhobosDataCable.Is(built) && UndersideRule.Meets(sameNetworkHere: true, GenConstruct.CanReplace(checkingDef, here[i].def)) == PieceMeeting.Refused)
+                return new AcceptanceReport("PhobosComputing_CableHere".Translate());
+        }
+        return AcceptanceReport.WasAccepted;
+    }
 
     public override void DrawGhost(ThingDef def, IntVec3 center, Rot4 rot, Color ghostCol, Thing? thing = null) =>
         Find.CurrentMap.GetComponent<MapComponent_PhobosDataNet>().DrawWhilePlacing();
 }
 
-/// <summary>On a thing that joins the data network: while it is placed, the cable under floors shows.</summary>
+/// <summary>On a thing that joins the data network: while it is placed, all the cable shows.</summary>
 public class PlaceWorker_PhobosDataPort : PlaceWorker
 {
     public override void DrawGhost(ThingDef def, IntVec3 center, Rot4 rot, Color ghostCol, Thing? thing = null) =>

@@ -10,7 +10,7 @@ using Verse;
 namespace Phobos.Framework.Plants;
 
 /// <summary>
-/// What is drawn while pipes are placed: the pipes under floors, and the pipe under each machine. A machine shows nothing of where it joins (Framework 0.760.0,
+/// What is drawn while pipes are placed: every pipe, over what stands on it (Framework 0.915.0; before it, those under floors), and the pipe under each machine. A machine shows nothing of where it joins (Framework 0.760.0,
 /// the owner's direction of 17 Dec 2026): its whole underside is laid with its pipe, so a pipe beside it anywhere joins it, as the game's own conduits do. Since
 /// 0.763.0 that underside is drawn in the pipe's own picture while pipes or machines are placed and while the machine is selected, as Rimefeller's hidden pipe
 /// under a machine is. It is only a picture: no pipe is laid there, so a machine with several goods on one pipe keeps them apart.
@@ -23,8 +23,8 @@ public static class PipeMarks
     /// </summary>
     public static float Lift(PipeKind kind, PhobosPipedDef? good) => PipeLayerRule.Lift((int)kind, good?.index) * Altitudes.AltInc;
 
-    /// <summary>A pipe under the floor, drawn over it, at its good's height.</summary>
-    public static void DrawHidden(Building_PhobosGasPipe pipe) => Draw(pipe.Position, pipe.Graphic.MatSingleFor(pipe), Lift(pipe.Kind, pipe.Good), 0f);
+    /// <summary>A pipe, buried or not, drawn over what stands on it, at its good's height.</summary>
+    public static void DrawLaid(Building_PhobosGasPipe pipe) => Draw(pipe.Position, pipe.Graphic.MatSingleFor(pipe), Lift(pipe.Kind, pipe.Good), 0f);
 
     /// <summary>
     /// One cell of a machine's underside: the pipe of this kind, joined towards <paramref name="links"/>, in the colour of <paramref name="good"/>, or bare where
@@ -103,13 +103,13 @@ public class PlaceWorker_PhobosGasPipe : PlaceWorker
         return AcceptanceReport.WasAccepted;
     }
 
-    /// <summary>Shows the hidden pipes and machine undersides of the good being placed only (Framework 0.806.1), so laying liquid oxygen shows only liquid oxygen.</summary>
+    /// <summary>Shows the pipes and machine undersides of the good being placed only (Framework 0.806.1), so laying liquid oxygen shows only liquid oxygen.</summary>
     public override void DrawGhost(ThingDef def, IntVec3 center, Rot4 rot, Color ghostCol, Thing? thing = null) =>
         MapComponent_PhobosPipes.For(Find.CurrentMap, KindOf(def)).DrawWhilePlacing(PhobosPipeCarries.Of(def));
 }
 
 /// <summary>
-/// On a machine with ports: shows the hidden pipes while it is placed. Since Framework 0.805.0 it refuses nothing: each store joins only the pipes of its own
+/// On a machine with ports: shows the pipes while it is placed. Since Framework 0.805.0 it refuses nothing: each store joins only the pipes of its own
 /// good, so a machine may stand beside any pipe, as the game's own buildings stand beside any conduit.
 /// </summary>
 public class PlaceWorker_PhobosPlantPorts : PlaceWorker

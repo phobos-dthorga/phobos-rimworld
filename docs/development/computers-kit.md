@@ -207,7 +207,7 @@ Notching the amateur bands was the remedy each pressed for, so a notched adapter
 | --- | --- | --- | --- | --- |
 | CK19 | **The network as a graph**, rebuilt on change, per map | The base for the rows below | On change only | None |
 | CK20 | **Data cable**, laid like a power conduit, under walls and floors | **Lets** a fast sure network. **Stops** nothing. **Changes** the colony's building plan. **Noticed by**: raiders who cut it [A, later], fire | The graph | Low |
-| CK21 | **A switch** joins runs and adds ports; unpowered, its runs fall apart | **Lets** a network grow past one run. **Noticed by**: the network page, which shows the break | The graph | None |
+| CK21 | **A switch** joins runs; unpowered, its runs fall apart (since Framework 0.915.0 it only parts a network, as the game's power switch does) | **Lets** a player cut a network in two. **Noticed by**: the network page, which shows the break | The graph | None |
 | CK22 | **A wireless access point** on the network; machines and carried devices with a wireless card join it | **Lets** the laptop and the pocket terminal ([pocket computers](radio-pocket-computers.md), PT1, PT6) work anywhere in reach. **Noticed by**: the device's own page | See CK23 | None |
 | CK23 | **Wireless speed is the radio's sum**: the one link budget (the radio's rule) with a short-range emitter, walls as loss, the room's noise. Worked out when a device joins, moves room, or the noise changes by a step; a carried device asks at most every 250 ticks | **Lets** an antenna, a better place for the access point, or a quieter room buy speed. **Stops** a wall of stone being free. **Noticed by**: the link sheet, as any link | One link per device, on change. **A colony with fifty wireless devices needs a recording before this is built** | None |
 | CK24 | **Wireless is on the air**: it is an emitter in the emitter list (GAT5 to GAT7, built), so a jammer on its band stops it, signals listening hears it (RS4), and plain traffic can be read by someone near with the gear, while the setting for that is on | **Stops** wireless being a free cable. **Changes** what goes over it. **Noticed by**: enemies, the spectrum views | Emitters are listed on change | Moderate: mail read by others. It follows the existing setting for plain mail |
@@ -533,16 +533,36 @@ Slice 6's first part: CK19 to CK21, CK6's cable card and CK28's way out, without
 
 | Piece | As built |
 | --- | --- |
-| **The rule** | `Computing/Rules/DataNetRule.cs`, game-free with tests (`DataNetRuleTests`). Cable joins side by side into runs. A thing touches a run under it or beside it. **A run joins two things; three or more on one run need a switch with power on it** [A: real cable is point to point, a switch is the hub]; **a run is at most 100 cells** [authored, CK20]. A switch with power joins every run it touches; without power it joins nothing, so its runs fall apart (CK21). A computer touching two runs joins them [A, a simplification: it passes data through]. Each network keeps its computers, switches, ways out, runs and slowest hop |
+| **The rule** | `Computing/Rules/DataNetRule.cs`, game-free with tests (`DataNetRuleTests`). Cable joins side by side into runs. A thing touches a run under it or beside it. Until Framework 0.915.0 a run joined two things, more needed a switch, and a run was at most 100 cells; [since then](#the-cable-as-a-conduit-framework-0915) it follows the game's conduits. A computer touching two runs joins them [A, a simplification: it passes data through]. Each network keeps its computers, switches, ways out, runs and slowest hop |
 | **One walk for laid networks** | `Rules/CellGroupsRule.cs`: the side-by-side walk the gas pipes did alone (`PipeNetRule`), now shared by both (the one-place rule). The feedline is Vanilla Expanded Framework's own pipe net and keeps its own |
 | **The port** | `CompProperties_PhobosDataPort` (kind `Machine`, `Switch` or `Gateway`) puts any building on the network, in XML, so another mod's machine joins with one line. A computer joins through a fitted network card of kind `Cable` (`networkKind`, `networkMbitPerSecond` on the part, 1,000 by default); a card failed of wear gives nothing. The machine tells its comps when a part is fitted or taken out (`IMachinePartsWatcher`) |
 | **The map's network** | `MapComponent_PhobosDataNet`: cable and ports join and leave it as they spawn and go; the rule runs again only when asked after a change, so nothing is worked out between changes, and nothing is saved |
-| **The cable** (CK20) | `Building_PhobosDataCable`; Radio's `PhobosRadio_DataCable` (1 steel, 35 work, as the game's conduit) and `PhobosRadio_DataCableUnderFloor` (2 steel, 140 work, drawn only while cable or ports are placed) [O: "Like conduit, plus hidden"; the costs A]. Link flag `Custom4`: none of the owner's 405 mods uses it [C, 13 Dec 2026]. Its atlas is drawn by `scripts/art/draw_data_cable.py`, as the coax's and the gas pipe's are |
+| **The cable** (CK20) | `Building_PhobosDataCable`; Radio's `PhobosRadio_DataCable`, `PhobosRadio_DataCableUnderFloor` (drawn only while cable or ports are placed) [O: "Like conduit, plus hidden"] and, since Radio 0.565.0, `PhobosRadio_DataCableWaterproof`, each with the figures of the game's conduit of its kind. Link flag `Custom4`: none of the owner's 405 mods uses it [C, 13 Dec 2026]. Its atlas is drawn by `scripts/art/draw_data_cable.py`, as the coax's and the gas pipe's are |
 | **The switch** (CK21) | `PhobosRadio_DataSwitch`: 1 by 1, 20 W [A], 15 steel and a component; it watches its own power once in 250 ticks (one comparison) and tells the network when it changes. Its picture is a paid try (about US$0.055), shipped so the build is whole, for the owner to pick again |
 | **The way out** (CK28) | Radio's base station, radio terminal and HF station carry the port as `Gateway`: cable touching one puts it on the network, and every computer there says it has a way out. **Nothing travels through it yet**: that needs files (slice 6's second part) |
-| **What players read** | A computer's inspect pane: its network (how many computers, the slowest link) and whether it has a way out, or the one thing it waits for (no card, no cable, a run too long, three on a run with no switch, a switch with no power). A cable's: its run's length and what it touches, or why it joins nothing |
+| **What players read** | A computer's inspect pane: its network (how many computers, the slowest link) and whether it has a way out, or the one thing it waits for (no card, no cable, a switch with no power). A cable's: its run's length and what it touches, or that the switch above it cuts it |
 | **Its cost** (the radio's rule: stated before it is built) | **Nothing between changes.** A change (cable laid or taken up, a port built or gone, a card in or out, a switch's power) marks the map's network; the next look at a pane works it out once: a walk of the cable cells, a look at the five cells round each port's cells, and a union of the ports. A colony of 500 cable cells and 20 ports is a few thousand set lookups, once per change, under the timing section "data network". A switch adds one comparison every 250 ticks, a station one modulo a tick. Measured with MS15's second recording, on the owner's word |
-| **Seen in play** | `computing.network-joined` (row 2380), `computing.network-switch` and `computing.network-switch-off` (2381), `computing.network-way-out` (2383); the run too long is row 2382 |
+| **Seen in play** | `computing.network-joined` (row 2380), `computing.network-switch` and `computing.network-switch-off` (2381), `computing.network-way-out` (2383), `computing.network-long` (2382), `computing.network-shared` (3189), `framework.hidden-shown` (3190) |
+
+### The cable as a conduit (Framework 0.915)
+
+**[O], 28 Dec 2026**: the data cables "need the same treatment that our chemical pipes received in that they are just like vanilla power conduits in ALL
+respects". The same day, of every hidden piece: "doesn't mean literally invisible from view. It's just hidden from view until you go to build with" it.
+
+| The game's conduit [C: 1.7's code and Core's Defs] | Data cable now |
+| --- | --- |
+| Joins everything that touches the line, at any length | The same: the two-things rule and the 100 cells, both the agent's [A], are gone |
+| A power switch passes power while on and parts the line while off | The network switch does, on its own cells, cable beneath it included. It needs power as well |
+| Conduits replace one another (a shared replace tag), and only the same kind is refused | The same, laid or planned |
+| Three kinds: ordinary, hidden, waterproof | The same three, with the conduits' costs, work, hit points, beauty, burning and nothing back when taken up |
+| A hidden conduit is no target, does not burn, and does not widen the home area | The same |
+| The whole grid shows over walls while anything electrical is placed, hidden parts too | The same while cable, a computer, a station or a switch is placed; and for our gas, liquid and heated pipes |
+| A hidden conduit's plan is drawn | Ours was not: the game gives a plan the drawer of what it plans, and ours had none. `LaidPieces` gives it one, for cable and pipes |
+| "Deconstruct conduit" takes up conduits alone and shows the grid | **Deconstruct data cable** and **Deconstruct pipes** |
+
+- **Machines side by side with no cable between are not joined** [A]: the game's lamps and benches are not either, our pipes are not, and a persona core kept
+  off the network must stay off it. A computer touching two runs still joins them, as a pipe passes through a machine.
+- **Its cost**: nothing between changes, as before. While something is being placed, one small picture for each cell of cable in view.
 
 ## Files and the home's store, as built (Framework 0.640)
 

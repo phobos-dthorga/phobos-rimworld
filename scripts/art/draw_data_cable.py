@@ -1,4 +1,4 @@
-"""Draws the data cable's linked atlas, its blueprint and its button (docs/development/computers-kit.md, CK20).
+"""Draws the data cable's linked atlas, its blueprint and its button, and the waterproof cable's atlas and button (docs/development/computers-kit.md, CK20).
 
     python scripts/art/draw_data_cable.py [--out FOLDER]
 
@@ -28,6 +28,8 @@ UP, RIGHT, DOWN, LEFT = 1, 2, 4, 8
 
 # The blue of a common network cable, with a light along its top and a shade along its foot; the clip in steel grey.
 BLUE = ((58, 112, 190, 255), (128, 176, 236, 255), (36, 74, 130, 255))
+# The waterproof cable's sealed jacket: a dark sea green.
+SEALED = ((44, 104, 96, 255), (112, 176, 164, 255), (26, 66, 62, 255))
 CLIP_GREY = ((150, 152, 156, 255), (214, 216, 220, 255), (104, 106, 110, 255))
 PLAN = (None, (255, 255, 255, 255), None)
 
@@ -89,10 +91,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--out', type=Path, default=OUT)
     args = parser.parse_args(argv)
-    icon = tile(RIGHT | DOWN, BLUE).crop((EDGE, EDGE, TILE, TILE)).resize((128, 128), Image.LANCZOS)
+    def icon(fills):
+        return tile(RIGHT | DOWN, fills).crop((EDGE, EDGE, TILE, TILE)).resize((128, 128), Image.LANCZOS)
+
     for name, picture, what in (('Linked/DataCable_Atlas', atlas(BLUE), 'The data cable, sixteen tiles for the game to join.'),
                                 ('Linked/DataCable_Blueprint_Atlas', atlas(PLAN), 'The data cable as planned.'),
-                                ('UI/DataCable', icon, "The data cable's button.")):
+                                ('UI/DataCable', icon(BLUE), "The data cable's button."),
+                                ('Linked/DataCableWaterproof_Atlas', atlas(SEALED), 'The waterproof data cable, sixteen tiles for the game to join.'),
+                                ('UI/DataCableWaterproof', icon(SEALED), "The waterproof data cable's button.")):
         path = args.out / (name + '.png')
         path.parent.mkdir(parents=True, exist_ok=True)
         picture.save(path, optimize=True)

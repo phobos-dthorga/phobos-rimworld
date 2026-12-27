@@ -11,7 +11,7 @@ public enum DataLinkKind
     Cable,
 }
 
-/// <summary>What a thing on the data network is: a computer, a switch that joins runs, or a way out to the rest of the world.</summary>
+/// <summary>What a thing on the data network is: a computer, a switch that carries cable on or stops it, or a way out to the rest of the world.</summary>
 public enum DataDeviceKind
 {
     Machine,
@@ -25,15 +25,6 @@ public enum DataDeviceKind
 /// </summary>
 public readonly record struct DataDevice(IReadOnlyList<PipeCell> Cells, DataDeviceKind Kind, bool Joins, double MbitPerSecond);
 
-/// <summary>Why a run of cable joins nothing: it is longer than a run may be, or three or more things share it with no switch to join them.</summary>
-public enum DataRunFault
-{
-    None,
-    TooLong,
-    NeedsSwitch,
-    SwitchOff,
-}
-
 /// <summary>Why a thing is on no network.</summary>
 public enum DataDeviceFault
 {
@@ -42,28 +33,23 @@ public enum DataDeviceFault
     NoCard,
     /// <summary>No cable touches it.</summary>
     NoCable,
-    /// <summary>Every run it touches is longer than a run may be.</summary>
-    RunTooLong,
-    /// <summary>Every run it touches is shared by three or more things, with no switch on it.</summary>
-    NeedsSwitch,
-    /// <summary>A switch without power; or every run it touches waits on such a switch.</summary>
+    /// <summary>A switch without power; or a thing that nothing but such a switch touches.</summary>
     SwitchOff,
 }
 
 /// <summary>The figures a data network is worked out with. [authored]: docs/development/computers-kit.md, CK19 to CK21.</summary>
-public readonly record struct DataNetFigures(int MostCellsARun, double CableMbitPerSecond)
+public readonly record struct DataNetFigures(double CableMbitPerSecond)
 {
-    /// <summary>A run of a hundred cells at most, then a switch; a gigabit a second, as copper Ethernet carries (IEEE 802.3ab).</summary>
-    public static readonly DataNetFigures Cable = new(100, 1000);
+    /// <summary>A gigabit a second, as copper Ethernet carries (IEEE 802.3ab).</summary>
+    public static readonly DataNetFigures Cable = new(1000);
 }
 
-/// <summary>One run of cable: its cells, the things that touch it and why it joins nothing, if it does not.</summary>
+/// <summary>One run of cable, however long: its cells, those of the switches that carry it on among them, and the things that touch it.</summary>
 public sealed class DataRun
 {
     public readonly List<PipeCell> Cells = new();
     /// <summary>The things touching it, by their place in the list given; those that do not join are among them.</summary>
     public readonly List<int> Devices = new();
-    public DataRunFault Fault;
 }
 
 /// <summary>Things that reach one another.</summary>
@@ -78,7 +64,7 @@ public sealed class DataNetwork
     public int Gateways;
 }
 
-/// <summary>What the rule worked out: the runs, the networks, and for each thing its network (or -1) and why not.</summary>
+/// <summary>What the rule worked out: the runs, the networks, and for each thing its network (or -1) and why not. Cable under a switch without power is in no run.</summary>
 public sealed class DataNetResult
 {
     public readonly List<DataRun> Runs = new();
@@ -89,18 +75,31 @@ public sealed class DataNetResult
 }
 
 /// <summary>
-/// Which things on a map's data cable reach one another (Framework 0.637.0; docs/development/computers-kit.md, CK19 to CK21). Cable joins side by
-/// side into runs (<see cref="CellGroupsRule"/>). A thing touches a run that lies under it or beside it. A run joins the things that touch it
-/// when it is no longer than a run may be and, where three or more share it, a switch with power is one of them: cable joins two things, a
-/// switch joins many [A]. A switch with power joins every run it touches into one network; without power it joins nothing, so its runs fall
-/// apart. A computer joins only with a cable card. Worked out again only when something changes; nothing about it is saved. Game-free.
+/// Which things on a map's data cable reach one another (Framework 0.637.0; docs/development/computers-kit.md, CK19 to CK21). Since 0.915.0 it follows the
+/// game's own power conduits (the owner's direction of 28 Dec 2026: "just like vanilla power conduits in ALL respects"): cable joins side by side into runs
+/// (<see cref="CellGroupsRule"/>) of any length, and a run joins everything that touches it, lying under it or beside it, however many. A switch is what the
+/// game's power switch is: with power its cells carry the cable on, and without it nothing passes there, not even along cable laid beneath it. A computer joins
+/// only with a cable card, and one touching two runs joins them. Worked out again only when something changes; nothing about it is saved. Game-free.
 /// </summary>
 public static class DataNetRule
 {
     public static DataNetResult Work(HashSet<PipeCell> cable, IReadOnlyList<DataDevice> devices, DataNetFigures figures)
     {
         var result = new DataNetResult();
-        (List<List<PipeCell>> groups, Dictionary<PipeCell, int> groupOf) = CellGroupsRule.Groups(cable);
+        // A switch carries the cable over its own cells, or stops it there.
+        var carries = new HashSet<PipeCell>(cable);
+        var stopped = new HashSet<PipeCell>();
+        foreach (DataDevice device in devices)
+        {
+            if (device.Kind != DataDeviceKind.Switch) continue;
+            foreach (PipeCell cell in device.Cells)
+            {
+                if (device.Joins) carries.Add(cell);
+                else stopped.Add(cell);
+            }
+        }
+        carries.ExceptWith(stopped);
+        (List<List<PipeCell>> groups, Dictionary<PipeCell, int> groupOf) = CellGroupsRule.Groups(carries);
         foreach (List<PipeCell> group in groups)
         {
             var run = new DataRun();
@@ -123,30 +122,7 @@ public static class DataNetRule
             foreach (int run in mine) result.Runs[run].Devices.Add(d);
         }
 
-        // Which runs work.
-        foreach (DataRun run in result.Runs)
-        {
-            if (run.Cells.Count > figures.MostCellsARun)
-            {
-                run.Fault = DataRunFault.TooLong;
-                continue;
-            }
-            int joining = 0;
-            bool hub = false, deadHub = false;
-            foreach (int d in run.Devices)
-            {
-                DataDevice device = devices[d];
-                if (device.Kind == DataDeviceKind.Switch)
-                {
-                    if (device.Joins) hub = true;
-                    else deadHub = true;
-                }
-                if (device.Joins) joining++;
-            }
-            if (joining > 2 && !hub) run.Fault = deadHub ? DataRunFault.SwitchOff : DataRunFault.NeedsSwitch;
-        }
-
-        // Things joined by the runs that work.
+        // Things joined by the runs they touch.
         var parent = new int[devices.Count];
         for (int d = 0; d < parent.Length; d++) parent[d] = d;
         int Root(int d)
@@ -165,33 +141,15 @@ public static class DataNetRule
             }
             if (touches[d].Count == 0)
             {
-                why[d] = DataDeviceFault.NoCable;
+                why[d] = TouchesAny(device, stopped) ? DataDeviceFault.SwitchOff : DataDeviceFault.NoCable;
                 continue;
             }
-            DataRunFault worst = DataRunFault.None;
-            bool any = false;
             foreach (int r in touches[d])
             {
-                DataRun run = result.Runs[r];
-                if (run.Fault != DataRunFault.None)
-                {
-                    if (worst == DataRunFault.None) worst = run.Fault;
-                    continue;
-                }
-                any = true;
-                foreach (int other in run.Devices)
+                foreach (int other in result.Runs[r].Devices)
                 {
                     if (devices[other].Joins) parent[Root(other)] = Root(d);
                 }
-            }
-            if (!any)
-            {
-                why[d] = worst switch
-                {
-                    DataRunFault.TooLong => DataDeviceFault.RunTooLong,
-                    DataRunFault.SwitchOff => DataDeviceFault.SwitchOff,
-                    _ => DataDeviceFault.NeedsSwitch,
-                };
             }
         }
 
@@ -221,13 +179,26 @@ public static class DataNetRule
             }
             foreach (int r in touches[d])
             {
-                if (result.Runs[r].Fault != DataRunFault.None || network.Runs.Contains(r)) continue;
+                if (network.Runs.Contains(r)) continue;
                 network.Runs.Add(r);
                 network.SlowestMbitPerSecond = Math.Min(network.SlowestMbitPerSecond, figures.CableMbitPerSecond);
             }
         }
         result.Why = why;
         return result;
+    }
+
+    static bool TouchesAny(DataDevice device, HashSet<PipeCell> cells)
+    {
+        foreach (PipeCell cell in device.Cells)
+        {
+            if (cells.Contains(cell)) return true;
+            for (int side = 0; side < 4; side++)
+            {
+                if (cells.Contains(cell.Beside(side))) return true;
+            }
+        }
+        return false;
     }
 
     static void Touch(DataNetResult result, PipeCell cell, List<int> into)

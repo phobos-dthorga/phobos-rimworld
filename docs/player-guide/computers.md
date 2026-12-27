@@ -10,8 +10,7 @@
 - **Parts wear as the machine runs**, twice as fast while its chips are hot. A worn part warns at four fifths of its life, slows the
   machine at nine tenths, and fails at its end. D'thorga Framework's settings **Parts of working machines wear** and **How fast they
   wear** cover computers too, disks included.
-- **Three or more things on one run of data cable need a network switch with power on it**, and so does a run longer than 100 cells.
-  A switch without power splits its runs.
+- **A network switch that is off or without power cuts the cable it stands on.** An ordinary network needs no switch.
 - **A server rack that is its home's store must be on the same cable as the radio station**, or files wait at the station.
 - **A store's disk that fails loses the files on it**, unless its disks are joined into an array that can spare it (research **disk
   arrays**, then the rack's **Disks** button).
@@ -65,7 +64,10 @@ Each part's figures are what it gives at full work. A part's life is the hours i
 
 ## Join them up
 
+- **Data cable works like a power conduit**: one run joins everything it touches, at any length. Place one kind over another to swap it.
 - **A computer with a network card joins the data cable that lies under it or beside it.**
+- **Cable under the floor shows while you build anything that joins it.** To take cable up, use **Deconstruct data cable** in the Radio tab,
+  which shows it too.
 - **A radio base station, radio terminal or HF station that the cable touches is the network's way out**: what comes in by radio
   comes through it to the home's store.
 - **Select a computer** to see its network, or the one thing it waits for. **Select a cable** for how long its run is.
@@ -75,9 +77,10 @@ Each part's figures are what it gives at full work. A part's life is the hours i
 <!-- Filled from the files by `python scripts/doc-tables.py --write`: the Cost column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Thing | Cost | What it does |
 | --- | --- | --- |
-| **Data cable** | 1 steel | Laid like a power conduit, under walls and doors. Joins two things; at most 100 cells a run |
-| **Data cable under the floor** | 2 steel | The same, hidden; it shows only while cable, computers or switches are placed. Four times the work to lay |
-| **Network switch** | 15 steel, 1 component | 1 x 1, 20 W. Joins the runs it touches, and lets three or more share a run. Without power its runs fall apart |
+| **Data cable** | 1 steel | Laid under walls and other buildings |
+| **Waterproof data cable** | 10 steel | The same, through shallow water or mud |
+| **Data cable under the floor** | 2 steel | The same, hidden. Tougher, does not burn, and raiders leave it alone; eight times the work to lay |
+| **Network switch** | 15 steel, 1 component | 1 x 1, 20 W. Carries the cable on while it has power, and cuts it when it has none |
 <!-- end generated -->
 
 ## The home's store

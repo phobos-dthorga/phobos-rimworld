@@ -68,15 +68,13 @@
   <PhobosComputing_NetNoWayOut>No way out: nothing on this network reaches beyond the colony.</PhobosComputing_NetNoWayOut>
   <PhobosComputing_NetNoCard>Not on the data network: it has no network card.</PhobosComputing_NetNoCard>
   <PhobosComputing_NetNoCable>Not on the data network: no data cable touches it.</PhobosComputing_NetNoCable>
-  <PhobosComputing_NetRunTooLong>Not on the data network: its cable run is longer than {MOST} cells. Put a switch in it.</PhobosComputing_NetRunTooLong>
-  <PhobosComputing_NetNeedsSwitch>Not on the data network: three or more things share its cable run. Put a switch with power on it.</PhobosComputing_NetNeedsSwitch>
   <PhobosComputing_NetSwitchOff>Not on the data network: the switch on its cable is off or has no power.</PhobosComputing_NetSwitchOff>
-  <PhobosComputing_NetSwitchNoPower>Off or without power: the cable runs it joins are apart.</PhobosComputing_NetSwitchNoPower>
+  <PhobosComputing_NetSwitchNoPower>Off or without power: data cable is cut here.</PhobosComputing_NetSwitchNoPower>
   <PhobosComputing_RunJoins>A run of {CELLS} cells, touching {COUNT} things.</PhobosComputing_RunJoins>
-  <PhobosComputing_RunTooLong>A run of {CELLS} cells, longer than the {MOST} a run may be. It joins nothing: put a switch in it.</PhobosComputing_RunTooLong>
-  <PhobosComputing_RunNeedsSwitch>A run of {CELLS} cells shared by {COUNT} things. It joins nothing: three or more need a switch with power on the run.</PhobosComputing_RunNeedsSwitch>
-  <PhobosComputing_RunSwitchOff>A run of {CELLS} cells whose switch is off or has no power. It joins nothing.</PhobosComputing_RunSwitchOff>
+  <PhobosComputing_RunSwitchOff>Cut here: the switch above it is off or has no power.</PhobosComputing_RunSwitchOff>
   <PhobosComputing_CableHere>There is data cable here already.</PhobosComputing_CableHere>
+  <PhobosComputing_DeconstructCable>Deconstruct data cable</PhobosComputing_DeconstructCable>
+  <PhobosComputing_DeconstructCableDesc>Take up data cable and nothing else. Cable under the floor shows while you choose.</PhobosComputing_DeconstructCableDesc>
   <!-- The home's store (Framework 0.640.0; CK13 to CK15, CK17). -->
   <PhobosComputing_StoreMark>Home's store</PhobosComputing_StoreMark>
   <PhobosComputing_StoreMarkDesc>Make this rack the store for its home. The home's recon pictures, mail, and copies waiting to be printed are kept on its disks, and it has as much room as its working disks. Files come to it from the radio station over the data cable, oldest first, at the speed of the cable or its slowest disk, whichever is slower. The station must be on the same network. A desktop computer on the network can then read recon pictures kept here, and print the copies.\n\nA home has one store. Marking another rack moves the store there, and its files come again from the station. With no store, everything is kept at the station, as before.</PhobosComputing_StoreMarkDesc>

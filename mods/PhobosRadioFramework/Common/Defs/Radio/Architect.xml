@@ -11,6 +11,7 @@
     <specialDesignatorClasses>
       <li>Designator_Cancel</li>
       <li>Designator_Deconstruct</li>
+      <li>Phobos.Framework.Plants.Designator_DeconstructDataCable</li>
     </specialDesignatorClasses>
     <modExtensions>
       <li Class="Phobos.Framework.Interface.PhobosNestedCategoryExtension" MayRequire="PhobosDthorga.Framework">

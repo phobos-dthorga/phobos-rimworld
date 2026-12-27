@@ -983,7 +983,7 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
     // ---- What is shown while pipes or machines are placed ----
 
     /// <summary>
-    /// Shows the pipes of this kind that lie under floors, and the pipe under every machine with a port of this kind (Framework 0.763.0). Call on a frame while
+    /// Shows every pipe of this kind, buried or not, and the pipe under every machine with a port of this kind (Framework 0.763.0). Call on a frame while
     /// something that joins pipes is being placed. With <paramref name="only"/>, the pipe of one good being laid (Framework 0.806.1), only that good's layer is
     /// shown, each underside in the middle of its cells where the pipe being laid will meet it; without, every good, side by side under each machine.
     /// </summary>
@@ -993,7 +993,11 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
         CellRect view = Find.CameraDriver.CurrentViewRect;
         foreach (Building_PhobosGasPipe pipe in laid.Values)
         {
-            if (pipe.UnderFloor && (only == null || pipe.Good == only) && view.Contains(pipe.Position)) PipeMarks.DrawHidden(pipe);
+            // Every pipe, over whatever stands on it, as the game shows its conduits (Framework 0.915.0; before it, only what lay under floors). A valve stands
+            // in the open and has a picture of its own.
+            if (pipe is Building_PhobosGasValve || (only != null && pipe.Good != only) || !view.Contains(pipe.Position)) continue;
+            if (pipe.UnderFloor && Seen.Wants("framework.hidden-shown", pipe)) Seen.Note("framework.hidden-shown", pipe, pipe.def.defName, "pipe");
+            PipeMarks.DrawLaid(pipe);
         }
         foreach ((CompPhobosPlant _, IntVec3 cell, LinkDirections links, PhobosPipedDef? good, float lane) in undersides)
         {

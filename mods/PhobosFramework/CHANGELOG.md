@@ -4,6 +4,35 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.915.0] - 2026-12-28 - Draft
+
+The owner's direction of 28 Dec 2026: data cables "just like vanilla power conduits in ALL respects", and hidden cables and pipes "hidden from view until you go to build with" them
+(docs/development/computers-kit.md, "The cable as a conduit"; test rows 2381, 2382 and 3189 to 3191). That a switch became a cut-off, and that machines side by side still need cable, are
+the agent's readings. No setting is added, removed or given a new default.
+
+### Added
+
+- **A tool takes up only pipes, and another only data cable**, showing what lies under the floor while you choose. They are beside the ordinary deconstruct tool in the Architect menu.
+
+### Changed
+
+- **One run of data cable joins everything it touches**, however many computers and stations, and however long it is. Three or more no longer need a switch, and the limit of 100 cells is gone.
+- **A network switch is now a way to cut the cable**, as the game's power switch cuts a conduit: with power it lets the network through, without power it stops it there.
+- **All your pipes or data cable show while you build with them**, over walls and machines, as power conduits do. Before, only those under the floor did.
+- **Data cable reaches out to the machines it joins**, so you can see that it touches them.
+
+### Fixed
+
+- **A planned pipe or data cable under the floor can be seen.** Its blueprint used to be invisible, so there was no telling where you had already planned one.
+
+### For modders
+
+- DataNetRule has no run faults and DataNetFigures no longest run; DataDeviceFault keeps NoCard, NoCable and SwitchOff. A pipe or cable Def with no drawer has its blueprint drawn by LaidPieces. An Architect tab may list Designator_DeconstructPipes or Designator_DeconstructDataCable among its special designators.
+
+### Save compatibility
+
+- Safe to update mid-game. Runs that were too long or lacked a switch join by themselves. A switch that is off, standing on a cable, now parts it.
+
 ## [0.914.4] - 2026-12-28 - Draft
 
 Test row 27 was taken back on 27 Dec 2026 by a check that took a tractor left parked on the world map for a caravan's camp. The tractor was right and the check was

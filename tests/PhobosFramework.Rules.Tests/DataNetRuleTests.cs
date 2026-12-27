@@ -35,27 +35,26 @@ public class DataNetRuleTests
     }
 
     [Fact]
-    public void ThreeOnOneRunNeedASwitch()
+    public void AnyNumberOfThingsShareARunWithNoSwitch()
     {
-        var devices = new[] { Machine(0, 1), Machine(3, 1), Machine(6, 1) };
-        var result = DataNetRule.Work(Row(0, 6), devices, Figures);
-        Assert.Empty(result.Networks);
-        Assert.Equal(DataRunFault.NeedsSwitch, result.Runs[0].Fault);
-        Assert.All(result.Why, why => Assert.Equal(DataDeviceFault.NeedsSwitch, why));
-    }
-
-    [Fact]
-    public void ASwitchWithPowerLetsManyShareARun()
-    {
-        var devices = new[] { Machine(0, 1), Machine(3, 1), Machine(6, 1), Switch(2, 1) };
+        var devices = new[] { Machine(0, 1), Machine(3, 1), Machine(6, 1), Gateway(5, -1) };
         var result = DataNetRule.Work(Row(0, 6), devices, Figures);
         Assert.Single(result.Networks);
         Assert.Equal(3, result.Networks[0].Machines);
-        Assert.Equal(1, result.Networks[0].Switches);
+        Assert.Equal(1, result.Networks[0].Gateways);
+        Assert.All(result.Why, why => Assert.Equal(DataDeviceFault.None, why));
     }
 
     [Fact]
-    public void ASwitchWithoutPowerSplitsItsRuns()
+    public void ARunMayBeAnyLength()
+    {
+        var result = DataNetRule.Work(Row(1, 400), new[] { Machine(0, 0), Machine(401, 0) }, Figures);
+        Assert.Single(result.Networks);
+        Assert.Equal(400, result.Runs[0].Cells.Count);
+    }
+
+    [Fact]
+    public void ASwitchBetweenTwoRunsJoinsThemOnlyWithPower()
     {
         // Two runs meet at the switch: x = 0..4 and x = 6..10, the switch at x = 5.
         var cable = Row(0, 4);
@@ -63,6 +62,7 @@ public class DataNetRuleTests
         var powered = DataNetRule.Work(cable, new[] { Machine(0, 1), Machine(10, 1), Switch(5, 0) }, Figures);
         Assert.Single(powered.Networks);
         Assert.Equal(powered.NetworkOf[0], powered.NetworkOf[1]);
+        Assert.Equal(1, powered.Networks[0].Switches);
 
         var off = DataNetRule.Work(cable, new[] { Machine(0, 1), Machine(10, 1), Switch(5, 0, powered: false) }, Figures);
         Assert.Equal(2, off.Networks.Count);
@@ -71,23 +71,46 @@ public class DataNetRuleTests
     }
 
     [Fact]
-    public void ARunThatNeededADeadSwitchSaysSo()
+    public void ASwitchWithoutPowerStopsTheCableLaidBeneathIt()
     {
-        var devices = new[] { Machine(0, 1), Machine(3, 1), Machine(6, 1), Switch(2, 1, powered: false) };
-        var result = DataNetRule.Work(Row(0, 6), devices, Figures);
-        Assert.Equal(DataRunFault.SwitchOff, result.Runs[0].Fault);
+        var devices = new[] { Machine(0, 1), Machine(10, 1), Switch(5, 0, powered: false) };
+        var result = DataNetRule.Work(Row(0, 10), devices, Figures);
+        Assert.Equal(2, result.Runs.Count);
+        Assert.Equal(2, result.Networks.Count);
+        Assert.False(result.RunOf.ContainsKey(new PipeCell(5, 0)));
+    }
+
+    [Fact]
+    public void ASwitchWithoutPowerBesideARunLeavesItWhole()
+    {
+        var devices = new[] { Machine(0, 1), Machine(10, 1), Switch(5, 1, powered: false) };
+        var result = DataNetRule.Work(Row(0, 10), devices, Figures);
+        Assert.Single(result.Networks);
+        Assert.Equal(2, result.Networks[0].Machines);
+    }
+
+    [Fact]
+    public void AThingTouchedOnlyByADeadSwitchSaysSo()
+    {
+        var result = DataNetRule.Work(Row(5, 5), new[] { Machine(5, 1), Switch(5, 0, powered: false) }, Figures);
         Assert.Equal(DataDeviceFault.SwitchOff, result.Why[0]);
     }
 
     [Fact]
-    public void ARunLongerThanAHundredCellsJoinsNothing()
+    public void ComputersSideBySideAreNotJoinedWithNoCable()
     {
-        var result = DataNetRule.Work(Row(1, 101), new[] { Machine(0, 0), Machine(102, 0) }, Figures);
-        Assert.Equal(DataRunFault.TooLong, result.Runs[0].Fault);
-        Assert.All(result.Why, why => Assert.Equal(DataDeviceFault.RunTooLong, why));
+        // As two lamps beside each other are not, and so a machine kept off the network stays off it.
+        var result = DataNetRule.Work(Row(1, 3), new[] { Machine(4, 0), Machine(5, 0) }, Figures);
+        Assert.Equal(DataDeviceFault.None, result.Why[0]);
+        Assert.Equal(DataDeviceFault.NoCable, result.Why[1]);
+    }
 
-        var hundred = DataNetRule.Work(Row(1, 100), new[] { Machine(0, 0), Machine(101, 0) }, Figures);
-        Assert.Single(hundred.Networks);
+    [Fact]
+    public void AComputerWithoutACardLeavesTheCableBeneathItWhole()
+    {
+        var result = DataNetRule.Work(Row(0, 6), new[] { Machine(0, 1), Machine(3, 0, card: false), Machine(6, 1) }, Figures);
+        Assert.Equal(DataDeviceFault.NoCard, result.Why[1]);
+        Assert.Equal(result.NetworkOf[0], result.NetworkOf[2]);
     }
 
     [Fact]

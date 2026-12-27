@@ -83,7 +83,8 @@ Laying the pipes:
 - **Build a machine over a pipe it uses and it takes that pipe up**, and gives back the steel. A pipe of another kind passes under
   it untouched. You can't lay a pipe under a machine that already has its own.
 - **Place a valve over a laid pipe of its gas to set it in**, or place pipe under the floor over a pipe to sink it: a builder takes the old piece up first.
-- **Pipe goes under walls and doors.** **Pipe under the floor** is hidden, and shows only while you are placing pipes or machines.
+- **Pipe goes under walls and doors.** **Pipe under the floor** is hidden, and shows while you are placing pipes
+  or machines, or using **Deconstruct pipes** in the Chemistry tab.
 - **A pipe holds nothing**, so breaking one lets nothing out.
 - **Pipes laid before Chemistry 0.24.0 turn into the pipe of what they carried.** One that carried nothing, or two gases at once, is
   taken up and its steel left where it lay.

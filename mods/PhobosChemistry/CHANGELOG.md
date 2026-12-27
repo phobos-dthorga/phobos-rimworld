@@ -4,6 +4,27 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.28.0] - 2026-12-28 - Draft
+
+Needs D'thorga Framework 0.915.0. The owner's direction of 28 Dec 2026, that hidden pipes are "hidden from view until you go to build with" them, as the game's hidden conduits are (test
+row 3190). The tool's words are the agent's. No setting is added, removed or given a new default.
+
+### Added
+
+- **Deconstruct pipes**, a tool in the Chemistry tab, takes up pipes and valves and nothing else, and shows what lies under the floor.
+
+### Changed
+
+- **Every pipe of the kind you are laying shows while you lay it**, over walls and machines, as power conduits do.
+
+### Fixed
+
+- **A planned pipe under the floor can be seen.** Its blueprint used to be invisible.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.27.0] - 2026-12-22 - Draft
 
 Needs D'thorga Framework 0.859.0. The owner's card ch-ammonia-leak of 22 Dec 2026, "Yes, always". The 5 kg that fills a cell is the agent's figure. No setting is new or changed.

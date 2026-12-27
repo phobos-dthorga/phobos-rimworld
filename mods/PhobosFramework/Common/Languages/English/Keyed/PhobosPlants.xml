@@ -115,6 +115,8 @@
   <PhobosPipe_OldPipesTakenUp>{COUNT} pieces of pipe left under {MACHINES} machines were taken up, as a machine now takes up the pipe it is built over. What they gave back lies beside each machine.</PhobosPipe_OldPipesTakenUp>
   <PhobosPipe_MachineOwnsUnderside>The {MACHINE} has its own pipe beneath it. Lay this one up to its side and it joins.</PhobosPipe_MachineOwnsUnderside>
   <PhobosPipe_AlreadyHere>There is already a {PIPE} here.</PhobosPipe_AlreadyHere>
+  <PhobosPipe_Deconstruct>Deconstruct pipes</PhobosPipe_Deconstruct>
+  <PhobosPipe_DeconstructDesc>Take up gas and liquid pipes and their valves, and nothing else. Pipes under the floor show while you choose. Where pipes of several goods share a cell, one goes at each pass.</PhobosPipe_DeconstructDesc>
   <PhobosPipe_ValveLabel>Open</PhobosPipe_ValveLabel>
   <PhobosPipe_ValveDesc>Whether what the pipe carries goes through. Somebody goes to turn it. Shut, it parts the pipe in two.</PhobosPipe_ValveDesc>
   <PhobosPipe_ValveShut>Shut</PhobosPipe_ValveShut>
