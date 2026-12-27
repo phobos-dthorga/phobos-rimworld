@@ -66,6 +66,31 @@ public static class FlightStates
     /// lifting off, settling onto a spot, or coming down where it is.</summary>
     public static bool NearGround(FlightState state) =>
         state is FlightState.TakeoffRoll or FlightState.LiftingOff or FlightState.Settling or FlightState.RollingLanding or FlightState.ComingDown;
+
+    /// <summary>
+    /// What the engines are doing in each state in the air, as its flight profile's phase (Framework 0.918.0; docs/development/vehicle-f35b.md, JT7).
+    /// Every state is named: before, one nobody listed burned as a hover without a word. tests/test_flight_state_phases.py refuses a state left
+    /// out. On the ground there is none here: that is the reader's, by whether the engines run.
+    /// </summary>
+    public static string? FuelPhase(FlightState state)
+    {
+        switch (state)
+        {
+            case FlightState.Ground: return null;
+            case FlightState.LiftingOff: return PhaseReader_OwnFlight.Hover;
+            case FlightState.Hover: return PhaseReader_OwnFlight.Hover;
+            case FlightState.Moving: return PhaseReader_OwnFlight.Forward;
+            case FlightState.Settling: return PhaseReader_OwnFlight.Hover;
+            case FlightState.ComingDown: return PhaseReader_OwnFlight.Hover;
+            case FlightState.TakeoffRoll: return PhaseReader_OwnFlight.TakeoffRoll;
+            case FlightState.RollingLanding: return PhaseReader_OwnFlight.RunwayLanding;
+            case FlightState.Orbit: return PhaseReader_OwnFlight.Forward;
+            case FlightState.LineWork: return PhaseReader_OwnFlight.Hover;
+            default:
+                VehicleSystemsMod.Logger.ErrorOnce("The flight state " + state + " names no fuel phase; it burns as a hover.");
+                return PhaseReader_OwnFlight.Hover;
+        }
+    }
 }
 
 /// <summary>
@@ -102,8 +127,20 @@ public class CompProperties_PhobosFlight : VehicleCompProperties
     /// hoist or ropes. A rotorcraft's ability to hover is still judged by its engines.
     /// </summary>
     public bool canHover = true;
-    /// <summary>An aeroplane's maximum take-off weight, kilograms: its full roll at this weight, and it may not go over it. 0: no limit.</summary>
+    /// <summary>The most it may weigh at take-off, kilograms, whichever way it goes: an aeroplane's full roll is at this weight. 0: no limit.
+    /// Since Framework 0.918.0 it holds for an aircraft that can hover too (docs/development/vehicle-f35b.md, JT2).</summary>
     public float maxTakeoffKilograms;
+    /// <summary>
+    /// Flies on its wings between hovers (Framework 0.918.0, JT3), as a jet with a lift fan does: over a map its hover margin says only whether it
+    /// can hover, never whether it stays up, and it circles where it would hold unless told to stop. For one whose <see cref="canHover"/> is true.
+    /// </summary>
+    public bool wingBorne;
+    /// <summary>Rolls to take off when the strip ahead is clear, though it could go straight up (JT12): a short roll saves fuel.</summary>
+    public bool prefersRoll;
+    /// <summary>For one that can hover and also take off on its wings alone (JT6): its runway roll at its most weight, cells; 0 for none.</summary>
+    public int runwayRollCells;
+    /// <summary>How many times its cruising speed it flies at between tiles on a dash with its afterburner (JT10); 1 for none.</summary>
+    public float dashSpeedFactor = 1f;
     /// <summary>The strip a rolling landing needs, cells (Framework 0.302.0); left out, its full roll.</summary>
     public int landingRollCells = -1;
     /// <summary>Its speed leaving the ground at the end of a roll, as a share of its top speed over the map (authored).</summary>
@@ -182,7 +219,11 @@ public class CompProperties_PhobosFlight : VehicleCompProperties
         if (workHeightMetres <= 0f || workHeightMetres > flightHeightMetres) yield return "workHeightMetres must be above 0 and no more than flightHeightMetres";
         if (ropePoints < 1 || ropeSlideMetresPerSecond <= 0f || hoistLoadedMetresPerSecond <= 0f || hoistEmptyMetresPerSecond <= 0f || hoistRatedKilograms <= 0f)
             yield return "ropePoints, rope and hoist speeds and the hoist's rated load must be positive";
-        if (!canHover && (maxTakeoffKilograms < 0f)) yield return "maxTakeoffKilograms may not be negative";
+        if (maxTakeoffKilograms < 0f) yield return "maxTakeoffKilograms may not be negative";
+        if (wingBorne && !canHover) yield return "wingBorne is for one that can hover: an aeroplane always flies on its wings";
+        if (runwayRollCells != 0 && (!canHover || runwayRollCells < shortestRollCells)) yield return "runwayRollCells is for one that can hover, and no shorter than shortestRollCells";
+        if (runwayRollCells > 0 && maxTakeoffKilograms <= 0f) yield return "runwayRollCells needs maxTakeoffKilograms, the weight it is the roll at";
+        if (dashSpeedFactor < 1f) yield return "dashSpeedFactor may not be under 1";
         if (landingRollCells > 0 && landingRollCells < shortestRollCells) yield return "landingRollCells may not be shorter than shortestRollCells";
         if (orbitRadiusCells < tightest) yield return $"orbitRadiusCells {orbitRadiusCells} is tighter than it can turn at its circling speed ({tightest:0.0} cells)";
     }
@@ -277,9 +318,21 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
 
     PhobosVehicleFlightProfileDef? Profile => CompPhobosVehicleSystems.Of(Vehicle)?.Powertrain?.Profile;
     float ForwardShare => Profile?.forwardFlightShare ?? 0.6f;
-    float RollingShare => Profile?.rollingShare ?? float.NaN;
-    /// <summary>Whether it can roll along a strip at all: an aeroplane always; a rotorcraft whose flight profile gives a rolling share.</summary>
-    public bool CanRoll => !Props.canHover || !float.IsNaN(RollingShare);
+    /// <summary>
+    /// The least hover margin it can roll off at: its flight profile's; or, for one lifted by thrust that gives none (Framework 0.918.0, JT1), its
+    /// hover limit in standard air over its most weight at take-off, which is what the published pair of weights would give.
+    /// </summary>
+    float RollingShare
+    {
+        get
+        {
+            float given = Profile?.rollingShare ?? float.NaN;
+            if (!float.IsNaN(given) || Props.maxTakeoffKilograms <= 0f || Train is not { LiftsByThrust: true } train) return given;
+            return (float)RollRule.RollingShareThrust(train.HoverLimitKg, Props.maxTakeoffKilograms);
+        }
+    }
+    /// <summary>Whether it can roll along a strip at all: an aeroplane always; one that hovers, with a rolling share or a runway roll.</summary>
+    public bool CanRoll => !Props.canHover || Props.runwayRollCells > 0 || !float.IsNaN(RollingShare);
     float HeightCells => Props.flightHeightMetres / FlightRules.MetresPerCell;
 
     // ---- Saving ----
@@ -308,6 +361,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         Scribe_Values.Look(ref orbitRadius, "PhobosFlight_OrbitRadius");
         Scribe_Values.Look(ref orbitSize, "PhobosFlight_OrbitSize", 1);
         Scribe_Values.Look(ref orbitClockwise, "PhobosFlight_OrbitClockwise", true);
+        ExposeLeaving();
         ExposeLines();
         ExposeRaider();
         ExposeDrop();
@@ -392,6 +446,9 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         landRolling = false;
         orbitX = orbitZ = float.NaN;
         rollFromX = rollFromZ = float.NaN;
+        rollAfterburner = false;
+        rollWay = TakeoffWay.StraightUp;
+        stopThere = false;
         departNodes = null;
         departAction = null;
         inTransit = false;
@@ -410,76 +467,25 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
 
     // ---- Orders: each says what it did, or why not ----
 
-    /// <summary>Why it may not leave the ground from where it stands now, or null: straight up, or too heavy for that, along a clear strip
-    /// ahead (Framework 0.151.0; since 0.153.0 for any flight, as it can circle where it cannot hover).</summary>
-    public string? TakeOffRefusal()
-    {
-        if (GroundRefusal() is { } ground) return ground;
-        (RollVerdict verdict, int cells, float m) = RollNeed();
-        if (verdict == RollVerdict.Refused) return TooHeavy(m);
-        if (verdict == RollVerdict.Rolls && StripAheadRefusal(cells) is { } why)
-        {
-            return "PhobosFlight_RefuseStrip".Translate(Vehicle.LabelShort.Named("VEHICLE"), cells.Named("CELLS"), why.Named("WHY")).Resolve();
-        }
-        return null;
-    }
-
-    /// <summary>
-    /// How it would leave the ground now (Framework 0.151.0): straight up when it can hover, or when the player's setting lets it past the
-    /// limit; else a roll along a strip of so many cells, or not at all (RollRule). The margin judged.
-    /// </summary>
-    public (RollVerdict Verdict, int Cells, float Margin) RollNeed()
-    {
-        if (!Props.canHover)
-        {
-            // Framework 0.302.0: an aeroplane always rolls, its roll set by its weight against its maximum take-off weight; with every engine
-            // out, or over that weight, it does not go.
-            float em = FlightRules.Margin(Vehicle);
-            if ((!float.IsNaN(em) && em <= 0f) || FlightRules.EnginesOut(Vehicle)) return (RollVerdict.Refused, 0, em);
-            double kg = MassKgNow();
-            if (!TakeoffRule.MayTakeOff(kg, Props.maxTakeoffKilograms)) return (RollVerdict.Refused, 0, em);
-            return (RollVerdict.Rolls, TakeoffRule.RollCells(kg, Props.maxTakeoffKilograms, Props.shortestRollCells, Props.fullRollCells), em);
-        }
-        if (!FlightRules.HoverRefused(Vehicle, out float m)) return (RollVerdict.Straight, 0, m);
-        RollVerdict verdict = RollRule.Judge(m, RollingShare);
-        return (verdict, verdict == RollVerdict.Rolls ? RollRule.StripCells(m, RollingShare, Props.shortestRollCells, Props.fullRollCells) : 0, m);
-    }
-
     /// <summary>Its weight now, kilograms: the engine model's, else Vehicle Framework's mass stat.</summary>
     double MassKgNow() => CompPhobosVehicleSystems.Of(Vehicle)?.Powertrain is { } train ? train.MassKg() : Vehicle.GetStatValue(StatDefOf.Mass);
 
-    /// <summary>Too heavy even to roll: how much lighter it must be, where it can roll at all.</summary>
-    string TooHeavy(float m)
-    {
-        VehiclePawn v = Vehicle;
-        NamedArgument who = v.LabelShort.Named("VEHICLE");
-        if (!Props.canHover)
-        {
-            // Framework 0.302.0: an aeroplane over its maximum take-off weight sheds the difference; with its engines out, it is not its weight.
-            double over = TakeoffRule.ShedKg(MassKgNow(), Props.maxTakeoffKilograms);
-            if (over <= 0) return "PhobosFlight_WhyEngines".Translate().Resolve();
-            return "PhobosFlight_RefuseTooHeavyShed".Translate(who, Mathf.Max(1f, (float)over).ToString("0").Named("KILOGRAMS")).Resolve();
-        }
-        double keep = RollRule.WeightShareToRoll(m, RollingShare, rotor: true);
-        if (double.IsNaN(keep) || CompPhobosVehicleSystems.Of(v)?.Powertrain is not { } train) return "PhobosFlight_RefuseTooHeavy".Translate(who).Resolve();
-        float shed = Mathf.Max(1f, (float)(train.MassKg() * (1 - keep)));
-        return "PhobosFlight_RefuseTooHeavyShed".Translate(who, shed.ToString("0").Named("KILOGRAMS")).Resolve();
-    }
-
-    /// <summary>The strip ahead for a roll of so many cells: why it will not do, or null. Its result is kept for the tick, since the launch
-    /// button asks every frame.</summary>
+    /// <summary>The strip ahead for a roll of so many cells: why it will not do, or null. Each length's answer is kept for the tick, since the
+    /// launch button asks for every way every frame.</summary>
     public string? StripAheadRefusal(int cells)
     {
         int now = Find.TickManager.TicksGame;
-        if (stripTick == now && stripCellsAsked == cells) return stripRefusal;
+        if (stripTick != now) stripAsked.Clear();
         stripTick = now;
-        stripCellsAsked = cells;
-        stripRefusal = FlightRules.StripRefusal(Vehicle, Vehicle.Position, Vehicle.Rotation, cells, Props.needsBuiltFloor, out _);
-        return stripRefusal;
+        if (stripAsked.TryGetValue(cells, out string? known)) return known;
+        string? refusal = FlightRules.StripRefusal(Vehicle, Vehicle.Position, Vehicle.Rotation, cells, Props.needsBuiltFloor, out _);
+        stripAsked[cells] = refusal;
+        return refusal;
     }
 
-    int stripTick = -1, stripCellsAsked;
-    string? stripRefusal;
+    int stripTick = -1;
+    // A cache, not saved: each strip length's answer this tick.
+    readonly Dictionary<int, string?> stripAsked = new();
 
     /// <summary>Why it may not leave the ground in any way now (crew, fuel, roof, the systems), or null: everything but its weight. With
     /// <paramref name="taxisFirst"/>, neither the roof it stands under nor engines switched off: a taxi to a strip sees to both.</summary>
@@ -503,24 +509,6 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         if (CompPhobosVehicleSystems.Of(v)?.LaunchRefusal() is { } systems) return systems;
         if (LaunchChecks.Refusal(v) is { } other) return other;
         return null;
-    }
-
-    /// <summary>Lifts straight up from where it stands, or rolls along the strip ahead and circles once up.</summary>
-    public void TakeOff()
-    {
-        if (TakeOffRefusal() is { } refused)
-        {
-            Messages.Message(refused, Vehicle, MessageTypeDefOf.RejectInput, historical: false);
-            return;
-        }
-        (RollVerdict verdict, int cells, _) = RollNeed();
-        if (verdict == RollVerdict.Rolls)
-        {
-            BeginRoll(cells);
-            return;
-        }
-        BeginTakeOff();
-        HoverLimits.OnLaunch(Vehicle);
     }
 
     /// <summary>Starts the climb from where it stands. The over-limit strain or warning is the caller's: our button's, or Vehicle
@@ -562,9 +550,10 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
     }
 
     /// <summary>Starts a roll along the strip ahead, straight along its heading of four, to leave the ground at the end (Framework 0.151.0).</summary>
-    void BeginRoll(int cells)
+    void BeginRoll(in TakeoffPlan plan)
     {
         VehiclePawn v = Vehicle;
+        int cells = plan.Cells;
         // Framework 0.316.0: an aeroplane's roll by its weight (TakeoffRule), its cells and weight the evidence.
         if (!Props.canHover && Seen.Wants("aircraft.aeroplane-roll", v))
         {
@@ -580,6 +569,8 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         z = rollFromZ = centre.z;
         heading = v.Rotation.AsAngle;
         rollCells = Mathf.Max(1, cells);
+        rollWay = plan.Way;
+        rollAfterburner = plan.Afterburner;
         climb = 0f;
         speed = 0f;
         ClearTarget();
@@ -631,16 +622,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         // Fault-read W4 (Framework 0.167.0): sent to land on a spot on the map it is on, it flies there.
         if (FlightArrival.SameMapSpot(v, nodes, arrivalAction, out IntVec3 spot, out Rot4 spotRot))
         {
-            if (!Airborne)
-            {
-                (RollVerdict verdict, int cells, _) = RollNeed();
-                if (verdict == RollVerdict.Rolls) BeginRoll(cells);
-                else
-                {
-                    BeginTakeOff();
-                    HoverLimits.OnLaunch(v);
-                }
-            }
+            if (!Airborne) Leave(UsualPlan, launchEventFollows: false);
             if (LandRefusal(spot, spotRot) is { } why)
             {
                 Messages.Message(why, v, MessageTypeDefOf.RejectInput, historical: false);
@@ -649,12 +631,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
             Land(spot, spotRot);
             return;
         }
-        if (!Airborne)
-        {
-            (RollVerdict verdict, int cells, _) = RollNeed();
-            if (verdict == RollVerdict.Rolls) BeginRoll(cells);
-            else BeginTakeOff();
-        }
+        if (!Airborne) Leave(UsualPlan, launchEventFollows: true);
         departNodes = nodes;
         departAction = arrivalAction;
         landCell = IntVec3.Invalid;
@@ -678,6 +655,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
     {
         // Framework 0.891.0: and a way home, for the same reason.
         homeBound = false;
+        stopThere = false;
         // Framework 0.876.0 (AR12): any other order ends an attack run.
         if (run != null) EndRun(RunEnd.Order);
         // Framework 0.879.0: and a drop pass laid on the placer, which steers her until it is over.
@@ -832,6 +810,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
             return;
         }
         LeaveOrbit();
+        stopThere = true;
         // Brake to rest where it can stop: the point its present speed carries it to.
         double stop = speed * speed / (2 * Props.accelerationCellsPerSecond);
         double rad = heading * Math.PI / 180;
@@ -1048,7 +1027,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
             case FlightState.LiftingOff:
                 // Framework 0.174.0 (the owner's decision 2): it leaves the ground only once its rotors are up to speed.
                 if (RotorsSpinningUp) break;
-                climb = Mathf.Min(1f, climb + dt / Props.climbSeconds);
+                climb = Mathf.Min(1f, climb + ClimbStep(dt));
                 if (climb >= 1f) state = HasTarget ? FlightState.Moving : FlightState.Hover;
                 break;
             case FlightState.Hover:
@@ -1070,7 +1049,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
                     break;
                 }
                 // After a roll it climbs as it flies on.
-                if (climb < 1f) climb = Mathf.Min(1f, climb + dt / Props.climbSeconds);
+                if (climb < 1f) climb = Mathf.Min(1f, climb + ClimbStep(dt));
                 Step(dt);
                 break;
             case FlightState.Settling:
@@ -1168,7 +1147,9 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         if (state == FlightState.TakeoffRoll)
         {
             // On the roll: it stops if the engines can no longer roll it off the ground (an engine lost, the air hotter).
-            if (RollNeed().Verdict == RollVerdict.Refused) AbortRoll("PhobosFlight_WhyEngines".Translate().Resolve());
+            // Framework 0.918.0: the way it is rolling is judged; a roll saved before then named none, and is judged as it was.
+            bool can = rollWay == TakeoffWay.StraightUp ? RollNeed().Verdict != RollVerdict.Refused : PlanOf(rollWay).Answer.Can;
+            if (!can) AbortRoll("PhobosFlight_WhyEngines".Translate().Resolve());
             return;
         }
         // Coming down onto a strip already: it rolls in whatever the margin.
@@ -1179,6 +1160,19 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
             if (!Props.canHover) Seen.Note("aircraft.aeroplane-engines-out", v);
             BeginFall("PhobosFlight_WhyEngines".Translate().Resolve());
             return;
+        }
+        if (hold == FlightHold.ForwardOnly && state == FlightState.Hover && WingBorne && climb >= 1f && margin >= ForwardShare)
+        {
+            // Framework 0.918.0 (JT3): at its flight height with a little too much weight for the air, it lowers its nose and flies on its wings.
+            state = FlightState.Moving;
+            stopThere = false;
+            Seen.Note("aircraft.wing-borne", v, variant: "hover-left");
+            return;
+        }
+        if (hold == FlightHold.ForwardOnly && WingBorne && state is FlightState.Moving or FlightState.Orbit && margin < ForwardShare
+            && Seen.Wants("aircraft.wing-borne", v, "flies-on"))
+        {
+            Seen.Note("aircraft.wing-borne", v, "too heavy to hover, flying on its wings", "flies-on", new[] { new KeyValuePair<string, double>("margin", margin) });
         }
         if (hold == FlightHold.ForwardOnly && state is FlightState.Hover or FlightState.LiftingOff or FlightState.Settling or FlightState.LineWork)
         {
@@ -1194,12 +1188,16 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         }
     }
 
+    /// <summary>Whether it flies on rather than stop where it is going: it cannot hover; or it flies on its wings (JT3) and was neither told to
+    /// stop nor to come straight down there.</summary>
+    bool KeepsFlying => hold == FlightHold.ForwardOnly || (WingBorne && !stopThere && !(landCell.IsValid && !landRolling));
+
     /// <summary>One tick of flight toward the target: turn, speed up or brake, move, and arrive.</summary>
     void Step(float dt)
     {
         if (!HasTarget)
         {
-            if (state == FlightState.Moving && hold == FlightHold.ForwardOnly)
+            if (state == FlightState.Moving && KeepsFlying)
             {
                 // Framework 0.153.0: nowhere to go and unable to stop: it circles on from its course.
                 (double cx, double cz) = OrbitRule.CentreFrom(x, z, heading, OrbitRadiusNow(), OrbitClockwise);
@@ -1217,7 +1215,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         double wanted = FlightPathRule.HeadingTo(dx, dz, heading);
         heading = (float)FlightPathRule.TurnToward(heading, wanted, Props.turnDegreesPerSecond * dt);
         double share = FlightPathRule.TurnSpeedShare(FlightPathRule.Turn(heading, wanted));
-        bool mustKeepMoving = (hold == FlightHold.ForwardOnly && state == FlightState.Moving) || Departing || raider is { stage: RaiderStage.Leaving };
+        bool mustKeepMoving = (KeepsFlying && state == FlightState.Moving) || Departing || raider is { stage: RaiderStage.Leaving };
         // An aircraft that cannot hover flies its leg through at speed; it does not brake to stop where it cannot hold.
         speed = (float)FlightPathRule.NextSpeed(speed, mustKeepMoving ? 1e6 : distance, Props.speedCellsPerSecond * share * LoadSpeedShare, Props.accelerationCellsPerSecond, dt);
         float move = speed * dt;
@@ -1261,7 +1259,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
             }
             landRolling = false;
         }
-        if (hold == FlightHold.ForwardOnly)
+        if (KeepsFlying)
         {
             // Framework 0.153.0: over a point it cannot hover at, it circles over it (the design's holding). Sent to land there and no strip
             // clear ahead of the spot, it circles too, and says why, rather than come down where it is.
@@ -1295,7 +1293,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
     /// </summary>
     void RollStep(float dt, int now)
     {
-        float liftOff = Mathf.Max(0.5f, Props.speedCellsPerSecond * Props.liftOffSpeedShare);
+        float liftOff = LiftOffSpeed;
         float acceleration = liftOff * liftOff / (2f * rollCells);
         speed = Mathf.Min(liftOff, speed + acceleration * dt);
         float before = Rolled();
@@ -1315,10 +1313,11 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         if (rolled < rollCells) return;
         // Off the ground: on to wherever it was going, climbing.
         rollFromX = rollFromZ = float.NaN;
+        rollAfterburner = false;
         climb = 0.01f;
         Seen.Note("aircraft.flight-roll", Vehicle, variant: "lifted-off");
         if (HasTarget) state = FlightState.Moving;
-        else if (hold == FlightHold.Hover) state = FlightState.Hover;
+        else if (hold == FlightHold.Hover && !WingBorne) state = FlightState.Hover;
         else
         {
             // Framework 0.153.0: rolled off with no journey, it circles on from its course, climbing, until it is told where to go.
@@ -1681,6 +1680,8 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
     {
         VehiclePawn v = Vehicle;
         ResetToGround();
+        // Framework 0.918.0 (JT10): down, a dash is over; the next journey is priced without it.
+        if (dashAsked) SetDash(false);
         CellRect was = v.OccupiedRect();
         v.FullRotation = new Rot8(rot);
         if (v.Position != cell) v.Position = cell;

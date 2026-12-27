@@ -89,6 +89,17 @@ public static class FlightPathRule
         return margin >= Math.Min(1, Math.Max(0, forwardFlightShare)) ? FlightHold.ForwardOnly : FlightHold.Falling;
     }
 
+    /// <summary>
+    /// The same for an aircraft that flies on its wings between hovers (Framework 0.918.0; docs/development/vehicle-f35b.md, JT3), such as a jet
+    /// with a lift fan: a hover margin says only whether it can hover, never whether it stays up. While an engine runs it flies on, however heavy
+    /// it is or whatever is left of its lift system; with every engine out it falls.
+    /// </summary>
+    public static FlightHold JudgeWingBorne(double margin, bool anyEngine)
+    {
+        if (!anyEngine) return FlightHold.Falling;
+        return double.IsNaN(margin) || margin >= 1 ? FlightHold.Hover : FlightHold.ForwardOnly;
+    }
+
     /// <summary>The least share of a part's full health a forced landing takes (authored: a firm arrival with the engines still turning).</summary>
     public const double ForcedLandingLeastShare = 0.1;
 

@@ -24,6 +24,12 @@ public class TurbineRatingXml
     public bool wet;
     /// <summary>Allowed only with another engine out (Framework 0.250.0): a twin's one-engine-out contingency.</summary>
     public bool engineOutOnly;
+    /// <summary>Allowed only flying forward and only while it is opened (Framework 0.918.0): an afterburner. A hover never counts it.</summary>
+    public bool forwardOnly;
+    /// <summary>Allowed only in a hover (Framework 0.918.0): a lift system's thrust. With one, the hover is judged by it alone.</summary>
+    public bool liftOnly;
+    /// <summary>How many times the fuel its share of the work would burn (Framework 0.918.0): 1, or about 2 for an afterburner.</summary>
+    public float fuelFactor = 1f;
 }
 
 public class WaterInjectionXml
@@ -170,6 +176,15 @@ public class PhobosVehicleDrivetrainDef : Def
                 if (rating.share < engine.turbine.ratings[i - 1].share) yield return "turbine ratings must rise";
                 if (rating.minutes <= 0f) yield return "the rating " + rating.name + " above maximum continuous needs a time limit";
             }
+            if (engine.turbine.ratings.Count > 0 && (engine.turbine.ratings[0].forwardOnly || engine.turbine.ratings[0].liftOnly))
+                yield return "the first rating is what the engine gives for as long as it likes, so it may not be forwardOnly or liftOnly";
+            foreach (TurbineRatingXml rating in engine.turbine.ratings)
+            {
+                if (rating.forwardOnly && rating.liftOnly) yield return "the rating " + rating.name + " may not be both forwardOnly and liftOnly";
+                if (rating.liftOnly && rating.thrustKilonewtons <= 0f && float.IsNaN(engine.turbine.liftToWeightAtMaxGross))
+                    yield return "the rating " + rating.name + " is liftOnly, so it needs thrustKilonewtons";
+                if (rating.fuelFactor <= 0f) yield return "the rating " + rating.name + " needs a fuelFactor above 0";
+            }
             if (engine.turbine.ratings.Any(r => r.wet) && engine.turbine.waterInjection == null) yield return "a wet rating needs water injection";
         }
     }
@@ -204,6 +219,8 @@ public class FlightPhaseSpec
     public bool running = true;
     /// <summary>Whether the aircraft is moving in this phase (false for idling on the pad), for the systems' airflow and wear.</summary>
     public bool moving = true;
+    /// <summary>The afterburner is open in this phase (Framework 0.918.0): the engine's forwardOnly rating may be used, and its fuel is burned.</summary>
+    public bool afterburner;
 }
 
 /// <summary>
@@ -299,6 +316,14 @@ public class PhobosVehicleFlightProfileDef : Def
                 if (Phase(phase) == null) yield return "the reader can report the phase " + phase + ", which the profile does not list";
             }
         }
+        foreach (FlightPhaseSpec spec in phases)
+        {
+            if (spec.afterburner && spec.hover) yield return "the phase " + spec.phase + " may not be both a hover and an afterburner's";
+        }
+        foreach (string burning in new[] { PhaseReader_OwnFlight.Afterburner, PhaseReader_OwnFlight.Dash })
+        {
+            if (Phase(burning) is { afterburner: false }) yield return "the phase " + burning + " needs afterburner set to true";
+        }
         if (!mapFuelPhase.NullOrEmpty() && Phase(mapFuelPhase) == null) yield return "the on-map fuel phase " + mapFuelPhase + " is not one of the profile's";
         if (cruise != null) foreach (string error in cruise.ConfigErrors("the profile")) yield return error;
         if (forwardFlightShare <= 0f || forwardFlightShare > 1f) yield return "forwardFlightShare must be above 0 and at most 1";
@@ -330,6 +355,10 @@ public class PhaseReader_OwnFlight : PhaseReader
     public const string Idle = "Idle", Hover = "Hover", Forward = "Forward", WorldFlight = "WorldFlight", TakeoffRoll = "TakeoffRoll",
         RunwayLanding = "RunwayLanding";
 
+    /// <summary>Two phases a profile may leave out (Framework 0.918.0; docs/development/vehicle-f35b.md, JT10): the afterburner open over a map (on
+    /// a roll, or climbing out of an attack run), and a dash between tiles. Used only where the profile lists them.</summary>
+    public const string Afterburner = "Afterburner", Dash = "Dash";
+
     public override IEnumerable<string> Phases() => new[] { Idle, Hover, Forward, WorldFlight, TakeoffRoll, RunwayLanding };
 
     /// <summary>Between tiles any aircraft; every other phase only on our own flight.</summary>
@@ -337,18 +366,12 @@ public class PhaseReader_OwnFlight : PhaseReader
 
     public override string? Read(VehiclePawn vehicle)
     {
-        if (vehicle.CompVehicleLauncher is { inFlight: true }) return WorldFlight;
-        if (vehicle.GetComp<CompPhobosFlight>() is not { } flight) return null;
-        return flight.State switch
-        {
-            FlightState.Ground => vehicle.Drafted ? Idle : null,
-            // Framework 0.876.0 (AR13): on an attack run, the run's own phase where the profile lists it.
-            FlightState.Moving => flight.RunFuelPhase ?? Forward,
-            FlightState.Orbit => Forward,
-            FlightState.TakeoffRoll => TakeoffRoll,
-            FlightState.RollingLanding => RunwayLanding,
-            _ => Hover,
-        };
+        CompPhobosFlight? flight = vehicle.GetComp<CompPhobosFlight>();
+        if (vehicle.CompVehicleLauncher is { inFlight: true }) return flight is { Dashing: true } ? Dash : WorldFlight;
+        if (flight == null) return null;
+        if (!flight.Airborne) return vehicle.Drafted ? Idle : null;
+        // Framework 0.876.0 (AR13): on an attack run, the run's own phase where the profile lists it; and since 0.918.0 the afterburner's.
+        return flight.OwnFuelPhase ?? FlightStates.FuelPhase(flight.State);
     }
 }
 
@@ -373,8 +396,8 @@ public class PhaseReader_OwnFlightOr : PhaseReader
     {
         if (vehicle.CompVehicleLauncher is not { inFlight: true } && vehicle.GetComp<CompPhobosFlight>() is { Airborne: true } flight)
         {
-            return flight.State is FlightState.Moving or FlightState.Orbit or FlightState.TakeoffRoll or FlightState.RollingLanding
-                ? flight.RunFuelPhase ?? PhaseReader_OwnFlight.Forward : PhaseReader_OwnFlight.Hover;
+            // Such a profile lists no roll of its own: along a strip either way, it burns as flying forward.
+            return flight.OwnFuelPhase ?? (FlightStates.FuelPhase(flight.State) == PhaseReader_OwnFlight.Hover ? PhaseReader_OwnFlight.Hover : PhaseReader_OwnFlight.Forward);
         }
         return fallback?.Read(vehicle);
     }

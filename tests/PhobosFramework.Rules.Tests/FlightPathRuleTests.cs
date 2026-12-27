@@ -83,6 +83,18 @@ public class FlightPathRuleTests
     }
 
     [Fact]
+    public void OneThatFliesOnItsWingsNeverFallsForItsWeight()
+    {
+        // docs/development/vehicle-f35b.md, JT3: a loaded jet's margin of about 0.43 brought it down as a rotor's would.
+        Assert.Equal(FlightHold.Falling, FlightPathRule.Judge(0.43, 0.6));
+        Assert.Equal(FlightHold.ForwardOnly, FlightPathRule.JudgeWingBorne(0.43, anyEngine: true));
+        Assert.Equal(FlightHold.ForwardOnly, FlightPathRule.JudgeWingBorne(0, anyEngine: true));    // its lift system out
+        Assert.Equal(FlightHold.Hover, FlightPathRule.JudgeWingBorne(1.0, anyEngine: true));
+        Assert.Equal(FlightHold.Hover, FlightPathRule.JudgeWingBorne(double.NaN, anyEngine: true));
+        Assert.Equal(FlightHold.Falling, FlightPathRule.JudgeWingBorne(1.2, anyEngine: false));
+    }
+
+    [Fact]
     public void AForcedLandingCostsMoreTheFurtherShortItWas()
     {
         Assert.Equal(FlightPathRule.ForcedLandingLeastShare, FlightPathRule.ForcedLandingShare(1), 9);

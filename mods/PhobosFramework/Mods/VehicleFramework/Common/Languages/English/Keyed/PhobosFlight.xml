@@ -7,6 +7,7 @@
   <PhobosFlight_TakeOffDesc>Lift the {VEHICLE} straight up from where it stands and hold it in a hover over the map. Its engines must be running, its crew aboard and the sky above it open, and it must be light enough to hover in today's air. Too heavy to lift straight up, it rolls along a strip of clear, open ground ahead of it, shown while it is selected, and circles once it is up.</PhobosFlight_TakeOffDesc>
   <PhobosFlight_FlyTo>Fly to</PhobosFlight_FlyTo>
   <PhobosFlight_FlyToDesc>Pick a spot on the map. The {VEHICLE} turns, flies there over anything in the way and holds in a hover; if it cannot hover, it circles over the spot. You can also right-click the ground with it selected.</PhobosFlight_FlyToDesc>
+  <PhobosFlight_FlyToDescWings>Pick a spot on the map. The {VEHICLE} turns, flies there over anything in the way and circles over the spot. Told to hold once it is there, it stops in a hover if it is light enough. You can also right-click the ground with it selected.</PhobosFlight_FlyToDescWings>
   <PhobosFlight_Hold>Hold here</PhobosFlight_Hold>
   <PhobosFlight_HoldDesc>Stop the {VEHICLE} as soon as it can and hold it in a hover. If it cannot hover, it circles where it is instead.</PhobosFlight_HoldDesc>
   <PhobosFlight_Circle>Circle here</PhobosFlight_Circle>
@@ -118,6 +119,40 @@
   <PhobosFlight_MsgRolledIn>The {VEHICLE} has landed rolling and stopped at the end of its strip.</PhobosFlight_MsgRolledIn>
   <PhobosFlight_MsgRolledShort>The {VEHICLE} had to stop short on its landing roll ({WHY}) and braked hard. Its undercarriage is damaged.</PhobosFlight_MsgRolledShort>
   <PhobosFlight_MsgArrivedSpotRefused>{WHY} The {VEHICLE} has come in over the edge and is holding there; pick another spot.</PhobosFlight_MsgArrivedSpotRefused>
+
+  <!-- The ways off the ground (Framework 0.918.0; docs/development/vehicle-f35b.md, JT6): the button's words, its list, and why a way is barred -->
+  <PhobosFlight_TakeOffDescAeroplane>Take the {VEHICLE} off along the strip of clear, open ground ahead of it, shown while it is selected, and circle over the map once it is up. Its engines must be running and its crew aboard. It cannot lift straight up.</PhobosFlight_TakeOffDescAeroplane>
+  <PhobosFlight_TakeOffDescRolls>Take the {VEHICLE} off with a short roll along the strip of clear, open ground ahead of it, shown while it is selected: rolling, it can leave heavier than it could lift straight up. With no clear strip ahead, and light enough to hover in today's air, it lifts straight up instead. Its engines must be running and its crew aboard.</PhobosFlight_TakeOffDescRolls>
+  <PhobosFlight_TakeOffChoose>Right-click to choose the way it goes.</PhobosFlight_TakeOffChoose>
+  <PhobosFlight_WayStraightUp>Straight up</PhobosFlight_WayStraightUp>
+  <PhobosFlight_WayShortRoll>Short roll</PhobosFlight_WayShortRoll>
+  <PhobosFlight_WayRunwayRoll>Runway roll</PhobosFlight_WayRunwayRoll>
+  <PhobosFlight_WayUpReady>{OPTION}: about {FUEL} fuel</PhobosFlight_WayUpReady>
+  <PhobosFlight_WayRollReady>{OPTION}: {CELLS} cells, about {FUEL} fuel</PhobosFlight_WayRollReady>
+  <PhobosFlight_WayRollReadyBurning>{OPTION}: {CELLS} cells with the afterburner, about {FUEL} fuel</PhobosFlight_WayRollReadyBurning>
+  <PhobosFlight_WayStripBlocked>{OPTION}, {CELLS} cells: {WHY}</PhobosFlight_WayStripBlocked>
+  <PhobosFlight_WayBarred>{OPTION}: {WHY}</PhobosFlight_WayBarred>
+  <PhobosFlight_WayNoLift>its lift system is out of action</PhobosFlight_WayNoLift>
+  <PhobosFlight_WayOverMost>{KILOGRAMS} kg over the most it may weigh at take-off</PhobosFlight_WayOverMost>
+  <PhobosFlight_WayTooHeavy>about {KILOGRAMS} kg too heavy for it in this air</PhobosFlight_WayTooHeavy>
+  <PhobosFlight_WayTooHeavyPlain>too heavy for it in this air</PhobosFlight_WayTooHeavyPlain>
+  <PhobosFlight_RefuseStripNeeded>The {VEHICLE} needs {CELLS} cells straight ahead to take off, and that strip will not do: {WHY}. Turn it or move it to clear, open ground.</PhobosFlight_RefuseStripNeeded>
+  <PhobosFlight_RefuseEnginesOut>The {VEHICLE}'s engines cannot get it into the air. Repair them first.</PhobosFlight_RefuseEnginesOut>
+  <PhobosFlight_RefuseLiftSystem>The {VEHICLE}'s lift system is out of action, so it can neither hover nor take off with a short roll until it is repaired.</PhobosFlight_RefuseLiftSystem>
+  <PhobosFlight_RefuseOverMost>The {VEHICLE} is {KILOGRAMS} kg over the most it may weigh at take-off. Take that much out of it.</PhobosFlight_RefuseOverMost>
+  <PhobosFlight_RefuseTooHeavyUp>The {VEHICLE} is about {KILOGRAMS} kg too heavy to lift straight up in this air. Let it roll along a clear strip, unload it, wait for cooler air, or repair its engines.</PhobosFlight_RefuseTooHeavyUp>
+
+  <!-- The afterburner, and a dash between tiles (Framework 0.918.0, JT10) -->
+  <PhobosFlight_AfterburnerNeeded>Afterburner: as needed</PhobosFlight_AfterburnerNeeded>
+  <PhobosFlight_AfterburnerNever>Afterburner: never</PhobosFlight_AfterburnerNever>
+  <PhobosFlight_AfterburnerDesc>The {VEHICLE}'s afterburner gives much more thrust for a great deal more fuel. As needed: it is opened for a take-off along a runway too short without it, and for a dash between tiles. Never: it stays shut, and it does without either.</PhobosFlight_AfterburnerDesc>
+  <PhobosFlight_MsgAfterburnerNeeded>The {VEHICLE} opens its afterburner when it needs to.</PhobosFlight_MsgAfterburnerNeeded>
+  <PhobosFlight_MsgAfterburnerNever>The {VEHICLE} keeps its afterburner shut from now on.</PhobosFlight_MsgAfterburnerNever>
+  <PhobosFlight_Dash>Dash</PhobosFlight_Dash>
+  <PhobosFlight_DashDesc>Fly between tiles with the afterburner open: {SPEED} times its cruising speed, for {FUEL} times the fuel over the same distance. The range shown when you pick a destination counts it. It lasts until the {VEHICLE} lands, or until you end it here.</PhobosFlight_DashDesc>
+  <PhobosFlight_RefuseDashNever>The {VEHICLE}'s afterburner is set to never. Set it to as needed first.</PhobosFlight_RefuseDashNever>
+  <PhobosFlight_MsgDash>The {VEHICLE} dashes between tiles: {SPEED} times its cruising speed, for {FUEL} times the fuel over the same distance.</PhobosFlight_MsgDash>
+  <PhobosFlight_MsgDashEnded>The {VEHICLE} is back at its cruising speed between tiles.</PhobosFlight_MsgDashEnded>
 
   <!-- The inspect pane -->
   <PhobosFlight_StateLiftingOff>lifting off</PhobosFlight_StateLiftingOff>

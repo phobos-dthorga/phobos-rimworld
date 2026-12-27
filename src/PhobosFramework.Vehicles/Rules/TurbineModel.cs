@@ -22,6 +22,22 @@ public sealed class TurbineRating
     /// the owner's card of 23 Nov 2026): the one-engine-out contingency ratings of twin-engined helicopters. A GE T700's control arms it when
     /// the other engine's torque falls to 51 % or below (TM 1-1520-238-10).</summary>
     public bool EngineOutOnly;
+    /// <summary>Only flying forward, and only while the pilot or the flight opens it (Framework 0.918.0; docs/development/vehicle-f35b.md, JT4): an
+    /// afterburner. A hover never counts it.</summary>
+    public bool ForwardOnly;
+    /// <summary>Only for a hover (JT4): a lift system's thrust, such as a lift fan and a turned nozzle together. Where an engine has one, its hover
+    /// is judged by these ratings alone, and forward flight never reads them.</summary>
+    public bool LiftOnly;
+    /// <summary>How many times the fuel its share of the work would burn (JT10): 1 for an ordinary rating, about 2 for an afterburner, which
+    /// makes half as much thrust again for about three times the fuel.</summary>
+    public double FuelFactor = 1;
+}
+
+/// <summary>What the engine is asked to do now (Framework 0.918.0): push the aircraft forward, or hold it up.</summary>
+public enum TurbineWork
+{
+    Forward,
+    Lift,
 }
 
 /// <summary>A gas turbine's figures. Game-free; every default is authored unless the design names a source.</summary>
@@ -46,7 +62,74 @@ public sealed class TurbineSpec
     /// evaluation, as <see cref="DriveLimitShare"/> is.</summary>
     public bool EngineOut;
 
+    /// <summary>What the engine is asked to do now (Framework 0.918.0), so a lift system's rating is used only in a hover; set by the caller
+    /// before each evaluation. An engine with no such rating reads the same either way.</summary>
+    public TurbineWork Work;
+
+    /// <summary>Whether the afterburner is open now (Framework 0.918.0); set by the caller before each evaluation.</summary>
+    public bool AfterburnerOpen;
+
+    /// <summary>What is left of the lift system, 0 to 1 (Framework 0.918.0): it takes from the lift ratings' thrust, and from nothing else.</summary>
+    public double LiftCondition = 1;
+
     public TurbineRating Continuous => Ratings[0];
+
+    /// <summary>Whether the engine has a lift system of its own: a rating used only in a hover.</summary>
+    public bool HasLiftSystem => Has(r => r.LiftOnly);
+
+    /// <summary>Whether the engine has an afterburner: a rating used only flying forward.</summary>
+    public bool HasAfterburner => Has(r => r.ForwardOnly);
+
+    bool Has(Predicate<TurbineRating> which)
+    {
+        for (int i = 0; i < Ratings.Count; i++) if (which(Ratings[i])) return true;
+        return false;
+    }
+
+    /// <summary>Whether it lifts by thrust (JT1): any of its ratings gives thrust, rather than turning a rotor.</summary>
+    public bool LiftsByThrust => Has(r => r.ThrustKn > 0);
+
+    /// <summary>The highest share any rating reaches, whatever the engine is doing now: the end of the fuel line.</summary>
+    public double TopShare
+    {
+        get
+        {
+            double most = Ratings[0].Share;
+            for (int i = 1; i < Ratings.Count; i++) if (!Ratings[i].EngineOutOnly || EngineOut) most = Math.Max(most, Ratings[i].Share);
+            return most;
+        }
+    }
+
+    /// <summary>The most thrust it gives flying forward, kN: with the afterburner, or without.</summary>
+    public double ForwardThrustKn(bool afterburner)
+    {
+        double most = 0;
+        for (int i = 0; i < Ratings.Count; i++)
+        {
+            TurbineRating rating = Ratings[i];
+            if (rating.LiftOnly || (rating.ForwardOnly && !afterburner) || (rating.EngineOutOnly && !EngineOut)) continue;
+            most = Math.Max(most, rating.ThrustKn);
+        }
+        return most;
+    }
+
+    /// <summary>What the afterburner leaves of a runway roll (JT10): a roll is as long as the thrust is weak, so the thrust without it against
+    /// the thrust with it. NaN with no afterburner, or no thrust figures.</summary>
+    public double AfterburnerRollShare
+    {
+        get
+        {
+            double dry = ForwardThrustKn(false), wet = ForwardThrustKn(true);
+            return !HasAfterburner || dry <= 0 || wet <= dry ? double.NaN : dry / wet;
+        }
+    }
+
+    /// <summary>What a rating's fuel is multiplied by; 1 for a name it does not have.</summary>
+    public double FuelFactorOf(string? name)
+    {
+        for (int i = 0; i < Ratings.Count; i++) if (Ratings[i].Name == name) return Math.Max(0, Ratings[i].FuelFactor);
+        return 1;
+    }
 
     /// <summary>The highest rating allowed now: the last one, unless it is kept for an engine out and none is.</summary>
     public TurbineRating Top
@@ -61,8 +144,20 @@ public sealed class TurbineSpec
         }
     }
 
-    /// <summary>Whether a rating may be used now.</summary>
-    public bool Usable(TurbineRating rating) => !rating.EngineOutOnly || EngineOut;
+    /// <summary>Whether a rating may be used now: one kept for an engine out only with one out, the afterburner only while it is open and flying
+    /// forward, a lift system's only in a hover.</summary>
+    public bool Usable(TurbineRating rating) =>
+        (!rating.EngineOutOnly || EngineOut)
+        && (!rating.ForwardOnly || (AfterburnerOpen && Work == TurbineWork.Forward))
+        && (!rating.LiftOnly || Work == TurbineWork.Lift);
+
+    /// <summary>Whether a rating counts toward a hover (JT4), whatever the engine is doing now: never the afterburner, and only the lift system's
+    /// where there is one.</summary>
+    public bool CountsForHover(TurbineRating rating) =>
+        rating.ThrustKn > 0 && !rating.ForwardOnly && (!rating.EngineOutOnly || EngineOut) && (rating.LiftOnly || !HasLiftSystem);
+
+    /// <summary>What a rating gives of its thrust now for the state of the lift system: all of it, but for a lift rating.</summary>
+    public double LiftShare(TurbineRating rating) => rating.LiftOnly ? Math.Max(0, Math.Min(1, LiftCondition)) : 1;
 }
 
 /// <summary>What the turbine is doing now.</summary>
@@ -286,12 +381,40 @@ public static class TurbineModel
         double dry = 0, wet = 0;
         foreach (TurbineRating rating in spec.Ratings)
         {
-            if (rating.ThrustKn <= 0 || !spec.Usable(rating)) continue;
-            double margin = ThrustKn(spec, rating, ambient, condition, pressureRatio) / Math.Max(0.1, weightKn);
+            // Framework 0.918.0 (JT4): the lift system's ratings where there are any, and never the afterburner's.
+            if (!spec.CountsForHover(rating)) continue;
+            double margin = ThrustKn(spec, rating, ambient, condition, pressureRatio) * spec.LiftShare(rating) / Math.Max(0.1, weightKn);
             if (rating.Wet) wet = Math.Max(wet, margin);
             else dry = Math.Max(dry, margin);
         }
         return (dry, Math.Max(dry, wet));
+    }
+
+    /// <summary>
+    /// The demand a thrust-lifted hover asks, as a share of maximum continuous (Framework 0.918.0): the weight against the lift system's thrust at
+    /// its own rating's share, or against the engine's continuous thrust where it has no lift system, as before. 0 with no thrust figures.
+    /// </summary>
+    public static double ThrustHoverDemand(TurbineSpec spec, double massKg)
+    {
+        double weightKn = massKg * DrivetrainModel.Gravity / 1000;
+        TurbineRating? lift = null;
+        foreach (TurbineRating rating in spec.Ratings)
+        {
+            if (rating.LiftOnly && spec.CountsForHover(rating) && (lift == null || rating.ThrustKn > lift.ThrustKn)) lift = rating;
+        }
+        if (lift != null) return weightKn / (lift.ThrustKn * Math.Max(0.05, spec.LiftShare(lift))) * lift.Share;
+        return spec.Continuous.ThrustKn > 0 ? weightKn / spec.Continuous.ThrustKn : 0;
+    }
+
+    /// <summary>
+    /// The heaviest a thrust-lifted aircraft can hover at, kilograms, in sea-level air at 15 °C with everything in order (Framework 0.918.0): its
+    /// most lift over gravity. NaN for one with no thrust that counts.
+    /// </summary>
+    public static double HoverLimitKg(TurbineSpec spec)
+    {
+        double most = 0;
+        foreach (TurbineRating rating in spec.Ratings) if (spec.CountsForHover(rating) && !rating.Wet) most = Math.Max(most, rating.ThrustKn);
+        return most <= 0 ? double.NaN : most * 1000 / DrivetrainModel.Gravity;
     }
 
     /// <summary>

@@ -32,8 +32,8 @@ for ours, and Rimefeller's composite for the blades' plasteel.
 | Paint | The grey takes your main colour, the orange bands your second |
 <!-- end generated -->
 
-**Its weights and engines are the real machine's**, so it lifts less on a hot day or high up, and with a full cabin flies below the
-height where its passengers would need oxygen.
+**Its weights and engines are the real machine's**: it lifts less on a hot day or high up, and flies a full cabin below the
+height where passengers need oxygen.
 
 ### Flying over the map
 
@@ -50,7 +50,8 @@ height where its passengers would need oxygen.
 
 **Too heavy to hover, it rolls.** On a hot day, high up or fully loaded, select it and the strip it needs is outlined ahead, **green
 when clear, red when blocked**: 5 to 20 cells, longer the heavier it is. While it cannot hover it **circles** wherever it would stop,
-and **Land here** touches down and rolls on 20 cells. Heavier still, the button says about how much to unload.
+and **Land here** touches down and rolls on 20 cells. Heavier still, the button says how much to unload. **Right-click Take off to
+choose how it goes**, each with its strip and fuel.
 
 **Where it lands matters.** Each lift-off or landing on **loose, dry soil or sand** wears its engines a little: about seventy such
 trips wear a new engine right down. Rolling halves it, and the **inlet barrier** stops most of it. Over **dry grass or bushes** its
@@ -138,7 +139,7 @@ aircraft parts.
 - **Its take-off roll grows with its weight**: about 12 cells light, up to 35 at its full 32,500 kg. Select it and the strip is
   outlined, green when clear. **Rough ground will do.** Landing, it rolls on about 25 cells.
 - **Its fuel counts**: with full tanks it lifts about 5,800 kg. Too heavy, the button says how many kilograms to shed: **drag its
-  fuel bar's target down**, as the real aircraft trades fuel for payload.
+  fuel bar's target down**.
 - **Its hold takes one vehicle** up to 2 by 5 cells and 8,600 kg, up the ramp.
 - **It drops by parachute**: people from two doors, bundles two a second, and up to two vehicles on platforms of up to 6,000 kg
   ([dropping by parachute](air-drops-and-rescue.md#dropping-by-parachute)).

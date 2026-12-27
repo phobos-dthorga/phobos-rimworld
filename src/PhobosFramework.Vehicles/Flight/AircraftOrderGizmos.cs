@@ -99,6 +99,8 @@ public static class AircraftOrderGizmos
         };
         if (AircraftHome.WorldRefusal(inFlight, flight) is { } refused) home.Disable(refused);
         yield return home;
+        // Framework 0.918.0 (JT10): the afterburner's switch, and a dash.
+        foreach (Gizmo gizmo in BurnerGizmos.For(flight)) yield return gizmo;
         yield return new Command_Action
         {
             defaultLabel = "PhobosMission_Gizmo".Translate(),

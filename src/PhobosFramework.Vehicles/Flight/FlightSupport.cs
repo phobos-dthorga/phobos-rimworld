@@ -105,6 +105,7 @@ public static class FlightRules
     /// </summary>
     public static FlightHold Hold(VehiclePawn vehicle, float margin, float forwardShare)
     {
+        if (vehicle.GetComp<CompPhobosFlight>() is { WingBorne: true }) return HoldOnWings(vehicle, margin, forwardShare);
         if (!float.IsNaN(margin) && margin <= 0f) return FlightHold.Falling;
         // Framework 0.302.0: an aeroplane never hovers, whatever the setting; it flies forward while any engine runs. Framework 0.316.0: with
         // every engine out it comes down, though its engine model judges no hover and so gives no margin.
@@ -114,6 +115,19 @@ public static class FlightRules
         FlightHold judged = FlightPathRule.Judge(margin, forwardShare);
         if (settings.hoverLimit == VehicleSystemsSettings.HoverLimit.AllowWithDamage && judged == FlightHold.ForwardOnly) return FlightHold.Hover;
         return judged;
+    }
+
+    /// <summary>
+    /// The same for one that flies on its wings between hovers (Framework 0.918.0; docs/development/vehicle-f35b.md, JT3): the margin decides only
+    /// whether it can hover. The player's setting may let it hover past the limit, as for a rotor, but never on a lift system that gives nothing.
+    /// </summary>
+    static FlightHold HoldOnWings(VehiclePawn vehicle, float margin, float forwardShare)
+    {
+        FlightHold judged = FlightPathRule.JudgeWingBorne(margin, !EnginesOut(vehicle));
+        if (judged != FlightHold.ForwardOnly || margin <= 0f) return judged;
+        VehicleSystemsSettings settings = VehicleSystemsMod.Settings;
+        if (settings.showOnly || settings.hoverLimit == VehicleSystemsSettings.HoverLimit.WarnOnly) return FlightHold.Hover;
+        return settings.hoverLimit == VehicleSystemsSettings.HoverLimit.AllowWithDamage && margin >= forwardShare ? FlightHold.Hover : judged;
     }
 
     /// <summary>Whether it could still hold a hover with this much more weight on it (Framework 0.165.0, shared by our flight and the sling for
@@ -355,16 +369,17 @@ public static class FlightGizmos
         NamedArgument who = vehicle.LabelShort.Named("VEHICLE");
         if (!flight.Airborne)
         {
-            var takeOff = new Command_Action
+            var takeOff = new Command_PhobosTakeOff(flight)
             {
                 defaultLabel = "PhobosFlight_TakeOff".Translate(),
-                defaultDesc = "PhobosFlight_TakeOffDesc".Translate(who),
                 icon = Icon("TakeOff"),
                 action = flight.TakeOff,
             };
+            // Greyed by its usual way only: another may still do, from its list.
             if (flight.TakeOffRefusal() is { } refused) takeOff.Disable(refused);
             yield return takeOff;
             foreach (Gizmo gizmo in AircraftOrderGizmos.OnGround(flight)) yield return gizmo;
+            foreach (Gizmo gizmo in BurnerGizmos.For(flight)) yield return gizmo;
             // Framework 0.876.0 (AR1): her run buttons are shown on the ground too, greyed with the reason.
             foreach (Gizmo gizmo in RunGizmos(flight)) yield return gizmo;
             yield break;
@@ -372,7 +387,7 @@ public static class FlightGizmos
         var flyTo = new Command_Action
         {
             defaultLabel = "PhobosFlight_FlyTo".Translate(),
-            defaultDesc = "PhobosFlight_FlyToDesc".Translate(who),
+            defaultDesc = (flight.WingBorne ? "PhobosFlight_FlyToDescWings" : "PhobosFlight_FlyToDesc").Translate(who),
             icon = Icon("FlyTo"),
             action = () => Find.Targeter.BeginTargeting(CellsOnly, target => flight.FlyTo(target.Cell)),
         };
@@ -389,6 +404,7 @@ public static class FlightGizmos
         if (flight.HoldRefusal() is { } holdRefused) hold.Disable(holdRefused);
         yield return hold;
         foreach (Gizmo gizmo in AircraftOrderGizmos.InAir(flight)) yield return gizmo;
+        foreach (Gizmo gizmo in BurnerGizmos.For(flight)) yield return gizmo;
 
         // Framework 0.185.0 (EM29, the owner's "warn, then allow"): the engines cut in the air, and it falls. Its text says so plainly.
         var cut = new Command_Action
@@ -721,8 +737,9 @@ public static class FlightDrawing
     const int StripEveryTicks = 30;
 
     /// <summary>
-    /// The strip ahead of a selected aircraft on the ground that is too heavy to lift straight up but can roll (Framework 0.151.0): its
-    /// outline in green while clear, red while something blocks it. Nothing is drawn for one that can lift straight up or cannot leave.
+    /// The strip ahead of a selected aircraft on the ground that rolls to take off (Framework 0.151.0): one too heavy to lift straight up, or one
+    /// that would rather roll. Its outline in green while clear, red while something blocks it. Nothing is drawn for one that goes straight up or
+    /// cannot leave.
     /// </summary>
     public static void Strip(CompPhobosFlight flight)
     {
@@ -735,11 +752,11 @@ public static class FlightDrawing
             stripFrom = v.Position;
             stripFacing = v.Rotation;
             stripCells.Clear();
-            (RollVerdict verdict, int cells, _) = flight.RollNeed();
-            if (verdict == RollVerdict.Rolls)
+            TakeoffPlan plan = flight.LikedPlan;
+            if (plan.Answer.Can && plan.Cells > 0)
             {
-                stripCells.AddRange(FlightRules.StripCells(v, v.Position, v.Rotation, cells));
-                stripClear = flight.StripAheadRefusal(cells) == null;
+                stripCells.AddRange(FlightRules.StripCells(v, v.Position, v.Rotation, plan.Cells));
+                stripClear = plan.StripWhy == null;
             }
         }
         if (stripCells.Count > 0) GenDraw.DrawFieldEdges(stripCells, stripClear ? Color.green : Color.red);

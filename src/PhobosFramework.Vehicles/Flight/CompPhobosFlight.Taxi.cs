@@ -34,12 +34,15 @@ public partial class CompPhobosFlight
         if (!v.Spawned || Airborne) return "PhobosFlight_RefuseNotOnGround".Translate(who).Resolve();
         if (GroundBusy) return "PhobosAircraftOrders_RefuseTurnBusy".Translate(who).Resolve();
         if (VehicleAutoDrive.CannotDrive(v) is { } cannot) return cannot;
-        (RollVerdict verdict, int cells, float margin) = RollNeed();
-        if (verdict == RollVerdict.Straight) return "PhobosAircraftOrders_RefuseStartStraight".Translate(who).Resolve();
-        if (verdict != RollVerdict.Rolls) return TooHeavy(margin);
-        if (StripAheadRefusal(cells) == null) return evenIfThere ? null : "PhobosAircraftOrders_RefuseStartThere".Translate(who).Resolve();
-        return Find.TickManager.TicksGame - noStripTick < NoStripTicks ? NoStrip(cells) : null;
+        TakeoffPlan plan = LikedPlan;
+        if (!plan.Answer.Can) return Refusal(plan.Answer);
+        if (plan.Way == TakeoffWay.StraightUp) return "PhobosAircraftOrders_RefuseStartStraight".Translate(who).Resolve();
+        if (plan.StripWhy == null) return evenIfThere ? null : "PhobosAircraftOrders_RefuseStartThere".Translate(who).Resolve();
+        return NoStripLately ? NoStrip(plan.Cells) : null;
     }
+
+    /// <summary>Whether a look over the map lately found no strip for it.</summary>
+    bool NoStripLately => Find.TickManager.TicksGame - noStripTick < NoStripTicks;
 
     string NoStrip(int cells) => "PhobosAircraftOrders_RefuseStartNone".Translate(Vehicle.LabelShort.Named("VEHICLE"), cells.Named("CELLS")).Resolve();
 
@@ -52,10 +55,13 @@ public partial class CompPhobosFlight
     /// <summary>Looks the map over for the nearest strip and sets off for its start. Returns why not, or null when it is on its way.</summary>
     string? BeginTaxiToStart()
     {
-        int cells = RollNeed().Cells;
-        if (NearestStart(cells) is { } start) return BeginTaxi(TaxiFor.Start, start.Cell, start.Rot);
+        TakeoffAnswer answer = LikedPlan.Answer;
+        // Framework 0.918.0 (JT10): a strip long enough without the afterburner first, then one that asks it.
+        (IntVec3 Cell, Rot4 Rot)? found = NearestStart(answer.Cells);
+        if (found == null && answer.AfterburnerCells > 0) found = NearestStart(answer.AfterburnerCells);
+        if (found is { } start) return BeginTaxi(TaxiFor.Start, start.Cell, start.Rot);
         noStripTick = Find.TickManager.TicksGame;
-        return NoStrip(cells);
+        return NoStrip(answer.AfterburnerCells > 0 ? answer.AfterburnerCells : answer.Cells);
     }
 
     /// <summary>The start of the nearest clear strip it can drive to and stand at, its own heading first between two as near; null when there is none.</summary>
@@ -74,8 +80,9 @@ public partial class CompPhobosFlight
     /// <summary>At the start and square to it: it says whether the strip still lies clear ahead, or sets out on the mission it taxied for.</summary>
     void LinedUp(VehiclePawn v)
     {
-        (RollVerdict verdict, int cells, _) = RollNeed();
-        bool clear = verdict == RollVerdict.Straight || (verdict == RollVerdict.Rolls && StripAheadRefusal(cells) == null);
+        TakeoffPlan plan = LikedPlan;
+        bool clear = plan.Ready;
+        int cells = plan.Cells;
         if (!MissionWaits) Messages.Message((clear ? "PhobosAircraftOrders_MsgLinedUp" : "PhobosAircraftOrders_MsgLinedUpBlocked").Translate(v.LabelShort.Named("VEHICLE")).Resolve(), v,
             clear ? MessageTypeDefOf.SilentInput : MessageTypeDefOf.CautionInput, historical: false);
         string variant = clear ? "clear" : "blocked";

@@ -446,6 +446,7 @@ public partial class CompPhobosFlight
             {
                 if (!v.RemovePawn(jumper)) break;
                 PhobosParachuteFaller.Release(map, jumper, ParachuteLoad.Person, Spread(ramp, run.people), Feet(run, ParachuteLoad.Person), from, quality: packed, scatterShare: marked);
+                WeightChanged();
                 run.people++;
                 run.nextPerson += 1f / Mathf.Max(1, ext.jumpDoors);
             }
@@ -462,6 +463,7 @@ public partial class CompPhobosFlight
                 PhobosParachuteFaller faller = PhobosParachuteFaller.Release(map, bundle[0], ParachuteLoad.Bundle, ramp, Feet(run, ParachuteLoad.Bundle), from,
                     quality: packedBundle, guidedTo: aim, scatterShare: marked);
                 for (int i = 1; i < bundle.Count; i++) faller.innerContainer.TryAdd(bundle[i], canMergeWithExistingStacks: false);
+                WeightChanged();
                 run.bundles++;
                 run.nextBundle = 1f / Mathf.Max(0.1f, ext.bundlesPerSecond);
             }

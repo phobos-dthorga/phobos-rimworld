@@ -22,13 +22,15 @@
         "src/PhobosFramework.Vehicles/Defs/PowertrainDefs.cs",
         "record: docs/development/vehicle-f35b.md"
       ],
-      "go": "waits",
+      "go": {"date": "2026-12-28", "words": "I want you to go through, `f35-s1`, towards, `f35-s6`, sequentially, if need be"},
       "after": [
         "ms-s10"
       ],
       "rows": [
         "JT1-JT10"
-      ]
+      ],
+      "tests": ["3220", "3221", "3222"],
+      "built": [{"mod": "PhobosFramework", "version": "0.918.0"}]
     },
     {
       "id": "f35-s2",

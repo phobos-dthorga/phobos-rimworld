@@ -212,6 +212,10 @@ public static class CruiseHeight
             ? AccessTools.MethodDelegate<Action<AerialVehicleInFlight>>(method) : null;
     static readonly List<PlanetTile> legTiles = new();
 
+    /// <summary>Has a flight under way take its speed again, which Vehicle Framework reads only as each leg begins (Framework 0.918.0: a dash
+    /// begun or ended on the way).</summary>
+    public static void SpeedAgain(AerialVehicleInFlight flight) => SetSpeed?.Invoke(flight);
+
     /// <summary>
     /// The look at an aircraft of ours in flight, every 250 ticks (Framework 0.142.0; owner, 19 Nov 2026): when it has lost an engine since its
     /// leg was judged, the leg is judged again where it is. It flies on if the engines left still climb over the ground ahead; turns back to set

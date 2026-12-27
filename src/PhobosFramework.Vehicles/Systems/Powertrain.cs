@@ -265,7 +265,7 @@ public sealed class Powertrain
             spec.Ratings.Add(new TurbineRating
             {
                 Name = r.name, Label = r.label.NullOrEmpty() ? GenText.SplitCamelCase(r.name).ToLowerInvariant() : r.label, Share = r.share, SpeedPercent = r.speedPercent, TemperatureLimit = r.temperatureLimit, Minutes = r.minutes,
-                ThrustKn = r.thrustKilonewtons, Wet = r.wet, EngineOutOnly = r.engineOutOnly,
+                ThrustKn = r.thrustKilonewtons, Wet = r.wet, EngineOutOnly = r.engineOutOnly, ForwardOnly = r.forwardOnly, LiftOnly = r.liftOnly, FuelFactor = r.fuelFactor,
             });
         }
         if (spec.Ratings.Count == 0) spec.Ratings.Add(new TurbineRating { Name = "maxContinuous", Label = "PhobosVehicleSystems_RatingMaxContinuous".Translate().Resolve() });
@@ -282,6 +282,24 @@ public sealed class Powertrain
     static DrivetrainMode Mode => VehicleSystemsMod.Settings.drivetrainMode;
 
     public bool IsAircraft => Profile != null;
+
+    /// <summary>Whether thrust holds the aircraft up in a hover, rather than a rotor (Framework 0.918.0; docs/development/vehicle-f35b.md, JT1).</summary>
+    public bool LiftsByThrust => Turbine is { LiftsByThrust: true };
+
+    /// <summary>Whether its engine has an afterburner (JT10).</summary>
+    public bool HasAfterburner => Turbine is { HasAfterburner: true };
+
+    /// <summary>What the afterburner leaves of a runway roll; NaN with none (JT10).</summary>
+    public double AfterburnerRollShare => Turbine?.AfterburnerRollShare ?? double.NaN;
+
+    /// <summary>The heaviest a thrust-lifted aircraft can hover at in standard air with everything in order, kilograms; NaN for a rotor.</summary>
+    public double HoverLimitKg => Turbine == null ? double.NaN : TurbineModel.HoverLimitKg(Turbine);
+
+    /// <summary>What is left of its lift system, 0 to 1 (JT11); 1 for an engine with none. Read by the hover check, never by forward flight.</summary>
+    public double LiftSystemShare => Turbine is { HasLiftSystem: true } ? Math.Max(0, Math.Min(1, comp.PartEfficiency(LiftSystemRole, 1f))) : 1;
+
+    /// <summary>The part role a loadout binds its lift system to.</summary>
+    public const string LiftSystemRole = "LiftSystem";
 
     /// <summary>Whether the engine breathes the air around it (Framework 0.132.0): a piston engine or a gas turbine. An electric motor
     /// and a thruster do not, and thin air takes nothing from them.</summary>
@@ -463,6 +481,8 @@ public sealed class Powertrain
         // Framework 0.250.0: a rating kept for an engine out opens only with another engine out.
         (int working, int engines) = Engines();
         spec.EngineOut = engines >= 2 && working < engines;
+        // Framework 0.918.0 (JT4): what a damaged lift system still gives.
+        spec.LiftCondition = LiftSystemShare;
         spec.DriveLimitShare = double.IsInfinity(transmissionLimit) ? double.PositiveInfinity
             : transmissionLimit * Math.Max(0.05, comp.PartEfficiency("RotorDrive", 1f));
     }
@@ -707,6 +727,9 @@ public sealed class Powertrain
         TurbineSpec usable = water ? spec : dryTurbine ?? spec;
         ApplyDriveLimit(usable);
         bool hovering = running && PhaseSpec != null && PhaseSpec.hover;
+        // Framework 0.918.0 (JT4): a lift system's rating is used only in a hover, and an afterburner only in a phase that opens it.
+        usable.Work = hovering ? TurbineWork.Lift : TurbineWork.Forward;
+        usable.AfterburnerOpen = running && PhaseSpec is { afterburner: true };
         ReactionBleedShare = running ? ReactionBleed(vehicle, hovering) : 0;
         CabinBleedShare = running && CabinBleedOn() ? Profile.cabinBleed : 0;
         // Framework 0.365.0 (docs/development/vehicle-inlet-separator.md): the intake separator while on, and a clogged inlet barrier, ask the
@@ -716,11 +739,7 @@ public sealed class Powertrain
         // What flying asks of the engines, then what else they give (Framework 0.132.0, gap T-2 and step S7): bleed air, and the
         // generator at the vehicle's last look. All of it heats and wears the turbine and burns fuel; the ledger lists it.
         // Framework 0.141.0: a phase flown on the rotors that is not a hover follows the hover figure from its authored one.
-        double flying = PhaseSpec == null ? 0 : PhaseSpec.hover ? HoverDemand(usable)
-            : PhaseSpec.followsHover ? TurbineModel.FollowHover(PhaseSpec.demand, HoverDemand(usable), HoverDemand(usable, MaxGrossKg(), StandardAmbient, 1))
-            // Framework 0.147.0: our own flight's forward phase, the hover figure times the forward-flight share.
-            : PhaseSpec.forwardFlight ? HoverDemand(usable) * Profile.forwardFlightShare
-            : PhaseSpec.demand;
+        double flying = PhaseSpec == null ? 0 : PhaseDemand(PhaseSpec, usable);
         if (running && PhaseSpec is { followsHover: true } follows && Seen.On)
         {
             string side = flying >= follows.demand ? "above" : "below";
@@ -790,8 +809,25 @@ public sealed class Powertrain
             Cap = 1,
         };
         Cap = 1;
-        OweFuel(vehicle, running, demand, ticks);
+        double ratingFuel = usable.FuelFactorOf(TurbineNow.Rating);
+        OweFuel(vehicle, running, demand, ticks, ratingFuel);
+        if (usable.AfterburnerOpen && running && ratingFuel > 1 && Seen.Wants("aircraft.afterburner", vehicle, Phase))
+        {
+            Seen.Note("aircraft.afterburner", vehicle, TurbineNow.Rating, Phase, new[]
+            {
+                new KeyValuePair<string, double>("demand", demand),
+                new KeyValuePair<string, double>("fuelTimes", ratingFuel),
+            });
+        }
     }
+
+    /// <summary>What a flight phase asks of the engines now, as a share of maximum continuous: its authored demand, or the hover's.</summary>
+    double PhaseDemand(FlightPhaseSpec phase, TurbineSpec spec) =>
+        phase.hover ? HoverDemand(spec)
+        : phase.followsHover ? TurbineModel.FollowHover(phase.demand, HoverDemand(spec), HoverDemand(spec, MaxGrossKg(), StandardAmbient, 1))
+        // Framework 0.147.0: our own flight's forward phase, the hover figure times the forward-flight share.
+        : phase.forwardFlight ? HoverDemand(spec) * Profile!.forwardFlightShare
+        : phase.demand;
 
     /// <summary>Sea-level air's standard temperature, °C: where an authored flight demand holds.</summary>
     const double StandardAmbient = 15;
@@ -861,7 +897,8 @@ public sealed class Powertrain
 
     double HoverDemand(TurbineSpec spec, double mass, double ambient, double pressure)
     {
-        if (spec.Continuous.ThrustKn > 0) return mass * DrivetrainModel.Gravity / 1000 / spec.Continuous.ThrustKn;
+        double byThrust = TurbineModel.ThrustHoverDemand(spec, mass);
+        if (byThrust > 0) return byThrust;
         return TurbineModel.HoverPowerNeeded(Profile!.hoverPowerAtMaxGross, mass / Math.Max(1, MaxGrossKg()), ambient, pressure);
     }
 
@@ -1224,7 +1261,7 @@ public sealed class Powertrain
     float fuelSeen = -1f;
     int fuelSeenTick = -1;
 
-    double MaxFuelDemand => Turbine?.Top.Share ?? 1;
+    double MaxFuelDemand => Turbine?.TopShare ?? 1;
 
     double WearFuel => Turbine == null ? 1
         : TurbineModel.WearFuelFactor(Condition(), PhobosVehicleRulesDef.Current<PhobosVehicleRulesDef>().turbineWearFuelPenalty) * TrimFuel();
@@ -1250,9 +1287,29 @@ public sealed class Powertrain
     /// </summary>
     public double WorldFlightFuelShare()
     {
-        if (!AircraftFuelFollows || Profile!.Phase(Profile.worldFuelPhase) is not { demand: > 0 } cruise) return 1;
-        double demand = BleedRule.Demand(cruise.demand, CabinBleedOn() ? Profile.cabinBleed : 0) + ShaftShare(comp.CruiseGeneratorKw());
-        return TurbineModel.FuelShare(Spec.IdleFuelShare, demand, cruise.demand, MaxFuelDemand, WearFuel);
+        if (Profile?.Phase(Profile.worldFuelPhase) is not { demand: > 0 } cruise) return 1;
+        // Framework 0.918.0 (JT10): a dash asks its own phase's demand and burns the afterburner's fuel, whether or not the rest of the fuel
+        // follows the engines: the speed is never free.
+        FlightPhaseSpec? dash = comp.Vehicle.GetComp<CompPhobosFlight>() is { Dashing: true } ? Profile.Phase(PhaseReader_OwnFlight.Dash) : null;
+        if (!AircraftFuelFollows) return dash == null ? 1 : DashFuelFactor();
+        double demand = BleedRule.Demand((dash ?? cruise).demand, CabinBleedOn() ? Profile.cabinBleed : 0) + ShaftShare(comp.CruiseGeneratorKw());
+        return TurbineModel.FuelShare(Spec.IdleFuelShare, demand, cruise.demand, MaxFuelDemand, WearFuel) * PhaseFuelFactor(dash);
+    }
+
+    /// <summary>What a dash burns between tiles for the same time, against her cruise (Framework 0.918.0): the figure her button shows.</summary>
+    public double DashFuelFactor()
+    {
+        if (Profile?.Phase(Profile.worldFuelPhase) is not { demand: > 0 } cruise || Profile.Phase(PhaseReader_OwnFlight.Dash) is not { } dash) return 1;
+        return TurbineModel.FuelShare(Spec.IdleFuelShare, dash.demand, cruise.demand, MaxFuelDemand, 1) * PhaseFuelFactor(dash);
+    }
+
+    /// <summary>What a phase's fuel is multiplied by for the rating it runs at (Framework 0.918.0): the afterburner's where it is open.</summary>
+    double PhaseFuelFactor(FlightPhaseSpec? phase)
+    {
+        if (phase is not { afterburner: true } || Turbine == null) return 1;
+        double most = 1;
+        foreach (TurbineRating rating in Turbine.Ratings) if (rating.ForwardOnly) most = Math.Max(most, rating.FuelFactor);
+        return most;
     }
 
     /// <summary>The factor the last look carried a flight mod's own on-map rate by (derived, never saved; the seen-in-play note reads it).</summary>
@@ -1260,20 +1317,20 @@ public sealed class Powertrain
 
     /// <summary>
     /// The fuel a second its engines burn on a map in a named phase of its flight profile (Framework 0.876.0, for an attack run's fuel check):
-    /// by the phase's authored demand, as <see cref="OweFuel"/> charges. Vehicle Framework's own rate where the engines' burn does not follow the model, the
-    /// phase is not the profile's, or a flight mod's rate cannot be read.
+    /// by the phase's authored demand, as <see cref="OweFuel"/> charges; a hover, which has none, by what it asks at her weight now (Framework 0.918.0).
+    /// Vehicle Framework's own rate where the engines' burn does not follow the model, the phase is not the profile's, or a flight mod's rate cannot be read.
     /// </summary>
     public double MapFuelPerSecond(VehiclePawn vehicle, string? phase)
     {
         if (vehicle.CompFueledTravel is not { } fuel) return 0;
         double plain = fuel.ConsumptionRatePerTickRaw * 60.0;
-        if (!AircraftFuelFollows || Profile?.Phase(phase) is not { demand: > 0 } spec) return plain;
+        if (!AircraftFuelFollows || Profile?.Phase(phase) is not { } spec || (spec.demand <= 0 && !spec.hover)) return plain;
         double perTick = MapFuelPerTick(vehicle, fuel);
         FlightPhaseSpec? reference = Profile.Phase(Profile.mapFuelPhase.NullOrEmpty() ? Profile.worldFuelPhase : Profile.mapFuelPhase);
         if (double.IsNaN(perTick) || reference == null || reference.demand <= 0) return plain;
         // An estimate, by the phase's authored demand: what the engines really ask moves with her weight and the air.
-        double demand = spec.demand;
-        return perTick * 60.0 * TurbineModel.FuelShare(Spec.IdleFuelShare, demand, reference.demand, MaxFuelDemand, WearFuel);
+        double demand = spec.hover && Turbine != null ? HoverDemand(Turbine) : spec.demand;
+        return perTick * 60.0 * TurbineModel.FuelShare(Spec.IdleFuelShare, demand, reference.demand, MaxFuelDemand, WearFuel) * PhaseFuelFactor(spec);
     }
 
     /// <summary>The fuel the flight framework itself burns each tick while flying on a map (the author's on-map rate), or Vehicle
@@ -1294,14 +1351,14 @@ public sealed class Powertrain
 
     /// <summary>Adds what the engines owe for the ticks this sample stands for, on a map: the author's on-map rate holds while flying
     /// about in good order, and a hover, a climb, an idle, the loads and a worn engine move it from there.</summary>
-    void OweFuel(VehiclePawn vehicle, bool running, double demand, int ticks)
+    void OweFuel(VehiclePawn vehicle, bool running, double demand, int ticks, double ratingFuel)
     {
         if (!running || ticks <= 0 || !vehicle.Spawned || !AircraftFuelFollows) return;
         CompFueledTravel fuel = vehicle.CompFueledTravel;
         double perTick = MapFuelPerTick(vehicle, fuel);
         FlightPhaseSpec? reference = Profile!.Phase(Profile.mapFuelPhase.NullOrEmpty() ? Profile.worldFuelPhase : Profile.mapFuelPhase);
         if (double.IsNaN(perTick) || reference == null || reference.demand <= 0) return;
-        fuelOwed += perTick * ticks * TurbineModel.FuelShare(Spec.IdleFuelShare, demand, reference.demand, MaxFuelDemand, WearFuel);
+        fuelOwed += perTick * ticks * TurbineModel.FuelShare(Spec.IdleFuelShare, demand, reference.demand, MaxFuelDemand, WearFuel) * ratingFuel;
         owedTicks += ticks;
         // The most everything else can have burned meanwhile: the flight framework's rate and Vehicle Framework's own.
         othersAtMost += ticks * SeenFuelMargin * ((Profile.mapFuelRateMember.NullOrEmpty() ? 0 : perTick) + fuel.ConsumptionRatePerTickRaw);

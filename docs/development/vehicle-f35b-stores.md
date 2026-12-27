@@ -235,8 +235,8 @@ keys, a phone's width (390) and a pane's (760), the empty stock and all three di
    its one constant (6,078 km) set so that two GBU-32 and two AIM-120 inside fly the product card's 833 km out and back with everything
    brought home and the fleet's 15 % in hand [code: `BingoRule.Return`]. `f35-s3` needs this as a rule of its own, and the flight must burn by it, or
    the screen would promise what the flight does not do.
-6. **The hover limit is written twice and differs**: 18,300 kg in the hub, 18,349 kg from 180 kN. `f35-s1` should keep the thrust and work out the
-   weight. The engine model also takes 0.7 % off for each degree over 15 °C [code: `TurbineModel.Derate`]: at 40 °C she can hold about 15,100 kg, hardly
+6. **The hover limit is written twice and differs**: 18,300 kg in the hub, 18,349 kg from 180 kN. `f35-s1` keeps the thrust and works out the
+   weight (Framework 0.918.0). The engine model also takes 0.7 % off for each degree over 15 °C [code: `TurbineModel.Derate`]: at 40 °C she can hold about 15,100 kg, hardly
    more than herself and her pilot. **The game's screen must use the heat where she will land, and say so**; the page is a 15 °C day.
 7. **Eleven stations, nine number keys**: the page adds 0 and - for the last two.
 

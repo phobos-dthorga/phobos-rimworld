@@ -21,6 +21,8 @@ drivetrains](engines-and-drivetrain.md); how the vehicle code is laid out is in 
 - **Every other aircraft flies on its own author's code.** The Harrier (its fixed-wing framework), the Hind, Mongoose, Chinook
   and Caracal (rabiosus's VTOL framework), Close Air Support's jets, the Prowler, the C-17, the UH-60 and RimArrow's helicopters. We read
   their flight phase and airborne state by member name, and scale their figures; we never fly, aim or fire for them.
+- **One that flies on its wings between hovers is judged differently** (`wingBorne`, Framework 0.918.0): its margin says only whether it
+  can hover. Too heavy for that it flies on; only its engines, its fuel or its crew bring it down.
 - **One figure runs our flight: the hover margin** (1 means just enough lift). At 1 or more it hovers. Down to
   `forwardFlightShare` (0.6) it can only fly forward. Down to `rollingShare` (the Osprey's 0.886) it can leave the ground rolling.
   Below that it falls or is refused. The margin comes from the engine model.
@@ -67,8 +69,14 @@ drivetrains](engines-and-drivetrain.md); how the vehicle code is laid out is in 
 - **The Take off button** works on the ground only. It is refused, with the reason, with the engines off (not drafted), short of
   crew, with an empty tank, under a roof, on a space map, by a system's launch refusal (blind take-off, controls), or by another
   mod's launch check (a closed sky).
+- **Three ways, one rule** (`TakeoffWayRule`, Framework 0.918.0): straight up, a short roll with its lift helping, and a runway roll on its
+  wings alone. The button takes the usual one; its right-click list and its text give each way's strip, fuel or reason.
 - **Straight up** at margin 1 or more. Otherwise it rolls if a rolling share allows it, or is refused with the weight to shed
-  ("lighten by N kg", worked out by the rotor rule at the 2/3 power of weight).
+  ("lighten by N kg"): by the 2/3 power of weight for a rotor, by weight itself for thrust.
+- **The rolling share** is the profile's, or, for one lifted by thrust with none given, its hover limit in standard air over its most
+  weight. The most weight at take-off (`maxTakeoffKilograms`) holds for every aircraft that states one.
+- **The afterburner** is a `forwardOnly` rating a phase opens, never the hover. It is opened for a runway roll whose strip is too short
+  without it, and for a dash between tiles, unless the pilot's switch says never.
 - **The climb** takes `climbSeconds` (6 s) to `flightHeightMetres` (60 m by default; Louie 50, Mosquito 40). It waits until the
   rotors reach 85 % of full speed, VTOL Vehicle's own figure. All of these are authored.
 

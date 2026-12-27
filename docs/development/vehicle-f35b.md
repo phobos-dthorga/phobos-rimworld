@@ -1,6 +1,6 @@
 # The F-35B Lightning II: our multirole jet (23 Dec 2026)
 
-**Status (23 Dec 2026):** designed, rows JT1 to JT32; nothing of her is in the game. **Her load screen exists as a private page** (slice `f35-s13`):
+**Status (28 Dec 2026):** the flight gaps and the engine's three ways of running (`f35-s1`, rows JT1 to JT10) are built in D'thorga Framework 0.918.0, for any aircraft; nothing of her own is in the game yet. Designed 23 Dec 2026, rows JT1 to JT32. **Her load screen exists as a private page** (slice `f35-s13`):
 [the page](https://claude.ai/artifact/VWSVYCQXh7xuvAqrzU9LCy), and [what it showed](vehicle-f35b-stores.md#what-the-page-showed). **The owner answered her 17 cards the same day**
 ([the answers](#open-questions-as-cards)); and then the seven questions those answers raised (six here, one in attack runs). This is the hub; four part records hold her weapons, her signature and
 sensors, air to air, and keeping her. Her slices are in `config/designs/f35.json`, and what is still open is on the Decisions page
@@ -126,24 +126,28 @@ Read in our code on 23 Dec 2026 [code]. Each is a shared change in D'thorga Fram
 
 | Row | The gap | What is built |
 | --- | --- | --- |
-| JT1 | A hovering aircraft is judged as a rotor everywhere: `RollRule.RollingShareThrust` has no caller, and the "shed this much" sum always uses the rotor's curve | The loadout says how it lifts (rotor, thrust). Thrust lift uses the thrust rule for the roll and the shedding sum |
-| JT2 | An aircraft that can hover ignores its most weight at take-off | The limit holds for every aircraft that states one |
-| JT3 | An aircraft that can hover falls out of the sky in forward flight once its hover margin is under 0.6. A loaded jet's is about 0.43 | A loadout may say it is **wing-borne**: in forward flight it is judged as an aeroplane (engines running, weight under the limit), and the hover margin matters only when it slows to a hover |
-| JT4 | Every thrust rating counts towards the hover, and the best is always used | A rating may say **forward only** (afterburner) or **lift only** (the lift system). The hover check reads lift ratings; forward flight never reads them |
-| JT5 | Nobody can choose a rating, and there is no afterburner | Afterburner is a rating a flight state or the pilot's switch allows ([below](#engine-and-lift)) |
-| JT6 | Vertical is always chosen when allowed; the player cannot ask for a short take-off | The take-off button shows both, each with its answer: roll length, fuel it costs, or why not |
-| JT7 | A state not listed for fuel burns as a hover | Every new state names its fuel phase, and a test refuses a state without one |
-| JT8 | Loaded weight is worked out at most every 250 ticks | A release or a drop asks for the weight again at once |
+| JT1 | A hovering aircraft is judged as a rotor everywhere: `RollRule.RollingShareThrust` has no caller, and the "shed this much" sum always uses the rotor's curve | The loadout says how it lifts (rotor, thrust). Thrust lift uses the thrust rule for the roll and the shedding sum. **Built (Framework 0.918.0).** The engine's own thrust ratings say it, so no loadout has to |
+| JT2 | An aircraft that can hover ignores its most weight at take-off | The limit holds for every aircraft that states one. **Built (Framework 0.918.0).** |
+| JT3 | An aircraft that can hover falls out of the sky in forward flight once its hover margin is under 0.6. A loaded jet's is about 0.43 | A loadout may say it is **wing-borne**: in forward flight it is judged as an aeroplane (engines running, weight under the limit), and the hover margin matters only when it slows to a hover. **Built (Framework 0.918.0).** It circles where it would hold, unless told to hold |
+| JT4 | Every thrust rating counts towards the hover, and the best is always used | A rating may say **forward only** (afterburner) or **lift only** (the lift system). The hover check reads lift ratings; forward flight never reads them. **Built (Framework 0.918.0).** |
+| JT5 | Nobody can choose a rating, and there is no afterburner | Afterburner is a rating a flight state or the pilot's switch allows ([below](#engine-and-lift)). **Built (Framework 0.918.0).** |
+| JT6 | Vertical is always chosen when allowed; the player cannot ask for a short take-off | The take-off button shows both, each with its answer: roll length, fuel it costs, or why not. **Built (Framework 0.918.0).** Pressed, it takes the usual way; a right-click lists all of them [A] |
+| JT7 | A state not listed for fuel burns as a hover | Every new state names its fuel phase, and a test refuses a state without one. **Built (Framework 0.918.0).** |
+| JT8 | Loaded weight is worked out at most every 250 ticks | A release or a drop asks for the weight again at once. **Built (Framework 0.918.0).** The airdrops ask; the runs' releases do in `ar-s2` |
 
 ## Engine and lift
 
 - **JT9. One engine, three ways of running** [A]. A new drivetrain on the turbine model, as the Harrier tie-in's Pegasus is built [code]:
   military power (116 kN, any time), afterburner (169 kN, forward only), and lift (180 kN, lift only, held for minutes as the real lift system
-  is). Thrust figures are the maker's [P]; time limits and fuel shares are authored [A].
+  is). Thrust figures are the maker's [P]; time limits and fuel shares are authored [A]. **The engine model reads all three since Framework 0.918.0**; her drivetrain Def
+  comes with her (`f35-s2`). Her hover limit is worked out from the thrust, 18,349 kg in standard air, and is written nowhere else.
 - **JT10. Afterburner** [A]. Used by itself for the take-off roll when the roll would otherwise be too long, for the climb out of a run under
   fire, and for a dash on the world map when the player asks. It burns about three times the fuel for about half as much thrust again [C], so
   the destination picker shows the fuel a dash costs before it is chosen. It makes her hot: heat seekers find her from further
   ([signature and sensors](vehicle-f35b-signature-sensors.md)). A switch on her bar reads **Afterburner: as needed / never**.
+  **Built (Framework 0.918.0)**: the switch, the take-off roll and the dash, which the range circle and every fuel figure of the picker count. **The climb out of a run
+  under fire has its hook only** (`RunWantsAfterburner`); the attack runs set it in `ar-s4`. On the roll it is opened only on a runway roll (lift system out, or chosen):
+  her short roll already uses the lift system's full thrust [A].
 - **JT11. The lift system is its own system and its own parts** [A]: the lift fan, its shaft and clutch, the swivelling nozzle, the roll posts,
   the doors. Each is a part by role, wears by use (the machine model's slice `ms-s10`, breakdowns from use and never dice), and shows on the
   Systems tab and its schematic page. With the lift system out she is an aeroplane: she needs a strip to land, and says so.

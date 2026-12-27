@@ -1768,6 +1768,9 @@ there, rolls along a strip when too heavy to lift straight up, and (if it hovers
 - **Add `<seeThroughFog>true</seeThroughFog>` to the VehicleDef**, or the game hides it while it flies over unseen ground.
 - **An aeroplane** sets `canHover` false and `maxTakeoffKilograms`: it rolls to take off and land, circles where a rotorcraft would hold,
   and never slings, hoists or ropes.
+- **A jet that hovers on thrust** sets `wingBorne` and usually `prefersRoll`, `runwayRollCells` and `maxTakeoffKilograms`, with a lift
+  rating on its engine ([the turbine block](vehicle-systems-modding.md#engines-and-drivetrains)). Its short roll is worked out from its hover limit
+  over its most weight, so its profile needs no `rollingShare`. `Command_PhobosTakeOff` lists its ways off the ground.
 - **Another author's helicopter**: set `onlyWithStockSetting` true, so it flies as its author made it unless the player turns on
   **Stock helicopters fly over the map**. `onlyInDrops` is for another author's aeroplane given our airdrop (see [Airdrops](#airdrops)).
 - **The game refuses bad figures at load**: speeds and times must be positive, `fullRollCells` no shorter than `shortestRollCells`,
@@ -1815,7 +1818,11 @@ The Osprey's (`Patches/Osprey/Flight_Osprey.xml`) is the rotorcraft example, wit
 | `fullRollCells` | Full roll at its rolling share, and a rolling landing's strip (20). |
 | `needsBuiltFloor` | Its strip must be a built floor (false). |
 | `canHover` | Whether it can hover at all; false for an aeroplane (true). |
-| `maxTakeoffKilograms` | An aeroplane's maximum take-off weight; its full roll at this weight, and it may not exceed it (0: no limit). |
+| `maxTakeoffKilograms` | Most it may weigh at take-off, whichever way it goes; an aeroplane's full roll is at this weight (0: no limit). |
+| `wingBorne` | One that hovers but flies on its wings between: too heavy to hover, it flies on, and it circles where it would hold unless told to hold (false). |
+| `prefersRoll` | Rolls to take off when the strip ahead is clear, though light enough to go straight up (false). |
+| `runwayRollCells` | One that hovers and can also take off on its wings alone, as with its lift system out: that roll at its most weight (0: it cannot). |
+| `dashSpeedFactor` | How many times its cruising speed it flies at on a dash between tiles (1: no dash). Needs a `Dash` phase and an afterburner. |
 | `landingRollCells` | Strip a rolling landing needs (-1: its full roll). |
 | `liftOffSpeedShare` | Speed leaving the ground at the end of a roll, as a share of top speed (0.6, authored). |
 | `orbitSpeedCellsPerSecond` | Speed circling (left out: seven tenths of top speed, authored). |

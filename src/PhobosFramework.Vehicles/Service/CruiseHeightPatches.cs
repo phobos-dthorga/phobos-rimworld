@@ -15,7 +15,8 @@ namespace Phobos.VehicleSystems;
 /// <summary>
 /// The leg's speed (Framework 0.141.0, the cruising height between tiles): Vehicle Framework reads an aircraft's flight speed once as each leg
 /// begins (AerialVehicleInFlight.SetSpeed), so the leg's factor sets the whole leg. Postfix; 1 on the ground, so the range Vehicle Framework
-/// draws and prices from the same figure is left to the destination picker's own pricing below.
+/// draws and prices from the same figure is left to the destination picker's own pricing below. A dash with the afterburner (Framework 0.918.0;
+/// docs/development/vehicle-f35b.md, JT10) is in the figure everywhere, on the ground too, so the picker shows what it costs before it is chosen.
 /// </summary>
 [HarmonyPatch(typeof(CompVehicleLauncher), nameof(CompVehicleLauncher.FlightSpeed), MethodType.Getter)]
 public static class Patch_FlightSpeed_Cruise
@@ -24,7 +25,7 @@ public static class Patch_FlightSpeed_Cruise
     {
         try
         {
-            __result *= CruiseHeight.SpeedFactor(__instance.Vehicle);
+            __result *= CruiseHeight.SpeedFactor(__instance.Vehicle) * CompPhobosFlight.DashSpeedOf(__instance.Vehicle);
         }
         catch (Exception e)
         {

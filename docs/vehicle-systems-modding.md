@@ -765,6 +765,10 @@ Beyond the table:
 - `ratings`, each with `name`, `share` of maximum continuous output, `speedPercent`, `temperatureLimit`, `minutes` (every rating
   above the first needs one), `thrustKilonewtons` (every rating or none: a jet's hover check uses them) and `wet` (one rating may be
   the water-injected one).
+- **A jet with a lift system or an afterburner** marks those ratings. `liftOnly` (false): used only in a hover, and then the hover
+  check reads the lift ratings alone. `forwardOnly` (false): an afterburner, opened only in a phase marked `afterburner`, never counted
+  for a hover. `fuelFactor` (1): times the fuel its output would burn, about 2 for an afterburner. Bind the lift system's parts to the
+  role `LiftSystem`: their condition scales the hover's thrust and nothing else.
 - `transmissionLimit`: what a helicopter's rotor drive accepts, as a share of all engines' maximum-continuous output, scaled by the
   `RotorDrive` parts' condition. Demand above it is over-torque, which `PhobosVehicleSystem_RotorDrive` turns into wear.
 - `liftToWeightAtMaxGross`: for the `Thruster` engine kind, thrust as a multiple of empty mass plus full cargo and fuel.
@@ -784,7 +788,10 @@ The shipped archetypes are in `Drivetrains.xml`, every figure labelled. The desi
 Vehicle Framework gives no throttle, so an aircraft's load comes from its phase. A `PhobosVehicleFlightProfileDef` holds:
 
 - `phases`: each a `phase`, a `label` for the inspect line, `demand` as a share of maximum continuous output (or `hover` true to
-  work it out from the aircraft's weight), and `running` and `moving` (default true).
+  work it out from the aircraft's weight), and `running` and `moving` (default true). `afterburner` (false) opens the engine's
+  `forwardOnly` rating in that phase.
+- **On our own flight** two more phases are read when the profile lists them, both marked `afterburner`: `Afterburner`, for a take-off
+  roll on a strip too short without it, and `Dash`, between tiles while the player asks for one.
 - `reader`: tells the phases apart. `Phobos.VehicleSystems.PhaseReader_Members` reads members by name, so your flight framework
   needs no reference to ours: each rule gives a `phase`, an optional `comp` (a comp's class name), a `member` (a field or property,
   dotted for a path) and `equals` (text, compared with the value's name) or `atLeast` (a number). The first matching rule wins.

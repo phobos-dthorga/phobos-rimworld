@@ -4,6 +4,38 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.918.0] - 2026-12-28 - Draft
+
+The flight gaps a jet falls through, and one engine run three ways: slice f35-s1 of the F-35B's design (docs/development/vehicle-f35b.md, JT1 to JT10; test rows 3220 to 3222),
+the groundwork for her and for any later jet. She is not in the game yet, so the afterburner, the dash and flying on wings wait for her; the choice of take-off is for every
+aircraft now. How the button offers the ways, and the words, are the agent's choices, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Choose how an aircraft takes off.** Right-click Take off to pick straight up, a short roll or a runway roll, each with the strip it needs and about how much fuel it burns.
+  Pressed as before, it goes its usual way.
+- **Aircraft with an afterburner have a switch for it**, as needed or never, and can dash between places: faster, for more fuel. The range you are shown counts it. No aircraft
+  has one yet.
+
+### Changed
+
+- **An aircraft that drops its load in flight feels the difference at once.** It used to take up to four seconds to notice that it was lighter.
+
+### Fixed
+
+- **An aeroplane facing a blocked strip says so.** The C-27J used to be told it was too heavy to lift straight up, which it never does.
+- **An aircraft over the most it may weigh is told to unload**, and no longer to wait for cooler air, which would not help.
+
+### For modders
+
+- An engine rating may be liftOnly or forwardOnly and may have a fuelFactor, a flight phase may open the afterburner, and a LiftSystem part role scales the hover's thrust.
+- CompProperties_PhobosFlight has wingBorne, prefersRoll, runwayRollCells and dashSpeedFactor. Its maxTakeoffKilograms now holds for an aircraft that hovers too. One lifted by
+  thrust with a most weight needs no rollingShare.
+
+### Save compatibility
+
+- Safe to update mid-game. An aircraft in the air, or rolling, carries on as it was.
+
 ## [0.916.0] - 2026-12-28 - Draft
 
 Test row 71's save check could never read an electric vehicle's night camp: it looked among parked vehicles, for a battery that electric vehicles do not have. It now reads

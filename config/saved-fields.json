@@ -48,8 +48,6 @@
     "CompPhobosFlight.inTransit": "By design: only the drawn nacelle tilt; derived, not saved.",
     "CompPhobosFlight.rotorFull": "Lazy cache: read again from the upgrades, props or Def when first asked.",
     "CompPhobosFlight.rotorRate": "By design: a loaded aircraft's rotors start from rest; airborne ones are set to full in PostSpawnSetup (Rotors.cs).",
-    "CompPhobosFlight.stripCellsAsked": "Cache stamp, worked out again when first asked.",
-    "CompPhobosFlight.stripRefusal": "Cache stamp, worked out again when first asked.",
     "CompPhobosFlight.stripTick": "Cache stamp, worked out again when first asked.",
     "CompPhobosGatherRun.anyBayMarked": "Cache stamp, worked out again when first asked.",
     "CompPhobosGatherRun.bayCheckedAt": "Cache stamp, worked out again when first asked.",

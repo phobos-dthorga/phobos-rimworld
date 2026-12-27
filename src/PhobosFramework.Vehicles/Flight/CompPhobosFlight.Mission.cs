@@ -6,7 +6,7 @@ using RimWorld.Planet;
 using UnityEngine;
 using Vehicles;
 using Verse;
-using RollVerdict = Phobos.Framework.Rules.RollVerdict;
+using TakeoffWay = Phobos.Framework.Rules.TakeoffWay;
 
 namespace Phobos.VehicleSystems;
 
@@ -67,8 +67,11 @@ public partial class CompPhobosFlight
         get
         {
             if (!Vehicle.Spawned || Airborne || !CanRoll) return false;
-            (RollVerdict verdict, int cells, _) = RollNeed();
-            return verdict == RollVerdict.Rolls && (!Vehicle.Drafted || StripAheadRefusal(cells) != null);
+            TakeoffPlan plan = LikedPlan;
+            if (!plan.Answer.Can || plan.Way == TakeoffWay.StraightUp) return false;
+            // Framework 0.918.0 (JT12): one that would rather roll, with no strip to be found, goes straight up from here when it is light enough.
+            if (NoStripLately && plan.StripWhy != null && Vehicle.Drafted && MayGoStraightUp) return false;
+            return !Vehicle.Drafted || plan.StripWhy != null;
         }
     }
 
@@ -81,6 +84,14 @@ public partial class CompPhobosFlight
         VehiclePawn v = Vehicle;
         if ((MissionRefusal() ?? BeginTaxiToStart()) is { } refused)
         {
+            if (NoStripLately && Vehicle.Drafted && MayGoStraightUp && DepartRefusal() == null)
+            {
+                // Framework 0.918.0 (JT12): no strip for the roll it would rather take, and light enough to go straight up from where it stands.
+                waitingCell = cell;
+                waitingPlace = place;
+                SetOutFromStart(v);
+                return;
+            }
             Messages.Message(refused, v, MessageTypeDefOf.RejectInput, historical: false);
             return;
         }
