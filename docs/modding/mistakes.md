@@ -64,6 +64,7 @@ still waiting to be fixed when written up here.
 | Pressing 1, 2 or 3 in your window changes the game's speed instead of doing what your window says | The game's speed buttons use those keys before any window is drawn | Don't give the number keys a job in a window; use the arrows, Enter or a key binding of your own |
 | A copy of another mod's job, under a work type of yours, never gives anyone work | The other mod's work giver checks the name of its own Def | Ask the other mod's Def for the work, instead of using its class again |
 | Each of several alike buildings ends up holding a different item, seemingly at random | Its "fuel" filter allows several items, and haulers bring whichever they reach first | Let the player choose what each building takes, and show what each holds |
+| Now and then, a null reference while a town's stock is made | Your own crate Def has a trade tag, so a trader stocks it empty | Tag the buildings, never the crate |
 
 ## Red errors when another mod is missing
 
@@ -882,6 +883,22 @@ Framework's fuel comp reads the map there. Add the people to the caravan's list 
 Framework, make your comp an `IPhobosVehicleHolder` and draw with `CarriedLooks.Draw`; it does all of this.
 
 **Ours:** the hitch, the recovery tow and the sling. Found on 24 Dec 2026 by reading the code for a new trailer, and fixed in Framework 0.898.1.
+
+## An empty crate in a trader's stock
+
+**What you see.** A null reference in `MinifiedThing.CanStackWith`, under `Settlement_TraderTracker.RegenerateStock`. It comes now and then, whenever
+something first asks what a town has for sale, and the error names whoever asked. The next tick throws the broken stock away, so no save shows it.
+
+**Why.** Your buildings pack into a crate Def of your own (their `minifiedDef`), and that crate has a trade tag or a thing category. A stock line that
+goes by tag or category then picks the crate itself, and the game makes it with `ThingMaker`, with nothing inside. The game packs the shop's real buildings
+last, into that same Def, and when one is added after the empty crate the two are compared. An empty crate alone goes in quietly, and
+fails when its name is read.
+
+**The fix.** Put trade tags and thing categories on the buildings and leave the crate bare, as the game's own `MinifiedThing` is. If the crate must have a
+category, make sure no stock line for it can sell: Combat Extended's packed turrets have one, and its lines for it make a count of 0, so traders only buy.
+
+**Ours:** D'thorga Signals and Society's packed wire antenna, given the antennas' trade tag with them on 14 Dec 2026. The trade net met it on 27 Dec 2026,
+and 0.559.1 took the tag off; `tests/test_def_checks.py` refuses it now.
 
 ## Catching these before players do
 

@@ -5,6 +5,21 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.559.1] - 2026-12-27 - Draft
+
+The error that stopped the trade net on 27 Dec 2026 (test row 916): the packed wire antenna, the crate a dipole travels in, had the antennas' trade tag since
+0.475.0, so a trader could stock the crate itself (docs/modding/mistakes.md, "An empty crate in a trader's stock"). The words are agent-authored. No setting is
+added, removed or given a new default.
+
+### Fixed
+
+- **A trader no longer stocks an empty antenna crate.** Now and then a shop picked the crate a wire antenna travels in, with no antenna in it. That gave an error
+  when the shop's goods were made, and could stop the day's trade net. Traders go on selling and buying the antennas themselves.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.559.0] - 2026-12-27 - Draft
 
 The big transmitters get hot by what they send (slice ms-s8.4; docs/development/machine-systems.md; the owner's card of 27 Dec 2026: "Only the big ones"). The words

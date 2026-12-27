@@ -1996,14 +1996,7 @@
       "note": "by its trade tag LabChemicals (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml); our merchants by the same tag (slice 5, card ts-merchants)"
     },
     "PhobosRadio_PackedWireAntenna": {
-      "sellers": [
-        "Base_Outlander_Standard",
-        "Caravan_Outlander_BulkGoods",
-        "Orbital_BulkGoods",
-        "PhobosTrader_RadioDealerCaravan",
-        "PhobosTrader_RadioDealerShop"
-      ],
-      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml); our merchants by the same tag (slice 5, card ts-merchants)"
+      "nobody": "the crate a wire antenna travels in, not a good: each antenna is sold by its own trade tag and packs into it. Stocked for itself it is empty, and breaks the trader's stock (Signals and Society 0.559.1)"
     },
     "PhobosRadio_PaperFolder": {
       "nobody": "a story item: it comes only from what happens in the colony (owner, 14 Dec 2026, card ts-research-papers)"

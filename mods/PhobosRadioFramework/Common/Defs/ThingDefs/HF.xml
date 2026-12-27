@@ -157,13 +157,12 @@
        28 Nov 2026), laid out by assets/phobos-radio/compose_dipoles.py from the picked paid mast and parts. A half-wave dipole's gain is 2.15 dBi in free space (the textbook figure); the inverted V's droop costs about 1 dB and
        the loading coils of a shortened dipole several (approximate, authored). Walked under: only the masts stand on the ground. -->
   <!-- A wire antenna packed up (Radio 0.154.0): the game's own packed building, drawn as the mast the wire hangs from in a crate, as the
-       antenna's own picture, up to 86 cells long, would be a hair-thin line at that size. -->
+       antenna's own picture, up to 86 cells long, would be a hair-thin line at that size.
+       No trade tags or thing categories here (0.559.1): the antennas carry them. A trader that picks this crate as goods gets it with
+       nothing inside, which breaks its whole stock (tests/test_def_checks.py holds it). -->
   <ThingDef ParentName="MinifiedThing">
     <defName>PhobosRadio_PackedWireAntenna</defName>
     <techLevel>Industrial</techLevel>
-    <tradeTags>
-      <li>DThorga_Antennas</li>
-    </tradeTags>
     <label>packed wire antenna</label>
     <thingClass>Phobos.Radio.PackedWireAntenna</thingClass>
   </ThingDef>

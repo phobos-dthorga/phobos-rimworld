@@ -10,6 +10,8 @@ Each guards a fault that once reached the owner:
   **And a building that turns turns its upgrade looks too**: the fifteen made to turn on 13 Dec 2026 had looks drawn one way.
 - **Nothing is offered twice**: a fitting that names the upgrade nodes it replaced (replacesUpgradeNodes) while a tree still offers
   one, or a fitting with the same name as an upgrade node. The remote control kit was both on five trucks (Vehicles 0.136.2).
+- **No trader stocks an empty crate**: a Def buildings pack into (a minifiedDef) that names a trade tag or a thing category can be
+  picked as stock by itself, and the game makes it with nothing inside. The packed wire antenna did (Signals and Society 0.559.1).
 
 A Def that is right anyway is listed in config/def-checks.json with why. The Defs are read with our patches applied and XML
 inheritance resolved, through phobos-modkit's RimWorld XML readers, from every mod's 1.7 load folders.
@@ -120,6 +122,16 @@ def looks_that_stay(things):
     return found
 
 
+def crates_for_sale(things):
+    """The Defs buildings pack into that a trader's stock line could pick as goods: those with trade tags or thing categories. The game
+    makes stock with ThingMaker, so a crate picked for itself holds nothing, and adding the next crate of its kind to the stock throws.
+    The building inside carries the tags instead."""
+    crates = {text(node, 'minifiedDef') for node in things} - {None}
+    return [text(node, 'defName') for node in things
+            if (text(node, 'defName') in crates or node.get('ParentName') == 'MinifiedThing')
+            and any(node.find(f'{group}/li') is not None for group in ('tradeTags', 'thingCategories'))]
+
+
 def words(label):
     return re.sub(r'[^a-z0-9]+', ' ', (label or '').lower()).strip()
 
@@ -175,6 +187,12 @@ class DefChecks(unittest.TestCase):
                          'upgrade looks on a building that turns, drawn north whichever way it faces: give each <turns>true</turns>, or <sides>true</sides> with side pictures '
                          '(the fifteen buildings made to turn, 13 Dec 2026)')
 
+    def test_no_trader_can_stock_an_empty_crate(self):
+        self.assertEqual([], crates_for_sale(self.defs.get('ThingDef', [])),
+                         'crates a building packs into, with trade tags or thing categories of their own: a trader could stock one with '
+                         'nothing inside, which breaks the shop. Put them on the building, and say "nobody" for the crate in '
+                         'config/trade-stock.json')
+
     def test_nothing_is_offered_both_as_a_fitting_and_an_upgrade(self):
         replaced, named = offered_twice(self.defs)
         self.assertEqual([], replaced, 'a fitting replaced these upgrade nodes, and a tree still offers them (the remote control kit)')
@@ -204,6 +222,17 @@ class DefCheckRules(unittest.TestCase):
             ('SetOutByCode', fixed + '<size>(1,1)</size>'),
             ('Turns', menu + '<size>(3,1)</size>'))]
         self.assertEqual(['Oblong', 'Square', 'Installed'], unturnable(things))
+
+    def test_a_crate_a_trader_could_stock_is_found(self):
+        tags, group = '<tradeTags><li>Radios</li></tradeTags>', '<thingCategories><li>BuildingsMisc</li></thingCategories>'
+        things = [ET.fromstring(f'<ThingDef{parent}><defName>{name}</defName>{body}</ThingDef>') for name, parent, body in (
+            ('Antenna', '', tags + group + '<minifiedDef>TaggedCrate</minifiedDef>'),
+            ('Dish', '', tags + '<minifiedDef>PlainCrate</minifiedDef>'),
+            ('TaggedCrate', '', tags),
+            ('PlainCrate', '', ''),
+            ('GroupedCrate', ' ParentName="MinifiedThing"', group),
+            ('Radio', '', tags + group))]
+        self.assertEqual(['TaggedCrate', 'GroupedCrate'], crates_for_sale(things))
 
     def test_a_replaced_node_still_offered_and_a_namesake_are_found(self):
         tree = ET.fromstring('<Vehicles.UpgradeTreeDef><defName>T</defName><nodes><li><key>Kit</key><label>Remote kit</label></li>'

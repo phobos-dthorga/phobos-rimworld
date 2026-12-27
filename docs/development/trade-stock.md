@@ -281,7 +281,7 @@ carry more than one tag.
 | Tag | Holds | About how many (rough) |
 | --- | --- | --- |
 | `DThorga_RadioGoods` | Radios people carry or put up: hand-helds, manpacks, laptops, slow-scan kits, tape recorders, the hand beam | 12 |
-| `DThorga_Antennas` | Antennas and masts that pack up: dipoles, verticals, beams, dishes, the packed wire antenna | 35 |
+| `DThorga_Antennas` | Antennas and masts that pack up: dipoles, verticals, beams, dishes. Never the packed wire antenna itself, the crate they travel in: sold by itself it is empty | 35 |
 | `DThorga_Computing` | Computer parts, desktops, switches, server racks | 20 |
 | `DThorga_Medical` | Clinical supplies, medical equipment, vaccines, radiation drugs, the burn dressing | 25 |
 | `DThorga_LabChemicals` | Glass sand, potash, soda ash, quicklime, urea, paraffin wax, lampblack, printing ink, asphalt, rocket fuels | 15 |
