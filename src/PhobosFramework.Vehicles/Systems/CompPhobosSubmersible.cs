@@ -296,8 +296,8 @@ public class CompPhobosSubmersible : VehicleComp
     /// <summary>Whether it is rigged for quiet.</summary>
     public bool RiggedQuiet => riggedQuiet;
 
-    /// <summary>Rigs it for quiet, or lifts the order (SF7), and says so: her machines with a quiet rank go off (on her rooms, through their host), her
-    /// speed is held at creep, and the sums hear her quieter.</summary>
+    /// <summary>Rigs it for quiet, or lifts the order (SF7), and says so: her computers, generators and other loud machines go off (on her rooms, through
+    /// their host, which keeps the generators running while her charge is low), her speed is held at creep, and the sums hear her quieter.</summary>
     public void SetRiggedQuiet(bool on)
     {
         if (SurfaceRefusal() is { } refused)
@@ -306,9 +306,10 @@ public class CompPhobosSubmersible : VehicleComp
             return;
         }
         riggedQuiet = on;
+        // Said before her rooms say what they did about it.
+        Tell((on ? "PhobosSubmersible_ToldQuiet" : "PhobosSubmersible_ToldQuietLifted").Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve(), MessageTypeDefOf.SilentInput);
         DiveReserves.Quiet(Vehicle, on);
         if (on && Seen.Wants("submersible.rigged-quiet", Vehicle)) Seen.Note("submersible.rigged-quiet", Vehicle, Vehicle.def.defName);
-        Tell((on ? "PhobosSubmersible_ToldQuiet" : "PhobosSubmersible_ToldQuietLifted").Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve(), MessageTypeDefOf.SilentInput);
     }
     float Control => Vehicle.GetStatValue(SubmersibleDefOf.Phobos_DiveControl);
     VehicleCaravan? Caravan => Vehicle.GetVehicleCaravan();
@@ -1010,9 +1011,9 @@ public class CompPhobosSubmersible : VehicleComp
     /// <summary>The most of her best speed she may run at now (SF6, SF7): creep while rigged for quiet or with speed shed for charge, else all of it.</summary>
     public float SpeedCap => (float)BoatReserveRule.SpeedCap(shedDepth, riggedQuiet, SlowestSpeedShare, Batteries?.SustainedShare ?? 0);
 
-    /// <summary>The share of her best speed her order asks for, before any cap: what her motors are reckoned to draw (SH22), read by her reserve's
-    /// host without going round through the cap that reads the reserve.</summary>
-    internal float AskedSpeedShare => HasSpeedOrder ? DiveRule.SpeedShare(speedShare, Props.slowestSpeedShare) : 1f;
+    /// <summary>The share of her best speed her order asks for, held to a creep while she is rigged for quiet: what her motors are reckoned to draw (SH22),
+    /// read by her reserve's host without going round through the cap that reads the reserve.</summary>
+    internal float AskedSpeedShare => !HasSpeedOrder ? 1f : riggedQuiet ? SlowestSpeedShare : DiveRule.SpeedShare(speedShare, Props.slowestSpeedShare);
 
     /// <summary>The slowest share its speed order may ask for.</summary>
     public float SlowestSpeedShare => DiveRule.SpeedShare(Props.slowestSpeedShare, Props.slowestSpeedShare);

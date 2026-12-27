@@ -1169,8 +1169,9 @@
     {
       "id": "sub-s14",
       "name": "Rig for quiet stops her generators and printing presses too, unless her charge is low: then the generators run on and she says so",
-      "touches": ["src/PhobosFramework/Machines/QuietOrders.cs", "src/PhobosFramework.Vehicles/Hulls/HullRooms.cs", "src/PhobosFramework.Vehicles/Systems/CompPhobosSubmersible.cs", "mods/PhobosRadioFramework/Common/Defs/", "record: docs/development/submarine-finding-and-depth.md"],
+      "touches": ["src/PhobosFramework/Machines/QuietOrders.cs", "src/PhobosFramework/Rules/QuietPlantRule.cs", "src/PhobosFramework.Vehicles/Hulls/HullPlant.cs", "src/PhobosFramework.Vehicles/Hulls/HullReserves.cs", "src/PhobosFramework.Vehicles/Hulls/HullRooms.cs", "src/PhobosFramework.Vehicles/Systems/CompPhobosSubmersible.cs", "record: docs/development/strategic-submarine-hull.md"],
       "state": "firm",
+      "built": [{"mod": "D'thorga Framework", "version": "0.906.0"}],
       "go": {"date": "2026-12-27", "words": "please do what you can to process them here and handoff the rest to the appropriate sessions (with their answer to card sub-quiet-plant, \"Yes, unless her charge is low\")"},
       "after": [
         "sub-s7",

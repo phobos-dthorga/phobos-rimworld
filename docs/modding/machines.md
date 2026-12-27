@@ -68,7 +68,7 @@ small generator; every marked example is taken word for word from its files. The
 | `drawQuantity` | The reading, in watts, that the building draws from its net. Empty: its power comp's own figure |
 | `speedQuantity` | A reading from 0 to 1 that work at it goes at, beside its stages' `Effect_WorkSpeed` |
 | `shedRank` | When it switches itself off as its net's batteries run low: 1 first, 3 last, 0 (the default) never. Needs `drawQuantity` |
-| `quietRank` | Above 0, it switches off while its map is rigged for quiet, as aboard a hiding submarine. Needs `drawQuantity` |
+| `quietRank` | Above 0, it switches off while its map is rigged for quiet, as aboard a hiding submarine. Needs `drawQuantity`. A generator that burns fuel, or anything with `CompProperties_PhobosLoud`, needs none: aboard a hull its power switch is turned off instead |
 | `costKind` | What the dev-mode timing calls it. Players never see it. Empty: its `defName` |
 | `lookedBySibling` | Ours, set in code. **Leave it out** |
 

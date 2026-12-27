@@ -434,7 +434,7 @@ except the node itself, which the owner's answer to `sh-her-tree` asked for [O].
 | | |
 | --- | --- |
 | **What it lets the player do** | Choose when to be loud: charge where nobody listens, then shut her generators down and creep; buy rafted machinery to charge closer to trouble |
-| **What it stops them doing** | Hiding a running generator by going slowly, by rigging for quiet, by lying on the bottom, or by closing the room it stands in |
+| **What it stops them doing** | Hiding a running generator by going slowly, by lying on the bottom, or by closing the room it stands in |
 | **How it changes the way they play** | Fuel generators run only while she can breathe, so **charging is the loudest thing she does**, and where she comes up matters as much as how fast she goes |
 | **Who else notices** | Every listener within reach, by the finding service's sums; her own listening array, deafened by her own noise; her caravan line and her window, which both say it; other factions' boats, whose yards' grade is now heard |
 
@@ -461,14 +461,47 @@ yard's grade and her upgrades more; **61.5 dB** is added to turn a figure in air
 
 - **Rafted machinery** is her third upgrade and her sister's: +10 dB, 400 steel, 6 industrial components, 6,000 work [A].
 - **Rigging for quiet now reaches her rooms.** Its button promised that the loud machines aboard stop, but no host had told her rooms so (SF7, SP17). Machines with a
-  `quietRank` in her open rooms stop with the order, and in a room that opens later. **Only our desktop computer and server rack have one today** [C], and neither has a noise figure, so the order
-  makes no difference to her machines' sum yet. **Her generators and a printing press run on** until slice `sub-s14`: the owner chose that they stop too, unless her charge is low (card `sub-quiet-plant`, 27 Dec 2026).
+  `quietRank` in her open rooms stop with the order, and in a room that opens later. **Only our desktop computer and server rack have one** [C], and neither has a noise figure. Her generators and presses
+  stop too since Framework 0.906.0 ([below](#as-built-rig-for-quiet-stops-her-plant-27-dec-2026)).
 - **Told to the player**: her window sets her machines against her own way through the water (in Plain mode, in words), and her caravan line says when most of what is
   heard is her machines.
 - **Risk and settings**: none. It makes her easier to hear, never worse than her own noise at speed, and loses nothing. No setting is new.
 - **Other factions' boats**: the same sums, whoever owns her. They lie at their berths until OB10, so no sum runs for them yet.
 - **Cost** [I, not measured]: no new look. The hourly census and the hourly finding look add a few logarithms.
 - **What another game would need**: `FindingRule` and `LoudnessRule` hold no game type; a host gives each vessel's level and each machine's decibels.
+
+### As built: rig for quiet stops her plant (27 Dec 2026)
+
+Slice `sub-s14` (Framework 0.906.0; SF7, SH24). **The owner's answer to card `sub-quiet-plant`: "Yes, unless her charge is low" [O].** The figures and the rest are the
+agent's [A].
+
+| | |
+| --- | --- |
+| **What it lets the player do** | Go quiet in one press, and come back to work in one more, with every switch where they had it |
+| **What it stops them doing** | Charging in silence: her batteries carry her for as long as she hides |
+| **How it changes the way they play** | A big, full battery bank now buys hours of hiding, so they charge first and hide after |
+| **Who else notices** | Every listener, by the sums she is found by; her reserve, which counts only what still runs; her crew, by messages, her window and the machine's own line |
+
+- **What stops: what listeners hear** (`HullRooms.LoudGenerator`, `CompPhobosLoud`). Every generator that burns fuel or has a noise figure, the game's and other mods' too, the
+  rotary press, and the wood chipper, which is loud by the same figure. Generators that burn nothing and have no figure run on. Computers stop by their `quietRank`, as before.
+- **How** (`HullPlant`): by the game's own power switch. That keeps where the switch is apart from where the crew wants it, and she moves only the first [C: `CompFlickable`]. So
+  nobody is sent to flick it back, and only what is still wanted on comes back on. **Her stop for want of air (SP35) now goes the same way.** Until now it switched a generator back on
+  even if the player had switched it off meanwhile.
+- **No switch, no stop.** Of 22 loud or fuel-burning generators in the owner's mod list, three have none (`USH_SolarFlareBank`, `VPE_NuclearGenerator`, `RefuseFusionReactor`) [C, 27 Dec 2026].
+  They run on, and her window counts them.
+- **The crew's own switch.** What was off when the order came, or is switched on by hand during it, is left alone until the order is lifted. A hall that builders hold off for a
+  repair is left to them.
+- **Low charge** (`QuietPlantRule`, game-free, tested). Low is **under a quarter of a full charge, or under three hours' use**, whichever comes first [A]. The generators then run on, and stop again
+  only past **half a charge and six hours** [A], by `CutOutRule`, so they never flicker at the edge.
+  - It is judged for each power net, and for all her batteries together, since her motors draw on every one.
+  - **A net with no battery counts as low**: its generator is all that keeps the air plant going.
+  - She looks every 250 ticks while rigged, against the three hours kept in hand.
+- **Closed rooms.** Their generators rest while she is rigged, unheard and not summed when the room opens, as they rest without air (SP37). With her charge low they count as running.
+- **Her motors at a creep.** Rigged for quiet, her motors were reckoned to draw what her old speed order asked for, though she only crept. They draw a creep's worth now.
+- **Risk: low**, so no setting. Nothing is lost, charge is watched, and every stop and start is said.
+- **Other factions' boats**: only the player's machines are switched. Theirs lie at their berths until OB10, and `QuietPlantRule` is ready for them.
+- **Cost** [I, not measured]: a pass over her open rooms' buildings at each hourly census, and every 250 ticks only while she is rigged.
+- **What another game would need**: a way to read stored charge and draw, and to switch a machine; the rule holds no game type.
 
 ### Where the player sees them
 

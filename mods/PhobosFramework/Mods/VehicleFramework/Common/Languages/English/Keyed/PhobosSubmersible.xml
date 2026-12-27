@@ -11,7 +11,7 @@
   <PhobosSubmersible_GizmoStayDown>Stay down</PhobosSubmersible_GizmoStayDown>
   <PhobosSubmersible_GizmoStayDownDesc>When this is on, the boat stays under after its air and charge run out, instead of coming up. The crew then breathes stale air and gets steadily worse until they die. Once nobody aboard can work the boat, the order can no longer be changed and nothing aboard can bring it up.</PhobosSubmersible_GizmoStayDownDesc>
   <PhobosSubmersible_GizmoQuiet>Rig for quiet</PhobosSubmersible_GizmoQuiet>
-  <PhobosSubmersible_GizmoQuietDesc>Hold the boat at its slowest speed, so listeners hear it much less far away, and switch off the computers in its open rooms. Generators and other machines run on until you switch them off yourself.</PhobosSubmersible_GizmoQuietDesc>
+  <PhobosSubmersible_GizmoQuietDesc>Hold the boat at its slowest speed, so listeners hear it much less far away, and switch off the generators, printing presses, computers and other loud machines aboard. They start again when you lift the order. If the batteries are too low to do without them, the generators run on, and you are told. A machine you switch on again by hand also runs on.</PhobosSubmersible_GizmoQuietDesc>
 
   <PhobosSubmersible_GizmoSettle>Settle on bottom</PhobosSubmersible_GizmoSettle>
   <PhobosSubmersible_GizmoLiftOff>Lift off</PhobosSubmersible_GizmoLiftOff>

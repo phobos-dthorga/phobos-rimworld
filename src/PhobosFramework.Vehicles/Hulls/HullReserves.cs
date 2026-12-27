@@ -17,17 +17,19 @@ namespace Phobos.VehicleSystems;
 /// </summary>
 /// <param name="StoredWattDays">Charge in every battery of every room, open or closed.</param>
 /// <param name="MaxWattDays">What they hold full.</param>
-/// <param name="MadeWatts">What her generators in open rooms give at their rating, counting those stopped for want of air.</param>
+/// <param name="MadeWatts">What her generators in open rooms give at their rating, counting those stopped for want of air, not those stopped for quiet.</param>
 /// <param name="BurnsAir">Whether any of those burns fuel, and so needs air (SB24).</param>
 /// <param name="HotelWatts">What her machines draw, besides her motors.</param>
 /// <param name="HeldShare">The share of her plant's output her cooling lets it give (SH22).</param>
 /// <param name="Batteries">How many batteries she has aboard: with none, her hull keeps its endurance stat.</param>
-public readonly record struct HullCharge(double StoredWattDays, double MaxWattDays, double MadeWatts, bool BurnsAir, double HotelWatts, double HeldShare, int Batteries);
+/// <param name="SteadyWatts">What the generators that rig for quiet leaves alone give now: those that burn nothing and have no noise figure.</param>
+public readonly record struct HullCharge(double StoredWattDays, double MaxWattDays, double MadeWatts, bool BurnsAir, double HotelWatts, double HeldShare, int Batteries,
+    double SteadyWatts = 0);
 
 /// <summary>
 /// The host of her reserve (Framework 0.837.0; SP13's hook, first used here): reads her rooms' real batteries and plant for her time under, the
-/// charge she sheds by, and the speed her plant keeps up by itself; draws what her motors use from her batteries; and stops the generators that
-/// burn fuel while she is under with her masts down, starting them again once she can breathe (SB24, fire needs air).
+/// charge she sheds by, and the speed her plant keeps up by itself; and draws what her motors use from her batteries. What switches her generators
+/// off and on, for want of air or for quiet, is <see cref="HullPlant"/>.
 /// <para>The game runs each open room's own power: its machines draw from its batteries and its generators charge them, as on land. What it
 /// cannot know is added here, once a census: her motors, and what her cooling holds her plant back by. A closed room rests as it is
 /// (rooms that close): its generators give nothing and its batteries only lend their charge to her motors while it is shut, and when it opens
@@ -44,24 +46,27 @@ public static class HullReserves
         DiveReserves.RegisterQuiet(RigRooms);
     }
 
-    /// <summary>Rigs her open rooms for quiet, or lifts the order (SF7, SP17): the machines there with a quiet rank see it at their next look. A room
-    /// that opens later takes the order as it stands (<see cref="HullRooms.Open"/>, and after a load).</summary>
+    /// <summary>Rigs her open rooms for quiet, or lifts the order (SF7, SP17): the machines there with a quiet rank see it at their next look, and
+    /// her generators and other loud machines stop at once (<see cref="HullPlant"/>). A room that
+    /// opens later takes the order as it stands (<see cref="HullRooms.Open"/>, and after a load).</summary>
     static void RigRooms(VehiclePawn vehicle, bool on)
     {
         if (HullRooms.Of(vehicle) is not { } comp) return;
         foreach ((string _, Map map) in comp.OpenRooms()) QuietOrders.Set(map, on);
+        HullPlant.Look(comp);
     }
 
     /// <summary>
     /// What a generator resting in a closed room is running at, in watts, or 0: its rating while it has fuel and is switched on (or was stopped only
-    /// for want of air) and she can breathe. Its room is summed as having run for those hours when it opens (SP37), so it is heard for them too
+    /// for want of air or for quiet) and she can breathe, and nothing while she is rigged for quiet on a good charge.
+    /// Its room is summed as having run for those hours when it opens (SP37), so it is heard for them too
     /// (Framework 0.899.0) [A].
     /// </summary>
     internal static double RunningShut(CompPhobosHullRooms comp, ThingWithComps machine)
     {
         if (machine.GetComp<CompPowerPlant>() is not { } plant || machine.GetComp<CompRefuelable>() is not { HasFuel: true } || machine.IsBrokenDown()) return 0;
-        if (machine.GetComp<CompFlickable>() is { SwitchIsOn: false } && !comp.stoppedForAir.Contains(machine.ThingID)) return 0;
-        return Submersibles.CompOf(comp.Vehicle) is { } sub && !CanBreathe(sub) ? 0 : Math.Max(0, -plant.Props.PowerConsumption);
+        if (machine.GetComp<CompFlickable>() is { SwitchIsOn: false } flick && !(HullPlant.Holds(comp, machine.ThingID) && flick.WantsFlick())) return 0;
+        return Submersibles.CompOf(comp.Vehicle) is { } sub && (!CanBreathe(sub) || HullPlant.RestsForQuiet(comp, sub)) ? 0 : Math.Max(0, -plant.Props.PowerConsumption);
     }
 
     /// <summary>Her reserve from her rooms, or null for a hull with no rooms or no battery aboard.</summary>
@@ -85,7 +90,7 @@ public static class HullReserves
         BoatReserveRule.PlantRuns(charge.BurnsAir, !sub.Down, sub.MastsUp, sub.MastsUp);
 
     /// <summary>Whether a plant that burns air could run aboard her now: surfaced, or with her snorkel up.</summary>
-    static bool CanBreathe(CompPhobosSubmersible sub) => BoatReserveRule.PlantRuns(true, !sub.Down, sub.MastsUp, sub.MastsUp);
+    internal static bool CanBreathe(CompPhobosSubmersible sub) => BoatReserveRule.PlantRuns(true, !sub.Down, sub.MastsUp, sub.MastsUp);
 
     /// <summary>Adds the hours since the last census to each closed room's breathing hours (SP37).</summary>
     static void CountBreath(CompPhobosHullRooms comp, double hours)
@@ -134,8 +139,9 @@ public static class HullReserves
     const int WakeAfterTicks = 30;
 
     /// <summary>
-    /// A room has opened from its ledger: the generators she stopped for want of air in it are switched on again for its sums, the census
-    /// stopping them again while she still cannot breathe, and its shut spell is kept to be summed once its power nets stand.
+    /// A room has opened from its ledger: the machines she stopped in it, for want of air or for quiet, are switched on again for its sums, her next
+    /// look after them (<see cref="HullPlant.Look"/>) stopping them again where the reason still holds, and its
+    /// shut spell is kept to be summed once its power nets stand.
     /// </summary>
     public static void Opened(CompPhobosHullRooms comp, string key, Map map, int closedAt)
     {
@@ -143,8 +149,7 @@ public static class HullReserves
         comp.breathedShut.Remove(key);
         foreach (Building building in map.listerBuildings.allBuildingsColonist)
         {
-            if (!comp.stoppedForAir.Remove(building.ThingID)) continue;
-            if (building.GetComp<CompFlickable>() is { } flick) flick.SwitchIsOn = true;
+            if (HullPlant.Holds(comp, building.ThingID)) HullPlant.LetGo(comp, building);
         }
         int now = Find.TickManager.TicksGame;
         if (closedAt < 0 || now <= closedAt) return;
@@ -187,14 +192,13 @@ public static class HullReserves
     }
 
     /// <summary>
-    /// Her census's hourly look: counts her batteries and plant, stops or starts the generators that burn air, and draws her motors' use and
+    /// Her census's hourly look: counts her batteries and plant, and draws her motors' use and
     /// what her plant is held back by from her batteries, shared out by what each holds. Called with the hours since the last look.
     /// </summary>
     public static HullCharge Look(CompPhobosHullRooms comp, HullBudgets budgets, double hours)
     {
         var batteries = new List<CompPowerBattery>();
-        var burners = new List<ThingWithComps>();
-        double rated = 0, running = 0;
+        double rated = 0, running = 0, steady = 0;
         bool burnsAir = false;
         foreach (HullRoomSpec spec in comp.Props.rooms)
         {
@@ -205,14 +209,12 @@ public static class HullReserves
                     if (building.GetComp<CompPowerBattery>() is { } battery) batteries.Add(battery);
                     if (building.GetComp<CompPowerPlant>() is not { } generator || generator.Props.PowerConsumption >= 0) continue;
                     CompRefuelable? fuel = building.GetComp<CompRefuelable>();
-                    bool stoppedByUs = comp.stoppedForAir.Contains(building.ThingID);
                     if (building.IsBrokenDown() || (fuel != null && !fuel.HasFuel)) continue;
-                    if (building.GetComp<CompFlickable>() is { SwitchIsOn: false } && !stoppedByUs) continue;
+                    if (building.GetComp<CompFlickable>() is { SwitchIsOn: false } && !comp.stoppedForAir.Contains(building.ThingID)) continue;
                     rated += -generator.Props.PowerConsumption;
                     if (generator.PowerOn) running += Math.Max(0, generator.PowerOutput);
-                    if (fuel == null) continue;
-                    burnsAir = true;
-                    burners.Add(building);
+                    if (!HullRooms.LoudGenerator(building)) steady += Math.Max(0, generator.PowerOutput);
+                    if (fuel != null) burnsAir = true;
                 }
                 continue;
             }
@@ -227,13 +229,11 @@ public static class HullReserves
             stored += battery.StoredEnergy;
             full += battery.Props.storedEnergyMax;
         }
-        var charge = new HullCharge(stored, full, rated, burnsAir, budgets.PowerDrawnWatts, budgets.PlantHeldShare, batteries.Count);
+        var charge = new HullCharge(stored, full, rated, burnsAir, budgets.PowerDrawnWatts, budgets.PlantHeldShare, batteries.Count, steady);
         CompPhobosSubmersible? diver = Submersibles.CompOf(comp.Vehicle);
-        if (hours > 0 && (diver == null || CanBreathe(diver))) CountBreath(comp, hours);
-        if (diver is not { } sub) return charge;
-
-        Breathe(comp, sub, burners, BreathesNow(charge, sub));
-        if (batteries.Count == 0 || hours <= 0) return charge;
+        // A closed room's plant rests while she is rigged for quiet, as it does without air (SF7, slice sub-s14).
+        if (hours > 0 && (diver == null || (CanBreathe(diver) && !HullPlant.RestsForQuiet(comp, diver)))) CountBreath(comp, hours);
+        if (diver is not { } sub || batteries.Count == 0 || hours <= 0) return charge;
         double motors = sub.UnderWay ? BoatReserveRule.PropulsionWatts(Math.Max(0, comp.Props.propulsionWatts), sub.AskedSpeedShare) : 0;
         double heldBack = running * (1 - charge.HeldShare);
         double take = (motors + heldBack) * hours / GenDate.HoursPerDay;
@@ -265,42 +265,6 @@ public static class HullReserves
             taken += from;
         }
         return taken;
-    }
-
-    /// <summary>
-    /// Stops her fuel-burning generators while she cannot breathe and starts them again when she can, saying so once each way; only those she
-    /// stopped herself are started, so a generator her crew switched off stays off.
-    /// </summary>
-    static void Breathe(CompPhobosHullRooms comp, CompPhobosSubmersible sub, List<ThingWithComps> burners, bool breathes)
-    {
-        int changed = 0;
-        foreach (ThingWithComps burner in burners)
-        {
-            if (burner.GetComp<CompFlickable>() is not { } flick) continue;
-            bool ours = comp.stoppedForAir.Contains(burner.ThingID);
-            if (!breathes && flick.SwitchIsOn)
-            {
-                flick.SwitchIsOn = false;
-                comp.stoppedForAir.Add(burner.ThingID);
-                changed++;
-            }
-            else if (breathes && ours)
-            {
-                flick.SwitchIsOn = true;
-                comp.stoppedForAir.Remove(burner.ThingID);
-                changed++;
-            }
-        }
-        if (changed == 0) return;
-        NamedArgument name = comp.Vehicle.LabelShort.Named("VEHICLE");
-        string variant = breathes ? "started" : "stopped";
-        Messages.Message((breathes ? "PhobosHullRooms_PlantStarted" : "PhobosHullRooms_PlantStoppedForAir").Translate(name).Resolve(), comp.Vehicle,
-            breathes ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.CautionInput, historical: false);
-        if (Seen.Wants("sub.plant-stopped-for-air", comp.Vehicle, variant))
-            Seen.Note("sub.plant-stopped-for-air", comp.Vehicle, $"{changed} generators {variant}", variant, new[]
-            {
-                new KeyValuePair<string, double>("generators", changed),
-            });
     }
 }
 

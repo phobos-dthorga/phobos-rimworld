@@ -187,10 +187,12 @@ button **DEV: Lay down strategic submarine on the blocks**, which lays her frame
 **Her generators are the loudest thing aboard.** They burn fuel, so they run only at the surface or with her snorkel up: **she is
 easiest to find while she charges.**
 
-- **Going slower does not quieten them**, nor does lying on the bottom, closing their room or **Rig for quiet**. Switch them off, or fit
-  **Rafted machinery**: listeners then hear them about a tenth as far away.
-- **Rig for quiet** holds her to a creep and switches off the computers in her open rooms. **Nothing else stops by itself**: see to her
-  generators and presses yourself.
+- **Going slower does not quieten them**, nor does lying on the bottom or closing their room. Use **Rig for quiet**, or fit **Rafted
+  machinery**: listeners then hear them about a tenth as far away.
+- **Rig for quiet** holds her to a creep and stops her generators, presses, computers and other loud machines. They start again when you
+  lift it. What you had switched off stays off.
+- **If her batteries are low, her generators run on**, and a message says so. They stop once she has charged to about half.
+- **A machine you switch on again by hand runs on.** So do the few generators with no switch: her window counts them.
 - **Her caravan's text at sea** says how far off she can be heard, and whether most of it is her machines. **Her window** sets her machines
   against her own way through the water.
 - **Her own noise deafens her listening array** too.

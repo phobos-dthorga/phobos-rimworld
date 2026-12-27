@@ -110,6 +110,9 @@ public class CompPhobosWalkIn : ThingComp, IPhobosFarSide
     /// <summary>The builders switched it off for a repair, and the last one out switches it back on. Saved, as a team may be inside at a save.</summary>
     internal bool LockedOut;
 
+    /// <summary>Whether the builders hold it off for a repair, and will switch it back on themselves: nobody else's order moves its switch meanwhile.</summary>
+    public bool OffForRepair => LockedOut;
+
     /// <summary>Its switch (a cache, not saved).</summary>
     CompFlickable? flick;
 

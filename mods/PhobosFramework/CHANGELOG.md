@@ -4,6 +4,35 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.906.0] - 2026-12-27 - Draft
+
+Rig for quiet stops her generators and presses too, unless her charge is low: slice sub-s14 (docs/development/strategic-submarine-hull.md, SF7, SH24; the
+owner's answer of 27 Dec 2026 to card sub-quiet-plant). The figures and the words are agent-authored. No setting is added, removed or given a new default.
+
+### Changed
+
+- **Rig for quiet now stops a submarine's generators, printing presses and other loud machines.** They start again when you lift the order, and what you
+  had switched off stays off. A machine you switch on again by hand runs on.
+- **If her batteries are low, her generators run on, and you are told.** Low is under a quarter of a full charge or under three hours' use. They stop once
+  she has charged to about half.
+- **Her window says what the order did**: how many machines it holds off, and how many run on.
+
+### Fixed
+
+- **A generator you switch off while the submarine is under stays off.** Before, one that had stopped for want of air was started again when she came up, whatever you
+  had chosen meanwhile.
+- **Rigged for quiet, her motors use only what a creep needs.** Her hours of charge were counted at the speed you had last asked for.
+
+### For modders
+
+- Aboard a hull, any generator that burns fuel and anything with CompProperties_PhobosLoud is stopped by its power switch (CompFlickable). A generator with
+  no switch runs on.
+
+### Save compatibility
+
+- Safe to update mid-game. A submarine now saves which machines she holds off for quiet. Lift the order before removing the mod, or switch those machines on
+  by hand afterwards.
+
 ## [0.905.0] - 2026-12-24 - Draft
 
 A trailer that carries a vehicle: the deck of the low loader, the second piece toward slice ll-s1 (docs/development/vehicle-low-loader.md, LL3, LL5, LL7 to

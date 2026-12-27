@@ -96,6 +96,20 @@ public class CompPhobosHullRooms : ThingComp, IPhobosRoomHost, IPhobosHullHost
 
     /// <summary>The generators she stopped for want of air (SB24), by thing ID, so she starts only those again and a crew's own switch stands. Saved.</summary>
     public HashSet<string> stoppedForAir = new();
+    /// <summary>The loud machines she holds off for quiet (SF7, Framework 0.906.0), by thing ID, so lifting the order starts only those. Saved.</summary>
+    public HashSet<string> stoppedForQuiet = new();
+    /// <summary>The generators that run on through the order because the batteries on their net are low. Saved, so a load moves no switch.</summary>
+    public HashSet<string> quietRunsOn = new();
+    /// <summary>The loud machines whose switch is the crew's own for this order: off before it, or switched on by hand during it. Saved.</summary>
+    public HashSet<string> quietCrewsOwn = new();
+    /// <summary>Whether all her batteries together are too low to be quiet on. Saved.</summary>
+    public bool quietLow;
+    /// <summary>What the order did at her last look, for her window. Not saved: the next look counts again.</summary>
+    internal QuietCount quietCount;
+    /// <summary>The player has been told that generators run on. Not saved: taken from what runs on after a load.</summary>
+    internal bool saidRunsOn;
+    /// <summary>Generators in closed rooms her last census heard. Not saved: the next census counts again.</summary>
+    internal int closedRunning;
     /// <summary>The hours she could breathe while each closed room was shut, by room key, counted at each census (SP37). Saved.</summary>
     public Dictionary<string, float> breathedShut = new();
     /// <summary>Plant rooms opened again, waiting for their power to be summed once their nets stand (SP37). Saved.</summary>
@@ -108,7 +122,7 @@ public class CompPhobosHullRooms : ThingComp, IPhobosRoomHost, IPhobosHullHost
 
     /// <summary>Her batteries and plant as her last census counted them (SH22). Derived, not saved.</summary>
     public HullCharge? Charge => charge;
-    HullCharge? charge; // not saved: the next census counts again
+    internal HullCharge? charge; // not saved: the next census counts again
     int lastChargeTick = -1; // not saved: the first look after a load draws nothing
 
     /// <summary>The water her last census weighed, kilograms (SB42): so her spare lift, read between censuses, counts it once. Not saved.</summary>
@@ -228,12 +242,18 @@ public class CompPhobosHullRooms : ThingComp, IPhobosRoomHost, IPhobosHullHost
         HullRooms.RareLook(this);
         if (waking.Count > 0) HullReserves.Wake(this);
         if (tankToReturn > 0) HullReserves.ReturnTank(this);
-        if (looks++ % HullRooms.LooksPerCensus != 0) return;
+        if (looks++ % HullRooms.LooksPerCensus != 0)
+        {
+            // Between censuses only while she is rigged for quiet, so her generators are back long before a battery is flat.
+            if (Submersibles.CompOf(Vehicle) is { RiggedQuiet: true }) HullPlant.Look(this);
+            return;
+        }
         budgets = HullRooms.Census(this);
         int now = Find.TickManager.TicksGame;
         double hours = lastChargeTick < 0 ? 0 : (now - lastChargeTick) / (double)GenDate.TicksPerHour;
         lastChargeTick = now;
         charge = HullReserves.Look(this, budgets, hours);
+        HullPlant.Look(this);
     }
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
@@ -252,6 +272,10 @@ public class CompPhobosHullRooms : ThingComp, IPhobosRoomHost, IPhobosHullHost
         Scribe_References.Look(ref builtBy, "PhobosHullRooms_BuiltBy");
         Scribe_Values.Look(ref yardQuietDecibels, "PhobosHullRooms_YardQuiet");
         Scribe_Collections.Look(ref stoppedForAir, "PhobosHullRooms_StoppedForAir", LookMode.Value);
+        Scribe_Collections.Look(ref stoppedForQuiet, "PhobosHullRooms_StoppedForQuiet", LookMode.Value);
+        Scribe_Collections.Look(ref quietRunsOn, "PhobosHullRooms_QuietRunsOn", LookMode.Value);
+        Scribe_Collections.Look(ref quietCrewsOwn, "PhobosHullRooms_QuietCrewsOwn", LookMode.Value);
+        Scribe_Values.Look(ref quietLow, "PhobosHullRooms_QuietLow");
         Scribe_Collections.Look(ref breathedShut, "PhobosHullRooms_BreathedShut", LookMode.Value, LookMode.Value, ref breathedKeys, ref breathedHours);
         Scribe_Collections.Look(ref waking, "PhobosHullRooms_Waking", LookMode.Deep);
         // A tank's fuel saved by Vehicle Framework's own comp, under its key on her node, read only while her Def has no tank any more.
@@ -262,6 +286,10 @@ public class CompPhobosHullRooms : ThingComp, IPhobosRoomHost, IPhobosHullHost
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         open ??= new Dictionary<string, Map>();
         stoppedForAir ??= new HashSet<string>();
+        stoppedForQuiet ??= new HashSet<string>();
+        quietRunsOn ??= new HashSet<string>();
+        quietCrewsOwn ??= new HashSet<string>();
+        saidRunsOn = quietLow || quietRunsOn.Count > 0;
         breathedShut ??= new Dictionary<string, float>();
         waking ??= new List<PhobosPlantWaking>();
         foreach (string key in open.Where(static pair => pair.Value == null).Select(static pair => pair.Key).ToList()) open.Remove(key);
@@ -550,6 +578,7 @@ public static class HullRooms
     {
         var masses = new List<HullMass>();
         var decibels = new List<double>();
+        int closedRunning = 0;
         double made = 0, drawn = 0, machineAir = 0;
         int breathers = 0;
         PhobosHullPlanDef? main = Boarding(comp)?.plan;
@@ -576,7 +605,11 @@ public static class HullRooms
             {
                 if (place.thing is not { } thing || place.fixedPiece) continue;
                 if (thing is Pawn { Dead: false } pawn && pawn.RaceProps.IsFlesh) breathers++;
-                if (thing is ThingWithComps resting && HullReserves.RunningShut(comp, resting) is > 0 and var watts) decibels.Add(GeneratorDecibels(resting, watts));
+                if (thing is ThingWithComps resting && HullReserves.RunningShut(comp, resting) is > 0 and var watts)
+                {
+                    decibels.Add(GeneratorDecibels(resting, watts));
+                    closedRunning++;
+                }
                 (int column, int row) = HullLayout.PlanCell(plan, new IntVec3(place.x, 0, place.z));
                 masses.Add(Mass(thing, at ?? (column, row), middle));
             }
@@ -586,6 +619,7 @@ public static class HullRooms
         double water = HullHits.Of(comp.Vehicle) is { } hits ? HullHits.WaterKg(hits) : 0;
         if (water > 0) masses.Add(new HullMass(water, 0, 0));
         comp.CensusWaterKg = water;
+        comp.closedRunning = closedRunning;
         float sea = comp.Vehicle.Spawned ? comp.Vehicle.Map.mapTemperature.OutdoorTemp : 15f;
         HullBudgetFigures figures = comp.Figures;
         HullBudgets worked = HullBudgetRule.Work(figures, new HullLoad(masses, made, drawn, machineAir, breathers, decibels, sea));
@@ -678,11 +712,14 @@ public static class HullRooms
         // by a figure of its own, while it runs (SB16).
         if (power is CompPowerPlant)
         {
-            if (power.PowerOutput > 0 && (machine.GetComp<CompPhobosLoud>() != null || machine.GetComp<CompRefuelable>() != null))
+            if (power.PowerOutput > 0 && LoudGenerator(machine))
                 decibels.Add(GeneratorDecibels(machine, power.PowerOutput));
         }
         else if (machine.GetComp<CompPhobosLoud>() is { RunningNow: true } loud) decibels.Add(loud.Props.decibels);
     }
+
+    /// <summary>Whether listeners hear this generator while it runs: it burns fuel, or has a noise figure of its own. What rig for quiet stops.</summary>
+    internal static bool LoudGenerator(ThingWithComps generator) => generator.GetComp<CompRefuelable>() != null || generator.GetComp<CompPhobosLoud>() != null;
 
     /// <summary>How loud a running generator is at a metre: its Def's own figure, else by what it makes (<see cref="LoudnessRule.GeneratorLevel"/>), so
     /// the game's and other mods' generators are heard too.</summary>
@@ -716,6 +753,7 @@ public static class HullRooms
         if (openCount > 0) lines.Add("PhobosHullRooms_OpenNow".Translate(string.Join(", ", comp.OpenRooms().Select(room => PlaceLabel(comp, room.Key))).Named("PLACES")).Resolve());
         bool plain = VehicleSystemsMod.Settings.displayMode == DisplayMode.Plain;
         if (Yard(comp, plain) is { } yard) lines.Add(yard);
+        lines.AddRange(HullPlant.Lines(comp));
         if (comp.Budgets is not { } b) return string.Join("\n", lines);
         string dive = b.Dive switch
         {

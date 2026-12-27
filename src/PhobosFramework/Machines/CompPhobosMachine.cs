@@ -807,7 +807,8 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
                 if (sentence != null && !into.Contains(sentence)) into.Add(sentence);
             }
         }
-        if (shed) into.Add(quieted ? "PhobosFramework_MachineQuietLine".Translate().Resolve() : "PhobosFramework_MachineShedLine".Translate().Resolve());
+        if (quieted || QuietOrders.IsHeldOff(parent)) into.Add("PhobosFramework_MachineQuietLine".Translate().Resolve());
+        else if (shed) into.Add("PhobosFramework_MachineShedLine".Translate().Resolve());
     }
 
     // ---- As a building machine (IBuildingMachine, Framework 0.812.0) ----
@@ -1021,7 +1022,7 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
     public string? WaitsFor()
     {
         EnsureStates();
-        if (quieted) return "PhobosFramework_MachineQuietLine".Translate().Resolve();
+        if (quieted || QuietOrders.IsHeldOff(parent)) return "PhobosFramework_MachineQuietLine".Translate().Resolve();
         if (shed) return "PhobosFramework_MachineShedLine".Translate().Resolve();
         for (int s = 0; s < states!.Count; s++)
         {
