@@ -4,6 +4,16 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.909.0] - 2026-12-27 - Draft
+
+When a place on the world map is of no use to its town, for D'thorga Industry: slice wi-s4.6 (docs/development/world-industry-slice-4.md, piece 6). The
+figures and the words are agent-authored. No setting is added, removed or given a new default.
+
+### For modders
+
+- **A place's run says how much of what it gave found a use**: PlaceRun.Used, worked out after the deliveries, as a hall's goods are.
+- **IndustryPlaceRule.Idle** says whether a quadrum's work was of no use, by three new figures: closeMoved, closeUsed and closeAfter.
+
 ## [0.907.0] - 2026-12-27 - Draft
 
 What a place on the world map gives its town, for D'thorga Industry: slice wi-s4.5 (docs/development/world-industry-slice-4.md, piece 5). The figures and the

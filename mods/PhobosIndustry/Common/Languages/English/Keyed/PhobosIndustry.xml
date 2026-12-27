@@ -93,6 +93,9 @@
   <PhobosIndustry_PlaceShutNobodys>Shut: nobody holds the ground it stands on now.</PhobosIndustry_PlaceShutNobodys>
   <PhobosIndustry_PlaceShutYours>Shut: the ground it stands on is yours now.</PhobosIndustry_PlaceShutYours>
   <PhobosIndustry_PlaceLeft>Its people have gone.</PhobosIndustry_PlaceLeft>
+  <PhobosIndustry_PlaceLeftWhy>Its people left {AGO} ago: {REASON}.</PhobosIndustry_PlaceLeftWhy>
+  <PhobosIndustry_PlaceEnding>Its ground will be worked out in about {TIME}.</PhobosIndustry_PlaceEnding>
+  <PhobosIndustry_NewsEnding>{TOWN}'s {PLACE} is nearly worked out: about {TIME} of work is left in it.</PhobosIndustry_NewsEnding>
   <PhobosIndustry_PlaceWhy>Opened because {REASON}.</PhobosIndustry_PlaceWhy>
   <PhobosIndustry_PagePlace>{PLACE}: {DOING}</PhobosIndustry_PagePlace>
   <PhobosIndustry_PlaceMadeWay>{TOWN} closed its {PLACE}: {BETTER} took its place among the world's {CAP} places.</PhobosIndustry_PlaceMadeWay>
@@ -108,6 +111,9 @@
   <PhobosIndustry_PlaceWhyMadeWay>{BETTER} took its place</PhobosIndustry_PlaceWhyMadeWay>
   <PhobosIndustry_PlaceWhyPassed>{TOWN} holds the land it stands on now</PhobosIndustry_PlaceWhyPassed>
   <PhobosIndustry_PlaceWhyLand>it lost the land before the work was done</PhobosIndustry_PlaceWhyLand>
+  <PhobosIndustry_PlaceWhyWorkedOut>its ground is worked out</PhobosIndustry_PlaceWhyWorkedOut>
+  <PhobosIndustry_PlaceWhyFallen>its town is gone</PhobosIndustry_PlaceWhyFallen>
+  <PhobosIndustry_PlaceWhyNoHands>the town had nobody to spare for it</PhobosIndustry_PlaceWhyNoHands>
   <PhobosIndustry_PlaceWhyStopped>the work was given up before it opened</PhobosIndustry_PlaceWhyStopped>
   <PhobosIndustry_Cannot>It {WHAT}.</PhobosIndustry_Cannot>
   <PhobosIndustry_CannotShort>It {WHAT}, but is {SILVER} short.</PhobosIndustry_CannotShort>

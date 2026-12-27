@@ -69,6 +69,12 @@ public sealed class IndustryPlaceFigures
     public int mostATown = 2;
     /// <summary>How much of what a town buys in by its deals counts as a want its own place would answer, as for halls (<see cref="HallFigures.boughtIn"/>).</summary>
     public double boughtIn = 1.0;
+    /// <summary>
+    /// A place is of no use in a quadrum when it moved less than this share of what it could, its town having nobody to spare, or when less than this share of
+    /// what it gave was used or sold (Framework 0.909.0); after <see cref="closeAfter"/> such quadrums running, its town closes it.
+    /// </summary>
+    public double closeMoved = 0.25, closeUsed = 0.25;
+    public int closeAfter = 6;
 }
 
 /// <summary>A place standing, as the cap weighs it: its tile, whether its town is near a colony, what it is worth now, whether nobody works it, and its
@@ -205,7 +211,8 @@ public sealed record PlacesMoved(double[] Makes, double[] Moved);
 /// <summary>
 /// What one place did in a quadrum (Framework 0.907.0): its tile and family, the silver it would have moved with enough to spare, and the silver it moved.
 /// </summary>
-public readonly record struct PlaceRun(int Tile, string Family, double Asked, double Moved);
+/// <param name="Used">The share of what it moved that was used at home or sold by the deals in force (0.909.0), once they are delivered.</param>
+public readonly record struct PlaceRun(int Tile, string Family, double Asked, double Moved, double Used = 1.0);
 
 /// <summary>Our own smoke on one tile, as parts of the tile's pollution: the soot, which fades, and the metals, which stay.</summary>
 public readonly record struct PlaceSmoke(double Soot, double Metals)
@@ -467,6 +474,10 @@ public static class IndustryPlaceRule
 
     /// <summary>Whether a place's ground is worked out.</summary>
     public static bool WorkedOut(int deposit, int worked) => deposit > 0 && worked >= deposit;
+
+    /// <summary>Whether a quadrum's work was of no use to its town: it had nobody to spare for it, or hardly anybody wanted what it gave.</summary>
+    public static bool Idle(PlaceRun run, IndustryPlaceFigures f) =>
+        run.Asked > 0.0 && (run.Moved < run.Asked * Share(f.closeMoved) || run.Used < Share(f.closeUsed));
 
     /// <summary>
     /// Where a place's smoke falls: the part on its own tile, and each neighbour's, by how far downwind it lies. Nothing goes upwind or straight across. With

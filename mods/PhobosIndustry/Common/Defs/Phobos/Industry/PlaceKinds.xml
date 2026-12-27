@@ -45,6 +45,11 @@
       <!-- The most places one town may have, and how much of what a town buys in by its deals counts as a want its own place would answer. -->
       <mostATown>2</mostATown>
       <boughtIn>1</boughtIn>
+      <!-- A place moved less than this share of what it could, or less than this share of what it gave was used or sold: a quadrum of no use. After so many
+           running, its town closes it. -->
+      <closeMoved>0.25</closeMoved>
+      <closeUsed>0.25</closeUsed>
+      <closeAfter>6</closeAfter>
     </figures>
   </Phobos.Industry.PhobosIndustryPlaceRulesDef>
 

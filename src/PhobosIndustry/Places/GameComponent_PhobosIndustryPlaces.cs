@@ -40,7 +40,7 @@ public sealed class IndustryPlace : IExposable
     public int left = -1;
     /// <summary>The kind it was before it was abandoned; empty while it is worked.</summary>
     public string was = "";
-    /// <summary>Why it was opened, in the words told then.</summary>
+    /// <summary>Why it was opened, in the words told then; once its people have left, why they did.</summary>
     public string why = "";
     /// <summary>Why it is shut for the land under it, by <see cref="PlaceLand"/>'s name (0.5.0); empty while its town's people hold the ground.</summary>
     public string shut = "";
@@ -51,6 +51,8 @@ public sealed class IndustryPlace : IExposable
     /// quadrum at work, and while it is shut.
     /// </summary>
     public float gave = -1f, could = -1f;
+    /// <summary>How many quadrums running its work has been of no use to its town (0.7.0; <see cref="IndustryPlaceRule.Idle"/>).</summary>
+    public int idle;
 
     public PhobosPlaceKindDef? Kind => PhobosPlaceKindDef.Of(kind);
     public bool Abandoned => left >= 0;
@@ -79,6 +81,7 @@ public sealed class IndustryPlace : IExposable
         Scribe_Values.Look(ref holder, "PhobosIndustryPlace_Holder", "");
         Scribe_Values.Look(ref gave, "PhobosIndustryPlace_Gave", -1f);
         Scribe_Values.Look(ref could, "PhobosIndustryPlace_Could", -1f);
+        Scribe_Values.Look(ref idle, "PhobosIndustryPlace_Idle");
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         kind ??= "";
         family ??= "";
@@ -296,8 +299,19 @@ public sealed class GameComponent_PhobosIndustryPlaces : GameComponent
     {
         double given = 0.0, asked = 0.0;
         int working = 0;
-        foreach (IndustryPlace place in places)
+        foreach (IndustryPlace place in places.ToList())
         {
+            if (place.Abandoned)
+            {
+                Weather(place);
+                continue;
+            }
+            // Where nobody's land is kept, the land's own signal never comes, so a town that is gone is found here (GoByTheLand).
+            if (!Territory.On && TownOf(place) == null)
+            {
+                Abandon(place, "PhobosIndustry_PlaceWhyFallen".Translate().Resolve(), "fallen");
+                continue;
+            }
             PlaceRun? run = null;
             if (place.AtWork && runs.TryGetValue(place.town, out IReadOnlyList<PlaceRun>? did))
                 foreach (PlaceRun one in did)
@@ -307,12 +321,60 @@ public sealed class GameComponent_PhobosIndustryPlaces : GameComponent
             working++;
             given += ran.Moved;
             asked += ran.Asked;
+            place.idle = IndustryPlaceRule.Idle(ran, PhobosPlaceKindDef.F) ? place.idle + 1 : 0;
+            Work(place, 1);
         }
         if (working > 0 && Seen.Wants("industry.place-sums"))
             Seen.Note("industry.place-sums", null, working + " places", null, new[]
             {
                 new KeyValuePair<string, double>("places", working), new KeyValuePair<string, double>("gave", given), new KeyValuePair<string, double>("could", asked),
             });
+    }
+
+    // ---- Running down, and what is left (piece 6; world industry IN29, IN30, IN32) ----
+
+    /// <summary>
+    /// Quadrums of work go out of a place's ground. Its town is warned once as the last year begins (the owner, IN29), and a place worked out is abandoned.
+    /// A kind that never runs out has no deposit, and is left alone.
+    /// </summary>
+    internal void Work(IndustryPlace place, int quadrums)
+    {
+        if (place.deposit <= 0 || place.Abandoned) return;
+        IndustryPlaceFigures f = PhobosPlaceKindDef.F;
+        bool warned = IndustryPlaceRule.Warns(place.deposit, place.worked, f);
+        place.worked = Math.Min(place.deposit, place.worked + quadrums);
+        if (IndustryPlaceRule.WorkedOut(place.deposit, place.worked)) Abandon(place, "PhobosIndustry_PlaceWhyWorkedOut".Translate().Resolve(), "worked out");
+        else if (!warned && IndustryPlaceRule.Warns(place.deposit, place.worked, f)) PlaceWords.RunsDown(place);
+    }
+
+    /// <summary>
+    /// A place's people leave it: told with why, and kept on its town. It becomes the abandoned kind its Def names, which stands for a while and then is gone; a
+    /// kind that names none leaves nothing.
+    /// </summary>
+    /// <param name="how">Which case it is, for the note: "worked out", "by itself" or "fallen".</param>
+    public void Abandon(IndustryPlace place, string why, string how)
+    {
+        if (place.Abandoned) return;
+        PlaceWords.Left(place, why, how);
+        Remember(place, why);
+        if (place.Kind?.leaves is not { } leaves)
+        {
+            Close(place);
+            return;
+        }
+        (place.was, place.kind, place.why) = (place.kind, leaves.defName, why);
+        (place.left, place.stage, place.shut, place.gave, place.could, place.idle) = (Find.TickManager.TicksGame, "", "", -1f, -1f, 0);
+        MarkOf(place)?.SetFaction(null);
+        Redraw();
+    }
+
+    /// <summary>What is left of a place stands for as long as its kind says (a year; the owner, IN32), and then is gone without a word.</summary>
+    internal bool Weather(IndustryPlace place)
+    {
+        if (!place.Abandoned || Find.TickManager.TicksGame - place.left < (place.Kind?.years.max ?? 0f) * GenDate.TicksPerYear) return false;
+        if (Seen.Wants("industry.place-run-down", null, "gone")) Seen.Note("industry.place-run-down", null, PlaceWords.Name(place), "gone");
+        Close(place);
+        return true;
     }
 
     void Remember(IndustryPlace place, string why)
@@ -347,6 +409,12 @@ public sealed class GameComponent_PhobosIndustryPlaces : GameComponent
             // An outpost's or a home's land has no town to pass a place to.
             Settlement? next = land == PlaceLand.Passes ? Territory.TownAt(tile) as Settlement : null;
             if (land == PlaceLand.Passes && next == null) land = PlaceLand.Nobodys;
+            // Its town has fallen, and no other town holds the land to take it over: its people leave (piece 6).
+            if (town == null && !place.Opening && (land is PlaceLand.Nobodys or PlaceLand.Colonys))
+            {
+                Abandon(place, "PhobosIndustry_PlaceWhyFallen".Translate().Resolve(), "fallen");
+                continue;
+            }
             // Its work is gone from the town's ledger, as when the choice that opens its kind was taken out: nobody would ever finish it.
             bool left = place.Opening && !BeingOpened(place);
             if (left || place.Opening && land != PlaceLand.Kept)
@@ -456,7 +524,7 @@ public sealed class GameComponent_PhobosIndustryPlaces : GameComponent
         var mark = (WorldObject_PhobosIndustryPlace)WorldObjectMaker.MakeWorldObject(IndustryDefOf.PhobosIndustry_Place);
         mark.Tile = new PlanetTile(place.tile, surface);
         mark.Bind(place);
-        if (TownOf(place)?.Faction is { } faction) mark.SetFaction(faction);
+        if (!place.Abandoned && TownOf(place)?.Faction is { } faction) mark.SetFaction(faction);
         Find.WorldObjects.Add(mark);
         marks[place.tile] = mark;
     }

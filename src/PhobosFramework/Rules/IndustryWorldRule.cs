@@ -212,24 +212,31 @@ public sealed class IndustryWorld
 
     /// <summary>
     /// After the deliveries (slice 3, piece 4; Framework 0.860.0): the share of each hall's goods that found a use, at home or by the deals in force
-    /// (<see cref="HallRule.Sold"/>). Asked once a quadrum; a town without halls costs a look.
+    /// (<see cref="HallRule.Sold"/>), and of what each place gave (Framework 0.909.0). Asked once a quadrum; a town without either costs a look.
     /// </summary>
     public void SellHalls(IReadOnlyList<GoodsFamilyFigures> families, IReadOnlyDictionary<string, double> worthPerKg)
     {
         Dictionary<(string, string), double>? sold = null;
         foreach (KeyValuePair<string, IndustryTownSums> each in Sums)
         {
-            if (each.Value.Halls is not { Runs.Count: > 0 } halls) continue;
+            HallsRun? halls = each.Value.Halls is { Runs.Count: > 0 } had ? had : null;
+            if (halls == null && each.Value.Places.Count == 0) continue;
             if (sold == null)
             {
                 sold = new Dictionary<(string, string), double>();
                 foreach (IndustryDeal deal in Deals.Deals)
                     Add(sold, (deal.seller, deal.family), deal.kilograms * (worthPerKg.TryGetValue(deal.family, out double w) && w > 0.0 ? w : 0.0));
             }
-            foreach (HallRun run in halls.Runs)
+            double Used(string family, Func<int, double> made)
+            {
                 for (int i = 0; i < families.Count; i++)
-                    if (families[i].Key == run.Family)
-                        run.Sold = HallRule.Sold(each.Value.Makes[i], halls.Made[i], each.Value.Needs[i], sold.TryGetValue((each.Key, run.Family), out double s) ? s : 0.0);
+                    if (families[i].Key == family) return HallRule.Sold(each.Value.Makes[i], made(i), each.Value.Needs[i], sold.TryGetValue((each.Key, family), out double s) ? s : 0.0);
+                return 1.0;
+            }
+            if (halls != null)
+                foreach (HallRun run in halls.Runs) run.Sold = Used(run.Family, i => halls.Made[i]);
+            if (each.Value.Places.Count > 0)
+                each.Value.Places = each.Value.Places.Select(run => run with { Used = Used(run.Family, _ => run.Moved) }).ToArray();
         }
     }
 

@@ -5,6 +5,19 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.561.0] - 2026-12-27 - Draft
+
+World industry works out how much of what each town's places gave was used or sold: slice wi-s4.6 (docs/development/world-industry-slice-4.md, piece 6). Only
+D'thorga Industry's towns have places. The words are agent-authored. No setting is added, removed or given a new default.
+
+### Changed
+
+- **News of towns' places is told with their halls' news**: at most five lines a quadrum in the radio log, and the rest as a count.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.560.0] - 2026-12-27 - Draft
 
 What towns make now counts the mines, farms, mills and salvage yards on their land: slice wi-s4.5 (docs/development/world-industry-slice-4.md, piece 5). Only

@@ -5,7 +5,8 @@ rule, is built** (Framework 0.866.0; [what it settled](#what-piece-1-settled)), 
 Framework 0.867.0; [what it settled](#what-piece-2-settled)), without their pictures, **and piece 3, the place on the world map with the cap** (Industry
 0.4.0, Framework 0.868.0; [what it settled](#what-piece-3-settled)), **and piece 4, towns found places** (Industry 0.5.0, Framework 0.875.0;
 [what it settled](#what-piece-4-settled)), **and piece 5, what a place gives** (Industry 0.6.0, Framework 0.907.0, Signals and Society
-0.560.0; [what it settled](#what-piece-5-settled)). **Until a kind has its picture, a place's mark draws nothing.** It plans slice 4 of
+0.560.0; [what it settled](#what-piece-5-settled)), **and piece 6, running down and abandoning** (Industry 0.7.0, Framework 0.909.0, Signals and Society
+0.561.0; [what it settled](#what-piece-6-settled)). **Until a kind has its picture, a place's mark draws nothing.** It plans slice 4 of
 [world industry](world-industry.md#slices-proposed-a), **"Places"**: mines, farms, mills and salvage yards as places on the world map, and
 smoke (IN24, IN28 to IN32, IN42 to IN45). Planned 18 Dec 2026, when [the owner answered its six cards](#the-owners-answers-18-dec-2026);
 **checked against the built code on 23 Dec 2026**, which changed ten things
@@ -374,6 +375,24 @@ Over the newest save, 85 quadrums, 469 towns, 14 of them near a home; the figure
 - **At its end** the place becomes an **abandoned place** of the same tile for one year (IN32): salvage and waste, which a waster camp or a
   salvage yard may take (piece 9), and which your caravan may strip (card `wi4-visit`). Then it is removed, and its tile may hold another.
 - **A town may close a place** that has lost money three quadrums (IN1's end), through the kit.
+
+#### What piece 6 settled
+
+Built 27 Dec 2026, Industry 0.7.0, Framework 0.909.0 and Signals and Society 0.561.0: `Work`, `Abandon` and `Weather` in the book of places,
+`ClosePlaceWorker`, `IndustryPlaceRule.Idle`, and the replay's places, which now run down. Each is the agent's [A], for the owner to revise.
+
+| Question | What was built |
+| --- | --- |
+| **What uses up the ground** | A quadrum at work. One shut, or whose town makes nothing, uses none |
+| **"Lost money three quadrums"** | A place has no money of its own, so: **six** quadrums running in which it moved under a quarter of what it could, or under a quarter of what it gave was used or sold. At three, towns closed 34 of their places over the replay's 21 years; at six, 10. A new mine's neighbours may be bound by a year's deals before they can buy from it |
+| **A town that closes one** | Leaves an abandoned place, as a worked-out one does. One that makes way for a better place leaves nothing, for the cap has no room |
+| **A fallen town** | Its places pass to whoever holds the land, as before. Where nobody does, or it is the colony's, they are abandoned |
+| **Realistic Ore Generation's running-down** | Read in its source: it counts the deep ore the player's own drills took from a tile, and marks tiles the player left. It knows nothing of a town's mine, so **ours stands** |
+| **The save check** | `industry-place-has-town` is now a fault, not a look |
+| **Dev action** | "Industry: age this place a year": four quadrums of work, or a year of standing abandoned |
+
+**The replay** (27 Dec 2026, the same save): 37 stand at the end, 102 opened, 56 made way, 6 yards worked out, 10 closed as of no use; no mine reached its
+end, since the weakest make way first. No silver from nothing and no shortage made, as before.
 
 ### 7. What you know (IN28, the owner's "roughly known; a survey gives figures")
 

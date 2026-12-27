@@ -156,11 +156,11 @@ sealed class IndustryReplay
             });
         }
         world.SumTowns(facts, families, worth, period, town, true, halls.Places.Figures);
-        halls.Places.Ran(world.Sums, facts, families, town);
         world.UpdatePartners(static (a, b) => false, null, 0, deals);
         IndustrySettled settled = world.Settle(worth, period, deals);
         IndustryDelivered delivered = world.Deliver(static (a, b) => false, null, period, economy, deals);
         world.SellHalls(families, worth);
+        halls.Places.Ran(period, world.Sums, facts, families, town);
         halls.After(period, world, facts, families, worth, deals, verdicts);
         GoodsPriceSpan span = GoodsPriceRule.Span(GoodsPriceStrength.Ordinary);
         world.UpdatePrices(families, span);

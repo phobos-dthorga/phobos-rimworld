@@ -4,6 +4,25 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-27 - Draft
+
+Towns' places run down, close and are abandoned (slice wi-s4.6; docs/development/world-industry-slice-4.md, piece 6), on the owner's go of 23 Dec 2026 and
+their word that a mine lasts 5 to 15 years and is warned of a year ahead (IN29). Every text and other figure here is agent-authored, held for the owner's
+review. No setting is added, removed or given a new default. Needs D'thorga Framework 0.909.0 and D'thorga Signals and Society 0.561.0.
+
+### Added
+
+- **Mines and salvage yards run out.** A mine lasts 5 to 15 years and a salvage yard 3 to 8, longer on richer ground, and each gives a little less every
+  year. The radio log tells you a year before the end, for a town you have heard from.
+- **What is left stands for a year.** A place whose people have gone is an abandoned mine, farm, mill or yard on the world map until the weather has it. It
+  says when they left and why.
+- **A town closes a place that does it no good**: one it had nobody to spare for, or whose goods hardly anybody wanted, for six quadrums running.
+- **When a town falls and nobody takes its land**, the people leave its places too.
+
+### Save compatibility
+
+- Safe to update mid-game. Places already open start using up their ground at the next quadrum. Each saves one more value, how long it has been of no use.
+
 ## [0.6.0] - 2026-12-27 - Draft
 
 Towns' places give them goods (slice wi-s4.5; docs/development/world-industry-slice-4.md, piece 5), on the owner's go of 23 Dec 2026 and their answer to card

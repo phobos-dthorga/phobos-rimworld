@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Initiatives;
@@ -37,7 +38,9 @@ static class PlaceWords
     /// <summary>How a place does now, as a sentence: left, at a stage of its opening, shut, or at work and for what.</summary>
     public static string Doing(IndustryPlace place)
     {
-        if (place.Abandoned) return "PhobosIndustry_PlaceLeft".Translate().Resolve();
+        if (place.Abandoned)
+            return place.why.Length == 0 ? "PhobosIndustry_PlaceLeft".Translate().Resolve() : "PhobosIndustry_PlaceLeftWhy".Translate(
+                (Find.TickManager.TicksGame - place.left).ToStringTicksToPeriod(allowSeconds: false).Named("AGO"), place.why.Named("REASON")).Resolve();
         if (place.stage.Length > 0) return "PhobosIndustry_PlaceStage".Translate((StageLabel(place) ?? place.stage).Named("STAGE")).Resolve();
         if (!Territory.On) return "PhobosIndustry_PlaceShut".Translate().Resolve();
         if (place.Shut) return Shut(place);
@@ -52,6 +55,41 @@ static class PlaceWords
         nameof(PlaceLand.Colonys) => "PhobosIndustry_PlaceShutYours".Translate().Resolve(),
         _ => "PhobosIndustry_PlaceShutNobodys".Translate().Resolve(),
     };
+
+    // ---- Running down (0.7.0) ----
+
+    /// <summary>How long a place's ground still lasts, at a quadrum's work each quadrum, in the game's words for a time.</summary>
+    static NamedArgument Lasts(IndustryPlace place) =>
+        ((place.deposit - place.worked) * GenDate.TicksPerQuadrum).ToStringTicksToPeriod(allowSeconds: false).Named("TIME");
+
+    /// <summary>That its ground is nearly worked out, in its last year; empty before that, and for a town the colony has not heard from.</summary>
+    static string Ending(IndustryPlace place) => !place.Abandoned && place.stage.Length == 0 && IndustryPlaceRule.Warns(place.deposit, place.worked, PhobosPlaceKindDef.F)
+        && GameComponent_PhobosIndustryPlaces.TownOf(place) is { } town && LivingEconomy.Known(town) ? "PhobosIndustry_PlaceEnding".Translate(Lasts(place)).Resolve() : "";
+
+    /// <summary>A place begins its last year (the owner, IN29: warned a year ahead): told once in the radio log, for a town the colony has heard from.</summary>
+    public static void RunsDown(IndustryPlace place)
+    {
+        if (GameComponent_PhobosIndustryPlaces.TownOf(place) is not { } town) return;
+        string sentence = "PhobosIndustry_NewsEnding".Translate(town.LabelCap.Named("TOWN"), What(place).Named("PLACE"), Lasts(place)).Resolve();
+        bool told = LivingEconomy.Counts(town) && LivingEconomy.Known(town);
+        if (told) RadioLog.Add(RadioLogKind.World, sentence);
+        if (Seen.Wants("industry.place-run-down", null, "warned"))
+            Seen.Note("industry.place-run-down", null, sentence, "warned", new[]
+            {
+                new KeyValuePair<string, double>("told", told ? 1 : 0), new KeyValuePair<string, double>("quadrums", place.deposit - place.worked),
+            });
+    }
+
+    /// <summary>A place's people leave it, told with why in the radio log and the colony's paper, as a hall that closes is; a fallen town's goes without a word.</summary>
+    public static void Left(IndustryPlace place, string why, string how)
+    {
+        Settlement? town = GameComponent_PhobosIndustryPlaces.TownOf(place);
+        string sentence = town == null ? Name(place) + ": " + why
+            : "PhobosIndustry_NewsClosed".Translate(town.LabelCap.Named("TOWN"), What(place).Named("HALL"), why.Named("REASON")).Resolve();
+        bool told = town != null && TownWorksNews.Tell(town, GazetteKind.HallClosed, sentence, Math.Max(0f, place.gave));
+        if (Seen.Wants("industry.place-run-down", null, how))
+            Seen.Note("industry.place-run-down", null, sentence, how, new[] { new KeyValuePair<string, double>("told", told ? 1 : 0) });
+    }
 
     // ---- Why a town opens one, or does not (0.5.0) ----
 
@@ -155,6 +193,7 @@ static class PlaceWords
     {
         yield return Doing(place);
         if (Gave(place) is { Length: > 0 } gave) yield return gave;
+        if (Ending(place) is { Length: > 0 } ending) yield return ending;
         if (place.why.Length > 0 && !place.Abandoned) yield return "PhobosIndustry_PlaceWhy".Translate(place.why.Named("REASON")).Resolve();
     }
 
@@ -163,8 +202,11 @@ static class PlaceWords
     {
         foreach (IndustryPlace place in GameComponent_PhobosIndustryPlaces.Current?.Of(town.ID) ?? new List<IndustryPlace>())
         {
+            // One its people left is told below, with why, as the last place it lost.
+            if (place.Abandoned) continue;
             lines.Add("PhobosIndustry_PagePlace".Translate(What(place).CapitalizeFirst().Named("PLACE"), Doing(place).Named("DOING")).Resolve());
             if (Gave(place) is { Length: > 0 } gave) lines.Add(gave);
+            if (Ending(place) is { Length: > 0 } ending) lines.Add(ending);
             if (place.why.Length > 0 && !place.Abandoned) lines.Add("PhobosIndustry_PageWhy".Translate(place.why.Named("REASON")).Resolve());
         }
         if (GameComponent_PhobosIndustryPlaces.Current?.LastClosed(town.ID) is not { } gone) return;

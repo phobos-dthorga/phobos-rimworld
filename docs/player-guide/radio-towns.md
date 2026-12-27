@@ -325,6 +325,8 @@ With **D'thorga Industry**, a town may also open a place on its own land, where 
 - **The world has room for 40** (the setting **Places on the world map**, from 0 to 100). When that many stand, a clearly better one closes the weakest.
 - **A place gives its town goods**, by moving part of the town's own work: a town with a mine is less short of metal, and sells more of it. What it
   gave last quadrum is on the Industry page.
+- **A mine runs out in 5 to 15 years, a salvage yard in 3 to 8.** The radio log tells you a year ahead. A town also closes a place it has no use for. What is
+  left stands abandoned for a year.
 - **They have no pictures on the world map yet.**
 
 ## When a trader calls ahead

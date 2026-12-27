@@ -244,6 +244,34 @@ public class IndustryPlaceRuleTests
         Assert.True(IndustryPlaceRule.LackOf("a", Mine, "metals", 4000, market, F).Share < without);
     }
 
+    [Theory]
+    [InlineData(100, 100, 1.0, false)]
+    [InlineData(100, 25, 1.0, false)]
+    [InlineData(100, 24, 1.0, true)]
+    [InlineData(100, 100, 0.24, true)]
+    [InlineData(0, 0, 1.0, false)]
+    public void AQuadrumIsOfNoUseWithNobodyToSpareOrNobodyToWantIt(double asked, double moved, double used, bool idle) =>
+        Assert.Equal(idle, IndustryPlaceRule.Idle(new PlaceRun(1, "metals", asked, moved, used), F));
+
+    [Fact]
+    public void WhatAPlaceGaveIsUsedAtHomeOrSoldOrLiesUnused()
+    {
+        var families = new List<GoodsFamilyFigures> { new() { Key = "crops", MakeShare = 0.9, NeedShare = 0.5 }, new() { Key = "metals", MakeShare = 0.1, NeedShare = 0.5 } };
+        var worth = new Dictionary<string, double> { ["crops"] = 1, ["metals"] = 2 };
+        double Used(int people)
+        {
+            var world = new IndustryWorld();
+            world.SumTowns(new[] { new IndustryTownFacts { Key = "a", Faction = "f", Output = 4000, People = people, Place = 1, Tech = 4, Ground = new[] { 1.0, 1.0 },
+                Places = new[] { new PlaceAt(Mine, 7, "metals", 1.0, 0, 0, 1.0) } } }, families, worth, 0, new GoodsTownFigures(), true, F);
+            world.SellHalls(families, worth);
+            return world.Sums["a"].Places[0].Used;
+        }
+        // It makes 400 of metal and its mine moves 320 more. 40 people want 200, so none of the mine's is used; 120 want 600, so 200 of it is; 200 want all.
+        Assert.Equal(0.0, Used(40), 6);
+        Assert.Equal(200.0 / 320.0, Used(120), 6);
+        Assert.Equal(1.0, Used(200), 6);
+    }
+
     // ---- How it runs down ----
 
     [Fact]

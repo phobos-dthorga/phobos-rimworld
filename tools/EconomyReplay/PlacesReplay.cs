@@ -10,7 +10,7 @@ namespace Phobos.Tools.EconomyReplay;
 /// Places on the world map in the replay (Framework 0.875.0; docs/development/world-industry-slice-4.md, piece 4 and "Replay checks before it ships"): what each
 /// town's own land would give each kind of place, and the world's places under the cap, by the same <see cref="IndustryPlaceRule"/> and
 /// <see cref="GroundSheetRule"/> the game runs. <see cref="HallsReplay"/> asks it beside the halls, for a town does one work at a time from one purse.
-/// <para>A place gives its town what the game's would, through the same sums (piece 5), but its ground never runs down here.</para>
+/// <para>A place gives its town what the game's would, through the same sums (piece 5), and its ground runs down as the game's does (piece 6).</para>
 /// </summary>
 sealed class PlacesReplay
 {
@@ -42,6 +42,8 @@ sealed class PlacesReplay
         public int Tile, Since;
         public double Ground, Gave;
         public bool Opening = true;
+        /// <summary>Its deposit and what is worked of it, the quadrums running it was of no use, and the quadrum its people left, -1 while it is worked.</summary>
+        public int Deposit, Worked, Idle, Left = -1;
     }
 
     /// <summary>The best place a town would open now, or why not.</summary>
@@ -53,7 +55,7 @@ sealed class PlacesReplay
     readonly List<Place> places = new();
     readonly HashSet<int> stands = new();
     readonly List<int> standing = new(), opened = new(), madeWay = new(), nearHome = new(), nearerHome = new(), clearing = new(), heldByCap = new();
-    readonly Dictionary<string, int> builtByKind = new(), builtFor = new(), why = new(), lived = new();
+    readonly Dictionary<string, int> builtByKind = new(), builtFor = new(), why = new(), lived = new(), left = new();
     readonly Dictionary<string, List<double>> scores = new();
     int openedNow, closedNow, clearsNow, cappedNow, fullAt = -1;
     int looks, asked;
@@ -115,7 +117,8 @@ sealed class PlacesReplay
     {
         List<PlaceAt>? at = null;
         foreach (Place p in places)
-            if (p.Town == town) (at ??= new List<PlaceAt>()).Add(new PlaceAt(p.Kind, p.Tile, p.Family, p.Ground, 0, 0, p.Opening || Play.gives == 0 ? 0.0 : 1.0));
+            if (p.Town == town) (at ??= new List<PlaceAt>()).Add(new PlaceAt(p.Kind, p.Tile, p.Family, p.Ground, p.Deposit, p.Worked,
+                p.Opening || p.Left >= 0 || Play.gives == 0 ? 0.0 : 1.0));
         return at;
     }
 
@@ -127,7 +130,7 @@ sealed class PlacesReplay
     /// What the quadrum's places gave, and the two promises it must keep (docs/development/world-industry-slice-4.md, "Replay checks"): the town's makes
     /// still add up to its output and its halls' work, and nothing its people need or its deals promised went short by a place.
     /// </summary>
-    public void Ran(IReadOnlyDictionary<string, IndustryTownSums> sums, IReadOnlyList<IndustryTownFacts> facts, IReadOnlyList<GoodsFamilyFigures> families, GoodsTownFigures town)
+    public void Ran(int period, IReadOnlyDictionary<string, IndustryTownSums> sums, IReadOnlyList<IndustryTownFacts> facts, IReadOnlyList<GoodsFamilyFigures> families, GoodsTownFigures town)
     {
         double given = 0, asked = 0;
         foreach (Place p in places) p.Gave = 0;
@@ -137,12 +140,28 @@ sealed class PlacesReplay
             given += s.Places.Sum(static r => r.Moved);
             asked += s.Places.Sum(static r => r.Asked);
             foreach (PlaceRun run in s.Places)
-                if (places.Find(p => p.Tile == run.Tile) is { } place) place.Gave = run.Moved;
+                if (places.Find(p => p.Tile == run.Tile) is { } place)
+                {
+                    place.Gave = run.Moved;
+                    if (run.Asked <= 0) continue;
+                    place.Idle = IndustryPlaceRule.Idle(run, Figures) ? place.Idle + 1 : 0;
+                    place.Worked = Math.Min(place.Deposit, place.Worked + 1);
+                    string why = IndustryPlaceRule.WorkedOut(place.Deposit, place.Worked) ? "worked out" : place.Idle >= Figures.closeAfter ? "of no use" : "";
+                    if (why.Length == 0) continue;
+                    place.Left = period;
+                    Count(left, why + ", " + place.Kind.Key);
+                }
             double[] without = GoodsTownRule.Makes(f.Output, f.Place, f.Tech, families, town, f.Ground);
             double[] with = s.Makes.Select((m, i) => m - (s.Halls?.Made[i] ?? 0.0)).ToArray();
             worstSum = Math.Max(worstSum, Math.Abs(with.Sum() - without.Sum()));
             for (int i = 0; i < with.Length; i++)
                 if (with[i] < s.Basket[i] - 1e-6 && with[i] < without[i] - 1e-6) shortMade++;
+        }
+        // What is left of a place is gone after a year.
+        foreach (Place gone in places.Where(p => p.Left >= 0 && period - p.Left >= IndustryPlaceRule.QuadrumsPerYear).ToList())
+        {
+            places.Remove(gone);
+            stands.Remove(gone.Tile);
         }
         gave.Add(Math.Round(given, 1));
         could.Add(Math.Round(asked, 1));
@@ -154,7 +173,7 @@ sealed class PlacesReplay
     public Plan PlanFor(IndustryTownFacts town, HallMarket market, IReadOnlyDictionary<string, double> outputs)
     {
         if (!On || !land.TryGetValue(town.Key, out List<Tile>? tiles)) return default;
-        List<string> has = places.Where(p => p.Town == town.Key).Select(static p => p.Family).ToList();
+        List<string> has = places.Where(p => p.Town == town.Key && p.Left < 0).Select(static p => p.Family).ToList();
         looks++;
         if (has.Count >= Figures.mostATown) return default;
         Plan best = default;
@@ -173,8 +192,8 @@ sealed class PlacesReplay
             cleared = true;
             // Each kind asks the cap for itself, as the game's choices do: a town whose farm finds no room may still open its mill.
             weights ??= places.Select(p => new PlaceStanding(p.Tile, near.GetValueOrDefault(p.Town), p.Opening ? 1.0
-                : IndustryPlaceRule.Standing(p.Ground, 1.0, IndustryPlaceRule.LackOf(p.Town, p.Kind, p.Family, outputs.GetValueOrDefault(p.Town), market, Figures, p.Gave).Share),
-                false, p.Kind.Key)).ToList();
+                : IndustryPlaceRule.Standing(p.Ground, IndustryPlaceRule.Depth(p.Deposit, p.Worked, Figures), IndustryPlaceRule.LackOf(p.Town, p.Kind, p.Family, outputs.GetValueOrDefault(p.Town), market, Figures, p.Gave).Share),
+                p.Left >= 0, p.Kind.Key)).ToList();
             PlaceRoomFor room = IndustryPlaceRule.Room(Play.cap, weights, near[town.Key], site.Score, closedNow, Figures, kind.Key);
             if (room.Room is not (PlaceRoom.Free or PlaceRoom.MakesWay)) held = true;
             else if (best.Kind == null || site.Score > best.Site.Score) best = new Plan(kind, site, room);
@@ -195,9 +214,10 @@ sealed class PlacesReplay
             stands.Remove(weakest.Tile);
             closedNow++;
             int quadrums = period - weakest.Since;
-            Count(lived, quadrums < 4 ? "under a year" : quadrums < 12 ? "1 to 3 years" : "over 3 years");
+            if (weakest.Left < 0) Count(lived, quadrums < 4 ? "under a year" : quadrums < 12 ? "1 to 3 years" : "over 3 years");
         }
-        places.Add(new Place { Town = town, Family = plan.Site.Family, Kind = plan.Kind!, Tile = plan.Site.Tile, Ground = plan.Site.Ground, Since = period });
+        places.Add(new Place { Town = town, Family = plan.Site.Family, Kind = plan.Kind!, Tile = plan.Site.Tile, Ground = plan.Site.Ground, Since = period,
+            Deposit = IndustryPlaceRule.Deposit(plan.Kind!, plan.Site.Ground) });
         stands.Add(plan.Site.Tile);
         openedNow++;
         asked++;
@@ -213,13 +233,13 @@ sealed class PlacesReplay
 
     public void End(int period)
     {
-        standing.Add(places.Count);
+        standing.Add(places.Count(static p => p.Left < 0));
         opened.Add(openedNow);
         madeWay.Add(closedNow);
         clearing.Add(clearsNow);
         heldByCap.Add(cappedNow);
-        nearHome.Add(places.Count(p => near.GetValueOrDefault(p.Town)));
-        nearerHome.Add(places.Count(p => nearer.GetValueOrDefault(p.Town)));
+        nearHome.Add(places.Count(p => p.Left < 0 && near.GetValueOrDefault(p.Town)));
+        nearerHome.Add(places.Count(p => p.Left < 0 && nearer.GetValueOrDefault(p.Town)));
         if (fullAt < 0 && places.Count >= Play.cap) fullAt = standing.Count - 1;
     }
 
@@ -241,10 +261,10 @@ sealed class PlacesReplay
         ["townsNear"] = near.Count(static p => p.Value), ["townsNearer"] = nearer.Count(static p => p.Value),
         ["standing"] = Counts(standing), ["opened"] = Counts(opened), ["madeWay"] = Counts(madeWay), ["clearedTheLine"] = Counts(clearing), ["heldByTheCap"] = Counts(heldByCap),
         ["near"] = Counts(nearHome), ["nearer"] = Counts(nearerHome), ["fullAt"] = fullAt, ["looks"] = looks, ["started"] = asked,
-        ["byKind"] = Tally(places.GroupBy(static p => p.Kind.Key).Select(static g => KeyValuePair.Create(g.Key, g.Count()))),
-        ["byKindNear"] = Tally(places.Where(p => near.GetValueOrDefault(p.Town)).GroupBy(static p => p.Kind.Key).Select(static g => KeyValuePair.Create(g.Key, g.Count()))),
-        ["byFamily"] = Tally(places.GroupBy(static p => p.Family).Select(static g => KeyValuePair.Create(g.Key, g.Count()))),
-        ["builtByKind"] = Tally(builtByKind), ["builtFor"] = Tally(builtFor), ["livedBeforeMakingWay"] = Tally(lived), ["looksByKind"] = Tally(why),
+        ["byKind"] = Tally(places.Where(static p => p.Left < 0).GroupBy(static p => p.Kind.Key).Select(static g => KeyValuePair.Create(g.Key, g.Count()))),
+        ["byKindNear"] = Tally(places.Where(p => p.Left < 0 && near.GetValueOrDefault(p.Town)).GroupBy(static p => p.Kind.Key).Select(static g => KeyValuePair.Create(g.Key, g.Count()))),
+        ["byFamily"] = Tally(places.Where(static p => p.Left < 0).GroupBy(static p => p.Family).Select(static g => KeyValuePair.Create(g.Key, g.Count()))),
+        ["left"] = Tally(left), ["builtByKind"] = Tally(builtByKind), ["builtFor"] = Tally(builtFor), ["livedBeforeMakingWay"] = Tally(lived), ["looksByKind"] = Tally(why),
         ["scoreTenthQuarterHalfUpper"] = new JsonObject(scores.OrderBy(static p => p.Key, StringComparer.Ordinal).Select(static p => KeyValuePair.Create(p.Key, (JsonNode?)Quarters(p.Value)))),
         ["gave"] = new JsonArray(gave.Select(static v => (JsonNode)v).ToArray()), ["couldGive"] = new JsonArray(could.Select(static v => (JsonNode)v).ToArray()),
         ["worstSumOff"] = Math.Round(worstSum, 6), ["shortagesMadeByAPlace"] = shortMade,

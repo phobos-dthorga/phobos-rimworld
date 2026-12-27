@@ -269,3 +269,45 @@ public sealed class OpenPlaceWorker : InitiativeWorker, ITownWork
     string? ITownWork.Working(PhobosInitiativeWork work, string stage) =>
         Opening(work) is { } place ? "PhobosIndustry_WorkPlace".Translate(PlaceWords.What(place).Named("PLACE"), stage.Named("STAGE"), work.reason.Named("REASON")).Resolve() : null;
 }
+
+/// <summary>
+/// Closes a place that has been of no use to its town for six quadrums running (D'thorga Industry 0.7.0; piece 6 of
+/// docs/development/world-industry-slice-4.md): the town had nobody to spare for it, or hardly anybody wanted what it gave. Looked at before anything a town
+/// might open, as closing a hall is, and not held to the pace. Places still close with the setting "Places on the world map" at 0.
+/// </summary>
+public sealed class ClosePlaceWorker : InitiativeWorker, ITownWork
+{
+    /// <summary>As closing a hall scores: above growing one, and above anything a town might build or open.</summary>
+    const double CloseScore = 3.0;
+
+    static bool MayAct(InitiativeActor actor) => WorldIndustry.Enabled && LivingEconomy.Counts(actor.Town) && !TownHolders.Occupied(actor.Town);
+
+    static bool Useless(IndustryPlace place) => place.AtWork && place.idle >= PhobosPlaceKindDef.F.closeAfter;
+
+    static IndustryPlace? Which(InitiativeActor actor) => GameComponent_PhobosIndustryPlaces.Current?.Of(actor.Id).FirstOrDefault(Useless);
+
+    static IndustryPlace? Closing(PhobosInitiativeWork work) =>
+        int.TryParse(work.subject, NumberStyles.Integer, CultureInfo.InvariantCulture, out int tile) ? GameComponent_PhobosIndustryPlaces.Current?.At(tile) : null;
+
+    public override double Score(InitiativeActor actor) => MayAct(actor) && Which(actor) != null ? CloseScore : double.NaN;
+
+    public override string Subject(InitiativeActor actor) => Which(actor)?.tile.ToString(CultureInfo.InvariantCulture) ?? "";
+
+    public override string Why(InitiativeActor actor) => Which(actor) is not { } place ? ""
+        : place.gave < place.could * PhobosPlaceKindDef.F.closeMoved ? "PhobosIndustry_PlaceWhyNoHands".Translate().Resolve()
+        : "PhobosIndustry_WhyUnsold".Translate(WorldIndustry.FamilyLabel(place.family).Named("GOODS")).Resolve();
+
+    // Work once begun goes on, as a hall's closing does, unless the place is gone or another town's by then.
+    public override bool StillHolds(InitiativeActor actor, PhobosInitiativeWork work) => Closing(work) is { Abandoned: false } place && place.town == actor.Id;
+
+    public override void End(InitiativeActor? actor, PhobosInitiativeWork work, bool finished)
+    {
+        if (finished && actor is { } town && Closing(work) is { Abandoned: false } place && place.town == town.Id)
+            GameComponent_PhobosIndustryPlaces.Current?.Abandon(place, work.reason, "by itself");
+    }
+
+    bool ITownWork.On => WorldIndustry.Enabled;
+
+    string? ITownWork.Working(PhobosInitiativeWork work, string stage) => Closing(work) is { } place
+        ? "PhobosIndustry_WorkClose".Translate(PlaceWords.What(place).Named("HALL"), work.reason.Named("REASON")).Resolve() : null;
+}

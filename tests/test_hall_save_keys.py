@@ -18,7 +18,9 @@ LOOK = re.compile(r'Scribe_\w+\.Look\(\s*ref\s+\w+!?\s*,\s*"(\w+)"')
 KINDS = {'PhobosHall_' + name for name in (
     'PreservingHouse', 'Brewhouse', 'MasonsYard', 'Joinery', 'Tannery', 'WeavingMill', 'Foundry', 'FuelWorks', 'ChemicalWorks', 'TailorsHall',
     'Apothecary', 'Armoury', 'Gunsmith', 'MachineShop', 'EngineeringWorks', 'ComponentWorks', 'ProstheticsWorkshop')}
-CHOICES = {'PhobosHallChoice_Build': ['plans', 'builds'], 'PhobosHallChoice_Grow': ['builds'], 'PhobosHallChoice_Close': ['winds']}
+CHOICES = {'PhobosHallChoice_Build': ['plans', 'builds'], 'PhobosHallChoice_Grow': ['builds'], 'PhobosHallChoice_Close': ['winds'],
+           # Industry 0.7.0: a place's closing stands with a hall's.
+           'PhobosPlaceChoice_Close': ['winds']}
 
 
 class HallSaveKeys(unittest.TestCase):

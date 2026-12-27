@@ -17,14 +17,14 @@ SETTINGS = ROOT / 'src' / 'PhobosIndustry' / 'IndustryMod.cs'
 LOOK = re.compile(r'Scribe_\w+\.Look\(\s*ref\s+\w+!?\s*,\s*"(\w+)"')
 
 # Industry 0.4.0. A new key is added here; one released is never taken out or renamed.
-# 0.5.0: Closed, Shut, Holder, and the last place each town closed. 0.6.0: Gave and Could.
+# 0.5.0: Closed, Shut, Holder, and the last place each town closed. 0.6.0: Gave and Could. 0.7.0: Idle.
 BOOK_KEYS = {'PhobosIndustryPlaces_Places', 'PhobosIndustryPlaces_ClosedQuadrum', 'PhobosIndustryPlaces_ClosedCount', 'PhobosIndustryPlaces_Closed'}
 CLOSED_KEYS = {'PhobosIndustryClosed_' + name for name in ('Town', 'What', 'Why', 'When')}
 # Why a place is shut is saved by these names (PlaceLand), and the choices by theirs, in the initiative kit's ledger.
 SHUT_NAMES = ['Kept', 'Passes', 'Held', 'Nobodys', 'Colonys']
 CHOICES = {'PhobosPlaceChoice_' + name: 'PhobosPlace_' + name for name in ('Mine', 'Farm', 'Mill', 'SalvageYard')}
 PLACE_KEYS = {'PhobosIndustryPlace_' + name for name in (
-    'Kind', 'Tile', 'Town', 'Family', 'Ground', 'Digs', 'Stage', 'StageSince', 'Founded', 'Deposit', 'Worked', 'Left', 'Was', 'Why', 'Shut', 'Holder', 'Gave', 'Could')}
+    'Kind', 'Tile', 'Town', 'Family', 'Ground', 'Digs', 'Stage', 'StageSince', 'Founded', 'Deposit', 'Worked', 'Left', 'Was', 'Why', 'Shut', 'Holder', 'Gave', 'Could', 'Idle')}
 
 
 def class_body(text, declaration):

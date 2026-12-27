@@ -270,13 +270,14 @@ public static class WorldIndustry
     /// <summary>What each town's halls did, handed to the mod that keeps them, once the quadrum's deals are delivered.</summary>
     static void HallsRan(GameComponent_PhobosIndustry store)
     {
+        if (!IndustryHalls.Kept && !IndustryPlaces.Kept) return;
+        store.world.SellHalls(GoodsFamilies.Figures, GoodsFamilies.WorthPerKg);
+        TownWorksNews.Quadrum();
         PlacesRan(store);
         if (!IndustryHalls.Kept) return;
-        store.world.SellHalls(GoodsFamilies.Figures, GoodsFamilies.WorthPerKg);
         var runs = new Dictionary<int, HallsRun>();
         foreach (KeyValuePair<string, IndustryTownSums> each in store.world.Sums)
             if (each.Value.Halls is { } halls && towns.TryGetValue(each.Key, out Settlement? town)) runs[town.ID] = halls;
-        TownWorksNews.Quadrum();
         IndustryHalls.Ran(store.passFor, runs);
     }
 

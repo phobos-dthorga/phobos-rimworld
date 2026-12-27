@@ -541,6 +541,20 @@
           "touches": [
             "src/PhobosIndustry/Places/",
             "src/PhobosFramework/Rules/IndustryPlaceRule.cs"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.909.0"
+            },
+            {
+              "mod": "D'thorga Industry",
+              "version": "0.7.0"
+            },
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.561.0"
+            }
           ]
         },
         {

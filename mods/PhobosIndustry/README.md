@@ -5,7 +5,7 @@ Manufacturing, trade and enterprise across a living world.
 One of House D'thorga's mods (also spelt dthorga). Needs D'thorga Framework and D'thorga Signals and Society. It is safe to add to a
 running colony and safe to remove.
 
-Version 0.6.0, built 27 December 2026 for House D'thorga.
+Version 0.7.0, built 27 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -30,6 +30,7 @@ Once a quadrum every other people's town looks at what it makes and lacks, and m
 | **Enlarge a hall**, from small to medium to large | For three quadrums the hall had what it needed and sold what it made |
 | **Open a mine, farm, mill or salvage yard** | Its own land holds what it or somebody near is short of |
 | **Close a hall** | For three quadrums it had too little to work with, or hardly anybody bought its goods |
+| **Close a place on its land** | For six quadrums it had nobody to spare for it, or hardly anybody wanted what it gave |
 
 - **Seventeen kinds of hall**: preserving house, brewhouse, mason's yard, joinery, tannery, weaving mill, foundry, fuel works, chemical
   works, tailors' hall, apothecary, armoury, gunsmith, machine shop, engineering works, component works and prosthetics workshop. The
@@ -48,6 +49,8 @@ Once a quadrum every other people's town looks at what it makes and lacks, and m
 - **The world has room for 40** (a setting), a quarter of them kept for towns near your colony, and no more than three in ten of one kind.
 - **It gives its town goods of its kind** by moving part of the town's own work, so the town makes no more in all. What its people need and what it has
   promised others comes first: a town with little to spare gets less. A place's text says what it gave last quadrum.
+- **Mines and salvage yards run out**: a mine in 5 to 15 years, a yard in 3 to 8, giving a little less each year. The radio log warns you a year ahead.
+- **When its people leave**, for that or any other reason, what is left stands abandoned for a year.
 - **Places have no picture yet**, so a place's mark on the world map cannot be seen. They are being made.
 
 ## Where to read it

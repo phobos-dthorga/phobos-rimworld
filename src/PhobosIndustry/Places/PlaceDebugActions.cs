@@ -102,6 +102,33 @@ public static class PlaceDebugActions
         Find.WindowStack.Add(new FloatMenu(menu));
     }
 
+    /// <summary>A year goes by for the place on the selected tile, through the same call a quadrum makes: a mine's ground, or what is left of one.</summary>
+    [DebugAction(DebugCategory.Name, "Industry: age this place a year", allowedGameStates = AllowedGameStates.Playing)]
+    public static void AgePlace()
+    {
+        PlanetTile tile = Selected();
+        if (!tile.Valid || GameComponent_PhobosIndustryPlaces.Current is not { } book || book.At(tile.tileId) is not { } place)
+        {
+            Log.Message(IndustryMod.LogPrefix + " Select a tile with a place on it first.");
+            return;
+        }
+        string name = PlaceWords.Name(place);
+        if (place.Abandoned)
+        {
+            // Not below 0: that would mean it is worked.
+            place.left = System.Math.Max(0, place.left - GenDate.TicksPerYear);
+            Log.Message($"{IndustryMod.LogPrefix} A year goes by for {name}: " + (book.Weather(place) ? "it is gone." : "it still stands."));
+            return;
+        }
+        if (place.deposit <= 0)
+        {
+            Log.Message($"{IndustryMod.LogPrefix} {name} never runs out.");
+            return;
+        }
+        book.Work(place, IndustryPlaceRule.QuadrumsPerYear);
+        Log.Message($"{IndustryMod.LogPrefix} A year goes by for {name}: {place.worked} of {place.deposit} quadrums worked" + (place.Abandoned ? ", and its people have left." : "."));
+    }
+
     [DebugAction(DebugCategory.Name, "Industry: list places", allowedGameStates = AllowedGameStates.Playing)]
     public static void ListPlaces()
     {

@@ -32,4 +32,16 @@
       <li><key>winds</key><label>winding down</label><days>5</days></li>
     </stages>
   </Phobos.Framework.Initiatives.PhobosInitiativeDef>
+  <!-- A place on the world map that has been of no use to its town (0.7.0; docs/development/world-industry-slice-4.md, piece 6): the line, the pace and the
+       days are a hall's closing. What makes one useless is in PlaceKinds.xml (closeMoved, closeUsed, closeAfter). -->
+  <Phobos.Framework.Initiatives.PhobosInitiativeDef>
+    <defName>PhobosPlaceChoice_Close</defName>
+    <label>close a place</label>
+    <workerClass>Phobos.Industry.Places.ClosePlaceWorker</workerClass>
+    <line>1</line>
+    <paced>false</paced>
+    <stages>
+      <li><key>winds</key><label>winding down</label><days>5</days></li>
+    </stages>
+  </Phobos.Framework.Initiatives.PhobosInitiativeDef>
 </Defs>
