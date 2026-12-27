@@ -17,6 +17,11 @@ public sealed partial class CompPhobosStores
             }
             while (station.Wants is { } wants)
             {
+                if (station.Pod is { } pod && wants.What != station.Store)
+                {
+                    pod.Load(wants.What, wants.Count);
+                    continue;
+                }
                 for (int i = 0; i < wants.Count; i++) station.Held.TryAdd(ThingMaker.MakeThing(wants.What), canMergeWithExistingStacks: false);
             }
         }

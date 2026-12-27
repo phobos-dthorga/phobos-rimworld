@@ -256,12 +256,17 @@
     <modExtensions>
       <li Class="Phobos.VehicleSystems.PhobosCarriedStoreExtension">
         <storeClass>PhobosStoreClass_GunPod</storeClass>
-        <plainly>a pod with no gun in it, for its weight</plainly>
+        <plainly>the 7.62 mm practice gun in a pod</plainly>
         <outsideSquareMetres>0.06</outsideSquareMetres>
         <outsideLoss>0.04</outsideLoss>
         <bursts>false</bursts>
       </li>
     </modExtensions>
+    <comps>
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosGunPod">
+        <gun>Phobos_PracticeRunGun</gun>
+      </li>
+    </comps>
   </ThingDef>
 
   <!-- Eleven stations as the F-35B's are laid out, for any aircraft on our flight that has none of its own. They hang from no part of it, so no hit reaches

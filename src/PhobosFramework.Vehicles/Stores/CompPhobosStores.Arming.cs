@@ -41,18 +41,35 @@ public sealed partial class CompPhobosStores : ITopUpMany
         for (int i = 0; i < stations.Count && !brought.Destroyed && hands.Contains(brought); i++)
         {
             if (stations[i].Wants is not { } wants || wants.What != what) continue;
-            taken += ThingMoves.Transfer(hands, brought, stations[i].Held, Mathf.Min(wants.Count, brought.stackCount));
+            int some = Mathf.Min(wants.Count, brought.stackCount);
+            taken += stations[i].Pod is { } pod && what != stations[i].Store ? LoadPod(pod, brought, some) : ThingMoves.Transfer(hands, brought, stations[i].Held, some);
         }
         if (taken == 0) return 0;
         Changed();
         SoundDefOf.Building_Complete.PlayOneShot(new TargetInfo(Vehicle.Position, Vehicle.Map));
-        if (Seen.Wants("aircraft.store-hung", Vehicle))
+        bool hung = PhobosCarriedStoreExtension.Of(what) != null || PhobosStoreCarrierExtension.Of(what) != null;
+        if (hung && Seen.Wants("aircraft.store-hung", Vehicle))
             Seen.Note("aircraft.store-hung", Vehicle, what.label, values: new List<KeyValuePair<string, double>>
             {
                 new("count", taken), new("kilograms", Kilograms), new("armers", Armers()), new("minutes", HungStoresRule.FitTicks(what.BaseMass) / 41.67),
             });
         Armed();
         return taken;
+    }
+
+    /// <summary>Rounds go into the magazine of a pod that hangs on her, and what they were is no more. Returns how many things it took.</summary>
+    int LoadPod(CompPhobosGunPod pod, Thing brought, int count)
+    {
+        int before = pod.Rounds;
+        pod.Load(brought.def, count);
+        string what = brought.def.label;
+        brought.SplitOff(count).Destroy();
+        if (Seen.Wants("aircraft.gun-pod-loaded", Vehicle))
+            Seen.Note("aircraft.gun-pod-loaded", Vehicle, what, values: new List<KeyValuePair<string, double>>
+            {
+                new("things", count), new("before", before), new("rounds", pod.Rounds), new("most", pod.Most),
+            });
+        return count;
     }
 
     /// <summary>How many people are bringing something to her, or taking something off, now.</summary>

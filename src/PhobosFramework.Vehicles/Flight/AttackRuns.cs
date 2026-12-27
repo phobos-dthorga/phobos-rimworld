@@ -105,7 +105,7 @@ public static class GunLineLanding
             float speed = data is { speed: > 0 } ? data.speed : bullet.projectile.speed;
             double height = back * heightCells / kind.aimAheadCells;
             float angle = (float)GunLineRule.ShotAngle(back, height, speed, CombatExtendedGravity);
-            VehicleTurret.LaunchProjectileCE(bullet, weapon.Turret?.loadedAmmo, data?._ammoSet, new Vector2(origin.x, origin.z),
+            VehicleTurret.LaunchProjectileCE(bullet, weapon.Shells, data?._ammoSet, new Vector2(origin.x, origin.z),
                 new LocalTargetInfo(landing.Cell), vehicle, angle, -(float)line.Heading, (float)height, speed);
             return;
         }

@@ -553,9 +553,14 @@ public partial class CompPhobosFlight
     }
 
     /// <summary>Where a gun's flash shows: at the muzzle of one fixed ahead, where it is drawn (her picture is longer than the cells she takes,
-    /// Framework 0.879.1), at her nose for one with no picture, and beneath her middle for one in a turret.</summary>
+    /// Framework 0.879.1), at her nose for one with no picture, before the pod it is in, and beneath her middle for one in a turret.</summary>
     Vector3 MuzzlePoint(RunGun weapon)
     {
+        if (weapon.Muzzle is { } pod)
+        {
+            FlightPose muzzle = ReleaseLanding.Point(Pose, pod.Along, pod.Aside);
+            return new Vector3((float)muzzle.X, 0f, (float)muzzle.Z);
+        }
         double ahead = 0;
         if (weapon.Turret is { IsTargetable: false } gun)
         {

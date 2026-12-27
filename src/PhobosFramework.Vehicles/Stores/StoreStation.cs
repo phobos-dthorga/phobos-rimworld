@@ -75,6 +75,9 @@ public sealed class StoreStation : IExposable, IThingHolder
 
     public ThingDef? Store => Hung?.def;
 
+    /// <summary>The magazine of what hangs there, where it is a pod with a gun in it.</summary>
+    public CompPhobosGunPod? Pod => Hung?.TryGetComp<CompPhobosGunPod>();
+
     public int Count
     {
         get
@@ -124,9 +127,13 @@ public sealed class StoreStation : IExposable, IThingHolder
         {
             if (spec == null || InTheWay != null) return null;
             if (wantedCarrier && Carrier == null && spec.carrier is { } carrier) return (carrier, 1);
-            return wantedStore is { } store && Count < wantedCount ? (store, wantedCount - Count) : null;
+            if (wantedStore is { } store && Count < wantedCount) return (store, wantedCount - Count);
+            return Reload;
         }
     }
+
+    /// <summary>What the magazine of the pod that hangs there wants, and how many; null where none does, or nobody wants the pod.</summary>
+    (ThingDef What, int Count)? Reload => wantedStore != null && Store == wantedStore ? Pod?.Wants(stores?.Vehicle?.MapHeld) : null;
 
     /// <summary>Everything still to come before the plan is met: a pylon and what hangs on it are two.</summary>
     public IEnumerable<(ThingDef What, int Count)> StillToCome() => StillToCome(Plan);
@@ -136,6 +143,7 @@ public sealed class StoreStation : IExposable, IThingHolder
     {
         if ((plan.Carrier || plan.Store != null) && Carrier == null && spec?.carrier is { } carrier) yield return (carrier, 1);
         if (plan.Store is { } store && CountOf(store) < plan.Count) yield return (store, plan.Count - CountOf(store));
+        else if (plan.Store != null && plan.Store == Store && Pod?.Wants(stores?.Vehicle?.MapHeld) is { } rounds) yield return rounds;
     }
 
     public bool AsWanted => InTheWay == null && Wants == null;

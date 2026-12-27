@@ -1,6 +1,6 @@
 # The F-35B's weapons and stores (23 Dec 2026)
 
-**Status (28 Dec 2026):** designed 23 Dec 2026, rows JW1 to JW30. Built so far, for any aircraft: a reach that follows what it weighs (Framework 0.928.0, piece `f35-s3.1`), and the arming kit with its load screen (0.929.0, `f35-s3.2`). None uses either until she ships. The load screen exists as [a private page](https://claude.ai/artifact/VWSVYCQXh7xuvAqrzU9LCy). A part of [the F-35B's record](vehicle-f35b.md); its slices are `f35-s3`,
+**Status (28 Dec 2026):** designed 23 Dec 2026, rows JW1 to JW30. Built so far, for any aircraft: a reach that follows what it weighs (Framework 0.928.0, piece `f35-s3.1`), the arming kit with its load screen (0.929.0, `f35-s3.2`), and pods with a gun that shoots (0.930.0, `f35-s3.3`). None uses them until she ships; her weapons' Defs wait for pictures (`f35-s3.4`). The load screen exists as [a private page](https://claude.ai/artifact/VWSVYCQXh7xuvAqrzU9LCy). A part of [the F-35B's record](vehicle-f35b.md); its slices are `f35-s3`,
 `f35-s13` (the load screen as a page first) and `f35-s14` (a nuclear bomb) in `config/designs/f35.json`. The stores themselves are a shared kit in D'thorga Framework, for any aircraft.
 
 Marks as in the hub: **[O]** owner, **[A]** agent's proposal, **[P]** maker's or government's page, **[S]** named source, **[C]** general
@@ -190,13 +190,30 @@ with its reason.
 
 | Row | As built |
 | --- | --- |
-| JW1 | Stations sit in the vehicle's own Def, on `CompProperties_PhobosStores`, not on its loadout: they are its body, and a loadout may be shared [code: `StoreDefs.cs`]. The F-35B's eleven come with the first weapons (`f35-s3.3`), as they name her pylons |
-| JW2, JW3 | `PhobosCarriedStoreExtension` on an item; a pylon or a rail has `PhobosStoreCarrierExtension`. What a run does with a store is the attack runs' `PhobosStoreExtension`, beside it. Its round under Combat Extended waits for the first weapons |
+| JW1 | Stations sit in the vehicle's own Def, on `CompProperties_PhobosStores`, not on its loadout: they are its body, and a loadout may be shared [code: `StoreDefs.cs`]. The F-35B's eleven are in her waiting Def, as they name her pylons (`f35-s3.4`) |
+| JW2, JW3 | `PhobosCarriedStoreExtension` on an item; a pylon or a rail has `PhobosStoreCarrierExtension`. What a run does with a store is the attack runs' `PhobosStoreExtension`, beside it. Under Combat Extended a bomb is the same burst with that mod's own penetration, and only a gun pod has rounds of that mod's (below) |
 | JW4, JW13 | Stations in the open are emptied first, furthest out first and in pairs, so she is clean sooner; the bays last. The doors take 1.5 seconds to open and stay open as long after [A]. A bay whose part is under 30 % of its health is jammed |
 | JW7 | The order stands after a flight, so she is armed again with the same. A pylon nobody ordered comes off; one with a store ordered goes on first |
 | JW8, JW9 | On the topping-up kit, under Hauling and "Rearm and refuel". 250 ticks and 1.5 a kilogram each [A]: 12 minutes for a missile, 39 for a GBU-31. **The game has no limit on what one person lifts**, against what JW9 took for granted, so who brings a heavy one is card `f35-heavy-store-hands` |
 | JW14 | Between places what is dropped is only lost; over a map each thing falls from its station with the way she carries on. Its harm is 10 and twice the square root of its kilograms [A]. It is also a fourth answer to coming home too heavy (JT13) |
 | JW16 | A thing's own hit points take half of what its part loses [A]; never a roll. In a wreck each thing loses half its hit points and lies beside it |
+
+**Gun pods: Framework 0.930.0, piece `f35-s3.3`** (28 Dec 2026), the agent's choices [A]:
+
+- **The gun in a pod is a turret's Def that no vehicle lists**, so its bullet, rate of fire, magazine and ammunition are written as every other gun's are, and the
+  gun line fires it as it fires a gun in a turret. Each pod that hangs is a weapon of its own.
+- **Its rounds stay with the pod**, on the aircraft, in store or on a trader's table. It is made full, and a pod with rounds missing is refilled on the ground by
+  the same hands that hang stores: one steel a round for her 25 mm without Combat Extended, that mod's own cartridges with it. A gun already part full takes only more of
+  the same.
+- **An empty pod is no weapon** to "Come home dry". It cannot burst, and dropping what hangs outside drops it too.
+- **Simplified** [A]: its weight stays what it was full; 220 rounds of 25 mm are about 110 kg [C].
+
+**Her first weapons are written and wait for their pictures** (`f35-s3.4`), in [`mods-in-progress`](../../mods-in-progress/README.md): the gun pod, Mk 82, GBU-12, GBU-32
+and GBU-31, her pylon and rail, and five parts: three bomb cases and two guidance kits. Costs follow [the Mk. 82's rule](archive/aircraft-munitions.md): the case at its real
+empty weight in steel, 3.5 chemfuel a kilogram of real explosive, with 0.23 FSX beside it under Combat Extended. The parts are our own Defs, not D'thorga Patches' [A],
+as those exist only beside another author's aircraft. Their pictures are used again. The 450 kg case is authored at 245 kg, from about 202 kg of
+explosive in the real Mk 83 [C, **unverified**]. **Arms dealers** (JW21) are the game's two combat suppliers, on the road and in orbit; an industrial outlander town has some one
+visit in two [A].
 
 **Cards of this piece** (every option offered):
 

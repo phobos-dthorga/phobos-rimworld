@@ -4,6 +4,27 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.930.0] - 2026-12-28 - Draft
+
+A gun in a pod shoots, for any aircraft with stations: slice f35-s3.3 of the F-35B's design (docs/development/vehicle-f35b-stores.md; test rows 3236 and 3237). No aircraft of ours has
+stations yet; dev mode gives any aircraft a set to try, and its test gun pod now has a gun in it. The figures and the words are the agent's, for the owner to revise. No setting is
+added, removed or given a new default.
+
+### Added
+
+- **A gun pod under an aircraft fires on attack runs**, down a line on the ground as a gun in its nose does. Each pod has a run button of its own, which shows the rounds left.
+- **The rounds stay with the pod**, on the aircraft or in store. Colonists refill it on the ground while they arm the aircraft. With Combat Extended's ammunition it takes that mod's cartridges,
+  otherwise steel.
+- **An aircraft whose gun pod is empty counts as out of ammunition**, so one ordered to come home when it has nothing left to fire does.
+
+### For modders
+
+- CompProperties_PhobosGunPod puts a gun in a pod. Its gun is an ordinary turret Def that no vehicle lists, so its rate of fire, magazine and ammunition are written as for any turret.
+
+### Save compatibility
+
+- Safe to update mid-game. A test gun pod laid down before this version starts empty and is refilled like any other.
+
 ## [0.929.0] - 2026-12-28 - Draft
 
 An aircraft can carry bombs, missiles and pods as things people make, haul and hang on it: slice f35-s3.2 of the F-35B's design (docs/development/vehicle-f35b-stores.md; test rows 3230

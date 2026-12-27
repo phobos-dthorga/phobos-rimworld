@@ -131,8 +131,15 @@
         },
         {
           "id": "f35-s3.3",
+          "name": "A pod with a gun that shoots, for any aircraft with stations",
+          "rows": ["JW17"],
+          "built": [{"mod": "PhobosFramework", "version": "0.930.0"}]
+        },
+        {
+          "id": "f35-s3.4",
           "name": "The first weapons, with their parts, their trade tag and their rows",
-          "rows": ["JW17", "JW20-JW22"]
+          "rows": ["JW17", "JW20-JW22"],
+          "waits": ["their pictures (card f35-picture-cap); their Defs are written, in mods-in-progress/PhobosVehicles-F35B"]
         }
       ]
     },

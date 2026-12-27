@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    What her bombs are made from (JW20, docs/development/vehicle-f35b-stores.md; the figures and their sources in docs/development/archive/aircraft-munitions.md):
+    a case at its real empty weight in steel, 0.5 kg a unit, and a guidance kit that turns a plain bomb into a guided one, as the real kits do [C]. The
+    fill goes in as the bomb is finished: 3.5 chemfuel a kilogram of the real explosive, the ratio the owner chose for the Mk. 82 of 2 Nov 2026.
+    Three of the five pictures exist: the Mk. 82's and Mk. 84's cases and the seeker head, ours, in D'thorga Patches (Mods/AircraftMunitions and
+    Mods/HarrierVtol), copied here when she ships; the middle case is the Mk. 84's drawn smaller. The satellite kit's is still to be drawn.
+  -->
+  <ThingDef Name="PhobosMunitionPartBase" ParentName="ResourceBase" Abstract="True">
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <tradeTags>
+      <li>DThorga_Munitions</li>
+    </tradeTags>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosMunitionPartBase">
+    <defName>PhobosMunition_CaseLight</defName>
+    <label>230 kg bomb case</label>
+    <description>The empty steel body of a 500 lb bomb, forged and machined, with no filling, fuze or fins yet.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Phobos/Vehicles/F35B/Stores/CaseLight</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>4</stackLimit>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Mass>140</Mass>
+      <Flammability>0</Flammability>
+      <WorkToMake>1000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>280</Steel>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>PhobosResearch_F35B</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosMunitionPartBase">
+    <defName>PhobosMunition_CaseMiddle</defName>
+    <label>450 kg bomb case</label>
+    <description>The empty steel body of a 1,000 lb bomb, forged and machined, with no filling, fuze or fins yet.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Phobos/Vehicles/F35B/Stores/CaseMiddle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>2</stackLimit>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <Mass>245</Mass>
+      <Flammability>0</Flammability>
+      <WorkToMake>1800</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>490</Steel>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>PhobosResearch_F35B</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosMunitionPartBase">
+    <defName>PhobosMunition_CaseHeavy</defName>
+    <label>900 kg bomb case</label>
+    <description>The empty steel body of a 2,000 lb bomb, forged and machined, with no filling, fuze or fins yet.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Phobos/Vehicles/F35B/Stores/CaseHeavy</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Mass>478</Mass>
+      <Flammability>0</Flammability>
+      <WorkToMake>3000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>956</Steel>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>PhobosResearch_F35B</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosMunitionPartBase">
+    <defName>PhobosMunition_GuidanceLight</defName>
+    <label>laser guidance kit</label>
+    <description>A seeker with a glass eye, a small computer and a set of moving fins. Bolted to a plain bomb, it steers the bomb onto whatever a target light shines on.</description>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Phobos/Vehicles/F35B/Stores/GuidanceLight</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Mass>12</Mass>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+      <WorkToMake>2000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>20</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>PhobosResearch_F35B</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosMunitionPartBase">
+    <defName>PhobosMunition_GuidanceSatellite</defName>
+    <label>satellite guidance kit</label>
+    <description>A tail with moving fins, a small computer and a receiver for the navigation signal. Bolted to a plain bomb, it steers the bomb to the place it was given.</description>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Phobos/Vehicles/F35B/Stores/GuidanceSatellite</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Mass>25</Mass>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+      <WorkToMake>2000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>40</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>PhobosResearch_F35B</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+</Defs>

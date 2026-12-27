@@ -35,8 +35,8 @@ public abstract class RunWeapon
     public Texture2D Icon => SystemIcons.For(Kind.iconPath);
 }
 
-/// <summary>A gun: a Vehicle Framework turret whose Def names a run kind, or the practice gun a dev action fits.</summary>
-public sealed class RunGun : RunWeapon
+/// <summary>A gun: a Vehicle Framework turret whose Def names a run kind, the practice gun a dev action fits, or one in a pod (<see cref="RunPodGun"/>).</summary>
+public class RunGun : RunWeapon
 {
     /// <summary>The key the practice gun answers to; a turret answers to its own Vehicle Framework key.</summary>
     public const string PracticeKey = "PhobosPracticeRunGun";
@@ -62,7 +62,13 @@ public sealed class RunGun : RunWeapon
     /// <summary>The gun's rate of fire, from its first fire mode.</summary>
     public double RoundsPerSecond => 60.0 / Math.Max(1, Gun.fireModes is { Count: > 0 } modes ? modes[0].ticksBetweenShots : 6);
 
-    public ThingDef? Bullet => turret?.ProjectileDef ?? Gun.projectile;
+    public virtual ThingDef? Bullet => turret?.ProjectileDef ?? Gun.projectile;
+
+    /// <summary>What is in it, for Combat Extended's own figures; null where it is no shell of its own.</summary>
+    public virtual ThingDef? Shells => turret?.loadedAmmo;
+
+    /// <summary>Where its muzzle is, cells to her right and ahead of her middle, for one that is not in a turret of hers; else null.</summary>
+    public virtual (double Aside, double Along)? Muzzle => null;
 
     /// <summary>Why this weapon cannot fire now, or null: nothing aboard (and what to load), or its part broken.</summary>
     public override string? Refusal()
@@ -74,16 +80,47 @@ public sealed class RunGun : RunWeapon
                 : "PhobosAttackRun_RefuseGunOutWhy".Translate(weapon, reason.Named("WHY")).Resolve();
         }
         if (Rounds > 0 && Bullet != null) return null;
-        if (turret == null) return "PhobosAttackRun_RefuseNoRoundsPractice".Translate(weapon).Resolve();
-        string load = Gun.ammunition?.Summary ?? "";
-        return "PhobosAttackRun_RefuseNoRounds".Translate(weapon, load.Named("AMMUNITION"), Flight.Vehicle.LabelShort.Named("VEHICLE")).Resolve();
+        return NoRounds(weapon);
     }
 
+    protected virtual string NoRounds(NamedArgument weapon) => turret == null ? "PhobosAttackRun_RefuseNoRoundsPractice".Translate(weapon).Resolve()
+        : "PhobosAttackRun_RefuseNoRounds".Translate(weapon, (Gun.ammunition?.Summary ?? "").Named("AMMUNITION"), Flight.Vehicle.LabelShort.Named("VEHICLE")).Resolve();
+
     /// <summary>One round leaves the gun's store.</summary>
-    public void Take()
+    public virtual void Take()
     {
         if (turret == null) Flight.TakePracticeRound();
         else if (Gun.ammunition != null) turret.ConsumeChamberedShot();
+    }
+}
+
+/// <summary>The gun in a pod that hangs on one of her stations (Framework 0.930.0; docs/development/vehicle-f35b-stores.md, JW17). It fires for as long as the
+/// pod hangs there and has rounds, and is loaded by hand on the ground with her stores.</summary>
+public sealed class RunPodGun : RunGun
+{
+    /// <summary>What such a gun's key begins with; its station's follows.</summary>
+    public const string KeyPrefix = "Pod:";
+
+    readonly StationSpec station;
+    readonly CompPhobosGunPod pod;
+
+    public RunPodGun(CompPhobosFlight flight, StationSpec station, CompPhobosGunPod pod, PhobosAttackRunKindDef kind) : base(flight, pod.Gun, kind, null) =>
+        (this.station, this.pod) = (station, pod);
+
+    public override string Key => KeyPrefix + station.key;
+    public override string Label => pod.parent.def.label;
+    public override int Rounds => pod.Rounds;
+    public override ThingDef? Bullet => pod.Bullet;
+    public override ThingDef? Shells => pod.Shells;
+    // A pod is about two metres long either side of where it hangs [authored].
+    public override (double Aside, double Along)? Muzzle => (station.aside, station.along + 2);
+
+    protected override string NoRounds(NamedArgument weapon) =>
+        "PhobosStores_RefusePodEmpty".Translate(weapon, Flight.Vehicle.LabelShort.Named("VEHICLE")).Resolve();
+
+    public override void Take()
+    {
+        if (!pod.Endless) pod.Take();
     }
 }
 
@@ -202,6 +239,15 @@ public static class AttackRunWeapons
         }
         if (flight.PracticeGunFitted && PracticeGun is { } gun && gun.GetModExtension<PhobosAttackRunExtension>() is { kind: { } practice })
             yield return new RunGun(flight, gun, practice, null);
+        if (flight.Stores is { HasPods: true } stores)
+        {
+            IReadOnlyList<StoreStation> stations = stores.Stations;
+            for (int i = 0; i < stations.Count; i++)
+            {
+                if (stations[i] is { Spec: { } spec, Pod: { } pod } && pod.Gun.GetModExtension<PhobosAttackRunExtension>() is { kind: { } podKind })
+                    yield return new RunPodGun(flight, spec, pod, podKind);
+            }
+        }
         List<ThingComp> comps = flight.Vehicle.AllComps;
         for (int c = 0; c < comps.Count; c++)
         {

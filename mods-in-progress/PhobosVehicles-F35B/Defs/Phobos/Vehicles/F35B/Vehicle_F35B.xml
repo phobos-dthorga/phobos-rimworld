@@ -674,6 +674,175 @@
           <li><at>(0, 1)</at><radius>1.5</radius><heat>0.2</heat></li>
         </exhaust>
       </li>
+      <!-- Her eleven stations [S: the layout; I: the count] (JW1): four inside, two to a bay, one on the door for an air-to-air missile and one in the roof;
+           six under the wings; and the centreline for her gun pod. The most each holds is the record's. Places are measured off the real span at her
+           picture's scale [A], to be set again on the picked picture. She takes only what the real F-35B carries, by class (JW17). -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosStores">
+        <stations>
+          <li>
+            <key>WingOuterLeft</key>
+            <label>left outer rail</label>
+            <place>Wing</place>
+            <mostKilograms>135</mostKilograms>
+            <classes>
+              <li>PhobosStoreClass_AirToAir</li>
+            </classes>
+            <carrier>PhobosHung_Rail</carrier>
+            <part>LeftWing</part>
+            <aside>-5.5</aside>
+            <along>-1.2</along>
+            <twin>WingOuterRight</twin>
+          </li>
+          <li>
+            <key>WingMiddleLeft</key>
+            <label>left middle pylon</label>
+            <place>Wing</place>
+            <mostKilograms>1130</mostKilograms>
+            <classes>
+              <li>PhobosStoreClass_Bomb</li>
+              <li>PhobosStoreClass_GuidedBomb</li>
+              <li>PhobosStoreClass_AntiRadar</li>
+              <li>PhobosStoreClass_AirToAir</li>
+            </classes>
+            <carrier>PhobosHung_Pylon</carrier>
+            <part>LeftWing</part>
+            <aside>-4.2</aside>
+            <along>-0.7</along>
+            <twin>WingMiddleRight</twin>
+          </li>
+          <li>
+            <key>WingInnerLeft</key>
+            <label>left inner pylon</label>
+            <place>Wing</place>
+            <mostKilograms>2270</mostKilograms>
+            <classes>
+              <li>PhobosStoreClass_Bomb</li>
+              <li>PhobosStoreClass_GuidedBomb</li>
+              <li>PhobosStoreClass_AntiRadar</li>
+            </classes>
+            <carrier>PhobosHung_Pylon</carrier>
+            <part>LeftWing</part>
+            <aside>-2.8</aside>
+            <along>-0.2</along>
+            <twin>WingInnerRight</twin>
+          </li>
+          <li>
+            <key>BayRoofLeft</key>
+            <label>left bay, roof</label>
+            <place>Bay</place>
+            <mostKilograms>500</mostKilograms>
+            <classes>
+              <li>PhobosStoreClass_Bomb</li>
+              <li>PhobosStoreClass_GuidedBomb</li>
+              <li>PhobosStoreClass_AirToAir</li>
+            </classes>
+            <part>LeftWeaponBay</part>
+            <aside>-1.1</aside>
+            <along>0.4</along>
+            <twin>BayRoofRight</twin>
+          </li>
+          <li>
+            <key>BayDoorLeft</key>
+            <label>left bay, door</label>
+            <place>Bay</place>
+            <mostKilograms>170</mostKilograms>
+            <classes>
+              <li>PhobosStoreClass_AirToAir</li>
+            </classes>
+            <part>LeftWeaponBay</part>
+            <aside>-0.8</aside>
+            <along>1.4</along>
+            <twin>BayDoorRight</twin>
+          </li>
+          <li>
+            <key>Centreline</key>
+            <label>centreline</label>
+            <place>Centreline</place>
+            <mostKilograms>450</mostKilograms>
+            <classes>
+              <li>PhobosStoreClass_GunPod</li>
+            </classes>
+            <part>CentreFuselage</part>
+            <aside>0</aside>
+            <along>-0.4</along>
+          </li>
+          <li>
+            <key>BayDoorRight</key>
+            <label>right bay, door</label>
+            <place>Bay</place>
+            <mostKilograms>170</mostKilograms>
+            <classes>
+              <li>PhobosStoreClass_AirToAir</li>
+            </classes>
+            <part>RightWeaponBay</part>
+            <aside>0.8</aside>
+            <along>1.4</along>
+            <twin>BayDoorLeft</twin>
+          </li>
+          <li>
+            <key>BayRoofRight</key>
+            <label>right bay, roof</label>
+            <place>Bay</place>
+            <mostKilograms>500</mostKilograms>
+            <classes>
+              <li>PhobosStoreClass_Bomb</li>
+              <li>PhobosStoreClass_GuidedBomb</li>
+              <li>PhobosStoreClass_AirToAir</li>
+            </classes>
+            <part>RightWeaponBay</part>
+            <aside>1.1</aside>
+            <along>0.4</along>
+            <twin>BayRoofLeft</twin>
+          </li>
+          <li>
+            <key>WingInnerRight</key>
+            <label>right inner pylon</label>
+            <place>Wing</place>
+            <mostKilograms>2270</mostKilograms>
+            <classes>
+              <li>PhobosStoreClass_Bomb</li>
+              <li>PhobosStoreClass_GuidedBomb</li>
+              <li>PhobosStoreClass_AntiRadar</li>
+            </classes>
+            <carrier>PhobosHung_Pylon</carrier>
+            <part>RightWing</part>
+            <aside>2.8</aside>
+            <along>-0.2</along>
+            <twin>WingInnerLeft</twin>
+          </li>
+          <li>
+            <key>WingMiddleRight</key>
+            <label>right middle pylon</label>
+            <place>Wing</place>
+            <mostKilograms>1130</mostKilograms>
+            <classes>
+              <li>PhobosStoreClass_Bomb</li>
+              <li>PhobosStoreClass_GuidedBomb</li>
+              <li>PhobosStoreClass_AntiRadar</li>
+              <li>PhobosStoreClass_AirToAir</li>
+            </classes>
+            <carrier>PhobosHung_Pylon</carrier>
+            <part>RightWing</part>
+            <aside>4.2</aside>
+            <along>-0.7</along>
+            <twin>WingMiddleLeft</twin>
+          </li>
+          <li>
+            <key>WingOuterRight</key>
+            <label>right outer rail</label>
+            <place>Wing</place>
+            <mostKilograms>135</mostKilograms>
+            <classes>
+              <li>PhobosStoreClass_AirToAir</li>
+            </classes>
+            <carrier>PhobosHung_Rail</carrier>
+            <part>RightWing</part>
+            <aside>5.5</aside>
+            <along>-1.2</along>
+            <twin>WingOuterLeft</twin>
+          </li>
+        </stations>
+      </li>
       <li Class="Vehicles.CompProperties_FueledTravel">
         <fuelType>Chemfuel</fuelType>
         <leakDef>Filth_Fuel</leakDef>

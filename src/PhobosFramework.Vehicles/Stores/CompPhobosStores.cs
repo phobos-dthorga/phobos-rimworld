@@ -30,6 +30,7 @@ public sealed partial class CompPhobosStores : VehicleComp, IThingHolder
     List<int>? emptying;
     List<ThingDef>? aboard;
     StoresSum? sum;
+    bool? pods;
     // Said once an arming, when the last thing is on; not saved.
     bool arming;
 
@@ -140,11 +141,26 @@ public sealed partial class CompPhobosStores : VehicleComp, IThingHolder
     public bool ArmedNow => Weapon(planned: false);
     public bool MeantArmed => Weapon(planned: true);
 
+    /// <summary>Whether a pod with a gun in it hangs on any station.</summary>
+    public bool HasPods
+    {
+        get
+        {
+            if (pods is { } known) return known;
+            for (int i = 0; i < stations.Count; i++)
+            {
+                if (stations[i].Pod != null) return (pods = true).Value;
+            }
+            return (pods = false).Value;
+        }
+    }
+
     bool Weapon(bool planned)
     {
         for (int i = 0; i < stations.Count; i++)
         {
-            if (PhobosCarriedStoreExtension.Of(stations[i].Store)?.storeClass?.weapon == true) return true;
+            // A gun pod with nothing in it fights no more than an empty gun does.
+            if (PhobosCarriedStoreExtension.Of(stations[i].Store)?.storeClass?.weapon == true && stations[i].Pod is not { Rounds: 0 }) return true;
             if (planned && PhobosCarriedStoreExtension.Of(stations[i].Plan.Store)?.storeClass?.weapon == true) return true;
         }
         return false;
@@ -155,6 +171,7 @@ public sealed partial class CompPhobosStores : VehicleComp, IThingHolder
         aboard = null;
         emptying = null;
         sum = null;
+        pods = null;
     }
 
     /// <summary>Something came aboard or left: her weight, her sums and what her runs may let go are worked out again.</summary>
@@ -246,6 +263,10 @@ public sealed partial class CompPhobosStores : VehicleComp, IThingHolder
         }
         if (planned == 0 && AsWanted) return "";
         string text = "PhobosStores_Inspect".Translate(ready.Named("READY"), planned.Named("STATIONS"), Mathf.RoundToInt(Kilograms).ToString("N0").Named("KILOGRAMS")).Resolve();
+        for (int i = 0; i < stations.Count; i++)
+        {
+            if (stations[i].Pod is { Endless: false } pod) text += "\n" + "PhobosStores_InspectPod".Translate(pod.parent.def.LabelCap.Named("STORE"), pod.Count.Named("ROUNDS")).Resolve();
+        }
         return WaitsFor() is { } waits ? text + "\n" + waits : text;
     }
 

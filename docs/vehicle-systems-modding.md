@@ -2025,6 +2025,10 @@ A store's own Def has this extension, and `PhobosStoreExtension` too when a run 
 | `outsideSquareMetres`, `outsideLoss` | Each one's radar cross-section in the open (0.1), and the share of the aircraft's reach it costs there (0.03). |
 | `outsideOnly`, `bursts` | Too big for any bay (false), and whether a hit or a fire can set it off (true). |
 
+- **A pod with a gun in it** (Framework 0.930.0) has a comp too, `Phobos.VehicleSystems.CompProperties_PhobosGunPod`, whose `gun` names a `VehicleTurretDef` that no vehicle
+  lists. That Def gives its `projectile`, `shotSound`, first fire mode, `magazineCapacity`, `ammunition` and `chargePerAmmoCount`, and names a gun line's run kind with
+  `PhobosAttackRunExtension`; `CETurretDataDefModExtension` gives its Combat Extended ammunition set. The pod is made full, keeps its rounds wherever it goes, and is
+  refilled by the people who arm the aircraft. Its `stackLimit` is 1.
 - **Its weight is the item's own `Mass`**, which counts in the aircraft's from the moment it hangs there until it leaves.
 - **Your own class** is a `PhobosStoreClassDef`: `color`, a mark (`markShape`, `markBar`, `markLetter`), `weapon` (true: an aircraft with none left has run dry) and
   `leaves` (true: it is not counted on for the landing at home).

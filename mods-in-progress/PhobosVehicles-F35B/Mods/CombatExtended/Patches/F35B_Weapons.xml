@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Her gun pod with Combat Extended (docs/development/vehicle-f35b-stores.md): its armour-piercing high-explosive 25x137 mm round, the nearest to the real
+       pod's [A], at that mod's own muzzle speed. While its ammunition system is on, its vehicle compatibility reads the gun's ammunition set and gives the pod
+       real cartridges, one a round; off, the pod keeps its steel. Her bombs' explosive is part FSX, 0.23 a kilogram of real explosive (the owner's ratio of
+       2 Nov 2026), and each thing here has its bulk [A]. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleTurretDef[defName="Phobos_F35B_PodGun"]/projectile</xpath>
+    <value>
+      <projectile>Bullet_25x137mmNATO_HE</projectile>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosHung_BombPlain"]/costList</xpath>
+    <value>
+      <FSX>20</FSX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosHung_BombLaser"]/costList</xpath>
+    <value>
+      <FSX>20</FSX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosHung_BombSatellite"]/costList</xpath>
+    <value>
+      <FSX>46</FSX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosHung_BombSatelliteHeavy"]/costList</xpath>
+    <value>
+      <FSX>99</FSX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosMunition_CaseLight"]/statBases</xpath>
+    <value>
+      <Bulk>20</Bulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosMunition_CaseMiddle"]/statBases</xpath>
+    <value>
+      <Bulk>30</Bulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosMunition_CaseHeavy"]/statBases</xpath>
+    <value>
+      <Bulk>40</Bulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosMunition_GuidanceLight"]/statBases</xpath>
+    <value>
+      <Bulk>6</Bulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosMunition_GuidanceSatellite"]/statBases</xpath>
+    <value>
+      <Bulk>10</Bulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosHung_Pylon"]/statBases</xpath>
+    <value>
+      <Bulk>20</Bulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosHung_Rail"]/statBases</xpath>
+    <value>
+      <Bulk>10</Bulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosHung_GunPodGAU"]/statBases</xpath>
+    <value>
+      <Bulk>50</Bulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosHung_BombPlain"]/statBases</xpath>
+    <value>
+      <Bulk>30</Bulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosHung_BombLaser"]/statBases</xpath>
+    <value>
+      <Bulk>35</Bulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosHung_BombSatellite"]/statBases</xpath>
+    <value>
+      <Bulk>45</Bulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosHung_BombSatelliteHeavy"]/statBases</xpath>
+    <value>
+      <Bulk>60</Bulk>
+    </value>
+  </Operation>
+</Patch>

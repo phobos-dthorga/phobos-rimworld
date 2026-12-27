@@ -288,6 +288,7 @@ carry more than one tag.
 | `DThorga_FarmGoods` | Seed grain, wood chips, the soil test kit | 3 |
 | `DThorga_VehicleParts` | Vehicle parts and fittings, both mods' | 52 |
 | `DThorga_CampGear` | Camp furniture, heater, lantern, kitchen box, parachutes and the rigger's table, the water bottle tap | 20 |
+| `DThorga_Munitions` | Aircraft bombs, their cases and guidance kits, gun pods, pylons and rails [O, card `f35-munitions-tag`, 23 Dec 2026]. **Not read by any trader yet**: its lines wait with the first of them, for combat suppliers and industrial towns ([stores](vehicle-f35b-stores.md), JW21) | 12 |
 
 Spacecraft (satellites), missiles, the heavy machines (generators, jammers, base stations) and paper goods have their own cards below.
 
