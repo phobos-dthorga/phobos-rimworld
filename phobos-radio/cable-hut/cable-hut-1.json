@@ -1,0 +1,34 @@
+{
+  "file": "cable-hut-1.png",
+  "sha256": "be3af4d060cb3fe49734228701fd15776fcf31f3c9105ad7d4ad856b682a2554",
+  "date": "2026-12-27T18:26:08",
+  "prompt": "STEEP VIEW FROM ABOVE AND SLIGHTLY IN FRONT, AS IN IMAGE 1: the camera looks nearly straight down, so the roof fills the upper three quarters of the object and only a low strip of the front wall shows below it. The front wall faces the bottom of the canvas. No isometric angle, no diagonal edges, no side walls: the roof's edges run level and upright on the canvas.\n\nBACKGROUND: one flat, plain, pure white, right up to the object's black outline on every side. No dark backdrop, no gradient, no glow, no halo, no shadow on the ground.\n\nCreate an ORIGINAL game building sprite of one small square brick hut, alone. It is about as wide as it is tall in the picture. Nothing else is in the picture: no mast, no aerial, no pole, no wires in the air, no fence, no ground, no second building.\n\nIts parts, from the top of the canvas to the bottom:\n1. The roof: one flat square slab of pale grey concrete with a plain raised rim all the way round.\n2. On the roof, left of the middle: one large square steel ventilator with five broad dark louvres.\n3. On the roof, right of the middle: one round grey steel hatch lid with a thick rim and a single handle.\n4. Along the front edge of the roof, a narrow dark gutter.\n5. The front wall below it, a low strip of dark red brick. In its middle a wide double steel door painted dull green. At its right end, three thick black cables come out of the wall side by side through round copper collars, bend straight down, and end at the wall's foot in one low square concrete block.\n6. A thin grey concrete step along the foot of the wall.\n\nImage 1 is our approved brick transmitter hall from the same game: match its viewpoint, outline weight, brick and concrete colours, and flat shading only. Do not copy its long pitched roof, its chimney, its wires, its anchor blocks or its copper vent.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read at once when drawn only 128 pixels wide.\n\nSquare canvas, the hut centred and filling about 88 percent of it. No text, letters, numbers, signs, logos, lamps, lights, dials, people, animals or plants.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/cable-hut-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "asked_by": "D'thorga Companion's art and sound plugin, with the owner's own key",
+  "cost_usd": null,
+  "cost_is_estimate": true,
+  "cost_note": "what it cost is in the Companion, under what plugins did and in the month's sum",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/VlfStationHall.png",
+      "sha256": "636f70744b0122c47accf66d5eac56c493c4961b92c55f29fffe364e52c7417e",
+      "role": "our approved brick transmitter hall from the same game: match its viewpoint, outline weight, brick and concrete colours and flat shading only; do not copy its shape, roof, chimney, wires, anchor blocks or copper vent"
+    }
+  ]
+}
