@@ -35,9 +35,9 @@ copy it, rename it, build it, and see it in the game. Every example below is tak
 | `KitRows` | One row look (`Row`, shaded every other row, lit when selected), `SectionBar` (a heading too long for it is cut to fit, its whole text a tooltip, from 0.689.1), `Pill`, `Tag`, `Edge`, meters, `Toggle`, `Switch`, `Tile` |
 | `KitButtons` | `ActInRow` and `Act`: a button greyed with its reason when refused; `Reason` draws the words |
 | `KitViews` | A strip of views whose choice is remembered per window or per thing until the game closes |
-| `KitTiles` | A grid of figure tiles |
+| `KitTiles` | A grid of figure tiles. A tile's `Next` shows what its figure would become (0.910.0) |
 | `KitText` | `Title`, `Quiet` (the softer grey) and `Empty` ("nothing here") lines; `Spread`, three labels at the left, middle and right of a line that never run into each other (the middle one takes a second line when they do not fit; `SpreadHeight` says how tall, to keep the room first), a label cut short showing its whole text as a tooltip (Framework 0.689.1) |
-| `KitColours` | The palette: `Quiet`, `Dim`, `Good`, `Caution`, `Bad` |
+| `KitColours` | The palette: `Quiet`, `Dim`, `Good`, `Caution`, `Bad`, and `Planned` for what is ordered or only pointed at (0.910.0) |
 | `KitIcons` | Picture lookups that show our mark, never the game's red X, when a file is missing |
 | `KitGuard` | The guard the bases use, for a screen of another kind |
 | `KitSteps` | A list of steps down the side of a window: those done, the one you are on lit, those to come; a click returns the step chosen (Framework 0.571.0). With `KitStep`s instead of labels, each shows its answer under its name and green means answered; `BackNext` draws Back and Next at a step's foot, with the reason Next is grey (Framework 0.869.0) |
@@ -59,6 +59,12 @@ copy it, rename it, build it, and see it in the game. Every example below is tak
 | `KitTimeLanes`, `KitLane`, `KitTimeStretch`, `KitTimeMark`, `KitTimeHold` | Several lanes over one stretch of time, given in the game's ticks: stretches in colour, moments with how long each may wait, hatched holds with their reasons, a line for now; `SpanChoice` offers 1, 3, 10 or 60 days (Framework 0.843.0), and `SpanChoiceWidth` is the room it takes; a lane's `Faint` draws its name faint (Framework 0.851.0) |
 | `KitCountdown` | The time to a moment, in the game's own words: to come, now, held with its reason and what its limit leaves, or held past it; large or as a line (Framework 0.843.0) |
 | `KitEdgePanel`, `KitEdge` | A `KitPanel` that takes a side of the screen, clear of the alerts, the letters, the clock and the bar at the foot (`Side`, `WantedWidth`; `StillWanted` closes it when its business is over) (Framework 0.843.0). With `Tall` it stands left of the clock and runs down to the bar (Framework 0.871.0) |
+| `KitDials`, `KitDial`, `KitDialMark` | A figure as a lit ring with its words in the middle: `Colour` for its meaning, `Marks` for limits on the rim, `Next` for what it would become, no number for none (Framework 0.910.0) |
+| `KitSlots`, `KitSlot`, `KitSlotState`, `KitSlotAct` | A slot that takes a part: picture, name, what it gives, its life left, and a button with room of its own; `Draw` says what was clicked (Framework 0.910.0) |
+| `KitStage` | `Picture`: a thing on a lit drawing board; `Board`: the board behind your figures (Framework 0.910.0) |
+| `KitBanner` | How a thing stands, in one sentence with a lamp's mark; `HeightOf` gives the room (Framework 0.910.0) |
+| `KitTrace` | A `HistoryRing` as a small filled graph, a level stretch in one stroke (Framework 0.910.0) |
+| `KitEase` | Moves a drawn figure to its target in a third of a second, even while paused: pass `To(name, share)` to a dial (Framework 0.910.0) |
 
 ## What the pieces look like
 

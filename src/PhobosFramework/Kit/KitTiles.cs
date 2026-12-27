@@ -4,7 +4,12 @@ using UnityEngine;
 namespace Phobos.Framework.Kit;
 
 /// <summary>One figure in a grid of tiles: its label, its value, the value's colour and an optional tooltip.</summary>
-public readonly record struct KitTile(string Label, string Value, Color Colour, string? Tip = null);
+public readonly record struct KitTile(string Label, string Value, Color Colour, string? Tip = null)
+{
+    /// <summary>What the value would become by something not done yet, or null: the tile then shows both, in the planned colour (Framework 0.910.0).
+    /// Promised from Framework 0.910.0.</summary>
+    public string? Next { get; init; }
+}
 
 /// <summary>
 /// A grid of figure tiles (Framework 0.475.0; the census found seven local wrappers, with gaps of 6 or 8): the kit's tiles
@@ -31,7 +36,9 @@ public static class KitTiles
         for (int i = 0; i < tiles.Count; i++)
         {
             KitTile tile = tiles[i];
-            KitRows.Tile(Cell(area, i, columns, height), tile.Label, tile.Value, tile.Colour, tile.Tip);
+            Rect cell = Cell(area, i, columns, height);
+            if (tile.Next != null) KitRows.Tile(cell, tile.Label, tile.Value, tile.Next, tile.Colour, tile.Tip);
+            else KitRows.Tile(cell, tile.Label, tile.Value, tile.Colour, tile.Tip);
         }
         return HeightOf(tiles.Count, columns, height);
     }

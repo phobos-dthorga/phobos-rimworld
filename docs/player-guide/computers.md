@@ -22,8 +22,8 @@
    better parts.
 2. Build the machine: Architect's D'thorga tab, under Radio.
 3. Make the parts at the fabrication bench. They are kept under **Computer parts** in a stockpile's filter, one to a stack.
-4. Fit them from the machine's **Machine** tab: a builder fits each part. The parts window refuses one that does not belong, saying
-   why.
+4. Fit them from the machine's **Machine** tab, with **Change parts**: a builder fits each part. **Point at a part first**: the dials show
+   what it would do to the load, the heat and the speed. One that does not fit says why.
 
 - **Keep antennas a few cells from it**: a computer makes a little radio noise, as the radio terminal's computer does.
 - **On batteries alone, a computer switches itself off before they run flat**, after lamps and comforts but before what is kept

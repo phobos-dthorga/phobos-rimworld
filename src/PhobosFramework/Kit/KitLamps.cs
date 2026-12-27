@@ -87,11 +87,17 @@ public static class KitLamps
     }
 
     /// <summary>Draws the lamps from the left of <paramref name="rect"/>, each with its reason as a tooltip, and the reason to read beside or under them. Returns the height used.</summary>
-    public static float Row(Rect rect, IReadOnlyList<KitLamp> lamps)
+    public static float Row(Rect rect, IReadOnlyList<KitLamp> lamps) => Row(rect, lamps, say: true);
+
+    /// <summary>The lamps and their names alone, for a screen that says the reason itself (a <see cref="KitBanner"/> over them): each one's reason is still its
+    /// tooltip. Returns the height used. Promised from Framework 0.910.0.</summary>
+    public static float Names(Rect rect, IReadOnlyList<KitLamp> lamps) => Row(rect, lamps, say: false);
+
+    static float Row(Rect rect, IReadOnlyList<KitLamp> lamps, bool say)
     {
         using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, KitColours.Quiet))
         {
-            int lines = Lay(lamps, rect.width, out string? words, out LampPlace wordsAt);
+            int lines = Lay(lamps, rect.width, out string? words, out LampPlace wordsAt, say);
             for (int i = 0; i < lamps.Count; i++)
             {
                 KitLamp lamp = lamps[i];
@@ -144,14 +150,14 @@ public static class KitLamps
     }
 
     /// <summary>Lays the lamps out in the font set now; a row all good has no words beside it.</summary>
-    static int Lay(IReadOnlyList<KitLamp> lamps, float width, out string? words, out LampPlace wordsAt)
+    static int Lay(IReadOnlyList<KitLamp> lamps, float width, out string? words, out LampPlace wordsAt, bool withWords = true)
     {
         Read(lamps);
         widths.Clear();
         // A pixel more than the text measures, as the game's labels wrap a word that fills its rect exactly.
         for (int i = 0; i < lamps.Count; i++) widths.Add(MarkSize + LabelGap + Text.CalcSize(lamps[i].Label).x + 1f);
         int say = LampRule.ToSay(states);
-        words = say < 0 ? null : Say(lamps[say]);
+        words = say < 0 || !withWords ? null : Say(lamps[say]);
         (wordsAt, int lines) = LampRule.Lay(widths, width, LampGap, words == null ? 0f : Text.CalcSize(words).x + 1f, places);
         return lines;
     }

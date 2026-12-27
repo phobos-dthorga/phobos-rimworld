@@ -186,6 +186,12 @@ public class MachineSystemWorker
     /// </summary>
     public virtual bool StageChanged(MachineContext context, int quantity, StageSpec? entered, int index) => false;
 
+    /// <summary>
+    /// Its most telling readings as dials for the top of a building's Machine tab (Framework 0.910.0). Unless a system says otherwise, each shown
+    /// reading that is a share of something, in the colour of the stage it stands in.
+    /// </summary>
+    public virtual void Dials(MachineContext context, List<Phobos.Framework.Kit.KitDial> into) => MachineDials.OfShares(context, into);
+
     /// <summary>Sets every derived quantity to the product of its inputs.</summary>
     public virtual void UpdateDerived(MachineContext context)
     {

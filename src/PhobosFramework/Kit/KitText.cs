@@ -82,6 +82,27 @@ public static class KitText
         if (place.Cut) TooltipHandler.TipRegion(at, text);
     }
 
+    /// <summary>
+    /// One line in a rect, cut short with an ellipsis where it is too long, and then its whole text a tooltip (Framework 0.910.0), so nothing is
+    /// lost to a narrow column. <paramref name="tip"/> false for a caller whose own tooltip says it whole. Promised from Framework 0.910.0.
+    /// </summary>
+    public static void Cut(Rect rect, string text, GameFont font = GameFont.Small, Color? colour = null, TextAnchor anchor = TextAnchor.MiddleLeft, bool bold = false, bool tip = true)
+    {
+        using (new TextBlock(font, anchor, colour ?? Color.white))
+        {
+            bool cut;
+            string shown;
+            if (bold) shown = KitRows.Bold(text, rect.width, out cut);
+            else
+            {
+                shown = text.Truncate(rect.width);
+                cut = shown.Length != text.Length;
+            }
+            Widgets.Label(rect, shown);
+            if (cut && tip) TooltipHandler.TipRegion(rect, text);
+        }
+    }
+
     /// <summary>A secondary line in the quiet grey and the small font, wrapped to the width given. Returns its height.</summary>
     public static float Quiet(Rect rect, string text, GameFont font = GameFont.Small)
     {

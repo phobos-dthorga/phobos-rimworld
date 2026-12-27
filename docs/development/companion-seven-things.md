@@ -1,8 +1,10 @@
 # D'thorga Companion: seven things that built up (23 Dec 2026)
 
-**Status (27 Dec 2026):** `cg-s1` to `cg-s5` are built: Look again, the panel, IDs and links, copies and packing, Settings in play
-(D'thorga Companion 0.217.0 to 0.221.0, phobos-modkit 1.335.0 and 1.336.0). `cg-s6`, `cg-s8` and `cg-s9` have the owner's go
-(23 Dec 2026, by card: "Everything, in order"; the last two read as their go by the agent [A]) and are not built; `cg-s7` (editing
+**Status (27 Dec 2026):** `cg-s1` to `cg-s6` are built: Look again, the panel, IDs and links, copies and packing, Settings in play, Ask a session changes things
+(D'thorga Companion 0.217.0 to 0.221.0 and 0.225.0; phobos-modkit 1.335.0, 1.336.0 and 1.340.0). Visual Studio's own list of screen
+notes (`cg-s6.4`) comes with that add-on's next version. `cg-s8` and `cg-s9` have the owner's go (23 Dec 2026, by card: "Everything,
+in order", read as their go by the agent [A]) and are
+being finished the same day (D'thorga Companion 0.226.0, phobos-modkit 1.341.0); `cg-s7` (editing
 values) is a sketch with no go. The three small cards were answered on 27 Dec 2026 ([the answers](#three-more-answers-27-dec-2026)).
 Rows CG1 to CG42, list `config/designs/cg.json`. This record is updated by each
 session that builds a piece.

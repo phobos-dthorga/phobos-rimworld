@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Upgrades;
 using RimWorld;
 using UnityEngine;
@@ -82,6 +83,20 @@ public interface IMachinePartKit
 
     /// <summary>The machine's totals with these parts (the parts after every order), a label and a figure each, for the fitting window.</summary>
     void Totals(CompPhobosMachine machine, IReadOnlyList<ThingDef> after, List<(string label, string value)> into);
+
+    // Framework 0.910.0: what its parts window shows besides figures. Each default shows nothing, so a kit written before them still builds and
+    // its window simply leaves the place out.
+
+    /// <summary>How the machine would stand with these parts, in one sentence, or null to say nothing: what stops it, else what holds it back, else
+    /// that it is ready.</summary>
+    (KitLampState State, string Words)? Verdict(CompPhobosMachine machine, IReadOnlyList<ThingDef> after) => null;
+
+    /// <summary>What it needs to run with these parts, a lamp each, in the order it asks them.</summary>
+    void Checks(CompPhobosMachine machine, IReadOnlyList<ThingDef> after, List<KitLamp> into) { }
+
+    /// <summary>Its few most telling figures with these parts, as dials: three at most. Always the same ones in the same order, unlit where there is
+    /// no figure, so the window can show what a part would change.</summary>
+    void Dials(CompPhobosMachine machine, IReadOnlyList<ThingDef> after, List<KitDial> into) { }
 }
 
 /// <summary>An order to change a machine's parts: an item to fit, or a fitted part to take out.</summary>

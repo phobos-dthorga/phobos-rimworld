@@ -22,8 +22,8 @@
   <PhobosComputing_AddsMemory>{GB} GB, {WATTS} W</PhobosComputing_AddsMemory>
   <PhobosComputing_AddsStorage>{ROOM} at {SPEED} MB/s, {WATTS} W</PhobosComputing_AddsStorage>
   <PhobosComputing_AddsNetwork>joins a network, {WATTS} W</PhobosComputing_AddsNetwork>
-  <PhobosComputing_AddsSupply>gives up to {MOST} W, at {EFFICIENCY} efficiency</PhobosComputing_AddsSupply>
-  <PhobosComputing_AddsCooler>parts run {FIGURE} °C over the room for each watt</PhobosComputing_AddsCooler>
+  <PhobosComputing_AddsSupply>{MOST} W, {EFFICIENCY} efficient</PhobosComputing_AddsSupply>
+  <PhobosComputing_AddsCooler>+{FIGURE} °C for each watt</PhobosComputing_AddsCooler>
   <PhobosComputing_AddsMind>x{TIMES} on work a mind helps, {WATTS} W</PhobosComputing_AddsMind>
   <PhobosComputing_Gigabytes>{GB} GB</PhobosComputing_Gigabytes>
   <PhobosComputing_Terabytes>{TB} TB</PhobosComputing_Terabytes>
@@ -49,10 +49,18 @@
   <PhobosComputing_TotalStorage>Storage</PhobosComputing_TotalStorage>
   <PhobosComputing_TotalDraw>Draw at work / idle</PhobosComputing_TotalDraw>
   <PhobosComputing_DrawBusyIdle>{BUSY} W / {IDLE} W</PhobosComputing_DrawBusyIdle>
-  <PhobosComputing_TotalSupply>Power supply</PhobosComputing_TotalSupply>
-  <PhobosComputing_TotalHeat>Heat given off at work</PhobosComputing_TotalHeat>
-  <PhobosComputing_TotalPartC>Chips at work, in this room</PhobosComputing_TotalPartC>
-  <PhobosComputing_TotalFault>Trouble</PhobosComputing_TotalFault>
+  <PhobosComputing_TotalHeat>Heat a second</PhobosComputing_TotalHeat>
+  <!-- Framework 0.910.0: the parts window's dial, its checks and its one sentence. -->
+  <PhobosComputing_DialSupply>Supply load</PhobosComputing_DialSupply>
+  <PhobosComputing_DialSupplyDesc>What its parts draw, out of all its power supply can give them. A part that would ask for more than the supply gives cannot be fitted.</PhobosComputing_DialSupplyDesc>
+  <PhobosComputing_DialSupplyOf>of {WATTS} W</PhobosComputing_DialSupplyOf>
+  <PhobosComputing_CheckPower>enough power</PhobosComputing_CheckPower>
+  <PhobosComputing_CheckHeat>cool enough</PhobosComputing_CheckHeat>
+  <PhobosComputing_CheckHeatWhy>its chips run too hot in this room, so it works at {SPEED} of full speed</PhobosComputing_CheckHeatWhy>
+  <PhobosComputing_VerdictRuns>It has all it needs to run.</PhobosComputing_VerdictRuns>
+  <PhobosComputing_VerdictFullSpeed>It has all it needs, and runs at full speed in any room up to {ROOM}.</PhobosComputing_VerdictFullSpeed>
+  <PhobosComputing_VerdictSlowed>It runs, but heat slows it to {SPEED} of full speed at work: in this room, at {ROOM}, its chips reach {PARTS}. A better cooler or a colder room gives the rest back.</PhobosComputing_VerdictSlowed>
+  <PhobosComputing_VerdictTooHot>It shuts itself down at work: in this room, at {ROOM}, its chips would reach {PARTS}. Fit a better cooler, or cool the room.</PhobosComputing_VerdictTooHot>
 
   <!-- The data network (Framework 0.637.0; docs/development/computers-kit.md, CK19 to CK21, CK28). Agent-authored, for the owner's review. -->
   <PhobosComputing_NetOn>Computers on its network: {MACHINES}. Slowest link: {SPEED}.</PhobosComputing_NetOn>

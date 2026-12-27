@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using Phobos.VehicleSystems;
 using Verse;
@@ -73,6 +74,40 @@ public class MachineHeatWorker : MachineSystemWorker
         return null;
     }
 
+    /// <summary>Whether machines slow and stop when too hot (MH8), for a kit that works out what its parts would do.</summary>
+    public static bool Slows => FrameworkMod.Settings.machinesSlowWhenHot;
+
+    /// <summary>A machine's heat system, or null where it has none.</summary>
+    public static MachineContext? In(CompPhobosMachine machine)
+    {
+        for (int s = 0; s < machine.States.Count; s++)
+        {
+            if (machine.States[s].Spec.Worker is MachineHeatWorker) return machine.ContextOf(s);
+        }
+        return null;
+    }
+
+    /// <summary>Its parts' temperature, against where it slows and stops, and its speed: the two figures heat comes down to.</summary>
+    public override void Dials(MachineContext context, List<KitDial> into)
+    {
+        MachineSystemState state = context.Machine;
+        int partC = state.Spec.QuantityIndex(PartC), speed = state.Spec.QuantityIndex(Speed), watts = state.Spec.QuantityIndex(PartsWatts);
+        if (partC < 0 || speed < 0 || watts < 0) return;
+        // A machine that draws nothing goes at no speed at all, though heat takes nothing from it: its reading stands at full, ready for when it runs.
+        Dials(context, state.values[partC], state.values[watts] > 0 ? state.values[speed] : null, into);
+    }
+
+    /// <summary>The same two dials for figures that are not the machine's now: what its parts window works out for other parts. None: dark dials.</summary>
+    public static void Dials(MachineContext context, double? partC, double? speed, List<KitDial> into)
+    {
+        PhobosMachineSystemDef spec = context.Machine.Spec;
+        int heat = spec.QuantityIndex(PartC), share = spec.QuantityIndex(Speed);
+        if (heat < 0 || share < 0) return;
+        QuantitySpec heatSpec = spec.quantities[heat], shareSpec = spec.quantities[share];
+        into.Add(MachineDials.Heat(heatSpec.label.CapitalizeFirst(), heatSpec.description, partC, FiguresOf(context), Slows));
+        into.Add(MachineDials.Speed(shareSpec.label.CapitalizeFirst(), shareSpec.description, speed));
+    }
+
     public override void UpdateDerived(MachineContext context)
     {
         base.UpdateDerived(context);
@@ -83,7 +118,7 @@ public class MachineHeatWorker : MachineSystemWorker
         int given = spec.QuantityIndex(Given), warmest = spec.QuantityIndex(WarmestRoom);
         if (parts < 0 || wall < 0 || cooler < 0 || partC < 0 || speed < 0 || stopped < 0 || given < 0 || warmest < 0) return;
         MachineHeatFigures figures = FiguresOf(context);
-        bool slows = FrameworkMod.Settings.machinesSlowWhenHot;
+        bool slows = Slows;
         double room = context.Host.Ambient;
         double watts = state.values[parts];
         double wouldRun = MachineHeatRule.PartTemperature(room, watts, state.values[cooler]);

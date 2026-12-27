@@ -3,7 +3,7 @@
   <!-- The D'thorga UI kit's gallery (Framework 0.475.0): every piece of the kit drawn as a sample, for modders. The samples' words are
        placeholders that show what each piece is for; nothing here is a real colony's figure. -->
   <PhobosKit_GalleryTitle>The D'thorga UI kit</PhobosKit_GalleryTitle>
-  <PhobosKit_PiecePalette>The colours: two greys, then good, caution and bad</PhobosKit_PiecePalette>
+  <PhobosKit_PiecePalette>The colours: two greys, then good, caution and bad, and one for what is only planned</PhobosKit_PiecePalette>
   <PhobosKit_PieceText>A title, a quiet line and an empty list</PhobosKit_PieceText>
   <PhobosKit_PieceRows>A section bar, and rows with pills and tags</PhobosKit_PieceRows>
   <PhobosKit_PieceButtons>Buttons, and one refused with its reason</PhobosKit_PieceButtons>
@@ -23,6 +23,7 @@
   <PhobosKit_ColourGood>Good</PhobosKit_ColourGood>
   <PhobosKit_ColourCaution>Caution</PhobosKit_ColourCaution>
   <PhobosKit_ColourBad>Bad</PhobosKit_ColourBad>
+  <PhobosKit_ColourPlanned>Planned</PhobosKit_ColourPlanned>
   <PhobosKit_SampleTitle>A window's title</PhobosKit_SampleTitle>
   <PhobosKit_SampleQuiet>A quiet line says what the window is for, in the softer grey.</PhobosKit_SampleQuiet>
   <PhobosKit_SampleEmpty>Nothing here yet.</PhobosKit_SampleEmpty>
@@ -64,6 +65,10 @@
   <PhobosKit_LampNotModelled>not known yet</PhobosKit_LampNotModelled>
   <PhobosKit_LampSays>{LABEL}: {REASON}</PhobosKit_LampSays>
   <PhobosKit_LampsAllGood>all ready</PhobosKit_LampsAllGood>
+  <!-- Framework 0.910.0: a dial's figure now, under what it would become; and a tile's figure, now and as it would become. -->
+  <PhobosKit_DialNow>now {VALUE}</PhobosKit_DialNow>
+  <PhobosKit_TileNext>{NOW} → {NEXT}</PhobosKit_TileNext>
+  <PhobosKit_TileNextAlone>→ {NEXT}</PhobosKit_TileNextAlone>
   <PhobosKit_CountdownIn>in {TIME}</PhobosKit_CountdownIn>
   <PhobosKit_CountdownNow>now</PhobosKit_CountdownNow>
   <PhobosKit_CountdownHolding>holding: {REASON}</PhobosKit_CountdownHolding>
@@ -121,4 +126,31 @@
   <PhobosKit_RestartInGame>These changes take effect when the game next starts:\n\n{SETTINGS}\n\nSave your game and restart it when it suits you. Until then, the game carries on as before.</PhobosKit_RestartInGame>
   <PhobosKit_RestartNow>Restart now</PhobosKit_RestartNow>
   <PhobosKit_RestartLater>Later</PhobosKit_RestartLater>
+
+  <!-- Framework 0.910.0: the pieces for one machine's screen, and their samples' made-up words. -->
+  <PhobosKit_PieceDials>Dials: a figure, one with marks on its rim, one showing what it would become, and one with no figure</PhobosKit_PieceDials>
+  <PhobosKit_PieceSlots>Slots: filled, failed, ordered and free, each with its own outline and words</PhobosKit_PieceSlots>
+  <PhobosKit_PieceStage>A stage: a thing's picture on a drawing board</PhobosKit_PieceStage>
+  <PhobosKit_PieceBanner>How a thing stands, in one sentence</PhobosKit_PieceBanner>
+  <PhobosKit_PieceTrace>A reading's last two days, with a dot at now</PhobosKit_PieceTrace>
+  <PhobosKit_SampleDialLoad>Load</PhobosKit_SampleDialLoad>
+  <PhobosKit_SampleDialLoadValue>564 W</PhobosKit_SampleDialLoadValue>
+  <PhobosKit_SampleDialLoadOf>of 1200 W</PhobosKit_SampleDialLoadOf>
+  <PhobosKit_SampleDialHeat>Bearing heat</PhobosKit_SampleDialHeat>
+  <PhobosKit_SampleDialHeatValue>90 °C</PhobosKit_SampleDialHeatValue>
+  <PhobosKit_SampleDialSpeed>Speed</PhobosKit_SampleDialSpeed>
+  <PhobosKit_SampleDialFuel>Fuel</PhobosKit_SampleDialFuel>
+  <PhobosKit_SampleDialNone>none</PhobosKit_SampleDialNone>
+  <PhobosKit_SampleSlotPart>Rotor</PhobosKit_SampleSlotPart>
+  <PhobosKit_SampleSlotGives>1500 turns a minute</PhobosKit_SampleSlotGives>
+  <PhobosKit_SampleSlotWorn>12% worn</PhobosKit_SampleSlotWorn>
+  <PhobosKit_SampleSlotFailed>worn through</PhobosKit_SampleSlotFailed>
+  <PhobosKit_SampleSlotOrdered>ordered</PhobosKit_SampleSlotOrdered>
+  <PhobosKit_SampleSlotOut>Take out</PhobosKit_SampleSlotOut>
+  <PhobosKit_SampleSlotCancel>Cancel</PhobosKit_SampleSlotCancel>
+  <PhobosKit_SampleSlotFree>Free slot</PhobosKit_SampleSlotFree>
+  <PhobosKit_SampleSlotFreeHow>Click to see what fits</PhobosKit_SampleSlotFreeHow>
+  <PhobosKit_SampleBannerGood>In working order.</PhobosKit_SampleBannerGood>
+  <PhobosKit_SampleBannerWaiting>It runs, slowed by heat to 60% of full speed.</PhobosKit_SampleBannerWaiting>
+  <PhobosKit_SampleBannerBad>Will not start: no rotor fitted.</PhobosKit_SampleBannerBad>
 </LanguageData>

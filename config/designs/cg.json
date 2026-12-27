@@ -329,6 +329,8 @@
         {
           "id": "cg-s6.2",
           "name": "Companion, after cg-s6.1 and the new pin: where a page declares an editor, the window sends its source and says whether it is unsaved; the built handoffs moved to the history folder",
+          "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.225.0"}],
+          "tests": [{"repository": "phobos-companion", "row": "38"}],
           "rows": ["CG33"],
           "touches": [
             {"repository": "phobos-companion", "path": "src/lib/notes/"},
@@ -343,6 +345,8 @@
         {
           "id": "cg-s6.3",
           "name": "Companion, after cg-s6.2: on Publish, a proposed text checked by the kit, shown line by line against the present one, and put in the editor unsaved on Use this text",
+          "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.225.0"}],
+          "tests": [{"repository": "phobos-companion", "row": "38"}, {"repository": "phobos-companion", "row": "39"}],
           "rows": ["CG34"],
           "touches": [
             {"repository": "phobos-companion", "path": "src/lib/publish/PageEditor.svelte"},
@@ -372,6 +376,8 @@
         {
           "id": "cg-s6.5",
           "name": "Companion, after cg-s6.2 and cg-s6.4: the may-change tick, offered only where a page names the files it covers, and a note opened in Claude Code's own panel, filled in, not sent",
+          "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.225.0"}],
+          "tests": [{"repository": "phobos-companion", "row": "40"}, {"repository": "phobos-companion", "row": "41"}],
           "rows": ["CG35", "CG36"],
           "touches": [
             {"repository": "phobos-companion", "path": "src/lib/notes/"},
@@ -384,6 +390,8 @@
         {
           "id": "cg-s6.6",
           "name": "Companion, after cg-s6.5: Ask a session opens the Chat page in that repository with the note filled in, behind its own setting, which starts off",
+          "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.225.0"}],
+          "tests": [{"repository": "phobos-companion", "row": "42"}],
           "rows": ["CG37"],
           "touches": [
             {"repository": "phobos-companion", "path": "src/lib/chat/"},
@@ -426,6 +434,8 @@
         {
           "id": "cg-s8.2",
           "name": "Companion, after cg-s8.1 and the new pin: Safe copies and Clean up show the room a place takes on the disk beside its plain size, and one line says how it is kept small or why it cannot be",
+          "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.226.0"}],
+          "tests": [{"repository": "phobos-companion", "row": "43"}],
           "rows": ["CG38", "CG39"],
           "touches": [
             {"repository": "phobos-companion", "path": "src/lib/safecopies/"},
@@ -462,6 +472,8 @@
         {
           "id": "cg-s9.2",
           "name": "Companion, after cg-s9.1 and the new pin: the switch on the AI page, off as shipped, the server's line written with the flag when it is on, and the privacy page saying what is offered and what is hidden",
+          "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.226.0"}],
+          "tests": [{"repository": "phobos-companion", "row": "44"}],
           "rows": ["CG42"],
           "touches": [
             {"repository": "phobos-companion", "path": "src/lib/ai/"},

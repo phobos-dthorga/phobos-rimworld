@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Machines;
 using Phobos.Framework.Rules;
 using Phobos.VehicleSystems;
@@ -131,14 +132,7 @@ public class ComputerSystemWorker : MachineSystemWorker, IMachinePartKit
     {
         if (context is not BuildingContext building) return null;
         ComputerSums sums = SumsOf(building.Comp);
-        string? fault = sums.Fault switch
-        {
-            ComputerFault.NoSupply => "PhobosComputing_FaultNoSupply".Translate().Resolve(),
-            ComputerFault.NoCooler => "PhobosComputing_FaultNoCooler".Translate().Resolve(),
-            ComputerFault.NoProcessor => "PhobosComputing_FaultNoProcessor".Translate().Resolve(),
-            ComputerFault.SupplyTooSmall => "PhobosComputing_FaultSupplyTooSmall".Translate().Resolve(),
-            _ => null,
-        };
+        string? fault = FaultWords(sums.Fault);
         // Framework 0.656.0: a mind's restraint, where minds have unrest; it wants a keeper below seven tenths.
         if (fault != null || !sums.HasMind || !ComputerMinds.Unrest()) return fault;
         int restraint = context.Machine.Spec.QuantityIndex(MindRestraint);
@@ -146,6 +140,39 @@ public class ComputerSystemWorker : MachineSystemWorker, IMachinePartKit
         double held = context.Machine.values[restraint];
         NamedArgument share = ((float)held).ToStringPercent().Named("SHARE");
         return (MindRule.WantsWatch(held) ? "PhobosComputing_MindWantsWatch" : "PhobosComputing_MindHeld").Translate(share).Resolve();
+    }
+
+    static string? FaultWords(ComputerFault fault) => fault switch
+    {
+        ComputerFault.NoSupply => "PhobosComputing_FaultNoSupply".Translate().Resolve(),
+        ComputerFault.NoCooler => "PhobosComputing_FaultNoCooler".Translate().Resolve(),
+        ComputerFault.NoProcessor => "PhobosComputing_FaultNoProcessor".Translate().Resolve(),
+        ComputerFault.SupplyTooSmall => "PhobosComputing_FaultSupplyTooSmall".Translate().Resolve(),
+        _ => null,
+    };
+
+    /// <summary>What its parts draw now of what its supply gives, then its most worn part (Framework 0.910.0).</summary>
+    public override void Dials(MachineContext context, List<KitDial> into)
+    {
+        int watts = context.Machine.Spec.QuantityIndex(PartsWatts);
+        if (context is BuildingContext building && watts >= 0) into.Add(SupplyDial(context.Machine.values[watts], SumsOf(building.Comp).SupplyWatts));
+        base.Dials(context, into);
+    }
+
+    /// <summary>How near to its whole a supply is worked before its dial says so [A: a fifth to spare].</summary>
+    const double SupplyNearlyFull = 0.8;
+
+    static KitDial SupplyDial(double watts, double supply)
+    {
+        string label = "PhobosComputing_DialSupply".Translate().Resolve(), tip = "PhobosComputing_DialSupplyDesc".Translate().Resolve();
+        if (supply <= 0) return new KitDial(label, "PhobosFramework_DialNoFigure".Translate().Resolve(), float.NaN) { Tip = tip };
+        double share = watts / supply;
+        return new KitDial(label, "PhobosFramework_MachineWatts".Translate(watts.ToString("0").Named("WATTS")).Resolve(), (float)share)
+        {
+            Note = "PhobosComputing_DialSupplyOf".Translate(supply.ToString("0").Named("WATTS")).Resolve(),
+            Colour = share > 1 ? KitColours.Bad : share > SupplyNearlyFull ? KitColours.Caution : KitColours.Good,
+            Tip = tip,
+        };
     }
 
     // ---- The kit's answers (IMachinePartKit) ----
@@ -202,37 +229,88 @@ public class ComputerSystemWorker : MachineSystemWorker, IMachinePartKit
 
     public string RoleLabel(string role) => ("PhobosComputing_Role" + role).Translate().Resolve();
 
-    public void Totals(CompPhobosMachine machine, IReadOnlyList<ThingDef> after, List<(string label, string value)> into)
+    /// <summary>The sums of these parts, new.</summary>
+    static ComputerSums SumsOf(IReadOnlyList<ThingDef> parts)
     {
         var fitted = new List<FittedPart>();
-        foreach (ThingDef def in after)
+        foreach (ThingDef def in parts)
         {
             if (def.GetModExtension<PhobosComputerPartExtension>() is { } figures) fitted.Add(new FittedPart(figures.Figures));
         }
-        ComputerSums sums = ComputerPartsRule.Sum(fitted);
-        MachineHeatFigures heat = MachineHeatFigures.Computers;
+        return ComputerPartsRule.Sum(fitted);
+    }
+
+    /// <summary>
+    /// How these parts would fare for heat at work, in the room as it is now: their temperature, their share of full speed, and the warmest room
+    /// they would keep full speed in. Null where they have no cooler or draw nothing, and for a machine with no heat system.
+    /// </summary>
+    static (double PartC, double Speed, double FullSpeedToC, MachineHeatFigures Figures)? HeatAtWork(CompPhobosMachine machine, ComputerSums sums)
+    {
+        if (sums.CoolerCPerWatt <= 0 || sums.BusyWatts <= 0 || MachineHeatWorker.In(machine) is not { } heat) return null;
+        MachineHeatFigures figures = MachineHeatWorker.FiguresOf(heat);
+        double watts = ComputerPartsRule.DrawAt(sums, 1);
+        double partC = MachineHeatRule.PartTemperature(machine.Ambient, watts, sums.CoolerCPerWatt);
+        double speed = MachineHeatRule.SpeedShare(partC, figures, MachineHeatWorker.Slows);
+        return (partC, speed, figures.SlowsFromC - watts * sums.CoolerCPerWatt, figures);
+    }
+
+    public (KitLampState State, string Words)? Verdict(CompPhobosMachine machine, IReadOnlyList<ThingDef> after)
+    {
+        ComputerSums sums = SumsOf(after);
+        if (FaultWords(sums.Fault) is { } fault) return (KitLampState.Bad, fault);
+        if (HeatAtWork(machine, sums) is not { } heat) return (KitLampState.Good, "PhobosComputing_VerdictRuns".Translate().Resolve());
+        NamedArgument room = machine.Ambient.ToStringTemperature("F0").Named("ROOM"), parts = ((float)heat.PartC).ToStringTemperature("F0").Named("PARTS");
+        if (heat.Speed <= 0) return (KitLampState.Bad, "PhobosComputing_VerdictTooHot".Translate(room, parts).Resolve());
+        if (heat.Speed < 0.9999) return (KitLampState.Waiting, "PhobosComputing_VerdictSlowed".Translate(((float)heat.Speed).ToStringPercent().Named("SPEED"), room, parts).Resolve());
+        // With machines that never slow for heat, there is no warmest room to name.
+        return (KitLampState.Good, MachineHeatWorker.Slows
+            ? "PhobosComputing_VerdictFullSpeed".Translate(((float)heat.FullSpeedToC).ToStringTemperature("F0").Named("ROOM")).Resolve()
+            : "PhobosComputing_VerdictRuns".Translate().Resolve());
+    }
+
+    public void Checks(CompPhobosMachine machine, IReadOnlyList<ThingDef> after, List<KitLamp> into)
+    {
+        ComputerSums sums = SumsOf(after);
+        bool processor = false, supply = sums.SupplyWatts > 0, cooler = sums.CoolerCPerWatt > 0;
+        foreach (ThingDef def in after) processor |= RoleOf(def) == nameof(PartRole.Processor);
+        // The three it cannot start without, by their roles' own names, then whether they suit the rest.
+        into.Add(Has(PartRole.Supply, supply, ComputerFault.NoSupply));
+        into.Add(Has(PartRole.Cooler, cooler, ComputerFault.NoCooler));
+        into.Add(Has(PartRole.Processor, processor, ComputerFault.NoProcessor));
+        into.Add(new KitLamp("PhobosComputing_CheckPower".Translate(),
+            !supply ? KitLampState.NotModelled : sums.BusyWatts > sums.SupplyWatts ? KitLampState.Bad : KitLampState.Good,
+            !supply ? FaultWords(ComputerFault.NoSupply) : sums.BusyWatts > sums.SupplyWatts ? FaultWords(ComputerFault.SupplyTooSmall) : null));
+        double? speed = HeatAtWork(machine, sums)?.Speed;
+        into.Add(new KitLamp("PhobosComputing_CheckHeat".Translate(),
+            speed == null ? KitLampState.NotModelled : speed <= 0 ? KitLampState.Bad : speed < 0.9999 ? KitLampState.Waiting : KitLampState.Good,
+            speed is { } share && share < 0.9999 ? "PhobosComputing_CheckHeatWhy".Translate(((float)share).ToStringPercent().Named("SPEED")).Resolve() : null));
+    }
+
+    KitLamp Has(PartRole role, bool fitted, ComputerFault without) =>
+        new(RoleLabel(role.ToString()), fitted ? KitLampState.Good : KitLampState.Bad, fitted ? null : FaultWords(without));
+
+    public void Dials(CompPhobosMachine machine, IReadOnlyList<ThingDef> after, List<KitDial> into)
+    {
+        ComputerSums sums = SumsOf(after);
+        into.Add(SupplyDial(ComputerPartsRule.DrawAt(sums, 1), sums.SupplyWatts));
+        if (MachineHeatWorker.In(machine) is not { } heat) return;
+        (double PartC, double Speed, double, MachineHeatFigures)? at = HeatAtWork(machine, sums);
+        MachineHeatWorker.Dials(heat, at?.PartC, sums.Runs ? at?.Speed : null, into);
+    }
+
+    /// <summary>The rest of its figures: what its supply carries, its chips' heat and its speed are its dials' (Framework 0.910.0).</summary>
+    public void Totals(CompPhobosMachine machine, IReadOnlyList<ThingDef> after, List<(string label, string value)> into)
+    {
+        ComputerSums sums = SumsOf(after);
+        double heatPerWatt = (MachineHeatWorker.In(machine) is { } context ? MachineHeatWorker.FiguresOf(context) : MachineHeatFigures.Computers).HeatPerWatt;
         double wall = MachineHeatRule.WallWatts(sums.BusyWatts, sums.SupplyEfficiency);
         double idle = MachineHeatRule.WallWatts(sums.IdleWatts, sums.SupplyEfficiency);
-        // Framework 0.649.0: at work, the most it reaches, now that jobs make computers busy.
-        double partC = MachineHeatRule.PartTemperature(machine.Ambient, ComputerPartsRule.DrawAt(sums, 1), sums.CoolerCPerWatt);
         into.Add(("PhobosComputing_TotalWork".Translate(), sums.WorkPerHour.ToString("0")));
         into.Add(("PhobosComputing_TotalWide".Translate(), "x" + sums.WideMultiplier.ToString("0.#")));
         if (Chassis(machine.parent.def) is { minds: > 0 }) into.Add(("PhobosComputing_TotalMind".Translate(), sums.HasMind ? "x" + sums.MindMultiplier.ToString("0.#") : "-"));
         into.Add(("PhobosComputing_TotalMemory".Translate(), "PhobosComputing_Gigabytes".Translate(sums.MemoryGb.ToString("0").Named("GB"))));
         into.Add(("PhobosComputing_TotalStorage".Translate(), StorageSize(sums.StorageGb)));
         into.Add(("PhobosComputing_TotalDraw".Translate(), "PhobosComputing_DrawBusyIdle".Translate(wall.ToString("0").Named("BUSY"), idle.ToString("0").Named("IDLE"))));
-        into.Add(("PhobosComputing_TotalSupply".Translate(), sums.SupplyWatts > 0 ? "PhobosFramework_MachineWatts".Translate(sums.SupplyWatts.ToString("0").Named("WATTS")).Resolve() : "-"));
-        into.Add(("PhobosComputing_TotalHeat".Translate(), MachineHeatRule.HeatPerSecond(MachineHeatRule.WallWatts(ComputerPartsRule.DrawAt(sums, 1), sums.SupplyEfficiency), heat.HeatPerWatt).ToString("0.0")));
-        into.Add(("PhobosComputing_TotalPartC".Translate(), sums.CoolerCPerWatt > 0 ? ((float)partC).ToStringTemperature("F0") : "-"));
-        if (sums.Fault != ComputerFault.None)
-        {
-            into.Add(("PhobosComputing_TotalFault".Translate(), sums.Fault switch
-            {
-                ComputerFault.NoSupply => "PhobosComputing_FaultNoSupply".Translate().Resolve(),
-                ComputerFault.NoCooler => "PhobosComputing_FaultNoCooler".Translate().Resolve(),
-                ComputerFault.NoProcessor => "PhobosComputing_FaultNoProcessor".Translate().Resolve(),
-                _ => "PhobosComputing_FaultSupplyTooSmall".Translate().Resolve(),
-            }));
-        }
+        into.Add(("PhobosComputing_TotalHeat".Translate(), MachineHeatRule.HeatPerSecond(MachineHeatRule.WallWatts(ComputerPartsRule.DrawAt(sums, 1), sums.SupplyEfficiency), heatPerWatt).ToString("0.0")));
     }
 }

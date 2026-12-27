@@ -61,6 +61,12 @@ public static class KitGallery
         new("timelanes", "PhobosKit_PieceTimeLanes", KitGalleryBoards.LanesHeight, KitGalleryBoards.Lanes),
         new("countdown", "PhobosKit_PieceCountdown", KitGalleryBoards.CountdownHeight, KitGalleryBoards.Countdown),
         new("edgepanel", "PhobosKit_PieceEdgePanel", KitGalleryBoards.EdgeHeight, KitGalleryBoards.Edge),
+        // One machine's screen (Framework 0.910.0), first its parts window and its tab; their samples are in KitGalleryMachines.
+        new("dials", "PhobosKit_PieceDials", KitGalleryMachines.DialsHeight, KitGalleryMachines.Dials),
+        new("slots", "PhobosKit_PieceSlots", KitGalleryMachines.SlotsHeight, KitGalleryMachines.Slots),
+        new("stage", "PhobosKit_PieceStage", KitGalleryMachines.StageHeight, KitGalleryMachines.Stage),
+        new("banner", "PhobosKit_PieceBanner", KitGalleryMachines.BannersHeight, KitGalleryMachines.Banners),
+        new("trace", "PhobosKit_PieceTrace", KitGalleryMachines.TraceHeight, KitGalleryMachines.Trace),
     };
 
     /// <summary>Every piece, in the gallery's order.</summary>
@@ -86,6 +92,7 @@ public static class KitGallery
         {
             (KitColours.Quiet, "PhobosKit_ColourQuiet"), (KitColours.Dim, "PhobosKit_ColourDim"), (KitColours.Good, "PhobosKit_ColourGood"),
             (KitColours.Caution, "PhobosKit_ColourCaution"), (KitColours.Bad, "PhobosKit_ColourBad"),
+            (KitColours.Planned, "PhobosKit_ColourPlanned"),
         };
         float wide = rect.width / swatches.Length;
         for (int i = 0; i < swatches.Length; i++)

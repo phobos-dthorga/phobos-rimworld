@@ -26,12 +26,18 @@ public static class KitRows
 
     /// <summary>A section's heading across the width at <paramref name="y"/>: its icon, its label and, at the right, a count in a badge. Returns
     /// the y below it. Room is left at the right of the bar for <paramref name="rightReserve"/> pixels of the caller's own (a button).</summary>
-    public static float SectionBar(float y, float width, Texture2D? icon, string label, string? count = null, float rightReserve = 0f)
+    public static float SectionBar(float y, float width, Texture2D? icon, string label, string? count = null, float rightReserve = 0f) =>
+        SectionBar(new Rect(0f, y, width, SectionHeight), icon, label, count, rightReserve);
+
+    /// <summary>The same anywhere on the screen, for headings side by side (Framework 0.910.0): the bar fills the top of <paramref name="at"/>, at its
+    /// own height. Promised from Framework 0.910.0.</summary>
+    public static float SectionBar(Rect at, Texture2D? icon, string label, string? count = null, float rightReserve = 0f)
     {
-        var rect = new Rect(0f, y, width, SectionHeight);
+        float y = at.y, width = at.width;
+        var rect = new Rect(at.x, y, width, SectionHeight);
         Widgets.DrawBoxSolid(rect, SectionFill);
-        Widgets.DrawBoxSolid(new Rect(0f, rect.yMax - 1f, width, 1f), SectionRule);
-        float x = 6f;
+        Widgets.DrawBoxSolid(new Rect(at.x, rect.yMax - 1f, width, 1f), SectionRule);
+        float x = at.x + 6f;
         if (icon != null)
         {
             GUI.DrawTexture(new Rect(x, y + (SectionHeight - IconSize) / 2f, IconSize, IconSize), icon, ScaleMode.ScaleToFit);
@@ -43,7 +49,7 @@ public static class KitRows
             using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleCenter))
             {
                 badge = Text.CalcSize(count).x + 12f;
-                var box = new Rect(width - badge - 4f, y + (SectionHeight - PillHeight) / 2f, badge, PillHeight);
+                var box = new Rect(rect.xMax - badge - 4f, y + (SectionHeight - PillHeight) / 2f, badge, PillHeight);
                 Widgets.DrawBoxSolid(box, BadgeFill);
                 Widgets.Label(box, count);
             }
@@ -52,17 +58,17 @@ public static class KitRows
         {
             // Framework 0.689.1: a label too long for the bar is cut to fit, its whole text a tooltip; it used to wrap onto a second line
             // the bar has no room for, and lose its first.
-            var at = new Rect(x, y, width - x - badge - rightReserve - 10f, SectionHeight);
-            string shown = Bold(label, at.width, out bool cut);
-            Widgets.Label(at, shown);
-            if (cut) TooltipHandler.TipRegion(at, label);
+            var words = new Rect(x, y, rect.xMax - x - badge - rightReserve - 10f, SectionHeight);
+            string shown = Bold(label, words.width, out bool cut);
+            Widgets.Label(words, shown);
+            if (cut) TooltipHandler.TipRegion(words, label);
         }
         return rect.yMax + 4f;
     }
 
     /// <summary><paramref name="label"/> in bold, cut short with an ellipsis where it is wider than <paramref name="room"/> in the font set
     /// now. Measured bold, as bold text is wider than the game's own cutting allows for.</summary>
-    static string Bold(string label, float room, out bool cut)
+    internal static string Bold(string label, float room, out bool cut)
     {
         // Measured once per label, width and font, not every frame; a cache, never saved, emptied when it grows past BoldCacheMost.
         var key = (label, Mathf.Round(room), Text.Font);
@@ -214,15 +220,48 @@ public static class KitRows
     public static bool Switch(Rect rect, string label, bool on, string? tip = null) => Toggle(rect, label, on, tip) || (on && Widgets.ButtonInvisible(rect));
 
     /// <summary>A figure in a small dark tile, its label in tiny capitals above it (Framework 0.394.0): the link sheet's margin, distance and
-    /// the like.</summary>
+    /// the like. Each is one line (Framework 0.910.0: a long one used to wrap over the other): one too long for the tile is cut, and the tile's
+    /// tooltip then starts with both in full.</summary>
     public static void Tile(Rect rect, string label, string value, Color valueColour, string? tip = null)
     {
         Widgets.DrawBoxSolid(rect, TileFill);
+        float room = rect.width - 10f;
+        bool cut;
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, TileLabel))
-            Widgets.Label(new Rect(rect.x + 6f, rect.y + 2f, rect.width - 10f, 16f), label.ToUpperInvariant());
-        using (new TextBlock(GameFont.Small, TextAnchor.LowerLeft, valueColour))
-            Widgets.Label(new Rect(rect.x + 6f, rect.y, rect.width - 10f, rect.height - 2f), ("<b>" + value + "</b>").Truncate(rect.width - 10f));
-        if (tip != null) TooltipHandler.TipRegion(rect, tip);
+        {
+            string capitals = label.ToUpperInvariant(), shown = capitals.Truncate(room);
+            cut = shown.Length != capitals.Length;
+            Widgets.Label(new Rect(rect.x + 6f, rect.y + 2f, room, 16f), shown);
+        }
+        if (value.Length > 0)
+        {
+            using (new TextBlock(GameFont.Small, TextAnchor.LowerLeft, valueColour))
+            {
+                string shown = Bold(value, room, out bool valueCut);
+                Widgets.Label(new Rect(rect.x + 6f, rect.y, room, rect.height - 2f), shown);
+                cut |= valueCut;
+            }
+        }
+        if (cut) TooltipHandler.TipRegion(rect, label + ": " + value + (tip == null ? "" : "\n\n" + tip));
+        else if (tip != null) TooltipHandler.TipRegion(rect, tip);
+    }
+
+    /// <summary>
+    /// A figure tile that shows what its figure would become (Framework 0.910.0): "250 → 500" in the planned colour where both fit, else the new
+    /// one alone. The tooltip says both. Promised from Framework 0.910.0.
+    /// </summary>
+    public static void Tile(Rect rect, string label, string value, string next, Color valueColour, string? tip = null)
+    {
+        if (next == value)
+        {
+            Tile(rect, label, value, valueColour, tip);
+            return;
+        }
+        string both = "PhobosKit_TileNext".Translate(value.Named("NOW"), next.Named("NEXT")).Resolve();
+        bool fits;
+        using (new TextBlock(GameFont.Small)) fits = Text.CalcSize("<b>" + both + "</b>").x <= rect.width - 10f;
+        Tile(rect, label, fits ? both : "PhobosKit_TileNextAlone".Translate(next.Named("NEXT")).Resolve(), KitColours.Planned, both + (tip == null ? "" : "\n\n" + tip));
+        Edge(rect, KitColours.Planned);
     }
 
     /// <summary>A framed plaque, as a certificate hangs: a double frame in <paramref name="frame"/>, an icon and a label in <paramref name="ink"/>.</summary>

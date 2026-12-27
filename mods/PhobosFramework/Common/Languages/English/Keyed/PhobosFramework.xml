@@ -300,6 +300,17 @@
   <PhobosFramework_MachineTab>Machine</PhobosFramework_MachineTab>
   <PhobosFramework_MachineNothingShown>Nothing to read here.</PhobosFramework_MachineNothingShown>
   <PhobosFramework_MachineParts>Parts</PhobosFramework_MachineParts>
+  <!-- Framework 0.910.0: how the machine stands, at the top of its tab. -->
+  <PhobosFramework_MachineInOrder>In working order.</PhobosFramework_MachineInOrder>
+  <PhobosFramework_MachineSlowed>Working at {SPEED} of its full speed.</PhobosFramework_MachineSlowed>
+  <PhobosFramework_MachineSwitchedOff>Switched off.</PhobosFramework_MachineSwitchedOff>
+  <PhobosFramework_MachineNoPower>No power reaches it.</PhobosFramework_MachineNoPower>
+  <PhobosFramework_MachineLogAgo>{TIME} ago</PhobosFramework_MachineLogAgo>
+  <PhobosFramework_DialNoFigure>none</PhobosFramework_DialNoFigure>
+  <PhobosFramework_MachinePartWorn>{WEAR} worn</PhobosFramework_MachinePartWorn>
+  <PhobosFramework_MachinePartsMostWorn>most worn: {WEAR}</PhobosFramework_MachinePartsMostWorn>
+  <PhobosFramework_MachinePartsNotWhole>{COUNT} worn down, worst gives {WORKING}</PhobosFramework_MachinePartsNotWhole>
+  <PhobosFramework_MachinePartGives>giving {WORKING}</PhobosFramework_MachinePartGives>
   <PhobosFramework_MachinePartsOpen>Change parts</PhobosFramework_MachinePartsOpen>
   <PhobosFramework_MachinePartsEmpty>No parts fitted.</PhobosFramework_MachinePartsEmpty>
   <PhobosFramework_MachinePartWear>{WEAR} worn, giving {WORKING}</PhobosFramework_MachinePartWear>
@@ -312,9 +323,21 @@
   <PhobosFramework_MachinePartTakeOut>Take out</PhobosFramework_MachinePartTakeOut>
   <PhobosFramework_MachinePartCancel>Cancel</PhobosFramework_MachinePartCancel>
   <PhobosFramework_MachinePartFree>Free slot</PhobosFramework_MachinePartFree>
-  <PhobosFramework_MachinePartOrdered>Waiting for a builder</PhobosFramework_MachinePartOrdered>
-  <PhobosFramework_MachinePartBrought>Brought, being fitted</PhobosFramework_MachinePartBrought>
-  <PhobosFramework_MachinePartGoingOut>Being taken out</PhobosFramework_MachinePartGoingOut>
+  <PhobosFramework_MachinePartOrdered>ordered</PhobosFramework_MachinePartOrdered>
+  <PhobosFramework_MachinePartBrought>being fitted</PhobosFramework_MachinePartBrought>
+  <PhobosFramework_MachinePartGoingOut>coming out</PhobosFramework_MachinePartGoingOut>
+  <PhobosFramework_MachinePartKeep>Keep</PhobosFramework_MachinePartKeep>
+  <PhobosFramework_MachinePartFreeHow>Click to see what fits</PhobosFramework_MachinePartFreeHow>
+  <PhobosFramework_MachinePartFreeTip>Takes a {ROLE}. Click to show only the parts in your stores that go here, and again to show them all.</PhobosFramework_MachinePartFreeTip>
+  <PhobosFramework_MachineSlotsFilled>{FILLED} of {SLOTS} slots filled</PhobosFramework_MachineSlotsFilled>
+  <PhobosFramework_MachinePartsAsIs>At work, as it stands now</PhobosFramework_MachinePartsAsIs>
+  <PhobosFramework_MachinePartsOnceDone>At work, once builders finish what is ordered: {COUNT}</PhobosFramework_MachinePartsOnceDone>
+  <PhobosFramework_MachinePartsWith>At work, with this fitted too: {PART}</PhobosFramework_MachinePartsWith>
+  <PhobosFramework_MachinePartsWithout>At work, with this taken out: {PART}</PhobosFramework_MachinePartsWithout>
+  <PhobosFramework_MachinePartsShowing>Showing only: {ROLE}</PhobosFramework_MachinePartsShowing>
+  <PhobosFramework_MachinePartsShowAll>Show all</PhobosFramework_MachinePartsShowAll>
+  <PhobosFramework_MachinePartsStoreNone>No {ROLE} lies where colonists can take it. Make one at a bench, or buy one, and it shows here.</PhobosFramework_MachinePartsStoreNone>
+  <PhobosFramework_MachinePartsStoreOthers>The parts in your stores are for other machines. Make some at a bench, or buy them, and they show here.</PhobosFramework_MachinePartsStoreOthers>
   <PhobosFramework_MachinePartsNone>This machine takes no parts.</PhobosFramework_MachinePartsNone>
   <PhobosFramework_MachinePartNotOne>This machine has no place for {PART}.</PhobosFramework_MachinePartNotOne>
   <PhobosFramework_MachineLogFitted>Fitted: {PART}.</PhobosFramework_MachineLogFitted>

@@ -4,6 +4,40 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.910.0] - 2026-12-27 - Draft
+
+A machine's tab and its parts window, drawn afresh (docs/development/ui-kit-2026-12-06.md, "One machine's screen"), after the owner's pictures of 27 Dec
+2026 ("I want this to look flash!"). The figures and the words are agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **Point at a part in the parts window and see what it would do.** The dials and figures show, in blue, what fitting it would change. Pointing at Take
+  out shows what the machine would lose.
+- **Click a free slot to see only the parts that fit it.** Click it again, or Show all, for the whole list.
+- **A computer says at a glance whether its parts will do**: whether it would start, what is missing, and dials for its supply's load and its heat.
+
+### Changed
+
+- **The parts window is drawn afresh.** The machine stands large at the top as it will be once your orders are done. Each slot shows its part's picture,
+  what it gives and how much life it has left, and a free slot shows the shape of what goes there.
+- **The Machine tab opens with how the machine stands**: its picture, one sentence, and up to four dials. Parts of a kind share a line, with how worn the
+  worst of them is.
+- **Graphs in the Machine tab show small changes too.** A figure in watts or degrees is drawn against its own last two days, no longer as a flat line.
+
+### Fixed
+
+- **Taking out one of several like parts marks only that one as going out**, the most worn. Before, every part of its kind was marked.
+- **Words in the parts window no longer run under a button or into each other**, and a name too long for its place shows whole when you point at it.
+
+### For modders
+
+- **New UI kit pieces for one machine's screen**: KitDials, KitSlots, KitStage, KitBanner, KitTrace and KitEase, with KitText.Cut, KitLamps.Names, a tile's
+  Next, and the colour KitColours.Planned. The kit's gallery shows each; the UI kit page says how to use them. They are on trial until the first
+  public release.
+- **A parts kit may say more of its machine**: IMachinePartKit has Verdict, Checks and Dials, each with a default, so a kit of yours still works as it is.
+  A MachineSystemWorker may give Dials for the top of the Machine tab.
+- **Three game-free rules**: DialRule, BayPackRule and TraceRule.
+
 ## [0.909.0] - 2026-12-27 - Draft
 
 When a place on the world map is of no use to its town, for D'thorga Industry: slice wi-s4.6 (docs/development/world-industry-slice-4.md, piece 6). The
