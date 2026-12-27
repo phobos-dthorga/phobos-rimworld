@@ -1,11 +1,10 @@
 # D'thorga Companion: seven things that built up (23 Dec 2026)
 
-**Status (27 Dec 2026):** `cg-s1` to `cg-s6` are built: Look again, the panel, IDs and links, copies and packing, Settings in play, Ask a session changes things
-(D'thorga Companion 0.217.0 to 0.221.0 and 0.225.0; phobos-modkit 1.335.0, 1.336.0 and 1.340.0). Visual Studio's own list of screen
-notes (`cg-s6.4`) comes with that add-on's next version. `cg-s8` and `cg-s9` have the owner's go (23 Dec 2026, by card: "Everything,
-in order", read as their go by the agent [A]) and are
-being finished the same day (D'thorga Companion 0.226.0, phobos-modkit 1.341.0); `cg-s7` (editing
-values) is a sketch with no go. The three small cards were answered on 27 Dec 2026 ([the answers](#three-more-answers-27-dec-2026)).
+**Status (27 Dec 2026):** every slice with a go is built: `cg-s1` to `cg-s6`, `cg-s8` and `cg-s9` (D'thorga Companion 0.217.0 to
+0.221.0, 0.225.0 and 0.226.0; phobos-modkit 1.335.0, 1.336.0, 1.340.0 and 1.341.0). `cg-s7` (editing values) is a sketch with no
+go. Visual Studio's own list of screen notes (`cg-s6.4`) comes with that add-on's next version. The Linux ways of `cg-s8` follow
+their documentation and have run on no Linux disk. Three cards about what was built wait on the Decisions page: `cg-next-editor`, `cg-small-strength`
+and `cg-may-change-tell`. The three small cards were answered on 27 Dec 2026 ([the answers](#three-more-answers-27-dec-2026)).
 Rows CG1 to CG42, list `config/designs/cg.json`. This record is updated by each
 session that builds a piece.
 
@@ -457,8 +456,8 @@ Companion, the same evening)
   would be orphaned. `safe-copies plan` first, and the owner is told the set and its size (shared `rules/safe-copies.md`).
 - **CG27. Secrets.** Settings can hold keys and passwords. A value whose name looks like one is hidden until pressed, never part
   of what Ask a session or Ask the AI sends, and never in a screen note's picture. The settings report is offered to AI
-  programs with those values hidden [O] (card `cg-settings-to-ai`); that is `cg-s9` (CG40 to CG42), and until it is built the
-  reports server leaves the report out.
+  programs with those values hidden [O] (card `cg-settings-to-ai`); that is `cg-s9` (CG40 to CG42), built in
+  phobos-modkit 1.341.0 behind a flag of its own.
 - **CG28. One file put back (kit)**: from a dated copy, as a preview first, then `--apply`; refused while the game runs; the file
   it replaces is kept and can be put back in turn; agents never apply it.
 - **CG29. The tab.** Sub-tabs **Values**, **What changed**, **Left behind** [A]. One list of every mod with filters: ours, other
@@ -504,6 +503,10 @@ The owner's card answer (23 Dec 2026): "Caches and the newest save copies", and 
   - **Nothing is lost if it fails**: a file the file system could not shrink reads as before. The tool reports what it did
     and how much room it took back, measured, never guessed.
   - **The room a place takes is read from the disk**, not from the files' lengths, so Safe copies and Clean up show both.
+- **As built (kit 1.341.0)** [A]: only files over 1 MB; each file is judged by itself, and one that would keep more than three quarters
+  of its size is left plain; the first run is the owner's press in Companion, and the daily run then spends at most ten minutes. The
+  tools ask Windows directly, by the same call `compact` makes, and refuse a file open for writing. Decompiled code is left out (card
+  `cg-small-files`).
 - **CG39. Linux: by file system** [O asked; the ways below are A, from each project's own documentation, read on 23 Dec 2026].
   **Not run on any Linux disk**: this PC is Windows, so the build checks it on made-up files and a first real run is whoever
   next has one. The tool finds a place's file system with `findmnt -no FSTYPE -T PATH`

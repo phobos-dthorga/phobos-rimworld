@@ -1,4 +1,80 @@
 {
  "schemaVersion": 1,
- "decisions": []
+ "decisions": [
+  {
+   "id": "cg-next-editor",
+   "question": "In D'thorga Companion, the AI can now write a whole new text for you to compare with your own, on Publish's Workshop page. Which text should get that next?",
+   "options": [
+    {
+     "id": "cards",
+     "label": "A mod's picture cards",
+     "detail": "The words on the pictures of a Workshop page, edited beside the page's text on Publish"
+    },
+    {
+     "id": "changelog",
+     "label": "A changelog entry",
+     "detail": "It would need an editor first: Changes only shows entries today"
+    },
+    {
+     "id": "none",
+     "label": "None for now",
+     "detail": "See how you like it on the Workshop page before it goes anywhere else"
+    }
+   ],
+   "lean": "none",
+   "why": "You have not used it yet, and what you find on the first page will shape the next",
+   "from": "docs/development/companion-seven-things.md",
+   "asked": "2026-12-27"
+  },
+  {
+   "id": "cg-small-strength",
+   "question": "Large files kept small on the disk can be squeezed harder. Your save copies and the tools' indexes are about 15 GB. Which way should they be kept?",
+   "options": [
+    {
+     "id": "quick",
+     "label": "The quick way",
+     "detail": "As built. In the measuring of 24 Dec 2026 a save took 5.5 times less room, in about 2 seconds"
+    },
+    {
+     "id": "hard",
+     "label": "The hard way",
+     "detail": "The same save took 7.5 times less room, in about 9 seconds. Better for files that are seldom written again"
+    },
+    {
+     "id": "both",
+     "label": "Hard for saves, quick for indexes",
+     "detail": "Save copies stay as they are once made; indexes are written again and again"
+    }
+   ],
+   "lean": "quick",
+   "why": "Files written again lose it and are done again each night, so the quick way costs least; the hard one would free roughly 1 GB more",
+   "from": "docs/development/companion-seven-things.md",
+   "asked": "2026-12-27"
+  },
+  {
+   "id": "cg-may-change-tell",
+   "question": "A note of yours marked 'a session may change these files' lets a session change them without asking. Should it tell you before it starts?",
+   "options": [
+    {
+     "id": "after",
+     "label": "Only afterwards",
+     "detail": "As written in the shared rules: it changes the files the note names, then says what it changed and in which version"
+    },
+    {
+     "id": "before",
+     "label": "One line before, without waiting",
+     "detail": "It says 'I am changing these files for your note' and carries on"
+    },
+    {
+     "id": "ask",
+     "label": "Ask me first after all",
+     "detail": "The mark then only tells the session which files you mean"
+    }
+   ],
+   "lean": "after",
+   "why": "You ticked it so as not to be asked, and the note keeps the answer",
+   "from": "docs/development/companion-seven-things.md",
+   "asked": "2026-12-27"
+  }
+ ]
 }

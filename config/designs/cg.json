@@ -317,6 +317,7 @@
         {
           "id": "cg-s6.1",
           "name": "The kit: the Workshop page write refuses a text changed since the editor began, and a screen note carries a may-change mark with the files it covers, shown by list, show and brief",
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.340.0"}],
           "rows": ["CG32", "CG35"],
           "touches": [
             {"repository": "phobos-modkit", "path": "python/phobos_modkit/steam/publish/editor.py"},
@@ -363,6 +364,7 @@
         {
           "id": "cg-s6.4",
           "name": "The kit and the shared rules, after cg-s6.1: a note with the owner's may-change mark may be acted on for the files it names, in the agent's wording for the owner to revise; the editor add-ons list such notes with Start in Claude Code",
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.340.0"}],
           "rows": ["CG35", "CG36"],
           "touches": [
             {"repository": "phobos-modkit", "path": "rules/every-session.md"},
@@ -421,6 +423,7 @@
         {
           "id": "cg-s8.1",
           "name": "The kit: a place of large files (save copies and the indexes, never the many small decompiled files: card cg-small-files) is kept small by its file system's own compression where cg-s5.7's figures say it is worth it, by Windows' way on NTFS and by each Linux file system's own way, saying in words where there is none; the nightly run packs again what was rewritten; never a game's folder, a Workshop folder or a synced drive",
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.341.0"}],
           "rows": ["CG21", "CG38", "CG39"],
           "touches": [
             {"repository": "phobos-modkit", "path": "python/phobos_modkit/file_compression.py"},
@@ -459,6 +462,7 @@
         {
           "id": "cg-s9.1",
           "name": "The kit: the reports server offers the settings report only when started with its own flag, a marked value is never sent, and on this route only true or false, a number or one short plain word is shown",
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.341.0"}],
           "rows": ["CG27", "CG40", "CG41"],
           "touches": [
             {"repository": "phobos-modkit", "path": "python/phobos_modkit/mcp.py"},

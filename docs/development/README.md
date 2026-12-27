@@ -285,7 +285,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Design progress](design-progress.md) (18 Dec 2026): each record's slices, designed to seen in play, and how a list is kept. Built. Living.
 - [Tests that accept themselves](accepting-tests.md) (23 Dec 2026): by proof, or seen often with no fault; TA1 to TA9. Built, but the rest of ta-s6.
 - [D'thorga Companion's own speed](companion-speed.md) (22 Dec 2026): SP1-SP30. Slices 1 to 5 built; the start (sp-s6) waits for a go.
-- [D'thorga Companion: seven things that built up](companion-seven-things.md) (23 Dec 2026): CG1-CG42. cg-s1 to cg-s5 built; cg-s6, cg-s8, cg-s9 next.
+- [D'thorga Companion: seven things that built up](companion-seven-things.md) (23 Dec 2026): CG1-CG42. Built, but for the cg-s7 sketch.
 - [RimWorld modding reference](rimworld-modding-reference.md) (18 Oct 2026): versions, About.xml, load folders, Ludeon's EULA. Reference.
 - [Mod installs](mod-installs.md) (18 Nov 2026): updates, going back, backups, builds and textures; Companion's Mods page.
 - [Finding: patch XML kept in memory](patch-xml-kept-alive-2026-11-21.md) (21 Nov 2026): 453 MB held via VEF's settings code. Found; nothing changed.
