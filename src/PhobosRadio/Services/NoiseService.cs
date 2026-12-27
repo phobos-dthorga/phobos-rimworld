@@ -24,10 +24,17 @@ public sealed class NoiseService
         /// <summary>What kind of noise it is (Radio 0.115.0): kept for the noise blanker and the bands (rows MN4 and MN5).</summary>
         public readonly NoiseKind Kind;
         /// <summary>The loudest machine in it (Radio 0.158.0, row MN12), to say who is to blame.</summary>
-        public readonly Building? Loudest;
+        public readonly Thing? Loudest;
+        /// <summary>One that is not a building's (Radio 0.564.0, <see cref="CarriedNoise"/>): not heard by a radio on the very cell it is made at, as that is its
+        /// own vehicle's.</summary>
+        public readonly bool Carried;
+        /// <summary>On the move, and so left out of the coverage picture, which would otherwise be painted again all the way it goes.</summary>
+        public readonly bool Moving;
 
-        public Source(in NoisePoint point, int radiusCells, Building? loudest)
+        public Source(in NoisePoint point, int radiusCells, Thing? loudest, bool carried = false, bool moving = false)
         {
+            Carried = carried;
+            Moving = moving;
             X = point.X;
             Z = point.Z;
             MilliwattsAt1m = point.Milliwatts;
@@ -40,6 +47,7 @@ public sealed class NoiseService
         public double At(IntVec3 cell, float metresPerCell, float fadeStartFraction)
         {
             double x = X - cell.x, z = Z - cell.z;
+            if (Carried && x == 0 && z == 0) return 0;
             return NoiseFloor.ReachingMilliwatts(MilliwattsAt1m, x * x + z * z, metresPerCell, RadiusCells, fadeStartFraction);
         }
     }
@@ -97,6 +105,8 @@ public sealed class NoiseService
     private readonly Dictionary<(int, int, NoiseKind), NoiseMerge> mergeWork = new();
     /// <summary>The machines counted, by their number in <see cref="points"/>.</summary>
     private readonly List<Building> counted = new();
+    /// <summary>Running engines and the like, as the last snapshot was told of them (Radio 0.564.0).</summary>
+    private readonly List<CarriedNoise> carried = new();
     private readonly List<Jam> jams = new();
     private readonly List<Phobos.Framework.Emitters.Emitter> collected = new();
     private float fadeStartFraction = 1f;
@@ -196,9 +206,31 @@ public sealed class NoiseService
                                   + MachineNoise.Step(level, machines.signatureStepDb) * 7 + (int)point.Kind);
         }
         counted.Clear();
+        signature = SnapshotCarried(map, machines, depth, signature);
         int jamSignature = SnapshotJammers(map, 17);
         JamSignature = unchecked(jamSignature * 31 + jams.Count);
-        Signature = unchecked((signature * 31 + jamSignature) * 31 + sources.Count * 7 + jams.Count);
+        Signature = unchecked((signature * 31 + jamSignature) * 31 + merged.Count * 7 + jams.Count);
+    }
+
+    /// <summary>
+    /// What makes noise and is no building (Radio 0.564.0, row EW25): each a source of its own, never merged, as it moves about. One standing still
+    /// changes the picture's signature; one on the move does not. Cost: what each registered source costs, and one more source for each.
+    /// </summary>
+    private int SnapshotCarried(Map map, RadioMachineNoiseDef machines, NoiseGuessDepth depth, int signature)
+    {
+        carried.Clear();
+        if (!MachineNoise.Allows(depth, NoiseLayer.Function)) return signature;
+        CarriedNoises.Collect(map, carried);
+        foreach (CarriedNoise one in carried)
+        {
+            int radius = MachineNoise.RadiusCells(one.DbmAt1m, machines.reachFloorDbm, RadioMod.Settings.metresPerCell, machines.radiusLeastCells, machines.radiusMostCells);
+            // One hidden in the fog is heard and not named: its noise says that something is there, and not what.
+            Thing? named = one.Source is { Spawned: true } source && !source.Position.Fogged(map) ? source : null;
+            sources.Add(new Source(new NoisePoint(one.Cell.x, one.Cell.z, Decibels.ToMilliwatts(one.DbmAt1m), radius, one.Kind), radius, named, carried: true, one.Moving));
+            if (!one.Moving) signature = unchecked(signature * 31 + Gen.HashCombineInt(one.Cell.x, one.Cell.z));
+        }
+        carried.Clear();
+        return signature;
     }
 
     /// <summary>One machine into the snapshot, when its layer counts and it is making noise now.</summary>
@@ -294,13 +326,15 @@ public sealed class NoiseService
     /// faded to nothing towards its radius (<see cref="NoiseFloor.ReachingMilliwatts"/>), power-summed by kind, so each band can shift each kind by its
     /// slope and a blanker can cut the clicks alone (<see cref="LocalNoise.HeardDbm"/>). One pass over the merged sources whatever the
     /// band: a source's reach is the same on every band, only its loudness shifts (a simplification, for the cost). Jammers are not in it:
-    /// they are asked for by band, <see cref="JammingDbm"/>. Allocates nothing.
+    /// they are asked for by band, <see cref="JammingDbm"/>. Allocates nothing. For a picture, and so without what is on the move unless
+    /// <paramref name="withMoving"/> says so (Radio 0.564.0): what stands at a cell asks <see cref="LocalNoiseAtAntenna"/>.
     /// </summary>
-    public LocalNoise LocalNoiseAt(IntVec3 cell, float metresPerCell)
+    public LocalNoise LocalNoiseAt(IntVec3 cell, float metresPerCell, bool withMoving = false)
     {
         var noise = LocalNoise.None;
         foreach (var source in sources)
         {
+            if (source.Moving && !withMoving) continue;
             double milliwatts = source.At(cell, metresPerCell, fadeStartFraction);
             if (milliwatts > 0) noise = noise.Plus(source.Kind, milliwatts);
         }
@@ -321,7 +355,7 @@ public sealed class NoiseService
             antennaScale = metresPerCell;
         }
         if (atAntenna.TryGetValue(cell, out LocalNoise held)) return held;
-        return atAntenna[cell] = LocalNoiseAt(cell, metresPerCell);
+        return atAntenna[cell] = LocalNoiseAt(cell, metresPerCell, withMoving: true);
     }
 
     /// <summary>
@@ -330,12 +364,12 @@ public sealed class NoiseService
     /// is far louder than a console on HF and not on 2 m, and one a noise canceller has silenced is no longer to blame. Null where nothing reaches.
     /// Asked for one place at a time, by what the player reads.
     /// </summary>
-    public (Building Machine, double Share)? LoudestAt(IntVec3 cell, float metresPerCell, double mhz, in NoiseCuts cuts = default)
+    public (Thing Machine, double Share)? LoudestAt(IntVec3 cell, float metresPerCell, double mhz, in NoiseCuts cuts = default)
     {
         NoiseSlopes slopes = Slopes;
         double hash = slopes.Weight(NoiseKind.SteadyHash, mhz, cuts), clicks = slopes.Weight(NoiseKind.Clicks, mhz, cuts),
             whistles = slopes.Weight(NoiseKind.Whistles, mhz, cuts);
-        Building? machine = null, nextMachine = null;
+        Thing? machine = null, nextMachine = null;
         double most = 0, next = 0, total = 0;
         foreach (var source in sources)
         {
@@ -353,7 +387,7 @@ public sealed class NoiseService
     }
 
     /// <summary>The machines that lift the noise at a cell the most, the loudest first, each with its merged source's share of all of it (Radio 0.193.0, a telescope's quiet hours).</summary>
-    public void LoudestFew(IntVec3 cell, float metresPerCell, double mhz, int most, List<(Building Machine, double Share)> into)
+    public void LoudestFew(IntVec3 cell, float metresPerCell, double mhz, int most, List<(Thing Machine, double Share)> into)
     {
         into.Clear();
         NoiseSlopes slopes = Slopes;

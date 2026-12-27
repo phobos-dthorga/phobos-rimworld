@@ -644,7 +644,7 @@ public sealed class RadioNet : MapComponent
     public double NoiseAt(IntVec3 cell)
     {
         EnsureFresh();
-        return noise.LocalNoiseDbm(cell, RadioMod.Settings.metresPerCell);
+        return noise.LocalNoiseAtAntenna(cell, RadioMod.Settings.metresPerCell).TotalDbm;
     }
 
     /// <summary>

@@ -45,8 +45,7 @@ public static class VlfWhistlers
     }
 
     /// <summary>Whether a map's weather now makes lightning: its events include the game's flash or strike.</summary>
-    static bool Stormy(Map map) => map.weatherManager.curWeather?.eventMakers?.Any(static maker =>
-        maker.eventClass != null && (typeof(WeatherEvent_LightningFlash).IsAssignableFrom(maker.eventClass))) == true;
+    static bool Stormy(Map map) => Phobos.Framework.Space.LaunchWeather.HasLightning(map.weatherManager.curWeather);
 
     static Thing? ReceiverAt(Map map) => RadioNet.For(map).Stations.FirstOrDefault(VlfListeners.Hears)?.parent;
 

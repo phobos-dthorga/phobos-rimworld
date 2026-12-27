@@ -35,6 +35,10 @@ public class RadioMachineNoiseDef : Def
     /// <summary>A worn machine arcs (Radio 0.158.0, row MN11): louder below this share of its hit points, by up to so many dB at none. Authored.</summary>
     public float wornBelowShare = 0.5f;
     public float wornMostDb = 12f;
+    /// <summary>A running petrol engine in a vehicle (Radio 0.564.0, row EW25), in dBm at one metre at the reference frequency: its sparks are clicks. A
+    /// diesel, a turbine and an electric motor have no ignition, and make none. Authored: our petrol generator's level, about 6 dB under the EU's limit
+    /// of 1972 for vehicles, as this project converts it.</summary>
+    public float ignitionDbm = -80f;
     /// <summary>Sources of one kind within a square this many cells across are summed as one (row MN6); under 2 merges nothing.</summary>
     public int mergeBlockCells = 8;
     /// <summary>A level change smaller than this does not redraw the noise picture.</summary>
@@ -120,6 +124,9 @@ public class MachineNoiseRule
     public float mostWatts;
     /// <summary>When it is only standing by.</summary>
     public NoiseRest rest = NoiseRest.Never;
+    /// <summary>Its own gear is shielded, up to the power its Def gives (Radio 0.564.0): only what it uses beyond that is heard, as an amplifier
+    /// fitted to a dish.</summary>
+    public bool ownPowerShielded;
     /// <summary>Holds only if the machine also has this comp.</summary>
     public Type? with;
     /// <summary>Holds only if the machine lacks this comp.</summary>

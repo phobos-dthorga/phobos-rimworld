@@ -8,6 +8,7 @@
 
 - **Put HF antennas far from machines.** Noise is far worse on HF than on VHF ([cures](radio.md#noise-and-how-to-cure-it)).
 - **Bands open and shut with the hour, the season and the sun.** Look at the **HF bands** tab before you blame the antenna.
+- **A thunderstorm drowns the low bands** until it has moved off ([storms](#thunderstorms)).
 - **A wire antenna needs its whole length clear**, and turns as you place it.
 - **An HF antenna carries one call at a time.** A second is worth having if your colonists like contests.
 - **In a vehicle, a set with no antenna does nothing.**
@@ -24,6 +25,16 @@
 - **Roughly, with 100 W and a beam**: a town 500 to 3,000 km away most of the day; 4,000 to 8,000 km only at good hours, and better when the sun is busy. [Morse](#morse) reaches much further than speech.
 - **A rare station's letter or a DX expedition's**: a colonist calls it from their **Radio calls** or by right-clicking the HF station
   ([how](radio-log.md#how-to-work-a-rare-station)).
+
+## Thunderstorms
+
+**Lightning crackles on every HF band, worst on the low ones.** 160 m and 80 m are lost under a storm. On 15 m and 10 m a strong signal may still get through.
+
+- **Go up in frequency, or wait.** It fades over about 7 hours as the storm moves off.
+- **With a barometer or a thermometer screen, you hear it coming**: the static grows for hours before, and the radio log says about how long you have. It hears storms the forecast missed.
+- **Places within about 290 km hear it too**, so a town near your storm may not hear you.
+- **A noise blanker does not help.** VHF, UHF and microwave hear none of it.
+- Select an HF antenna to see how much noisier its band is. Setting: **Thunderstorms crackle on HF**, on.
 
 ## Which antenna
 

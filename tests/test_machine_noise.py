@@ -203,6 +203,14 @@ class ColonyReport(unittest.TestCase):
         self.assertEqual(payload['machines'], [])
         self.assertEqual(payload['ears'], [{'name': 'Dish', 'x': 1, 'z': 2, 'mhz': 440.0, 'extraDb': 3.0, 'shield': 10.0}])
 
+    def test_a_dish_with_shielded_gear_makes_no_noise_by_its_own_power(self):
+        # Radio 0.564.0: only an amplifier on top of it does, and a save holds no live watts.
+        types = noise.Types({**BASES, 'Phobos.Radio.CompMicrowaveDish': 'Verse.ThingComp', 'Phobos.Radio.CompProperties_MicrowaveDish': 'Verse.CompProperties'})
+        node = thing('PhobosRadio_MicrowaveDish', power('CompPowerTrader', 80) + '<li Class="Phobos.Radio.CompProperties_MicrowaveDish"/>', 'PhobosRadio_Architect')
+        self.machines['PhobosRadio_MicrowaveDish'] = noise.classify(node, types, noise.load_rules(), Counter())
+        self.assertTrue(self.machines['PhobosRadio_MicrowaveDish']['shielded'])
+        self.assertEqual(self.handed(('PhobosRadio_MicrowaveDish', 1, ''))[0]['machines'], [])
+
     def test_the_players_settings_leave_layers_out(self):
         things = (('Bench', 1, ''), ('SunLamp', 1, ''), ('Gadget', 1, ''), ('Desk', 1, ''))
         self.assertEqual([m['name'] for m in self.handed(*things, depth='NamedOnly')[0]['machines']], ['SunLamp', 'Desk'])

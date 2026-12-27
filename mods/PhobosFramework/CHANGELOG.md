@@ -4,6 +4,16 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.914.0] - 2026-12-27 - Draft
+
+How far off a thunderstorm is, for D'thorga Signals and Society's static on HF: slice mn-s3 and slice mn-s4 (docs/development/radio-machine-noise.md). No setting is added,
+removed or given a new default.
+
+### For modders
+
+- **LaunchWeather.HoursFromLightning**: how many hours a map's thunderstorm is from it, whether it has gone by or a weather station holds it to come; 0 while it storms or a flashstorm stands.
+- **MapComponent_PhobosForecast.LightningBegins**: when the first held weather with lightning begins.
+
 ## [0.913.2] - 2026-12-27 - Draft
 
 A small fix to the Machine tab, seen in a drawing of it. The words are agent-authored. No setting is added, removed or given a new default.

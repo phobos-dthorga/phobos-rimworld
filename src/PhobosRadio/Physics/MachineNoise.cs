@@ -244,6 +244,9 @@ public static class MachineNoise
         return Math.Min(perWattDbm + 10.0 * Math.Log10(watts), capDbm);
     }
 
+    /// <summary>The watts heard of a machine whose own gear is shielded up to so many (Radio 0.564.0): what it uses beyond them, and none under.</summary>
+    public static double HeardWatts(double watts, double shieldedWatts) => shieldedWatts > 0 ? Math.Max(watts - shieldedWatts, 0.0) : watts;
+
     /// <summary>
     /// A machine's noise at one metre as it is now (Radio 0.158.0; here, game-free, since 0.563.1, so <c>scripts/machine-noise.py colony</c> runs the
     /// very sum the game does): its own level (<paramref name="fixedDbm"/>, NaN for none) or one from its watts, a machine standing by at

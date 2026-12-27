@@ -501,6 +501,8 @@ public static class VehicleHfStartup
     static VehicleHfStartup()
     {
         EndNeeds.Register(VehicleHf.EngineNoiseDb);
+        // Radio 0.564.0 (EW25): a running petrol engine's sparks, for every radio round it.
+        CarriedNoises.Register(IgnitionNoise.Collect);
         // Radio 0.95.0: the set's own modem and clock answer the digital rules; people aboard an aircraft in flight read its kept reach.
         RadioDigital.RegisterEnds(VehicleHf.DigitalOf);
         // Radio 0.137.0: and its Morse key answers for a call to another faction.
@@ -528,7 +530,14 @@ public class CompPhobosVehicleHf : ThingComp
 {
     public override string? CompInspectStringExtra()
     {
-        if (parent is not VehiclePawn vehicle || !vehicle.Spawned || vehicle.Faction != Faction.OfPlayer || VehicleHf.SetOf(vehicle) is not { } set) return null;
+        if (parent is not VehiclePawn vehicle || !vehicle.Spawned || vehicle.Faction != Faction.OfPlayer) return null;
+        string? set = SetLine(vehicle), sparks = IgnitionNoise.InspectLine(vehicle);
+        return set == null ? sparks : sparks == null ? set : set + "\n" + sparks;
+    }
+
+    static string? SetLine(VehiclePawn vehicle)
+    {
+        if (VehicleHf.SetOf(vehicle) is not { } set) return null;
         NamedArgument named = set.label.Named("SET");
         switch (VehicleHf.WhyNot(vehicle))
         {

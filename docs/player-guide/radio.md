@@ -134,7 +134,7 @@ nothing yet.
 <!-- Filled from the files by `python scripts/doc-tables.py --write`: the Cost column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | What you hear | Who makes it | What cures it | Fits | Cost |
 | --- | --- | --- | --- | --- |
-| **Clicks** | Engines, motors, thermostats, radars | **Noise blanker**: almost silenced | Every station | 5 steel, 1 component |
+| **Clicks** | Generators' and petrol vehicles' engines, motors, thermostats, radars | **Noise blanker**: almost silenced | Every station | 5 steel, 1 component |
 | **Whistles** | Computers, consoles, screens | **Notch filter**: 15 dB quieter. The terminal does this by itself | Desk, HF station | 5 steel, 1 component |
 | **A steady hiss** | Solar panels, lamps, generators | Only distance | | |
 | **One loud neighbour** | Any kind | **Noise canceller**: that one machine 20 dB quieter | Every station | 10 steel, 3 components |
@@ -142,11 +142,13 @@ nothing yet.
 <!-- end generated -->
 
 - **Before you buy a noise canceller, read the antenna's pane.** *Mostly from* a machine: it will help greatly. *Loudest of many*: it will hardly help.
-- **Machines at rest are nearly silent**: workbenches with nobody at them, doors, turrets with no target. **Antennas, dishes and telescopes make no noise themselves.**
+- **Machines at rest are nearly silent**: workbenches with nobody at them, doors, turrets with no target. **Antennas, dishes and telescopes make no noise themselves**; a troposcatter set's amplifier or a laser on a dish does.
+- **A petrol vehicle clicks while its engine runs**, yours or a raider's: the light ones, such as the Dirtbike. Diesels, turbines and electrics are silent. Park it away from the mast.
 - **Repair worn machines.** Below half its hit points a machine arcs, and can be heard four times as far.
 - **The worst neighbours** are spark gaps (Tesla coils, high-voltage fishing gear), railguns, shield generators and sun lamps.
 - **Noise is far worse on HF.** Put HF antennas well away from everything.
 - **Settings**: **Which machines make radio noise**, **Radio terminals make radio noise** and **Gentler machine noise on HF**.
+- **On HF, a thunderstorm is louder than any machine**: [storms](radio-hf.md#thunderstorms).
 
 ## Making it reach further
 

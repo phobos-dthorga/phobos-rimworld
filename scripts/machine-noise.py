@@ -208,7 +208,8 @@ def classify(node, types, rules, unknown, unseen=None):
     number = next((n for n, rule in enumerate(rules['function']) if matches(rule, comp_classes, thing_class, group, types, row['def'], watts)), None) if machine else None
     if number is not None:
         rule = rules['function'][number]
-        guess = {'layer': 'function', 'kind': rule['kind'], 'why': rule['why'], 'rule': number, 'rest': rule.get('rest')}
+        guess = {'layer': 'function', 'kind': rule['kind'], 'why': rule['why'], 'rule': number, 'rest': rule.get('rest'),
+                 'shielded': rule.get('ownPowerShielded', False)}
     elif machine and group in rules['groups']:
         guess = {'layer': 'group', 'kind': rules['groups'][group]['kind'], 'why': rules['groups'][group]['why']}
     if tag is None:
@@ -227,6 +228,8 @@ def load_rules(rules_file=RULES, tags_file=OUR_TAGS):
         rule = {key: li.findtext(key).strip() for key in ('comp', 'thingClass', 'with', 'without', 'group', 'rest') if li.find(key) is not None}
         if li.find('things') is not None:
             rule['things'] = [name.text.strip() for name in li.find('things')]
+        if (li.findtext('ownPowerShielded') or '').strip().lower() == 'true':
+            rule['ownPowerShielded'] = True
         if li.find('mostWatts') is not None:
             rule['mostWatts'] = float(li.findtext('mostWatts'))
         function.append({**rule, 'kind': KINDS.get(li.findtext('kind'), li.findtext('kind')), 'why': li.findtext('why')})

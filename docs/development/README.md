@@ -221,7 +221,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Radio stations](radio-stations.md) (24 Nov 2026): the radio desk, a radio terminal and amplifier, and upgrades. Partly built.
 - [Radio ties with other mods' things](radio-ties-with-other-mods.md) (27 Nov 2026): radio-like things in the game and mod list, RT1 to RT18. RT9 built.
 - [Electronic warfare](electronic-warfare.md) (27 Nov 2026): jamming as radio noise for every aircraft and vehicle, EW1 to EW25. Slices 1 to 4 built.
-- [Every machine is radio noise](radio-machine-noise.md) (30 Nov 2026): four layers of machine noise, most parts built; the colony assessed again 27 Dec 2026.
+- [Every machine is radio noise](radio-machine-noise.md) (30 Nov 2026): machine, engine and storm noise on the radio; most parts built.
 - [The over-the-horizon radar](radio-over-the-horizon.md) (4 Dec 2026): two far sites that see 17 to 100 tiles off; OH1 to OH16. Slices 1 to 4 built.
 - [World lines](world-lines.md) (22 Dec 2026): one kit for all that is laid across the world map; WL1 to WL29. Slices 1 to 5 and 8 built.
 - [Radar and air defence](radar-and-air-defence.md) (28 Nov 2026): radar, our own SAM sites, countermeasures, RD1 to RD36. Slices 1 to 4 built.

@@ -60,6 +60,8 @@ flowchart LR
 | Walls and roofs (on a map) | `ObstructionService.Walk` | `LinkBudgetService.Evaluate` | Built |
 | Thermal noise | −174 dBm + 10 log B + noise figure | `src/PhobosRadio/Physics/NoiseFloor.cs` (`ThermalDbm`) | Built |
 | Machine noise | Quoted in 12.5 kHz, scaled by bandwidth, power-summed | `NoiseFloor.TotalDbm`, [machine noise](../radio-machine-noise.md) | Built |
+| A running petrol engine | −80 dBm at 1 m (12.5 kHz, 146 MHz), clicks; not to its own cell | `Services/CarriedNoises.cs`, `src/PhobosRadio.Vehicles/IgnitionNoise.cs` | Built |
+| The HF sky's noise | VOACAP's for the tile, season and hour, power-summed with thunderstorm static: −65.7 dBm at 50 km on 10 MHz, −37 dB a decade, −20 log d, gone by 290 km | `HfService.NoiseDbm`, `Physics/StormStaticRule.cs`, `Services/HfStorms.cs` ([its design](../radio-machine-noise.md#thunderstorms-on-hf)) | Built |
 | Jamming | Power-summed into the floor | `NoiseFloor.WithJammingDbm` | Built |
 | Received power | Ptx + Gtx − Ltx − path − obstruction + Grx − Lrx | `src/PhobosRadio/Physics/LinkSheet.cs` (`LinkMath`) | Built |
 | Cable | Loss scales with √f; cables 8, 4.8, 2.65, 1.45 dB per 100 m | `Physics/Coax.cs`, `Feedline.xml` | Built |

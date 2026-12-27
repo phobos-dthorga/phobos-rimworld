@@ -523,6 +523,20 @@ public static class LaunchWeather
         return has;
     }
 
+    /// <summary>
+    /// How many hours a map's thunderstorm is from it (Framework 0.914.0, for its static on HF radios): 0 while it storms or a flashstorm stands over
+    /// it, more the longer ago its last weather with lightning ended, or the longer until one held by its weather station begins; infinite with none.
+    /// </summary>
+    public static double HoursFromLightning(Map map)
+    {
+        WeatherManager weather = map.weatherManager;
+        if (HasLightning(weather.curWeather) || map.gameConditionManager.ConditionIsActive(GameConditionDefOf.Flashstorm)) return 0.0;
+        double hours = MinutesSinceLightning(map) / 60.0;
+        if (Forecasts.MapComponent_PhobosForecast.For(map)?.LightningBegins is { } begins)
+            hours = Math.Min(hours, Math.Max(begins - Find.TickManager.TicksGame, 0) / (double)GenDate.TicksPerHour);
+        return hours;
+    }
+
     /// <summary>Game minutes since lightning over this map; 0 while it storms, infinite when neither this weather nor the one before had any.</summary>
     public static double MinutesSinceLightning(Map map)
     {

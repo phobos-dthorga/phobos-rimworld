@@ -22,6 +22,8 @@ public sealed class MachineNoiseProfile
     public int RadiusCells;
     /// <summary>When it is only standing by (Radio 0.158.0).</summary>
     public NoiseRest Rest;
+    /// <summary>The watts of its own that are shielded, and so not heard (Radio 0.564.0); 0 for none.</summary>
+    public float ShieldedWatts;
     /// <summary>Its hit points when sound, or 0 where its Def does not settle them (made of one stuff or another).</summary>
     public float SoundHitPoints;
     public NoiseWhen When = NoiseWhen.PowerOn;
@@ -53,7 +55,7 @@ public sealed class MachineNoiseProfile
 
     /// <summary>Its level at one metre now, for the watts it uses or makes: standing by or at work, sound or worn. −∞ for none.</summary>
     public double LevelNow(Building building, float watts, bool atRest, RadioMachineNoiseDef rules) =>
-        MachineNoise.LevelNow(FixedDbm, PerWattDbm, CapDbm, watts, atRest, rules.restShare, WornDb(building, rules));
+        MachineNoise.LevelNow(FixedDbm, PerWattDbm, CapDbm, MachineNoise.HeardWatts(watts, ShieldedWatts), atRest, rules.restShare, WornDb(building, rules));
 }
 
 /// <summary>
@@ -122,6 +124,7 @@ public static class MachineNoiseProfiles
         {
             Guess(profile, NoiseLayer.Function, rule.kind, rule.why, rules);
             profile.Rest = rule.rest;
+            if (rule.ownPowerShielded) profile.ShieldedWatts = WattsOf(def);
         }
         else if (machine && group != null && GroupRule(group, rules) is { } byGroup)
             Guess(profile, NoiseLayer.Group, byGroup.kind, byGroup.why, rules);
@@ -210,6 +213,7 @@ public static class MachineNoiseProfiles
         if (profile.Computer && !RadioMod.Settings.terminalNoise) return null;
         string kind = ("PhobosRadio_MachineNoiseKind" + profile.Kind).Translate();
         RadioMachineNoiseDef rules = RadioMachineNoiseDef.Current;
+        if (profile.ShieldedWatts > 0 && MachineNoise.HeardWatts(WattsOf(building.PowerComp, rules), profile.ShieldedWatts) <= 0) return null;
         if (RadioMod.Settings.displayMode == DisplayMode.Plain)
         {
             string plain = "PhobosRadio_MachineNoisePlain".Translate(kind.Named("KIND"), profile.Why.Named("WHY"));

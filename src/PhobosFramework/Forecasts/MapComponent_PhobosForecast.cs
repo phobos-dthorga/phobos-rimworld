@@ -74,6 +74,20 @@ public sealed class MapComponent_PhobosForecast : MapComponent
         if (last.Map == map) last = default;
     }
 
+    /// <summary>
+    /// When the first weather held here with lightning in it begins, in game ticks, or null with none held (Framework 0.914.0). It is the game's own
+    /// coming weather, whatever the station made of it, so an HF radio hears a storm that the forecast missed.
+    /// </summary>
+    public int? LightningBegins
+    {
+        get
+        {
+            for (int i = 0; i < held.Count; i++)
+                if (Space.LaunchWeather.HasLightning(DefDatabase<WeatherDef>.GetNamedSilentFail(held[i].id))) return held[i].begins;
+            return null;
+        }
+    }
+
     /// <summary>All the station sees of the weathers to come, right and wrong.</summary>
     public List<HeldSky> SeenAhead => view.All(held);
     /// <summary>Which way the hours given for the next change lean: anything that tells nothing.</summary>

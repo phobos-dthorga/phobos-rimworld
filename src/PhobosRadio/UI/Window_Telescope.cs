@@ -34,7 +34,7 @@ public partial class Window_Telescope : KitPanel
 
     // The dials of the screen drawn last, for the keys.
     int dial, dials, nudge;
-    readonly List<(Building Machine, double Share)> loudest = new();
+    readonly List<(Thing Machine, double Share)> loudest = new();
     int loudestAt = -9999;
     float movedAt;
     Vector2 scroll;

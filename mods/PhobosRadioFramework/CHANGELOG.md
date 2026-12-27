@@ -5,6 +5,37 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.564.0] - 2026-12-27 - Draft
+
+What the radio noise assessment left open, each on the owner's card: slice mn-s1, slice mn-s2, slice mn-s3 and slice mn-s4 (docs/development/radio-machine-noise.md,
+"Ignition, storms and the dish"). The figures and the words are agent-authored. **A setting is added: Thunderstorms crackle on HF, on by default** (under data links,
+and in the setup wizard). Needs D'thorga Framework 0.914.0.
+
+### Added
+
+- **Thunderstorms crackle on HF.** A storm fills the HF bands with static, worst on 160 m and 80 m, and fades over about 7 hours as it moves off. Go up in frequency, or
+  wait. Places within about 290 km hear it too. VHF, UHF and microwave hear none of it, and a noise blanker does not help.
+- **With a barometer or a thermometer screen, you hear a storm coming.** The static grows for hours before it arrives, even when the forecast missed it, and the radio log says
+  about how far off it is.
+- **An HF antenna, the link sheet and a weak link's reason say when a storm is to blame.**
+- **A petrol vehicle clicks on nearby radios while its engine runs**, yours, a visitor's or a raider's. Diesels, turbines and electric vehicles are silent. A noise blanker cuts
+  it, and its line says so when you select the vehicle.
+
+### Changed
+
+- **A microwave dish no longer makes noise by its own electronics**, so it can stand beside an antenna that listens. The amplifier of a troposcatter set, or a laser, is
+  still heard.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
+### For modders
+
+- **ownPowerShielded** on a machine noise rule: only the power a machine uses beyond its Def's own is heard.
+- **CarriedNoises.Register**: radio noise from something that is no building, asked for once a noise snapshot.
+- **ignitionDbm** in the machine noise rules Def: a running petrol engine's level.
+
 ## [0.563.1] - 2026-12-27 - Draft
 
 The radio noise assessment of 27 Dec 2026 (docs/development/radio-machine-noise.md, "The assessment of 27 Dec 2026"): machines the rules judged wrongly.

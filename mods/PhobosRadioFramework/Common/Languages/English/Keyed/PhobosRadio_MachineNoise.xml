@@ -25,6 +25,11 @@
   <PhobosRadio_MachineNoiseLayerStray>guessed from its power</PhobosRadio_MachineNoiseLayerStray>
   <PhobosRadio_MachineNoiseStrayWhy>unknown electronics</PhobosRadio_MachineNoiseStrayWhy>
 
+  <PhobosRadio_StormLine>Thunderstorm static: {BAND} is {LIFT} dB noisier than usual. Go up in frequency, or wait.</PhobosRadio_StormLine>
+  <PhobosRadio_LogStormComing>Static is building on {BAND} at {PLACE}: a thunderstorm is about {TIME} off.</PhobosRadio_LogStormComing>
+  <PhobosRadio_LogStormHere>Thunderstorm static fills the low HF bands at {PLACE}. The higher bands hear less of it.</PhobosRadio_LogStormHere>
+  <PhobosRadio_IgnitionPlain>Radio noise: clicks from its engine's ignition while it runs.</PhobosRadio_IgnitionPlain>
+  <PhobosRadio_IgnitionLevel>Radio noise: clicks from its engine's ignition, {DBM} dBm at 1 m.</PhobosRadio_IgnitionLevel>
   <PhobosRadio_MachineNoisePlain>Radio noise: {KIND} from {WHY} while it runs.</PhobosRadio_MachineNoisePlain>
   <PhobosRadio_MachineNoiseLevel>Radio noise: {KIND} from {WHY}, {DBM} dBm at 1 m ({LAYER}).</PhobosRadio_MachineNoiseLevel>
   <PhobosRadio_MachineNoiseStandby>Radio noise: {KIND} from {WHY}, {DBM} dBm at 1 m standing by; {MORE} dB louder at work ({LAYER}).</PhobosRadio_MachineNoiseStandby>

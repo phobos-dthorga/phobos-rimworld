@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "mn",
+    "title": "Machine noise, ignition and storms on the radio",
+    "records": [
+      "docs/development/radio-machine-noise.md"
+    ],
+    "since": {
+      "PhobosRadioFramework": "0.564.0",
+      "PhobosFramework": "0.914.0"
+    }
+  },
+  "slices": [
+    {
+      "id": "mn-s1",
+      "name": "A microwave dish's own gear is shielded; an amplifier or a laser on it is heard",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-27",
+        "words": "Shielded, but its amplifier isn't"
+      },
+      "rows": [
+        "MN13"
+      ],
+      "built": [
+        {
+          "mod": "D'thorga Signals and Society",
+          "version": "0.564.0"
+        }
+      ],
+      "tests": [
+        "3182"
+      ],
+      "touches": [
+        "mods/PhobosRadioFramework/Common/Defs/Radio/MachineNoise.xml",
+        "src/PhobosRadio/Services/MachineNoiseProfiles.cs",
+        "record: docs/development/radio-machine-noise.md"
+      ]
+    },
+    {
+      "id": "mn-s2",
+      "name": "A running petrol engine in a vehicle clicks, whoever's it is",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-27",
+        "words": "Yes, everyone's petrol engines"
+      },
+      "rows": [],
+      "built": [
+        {
+          "mod": "D'thorga Signals and Society",
+          "version": "0.564.0"
+        }
+      ],
+      "tests": [
+        "3183"
+      ],
+      "touches": [
+        "src/PhobosRadio/Services/NoiseService.cs",
+        "src/PhobosRadio.Vehicles/IgnitionNoise.cs",
+        "record: docs/development/radio-machine-noise.md"
+      ]
+    },
+    {
+      "id": "mn-s3",
+      "name": "A thunderstorm's static on HF, during it and as it moves off",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-27",
+        "words": "Also before, with a weather station"
+      },
+      "rows": [
+        "MN14"
+      ],
+      "built": [
+        {
+          "mod": "D'thorga Signals and Society",
+          "version": "0.564.0"
+        },
+        {
+          "mod": "D'thorga Framework",
+          "version": "0.914.0"
+        }
+      ],
+      "tests": [
+        "3184"
+      ],
+      "touches": [
+        "src/PhobosRadio/Services/HfService.cs",
+        "src/PhobosRadio/Services/HfStorms.cs",
+        "src/PhobosFramework/Space/SpaceLaunch.cs",
+        "record: docs/development/radio-machine-noise.md"
+      ]
+    },
+    {
+      "id": "mn-s4",
+      "name": "The same static before a storm arrives, where a weather station holds the weather to come",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-27",
+        "words": "Also before, with a weather station"
+      },
+      "after": [
+        "mn-s3"
+      ],
+      "rows": [
+        "MN15"
+      ],
+      "built": [
+        {
+          "mod": "D'thorga Signals and Society",
+          "version": "0.564.0"
+        },
+        {
+          "mod": "D'thorga Framework",
+          "version": "0.914.0"
+        }
+      ],
+      "tests": [
+        "3185"
+      ],
+      "touches": [
+        "src/PhobosRadio/Services/HfStorms.cs",
+        "src/PhobosFramework/Forecasts/MapComponent_PhobosForecast.cs",
+        "record: docs/development/radio-machine-noise.md"
+      ]
+    },
+    {
+      "id": "mn-s5",
+      "name": "A suppression kit for a petrol engine",
+      "state": "sketch",
+      "rows": [
+        "MN16"
+      ]
+    },
+    {
+      "id": "mn-s6",
+      "name": "Storms in the waterfall and the receiver's sound",
+      "state": "sketch",
+      "rows": [
+        "MN17"
+      ]
+    }
+  ]
+}

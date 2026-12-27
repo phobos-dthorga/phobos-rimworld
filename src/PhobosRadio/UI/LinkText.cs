@@ -50,6 +50,7 @@ public static class LinkText
     {
         if (link.JammingLimits) return "PhobosRadio_ReasonJamming".Translate();
         var limiting = link.Budget.Limiting;
+        if (StormDrowns(link)) return "PhobosRadio_ReasonStorm".Translate();
         var noiseAtReceiver = link.Budget.ReverseLimits ? link.LocalNoiseAtADbm : link.LocalNoiseAtBDbm;
         var thermal = NoiseFloor.ThermalDbm(link.Mode.bandwidthHz, link.Budget.ReverseLimits ? link.NoiseFigureADb : link.NoiseFigureBDb);
         if (!double.IsNegativeInfinity(noiseAtReceiver) && limiting.Inputs.NoiseFloorDbm - thermal > 6.0)
@@ -64,6 +65,23 @@ public static class LinkText
             LinkDirection.KeyReceiveFeed => "PhobosRadio_ReasonReceiveFeed".Translate(),
             _ => "PhobosRadio_ReasonPath".Translate(),
         };
+    }
+
+    /// <summary>Whether a thunderstorm's static is most of what the limiting receiver hears on HF (Radio 0.564.0).</summary>
+    private static bool StormDrowns(LinkEvaluation link)
+    {
+        if (link.Band.path != BandPath.Hf) return false;
+        RadioEndpoint end = link.Budget.ReverseLimits ? link.A : link.B;
+        double machines = link.Budget.ReverseLimits ? link.LocalNoiseAtADbm : link.LocalNoiseAtBDbm;
+        return HfStorms.StaticDbm(link.Band, TileOf(end), NoiseFloor.ReferenceBandwidthHz) is var storm && storm > machines && HfStorms.LiftDb(link.Band, TileOf(end)) > 6.0;
+    }
+
+    private static RimWorld.Planet.PlanetTile TileOf(RadioEndpoint end) => Phobos.Framework.WorldMap.WorldPlaces.TileOf(end.Thing);
+
+    private static void AppendStorm(StringBuilder sb, RadioEndpoint end, BandDef band)
+    {
+        if (band.path != BandPath.Hf || HfStorms.StaticDbm(band, TileOf(end), NoiseFloor.ReferenceBandwidthHz) is var storm && double.IsNegativeInfinity(storm)) return;
+        sb.AppendLine("PhobosRadio_SheetStorm".Translate(end.AntennaLabel.Named("ANTENNA"), storm.ToString("0.0").Named("NOISE")));
     }
 
     /// <summary>Operator depth: band, SNR, margin and which direction limits.</summary>
@@ -90,6 +108,8 @@ public static class LinkText
             AppendNoise(sb, link.A, link.Band, link.LocalNoiseAtADbm);
             AppendNoise(sb, link.B, link.Band, link.LocalNoiseAtBDbm);
         }
+        AppendStorm(sb, link.A, link.Band);
+        AppendStorm(sb, link.B, link.Band);
         // Radio 0.45.0 (EW1): jamming is already in each direction's floor above; this line says how much of it is jamming.
         if (!double.IsNegativeInfinity(link.JammingAtADbm) || !double.IsNegativeInfinity(link.JammingAtBDbm))
         {
@@ -101,7 +121,7 @@ public static class LinkText
 
     /// <summary>The machine that makes the most of the noise an end hears on a band, after its own gear (Radio 0.158.0, 0.164.0), or null for one away
     /// from any map or in quiet.</summary>
-    private static (Building Machine, double Share)? LoudestNear(RadioEndpoint end, BandDef band) =>
+    private static (Thing Machine, double Share)? LoudestNear(RadioEndpoint end, BandDef band) =>
         end.Thing.MapHeld is { } map ? RadioNet.For(map).Noise.LoudestAt(end.Cell, RadioMod.Settings.metresPerCell, band.centreMHz, end.NoiseCuts) : null;
 
     private static void AppendNoise(StringBuilder sb, RadioEndpoint end, BandDef band, double noiseDbm)

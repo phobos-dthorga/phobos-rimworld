@@ -36,6 +36,8 @@
     <restShare>0.05</restShare>
     <wornBelowShare>0.5</wornBelowShare>
     <wornMostDb>12</wornMostDb>
+    <!-- A vehicle's petrol engine while it runs, at one metre (Radio 0.564.0, EW25). Authored. -->
+    <ignitionDbm>-80</ignitionDbm>
     <mergeBlockCells>8</mergeBlockCells>
     <signatureStepDb>3</signatureStepDb>
     <function>
@@ -68,6 +70,9 @@
            radars, whose pulses go out through the antenna itself. -->
       <li><comp>Phobos.Radio.CompTelescope</comp><kind>Quiet</kind><why>its gear is shielded</why></li>
       <li><comp>Phobos.Radio.CompAntenna</comp><kind>Quiet</kind><why>its gear is shielded</why></li>
+      <!-- Radio 0.564.0 (MN13, the owner's card of 27 Dec 2026): a microwave dish listens too, so its own gear is shielded; the amplifier of a
+           troposcatter set, or a laser, is power on top of it, and is heard. -->
+      <li><comp>Phobos.Radio.CompMicrowaveDish</comp><kind>SteadyHash</kind><ownPowerShielded>true</ownPowerShielded><why>the power supply of its amplifier</why></li>
       <li><comp>RimWorld.CompPowerPlantSolar</comp><kind>SteadyHash</kind><why>an inverter</why></li>
       <li><comp>RimWorld.CompPowerPlantWind</comp><kind>SteadyHash</kind><why>a generator and an inverter</why></li>
       <li><comp>RimWorld.CompPowerPlantWater</comp><kind>SteadyHash</kind><why>a generator and an inverter</why></li>

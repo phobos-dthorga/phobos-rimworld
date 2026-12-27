@@ -181,6 +181,11 @@ public class RadioSettings : ModSettings
     /// rain", with a switch). Low risk (a link slows or drops for a few hours, and the window says so beforehand), so on.
     /// </summary>
     public bool rainFadesMicrowave = true;
+    /// <summary>
+    /// Whether thunderstorms crackle on HF (Radio 0.564.0; docs/development/radio-machine-noise.md, the owner's card of 27 Dec 2026: "A setting, on by default"). Low
+    /// risk: the low bands drop out for some hours, and come back by themselves.
+    /// </summary>
+    public bool thunderstormsCrackleOnHf = true;
     /// <summary>Whether strangers write to the colony (Radio 0.196.0): offers, newsletters and chain letters, most of them nonsense. Silver is lost only if the player sends it.</summary>
     public bool strangersWrite = true;
     /// <summary>Enemies who hear a report of the colony's in plain writing may act on it (Radio 0.197.0, ML27). Off at first, the owner's card.</summary>
@@ -532,6 +537,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref personaCoresGoRogue, "personaCoresGoRogue");
         Scribe_Values.Look(ref dataSpeed, "dataSpeed", Physics.DataSpeedChoice.Shannon);
         Scribe_Values.Look(ref rainFadesMicrowave, "rainFadesMicrowave", true);
+        Scribe_Values.Look(ref thunderstormsCrackleOnHf, "thunderstormsCrackleOnHf", true);
         Scribe_Values.Look(ref strangersWrite, "strangersWrite", true);
         Scribe_Values.Look(ref enemiesReadMail, "enemiesReadMail");
         Scribe_Values.Look(ref falseLetters, "falseLetters");
@@ -731,6 +737,8 @@ public class RadioMod : SettingsBookMod
             () => Settings.mailBusy, x => Settings.mailBusy = x, defaults.mailBusy, (Physics.MailBusy[])System.Enum.GetValues(typeof(Physics.MailBusy)), x => ("PhobosRadio_MailBusy" + x).Translate());
         Tick("radio.rainFadesMicrowave", "PhobosRadio_SettingRainFadesMicrowave", () => Settings.rainFadesMicrowave, x => Settings.rainFadesMicrowave = x,
             defaults.rainFadesMicrowave);
+        Tick("radio.thunderstormsCrackleOnHf", "PhobosRadio_SettingThunderstormsCrackleOnHf", () => Settings.thunderstormsCrackleOnHf,
+            x => Settings.thunderstormsCrackleOnHf = x, defaults.thunderstormsCrackleOnHf);
         Tick("radio.jointResearch", "PhobosRadio_SettingJointResearch", () => Settings.jointResearch, x => Settings.jointResearch = x, defaults.jointResearch);
         Tick("radio.jointGoingQuiet", "PhobosRadio_SettingJointGoingQuiet", () => Settings.jointGoingQuiet, x => Settings.jointGoingQuiet = x, defaults.jointGoingQuiet);
         Tick("radio.studyCopiedSchematics", "PhobosRadio_SettingStudyCopiedSchematics", () => Settings.studyCopiedSchematics, x => Settings.studyCopiedSchematics = x,
@@ -1157,6 +1165,9 @@ public class RadioMod : SettingsBookMod
         // Radio 0.151.0: rain on microwave links.
         list.Check("PhobosRadio_SettingRainFadesMicrowave".Translate(), ref s.rainFadesMicrowave, Defaults.rainFadesMicrowave,
             "PhobosRadio_SettingRainFadesMicrowaveDesc".Translate());
+        // Radio 0.564.0: and thunderstorms on HF.
+        list.Check("PhobosRadio_SettingThunderstormsCrackleOnHf".Translate(), ref s.thunderstormsCrackleOnHf, Defaults.thunderstormsCrackleOnHf,
+            "PhobosRadio_SettingThunderstormsCrackleOnHfDesc".Translate());
         // Radio 0.471.0: copied schematics read as research work, while one of their projects is in hand; off.
         list.Check("PhobosRadio_SettingStudyCopiedSchematics".Translate(), ref s.studyCopiedSchematics, Defaults.studyCopiedSchematics,
             "PhobosRadio_SettingStudyCopiedSchematicsDesc".Translate());

@@ -46,7 +46,7 @@ CATEGORIES = (
     ('Computers, medical gear and screens', {'whys': {
         'digital electronics', 'screens and electronics', 'electronics', 'medical electronics', 'its own synthesiser', 'its computer', 'its computers',
         'its servers'}}),
-    ('Household and ship systems', {'whys': {'household electrics', 'ship systems', 'its power supply'}}),
+    ('Household and ship systems', {'whys': {'household electrics', 'ship systems', 'its power supply', 'the power supply of its amplifier'}}),
     ('Strays nothing knows', {'whys': {'unknown electronics'}}),
 )
 OTHER = 'Anything else'
@@ -206,6 +206,8 @@ def colony_input(colony, machines, facts, rules_node, fade, settings, centres):
             watts *= known['standby']
         if rest == 'Unattended' and known.get('idle'):
             watts = known['idle']
+        if machine.get('shielded'):
+            watts = 0.0   # its own power is shielded, and what a save shows of it is only that: an amplifier's watts are live, and not saved
         if machine.get('level') is None and not watts:
             continue
         per_watt, cap = levels['stray' if machine['layer'] == 'stray' else kind]

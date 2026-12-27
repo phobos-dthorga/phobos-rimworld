@@ -124,6 +124,8 @@
   <PhobosRadioMw_ScatterWeak>Past the horizon, and too little of the beam is turned down over this distance.</PhobosRadioMw_ScatterWeak>
 
   <!-- Settings -->
+  <PhobosRadio_SettingThunderstormsCrackleOnHf>Thunderstorms crackle on HF</PhobosRadio_SettingThunderstormsCrackleOnHf>
+  <PhobosRadio_SettingThunderstormsCrackleOnHfDesc>A thunderstorm fills the HF bands with static, worst on the low ones, until it has moved off some hours later. Places within about 290 km hear it too. With a barometer or a thermometer screen, the static also grows before a storm arrives. VHF, UHF and microwave hear none of it. Off, HF hears only the usual sky.</PhobosRadio_SettingThunderstormsCrackleOnHfDesc>
   <PhobosRadio_SettingRainFadesMicrowave>Rain weakens microwave links</PhobosRadio_SettingRainFadesMicrowave>
   <PhobosRadio_SettingRainFadesMicrowaveDesc>Rain over either end of a microwave link slows it, and on the higher bands can cut it until the rain stops. 6 GHz hardly notices; 24 GHz notices most. A laser head is stopped by rain, snow, fog and blown sand alike. Off, every link runs as if the air were dry and clear.</PhobosRadio_SettingRainFadesMicrowaveDesc>
   <PhobosRadio_SettingShowMicrowaveBeams>Show microwave links and data on the world map</PhobosRadio_SettingShowMicrowaveBeams>

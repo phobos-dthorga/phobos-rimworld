@@ -369,6 +369,7 @@
 
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_RadioWear</defName>
+    <version>2</version>
     <label>Should batteries and links feel the cold and the weather?</label>
     <topic>PhobosSetupTopic_Radio</topic>
     <order>110</order>
@@ -376,24 +377,26 @@
       <li>
         <key>yes</key>
         <label>Yes</label>
-        <description>A lead-acid station battery wears when drawn deep or left run down, and freezes and cracks left run down in the cold. Rain slows microwave links and can cut the higher bands.</description>
+        <description>A lead-acid station battery wears when drawn deep or left run down, and freezes and cracks left run down in the cold. Rain slows microwave links and can cut the higher bands. A thunderstorm fills the low HF bands with static until it moves off.</description>
         <styles><li>standard</li><li>harsh</li></styles>
         <recommended>true</recommended>
         <sets>
           <li><setting>radio.stationBatteriesWear</setting><value>true</value></li>
           <li><setting>radio.stationBatteriesFreeze</setting><value>true</value></li>
           <li><setting>radio.rainFadesMicrowave</setting><value>true</value></li>
+          <li><setting>radio.thunderstormsCrackleOnHf</setting><value>true</value></li>
         </sets>
       </li>
       <li>
         <key>no</key>
         <label>No</label>
-        <description>Station batteries never wear or freeze, and every link runs as if the air were dry and clear.</description>
+        <description>Station batteries never wear or freeze, and every link runs as if the air were dry and clear, with no storms.</description>
         <styles><li>gentle</li></styles>
         <sets>
           <li><setting>radio.stationBatteriesWear</setting><value>false</value></li>
           <li><setting>radio.stationBatteriesFreeze</setting><value>false</value></li>
           <li><setting>radio.rainFadesMicrowave</setting><value>false</value></li>
+          <li><setting>radio.thunderstormsCrackleOnHf</setting><value>false</value></li>
         </sets>
       </li>
     </answers>

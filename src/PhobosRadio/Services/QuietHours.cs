@@ -37,7 +37,7 @@ public static class QuietHours
     }
 
     /// <summary>What lifts the noise at a telescope the most, the loudest first, each with its share of all of it, 0 to 1.</summary>
-    public static void Loudest(Map map, IntVec3 cell, double mhz, int most, List<(Building Machine, double Share)> into) =>
+    public static void Loudest(Map map, IntVec3 cell, double mhz, int most, List<(Thing Machine, double Share)> into) =>
         RadioNet.For(map).Noise.LoudestFew(cell, RadioMod.Settings.metresPerCell, mhz, most, into);
 }
 

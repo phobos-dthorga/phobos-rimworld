@@ -6,7 +6,8 @@ and MN2, MN6, MN7 and MN8 in Radio Framework 0.115.0 (the four layers in the gam
 links hear the colony, [as built](#mn4-and-mn5-as-built-radio-01170)). **The levels were checked
 against real limits on 3 Dec 2026 and were too loud** ([the check](#the-levels-against-real-limits-checked-3-dec-2026)), and were set afresh the
 same day in 0.158.0, with MN11, MN12 and the model's faults ([as built](#the-noise-worked-out-afresh-as-built-radio-01580); rows 1064 and 1065). **The owner's
-colony was looked over again on 27 Dec 2026**, and the machines judged wrongly put right in 0.563.1 ([the assessment](#the-assessment-of-27-dec-2026-as-built-radio-05631); row 3175).
+colony was looked over again on 27 Dec 2026**, and the machines judged wrongly put right in 0.563.1 ([the assessment](#the-assessment-of-27-dec-2026-as-built-radio-05631); row 3175). **Running petrol engines,
+thunderstorms on HF and quiet microwave dishes** are built in 0.564.0 ([as built](#ignition-storms-and-the-dish-27-dec-2026-as-built-radio-05640); rows 3182 to 3185).
 MN3, MN9 and MN10 are not built. The owner asked for this record the same day, and answered its
 seven choices the same day ([the owner's choices](#the-owners-choices)).
 
@@ -499,10 +500,101 @@ game's**: `tools/NoiseReport` compiles `src/PhobosRadio/Physics`, and a machine'
 
 **What a next game would need** [A]: its own reader of machines, their power and where they stand. The program takes those as plain figures and knows nothing of RimWorld.
 
-### Left for later
+### What it left open
 
-- **Running vehicles' ignition noise** (EW25) and **thunderstorms on HF**: offered to the owner on 27 Dec 2026, each to be designed first.
-- **The large microwave dish is 60% of what the bounce array hears**, from four cells off. It is not an antenna by its comp, and its supply still counts; whether it should be quiet too is open.
+Three things, designed and built the same day: [ignition, storms and the dish](#ignition-storms-and-the-dish-27-dec-2026-as-built-radio-05640).
+
+## Ignition, storms and the dish (27 Dec 2026), as built (Radio 0.564.0)
+
+**The owner asked for all three to be designed and put as cards before building**, "checked against the other radio, vehicle and weather designs in the
+FIRST plan". The slices are in [`config/designs/mn.json`](../../config/designs/mn.json).
+
+### The owner's answers, by card [O]
+
+| The question | Chosen | Also offered |
+| --- | --- | --- |
+| Running petrol vehicles | "Yes, everyone's petrol engines" | Only our own; with a suppression kit to fit; leave vehicles silent |
+| When a storm is heard on HF | "Also before, with a weather station" | During, and as it moves off (the agent's lean); only while it storms; no storm static |
+| Turning storms off | "A setting, on by default" | A setting, off; no setting |
+| The large microwave dish | "Shielded, but its amplifier isn't" | Fully shielded; stays a noisy neighbour |
+
+### The rows
+
+| Row | What | Slice |
+| --- | --- | --- |
+| MN13 | **A microwave dish's own gear is shielded; power on top of it is heard**: a troposcatter set's 1,000 W amplifier while its link is on that band, or a laser. A function rule in XML may say `ownPowerShielded` of any machine | mn-s1, built |
+| EW25 | **A running petrol engine in a vehicle clicks**, whoever's it is ([electronic warfare](electronic-warfare.md#part-7-ordinary-noise-from-vehicles)) | mn-s2, built |
+| MN14 | **A thunderstorm's static on HF and MF**, during it and as it moves off, at home and at places within about 290 km | mn-s3, built |
+| MN15 | **The same before it arrives**, where a weather station already holds the real weather to come | mn-s4, built |
+| MN16 | A suppression kit for a petrol engine (resistor plugs, bonding straps): about 20 dB off [A]. Three of the owner's vehicles are petrol, so little to gain | mn-s5, a sketch: not chosen |
+| MN17 | Storms seen and heard: streaks across the waterfall, crashes in the receiver's sound | mn-s6, a sketch |
+
+### Ignition
+
+- **Which vehicles**: those whose drivetrain says petrol. Only `PhobosDrivetrain_LightPetrol` does, for vehicles of a mass under 120: the Dirtbike, the
+  Prowler and the Charley in the owner's game. None stands on PG10's map, so the colony sounds the same there. (EW25's "seven petrol Defs" was a count
+  of 28 Nov 2026; one Def says it today [C].)
+- **How loud**: −80 dBm at one metre at 146 MHz, our petrol generator's level [A]. The old EU limit for vehicles
+  ([Directive 72/245/EEC, Annex I](https://www.legislation.gov.uk/eudr/1972/245/annex/I/2004-12-03), 6.2.2.1) comes to about −74 dBm by this record's
+  conversion [I]; the bandwidth it is measured in was not found, so that is **unverified**.
+- **Real practice**: Green Bank Observatory lets only approved diesels near its telescopes, as a spark plug is a broadband transmitter
+  ([its policy](https://greenbankobservatory.org/spectrum/on-site-policy/)) [S, as a search summary gave it].
+- **Its own radios do not hear it this way.** They stand on its own cell, where it would drown everything, as the great dish drowned itself; and an HF
+  set on the move already pays 6 dB for its engine (`VehicleHf.EngineNoiseDb`).
+- **On the move it counts at every antenna, radio and telescope, and not in the coverage picture**, which would otherwise be painted again all the way
+  it drives. One in the fog is heard and not named.
+
+### Thunderstorms on HF
+
+**Only storms the game has** ("honest data, not dice"): each map's own weather now or last, a flashstorm, and the weather a station already holds. A tile with no
+map has VOACAP's usual sky, which has the world's storms in it on average already. **The static comes from the game's real coming weather, not from what
+the station makes of it**, so an HF set can hear a storm that the forecast missed.
+
+| Storm | 160 m | 80 m | 40 m | 20 m | 10 m |
+| --- | --- | --- | --- | --- | --- |
+| Overhead | −25 | −35 | −46 | −57 | −69 |
+| 50 km (about 1 hour off) | −39 | −49 | −60 | −71 | −83 |
+| 200 km (5 hours off) | −55 | −66 | −77 | −88 | −99 |
+| The usual sky, median | −82 | −87 | −92 | −101 | −115 |
+| The usual sky at its worst | −60 | −69 | −80 | −93 | −113 |
+
+In dBm in 12.5 kHz at an antenna of no gain. The sky's rows are read from our shipped VOACAP table, over latitudes to 60 degrees and every season and hour.
+
+- **The source**: D. M. Le Vine, [NASA TM-87788](https://ntrs.nasa.gov/citations/19870001225) (1986), Fig. 5: the received spectrum of a flash after Horner and Bradley
+  (1964), set for 50 km and falling as one over the distance. Read off the graph: −113 dB at 1 MHz, −129.5 at 10 MHz, −147 at 100 MHz, about 17 dB a decade in field, so about
+  37 a decade in received power. It says itself that measurements spread widely.
+- **Ours [A]**: half a full-size impulse a second; its average power, as VOACAP counts its own noise; overhead counted as 10 km; 40 km an hour; up to 30 dB lost to the
+  curve of the ground by 290 km, the horizon of a charge 5 km up. **The check**: a storm at 200 km comes within 6 dB of the table's worst sky on every band from
+  160 m to 20 m.
+- **A noise blanker does not help**, and VHF, UHF, microwave and VLF hear nothing new: whistlers stay VL12's.
+- **Shown**: a line on an HF antenna, the link sheet, the plain reason of a weak link, the HF bands tab's noise, and one line in the radio log as a storm comes and one when it is here.
+- **Kept apart**: the storm drill and lightning finding masts (RN21, [life on the air](radio-life-on-the-air.md)) are a danger to gear, not noise. A launch is
+  still not held for a flashstorm ([launch weather](../../src/PhobosFramework/Space/SpaceLaunch.cs)): seen here, left as it is.
+
+### The four questions, risk and cost
+
+- **Lets**: read a coming storm from the crackle, run a quiet diesel fleet, stand a microwave dish beside a listening array. **Stops**: a low-band HF call under a storm;
+  a petrol runabout idling by the mast. **Changes**: go up in frequency or wait; a barometer is worth more to an operator. **Noticed by**: every HF link end, mail, voice and
+  far places near a storm, telescopes, and raiders' vehicles give themselves away.
+- **Risk: low.** Links come back by themselves, and nothing is lost. Storms have the setting **Thunderstorms crackle on HF**, on; ignition is under **Which machines make radio
+  noise**.
+- **Cost**: ignition, one walk over the map's pawns a noise snapshot (once a second at most) and one source for each running petrol engine. Storms, four looks a game hour at
+  each map's weather and one comparison each time a band's noise is asked. The dish, one source fewer. Nothing a tick, and nothing saved.
+
+### Before and after, PG10
+
+`python scripts/machine-noise.py colony --save PG10`, in dBm in 12.5 kHz:
+
+| Listener | Before | After |
+| --- | --- | --- |
+| Bounce array | −108 | **−112** |
+| Heavy tracking beam | −110 | **−112** |
+| Great dish telescope | −108 (176 K) | **−109** (153 K) |
+| Machines making noise; merged sources | 3,314; 814 | 3,311; 812 |
+
+The other fourteen antennas did not change.
+
+**What a next game would need** [A]: its own reader of weather and of running engines. The storm's sum (`StormStaticRule`) and the noise sums know nothing of RimWorld.
 
 ## Slices the agent proposes [A]
 

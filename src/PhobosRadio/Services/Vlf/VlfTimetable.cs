@@ -131,6 +131,7 @@ public sealed class VlfTimetable : GameComponent
     {
         if (Find.TickManager.TicksGame % GenDate.TicksPerHour != 0) return;
         VlfWhistlers.Hourly();
+        HfStorms.Hourly();
         if (items.Count == 0) return;
         Send(Find.TickManager.TicksAbs);
     }

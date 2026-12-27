@@ -48,7 +48,8 @@ public class TurbineXml
     public float liftToWeightAtMaxGross = float.NaN;
 }
 
-/// <summary>What a piston engine burns, for what it sounds like (a failed start, a knock). Nothing else reads it yet.</summary>
+/// <summary>What a piston engine burns, for what it sounds like (a failed start, a knock) and, since Radio 0.564.0, for its ignition: petrol's sparks are radio noise
+/// (<c>IgnitionNoise</c>), and a diesel has none.</summary>
 public enum EngineFuel { Diesel, Petrol }
 
 public class EngineXml

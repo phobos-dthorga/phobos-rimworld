@@ -108,8 +108,19 @@ public static class HfService
     public static double YearFraction(long ticksAbs, float longitude) =>
         (RadioRulesDef.Current.hfYearStartFraction + GenDate.DayOfYear(ticksAbs, longitude) / (double)GenDate.DaysPerYear) % 1.0;
 
-    /// <summary>The atmosphere's noise in a receiver's bandwidth at this tile now, in dBm, or null without the tables or the band.</summary>
+    /// <summary>
+    /// The atmosphere's noise in a receiver's bandwidth at this tile now, in dBm, or null without the tables or the band: the usual sky's and, since Radio
+    /// 0.564.0, the static of the thunderstorms near it (<see cref="HfStorms"/>). Asked of another time (<see cref="Ahead"/>) it is the usual sky's alone.
+    /// </summary>
     public static double? NoiseDbm(BandDef band, PlanetTile tile, double bandwidthHz)
+    {
+        if (SkyNoiseDbm(band, tile, bandwidthHz) is not { } usual) return null;
+        if (aheadTicks != 0 || HfStorms.StaticDbm(band, tile, bandwidthHz) is var storm && double.IsNegativeInfinity(storm)) return usual;
+        return usual + StormStaticRule.LiftDb(usual, storm);
+    }
+
+    /// <summary>The usual sky's noise at this tile now, as VOACAP has it for the place, the season and the hour, in dBm.</summary>
+    public static double? SkyNoiseDbm(BandDef band, PlanetTile tile, double bandwidthHz)
     {
         if (Sky is not { } table || !tile.Valid || table.BandIndex(KHz(band)) is var index && index < 0) return null;
         // The orbit layer shares its tile numbers with the ground, so only the surface's are kept.

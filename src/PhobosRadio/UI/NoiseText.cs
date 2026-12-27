@@ -68,6 +68,7 @@ public static class NoiseText
     {
         (double lift, double noise) = At(antenna.Map, antenna.Position, antenna.def);
         string line = Line(lift, noise);
-        return Loudest(antenna.Map, antenna.Position, antenna.def, lift) is { } loudest ? line + " " + loudest : line;
+        if (Loudest(antenna.Map, antenna.Position, antenna.def, lift) is { } loudest) line += " " + loudest;
+        return HfStorms.Line(BandOf(antenna.def), antenna.Map.Tile) is { } storm ? line + "\n" + storm : line;
     }
 }

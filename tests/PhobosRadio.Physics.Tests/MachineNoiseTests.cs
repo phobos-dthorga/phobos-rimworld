@@ -188,6 +188,17 @@ public class MachineNoiseTests
     }
 
     [Fact]
+    public void ShieldedGearIsHeardOnlyByWhatItUsesBeyondItsOwn()
+    {
+        // A dish of 80 W whose electronics are shielded: nothing alone, and a kilowatt's worth with a kilowatt of amplifier on it (MN13).
+        Assert.Equal(0.0, MachineNoise.HeardWatts(80, 80));
+        Assert.Equal(1000.0, MachineNoise.HeardWatts(1080, 80));
+        Assert.Equal(80.0, MachineNoise.HeardWatts(80, 0));
+        Assert.True(double.IsNegativeInfinity(MachineNoise.LevelNow(double.NaN, -117, -87, MachineNoise.HeardWatts(80, 80), false, 0.05, 0)));
+        Assert.Equal(-87.0, MachineNoise.LevelNow(double.NaN, -117, -87, MachineNoise.HeardWatts(1080, 80), false, 0.05, 0), 6);
+    }
+
+    [Fact]
     public void ABlockUnderTwoCellsMergesNothing()
     {
         var points = new List<NoisePoint> { new(0, 0, 1, 5, NoiseKind.Clicks), new(0, 0, 1, 5, NoiseKind.Clicks) };
