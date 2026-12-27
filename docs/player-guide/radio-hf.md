@@ -66,6 +66,7 @@
 ### Antenna upgrades
 
 **Select an antenna and press Upgrades**: each is drawn as it will stand, with what it does for places 5, 30 and 80 tiles away.
+**See every one, with pictures, in [the catalogue](signals-upgrades.md).**
 
 <!-- generated: table hf-antenna-upgrades -->
 <!-- Filled from the files by `python scripts/doc-tables.py --write`: the Cost column. Write the rest by hand; in a filled cell, words after "; " are kept. -->

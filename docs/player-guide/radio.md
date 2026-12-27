@@ -175,6 +175,7 @@ nothing yet.
 ### Upgrades
 
 **Select a station or an antenna and press Upgrades.** Builders fit them. Select the station afterwards: the coverage shows what it bought.
+**See every one, with pictures, in [the catalogue](signals-upgrades.md).**
 
 | On | Worth fitting |
 | --- | --- |

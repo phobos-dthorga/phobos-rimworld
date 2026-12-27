@@ -284,7 +284,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [The owner's mod list](owner-mod-list.md): every mod the owner has on, with suggestions; written by `refresh-mod-list.py`. Living.
 - [A new-mods review tool](mod-review-tool.md) (7 Dec 2026): one command and a Companion page for each new batch of mods. Built (kit 1.218.0).
 - [Design progress](design-progress.md) (18 Dec 2026): each record's slices, designed to seen in play, and how a list is kept. Built. Living.
-- [The fittings catalogue](fittings-catalogue.md) (27 Dec 2026): every fitting, tune and upgrade in the guide, from the Defs; FG1-FG9. Slices 1 and 2 built.
+- [The fittings catalogue](fittings-catalogue.md) (27 Dec 2026): every fitting, tune and upgrade in the guide, from the Defs; FG1-FG9. Slices 1 to 3 built.
 - [Tests that accept themselves](accepting-tests.md) (23 Dec 2026): by proof, or seen often with no fault; TA1 to TA9. Built, but the rest of ta-s6.
 - [D'thorga Companion's own speed](companion-speed.md) (22 Dec 2026): SP1-SP30. Slices 1 to 5 built; the start (sp-s6) waits for a go.
 - [D'thorga Companion: seven things that built up](companion-seven-things.md) (23 Dec 2026): CG1-CG42. Built, but for the cg-s7 sketch.

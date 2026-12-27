@@ -138,6 +138,7 @@ the same way; each mod's README lists its own.
 | [Vehicle systems](vehicle-systems.md) | D'thorga Framework, with VF | Any mod's vehicles: the tabs, lamps, wear, services, batteries and jump-starts |
 | [Vehicle damage and repairs](vehicle-damage-and-repairs.md) | D'thorga Framework, with VF | Hits, knocked-out weapons, glass, fire, replacing parts, hulls |
 | [The vehicle workshop](vehicle-workshop.md) | D'thorga Framework, with VF | The parts bench and dyno bay, parts and kits, fittings, tunes, grades |
+| [Radio, radar and satellite upgrades](signals-upgrades.md) | D'thorga Signals and Society | Every upgrade for stations, antennas, radars, jammers and satellites, and every vehicle radio, with what it does |
 | [Fittings and tunes](fittings-and-tunes.md) | D'thorga Framework, with VF | Every fitting, tune and grade, with its picture and what it does |
 | [Vehicles on the road](vehicles-on-the-road.md) | D'thorga Framework, with VF | Grip, drivers, hills, fuel, thin air, towing and winching |
 | [Convoys and remote driving](convoys-and-remote.md) | D'thorga Framework, with VF; Signals and Society to drive by radio | Driving from a station, convoys, loops, aircraft rounds, supply runs, mechlinks |

@@ -125,7 +125,7 @@ other mods' aircraft. [Back to working vehicles](working-vehicles.md).
 | Picture | Upgrade | What it does |
 | --- | --- | --- |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Fossor_GradeControl.png" width="48" alt=""> | **Grade control** | Anyone at the levers digs at least as fast as a practised hand |
-| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Fossor_AuxiliaryHydraulics.png" width="48" alt=""> | **Auxiliary hydraulic lines** | Powered tools such as a hydraulic breaker need them to work |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Fossor_AuxiliaryHydraulics.png" height="96" alt=""> | **Auxiliary hydraulic lines** | Powered tools such as a hydraulic breaker need them to work |
 | <img src="../../mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Fittings/OilCooler.png" width="48" alt=""> | **Hydraulic oil cooler** | A breaker heats the oil hard; with this the oil stays cool in mild weather |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Bucket.png" width="48" alt=""> | **Quick coupler** | The operator changes the tool from the seat in a few minutes, taking it off the ground within reach of the arm, with no builders and no pins knocked out by hand |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/DiggingBucketHeavy.png" width="48" alt=""> | **Tool rack** | With the quick coupler the operator changes between them from the seat, and on a dig the machine takes the racked tool each job wants: a breaker for rock, a bucket to load what it broke |

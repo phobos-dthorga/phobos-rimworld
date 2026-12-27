@@ -11,7 +11,7 @@ Framework vehicle, from any mod, that has the part a fitting needs. [Back to the
 - **The upgrades of D'thorga Vehicles' own trucks, trailers and aircraft**, and its fittings for the Harrier, Su-25, A-10 and
   Prowler, are in [vehicle upgrades](vehicle-upgrades.md).
 - **D'thorga Signals and Society adds radios, antennas and jammers** for vehicles, and D'thorga Weather a weather mast. They are not
-  here: see [radio](vehicle-workshop.md#radio-with-dthorga-signals-and-society) and [the weather](weather.md#setting-it-up).
+  here: see [its own catalogue](signals-upgrades.md#vehicles-radios) and [the weather](weather.md#setting-it-up).
 
 <!-- generated: table fittings-and-tunes -->
 <!-- Made from the files by `python scripts/doc-tables.py --write`: change the thing's own files, or its group and sentence in config/doc-tables.json. -->

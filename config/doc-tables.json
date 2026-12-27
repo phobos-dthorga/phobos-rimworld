@@ -1188,6 +1188,378 @@
       }
     },
     {
+      "doc": "docs/player-guide/signals-upgrades.md",
+      "kind": "catalogue",
+      "name": "signals-upgrades",
+      "options": {
+        "game": "rimworld",
+        "folders": [
+          "mods/PhobosRadioFramework",
+          "mods/PhobosFramework"
+        ],
+        "from": [
+          "mods/PhobosRadioFramework"
+        ],
+        "with": [
+          "*"
+        ],
+        "types": [
+          "PhobosBuildingUpgradeDef",
+          "PhobosVehicleFittingDef"
+        ],
+        "heading": "Upgrade",
+        "sentence": 2,
+        "holders": "refs:buildings",
+        "lines": {
+          "PhobosRadio_UpgradeFrequencyAgility": 1,
+          "PhobosRadio_UpgradeRackHarness": 1,
+          "PhobosRadio_UpgradeVeeMastTelescopic": 1,
+          "PhobosRadio_UpgradeVeeMastLattice": 1,
+          "PhobosRadio_UpgradeLongWireMast": 1,
+          "PhobosRadio_UpgradeReflectorWires": 1,
+          "PhobosRadio_UpgradeYagiTower": 1,
+          "PhobosRadio_UpgradeLinkBeam": 1,
+          "PhobosRadio_UpgradeSubpersonaOperator": 1,
+          "PhobosRadio_UpgradeNoiseBlanker": 1,
+          "PhobosRadio_UpgradeNotchFilter": 1,
+          "PhobosRadio_UpgradeMfReceiver": 1,
+          "PhobosRadio_UpgradeMastMfWhip": 1,
+          "PhobosRadio_UpgradeMastTelescopic": 1,
+          "PhobosRadio_UpgradeMastLattice": 1,
+          "PhobosRadio_UpgradeCrossBandLink": 1,
+          "PhobosRadio_UpgradeAllModeTransceiver": 1,
+          "PhobosRadio_UpgradeDataModem": 1,
+          "PhobosRadio_UpgradeWideDataModem": 1,
+          "PhobosRadio_UpgradeFerriteChokes": 1,
+          "PhobosRadio_UpgradeSatelliteTracking": 1,
+          "PhobosRadio_UpgradeRadarDataLink": 1,
+          "PhobosRadio_UpgradeRadarWatchAlarm": 1,
+          "PhobosRadio_UpgradeDishTower": 1,
+          "PhobosRadio_UpgradeCooledPreamp": 1,
+          "PhobosRadio_UpgradeSpaceSurveillance": 1,
+          "PhobosFitting_HfMobileSet": 1,
+          "PhobosFitting_HfHaltWire": 1,
+          "PhobosFitting_RadioJammerPod": 1,
+          "PhobosRadio_UpgradeAle": "1 from :",
+          "PhobosRadio_UpgradeDigitalInterfaceDesk": "1 to :",
+          "PhobosFitting_HfCompactSet": "1 to :",
+          "PhobosRadio_UpgradeAdaptiveArray": "2 to :",
+          "PhobosRadio_UpgradeMorseKey": "2 to :",
+          "PhobosRadio_UpgradeSelectiveCall": "2 to :",
+          "PhobosRadio_UpgradeRepeater": "2 to :",
+          "PhobosRadio_UpgradeJammerRadarHorns": "2 to :",
+          "PhobosRadio_UpgradeJammerCooling": "2 to :",
+          "PhobosRadio_UpgradeReconHeat": "2 to :",
+          "PhobosRadio_UpgradeTroposcatter": "2 to :",
+          "PhobosRadio_UpgradeDishLaser": "2 to :",
+          "PhobosFitting_DualBandRadio": "2 to :",
+          "PhobosFitting_MorseKey": "2 to :",
+          "PhobosRadio_UpgradeDuplicatorMotor": "2 to ;",
+          "PhobosFitting_AviationRadio": "2 to ;",
+          "PhobosFitting_MarineRadio": "2 to ;",
+          "PhobosRadio_UpgradeFrequencyHopping": "2 to ,",
+          "PhobosRadio_UpgradeDiversity": "2 from :",
+          "PhobosRadio_UpgradeDigitalInterface": "2 from :",
+          "PhobosRadio_UpgradeReconSignals": "2 from :",
+          "PhobosFitting_SatelliteFlat": 4,
+          "PhobosFitting_SatelliteDome": 3
+        },
+        "notes": {
+          "PhobosRadio_UpgradeSpaceSurveillance": "with Odyssey"
+        },
+        "leave": {
+          "PhobosRadio_UpgradeFanDipole160": "no longer offered: a 160 m dipole that has them keeps them"
+        },
+        "pictures": {
+          "PhobosRadio_UpgradeMastTelescopic": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/HfParts/HfMastTelescopic.png",
+          "PhobosRadio_UpgradeVeeMastTelescopic": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/HfParts/HfMastTelescopic.png",
+          "PhobosRadio_UpgradeLongWireMast": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/HfParts/HfMastTelescopic.png",
+          "PhobosRadio_UpgradeMastLattice": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/HfParts/HfMastLattice.png",
+          "PhobosRadio_UpgradeVeeMastLattice": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/HfParts/HfMastLattice.png",
+          "PhobosRadio_UpgradeColdCoils": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/HfParts/HfColdCoil.png",
+          "PhobosRadio_UpgradeYagiBoom": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/HfParts/HfYagiHeadLong.png",
+          "PhobosRadio_UpgradeLinkBeam": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/MastLinkBeam/02.png",
+          "PhobosRadio_UpgradeDishLaser": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Microwave/DishLaser.png"
+        },
+        "cuts": {
+          "folder": "docs/player-guide/images/signals-upgrades",
+          "things": [
+            "PhobosRadio_UpgradeGroundPreamp",
+            "PhobosRadio_UpgradeAdaptiveArray",
+            "PhobosRadio_UpgradeAviationAntennas",
+            "PhobosRadio_UpgradeMarineAntenna",
+            "PhobosRadio_UpgradeMastMfWhip",
+            "PhobosRadio_UpgradeMastDirectionFinder",
+            "PhobosRadio_UpgradeLinkBeam",
+            "PhobosRadio_UpgradeDishLaser",
+            "PhobosRadio_UpgradeTroposcatter",
+            "PhobosRadio_UpgradeCoastWeatherRadar",
+            "PhobosRadio_UpgradeTapeCamera",
+            "PhobosRadio_UpgradeAntennaPreamp",
+            "PhobosRadio_UpgradeCooledPreamp",
+            "PhobosRadio_UpgradeJammerAimedArray",
+            "PhobosRadio_UpgradeJammerRadarHorns",
+            "PhobosRadio_UpgradeJammerTallMast",
+            "PhobosRadio_UpgradeReconHeat",
+            "PhobosRadio_UpgradeReconRadar",
+            "PhobosRadio_UpgradeReconSignals"
+          ]
+        },
+        "groups": [
+          {
+            "title": "Every radio desk",
+            "words": "These fit the radio base station, the radio terminal and the HF station.",
+            "things": [
+              "PhobosRadio_UpgradeSubpersonaOperator",
+              "PhobosRadio_UpgradeMorseKey",
+              "PhobosRadio_UpgradeNoiseBlanker",
+              "PhobosRadio_UpgradeNoiseCanceller",
+              "PhobosRadio_UpgradeFerriteChokes",
+              "PhobosRadio_UpgradeBeaconMonitor",
+              "PhobosRadio_UpgradeFrequencyHopping",
+              "PhobosRadio_UpgradeBatteryLeadAcid",
+              "PhobosRadio_UpgradeBatteryLithium",
+              "PhobosRadio_UpgradeSolarPanel",
+              "PhobosRadio_UpgradeRadioisotopeCell",
+              "PhobosRadio_UpgradeMfReceiver",
+              "PhobosRadio_UpgradeVlfReceiver"
+            ]
+          },
+          {
+            "title": "The radio base station and the radio terminal",
+            "words": "These fit either desk.",
+            "things": [
+              "PhobosRadio_UpgradeSelectiveCall",
+              "PhobosRadio_UpgradeCrossBandLink",
+              "PhobosRadio_UpgradeDataModem",
+              "PhobosRadio_UpgradeWideDataModem",
+              "PhobosRadio_UpgradeAviationTransceiver",
+              "PhobosRadio_UpgradeMarineTransceiver",
+              "PhobosRadio_UpgradeAisReceiver",
+              "PhobosRadio_UpgradeSatelliteTracking",
+              "PhobosRadio_UpgradeXBandReceiver"
+            ]
+          },
+          {
+            "title": "The radio base station alone",
+            "things": [
+              "PhobosRadio_UpgradeReceivePreamp",
+              "PhobosRadio_UpgradeRepeater",
+              "PhobosRadio_UpgradeAllModeTransceiver",
+              "PhobosRadio_UpgradeDigitalInterfaceDesk",
+              "PhobosRadio_UpgradeHfModemDesk"
+            ]
+          },
+          {
+            "title": "The radio terminal alone",
+            "things": [
+              "PhobosRadio_UpgradeSecondSoftwareRadio",
+              "PhobosRadio_UpgradePassiveRadar"
+            ]
+          },
+          {
+            "title": "The HF station and its amplifiers",
+            "words": "Some of these fit another desk too.",
+            "fits": "Fits",
+            "things": [
+              "PhobosRadio_UpgradeAle",
+              "PhobosRadio_UpgradeSpeechProcessor",
+              "PhobosRadio_UpgradeDiversity",
+              "PhobosRadio_UpgradeSecondTransceiver",
+              "PhobosRadio_UpgradeNotchFilter",
+              "PhobosRadio_UpgradeDigitalInterface",
+              "PhobosRadio_UpgradeHfModem",
+              "PhobosRadio_UpgradeHarmonicFilter"
+            ]
+          },
+          {
+            "title": "The mast antenna and the ground-planes",
+            "fits": "Fits",
+            "things": [
+              "PhobosRadio_UpgradeWhipTallerPole",
+              "PhobosRadio_UpgradeMastExtension",
+              "PhobosRadio_UpgradeLongerCollinear",
+              "PhobosRadio_UpgradeGroundPreamp",
+              "PhobosRadio_UpgradeLinkBeam",
+              "PhobosRadio_UpgradeAdaptiveArray",
+              "PhobosRadio_UpgradeAviationAntennas",
+              "PhobosRadio_UpgradeMarineAntenna",
+              "PhobosRadio_UpgradeMastMfWhip",
+              "PhobosRadio_UpgradeMastDirectionFinder"
+            ]
+          },
+          {
+            "title": "Dipoles and the inverted L: taller masts",
+            "words": "These fit every dipole hung flat, the shortened ones too, and the inverted L.",
+            "things": [
+              "PhobosRadio_UpgradeMastTelescopic",
+              "PhobosRadio_UpgradeMastLattice"
+            ]
+          },
+          {
+            "title": "Inverted Vs: a taller mast",
+            "words": "These fit an inverted V for any band.",
+            "things": [
+              "PhobosRadio_UpgradeVeeMastTelescopic",
+              "PhobosRadio_UpgradeVeeMastLattice"
+            ]
+          },
+          {
+            "title": "Dipoles and inverted Vs: their wires",
+            "fits": "Fits",
+            "things": [
+              "PhobosRadio_UpgradeUprightFeed",
+              "PhobosRadio_UpgradeReflectorWires",
+              "PhobosRadio_UpgradeCapacityHats",
+              "PhobosRadio_UpgradeColdCoils",
+              "PhobosRadio_UpgradeFanDipole80",
+              "PhobosRadio_UpgradeFanDipole40",
+              "PhobosRadio_UpgradeFanDipole30",
+              "PhobosRadio_UpgradeFanDipole20",
+              "PhobosRadio_UpgradeFanDipole17",
+              "PhobosRadio_UpgradeFanDipole15",
+              "PhobosRadio_UpgradeFanDipole12"
+            ]
+          },
+          {
+            "title": "The long wire, the trap vertical and the Yagi beam",
+            "fits": "Fits",
+            "things": [
+              "PhobosRadio_UpgradeLongWireMast",
+              "PhobosRadio_UpgradeCounterpoise",
+              "PhobosRadio_UpgradeRadialField",
+              "PhobosRadio_UpgradeYagiTower",
+              "PhobosRadio_UpgradeYagiBoom"
+            ]
+          },
+          {
+            "title": "Antennas that look up at satellites",
+            "fits": "Fits",
+            "things": [
+              "PhobosRadio_UpgradeAntennaPreamp",
+              "PhobosRadio_UpgradeCooledPreamp",
+              "PhobosRadio_UpgradeDishXBandFeed"
+            ]
+          },
+          {
+            "title": "Microwave dishes",
+            "fits": "Fits",
+            "things": [
+              "PhobosRadio_UpgradeDishTower",
+              "PhobosRadio_UpgradeDishRadio",
+              "PhobosRadio_UpgradeDishLaser",
+              "PhobosRadio_UpgradeTroposcatter"
+            ]
+          },
+          {
+            "title": "The coast station",
+            "things": [
+              "PhobosRadio_UpgradeCoastWeatherRadar"
+            ]
+          },
+          {
+            "title": "Satellites and the anti-satellite missile launcher",
+            "fits": "Fits",
+            "things": [
+              "PhobosRadio_UpgradeReconHeat",
+              "PhobosRadio_UpgradeReconRadar",
+              "PhobosRadio_UpgradeReconSignals",
+              "PhobosRadio_UpgradeMissileSilo"
+            ]
+          },
+          {
+            "title": "Radars",
+            "fits": "Fits",
+            "things": [
+              "PhobosRadio_UpgradeRadarTower",
+              "PhobosRadio_UpgradeRadarTowerTall",
+              "PhobosRadio_UpgradeRadarPlotExtractor",
+              "PhobosRadio_UpgradeRadarMovingTarget",
+              "PhobosRadio_UpgradeRadarDataLink",
+              "PhobosRadio_UpgradeFrequencyAgility",
+              "PhobosRadio_UpgradeSpaceSurveillance",
+              "PhobosRadio_UpgradeRadarWatchAlarm"
+            ]
+          },
+          {
+            "title": "Fire-control radars and missile launchers",
+            "fits": "Fits",
+            "things": [
+              "PhobosRadio_UpgradeSecondTracker",
+              "PhobosRadio_UpgradePhasedArray",
+              "PhobosRadio_UpgradeOpticalTracker",
+              "PhobosRadio_UpgradeLaunchCables",
+              "PhobosRadio_UpgradeReadyRack"
+            ]
+          },
+          {
+            "title": "Radio jammers",
+            "fits": "Fits",
+            "things": [
+              "PhobosRadio_UpgradeSpotExciter",
+              "PhobosRadio_UpgradeFollowerReceiver",
+              "PhobosRadio_UpgradeJammerProtectedGap",
+              "PhobosRadio_UpgradeJammerAimedArray",
+              "PhobosRadio_UpgradeJammerRadarHorns",
+              "PhobosRadio_UpgradeJammerTallMast",
+              "PhobosRadio_UpgradeJammerAmplifierStage",
+              "PhobosRadio_UpgradeJammerCooling"
+            ]
+          },
+          {
+            "title": "Computers, tapes and printing",
+            "fits": "Fits",
+            "things": [
+              "PhobosRadio_UpgradeRackShielding",
+              "PhobosRadio_UpgradeRackHarness",
+              "PhobosRadio_UpgradeRackDeadMan",
+              "PhobosRadio_UpgradeTapeCamera",
+              "PhobosRadio_UpgradeDuplicatorMotor"
+            ]
+          },
+          {
+            "title": "Vehicles: radios",
+            "heading": "Fitting",
+            "words": "Everything from here on needs Vehicle Framework, and is ordered as any vehicle fitting is.",
+            "things": [
+              "PhobosFitting_DualBandRadio",
+              "PhobosFitting_AviationRadio",
+              "PhobosFitting_MarineRadio",
+              "PhobosFitting_RemoteControlKit",
+              "PhobosFitting_RepeaterKit",
+              "PhobosFitting_SlowScanConsole",
+              "PhobosFitting_MorseKey"
+            ]
+          },
+          {
+            "title": "Vehicles: HF sets and their antennas",
+            "heading": "Fitting",
+            "things": [
+              "PhobosFitting_HfRackSet",
+              "PhobosFitting_HfMobileSet",
+              "PhobosFitting_HfCompactSet",
+              "PhobosFitting_HfWhip",
+              "PhobosFitting_HfTunedWhip",
+              "PhobosFitting_HfHaltWire",
+              "PhobosFitting_HfWireAerial"
+            ]
+          },
+          {
+            "title": "Vehicles: satellites, very low frequencies, bearings and jamming",
+            "heading": "Fitting",
+            "things": [
+              "PhobosFitting_SatelliteFlat",
+              "PhobosFitting_SatelliteDome",
+              "PhobosFitting_VlfReceiver",
+              "PhobosFitting_VlfTrailedWire",
+              "PhobosFitting_DirectionFinder",
+              "PhobosFitting_RadioJammerPod"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "doc": "docs/player-guide/factory.md",
       "kind": "fact-cells",
       "name": "factory-other-mods-bills",

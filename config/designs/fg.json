@@ -38,14 +38,16 @@
       "id": "fg-s3",
       "name": "Radio, radar and satellite upgrades by the station, antenna or machine they fit, and the vehicles' radio fittings",
       "touches": [
-        {"repository": "phobos-modkit", "path": "python/phobos_modkit/games/rimworld/def_facts.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/"},
+        {"repository": "phobos-modkit", "path": "docs/"},
         "config/doc-tables.json",
         "docs/player-guide/"
       ],
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-28", "words": "Pressing this button is the owner's go."},
       "after": ["fg-s1"],
-      "rows": ["FG6"]
+      "rows": ["FG6"],
+      "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.346.0"}]
     },
     {
       "id": "fg-s4",

@@ -61,6 +61,8 @@ Radio hears raiders much farther out: [who warns you first](help-from-other-fact
 
 ### Upgrades
 
+**See every one, with pictures, in [the catalogue](signals-upgrades.md).**
+
 | Upgrade | What it does |
 | --- | --- |
 | **Lattice tower**, **tall tower** | Sees further. The window says how much, at that very station |

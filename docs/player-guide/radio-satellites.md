@@ -215,6 +215,7 @@ satellites** (after communications satellites), make one at the fabrication benc
 **Fit them before launch: once a satellite is in orbit, what it carries is fixed.** Research each one (after recon satellites), then select
 a recon satellite **lying in a stockpile on one of your homes** and press **Upgrades**. A constructor brings the parts and fits it. A
 satellite may carry all three, and its picture shows the radar first, then the infra-red camera, then the receiver.
+**See every one, with pictures, in [the catalogue](signals-upgrades.md).**
 
 | Payload | Research | What it does |
 | --- | --- | --- |

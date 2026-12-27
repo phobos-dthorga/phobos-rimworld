@@ -243,6 +243,8 @@ heavy-duty air filter, a deep-cycle battery or a battery warmer.
 
 #### Radio (with D'thorga Signals and Society)
 
+**See them all, with pictures, in [the catalogue](signals-upgrades.md#vehicles-radios).**
+
 | Fitting | Look for the row | Read more |
 | --- | --- | --- |
 | **Dual-band radio**, **marine radio** | voice radio bay | [Convoys](radio-convoys.md#how-far-it-reaches) |

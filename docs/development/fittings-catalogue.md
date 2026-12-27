@@ -1,8 +1,8 @@
 # The catalogue of fittings, tunes and upgrades
 
-**Status (28 Dec 2026):** slices fg-s1 and fg-s2 are built (phobos-modkit 1.343.0 and 1.345.0): the Framework's page,
-[Fittings and tunes](../player-guide/fittings-and-tunes.md), and the vehicles' page, [Vehicle upgrades](../player-guide/vehicle-upgrades.md),
-both made by one command. The radio, farming and chemistry pages, icons in the game and the Workshop grids are designed, not built.
+**Status (28 Dec 2026):** slices fg-s1, fg-s2 and fg-s3 are built (phobos-modkit 1.343.0, 1.345.0 and 1.346.0): the Framework's page,
+[Fittings and tunes](../player-guide/fittings-and-tunes.md), the vehicles' page, [Vehicle upgrades](../player-guide/vehicle-upgrades.md), and
+the radio's page, [Radio, radar and satellite upgrades](../player-guide/signals-upgrades.md), all made by one command. The farming and chemistry pages, icons in the game and the Workshop grids are designed, not built.
 
 The owner chose this on 27 Dec 2026 ("the full catalogue in the guide would be better") over putting every fitting on the Workshop
 pages, which have 7,500 bytes each.
@@ -45,10 +45,10 @@ Labels: **[O]** the owner's word, **[A]** an agent's default, for the owner to r
 | FG3 | **Nothing is missed** [A] | A thing in no group, or in two, fails the gate. One left out on purpose is named with the reason |
 | FG4 | **Tie-ins say so** [A] | "(with Biotech)" after a name that needs another mod |
 | FG5 | **Shared upgrades once** [O] | The armour kits on five trucks are one row, naming the trucks: a group with `fits` joins rows with the same name, picture and line (kit 1.345.0) |
-| FG6 | **Building upgrades show their look** [A] | Most have no icon. A picture the building wears while it is fitted (its looks or overlay) stands in, where one exists |
+| FG6 | **Building upgrades show their look** [A] | Most have no icon. A picture the building wears while it is fitted (its looks or overlay) stands in, where one exists. Built 28 Dec 2026: see [below](#the-radio-page-built-28-dec-2026) |
 | FG7 | **Icons in the game's guide** [A] | The in-game table shows words only today, so its picture column is left out. Framework draws the icon from the loaded mod, with no copies shipped |
 | FG8 | **Six-tile Workshop grids** [O] | Drawn by the kit's `workshop-cards`, on the pages with room: Vehicles, Farming, Chemistry. The others get the link |
-| FG9 | **Icons for those with none** [A] | The navigation set, autopilot, night sight, radar and weather radar have none in the game either, nor do the Pegasus 11-61, the R-195, the extra flare dispensers and the A-10's uprated engines; each is new art, so it waits for the owner's word |
+| FG9 | **Icons for those with none** [A] | The navigation set, autopilot, night sight, radar and weather radar have none in the game either, nor do the Pegasus 11-61, the R-195, the extra flare dispensers and the A-10's uprated engines, the direction-finding set and 65 of the radio's building upgrades; each is new art, so it waits for the owner's word |
 
 ## The vehicles' page, as built (28 Dec 2026)
 
@@ -62,6 +62,21 @@ Labels: **[O]** the owner's word, **[A]** an agent's default, for the owner to r
   four aircraft fittings have no icon there either (FG9).
 - **The deepchem head shows its first sentence** [A]: the second still gives the rate it had before 9 Nov 2026. Pick it once the
   description is put right.
+
+## The radio page, built 28 Dec 2026
+
+[Radio, radar and satellite upgrades](../player-guide/signals-upgrades.md) (slice fg-s3): 105 building upgrades and 20 vehicle radio fittings.
+Every choice here is an agent's, for the owner to revise.
+
+- **105, not 106**: the 160 m dipole's fan wires are no longer offered, so they are left out, with that reason in the config.
+- **Grouped by exactly what they fit**, so a group's title answers "does it go on mine?". Most groups also have a **Fits** column, read from
+  the upgrade's own `<buildings>`.
+- **Pictures come from the building's looks** where the Defs give one (31). For nine more only our C# ties the picture to the upgrade (a dipole's
+  masts, the link beam, the laser head), so the config names the file.
+- **19 are cut out of a larger picture** into `docs/player-guide/images/signals-upgrades/`: an antenna drawn on a mast's canvas was a speck at
+  48 pixels. `doc-tables.py --write` cuts them again when the art changes. Never edit one by hand.
+- **65 upgrades and one fitting have no picture**, as in the game: a card inside a case, a wire, a cable in a trench. New art is FG9's question.
+- **The three `RadioFittingDef`s are not shown**: they are the figures behind the aviation, marine and remote control fittings, never a choice.
 
 ## Checked against the other designs
 
