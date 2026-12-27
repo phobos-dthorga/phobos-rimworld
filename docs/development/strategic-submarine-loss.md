@@ -112,6 +112,17 @@ source opened here confirms. Arithmetic from labelled figures is called arithmet
 | LS29 | **Her dead come home** [A] | Bodies recovered are carried as corpses to the colony and can be buried; her crew's families, by Part E's mail, hear of the loss at once and of the recovery when it comes, with a mood of their own [A: a lighter one for a body brought home]. A memorial is ours to make, a building that names her and her crew [A] | **Lets** the loss be grieved. **Noticed by** the colony, for good (SB63's "noticed by") | None |
 | LS30 | **Rivals want her** [A; S: Azorian] | Every faction that heard her go (LS17) knows roughly where she lies. One with salvage means and a reason (her missiles, her plans) may lift her in secret, as the CIA did K-129. Until Part J gives factions boats, this is a line on the wreck only: "the X know she lies near here" [A; card `ls-rivals`] | **Lets** a wreck be contested. **Noticed by** the Diplomacy page, the gazette | Moderate: what she carried, slowly, seen coming |
 
+**For whoever builds the wreck (slice `sub-ls-s4`): two notes that change nothing it builds** (added 27 Dec 2026 from
+[Altered Carbon tie-ins](altered-carbon-tie-ins.md), SV46) [A]:
+
+- **LS23: what water spoils is decided by kind, and a kept mind is a kind.** In the owner's game a person may carry their mind in a neck
+  implant (Altered Carbon 2's stack), which the other mod drops as a thing when its holder dies. Keep LS23's table as data, so a kind
+  can be added without touching the rule. Whether such a thing keeps under water is the owner's card `sv-stack-under-water`.
+- **LS29: what a recovered body carries comes home with it.** Carry a body with all it holds, never a bare corpse made afresh, so her
+  dead may come home as people where the game allows it.
+- **Not yet known** (SV38): where that mod drops a stack when its holder dies inside a closed room's ledger. To check from the code
+  before this slice is built.
+
 ### Another faction's boat, by the vehicle rule
 
 | # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |

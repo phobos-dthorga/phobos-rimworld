@@ -1059,3 +1059,5 @@ the list is final.
 | Code, summarised in our own words | **Vehicle Map Framework** (OELS), published source of 3 Dec 2026: `VehiclePawnWithMap`, `UniqueVehicleUtility`, its patches and settings; **Map Vehicles** and **Map Vehicles - Ocean Expansion** (the same author), Defs and source of 1 Dec 2026. CC BY-NC-SA 4.0: read to understand, nothing copied. |
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X33: a ship's devices by the marine band and MF; a crew's mail at sea.
+
+**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV40: a stack lost at sea pings, and salvage finds it.

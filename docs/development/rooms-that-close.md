@@ -367,3 +367,5 @@ who counts as aboard. **Nothing here is seen in play**: [C] is what the code say
   not; a freezer that lost power after a day of three, in 25 °C weather, spends between 30 and 47 of its 48 unpowered hours rotting
   (it takes hours to pass 0 °C and then 10 °C); a frozen room in frozen weather keeps everything without power.
 - **Built in D'thorga Framework 0.711.0; nothing calls it yet.** The host's settling at opening comes after step 3.
+
+**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV38: where another mod's stack lands when its holder dies inside a closed room is to be checked.

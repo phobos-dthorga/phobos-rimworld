@@ -666,3 +666,5 @@ The three rules (heat, work, transfer) are game-free and would serve any game wi
 are RimWorld's. A second game brings its own "what is the room's temperature" and "who is on this network".
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): RMD1 to RMD8 make a desktop on the network a full mail and voice desk, which needs what crosses the way out (CK18, CK28); RMD26 leans on the wireless access point (CK22); X30 notes that remote access is the rogue core's way out.
+
+**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV13 and SV17 to SV22: a mind as a file that is copied (CK16), stored minds in the mind slot, and what a rogue core may do to one.

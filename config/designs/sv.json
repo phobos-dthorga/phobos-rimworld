@@ -1,0 +1,202 @@
+{
+ "schemaVersion": 1,
+ "project": {
+  "id": "sv",
+  "title": "Altered Carbon 2 tie-ins: minds on our links, bodies kept by our machines",
+  "records": [
+   "docs/development/altered-carbon-tie-ins.md"
+  ]
+ },
+ "slices": [
+  {
+   "id": "sv-s1",
+   "name": "The checks, from a save and the code: what follows the mind and what the body, empty sleeves counted as people, a death inside a closed room, news of a death, the voice synthesizer on a voice link",
+   "state": "sketch",
+   "rows": [
+    "SV23",
+    "SV24",
+    "SV38",
+    "SV57",
+    "SV60"
+   ]
+  },
+  {
+   "id": "sv-s2",
+   "name": "One answer to 'who is this person' in the Framework, so a person's records follow the mind to a new body; a copied mind read as a duplicate",
+   "state": "sketch",
+   "after": [
+    "sv-s1"
+   ],
+   "rows": [
+    "SV37"
+   ],
+   "waits": [
+    "what sv-s1 finds in the owner's save"
+   ]
+  },
+  {
+   "id": "sv-s3",
+   "name": "A standby battery for their life support, casket bays on a vehicle, and blasts that reach people held in caskets",
+   "state": "sketch",
+   "rows": [
+    "SV25",
+    "SV36",
+    "SV45"
+   ]
+  },
+  {
+   "id": "sv-s4",
+   "name": "A cast on our links: the second road, grades by bit rate, delay felt in the hands, and what a body does when the link drops",
+   "state": "sketch",
+   "rows": [
+    "SV1-SV3",
+    "SV12"
+   ]
+  },
+  {
+   "id": "sv-s5",
+   "name": "Casts jammed, heard and sealed; relays in orbit and on vehicles; weather, noise and the Moon",
+   "state": "sketch",
+   "after": [
+    "sv-s4"
+   ],
+   "rows": [
+    "SV4-SV11"
+   ]
+  },
+  {
+   "id": "sv-s6",
+   "name": "The stack beacon, the pinger at sea, the pilot as the black box, and the last burst",
+   "state": "sketch",
+   "rows": [
+    "SV39-SV41",
+    "SV63"
+   ]
+  },
+  {
+   "id": "sv-s7",
+   "name": "Backup by link, and the size of a mind",
+   "state": "sketch",
+   "rows": [
+    "SV13",
+    "SV14"
+   ],
+   "waits": [
+    "the computers kit's copies (CK16), which are on no list yet"
+   ]
+  },
+  {
+   "id": "sv-s8",
+   "name": "People as freight down a link, and a stack in the post",
+   "state": "sketch",
+   "after": [
+    "sv-s7"
+   ],
+   "rows": [
+    "SV15",
+    "SV16"
+   ]
+  },
+  {
+   "id": "sv-s9",
+   "name": "Stored minds: at work, with mail, in fast time; the matrix as a computer; bit errors; the rogue core and the shelf",
+   "state": "sketch",
+   "rows": [
+    "SV17-SV22"
+   ]
+  },
+  {
+   "id": "sv-s10",
+   "name": "The body as equipment: a sleeve's logbook, care for sleeve shock, triage, the chart's honest choice, clean air, gestator wear, sleeves bred for the job",
+   "state": "sketch",
+   "rows": [
+    "SV26-SV31",
+    "SV34"
+   ]
+  },
+  {
+   "id": "sv-s11",
+   "name": "Neutroamine of our own for the gestators, a growth medium, and sleeves kept without power",
+   "state": "sketch",
+   "after": [
+    "fc-s2"
+   ],
+   "rows": [
+    "SV32",
+    "SV33"
+   ]
+  },
+  {
+   "id": "sv-s12",
+   "name": "A pulse reaches every stack: stunned and tripped, never destroyed",
+   "state": "sketch",
+   "rows": [
+    "SV35"
+   ]
+  },
+  {
+   "id": "sv-s13",
+   "name": "Vehicles and boats: crew by cast, a mind as the driver, the vehicle as the sleeve, the submarine's dead coming home, the gravship as an ark",
+   "state": "sketch",
+   "rows": [
+    "SV42-SV44",
+    "SV46",
+    "SV47"
+   ]
+  },
+  {
+   "id": "sv-s14",
+   "name": "Towns and factions: embassy sleeves, the specialist on call, hostages and ransom, the enemy who comes back, refugees on a shelf, body works, old stacks, insurance, the gazette, their goods at our merchants",
+   "state": "sketch",
+   "rows": [
+    "SV48-SV56",
+    "SV58"
+   ]
+  },
+  {
+   "id": "sv-s15",
+   "name": "On the air: a known callsign in an unknown voice, a stowaway by signal, a mind in orbit, the night programme",
+   "state": "sketch",
+   "rows": [
+    "SV59",
+    "SV61",
+    "SV62",
+    "SV64"
+   ]
+  },
+  {
+   "id": "sv-s16",
+   "name": "Dealings with minds held: questioning, fast-time questioning, expendables, the trial sleeve, spare parts, the copy mill, ten of your best, sentences on the shelf, allies' dead, neutroamine as a lever, the burning",
+   "state": "sketch",
+   "rows": [
+    "SV65",
+    "SV66",
+    "SV73-SV78",
+    "SV80-SV82"
+   ],
+   "waits": [
+    "the fine chemicals works' dealings (its part four), whose ledger and witnesses these share"
+   ]
+  },
+  {
+   "id": "sv-s17",
+   "name": "Spies and puppets: the sleeper, wearing their face, the puppet leader, rolling someone back, safekeeping, the tapped relay, conscripts from the shelf",
+   "state": "sketch",
+   "after": [
+    "sv-s7"
+   ],
+   "rows": [
+    "SV67-SV72",
+    "SV79"
+   ]
+  },
+  {
+   "id": "sv-s18",
+   "name": "Done to the colony: raiders who come for its stacks and ransom them, and an ally's embassy sleeve as their eyes",
+   "state": "sketch",
+   "rows": [
+    "SV83"
+   ]
+  }
+ ]
+}

@@ -66,3 +66,5 @@ Each card as put, the chosen option first.
 | N1 | Who runs numbers stations, and what drives their broadcasts? | **By real events** (recommended): each industrial or higher faction with spies, client states or wars runs one, sending more as a war nears or goes on | A few fixed stations on a steady schedule · Only enemies of yours |
 | N2 | What can your colony get from listening to one? | **Logs, then a pad** (recommended): both traffic analysis and decoding once a pad is captured | Decoding only · Traffic analysis only |
 | N3 | Can you run one of your own? | **Orders and deception** (recommended): one-way orders to far client states, and false traffic to mislead | Orders to clients only · Not ours |
+
+**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV67: an agent in place would take orders by numbers station. It waits on the owner's card `sv-spies`.

@@ -119,6 +119,15 @@ touches and when it runs (the radio's rule: a feature with no cost written is no
 | RMD14 | **Paper and file can differ.** A line written at the bed with no network waits on the paper until somebody enters it at a desk [A], or at once where the bed's monitor is on the network | **Stops** the file being magic. **Changes** what a tidy ward is worth. **Noticed by** the chart's own "not yet entered" mark | A count per chart | Low |
 | RMD15 | **Lost with the disks, kept on paper.** A failed disk loses the files it held, as the kit's cards say; the paper chart at the bed is untouched, and can be entered again | **Lets** paper be the copy that survives. **Stops** nothing. **Noticed by** the notice of what was lost | None new | Follows the kit's disk rule |
 
+**Whose chart is it?** (added 27 Dec 2026 from [Altered Carbon tie-ins](altered-carbon-tie-ins.md), SV23 and SV26) [A]. **To settle before
+RMD9 is built.** Our records already key a person three ways [C]: by ID number (licence, marks), by load ID (hours of practice) and by the
+pawn itself (correspondences). In the owner's game a person can move to a new body (Altered Carbon 2), which is a new pawn with a new ID
+number, so each of those three loses them. A chart keyed a fourth way would too. So:
+
+- **A chart has two parts.** The **person's** part (allergies, notes, what they were treated for) follows the mind. The **body's** part
+  (wounds, scars, operations, doses) stays with the body, and reads as that body's logbook.
+- **"Whose is it" is asked in one place**: the one "who is this person" service that record proposes, never the pawn's ID number directly.
+
 ### C. One way-finder (slice 3)
 
 | Row | What | Lets, stops, changes; who notices | Cost | Risk and setting |

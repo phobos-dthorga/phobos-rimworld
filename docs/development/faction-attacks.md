@@ -1377,3 +1377,5 @@ copied here. The save's figures came through the save index, read-only.
 **Linked from [attack runs and sorties](aircraft-attack-runs.md)** (23 Dec 2026, design only): FA49: enemy air strikes fly the same kinds of run, drawn for the player only once seen; slice `fa-s7` waits on `ar-s2`. **Linked from [the F-35B](vehicle-f35b.md)** (23 Dec 2026, design only): FA52: a parked jet is the richest target a raid on aircraft has; FA37 and FA46, the kept motor pools and airfields, are where every aircraft she fights comes from (JA rows).
 
 **Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): reasons "poisoned" and "cut off", the works as a kind of target, and learning by assay. That record's cards were answered on 24 Dec 2026; rows here change with the slice that builds them.
+
+**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV51, SV65, SV80 and SV83: a questioned mind as one more way of learning; an enemy who returns remembering; raiders who have really seen the matrix.

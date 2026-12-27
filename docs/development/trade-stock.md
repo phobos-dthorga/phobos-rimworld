@@ -423,3 +423,5 @@ All are in `config/decisions.json`, for the Decisions page. Answers are acted on
 The kit's `trade-stock` needs only an adapter per game (kit `docs/trade-stock.md`, "A next game"). Project Zomboid's would read its
 loot and trader distributions; Kenshi's, its traders' inventories. The rule (`rules/trade.md`) and the table's shape are already
 game-free.
+
+**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV58 and SV76: whether our merchants stock the other mod's goods (card `sv-their-goods`).

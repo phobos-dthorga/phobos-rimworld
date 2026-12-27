@@ -350,3 +350,5 @@ Given on the Companion's Decisions page on 4 Dec 2026: **all three, then one tes
 - **Pulsars**: [Pulsar, Wikipedia](https://en.wikipedia.org/wiki/Pulsar); ["Autonomous Spacecraft Navigation Based on Pulsar Timing Information", arXiv 1111.1138](https://arxiv.org/abs/1111.1138)
 - **Machine noise**: Recommendation ITU-R P.372, as in [machine noise](../radio-machine-noise.md)
 - **A message as a picture**: [the Arecibo message, Wikipedia](https://en.wikipedia.org/wiki/Arecibo_message): 1,679 pulses, which only make sense as 73 rows of 23
+
+**Linked from [Altered Carbon tie-ins](../altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV61: a cast not meant for us, caught as the odd signal is.

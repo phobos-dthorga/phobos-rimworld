@@ -404,6 +404,10 @@ painted cutaway, with no stand-ins [R: [building systems](building-systems.md)].
 **The in-world answer to an old question** [A]: why does no rim colony make neutroamine well? It lacks neutrons, and it lacks a good key: its
 own research gives only a poor one.
 
+**A large use, already in the owner's game** (added 27 Dec 2026 from [Altered Carbon tie-ins](altered-carbon-tie-ins.md), SV32) [A]: Altered
+Carbon 2's sleeve gestator takes 228 to 588 neutroamine to grow one body, and the owner's four hold 162 to 187 each. So the first kettle's
+"then stop and play it" (slice `fc-s2`) has a ready test in play: grow a sleeve on the works' own make. Nothing in the kettle's design changes.
+
 ### Three routes to neutroamine (FC17 to FC19)
 
 Each is real chemistry until its last step, where the invented molecule is closed.
@@ -524,6 +528,15 @@ rung, FC37 and FC40 may be designed. The owner added "Prisoners get the exceptio
   to propose in the slice that builds it [A].
 - **A prisoner needs no order**: Medical's rule does not protect prisoners, so a care rule the player sets may start one on them. What
   that care rule looks like on screen is not designed [A].
+
+**Where minds are kept in stacks** (added 27 Dec 2026 from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#g-a-mind-held-is-a-lever-sv65-to-sv83);
+only with Altered Carbon 2 active) [A]:
+
+- **A held stack is a person to hold.** FC40's wait is that no faction leader has health. A leader's stack in the colony's hands is that
+  person, by another road (SV69). **The wait itself stays**, for a game without that mod.
+- **An empty sleeve is a rung of the trial ladder (FC36) and a living host (FC37) that harms nobody** (SV74). It is the decent route, and it
+  costs more, as the rule above asks: 19 days and 228 neutroamine for the cheapest body, where a prisoner costs nothing and tells by morning.
+- **Those dealings share this part's rules and its witnesses (FC42)**; none of them is asked of the owner again.
 
 ## Generations ahead
 

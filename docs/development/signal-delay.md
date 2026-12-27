@@ -276,3 +276,5 @@ Both questions put on 14 Dec 2026 are answered (above). Left for play: the curve
   a frame's time only at digital relays; the cap on stacking; the hand-over floor; which uses are left alone; the low grade; the steps.
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X28: voice at a networked desk through a satellite carries the same delay.
+
+**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV3: a needlecast would be the first hands-on work over a far link, on `HandsOnDelayRule` and the round-trip sum. Nothing in UA17's plan changes.

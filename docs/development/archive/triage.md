@@ -166,3 +166,5 @@ extension; it is auto-queued like any other (agent choice), since glitterworld m
 
 Moved again on 24 November 2026, with the README's slimming, to the living page
 [D'thorga Medical for modders](../../modding/medical.md), section "Triage".
+
+**Linked from [Altered Carbon tie-ins](../altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV28: a tag for stack recovery where a mind is kept and a body is ready.

@@ -720,3 +720,5 @@ camps: [Wikipedia, Faslane Peace Camp](https://en.wikipedia.org/wiki/Faslane_Pea
 **Code.** The game's 1.7 build and Vehicle Framework by SmashPhil, read with `scripts/query-code.py` from decompiles kept in
 `.local/`, never committed, and described in our own words. Vehicle Map Framework by OELS as weighed in
 [working boats](working-boats.md#vehicle-map-framework-weighed).
+
+**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV8 and SV46: no cast reaches a dived boat; her dead may come home as people. Two notes for slice `sub-ls-s4` are in her loss record.

@@ -75,6 +75,250 @@
    "why": "You ticked it so as not to be asked, and the note keeps the answer",
    "from": "docs/development/companion-seven-things.md",
    "asked": "2026-12-27"
+  },
+  {
+   "id": "sv-first-steps",
+   "question": "The Altered Carbon 2 record holds 83 ideas for tying that mod to ours, none built. Which should be planned first?",
+   "options": [
+    {
+     "id": "checks",
+     "label": "The checks only",
+     "detail": "Read from your save and the code whether a resleeved person keeps their radio licence, pen pals and marks, and whether empty sleeves are counted as colonists. Nothing is built"
+    },
+    {
+     "id": "checks-and-battery",
+     "label": "The checks, and the standby battery",
+     "detail": "The checks, then our standby battery offered on their gestators, sleeve caskets and matrix, so a power cut does not cost a sleeve"
+    },
+    {
+     "id": "all-six",
+     "label": "All six picks, each planned",
+     "detail": "Also: a needlecast carried over our links, the stack beacon, backup by link, and the first three dealings"
+    },
+    {
+     "id": "none",
+     "label": "None for now",
+     "detail": "The record stays as it is"
+    }
+   ],
+   "lean": "checks-and-battery",
+   "why": "The first is very likely a fault in your game today, and the second is small and guards a sleeve that takes up to 49 days to grow",
+   "from": "docs/development/altered-carbon-tie-ins.md",
+   "asked": "2026-12-27"
+  },
+  {
+   "id": "sv-cast-road",
+   "question": "On 27 Nov the radio record argued against joining Altered Carbon's casting relays, as a second, false physics. Should a needlecast be allowed a second road over our own links?",
+   "options": [
+    {
+     "id": "keep-no",
+     "label": "Keep the no",
+     "detail": "Their range stays the only way a cast reaches a body"
+    },
+    {
+     "id": "second-road",
+     "label": "A second road",
+     "detail": "Their signal stays theirs. Past its range a cast may ride our radio, cable or satellite links, with their real bit rate, delay and jamming"
+    },
+    {
+     "id": "replace",
+     "label": "Ours replaces their range",
+     "detail": "A cast reaches only where our links do. This changes their mod's balance"
+    }
+   ],
+   "lean": "second-road",
+   "why": "It adds reach without touching their range, and gives the signal delay rule its first user",
+   "from": "docs/development/altered-carbon-tie-ins.md",
+   "asked": "2026-12-27",
+   "slices": [
+    "sv-s4"
+   ]
+  },
+  {
+   "id": "sv-mind-size",
+   "question": "If a person's mind can be copied to our data store as a file, how large is it?",
+   "options": [
+    {
+     "id": "two-tb",
+     "label": "About 2 TB, authored",
+     "detail": "One top-grade tape. Six days over our wireless, hours on a fast cable, never by HF"
+    },
+    {
+     "id": "petabyte",
+     "label": "About a petabyte",
+     "detail": "The real yardstick, from synapse counts. Nothing we model moves it within a game year"
+    },
+    {
+     "id": "time-only",
+     "label": "No size, only a time",
+     "detail": "A backup takes a set time on a link fast enough, and needs no room in the store"
+    }
+   ],
+   "lean": "two-tb",
+   "why": "It makes fast links and store room matter while staying playable; the real figure stays in the record as the yardstick",
+   "from": "docs/development/altered-carbon-tie-ins.md",
+   "asked": "2026-12-27",
+   "slices": [
+    "sv-s7"
+   ]
+  },
+  {
+   "id": "sv-backup-loss",
+   "question": "A person whose stack is destroyed comes back from their last backup. What have they lost since that copy?",
+   "options": [
+    {
+     "id": "skills",
+     "label": "Skills gained",
+     "detail": "Their skills go back to what they were at the copy; memories and feelings stay"
+    },
+    {
+     "id": "skills-and-memories",
+     "label": "Skills and memories",
+     "detail": "They are who they were at the copy. Others remember the days they do not"
+    },
+    {
+     "id": "nothing",
+     "label": "Nothing",
+     "detail": "A backup restores the person as they died"
+    }
+   ],
+   "lean": "skills-and-memories",
+   "why": "A copy cannot hold what came after it, and the gap is what gives a backup its price",
+   "from": "docs/development/altered-carbon-tie-ins.md",
+   "asked": "2026-12-27",
+   "slices": [
+    "sv-s7"
+   ]
+  },
+  {
+   "id": "sv-freight-left-behind",
+   "question": "A mind is sent down a link into a body far away. That is a copy. What becomes of the one left behind?",
+   "options": [
+    {
+     "id": "erased-at-once",
+     "label": "Erased at once",
+     "detail": "As the books have it. If the link fails part-way, the person is lost"
+    },
+    {
+     "id": "kept-until-proved",
+     "label": "Kept until the copy is proved",
+     "detail": "The original sleeps until the far end confirms, then is erased. For a time there are two"
+    },
+    {
+     "id": "player-chooses",
+     "label": "You choose each time",
+     "detail": "Erase, keep both as duplicates, or bring the copy back"
+    }
+   ],
+   "lean": "kept-until-proved",
+   "why": "It keeps a failed link from costing a person, and makes the moment of two an honest part of travelling this way",
+   "from": "docs/development/altered-carbon-tie-ins.md",
+   "asked": "2026-12-27",
+   "slices": [
+    "sv-s8"
+   ]
+  },
+  {
+   "id": "sv-their-goods",
+   "question": "Should our merchants and towns stock Altered Carbon's goods, such as empty stacks and neural receivers?",
+   "options": [
+    {
+     "id": "no",
+     "label": "No",
+     "detail": "Their goods stay at the traders their own mod gives them to"
+    },
+    {
+     "id": "by-tag",
+     "label": "Yes, by tag",
+     "detail": "Our merchants of high technology may carry them, through their trade tags, with no change to their prices"
+    }
+   ],
+   "lean": "no",
+   "why": "How their goods are found is part of their mod's balance",
+   "from": "docs/development/altered-carbon-tie-ins.md",
+   "asked": "2026-12-27",
+   "slices": [
+    "sv-s14"
+   ]
+  },
+  {
+   "id": "sv-spies",
+   "question": "Edited captives sent home as agents, agents in borrowed bodies and puppet leaders are spies. You left spies for later in the client states record. Do these ideas open them?",
+   "options": [
+    {
+     "id": "sketches",
+     "label": "Yes, as sketches only",
+     "detail": "They stay in the record as ideas and may be planned when you ask. Nothing is built"
+    },
+    {
+     "id": "not-yet",
+     "label": "Not yet",
+     "detail": "They are marked as waiting for your word on spies, and no plan names them"
+    }
+   ],
+   "lean": "sketches",
+   "why": "They rest on things their mod already does (editing a mind's loyalty, goodwill for a stack sent home), so they are worth keeping in view",
+   "from": "docs/development/altered-carbon-tie-ins.md",
+   "asked": "2026-12-27",
+   "slices": [
+    "sv-s17"
+   ]
+  },
+  {
+   "id": "sv-done-to-you",
+   "question": "Raiders who have really seen your neural matrix could come for its stacks and ask a ransom by radio. Under which setting?",
+   "options": [
+    {
+     "id": "others-deal",
+     "label": "Under \"Others deal as you do\"",
+     "detail": "The setting you chose for the fine chemicals' dealings, which starts off"
+    },
+    {
+     "id": "own-setting",
+     "label": "A setting of its own, off",
+     "detail": "So it can be on while the other dealings are off, or the other way round"
+    },
+    {
+     "id": "never",
+     "label": "Never",
+     "detail": "Other factions never take your stacks"
+    }
+   ],
+   "lean": "others-deal",
+   "why": "It is the world answering in kind, which is what that setting is for, and one switch is easier to find",
+   "from": "docs/development/altered-carbon-tie-ins.md",
+   "asked": "2026-12-27",
+   "slices": [
+    "sv-s18"
+   ]
+  },
+  {
+   "id": "sv-stack-under-water",
+   "question": "A person's stack lies in a flooded compartment of the submarine's wreck. What does the water do to it?",
+   "options": [
+    {
+     "id": "keeps",
+     "label": "It keeps",
+     "detail": "A stack is sealed. Her crew wait on the seabed until she is raised"
+    },
+    {
+     "id": "spoils",
+     "label": "It spoils after a time",
+     "detail": "Raising her becomes a race, as rescue is"
+    },
+    {
+     "id": "lost",
+     "label": "It is lost",
+     "detail": "Flooding destroys it, as it does food and medicine"
+    }
+   ],
+   "lean": "keeps",
+   "why": "Their stacks already survive a destroyed neck, and a crew waiting to be raised is the better story",
+   "from": "docs/development/altered-carbon-tie-ins.md",
+   "asked": "2026-12-27",
+   "slices": [
+    "sv-s13"
+   ]
   }
  ]
 }

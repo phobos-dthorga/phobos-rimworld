@@ -142,6 +142,12 @@ Each row: what it reads and changes; the four questions (lets, stops, changes, w
 | PU19 | **Inbound: pull the plugs** | Our radars already see IRBM missiles (Radio.Irbm) → the alert offers "Disconnect every antenna" (PU3) and, after the strike, "Reconnect" | **Lets** a radar earn its keep. **Changes** a missile alert into a drill | C#, a button on an alert we already send | Tiny. **Take** after PU3 |
 | PU20 | **What players read** | A letter after a strike that tripped kit: what is off the air, why (in plain, in-world words), and how it comes back | **Lets** players understand without the guide | XML words, C# list | **Take** with PU1 |
 
+**A proposed row, not yet numbered or chosen** (added 27 Dec 2026 from [Altered Carbon tie-ins](altered-carbon-tie-ins.md), SV35) [A]:
+**implants and stored minds.** The rows above cover radios, towns, relays and vehicles; none covers electronics worn in the body or a
+machine that stores people. Proposal: they **trip as a radio does and are never destroyed** (the owner's rule above). A person with such an
+implant is stunned, as the game's own EMP already stuns them; a machine that stores minds trips off until reset, and what it holds is
+kept. A shielded room (PU4, not built) does not trip. It would be a tie-in through `IRadioPulseTaker`, built only with that record's go.
+
 ## Questions for the owner (on the Decisions page)
 
 1. **How tripped kit comes back** (`pulse-recovery`): a colonist's short reset job, or by itself after a day (the lean); by itself only;

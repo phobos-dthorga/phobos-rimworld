@@ -152,6 +152,11 @@ works from `duplicateOf` and the person's own ID number, both read off the perso
   (`AC_StackDuplicating_*`). Its copies could be read as DU1 to DU7 read Anomaly's. **Unverified**: whether a resleeved person is a new
   pawn with a new ID number. If so, their radio licence and searched mark would not follow them into the new body, and a tie-in would
   need to follow the stack. Worth reading its public source before any build.
+  - **Answered on 27 Dec 2026, from its code [C]: yes.** The mind is written over the sleeve's own pawn, so the person takes the
+    sleeve's ID number, and a needlecast does the same while it lasts. Not yet seen in a save. Our records key a person three ways
+    (ID number for the licence, the searched and keepsake marks, copies' papers and gazette readers; load ID for hours of practice;
+    the pawn itself for live correspondences), and each loses a resleeved person. The remedy proposed is one "who is this person"
+    service, answered there by the mind's own number: [Altered Carbon tie-ins](../altered-carbon-tie-ins.md), SV23 and SV37.
 
 ## Risk and settings
 

@@ -1,0 +1,348 @@
+# Altered Carbon 2 and our mods: minds on our links, bodies kept by our machines, and minds held (27 Dec 2026)
+
+**Status (27 Dec 2026):** record only. Rows SV1 to SV83 are ideas, each waiting for the owner's word; the list is
+`config/designs/sv.json`, every slice a sketch and none with a go. Nine cards are on the Decisions page
+([the cards](#the-cards)). No setting is added, removed or changed.
+
+**Where it came from.** The owner, 27 Dec 2026 [O], with their own guide to the mod attached: "This is strictly a research and
+record purview. But I want to explore cool ideas for interoperability between this mod and that of ours even if they're 'far out
+there' ones that might not exist in the world of today, or are even a blending of both, modern, real-world, tech with that of far,
+out there, ideas." On the first plan [O]: "Have you worked this plan with our other, current, designs and their handoffs in mind? Do
+any of the other designs and perhaps their handoffs need to be actually changed, added towards, etc.? Maybe we can even play-off the
+grimly based and dark nature that the world of Rimworld revolves around? Where morals can largely be an afterthought in desperation
+to not only strive to survive, but to gain an edge over your enemies and even allies as well?"
+
+**The mod:** [Altered Carbon 2: ReSleeved](https://steamcommunity.com/sharedfiles/filedetails/?id=2196278117) by Helixien, with
+[Needlecast Range Settings](https://steamcommunity.com/sharedfiles/filedetails/?id=3841712462) by kai, both in the owner's list. In
+its words: a **stack** holds a person's mind, a **sleeve** is a body, and **needlecasting** is working another body from afar.
+
+**How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise;
+**[C]** read in our code, Defs or records, or in the other mod's code and XML, on 27 Dec 2026; **[S]** a named source, read as a
+search excerpt on 27 Dec 2026 with the paper itself not opened; **[unverified]** a real-world claim with no source read.
+
+## Read this first
+
+- **Nothing here is built.** Each row waits for the owner's word, a slice at a time.
+- **One idea under all of it** [A]: their mod makes a person into data and a body into equipment. Our mods move data honestly
+  (links, bit rates, delay, jamming, stores) and keep equipment honestly (power, heat, wear, parts). So a tie is nearly always one
+  of three moves: **a mind rides our links**, **a body is kept by our machines**, or **a mind held is a lever**.
+- **One likely fault today** [C, not seen in play]: a new sleeve is a different pawn to the game, and our radio licence, searched
+  mark, keepsake mark and live correspondences are kept by the pawn. A resleeved person very likely loses them
+  ([what their code says](#what-their-code-says-c)). SV23 is the check, from a save, before anything else.
+- **An earlier "no" is reopened.** [Radio ties with other mods](radio-ties-with-other-mods.md) (27 Nov 2026) argued against joining
+  "Altered Carbon's casting relays: a fictional signal with its own range in world tiles; nothing of ours to add". The rule behind
+  it stands: never bolt a second, false physics onto theirs. **These rows keep it another way: their signal stays theirs, and ours
+  is a second road for the same mind**, with our real limits. Card `sv-cast-road` asks whether that row changes.
+- **The grim rows follow rules the owner already set** for the fine chemicals works' dealings
+  ([part four](chemistry-fine-chemicals.md#part-four-dealings), cards of 24 Dec 2026), not asked again:
+  [the rules](#g-a-mind-held-is-a-lever-sv65-to-sv83).
+- **Their balance is theirs.** No row changes their recipes, prices or range. Every tie is optional and switches itself off, with
+  one log line, when a name it looks up has moved.
+- **Their 1.7 support** [C]: the mod ships no 1.7 folder, so the game loads its 1.6 one. It runs in the owner's game; watch it at
+  each update. **Their licence, public source and the author's activity are not yet read**, and must be before any build
+  (`python scripts/source-repos.py`, `python scripts/workshop-research.py report`).
+
+## What their code says [C]
+
+Read on 27 Dec 2026 from the decompile kept in `.local/` and the mod's XML, summarised in our words. Nothing here was seen in play.
+
+| What | The finding | Matters for |
+| --- | --- | --- |
+| **A new sleeve** | The mind is written over the sleeve's own pawn (`NeuralData.OverwritePawn`), so the person's `thingIDNumber` becomes the sleeve's. The old body stays a separate dead pawn. A needlecast does the same while it lasts | SV23 |
+| **What the mind carries** | Name, ages, faction, beliefs, backstories, traits, skills, relations, thoughts, records, work priorities, policies, guest status, royalty and psycasts. Ordinary health conditions are not carried | SV23, SV26 |
+| **A number for a mind** | `NeuralData.stackGroupID`, shared by a mind and its copies; `isCopied` tells an original from a copy. It is given as a count plus one, so two may collide [A: inferred] | SV23, SV37 |
+| **A hook for other mods' data** | `ModCompatibilityEntry`, public and abstract, carries another mod's data with a mind. Its list of kinds is private, so joining it needs a by-name lookup | SV23 |
+| **Whether a cast holds** | `Hediff_RemoteStack.GetConnectStatus`, asked every 30 ticks. `EndNeedlecasting` ends one. Both public; neither virtual, and no events | SV1, SV4, SV6 |
+| **Range** | `Building_NeuralMatrix.NeedleCastRange`: 1 tile, plus 5 for each powered, tuned relay, six at most. `InNeedlecastingRange` passes if any powered matrix on a loaded map has both ends in range. The Range Settings add-on changes the first and replaces the second | SV1: hook the status, never these two |
+| **Registering** | Sets which matrix a stack is tracked to. **It is not a backup**: a destroyed stack restores nothing | SV13 |
+| **Editing** | Their editor changes a mind's faction, beliefs and loyalty, at the cost of `stackDegradation` (0 to 1; brain trauma risk above 0.8; heals about 1% a day) | SV67, SV69 |
+| **Sending a stack home** | Filled stacks cannot be sold. A stack gifted to its own faction gives +8 goodwill | SV50 |
+| **Other factions** | Pirates carry stacks at 5 to 20%, ancient soldiers 20%, the Empire 5 to 27%. **Nobody but the player casts.** One quest (an introduction); none to return a stack | SV50, SV51, SV83 |
+| **Loss** | A destroyed neck drops the stack instead of deleting it. A stack is truly lost when the loose item is destroyed (125 health) or an ordinary one goes with its corpse. Archotech stacks survive that | SV38, SV46 |
+| **EMP** | The game's own react-on-damage comp gives a brain shock to holders of a stack, receiver, fuse or dreamcatcher | SV35 |
+| **Empty sleeves** | `AC_Utils.IsEmptySleeve` is public; their game component keeps the list | SV24 |
+| **Grief** | They change `PawnDiedOrDownedThoughtsUtility`, the method [life on the air](radio-life-on-the-air.md) names for news of a death | SV57 |
+| **Buildings** | All on `CompPowerTrader`: matrix 2,500 W, stack cache 75 W, connector 200 W, editor 350 W, relay 500 W, gestator 450 W, sleeve casket 125 W. A cryptosleep casket links to the matrix as a facility | SV10, SV20, SV25 |
+| **The voice synthesizer** | +0.2 Talking and +0.2 social impact | SV60 |
+
+## The ideas
+
+**How far:** **Near** is data or a small hook on what is built; **Middle** is new code on built systems; **Far** needs things not
+built yet, or a new kind of play. **Risk** follows the shared rule: losing a person at once is high, and a high risk's setting
+starts off. Every grade here is the agent's [A].
+
+### A. A mind rides our links (SV1 to SV12)
+
+| # | Row | What it is | Rests on | How far; risk |
+| --- | --- | --- | --- | --- |
+| SV1 | **A second road for a cast** | Past their range, a cast may ride our data links (radio, cable, satellite) wherever a route with enough bit rate exists. Their own range works as it does | Our link sums and the way-finder of [mail and data](remote-mail-and-data.md) (RMD16); their `GetConnectStatus` | Middle; moderate |
+| SV2 | **Grades of cast, by bit rate** | A body sends far more than it receives: the senses gather about a billion bits a second and a person acts on about ten [S: Zheng and Meister]; an eye alone sends about ten million [S: Koch and others, scaled, to check]. So a link is lopsided: **full cast** on a fast link, **narrow cast** on a slow one (poor sight, clumsy hands), **orders only** on a trickle (the body acts as a sleepwalker on simple orders). The three thresholds are authored [A] | The bit rates [data links](radio-data-links.md) already give | Middle; low |
+| SV3 | **Delay you can feel** | A cast is hands-on work over a far link. Under 0.2 s nothing; 0.3 to 0.5 s slower aim and surgery; past 0.6 s no fine work [S: telesurgery, below] | [Signal delay](signal-delay.md)'s `HandsOnDelayRule` and `RoundTrips`, built with no user yet | Near; low |
+| SV4 | **A cast can be jammed, and heard** | Jamming is noise in the link sum, so it degrades a cast before it cuts it; the caster then wakes sick at home. A cast is an emitter, and can be found | [Electronic warfare](electronic-warfare.md): EW1, EW12, EW15 | Middle; moderate |
+| SV5 | **A cast sealed by code book** | An unsealed cast that is overheard shows the listener what the body sees | Code books (ML28; air code books designed) | Far; moderate |
+| SV6 | **A relay in orbit** | A casting relay as a satellite payload. A low satellite gives a cast only while it passes; a high one all day, with half a second of delay (SV3) | [The satellite kit](satellite-kit.md) | Middle; low |
+| SV7 | **A relay on wheels, wings and hulls** | A relay fitting: a command truck with a casting cradle, an aircraft as a flying relay | Vehicle fittings and stations | Middle; low |
+| SV8 | **No casts under water** | Radio hardly enters sea water. A dived boat gets orders only (SV2); she comes shallow and raises a mast for a real cast | [The strategic submarine](strategic-submarine.md) | Far; low |
+| SV9 | **Sun, rain and noise** | A solar flare, rain on a satellite link or a noisy machine beside the relay degrade a cast, from weather and noise the game holds. No dice | The link sums as they are | Middle; low |
+| SV10 | **Their machines make radio noise** | The matrix, gestators and relays join the machine noise model, so a matrix beside the radio room is heard on the bands | [Machine noise](radio-machine-noise.md); `python scripts/machine-noise.py` shows what it gives them today | Near; none |
+| SV11 | **A moonbounce cast** | A cast by way of the Moon: 2.5 s of delay and a trickle, so orders only, very slowly | Moonbounce (built) | Far; none |
+| SV12 | **What a body does when the link drops** | Chosen for each body, as a remote vehicle's is: hold, walk home, or carry on with the last order. Today a dropped cast far from home may lose the body | The lost-link choice of [autonomous vehicles](autonomous-vehicles.md) | Middle; lowers a risk |
+
+### B. A mind is data (SV13 to SV22)
+
+| # | Row | What it is | Rests on | How far; risk |
+| --- | --- | --- | --- | --- |
+| SV13 | **Backup by link** | A registered person's mind is copied to the home store on a schedule. If the stack is truly destroyed they come back from the last copy, without what they learned and felt since (card `sv-backup-loss`) | The store (`IDataFile`), transfers at the link's speed, and the computers kit's copies (CK16, not built) | Middle; **high**, setting off |
+| SV14 | **An honest size for a mind** | Real yardstick: about a petabyte [A: a ballpark from synapse counts; one cubic millimetre of cortex took 1.4 petabytes of pictures, S: Shapson-Coe and others]. By FT8 that is about 100 million years [A]. So an authored "stack image" of about 2 TB, one top-grade tape: six days at 30 Mbit/s, and never by HF (card `sv-mind-size`) | The kit's tape and link figures | Near; a figure |
+| SV15 | **People as freight** | A mind sent down a link into an empty stack and a waiting sleeve at a camp, a client town, the submarine or the gravship. Travel time is size over bit rate. **It is a copy, then a deletion**, and the row says what becomes of the one left behind (card `sv-freight-left-behind`) | SV13, SV14; CK28's way out | Far; **high**, setting off |
+| SV16 | **A stack in the post** | The slow, safe way: a stack by courier aircraft, parachute drop or pod, sleeved on arrival | Airdrops, autonomous aircraft | Near; moderate (the courier can be lost) |
+| SV17 | **Stored minds at work** | A stack held in the matrix, wired to a rack, works without a body: research help, reading recon pictures, a radio net by text | The kit's mind slot (`ComputerMinds`), built for persona cores | Far; moderate |
+| SV18 | **Stored minds get mail** | Someone on the shelf reads and answers mail and keeps their pen pals. On a shelf with no matrix they cannot, and their pen pals notice the silence | Radio mail, correspondences | Middle; none |
+| SV19 | **Fast time** | Minds in a server live faster than the clock, as fast as computing and cooling allow: a season of study in a week, paid in watts and heat | The kit's jobs and heat | Far; low |
+| SV20 | **The matrix is a computer** | Under the one systems model the matrix has heat, parts, wear and service. Too hot, it slows: casts drop first, stored minds are kept to the last | [The one systems model](machine-systems.md) | Middle; moderate |
+| SV21 | **Bit errors hurt** | A copy or cast over a noisy link with no error correction adds a little of their degradation; a good link adds none | Link margins | Far; moderate |
+| SV22 | **The rogue core and the shelf** | Where persona cores can go rogue (the owner's setting, off), one at a desk that reaches the matrix could copy, edit or hide a stored mind. One answer to the open question of what a rogue core may do at a desk | `RogueCores`; the remote mail record's control-room desk | Far; **high**, within that setting |
+
+### C. A body is equipment (SV23 to SV38)
+
+| # | Row | What it is | Rests on | How far; risk |
+| --- | --- | --- | --- | --- |
+| SV23 | **What follows the mind, what follows the body** | **The first check.** Our records hang off a person three ways [C]: licence, searched and keepsake marks, copies' papers and gazette readers by `thingIDNumber`; hours of practice by load ID; live correspondences by the pawn. A new sleeve is a new pawn, so some would be lost. They belong to the mind; the chart of wounds belongs to the body. **The remedy proposed [A]: one "who is this person" service in the Framework**, game-free, which a tie-in answers by the mind's number, held by a code guard (the one-place rule). `Practice.CopyAll` is the precedent | [Identity cards](archive/identity-cards.md); their `stackGroupID` and `ModCompatibilityEntry` | Near; fixes a fault |
+| SV24 | **Empty sleeves are not people** | Triage, care needs, helper jobs, gazette head counts and town counts must not take an empty sleeve for a colonist. To check | Their `IsEmptySleeve` | Near; none |
+| SV25 | **A standby battery for life support** | Our standby battery, an upgrade only radio stations use so far, offered on gestators, sleeve caskets and the matrix, with a warning of hours left. A gestator loses its sleeve after a day without power | `CompPhobosStandbyBattery`; upgrade queues | Near; lowers a risk |
+| SV26 | **A logbook for each sleeve** | A sleeve has a record as a machine has: when grown, its grade, who has worn it, what it has been through | The chart's body part (RMD9, as added below) | Middle; none |
+| SV27 | **Care for sleeve shock** | Monitors, fluids and pain relief shorten or soften sleeve shock, matched by what the condition does, never by its name | Care needs as data rows | Near; none |
+| SV28 | **Triage knows about stacks** | A dying person with a stack and a sleeve ready is tagged for stack recovery, not heroic surgery; one with no stack goes first. Changed by belief | Triage | Middle; moderate |
+| SV29 | **"Untreatable: consider a new sleeve"** | The chart offers resleeving as an honest choice for what cannot be cured | Condition danger | Near; none |
+| SV30 | **Clean air for gestators** | Smoke or bad air in the gestator room marks the sleeve growing there | Gases and air | Middle; low |
+| SV31 | **Gestators wear** | Pump, heater and sensors as parts. A neglected gestator grows a poorer sleeve: grade from upkeep, not chance | The one systems model | Middle; low |
+| SV32 | **Neutroamine of our own, and a growth medium** | The fine chemicals works plans to make neutroamine (slice `fc-s2`). A sleeve takes 228 to 588 of it [O: the owner's guide], so gestators are that kettle's largest use. The broth kitchen (FC27) could make a medium that stretches it [A: authored] | [Fine chemicals](chemistry-fine-chemicals.md) | Far; none |
+| SV33 | **Sleeves kept without power** | A cryoprotectant charge lets a casket hold its sleeve through a long power cut, with a careful rewarming [unverified]. Twin of the cold store (FC29) | Fine chemicals | Far; low |
+| SV34 | **Sleeves bred for the job** | A high-g sleeve for a jet pilot, a cold-water one for boat crews, through the game's own genes | Biotech's genes; the F-35B's pilot | Far; none |
+| SV35 | **A pulse reaches every stack** | The nuclear pulse stuns stack holders, trips the matrix off and drops every cast, until a reset. **Nothing is destroyed**: the owner's rule for the pulse | [The nuclear pulse](nuclear-pulse-and-radio.md), `IRadioPulseTaker` | Middle; moderate |
+| SV36 | **A blast reaches people in caskets** | One XML row tells our blasts and bursts about people held inside their caskets and gestators | `PhobosHeldPawnsDef` | Near; none |
+| SV37 | **A copied mind is a duplicate** | Their stack copies read as our identity cards read Anomaly's duplicates: a mirrored card, its own licence, two letters in the same hand, "become their own person" (DU1 to DU7) | [Keepsakes and duplicates](archive/identity-keepsakes-and-duplicates.md) | Middle; none |
+| SV38 | **A death inside a closed room** | Our closed rooms hold people in a ledger (RL1, RL7). Their mod drops a stack when its holder dies. Where it lands while the room is closed is not known. To check before the submarine's wreck is built | [Rooms that close](rooms-that-close.md) | Near; may be a fault |
+
+### D. Vehicles, aircraft and boats (SV39 to SV47)
+
+| # | Row | What it is | Rests on | How far; risk |
+| --- | --- | --- | --- | --- |
+| SV39 | **The stack beacon** | As an aircraft's distress beacon does: a lost stack sends a short burst now and then (the real one: 406 MHz, 5 W, half a second about every 50 seconds, with a weak homing signal on 121.5 MHz [S: ITU-R M.633, NOAA SARSAT]; a stack's own power is authored and far lower [A]). A satellite gives a rough fix, then a search on foot with a direction finder. **It uses the beacons the satellite kit and autonomous aircraft records already name, never a second kind** | Those beacons; direction finding (EW12) | Middle; lowers a risk |
+| SV40 | **The pinger** | A stack lost at sea pings under water for 90 days, as a flight recorder does [unverified]. Working boats' salvage and the submarine's ears find it | [Working boats](working-boats.md) | Far; lowers a risk |
+| SV41 | **The pilot is the black box** | A shot-down aircraft's stacks survive the wreck as a flight recorder would [unverified figures]. Search and rescue gains "recover the stack" | Attack runs `ar-s4`; the F-35B's `f35-s9` | Middle; none |
+| SV42 | **Crew by cast** | A vehicle crewed by cast sleeves: lose it and lose bodies, not people. The vehicle's own radio carries the cast (SV1) | Vehicle radios | Middle; low |
+| SV43 | **A mind as the driver** | A stack fitted in the avionics bay flies the aircraft with no link to jam. Its skill is the person's | The mind slot; autonomous aircraft | Far; moderate |
+| SV44 | **The vehicle is the sleeve** | Further: the mind is the truck, the boat, the base, and answers the radio in its own voice | The one systems model | Far; not graded |
+| SV45 | **Casket bays** | Powered sleeve caskets as a fitting, on the house battery and never shed, as life support is | Fittings; the shedding order | Near; none |
+| SV46 | **Her dead come home, alive** | The submarine's loss has "her dead come home" as corpses (LS29). With stacks they come home as people, if she is raised; until then her crew wait on the seabed (card `sv-stack-under-water`) | [Her loss](strategic-submarine-loss.md): LS23, LS29 | Far; lowers a risk |
+| SV47 | **The gravship as an ark** | The gravship carries a matrix. A jump breaks every cast; a colony can travel on the shelf | Odyssey | Far; not graded |
+
+### E. Factions, towns and news (SV48 to SV58)
+
+| # | Row | What it is | Rests on | How far; risk |
+| --- | --- | --- | --- | --- |
+| SV48 | **Embassy sleeves** | A sleeve kept at a client town and cast into: talks in person, with full social skill, without the journey | [Client states](client-states-wars-diplomacy.md); SV1 | Far; low |
+| SV49 | **The specialist on call** | A town asks by radio for a surgeon; ours casts into a sleeve there and operates, with SV3's delay. The owner's own far ward works the same way | Town help by radio | Far; low |
+| SV50 | **Stacks as hostages and ransom** | A treaty sealed by exchanged stacks, as treaties were once sealed by exchanged hostages [unverified: the history to be read first, by the owner's rule for society cards]. Ransom and return asked by dispatch | Treaties; dispatches; their goodwill for a stack sent home | Middle; moderate |
+| SV51 | **The enemy who comes back** | A raid leader with a stack returns and remembers our walls, unless the stack is taken | The knowledge kit (FA21 to FA24) | Far; moderate |
+| SV52 | **Refugees on a shelf** | A hundred people arrive as a crate of stacks. Settling them is limited by how fast sleeves are grown | [Settling people](settling-people-with-clients.md) | Far; none |
+| SV53 | **Body works** | A kind of town hall that grows sleeves: sells them, does well after a war, takes neutroamine | [World industry](world-industry.md) | Far; none |
+| SV54 | **Old stacks in abandoned places** | Stripping an abandoned clinic turns up people stored decades ago | World industry's abandoned places (wi-s4.9) | Middle; none |
+| SV55 | **Sleeve insurance** | A town's insurer pays for a new sleeve; premiums follow how the colony lives | The living economy | Far; none |
+| SV56 | **The gazette tells them apart** | A sleeve's death is not an obituary. Returns, copies and arrivals by link are news | [The colony gazette](colony-gazette.md) | Near; none |
+| SV57 | **News of a death by radio** | Our idea that news of a death travels by radio and their change to grief touch the same game method. To check they agree | [Life on the air](radio-life-on-the-air.md) | Near; a check |
+| SV58 | **Sold at our merchants** | Whether our traders and towns stock their goods (card `sv-their-goods`) | [Trade stock](trade-stock.md) | Near; none |
+
+### F. On the air, and far out (SV59 to SV64)
+
+| # | Row | What it is | Rests on | How far; risk |
+| --- | --- | --- | --- | --- |
+| SV59 | **The callsign follows the mind; the voice does not** | After a new sleeve, regulars on the net do not know the voice for a few days. Whether a Morse fist is the mind's or the hand's is left as a question [A: the hand's, mostly] | Radio licences; life on the air | Middle; none |
+| SV60 | **The voice synthesizer reads better** | Their implant raises Talking. If our voice links read Talking, it works today. To check | Voice links | Near; a check |
+| SV61 | **A stowaway by signal** | The great dish catches a cast not meant for us. Stored, a stranger asks for a body | The telescopes' odd signal (HT14), where danger may follow an answer | Far; moderate |
+| SV62 | **A mind in orbit** | A recon satellite with a person in it in place of a core. Mail matters, and leave is a cast home | Recon satellites; the mind slot | Far; moderate |
+| SV63 | **The last burst** | At a sleeve's death the stack sends where it is and its last minute: a fix for rescue (SV39), and honest news of what killed it | SV39 | Far; none |
+| SV64 | **Night programme** | The radio station's late broadcast and their dreamcatcher: better dreams where the station is heard | The radio station | Near; none |
+
+### G. A mind held is a lever (SV65 to SV83)
+
+**The owner's rules for dealings**, set for the fine chemicals works and kept here:
+
+- **The decent route always exists, and always costs more** [A, in that record].
+- **Cruelty wins on speed and loses on something the player cares about** [O, card `fc-cruelty`].
+- **Each dark act is the player's own order, and has a setting of its own** [O, card `fc-dark-settings`: "One each"].
+- **A deed is known only by who really saw it** (FC42): the one ordered to do it, a prisoner later released, a visitor in the room,
+  the colony's own gazette. Honest data, never a roll.
+- **What others do in return sits behind "Others deal as you do", which starts off** [O, card `fc-both-ways`].
+- **Anyone may be ordered; a prisoner costs less** [O, card `fc-prisoner-exception`].
+
+| # | The act | The edge | The cost, and who can find out | Rests on |
+| --- | --- | --- | --- | --- |
+| SV65 | **Question a captured mind** | What that raider truly knew: the plan they were part of, their town's strength | A mark a reader can find on the stack afterwards, as our searched mark is; whoever ran it | The knowledge kit, as one more way of learning (a data row) |
+| SV66 | **Fast-time questioning** | A year alone in a server, in a day. Answers by morning | The mind comes back damaged, which anyone who reads it sees. **The decent route:** ordinary questioning, in days | SV19, SV65 |
+| SV67 | **The sleeper** | A captive's loyalty edited, then sent home, which even earns goodwill: an agent who reports by numbers station | Editing leaves damage; a cracked agent is found, and that faction is lost for good | **Spies, left for later by the owner (DY6): card `sv-spies`.** [Numbers stations](numbers-stations.md) |
+| SV68 | **Wearing their face** | Our own agent in a captured raider's body walks into their town | Their radio operators hear a wrong voice and a wrong fist (SV59, turned round) | SV67 |
+| SV69 | **The puppet leader** | A leader's stack held, and an edited one handed back: a client state with no treaty | If it comes out, lost for good; the puppet may crack | **The "person to hold" the leash (FC40) waits for** |
+| SV70 | **Roll someone back** | Last week's copy of a quarrelsome ally, a colonist who broke, or someone who learned a secret, restored. For them the quarrel never happened | Everyone else remembers the missing days; letters in their own hand they never wrote (DU5) | SV13. Never by a doctor acting by rule: the player's order only |
+| SV71 | **Safekeeping** | Allies' backups kept "for their safety". Whoever holds the copy holds the leader | A new entry in the trust ledger (DS7) if they come to see it so | SV13 |
+| SV72 | **The tapped relay** | Allies sold a place on our casting relays, and seen through | Found only by one who really checks the traffic; then trust falls hard | SV1, SV5 |
+| SV73 | **Expendables** | The worst sleeves cast into fire, gas, radiation or the front rank. The service sold: towns pay to have their ground cleaned | Bodies and neutroamine; what dying again and again does to the one casting | SV1; world industry's smoke and clean-up (wi-s4.8) |
+| SV74 | **The trial sleeve** | An empty sleeve as the test body for a new batch, a gas, a crash. **The decent route made flesh:** nobody is harmed, and it costs 19 days and 228 neutroamine where a prisoner costs nothing and tells by morning | The price itself | The trial ladder (FC36) and the living host (FC37) |
+| SV75 | **Spare parts** | Awful sleeves grown for their organs | The organ price falls as it is flooded; beliefs | The living economy |
+| SV76 | **The copy mill** | Their skilltrainers kill the donor. So the best crafter is copied and the copies fed in, for ever | Each copy is a person and knows what they are for; witnesses; beliefs; the original's mood | SV37; trade stock |
+| SV77 | **Ten of your best** | Ten copies of one researcher, kept on racks, working | They can go wrong as a persona core can; the same setting guards it | SV17 |
+| SV78 | **Sentences on the shelf** | Prisoners as stacks eat nothing and escape nowhere. In fast time, a hundred years in a week | Who comes out is not who went in; a released prisoner is a witness | SV19 |
+| SV79 | **Conscripts from the shelf** | In a bad hour, edited captives in awful sleeves as a first wave | They break in battle; survivors are witnesses | SV67 |
+| SV80 | **Allies' dead, found first** | The beacon finds their fallen as well as ours. Returned free, for silver, or read first and then returned | The mark of SV65, if they look | SV39, SV65 |
+| SV81 | **Neutroamine as a lever** | Once we make it, every rival's body works needs it. Sold, rationed, or the ships stopped | Towns remember, and their friends hear. Twin of the cure withheld (FC39) | SV32, SV53 |
+| SV82 | **The burning** | Real death, done in public and broadcast, as a warning | Some are warned off and others come in earnest; which, by who really heard it | Propaganda broadcasts (built) |
+| SV83 | **Done to the colony** | Raiders who have really seen the matrix come for its stacks, then ask a ransom by radio; a stolen stack's beacon gives a rescue to mount. An ally's embassy sleeve in our base is their eyes | **High**: the colony's people. Card `sv-done-to-you` | Faction attacks' "a prize" (FA16) and "unknown is no target" (FA24) |
+
+**The agent's view [A]:** a dark act is worth building only where someone can find out, which is why every row names who could
+know. The strongest three: **SV70**, which cuts at what a person is; **SV69**, which answers a wait in a design of the owner's;
+and **SV74**, the kind choice that costs more.
+
+## The agent's picks, and where it would stop [A]
+
+| Order | Rows | Slice | Why |
+| --- | --- | --- | --- |
+| 1 | SV23, SV24, SV38, SV57, SV60 | `sv-s1` | Checks from a save and the code; SV23 is very likely a fault today |
+| 2 | SV25, SV36, SV45 | `sv-s3` | Small, and guards a 49-day sleeve from a power cut |
+| 3 | SV1 to SV3, SV12 | `sv-s4` | The flagship tie: the delay hook's first user, and satellites matter |
+| 4 | SV39, SV41 | `sv-s6` | The most ours: real distress-beacon practice, and a search on foot |
+| 5 | SV13, SV14 | `sv-s7` | The largest change to play; SV70 and SV71 grow from it |
+| 6 | SV65, SV69, SV74 | `sv-s16`, `sv-s17` | Once the fine chemicals' dealings are built, since they share its ledger and witnesses |
+
+**Where it would stop:**
+
+- **Not SV14 at real size.** A petabyte cannot move in a game year on anything we model.
+- **Not their recipes or prices.**
+- **SV5, SV51 and SV83 are behaviour of other factions that their mod does not have**: nobody but the player casts. Large, and ours alone.
+- **SV15 changes what a colony is.** Recorded in full; built last, if at all.
+
+**Where the agent disagrees with the books [A]:** sending a mind down a link is copying it and then deleting the original. The
+books pass over this. SV15 says so and gives the owner the choice. On a narrative view of identity the backup is the sharper case:
+the restored person has a gap in their story that everyone else remembers, and SV70 makes a weapon of that gap.
+
+### The four questions, for the picks
+
+| Rows | Lets | Stops | Changes | Who else notices |
+| --- | --- | --- | --- | --- |
+| SV23 | A person keeps their licence, pen pals and marks through a new body | Nothing | Nothing the player does; it mends what resleeving breaks | The radio log, the correspondents, the gazette |
+| SV25 | Life support rides through a power cut | Nothing | Where a battery upgrade is worth fitting | The alert, the grid |
+| SV1 to SV3, SV12 | A cast beyond their range, wherever our links reach | A full cast over a thin or slow link | Where masts, relays and satellites are put | Listeners and jammers (SV4), the link sheets |
+| SV39, SV41 | A lost stack can be found | Nothing | A death far from home into a search | Satellites, direction finders, and anyone else listening |
+| SV13, SV14 | A destroyed stack is not the end | Nothing; the lost time is the price | What a fast link and a store are worth | The person and everyone who knew them since the copy |
+
+## Risk and settings [A]
+
+Each grade is a proposal until the owner confirms it. Nothing here is a setting yet.
+
+| Rows | What can be lost, how much at once, and whether it is seen coming | Grade | Setting |
+| --- | --- | --- | --- |
+| SV13 | Days of a person's learning and feeling, at once, on a death the player may not foresee | High | Its own, off |
+| SV15 | A person, if the link fails between the copy and the deletion | High | Its own, off |
+| SV22 | A stored mind copied, edited or hidden by a rogue core | High | Within "Persona cores can go rogue" (off) |
+| SV83 | The colony's stored people, taken in a raid | High | Card `sv-done-to-you` |
+| SV1, SV4, SV20, SV35 | A cast dropped; the body waits or walks home (SV12) | Moderate | On |
+| SV65 to SV82 | Each by the player's own order, with its whole consequence | As that record's dealings | One each; the agent's default there is on |
+
+## Cross-links
+
+**Where another design changes.** Checked on 27 Dec 2026 against `design-progress list` (214 slices, every open one read), `brief`
+and `queue-list --all` (none waiting), the saved handoffs in `.local/handoff/`, `decisions list` (three waiting, none of these
+designs') and `claims list`.
+
+### Text added to another design, with this record
+
+| Design, and where it stands | What was added |
+| --- | --- |
+| [The fine chemicals works](chemistry-fine-chemicals.md) (`fc-s1`, `fc-s2` wait for a go; the rest sketches) | Beside the first kettle: sleeve gestation as a named use of neutroamine (SV32). At its dealings: a held stack as "a person to hold" where minds are kept in stacks (SV69), the wait itself unchanged; an empty sleeve as the decent rung of the trial ladder and the living host (SV74) |
+| [The strategic submarine's loss](strategic-submarine-loss.md) (**`sub-ls-s4` has the owner's go and waits on nothing**) | Two notes for its builder, changing nothing it builds: what water spoils is decided by kind, and a kept mind is a kind (LS23); what a recovered body carries comes home with it (LS29). SV46 |
+| [Mail and data from anywhere](remote-mail-and-data.md) (slices 2 to 5 designed, not built) | At the chart (RMD9 to RMD15): a chart has a person's part and a body's part, and "whose is it" is asked in one place (SV23, SV26) |
+| [Keepsakes and duplicates](archive/identity-keepsakes-and-duplicates.md) (built; archived) | Its unverified question answered: a resleeved person is a new pawn. The three ways our records key a person, and the one service proposed (SV23, SV37) |
+| [The nuclear pulse](nuclear-pulse-and-radio.md) (PU4 and others not built) | A proposed row: implants and stored minds trip as radios do, and are never destroyed (SV35) |
+| The computers kit's saved handoff (`.local/handoff/2026-12-13-computers-kit-after-arrays.md`, not in git) | Under CK16's copies: ask in its cards whether a mind may be a file that is copied (SV13) |
+
+### Waiting for the owner's word
+
+| Design | Why |
+| --- | --- |
+| [Client states](client-states-wars-diplomacy.md): spies (DY6, "left for later... each waits for their word") | SV67 to SV69 are spies and puppets. Card `sv-spies` |
+| [Radio ties with other mods](radio-ties-with-other-mods.md): the casting-relay row | SV1 reopens it. Card `sv-cast-road` |
+
+### One line back, and nothing else
+
+[Signal delay](signal-delay.md) (SV3; **nothing in UA17's plan changes**: a cast would use the delay rule and the round-trip sum
+directly, not the remote control interface, which takes vehicles only [C]) · [the satellite kit](satellite-kit.md) (SV6, SV39) ·
+[autonomous aircraft](autonomous-aircraft.md) (SV12, SV39, SV43) · [electronic warfare](electronic-warfare.md) (SV4, SV5) ·
+[numbers stations](numbers-stations.md) (SV67) · [faction attacks](faction-attacks.md) (SV51, SV65, SV80, SV83) ·
+[keeping the F-35B](vehicle-f35b-keeping.md) (SV34, SV41) · [attack runs](aircraft-attack-runs.md) and
+[airmanship](airmanship.md) (SV39, SV41) · [world industry](world-industry.md) (SV53, SV54, SV73, SV81) ·
+[settling people](settling-people-with-clients.md) (SV52) · [places that sleep](places-that-sleep.md) (a far place's caskets need
+power in its ledger) · [rooms that close](rooms-that-close.md) (SV38) · [the colony gazette](colony-gazette.md) (SV56) ·
+[the living economy](living-economy.md) (SV55, SV75) · [trade stock](trade-stock.md) (SV58, SV76) ·
+[working boats](working-boats.md) (SV40) · [life on the air](radio-life-on-the-air.md) (SV57, SV59) ·
+[machine noise](radio-machine-noise.md) (SV10) · [the computers kit](computers-kit.md) (SV13, SV17 to SV22) ·
+[the strategic submarine](strategic-submarine.md) (SV8, SV46) · [triage](archive/triage.md) (SV28) ·
+[huge radio telescopes](archive/radio-huge-telescopes.md) (SV61) · [standby power](archive/standby-power.md) (SV25). The two
+records under "Waiting for the owner's word" carry a line too.
+
+### Thought through ahead [A]
+
+- **Their mod updates, or its author goes quiet.** Every tie is optional, in its own tie-in folder, looking their code up by name. A
+  patch that exists only because they offer no data hook gets a row in the patch watch when it is built.
+- **The next mod that moves minds or copies people.** Anomaly's duplicates already do. The "who is this person" service is written
+  game-free, with their mod as one answerer, so a second such mod is a row and not a rework. **What another game needs:** its own
+  answerer, nothing else.
+- **A player without their mod sees none of this; a player without ours is untouched.**
+- **Removal from a save.** SV13 and SV17 would hold people in our data. Each says what becomes of them before it is built.
+- **Secrets.** A stack is a file of what a person knew. Every row that moves one (SV13, SV15, SV16) says who could read it.
+- **Speed.** Casts and backups are few and change slowly; no row ticks for every pawn. SV3 reads a figure the link already has.
+
+## The cards
+
+On the Decisions page, ids `sv-`. Every option offered is listed; the lean is the agent's.
+
+| Card | The question | Options | Lean |
+| --- | --- | --- | --- |
+| `sv-cast-road` | On 27 Nov the radio record argued against joining their casting relays. Should a cast be allowed a second road over our links? | Keep the "no" · Their signal stays theirs, ours is a second road · Ours replaces their range | A second road |
+| `sv-first-steps` | Which of these ideas should be planned first? | The checks only (`sv-s1`) · The checks and the standby battery · All six picks, each planned · None for now | The checks and the battery |
+| `sv-mind-size` | How large is a mind, as a file? | About 2 TB, authored · About a petabyte, the real yardstick · No size, only a time | About 2 TB |
+| `sv-backup-loss` | Restored from a backup, what has a person lost since the copy? | Skills gained · Skills and memories · Nothing | Skills and memories |
+| `sv-freight-left-behind` | A mind is sent down a link. What becomes of the one left behind? | Erased at once · Kept until the copy is proved, then erased · The player chooses each time | Kept until proved |
+| `sv-their-goods` | Should our merchants and towns stock their goods? | No · Yes, by tag | No |
+| `sv-spies` | Edited captives sent home, agents in borrowed bodies and puppet leaders are spies. You left spies for later. Do these open them? | Yes, as sketches only · Not yet | As sketches only |
+| `sv-done-to-you` | Raiders who steal the colony's stacks and ransom them: under which setting? | Under "Others deal as you do" · A setting of its own, off · Never | Under "Others deal as you do" |
+| `sv-stack-under-water` | A stack on the seabed in a flooded compartment: what does the water do? | It keeps · It spoils after a time · It is lost | It keeps |
+
+**Not asked again**, as the owner answered them for dealings on 24 Dec 2026: a setting for each dark act; cruelty wins on speed;
+"Others deal as you do" starts off; a dependency that kills only by the player's explicit order.
+
+## Sources
+
+Each was read as a search excerpt on 27 Dec 2026; **the papers themselves were not opened**, so check a figure at its source before
+any of it reaches a player. Nothing here implies its authors endorse our use.
+
+- **About 10 bits a second of human throughput, against about a billion gathered by the senses:** Jieyu Zheng and Markus Meister,
+  California Institute of Technology, ["The unbearable slowness of being: why do we live at 10 bits/s?"](https://pubmed.ncbi.nlm.nih.gov/39694032/),
+  *Neuron*, 2025.
+- **About 875,000 bits a second from a guinea pig's retina:** Kristin Koch and others,
+  ["How much the eye tells the brain"](https://pmc.ncbi.nlm.nih.gov/articles/PMC1564115), *Current Biology*, 2006. The figure of
+  about 10 million for a human eye is the press coverage's scaling by cell count, **not confirmed in the paper**.
+- **One cubic millimetre of human cortex: 1.4 petabytes of pictures, about 150 million synapses:** Alexander Shapson-Coe and others,
+  ["A petavoxel fragment of human cerebral cortex reconstructed at nanoscale resolution"](https://pmc.ncbi.nlm.nih.gov/articles/PMC11718559/),
+  *Science*, 2024. **"About a petabyte for a whole mind" is our ballpark** [A], not theirs.
+- **Delay in remote surgery:** the 2001 transatlantic operation ran at about 150 ms; simulator work at the Nicholson Center
+  ([its summary](https://www.adventhealth.com/adventhealth-nicholson-center/blogs/inside-look-making-telesurgery-feasible-and-efficient))
+  calls 0 to 200 ms safe, 300 to 500 usable and 600 and over unsafe; [a review](https://pmc.ncbi.nlm.nih.gov/articles/9923406)
+  gives other limits, from 100 to 500 ms. The three bands of SV3 are ours [A], drawn from these.
+- **Distress beacons:** the International Telecommunication Union's
+  [Recommendation M.633](https://www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.633-1-199006-S!!PDF-E.pdf) and the United States'
+  [NOAA SARSAT pages](https://www.sarsat.noaa.gov/emerbcns.html).
+- **Growing a body outside one:** Emily Partridge and others, the Children's Hospital of Philadelphia,
+  ["An extra-uterine system to physiologically support the extreme premature lamb"](https://pubmed.ncbi.nlm.nih.gov/28440792/),
+  *Nature Communications*, 2017: lambs kept growing for up to four weeks. A sleeve grown whole in 19 days is fiction.
+- **Not yet sourced** [unverified]: flight recorders' survival and their pinger (SV40, SV41); cryopreserving organs (SV33);
+  hostages given to seal treaties (SV50).

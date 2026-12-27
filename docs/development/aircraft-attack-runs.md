@@ -475,3 +475,5 @@ potemkinvillager's Close Air Support, Harrier VTOL and EA-6B Prowler (Steam Work
 shipped in each mod's folder and its players' comments, read 23 Dec 2026 and summarised in our own words; no licence was found, so nothing of
 theirs is used. Our earlier reads are in [close air support jets](archive/close-air-support-jets.md) and
 [flight over the map](archive/vehicle-flight-over-the-map.md). No endorsement by its author is implied.
+
+**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV39 and SV41: after a shoot-down (slice `ar-s4`) a kept mind survives the wreck and calls.

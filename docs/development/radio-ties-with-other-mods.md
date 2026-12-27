@@ -244,3 +244,5 @@ Workshop update, and it is written before inheritance.
   en.wikipedia.org/wiki/AN/PRC-77_Portable_Transceiver. Read 27 Nov 2026.
 - Steam Workshop pages and comments, through `scripts/workshop-research.py`, 27 Nov 2026.
 - Our own records: [the radio's design](radio-framework-design.md), [the tie-in register](tie-in-register.md).
+
+**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV1 reopens the casting-relay row under "Argued against". The row stands until the owner answers card `sv-cast-road`.

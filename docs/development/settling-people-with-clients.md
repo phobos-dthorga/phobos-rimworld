@@ -186,3 +186,5 @@ that the offer shows before the player chooses; if every town is in hard times, 
 
 The rows are settled. On the owner's word to build: test rows and versions are claimed, and the build is one
 slice in Signals and Society with its rule in the Framework, the relief camp (NC11) as its last step since it is the most to build. The player guide's client states chapter gains a section, and NC9's line.
+
+**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV52: refugees who arrive as stacks, settled as fast as bodies are grown.

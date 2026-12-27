@@ -94,3 +94,5 @@ For modders: `PhobosStandbyExtension` on a ThingDef, `never` to keep standby pow
 - A workbench worked by a machine with no pawn at it (Project RimFactory's assemblers) would sit on standby while working; VFE
   Factory's machines are not workbench classes and are left alone. None of these is on the owner's list.
 - Rooms count by the game's own rooms: a light in a huge open-plan room lights whenever anyone is anywhere in it.
+
+**Linked from [Altered Carbon tie-ins](../altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV25: the standby battery offered on another mod's life support.

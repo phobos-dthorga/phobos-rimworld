@@ -154,3 +154,5 @@ tick.
 fitting; bought first, built later; a close ally for less or an arms dealer for more; the second research faster with one to study; capture on; a
 wreck's secrets on; her greys with paint masks and a House D'thorga template in the crest's colours. **Agent
 proposals**: every row, the grades, and how each answer is met. No card of this part is open.
+
+**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV34 and SV41: a captured pilot's own knowledge where their mind is kept (slice `f35-s9`), and a body grown for high g.

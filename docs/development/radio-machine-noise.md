@@ -514,3 +514,5 @@ game's**: `tools/NoiseReport` compiles `src/PhobosRadio/Physics`, and a machine'
 5. **MN3, MN11, MN12**: the player's word, arcing, the Elmer.
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X29: desktops, switches and racks as noise sources; moving desks out of the radio room quietens its floor.
+
+**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV10: the other mod's matrix, gestators and relays as noise sources.

@@ -1049,3 +1049,5 @@ Real-world practice behind the rows. Each is the source's account; what we make 
   ([ARISS, about contacts](https://ariss.org/about-ariss-contacts.html)).
 - **Unplugging aerials before lightning, water in coax** (RN21): common operating practice; **unverified** here (no primary source read
   for this record).
+
+**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV57 and SV59: news of a death where a mind is kept; a known callsign in an unknown voice.
