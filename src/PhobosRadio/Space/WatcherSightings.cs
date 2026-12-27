@@ -43,7 +43,7 @@ public class WatcherSighting : IExposable
 /// storyteller sends from that faction within days of the picture goes first for what was seen then, not for what stands there now: whatever
 /// is gone since drops out, and what was hidden was never seen. The raid itself (its size, kind and arrival) stays the storyteller's.</para>
 /// <para>Since Radio 0.567.0 (YD29) it also pictures the colony's great works while they are built (<see cref="NoticedWorks"/>): what its owners then know, by a
-/// way of its own. No raid is aimed by it: such a frame cannot be wrecked, so raiders sent for it alone would never move on (card yd-raid-aim).</para>
+/// way of its own. No raid is aimed by it: such a frame cannot be wrecked, so raiders sent for it alone would never move on (card yd-raid-first).</para>
 /// <para>Cost: at each pass of another faction's satellite over a home in daylight, one look over the colony's buildings on that map (a list the
 /// game keeps) and a roof and smoke read for each that matters. Nothing at other times.</para>
 /// </summary>

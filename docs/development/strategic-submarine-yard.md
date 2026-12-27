@@ -488,7 +488,7 @@ unsold. Mended for every order.
 comfort into strategy; and **who notices** is every faction with eyes, traders and the paper.
 
 **Risk: none by itself.** Knowing of her starts no war and sends no raid. **A satellite's picture of her does not aim raids**, though it does for generators and turrets: her frame cannot
-be wrecked (a hit takes only work off the stage under way), so raiders sent for her alone would never move on. Whether they should go for her first for a while is the card `yd-raid-aim`.
+be wrecked (a hit takes only work off the stage under way), so raiders sent for her alone would never move on. Whether they should go for her first for a while is the card `yd-raid-first`.
 
 **Not built from the design's rows**: treaties that count docks. There is no treaty about boats yet to count them for; it comes with the missiles' treaties (SB53).
 
