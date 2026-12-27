@@ -43,6 +43,9 @@ public class PhobosTopUpDef : Def
     /// <summary>Vehicle Framework's vehicles with the comp are topped up by haulers, as buildings are (Framework 0.180.0: an aircraft's
     /// chaff and flare magazine). Read by the vehicle's class name, so the core references no Vehicle Framework assembly.</summary>
     public bool vehicles = true;
+    /// <summary>Its comp wants several different things at once, or takes time to stow them, and says so itself (Framework 0.929.0:
+    /// <see cref="ITopUpMany"/>, a comp of our own or of a mod built on us). The members above are then left out.</summary>
+    public bool many;
 
     [Unsaved] Type? type;
     [Unsaved] MemberPath? wanted;
@@ -69,6 +72,11 @@ public class PhobosTopUpDef : Def
     {
         foreach (string error in base.ConfigErrors()) yield return error;
         if (compClass.NullOrEmpty()) yield return "compClass is empty";
+        if (many)
+        {
+            if (!wantedMember.NullOrEmpty() || !ingredientMember.NullOrEmpty()) yield return "many: the comp says what it wants itself, so leave out wantedMember and ingredientMember";
+            yield break;
+        }
         if (wantedMember.NullOrEmpty()) yield return "wantedMember is empty";
         if (ingredientMember.NullOrEmpty()) yield return "ingredientMember is empty";
         if (leastLoad < 1) yield return "leastLoad must be 1 or more";
@@ -82,6 +90,11 @@ public class PhobosTopUpDef : Def
         type = OptionalMods.TypeNamed(compClass);
         if (type == null) { problem = "no class named " + compClass; return; }
         if (!typeof(ThingComp).IsAssignableFrom(type)) { problem = compClass + " is not a comp"; return; }
+        if (many)
+        {
+            if (!typeof(ITopUpMany).IsAssignableFrom(type)) problem = compClass + " does not say what it wants itself (it is not an ITopUpMany)";
+            return;
+        }
         // The job puts the material straight into the comp's own store (Framework 0.135.0), so the comp must keep one.
         if (!typeof(IThingHolder).IsAssignableFrom(type)) { problem = compClass + " keeps no store of its own (it is not an IThingHolder)"; return; }
         wanted = MemberPath.On(type, wantedMember, out problem);
@@ -112,7 +125,7 @@ public class PhobosTopUpDef : Def
     public ThingDef? MaterialIn(ThingComp comp)
     {
         Resolve();
-        if (problem != null) return null;
+        if (problem != null || many) return null;
         try
         {
             return ingredient!.Read(comp) as ThingDef;
@@ -145,8 +158,19 @@ public class PhobosTopUpDef : Def
         }
     }
 
+    /// <summary>Adds what a comp of this kind wants now: one thing for most, each of them for one that wants several (Framework 0.929.0).</summary>
+    public void ReadAll(ThingComp comp, List<TopUpWant> into)
+    {
+        if (many)
+        {
+            Resolve();
+            if (problem == null) ((ITopUpMany)comp).TopUpWants(into);
+        }
+        else if (Read(comp) is { } want) into.Add(want);
+    }
+
     /// <summary>What a comp of this kind wants now; null when it wants nothing, names no material, or could not be read.</summary>
-    public TopUpWant? Read(ThingComp comp)
+    TopUpWant? Read(ThingComp comp)
     {
         Resolve();
         if (problem != null) return null;
@@ -179,6 +203,23 @@ public interface ITopUpReceiver
 {
     /// <summary>A load has just gone into the store.</summary>
     void ToppedUp();
+}
+
+/// <summary>
+/// A comp that wants several different things at once and puts each where it belongs (Framework 0.929.0, first for the stores under an aircraft's
+/// wings: docs/development/vehicle-f35b-stores.md, JW8). Its <see cref="PhobosTopUpDef"/> says <see cref="PhobosTopUpDef.many"/>. Several people
+/// may bring to it together: what each carries is counted against what it wants of that thing.
+/// </summary>
+public interface ITopUpMany
+{
+    /// <summary>Adds each thing it wants now and how many, in the order it would like them; nothing while it wants none.</summary>
+    void TopUpWants(List<TopUpWant> into);
+
+    /// <summary>How long putting so many of this thing in place takes, ticks; 0 for no time at all.</summary>
+    int TicksToStow(ThingDef material, int count);
+
+    /// <summary>Takes what it still wants of the thing someone has brought, out of their hands. Returns how many it took; the rest is set down.</summary>
+    int TakeIn(ThingOwner hands, Thing brought, Pawn by);
 }
 
 /// <summary>What one machine wants: the material, how much more, and the least worth a walk.</summary>

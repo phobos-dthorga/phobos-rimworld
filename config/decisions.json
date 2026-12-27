@@ -704,6 +704,34 @@
    "slices": [
     "f35-s3"
    ]
+  },
+  {
+   "id": "f35-heavy-store-hands",
+   "question": "A 450 kg or 900 kg bomb is hung on an aircraft by hand. The game lets one person carry any weight. How should a heavy one be brought?",
+   "options": [
+    {
+     "id": "slower",
+     "label": "One person, but it takes them longer",
+     "detail": "Built now: about 12 minutes of game time for a missile, 23 for a 450 kg bomb and 39 for a 900 kg one. Nothing else to make"
+    },
+    {
+     "id": "trolley",
+     "label": "A weapons trolley, for anything over about 100 kg",
+     "detail": "A small cart to build and keep by the stand. Without one, only missiles and small bombs can be hung"
+    },
+    {
+     "id": "two-people",
+     "label": "Two people together, for anything over about 100 kg",
+     "detail": "Both must be free at once, so a small colony arms slowly. No cart needed"
+    }
+   ],
+   "lean": "slower",
+   "why": "The time already makes a heavy load cost something, and it works in the smallest colony. A trolley can be added later without changing what exists",
+   "from": "docs/development/vehicle-f35b-stores.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "f35-s3"
+   ]
   }
  ]
 }

@@ -558,7 +558,9 @@ public sealed class Powertrain
             + HeldMass.Kilograms(vehicle, comp.Props.loadout)
             + (vehicle.GetComp<CompPhobosSling>()?.CarriedKilograms ?? 0f)
             // Framework 0.180.0: chaff and flare cartridges loaded in the dispensers, as a turret's loaded rounds below.
-            + (vehicle.GetComp<CompPhobosDispensers>()?.Kilograms ?? 0f);
+            + (vehicle.GetComp<CompPhobosDispensers>()?.Kilograms ?? 0f)
+            // Framework 0.929.0 (JW5): what hangs from its stations, from the moment it is on until the moment it leaves.
+            + (vehicle.GetComp<CompPhobosStores>()?.Kilograms ?? 0f);
         foreach (Pawn pawn in vehicle.AllPawnsAboard) total += pawn.GetStatValue(StatDefOf.Mass);
         // Framework 0.211.1: people in its walk-in cabin are aboard as much as those seated.
         foreach (Pawn pawn in VehicleCabins.Occupants(vehicle)) total += pawn.GetStatValue(StatDefOf.Mass);

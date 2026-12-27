@@ -61,17 +61,22 @@ public partial class CompPhobosFlight
         waysTick = now;
         Powertrain? train = Train;
         waysMargin = FlightRules.Margin(Vehicle);
-        bool byThrust = train is { LiftsByThrust: true };
-        var craft = new TakeoffCraft(Props.canHover, byThrust, RollingShare, Props.maxTakeoffKilograms, Props.shortestRollCells, Props.fullRollCells,
-            Props.canHover ? Props.runwayRollCells : Props.fullRollCells, train?.AfterburnerRollShare ?? double.NaN);
-        VehicleSystemsSettings settings = VehicleSystemsMod.Settings;
-        var at = new TakeoffNow(waysMargin, MassKgNow(), FlightRules.EnginesOut(Vehicle), byThrust && train!.LiftSystemShare <= 0.05,
-            settings.showOnly || settings.hoverLimit != VehicleSystemsSettings.HoverLimit.RefusePadUseRunway, !afterburnerNever);
+        TakeoffCraft craft = CraftFor(train);
+        var at = new TakeoffNow(waysMargin, MassKgNow(), FlightRules.EnginesOut(Vehicle), LiftSystemOut(train), PastLimitAllowed, !afterburnerNever);
         upNow = PlanFor(TakeoffWayRule.StraightUp(craft, at));
         rollNow = PlanFor(TakeoffWayRule.ShortRoll(craft, at));
         runwayNow = PlanFor(TakeoffWayRule.RunwayRoll(craft, at));
         likedNow = TakeoffWayRule.Liked(Props.prefersRoll, upNow.Answer, rollNow.Answer, runwayNow.Answer);
     }
+
+    /// <summary>What the take-off sums need to know of the aircraft itself.</summary>
+    TakeoffCraft CraftFor(Powertrain? train) => new(Props.canHover, train is { LiftsByThrust: true }, RollingShare, Props.maxTakeoffKilograms, Props.shortestRollCells, Props.fullRollCells,
+        Props.canHover ? Props.runwayRollCells : Props.fullRollCells, train?.AfterburnerRollShare ?? double.NaN);
+
+    static bool LiftSystemOut(Powertrain? train) => train is { LiftsByThrust: true, LiftSystemShare: <= 0.05 };
+
+    /// <summary>Whether the player's setting lets an aircraft hover past what its engines hold.</summary>
+    static bool PastLimitAllowed => VehicleSystemsMod.Settings is { } settings && (settings.showOnly || settings.hoverLimit != VehicleSystemsSettings.HoverLimit.RefusePadUseRunway);
 
     /// <summary>What the strip ahead says of a way: clear for it, clear with the afterburner, or why not.</summary>
     TakeoffPlan PlanFor(TakeoffAnswer answer)

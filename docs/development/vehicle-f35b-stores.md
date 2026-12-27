@@ -1,6 +1,6 @@
 # The F-35B's weapons and stores (23 Dec 2026)
 
-**Status (28 Dec 2026):** designed 23 Dec 2026, rows JW1 to JW30. Built so far: a reach that follows what an aircraft weighs (Framework 0.928.0, piece `f35-s3.1`), which no aircraft uses until she ships. The load screen exists as [a private page](https://claude.ai/artifact/VWSVYCQXh7xuvAqrzU9LCy). A part of [the F-35B's record](vehicle-f35b.md); its slices are `f35-s3`,
+**Status (28 Dec 2026):** designed 23 Dec 2026, rows JW1 to JW30. Built so far, for any aircraft: a reach that follows what it weighs (Framework 0.928.0, piece `f35-s3.1`), and the arming kit with its load screen (0.929.0, `f35-s3.2`). None uses either until she ships. The load screen exists as [a private page](https://claude.ai/artifact/VWSVYCQXh7xuvAqrzU9LCy). A part of [the F-35B's record](vehicle-f35b.md); its slices are `f35-s3`,
 `f35-s13` (the load screen as a page first) and `f35-s14` (a nuclear bomb) in `config/designs/f35.json`. The stores themselves are a shared kit in D'thorga Framework, for any aircraft.
 
 Marks as in the hub: **[O]** owner, **[A]** agent's proposal, **[P]** maker's or government's page, **[S]** named source, **[C]** general
@@ -184,7 +184,31 @@ with its reason.
 - **JW22. A bomb store burns and bursts** [A]: stored munitions are explosive things, as the game's shells are. No setting: this is the game's
   own danger, as stored chemfuel is.
 
+## What the kit became
+
+**Built: Framework 0.929.0, piece `f35-s3.2`** (28 Dec 2026), the agent's choices [A] where a row left one open:
+
+| Row | As built |
+| --- | --- |
+| JW1 | Stations sit in the vehicle's own Def, on `CompProperties_PhobosStores`, not on its loadout: they are its body, and a loadout may be shared [code: `StoreDefs.cs`]. The F-35B's eleven come with the first weapons (`f35-s3.3`), as they name her pylons |
+| JW2, JW3 | `PhobosCarriedStoreExtension` on an item; a pylon or a rail has `PhobosStoreCarrierExtension`. What a run does with a store is the attack runs' `PhobosStoreExtension`, beside it. Its round under Combat Extended waits for the first weapons |
+| JW4, JW13 | Stations in the open are emptied first, furthest out first and in pairs, so she is clean sooner; the bays last. The doors take 1.5 seconds to open and stay open as long after [A]. A bay whose part is under 30 % of its health is jammed |
+| JW7 | The order stands after a flight, so she is armed again with the same. A pylon nobody ordered comes off; one with a store ordered goes on first |
+| JW8, JW9 | On the topping-up kit, under Hauling and "Rearm and refuel". 250 ticks and 1.5 a kilogram each [A]: 12 minutes for a missile, 39 for a GBU-31. **The game has no limit on what one person lifts**, against what JW9 took for granted, so who brings a heavy one is card `f35-heavy-store-hands` |
+| JW14 | Between places what is dropped is only lost; over a map each thing falls from its station with the way she carries on. Its harm is 10 and twice the square root of its kilograms [A]. It is also a fourth answer to coming home too heavy (JT13) |
+| JW16 | A thing's own hit points take half of what its part loses [A]; never a roll. In a wreck each thing loses half its hit points and lies beside it |
+
+**Cards of this piece** (every option offered):
+
+| Card | The question | The options |
+| --- | --- | --- |
+| `f35-heavy-store-hands` | How is a heavy bomb brought to her? | One person, slower (lean, built) · a weapons trolley above about 100 kg · two people above about 100 kg |
+
 ## The load screen
+
+**Built: Framework 0.929.0** [code: `Window_PhobosStores`, in the core, knows no vehicle; `StoresDesk` answers it for an aircraft; `StoresFlightRule` is the sum]. It meets the seven lines below as written, but for
+three: her radar distance joins the closing sentence with `f35-s4`, which works it out; the sentence comes before the saved loads, so nothing moves under the pointer; and the page's 15 °C day is the air
+over her home at that moment, named on both landing figures. Pictures of it: `python -m phobos_modkit screen-preview draw`, scenes `stores-inside`, `stores-full`, `stores-far` and `stores-none`.
 
 **Made first as a private page that runs the real sums** [O, card `f35-mockup`, 23 Dec 2026]: the hub's row JT31, slice `f35-s13`. It is made: [what it showed](#what-the-page-showed) changes
 several lines of the table below, marked there.

@@ -32,8 +32,11 @@ public static class WorldRange
     /// <summary>Whether what it weighs decides how far it reaches.</summary>
     public static bool Governs(VehiclePawn? vehicle) => Spec(vehicle, out _) != null;
 
+    /// <summary>Its range constant, kilometres; 0 for an aircraft the sum does not govern.</summary>
+    public static double Constant(VehiclePawn vehicle) => Spec(vehicle, out _)?.rangeConstantKm ?? 0;
+
     /// <summary>What hangs outside costs this share more fuel a kilometre.</summary>
-    public static double Loss(VehiclePawn vehicle) => 0;
+    public static double Loss(VehiclePawn vehicle) => vehicle.GetComp<CompPhobosStores>()?.Sum.OutsideLoss ?? 0;
 
     /// <summary>The fuel units a tile burns as the Def is written: rate and speed together, so real cruise speeds on or off give the same.</summary>
     static double UnitsPerTile(VehiclePawn vehicle)

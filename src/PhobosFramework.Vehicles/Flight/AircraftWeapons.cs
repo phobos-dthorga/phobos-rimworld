@@ -21,7 +21,8 @@ public static class AircraftWeapons
     /// <summary>Whether it carries any weapon that can run dry.</summary>
     public static bool Armed(CompPhobosFlight flight)
     {
-        if (flight.PracticeGunFitted) return true;
+        // Framework 0.929.0 (JW15): one meant to carry bombs or missiles is armed, and dry once the last has left.
+        if (flight.PracticeGunFitted || flight.Stores is { MeantArmed: true }) return true;
         IReadOnlyList<VehicleTurret>? turrets = flight.Vehicle.CompVehicleTurrets?.Turrets;
         if (turrets == null) return false;
         for (int i = 0; i < turrets.Count; i++)
@@ -34,7 +35,7 @@ public static class AircraftWeapons
     /// <summary>Whether any weapon of it still has rounds: in the gun, or in the hold for its crew to load.</summary>
     public static bool AnyRounds(CompPhobosFlight flight)
     {
-        if (flight.PracticeRounds > 0) return true;
+        if (flight.PracticeRounds > 0 || flight.Stores is { ArmedNow: true }) return true;
         VehiclePawn vehicle = flight.Vehicle;
         IReadOnlyList<VehicleTurret>? turrets = vehicle.CompVehicleTurrets?.Turrets;
         if (turrets == null) return false;

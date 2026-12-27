@@ -9,10 +9,12 @@
   <PhobosHeavy_AnswerRoll>Land rolling, on a clear strip of {CELLS} cells</PhobosHeavy_AnswerRoll>
   <PhobosHeavy_AnswerBurn>Circle at home until it has burnt {FUEL} fuel, about {TIME}, then come straight down</PhobosHeavy_AnswerBurn>
   <PhobosHeavy_AnswerDump>Dump {FUEL} fuel over home, about {TIME}, then come straight down (the fuel is lost)</PhobosHeavy_AnswerDump>
+  <PhobosHeavy_AnswerDrop>Drop everything that hangs outside now, {KILOGRAMS} kg, then come straight down (it is lost)</PhobosHeavy_AnswerDrop>
   <PhobosHeavy_NoLonger>The {VEHICLE} is light enough now</PhobosHeavy_NoLonger>
   <PhobosHeavy_WhyNeverRolls>it cannot land rolling</PhobosHeavy_WhyNeverRolls>
   <PhobosHeavy_WhyNoStrip>no strip that long is clear there now</PhobosHeavy_WhyNoStrip>
   <PhobosHeavy_WhyNotEnough>it would still be {KILOGRAMS} kg too heavy with only the fuel to land left</PhobosHeavy_WhyNotEnough>
+  <PhobosHeavy_WhyDropNotEnough>it would still be {KILOGRAMS} kg too heavy</PhobosHeavy_WhyDropNotEnough>
 
   <!-- Messages and what it is doing -->
   <PhobosHeavy_MsgBurning>The {VEHICLE} is circling at home to burn off fuel. It comes straight down once it is light enough.</PhobosHeavy_MsgBurning>

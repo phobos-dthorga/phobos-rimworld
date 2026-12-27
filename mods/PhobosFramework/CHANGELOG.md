@@ -4,6 +4,39 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.929.0] - 2026-12-28 - Draft
+
+An aircraft can carry bombs, missiles and pods as things people make, haul and hang on it: slice f35-s3.2 of the F-35B's design (docs/development/vehicle-f35b-stores.md; test rows 3230
+to 3235). No aircraft of ours has stations yet, so nothing changes in play until the F-35B: dev mode gives any aircraft a set to try. The figures and the words are the agent's, for the
+owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **A load screen for an aircraft with stations.** Choose what hangs on each station from the stores in stock, set the fuel and how far you are going, and read at once what it weighs, how it
+  leaves the ground, how far it reaches, and whether it can land straight down when it comes home, both with its stores used and with them brought back. One sentence says the whole flight.
+- **Colonists arm it from what lies in store**, several at once, each at a station of their own. A heavy bomb takes longer to hang than a light missile. What the new load no longer wants is
+  taken off first and set down whole.
+- **A load can be given a name** and used again on every aircraft of that kind.
+- **What hangs in the open costs reach and shows on radar; what a bay holds does neither.** A bay's doors open before anything leaves it.
+- **Everything outside can be dropped in the air**, with or without its pylons, to be lighter at once. It is also a new answer when an aircraft comes home too heavy to land straight down.
+  What is dropped is lost. A bomb falls unarmed, and still does a falling weight's harm.
+- **A hit where a bomb hangs can finish it.** With Combat Extended's ammunition and the cook-off setting on, it then goes off. A wreck leaves its stores beside it, each badly damaged.
+
+### For modders
+
+- CompProperties_PhobosStores gives an aircraft on our flight its stations, and PhobosCarriedStoreExtension makes any item a store. Nine classes of store ship; add your own with
+  PhobosStoreClassDef. An attack run finds what hangs there by itself.
+- A comp may ask for several different things to be brought to it at once, and say how long each takes to put in place: ITopUpMany, with many set on its PhobosTopUpDef.
+- Dev mode has **Aircraft: give or take test stations**, **Aircraft: lay out test stores**, **Aircraft: hang what is ordered at once** and **Aircraft: hit what hangs on it**.
+
+### Save compatibility
+
+- Safe to update mid-game. What hangs on an aircraft, its orders and the saved loads are kept with the game. Taking the mod out loses what hangs there.
+
+### Compatibility and limits
+
+- One person carries even the heaviest bomb, as the game has no limit on what a person lifts: they only take longer to hang it.
+
 ## [0.928.0] - 2026-12-28 - Draft
 
 How far an aircraft reaches between tiles can follow what it weighs: slice f35-s3.1 of the F-35B's design (docs/development/vehicle-f35b-stores.md; test row 3238). No aircraft uses it yet, so nothing

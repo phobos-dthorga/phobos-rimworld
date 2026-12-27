@@ -52,7 +52,22 @@ public static class LandingCheck
     {
         Powertrain? train = Judge(vehicle);
         if (train == null || !tile.Valid || Find.WorldGrid == null) return null;
-        double mass = Math.Max(1, train.MassKg() - Math.Max(0, fuelStillToBurn) * train.FuelKgPerUnit);
+        return MarginFor(train, tile, Math.Max(1, train.MassKg() - Math.Max(0, fuelStillToBurn) * train.FuelKgPerUnit));
+    }
+
+    /// <summary>
+    /// The hover margin of an aircraft in the open air of this tile at this weight, whatever it weighs now (Framework 0.929.0: the load screen's flight, not
+    /// yet begun): 0 with every engine out, not a number where its hover is not judged.
+    /// </summary>
+    public static double MarginFor(VehiclePawn vehicle, PlanetTile tile, double kilograms)
+    {
+        if (VehicleSystemsMod.Settings.drivetrainMode != DrivetrainMode.Full || !tile.Valid || Find.WorldGrid == null) return double.NaN;
+        if (CompPhobosVehicleSystems.Anywhere(vehicle)?.Powertrain is not { JudgesHover: true } train) return double.NaN;
+        return train.Engines().working <= 0 ? 0 : MarginFor(train, tile, kilograms);
+    }
+
+    static double MarginFor(Powertrain train, PlanetTile tile, double mass)
+    {
         float ambient = GenTemperature.GetTemperatureAtTile(tile);
         double pressure = VehicleSystemsMod.Settings.thinAir && train.BreathesAir ? AirRule.PressureRatio(TileAir.ElevationMetres(tile)) : 1;
         (bool dry, bool wet, double margin) = train.HoverCheck(mass, ambient, pressure);

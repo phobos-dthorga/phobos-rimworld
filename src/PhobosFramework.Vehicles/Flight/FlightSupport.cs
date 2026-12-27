@@ -386,6 +386,7 @@ public static class FlightGizmos
             foreach (Gizmo gizmo in BurnerGizmos.For(flight)) yield return gizmo;
             // Framework 0.876.0 (AR1): her run buttons are shown on the ground too, greyed with the reason.
             foreach (Gizmo gizmo in RunGizmos.Of(flight)) yield return gizmo;
+            foreach (Gizmo gizmo in StoreGizmos.OnGround(flight)) yield return gizmo;
             yield break;
         }
         var flyTo = new Command_Action
@@ -436,6 +437,7 @@ public static class FlightGizmos
         foreach (Gizmo gizmo in LineGizmos(flight)) yield return gizmo;
         foreach (Gizmo gizmo in AirdropGizmos(flight)) yield return gizmo;
         foreach (Gizmo gizmo in RunGizmos.Of(flight)) yield return gizmo;
+        foreach (Gizmo gizmo in StoreGizmos.InAir(flight)) yield return gizmo;
         // Framework 0.329.0: a fire-fighting tank's water drop pass, with the helicopter bucket's picture: the same act, water on a fire.
         if (flight.CanWaterPass)
         {

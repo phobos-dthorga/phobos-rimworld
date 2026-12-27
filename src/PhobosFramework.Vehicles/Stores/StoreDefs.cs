@@ -1,0 +1,186 @@
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.Rules;
+using RimWorld;
+using UnityEngine;
+using Vehicles;
+using Verse;
+
+namespace Phobos.VehicleSystems;
+
+/// <summary>
+/// A class of store: guided bombs, gun pods, air-to-air missiles (D'thorga Framework; docs/development/vehicle-f35b-stores.md, JW2). A station
+/// lists the classes it takes. Its mark, a shape with a letter inside, tells it apart without its colour. In XML; another mod adds its own.
+/// </summary>
+public class PhobosStoreClassDef : Def
+{
+    public Color color = Color.white;
+    /// <summary>Its mark, any part left out: the shape, a bar beneath it, and the letter (KindMarkRule settles what is not given).</summary>
+    public KindShape? markShape;
+    public bool markBar;
+    [MustTranslate] public string? markLetter;
+    /// <summary>Whether one of these aboard means the aircraft can still fight (JW15: Come home dry).</summary>
+    public bool weapon = true;
+    /// <summary>Whether it leaves the aircraft on its flight, so it is not counted on in what she weighs coming home: a bomb, not a pod.</summary>
+    public bool leaves = true;
+
+    // Settled once for all classes; not saved.
+    static Dictionary<PhobosStoreClassDef, KindMarkFace>? marks;
+
+    public KindMarkFace Mark
+    {
+        get
+        {
+            if (marks != null && marks.TryGetValue(this, out KindMarkFace known)) return known;
+            List<PhobosStoreClassDef> all = DefDatabase<PhobosStoreClassDef>.AllDefsListForReading.ToList();
+            if (!all.Contains(this)) all.Add(this);
+            List<KindMarkFace> settled = KindMarkRule.Settle(all.Select(static c => new KindMarkWish(c.label ?? c.defName, c.markShape, c.markBar, c.markLetter)).ToList());
+            marks = new Dictionary<PhobosStoreClassDef, KindMarkFace>();
+            for (int i = 0; i < all.Count; i++) marks[all[i]] = settled[i];
+            return marks[this];
+        }
+    }
+}
+
+/// <summary>
+/// On the ThingDef of something that hangs on an aircraft's station (JW2): its class, how many one station's rack takes, and what each does while
+/// it hangs in the open. Its weight is the item's own Mass, so the bench, the trader and the aircraft all read one figure. How it is flown and
+/// what it does where it lands is <see cref="PhobosStoreExtension"/>, beside this one; a pod that never leaves has only this.
+/// </summary>
+public class PhobosCarriedStoreExtension : DefModExtension
+{
+    public PhobosStoreClassDef? storeClass;
+    /// <summary>What it is, in a few plain words, under its real name (JW6): "450 kg bomb, satellite-guided".</summary>
+    [MustTranslate] public string plainly = "";
+    /// <summary>How many hang on one station's rack.</summary>
+    public int perStation = 1;
+    /// <summary>What each adds to how plainly a radar sees the aircraft, square metres, and the share of its reach it costs, while it hangs outside.</summary>
+    public float outsideSquareMetres = 0.1f;
+    public float outsideLoss = 0.03f;
+    /// <summary>Too long or too wide for any bay.</summary>
+    public bool outsideOnly;
+    /// <summary>Whether it bursts where a hit or a fire sets it off (JW16). A pod does not, and neither does a nuclear bomb.</summary>
+    public bool bursts = true;
+
+    public static PhobosCarriedStoreExtension? Of(ThingDef? def) => def?.GetModExtension<PhobosCarriedStoreExtension>();
+
+    public override IEnumerable<string> ConfigErrors()
+    {
+        foreach (string error in base.ConfigErrors()) yield return error;
+        if (storeClass == null) yield return "PhobosCarriedStoreExtension names no class (storeClass)";
+        if (perStation < 1) yield return "PhobosCarriedStoreExtension: perStation is at least 1";
+        if (outsideSquareMetres < 0f || outsideLoss is < 0f or > 0.5f) yield return "PhobosCarriedStoreExtension: outsideSquareMetres is not below 0, and outsideLoss from 0 to 0.5";
+    }
+}
+
+/// <summary>On the ThingDef of a pylon or a rail (JW3): what it adds while it hangs outside, with or without anything on it.</summary>
+public class PhobosStoreCarrierExtension : DefModExtension
+{
+    public float outsideSquareMetres = 0.1f;
+    public float outsideLoss = 0.03f;
+
+    public static PhobosStoreCarrierExtension? Of(ThingDef? def) => def?.GetModExtension<PhobosStoreCarrierExtension>();
+}
+
+/// <summary>One station of an aircraft (JW1): where it is, what it holds, and what it needs first. In XML, on <see cref="CompProperties_PhobosStores"/>.</summary>
+public class StationSpec
+{
+    /// <summary>Its key, kept in saves: never change one that has shipped.</summary>
+    public string key = "";
+    [MustTranslate] public string label = "";
+    public StationPlace place = StationPlace.Wing;
+    /// <summary>The most that hangs there, kilograms, without its pylon.</summary>
+    public float mostKilograms = 500f;
+    /// <summary>The classes of store it takes.</summary>
+    public List<PhobosStoreClassDef> classes = new();
+    /// <summary>What must hang there first: a pylon or a rail. None: things hang on it as it is.</summary>
+    public ThingDef? carrier;
+    /// <summary>The key of the vehicle's part it hangs from, or whose door covers it. A hit on that part reaches what hangs there.</summary>
+    public string? part;
+    /// <summary>Where it lies from her middle, cells: to her right (below 0 to her left), and ahead.</summary>
+    public float aside, along;
+    /// <summary>The key of the station opposite, which a choice for both sides at once fills too.</summary>
+    public string? twin;
+
+    public bool Outside => place != StationPlace.Bay;
+
+    public bool Takes(PhobosStoreClassDef? storeClass) => storeClass != null && classes.Contains(storeClass);
+}
+
+/// <summary>
+/// An aircraft with stations for bombs, missiles and pods (D'thorga Framework 0.929.0; docs/development/vehicle-f35b-stores.md). In XML, among the
+/// vehicle's comps. Every aircraft on our flight that lists none has an empty one, so a dev action can give it stations to try the kit with.
+/// </summary>
+public class CompProperties_PhobosStores : VehicleCompProperties
+{
+    public List<StationSpec> stations = new();
+    /// <summary>How long a bay's doors take to open, ticks, and how long they stay open after the last thing has left [authored].</summary>
+    public int doorTicks = 90;
+    public int doorStaysTicks = 90;
+    /// <summary>The share of its health under which a bay's part is jammed: its door no longer moves.</summary>
+    public float doorJamsBelow = 0.3f;
+    /// <summary>The guide's page her load screen opens.</summary>
+    public string? guidePage;
+
+    public CompProperties_PhobosStores() => compClass = typeof(CompPhobosStores);
+
+    public override IEnumerable<string> ConfigErrors(ThingDef parentDef)
+    {
+        foreach (string error in base.ConfigErrors(parentDef)) yield return error;
+        foreach (string error in Errors(stations)) yield return parentDef.defName + " stores: " + error;
+        if (doorTicks < 0 || doorStaysTicks < 0) yield return parentDef.defName + " stores: doorTicks and doorStaysTicks are not below 0";
+        foreach (StationSpec station in stations)
+        {
+            if (station.part is { } part && parentDef is VehicleDef vehicle && vehicle.components.All(c => c.key != part))
+                yield return parentDef.defName + " stores: station " + station.key + " names no part of hers (" + part + ")";
+        }
+    }
+
+    internal static IEnumerable<string> Errors(List<StationSpec> stations)
+    {
+        var keys = new HashSet<string>();
+        foreach (StationSpec station in stations)
+        {
+            if (station.key.NullOrEmpty()) yield return "a station has no key";
+            else if (!keys.Add(station.key)) yield return "two stations are called " + station.key;
+            if (station.label.NullOrEmpty()) yield return "station " + station.key + " has no label";
+            if (station.mostKilograms <= 0f) yield return "station " + station.key + " holds nothing (mostKilograms)";
+            if (station.classes.Count == 0) yield return "station " + station.key + " takes no class of store (classes)";
+            if (station.carrier != null && PhobosStoreCarrierExtension.Of(station.carrier) == null)
+                yield return "station " + station.key + ": its carrier " + station.carrier.defName + " has no PhobosStoreCarrierExtension";
+            if (station.twin is { } twin && stations.All(s => s.key != twin)) yield return "station " + station.key + ": its twin " + twin + " is no station of hers";
+        }
+    }
+}
+
+/// <summary>Stations for trying the kit with, on any aircraft (a dev action gives them): the Framework's own, in XML, and never fitted in play.</summary>
+public class PhobosTestStationsDef : Def
+{
+    public List<StationSpec> stations = new();
+
+    public override IEnumerable<string> ConfigErrors()
+    {
+        foreach (string error in base.ConfigErrors()) yield return error;
+        foreach (string error in CompProperties_PhobosStores.Errors(stations)) yield return error;
+    }
+}
+
+/// <summary>Everything that can hang on a station, found once after Defs load; and the inert comp every aircraft on our flight has.</summary>
+[StaticConstructorOnStartup]
+public static class StoreCatalogue
+{
+    /// <summary>Every thing with a class of store, by its class and then its weight.</summary>
+    public static readonly List<ThingDef> All = DefDatabase<ThingDef>.AllDefsListForReading.Where(d => PhobosCarriedStoreExtension.Of(d)?.storeClass != null)
+        .OrderBy(d => PhobosCarriedStoreExtension.Of(d)!.storeClass!.index).ThenBy(d => d.BaseMass).ThenBy(d => d.label).ToList();
+
+    public static PhobosTestStationsDef? TestStations => DefDatabase<PhobosTestStationsDef>.AllDefsListForReading.FirstOrDefault();
+
+    static StoreCatalogue()
+    {
+        foreach (VehicleDef def in DefDatabase<VehicleDef>.AllDefsListForReading)
+        {
+            if (def.comps == null || !def.comps.Any(c => c is CompProperties_PhobosFlight) || def.comps.Any(c => c is CompProperties_PhobosStores)) continue;
+            def.comps.Add(new CompProperties_PhobosStores());
+        }
+    }
+}

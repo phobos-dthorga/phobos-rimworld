@@ -98,7 +98,8 @@
       "state": "firm",
       "touches": [
         "src/PhobosFramework.Vehicles/Stores/",
-        "src/PhobosFramework/Rules/StoresRule.cs",
+        "src/PhobosFramework/Rules/HungStoresRule.cs",
+        "src/PhobosFramework/Stores/",
         "mods/PhobosVehicles/Defs/Phobos/Vehicles/F35B/",
         "config/trade-stock.json",
         "record: docs/development/vehicle-f35b-stores.md"
@@ -125,7 +126,8 @@
         {
           "id": "f35-s3.2",
           "name": "Stations and stores as data, arming by many hands, the load screen and saved loads, dropping stores",
-          "rows": ["JW1-JW16", "JT16", "JT22"]
+          "rows": ["JW1-JW16", "JT16", "JT22"],
+          "built": [{"mod": "PhobosFramework", "version": "0.929.0"}]
         },
         {
           "id": "f35-s3.3",

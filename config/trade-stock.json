@@ -39,6 +39,36 @@
       ],
       "note": "by its trade tag LabChemicals (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml); our merchants by the same tag (slice 5, card ts-merchants)"
     },
+    "PhobosTestHung_AirMissile": {
+      "nobody": "for trying aircraft stations: only a dev action lays it down, and nobody makes it"
+    },
+    "PhobosTestHung_Bomb": {
+      "nobody": "for trying aircraft stations: only a dev action lays it down, and nobody makes it"
+    },
+    "PhobosTestHung_GreatBomb": {
+      "nobody": "for trying aircraft stations: only a dev action lays it down, and nobody makes it"
+    },
+    "PhobosTestHung_GuidedBomb": {
+      "nobody": "for trying aircraft stations: only a dev action lays it down, and nobody makes it"
+    },
+    "PhobosTestHung_GunPod": {
+      "nobody": "for trying aircraft stations: only a dev action lays it down, and nobody makes it"
+    },
+    "PhobosTestHung_LaserBomb": {
+      "nobody": "for trying aircraft stations: only a dev action lays it down, and nobody makes it"
+    },
+    "PhobosTestHung_Pylon": {
+      "nobody": "for trying aircraft stations: only a dev action lays it down, and nobody makes it"
+    },
+    "PhobosTestHung_Rail": {
+      "nobody": "for trying aircraft stations: only a dev action lays it down, and nobody makes it"
+    },
+    "PhobosTestHung_RailMissile": {
+      "nobody": "for trying aircraft stations: only a dev action lays it down, and nobody makes it"
+    },
+    "PhobosTestHung_SmallBomb": {
+      "nobody": "for trying aircraft stations: only a dev action lays it down, and nobody makes it"
+    },
     "PhobosFarming_Seed": {
       "sellers": [
         "Caravan_Outlander_BulkGoods",

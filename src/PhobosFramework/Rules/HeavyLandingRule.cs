@@ -13,6 +13,8 @@ public enum HeavyAnswer
     Burn,
     /// <summary>It circles and lets fuel go until it is light enough, then lands straight down.</summary>
     Dump,
+    /// <summary>It lets go of what hangs outside, and is then light enough to land straight down.</summary>
+    DropStores,
 }
 
 /// <summary>

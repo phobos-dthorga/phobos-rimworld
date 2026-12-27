@@ -43,7 +43,7 @@ public static class TopUpExplain
         if (want == null) return text.ToString();
         bool worth = Rules.TopUpRule.Worth(want.Value.Amount, want.Value.LeastLoad, forced: false);
         Line(worth, "it wants enough to be worth a walk (at least the least load)");
-        Line(TopUps.StoreOf(target) != null, "its comp holds a store to put material in");
+        Line(TopUps.TakesDeliveries(target), "its comp holds a store to put material in, or puts it in place itself");
         Map? map = target.MapHeld;
         Line(map != null && target.Spawned, "it is spawned on a map");
         if (map == null || !target.Spawned) return text.ToString();

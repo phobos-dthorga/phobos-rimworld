@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What hangs on an aircraft's stations (D'thorga Framework 0.929.0, slice f35-s3.2; docs/development/vehicle-f35b-stores.md). An aircraft lists its
+       stations in its Def (Phobos.VehicleSystems.CompProperties_PhobosStores); each takes the classes below. A store is any item whose Def has
+       Phobos.VehicleSystems.PhobosCarriedStoreExtension. The colours and marks are ours [A]; a mark tells a class apart without its colour. -->
+  <Phobos.VehicleSystems.PhobosStoreClassDef>
+    <defName>PhobosStoreClass_GunPod</defName>
+    <label>gun pod</label>
+    <description>A gun in a pod of its own, with its rounds. It stays on the aircraft.</description>
+    <color>(0.90, 0.83, 0.40)</color>
+    <markLetter>G</markLetter>
+    <leaves>false</leaves>
+  </Phobos.VehicleSystems.PhobosStoreClassDef>
+
+  <Phobos.VehicleSystems.PhobosStoreClassDef>
+    <defName>PhobosStoreClass_Bomb</defName>
+    <label>bomb</label>
+    <description>A bomb that falls where it is let go.</description>
+    <color>(0.80, 0.80, 0.78)</color>
+    <markLetter>B</markLetter>
+  </Phobos.VehicleSystems.PhobosStoreClassDef>
+
+  <Phobos.VehicleSystems.PhobosStoreClassDef>
+    <defName>PhobosStoreClass_GuidedBomb</defName>
+    <label>guided bomb</label>
+    <description>A bomb that steers itself to a point, or to a spot something lights.</description>
+    <color>(0.45, 0.72, 0.95)</color>
+    <markLetter>U</markLetter>
+  </Phobos.VehicleSystems.PhobosStoreClassDef>
+
+  <Phobos.VehicleSystems.PhobosStoreClassDef>
+    <defName>PhobosStoreClass_Incendiary</defName>
+    <label>fire bomb</label>
+    <description>A bomb that lays a strip of fire.</description>
+    <color>(0.95, 0.50, 0.25)</color>
+    <markLetter>F</markLetter>
+  </Phobos.VehicleSystems.PhobosStoreClassDef>
+
+  <Phobos.VehicleSystems.PhobosStoreClassDef>
+    <defName>PhobosStoreClass_ClusterBomb</defName>
+    <label>cluster bomb</label>
+    <description>A bomb that opens in the air and scatters many small ones.</description>
+    <color>(0.82, 0.62, 0.40)</color>
+    <markLetter>C</markLetter>
+  </Phobos.VehicleSystems.PhobosStoreClassDef>
+
+  <Phobos.VehicleSystems.PhobosStoreClassDef>
+    <defName>PhobosStoreClass_RocketPod</defName>
+    <label>rocket pod</label>
+    <description>A pod of rockets fired in a stream.</description>
+    <color>(0.88, 0.45, 0.60)</color>
+    <markLetter>R</markLetter>
+  </Phobos.VehicleSystems.PhobosStoreClassDef>
+
+  <Phobos.VehicleSystems.PhobosStoreClassDef>
+    <defName>PhobosStoreClass_AirToAir</defName>
+    <label>air-to-air missile</label>
+    <description>A missile for use against aircraft.</description>
+    <color>(0.60, 0.85, 0.55)</color>
+    <markLetter>A</markLetter>
+  </Phobos.VehicleSystems.PhobosStoreClassDef>
+
+  <Phobos.VehicleSystems.PhobosStoreClassDef>
+    <defName>PhobosStoreClass_AntiRadar</defName>
+    <label>anti-radar missile</label>
+    <description>A missile that flies to whatever is sending: a radar, or another transmitter.</description>
+    <color>(0.75, 0.60, 0.95)</color>
+    <markLetter>H</markLetter>
+  </Phobos.VehicleSystems.PhobosStoreClassDef>
+
+  <Phobos.VehicleSystems.PhobosStoreClassDef>
+    <defName>PhobosStoreClass_Pod</defName>
+    <label>pod</label>
+    <description>Equipment in a pod: a tank, a jammer or a camera. It is no weapon, and stays on the aircraft.</description>
+    <color>(0.60, 0.68, 0.72)</color>
+    <markLetter>P</markLetter>
+    <weapon>false</weapon>
+    <leaves>false</leaves>
+  </Phobos.VehicleSystems.PhobosStoreClassDef>
+
+  <!-- Bringing what the load screen ordered: topped up as every machine of ours is, by whoever hauls or rearms. The comp says what each station still
+       wants, and how long each thing takes to put on. -->
+  <Phobos.Framework.TopUp.PhobosTopUpDef>
+    <defName>PhobosTopUp_Stores</defName>
+    <label>aircraft stations</label>
+    <compClass>Phobos.VehicleSystems.CompPhobosStores</compClass>
+    <many>true</many>
+    <buildings>false</buildings>
+    <mechanoids>false</mechanoids>
+    <ammunition>true</ammunition>
+  </Phobos.Framework.TopUp.PhobosTopUpDef>
+
+  <!-- Taking off what the new load no longer wants. Above the topping up in the hauling list, so a station is cleared before anything is brought for it. -->
+  <JobDef>
+    <defName>PhobosVehicleSystems_TakeOffStore</defName>
+    <driverClass>Phobos.VehicleSystems.JobDriver_PhobosTakeOffStore</driverClass>
+    <reportString>unloading TargetA.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>PhobosVehicleSystems_TakeOffStores</defName>
+    <label>take stores off aircraft</label>
+    <giverClass>Phobos.VehicleSystems.WorkGiver_PhobosTakeOffStores</giverClass>
+    <workType>Hauling</workType>
+    <verb>unload</verb>
+    <gerund>unloading</gerund>
+    <priorityInType>140</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+</Defs>

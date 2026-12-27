@@ -197,7 +197,7 @@ public static class TopUps
             {
                 Thing thing = things[i];
                 if (thing.Faction != faction) continue;
-                if (WantOf(thing, kind) is { } want && TopUpRule.Worth(want.Amount, want.LeastLoad, forced: false)) yield return thing;
+                if (WantsEnough(thing, kind, forced: false)) yield return thing;
             }
         }
         if (!anyVehicles) yield break;
@@ -225,7 +225,7 @@ public static class TopUps
         for (int i = 0; i < all.Count; i++)
         {
             if (all[i].Def != thing.def || (ammunition && !all[i].TopUp.ammunition)) continue;
-            if (WantOf(thing, all[i]) is { } want && TopUpRule.Worth(want.Amount, want.LeastLoad, forced)) return all[i];
+            if (WantsEnough(thing, all[i], forced)) return all[i];
         }
         return null;
     }
@@ -236,7 +236,7 @@ public static class TopUps
         List<Kind> all = Kinds;
         for (int i = 0; i < all.Count; i++)
         {
-            if (all[i].Def == thing.def && WantOf(thing, all[i]) is { } want && want.Material == material) return all[i];
+            if (all[i].Def == thing.def && WantOf(thing, all[i], material) != null) return all[i];
         }
         return KindOf(thing);
     }
@@ -252,9 +252,39 @@ public static class TopUps
     }
 
     /// <summary>What a thing wants now, or null: it is not a kind we top up, or it wants nothing.</summary>
-    public static TopUpWant? WantOf(Thing thing) => (KindWanting(thing, ammunition: false, forced: true) ?? KindOf(thing)) is { } kind ? WantOf(thing, kind) : null;
+    public static TopUpWant? WantOf(Thing thing) => (KindWanting(thing, ammunition: false, forced: true) ?? KindOf(thing)) is { } kind ? WantOf(thing, kind, null) : null;
 
-    static TopUpWant? WantOf(Thing thing, Kind kind) => CompOf(thing, kind) is { } comp ? kind.TopUp.Read(comp) : null;
+    // What the store being looked at wants, read again for each look; not saved. A look is over before the next begins.
+    static readonly List<TopUpWant> wants = new();
+
+    /// <summary>What a store wants now: one thing for most, several for one that says so itself (Framework 0.929.0).</summary>
+    static List<TopUpWant> WantsOf(Thing thing, Kind kind)
+    {
+        wants.Clear();
+        if (CompOf(thing, kind) is { } comp) kind.TopUp.ReadAll(comp, wants);
+        return wants;
+    }
+
+    /// <summary>What a store wants of this material now, or of the first it names where none is given; null where it wants none.</summary>
+    static TopUpWant? WantOf(Thing thing, Kind kind, ThingDef? material)
+    {
+        List<TopUpWant> all = WantsOf(thing, kind);
+        for (int i = 0; i < all.Count; i++)
+        {
+            if (material == null || all[i].Material == material) return all[i];
+        }
+        return null;
+    }
+
+    static bool WantsEnough(Thing thing, Kind kind, bool forced)
+    {
+        List<TopUpWant> all = WantsOf(thing, kind);
+        for (int i = 0; i < all.Count; i++)
+        {
+            if (TopUpRule.Worth(all[i].Amount, all[i].LeastLoad, forced)) return true;
+        }
+        return false;
+    }
 
     static ThingComp? CompOf(Thing thing, Kind kind)
     {
@@ -275,6 +305,16 @@ public static class TopUps
     public static ThingOwner? StoreOf(Thing thing) => KindOf(thing) is { } kind ? StoreOf(thing, kind) : null;
 
     static ThingOwner? StoreOf(Thing thing, Kind kind) => CompOf(thing, kind) is IThingHolder holder ? holder.GetDirectlyHeldThings() : null;
+
+    /// <summary>The comp that puts what it is brought in place itself (Framework 0.929.0), or null for a plain store.</summary>
+    static ITopUpMany? ManyOf(Thing thing, Kind kind) => kind.TopUp.many ? CompOf(thing, kind) as ITopUpMany : null;
+
+    /// <summary>Whether what is brought to a thing has somewhere to go: a plain store, or a comp that places each thing itself.</summary>
+    public static bool TakesDeliveries(Thing thing) => KindOf(thing) is { } kind && (ManyOf(thing, kind) != null || StoreOf(thing, kind) != null);
+
+    /// <summary>How long stowing what a pawn has brought takes, ticks (Framework 0.929.0): none for a plain store.</summary>
+    public static int TicksToStow(Pawn pawn, Thing target) =>
+        pawn.carryTracker.CarriedThing is { } carried && KindFor(target, carried.def) is { } kind ? ManyOf(target, kind)?.TicksToStow(carried.def, carried.stackCount) ?? 0 : 0;
 
     /// <summary>How much of this material others are already carrying to a thing.</summary>
     public static int AlreadyComing(Thing target, Pawn except, ThingDef material)
@@ -318,13 +358,23 @@ public static class TopUps
 
     static Job? JobFor(Pawn pawn, Thing target, Kind kind, bool forced)
     {
-        if (WantOf(target, kind) is not { } want) return null;
+        // Each thing it wants in turn (Framework 0.929.0): most want one. Copied first, as each look for a job may look at other stores.
+        TopUpWant[] asked = WantsOf(target, kind).ToArray();
+        for (int i = 0; i < asked.Length; i++)
+        {
+            if (JobFor(pawn, target, kind, asked[i], forced) is { } job) return job;
+        }
+        return null;
+    }
+
+    static Job? JobFor(Pawn pawn, Thing target, Kind kind, TopUpWant want, bool forced)
+    {
         if (target.Faction != pawn.Faction || target.IsForbidden(pawn) || target.IsBurning()) return null;
         if (kind.Mechanoid)
         {
             if (!MechanitorUtility.IsMechanitor(pawn) || target is not Pawn mech || MechanoidBusy(mech, pawn)) return null;
         }
-        if (StoreOf(target, kind) == null) return null;
+        if (ManyOf(target, kind) == null && StoreOf(target, kind) == null) return null;
         if (!TopUpRule.Worth(want.Amount, want.LeastLoad, forced)) return null;
         if (!pawn.CanReach(target, PathEndMode.Touch, Danger.Deadly)) return null;
         // Only a mechanoid is held (Holds): a drone walking home holds its platform, and a building or vehicle need not be.
@@ -375,8 +425,9 @@ public static class TopUps
         }
         int moved = 0;
         // Framework 0.879.0: a thing with several stores takes the load into the one that wants this material.
-        if (KindFor(target, carried.def) is { } kind && WantOf(target, kind) is { Amount: > 0 } want && want.Material == carried.def
-            && StoreOf(target, kind) is { } store)
+        Kind? into = KindFor(target, carried.def);
+        if (into is { } placed && ManyOf(target, placed) is { } many) moved = many.TakeIn(pawn.carryTracker.innerContainer, carried, pawn);
+        else if (into is { } kind && WantOf(target, kind, carried.def) is { Amount: > 0 } want && StoreOf(target, kind) is { } store)
         {
             moved = Items.ThingMoves.Transfer(pawn.carryTracker.innerContainer, carried, store, Math.Min(want.Amount, carried.stackCount));
             if (moved > 0) (CompOf(target, kind) as ITopUpReceiver)?.ToppedUp();
@@ -465,11 +516,14 @@ public class JobDriver_PhobosTopUp : JobDriver
 
     /// <summary>How many stacks this load was gathered from, for the seen-in-play note only.</summary>
     int stacks;
+    /// <summary>How long stowing it takes, for the bar over the work.</summary>
+    int stowTicks;
 
     public override void ExposeData()
     {
         base.ExposeData();
         Scribe_Values.Look(ref stacks, "PhobosStacks", 0);
+        Scribe_Values.Look(ref stowTicks, "PhobosStowTicks", 0);
     }
 
     public override bool TryMakePreToilReservations(bool errorOnFailed)
@@ -497,6 +551,19 @@ public class JobDriver_PhobosTopUp : JobDriver
         // Then the next stack of the load, while there is room in the pawn's hands (Framework 0.240.0).
         yield return Toils_Haul.JumpIfAlsoCollectingNextTargetInQueue(fetch, Material);
         yield return Toils_Goto.GotoThing(Target, PathEndMode.Touch);
+        // What takes time to put in place (Framework 0.929.0: hanging a bomb under a wing); over at once for the rest.
+        Toil stow = ToilMaker.MakeToil("PhobosTopUpStow");
+        stow.initAction = () =>
+        {
+            stowTicks = TopUps.TicksToStow(pawn, job.GetTarget(Target).Thing);
+            ticksLeftThisToil = stowTicks;
+        };
+        stow.tickAction = () => pawn.rotationTracker.FaceTarget(job.GetTarget(Target));
+        stow.handlingFacing = true;
+        stow.defaultCompleteMode = ToilCompleteMode.Delay;
+        stow.FailOn(() => stowTicks > 0 && !pawn.CanReachImmediate(job.GetTarget(Target), PathEndMode.Touch));
+        stow.WithProgressBar(Target, () => stowTicks <= 0 ? 0f : 1f - ticksLeftThisToil / (float)stowTicks);
+        yield return stow;
         Toil deliver = ToilMaker.MakeToil("PhobosTopUpDeliver");
         deliver.initAction = () => TopUps.Deliver(pawn, job.GetTarget(Target).Thing, stacks);
         deliver.defaultCompleteMode = ToilCompleteMode.Instant;

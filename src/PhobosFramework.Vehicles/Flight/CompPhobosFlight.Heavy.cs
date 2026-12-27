@@ -135,6 +135,7 @@ public partial class CompPhobosFlight
         heavyAnswer = answer;
         string variant = answer.ToString();
         if (Seen.Wants("aircraft.heavy-home", v, variant)) Seen.Note("aircraft.heavy-home", v, variant: variant);
+        if (answer == HeavyAnswer.DropStores) DropStores(carriersToo: true);
         if (!v.Spawned || !homeBound || !FlightStates.Steady(state)) return;
         LandAtHome(AircraftHome.SpotOn(v, v.Map, homeCell, homeRot) ?? new HomeSpot(v.Map.Center, FlightRules.Rot4For(heading), false), tries: 0);
     }

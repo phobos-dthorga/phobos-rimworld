@@ -121,6 +121,8 @@ internal sealed class VehiclePartWatch
     void Notify_PartHit(VehicleComponent part, float healthLost, DamageDef? damage)
     {
         if (!comp.Usable || healthLost <= 0f) return;
+        // Framework 0.929.0 (JW16): what hangs from that part takes its share.
+        comp.Vehicle.GetComp<CompPhobosStores>()?.PartHit(part, healthLost);
         // The cause of a fire that catches soon after: its zone (Framework 0.241.0, FR10).
         FireFighting.NoteHit(comp, part);
         // Another faction's vehicle counts its hits but does not evolve (the light tier).

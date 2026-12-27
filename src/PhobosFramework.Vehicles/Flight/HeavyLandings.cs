@@ -55,6 +55,11 @@ public sealed class ChoiceLetter_PhobosHeavyLanding : ChoiceLetter_PhobosOffer
             yield return Answer("PhobosHeavy_AnswerBurn".Translate(units, Period(heavy.BurnSeconds)).Resolve(), () => flight.AnswerHeavy(HeavyAnswer.Burn), tooLittle);
             if (heavy.Dumps)
                 yield return Answer("PhobosHeavy_AnswerDump".Translate(units, Period(heavy.DumpSeconds)).Resolve(), () => flight.AnswerHeavy(HeavyAnswer.Dump), tooLittle);
+            // Framework 0.929.0 (JW14): one with stations may shed what hangs from them, which is lost.
+            if (flight.Stores is not { HasStations: true } stores) yield break;
+            double sheds = stores.DropKilograms(carriersToo: true);
+            string? notThat = flight.DropStoresRefusal(carriersToo: true) ?? (sheds >= heavy.OverKg ? null : "PhobosHeavy_WhyDropNotEnough".Translate(Kilograms(heavy.OverKg - sheds)).Resolve());
+            yield return Answer("PhobosHeavy_AnswerDrop".Translate(Kilograms(Mathf.Max(1f, (float)sheds))).Resolve(), () => flight.AnswerHeavy(HeavyAnswer.DropStores), notThat);
         }
     }
 

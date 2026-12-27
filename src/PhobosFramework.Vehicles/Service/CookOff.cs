@@ -33,9 +33,10 @@ public static class CookOff
     /// <summary>The kilograms of ammunition aboard that can cook off.</summary>
     public static float AmmoKilograms(VehiclePawn vehicle)
     {
+        // Framework 0.929.0 (JW16): what hangs from her stations burns as what lies in her hold does.
+        float kilograms = vehicle.GetComp<CompPhobosStores>()?.BurstingKilograms ?? 0f;
         ThingOwner? cargo = vehicle.inventory?.innerContainer;
-        if (cargo == null) return 0f;
-        float kilograms = 0f;
+        if (cargo == null) return kilograms;
         foreach (Thing thing in cargo)
         {
             if (CombatExtendedAmmo.CooksOff(thing.def)) kilograms += thing.GetStatValue(StatDefOf.Mass) * thing.stackCount;
@@ -62,8 +63,7 @@ public static class CookOff
         VehiclePawn vehicle = comp.Vehicle;
         double used = CookOffRule.KilogramsPerBlast(aboardKg, rules.cookOffShare, rules.cookOffLeastKg);
         Consume(vehicle, used);
-        float radius = (float)CookOffRule.Radius(used, rules.cookOffRadiusBase, rules.cookOffRadiusPerCubeRootKg, rules.cookOffRadiusMax);
-        int damage = CookOffRule.Damage(used, rules.cookOffDamageBase, rules.cookOffDamagePerCubeRootKg, rules.cookOffDamageMax);
+        (float radius, int damage) = Size(used, rules);
         // Seen in play (Framework 0.293.0, row 111): ammunition aboard cooked off in the fire.
         if (Seen.Wants("vehicles.cook-off", vehicle))
             Seen.Note("vehicles.cook-off", vehicle, null, null, new[]
@@ -79,12 +79,28 @@ public static class CookOff
         {
             Messages.Message("PhobosVehicleSystems_MsgCookOff".Translate(vehicle.LabelShort.Named("VEHICLE")), vehicle, MessageTypeDefOf.ThreatSmall);
         }
+        Explode(vehicle, radius, damage);
+        // A tank's ammunition rack may go up with it, and the turret with that (Framework 0.116.0, T8).
+        if (vehicle.Spawned) TurretPopping.AfterCookOff(comp);
+    }
+
+    static (float Radius, int Damage) Size(double kilograms, PhobosVehicleRulesDef rules) =>
+        ((float)CookOffRule.Radius(kilograms, rules.cookOffRadiusBase, rules.cookOffRadiusPerCubeRootKg, rules.cookOffRadiusMax),
+            CookOffRule.Damage(kilograms, rules.cookOffDamageBase, rules.cookOffDamagePerCubeRootKg, rules.cookOffDamageMax));
+
+    static void Explode(VehiclePawn vehicle, float radius, int damage) =>
         GenExplosion.DoExplosion(vehicle.Position, vehicle.Map, radius, DamageDefOf.Bomb, vehicle, damage,
             // The same test as every other blast of ours (Framework 0.140.1). Cook-off only runs with Combat Extended's ammunition system on,
             // so this was always true here; it now says so by asking, not by assuming.
             CombatExtendedRules.BlastPenetrationForDamage(damage, OptionalMods.IsActive(OptionalMods.CombatExtended)));
-        // A tank's ammunition rack may go up with it, and the turret with that (Framework 0.116.0, T8).
-        if (vehicle.Spawned) TurretPopping.AfterCookOff(comp);
+
+    /// <summary>One thing hanging on her goes off where she is, finished by a hit (Framework 0.929.0, JW16): sized as ammunition of that weight
+    /// going up in a fire is. The caller has taken it off, and asked <see cref="Allowed"/>.</summary>
+    public static void Burst(VehiclePawn vehicle, double kilograms)
+    {
+        if (!vehicle.Spawned) return;
+        (float radius, int damage) = Size(kilograms, PhobosVehicleRulesDef.Current<PhobosVehicleRulesDef>());
+        Explode(vehicle, radius, damage);
     }
 
     const string NoticeKey = "PhobosCookOff";
@@ -92,10 +108,9 @@ public static class CookOff
     /// <summary>Takes <paramref name="kilograms"/> of cook-off-prone ammunition out of the cargo, stack by stack in random order, whole rounds only.</summary>
     static void Consume(VehiclePawn vehicle, double kilograms)
     {
-        ThingOwner? cargo = vehicle.inventory?.innerContainer;
-        if (cargo == null) return;
-        List<Thing> stacks = cargo.Where(t => CombatExtendedAmmo.CooksOff(t.def)).InRandomOrder().ToList();
         double left = kilograms;
+        ThingOwner? cargo = vehicle.inventory?.innerContainer;
+        List<Thing> stacks = cargo == null ? new List<Thing>() : cargo.Where(t => CombatExtendedAmmo.CooksOff(t.def)).InRandomOrder().ToList();
         foreach (Thing stack in stacks)
         {
             if (left <= 0) break;
@@ -105,5 +120,7 @@ public static class CookOff
             if (count >= stack.stackCount) stack.Destroy();
             else stack.SplitOff(count).Destroy();
         }
+        // What hangs outside the hold goes after what is in it.
+        if (left > 0) vehicle.GetComp<CompPhobosStores>()?.Consume(left);
     }
 }

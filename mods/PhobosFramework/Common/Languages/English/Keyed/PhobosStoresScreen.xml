@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The load screen of an aircraft with stations for bombs, missiles and pods (Window_PhobosStores). -->
+  <PhobosStoresScreen_Title>{VEHICLE}: what it carries</PhobosStoresScreen_Title>
+
+  <!-- Stations -->
+  <PhobosStoresScreen_Stations>Stations</PhobosStoresScreen_Stations>
+  <PhobosStoresScreen_Picked>Station {KEY} is picked: {STATION}.</PhobosStoresScreen_Picked>
+  <PhobosStoresScreen_Keys>1 to 9, 0 and -: pick a station.\nUp and down: pick a store.\nEnter: fit it.\nDelete: clear the station. Its pylon stays on; press again to take that off too.\nB: both sides at once, or one.\n\nNothing is moved until you order the load.</PhobosStoresScreen_Keys>
+  <PhobosStoresScreen_Empty>Empty</PhobosStoresScreen_Empty>
+  <PhobosStoresScreen_CarrierOnly>{CARRIER}, empty</PhobosStoresScreen_CarrierOnly>
+  <PhobosStoresScreen_CarrierOff>Empty, no {CARRIER}</PhobosStoresScreen_CarrierOff>
+  <PhobosStoresScreen_HoldsMany>{COUNT} x {STORE}</PhobosStoresScreen_HoldsMany>
+  <PhobosStoresScreen_Weight>{KILOGRAMS} of {MOST} kg</PhobosStoresScreen_Weight>
+  <PhobosStoresScreen_ToBring>To bring</PhobosStoresScreen_ToBring>
+  <PhobosStoresScreen_ToTakeOff>To take off</PhobosStoresScreen_ToTakeOff>
+  <PhobosStoresScreen_AsChosen>As it is</PhobosStoresScreen_AsChosen>
+
+  <!-- Stores in stock -->
+  <PhobosStoresScreen_Stores>Stores in stock</PhobosStoresScreen_Stores>
+  <PhobosStoresScreen_NoStores>No stores in stock. Make them at the munitions bench, or buy them.</PhobosStoresScreen_NoStores>
+  <PhobosStoresScreen_For>For {STATION}: up to {MOST} kg</PhobosStoresScreen_For>
+  <PhobosStoresScreen_Each>{KILOGRAMS} kg</PhobosStoresScreen_Each>
+  <PhobosStoresScreen_EachMany>{COUNT} of {KILOGRAMS} kg</PhobosStoresScreen_EachMany>
+  <PhobosStoresScreen_InStock>{COUNT} in stock</PhobosStoresScreen_InStock>
+  <PhobosStoresScreen_NoneInStock>None in stock</PhobosStoresScreen_NoneInStock>
+  <PhobosStoresScreen_BothSides>Both sides at once (B)</PhobosStoresScreen_BothSides>
+  <PhobosStoresScreen_BothSidesTip>Fits or clears the station opposite as well, where there is one.</PhobosStoresScreen_BothSidesTip>
+  <PhobosStoresScreen_Fit>Fit (Enter)</PhobosStoresScreen_Fit>
+  <PhobosStoresScreen_Clear>Clear (Delete)</PhobosStoresScreen_Clear>
+  <PhobosStoresScreen_ClearTip>Leaves the station empty. A pylon stays on the first time, since fitting one takes a while; clear the station again to take it off.</PhobosStoresScreen_ClearTip>
+
+  <!-- Why a store does not go on a station, or a load is not saved -->
+  <PhobosStoresScreen_WhyWrongKind>This station takes no {CLASS}</PhobosStoresScreen_WhyWrongKind>
+  <PhobosStoresScreen_WhyOutsideOnly>Too big for a bay</PhobosStoresScreen_WhyOutsideOnly>
+  <PhobosStoresScreen_WhyTooHeavy>Too heavy: {MOST} kg at most</PhobosStoresScreen_WhyTooHeavy>
+  <PhobosStoresScreen_WhyNoName>Type a name first</PhobosStoresScreen_WhyNoName>
+  <PhobosStoresScreen_WhyTooManyLoads>{COUNT} loads are saved already. Forget one first</PhobosStoresScreen_WhyTooManyLoads>
+
+  <!-- This flight -->
+  <PhobosStoresScreen_Flight>This flight</PhobosStoresScreen_Flight>
+  <PhobosStoresScreen_Fuel>Fuel: {FUEL} of {TANK} ({KILOGRAMS} kg)</PhobosStoresScreen_Fuel>
+  <PhobosStoresScreen_Distance>Distance: {TILES} tiles ({KM} km), {HOURS} hours each way</PhobosStoresScreen_Distance>
+  <PhobosStoresScreen_LeastFuel>Least fuel for it: {FUEL}</PhobosStoresScreen_LeastFuel>
+  <PhobosStoresScreen_LeastFuelPlain>Least fuel for it</PhobosStoresScreen_LeastFuelPlain>
+  <PhobosStoresScreen_LeastFuelTip>Sets the least fuel that takes this load there and back, with nothing let go on the way and the usual reserve kept. Less fuel means a lighter landing.</PhobosStoresScreen_LeastFuelTip>
+  <PhobosStoresScreen_TooFarFullTank>A full tank is not enough</PhobosStoresScreen_TooFarFullTank>
+  <PhobosStoresScreen_MoreAboard>The tank holds {FUEL} more than this now. Nobody drains it: the figures come true once that much is burned.</PhobosStoresScreen_MoreAboard>
+  <PhobosStoresScreen_Kg>{KILOGRAMS} kg</PhobosStoresScreen_Kg>
+  <PhobosStoresScreen_Km>{KM} km</PhobosStoresScreen_Km>
+  <PhobosStoresScreen_Cells>{CELLS}-cell roll</PhobosStoresScreen_Cells>
+  <PhobosStoresScreen_StraightUp>Straight up</PhobosStoresScreen_StraightUp>
+  <PhobosStoresScreen_CannotLeave>Cannot</PhobosStoresScreen_CannotLeave>
+  <PhobosStoresScreen_TileWeight>Weight leaving</PhobosStoresScreen_TileWeight>
+  <PhobosStoresScreen_TileWeightTip>With its people, cargo, stores and this much fuel. The most it may leave the ground with is {MOST}.</PhobosStoresScreen_TileWeightTip>
+  <PhobosStoresScreen_TileLeaves>Leaves by</PhobosStoresScreen_TileLeaves>
+  <PhobosStoresScreen_TileLeavesTip>The clear strip it needs ahead of it at that weight, or straight up from any open spot, in the heat outside now.</PhobosStoresScreen_TileLeavesTip>
+  <PhobosStoresScreen_TileReach>Out and back</PhobosStoresScreen_TileReach>
+  <PhobosStoresScreen_TileReachTip>The furthest place it can fly to and come home from without landing, with everything brought home and the usual reserve kept: about {TILES} tiles.</PhobosStoresScreen_TileReachTip>
+  <PhobosStoresScreen_TileOutside>Reach lost outside</PhobosStoresScreen_TileOutside>
+  <PhobosStoresScreen_TileOutsideTip>What hangs in the open drags, and shows. It adds {METRES} square metres to what a radar sees of the aircraft. What a bay holds costs nothing and does not show.</PhobosStoresScreen_TileOutsideTip>
+  <PhobosStoresScreen_TileHomeUsed>Home, stores used</PhobosStoresScreen_TileHomeUsed>
+  <PhobosStoresScreen_TileHomeKept>Home, stores kept</PhobosStoresScreen_TileHomeKept>
+  <PhobosStoresScreen_TileHomeTip>Its weight back at {PLACE} after a flight of that distance, worked out for {TEMPERATURE}, the temperature there now. Hotter air holds less.</PhobosStoresScreen_TileHomeTip>
+
+  <!-- The sentence that says it all -->
+  <PhobosStoresScreen_Says>It {LEAVES}, reaches {KM} km and back, and {LANDS}.</PhobosStoresScreen_Says>
+  <PhobosStoresScreen_SaysBoth>It {LEAVES}, reaches {KM} km and back, and with its stores used it {LANDS}. With them brought home it {KEPT}.</PhobosStoresScreen_SaysBoth>
+  <PhobosStoresScreen_SaysTooFar>It {LEAVES}, but reaches only {KM} km and back, and this place is {DISTANCE} km away.</PhobosStoresScreen_SaysTooFar>
+  <PhobosStoresScreen_LeavesUp>leaves straight up</PhobosStoresScreen_LeavesUp>
+  <PhobosStoresScreen_LeavesRoll>leaves by a {CELLS}-cell roll</PhobosStoresScreen_LeavesRoll>
+  <PhobosStoresScreen_LandsDown>lands straight down</PhobosStoresScreen_LandsDown>
+  <PhobosStoresScreen_LandsDownSpare>lands straight down with {WEIGHT} to spare</PhobosStoresScreen_LandsDownSpare>
+  <PhobosStoresScreen_LandsLighter>is {WEIGHT} too heavy to land straight down until it burns or lets go fuel</PhobosStoresScreen_LandsLighter>
+  <PhobosStoresScreen_LandsRolling>needs a clear strip to land on</PhobosStoresScreen_LandsRolling>
+  <PhobosStoresScreen_LandsNever>is {WEIGHT} too heavy to land</PhobosStoresScreen_LandsNever>
+  <PhobosStoresScreen_TooHeavy>Too heavy to leave the ground: it must be rid of {WEIGHT} first.</PhobosStoresScreen_TooHeavy>
+  <PhobosStoresScreen_TooHeavyPlain>Too heavy to leave the ground.</PhobosStoresScreen_TooHeavyPlain>
+  <PhobosStoresScreen_NoEngines>It cannot leave: its engines are out.</PhobosStoresScreen_NoEngines>
+  <PhobosStoresScreen_NoLift>It cannot leave: its lift system gives nothing, and it is too heavy to roll without one.</PhobosStoresScreen_NoLift>
+
+  <!-- Saved loads -->
+  <PhobosStoresScreen_Loads>Saved loads</PhobosStoresScreen_Loads>
+  <PhobosStoresScreen_NoLoads>None yet. Give this load a name below to keep it for every aircraft of this kind.</PhobosStoresScreen_NoLoads>
+  <PhobosStoresScreen_Use>Use</PhobosStoresScreen_Use>
+  <PhobosStoresScreen_UseTip>Puts this load on the stations here. Nothing is moved until you order it.</PhobosStoresScreen_UseTip>
+  <PhobosStoresScreen_Forget>x</PhobosStoresScreen_Forget>
+  <PhobosStoresScreen_ForgetTip>Forget the saved load {LOAD}</PhobosStoresScreen_ForgetTip>
+  <PhobosStoresScreen_Save>Save as</PhobosStoresScreen_Save>
+  <PhobosStoresScreen_SaveTip>Keeps what the stations hold here under this name. A load of the same name is replaced.</PhobosStoresScreen_SaveTip>
+
+  <!-- The order -->
+  <PhobosStoresScreen_FootDone>Everything is on, as ordered.</PhobosStoresScreen_FootDone>
+  <PhobosStoresScreen_FootUnderWay>Ordered: {BRING} to bring, {OFF} to take off.</PhobosStoresScreen_FootUnderWay>
+  <PhobosStoresScreen_FootOrder>Not ordered yet: {BRING} to bring, {OFF} to take off.</PhobosStoresScreen_FootOrder>
+  <PhobosStoresScreen_FootShort>Too few in stock: {STORE}.</PhobosStoresScreen_FootShort>
+  <PhobosStoresScreen_Order>Order this load</PhobosStoresScreen_Order>
+  <PhobosStoresScreen_OrderTip>Colonists who haul take off what is in the way and bring the rest, and the tank is topped up to this much fuel. The order stands after a flight, so what was used is brought again.</PhobosStoresScreen_OrderTip>
+  <PhobosStoresScreen_PutBack>Undo changes</PhobosStoresScreen_PutBack>
+  <PhobosStoresScreen_PutBackTip>Goes back to the load that is ordered now.</PhobosStoresScreen_PutBackTip>
+  <PhobosStoresScreen_NothingToOrder>This is the load that is ordered already</PhobosStoresScreen_NothingToOrder>
+</LanguageData>

@@ -31,6 +31,8 @@ public sealed class StoreInAir : IExposable
     /// <summary>What the plan fixed: the share of its strip of fire the weather leaves, and whether some bomblets fail.</summary>
     public float stripShare = 1f;
     public bool duds;
+    /// <summary>Dropped, not aimed (Framework 0.929.0): it falls unarmed, whatever it is.</summary>
+    public bool unarmed;
 
     public PhobosStoreExtension? Figures => PhobosStoreExtension.Of(store);
 
@@ -63,6 +65,7 @@ public sealed class StoreInAir : IExposable
         Scribe_Values.Look(ref blindSince, "blindSince", -1);
         Scribe_Values.Look(ref stripShare, "stripShare", 1f);
         Scribe_Values.Look(ref duds, "duds");
+        Scribe_Values.Look(ref unarmed, "unarmed");
     }
 }
 
@@ -121,7 +124,7 @@ public sealed class MapComponent_PhobosAttackRuns : MapComponent
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         falling ??= new List<StoreInAir>();
         after ??= new List<StoreAfter>();
-        falling.RemoveAll(s => s?.Figures?.kind == null);
+        falling.RemoveAll(s => s?.store == null || (!s.unarmed && s.Figures?.kind == null));
         after.RemoveAll(a => a?.store == null);
     }
 
@@ -135,6 +138,13 @@ public sealed class MapComponent_PhobosAttackRuns : MapComponent
         for (int i = falling.Count - 1; i >= 0; i--)
         {
             StoreInAir store = falling[i];
+            if (store.unarmed)
+            {
+                if (now < store.landTick) continue;
+                falling.RemoveAt(i);
+                UnarmedFalls.Land(store, map);
+                continue;
+            }
             PhobosStoreExtension figures = store.Figures!;
             if (now < store.landTick)
             {
@@ -358,8 +368,8 @@ public sealed class MapComponent_PhobosAttackRuns : MapComponent
     }
 
     /// <summary>How high it is, metres: one with a motor comes down evenly, the rest fall ever faster.</summary>
-    static float Height(StoreInAir store, PhobosStoreExtension figures, float through) =>
-        store.fromHeight * (figures.kind!.storeSpeed > 0f ? 1f - through : (float)ReleaseRule.HeightShare(through));
+    static float Height(StoreInAir store, PhobosStoreExtension? figures, float through) =>
+        store.fromHeight * (!store.unarmed && figures!.kind!.storeSpeed > 0f ? 1f - through : (float)ReleaseRule.HeightShare(through));
 
     public override void MapComponentUpdate()
     {
@@ -367,7 +377,7 @@ public sealed class MapComponent_PhobosAttackRuns : MapComponent
         AttackRunView.Update(map);
         if (falling.Count == 0) return;
         int now = Find.TickManager.TicksGame;
-        for (int i = 0; i < falling.Count; i++) StoreDrawing.Draw(falling[i], Place(falling[i], now), Height(falling[i], falling[i].Figures!, falling[i].Through(now)),
+        for (int i = 0; i < falling.Count; i++) StoreDrawing.Draw(falling[i], Place(falling[i], now), Height(falling[i], falling[i].Figures, falling[i].Through(now)),
             falling[i].Through(now), CaseOpens);
     }
 
@@ -388,10 +398,14 @@ public static class StoreDrawing
 
     public static void Draw(StoreInAir store, Vector3 at, float heightMetres, float through, float opens)
     {
-        if (store.Figures is not { } figures || store.store is not { } def) return;
+        if (store.store is not { } def) return;
+        PhobosStoreExtension? figures = store.Figures;
+        if (figures == null && !store.unarmed) return;
+        // A pylon or a pod has no figures of a run: it falls at the size it lies on the ground.
+        float width = figures?.drawWidth ?? def.graphicData?.drawSize.x ?? 1f, length = figures?.drawLength ?? def.graphicData?.drawSize.y ?? 1f;
         float air = AltitudeLayer.Skyfaller.AltitudeFor(), ground = AltitudeLayer.Shadows.AltitudeFor();
         (double ox, double oz) = FlightPathRule.ShadowOffset(1, heightMetres / FlightRules.MetresPerCell);
-        if (figures.kind!.shape == RunShape.Bomblets && through > opens)
+        if (!store.unarmed && figures!.kind!.shape == RunShape.Bomblets && through > opens)
         {
             // From where the case opened to its own cell, each on its own straight way.
             float apart = (through - opens) / Mathf.Max(0.01f, 1f - opens);
@@ -407,9 +421,9 @@ public static class StoreDrawing
         float size = 1f + Mathf.Clamp01(heightMetres / 60f) * 0.35f;
         Quaternion turned = Quaternion.AngleAxis(store.heading, Vector3.up);
         var shadowAt = new Vector3(at.x + (float)ox, ground, at.z + (float)oz);
-        Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(shadowAt, turned, new Vector3(figures.drawWidth, 1f, figures.drawLength)), Shadow, 0);
+        Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(shadowAt, turned, new Vector3(width, 1f, length)), Shadow, 0);
         if (def.graphic is not { } graphic) return;
-        Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, air, at.z), turned, new Vector3(figures.drawWidth * size, 1f, figures.drawLength * size)),
+        Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, air, at.z), turned, new Vector3(width * size, 1f, length * size)),
             graphic.MatSingle, 0);
     }
 }

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- An aircraft's stations and what hangs there (docs/development/vehicle-f35b-stores.md). The load screen's own words are in the core's
+       PhobosStoresScreen.xml. -->
+
+  <!-- The buttons -->
+  <PhobosStores_Button>Stores...</PhobosStores_Button>
+  <PhobosStores_ButtonDesc>Choose what hangs on the {VEHICLE}: bombs, missiles and pods, station by station. The screen shows what each choice costs in weight, take-off and reach before anyone lifts a thing.</PhobosStores_ButtonDesc>
+  <PhobosStores_Drop>Drop stores...</PhobosStores_Drop>
+  <PhobosStores_DropDesc>Let go of everything that hangs outside the {VEHICLE}, to be lighter and harder to see at once. Bombs fall unarmed. What is dropped is lost, and it still hits what it falls on.</PhobosStores_DropDesc>
+  <PhobosStores_DropStores>Everything outside ({KILOGRAMS} kg)</PhobosStores_DropStores>
+  <PhobosStores_DropAll>Everything outside, with its pylons and rails ({KILOGRAMS} kg)</PhobosStores_DropAll>
+
+  <!-- Refusals -->
+  <PhobosStores_RefuseNotOurs>Only an aircraft of your own can be armed.</PhobosStores_RefuseNotOurs>
+  <PhobosStores_RefuseNoStations>The {VEHICLE} has nowhere to hang anything.</PhobosStores_RefuseNoStations>
+  <PhobosStores_RefuseNothingOutside>Nothing hangs outside the {VEHICLE}.</PhobosStores_RefuseNothingOutside>
+  <PhobosStores_RefuseJammed>The {STATION} of the {VEHICLE} is jammed shut with the {STORE} inside. Mend it first.</PhobosStores_RefuseJammed>
+
+  <!-- What the selected aircraft shows -->
+  <PhobosStores_Inspect>Stores: {READY} of {STATIONS} stations as ordered, {KILOGRAMS} kg</PhobosStores_Inspect>
+  <PhobosStores_WaitsLanding>Arming waits for it to land.</PhobosStores_WaitsLanding>
+  <PhobosStores_WaitsNone>Arming waits for {COUNT} x {STORE}: none in stock.</PhobosStores_WaitsNone>
+  <PhobosStores_WaitsFew>Arming waits for {COUNT} x {STORE}: only {HERE} in stock.</PhobosStores_WaitsFew>
+  <PhobosStores_WaitsHands>Arming waits for someone to haul.</PhobosStores_WaitsHands>
+
+  <!-- Messages -->
+  <PhobosStores_MsgAsWanted>The {VEHICLE} is armed as ordered.</PhobosStores_MsgAsWanted>
+  <PhobosStores_MsgDropped>The {VEHICLE} has dropped what hung outside: {COUNT} things, {KILOGRAMS} kg.</PhobosStores_MsgDropped>
+  <PhobosStores_MsgBurst>A hit has set off the {STORE} at the {STATION} of the {VEHICLE}.</PhobosStores_MsgBurst>
+  <PhobosStores_MsgRuined>A hit has ruined the {STORE} at the {STATION} of the {VEHICLE}.</PhobosStores_MsgRuined>
+</LanguageData>

@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Stations and stores for trying the arming kit (D'thorga Framework 0.929.0, slice f35-s3.2; docs/development/vehicle-f35b-stores.md). No aircraft has
+       these stations and nobody makes or sells these things: only the dev actions "Aircraft: give test stations" and "Aircraft: lay out test stores" bring
+       them. They also show another modder what a store's Def holds. The weights are the real F-35B's stores' [S] and the rest is authored [A]. Drawn with
+       the game's own shell and rocket pictures, by path. -->
+  <ThingDef Name="PhobosTestHungBase" ParentName="ResourceBase" Abstract="True">
+    <description>A thing for trying out aircraft stations, laid down by a developer tool. Nobody makes it or sells it.</description>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <techLevel>Industrial</techLevel>
+    <drawGUIOverlay>false</drawGUIOverlay>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <MarketValue>1</MarketValue>
+      <Flammability>0.4</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosTestHungBase">
+    <defName>PhobosTestHung_Pylon</defName>
+    <label>test pylon</label>
+    <graphicData>
+      <texPath>Things/Item/Resource/ComponentIndustrial</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>120</Mass>
+    </statBases>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosStoreCarrierExtension">
+        <outsideSquareMetres>0.1</outsideSquareMetres>
+        <outsideLoss>0.03</outsideLoss>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosTestHungBase">
+    <defName>PhobosTestHung_Rail</defName>
+    <label>test rail</label>
+    <graphicData>
+      <texPath>Things/Item/Resource/ComponentIndustrial</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>45</Mass>
+    </statBases>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosStoreCarrierExtension">
+        <outsideSquareMetres>0.1</outsideSquareMetres>
+        <outsideLoss>0.01</outsideLoss>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosTestHungBase">
+    <defName>PhobosTestHung_Bomb</defName>
+    <label>test bomb</label>
+    <graphicData>
+      <texPath>Things/Projectile/ShellHighExplosive</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>230</Mass>
+    </statBases>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosCarriedStoreExtension">
+        <storeClass>PhobosStoreClass_Bomb</storeClass>
+        <plainly>230 kg bomb, unguided</plainly>
+        <outsideSquareMetres>0.10</outsideSquareMetres>
+        <outsideLoss>0.03</outsideLoss>
+      </li>
+      <li Class="Phobos.VehicleSystems.PhobosStoreExtension">
+        <kind>PhobosAttackRun_Bombs</kind>
+        <damageAmount>60</damageAmount>
+        <blastRadius>4.9</blastRadius>
+        <drawLength>1.8</drawLength>
+        <drawWidth>1.8</drawWidth>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosTestHungBase">
+    <defName>PhobosTestHung_LaserBomb</defName>
+    <label>test laser bomb</label>
+    <graphicData>
+      <texPath>Things/Projectile/Rocket_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>230</Mass>
+    </statBases>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosCarriedStoreExtension">
+        <storeClass>PhobosStoreClass_GuidedBomb</storeClass>
+        <plainly>230 kg bomb, follows a light</plainly>
+        <outsideSquareMetres>0.10</outsideSquareMetres>
+        <outsideLoss>0.03</outsideLoss>
+      </li>
+      <li Class="Phobos.VehicleSystems.PhobosStoreExtension">
+        <kind>PhobosAttackRun_Guided</kind>
+        <damageAmount>60</damageAmount>
+        <blastRadius>4.9</blastRadius>
+        <guidance>Laser</guidance>
+        <reachCells>60</reachCells>
+        <driftCellsPerSecond>3</driftCellsPerSecond>
+        <drawLength>2</drawLength>
+        <drawWidth>0.9</drawWidth>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosTestHungBase">
+    <defName>PhobosTestHung_GuidedBomb</defName>
+    <label>test guided bomb</label>
+    <graphicData>
+      <texPath>Things/Projectile/Rocket_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>460</Mass>
+    </statBases>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosCarriedStoreExtension">
+        <storeClass>PhobosStoreClass_GuidedBomb</storeClass>
+        <plainly>450 kg bomb, satellite-guided</plainly>
+        <outsideSquareMetres>0.14</outsideSquareMetres>
+        <outsideLoss>0.03</outsideLoss>
+      </li>
+      <li Class="Phobos.VehicleSystems.PhobosStoreExtension">
+        <kind>PhobosAttackRun_Guided</kind>
+        <damageAmount>90</damageAmount>
+        <blastRadius>6.9</blastRadius>
+        <guidance>Satellite</guidance>
+        <reachCells>60</reachCells>
+        <driftCellsPerSecond>3</driftCellsPerSecond>
+        <drawLength>2</drawLength>
+        <drawWidth>0.9</drawWidth>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosTestHungBase">
+    <defName>PhobosTestHung_GreatBomb</defName>
+    <label>test great bomb</label>
+    <graphicData>
+      <texPath>Things/Projectile/ShellAntigrainWarhead</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>925</Mass>
+    </statBases>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosCarriedStoreExtension">
+        <storeClass>PhobosStoreClass_GuidedBomb</storeClass>
+        <plainly>900 kg bomb, satellite-guided</plainly>
+        <outsideSquareMetres>0.20</outsideSquareMetres>
+        <outsideLoss>0.04</outsideLoss>
+        <outsideOnly>true</outsideOnly>
+      </li>
+      <li Class="Phobos.VehicleSystems.PhobosStoreExtension">
+        <kind>PhobosAttackRun_Guided</kind>
+        <damageAmount>140</damageAmount>
+        <blastRadius>8.9</blastRadius>
+        <guidance>Satellite</guidance>
+        <reachCells>60</reachCells>
+        <driftCellsPerSecond>3</driftCellsPerSecond>
+        <drawLength>2.4</drawLength>
+        <drawWidth>2.4</drawWidth>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosTestHungBase">
+    <defName>PhobosTestHung_SmallBomb</defName>
+    <label>test small bomb</label>
+    <graphicData>
+      <texPath>Things/Projectile/Rocket_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>93</Mass>
+    </statBases>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosCarriedStoreExtension">
+        <storeClass>PhobosStoreClass_GuidedBomb</storeClass>
+        <plainly>90 kg bomb, four to a rack, satellite-guided</plainly>
+        <perStation>4</perStation>
+        <outsideSquareMetres>0.035</outsideSquareMetres>
+        <outsideLoss>0.0075</outsideLoss>
+      </li>
+      <li Class="Phobos.VehicleSystems.PhobosStoreExtension">
+        <kind>PhobosAttackRun_Guided</kind>
+        <damageAmount>35</damageAmount>
+        <blastRadius>2.9</blastRadius>
+        <guidance>Satellite</guidance>
+        <reachCells>60</reachCells>
+        <driftCellsPerSecond>3</driftCellsPerSecond>
+        <drawLength>1.4</drawLength>
+        <drawWidth>0.7</drawWidth>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosTestHungBase">
+    <defName>PhobosTestHung_AirMissile</defName>
+    <label>test air-to-air missile</label>
+    <graphicData>
+      <texPath>Things/Projectile/Rocket_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>160</Mass>
+    </statBases>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosCarriedStoreExtension">
+        <storeClass>PhobosStoreClass_AirToAir</storeClass>
+        <plainly>missile against aircraft; it has no run of its own</plainly>
+        <outsideSquareMetres>0.08</outsideSquareMetres>
+        <outsideLoss>0.015</outsideLoss>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosTestHungBase">
+    <defName>PhobosTestHung_RailMissile</defName>
+    <label>test rail missile</label>
+    <graphicData>
+      <texPath>Things/Projectile/Rocket_Swarm</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>85</Mass>
+    </statBases>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosCarriedStoreExtension">
+        <storeClass>PhobosStoreClass_AirToAir</storeClass>
+        <plainly>short missile for the outer rails</plainly>
+        <outsideSquareMetres>0.06</outsideSquareMetres>
+        <outsideLoss>0.01</outsideLoss>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosTestHungBase">
+    <defName>PhobosTestHung_GunPod</defName>
+    <label>test gun pod</label>
+    <graphicData>
+      <texPath>Things/Projectile/ShellIncendiary</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>330</Mass>
+    </statBases>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosCarriedStoreExtension">
+        <storeClass>PhobosStoreClass_GunPod</storeClass>
+        <plainly>a pod with no gun in it, for its weight</plainly>
+        <outsideSquareMetres>0.06</outsideSquareMetres>
+        <outsideLoss>0.04</outsideLoss>
+        <bursts>false</bursts>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- Eleven stations as the F-35B's are laid out, for any aircraft on our flight that has none of its own. They hang from no part of it, so no hit reaches
+       them. -->
+  <Phobos.VehicleSystems.PhobosTestStationsDef>
+    <defName>PhobosTestStations</defName>
+    <label>test stations</label>
+    <stations>
+      <li>
+        <key>WingOuterLeft</key>
+        <label>left outer rail</label>
+        <place>Wing</place>
+        <mostKilograms>135</mostKilograms>
+        <classes>
+          <li>PhobosStoreClass_AirToAir</li>
+        </classes>
+        <carrier>PhobosTestHung_Rail</carrier>
+        <aside>-3.6</aside>
+        <along>-0.8</along>
+        <twin>WingOuterRight</twin>
+      </li>
+      <li>
+        <key>WingMiddleLeft</key>
+        <label>left middle pylon</label>
+        <place>Wing</place>
+        <mostKilograms>1130</mostKilograms>
+        <classes>
+          <li>PhobosStoreClass_Bomb</li>
+          <li>PhobosStoreClass_GuidedBomb</li>
+          <li>PhobosStoreClass_Incendiary</li>
+          <li>PhobosStoreClass_ClusterBomb</li>
+          <li>PhobosStoreClass_RocketPod</li>
+          <li>PhobosStoreClass_AirToAir</li>
+          <li>PhobosStoreClass_AntiRadar</li>
+          <li>PhobosStoreClass_Pod</li>
+        </classes>
+        <carrier>PhobosTestHung_Pylon</carrier>
+        <aside>-2.7</aside>
+        <along>-0.4</along>
+        <twin>WingMiddleRight</twin>
+      </li>
+      <li>
+        <key>WingInnerLeft</key>
+        <label>left inner pylon</label>
+        <place>Wing</place>
+        <mostKilograms>2270</mostKilograms>
+        <classes>
+          <li>PhobosStoreClass_Bomb</li>
+          <li>PhobosStoreClass_GuidedBomb</li>
+          <li>PhobosStoreClass_Incendiary</li>
+          <li>PhobosStoreClass_ClusterBomb</li>
+          <li>PhobosStoreClass_RocketPod</li>
+          <li>PhobosStoreClass_AntiRadar</li>
+          <li>PhobosStoreClass_Pod</li>
+        </classes>
+        <carrier>PhobosTestHung_Pylon</carrier>
+        <aside>-1.8</aside>
+        <along>0</along>
+        <twin>WingInnerRight</twin>
+      </li>
+      <li>
+        <key>BayRoofLeft</key>
+        <label>left bay, roof</label>
+        <place>Bay</place>
+        <mostKilograms>500</mostKilograms>
+        <classes>
+          <li>PhobosStoreClass_Bomb</li>
+          <li>PhobosStoreClass_GuidedBomb</li>
+          <li>PhobosStoreClass_Incendiary</li>
+          <li>PhobosStoreClass_ClusterBomb</li>
+          <li>PhobosStoreClass_AirToAir</li>
+        </classes>
+        <aside>-0.9</aside>
+        <along>0.6</along>
+        <twin>BayRoofRight</twin>
+      </li>
+      <li>
+        <key>BayDoorLeft</key>
+        <label>left bay, door</label>
+        <place>Bay</place>
+        <mostKilograms>170</mostKilograms>
+        <classes>
+          <li>PhobosStoreClass_AirToAir</li>
+        </classes>
+        <aside>-0.5</aside>
+        <along>1.4</along>
+        <twin>BayDoorRight</twin>
+      </li>
+      <li>
+        <key>Centreline</key>
+        <label>centreline</label>
+        <place>Centreline</place>
+        <mostKilograms>450</mostKilograms>
+        <classes>
+          <li>PhobosStoreClass_GunPod</li>
+          <li>PhobosStoreClass_Pod</li>
+        </classes>
+        <aside>0</aside>
+        <along>0</along>
+      </li>
+      <li>
+        <key>BayDoorRight</key>
+        <label>right bay, door</label>
+        <place>Bay</place>
+        <mostKilograms>170</mostKilograms>
+        <classes>
+          <li>PhobosStoreClass_AirToAir</li>
+        </classes>
+        <aside>0.5</aside>
+        <along>1.4</along>
+        <twin>BayDoorLeft</twin>
+      </li>
+      <li>
+        <key>BayRoofRight</key>
+        <label>right bay, roof</label>
+        <place>Bay</place>
+        <mostKilograms>500</mostKilograms>
+        <classes>
+          <li>PhobosStoreClass_Bomb</li>
+          <li>PhobosStoreClass_GuidedBomb</li>
+          <li>PhobosStoreClass_Incendiary</li>
+          <li>PhobosStoreClass_ClusterBomb</li>
+          <li>PhobosStoreClass_AirToAir</li>
+        </classes>
+        <aside>0.9</aside>
+        <along>0.6</along>
+        <twin>BayRoofLeft</twin>
+      </li>
+      <li>
+        <key>WingInnerRight</key>
+        <label>right inner pylon</label>
+        <place>Wing</place>
+        <mostKilograms>2270</mostKilograms>
+        <classes>
+          <li>PhobosStoreClass_Bomb</li>
+          <li>PhobosStoreClass_GuidedBomb</li>
+          <li>PhobosStoreClass_Incendiary</li>
+          <li>PhobosStoreClass_ClusterBomb</li>
+          <li>PhobosStoreClass_RocketPod</li>
+          <li>PhobosStoreClass_AntiRadar</li>
+          <li>PhobosStoreClass_Pod</li>
+        </classes>
+        <carrier>PhobosTestHung_Pylon</carrier>
+        <aside>1.8</aside>
+        <along>0</along>
+        <twin>WingInnerLeft</twin>
+      </li>
+      <li>
+        <key>WingMiddleRight</key>
+        <label>right middle pylon</label>
+        <place>Wing</place>
+        <mostKilograms>1130</mostKilograms>
+        <classes>
+          <li>PhobosStoreClass_Bomb</li>
+          <li>PhobosStoreClass_GuidedBomb</li>
+          <li>PhobosStoreClass_Incendiary</li>
+          <li>PhobosStoreClass_ClusterBomb</li>
+          <li>PhobosStoreClass_RocketPod</li>
+          <li>PhobosStoreClass_AirToAir</li>
+          <li>PhobosStoreClass_AntiRadar</li>
+          <li>PhobosStoreClass_Pod</li>
+        </classes>
+        <carrier>PhobosTestHung_Pylon</carrier>
+        <aside>2.7</aside>
+        <along>-0.4</along>
+        <twin>WingMiddleLeft</twin>
+      </li>
+      <li>
+        <key>WingOuterRight</key>
+        <label>right outer rail</label>
+        <place>Wing</place>
+        <mostKilograms>135</mostKilograms>
+        <classes>
+          <li>PhobosStoreClass_AirToAir</li>
+        </classes>
+        <carrier>PhobosTestHung_Rail</carrier>
+        <aside>3.6</aside>
+        <along>-0.8</along>
+        <twin>WingOuterLeft</twin>
+      </li>
+    </stations>
+  </Phobos.VehicleSystems.PhobosTestStationsDef>
+</Defs>

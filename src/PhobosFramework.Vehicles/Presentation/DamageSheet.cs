@@ -174,7 +174,7 @@ public static class DamageSheet
 
     /// <summary>Where Vehicle Framework puts the picture in a rect (facing north): fitted to the drawn size and the Def's icon scale,
     /// centred, then moved by the Def's display offset, as its own picture drawing does (VehicleDef.ScaleDrawRatio, VehicleGui.GetBlitData).</summary>
-    static Rect PictureRect(Rect rect, VehicleDef def)
+    internal static Rect PictureRect(Rect rect, VehicleDef def)
     {
         Vector2 drawSize = ((GraphicData?)def.graphicData)?.drawSize ?? Vector2.one;
         float width = rect.width * def.uiIconScale, height = rect.height * def.uiIconScale;

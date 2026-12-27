@@ -1965,13 +1965,70 @@ Something an aircraft lets go of names its kind on its own ThingDef:
 | `maxTargets`, `noseDegrees`, `secondsBetween` | For guided kinds: targets a run takes (1), how far off the nose one may lie (60) and the time between two leaving (1.5). |
 | `unitsLabel`, `goneLabel` | The words for what it fires and for one that has gone (`rounds`, `fired`). |
 
-- **What holds them is yours to write.** A comp on the vehicle implements `IPhobosRunStores`: what is aboard, the places each kind hangs and
+- **What holds them**: give the aircraft [stations](#stations-and-stores), and nothing need be written. To hold them another way, a comp on the vehicle implements `IPhobosRunStores`: what is aboard, the places each kind hangs and
   how many are on each, why one cannot be let go, and `Release`, which takes one off. `TicksToReady` and `MakeReady` are for bay doors.
   **Keep `StoresAboard` cheap**: it is read while the aircraft is selected. When a store has weight, change it in your own `Release`.
 - **What lights a target** for a laser-guided bomb is anything with `PhobosTargetLightExtension` (`reachCells`, 60): an aircraft's own Def, or a
   weapon or a piece of clothing. Smoke, a roof and heavy weather break its line.
 - **To take the navigation signal away** over a map, register once at start-up: `NavigationSignal.RegisterLoss(map => ...)`.
 - **To be found by an anti-radar missile**, register what transmits with `EmitterList.Register`, with its use set to `Radar` or `Jams`.
+
+## Stations and stores
+
+An aircraft on our flight carries bombs, missiles and pods on **stations** (Framework 0.929.0). A store is an ordinary item: people make it, haul it and hang it. The
+player chooses on the load screen, colonists arm the aircraft from what lies in store, and attack runs find what hangs there. The Defs in `Stores_Test.xml` are a
+whole example.
+
+Give the vehicle the comp:
+
+```xml
+<li Class="Phobos.VehicleSystems.CompProperties_PhobosStores">
+  <stations>
+    <li>
+      <key>WingInnerLeft</key>
+      <label>left inner pylon</label>
+      <place>Wing</place>
+      <mostKilograms>2270</mostKilograms>
+      <classes>
+        <li>PhobosStoreClass_Bomb</li>
+        <li>PhobosStoreClass_GuidedBomb</li>
+      </classes>
+      <carrier>YourPylon</carrier>
+      <part>LeftWing</part>
+      <aside>-1.8</aside>
+      <along>0</along>
+      <twin>WingInnerRight</twin>
+    </li>
+  </stations>
+</li>
+```
+
+| Field of a station | What it does (default) |
+| --- | --- |
+| `key`, `label` | Its key, **kept in saves: never change one that has shipped**, and its name for the player. **Required.** |
+| `place` | `Bay`, `Wing` (default) or `Centreline`. What a bay holds costs no reach and does not show on radar; its doors open before anything leaves it. |
+| `mostKilograms`, `classes` | The most that hangs there (500) and the classes of store it takes. **Required.** |
+| `carrier` | The item that must hang there first, a pylon or a rail (none). Its Def has `PhobosStoreCarrierExtension`: `outsideSquareMetres` (0.1), `outsideLoss` (0.03). |
+| `part` | The vehicle part it hangs from, or whose door covers it. A hit there reaches what hangs there, and a bay whose part is badly hurt is jammed. |
+| `aside`, `along` | Cells to the right of the aircraft's middle and ahead of it: where it shows on the picture, and where a bomb falls from. |
+| `twin` | The station opposite, which "both sides at once" fills too. |
+
+Beside the stations: `doorTicks` and `doorStaysTicks` (90 each), `doorJamsBelow` (0.3 of the part's health) and `guidePage`.
+
+A store's own Def has this extension, and `PhobosStoreExtension` too when a run lets it go:
+
+| Field of `PhobosCarriedStoreExtension` | What it does (default) |
+| --- | --- |
+| `storeClass` | Its class. **Required.** Nine ship: `PhobosStoreClass_GunPod`, `_Bomb`, `_GuidedBomb`, `_Incendiary`, `_ClusterBomb`, `_RocketPod`, `_AirToAir`, `_AntiRadar` and `_Pod`. |
+| `plainly` | What it is, in a few plain words, shown under its name. |
+| `perStation` | How many go on one station's rack (1). |
+| `outsideSquareMetres`, `outsideLoss` | Each one's radar cross-section in the open (0.1), and the share of the aircraft's reach it costs there (0.03). |
+| `outsideOnly`, `bursts` | Too big for any bay (false), and whether a hit or a fire can set it off (true). |
+
+- **Its weight is the item's own `Mass`**, which counts in the aircraft's from the moment it hangs there until it leaves.
+- **Your own class** is a `PhobosStoreClassDef`: `color`, a mark (`markShape`, `markBar`, `markLetter`), `weapon` (true: an aircraft with none left has run dry) and
+  `leaves` (true: it is not counted on for the landing at home).
+- **To let people bring several different things to a comp of yours**, or take time over each, implement `ITopUpMany` and set `many` on its `PhobosTopUpDef`.
 
 ## The shipped systems
 
