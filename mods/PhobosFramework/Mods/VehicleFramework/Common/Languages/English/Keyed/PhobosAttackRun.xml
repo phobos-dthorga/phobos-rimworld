@@ -6,16 +6,23 @@
   <!-- Buttons -->
   <PhobosAttackRun_Button>Run: {WEAPON}</PhobosAttackRun_Button>
   <PhobosAttackRun_ButtonDesc>Fly a {KIND} with the {VEHICLE}'s {WEAPON}. Lay the line on the map: press where it starts, or press and drag to point it. The aircraft joins the line, flies it low and straight, fires along it and turns away.\n\nRounds aboard: {ROUNDS}. One pass fires up to {PASS}.</PhobosAttackRun_ButtonDesc>
+  <PhobosAttackRun_ButtonDescStores>Fly an attack run with the {VEHICLE}'s {WEAPON} ({KIND}). Press where they should come down, or press and drag to point the run. The aircraft joins its line, flies it straight, lets them go in time for that place and turns away.\n\nAboard: {ROUNDS} {UNITS}. One pass lets go of {PASS} at most.</PhobosAttackRun_ButtonDescStores>
+  <PhobosAttackRun_ButtonDescTargets>Fly an attack run with the {VEHICLE}'s {WEAPON} ({KIND}). Press on a target; hold Shift to mark more than one first. The aircraft lets one go at each from anywhere inside its reach, and turns away.\n\nAboard: {ROUNDS} {UNITS}. One run takes up to {PASS} targets.</PhobosAttackRun_ButtonDescTargets>
   <PhobosAttackRun_BreakOff>Break off</PhobosAttackRun_BreakOff>
-  <PhobosAttackRun_BreakOffDesc>End the {VEHICLE}'s attack run at once. It goes back to its circle, or holds. A shell already on its way still lands.</PhobosAttackRun_BreakOffDesc>
-  <PhobosAttackRun_Settings>Runs: {DENSITY}, {REPEAT}</PhobosAttackRun_Settings>
-  <PhobosAttackRun_SettingsDesc>Choose how the {VEHICLE} lays its rounds on an attack run, and whether it flies each run once or comes round again. A run already ordered keeps its line; the next pass takes the new choice.</PhobosAttackRun_SettingsDesc>
+  <PhobosAttackRun_BreakOffDesc>End the {VEHICLE}'s attack run at once. It goes back to its circle, or holds. Whatever has already left still lands.</PhobosAttackRun_BreakOffDesc>
+  <PhobosAttackRun_SettingsChoices>Runs: {CHOICES}</PhobosAttackRun_SettingsChoices>
+  <PhobosAttackRun_SettingsDesc>Choose how the {VEHICLE} lays its rounds on an attack run, how much of what it carries one pass lets go, and whether it flies each run once or comes round again. A run already ordered keeps its plan; the next pass takes the new choice.</PhobosAttackRun_SettingsDesc>
   <PhobosAttackRun_Dense>short and dense</PhobosAttackRun_Dense>
   <PhobosAttackRun_Thin>long and thin</PhobosAttackRun_Thin>
   <PhobosAttackRun_Once>once</PhobosAttackRun_Once>
   <PhobosAttackRun_Again>again until empty</PhobosAttackRun_Again>
   <PhobosAttackRun_OptionDense>Line: short and dense (more rounds on each cell)</PhobosAttackRun_OptionDense>
   <PhobosAttackRun_OptionThin>Line: long and thin (the same rounds over more cells)</PhobosAttackRun_OptionThin>
+  <PhobosAttackRun_SalvoOne>one at a time</PhobosAttackRun_SalvoOne>
+  <PhobosAttackRun_SalvoPair>a pair</PhobosAttackRun_SalvoPair>
+  <PhobosAttackRun_SalvoHalf>half of them</PhobosAttackRun_SalvoHalf>
+  <PhobosAttackRun_SalvoAll>all of them</PhobosAttackRun_SalvoAll>
+  <PhobosAttackRun_OptionSalvo>One pass of {KIND} lets go: {SALVO}</PhobosAttackRun_OptionSalvo>
   <PhobosAttackRun_OptionOnce>Fly each run once</PhobosAttackRun_OptionOnce>
   <PhobosAttackRun_OptionAgain>Fly it again, until the weapon is empty or fuel runs low</PhobosAttackRun_OptionAgain>
   <PhobosAttackRun_ViewTip>Show attack runs.\n\nDraws the line, the way onto it and where the rounds land for every attack run under way, whether its aircraft is selected or not.</PhobosAttackRun_ViewTip>
@@ -27,9 +34,13 @@
   <PhobosAttackRun_RefuseGunOutWhy>The {WEAPON} cannot fire: {WHY}</PhobosAttackRun_RefuseGunOutWhy>
   <PhobosAttackRun_RefuseNoRounds>The {WEAPON} has no rounds. Land the {VEHICLE} and load it with: {AMMUNITION}.</PhobosAttackRun_RefuseNoRounds>
   <PhobosAttackRun_RefuseNoRoundsPractice>The {WEAPON} has no rounds left.</PhobosAttackRun_RefuseNoRoundsPractice>
-  <PhobosAttackRun_RefuseOffMap>The line must start on the map.</PhobosAttackRun_RefuseOffMap>
+  <PhobosAttackRun_RefuseNoStores>The {VEHICLE} has no {WEAPON} left aboard.</PhobosAttackRun_RefuseNoStores>
+  <PhobosAttackRun_RefuseReach>{TARGET} is out of reach from this line as the weapon leaves: it must be within {REACH} cells and within {DEGREES} degrees of the nose. Turn the line, or mark targets closer together.</PhobosAttackRun_RefuseReach>
+  <PhobosAttackRun_RefuseNotSending>{TARGET} is not transmitting, so the {WEAPON} has nothing to follow. It needs an enemy radar or jammer that is switched on.</PhobosAttackRun_RefuseNotSending>
+  <PhobosAttackRun_RefuseTargets>One run takes {MOST} targets at most.</PhobosAttackRun_RefuseTargets>
+  <PhobosAttackRun_RefuseOffMap>The run must be laid on the map.</PhobosAttackRun_RefuseOffMap>
   <PhobosAttackRun_RefuseNoLine>There is no room for a line here: it would leave the map at once.</PhobosAttackRun_RefuseNoLine>
-  <PhobosAttackRun_RefuseMountain>Part of the line lies under a mountain's roof, where nothing fired from the air can reach.</PhobosAttackRun_RefuseMountain>
+  <PhobosAttackRun_RefuseMountain>Part of it lies under a mountain's roof, where nothing fired from the air can reach.</PhobosAttackRun_RefuseMountain>
   <PhobosAttackRun_RefuseFuel>The {VEHICLE} has too little fuel for this run: it needs {NEEDED} with what it keeps back, and has {ABOARD}.</PhobosAttackRun_RefuseFuel>
   <PhobosAttackRun_RefuseNoRun>The {VEHICLE} is not on an attack run.</PhobosAttackRun_RefuseNoRun>
 
@@ -37,10 +48,20 @@
   <PhobosAttackRun_GunFixed>This gun points straight ahead of the {VEHICLE} and fires on attack runs only.</PhobosAttackRun_GunFixed>
   <PhobosAttackRun_GunNoPower>it has no power.</PhobosAttackRun_GunNoPower>
 
+  <!-- What the player should know before the press; it stops nothing -->
+  <PhobosAttackRun_TheSpot>the spot</PhobosAttackRun_TheSpot>
+  <PhobosAttackRun_WarnNoLight>NO LINE TO THE TARGET: {TARGET} is not lit ({WHY}). The bomb stays aboard unless something lights it by then.</PhobosAttackRun_WarnNoLight>
+  <PhobosAttackRun_WarnNoSignal>NO NAVIGATION SIGNAL: the {WEAPON} cannot find its own way. One falls as a plain bomb where the aircraft aims it, and the rest stay aboard.</PhobosAttackRun_WarnNoSignal>
+  <PhobosAttackRun_LightNone>nothing here can light it: that takes an aircraft or a person carrying a target light</PhobosAttackRun_LightNone>
+  <PhobosAttackRun_LightFar>every target light is too far away or has no clear line to it</PhobosAttackRun_LightFar>
+  <PhobosAttackRun_LightSmoke>smoke hides it</PhobosAttackRun_LightSmoke>
+  <PhobosAttackRun_LightWeather>the weather hides it: {WEATHER}</PhobosAttackRun_LightWeather>
+
   <!-- Messages -->
-  <PhobosAttackRun_MsgOrdered>The {VEHICLE} turns in for its run: {WEAPON}, {ROUNDS} rounds over {CELLS} cells.</PhobosAttackRun_MsgOrdered>
+  <PhobosAttackRun_MsgOrdered>The {VEHICLE} turns in for its run: {WEAPON}, {ROUNDS} {UNITS} over {CELLS} cells.</PhobosAttackRun_MsgOrdered>
+  <PhobosAttackRun_MsgOrderedOn>The {VEHICLE} turns in for its run: {WEAPON}, {ROUNDS} {UNITS}.</PhobosAttackRun_MsgOrderedOn>
   <PhobosAttackRun_MsgOrderedAfter>The {VEHICLE} will fly the same run with its {WEAPON}, after the {AHEAD}.</PhobosAttackRun_MsgOrderedAfter>
-  <PhobosAttackRun_MsgDone>The {VEHICLE} has flown its run: {FIRED} rounds fired, {HELD} held back and still aboard.</PhobosAttackRun_MsgDone>
+  <PhobosAttackRun_MsgDone>The {VEHICLE} has flown its run: {FIRED} {UNITS} {GONE}, {HELD} held back and still aboard.</PhobosAttackRun_MsgDone>
   <PhobosAttackRun_MsgBrokenOff>The {VEHICLE} breaks off its run.</PhobosAttackRun_MsgBrokenOff>
   <PhobosAttackRun_MsgBingo>The {VEHICLE} ends its run: its fuel is down to what it keeps back.</PhobosAttackRun_MsgBingo>
   <PhobosAttackRun_MsgEmpty>The {VEHICLE} ends its run: the weapon is empty or out of action.</PhobosAttackRun_MsgEmpty>
@@ -49,18 +70,27 @@
   <!-- Inspect text -->
   <PhobosAttackRun_InspectWaiting>Attack run: waiting its turn on the line ({WEAPON}).</PhobosAttackRun_InspectWaiting>
   <PhobosAttackRun_InspectJoining>Attack run: turning in, {LEAVES} in {SECONDS} s ({WEAPON}).</PhobosAttackRun_InspectJoining>
-  <PhobosAttackRun_InspectFiring>Attack run: {FIRED} of {ROUNDS} rounds fired, {HELD} held back ({WEAPON}).</PhobosAttackRun_InspectFiring>
+  <PhobosAttackRun_InspectFiring>Attack run: {FIRED} of {ROUNDS} {UNITS} {GONE}, {HELD} held back ({WEAPON}).</PhobosAttackRun_InspectFiring>
   <PhobosAttackRun_InspectBeyondEdge>It is beyond the map's edge, turning back in.</PhobosAttackRun_InspectBeyondEdge>
 
   <!-- The placer's label, top to bottom -->
   <PhobosAttackRun_PlacerTitle>{KIND}: {WEAPON}</PhobosAttackRun_PlacerTitle>
   <PhobosAttackRun_PlacerParts>Lead-in {LEADIN} cells, then {LEAVES} along the line, then a run-out of {RUNOUT} cells.</PhobosAttackRun_PlacerParts>
   <PhobosAttackRun_PlacerStopped>{WALLS} cells of wall stop rounds short; {ROOFS} roofed cells take rounds on the roof.</PhobosAttackRun_PlacerStopped>
+  <PhobosAttackRun_PlacerPartsStores>Lead-in {LEADIN} cells, then {LEAVES}, then a run-out of {RUNOUT} cells.</PhobosAttackRun_PlacerPartsStores>
+  <PhobosAttackRun_PlacerStoppedStores>{WALLS} burst on a wall short of their place; {ROOFS} go through a roof, which falls in.</PhobosAttackRun_PlacerStoppedStores>
+  <PhobosAttackRun_PlacerBomblets>{COUNT} bomblets, each marked where it falls. A roof stops them.</PhobosAttackRun_PlacerBomblets>
+  <PhobosAttackRun_PlacerBombletsFail>{COUNT} bomblets, each marked where it falls. A roof stops them. {FAIL} (crossed) will not go off, and lie as a hazard to anyone who steps there.</PhobosAttackRun_PlacerBombletsFail>
+  <PhobosAttackRun_PlacerWeather>Wet or snowy ground shortens the fire to {SHARE} of its dry length.</PhobosAttackRun_PlacerWeather>
+  <PhobosAttackRun_PlacerTargets>{COUNT} of up to {MOST} targets marked.</PhobosAttackRun_PlacerTargets>
   <PhobosAttackRun_PlacerEdge>It joins the line from beyond the map's edge.</PhobosAttackRun_PlacerEdge>
   <PhobosAttackRun_PlacerTarget>Laid on {TARGET}: the line moves with it until the aircraft's last turn.</PhobosAttackRun_PlacerTarget>
   <PhobosAttackRun_PlacerSeveral>{COUNT} aircraft fly this run, one after another.</PhobosAttackRun_PlacerSeveral>
   <PhobosAttackRun_PlacerFriends>WARNING: {COUNT} of ours inside (outlined).</PhobosAttackRun_PlacerFriends>
   <PhobosAttackRun_PlacerRefused>REFUSED: {WHY}</PhobosAttackRun_PlacerRefused>
-  <PhobosAttackRun_PlacerWhole>{ROUNDS} rounds over {CELLS} cells; {FRIENDS} of ours inside; {LEAVES} in {SECONDS} s; it turns away after {TOTAL} s.</PhobosAttackRun_PlacerWhole>
+  <PhobosAttackRun_PlacerWhole>{ROUNDS} {UNITS} over {CELLS} cells; {FRIENDS} of ours inside; {LEAVES} in {SECONDS} s; it turns away after {TOTAL} s.</PhobosAttackRun_PlacerWhole>
+  <PhobosAttackRun_PlacerWholeOn>{ROUNDS} {UNITS}; {FRIENDS} of ours inside; {LEAVES} in {SECONDS} s; it turns away after {TOTAL} s.</PhobosAttackRun_PlacerWholeOn>
+  <PhobosAttackRun_PlacerKeysStretch>Press: place. Drag: point it and stretch the gap. {LEFT} and {RIGHT}: turn 15 degrees. [ and ]: closer, wider. Arrows: move a cell. Enter: order. Shift and press on a target: lay it on the target. Escape or right press: leave.</PhobosAttackRun_PlacerKeysStretch>
+  <PhobosAttackRun_PlacerKeysTargets>Press on a target: order. Shift and press: mark one more first. Drag: point the run. {LEFT} and {RIGHT}: turn 15 degrees. Arrows: move a cell. Enter: order. Escape or right press: leave.</PhobosAttackRun_PlacerKeysTargets>
   <PhobosAttackRun_PlacerKeys>Press: place. Drag: point. {LEFT} and {RIGHT}: turn 15 degrees. Arrows: move a cell. Enter: order. Shift and press on a target: lay it on the target. Escape or right press: leave.</PhobosAttackRun_PlacerKeys>
 </LanguageData>

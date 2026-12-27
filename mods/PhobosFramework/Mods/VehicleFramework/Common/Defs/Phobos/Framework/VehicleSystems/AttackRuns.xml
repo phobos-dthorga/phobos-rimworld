@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!-- Attack runs (D'thorga Framework 0.876.0, slice ar-s1; docs/development/aircraft-attack-runs.md, AR18 and AR19). A kind of run is
-       data: a weapon names its kind with Phobos.VehicleSystems.PhobosAttackRunExtension on its turret Def, and another modder adds a kind
+       data: a gun names its kind with Phobos.VehicleSystems.PhobosAttackRunExtension on its turret Def, and another modder adds a kind
        or a weapon here in XML (docs/vehicle-systems-modding.md, "Attack runs"). Every figure is authored [A], at our map scale. -->
 
   <!-- The gun line (AR19): guns that point ahead of her and down, walked along a line at her speed. She flies it at 15 m, her guns
@@ -26,6 +26,196 @@
     <thinRoundsPerCell>2</thinRoundsPerCell>
     <longestCells>40</longestCells>
     <wallHeightMetres>3</wallHeightMetres>
+    <gapSeconds>3</gapSeconds>
+    <fuelPhase>AttackRun</fuelPhase>
+    <fuelReserveSeconds>60</fuelReserveSeconds>
+  </Phobos.VehicleSystems.PhobosAttackRunKindDef>
+
+  <!-- Things she lets go of (Framework 0.919.0, slice ar-s2; AR20 to AR25). A thing names its kind with Phobos.VehicleSystems.PhobosStoreExtension
+       on its ThingDef (AttackRuns_Stores.xml has one of each), and what holds it aboard is a comp that implements IPhobosRunStores. Falls have
+       no drag (the vehicles' rule): from 30 m a thing falls 2.5 seconds, and lands her speed times that further on. -->
+
+  <!-- Rockets (AR20): fired from 45 cells out, so they are seen flying in ahead of her, two at a time and each pair 4 cells further on. Each keeps
+       the lane of its own pod. At 60 cells a second they are flat and fast, and use no bomb's slow fall. -->
+  <Phobos.VehicleSystems.PhobosAttackRunKindDef>
+    <defName>PhobosAttackRun_Rockets</defName>
+    <label>rocket run</label>
+    <description>The aircraft fires rockets from far out, two at a time, each pair landing further along its line. Each rocket flies straight from its own pod, so there are two rows of bursts with a gap between them.</description>
+    <shape>Rockets</shape>
+    <iconPath>Phobos/VehicleSystems/Flight/RunRockets</iconPath>
+    <leavesLabel>rockets fired</leavesLabel>
+    <unitsLabel>rockets</unitsLabel>
+    <goneLabel>fired</goneLabel>
+    <leadInCells>14</leadInCells>
+    <runOutCells>6</runOutCells>
+    <heightMetres>25</heightMetres>
+    <speedShare>0.8</speedShare>
+    <maxDegreesOff>3</maxDegreesOff>
+    <maxCellsAside>1</maxCellsAside>
+    <releaseCells>45</releaseCells>
+    <storeSpeed>60</storeSpeed>
+    <perRelease>2</perRelease>
+    <gapCells>4</gapCells>
+    <leastGapCells>4</leastGapCells>
+    <mostGapCells>4</mostGapCells>
+    <storesAPass>28</storesAPass>
+    <salvoes>
+      <li>Pair</li>
+      <li>Half</li>
+      <li>All</li>
+    </salvoes>
+    <keepLanes>true</keepLanes>
+    <wallHeightMetres>3</wallHeightMetres>
+    <gapSeconds>3</gapSeconds>
+    <fuelPhase>AttackRun</fuelPhase>
+    <fuelReserveSeconds>60</fuelReserveSeconds>
+  </Phobos.VehicleSystems.PhobosAttackRunKindDef>
+
+  <!-- Plain bombs (AR21): from 30 m, a pair at a time, one each side, centred on the point; an odd last one falls on the centre line. The drag
+       stretches the gap between pairs from 3 cells to 14. -->
+  <Phobos.VehicleSystems.PhobosAttackRunKindDef>
+    <defName>PhobosAttackRun_Bombs</defName>
+    <label>bombing run</label>
+    <description>The aircraft flies level and lets bombs go before it reaches the place they are meant for, because they fall forward as it flies. A row of them is centred on the place.</description>
+    <shape>Bombs</shape>
+    <iconPath>Phobos/VehicleSystems/Flight/RunBombs</iconPath>
+    <leavesLabel>bombs released</leavesLabel>
+    <unitsLabel>bombs</unitsLabel>
+    <goneLabel>released</goneLabel>
+    <leadInCells>16</leadInCells>
+    <runOutCells>10</runOutCells>
+    <heightMetres>30</heightMetres>
+    <speedShare>0.8</speedShare>
+    <maxDegreesOff>3</maxDegreesOff>
+    <maxCellsAside>1</maxCellsAside>
+    <perRelease>2</perRelease>
+    <gapCells>6</gapCells>
+    <leastGapCells>3</leastGapCells>
+    <mostGapCells>14</mostGapCells>
+    <storesAPass>24</storesAPass>
+    <salvoes>
+      <li>One</li>
+      <li>Pair</li>
+      <li>All</li>
+    </salvoes>
+    <wallHeightMetres>3</wallHeightMetres>
+    <gapSeconds>5</gapSeconds>
+    <fuelPhase>AttackRun</fuelPhase>
+    <fuelReserveSeconds>60</fuelReserveSeconds>
+  </Phobos.VehicleSystems.PhobosAttackRunKindDef>
+
+  <!-- Fire bombs (AR22): low and level at 15 m, one at a time, so that one strip of fire runs into the next. -->
+  <Phobos.VehicleSystems.PhobosAttackRunKindDef>
+    <defName>PhobosAttackRun_Incendiary</defName>
+    <label>fire bombing run</label>
+    <description>The aircraft flies low and level and lets fire bombs go. Each opens with a small burst, and a front of burning fuel runs on along the aircraft's path. Rain, snow and wet ground shorten the fire.</description>
+    <shape>Fire</shape>
+    <iconPath>Phobos/VehicleSystems/Flight/RunFire</iconPath>
+    <leavesLabel>fire bombs released</leavesLabel>
+    <unitsLabel>fire bombs</unitsLabel>
+    <goneLabel>released</goneLabel>
+    <leadInCells>16</leadInCells>
+    <runOutCells>14</runOutCells>
+    <heightMetres>15</heightMetres>
+    <speedShare>0.8</speedShare>
+    <maxDegreesOff>3</maxDegreesOff>
+    <maxCellsAside>1</maxCellsAside>
+    <perRelease>1</perRelease>
+    <gapCells>12</gapCells>
+    <leastGapCells>6</leastGapCells>
+    <mostGapCells>18</mostGapCells>
+    <storesAPass>8</storesAPass>
+    <salvoes>
+      <li>One</li>
+      <li>Pair</li>
+      <li>All</li>
+    </salvoes>
+    <wallHeightMetres>3</wallHeightMetres>
+    <gapSeconds>5</gapSeconds>
+    <fuelPhase>AttackRun</fuelPhase>
+    <fuelReserveSeconds>60</fuelReserveSeconds>
+  </Phobos.VehicleSystems.PhobosAttackRunKindDef>
+
+  <!-- Cluster bombs (AR23): earlier and higher, 60 m or as high as she flies, so the case has room to open. -->
+  <Phobos.VehicleSystems.PhobosAttackRunKindDef>
+    <defName>PhobosAttackRun_Cluster</defName>
+    <label>cluster bombing run</label>
+    <description>The aircraft lets cluster bombs go from high up. Each case opens in the air and throws its bomblets over an oval of ground that lies along the aircraft's path.</description>
+    <shape>Bomblets</shape>
+    <iconPath>Phobos/VehicleSystems/Flight/RunCluster</iconPath>
+    <leavesLabel>cluster bombs released</leavesLabel>
+    <unitsLabel>cluster bombs</unitsLabel>
+    <goneLabel>released</goneLabel>
+    <leadInCells>16</leadInCells>
+    <runOutCells>10</runOutCells>
+    <heightMetres>60</heightMetres>
+    <speedShare>0.8</speedShare>
+    <maxDegreesOff>3</maxDegreesOff>
+    <maxCellsAside>1</maxCellsAside>
+    <perRelease>1</perRelease>
+    <gapCells>14</gapCells>
+    <leastGapCells>6</leastGapCells>
+    <mostGapCells>20</mostGapCells>
+    <storesAPass>6</storesAPass>
+    <salvoes>
+      <li>One</li>
+      <li>Pair</li>
+      <li>All</li>
+    </salvoes>
+    <gapSeconds>6</gapSeconds>
+    <fuelPhase>AttackRun</fuelPhase>
+    <fuelReserveSeconds>60</fuelReserveSeconds>
+  </Phobos.VehicleSystems.PhobosAttackRunKindDef>
+
+  <!-- Guided bombs (AR24): one to a target, from 45 cells out, up to four targets a run, a second and a half apart. -->
+  <Phobos.VehicleSystems.PhobosAttackRunKindDef>
+    <defName>PhobosAttackRun_Guided</defName>
+    <label>guided bombing run</label>
+    <description>The aircraft lets one guided bomb go at each target from a distance, and need not fly over any of them. A bomb guided by a target light needs something to light its target until it lands. One guided by the navigation signal flies to the place it was given.</description>
+    <shape>Guided</shape>
+    <iconPath>Phobos/VehicleSystems/Flight/RunGuided</iconPath>
+    <leavesLabel>guided bombs released</leavesLabel>
+    <unitsLabel>guided bombs</unitsLabel>
+    <goneLabel>released</goneLabel>
+    <leadInCells>10</leadInCells>
+    <runOutCells>4</runOutCells>
+    <heightMetres>60</heightMetres>
+    <speedShare>0.8</speedShare>
+    <maxDegreesOff>6</maxDegreesOff>
+    <maxCellsAside>2</maxCellsAside>
+    <releaseCells>45</releaseCells>
+    <maxTargets>4</maxTargets>
+    <noseDegrees>45</noseDegrees>
+    <secondsBetween>1.5</secondsBetween>
+    <storesAPass>4</storesAPass>
+    <wallHeightMetres>3</wallHeightMetres>
+    <gapSeconds>3</gapSeconds>
+    <fuelPhase>AttackRun</fuelPhase>
+    <fuelReserveSeconds>60</fuelReserveSeconds>
+  </Phobos.VehicleSystems.PhobosAttackRunKindDef>
+
+  <!-- Missiles at the ground (AR25): from 70 cells out. The first and so far only seeker follows a radar or a jammer that is transmitting. -->
+  <Phobos.VehicleSystems.PhobosAttackRunKindDef>
+    <defName>PhobosAttackRun_Seeker</defName>
+    <label>anti-radar missile run</label>
+    <description>The aircraft fires one missile at each radar or jammer it is sent against, from a long way out. The missile follows what its target transmits. Where the target goes silent, it looks for another nearby, and with none it flies on and misses.</description>
+    <shape>Seeker</shape>
+    <iconPath>Phobos/VehicleSystems/Flight/RunSeeker</iconPath>
+    <leavesLabel>missiles fired</leavesLabel>
+    <unitsLabel>missiles</unitsLabel>
+    <goneLabel>fired</goneLabel>
+    <leadInCells>10</leadInCells>
+    <runOutCells>4</runOutCells>
+    <heightMetres>60</heightMetres>
+    <speedShare>0.8</speedShare>
+    <maxDegreesOff>6</maxDegreesOff>
+    <maxCellsAside>2</maxCellsAside>
+    <releaseCells>70</releaseCells>
+    <storeSpeed>40</storeSpeed>
+    <maxTargets>2</maxTargets>
+    <noseDegrees>45</noseDegrees>
+    <secondsBetween>2</secondsBetween>
+    <storesAPass>2</storesAPass>
     <gapSeconds>3</gapSeconds>
     <fuelPhase>AttackRun</fuelPhase>
     <fuelReserveSeconds>60</fuelReserveSeconds>

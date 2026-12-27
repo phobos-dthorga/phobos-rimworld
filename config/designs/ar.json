@@ -32,16 +32,19 @@
       "touches": [
         "src/PhobosFramework.Vehicles/Flight/",
         "src/PhobosFramework/Rules/ReleaseRule.cs",
-        "mods/PhobosFramework/Common/Defs/Phobos/Framework/",
+        "src/PhobosFramework/Skies/NavigationSignal.cs",
+        "mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems/",
         "record: docs/development/aircraft-attack-runs.md"
       ],
-      "go": "waits",
+      "go": {"date": "2026-12-28", "words": "I want you to go through, `ar-s2`, towards, `ar-s4`, sequentially, if need be. One after the other"},
       "after": [
         "ar-s1"
       ],
       "rows": [
         "AR20-AR25"
-      ]
+      ],
+      "tests": ["3200", "3201", "3202", "3203", "3204", "3205", "3206", "3207", "3208", "3209"],
+      "built": [{"mod": "PhobosFramework", "version": "0.919.0"}]
     },
     {
       "id": "ar-s3",

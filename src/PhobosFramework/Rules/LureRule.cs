@@ -11,6 +11,8 @@ public enum SeekerKind
     Heat,
     /// <summary>A radar's echo: chaff lures it.</summary>
     Radar,
+    /// <summary>A transmitter's own signal, a radar's or a jammer's (Framework 0.919.0): nothing dropped fools it.</summary>
+    Emitter,
 }
 
 /// <summary>

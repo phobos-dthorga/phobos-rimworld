@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What an aircraft lets go of on an attack run (D'thorga Framework 0.919.0, slice ar-s2; docs/development/aircraft-attack-runs.md, AR20 to
+       AR25). These are test loads: no vehicle carries them, nobody makes or sells them, and only the dev action "Aircraft: fit a test load" hangs
+       them on an aircraft, so every kind of run can be flown before an aircraft has stores of its own. They show another modder what a store's
+       Def holds. Each is drawn with the game's own shell and rocket pictures, by path. Every figure is authored [A]. -->
+  <ThingDef Name="PhobosTestStoreBase" ParentName="EtherealThingBase" Abstract="True">
+    <description>A test load for attack runs, hung on an aircraft by a developer tool. Nobody makes it or sells it.</description>
+    <thingClass>Thing</thingClass>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosTestStoreBase">
+    <defName>PhobosTestStore_Rocket</defName>
+    <label>test rockets</label>
+    <graphicData>
+      <texPath>Things/Projectile/Rocket_Swarm</texPath>
+    </graphicData>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosStoreExtension">
+        <kind>PhobosAttackRun_Rockets</kind>
+        <damageAmount>30</damageAmount>
+        <blastRadius>1.9</blastRadius>
+        <trail>true</trail>
+        <releaseSound>RocketswarmLauncher_Fire</releaseSound>
+        <drawLength>1.4</drawLength>
+        <drawWidth>0.7</drawWidth>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- As hard as the game's own high-explosive shell, and a little wider. -->
+  <ThingDef ParentName="PhobosTestStoreBase">
+    <defName>PhobosTestStore_Bomb</defName>
+    <label>test bombs</label>
+    <graphicData>
+      <texPath>Things/Projectile/ShellHighExplosive</texPath>
+    </graphicData>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosStoreExtension">
+        <kind>PhobosAttackRun_Bombs</kind>
+        <damageAmount>60</damageAmount>
+        <blastRadius>4.9</blastRadius>
+        <drawLength>1.8</drawLength>
+        <drawWidth>1.8</drawWidth>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- A strip 16 cells long and 5 wide on dry ground; its front runs at 18 cells a second. -->
+  <ThingDef ParentName="PhobosTestStoreBase">
+    <defName>PhobosTestStore_FireBomb</defName>
+    <label>test fire bombs</label>
+    <graphicData>
+      <texPath>Things/Projectile/ShellIncendiary</texPath>
+    </graphicData>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosStoreExtension">
+        <kind>PhobosAttackRun_Incendiary</kind>
+        <damage>Flame</damage>
+        <damageAmount>10</damageAmount>
+        <blastRadius>2.4</blastRadius>
+        <stripCells>16</stripCells>
+        <stripWidth>5</stripWidth>
+        <stripShortCells>2</stripShortCells>
+        <frontCellsPerSecond>18</frontCellsPerSecond>
+        <fireSize>0.6</fireSize>
+        <drawLength>1.8</drawLength>
+        <drawWidth>1.8</drawWidth>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- Forty bomblets over an oval 18 cells long and 10 wide, one in five heard. One in twenty fails, where the player lets them (off by default). -->
+  <ThingDef ParentName="PhobosTestStoreBase">
+    <defName>PhobosTestStore_ClusterBomb</defName>
+    <label>test cluster bombs</label>
+    <graphicData>
+      <texPath>Things/Projectile/ShellAntigrainWarhead</texPath>
+    </graphicData>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosStoreExtension">
+        <kind>PhobosAttackRun_Cluster</kind>
+        <damageAmount>20</damageAmount>
+        <blastRadius>1.9</blastRadius>
+        <bomblets>40</bomblets>
+        <spreadAlong>9</spreadAlong>
+        <spreadAcross>5</spreadAcross>
+        <soundEvery>5</soundEvery>
+        <dudShare>0.05</dudShare>
+        <dud>PhobosUnexplodedBomblet</dud>
+        <drawLength>1.8</drawLength>
+        <drawWidth>1.8</drawWidth>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- The dev action hangs a target light on the aircraft along with these. -->
+  <ThingDef ParentName="PhobosTestStoreBase">
+    <defName>PhobosTestStore_LaserBomb</defName>
+    <label>test laser-guided bombs</label>
+    <graphicData>
+      <texPath>Things/Projectile/Rocket_Big</texPath>
+    </graphicData>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosStoreExtension">
+        <kind>PhobosAttackRun_Guided</kind>
+        <damageAmount>60</damageAmount>
+        <blastRadius>4.9</blastRadius>
+        <guidance>Laser</guidance>
+        <reachCells>60</reachCells>
+        <driftCellsPerSecond>3</driftCellsPerSecond>
+        <drawLength>2</drawLength>
+        <drawWidth>0.9</drawWidth>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosTestStoreBase">
+    <defName>PhobosTestStore_SatelliteBomb</defName>
+    <label>test satellite-guided bombs</label>
+    <graphicData>
+      <texPath>Things/Projectile/Rocket_Big</texPath>
+    </graphicData>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosStoreExtension">
+        <kind>PhobosAttackRun_Guided</kind>
+        <damageAmount>60</damageAmount>
+        <blastRadius>4.9</blastRadius>
+        <guidance>Satellite</guidance>
+        <reachCells>60</reachCells>
+        <driftCellsPerSecond>3</driftCellsPerSecond>
+        <drawLength>2</drawLength>
+        <drawWidth>0.9</drawWidth>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosTestStoreBase">
+    <defName>PhobosTestStore_RadarMissile</defName>
+    <label>test anti-radar missiles</label>
+    <graphicData>
+      <texPath>Things/Projectile/Rocket_Big</texPath>
+    </graphicData>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosStoreExtension">
+        <kind>PhobosAttackRun_Seeker</kind>
+        <damageAmount>45</damageAmount>
+        <blastRadius>2.9</blastRadius>
+        <seeker>Emitter</seeker>
+        <reachCells>95</reachCells>
+        <driftCellsPerSecond>3</driftCellsPerSecond>
+        <seekCells>12</seekCells>
+        <trail>true</trail>
+        <releaseSound>RocketswarmLauncher_Fire</releaseSound>
+        <drawLength>1.8</drawLength>
+        <drawWidth>0.8</drawWidth>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- A bomblet that did not go off (AR23), with "Some cluster bomblets fail to go off" on. It goes off under anyone who steps on it, and when it is
+       shot or burnt; a colonist with Construction 5 clears it. Not built, moved, claimed or sold. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosUnexplodedBomblet</defName>
+    <label>unexploded bomblet</label>
+    <description>A bomblet from a cluster bomb that did not go off. It will, under anyone who steps on it, and also if it is shot or burnt. A careful builder can make it safe.</description>
+    <thingClass>Phobos.VehicleSystems.Building_PhobosDud</thingClass>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Phobos/VehicleSystems/Flight/UnexplodedBomblet</texPath>
+      <drawSize>(0.6,0.6)</drawSize>
+    </graphicData>
+    <tickerType>Normal</tickerType>
+    <rotatable>false</rotatable>
+    <stealable>false</stealable>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MaxHitPoints>20</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>-4</Beauty>
+      <TrapSpringChance>1.0</TrapSpringChance>
+    </statBases>
+    <building>
+      <isTrap>true</isTrap>
+      <trapPeacefulWildAnimalsSpringChanceFactor>1</trapPeacefulWildAnimalsSpringChanceFactor>
+      <expandHomeArea>false</expandHomeArea>
+      <ai_chillDestination>false</ai_chillDestination>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <repairable>false</repairable>
+    </building>
+    <comps>
+      <li Class="CompProperties_Explosive">
+        <explosiveRadius>1.9</explosiveRadius>
+        <explosiveDamageType>Bomb</explosiveDamageType>
+        <damageAmountBase>20</damageAmountBase>
+        <startWickHitPointsPercent>0.5</startWickHitPointsPercent>
+        <wickTicks>15</wickTicks>
+        <startWickOnDamageTaken>
+          <li>Bullet</li>
+          <li>Arrow</li>
+          <li>ArrowHighVelocity</li>
+        </startWickOnDamageTaken>
+      </li>
+    </comps>
+    <specialDisplayRadius>1.9</specialDisplayRadius>
+  </ThingDef>
+
+  <!-- One pair of hands at one small thing; several people clear several at once. -->
+  <JobDef>
+    <defName>PhobosVehicleSystems_ClearDud</defName>
+    <driverClass>Phobos.VehicleSystems.JobDriver_PhobosClearDud</driverClass>
+    <reportString>making TargetA safe.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>PhobosVehicleSystems_ClearDud</defName>
+    <label>clear unexploded bomblets</label>
+    <giverClass>Phobos.VehicleSystems.WorkGiver_PhobosClearDud</giverClass>
+    <workType>Construction</workType>
+    <verb>make safe</verb>
+    <gerund>making safe</gerund>
+    <priorityInType>95</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+      <li>Sight</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+</Defs>

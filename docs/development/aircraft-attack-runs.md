@@ -1,6 +1,6 @@
 # Attack runs and sorties, for any aircraft of ours (23 Dec 2026)
 
-**Status (23 Dec 2026):** slice `ar-s1` is built (Framework 0.876.0, Vehicles 0.173.0): the run kit and the gun line, AR1 to AR19 ([what was built and what differs](#what-ar-s1-built-and-how-it-differs-from-the-design)). **`ar-s5` is built** (Framework 0.879.0 and 0.879.1, Vehicles 0.174.0 and 0.175.0, Patches 0.67.0): the Osprey's belly minigun flies the gun line, so does a fixed .50 nose gun as a new upgrade, guns are filled by many hands, and the drop pass is laid on the same placer ([what was built](#what-ar-s5-built-and-how-it-differs-from-the-design)). AR20 to AR40 and AR43 to AR46 are designed, not built. **The owner answered its six cards the same day** ([the answers](#open-questions-as-cards)). This is tracker row MV10 (attack runs, damage and fire on a
+**Status (28 Dec 2026):** slice `ar-s1` is built (Framework 0.876.0, Vehicles 0.173.0): the run kit and the gun line, AR1 to AR19 ([what was built and what differs](#what-ar-s1-built-and-how-it-differs-from-the-design)). **`ar-s5` is built** (Framework 0.879.0 and 0.879.1, Vehicles 0.174.0 and 0.175.0, Patches 0.67.0): the Osprey's belly minigun flies the gun line, so does a fixed .50 nose gun as a new upgrade, guns are filled by many hands, and the drop pass is laid on the same placer ([what was built](#what-ar-s5-built-and-how-it-differs-from-the-design)). **`ar-s2` is built** (Framework 0.919.0): rockets, plain bombs, fire bombs, cluster bombs, guided bombs and missiles at a radar, AR20 to AR25, flown with test loads until an aircraft carries its own ([what was built](#what-ar-s2-built-and-how-it-differs-from-the-design)). AR26 to AR40 and AR43 to AR46 are designed, not built. **The owner answered its six cards the same day** ([the answers](#open-questions-as-cards)). This is tracker row MV10 (attack runs, damage and fire on a
 shoot-down, an emergency landing, wobble), designed as a shared kit in D'thorga Framework. Its slices are in `config/designs/ar.json`, and what is
 still open is a card on the Decisions page (`ar-` ids). Its first user is [the F-35B](vehicle-f35b.md).
 
@@ -306,7 +306,7 @@ In `config/designs/ar.json`; each is its own session.
 | Slice | What it builds | After |
 | --- | --- | --- |
 | `ar-s1` | **Built** (Framework 0.876.0). The run kit: placer, preview, join (from beyond the edge too), firing limits, pull-out, fuel phase, the gun line, kinds as Defs (AR1 to AR19) | - |
-| `ar-s2` | Things that are released: rockets, plain bombs, incendiaries, cluster bombs, guided bombs, missiles at the ground (AR20 to AR25), against a small store interface the jet's stores then fill | `ar-s1` |
+| `ar-s2` | **Built** (Framework 0.919.0). Things that are released: rockets, plain bombs, incendiaries, cluster bombs, guided bombs, missiles at the ground (AR20 to AR25), against a small store interface the jet's stores then fill | `ar-s1` |
 | `ar-s3` | The sortie: reach rings, time over the target, over the target, going home (AR28 to AR34) | `ar-s1`, `ao-s2` |
 | `ar-s4` | Being shot at over a map: disable before destroy, the emergency landing, fire, wobble, behind its setting, which starts on; players told first (AR35 to AR40, AR45) | `ar-s1` |
 | `ar-s5` | **Built** (Framework 0.879.0 and 0.879.1). Rearming guns by many hands; the Osprey's belly gun on the gun line, then her fixed nose gun; the drop pass on the new placer (AR41, AR42) | `ar-s1` |
@@ -441,6 +441,40 @@ Dynamics was chosen to develop a turreted 12.7 mm GAU-19/A under the V-22's nose
 carried were not found, so ours are authored. **Ours is fixed, not turreted** [O, card `ar-osprey-gun`: "a new fixed nose gun"].
 
 **Its cost (AR44)**: one more look at the gun a tick for an aircraft on a run, and nothing for any other. **Not measured**.
+
+## What ar-s2 built, and how it differs from the design
+
+Slice `ar-s2` (Framework 0.919.0; the owner's go of 28 Dec 2026: "go through, `ar-s2`, towards, `ar-s4`, sequentially"). **Not seen**: none of it was
+watched in the running game by the agent. Test rows 3200 to 3209.
+
+**How it is first seen in play.** No aircraft of ours carries any of these yet: the F-35B's stores come with its own slices, and the Osprey's rockets
+and the C-27J's fire and cluster bombs with `ar-s6`. So a dev action (**Aircraft: fit a test load...**) hangs seven test loads on any aircraft on our flight,
+through the same interface a real store will use. They weigh and cost nothing, and are drawn with the game's own shell and rocket pictures.
+
+| Row | What was built | What differs, or was simplified [A] |
+| --- | --- | --- |
+| AR20 | Rockets leave 45 cells out, a pair at a time, at 60 cells a second, each down its own pod's lane; pair, half or all | Each rocket's own burst is drawn, not an oval to a pair, so the drawing is what will be hit. Drawn in firing order |
+| AR21 | Bombs from 30 m, a pair at a time, one, a pair or all; the drag, `[` and `]` stretch the gap from 3 cells to 14; an odd last one falls on the centre line | At the Osprey's run speed (about 17 cells a second) one falls 2.5 seconds and lands 41 cells on. A wall on her side shades the ground behind it by the slope it comes down at |
+| AR22 | From 15 m: a small burst, then a front of fuel and fire at 18 cells a second over a strip 16 cells by 5, open at both ends less than in the middle. Wet ground, rain, snow falling and snow lying each shorten it, and the label says to what share | The weather is read **as the run is ordered**. Rain that starts afterwards puts the fires out by the game's own rule. The fuel is the game's own spilt chemfuel. **No fire on water or beneath a roof** |
+| AR23 | From 60 m, or as high as she flies: 40 bomblets in a fixed pattern over an oval 18 cells by 10, one in five heard, drawn falling apart from where the case opens | **A roof stops a bomblet**: it is too light to break one |
+| AR23, duds | Behind "Some cluster bomblets fail to go off", off: one in twenty by the pattern, crossed on the preview. It lies as a building that goes off under anyone of body size 0.25 or more, every time, and when shot or burnt. A builder of Construction 5 clears it, by themselves inside the home area, on the player's order elsewhere | Its own side knows where each lies and walks round it, by the game's own rule for traps. One that cannot lie where it falls (a wall, water) goes off. **Its picture is a stand-in** drawn by script |
+| AR24 | One bomb to a target, four at most, from 45 cells out and 1.5 seconds apart. A laser one follows its target while something of ours lights it; a satellite one flies to the place it was given | **A light is new**: an aircraft, a weapon or clothing with `PhobosTargetLightExtension`. None ships yet, apart from the test load's. Smoke, a roof, fog and heavy rain or snow break its line. Lost guidance is never a roll: it lands long, 3 cells for each second it flew blind. With no navigation signal **one** falls as a plain bomb and the rest stay aboard |
+| AR25 | A missile at a hostile radar or jammer that is transmitting, from 70 cells out; silent in flight, it turns to another within 12 cells, or flies on and lands long | **It finds what D'thorga's one list of emitters holds**: jammers, and radars carried by vehicles. **The radio mod's radar buildings are not in that list yet** (RD17), so it does not find them |
+| All | What a shield that stops falling things covers is stopped there. A built roof falls in and the burst is beneath it; a mountain's roof refuses the run | The F-35B's rows ask a bay door to open first: `TicksToReady` and `MakeReady` are in the interface, and nothing uses them yet |
+
+**What holds a store** is a comp that implements `IPhobosRunStores` (what hangs where, why it cannot leave, and taking one off). The run asks for nothing else, so the
+jet's bays, the Osprey's pods and another author's aircraft plug in the same way. **Weight is the holder's**: it changes its own as one leaves.
+
+**Falls have no drag** (the vehicles' rule), so a real bomb would land a little shorter than ours. Standard gravity, and the fall time from height alone,
+are the only physics here; every other figure is authored, in `AttackRuns.xml` and `AttackRuns_Stores.xml`.
+
+**The one set of functions** (`ReleaseLanding`) says where each thing comes down and what it reaches, for the preview and for the burst.
+
+**Its cost (AR44)**: with nothing falling, one check a tick for a map; a falling store is one step a tick, and a guided one looks for its light or its
+transmitter four times a second. The placer lays its picture again when the cell, the way or a choice changes, and once a second. **Not measured.**
+
+**What it leaves**: the radar buildings above; pictures for the unexploded bomblet and for each real store, with the aircraft that first carries it; a target light
+a person can carry (the designator AR24 names), which needs an item, its research and who sells it.
 
 ## What a next game would need
 

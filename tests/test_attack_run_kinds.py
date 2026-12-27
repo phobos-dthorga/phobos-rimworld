@@ -3,6 +3,7 @@
 The run kit (docs/development/aircraft-attack-runs.md, AR13) says a run has its own fuel phase, so a run at high power costs its real fuel.
 In the game a profile that does not list the phase flies the run as forward flight, which is right for another author's profile and a
 mistake in ours: this test refuses a kind with no phase, and a profile of ours on our own flight's reader that leaves a kind's phase out.
+It also holds what is let go on a run (slice ar-s2) to a kind that lets things go, and every such kind to a test load and a picture of its own.
 """
 from __future__ import annotations
 
@@ -15,6 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 KIND = 'Phobos.VehicleSystems.PhobosAttackRunKindDef'
 PROFILE = 'Phobos.VehicleSystems.PhobosVehicleFlightProfileDef'
 EXTENSION = 'Phobos.VehicleSystems.PhobosAttackRunExtension'
+STORE = 'Phobos.VehicleSystems.PhobosStoreExtension'
+GUN_LINE = 'GunLine'            # PhobosAttackRunKindDef.shape's default
 OWN_READERS = ('Phobos.VehicleSystems.PhaseReader_OwnFlight', 'Phobos.VehicleSystems.PhaseReader_OwnFlightOr')
 DEFAULT_PHASE = 'AttackRun'   # PhobosAttackRunKindDef.fuelPhase's default
 
@@ -33,6 +36,31 @@ def kinds() -> dict[str, str]:
         for node in ET.fromstring(text).iter(KIND):
             phase = node.findtext('fuelPhase')
             found[node.findtext('defName') or ''] = DEFAULT_PHASE if phase is None else phase.strip()
+    return found
+
+
+def shapes() -> dict[str, str]:
+    """Each run kind's defName and what it puts on the ground."""
+    found: dict[str, str] = {}
+    for path in xml_files():
+        text = path.read_text(encoding='utf-8')
+        if KIND in text:
+            for node in ET.fromstring(text).iter(KIND):
+                found[node.findtext('defName') or ''] = (node.findtext('shape') or GUN_LINE).strip()
+    return found
+
+
+def stores() -> dict[str, ET.Element]:
+    """Each thing an aircraft lets go of on a run: its defName and its extension."""
+    found: dict[str, ET.Element] = {}
+    for path in xml_files():
+        text = path.read_text(encoding='utf-8')
+        if STORE not in text:
+            continue
+        for thing in ET.fromstring(text).iter('ThingDef'):
+            for node in thing.findall('modExtensions/li'):
+                if node.get('Class') == STORE:
+                    found[thing.findtext('defName') or ''] = node
     return found
 
 
@@ -94,6 +122,23 @@ class AttackRunKindTests(unittest.TestCase):
         self.assertTrue(named, 'no weapon names a run kind: the practice gun should')
         known = kinds()
         self.assertEqual([], sorted(f'{kind} in {name}' for kind, name in named if kind not in known))
+
+    def test_every_store_names_a_kind_that_lets_things_go(self):
+        known = shapes()
+        self.assertTrue(stores(), 'no store was found: the test loads should be')
+        self.assertEqual([], sorted(name for name, node in stores().items() if known.get(node.findtext('kind') or '', GUN_LINE) == GUN_LINE))
+
+    def test_every_kind_of_run_can_be_flown_with_a_test_load(self):
+        """The dev action hangs these, so each kind can be seen before an aircraft carries stores of its own."""
+        flown = {node.findtext('kind') for name, node in stores().items() if name.startswith('PhobosTestStore_')}
+        self.assertEqual([], sorted(kind for kind, shape in shapes().items() if shape != GUN_LINE and kind not in flown))
+
+    def test_every_kind_has_its_own_button_picture(self):
+        pictures = [node.findtext('iconPath') or '' for path in xml_files() if KIND in path.read_text(encoding='utf-8')
+                    for node in ET.fromstring(path.read_text(encoding='utf-8')).iter(KIND)]
+        self.assertEqual(len(pictures), len(set(pictures)), 'two kinds share a picture')
+        textures = ROOT / 'mods/PhobosFramework/Mods/VehicleFramework/Common/Textures'
+        self.assertEqual([], [path for path in pictures if not (textures / f'{path}.png').is_file()])
 
 
 if __name__ == '__main__':

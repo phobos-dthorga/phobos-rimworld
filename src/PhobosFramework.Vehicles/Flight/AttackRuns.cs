@@ -9,112 +9,6 @@ using Verse.Sound;
 
 namespace Phobos.VehicleSystems;
 
-/// <summary>
-/// A weapon an aircraft can fly an attack run with (AR1; docs/development/aircraft-attack-runs.md): a Vehicle Framework turret whose Def
-/// names a run kind, or the practice gun a dev action fits. One shape for both, so the run never asks which it is.
-/// </summary>
-public sealed class RunWeapon
-{
-    /// <summary>The key the practice gun answers to; a turret answers to its own Vehicle Framework key.</summary>
-    public const string PracticeKey = "PhobosPracticeRunGun";
-
-    public readonly CompPhobosFlight Flight;
-    public readonly VehicleTurretDef Gun;
-    public readonly PhobosAttackRunKindDef Kind;
-    /// <summary>The fitted turret; null for the practice gun.</summary>
-    public readonly VehicleTurret? Turret;
-
-    public RunWeapon(CompPhobosFlight flight, VehicleTurretDef gun, PhobosAttackRunKindDef kind, VehicleTurret? turret)
-    {
-        Flight = flight;
-        Gun = gun;
-        Kind = kind;
-        Turret = turret;
-    }
-
-    public string Key => Turret?.key ?? PracticeKey;
-
-    /// <summary>The weapon's name, calibre and all: the turret's own button name where it has one, else its Def's.</summary>
-    public string Label => Turret is { gizmoLabel: { Length: > 0 } named } ? named : Gun.label;
-
-    /// <summary>The run button's picture: the kind's, so every weapon of one kind reads as that kind of run.</summary>
-    public Texture2D Icon => SystemIcons.For(Kind.iconPath);
-
-    /// <summary>Rounds aboard for a run. A gun fed from nothing (Vehicle Framework's endless guns) fires a full pass every time.</summary>
-    public int Rounds => Turret == null ? Flight.PracticeRounds : Gun.ammunition == null ? Kind.roundsAPass : Turret.shellCount;
-
-    /// <summary>The gun's rate of fire, from its first fire mode.</summary>
-    public double RoundsPerSecond => 60.0 / Math.Max(1, Gun.fireModes is { Count: > 0 } modes ? modes[0].ticksBetweenShots : 6);
-
-    public ThingDef? Bullet => Turret?.ProjectileDef ?? Gun.projectile;
-
-    /// <summary>Why this weapon cannot fire now, or null: nothing aboard (and what to load), or its part broken.</summary>
-    public string? Refusal()
-    {
-        NamedArgument weapon = Label.Named("WEAPON");
-        if (Turret != null && RunGuns.IsDisabled(Turret, out string? reason))
-        {
-            return reason.NullOrEmpty() ? "PhobosAttackRun_RefuseGunOut".Translate(weapon).Resolve()
-                : "PhobosAttackRun_RefuseGunOutWhy".Translate(weapon, reason.Named("WHY")).Resolve();
-        }
-        if (Rounds > 0 && Bullet != null) return null;
-        if (Turret == null) return "PhobosAttackRun_RefuseNoRoundsPractice".Translate(weapon).Resolve();
-        string load = Gun.ammunition?.Summary ?? "";
-        return "PhobosAttackRun_RefuseNoRounds".Translate(weapon, load.Named("AMMUNITION"), Flight.Vehicle.LabelShort.Named("VEHICLE")).Resolve();
-    }
-
-    /// <summary>One round leaves the gun's store.</summary>
-    public void Take()
-    {
-        if (Turret == null) Flight.TakePracticeRound();
-        else if (Gun.ammunition != null) Turret.ConsumeChamberedShot();
-    }
-}
-
-/// <summary>The weapons of an aircraft that take a run, in a stable order.</summary>
-public static class AttackRunWeapons
-{
-    public const string PracticeGunDefName = "Phobos_PracticeRunGun";
-
-    static VehicleTurretDef? practiceGun;
-    static bool practiceLooked;
-
-    /// <summary>The practice gun's Def, the Framework's own; null where it did not load.</summary>
-    public static VehicleTurretDef? PracticeGun
-    {
-        get
-        {
-            if (practiceLooked) return practiceGun;
-            practiceLooked = true;
-            return practiceGun = DefDatabase<VehicleTurretDef>.GetNamedSilentFail(PracticeGunDefName);
-        }
-    }
-
-    public static IEnumerable<RunWeapon> Of(CompPhobosFlight flight)
-    {
-        if (flight.Vehicle.CompVehicleTurrets?.Turrets is { Count: > 0 } turrets)
-        {
-            for (int i = 0; i < turrets.Count; i++)
-            {
-                VehicleTurret turret = turrets[i];
-                if (turret.def.GetModExtension<PhobosAttackRunExtension>() is { kind: { } kind }) yield return new RunWeapon(flight, turret.def, kind, turret);
-            }
-        }
-        if (flight.PracticeGunFitted && PracticeGun is { } gun && gun.GetModExtension<PhobosAttackRunExtension>() is { kind: { } practice })
-            yield return new RunWeapon(flight, gun, practice, null);
-    }
-
-    public static RunWeapon? Find(CompPhobosFlight flight, string? key)
-    {
-        if (key == null) return null;
-        foreach (RunWeapon weapon in Of(flight))
-        {
-            if (weapon.Key == key) return weapon;
-        }
-        return null;
-    }
-}
-
 /// <summary>What a round meets.</summary>
 public enum RoundMeets
 {
@@ -145,18 +39,20 @@ public static class GunLineLanding
 
     public static IntVec3 CellAt(double x, double z) => new((int)Math.Floor(x), 0, (int)Math.Floor(z));
 
-    public static RoundLanding Where(Map map, FlightPose line, GunLinePlan plan, PhobosAttackRunKindDef kind, float heightCells, int round)
+    public static RoundLanding Where(Map map, FlightPose line, GunLinePlan plan, PhobosAttackRunKindDef kind, float heightCells, int round) =>
+        Meet(map, line.Ahead(plan.RoundAt(round)), GunLineRule.ShadeCells(kind.wallHeightMetres / FlightRules.MetresPerCell, heightCells, kind.aimAheadCells));
+
+    /// <summary>What something coming down on a point meets, flying the way the pose points: a full wall within its shade short of the point, then a
+    /// roof over the point or over where it comes down through roof height, then a wall standing on the point, else the ground.</summary>
+    public static RoundLanding Meet(Map map, FlightPose aim, double shade)
     {
-        double at = plan.RoundAt(round);
-        FlightPose aim = line.Ahead(at);
         IntVec3 cell = CellAt(aim.X, aim.Z);
         if (!cell.InBounds(map)) return new RoundLanding(cell, RoundMeets.OffMap, null, (float)aim.X, (float)aim.Z);
-        double shade = GunLineRule.ShadeCells(kind.wallHeightMetres / FlightRules.MetresPerCell, heightCells, kind.aimAheadCells);
         Thing? wall = null;
         IntVec3 wallCell = cell;
         GunLineRule.StoppedShort(shade, back =>
         {
-            FlightPose p = line.Ahead(at - back);
+            FlightPose p = aim.Ahead(-back);
             IntVec3 c = CellAt(p.X, p.Z);
             if (c == cell || !c.InBounds(map) || c.GetEdifice(map) is not { def.Fillage: FillCategory.Full } edifice) return false;
             wall = edifice;
@@ -164,7 +60,7 @@ public static class GunLineLanding
             return true;
         });
         if (wall != null) return new RoundLanding(wallCell, RoundMeets.Wall, wall, (float)aim.X, (float)aim.Z);
-        FlightPose through = line.Ahead(at - shade);
+        FlightPose through = aim.Ahead(-shade);
         IntVec3 roofAt = CellAt(through.X, through.Z);
         if (cell.Roofed(map)) return new RoundLanding(cell, RoundMeets.Roof, null, (float)aim.X, (float)aim.Z);
         if (roofAt.InBounds(map) && roofAt.Roofed(map)) return new RoundLanding(roofAt, RoundMeets.Roof, null, (float)aim.X, (float)aim.Z);
@@ -185,7 +81,7 @@ public static class GunLineLanding
     /// only from a shooter close by, and she is not). With Combat Extended the shell flies its real path from above the walls and meets what
     /// stands in it. A round that meets a roof is spent on it.
     /// </summary>
-    public static void Fire(VehiclePawn vehicle, RunWeapon weapon, RoundLanding landing, FlightPose line, PhobosAttackRunKindDef kind, float heightCells)
+    public static void Fire(VehiclePawn vehicle, RunGun weapon, RoundLanding landing, FlightPose line, PhobosAttackRunKindDef kind, float heightCells)
     {
         Map map = vehicle.Map;
         if (landing.Meets == RoundMeets.OffMap || weapon.Bullet is not { } bullet) return;
@@ -247,7 +143,7 @@ public static class GunLineLanding
     }
 
     /// <summary>The gun's sound and flash at her nose; called for some rounds only, so a fast gun is not a wall of noise.</summary>
-    public static void SoundAndFlash(VehiclePawn vehicle, RunWeapon weapon, Vector3 nose)
+    public static void SoundAndFlash(VehiclePawn vehicle, RunGun weapon, Vector3 nose)
     {
         Map map = vehicle.Map;
         if (!nose.ToIntVec3().InBounds(map)) return;
@@ -257,81 +153,67 @@ public static class GunLineLanding
 }
 
 /// <summary>
-/// A run laid out (AR4): the line, the rounds, the way onto it, where every round lands, who of ours is in it, and why it may not be flown.
-/// Built by one function for the placer's preview, for the order and for the run as it is drawn in flight. Holds nothing saved.
+/// A run laid out (AR4): the line, what is fired or let go along it, the way onto it, where every one lands, who of ours is in it, and why it may
+/// not be flown. Built by one function for the placer's preview, for the order and for the run as it is drawn in flight. Holds nothing saved.
 /// </summary>
 public sealed class RunLayout : PassLayout
 {
     public PhobosAttackRunKindDef Kind = null!;
-    public GunLinePlan Plan;
+    public RunPlan Plan = null!;
     public float HeightCells;
-    /// <summary>The cells rounds land on, in firing order, each once; walls met; roofs met.</summary>
+    /// <summary>The cells rounds land on, in firing order, each once; walls met; roofs met. A gun line's; walls and roofs are every kind's.</summary>
     public readonly List<IntVec3> Ground = new(), Walls = new(), Roofs = new();
     /// <summary>For each cell of <see cref="Ground"/>, the first round that lands on it (for dimming what is fired).</summary>
     public readonly List<int> GroundRound = new();
-    /// <summary>Our people, guests, prisoners, animals and buildings in the cells the rounds land on (AR7).</summary>
+    /// <summary>Where each thing she lets go comes down, in order, and what it reaches (Framework 0.919.0).</summary>
+    public readonly List<StoreLanding> Landings = new();
+    /// <summary>For a guided run: how far its weapon reaches from where it leaves, and how far round its target a missile looks for another; 0
+    /// where it does neither.</summary>
+    public float ReachCells, SeekCells;
+    /// <summary>What the player should know before the press that does not stop the run: nothing lights the target, no navigation signal.</summary>
+    public string? Warning;
+    /// <summary>Our people, guests, prisoners, animals and buildings in the cells it reaches (AR7).</summary>
     public readonly List<Thing> Friends = new();
 
-    /// <summary>How far along the way she is as her guns open, and as her aim point leaves the line's end; and where the pass ends.</summary>
+    /// <summary>How far along the way she is as the first leaves, and as the last does; and where the pass ends.</summary>
     public double OpenAlong => Path.Length + Kind.leadInCells;
-    public double CloseAlong => OpenAlong + Plan.Length;
+    public double CloseAlong => OpenAlong + Plan.LastAt - Plan.FirstAt;
     public double EndAlong => CloseAlong + Kind.runOutCells;
-    /// <summary>Where she is off the line herself: her aim point's distance past its end.</summary>
-    public double ClearAlong => CloseAlong + Kind.aimAheadCells;
+    /// <summary>Where she is off the line herself, past the last place anything lands.</summary>
+    public double ClearAlong => CloseAlong + Plan.PastEnd;
 
     public double SecondsToOpen => Speed <= 0 ? 0 : OpenAlong / Speed;
     public double SecondsToEnd => Speed <= 0 ? 0 : EndAlong / Speed;
 
-    /// <summary>Where she joins the line: so far before its start that the lead-in and her guns' reach lie between.</summary>
-    public static FlightPose JoinPoint(FlightPose line, PhobosAttackRunKindDef kind) => line.Ahead(-(kind.aimAheadCells + kind.leadInCells));
+    /// <summary>How far a stick reaches each way of its point, cells.</summary>
+    public override double ReachEachWay => Plan.Stores ? Plan.Length / 2 : 0;
+
+    /// <summary>Where she joins the line: the lead-in before the first one leaves.</summary>
+    public static FlightPose JoinPoint(FlightPose line, RunPlan plan) => line.Ahead(plan.FirstAt - plan.Kind.leadInCells);
 
     /// <summary>
-    /// Lays a run out for an aircraft from where she is now. <paramref name="rounds"/> is what the weapon holds; a run already ordered passes
-    /// the rounds it planned and its line's length, so that it is drawn as it was ordered.
+    /// Lays a run out for an aircraft from where she is now. A run already ordered passes its plan and the way she flies, so that it is drawn as it
+    /// was ordered.
     /// </summary>
-    public static RunLayout Build(CompPhobosFlight flight, RunWeapon weapon, FlightPose line, bool dense, FlightPose from, GunLinePlan? ordered = null,
-        RunPath? flown = null, bool judge = true)
+    public static RunLayout Build(CompPhobosFlight flight, RunWeapon weapon, FlightPose line, bool dense, FlightPose from, RunAims? aims = null,
+        RunPlan? ordered = null, RunPath? flown = null, bool judge = true)
     {
         VehiclePawn vehicle = flight.Vehicle;
         Map map = vehicle.Map;
         PhobosAttackRunKindDef kind = weapon.Kind;
         var layout = new RunLayout { Kind = kind, Line = line, Speed = flight.RunSpeed(kind), HeightCells = GunLineLanding.HeightCells(flight, kind) };
-        layout.Plan = ordered ?? GunLineRule.Plan(weapon.Rounds, kind.roundsAPass, dense ? kind.denseRoundsPerCell : kind.thinRoundsPerCell,
-            weapon.RoundsPerSecond, layout.Speed, Math.Min(kind.longestCells, InsideLength(map, line, kind.longestCells)));
-        layout.Path = flown ?? AttackRunRule.Join(from, JoinPoint(line, kind), flight.RunRadius(kind), flight.RunBounds());
-        bool thick = false;
-        IntVec3 last = IntVec3.Invalid;
-        for (int i = 0; i < layout.Plan.Rounds; i++)
-        {
-            RoundLanding landing = GunLineLanding.Where(map, line, layout.Plan, kind, layout.HeightCells, i);
-            if (landing.Meets == RoundMeets.OffMap || landing.Cell == last) continue;
-            last = landing.Cell;
-            switch (landing.Meets)
-            {
-                case RoundMeets.Ground:
-                    if (!layout.Ground.Contains(landing.Cell))
-                    {
-                        layout.Ground.Add(landing.Cell);
-                        layout.GroundRound.Add(i);
-                    }
-                    break;
-                case RoundMeets.Wall:
-                    if (!layout.Walls.Contains(landing.Cell)) layout.Walls.Add(landing.Cell);
-                    break;
-                default:
-                    if (!layout.Roofs.Contains(landing.Cell)) layout.Roofs.Add(landing.Cell);
-                    IntVec3 aim = GunLineLanding.CellAt(landing.AimX, landing.AimZ);
-                    thick |= aim.InBounds(map) && aim.GetRoof(map) is { isThickRoof: true };
-                    break;
-            }
-        }
+        layout.Plan = ordered ?? RunPlan.For(flight, weapon, dense, aims, weapon is RunGun ? InsideLength(map, line, kind.longestCells) : 0);
+        layout.Path = flown ?? AttackRunRule.Join(from, JoinPoint(line, layout.Plan), flight.RunRadius(kind), flight.RunBounds());
+        bool thick = weapon is RunStore store ? layout.LayStores(flight, store, map, aims) : layout.LayRounds(map);
         CountFriends(layout, map, vehicle);
         if (!judge) return layout;
         NamedArgument who = vehicle.LabelShort.Named("VEHICLE");
         if (weapon.Refusal() is { } empty) layout.Refusal = empty;
         else if (!GunLineLanding.CellAt(line.X, line.Z).InBounds(map)) layout.Refusal = "PhobosAttackRun_RefuseOffMap".Translate().Resolve();
-        else if (layout.Plan.Rounds <= 0) layout.Refusal = "PhobosAttackRun_RefuseNoLine".Translate(who).Resolve();
+        else if (layout.Plan.Count <= 0 || (layout.Plan.Stores && layout.Landings.TrueForAll(l => l.Meets == RoundMeets.OffMap)))
+            layout.Refusal = "PhobosAttackRun_RefuseNoLine".Translate(who).Resolve();
         else if (thick) layout.Refusal = "PhobosAttackRun_RefuseMountain".Translate().Resolve();
+        else if (layout.Plan.Targeted && layout.TargetRefusal(vehicle, (RunStore)weapon) is { } target) layout.Refusal = target;
         else if (flight.RunFuel(kind) is { } fuel)
         {
             double needed = AttackRunRule.Fuel(layout.EndAlong, layout.Speed, fuel.RunPerSecond) * AttackRunFigures.FuelMargin + fuel.Reserve;
@@ -341,6 +223,86 @@ public sealed class RunLayout : PassLayout
             }
         }
         return layout;
+    }
+
+    /// <summary>Lays a gun line's rounds; whether any is aimed beneath a mountain.</summary>
+    bool LayRounds(Map map)
+    {
+        bool thick = false;
+        IntVec3 last = IntVec3.Invalid;
+        for (int i = 0; i < Plan.Gun.Rounds; i++)
+        {
+            RoundLanding landing = GunLineLanding.Where(map, Line, Plan.Gun, Kind, HeightCells, i);
+            if (landing.Meets == RoundMeets.OffMap || landing.Cell == last) continue;
+            last = landing.Cell;
+            switch (landing.Meets)
+            {
+                case RoundMeets.Ground:
+                    if (!Ground.Contains(landing.Cell))
+                    {
+                        Ground.Add(landing.Cell);
+                        GroundRound.Add(i);
+                    }
+                    break;
+                case RoundMeets.Wall:
+                    if (!Walls.Contains(landing.Cell)) Walls.Add(landing.Cell);
+                    break;
+                default:
+                    if (!Roofs.Contains(landing.Cell)) Roofs.Add(landing.Cell);
+                    IntVec3 aim = GunLineLanding.CellAt(landing.AimX, landing.AimZ);
+                    thick |= aim.InBounds(map) && aim.GetRoof(map) is { isThickRoof: true };
+                    break;
+            }
+        }
+        return thick;
+    }
+
+    /// <summary>Lays each thing she lets go, with what it reaches; whether any is aimed beneath a mountain.</summary>
+    bool LayStores(CompPhobosFlight flight, RunStore store, Map map, RunAims? aims)
+    {
+        bool thick = false;
+        double height = RunPlan.HeightMetres(flight, Kind);
+        if (Plan.Targeted) (ReachCells, SeekCells) = (store.Figures.reachCells, Kind.shape == RunShape.Seeker ? store.Figures.seekCells : 0f);
+        for (int i = 0; i < Plan.Drops.Count; i++)
+        {
+            StoreLanding landing = ReleaseLanding.Where(map, Line, Plan, i, height, Speed, aims);
+            Landings.Add(landing);
+            if (landing.Meets == RoundMeets.OffMap) continue;
+            thick |= landing.Cell.GetRoof(map) is { isThickRoof: true };
+            if (landing.Meets == RoundMeets.Wall && !Walls.Contains(landing.Cell)) Walls.Add(landing.Cell);
+            else if (landing.Meets == RoundMeets.Roof && !Roofs.Contains(landing.Cell)) Roofs.Add(landing.Cell);
+            ReleaseLanding.Reach(map, landing, store.Figures, Kind, Plan.StripShare, Plan.Duds);
+        }
+        if (Plan.Falls) Warning = "PhobosAttackRun_WarnNoSignal".Translate(store.Label.Named("WEAPON")).Resolve();
+        else if (Plan.Targeted && store.Figures.guidance == StoreGuidance.Laser)
+        {
+            for (int i = 0; i < Landings.Count && Warning == null; i++)
+            {
+                if (!TargetLights.Lit(map, flight.Vehicle.Faction, Landings[i].Target, out string? why))
+                    Warning = "PhobosAttackRun_WarnNoLight".Translate(TargetName(Landings[i].Target).Named("TARGET"), why!.Named("WHY")).Resolve();
+            }
+        }
+        return thick;
+    }
+
+    /// <summary>What a target is called: the thing, or "the spot" for bare ground.</summary>
+    public static string TargetName(LocalTargetInfo target) => target.Thing is { } thing ? thing.LabelShort : "PhobosAttackRun_TheSpot".Translate().Resolve();
+
+    /// <summary>Why a target cannot be struck from this line, or null: beyond the weapon's reach or too far off her nose as it leaves, or, for a
+    /// missile that homes on a transmitter, nothing there that transmits.</summary>
+    string? TargetRefusal(VehiclePawn vehicle, RunStore store)
+    {
+        for (int i = 0; i < Landings.Count; i++)
+        {
+            StoreLanding landing = Landings[i];
+            NamedArgument target = TargetName(landing.Target).Named("TARGET");
+            if (landing.Meets == RoundMeets.OffMap) return "PhobosAttackRun_RefuseOffMap".Translate().Resolve();
+            if (Kind.shape == RunShape.Seeker && !GroundSeekers.Finds(vehicle.Map, vehicle.Faction, landing.Target.Thing))
+                return "PhobosAttackRun_RefuseNotSending".Translate(target, store.Label.Named("WEAPON")).Resolve();
+            if (!ReleaseRule.InsideReach(Line.Ahead(Plan.Drops[landing.Drop].leaves), landing.At.X, landing.At.Z, store.Figures.reachCells, Kind.noseDegrees))
+                return "PhobosAttackRun_RefuseReach".Translate(target, store.Figures.reachCells.ToString("0").Named("REACH"), Kind.noseDegrees.ToString("0").Named("DEGREES")).Resolve();
+        }
+        return null;
     }
 
     /// <summary>How much of a line from its start lies inside the map, cells, up to a longest.</summary>
@@ -356,9 +318,12 @@ public sealed class RunLayout : PassLayout
         return inside;
     }
 
+    static readonly HashSet<Thing> counted = new();
+
     static void CountFriends(RunLayout layout, Map map, VehiclePawn vehicle)
     {
         Faction ours = Faction.OfPlayer;
+        counted.Clear();
         void Look(List<IntVec3> cells)
         {
             for (int i = 0; i < cells.Count; i++)
@@ -367,19 +332,27 @@ public sealed class RunLayout : PassLayout
                 for (int t = 0; t < things.Count; t++)
                 {
                     Thing thing = things[t];
-                    if (thing == vehicle || layout.Friends.Contains(thing)) continue;
+                    if (thing == vehicle) continue;
                     bool friend = thing switch
                     {
                         Pawn pawn => pawn.Faction == ours || pawn.HostFaction == ours,
                         Building building => building.Faction == ours,
                         _ => false,
                     };
-                    if (friend) layout.Friends.Add(thing);
+                    if (friend && counted.Add(thing)) layout.Friends.Add(thing);
                 }
             }
         }
-        Look(layout.Ground);
-        Look(layout.Walls);
+        if (layout.Plan.Stores)
+        {
+            for (int i = 0; i < layout.Landings.Count; i++) Look(layout.Landings[i].Cells);
+        }
+        else
+        {
+            Look(layout.Ground);
+            Look(layout.Walls);
+        }
+        counted.Clear();
     }
 }
 
@@ -392,6 +365,4 @@ public static class AttackRunFigures
     public const int LookEveryTicks = 60;
     /// <summary>Every so many rounds one plays the gun's sound and flash.</summary>
     public const int SoundEveryRounds = 4;
-    /// <summary>How far ahead of her nose the example run starts while its button is hovered (AR3), cells.</summary>
-    public const double ExampleAheadCells = 30;
 }

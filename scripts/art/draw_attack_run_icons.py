@@ -1,15 +1,18 @@
-"""Draw the attack run buttons' icons by script: the gun line, break off, the run's choices and the map view switch.
+"""Draw the attack run buttons' icons by script: each kind of run, break off, the run's choices and the map view switch; and the picture
+an unexploded bomblet lies as.
 
     python scripts/art/draw_attack_run_icons.py                  draw them to the art working folder
     python scripts/art/draw_attack_run_icons.py --ship FOLDER    write the shipped icons into FOLDER and their records beside the mirror
 
 Why by script (agent's choice, 23 Dec 2026, for the owner to revise; docs/development/aircraft-attack-runs.md, slice ar-s1): buttons only,
 drawn the same way as the quiet switch's and the systems schematic's, with no graphics card, the same files every time. Shapes come from
-icon_shapes.py.
+icon_shapes.py. The six kinds of slice ar-s2 were added on 28 Dec 2026, each showing the weapon itself, so they are told apart at a glance.
+The unexploded bomblet is a stand-in: it lies in the world, where the final picture is the owner's to pick.
 """
 from __future__ import annotations
 
 import argparse
+import math
 import sys
 from pathlib import Path
 
@@ -21,11 +24,13 @@ STEEL = (150, 156, 162)   # the aircraft
 ROUND = (226, 170, 64)    # a muted amber: where rounds land
 PATH = (120, 196, 220)    # a muted sky blue: the way she flies
 STRIKE = (204, 72, 60)    # a muted red: stopped
+BOMB = (104, 116, 92)     # a muted olive: what she lets go of
+FIRE = (222, 112, 48)     # a muted orange: flame
 
 RECORD = """# {name}
 
-**Drawn by script, no image generator** (23 Dec 2026), by `scripts/art/draw_attack_run_icons.py`: {what}, drawn at eight times and shrunk
-to 128 x 128 px with Lanczos. Drawn by script as the agent's choice, for the owner to revise, to match the other flight buttons drawn so
+{standin}**Drawn by script, no image generator** ({when}), by `scripts/art/draw_attack_run_icons.py`: {what}, drawn at eight times and shrunk
+to {size} x {size} px with Lanczos. Drawn by script as the agent's choice, for the owner to revise, to match the other flight buttons drawn so
 (the quiet switch, the systems schematic). The look follows vanilla's icons (thick near-black outline, flat two-tone shading, rounded
 corners). No game or other author's art was used; running the script again draws the same file.
 
@@ -41,7 +46,20 @@ WHAT = {
                    "an arrow coming round again",
     'RunLines': "the map view switch that shows attack runs under way (AR5), a run's line with the bar where the guns open and the "
                 "cells its rounds land on",
+    'RunRockets': "an attack run's button for rockets (AR20), two rockets side by side flying up and right on their flames",
+    'RunBombs': "an attack run's button for plain bombs (AR21), a pair of bombs falling nose down",
+    'RunFire': "an attack run's button for fire bombs (AR22), a bomb above a front of flame",
+    'RunCluster': "an attack run's button for cluster bombs (AR23), a case open in two halves over an oval of bomblets",
+    'RunGuided': "an attack run's button for guided bombs (AR24), a bomb falling into a red aiming ring",
+    'RunSeeker': "an attack run's button for missiles that follow a radar (AR25), a missile flying at a dish that is transmitting",
+    'UnexplodedBomblet': "a bomblet from a cluster bomb that did not go off (AR23), a small round bomb with its tail ribbon, half dug into the "
+                         "earth",
 }
+
+# The day each was drawn where it was not the first, 23 Dec 2026; the size where it is not a button's; and those that only stand in.
+WHEN = {name: '28 Dec 2026' for name in ('RunRockets', 'RunBombs', 'RunFire', 'RunCluster', 'RunGuided', 'RunSeeker', 'UnexplodedBomblet')}
+SIZES = {'UnexplodedBomblet': 64}
+STAND_INS = {'UnexplodedBomblet'}
 
 
 def aircraft(d, nose, size=1.0):
@@ -101,7 +119,110 @@ def run_lines():
     return big
 
 
-ICONS = {'GunLine': gun_line, 'BreakOff': break_off, 'RunSettings': run_settings, 'RunLines': run_lines}
+def bomb(d, nose, degrees, length=70, width=20, fill=BOMB, flame=0):
+    """A bomb or a rocket, its nose at <nose>, flying the way <degrees> points (0 up, clockwise): body, tail fins and, with <flame>, its fire."""
+    a = math.radians(degrees)
+    ux, uy = math.sin(a), -math.cos(a)
+
+    def p(back, aside):
+        return (nose[0] - ux * back - uy * aside, nose[1] - uy * back + ux * aside)
+
+    if flame:
+        shapes.arrowhead(d, p(length + flame + 6, 0), (-ux, -uy), flame + 6, FIRE)
+    shapes.pipe(d, [p(length - 4, -width * 0.8), p(length - 18, 0), p(length - 4, width * 0.8)], STEEL, width=6)    # the fins
+    shapes.pipe(d, [p(width * 0.5 + 4, 0), p(length - 10, 0)], fill, width=width)                                   # the body
+    shapes.pipe(d, [p(20, 0), p(24, 0)], ROUND, width=max(4, width - 10))                                           # its band
+
+
+def flames(d, box, tongues):
+    """A front of flame along the foot of <box>, each tongue as high as its share."""
+    left, top, right, foot = box
+    step = (right - left) / len(tongues)
+    for grow, colour in ((shapes.OUTLINE_PX, shapes.OUTLINE), (0, shapes.shade(FIRE, 0)), (-6, shapes.shade(ROUND, 20))):
+        points = [(left - grow, foot + max(0, grow))]
+        for i, share in enumerate(tongues):
+            x = left + step * i
+            high = (foot - top) * share * (1 if grow >= 0 else 0.6)
+            points += [(x + step * 0.1 - grow, foot - high * 0.45), (x + step * 0.55, foot - high - grow * 1.4), (x + step * 0.95 + grow, foot - high * 0.35)]
+        points.append((right + grow, foot + max(0, grow)))
+        d.polygon([(x * shapes.SCALE, y * shapes.SCALE) for x, y in points], fill=colour)
+
+
+def ring(d, centre, radius, colour, width=7):
+    s = shapes.SCALE
+    for w, c in ((width + shapes.OUTLINE_PX * 1.6, shapes.OUTLINE), (width, shapes.shade(colour, 0))):
+        r = (radius + w / 2) * s
+        d.ellipse((centre[0] * s - r, centre[1] * s - r, centre[0] * s + r, centre[1] * s + r), outline=c, width=int(w * s))
+
+
+def run_rockets():
+    big, d = shapes.canvas()
+    bomb(d, (86, 12), 45, length=62, width=15, flame=16)
+    bomb(d, (118, 44), 45, length=62, width=15, flame=16)
+    return big
+
+
+def run_bombs():
+    big, d = shapes.canvas()
+    bomb(d, (38, 94), 180, length=78, width=24)
+    bomb(d, (90, 118), 180, length=78, width=24)
+    return big
+
+
+def run_fire():
+    big, d = shapes.canvas()
+    flames(d, (12, 58, 116, 116), [0.55, 0.8, 1.0, 0.8, 0.5])
+    bomb(d, (72, 62), 135, length=66, width=20)
+    return big
+
+
+def run_cluster():
+    big, d = shapes.canvas()
+    shapes.pipe(d, [(24, 40), (48, 16)], BOMB, width=17)        # the case, open in two halves
+    shapes.pipe(d, [(80, 16), (104, 40)], BOMB, width=17)
+    for at in ((64, 46), (42, 68), (86, 68), (64, 82), (22, 94), (106, 94), (44, 108), (84, 108)):
+        shapes.disc(d, at, 10, ROUND)
+    return big
+
+
+def run_guided():
+    big, d = shapes.canvas()
+    ring(d, (84, 84), 28, STRIKE)
+    for a, b in (((84, 42), (84, 50)), ((84, 118), (84, 122)), ((118, 84), (122, 84)), ((46, 84), (50, 84))):
+        shapes.pipe(d, [a, b], STRIKE, width=6)
+    bomb(d, (84, 84), 135, length=88, width=20)
+    return big
+
+
+def run_seeker():
+    big, d = shapes.canvas()
+    # The dish at the lower right, looking up and left, and what it sends.
+    shapes.pipe(d, [(104, 118), (104, 100)], STEEL, width=9)
+    shapes.pipe(d, [(84, 102), (90, 108), (100, 104), (110, 94), (114, 84), (108, 78)], STEEL, width=8)
+    for r in (22, 36):
+        s = shapes.SCALE
+        box = tuple(v * s for v in (98 - r, 92 - r, 98 + r, 92 + r))
+        d.arc(box, 195, 255, fill=shapes.OUTLINE, width=11 * s)
+        d.arc(box, 197, 253, fill=shapes.shade(PATH, 0), width=6 * s)
+    bomb(d, (62, 58), 135, length=62, width=16, flame=14)
+    return big
+
+
+def unexploded_bomblet():
+    big, d = shapes.canvas()
+    shapes.pipe(d, [(72, 40), (88, 24), (84, 10), (102, 8)], STRIKE, width=8)     # its ribbon
+    shapes.disc(d, (58, 62), 32, BOMB)
+    shapes.pipe(d, [(38, 52), (78, 74)], ROUND, width=7)                           # its band
+    # The earth it lies in, over its lower part.
+    s = shapes.SCALE
+    d.ellipse((14 * s, 76 * s, 112 * s, 116 * s), fill=shapes.OUTLINE)
+    d.ellipse((19 * s, 81 * s, 107 * s, 111 * s), fill=shapes.shade((110, 86, 62), 0))
+    return big
+
+
+ICONS = {'GunLine': gun_line, 'BreakOff': break_off, 'RunSettings': run_settings, 'RunLines': run_lines, 'RunRockets': run_rockets,
+         'RunBombs': run_bombs, 'RunFire': run_fire, 'RunCluster': run_cluster, 'RunGuided': run_guided, 'RunSeeker': run_seeker,
+         'UnexplodedBomblet': unexploded_bomblet}
 
 
 def main(argv=None) -> int:
@@ -109,8 +230,10 @@ def main(argv=None) -> int:
     parser.add_argument('--ship', help='write the icons into this folder, and their records beside the mirror')
     args = parser.parse_args(argv)
     for name, draw in ICONS.items():
-        record = RECORD.format(name=name, what=WHAT[name])
-        shapes.ship(draw(), art_paths.work('attack-run-icons'), name, art_paths, record, args.ship)
+        size = SIZES.get(name, shapes.SIZE)
+        standin = "**A stand-in**, until the owner picks a picture for it.\n\n" if name in STAND_INS else ''
+        record = RECORD.format(name=name, what=WHAT[name], when=WHEN.get(name, '23 Dec 2026'), size=size, standin=standin)
+        shapes.ship(draw(), art_paths.work('attack-run-icons'), name, art_paths, record, args.ship, size=(size, size))
     return 0
 
 

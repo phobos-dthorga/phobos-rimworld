@@ -484,6 +484,57 @@
    "slices": [
     "sv-s20"
    ]
+  },
+  {
+   "id": "ar-bomblet-picture",
+   "question": "Attack runs: a cluster bomblet that did not go off lies on the ground until somebody clears it. Which picture should it have?",
+   "options": [
+    {
+     "id": "stand-in",
+     "label": "Keep the drawn one",
+     "detail": "A small drum with a ribbon, drawn by our own script. It is in the game now"
+    },
+    {
+     "id": "paid",
+     "label": "A painted one",
+     "detail": "Asked for with the next paid pictures; you pick from the candidates"
+    }
+   ],
+   "lean": "paid",
+   "why": "It lies there for days and people look for it, so it should look as good as the rest of the ground. Nothing waits for it",
+   "from": "docs/development/aircraft-attack-runs.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "ar-s2"
+   ]
+  },
+  {
+   "id": "ar-target-light",
+   "question": "Attack runs: a bomb guided by a light needs something of yours to light the target. Should a person on the ground be able to carry such a light?",
+   "options": [
+    {
+     "id": "carried",
+     "label": "Yes, a light to carry",
+     "detail": "Worn on the belt, aimed at what its wearer sees. It needs research, a cost and somebody who sells it, which come to you as cards"
+    },
+    {
+     "id": "drones-too",
+     "label": "Yes, and drones may carry one",
+     "detail": "The same, and a small drone can light a target from above"
+    },
+    {
+     "id": "aircraft",
+     "label": "Aircraft only",
+     "detail": "The jet lights its own targets. Nobody has to stand near them"
+    }
+   ],
+   "lean": "carried",
+   "why": "Somebody on a ridge with a light is worth playing, and it lets an aircraft with no light of its own drop such bombs. A drone can follow later",
+   "from": "docs/development/aircraft-attack-runs.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "ar-s2"
+   ]
   }
  ]
 }

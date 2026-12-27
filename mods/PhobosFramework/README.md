@@ -10,7 +10,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.918.0, built 28 December 2026 for House D'thorga.
+Version 0.919.0, built 28 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -256,6 +256,7 @@ offers to restart). RimWorld saves only what you change.
 | Aircraft and sling loads | Chinook, Caracal and Griffon: whose cargo hook (shown with Transport Helicopters) | Ours lifts a vehicle on a sling (11,793 kg on the Chinook, 4,750 kg on the Caracal, 2,000 kg on the Griffon); their author's carries a cargo net of goods or downed people. Ours only, theirs only, or both. **Set down any net before switching theirs off.** Needs a restart | Ours only |
 | Aircraft and sling loads | Chinook, Caracal and Griffon: whose searchlight (the same) | Ours is a searchlight fitting under the nose, switched by hand, drawing on the battery; their author's is aimed by the co-pilot and dazzles. Ours only, theirs only, or both. Needs a restart | Ours only |
 | Aircraft and sling loads | Hot days lift less / A ground crew hooks the load up / Weather can ground a lift / Slung loads fly slower and burn more / Emergency release and drops | Each sling rule on its own | All on |
+| Aircraft and sling loads | Some cluster bomblets fail to go off | About one bomblet in twenty does not go off and lies on the ground. It goes off under anyone who steps on it, yours too, days later. A builder with Construction 5 can make it safe. No aircraft carries cluster bombs yet | Off |
 | Steam and electric | Realistic feed water | Off: a water stop draws a tenth of the real tender | Off |
 | Steam and electric | Boiler explosions | A boiler without a fusible plug explodes when run dry | Off |
 | Steam and electric | Battery fires | An overheated traction battery catches fire | Off |

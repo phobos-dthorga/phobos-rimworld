@@ -20,10 +20,19 @@ public class AttackRun : IExposable
     public PhobosAttackRunKindDef? kind;
     /// <summary>The line on the ground: where it starts and the way it points.</summary>
     public float lineX, lineZ, lineHeading;
-    /// <summary>The rounds this pass was planned for and the length they are spread over (the plan, so it is drawn as ordered).</summary>
+    /// <summary>What this pass was planned to fire and the length it is spread over (the plan, so it is drawn as ordered).</summary>
     public int rounds;
     public float length;
-    /// <summary>Rounds fired, and rounds held back because she was outside the kind's limits (they stay aboard).</summary>
+    /// <summary>For things she lets go of (Framework 0.919.0): each as planned, and what the plan fixed for them all.</summary>
+    public List<PlannedDrop> drops = new();
+    public bool falls, duds;
+    public float stripShare = 1f;
+    /// <summary>The targets it was laid on, one for each guided thing, and how far each way the player stretched a stick.</summary>
+    public List<LocalTargetInfo> aims = new();
+    public float stretch;
+    /// <summary>The tick the last one left.</summary>
+    public int lastLeft = -9999;
+    /// <summary>Fired or let go, and held back because she was outside the kind's limits (they stay aboard).</summary>
     public int fired, held;
     /// <summary>The way onto the line, as it was laid: where it starts, its radius, its two turns and the straight between.</summary>
     public float pathX, pathZ, pathHeading, pathRadius, pathFirst, pathStraight, pathLast;
@@ -46,7 +55,28 @@ public class AttackRun : IExposable
     public int passes;
 
     public FlightPose Line => new(lineX, lineZ, lineHeading);
-    public GunLinePlan Plan => new(rounds, length);
+
+    // Not saved: the plan put together from the figures above, made again when they change.
+    RunPlan? plan;
+    public RunPlan Plan => plan ??= new RunPlan(kind!, drops.Count > 0 ? default : new GunLinePlan(rounds, length), drops, falls, duds, stripShare);
+
+    public void SetPlan(RunPlan laid)
+    {
+        (rounds, length, drops, falls, duds, stripShare) = (laid.Count, (float)laid.Length, laid.Drops, laid.Falls, laid.Duds, laid.StripShare);
+        plan = laid;
+    }
+
+    /// <summary>What it was laid on, for laying it out again. Worked out from the saved targets each time it is asked for.</summary>
+    public RunAims Aims
+    {
+        get
+        {
+            var copy = new RunAims { Stretch = stretch };
+            copy.Targets.AddRange(aims);
+            return copy;
+        }
+    }
+
     public RunPath Path => new(new FlightPose(pathX, pathZ, pathHeading), pathRadius, pathFirstTurn, pathFirst, pathStraight, pathLastTurn, pathLast);
 
     public void SetPath(RunPath path)
@@ -66,6 +96,13 @@ public class AttackRun : IExposable
         Scribe_Values.Look(ref lineHeading, "lineHeading");
         Scribe_Values.Look(ref rounds, "rounds");
         Scribe_Values.Look(ref length, "length");
+        Scribe_Collections.Look(ref drops, "drops", LookMode.Deep);
+        Scribe_Values.Look(ref falls, "falls");
+        Scribe_Values.Look(ref duds, "duds");
+        Scribe_Values.Look(ref stripShare, "stripShare", 1f);
+        Scribe_Collections.Look(ref aims, "aims", LookMode.LocalTargetInfo);
+        Scribe_Values.Look(ref stretch, "stretch");
+        Scribe_Values.Look(ref lastLeft, "lastLeft", -9999);
         Scribe_Values.Look(ref fired, "fired");
         Scribe_Values.Look(ref held, "held");
         Scribe_Values.Look(ref pathX, "pathX");
@@ -87,6 +124,12 @@ public class AttackRun : IExposable
         Scribe_References.Look(ref ahead, "ahead");
         Scribe_Values.Look(ref waiting, "waiting");
         Scribe_Values.Look(ref passes, "passes");
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            // A run saved before 0.919.0 has neither list.
+            drops ??= new List<PlannedDrop>();
+            aims ??= new List<LocalTargetInfo>();
+        }
     }
 }
 
@@ -156,6 +199,8 @@ public partial class CompPhobosFlight
     AttackRun? run;
     // The player's choices for her runs, kept between runs.
     bool runDense = true, runAgain;
+    // How much each kind of store lets go in a pass, where the player chose other than the kind's first.
+    Dictionary<PhobosAttackRunKindDef, ReleaseSalvo> runSalvoes = new();
     // The practice gun a dev action fits: whether it is aboard, and its rounds.
     bool practiceGun;
     int practiceRounds;
@@ -194,7 +239,11 @@ public partial class CompPhobosFlight
         Scribe_Values.Look(ref runAgain, "PhobosFlight_RunAgain", false);
         Scribe_Values.Look(ref practiceGun, "PhobosFlight_PracticeGun", false);
         Scribe_Values.Look(ref practiceRounds, "PhobosFlight_PracticeRounds", 0);
-        if (Scribe.mode == LoadSaveMode.PostLoadInit && run is { kind: null }) run = null;
+        Scribe_Collections.Look(ref runSalvoes, "PhobosFlight_RunSalvoes", LookMode.Def, LookMode.Value);
+        ExposeTestStores();
+        if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        runSalvoes ??= new Dictionary<PhobosAttackRunKindDef, ReleaseSalvo>();
+        if (run is { kind: null }) run = null;
     }
 
     // ---- The player's choices ----
@@ -202,12 +251,18 @@ public partial class CompPhobosFlight
     public void SetRunDense(bool dense) => runDense = dense;
     public void SetRunAgain(bool again) => runAgain = again;
 
+    /// <summary>How much of a kind of store one pass lets go: the player's choice, else the first the kind offers, else one.</summary>
+    public ReleaseSalvo SalvoFor(PhobosAttackRunKindDef kind) =>
+        runSalvoes.TryGetValue(kind, out ReleaseSalvo chosen) && kind.salvoes.Contains(chosen) ? chosen : kind.salvoes.Count > 0 ? kind.salvoes[0] : ReleaseSalvo.One;
+
+    public void SetSalvo(PhobosAttackRunKindDef kind, ReleaseSalvo salvo) => runSalvoes[kind] = salvo;
+
     /// <summary>Fits the practice gun with so many rounds, or takes it off with none (a dev action's; see the kit's guide).</summary>
     public void FitPracticeGun(int rounds)
     {
         practiceGun = rounds > 0;
         practiceRounds = Math.Max(0, rounds);
-        if (!practiceGun && run is { weaponKey: RunWeapon.PracticeKey }) EndRun(RunEnd.Empty);
+        if (!practiceGun && run is { weaponKey: RunGun.PracticeKey }) EndRun(RunEnd.Empty);
     }
 
     public void TakePracticeRound() => practiceRounds = Math.Max(0, practiceRounds - 1);
@@ -260,14 +315,15 @@ public partial class CompPhobosFlight
     // ---- Orders ----
 
     /// <summary>
-    /// Orders a run along a line (AR7: with no question, whoever of ours is in it). <paramref name="target"/> is the thing it was laid on, if
-    /// any (AR14); <paramref name="ahead"/> the aircraft that flies the same run before her (AR8). False, with the reason said, where refused.
+    /// Orders a run along a line (AR7: with no question, whoever of ours is in it). <paramref name="aims"/> is what it was laid on, if anything
+    /// (AR14, AR24), and how far a stick was stretched; <paramref name="ahead"/> the aircraft that flies the same run before her (AR8). False, with
+    /// the reason said, where refused.
     /// </summary>
-    public bool OrderRun(RunWeapon weapon, FlightPose line, Thing? target = null, VehiclePawn? ahead = null)
+    public bool OrderRun(RunWeapon weapon, FlightPose line, RunAims? aims = null, VehiclePawn? ahead = null)
     {
         VehiclePawn v = Vehicle;
         string? refused = RunRefusal(weapon);
-        RunLayout? layout = refused == null ? RunLayout.Build(this, weapon, line, runDense, Pose) : null;
+        RunLayout? layout = refused == null ? RunLayout.Build(this, weapon, line, runDense, Pose, aims) : null;
         refused ??= layout!.Refusal;
         if (refused != null)
         {
@@ -276,25 +332,32 @@ public partial class CompPhobosFlight
         }
         CancelDeparture();
         if (run != null) EndRun(RunEnd.Order);
+        // A guided run strikes the places it was laid on; a line laid on a thing moves with it until her last turn.
+        Thing? target = weapon.Kind.Targeted ? null : aims?.Thing;
         run = new AttackRun
         {
             weaponKey = weapon.Key, kind = weapon.Kind, lineX = (float)line.X, lineZ = (float)line.Z, lineHeading = (float)line.Heading,
-            rounds = layout!.Plan.Rounds, length = (float)layout.Plan.Length, friendsAtOrder = layout.Friends.Count, target = target,
-            targetFixed = target == null, ahead = ahead, waiting = ahead != null,
+            friendsAtOrder = layout!.Friends.Count, target = target, targetFixed = target == null, ahead = ahead, waiting = ahead != null,
+            stretch = (float)(aims?.Stretch ?? 0),
         };
+        run.SetPlan(layout.Plan);
+        for (int i = 0; i < layout.Landings.Count && weapon.Kind.Targeted; i++) run.aims.Add(layout.Landings[i].Target.IsValid ? layout.Landings[i].Target : aims!.Targets[0]);
         if (state == FlightState.Orbit) (run.homeX, run.homeZ) = (orbitX, orbitZ);
         run.SetPath(layout.Path);
         runLayout = null;
         if (!run.waiting) BeginRunFlight();
-        Seen.Note("aircraft.attack-run-ordered", v, variant: run.waiting ? "waiting" : "first",
-            values: new List<KeyValuePair<string, double>> { new("rounds", run.rounds), new("cells", run.length), new("friends", run.friendsAtOrder) });
+        if (Seen.Wants("aircraft.attack-run-ordered", v, run.waiting ? "waiting" : "first"))
+        {
+            Seen.Note("aircraft.attack-run-ordered", v, variant: run.waiting ? "waiting" : "first",
+                values: new List<KeyValuePair<string, double>> { new("rounds", run.rounds), new("cells", run.length), new("friends", run.friendsAtOrder) });
+        }
         if (v.Faction == Faction.OfPlayer)
         {
-            string key = run.waiting ? "PhobosAttackRun_MsgOrderedAfter" : "PhobosAttackRun_MsgOrdered";
-            Messages.Message(key == "PhobosAttackRun_MsgOrderedAfter"
-                ? "PhobosAttackRun_MsgOrderedAfter".Translate(v.LabelShort.Named("VEHICLE"), weapon.Label.Named("WEAPON"), ahead!.LabelShort.Named("AHEAD")).Resolve()
-                : "PhobosAttackRun_MsgOrdered".Translate(v.LabelShort.Named("VEHICLE"), weapon.Label.Named("WEAPON"), run.rounds.Named("ROUNDS"),
-                    Mathf.RoundToInt(run.length).Named("CELLS")).Resolve(), v, MessageTypeDefOf.SilentInput, historical: false);
+            NamedArgument who = v.LabelShort.Named("VEHICLE"), with = weapon.Label.Named("WEAPON"), count = run.rounds.Named("ROUNDS"), units = weapon.Kind.unitsLabel.Named("UNITS");
+            string text = run.waiting ? "PhobosAttackRun_MsgOrderedAfter".Translate(who, with, ahead!.LabelShort.Named("AHEAD")).Resolve()
+                : run.length >= 1f ? "PhobosAttackRun_MsgOrdered".Translate(who, with, count, units, Mathf.RoundToInt(run.length).Named("CELLS")).Resolve()
+                : "PhobosAttackRun_MsgOrderedOn".Translate(who, with, count, units).Resolve();
+            Messages.Message(text, v, MessageTypeDefOf.SilentInput, historical: false);
         }
         return true;
     }
@@ -347,7 +410,8 @@ public partial class CompPhobosFlight
                 RunEnd.BrokenOff => "PhobosAttackRun_MsgBrokenOff".Translate(who).Resolve(),
                 RunEnd.Bingo => "PhobosAttackRun_MsgBingo".Translate(who).Resolve(),
                 RunEnd.Empty => "PhobosAttackRun_MsgEmpty".Translate(who).Resolve(),
-                _ => "PhobosAttackRun_MsgDone".Translate(who, ended.fired.Named("FIRED"), ended.held.Named("HELD")).Resolve(),
+                _ => "PhobosAttackRun_MsgDone".Translate(who, ended.fired.Named("FIRED"), ended.held.Named("HELD"), ended.kind!.unitsLabel.Named("UNITS"),
+                    ended.kind.goneLabel.Named("GONE")).Resolve(),
             };
             Messages.Message(text, v, why == RunEnd.Bingo ? MessageTypeDefOf.CautionInput : MessageTypeDefOf.SilentInput, historical: false);
         }
@@ -393,12 +457,13 @@ public partial class CompPhobosFlight
         RunPath path = r.Path;
         double along = FollowWay(path, ref r.along, RunSpeed(kind), dt);
 
-        double open = path.Length + kind.leadInCells, close = open + r.length;
+        RunPlan plan = r.Plan;
+        double open = path.Length + kind.leadInCells, close = open + plan.LastAt - plan.FirstAt;
         // Down to the run's height in time for the line, and up again once she is past its end.
         float low = Mathf.Clamp01(kind.heightMetres / Props.flightHeightMetres);
         double descent = speed * Props.descentSeconds * (1f - low);
-        if (along >= path.Length - descent && along < close + kind.aimAheadCells) climb = Mathf.Max(low, climb - dt / Props.descentSeconds);
-        else if (climb < 1f) climb = Mathf.Min(1f, climb + dt / Props.climbSeconds);
+        if (along >= path.Length - descent && along < close + plan.PastEnd) climb = Mathf.Max(low, climb - dt / Props.descentSeconds);
+        else if (climb < 1f) climb = Mathf.Min(1f, climb + ClimbStep(dt));
 
         if (!r.targetFixed && along >= path.First + path.Straight) FixRunTarget(r, kind);
         if (!r.onLine && along >= path.Length)
@@ -407,7 +472,11 @@ public partial class CompPhobosFlight
             RecountFriends(r);
         }
         HoldGun(r, AttackRunRule.GunHeld(r.Path, r.along, close));
-        if (r.onLine && r.fired + r.held < r.rounds) FireDue(r, kind);
+        if (r.fired + r.held < r.rounds)
+        {
+            if (plan.Stores) ReleaseDue(r, kind, open, close);
+            else if (r.onLine) FireDue(r, kind);
+        }
         SyncPosition();
         if (BeyondEdge && Seen.Wants("aircraft.attack-run-beyond-edge", Vehicle)) Seen.Note("aircraft.attack-run-beyond-edge", Vehicle);
         // Firing may have ended the run (the weapon out of action); only a run still hers is flown out.
@@ -437,12 +506,11 @@ public partial class CompPhobosFlight
     void FireDue(AttackRun r, PhobosAttackRunKindDef kind)
     {
         FlightPose line = r.Line;
-        GunLinePlan plan = r.Plan;
+        GunLinePlan plan = r.Plan.Gun;
         int due = plan.Due(AttackRunRule.OnLine(line, x, z).Along + kind.aimAheadCells);
         if (r.fired + r.held >= due) return;
         VehiclePawn v = Vehicle;
-        RunWeapon? weapon = AttackRunWeapons.Find(this, r.weaponKey);
-        if (weapon == null || weapon.Refusal() != null)
+        if (AttackRunWeapons.Find(this, r.weaponKey) is not RunGun weapon || weapon.Refusal() != null)
         {
             EndRun(RunEnd.Empty);
             return;
@@ -483,7 +551,7 @@ public partial class CompPhobosFlight
 
     /// <summary>Where a gun's flash shows: at the muzzle of one fixed ahead, where it is drawn (her picture is longer than the cells she takes,
     /// Framework 0.879.1), at her nose for one with no picture, and beneath her middle for one in a turret.</summary>
-    Vector3 MuzzlePoint(RunWeapon weapon)
+    Vector3 MuzzlePoint(RunGun weapon)
     {
         double ahead = 0;
         if (weapon.Turret is { IsTargetable: false } gun)
@@ -501,10 +569,10 @@ public partial class CompPhobosFlight
         r.targetFixed = true;
         if (r.target is not { Spawned: true } target || target.Map != Vehicle.Map) return;
         Vector3 at = target.DrawPos;
-        FlightPose line = new FlightPose(at.x, at.z, r.lineHeading).Ahead(-r.length / 2);
+        FlightPose line = new FlightPose(at.x, at.z, r.lineHeading).Ahead(-r.Plan.Middle);
         if (!GunLineLanding.CellAt(line.X, line.Z).InBounds(Vehicle.Map)) return;
         RunPath old = r.Path;
-        RunPath path = AttackRunRule.Join(Pose, RunLayout.JoinPoint(line, kind), old.Radius, RunBounds());
+        RunPath path = AttackRunRule.Join(Pose, RunLayout.JoinPoint(line, r.Plan), old.Radius, RunBounds());
         // A fresh way from here that is no longer than what was left of the old one, give or take her own width of error.
         if (path.Length > old.Length - r.along + AttackRunRule.HeadingStep) return;
         (r.lineX, r.lineZ) = ((float)line.X, (float)line.Z);
@@ -536,13 +604,14 @@ public partial class CompPhobosFlight
             EndRun(weapon != null && weapon.Rounds <= 0 ? RunEnd.Empty : RunEnd.Done);
             return;
         }
-        RunLayout again = RunLayout.Build(this, weapon, r.Line, runDense, Pose);
+        RunLayout again = RunLayout.Build(this, weapon, r.Line, runDense, Pose, r.Aims);
         if (again.Refusal != null)
         {
             EndRun(RunEnd.Done);
             return;
         }
-        (r.rounds, r.length, r.fired, r.held) = (again.Plan.Rounds, (float)again.Plan.Length, 0, 0);
+        r.SetPlan(again.Plan);
+        (r.fired, r.held) = (0, 0);
         r.SetPath(again.Path);
         runLayout = null;
         if (Seen.Wants("aircraft.attack-run-again", Vehicle)) Seen.Note("aircraft.attack-run-again", Vehicle, values: new List<KeyValuePair<string, double>> { new("pass", r.passes) });
@@ -572,11 +641,12 @@ public partial class CompPhobosFlight
         if (r.ahead is { Spawned: true } other && other.Map == v.Map && FlightRegistry.Get(other) is { run: { waiting: false, kind: { } otherKind } theirs } their)
         {
             RunPath path = theirs.Path;
-            double clear = path.Length + otherKind.leadInCells + theirs.length + otherKind.aimAheadCells;
+            RunPlan plan = theirs.Plan;
+            double clear = path.Length + otherKind.leadInCells + plan.LastAt - plan.FirstAt + plan.PastEnd;
             aheadClears = Math.Max(0, clear - theirs.along) / Math.Max(0.1, their.RunSpeed(otherKind));
         }
         else if (r.ahead is { Spawned: true } still && FlightRegistry.Get(still) is { run.waiting: true }) return;    // the one ahead still waits her own turn
-        RunPath mine = AttackRunRule.Join(Pose, RunLayout.JoinPoint(r.Line, kind), RunRadius(kind), RunBounds());
+        RunPath mine = AttackRunRule.Join(Pose, RunLayout.JoinPoint(r.Line, r.Plan), RunRadius(kind), RunBounds());
         double onLine = mine.Length / Math.Max(0.1, RunSpeed(kind));
         if (!AttackRunRule.MayFollow(aheadClears, onLine, kind.gapSeconds)) return;
         if (state == FlightState.Orbit) (r.homeX, r.homeZ) = (orbitX, orbitZ);
@@ -595,7 +665,7 @@ public partial class CompPhobosFlight
         if (runLayout != null) return runLayout;
         weapon ??= AttackRunWeapons.Find(this, r.weaponKey);
         if (weapon == null) return null;
-        return runLayout = RunLayout.Build(this, weapon, r.Line, runDense, Pose, r.Plan, r.Path, judge: false);
+        return runLayout = RunLayout.Build(this, weapon, r.Line, runDense, Pose, r.Aims, r.Plan, r.Path, judge: false);
     }
 
     /// <summary>What she is doing on her run, for her inspect text; null without one.</summary>
@@ -612,7 +682,8 @@ public partial class CompPhobosFlight
             int seconds = Mathf.CeilToInt((float)((open - r.along) / Math.Max(0.1, RunSpeed(kind))));
             line = "PhobosAttackRun_InspectJoining".Translate(weapon.Named("WEAPON"), kind.leavesLabel.Named("LEAVES"), seconds.Named("SECONDS")).Resolve();
         }
-        else line = "PhobosAttackRun_InspectFiring".Translate(weapon.Named("WEAPON"), r.fired.Named("FIRED"), r.rounds.Named("ROUNDS"), r.held.Named("HELD")).Resolve();
+        else line = "PhobosAttackRun_InspectFiring".Translate(weapon.Named("WEAPON"), r.fired.Named("FIRED"), r.rounds.Named("ROUNDS"), r.held.Named("HELD"),
+            kind.unitsLabel.Named("UNITS"), kind.goneLabel.Named("GONE")).Resolve();
         return BeyondEdge ? line + "\n" + "PhobosAttackRun_InspectBeyondEdge".Translate().Resolve() : line;
     }
 }

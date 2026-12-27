@@ -33,33 +33,16 @@ public static class AttackRunDrawing
     /// <summary>A pose turned to point across the line it lies on.</summary>
     static FlightPose Across(FlightPose pose) => new(pose.X, pose.Z, pose.Heading + 90);
 
-    /// <summary>Draws the layout. <paramref name="alongNow"/> is how far along the way she is (0 before it is ordered); rounds below
-    /// <paramref name="firedOrHeld"/> are drawn as gone.</summary>
+    /// <summary>Draws the layout. <paramref name="alongNow"/> is how far along the way she is (0 before it is ordered); what comes before
+    /// <paramref name="firedOrHeld"/> is drawn as gone.</summary>
     public static void Draw(RunLayout layout, Map map, double alongNow = 0, int firedOrHeld = 0)
     {
         PhobosAttackRunKindDef kind = layout.Kind;
         bool refused = layout.Refusal != null;
         SimpleColor way = refused ? SimpleColor.Red : SimpleColor.White;
-        RunPath path = layout.Path;
-        WayIn(path, layout.Line.Ahead(-kind.aimAheadCells), kind.leadInCells, alongNow, way);
-
-        // Where the rounds land.
-        some.Clear();
-        others.Clear();
-        for (int i = 0; i < layout.Ground.Count; i++) (layout.GroundRound[i] < firedOrHeld ? others : some).Add(layout.Ground[i]);
-        if (some.Count > 0) GenDraw.DrawFieldEdges(some, refused ? Refused : Pending);
-        if (others.Count > 0) GenDraw.DrawFieldEdges(others, Fired);
-        if (refused)
-        {
-            for (int i = 0; i < layout.Ground.Count; i++) Cross(layout.Ground[i], both: true, SimpleColor.Red);
-        }
-        else if (some.Count > 0)
-        {
-            // The order of firing: a light running through the cells, first to last.
-            IntVec3 lit = some[(int)(Time.realtimeSinceStartup * 14) % some.Count];
-            Vector3 c = lit.ToVector3Shifted();
-            GenDraw.DrawLineBetween(new Vector3(c.x - 0.35f, Y, c.z), new Vector3(c.x + 0.35f, Y, c.z), SimpleColor.Yellow, 0.7f);
-        }
+        WayIn(layout.Path, layout.Line.Ahead(layout.Plan.FirstAt), kind.leadInCells, alongNow, way);
+        if (layout.Plan.Stores) Stores(layout, firedOrHeld, refused);
+        else Rounds(layout, firedOrHeld, refused);
         if (layout.Walls.Count > 0)
         {
             GenDraw.DrawFieldEdges(layout.Walls, Stopped);
@@ -77,7 +60,8 @@ public static class AttackRunDrawing
         }
 
         // The run-out, with an arrowhead where she turns away.
-        FlightPose end = layout.Line.Ahead(layout.Plan.Length);
+        FlightPose end = layout.Line.Ahead(layout.Plan.Stores ? layout.Plan.LastAt : layout.Plan.Length);
+        if (layout.Plan.Stores) Line(layout.Line.Ahead(layout.Plan.FirstAt), end, way, 0.1f);
         RunOut(end, kind.runOutCells, way);
 
         // Our own in it, outlined.
@@ -92,6 +76,73 @@ public static class AttackRunDrawing
             }
             GenDraw.DrawFieldEdges(some, Ours);
         }
+    }
+
+    /// <summary>A gun line: the cells its rounds land on, with a light running through them in the order they are fired.</summary>
+    static void Rounds(RunLayout layout, int firedOrHeld, bool refused)
+    {
+        some.Clear();
+        others.Clear();
+        for (int i = 0; i < layout.Ground.Count; i++) (layout.GroundRound[i] < firedOrHeld ? others : some).Add(layout.Ground[i]);
+        if (some.Count > 0) GenDraw.DrawFieldEdges(some, refused ? Refused : Pending);
+        if (others.Count > 0) GenDraw.DrawFieldEdges(others, Fired);
+        if (refused)
+        {
+            for (int i = 0; i < layout.Ground.Count; i++) Cross(layout.Ground[i], both: true, SimpleColor.Red);
+        }
+        else if (some.Count > 0)
+        {
+            // The order of firing: a light running through the cells, first to last.
+            Lit(some[(int)(Time.realtimeSinceStartup * 14) % some.Count].ToVector3Shifted());
+        }
+    }
+
+    static void Lit(Vector3 at) => GenDraw.DrawLineBetween(new Vector3(at.x - 0.35f, Y, at.z), new Vector3(at.x + 0.35f, Y, at.z), SimpleColor.Yellow, 0.7f);
+
+    /// <summary>
+    /// Things she lets go of (Framework 0.919.0): what each release reaches, outlined together (a pair's as one oval), with a mark where each comes
+    /// down and a light running through them in the order they leave; every bomblet where it falls, those that fail to go off crossed; and for a
+    /// guided run a ring at each target, how far its weapon reaches, and where a missile looks for another transmitter.
+    /// </summary>
+    static void Stores(RunLayout layout, int gone, bool refused)
+    {
+        List<StoreLanding> landings = layout.Landings;
+        for (int i = 0; i < landings.Count;)
+        {
+            int group = landings[i].Group, first = i;
+            some.Clear();
+            for (; i < landings.Count && landings[i].Group == group; i++) some.AddRange(landings[i].Cells);
+            bool past = i <= gone;
+            if (some.Count > 0) GenDraw.DrawFieldEdges(some, refused ? Refused : past ? Fired : Pending);
+            for (int k = first; k < i; k++) Landing(layout, landings[k], refused, past);
+        }
+        if (refused || gone >= landings.Count) return;
+        StoreLanding next = landings[gone + (int)(Time.realtimeSinceStartup * 3) % (landings.Count - gone)];
+        Lit(next.Cell.ToVector3Shifted());
+    }
+
+    static void Landing(RunLayout layout, StoreLanding landing, bool refused, bool past)
+    {
+        if (landing.Meets == RoundMeets.OffMap) return;
+        Vector3 at = landing.Cell.ToVector3Shifted();
+        SimpleColor colour = refused ? SimpleColor.Red : SimpleColor.White;
+        if (refused) Cross(landing.Cell, both: true, SimpleColor.Red);
+        for (int i = 0; i < landing.Bomblets.Count; i++)
+        {
+            (IntVec3 cell, bool fails, bool stopped) = landing.Bomblets[i];
+            if (fails) Cross(cell, both: true, SimpleColor.Orange);
+            else if (stopped) Cross(cell, both: false, SimpleColor.Orange);
+            else if (!past)
+            {
+                Vector3 c = cell.ToVector3Shifted();
+                GenDraw.DrawLineBetween(new Vector3(c.x - 0.15f, Y, c.z), new Vector3(c.x + 0.15f, Y, c.z), colour, 0.3f);
+            }
+        }
+        if (past || !layout.Plan.Targeted) return;
+        at.y = Y;
+        GenDraw.DrawCircleOutline(at, 0.9f, colour);
+        if (layout.ReachCells > 0f) GenDraw.DrawCircleOutline(at, layout.ReachCells, colour);
+        if (layout.SeekCells > 0f) GenDraw.DrawCircleOutline(at, layout.SeekCells, SimpleColor.Yellow);
     }
 
     /// <summary>The way onto a line from where she is on it now, a bar where she joins, the lead-in with marks moving her way, and a bar across
@@ -193,7 +244,7 @@ public static class AttackRunDrawing
     /// <summary>The word for where the weapon leaves, written on the map beside its bar (called while the interface is drawn).</summary>
     public static void Word(RunLayout layout)
     {
-        FlightPose opens = Across(layout.Line.Ahead(-layout.Kind.aimAheadCells)).Ahead(3.5);
+        FlightPose opens = Across(layout.Line.Ahead(layout.Plan.FirstAt)).Ahead(3.5);
         GenMapUI.DrawText(new Vector2((float)opens.X, (float)opens.Z), layout.Kind.leavesLabel, layout.Refusal != null ? Refused : Pending);
     }
 }
@@ -232,7 +283,9 @@ public static class AttackRunView
         if (AttackRunWeapons.Find(flight, exampleWeapon) is not { } weapon) return null;
         FlightPose from = flight.Airborne ? flight.Pose : new FlightPose(v.DrawPos.x, v.DrawPos.z, v.FullRotation.AsAngle);
         exampleBuilt = Time.frameCount;
-        return example = RunLayout.Build(flight, weapon, from.Ahead(AttackRunFigures.ExampleAheadCells), flight.RunDense, from, judge: false);
+        // As if she were on her line this moment, with the lead-in still ahead.
+        double ahead = weapon.Kind.leadInCells - RunPlan.For(flight, weapon, flight.RunDense, null, weapon.Kind.longestCells).FirstAt;
+        return example = RunLayout.Build(flight, weapon, from.Ahead(ahead), flight.RunDense, from, judge: false);
     }
 
     public static void Update(Map map)
@@ -259,25 +312,6 @@ public static class AttackRunView
             if (flights[i].OnLaidDrop && flights[i].DropLayoutNow() is { } laid) AttackRunDrawing.Word(laid);
             if (flights[i].Run != null && flights[i].RunLayoutNow() is { } layout) AttackRunDrawing.Word(layout);
         }
-    }
-}
-
-/// <summary>Draws attack runs on the map being looked at. Holds nothing; with no aircraft in the air and no button hovered it costs two
-/// checks a frame.</summary>
-public sealed class MapComponent_PhobosAttackRuns : MapComponent
-{
-    public MapComponent_PhobosAttackRuns(Map map) : base(map)
-    {
-    }
-
-    public override void MapComponentUpdate()
-    {
-        if (map == Find.CurrentMap && !WorldRendererUtility.WorldRendered) AttackRunView.Update(map);
-    }
-
-    public override void MapComponentOnGUI()
-    {
-        if (map == Find.CurrentMap && !WorldRendererUtility.WorldRendered) AttackRunView.OnGUI(map);
     }
 }
 
@@ -332,10 +366,11 @@ public class PassTargeter : BaseTargeter
     // A press held down: where it began.
     bool pressing;
     Vector3 pressedAt;
-    Thing? target;
+    // What it is laid on, and how far a stick is stretched.
+    readonly RunAims aims = new();
     // The layout worked out for the label and the drawing, and what it was worked out for.
     PassLayout? layout;
-    (IntVec3 Cell, int Heading, Thing? Target, int Second, int Choices) layoutFor;
+    (IntVec3 Cell, int Heading, Thing? Target, int Targets, int Stretch, int Second, int Choices) layoutFor;
     // The cell and second the soonest way in was last worked out for.
     (IntVec3 Cell, int Second) soonestFor;
 
@@ -372,7 +407,8 @@ public class PassTargeter : BaseTargeter
         cell = IntVec3.Invalid;
         headingChosen = byKeys = pressing = false;
         soonestFor = default;
-        target = null;
+        aims.Targets.Clear();
+        aims.Stretch = 0;
         layout = null;
     }
 
@@ -405,18 +441,19 @@ public class PassTargeter : BaseTargeter
             {
                 heading = FlightPathRule.HeadingTo(drag.x, drag.z, heading);
                 headingChosen = true;
+                if (pass.Stretches) aims.Stretch = drag.MagnitudeHorizontal();
             }
         }
         if (!cell.IsValid) return null;
         if (!headingChosen && (cell, Time.frameCount / 60) != soonestFor)
         {
             soonestFor = (cell, Time.frameCount / 60);
-            heading = pass.SoonestHeading(cell);
+            heading = pass.SoonestHeading(cell, aims);
         }
-        var key = (cell, Mathf.RoundToInt((float)heading * 10f), target, Time.frameCount / 60, pass.Choices);
+        var key = (cell, Mathf.RoundToInt((float)heading * 10f), aims.Thing, aims.Targets.Count, Mathf.RoundToInt((float)aims.Stretch * 4f), Time.frameCount / 60, pass.Choices);
         if (layout != null && key == layoutFor) return layout;
         layoutFor = key;
-        return layout = pass.Lay(cell, heading, target);
+        return layout = pass.Lay(cell, heading, aims);
     }
 
     public override void ProcessInputEvents()
@@ -433,7 +470,14 @@ public class PassTargeter : BaseTargeter
             byKeys = false;
             pressedAt = UI.MouseMapPosition();
             cell = UI.MouseCell();
-            target = e.shift && pass.TakesTarget ? TargetAt(cell) : null;
+            if (pass.TargetsMost > 0) AddTarget(pass, cell);
+            else
+            {
+                aims.Targets.Clear();
+                if (e.shift && pass.TakesTarget && TargetAt(map, cell) is { } on) aims.Targets.Add(on);
+            }
+            // Shift on a run of several targets marks one and waits for the next.
+            if (pass.TargetsMost > 0 && e.shift) pressing = false;
             e.Use();
         }
         else if (e.type == EventType.MouseUp && e.button == 0 && pressing)
@@ -459,6 +503,8 @@ public class PassTargeter : BaseTargeter
                 case KeyCode.DownArrow: Move(IntVec3.South); break;
                 case KeyCode.LeftArrow: Move(IntVec3.West); break;
                 case KeyCode.RightArrow: Move(IntVec3.East); break;
+                case KeyCode.LeftBracket: Stretch(pass, -1); break;
+                case KeyCode.RightBracket: Stretch(pass, 1); break;
                 case KeyCode.Return:
                 case KeyCode.KeypadEnter:
                     Order(Current());
@@ -484,11 +530,36 @@ public class PassTargeter : BaseTargeter
         if (map != null && moved.InBounds(map)) cell = moved;
         byKeys = true;
         mouseAtKeys = UI.MouseCell();
-        target = null;
+        if (Lead() is { TargetsMost: 0 }) aims.Targets.Clear();
         Event.current.Use();
     }
 
-    Thing? TargetAt(IntVec3 at)
+    /// <summary>A key stretches a stick by a cell each way, or draws it in (AR2).</summary>
+    void Stretch(PlacedPass pass, double by)
+    {
+        if (!pass.Stretches || Current() is not { } now) return;
+        aims.Stretch = Math.Max(0.25, now.ReachEachWay + by);
+        SoundDefOf.DragSlider.PlayOneShotOnCamera();
+        Event.current.Use();
+    }
+
+    /// <summary>Marks what lies here as the next target, up to as many as the run takes.</summary>
+    void AddTarget(PlacedPass pass, IntVec3 at)
+    {
+        LocalTargetInfo marked = TargetAt(map, at) is { } thing ? new LocalTargetInfo(thing) : new LocalTargetInfo(at);
+        if (aims.Targets.Contains(marked)) return;
+        if (aims.Targets.Count >= pass.TargetsMost)
+        {
+            SoundDefOf.ClickReject.PlayOneShotOnCamera();
+            Messages.Message("PhobosAttackRun_RefuseTargets".Translate(pass.TargetsMost.Named("MOST")), MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        aims.Targets.Add(marked);
+        SoundDefOf.Tick_High.PlayOneShotOnCamera();
+    }
+
+    /// <summary>Who or what stands on a cell that a run may be laid on: a person or an animal first, else a building.</summary>
+    public static Thing? TargetAt(Map? map, IntVec3 at)
     {
         if (map == null || !at.InBounds(map)) return null;
         List<Thing> things = at.GetThingList(map);
@@ -520,7 +591,7 @@ public class PassTargeter : BaseTargeter
         VehiclePawn? ahead = null;
         for (int i = 0; i < order.Count; i++)
         {
-            if (order[i].Pass.Order(now, target, ahead)) ahead = order[i].Pass.Flight.Vehicle;
+            if (order[i].Pass.Order(now, aims, ahead)) ahead = order[i].Pass.Flight.Vehicle;
         }
         if (ahead != null) SoundDefOf.Tick_High.PlayOneShotOnCamera();
         StopTargeting();
@@ -536,6 +607,6 @@ public class PassTargeter : BaseTargeter
     {
         if (map == null || Find.CurrentMap != map || layout is not { } now || Lead() is not { } pass) return;
         pass.Word(now);
-        Widgets.MouseAttachedLabel(pass.Label(now, target, passes.Count));
+        Widgets.MouseAttachedLabel(pass.Label(now, aims, passes.Count));
     }
 }

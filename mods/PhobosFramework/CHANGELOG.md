@@ -4,6 +4,42 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.919.0] - 2026-12-28 - Draft
+
+Attack runs with things that are let go: slice ar-s2 (AR20 to AR25; docs/development/aircraft-attack-runs.md; test rows 3200 to 3209), on the owner's go of 28 Dec 2026. No aircraft
+carries them yet, so dev mode has test loads to fly with. The weapons' figures, the button pictures and the words are the agent's, for the owner to revise, and the picture of the
+unexploded bomblet stands in until the owner picks one. One setting is added: Some cluster bomblets fail to go off, off.
+
+### Added
+
+- **Aircraft can fly attack runs with rockets, bombs, fire bombs, cluster bombs, guided bombs and missiles.** No aircraft carries any yet. In dev mode, "Aircraft: fit a test
+  load..." hangs some on yours to try.
+- **Where each one lands is drawn before you order it**, and so is everything it reaches. Built roofs, mountain roofs, walls and shields count in the drawing as they do in the fall.
+- **Choose how much goes in one run**: one at a time, half of them or all, on the Runs: button. Drag along the line, or press the bracket keys, to spread a row of bombs out.
+- **Bombs guided by a light follow a target that walks away**, as long as smoke or fog does not hide it. Hold Shift to mark one target for each bomb.
+- **Bombs guided by satellite land where you marked**, in any weather. When the signal is cut they fall like plain ones.
+- **Anti-radar missiles go only for a thing that is transmitting.** Switch the radar off while one flies and it goes for another near it, or misses.
+- **Some cluster bomblets fail to go off**, a setting under Aircraft and sling loads. It is off unless you switch it on. Those left on the ground go off underfoot, and a builder
+  with Construction 5 can make them safe.
+
+### Changed
+
+- **The Runs: button shows only the choices your weapons use.**
+
+### For modders
+
+- PhobosAttackRunKindDef has six new kinds beside the gun line, and a store joins one with PhobosStoreExtension on its item: how it falls or flies, its burst, its bomblets and
+  its guidance. docs/vehicle-systems-modding.md has the fields.
+- What carries stores answers through one interface, IPhobosRunStores, so another aircraft's own racks can join the same runs. NavigationSignal says whether satellite navigation works on a map.
+
+### Save compatibility
+
+- Safe to update mid-game. Bombs in the air and a run being flown are saved. Going back to an older version drops both.
+
+### Compatibility and limits
+
+- With Combat Extended, bombs and rockets burst with the game's own explosions, where they were drawn, and are not turned into its shells.
+
 ## [0.918.0] - 2026-12-28 - Draft
 
 The flight gaps a jet falls through, and one engine run three ways: slice f35-s1 of the F-35B's design (docs/development/vehicle-f35b.md, JT1 to JT10; test rows 3220 to 3222),

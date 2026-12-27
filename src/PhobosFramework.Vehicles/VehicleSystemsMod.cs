@@ -120,6 +120,10 @@ public class VehicleSystemsSettings : ModSettings
     /// <summary>A flare that reaches dry ground may start a fire there (Framework 0.482.0; slice 12 of the 6 Dec 2026 round, ACM18; the owner's
     /// card of 6 Dec 2026: a setting, off by default). High risk: buildings and crops, at once and partly unseen. Live.</summary>
     public bool flaresStartFires;
+    /// <summary>A fixed share of a cluster bomb's bomblets does not go off and lies where it fell, a hazard to whoever steps on it (Framework 0.919.0;
+    /// AR23 of docs/development/aircraft-attack-runs.md; the owner's card ar-duds: a setting, off by default). High risk: our own people, long
+    /// after the raid. Live: a run keeps what it was ordered with.</summary>
+    public bool clusterDuds;
     /// <summary>An aircraft landing in poor visibility without its instruments, or with its flight controls shot about, may land hard and
     /// damage its landing gear (avionics A4; aircraft service-life upgrades, 21 Nov 2026). Moderate risk (agent's grade: damage to a part,
     /// never the crew, after the player's own choice to land), so on. Live.</summary>
@@ -458,6 +462,7 @@ public class VehicleSystemsSettings : ModSettings
         "blindFlightWarnOnly" => blindFlightWarnOnly,
         "altitudeHypoxia" => altitudeHypoxia,
         "flaresStartFires" => flaresStartFires,
+        "clusterDuds" => clusterDuds,
         "airDefenceSeesAircraft" => airDefenceSeesAircraft,
         "roughLandings" => roughLandings,
         "avionicsAim" => avionicsAim,
@@ -565,6 +570,7 @@ public class VehicleSystemsSettings : ModSettings
         Scribe_Values.Look(ref blindFlightWarnOnly, "PhobosVehicleSystems_BlindFlightWarnOnly", false);
         Scribe_Values.Look(ref altitudeHypoxia, "PhobosVehicleSystems_AltitudeHypoxia", false);
         Scribe_Values.Look(ref flaresStartFires, "PhobosVehicleSystems_FlaresStartFires", false);
+        Scribe_Values.Look(ref clusterDuds, "PhobosVehicleSystems_ClusterDuds", false);
         Scribe_Values.Look(ref roughLandings, "PhobosVehicleSystems_RoughLandings", true);
         Scribe_Values.Look(ref avionicsAim, "PhobosVehicleSystems_AvionicsAim", true);
         Scribe_Values.Look(ref vehicleCabins, "PhobosVehicleSystems_VehicleCabins", true);
@@ -1093,6 +1099,7 @@ public class VehicleSystemsMod : SettingsBookMod
         list.Check("PhobosVehicleSystems_SettingAltitudeHypoxia".Translate(), ref s.altitudeHypoxia, d.altitudeHypoxia, "PhobosVehicleSystems_SettingAltitudeHypoxiaDesc".Translate());
         // Framework 0.482.0 (ACM18): flares may start fires where they land, off until turned on.
         list.Check("PhobosVehicleSystems_SettingFlaresStartFires".Translate(), ref s.flaresStartFires, d.flaresStartFires, "PhobosVehicleSystems_SettingFlaresStartFiresDesc".Translate());
+        list.Check("PhobosVehicleSystems_SettingClusterDuds".Translate(), ref s.clusterDuds, d.clusterDuds, "PhobosVehicleSystems_SettingClusterDudsDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingRoughLandings".Translate(), ref s.roughLandings, d.roughLandings, "PhobosVehicleSystems_SettingRoughLandingsDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingAvionicsAim".Translate(), ref s.avionicsAim, d.avionicsAim, "PhobosVehicleSystems_SettingAvionicsAimDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingStockHelicopters".Translate(), ref s.stockHelicoptersFly, d.stockHelicoptersFly, "PhobosVehicleSystems_SettingStockHelicoptersDesc".Translate());

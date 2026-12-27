@@ -1878,8 +1878,8 @@ Visits happen only on the player's parked vehicles open to the colony (the vehic
 
 ## Attack runs
 
-An aircraft on our flight (`CompPhobosFlight`) can fly an attack run with any Vehicle Framework turret whose Def names a **run kind**: it
-then gets a **Run:** button, a placer with a preview, and flies the line. The design is in
+An aircraft on our flight (`CompPhobosFlight`) can fly an attack run with any Vehicle Framework turret, or any bomb, rocket or missile
+aboard it, whose Def names a **run kind**: it then gets a **Run:** button, a placer with a preview, and flies the line. The design is in
 [the attack runs record](development/aircraft-attack-runs.md). From `AttackRuns.xml`:
 
 ```xml
@@ -1927,7 +1927,50 @@ To give your own forward gun a run, add the extension to its `Vehicles.VehicleTu
 - **To have colonists fill your vehicle's guns straight from storage while it is parked**, add
   `<li Class="Phobos.VehicleSystems.CompProperties_PhobosGunLoading" />` to its comps. `leastShare` (0.1) is how much of a gun must be missing
   before anyone walks.
-- **The kinds so far are gun lines.** Rockets and bombs come with later versions, with their own figures on the same Def.
+
+### Bombs, rockets and missiles
+
+Seven kinds ship: `PhobosAttackRun_GunLine`, `_Rockets`, `_Bombs`, `_Incendiary`, `_Cluster`, `_Guided` and `_Seeker`. **No aircraft of ours carries
+the last six yet**; the dev action **Aircraft: fit a test load...** hangs one of each on any aircraft, from the Defs in `AttackRuns_Stores.xml`.
+Something an aircraft lets go of names its kind on its own ThingDef:
+
+```xml
+<modExtensions>
+  <li Class="Phobos.VehicleSystems.PhobosStoreExtension">
+    <kind>PhobosAttackRun_Bombs</kind>
+    <damageAmount>60</damageAmount>
+    <blastRadius>4.9</blastRadius>
+  </li>
+</modExtensions>
+```
+
+| Field of the store | What it does (default) |
+| --- | --- |
+| `damage`, `damageAmount`, `blastRadius` | Its burst (the game's bomb damage, 50, 3.9). A cluster bomb's is each bomblet's; a fire bomb's is the small burst it opens with. |
+| `stripCells`, `stripWidth`, `stripShortCells`, `frontCellsPerSecond`, `fireSize` | A fire bomb's strip on dry ground: length (**required**), width (5), how much lies short of the impact (2), the speed of its front (18) and the size each fire starts at (0.6). |
+| `bomblets`, `spreadAlong`, `spreadAcross`, `soundEvery` | A cluster bomb's bomblets (**required**), half the length and width of their oval (9, 5), and every how many of them is heard (5). |
+| `dudShare`, `dud` | The share that does not go off where the player allows it (0.05), and the building one lies as (class `Building_PhobosDud`). |
+| `guidance`, `reachCells`, `driftCellsPerSecond` | `Laser` or `Satellite`; how far it reaches from where it leaves (60); how fast it runs long once it is lost (3). |
+| `seeker`, `seekCells` | `Emitter`: it follows a radar or a jammer that transmits, and looks this far round for another (12). |
+| `trail`, `releaseSound`, `drawLength`, `drawWidth` | Smoke behind it, its sound as it leaves, and the size its own picture is drawn at in the air. |
+
+| More fields of the kind | What they do (default) |
+| --- | --- |
+| `shape` | `GunLine`, `Rockets`, `Bombs`, `Fire`, `Bomblets`, `Guided` or `Seeker`. |
+| `releaseCells`, `storeSpeed` | How far short of its place it leaves, and its speed under its own motor. **Left at 0, both follow from the fall**: the aircraft's speed and height, with no drag. |
+| `perRelease`, `keepLanes` | One at a time or a pair (1), and whether each keeps the lane of the place it hung in. |
+| `gapCells`, `leastGapCells`, `mostGapCells` | The gap along the line, and how far the player's drag may close or open it (4, 2, 16). |
+| `storesAPass`, `salvoes` | The most a pass lets go (24), and the choices offered: `One`, `Pair`, `Half`, `All`. |
+| `maxTargets`, `noseDegrees`, `secondsBetween` | For guided kinds: targets a run takes (1), how far off the nose one may lie (60) and the time between two leaving (1.5). |
+| `unitsLabel`, `goneLabel` | The words for what it fires and for one that has gone (`rounds`, `fired`). |
+
+- **What holds them is yours to write.** A comp on the vehicle implements `IPhobosRunStores`: what is aboard, the places each kind hangs and
+  how many are on each, why one cannot be let go, and `Release`, which takes one off. `TicksToReady` and `MakeReady` are for bay doors.
+  **Keep `StoresAboard` cheap**: it is read while the aircraft is selected. When a store has weight, change it in your own `Release`.
+- **What lights a target** for a laser-guided bomb is anything with `PhobosTargetLightExtension` (`reachCells`, 60): an aircraft's own Def, or a
+  weapon or a piece of clothing. Smoke, a roof and heavy weather break its line.
+- **To take the navigation signal away** over a map, register once at start-up: `NavigationSignal.RegisterLoss(map => ...)`.
+- **To be found by an anti-radar missile**, register what transmits with `EmitterList.Register`, with its use set to `Radar` or `Jams`.
 
 ## The shipped systems
 
