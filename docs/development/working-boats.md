@@ -1060,4 +1060,4 @@ the list is final.
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X33: a ship's devices by the marine band and MF; a crew's mail at sea.
 
-**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV40: a stack lost at sea pings, and salvage finds it.
+**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV40: a stack lost at sea pings, and salvage finds it. [The beacon's plan](altered-carbon-plans.md#the-stack-beacon-sv-s6) (28 Dec 2026): one distress beacon for every design, SV110. **Whichever slice comes first builds it.**

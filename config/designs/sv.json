@@ -105,11 +105,24 @@
   },
   {
    "id": "sv-s6",
-   "name": "The stack beacon, the pinger at sea, the pilot as the black box, and the last burst",
-   "state": "sketch",
+   "name": "The stack beacon: a left-behind stack becomes a place on the world, calls for thirty days, and is found by satellite and bearing and fetched; one distress beacon for every design; the pilot as the black box",
+   "state": "firm",
+   "after": [
+    "sv-s2"
+   ],
    "rows": [
-    "SV39-SV41",
-    "SV63"
+    "SV39",
+    "SV41",
+    "SV63",
+    "SV109-SV115",
+    "SV117"
+   ],
+   "touches": [
+    "src/PhobosFramework/Emitters/Emitters.cs",
+    "src/PhobosRadio/Services/DirectionFinding.cs",
+    "src/PhobosRadio/Space/",
+    "src/PhobosFramework.Vehicles/Sling/SlingWreck.cs",
+    "record: docs/development/autonomous-aircraft.md"
    ]
   },
   {
@@ -233,7 +246,23 @@
    "name": "Done to the colony: raiders who come for its stacks and ransom them, and an ally's embassy sleeve as their eyes",
    "state": "sketch",
    "rows": [
-    "SV83"
+    "SV83",
+    "SV118"
+   ]
+  },
+  {
+   "id": "sv-s22",
+   "name": "The pinger: a stack lost at sea calls under water, for the working boat's sounder and the submarine's ears",
+   "state": "sketch",
+   "after": [
+    "sv-s6"
+   ],
+   "waits": [
+    "the working boats' search under water (docs/development/working-boats.md)"
+   ],
+   "rows": [
+    "SV40",
+    "SV116"
    ]
   }
  ]

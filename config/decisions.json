@@ -247,6 +247,108 @@
    "slices": [
     "sv-s4"
    ]
+  },
+  {
+   "id": "sv6-one-kind",
+   "question": "No distress beacon exists in our mods yet, though the aircraft, life raft and submarine designs each name one. Should the stack beacon be built as the one kind they all share?",
+   "options": [
+    {
+     "id": "shared",
+     "label": "One kind for all",
+     "detail": "A little more work now. Aircraft, rafts and the submarine's buoy then only light it"
+    },
+    {
+     "id": "stacks",
+     "label": "For stacks only",
+     "detail": "Smaller now, and rebuilt when the first aircraft needs one"
+    }
+   ],
+   "lean": "shared",
+   "why": "Three designs already want it, and a second kind would be a rule kept in two places",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s6"
+   ]
+  },
+  {
+   "id": "sv6-whose",
+   "question": "When a map closes with stacks left on it, whose are kept as a place you can go back to?",
+   "options": [
+    {
+     "id": "own",
+     "label": "Your own people's",
+     "detail": "Colonists, slaves and anyone who was yours. Everybody else's are gone, as today"
+    },
+    {
+     "id": "and-friends",
+     "label": "Yours, and your allies' people",
+     "detail": "A fallen ally found is a favour owed. More marks on the map"
+    },
+    {
+     "id": "all",
+     "label": "Everyone's",
+     "detail": "Raiders too. After a big battle that could be dozens of marks"
+    }
+   ],
+   "lean": "own",
+   "why": "It keeps the map quiet and each mark a person you know; it can be widened later without harm to a save",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s6"
+   ]
+  },
+  {
+   "id": "sv6-who-hears",
+   "question": "Which of your satellites should be able to hear a distress beacon?",
+   "options": [
+    {
+     "id": "any",
+     "label": "Any with a working radio",
+     "detail": "Real satellites of many kinds carry a small search receiver as a guest"
+    },
+    {
+     "id": "payload",
+     "label": "Only one launched with a search receiver",
+     "detail": "A choice at launch, with its own cost and weight"
+    }
+   ],
+   "lean": "any",
+   "why": "A first satellite then does something for people who never send a message by it",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s6"
+   ]
+  },
+  {
+   "id": "sv-go-s6",
+   "question": "Altered Carbon 2, slice sv-s6: a stack left behind far away becomes a place on the map, calls for 30 days, and can be found and fetched. Build it, after sv-s2?",
+   "options": [
+    {
+     "id": "go",
+     "label": "Go, build it",
+     "detail": "Today such a person is simply gone"
+    },
+    {
+     "id": "later",
+     "label": "Not yet",
+     "detail": "Bring every stack home by hand, as now"
+    },
+    {
+     "id": "change",
+     "label": "Change the plan first",
+     "detail": "Say what in a note"
+    }
+   ],
+   "lean": "go",
+   "why": "The most ours of all the ideas, it only ever saves people, and three other designs get their beacon",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s6"
+   ]
   }
  ]
 }

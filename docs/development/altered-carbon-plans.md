@@ -1,6 +1,6 @@
 # Altered Carbon 2: the plans for the owner's picks (28 Dec 2026)
 
-**Status (28 Dec 2026):** nothing here is built. Planned, each waiting for its cards and the owner's go: `sv-s2`, `sv-s3`, `sv-s4`. The ideas and the
+**Status (28 Dec 2026):** nothing here is built. Planned, each waiting for its cards and the owner's go: `sv-s2`, `sv-s3`, `sv-s4`, `sv-s6`. The ideas and the
 owner's answers are in [Altered Carbon 2 tie-ins](altered-carbon-tie-ins.md) (SV1 to SV83); the list is `config/designs/sv.json`.
 
 **The owner's go** [O], card `sv-first-steps`, 27 Dec 2026: "All six picks, each planned". **It is a go to plan, not to build.**
@@ -17,6 +17,7 @@ anybody resleeved, copied or cast yet, so what is said of play is the code's wor
 | `sv-s2` | [Who is this person](#who-is-this-person-sv-s2) | SV84 to SV93, with SV23 and SV37 | Nothing. **First: four others stand on it** | `sv2-kept-letters`, `sv2-new-hands`, `sv-go-s2` | None |
 | `sv-s3` | [Life support through a power cut](#life-support-through-a-power-cut-sv-s3) | SV94 to SV100, with SV25, SV36 and SV45 | Nothing | `sv3-which`, `sv3-bay`, `sv-go-s3` | None |
 | `sv-s4` | [A cast on our links](#a-cast-on-our-links-sv-s4) | SV101 to SV108, with SV1 to SV3 and SV12 | `sv-s2` | `sv4-grades`, `sv4-default`, `sv-go-s4` | "Casts may use radio links", **on** |
+| `sv-s6` | [The stack beacon](#the-stack-beacon-sv-s6) | SV109 to SV115 and SV117, with SV39, SV41 and SV63 | `sv-s2` | `sv6-one-kind`, `sv6-whose`, `sv6-who-hears`, `sv-go-s6` | None |
 
 - **Whatever needs their mod loads only with it**, looks their names up, and switches itself off with one log line when one has moved. The
   few parts every player would get say so. Nothing of theirs is copied: their licence allows patches and forbids copies.
@@ -255,3 +256,71 @@ hop needs a data relay; the same three hops apply here. It asks nothing new of
 | Embassy sleeves and the specialist on call (SV48, SV49) | A town's end already counts as an end of a way |
 | Who is this person (`sv-s2`) | **Goes first**, so the caster's hours and callsign count in the far body |
 | **A next game** | The three grades and the hour are a rule with no RimWorld in it: a speed and a delay in, a grade out |
+
+## The stack beacon (`sv-s6`)
+
+**In one line:** a stack left behind far from home is no longer simply gone. It lies at a place on the world map and calls in short bursts;
+a satellite says roughly where, a direction finder says exactly, and somebody goes to fetch it.
+
+### What the plan found [C]
+
+- **A beacon alone would find nothing.** Today a stack left on a map that closes, or with nobody to pick it up, **stops existing** [A: from how the game closes a map, not seen in play]. So the
+  first half of this slice is making a left-behind stack a place on the world. The beacon is how it is found.
+- **No distress beacon exists in our code to share.** SV39 said to use "the beacons those records already name". Three designs name one and
+  none has built it: aircraft (UA14), life rafts (WB11) and the submarine's buoy (LS17). The satellite kit's "beacon" is only its
+  example for modders. **So the kind is built here once, for all of them** (card `sv6-one-kind`).
+- **Direction finding is built** (vehicles, aircraft and masts), but **it skips anything of the player's own** and, over the world, hears only radar
+  sites. It learns to hear a distress beacon.
+- **Two ways to fetch something from the world exist**: the crashed flight's site, with a map, and a dropped vehicle's wreck, which a
+  caravan recovers without one. A stack weighs nothing and needs no map, so it follows the second.
+
+### Would a stack's own power reach a satellite?
+
+A real beacon sends 5 W for half a second about every 50 seconds at 406 MHz [S: ITU-R M.633, NOAA SARSAT]. A stack has far less; say
+**0.1 W** [A]. The sum [A: my arithmetic, not a source's]: over 2,000 km to a low satellite the path loses about 151 dB, so about -131 dBm
+arrives, some 8 dB over the noise in the 1.6 kHz such a burst needs. **It gets through, with little to spare.** On the ground the same burst is
+heard a few tiles away, so the direction finder must come near.
+
+### The rows
+
+| # | Row | What it is | Cost | Risk |
+| --- | --- | --- | --- | --- |
+| SV109 | **A left-behind stack is a place** | When a map closes, a caravan is wiped out or a vehicle is lost with one of the colony's people's stacks in it, the stack is kept at that world tile, in its body or loose. Card `sv6-whose` | One look when a map closes or a party is lost | **Lowers one**: a person now lost for ever |
+| SV110 | **The distress beacon, one kind for all** | A beacon has a place, an owner, a power, a time between bursts and an end. It sits on the list of emitters like a radio or a radar | Nothing with none lit; otherwise a look an hour each | None |
+| SV111 | **Thirty days of bursts** | A stack's beacon calls for 30 days [A], then falls silent. **The stack still lies there**: a party that comes to that tile finds it all the same | None | A clock the player sees |
+| SV112 | **A satellite hears it** | Any satellite of the colony's with a working radio, on its next pass overhead: honest orbits, no dice. A letter says who, and roughly where: that tile and those round it. Card `sv6-who-hears` | One sum a pass, only while a beacon is lit | None |
+| SV113 | **Bearings close in** | Two bearings from a direction-finding set, a mast's array or an aircraft fix the tile | As the sets that are on | None |
+| SV114 | **Somebody goes** | A caravan at the tile takes an hour to dig it out [A], with no map. An aircraft that can land may do the same | One order | As any journey |
+| SV115 | **The pilot is the black box** (SV41) | A vehicle or aircraft lost off the map leaves its people's stacks in its wreck, by the same rule. **"Recover the stack" becomes one of search and rescue's jobs** | None of its own | Lowers one |
+| SV116 | **The pinger** (SV40), later | At sea the burst is a ping under water for 90 days [unverified]. The working boat's sounder and the submarine's ears find it | With those boats | Lowers one |
+| SV117 | **The last burst** (SV63) | A stack's first burst carries its last minute, so the letter says what killed them: only what the game really recorded | One line | None |
+| SV118 | **Others can hear it too** | Anyone with a direction finder could. Nobody comes for it unless "Others deal as you do" is on, which starts off | With SV83 | High, there |
+
+### The screens, against the seven lines
+
+The world map shows a named mark with a shape of its own: a ring for "somewhere here", a point for "here". The panel names the person, the
+days of beacon left, the last pass and the next, each with its unit, and ends with one sentence: "Fly a direction finder within 5 tiles
+to find the exact place." In each display mode it has one name. No new keys. With no beacon lit there is no screen to be empty.
+
+### The four questions, risk and setting
+
+- **Lets** the player go and get somebody back. **Stops** nothing. **Changes** a far death into a journey, and makes a first satellite worth
+  its launch for people who never talk by one. **Noticed by** satellites, direction finders, the person's friends while they wait
+  (they are "kept", SV88), and one day by thieves.
+- **Risk: none added** [A]: today's outcome is the worst one. **No setting** [A].
+- **Honest data, not dice:** the tile is where they fell, the pass is the satellite's own, and what killed them is what did.
+- **A repeater does nothing for a beacon**: it is found, not talked to. Nothing new is asked of
+  [radio advice and repeaters](radio-advice-and-relays.md#relays).
+
+### Checked against what comes later
+
+| What | How this fits |
+| --- | --- |
+| Search and rescue (UA14), the F-35B's pilot (`f35-s9`), forced landings (`ar-s4`) | They light the same beacon, at a real one's 5 W. None waits for this, and **whichever is built first builds SV110** |
+| The life raft (WB11) and the submarine's buoy (`sub-ls-s3`, LS17) | The same kind, on the sea |
+| The submarine's wreck (`sub-ls-s4`, LS29) | Her stacks stay in her wreck, which is already a place. They are not taken out of it by SV109 |
+| Backup (`sv-s7`) | A stack found after its person was restored is a second of them: card `sv7-two` |
+| Raiders with stacks (SV80) | "Whose" can be widened later without a new save shape |
+| A person sent by courier (SV16) | A lost courier is a lost vehicle: SV115 |
+| **Removing their mod, or ours, from a save** | A place holding their stack goes with their mod, as every stack does. Without ours the place goes and its stack with it: the uninstall page says to fetch them first |
+| **A next game** | The beacon and the two-step finding know nothing of RimWorld or stacks |
