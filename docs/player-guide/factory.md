@@ -30,7 +30,7 @@ its output hopper is full.
   colonists fill them, **or switch on its Bring missing materials button** ([below](#bring-missing-materials)), which starts off.
   A bill reads "Missing inputs" until fed.
 - **Tick the ingredient in the hopper's storage filter.**
-- **Machines wait when their output hopper is full**, instead of destroying the batch: **run a belt out of every output hopper.**
+- **Machines wait when their output hopper is full**: **run a belt out of every output hopper.**
 - **With Dubs Bad Hygiene, the conveyor oven's wet bills need water**: a pipe touching the oven, reaching a water tower. Turn it off
   under Options, Mod settings, D'thorga Factory Additions.
 
@@ -126,7 +126,7 @@ the same way. **It starts off on every machine**, including those you have alrea
 ## Machines and their output
 
 - **A full output hopper makes the machine wait** and say "Output factory hopper too full". **Run a belt out of each output hopper.**
-  A different item sitting in it blocks it too.
+  It fills the stack to the last item and keeps the rest. A different item sitting in it blocks it too.
 - The "max N units" in the too-full message is the bill's limit in Vanilla Expanded's wording, not what the hopper holds.
 - **Bills with no output limit drop a batch beside the machine** when it doesn't fit (VFE's stock neutroamine bill, Kimoju's drill and
   neutroamine bills).
@@ -162,8 +162,8 @@ A factory machine that makes by itself what these benches make:
    7,000 work (the machining bay: 440 steel, 18 components, 5 advanced components). **It looks exactly like the automated machining
    bay**: select it to tell them apart.
 3. **Put deep factory hoppers on its input cells.** Many spacer items need four to six ingredients and the bay has three input cells.
-4. **Run a belt out of the output hopper.** Bionics, weapons and armour leave one at a time: the bay waits while an identical item
-   is still in the output hopper ("Output factory hopper too full (max 1 units)").
+4. **Run a belt out of the output hopper.** Bionics, weapons and armour leave one at a time: the bay waits while anything
+   is still in an ordinary output hopper ("Output factory hopper too full (max 1 units)").
 
 - **Everything else is the machining bay's**: size, three input cells behind and beside it, output in front, power, heat,
   overclocking, piped chemfuel.

@@ -23,8 +23,8 @@ is this way is in the [decision log](../decisions/factory.md) and the [records](
   switch is on (off on every machine to start with): then haulers carry it what its current bill lacks. Otherwise feed each
   ingredient by belt, or raise the input hoppers' priority, and tick the ingredient in the hopper's filter. This is VFE Factory's
   design; we change only what is named below.
-- **Machines wait at a full output hopper** instead of destroying the finished batch. A machine that used to eat its inputs
-  silently may now stand idle: run a belt out of every output hopper.
+- **Machines wait at a full output hopper**, and say so. A machine with nowhere to put its goods stands idle: run a belt out of
+  every output hopper. (Until its build of 12 Dec 2026 Pipe System lost what did not fit; since then it keeps count itself.)
 - **A corpse gives its meat once.** Oversized batches are placed in parts until all is out, so the old endless meat is gone.
 - **The belt switch starts off on ordinary storage and on for hoppers.** Only a belt pointing straight away from switched-on
   storage takes from it, and only what its storage filter allows.
@@ -70,19 +70,31 @@ warning, if it is gone.
 
 ### The output guard and batches in parts
 
-VFE Factory's machines finish a batch through Pipe System's `Process.TrySpawnAtCell`, which in some cases merged the batch into a
-stack that could not hold it, and the surplus vanished. Our prefix (`TrySpawnAtCellPatch`) asks `OutputGuard.NextStep` first:
+VFE Factory's machines finish a batch through Pipe System's `Process.TrySpawnAtCell`. Until Pipe System's build of 12 Dec 2026 it lost
+or repeated what did not fit. It now keeps the part it could not place (`unplacedResultCount`, saved with the process), puts down only
+that at the next try, and offers only that to a pipe network, so **since 0.23.2 the guard does only what Pipe System does not**. Our prefix
+(`TrySpawnAtCellPatch`) asks `OutputGuard.NextStep` first:
 
 | Step | When | What happens |
 | --- | --- | --- |
-| Pipe System places | The bill is not hopper-only, its output is made from stuff, the cell is not walkable, or the batch fits | Pipe System's own code runs |
-| Wait | The batch would lose items, or a deep hopper cell has no room for it | The machine says "too full" and tries again next tick |
-| Place in parts | Over one stack (a corpse's meat), or a deep hopper cell with room | The game's direct placement puts out what fits; the rest is remembered |
+| Pipe System places | Everything else: an ordinary hopper with any room, a bill that is not hopper-only, a thing made from stuff | Pipe System's own code runs, and fills a stack to the last item |
+| Wait | The cell has no room for even one of the thing | Nothing is touched. The game would put a thing that never stacks into a full cell and throw out what was there, and a full stack would take on the ingredients of a batch it takes nothing of |
+| Fill the hopper | A deep hopper cell with room, or a batch this step began | The game's direct placement puts out what fits in every place; the rest goes into Pipe System's count |
+
+A postfix says "too full" whenever some of a batch still waits: Pipe System says it only for a stack above the bill's limit, which
+mostly equals the stack limit. The words go when the batch ends (a postfix on `Process.ResetProcess`), as Pipe System takes them back
+only on a merge.
 
 Random result workers (VFE Factory's drill and fish farm) are asked inside a saved and restored random state, so their answer here
-matches the one Pipe System gets next. A batch placed in parts is remembered on the process until it is all out (`BatchInParts`),
-and a finished placement clears its ingredients through Pipe System's own step on a stand-in item. Bionics, weapons and armour
-leave one at a time. A deep hopper on an output cell fills all four of its places (canned soup to 300).
+matches the one Pipe System gets next. **How much is still to come is one number, Pipe System's**, whoever placed the last part, so a
+batch comes out once even when a pipe network takes the rest. `BatchInParts` keeps only **which thing** a batch in a deep hopper is,
+since Pipe System asks the bill again at each try and a drill's answer is random. A save from before 0.23.2 that holds our own count
+(`PhobosFactory_BatchLeftCount`) hands it over on load, in place of Pipe System's and never added to it, and the log says so. A
+finished placement clears its ingredients through Pipe System's own step on a stand-in item. A deep hopper on an output cell fills
+all four of its places (canned soup to 300).
+
+**Pipe System's build of 12 Dec 2026 or newer is needed**: without its count the log warns, the guard stands aside, and a deep hopper
+takes one stack. **Known limit, Pipe System's:** in an ordinary hopper a drill's batch keeps its count while its kind is drawn again.
 
 ### Bill repair and bills set aside
 
@@ -230,8 +242,8 @@ flowchart TB
   PROC -->|"Tick prefix (DBH)"| WATER["FactoryWater: draw litres<br/>or skip the tick"]
   PROC -->|"TrySpawnAtCell prefix"| OG["OutputGuard.NextStep"]
   OG --> PS["Pipe System places"]
-  OG --> WAIT["Wait: too full"]
-  OG --> PARTS["Place in parts<br/>(BatchInParts, saved)"]
+  OG --> WAIT["Wait: no room at all"]
+  OG --> PARTS["Fill a deep hopper<br/>(the rest in Pipe System's count)"]
 ```
 
 **Per tick**: every belt's tick prefix reads two fields in the common case. Every 10 ticks a belt with room and switched-on
@@ -263,8 +275,8 @@ Under `src/PhobosFactory/` unless named.
 | `Comps/CompBeltAccess.cs`, `Services/BeltAccess.cs`, `Services/BeltAccessSetup.cs` | The switch, the belt rules, adding it to every storage Def |
 | `Patches/PeriodicCacheCheckPatch.cs`, `TryPullFromDirPatch.cs`, `InputFactoryHopperDetectedPatch.cs` | The three belt patches |
 | `Patches/ConveyorTickPatch.cs`, `Services/StuckBelts.cs` | Waking stuck belts |
-| `Patches/TrySpawnAtCellPatch.cs`, `Services/OutputGuard.cs`, `Services/BatchInParts.cs` | The output guard, `OutputStep`, the rest of a batch |
-| `Patches/BatchInPartsPatches.cs` | Saving and resetting a batch in parts; noting a missing recipe while loading |
+| `Patches/TrySpawnAtCellPatch.cs`, `Services/OutputGuard.cs`, `Services/BatchInParts.cs` | The output guard, and which thing a batch part-way out is |
+| `Patches/BatchInPartsPatches.cs` | Saving and forgetting that, taking back "too full" at a batch's end; noting a missing recipe while loading |
 | `Patches/BillRepairPatches.cs`, `Services/BillRepair.cs` | The six bill-repair patches, `SetAsideBill`, the messages |
 | `Patches/DefGeneratorPatch.cs`, `Services/BenchBillGenerator.cs` | Generated bills and the switches at start-up |
 | `Patches/ProcessesOptionsPatch.cs`, `Services/BillAvailability.cs` | Hiding generated bills until their recipe is available |
@@ -321,7 +333,8 @@ setting.
 | --- | --- | --- |
 | `PhobosFactory_BeltsMayTake` | Each storage building's switch | Only when it differs from where it started |
 | `PhobosFactory_HandLoad` | Each factory machine's Bring missing materials switch | Only while on |
-| `PhobosFactory_BatchLeftThing`, `PhobosFactory_BatchLeftCount` | A Pipe System process | Only while a batch is part-way out |
+| `PhobosFactory_BatchLeftThing` | A Pipe System process | Only while a batch is part-way into a deep hopper |
+| `PhobosFactory_BatchLeftCount` | A Pipe System process | Never since 0.23.2: read once from an older save and handed to Pipe System's `unplacedResultCount` |
 | `PhobosSetAsideBills` (recipe, repeat mode, target count, quality choices) | A machine's process stack | Only while it holds set-aside bills |
 | `PhobosFactory_WaterBatchLitres`, `PhobosFactory_WaterBatchRiskLitres` | The conveyor oven (with Dubs Bad Hygiene) | Always on such ovens |
 
@@ -329,7 +342,7 @@ Saves also name our bills (`PhobosFactory_...` process Defs and generated `<temp
 poisoned with cause 101.
 
 **Removal**: take our bills off every machine and let running batches finish; deconstruct deep hoppers and fabrication bays (items
-on a hopper stay). Switch states and batches part-way out are dropped; bills set aside are lost; pipes laid under ovens stay as
+on a hopper stay). Switch states are dropped; Pipe System puts out the rest of a batch part-way out by itself; bills set aside are lost; pipes laid under ovens stay as
 ordinary hidden pipe; poisoned food names its cause as a number. Links with The Dead Man's Switch simply unlink. **A bill left on
 a machine** loads with no recipe; with this mod gone nothing sets it aside, so it would throw as 0.12.1 found such bills do
 (inferred from the code, not tested in game; the README expects the game to drop it).
@@ -383,7 +396,7 @@ None of these is a test in game, bar the rows marked passed.
 - **Rule tests** (`tests/PhobosFactory.Rules.Tests`): `BeltRuleTests`, `OutputRuleTests`, `WaterRuleTests`.
 - **Python**: `tests/test_check_factory_patches.py` (for `scripts/check-factory-patches.py`).
 - **Seen-in-play notes**: `factory.deep-hopper-output-stacks` and others, tied to rows by `config/test-evidence.json`.
-- **In game** ([the test list](../in-game-test-pass.md)): **passed** 194; **waiting** P3, 25, 97, 169, 2707, 2708. Rows 82, 87 and 88 (pipes
+- **In game** ([the test list](../in-game-test-pass.md)): **passed** 194; **waiting** P3, 25, 97, 169, 2707, 2708, 3155 to 3157. Rows 82, 87 and 88 (pipes
   under the ovens) belong to the Framework's pipes beneath.
 
 ## Why it is this way

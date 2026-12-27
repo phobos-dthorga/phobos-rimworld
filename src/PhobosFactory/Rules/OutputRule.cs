@@ -2,24 +2,37 @@ using System;
 
 namespace Phobos.Factory.Rules;
 
+/// <summary>What should happen to a finished batch at its output cell.</summary>
+public enum OutputStep
+{
+    /// <summary>Pipe System's own output step does it.</summary>
+    PipeSystemPlaces,
+
+    /// <summary>There is no room for any of it, so the machine waits and nothing is touched.</summary>
+    Wait,
+
+    /// <summary>It goes into every place the cell has, through our own step.</summary>
+    FillHopper,
+}
+
 /// <summary>
-/// When a finished factory batch may join a stack already in the output cell. Pipe System adds the batch to
-/// a matching stack whenever that stack holds no more than the bill's output limit (maxOutputCount), and
-/// whatever doesn't fit is never placed. The game counts two identical items as stackable even when their
-/// stack limit is 1, and most of VFE Factory's limits equal the stack limit, so a full stack swallows every
-/// later batch. Read from Pipe System's Process.TrySpawnAtCell and the game's Thing.CanStackWith,
-/// 29 Oct 2026. No game types: this file is compiled into the unit tests too.
+/// What is ours in how a factory batch comes out: filling a deep hopper, leaving a full one alone, and the output limits of the bills
+/// we make or raise. Pipe System itself keeps count of what it could not place since its build of 12 Dec 2026, so the rules that kept
+/// it from losing or repeating a batch are gone (0.23.2). No game types: this file is compiled into the unit tests too.
 /// </summary>
 public static class OutputRule
 {
-    /// <summary>Whether a whole batch fits on a stack already in the output cell.</summary>
-    public static bool BatchFits(int stackCount, int batch, int stackLimit) => stackCount + batch <= stackLimit;
-
     /// <summary>
-    /// Whether one batch is more than one stack. A mincer's batch is the corpse's meat (140 per unit of body size
-    /// in the game's Defs), so a human's 140 and a grizzly's 301 are both above meat's stack limit of 75.
+    /// Who puts a batch down. <paramref name="room"/> is how many more of the thing the cell can take, on its stacks and in its free places;
+    /// <paramref name="begunByUs"/> is whether part of this batch went through our step already, which then finishes it wherever it goes, as
+    /// only we know which thing it is. A thing made of a material is Pipe System's to make.
     /// </summary>
-    public static bool IsOversized(int batch, int stackLimit) => batch > stackLimit;
+    public static OutputStep NextStep(int room, bool begunByUs, bool madeFromMaterial, int maxItemsInCell)
+    {
+        if (room <= 0) return OutputStep.Wait;
+        if (begunByUs) return OutputStep.FillHopper;
+        return !madeFromMaterial && FillsWholeCell(maxItemsInCell) ? OutputStep.FillHopper : OutputStep.PipeSystemPlaces;
+    }
 
     /// <summary>
     /// Whether an output cell holds several stacks (a deep factory hopper holds four), so a batch that doesn't fit on the stack
@@ -28,6 +41,12 @@ public static class OutputRule
     /// 18 Nov 2026). The item's stack limit is unchanged everywhere; only the cell's room is used.
     /// </summary>
     public static bool FillsWholeCell(int maxItemsInCell) => maxItemsInCell > 1;
+
+    /// <summary>
+    /// What is still to come of a batch in a save from before 0.23.2, when we kept that count ourselves: ours where we held one, else Pipe
+    /// System's. Never the sum: both count the same batch, and Pipe System's is the older, as its step did not run while we held one.
+    /// </summary>
+    public static int CarriedOver(int pipeSystems, int ours) => ours > 0 ? ours : pipeSystems;
 
     /// <summary>
     /// The output limit for a generated bill: the wanted one, but never above the item's stack limit, so

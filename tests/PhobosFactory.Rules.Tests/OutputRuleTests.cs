@@ -5,33 +5,51 @@ namespace Phobos.Factory.Rules.Tests;
 
 public class OutputRuleTests
 {
-    [Fact]
-    public void AnIdenticalGunLeavesNoRoomForTheNext() =>
-        Assert.False(OutputRule.BatchFits(stackCount: 1, batch: 1, stackLimit: 1));
+    private const int DeepHopper = 4; // Places on its one cell; VFE Factory's own hopper and bare floor have one.
 
-    [Fact]
-    public void AFullStackTakesNoBatch()
+    [Theory]
+    [InlineData(1)]
+    [InlineData(DeepHopper)]
+    public void AHopperWithNoRoomIsLeftAlone(int places)
     {
-        // VFE's refinery: 25 chemfuel per batch, limit 150 = the stack limit, so Pipe System never waits.
-        Assert.False(OutputRule.BatchFits(stackCount: 150, batch: 25, stackLimit: 150));
-        Assert.False(OutputRule.BatchFits(stackCount: 126, batch: 25, stackLimit: 150));
-        Assert.True(OutputRule.BatchFits(stackCount: 125, batch: 25, stackLimit: 150));
+        // The game puts a gun into a full cell all the same, and throws out what was there.
+        Assert.Equal(OutputStep.Wait, OutputRule.NextStep(room: 0, begunByUs: false, madeFromMaterial: false, places));
+        Assert.Equal(OutputStep.Wait, OutputRule.NextStep(room: 0, begunByUs: false, madeFromMaterial: true, places));
+        Assert.Equal(OutputStep.Wait, OutputRule.NextStep(room: 0, begunByUs: true, madeFromMaterial: false, places));
     }
 
-    [Theory]
-    [InlineData(301, 75, true)] // A grizzly's meat: one more than a four-stack deep hopper can hold.
-    [InlineData(140, 75, true)] // A human's meat.
-    [InlineData(76, 75, true)]
-    [InlineData(75, 75, false)]
-    [InlineData(23, 75, false)]
-    public void ABatchAboveOneStackIsOversized(int batch, int stackLimit, bool oversized) =>
-        Assert.Equal(oversized, OutputRule.IsOversized(batch, stackLimit));
+    [Fact]
+    public void AnOrdinaryHopperIsPipeSystems()
+    {
+        Assert.Equal(OutputStep.PipeSystemPlaces, OutputRule.NextStep(room: 75, begunByUs: false, madeFromMaterial: false, 1));
+        // One place left for a whole batch is still Pipe System's: it fills the stack and keeps count of the rest.
+        Assert.Equal(OutputStep.PipeSystemPlaces, OutputRule.NextStep(room: 1, begunByUs: false, madeFromMaterial: false, 1));
+    }
+
+    [Fact]
+    public void ADeepHopperIsOurs()
+    {
+        Assert.Equal(OutputStep.FillHopper, OutputRule.NextStep(room: 1, begunByUs: false, madeFromMaterial: false, DeepHopper));
+        Assert.Equal(OutputStep.PipeSystemPlaces, OutputRule.NextStep(room: 4, begunByUs: false, madeFromMaterial: true, DeepHopper));
+    }
+
+    [Fact]
+    public void ABatchWeBeganIsOursToFinishInAnyHopper() =>
+        Assert.Equal(OutputStep.FillHopper, OutputRule.NextStep(room: 10, begunByUs: true, madeFromMaterial: false, 1));
 
     [Theory]
-    [InlineData(4, true)] // The deep factory hopper.
-    [InlineData(1, false)] // VFE Factory's own hopper, and bare floor.
+    [InlineData(DeepHopper, true)]
+    [InlineData(1, false)]
     public void OnlyACellHoldingSeveralStacksTakesANewStack(int maxItemsInCell, bool fills) =>
         Assert.Equal(fills, OutputRule.FillsWholeCell(maxItemsInCell));
+
+    [Theory]
+    [InlineData(0, 65, 65)] // A human's meat, 75 of 140 out: Pipe System gets the rest, not the whole batch again.
+    [InlineData(140, 65, 65)] // Its own count from before our step took over is never added.
+    [InlineData(65, 0, 65)] // None of ours: Pipe System's stands.
+    [InlineData(0, 0, 0)]
+    public void ABatchPartWayOutAtTheUpdateComesOutOnce(int pipeSystems, int ours, int left) =>
+        Assert.Equal(left, OutputRule.CarriedOver(pipeSystems, ours));
 
     [Fact]
     public void AGeneratedBillWaitsAtANumberTheItemCanReach()
@@ -54,11 +72,9 @@ public class OutputRuleTests
         Assert.Equal(limit, OutputRule.MachiningLimit(vfeLimit, stackLimit, batch));
 
     [Fact]
-    public void ARaisedMachiningLimitNeverOverfillsTheStack()
+    public void ARaisedMachiningLimitFillsTheStackExactly()
     {
         // Pipe System merges while the stack holds no more than the limit, so the fullest stack is the limit plus one batch.
-        float limit = OutputRule.MachiningLimit(1f, stackLimit: 10, batch: 1);
-        Assert.True(OutputRule.BatchFits((int)limit, batch: 1, stackLimit: 10));
-        Assert.False(OutputRule.BatchFits((int)limit + 1, batch: 1, stackLimit: 10));
+        Assert.Equal(10f, OutputRule.MachiningLimit(1f, stackLimit: 10, batch: 1) + 1);
     }
 }

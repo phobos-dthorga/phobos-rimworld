@@ -181,7 +181,7 @@ Every HarmonyPatch attribute was read.
 | `Process.InputFactoryHopperDetected` | postfix | `Patches/InputFactoryHopperDetectedPatch.cs` |
 | `Process.ResetProcess` | postfix | `Patches/BatchInPartsPatches.cs`, `Patches/BillRepairPatches.cs` |
 | `Process.Tick` | prefix | `Patches/BillRepairPatches.cs` |
-| `Process.TrySpawnAtCell` | prefix | `Patches/TrySpawnAtCellPatch.cs` |
+| `Process.TrySpawnAtCell` | prefix, postfix | `Patches/TrySpawnAtCellPatch.cs` |
 | `ProcessStack.ExposeData` | postfix | `Patches/BillRepairPatches.cs` |
 
 </details>

@@ -9,7 +9,7 @@ and new bills, from neutroamine out of human meat to other mods' drug lab recipe
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.23.1, built 24 December 2026 for House D'thorga. **Seen working in game:** the human-meat bill (owner, 28 October 2026),
+Version 0.23.2, built 27 December 2026 for House D'thorga. **Seen working in game:** the human-meat bill (owner, 28 October 2026),
 the drug lab bills appearing on their machines (29 October 2026), belts taking from switched-on storage only when they point away
 from it (29 and 30 October 2026), a bill with no recipe taken off a machine (10 November 2026), and a deep hopper taking four
 stacks of output. Two of these passed only in part.
@@ -31,8 +31,9 @@ stacks of output. Two of these passed only in part.
 - **Bring missing materials never starts a bill set to repeat forever**: such a bill waits until its hoppers hold some of every
   material, as VFE Factory has it, and haulers then top it up. Haulers never take from a hopper or storage on any machine's
   input cell.
-- **Machines wait at a full output hopper** instead of destroying the batch, so they may sit idle where they used to lose items
-  silently: **run a belt out of every output hopper.**
+- **Machines wait at a full output hopper**, and say so: **run a belt out of every output hopper.**
+- **Needs Vanilla Expanded Framework's build of 12 December 2026 or newer**, which Steam gives you by itself. With an older one a deep
+  hopper takes only one stack of a machine's goods, and the log says so.
 - **The "Belts may take from here" switch starts off on storage** (including what you have already built) **and on for hoppers.**
   Only a belt pointing straight away from switched-on storage takes from it, and only what the storage's filter allows. **A belt
   touching the corpse fridge empties it** unless the fridge's switch is off.
@@ -58,8 +59,8 @@ How to use each part, with its tables, is in the player guide's [Factory chapter
 - **Belts that take from any storage**: a switch on every storage building, from any mod (shelves, pallets, Rimefeller's unloading
   bays, Adaptive Storage buildings), and on factory hoppers, corpse fridges, chemfuel taps and the bottle tap. Stuck empty belts
   start again by themselves.
-- **The output guard**: every factory machine waits at a full output hopper instead of losing its batch, and a batch bigger than
-  one stack comes out in parts.
+- **The output guard**: a machine's goods fill every place of a deep hopper, a full output hopper keeps what it holds, and the
+  machine says it is waiting.
 - **Bring missing materials**: a switch on every factory machine (VFE Factory's, ours and any other mod's that take from
   hoppers), off to start with. On, haulers carry the machine what its current bill still needs and its hoppers don't hold,
   several at once on a big machine.

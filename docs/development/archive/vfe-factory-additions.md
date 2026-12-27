@@ -5,6 +5,8 @@ Additions). The owner's intent (28 Oct 2026): a series of modifications to Vanil
 Factory, starting with human meat as a neutroamine feedstock. Dated record; the mod's README and changelog
 carry current behaviour.
 
+**The output guard was cut back on 27 Dec 2026** (0.23.2), as Pipe System's build of 12 Dec 2026 fixed both faults below: what it does now is on [Factory Additions](../systems/factory.md#the-output-guard-and-batches-in-parts).
+
 **Moved out on 17 Nov 2026**, each kept as written: the belt and hopper sections (29 Oct to 2 Nov 2026) to [VFE Factory conveyors](vfe-factory-conveyors.md).
 
 ## How a factory bill works (code read, not tested in game)

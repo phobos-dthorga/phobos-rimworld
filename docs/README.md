@@ -34,7 +34,7 @@ Every mod is RimWorld 1.7 only. These numbers are kept in step with each mod's A
 | **D'thorga Framework** | 0.905.0 | [README](../mods/PhobosFramework/README.md) |
 | **D'thorga Vehicles** | 0.176.1 | [README](../mods/PhobosVehicles/README.md) |
 | **D'thorga Medical** | 0.56.1 | [README](../mods/PhobosMedical/README.md) |
-| **D'thorga Factory Additions** | 0.23.1 | [README](../mods/PhobosFactoryAdditions/README.md) |
+| **D'thorga Factory Additions** | 0.23.2 | [README](../mods/PhobosFactoryAdditions/README.md) |
 | **D'thorga Patches** | 0.67.1 | [README](../mods/PhobosPatches/README.md) |
 | **D'thorga Farming** | 0.23.0 | [README](../mods/PhobosFarming/README.md) |
 | **D'thorga Chemistry** | 0.27.0 | [README](../mods/PhobosChemistry/README.md) |

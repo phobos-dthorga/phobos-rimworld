@@ -125,6 +125,8 @@ apart from this mod is here.
 | 17 Nov | No hopper feeding ordinary workbenches | agent choice | The game has no hook | [uh], Argued against |
 | 17 Nov | Crushed stone (UH16) researched, then parked | agent default | Nothing in the game asks for it | [uh], Crushed stone (UH16): research, 17 Nov 2026 |
 | 17 Nov | README slimmed; how to play moved to the player guide | owner | "Slim them" | [fa], Moved from the README (17 Nov 2026) |
+| 27 Dec | The guard cut to deep hoppers, full hoppers and saying "too full"; fits-first waiting dropped | agent choice | Pipe System keeps count since 12 Dec | [tp], row 24 |
+| 27 Dec | One count for a batch: Pipe System's; only the thing's name is ours | agent choice | A pipe network took the whole batch again | [tp], row 24 |
 
 [fa]: ../archive/vfe-factory-additions.md
 [fc]: ../archive/vfe-factory-conveyors.md

@@ -5,6 +5,33 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.23.2] - 2026-12-27 - Draft
+
+Vanilla Expanded Framework fixed the lost and repeated batches in its build of 12 Dec 2026, so the output guard is cut back to what that build does not do (row 24 of docs/development/temporary-patches.md; read in its code on 27 Dec 2026). The words are agent-authored. No setting is added, removed or given a new default.
+
+### Changed
+
+- **Machines fill an ordinary output hopper to the last item.** They used to stop while a whole batch would not fit; now what fits goes
+  in, and the rest follows as the hopper makes room.
+- **A machine whose output hopper is blocked by something else says it is too full.** It used to stand still without a word.
+
+### Fixed
+
+- **A full output hopper keeps what it holds.** A finished weapon or other thing that never stacks was put in all the same, and what
+  was there was thrown out beside it, onto a belt if one was near.
+- **The rest of a big batch can't come out twice.** If a pipe network took over while a batch was part-way into a hopper, it was given
+  the whole batch again.
+
+### Dependencies
+
+- Needs Vanilla Expanded Framework's build of 12 December 2026 or newer, which Steam installs by itself. With an older one, a deep hopper
+  takes only one stack of a machine's goods, and the log says so.
+
+### Save compatibility
+
+- Safe to update mid-game. A batch part-way out in your save carries on from where it was and comes out once. Going back to an older
+  version while a batch is part-way out can make that one batch again.
+
 ## [0.23.1] - 2026-12-24 - Draft
 
 One more thing is noted by itself, for testing (slice ta-s6.1; docs/development/accepting-tests.md; the owner's go of 24 Dec 2026). The words are agent-authored. No setting is added, removed or given a new default, and nothing plays differently.
