@@ -31,6 +31,24 @@ More Injuries and Medical Surgery Expanded 2 were not re-checked for this regist
   Harrier's, Hind's and Mongoose's new builds left their rearm code unchanged, so **row 6 stays**. Pipe System's `RegisterConnector` now
   skips a destroyed pipe network, which none of rows 8-11 depends on.
 
+- **Re-checked against the updates kept on 27 Dec 2026**, from the assembly archive's builds:
+  - **Row 5's fault is fixed in RimPacts**, from the build kept on 9 Dec 2026: it patches `LaunchProtocol.GetArrivalOptions` from a plain
+    class now, so our patch finds nothing to do. **One thing goes with it**: the setting that lets a fixed-wing sortie fly over a battle
+    not yet joined works through that patch, so with RimPacts on it no longer has any effect, though the load line still says it is on.
+    Move the setting to RimPacts' new method, then take the rest out. RimPacts is off in the owner's list.
+  - **Rows 18 and 31 stay**: Combat Extended 17.8.0.0 changed both methods, but added no EMP or extinguish step, and nothing that clears a
+    stuck reload mark.
+  - **Row 6 is half fixed for the Hind and the Mongoose**, from their build of 21 Dec 2026: a different kind arriving no longer throws out
+    what is loaded, but with no kind chosen a colonist still fetches any kind. The jets' copies have neither, so the row stays.
+  - **Row 24's fault is fixed in Pipe System**, from its build of 12 Dec 2026: `TrySpawnAtCell` keeps the part of a batch it could not place
+    (`unplacedResultCount`, saved with the game) and puts down only that next time. Our guard still acts first. Read against the new code, the
+    two do not clash: ours hands a batch over only when it fits. It can be cut back to what is ours alone, filling a deep hopper's free
+    places, with care for a save holding a batch our own memory (`BatchInParts`) is part-way through.
+  - **Rows 8 and 11 stay**: Pipe System's build of 12 Dec 2026 changed both methods, only to keep a count of results it could not place.
+  - **Rows 7, 16, 17 and 32 stay**: their methods are unchanged since 18 Nov 2026. Row 33 has one kept build so far.
+  - **Rows 5, 7, 16, 17, 32 and 33 had not been compared by the update check until this day**: `config/temporary-patches.json` spelled their
+    mods' names otherwise than the archive does, and the check then said "only one build kept".
+
 - **InterRim Ballistic Missile has been handed on** (22 Dec 2026): an unofficial 1.7 fork, made with the original author's permission,
   is maintained ([the review](mods-without-1.7-2026-12-22.md)). Rows 7, 16 and 32 were written for the original. **The fork
   has the same three faults** (its `IRBM.dll` changes no method body), so they stay. **The owner moved to the fork the same day**, and rows 7, 16, 32
@@ -45,7 +63,7 @@ More Injuries and Medical Surgery Expanded 2 were not re-checked for this regist
 | 2 | Patches 0.16.6, `VehicleFires` | Vehicle Framework: attached fires are left behind on leaving a map, and only the first is ever put out | `VehiclePawn.DeSpawn` puts fires out and a vehicle keeps one | No | Drafted. [Steps](archive/vehicle-framework-fires.md) |
 | 3 | Patches, `VisitMapStaysOpen` | Visit Settlements: its downing postfix calls `DeinitializeMap` directly, skipping every rule that keeps a map open | That path goes through the game's map removal rules | Partly: off if its code has changed | Drafted, [Visit Settlements patches](archive/visit-settlements-patches.md) |
 | 4 | Patches, `SettlementEventsGuard` | Visit Settlements: the food sum reads the food need of pawns that do not eat, and throws every tick | The sum skips pawns with no food need | Partly: off if its code has changed | Drafted, [Visit Settlements patches](archive/visit-settlements-patches.md) |
-| 5 | Patches, `RimPactsArrivalFilter` | RimPacts: a postfix in a generic class on `LaunchProtocol.GetArrivalOptions`, which breaks when the next mod patches that method | RimPacts patches it from a non-generic class | No | Drafted, [RimPacts patches](archive/rimpacts-patches.md) |
+| 5 | Patches, `RimPactsArrivalFilter` | RimPacts: a postfix in a generic class on `LaunchProtocol.GetArrivalOptions`, which breaks when the next mod patches that method | RimPacts patches it from a non-generic class. **It does since its build of 9 Dec 2026**: ready to come out once the sortie setting is moved (above) | Yes, in effect: it finds no generic postfix to replace | No longer needed; was drafted, [RimPacts patches](archive/rimpacts-patches.md) |
 | 6 | Patches, `RearmOneKind` | Harrier, Hind and Mongoose, Close Air Support's A-10 and Su-25 on the Harrier's framework (Patches 0.29.0), and the EA-6B Prowler on the same (Patches 0.33.0) (one author's shared rearm code; since 26 Nov 2026 each jet mod carries its own copy, the same code, each patched, Patches 0.45.1): with no kind chosen, a colonist fetches any kind, and a different kind arriving throws the load out again | Rearming holds one kind per magazine | Partly: per aircraft, if its code is found | None found |
 | 7 | Patches, `Patch_ApplyStrategicDamage_Spread`, `MarkBlast` | InterRim Ballistic Missile: the strategic pass runs over a whole map in one frame | The mod paces it. The fork's `IRBM.dll` (read 22 Dec 2026) does not | No; a setting turns it off | **Held**: the cause was revised, see [missile patches](archive/missile-patches.md) |
 | 8 | Factory Additions, `BillRepair` and its tick and reset patches | Pipe System: a bill's ingredient owners are built once and never compared with the recipe again | A saved bill is rebuilt when its recipe changes | No | None yet: no draft written. The fault is in [bills that outlive their recipe](archive/vfe-factory-conveyors.md#bills-that-outlive-their-recipe-7-nov-2026) |
