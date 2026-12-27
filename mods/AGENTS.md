@@ -46,7 +46,10 @@ for word; the root's rules apply here too.
   **An upload freezes the page's pictures at the tag `<Mod>-v<version>`** (kit 1.243; the owner's card of 14 Dec 2026, a tag per
   upload from now on): preparing writes the sent page with its pictures at the tag and refuses a picture not committed as it is on
   disk, so **commit pictures before preparing**; the upload makes and pushes the tag, never moves one, and the page budget is held
-  to the page as sent (kit 1.243.1). **The upload then commits and pushes its own record** (the catalogue's `commitRecords`; the
+  to the page as sent (kit 1.243.1). **A page or picture changed after its version went up needs no new version** (kit 1.344.0; the
+  owner's card of 27 Dec 2026, "Teach the kit page-only uploads"): commit and push it, and `show` says "Page alone: ready". The owner
+  sends it with **Send the page alone** in D'thorga Companion; changed pictures stand at `<Mod>-v<version>-page2`, counting up. **So
+  never raise a mod's version only for its Workshop page.** **The upload then commits and pushes its own record** (the catalogue's `commitRecords`; the
   owner, 15 Dec 2026; kit 1.257.0), by name, through the commit guard. The guard lets a commit of the catalogue alone through
   when its change is upload records and nothing else (kit 1.301.0, the owner's choice of 22 Dec 2026; before it, the guard refused
   every record from 15 to 22 Dec). A session commits `config/workshop-publishing.json` by hand only when the upload's lines say
