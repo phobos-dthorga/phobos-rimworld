@@ -964,6 +964,62 @@
    "slices": [
     "f35-s5"
    ]
+  },
+  {
+   "id": "f35-jam-bands",
+   "question": "Which enemy radars can the F-35B's own radar jam?",
+   "options": [
+    {
+     "id": "near-own",
+     "label": "Short- and medium-range missiles",
+     "detail": "As built. A radar can send only near its own frequency, and those two work near hers. Long-range missiles and radar stations work on other frequencies, so she has to stay unseen by them or have them bombed first."
+    },
+    {
+     "id": "long-too",
+     "label": "Long-range missiles as well",
+     "detail": "She could open the way past every missile site. Radar stations would still see her and warn them. It stretches the truth: the real long-range radars work well outside what hers can send."
+    },
+    {
+     "id": "all",
+     "label": "Every enemy radar",
+     "detail": "One jet could blind any site, radar stations too. The simplest to explain, the least real, and it leaves little for the Prowler to do better."
+    }
+   ],
+   "lean": "near-own",
+   "why": "It is how the real jet works, and it leaves long-range missiles as the thing you plan round.",
+   "from": "docs/development/vehicle-f35b-signature-sensors.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "f35-s6"
+   ]
+  },
+  {
+   "id": "f35-prowler-jams",
+   "question": "Should the Prowler jam enemy radars over the world map too, as the F-35B now can?",
+   "options": [
+    {
+     "id": "several",
+     "label": "Yes, any radar and several at once",
+     "detail": "The Prowler was built for this work: its pods cover every radar's frequency, all round. It would open the way for a whole flight, and would be heard from very far off. It needs its own slice."
+    },
+    {
+     "id": "one",
+     "label": "Yes, one radar at a time",
+     "detail": "The same button and rules as the F-35B, but on every frequency. Quicker to build."
+    },
+    {
+     "id": "map-only",
+     "label": "No, only over a map as now",
+     "detail": "The Prowler keeps its jamming field over a battle, and only the F-35B jams sites on the way."
+    }
+   ],
+   "lean": "several",
+   "why": "An aircraft made to jam should be better at it than a fighter that can also do it, and the rules it needs are now there.",
+   "from": "docs/development/vehicle-f35b-signature-sensors.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "f35-s6"
+   ]
   }
  ]
 }

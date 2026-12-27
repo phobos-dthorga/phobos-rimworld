@@ -575,6 +575,6 @@ python scripts/vehicle-bindings.py
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X42: devices are links like any other under jamming.
 
-**Linked from [the F-35B's signature and sensors](vehicle-f35b-signature-sensors.md)** (23 Dec 2026, design only): JS17 to JS19: her radar jams on the aircraft jamming that exists; every emitter of hers is declared, so EW4's and EW10's listeners hear her; EW13's missile is flown by attack runs' AR25.
+**Linked from [the F-35B's signature and sensors](vehicle-f35b-signature-sensors.md)** (designed 23 Dec 2026, built 28 Dec 2026, Framework 0.943.0): JS17 to JS19: her radar jams one other radar at a time (`AimedJamming`); every emitter of hers but her voice radio is declared, so EW4's and EW10's listeners hear her; EW13's missile is flown by attack runs' AR25.
 
 **Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV4 and SV5: a cast is a link under jamming and an emitter that can be found; an unsealed one can be read.

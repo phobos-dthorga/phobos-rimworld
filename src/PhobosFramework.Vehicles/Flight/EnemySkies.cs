@@ -117,7 +117,12 @@ public static class EnemySkies
             // Slice 11 of the 6 Dec 2026 round (RMV9): a faction that heard the aircraft's radar lately is warned of it too.
             bool warned = skies.Warned(site.Faction, stretch, share) || skies.HeardLately(site.Faction, vehicle);
             double reach = site.Def.missileTiles * (warned ? 1.0 : SkyRule.UnwarnedReach);
-            if (tiles > reach || !SkySight.Sees(site.Tile, site.Def.radarTiles, stretch.TileAt(share), tiles, stretch.Traveller)) continue;
+            if (tiles > reach) continue;
+            if (!SkySight.Sees(site.Tile, site.Def.radarTiles, stretch.TileAt(share), tiles, stretch.Traveller))
+            {
+                AimedJamming.Hid(vehicle, site, stretch.TileAt(share), tiles, stretch.Traveller);
+                continue;
+            }
             if (stretch.Traveller.AnswersEveryone && tiles > SkyRule.SeesTiles(site.Def.radarTiles, stretch.Traveller.Metres, stretch.Traveller.SquareMetres)
                 && Seen.Wants("aircraft.transponder-found", vehicle))
                 Seen.Note("aircraft.transponder-found", vehicle, site.Says + ", " + tiles.ToString("0.0") + " tiles off");
@@ -182,8 +187,8 @@ public static class EnemySkies
 
     // ---- Identification before firing (RD35, Framework 0.691.0) ----
 
-    /// <summary>Whether the aircraft is jamming: its radar-deceiving pod, or its radio jammer (the radio's to say).</summary>
-    static bool Jamming(VehiclePawn vehicle) => EcmPod.Works(vehicle) || GuardChallenge.RadioJamming(vehicle);
+    /// <summary>Whether the aircraft is jamming: its radar-deceiving pod, its own radar turned on another (JS17), or its radio jammer (the radio's to say).</summary>
+    static bool Jamming(VehiclePawn vehicle) => EcmPod.Works(vehicle) || AimedJamming.Sends(vehicle) || GuardChallenge.RadioJamming(vehicle);
 
     /// <summary>Whether it carries a turret (agent's default: any turret counts, smoke dischargers too, as a site sees a mount and not what is in it).</summary>
     static bool Armed(VehiclePawn vehicle) => vehicle.CompVehicleTurrets?.Turrets is { Count: > 0 };

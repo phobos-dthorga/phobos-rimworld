@@ -48,6 +48,9 @@ WHAT = {
     'WideLink': "the switch of the wide data link (JS14), one small steel jet at the top with three muted sky blue arcs spreading under it",
     'HelmetDisplay': "the switch of the helmet display (JS16), a pilot's steel helmet from the front with a wide dark visor, on it a muted sky blue "
                      "horizon and a small ring",
+    'RadarJam': "the button that turns an aircraft's radar on another to jam it (JS17), a small steel jet low on the left and a steel radar dish high on "
+                "the right, with a jagged amber line running from one into the other",
+    'RadarJamStop': "the button that ends it, the same with a muted red bar across the line",
 }
 
 
@@ -206,9 +209,42 @@ def helmet_display():
     return big
 
 
+def dish(d, x, y, size):
+    """A radar dish on its foot, opening down to the left."""
+    s = shapes.SCALE
+    shapes.pipe(d, [(x + size * 0.35, y + size * 0.1), (x + size * 0.75, y + size * 1.25)], STEEL, width=9)
+    bowl = [(x + size * math.cos(math.radians(a)), y + size * math.sin(math.radians(a))) for a in range(-55, 126, 6)]
+    scaled = [(px * s, py * s) for px, py in bowl]
+    r = shapes.OUTLINE_PX * s
+    d.line(scaled + scaled[:2], fill=shapes.OUTLINE, width=2 * r, joint='curve')
+    for px, py in scaled:
+        d.ellipse((px - r, py - r, px + r, py + r), fill=shapes.OUTLINE)
+    d.polygon(scaled, fill=shapes.shade(STEEL, 0))
+    d.line([scaled[0], scaled[-1]], fill=shapes.shade(STEEL, -40), width=5 * s)
+
+
+def radar_jam_parts(d):
+    dish(d, 84, 36, 26)
+    jet(d, 28, 98, 24)
+    shapes.pipe(d, [(40, 76), (52, 74), (50, 60), (64, 58), (62, 46), (76, 44)], FUEL, width=8)
+
+
+def radar_jam():
+    big, d = shapes.canvas()
+    radar_jam_parts(d)
+    return big
+
+
+def radar_jam_stop():
+    big, d = shapes.canvas()
+    radar_jam_parts(d)
+    shapes.pipe(d, [(30, 40), (92, 94)], STOP, width=13)
+    return big
+
+
 ICONS = {'DumpFuel': dump, 'DumpFuelStop': dump_stop, 'HeatWarning': heat_warning, 'Listening': listening, 'CameraSwitch': camera_switch,
          'CameraKeep': camera_keep, 'CameraFree': camera_free, 'CameraPictures': camera_pictures, 'NarrowLink': narrow_link, 'WideLink': wide_link,
-         'HelmetDisplay': helmet_display}
+         'HelmetDisplay': helmet_display, 'RadarJam': radar_jam, 'RadarJamStop': radar_jam_stop}
 
 
 def main(argv=None) -> int:

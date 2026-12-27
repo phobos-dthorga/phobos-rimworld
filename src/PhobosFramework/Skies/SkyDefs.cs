@@ -20,6 +20,8 @@ public class PhobosSkySiteDef : Def
     public Phobos.Framework.Rules.SeekerKind seeker = Phobos.Framework.Rules.SeekerKind.Radar;
     /// <summary>How far its own radar sees, before the horizon.</summary>
     public float radarTiles;
+    /// <summary>The frequency its radar works on, in MHz (Framework 0.943.0; JS17): what an aircraft that jams it must be able to send on. Missiles' radars work about 9,400.</summary>
+    public float radarMegahertz = 9400f;
     /// <summary>How far it warns the missiles of its own side, which reach further and hit better for it; 0 for none.</summary>
     public float warnsTiles;
     /// <summary>The chance that it brings down what passes straight over it, when warned.</summary>
@@ -57,6 +59,7 @@ public class PhobosSkySiteDef : Def
         foreach (string error in base.ConfigErrors()) yield return error;
         if (missileTiles <= 0f && warnsTiles <= 0f) yield return "it does nothing: it has no missiles and warns nobody";
         if (missileTiles > 0f && (radarTiles <= 0f || hitChance <= 0f)) yield return "its missiles need radarTiles and hitChance";
+        if (radarMegahertz <= 0f) yield return "radarMegahertz must be above 0";
         if (Station && (worldObject == null || sitePart == null)) yield return "a station needs a worldObject and a sitePart";
         if (!Station && (townSizes.Count == 0 || townChance <= 0f)) yield return "it is found nowhere: neither at towns (townSizes, townChance) nor on its own (townsForOne)";
     }

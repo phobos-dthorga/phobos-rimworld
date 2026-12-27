@@ -140,7 +140,7 @@ nothing for it. It happens only where the player has turned it on. The types are
 | Use | What it does |
 | --- | --- |
 | `flightMetres`, `flightSquareMetres` on a `PhobosDispatchDef` | How high it flies (1,000) and how large a radar sees it (10 m², a helicopter). Low or small is hit less |
-| `PhobosSkySiteDef` | **A kind of air defence, with no code**: `missileTiles`, `radarTiles`, `hitChance`, the tech levels, and either `townSizes` with `townChance`, or `townsForOne` for stations on their own. `warnsTiles` helps its side's missiles |
+| `PhobosSkySiteDef` | **A kind of air defence, with no code**: `missileTiles`, `radarTiles`, `hitChance`, the tech levels, and either `townSizes` with `townChance`, or `townsForOne` for stations on their own. `radarMegahertz` (9,400) says which aircraft can jam its radar. `warnsTiles` helps its side's missiles |
 | `PhobosSkyDangerDef` with a `SkyDanger` worker | A danger of your own (a storm, a blockade, a dragon): `Along(way)` gives a `SkyThreat` for each that the way passes, with its chance. `way.TilesFrom(tile, out share)` is how near it passes |
 | `Skies.Along(way, share)`, `Skies.Chance`, `Skies.Fly`, `Skies.Round` | For a flight of yours: what threatens it, the chance, flying it once, and the safest way round |
 | `SkyThreat.Fires` | What is seen of a danger of yours when it is what brought a flight down |

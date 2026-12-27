@@ -725,6 +725,9 @@ public class VehicleSystemsMod : SettingsBookMod
         // Before the load line, which counts them (Framework 0.125.0, UH12).
         // Slice 8 of the 6 Dec 2026 round (GAT7): our own ground jammers join the one list of emitters (slice 9, GAT5).
         Phobos.Framework.Emitters.EmitterList.Register(JamFields.GroundJammers);
+        // Framework 0.943.0 (JS17 and JS19): an aircraft's radar turned on another, and a transponder that answers everyone, are emitters too.
+        AimedJamming.Register();
+        Transponder.Register();
         // Framework 0.817.0 (PE5): a hull's rooms find their watch bill, so the core's watch knows whose posts they are.
         HerWatch.Register();
         // Framework 0.495.0 (FDP8, slice 28 of the 6 Dec 2026 round): a vehicle's weather mast is the map's barometer while it stands there.

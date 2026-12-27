@@ -43,11 +43,29 @@ public static class SkySight
 
     public static void Register(Sum sum) => fuller = sum;
 
+    /// <summary>
+    /// How far somebody's jamming stands over the own noise of a site's radar, in dB, while it looks at something over <paramref name="at"/>; 0 for none
+    /// (Framework 0.943.0; docs/development/vehicle-f35b-signature-sensors.md, JS17).
+    /// </summary>
+    public delegate double Noise(PlanetTile site, PlanetTile at);
+
+    static Noise? noise;
+
+    /// <summary>A mod whose aircraft jam a site's radar says here how much, and every look of that site's is shortened by it.</summary>
+    public static void RegisterNoise(Noise jamming) => noise = jamming;
+
+    /// <summary>How far a site's radar sees through what jams it now, in tiles. An answering transponder is heard on a band of its own, so jamming the radar's does not hide who answers.</summary>
+    static double Through(PlanetTile site, double radarTiles, PlanetTile at, SkyTraveller traveller) =>
+        noise == null || traveller.AnswersEveryone ? radarTiles : radarTiles * RadarJamRule.SeesShare(noise(site, at));
+
     /// <summary>A way for the player's own receivers at home to hear a radar that transmits at a place and reaches so many tiles, which is one way to come to know of it.</summary>
     public static void RegisterHearing(Func<PlanetTile, double, bool> hearing) => hears = hearing;
 
-    public static bool Sees(PlanetTile site, double radarTiles, PlanetTile at, double tiles, SkyTraveller traveller) =>
-        tiles <= SkyRule.SeesTiles(radarTiles, traveller.Metres, traveller.SeenSquareMetres) && (fuller?.Invoke(site, radarTiles, at, tiles, traveller) ?? true);
+    public static bool Sees(PlanetTile site, double radarTiles, PlanetTile at, double tiles, SkyTraveller traveller)
+    {
+        radarTiles = Through(site, radarTiles, at, traveller);
+        return tiles <= SkyRule.SeesTiles(radarTiles, traveller.Metres, traveller.SeenSquareMetres) && (fuller?.Invoke(site, radarTiles, at, tiles, traveller) ?? true);
+    }
 
     /// <summary>Whether the player's own radars at home pick this one up.</summary>
     internal static bool Hears(SkySite site) => hears?.Invoke(site.Tile, Math.Max(site.Def.radarTiles, site.Def.warnsTiles)) == true;

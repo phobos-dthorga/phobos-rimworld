@@ -4,6 +4,8 @@
     The other factions' air defences (Framework 0.458.0; docs/development/faction-dispatches.md, FD24; the owner's cards of 5 Dec 2026). A PhobosSkySiteDef is a kind of them; another mod adds one with a Def.
     Reaches are world tiles of about 30 km, against something the size of a helicopter at the height it flies. They stand for the real classes: 40 km for the early Hawk and 45 km for the S-75, about 100 km for
     the medium systems of today, and 150 km and more for the long-range ones. Every chance is authored.
+    radarMegahertz (Framework 0.943.0) is what an aircraft that jams radars must be able to send on: about 9,400 for most missiles' radars, less for the long-range ones (the Patriot's works between
+    4,000 and 8,000) and far less for a radar that only watches. The bands are the real classes'; each figure in them is authored.
   -->
   <Phobos.Framework.Skies.PhobosSkySiteDef>
     <defName>PhobosSky_ShortRange</defName>
@@ -39,6 +41,7 @@
     <description>A city's batteries. They reach what flies past far off.</description>
     <missileTiles>5</missileTiles>
     <radarTiles>9</radarTiles>
+    <radarMegahertz>5500</radarMegahertz>
     <hitChance>0.45</hitChance>
     <townSizes>
       <li>City</li>
@@ -52,6 +55,7 @@
     <description>A radar on high ground, away from any town. It warns its side's missiles of what comes.</description>
     <warnsTiles>10</warnsTiles>
     <radarTiles>10</radarTiles>
+    <radarMegahertz>1300</radarMegahertz>
     <townsForOne>8</townsForOne>
     <factionShare>0.6</factionShare>
     <mostForFaction>3</mostForFaction>

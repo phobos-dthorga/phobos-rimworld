@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- An aircraft's own radar turned on another to jam it (Framework 0.943.0; slice f35-s6, JS17). WHAT is a site ("Iron Pact's medium-range missiles at Harrow") or a vehicle's radar. -->
+  <PhobosRadarJam_Label>Jam a radar</PhobosRadarJam_Label>
+  <PhobosRadarJam_Desc>Turn {VEHICLE}'s own radar on one enemy radar and drown it in noise. That radar then sees everybody much later, {VEHICLE} and any other aircraft you send past it.
+
+It works on radars near {VEHICLE}'s own frequency, where its radar looks, one at a time. Meanwhile {VEHICLE}'s radar finds nothing, and enemy stations hear it from far off.</PhobosRadarJam_Desc>
+  <PhobosRadarJam_StopLabel>Stop jamming</PhobosRadarJam_StopLabel>
+  <PhobosRadarJam_StopDesc>Stop the noise and let {VEHICLE}'s radar search again.</PhobosRadarJam_StopDesc>
+  <PhobosRadarJam_VehiclesRadar>{VEHICLE}'s radar</PhobosRadarJam_VehiclesRadar>
+  <PhobosRadarJam_NoneKnown>You know of no enemy radar. A radar station or a town's missiles show once your people or your receivers find them.</PhobosRadarJam_NoneKnown>
+  <!-- One line of the menu: DOES is one of the next two, WHY one of the reasons below. -->
+  <PhobosRadarJam_Can>{WHAT}: {DOES}</PhobosRadarJam_Can>
+  <PhobosRadarJam_Cannot>{WHAT}: {WHY}</PhobosRadarJam_Cannot>
+  <PhobosRadarJam_DoesSite>{KM} km away. It sees a transport from {THEN} km instead of {NOW}.</PhobosRadarJam_DoesSite>
+  <PhobosRadarJam_DoesVehicle>its radar helps its aim only within {CELLS} cells.</PhobosRadarJam_DoesVehicle>
+  <PhobosRadarJam_WhyNotOpen>{VEHICLE} is told to be quiet</PhobosRadarJam_WhyNotOpen>
+  <PhobosRadarJam_WhyRadarOut>{VEHICLE}'s radar is off or damaged</PhobosRadarJam_WhyRadarOut>
+  <PhobosRadarJam_WhyOutOfBand>it works on {MHZ} MHz, and {VEHICLE} can jam only from {LOWEST} to {HIGHEST}</PhobosRadarJam_WhyOutOfBand>
+  <PhobosRadarJam_WhyBehindHorizon>it is {KM} km away, beyond the horizon at {HORIZON} km</PhobosRadarJam_WhyBehindHorizon>
+  <PhobosRadarJam_WhyBehindGround>high ground is in the way</PhobosRadarJam_WhyBehindGround>
+  <PhobosRadarJam_WhyNotAhead>it is not ahead of {VEHICLE}, whose radar looks {DEGREES} degrees wide</PhobosRadarJam_WhyNotAhead>
+  <PhobosRadarJam_WhyGone>it is no longer there</PhobosRadarJam_WhyGone>
+  <PhobosRadarJam_Started>{VEHICLE} is jamming {WHAT}. Its own radar finds nothing meanwhile, and enemy stations can hear it {HEARD} km away.</PhobosRadarJam_Started>
+  <PhobosRadarJam_Ended>{VEHICLE} has stopped jamming {WHAT}: {WHY}.</PhobosRadarJam_Ended>
+  <PhobosRadarJam_EndedGone>{VEHICLE} has stopped jamming: what it jammed is no longer there.</PhobosRadarJam_EndedGone>
+  <PhobosRadarJam_Line>{VEHICLE}'s radar is jamming {WHAT}, and finds nothing itself.</PhobosRadarJam_Line>
+</LanguageData>

@@ -88,6 +88,8 @@ On, as airliners fly: it answers every radar that asks. Towns and stations that 
 
 Turn it on for a flight through neutral skies, and off again over enemy ground.</PhobosTransponder_ButtonDesc>
   <PhobosTransponder_SetEveryone>The {VEHICLE}'s transponder now answers every radar that asks.</PhobosTransponder_SetEveryone>
+  <PhobosTransponder_SetHeldBack>The {VEHICLE}'s transponder will answer every radar that asks once the {VEHICLE} is no longer told to be quiet.</PhobosTransponder_SetHeldBack>
+  <PhobosTransponder_HeldBack>It answers nobody but friends now, because the {VEHICLE} is told to be quiet.</PhobosTransponder_HeldBack>
   <PhobosTransponder_SetFriends>The {VEHICLE}'s transponder now answers friends only.</PhobosTransponder_SetFriends>
   <!-- Inside a hostile jamming field (Framework 0.225.0). -->
   <PhobosJam_Jammed>The {VEHICLE} is being jammed: its radar shows only noise and its warning receiver is swamped. Both come back once it is out of the jamming.</PhobosJam_Jammed>

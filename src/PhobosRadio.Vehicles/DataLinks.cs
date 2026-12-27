@@ -21,7 +21,8 @@ namespace Phobos.Radio.Vehicles;
 /// working radio or radar, and anybody listening hears it. Whoever is joined, directly or through others, makes a net, and what one of a net sees by its own
 /// sensors they all see (<see cref="CarriedRadarPictures"/>); a net that reaches a home gives it the same (<see cref="CarriedPictureSource"/>).
 /// <para>A link is two-way, so one that keeps silent (<see cref="EmissionControl"/>) is in no net; but the wide link's sending is there for anybody with a set, so
-/// it still hears a net it is in reach of, and sees what they see while nobody hears it.</para>
+/// it still hears a net it is in reach of, and sees what they see while nobody hears it. One told to be quiet (Radio 0.571.0, JS18) keeps its narrow link, and its
+/// wide one only listens; what it hears so it does not pass on [A].</para>
 /// <para>[A], simplifications: the wide link's far end at home is a set like the aircraft's own, on the home's highest working antenna; rain takes nothing from
 /// a beam; a hostile jamming field over a map drowns the wide link and leaves the beam; and what a net knows goes through it at once.</para>
 /// <para>Cost: nothing while none of ours carries a link that works, but one pass over the player's vehicles every <see cref="KeepTicks"/> ticks, and only when
@@ -39,10 +40,13 @@ public static class DataLinks
     {
         public VehiclePawn Vehicle = null!;
         public DevicePlace Place;
-        public DataLinkSpec? Narrow, Wide;
+        /// <summary>Its links that send, and the wide one that only listens because it is told to be quiet or silent.</summary>
+        public DataLinkSpec? Narrow, Wide, Ear;
         public bool Silent, Jammed, NarrowTalks;
-        /// <summary>The others whose sight it shares: of its net, or for a silent one of the net it hears.</summary>
+        /// <summary>The others whose sight it has: of its net, and of the net it only hears.</summary>
         public List<VehiclePawn> Tellers = none;
+        /// <summary>Those of them it only hears.</summary>
+        public List<VehiclePawn> Hears = none;
         public List<Map> Homes = nowhere;
         /// <summary>For each home, the speed of the wide link that reaches it, bits a second.</summary>
         public float HomeBps;
@@ -96,8 +100,8 @@ public static class DataLinks
                 if (j != i && net[j] == net[i]) (node.Tellers == none ? node.Tellers = new List<VehiclePawn>() : node.Tellers).Add(sending[j].Vehicle);
         }
         Homes(net, rules);
-        foreach (Node silent in nodes.Values)
-            if (silent.Silent && silent.Wide != null) Listen(silent, net, rules);
+        foreach (Node listener in nodes.Values)
+            if (listener.Ear != null) Listen(listener, net, rules);
     }
 
     static void Gather(VehiclePawn vehicle)
@@ -108,6 +112,7 @@ public static class DataLinks
         if (!place.Valid) return;
         var node = new Node { Vehicle = vehicle, Place = place, Narrow = narrow, Wide = wide, Silent = EmissionControl.Silent(vehicle), Jammed = wide != null && JamFields.Covering(vehicle) != null };
         if (node.Jammed) node.Wide = null;
+        if (!EmissionControl.Open(vehicle)) (node.Ear, node.Wide) = (node.Wide, null);
         nodes[vehicle] = node;
         if (!node.Silent) sending.Add(node);
     }
@@ -198,16 +203,21 @@ public static class DataLinks
         return best;
     }
 
-    /// <summary>One that keeps silent and has the wide link: it hears the first net with a sender in reach, one way, and is told what that net sees.</summary>
-    static void Listen(Node silent, int[] net, RadioRulesDef rules)
+    /// <summary>One whose wide link only listens: it hears the first net, other than its own, with a sender in reach, one way, and is told what that net sees.</summary>
+    static void Listen(Node listener, int[] net, RadioRulesDef rules)
     {
+        int own = sending.IndexOf(listener);
         for (int i = 0; i < sending.Count; i++)
         {
-            if (sending[i].Wide is not { } wide || !Reaches(sending[i].Place, wide.Figures, silent.Place, silent.Wide!.Figures, rules, out _)) continue;
-            silent.Tellers = new List<VehiclePawn>();
+            if (own >= 0 && net[i] == net[own]) continue;
+            if (sending[i].Wide is not { } wide || !Reaches(sending[i].Place, wide.Figures, listener.Place, listener.Ear!.Figures, rules, out _)) continue;
+            listener.Hears = new List<VehiclePawn>();
             for (int j = 0; j < sending.Count; j++)
-                if (net[j] == net[i]) silent.Tellers.Add(sending[j].Vehicle);
-            if (Seen.Wants("radio.data-link-silent", silent.Vehicle)) Seen.Note("radio.data-link-silent", silent.Vehicle, "hears " + silent.Tellers.Count);
+                if (net[j] == net[i]) listener.Hears.Add(sending[j].Vehicle);
+            listener.Tellers = listener.Tellers.Concat(listener.Hears).ToList();
+            if (listener.Silent && Seen.Wants("radio.data-link-silent", listener.Vehicle)) Seen.Note("radio.data-link-silent", listener.Vehicle, "hears " + listener.Hears.Count);
+            if (!listener.Silent && Seen.Wants("radio.data-link-quiet", listener.Vehicle))
+                Seen.Note("radio.data-link-quiet", listener.Vehicle, "hears " + listener.Hears.Count + ", shares with " + (listener.Tellers.Count - listener.Hears.Count));
             return;
         }
     }
@@ -257,7 +267,7 @@ public static class DataLinks
         if (ours && EmissionControl.Silent(vehicle)) yield break;
         DevicePlace place = VehicleDevices.PlaceOf(vehicle, MountMetres);
         if (!place.Valid) yield break;
-        if (AircraftSensors.Working(vehicle, SensorKind.WideLink)?.link is { } wide) yield return As(vehicle, place, wide);
+        if ((!ours || EmissionControl.Open(vehicle)) && AircraftSensors.Working(vehicle, SensorKind.WideLink)?.link is { } wide) yield return As(vehicle, place, wide);
         if (AircraftSensors.Working(vehicle, SensorKind.NarrowLink)?.link is { } narrow && (!ours || NodeOf(vehicle) is { NarrowTalks: true })) yield return As(vehicle, place, narrow);
     }
 
@@ -275,12 +285,14 @@ public static class DataLinks
         Say(SensorKind.NarrowLink, "PhobosDataLink_Narrow", false);
         Say(SensorKind.WideLink, "PhobosDataLink_Wide", node is { Jammed: true });
         string line = "PhobosDataLink_Line".Translate(links.ToCommaList().Named("LINKS")).Resolve();
-        if (node == null || node.Narrow == null && node.Wide == null) return line;
-        List<string> who = node.Tellers.Select(static teller => teller.LabelShort).Concat(node.Homes.Select(static home => home.Parent.LabelCap)).ToList();
-        string state = node.Silent
-            ? who.Count == 0 ? "PhobosDataLink_SilentAlone".Translate().Resolve() : "PhobosDataLink_Listens".Translate(who.ToCommaList(useAnd: true).Named("WHO")).Resolve()
-            : who.Count == 0 ? "PhobosDataLink_Alone".Translate().Resolve() : "PhobosDataLink_Shares".Translate(who.ToCommaList(useAnd: true).Named("WHO")).Resolve();
-        return line + " " + state;
+        if (node == null || node.Narrow == null && node.Wide == null && node.Ear == null) return line;
+        string hears = node.Hears.Select(static heard => heard.LabelShort).ToCommaList(useAnd: true);
+        if (node.Silent)
+            return line + " " + (node.Hears.Count == 0 ? "PhobosDataLink_SilentAlone".Translate() : "PhobosDataLink_Listens".Translate(hears.Named("WHO"))).Resolve();
+        List<string> who = node.Tellers.Except(node.Hears).Select(static teller => teller.LabelShort).Concat(node.Homes.Select(static home => home.Parent.LabelCap)).ToList();
+        if (who.Count > 0) line += " " + "PhobosDataLink_Shares".Translate(who.ToCommaList(useAnd: true).Named("WHO")).Resolve();
+        if (node.Hears.Count > 0) line += " " + "PhobosDataLink_QuietHears".Translate(hears.Named("WHO")).Resolve();
+        return who.Count + node.Hears.Count > 0 ? line : line + " " + "PhobosDataLink_Alone".Translate().Resolve();
 
         void Say(SensorKind kind, string key, bool jammed)
         {
@@ -291,10 +303,10 @@ public static class DataLinks
         }
     }
 
-    /// <summary>Its links' line and what its camera has aboard, for the inspect pane; null for neither.</summary>
+    /// <summary>What its radar jams, its links' line and what its camera has aboard, for the inspect pane; null for none of them.</summary>
     internal static string? InspectWithCamera(VehiclePawn vehicle)
     {
-        string? links = Inspect(vehicle), camera = AircraftCamera.Inspect(vehicle);
-        return links == null ? camera : camera == null ? links : links + "\n" + camera;
+        string said = string.Join("\n", new[] { AimedJamming.WhatFor(vehicle), Inspect(vehicle), AircraftCamera.Inspect(vehicle) }.Where(static line => line != null));
+        return said.Length == 0 ? null : said;
     }
 }

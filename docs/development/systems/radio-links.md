@@ -20,7 +20,8 @@ the other sensors are on [radar and sensors](radar-and-sensors.md).
   only what the UI shows. A new use of the radio is a new ledger kind with its own mode, never a second system of frequencies.
 - **The aircraft data links have their own sum** (`DataLinkRule` in the Framework, F-35B JS14, Radio 0.570.0), from the same free space, noise and horizon. They carry a
   radar's picture, so they count the radars' **30 km a tile**. No ledger channel, no repeater, no mode: see
-  [radar and sensors](radar-and-sensors.md).
+  [radar and sensors](radar-and-sensors.md). An aircraft told to be quiet (JS18, Radio 0.571.0) keeps its narrow link, only listens on the wide one, and sends no plots
+  home by its other radios.
 - **The worse direction decides** (`LinkBudget`). A link is two-way.
 - **Margin, not range, is the answer.** Margin = received power − noise floor − the mode's required signal-to-noise. 0 dB is
   marginal, 6 dB workable, 15 dB clean (`marginalDb`, `workableDb`, `cleanDb` in Rules.xml).

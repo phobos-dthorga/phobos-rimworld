@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Rules;
 using RimWorld;
 using RimWorld.Planet;
 using Vehicles;
@@ -12,9 +13,10 @@ public enum EmissionLevel
 {
     /// <summary>It sends as its switches say.</summary>
     Open,
-    /// <summary>Its radar is turned down (<see cref="CarriedRadarExtension.quietWatts"/>): it sees less far, and is heard much less far.</summary>
+    /// <summary>Its radar is turned down (<see cref="CarriedRadarExtension.quietWatts"/>), so it sees less far and is heard much less far; its wide data link
+    /// only listens, its narrow one still talks, and its transponder answers friends only.</summary>
     Quiet,
-    /// <summary>It sends nothing.</summary>
+    /// <summary>It sends nothing: no radar, no data link, no answer.</summary>
     Silent,
 }
 
@@ -26,6 +28,8 @@ public enum EmissionLevel
 /// aircraft's control link is heard too while it answers home; silent, it only listens for orders, so it keeps its link and is not heard.
 /// <para>Framework 0.939.0 (JS8): one whose radar can be turned down has a level between, <see cref="EmissionLevel.Quiet"/>.</para>
 /// <para>Framework 0.941.0 (JS14): silent, its data links send nothing either; it still hears what others send on the wide one.</para>
+/// <para>Framework 0.943.0 (JS18): one switch for radar, data links and transponder together. The transponder's own switch keeps what the player chose and is
+/// heeded only while it is open (<see cref="Transponder.AnswersEveryone"/>).</para>
 /// <para>Cost: one or two looks in a table, empty until the player uses it.</para>
 /// </summary>
 public static class EmissionControl
@@ -40,6 +44,9 @@ public static class EmissionControl
     /// <summary>Whether its radar is turned down now.</summary>
     public static bool TurnedDown(VehiclePawn? vehicle) =>
         vehicle != null && GameComponent_PhobosEmissionControl.Current is { } store && store.Low(vehicle) && store.Says(vehicle) != true;
+
+    /// <summary>Whether it may send every way now, as its switches say: neither quiet nor silent.</summary>
+    public static bool Open(VehiclePawn? vehicle) => Level(vehicle) == EmissionLevel.Open;
 
     /// <summary>Whether the player switched its radar back on after it went quiet, so it no longer goes quiet by itself.</summary>
     public static bool KeptOn(VehiclePawn vehicle) =>
@@ -59,6 +66,7 @@ public static class EmissionControl
         if (GameComponent_PhobosEmissionControl.Current is not { } store) return;
         store.SetLow(vehicle, level == EmissionLevel.Quiet);
         Set(vehicle, level == EmissionLevel.Silent);
+        if (level != EmissionLevel.Open) Note(vehicle, level);
         if (level == EmissionLevel.Quiet && Seen.Wants("aircraft.radar-turned-down", vehicle) && QuietRadar(vehicle) is { } radar)
         {
             (double sees, double heard) = CarriedRadars.Distances(radar, false, AircraftSignature.Height(vehicle));
@@ -68,6 +76,18 @@ public static class EmissionControl
                 new("sees", sees), new("heard", heard), new("quietSees", quietSees), new("quietHeard", quietHeard),
             });
         }
+    }
+
+    /// <summary>What the level does to each thing it carries, noted for the test list: 1 sends, 0 does not.</summary>
+    static void Note(VehiclePawn vehicle, EmissionLevel level)
+    {
+        string variant = level.ToString();
+        if (!Seen.Wants("aircraft.emission-level", vehicle, variant)) return;
+        Seen.Note("aircraft.emission-level", vehicle, Says(vehicle, level), variant, new List<KeyValuePair<string, double>>
+        {
+            new("radar", CarriedRadars.AnyTransmits(vehicle) ? 1 : 0), new("jamming", AimedJamming.Sends(vehicle) ? 1 : 0), new("answersEveryone", Transponder.AnswersEveryone(vehicle) ? 1 : 0),
+            new("switchSaysEveryone", vehicle.GetComp<CompPhobosVehicleSystems>() is { AnswersEveryone: true } ? 1 : 0),
+        });
     }
 
     static readonly List<CarriedRadarExtension> radars = new();
@@ -93,52 +113,78 @@ public static class EmissionControl
             MessageTypeDefOf.CautionInput, historical: false);
     }
 
-    /// <summary>The switch, for a vehicle of the player's that carries a radar (on the vehicle and on its flight): on and off, or the three levels where its
-    /// radar can be turned down.</summary>
+    /// <summary>Whether it has anything to say at the level between: a radar that can be turned down, or a wide data link that can only listen.</summary>
+    static bool HasQuiet(VehiclePawn vehicle) => QuietRadar(vehicle) != null || AircraftSensors.First(vehicle, SensorKind.WideLink) != null;
+
+    /// <summary>The switch, for a vehicle of the player's that carries a radar or a data link (on the vehicle and on its flight): on and off, or the three levels
+    /// where there is something to say between.</summary>
     public static IEnumerable<Gizmo> Buttons(VehiclePawn vehicle)
     {
-        if (vehicle.Faction != Faction.OfPlayer || CarriedRadars.Of(vehicle) == null) yield break;
-        if (QuietRadar(vehicle) is { } radar)
+        if (vehicle.Faction != Faction.OfPlayer) yield break;
+        if (HasQuiet(vehicle))
         {
             yield return new Command_Action
             {
                 defaultLabel = "PhobosEmissionControl_LevelLabel".Translate(Name(Level(vehicle)).Named("LEVEL")),
-                defaultDesc = "PhobosEmissionControl_LevelDesc".Translate(vehicle.LabelShort.Named("VEHICLE")) + "\n\n" + Says(vehicle, radar, Level(vehicle)),
+                defaultDesc = "PhobosEmissionControl_LevelDesc".Translate(vehicle.LabelShort.Named("VEHICLE")) + "\n\n" + Says(vehicle, Level(vehicle)),
                 icon = SystemIcons.EmissionControl,
-                action = () => Find.WindowStack.Add(new FloatMenu(Choices(vehicle, radar))),
+                action = () => Find.WindowStack.Add(new FloatMenu(Choices(vehicle))),
             };
             yield break;
         }
+        if (CarriedRadars.Of(vehicle) == null && AircraftSensors.First(vehicle, SensorKind.NarrowLink) == null) yield break;
         bool quiet = Silent(vehicle);
         yield return new Command_Toggle
         {
             defaultLabel = "PhobosEmissionControl_Label".Translate(),
             defaultDesc = (RemoteControl.CrewDrives(vehicle) ? "PhobosEmissionControl_Desc" : "PhobosEmissionControl_DescCrewless")
-                .Translate(vehicle.LabelShort.Named("VEHICLE")),
+                .Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve() + (Transponder.Offered(vehicle) ? "\n\n" + "PhobosEmissionControl_DescTransponder".Translate().Resolve() : ""),
             icon = SystemIcons.EmissionControl,
             isActive = () => quiet,
-            toggleAction = () => Set(vehicle, !quiet),
+            toggleAction = () => Set(vehicle, quiet ? EmissionLevel.Open : EmissionLevel.Silent),
         };
     }
 
     static string Name(EmissionLevel level) => ("PhobosEmissionControl_" + level).Translate().Resolve();
 
-    /// <summary>One level in words: what it sees then, and how far off it is heard (JS8 and JS18: what each costs, beside it).</summary>
-    static string Says(VehiclePawn vehicle, CarriedRadarExtension radar, EmissionLevel level)
+    /// <summary>
+    /// One level in words: what each thing it carries does then, how far it sees, and how far off it is heard (JS8 and JS18: what each costs, beside it). Told
+    /// of what it is fitted with, switched on or not.
+    /// </summary>
+    internal static string Says(VehiclePawn vehicle, EmissionLevel level)
     {
-        if (level == EmissionLevel.Silent) return "PhobosEmissionControl_SaysSilent".Translate().Resolve();
-        (double sees, double heard) = CarriedRadars.Distances(radar, level == EmissionLevel.Quiet, AircraftSignature.Height(vehicle));
-        return "PhobosEmissionControl_Says".Translate(Name(level).Named("LEVEL"), sees.ToString("N0").Named("SEES"), heard.ToString("N0").Named("HEARD"),
-            radar.Sector(level == EmissionLevel.Quiet).ToString("0").Named("DEGREES")).Resolve();
+        double metres = AircraftSignature.Height(vehicle);
+        var says = new List<string>(4);
+        if ((QuietRadar(vehicle) ?? CarriedRadars.Of(vehicle)) is { } radar)
+        {
+            bool down = level == EmissionLevel.Quiet;
+            (double sees, double heard) = CarriedRadars.Distances(radar, down, metres);
+            says.Add(level == EmissionLevel.Silent ? "PhobosEmissionControl_RadarOff".Translate().Resolve()
+                : "PhobosEmissionControl_Radar".Translate(sees.ToString("N0").Named("SEES"), heard.ToString("N0").Named("HEARD"), radar.Sector(down).ToString("0").Named("DEGREES")).Resolve());
+        }
+        if (AircraftSensors.First(vehicle, SensorKind.WideLink)?.link is { } wide)
+            says.Add(level == EmissionLevel.Open
+                ? "PhobosEmissionControl_WideSends".Translate((HeardMetres(wide, metres) / 1000.0).ToString("N0").Named("HEARD")).Resolve()
+                : "PhobosEmissionControl_WideListens".Translate().Resolve());
+        if (AircraftSensors.First(vehicle, SensorKind.NarrowLink)?.link is { } narrow)
+            says.Add(level == EmissionLevel.Silent ? "PhobosEmissionControl_NarrowOff".Translate().Resolve()
+                : "PhobosEmissionControl_NarrowTalks".Translate((HeardMetres(narrow, metres) / 1000.0).ToString("N0").Named("HEARD")).Resolve());
+        if (Transponder.Offered(vehicle))
+            says.Add(("PhobosEmissionControl_Transponder" + level).Translate().Resolve());
+        return "PhobosEmissionControl_LevelSays".Translate(Name(level).CapitalizeFirst().Named("LEVEL"), string.Join(" ", says).Named("SAYS")).Resolve();
     }
 
-    static List<FloatMenuOption> Choices(VehiclePawn vehicle, CarriedRadarExtension radar)
+    /// <summary>How far off a station on the ground hears a data link, in metres: by its power, cut at the horizon.</summary>
+    static double HeardMetres(DataLinkSpec link, double metres) =>
+        System.Math.Min(DataLinkRule.HeardMetres(link.Figures), PathLossRule.RadioHorizonMetres(metres, SkyRule.AntennaMetres));
+
+    static List<FloatMenuOption> Choices(VehiclePawn vehicle)
     {
         var choices = new List<FloatMenuOption>();
         for (EmissionLevel level = EmissionLevel.Open; level <= EmissionLevel.Silent; level++)
         {
             EmissionLevel picked = level;
-            choices.Add(new FloatMenuOption(Says(vehicle, radar, level), () => Set(vehicle, picked)));
+            choices.Add(new FloatMenuOption(Says(vehicle, level), () => Set(vehicle, picked)));
         }
         return choices;
     }

@@ -253,9 +253,11 @@
   <PhobosDataLink_Out>{LINK} ({WHY})</PhobosDataLink_Out>
   <PhobosDataLink_Jammed>jammed</PhobosDataLink_Jammed>
   <PhobosDataLink_Shares>Shares what it sees with {WHO}.</PhobosDataLink_Shares>
+  <PhobosDataLink_QuietHears>Quiet: it also sees what {WHO} see, and sends them nothing.</PhobosDataLink_QuietHears>
   <PhobosDataLink_Listens>Silent; it still sees what {WHO} see.</PhobosDataLink_Listens>
   <PhobosDataLink_Alone>Nobody in reach.</PhobosDataLink_Alone>
   <PhobosDataLink_SilentAlone>Silent, with nobody in reach to listen to.</PhobosDataLink_SilentAlone>
-  <PhobosDataLink_HeardWide>{SITE} heard {VEHICLE}'s wide data link. Their missile sites are ready for it for the next {HOURS} hours: switch the wide link off, or tell it to keep silent, to stay unheard.</PhobosDataLink_HeardWide>
+  <PhobosDataLink_HeardWide>{SITE} heard {VEHICLE}'s wide data link. Their missile sites are ready for it for the next {HOURS} hours: switch the wide link off, or tell it to be quiet or silent, to stay unheard.</PhobosDataLink_HeardWide>
+  <PhobosRadarJam_Heard>{SITE} heard {VEHICLE} jamming. Their missile sites are ready for it for the next {HOURS} hours.</PhobosRadarJam_Heard>
   <PhobosDataLink_HeardNarrow>{SITE} heard {VEHICLE}'s narrow data link: it flew right past. Their missile sites are ready for it for the next {HOURS} hours.</PhobosDataLink_HeardNarrow>
 </LanguageData>

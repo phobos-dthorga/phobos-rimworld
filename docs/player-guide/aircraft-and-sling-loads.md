@@ -325,6 +325,8 @@ and can hurt people in its seats. **It comes down at a crash site only if it can
 | Off | It answers only your own and your allies' radars |
 | On | Towns and stations that are not your enemies never fire at it by mistake, but **enemy radars find it as far as they reach, however small or low it is** |
 
+  Told to **go quiet**, an aircraft answers nobody but friends, whatever this button says.
+
 - **The Dead Man's Switch - Expedition's air defence sees aircraft** turns it off.
 
 **Enemy towns' own missiles** (setting **Enemy air defences fire at your aircraft**, off to start): some larger enemy towns fire at

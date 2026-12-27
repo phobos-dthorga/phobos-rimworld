@@ -4,6 +4,40 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.943.0] - 2026-12-28 - Draft
+
+An aircraft's own radar can jam an enemy's, and one button now says how much it sends: slice f35-s6 of the F-35B's design (docs/development/vehicle-f35b-signature-sensors.md, "Jamming and
+silence, as built"; test rows 3256 to 3259, and 3253 with new words). No aircraft of ours can jam a radar this way yet: it comes with the F-35B. Dev mode gives any aircraft her sensors to
+try. Every figure is the agent's, set for play. No setting is added, removed or given a new default.
+
+### Added
+
+- **Jam a radar.** An aircraft whose radar is made for it can turn it on one enemy radar and drown it in noise. A missile site that sees a transport from 150 km sees it from about 14 with
+  the jammer 100 km away. That holds for every aircraft you send past it, so one jet can open the way for the rest.
+- **The menu lists every enemy radar you know of** and says what jamming it would do, or why it can't be jammed. It must be near the aircraft's own frequency, over the horizon, with no high
+  ground between, and ahead. Short-range and medium-range missiles can be jammed; long-range missiles and radar stations work on other frequencies.
+- **It has a price.** While it jams, the aircraft's own radar finds nothing, enemy stations hear it from far off, and an anti-radar missile can home on it.
+- **Over a map, a hostile vehicle's radar can be jammed too.** It then helps that vehicle's aim only against what is close.
+- **It ends by itself** when the radar is no longer ahead or in reach, and a message says why.
+
+### Changed
+
+- **One button, Sending, now covers everything an aircraft sends**: its radar, its data links and its transponder. At open, each does as its own switch says. At quiet, the radar is turned
+  down, the wide link only listens and the transponder answers friends only. At silent, nothing is sent. Each choice says what each of them does then.
+- **An aircraft told to go quiet no longer answers everyone with its transponder**, whatever that button says. The transponder's own choice is kept, and works again once the aircraft is no
+  longer quiet. This holds for every aircraft with a radar.
+
+### For modders
+
+- A carried radar takes jamWatts: what it sends to jam one other radar near its own frequency. 0, as it comes, for one that cannot.
+- An air defence's Def takes radarMegahertz: what its radar works on, 9,400 as it comes.
+- SkySight.RegisterNoise lets a mod shorten what a site's radar sees.
+- A transponder that answers everyone, and a radar that jams, are on the framework's list of what transmits.
+
+### Save compatibility
+
+- Safe to update mid-game. What is being jammed is saved with the game.
+
 ## [0.942.0] - 2026-12-28 - Draft
 
 What an aircraft's sensors see, shown to its pilot by a helmet display: slice f35-s5.4 of the F-35B's design (docs/development/vehicle-f35b-signature-sensors.md, "Her sensors, as built"; test

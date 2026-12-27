@@ -16,7 +16,8 @@ public static class TransponderButton
     public static Gizmo For(CompPhobosVehicleSystems systems) => new Command_Toggle
     {
         defaultLabel = "PhobosTransponder_Button".Translate(),
-        defaultDesc = "PhobosTransponder_ButtonDesc".Translate(),
+        defaultDesc = "PhobosTransponder_ButtonDesc".Translate().Resolve()
+            + (Transponder.HeldBack(systems.Vehicle) ? "\n\n" + "PhobosTransponder_HeldBack".Translate(systems.Vehicle.LabelShort.Named("VEHICLE")).Resolve() : ""),
         icon = SystemIcons.For(Icon),
         isActive = () => systems.AnswersEveryone,
         toggleAction = () => Transponder.Set(systems, !systems.AnswersEveryone),

@@ -5,6 +5,27 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.571.0] - 2026-12-28 - Draft
+
+An aircraft told to be quiet keeps to its beam and only listens to the rest, and one that jams is heard: slice f35-s6 of the F-35B's design
+(docs/development/vehicle-f35b-signature-sensors.md, "Jamming and silence, as built"; test rows 3256 to 3258, and 3253 with new words). Needs D'thorga Framework 0.943.0. No aircraft that
+carries a data link has shipped yet. No setting is added, removed or given a new default.
+
+### Added
+
+- **Other factions' stations hear an aircraft that jams a radar**, as they hear a radar at full power, and warn their missile sites. The message says it was the jamming.
+- **The aircraft's text says which radar it jams**, on the ground, over a map and in flight.
+
+### Changed
+
+- **At quiet, an aircraft's wide data link only listens.** It still shares what it sees by the narrow beam with those beside it, and it also sees what those farther off see, without sending
+  them anything.
+- **At quiet, nothing it sees goes home by its ordinary radio.** It goes home only by the beam, through another aircraft whose wide link sends.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.570.0] - 2026-12-28 - Draft
 
 Data links between aircraft, and home: slice f35-s5.3 of the F-35B's design (docs/development/vehicle-f35b-signature-sensors.md, "Her sensors, as built"; test rows 3250 to 3253). Needs

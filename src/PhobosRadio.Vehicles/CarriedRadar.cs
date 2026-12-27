@@ -680,13 +680,16 @@ public static class CarriedRadarHearing
             DevicePlace place = VehicleDevices.PlaceOf(vehicle, 0f);
             if (place.Valid) Hear(skies, sites, vehicle, place, Loud.Orders, rules);
         }
+        // Radio 0.571.0 (JS17): a radar that jams is as loud as one at full power.
+        foreach ((VehiclePawn vehicle, DevicePlace place) in AimedJamming.Sending())
+            Hear(skies, sites, vehicle, place, Loud.Jamming, rules);
         // Radio 0.570.0 (JS14): the data links. A beam is heard only from beside it, the wide link as far as the horizon.
         foreach ((VehiclePawn vehicle, DevicePlace place, bool wide, double heardMetres) in DataLinks.Heard())
             Hear(skies, sites, vehicle, place, wide ? Loud.WideLink : Loud.NarrowLink, rules, withinMetres: heardMetres);
     }
 
     /// <summary>What of a vehicle's another side heard.</summary>
-    enum Loud { Radar, Orders, WideLink, NarrowLink }
+    enum Loud { Radar, Orders, WideLink, NarrowLink, Jamming }
 
     /// <summary>Whether an enemy site hears this vehicle transmit from where it is, by the radar sites' listening sum; a site that hears it warns
     /// its faction, sends an aircraft to look, and the player is told what was heard.</summary>
@@ -706,12 +709,18 @@ public static class CarriedRadarHearing
                 if (metres > withinMetres) continue;
                 if (metres > RadarRule.SeenRangeMetres(listensTiles * rules.radarMetresPerWorldTile, place.heightMetres, SkyRule.AntennaMetres)) continue;
                 if (MapComponent_PhobosRadar.Shadowed(site.Tile, place.tile, SkyRule.AntennaMetres, place.heightMetres, metres, rules)) continue;
-                if (!skies.NoteHeard(faction, vehicle, HeardHours * GenDate.TicksPerHour)) continue;
+                // Noted whether or not the faction was warned already, as it is by the louder of two things sent at once.
                 if (what is Loud.WideLink or Loud.NarrowLink && Seen.Wants("radio.data-link-heard", vehicle, what.ToString()))
                     Seen.Note("radio.data-link-heard", vehicle, site.Says, what.ToString(), new[]
                     {
                         new KeyValuePair<string, double>("tiles", tiles), new KeyValuePair<string, double>("metresUp", place.heightMetres),
                     });
+                if (what == Loud.Jamming && Seen.Wants("radio.radar-jam-heard", vehicle))
+                    Seen.Note("radio.radar-jam-heard", vehicle, site.Says, values: new[]
+                    {
+                        new KeyValuePair<string, double>("tiles", tiles), new KeyValuePair<string, double>("metresUp", place.heightMetres),
+                    });
+                if (!skies.NoteHeard(faction, vehicle, HeardHours * GenDate.TicksPerHour)) continue;
                 if (what == Loud.Orders && Seen.Wants("radio.crewless-link-heard", vehicle))
                     Seen.Note("radio.crewless-link-heard", vehicle, site.Says + ", " + tiles.ToString("0.0") + " tiles off, " + place.heightMetres.ToString("0") + " m up");
                 else if (what == Loud.Radar && Seen.Wants("radio.carried-radar-heard", vehicle))
@@ -721,6 +730,7 @@ public static class CarriedRadarHearing
                     Loud.Orders => "PhobosCrewlessLink_Heard",
                     Loud.WideLink => "PhobosDataLink_HeardWide",
                     Loud.NarrowLink => "PhobosDataLink_HeardNarrow",
+                    Loud.Jamming => "PhobosRadarJam_Heard",
                     _ => "PhobosCarriedRadar_Heard",
                 }).Translate(site.Says.Named("SITE"), vehicle.LabelShort.Named("VEHICLE"),
                     HeardHours.Named("HOURS")).Resolve();
@@ -752,6 +762,8 @@ public static class CarriedRadarButtons
         yield return scope;
         // UA9: the quiet switch, beside the scope.
         foreach (Gizmo quiet in EmissionControl.Buttons(vehicle)) yield return quiet;
+        // Radio 0.571.0 (JS17): and what its radar jams, on an aircraft whose radar can.
+        foreach (Gizmo jam in RadarJamButtons.For(vehicle)) yield return jam;
     }
 }
 

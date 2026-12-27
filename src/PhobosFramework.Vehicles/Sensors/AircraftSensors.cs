@@ -114,7 +114,7 @@ public static class AircraftSensors
             radar = new CarriedRadarExtension
             {
                 kind = CarriedRadarKind.Nose, megahertz = 9700f, peakWatts = 20000f, gainDbi = 36f, bandwidthHz = 30000f, noiseFigureDb = 4f, sectorDegrees = 120f, mountMetres = 1.8f,
-                tellsMoving = true, seesGround = true, seesVessels = true, showsRain = true, quietWatts = 200f, quietSectorDegrees = 60f,
+                tellsMoving = true, seesGround = true, seesVessels = true, showsRain = true, quietWatts = 200f, quietSectorDegrees = 60f, jamWatts = 4000f,
             },
         },
         new AircraftSensorSpec

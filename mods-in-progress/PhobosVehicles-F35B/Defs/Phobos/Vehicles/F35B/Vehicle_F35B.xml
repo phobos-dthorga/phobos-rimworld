@@ -1025,7 +1025,8 @@
          move, vessels and rain. It adds many echoes together
          before it decides, so the noise it works against is a band of 30 kHz, not a pulse's 1 MHz: a fighter of 5 square metres is seen from about 67 km,
          just short of what the fleet's early-warning radar sees all round (73 km), and heard from about 690 km. Turned down to 200 W it looks 60 degrees
-         wide, sees that fighter from 21 km and is heard from 69. -->
+         wide, sees that fighter from 21 km and is heard from 69.
+         jamWatts (JS17) [A]: what it sends to drown one other radar near its own frequency, 4 kW of noise in its own beam, in place of searching. -->
     <avionics>
       <navigation>Full</navigation>
       <autopilot>true</autopilot>
@@ -1045,6 +1046,7 @@
         <showsRain>true</showsRain>
         <quietWatts>200</quietWatts>
         <quietSectorDegrees>60</quietSectorDegrees>
+        <jamWatts>4000</jamWatts>
       </radarSet>
       <!-- What she sees and hears with besides (JS7), neither of which sends anything. Every figure is [A].
            The heat warning (JS10): six windows, together all round; an aircraft at full power is seen from 40 km in clear air, one with its engines idling

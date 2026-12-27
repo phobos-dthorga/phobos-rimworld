@@ -189,6 +189,8 @@ public sealed class CarriedPictureSource : ISentPictureSource
                 Seen.Note("radio.data-link-home", vehicle, home.Parent.LabelCap, null, new[] { new KeyValuePair<string, double>("bps", bps), new KeyValuePair<string, double>("everyTicks", picture.RefreshTicks) });
             return;
         }
+        // Radio 0.571.0 (JS18): told to be quiet, it sends nothing every way, so a plot goes home by its links' net or not at all.
+        if (!EmissionControl.Open(vehicle)) return;
         List<RelayNode> starts = Ends(vehicle);
         homeEnds ??= RelayNodes.HomeEnds(home);
         if (starts.Count == 0 || homeEnds.Count == 0) return;

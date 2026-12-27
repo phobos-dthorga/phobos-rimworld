@@ -60,11 +60,11 @@ research or design with nothing built, and **living** means kept current by ever
 - [Engines and drivetrains](systems/engines-and-drivetrain.md) (23 Nov 2026): how engines, gears, loads and fuel work now. Living.
 - [Flight](systems/flight.md) (23 Nov 2026): how aircraft fly, lift, refuel, see, dodge and jam now. Living.
 - [Attack runs and sorties](aircraft-attack-runs.md) (23 Dec 2026): a run for each kind of weapon, the sortie, shoot-downs; AR1 to AR46. ar-s1, ar-s5 built.
-- [The F-35B Lightning II](vehicle-f35b.md) (23 Dec 2026): our multirole jet, the hub; JT1 to JT32, tracker row MV11. Designed, not built.
-- [The F-35B's weapons and stores](vehicle-f35b-stores.md) (23 Dec 2026): stations, stores, nuclear bomb, load screen; JW1 to JW30. Designed, not built.
-- [The F-35B's signature and sensors](vehicle-f35b-signature-sensors.md) (23 Dec 2026): JS1 to JS19. All but jamming built (0.931.0 to 0.942.0).
+- [The F-35B Lightning II](vehicle-f35b.md) (23 Dec 2026): our multirole jet, the hub; JT1 to JT32, MV11. s1 to s6 built, her body waits.
+- [The F-35B's weapons and stores](vehicle-f35b-stores.md) (23 Dec 2026): stations, stores, nuclear bomb, load screen; JW1 to JW30. f35-s3 built, pictures wait.
+- [The F-35B's signature and sensors](vehicle-f35b-signature-sensors.md) (23 Dec 2026): JS1 to JS19, built (0.931.0 to 0.943.0).
 - [The F-35B against aircraft](vehicle-f35b-air-to-air.md) (23 Dec 2026): who she fights, how a meeting is settled; JA1 to JA14. Designed, not built.
-- [Keeping the F-35B](vehicle-f35b-keeping.md) (23 Dec 2026): pad, ramp, shelter, upkeep, skin, pilot, wreck, buying one; JK1 to JK23. Designed, not built.
+- [Keeping the F-35B](vehicle-f35b-keeping.md) (23 Dec 2026): pad, ramp, shelter, upkeep, skin, pilot, wreck, buying; JK1 to JK23. JK15, 19, 21, 23 built.
 - [Parachute airdrops](airdrop.md) (25 Nov 2026): people, cargo and vehicles by parachute on the wind; the vehicle hold; the C-17's study.
 - [The C-27J Spartan](vehicle-c27j.md) (26 Nov 2026): our first aeroplane: a vehicle hold, drops, LAPES and its fits. Built (Vehicles 0.123.0 to 0.128.0).
 - [Working boats](working-boats.md) (3 Dec 2026): waves, salvage, passage, harbours, a large workboat. Slice 1 built; the rest design.

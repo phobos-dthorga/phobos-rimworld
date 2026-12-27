@@ -2,7 +2,8 @@
 
 **Status (28 Dec 2026):** designed, rows JS1 to JS19. **Slice `f35-s4` is built** (Framework 0.931.0: [how she is seen, as built](#how-she-is-seen-as-built)); her
 skin's wear waits for `f35-s8`. **Slice `f35-s5` is built** (Framework 0.939.0 to 0.942.0, Signals and Society 0.568.0 to 0.570.0:
-[her sensors, as built](#her-sensors-as-built)); its timing report is owed. `f35-s6` is not built. A part of [the F-35B's record](vehicle-f35b.md); its slices are
+[her sensors, as built](#her-sensors-as-built)); its timing report is owed. **Slice `f35-s6` is built** (Framework 0.943.0, Signals and Society 0.571.0:
+[jamming and silence, as built](#jamming-and-silence-as-built)). A part of [the F-35B's record](vehicle-f35b.md); its slices are
 `f35-s4` (signature), `f35-s5` (sensors) and `f35-s6` (jamming) in `config/designs/f35.json`. The radio framework's rule holds here:
 **performance first**, and [its cost](#its-cost) is stated below.
 
@@ -146,7 +147,7 @@ a dev action gives any aircraft her set to try. Every figure is authored.
 | JS14 | **The narrow link** (0.941.0, Signals and Society 0.570.0): 15 GHz, 2 W, a beam of 18 dBi, so about 126 km between two, and heard from only 2 km by a station of 10 dBi that reads −90 dBm. **The wide link**: 1,060 MHz, 200 W, 3 dBi every way, 100 kbit/s: as far as the horizon (780 km between two jets at 9,000 m, about 400 to a home's 15 m antenna) and heard as far. Two sets of one kind join when the sum closes both ways, the horizon allows and no high ground stands between. Whoever is joined, directly or through others, is **one net**: what one sees by its own sensors the others see too, each thing once, with who sees it. A net that reaches a home with a working radio station or radar puts it all on that home's radar picture, at the link's speed. **Silent, she sends nothing and is in no net, but still hears the wide link of a net in reach**, so she sees what the others see while nobody hears her. A jamming field over a map drowns the wide link and leaves the beam |
 | JS15 | For **every aircraft of the player's that flies an attack run** (0.940.0), not hers alone. What stands where each bomb comes down is noted before it bursts; two and a half seconds after the last, the place is looked at and a message says who saw it, how many came down, and what was left: buildings destroyed or burning, vehicles stopped, people down. `StrikeSightRule`: her camera as far as it reaches; her crew to 80 cells by day, or at night with a night sight; our people to 40 cells with a clear view, by day; a fire lights its own surroundings. Smoke, thick weather, darkness and distance hide it, and then the message says that and no more. A gun's rounds are not counted one by one |
 | JS16 | **All round** (0.942.0): with her helmet display (a fitting, JK15) and her heat warning working and someone awake aboard, hidden ground in the open within 45 cells of her is uncovered, by day, in the dark and under cloud. Fog and rain take from the 45 what they take from aim, to a quarter at worst; what lies under a roof or in smoke stays hidden. **Attack runs in the dark**: without a working display, or with neither heat warning nor camera to feed it, each run's button is greyed and says why; one on its way to its line when night falls, or when the display goes, ends with a message, and a pass that has begun is flown out. "Dark" is the glow that already blunts an aircraft's aim (A10). With it her crew also sees what a strike did at night (JS15). `PilotViewRule` decides, `PilotView` asks, `CompPhobosFlight.PilotView.cs` lifts the fog |
-| JS18 | The three levels, Open, Quiet and Silent, for a radar that can be turned down. Links and transponder join in `f35-s6` |
+| JS18 | The three levels, Open, Quiet and Silent, for a radar that can be turned down. Links and transponder joined in `f35-s6`: [as built](#jamming-and-silence-as-built) |
 
 **Corrected 28 Dec 2026**: JS10 said the warning receiver "hears only radars, so a heat-seeking missile is a silent one". In the code it warns of every launch,
 whatever the missile homes on. So the heat warning helps while that receiver is jammed, shot out or absent, and by showing hot contacts.
@@ -180,6 +181,31 @@ report with one jet and with six is still owed.
 - **JS19. Every emitter declared** [A]: radar, both links, radios, jammer and transponder, each with band and watts, registered with the
   framework's emitter list [code], so every listener and direction finder of ours, and other factions' (electronic warfare, EW4), treats her
   as it treats any transmitter. Figures a ham would ask for are on her Engineer-mode pages.
+
+### Jamming and silence, as built
+
+Slice `f35-s6` (28 Dec 2026). Every figure is [A] unless marked. She has no body yet, so dev mode's test sensors give any aircraft a radar like hers to try.
+
+| Row | As built |
+| --- | --- |
+| JS17 | `CarriedRadarExtension.jamWatts` (hers 4,000 W into her own 36 dBi beam) lets a radar be turned on **one** enemy radar: `RadarJamRule` decides, `AimedJamming` keeps it, `RadarJamButtons` asks. It must be told nothing about keeping quiet, work, be within 12% of the other's frequency (about 8,500 to 10,900 MHz for her), have it over the horizon (405 km from 9,000 m) with no high ground between, and look that way (120 degrees about where she flies; one that circles comes round to everything). The menu lists every enemy radar the player knows, says what jamming each would do, and greys the rest with the reason. **Over the world map** a missile site then sees shorter **whoever flies there**: a medium-range site that sees a transport from 150 km sees it from 14 with her 100 km away, and one in line with her from 2.5. **Over a map** a hostile vehicle's radar helps its aim only against what is within a few cells. Meanwhile her radar finds nothing, stations hear her as they hear a radar at full power, a call on guard counts her as jamming, and an anti-radiation missile can home on her. It ends by itself, with the reason in a message, when any of that stops being so |
+| JS17, the bands | A site's Def says what its radar works on (`PhobosSkySiteDef.radarMegahertz`). Short- and medium-range missiles 9,400 MHz, so she can jam them. **Long-range ones 5,500 and radar stations 1,300, so she cannot**: the Patriot's radar works in the G and H bands (4 to 8 GHz), the S-300's in I and J [S: radartutorial.eu], and radars that watch far work lower still [C]. A station she cannot jam still warns its side's missiles, which then reach further (card `f35-jam-bands`) |
+| JS18 | One button, **Sending**, for any vehicle of the player's with a radar that can be turned down or a wide data link. **Open**: everything as its own switches say. **Quiet**: the radar turned down, the narrow link talks, the wide link only listens, the transponder answers friends only, and nothing goes home by radio. **Silent**: nothing sent at all; it still hears the wide link of others. Each choice says, for each thing carried, what it does then, how far it sees and from how far off it is heard. An aircraft with a plain radar keeps its on and off button, and **its transponder now stops answering everyone too**. The transponder's own switch keeps its place for when the aircraft is open again |
+| JS19 | On the framework's emitter list, each with its band and watts: her radar (0.939.0), both links (0.941.0), and now the jammer (the other radar's frequency, 200 MHz wide) and a transponder that answers everyone (1,090 MHz, 250 W, only in the air) |
+
+**The sum of it** (JS17): what leaves her (power and antenna) plus the site's antenna toward her (34 dBi, or 30 dB less from the side), less the free-space loss, spread over
+the 200 MHz a radar hops about in, against the site's own noise. The echo falls with the fourth power of the distance, so each 40 dB of noise leaves a tenth of the
+distance. At 100 km she stands 71 dB over it in line and 41 dB from the side.
+
+**What JS17 leaves out** [A]: the crews of other factions do not jam; flights nobody watches (supply drops, helpers) are judged by the older, simpler chance and gain nothing;
+a jammed site does nothing about it but be warned of her. **What JS18 leaves out** [A]: the player's own home still knows its silent aircraft at once, as it knows
+where it sent it, so being silent never makes a stranger of it there; what a quiet aircraft hears on the wide link it does not pass on by the narrow one. **What JS19 leaves
+out** [A]: voice radios and a crewless aircraft's control link are not on the list. To ask whether a radio reaches home asks the jammers, which ask the list, a circle that
+closed the game once (8 Dec 2026); enemy stations hear the control link by a rule of their own.
+
+**Its cost, as built**: nothing while nobody jams, but a look at an empty list. While somebody does, once every 60 ticks a few comparisons and one walk of the high ground
+for each jammer, and one sum when a jammed site looks at an aircraft. The transponder adds one saved flag read for each vehicle when a map's emitter list is read again
+(once a second at most).
 
 ## Risk and settings
 
@@ -219,6 +245,8 @@ Every option offered is listed; the agent's lean is in bold.
 
 | Card | Question | Options | State |
 | --- | --- | --- | --- |
+| `f35-jam-bands` | Which enemy radars can the F-35B's own radar jam? | **Those near its own frequency: short- and medium-range missiles** · Those and long-range missiles · Every one, radar stations too | Waiting (asked 28 Dec 2026) |
+| `f35-prowler-jams` | Should the Prowler jam enemy radars over the world map too? | **Yes, any radar, several at once** · Yes, one at a time as the F-35B does · No, only over a map as now | Waiting (asked 28 Dec 2026) |
 | `f35-night-runs` | May the player's other aircraft make attack runs in the dark without a night sight? | Yes, as well as by day · **Yes, but they hit less well** · No, a night sight is needed | Waiting (asked 28 Dec 2026) |
 | `f35-link-home-end` | What does a home need to be on the wide data link? | **Any working radio station or radar** · An upgrade for one of its radio stations · A terminal of its own to build | Waiting (asked 28 Dec 2026) |
 | `f35-link-fitting` | Which of the player's other vehicles may carry the wide data link, as a fitting? | **Aircraft, and vehicles with a radar on a mast** · Every vehicle with a radio · None: the F-35B alone | Waiting (asked 28 Dec 2026) |

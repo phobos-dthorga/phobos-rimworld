@@ -240,13 +240,18 @@
         "src/PhobosRadio/Services/",
         "record: docs/development/vehicle-f35b-signature-sensors.md"
       ],
-      "go": "waits",
+      "go": {
+        "date": "2026-12-28",
+        "words": "I want you to go through, `f35-s1`, towards, `f35-s6`, sequentially, if need be"
+      },
       "after": [
         "f35-s5"
       ],
       "rows": [
         "JS17-JS19"
-      ]
+      ],
+      "tests": ["3256", "3257", "3258", "3259"],
+      "built": [{"mod": "PhobosFramework", "version": "0.943.0"}, {"mod": "PhobosRadioFramework", "version": "0.571.0"}]
     },
     {
       "id": "f35-s7",

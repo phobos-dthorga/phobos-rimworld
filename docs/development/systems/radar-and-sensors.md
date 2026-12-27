@@ -73,6 +73,7 @@ flowchart LR
 | Rain | ITU-R P.838-3 by band; rain rate × 6 mm/h over a 20 km cell (`radarRainCellKm`); range falls as 1/40 of the dB lost; on a map only | `RadarRule.RainDbPerKm`, `RangeInRainMetres` | Built |
 | Heard by a warning receiver | One-way sum (`HeardRangeMetres`) | `RadarRule` | Built |
 | Jamming on the colony picture | Burn-through by the sum (`BurnThroughRule`): R = radius × factor × √(d ÷ radius), factor = ((P·G) ÷ (10 kW·30 dBi))^¼ | `src/PhobosFramework/Rules/BurnThroughRule.cs` | Built |
+| Jamming of one radar by an aircraft's own (F-35B JS17) | Noise over the jammed radar's floor, one way, spread over 200 MHz (`RadarJamRule.RaiseDb`); 30 dB less where what it looks at is not in line with the jammer; range falls as 1/40 of the dB. A site on the world map through `SkySight.RegisterNoise`, a hostile vehicle on a map through `AirCombat.RadarSeesAt`. Only near the jammer's own frequency (12%), ahead, over the horizon; a site's is `radarMegahertz` | `src/PhobosFramework/Rules/RadarJamRule.cs`, `src/PhobosFramework.Vehicles/Service/AimedJamming.cs` | Built (Framework 0.943.0); on no aircraft of ours yet |
 | Jamming on a carried radar | No term in its `Reach()` (as read on 8 Dec) | `CarriedRadar.cs` | Planned: see [autonomous aircraft](../autonomous-aircraft.md) UA27 |
 | World-map rain for the weather radar | `BackboneWeather.RainAt(tile)` exists; the picture's rain is null off a map | | Planned: UA11 |
 
@@ -133,7 +134,7 @@ sight; anything else is Unknown for `radarIdentifyBaseTicks` (2,500) times a sha
 `CarriedRadarHearing` (every 250 ticks): enemy sites hear a transmitting carried radar, warn their faction for 6 hours (`NoteHeard`) and
 send a look-see flight (`CarriedRadarSorties`, `SkySorties`). `CarriedRadarFleet` lists transmitting vehicles (kept 60 ticks), shared with
 direction finding. A **data link** is heard too (JS14, Radio 0.570.0): the wide one as far as the site listens and the horizon allows, a beam only from beside it
-(`DataLinkRule.HeardMetres`). Enemy sites use the radio's full sums through `EnemyRadars` (`SkySight`), so terrain and clutter apply to them too.
+(`DataLinkRule.HeardMetres`). A radar that **jams** is heard as one at full power (JS17, Radio 0.571.0). Enemy sites use the radio's full sums through `EnemyRadars` (`SkySight`), so terrain and clutter apply to them too.
 Our jammers hide our aircraft near home from other factions' radars (`Jammers.RadarSeesThroughTiles`, JAM7). Raiders hunting our emitters
 (EW15 / RD17) and enemy aircraft that turn away or fly low when heard (RD16's other half): Planned.
 
@@ -145,8 +146,8 @@ Our jammers hide our aircraft near home from other factions' radars (`Jammers.Ra
 | Listening gear (F-35B JS11) | Direction finding with a set's own error and floor (`FinderPlace`): 1° and −120 dBm for the F-35B. A world fix is written into the knowledge kit (`PhobosRadio_WayListenedOut`) | `DirectionFinding.cs` | Built (Radio 0.568.0) |
 | Direction finding (EW12) | Player's vehicles and aircraft in flight; every 250 ticks (offset 125); bearings within 3°; two bearings crossing at 30° or more make a fix; kept 2 h on a map, a day over the world, never saved; a map fix lifts the fog where they cross; a world fix reveals an enemy site (`WorldComponent_PhobosSkies.Learn`); it only listens | `src/PhobosRadio.Vehicles/DirectionFinding.cs`; emitters from `EmitterList.On(map)` | Built |
 | Warning receiver | World map, player's flights: hears enemy sites (`SkyRule.HeardTiles`, `SkySight.HeardAloft`) and other aircraft's radars (`RadarRule.HeardRangeMetres`, `EmitterList.Overhead`); a message once per emitter; on a map `AirCombat.WarningHears` (Tracked, Locked, Launched) and the tone; a launch fires a salvo automatically | `src/PhobosFramework.Vehicles/Flight/WarningReceiver.cs`, `AirCombat.cs` | Built |
-| Emission control (UA9, F-35B JS18) | Silent, or sending; three levels for a radar with a quiet mode, each shown with how far it sees and is heard | `src/PhobosFramework.Vehicles/Service/EmissionControl.cs` | Built |
-| Transponder | Friends only, or answering everyone (non-enemies hold fire; enemy radars find it at full reach) | `src/PhobosFramework.Vehicles/Service/Transponder.cs` | Built |
+| Emission control (UA9, F-35B JS18) | Silent, or sending: radar, data links and transponder together. Three levels for a radar with a quiet mode or a wide data link, each shown with how far it sees and is heard. Quiet: radar turned down, narrow link talks, wide link listens, transponder friends only, no plots home by radio | `src/PhobosFramework.Vehicles/Service/EmissionControl.cs` | Built |
+| Transponder | Friends only, or answering everyone (non-enemies hold fire; enemy radars find it at full reach); while it answers everyone, an emitter (1,090 MHz, 250 W). Told to be quiet or silent, an aircraft answers nobody but friends whatever this switch says (Framework 0.943.0) | `src/PhobosFramework.Vehicles/Service/Transponder.cs` | Built |
 | Emitters | One model for every emitter (use, MHz span, watts, gain, on/standby), refreshed every 60 ticks a map | `Phobos.Framework.Emitters.Emitter`, `EmitterList` (GAT5) | Built |
 | A structured threat picture for flight code | Warning receiver and direction finding only send messages and ID lists today | | Planned: UA1 |
 
@@ -168,7 +169,7 @@ Our jammers hide our aircraft near home from other factions' radars (`Jammers.Ra
 | File | What it holds |
 | --- | --- |
 | `src/PhobosFramework/Rules/RadarRule.cs`, `BurnThroughRule.cs`, `SkyRule.cs` | The sums, shared with the Framework |
-| `src/PhobosFramework.Vehicles/Service/CarriedRadars.cs`, `OnMapFlight.cs`, `Transponder.cs`, `AirCombat.cs` | Carried radar data, airborne state, identity, aircraft combat |
+| `src/PhobosFramework.Vehicles/Service/CarriedRadars.cs`, `OnMapFlight.cs`, `Transponder.cs`, `EmissionControl.cs`, `AimedJamming.cs`, `AirCombat.cs` | Carried radar data, airborne state, identity, what it sends, jamming one radar, aircraft combat |
 | `src/PhobosRadio.Vehicles/CarriedRadar.cs`, `CarriedRadarLink.cs`, `DataLinks.cs`, `CarriedRadarSorties.cs`, `AircraftRadarTargets.cs`, `DirectionFinding.cs` | Carried pictures, sending home, data links, being heard, targets, direction finding |
 | `src/PhobosRadio/Services/RadarPicture.cs`, `EnemyRadars.cs`, `PassiveRadar.cs`, `RadarWarning.cs`, `LivingSky/RadarTracks.cs`, `OverHorizon/` | Colony radar, enemy radar, tracks, early warning |
 

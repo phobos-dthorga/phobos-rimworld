@@ -65,6 +65,10 @@ public class CarriedRadarExtension : DefModExtension
     /// </summary>
     public float quietWatts;
     public float quietSectorDegrees;
+    /// <summary>
+    /// The watts it can send to jam one other radar near its own frequency (Framework 0.943.0; JS17, <see cref="AimedJamming"/>), in place of searching. 0: it cannot.
+    /// </summary>
+    public float jamWatts;
 
     /// <summary>Whether it can be turned down.</summary>
     public bool HasQuietMode => quietWatts > 0f && quietWatts < peakWatts;
@@ -80,6 +84,7 @@ public class CarriedRadarExtension : DefModExtension
         if (sectorDegrees <= 0f || sectorDegrees > 360f) yield return "a carried radar's sector must be above 0 and at most 360 degrees";
         if (mastMetres < 0f) yield return "a carried radar's mastMetres cannot be below 0";
         if (quietWatts < 0f || quietWatts >= peakWatts && peakWatts > 0f) yield return "a carried radar's quietWatts must be 0 (no quiet mode) or below its peakWatts";
+        if (jamWatts < 0f) yield return "a carried radar's jamWatts cannot be below 0";
         if (quietSectorDegrees < 0f || quietSectorDegrees > sectorDegrees) yield return "a carried radar's quietSectorDegrees must be 0 (as wide as before) or no wider than its sectorDegrees";
     }
 }
@@ -147,10 +152,14 @@ public static class CarriedRadars
     /// <param name="buildSystems">False from an emitter source (Framework 0.552.0): see AirCombat.RadarSetWorks.</param>
     public static bool Transmitting(VehiclePawn vehicle, bool buildSystems = true) => Of(vehicle) is { } radar && Transmitting(vehicle, radar, buildSystems);
 
-    /// <summary>The same of one of her radars (Framework 0.939.0).</summary>
-    public static bool Transmitting(VehiclePawn vehicle, CarriedRadarExtension radar, bool buildSystems = true)
+    /// <summary>The same of one of her radars (Framework 0.939.0). One that jams does not search (<see cref="AimedJamming"/>), so it counts as not transmitting here;
+    /// what it sends then is a jammer's.</summary>
+    public static bool Transmitting(VehiclePawn vehicle, CarriedRadarExtension radar, bool buildSystems = true) =>
+        !EmissionControl.Silent(vehicle) && !AimedJamming.Takes(vehicle, radar) && SetWorks(vehicle, radar, buildSystems);
+
+    /// <summary>Whether one of her radars could send now, whatever she is told and whatever it is used for: its part standing, its power on.</summary>
+    internal static bool SetWorks(VehiclePawn vehicle, CarriedRadarExtension radar, bool buildSystems = true)
     {
-        if (EmissionControl.Silent(vehicle)) return false;
         if (IsBuiltIn(vehicle, radar)) return AirCombat.RadarSetWorks(vehicle, buildSystems);
         if (RowOf(vehicle, radar) is { } row) return AircraftSensors.Works(vehicle, row);
         return (vehicle.Faction != Faction.OfPlayer || Feeds.Works(vehicle, Grant)) && (radar.mastMetres <= 0f || VehicleMotion.AtRest(vehicle));
@@ -213,6 +222,7 @@ public static class CarriedRadars
     public static string? WhyNot(VehiclePawn vehicle) =>
         Transmitting(vehicle) ? null
             : EmissionControl.Silent(vehicle) ? "PhobosEmissionControl_WhyNot".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve()
+            : AimedJamming.WhatFor(vehicle) is { } jamming ? jamming
             : VehicleDevices.WhyNot(vehicle, Grant, "PhobosCarriedRadar_What".Translate().Resolve())
             ?? (Of(vehicle) is { mastMetres: > 0f } && Feeds.Works(vehicle, Grant)
                 ? "PhobosCarriedRadar_MastDown".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve()
