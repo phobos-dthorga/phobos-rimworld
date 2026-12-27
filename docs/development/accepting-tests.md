@@ -7,7 +7,8 @@ words in [TA9](#ta9-the-shared-rule). [What was built, and what differs from the
 could be proven today. **`ta-s10` has the owner's go** (24 Dec 2026): the one missing note for each row a
 single note short of proof. **That note is written for 23 of the 31 rows, and `ta-s4.3` and `ta-s6.1` are built** (Framework 0.902.1 and Radio Framework 0.557.1, on the
 owner's go of 24 Dec 2026: "go through, `ta-s4`, towards, `ta-s6`"): [what they showed](#as-built-ta-s43-ta-s61-and-ta-s10). **`ta-s5` is built**
-(kit 1.334.0; the page in D'thorga Companion 0.222.0, whose design record says how it works). `ta-s6.2` has its first batch, and 283 rows of it are left. Slices `ta-s7` to `ta-s9` wait for a go. The owner answered all six cards on the day it was designed ([the answers](#the-cards)). Slices:
+(kit 1.334.0; the page in D'thorga Companion 0.222.0, whose design record says how it works). **`ta-s11` is built** (kit 1.338.0, Companion 0.223.0):
+[wording alone no longer holds a row back](#as-built-ta-s11). `ta-s6.2` has its first batch, and 283 rows of it are left. Slices `ta-s7` to `ta-s9` wait for a go. The owner answered all six cards on the day it was designed ([the answers](#the-cards)). Slices:
 `config/designs/ta.json`.
 
 **The answer first.** A test row leaves the owner's list by itself in one of two ways, each with a label of its own, and neither is ever
@@ -121,7 +122,7 @@ look". It leaves the main list and joins the looks (TA6).
 
 1. It reaches the seen-often bar: 10 notes, on 3 days, from 2 saves or things, with every part seen.
 2. No fault stands against it: no order rule broken, no save check's finding, no `must` missed and no error of ours from its code.
-3. **It asks for no look, sound or wording** (from slice `ta-s11`, wording no longer counts: card 8 below). Until a session has read its claims, the kit goes by a word search, and a row with such a
+3. **It asks for no look, sound or feel.** Wording alone does not hold it back (slice `ta-s11`, card 8 below): it is kept as what is left. Until a session has read its claims, the kit goes by a word search, and a row with such a
    word waits to be read. That search finds one in 114 of the 402 rows seen often, so **about 288 could be accepted on the first
    day** [C, a rough search].
 
@@ -400,7 +401,7 @@ notes, play, and one card. All counts are from the owner's own notes that day [C
 - **`ta-s4.3`: the 270 other rows seen often** now have claims, about 2,030 of them. 917 still have nothing that shows them, and only 4 rest on a
   figure that must hold: proof stays as dear as [the first measure](#as-built-ta-s41-and-ta-s42-and-the-measure) said.
 - **Reading made the shorter list longer again.** Accepted as seen often fell from 326 rows to 130, and 98 of those that left did so because reading found
-  a claim about wording alone. That is the rule working as written, and the owner has since changed it: **wording alone no longer holds a row back** (card `ta-often-words`, slice `ta-s11`).
+  a claim about wording alone. That is the rule working as written, and the owner has since changed it: **wording alone no longer holds a row back** (card `ta-often-words`, [slice `ta-s11`](#as-built-ta-s11)).
 - **`ta-s10`: 23 of the 31 rows have their note**, read back from the game. They need play, then the measure: how many are proven.
 - **None of these claims has had its second reader**, so none can be proven yet. The session that wrote them does not check them. **12 rows lack
   only that reader and then the owner's look**: 434, 727, 1189, 1226, 1329, 1742, 1858, 1919, 1933, 2064, 2240 and 2714.
@@ -432,6 +433,17 @@ several readings that belong in a note each (1084, 2032, 2341, 2644).
 | **Accepted on another case than its own**, now corrected | 339, 482, 816, 1493, 1841, 1867, 1969, 2227 |
 | **A note shows less than it says** | 117 (only fluids kits seen), 151 (written before the shot), 974 (written though nobody heard), 1543 (not which radar), 2118 (the net switch, never its case), 2382 (never for two desktops) |
 | **Perhaps a fault in a mod**, each to be looked into before it is called one | 65, 258, 385, 390, 412, 448, 691, 696, 926, 1011, 1093, 1795, 1816 (hours with no power may show red), 2213, 2464, 2514, 2573, 2842, 2972 (a removed mod's aircraft flies on until its route ends) |
+
+## As built: `ta-s11`
+
+**The answer: rows accepted as seen often went from 131 to 242** on the owner's list of 27 Dec 2026 [C]. The 111 that joined them had only wording
+left for the owner (98 when the card was written); no other row moved. Their sentence in the test list ends "its words left for the owner".
+
+- **A row nobody has read is still held by the word search**, whichever word it finds [A]. Until its claims are read, nothing can say what is left for
+  the owner, so accepting it would drop the question. It costs little: 4 rows that reach the bar, each on a word about seeing.
+- **The spot check draws these rows too** [A]. Their wording comes last on a long shelf, so without the draw nobody might ever check one.
+- **They no longer count as waiting**, in the kit's report, in a session's short list or on the Companion's Changes page.
+- **A row proven but for its wording is treated alike** [A], though there is none yet.
 
 ## What the owner would see
 
@@ -479,7 +491,7 @@ Asked on the Decisions page on 24 Dec 2026, answered 27 Dec 2026 [O]:
    - Keep them waiting: none is accepted until its wording is read.
    - Let the words check judge wording, so only looks and sounds stay the owner's.
 
-   **Slice `ta-s11` builds it.** What is asked of a row changes in one place, the kit's `testpass_accept.py`: a claim of wording no longer
+   **Slice `ta-s11` [built it](#as-built-ta-s11).** What is asked of a row changed in one place, the kit's `testpass_accept.py`: a claim of wording no longer
    stops "seen often", and is kept as what is left, as proof already keeps a look. A look, a sound or a feel still stops it [A].
 
 ## Slices
@@ -495,7 +507,7 @@ Asked on the Decisions page on 24 Dec 2026, answered 27 Dec 2026 [O]:
 | `ta-s7` | The sheet of looks, a sketch | `ta-s5`; game runs' pictures |
 | `ta-s8` | Overnight runs that prove rows (GR8), a sketch | `ta-s2`, `ta-s3` |
 | `ta-s9` | The 1,595 rows seen seldom or never yet, a sketch | What `ta-s4` teaches |
-| `ta-s11` | Wording alone no longer keeps a row from being accepted as seen often; it waits last under Yours to look at (TA2, card `ta-often-words`) | Nothing: its go is of 27 Dec 2026 |
+| `ta-s11` | Wording alone no longer keeps a row from being accepted as seen often; it waits last under Yours to look at (TA2, card `ta-often-words`) | Built: kit 1.338.0, Companion 0.223.0 |
 | `ta-s10` | The one missing note for each row a single note short, read back from the game; then stop and measure ([the rows](#as-built-ta-s41-and-ta-s42-and-the-measure)) | Its notes are built; the measure waits for play |
 
 `ta-s10`'s notes now wait for play and a second reader: how many of its rows are then proven shows whether proof is worth its cost.
