@@ -71,6 +71,17 @@ public class GameRunRuleTests
         Assert.Equal(("fleet", "PhobosFleet"), (request.Screens[1].Key, request.Screens[1].MainTab));
     }
 
+    [Fact]
+    public void AScreenMayPutAThingDownAtAStage()
+    {
+        RunRequest request = GameRunRule.ReadRequest(new[]
+        {
+            "screen\thull-1\tthing=PhobosSubmarines_HerFrame\tstage=1", "screen\thull\tthing=PhobosSubmarines_HerFrame", "screen\tbad\tthing=X\tstage=-1",
+        });
+        Assert.Equal(new[] { ("PhobosSubmarines_HerFrame", (int?)1), ("PhobosSubmarines_HerFrame", null), ("X", null) },
+            request.Screens.ConvertAll(s => (s.Thing, s.Stage)));
+    }
+
     [Theory]
     [InlineData("PhobosRadio_Station", "PhobosRadio_*", true)]
     [InlineData("PhobosRadio_Station", "phobosradio_station", true)]

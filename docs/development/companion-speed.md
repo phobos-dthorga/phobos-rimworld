@@ -644,7 +644,7 @@ three at once.
 | Design | What it means here |
 | --- | --- |
 | **Design progress and handoffs** (`dp`, `ho`, built) | The slices are a list, `config/designs/sp.json`, with `touches` and `after`, so the Designs page shows them, Hand off fills a prompt and Run together finds clashes |
-| **The submarine's `sub-yd-s8`** (go given, not built) | Its `touches` name all of phobos-companion's `src/` [C], so it clashes with every Companion slice of any design, and its handoff claims the whole folder. **The page rules go first** [O], so it waits on `sp-s2.1`. Narrowing its `touches` to the page's own folders and `src/App.svelte` is for the `sub` list's next session |
+| **The submarine's `sub-yd-s8`** (built 28 Dec 2026, Companion 0.231.0) | Its `touches` name all of phobos-companion's `src/` [C], so it clashes with every Companion slice of any design, and its handoff claims the whole folder. **The page rules go first** [O], so it waits on `sp-s2.1`. Narrowing its `touches` to the page's own folders and `src/App.svelte` is for the `sub` list's next session |
 | **Dev-mode timing and Phobos Scope** (`timing-scope-route`, answered: Scope's recorder [O]) | SP1 must not become a third timing format. **It writes Scope's captures** [O]; what that asks of Scope is in [that record](timing-and-phobos-scope.md#a-second-asker-dthorga-companion-22-dec-2026) |
 | **The handoff queue, claims, decisions, screen notes** | SP5's look covers Companion's own folders, or a kept Designs page shows a handoff already taken |
 | **The machine model's `ms-s6`**, and three kit follow-ups proposed as sessions (a recording's own cost shown apart, the memory watch's counters, threads called "busy") | No file in common. SP1 measures Companion, never a game, and repeats none of them |

@@ -194,6 +194,9 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
         if (WaitsToGiveWay) TryGiveWay();
     }
 
+    /// <summary>For a picture alone, before it is put on a map (Framework 0.938.0, the screens run): this many stages stand, and nothing is said.</summary>
+    internal void StandAt(int stages) => work.StandAt(stages);
+
     /// <summary>Gives way now, if every stage stands and it becomes something; on failure it is tried again each hour. True once it has.</summary>
     internal bool TryGiveWay()
     {

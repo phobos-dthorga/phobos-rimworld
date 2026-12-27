@@ -416,6 +416,15 @@ public sealed class CompPhobosDryDock : ThingComp
         });
     }
 
+    /// <summary>Dev mode only (YD30d, Framework 0.938.0): the whole basin at once, by the player's own order, so what refuses a player refuses this too.</summary>
+    void MoveAll(DockPumping way)
+    {
+        Order(way);
+        if (pumping != way) return;
+        Move(Basin.width * Basin.length, way == DockPumping.Flooding);
+        Finish(noted: false);
+    }
+
     /// <summary>Floods or drains up to this many cells, in the rule's order; how many changed.</summary>
     int Move(int cells, bool flooding)
     {
@@ -444,7 +453,8 @@ public sealed class CompPhobosDryDock : ThingComp
         return changed;
     }
 
-    void Finish()
+    /// <param name="noted">Whether the seen-in-play notes are written: a basin filled at once by a dev button proves nothing of the pumps.</param>
+    void Finish(bool noted = true)
     {
         bool flooding = pumping == DockPumping.Flooding;
         pumping = DockPumping.Still;
@@ -456,14 +466,14 @@ public sealed class CompPhobosDryDock : ThingComp
         if (flooding)
         {
             Messages.Message("PhobosDryDock_Flooded".Translate(parent.LabelShort.Named("DOCK")), parent, MessageTypeDefOf.PositiveEvent);
-            if (Seen.Wants("vehicles.dry-dock.flooded", parent))
+            if (noted && Seen.Wants("vehicles.dry-dock.flooded", parent))
                 Seen.Note("vehicles.dry-dock.flooded", parent, f.FloodedCells + " cells",
                     values: new[] { new KeyValuePair<string, double>("cells", f.FloodedCells), new KeyValuePair<string, double>("basin", f.BasinCells) });
         }
         else
         {
             Messages.Message("PhobosDryDock_Drained".Translate(parent.LabelShort.Named("DOCK")), parent, MessageTypeDefOf.PositiveEvent);
-            if (Seen.Wants("vehicles.dry-dock.drained", parent))
+            if (noted && Seen.Wants("vehicles.dry-dock.drained", parent))
                 Seen.Note("vehicles.dry-dock.drained", parent, f.BasinCells + " cells",
                     values: new[] { new KeyValuePair<string, double>("flooded", f.FloodedCells), new KeyValuePair<string, double>("basin", f.BasinCells) });
         }
@@ -591,6 +601,9 @@ public sealed class CompPhobosDryDock : ThingComp
                 icon = DockIcons.Stop,
                 action = () => Order(DockPumping.Still),
             };
+        if (!DebugSettings.ShowDevGizmos) yield break;
+        yield return new Command_Action { defaultLabel = "DEV: Flood now", icon = DockIcons.Flood, action = () => MoveAll(DockPumping.Flooding) };
+        yield return new Command_Action { defaultLabel = "DEV: Drain now", icon = DockIcons.Drain, action = () => MoveAll(DockPumping.Draining) };
     }
 
     public override string CompInspectStringExtra()

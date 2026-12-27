@@ -103,18 +103,20 @@ public static class RunScreens
         CloseAll();
     }
 
-    /// <summary>Closes every window, the main tabs and the selection, so each screen is seen alone.</summary>
+    /// <summary>Closes every window, the main tabs and the selection, and takes away what a picture put down, so each screen is seen alone.</summary>
     static void CloseAll()
     {
         foreach (Window window in Find.WindowStack.Windows.ToList())
             if (window is not ImmediateWindow) window.Close(doCloseSound: false);
         Find.Selector.ClearSelection();
+        RunPutDown.TakeAway();
     }
 
     /// <summary>Opens one screen; returns how to find its area on the screen, or null with the reason.</summary>
     static Func<Rect?>? Open(RunScreen screen, out string? why)
     {
         why = null;
+        if (screen.Thing.Length > 0) return RunPutDown.Put(screen.Thing, screen.Stage, out why);
         Thing? selected = null;
         Type? tabType = null;
         if (screen.Tab.Length > 0)
@@ -176,7 +178,7 @@ public static class RunScreens
             }
             return () => newest.IsOpen ? newest.windowRect : null;
         }
-        why = "the screen names no tab, main button or window to open";
+        why = "the screen names no tab, main button, window or thing to show";
         return null;
     }
 

@@ -683,6 +683,49 @@
       "says": "a {kind} on tile {tile}: ground {ground}, {worked} of {deposit} quadrums worked",
       "row": "3012",
       "why": "World industry slice 4, piece 3: a place's ground is its kind's count of the tile, 0 to 1, and its deposit is fixed when it is founded (IndustryPlaceRule.Deposit; 0 for a kind that never runs out, which the game leaves out, as it does a ground or a count of 0). A place with no kind or no tile could not be marked on the map."
+    },
+    {
+      "id": "dock-water-no-gate",
+      "title": "A map with a flooded dock has a gate to hold the water",
+      "source": "save",
+      "select": {"each": "map"},
+      "counts": {"water": {"terrain": "PhobosVehicles_DockWater", "layer": "temporary-terrain"}, "gates": {"def": "PhobosVehicles_DryDockGate"}},
+      "fault": "water > 0 and gates == 0",
+      "says": "{water} cells of dock water on a map with no dry dock gate",
+      "why": "The strategic submarine's yard, YD30b (docs/development/strategic-submarine-yard.md): a dock whose gate is lost is drained at once (CompPhobosDryDock.PostDeSpawn), so its water, a temporary terrain of ours over the dock floor, never stands without one. Water left behind could be taken off by nothing in play."
+    },
+    {
+      "id": "hull-unbuilt-on-dock-water",
+      "title": "A hull that is being built or overhauled lies on a dry dock floor",
+      "source": "save",
+      "select": {"def": "PhobosSubmarines_*", "class": "Vehicles.VehiclePawn", "place": "map"},
+      "read": {"building": "PhobosHullYard_Building", "overhaul": "PhobosHullYard_Overhauling"},
+      "counts": {"wet": {"terrain": "PhobosVehicles_DockWater", "layer": "temporary-terrain", "here": true}},
+      "when": "building == True or overhaul == True",
+      "fault": "wet == 1",
+      "says": "{id} is unfinished (building: {building}, overhaul: {overhaul}) and lies on dock water",
+      "why": "The strategic submarine's yard, YD30b: the dock refuses to flood while an unfinished hull lies in it (DryDockRule.Flood, HullUnbuilt), and an overhaul starts only in a drained dock (CompPhobosHullYard.OverhaulRefusal). Her middle cell stands for her."
+    },
+    {
+      "id": "hull-built-and-overhauled",
+      "title": "A hull is never being built and in overhaul at once",
+      "source": "save",
+      "select": {"def": "PhobosSubmarines_*", "class": "Vehicles.VehiclePawn"},
+      "read": {"building": "PhobosHullYard_Building", "overhaul": "PhobosHullYard_Overhauling", "trials": "PhobosHullYard_Trials"},
+      "fault": "overhaul == True and building == True",
+      "says": "{id}: building {building}, overhaul {overhaul}, trials {trials}",
+      "why": "The strategic submarine's yard, YD21 and YD30b: an overhaul is refused to a hull whose build is not finished, and both share one work site, so with both set her builders would only ever see the overhaul."
+    },
+    {
+      "id": "staged-work-with-nothing-brought",
+      "title": "A stage that has been worked on has goods brought for it",
+      "source": "save",
+      "level": "look",
+      "select": {"class": "Phobos.Framework.Buildings.Building_PhobosStagedBuild"},
+      "read": {"done": "PhobosStagedBuild_Done", "share": "PhobosStagedBuild_Share", "brought": "PhobosStagedBuild_Brought[*]"},
+      "fault": "share > 0 and (sum(brought) == 0 or sum(brought) == None)",
+      "says": "{id} is {round(share, 2)} through the stage after {done} finished ones, with nothing brought for it",
+      "why": "The strategic submarine's yard, YD30b: work on a stage waits until every good is there (StagedWork.Ready), and what was brought is counted until the stage is finished. A look, not a fault: another author's stage may ask for no goods. How many of each good a stage still wants is in the Defs, not the save, so python scripts/query-save.py works says the rest: a stage worked on before its goods were all there, and a frame left standing under the hull it became."
     }
   ]
 }

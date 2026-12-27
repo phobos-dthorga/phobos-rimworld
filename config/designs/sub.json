@@ -1546,6 +1546,22 @@
         "SB71",
         "YD30",
         "YD31"
+      ],
+      "built": [
+        {
+          "mod": "D'thorga Framework",
+          "version": "0.938.0"
+        },
+        {
+          "repository": "phobos-modkit",
+          "mod": "Phobos ModKit",
+          "version": "1.347.0"
+        },
+        {
+          "repository": "phobos-companion",
+          "mod": "D'thorga Companion",
+          "version": "0.231.0"
+        }
       ]
     },
     {

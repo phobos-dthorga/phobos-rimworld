@@ -590,7 +590,7 @@ tells the owner each one, its default and where it is.
 | **`dp`, design progress** ([record](design-progress.md)) | DP6, DP7 | Each open card names its piece. A build session readies this repository's commit marking a piece built before a changelog names it |
 | **`sp-s9` and `sp-s10`** (sketches there) | "Reopen where you were" would keep the Edit board's and Publish's unsaved work on disk; "Quiet while playing" needs the same "a game is running" look as CG17 | None now. Whoever firms them reads CG4 and CG17 first, so the rule lives once |
 | **`ta`, accepting tests** | `ta-s5` (no go) shares Companion's `docs/test-list.md` | None. Companion's rows are looks and take no claims; rows from 22 are claimed at build |
-| **`sub-yd-s8`** (go given; a Companion page) | Its page must say how Look again reads it | None in its list: the page-rules test holds it (CG3) |
+| **`sub-yd-s8`** (a Companion page; built 28 Dec 2026) | Its page must say how Look again reads it | None in its list: the page-rules test holds it (CG3) |
 | **Joined statements** (Companion `docs/joined-statements.md`) | W4, "One mod goes by four names"; its slice 5; "About this" at the panel's top; its Shift+I is taken by Plans | `cg-s2` owns a mod's copies, IDs and links, and joined statements uses them. Pointers at build |
 | **Mod installs** ([record](mod-installs.md)), `config/cleanup.json`, `scripts/deploy.py` | Written for one zip per backup | `cg-s5.5`, in this repository |
 | **Companion's docs** | `cross-links.md`, `search.md`, `performance.md`, `privacy.md`, `online.md:37`, `later.md:79, 144, 145, 160`, `architecture.md:208, 504`, the release audit, nine Guide entries | At build. **Word budgets are tight** (privacy 191 words left, cross-links 270): tighten the page first |

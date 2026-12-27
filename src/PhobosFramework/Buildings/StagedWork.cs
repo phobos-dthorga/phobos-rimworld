@@ -108,6 +108,13 @@ public sealed class StagedWork
         return Finished;
     }
 
+    /// <summary>For a picture alone (Framework 0.938.0): this many stages stand, with no goods brought, no message and no note.</summary>
+    internal void StandAt(int stages)
+    {
+        Restart();
+        done = Mathf.Clamp(stages, 0, Count);
+    }
+
     /// <summary>A hit takes work back off the stage under way (YD10), never a finished one. How much of the stage it took.</summary>
     public float Hit(float damage)
     {

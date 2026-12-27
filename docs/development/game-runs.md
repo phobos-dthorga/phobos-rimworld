@@ -201,7 +201,8 @@ flowchart LR
 - **How a screen is opened** (agent choices): the game closes every window and the selection first, and keeps the game paused. A
   `tab` with nothing to `select` opens on the first thing that has that tab, the player's own first; `open` makes the window new, or
   calls its own `Open` method, each parameter filled from what is selected (the thing, its comp, its map, the map's place, a
-  colonist), the overload this save fills best chosen; `mainTab` opens a main button. A screen that cannot be opened on this save is
+  colonist), the overload this save fills best chosen; `mainTab` opens a main button. **A `thing` is put down on the first clear ground of the map for its picture alone**, with `stage` of
+  its stages standing, and taken away again (Framework 0.938.0; [her yard](strategic-submarine-yard.md), YD31a). A screen that cannot be opened on this save is
   **passed over with the reason**, never a finding; errors in our log while drawing one still are.
 - **Compared** at 0.5% of pixels differing by more than 24 of 255 (agent defaults, per kind in the config); the kit reads the PNGs
   itself, so nothing need be installed. "Code changed" means a file in the screen's `code` changed in the repository since it was

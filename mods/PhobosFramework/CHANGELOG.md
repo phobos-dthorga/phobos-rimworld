@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.938.0] - 2026-12-28 - Draft
+
+Tools for what is built in stages (slice sub-yd-s8; docs/development/strategic-submarine-yard.md, YD30 and YD31). Nothing in play changes. No setting is added, removed or given a new default.
+
+### For modders
+
+- Development mode: a dry dock has DEV: Flood now and DEV: Drain now, refused where a player's own order would be.
+- The screens run can put a thing down on clear ground for its picture alone, at any of its stages (thing and stage in a request), and takes it away again.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.937.0] - 2026-12-28 - Draft
 
 Others learn of a great work the colony is building (slice sub-yd-s7; docs/development/strategic-submarine-yard.md, YD29; the owner's card yd-region-notice). The figures and the words are

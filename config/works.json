@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "game": "rimworld",
+  "description": "What our mods build in stages, and what wears and is refitted, for phobos-modkit's bills (python -m phobos_modkit bills tree) and rimworld-save's works report (python scripts/query-save.py works); external/phobos-modkit/docs/works.md says its shape, docs/development/strategic-submarine-yard.md (YD30) why it is here. stages: where in a Def the list of stages is. save: where the game keeps how far each is; its keys are those StagedWork, SiteBuild and CompPhobosHullYard write, pinned by tests/test_works_save_keys.py. benchWorkPerDay: a day of 60,000 ticks, half of it worked, as StagedBuildRule counts a day at the site.",
+  "defs": {"folders": ["mods"], "with": ["SmashPhil.VehicleFramework"]},
+  "benchWorkPerDay": 30000,
+  "goodNames": {"Steel": "steel", "Plasteel": "plasteel", "ComponentIndustrial": "component", "ComponentSpacer": "advanced component", "WoodLog": "wood",
+    "Chemfuel": "chemfuel", "Uranium": "uranium", "Gold": "gold", "Silver": "silver", "Cloth": "cloth"},
+  "works": [
+    {
+      "id": "blocks",
+      "defs": "ThingDef",
+      "stages": "modExtensions/li[@Class='Phobos.Framework.Buildings.PhobosStagedBuildExtension']/stages/li",
+      "then": {"path": "modExtensions/li[@Class='Phobos.Framework.Buildings.PhobosStagedBuildExtension']/becomes", "work": "machinery"},
+      "save": {
+        "select": {"class": "Phobos.Framework.Buildings.Building_PhobosStagedBuild"},
+        "done": "PhobosStagedBuild_Done", "share": "PhobosStagedBuild_Share", "brought": "PhobosStagedBuild_Brought"
+      }
+    },
+    {
+      "id": "machinery",
+      "name": "her last stages, in the dock",
+      "defs": "Vehicles.VehicleDef",
+      "stages": "comps/li[@Class='Phobos.VehicleSystems.CompProperties_PhobosHullYard']/stages/li",
+      "before": "comps/li[@Class='Phobos.VehicleSystems.CompProperties_PhobosHullYard']/stagesBefore",
+      "save": {
+        "select": {"def": "PhobosSubmarines_*", "class": "Vehicles.VehiclePawn"}, "when": "PhobosHullYard_Building",
+        "done": "PhobosHullYard_Done", "share": "PhobosHullYard_Share", "brought": "PhobosHullYard_Brought"
+      }
+    },
+    {
+      "id": "overhaul",
+      "name": "overhaul",
+      "defs": "Vehicles.VehicleDef",
+      "billed": false,
+      "stages": "comps/li[@Class='Phobos.VehicleSystems.CompProperties_PhobosHullYard']/overhaul/li",
+      "save": {
+        "select": {"def": "PhobosSubmarines_*", "class": "Vehicles.VehiclePawn"}, "when": "PhobosHullYard_Overhauling",
+        "done": "PhobosHullYard_Overhaul_Done", "share": "PhobosHullYard_Overhaul_Share", "brought": "PhobosHullYard_Overhaul_Brought"
+      }
+    },
+    {
+      "id": "power",
+      "defs": "WorldObjectDef",
+      "stages": "modExtensions/li[@Class='Phobos.Framework.PowerLines.PhobosPowerStationExtension']/stages/li",
+      "save": {
+        "world": {"def": "PhobosFramework_Power*"},
+        "done": "PhobosPowerStationDone", "share": "PhobosPowerStationWorked", "brought": "PhobosPowerStationBrought", "paid": "PhobosPowerStationPaid"
+      }
+    },
+    {
+      "id": "radar",
+      "defs": "WorldObjectDef",
+      "stages": "modExtensions/li[@Class='Phobos.Radio.PhobosRadarSiteExtension']/stages/li",
+      "save": {
+        "world": {"def": "PhobosRadio_Radar*"},
+        "done": "PhobosRadarSite_Done", "share": "PhobosRadarSite_Worked", "brought": "PhobosRadarSite_Brought", "paid": "PhobosRadarSite_Paid"
+      }
+    }
+  ],
+  "bills": {
+    "types": ["Phobos.Framework.Bills.PhobosStageBillDef"],
+    "supplies": ["Phobos.Framework.Bills.PhobosRoleSupplyDef", "Phobos.VehicleSystems.PhobosVehiclePartSupplyDef"]
+  },
+  "wear": [
+    {
+      "select": {"def": "PhobosSubmarines_*", "class": "Vehicles.VehiclePawn"},
+      "values": "PhobosVehicleSystems_Values",
+      "systems": "Phobos.VehicleSystems.PhobosVehicleSystemDef"
+    }
+  ]
+}

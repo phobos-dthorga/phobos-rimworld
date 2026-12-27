@@ -68,6 +68,8 @@ public static class GameRunRule
     /// names a screen to open and save as KEY.png. A screen's fields: <c>select</c> (what to select first: a defName, with * for any
     /// letters, a thing's or comp's class, or <c>colonist</c>), <c>tab</c> (an inspect tab's class, opened on what is selected, or on
     /// the first thing that has it), <c>mainTab</c> (a main button's defName) and <c>open</c> (a window's class, made new, or <c>Class:Method</c>, a static method that opens one).
+    /// Or (Framework 0.938.0) <c>thing</c>, a defName put down on clear ground for its picture alone, with <c>stage</c>, how many of its stages
+    /// stand where it is built in stages; a stage that is no whole number is passed over.
     /// <c>trip KEY select=KIND times=N</c> (Framework 0.732.0, rooms that close RL8) asks for N round trips of every place of a kind
     /// registered with <c>RoomTrips</c> (* for any letters); times is 1 to <see cref="MostTrips"/>, else <see cref="DefaultTrips"/>. Blank lines,
     /// lines starting with #, unknown lines and unknown fields are passed over, so an older game reads a newer request.
@@ -95,6 +97,10 @@ public static class GameRunRule
                         case "tab": screen.Tab = value; break;
                         case "mainTab": screen.MainTab = value; break;
                         case "open": screen.Open = value; break;
+                        case "thing": screen.Thing = value; break;
+                        case "stage":
+                            if (int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out int stage)) screen.Stage = stage;
+                            break;
                     }
                 }
                 request.Screens.Add(screen);
@@ -198,4 +204,10 @@ public sealed class RunScreen
 
     /// <summary>A window's class, or Class:Method.</summary>
     public string Open = "";
+
+    /// <summary>A thing's defName, put down for its picture alone and taken away again; empty for none.</summary>
+    public string Thing = "";
+
+    /// <summary>How many of the thing's stages stand in the picture; null for a thing that is not built in stages.</summary>
+    public int? Stage;
 }

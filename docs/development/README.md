@@ -118,7 +118,7 @@ research or design with nothing built, and **living** means kept current by ever
 - [Other factions' boats](strategic-submarine-other-boats.md) (20 Dec 2026): the submarine's Part J, OB1-OB14. Who keeps one and her berth built.
 - [Her plant, air, water and food](strategic-submarine-plant.md) (16 Dec 2026): the submarine's Parts C and D, SP1-SP20. Built.
 - [Her tubes, our missile and a missile defence](strategic-submarine-tubes.md) (17 Dec 2026): Part H and SB62, TB1-TB27. Built.
-- [Her yard: building her, keeping her, and the tools](strategic-submarine-yard.md) (17 Dec 2026): Part L, YD1-YD34. Dock, stages, her own vehicle built.
+- [Her yard: building her, keeping her, and the tools](strategic-submarine-yard.md) (17 Dec 2026): Part L, YD1-YD34. Built but YD32-YD34, for other authors.
 - [Her people](strategic-submarine-people.md) (18 Dec 2026): the submarine's Part E, PE1-PE36: watches, comforts, daylight, mail, sickness. Built.
 - [Loss, escape and raising her](strategic-submarine-loss.md) (18 Dec 2026): Part K, LS1-LS34: loss, escape, rescue, the wreck. LS1-LS9 built, the rest not.
 - [What the world makes of her](strategic-submarine-world.md) (18 Dec 2026): Part I, WM1-WM38: deterrence, treaties, ports, strikes. Design; eight cards.

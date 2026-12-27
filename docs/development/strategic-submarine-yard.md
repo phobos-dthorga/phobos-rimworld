@@ -12,8 +12,9 @@ crews and shore power** (YD17 to YD23: Framework 0.935.0, D'thorga Submarines 0.
 sell her parts, and parts traders a dock's gear** (YD24 to YD26: Framework 0.936.0, D'thorga Submarines 0.32.0, D'thorga Vehicles 0.181.0, D'thorga Industry 0.11.0;
 [as built](#as-built-who-sells-what-yd24-to-yd26-28-dec-2026)). **What the colony buys moves prices, others learn that she is being
 built, and towns offer to supply her** (YD27 to YD29: Framework 0.937.0, D'thorga Signals and Society 0.567.0, D'thorga Submarines 0.33.0;
-[as built](#as-built-what-building-her-does-to-a-region-yd27-to-yd29-28-dec-2026)). **The
-rest is designed, not yet built**. The owner answered the second slice's five cards on 18 Dec 2026, all as the agent leaned. It is Part L (SB66 to SB72) of [the strategic submarine](strategic-submarine.md),
+[as built](#as-built-what-building-her-does-to-a-region-yd27-to-yd29-28-dec-2026)). **Her build can be read from a save, checked, priced and pictured,
+and D'thorga Companion shows it** (YD30 and YD31: Framework 0.938.0, phobos-modkit 1.347.0, Companion 0.231.0;
+[as built](#as-built-the-tools-yd30-and-yd31-28-dec-2026)). **What is left is the contract for other authors** (YD32 to YD34), and the pictures still to be painted. The owner answered the second slice's five cards on 18 Dec 2026, all as the agent leaned. It is Part L (SB66 to SB72) of [the strategic submarine](strategic-submarine.md),
 which the owner opened for building toward feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as
 feature-complete as soon as possible"). Rows YD1 to YD34. **The owner answered all eleven cards on 17 Dec 2026** ([the cards](#the-cards)):
 ten as the agent leaned, and one against it: **her hull sections are also sold by towns with a shipyard hall** (YD25). The rows below
@@ -511,6 +512,42 @@ or here only where it reads this game's saves.
 | YD31a | **`game-runs.py` pictures of each stage**, on a copy of the owner's save (GR3), against the accepted ones | That each stage's picture shows what is built, and only that (the shared rule on upgrades and pictures, both ways) |
 | YD31b | **A Companion page, "Works in stages"**, game-free: every staged build in a save (her, power stations, radar sites), its stage and what it waits for; her refit list beside it [A]. **It waits for Companion's page rules and follows them** ([Companion's own speed, SP3](companion-speed.md#sp3-the-page-rules), slice `sp-s2.1`; the owner, card `sp-page-rules-order`, 22 Dec 2026: the page rules first) | The owner sees the yard without opening the game |
 | YD31c | **The patrol replay** (SB71's first tool) | **Belongs to Part F's record** ([finding and depth](submarine-finding-and-depth.md)), where SB40's figures are set; named here so it is not lost |
+
+### As built: the tools (YD30 and YD31, 28 Dec 2026)
+
+D'thorga Framework 0.938.0, phobos-modkit 1.347.0 and D'thorga Companion 0.231.0 (slice sub-yd-s8). **All of them only read**, but the dev buttons.
+
+| # | The tool | What it does |
+| --- | --- | --- |
+| YD30a | `python scripts/query-save.py works` | Every work built in stages in a save (her hull, her last stages, an overhaul, power places, radar sites): its stage, the one thing it waits for and what it still takes; then what wears and is due a refit. Where our mods save it is `config/works.json` |
+| YD30b | `python scripts/query-save.py checks` | Four checks: a flooded dock with no gate, an unbuilt hull standing on dock water, a hull being built and overhauled at once, and, to look at, work done on a stage with nothing brought |
+| YD30c | `python -m phobos_modkit bills tree --root ../../.. --work "strategic submarine on the blocks"` (from `external/phobos-modkit/python`) | Every stage's goods opened down to raw goods, the days at the site and at each bench, and the slowest bench |
+| YD30d | Dev buttons on the dock | **DEV: Flood now** and **DEV: Drain now**, refused where a player would be. Finishing a stage and a month's patrol were there already |
+| YD31a | `python scripts/game-runs.py take --kind screens` | Four more pictures: her hull with none, one, two and three stages standing, each put down on clear ground of the save's copy and taken away again |
+| YD31b | **Works in stages**, a page of D'thorga Companion | The same report as YD30a, for any game whose repository has a `config/works.json` |
+
+**What she costs, by the bill tree** (the figures the design left to be checked; worked out from our Defs):
+
+| | At the site | At benches | Together |
+| --- | --- | --- | --- |
+| **Person-days** | 170 | 123 | 293 |
+
+- **For ten people that is about 29 days, the two quadrums YD5 set.** Its hand sum was 290.
+- **The hull shop is the slowest bench**: 110 of the 123 days. Four people at it take about 28 days, as long as the whole; with one person at it she takes most of two years. A second
+  hull shop, or sections bought from a town's shipyard, shortens the wait; a second dock does not.
+- **Raw goods**: about 10,280 steel, 940 plasteel, 315 components, 240 wood and 200 chemfuel.
+- **An overhaul** is 114 person-days.
+
+**What differs from the design's rows:**
+
+- **"A stage done with its goods missing" cannot be read from a save**, since a finished stage's goods are gone into it. The check looks for work on the stage under way with nothing brought.
+- **"A frame and her vehicle both present" is no fault**: a colony may build a second. The works report shows two on one spot as something to look at.
+- **"A boat on water with the gate shut and dry beside it" has no check**: the gate has no open or shut of its own, and a part-flooded basin is how a dock fills.
+- **Her stages have no pictures of their own yet**, so each shows the game's own frame look, filled further. Nobody has asked for them to be painted: a request for the three in YD5's table is the
+  next step for her art. The run is ready for them, and nobody has run it yet.
+- **YD31c, the patrol replay, is not here**: it belongs to [finding and depth](submarine-finding-and-depth.md).
+
+**A next game** needs an adapter that reads its saves into the same snapshot, and its own `config/works.json` (the kit's `docs/works.md`).
 
 ## Part seven: a contract for other authors (SB72; YD32 to YD34)
 
