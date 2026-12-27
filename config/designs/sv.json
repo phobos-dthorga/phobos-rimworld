@@ -127,14 +127,21 @@
   },
   {
    "id": "sv-s7",
-   "name": "Backup by link, and the size of a mind",
-   "state": "sketch",
+   "name": "Backup by link: a mind as a file in the store, a second copy in another home, and coming back without the days since",
+   "state": "firm",
+   "after": [
+    "sv-s2"
+   ],
    "rows": [
     "SV13",
-    "SV14"
+    "SV14",
+    "SV119-SV128"
    ],
-   "waits": [
-    "the computers kit's copies (CK16), which are on no list yet"
+   "touches": [
+    "src/PhobosFramework/Computing/DataStore.cs",
+    "src/PhobosRadio/Services/DataWays.cs",
+    "src/PhobosFramework/Uninstall/",
+    "record: docs/development/computers-kit.md"
    ]
   },
   {
@@ -247,7 +254,8 @@
    "state": "sketch",
    "rows": [
     "SV83",
-    "SV118"
+    "SV118",
+    "SV129"
    ]
   },
   {

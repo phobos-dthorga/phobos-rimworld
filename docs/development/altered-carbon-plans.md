@@ -1,6 +1,6 @@
 # Altered Carbon 2: the plans for the owner's picks (28 Dec 2026)
 
-**Status (28 Dec 2026):** nothing here is built. Planned, each waiting for its cards and the owner's go: `sv-s2`, `sv-s3`, `sv-s4`, `sv-s6`. The ideas and the
+**Status (28 Dec 2026):** nothing here is built. Planned, each waiting for its cards and the owner's go: `sv-s2`, `sv-s3`, `sv-s4`, `sv-s6`, `sv-s7`. The ideas and the
 owner's answers are in [Altered Carbon 2 tie-ins](altered-carbon-tie-ins.md) (SV1 to SV83); the list is `config/designs/sv.json`.
 
 **The owner's go** [O], card `sv-first-steps`, 27 Dec 2026: "All six picks, each planned". **It is a go to plan, not to build.**
@@ -18,6 +18,7 @@ anybody resleeved, copied or cast yet, so what is said of play is the code's wor
 | `sv-s3` | [Life support through a power cut](#life-support-through-a-power-cut-sv-s3) | SV94 to SV100, with SV25, SV36 and SV45 | Nothing | `sv3-which`, `sv3-bay`, `sv-go-s3` | None |
 | `sv-s4` | [A cast on our links](#a-cast-on-our-links-sv-s4) | SV101 to SV108, with SV1 to SV3 and SV12 | `sv-s2` | `sv4-grades`, `sv4-default`, `sv-go-s4` | "Casts may use radio links", **on** |
 | `sv-s6` | [The stack beacon](#the-stack-beacon-sv-s6) | SV109 to SV115 and SV117, with SV39, SV41 and SV63 | `sv-s2` | `sv6-one-kind`, `sv6-whose`, `sv6-who-hears`, `sv-go-s6` | None |
+| `sv-s7` | [Backup by link](#backup-by-link-sv-s7) | SV119 to SV128, with SV13 and SV14 | `sv-s2` | `sv7-giving`, `sv7-two`, `sv-go-s7` | "Minds may be kept as copies", **off** |
 
 - **Whatever needs their mod loads only with it**, looks their names up, and switches itself off with one log line when one has moved. The
   few parts every player would get say so. Nothing of theirs is copied: their licence allows patches and forbids copies.
@@ -324,3 +325,80 @@ to find the exact place." In each display mode it has one name. No new keys. Wit
 | A person sent by courier (SV16) | A lost courier is a lost vehicle: SV115 |
 | **Removing their mod, or ours, from a save** | A place holding their stack goes with their mod, as every stack does. Without ours the place goes and its stack with it: the uninstall page says to fetch them first |
 | **A next game** | The beacon and the two-step finding know nothing of RimWorld or stacks |
+
+## Backup by link (`sv-s7`)
+
+**In one line:** a person may leave a copy of themself in the home's data store, and a second one somewhere else by link; if their stack is
+truly destroyed they can come back from it, without the days since.
+
+### What the plan found [C]
+
+- **It need not wait for the computers kit's copies (CK16).** A mind is one more kind of file in the store that is built. CK16 would add
+  a second rack or a tape, and is welcome later. **The wait is taken off this slice.**
+- **"Registering" at their matrix is not a backup**, and nothing of theirs restores a destroyed stack.
+- **A mind fills a lot of disk.** At 2 TB (card `sv-mind-size`), one person is **four of the 500 GB disks**; a spacer crystal of 20 TB holds ten.
+  A home that wants everybody safe buys a server room for it.
+
+### How long a copy takes
+
+| Road | Speed | One mind of 2 TB |
+| --- | --- | --- |
+| The local cable, limited by one hard disk | 100 MB/s | 5.6 hours |
+| The local cable with fast disks | 1 Gbit/s | 4.4 hours |
+| Microwave, 6 GHz, strong | 60 Mbit/s | 3 days |
+| The wireless at home, shared | 30 Mbit/s | 6 days |
+| A satellite with a beam | 225 kbit/s | About 820 days: over 13 of the game's years |
+| A data modem | 48 kbit/s | About 3,900 days: 64 of the game's years |
+
+So **somewhere else means a microwave path, or carrying a disk there**. The player is told minds are squeezed by a compression nobody alive
+quite understands [O: the owner's reason], in the world's own words.
+
+### The rows
+
+| # | Row | What it is | Cost | Risk |
+| --- | --- | --- | --- | --- |
+| SV119 | **A mind is a file** | A new kind of file in the store: whose, when, how large. It never makes room for other files, and **no full store ever deletes it by itself** | One entry each | None |
+| SV120 | **Giving a copy** | The person lies in the neural connector while it is read, for as long as the table says. The player orders it, or sets "every quadrum" for a person. Card `sv7-giving` | One job | A person is away from work |
+| SV121 | **One copy each, the newest** | A new copy replaces the old one only when it is whole. An interrupted one costs only the time | A swap | None |
+| SV122 | **A second copy somewhere else** | Another home with a store takes a copy by link or by a carried disk. It is what saves people when the home burns | A long, slow transfer, as any | None |
+| SV123 | **"One copy only"** | The store's page and the person's card say when, where and how many. A failed disk that held the last one is an alert with their name | While open; once at a failure | A loss, told |
+| SV124 | **Only for someone who is gone** | A copy can be woken only when the person is **gone** (SV88): no living body and no stack anywhere, the lost ones of `sv-s6` included | One question | **Stops** two of one person by accident |
+| SV125 | **Coming back** | The copy is written to an empty stack at the matrix, taking as long as it took to read. A sleeve and a surgeon do the rest, as their mod has it | One job | None |
+| SV126 | **What is missing** | Skills, practice hours, memories and opinions are those of the day of the copy (card `sv-backup-loss`). **Others keep theirs.** The letters written since are there for them to read, in a hand they know | None | The price of it |
+| SV127 | **They know** | A thought for the lost days, by how many there are: "I am told I was brave." Those who mourned them are glad and uneasy | Once | None |
+| SV128 | **If the first one turns up** | A beacon found late, a stack taken back from raiders: card `sv7-two` | Once | A question worth having |
+| SV129 | **Who could read it** | A mind on a rack is everything that person knew. A stolen rack or disk takes it. **Nobody steals one unless "Others deal as you do" is on**; what they learn follows [the knowledge kit](faction-attacks.md) | With SV83 | High, there |
+
+### The screens, against the seven lines
+
+The store's page gains a part named **People**: each with a word for their state ("Kept 12 days ago, here and at the coast"), never a colour
+alone; sizes in TB and times in hours; a copy under way ends in one sentence saying when it will be whole and what would stop it. The person's card
+uses the same words. With no copies it says to choose somebody and a connector. No new keys.
+
+### The four questions, risk and setting
+
+- **Lets** the player insure a person. **Stops** nothing; the time lying down and the disks are the price. **Changes** what a fast path to a
+  second home is worth, and how dearly a stack is guarded. **Noticed by** everyone who knew them: friends, pen pals, the
+  gazette ("Returned"), a town they serve.
+- **Risk: high** [A]: days of a person's life go at once, on a death nobody chose. **Setting: "Minds may be kept as copies", off.**
+- **Switched off again,** copies are kept and cannot be woken or added to.
+
+### Removal, saves and speed
+
+- **The copies hold their mod's own data**, in our tie-in's part of the save. Without their mod they are gone, as every stack is. Without
+  ours, the living are untouched and the copies are gone: **the uninstall page lists the people who exist only as a copy** and asks that they be woken first.
+- **Save size:** each copy is another whole mind in the file. **Measure it on one person before this is offered for a hundred.**
+- Nothing runs each tick: a transfer is looked at as every other file's is.
+
+### Checked against what comes later
+
+| What | How this fits |
+| --- | --- |
+| Who is this person (`sv-s2`) | **Must come first**: "gone" and "the same person again" are its words |
+| People as freight (`sv-s8`), kept until the copy is proved | The same transfer and the same file, with the original asleep instead of dead |
+| Rolling back, safekeeping, the puppet leader (`sv-s17`, `sv-s21`) | They wake or keep a copy against its owner's will. **SV124 refuses them today**, and each brings its own order and setting |
+| Stored minds at work (`sv-s9`) | A copy on a rack is asleep. Waking one there is that slice's, never this one's |
+| CK16's second rack and tape | Then a mind is copied like any file, and "one copy only" counts them |
+| Persona cores that go rogue (SV22) | They reach the store through the same page, within their own setting (off) |
+| Patient charts (RMD9) | The chart is a different file, smaller by a million, and stays readable while its owner is dead |
+| **A next game** | "A person as a file" needs only its size and what is in it; the store is already game-free |

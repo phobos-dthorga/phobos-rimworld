@@ -349,6 +349,90 @@
    "slices": [
     "sv-s6"
    ]
+  },
+  {
+   "id": "sv7-giving",
+   "question": "How does a person give a copy of their mind to the data store? One copy is about 2 TB and takes 4 to 6 hours over your cables.",
+   "options": [
+    {
+     "id": "lie-down",
+     "label": "They lie in the neural connector",
+     "detail": "Half a day away from work each time. You order it, or set it to every quadrum"
+    },
+    {
+     "id": "asleep",
+     "label": "While they sleep",
+     "detail": "From a bed near the matrix, over a night. Free, so everybody would always have one"
+    },
+    {
+     "id": "unnoticed",
+     "label": "By itself, always",
+     "detail": "By wireless, six days for each person, one after another"
+    }
+   ],
+   "lean": "lie-down",
+   "why": "A copy worth having should cost a morning, or nobody ever fears a death again",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s7"
+   ]
+  },
+  {
+   "id": "sv7-two",
+   "question": "Somebody was restored from their copy, and then their lost stack is found after all. What is the one on the stack?",
+   "options": [
+    {
+     "id": "both",
+     "label": "A second one of them",
+     "detail": "Both are people. The one found keeps the lost days; the one restored has papers as a copy. What happens next is yours"
+    },
+    {
+     "id": "first-wins",
+     "label": "The first one, and the restored one is the copy's guest",
+     "detail": "The found one takes back the name, licence and letters; the restored one is asked to become their own person"
+    },
+    {
+     "id": "never",
+     "label": "It cannot be woken",
+     "detail": "A stack whose person is alive elsewhere stays asleep until you wipe it"
+    }
+   ],
+   "lean": "both",
+   "why": "It is the honest answer, the hard one, and the duplicates you already have can carry it",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s7"
+   ]
+  },
+  {
+   "id": "sv-go-s7",
+   "question": "Altered Carbon 2, slice sv-s7: a copy of a person kept in the data store, and in a second home by link, for the day their stack is destroyed. Its setting starts off. Build it, after sv-s2?",
+   "options": [
+    {
+     "id": "go",
+     "label": "Go, build it",
+     "detail": "It no longer waits for the computers kit's copies"
+    },
+    {
+     "id": "later",
+     "label": "Not yet",
+     "detail": "A destroyed stack stays the end"
+    },
+    {
+     "id": "change",
+     "label": "Change the plan first",
+     "detail": "Say what in a note"
+    }
+   ],
+   "lean": "later",
+   "why": "It takes the most from a death of anything here. Play with the beacon first, and see whether you still want it",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s7"
+   ]
   }
  ]
 }
