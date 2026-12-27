@@ -459,7 +459,8 @@ Your own things, places you have a map on and quest sites always show.
   there further than a heavy barrage does.
 - **Leave the band you talk on alone**, or move your talk to another: your own radios are drowned too in what a jammer covers.
 - **Each starts on standby**, silent and drawing a tenth of its power.
-- **It heats while it sends.** At its limit it stops to cool, and starts again by itself. The light models last longer.
+- **It heats while it sends.** At 95 °C it falls to a **quarter of its power** until it is below 75 °C, then goes back up by itself: heavy barrage after about 8 hours from cold, the
+  light band jammer after about 20. A cooler day, a rest on standby or the **jammer cooling** upgrade holds it off. An **amplifier stage** heats it twice as fast.
 - **Allies take offence.** A friendly or neutral town whose radios you drown (its nearby radios within about a tile, its shortwave much
   further) writes to you, and a message warns you, after 6 hours; then its faction thinks less of you, a point every 6 hours, never below zero.
 

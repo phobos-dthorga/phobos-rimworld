@@ -65,7 +65,7 @@
   <PhobosVlf_FillOn>Sends filler between messages, so nobody listening can count its traffic.</PhobosVlf_FillOn>
   <PhobosVlf_FillOff>Stands by between messages, at a fraction of its power; anyone listening can count when it sends.</PhobosVlf_FillOff>
   <PhobosVlf_FillLabel>Send filler</PhobosVlf_FillLabel>
-  <PhobosVlf_FillDesc>While on, the station keeps sending filler with nothing to say, so anyone listening hears it at every hour and cannot tell when real messages go. It draws its full power all the time.
+  <PhobosVlf_FillDesc>While on, the station keeps sending filler with nothing to say, so anyone listening hears it at every hour and cannot tell when real messages go. It draws its full power all the time, and in hot weather gets too hot sooner.
 
 While off, it stands by between messages at {SHARE} of its power, and sends at full power only while something waits on the timetable.</PhobosVlf_FillDesc>
   <PhobosVlf_LogFlare>{STATION}: a solar flare has thickened the sky's lowest layer. The long-wave signal stepped in strength and carries on, while the shortwave sky is lost on the sunlit side.</PhobosVlf_LogFlare>

@@ -369,6 +369,8 @@ day. VL14 to VL16, with what is not built named at the end.
   [the tubes record](strategic-submarine-tubes.md)): `Silent(hull, hours)`. A VLF letter or broadcast she hears marks her too.
 - **Cost** (stated, not measured): nothing by the tick. Once a game hour for each transmitter on the air, one pass over the VLF listeners;
   the line's tiles once for each change to the power lines.
+- **It gets too hot** (Radio 0.559.0, slice ms-s8.4) [O, card ms-radio-heat]: after many hours in hot weather it rings at a quarter of its power, 6 dB down, so about 20 m less deep,
+  until it has cooled ([as built](machine-systems.md#the-big-transmitters-heat-as-built-slice-ms-s84-27-dec-2026)). The VLF stations do the same.
 - **Not built**: a world-map view of each tile's rock before the player commits (VL15's planning view), recon satellites seeing the line,
   and the boat's own answer to a long silence (TB17's).
 - **Tests**: rows 2671, 2672 and 2680 in the [test pass](in-game-test-pass.md). The bell's icon shipped in 0.508.1, the owner's pick; the slow letter's in 0.510.1, from a second round of four

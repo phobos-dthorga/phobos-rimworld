@@ -1,6 +1,6 @@
 # One systems model for vehicles and buildings (11 Dec 2026)
 
-**Status (23 Dec 2026):** partly carried out; its slices are listed in `config/designs/ms.json` (ms-s1 to ms-s13; ms-s11 to ms-s13 are [what the fine chemicals works asks](#what-the-fine-chemicals-works-asks-of-the-model-24-dec-2026), added 24 Dec 2026; their cards were answered the same day): [an audit of every machine of ours and the plan to finish](#the-audit-of-18-dec-2026). Slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slice 2's first part built (Framework 0.629.0, the wood chipper: [as built](#slice-2-first-part-as-built-framework-06290)); slice 2's second part built (Framework 0.631.0: parts by role, a building's own draw, shedding, the one alert, a tab for every machine: [as built](#slice-2-second-part-as-built-framework-06310)); slice 3's first part built (Framework 0.722.0: the power-net ledger and the generator hall: [as built](#slice-3-first-part-as-built-framework-07220)); slice 3 finished (Framework 0.795.0, Signals and Society 0.523.0: radioisotope generators, standby batteries, upgrades that move a machine's parameters: [as built](#step-2-as-built)); a second recording read for step 4 (20 Dec 2026: [the figures](#the-recording-of-20-dec-2026-after-steps-1-and-2)), the kinds it lacks still wanting one; slice 4 built (Framework 0.812.0: Chemistry's works as one kind of building machine, with one log, one alert and one mending rule: [as built](#step-3-as-built)); a works' readings made quantities of the model, with a Machine tab (Framework 0.831.0, the owner's card ms-plant-readings-as-quantities: [as built](#readings-as-quantities-as-built)); step 4, a cost line for each kind of machine, has its timing built (Framework 0.841.0, slice ms-s6.1: [as built](#step-4-first-piece-as-built-framework-08410)) and **an ordinary recording now gives its cost lines**, with no dev mode (Framework 0.898.0: [how](#step-4-third-piece-an-ordinary-recording-gives-the-lines-framework-08980)); the recordings of 22 and 24 Dec 2026 give the works and a ceiling for the rest ([the figures](#step-4-second-piece-what-the-recordings-of-22-dec-2026-say)); noise is design; slice 5 is decided (23 Dec 2026: [other authors' buildings](#slice-5-planned-other-mods-and-the-games-buildings-slice-ms-s5-23-dec-2026) stay off the model) and its page for other authors is written, with an example mod ([as built](#slice-5-as-built-the-page-for-other-authors)); breakdowns that follow use are built for our own machines, behind a setting that starts off (Framework 0.902.0, slice ms-s10: [as built](#breakdowns-that-follow-use-as-built-framework-09020-24-dec-2026)). Rows MS1 to MS20. The owner answered its five questions on 12 Dec 2026, each the
+**Status (27 Dec 2026):** partly carried out; its slices are listed in `config/designs/ms.json` (ms-s1 to ms-s13; ms-s11 to ms-s13 are [what the fine chemicals works asks](#what-the-fine-chemicals-works-asks-of-the-model-24-dec-2026), added 24 Dec 2026; their cards were answered the same day): [an audit of every machine of ours and the plan to finish](#the-audit-of-18-dec-2026). Slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slice 2's first part built (Framework 0.629.0, the wood chipper: [as built](#slice-2-first-part-as-built-framework-06290)); slice 2's second part built (Framework 0.631.0: parts by role, a building's own draw, shedding, the one alert, a tab for every machine: [as built](#slice-2-second-part-as-built-framework-06310)); slice 3's first part built (Framework 0.722.0: the power-net ledger and the generator hall: [as built](#slice-3-first-part-as-built-framework-07220)); slice 3 finished (Framework 0.795.0, Signals and Society 0.523.0: radioisotope generators, standby batteries, upgrades that move a machine's parameters: [as built](#step-2-as-built)); a second recording read for step 4 (20 Dec 2026: [the figures](#the-recording-of-20-dec-2026-after-steps-1-and-2)), the kinds it lacks still wanting one; slice 4 built (Framework 0.812.0: Chemistry's works as one kind of building machine, with one log, one alert and one mending rule: [as built](#step-3-as-built)); a works' readings made quantities of the model, with a Machine tab (Framework 0.831.0, the owner's card ms-plant-readings-as-quantities: [as built](#readings-as-quantities-as-built)); step 4, a cost line for each kind of machine, has its timing built (Framework 0.841.0, slice ms-s6.1: [as built](#step-4-first-piece-as-built-framework-08410)) and **an ordinary recording now gives its cost lines**, with no dev mode (Framework 0.898.0: [how](#step-4-third-piece-an-ordinary-recording-gives-the-lines-framework-08980)); the recordings of 22 and 24 Dec 2026 give the works and a ceiling for the rest ([the figures](#step-4-second-piece-what-the-recordings-of-22-dec-2026-say)); noise is design; slice 5 is decided (23 Dec 2026: [other authors' buildings](#slice-5-planned-other-mods-and-the-games-buildings-slice-ms-s5-23-dec-2026) stay off the model) and its page for other authors is written, with an example mod ([as built](#slice-5-as-built-the-page-for-other-authors)); breakdowns that follow use are built for our own machines, behind a setting that starts off (Framework 0.902.0, slice ms-s10: [as built](#breakdowns-that-follow-use-as-built-framework-09020-24-dec-2026)); slice ms-s8's machines are finished, the big transmitters' heat last (Signals and Society 0.559.0: [as built](#the-big-transmitters-heat-as-built-slice-ms-s84-27-dec-2026)). Rows MS1 to MS20. The owner answered its five questions on 12 Dec 2026, each the
 agent's lean ([answered](#answered-on-the-decisions-page)): power and the chipper first, heat as a system of the model, a cost limit set after measuring.
 
 **The owner's words**, 11 Dec 2026: "I wish to explore the idea of giving buildings the ability to work much like our vehicles do already with
@@ -346,7 +346,7 @@ add cost and nothing else. The last column is the [look ahead](#looking-a-few-ge
 | Pulp vat, stencil duplicator (motors by upgrade), rotary press | On the model | **Done** ([step 5](#step-5-the-candidates-slice-ms-s8-24-dec-2026)) | – |
 | Line transformers | On the model beside their own comp | **Done** (step 5) | An oil cooler as an upgrade |
 | Oxygen concentrator, electrolyser, liquid oxygen store, ventilator, hyperbaric chamber, anaesthesia machine | Own comps | **After measuring**. Filters and compressors wear; **a patient's machine warns long before it slows, and is never stopped by wear** | – |
-| Radio amplifiers, jammers, ELF and VLF transmitters | Own comps; jammers keep their own heat | **After measuring, last**: heat by power sent is the real limit. Performance is the radio's first rule | Solid-state sets only change figures |
+| Heavy amplifier, jammers, ELF and VLF transmitters | On the model beside their own comps | **Done** (step 5): heat by power sent. The smaller amplifiers stay as they are [O] | Solid-state sets only change figures |
 | Radars, fire control, launchers, silos, steered dishes and beams, great telescopes | Own comps | **After measuring, last**: turning gear and cooling | – |
 | Radio stations' sets, data switch, consoles | Own comps | **Stays**: nothing wears, heats or fills that a player would act on | Only if a set gains a part that can fail |
 | Grain silo, harbour board, gas alarm, burn unit bed, nebuliser, oxygen stand and trolley, camp heaters and lanterns, parts and coating benches | Plain | **Stays** | – |
@@ -711,8 +711,8 @@ so the kinds cannot be parted. Figures are µs a tick, with the ms over the 60 s
 
 ### Step 5: the candidates (slice ms-s8, 24 Dec 2026)
 
-The owner's go [O, 24 Dec 2026]: "go through, ms-s6, towards, ms-s11 ... One after the other". **Four machines are built, one piece is left (`ms-s8.4`), and the owner
-left the rest as they are** (27 Dec 2026, [the cards](#answered-on-the-decisions-page)).
+The owner's go [O, 24 Dec 2026]: "go through, ms-s6, towards, ms-s11 ... One after the other". **Everything the owner chose is built, `ms-s8.4` last
+(27 Dec 2026), and they left the rest as it is** (27 Dec 2026, [the cards](#answered-on-the-decisions-page)).
 
 **What each would cost** [worked out from the recording of 24 Dec 2026, not measured one by one]: a look costs about 11 µs and comes every 250 ticks, so one machine
 costs about 0.044 µs a tick. Counted in the owner's save PG9.
@@ -723,8 +723,8 @@ costs about 0.044 µs a tick. Counted in the owner's save PG9.
 | Line transformers | 9 | 0.4 | **Built** (Framework 0.900.0): oil heat by load |
 | Oxygen concentrators | 26 | 1.1 | **Left as they are** [O, `ms-oxygen-filters`] |
 | Electrolyser, liquid oxygen store, ventilator, hyperbaric chamber, anaesthesia machine | Not counted | Under 0.5 for ten | The same answer |
-| Radio amplifiers | 18 | 0.8 | **Only the heavy one heats** [O, `ms-radio-heat`]: `ms-s8.4` |
-| Jammers, ELF and VLF transmitters | 4 jammers | 0.2 | **They heat** [O, the same card]: `ms-s8.4` |
+| Radio amplifiers | 18 | 0.8 | **Built, the heavy one only** [O, `ms-radio-heat`] (Signals and Society 0.559.0) |
+| Jammers, ELF and VLF transmitters | 4 jammers | 0.2 | **Built** [O, the same card] (the same version) |
 | Radars, launchers, silos, steered dishes, great telescopes | 4 radar consoles, 9 silos | 0.6 | **Left as they are** [O, `ms-turning-gear`] |
 
 - **Cost was never the obstacle**: every candidate together would add about 3 µs a tick, under a tenth of the 50 µs budget. What decides is whether a player gains by it.
@@ -740,6 +740,31 @@ costs about 0.044 µs a tick. Counted in the owner's save PG9.
 - **Risk: low**, so no setting of its own: nothing is damaged, and it comes back by itself.
 - **Left out** [A]: an oil cooler as an upgrade (it wants a picture), the oil's ageing, and the heat a transformer gives its room.
 - **What a next game would need**: nothing for the rule; its own reading of what a building carries.
+
+#### The big transmitters' heat, as built (slice ms-s8.4, 27 Dec 2026)
+
+Signals and Society 0.559.0. **The owner's choice** [O, card `ms-radio-heat`]: only the big ones; long sending at full power gets hot, and a hot one sends at lower power until it cools.
+Everything else here is [A].
+
+- **One part for all four kinds** (`CompSendingHeat`): a temperature on the machine model, warmed by what the transmitter sends and cooled by the air. From **95 °C** it sends at
+  **a quarter of its power** (6 dB down) until it is below **75 °C**, by the transformer's own rule (`CutOutRule`). It never switches off.
+
+| Kind | Settles above the air at full power | Too hot from cold | Never too hot |
+| --- | --- | --- | --- |
+| Heavy amplifier, 400 W of single sideband | 70 degrees | about 5 hours in a room at 30 °C | in a room under about 25 °C, or on FM from the desk |
+| ELF transmitters, VLF stations | 70 degrees | about 13 hours at 30 °C | under about 25 °C |
+| Jammers: heavy barrage, light barrage, heavy band, light band | 100 degrees | about 8, 16, 10 and 20 hours at 21 °C, as before | under about -5 °C; with **jammer cooling**, under about 28 °C |
+
+- **Less power reaches everything worked out from it**: an amplifier's links and coverage picture, a jammer's noise and the radars it blinds, a VLF station's reach and speed, the
+  depth an ELF bell is heard to. Its draw or fuel falls too.
+- **The jammers' own heat was joined, not doubled.** They had stopped to rest; now they send low. An older save's heat and rest are read once and carried over, and the two saved
+  figures are still written. With an amplifier stage and no cooling, a jammer in warm weather stays hot for most of a day.
+- **Lets**: sending flat out, knowingly. **Stops**: a big transmitter at full power for ever in the heat. **Changes**: where an amplifier stands, filler or standby on a VLF station,
+  cooling before an amplifier stage. **Noticed by**: the alert, whoever listens, and whoever was drowned.
+- **Risk: low**, so no setting of its own: nothing is damaged, and it comes back by itself. With the machines' figures shown but not acted on, it never sends low.
+- **Cost**: one look of the machine model each, about 0.05 µs a tick, and each kind has its own cost line. The net is worked out again only when one falls to low power or comes back.
+- **Left out**: the heat a jammer, an ELF transmitter or a VLF station gives its room; wear by heat. An ELF letter takes as long at low power, and the fuel line counts days at full power.
+- **What a next game would need**: nothing for the rule; its own reading of what a transmitter sends.
 
 ### Slice 5 planned: other mods' and the game's buildings (slice ms-s5, 23 Dec 2026)
 

@@ -46,7 +46,7 @@ Everything is a Def. **"The rules Def" below is the one `Phobos.Radio.RadioRules
 ### Antennas, amplifiers, coax and noise
 
 - `Phobos.Radio.CompProperties_Antenna` plus `Phobos.Radio.CompProperties_FeedlinePort`, on an antenna building.
-- `Phobos.Radio.CompProperties_Amplifier` (`gainDb`, `ratedOutputWatts`, `lossDb`) plus `CompProperties_FeedlinePort` and a power comp, on an amplifier building: it counts for an antenna only when the cable path from the station passes through it.
+- `Phobos.Radio.CompProperties_Amplifier` (`gainDb`, `ratedOutputWatts`, `lossDb`, and `fullWasteWatts` for one that heats) plus `CompProperties_FeedlinePort` and a power comp, on an amplifier building: it counts for an antenna only when the cable path from the station passes through it.
 - Three `DefModExtension`s:
   - `RadioObstructionExtension` (`lossDb` per crossing), on a stuff or building Def.
   - `RadioCoaxExtension` (`lossDbPer100m` at `referenceMHz`), on a coax Def listed in the `PhobosRadio_FeedlineNet` pipe net.
@@ -60,6 +60,16 @@ Everything is a Def. **"The rules Def" below is the one `Phobos.Radio.RadioRules
   - It takes a `kind`, a `why`, `mostWatts` (holds only up to that power) and `rest`: `Mostly` (a door), `Unattended` (a bench with nobody at it) or `NoTarget` (a turret), when it counts a twentieth of its power.
 - **A station's `whistleCutDb`** (`CompProperties_Radio`) is how much of computers' whistles its operator is spared; the radio terminal's is 15. An upgrade can set the same figure (the notch filter), `noiseBlankerDb` (clicks), `noiseCancellerDb` (the one loudest source at the station's antenna) and `chokeNoiseDb` (all the colony's noise, on HF, for a station with coax).
 - `Common/Patches` shows how the vanilla materials and generators get theirs.
+
+### Transmitters that get too hot
+
+A big transmitter that sends at a lower power while it is too hot takes two comps and a system:
+
+1. A machine comp (`Phobos.Framework.Machines.CompProperties_PhobosMachine`) with a system whose temperature is warmed by `Phobos.Radio.Input_SendingPower`, what it sends as a share of its full power.
+2. In that system's hot stage, `Phobos.Radio.Effect_LowerSending`: `powerShare` (0.25) and `backBelow` (75), the temperature it must fall under before it sends at full power again.
+3. `Phobos.Radio.CompProperties_SendingHeat`, after the machine comp.
+
+**It works on an amplifier, a jammer, an ELF transmitter and a VLF station.** A comp of your own joins by implementing `Phobos.Radio.ISendingHeat` in C#. Our systems inherit from `PhobosRadio_SendingHeatBase` and set only `heatPerHour` and `coolingPerHour`; an upgrade can move either.
 
 ### Jammers
 

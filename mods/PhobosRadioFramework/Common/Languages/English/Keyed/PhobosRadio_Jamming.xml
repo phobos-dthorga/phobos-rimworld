@@ -13,7 +13,7 @@
   <PhobosRadio_SettingJammersCanBeFound>Other factions find our jammers</PhobosRadio_SettingJammersCanBeFound>
   <PhobosRadio_SettingJammersCanBeFoundDesc>On by default. A hostile town in reach, with the means to listen, takes bearings on a jammer while it sends: a louder jammer is found sooner, and a silent one lets the trail cool. After about {BEARING} hours of sending you are warned; after about {FIX} they know its place, and the next raid they send here makes for the jammer before the rest of the colony. It never brings a raid the storyteller did not send. Off: nobody listens.</PhobosRadio_SettingJammersCanBeFoundDesc>
   <PhobosJammer_Send>Send noise</PhobosJammer_Send>
-  <PhobosJammer_SendDesc>Switch the jammer to send its {WATTS} W of noise, or to standby. Sending, it drowns every radio in reach on the bands it covers, the colony's own included, draws its full power and heats up; on standby it is silent and draws a little for its fans.</PhobosJammer_SendDesc>
+  <PhobosJammer_SendDesc>Switch the jammer to send its {WATTS} W of noise, or to standby. Sending, it drowns every radio in reach on the bands it covers, the colony's own included, draws its full power and heats up, and once too hot it sends at a lower power until it has cooled; on standby it is silent and draws a little for its fans.</PhobosJammer_SendDesc>
   <PhobosJammer_OpenConsole>Open console</PhobosJammer_OpenConsole>
   <PhobosJammer_OpenConsoleDesc>Open the jamming console: the whole radio spectrum on one strip, a waterfall of the band you pick, every jammer on the map to switch and give its bands, and who is drowned.</PhobosJammer_OpenConsoleDesc>
   <PhobosJammer_ConsoleNoPower>The console has no power.</PhobosJammer_ConsoleNoPower>
@@ -21,22 +21,20 @@
   <PhobosJammer_ConsoleServes>Wired to {COUNT} jammers on this map.</PhobosJammer_ConsoleServes>
   <PhobosJammer_CoversAll>A barrage jammer covers every band; it has none to pick.</PhobosJammer_CoversAll>
   <PhobosJammer_MostBands>It already covers {COUNT} bands, one for each aerial: free one first.</PhobosJammer_MostBands>
-  <PhobosJammer_Rests>{JAMMER} is too hot and has stopped sending to cool down. It starts again by itself once cool.</PhobosJammer_Rests>
   <PhobosJammer_NoBands>Covers no band: pick one at a jamming console.</PhobosJammer_NoBands>
   <PhobosJammer_Covers>Covers: {BANDS}</PhobosJammer_Covers>
   <PhobosJammer_CoversEverything>Covers every band people talk on.</PhobosJammer_CoversEverything>
-  <PhobosJammer_StateResting>Resting to cool down.</PhobosJammer_StateResting>
   <PhobosJammer_StateNoPower>No power.</PhobosJammer_StateNoPower>
   <PhobosJammer_StateSending>Sending {WATTS} W of noise.</PhobosJammer_StateSending>
   <PhobosJammer_StateStandby>On standby: silent.</PhobosJammer_StateStandby>
-  <PhobosJammer_Heat>Heat: {HEAT} of its limit.</PhobosJammer_Heat>
+  <PhobosJammer_Heat>Transmitter temperature: {DEGREES}.</PhobosJammer_Heat>
   <PhobosJammer_AlliesWarned>Our jamming has drowned the radios of {TOWN} ({FACTION}) for hours. If it goes on, {FACTION} will think less of us.</PhobosJammer_AlliesWarned>
   <PhobosJammer_ConsoleTitle>Jamming console</PhobosJammer_ConsoleTitle>
   <PhobosJammer_FallLabel>{BAND}, {LOW} to {HIGH} MHz: newest at the top</PhobosJammer_FallLabel>
   <PhobosJammer_Keys>Keys: left and right pick a band, up and down a jammer, Space jams or frees the band, Enter switches the jammer to send or standby, S jams a spot of the band, Shift with the arrows moves and widens the spot, F follows, O over-prints, Q and E turn an aimed beam.</PhobosJammer_Keys>
   <PhobosJammer_Jammers>Jammers</PhobosJammer_Jammers>
   <PhobosJammer_NoJammers>No jammer on this map yet.</PhobosJammer_NoJammers>
-  <PhobosJammer_PillResting>resting</PhobosJammer_PillResting>
+  <PhobosJammer_PillHot>sending low: hot</PhobosJammer_PillHot>
   <PhobosJammer_PillNoPower>no power</PhobosJammer_PillNoPower>
   <PhobosJammer_PillSending>sending</PhobosJammer_PillSending>
   <PhobosJammer_PillStandby>standby</PhobosJammer_PillStandby>

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Phobos.Framework.WorldMap;
+using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
 using UnityEngine;
@@ -13,18 +14,30 @@ namespace Phobos.Radio;
 /// An ELF transmitter hut (Radio 0.508.0; docs/development/submarine-signals.md, VL14 to VL16). Its aerial is the colony's power line running out from its home
 /// (<see cref="ElfLines"/>), and it rings the bell while it works: a heartbeat every boat in reach hears, and the code groups and slow letters put on the line
 /// (<see cref="GameComponent_PhobosElfBell"/>). Its power comes from the home's grid, or from fuel it burns while it sends [O, by card: both, the player's choice].
-/// <para>Cost: at its rare tick, a fuel subtraction for the hut that burns fuel. Its aerial is kept by <see cref="ElfLines"/> until the lines change.</para>
+/// <para>Cost: at its rare tick, one power figure set, or a fuel subtraction for the hut that burns fuel. Its aerial is kept by <see cref="ElfLines"/> until the lines change.</para>
 /// </summary>
-public class CompElfTransmitter : ThingComp
+public class CompElfTransmitter : ThingComp, ISendingHeat
 {
     public CompProperties_ElfTransmitter Props => (CompProperties_ElfTransmitter)props;
 
     /// <summary>Its power or fuel comp, found again at spawn: not saved.</summary>
     CompPowerTrader? power;
     CompRefuelable? fuel;
+    CompSendingHeat? heat;
 
     /// <summary>Its aerial: the line out from its home, as it stands now.</summary>
     public ElfAntenna Antenna => parent.Map is { } map && WorldPlaces.OnSurface(map.Tile) ? ElfLines.AntennaFrom(map.Tile) : ElfAntenna.None;
+
+    /// <summary>The share of its full power it sends at now: less while it is too hot (Radio 0.559.0; <see cref="CompSendingHeat"/>).</summary>
+    public float PowerShare => CompSendingHeat.PowerShareOf(heat);
+
+    /// <summary>How deep it rings the bell now, metres: its aerial's reach at the power it sends with; nought for a line too short to send.</summary>
+    public double ReachMetres => Antenna is { LongEnough: true } antenna
+        ? ElfRule.ReachMetres(ElfRule.BudgetAtPower(antenna.BudgetDb, PowerShare), ElfLines.LossDbPerMetre) : 0.0;
+
+    float ISendingHeat.SentShare => OnAir ? PowerShare : 0f;
+
+    void ISendingHeat.SendingPowerChanged() => SetDraw();
 
     bool Powered => power != null ? power.PowerOn : fuel is { HasFuel: true };
 
@@ -47,6 +60,7 @@ public class CompElfTransmitter : ThingComp
         base.PostSpawnSetup(respawningAfterLoad);
         power = parent.GetComp<CompPowerTrader>();
         fuel = parent.GetComp<CompRefuelable>();
+        heat = parent.GetComp<CompSendingHeat>();
         ElfLines.Add(this);
     }
 
@@ -60,7 +74,16 @@ public class CompElfTransmitter : ThingComp
     {
         base.CompTickRare();
         // The hut that burns fuel burns it while it sends; one whose line is down or too short burns none.
-        if (fuel != null && OnAir) fuel.ConsumeFuel(Props.fuelPerDay * GenTicks.TickRareInterval / GenDate.TicksPerDay);
+        if (fuel != null && OnAir) fuel.ConsumeFuel(Props.fuelPerDay * PowerShare * GenTicks.TickRareInterval / GenDate.TicksPerDay);
+        SetDraw();
+    }
+
+    /// <summary>Its draw from the grid: less while it is too hot to send at full power. The game sets it again whenever its net changes, so it is put on top here.</summary>
+    void SetDraw()
+    {
+        if (power is not { PowerOn: true }) return;
+        float draw = power.Props.PowerConsumption * PowerShare;
+        if (power.PowerOutput != -draw) power.PowerOutput = -draw;
     }
 
     public override string CompInspectStringExtra()
@@ -70,7 +93,7 @@ public class CompElfTransmitter : ThingComp
         if (antenna.LongEnough)
         {
             text.Append("PhobosElf_Line".Translate(antenna.Tiles.Count.Named("COUNT"), ((float)antenna.Share).ToStringPercent().Named("SHARE"),
-                antenna.ReachMetres.ToString("0").Named("METRES")));
+                ReachMetres.ToString("0").Named("METRES")));
             text.AppendLine();
             text.Append("PhobosElf_Rock".Translate(ElfLines.RocksText(antenna.Tiles[antenna.Tiles.Count - 1]).Named("ROCKS")));
         }

@@ -21,7 +21,7 @@ public sealed class ElfAntenna
     public double Share { get; }
     /// <summary>What it has to spare below the surface, dB.</summary>
     public double BudgetDb { get; }
-    /// <summary>How deep it rings the bell, metres; nought for a line too short to send.</summary>
+    /// <summary>How deep it rings the bell at full power, metres; nought for a line too short to send. A hut that is too hot sends with less: <see cref="CompElfTransmitter.ReachMetres"/>.</summary>
     public double ReachMetres { get; }
 
     public bool LongEnough => Tiles.Count >= RadioRulesDef.Current.elf.leastTiles;
@@ -90,7 +90,7 @@ public static class ElfLines
     }
 
     /// <summary>The transmitter on the air whose bell reaches deepest, or null with none on the air.</summary>
-    public static CompElfTransmitter? Best => All.Where(static t => t.OnAir).OrderByDescending(static t => t.Antenna.ReachMetres).FirstOrDefault();
+    public static CompElfTransmitter? Best => All.Where(static t => t.OnAir).OrderByDescending(static t => t.ReachMetres).FirstOrDefault();
 
     /// <summary>Sea water's loss a metre at the line's frequency (VL5's rule).</summary>
     public static double LossDbPerMetre => VlfRule.LossDbPerMetre(RadioRulesDef.Current.elf.frequencyHz, RadioRulesDef.Current.vlf.seaSiemensPerMetre);

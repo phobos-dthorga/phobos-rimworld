@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Radio 0.559.0 (docs/development/machine-systems.md, slice ms-s8.4): the heavy amplifier, the jammers, the ELF transmitters and the VLF stations. -->
+  <PhobosSendingHeat_Low>Too hot: sends at {SHARE} of its power until it is below {DEGREES}.</PhobosSendingHeat_Low>
+  <PhobosSendingHeat_TooHot>{MACHINE} is too hot to send at full power, and sends with less until it has cooled. Shorter sending or cooler air round it keeps it at full power.</PhobosSendingHeat_TooHot>
+</LanguageData>

@@ -361,8 +361,8 @@ public sealed class Window_JammerConsole : KitPanel
     {
         using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, Color.white))
             Widgets.Label(new Rect(line.x + 6f, line.y + 2f, line.width - 220f, 24f), jammer.parent.LabelCap.Truncate(line.width - 220f));
-        (string state, Color colour) = jammer.Resting ? ("PhobosJammer_PillResting".Translate().Resolve(), KitColours.Caution)
-            : !jammer.HasPower ? ("PhobosJammer_PillNoPower".Translate().Resolve(), KitColours.Bad)
+        (string state, Color colour) = !jammer.HasPower ? ("PhobosJammer_PillNoPower".Translate().Resolve(), KitColours.Bad)
+            : jammer.Live && jammer.Hot ? ("PhobosJammer_PillHot".Translate().Resolve(), KitColours.Caution)
             : jammer.Live ? ("PhobosJammer_PillSending".Translate().Resolve(), KitColours.Bad)
             : ("PhobosJammer_PillStandby".Translate().Resolve(), KitColours.Dim);
         float x = line.x + 6f;
@@ -373,7 +373,7 @@ public sealed class Window_JammerConsole : KitPanel
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, KitColours.Quiet))
             Widgets.Label(new Rect(x, line.y + 26f, line.width - 200f - (x - line.x), 18f), covers.Truncate(line.width - 200f - (x - line.x)));
         KitRows.ThinBar(new Rect(line.x + 6f, line.yMax - 8f, line.width - 200f, 4f), jammer.Heat, jammer.Heat > 0.8f ? KitColours.Bad : jammer.Heat > 0.5f ? KitColours.Caution : KitColours.Good);
-        TooltipHandler.TipRegion(new Rect(line.x, line.y, line.width - 190f, line.height), Jammers.InspectText(jammer));
+        TooltipHandler.TipRegion(new Rect(line.x, line.y, line.width - 190f, line.height), Jammers.InspectText(jammer, withHeat: true));
 
         var send = new Rect(line.xMax - 184f, line.y + 4f, 88f, 24f);
         if (KitButtons.Act(send, jammer.Sending ? "PhobosJammer_ToStandby".Translate() : "PhobosJammer_ToSend".Translate(), null))

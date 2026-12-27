@@ -121,7 +121,7 @@ public sealed class GameComponent_PhobosElfBell : GameComponent
     void Hourly()
     {
         if (ElfLines.Best is not { } line) return;
-        double reach = line.Antenna.ReachMetres;
+        double reach = line.ReachMetres;
         List<VlfListener> hearing = Hearing(reach);
         // The heartbeat: every boat in reach heard home this hour.
         var home = GameComponent_PhobosHomeHeard.Current;
@@ -173,7 +173,7 @@ public sealed class GameComponent_PhobosElfBell : GameComponent
         }
         if (Seen.Wants("radio.elf-sent", line.parent, item.IsLetter ? "letter" : "code"))
             Seen.Note("radio.elf-sent", line.parent, item.Label, item.IsLetter ? "letter" : "code",
-                new[] { new KeyValuePair<string, double>("heardBy", hearing.Count), new KeyValuePair<string, double>("reachMetres", line.Antenna.ReachMetres) });
+                new[] { new KeyValuePair<string, double>("heardBy", hearing.Count), new KeyValuePair<string, double>("reachMetres", line.ReachMetres) });
     }
 
     public override void ExposeData()

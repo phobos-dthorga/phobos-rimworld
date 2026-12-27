@@ -28,7 +28,7 @@ public static class RadioUpgrades
     /// <summary>Radio 0.325.0 (JAM5): the protected gap, its notch's depth in dB, and the share of its power each protected place costs.</summary>
     public const string GapNotchDb = "gapNotchDb", GapShareEach = "gapShareEach";
     /// <summary>Radio 0.325.0 (JAM11): an amplifier stage (times the watts), cooling (times the hours to hot) and a taller mast (times the radar's reach).</summary>
-    public const string JammerWattsFactor = "jammerWattsFactor", JammerCoolingFactor = "jammerCoolingFactor", JammerMastFactor = "jammerMastFactor";
+    public const string JammerWattsFactor = "jammerWattsFactor", JammerMastFactor = "jammerMastFactor";
     /// <summary>An antenna's gain, in dBi: a longer collinear.</summary>
     public const string GainDbi = "gainDbi";
     /// <summary>The gain of a receive-only set's own small aerial, in dBi (LR51: the MF receiver's ferrite rod), on the bands it adds to hear.</summary>

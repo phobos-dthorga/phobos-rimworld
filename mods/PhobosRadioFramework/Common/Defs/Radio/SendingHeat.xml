@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The heat of the big transmitters (Radio 0.559.0; docs/development/machine-systems.md, slice ms-s8.4; the owner's card ms-radio-heat, 27 Dec 2026: "Only the
+    big ones"). A power stage turns part of its power into heat; its temperature rises with what it sends and falls toward the air round it. The shape is
+    physics (a first-order cooling law); every figure is authored [A]. From 95 degrees it sends at a quarter of its power, 6 dB down, until it is below 75
+    (Phobos.Radio.CompSendingHeat), as real transmitters fold back rather than switch off.
+
+    Each child sets two parameters. heatPerHour over coolingPerHour is how far above the air it settles at full power: 70 degrees for the amplifier and the
+    stations, so one in air kept below about 25 never gets too hot; 100 for the jammers, which are packed tight and do in any weather above about -5.
+    coolingPerHour is the share of the gap it closes each hour: small for a big one, which takes hours either way.
+    Left out as simplifications: the heat a jammer, an ELF transmitter or a VLF station gives its own room, and the wear heat does.
+  -->
+  <Phobos.Framework.Machines.PhobosBuildingSystemDef Name="PhobosRadio_SendingHeatBase" Abstract="True">
+    <label>transmitter</label>
+    <quantities>
+      <li>
+        <name>sendingHeat</name>
+        <label>transmitter temperature</label>
+        <description>How hot its power stages are. They warm with the power sent and cool to the air round them. Too hot, it sends at a quarter of its power until it has cooled.</description>
+        <unit>Celsius</unit>
+        <min>-80</min>
+        <max>160</max>
+        <startsAt>Ambient</startsAt>
+        <stages>
+          <li>
+            <from>75</from>
+            <to>95</to>
+            <label>warm</label>
+          </li>
+          <li>
+            <from>95</from>
+            <label>too hot</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.Radio.Effect_LowerSending">
+                <powerShare>0.25</powerShare>
+                <backBelow>75</backBelow>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_Message"><message>PhobosSendingHeat_TooHot</message></li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+    </quantities>
+    <flows>
+      <li>
+        <name>sending</name>
+        <quantity>sendingHeat</quantity>
+        <kind>Into</kind>
+        <factorParameter>heatPerHour</factorParameter>
+        <inputs>
+          <li Class="Phobos.Radio.Input_SendingPower" />
+        </inputs>
+      </li>
+      <li>
+        <name>cooling</name>
+        <quantity>sendingHeat</quantity>
+        <kind>Toward</kind>
+        <factorParameter>coolingPerHour</factorParameter>
+        <target Class="Phobos.VehicleSystems.Input_Ambient" />
+      </li>
+    </flows>
+  </Phobos.Framework.Machines.PhobosBuildingSystemDef>
+
+  <!-- A box on a bench: quick to warm and to cool. At 400 W of single sideband in a room at 30 degrees it is too hot after about 5 hours of traffic. -->
+  <Phobos.Framework.Machines.PhobosBuildingSystemDef ParentName="PhobosRadio_SendingHeatBase">
+    <defName>PhobosRadio_HeavyAmplifierHeat</defName>
+    <parameters>
+      <heatPerHour>35</heatPerHour>
+      <coolingPerHour>0.5</coolingPerHour>
+    </parameters>
+  </Phobos.Framework.Machines.PhobosBuildingSystemDef>
+
+  <!-- The ELF transmitters and the VLF stations: a hall full of iron and copper. In 30 degree weather, too hot after about 13 hours at full power. -->
+  <Phobos.Framework.Machines.PhobosBuildingSystemDef ParentName="PhobosRadio_SendingHeatBase">
+    <defName>PhobosRadio_StationHeat</defName>
+    <parameters>
+      <heatPerHour>14</heatPerHour>
+      <coolingPerHour>0.2</coolingPerHour>
+    </parameters>
+  </Phobos.Framework.Machines.PhobosBuildingSystemDef>
+
+  <!-- The jammers. From cold at 21 degrees each gets too hot after about the hours it took before Radio 0.559.0: 8, 16, 10 and 20. -->
+  <Phobos.Framework.Machines.PhobosBuildingSystemDef ParentName="PhobosRadio_SendingHeatBase">
+    <defName>PhobosRadio_BarrageJammerHeat</defName>
+    <parameters>
+      <heatPerHour>16.67</heatPerHour>
+      <coolingPerHour>0.1667</coolingPerHour>
+    </parameters>
+  </Phobos.Framework.Machines.PhobosBuildingSystemDef>
+  <Phobos.Framework.Machines.PhobosBuildingSystemDef ParentName="PhobosRadio_SendingHeatBase">
+    <defName>PhobosRadio_BarrageJammerLightHeat</defName>
+    <parameters>
+      <heatPerHour>8.33</heatPerHour>
+      <coolingPerHour>0.0833</coolingPerHour>
+    </parameters>
+  </Phobos.Framework.Machines.PhobosBuildingSystemDef>
+  <Phobos.Framework.Machines.PhobosBuildingSystemDef ParentName="PhobosRadio_SendingHeatBase">
+    <defName>PhobosRadio_BandJammerHeat</defName>
+    <parameters>
+      <heatPerHour>13.33</heatPerHour>
+      <coolingPerHour>0.1333</coolingPerHour>
+    </parameters>
+  </Phobos.Framework.Machines.PhobosBuildingSystemDef>
+  <Phobos.Framework.Machines.PhobosBuildingSystemDef ParentName="PhobosRadio_SendingHeatBase">
+    <defName>PhobosRadio_BandJammerLightHeat</defName>
+    <parameters>
+      <heatPerHour>6.67</heatPerHour>
+      <coolingPerHour>0.0667</coolingPerHour>
+    </parameters>
+  </Phobos.Framework.Machines.PhobosBuildingSystemDef>
+</Defs>

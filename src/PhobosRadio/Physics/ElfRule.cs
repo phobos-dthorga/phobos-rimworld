@@ -39,6 +39,10 @@ public static class ElfRule
     public static double BudgetDb(double share, double fullDepthMetres, double lossDbPerMetre) =>
         Math.Clamp(share, 0.0, 1.0) * Math.Max(0.0, fullDepthMetres) * Math.Max(0.0, lossDbPerMetre);
 
+    /// <summary>What a line has to spare when it sends at a share of its full power (Radio 0.559.0): 6 dB less at a quarter.</summary>
+    public static double BudgetAtPower(double budgetDb, double powerShare) =>
+        powerShare <= 0 ? 0.0 : Math.Max(0.0, budgetDb + 10.0 * Math.Log10(powerShare));
+
     /// <summary>How deep that budget reaches, in metres, at the sea's loss a metre.</summary>
     public static double ReachMetres(double budgetDb, double lossDbPerMetre) =>
         lossDbPerMetre <= 0 ? double.PositiveInfinity : Math.Max(0.0, budgetDb) / lossDbPerMetre;

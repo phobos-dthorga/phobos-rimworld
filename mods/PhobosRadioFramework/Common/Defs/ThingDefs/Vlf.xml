@@ -121,6 +121,14 @@
       </li>
       <li Class="CompProperties_Flickable" />
       <li Class="CompProperties_Breakdownable" />
+      <!-- Radio 0.559.0 (ms-s8.4): its heat (Radio/SendingHeat.xml). -->
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosMachine">
+        <costKind>VLF transmitter</costKind>
+        <systems>
+          <li>PhobosRadio_StationHeat</li>
+        </systems>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_SendingHeat" />
     </comps>
   </ThingDef>
 
@@ -133,7 +141,7 @@
   <ThingDef ParentName="PhobosRadio_VlfStationBase">
     <defName>PhobosRadio_VlfStationHall</defName>
     <label>VLF station</label>
-    <description>An alternator hall that feeds a line of six tall steel towers behind it, which carry a long flat-top of wire, earthed through copper buried beneath. It sends Morse from punched tape on 17.2 kHz, one way, to every VLF receiver of yours in reach: across much of the world, and a few tens of metres into the sea. Nothing can answer it on these waves, so you never learn who heard. Its towers are built on their own, on a long strip of ground just north of the hall, which people can pick their way across; placing the hall lays them out. It is off the air until they stand, and while a roof covers them. It draws a great deal of power.</description>
+    <description>An alternator hall that feeds a line of six tall steel towers behind it, which carry a long flat-top of wire, earthed through copper buried beneath. It sends Morse from punched tape on 17.2 kHz, one way, to every VLF receiver of yours in reach: across much of the world, and a few tens of metres into the sea. Nothing can answer it on these waves, so you never learn who heard. Its towers are built on their own, on a long strip of ground just north of the hall, which people can pick their way across; placing the hall lays them out. It is off the air until they stand, and while a roof covers them. It draws a great deal of power. After many hours at full power in hot weather it gets too hot, and sends at a quarter of its power until it has cooled.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/VlfStationHall</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -227,7 +235,7 @@
   <ThingDef ParentName="PhobosRadio_VlfStationBase">
     <defName>PhobosRadio_VlfStation</defName>
     <label>VLF station (old pattern)</label>
-    <description>An alternator hall at the foot of a line of tall steel towers that carry a long flat-top of wire, earthed through copper buried beneath, of an older pattern whose towers stand on open ground behind the hall. It sends Morse from punched tape on 17.2 kHz, one way, to every VLF receiver of yours in reach: across much of the world, and a few tens of metres into the sea. Nothing can answer it on these waves, so you never learn who heard. The ground behind it must be kept clear and unroofed. No more are built to this pattern: a new VLF station's towers are built on their own, behind its hall. It draws a great deal of power.</description>
+    <description>An alternator hall at the foot of a line of tall steel towers that carry a long flat-top of wire, earthed through copper buried beneath, of an older pattern whose towers stand on open ground behind the hall. It sends Morse from punched tape on 17.2 kHz, one way, to every VLF receiver of yours in reach: across much of the world, and a few tens of metres into the sea. Nothing can answer it on these waves, so you never learn who heard. The ground behind it must be kept clear and unroofed. No more are built to this pattern: a new VLF station's towers are built on their own, behind its hall. It draws a great deal of power. After many hours at full power in hot weather it gets too hot, and sends at a quarter of its power until it has cooled.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/CoastStation</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -323,6 +331,14 @@
       </li>
       <li Class="CompProperties_Flickable" />
       <li Class="CompProperties_Breakdownable" />
+      <!-- Radio 0.559.0 (ms-s8.4): its heat (Radio/SendingHeat.xml). -->
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosMachine">
+        <costKind>VLF transmitter</costKind>
+        <systems>
+          <li>PhobosRadio_StationHeat</li>
+        </systems>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_SendingHeat" />
     </comps>
   </ThingDef>
 
@@ -333,7 +349,7 @@
   <ThingDef ParentName="PhobosRadio_VlfGreatStationBase">
     <defName>PhobosRadio_VlfGreatStationHall</defName>
     <label>great VLF station</label>
-    <description>A transmitter hall run by a computer, feeding two rings of tall steel masts behind it, each round a taller one, with a web of wire slung between them and a field of copper buried beneath. It sends fast keyed data on 19.8 kHz, one way, to every VLF receiver of yours in reach, which on most worlds is all of it, and deeper into the sea than the first stations. In freezing rain or wet snow its two arrays ice up and are heated clear one at a time, sending at half power on the other meanwhile, and the heating draws more power than sending does. It can keep sending filler with nothing to say, so nobody listening can count its traffic, or stand by between messages to save power. Its arrays are built on their own, on a wide strip of ground just north of the hall, which people can pick their way across; placing the hall lays them out. It is off the air until they stand, and while a roof covers them.</description>
+    <description>A transmitter hall run by a computer, feeding two rings of tall steel masts behind it, each round a taller one, with a web of wire slung between them and a field of copper buried beneath. It sends fast keyed data on 19.8 kHz, one way, to every VLF receiver of yours in reach, which on most worlds is all of it, and deeper into the sea than the first stations. In freezing rain or wet snow its two arrays ice up and are heated clear one at a time, sending at half power on the other meanwhile, and the heating draws more power than sending does. It can keep sending filler with nothing to say, so nobody listening can count its traffic, or stand by between messages to save power and stay cool. After many hours at full power in hot weather it gets too hot, and sends at a quarter of its power until it has cooled. Its arrays are built on their own, on a wide strip of ground just north of the hall, which people can pick their way across; placing the hall lays them out. It is off the air until they stand, and while a roof covers them.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/VlfGreatStationHall</texPath>
       <graphicClass>Graphic_Single</graphicClass>

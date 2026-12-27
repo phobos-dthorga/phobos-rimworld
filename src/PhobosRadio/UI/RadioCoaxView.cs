@@ -74,7 +74,7 @@ public static class RadioCoaxView
         {
             var props = amplifier.Props;
             if (!amplifier.Powered) return levelDb - props.lossDb;
-            var outWatts = Amplifier.OutputWatts(driveWatts, props.gainDb, props.ratedOutputWatts);
+            var outWatts = Amplifier.OutputWatts(driveWatts, props.gainDb, amplifier.RatedNow);
             return System.Math.Max(levelDb, 10.0 * System.Math.Log10(System.Math.Max(outWatts, 1e-9) / driveWatts));
         }
         var coax = cell.Coax;

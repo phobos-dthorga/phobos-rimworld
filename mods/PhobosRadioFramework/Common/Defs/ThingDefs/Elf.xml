@@ -61,7 +61,7 @@
   <ThingDef ParentName="PhobosRadio_ElfTransmitterBase">
     <defName>PhobosRadio_ElfTransmitter</defName>
     <label>ELF transmitter</label>
-    <description>A transmitter hall that drives the very lowest frequencies, 76 Hz, into a line running out from this home, a power line or an ELF aerial wire, so the line and the ground beneath it become one enormous aerial. While it works, every boat of yours with a VLF receiver hears its steady ringing anywhere on the planet, hundreds of metres down: deepest when the line runs over hard rock such as granite. It also sends code groups and slow letters of a few words, at a crawl. It needs a standing line of at least two tiles from this home, and draws a great deal of power from the grid.</description>
+    <description>A transmitter hall that drives the very lowest frequencies, 76 Hz, into a line running out from this home, a power line or an ELF aerial wire, so the line and the ground beneath it become one enormous aerial. While it works, every boat of yours with a VLF receiver hears its steady ringing anywhere on the planet, hundreds of metres down: deepest when the line runs over hard rock such as granite. It also sends code groups and slow letters of a few words, at a crawl. It needs a standing line of at least two tiles from this home, and draws a great deal of power from the grid. After many hours in hot weather it gets too hot, and rings with a quarter of its power, not as deep, until it has cooled.</description>
     <costList>
       <Steel>400</Steel>
       <ComponentIndustrial>10</ComponentIndustrial>
@@ -75,6 +75,14 @@
       <li Class="CompProperties_Flickable" />
       <li Class="CompProperties_Breakdownable" />
       <li Class="Phobos.Radio.CompProperties_ElfTransmitter" />
+      <!-- Radio 0.559.0 (ms-s8.4): its heat (Radio/SendingHeat.xml), last, so its look comes after the machine's. -->
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosMachine">
+        <costKind>ELF transmitter</costKind>
+        <systems>
+          <li>PhobosRadio_StationHeat</li>
+        </systems>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_SendingHeat" />
     </comps>
   </ThingDef>
 
@@ -89,7 +97,7 @@
       <texPath>Phobos/Radio/Things/ElfTransmitterFuelled</texPath>
       <drawOffset>(0.05,0,2.15)</drawOffset>
     </graphicData>
-    <description>The ELF transmitter with its own generator, burning chemfuel while it sends instead of drawing on the grid. It drives a line running out from this home, a power line or an ELF aerial wire, as one enormous aerial, so every boat of yours with a VLF receiver hears its steady ringing anywhere on the planet, hundreds of metres down, deepest over hard rock such as granite. It also sends code groups and slow letters of a few words. It needs a standing line of at least two tiles from this home. When its fuel runs out, the ringing stops.</description>
+    <description>The ELF transmitter with its own generator, burning chemfuel while it sends instead of drawing on the grid. It drives a line running out from this home, a power line or an ELF aerial wire, as one enormous aerial, so every boat of yours with a VLF receiver hears its steady ringing anywhere on the planet, hundreds of metres down, deepest over hard rock such as granite. It also sends code groups and slow letters of a few words. It needs a standing line of at least two tiles from this home. After many hours in hot weather it gets too hot, and rings with a quarter of its power, not as deep, until it has cooled. When its fuel runs out, the ringing stops.</description>
     <costList>
       <Steel>480</Steel>
       <ComponentIndustrial>12</ComponentIndustrial>
@@ -111,6 +119,14 @@
       <li Class="Phobos.Radio.CompProperties_ElfTransmitter">
         <fuelPerDay>60</fuelPerDay>
       </li>
+      <!-- Radio 0.559.0 (ms-s8.4): its heat (Radio/SendingHeat.xml), last, so its look comes after the machine's. -->
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosMachine">
+        <costKind>ELF transmitter</costKind>
+        <systems>
+          <li>PhobosRadio_StationHeat</li>
+        </systems>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_SendingHeat" />
     </comps>
   </ThingDef>
 

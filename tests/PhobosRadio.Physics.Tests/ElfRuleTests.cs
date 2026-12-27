@@ -29,6 +29,15 @@ public class ElfRuleTests
         Assert.Equal(247.5, ElfRule.ReachMetres(ElfRule.BudgetDb(share, 300, Loss), Loss), 6);
     }
 
+    [Theory]
+    // A hut too hot to send at full power sends at a quarter, 6 dB down: at 76 Hz, about 20 m less of the best line's 300 m (Radio 0.559.0).
+    [InlineData(1.0, 300)]
+    [InlineData(0.25, 280)]
+    [InlineData(2.0, 310)]
+    [InlineData(0.0, 0)]
+    public void LessPowerReachesLessDeep(double share, double metres) =>
+        Assert.Equal(metres, ElfRule.ReachMetres(ElfRule.BudgetAtPower(ElfRule.BudgetDb(1.0, 300, Loss), share), Loss), 0);
+
     [Fact]
     public void WeightsAreHeldBetweenNoughtAndOne()
     {

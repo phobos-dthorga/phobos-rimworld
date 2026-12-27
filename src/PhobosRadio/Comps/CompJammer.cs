@@ -9,7 +9,7 @@ namespace Phobos.Radio;
 
 /// <summary>
 /// A jammer building's figures (slice 14 of the 6 Dec 2026 round; JAM1 and JAM2 in docs/development/radio-jammers.md): the watts it sends out,
-/// whether it picks bands and how many at once, and how long it may send before it must rest to cool. Every figure is authored, set in its Def.
+/// and whether it picks bands and how many at once. Every figure is authored, set in its Def. How it heats is its machine's (<see cref="CompSendingHeat"/>).
 /// </summary>
 public class CompProperties_Jammer : CompProperties
 {
@@ -21,13 +21,7 @@ public class CompProperties_Jammer : CompProperties
     public int mostBands = 3;
     /// <summary>For a band jammer, the bands it starts on when built.</summary>
     public List<BandDef> startBands = new();
-    /// <summary>How many hours of sending heat it from cold to its limit.</summary>
-    public float hoursToHot = 12f;
-    /// <summary>How many hours resting cool it from its limit to cold.</summary>
-    public float hoursToCool = 4f;
-    /// <summary>Once at its limit, it rests until it has cooled to this share.</summary>
-    public float restUntil = 0.3f;
-    /// <summary>The share of its full draw it takes on standby or resting: fans and the receivers.</summary>
+    /// <summary>The share of its full draw it takes on standby: fans and the receivers.</summary>
     public float standbyShare = 0.1f;
 
     public CompProperties_Jammer() => compClass = typeof(CompJammer);
@@ -37,21 +31,26 @@ public class CompProperties_Jammer : CompProperties
         foreach (string error in base.ConfigErrors(parentDef)) yield return error;
         if (radiatedWatts <= 0f) yield return "radiatedWatts must be above 0";
         if (picksBands && mostBands < 1) yield return "a band jammer needs mostBands of 1 or more";
-        if (hoursToHot <= 0f || hoursToCool <= 0f) yield return "hoursToHot and hoursToCool must be above 0";
     }
 }
 
 /// <summary>
-/// A jammer building (slice 14 of the 6 Dec 2026 round): while it has power, is switched to send and is not resting, it is an emitter on D'thorga
+/// A jammer building (slice 14 of the 6 Dec 2026 round): while it has power and is switched to send, it is an emitter on D'thorga
 /// Framework's one list, so the radio's noise snapshot hears it as it hears the vehicles' jammers: noise spread over the bands it covers, drowning
 /// every radio near enough, the colony's own included (noise is noise, EW5). It starts on standby, as the carried radars do. It heats while it
-/// sends and must rest when hot. Every decision is <see cref="Jammers"/>'s; this keeps its state and shows it.
+/// sends, and too hot it sends at a lower power until it has cooled (Radio 0.559.0; before that it stopped to rest). Every decision is <see cref="Jammers"/>'s; this keeps its state and shows it.
 /// </summary>
-public class CompJammer : ThingComp
+public class CompJammer : ThingComp, ISendingHeat
 {
+    /// <summary>Its own heat (a cache of its own comp, not saved).</summary>
+    CompSendingHeat? sendingHeat;
+
     bool sending;
-    float heat;
-    bool resting;
+    // Radio 0.559.0 (slice ms-s8.4): its heat is a reading of its machine now (CompSendingHeat). The two figures it kept before are still written, as
+    // they read then, and read once from an older save.
+    float savedHeat;
+    bool savedResting;
+    bool heatHandedOver;
     List<BandDef> bands = new();
     bool started;
     bool pending;
@@ -86,19 +85,24 @@ public class CompJammer : ThingComp
 
     /// <summary>Switched to send (true) or on standby.</summary>
     public bool Sending => sending;
-    /// <summary>How hot it is, from 0 (cold) to 1 (its limit).</summary>
-    public float Heat => heat;
-    /// <summary>Resting to cool, after reaching its limit.</summary>
-    public bool Resting => resting;
+    /// <summary>How hot it is, from 0 (as the air round it) to 1 (too hot to send at full power).</summary>
+    public float Heat => sendingHeat?.Share ?? 0f;
+    /// <summary>Too hot: it sends at its lower power until it has cooled.</summary>
+    public bool Hot => sendingHeat is { Hot: true };
+    /// <summary>Its temperature and, while it is too hot, what that does, as its machine's own lines say them; null for one without heat.</summary>
+    public string? HeatText => sendingHeat?.Degrees is not { } degrees ? null
+        : "PhobosJammer_Heat".Translate(degrees.ToStringTemperature("F0").Named("DEGREES")).Resolve() + (sendingHeat.Line() is { } line ? "\n" + line : "");
     /// <summary>The bands a band jammer covers; empty for a barrage jammer, which covers them all.</summary>
     public IReadOnlyList<BandDef> Bands => bands;
     /// <summary>The frequencies it covers, as the emitter list wants them: null for every band; one slice for a spot (Radio 0.248.0).</summary>
     public IReadOnlyList<FloatRange>? Mhz => Spot ? mhz ??= Jammers.SliceRanges(spotBand!, SpotStep, spotWidth)
         : Props.picksBands ? mhz ??= Jammers.RangesFor(bands) : null;
-    /// <summary>The watts it sends out now (Radio 0.325.0): its own, times an amplifier stage's, less the protected gap's share.</summary>
-    public float Watts => Props.radiatedWatts * Figure(RadioUpgrades.JammerWattsFactor, 1f) * (1f - GapShare);
-    /// <summary>How many hours of sending heat it to its limit: an amplifier stage heats it faster, cooling slower (Radio 0.325.0, JAM11).</summary>
-    public float HoursToHot => Props.hoursToHot * Figure(RadioUpgrades.JammerCoolingFactor, 1f) / Mathf.Max(1f, Figure(RadioUpgrades.JammerWattsFactor, 1f));
+    /// <summary>The watts it sends out now (Radio 0.325.0): its own, times an amplifier stage's, less the protected gap's share; less while it is too hot.</summary>
+    public float Watts => Props.radiatedWatts * SentShare * (1f - GapShare);
+    /// <summary>Its power now as a share of what it was built with: an amplifier stage's times more, less while it is too hot.</summary>
+    float SentShare => DrawFactor * CompSendingHeat.PowerShareOf(sendingHeat);
+    float ISendingHeat.SentShare => Live ? SentShare : 0f;
+    void ISendingHeat.SendingPowerChanged() => pending = true;
     /// <summary>Its draw's share while sending: an amplifier stage draws as many times more as it sends (Radio 0.325.0).</summary>
     public float DrawFactor => Figure(RadioUpgrades.JammerWattsFactor, 1f);
 
@@ -118,7 +122,7 @@ public class CompJammer : ThingComp
     float RadarReach(string key)
     {
         float radius = Figure(key, 0f);
-        return radius <= 0f ? 0f : radius * Figure(RadioUpgrades.JammerMastFactor, 1f) * Mathf.Sqrt(Mathf.Max(1f, Figure(RadioUpgrades.JammerWattsFactor, 1f)));
+        return radius <= 0f ? 0f : radius * Figure(RadioUpgrades.JammerMastFactor, 1f) * Mathf.Sqrt(SentShare);
     }
 
     /// <summary>The protected gap's notch, in dB; 0 without it (Radio 0.325.0, JAM5).</summary>
@@ -142,8 +146,8 @@ public class CompJammer : ThingComp
 
     public bool HasPower => power is not { PowerOn: false } && !parent.IsBrokenDown() && !Services.RadioPulse.Tripped(parent);
 
-    /// <summary>Whether it sends noise now: power, switched to send, not resting, and (for a band jammer) a band picked or a spot set.</summary>
-    public bool Live => parent.Spawned && sending && !resting && HasPower && (!Props.picksBands || bands.Count > 0 || Spot);
+    /// <summary>Whether it sends noise now: power, switched to send, and (for a band jammer) a band picked or a spot set.</summary>
+    public bool Live => parent.Spawned && sending && HasPower && (!Props.picksBands || bands.Count > 0 || Spot);
 
     /// <summary>Whether the spot exciter is fitted (Radio 0.248.0, JAM3: the owner's choice, an upgrade on the band jammers).</summary>
     public bool SpotFitted => RadioUpgrades.Figure(parent, RadioUpgrades.SpotJammer, 0f) >= 1f;
@@ -168,6 +172,12 @@ public class CompJammer : ThingComp
     {
         base.PostSpawnSetup(respawningAfterLoad);
         power = parent.GetComp<CompPowerTrader>();
+        sendingHeat = parent.GetComp<CompSendingHeat>();
+        if (!heatHandedOver)
+        {
+            heatHandedOver = true;
+            if (savedHeat > 0f || savedResting) sendingHeat?.TakeOver(savedHeat, savedResting);
+        }
         if (!started)
         {
             started = true;
@@ -195,8 +205,11 @@ public class CompJammer : ThingComp
     {
         base.PostExposeData();
         Scribe_Values.Look(ref sending, "PhobosJammerSending");
-        Scribe_Values.Look(ref heat, "PhobosJammerHeat");
-        Scribe_Values.Look(ref resting, "PhobosJammerResting");
+        // One packed away has no air to be measured against: it keeps what it last wrote.
+        if (Scribe.mode == LoadSaveMode.Saving && parent.Spawned) (savedHeat, savedResting) = (Heat, Hot);
+        Scribe_Values.Look(ref savedHeat, "PhobosJammerHeat");
+        Scribe_Values.Look(ref savedResting, "PhobosJammerResting");
+        Scribe_Values.Look(ref heatHandedOver, "PhobosJammerHeatHandedOver");
         Scribe_Values.Look(ref started, "PhobosJammerStarted");
         Scribe_Collections.Look(ref bands, "PhobosJammerBands", LookMode.Def);
         Scribe_Values.Look(ref spot, "PhobosJammerSpot");
@@ -279,20 +292,13 @@ public class CompJammer : ThingComp
         pending = true;
     }
 
-    internal void SetHeat(float to, bool rest)
-    {
-        if (rest != resting) pending = true;
-        heat = to;
-        resting = rest;
-    }
-
     public override void CompTickRare()
     {
         base.CompTickRare();
         if (!parent.Spawned) return;
         Jammers.TickRare(this);
         // The game sets a machine's draw again whenever its net changes, so the standby draw is put on top here, as the telescope's radar is.
-        if (power is { PowerOn: true }) power.PowerOutput = -power.Props.PowerConsumption * (Live ? DrawFactor : Props.standbyShare);
+        if (power is { PowerOn: true }) power.PowerOutput = -power.Props.PowerConsumption * (Live ? Mathf.Max(Props.standbyShare, SentShare) : Props.standbyShare);
         // The emitter list keeps a map's emitters for a second, so the radio is told of a change at the next rare tick, after that has passed.
         if (pending)
         {

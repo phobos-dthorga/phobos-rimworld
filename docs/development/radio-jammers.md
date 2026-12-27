@@ -160,6 +160,8 @@ Radio 0.247.0 and Framework 0.496.0; test row 1977. Everything below is as built
   taken down, and registers one source on D'thorga Framework's emitter list, so the noise snapshot hears them as it hears every jammer (GAT5,
   GAT7). A band jammer's frequencies are one narrow range at each picked band's centre, kept per set of bands, so the radio's cache of the
   bands a list covers (`RadioJamming.BandsIn`, by list) holds. Map jammers drown radios on their own map only, as the vehicles' do.
+- **Changed in Radio 0.559.0** (slice ms-s8.4, the owner's card ms-radio-heat): its heat is a temperature on the machine model, and too hot it sends at a
+  quarter of its power instead of resting ([as built](machine-systems.md#the-big-transmitters-heat-as-built-slice-ms-s84-27-dec-2026)). The next point is how it was first built.
 - **Heat and duty** (from JAM12's gauge and JAM11's cooling): heat rises while it sends and falls otherwise; at its limit it rests until 30%,
   with a message. On standby or resting it draws a tenth of its power. **Every jammer starts on standby**, as the carried radars do (the
   owner's card of 6 Dec 2026 for radars, carried over [A]).
@@ -300,7 +302,7 @@ its emitter's source.
   place, never more than half [authored]. A receiver hears the notch when its net's place is known and protected, on any band the jammer
   covers (one place serves every band, as JAM8 has it). **Labelled**: a notch is cut at a place, not for a side, so anyone else there is
   spared too; a receiver with no known place (a town's radios, a hand-held off every net) hears no notch.
-- **JAM11**: the **amplifier stage** (twice the watts, draw and heating) and **jammer cooling** (twice the hours to hot), on all four
+- **JAM11**: the **amplifier stage** (twice the watts, draw and heating) and **jammer cooling** (twice the hours to hot; since Radio 0.559.0, heat shed half as fast again), on all four
   jammers, inside the cabinet, so no picture. The **aimed array**, **radar horns** and **taller mast** show outside, and their pictures
   follow (the owner's yes, about US$3).
 - **Cost**, stated before building:

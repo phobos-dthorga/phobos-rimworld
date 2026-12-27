@@ -5,6 +5,36 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.559.0] - 2026-12-27 - Draft
+
+The big transmitters get hot by what they send (slice ms-s8.4; docs/development/machine-systems.md; the owner's card of 27 Dec 2026: "Only the big ones"). The words
+and figures are agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **A big transmitter that sends for too long gets too hot, and falls to a quarter of its power until it has cooled.** It is so for the heavy linear amplifier, the ELF
+  transmitters and the VLF stations. At 95 °C it falls, and below 75 °C it goes back up by itself. Its Machine tab shows the temperature, and an alert says when.
+- **Cooler air and shorter sending keep it at full power.** Kept below about 25 °C, these three never get too hot. The smaller amplifiers and the radios do not heat this way.
+
+### Changed
+
+- **A jammer too hot goes on sending at a quarter of its power.** It used to stop altogether. In mild weather it gets there after about the same hours as before, sooner
+  in the heat and later in the cold.
+- **Jammer cooling now sheds heat half as fast again**, so a jammer at its own power never gets too hot in mild weather. An amplifier stage without cooling is soon too
+  hot in all but cold weather.
+- **Less power reaches less far, everywhere you read it**: a station's coverage picture, a jammer's noise, a VLF station's reach, and how deep an ELF bell is heard.
+
+### For modders
+
+- New comp CompProperties_SendingHeat, effect Effect_LowerSending, input Input_SendingPower and interface ISendingHeat, all in Phobos.Radio, for a transmitter of your
+  own. CompProperties_Amplifier takes fullWasteWatts.
+- CompProperties_Jammer no longer has hoursToHot, hoursToCool and restUntil: a jammer's heat is a system on its machine comp. The upgrade figure jammerCoolingFactor is
+  gone; an upgrade moves the parameter coolingPerHour instead.
+
+### Save compatibility
+
+- Safe to update mid-game. A jammer keeps the heat it had, and one that was resting starts to send again, at a quarter of its power, until it is cool.
+
 ## [0.558.0] - 2026-12-27 - Draft
 
 A telephone cable ends at a small building at home that can be lost and mended (toward slice wl-s8; docs/development/world-lines.md, WL29; the owner's card of 27 Dec

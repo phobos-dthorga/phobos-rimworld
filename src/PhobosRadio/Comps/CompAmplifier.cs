@@ -20,6 +20,9 @@ public class CompProperties_Amplifier : CompProperties
     public float ratedOutputWatts = 100f;
     /// <summary>What it costs a signal passing through it while it is switched out of the line (receiving, or unpowered), in dB. Authored.</summary>
     public float lossDb = 0.5f;
+    /// <summary>For one that heats as it sends (<see cref="CompSendingHeat"/>): the waste heat in watts, averaged over its station's overs, that counts as
+    /// sending at full power. Authored: the heavy amplifier's 120 W is 400 W of single sideband, sent a fifth of the time.</summary>
+    public float fullWasteWatts = 120f;
 
     public CompProperties_Amplifier() => compClass = typeof(CompAmplifier);
 
@@ -28,10 +31,11 @@ public class CompProperties_Amplifier : CompProperties
         foreach (var error in base.ConfigErrors(parentDef)) yield return error;
         if (ratedOutputWatts <= 0) yield return $"{parentDef.defName}: ratedOutputWatts must be positive";
         if (lossDb < 0) yield return $"{parentDef.defName}: lossDb cannot be negative";
+        if (fullWasteWatts <= 0) yield return $"{parentDef.defName}: fullWasteWatts must be positive";
     }
 }
 
-public class CompAmplifier : ThingComp
+public class CompAmplifier : ThingComp, ISendingHeat
 {
     private const int RareTicks = 250;
     private bool sending;
@@ -55,9 +59,39 @@ public class CompAmplifier : ThingComp
     /// <summary>The station on its coax, if one is.</summary>
     public CompRadio? StationNow => parent.TryGetComp<CompFeedlinePort>() is { } port ? FeedlineService.StationOn(port) : null;
 
-    /// <summary>What it puts out for its station, in watts, or 0 with no station.</summary>
+    /// <summary>Its own heat, or null for one without (a cache of its own comp, not saved).</summary>
+    CompSendingHeat? heat;
+
+    /// <summary>The most it puts out now, in watts: its rating, or less while it is too hot (Radio 0.559.0; <see cref="CompSendingHeat"/>).</summary>
+    public float RatedNow => Props.ratedOutputWatts * CompSendingHeat.PowerShareOf(heat);
+
+    /// <summary>What it puts out for its station now, in watts, or 0 with no station.</summary>
     public float OutputWatts(CompRadio? station) =>
-        station == null ? 0f : (float)Amplifier.OutputWatts(station.Props.transmitPowerWatts, Props.gainDb, Props.ratedOutputWatts);
+        station == null ? 0f : (float)Amplifier.OutputWatts(station.Props.transmitPowerWatts, Props.gainDb, RatedNow);
+
+    /// <summary>What it wastes as heat while its station is in use, in watts, averaged over the station's overs.</summary>
+    float WasteWatts(CompRadio station)
+    {
+        float output = OutputWatts(station);
+        return (output / station.Mode.transmitEfficiency - output) * station.Mode.dutyCycle;
+    }
+
+    float ISendingHeat.SentShare => sending && StationNow is { } station ? WasteWatts(station) / Props.fullWasteWatts : 0f;
+
+    void ISendingHeat.SendingPowerChanged() => PowerChanged();
+
+    /// <summary>What it adds to its station's signal has changed: the net and the coverage picture work it in at once.</summary>
+    void PowerChanged()
+    {
+        RadioNet.For(parent.Map).MarkDirty();
+        RadioCoverage.For(parent.Map).NotifyChanged();
+    }
+
+    public override void PostSpawnSetup(bool respawningAfterLoad)
+    {
+        base.PostSpawnSetup(respawningAfterLoad);
+        heat = parent.GetComp<CompSendingHeat>();
+    }
 
     /// <summary>
     /// While its station is in touch with someone, it draws what sending takes and warms its room, as a station does: its output over
@@ -81,12 +115,7 @@ public class CompAmplifier : ThingComp
         settled = true;
         sending = inUse;
         fan.Set(RadioSoundDefOf.PhobosRadio_AmplifierFan, sending, parent);
-        if (inUse)
-        {
-            var output = OutputWatts(station);
-            var waste = (output / station!.Mode.transmitEfficiency - output) * station.Mode.dutyCycle;
-            GenTemperature.PushHeat(parent, waste * RadioRulesDef.Current.heatPerWattSecond * RareTicks / 60f);
-        }
+        if (inUse) GenTemperature.PushHeat(parent, WasteWatts(station!) * RadioRulesDef.Current.heatPerWattSecond * RareTicks / 60f);
     }
 
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
@@ -100,11 +129,7 @@ public class CompAmplifier : ThingComp
     public override void ReceiveCompSignal(string signal)
     {
         if (!parent.Spawned) return;
-        if (signal == CompPowerTrader.PowerTurnedOnSignal || signal == CompPowerTrader.PowerTurnedOffSignal)
-        {
-            RadioNet.For(parent.Map).MarkDirty();
-            RadioCoverage.For(parent.Map).NotifyChanged();
-        }
+        if (signal == CompPowerTrader.PowerTurnedOnSignal || signal == CompPowerTrader.PowerTurnedOffSignal) PowerChanged();
     }
 
     public override string CompInspectStringExtra()

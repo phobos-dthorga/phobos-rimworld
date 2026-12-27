@@ -16,7 +16,7 @@ namespace Phobos.Radio;
 /// <para>Cost: at its rare tick, one power figure set; once a game hour, for a station with heaters, the map's temperature, rain and snow read and one
 /// sum for each array, and one look at the flare. Its reach is the link-budget service's, kept by the figures it sends with.</para>
 /// </summary>
-public class CompVlfStation : ThingComp
+public class CompVlfStation : ThingComp, ISendingHeat
 {
     public CompProperties_VlfStation Props => (CompProperties_VlfStation)props;
 
@@ -48,8 +48,19 @@ public class CompVlfStation : ThingComp
         }
     }
 
-    /// <summary>What it radiates now, in watts: each array in use its share.</summary>
-    public double RadiatedWatts => (double)Props.radiatedWatts * ArraysInUse / Props.arrays;
+    /// <summary>Its own heat, or null for one without (a cache of its own comp, not saved).</summary>
+    CompSendingHeat? heat;
+
+    /// <summary>What it radiates now, in watts: each array in use its share, and less while it is too hot (Radio 0.559.0; <see cref="CompSendingHeat"/>).</summary>
+    public double RadiatedWatts => (double)Props.radiatedWatts * ArraysInUse / Props.arrays * CompSendingHeat.PowerShareOf(heat);
+
+    /// <summary>Whether its transmitter is keyed: filler between messages, or traffic waiting. Otherwise it stands by.</summary>
+    bool Keyed => fill || VlfTimetable.Items.Count > 0;
+
+    float ISendingHeat.SentShare => Keyed && OnAir ? (float)(RadiatedWatts / Props.radiatedWatts) : 0f;
+
+    /// <summary>Its reach is kept by the figures it sends with, so only its draw needs setting.</summary>
+    void ISendingHeat.SendingPowerChanged() => SetDraw();
 
     /// <summary>Whether it keeps sending filler between messages.</summary>
     public bool Fill => fill;
@@ -134,6 +145,7 @@ public class CompVlfStation : ThingComp
     {
         base.PostSpawnSetup(respawningAfterLoad);
         power = parent.GetComp<CompPowerTrader>();
+        heat = parent.GetComp<CompSendingHeat>();
         while (iceMm.Count < Props.arrays) iceMm.Add(0f);
         if (heating >= Props.arrays) heating = -1;
         aerialCells = Props.AerialCells(parent.OccupiedRect());
@@ -169,12 +181,13 @@ public class CompVlfStation : ThingComp
         LogFlare();
     }
 
-    /// <summary>Its draw: all of it while it sends filler or has traffic waiting, its standby share otherwise; and its heaters on top while one works.</summary>
+    /// <summary>Its draw: all of it while it sends filler or has traffic waiting, less while it is too hot to send at full power, its standby share otherwise;
+    /// and its heaters on top while one works.</summary>
     void SetDraw()
     {
         if (power is not { PowerOn: true }) return;
-        bool full = fill || VlfTimetable.Items.Count > 0;
-        float draw = power.Props.PowerConsumption * (full ? 1f : Props.standbyShare) + (heating >= 0 ? Props.deIceWatts : 0f);
+        bool full = Keyed;
+        float draw = power.Props.PowerConsumption * (full ? Mathf.Lerp(Props.standbyShare, 1f, CompSendingHeat.PowerShareOf(heat)) : Props.standbyShare) + (heating >= 0 ? Props.deIceWatts : 0f);
         if (power.PowerOutput != -draw) power.PowerOutput = -draw;
         if (!full && Seen.Wants("radio.vlf-standby", parent)) Seen.Note("radio.vlf-standby", parent, parent.LabelShort);
     }

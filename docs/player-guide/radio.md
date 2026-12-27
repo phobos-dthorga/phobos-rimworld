@@ -66,7 +66,7 @@ Research **local radio** (after Microelectronics). The buildings are in the Arch
 | **Mast antenna** | 60 steel, 1 component | 10 m high. **Sees over walls** |
 | **Radio terminal** (research software radio) | 120 steel, 6 components, 1 advanced component | A computer radio. Only 10 W, but it hears faint hand-helds the desk misses, and has four channels to the desk's one |
 | **Linear amplifier** (research linear amplifiers) | 40 steel, 2 components | Up to 100 W, for antennas whose cable runs through it. Warms its room while sending |
-| **Heavy linear amplifier** (research high-power amplifiers) | 80 steel, 4 components, 1 advanced component | The same, up to 400 W |
+| **Heavy linear amplifier** (research high-power amplifiers) | 80 steel, 4 components, 1 advanced component | The same, up to 400 W. **Keep its room under 25 °C**: long traffic at full power in a warmer one makes it too hot, and it sends at a quarter of its power until it has cooled |
 <!-- end generated -->
 
 ### Your first station, step by step

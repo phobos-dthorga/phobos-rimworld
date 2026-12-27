@@ -333,7 +333,7 @@ public sealed class RadioEndpoint
         for (var i = 0; i < amplifiers.Count; i++)
         {
             var props = amplifiers[i].Props;
-            figures[i] = (props.gainDb, props.ratedOutputWatts, props.lossDb, amplifiers[i].Powered);
+            figures[i] = (props.gainDb, amplifiers[i].RatedNow, props.lossDb, amplifiers[i].Powered);
             receiveLossDb += props.lossDb;
         }
         return (float)Physics.Amplifier.ThroughWatts(driveWatts, figures);

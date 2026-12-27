@@ -1186,7 +1186,7 @@ The capsule is strong, but a blast that wrecks the station can open it and scatt
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeJammerAmplifierStage</defName>
     <label>amplifier stage</label>
-    <description>A second power amplifier stage inside the cabinet. The jammer sends twice the watts, draws twice the power while it sends, and heats twice as fast. Nothing changes on the outside.</description>
+    <description>A second power amplifier stage inside the cabinet. The jammer sends twice the watts, draws twice the power while it sends, and heats twice as fast, so in all but cold weather it is soon too hot to send at full power. Jammer cooling helps. Nothing changes on the outside.</description>
     <buildings>
       <li>PhobosRadio_BarrageJammer</li>
       <li>PhobosRadio_BarrageJammerLight</li>
@@ -1208,7 +1208,7 @@ The capsule is strong, but a blast that wrecks the station can open it and scatt
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeJammerCooling</defName>
     <label>jammer cooling</label>
-    <description>Bigger heat sinks and ducted fans inside the cabinet. The jammer may send twice as long before it must rest. Nothing changes on the outside.</description>
+    <description>Bigger heat sinks and ducted fans inside the cabinet. The jammer sheds its heat half as fast again: at its own power it never gets too hot in mild weather, and in hot weather it sends for far longer before it does. Nothing changes on the outside.</description>
     <buildings>
       <li>PhobosRadio_BarrageJammer</li>
       <li>PhobosRadio_BarrageJammerLight</li>
@@ -1222,9 +1222,14 @@ The capsule is strong, but a blast that wrecks the station can open it and scatt
     <work>900</work>
     <constructionSkill>5</constructionSkill>
     <researchPrerequisite>PhobosRadio_LinearAmplifiers</researchPrerequisite>
-    <figures>
-      <li><name>jammerCoolingFactor</name><value>2</value></li>
-    </figures>
+    <!-- Radio 0.559.0: at 1.5 a jammer settles about 67 degrees above the air at its own power, so it never reaches 95 below about 28 [A]. -->
+    <parameterFactors>
+      <li>
+        <parameter>coolingPerHour</parameter>
+        <factor>1.5</factor>
+        <label>cooling</label>
+      </li>
+    </parameterFactors>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>

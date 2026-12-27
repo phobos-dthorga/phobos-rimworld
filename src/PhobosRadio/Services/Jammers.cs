@@ -332,21 +332,16 @@ public static class Jammers
         return null;
     }
 
-    /// <summary>Its heat on its rare tick: rising while it sends, falling otherwise; at its limit it rests until cooled, and the player is told.</summary>
+    /// <summary>Its rare tick: a follower listens, and the protected gap finds our nets. Its heat is its machine's (<see cref="CompSendingHeat"/>).</summary>
     internal static void TickRare(CompJammer jammer)
     {
-        const float hourTicks = GenDate.TicksPerHour;
-        float heat = jammer.Heat;
         bool sends = jammer.Live;
-        heat += sends ? GenTicks.TickRareInterval / (jammer.HoursToHot * hourTicks) : -GenTicks.TickRareInterval / (jammer.Props.hoursToCool * hourTicks);
-        heat = Mathf.Clamp01(heat);
         // Radio 0.263.0 (JAM4): a follower listens while it has power, sending or not.
         if (jammer.Following && jammer.HasPower) Follow(jammer);
+        // Seen in play (Radio 0.325.0, row 2025): an amplifier stage at work, with what it makes of its watts.
+        if (sends && jammer.DrawFactor != 1f && Seen.Wants("radio.jammer-upgraded", jammer.parent))
+            Seen.Note("radio.jammer-upgraded", jammer.parent, jammer.Watts.ToString("0") + " W", null, new[] { new KeyValuePair<string, double>("watts", jammer.Watts) });
         // Radio 0.325.0 (JAM5): the protected gap finds the colony's own nets by itself (the owner: "everything's automated by computers").
-        // Seen in play (Radio 0.325.0, row 2025): an amplifier stage or cooling at work, with what they make of its watts and hours.
-        if (sends && (jammer.DrawFactor != 1f || jammer.HoursToHot != jammer.Props.hoursToHot) && Seen.Wants("radio.jammer-upgraded", jammer.parent))
-            Seen.Note("radio.jammer-upgraded", jammer.parent, jammer.Watts.ToString("0") + " W, " + jammer.HoursToHot.ToString("0") + " h to hot", null,
-                new[] { new KeyValuePair<string, double>("watts", jammer.Watts), new KeyValuePair<string, double>("hoursToHot", jammer.HoursToHot) });
         if (jammer.GapNotchDb > 0f)
         {
             jammer.SetGapSteps(sends ? OurPlaces(jammer.parent.Map) : 0UL);
@@ -354,19 +349,10 @@ public static class Jammers
                 Seen.Note("radio.jammer-gap", jammer.parent, CompJammer.PlacesIn(jammer.GapSteps) + " of our nets kept clear", null,
                     new[] { new KeyValuePair<string, double>("notchDb", jammer.GapNotchDb) });
         }
-        bool rest = jammer.Resting;
-        if (!rest && heat >= 1f)
-        {
-            rest = true;
-            Messages.Message("PhobosJammer_Rests".Translate(jammer.parent.LabelShort.Named("JAMMER")), jammer.parent, MessageTypeDefOf.NeutralEvent, historical: false);
-            if (Seen.Wants("radio.jammer-rest", jammer.parent)) Seen.Note("radio.jammer-rest", jammer.parent, jammer.HoursToHot.ToString("0") + " h to hot");
-        }
-        else if (rest && heat <= jammer.Props.restUntil) rest = false;
-        jammer.SetHeat(heat, rest);
     }
 
-    /// <summary>The jammer's inspect lines: what it covers, whether it sends, and its heat.</summary>
-    internal static string InspectText(CompJammer jammer)
+    /// <summary>The jammer's inspect lines: what it covers and whether it sends; with its heat where nothing else on the screen says it.</summary>
+    internal static string InspectText(CompJammer jammer, bool withHeat = false)
     {
         var text = new StringBuilder();
         text.Append(jammer.Spot ? SpotText(jammer) : jammer.Props.picksBands
@@ -374,12 +360,12 @@ public static class Jammers
             : "PhobosJammer_CoversEverything".Translate().Resolve());
         if (jammer.Following) text.Append('\n').Append("PhobosJammer_Following".Translate(BandNames(jammer.Bands).Named("BANDS")).Resolve());
         text.Append('\n');
-        string state = jammer.Resting ? "PhobosJammer_StateResting".Translate().Resolve()
-            : !jammer.HasPower ? "PhobosJammer_StateNoPower".Translate().Resolve()
+        string state = !jammer.HasPower ? "PhobosJammer_StateNoPower".Translate().Resolve()
             : jammer.Live ? "PhobosJammer_StateSending".Translate(jammer.Watts.ToString("N0").Named("WATTS")).Resolve()
             : "PhobosJammer_StateStandby".Translate().Resolve();
-        text.Append(state).Append('\n');
-        text.Append("PhobosJammer_Heat".Translate(jammer.Heat.ToStringPercent().Named("HEAT")).Resolve());
+        text.Append(state);
+        // Selected, the jammer's machine says its heat on lines of its own; the console's tooltip has none, so it is said here.
+        if (withHeat && jammer.HeatText is { } heat) text.Append('\n').Append(heat);
         if (jammer.Aimed) text.Append('\n').Append("PhobosJammer_Beam".Translate(BearingText(jammer.BeamBearing).Named("BEARING"), jammer.BeamDbi.ToString("0").Named("GAIN")).Resolve());
         if (jammer.RadarCells > 0f) text.Append('\n').Append("PhobosJammer_RadarReach".Translate(jammer.RadarCells.ToString("0").Named("CELLS"), jammer.RadarTiles.ToString("0.#").Named("TILES")).Resolve());
         if (jammer.GapNotchDb > 0f) text.Append('\n').Append("PhobosJammer_Gap".Translate(CompJammer.PlacesIn(jammer.GapSteps).Named("COUNT"), jammer.GapShare.ToStringPercent().Named("SHARE")).Resolve());

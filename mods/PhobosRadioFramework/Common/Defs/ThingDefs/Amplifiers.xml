@@ -87,7 +87,7 @@
     <defName>PhobosRadio_HeavyLinearAmplifier</defName>
     <techLevel>Industrial</techLevel>
     <label>heavy linear amplifier</label>
-    <description>A heavier radio power amplifier for the cable between a station and its antennas: tenfold, up to 400 watts, at four times the lighter one's draw and heat while the station is sending. It only helps antennas whose cable passes through it.</description>
+    <description>A heavier radio power amplifier for the cable between a station and its antennas: tenfold, up to 400 watts, at four times the lighter one's draw and heat while the station is sending. Long traffic at full power in a warm room makes it too hot, and it falls to a quarter of its power until it has cooled. It only helps antennas whose cable passes through it.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/HeavyLinearAmplifier</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -129,6 +129,14 @@
           <li><kind>Needle</kind><offset>(-0.113,0,-0.242)</offset><length>0.05</length></li>
         </marks>
       </li>
+      <!-- Radio 0.559.0 (ms-s8.4): its heat (Radio/SendingHeat.xml), last, so its look comes after the machine's. -->
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosMachine">
+        <costKind>heavy amplifier</costKind>
+        <systems>
+          <li>PhobosRadio_HeavyAmplifierHeat</li>
+        </systems>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_SendingHeat" />
     </comps>
     <researchPrerequisites>
       <li>PhobosRadio_HighPowerAmplifiers</li>
