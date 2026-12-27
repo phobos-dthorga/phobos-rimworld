@@ -22,6 +22,10 @@ for word; the root's rules apply here too.
   the Defs by `python scripts/doc-tables.py --write`; its first line says which columns or cells. **Never type a fact into a filled
   cell**: change the Def and run the script. A note of your own goes after `"; "` in the cell, and is kept. A new table with facts
   from the Defs gets an entry in `config/doc-tables.json`; the rule in full is in [`scripts/AGENTS.md`](../scripts/AGENTS.md).
+- **The catalogue of fittings is made from the Defs** (owner, 27 Dec 2026: "the full catalogue in the guide would be better";
+  [`fittings-catalogue.md`](development/fittings-catalogue.md)). A new fitting, tune or grade fails the "doc tables" step until it is
+  put in a group in `config/doc-tables.json` (`kind: catalogue`) and `python scripts/doc-tables.py --write` is run. **Never type its line**:
+  it is a sentence of the Def's own description.
 - **Every reader page has a word budget, and the gate holds it** (owner, 23 Dec 2026, by card: "Budget in the gate", after the
   clean-up in `docs/development/archive/docs-clean-up.md`). `config/doc-budget.json` gives each page of `docs/`, `docs/player-guide/`,
   `docs/modding/` and each mod's README a number; the gate's "doc budget" step fails a commit that takes one over it. **Tighten the

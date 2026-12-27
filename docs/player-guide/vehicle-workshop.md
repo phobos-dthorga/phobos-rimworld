@@ -131,7 +131,7 @@ in the settings changes that, after a restart.
 
 ## Fittings, tunes and grades
 
-![Fittings, tunes and grades: uprated radiator, oil cooler, turbocharger, heavy-duty alternator, deep-cycle battery, heavy-duty springs, road tyres, block heater, cargo hook, the economy, stock and power tunes, the tall, stock and short final drives, and the salvaged and heavy-duty grades](images/fittings-and-tunes.png)
+**See them all, with pictures, in [the catalogue](fittings-and-tunes.md).**
 
 **Open Fittings and tunes** from the vehicle's Dashboard, from a right-click with a colonist selected, or from the button a
 vehicle shows while a dyno bay is in reach. **Rest the mouse on any choice** to see what it would change ("engine power up, fuel

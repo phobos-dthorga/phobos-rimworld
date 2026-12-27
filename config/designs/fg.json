@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "fg",
+    "title": "Fittings catalogue",
+    "records": ["docs/development/fittings-catalogue.md"]
+  },
+  "slices": [
+    {
+      "id": "fg-s1",
+      "name": "The kit's catalogue table, and the Framework's page: every fitting, tune and grade with its picture and one plain line",
+      "touches": [
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/"},
+        {"repository": "phobos-modkit", "path": "docs/"},
+        "config/doc-tables.json",
+        "docs/player-guide/"
+      ],
+      "state": "firm",
+      "go": {"date": "2026-12-27", "words": "Then build one family as a first slice."},
+      "rows": ["FG1-FG4"],
+      "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.343.0"}]
+    },
+    {
+      "id": "fg-s2",
+      "name": "Vehicle upgrades: every node of our vehicles' upgrade trees, by vehicle, with shared armour once; it replaces truck-upgrades.png",
+      "touches": [
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/catalogue_table.py"},
+        "config/doc-tables.json",
+        "docs/player-guide/"
+      ],
+      "state": "firm",
+      "go": "waits",
+      "after": ["fg-s1"],
+      "rows": ["FG5"]
+    },
+    {
+      "id": "fg-s3",
+      "name": "Radio, radar and satellite upgrades by the station, antenna or machine they fit, and the vehicles' radio fittings",
+      "touches": [
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/games/rimworld/def_facts.py"},
+        "config/doc-tables.json",
+        "docs/player-guide/"
+      ],
+      "state": "firm",
+      "go": "waits",
+      "after": ["fg-s1"],
+      "rows": ["FG6"]
+    },
+    {
+      "id": "fg-s4",
+      "name": "Farming's and Chemistry's upgrades, the submarines', the weather mast, and the Framework's own buildings",
+      "touches": ["config/doc-tables.json", "docs/player-guide/"],
+      "state": "firm",
+      "go": "waits",
+      "after": ["fg-s2", "fg-s3"],
+      "rows": ["FG5", "FG6"]
+    },
+    {
+      "id": "fg-s5",
+      "name": "The in-game guide draws the icons in its tables, from the mods that are loaded",
+      "touches": [
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/guide/pages.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/games/rimworld/guide.py"},
+        "src/PhobosFramework/Guide/"
+      ],
+      "state": "firm",
+      "go": "waits",
+      "after": ["fg-s1"],
+      "rows": ["FG7"]
+    },
+    {
+      "id": "fg-s6",
+      "name": "A six-tile fittings grid on the Workshop pages with room, and a link to the catalogue on every page that has fittings or upgrades",
+      "touches": ["workshop/"],
+      "state": "firm",
+      "go": "waits",
+      "after": ["fg-s4"],
+      "rows": ["FG8"]
+    },
+    {
+      "id": "fg-s7",
+      "name": "Icons for the fittings that have none, in the game and the guide",
+      "state": "sketch",
+      "rows": ["FG9"]
+    }
+  ]
+}

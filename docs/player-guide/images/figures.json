@@ -260,33 +260,6 @@
       ]
     },
     {
-      "name": "fittings-and-tunes",
-      "kind": "icons",
-      "iconSize": 56,
-      "cardWidth": 120,
-      "columns": 6,
-      "items": [
-        {"label": "Uprated radiator", "icon": "vs:Fittings/UpratedRadiator.png"},
-        {"label": "Oil cooler", "icon": "vs:Fittings/OilCooler.png"},
-        {"label": "Turbocharger", "icon": "vs:Fittings/Turbocharger.png"},
-        {"label": "Heavy-duty alternator", "icon": "vs:Fittings/HeavyAlternator.png"},
-        {"label": "Deep-cycle battery", "icon": "vs:Fittings/DeepCycleBattery.png"},
-        {"label": "Heavy-duty springs", "icon": "vs:Fittings/HeavySprings.png"},
-        {"label": "Road tyres", "icon": "vs:Fittings/RoadTyres.png"},
-        {"label": "Block heater", "icon": "vs:Fittings/BlockHeater.png"},
-        {"label": "Snorkel", "icon": "vs:Fittings/Snorkel.png"},
-        {"label": "Cargo hook", "icon": "vs:Fittings/CargoHook.png"},
-        {"label": "Economy tune", "icon": "vs:Fittings/TuneEngineEconomy.png"},
-        {"label": "Stock tune", "icon": "vs:Fittings/TuneEngineStock.png"},
-        {"label": "Power tune", "icon": "vs:Fittings/TuneEnginePower.png"},
-        {"label": "Tall final drive", "icon": "vs:Fittings/TuneGearingLong.png"},
-        {"label": "Stock final drive", "icon": "vs:Fittings/TuneGearingStock.png"},
-        {"label": "Short final drive", "icon": "vs:Fittings/TuneGearingShort.png"},
-        {"label": "Salvaged grade", "icon": "vs:Fittings/GradeSalvaged.png"},
-        {"label": "Heavy-duty grade", "icon": "vs:Fittings/GradeHeavyDuty.png"}
-      ]
-    },
-    {
       "name": "working-truck-buttons",
       "kind": "icons",
       "iconSize": 56,

@@ -780,6 +780,171 @@
       }
     },
     {
+      "doc": "docs/player-guide/fittings-and-tunes.md",
+      "kind": "catalogue",
+      "name": "fittings-and-tunes",
+      "options": {
+        "game": "rimworld",
+        "folders": [
+          "mods/PhobosFramework"
+        ],
+        "with": [
+          "*"
+        ],
+        "types": [
+          "PhobosVehicleFittingDef",
+          "PhobosVehicleTuneDef",
+          "PhobosVehiclePartGradeDef"
+        ],
+        "heading": "Fitting",
+        "sentence": 2,
+        "lines": {
+          "PhobosFitting_CabBunk": "2 to ;",
+          "PhobosFitting_RoofTent": "2 to :",
+          "PhobosFitting_AwningRoom": "2 to :",
+          "PhobosFitting_SolarPanel": "2 to :",
+          "PhobosFitting_RadioisotopeCradle": "2 from :",
+          "PhobosFitting_Extinguisher": 1,
+          "PhobosFitting_RescueHoist": "2 from :",
+          "PhobosFitting_Searchlight": "2 to ;",
+          "PhobosFitting_RecoveryWinch": "2 to ;",
+          "PhobosFitting_HeavySprings": 1,
+          "PhobosFitting_ExhaustBrake": 1,
+          "PhobosFitting_Radar": 1,
+          "PhobosFitting_WeatherRadar": 1,
+          "PhobosFitting_EarlyWarningDome": "2 to ;",
+          "PhobosFitting_GroundRadarMast": "2 to ;",
+          "PhobosFitting_MarineRadar": "2 to ;"
+        },
+        "notes": {
+          "PhobosFitting_CrewWaterTank": "with Dubs Bad Hygiene",
+          "PhobosFitting_MechControlLink": "with Biotech"
+        },
+        "leave": {
+          "PhobosPartGrade_Standard": "the part as the vehicle was built with: no choice to show"
+        },
+        "groups": [
+          {
+            "title": "Keeping it running",
+            "things": [
+              "PhobosFitting_UpratedRadiator",
+              "PhobosFitting_OilCooler",
+              "PhobosFitting_Turbocharger",
+              "PhobosFitting_HeavyAirFilter",
+              "PhobosFitting_Snorkel",
+              "PhobosFitting_HeavyAlternator",
+              "PhobosFitting_DeepCycleBattery",
+              "PhobosFitting_BatteryWarmer",
+              "PhobosFitting_BlockHeater",
+              "PhobosFitting_GearReductionStarter",
+              "PhobosFitting_FuelHeater",
+              "PhobosFitting_TransmissionCooler",
+              "PhobosFitting_HeavySprings",
+              "PhobosFitting_RoadTyres",
+              "PhobosFitting_AllTerrainTyres",
+              "PhobosFitting_HeavyBrakes",
+              "PhobosFitting_ExhaustBrake"
+            ]
+          },
+          {
+            "title": "Living aboard",
+            "things": [
+              "PhobosFitting_CabBunk",
+              "PhobosFitting_CabBunkAccelerated",
+              "PhobosFitting_CabInsulation",
+              "PhobosFitting_CabStereo",
+              "PhobosFitting_ReadingLight",
+              "PhobosFitting_CampFridge",
+              "PhobosFitting_CrewWaterTank",
+              "PhobosFitting_Galley",
+              "PhobosFitting_WorkLamps",
+              "PhobosFitting_HouseBattery",
+              "PhobosFitting_HouseBatteryLithium",
+              "PhobosFitting_SolarPanel",
+              "PhobosFitting_RadioisotopeCradle",
+              "PhobosFitting_PowerOutlet"
+            ]
+          },
+          {
+            "title": "Camping",
+            "things": [
+              "PhobosFitting_Awning",
+              "PhobosFitting_SideFly",
+              "PhobosFitting_AwningRoom",
+              "PhobosFitting_RoofTent",
+              "PhobosFitting_RearTent",
+              "PhobosFitting_DeckTent",
+              "PhobosFitting_DeckTentRoomy",
+              "PhobosFitting_FoldOutCamper",
+              "PhobosFitting_FoldOutCamperRoomy"
+            ]
+          },
+          {
+            "title": "Range, recovery and fire",
+            "things": [
+              "PhobosFitting_AuxFuelTank",
+              "PhobosFitting_RecoveryWinch",
+              "PhobosFitting_Extinguisher",
+              "PhobosFitting_SuppressionEngine",
+              "PhobosFitting_SuppressionCrew"
+            ]
+          },
+          {
+            "title": "Aircraft and helicopters",
+            "things": [
+              "PhobosFitting_NavigationSet",
+              "PhobosFitting_Autopilot",
+              "PhobosFitting_NightSight",
+              "PhobosFitting_Radar",
+              "PhobosFitting_WeatherRadar",
+              "PhobosFitting_EarlyWarningDome",
+              "PhobosFitting_EcmPod",
+              "PhobosFitting_LandingLights",
+              "PhobosFitting_Searchlight",
+              "PhobosFitting_CargoHook",
+              "PhobosFitting_FastRope",
+              "PhobosFitting_RescueHoist",
+              "PhobosFitting_LitterKit",
+              "PhobosFitting_LitterKitMonitored",
+              "PhobosFitting_CabinOxygen",
+              "PhobosFitting_FerryTank"
+            ]
+          },
+          {
+            "title": "Radars on trucks and boats",
+            "things": [
+              "PhobosFitting_GroundRadarMast",
+              "PhobosFitting_MarineRadar"
+            ]
+          },
+          {
+            "title": "Working with nobody aboard",
+            "things": [
+              "PhobosFitting_RouteKit",
+              "PhobosFitting_OptionallyPilotedKit",
+              "PhobosFitting_MechControlLink"
+            ]
+          },
+          {
+            "title": "Tunes",
+            "words": "For **piston engines only**, at a powered dyno bay. The boost tunes need a turbocharger.",
+            "heading": "Tune",
+            "things": [
+              "PhobosTune_*"
+            ]
+          },
+          {
+            "title": "Grades",
+            "words": "How well a part is built, chosen when it is replaced or refitted.",
+            "heading": "Grade",
+            "things": [
+              "PhobosPartGrade_*"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "doc": "docs/player-guide/factory.md",
       "kind": "fact-cells",
       "name": "factory-other-mods-bills",

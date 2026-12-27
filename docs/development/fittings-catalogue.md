@@ -1,0 +1,66 @@
+# The catalogue of fittings, tunes and upgrades
+
+**Status (27 Dec 2026):** slice fg-s1 is built (phobos-modkit 1.343.0): the Framework's page, [Fittings and tunes](../player-guide/fittings-and-tunes.md),
+77 rows made by one command. The vehicles', radio, farming and chemistry pages, icons in the game and the Workshop grids are designed, not built.
+
+The owner chose this on 27 Dec 2026 ("the full catalogue in the guide would be better") over putting every fitting on the Workshop
+pages, which have 7,500 bytes each.
+
+Labels: **[O]** the owner's word, **[A]** an agent's default, for the owner to revise.
+
+## Read this first
+
+- **One command makes it**: `python scripts/doc-tables.py --write`. The gate fails while a page is out of date.
+- **Nothing in a row is typed.** The name and picture are the Def's own; the line is a sentence of the Def's own description, picked by its number.
+  To change a line, change the description, or pick another sentence in `config/doc-tables.json`.
+- **A new fitting fails the gate until it is put in a group** there, so none can be missed.
+- **There are 400 things, not about 270**: `effects depth` leaves out the building upgrades.
+
+| Mod | Fittings | Tunes | Vehicle upgrades | Building upgrades |
+| --- | --- | --- | --- | --- |
+| Framework | 66 | 9 | | 5 |
+| Vehicles | 6 | | 144 | 5 |
+| Signals and Society | 20 | | | 106 |
+| Farming | | | 21 | 3 |
+| Chemistry | | | | 8 |
+| Submarines | | | 6 | |
+| Weather | 1 | | | |
+
+## The owner's cards of 27 Dec 2026
+
+| Question | Offered | Answer |
+| --- | --- | --- |
+| How should each fitting look? | An icon in each row (recommended); drawn grids, then a table; both | **An icon in each row** |
+| How should it be grouped? | By what it goes on (recommended); by purpose throughout; A to Z for each mod | **By what it goes on**: fittings by the guide's own groups, upgrades by the vehicle or building, armour shared by five trucks once |
+| Where should the pages sit? | One page for each mod (recommended); inside today's chapters; one big page | **One page for each mod**, linked from today's chapters |
+| Should each Workshop page get a small grid? | Just a link (recommended); a six-tile grid where it fits; leave them alone | **A six-tile grid where it fits**, with the link. The Framework's and the radio's pages have room for the link only |
+
+## The rows
+
+| ID | What | Detail |
+| --- | --- | --- |
+| FG1 | **One table for each group** [O] | Picture, name, one plain line. The picture is the file the mod ships, linked at 48 pixels, so nothing is drawn again |
+| FG2 | **The line is picked, never typed** [A] | Usually a description's second sentence, which says what the thing does; its first says what it is. A long one may stop at a colon or semicolon |
+| FG3 | **Nothing is missed** [A] | A thing in no group, or in two, fails the gate. One left out on purpose is named with the reason |
+| FG4 | **Tie-ins say so** [A] | "(with Biotech)" after a name that needs another mod |
+| FG5 | **Shared upgrades once** [O] | The armour kits on five trucks are one row, naming the trucks. Needs the kit to join rows with the same name, picture and line |
+| FG6 | **Building upgrades show their look** [A] | Most have no icon. A picture the building wears while it is fitted (its looks or overlay) stands in, where one exists |
+| FG7 | **Icons in the game's guide** [A] | The in-game table shows words only today, so its picture column is left out. Framework draws the icon from the loaded mod, with no copies shipped |
+| FG8 | **Six-tile Workshop grids** [O] | Drawn by the kit's `workshop-cards`, on the pages with room: Vehicles, Farming, Chemistry. The others get the link |
+| FG9 | **Icons for those with none** [A] | The navigation set, autopilot, night sight, radar and weather radar have none in the game either; each is new art, so it waits for the owner's word |
+
+## Checked against the other designs
+
+- **[The in-game guide](in-game-guide.md)**: a page ships with one mod, which is why there is a page for each. Its coverage report (IG11) is not built;
+  FG3 does that job for fittings and upgrades.
+- **[Upgrade queues](archive/upgrade-queues.md)** and the fittings window are untouched: this only reads their Defs.
+- **The F-35B and attack runs** (`f35`, `ar`) will add fittings and upgrades. FG3 makes their commits place each one.
+- **The Workshop pages** were rewritten on 27 Dec 2026; FG8 adds to their card lists and keeps to their size budget.
+
+## What stays as it was
+
+- **`truck-upgrades.png`** stays until the vehicles' page replaces it (fg-s2). `fittings-and-tunes.png` is gone.
+- **`vehicle-parts-and-kits.png`** stays: it shows items made at the bench, not fittings, so no catalogue page covers it.
+- **The workshop chapter's own tables stay** [A]: they hold what no Def says (which row to look for, 750 W while a block heater heats, links onward).
+
+**What a next game needs**: a reader for its own data files (`def_facts`, with a label, a description and a picture); the rest is the kit's.
