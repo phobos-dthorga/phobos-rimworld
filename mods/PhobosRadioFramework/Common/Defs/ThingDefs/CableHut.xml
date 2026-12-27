@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The cable hut (Radio 0.558.0; docs/development/world-lines.md, WL29; the owner's card of 27 Dec 2026, wl-cable-hut: "Yes, a cable hut"): where a telephone cable across the world map ends at home. One that
+       is whole enough and has power is enough for every cable that comes in. It is joined to the radio station by wire nobody has to lay, a simplification. It does not pack up: the cable comes up through its
+       floor. Its cost, work, hit points, 60 W and the half at which it stops working are authored [A]: the watts are about what a rack of line amplifiers for a few pairs would take, not looked up.
+       Its picture is a stand-in until the owner picks one (assets/phobos-radio/requests/cable-hut-paid.json); the pick goes in under the same name. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosRadio_CableHut</defName>
+    <label>cable hut</label>
+    <description>A small brick hut where a telephone cable from across the world comes up out of the ground and is joined to the radio station. It needs power.\n\nWhile it is dark or badly damaged, no call and no mail goes by the cable, and both take another way where there is one. Repair it and they come back. Put it where raiders do not pass first, or build a second: one that works is enough.\n\nA town at the other end needs none.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/CableHut</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <shadowData>
+        <volume>(1.7,0.6,1.7)</volume>
+      </shadowData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <blockWind>true</blockWind>
+    <fillPercent>0.75</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <rotatable>false</rotatable>
+    <size>(2,2)</size>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>5000</WorkToBuild>
+      <Flammability>0.3</Flammability>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <costList>
+      <Steel>100</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <leaveResourcesWhenKilled>true</leaveResourcesWhenKilled>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <constructEffect>ConstructMetal</constructEffect>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>PhobosRadio_Architect</designationCategory>
+    <uiOrder>2119</uiOrder>
+    <researchPrerequisites>
+      <li>MicroelectronicsBasics</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>60</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="Phobos.Radio.CompProperties_PhobosCableHut">
+        <worksFrom>0.5</worksFrom>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

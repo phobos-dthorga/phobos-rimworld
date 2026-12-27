@@ -485,6 +485,12 @@ public class CompRadio : ThingComp
             sb.AppendLine();
             sb.Append(mail);
         }
+        // Radio 0.558.0 (WL29): a telephone cable comes in here and cannot be used, and why.
+        if (Services.CableWays.StationText(parent.Map) is { } cable)
+        {
+            sb.AppendLine();
+            sb.Append(cable);
+        }
         // Radio 0.182.0 (SG14): the ships it hears overhead, and how long they stay.
         if (OrbitShips.InspectLine(parent) is { } ships)
         {

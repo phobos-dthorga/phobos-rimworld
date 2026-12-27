@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!-- A telephone cable across the world map (Radio 0.555.0; docs/development/world-lines.md, WL16 to WL18; the owner's card of 22 Dec 2026: "Both, one cable each"). It is buried on land and lies on the bed of
-       the sea, so one cable goes from a home to a town wherever either is. A buried repeater every fifth tile keeps the speech clear, as in real ones. Every price, time and chance is authored. -->
+       the sea, so one cable goes from a home to a town wherever either is. At home it ends at a cable hut (Radio 0.558.0, WL29; Defs/ThingDefs/CableHut.xml). A buried repeater every fifth tile keeps the speech clear, as in real ones. Every price, time and chance is authored. -->
   <Phobos.Framework.WorldLines.PhobosWorldLineDef>
     <defName>PhobosRadio_TelephoneCable</defName>
     <label>telephone cable</label>
     <description>A cable that carries calls and mail, buried on land and laid on the bed of the sea.</description>
     <texts>PhobosRadioCable_</texts>
     <workerClass>Phobos.Radio.Services.TelephoneCableWorker</workerClass>
+    <!-- A stretch of this class asks for a hut at home; one saved before Radio 0.558.0 is of the plain class and asks for none. -->
+    <stretchClass>Phobos.Radio.Services.CableStretch</stretchClass>
     <researchPrerequisites><li>MicroelectronicsBasics</li></researchPrerequisites>
     <!-- Thin, light and quickly ploughed in: less work than any other line. -->
     <layHours>12</layHours>

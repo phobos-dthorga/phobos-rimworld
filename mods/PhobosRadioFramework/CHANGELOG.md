@@ -5,6 +5,26 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.558.0] - 2026-12-27 - Draft
+
+A telephone cable ends at a small building at home that can be lost and mended (toward slice wl-s8; docs/development/world-lines.md, WL29; the owner's card of 27 Dec
+2026: "Yes, a cable hut"). The words and figures are agent-authored, and the hut's picture is a stand-in until the owner picks a painted one. No setting is added,
+removed or given a new default.
+
+### Added
+
+- **A cable hut, where a telephone cable comes in at home.** It costs 100 steel and 3 components and takes 60 W, after Microelectronics. Below half its hit points, or
+  with no power, no call and no data goes by the cable: they go by radio or another way if there is one, until somebody mends the hut or the power is back.
+
+### Changed
+
+- **A telephone cable laid from now on needs a cable hut at each home it reaches.** A town needs none, and a second hut at home keeps the cable working when the first
+  is wrecked. The hut, the radio station, the cable window and the call menu each say what is wrong and what to do.
+
+### Save compatibility
+
+- Safe to update mid-game. A cable already laid goes on working at your homes with no hut.
+
 ## [0.557.1] - 2026-12-24 - Draft
 
 More of what you play is noted by itself, for testing (slice ta-s10, slice ta-s4.3 and slice ta-s6.1; docs/development/accepting-tests.md; the owner's go of 24 Dec 2026).

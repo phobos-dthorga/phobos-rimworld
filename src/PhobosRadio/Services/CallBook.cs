@@ -119,6 +119,8 @@ public static class CallBook
     /// HF or a Morse key, a colonist with no callsign yet, a band that opens later, or plain distance.</summary>
     public static string WhyNot(Map map, Faction faction, Pawn? caller)
     {
+        // Radio 0.558.0 (WL29): a cable leads to them, and only the hut at home is in its way.
+        if (CableWays.WhyOut(map, faction) is { } cable) return cable;
         if (RadioDiplomacy.WaitsFor(map, faction, caller) is { } wait)
             return "PhobosRadioCall_WhyAntennaBusy".Translate(wait.Antenna.Named("ANTENNA"), wait.Who.LabelShort.Named("PAWN")).Resolve();
         (OutOfReach why, int inTicks) = HfOutlook.WhyNot(map, faction, caller);

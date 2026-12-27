@@ -1,0 +1,30 @@
+[
+ {
+  "name": "cable-hut",
+  "title": "Cable hut, a small brick hut where a telephone cable ends (2 by 2 cells)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/VlfStationHall.png",
+    "role": "our approved brick transmitter hall from the same game: match its viewpoint, outline weight, brick and concrete colours and flat shading only; do not copy its shape, roof, chimney, wires, anchor blocks or copper vent"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosRadio_CableHut (Signals and Society 0.558.0; docs/development/world-lines.md, WL29; slice wl-s8)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/CableHut.png",
+   "pixels": 256,
+   "cut": "sprite",
+   "size": "2 by 2 cells, drawSize (2, 2), one picture, not turned until it has side pictures made to match the pick: 128 px a cell, twice what the game shows at normal zoom",
+   "why": "it stands on the map, so in the game world and the paid route (assets/AGENTS.md); two tries, the owner picks one. Until then the stand-in is the small hut cut from our own VLF station's picture (assets/phobos-radio/cut_cable_hut.py), which has the same name, so the pick needs no change to a Def",
+   "note": "once picked: the pick replaces CableHut.png and its record, cut_cable_hut.py goes, the comment in CableHut.xml is put right, side pictures are asked for from the pick so that it turns (config/def-checks.json), and slice wl-s8 is marked built in config/designs/wl.json"
+  },
+  "prompt": "STEEP VIEW FROM ABOVE AND SLIGHTLY IN FRONT, AS IN IMAGE 1: the camera looks nearly straight down, so the roof fills the upper three quarters of the object and only a low strip of the front wall shows below it. The front wall faces the bottom of the canvas. No isometric angle, no diagonal edges, no side walls: the roof's edges run level and upright on the canvas.\n\nBACKGROUND: one flat, plain, pure white, right up to the object's black outline on every side. No dark backdrop, no gradient, no glow, no halo, no shadow on the ground.\n\nCreate an ORIGINAL game building sprite of one small square brick hut, alone. It is about as wide as it is tall in the picture. Nothing else is in the picture: no mast, no aerial, no pole, no wires in the air, no fence, no ground, no second building.\n\nIts parts, from the top of the canvas to the bottom:\n1. The roof: one flat square slab of pale grey concrete with a plain raised rim all the way round.\n2. On the roof, left of the middle: one large square steel ventilator with five broad dark louvres.\n3. On the roof, right of the middle: one round grey steel hatch lid with a thick rim and a single handle.\n4. Along the front edge of the roof, a narrow dark gutter.\n5. The front wall below it, a low strip of dark red brick. In its middle a wide double steel door painted dull green. At its right end, three thick black cables come out of the wall side by side through round copper collars, bend straight down, and end at the wall's foot in one low square concrete block.\n6. A thin grey concrete step along the foot of the wall.\n\nImage 1 is our approved brick transmitter hall from the same game: match its viewpoint, outline weight, brick and concrete colours, and flat shading only. Do not copy its long pitched roof, its chimney, its wires, its anchor blocks or its copper vent.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read at once when drawn only 128 pixels wide.\n\nSquare canvas, the hut centred and filling about 88 percent of it. No text, letters, numbers, signs, logos, lamps, lights, dials, people, animals or plants."
+ }
+]

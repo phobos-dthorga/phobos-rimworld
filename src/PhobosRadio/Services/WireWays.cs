@@ -39,7 +39,7 @@ public static class WireWays
     /// <summary>Whether the colony's mail could go from a home by wire.</summary>
     public static bool Joins(Map home, WorldObject? far) => far != null && SpeedBetween(home.Parent, far) > 0 && MailPlaces.Passes(home.Parent) && MailPlaces.Passes(far);
 
-    /// <summary>Whether any home has a line that ends at it: with one, the mail window is offered.</summary>
-    public static bool AnyHomeSends => Find.Maps.Exists(static map => map.IsPlayerHome && CableWays.LeadsFrom(map)) || WorldComponent_PhobosPowerLines.Current is { Spans.Count: > 0 } && anyHome.Get(0, static _ => WorldComponent_PhobosPowerLines.Current is { } lines
+    /// <summary>Whether any home has a line that ends at it: with one, the mail window is offered, a cable whose hut is dark included, so that the window does not go away with the lights.</summary>
+    public static bool AnyHomeSends => Find.Maps.Exists(static map => map.IsPlayerHome && CableWays.Arrives(map)) || WorldComponent_PhobosPowerLines.Current is { Spans.Count: > 0 } && anyHome.Get(0, static _ => WorldComponent_PhobosPowerLines.Current is { } lines
         && Find.Maps.Any(map => map.IsPlayerHome && map.Parent is { } home && IsEnd(lines, home) && lines.Spans.Any(span => span.Live && span.Touches(map.Tile))));
 }
