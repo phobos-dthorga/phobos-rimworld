@@ -241,6 +241,12 @@ public class CruiseSpec
     public float oxygenLineMetres = float.NaN;
     /// <summary>A pressurised cabin: nobody aboard needs oxygen at any height.</summary>
     public bool pressurised;
+    /// <summary>
+    /// The constant of its range sum, kilometres (Framework 0.928.0, slice f35-s3.1; <see cref="WorldRangeRule"/>): given, how far it reaches between
+    /// tiles follows what it weighs and what hangs outside it. 0 (the default): its author's fuel for a tile, whatever it carries. Worked out from
+    /// a published radius: the kilometres out and back, times 2, over the natural log of (weight as it leaves, over that weight less the fuel burnt).
+    /// </summary>
+    public float rangeConstantKm;
 
     public bool Given => !float.IsNaN(designMetres) && designMetres > 0 && !float.IsNaN(ceilingMetres) && ceilingMetres > 0;
 
@@ -250,6 +256,7 @@ public class CruiseSpec
     {
         if (!Given) yield return owner + "'s cruise needs designMetres and ceilingMetres, both positive";
         else if (designMetres > ceilingMetres) yield return owner + "'s cruise designMetres is above its ceilingMetres";
+        if (rangeConstantKm < 0f) yield return owner + "'s cruise rangeConstantKm is below nothing";
     }
 }
 

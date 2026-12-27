@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The first one is bought whole and flown in (JK19 and JK23, docs/development/vehicle-f35b-keeping.md; Framework 0.925.0): by a close ally at her value,
+    or by an arms dealer for half as much again [O: the two sellers]. Each role's life in hours is authored: the engine and the lift shaft the
+    shortest, as the real jet's shaft and clutch wore faster than its makers planned [C].
+  -->
+  <Phobos.VehicleSystems.PhobosAircraftSaleDef>
+    <defName>PhobosSale_F35B</defName>
+    <label>F-35B Lightning II for sale</label>
+    <description>A single-seat jet that radar can hardly see. It leaves by a short roll and lands straight down. It comes without weapons.</description>
+    <aircraft>Phobos_F35B</aircraft>
+    <research>
+      <li>PhobosResearch_F35B</li>
+    </research>
+    <wear>
+      <li><role>Engine</role><lifeHours>2000</lifeHours></li>
+      <li><role>LiftFan</role><lifeHours>2500</lifeHours></li>
+      <li><role>LiftShaft</role><lifeHours>1500</lifeHours></li>
+      <li><role>LiftNozzle</role><lifeHours>2500</lifeHours></li>
+      <li><role>HydraulicPump</role><lifeHours>2000</lifeHours></li>
+      <li><role>FlightControl</role><lifeHours>5000</lifeHours></li>
+    </wear>
+  </Phobos.VehicleSystems.PhobosAircraftSaleDef>
+</Defs>

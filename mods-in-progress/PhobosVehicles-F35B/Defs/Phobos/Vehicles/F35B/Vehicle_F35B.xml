@@ -1,0 +1,939 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The F-35B Lightning II, our first jet (docs/development/vehicle-f35b.md, slice f35-s2; MV10 in modern-military-vehicles.md). She keeps her
+    real name (that record's decision 12). Her figures are the record's, marked there [P] primary, [S] secondary, [I] inferred, [A] authored.
+
+    WAITING IN mods-in-progress UNTIL HER PICTURES EXIST (docs/development/vehicle-f35b.md, "Art"): never a stand-in body. Every picture named
+    below is still to be drawn, and drawSize is the record's plan (1.175 cells a metre) until the picked art is measured.
+
+    Footprint 3 x 7 (the owner's card of 23 Dec 2026): cells x -1 to 1, z -3 (tail) to 3 (nose). The wings and tail reach far past the footprint,
+    so their parts are laid on its outer cells, one outer part to a cell (vehicle-armour.md): the nose, the cockpit and the forward fuselage
+    across rows 3, 2 and 1; the wings beside the centre fuselage on rows 0 and -1; the aft fuselage across row -2; the two tail fins with the
+    nozzle between them on row -3. Agent placement, for the owner to revise. Part keys are saved by position: append only, never reorder.
+  -->
+  <Vehicles.VehicleDef ParentName="BaseVehiclePawn">
+    <defName>Phobos_F35B</defName>
+    <label>F-35B Lightning II</label>
+    <description>Lockheed Martin F-35B Lightning II: a single-seat jet that is hard for radar to see. It leaves by a short roll and comes back straight down on its lift fan, light; with a full load it cannot hover at all. One pilot flies it. Unarmoured as built.</description>
+    <graphicData>
+      <texPath>Phobos/Vehicles/F35B/F35B</texPath>
+      <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+      <shaderType>CutoutComplexPattern</shaderType>
+      <!-- 10.7 m span and 15.6 m length [P] at 1.175 cells a metre: 12.6 x 18.3 cells of airframe. Set from the export's layout file. -->
+      <drawSize>(14, 19)</drawSize>
+      <!-- Her greys [O, card f35-colours]: set from the pick by its export. -->
+      <color>(142, 146, 150)</color>
+      <colorTwo>(118, 122, 127)</colorTwo>
+    </graphicData>
+    <fillPercent>1</fillPercent>
+    <buildDef>Phobos_F35B_Blueprint</buildDef>
+    <size>(3, 7)</size>
+    <vehicleCategory>Combat</vehicleCategory>
+    <techLevel>Spacer</techLevel>
+    <vehicleType>Air</vehicleType>
+    <statBases>
+      <!-- Read only for collisions: every part carries its own armour by class, which overrides these (vehicle-armour.md). Heat stays the
+           whole aircraft's. -->
+      <ArmorRating_Blunt>0.1</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.1</ArmorRating_Sharp>
+      <ArmorRating_Heat>1.0</ArmorRating_Heat>
+      <Flammability>0.8</Flammability>
+      <!-- 28,000 [A]: above the Osprey's 18,000, as the real jet costs more than a V-22 and a colony can only buy its first. -->
+      <MarketValue>28000</MarketValue>
+    </statBases>
+    <vehicleStats>
+      <!-- 1,900: the Osprey's 1,950 for 15,032 kg empty, scaled to 14,700 kg [A, from S and P]. -->
+      <Mass>1900</Mass>
+      <!-- 33: the C-27J's 22 for 602 km/h, scaled to 900 km/h [I]. Used only with real cruise speeds switched off; on, her row below says 900. -->
+      <FlightSpeed>33</FlightSpeed>
+      <!-- Taxiing on her wheels [A], as the Osprey. -->
+      <MoveSpeed>4</MoveSpeed>
+      <!-- The pilot's kit [A]: weapons are stores on her stations (slice f35-s3), never cargo. -->
+      <CargoCapacity>150</CargoCapacity>
+      <RepairRate>0.4</RepairRate>
+      <AccelerationRate>0.03</AccelerationRate>
+    </vehicleStats>
+    <race>
+      <baseBodySize>10</baseBodySize>
+    </race>
+    <properties>
+      <visibilityWeight>8</visibilityWeight>
+      <roles>
+        <li>
+          <key>pilot</key>
+          <label>pilot</label>
+          <!-- One seat [P]. -->
+          <slots>1</slots>
+          <slotsToOperate>1</slotsToOperate>
+          <handlingTypes>
+            <li>Movement</li>
+          </handlingTypes>
+          <hitbox>
+            <cells>
+              <li>(0, 2)</li>
+            </cells>
+          </hitbox>
+        </li>
+      </roles>
+    </properties>
+    <components>
+      <!-- Armour by class (vehicle-armour.md): unarmoured as the real one is, so every part is Skin but the engine, the lift shaft and the nozzle,
+           Splinter. Combat Extended's figures are in Mods/CombatExtended/Patches/F35B_Armour.xml. Health authored, below the Osprey's for the smaller
+           airframe. -->
+      <!-- Outer parts, one to a cell. -->
+      <li>
+        <key>Nose</key>
+        <label>nose</label>
+        <health>120</health>
+        <depth>External</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(-1, 3)</li><li>(0, 3)</li><li>(1, 3)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>BodyIntegrity</li>
+        </categories>
+      </li>
+      <li>
+        <key>Cockpit</key>
+        <label>cockpit</label>
+        <health>160</health>
+        <depth>External</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitWeight>2</hitWeight>
+        <hitbox>
+          <cells>
+            <li>(-1, 2)</li><li>(0, 2)</li><li>(1, 2)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>BodyIntegrity</li>
+        </categories>
+      </li>
+      <li>
+        <key>ForwardFuselage</key>
+        <label>forward fuselage</label>
+        <health>220</health>
+        <depth>External</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitWeight>2</hitWeight>
+        <hitbox>
+          <cells>
+            <li>(-1, 1)</li><li>(0, 1)</li><li>(1, 1)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>BodyIntegrity</li>
+        </categories>
+      </li>
+      <li>
+        <key>CentreFuselage</key>
+        <label>centre fuselage</label>
+        <health>260</health>
+        <depth>External</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitWeight>3</hitWeight>
+        <hitbox>
+          <cells>
+            <li>(0, 0)</li><li>(0, -1)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>BodyIntegrity</li>
+        </categories>
+      </li>
+      <li>
+        <key>LeftWing</key>
+        <label>left wing</label>
+        <health>180</health>
+        <depth>External</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitWeight>2</hitWeight>
+        <hitbox>
+          <cells>
+            <li>(-1, 0)</li><li>(-1, -1)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>FlightControl</li>
+        </categories>
+      </li>
+      <li>
+        <key>RightWing</key>
+        <label>right wing</label>
+        <health>180</health>
+        <depth>External</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitWeight>2</hitWeight>
+        <hitbox>
+          <cells>
+            <li>(1, 0)</li><li>(1, -1)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>FlightControl</li>
+        </categories>
+      </li>
+      <li>
+        <key>AftFuselage</key>
+        <label>aft fuselage</label>
+        <health>220</health>
+        <depth>External</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitWeight>2</hitWeight>
+        <hitbox>
+          <cells>
+            <li>(-1, -2)</li><li>(0, -2)</li><li>(1, -2)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>BodyIntegrity</li>
+        </categories>
+      </li>
+      <li>
+        <key>LeftTail</key>
+        <label>left tail fin</label>
+        <health>110</health>
+        <depth>External</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(-1, -3)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>FlightControl</li>
+        </categories>
+      </li>
+      <li>
+        <key>RightTail</key>
+        <label>right tail fin</label>
+        <health>110</health>
+        <depth>External</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(1, -3)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>FlightControl</li>
+        </categories>
+      </li>
+      <li>
+        <!-- The nozzle at the tail: outer, since it is what the last cell holds. Bound to the lift system (JT11), and hit like any part. -->
+        <key>LiftNozzle</key>
+        <label>swivelling nozzle</label>
+        <health>140</health>
+        <depth>External</depth>
+        <armor>
+          <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.20</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(0, -3)</li>
+          </cells>
+        </hitbox>
+      </li>
+      <!-- Inner parts. One engine, so its loss is hers. The engine and tanks may explode or leak, as the Osprey's; the chances are authored. -->
+      <li>
+        <key>Engine</key>
+        <label>engine</label>
+        <health>180</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.20</ArmorRating_Blunt>
+        </armor>
+        <priorityStatEfficiency>true</priorityStatEfficiency>
+        <hitbox>
+          <cells>
+            <li>(0, -1)</li><li>(0, -2)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>FlightSpeed</li>
+        </categories>
+        <reactors>
+          <li Class="Vehicles.Reactor_Explosive">
+            <chance>0.05</chance>
+            <healthPercent>0.25</healthPercent>
+            <radius>3</radius>
+            <damageDef>Flame</damageDef>
+          </li>
+        </reactors>
+      </li>
+      <li>
+        <!-- Behind the cockpit, under its own doors [P]. Its shaft and clutch run back to the engine. -->
+        <key>LiftFan</key>
+        <label>lift fan</label>
+        <health>120</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(0, 1)</li>
+          </cells>
+        </hitbox>
+      </li>
+      <li>
+        <key>LiftShaft</key>
+        <label>lift shaft and clutch</label>
+        <health>90</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.20</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(0, 0)</li>
+          </cells>
+        </hitbox>
+      </li>
+      <li>
+        <key>LiftFanDoors</key>
+        <label>lift fan doors</label>
+        <health>60</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(0, 1)</li>
+          </cells>
+        </hitbox>
+      </li>
+      <li>
+        <key>LeftRollPost</key>
+        <label>left roll post</label>
+        <health>50</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(-1, 0)</li>
+          </cells>
+        </hitbox>
+      </li>
+      <li>
+        <key>RightRollPost</key>
+        <label>right roll post</label>
+        <health>50</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(1, 0)</li>
+          </cells>
+        </hitbox>
+      </li>
+      <li>
+        <!-- Her two bays, side by side under the centre fuselage; their doors are the stores kit's (slice f35-s3). -->
+        <key>LeftWeaponBay</key>
+        <label>left weapon bay</label>
+        <health>90</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(-1, 0)</li><li>(-1, 1)</li>
+          </cells>
+        </hitbox>
+      </li>
+      <li>
+        <key>RightWeaponBay</key>
+        <label>right weapon bay</label>
+        <health>90</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(1, 0)</li><li>(1, 1)</li>
+          </cells>
+        </hitbox>
+      </li>
+      <li>
+        <key>FuselageFuelTank</key>
+        <label>fuselage tanks</label>
+        <health>140</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(0, 0)</li><li>(0, 1)</li>
+          </cells>
+        </hitbox>
+        <reactors>
+          <li Class="Vehicles.Reactor_FuelLeak" />
+          <li Class="Vehicles.Reactor_Explosive">
+            <chance>0.1</chance>
+            <healthPercent>0.25</healthPercent>
+            <radius>4</radius>
+            <damageDef>Flame</damageDef>
+          </li>
+        </reactors>
+      </li>
+      <li>
+        <key>LeftWingFuelTank</key>
+        <label>left wing tank</label>
+        <health>80</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(-1, -1)</li>
+          </cells>
+        </hitbox>
+        <reactors>
+          <li Class="Vehicles.Reactor_FuelLeak" />
+          <li Class="Vehicles.Reactor_Explosive">
+            <chance>0.1</chance>
+            <healthPercent>0.25</healthPercent>
+            <radius>4</radius>
+            <damageDef>Flame</damageDef>
+          </li>
+        </reactors>
+      </li>
+      <li>
+        <key>RightWingFuelTank</key>
+        <label>right wing tank</label>
+        <health>80</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(1, -1)</li>
+          </cells>
+        </hitbox>
+        <reactors>
+          <li Class="Vehicles.Reactor_FuelLeak" />
+          <li Class="Vehicles.Reactor_Explosive">
+            <chance>0.1</chance>
+            <healthPercent>0.25</healthPercent>
+            <radius>4</radius>
+            <damageDef>Flame</damageDef>
+          </li>
+        </reactors>
+      </li>
+      <li>
+        <key>FlightControlForward</key>
+        <label>flight controls, cockpit</label>
+        <health>50</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(0, 2)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>FlightControl</li>
+        </categories>
+      </li>
+      <li>
+        <key>FlightControlAft</key>
+        <label>flight controls, tail</label>
+        <health>50</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(-1, -3)</li><li>(1, -3)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>FlightControl</li>
+        </categories>
+      </li>
+      <li>
+        <key>Hydraulics</key>
+        <label>hydraulics</label>
+        <health>60</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(-1, -2)</li><li>(1, -2)</li>
+          </cells>
+        </hitbox>
+        <reactors>
+          <li Class="Vehicles.Reactor_FuelLeak" />
+        </reactors>
+      </li>
+      <li>
+        <!-- Keyed as the aircraft loadout's Avionics role looks for it, so it is bound and no second bay is added. -->
+        <key>PhobosAvionics</key>
+        <label>avionics bay</label>
+        <health>60</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(-1, 2)</li><li>(1, 2)</li>
+          </cells>
+        </hitbox>
+      </li>
+      <li>
+        <!-- Keyed as the aircraft loadout's RadarMount role looks for it: her radar behind the nose. -->
+        <key>PhobosRadar</key>
+        <label>radar</label>
+        <health>60</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(0, 3)</li>
+          </cells>
+        </hitbox>
+      </li>
+      <li>
+        <key>NoseGear</key>
+        <label>nose gear</label>
+        <health>60</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <tags>
+          <li>Wheel</li>
+        </tags>
+        <hitbox>
+          <cells>
+            <li>(0, 2)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>MoveSpeed</li>
+        </categories>
+      </li>
+      <li>
+        <key>LeftMainGear</key>
+        <label>left main gear</label>
+        <health>80</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <tags>
+          <li>Wheel</li>
+        </tags>
+        <hitbox>
+          <cells>
+            <li>(-1, -1)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>MoveSpeed</li>
+        </categories>
+      </li>
+      <li>
+        <key>RightMainGear</key>
+        <label>right main gear</label>
+        <health>80</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <tags>
+          <li>Wheel</li>
+        </tags>
+        <hitbox>
+          <cells>
+            <li>(1, -1)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>MoveSpeed</li>
+        </categories>
+      </li>
+    </components>
+    <modExtensions>
+      <!-- Combat Extended shoots at her real span of 13 cells through our width rule, and the parts our systems append go inside, so each cell keeps
+           one outer part. -->
+      <li Class="Phobos.VehicleSystems.PhobosArmourExtension">
+        <hitWidthCells>13</hitWidthCells>
+      </li>
+      <li Class="Phobos.VehicleSystems.PhobosVehicleFiguresExtension">
+        <!-- 14,700 kg empty [A, between P and S]. No shaft power: a jet is weighed and judged by thrust, in its drivetrain. -->
+        <emptyKilograms>14700</emptyKilograms>
+      </li>
+      <li Class="Phobos.VehicleSystems.PhobosVehicleCabinExtension">
+        <climateControl>true</climateControl>
+      </li>
+    </modExtensions>
+    <comps>
+      <!--
+        Our own flight. She is wing-borne: between hovers she flies on her wings, and circles where a helicopter would hold. Speeds are authored at the
+        map's compressed scale, in real proportion to the fleet's [O: real proportion]: 14 cells a second to the C-27J's 9, 10 circling, 20 degrees a
+        second and a tightest circle of 30 cells [A].
+        Rolls [A]: 6 cells at her hover limit to 24 at her most weight, on the lift system; 40 at her most weight without it; a rolling landing on 30.
+        Rough ground will not do: her intakes sit low and her roll is fast, so she needs a built floor to roll on [A].
+        A dash with the afterburner is 1.6 times her cruise [A: Mach 1.6 at height, P, is about 1,700 km/h, held only for part of it].
+      -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosFlight">
+        <speedCellsPerSecond>14</speedCellsPerSecond>
+        <accelerationCellsPerSecond>3</accelerationCellsPerSecond>
+        <turnDegreesPerSecond>20</turnDegreesPerSecond>
+        <climbSeconds>6</climbSeconds>
+        <descentSeconds>9</descentSeconds>
+        <fallSeconds>3</fallSeconds>
+        <flightHeightMetres>60</flightHeightMetres>
+        <maxTakeoffKilograms>27200</maxTakeoffKilograms>
+        <wingBorne>true</wingBorne>
+        <prefersRoll>true</prefersRoll>
+        <shortestRollCells>6</shortestRollCells>
+        <fullRollCells>24</fullRollCells>
+        <runwayRollCells>40</runwayRollCells>
+        <landingRollCells>30</landingRollCells>
+        <needsBuiltFloor>true</needsBuiltFloor>
+        <dashSpeedFactor>1.6</dashSpeedFactor>
+        <orbitSpeedCellsPerSecond>10</orbitSpeedCellsPerSecond>
+        <orbitRadiusCells>30</orbitRadiusCells>
+        <!-- The real jet can dump fuel [C]; no rate was read, so a full tank in 100 seconds, as the Osprey's [A]. -->
+        <fuelDumpPerSecond>18</fuelDumpPerSecond>
+        <!-- Where her exhaust falls standing on her thrust: the nozzle's under the tail, the fan's cool air behind the cockpit [P: the layout; A: the
+             figures]. -->
+        <exhaust>
+          <li><at>(0, -3)</at><radius>2</radius><heat>1</heat></li>
+          <li><at>(0, 1)</at><radius>1.5</radius><heat>0.2</heat></li>
+        </exhaust>
+      </li>
+      <li Class="Vehicles.CompProperties_FueledTravel">
+        <fuelType>Chemfuel</fuelType>
+        <leakDef>Filth_Fuel</leakDef>
+        <!-- In the fleet's units, 4.3 L a unit [A]: 6,125 kg [P] at 0.80 kg a litre [A] is 7,656 L, 1,780 units. 387 a day, so a full tank lasts 4.6
+             days against the Osprey's 7.5: the real fuel lasts about 2.3 hours at 900 km/h by the range sum that gives her published radius,
+             against the Osprey's 3.8 [I]. -->
+        <fuelConsumptionRate>387</fuelConsumptionRate>
+        <fuelCapacity>1780</fuelCapacity>
+      </li>
+      <li Class="Vehicles.CompProperties_VehicleLauncher">
+        <!-- What her range sum burns for a tile with a full tank and nothing else aboard, 20,975 kg: 30.1 units [I]. The sum scales it to her weight. -->
+        <fuelConsumptionWorldMultiplier>154</fuelConsumptionWorldMultiplier>
+        <!-- Vehicle Framework's launcher carries her between places; on a map our own flight leaves and arrives. The C-27J's curves. -->
+        <launchProtocol Class="Vehicles.DefaultTakeoff">
+          <launchProperties>
+            <maxTicks>240</maxTicks>
+            <zPositionCurve>
+              <points>
+                <li>(0, 0)</li>
+                <li>(0.4, 8)</li>
+                <li>(1, 40)</li>
+              </points>
+            </zPositionCurve>
+            <shadowAlphaCurve>
+              <points>
+                <li>(0, 0.9)</li>
+                <li>(1, 0)</li>
+              </points>
+            </shadowAlphaCurve>
+          </launchProperties>
+          <landingProperties>
+            <maxTicks>240</maxTicks>
+            <zPositionCurve>
+              <points>
+                <li>(0, 40)</li>
+                <li>(0.6, 8)</li>
+                <li>(1, 0)</li>
+              </points>
+            </zPositionCurve>
+            <shadowAlphaCurve>
+              <points>
+                <li>(0, 0)</li>
+                <li>(1, 0.9)</li>
+              </points>
+            </shadowAlphaCurve>
+          </landingProperties>
+        </launchProtocol>
+      </li>
+    </comps>
+    <!-- Drawn over hidden ground while she flies there: the game hides a thing on a fogged cell unless its Def says otherwise. -->
+    <seeThroughFog>true</seeThroughFog>
+  </Vehicles.VehicleDef>
+
+  <Vehicles.VehicleBuildDef ParentName="VehicleBaseBuildable">
+    <defName>Phobos_F35B_Blueprint</defName>
+    <label>F-35B Lightning II</label>
+    <description>Lockheed Martin F-35B Lightning II: a single-seat jet that is hard for radar to see. It leaves by a short roll and lands straight down.</description>
+    <graphicData>
+      <texPath>Phobos/Vehicles/F35B/F35B</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(14, 19)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>550</MaxHitPoints>
+      <!-- 90,000 [A]: half as much again as the Osprey's 60,000. -->
+      <WorkToBuild>90000</WorkToBuild>
+      <Flammability>0.8</Flammability>
+    </statBases>
+    <researchPrerequisites>
+      <li>PhobosResearch_F35BBuild</li>
+    </researchPrerequisites>
+    <size>(3, 7)</size>
+    <!-- The shell only [A], plasteel for her composite skin and titanium frames. Her engine, lift system, computers, actuators, tanks, gear and
+         electrics are in Bill_F35B.xml, filled at start-up (docs/development/parts-bills.md). -->
+    <costList>
+      <Steel>400</Steel>
+      <Plasteel>600</Plasteel>
+      <ComponentIndustrial>20</ComponentIndustrial>
+      <ComponentSpacer>10</ComponentSpacer>
+    </costList>
+    <designationCategory>PhobosVehicles_MotorPool</designationCategory>
+    <thingToSpawn>Phobos_F35B</thingToSpawn>
+  </Vehicles.VehicleBuildDef>
+
+  <!--
+    One engine run three ways (JT9; Framework 0.918.0): the Pratt and Whitney F135-PW-600, 116 kN without the afterburner, 169 with it, 180 straight
+    down with the Rolls-Royce LiftSystem [P, the product card]. The time limits, the shares of the work, the temperatures and the afterburner's fuel
+    are authored: about three times the fuel for about half as much thrust again [C], so 1.46 of the work at 2.1 times the fuel for it. Her hover
+    limit is worked out from the 180 kN and is written nowhere else: 18,349 kg at 15 degrees C.
+  -->
+  <Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
+    <defName>PhobosDrivetrain_F135</defName>
+    <label>F135 turbofan with a lift fan</label>
+    <engine>
+      <kind>Turbofan</kind>
+      <ratedRpm>15000</ratedRpm>
+      <!-- The Framework's jet figures, as the Pegasus's (authored). -->
+      <kilowattsPerTonne>1500</kilowattsPerTonne>
+      <idleFuelShare>0.05</idleFuelShare>
+      <turbine>
+        <idleSpeedPercent>60</idleSpeedPercent>
+        <ratings>
+          <li><name>military</name><label>full power without the afterburner</label><share>1</share><speedPercent>100</speedPercent><temperatureLimit>800</temperatureLimit><thrustKilonewtons>116</thrustKilonewtons></li>
+          <li><name>lift</name><label>lift</label><share>1.05</share><speedPercent>101</speedPercent><temperatureLimit>830</temperatureLimit><minutes>10</minutes><thrustKilonewtons>180</thrustKilonewtons><liftOnly>true</liftOnly></li>
+          <li><name>afterburner</name><label>afterburner</label><share>1.46</share><speedPercent>102</speedPercent><temperatureLimit>840</temperatureLimit><minutes>30</minutes><thrustKilonewtons>169</thrustKilonewtons><forwardOnly>true</forwardOnly><fuelFactor>2.1</fuelFactor></li>
+        </ratings>
+      </turbine>
+    </engine>
+    <transmission>
+      <kind>None</kind>
+    </transmission>
+    <mass>
+      <emptyKilograms>14700</emptyKilograms>
+      <fuelKilogramsFull>6125</fuelKilogramsFull>
+    </mass>
+  </Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
+
+  <!-- Every demand authored as a share of full power without the afterburner. She hovers by her weight, on the lift system. -->
+  <Phobos.VehicleSystems.PhobosVehicleFlightProfileDef>
+    <defName>PhobosFlightProfile_F35B</defName>
+    <label>jet with a lift fan</label>
+    <cabinBleed>0.005</cabinBleed>
+    <reader Class="Phobos.VehicleSystems.PhaseReader_OwnFlight" />
+    <phases>
+      <li><phase>Idle</phase><label>engine turning</label><demand>0.08</demand><moving>false</moving></li>
+      <li><phase>Hover</phase><label>held up by her lift fan</label><hover>true</hover></li>
+      <li><phase>Forward</phase><label>flying over the map</label><demand>0.5</demand></li>
+      <li><phase>AttackRun</phase><label>on an attack run</label><demand>0.85</demand></li>
+      <li><phase>WorldFlight</phase><label>cruising</label><demand>0.6</demand></li>
+      <li><phase>TakeoffRoll</phase><label>rolling to take off</label><demand>1.0</demand></li>
+      <li><phase>RunwayLanding</phase><label>landing on a strip</label><demand>0.4</demand></li>
+      <li><phase>Afterburner</phase><label>afterburner open</label><demand>1.46</demand><afterburner>true</afterburner></li>
+      <li><phase>Dash</phase><label>dashing with the afterburner</label><demand>1.46</demand><afterburner>true</afterburner></li>
+    </phases>
+    <mapFuelPhase>Forward</mapFuelPhase>
+  </Phobos.VehicleSystems.PhobosVehicleFlightProfileDef>
+
+  <!-- Her real cruise between places, a row of her own beside the fleet's (D'thorga Framework's AircraftCruise.xml). [A]: no cruise figure was read on
+       a maker's page; one listing gives about 960 km/h, unverified. -->
+  <Phobos.VehicleSystems.PhobosAircraftCruiseDef>
+    <defName>PhobosAircraftCruise_F35B</defName>
+    <aircraft>
+      <li><vehicle>Phobos_F35B</vehicle><cruiseKmh>900</cruiseKmh></li>
+    </aircraft>
+  </Phobos.VehicleSystems.PhobosAircraftCruiseDef>
+
+  <Phobos.VehicleSystems.PhobosVehicleLoadoutDef ParentName="PhobosVehicleLoadoutAircraft">
+    <defName>PhobosVehicleLoadout_F35B</defName>
+    <label>jet with a lift fan</label>
+    <priority>Vehicle</priority>
+    <!-- Grit in the intakes on rough ground: 0.8 (authored), the Harrier's: her own exhaust blasts the ground beneath her. -->
+    <intakeDebris>0.8</intakeDebris>
+    <selector>
+      <vehicleDefs>
+        <li>Phobos_F35B</li>
+      </vehicleDefs>
+    </selector>
+    <systems>
+      <li><def>PhobosVehicleSystem_LiftSystem</def></li>
+      <li><def>PhobosVehicleSystem_Hydraulics</def></li>
+      <li><def>PhobosVehicleSystem_FlightHydraulics</def></li>
+    </systems>
+    <drivetrain>
+      <def>PhobosDrivetrain_F135</def>
+    </drivetrain>
+    <flightProfile>PhobosFlightProfile_F35B</flightProfile>
+    <!-- Built to cruise at 9,000 m [A, the load screen page's figure]; a ceiling of 15,000 m [S]; a pressurised cockpit [C]. -->
+    <cruise>
+      <designMetres>9000</designMetres>
+      <ceilingMetres>15000</ceilingMetres>
+      <lift>Jet</lift>
+      <pressurised>true</pressurised>
+      <!-- Set so that two GBU-32 and two AIM-120 inside fly the product card's 833 km out and back [P] with everything brought home and 15% in hand [I].
+           How far she should reach beside the rest of the fleet is card f35-reach-scale. -->
+      <rangeConstantKm>6078</rangeConstantKm>
+    </cruise>
+    <!-- Full instruments, an autopilot, a camera sight by day and night, a radar and a warning receiver, all built in [C]; flares [C] from a magazine of 60
+         cartridges [A]. Her radar [A]: X band, 20 kW peak and 36 dBi, 120 degrees ahead, telling a moving echo from the ground's. The radar cross-section
+         is her clean 0.01 square metres [A: no real figure is public]; what she carries adds to it in slice f35-s4. -->
+    <avionics>
+      <navigation>Full</navigation>
+      <autopilot>true</autopilot>
+      <radar>true</radar>
+      <radarSet>
+        <kind>Nose</kind>
+        <megahertz>9700</megahertz>
+        <peakWatts>20000</peakWatts>
+        <gainDbi>36</gainDbi>
+        <bandwidthHz>1000000</bandwidthHz>
+        <noiseFigureDb>4</noiseFigureDb>
+        <sectorDegrees>120</sectorDegrees>
+        <mountMetres>1.8</mountMetres>
+        <tellsMoving>true</tellsMoving>
+      </radarSet>
+      <sight>Full</sight>
+      <nightSight>true</nightSight>
+      <warning>true</warning>
+      <countermeasures>true</countermeasures>
+      <countermeasureCartridges>60</countermeasureCartridges>
+      <oxygen>true</oxygen>
+      <cruisesHigh>true</cruisesHigh>
+      <airTrack>
+        <speed>19</speed>
+        <cruiseMetres>9000</cruiseMetres>
+        <lowCruiseMetres>1500</lowCruiseMetres>
+        <size>1.5</size>
+        <radarSquareMetres>0.01</radarSquareMetres>
+      </airTrack>
+    </avionics>
+    <!-- What does not belong on her (vehicle-standard.md, VS11): no cabin for a ferry tank, and no jamming pod, since her own radar jams (slice f35-s6). -->
+    <withoutRoles>
+      <li>FerryTankMount</li>
+      <li>EcmPodMount</li>
+    </withoutRoles>
+    <!-- The generator, battery, starter and small bays go in the forward fuselage, not on the engine's cells at her tail [A]. -->
+    <cellsOfRemap>
+      <li>
+        <from>Engine</from>
+        <to>Cabin</to>
+      </li>
+    </cellsOfRemap>
+    <partRoles>
+      <li>
+        <role>LiftFan</role>
+        <find><li><key>LiftFan</key></li></find>
+      </li>
+      <li>
+        <role>LiftShaft</role>
+        <find><li><key>LiftShaft</key></li></find>
+      </li>
+      <li>
+        <role>LiftNozzle</role>
+        <find><li><key>LiftNozzle</key></li></find>
+      </li>
+      <li>
+        <role>RollPost</role>
+        <all>true</all>
+        <find><li><keyContainsAny><li>RollPost</li></keyContainsAny></li></find>
+      </li>
+      <li>
+        <role>LiftDoor</role>
+        <find><li><key>LiftFanDoors</key></li></find>
+      </li>
+      <li>
+        <role>FlightControl</role>
+        <all>true</all>
+        <find><li><keyContainsAny><li>FlightControl</li></keyContainsAny></li></find>
+      </li>
+      <li>
+        <role>HydraulicPump</role>
+        <find><li><key>Hydraulics</key></li></find>
+      </li>
+      <li>
+        <role>HydraulicLines</role>
+        <find><li><key>Hydraulics</key></li></find>
+      </li>
+      <li>
+        <role>Cabin</role>
+        <find><li><key>ForwardFuselage</key></li></find>
+      </li>
+    </partRoles>
+  </Phobos.VehicleSystems.PhobosVehicleLoadoutDef>
+</Defs>

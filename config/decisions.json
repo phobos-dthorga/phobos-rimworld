@@ -676,6 +676,34 @@
    "slices": [
     "f35-s2"
    ]
+  },
+  {
+   "id": "f35-reach-scale",
+   "question": "How far should the F-35B reach on the world map? Her real reach is far shorter than our other aircraft fly in the game.",
+   "options": [
+    {
+     "id": "real",
+     "label": "Her real reach: about 28 tiles out and back",
+     "detail": "The maker's 833 km with bombs inside, at 30 km a tile. A tanker, a forward base or a ship then matters to her"
+    },
+    {
+     "id": "fleet",
+     "label": "Stretched like our other aircraft: about 370 tiles out and back",
+     "detail": "The Osprey flies some 790 tiles on a tank, about 13 times its real range. What she carries still costs her reach"
+    },
+    {
+     "id": "all-real",
+     "label": "Real for her, and our other aircraft brought down to theirs too",
+     "detail": "The Osprey would then fly about 59 tiles on a tank, the C-27J likewise shorter. You would feel this in your colony"
+    }
+   ],
+   "lean": "real",
+   "why": "The load screen you saw gives her real kilometres, and 28 tiles each way already covers most neighbours. She is not in the game yet, so nothing changes until you answer",
+   "from": "docs/development/vehicle-f35b-stores.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "f35-s3"
+   ]
   }
  ]
 }

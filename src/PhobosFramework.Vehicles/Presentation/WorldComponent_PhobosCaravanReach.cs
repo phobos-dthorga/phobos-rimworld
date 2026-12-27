@@ -46,6 +46,8 @@ public readonly struct FlightRange
         // Framework 0.139.0: with its refuel-from-cargo switch on, the fuel aboard goes into the tank on the way (the stops burn nothing).
         int aboard = vehicle!.GetComp<CompPhobosVehicleSystems>() is { RefuelFromCargo: true } ? CargoRefuel.CarriedAboard(vehicle) : 0;
         double tiles = ReachRule.FlightTiles(fuel.Fuel + aboard, launcher.FlightSpeed, fuel.ConsumptionRatePerTickRaw, launcher.FuelConsumptionWorldMultiplier);
+        // Framework 0.928.0: further than the burn of this moment says, where it follows the weight, since the tank empties on the way.
+        tiles = WorldRange.Tiles(vehicle, tiles, fuel.Fuel + aboard);
         return new FlightRange(tiles, ReachRule.FlightAngle(tiles, WorldPlaces.TilesOfAngle(1f)), aboard > 0);
     }
 }

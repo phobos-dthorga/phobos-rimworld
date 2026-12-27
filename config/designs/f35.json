@@ -87,7 +87,8 @@
         {
           "id": "f35-s2.4",
           "name": "Her own Def, loadout, parts bill, upgrade tree and the vehicle standard's lines",
-          "rows": ["JT12", "JT21", "JT23"]
+          "rows": ["JT12", "JT21", "JT23"],
+          "waits": ["her pictures (card f35-picture-cap); her Defs are written, in mods-in-progress/PhobosVehicles-F35B"]
         }
       ]
     },
@@ -102,7 +103,7 @@
         "config/trade-stock.json",
         "record: docs/development/vehicle-f35b-stores.md"
       ],
-      "go": "waits",
+      "go": {"date": "2026-12-28", "words": "I want you to go through, `f35-s1`, towards, `f35-s6`, sequentially, if need be"},
       "after": [
         "f35-s2",
         "ar-s2",
@@ -113,6 +114,24 @@
         "JW20-JW22",
         "JT16",
         "JT22"
+      ],
+      "pieces": [
+        {
+          "id": "f35-s3.1",
+          "name": "How far an aircraft reaches follows what it weighs, for any aircraft that gives its range constant",
+          "rows": ["JW5"],
+          "built": [{"mod": "PhobosFramework", "version": "0.928.0"}]
+        },
+        {
+          "id": "f35-s3.2",
+          "name": "Stations and stores as data, arming by many hands, the load screen and saved loads, dropping stores",
+          "rows": ["JW1-JW16", "JT16", "JT22"]
+        },
+        {
+          "id": "f35-s3.3",
+          "name": "The first weapons, with their parts, their trade tag and their rows",
+          "rows": ["JW17", "JW20-JW22"]
+        }
       ]
     },
     {

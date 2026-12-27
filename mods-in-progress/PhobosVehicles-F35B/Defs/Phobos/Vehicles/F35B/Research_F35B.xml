@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Two researches [O, card f35-get, 23 Dec 2026: "Research lets you keep one; more research lets you build one"; docs/development/vehicle-f35b-keeping.md,
+    JK21]. The first lets a colony buy, fly, arm and mend her and make her spares: 5,000, after the C-27J's and the terrain-following radar's [A].
+    The second lets her be built at home: 12,000, after it, half as fast again with one of hers, or the wreck of one, to study (Framework 0.925.0) [O; A: the
+    figures]. Places authored: right of the aircraft's column, clear of its lines.
+  -->
+  <ResearchProjectDef ParentName="PhobosResearchTruckBase">
+    <defName>PhobosResearch_F35B</defName>
+    <label>stealth jet upkeep</label>
+    <description>How to keep a jet that radar can hardly see, and that lands straight down on a lift fan. Lets the colony buy, fly, arm and mend an F-35B Lightning II, and make its spares.</description>
+    <techLevel>Spacer</techLevel>
+    <baseCost>5000</baseCost>
+    <researchViewX>4</researchViewX>
+    <researchViewY>2.4</researchViewY>
+    <prerequisites>
+      <li>PhobosResearch_C27J</li>
+      <li>PhobosResearch_OspreyTerrainRadar</li>
+    </prerequisites>
+    <!-- Brand new: it replaces nothing an existing colony has already researched. -->
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef ParentName="PhobosResearchTruckBase">
+    <defName>PhobosResearch_F35BBuild</defName>
+    <label>stealth jet construction</label>
+    <description>How to build an F-35B Lightning II at home: its skin, its engine and its lift fan.</description>
+    <techLevel>Spacer</techLevel>
+    <baseCost>12000</baseCost>
+    <researchViewX>5</researchViewX>
+    <researchViewY>2.4</researchViewY>
+    <prerequisites>
+      <li>PhobosResearch_F35B</li>
+    </prerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+      <li Class="Phobos.Framework.Research.ResearchStudyExtension">
+        <things>
+          <li>Phobos_F35B</li>
+        </things>
+        <wrecks>
+          <li>Phobos_F35B_Blueprint</li>
+        </wrecks>
+        <faster>1.5</faster>
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
+</Defs>

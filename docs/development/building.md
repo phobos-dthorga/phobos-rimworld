@@ -135,7 +135,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFarming` | 8 | 0 | 0 | 0 |
 | `PhobosFramework` | 71 | 12 | 1 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
-| `PhobosFramework.Vehicles` | 145 | 23 | 1 | 0 |
+| `PhobosFramework.Vehicles` | 146 | 23 | 1 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Rimefeller` | 1 | 0 | 0 | 0 |
@@ -161,7 +161,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 5 | 0 | 0 | 0 |
 
-341 patched methods named in attributes, 56 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+342 patched methods named in attributes, 56 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -298,7 +298,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework.Vehicles</code>: 145 patched methods, 23 by name</summary>
+<details><summary><code>PhobosFramework.Vehicles</code>: 146 patched methods, 23 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework.Vehicles/`) |
 | --- | --- | --- |
@@ -334,6 +334,7 @@ Every HarmonyPatch attribute was read.
 | `CompVehicleLauncher.CanTarget` | postfix | `Airdrop/AirdropArrival.cs`, `Flight/AircraftDestinations.cs` |
 | `CompVehicleLauncher.FlightSpeed (getter)` | postfix | `Flight/FlightJourneys.cs`, `Service/CruiseHeightPatches.cs`, `Sling/SlingPatches.cs` |
 | `CompVehicleLauncher.FuelConsumptionWorldMultiplier (getter)` | postfix | `Service/CruiseHeightPatches.cs`, `Sling/SlingPatches.cs` |
+| `CompVehicleLauncher.FuelNeededToLaunchAtDist` | postfix | `Service/WorldRange.cs` |
 | `CompVehicleLauncher.Launch` | prefix | `Flight/EnemySkies.cs`, `Flight/FlightJourneys.cs` |
 | `DaysUntilRotCalculator.ApproxDaysUntilRot` | postfix | `Hitch/TowedLarder.cs` |
 | `DaysWorthOfFoodCalculator.ApproxDaysWorthOfFood` | postfix | `Hitch/TowedLarder.cs` |

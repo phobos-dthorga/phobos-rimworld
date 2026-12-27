@@ -185,6 +185,7 @@ public static class CruiseHeight
     /// <summary>A leg has begun: noted for the test list, and the player told if it is beyond the engines (an engine lost, cargo taken on).</summary>
     static void Begun(VehiclePawn vehicle, AerialVehicleInFlight aerial, CruiseLeg leg)
     {
+        WorldRange.LegBegun(vehicle, aerial);
         string variant = leg.Limit.ToString();
         if (Seen.Wants("aircraft.cruise-height", vehicle, variant))
         {

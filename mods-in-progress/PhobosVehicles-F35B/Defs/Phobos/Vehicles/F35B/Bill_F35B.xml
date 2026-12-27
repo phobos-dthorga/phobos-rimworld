@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What the F-35B is made of, by role (docs/development/parts-bills.md, "Aircraft and turbine parts"; the Osprey's bill its template). Her
+       blueprint's cost list is her shell; each role is filled at start-up by an installed mod's part where it suits her weight, and by ours
+       otherwise. One turbine engine; her lift system: the fan, its shaft and clutch, the nozzle, two roll posts and the doors [P: the layout]; two
+       flight-control runs and the avionics bay (flight computers); three hydraulic actuators, her two bays' doors and the landing gear's [A]; three
+       tanks; three landing gear legs; a generator and a battery; wiring; hydraulics. What each costs is authored, held for the owner's review. -->
+  <Phobos.VehicleSystems.PhobosVehicleBillDef>
+    <defName>PhobosBill_F35B</defName>
+    <label>F-35B Lightning II parts</label>
+    <target>Phobos_F35B_Blueprint</target>
+    <!-- Turbines: without this word the engine role is filled by the piston-engine supply (the Osprey's fault-read D2). -->
+    <tags>
+      <li>Turbine</li>
+    </tags>
+    <parts>
+      <Engine>1</Engine>
+      <LiftFan>1</LiftFan>
+      <LiftShaft>1</LiftShaft>
+      <LiftNozzle>1</LiftNozzle>
+      <RollPost>2</RollPost>
+      <LiftDoor>1</LiftDoor>
+      <FlightControl>2</FlightControl>
+      <Avionics>1</Avionics>
+      <Actuator>3</Actuator>
+      <FuelTank>3</FuelTank>
+      <LandingGear>3</LandingGear>
+      <Alternator>1</Alternator>
+      <Battery>1</Battery>
+      <Wiring>1</Wiring>
+      <HydraulicPump>1</HydraulicPump>
+      <HydraulicLines>1</HydraulicLines>
+    </parts>
+  </Phobos.VehicleSystems.PhobosVehicleBillDef>
+</Defs>

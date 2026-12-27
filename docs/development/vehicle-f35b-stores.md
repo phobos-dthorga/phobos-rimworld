@@ -1,6 +1,6 @@
 # The F-35B's weapons and stores (23 Dec 2026)
 
-**Status (23 Dec 2026):** designed, rows JW1 to JW30; nothing is in the game. The load screen exists as [a private page](https://claude.ai/artifact/VWSVYCQXh7xuvAqrzU9LCy). A part of [the F-35B's record](vehicle-f35b.md); its slices are `f35-s3`,
+**Status (28 Dec 2026):** designed 23 Dec 2026, rows JW1 to JW30. Built so far: a reach that follows what an aircraft weighs (Framework 0.928.0, piece `f35-s3.1`), which no aircraft uses until she ships. The load screen exists as [a private page](https://claude.ai/artifact/VWSVYCQXh7xuvAqrzU9LCy). A part of [the F-35B's record](vehicle-f35b.md); its slices are `f35-s3`,
 `f35-s13` (the load screen as a page first) and `f35-s14` (a nuclear bomb) in `config/designs/f35.json`. The stores themselves are a shared kit in D'thorga Framework, for any aircraft.
 
 Marks as in the hub: **[O]** owner, **[A]** agent's proposal, **[P]** maker's or government's page, **[S]** named source, **[C]** general
@@ -234,7 +234,10 @@ keys, a phone's width (390) and a pane's (760), the empty stock and all three di
 5. **Nothing in our code makes a load cost reach** [code: a jet's cruise burns one fixed share, whatever she weighs]. The page uses Breguet's range sum [C],
    its one constant (6,078 km) set so that two GBU-32 and two AIM-120 inside fly the product card's 833 km out and back with everything
    brought home and the fleet's 15 % in hand [code: `BingoRule.Return`]. `f35-s3` needs this as a rule of its own, and the flight must burn by it, or
-   the screen would promise what the flight does not do.
+   the screen would promise what the flight does not do. **Built (Framework 0.928.0)** for any aircraft whose Def gives the constant [code: `WorldRangeRule`, `WorldRange`]:
+   the flight burns by it moment by moment, and the picker, the range line and every order's fuel check read the same sum. All nine cases below are its
+   tests. **Her reach is then her real one, about 28 tiles out and back, while the rest of our fleet still flies on Vehicle Framework's own figures** (the
+   Osprey some 790 tiles on a tank, about 13 times its real range): whether she should is card `f35-reach-scale`.
 6. **The hover limit is written twice and differs**: 18,300 kg in the hub, 18,349 kg from 180 kN. `f35-s1` keeps the thrust and works out the
    weight (Framework 0.918.0). The engine model also takes 0.7 % off for each degree over 15 °C [code: `TurbineModel.Derate`]: at 40 °C she can hold about 15,100 kg, hardly
    more than herself and her pilot. **The game's screen must use the heat where she will land, and say so**; the page is a 15 °C day.
@@ -305,4 +308,12 @@ only on those events.
 
 **The owner**: runs after potemkinvillager's example; Combat Extended first; real names; and by card on 23 Dec 2026, real loads on her with every kind in
 the kit, a munitions tag, a nuclear bomb, a weapon against ships later, and the load screen as a page first. **Agent proposals**: every row [A], the first
-weapons and their batches, the trolley, the screen. No card of this part is open.
+weapons and their batches, the trolley, the screen. Open: `f35-reach-scale` (28 Dec 2026).
+
+### Open questions, as cards
+
+Every option offered is listed; the agent's lean is in bold.
+
+| Card | Options |
+| --- | --- |
+| `f35-reach-scale` | **Her real reach: about 28 tiles out and back** · Stretched like the rest of our aircraft: about 370 tiles · Real for her, and our other aircraft brought down to theirs too |

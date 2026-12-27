@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.928.0] - 2026-12-28 - Draft
+
+How far an aircraft reaches between tiles can follow what it weighs: slice f35-s3.1 of the F-35B's design (docs/development/vehicle-f35b-stores.md; test row 3238). No aircraft uses it yet, so nothing
+changes in play: the first is the F-35B, whose bombs will cost her reach. No setting is added, removed or given a new default.
+
+### For modders
+
+- cruise on a vehicle loadout takes rangeConstantKm. With it, a laden aircraft burns more for a tile than an empty one, and the tank's emptying stretches the rest. The flight itself, the
+  destination picker, the range line and every order's fuel check read the same sum. Without it an aircraft flies exactly as before.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing is saved.
+
 ## [0.927.0] - 2026-12-28 - Draft
 
 A research can go faster while the colony has one of the things to study: slice f35-s2.3 of the F-35B's design (docs/development/vehicle-f35b-keeping.md, JK21; test row 3229). No project uses it

@@ -159,7 +159,8 @@ public static class RaiderFlight
             if (vehicle?.CompVehicleLauncher is { } launcher)
             {
                 double full = vehicle.CompFueledTravel is { } fuel
-                    ? ReachRule.FlightTiles(fuel.FuelCapacity, launcher.FlightSpeed, fuel.ConsumptionRatePerTickRaw, launcher.FuelConsumptionWorldMultiplier)
+                    ? WorldRange.Tiles(vehicle, ReachRule.FlightTiles(fuel.FuelCapacity, launcher.FlightSpeed, fuel.ConsumptionRatePerTickRaw,
+                        launcher.FuelConsumptionWorldMultiplier), fuel.FuelCapacity)
                     : 0;
                 int limit = launcher.FixedMaxDistance;
                 reach = MotorPoolRule.StrikeReach(full > 0 ? full : double.PositiveInfinity, limit > 0 && limit < int.MaxValue ? limit : 0);

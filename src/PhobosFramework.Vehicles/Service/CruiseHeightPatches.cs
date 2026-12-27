@@ -42,7 +42,8 @@ public static class Patch_FlightFuel_Cruise
     {
         try
         {
-            __result *= CruiseHeight.FuelFactor(__instance.Vehicle);
+            // Framework 0.928.0: and what it weighs, for an aircraft whose reach follows its weight.
+            __result *= CruiseHeight.FuelFactor(__instance.Vehicle) * WorldRange.FuelFactor(__instance.Vehicle);
         }
         catch (Exception e)
         {
@@ -98,7 +99,8 @@ public static class CruisePicker
                 // The leg's weight is the aircraft's less the fuel the legs before it burn.
                 CruiseLeg? leg = CruiseHeight.Leg(vehicle, from, to, burned);
                 float distance = Ext_Math.SphericalDistance(WorldHelper.GetTilePos(from), WorldHelper.GetTilePos(to));
-                float cost = launcher.FuelNeededToLaunchAtDist(distance);
+                // Framework 0.928.0: lighter by what the legs before it burn, where its reach follows its weight.
+                float cost = launcher.FuelNeededToLaunchAtDist(distance) * WorldRange.LaterLeg(vehicle, burned);
                 if (leg is { } known)
                 {
                     Legs.Add(known);
