@@ -1998,6 +1998,40 @@ From `mods/PhobosVehicles/Patches/Osprey/Flight_Osprey.xml`:
 | `minTechLevel` | Least tech level a faction needs to field it (Industrial). |
 | `weight` | How often it is picked among the others that fit (1). |
 
+### Aircraft sold whole
+
+A `Phobos.VehicleSystems.PhobosAircraftSaleDef` puts an aircraft up for sale at the comms console (Framework 0.925.0): a close ally's offer and an arms
+dealer's stand side by side, half is paid now and half as it lands, and the seller's pilot flies it in, hands it over and walks home.
+
+- **The aircraft needs `CompProperties_PhobosFlight`**: nobody could fly it in otherwise.
+- **It needs somewhere to land.** One that can hover takes an aircraft stand kept for nobody; any other needs a clear strip of its landing roll.
+- **A dealer is any trader whose stock takes the trade tag named**: a `StockGenerator_Tag` with that `tradeTag`, even with nothing tagged yet.
+
+```xml
+<Phobos.VehicleSystems.PhobosAircraftSaleDef>
+  <defName>MyMod_SaleOfMyAircraft</defName>
+  <label>my aircraft for sale</label>
+  <description>One line about it, at the top of the window.</description>
+  <aircraft>MyMod_MyAircraft</aircraft>
+  <research><li>MyMod_ResearchToKeepOne</li></research>
+  <wear><li><role>Engine1</role><lifeHours>2000</lifeHours></li></wear>
+</Phobos.VehicleSystems.PhobosAircraftSaleDef>
+```
+
+| Field | What it does (default) |
+| --- | --- |
+| `aircraft` | The VehicleDef sold. Its market value is the price. |
+| `research` | All of these must be finished first (none). |
+| `soldByAllies`, `allyTechLevel`, `allyGoodwill` | Whether a close ally sells it, their least tech level and the goodwill that counts as close without an alliance (true, Spacer, 75). |
+| `allyPriceFactor`, `allyHours` | What they ask, of its value, and the hours it has flown (1, 5 to 40). |
+| `dealerTag`, `dealerPriceFactor`, `dealerHours` | The same for an arms dealer (`DThorga_Munitions`, 1.5, 150 to 600). |
+| `depositShare`, `deliveryDays`, `waitDays` | What is paid as it is ordered, the days it takes, and how many more the seller waits for you (0.5, 3 to 6, 15). |
+| `fuelShare` | The fuel it lands with, of a full tank (0.4). |
+| `wear` | Which parts, by role, its hours have worn, and each one's life in hours. Never more than 60% of a part. |
+| `devOnly` | Offered only while dev mode is on (false). |
+
+Dev mode's **Aircraft: one bought is flown in now** sends one at once, with nothing to pay.
+
 ### Side guns
 
 `PhobosSideGunExtension` on a `VehicleTurretDef` marks a side-firing gun: an aircraft with one fitted circles toward the gun's side,

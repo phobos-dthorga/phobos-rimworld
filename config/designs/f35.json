@@ -73,7 +73,9 @@
         {
           "id": "f35-s2.2",
           "name": "Buying an aircraft whole, from a close ally or an arms dealer: half paid now and half on delivery, flown in by the seller's pilot",
-          "rows": ["JK19", "JK23"]
+          "rows": ["JK19", "JK23"],
+          "tests": ["3226", "3227", "3228"],
+          "built": [{"mod": "PhobosFramework", "version": "0.925.0"}, {"mod": "PhobosVehicles", "version": "0.179.0"}]
         },
         {
           "id": "f35-s2.3",

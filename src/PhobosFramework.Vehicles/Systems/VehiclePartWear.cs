@@ -188,7 +188,19 @@ internal sealed class VehiclePartWear
     {
         if (amount <= 0f && shareOfHealth <= 0f) return;
         VehicleComponent? part = PartsOf(role).Where(p => p.Health > Mathf.Max(0f, neverBelowShare) * p.MaxHealth).RandomElementWithFallback();
-        if (part == null) return;
+        if (part != null) Wear(part, role, amount, shareOfHealth, neverBelowShare, shedsMetal);
+    }
+
+    /// <summary>Wears every part of a role by a share of its full health, down to a floor (Framework 0.925.0): what a used machine's hours did before it was
+    /// ours, so nothing is told of it and its oil shows no metal.</summary>
+    internal void WearAll(string role, float shareOfHealth, float neverBelowShare)
+    {
+        if (shareOfHealth <= 0f) return;
+        foreach (VehicleComponent part in PartsOf(role).ToList()) Wear(part, role, 0f, shareOfHealth, neverBelowShare, shedsMetal: false);
+    }
+
+    void Wear(VehicleComponent part, string role, float amount, float shareOfHealth, float neverBelowShare, bool shedsMetal)
+    {
         float before = part.Health;
         float health = part.Health - amount - shareOfHealth * part.MaxHealth;
         part.SetHealth(neverBelowShare > 0f ? Mathf.Max(neverBelowShare * part.MaxHealth, health) : health);

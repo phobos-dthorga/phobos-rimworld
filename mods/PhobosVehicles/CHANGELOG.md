@@ -4,6 +4,23 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.179.0] - 2026-12-28 - Draft
+
+The V-22 Osprey and the C-27J Spartan each have a sale, for trying out buying an aircraft whole: part of slice f35-s2.2 (test rows 3226 to 3228; the Framework's half is D'thorga
+Framework 0.925.0). Only dev mode shows them until the owner has answered the card. No setting is added, removed or given a new default.
+
+### Added
+
+- **With dev mode on, the V-22 Osprey and the C-27J Spartan can be bought at the comms console**, after the research that builds each.
+
+### Dependencies
+
+- Needs D'thorga Framework 0.925.0 or newer.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.178.0] - 2026-12-28 - Draft
 
 The V-22 Osprey can dump fuel in flight: part of slice f35-s2.1 (test rows 3223 and 3224; the Framework's half is D'thorga Framework 0.921.0). The real CV-22 and CMV-22 dump fuel too;

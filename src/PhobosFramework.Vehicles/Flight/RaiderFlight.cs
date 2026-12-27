@@ -403,6 +403,8 @@ public class RaiderPlan : IExposable
     public IntVec3 near = IntVec3.Invalid;
     /// <summary>The town it came from, by its world-object ID, when it is one its town keeps (Framework 0.801.0; FA46): -1 for any other.</summary>
     public int home = -1;
+    /// <summary>It is being delivered to whoever bought it: its order's number in <see cref="GameComponent_PhobosAircraftSales"/>, or 0 for any other.</summary>
+    public int order;
 
     public void ExposeData()
     {
@@ -414,5 +416,6 @@ public class RaiderPlan : IExposable
         Scribe_Values.Look(ref visit, "visit");
         Scribe_Values.Look(ref near, "near", IntVec3.Invalid);
         Scribe_Values.Look(ref home, "PhobosRaiderHome", -1);
+        Scribe_Values.Look(ref order, "PhobosDeliveryOrder", 0);
     }
 }

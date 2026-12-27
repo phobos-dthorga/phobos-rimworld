@@ -153,4 +153,19 @@
   <PhobosKit_SampleBannerGood>In working order.</PhobosKit_SampleBannerGood>
   <PhobosKit_SampleBannerWaiting>It runs, slowed by heat to 60% of full speed.</PhobosKit_SampleBannerWaiting>
   <PhobosKit_SampleBannerBad>Will not start: no rotor fitted.</PhobosKit_SampleBannerBad>
+
+  <!-- Offers side by side (Framework 0.925.0). -->
+  <PhobosKit_PieceOffers>Offers side by side</PhobosKit_PieceOffers>
+  <PhobosKit_SampleOfferA>A friend</PhobosKit_SampleOfferA>
+  <PhobosKit_SampleOfferB>A dealer</PhobosKit_SampleOfferB>
+  <PhobosKit_SampleOfferWho>The Union of Kestrel Reach</PhobosKit_SampleOfferWho>
+  <PhobosKit_SampleOfferPrice>Price</PhobosKit_SampleOfferPrice>
+  <PhobosKit_SampleOfferNow>To pay now</PhobosKit_SampleOfferNow>
+  <PhobosKit_SampleOfferFlown>Already flown</PhobosKit_SampleOfferFlown>
+  <PhobosKit_SampleOfferSilver>{SILVER} silver</PhobosKit_SampleOfferSilver>
+  <PhobosKit_SampleOfferHours>24 hours</PhobosKit_SampleOfferHours>
+  <PhobosKit_SampleOfferWords>Offered for as long as you stay friends.</PhobosKit_SampleOfferWords>
+  <PhobosKit_SampleOfferTake>Order it</PhobosKit_SampleOfferTake>
+  <PhobosKit_SampleOfferRefused>That needs 9,000 silver in your stores.</PhobosKit_SampleOfferRefused>
+  <PhobosKit_SampleOfferNone>No dealer is trading with you now. While one is, its terms stand here.</PhobosKit_SampleOfferNone>
 </LanguageData>

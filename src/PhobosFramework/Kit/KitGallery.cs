@@ -67,6 +67,8 @@ public static class KitGallery
         new("stage", "PhobosKit_PieceStage", KitGalleryMachines.StageHeight, KitGalleryMachines.Stage),
         new("banner", "PhobosKit_PieceBanner", KitGalleryMachines.BannersHeight, KitGalleryMachines.Banners),
         new("trace", "PhobosKit_PieceTrace", KitGalleryMachines.TraceHeight, KitGalleryMachines.Trace),
+        // Offers read against each other (Framework 0.925.0), first an aircraft's two sellers.
+        new("offers", "PhobosKit_PieceOffers", 330f, Offers),
     };
 
     /// <summary>Every piece, in the gallery's order.</summary>
@@ -110,6 +112,27 @@ public static class KitGallery
         float y = under.y;
         y += KitText.Quiet(new Rect(rect.x, y, rect.width, 40f), "PhobosKit_SampleQuiet".Translate()) + 4f;
         KitText.Empty(new Rect(rect.x, y, rect.width, 30f), "PhobosKit_SampleEmpty".Translate());
+    }
+
+    static void Offers(Rect rect)
+    {
+        KitOffer[] offers =
+        {
+            new("PhobosKit_SampleOfferA".Translate())
+            {
+                Who = "PhobosKit_SampleOfferWho".Translate(),
+                Lines = new KitOfferLine[]
+                {
+                    new("PhobosKit_SampleOfferPrice".Translate(), "PhobosKit_SampleOfferSilver".Translate(18000.ToString("N0").Named("SILVER")), Strong: true),
+                    new("PhobosKit_SampleOfferNow".Translate(), "PhobosKit_SampleOfferSilver".Translate(9000.ToString("N0").Named("SILVER"))),
+                    new("PhobosKit_SampleOfferFlown".Translate(), "PhobosKit_SampleOfferHours".Translate()),
+                },
+                Words = "PhobosKit_SampleOfferWords".Translate(), Button = "PhobosKit_SampleOfferTake".Translate(), Refused = "PhobosKit_SampleOfferRefused".Translate(),
+            },
+            new("PhobosKit_SampleOfferB".Translate()) { Words = "PhobosKit_SampleOfferNone".Translate() },
+        };
+        // A real screen acts on the place that comes back.
+        KitOffers.Draw(rect, offers);
     }
 
     static void Rows(Rect rect)

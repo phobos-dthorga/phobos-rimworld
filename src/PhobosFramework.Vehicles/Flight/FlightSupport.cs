@@ -169,9 +169,9 @@ public static class FlightRules
     public static string? SpotRefusal(VehiclePawn vehicle, IntVec3 cell, Rot4 rot, bool forced) => SpotRefusal(vehicle, cell, rot, forced, knowsGround: false);
 
     /// <summary>The same, for an aircraft whose crew know the ground (a raid's, fault-read F8's split, Framework 0.163.0): unseen ground is no
-    /// bar, but everything else is asked as of a chosen landing.</summary>
-    public static string? SpotRefusal(VehiclePawn vehicle, IntVec3 cell, Rot4 rot, bool forced, bool knowsGround) =>
-        Says(SpotFaultAt(vehicle, cell, rot, forced, knowsGround));
+    /// bar, but everything else is asked as of a chosen landing. <paramref name="on"/> is a map it is on its way to, for one not there yet.</summary>
+    public static string? SpotRefusal(VehiclePawn vehicle, IntVec3 cell, Rot4 rot, bool forced, bool knowsGround, Map? on = null) =>
+        Says(SpotFaultAt(vehicle, cell, rot, forced, knowsGround, on));
 
     /// <summary>
     /// Why the vehicle could not stand on this cell facing this way on its wheels, as words, or null (Framework 0.891.0, AO4): as for a landing,
@@ -190,9 +190,9 @@ public static class FlightRules
         return null;
     }
 
-    static SpotFault SpotFaultAt(VehiclePawn vehicle, IntVec3 cell, Rot4 rot, bool forced, bool knowsGround)
+    static SpotFault SpotFaultAt(VehiclePawn vehicle, IntVec3 cell, Rot4 rot, bool forced, bool knowsGround, Map? on = null)
     {
-        Map map = vehicle.Map;
+        Map? map = on ?? vehicle.Map;
         if (map == null || !cell.IsValid) return SpotFault.Edge;
         // Fault-read F4 (Framework 0.163.0): a chosen spot's centre must be where its flight can bring it, inside the edge band. Not asked of a
         // forced landing, which comes down where its held-in centre already is (its cell's centre may round half a cell outward).

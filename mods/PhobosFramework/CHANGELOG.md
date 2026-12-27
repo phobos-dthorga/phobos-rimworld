@@ -4,6 +4,34 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.925.0] - 2026-12-28 - Draft
+
+An aircraft can be bought whole and flown in by its seller: slice f35-s2.2 of the F-35B's design (docs/development/vehicle-f35b-keeping.md, JK19 and JK23; test rows 3226 to 3228).
+Two of our aircraft have a sale each for now, and only while dev mode is on: whether they are sold to everyone is a card. The F-35B's comes with her. The figures and the words are the
+agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Buy an aircraft whole at the comms console**, once one is for sale. A close ally asks its full value for one that has flown little; an arms dealer trading with you asks half as
+  much again for one that has flown more. Both offers stand side by side, with every figure before you pay.
+- **Half is paid now and half as it lands.** The seller's own pilot flies it in to a free aircraft stand or along a clear strip, hands it over and walks home. With nowhere to land,
+  the order is refused before any silver is taken.
+- **If it is lost on the way, all your silver comes back.** If you make an enemy of the seller's people, or keep them waiting more than 15 days, what you have paid is gone.
+
+### For modders
+
+- PhobosAircraftSaleDef puts any aircraft on our flight up for sale: its researches, who sells it, the prices, the hours it has flown and what they wore.
+- KitOffers sets offers side by side in your own window: who makes each, its terms, and a button with its refusal written out.
+- Dev mode has **Aircraft: one bought is flown in now**.
+
+### Save compatibility
+
+- Safe to update mid-game. Taking the mod out with an aircraft on order loses that order and what was paid.
+
+### Compatibility and limits
+
+- No trader deals in arms yet, so only an ally's offer can open for now.
+
 ## [0.923.0] - 2026-12-28 - Draft
 
 Being shot at over a map: slice ar-s4 (AR35 to AR40 and AR45; docs/development/aircraft-attack-runs.md; test rows 3300 to 3311), on the owner's go of 28 Dec 2026. The setting and its

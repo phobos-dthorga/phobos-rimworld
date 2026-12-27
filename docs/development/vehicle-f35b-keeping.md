@@ -1,6 +1,6 @@
 # Keeping the F-35B: her ground, her upkeep, her pilot and her wreck (23 Dec 2026)
 
-**Status (23 Dec 2026):** designed, rows JK1 to JK23; nothing is built. A part of [the F-35B's record](vehicle-f35b.md); its slices are
+**Status (28 Dec 2026):** designed 23 Dec 2026, rows JK1 to JK23. Buying an aircraft whole (JK19, JK23) is built in D'thorga Framework 0.925.0 for any aircraft; the rest is not built. A part of [the F-35B's record](vehicle-f35b.md); its slices are
 `f35-s2` (getting one: JK19, JK21, JK23), `f35-s5` (her helmet display: JK15), `f35-s8` (JK1 to JK9), `f35-s9` (JK10 to JK14, JK16, JK17), `f35-s10` (her
 colours: JK20) and `f35-s11` (fuel in the air) in `config/designs/f35.json`.
 
@@ -100,6 +100,10 @@ knowledge, **[code]** read in code. **Unverified** means not read on its own pag
   half on delivery; she is flown in by the seller's pilot, who lands her on our pad or strip and goes home; she comes in her greys, with her
   helmet display, no weapons, and the wear her hours say. **No pad or strip, no delivery**, and the order says so before it takes any silver. One
   captured (hub, other factions) is another way to have one, and needs the same first research to fly.
+  **Built (Framework 0.925.0) for any aircraft whose Def puts it up for sale** (`PhobosAircraftSaleDef`); hers comes with her own Defs. [A] throughout:
+  the comms console has a line of its own for it; the order needs a free aircraft stand or a clear strip, asked again when she is due; the seller
+  waits 15 days for ground, peace and the rest of the silver, then keeps the deposit, as they do if they turn against us; paid in full, she is kept
+  for as long as it takes; lost on the way, all the silver comes back. One of a kind is on order at a time. A home in orbit cannot take one.
 - **JK23. Two sellers** [O, card `f35-seller`, 23 Dec 2026: "A close-ally for cheaper or an arms dealer for a premium"; the agent had leaned to a
   close ally only]. The rest is the agent's [A], and the order window shows both offers side by side where both are open:
 
@@ -110,6 +114,26 @@ knowledge, **[code]** read in code. **Unverified** means not read on its own pag
   | **Price** | Her full value | Half as much again |
   | **What else it costs** | The ally may hold back spares if we fall out (JK22) | Nothing after the sale: no hold on spares, but nobody to ask for them either |
   | **How she comes** | With few hours on her | With more hours on her, stated in the offer before any silver is paid |
+
+  **Built (Framework 0.925.0)** [A: the figures]: an ally's has flown 5 to 40 hours, a dealer's 150 to 600. The hours follow from who sells it and the season,
+  or from which trader it is, with no dice at the sale, and each named part is worn by hours over its life. A trader's ship with no people of its own
+  hires a pilot from people at peace with us. **No trader deals in arms yet**: the tag comes with the munitions, in `f35-s3`. Until then only the
+  ally's offer can open. **The V-22 Osprey and the C-27J have a sale each, offered only in dev mode**; whether they are sold to everyone is a card
+  (`f35-osprey-for-sale`).
+
+### How the order window reads
+
+The window opened from the comms console, against the shared rule's seven lines:
+
+| Line | How it is met |
+| --- | --- |
+| 1. Each part has a name | The two columns are headed A close ally and An arms dealer; every line has its label |
+| 2. No meaning rests on colour alone | The landing's sentence has a lamp whose shape says it too, and a refusal is written out under its button |
+| 3. A figure is never cut, and says its unit | Silver, hours and days are said as such; a figure too long for its line goes under it |
+| 4. A step shows its answer | Does not apply: there are no steps. The button says what it takes now |
+| 5. One name everywhere | The seller's name is the same in the window, the messages and the letters |
+| 6. Keys that work are shown | Does not apply: no keys of its own |
+| 7. An empty screen says the next thing to do | An offer not open says what opens it; with no aircraft to buy, the window says which research to finish |
 
 - **JK21. Two researches** [O for the two; the rest A]. **The first, to keep one**: `PhobosResearch_F35B`, 5,000. It allows buying, flying, arming and mending
   her, and making her spares. **The second, to build one**: `PhobosResearch_F35BBuild`, 12,000, after the first. It allows her shell and parts at

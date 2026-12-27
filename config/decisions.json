@@ -648,6 +648,34 @@
    "slices": [
     "ar-s4"
    ]
+  },
+  {
+   "id": "f35-osprey-for-sale",
+   "question": "An aircraft can now be bought whole at the comms console and flown in by its seller. May the V-22 Osprey and the C-27J Spartan be bought this way too, or only the F-35B?",
+   "options": [
+    {
+     "id": "after-research",
+     "label": "Yes, both, after the research that builds each",
+     "detail": "You pay silver in place of the materials and the building work: 18,000 for the Osprey and 15,000 for the C-27J from a close ally"
+    },
+    {
+     "id": "no-research",
+     "label": "Yes, both, before any research",
+     "detail": "A rich colony with a good friend can have one early. Mending it and making its parts still need the research"
+    },
+    {
+     "id": "only-f35b",
+     "label": "No, only the F-35B",
+     "detail": "The two stay as they are now: sold in dev mode only, for trying it out"
+    }
+   ],
+   "lean": "after-research",
+   "why": "It gives silver and friends something big to be for, and skips no research. Until you answer, both are offered only while dev mode is on",
+   "from": "docs/development/vehicle-f35b.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "f35-s2"
+   ]
   }
  ]
 }

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Aircraft bought whole and flown in by their seller (Framework 0.925.0; docs/development/vehicle-f35b.md, JK19 and JK23). Words are the agent's, for
+       the owner to revise. -->
+
+  <!-- The comms console. -->
+  <PhobosSale_CallLabel>Call about buying an aircraft</PhobosSale_CallLabel>
+  <PhobosSale_CallInfo>Whoever sells aircraft whole, and will fly one in.</PhobosSale_CallInfo>
+
+  <!-- The window. -->
+  <PhobosSale_Title>Buying an aircraft</PhobosSale_Title>
+  <PhobosSale_Empty>No aircraft can be bought yet. Finish the research that lets your colony keep one, then call again.</PhobosSale_Empty>
+  <PhobosSale_HeadAlly>A close ally</PhobosSale_HeadAlly>
+  <PhobosSale_HeadDealer>An arms dealer</PhobosSale_HeadDealer>
+  <PhobosSale_NoAlly>Nobody that close to you has one to sell.\n\nPeople who travel between the stars would sell you one as allies, or once their goodwill toward you is {GOODWILL} or more. They ask the least, and theirs has flown the least.</PhobosSale_NoAlly>
+  <PhobosSale_NoDealer>No arms dealer is trading with you now.\n\nWhile one is, on the ground here or overhead, it will find you an aircraft whoever your friends are. It asks more, and its aircraft has flown more.</PhobosSale_NoDealer>
+  <PhobosSale_WordsAlly>Offered for as long as you stay this close.</PhobosSale_WordsAlly>
+  <PhobosSale_WordsDealer>Offered until this trader leaves.</PhobosSale_WordsDealer>
+  <PhobosSale_LinePrice>Price</PhobosSale_LinePrice>
+  <PhobosSale_LineNow>To pay now</PhobosSale_LineNow>
+  <PhobosSale_LineThen>To pay as it arrives</PhobosSale_LineThen>
+  <PhobosSale_LineHours>Already flown</PhobosSale_LineHours>
+  <PhobosSale_LineHoursTip>The hours it has in the air. Its parts are worn as those hours wear them.</PhobosSale_LineHoursTip>
+  <PhobosSale_LineDays>Here in about</PhobosSale_LineDays>
+  <PhobosSale_SilverOf>{SILVER} silver</PhobosSale_SilverOf>
+  <PhobosSale_Hours>{HOURS} hours</PhobosSale_Hours>
+  <PhobosSale_Buy>Order it: pay {SILVER} silver now</PhobosSale_Buy>
+  <PhobosSale_LandsStand>There is room to bring the {VEHICLE} in: it lands on your free aircraft stand.</PhobosSale_LandsStand>
+  <PhobosSale_LandsStrip>There is room to bring the {VEHICLE} in: it lands along a clear strip of ground here. An aircraft stand kept for nobody would let one that can hover land there instead.</PhobosSale_LandsStrip>
+  <PhobosSale_Silver>Silver your trade beacons reach here: {SILVER}.</PhobosSale_Silver>
+  <PhobosSale_Terms>The seller's own pilot flies it in, hands it over and goes home. If it is lost on the way, all your silver comes back. If you become enemies before it comes, or keep it waiting too long, what you have paid is gone.</PhobosSale_Terms>
+
+  <!-- Why not. -->
+  <PhobosSale_RefuseOnOrder>One is on order already.</PhobosSale_RefuseOnOrder>
+  <PhobosSale_RefuseNowhere>There is nowhere for it to land.</PhobosSale_RefuseNowhere>
+  <PhobosSale_RefuseSilver>That needs {SILVER} silver in reach of a powered orbital trade beacon.</PhobosSale_RefuseSilver>
+  <PhobosSale_RefuseGone>{SELLER} no longer offers that. Look at the offers again.</PhobosSale_RefuseGone>
+  <PhobosSale_RefuseSpace>The {VEHICLE} cannot fly up here. Call from a home on the ground.</PhobosSale_RefuseSpace>
+  <PhobosSale_RefuseGround>The {VEHICLE} has nowhere to land here. Paint an aircraft stand in the open and keep it for nobody, or clear a straight strip {CELLS} cells long.</PhobosSale_RefuseGround>
+  <PhobosSale_RefuseStrip>The {VEHICLE} has nowhere to land here. It cannot hover: clear a straight strip {CELLS} cells long, with nothing on it and no roof over it.</PhobosSale_RefuseStrip>
+  <PhobosSale_RefuseRunway>The {VEHICLE} has nowhere to land here. It cannot hover: lay a straight runway of floor {CELLS} cells long, with nothing on it and no roof over it.</PhobosSale_RefuseRunway>
+
+  <!-- On order. -->
+  <PhobosSale_StandingDue>The {VEHICLE} you bought from {SELLER} is here in about {TIME}.</PhobosSale_StandingDue>
+  <PhobosSale_StandingOwed>{SILVER} silver is to be paid as it arrives.</PhobosSale_StandingOwed>
+  <PhobosSale_StandingFlying>The {VEHICLE} you bought from {SELLER} is flying in now.</PhobosSale_StandingFlying>
+  <PhobosSale_WaitsDanger>The {VEHICLE} you bought from {SELLER} is ready, but nobody will fly it into a fight. It comes once your home is safe.</PhobosSale_WaitsDanger>
+  <PhobosSale_WaitsGround>The {VEHICLE} you bought from {SELLER} is ready, but it has nowhere to land at your home. It needs a straight clear strip {CELLS} cells long, or, if it can hover, an open aircraft stand kept for nobody.</PhobosSale_WaitsGround>
+  <PhobosSale_WaitsSilver>The {VEHICLE} you bought from {SELLER} is ready, but the {SILVER} silver still to pay is not in reach of a powered orbital trade beacon at your home.</PhobosSale_WaitsSilver>
+  <PhobosSale_WaitsUntil>{SELLER} will wait {TIME} more, then sell it to somebody else and keep the {SILVER} silver you paid.</PhobosSale_WaitsUntil>
+  <PhobosSale_WaitsLong>It is paid for in full, so it is kept for you for as long as that takes.</PhobosSale_WaitsLong>
+  <PhobosSale_MsgComing>The {VEHICLE} you bought from {SELLER} is flying in.</PhobosSale_MsgComing>
+  <PhobosSale_MsgWentBack>The {VEHICLE} found nowhere clear to land and has turned back. It tries again tomorrow.</PhobosSale_MsgWentBack>
+
+  <!-- Letters. -->
+  <PhobosSale_LetterWaitsLabel>Waiting for you: {VEHICLE}</PhobosSale_LetterWaitsLabel>
+  <PhobosSale_LetterWaits>{WHY}\n\n{UNTIL}</PhobosSale_LetterWaits>
+  <PhobosSale_LetterOffLabel>Sale called off: {VEHICLE}</PhobosSale_LetterOffLabel>
+  <PhobosSale_LetterOffEnemies>{SELLER} will not send the {VEHICLE} you ordered: you are no longer at peace with whoever was to fly it in. The {SILVER} silver you paid is gone.</PhobosSale_LetterOffEnemies>
+  <PhobosSale_LetterOffTooLong>{SELLER} has waited long enough and sold the {VEHICLE} to somebody else. The {SILVER} silver you paid is gone.</PhobosSale_LetterOffTooLong>
+  <PhobosSale_LetterHereLabel>Delivered: {VEHICLE}</PhobosSale_LetterHereLabel>
+  <PhobosSale_LetterHere>The {VEHICLE} you bought from {SELLER} is down, and it is yours. Its pilot is walking home.\n\nIt has flown {HOURS} hours, and its parts are worn to match. Have it looked over before you fly it hard. It carries no weapons, and little fuel.</PhobosSale_LetterHere>
+  <PhobosSale_LetterLostLabel>Lost on the way: {VEHICLE}</PhobosSale_LetterLostLabel>
+  <PhobosSale_LetterLost>The {VEHICLE} you bought was lost before it was yours. {SELLER} takes the loss: the {SILVER} silver you paid comes back to you by drop pod.</PhobosSale_LetterLost>
+</LanguageData>

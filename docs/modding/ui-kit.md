@@ -65,6 +65,7 @@ copy it, rename it, build it, and see it in the game. Every example below is tak
 | `KitStage` | `Picture`: a thing on a lit drawing board; `Board`: the board behind your figures (Framework 0.910.0) |
 | `KitBanner` | How a thing stands, in one sentence with a lamp's mark; `HeightOf` gives the room (Framework 0.910.0) |
 | `KitTrace` | A `HistoryRing` as a small filled graph, a level stretch in one stroke (Framework 0.910.0) |
+| `KitOffers`, `KitOffer`, `KitOfferLine` | Offers side by side: who makes each, its terms as lines, a sentence and a button with its refusal written out; `Draw` says which was taken (Framework 0.925.0) |
 | `KitEase` | Moves a drawn figure to its target in a third of a second, even while paused: pass `To(name, share)` to a dial (Framework 0.910.0) |
 
 ## What the pieces look like

@@ -103,6 +103,7 @@ public partial class CompPhobosFlight
     {
         VehiclePawn v = Vehicle;
         RaiderPlan plan = raider!;
+        if (plan.order > 0 && DeliveryThink(plan)) return;
         if (!v.HasEnoughOperators)
         {
             // Its crew cannot fly it: in the air it comes down (and is wrecked); on the ground its raiders wreck it.
@@ -207,6 +208,7 @@ public partial class CompPhobosFlight
             v.RemovePawn(pawn);
             if (!pawn.Dead && !pawn.Destroyed) Find.WorldPawns.PassToWorld(pawn, PawnDiscardDecideMode.Decide);
         }
+        if (raider.order > 0) AircraftSales.WentBack(raider.order);
         raider = null;
         ResetToGround();
         StopTicking();
