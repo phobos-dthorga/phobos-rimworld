@@ -67,4 +67,4 @@ Each card as put, the chosen option first.
 | N2 | What can your colony get from listening to one? | **Logs, then a pad** (recommended): both traffic analysis and decoding once a pad is captured | Decoding only · Traffic analysis only |
 | N3 | Can you run one of your own? | **Orders and deception** (recommended): one-way orders to far client states, and false traffic to mislead | Orders to clients only · Not ours |
 
-**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV67: an agent in place would take orders by numbers station. It waits on the owner's card `sv-spies`.
+**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV67: an agent in place would take orders by numbers station. Open as a sketch only (the owner's card `sv-spies`, 27 Dec 2026).

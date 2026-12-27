@@ -154,7 +154,7 @@ there by merging nearby sources (row MN6).
 | Thing | Why not |
 | --- | --- |
 | Psychic droner, suppressor, emanator; the psychic foil helmet | Not radio. Tying them to a link budget would be a second, false physics |
-| Altered Carbon's casting relays | A fictional signal with its own range in world tiles; nothing of ours to add |
+| Altered Carbon's casting relays | **Replaced on 27 Dec 2026** (the owner's card `sv-cast-road`). It read: "A fictional signal with its own range in world tiles; nothing of ours to add". Their signal and range still stay theirs; past them a cast may ride our links, a second road ([SV1](altered-carbon-tie-ins.md#a-a-mind-rides-our-links-sv1-to-sv12), to be planned) |
 | Band nodes and bandwidth | Bandwidth is their capacity, as channels are ours. Two capacities do not need joining |
 | Fortified Features Framework's signal attenuation on mechs | Their own link model, already in play. Leave it whole |
 | Mech-cluster activators and count-down activators | Wired signals inside a cluster (`CompSendSignalOnMotion` [C]), not transmissions |
@@ -245,4 +245,4 @@ Workshop update, and it is written before inheritance.
 - Steam Workshop pages and comments, through `scripts/workshop-research.py`, 27 Nov 2026.
 - Our own records: [the radio's design](radio-framework-design.md), [the tie-in register](tie-in-register.md).
 
-**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV1 reopens the casting-relay row under "Argued against". The row stands until the owner answers card `sv-cast-road`.
+**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV1 reopened the casting-relay row under "Argued against"; the owner answered card `sv-cast-road` the same day, "A second road".

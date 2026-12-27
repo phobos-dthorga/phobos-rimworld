@@ -141,7 +141,7 @@ research or design with nothing built, and **living** means kept current by ever
 - [The authors' override contract](vehicle-author-overrides.md) (13 Nov 2026): what another author can set for their vehicles. Record only.
 - [New mods since 23 Nov](new-mods-review-2026-12-07.md) (7 Dec 2026): checks on 20 new mods, six faults of ours (NF1 to NF6), tie-ins NM1 to NM16. Record only.
 - [VehicleRaid Framework tie-in](vehicleraid-tie-in.md) (8 Dec 2026): VehicleRaid with our radar, towns and radios (NM15). VR1-VR15 built but VR8.
-- [Altered Carbon 2 tie-ins](altered-carbon-tie-ins.md) (27 Dec 2026): minds on our links, bodies as machines, minds held; SV1 to SV83. Record only.
+- [Altered Carbon 2 tie-ins](altered-carbon-tie-ins.md) (27 Dec 2026): minds on our links, bodies as machines; SV1 to SV83. Checks done, six picks to plan.
 - [Raiders' and other people's radios](npc-radios.md) (8 Dec 2026): raids' nets from their towns, and our jamming. NR1-NR3, NR5 built.
 - [NPC radio uses and evidence](npc-radio-uses-and-evidence.md) (8 Dec 2026): roles, cross-mod uses and visible consequences. The trader call built.
 - [Trade price mods](trade-price-mods.md) (8 and 17 Dec 2026): price and stock mods, their order, where EC8 and EC9 go. Research only.

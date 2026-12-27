@@ -368,4 +368,4 @@ who counts as aboard. **Nothing here is seen in play**: [C] is what the code say
   (it takes hours to pass 0 °C and then 10 °C); a frozen room in frozen weather keeps everything without power.
 - **Built in D'thorga Framework 0.711.0; nothing calls it yet.** The host's settling at opening comes after step 3.
 
-**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV38: where another mod's stack lands when its holder dies inside a closed room is to be checked.
+**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV38, checked the same day: a stack stays in the body, and the body in the ledger. **It is lost if the body is aged until it has dried out while still off a map**, as `SetAshore` can do; opening a room is safe, since it sets things down first ([the checks](altered-carbon-tie-ins.md#the-checks-run-on-27-dec-2026-sv-s1)).

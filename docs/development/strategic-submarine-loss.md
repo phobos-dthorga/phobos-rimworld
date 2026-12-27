@@ -117,11 +117,13 @@ source opened here confirms. Arithmetic from labelled figures is called arithmet
 
 - **LS23: what water spoils is decided by kind, and a kept mind is a kind.** In the owner's game a person may carry their mind in a neck
   implant (Altered Carbon 2's stack), which the other mod drops as a thing when its holder dies. Keep LS23's table as data, so a kind
-  can be added without touching the rule. Whether such a thing keeps under water is the owner's card `sv-stack-under-water`.
+  can be added without touching the rule. **Water does not spoil it** (the owner's
+  card `sv-stack-under-water`, 27 Dec 2026: "It keeps"; a stack is sealed).
 - **LS29: what a recovered body carries comes home with it.** Carry a body with all it holds, never a bare corpse made afresh, so her
   dead may come home as people where the game allows it.
-- **Not yet known** (SV38): where that mod drops a stack when its holder dies inside a closed room's ledger. To check from the code
-  before this slice is built.
+- **Set her dead down before their bodies are aged** (SV38, read from both mods' code on 27 Dec 2026). A stack stays in the body, and the body in
+  the ledger. But when a body has dried out completely that mod drops the stack at the body's place on a map; in a closed ledger there is
+  none, and the person is lost with no message. An opening room already does it in the safe order; `RoomLedgers.SetAshore` does not.
 
 ### Another faction's boat, by the vehicle rule
 

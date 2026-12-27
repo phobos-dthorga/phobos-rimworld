@@ -3,8 +3,8 @@
 **Status (27 Dec 2026):** every slice with a go is built: `cg-s1` to `cg-s6`, `cg-s8` and `cg-s9` (D'thorga Companion 0.217.0 to
 0.221.0, 0.225.0 and 0.226.0; phobos-modkit 1.335.0, 1.336.0, 1.340.0 and 1.341.0). `cg-s7` (editing values) is a sketch with no
 go. Visual Studio's own list of screen notes (`cg-s6.4`) comes with that add-on's next version. The Linux ways of `cg-s8` follow
-their documentation and have run on no Linux disk. Three cards about what was built wait on the Decisions page: `cg-next-editor`, `cg-small-strength`
-and `cg-may-change-tell`. The three small cards were answered on 27 Dec 2026 ([the answers](#three-more-answers-27-dec-2026)).
+their documentation and have run on no Linux disk. **No card waits.** All six asked about what was built
+were answered on 27 Dec 2026, each as built ([the answers](#six-more-answers-27-dec-2026)).
 Rows CG1 to CG42, list `config/designs/cg.json`. This record is updated by each
 session that builds a piece.
 
@@ -676,15 +676,19 @@ repository: `python -m phobos_modkit design-progress handoff cg-sN --root ../../
    says, any GitHub release its repository's release document asks for, and your claims released. A question for the owner
    becomes a card in `config/decisions.json` with your lean; carry on with what does not depend on it.
 
-## Three more answers (27 Dec 2026)
+## Six more answers (27 Dec 2026)
 
-Asked in phobos-companion on 24 Dec 2026, each answered as the agent leaned [O]. The chosen option first.
+The first three were asked in phobos-companion on 24 Dec 2026, the last three here on 27 Dec. Each was answered as the agent leaned [O], and each
+keeps what is built, so none changes any code. The chosen option first.
 
 | Card | Chosen | Not chosen |
 | --- | --- | --- |
 | `cg-small-files`: which files `cg-s8` keeps small | **Only the big files**: save copies and the indexes | The small ones too, some 50,000 decompiled files |
 | `cg-left-behind`: settings files of mods no longer here | **Only list them**, as built in `cg-s4` | Put one away, on a press and a yes; a group in Clean up |
 | `cg-settings-next-game`: the next game for Settings in play | **None for now** | Project Zomboid; Ostranauts; Kenshi |
+| `cg-next-editor`: which text the AI may write whole next, after the Workshop page | **None for now**: see how it is on the Workshop page first | A mod's picture cards; a changelog entry (needs an editor first) |
+| `cg-small-strength`: how hard `cg-s8` squeezes large files | **The quick way**, as built | The hard way; hard for saves and quick for indexes |
+| `cg-may-change-tell`: does a session say so before changing files a note allows | **Only afterwards**, as the shared rule says | One line before, without waiting; ask first after all |
 
 ## The cards still open
 

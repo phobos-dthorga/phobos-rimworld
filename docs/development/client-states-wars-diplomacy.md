@@ -1369,4 +1369,4 @@ Each slice waits for the owner's word.
 
 **Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): a dependency part beside loyalty, trust ledger entries, a sickness call, and stimulants for levies. That record's cards were answered on 24 Dec 2026; rows here change with the slice that builds them.
 
-**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV48, SV50 and SV67 to SV71: embassy sleeves and stacks as hostages; the spies and puppets among them wait on card `sv-spies`, since DY6 leaves spies for the owner's word.
+**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV48, SV50 and SV67 to SV71: embassy sleeves and stacks as hostages; the spies and puppets among them are open **as sketches only** (the owner's card `sv-spies`, 27 Dec 2026). The rest of DY6 stays left for later.

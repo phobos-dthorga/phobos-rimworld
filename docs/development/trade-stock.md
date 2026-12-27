@@ -424,4 +424,4 @@ The kit's `trade-stock` needs only an adapter per game (kit `docs/trade-stock.md
 loot and trader distributions; Kenshi's, its traders' inventories. The rule (`rules/trade.md`) and the table's shape are already
 game-free.
 
-**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV58 and SV76: whether our merchants stock the other mod's goods (card `sv-their-goods`).
+**Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV58 and SV76: our merchants never stock the other mod's goods (the owner's card `sv-their-goods`, 27 Dec 2026: "No").

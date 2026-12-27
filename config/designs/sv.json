@@ -11,14 +11,18 @@
   {
    "id": "sv-s1",
    "name": "The checks, from a save and the code: what follows the mind and what the body, empty sleeves counted as people, a death inside a closed room, news of a death, the voice synthesizer on a voice link",
-   "state": "sketch",
+   "state": "firm",
    "rows": [
     "SV23",
     "SV24",
     "SV38",
     "SV57",
     "SV60"
-   ]
+   ],
+   "go": {
+    "date": "2026-12-27",
+    "words": "All six picks, each planned (card sv-first-steps)"
+   }
   },
   {
    "id": "sv-s2",
@@ -29,9 +33,6 @@
    ],
    "rows": [
     "SV37"
-   ],
-   "waits": [
-    "what sv-s1 finds in the owner's save"
    ]
   },
   {
@@ -146,11 +147,10 @@
   },
   {
    "id": "sv-s14",
-   "name": "Towns and factions: embassy sleeves, the specialist on call, hostages and ransom, the enemy who comes back, refugees on a shelf, body works, old stacks, insurance, the gazette, their goods at our merchants",
+   "name": "Towns and factions: embassy sleeves, the specialist on call, hostages and ransom, the enemy who comes back, refugees on a shelf, body works, old stacks, insurance and the gazette",
    "state": "sketch",
    "rows": [
-    "SV48-SV56",
-    "SV58"
+    "SV48-SV56"
    ]
   },
   {
