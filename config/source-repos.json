@@ -1,7 +1,7 @@
 {
   "format": 1,
   "description": "Where the public source of each mod this project ties into lives, from phobos-modkit's rimworld-sources. A repository counts as confirmed only when an About.xml in it names the mod's package ID. Read a mod's source here before decompiling it (AGENTS.md). A row's \"notes\" (guide, licence, report, source, note) are written by hand and kept; everything else is the tool's.",
-  "updated": "2026-12-22",
+  "updated": "2026-12-27",
   "mods": {
     "adaptive.storage.framework": {
       "name": "Adaptive Storage Framework",
@@ -462,6 +462,40 @@
       "licence_read": {
         "state": "none",
         "checked": "2026-12-22"
+      }
+    },
+    "hlx.ultratechalteredcarbon": {
+      "name": "Altered Carbon 2: ReSleeved",
+      "package_id": "hlx.ultratechalteredcarbon",
+      "workshop_id": "2196278117",
+      "repository": "",
+      "found": "",
+      "confirmed": "",
+      "pushed": "",
+      "licence": "",
+      "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-10-29",
+      "candidates": [
+        {
+          "repository": "Vanilla-Expanded/VanillaExpandedFramework",
+          "found": "About.xml",
+          "note": "it is oskarpotocki.vanillafactionsexpanded.core's repository"
+        }
+      ],
+      "licence_read": {
+        "state": "terms",
+        "licence": "CC-BY-NC-ND-4.0",
+        "place": "the mod's folder: LICENSE",
+        "words": "CC BY-NC-ND 4.0 Copyright (c) 2023 Helixien me@helixien.com Oskar Potocki: Responsible for many of the textures and emotional support.",
+        "checked": "2026-12-27"
+      },
+      "checked": "2026-12-27",
+      "notes": {
+        "source": "https://github.com/Helixien/AlteredCarbon2-ReSleeved",
+        "report": "https://github.com/Helixien/AlteredCarbon2-ReSleeved/issues",
+        "note": "its About.xml names the mod's package ID; the lookup missed it because the colon in the mod's name empties GitHub's search. The LICENSE file adds terms: patches, translations and add-ons relying on its code are allowed, re-uploading its code or art is not. Not tied into yet (docs/development/altered-carbon-tie-ins.md)"
       }
     },
     "hmv.lunartika": {

@@ -39,8 +39,12 @@ search excerpt on 27 Dec 2026 with the paper itself not opened; **[unverified]**
 - **Their balance is theirs.** No row changes their recipes, prices or range. Every tie is optional and switches itself off, with
   one log line, when a name it looks up has moved.
 - **Their 1.7 support** [C]: the mod ships no 1.7 folder, so the game loads its 1.6 one. It runs in the owner's game; watch it at
-  each update. **Their licence, public source and the author's activity are not yet read**, and must be before any build
-  (`python scripts/source-repos.py`, `python scripts/workshop-research.py report`).
+  each update.
+- **Their licence, source and activity, read on 27 Dec 2026** [C]: CC BY-NC-ND 4.0 with the author's own terms, which **allow patches
+  and add-ons relying on its code, never copies of its code or art**. The source is public,
+  [Helixien/AlteredCarbon2-ReSleeved](https://github.com/Helixien/AlteredCarbon2-ReSleeved), and busy: read it before decompiling. The
+  project is active, so a fault of theirs is theirs to mend ([the row](third-party-sources.md#mods-we-only-plan-to-tie-into)).
+- **A big update of theirs is on its way** [C]: [what it changes for us](#their-next-version). Read it again before any build here.
 
 ## What their code says [C]
 
@@ -322,8 +326,15 @@ All nine cards were answered in D'thorga Companion the day they were asked [O]. 
 
 ## The checks, run on 27 Dec 2026 (`sv-s1`)
 
-Read from the owner's newest save (PG10, 27 Dec 2026) and from both mods' code [C]. **Nobody in that save has been resleeved**: it holds 105
-people with a stack, 26 loose stacks and four sleeves still growing. So what SV23 says is the code's word, not seen in play.
+Read from the owner's saves and from both mods' code [C]. **Nobody in any of the 41 saves has been resleeved or copied, or was needlecasting
+when it was saved** (PG0 of 19 Oct to PG10 of 27 Dec 2026; the colony's days 1,104 to 1,279). So what SV23 says is the code's word,
+**not seen in a save**; [how to see it](#how-to-see-sv23-in-play) is below. PG10 holds 105 people with a stack, 26 loose stacks and four sleeves, **fully
+grown** and waiting in their gestators.
+
+**How the saves were searched**, so it can be done again: a mind's group with a living holder beside an old dead body (which the game
+tidies away in time and the save then writes as `null`, so a `null` counts too), copies, sleeve shock, a needlecast under way, and a
+mind in a body with a grown sleeve's gene. The last found only people of other factions, who are made that way. A made-up save with
+two resleeved people was caught both times.
 
 | Row | Answer | What was found |
 | --- | --- | --- |
@@ -332,6 +343,38 @@ people with a stack, 26 loose stacks and four sleeves still growing. So what SV2
 | **SV38**, a death inside a closed room | **Safe at the death; one way to lose a person later** | An ordinary stack stays in the body, and the game puts the body in the same ledger. But **when a body has dried out completely, their mod drops the stack at the body's place on a map, and in a closed room there is none**: the stack is made, set down nowhere, and the person is gone with no message. One of our paths ages bodies while still off the map: `RoomLedgers.SetAshore`, when a room's host is gone. Opening a room is safe, since it sets things down before it ages them. An archotech stack, or a neck destroyed off the map, is lost the same way |
 | **SV57**, news of a death | **They agree** | Our patch on that method only notes who died, and always clears up after itself, even when theirs stops the thoughts. A death with a stack kept gives no grief on either side; a stack destroyed gives it later through the same method |
 | **SV60**, the voice synthesizer on the air | **It works through social impact alone** | Our radio asks only whether a person can talk at all. Bargaining by radio reads the game's negotiation and trade figures, where Talking counts for no more than 100%: the implant helps a damaged voice there and does nothing for a sound one |
+
+**Who would lose something today** (PG10): three living colonists have a stack, and each has all three of a licence, hours and
+letters. Barrera has the callsign PRR7LAX, 249 hours on the air and 2 correspondences; Camxosño Abanqueiro PRR7AY, 57 hours and 2;
+Phobos Aryn'dythyrn D'thorga PRR7JV, 153 hours, about 100 at the C-17 and 15 correspondences.
+
+**One more from the code** [C, not seen]: while a colonist needlecasts, the far body joins the player's faction and their own body stays
+in the colony, so **our colonist lists count them twice until the cast ends**.
+
+### How to see SV23 in play
+
+Saya Lisitsin's stack is in a stack cache, with 3.7 hours at the Roadrunner and 0.5 on the air still kept under the old body's number,
+and four grown sleeves are waiting. So the test is one operation:
+
+1. **Save under a new name first**, so there is a "before" and a way back.
+2. Open one of the four gestators and let a colonist carry the sleeve to a bed.
+3. Eject Saya's stack from the cache, select it, press **Implant stack** and choose the sleeve. Let a doctor operate.
+4. Save again under another new name. That save answers SV23 for hours: they stay under the old number, and the new body has none.
+
+**Saya has no licence and no letters**, so those two need somebody who has: Barrera, say, on a save that is **not kept**, since taking a
+stack out kills the body. Until SV23 is mended, a real resleeving of any of the three above costs them all of it.
+
+### Their next version
+
+Their public source was changed from 5 November to 24 December 2026; the installed build is of 29 October. Read, not run [C]:
+
+- **SV23 stays**: a mind restored to a sleeve still takes the sleeve's number.
+- **The hook changes**: `ModCompatibilityEntry` moves to a new assembly and namespace, `PawnSnapshot`, and `SetData` takes a second
+  argument, so anything of ours built on today's shape breaks when it ships.
+- **It gains our own split**: separate calls for what belongs to the body (`FetchBodyData`, `SetBodyData`), and a flag for a restoring
+  that must not touch anything outside the person.
+- **Its list of mods is still private**, so joining still needs a by-name lookup, or the author's agreement to add a way in.
+- **So `sv-s2` is best built on our own service first** [A], with a thin tie to their hook made against whichever version is out.
 
 **What each means for the plans:**
 

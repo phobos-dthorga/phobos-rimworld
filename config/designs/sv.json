@@ -22,7 +22,8 @@
    "go": {
     "date": "2026-12-27",
     "words": "All six picks, each planned (card sv-first-steps)"
-   }
+   },
+   "built": [{"commit": "bf5c550de"}]
   },
   {
    "id": "sv-s2",

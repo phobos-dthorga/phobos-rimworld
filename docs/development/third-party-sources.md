@@ -30,12 +30,20 @@ fault goes. Asked for by the owner on 22 Dec 2026. Living: the table is generate
 **The gate fails when one of our mods ties into a mod that is not recorded.** GitHub allows 60 questions an hour, so a long lookup
 may stop part way; it leaves a row saying "not looked up yet" and carries on from there next time.
 
+## Mods we only plan to tie into
+
+Written by hand: the table below lists a mod once one of ours names it.
+
+| Mod | Its source | Licence | How active | Report a fault | Our plans |
+| --- | --- | --- | --- | --- | --- |
+| [Altered Carbon 2: ReSleeved](https://steamcommunity.com/sharedfiles/filedetails/?id=2196278117) by Helixien | [Helixien/AlteredCarbon2-ReSleeved](https://github.com/Helixien/AlteredCarbon2-ReSleeved): C# for 1.5 and 1.6, the 1.6 half being what 1.7 loads | CC-BY-NC-ND-4.0, with added terms (its LICENSE file): **patches, translations and add-ons relying on its code are allowed; its code and art may not be uploaded again** | Active on 27 Dec 2026: Workshop update 29 Oct, source changed 24 Dec, the author's last reply 20 Dec. Source newer than the Workshop build is not in the game yet | [GitHub issues](https://github.com/Helixien/AlteredCarbon2-ReSleeved/issues) (1 open) | [The tie-ins](altered-carbon-tie-ins.md) |
+
 ## The mods, the most used first
 
 <!-- generated: table third-party-sources -->
 Generated from each mod's own files and `config/source-repos.json` by `python scripts/doc-tables.py --write`: change those files, not this table.
 
-71 mods: 33 with public source, 11 with source only in the mod's own folder, 1 with a repository of documents only, 22 with none found, 4 not installed here. The sources were last looked up on 2026-12-22.
+71 mods: 33 with public source, 11 with source only in the mod's own folder, 1 with a repository of documents only, 22 with none found, 4 not installed here. The sources were last looked up on 2026-12-27.
 
 | Mod | Used by | Which of ours | Its source | Licence | Last updated | Report a fault | Guides and notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
