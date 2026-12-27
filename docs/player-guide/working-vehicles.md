@@ -92,10 +92,7 @@ flowchart LR
 
 ## Upgrades
 
-![Upgrades for the working trucks: tanker tanks and hose reel; drill rig bits, mast, power pack, deepchem head, oil well kit and lights; tipper boards and bodies; survey truck arrays, probe, battery and groundwater kit; and the generator set's alternator, reel, battery, fan and heat exchanger](images/truck-upgrades.png)
-
-*In order: the tanker's five (liquid tank to hose reel), the drill rig's seven (diamond core bit to work lights), the tipper's
-three, the survey truck's six (geophone array to groundwater), and the generator set's five.*
+**See them all, with pictures, in [the catalogue](vehicle-upgrades.md).**
 
 - **Fit them in Vehicle Framework's Upgrades tab.** A truck's own upgrades are on the left, its armour kits on the right; a tree too
   tall for the tab scrolls. Each shows on the vehicle's picture.

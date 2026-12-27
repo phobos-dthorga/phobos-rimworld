@@ -100,7 +100,7 @@ For either, it comes down to about 20 m, does the work and climbs back, and take
 
 ### Upgrades and guns
 
-Each with a small research after tiltrotor aircraft.
+Each has research after tiltrotor aircraft ([pictures](vehicle-upgrades.md#v-22-osprey)).
 
 | Upgrade | What it does |
 | --- | --- |

@@ -8,6 +8,8 @@ Framework vehicle, from any mod, that has the part a fitting needs. [Back to the
 - **A fitting goes on a part, and most parts take one.** Which row to look for in the window is in
   [which part takes which fitting](vehicle-workshop.md#which-part-takes-which-fitting).
 - **How to order one, and how the work is done**, is in [the vehicle workshop](vehicle-workshop.md#fittings-tunes-and-grades).
+- **The upgrades of D'thorga Vehicles' own trucks, trailers and aircraft**, and its fittings for the Harrier, Su-25, A-10 and
+  Prowler, are in [vehicle upgrades](vehicle-upgrades.md).
 - **D'thorga Signals and Society adds radios, antennas and jammers** for vehicles, and D'thorga Weather a weather mast. They are not
   here: see [radio](vehicle-workshop.md#radio-with-dthorga-signals-and-society) and [the weather](weather.md#setting-it-up).
 

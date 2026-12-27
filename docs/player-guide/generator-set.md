@@ -35,6 +35,8 @@ electric vehicles need a battery on the grid to charge.
 
 ## Upgrades
 
+**With pictures** in [the catalogue](vehicle-upgrades.md#busbar-generator-set).
+
 | Upgrade | What it does |
 | --- | --- |
 | **Uprated alternator** | 2,650 W |

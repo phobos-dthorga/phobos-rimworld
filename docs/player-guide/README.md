@@ -156,6 +156,7 @@ the same way; each mod's README lists its own.
 | [Buying from traders](trading.md) | D'thorga Framework, with any of our mods | What the world's traders sell of ours, who sells what, and what is never for sale |
 | [Identity](identity.md) | D'thorga Framework; Signals and Society for the licence | Everybody's cards: who they are, their radio licence, who they write to; reading a stranger's |
 | [Working vehicles](working-vehicles.md) | D'thorga Vehicles | The fleet, the buttons the trucks share, and other mods' vehicles |
+| [Vehicle upgrades](vehicle-upgrades.md) | D'thorga Vehicles | Every upgrade of our trucks, trailers and aircraft, with its picture and what it does |
 | [Ore trucks](ore-trucks.md) | D'thorga Vehicles | The survey truck, the drill rig, and the tipper that tips and gathers by itself |
 | [The excavator](excavator.md) | D'thorga Vehicles | The Fossor: digging, quarrying and demolishing marked ground, its tools and how hard the ground is |
 | [The bulk tanker](bulk-tanker.md) | D'thorga Vehicles | Carrying and pumping fluids, and buying and selling them in bulk |

@@ -37,6 +37,8 @@ you set off.
 **Chemfuel lines**: set up, the tent's floor and walls carry hidden pipe for every line its pieces use. **Run a chemfuel line to any
 side** and the range, kettle and heater refill themselves.
 
+**Pictures of the upgrades** are in [the catalogue](vehicle-upgrades.md#billy-field-kitchen).
+
 | Upgrade | What it does |
 | --- | --- |
 | **Second range** | Two cooks at once |

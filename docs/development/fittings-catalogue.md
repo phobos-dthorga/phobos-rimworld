@@ -1,7 +1,8 @@
 # The catalogue of fittings, tunes and upgrades
 
-**Status (27 Dec 2026):** slice fg-s1 is built (phobos-modkit 1.343.0): the Framework's page, [Fittings and tunes](../player-guide/fittings-and-tunes.md),
-77 rows made by one command. The vehicles', radio, farming and chemistry pages, icons in the game and the Workshop grids are designed, not built.
+**Status (28 Dec 2026):** slices fg-s1 and fg-s2 are built (phobos-modkit 1.343.0 and 1.345.0): the Framework's page,
+[Fittings and tunes](../player-guide/fittings-and-tunes.md), and the vehicles' page, [Vehicle upgrades](../player-guide/vehicle-upgrades.md),
+both made by one command. The radio, farming and chemistry pages, icons in the game and the Workshop grids are designed, not built.
 
 The owner chose this on 27 Dec 2026 ("the full catalogue in the guide would be better") over putting every fitting on the Workshop
 pages, which have 7,500 bytes each.
@@ -43,11 +44,24 @@ Labels: **[O]** the owner's word, **[A]** an agent's default, for the owner to r
 | FG2 | **The line is picked, never typed** [A] | Usually a description's second sentence, which says what the thing does; its first says what it is. A long one may stop at a colon or semicolon |
 | FG3 | **Nothing is missed** [A] | A thing in no group, or in two, fails the gate. One left out on purpose is named with the reason |
 | FG4 | **Tie-ins say so** [A] | "(with Biotech)" after a name that needs another mod |
-| FG5 | **Shared upgrades once** [O] | The armour kits on five trucks are one row, naming the trucks. Needs the kit to join rows with the same name, picture and line |
+| FG5 | **Shared upgrades once** [O] | The armour kits on five trucks are one row, naming the trucks: a group with `fits` joins rows with the same name, picture and line (kit 1.345.0) |
 | FG6 | **Building upgrades show their look** [A] | Most have no icon. A picture the building wears while it is fitted (its looks or overlay) stands in, where one exists |
 | FG7 | **Icons in the game's guide** [A] | The in-game table shows words only today, so its picture column is left out. Framework draws the icon from the loaded mod, with no copies shipped |
 | FG8 | **Six-tile Workshop grids** [O] | Drawn by the kit's `workshop-cards`, on the pages with room: Vehicles, Farming, Chemistry. The others get the link |
-| FG9 | **Icons for those with none** [A] | The navigation set, autopilot, night sight, radar and weather radar have none in the game either; each is new art, so it waits for the owner's word |
+| FG9 | **Icons for those with none** [A] | The navigation set, autopilot, night sight, radar and weather radar have none in the game either, nor do the Pegasus 11-61, the R-195, the extra flare dispensers and the A-10's uprated engines; each is new art, so it waits for the owner's word |
+
+## The vehicles' page, as built (28 Dec 2026)
+
+- **181 upgrades and fittings in 104 rows.** The table above counts 144 upgrades, as `effects depth` does; the page also has those a
+  tie-in patches into our trees (the spall liners, the gas vessels, the extra ring guns).
+- **The Fathom's eight are left out** [A]: she is set aside and on no build menu. Taking her line out of `leave` in
+  `config/doc-tables.json` makes the check ask for a group for her.
+- **The body plates' line stops at its comma** [A]: the rest differs on each truck (tank, deck or tipping body), which would make three rows.
+- **The lagged tank keeps three rows** [A]: fuel, paste and water each gain something different from it.
+- **Fourteen rows have no picture**: eight extra guns, the third shower and the wash-up basin show another mod's picture in the game, and
+  four aircraft fittings have no icon there either (FG9).
+- **The deepchem head shows its first sentence** [A]: the second still gives the rate it had before 9 Nov 2026. Pick it once the
+  description is put right.
 
 ## Checked against the other designs
 
@@ -59,7 +73,7 @@ Labels: **[O]** the owner's word, **[A]** an agent's default, for the owner to r
 
 ## What stays as it was
 
-- **`truck-upgrades.png`** stays until the vehicles' page replaces it (fg-s2). `fittings-and-tunes.png` is gone.
+- **`truck-upgrades.png` and `fittings-and-tunes.png` are gone**: the two pages replaced them.
 - **`vehicle-parts-and-kits.png`** stays: it shows items made at the bench, not fittings, so no catalogue page covers it.
 - **The workshop chapter's own tables stay** [A]: they hold what no Def says (which row to look for, 750 W while a block heater heats, links onward).
 

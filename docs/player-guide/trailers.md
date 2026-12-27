@@ -71,6 +71,8 @@ With the **electric pump** fitted, it runs off:
 
 ### Upgrades
 
+**With pictures** in [the catalogue](vehicle-upgrades.md#trailers).
+
 | Upgrade | What it does |
 | --- | --- |
 | **Electric pump** | Pumps out with power (above) |

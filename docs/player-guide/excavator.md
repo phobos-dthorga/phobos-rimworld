@@ -82,6 +82,8 @@ it never lifts towards you.
 
 ## Upgrades
 
+**With pictures** in [the catalogue](vehicle-upgrades.md#fossor-excavator).
+
 | Upgrade | What it does |
 | --- | --- |
 | **Grade control** | The bucket digs true without the driver's skill: the driver's pace counts as a skilled operator's |

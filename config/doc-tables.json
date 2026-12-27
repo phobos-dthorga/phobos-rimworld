@@ -945,6 +945,249 @@
       }
     },
     {
+      "doc": "docs/player-guide/vehicle-upgrades.md",
+      "kind": "catalogue",
+      "name": "vehicle-upgrades",
+      "options": {
+        "game": "rimworld",
+        "folders": [
+          "mods/PhobosFramework",
+          "mods/PhobosVehicles"
+        ],
+        "from": [
+          "mods/PhobosVehicles"
+        ],
+        "with": [
+          "*"
+        ],
+        "types": [
+          "UpgradeNode",
+          "PhobosVehicleFittingDef"
+        ],
+        "heading": "Upgrade",
+        "sentence": 2,
+        "lines": {
+          "Phobos_Tanker_UpgradeTree.HighVolumeLiquidTank": 1,
+          "Phobos_Tanker_UpgradeTree.TwoCompartments": 1,
+          "Phobos_DrillRig_UpgradeTree.DeepchemHead": 1,
+          "Phobos_FieldKitchen_UpgradeTree.PhobosBillySecondRange": 1,
+          "Phobos_FieldKitchen_UpgradeTree.PhobosBillyDiningAnnex": 1,
+          "Phobos_FieldKitchen_UpgradeTree.PhobosBillyPasteKitchen": 1,
+          "Phobos_FieldKitchen_UpgradeTree.PhobosBillyBiggerTank": 1,
+          "Phobos_FlatbedTrailer_UpgradeTree.PhobosTrailerHighSides": 1,
+          "Phobos_Osprey_UpgradeTree.SecondHook": 1,
+          "Phobos_Osprey_UpgradeTree.ArmourKit": 1,
+          "Phobos_Osprey_UpgradeTree.RampGun762": 1,
+          "Phobos_Osprey_UpgradeTree.RampGun50": 1,
+          "Phobos_Osprey_UpgradeTree.BellyGun": 1,
+          "Phobos_*_UpgradeTree.PhobosTrailerElectricPump": 1,
+          "Phobos_*_UpgradeTree.PhobosEngineGuards": 1,
+          "Phobos_*_UpgradeTree.PhobosArmouredCab": 1,
+          "Phobos_*_UpgradeTree.PhobosHeavyCabPlates": 1,
+          "Phobos_*_UpgradeTree.PhobosGunRing": 1,
+          "Phobos_*_UpgradeTree.PhobosRingGun762": 1,
+          "Phobos_*_UpgradeTree.PhobosAmmoLocker": 1,
+          "Phobos_Tanker_UpgradeTree.ElectricPump": "1 from :",
+          "Phobos_Tanker_UpgradeTree.ReverseOsmosisKit": "1 from :",
+          "Phobos_GeneratorSet_UpgradeTree.BiggerAlternator": "1 from :",
+          "Phobos_FieldKitchen_UpgradeTree.PhobosBillyBigKettle": "1 from :",
+          "Phobos_FieldKitchen_UpgradeTree.PhobosBillyInsulatedTent": "1 from :",
+          "Phobos_FieldKitchen_UpgradeTree.PhobosBillyBiggerPasteTank": "1 from :",
+          "Phobos_WaterBowser_UpgradeTree.PhobosBowserReverseOsmosis": "1 from :",
+          "Phobos_GeneratorSet_UpgradeTree.GroundJammer": "2 from :",
+          "Phobos_GeneratorSet_UpgradeTree.HeavyFan": "2 from ;",
+          "Phobos_*_UpgradeTree.PhobosSuppressionCrew": "2 to ;",
+          "Phobos_C27J_UpgradeTree.FireTank": "2 to ;",
+          "Phobos_*_UpgradeTree.PhobosBodyPlates": "1 to ,",
+          "PhobosFitting_WarthogUpratedTF34": 3
+        },
+        "notes": {
+          "Phobos_Tanker_UpgradeTree.ReverseOsmosisKit": "with Dubs Bad Hygiene",
+          "Phobos_SurveyTruck_UpgradeTree.Hydrogeology": "with Dubs Bad Hygiene",
+          "Phobos_FieldKitchen_UpgradeTree.PhobosBillyWashUp": "with Dubs Bad Hygiene",
+          "Phobos_FieldKitchen_UpgradeTree.PhobosBillyBiggerTank": "with Dubs Bad Hygiene",
+          "Phobos_WaterBowser_UpgradeTree.PhobosBowserReverseOsmosis": "with Dubs Bad Hygiene",
+          "Phobos_FieldKitchen_UpgradeTree.PhobosBillyPasteKitchen": "with Vanilla Nutrient Paste Expanded",
+          "Phobos_FieldKitchen_UpgradeTree.PhobosBillyBiggerPasteTank": "with Vanilla Nutrient Paste Expanded",
+          "Phobos_Tanker_UpgradeTree.PressureVessel": "with Vanilla Gravship Expanded or Combat Extended",
+          "Phobos_Tanker_UpgradeTree.LightPressureVessel": "with Vanilla Gravship Expanded or Combat Extended",
+          "Phobos_Tanker_UpgradeTree.HeavyWallVessel": "with Vanilla Gravship Expanded or Combat Extended",
+          "Phobos_DrillRig_UpgradeTree.DeepchemHead": "with Vanilla Chemfuel Expanded",
+          "Phobos_DrillRig_UpgradeTree.WellDrillingKit": "with Rimefeller",
+          "Phobos_*_UpgradeTree.PhobosSpallLiner": "with Combat Extended",
+          "Phobos_*_UpgradeTree.PhobosMountFw*": "with Frontline Workshop and Combat Extended",
+          "Phobos_*_UpgradeTree.PhobosMountMaxxPro*": "with GTek's MaxxPro",
+          "PhobosFitting_HarrierPegasus1161": "on the AV-8B Harrier",
+          "PhobosFitting_Frogfoot*": "on the Su-25",
+          "PhobosFitting_WarthogUpratedTF34": "on the A-10",
+          "PhobosFitting_ProwlerIcap*": "on the EA-6B Prowler"
+        },
+        "leave": {
+          "Phobos_SeabedCrawler_UpgradeTree.*": "the Fathom is set aside and on no build menu (the submarines chapter says so)"
+        },
+        "holders": {
+          "Phobos_SurveyTruck_UpgradeTree.*": "Phobos_SurveyTruck",
+          "Phobos_DrillRig_UpgradeTree.*": "Phobos_DrillRig",
+          "Phobos_Tipper_UpgradeTree.*": "Phobos_Tipper",
+          "Phobos_Tanker_UpgradeTree.*": "Phobos_Tanker",
+          "Phobos_GeneratorSet_UpgradeTree.*": "Phobos_GeneratorSet",
+          "Phobos_FlatbedTrailer_UpgradeTree.*": "Phobos_FlatbedTrailer",
+          "Phobos_WaterBowser_UpgradeTree.*": "Phobos_WaterBowser",
+          "Phobos_FuelBowser_UpgradeTree.*": "Phobos_FuelBowser",
+          "Phobos_PasteBowser_UpgradeTree.*": "Phobos_PasteBowser",
+          "Phobos_ShowerTrailer_UpgradeTree.*": "Phobos_ShowerTrailer"
+        },
+        "groups": [
+          {
+            "title": "Datum survey truck",
+            "things": [
+              "Phobos_SurveyTruck_UpgradeTree.GeophoneArray",
+              "Phobos_SurveyTruck_UpgradeTree.RadiometricProbe",
+              "Phobos_SurveyTruck_UpgradeTree.LongRangeArray",
+              "Phobos_SurveyTruck_UpgradeTree.PoweredArray",
+              "Phobos_SurveyTruck_UpgradeTree.SurveyBattery",
+              "Phobos_SurveyTruck_UpgradeTree.WorkLights",
+              "Phobos_SurveyTruck_UpgradeTree.Hydrogeology"
+            ]
+          },
+          {
+            "title": "Kelly drill rig",
+            "things": [
+              "Phobos_DrillRig_UpgradeTree.DiamondBit",
+              "Phobos_DrillRig_UpgradeTree.RcHammer",
+              "Phobos_DrillRig_UpgradeTree.TallMast",
+              "Phobos_DrillRig_UpgradeTree.ElectricPowerPack",
+              "Phobos_DrillRig_UpgradeTree.WorkLights",
+              "Phobos_DrillRig_UpgradeTree.DeepchemHead",
+              "Phobos_DrillRig_UpgradeTree.WellDrillingKit"
+            ]
+          },
+          {
+            "title": "Talus tipper truck",
+            "things": [
+              "Phobos_Tipper_UpgradeTree.HighSides",
+              "Phobos_Tipper_UpgradeTree.RockBody",
+              "Phobos_Tipper_UpgradeTree.BulkBody",
+              "Phobos_Tipper_UpgradeTree.PhobosLoadingGrab"
+            ]
+          },
+          {
+            "title": "Ullage bulk tanker",
+            "words": "**One tank or vessel at a time.**",
+            "things": [
+              "Phobos_Tanker_UpgradeTree.LiquidTank",
+              "Phobos_Tanker_UpgradeTree.InsulatedLiquidTank",
+              "Phobos_Tanker_UpgradeTree.HighVolumeLiquidTank",
+              "Phobos_Tanker_UpgradeTree.PressureVessel",
+              "Phobos_Tanker_UpgradeTree.LightPressureVessel",
+              "Phobos_Tanker_UpgradeTree.HeavyWallVessel",
+              "Phobos_Tanker_UpgradeTree.TwoCompartments",
+              "Phobos_Tanker_UpgradeTree.ThreeCompartments",
+              "Phobos_Tanker_UpgradeTree.HoseReel",
+              "Phobos_Tanker_UpgradeTree.ElectricPump",
+              "Phobos_Tanker_UpgradeTree.ReverseOsmosisKit"
+            ]
+          },
+          {
+            "title": "Busbar generator set",
+            "things": [
+              "Phobos_GeneratorSet_UpgradeTree.BiggerAlternator",
+              "Phobos_GeneratorSet_UpgradeTree.PhobosExhaustTurboGenerator",
+              "Phobos_GeneratorSet_UpgradeTree.BatteryBuffer",
+              "Phobos_GeneratorSet_UpgradeTree.CableReel",
+              "Phobos_GeneratorSet_UpgradeTree.HeavyFan",
+              "Phobos_GeneratorSet_UpgradeTree.HeatRecovery",
+              "Phobos_GeneratorSet_UpgradeTree.PhobosServiceLead",
+              "Phobos_GeneratorSet_UpgradeTree.GroundJammer"
+            ]
+          },
+          {
+            "title": "Armour and smoke for the trucks",
+            "fits": "Goes on",
+            "words": "**A plate stops ordinary rifle bullets where it is bolted on.** Weights and what each needs first are in [truck armour](truck-armour.md#kits).",
+            "things": [
+              "Phobos_*_UpgradeTree.PhobosEngineGuards",
+              "Phobos_*_UpgradeTree.PhobosRunFlatTyres",
+              "Phobos_*_UpgradeTree.PhobosEmpHardening",
+              "Phobos_*_UpgradeTree.PhobosArmouredCab",
+              "Phobos_*_UpgradeTree.PhobosHeavyCabPlates",
+              "Phobos_*_UpgradeTree.PhobosRamBar",
+              "Phobos_*_UpgradeTree.PhobosBodyPlates",
+              "Phobos_SurveyTruck_UpgradeTree.PhobosSpallLiner",
+              "Phobos_DrillRig_UpgradeTree.PhobosSpallLiner",
+              "Phobos_Tipper_UpgradeTree.PhobosSpallLiner",
+              "Phobos_Tanker_UpgradeTree.PhobosSpallLiner",
+              "Phobos_GeneratorSet_UpgradeTree.PhobosSpallLiner",
+              "Phobos_*_UpgradeTree.PhobosSuppressionEngine",
+              "Phobos_*_UpgradeTree.PhobosSuppressionCrew",
+              "Phobos_*_UpgradeTree.PhobosSmokeDischargers"
+            ]
+          },
+          {
+            "title": "Guns for the trucks",
+            "fits": "Goes on",
+            "words": "**The gun ring goes on first, and holds one gun**, ours, another mod's or the remote weapon station. More in [truck armour](truck-armour.md#gun-ring).",
+            "things": [
+              "Phobos_*_UpgradeTree.PhobosGunRing",
+              "Phobos_*_UpgradeTree.PhobosGunShield",
+              "Phobos_*_UpgradeTree.PhobosRingGun762",
+              "Phobos_*_UpgradeTree.PhobosRingGun50",
+              "Phobos_*_UpgradeTree.PhobosRingGun40",
+              "Phobos_*_UpgradeTree.PhobosMountFw*",
+              "Phobos_*_UpgradeTree.PhobosMountMaxxPro*",
+              "Phobos_*_UpgradeTree.PhobosRemoteWeaponStation",
+              "Phobos_*_UpgradeTree.PhobosAmmoLocker"
+            ]
+          },
+          {
+            "title": "Fossor excavator",
+            "things": [
+              "Phobos_Fossor_UpgradeTree.*"
+            ]
+          },
+          {
+            "title": "Trailers",
+            "fits": "Goes on",
+            "things": [
+              "Phobos_FlatbedTrailer_UpgradeTree.PhobosTrailerHighSides",
+              "Phobos_*_UpgradeTree.PhobosTrailerElectricPump",
+              "Phobos_*_UpgradeTree.PhobosBowserSecondHose",
+              "Phobos_*_UpgradeTree.PhobosBowserLagging",
+              "Phobos_WaterBowser_UpgradeTree.PhobosBowserReverseOsmosis",
+              "Phobos_ShowerTrailer_UpgradeTree.PhobosShowerThirdShower"
+            ]
+          },
+          {
+            "title": "Billy field kitchen",
+            "things": [
+              "Phobos_FieldKitchen_UpgradeTree.*"
+            ]
+          },
+          {
+            "title": "V-22 Osprey",
+            "things": [
+              "Phobos_Osprey_UpgradeTree.*"
+            ]
+          },
+          {
+            "title": "C-27J Spartan",
+            "words": "**One hold kit at a time**: the stretchers, the fire-fighting tank or the gun kit.",
+            "things": [
+              "Phobos_C27J_UpgradeTree.*"
+            ]
+          },
+          {
+            "title": "Fittings for other mods' aircraft",
+            "heading": "Fitting",
+            "words": "Each shows with that aircraft's mod, in the fittings window of [the vehicle workshop](vehicle-workshop.md#fittings-tunes-and-grades).",
+            "things": [
+              "PhobosFitting_*"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "doc": "docs/player-guide/factory.md",
       "kind": "fact-cells",
       "name": "factory-other-mods-bills",
@@ -1109,6 +1352,24 @@
           }
         },
         "cells": {
+          "Engine and crew fire suppression": {
+            "Weight": {
+              "things": [
+                "Phobos_SurveyTruck_UpgradeTree.PhobosSuppressionEngine",
+                "Phobos_SurveyTruck_UpgradeTree.PhobosSuppressionCrew",
+                "Phobos_DrillRig_UpgradeTree.PhobosSuppressionEngine",
+                "Phobos_DrillRig_UpgradeTree.PhobosSuppressionCrew",
+                "Phobos_Tipper_UpgradeTree.PhobosSuppressionEngine",
+                "Phobos_Tipper_UpgradeTree.PhobosSuppressionCrew",
+                "Phobos_Tanker_UpgradeTree.PhobosSuppressionEngine",
+                "Phobos_Tanker_UpgradeTree.PhobosSuppressionCrew",
+                "Phobos_GeneratorSet_UpgradeTree.PhobosSuppressionEngine",
+                "Phobos_GeneratorSet_UpgradeTree.PhobosSuppressionCrew"
+              ],
+              "fact": "field:upgrades/li/vehicleStats/li[def='Phobos_KitKilograms']/value|kg",
+              "format": "{} each"
+            }
+          },
           "Heavy cab plates": {
             "Weight": {
               "things": [

@@ -27,6 +27,8 @@ storage, or gathers loose things by itself.** Part of D'thorga Vehicles. [Back t
 **A first find takes about 7 hours**, ten times quicker than the game's scanner. Each later find on the same map takes longer than the
 last (one and a half times, up to eight times).
 
+**Pictures of the upgrades** are in [the catalogue](vehicle-upgrades.md#datum-survey-truck).
+
 | Upgrade | What it does |
 | --- | --- |
 | **Geophone array** (steel) or **radiometric probe** (40 uranium), not both | The array finds heavy deposits, steel above all, more often; the probe finds uranium far more often. Both survey a little faster |
@@ -71,6 +73,8 @@ last (one and a half times, up to eight times).
 3. **With a driver aboard and stopped, press Tip.** The whole cargo lands in the outlined half-circle behind it, spare parts
    included. A storage building of yours inside the half-circle takes what its settings allow, nearest cell first; when it is full,
    the rest of those things stay aboard.
+
+**Pictures of the upgrades** are in [the catalogue](vehicle-upgrades.md#talus-tipper-truck).
 
 | Upgrade | What it does |
 | --- | --- |

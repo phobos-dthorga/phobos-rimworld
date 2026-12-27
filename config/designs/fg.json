@@ -29,9 +29,10 @@
         "docs/player-guide/"
       ],
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-28", "words": "Pressing this button is the owner's go"},
       "after": ["fg-s1"],
-      "rows": ["FG5"]
+      "rows": ["FG5"],
+      "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.345.0"}]
     },
     {
       "id": "fg-s3",

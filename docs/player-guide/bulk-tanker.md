@@ -19,7 +19,7 @@ in bulk at settlements.** Part of D'thorga Vehicles. [Back to working vehicles](
 
 1. **Research bulk tanker** (after Electricity) and build it.
 2. **Fit a tank**: a general, insulated or high-volume liquid tank, or a **pressure vessel** with Vanilla Gravship Expanded or Combat Extended. One at a
-   time. The compartments need a liquid tank; the electric pump and second hose reel need any tank.
+   time. The compartments need a liquid tank; the electric pump and second hose reel need any tank. Pictures of them all are in [the catalogue](vehicle-upgrades.md#ullage-bulk-tanker).
 3. **Choose contents.**
 4. **Park it on or beside** the pipes, stacks or vehicle you want, with someone aboard and the engine running, and press **Set up**.
 5. Press **Load** or **Unload**. The inspect pane says what the pump is waiting for. **Hold** stops the pump.
