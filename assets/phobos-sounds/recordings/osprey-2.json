@@ -1,0 +1,643 @@
+{
+ "set": "osprey-2",
+ "about": "More real recordings of the V-22 Osprey, for the second aircraft sound training (docs/development/sound-lora-pilot.md, 'What comes next'; owner's answer to card sl-next, 23 Dec 2026). Every source is a DVIDS video marked PUBLIC DOMAIN on its page. Credit each by name, and say that the appearance of US Department of Defense visual information does not imply or constitute DoD endorsement. Cuts are the agent's, from spectrograms and frames; nothing here is picked.",
+ "licence": "Public domain (US federal government work), per each DVIDS page; DVIDS asks for credit and the no-endorsement line",
+ "comb": {
+  "hz": 20.55,
+  "tolerance_hz": 1.2,
+  "harmonics": 6,
+  "what": "rotor comb (the proprotors' blade passes)",
+  "source": "measured 19 Nov 2026 on DVIDS recordings (sound-generation.md, Real recordings): 411 rpm, three blades; the tolerance covers a passing aircraft (Doppler) and running on the ground"
+ },
+ "sources": {
+  "1011671": {
+   "page": "https://www.dvidshub.net/video/1011671",
+   "title": "LCF-24: MV-22B Osprey DLQ aboard Fort Lauderdale (B-Roll)",
+   "credit": "Sgt. Daniel Childs, 24th Marine Expeditionary Unit",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/2606/DOD_111787296/DOD_111787296.mp4",
+   "sha256": "da67bfde54ef5c4b8d961f9a624f3437b4c4a7eb634d1ca3566aab0480bd464b",
+   "seen": "repeated landings, hovers and take-offs on a ship; from 712 s on deck with rotors turning"
+  },
+  "403034": {
+   "page": "https://www.dvidshub.net/video/403034",
+   "title": "MV-22 Osprey Drop Off",
+   "credit": "Lance Cpl. Joshua Chacon, Marine Corps Installations Pacific",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/1505/DOD_102425183/DOD_102425183-1024x576-1769k.mp4",
+   "sha256": "5ea115e12795d0f9f3a4a7287adf5ebb2400cbe43884b167f0eaba0cac3ae257",
+   "seen": "landings and take-offs in dust; clipped from 244 s; people and talk between"
+  },
+  "618054": {
+   "page": "https://www.dvidshub.net/video/618054",
+   "title": "Osprey B-Roll",
+   "credit": "Petty Officer 2nd Class Kirk Putnam, Carrier Strike Group Two (CSG-2)",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/1808/DOD_105905772/DOD_105905772-1024x576-1769k.mp4",
+   "sha256": "348c9ca10667f97d81b2afb2815c1025d1accfb0459b84e9e81e6e7801f6b607",
+   "seen": "landings, deck idles and take-offs on a carrier, natural sound"
+  },
+  "645606": {
+   "page": "https://www.dvidshub.net/video/645606",
+   "title": "RSTAC Osprey Takeoff",
+   "credit": "Lance Cpl. Corey Mathews, Marine Corps Air Ground Combat Center",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/1812/DOD_106269372/DOD_106269372-1024x576-1769k.mp4",
+   "sha256": "aafb2baa3f81eb347a2a81be5da4f0c6d1cac6ac50620dd74af14c2ffe8a511f",
+   "seen": "silent: no sound at all"
+  },
+  "736106": {
+   "page": "https://www.dvidshub.net/video/736106",
+   "title": "CV-22 Osprey Take Offs at Emerald Warrior 20-1",
+   "credit": "Airman 1st Class Hannah Strobel, Air Force Special Operations Command",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/2001/DOD_107614181/DOD_107614181-1024x576-1769k.mp4",
+   "sha256": "26c33fcd023a58e7dd2d50d3ec9cf787e51db6cfea1a9ee805ade9e107642097",
+   "seen": "two landing in snow, refuelling at low idle, take-off (clipped)"
+  },
+  "774886": {
+   "page": "https://www.dvidshub.net/video/774886",
+   "title": "First Navy Osprey Landing, Take-off, Refueling on Aircraft Carrier",
+   "credit": "Petty Officer 3rd Class Christian Huntington, USS Carl Vinson",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/2012/DOD_108086180/DOD_108086180-1024x576-1769k.mp4",
+   "sha256": "c9514b36664813ae27d19574bada7111c7b966160b273a60dbdf86bace232d64",
+   "seen": "an edited news piece with captions; its sound may be a music bed: not used"
+  },
+  "780144": {
+   "page": "https://www.dvidshub.net/video/780144",
+   "title": "CV-22 Osprey Hoist Training B-Roll Package",
+   "credit": "Petty Officer 2nd Class Bryan Mai, AFN Misawa",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/2101/DOD_108135810/DOD_108135810-1024x576-1769k.mp4",
+   "sha256": "395c0b4e659ef0e7ea0333a1915a833e099c18f7ada451ccd88365d4b477a0e8",
+   "seen": "nearly silent: not used"
+  },
+  "846222": {
+   "page": "https://www.dvidshub.net/video/846222",
+   "title": "U.S. Marine Corps MV-22B Osprey Cockpit Footage",
+   "credit": "Lance Cpl. Christian Cortez, 2nd Marine Aircraft Wing",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/2206/DOD_109040293/DOD_109040293.mp4",
+   "sha256": "abe92fd09b960fc8c8bfd0084f08579329a69fd56f30bdaf7ae8276a709410e1",
+   "seen": "cockpit, then the proprotor through a window, in cruise"
+  },
+  "874817": {
+   "page": "https://www.dvidshub.net/video/874817",
+   "title": "B-Roll: Marine Medium Tiltrotor Squadron 163 Loads MV-22B Ospreys",
+   "credit": "Cpl. Levi Voss, 3rd Marine Aircraft Wing",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/2302/DOD_109480949/DOD_109480949.mp4",
+   "sha256": "6f001ee6965b415bd0809f772e094218761c840b43ff226ecebebc8e51ee2aa5",
+   "seen": "loading onto a ship; no rotor beat: not used"
+  },
+  "884125": {
+   "page": "https://www.dvidshub.net/video/884125",
+   "title": "U.S. Marines fly MV-22B Ospreys to New York (B-Roll)",
+   "credit": "Cpl. Caleb Stelter, 2nd Marine Aircraft Wing",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/2305/DOD_109652371/DOD_109652371.mp4",
+   "sha256": "dd8d0afe3d8855163e1e4806929f9805aa6b9ec2e5bb77310a89ccac67954e98",
+   "seen": "maintenance, then flights, partly from inside"
+  },
+  "900861": {
+   "page": "https://www.dvidshub.net/video/900861",
+   "title": "MV-22B Osprey helicopter takes flight",
+   "credit": "Lance Cpl. Emily Hazelbaker, Marine Aviation Weapons and Tactics Squadron-1",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/2310/DOD_109946569/DOD_109946569.mp4",
+   "sha256": "bdf0c0d5c69cfa96ace5f9c19938c9ceed138dea5683e4a2fc1ae5fda1b1ba31",
+   "seen": "mostly inside, ramp open"
+  },
+  "903486": {
+   "page": "https://www.dvidshub.net/video/903486",
+   "title": "MV-22B Ospreys Landing on USS New York",
+   "credit": "Cpl. Eric Ramirez, II Marine Expeditionary Force",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/2311/DOD_109985637/DOD_109985637.mp4",
+   "sha256": "bb302077f1a288dea8ccff11d77d0200d22dff196062b4f008f583e1b59b73f0",
+   "seen": "landing on a ship"
+  },
+  "945551": {
+   "page": "https://www.dvidshub.net/video/945551",
+   "title": "MV-22 Osprey lands on flight deck of USS Wasp (LHD 1)",
+   "credit": "Petty Officer 3rd Class Keresea Illenye, USS WASP (LHD 1)",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/2412/DOD_110714622/DOD_110714622.mp4",
+   "sha256": "c6e50f43ddee8dd44ac6bcd3bbd48fdaaa1473b97be698a02c0bd3e5f23b7e95",
+   "seen": "landing on a ship"
+  }
+ },
+ "cuts": [
+  {
+   "role": "osprey-landing",
+   "source": "1011671",
+   "start": 304,
+   "seconds": 8,
+   "loop": false,
+   "note": "approaching the ship"
+  },
+  {
+   "role": "osprey-landing",
+   "source": "1011671",
+   "start": 404,
+   "seconds": 8,
+   "loop": false,
+   "note": "approaching the ship"
+  },
+  {
+   "role": "osprey-landing",
+   "source": "1011671",
+   "start": 412,
+   "seconds": 8,
+   "loop": false,
+   "note": "approaching the ship"
+  },
+  {
+   "role": "osprey-landing",
+   "source": "1011671",
+   "start": 520,
+   "seconds": 8,
+   "loop": false,
+   "note": "approaching the ship"
+  },
+  {
+   "role": "osprey-landing",
+   "source": "1011671",
+   "start": 568,
+   "seconds": 8,
+   "loop": false,
+   "note": "approaching the ship"
+  },
+  {
+   "role": "osprey-landing",
+   "source": "1011671",
+   "start": 652,
+   "seconds": 8,
+   "loop": false,
+   "note": "approaching the ship"
+  },
+  {
+   "role": "osprey-labour",
+   "source": "1011671",
+   "start": 312,
+   "seconds": 8,
+   "loop": true,
+   "note": "hovering over the deck"
+  },
+  {
+   "role": "osprey-labour",
+   "source": "1011671",
+   "start": 420,
+   "seconds": 8,
+   "loop": true,
+   "note": "hovering over the deck"
+  },
+  {
+   "role": "osprey-labour",
+   "source": "1011671",
+   "start": 536,
+   "seconds": 8,
+   "loop": true,
+   "note": "hovering over the deck"
+  },
+  {
+   "role": "osprey-labour",
+   "source": "1011671",
+   "start": 544,
+   "seconds": 8,
+   "loop": true,
+   "note": "hovering over the deck"
+  },
+  {
+   "role": "osprey-labour",
+   "source": "1011671",
+   "start": 584,
+   "seconds": 8,
+   "loop": true,
+   "note": "hovering over the deck"
+  },
+  {
+   "role": "osprey-labour",
+   "source": "1011671",
+   "start": 592,
+   "seconds": 8,
+   "loop": true,
+   "note": "hovering over the deck"
+  },
+  {
+   "role": "osprey-labour",
+   "source": "1011671",
+   "start": 612,
+   "seconds": 8,
+   "loop": true,
+   "note": "hovering over the deck"
+  },
+  {
+   "role": "osprey-labour",
+   "source": "1011671",
+   "start": 620,
+   "seconds": 8,
+   "loop": true,
+   "note": "hovering over the deck"
+  },
+  {
+   "role": "osprey-labour",
+   "source": "1011671",
+   "start": 668,
+   "seconds": 8,
+   "loop": true,
+   "note": "hovering over the deck"
+  },
+  {
+   "role": "osprey-labour",
+   "source": "1011671",
+   "start": 684,
+   "seconds": 8,
+   "loop": true,
+   "note": "hovering over the deck"
+  },
+  {
+   "role": "osprey-labour",
+   "source": "1011671",
+   "start": 692,
+   "seconds": 8,
+   "loop": true,
+   "note": "hovering over the deck"
+  },
+  {
+   "role": "osprey-labour",
+   "source": "1011671",
+   "start": 700,
+   "seconds": 8,
+   "loop": true,
+   "note": "hovering over the deck"
+  },
+  {
+   "role": "osprey-idle",
+   "source": "1011671",
+   "start": 716,
+   "seconds": 8,
+   "loop": true,
+   "note": "on deck, rotors turning"
+  },
+  {
+   "role": "osprey-idle",
+   "source": "1011671",
+   "start": 724,
+   "seconds": 8,
+   "loop": true,
+   "note": "on deck, rotors turning"
+  },
+  {
+   "role": "osprey-idle",
+   "source": "1011671",
+   "start": 732,
+   "seconds": 8,
+   "loop": true,
+   "note": "on deck, rotors turning"
+  },
+  {
+   "role": "osprey-idle",
+   "source": "1011671",
+   "start": 740,
+   "seconds": 8,
+   "loop": true,
+   "note": "on deck, rotors turning"
+  },
+  {
+   "role": "osprey-labour",
+   "source": "403034",
+   "start": 100,
+   "seconds": 8,
+   "loop": true,
+   "note": "landing in dust, close by"
+  },
+  {
+   "role": "osprey-labour",
+   "source": "403034",
+   "start": 108,
+   "seconds": 8,
+   "loop": true,
+   "note": "landing in dust, close by"
+  },
+  {
+   "role": "osprey-labour",
+   "source": "403034",
+   "start": 116,
+   "seconds": 8,
+   "loop": true,
+   "note": "landing in dust, close by"
+  },
+  {
+   "role": "osprey-idle",
+   "source": "403034",
+   "start": 124,
+   "seconds": 8,
+   "loop": true,
+   "note": "just landed, rotors turning"
+  },
+  {
+   "role": "osprey-landing",
+   "source": "618054",
+   "start": 44,
+   "seconds": 8,
+   "loop": false,
+   "note": "approaching a carrier, seen from its island"
+  },
+  {
+   "role": "osprey-landing",
+   "source": "618054",
+   "start": 52,
+   "seconds": 8,
+   "loop": false,
+   "note": "approaching a carrier, seen from its island"
+  },
+  {
+   "role": "osprey-landing",
+   "source": "618054",
+   "start": 104,
+   "seconds": 8,
+   "loop": false,
+   "note": "approaching a carrier, seen from its island"
+  },
+  {
+   "role": "osprey-landing",
+   "source": "618054",
+   "start": 288,
+   "seconds": 8,
+   "loop": false,
+   "note": "approaching a carrier, seen from its island"
+  },
+  {
+   "role": "osprey-landing",
+   "source": "618054",
+   "start": 296,
+   "seconds": 8,
+   "loop": false,
+   "note": "approaching a carrier, seen from its island"
+  },
+  {
+   "role": "osprey-idle",
+   "source": "618054",
+   "start": 76,
+   "seconds": 8,
+   "loop": true,
+   "note": "on a carrier deck, rotors turning"
+  },
+  {
+   "role": "osprey-idle",
+   "source": "618054",
+   "start": 84,
+   "seconds": 8,
+   "loop": true,
+   "note": "on a carrier deck, rotors turning"
+  },
+  {
+   "role": "osprey-idle",
+   "source": "618054",
+   "start": 164,
+   "seconds": 8,
+   "loop": true,
+   "note": "on a carrier deck, rotors turning"
+  },
+  {
+   "role": "osprey-idle",
+   "source": "618054",
+   "start": 172,
+   "seconds": 8,
+   "loop": true,
+   "note": "on a carrier deck, rotors turning"
+  },
+  {
+   "role": "osprey-idle",
+   "source": "618054",
+   "start": 180,
+   "seconds": 8,
+   "loop": true,
+   "note": "on a carrier deck, rotors turning"
+  },
+  {
+   "role": "osprey-idle",
+   "source": "618054",
+   "start": 188,
+   "seconds": 8,
+   "loop": true,
+   "note": "on a carrier deck, rotors turning"
+  },
+  {
+   "role": "osprey-idle",
+   "source": "618054",
+   "start": 220,
+   "seconds": 8,
+   "loop": true,
+   "note": "on a carrier deck, rotors turning"
+  },
+  {
+   "role": "osprey-idle",
+   "source": "618054",
+   "start": 260,
+   "seconds": 8,
+   "loop": true,
+   "note": "on a carrier deck, rotors turning"
+  },
+  {
+   "role": "osprey-landing",
+   "source": "736106",
+   "start": 8,
+   "seconds": 8,
+   "loop": false,
+   "note": "landing in snow"
+  },
+  {
+   "role": "osprey-landing",
+   "source": "736106",
+   "start": 16,
+   "seconds": 8,
+   "loop": false,
+   "note": "landing in snow"
+  },
+  {
+   "role": "osprey-slow-idle",
+   "source": "736106",
+   "start": 32,
+   "seconds": 8,
+   "loop": true,
+   "note": "on the ground in low idle; the rotors turn slower here, 17 Hz",
+   "comb": {
+    "hz": 17.05,
+    "tolerance_hz": 1.2,
+    "harmonics": 6,
+    "what": "rotor comb (the proprotors' blade passes)",
+    "source": "read off these recordings, 24 Dec 2026"
+   }
+  },
+  {
+   "role": "osprey-slow-idle",
+   "source": "736106",
+   "start": 40,
+   "seconds": 8,
+   "loop": true,
+   "note": "on the ground in low idle; the rotors turn slower here, 17 Hz",
+   "comb": {
+    "hz": 17.05,
+    "tolerance_hz": 1.2,
+    "harmonics": 6,
+    "what": "rotor comb (the proprotors' blade passes)",
+    "source": "read off these recordings, 24 Dec 2026"
+   }
+  },
+  {
+   "role": "osprey-landing",
+   "source": "903486",
+   "start": 4,
+   "seconds": 8,
+   "loop": false,
+   "note": "approaching the ship"
+  },
+  {
+   "role": "osprey-idle",
+   "source": "903486",
+   "start": 20,
+   "seconds": 8,
+   "loop": true,
+   "note": "on or just over the deck, rotors turning"
+  },
+  {
+   "role": "osprey-idle",
+   "source": "903486",
+   "start": 28,
+   "seconds": 8,
+   "loop": true,
+   "note": "on or just over the deck, rotors turning"
+  },
+  {
+   "role": "osprey-idle",
+   "source": "903486",
+   "start": 36,
+   "seconds": 8,
+   "loop": true,
+   "note": "on or just over the deck, rotors turning"
+  },
+  {
+   "role": "osprey-idle",
+   "source": "903486",
+   "start": 44,
+   "seconds": 8,
+   "loop": true,
+   "note": "on or just over the deck, rotors turning"
+  },
+  {
+   "role": "osprey-idle",
+   "source": "903486",
+   "start": 52,
+   "seconds": 8,
+   "loop": true,
+   "note": "on or just over the deck, rotors turning"
+  },
+  {
+   "role": "osprey-landing",
+   "source": "945551",
+   "start": 0,
+   "seconds": 8,
+   "loop": false,
+   "note": "approaching the ship"
+  },
+  {
+   "role": "osprey-landing",
+   "source": "945551",
+   "start": 8,
+   "seconds": 8,
+   "loop": false,
+   "note": "approaching the ship"
+  },
+  {
+   "role": "osprey-labour",
+   "source": "945551",
+   "start": 16,
+   "seconds": 8,
+   "loop": true,
+   "note": "over the deck"
+  },
+  {
+   "role": "osprey-labour",
+   "source": "945551",
+   "start": 24,
+   "seconds": 8,
+   "loop": true,
+   "note": "over the deck"
+  },
+  {
+   "role": "osprey-labour",
+   "source": "945551",
+   "start": 32,
+   "seconds": 8,
+   "loop": true,
+   "note": "over the deck"
+  },
+  {
+   "role": "osprey-cruise",
+   "source": "846222",
+   "start": 20,
+   "seconds": 8,
+   "loop": true,
+   "note": "in cruise, inside; the rotors turn slower in cruise, 16.6 Hz",
+   "comb": {
+    "hz": 16.6,
+    "tolerance_hz": 1.2,
+    "harmonics": 6,
+    "what": "rotor comb (the proprotors' blade passes)",
+    "source": "read off these recordings, 24 Dec 2026"
+   }
+  },
+  {
+   "role": "osprey-cruise",
+   "source": "846222",
+   "start": 104,
+   "seconds": 8,
+   "loop": true,
+   "note": "in cruise, inside; the rotors turn slower in cruise, 16.6 Hz",
+   "comb": {
+    "hz": 16.6,
+    "tolerance_hz": 1.2,
+    "harmonics": 6,
+    "what": "rotor comb (the proprotors' blade passes)",
+    "source": "read off these recordings, 24 Dec 2026"
+   }
+  },
+  {
+   "role": "osprey-cruise",
+   "source": "846222",
+   "start": 200,
+   "seconds": 8,
+   "loop": true,
+   "note": "in cruise, inside; the rotors turn slower in cruise, 16.6 Hz",
+   "comb": {
+    "hz": 16.6,
+    "tolerance_hz": 1.2,
+    "harmonics": 6,
+    "what": "rotor comb (the proprotors' blade passes)",
+    "source": "read off these recordings, 24 Dec 2026"
+   }
+  },
+  {
+   "role": "osprey-cabin",
+   "source": "884125",
+   "start": 52,
+   "seconds": 8,
+   "loop": true,
+   "note": "inside, ramp open"
+  },
+  {
+   "role": "osprey-cabin",
+   "source": "884125",
+   "start": 276,
+   "seconds": 8,
+   "loop": true,
+   "note": "inside, ramp open"
+  },
+  {
+   "role": "osprey-cabin",
+   "source": "900861",
+   "start": 36,
+   "seconds": 8,
+   "loop": true,
+   "note": "inside, ramp open"
+  },
+  {
+   "role": "osprey-cabin",
+   "source": "900861",
+   "start": 44,
+   "seconds": 8,
+   "loop": true,
+   "note": "inside, ramp open"
+  }
+ ]
+}

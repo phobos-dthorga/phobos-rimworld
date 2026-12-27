@@ -269,6 +269,22 @@ has natural sound, music or voices is unknown.
 3. Train as before: rank 16, 3,000 steps (42 minutes last time), on the graphics card, overnight, on the owner's go with RimWorld closed.
 4. Run the same comparison with the same prompts and seeds. **It works if the Osprey rises well above 1 of 6 and the C-27J keeps about 8 of 9** (agent's bar).
 
+**Prepared on 24 Dec 2026.** It was queued for that night, but the PC lost power at 17:54, before the training's turn, so **it never ran**. **Queued again for
+the night of 27 Dec 2026** (the owner's word: "yes, queue the Osprey and C-27J sound training for tonight"), alone, with the comparison after it. The result is
+not known yet. All 85 clips were checked against their recorded hashes after the power cut.
+
+| Piece | What was done |
+| --- | --- |
+| Videos | All 13 fetched and hashed (`assets/phobos-sounds/recordings/osprey-2.json`, a set of its own so the shipped cuts stay as they are). **Nine were used.** Left out: 645606 (no sound at all), 780144 (nearly silent), 874817 (no rotor beat), 774886 (an edited news piece whose sound may be music) |
+| Cuts | 61 of 8 seconds, chosen by the rotor beat and a sheet of frames. **All 61 pass the comb check.** Seven carrier-deck idles were left out for a loud whine beside the aircraft |
+| Set | `assets/phobos-sounds/lora/sound-aircraft-v2.json`: 85 clips, 67 Osprey and 18 C-27J (v1: 31 in all) |
+| Rotor speeds | The real aircraft turns slower in low idle (17 Hz) and in cruise (16.6 Hz) than in a hover (20.5 Hz), so those five cuts have captions of their own |
+| Training | Rank 16 as before, but **6,000 steps, not 3,000** (agent's choice): with 85 clips, 3,000 would show each one about 35 times against 97 in v1. A checkpoint every 1,000 |
+| Comparison | `assets/phobos-sounds/lora/compare-aircraft-v2.json`: the same prompts and seeds on the distilled model alone, with no LoRA, at 0.8 and at 1.0 |
+
+**What is not known:** nobody has listened to the new cuts, so a voice or a deck announcement may be in one. The scan looked for the rise and fall of
+speech, which is a hint and not a voice detector.
+
 If the Osprey still fails, the likely cause is the model's hold on a 20 Hz beat, not the number of clips, and its real recordings stay.
 
 ## The owner's answers (20 Dec 2026)
