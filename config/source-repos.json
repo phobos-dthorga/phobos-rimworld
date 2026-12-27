@@ -46,9 +46,9 @@
       ],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "andromeda.niceresearchtab": {
       "name": "Nice Research Tab",
@@ -77,9 +77,9 @@
       ],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "andromeda.usefulmarks": {
       "name": "Useful Marks",
@@ -103,9 +103,9 @@
       ],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "aoba.deadmanswitch.core": {
       "name": "The Dead Man's Switch",
@@ -185,7 +185,7 @@
       "archived": false,
       "issues": true,
       "shipped": 0,
-      "updated": "2026-12-18",
+      "updated": "2026-12-26",
       "candidates": [
         {
           "repository": "pardeike/HarmonyRimWorld",
@@ -196,7 +196,7 @@
       "checked": "2026-12-22",
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       }
     },
     "aoba.rimthunder.roca": {
@@ -257,14 +257,14 @@
       "archived": false,
       "candidates": [],
       "checked": "2026-11-18",
-      "updated": "2026-10-15",
+      "updated": "2026-12-26",
       "issues": true,
       "licence_read": {
         "state": "named",
         "licence": "CC-BY-NC-SA-4.0",
         "place": "README.md",
         "words": "This mod is a continuation and expansion of the original Combat Extended and is used under the Creative Commons 4.0 License.",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       }
     },
     "ch4acko3.searchandrescue": {
@@ -285,7 +285,7 @@
         }
       ],
       "checked": "2026-11-18",
-      "updated": "2026-12-16",
+      "updated": "2026-12-27",
       "issues": true
     },
     "changzhengcoop.power": {
@@ -307,9 +307,9 @@
         "licence": "CC-BY-NC-SA-4.0",
         "place": "Workshop page",
         "words": "The mod's original assets are released under CC BY-NC-SA 4.0 .",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "dsweber2.enhancedideology": {
       "name": "Enhanced Ideology",
@@ -409,29 +409,32 @@
       ],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "forti.rimmarket": {
       "name": "RimMarket",
       "package_id": "forti.rimmarket",
       "workshop_id": "3817820660",
-      "repository": "",
-      "found": "",
-      "confirmed": "",
-      "pushed": "",
-      "licence": "",
+      "repository": "https://github.com/benjaminfortierdurand/RimMarket",
+      "found": "GitHub search by the name's main words",
+      "confirmed": "About/About.xml",
+      "pushed": "2026-12-25",
+      "licence": "NOASSERTION",
       "archived": false,
-      "issues": false,
+      "issues": true,
       "shipped": 0,
-      "updated": "2026-12-16",
+      "updated": "2026-12-26",
       "candidates": [],
       "licence_read": {
-        "state": "none",
-        "checked": "2026-12-22"
+        "state": "terms",
+        "licence": "MIT",
+        "place": "LICENSE",
+        "words": "MIT License Copyright (c) 2026 BenFD Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal",
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "gabrieel1482.raidvehicleframework": {
       "name": "VehicleRaid Framework",
@@ -468,13 +471,13 @@
       "name": "Altered Carbon 2: ReSleeved",
       "package_id": "hlx.ultratechalteredcarbon",
       "workshop_id": "2196278117",
-      "repository": "",
-      "found": "",
-      "confirmed": "",
-      "pushed": "",
-      "licence": "",
+      "repository": "https://github.com/Helixien/AlteredCarbon2-ReSleeved",
+      "found": "GitHub search",
+      "confirmed": "About/About.xml",
+      "pushed": "2026-12-24",
+      "licence": "NOASSERTION",
       "archived": false,
-      "issues": false,
+      "issues": true,
       "shipped": 0,
       "updated": "2026-10-29",
       "candidates": [
@@ -487,15 +490,13 @@
       "licence_read": {
         "state": "terms",
         "licence": "CC-BY-NC-ND-4.0",
-        "place": "the mod's folder: LICENSE",
+        "place": "LICENSE",
         "words": "CC BY-NC-ND 4.0 Copyright (c) 2023 Helixien me@helixien.com Oskar Potocki: Responsible for many of the textures and emotional support.",
         "checked": "2026-12-27"
       },
       "checked": "2026-12-27",
       "notes": {
-        "source": "https://github.com/Helixien/AlteredCarbon2-ReSleeved",
-        "report": "https://github.com/Helixien/AlteredCarbon2-ReSleeved/issues",
-        "note": "its About.xml names the mod's package ID; the lookup missed it because the colon in the mod's name empties GitHub's search. The LICENSE file adds terms: patches, translations and add-ons relying on its code are allowed, re-uploading its code or art is not. Not tied into yet (docs/development/altered-carbon-tie-ins.md)"
+        "note": "the LICENSE file's added terms allow patches, translations and add-ons relying on its code, never re-uploading its code or art. Not tied into yet (docs/development/altered-carbon-tie-ins.md)"
       }
     },
     "hmv.lunartika": {
@@ -525,9 +526,9 @@
       ],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "ilyvion.loadingprogress": {
       "name": "Loading Progress",
@@ -606,9 +607,9 @@
         "state": "unclear",
         "place": "Workshop page",
         "words": "An unofficial continuation of IRBM, maintained by me with permission from the original author, @Psionic Ψ Zephyr.",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22",
+      "checked": "2026-12-27",
       "notes": {
         "note": "the 1.7 fork by 49C-10, made with the original author's permission; the original (Workshop 3682304832, by Psionic Zephyr) was replaced by it on the owner's PC on 22 Dec 2026. Its added part ships its own source, in its Source folder"
       }
@@ -625,7 +626,7 @@
       "archived": false,
       "issues": false,
       "shipped": 0,
-      "updated": "2025-08-28",
+      "updated": "2026-12-27",
       "candidates": [
         {
           "repository": "SmashPhil/Vehicles",
@@ -635,9 +636,9 @@
       ],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "killerbot.navistarmaxxpro": {
       "name": "GTek's Vehicles - Navistar MaxxPro MRAP",
@@ -661,9 +662,9 @@
       ],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "kimo.vfef.rebalance": {
       "name": "VFE Factories: Buffs and tweaks",
@@ -716,9 +717,9 @@
       ],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "local.washingmachine": {
       "name": "[DG]Simple Washing Machine",
@@ -736,9 +737,9 @@
       "candidates": [],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "mk.spaceshipturrethull": {
       "name": "Spaceship Turret Hull",
@@ -756,9 +757,9 @@
       "candidates": [],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "mortis.apexmechanoids": {
       "name": "Apex Mechanoids",
@@ -772,7 +773,7 @@
       "archived": false,
       "issues": false,
       "shipped": 0,
-      "updated": "2026-12-11",
+      "updated": "2026-12-22",
       "candidates": [],
       "checked": "2026-12-22",
       "licence_read": {
@@ -780,7 +781,7 @@
         "licence": "CC-BY-4.0",
         "place": "Workshop page",
         "words": "Licensed under Creative Commons Attribution 4.0 International. Feel free to use and modify the mod as long as you credit the team. Please note: We strictly prohibit feeding any of our visual assets into AI generators or machine learning...",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       }
     },
     "mrhydralisk.complementaryodyssey": {
@@ -795,11 +796,11 @@
       "archived": false,
       "candidates": [],
       "checked": "2026-11-18",
-      "updated": "2026-08-01",
+      "updated": "2026-12-23",
       "issues": true,
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       }
     },
     "mrhydralisk.glitterworldmedicineproduction": {
@@ -818,9 +819,9 @@
       "candidates": [],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "mrhydralisk.vnpereimaginedprogression": {
       "name": "Vanilla Nutrient Paste Expanded: Reimagined Progression",
@@ -887,9 +888,9 @@
           "note": "it is alt4s.visitsettlements's repository"
         },
         {
-          "repository": "uranv/SettlementVisitTracker",
+          "repository": "Resx1983/Visit-Settlements-Traducci-n-",
           "found": "GitHub search",
-          "note": "it is uranv.settlementvisittracker's repository"
+          "note": "no About.xml in it; it may hold the source alone"
         }
       ],
       "licence_read": {
@@ -897,9 +898,9 @@
         "licence": "CC-BY-4.0",
         "place": "Workshop page",
         "words": "This work is licensed under CC BY 4.0",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "nosleep.hemofungus": {
       "name": "Hemofungus",
@@ -917,9 +918,9 @@
       "candidates": [],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "ods.deeppills": {
       "name": "Deep Pills",
@@ -937,9 +938,9 @@
       "candidates": [],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "orion.hospitality": {
       "name": "Hospitality (Continued)",
@@ -1119,7 +1120,7 @@
       "archived": false,
       "issues": true,
       "shipped": 91,
-      "updated": "2026-10-14",
+      "updated": "2026-12-22",
       "candidates": [
         {
           "repository": "pardeike/HarmonyRimWorld",
@@ -1133,7 +1134,7 @@
         "licence": "CC-BY-NC-ND-4.0",
         "place": "Workshop page",
         "words": "(CC BY-NC-ND 4.0)",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       }
     },
     "papito.medicinesplus.at": {
@@ -1166,16 +1167,16 @@
           "note": "its About.xml names atlas.medicinesplus.at"
         },
         {
-          "repository": "Skullywag/ExtendedMedicine",
+          "repository": "CaptainArbitrary/ManyMedicines",
           "found": "GitHub search",
-          "note": "it is another mod's repository"
+          "note": "it is captainarbitrary.manymedicines's repository"
         }
       ],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "petetimessix.simplesidearms": {
       "name": "Simple sidearms",
@@ -1206,9 +1207,9 @@
       "candidates": [],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "potemkinvillager.av8bharrier": {
       "name": "Harrier VTOL Attack Aircraft",
@@ -1226,9 +1227,9 @@
       "candidates": [],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "potemkinvillager.c130hercules": {
       "name": "Transport Aircraft: C-130 Hercules",
@@ -1246,9 +1247,9 @@
       "candidates": [],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "potemkinvillager.closeairsupport": {
       "name": "Close Air Support: A-10 Warthog & Su-25 Frogfoot",
@@ -1266,9 +1267,9 @@
       "candidates": [],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "potemkinvillager.ea6bprowler": {
       "name": "EA-6B Prowler Electronic Attack Aircraft",
@@ -1286,9 +1287,9 @@
       "candidates": [],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "potemkinvillager.fixedwingaircraft": {
       "name": "potemkinvillager.fixedwingaircraft",
@@ -1323,9 +1324,9 @@
       "candidates": [],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "potemkinvillager.mongooseattackhelicopter": {
       "name": "Mongoose Attack Helicopter",
@@ -1343,9 +1344,9 @@
       "candidates": [],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "potemkinvillager.transporthelicopters": {
       "name": "Transport Helicopters: Chinook, Caracal & Griffon",
@@ -1358,14 +1359,14 @@
       "licence": "",
       "archived": false,
       "issues": false,
-      "shipped": 110,
-      "updated": "2026-12-17",
+      "shipped": 111,
+      "updated": "2026-12-24",
       "candidates": [],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "potemkinvillager.vtolsupplemental": {
       "name": "Supplemental Framework for VTOL Vehicle",
@@ -1379,7 +1380,7 @@
       "archived": false,
       "issues": false,
       "shipped": 0,
-      "updated": "2026-12-21",
+      "updated": "2026-12-24",
       "candidates": [
         {
           "repository": "potemkinvillager/SupplementalFrameworkVTOL",
@@ -1389,9 +1390,9 @@
       ],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22",
+      "checked": "2026-12-27",
       "notes": {
         "guide": "https://github.com/potemkinvillager/SupplementalFrameworkVTOL/blob/main/VSF_03n_Features_and_Hooks.md",
         "note": "the guide describes build 03n; build 05i was installed on 22 Dec 2026"
@@ -1448,16 +1449,16 @@
       "archived": false,
       "issues": false,
       "shipped": 0,
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "candidates": [],
       "licence_read": {
         "state": "part",
         "licence": "CC-BY-4.0",
         "place": "the mod's folder: Sounds/Rotorcraft/LICENSE.txt",
         "words": "Explorer Helicopter. Engine Ignition Start, Idle and Engine Shutdown.wav Author: Paul368 Source: License: Creative Commons Attribution 4.0 International",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "rimexodus.framework": {
       "name": "RimExodus Framework",
@@ -1556,9 +1557,9 @@
       "licence_read": {
         "state": "unread",
         "place": "Workshop page",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "sbz.neatstoragefridge": {
       "name": "[sbz] Fridge",
@@ -1587,9 +1588,9 @@
       ],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "serinairo.frontlineworkshop": {
       "name": "Frontline Workshop",
@@ -1643,9 +1644,9 @@
       ],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "smashphil.vehicleframework": {
       "name": "Vehicle Framework",
@@ -1691,13 +1692,13 @@
       "name": "The Dead Man's Switch - Legion",
       "package_id": "srxf.deadmanswitch.legion",
       "workshop_id": "3666117000",
-      "repository": "",
-      "found": "",
-      "confirmed": "",
-      "pushed": "",
-      "licence": "",
+      "repository": "https://github.com/xyzf2023/The-Dead-Man-s-Switch---Legion",
+      "found": "GitHub search by the name's main words",
+      "confirmed": "About/About.xml",
+      "pushed": "2026-12-18",
+      "licence": "GPL-3.0",
       "archived": false,
-      "issues": false,
+      "issues": true,
       "shipped": 0,
       "updated": "2026-12-08",
       "candidates": [
@@ -1712,11 +1713,11 @@
           "note": "it is aoba.framework's repository"
         }
       ],
+      "checked": "2026-12-27",
       "licence_read": {
         "state": "none",
         "checked": "2026-12-22"
-      },
-      "checked": "2026-12-22"
+      }
     },
     "th3fr3d.extendedinjuries": {
       "name": "More Injuries (Continued)",
@@ -1805,7 +1806,7 @@
       "archived": false,
       "issues": true,
       "shipped": 0,
-      "updated": "2026-12-04",
+      "updated": "2026-12-23",
       "candidates": [
         {
           "repository": "pardeike/HarmonyRimWorld",
@@ -1824,7 +1825,7 @@
         "licence": "CC-BY-NC-ND-4.0",
         "place": "Workshop page",
         "words": "(CC BY-NC-ND 4.0)",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       }
     },
     "vanillaexpanded.gravship2": {
@@ -2262,9 +2263,9 @@
       "candidates": [],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "wowgag.rimpacts": {
       "name": "[WG] RimPacts - Diplomacy Overhaul",
@@ -2278,13 +2279,19 @@
       "archived": false,
       "issues": false,
       "shipped": 0,
-      "updated": "2026-12-21",
-      "candidates": [],
+      "updated": "2026-12-26",
+      "candidates": [
+        {
+          "repository": "labkiezys/RimPacts-French",
+          "found": "GitHub search",
+          "note": "it is kiezys.rimpacts.fr's repository"
+        }
+      ],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "z3nt3.c17globemaster": {
       "name": "C-17 Globemaster III (Vehicle Framework)",
@@ -2302,9 +2309,9 @@
       "candidates": [],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     },
     "z3nt3.uh60blackhawk": {
       "name": "UH-60M Black Hawk (Vehicle Framework)",
@@ -2322,9 +2329,9 @@
       "candidates": [],
       "licence_read": {
         "state": "none",
-        "checked": "2026-12-22"
+        "checked": "2026-12-27"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-27"
     }
   }
 }
