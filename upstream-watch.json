@@ -1,28 +1,8 @@
 {
- "checked": "2026-12-25T21:18:34Z",
- "clonesRead": 46,
+ "checked": "2026-12-27T20:38:55Z",
+ "clonesRead": 49,
  "days": 30,
  "findings": [
-  {
-   "commit": "916a2b4",
-   "date": "2026-11-27",
-   "link": "https://github.com/AobaKuma/Fortified-Framework/commit/916a2b4",
-   "member": "WorldObject_Missile.PostAdd",
-   "mod": "Fortified Features Framework",
-   "ours": "src/PhobosRadio.Irbm/IrbmInterception.cs:148",
-   "repository": "https://github.com/AobaKuma/Fortified-Framework",
-   "subject": "BVR system migration"
-  },
-  {
-   "commit": "916a2b4",
-   "date": "2026-11-27",
-   "link": "https://github.com/AobaKuma/Fortified-Framework/commit/916a2b4",
-   "member": "WorldObject_Missile.OnArrived",
-   "mod": "Fortified Features Framework",
-   "ours": "src/PhobosRadio.Irbm/IrbmInterception.cs:166",
-   "repository": "https://github.com/AobaKuma/Fortified-Framework",
-   "subject": "BVR system migration"
-  },
   {
    "commit": "2e35d0173",
    "date": "2026-12-23",
@@ -47,6 +27,16 @@
    "commit": "85d3f525",
    "date": "2026-11-30",
    "link": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework/commit/85d3f525",
+   "member": "Process.unplacedResultCount",
+   "mod": "Vanilla Expanded Framework",
+   "ours": "src/PhobosFactory/Services/OutputGuard.cs:127",
+   "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
+   "subject": "fixes"
+  },
+  {
+   "commit": "85d3f525",
+   "date": "2026-11-30",
+   "link": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework/commit/85d3f525",
    "member": "Process.targetCount",
    "mod": "Vanilla Expanded Framework",
    "ours": "src/PhobosFactory/Services/BillRepair.cs:61",
@@ -59,7 +49,7 @@
    "link": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework/commit/85d3f525",
    "member": "Process.TrySpawnAtCell",
    "mod": "Vanilla Expanded Framework",
-   "ours": "src/PhobosFactory/Patches/TrySpawnAtCellPatch.cs:22",
+   "ours": "src/PhobosFactory/Patches/TrySpawnAtCellPatch.cs:20",
    "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
    "subject": "fixes"
   },
@@ -69,7 +59,7 @@
    "link": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework/commit/85d3f525",
    "member": "Process.ResetProcess",
    "mod": "Vanilla Expanded Framework",
-   "ours": "src/PhobosFactory/Patches/BatchInPartsPatches.cs:21",
+   "ours": "src/PhobosFactory/Patches/BatchInPartsPatches.cs:24",
    "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
    "subject": "fixes"
   },
@@ -89,7 +79,7 @@
    "link": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework/commit/85d3f525",
    "member": "Process.ApplyIngredientsAndQuality",
    "mod": "Vanilla Expanded Framework",
-   "ours": "src/PhobosFactory/Services/OutputGuard.cs:129",
+   "ours": "src/PhobosFactory/Services/OutputGuard.cs:136",
    "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
    "subject": "fixes"
   },
