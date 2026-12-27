@@ -14,5 +14,13 @@ namespace Phobos.VehicleSystems;
 public static class StagedVehicles
 {
     static StagedVehicles() => StagedBuildMakers.Add(static (def, owner) =>
-        def is VehicleDef vehicle ? VehicleSpawner.GenerateVehicle(vehicle, owner ?? Faction.OfPlayer) : null);
+        def is VehicleDef vehicle ? Make(vehicle, owner ?? Faction.OfPlayer) : null);
+
+    /// <summary>A vehicle made from a frame has her last stages and her trials before her (Framework 0.933.0); one from anywhere else has neither.</summary>
+    static VehiclePawn Make(VehicleDef def, Faction owner)
+    {
+        VehiclePawn made = VehicleSpawner.GenerateVehicle(def, owner);
+        HullYards.Of(made)?.Begin();
+        return made;
+    }
 }

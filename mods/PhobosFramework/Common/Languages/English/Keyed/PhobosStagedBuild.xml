@@ -4,6 +4,7 @@
   <PhobosStagedBuild_StageBuilt>{BUILD}: stage {NUMBER} of {ALL}, {STAGE}, is built.</PhobosStagedBuild_StageBuilt>
   <PhobosStagedBuild_AllBuilt>{BUILD}: every stage is built.</PhobosStagedBuild_AllBuilt>
   <PhobosStagedBuild_Became>{BUILD} is finished, and now stands as {BECOMES}.</PhobosStagedBuild_Became>
+  <PhobosStagedBuild_BecameMore>{BUILD} now stands as {BECOMES}. Work goes on round it where it lies.</PhobosStagedBuild_BecameMore>
   <PhobosStagedBuild_Hit>{BUILD} was hit: some of the work on {STAGE} is undone, and {LEFT} of it still stands. Finished stages are untouched.</PhobosStagedBuild_Hit>
   <PhobosStagedBuild_InspectAllBuilt>All {ALL} stages built.</PhobosStagedBuild_InspectAllBuilt>
   <PhobosStagedBuild_InspectBecomes>All {ALL} stages built: waits to stand as {BECOMES}.</PhobosStagedBuild_InspectBecomes>

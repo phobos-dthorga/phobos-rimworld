@@ -5,12 +5,12 @@ missile tubes ahead of the sail. She lies at a berth, modest outside and large i
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.28.0, built 27 December 2026 for House D'thorga.
+Version 0.29.0, built 28 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
 - **She is not on a build menu yet.** Her frame is laid down in a dry dock by a development button until her research comes; once
-  its fourth stage stands, it becomes the strategic submarine herself, 9 by 45 cells. A plain measuring hull of her size stays, on no
+  its fourth stage stands, it becomes the strategic submarine herself, 9 by 45 cells, and her machinery is fitted in the dock. A plain measuring hull of her size stays, on no
   build menu, to measure what so large a hull costs on a map; her air plant's machines come from the spawner.
 - **Needs Harmony, D'thorga Framework, Vehicle Framework, D'thorga Vehicles and D'thorga Signals and Society**, all loaded before
   it. **RimWorld 1.7 only.**
@@ -34,7 +34,7 @@ Version 0.28.0, built 27 December 2026 for House D'thorga.
 | **Electrolyser** and **scrubber** | Make oxygen from water, and take carbon dioxide out of the air, for 12 people each, on power | Development mode only: the spawner |
 | **Air burner**, **still** | Burns off what else gathers in sealed air (without one the plant serves a fifth fewer); makes fresh water from the sea | Development mode only: the spawner |
 | **Candle furnace** and **canister bed**, with **chlorate candles** and **lithium hydroxide canisters** | Air for a bad day, with no power: used only when the plant falls short | Development mode only: the spawner |
-| **Strategic submarine on the blocks** | Her first four building stages in a drained dry dock of D'thorga Vehicles: laying down, her pressure hulls, her outer hull with the sail and tubes, and her fixed pieces inside. Each stage's goods are brought, then up to twelve builders work on her at once; a hit undoes only some of the stage being worked on. Once all four stand she becomes the strategic submarine, lying in the drained dock | Development mode only: the button **DEV: Lay down strategic submarine on the blocks** on a dry dock's gate |
+| **Strategic submarine on the blocks** | Her first four building stages in a drained dry dock of D'thorga Vehicles: laying down, her pressure hulls, her outer hull with the sail and tubes, and her fixed pieces inside. Each stage's goods are brought, then up to twelve builders work on her at once; a hit undoes only some of the stage being worked on. Once all four stand she becomes the strategic submarine, lying in the drained dock, where her machinery is the fifth. The dock will not flood before that. Then she has [sea trials](../../docs/player-guide/submarines.md#her-sea-trials) before she is in commission | Development mode only: the button **DEV: Lay down strategic submarine on the blocks** on a dry dock's gate |
 | **Her watches** | On the measuring hull, her stations are posts her crew stand in the **Watch** hour on the Schedule tab. **Fill the watches** splits her crew into three watches of eight hours (fewer and longer with too few hands) and paints them into the Schedule tab; **Name her captain** picks who commands her and stands no watch. She will not go deeper with nobody able to stand her helm or her ballast panel | The two buttons on the measuring hull |
 | **Sauna** and **gym corner** | Recreation of their own kinds, aboard her or on land: a wooden cabin for two that heats its room and draws 6,000 W, and a rowing machine that trains melee a little. With Dubs Bad Hygiene the sauna counts as one of its saunas, and heals and rests people as they do. For a pool or hot tub, build that mod's | The Joy tab of the build menu; the sauna after Electricity, and after Dubs' **saunas** research with that mod |
 | **Forest panel** | A painted forest for a mess or a lounge: beauty only | The Furniture tab |

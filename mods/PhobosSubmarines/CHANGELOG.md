@@ -4,6 +4,23 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.29.0] - 2026-12-28 - Draft
+
+Her fifth stage and her sea trials (slice sub-yd-s3.2 and slice sub-yd-s3.3; docs/development/strategic-submarine-yard.md, YD5 and YD9; the owner's cards yd-flood-before-machinery and yd-trials).
+With D'thorga Framework 0.933.0. The goods, the work, the trials' figures and every word are agent-authored. No setting is new or changed; Submarine build work sets the fifth
+stage's work too.
+
+### Added
+
+- **The strategic submarine's machinery is fitted while she lies in the dock.** It is her fifth stage: 800 steel, 100 plasteel, 100 components and 30 days of one
+  builder's work, shared by up to twelve. The dock will not flood until it is in.
+- **She has sea trials before she is in commission.** Dive to each of her depths, spend a day below with her generator and air plant running, and have everything aboard in
+  balance at once. A letter tells you when she is done, and the colony's paper prints it.
+
+### Save compatibility
+
+- Safe to update. A submarine you already have is finished and in commission. A frame still being built gets the fifth stage once it becomes a boat.
+
 ## [0.28.0] - 2026-12-27 - Draft
 
 Her floors drawn as repeating patterns (slice pt-s2.2 and slice pt-s5; docs/development/drawn-patterns.md, PT4 to PT6 and PT9): every try the owner picked on 27 Dec

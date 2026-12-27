@@ -153,8 +153,8 @@ With D'thorga Signals and Society, press **Launch control** among her buttons an
 **Not on a build menu yet**: she waits for her research. In development mode, a drained dry dock's gate (D'thorga Vehicles) has the
 button **DEV: Lay down strategic submarine on the blocks**, which lays her frame right behind the gate.
 
-- **Four stages, one after another**: laying down, her pressure hulls, her outer hull with the sail and tubes, and her fixed pieces
-  inside. The inspect pane names the stage and the one thing it waits for: its goods, or its builders.
+- **Five stages, one after another**: laying down, her pressure hulls, her outer hull with the sail and tubes, her fixed pieces
+  inside, and her machinery. The inspect pane names the stage and the one thing it waits for: its goods, or its builders.
 - **Goods first, then work.** Haulers bring each stage's steel, plasteel and components; once all of it is there, **up to twelve
   builders** work on her at once, from Construction 6 for the first stage and 8 after it. A builder called away loses nothing.
 - **A hit undoes only some of the stage being worked on**, never a finished stage, and she cannot be destroyed. The lost work is
@@ -164,7 +164,7 @@ button **DEV: Lay down strategic submarine on the blocks**, which lays her frame
 - **How long**: ten builders of middling skill take about two quadrums for the whole boat, benches included. The setting **Submarine
   build work** halves or doubles it.
 - **Once the fourth stage stands she becomes the strategic submarine**, her own boat, lying in the drained dock where the frame was.
-  Name her, go aboard and fit her out there; **she cannot move until the dock is flooded.** Her **Upgrades** tab has **Larger ballast
+  Name her, go aboard and fit her out there while builders put her machinery in. **The dock will not flood until that is done.** Her **Upgrades** tab has **Larger ballast
   tanks** (40 tonnes more before she is too heavy to dive), **Larger sea-water exchangers** (more cooling, so her generators are held back
   less) and **Rafted machinery** ([below](#how-far-off-she-is-heard)).
 - **The name you give your first boat becomes her class's**: name her Audeamus and she and every sister, other factions' included, read
@@ -173,6 +173,17 @@ button **DEV: Lay down strategic submarine on the blocks**, which lays her frame
 - **Her sister boat** is another hull of her class, with every figure, room, tube and depth of hers. Tell them apart by the names you
   give them. No dock of yours builds her: other factions do (below). In development mode she is **PhobosSubmarines_SisterBoat** in
   **Vehicle systems: spawn a submersible**.
+
+### Her sea trials
+
+**Once afloat she is fitting out, not yet in commission.** Her inspect pane lists what her trials still ask for:
+
+- **A dive to each of her depths**: periscope, launch and deep. The deepest needs deep sea.
+- **24 hours below, in all**, with her plant running and air enough for everyone aboard. **A generator that burns fuel runs only with her
+  snorkel up**, so spend them at periscope depth.
+- **Weight, level, power, cooling and air all good at once** while she is below.
+
+A letter comes when all three are done. She can fight and launch before that.
 
 ## Her window
 

@@ -86,6 +86,27 @@ public static class HullReserves
     static double PlantGives(HullCharge charge, CompPhobosSubmersible sub) =>
         BreathesNow(charge, sub) ? charge.MadeWatts * charge.HeldShare : 0;
 
+    /// <summary>
+    /// What her plant gives now, in watts, over open and closed rooms alike (Framework 0.933.0, for her sea trials): an open room's as her last census
+    /// rated it, held to her cooling, and a closed room's generators at their rating where they would be running. 0 where nothing runs.
+    /// </summary>
+    internal static double PlantNow(CompPhobosHullRooms comp, CompPhobosSubmersible sub)
+    {
+        double watts = comp.Charge is { } charge ? PlantGives(charge, sub) : 0;
+        foreach (HullRoomSpec spec in comp.Props.rooms)
+        {
+            if (comp.Open(spec.key) != null || HullRooms.LedgerIfAny(comp, spec.key) is not { closed: true } ledger) continue;
+            foreach (PhobosHeldPlace place in ledger.places)
+            {
+                if (place.thing is not ThingWithComps machine || machine.GetComp<CompPowerPlant>() is not { } plant) continue;
+                if (machine.GetComp<CompRefuelable>() != null) watts += RunningShut(comp, machine);
+                // One that burns nothing (a radioisotope generator) needs no air, and is not stopped for quiet.
+                else if (!machine.IsBrokenDown() && machine.GetComp<CompFlickable>() is not { SwitchIsOn: false }) watts += Math.Max(0, -plant.Props.PowerConsumption);
+            }
+        }
+        return watts;
+    }
+
     static bool BreathesNow(HullCharge charge, CompPhobosSubmersible sub) =>
         BoatReserveRule.PlantRuns(charge.BurnsAir, !sub.Down, sub.MastsUp, sub.MastsUp);
 

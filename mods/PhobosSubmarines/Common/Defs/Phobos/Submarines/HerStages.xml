@@ -6,7 +6,8 @@
     measuring hull does.
 
     Her first four stages are the frame's (YD5's table); once the fourth stands, her fixed pieces, the frame gives way to her vehicle, lying in
-    the drained dock (YD6, Submarines 0.7.0). Stage 5, her machinery, is to be done round her vehicle, and stage 6 is the dock's own flooding.
+    the drained dock (YD6, Submarines 0.7.0). Stage 5, her machinery, is worked round her vehicle (Her.xml, CompProperties_PhobosHullYard;
+    Submarines 0.29.0), and the dock holds its flooding until it stands. Stage 6 is the dock's own flooding, and then come her sea trials.
     Until her research comes her frame is laid down only by a dev button on a dock's gate (cards yd-frame-menu and yd-frame-end).
 
     She becomes her own vehicle, PhobosSubmarines_StrategicSubmarine (Her.xml; Submarines 0.8.0), drawn from her outside picture. Until then she
@@ -19,7 +20,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosSubmarines_HerFrame</defName>
     <label>strategic submarine on the blocks</label>
-    <description>The strategic submarine, built stage by stage on her keel blocks in a dry dock. The goods for each stage are brought first, then up to twelve builders work on her at once. A hit undoes only some of the stage being worked on; finished stages stand. Once her fixed pieces stand inside her, she becomes a boat, lying in the drained dock.</description>
+    <description>The strategic submarine, built stage by stage on her keel blocks in a dry dock. The goods for each stage are brought first, then up to twelve builders work on her at once. A hit undoes only some of the stage being worked on; finished stages stand. Once her fixed pieces stand inside her, she becomes a boat, lying in the drained dock, and her machinery is fitted there.</description>
     <thingClass>Phobos.Framework.Buildings.Building_PhobosStagedBuild</thingClass>
     <graphicData>
       <texPath>Things/Building/BuildingFrame/Underfield</texPath>
@@ -50,6 +51,7 @@
         <mostHands>12</mostHands>
         <color>(0.78, 0.8, 0.84)</color>
         <becomes>PhobosSubmarines_StrategicSubmarine</becomes>
+        <stagesAfter>1</stagesAfter>
         <stages>
           <li>
             <label>laying down</label>

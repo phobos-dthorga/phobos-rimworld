@@ -28,6 +28,8 @@ public enum DockRefusal
     /// <summary>The gate's hydraulics cannot work now (Framework 0.784.0): their fluid is too low, their oil too hot, or their filter blocked.
     /// Asked only once the pumps run: an order is never refused for it, and the work holds until they can.</summary>
     HydraulicsResting,
+    /// <summary>A hull lies in the dock with stages of her build still to be worked (Framework 0.933.0; the owner's card yd-flood-before-machinery).</summary>
+    HullUnbuilt,
 }
 
 /// <summary>What the game side read of a dock at one look, for <see cref="DryDockRule"/> to decide on.</summary>
@@ -42,7 +44,8 @@ public readonly record struct DockFacts(
     bool PersonBelow,
     bool SinkingThing,
     int FloodedCells,
-    int BasinCells);
+    int BasinCells,
+    bool HullUnbuilt = false);
 
 /// <summary>
 /// The dry dock (Part L of the strategic submarine, YD1 and YD8; docs/development/strategic-submarine-yard.md): a basin the gate's width and the
@@ -75,6 +78,8 @@ public static class DryDockRule
         if (f.FloorMissing > 0) return DockRefusal.FloorMissing;
         if (f.WallGaps > 0) return DockRefusal.WallGaps;
         if (!f.SeaBeyond) return DockRefusal.NoSea;
+        // Before who is below: her builders always are, and it is she they are building.
+        if (f.HullUnbuilt) return DockRefusal.HullUnbuilt;
         if (f.PersonBelow) return DockRefusal.PersonBelow;
         if (f.SinkingThing) return DockRefusal.SinkingThing;
         return DockRefusal.None;

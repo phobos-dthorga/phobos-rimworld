@@ -1,10 +1,13 @@
 # Her yard: building her, keeping her, and the tools: Part L of the strategic submarine (17 Dec 2026)
 
-**Status (18 Dec 2026):** **the dry dock is built** (YD1, YD2, YD4 and YD8: D'thorga Vehicles 0.164.0, Framework 0.773.0; [the first
+**Status (28 Dec 2026):** **the dry dock is built** (YD1, YD2, YD4 and YD8: D'thorga Vehicles 0.164.0, Framework 0.773.0; [the first
 slice](#the-first-slice-the-dry-dock-18-dec-2026)), **and her build in stages** (YD3, YD5's first four stages, YD7 and YD10: Framework
 0.778.0, D'thorga Submarines 0.6.0; [the second slice](#the-second-slice-her-stages-18-dec-2026)), **and her frame becomes a vehicle at
 stage 4** (YD6: Framework 0.782.0, D'thorga Submarines 0.7.0; [as built](#as-built-she-becomes-a-vehicle-yd6-18-dec-2026)), **her own
-vehicle since D'thorga Submarines 0.8.0** ([her hull](strategic-submarine-hull.md#as-built-her-own-vehicle-19-dec-2026)). She is laid down by a dev button until she has her research (YD14); **the rest is designed, not yet built**. The owner answered the second slice's five cards on 18 Dec 2026, all as the agent leaned. It is Part L (SB66 to SB72) of [the strategic submarine](strategic-submarine.md),
+vehicle since D'thorga Submarines 0.8.0** ([her hull](strategic-submarine-hull.md#as-built-her-own-vehicle-19-dec-2026)). **Her machinery is worked round her in the dock, the dock holds its flooding until it stands, and she has sea trials
+before she is in commission** (YD5's stage 5 and YD9: Framework 0.933.0, D'thorga Submarines 0.29.0;
+[as built](#as-built-her-machinery-and-her-trials-yd5-and-yd9-28-dec-2026)). She is laid down by a dev button until she has her research (YD14); **the
+rest is designed, not yet built**. The owner answered the second slice's five cards on 18 Dec 2026, all as the agent leaned. It is Part L (SB66 to SB72) of [the strategic submarine](strategic-submarine.md),
 which the owner opened for building toward feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as
 feature-complete as soon as possible"). Rows YD1 to YD34. **The owner answered all eleven cards on 17 Dec 2026** ([the cards](#the-cards)):
 ten as the agent leaned, and one against it: **her hull sections are also sold by towns with a shipyard hall** (YD25). The rows below
@@ -287,9 +290,29 @@ Asked on 18 Dec 2026 and **answered by the owner the same day, all five as the a
   "In dock" while she lies in a dock's basin, read from the dock without changing it.
 - **She was the measuring hull until her own vehicle was drawn** [O, card `yd-becomes-which`, 18 Dec 2026: "The measuring hull, for now"];
   her own Def took its place in `becomes` in Submarines 0.8.0.
-- **Not built yet**: stage 5 (her machinery) worked round her vehicle. **The dock holds its flooding until stage 5 stands** [O, card
-  `yd-flood-before-machinery`, 18 Dec 2026]: with her lying in it and stage 5 unfinished, the gate's Open is greyed with the reason. It is built
-  with stage 5, since until then nothing can finish it; today flooding floats her as any boat.
+- **Stage 5, her machinery, was left to the next slice**, and with it the dock's hold on its flooding [O, card `yd-flood-before-machinery`,
+  18 Dec 2026]. Both are built ([below](#as-built-her-machinery-and-her-trials-yd5-and-yd9-28-dec-2026)).
+
+## As built: her machinery and her trials (YD5 and YD9, 28 Dec 2026)
+
+**Built in Framework 0.933.0 and D'thorga Submarines 0.29.0** (slices sub-yd-s3.2 and sub-yd-s3.3) [A unless marked]:
+
+- **What holds a stage's goods and work is one class now** (`StagedWork`, taken out of the frame's own code): her frame holds one, and so
+  does her hull after she is a vehicle (`CompPhobosHullYard`). The frame's saved keys are the same, so a frame half built carries on.
+- **Stage 5 is worked round her by the same builders' jobs**, up to twelve at once: 30 person-days, 800 steel, 100 plasteel and 100
+  components, which stand in for her own parts as her frame's goods do (card `yd-stage-goods`). The player reads it as stage 5 of 5. She can be
+  gone aboard and fitted out meanwhile, and will not move.
+- **The dock holds its flooding while she is unfinished** [O]: the gate's button is grey and names her, a flood under way stops, and draining is
+  never held. It is asked of any hull with stages left, so another author's ship is held the same way.
+- **Then she is fitting out, until her sea trials are done** [O, card `yd-trials`]: a dive to each depth of her ladder; 24 hours in all below
+  with her plant running and air enough for everyone aboard; and her weight, level, power, cooling and air all good at once while she is so.
+  Her inspect pane lists what is left. The hours need not be in one stretch, and all of it counts on a map and in a caravan alike [A].
+- **A generator that burns fuel needs her snorkel**, so her day below is a day at periscope depth unless her plant needs no air.
+- **Commissioned** [O]: a letter, and a tale told by someone aboard, which the colony's paper prints as a deed. `HullYards.Commissioned` tells
+  whatever counts boats in commission; **deterrence and war tension ask it when Part K is built** (SB53), and until then nothing counts her.
+- **Every other boat is in commission from the start**: a sister of another faction's, one in an older save, one a developer spawned. Only a
+  frame that becomes a vehicle starts her stages and trials.
+- **No setting**: trials take nothing away. A boat on trials dives, fights and launches as any other.
 
 ## Part two: parts and research (SB67; YD11 to YD16)
 

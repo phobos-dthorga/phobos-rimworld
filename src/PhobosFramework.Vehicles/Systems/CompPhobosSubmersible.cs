@@ -712,6 +712,7 @@ public class CompPhobosSubmersible : VehicleComp
         if (ownAir && DiveRule.BreathingStaleAir(burning, before, held)) BreatheStaleAir(hours);
         else if (ownAir && before > 0f && DiveRule.BreathingStaleAir(burning, reserve, held)) Tell("PhobosSubmersible_EmptyStayingDown".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve(), MessageTypeDefOf.ThreatSmall);
         if (MovingRungs && now - phaseStartTick >= TicksToMove) Arrive();
+        HullYards.Of(Vehicle)?.Look(this, hours);
         if (Down && MustComeUp() is { } because)
         {
             // The ice holds it under whatever forces it up (SF15): it stays, breathing stale air once the reserve is gone, and the crew is told once.

@@ -1373,6 +1373,16 @@
           "touches": ["src/PhobosFramework.Vehicles/Harbour/", "src/PhobosFramework.Vehicles/Hulls/StagedVehicles.cs", "mods/PhobosSubmarines/Common/Defs/Phobos/Submarines/HerStages.xml"],
           "rows": [
             "YD5"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.933.0"
+            },
+            {
+              "mod": "D'thorga Submarines",
+              "version": "0.29.0"
+            }
           ]
         },
         {
@@ -1381,6 +1391,16 @@
           "touches": ["src/PhobosSubmarines/Yard/", "src/PhobosFramework.Vehicles/Hulls/StagedVehicles.cs"],
           "rows": [
             "YD9"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.933.0"
+            },
+            {
+              "mod": "D'thorga Submarines",
+              "version": "0.29.0"
+            }
           ]
         }
       ]

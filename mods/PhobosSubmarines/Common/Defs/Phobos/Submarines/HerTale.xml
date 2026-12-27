@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The day she was commissioned (D'thorga Submarines 0.29.0; docs/development/strategic-submarine-yard.md, YD9): a tale for the colony's art, and a
+       line in its paper. Every word is agent-authored, held for the owner's review. -->
+  <TaleDef>
+    <defName>PhobosSubmarines_Tale_Commissioned</defName>
+    <label>took the colony's strategic submarine into commission</label>
+    <taleClass>Tale_SinglePawn</taleClass>
+    <type>Volatile</type>
+    <baseInterest>8</baseInterest>
+    <rulePack>
+      <rulesStrings>
+        <li>tale_noun->[PAWN_nameDef] taking a strategic submarine into commission</li>
+        <li>image->[PAWN_nameFull] standing on the sail of a great black submarine [circumstance_group]</li>
+        <li>image->[PAWN_nameFull] saluting from the casing of a long, dark hull [circumstance_group]</li>
+        <li>image->[PAWN_nameFull] bringing a vast submarine up through a calm sea [circumstance_group]</li>
+        <li>circumstance_phrase->as the crew cheers</li>
+        <li>circumstance_phrase->with salt drying on [PAWN_possessive] coat</li>
+        <li>circumstance_phrase->after a night and a day below</li>
+        <li>desc_sentence->The dry dock she was built in stands open behind her.</li>
+        <li>desc_sentence->Water streams from her flanks.</li>
+        <li>desc_sentence->[Quantity_adjphrase] [PersonJob]s line the shore to see her.</li>
+      </rulesStrings>
+    </rulePack>
+    <modExtensions>
+      <li Class="Phobos.Radio.Services.GazetteTaleExtension">
+        <kind>Deed</kind>
+      </li>
+    </modExtensions>
+  </TaleDef>
+</Defs>

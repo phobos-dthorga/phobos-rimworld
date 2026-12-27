@@ -164,6 +164,7 @@ public sealed class CompPhobosDryDock : ThingComp
     int lookedAt = -1; // not saved: a cache
     DockFacts facts; // not saved: a cache
     Thing? blocker; // not saved: a cache
+    VehiclePawn? unbuilt; // not saved: a cache; the hull whose build is not finished
 
     public PhobosDryDockExtension Shape => parent.def.GetModExtension<PhobosDryDockExtension>() ?? Fallback;
     static readonly PhobosDryDockExtension Fallback = new();
@@ -214,15 +215,17 @@ public sealed class CompPhobosDryDock : ThingComp
         int now = Find.TickManager.TicksGame;
         if (lookedAt >= 0 && now - lookedAt < LookTicks) return facts;
         lookedAt = now;
-        facts = Read(out blocker);
+        facts = Read(out blocker, out unbuilt);
         return facts;
     }
 
     void Forget() => lookedAt = -1;
 
-    DockFacts Read(out Thing? first)
+    DockFacts Read(out Thing? first, out VehiclePawn? building)
     {
         first = null;
+        building = null;
+        VehiclePawn? asked = null;
         Map map = parent.Map;
         PhobosDryDockExtension shape = Shape;
         DockBasin basin = Basin;
@@ -249,6 +252,12 @@ public sealed class CompPhobosDryDock : ThingComp
                 List<Thing> things = map.thingGrid.ThingsListAtFast(c);
                 for (int i = 0; i < things.Count; i++)
                 {
+                    // A hull covers many cells: she is asked once.
+                    if (things[i] is VehiclePawn hull && hull != asked)
+                    {
+                        asked = hull;
+                        if (HullYards.Standing(hull) == HullStanding.Building) building ??= hull;
+                    }
                     switch (Below(things[i]))
                     {
                         case Kind.Person:
@@ -270,7 +279,7 @@ public sealed class CompPhobosDryDock : ThingComp
             if (!c.InBounds(map) || !map.terrainGrid.TerrainAt(c).IsWater) sea = false;
         first = firstPerson ?? firstSink;
         return new DockFacts(parent.HitPoints, parent.MaxHitPoints, PumpsFitted, power == null || power.PowerOn, floorMissing, gaps, sea, person, sinks,
-            flooded, basin.Cells);
+            flooded, basin.Cells, building != null);
     }
 
     enum Kind { Nothing, Person, Sinks }
@@ -511,6 +520,7 @@ public sealed class CompPhobosDryDock : ThingComp
             DockRefusal.PersonBelow => "PhobosDryDock_PersonBelow".Translate((blocker?.LabelShort ?? "?").Named("NAME")).Resolve(),
             DockRefusal.SinkingThing => "PhobosDryDock_Sinks".Translate((blocker?.LabelShort ?? "?").Named("THING")).Resolve(),
             // Flooding is done only when every cell is water, draining only when none is: so any water left means "already flooded".
+            DockRefusal.HullUnbuilt => "PhobosDryDock_HullUnbuilt".Translate((unbuilt?.LabelShort ?? "?").Named("VEHICLE")).Resolve(),
             DockRefusal.HydraulicsResting => "PhobosDryDock_HydraulicsResting".Translate().Resolve(),
             DockRefusal.AlreadyDone => f.FloodedCells > 0 ? "PhobosDryDock_AlreadyFlooded".Translate().Resolve() : "PhobosDryDock_AlreadyDry".Translate().Resolve(),
             _ => "",

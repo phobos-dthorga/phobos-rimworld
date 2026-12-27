@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A hull's last stages, worked round her in the dock, and her sea trials (Framework 0.933.0; docs/development/strategic-submarine-yard.md, YD5 and YD9). -->
+  <PhobosHullYard_Built>{VEHICLE}: {STAGE} is done, and she is built. Flood the dock and take her out for her trials.</PhobosHullYard_Built>
+  <PhobosHullYard_RefuseMove>{VEHICLE} is still being built.</PhobosHullYard_RefuseMove>
+  <PhobosHullYard_FittingOut>Fitting out. Before she is in commission, her sea trials ask for:</PhobosHullYard_FittingOut>
+  <PhobosHullYard_TrialDepths>a dive to {DEPTHS}</PhobosHullYard_TrialDepths>
+  <PhobosHullYard_TrialSealed>{DONE} of {ALL} hours below with her plant running and air enough for everyone aboard</PhobosHullYard_TrialSealed>
+  <PhobosHullYard_TrialBudgets>weight, level, power, cooling and air all good at once while she is below</PhobosHullYard_TrialBudgets>
+  <PhobosHullYard_CommissionedLabel>In commission: {VEHICLE}</PhobosHullYard_CommissionedLabel>
+  <PhobosHullYard_CommissionedText>{VEHICLE} has finished her sea trials. She has been to every depth she was made for, lain a full day below on her own power and her own air, and come back up with nothing worse than tired people.\n\nShe is no longer fitting out. From today the colony has a {KIND} in commission.</PhobosHullYard_CommissionedText>
+</LanguageData>

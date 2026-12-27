@@ -23,6 +23,7 @@ public static class MoveRefusals
                 Seen.Note("vehicles.move-refused-set-up", vehicle);
                 return held;
             }
+            if (comp is CompPhobosHullYard { MoveRefusal: { } unfinished }) return unfinished;
             if (comp is CompPhobosCamp { HoldRefusal: { } camp }) return camp;
             if (comp is CompPhobosSubmersible { SettledRefusal: { } settled }) return settled;
         }

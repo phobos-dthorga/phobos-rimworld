@@ -55,7 +55,7 @@ public class SubmarinesMod : SettingsBookMod
     public const string PackageId = "PhobosDthorga.Submarines";
     /// <summary>The Harmony ID is the packageId; never change it once the mod is published. Nothing is patched yet.</summary>
     public const string HarmonyId = PackageId;
-    public const string ModVersion = "0.28.0";
+    public const string ModVersion = "0.29.0";
     public const string LogPrefix = "[D'thorga Submarines]";
 
     public static readonly Phobos.Logging.PhobosLog Logger = Framework.Logging.Logs.For("D'thorga Submarines");
@@ -94,12 +94,15 @@ public class SubmarinesMod : SettingsBookMod
         ApplyPace();
     }
 
-    /// <summary>Writes the pace into every staged build of this mod's (her frame): the Framework's frame reads it from its Def.</summary>
+    /// <summary>Writes the pace into every staged build of this mod's (her frame, and the stages worked round her): the Framework reads it from their Defs.</summary>
     void ApplyPace()
     {
         float scale = StagedBuildRule.Scale(Settings.buildPace);
         foreach (ThingDef def in content.AllDefs.OfType<ThingDef>())
+        {
             if (def.GetModExtension<PhobosStagedBuildExtension>() is { } stages) stages.workScale = scale;
+            if (def.GetCompProperties<VehicleSystems.CompProperties_PhobosHullYard>() is { } yard) yard.workScale = scale;
+        }
     }
 
     static void DrawGeneral(SettingsList list)

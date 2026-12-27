@@ -53,6 +53,9 @@ public class PhobosStagedBuildExtension : DefModExtension
     /// building, or a vehicle where D'thorga Framework's vehicle tie-in is loaded. None: the frame stays, finished.
     /// </summary>
     public ThingDef? becomes;
+    /// <summary>How many stages of the whole build are still to come once it has become that (Framework 0.933.0), so the player's count is the whole
+    /// build's: a hull's machinery, worked round her as a vehicle.</summary>
+    public int stagesAfter;
 
     public override IEnumerable<string> ConfigErrors()
     {
@@ -75,9 +78,7 @@ public class Building_PhobosStagedBuild : Building, IBuildingWork, IBuildingWork
     const float TellShare = 0.01f;
     const int TellEveryTicks = 2500;
 
-    int done;
-    float share;
-    Dictionary<ThingDef, int> brought = new();
+    readonly StagedWork work;
 
     int toldAt = -TellEveryTicks; // not saved: only spaces out the messages of hits
     int tilesPrinted = -1; // not saved: a cache of what the map's mesh shows
@@ -87,20 +88,21 @@ public class Building_PhobosStagedBuild : Building, IBuildingWork, IBuildingWork
     public PhobosStagedBuildExtension Stages => def.GetModExtension<PhobosStagedBuildExtension>() ?? Fallback;
     static readonly PhobosStagedBuildExtension Fallback = new();
 
+    public Building_PhobosStagedBuild() =>
+        work = new StagedWork(() => Stages.stages, () => Stages.workScale, whole: () => Stages.stages.Count + Stages.stagesAfter);
+
     /// <summary>How many stages stand.</summary>
-    public int Done => done;
-    public int StageCount => Stages.stages.Count;
-    public bool AllBuilt => done >= StageCount;
+    public int Done => work.Done;
+    public int StageCount => work.Count;
+    public bool AllBuilt => work.AllBuilt;
     /// <summary>The stage under way, or waiting for its goods; null once every stage stands.</summary>
-    public PhobosMapStage? Stage => AllBuilt ? null : Stages.stages[done];
+    public PhobosMapStage? Stage => work.Stage;
     /// <summary>The share of the stage under way that is built.</summary>
-    public float StageShare => share;
+    public float StageShare => work.Share;
 
     ThingWithComps IBuildingWork.Building => this;
 
     public int Hands => ManyHandsRule.ByLength(Mathf.Max(def.size.x, def.size.z), Stages.cellsPerHand, Stages.mostHands);
-
-    float StageWork(PhobosMapStage stage) => StagedBuildRule.StageWork(stage.personDays, Stages.workScale);
 
     // ---- Being on the map ----
 
@@ -133,65 +135,33 @@ public class Building_PhobosStagedBuild : Building, IBuildingWork, IBuildingWork
     }
 
     /// <summary>What taking it down gives back, good by good.</summary>
-    public Dictionary<ThingDef, int> GivenBack(float deconstructShare)
-    {
-        var used = new Dictionary<ThingDef, int>();
-        for (int i = 0; i < done && i < StageCount; i++)
-        {
-            foreach (ThingDefCountClass cost in Stages.stages[i].cost)
-                used[cost.thingDef] = (used.TryGetValue(cost.thingDef, out int n) ? n : 0) + cost.count;
-        }
-        var back = new Dictionary<ThingDef, int>();
-        foreach (ThingDef what in used.Keys.Union(brought.Keys))
-        {
-            int count = StagedBuildRule.GivenBack(brought.TryGetValue(what, out int b) ? b : 0, used.TryGetValue(what, out int u) ? u : 0, deconstructShare);
-            if (count > 0) back[what] = count;
-        }
-        return back;
-    }
+    public Dictionary<ThingDef, int> GivenBack(float deconstructShare) => work.GivenBack(deconstructShare);
 
     public override void ExposeData()
     {
         base.ExposeData();
-        Scribe_Values.Look(ref done, "PhobosStagedBuild_Done");
-        Scribe_Values.Look(ref share, "PhobosStagedBuild_Share");
-        Scribe_Collections.Look(ref brought, "PhobosStagedBuild_Brought", LookMode.Def, LookMode.Value);
-        if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
-        brought ??= new Dictionary<ThingDef, int>();
-        brought.RemoveAll(static pile => pile.Key == null || pile.Value <= 0);
-        done = Mathf.Clamp(done, 0, StageCount);
-        share = Mathf.Clamp01(share);
+        work.Expose("PhobosStagedBuild");
     }
 
     // ---- The work, as the Framework's building-work jobs see it ----
 
-    public List<(ThingDef what, int count)> Missing()
-    {
-        var missing = new List<(ThingDef, int)>();
-        if (Stage is not { } stage) return missing;
-        foreach (ThingDefCountClass cost in stage.cost)
-        {
-            int left = cost.count - (brought.TryGetValue(cost.thingDef, out int n) ? n : 0);
-            if (left > 0) missing.Add((cost.thingDef, left));
-        }
-        return missing;
-    }
+    public List<(ThingDef what, int count)> Missing() => work.Missing();
 
-    public bool ReadyForWork => Spawned && Stage != null && Missing().Count == 0;
+    public bool ReadyForWork => Spawned && work.Ready;
 
-    public int SkillNeeded => Stage?.skill ?? 0;
+    public int SkillNeeded => work.SkillNeeded;
 
-    public float Progress => share;
+    public float Progress => work.Share;
 
-    public void Brought(ThingDef what, int count) => brought[what] = (brought.TryGetValue(what, out int n) ? n : 0) + count;
+    public void Brought(ThingDef what, int count) => work.Brought(what, count);
 
     public bool Work(Pawn pawn, float amount)
     {
-        if (Stage is not { } stage) return true;
-        share = StagedBuildRule.Advance(share, amount, StageWork(stage));
+        if (Stage == null) return true;
+        bool finished = work.Work(amount);
         SetHitPoints();
         Redraw();
-        if (!StagedBuildRule.Finished(share)) return false;
+        if (!finished) return false;
         FinishStage();
         return true;
     }
@@ -199,25 +169,15 @@ public class Building_PhobosStagedBuild : Building, IBuildingWork, IBuildingWork
     /// <summary>The stage under way stands: its goods are built in, and the next stage waits for its own. Also the dev button's.</summary>
     public void FinishStage()
     {
-        if (Stage is not { } stage) return;
-        foreach (ThingDefCountClass cost in stage.cost)
-        {
-            int left = (brought.TryGetValue(cost.thingDef, out int n) ? n : 0) - cost.count;
-            if (left > 0) brought[cost.thingDef] = left;
-            else brought.Remove(cost.thingDef);
-        }
-        done++;
-        share = 0f;
+        if (work.FinishStage() is not { } stage) return;
         SetHitPoints();
         Redraw();
-        Messages.Message(AllBuilt
-                ? "PhobosStagedBuild_AllBuilt".Translate(LabelShort.Named("BUILD"))
-                : "PhobosStagedBuild_StageBuilt".Translate(LabelShort.Named("BUILD"), stage.label.Named("STAGE"), done.Named("NUMBER"), StageCount.Named("ALL")),
+        Messages.Message(work.StoodMessage(LabelShort, stage, last: AllBuilt && Stages.stagesAfter == 0),
             this, MessageTypeDefOf.PositiveEvent);
-        if (Seen.Wants("framework.staged-build.stage", this, done.ToString()))
-            Seen.Note("framework.staged-build.stage", this, stage.label, done.ToString(),
-                new[] { new KeyValuePair<string, double>("stage", done), new KeyValuePair<string, double>("stages", StageCount) });
-        FrameworkMod.Logger.Debug($"{LabelShort}: stage {done} of {StageCount} ({stage.label}) stands.");
+        if (Seen.Wants("framework.staged-build.stage", this, Done.ToString()))
+            Seen.Note("framework.staged-build.stage", this, stage.label, Done.ToString(),
+                new[] { new KeyValuePair<string, double>("stage", Done), new KeyValuePair<string, double>("stages", StageCount) });
+        FrameworkMod.Logger.Debug($"{LabelShort}: stage {Done} of {StageCount} ({stage.label}) stands.");
         justFinished = true;
         if (WaitsToGiveWay) TryGiveWay();
     }
@@ -278,9 +238,12 @@ public class Building_PhobosStagedBuild : Building, IBuildingWork, IBuildingWork
             }
             spawned = made;
         }
+        // What was brought and no stage used is set down beside it (Framework 0.933.0): a frame of an older save may hold goods its stages no longer ask for.
+        BuildingWorks.PutDown(work.TakeBrought(), at, map);
         Destroy(DestroyMode.Vanish);
         if (selected) Find.Selector.Select(spawned, playSound: false);
-        Messages.Message("PhobosStagedBuild_Became".Translate(was.Named("BUILD"), spawned.LabelShort.Named("BECOMES")), spawned, MessageTypeDefOf.PositiveEvent);
+        NamedArgument build = was.Named("BUILD"), now = spawned.LabelShort.Named("BECOMES");
+        Messages.Message(Stages.stagesAfter > 0 ? "PhobosStagedBuild_BecameMore".Translate(build, now) : "PhobosStagedBuild_Became".Translate(build, now), spawned, MessageTypeDefOf.PositiveEvent);
         if (Seen.Wants("framework.staged-build.became", spawned, becomes.defName))
             Seen.Note("framework.staged-build.became", spawned, was + " became " + spawned.LabelShort, becomes.defName);
         return true;
@@ -303,11 +266,9 @@ public class Building_PhobosStagedBuild : Building, IBuildingWork, IBuildingWork
         // Every hit is taken here, never by the game's hit points, so the frame is never destroyed and a finished stage never lost.
         absorbed = true;
         if (Stage is not { } stage || dinfo.Amount <= 0f) return;
-        float before = share;
-        share = StagedBuildRule.Hit(share, dinfo.Amount, stage.hitPoints);
+        float lost = work.Hit(dinfo.Amount), share = work.Share;
         SetHitPoints();
         Redraw();
-        float lost = before - share;
         if (lost <= 0f) return;
         // Told once an hour at most, and only for a hit that took a noticeable share, so a fire's many small hits do not fill the messages.
         int now = Find.TickManager.TicksGame;
@@ -325,32 +286,15 @@ public class Building_PhobosStagedBuild : Building, IBuildingWork, IBuildingWork
     /// <summary>The game's hit points follow what is built: the finished stages whole and the stage under way by its share, scaled to the Def's figure.</summary>
     void SetHitPoints()
     {
-        int finished = 0;
-        for (int i = 0; i < done && i < StageCount; i++) finished += Stages.stages[i].hitPoints;
-        int stageHitPoints = Stage?.hitPoints ?? 0;
         int total = Mathf.Max(1, Stages.TotalHitPoints);
-        int built = StagedBuildRule.HitPoints(finished, stageHitPoints, share);
+        int built = work.HitPoints();
         HitPoints = Mathf.Clamp(Mathf.RoundToInt(built * (float)MaxHitPoints / total), 1, MaxHitPoints);
     }
 
     // ---- What the player sees ----
 
     /// <summary>How much of the whole build stands, by its stages' work, 0 to 1: what the frame's tiles show.</summary>
-    public float WholeShare
-    {
-        get
-        {
-            float all = 0f, built = 0f;
-            for (int i = 0; i < StageCount; i++)
-            {
-                float days = Stages.stages[i].personDays;
-                all += days;
-                if (i < done) built += days;
-                else if (i == done) built += days * share;
-            }
-            return all <= 0f ? 1f : Mathf.Clamp01(built / all);
-        }
-    }
+    public float WholeShare => work.WholeShare;
 
     int TilesDue => Mathf.CeilToInt(WholeShare * def.size.x * def.size.z * StagedFrameLook.TilesPerCell);
 
@@ -366,7 +310,7 @@ public class Building_PhobosStagedBuild : Building, IBuildingWork, IBuildingWork
         tilesPrinted = TilesDue;
         StagedFrameLook.Print(layer, this, tilesPrinted, Stages.color);
         // The last stage that stands draws its own picture, where it has one (none yet for her: her art waits, docs/development/strategic-submarine-yard.md).
-        if (done > 0 && Stages.stages[Mathf.Min(done, StageCount) - 1].graphicData is { } picture)
+        if (Done > 0 && Stages.stages[Mathf.Min(Done, StageCount) - 1].graphicData is { } picture)
             picture.Graphic.Print(layer, this, 0f);
     }
 
@@ -378,22 +322,11 @@ public class Building_PhobosStagedBuild : Building, IBuildingWork, IBuildingWork
             if (text.Length > 0) text.Append('\n');
             text.Append(line);
         }
-        if (Stage is not { } stage)
-        {
+        if (AllBuilt)
             Line(Stages.becomes is { } becomes
                 ? "PhobosStagedBuild_InspectBecomes".Translate(StageCount.Named("ALL"), becomes.label.Named("BECOMES")).Resolve()
                 : "PhobosStagedBuild_InspectAllBuilt".Translate(StageCount.Named("ALL")).Resolve());
-            return text.ToString();
-        }
-        NamedArgument label = stage.label.Named("STAGE"), number = (done + 1).Named("NUMBER"), all = StageCount.Named("ALL");
-        // The one thing it waits for: its goods, else its builders.
-        List<(ThingDef what, int count)> missing = Missing();
-        if (missing.Count > 0)
-            Line("PhobosStagedBuild_InspectWants".Translate(label, number, all, missing.Select(static m => m.count + " " + m.what.label).ToCommaList(useAnd: true).Named("MISSING")).Resolve());
-        else
-            Line("PhobosStagedBuild_InspectWorking".Translate(label, number, all, share.ToStringPercent().Named("DONE"),
-                StageWork(stage) is var work && work > 0f ? (work * (1f - share) / StagedBuildRule.WorkPerPersonDay).ToString("0.#").Named("DAYS") : "0".Named("DAYS")).Resolve());
-        Line("PhobosStagedBuild_InspectHands".Translate(Hands.Named("HANDS"), stage.skill.Named("SKILL")).Resolve());
+        foreach (string line in work.InspectLines(Hands)) Line(line);
         return text.ToString();
     }
 

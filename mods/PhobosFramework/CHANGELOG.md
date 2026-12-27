@@ -4,6 +4,28 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.933.0] - 2026-12-28 - Draft
+
+A hull's last stages worked round her as a vehicle, and her sea trials (slice sub-yd-s3.2 and slice sub-yd-s3.3; docs/development/strategic-submarine-yard.md, YD5 and YD9; the owner's cards
+yd-flood-before-machinery and yd-trials). The figures and the words are agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **A dry dock keeps its gate shut while the boat in it is unfinished.** The button is grey and names the boat. A flood under way stops until she is built; draining
+  always works.
+- **A boat built in a dock has sea trials before she is in commission**: a dive to each of her depths, a day below with her plant and air running, and everything about
+  her in balance at once. Her inspect pane lists what is left, and a letter comes when she is done.
+
+### For modders
+
+- A vehicle can carry stages of its own build with CompProperties_PhobosHullYard: goods, work and builders as on a staged frame, then sea trials. PhobosStagedBuildExtension
+  has stagesAfter, so a frame counts the stages that come once it has become a vehicle.
+- HullYards.Commissioned is raised when a vehicle's trials are done, and HullYards.Standing says whether it is building, fitting out or in commission.
+
+### Save compatibility
+
+- Safe to update mid-game. Frames keep the stages they have, and every boat you already own is in commission. Goods brought to a frame that no stage uses are set down beside it when it becomes a boat.
+
 ## [0.931.0] - 2026-12-28 - Draft
 
 How plainly an aircraft shows on radar is worked out from what hangs on it: slice f35-s4 of the F-35B's design (docs/development/vehicle-f35b-signature-sensors.md; test rows 3239 to

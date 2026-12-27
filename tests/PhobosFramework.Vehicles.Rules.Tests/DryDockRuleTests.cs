@@ -39,6 +39,16 @@ public class DryDockRuleTests
     }
 
     [Fact]
+    public void AHullStillBeingBuiltHoldsTheFloodingAndNeverTheDraining()
+    {
+        // Her builders are below with her: it is her build that is named.
+        Assert.Equal(DockRefusal.HullUnbuilt, DryDockRule.Flood(Ready() with { HullUnbuilt = true, PersonBelow = true }));
+        // The dock's own faults still come first.
+        Assert.Equal(DockRefusal.WallGaps, DryDockRule.Flood(Ready() with { HullUnbuilt = true, WallGaps = 1 }));
+        Assert.Equal(DockRefusal.None, DryDockRule.Drain(Ready(100) with { HullUnbuilt = true }));
+    }
+
+    [Fact]
     public void ABrokenGateRefusesBothWays()
     {
         DockFacts broken = Ready() with { GateHitPoints = 700 };
