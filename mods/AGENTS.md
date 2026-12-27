@@ -94,8 +94,8 @@ for word; the root's rules apply here too.
 - **The catalogue's `uploads` list is written by the uploader and `workshop.py uploads --backfill` only**, never by hand: it is how the
   news knows which versions each upload carried.
 - Every mod has a README that opens with **Read this first (gotchas)**: requirements and load order,
-  whether it is safe to add to and remove from a save, settings to decide before starting a colony, and
-  whether it is tested in game. Follow `docs/development/player-language.md`.
+  whether it is safe to add to and remove from a save, and settings to decide before starting a colony.
+  Follow `docs/development/player-language.md`.
 
 ## Player language and localisation
 
