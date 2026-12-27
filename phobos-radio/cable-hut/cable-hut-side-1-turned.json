@@ -1,0 +1,37 @@
+{
+  "file": "cable-hut-side-1-turned.png",
+  "sha256": "7da978b95a615d8cd4c2619af86da9c5d47b7bedf64794c02b6f208cc3acbc7f",
+  "date": "2026-12-27T19:20:37",
+  "prompt": "STEEP VIEW FROM ABOVE AND SLIGHTLY IN FRONT, EXACTLY AS IMAGE 1 IS DRAWN: the camera looks nearly straight down, so the flat roof fills the upper three quarters of the object and only a low strip of wall shows below it. No isometric angle, no diagonal edges, no second wall: every edge of the roof runs level or upright on the canvas.\n\nBACKGROUND: one flat, plain, pure white, right up to the object's black outline on every side. No dark backdrop, no gradient, no glow, no halo, no shadow on the ground.\n\nImage 1 is a small square brick hut seen from its front. Draw THE SAME HUT turned a quarter, so that we look at its RIGHT-HAND END wall: that wall faces the bottom of the canvas, and the front with the door faces the LEFT edge of the canvas, out of sight.\n\nWhat we see, from the top of the canvas to the bottom:\n1. The same roof slab, turned a quarter with the hut: the large square ventilator is now in the UPPER half of the roof and the round hatch lid is in the LOWER half, one above the other, both in the middle from left to right.\n2. Along the lower edge of the roof, a plain dark edge.\n3. The end wall, a low strip of plain dark red brick with no opening in it. NO door on it.\n4. At the far LEFT end of that strip, just past the corner, the three thick black cables seen from the side: one behind the other, so they look like a single thick black curve that comes out to the left, bends down and ends in the low square grey concrete block. They stick out only a little beyond the wall.\n5. The thin grey concrete step along the foot of the wall.\n\nKeep from Image 1, unchanged: the overall size and outline, the pale grey concrete roof slab with its raised rim, the ventilator and the hatch at their same size and in their same materials, the narrow dark gutter, the dark red brick with its thin mortar lines, the grey step along the foot of the wall, and the height of the wall strip.\n\nStyle: exactly as Image 1, a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read at once when drawn only 128 pixels wide.\n\nSquare canvas, the hut centred and filling about 88 percent of it. No text, letters, numbers, signs, logos, lamps, lights, dials, people, animals or plants. No mast, aerial, pole or fence, and no wires in the air.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/cable-hut-sides-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "asked_by": "D'thorga Companion's art and sound plugin, with the owner's own key",
+  "cost_usd": null,
+  "cost_is_estimate": true,
+  "cost_note": "what it cost is in the Companion, under what plugins did and in the month's sum",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/CableHut.png",
+      "sha256": "dfab63e333d3a749eeea45983fb8ea56e7d07af574db0691cc1046dcbb1fcd71",
+      "role": "the same hut seen from its front, our approved picture: keep every material, colour, proportion and line weight; draw it turned as the words say"
+    }
+  ],
+  "edited_from": "cable-hut-side-1.png",
+  "edited_from_sha256": "59d0280bf52e5ca2cdec78029f3134e70c7a2881ca08ab178a940fec0cd5ded6",
+  "edited_by": "assets/phobos-radio/turn_cable_hut_roof.py: the vent's slats and the hatch's lid turned with the hut"
+}
