@@ -1,4 +1,489 @@
 {
  "schemaVersion": 1,
- "decisions": []
+ "decisions": [
+  {
+   "id": "sv2-kept-letters",
+   "question": "With Altered Carbon 2: somebody's body has died, but their stack is safe on a shelf. What should their pen pals notice until they wake in a new body?",
+   "options": [
+    {
+     "id": "silence",
+     "label": "Silence, then an explanation",
+     "detail": "Letters to them wait unanswered. When they wake they answer, and say why they were gone"
+    },
+    {
+     "id": "told",
+     "label": "They are told at once",
+     "detail": "The colony writes: 'between bodies, back soon'. Nobody worries, and nobody wonders"
+    },
+    {
+     "id": "ended",
+     "label": "It ends, as a death does today",
+     "detail": "The friendship closes with the body and has to be started again"
+    }
+   ],
+   "lean": "silence",
+   "why": "A stack on a shelf cannot write, so silence is what a friend far away would really see; and coming back from it is a letter worth reading",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s2"
+   ]
+  },
+  {
+   "id": "sv2-new-hands",
+   "question": "In a new body, do a person's hours of practice (radio, driving, flying) come back whole?",
+   "options": [
+    {
+     "id": "whole",
+     "label": "Whole, at once",
+     "detail": "The mind knows how. Their mod already makes a new sleeve clumsy for a time"
+    },
+    {
+     "id": "over-a-quadrum",
+     "label": "Half at once, the rest over a quadrum",
+     "detail": "The hands have to learn: 15 days until the last hour counts again"
+    }
+   ],
+   "lean": "whole",
+   "why": "Altered Carbon has sleeve shock for exactly this, and paying twice for one thing feels like a fault",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s2"
+   ]
+  },
+  {
+   "id": "sv-go-s2",
+   "question": "Altered Carbon 2, slice sv-s2: one answer to 'who is this person', so a licence, callsign, practice hours, papers and pen pals follow someone to a new body. Build it?",
+   "options": [
+    {
+     "id": "go",
+     "label": "Go, build it",
+     "detail": "Three steps. The first two change nothing you can see; the third mends the fault"
+    },
+    {
+     "id": "later",
+     "label": "Not yet",
+     "detail": "Until then, a new body costs somebody all of those"
+    },
+    {
+     "id": "change",
+     "label": "Change the plan first",
+     "detail": "Say what in a note"
+    }
+   ],
+   "lean": "go",
+   "why": "It mends a real fault, and four of the other slices stand on it",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s2"
+   ]
+  },
+  {
+   "id": "sv3-which",
+   "question": "Which Altered Carbon machines should take our standby battery?",
+   "options": [
+    {
+     "id": "two",
+     "label": "The gestator and the sleeve casket",
+     "detail": "A gestator holds its sleeve for 8 hours on lead-acid or 14 on lithium, then has its own day of grace. A casket keeps its sleeper for 5 or 9 hours"
+    },
+    {
+     "id": "and-matrix",
+     "label": "Those and the matrix",
+     "detail": "The matrix draws 2,500 W, so it would last under half an hour, and only casts depend on it"
+    },
+    {
+     "id": "none",
+     "label": "None",
+     "detail": "A plain battery on its own wire already holds twelve times as much as ours. Only the bay and the radiation part are built"
+    }
+   ],
+   "lean": "two",
+   "why": "Those two keep somebody alive on little power, and each then warns with its hours left",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s3"
+   ]
+  },
+  {
+   "id": "sv3-bay",
+   "question": "Which vehicles may carry a powered casket bay, for a sleeve or a sleeper on the move?",
+   "options": [
+    {
+     "id": "litters",
+     "label": "Any with the litter kit",
+     "detail": "One litter place becomes the bay: ambulances, the medevac helicopter, trucks fitted for the wounded"
+    },
+    {
+     "id": "medical",
+     "label": "Only ambulances and medevac aircraft",
+     "detail": "Rarer, and a reason to own one"
+    },
+    {
+     "id": "none",
+     "label": "None for now",
+     "detail": "Sleeves travel in a caravan as they do today"
+    }
+   ],
+   "lean": "litters",
+   "why": "It asks for a real fitting and gives up a real place, with no list of vehicles to keep",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s3"
+   ]
+  },
+  {
+   "id": "sv-go-s3",
+   "question": "Altered Carbon 2, slice sv-s3: a standby battery for gestators and sleeve caskets, a casket bay for vehicles, and radiation that reaches people inside containers. Build it?",
+   "options": [
+    {
+     "id": "go",
+     "label": "Go, build it",
+     "detail": "Small, and it waits on nothing"
+    },
+    {
+     "id": "later",
+     "label": "Not yet",
+     "detail": "A growing sleeve keeps the one day of grace their mod gives it"
+    },
+    {
+     "id": "change",
+     "label": "Change the plan first",
+     "detail": "Say what in a note"
+    }
+   ],
+   "lean": "go",
+   "why": "Small and useful, though the least needed of the five: their mod's own day of grace covers most power cuts",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s3"
+   ]
+  },
+  {
+   "id": "sv4-grades",
+   "question": "When a needlecast rides one of our data links, should a slow link give a poorer body, or no cast at all?",
+   "options": [
+    {
+     "id": "three",
+     "label": "Three grades",
+     "detail": "Full on a microwave path; poor sight and slow hands on wide data; only walking, carrying and fetching on a slow modem"
+    },
+    {
+     "id": "two",
+     "label": "Two grades",
+     "detail": "Full, or orders only"
+    },
+    {
+     "id": "one",
+     "label": "Full or nothing",
+     "detail": "A link either carries a whole cast or none. Simplest to understand"
+    }
+   ],
+   "lean": "three",
+   "why": "Every step up in your links then shows in a person, and even the first modem is good for something",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s4"
+   ]
+  },
+  {
+   "id": "sv4-default",
+   "question": "The link to a cast body has dropped, and it has one hour left to act on its own. What should it do, unless you told it otherwise?",
+   "options": [
+    {
+     "id": "home",
+     "label": "Go home",
+     "detail": "To the nearest bed, vehicle or camp of yours, and lie down there"
+    },
+    {
+     "id": "hold",
+     "label": "Lie down where it is",
+     "detail": "Safest in a building; a poor choice in a field in winter"
+    },
+    {
+     "id": "carry-on",
+     "label": "Carry on with its work",
+     "detail": "Useful for hauling, dangerous near a fight"
+    }
+   ],
+   "lean": "home",
+   "why": "A body that falls in the open is the one that is lost, and an hour is usually enough to reach a roof",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s4"
+   ]
+  },
+  {
+   "id": "sv-go-s4",
+   "question": "Altered Carbon 2, slice sv-s4: past their own range, a needlecast rides our data links, as good as the link is. Build it, after sv-s2?",
+   "options": [
+    {
+     "id": "go",
+     "label": "Go, build it",
+     "detail": "First between places that each have a station. Caravans and satellites follow later"
+    },
+    {
+     "id": "later",
+     "label": "Not yet",
+     "detail": "Casts keep their own range only"
+    },
+    {
+     "id": "change",
+     "label": "Change the plan first",
+     "detail": "Say what in a note"
+    }
+   ],
+   "lean": "go",
+   "why": "It gives dishes and repeaters a new reason to exist, and touches none of their balance",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s4"
+   ]
+  },
+  {
+   "id": "sv6-one-kind",
+   "question": "No distress beacon exists in our mods yet, though the aircraft, life raft and submarine designs each name one. Should the stack beacon be built as the one kind they all share?",
+   "options": [
+    {
+     "id": "shared",
+     "label": "One kind for all",
+     "detail": "A little more work now. Aircraft, rafts and the submarine's buoy then only light it"
+    },
+    {
+     "id": "stacks",
+     "label": "For stacks only",
+     "detail": "Smaller now, and rebuilt when the first aircraft needs one"
+    }
+   ],
+   "lean": "shared",
+   "why": "Three designs already want it, and a second kind would be a rule kept in two places",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s6"
+   ]
+  },
+  {
+   "id": "sv6-whose",
+   "question": "When a map closes with stacks left on it, whose are kept as a place you can go back to?",
+   "options": [
+    {
+     "id": "own",
+     "label": "Your own people's",
+     "detail": "Colonists, slaves and anyone who was yours. Everybody else's are gone, as today"
+    },
+    {
+     "id": "and-friends",
+     "label": "Yours, and your allies' people",
+     "detail": "A fallen ally found is a favour owed. More marks on the map"
+    },
+    {
+     "id": "all",
+     "label": "Everyone's",
+     "detail": "Raiders too. After a big battle that could be dozens of marks"
+    }
+   ],
+   "lean": "own",
+   "why": "It keeps the map quiet and each mark a person you know; it can be widened later without harm to a save",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s6"
+   ]
+  },
+  {
+   "id": "sv6-who-hears",
+   "question": "Which of your satellites should be able to hear a distress beacon?",
+   "options": [
+    {
+     "id": "any",
+     "label": "Any with a working radio",
+     "detail": "Real satellites of many kinds carry a small search receiver as a guest"
+    },
+    {
+     "id": "payload",
+     "label": "Only one launched with a search receiver",
+     "detail": "A choice at launch, with its own cost and weight"
+    }
+   ],
+   "lean": "any",
+   "why": "A first satellite then does something for people who never send a message by it",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s6"
+   ]
+  },
+  {
+   "id": "sv-go-s6",
+   "question": "Altered Carbon 2, slice sv-s6: a stack left behind far away becomes a place on the map, calls for 30 days, and can be found and fetched. Build it, after sv-s2?",
+   "options": [
+    {
+     "id": "go",
+     "label": "Go, build it",
+     "detail": "Today such a person is simply gone"
+    },
+    {
+     "id": "later",
+     "label": "Not yet",
+     "detail": "Bring every stack home by hand, as now"
+    },
+    {
+     "id": "change",
+     "label": "Change the plan first",
+     "detail": "Say what in a note"
+    }
+   ],
+   "lean": "go",
+   "why": "The most ours of all the ideas, it only ever saves people, and three other designs get their beacon",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s6"
+   ]
+  },
+  {
+   "id": "sv7-giving",
+   "question": "How does a person give a copy of their mind to the data store? One copy is about 2 TB and takes 4 to 6 hours over your cables.",
+   "options": [
+    {
+     "id": "lie-down",
+     "label": "They lie in the neural connector",
+     "detail": "Half a day away from work each time. You order it, or set it to every quadrum"
+    },
+    {
+     "id": "asleep",
+     "label": "While they sleep",
+     "detail": "From a bed near the matrix, over a night. Free, so everybody would always have one"
+    },
+    {
+     "id": "unnoticed",
+     "label": "By itself, always",
+     "detail": "By wireless, six days for each person, one after another"
+    }
+   ],
+   "lean": "lie-down",
+   "why": "A copy worth having should cost a morning, or nobody ever fears a death again",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s7"
+   ]
+  },
+  {
+   "id": "sv7-two",
+   "question": "Somebody was restored from their copy, and then their lost stack is found after all. What is the one on the stack?",
+   "options": [
+    {
+     "id": "both",
+     "label": "A second one of them",
+     "detail": "Both are people. The one found keeps the lost days; the one restored has papers as a copy. What happens next is yours"
+    },
+    {
+     "id": "first-wins",
+     "label": "The first one, and the restored one is the copy's guest",
+     "detail": "The found one takes back the name, licence and letters; the restored one is asked to become their own person"
+    },
+    {
+     "id": "never",
+     "label": "It cannot be woken",
+     "detail": "A stack whose person is alive elsewhere stays asleep until you wipe it"
+    }
+   ],
+   "lean": "both",
+   "why": "It is the honest answer, the hard one, and the duplicates you already have can carry it",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s7"
+   ]
+  },
+  {
+   "id": "sv-go-s7",
+   "question": "Altered Carbon 2, slice sv-s7: a copy of a person kept in the data store, and in a second home by link, for the day their stack is destroyed. Its setting starts off. Build it, after sv-s2?",
+   "options": [
+    {
+     "id": "go",
+     "label": "Go, build it",
+     "detail": "It no longer waits for the computers kit's copies"
+    },
+    {
+     "id": "later",
+     "label": "Not yet",
+     "detail": "A destroyed stack stays the end"
+    },
+    {
+     "id": "change",
+     "label": "Change the plan first",
+     "detail": "Say what in a note"
+    }
+   ],
+   "lean": "later",
+   "why": "It takes the most from a death of anything here. Play with the beacon first, and see whether you still want it",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s7"
+   ]
+  },
+  {
+   "id": "sv-go-s19",
+   "question": "Slice sv-s19: ask a prisoner over days, or read a captured stack in a night, for what that person truly knew of their faction's plans. The stack bears a mark afterwards. Build it?",
+   "options": [
+    {
+     "id": "go",
+     "label": "Go, build it",
+     "detail": "Prisoners work for every player; stacks only with Altered Carbon 2. 'Minds may be questioned' starts on"
+    },
+    {
+     "id": "prisoners",
+     "label": "Prisoners only for now",
+     "detail": "The kind half, for everybody. Stacks wait"
+    },
+    {
+     "id": "later",
+     "label": "Not yet",
+     "detail": "Plans are learned by radio and radar only, as now"
+    }
+   ],
+   "lean": "go",
+   "why": "Asking a prisoner was designed with the attack plans and never built, and the two share nearly all their work",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s19"
+   ]
+  },
+  {
+   "id": "sv-go-s20",
+   "question": "Slice sv-s20: in the fine chemicals works' trials, an empty sleeve may stand in for a prisoner. Build it together with the trials, when they come?",
+   "options": [
+    {
+     "id": "with-trials",
+     "label": "Yes, with the trials",
+     "detail": "One more rung on the ladder, in the same change"
+    },
+    {
+     "id": "after",
+     "label": "Later, by itself",
+     "detail": "The trials come first without it"
+    }
+   ],
+   "lean": "with-trials",
+   "why": "The kind way should be there from the first day the cruel one is",
+   "from": "docs/development/altered-carbon-plans.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sv-s20"
+   ]
+  }
+ ]
 }

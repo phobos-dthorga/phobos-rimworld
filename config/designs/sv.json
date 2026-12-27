@@ -4,7 +4,8 @@
   "id": "sv",
   "title": "Altered Carbon 2 tie-ins: minds on our links, bodies kept by our machines",
   "records": [
-   "docs/development/altered-carbon-tie-ins.md"
+   "docs/development/altered-carbon-tie-ins.md",
+   "docs/development/altered-carbon-plans.md"
   ]
  },
  "slices": [
@@ -23,36 +24,72 @@
     "date": "2026-12-27",
     "words": "All six picks, each planned (card sv-first-steps)"
    },
-   "built": [{"commit": "bf5c550de"}]
+   "built": [
+    {
+     "commit": "bf5c550de"
+    }
+   ]
   },
   {
    "id": "sv-s2",
    "name": "One answer to 'who is this person' in the Framework, so a person's records follow the mind to a new body; a copied mind read as a duplicate",
-   "state": "sketch",
+   "state": "firm",
    "after": [
     "sv-s1"
    ],
    "rows": [
-    "SV37"
+    "SV37",
+    "SV84-SV93"
+   ],
+   "touches": [
+    "src/PhobosFramework/Identity/",
+    "src/PhobosFramework/Persistence/Practice.cs",
+    "src/PhobosFramework/Correspondence/Correspondences.cs",
+    "src/PhobosFramework/Settling/HeldMemories.cs",
+    "src/PhobosRadio/Services/RadioLicences.cs",
+    "mods/PhobosFramework/LoadFolders.xml",
+    "config/code-guards.json",
+    "config/patch-watch.json",
+    "record: docs/development/tie-in-register.md"
    ]
   },
   {
    "id": "sv-s3",
-   "name": "A standby battery for their life support, casket bays on a vehicle, and blasts that reach people held in caskets",
-   "state": "sketch",
+   "name": "A standby battery that holds a gestator's sleeve and a casket's sleeper, a casket bay on a vehicle, and radiation that reaches people inside containers",
+   "state": "firm",
    "rows": [
     "SV25",
     "SV36",
-    "SV45"
+    "SV45",
+    "SV94-SV100"
+   ],
+   "touches": [
+    "src/PhobosFramework/Power/CompPhobosStandbyBattery.cs",
+    "mods/PhobosRadioFramework/Common/Defs/Radio/Upgrades.xml",
+    "src/PhobosFramework/Strikes/NuclearStrikeWork.cs",
+    "src/PhobosFramework.Vehicles/Litter/CompPhobosLitter.cs",
+    "src/PhobosFramework.Vehicles/Systems/VehicleChargeReserve.cs",
+    "config/patch-watch.json"
    ]
   },
   {
    "id": "sv-s4",
-   "name": "A cast on our links: the second road, grades by bit rate, delay felt in the hands, and what a body does when the link drops",
-   "state": "sketch",
+   "name": "A cast on our links: the second road, three grades by speed, delay felt in the hands, and an hour's grace when the link drops",
+   "state": "firm",
+   "after": [
+    "sv-s2"
+   ],
    "rows": [
     "SV1-SV3",
-    "SV12"
+    "SV12",
+    "SV101-SV108"
+   ],
+   "touches": [
+    "src/PhobosRadio/Services/DataWays.cs",
+    "src/PhobosRadio/Services/RoundTrips.cs",
+    "src/PhobosFramework.Vehicles/Remote/RemoteControl.cs",
+    "mods/PhobosRadioFramework/LoadFolders.xml",
+    "record: docs/development/signal-delay.md"
    ]
   },
   {
@@ -68,23 +105,43 @@
   },
   {
    "id": "sv-s6",
-   "name": "The stack beacon, the pinger at sea, the pilot as the black box, and the last burst",
-   "state": "sketch",
+   "name": "The stack beacon: a left-behind stack becomes a place on the world, calls for thirty days, and is found by satellite and bearing and fetched; one distress beacon for every design; the pilot as the black box",
+   "state": "firm",
+   "after": [
+    "sv-s2"
+   ],
    "rows": [
-    "SV39-SV41",
-    "SV63"
+    "SV39",
+    "SV41",
+    "SV63",
+    "SV109-SV115",
+    "SV117"
+   ],
+   "touches": [
+    "src/PhobosFramework/Emitters/Emitters.cs",
+    "src/PhobosRadio/Services/DirectionFinding.cs",
+    "src/PhobosRadio/Space/",
+    "src/PhobosFramework.Vehicles/Sling/SlingWreck.cs",
+    "record: docs/development/autonomous-aircraft.md"
    ]
   },
   {
    "id": "sv-s7",
-   "name": "Backup by link, and the size of a mind",
-   "state": "sketch",
+   "name": "Backup by link: a mind as a file in the store, a second copy in another home, and coming back without the days since",
+   "state": "firm",
+   "after": [
+    "sv-s2"
+   ],
    "rows": [
     "SV13",
-    "SV14"
+    "SV14",
+    "SV119-SV128"
    ],
-   "waits": [
-    "the computers kit's copies (CK16), which are on no list yet"
+   "touches": [
+    "src/PhobosFramework/Computing/DataStore.cs",
+    "src/PhobosRadio/Services/DataWays.cs",
+    "src/PhobosFramework/Uninstall/",
+    "record: docs/development/computers-kit.md"
    ]
   },
   {
@@ -167,12 +224,12 @@
   },
   {
    "id": "sv-s16",
-   "name": "Dealings with minds held: questioning, fast-time questioning, expendables, the trial sleeve, spare parts, the copy mill, ten of your best, sentences on the shelf, allies' dead, neutroamine as a lever, the burning",
+   "name": "Dealings with minds held: fast-time questioning, expendables, spare parts, the copy mill, ten of your best, sentences on the shelf, allies' dead, neutroamine as a lever, the burning",
    "state": "sketch",
    "rows": [
-    "SV65",
     "SV66",
-    "SV73-SV78",
+    "SV73",
+    "SV75-SV78",
     "SV80-SV82"
    ],
    "waits": [
@@ -181,13 +238,15 @@
   },
   {
    "id": "sv-s17",
-   "name": "Spies and puppets: the sleeper, wearing their face, the puppet leader, rolling someone back, safekeeping, the tapped relay, conscripts from the shelf",
+   "name": "Spies and puppets: the sleeper, wearing their face, rolling someone back, safekeeping, the tapped relay, conscripts from the shelf",
    "state": "sketch",
    "after": [
     "sv-s7"
    ],
    "rows": [
-    "SV67-SV72",
+    "SV67",
+    "SV68",
+    "SV70-SV72",
     "SV79"
    ]
   },
@@ -196,7 +255,69 @@
    "name": "Done to the colony: raiders who come for its stacks and ransom them, and an ally's embassy sleeve as their eyes",
    "state": "sketch",
    "rows": [
-    "SV83"
+    "SV83",
+    "SV118",
+    "SV129"
+   ]
+  },
+  {
+   "id": "sv-s19",
+   "name": "Asking what a person truly knew: a prisoner over days, or a captured mind in a night, with a mark left on it",
+   "state": "firm",
+   "rows": [
+    "SV65",
+    "SV130-SV134"
+   ],
+   "touches": [
+    "src/PhobosFramework/Knowledge/",
+    "mods/PhobosFramework/Common/Defs/Phobos/Framework/Knowledge.xml",
+    "record: docs/development/faction-attacks.md"
+   ]
+  },
+  {
+   "id": "sv-s20",
+   "name": "The trial sleeve: a body with nobody in it as a rung on the trial ladder and as a living host",
+   "state": "firm",
+   "after": [
+    "fc-s12"
+   ],
+   "rows": [
+    "SV74",
+    "SV135-SV137"
+   ],
+   "touches": [
+    "record: docs/development/chemistry-fine-chemicals.md"
+   ]
+  },
+  {
+   "id": "sv-s21",
+   "name": "The puppet leader: a leader's stack held and an edited one handed back; the 'person to hold' the leash waits for",
+   "state": "sketch",
+   "after": [
+    "sv-s2",
+    "sv-s7"
+   ],
+   "waits": [
+    "the owner's word for spies (card sv-spies: as sketches only)",
+    "client states' trust ledger (DS7, docs/development/client-states-wars-diplomacy.md)"
+   ],
+   "rows": [
+    "SV69"
+   ]
+  },
+  {
+   "id": "sv-s22",
+   "name": "The pinger: a stack lost at sea calls under water, for the working boat's sounder and the submarine's ears",
+   "state": "sketch",
+   "after": [
+    "sv-s6"
+   ],
+   "waits": [
+    "the working boats' search under water (docs/development/working-boats.md)"
+   ],
+   "rows": [
+    "SV40",
+    "SV116"
    ]
   }
  ]
