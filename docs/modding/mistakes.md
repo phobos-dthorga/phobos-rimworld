@@ -37,6 +37,7 @@ still waiting to be fixed when written up here.
 | A stopped generator still heats its room | The game's powered heat pusher asks only whether power is on | A heat pusher that also asks your output |
 | The power button shows the wrong state, and the player's choice is ignored | Only half of `CompFlickable`'s switch was set | Set both halves |
 | Death a few minutes after "stops short of death" | A hediff capped just below lethal, with the need left empty | Cap with real time to spare |
+| Every build takes as long as the first, and replaces every DLL though nothing changed | `DebugType` set to `none` in `Directory.Build.targets`, too late for the build tools to heed | Set it in `Directory.Build.props` or in the project |
 | Something runs ten times faster than its description says | A speed-up written into both the rate and the work it is divided by | Put the speed-up in one place, and work out the result by hand |
 | Animals starve beside the food they eat | Food sorted without each eater's diet | Match the food's type to the eater's |
 | Eggs that should never rot do | Rot written directly, skipping the game's checks | Ask `CompRottable.Active`, and use the thing's own temperature |
@@ -942,6 +943,19 @@ looks right on its own.
 
 **Ours:** one change on 9 Nov 2026 gave the drill rig a rate of 10 and cut its work for a unit of deepchem from 60 to 6. Its description was found to be wrong on 28 Dec 2026, and
 checking the true figure in the code showed the fault. Framework 0.914.2 put the work back to 60.
+
+## Debug files switched off too late
+
+**What you see.** Building takes just as long when nothing changed, and every DLL is written again each time. Now and then something reading a DLL finds it missing or
+locked, because a build is replacing it at that moment.
+
+**Why.** `Directory.Build.targets` is read after .NET's own build files have decided that a `.pdb` file will be made. `<DebugType>none</DebugType>` there still stops the
+file, but the build goes on expecting it. It never finds it, so it takes the project as out of date and compiles it again.
+
+**The fix.** Put that line in `Directory.Build.props`, which is read first, or in the project file. Then build twice: the second build should leave the DLL's time alone.
+
+**Ours:** all 40 of our projects compiled again at every check before a commit, and checks running beside them met DLLs half replaced and failed at random. Fixed on
+28 Dec 2026: the checks went from 206 seconds to about 75, and the ones that read our DLLs now wait for the builds.
 
 ## Catching these before players do
 

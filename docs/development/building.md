@@ -717,7 +717,7 @@ Every HarmonyPatch attribute was read.
 (`python scripts/check-all.py && git commit ...`), as AGENTS.md requires. It is phobos-modkit's gate: it builds every project, runs
 every rule-test project and the Python tests, and checks links, mod layout, text keys, vehicle schemas, the research tree, version
 copies and changelogs, printing only what failed. Its steps are in `config/gate.json`, found by glob, so a new project is never left
-out. `--only` and `--skip` narrow it while iterating. The commands below are some of its steps, for running one alone:
+out. **It builds first, and only then runs what reads the built DLLs** (28 Dec 2026). `--only` and `--skip` narrow it while iterating. The commands below are some of its steps, for running one alone:
 
 ```text
 python scripts/check-doc-links.py
@@ -839,7 +839,8 @@ after a Framework version change came out byte for byte the same. Raising a firs
 
 The sources and dates are in the [RimWorld modding reference](rimworld-modding-reference.md#building-c-mods).
 `Directory.Build.props` sets the shared options (the latest C# language version, nullable references, deterministic builds,
-no git commit in the assembly's version, warnings as errors, no `.deps.json`), and `Directory.Build.targets` everything that
+no git commit in the assembly's version, warnings as errors, no `.deps.json`, and no debug files, which must be set there for an unchanged
+project not to be compiled again), and `Directory.Build.targets` everything that
 depends on the target: `GameVersion` (1.7), the output folder
 `mods/$(ModFolder)/$(TieInFolder)$(GameVersion)/Assemblies/` (set as `OutDir`, `TargetDir` and `TargetPath`, because the SDK
 has already derived those from `OutputPath` by the time the file is imported), the Krafs reference, Harmony
