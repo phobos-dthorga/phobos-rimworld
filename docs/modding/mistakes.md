@@ -39,6 +39,7 @@ still waiting to be fixed when written up here.
 | Death a few minutes after "stops short of death" | A hediff capped just below lethal, with the need left empty | Cap with real time to spare |
 | Every build takes as long as the first, and replaces every DLL though nothing changed | `DebugType` set to `none` in `Directory.Build.targets`, too late for the build tools to heed | Set it in `Directory.Build.props` or in the project |
 | Something runs ten times faster than its description says | A speed-up written into both the rate and the work it is divided by | Put the speed-up in one place, and work out the result by hand |
+| A tool that reads saves finds a caravan's vehicles or people missing, or takes parked ones for a caravan | A caravan's pawns are saved with the world's pawns, not inside the caravan | Look in `worldPawns`, and read what happened, not where a switch stands |
 | Animals starve beside the food they eat | Food sorted without each eater's diet | Match the food's type to the eater's |
 | Eggs that should never rot do | Rot written directly, skipping the game's checks | Ask `CompRottable.Active`, and use the thing's own temperature |
 | The real step has your effect, the estimate doesn't | One overload patched; the game calls another | Find every overload's callers first |
@@ -943,6 +944,18 @@ looks right on its own.
 
 **Ours:** one change on 9 Nov 2026 gave the drill rig a rate of 10 and cut its work for a unit of deepchem from 60 to 6. Its description was found to be wrong on 28 Dec 2026, and
 checking the true figure in the code showed the fault. Framework 0.914.2 put the work back to 60.
+
+## A caravan looked for in the wrong part of the save
+
+**What you see.** A script that reads saves finds no caravans, or judges a vehicle nobody is with as if it were in one.
+
+**Why.** A caravan saves only references to its pawns. The pawns themselves, vehicles too, are under `world/worldPawns`. A vehicle saved inside a world object is one **left
+parked** on the world map, by Vehicle Framework.
+
+**The fix.** Look in `worldPawns` for a caravan's own. And check that the thing you're judging really happened: a heater switched on isn't a heater burning.
+
+**Ours:** a check of the night heater read one parked tractor for five days. It called the heater good while the weather was mild and faulty once it turned cool. Framework 0.914.4
+saves when the heater burned, and the check reads that.
 
 ## Debug files switched off too late
 

@@ -300,6 +300,8 @@
         <min>0</min>
         <max>1</max>
         <hidden>true</hidden>
+        <!-- Framework 0.914.4: saved as the cab's own is (Systems_Cabin.xml, nightHeaterRunning), for an open vehicle's save check (row 27). -->
+        <keepHistory>true</keepHistory>
         <derivedFrom>
           <li Class="Phobos.VehicleSystems.Input_Condition">
             <condition Class="Phobos.VehicleSystems.When_All">

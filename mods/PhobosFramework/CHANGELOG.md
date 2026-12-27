@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.914.4] - 2026-12-28 - Draft
+
+Test row 27 was taken back on 27 Dec 2026 by a check that took a tractor left parked on the world map for a caravan's camp. The tractor was right and the check was
+wrong (docs/development/test-automation.md): it now reads a vehicle only where the night heater has burned for two hours, which this version saves. No setting is
+added, removed or given a new default.
+
+### Added
+
+- **A vehicle remembers when its night heater burned over the last day**, also after you save and load. Engineer mode's graph on the Systems tab shows it.
+
+### Save compatibility
+
+- Safe to update mid-game. The heater's record starts empty and fills as you play.
+
 ## [0.914.3] - 2026-12-28 - Draft
 
 A flashstorm is a game condition beside the weather, so what read only the weather missed its lightning. The owner's cards of 28 Dec 2026: "Hold, and 30 min after" for

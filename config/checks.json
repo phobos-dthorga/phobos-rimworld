@@ -241,14 +241,14 @@
       "source": "save",
       "select": {
         "class": "*VehiclePawn",
-        "place": "world object"
+        "place": "world pawn"
       },
       "read": {
-        "heater": "PhobosVehicleSystems_Loads[nightHeater]",
         "coolant": "PhobosVehicleSystems_History_PhobosVehicleSystem_Cooling_coolantTemperature",
-        "pack": "PhobosVehicleSystems_History_PhobosVehicleSystem_TractionBattery_packTemperature"
+        "burning": "PhobosVehicleSystems_History_PhobosVehicleSystem_Cabin_nightHeaterRunning",
+        "burningOpen": "PhobosVehicleSystems_History_PhobosVehicleSystem_Cooling_engineHeaterBurning"
       },
-      "when": "ofPlayer and heater == True and pack == None and count(samples(coolant, -60, 200)) >= 40",
+      "when": "ofPlayer and count(samples(coolant, -60, 200)) >= 40 and (count(samples(burning, 0, 1)) >= 20 and min(tail(samples(burning, 0, 1), 20)) > 0.5 or count(samples(burningOpen, 0, 1)) >= 20 and min(tail(samples(burningOpen, 0, 1), 20)) > 0.5)",
       "note": {
         "key": "check.vehicle.camp-coolant",
         "mod": "D'thorga Framework",
@@ -258,7 +258,7 @@
         }
       },
       "row": "27",
-      "why": "Figures for row 27, from the saved graph histories (kit 1.130.0). The night heater runs only at a caravan's camp (or for a bunk sleeper), pulling the coolant toward engineHeaterTarget 40 C, full below 35 (Systems_Cooling.xml), where a truck camped without it sits at the air's temperature. A vehicle in a caravan is a world object in the save, and only the player switches loads, so a world-object vehicle with its night heater on is the player's caravan. Read the save made at camp: a caravan on the move runs its engine hot. Range -60..200 from Systems_Cooling.xml."
+      "why": "Figures for row 27, from the saved graph histories (kit 1.130.0). The night heater pulls the coolant toward engineHeaterTarget 40 C, full below 35 (Systems_Cooling.xml), where a truck camped without it sits at the air's temperature. It burns only at a caravan's night camp (or for someone in a parked cab), so its switch proves nothing: the rule reads only a vehicle whose heater has burned for the last two hours without a break, from the day of it saved since Framework 0.914.4 (the cab's nightHeaterRunning, or an open vehicle's engineHeaterBurning). Two hours is ample: at 2.6 an hour the coolant is then within one per cent of where it settles. A caravan's vehicle is saved among the world's pawns (world pawn); a world object holds only vehicles left parked on the world map, with nobody there and no heat (Phobos_TractorT130Standard34980977, 23 to 28 Dec 2026, read as a camp until then). Read the save made at camp, two hours or more into the night. Range -60..200 from Systems_Cooling.xml."
     },
     {
       "id": "camp-electric-night-heater",

@@ -255,15 +255,23 @@ the histories only.
 | Rule | Row | Figure and expectation | When it reads | Design source |
 | --- | --- | --- | --- | --- |
 | `heavy-controls-flight-control` | 101 | `share`: flight control now over the day's best; `0.45..0.55` powered, `0.65..0.75` with manual reversion (A-10, Su-25) | Hydraulics below 0.4 now, sound (0.7 or more) earlier that day | Systems_Avionics.xml: FlightControl x 0.5, or 0.7 with manualReversion |
-| `camp-night-heater-coolant` | 27 | `coolant` at the save `20..45`, and the lowest of the last 4 hours | A caravan's vehicle (a world object) with its night heater on, not electric | Systems_Cooling.xml: toward engineHeaterTarget 40, full below 35 |
+| `camp-night-heater-coolant` | 27 | `coolant` at the save `20..45`, and the lowest of the last 4 hours | A caravan's vehicle (a world pawn) whose night heater has burned for the last two hours (Framework 0.914.4) | Systems_Cooling.xml: toward engineHeaterTarget 40, full below 35 |
 | `camp-electric-night-heater` | 71 | `fall10h`: charge lost over ten hours `0.12..0.28`; `pack` at the save `10..20` | The same, electric, with no charging in the last ten hours | Systems_Electric.xml: nightHeaterShare 0.02 an hour, pack target 15 |
 
 **How the owner gets these figures:** save while the caravan is still camped (rows 27 and 71), and while the aircraft's hydraulics are
 low (row 101). A save made later, with the caravan moving or the fluid topped up, simply does not count. **None applies in PG23**: no
 caravan was camped and no aircraft had heavy controls. Every rule was run over it without error.
 
-**Agent choices, owner to revise:** a caravan is told by its place in the save (a world object) and the night heater switched on, since
-only the player switches loads; the day's best flight control stands for the sound one; the ranges of each expectation.
+**Row 27's rule read parked vehicles, never a camp, until 28 Dec 2026.** It took "a world object with its night heater switched on" for a
+caravan. RimWorld saves a caravan's vehicles among the world's pawns (`world pawn`); a vehicle under a world object is one **left parked on
+the world map** (Vehicle Framework's StashedVehicle). From 23 Dec it read one tractor, out of fuel and left by its crew with the switch still
+on: 24 C on a mild day, which counted for the row, then 14.7 C as the weather cooled, which took the row back. The tractor is right: nobody
+is there, the heater never burned (nothing of it in 15 days of its event log), and its coolant is the air's temperature. The rule now asks whether the heater
+**burned**, which Framework 0.914.4 saves (`keepHistory` on `nightHeaterRunning` and `engineHeaterBurning`). **The electric rule (row 71) has the
+same wrong place and is not mended yet**: it also reads `PhobosVehicleSystem_Electrical_charge`, which no electric vehicle has (theirs is
+`PhobosVehicleSystem_AuxiliaryElectrical`), where the heater draws on the drive battery, whose charge no history keeps. It can read nothing.
+
+**Agent choices, owner to revise:** two hours of burning before the coolant counts; the day's best flight control stands for the sound one; the ranges of each expectation.
 
 **Found on the way, and looked into at the owner's word (26 Nov 2026): neither is a fault.**
 

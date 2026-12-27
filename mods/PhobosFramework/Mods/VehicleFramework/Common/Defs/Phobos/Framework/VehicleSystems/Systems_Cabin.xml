@@ -94,6 +94,8 @@
         <min>0</min>
         <max>1</max>
         <hidden>true</hidden>
+        <!-- Framework 0.914.4: its day is saved, so a save check reads the coolant only where the heater really burned (row 27). -->
+        <keepHistory>true</keepHistory>
         <derivedFrom>
           <li Class="Phobos.VehicleSystems.Input_Condition">
             <condition Class="Phobos.VehicleSystems.When_LoadActive"><load>nightHeater</load></condition>
