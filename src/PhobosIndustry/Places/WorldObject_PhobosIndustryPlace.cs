@@ -134,10 +134,27 @@ static class PlaceWords
             Seen.Note("industry.place-land-moved", null, sentence.Length > 0 ? sentence : Name(place), variant, new[] { new KeyValuePair<string, double>("told", told ? 1 : 0) });
     }
 
-    /// <summary>The lines its mark shows: how it does, and why it was opened.</summary>
+    /// <summary>A place gives less than this share of what it could when its town is said to have little to spare [A].</summary>
+    const float LittleShare = 0.9f;
+
+    /// <summary>
+    /// What it gave its town last quadrum, in goods' worth, and whether its town had too little to spare for more (0.6.0); empty before its first quadrum at
+    /// work, and for a town the colony has not heard from.
+    /// </summary>
+    public static string Gave(IndustryPlace place)
+    {
+        if (!place.AtWork || place.could <= 0f || GameComponent_PhobosIndustryPlaces.TownOf(place) is not { } town || !LivingEconomy.Known(town)) return "";
+        NamedArgument silver = place.gave.ToStringMoney("F0").Named("SILVER"), most = place.could.ToStringMoney("F0").Named("MOST");
+        if (place.gave < 0.5f) return "PhobosIndustry_PlaceGaveNothing".Translate(most).Resolve();
+        return (place.gave < place.could * LittleShare ? "PhobosIndustry_PlaceGaveLittle".Translate(silver, Goods(place.family), most)
+            : "PhobosIndustry_PlaceGave".Translate(silver, Goods(place.family))).Resolve();
+    }
+
+    /// <summary>The lines its mark shows: how it does, what it gave, and why it was opened.</summary>
     public static IEnumerable<string> Lines(IndustryPlace place)
     {
         yield return Doing(place);
+        if (Gave(place) is { Length: > 0 } gave) yield return gave;
         if (place.why.Length > 0 && !place.Abandoned) yield return "PhobosIndustry_PlaceWhy".Translate(place.why.Named("REASON")).Resolve();
     }
 
@@ -147,6 +164,7 @@ static class PlaceWords
         foreach (IndustryPlace place in GameComponent_PhobosIndustryPlaces.Current?.Of(town.ID) ?? new List<IndustryPlace>())
         {
             lines.Add("PhobosIndustry_PagePlace".Translate(What(place).CapitalizeFirst().Named("PLACE"), Doing(place).Named("DOING")).Resolve());
+            if (Gave(place) is { Length: > 0 } gave) lines.Add(gave);
             if (place.why.Length > 0 && !place.Abandoned) lines.Add("PhobosIndustry_PageWhy".Translate(place.why.Named("REASON")).Resolve());
         }
         if (GameComponent_PhobosIndustryPlaces.Current?.LastClosed(town.ID) is not { } gone) return;

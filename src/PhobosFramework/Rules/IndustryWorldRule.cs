@@ -21,6 +21,8 @@ public sealed class IndustryTownFacts
     public IReadOnlyList<double>? Ground;
     /// <summary>Its halls at work (slice 3, piece 4; Framework 0.860.0); null or empty for none.</summary>
     public IReadOnlyList<HallAt>? Halls;
+    /// <summary>Its places on the world map (slice 4, piece 5; Framework 0.907.0); null or empty for none.</summary>
+    public IReadOnlyList<PlaceAt>? Places;
 }
 
 /// <summary>What one town's sums came to in a pass (Framework 0.772.0): by family, in the families' order, silver a quadrum, with the change from its usual.</summary>
@@ -40,6 +42,8 @@ public sealed class IndustryTownSums
     /// <summary>Its halls' quadrum (null with none), and their work above or below its usual, in silver.</summary>
     public HallsRun? Halls;
     public double HallChange;
+    /// <summary>What each of its places moved of its output, in the order the facts gave them (slice 4, piece 5; Framework 0.907.0); empty with none.</summary>
+    public IReadOnlyList<PlaceRun> Places = Array.Empty<PlaceRun>();
     /// <summary>The output the sums were made from (the quadrum just closed), which a felt change is held to a share of.</summary>
     public double Output;
     /// <summary>Whether the usual learnt from this quadrum: false while the town's ground is not known, so a town's first figures never count as a change.</summary>
@@ -73,8 +77,9 @@ public sealed class IndustryWorld
     /// force bring counts as at hand, less what a seller fell short. A family with no worth a kilogram is summed but has no spare or lack.
     /// </summary>
     public void SumTowns(IReadOnlyList<IndustryTownFacts> facts, IReadOnlyList<GoodsFamilyFigures> families, IReadOnlyDictionary<string, double> worthPerKg,
-        int quadrum, GoodsTownFigures f, bool learn = true)
+        int quadrum, GoodsTownFigures f, bool learn = true, IndustryPlaceFigures? places = null)
     {
+        places ??= new IndustryPlaceFigures();
         var arriving = new Dictionary<(string, string), double>();
         foreach (IndustryShortfall due in Deals.Arriving(quadrum)) Add(arriving, (due.Buyer, due.Family), due.Kilograms);
         var covered = new Dictionary<string, Dictionary<string, double>>(StringComparer.Ordinal);
@@ -95,6 +100,18 @@ public sealed class IndustryWorld
             double[] basket = GoodsTownRule.Needs(town.People, town.Tech, families, f), needs = basket;
             var sum = new IndustryTownSums { Basket = basket, Output = Math.Max(0.0, town.Output) };
             if (covered.TryGetValue(town.Key, out var brought)) sum.Covered = brought;
+            // What its deals have promised others, by family, out of what its own people do not need.
+            double[] Promised(double[] from)
+            {
+                var kept = new double[n];
+                for (int i = 0; i < n; i++)
+                    if (promised.TryGetValue((town.Key, families[i].Key), out double sold) && worthPerKg.TryGetValue(families[i].Key, out double w) && w > 0.0)
+                        kept[i] = Math.Clamp(sold * w, 0.0, Math.Max(0.0, from[i] - basket[i]));
+                return kept;
+            }
+            // Its places first (slice 4, piece 5), so a hall may use what a place gives in the same quadrum. They move output and add none.
+            if (town.Places is { Count: > 0 })
+                (makes, sum.Places) = IndustryPlaceRule.Run(town.Places, sum.Output, makes, basket, Promised(makes), families, places);
             var made = new IndustryTown { key = town.Key, faction = town.Faction, x = town.X, y = town.Y, z = town.Z };
             var has = new double[n];
             var fromDeals = new double[n];
@@ -107,14 +124,11 @@ public sealed class IndustryWorld
                 fromDeals[i] = Math.Max(0.0, dealt - late) * worth;
                 has[i] = makes[i] + fromDeals[i];
             }
-            // What its deals have promised others, out of what its own people do not need; a hall leaves that alone, so a new hall breaks no deal.
+            // A hall leaves what is promised alone, so a new hall breaks no deal.
             double[]? kept = null;
             if (town.Halls is { Count: > 0 })
             {
-                kept = new double[n];
-                for (int i = 0; i < n; i++)
-                    if (promised.TryGetValue((town.Key, families[i].Key), out double sold) && worthPerKg.TryGetValue(families[i].Key, out double w) && w > 0.0)
-                        kept[i] = Math.Clamp(sold * w, 0.0, Math.Max(0.0, makes[i] - basket[i]));
+                kept = Promised(makes);
                 // Its halls (IN11, IN12, IN15): their goods join what it makes, and their inputs what it needs.
                 sum.Halls = HallRule.Run(town.Halls, sum.Output, has.Select((h, i) => h - kept[i]).ToList(), basket, families, f);
                 needs = GoodsTownRule.Needs(town.People, town.Tech, families, f, sum.Halls.Wants);

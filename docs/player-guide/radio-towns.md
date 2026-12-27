@@ -323,7 +323,9 @@ With **D'thorga Industry**, a town may also open a place on its own land, where 
 - **The Industry page lists a town's places**, why each was opened, what the town would open but cannot, and the last place it lost.
 - **A place goes with its land.** Another people that takes the land takes the place. While an enemy holds the land, it is shut until the peace.
 - **The world has room for 40** (the setting **Places on the world map**, from 0 to 100). When that many stand, a clearly better one closes the weakest.
-- **They give their towns nothing yet**, and have no pictures on the world map yet.
+- **A place gives its town goods**, by moving part of the town's own work: a town with a mine is less short of metal, and sells more of it. What it
+  gave last quadrum is on the Industry page.
+- **They have no pictures on the world map yet.**
 
 ## When a trader calls ahead
 

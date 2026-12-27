@@ -152,10 +152,11 @@ sealed class IndustryReplay
             facts.Add(new IndustryTownFacts
             {
                 Key = key, Faction = at.Faction, X = at.X, Y = at.Y, Z = at.Z, Output = output, People = people, Place = at.Place, Tech = at.Tech, Ground = neutral,
-                Halls = halls.At(key),
+                Halls = halls.At(key), Places = halls.Places.At(key),
             });
         }
-        world.SumTowns(facts, families, worth, period, town);
+        world.SumTowns(facts, families, worth, period, town, true, halls.Places.Figures);
+        halls.Places.Ran(world.Sums, facts, families, town);
         world.UpdatePartners(static (a, b) => false, null, 0, deals);
         IndustrySettled settled = world.Settle(worth, period, deals);
         IndustryDelivered delivered = world.Deliver(static (a, b) => false, null, period, economy, deals);

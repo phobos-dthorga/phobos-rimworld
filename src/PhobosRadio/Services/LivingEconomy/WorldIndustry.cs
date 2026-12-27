@@ -231,31 +231,38 @@ public static class WorldIndustry
         }
     }
 
-    // ---- Halls inside towns (slice 3, piece 4; Radio 0.543.0) ----
+    // ---- Halls inside towns (slice 3, piece 4; Radio 0.543.0), and places on their land (slice 4, piece 5; Radio 0.560.0) ----
 
-    /// <summary>Which towns' halls the next pass must know of, in case the mod that keeps them is gone by then.</summary>
+    /// <summary>
+    /// Which towns' halls and places the next pass must know of, in case the mod that keeps them is gone by then, each with the families its halls made and
+    /// used and its places gave.
+    /// </summary>
     static void KeepHallTowns(GameComponent_PhobosIndustry store)
     {
         store.hallTowns.Clear();
         IReadOnlyList<GoodsFamilyFigures> families = GoodsFamilies.Figures;
         foreach (KeyValuePair<string, IndustryTownSums> each in store.world.Sums)
-            if (each.Value.Halls is { } halls)
-                store.hallTowns.Add(each.Key + "=" + string.Join(";", families.Where((_, i) => halls.Wants[i] > 0.0 || halls.Made[i] > 0.0).Select(static f => f.Key)));
+        {
+            IEnumerable<string> touched = each.Value.Places.Where(static run => run.Moved > 0.0).Select(static run => run.Family);
+            if (each.Value.Halls is { } halls) touched = touched.Concat(families.Where((_, i) => halls.Wants[i] > 0.0 || halls.Made[i] > 0.0).Select(static f => f.Key));
+            string all = string.Join(";", touched.Distinct());
+            if (all.Length > 0 || each.Value.Halls != null) store.hallTowns.Add(each.Key + "=" + all);
+        }
     }
 
     /// <summary>
-    /// Halls gone all at once because the mod that kept them is (IN13): the deals that hung on them end as nobody's fault, and their towns take this
+    /// Halls and places gone all at once because the mod that kept them is (IN13): the deals that hung on them end as nobody's fault, and their towns take this
     /// quadrum as their usual, so taking the mod out brings no hard times.
     /// </summary>
     static void ForgetHalls(GameComponent_PhobosIndustry store)
     {
-        if (IndustryHalls.Kept || store.hallTowns.Count == 0) return;
+        if (IndustryHalls.Kept || IndustryPlaces.Kept || store.hallTowns.Count == 0) return;
         var touched = new Dictionary<string, HashSet<string>>(System.StringComparer.Ordinal);
         foreach (string line in store.hallTowns)
             if (line.IndexOf('=') is > 0 and int at) touched[line.Substring(0, at)] = new HashSet<string>(line.Substring(at + 1).Split(';'), System.StringComparer.Ordinal);
         int ended = store.world.ForgetHalls(touched).Count;
         store.hallTowns.Clear();
-        Logger.Info($"No mod keeps towns' halls any more: {touched.Count} towns take this quadrum as their usual, and {ended} deals that hung on their halls ended.");
+        Logger.Info($"No mod keeps towns' halls and places any more: {touched.Count} towns take this quadrum as their usual, and {ended} deals that hung on them ended.");
         if (Seen.Wants("radio.halls-forgotten", null))
             Seen.Note("radio.halls-forgotten", null, touched.Count + " towns", null, new[] { new KeyValuePair<string, double>("deals", ended) });
     }
@@ -263,6 +270,7 @@ public static class WorldIndustry
     /// <summary>What each town's halls did, handed to the mod that keeps them, once the quadrum's deals are delivered.</summary>
     static void HallsRan(GameComponent_PhobosIndustry store)
     {
+        PlacesRan(store);
         if (!IndustryHalls.Kept) return;
         store.world.SellHalls(GoodsFamilies.Figures, GoodsFamilies.WorthPerKg);
         var runs = new Dictionary<int, HallsRun>();
@@ -270,6 +278,41 @@ public static class WorldIndustry
             if (each.Value.Halls is { } halls && towns.TryGetValue(each.Key, out Settlement? town)) runs[town.ID] = halls;
         TownWorksNews.Quadrum();
         IndustryHalls.Ran(store.passFor, runs);
+    }
+
+    /// <summary>
+    /// The promise places are built on, read back from the sums (IN24; the owner, card wi4-output): a town with a place makes in all what its output is worth,
+    /// and what its halls made. More or less would be silver from nothing. Worked out only with the seen-in-play setting on.
+    /// </summary>
+    static void NotePlaces(GameComponent_PhobosIndustry store)
+    {
+        if (!Seen.On) return;
+        double worst = 0.0, gave = 0.0;
+        int count = 0;
+        foreach (IndustryTownSums sums in store.world.Sums.Values)
+        {
+            if (!sums.Places.Any(static run => run.Moved > 0.0)) continue;
+            count++;
+            gave += sums.Places.Sum(static run => run.Moved);
+            worst = System.Math.Max(worst, System.Math.Abs(sums.Makes.Sum() - (sums.Halls?.Made.Sum() ?? 0.0) - sums.Output));
+        }
+        bool held = worst < 1.0;
+        if (count == 0 || !Seen.WantsResult("radio.place-sums", held)) return;
+        Seen.Result("radio.place-sums", held, null, count + " towns", null, new[]
+        {
+            new KeyValuePair<string, double>("towns", count), new KeyValuePair<string, double>("gave", gave), new KeyValuePair<string, double>("off", worst),
+        });
+    }
+
+    /// <summary>What each town's places gave, handed to the mod that keeps them (slice 4, piece 5).</summary>
+    static void PlacesRan(GameComponent_PhobosIndustry store)
+    {
+        if (!IndustryPlaces.Kept) return;
+        var runs = new Dictionary<int, IReadOnlyList<PlaceRun>>();
+        foreach (KeyValuePair<string, IndustryTownSums> each in store.world.Sums)
+            if (each.Value.Places.Count > 0 && towns.TryGetValue(each.Key, out Settlement? town)) runs[town.ID] = each.Value.Places;
+        IndustryPlaces.Ran(store.passFor, runs);
+        NotePlaces(store);
     }
 
     /// <summary>
@@ -398,10 +441,11 @@ public static class WorldIndustry
                 // A town of no known kind counts as a town, the middle of the sizes [A].
                 Place = (int)(TownKinds.Of(town)?.Size ?? TownSize.Town), Tech = (int)town.Faction.def.techLevel,
                 Ground = ground.TryGetValue(town.ID, out double[]? factors) ? factors : null, Halls = IndustryHalls.At(town.ID),
+                Places = IndustryPlaces.Of(town.ID),
             });
         }
         groundSummed = facts.Count(static town => town.Ground != null);
-        store.world.SumTowns(facts, GoodsFamilies.Figures, GoodsFamilies.WorthPerKg, store.passFor, TownFigures, learn);
+        store.world.SumTowns(facts, GoodsFamilies.Figures, GoodsFamilies.WorthPerKg, store.passFor, TownFigures, learn, IndustryPlaces.Figures);
     }
 
     /// <summary>The ground sheets of the towns whose hour it is, the first time only, mapped onto the families by their Defs' ground yields.</summary>

@@ -15,6 +15,15 @@ public interface IIndustryPlacesKeeper
 
     /// <summary>A town's places, by its ID, in the order they were opened; empty for none. What each gives is <see cref="IndustryPlaceRule.Gives"/>'s to say.</summary>
     IReadOnlyList<PlaceAt> Of(int town);
+
+    /// <summary>The places' figures, as the keeper's rules Def gives them (Framework 0.907.0).</summary>
+    IndustryPlaceFigures Figures { get; }
+
+    /// <summary>
+    /// What each town's places moved in the quadrum just worked out, by the town's ID (Framework 0.907.0): handed over once a quadrum, after the
+    /// deliveries, as halls' runs are. A town with no place at work is left out.
+    /// </summary>
+    void Ran(int quadrum, IReadOnlyDictionary<int, IReadOnlyList<PlaceRun>> runs);
 }
 
 /// <summary>
@@ -22,6 +31,7 @@ public interface IIndustryPlacesKeeper
 /// docs/development/world-industry-slice-4.md), beside <see cref="IndustryHalls"/>: what stands on a tile, and a town's places. Who asks never names the
 /// mod that keeps them. <b>Empty without a keeper</b>, and then nothing changes. A page's lines of a town's places come with its halls', through
 /// <see cref="IndustryHalls.Lines"/>.
+/// The sums of what towns make ask for each town's places once a quadrum, and hand back what each gave (<see cref="Ran"/>, Framework 0.907.0).
 /// <para>Cost: a lookup by tile or by town; nothing is worked out here.</para>
 /// </summary>
 public static class IndustryPlaces
@@ -46,4 +56,11 @@ public static class IndustryPlaces
     public static PlaceAt? At(PlanetTile tile) => keeper?.At(tile);
 
     public static IReadOnlyList<PlaceAt> Of(int town) => keeper?.Of(town) ?? none;
+
+    static readonly IndustryPlaceFigures plain = new();
+
+    /// <summary>The figures a town's places are summed by; the plain ones without a keeper.</summary>
+    public static IndustryPlaceFigures Figures => keeper?.Figures ?? plain;
+
+    public static void Ran(int quadrum, IReadOnlyDictionary<int, IReadOnlyList<PlaceRun>> runs) => keeper?.Ran(quadrum, runs);
 }

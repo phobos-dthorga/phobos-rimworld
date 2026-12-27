@@ -5,6 +5,22 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.560.0] - 2026-12-27 - Draft
+
+What towns make now counts the mines, farms, mills and salvage yards on their land: slice wi-s4.5 (docs/development/world-industry-slice-4.md, piece 5). Only
+D'thorga Industry's towns have any. The words are agent-authored. No setting is added, removed or given a new default.
+
+### Changed
+
+- **A town's makes, prices and deals count its places on the world map**, where D'thorga Industry is installed. The place moves part of the town's own work, so
+  the town makes no more in all.
+- **Taking D'thorga Industry out brings its towns no hard times**, now that their places give them goods too: they take the next quadrum as their usual, and
+  the deals that hung on those goods end with nobody at fault.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.559.3] - 2026-12-27 - Draft
 
 The cable hut turns (slice wl-s8; docs/development/world-lines.md, WL29): its back and side are the owner's picks of 27 Dec 2026, AI-generated, with the roof's vent and hatch

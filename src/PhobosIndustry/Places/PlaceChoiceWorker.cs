@@ -53,7 +53,10 @@ static class PlaceScores
     /// <summary>Whether what a look needs is at hand: whose land is whose, worked out since the load, and the book of deals.</summary>
     public static bool Ready => Territory.WorkedOutAt >= 0 && HallScores.Market() != null;
 
-    /// <summary>How short a standing place's town and its partners are of its family now, 0 to 1; 0 for one that is shut, 1 for one still being built.</summary>
+    /// <summary>
+    /// How short a standing place's town and its partners would be of its family now without it, 0 to 1; 0 for one that is shut, 1 for one still being built.
+    /// What it gave itself is given back first (0.6.0), or a place that meets its town's want would look worth nothing.
+    /// </summary>
     public static double LackNow(IndustryPlace place)
     {
         if (place.Shut) return 0.0;
@@ -66,7 +69,8 @@ static class PlaceScores
         if (lacks.TryGetValue(place.tile, out double known)) return known;
         string town = "t" + place.town;
         return lacks[place.tile] = place.Kind is { } kind && WorldIndustry.Settled()?.Sums.TryGetValue(town, out IndustryTownSums? sums) == true
-            ? IndustryPlaceRule.LackOf(town, kind.Figures, place.family, sums.Output, market, PhobosPlaceKindDef.F).Share : 0.0;
+            ? IndustryPlaceRule.LackOf(town, kind.Figures, place.family, sums.Output, market, PhobosPlaceKindDef.F,
+                sums.Places.FirstOrDefault(run => run.Tile == place.tile).Moved).Share : 0.0;
     }
 
     /// <summary>What a town's look says of a kind of place, worked out for every kind together, once for each look.</summary>

@@ -187,6 +187,63 @@ public class IndustryPlaceRuleTests
         Assert.True(moved.Makes[0] > 400 && moved.Makes[1] > 100);
     }
 
+    [Fact]
+    public void AShutPlaceAsksForNothingAndItsFamilyMayBeTakenFrom()
+    {
+        double[] makes = { 500, 100, 400, 0 }, none = new double[4];
+        PlacesMoved moved = IndustryPlaceRule.Move(makes, none, null, new[] { new PlaceGift("metals", 80), new PlaceGift("crops", 0) }, Families, F);
+        Assert.Equal(80, moved.Moved[0], 6);
+        Assert.True(moved.Makes[0] < 500, "a farm that is shut keeps no crops back");
+    }
+
+    [Fact]
+    public void ATownsSumsMoveItsPlacesPartAndNoSilverComesFromNothing()
+    {
+        var families = new List<GoodsFamilyFigures> { new() { Key = "crops", MakeShare = 0.9, NeedShare = 0.5 }, new() { Key = "metals", MakeShare = 0.1, NeedShare = 0.5 } };
+        var worth = new Dictionary<string, double> { ["crops"] = 1, ["metals"] = 2 };
+        IndustryTownFacts Town(params PlaceAt[] places) => new() { Key = "farmers", Faction = "f", Output = 4000, People = 100, Place = 1, Tech = 4, Ground = new[] { 1.0, 1.0 }, Places = places };
+        IndustryTownSums Sums(params PlaceAt[] places)
+        {
+            var world = new IndustryWorld();
+            world.SumTowns(new[] { Town(places) }, families, worth, 0, new GoodsTownFigures(), true, F);
+            return world.Sums["farmers"];
+        }
+        var mine = new PlaceAt(Mine, 7, "metals", 0.5, 40, 0, 1.0);
+        IndustryTownSums before = Sums(), after = Sums(mine);
+        Assert.Empty(before.Places);
+        PlaceRun run = Assert.Single(after.Places);
+        Assert.Equal((7, "metals"), (run.Tile, run.Family));
+        Assert.Equal(4000 * Mine.MovesMost * 0.5, run.Asked, 6);
+        Assert.Equal(run.Asked, run.Moved, 6);
+        Assert.Equal(before.Makes.Sum(), after.Makes.Sum(), 6);
+        Assert.Equal(before.Makes[1] + run.Moved, after.Makes[1], 6);
+        Assert.True(after.Met[1] >= before.Met[1]);
+        Assert.Equal(before.Met[0], after.Met[0], 6);
+        // Shut, it gives nothing, and its run says so.
+        Assert.Equal(new PlaceRun(7, "metals", 0, 0), Assert.Single(Sums(mine with { Open = 0 }).Places));
+    }
+
+    [Fact]
+    public void APlaceIsWeighedAsIfItsOwnGiftWereNotThere()
+    {
+        var families = new List<GoodsFamilyFigures> { new() { Key = "crops", MakeShare = 0.95, NeedShare = 0.5 }, new() { Key = "metals", MakeShare = 0.05, NeedShare = 0.5 } };
+        var worth = new Dictionary<string, double> { ["crops"] = 1, ["metals"] = 2 };
+        (HallMarket Market, IndustryTownSums Sums) World(params PlaceAt[] places)
+        {
+            var world = new IndustryWorld();
+            world.SumTowns(new[] { new IndustryTownFacts { Key = "a", Faction = "f", Output = 4000, People = 80, Place = 1, Tech = 4, Ground = new[] { 1.0, 1.0 }, Places = places } },
+                families, worth, 0, new GoodsTownFigures(), true, F);
+            world.UpdatePartners(static (_, _) => false, null, 0, new IndustryDealFigures());
+            return (new HallMarket(world, worth, new IndustryDealFigures()), world.Sums["a"]);
+        }
+        double without = IndustryPlaceRule.LackOf("a", Mine, "metals", 4000, World().Market, F).Share;
+        (HallMarket market, IndustryTownSums sums) = World(new PlaceAt(Mine, 7, "metals", 1.0, 0, 0, 1.0));
+        double gave = sums.Places[0].Moved;
+        Assert.True(gave > 0 && without > 0);
+        Assert.Equal(without, IndustryPlaceRule.LackOf("a", Mine, "metals", 4000, market, F, gave).Share, 6);
+        Assert.True(IndustryPlaceRule.LackOf("a", Mine, "metals", 4000, market, F).Share < without);
+    }
+
     // ---- How it runs down ----
 
     [Fact]

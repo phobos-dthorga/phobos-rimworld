@@ -514,6 +514,20 @@
             "src/PhobosFramework/Rules/IndustryWorldRule.cs",
             "src/PhobosFramework/Rules/GoodsTownRule.cs",
             "src/PhobosRadio/Services/LivingEconomy/WorldIndustry.cs"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.907.0"
+            },
+            {
+              "mod": "D'thorga Industry",
+              "version": "0.6.0"
+            },
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.560.0"
+            }
           ]
         },
         {

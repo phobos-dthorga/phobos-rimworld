@@ -1,10 +1,11 @@
 # World industry, slice 4: places (18 Dec 2026)
 
-**Status (23 Dec 2026):** building, on the owner's go of 23 Dec 2026 ("Go ahead with slice wi-s4, starting with the rules"). **Piece 1, the
+**Status (27 Dec 2026):** building, on the owner's go of 23 Dec 2026 ("Go ahead with slice wi-s4, starting with the rules"). **Piece 1, the
 rule, is built** (Framework 0.866.0; [what it settled](#what-piece-1-settled)), **and so is piece 2, the place kinds as Defs** (Industry 0.3.0,
 Framework 0.867.0; [what it settled](#what-piece-2-settled)), without their pictures, **and piece 3, the place on the world map with the cap** (Industry
 0.4.0, Framework 0.868.0; [what it settled](#what-piece-3-settled)), **and piece 4, towns found places** (Industry 0.5.0, Framework 0.875.0;
-[what it settled](#what-piece-4-settled)). A place gives its town nothing yet: that is piece 5. **Until a kind has its picture, a place's mark draws nothing.** It plans slice 4 of
+[what it settled](#what-piece-4-settled)), **and piece 5, what a place gives** (Industry 0.6.0, Framework 0.907.0, Signals and Society
+0.560.0; [what it settled](#what-piece-5-settled)). **Until a kind has its picture, a place's mark draws nothing.** It plans slice 4 of
 [world industry](world-industry.md#slices-proposed-a), **"Places"**: mines, farms, mills and salvage yards as places on the world map, and
 smoke (IN24, IN28 to IN32, IN42 to IN45). Planned 18 Dec 2026, when [the owner answered its six cards](#the-owners-answers-18-dec-2026);
 **checked against the built code on 23 Dec 2026**, which changed ten things
@@ -331,6 +332,37 @@ Over the save PG8, 84 quadrums (21 years), 469 towns, of which 14 are within 75 
   (`TripDemandRule`, piece 5); a lost shipment is slice 2's `IndustryShortfall`. **Slice 4 adds no price, stock or trip of its own.**
 - **So places move prices, stock and trips from the day they ship**, through slice 2's rules and only by them. The replay's checks below are run before the
   figures are settled, not after.
+
+#### What piece 5 settled
+
+Built 27 Dec 2026, Industry 0.6.0, Framework 0.907.0 and Signals and Society 0.560.0: `IndustryPlaceRule.Run`, called by `IndustryWorld.SumTowns`;
+`IndustryPlaces.Figures` and `Ran`; and the replay's places, which now give. Each is the agent's [A], for the owner to revise.
+
+| Question | What was built |
+| --- | --- |
+| **Where in the sums** | After what the town makes and before its halls. What its deals have promised is kept back first, then again for the halls with the place's goods in |
+| **A place's own gift, given back** | A standing place is weighed as if it had given nothing last quadrum (`LackOf`'s `gave`). Only what its own people used is added: what was sold of it is its buyers' want already |
+| **A shut place** | Asks for nothing, and does not keep its family's goods from being drawn on |
+| **What is said** | One line: what it gave last quadrum, and what it could give where the town had too little to spare. Only for a town the colony has heard from |
+| **Saved** | Two more values a place, `PhobosIndustryPlace_Gave` and `PhobosIndustryPlace_Could` |
+| **Taking the mod out** | The towns kept as halls' are (`PhobosIndustry_HallTowns`) now include those with places, with the families they gave |
+| **Seen in play** | `radio.place-sums`: each quadrum, no town with a place makes more or less in all than its output and its halls' goods |
+
+##### What the replay showed (27 Dec 2026)
+
+Over the newest save, 85 quadrums, 469 towns, 14 of them near a home; the figures unchanged from piece 4.
+
+| | Places give nothing | Places give |
+| --- | --- | --- |
+| Standing at the end | 36: 12 farms, 12 mines, 7 mills, 5 yards | 38: 12 farms, 12 mines, 9 mills, 5 yards |
+| Opened over the whole past | 72 | 83 |
+| Made way for a better one | 36, none within a year | 45, none within a year |
+| Near a home (75 tiles, 50 tiles) | 6, 5 | 8, 6 |
+| Halls standing at the end | 783 | 782 |
+
+- **No silver from nothing**: in no town and no quadrum was the sum of what it makes off by as much as a millionth of a silver.
+- **No shortage made by a place**: no town's people ever had less of anything they need for one.
+- **What they give is small beside the world**: about 25,000 silver a quadrum from 38 places. **The line stays at 0.35.**
 
 ### 6. Running down, abandoning, salvage (IN29, IN30, IN32)
 

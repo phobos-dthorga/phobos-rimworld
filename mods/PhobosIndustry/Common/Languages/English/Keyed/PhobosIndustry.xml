@@ -84,6 +84,9 @@
   <PhobosIndustry_PlaceDigs>{WHAT} {KIND}</PhobosIndustry_PlaceDigs>
   <PhobosIndustry_PlaceAbandoned>abandoned {PLACE}</PhobosIndustry_PlaceAbandoned>
   <PhobosIndustry_PlaceAtWork>At work, for {GOODS}.</PhobosIndustry_PlaceAtWork>
+  <PhobosIndustry_PlaceGave>Last quadrum it gave its town {GOODS} worth {SILVER}.</PhobosIndustry_PlaceGave>
+  <PhobosIndustry_PlaceGaveLittle>Last quadrum it gave its town {GOODS} worth {SILVER}. It could give {MOST}, but the town has too few people to spare from its other work.</PhobosIndustry_PlaceGaveLittle>
+  <PhobosIndustry_PlaceGaveNothing>Last quadrum it gave its town nothing: everybody was needed for the town's other work. It could give goods worth {MOST}.</PhobosIndustry_PlaceGaveNothing>
   <PhobosIndustry_PlaceStage>Not open yet: {STAGE}.</PhobosIndustry_PlaceStage>
   <PhobosIndustry_PlaceShut>Shut: no borders are kept, so nobody can say whose ground it stands on.</PhobosIndustry_PlaceShut>
   <PhobosIndustry_PlaceShutHeld>Shut until the peace: the ground it stands on is held by an enemy.</PhobosIndustry_PlaceShutHeld>

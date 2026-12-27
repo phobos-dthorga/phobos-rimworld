@@ -5,7 +5,7 @@ Manufacturing, trade and enterprise across a living world.
 One of House D'thorga's mods (also spelt dthorga). Needs D'thorga Framework and D'thorga Signals and Society. It is safe to add to a
 running colony and safe to remove.
 
-Version 0.5.0, built 23 December 2026 for House D'thorga.
+Version 0.6.0, built 27 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -46,7 +46,9 @@ Once a quadrum every other people's town looks at what it makes and lacks, and m
 - **They cost a town 600 silver**, and take it a month.
 - **A place goes with its land.** Another people that takes the land takes the place; while an enemy holds the land, it is shut until the peace.
 - **The world has room for 40** (a setting), a quarter of them kept for towns near your colony, and no more than three in ten of one kind.
-- **A place gives its town nothing yet, and has no picture yet**, so its mark on the world map cannot be seen. Both are being made.
+- **It gives its town goods of its kind** by moving part of the town's own work, so the town makes no more in all. What its people need and what it has
+  promised others comes first: a town with little to spare gets less. A place's text says what it gave last quadrum.
+- **Places have no picture yet**, so a place's mark on the world map cannot be seen. They are being made.
 
 ## Where to read it
 

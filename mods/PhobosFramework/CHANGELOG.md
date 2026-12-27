@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.907.0] - 2026-12-27 - Draft
+
+What a place on the world map gives its town, for D'thorga Industry: slice wi-s4.5 (docs/development/world-industry-slice-4.md, piece 5). The figures and the
+words are agent-authored. No setting is added, removed or given a new default.
+
+### For modders
+
+- **A town's sums take its places**: IndustryTownFacts.Places, moved before its halls run, so a hall may use what a mine gives in the same quadrum. Each
+  place's part comes back in IndustryTownSums.Places.
+- **Whoever keeps places gives their figures and hears what they gave**: IIndustryPlacesKeeper has Figures and Ran, asked and called once a quadrum.
+- **IndustryPlaceRule.LackOf takes what a standing place gave**, and weighs the town as if it had not. A place that asks for nothing no longer keeps its
+  family's goods from being drawn on.
+
 ## [0.906.0] - 2026-12-27 - Draft
 
 Rig for quiet stops her generators and presses too, unless her charge is low: slice sub-s14 (docs/development/strategic-submarine-hull.md, SF7, SH24; the

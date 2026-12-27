@@ -46,6 +46,11 @@ public sealed class IndustryPlace : IExposable
     public string shut = "";
     /// <summary>Whose land it stood on when that was last looked at, as the game names a faction in a save ("Faction_12"); empty for nobody's (0.5.0).</summary>
     public string holder = "";
+    /// <summary>
+    /// The silver it moved of its town's output last quadrum, and what it could have moved had the town had enough to spare (0.6.0); -1 before its first
+    /// quadrum at work, and while it is shut.
+    /// </summary>
+    public float gave = -1f, could = -1f;
 
     public PhobosPlaceKindDef? Kind => PhobosPlaceKindDef.Of(kind);
     public bool Abandoned => left >= 0;
@@ -72,6 +77,8 @@ public sealed class IndustryPlace : IExposable
         Scribe_Values.Look(ref why, "PhobosIndustryPlace_Why", "");
         Scribe_Values.Look(ref shut, "PhobosIndustryPlace_Shut", "");
         Scribe_Values.Look(ref holder, "PhobosIndustryPlace_Holder", "");
+        Scribe_Values.Look(ref gave, "PhobosIndustryPlace_Gave", -1f);
+        Scribe_Values.Look(ref could, "PhobosIndustryPlace_Could", -1f);
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         kind ??= "";
         family ??= "";
@@ -277,6 +284,35 @@ public sealed class GameComponent_PhobosIndustryPlaces : GameComponent
     {
         Remember(place, why);
         Close(place);
+    }
+
+    // ---- What they give (piece 5) ----
+
+    /// <summary>
+    /// What each place moved of its town's output in the quadrum just worked out, kept for what is said of it and for the save (0.6.0). The sums themselves
+    /// are D'thorga Signals and Society's (<see cref="IndustryPlaces.Ran"/>); a place that did not work keeps no figure.
+    /// </summary>
+    internal void Ran(IReadOnlyDictionary<int, IReadOnlyList<PlaceRun>> runs)
+    {
+        double given = 0.0, asked = 0.0;
+        int working = 0;
+        foreach (IndustryPlace place in places)
+        {
+            PlaceRun? run = null;
+            if (place.AtWork && runs.TryGetValue(place.town, out IReadOnlyList<PlaceRun>? did))
+                foreach (PlaceRun one in did)
+                    if (one.Tile == place.tile && one.Asked > 0.0) run = one;
+            (place.gave, place.could) = run is { } so ? ((float)so.Moved, (float)so.Asked) : (-1f, -1f);
+            if (run is not { } ran) continue;
+            working++;
+            given += ran.Moved;
+            asked += ran.Asked;
+        }
+        if (working > 0 && Seen.Wants("industry.place-sums"))
+            Seen.Note("industry.place-sums", null, working + " places", null, new[]
+            {
+                new KeyValuePair<string, double>("places", working), new KeyValuePair<string, double>("gave", given), new KeyValuePair<string, double>("could", asked),
+            });
     }
 
     void Remember(IndustryPlace place, string why)
@@ -510,6 +546,10 @@ static class PlacesStartup
                 if (As(place) is { } one) at.Add(one);
             return at;
         }
+
+        public IndustryPlaceFigures Figures => PhobosPlaceKindDef.F;
+
+        public void Ran(int quadrum, IReadOnlyDictionary<int, IReadOnlyList<PlaceRun>> runs) => GameComponent_PhobosIndustryPlaces.Current?.Ran(runs);
 
         // A place being built, shut, abandoned, or standing where nobody's land is kept gives nothing.
         static PlaceAt? As(IndustryPlace place) => place.Kind is { } kind

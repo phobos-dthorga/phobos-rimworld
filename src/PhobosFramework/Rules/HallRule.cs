@@ -173,7 +173,7 @@ public sealed class HallPlan
 /// </summary>
 public sealed class HallMarket
 {
-    readonly Dictionary<(string, string), double> free = new(), lack = new(), bought = new();
+    readonly Dictionary<(string, string), double> free = new(), lack = new(), bought = new(), sold = new();
     readonly HashSet<(string, string)> halls = new();
     readonly IndustryWorld world;
     readonly IReadOnlyDictionary<string, double> worth;
@@ -194,6 +194,7 @@ public sealed class HallMarket
             Take(free, (deal.seller, deal.family), deal.kilograms);
             Take(lack, (deal.buyer, deal.family), deal.kilograms);
             bought[(deal.buyer, deal.family)] = (bought.TryGetValue((deal.buyer, deal.family), out double had) ? had : 0.0) + deal.kilograms;
+            sold[(deal.seller, deal.family)] = (sold.TryGetValue((deal.seller, deal.family), out double gone) ? gone : 0.0) + deal.kilograms;
         }
     }
 
@@ -219,6 +220,9 @@ public sealed class HallMarket
 
     /// <summary>What a town's deals bring it of a family, in silver a quadrum.</summary>
     public double Bought(string town, string family) => (bought.TryGetValue((town, family), out double kg) ? kg : 0.0) * Worth(family);
+
+    /// <summary>What a town's deals take from it of a family, in silver a quadrum (Framework 0.907.0).</summary>
+    public double Sold(string town, string family) => (sold.TryGetValue((town, family), out double kg) ? kg : 0.0) * Worth(family);
 
     /// <summary>
     /// What a town and the partners its goods can reach want of a family beyond what they make themselves, in silver a quadrum (Framework 0.875.0): each

@@ -202,6 +202,11 @@ public readonly record struct PlaceGift(string Family, double Silver);
 /// <summary>A town's makes once its places have moved their part, and how much each place really moved, in the order given.</summary>
 public sealed record PlacesMoved(double[] Makes, double[] Moved);
 
+/// <summary>
+/// What one place did in a quadrum (Framework 0.907.0): its tile and family, the silver it would have moved with enough to spare, and the silver it moved.
+/// </summary>
+public readonly record struct PlaceRun(int Tile, string Family, double Asked, double Moved);
+
 /// <summary>Our own smoke on one tile, as parts of the tile's pollution: the soot, which fades, and the metals, which stay.</summary>
 public readonly record struct PlaceSmoke(double Soot, double Metals)
 {
@@ -268,12 +273,17 @@ public static class IndustryPlaceRule
     /// place moves output and adds none.
     /// </summary>
     /// <param name="output">The town's output a quadrum, in silver.</param>
-    public static PlaceLack LackOf(string town, PlaceKindFigures kind, string family, double output, HallMarket market, IndustryPlaceFigures f)
+    /// <param name="gave">For a place that stands already, the silver it moved last quadrum (Framework 0.907.0), given back before anything is weighed: the
+    /// lack is what there would be without it. Else a place that meets its town's whole want would look worth nothing, and close.</param>
+    public static PlaceLack LackOf(string town, PlaceKindFigures kind, string family, double output, HallMarket market, IndustryPlaceFigures f, double gave = 0.0)
     {
         double most = Share(kind.MovesMost) * Clean(output);
         if (most <= 0.0) return new PlaceLack(0.0, "");
         (double wanted, string buyer) = market.Wanted(town, family, Clean(f.boughtIn));
-        return new PlaceLack(Share(wanted / most) * Share(market.FreeBut(town, family) / most), buyer);
+        gave = Clean(gave);
+        // What was sold of it counts as its buyers' want already, and what lies unsold nobody wants: only what its own people used is missing.
+        double used = Math.Max(0.0, gave - market.Sold(town, family) - market.Free(town, family));
+        return new PlaceLack(Share((wanted + used) / most) * Share((market.FreeBut(town, family) + gave) / most), buyer);
     }
 
     /// <summary>
@@ -336,7 +346,8 @@ public static class IndustryPlaceRule
         double asked = 0.0;
         for (int p = 0; p < places.Count; p++)
         {
-            into[p] = IndexOf(families, places[p].Family);
+            // One that asks for nothing (shut, or being built) keeps no family from being taken from.
+            into[p] = Clean(places[p].Silver) > 0.0 ? IndexOf(families, places[p].Family) : -1;
             if (into[p] < 0) continue;
             fed[into[p]] = true;
             asked += Clean(places[p].Silver);
@@ -353,6 +364,18 @@ public static class IndustryPlaceRule
             made[into[p]] += moved[p];
         }
         return new PlacesMoved(made, moved);
+    }
+
+    /// <summary>
+    /// A quadrum of a town's places (Framework 0.907.0): what each asks for (<see cref="Gives"/>, at its <see cref="Depth"/>), moved by <see cref="Move"/>.
+    /// Answers the town's makes by family and each place's run, in the order given.
+    /// </summary>
+    public static (double[] Makes, PlaceRun[] Runs) Run(IReadOnlyList<PlaceAt> places, double townOutput, IReadOnlyList<double> makes, IReadOnlyList<double> basket,
+        IReadOnlyList<double>? promised, IReadOnlyList<GoodsFamilyFigures> families, IndustryPlaceFigures f)
+    {
+        PlaceGift[] gifts = places.Select(p => new PlaceGift(p.Family, Gives(p.Kind, p.Ground, townOutput, Depth(p.Deposit, p.Worked, f), p.Open))).ToArray();
+        PlacesMoved moved = Move(makes, basket, promised, gifts, families, f);
+        return (moved.Makes, places.Select((p, i) => new PlaceRun(p.Tile, p.Family, gifts[i].Silver, moved.Moved[i])).ToArray());
     }
 
     /// <summary>How many of the world's places are kept for towns near a colony (the owner, card wi4-near-share: 10 of 40, a quarter of whatever the cap is).</summary>

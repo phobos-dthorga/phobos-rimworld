@@ -4,6 +4,31 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-27 - Draft
+
+Towns' places give them goods (slice wi-s4.5; docs/development/world-industry-slice-4.md, piece 5), on the owner's go of 23 Dec 2026 and their answer to card
+wi4-output: a place moves part of what its town makes, and adds nothing. The kinds have no pictures yet, so a place's mark still draws nothing. Every text
+and figure here is agent-authored, held for the owner's review. No setting is added, removed or given a new default. Needs D'thorga Framework 0.907.0 and
+D'thorga Signals and Society 0.560.0.
+
+### Added
+
+- **Mines, farms, mills and salvage yards now give their towns goods.** A town with a mine makes some of its own metal, so it is less short of it, has more
+  to sell its neighbours, and buys and prices it to match.
+- **A place takes from its town's other work, never from what its people need** or what the town has promised to others. A town with little to spare gets
+  less from it.
+- **You can read what each place gave.** Its text on the world map and its town's page on the Ledger's Industry page give last quadrum's worth, and say when
+  the town could spare too little for more. You read it for towns you have heard from.
+
+### Changed
+
+- **A place that does its job keeps its worth.** When the world is full and the weakest place has to close, a place is weighed by how short its town would be
+  without it.
+
+### Save compatibility
+
+- Safe to update mid-game. Places already open start giving at the next quadrum. Each saves two more values, what it gave last quadrum and what it could have.
+
 ## [0.5.0] - 2026-12-23 - Draft
 
 Towns open places of their own (slice wi-s4.4; docs/development/world-industry-slice-4.md, piece 4), on the owner's go of 23 Dec 2026 and their answers to
