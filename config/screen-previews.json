@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "description": "Our windows drawn to pictures without the game (phobos-modkit's screen-preview; docs/screen-preview.md there). mods: whose words and pictures are read. assemblies: the built files that run, each with the project it is built from. scenes: what is drawn, in C#.",
+  "game": "rimworld",
+  "mods": ["mods/PhobosFramework", "mods/PhobosRadioFramework"],
+  "assemblies": [
+    {"file": "mods/PhobosFramework/1.7/Assemblies/PhobosFramework.dll", "project": "src/PhobosFramework/PhobosFramework.csproj"},
+    {"file": "mods/PhobosRadioFramework/1.7/Assemblies/PhobosRadio.dll", "project": "src/PhobosRadio/PhobosRadio.csproj"}
+  ],
+  "scenes": ["tools/Previews/*.cs"]
+}

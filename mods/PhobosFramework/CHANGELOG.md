@@ -4,6 +4,15 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.913.1] - 2026-12-27 - Draft
+
+A small fix to the UI kit's gallery, found by drawing our screens without the game (phobos-modkit's screen-preview). No setting is added, removed or given
+a new default.
+
+### Fixed
+
+- **The names of the sample rows in the UI kit's gallery are no longer hidden under their buttons.** The gallery is a dev-mode window for modders.
+
 ## [0.913.0] - 2026-12-27 - Draft
 
 What a caravan may do at a place, for D'thorga Industry: slice wi-s4.9 (docs/development/world-industry-slice-4.md, piece 9). The figures are agent-authored.

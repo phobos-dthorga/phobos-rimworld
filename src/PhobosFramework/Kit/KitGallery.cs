@@ -129,16 +129,19 @@ public static class KitGallery
         }
     }
 
+    // The part of a row its name takes; its button and the reason stand in the rest.
+    const float RowNameWidth = 90f;
+
     static void Buttons(Rect rect)
     {
         var row = new Rect(rect.x, rect.y, rect.width, RowHeight);
         KitRows.Row(row, 0);
-        using (new TextBlock(TextAnchor.MiddleLeft)) Widgets.Label(new Rect(row.x + 10f, row.y, 200f, row.height), "PhobosKit_SampleRow".Translate(1.Named("NUMBER")));
-        KitButtons.ActInRow(row, 110f, "PhobosKit_SampleAct".Translate(), null);
+        using (new TextBlock(TextAnchor.MiddleLeft)) Widgets.Label(new Rect(row.x + 10f, row.y, RowNameWidth - 10f, row.height), "PhobosKit_SampleRow".Translate(1.Named("NUMBER")));
+        KitButtons.ActInRow(row.RightPartPixels(row.width - RowNameWidth), 110f, "PhobosKit_SampleAct".Translate(), null);
         row.y += RowHeight;
         KitRows.Row(row, 1);
-        using (new TextBlock(TextAnchor.MiddleLeft)) Widgets.Label(new Rect(row.x + 10f, row.y, 200f, row.height), "PhobosKit_SampleRow".Translate(2.Named("NUMBER")));
-        KitButtons.ActInRow(row, 110f, "PhobosKit_SampleAct".Translate(), "PhobosKit_SampleRefused".Translate());
+        using (new TextBlock(TextAnchor.MiddleLeft)) Widgets.Label(new Rect(row.x + 10f, row.y, RowNameWidth - 10f, row.height), "PhobosKit_SampleRow".Translate(2.Named("NUMBER")));
+        KitButtons.ActInRow(row.RightPartPixels(row.width - RowNameWidth), 110f, "PhobosKit_SampleAct".Translate(), "PhobosKit_SampleRefused".Translate());
         var button = new Rect(rect.x, row.yMax + 10f, 160f, 32f);
         KitButtons.Act(button, "PhobosKit_SampleAct".Translate(), "PhobosKit_SampleRefused".Translate());
         KitButtons.Reason(new Rect(button.xMax + KitButtons.ReasonGap, button.y, rect.width - button.width - KitButtons.ReasonGap, button.height),

@@ -138,6 +138,7 @@ Use the tool before reading raw files; how to use each is in [`scripts/AGENTS.md
 | The code behind a changelog entry | `python scripts/changes.py` |
 | What happened to our mods over time | `python scripts/history.py` |
 | Whether textures need encoding | `python scripts/textures.py` |
+| What a window or tab of ours looks like, drawn in seconds with the game closed; words with no room, or over other words or a button (**look before committing a change to a screen**; add a scene in `tools/Previews/` for a new one). A drawing is never proof of the game | `python -m phobos_modkit screen-preview draw --root ../../..` (from `external/phobos-modkit/python`; `--scene NAME`, `list`; the list of files is `config/screen-previews.json`) |
 | Whether the game starts cleanly with our mods (GR1's start-up check); pictures of our screens on a copy of the owner's save, against the accepted ones (GR3: `standard`, `take --kind screens`, `screens`, `accept`, `flag`, `publish`) | `python scripts/game-runs.py` |
 | What is safely copied; copying trainings and models | `python scripts/safe-copies.py` |
 | Harmony targets and by-name lookups | `python scripts/check-targets.py` |
