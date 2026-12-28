@@ -31,6 +31,39 @@ def good_request(**changes):
     return req
 
 
+# The dearest picture of each kind we have a record of, 28 December 2026: model, quality, width, height, references, characters in its
+# prompt, US dollars. The records stay on the owner's PC, so their figures are copied here. SUMS are the Companion's, which keeps no
+# token counts.
+RECORDED = (
+    (paid.MODEL, 'high', 1024, 1024, 1, 2006, 0.0621, 1756),
+    (paid.MODEL, 'high', 1536, 1024, 0, 1291, 0.0427, 1372),
+    (paid.MODEL, 'high', 1536, 1024, 1, 2094, 0.0518, 1372),
+    (paid.MODEL, 'medium', 1024, 1024, 1, 1139, 0.0505, 1449),
+    (paid.MODEL, 'medium', 1024, 1536, 1, 1676, 0.0391, 1132),
+    (paid.MODEL, 'medium', 1536, 1536, 1, 1847, 0.0690, 2073),
+    (paid.MODEL, 'medium', 1536, 1536, 2, 2106, 0.0810, 2073),
+    ('gpt-image-2', 'high', 1024, 1024, 1, 2003, 0.2248, 7024),
+    ('gpt-image-2', 'high', 3072, 1024, 1, 2104, 0.1325, 3952),
+    ('gpt-image-2', 'medium', 1024, 1024, 0, 1362, 0.0542, 1756),
+    ('gpt-image-2', 'medium', 1024, 1024, 2, 961, 0.0701, 1756),
+    ('gpt-image-2', 'medium', 1536, 656, 1, 1621, 0.0352, 722),
+    ('gpt-image-2', 'medium', 2048, 2048, 1, 1889, 0.1137, 3568),
+)
+SUMS = (
+    (paid.MODEL, 'high', 1024, 1024, 1, 1628, 0.067033),
+    (paid.MODEL, 'high', 1536, 1024, 1, 2445, 0.049812),
+    (paid.MODEL, 'medium', 1024, 1024, 1, 2290, 0.050306),
+    (paid.MODEL, 'medium', 1536, 1024, 1, 1870, 0.040803),
+    (paid.MODEL, 'medium', 1536, 1536, 1, 1861, 0.069003),
+    (paid.MODEL, 'medium', 1536, 2048, 1, 1778, 0.061733),
+    (paid.MODEL, 'medium', 3840, 1280, 2, 2812, 0.050697),
+)
+
+
+def recorded_request(model, quality, width, height, references, characters):
+    return good_request(model=model, quality=quality, width=width, height=height, references=['a.png'] * references, prompt='x' * characters)
+
+
 class Reply:
     def __init__(self, payload):
         self.payload = payload
@@ -124,14 +157,40 @@ class CostTests(unittest.TestCase):
         self.assertEqual(paid.request_problems(older), [])
         self.assertEqual(paid.generation_body(older)['model'], 'gpt-image-2')
         self.assertIn('gpt-image-2 ', paid.record_fields(older)['generator'])
-        self.assertLess(paid.estimate_usd(older), paid.estimate_usd(good_request()))
+        self.assertAlmostEqual(paid.estimate_usd(older), paid.ESTIMATE_GPT_IMAGE_2['medium'], places=3, msg='it keeps a table of its own')
         self.assertTrue(paid.request_problems(good_request(model='gpt-image-9')))
 
     def test_the_estimate_grows_with_size_and_references(self):
         base = paid.estimate_usd(good_request())
-        self.assertAlmostEqual(base, paid.ESTIMATE_PER_IMAGE['medium'])
+        self.assertAlmostEqual(base, 1.5 * (1140 * 30 + 8 * 5) / 1e6, msg='1,140 tokens written and 32 characters read, and half as much again')
         self.assertGreater(paid.estimate_usd(good_request(width=2048, height=2048)), base)
         self.assertGreater(paid.estimate_usd(good_request(references=['a.png'])), base)
+        self.assertGreater(paid.estimate_usd(good_request(prompt='x' * 2000)), base)
+
+    def test_no_recorded_picture_cost_more_than_its_ceiling(self):
+        """A cap can only stop a run in time while every ceiling is above what such a picture has cost."""
+        for *asked, cost in [row[:7] for row in RECORDED] + list(SUMS):
+            with self.subTest(asked=asked):
+                ceiling = paid.estimate_usd(recorded_request(*asked))
+                self.assertGreater(ceiling, cost)
+                if asked[0] == paid.MODEL:
+                    self.assertGreater(ceiling, 1.45 * cost, 'the clear margin')
+                    self.assertLess(ceiling, 2 * cost, 'a ceiling to believe')
+
+    def test_the_token_count_follows_openais_own(self):
+        for model, quality, width, height, _, _, _, written in RECORDED:
+            with self.subTest(model=model, quality=quality, size=(width, height)):
+                if model == 'gpt-image-2':
+                    self.assertEqual(paid.output_tokens(width, height, {'medium': 48, 'high': 96}[quality]), written)
+                else:
+                    self.assertGreaterEqual(paid.output_tokens(width, height, paid.GRIDS[model][quality]), written)
+
+    def test_a_model_or_quality_with_no_record_is_counted_at_no_less(self):
+        measured = {quality: paid.estimate_usd(good_request(quality=quality)) for quality in paid.QUALITIES}
+        self.assertEqual(measured['low'], measured['medium'], 'low was never asked for')
+        for quality in paid.QUALITIES:
+            self.assertGreater(paid.estimate_usd(good_request(model=paid.FLARE, quality=quality)), 2 * measured['high'])
+        self.assertEqual(set(paid.GRIDS), set(paid.MODELS) - {'gpt-image-2'}, 'each model has a ceiling')
 
     def test_the_cap_refuses_an_image_that_could_pass_it(self):
         budget = paid.Budget(0.10)
@@ -270,7 +329,7 @@ class PaidRunTests(PaidRunCase):
 
     def test_the_cap_stops_the_run_before_an_image_that_could_pass_it(self):
         self.write(good_request(seeds=[1, 2, 3]))
-        result = self.run_paid(max_usd=0.47)  # Each may cost up to 0.415 and costs 0.04: 0.08 spent, and 0.495 would pass.
+        result = self.run_paid(max_usd=0.12)  # Each may cost up to 0.051 and costs 0.04: 0.08 spent, and 0.131 would pass.
         self.assertEqual(result['made'], 2)
         self.assertIn('cap', result['stopped'])
 
@@ -293,7 +352,7 @@ class PaidRunTests(PaidRunCase):
         self.write(good_request(seeds=[1]))
         self.answers = [paid.ApiError('no answer from OpenAI')]
         result = self.run_paid()
-        self.assertAlmostEqual(result['spent_usd'], paid.ESTIMATE_PER_IMAGE['medium'], places=4)
+        self.assertAlmostEqual(result['spent_usd'], paid.estimate_usd(good_request()), places=4)
 
     def test_existing_images_are_not_paid_for_again(self):
         self.write(good_request())
@@ -337,7 +396,8 @@ class ArtRunPaidTests(PaidRunCase):
         self.write(good_request())
         code, out = self.main('--dry-run')
         self.assertEqual(code, 0)
-        self.assertIn('US$0.83', out)
+        self.assertIn('up to US$0.051 an image', out)
+        self.assertIn('at most about US$0.10', out)
         self.assertEqual(self.calls, [])
 
     def test_a_dry_run_shows_what_would_be_refused(self):

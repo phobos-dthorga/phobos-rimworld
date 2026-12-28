@@ -270,7 +270,7 @@ the body's canvas size, so the cut-out registers over the body without scaling.
 
 ## The pilot flow
 
-1. **Size it first** (owner, 9 Nov 2026, after the tanker was picked at 2 x 6 and had to become 3 x 10). Measure the planned footprint against the biggest comparable vehicle on the owner's list, by what its art covers in cells, not only its footprint. Then choose a canvas whose long edge is **at least 1.5 times the in-game drawn length** at 128 px a cell: a 10-cell truck is 1,280 px in game, so at least 1,920 px, which is `1024 x 2048`. Overlays use the same canvas as their body. Cost rises about with the pixels (US$0.0295 at 768 x 1536, medium), so read the dry run.
+1. **Size it first** (owner, 9 Nov 2026, after the tanker was picked at 2 x 6 and had to become 3 x 10). Measure the planned footprint against the biggest comparable vehicle on the owner's list, by what its art covers in cells, not only its footprint. Then choose a canvas whose long edge is **at least 1.5 times the in-game drawn length** at 128 px a cell: a 10-cell truck is 1,280 px in game, so at least 1,920 px, which is `1024 x 2048`. Overlays use the same canvas as their body. Cost rises more slowly than the pixels, and a long picture costs less than a square one ([the figures](#the-model)), so read the dry run.
 2. Write the request file in `assets/phobos-vehicles/requests/`, one request for the north body of one vehicle,
    `"engine": "openai"`, `"quality": "medium"`, the canvas from step 1, three or four attempt numbers, no references for a
    first design (or a `style only` reference to an approved pick, if one exists).
@@ -320,15 +320,32 @@ Ostranauts, are in [paid image generation rules](paid-image-generation-rules.md)
 ### The model
 
 **GPT Image 2.6 Sunburst (`gpt-image-2.6-sunburst`) since 4 Dec 2026**: the owner left the choice to the agent ("Whichever one you suggest we
-should migrate towards, after deducing that it's a good fit, of course"). **No picture has been made with it yet; the owner's eye on the
-first one decides.**
+should migrate towards, after deducing that it's a good fit, of course"). It has made 100 pictures for us since (to 28 Dec
+2026), and the owner has picked from them for the mods.
 
 - OpenAI ends gpt-image-2 on 10 February 2027 and names two replacements at the same prices, Sunburst and Flare; Sunburst "where editing precision
   matters most". Ours are nearly always drawn after references.
 - Sizes, qualities and references are asked for in the same way, so our wording carries over. A request may name
   `gpt-image-2.6-flare` or `gpt-image-2` as its `"model"`.
-- **The look-ahead estimate is high on purpose, US$0.415 a picture at every quality**: OpenAI does not say how many tokens these models write.
-  Give `--max-usd` room for it, and **put the real figures in `openai_images.py` once the first records have them**.
+- **The look-ahead ceiling comes from what our own pictures cost, with half as much again on top** (28 Dec 2026; before that, US$0.415
+  or more a picture at every quality). It counts the tokens the picture is written in, which follow from its quality and size, 1,536
+  tokens for each reference, and the prompt. Of 100 pictures, none cost more than about two thirds of its ceiling:
+
+  | Sunburst, with one reference and a prompt of 2,000 characters | Ceiling | Dearest so far |
+  | --- | --- | --- |
+  | High, 1024 x 1024 | US$0.101 | US$0.067 |
+  | High, 1536 x 1024 | US$0.084 | US$0.052 |
+  | Medium, 1024 x 1024 | US$0.089 | US$0.051 |
+  | Medium, 1024 x 1536 or 1536 x 1024 | US$0.073 | US$0.041 |
+  | Medium, 1536 x 1536 | US$0.117 | US$0.069 |
+  | Medium, 1536 x 2048 | US$0.106 | US$0.062 |
+  | Medium, 3840 x 1280 | US$0.074 | US$0.043 |
+
+- **Pixels are a poor guide to the price.** A long, narrow picture is written in fewer tokens than a square one: 3840 x 1280 costs less than
+  1024 x 1024 at the same quality, with nearly five times the pixels. Read the dry run.
+- **Not measured yet:** low quality (counted as medium), high at any other size (worked out the same way) and all of Flare (counted at the
+  most `gpt-image-2` ever wrote). `gpt-image-2` keeps its own table. **Put new figures in `GRIDS` in `openai_images.py`**, and the dearest of
+  each kind in its test, once there are records.
 
 ### How it runs
 

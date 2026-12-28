@@ -17,8 +17,9 @@ Figures and sources (read 8 November 2026; they move, so re-read before trusting
 - Request fields, sizes and response: OpenAI's API reference, https://developers.openai.com/api/reference/resources/images
 - Token prices: OpenAI's pricing page, https://developers.openai.com/api/docs/pricing (standard tier; read again on 4 December 2026,
   the same for all three models).
-- Per-image estimates: OpenAI's image generation guide, https://developers.openai.com/api/docs/guides/image-generation,
-  read through a summary rather than the page's own words, so unverified. They are only the cap's look-ahead; the cost
+- Per-image estimates for gpt-image-2: OpenAI's image generation guide,
+  https://developers.openai.com/api/docs/guides/image-generation, read through a summary rather than the page's own words, so
+  unverified. The 2.6 models' come from what our own pictures cost (see GRIDS). Both are only the cap's look-ahead; the cost
   recorded for each image is worked out from the token counts the API returns.
 """
 import base64
@@ -37,7 +38,8 @@ API = 'https://api.openai.com/v1'
 # nearly always drawn after references, so it is the agent's choice, for the owner's eye to confirm on its first pictures. A request may
 # name another of these as its "model".
 MODEL = 'gpt-image-2.6-sunburst'
-MODELS = (MODEL, 'gpt-image-2.6-flare', 'gpt-image-2')
+FLARE = 'gpt-image-2.6-flare'
+MODELS = (MODEL, FLARE, 'gpt-image-2')
 KEY_VARIABLE = 'OPENAI_API_KEY'
 SERVICE = 'OpenAI'
 TERMS_READ = '2026-11-08'
@@ -60,14 +62,27 @@ REFERENCE_SUFFIXES = ('.png', '.jpg', '.jpeg', '.webp')
 # the image rate, which can only overstate the cost.
 PRICE_PER_MILLION = {'text_input': 5.00, 'image_input': 8.00, 'image_output': 30.00}
 
-# The cap's look-ahead, per image before the call. The guide's figures (unverified, see above): low 0.006, medium 0.053,
-# high 0.211 at 1024x1024, and less at 1024x1536. The highest per quality is used, scaled up for anything larger than
-# 1024x1536. Each reference adds an authored allowance of 6,000 image-input tokens (US$0.048), an overstatement on purpose:
-# the guide gives no reference-token figure for gpt-image-2.
-# OpenAI doesn't say how many tokens its 2.6 models write at each quality (read 4 December 2026), so every quality is counted as
-# D'thorga Companion counts its dearest: 96 by 96 tokens for 1024 by 1024, US$0.28, and half as much again for 1024 by 1536. What a
-# picture really cost is in its record, from the API's own counts; put the real figures here once there are some.
-ESTIMATE_PER_IMAGE = {'low': 0.415, 'medium': 0.415, 'high': 0.415}
+# The cap's look-ahead: the most one picture should cost, counted before it is asked for.
+#
+# How many tokens a picture is written in follows from its size and a grid for its quality: output_tokens() below, the count
+# D'thorga Companion uses too. With grids of 48 (medium) and 96 (high) it gives the exact count of all 784 gpt-image-2 pictures we
+# have a record of, in 33 sizes and qualities. The 2.6 models write far less at high. Sunburst's grids here are the smallest whole
+# numbers that cover every picture it made for us by 28 December 2026: 58 with OpenAI's own counts, and 42 more the Companion paid for,
+# of which it keeps only the sum.
+#   high     1024x1024 1756 tokens, 1536x1024 1372: a grid of 48 exactly.
+#   medium   1024x1024 1449 tokens, 1024x1536 1132, 1536x1536 2073: a grid of 44 gives 1476, 1140 and 2110. The Companion's sums at
+#            1536x2048 and 3840x1280 fit it too.
+#   low      never asked for; counted as medium, on the assumption that low is never the dearer.
+# Flare has made nothing for us, so it is counted at 96, the largest grid any of our records shows. Put its own here once it has some.
+GRIDS = {MODEL: {'low': 44, 'medium': 44, 'high': 48}, FLARE: {'low': 96, 'medium': 96, 'high': 96}}
+REFERENCE_TOKENS = 1536            # The most any one reference was read as, in 842 records; a smaller picture is read as less.
+CHARACTERS_PER_TOKEN = 4           # Our prompts ran to 4.0 to 4.7 characters a token.
+# Authored: half as much again on top of all of it. No picture so far has cost more than about two thirds of its ceiling.
+SAFETY_MARGIN = 1.5
+
+# gpt-image-2 keeps the guide's figures (unverified, see above) until OpenAI ends it on 10 February 2027: US dollars at 1024x1024, and
+# less at 1024x1536. The highest per quality is used, scaled up by pixels for anything larger than 1024x1536. Each reference adds an
+# authored allowance of 6,000 image-input tokens (US$0.048), an overstatement on purpose.
 ESTIMATE_GPT_IMAGE_2 = {'low': 0.006, 'medium': 0.053, 'high': 0.211}
 ESTIMATE_BASE_PIXELS = 1024 * 1536
 REFERENCE_TOKEN_ALLOWANCE = 6000
@@ -173,14 +188,26 @@ def request_problems(req, allowed_roots=None, root=None):
     return problems
 
 
+def output_tokens(width, height, grid):
+    """How many tokens a picture of this size is written in, for its quality's grid (see GRIDS): the grid's squares along the long edge,
+    as many along the short one as its share of the long one, and more of them the more pixels there are."""
+    short = round(grid * min(width, height) / max(width, height))        # A half goes to the even number, as OpenAI's own counts do.
+    return -(-grid * short * (2_000_000 + width * height) // 4_000_000)  # Rounded up.
+
+
 def estimate_usd(req):
-    """The most one image of this request should cost, for the cap's look-ahead (see ESTIMATE_PER_IMAGE)."""
-    quality = settings(req)['quality']
-    scale = max(1.0, req['width'] * req['height'] / ESTIMATE_BASE_PIXELS)
+    """The most one image of this request should cost, for the cap's look-ahead (see GRIDS and SAFETY_MARGIN)."""
+    model, quality = model_of(req), settings(req)['quality']
     references = len(reference_paths(req))
-    per_image = ESTIMATE_GPT_IMAGE_2 if model_of(req) == 'gpt-image-2' else ESTIMATE_PER_IMAGE
-    return per_image.get(quality, per_image['high']) * scale + \
-        references * REFERENCE_TOKEN_ALLOWANCE * PRICE_PER_MILLION['image_input'] / 1e6
+    words = len(req.get('prompt') or '') / CHARACTERS_PER_TOKEN * PRICE_PER_MILLION['text_input'] / 1e6
+    if model == 'gpt-image-2':
+        scale = max(1.0, req['width'] * req['height'] / ESTIMATE_BASE_PIXELS)
+        return ESTIMATE_GPT_IMAGE_2.get(quality, ESTIMATE_GPT_IMAGE_2['high']) * scale + words + \
+            references * REFERENCE_TOKEN_ALLOWANCE * PRICE_PER_MILLION['image_input'] / 1e6
+    grids = GRIDS.get(model, GRIDS[FLARE])  # A model or quality it doesn't know is refused elsewhere, and priced at the dearest here.
+    written = output_tokens(req['width'], req['height'], grids.get(quality, max(grids.values())))
+    return SAFETY_MARGIN * (written * PRICE_PER_MILLION['image_output'] / 1e6 + words
+                            + references * REFERENCE_TOKENS * PRICE_PER_MILLION['image_input'] / 1e6)
 
 
 def cost_usd(usage):
