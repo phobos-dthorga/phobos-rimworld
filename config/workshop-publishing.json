@@ -503,7 +503,7 @@
       "itemId": "3852216537",
       "requires": [],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.958.3",
+      "uploadedVersion": "0.965.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -870,9 +870,14 @@
           "version": "0.958.3",
           "date": "2026-12-28",
           "visibility": "private"
+        },
+        {
+          "version": "0.965.0",
+          "date": "2026-12-29",
+          "visibility": "private"
         }
       ],
-      "uploadedPage": "f4dcb2912b8f72da"
+      "uploadedPage": "3d4fb8f6280d5fdd"
     },
     "PhobosMedical": {
       "itemId": "3852218178",
@@ -1036,7 +1041,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.579.1",
+      "uploadedVersion": "0.580.2",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -1371,9 +1376,14 @@
           "version": "0.579.1",
           "date": "2026-12-28",
           "visibility": "private"
+        },
+        {
+          "version": "0.580.2",
+          "date": "2026-12-29",
+          "visibility": "private"
         }
       ],
-      "uploadedPage": "be07511f4e671760"
+      "uploadedPage": "eace3ed846e9ceaa"
     },
     "PhobosVehicles": {
       "itemId": "3852218563",
@@ -1381,7 +1391,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.184.1",
+      "uploadedVersion": "0.187.1",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -1535,9 +1545,14 @@
           "version": "0.184.1",
           "date": "2026-12-28",
           "visibility": "private"
+        },
+        {
+          "version": "0.187.1",
+          "date": "2026-12-29",
+          "visibility": "private"
         }
       ],
-      "uploadedPage": "0b5a4487b9c4eadd",
+      "uploadedPage": "58377b4332021089",
       "pageUploads": [
         {
           "version": "0.176.1",
