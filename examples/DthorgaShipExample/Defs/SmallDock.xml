@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    A dry dock of your own: the gate is the dock. It takes D'thorga Vehicles' gate as its parent and gives its own size, cost and figures; the basin is dug and
+    floored with D'thorga Vehicles' own dock floor. Guide: docs/modding/ships-in-a-dock.md. Every figure is an example.
+  -->
+  <ThingDef ParentName="PhobosVehicles_DryDockGateBase">
+    <!-- Rename the prefix to your own. Saves hold this name. -->
+    <defName>DthorgaShipExample_SmallGate</defName>
+    <label>example small dock gate</label>
+    <description>A steel gate across the seaward end of a small dry dock, five cells wide, with its pumps built in. Build it on dock floor with the water just beyond it. The basin runs ten cells back from it and needs a wall along both sides and across its head.</description>
+    <graphicData>
+      <drawSize>(5, 1)</drawSize>
+    </graphicData>
+    <!-- The basin's width, then how deep the gate is. -->
+    <size>(5, 1)</size>
+    <costList Inherit="False">
+      <Steel>150</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <WorkToBuild>4000</WorkToBuild>
+      <MaxHitPoints>500</MaxHitPoints>
+    </statBases>
+    <comps Inherit="False">
+      <!-- Drawn in full while the pumps work. Leave it out for a dock that needs no power. -->
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>400</basePowerConsumption>
+        <shortCircuitInRain>false</shortCircuitInRain>
+      </li>
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosDryDock" />
+    </comps>
+    <modExtensions Inherit="False">
+      <li Class="Phobos.VehicleSystems.PhobosDryDockExtension">
+        <!-- Ten rows, the gate's own row included: nine are left for a hull. -->
+        <basinLength>10</basinLength>
+        <floorTerrain>PhobosVehicles_DockFloor</floorTerrain>
+        <waterTerrain>PhobosVehicles_DockWater</waterTerrain>
+        <pumpsBuiltIn>true</pumpsBuiltIn>
+        <floodCellsPerHour>50</floodCellsPerHour>
+        <drainCellsPerHour>20</drainCellsPerHour>
+        <idlePower>20</idlePower>
+        <!-- The largest hull it takes. Leave both out for whatever fits its basin. -->
+        <largestBeam>3</largestBeam>
+        <largestLength>8</largestLength>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

@@ -8,7 +8,8 @@
     Her first four stages are the frame's (YD5's table); once the fourth stands, her fixed pieces, the frame gives way to her vehicle, lying in
     the drained dock (YD6, Submarines 0.7.0). Stage 5, her machinery, is worked round her vehicle (Her.xml, CompProperties_PhobosHullYard;
     Submarines 0.29.0), and the dock holds its flooding until it stands. Stage 6 is the dock's own flooding, and then come her sea trials.
-    Her frame is laid down by a button on a drained dock's gate once her research is done (YD14, Submarines 0.30.0).
+    Her frame is laid down by a button on a drained dock's gate once her research is done (YD14, Submarines 0.30.0): her vehicle names this frame
+    as the one she is built as (Her.xml, PhobosDockBuiltExtension; YD34, Submarines 0.34.0), as any author's ship may.
 
     She becomes her own vehicle, PhobosSubmarines_StrategicSubmarine (Her.xml; Submarines 0.8.0), drawn from her outside picture. Until then she
     became the measuring hull (Submarines 0.7.0), which stays for the recording.
@@ -17,23 +18,14 @@
     and her own parts are added to it by role at start-up (HerParts.xml's stage bills; YD11 to YD13); the hit points are a stage's share of the hull. Her stage pictures wait for her own art: the frame draws the
     game's own frame look, filling as she is built.
   -->
-  <ThingDef ParentName="BuildingBase">
+  <ThingDef ParentName="PhobosStagedFrameBase">
     <defName>PhobosSubmarines_HerFrame</defName>
     <label>strategic submarine on the blocks</label>
     <description>The strategic submarine, built stage by stage on her keel blocks in a dry dock. The goods for each stage are brought first, then up to twelve builders work on her at once. A hit undoes only some of the stage being worked on; finished stages stand. Once her fixed pieces stand inside her, she becomes a boat, lying in the drained dock, and her machinery is fitted there.</description>
-    <thingClass>Phobos.Framework.Buildings.Building_PhobosStagedBuild</thingClass>
     <graphicData>
-      <texPath>Things/Building/BuildingFrame/Underfield</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(9, 45)</drawSize>
     </graphicData>
-    <drawerType>MapMeshOnly</drawerType>
-    <altitudeLayer>Building</altitudeLayer>
-    <passability>Impassable</passability>
-    <fillPercent>0.75</fillPercent>
     <size>(9, 45)</size>
-    <rotatable>true</rotatable>
-    <tickerType>Never</tickerType>
     <techLevel>Industrial</techLevel>
     <researchPrerequisites>
       <li>PhobosResearch_StrategicSubmarine</li>
@@ -41,13 +33,7 @@
     <statBases>
       <!-- The sum of her stages' hit points: the frame's hit points follow what is built (YD10). -->
       <MaxHitPoints>10000</MaxHitPoints>
-      <Flammability>0</Flammability>
-      <Beauty>0</Beauty>
     </statBases>
-    <building>
-      <!-- Never repaired as a building: her hit points are her work, and a hit's lost work is built again as stage work. -->
-      <repairable>false</repairable>
-    </building>
     <modExtensions>
       <!-- Others notice her being built (Submarines 0.33.0; YD29): a visitor within thirty cells of her with nothing in between, a satellite above an open
            dock, and traders once she has taken 4,000 silver's worth of metal in sixty days, about a seventh of what her hull takes in all [A]. -->

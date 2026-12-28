@@ -239,8 +239,12 @@
         </categories>
       </li>
     </components>
-    <!-- While her last stage is worked round her, others still notice her (Submarines 0.33.0), as they did her frame (HerStages.xml). -->
     <modExtensions>
+      <!-- Built in a dry dock, as her frame (HerStages.xml; YD34, Submarines 0.34.0), at any dock that takes a hull of 9 by 45. -->
+      <li Class="Phobos.VehicleSystems.PhobosDockBuiltExtension">
+        <frame>PhobosSubmarines_HerFrame</frame>
+      </li>
+      <!-- While her last stage is worked round her, others still notice her (Submarines 0.33.0), as they did her frame (HerStages.xml). -->
       <li Class="Phobos.Framework.Buildings.PhobosNoticedWorkExtension">
         <seenCells>30</seenCells>
         <boughtFamily>PhobosGoods_Metals</boughtFamily>

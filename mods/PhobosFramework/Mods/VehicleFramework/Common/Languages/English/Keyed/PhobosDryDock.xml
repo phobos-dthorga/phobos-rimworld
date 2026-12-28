@@ -18,7 +18,8 @@
   <PhobosDryDock_LayDownStage>{NUMBER}. {STAGE}: {GOODS}; about {DAYS} days of one builder's work.</PhobosDryDock_LayDownStage>
   <PhobosDryDock_LayNeedsResearch>Needs research: {RESEARCH}.</PhobosDryDock_LayNeedsResearch>
   <PhobosDryDock_LayWater>The dock holds water: drain it first.</PhobosDryDock_LayWater>
-  <PhobosDryDock_LayTooBig>This dock is too small for a {HULL}.</PhobosDryDock_LayTooBig>
+  <PhobosDryDock_LayTooBig>This dock is too small for a {HULL}. It takes hulls up to {BEAM} cells wide and {LENGTH} long.</PhobosDryDock_LayTooBig>
+  <PhobosDryDock_LayOtherDock>A {HULL} can't be built at this gate. It is built at: {DOCKS}.</PhobosDryDock_LayOtherDock>
   <PhobosDryDock_LayFloor>Part of the basin where the hull would lie has no dock floor yet.</PhobosDryDock_LayFloor>
   <PhobosDryDock_LayBlocked>{THING} is in the way.</PhobosDryDock_LayBlocked>
   <PhobosDryDock_LaidDown>{HULL}: laid down on the dock floor. For the first stage, builders need {GOODS}.</PhobosDryDock_LaidDown>

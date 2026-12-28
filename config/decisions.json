@@ -808,6 +808,34 @@
    ]
   },
   {
+   "id": "yd-contract-several",
+   "question": "May a large dry dock build several ships at once, now that other mods' ships can be built in one?",
+   "options": [
+    {
+     "id": "one-at-a-time",
+     "label": "One at a time, as built",
+     "detail": "A ship lies right behind the gate, however large the dock is. For a second ship, build a second dock."
+    },
+    {
+     "id": "in-line",
+     "label": "Several, one behind the other",
+     "detail": "Each new ship lies behind the last, while there is room. The dock can't be flooded until all of them can float, so the first one finished waits for the last."
+    },
+    {
+     "id": "player-places",
+     "label": "Several, where you set them down",
+     "detail": "Lay down becomes a placement: you pick the cells in the basin, side by side too. The same wait for the last one, and the most work to build."
+    }
+   ],
+   "lean": "one-at-a-time",
+   "why": "The strategic submarine fills her dock, and no other ship is built in one yet. Several ships share one flood, so the gain is small until somebody has a fleet of small ones.",
+   "from": "docs/development/strategic-submarine-yard.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "sub-yd-s9"
+   ]
+  },
+  {
    "id": "yd-raid-first",
    "question": "When a hostile satellite has pictured the strategic submarine half-built in an open dock, should the next raid go for her first?",
    "options": [

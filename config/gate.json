@@ -88,6 +88,7 @@
         {"name": "satellite kit example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaSatelliteExample"]},
         {"name": "world line example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaLineExample"]},
         {"name": "machine example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaMachineExample"]},
+        {"name": "ship example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaShipExample"]},
         {"name": "news example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaNewsExample"]},
         {"name": "welcome kit example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaWelcomeExample"]}
       ]

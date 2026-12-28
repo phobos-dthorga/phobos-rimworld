@@ -100,6 +100,10 @@ comes true, with a message, and goes on once it is put right. Draining needs onl
 
 **If the gate is taken down or destroyed, the water runs out of the dock at once.**
 
+**Ships are built in it too**: the gate has a **Lay down** button for each ship your mods let you build in stages, such as
+[the strategic submarine](strategic-submarine.md). The button is grey, and says why, where the dock is too small or the research is not done. One
+ship is built at a time.
+
 **The gate's hydraulics** work its sluices and rams. While the pumps work, the oil warms (it runs hot only in
 weather over about 37 °C), dirties its filter and ages its hoses.
 

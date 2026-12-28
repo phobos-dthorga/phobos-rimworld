@@ -22,14 +22,18 @@ namespace Phobos.Framework.Buildings;
 //   builders share the one figure of work, as building upgrades do. The work is kept on the frame, not in ResumableWork, which forgets work left a
 //   day untouched: a stage's work must keep for a season.
 // - It draws as the game's own frames do (their underfield, corners and tiles, by how much of the whole build stands), printed into the map's mesh
-//   once and again only when another tile is due, so it costs nothing a frame. A stage with a picture of its own prints that too.
+//   once and again only when another tile is due, so it costs nothing a frame. Once a stage with a picture of its own stands, that picture is drawn
+//   in place of the frame look (Framework 0.945.0: until then the tiles lay over it).
+//
+// It is the part of the contract for other authors that says how a build goes in stages (YD32; docs/modding/ships-in-a-dock.md). A mistake in a Def
+// is named at load: this extension's own with dev mode on, and a ship's and a dock's always (DockContract, in the vehicle tie-in).
 
 /// <summary>One stage of a build in stages on a map: the world map's <see cref="SiteStage"/>, with what a map adds.</summary>
 public class PhobosMapStage : SiteStage
 {
     /// <summary>This stage's share of the frame's hit points (YD10): a hit takes work back off the stage under way by this, never off a finished stage.</summary>
     public int hitPoints = 500;
-    /// <summary>The stage's own picture once it stands, printed over the game's frame look; none until its art is drawn.</summary>
+    /// <summary>The stage's own picture once it stands, drawn in place of the game's frame look until a later stage's takes over; none until its art is drawn.</summary>
     public GraphicData? graphicData;
 }
 
@@ -55,15 +59,31 @@ public class PhobosStagedBuildExtension : DefModExtension, IPhobosStages
     /// </summary>
     public ThingDef? becomes;
     /// <summary>How many stages of the whole build are still to come once it has become that (Framework 0.933.0), so the player's count is the whole
-    /// build's: a hull's machinery, worked round her as a vehicle.</summary>
+    /// build's: a hull's machinery, worked round her as a vehicle. Left out, a ship's is counted from her own Def at start-up (Framework 0.945.0).</summary>
     public int stagesAfter;
+
+    ThingDef? frame; // the Def this is on, for its checks
+
+    public override void ResolveReferences(Def parentDef)
+    {
+        base.ResolveReferences(parentDef);
+        frame = parentDef as ThingDef;
+    }
 
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
         foreach (string error in SiteStage.Errors(stages.Cast<SiteStage>().ToList())) yield return error;
         if (stages.Exists(static stage => stage.hitPoints <= 0)) yield return "each stage needs hitPoints above 0";
+        if (cellsPerHand <= 0 || mostHands <= 0) yield return "cellsPerHand and mostHands need to be 1 or more, or nobody can build it";
+        if (stagesAfter < 0) yield return "stagesAfter cannot be below 0";
+        if (frame != null && !IsFrame(frame)) yield return "a build in stages needs <thingClass>" + typeof(Building_PhobosStagedBuild).FullName + "</thingClass>";
+        if (becomes != null && becomes == frame) yield return "it cannot become itself";
     }
+
+    /// <summary>Whether a Def is a frame built in stages: the class that is worked, with the stages it is worked in.</summary>
+    public static bool IsFrame(ThingDef def) =>
+        def.thingClass != null && typeof(Building_PhobosStagedBuild).IsAssignableFrom(def.thingClass) && def.HasModExtension<PhobosStagedBuildExtension>();
 
     public int TotalHitPoints => stages.Sum(static stage => stage.hitPoints);
 }
@@ -84,6 +104,7 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
 
     int toldAt = -TellEveryTicks; // not saved: only spaces out the messages of hits
     int tilesPrinted = -1; // not saved: a cache of what the map's mesh shows
+    GraphicData? picturePrinted; // not saved: a cache of what the map's mesh shows
     bool failedToGiveWay; // not saved: only keeps a try that fails again each hour out of the log's errors
     bool justFinished; // not saved: whether this try comes as the last stage finished, for the seen-in-play note of a later one
 
@@ -223,6 +244,7 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
         Map map = Map;
         IntVec3 at = Position;
         Rot4 facing = Rotation;
+        CellRect covered = this.OccupiedRect();
         Faction? owner = Faction;
         bool selected = Find.Selector.IsSelected(this);
         Thing? made;
@@ -241,7 +263,9 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
         Thing spawned;
         try
         {
-            spawned = GenSpawn.Spawn(made, at, map, facing);
+            // Where it covers the frame's own cells (Framework 0.945.0): a vehicle an even number of cells wide or long lies a cell off a building set
+            // at the same place and facing.
+            spawned = GenSpawn.Spawn(made, Footprints.CellCovering(made, covered, at, facing), map, facing);
         }
         catch (System.Exception error)
         {
@@ -262,6 +286,11 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
         Messages.Message(Stages.stagesAfter > 0 ? "PhobosStagedBuild_BecameMore".Translate(build, now) : "PhobosStagedBuild_Became".Translate(build, now), spawned, MessageTypeDefOf.PositiveEvent);
         if (Seen.Wants("framework.staged-build.became", spawned, becomes.defName))
             Seen.Note("framework.staged-build.became", spawned, was + " became " + spawned.LabelShort, becomes.defName);
+        // Read back from the map: what it became lies on the very cells the frame lay on (Framework 0.945.0).
+        CellRect lies = spawned.OccupiedRect();
+        bool same = lies.Equals(covered);
+        if (Seen.WantsResult("framework.staged-build.same-cells", same, spawned, becomes.defName))
+            Seen.Result("framework.staged-build.same-cells", same, spawned, was + " lay on " + covered + ", " + spawned.LabelShort + " lies on " + lies, becomes.defName);
         return true;
     }
 
@@ -312,22 +341,34 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
     /// <summary>How much of the whole build stands, by its stages' work, 0 to 1: what the frame's tiles show.</summary>
     public float WholeShare => work.WholeShare;
 
-    int TilesDue => Mathf.CeilToInt(WholeShare * def.size.x * def.size.z * StagedFrameLook.TilesPerCell);
+    /// <summary>The picture of the last finished stage that has one, or null while none does: then the game's frame look is drawn.</summary>
+    GraphicData? PictureDue
+    {
+        get
+        {
+            for (int stage = Mathf.Min(Done, StageCount) - 1; stage >= 0; stage--)
+                if (Stages.stages[stage].graphicData is { } picture) return picture;
+            return null;
+        }
+    }
+
+    /// <summary>The tiles of the frame look due now; none while a stage's own picture is drawn in their place.</summary>
+    int TilesDue => PictureDue != null ? 0 : Mathf.CeilToInt(WholeShare * def.size.x * def.size.z * StagedFrameLook.TilesPerCell);
 
     /// <summary>Asks for the map's mesh again only when another of the frame's tiles is due, or its stage's picture changed.</summary>
     void Redraw()
     {
-        if (!Spawned || TilesDue == tilesPrinted) return;
+        if (!Spawned || (TilesDue == tilesPrinted && PictureDue == picturePrinted)) return;
         Map.mapDrawer.MapMeshDirty(Position, MapMeshFlagDefOf.Things);
     }
 
     public override void Print(SectionLayer layer)
     {
         tilesPrinted = TilesDue;
-        StagedFrameLook.Print(layer, this, tilesPrinted, Stages.color);
-        // The last stage that stands draws its own picture, where it has one (none yet for her: her art waits, docs/development/strategic-submarine-yard.md).
-        if (Done > 0 && Stages.stages[Mathf.Min(Done, StageCount) - 1].graphicData is { } picture)
-            picture.Graphic.Print(layer, this, 0f);
+        picturePrinted = PictureDue;
+        // In place of the frame look, never under it (Framework 0.945.0): the look's tiles are drawn above everything built, so they hid the picture.
+        if (picturePrinted is { } picture) picture.Graphic.Print(layer, this, 0f);
+        else StagedFrameLook.Print(layer, this, tilesPrinted, Stages.color);
     }
 
     public override string GetInspectString()

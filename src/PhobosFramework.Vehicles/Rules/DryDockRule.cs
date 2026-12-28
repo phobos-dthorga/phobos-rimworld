@@ -111,6 +111,13 @@ public static class DryDockRule
         return whole;
     }
 
+    /// <summary>The longest or broadest hull a dock takes (Framework 0.945.0): what its Def says, and never more than the basin has room for; all of it where
+    /// the Def says nothing (0).</summary>
+    public static int LargestHull(int said, int room) => said > 0 ? Math.Min(said, room) : room;
+
+    /// <summary>Whether a dock takes a hull of this beam and length.</summary>
+    public static bool Takes(int beam, int length, int broadest, int longest) => beam > 0 && length > 0 && beam <= broadest && length <= longest;
+
     /// <summary>Hours left to fill or empty this many cells at this rate; 0 when nothing is left, infinity when nothing moves.</summary>
     public static float HoursLeft(int cellsLeft, float cellsPerHour) =>
         cellsLeft <= 0 ? 0f : cellsPerHour <= 0f ? float.PositiveInfinity : cellsLeft / cellsPerHour;

@@ -1579,6 +1579,20 @@
       "rows": [
         "SB72",
         "YD32-YD34"
+      ],
+      "built": [
+        {
+          "mod": "D'thorga Framework",
+          "version": "0.945.0"
+        },
+        {
+          "mod": "D'thorga Vehicles",
+          "version": "0.182.0"
+        },
+        {
+          "mod": "D'thorga Submarines",
+          "version": "0.34.0"
+        }
       ]
     }
   ]

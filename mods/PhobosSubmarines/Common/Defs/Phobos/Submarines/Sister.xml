@@ -196,6 +196,8 @@
         </categories>
       </li>
     </components>
+    <!-- None of hers: a frame builds one ship, and this one is built in other people's yards, never in the colony's dock (Submarines 0.34.0). -->
+    <modExtensions Inherit="False" />
     <comps Inherit="False">
       <!-- No fuel tank of her own to move by, as hers (D'thorga Submarines 0.24.0; the owner's answer to card sub-sister-plant, "Her sister
            follows her"): her motors run on her batteries and her generators burn their own fuel in her plant room. What a save's tank held

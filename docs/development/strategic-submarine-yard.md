@@ -14,7 +14,10 @@ sell her parts, and parts traders a dock's gear** (YD24 to YD26: Framework 0.936
 built, and towns offer to supply her** (YD27 to YD29: Framework 0.937.0, D'thorga Signals and Society 0.567.0, D'thorga Submarines 0.33.0;
 [as built](#as-built-what-building-her-does-to-a-region-yd27-to-yd29-28-dec-2026)). **Her build can be read from a save, checked, priced and pictured,
 and D'thorga Companion shows it** (YD30 and YD31: Framework 0.938.0, phobos-modkit 1.347.0, Companion 0.231.0;
-[as built](#as-built-the-tools-yd30-and-yd31-28-dec-2026)). **What is left is the contract for other authors** (YD32 to YD34), and the pictures still to be painted. The owner answered the second slice's five cards on 18 Dec 2026, all as the agent leaned. It is Part L (SB66 to SB72) of [the strategic submarine](strategic-submarine.md),
+[as built](#as-built-the-tools-yd30-and-yd31-28-dec-2026)). **Another author's long ship can be built in a dock in stages, in XML
+alone, and so can a dock of another size** (YD32 to YD34: Framework 0.945.0, D'thorga Vehicles 0.182.0, D'thorga Submarines 0.34.0;
+[as built](#as-built-the-contract-yd32-to-yd34-28-dec-2026)). **Every row is built. What is left is the pictures of her stages**, asked for and not
+yet painted, and one card about several ships in one dock. The owner answered the second slice's five cards on 18 Dec 2026, all as the agent leaned. It is Part L (SB66 to SB72) of [the strategic submarine](strategic-submarine.md),
 which the owner opened for building toward feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as
 feature-complete as soon as possible"). Rows YD1 to YD34. **The owner answered all eleven cards on 17 Dec 2026** ([the cards](#the-cards)):
 ten as the agent leaned, and one against it: **her hull sections are also sold by towns with a shipyard hall** (YD25). The rows below
@@ -564,6 +567,56 @@ D'thorga Framework 0.938.0, phobos-modkit 1.347.0 and D'thorga Companion 0.231.0
 **Names promised on the [stability page](../modding/stability.md) once she is public** (SB72), together with her hull plan's fields
 ([her hull](strategic-submarine-hull.md#her-plan-as-data-sb13-sb72)), tube loads (Part H), walk-in machines and census marks.
 
+### As built: the contract (YD32 to YD34, 28 Dec 2026)
+
+**Built in D'thorga Framework 0.945.0, D'thorga Vehicles 0.182.0 and D'thorga Submarines 0.34.0** (slice sub-yd-s9). **Written for another author, it is the guide
+[Ships in a dock](../modding/ships-in-a-dock.md)**, with a whole example mod of XML alone (`examples/DthorgaShipExample`: a barge, her frame and a small dock).
+Every choice here is the agent's [A] unless marked.
+
+**Most of it was there already** [C]. Each row against the code, as it was before this slice and as it is now:
+
+| Row | Built before | Added now |
+| --- | --- | --- |
+| **YD32** | The stages, in the core: `PhobosStagedBuildExtension` on the frame's ThingDef, the work (`StagedWork`), a parts bill for a stage (`PhobosStageBillDef`), what the frame becomes and the stages after it | One parent for every frame (`PhobosStagedFrameBase`). A stage's picture is drawn **in place of** the game's frame look: until now the tiles lay over it. Stages are counted, not written by hand. Checks at start-up |
+| **YD33** | `PhobosDryDockExtension` on the gate: basin length, floor, water, both pump rates, and a largest hull **that nothing held a hull to** | The largest hull is kept to; left out, it is whatever the basin has room for. A gate may come with its pumps (`pumpsBuiltIn`). Our gate's Def has a name to inherit from. Checks at start-up |
+| **YD34** | Nothing. A gate offered every frame that became a vehicle, whoever's it was | `PhobosDockBuiltExtension` on the VehicleDef: its frame, and the docks it may be built at. A gate offers the ships that name one |
+
+**What differs from the design's rows:**
+
+- **There is no `PhobosStagedBuildDef`.** What is built is a ThingDef on the map, so its stages sit on it as an extension; a Def beside it would be a second name for one thing.
+- **The world map's stage and the map's are one shape** [YD32's open question]: `PhobosMapStage` is `SiteStage` with hit points and a picture. Two of its fields mean nothing in a dock.
+- **"Its gate's cells" are the gate's own `size`**: the basin is as wide as the gate.
+- **The ship names the frame, not the other way round**: the frame may still say `becomes`, for a building built in stages with no dock.
+
+**What a mistake says.** A dock, a frame and a ship each name the others, so none of them can check the whole. `DockContract` reads all of them once, at start-up, and `DockContractRule`
+(game-free, with tests) says what is wrong and what to write instead. **It is logged always, not only in dev mode**, since a ship that no dock offers has no other way to say why. A ship
+that would go wrong (another size than its frame, no boat, a frame that becomes something else) is left out of the buttons; the rest are named and the ship is still offered.
+
+**Two faults of ours found on the way**, neither of which touched her:
+
+- **A ship of an even size would have landed one cell off her frame**: Vehicle Framework covers other cells than a building's when an even-sized vehicle faces south or west. Her 9 by 45 is
+  odd both ways. A frame's vehicle is now set down where it covers the frame's own cells (`Footprints`).
+- **A stage's picture lay under the frame's tiles**, which nobody saw because no stage has one yet.
+
+**The four questions, for the contract:**
+
+| Lets the player | Stops | Changes | Who notices |
+| --- | --- | --- | --- |
+| Build another author's long ship in our dock, in stages, by many hands | A ship built whole from the menu, if its author takes it off; a ship too large for its dock | A gate has a button for each ship, grey with its reason where the ship doesn't fit | As her: whoever the frame's `PhobosNoticedWorkExtension` lets notice it |
+
+**Other factions' ships.** The contract is about building, so it does nothing to a ship nobody is building: a raider's, one at a base we attack and one we capture are finished ships in commission, whatever
+their Def says. Only a frame that becomes a ship starts its stages. A half-built ship of any mod's is hit as hers is, a stage at a time (YD10).
+
+**Cost**: one pass over the Defs at start-up; nothing each tick, and nothing saved. **No setting.**
+
+**For the owner to revise**, or on a card:
+
+- **One ship lies in a dock at a time**, right behind the gate, however large the dock (card `yd-contract-several`).
+- **A gate shows a button for every ship any mod adds**, those too large for it included, so the player learns that a larger dock is needed.
+- **The names are not promised yet** (SB72): the guide and the stability page both say so.
+
+**A next game** would need an adapter from its own Defs to `DockShipDef` and `DockDef`; the rule and its words have nothing of RimWorld's in them but the names of the fields.
+
 ## Other factions' boats, by the vehicle rule
 
 | Mechanic | In a raid on us | At a base we attack | Captured |
@@ -632,6 +685,12 @@ Every option offered is kept here.
 | --- | --- | --- | --- | --- |
 | `yd-becomes-which` | The measuring hull, for now; stay a finished frame until she is drawn | **The measuring hull** | The whole path from laying down to fitting out can be played now, at her size and plan; her own Def later is one line | **The measuring hull, for now** |
 | `yd-flood-before-machinery` | The dock holds its flooding until stage 5 stands; she floats once flooded, whatever is built | **Hold until stage 5** | Her machinery is what makes her a working boat | **The dock holds its flooding until stage 5 stands** (built with stage 5) |
+
+**One card from the contract**, 28 Dec 2026, waiting on the Decisions page.
+
+| Card | Options offered | The agent's lean [A] | Why |
+| --- | --- | --- | --- |
+| `yd-contract-several` | One ship at a time, as built; several where they fit, one behind the other; several, each where the player sets it down | **One at a time, as built** | The strategic submarine fills her dock, and no other ship is built in one yet. Several would share one flood, so the first ship finished waits for the last |
 
 ## Who chose what
 

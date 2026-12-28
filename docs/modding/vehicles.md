@@ -13,6 +13,11 @@ vehicle](../vehicle-systems-modding.md#a-loadout-for-your-vehicle) to [bulk tank
 [armour by class](../vehicle-systems-modding.md#armour-by-class) and [gathering
 runs](../vehicle-systems-modding.md#gathering-runs).
 
+## Ships built in a dock
+
+Your own ship can be built stage by stage in D'thorga Vehicles' dry dock, or in a dock of your own, in XML alone: [ships in a
+dock](ships-in-a-dock.md).
+
 ## The designs
 
 Why each vehicle is the way it is starts at [the utility vehicles design](../development/utility-vehicles-design.md); the real

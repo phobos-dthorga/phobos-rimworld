@@ -4,6 +4,39 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.945.0] - 2026-12-28 - Draft
+
+Another mod's ship can be built in a dry dock stage by stage, and another mod can bring a dock of any size, in XML alone: slice sub-yd-s9 of the strategic submarine's yard
+(docs/development/strategic-submarine-yard.md, YD32 to YD34; test rows 3275 to 3277). With D'thorga Vehicles 0.182.0 and D'thorga Submarines 0.34.0. The shape of it and the words are
+agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **Another mod's ship can be built in your dry dock**, stage by stage, as the strategic submarine is. The dock's gate has a Lay down button for each such ship you have.
+
+### Changed
+
+- **A dock takes only ships that fit it.** The button is grey for a ship that is too large, and says how large a ship the dock takes. For D'thorga Vehicles' dock that is 9 cells wide and 45 long. The
+  strategic submarine is exactly that.
+- **A ship that has no sea trials says that she can sail** once her last stage is done and the dock is flooded.
+
+### For modders
+
+- Ships in a dock (docs/modding/ships-in-a-dock.md) is a new guide, with a whole example mod in examples/DthorgaShipExample: a barge, her frame and a small dock, with no code. These names are not
+  promised yet; they will be once D'thorga Submarines is public.
+- PhobosDockBuiltExtension on a vehicle's Def names the frame it is built as, and the docks it may be built at if not all. A gate no longer offers a frame only because it becomes a vehicle: the vehicle
+  must name it.
+- PhobosStagedFrameBase is a parent for a frame built in stages. A stage's own picture is now drawn in place of the game's frame look; until now the frame's tiles covered it.
+- becomes, stagesAfter and stagesBefore can be left out for a ship: they are read from her own Defs.
+- PhobosDryDockExtension has pumpsBuiltIn. Its largestLength and largestBeam are now kept to; left out, a dock takes whatever its basin has room for.
+- What is wrong with a dock, a frame or a ship is said in the log at every start, with dev mode on or off.
+- A frame that becomes a ship of an even size sets her down on the frame's own cells. Vehicle Framework lays such a ship one cell off when she faces south or west.
+- The guide said that a stage's parts bill counts stages from 0. The first is 1, as the code has it.
+
+### Save compatibility
+
+- Safe to update mid-game. A ship half built carries on where she was. Nothing new is saved.
+
 ## [0.944.0] - 2026-12-28 - Draft
 
 An anti-radar missile finds radars that are buildings: attack runs' AR25 and the first half of RD18 (docs/development/aircraft-attack-runs.md, "Radar buildings, found by the missile"; test

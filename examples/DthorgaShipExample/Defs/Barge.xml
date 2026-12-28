@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The barge: an ordinary Vehicle Framework boat with two additions, marked below. It names the frame it is built as, and its last stage is worked round it
+    once it is a vehicle, with the dock still dry. Guide: docs/modding/ships-in-a-dock.md. Every figure is an example.
+  -->
+  <Vehicles.VehicleDef ParentName="BaseSeaVehicle">
+    <!-- Rename the prefix to your own. Saves hold this name. -->
+    <defName>DthorgaShipExample_Barge</defName>
+    <label>example barge</label>
+    <description>A small steel barge with a chemfuel engine, built stage by stage in a dry dock.</description>
+    <graphicData>
+      <!-- D'thorga Vehicles' flatbed trailer, so the example ships no art. Use your own pictures in your mod. -->
+      <texPath>Phobos/Vehicles/FlatbedTrailer/FlatbedTrailer</texPath>
+      <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(4, 8)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <buildDef>DthorgaShipExample_Barge_Blueprint</buildDef>
+    <size>(3, 7)</size>
+    <vehicleCategory>Transport</vehicleCategory>
+    <techLevel>Industrial</techLevel>
+    <!-- Sea: a ship floats out of its dock. -->
+    <vehicleType>Sea</vehicleType>
+    <statBases>
+      <ArmorRating_Blunt>0.2</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.3</ArmorRating_Sharp>
+      <ArmorRating_Heat>1.0</ArmorRating_Heat>
+      <Flammability>0.2</Flammability>
+      <MarketValue>1200</MarketValue>
+    </statBases>
+    <vehicleStats>
+      <Mass>400</Mass>
+      <MoveSpeed>4</MoveSpeed>
+      <CargoCapacity>2000</CargoCapacity>
+      <RepairRate>0.5</RepairRate>
+    </vehicleStats>
+    <race>
+      <baseBodySize>6</baseBodySize>
+    </race>
+    <properties>
+      <worldSpeedMultiplier>1</worldSpeedMultiplier>
+      <winterSpeedMultiplier>1</winterSpeedMultiplier>
+      <riverCost>1</riverCost>
+      <visibilityWeight>4</visibilityWeight>
+      <roles>
+        <li>
+          <key>driver</key>
+          <label>helmsman</label>
+          <slots>1</slots>
+          <slotsToOperate>1</slotsToOperate>
+          <handlingTypes>
+            <li>Movement</li>
+          </handlingTypes>
+          <hitbox>
+            <cells>
+              <li>(0, -2)</li>
+            </cells>
+          </hitbox>
+        </li>
+        <li>
+          <key>crew</key>
+          <label>crew</label>
+          <slots>4</slots>
+          <hitbox>
+            <cells>
+              <li>(0, 0)</li>
+            </cells>
+          </hitbox>
+        </li>
+      </roles>
+    </properties>
+    <components>
+      <li>
+        <key>Hull</key>
+        <label>hull</label>
+        <health>200</health>
+        <depth>External</depth>
+        <hitWeight>3</hitWeight>
+        <hitbox>
+          <from>(-1, -3)</from>
+          <to>(1, 3)</to>
+        </hitbox>
+        <categories>
+          <li>BodyIntegrity</li>
+        </categories>
+      </li>
+      <li>
+        <key>Engine</key>
+        <label>engine</label>
+        <health>60</health>
+        <depth>Internal</depth>
+        <priorityStatEfficiency>true</priorityStatEfficiency>
+        <hitbox>
+          <cells>
+            <li>(0, -3)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>MoveSpeed</li>
+        </categories>
+      </li>
+      <li>
+        <key>FuelTank</key>
+        <label>fuel tank</label>
+        <health>40</health>
+        <depth>Internal</depth>
+        <hitbox>
+          <cells>
+            <li>(-1, -2)</li>
+          </cells>
+        </hitbox>
+      </li>
+    </components>
+    <modExtensions>
+      <!-- 1. Built in a dock, as this frame. Without a docks list, at any dock that takes a hull of this size. -->
+      <li Class="Phobos.VehicleSystems.PhobosDockBuiltExtension">
+        <frame>DthorgaShipExample_BargeFrame</frame>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="Vehicles.CompProperties_FueledTravel">
+        <fuelType>Chemfuel</fuelType>
+        <leakDef>Filth_Fuel</leakDef>
+        <fuelConsumptionRate>12</fuelConsumptionRate>
+        <fuelConsumptionWorldMultiplier>0.5</fuelConsumptionWorldMultiplier>
+        <fuelCapacity>100</fuelCapacity>
+      </li>
+      <!-- 2. The stages left once it is a vehicle. The dock can't be flooded until they are done. Leave the comp out if your frame's stages are all. -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosHullYard">
+        <cellsPerHand>2</cellsPerHand>
+        <mostHands>4</mostHands>
+        <!-- 0 for any ship that can't dive: sea trials are a submarine's. -->
+        <trialSealedHours>0</trialSealedHours>
+        <stages>
+          <li>
+            <label>engine and tank</label>
+            <personDays>0.5</personDays>
+            <skill>6</skill>
+            <cost>
+              <Steel>20</Steel>
+              <ComponentIndustrial>4</ComponentIndustrial>
+            </cost>
+          </li>
+        </stages>
+      </li>
+    </comps>
+  </Vehicles.VehicleDef>
+
+  <!-- Vehicle Framework wants a blueprint for every vehicle. This one is on no build menu, so the barge can't be built whole beside the dock. -->
+  <Vehicles.VehicleBuildDef ParentName="VehicleBoatBaseBuildable">
+    <defName>DthorgaShipExample_Barge_Blueprint</defName>
+    <label>example barge</label>
+    <description>A small steel barge with a chemfuel engine, built stage by stage in a dry dock.</description>
+    <graphicData>
+      <texPath>Phobos/Vehicles/FlatbedTrailer/FlatbedTrailer</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(4, 8)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>15000</WorkToBuild>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <size>(3, 7)</size>
+    <costList>
+      <Steel>200</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <designationCategory Inherit="False" />
+    <thingToSpawn>DthorgaShipExample_Barge</thingToSpawn>
+  </Vehicles.VehicleBuildDef>
+</Defs>

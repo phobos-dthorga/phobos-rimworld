@@ -370,8 +370,8 @@ of how often a faction would have had the boat, the war and the wish.
 
 ## Part L: building her, keeping her, and the tools (SB66 to SB72)
 
-**Part L has its own record, [her yard: building her, keeping her, and the tools](strategic-submarine-yard.md)** (17 Dec 2026, YD1 to YD34,
-design only; the owner answered its eleven `yd-` cards the same day). Each row below names its part of it.
+**Part L has its own record, [her yard: building her, keeping her, and the tools](strategic-submarine-yard.md)** (17 Dec 2026, YD1 to YD34;
+the owner answered its eleven `yd-` cards the same day). **All of it is built** (28 Dec 2026, to Framework 0.945.0 and D'thorga Submarines 0.34.0); the pictures of her stages are to come. Each row below names its part of it.
 
 | # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
 | --- | --- | --- | --- | --- |
@@ -381,7 +381,7 @@ design only; the owner answered its eleven `yd-` cards the same day). Each row b
 | SB69 | **Who sells what** [the shared rule on trade] | Every new item gets its row in `config/trade-stock.json` when it is made: candles and canisters at ordinary traders, parts at shipwrights, missiles and warheads sold by nobody **In the yard record:** [part four](strategic-submarine-yard.md#part-four-who-sells-what-sb69-yd24-to-yd26): her sections made only, in the lean. | **Noticed by** the gate's trade stock step | None |
 | SB70 | **What building her does to a region** [A] | The steel, parts and food she takes are bought somewhere. The [living economy](living-region.md) shows it, and so learns that something large is being built **In the yard record:** [part five](strategic-submarine-yard.md#part-five-what-building-her-does-to-a-region-sb70-yd27-to-yd29): her steel moves prices; how the world learns of the build. **Built 28 Dec 2026** (Framework 0.937.0, Signals and Society 0.567.0). | **Noticed by** prices, and SB52 | None |
 | SB71 | **Tools** [A] | A patrol replay over a save's past, as `sea-replay.py` is for coasters, to set SB40's figures from the owner's own world; her ledger read by `query-save.py`, with checks for states it must never hold; SB6's round trip in `game-runs.py`; a page in D'thorga Companion. All game-free where they can be, in phobos-modkit **In the yard record:** [part six](strategic-submarine-yard.md#part-six-tools-sb71-yd30-yd31): save reading and checks, a bill tree, stage pictures, a Companion page. | **Lets** figures be set from data before the owner plays them | None |
-| SB72 | **A contract for other authors** [A] | Hull plans, compartments, tube loads, walk-in machines and census marks are Defs and extensions in XML, their names promised on the [stability page](../modding/stability.md) once she is public **In the yard record:** [part seven](strategic-submarine-yard.md#part-seven-a-contract-for-other-authors-sb72-yd32-to-yd34): a staged build Def, a dock extension, a vehicle naming its build. | **Lets** another author add a boat, a load or a machine without code | None |
+| SB72 | **A contract for other authors** [A] | Hull plans, compartments, tube loads, walk-in machines and census marks are Defs and extensions in XML, their names promised on the [stability page](../modding/stability.md) once she is public **In the yard record:** [part seven](strategic-submarine-yard.md#part-seven-a-contract-for-other-authors-sb72-yd32-to-yd34): a frame's stages, a dock and a ship that names its frame, built 28 Dec 2026 with [a guide](../modding/ships-in-a-dock.md) and an example mod; their names are not promised yet. | **Lets** another author add a boat, a load or a machine without code | None |
 
 ## Her own things
 

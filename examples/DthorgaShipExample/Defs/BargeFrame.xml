@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The barge while it is built: a frame on the dock floor, with a stage for each step. Once its last stage stands it gives way to the barge (Barge.xml).
+    Guide: docs/modding/ships-in-a-dock.md. Every figure is an example.
+  -->
+  <ThingDef ParentName="PhobosStagedFrameBase">
+    <!-- Rename the prefix to your own. Saves hold this name. -->
+    <defName>DthorgaShipExample_BargeFrame</defName>
+    <label>example barge on the blocks</label>
+    <description>The example barge, built stage by stage in a dry dock. The goods for each stage are brought first, then builders work on it together.</description>
+    <!-- The same size as the barge: its beam, then its length. -->
+    <size>(3, 7)</size>
+    <graphicData>
+      <drawSize>(3, 7)</drawSize>
+    </graphicData>
+    <techLevel>Industrial</techLevel>
+    <statBases>
+      <MaxHitPoints>600</MaxHitPoints>
+    </statBases>
+    <!-- What must be researched before it is laid down. No designationCategory: only a dock's gate lays it down. -->
+    <researchPrerequisites>
+      <li>PhobosResearch_DryDocks</li>
+    </researchPrerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Buildings.PhobosStagedBuildExtension">
+        <!-- One builder for each two cells of its length, and never more than four at once. -->
+        <cellsPerHand>2</cellsPerHand>
+        <mostHands>4</mostHands>
+        <stages>
+          <li>
+            <label>keel and frames</label>
+            <!-- Days of work for one builder at ordinary speed, working half of each day. -->
+            <personDays>0.5</personDays>
+            <skill>4</skill>
+            <hitPoints>200</hitPoints>
+            <cost>
+              <Steel>60</Steel>
+            </cost>
+            <!-- Drawn once this stage stands, in place of the game's frame look. The picture is borrowed: draw your own. -->
+            <graphicData>
+              <texPath>Phobos/Vehicles/FlatbedTrailer/FlatbedTrailer_north</texPath>
+              <graphicClass>Graphic_Single</graphicClass>
+              <drawSize>(4, 8)</drawSize>
+              <color>(0.5, 0.45, 0.4)</color>
+            </graphicData>
+          </li>
+          <li>
+            <label>hull and deck plates</label>
+            <personDays>1</personDays>
+            <skill>4</skill>
+            <hitPoints>400</hitPoints>
+            <cost>
+              <Steel>120</Steel>
+            </cost>
+          </li>
+        </stages>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

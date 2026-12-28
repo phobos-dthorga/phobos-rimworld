@@ -108,8 +108,9 @@
     <canFreeze>false</canFreeze>
   </TerrainDef>
 
-  <!-- Stage 3: the gate, and with it the dock. -->
-  <ThingDef ParentName="BuildingBase">
+  <!-- Stage 3: the gate, and with it the dock. Named, so a gate of another author's can take what it has and give only its own size and figures
+       (Vehicles 0.182.0; docs/modding/ships-in-a-dock.md). -->
+  <ThingDef Name="PhobosVehicles_DryDockGateBase" ParentName="BuildingBase">
     <defName>PhobosVehicles_DryDockGate</defName>
     <label>dry dock gate</label>
     <description>A steel gate across the seaward end of a dry dock, 11 cells wide. Build it on dock floor with the water just beyond it; the basin runs 49 cells back from its seaward edge, its own two rows included, and needs a wall along both sides and across its head, which the gate shows green where they hold and red where one is wanting. Roof the dock as any room if you want it hidden or lit for night work: 11 cells needs no pillar.\n\nOnce its pumps are fitted, the gate opens to flood the dock so a boat can sail in or out, and closes to pump it dry so people can work on her hull. It will not flood while anyone, or anything that would sink, is on the dock floor, nor while the gate is badly damaged.</description>

@@ -28,9 +28,9 @@ namespace Phobos.VehicleSystems;
 //   settings). A save that still holds it after the mod is removed would log an error and load soil lying over the dock floor in its place, so the removal sweep drains every dock.
 
 /// <summary>
-/// A dry dock's shape and pumps (YD33, the contract for other authors, promised only once the strategic submarine is public): on the gate's ThingDef.
+/// A dry dock's shape and pumps (YD33, the contract for other authors, promised only once the strategic submarine is public): on any gate's ThingDef.
 /// The basin is the gate's width, and <see cref="basinLength"/> rows long from the gate's seaward edge, the gate's own rows included. Every figure
-/// is authored [A].
+/// is authored [A]. What a dock's Def must also say is checked at start-up (<see cref="DockContract"/>); the guide is docs/modding/ships-in-a-dock.md.
 /// </summary>
 public class PhobosDryDockExtension : DefModExtension
 {
@@ -44,8 +44,15 @@ public class PhobosDryDockExtension : DefModExtension
     public float floodCellsPerHour = 180f, drainCellsPerHour = 45f;
     /// <summary>What the gate draws in watts while its pumps are still: its lights and controls.</summary>
     public float idlePower = 50f;
-    /// <summary>The largest hull the dock takes, for the way out drawn from its gate (WaterwayRule).</summary>
-    public int largestLength = 45, largestBeam = 9;
+    /// <summary>The largest hull the dock takes: a larger one is not laid down in it, and the way out drawn from its gate is hers (WaterwayRule). 0, or
+    /// left out: whatever its basin has room for (Framework 0.945.0; until then these were 45 and 9 when left out, and nothing held a hull to them).</summary>
+    public int largestLength, largestBeam;
+    /// <summary>Whether the gate comes with its pumps (Framework 0.945.0). Otherwise they are an upgrade that grants <see cref="CompPhobosDryDock.Pumps"/>.</summary>
+    public bool pumpsBuiltIn;
+
+    /// <summary>The longest hull a basin of this shape takes, and the broadest.</summary>
+    public int LongestHull(in DockBasin basin) => DryDockRule.LargestHull(largestLength, basin.length - basin.GateDepth);
+    public int BroadestHull(in DockBasin basin) => DryDockRule.LargestHull(largestBeam, basin.width);
 }
 
 /// <summary>The dry dock's gate: its comp, CompPhobosDryDock, floods and drains the basin behind it.</summary>
@@ -147,7 +154,7 @@ public readonly struct DockBasin
 /// </summary>
 public sealed class CompPhobosDryDock : ThingComp
 {
-    /// <summary>What the "pumps" stage grants (PhobosUpgrade_DockPumps): without it the dock cannot flood or drain.</summary>
+    /// <summary>What the "pumps" stage grants (PhobosUpgrade_DockPumps): without it, or pumps built in, the dock cannot flood or drain.</summary>
     public const string Pumps = "PhobosDryDockPumps";
     public const string FloodFigure = "floodCellsPerHour", DrainFigure = "drainCellsPerHour";
 
@@ -187,7 +194,7 @@ public sealed class CompPhobosDryDock : ThingComp
 
     public DockBasin Basin => DockBasin.Of(parent, Shape);
     public DockPumping Pumping => pumping;
-    public bool PumpsFitted => upgrades?.Grants(Pumps) == true;
+    public bool PumpsFitted => Shape.pumpsBuiltIn || upgrades?.Grants(Pumps) == true;
     public float FloodRate => upgrades?.Figure(FloodFigure, Shape.floodCellsPerHour) ?? Shape.floodCellsPerHour;
     /// <summary>Below this power to work the gate's hydraulics hold the pumps: the vehicles' floor, one figure for every hydraulic machine.</summary>
     static float HydraulicWorkFloor => PhobosVehicleRulesDef.Current<PhobosVehicleRulesDef>().hydraulicWorkFloor;
@@ -578,16 +585,16 @@ public sealed class CompPhobosDryDock : ThingComp
         if (pumping == DockPumping.Draining) drain.Disable("PhobosDryDock_AlreadyDraining".Translate());
         else if (canDrain != DockRefusal.None) drain.Disable(Reason(canDrain));
         yield return drain;
-        // Dev only, until a hull's own build reaches players (cards yd-frame-menu and yd-frame-end): lay a staged hull down in this dock.
-        foreach (ThingDef hull in DryDocks.StagedHulls)
+        // One button for each ship a dock can build (YD14, YD34); dev mode adds one that asks for no research.
+        foreach (DockShip ship in DockContract.Ships)
         {
-            yield return DryDocks.LayDownGizmo(this, hull);
-            if (!DebugSettings.ShowDevGizmos || hull.IsResearchFinished) continue;
-            ThingDef laid = hull;
+            yield return DryDocks.LayDownGizmo(this, ship);
+            if (!DebugSettings.ShowDevGizmos || ship.Frame.IsResearchFinished) continue;
+            DockShip laid = ship;
             yield return new Command_Action
             {
-                defaultLabel = "DEV: Lay down " + laid.label,
-                icon = laid.uiIcon,
+                defaultLabel = "DEV: Lay down " + laid.Frame.label,
+                icon = DryDocks.IconOf(laid),
                 action = () => DryDocks.LayDown(this, laid),
             };
         }
@@ -629,9 +636,11 @@ public sealed class CompPhobosDryDock : ThingComp
         if (Find.Selector.IsSelected(parent))
         {
             PhobosDryDockExtension shape = Shape;
-            (bool turns, bool getsOut) = Waterways.LookFrom(Basin.MouthRect, shape.largestLength, shape.largestBeam, parent.Map);
-            if (!turns) text.Append('\n').Append("PhobosHarbour_NoBasin".Translate(shape.largestLength.Named("CELLS")).Resolve());
-            if (!getsOut) text.Append('\n').Append("PhobosHarbour_NoWayOut".Translate(shape.largestBeam.Named("BEAM")).Resolve());
+            DockBasin basin = Basin;
+            int longest = shape.LongestHull(basin), broadest = shape.BroadestHull(basin);
+            (bool turns, bool getsOut) = Waterways.LookFrom(basin.MouthRect, longest, broadest, parent.Map);
+            if (!turns) text.Append('\n').Append("PhobosHarbour_NoBasin".Translate(longest.Named("CELLS")).Resolve());
+            if (!getsOut) text.Append('\n').Append("PhobosHarbour_NoWayOut".Translate(broadest.Named("BEAM")).Resolve());
         }
         return text.ToString();
     }
@@ -662,22 +671,20 @@ public static class DryDocks
         return docks;
     }
 
-    static List<ThingDef>? stagedHulls;
-
-    /// <summary>The frames built in stages (D'thorga Framework's Building_PhobosStagedBuild) that a dock could take: any long one. Read once: Defs do not change.</summary>
-    public static List<ThingDef> StagedHulls => stagedHulls ??= DefDatabase<ThingDef>.AllDefsListForReading.FindAll(static def =>
-        def.thingClass != null && typeof(Building_PhobosStagedBuild).IsAssignableFrom(def.thingClass) && def.HasModExtension<PhobosStagedBuildExtension>());
+    /// <summary>Whose picture is a ship's button's: her frame's where its Def gives an icon of its own, else hers, since a frame's own picture is a bare square.</summary>
+    public static Texture2D IconOf(DockShip ship) => ship.Frame.uiIconPath.NullOrEmpty() ? ship.Ship.uiIcon : ship.Frame.uiIcon;
 
     /// <summary>
-    /// The button that lays a hull down (Framework 0.934.0, YD14): in view with its reason while it cannot be used, and its tooltip lists every stage's goods
+    /// The button that lays a ship down (Framework 0.934.0, YD14): in view with its reason while it cannot be used, and its tooltip lists every stage's goods
     /// and work, so a season's plan can be made before it is pressed. Drawn only for a selected gate.
     /// </summary>
-    public static Gizmo LayDownGizmo(CompPhobosDryDock dock, ThingDef hull)
+    public static Gizmo LayDownGizmo(CompPhobosDryDock dock, DockShip ship)
     {
-        var plan = new StringBuilder("PhobosDryDock_LayDownGizmoDesc".Translate(hull.label.Named("HULL")).Resolve());
-        float pace = hull.GetModExtension<PhobosStagedBuildExtension>()?.workScale ?? 1f;
+        string hull = ship.Ship.label;
+        var plan = new StringBuilder("PhobosDryDock_LayDownGizmoDesc".Translate(hull.Named("HULL")).Resolve());
+        float pace = ship.Frame.GetModExtension<PhobosStagedBuildExtension>()?.workScale ?? 1f;
         int number = 0;
-        foreach (PhobosMapStage stage in StageLists.OfWhole(hull))
+        foreach (PhobosMapStage stage in StageLists.OfWhole(ship.Frame))
         {
             number++;
             plan.Append('\n').Append("PhobosDryDock_LayDownStage".Translate(number.Named("NUMBER"), stage.label.CapitalizeFirst().Named("STAGE"), stage.CostText.Named("GOODS"),
@@ -685,32 +692,44 @@ public static class DryDocks
         }
         var lay = new Command_Action
         {
-            defaultLabel = "PhobosDryDock_LayDownGizmo".Translate(hull.label.Named("HULL")),
+            defaultLabel = "PhobosDryDock_LayDownGizmo".Translate(hull.Named("HULL")),
             defaultDesc = plan.ToString(),
-            icon = hull.uiIcon,
-            action = () => LayDown(dock, hull),
+            icon = IconOf(ship),
+            action = () => LayDown(dock, ship),
         };
-        if (WhyNotLaid(dock, hull) is { } reason) lay.Disable(reason);
+        if (WhyNotLaid(dock, ship) is { } reason) lay.Disable(reason);
         return lay;
     }
 
-    /// <summary>Why this hull cannot be laid down here now, in the player's words, or null.</summary>
-    public static string? WhyNotLaid(CompPhobosDryDock dock, ThingDef hull)
+    /// <summary>Why this ship cannot be laid down here now, in the player's words, or null. What never changes at this dock comes first.</summary>
+    public static string? WhyNotLaid(CompPhobosDryDock dock, DockShip ship)
     {
-        if (!hull.IsResearchFinished)
-            return "PhobosDryDock_LayNeedsResearch".Translate(hull.researchPrerequisites.Where(static one => !one.IsFinished).Select(static one => one.label).ToCommaList(useAnd: true).Named("RESEARCH")).Resolve();
-        return WhyNoRoom(dock, hull, out _);
+        if (WhyNever(dock, ship) is { } never) return never;
+        if (!ship.Frame.IsResearchFinished)
+            return "PhobosDryDock_LayNeedsResearch".Translate(ship.Frame.researchPrerequisites.Where(static one => !one.IsFinished).Select(static one => one.label).ToCommaList(useAnd: true).Named("RESEARCH")).Resolve();
+        return WhyNoRoom(dock, ship, out _);
     }
 
-    /// <summary>Why the dock has no room for this hull now, or null and the cells she would lie on.</summary>
-    static string? WhyNoRoom(CompPhobosDryDock dock, ThingDef hull, out CellRect rect)
+    /// <summary>Why no ship of this kind is ever laid down at this dock (YD33, YD34), or null: her Def names other docks, or she is larger than this one takes.</summary>
+    static string? WhyNever(CompPhobosDryDock dock, DockShip ship)
+    {
+        if (!ship.BuiltAt(dock.parent.def))
+            return "PhobosDryDock_LayOtherDock".Translate(ship.Ship.label.Named("HULL"), ship.Docks.Select(static gate => gate.label).ToCommaList(useAnd: false).Named("DOCKS")).Resolve();
+        DockBasin basin = dock.Basin;
+        int longest = dock.Shape.LongestHull(basin), broadest = dock.Shape.BroadestHull(basin);
+        return DryDockRule.Takes(ship.Beam, ship.Length, broadest, longest) ? null
+            : "PhobosDryDock_LayTooBig".Translate(ship.Ship.label.Named("HULL"), broadest.Named("BEAM"), longest.Named("LENGTH")).Resolve();
+    }
+
+    /// <summary>Why the dock has no room for this ship now, or null and the cells she would lie on.</summary>
+    static string? WhyNoRoom(CompPhobosDryDock dock, DockShip ship, out CellRect rect)
     {
         Map map = dock.parent.Map;
         rect = default;
+        if (WhyNever(dock, ship) is { } never) return never;
         if (dock.Look().FloodedCells > 0) return "PhobosDryDock_LayWater".Translate().Resolve();
-        if (dock.Basin.HullRect(Mathf.Min(hull.size.x, hull.size.z), Mathf.Max(hull.size.x, hull.size.z)) is not { } lies)
-            return "PhobosDryDock_LayTooBig".Translate(hull.label.Named("HULL")).Resolve();
-        rect = lies;
+        // It fits: what a dock takes is never more than its basin has room for.
+        rect = dock.Basin.HullRect(ship.Beam, ship.Length)!.Value;
         foreach (IntVec3 c in rect)
         {
             if (!c.InBounds(map) || map.terrainGrid.TerrainAt(c) != dock.Shape.floorTerrain) return "PhobosDryDock_LayFloor".Translate().Resolve();
@@ -720,29 +739,30 @@ public static class DryDocks
     }
 
     /// <summary>
-    /// Lays a staged hull down in a drained dock, right behind its gate and facing as the dock faces (YD3, YD14), and says so, or why it would not.
+    /// Lays a ship's frame down in a drained dock, right behind its gate and facing as the dock faces (YD3, YD14), and says so, or why it would not.
     /// Nothing is paid here: her first stage's goods are brought to her frame.
     /// </summary>
-    public static bool LayDown(CompPhobosDryDock dock, ThingDef hull)
+    public static bool LayDown(CompPhobosDryDock dock, DockShip ship)
     {
         ThingWithComps gate = dock.parent;
-        if (WhyNoRoom(dock, hull, out CellRect rect) is { } reason)
+        ThingDef hull = ship.Frame;
+        if (WhyNoRoom(dock, ship, out CellRect rect) is { } reason)
         {
             Messages.Message(reason, gate, MessageTypeDefOf.RejectInput, historical: false);
             return false;
         }
         Thing laid = ThingMaker.MakeThing(hull);
         laid.SetFaction(gate.Faction);
-        GenSpawn.Spawn(laid, rect.CenterCell, gate.Map, gate.Rotation);
+        GenSpawn.Spawn(laid, Footprints.CellCovering(laid, rect, rect.CenterCell, gate.Rotation), gate.Map, gate.Rotation);
         if (!laid.OccupiedRect().Equals(rect))
         {
-            // A Def's fault, not the player's: a hull an even number of cells wide would lie half a cell off.
-            VehicleSystemsMod.Logger.Error(hull.defName + " would not lie square in the basin (an even size?), so it was not laid down.");
+            // Never expected: her size is checked at start-up, and an even one is set where it lies square (Framework 0.945.0).
+            VehicleSystemsMod.Logger.Error($"{hull.defName} lay on {laid.OccupiedRect()}, not on the {rect} it was to be laid on, so it was taken up again.");
             laid.Destroy();
             return false;
         }
         string first = StageLists.Of(hull) is { Count: > 0 } stages ? stages[0].CostText : "";
-        Messages.Message("PhobosDryDock_LaidDown".Translate(hull.label.Named("HULL"), first.Named("GOODS")).CapitalizeFirst(), laid, MessageTypeDefOf.PositiveEvent, historical: false);
+        Messages.Message("PhobosDryDock_LaidDown".Translate(ship.Ship.label.Named("HULL"), first.Named("GOODS")).CapitalizeFirst(), laid, MessageTypeDefOf.PositiveEvent, historical: false);
         if (Seen.Wants("vehicles.dry-dock.laid-down", gate)) Seen.Note("vehicles.dry-dock.laid-down", gate, hull.defName);
         return true;
     }
@@ -763,7 +783,7 @@ public static class DryDocks
         if (basinCells.Count > 0) GenDraw.DrawFieldEdges(basinCells, BasinColour);
         if (walls.Count > 0) GenDraw.DrawFieldEdges(walls, Color.green);
         if (gaps.Count > 0) GenDraw.DrawFieldEdges(gaps, Color.red);
-        Waterways.DrawFrom(basin.MouthRect, shape.largestLength, shape.largestBeam, map);
+        Waterways.DrawFrom(basin.MouthRect, shape.LongestHull(basin), shape.BroadestHull(basin), map);
     }
 }
 

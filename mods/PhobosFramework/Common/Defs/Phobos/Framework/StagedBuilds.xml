@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    What every frame built in stages on a map has in common (Framework 0.945.0; docs/modding/ships-in-a-dock.md; the first user is D'thorga
+    Submarines). A frame of yours takes this as its parent and gives its name, its size twice (size, and the drawSize of its graphicData), its
+    MaxHitPoints, and a PhobosStagedBuildExtension with its stages. Leave out its designationCategory if a dock lays it down.
+  -->
+  <ThingDef Name="PhobosStagedFrameBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>Phobos.Framework.Buildings.Building_PhobosStagedBuild</thingClass>
+    <!-- Never drawn as it is: the frame draws the game's own frame look, or its stages' pictures. The game wants a picture for every building. -->
+    <graphicData>
+      <texPath>Things/Building/BuildingFrame/Underfield</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <drawerType>MapMeshOnly</drawerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.75</fillPercent>
+    <rotatable>true</rotatable>
+    <tickerType>Never</tickerType>
+    <statBases>
+      <!-- A steel hull does not burn; a hit takes work off the stage under way instead. -->
+      <Flammability>0</Flammability>
+      <Beauty>0</Beauty>
+    </statBases>
+    <building>
+      <!-- Never repaired as a building: its hit points are its work, and a hit's lost work is built again as stage work. -->
+      <repairable>false</repairable>
+    </building>
+  </ThingDef>
+</Defs>

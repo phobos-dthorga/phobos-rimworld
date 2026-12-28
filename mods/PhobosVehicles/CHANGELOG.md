@@ -4,6 +4,23 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.182.0] - 2026-12-28 - Draft
+
+The dry dock can build other mods' ships, and other mods' docks can be made from its gate: slice sub-yd-s9 of the strategic submarine's yard (docs/development/strategic-submarine-yard.md, YD33). Needs
+D'thorga Framework 0.945.0. No setting is added, removed or given a new default.
+
+### Added
+
+- **Other mods' ships can be built in the dry dock**, if they are made for it. Each has a Lay down button at the gate, grey with its reason if the ship doesn't fit.
+
+### For modders
+
+- The gate's Def has a name to inherit from, PhobosVehicles_DryDockGateBase. A gate of yours gives its own size and figures (docs/modding/ships-in-a-dock.md).
+
+### Save compatibility
+
+- Safe to update mid-game. A dock already built works as before.
+
 ## [0.181.0] - 2026-12-28 - Draft
 
 A dry dock's gate and pumps are built from goods you can make or buy (slice sub-yd-s6; docs/development/strategic-submarine-yard.md, YD26). With D'thorga Framework 0.936.0. The goods, their work

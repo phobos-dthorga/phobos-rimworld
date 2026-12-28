@@ -71,6 +71,8 @@ still waiting to be fixed when written up here.
 | Each of several alike buildings ends up holding a different item, seemingly at random | Its "fuel" filter allows several items, and haulers bring whichever they reach first | Let the player choose what each building takes, and show what each holds |
 | Now and then, a null reference while a town's stock is made | Your own crate Def has a trade tag, so a trader stocks it empty | Tag the buildings, never the crate |
 | One broken item in one town stops your whole daily round | Your loop reads other mods' things with nothing round each one | Guard each one: log it once, leave it out, go on |
+| A vehicle spawned in place of a building lies one cell off it, but only facing south or west | An even-sized vehicle covers other cells than a building of the same size | Ask the vehicle for its cells before you spawn it |
+| A building's own picture never shows, with no error | Something else you print for it lies on a higher layer | Print one or the other |
 
 ## Red errors when another mod is missing
 
@@ -985,6 +987,32 @@ file, but the build goes on expecting it. It never finds it, so it takes the pro
 
 **Ours:** all 40 of our projects compiled again at every check before a commit, and checks running beside them met DLLs half replaced and failed at random. Fixed on
 28 Dec 2026: the checks went from 206 seconds to about 75, and the ones that read our DLLs now wait for the builds.
+
+## A vehicle one cell off the building it replaces
+
+**What you see.** You spawn a vehicle where a building of the same size stood. Facing north or east it lies right. Facing south or west it lies one cell off, into a wall or over a pipe. Sizes
+that are odd both ways are always right.
+
+**Why.** A thing an even number of cells wide has no middle cell, so the game picks one side of it, and which side depends on how it faces. For a vehicle, Vehicle Framework works out the cells as if west
+were east and south were north. A building of that size facing the same way covers the cells on the other side.
+
+**The fix.** Don't work it out yourself. Set the vehicle's `Rotation` and `Position` before you spawn it, read `OccupiedRect()` (Vehicle Framework answers it for vehicles), and compare that with the
+cells you want. If they differ, try the eight cells round it. D'thorga Framework has this as `Footprints.CellCovering`.
+
+**Ours:** a ship built in a dock takes the place of its frame. Our own submarine is 9 by 45, odd both ways, so it never showed. It was found by reading the code when the dock was opened to other mods'
+ships, and fixed in Framework 0.945.0.
+
+## A picture hidden under your own tiles
+
+**What you see.** You give a building a picture for one state, and it never appears. The game finds the picture, and there's no error.
+
+**Why.** Everything a building prints goes into the map at an altitude. The game's look for an unfinished frame is made of tiles printed above everything built. A picture printed as well, at the
+building's own altitude, lies under them.
+
+**The fix.** Print one or the other, not both. If you want both, give the picture the higher altitude yourself.
+
+**Ours:** the frames of our builds in stages could take a picture for each stage from the start, and would have hidden it. No stage had a picture yet, so nobody saw it. Fixed in Framework
+0.945.0.
 
 ## Catching these before players do
 

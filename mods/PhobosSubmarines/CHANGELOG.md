@@ -4,6 +4,19 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.34.0] - 2026-12-28 - Draft
+
+The strategic submarine is built by the same rules any other mod's ship can now use: slice sub-yd-s9 (docs/development/strategic-submarine-yard.md, YD32 to YD34). **Needs D'thorga Framework 0.945.0**
+and D'thorga Vehicles 0.182.0. Nothing about building her changes. No setting is added, removed or given a new default.
+
+### For modders
+
+- Her Def names the frame she is built as, and her frame takes the framework's PhobosStagedFrameBase as its parent. Her sister, which nobody builds, names none.
+
+### Save compatibility
+
+- Safe to update. A submarine half built carries on where she was.
+
 ## [0.33.0] - 2026-12-28 - Draft
 
 The world notices her being built (slice sub-yd-s7; docs/development/strategic-submarine-yard.md, YD27 to YD29; the owner's card yd-region-notice). With D'thorga Framework 0.937.0; satellites,

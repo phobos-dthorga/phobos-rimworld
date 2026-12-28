@@ -40,13 +40,13 @@ public class CompProperties_PhobosHullYard : VehicleCompProperties, IPhobosStage
 {
     public List<PhobosMapStage> stages = new();
     IReadOnlyList<PhobosMapStage> IPhobosStages.BuildStages => stages;
-    /// <summary>How many stages stood before these, on her frame: for the player's count.</summary>
+    /// <summary>How many stages stood before these, on her frame: for the player's count. Left out, they are counted from her frame at start-up (DockContract).</summary>
     public int stagesBefore;
     /// <summary>One builder for each this many cells of her length, and never more than <see cref="mostHands"/> at once (YD7).</summary>
     public int cellsPerHand = 4, mostHands = 12;
     /// <summary>The pace the owning mod's setting sets; written there, read here, as her frame's is.</summary>
     public float workScale = 1f;
-    /// <summary>The hours sealed below with her plant and air plant running that her trials ask for; 0 for a class with no trials.</summary>
+    /// <summary>The hours sealed below with her plant and air plant running that her trials ask for; 0 for a class with no trials, as a ship that cannot dive must have.</summary>
     public float trialSealedHours = SeaTrialRule.SealedHours;
     /// <summary>The tale her commissioning leaves, told by whoever commands her; none by default.</summary>
     public TaleDef? commissionedTale;
@@ -159,7 +159,10 @@ public partial class CompPhobosHullYard : VehicleComp, IPhobosNoticedWork, IBuil
             if (parent.Spawned) BuildingWorks.PutDown(work.TakeBrought(), parent.Position, parent.Map);
         }
         string name = Vehicle.LabelShort;
-        Messages.Message(building ? work.StoodMessage(name, stage, last: false) : "PhobosHullYard_Built".Translate(name.Named("VEHICLE"), stage.label.Named("STAGE")).Resolve(),
+        NamedArgument vehicle = name.Named("VEHICLE"), last = stage.label.Named("STAGE");
+        // A ship with no sea trials is told nothing of them (Framework 0.945.0).
+        Messages.Message(building ? work.StoodMessage(name, stage, last: false)
+                : trials ? "PhobosHullYard_Built".Translate(vehicle, last).Resolve() : "PhobosHullYard_BuiltNoTrials".Translate(vehicle, last).Resolve(),
             parent, MessageTypeDefOf.PositiveEvent);
         if (Seen.Wants("vehicles.hull-yard.stage", parent, work.NumberDone.ToString()))
             Seen.Note("vehicles.hull-yard.stage", parent, stage.label, work.NumberDone.ToString(), new[]

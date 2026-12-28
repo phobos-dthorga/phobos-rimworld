@@ -224,8 +224,9 @@ patch the shell in XML, or add a role or a substitute. From our own Defs:
 </Phobos.Framework.Bills.PhobosBillDef>
 ```
 
-- **A staged build's stages have bills too** (D'thorga Framework 0.934.0): `PhobosStageBillDef` is the same with `<stage>`, counted from 0, and its
-  target is the staged frame or the vehicle that carries `CompProperties_PhobosHullYard`. The stage's own `costList` keeps its shell.
+- **A staged build's stages have bills too** (D'thorga Framework 0.934.0): `PhobosStageBillDef` is the same with `<stage>`, the first
+  being 1, and its target is the staged frame or the vehicle that carries `CompProperties_PhobosHullYard`. The stage's own `cost` keeps its
+  shell, and needs at least one good. [Ships in a dock](modding/ships-in-a-dock.md) has the rest of a build in stages.
 - A bill may also give a `size` (kilograms for a vehicle, read against the substitutes' `minSize` and `maxSize`) and `tags`.
 - A role supply may scale its item by size (`itemCountBySize`) or cover a whole build with one kit (`coversWholeBuild`).
 - XML alone is enough; [the parts bills record](development/archive/parts-bills.md) has the rules.

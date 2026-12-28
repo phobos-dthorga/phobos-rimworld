@@ -1665,7 +1665,7 @@ To have it start on for your bunker, give the building `PhobosBackUpSideExtensio
 
 ## Buildings for vehicles
 
-These comps go on **buildings** (a `ThingDef`'s `comps`), not on vehicles.
+These comps go on **buildings** (a `ThingDef`'s `comps`), not on vehicles. A dry dock, and a ship built in one, have [a page of their own](modding/ships-in-a-dock.md).
 
 ### Loading chute
 

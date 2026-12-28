@@ -76,6 +76,9 @@ Each guide says so in its own words:
 | [Vehicle systems for modders](../vehicle-systems-modding.md) | "The schema may change before the first public release, and this page will say so when it does." |
 | [Vehicle features for modders](../vehicle-features-modding.md) | "Names may still change before the first public release." |
 
+**Not promised yet, whatever its page shows**: [ships in a dock](ships-in-a-dock.md) (from Framework 0.945.0): `PhobosStagedBuildExtension`, `PhobosMapStage`, `PhobosStagedFrameBase`,
+`PhobosStageBillDef`, `PhobosDryDockExtension` and `PhobosDockBuiltExtension`. They will be once D'thorga Submarines is public.
+
 In practice that means:
 
 - **A field's default or meaning may change.** Changes of meaning are written in the changelog; give a field explicitly when your mod

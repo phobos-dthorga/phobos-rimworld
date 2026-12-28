@@ -2,6 +2,7 @@
 <LanguageData>
   <!-- A hull's last stages, worked round her in the dock, and her sea trials (Framework 0.933.0; docs/development/strategic-submarine-yard.md, YD5 and YD9). -->
   <PhobosHullYard_Built>{VEHICLE}: {STAGE} is done, and she is built. Flood the dock and take her out for her trials.</PhobosHullYard_Built>
+  <PhobosHullYard_BuiltNoTrials>{VEHICLE}: {STAGE} is done, and she is built. Flood the dock and she can sail.</PhobosHullYard_BuiltNoTrials>
   <PhobosHullYard_RefuseMove>{VEHICLE} is still being built.</PhobosHullYard_RefuseMove>
   <PhobosHullYard_FittingOut>Fitting out. Before she is in commission, her sea trials ask for:</PhobosHullYard_FittingOut>
   <PhobosHullYard_TrialDepths>a dive to {DEPTHS}</PhobosHullYard_TrialDepths>
