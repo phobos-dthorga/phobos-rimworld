@@ -1005,6 +1005,37 @@
           "why": "the shared place itself"
         }
       ]
+    },
+    {
+      "id": "town-goods-read",
+      "rule": "What a town has for sale is read in one place, which guards the reading: the goods can be any mod's, and one broken item, or a stock the game cannot make, must cost only itself (the trade net's fault of 27 Dec 2026; Framework 0.945.2, Signals and Society 0.572.2).",
+      "use": "SellerGoods.Ask, with ReadEachRule and SellerGoods.PassedOver for each thing (src/PhobosFramework/Trade/SellerGoods.cs)",
+      "pattern": "\\bStockListForReading\\b",
+      "files": [
+        "src/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosFramework/Trade/SellerGoods.cs",
+          "why": "the shared place itself"
+        },
+        {
+          "path": "src/PhobosFramework/Trade/RemoteTrader.cs",
+          "why": "hands the goods to the game's own trade window, which reads them its own way"
+        },
+        {
+          "path": "src/PhobosFramework/Trade/TownShops.cs",
+          "why": "hands the goods to the game's own trade window, which reads them its own way"
+        },
+        {
+          "path": "src/PhobosFramework/Trade/TradePlaces.cs",
+          "why": "the goods of a town or of a trader place alike, for a caravan standing there: a town's silver and its fuel, asked of one place at a time"
+        },
+        {
+          "path": "src/PhobosRadio/Services/TownGoods.cs",
+          "why": "CurrentStock only: makes the stock before goods are moved in or out of it, and an order must stop where that fails"
+        }
+      ]
     }
   ]
 }

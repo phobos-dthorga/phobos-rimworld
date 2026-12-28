@@ -14,6 +14,7 @@ namespace Phobos.Radio.Services;
 /// best prices among the towns it trades with: where the home's own goods fetch most, and where things are cheapest. Every town in it has its prices kept, as if it had sent
 /// them itself, so Compare has them too. The towns it trades with are itself and the friendly towns with a trader within <see cref="TradeTiles"/> of it, the nearest
 /// <see cref="MostTowns"/> [A, a simplification of trade routes].
+/// <para>A town whose goods cannot be read is left out and the rest are sent (Radio 0.572.2): <see cref="TownPrices.Read"/> never throws.</para>
 /// <para>Cost: at each answer (once a week for a standing order), the trader's stock of each of a few towns, as a list of prices is worked out for one town.</para>
 /// </summary>
 public static class MarketCircular

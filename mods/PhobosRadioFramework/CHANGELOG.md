@@ -5,6 +5,28 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.572.2] - 2026-12-28 - Draft
+
+The rest of 0.571.1's mend: three more places read a town's goods with nothing to catch a broken item (docs/modding/mistakes.md, "One broken item that stops the whole round" and "An error after an
+incident sends it again"). Found by reading the code; none was reported in play. Needs D'thorga Framework 0.945.2. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **One town's broken goods no longer lose the whole market circular.** That town is left out and the rest are sent. In any list of prices, one broken item, of the town's or of yours,
+  is left out and the others stay.
+- **A broken item in a town's shop no longer upsets a caravan that read your paper.** The caravan brings nothing more and trades as usual. The error could have made the same caravan
+  arrive again and again.
+- **A credit union's broken shop no longer stops the others for the day.** Your other accounts still get their dividends, and your loans go on.
+- In each case the game's log names the first broken item or town it meets.
+
+### Dependencies
+
+- Needs D'thorga Framework 0.945.2 or newer.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.572.1] - 2026-12-28 - Draft
 
 The strategic submarine's plan is shared as a strategic weapon (docs/development/strategic-submarine-yard.md, YD15; the owner's card yd-plan-field). No setting is added, removed or given a new default.

@@ -18,6 +18,7 @@
     <Compile Include="../../src/PhobosFramework/Rules/PathLossRule.cs" Link="Rules/PathLossRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/RadarRule.cs" Link="Rules/RadarRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/SeededPickRule.cs" Link="Rules/SeededPickRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/ReadEachRule.cs" Link="Rules/ReadEachRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/CardArtRule.cs" Link="Rules/CardArtRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/CorrespondenceRule.cs" Link="Rules/CorrespondenceRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/SpanRule.cs" Link="Rules/SpanRule.cs" />

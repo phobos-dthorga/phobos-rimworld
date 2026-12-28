@@ -1,5 +1,5 @@
-using System;
 using System.Collections.Generic;
+using Phobos.Framework.Trade;
 using Phobos.Framework.WorldMap;
 using System.Linq;
 using Phobos.Radio.Physics;
@@ -21,7 +21,8 @@ namespace Phobos.Radio.Services;
 /// hour.</para>
 /// <para>What cannot be read is left out (Radio 0.571.1; test row 916's fault of 27 Dec 2026): a town's goods can be any mod's, and an empty
 /// crate among them once threw as the stock was made, which silenced every town and skipped the rest of that hour's radio work. A stack that
-/// throws is passed over, and a town that throws is left out of the day's net. The first of each in a session is logged in full.</para>
+/// throws is passed over, and a town that throws is left out of the day's net. The first of each in a session is logged in full
+/// (<see cref="SellerGoods"/>, since 0.572.2).</para>
 /// </summary>
 public static class RadioTradeNet
 {
@@ -80,30 +81,19 @@ public static class RadioTradeNet
     /// What a settlement calls out: its costliest stacks and what it is short of, or null with no trader or nothing to say, or where its goods
     /// cannot be read. It never throws, so whoever asks town after town goes on to the next.
     /// </summary>
-    public static (string Plenty, string Short)? CallOut(Settlement settlement, RadioRulesDef rules)
-    {
-        try
-        {
-            return WhatItSays(settlement, rules);
-        }
-        catch (Exception fault)
-        {
-            // Mostly the game making the stock, which it does when first asked. It throws a half-made stock away by itself, and makes another when next asked.
-            RadioMod.Logger.ErrorOnce("Trade net: what " + settlement.Label + " has for sale could not be read, so it is left out and the other towns are still heard: " + fault);
-            return null;
-        }
-    }
+    public static (string Plenty, string Short)? CallOut(Settlement settlement, RadioRulesDef rules) =>
+        SellerGoods.Ask(settlement.trader, RadioMod.Logger, Asker, stock => WhatItSays(settlement, rules, stock), SellerGoods.Trading);
 
-    static (string Plenty, string Short)? WhatItSays(Settlement settlement, RadioRulesDef rules)
+    /// <summary>Who asks, as the log names it.</summary>
+    const string Asker = "Trade net";
+
+    static (string Plenty, string Short)? WhatItSays(Settlement settlement, RadioRulesDef rules, List<Thing> stock)
     {
-        if (settlement.trader is not { CanTradeNow: true } trader || trader.TraderKind is null) return null;
-        List<string> plenty = TradeNetRule.Costliest(
-            trader.StockListForReading.Where(static thing => thing?.def is { category: ThingCategory.Item } def && def != ThingDefOf.Silver), rules.tradeNetPlenty,
+        List<string> plenty = TradeNetRule.Costliest(TownGoods.Items(stock), rules.tradeNetPlenty,
             static thing => thing.MarketValue * thing.stackCount,
             static thing => "PhobosRadioTrade_Stack".Translate(thing.LabelNoCount.Named("THING"), thing.stackCount.Named("COUNT")).Resolve(),
-            (thing, fault) => RadioMod.Logger.ErrorOnce("Trade net: " + thing.ThingID + " (" + (thing.def.modContentPack?.Name ?? "no mod named") + ") in the goods of "
-                + settlement.Label + " could not be read, so it is passed over: " + fault));
-        List<string> shortOf = ShortOf(settlement, rules).ConvertAll(static good => good.label);
+            (thing, fault) => SellerGoods.PassedOver(RadioMod.Logger, Asker, settlement, thing, fault));
+        List<string> shortOf = Short(settlement, rules, stock).ConvertAll(static good => good.label);
         if (plenty.Count == 0 && shortOf.Count == 0) return null;
         string nothing = "PhobosRadioTrade_Nothing".Translate().Resolve();
         return (plenty.Count > 0 ? string.Join(", ", plenty) : nothing, shortOf.Count > 0 ? string.Join(", ", shortOf) : nothing);
@@ -111,13 +101,15 @@ public static class RadioTradeNet
 
     /// <summary>
     /// What a settlement is short of (Radio 0.267.0, from the call-out above): goods of the rules' list its trader deals in and has none of, at most the rules' number. None with
-    /// no trader. The news letter keeps them, so a reply can offer to send them.
+    /// no trader, or where its goods cannot be read. The news letter keeps them, so a reply can offer to send them.
     /// </summary>
-    public static List<ThingDef> ShortOf(Settlement settlement, RadioRulesDef rules)
+    public static List<ThingDef> ShortOf(Settlement settlement, RadioRulesDef rules) =>
+        SellerGoods.Ask(settlement.trader, RadioMod.Logger, Asker, stock => Short(settlement, rules, stock), SellerGoods.Trading) ?? new List<ThingDef>();
+
+    static List<ThingDef> Short(Settlement settlement, RadioRulesDef rules, List<Thing> stock)
     {
         var shortOf = new List<ThingDef>();
-        if (settlement.trader is not { CanTradeNow: true } trader || trader.TraderKind is not { } kind || rules.tradeNetGoods == null) return shortOf;
-        List<Thing> stock = trader.StockListForReading;
+        if (settlement.trader?.TraderKind is not { } kind || rules.tradeNetGoods == null) return shortOf;
         // Radio 0.345.0 (MD17 #4): what the colony's orders have left it short of comes first, whatever the rules' list.
         foreach (ThingDef good in MarketMemory.ShortAt(settlement))
         {

@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.945.2] - 2026-12-28 - Draft
+
+One shared way to read what a town has for sale, for D'thorga Signals and Society 0.572.2 (docs/modding/mistakes.md, "One broken item that stops the whole round"). No setting is added,
+removed or given a new default.
+
+### For modders
+
+- SellerGoods.Ask reads a town's goods, or one of its shops', so that a broken item of any mod's costs only itself. It makes the stock if there is none, hands it to your question, and
+  answers nothing where that throws, with the first error in full in the log. ReadEachRule.Of does the same for each thing in a list.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.945.1] - 2026-12-28 - Draft
 
 Goods on a dock's floor are safe when a ship is laid down, and the rules for other mods' ships say what they mean (docs/development/strategic-submarine-yard.md, "As built: the contract"; test row 3282, and 3276

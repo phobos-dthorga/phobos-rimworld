@@ -3,6 +3,7 @@ using System.Linq;
 using Phobos.Framework.Items;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
+using Phobos.Framework.Trade;
 using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
@@ -805,7 +806,15 @@ public static partial class CreditUnion
     // ---- The town's own silver (slice C) ----
 
     /// <summary>The silver in the town's shop now, its own (the game renews it at each restock).</summary>
-    static int ShopSilver(Settlement town) => town.trader?.StockListForReading.Where(static thing => thing.def == ThingDefOf.Silver).Sum(static thing => thing.stackCount) ?? 0;
+    static int ShopSilver(Settlement town) => Shop(town) is { } shop ? Stacks.Count(Silver(shop)) : 0;
+
+    /// <summary>
+    /// The shop's stock itself, as it changes, or null with no trader or where the goods cannot be read (Radio 0.572.2): the day's round goes from town to town,
+    /// and one town's broken goods must not cost the others their dividends and loans. No silver is moved in or out of such a shop.
+    /// </summary>
+    static List<Thing>? Shop(Settlement town) => SellerGoods.Ask(town.trader, RadioMod.Logger, "Credit union", static stock => stock);
+
+    static List<Thing> Silver(List<Thing> shop) => shop.Where(static thing => thing?.def == ThingDefOf.Silver).ToList();
 
     /// <summary>What the town can pay out now: its credit union's vault, then its shop's silver.</summary>
     public static int Holds(CreditUnionAccount account) => account.vault + (account.town is { Destroyed: false } town ? ShopSilver(town) : 0);
@@ -819,10 +828,10 @@ public static partial class CreditUnion
         int fromVault = Mathf.Min(account.vault, amount);
         account.vault -= fromVault;
         int rest = amount - fromVault;
-        if (rest <= 0 || account.town is not { Destroyed: false } town || town.trader == null) return fromVault;
-        int before = ShopSilver(town);
-        Stacks.Spend(town.trader.StockListForReading.Where(static thing => thing.def == ThingDefOf.Silver).ToList(), rest);
-        return fromVault + Mathf.Max(0, before - ShopSilver(town));
+        if (rest <= 0 || account.town is not { Destroyed: false } town || Shop(town) is not { } shop) return fromVault;
+        int before = Stacks.Count(Silver(shop));
+        Stacks.Spend(Silver(shop), rest);
+        return fromVault + Mathf.Max(0, before - Stacks.Count(Silver(shop)));
     }
 
     /// <summary>
@@ -834,12 +843,12 @@ public static partial class CreditUnion
     {
         if (account.vault <= 0 || account.town is not { Destroyed: false } town || town.trader == null) return;
         int lend = Mathf.Min(account.vault, Mathf.CeilToInt(account.vault * Rules.creditUnionLendDaily));
-        if (lend <= 0) return;
-        int before = ShopSilver(town);
+        if (lend <= 0 || Shop(town) is not { } shop) return;
+        int before = Stacks.Count(Silver(shop));
         Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
         silver.stackCount = lend;
         town.trader.GetDirectlyHeldThings().TryAdd(silver, canMergeWithExistingStacks: true);
-        account.vault -= Mathf.Max(0, ShopSilver(town) - before);
+        account.vault -= Mathf.Max(0, Stacks.Count(Silver(shop)) - before);
     }
 
     /// <summary>

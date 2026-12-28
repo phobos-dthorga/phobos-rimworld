@@ -81,9 +81,13 @@ public static class TownGoods
         return (null, first);
     }
 
-    /// <summary>What the seller has for sale that can be ordered (the town's own trader for a null shop): its items, silver and people left out.</summary>
-    public static List<Thing> Stock(Settlement town, PhobosTownShopDef? shop = null) => TownSellers.Of(town, shop)?.StockListForReading
-        .Where(static thing => thing.def.category == ThingCategory.Item && thing.def != ThingDefOf.Silver && thing is not Pawn).ToList() ?? new List<Thing>();
+    /// <summary>What the seller has for sale that can be ordered (the town's own trader for a null shop); none where its goods cannot be read.</summary>
+    public static List<Thing> Stock(Settlement town, PhobosTownShopDef? shop = null) =>
+        SellerGoods.Ask(TownSellers.Of(town, shop), RadioMod.Logger, "An order of goods", Items) ?? new List<Thing>();
+
+    /// <summary>The items of a seller's stock: its silver and its people left out.</summary>
+    public static List<Thing> Items(List<Thing> stock) =>
+        stock.Where(static thing => thing?.def is { category: ThingCategory.Item } def && def != ThingDefOf.Silver).ToList();
 
     /// <summary>The price for one, by the game's own rules without the trade window (<c>BulkOrders</c>' pattern): the seller's kind, the caller's skill.</summary>
     public static float UnitPrice(Thing thing, Settlement town, Pawn negotiator, PhobosTownShopDef? shop = null)

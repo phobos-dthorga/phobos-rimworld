@@ -325,6 +325,7 @@ All under `src/PhobosFramework/` unless named.
 | `Defs/PhobosRulesDef.cs`, `OptionalMods.cs`, `CombatExtendedAmmo.cs`, `SingleUseWeapons.cs` | Rules Defs; by-name lookups |
 | `Persistence/`, `Items/` | Save helpers; charges, the item finder, packed things |
 | `WorldMap/`, `Environment/` | World places, seasons, ground and air; environment helpers |
+| `Trade/SellerGoods.cs`, `Rules/ReadEachRule.cs` | Reading what a town has for sale, so a broken item of any mod's costs only itself (0.945.2) |
 | `Debug/`, `Uninstall/CleanupService.cs` | Seen in play, timing, the patched Defs dump, dev actions; the uninstall sweep |
 | `external/phobos-log/src/` | The shared logging core, compiled into this assembly |
 | `external/phobos-scope/recording/` | Phobos Scope's recorder, compiled into this assembly; `Debug/TimingCaptures` is its adapter |
@@ -442,7 +443,7 @@ None of these is a test in game.
 - **Rule tests** (`tests/PhobosFramework.Rules.Tests`): `GameLogRulesTests`, `ErrorAttributionRuleTests`, `LoopWatchRuleTests`,
   `RecallRuleTests`, `SoundVolumeRuleTests`, `MessageLevelRuleTests`, `HistoryTests`, `PracticeRuleTests`, `SeenLineRuleTests`,
   `SelfTestTests`, `ConstructorDefaultsRuleTests`, `DefRenameRuleTests`, `ExpiringTests`, `FadeRuleTests`,
-  `GroundWetnessRuleTests`.
+  `GroundWetnessRuleTests`, `ReadEachRuleTests`.
 - **phobos-log's own tests** (`external/phobos-log/tests`): the budgets, signatures and tallies.
 - **Python**: `tests/test_seen_note_cost.py`, `tests/test_test_evidence.py`, `tests/test_no_executing_assembly.py`,
   `tests/test_mod_settings_changes.py`.

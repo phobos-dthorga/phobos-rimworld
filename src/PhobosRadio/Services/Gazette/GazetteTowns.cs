@@ -4,6 +4,7 @@ using System.Linq;
 using HarmonyLib;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
+using Phobos.Framework.Trade;
 using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
@@ -336,6 +337,8 @@ public static class GazetteTowns
     /// <summary>
     /// A trader caravan has come in (<paramref name="pawns"/> as the game made them): where its town knows a fresh issue, it brings for each good asked for
     /// a quarter of what its town's shop holds of it, taken out of the shop, and the message says what it brought.
+    /// <para>Where the shop's goods cannot be read it brings nothing more and says nothing (Radio 0.572.2). An error must not get out of here: the game would
+    /// take the caravan as not come, and send a queued one again at the next tick, and the next.</para>
     /// </summary>
     internal static void CaravanCame(IncidentParms parms, List<Pawn> pawns)
     {
@@ -345,25 +348,32 @@ public static class GazetteTowns
         Pawn? carrier = pawns.FirstOrDefault(static p => p.GetTraderCaravanRole() == TraderCaravanRole.Carrier && p.inventory != null)
             ?? pawns.FirstOrDefault(static p => p.GetTraderCaravanRole() == TraderCaravanRole.Trader && p.inventory != null);
         if (carrier == null) return;
+        SellerGoods.Ask(town.trader, RadioMod.Logger, Asker, stock => Bring(issue, faction, town, carrier, TownGoods.Items(stock)));
+    }
+
+    /// <summary>Who asks, as the log names it.</summary>
+    const string Asker = "The colony's paper";
+
+    /// <summary>Loads what the issue asks for out of the shop, and says so; how many things were brought.</summary>
+    static int Bring(GazetteIssue issue, Faction faction, Settlement town, Pawn carrier, List<Thing> shop)
+    {
         var brought = new List<string>();
         var none = new List<string>();
         int total = 0;
-        List<Thing> shop = TownGoods.Stock(town);
         foreach (string key in issue.wanted)
         {
             if (DefDatabase<GazetteNeedDef>.GetNamedSilentFail(key) is not { } need) continue;
             int moved = 0;
-            foreach (IGrouping<ThingDef, Thing> kind in shop.Where(t => t.def.category == ThingCategory.Item && need.Covers(t.def)).GroupBy(static t => t.def).ToList())
+            foreach (IGrouping<ThingDef, Thing> kind in shop.Where(t => need.Covers(t.def)).GroupBy(static t => t.def).ToList())
             {
-                int take = GazetteRule.Brings(kind.Sum(static t => t.stackCount));
-                foreach (Thing stack in kind.ToList())
+                int left = GazetteRule.Brings(kind.Sum(static t => t.stackCount));
+                int Take(Thing stack)
                 {
-                    if (take <= 0) break;
-                    Thing part = stack.SplitOff(Math.Min(take, stack.stackCount));
-                    take -= part.stackCount;
-                    moved += part.stackCount;
-                    if (!carrier.inventory.innerContainer.TryAdd(part)) part.Destroy();
+                    int took = left > 0 ? Load(stack, Math.Min(left, stack.stackCount), carrier) : 0;
+                    left -= took;
+                    return took;
                 }
+                moved += ReadEachRule.Of(kind, Take, (stack, fault) => SellerGoods.PassedOver(RadioMod.Logger, Asker, town, stack, fault)).Sum(static each => each.Read);
             }
             (moved > 0 ? brought : none).Add(need.label);
             total += moved;
@@ -375,6 +385,21 @@ public static class GazetteTowns
         RadioLog.Add(RadioLogKind.Diplomacy, text);
         if (Seen.Wants("radio.gazette-needs-brought", carrier, brought.Count > 0 ? "brought" : "none"))
             Seen.Note("radio.gazette-needs-brought", carrier, town.LabelCap, brought.Count > 0 ? "brought" : "none", new[] { new KeyValuePair<string, double>("count", total) });
+        return total;
+    }
+
+    /// <summary>Takes so many off a stack in the shop into the carrier's packs. What the packs do not take, or throw at, is gone: it has left the shop.</summary>
+    static int Load(Thing stack, int count, Pawn carrier)
+    {
+        Thing part = stack.SplitOff(count);
+        int took = part.stackCount;
+        bool packed = false;
+        try { packed = carrier.inventory.innerContainer.TryAdd(part); }
+        finally
+        {
+            if (!packed && !part.Destroyed) part.Destroy();
+        }
+        return took;
     }
 
     /// <summary>A plenty sale for the test list: a better price was paid for a good the issue printed for sale.</summary>

@@ -927,7 +927,8 @@ sum (`RelayRule.BestByClass`, tested).
 - **What cannot be read is left out** (Radio 0.571.1): a stack whose price or name throws is passed over and the next takes its place
   (`TradeNetRule`, `Physics/`), and a town whose stock cannot be made is left out of that day's net. The first of each in a session is
   one red error, in full, with the town and the mod the stack is from. The fault of 27 Dec 2026 behind it was an empty antenna crate, mended in 0.559.1
-  ([the mistakes page](../modding/mistakes.md#an-empty-crate-in-a-traders-stock)).
+  ([the mistakes page](../modding/mistakes.md#an-empty-crate-in-a-traders-stock)). Since 0.572.2 the reading is D'thorga Framework's `SellerGoods`,
+  shared with the price lists, the market circular, the paper's caravans and the credit unions.
 
 ### RN31, guests and prisoners (Radio Framework 0.123.0)
 

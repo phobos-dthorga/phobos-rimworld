@@ -16,6 +16,8 @@
     <Compile Include="../../src/PhobosFramework/Rules/PathLossRule.cs" Link="Rules/PathLossRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/RadarRule.cs" Link="Rules/RadarRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/SeededPickRule.cs" Link="Rules/SeededPickRule.cs" />
+    <!-- One broken item costs only itself: the trade net's and the price lists' reading of a town's goods. -->
+    <Compile Include="../../src/PhobosFramework/Rules/ReadEachRule.cs" Link="Rules/ReadEachRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/CardArtRule.cs" Link="Rules/CardArtRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/CorrespondenceRule.cs" Link="Rules/CorrespondenceRule.cs" />
     <!-- The satellite kit's game-free rules and the vector they share with the galaxy rules (SK3 in docs/development/satellite-kit.md). -->

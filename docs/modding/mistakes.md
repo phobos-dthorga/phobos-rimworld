@@ -71,6 +71,7 @@ still waiting to be fixed when written up here.
 | Each of several alike buildings ends up holding a different item, seemingly at random | Its "fuel" filter allows several items, and haulers bring whichever they reach first | Let the player choose what each building takes, and show what each holds |
 | Now and then, a null reference while a town's stock is made | Your own crate Def has a trade tag, so a trader stocks it empty | Tag the buildings, never the crate |
 | One broken item in one town stops your whole daily round | Your loop reads other mods' things with nothing round each one | Guard each one: log it once, leave it out, go on |
+| The same trade caravan arrives again and again, a tick apart | A patch of yours threw after the caravan came, so the game thinks it never did | Let no error out of a patch on an incident |
 | A vehicle spawned in place of a building lies one cell off it, but only facing south or west | An even-sized vehicle covers other cells than a building of the same size | Ask the vehicle for its cells before you spawn it |
 | A building's own picture never shows, with no error | Something else you print for it lies on a higher layer | Print one or the other |
 | Goods on the ground vanish where your code puts a building | `GenSpawn.Spawn` destroys what lies there unless told otherwise | Pass `WipeMode.VanishOrMoveAside` |
@@ -924,6 +925,26 @@ go on. Never catch it in silence, and still look for the broken item: the guard 
 
 **Ours:** the evening trade net. On 27 Dec 2026 the empty crate above, in one town's stock, silenced every town and skipped the rest of that hour's
 radio work. Guarded in D'thorga Signals and Society 0.571.1 (`TradeNetRule`, `RadioTradeNet.CallOut`).
+
+**The same gap in three more places**, found by reading the code and not seen in play: the market circular, where one town's goods lost the prices of all;
+the credit unions' daily round, where one lost every other town's dividend and all the loans; and the caravan below. By then it was a guard to write
+four times, so it's written once: `SellerGoods.Ask` in D'thorga Framework 0.945.2 reads a town's goods for all of them, and Signals and Society
+0.572.2 uses it. **When you mend a gap like this, search your code for the same call** and mend every place together.
+
+## An error after an incident sends it again
+
+**What you see.** A trade caravan arrives, and then the same one again on the next tick, and the next, each with a red error. Or only the error, and the
+storyteller carries on as if nothing had come.
+
+**Why.** You patch an incident's `TryExecuteWorker` with a postfix, and the postfix throws. The incident is over by then: the people are on the map. But
+the error goes on up through the game's `IncidentQueue`, which takes an incident off its list only after the call comes back. A queued one, such as a
+trader who was asked for, is still on the list, and it's still due. Code of your own that sends an incident and then crosses it off has the same gap.
+
+**The fix.** Let no error out of a patch on an incident. Put one `try` round everything your postfix does, log the error in full, and let the incident
+stand as it came. When your own code keeps a list of what to send, cross each off before you send it.
+
+**Ours:** D'thorga Signals and Society's newspaper, whose postfix takes goods out of a town's shop for the caravan to bring. One broken item there would have done it.
+Found by reading the code and not seen in play; guarded in 0.572.2 (`GazetteTowns.CaravanCame`).
 
 ## A detector that measures itself
 

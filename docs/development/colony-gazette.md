@@ -572,7 +572,9 @@ newest issue is read on it:
   over the towns in it.
 - **In the trade window**: one look per row and price, at a small set kept for the session's trader; the town a caravan comes from is looked
   up once per trader.
-- **Once a trader caravan arrives**: one look at its town's shop.
+- **Once a trader caravan arrives**: one look at its town's shop. Where the shop's goods cannot be read (Radio 0.572.2, `SellerGoods`), the caravan
+  brings nothing more and no message says what it had; one red error names the item or the town. No error may leave that patch: the game would send a
+  queued caravan again each tick ([the mistakes page](../modding/mistakes.md#an-error-after-an-incident-sends-it-again)).
 - **Save**: one short line a town that knows the paper (its issue, subscription and copies bought of the last few issues), and the player's
   choices for the needs: a few hundred bytes in all.
 - **No `perf.py` recording is asked**: nothing runs per tick, per frame or across a map.

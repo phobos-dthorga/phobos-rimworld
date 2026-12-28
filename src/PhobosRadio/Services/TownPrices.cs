@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Mail;
+using Phobos.Framework.Rules;
+using Phobos.Framework.Trade;
 using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
@@ -62,6 +64,8 @@ public sealed class PriceSheet : IExposable
 /// with. The prices are the game's own, by its own two sums, for the home's best negotiator as they are now. They are written down as they were: the town's stock changes with trade,
 /// and is another one altogether when its trader has been resupplied, so a sheet says how old it is.
 /// <para>Cost: one sheet when an answer comes: the town's stock once, and at most <see cref="MostPriced"/> things the home has. Nothing after that.</para>
+/// <para>What cannot be read is left out (Radio 0.572.2, as on the trade net): one broken item, of the town's or of the home's, costs only its own line, and a
+/// town whose goods cannot be made has no list this time.</para>
 /// </summary>
 public static class TownPrices
 {
@@ -190,36 +194,46 @@ public static class TownPrices
     static Pawn? Negotiator(Map home) => home.mapPawns.FreeColonistsSpawned.ToList().Where(static pawn => !pawn.Downed && !pawn.WorkTagIsDisabled(WorkTags.Social))
         .OrderByDescending(static pawn => pawn.GetStatValue(StatDefOf.TradePriceImprovement)).FirstOrDefault();
 
-    internal static PriceSheet? Read(Map home, Settlement town)
+    /// <summary>Who asks, as the log names it.</summary>
+    const string Asker = "Prices by mail";
+
+    /// <summary>
+    /// A town's prices now, or null where its trader has nothing to say or its goods cannot be read. It never throws, so whoever asks town after town goes
+    /// on to the next.
+    /// </summary>
+    internal static PriceSheet? Read(Map home, Settlement town) =>
+        SellerGoods.Ask(town.trader, RadioMod.Logger, Asker, stock => Sheet(home, town, town.trader!, town.trader!.TraderKind, stock), SellerGoods.Trading);
+
+    static PriceSheet? Sheet(Map home, Settlement town, Settlement_TraderTracker trader, TraderKindDef kind, List<Thing> stock)
     {
-        if (Refusal(town) != null || town.trader is not { TraderKind: { } kind } trader) return null;
         Pawn? negotiator = Negotiator(home);
         float better = negotiator?.GetStatValue(StatDefOf.TradePriceImprovement) ?? 0f, ours = town.TradePriceImprovementOffsetForPlayer;
-        List<Thing> stock = trader.StockListForReading;
         long now = Find.TickManager.TicksAbs;
         int restock = trader.NextRestockTick;
-        var sheet = new PriceSheet { town = town, at = now, restockAt = restock > 0 ? now + restock - Find.TickManager.TicksGame : 0, silver = stock.Where(static thing => thing.def == ThingDefOf.Silver).Sum(static thing => thing.stackCount) };
+        var sheet = new PriceSheet { town = town, at = now, restockAt = restock > 0 ? now + restock - Find.TickManager.TicksGame : 0, silver = stock.Where(static thing => thing?.def == ThingDefOf.Silver).Sum(static thing => thing.stackCount) };
 
         float Asks(Thing thing) => TradeUtility.GetPricePlayerBuy(thing, kind.PriceTypeFor(thing.def, TradeAction.PlayerBuys).PriceMultiplier(), 1f, better, ours);
-        sheet.sells = stock.Where(static thing => thing.def != ThingDefOf.Silver && thing.def.category == ThingCategory.Item && thing.def.tradeability.TraderCanSell()).GroupBy(static thing => thing.GetInnerIfMinified().def)
-            .Select(of => new PriceLine { thing = of.Key, price = of.Min(Asks), count = of.Sum(static thing => thing.stackCount), from = Varies(of.Key) })
-            .OrderByDescending(static line => line.price * line.count).Take(MostLines).ToList();
+        sheet.sells = PriceListRule.Sells(TownGoods.Items(stock).Where(static thing => thing.def.tradeability.TraderCanSell()), MostLines, SellerGoods.GoodOf, Asks,
+                static thing => thing.stackCount, (thing, fault) => SellerGoods.PassedOver(RadioMod.Logger, Asker, town, thing, fault))
+            .ConvertAll(static line => new PriceLine { thing = line.Good, price = line.Price, count = line.Count, from = Varies(line.Good) });
 
         // What the home has most of by worth, with whatever it and the trade net ask about.
         Dictionary<ThingDef, int> have = home.resourceCounter.AllCountedAmounts.Where(static each => each.Value > 0).ToDictionary(static each => each.Key, static each => each.Value);
         foreach (ThingDef good in RadioRulesDef.Current.storesWatched.Select(static watched => watched.thing).Concat(RadioRulesDef.Current.tradeNetGoods ?? Enumerable.Empty<ThingDef>()).OfType<ThingDef>())
             have.TryAdd(good, 0);
-        foreach ((ThingDef thing, int count) in have.Where(each => each.Key != ThingDefOf.Silver && each.Key.tradeability.PlayerCanSell() && kind.WillTrade(each.Key))
-                     .OrderByDescending(static each => each.Key.BaseMarketValue * Math.Max(1, each.Value)).Take(MostPriced))
+        PriceLine? Pays(ThingDef thing, int count)
         {
             Thing sample = home.listerThings.ThingsOfDef(thing).FirstOrDefault() ?? ThingMaker.MakeThing(thing, GenStuff.DefaultStuffFor(thing));
             float drugs = negotiator != null && thing.IsNonMedicalDrug ? negotiator.GetStatValue(StatDefOf.DrugSellPriceImprovement) : 0f;
             float animals = negotiator != null && ModsConfig.IdeologyActive && (thing.IsLeather || thing.IsMeat || thing.IsWool) ? negotiator.GetStatValue(StatDefOf.AnimalProductsSellImprovement) : 0f;
             float price = TradeUtility.GetPricePlayerSell(sample, kind.PriceTypeFor(thing, TradeAction.PlayerSells).PriceMultiplier(), 1f, better, ours, drugs, animals);
             // As the game has it: nobody pays more for a thing than they ask.
-            if (price > 0.01f) sheet.pays.Add(new PriceLine { thing = thing, price = Mathf.Min(price, Asks(sample)), count = count, from = Varies(thing) });
+            return price > 0.01f ? new PriceLine { thing = thing, price = Mathf.Min(price, Asks(sample)), count = count, from = Varies(thing) } : null;
         }
-        sheet.pays = sheet.pays.OrderByDescending(static line => line.price * Math.Max(1, line.count)).Take(MostLines).ToList();
+        sheet.pays = ReadEachRule.Of(have.Where(each => each.Key != ThingDefOf.Silver && each.Key.tradeability.PlayerCanSell() && kind.WillTrade(each.Key))
+                    .OrderByDescending(static each => each.Key.BaseMarketValue * Math.Max(1, each.Value)).Take(MostPriced), each => Pays(each.Key, each.Value),
+                (each, fault) => SellerGoods.PassedOver(RadioMod.Logger, Asker, "what " + town.Label + " would pay for " + each.Key.defName, each.Key, fault))
+            .Select(static each => each.Read).OfType<PriceLine>().OrderByDescending(static line => line.price * Math.Max(1, line.count)).Take(MostLines).ToList();
         return sheet.sells.Count + sheet.pays.Count == 0 ? null : sheet;
     }
 

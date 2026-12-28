@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Rules;
 
 namespace Phobos.Radio.Physics;
 
@@ -18,13 +19,7 @@ public static class TradeNetRule
     {
         var names = new List<string>();
         if (most <= 0) return names;
-        var priced = new List<(T Stack, float Worth)>();
-        foreach (T stack in stacks)
-        {
-            try { priced.Add((stack, worth(stack))); }
-            catch (Exception fault) { unreadable(stack, fault); }
-        }
-        foreach ((T stack, float _) in priced.OrderByDescending(static each => each.Worth))
+        foreach ((T stack, float _) in ReadEachRule.Of(stacks, worth, unreadable).OrderByDescending(static each => each.Read))
         {
             try { names.Add(name(stack)); }
             catch (Exception fault) { unreadable(stack, fault); }
