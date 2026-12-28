@@ -139,7 +139,7 @@ the same way; each mod's README lists its own.
 | [Vehicle damage and repairs](vehicle-damage-and-repairs.md) | D'thorga Framework, with VF | Hits, knocked-out weapons, glass, fire, replacing parts, hulls |
 | [The vehicle workshop](vehicle-workshop.md) | D'thorga Framework, with VF | The parts bench and dyno bay, parts and kits, fittings, tunes, grades |
 | [Radio, radar and satellite upgrades](signals-upgrades.md) | D'thorga Signals and Society | Every upgrade for stations, antennas, radars, jammers and satellites, and every vehicle radio, with what it does |
-| [Fittings and tunes](fittings-and-tunes.md) | D'thorga Framework, with VF | Every fitting, tune and grade, with its picture and what it does |
+| [Fittings and tunes](fittings-and-tunes.md) | D'thorga Framework, with VF | Every fitting, tune and grade, and the yard's and generator halls' upgrades, with pictures |
 | [Vehicles on the road](vehicles-on-the-road.md) | D'thorga Framework, with VF | Grip, drivers, hills, fuel, thin air, towing and winching |
 | [Convoys and remote driving](convoys-and-remote.md) | D'thorga Framework, with VF; Signals and Society to drive by radio | Driving from a station, convoys, loops, aircraft rounds, supply runs, mechlinks |
 | [Journeys](journeys.md) | D'thorga Framework, with VF | The world map: reach, trouble, depots, contracts, work on the road, town help, ambushes |
@@ -157,7 +157,7 @@ the same way; each mod's README lists its own.
 | [Buying from traders](trading.md) | D'thorga Framework, with any of our mods | What the world's traders sell of ours, who sells what, and what is never for sale |
 | [Identity](identity.md) | D'thorga Framework; Signals and Society for the licence | Everybody's cards: who they are, their radio licence, who they write to; reading a stranger's |
 | [Working vehicles](working-vehicles.md) | D'thorga Vehicles | The fleet, the buttons the trucks share, and other mods' vehicles |
-| [Vehicle upgrades](vehicle-upgrades.md) | D'thorga Vehicles | Every upgrade of our trucks, trailers and aircraft, with its picture and what it does |
+| [Vehicle upgrades](vehicle-upgrades.md) | D'thorga Vehicles | Every upgrade of our trucks, trailers, aircraft and harbour, with its picture and what it does |
 | [Ore trucks](ore-trucks.md) | D'thorga Vehicles | The survey truck, the drill rig, and the tipper that tips and gathers by itself |
 | [The excavator](excavator.md) | D'thorga Vehicles | The Fossor: digging, quarrying and demolishing marked ground, its tools and how hard the ground is |
 | [The bulk tanker](bulk-tanker.md) | D'thorga Vehicles | Carrying and pumping fluids, and buying and selling them in bulk |
@@ -175,7 +175,9 @@ the same way; each mod's README lists its own.
 | [Radiation](medical-radiation.md) | D'thorga Medical | Doses, sickness, late effects, medicines, fallout dust, radiation control |
 | [Factory](factory.md) | D'thorga Factory Additions | Feeding factory machines from any storage and making bionics automatically |
 | [Farming](farming.md) | D'thorga Farming | A combine that harvests a paddock row by row, and a chaser bin for its grain |
+| [Farm machine upgrades](farming-upgrades.md) | D'thorga Farming | Every upgrade of the combine, tractors, implements and farm machines, with pictures |
 | [Chemistry](chemistry.md) | D'thorga Chemistry | Building a fertiliser works, what each machine needs, and reading its window |
+| [Chemistry upgrades](chemistry-upgrades.md) | D'thorga Chemistry | Every upgrade of the chemical machines, with pictures |
 | [Weather](weather.md) | D'thorga Weather | Setting up a weather station, reading its card and page, and frost |
 | [Water tap](water-tap.md) | D'thorga Water Tap | Bottled water kept ready, so nobody queues at the basin |
 | [Patches](patches.md) | D'thorga Patches | What we fixed in other authors' mods, mod by mod, and the small fixes |

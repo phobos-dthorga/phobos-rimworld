@@ -1,0 +1,49 @@
+# Chemistry upgrades: the catalogue
+
+**Every upgrade D'thorga Chemistry has for its machines, with its picture and what it does.** [Back to chemistry](chemistry.md).
+
+## Read this first
+
+- **To fit one, select the machine and press Upgrades.** A builder brings the materials and does the work.
+- **Which to fit first** is in [the chemistry chapter](chemistry.md#upgrades). In short: the kiln's coat and flue heater are always worth
+  it, then the hydrogen cell's second stack.
+- **The kiln's need lime burning; the works' need works refinement.**
+- **A name with another mod in brackets needs that mod.**
+
+<!-- generated: table chemistry-upgrades -->
+<!-- Made from the files by `python scripts/doc-tables.py --write`: change the thing's own files, or its group and sentence in config/doc-tables.json. -->
+
+## The lime kiln
+
+| Picture | Upgrade | What it does |
+| --- | --- | --- |
+| <img src="../../mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/KilnBrick.png" width="48" alt=""> | **Firebrick coat** | Half as much heat gets out through the walls, so less wood is burned for the same lime, and a banked fire keeps the kiln hot far longer |
+| <img src="../../mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/FlueHeater.png" width="48" alt=""> | **Flue heater** | The smoke warms the air on its way to the fire instead of warming the sky, so the same wood burns hotter |
+| <img src="../../mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/OilBurner.png" width="48" alt=""> | **Oil burner** (with Rimefeller) | It sprays hot asphalt from a heated pipe into the fire box, so the kiln can be fired without wood |
+
+## The hydrogen cell
+
+| Picture | Upgrade | What it does |
+| --- | --- | --- |
+| <img src="../../mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/SecondStack.png" width="48" alt=""> | **Second cell stack** | It makes twice the hydrogen from twice the power, and one ammonia converter can use it all |
+
+## The ammonia converter
+
+| Picture | Upgrade | What it does |
+| --- | --- | --- |
+| <img src="../../mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/Refrigerator.png" width="48" alt=""> | **Cold separator refrigerator** | Far more ammonia turns to liquid, the gas goes back to the iron with less ammonia in it, and the iron makes more where there is hydrogen for it |
+| <img src="../../mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/IronCollar.png" width="48" alt=""> | **Longer iron bed** | The gas stays with the iron longer, so it comes nearer to the most ammonia there can be at that heat |
+| <img src="../../mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/GasRecovery.png" width="48" alt=""> | **Gas recovery pack** | Hydrogen slips through their walls and goes back to the loop; the argon goes on and out |
+
+## The crude column
+
+| Picture | Upgrade | What it does |
+| --- | --- | --- |
+| <img src="../../mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/TallerColumn.png" width="48" alt=""> | **Taller column** (with Rimefeller) | It holds twice the vapour and has more trays, so it cuts the kerosene cleaner, and its firing can go up to triple |
+
+<!-- end generated -->
+
+## Where to read more
+
+- [The choices that matter](chemistry.md#the-choices-that-matter): how hot, how wide, and what each setting trades away.
+- [The crude column](chemistry.md#the-crude-column-with-rimefeller): what triple firing asks for.

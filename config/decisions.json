@@ -213,6 +213,30 @@
    "slices": [
     "gn-s2"
    ]
+  },
+  {
+   "id": "fg-small-tables",
+   "question": "The guide's catalogue: should the submarines' three upgrades and the weather mast get pages of their own?",
+   "context": "On 27 Dec 2026 you chose one page for each mod, linked from today's chapters. Farming (24 upgrades) and Chemistry (8) now have one each. The submarines have only three upgrades and D'thorga Weather only the weather mast, so I put those two tables inside their own chapters instead: 'Her upgrades' in the strategic submarine's, and 'Away from home: the weather mast' in the weather's. They are made from the files like the rest, so moving one later is a small job.",
+   "options": [
+    {
+     "id": "in-chapters",
+     "label": "Keep them in the chapters",
+     "detail": "A reader meets the three upgrades where the boat is described, and the mast where the weather station is. A mod gets a page of its own once it has more than a handful."
+    },
+    {
+     "id": "own-pages",
+     "label": "A page for each, as chosen",
+     "detail": "Every mod is alike, and each shows in the guide's list. Two pages would hold one short table each."
+    }
+   ],
+   "lean": "in-chapters",
+   "why": "A page with one row is a click that gives nothing more than the chapter does.",
+   "from": "docs/development/fittings-catalogue.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "fg-s4"
+   ]
   }
  ]
 }

@@ -1,7 +1,8 @@
 # Fittings and tunes: the catalogue
 
 **Every fitting, tune and grade D'thorga Framework gives your vehicles, with its picture and what it does.** They go on any Vehicle
-Framework vehicle, from any mod, that has the part a fitting needs. [Back to the guide](README.md).
+Framework vehicle, from any mod, that has the part a fitting needs. The Framework's own buildings and their upgrades come last.
+[Back to the guide](README.md).
 
 ## Read this first
 
@@ -11,7 +12,8 @@ Framework vehicle, from any mod, that has the part a fitting needs. [Back to the
 - **The upgrades of D'thorga Vehicles' own trucks, trailers and aircraft**, and its fittings for the Harrier, Su-25, A-10 and
   Prowler, are in [vehicle upgrades](vehicle-upgrades.md).
 - **D'thorga Signals and Society adds radios, antennas and jammers** for vehicles, and D'thorga Weather a weather mast. They are not
-  here: see [its own catalogue](signals-upgrades.md#vehicles-radios) and [the weather](weather.md#setting-it-up).
+  here: see [its own catalogue](signals-upgrades.md#vehicles-radios) and [the weather](weather.md#away-from-home-the-weather-mast).
+- **The farm machines' own upgrades** are in [their catalogue](farming-upgrades.md).
 
 <!-- generated: table fittings-and-tunes -->
 <!-- Made from the files by `python scripts/doc-tables.py --write`: change the thing's own files, or its group and sentence in config/doc-tables.json. -->
@@ -141,6 +143,18 @@ How well a part is built, chosen when it is replaced or refitted.
 | --- | --- | --- |
 | <img src="../../mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Fittings/GradeSalvaged.png" width="48" alt=""> | **Salvaged** | Cheap, but it takes less punishment, picks up faults more easily and has nothing sound enough to bolt a fitting to |
 | <img src="../../mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Fittings/GradeHeavyDuty.png" width="48" alt=""> | **Heavy-duty** | It costs a good deal more, takes more punishment and shrugs off faults that would stop a standard part |
+
+## Upgrades for the yard and the generator halls
+
+**Select the building and press Upgrades** ([how the window works](vehicle-workshop.md#building-upgrades)).
+
+| Picture | Upgrade | What it does | Fits |
+| --- | --- | --- | --- |
+| <img src="images/fittings-and-tunes/PhobosUpgrade_ChargingCable.png" height="96" alt=""> | **Charging cable** | It charges the electric vehicles standing in the yard from the colony's power | Fuel pump |
+| | **Faster pump** | The depot bay fills its vehicle at 60 an hour, where it filled at 30 | Depot bay |
+| | **Second roller set** | In a service yard, the dyno bay then takes two vehicles at once from the yard's line, where it took one | Dyno bay |
+| | **Two-speed radiator fan** | The radiator then sheds about a third more heat, so the engine's coolant runs cooler | Generator hall |
+| | **Two-speed radiator fans** | The radiators then shed about a third more heat, so the engines' coolant runs cooler | Large generator hall |
 
 <!-- end generated -->
 

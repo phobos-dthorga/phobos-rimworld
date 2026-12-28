@@ -1,8 +1,11 @@
 # The catalogue of fittings, tunes and upgrades
 
-**Status (28 Dec 2026):** slices fg-s1, fg-s2 and fg-s3 are built (phobos-modkit 1.343.0, 1.345.0 and 1.346.0): the Framework's page,
-[Fittings and tunes](../player-guide/fittings-and-tunes.md), the vehicles' page, [Vehicle upgrades](../player-guide/vehicle-upgrades.md), and
-the radio's page, [Radio, radar and satellite upgrades](../player-guide/signals-upgrades.md), all made by one command. The farming and chemistry pages, icons in the game and the Workshop grids are designed, not built.
+**Status (29 Dec 2026):** slices fg-s1 to fg-s4 are built, so every upgrade, fitting, tune and grade of ours is in the guide: the
+Framework's page, [Fittings and tunes](../player-guide/fittings-and-tunes.md), the vehicles', [Vehicle upgrades](../player-guide/vehicle-upgrades.md),
+the radio's, [Radio, radar and satellite upgrades](../player-guide/signals-upgrades.md), the [farm machines'](../player-guide/farming-upgrades.md),
+[chemistry's](../player-guide/chemistry-upgrades.md), and a table each in the [strategic submarine](../player-guide/strategic-submarine.md#her-upgrades)
+and [weather](../player-guide/weather.md#away-from-home-the-weather-mast) chapters, all made by one command. Icons in the game and the Workshop
+grids are designed, not built.
 
 The owner chose this on 27 Dec 2026 ("the full catalogue in the guide would be better") over putting every fitting on the Workshop
 pages, which have 7,500 bytes each.
@@ -48,7 +51,7 @@ Labels: **[O]** the owner's word, **[A]** an agent's default, for the owner to r
 | FG6 | **Building upgrades show their look** [A] | Most have no icon. A picture the building wears while it is fitted (its looks or overlay) stands in, where one exists. Built 28 Dec 2026: see [below](#the-radio-page-built-28-dec-2026) |
 | FG7 | **Icons in the game's guide** [A] | The in-game table shows words only today, so its picture column is left out. Framework draws the icon from the loaded mod, with no copies shipped |
 | FG8 | **Six-tile Workshop grids** [O] | Drawn by the kit's `workshop-cards`, on the pages with room: Vehicles, Farming, Chemistry. The others get the link |
-| FG9 | **Icons for those with none** [A] | The navigation set, autopilot, night sight, radar and weather radar have none in the game either, nor do the Pegasus 11-61, the R-195, the extra flare dispensers and the A-10's uprated engines, the direction-finding set and 65 of the radio's building upgrades; each is new art, so it waits for the owner's word |
+| FG9 | **Icons for those with none** [A] | The navigation set, autopilot, night sight, radar and weather radar have none in the game either, nor do the Pegasus 11-61, the R-195, the extra flare dispensers and the A-10's uprated engines, the direction-finding set, 65 of the radio's building upgrades and five of the yard's, halls' and dock's; each is new art, so it waits for the owner's word |
 
 ## The vehicles' page, as built (28 Dec 2026)
 
@@ -75,6 +78,21 @@ Every choice here is an agent's, for the owner to revise.
   48 pixels. `doc-tables.py --write` cuts them again when the art changes. Never edit one by hand.
 - **65 upgrades and one fitting have no picture**, as in the game: a card inside a case, a wire, a cable in a trench. New art is FG9's question.
 - **The three `RadioFittingDef`s are not shown**: they are the figures behind the aviation, marine and remote control fittings, never a choice.
+
+## The last pages, built 29 Dec 2026
+
+Slice fg-s4, on the owner's go of 29 Dec 2026 ("go through, `fg-s4`, towards, `fg-s7`, sequentially"). Every choice here is an agent's.
+
+- **Two new pages**: [farm machine upgrades](../player-guide/farming-upgrades.md) (24 upgrades in 16 rows) and
+  [chemistry upgrades](../player-guide/chemistry-upgrades.md) (8).
+- **The submarines and the weather have no page of their own**: three rows and one row sit in their chapters instead. The owner's card
+  said a page for each mod, so card `fg-small-tables` asks.
+- **The sister boat's three are left out**: they are the strategic submarine's own, and the words above the table say so.
+- **The harbour's five were in no slice** (the mooring post's, the harbour board's, the dock pumps): they are at the foot of the
+  vehicles' page. The yard's three and the generator halls' two are at the foot of the Framework's.
+- **A tree two models share names both** (the Thane T60 and its F, the two Tillman cultivators): `holders` takes a list (kit 1.351.0).
+- **A tractor's gain in weight is not in the row**: it differs on each, and would have made five rows of one.
+- **Five have no picture in the game either**: the faster pump, the second roller set, the two radiator fans and the dock pumps (FG9).
 
 ## Checked against the other designs
 

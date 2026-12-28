@@ -68,15 +68,28 @@ Each stage also takes some plain steel, plasteel or components; the inspect pane
 - **How long**: ten builders of middling skill take about two quadrums for the whole boat, benches included. The setting **Submarine
   build work** halves or doubles the work in the dock.
 - **Once the fourth stage stands she becomes the strategic submarine**, her own boat, lying in the drained dock where the frame was.
-  Name her, go aboard and fit her out there while builders put her machinery in. Her **Upgrades** tab has **Larger ballast
-  tanks** (40 tonnes more before she is too heavy to dive), **Larger sea-water exchangers** (more cooling, so her generators are held back
-  less) and **Rafted machinery** ([below](#how-far-off-she-is-heard)).
+  Name her, go aboard and fit her out there while builders put her machinery in. [Her upgrades](#her-upgrades) can go in then too.
 - **The name you give your first boat becomes her class's**: name her Audeamus and she and every sister, other factions' included, read
   "Audeamus-class submarine". Rename her while she is yours and the class follows; once she is lost, the class keeps her name. A sister
   you take from another faction never names the class.
 - **Her sister boat** is another hull of her class, with every figure, room, tube and depth of hers. No dock of yours builds her: other
   factions do ([below](#other-factions-boats)). In development mode she is **PhobosSubmarines_SisterBoat** in **Vehicle systems: spawn a
   submersible**.
+
+<!-- generated: table strategic-submarine-upgrades -->
+<!-- Made from the files by `python scripts/doc-tables.py --write`: change the thing's own files, or its group and sentence in config/doc-tables.json. -->
+
+### Her upgrades
+
+Fit them in her **Upgrades** tab. A sister boat takes the same three.
+
+| Picture | Upgrade | What it does |
+| --- | --- | --- |
+| <img src="../../mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Tank/TwoCompartments.png" width="48" alt=""> | **Larger ballast tanks** | She can carry 40 tonnes more of what is built and stored aboard before she is too heavy to dive |
+| <img src="../../mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Fittings/UpratedRadiator.png" width="48" alt=""> | **Larger sea-water exchangers** | They take away 10,000 W more heat, so a larger plant can run at its full output before her cooling holds it back |
+| <img src="../../mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Fittings/HeavySprings.png" width="48" alt=""> | **Rafted machinery** | Her machines are set on rafts that rest on rubber mounts, so less of their noise reaches the sea |
+
+<!-- end generated -->
 
 ### Who learns that you are building her
 

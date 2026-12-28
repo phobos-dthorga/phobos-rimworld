@@ -90,6 +90,7 @@ Some of our buildings take upgrades.
 | Depot bay | **Faster pump** | none | Fills its vehicle at 60 an hour, where it fills at 30 |
 <!-- end generated -->
 
+**With pictures**, and the generator halls' too, in [the catalogue](fittings-and-tunes.md#upgrades-for-the-yard-and-the-generator-halls).
 The grid pays for what the charging cable gives. D'thorga Signals and Society's desk and antennas use the same upgrades window:
 see [radio](radio.md).
 

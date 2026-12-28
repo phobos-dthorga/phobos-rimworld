@@ -59,7 +59,8 @@ from a stockpile, and will not sow that crop without it. Keep some of each harve
 1. **Research mechanised harvesting** (D'thorga tab), and **grain storage** for the silo. Build the **Reaper combine harvester** and a
    **Garner chaser bin** under **Architect > D'thorga > Farming**.
 2. **Fit a front.** Open the combine's upgrades and fit the **standard grain front** (6 cells wide). After **wide grain fronts**
-   research, the **wide grain front** (8 cells) can replace it. For corn, fit the **corn header** instead.
+   research, the **wide grain front** (8 cells) can replace it. For corn, fit the **corn header** instead. Every upgrade is in
+   [the catalogue, with pictures](farming-upgrades.md).
 3. **Mark a paddock.** Select a growing zone and press **Machine-worked**. Colonists keep off it. Turn **Hands may help** on to sow it
    by hand.
 4. **Harvest.** When the crop is ripe, select the combine, press **Harvest a paddock** and pick the paddock. With nobody aboard, a

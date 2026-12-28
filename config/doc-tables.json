@@ -794,7 +794,8 @@
         "types": [
           "PhobosVehicleFittingDef",
           "PhobosVehicleTuneDef",
-          "PhobosVehiclePartGradeDef"
+          "PhobosVehiclePartGradeDef",
+          "PhobosBuildingUpgradeDef"
         ],
         "heading": "Fitting",
         "sentence": 2,
@@ -814,7 +815,9 @@
           "PhobosFitting_WeatherRadar": 1,
           "PhobosFitting_EarlyWarningDome": "2 to ;",
           "PhobosFitting_GroundRadarMast": "2 to ;",
-          "PhobosFitting_MarineRadar": "2 to ;"
+          "PhobosFitting_MarineRadar": "2 to ;",
+          "PhobosUpgrade_ChargingCable": "2 to ,",
+          "PhobosFramework_UpgradeHallRadiatorFan*": "2 to :"
         },
         "notes": {
           "PhobosFitting_CrewWaterTank": "with Dubs Bad Hygiene",
@@ -940,8 +943,28 @@
             "things": [
               "PhobosPartGrade_*"
             ]
+          },
+          {
+            "title": "Upgrades for the yard and the generator halls",
+            "heading": "Upgrade",
+            "fits": "Fits",
+            "words": "**Select the building and press Upgrades** ([how the window works](vehicle-workshop.md#building-upgrades)).",
+            "things": [
+              "PhobosUpgrade_ChargingCable",
+              "PhobosUpgrade_FasterPump",
+              "PhobosUpgrade_SecondRollerSet",
+              "PhobosFramework_UpgradeHallRadiatorFan",
+              "PhobosFramework_UpgradeHallRadiatorFans"
+            ]
           }
-        ]
+        ],
+        "holders": "refs:buildings",
+        "cuts": {
+          "folder": "docs/player-guide/images/fittings-and-tunes",
+          "things": [
+            "PhobosUpgrade_ChargingCable"
+          ]
+        }
       }
     },
     {
@@ -962,7 +985,8 @@
         ],
         "types": [
           "UpgradeNode",
-          "PhobosVehicleFittingDef"
+          "PhobosVehicleFittingDef",
+          "PhobosBuildingUpgradeDef"
         ],
         "heading": "Upgrade",
         "sentence": 2,
@@ -998,7 +1022,8 @@
           "Phobos_*_UpgradeTree.PhobosSuppressionCrew": "2 to ;",
           "Phobos_C27J_UpgradeTree.FireTank": "2 to ;",
           "Phobos_*_UpgradeTree.PhobosBodyPlates": "1 to ,",
-          "PhobosFitting_WarthogUpratedTF34": 3
+          "PhobosFitting_WarthogUpratedTF34": 3,
+          "PhobosUpgrade_SteelBollards": "3 from :"
         },
         "notes": {
           "Phobos_Tanker_UpgradeTree.ReverseOsmosisKit": "with Dubs Bad Hygiene",
@@ -1034,7 +1059,10 @@
           "Phobos_WaterBowser_UpgradeTree.*": "Phobos_WaterBowser",
           "Phobos_FuelBowser_UpgradeTree.*": "Phobos_FuelBowser",
           "Phobos_PasteBowser_UpgradeTree.*": "Phobos_PasteBowser",
-          "Phobos_ShowerTrailer_UpgradeTree.*": "Phobos_ShowerTrailer"
+          "Phobos_ShowerTrailer_UpgradeTree.*": "Phobos_ShowerTrailer",
+          "PhobosUpgrade_*Bollard*": "PhobosVehicles_MooringPost",
+          "PhobosUpgrade_Harbour*": "PhobosVehicles_HarbourBoard",
+          "PhobosUpgrade_DockPumps": "PhobosVehicles_DryDockGate"
         },
         "groups": [
           {
@@ -1181,6 +1209,18 @@
             "words": "Each shows with that aircraft's mod, in the fittings window of [the vehicle workshop](vehicle-workshop.md#fittings-tunes-and-grades).",
             "things": [
               "PhobosFitting_*"
+            ]
+          },
+          {
+            "title": "The harbour and the dry dock",
+            "fits": "Fits",
+            "words": "**The two bollards rule each other out, and so do the mast and the display.** Sizes, power and research are in [the harbour](harbour.md#the-harbour-board).",
+            "things": [
+              "PhobosUpgrade_IronBollard",
+              "PhobosUpgrade_SteelBollards",
+              "PhobosUpgrade_HarbourSignalMast",
+              "PhobosUpgrade_HarbourScreen",
+              "PhobosUpgrade_DockPumps"
             ]
           }
         ]
@@ -1553,6 +1593,222 @@
               "PhobosFitting_VlfTrailedWire",
               "PhobosFitting_DirectionFinder",
               "PhobosFitting_RadioJammerPod"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "doc": "docs/player-guide/farming-upgrades.md",
+      "kind": "catalogue",
+      "name": "farming-upgrades",
+      "options": {
+        "game": "rimworld",
+        "folders": [
+          "mods/PhobosFarming"
+        ],
+        "with": [
+          "*"
+        ],
+        "types": [
+          "UpgradeNode",
+          "PhobosBuildingUpgradeDef"
+        ],
+        "heading": "Upgrade",
+        "sentence": 2,
+        "lines": {
+          "Phobos_Combine_UpgradeTree.PhobosCombineFront*": 1,
+          "Phobos_Combine_UpgradeTree.PhobosCombineTankExtension": "1 from :",
+          "Phobos_Combine_UpgradeTree.PhobosCombineStrawChopper": 1,
+          "Phobos_ChaserBin_UpgradeTree.PhobosChaserBinFastAuger": "1 from :",
+          "Phobos_*_UpgradeTree.PhobosTractorLiquidBallast": "1 from ,",
+          "Phobos_*_UpgradeTree.PhobosTractorFrontWeights": "1 from ,",
+          "Phobos_*_UpgradeTree.PhobosTractorDualWheels": "1 to ,",
+          "Phobos_*_UpgradeTree.Phobos*Wings": "1 from :",
+          "Phobos_SeedDrill_UpgradeTree.PhobosDrillHopperExtension": "1 from :"
+        },
+        "holders": {
+          "Phobos_TractorT60_UpgradeTree.*": [
+            "Phobos_TractorT60Standard",
+            "Phobos_TractorT60F"
+          ],
+          "Phobos_TractorT130_UpgradeTree.*": "Phobos_TractorT130Standard",
+          "Phobos_TractorT130RC_UpgradeTree.*": "Phobos_TractorT130RC",
+          "Phobos_TractorT400_UpgradeTree.*": "Phobos_TractorT400Standard",
+          "Phobos_TractorT400B_UpgradeTree.*": "Phobos_TractorT400B",
+          "Phobos_Plough_UpgradeTree.*": "Phobos_PloughSillion",
+          "Phobos_Cultivator_UpgradeTree.*": [
+            "Phobos_CultivatorTillman",
+            "Phobos_CultivatorTillmanLight"
+          ],
+          "Phobos_SeedDrill_UpgradeTree.*": "Phobos_SeedDrillCoulter",
+          "Phobos_ChaserBin_UpgradeTree.*": "Phobos_ChaserBin",
+          "PhobosFarming_UpgradeChipper*": "PhobosFarming_WoodChipper",
+          "PhobosFarming_UpgradeVatMotor": "PhobosFarming_PulpVat"
+        },
+        "groups": [
+          {
+            "title": "Reaper combine harvester",
+            "words": "**One front at a time**, and none is fitted when you build it.",
+            "things": [
+              "Phobos_Combine_UpgradeTree.*"
+            ]
+          },
+          {
+            "title": "Thane tractors",
+            "fits": "Goes on",
+            "words": "**For ploughs and other heavy pulls.** How much weight each tractor gains is in its Upgrades tab.",
+            "things": [
+              "Phobos_*_UpgradeTree.PhobosTractorLiquidBallast",
+              "Phobos_*_UpgradeTree.PhobosTractorFrontWeights",
+              "Phobos_*_UpgradeTree.PhobosTractorDualWheels"
+            ]
+          },
+          {
+            "title": "Implements and the chaser bin",
+            "fits": "Goes on",
+            "words": "**A wider plough or cultivator is harder to pull**, so it may need a bigger tractor.",
+            "things": [
+              "Phobos_Plough_UpgradeTree.PhobosPloughWings",
+              "Phobos_Cultivator_UpgradeTree.PhobosCultivatorWings",
+              "Phobos_SeedDrill_UpgradeTree.PhobosDrillWings",
+              "Phobos_SeedDrill_UpgradeTree.PhobosDrillHopperExtension",
+              "Phobos_ChaserBin_UpgradeTree.PhobosChaserBinFastAuger"
+            ]
+          },
+          {
+            "title": "The wood chipper and the pulp vat",
+            "fits": "Fits",
+            "things": [
+              "PhobosFarming_UpgradeChipperEngine",
+              "PhobosFarming_UpgradeChipperFeedRollers",
+              "PhobosFarming_UpgradeVatMotor"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "doc": "docs/player-guide/chemistry-upgrades.md",
+      "kind": "catalogue",
+      "name": "chemistry-upgrades",
+      "options": {
+        "game": "rimworld",
+        "folders": [
+          "mods/PhobosChemistry"
+        ],
+        "with": [
+          "*"
+        ],
+        "types": [
+          "PhobosBuildingUpgradeDef"
+        ],
+        "heading": "Upgrade",
+        "sentence": 2,
+        "notes": {
+          "PhobosChemistry_UpgradeOilBurner": "with Rimefeller",
+          "PhobosChemistry_UpgradeTallerColumn": "with Rimefeller"
+        },
+        "pictures": {
+          "PhobosChemistry_UpgradeOilBurner": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/OilBurner.png"
+        },
+        "groups": [
+          {
+            "title": "The lime kiln",
+            "things": [
+              "PhobosChemistry_UpgradeKilnBrick",
+              "PhobosChemistry_UpgradeFlueHeater",
+              "PhobosChemistry_UpgradeOilBurner"
+            ]
+          },
+          {
+            "title": "The hydrogen cell",
+            "things": [
+              "PhobosChemistry_UpgradeSecondStack"
+            ]
+          },
+          {
+            "title": "The ammonia converter",
+            "things": [
+              "PhobosChemistry_UpgradeRefrigerator",
+              "PhobosChemistry_UpgradeIronBed",
+              "PhobosChemistry_UpgradeGasRecovery"
+            ]
+          },
+          {
+            "title": "The crude column",
+            "things": [
+              "PhobosChemistry_UpgradeTallerColumn"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "doc": "docs/player-guide/strategic-submarine.md",
+      "kind": "catalogue",
+      "name": "strategic-submarine-upgrades",
+      "options": {
+        "game": "rimworld",
+        "folders": [
+          "mods/PhobosFramework",
+          "mods/PhobosSubmarines"
+        ],
+        "from": [
+          "mods/PhobosSubmarines"
+        ],
+        "with": [
+          "*"
+        ],
+        "types": [
+          "UpgradeNode"
+        ],
+        "heading": "Upgrade",
+        "sentence": 2,
+        "level": 3,
+        "lines": {
+          "PhobosSubmarines_*_UpgradeTree.RaftedMachinery": 1
+        },
+        "leave": {
+          "PhobosSubmarines_SisterBoat_UpgradeTree.*": "her sister boat has the same three"
+        },
+        "groups": [
+          {
+            "title": "Her upgrades",
+            "words": "Fit them in her **Upgrades** tab. A sister boat takes the same three.",
+            "things": [
+              "PhobosSubmarines_StrategicSubmarine_UpgradeTree.*"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "doc": "docs/player-guide/weather.md",
+      "kind": "catalogue",
+      "name": "weather-mast",
+      "options": {
+        "game": "rimworld",
+        "folders": [
+          "mods/PhobosWeather"
+        ],
+        "with": [
+          "*"
+        ],
+        "types": [
+          "PhobosVehicleFittingDef"
+        ],
+        "heading": "Fitting",
+        "level": 3,
+        "lines": {
+          "PhobosFitting_WeatherMast": 2
+        },
+        "groups": [
+          {
+            "title": "Away from home: the weather mast",
+            "words": "With Vehicle Framework.",
+            "things": [
+              "PhobosFitting_WeatherMast"
             ]
           }
         ]

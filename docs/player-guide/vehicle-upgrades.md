@@ -1,7 +1,7 @@
 # Vehicle upgrades: the catalogue
 
 **Every upgrade for the vehicles D'thorga Vehicles adds, with its picture and what it does**, vehicle by vehicle, then its fittings for
-other mods' aircraft. [Back to working vehicles](working-vehicles.md).
+other mods' aircraft, and its harbour. [Back to working vehicles](working-vehicles.md).
 
 ## Read this first
 
@@ -195,6 +195,18 @@ Each shows with that aircraft's mod, in the fittings window of [the vehicle work
 | | **Uprated engines (offered, never fielded)** (on the A-10) | With both in, the A-10 has the thrust its pilots always wanted, and an engine out leaves it far more to fly home on |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Fittings/ProwlerIcapII.png" width="48" alt=""> | **ICAP II suite** (on the EA-6B Prowler) | While it has power, its jamming field reaches about a tenth further, and it keeps its track between places in any weather |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Fittings/ProwlerIcapIII.png" width="48" alt=""> | **ICAP III suite** (on the EA-6B Prowler) | While it has power, its jamming field reaches about a quarter further, it navigates by satellite, and it always knows when a radar has it |
+
+## The harbour and the dry dock
+
+**The two bollards rule each other out, and so do the mast and the display.** Sizes, power and research are in [the harbour](harbour.md#the-harbour-board).
+
+| Picture | Upgrade | What it does | Fits |
+| --- | --- | --- | --- |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/PostIron.png" width="48" alt=""> | **Cast-iron bollard** | It holds a hull up to 11 cells long and 4 wide, and the berth drawn on the water grows to match | Mooring post |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/PostSteel.png" width="48" alt=""> | **Steel bollards and services** | A power line, water pipe or fuel line run to this post reaches the boat moored here, so she charges, takes water and fills her tank as she would parked on land | Mooring post |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/BoardMast_north.png" width="48" alt=""> | **Signal mast** | It reads the sea 24 hours ahead, and when a gale is due in that time the whole colony is warned | Harbour board |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/BoardScreen_north.png" width="48" alt=""> | **Powered display** | With power (60 W) it reads the sea two days ahead, and warns the whole colony when a gale is due in that time | Harbour board |
+| | **Dock pumps** | With them the gate can flood the dock in about 3 hours and pump it dry in about 12, drawing 2,000 W while they work | Dry dock gate |
 
 <!-- end generated -->
 

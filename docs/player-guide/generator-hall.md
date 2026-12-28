@@ -101,6 +101,9 @@ Select the hall and open its **Machine** tab to read its engine and its cooling.
 
 The jobs are offered by themselves once a reading passes its mark; builders take them as construction work.
 
+**A two-speed radiator fan keeps a hall cooler under load.** Select the hall and press **Upgrades**; the large hall's has two
+([the catalogue](fittings-and-tunes.md#upgrades-for-the-yard-and-the-generator-halls)).
+
 ## Going inside for a repair
 
 **An overhaul and new main bearings are done inside the hall, by a team.**

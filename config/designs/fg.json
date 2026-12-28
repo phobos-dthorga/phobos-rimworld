@@ -51,10 +51,14 @@
     },
     {
       "id": "fg-s4",
-      "name": "Farming's and Chemistry's upgrades, the submarines', the weather mast, and the Framework's own buildings",
-      "touches": ["config/doc-tables.json", "docs/player-guide/"],
+      "name": "Farming's and Chemistry's upgrades, the submarines', the weather mast, the harbour's, and the Framework's own buildings",
+      "touches": [
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/catalogue_table.py"},
+        "config/doc-tables.json",
+        "docs/player-guide/"
+      ],
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-29", "words": "I want you to go through, `fg-s4`, towards, `fg-s7`, sequentially, if need be."},
       "after": ["fg-s2", "fg-s3"],
       "rows": ["FG5", "FG6"]
     },

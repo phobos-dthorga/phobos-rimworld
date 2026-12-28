@@ -44,12 +44,26 @@ morning takes one off its record of three.**
 
 **One of each is enough.** Where there are more, the best one counts.
 
-**Away from home** (with Vehicle Framework): fit a **weather mast** to a land vehicle or a boat, from its fittings window (complex
-furniture research; on the vehicle's weather mast mount). Wherever the vehicle stands with it, a camp, a stop on the road or a raid, it
-counts as that place's barometer, so the card appears there too. **On the road between places it tells nothing**: the weather only
-exists where a map is open.
+<!-- generated: table weather-mast -->
+<!-- Made from the files by `python scripts/doc-tables.py --write`: change the thing's own files, or its group and sentence in config/doc-tables.json. -->
 
-**Help by radio** (with D'thorga Signals and Society): help from afar makes the forecast see further, and the station's page names it.
+### Away from home: the weather mast
+
+With Vehicle Framework.
+
+| Picture | Fitting | What it does |
+| --- | --- | --- |
+| <img src="../../mods/PhobosWeather/Mods/VehicleFramework/Textures/Phobos/Weather/Fittings/WeatherMast.png" width="48" alt=""> | **Weather mast** | Wherever the vehicle stands, a camp, a stop on the road or a raid, it reads the air pressure as a barometer does, so the weather to come can be told there as at home |
+
+<!-- end generated -->
+
+- **Fit it from the fittings window** of a land vehicle or a boat, on its weather mast mount, after complex furniture research.
+- **It counts as that place's barometer**, so the card appears there too.
+- **On the road between places it tells nothing**: the weather only exists where a map is open.
+
+### Help by radio
+
+With D'thorga Signals and Society, help from afar makes the forecast see further, and the station's page names it.
 
 - **The weather chart by HF.** With an HF station at home, the chart of the nearest industrial (or more advanced) town you can hear comes in
   by itself, once a day. **A chart alone is a forecast**: the card appears even with no barometer or screen, but without a screen it gives no

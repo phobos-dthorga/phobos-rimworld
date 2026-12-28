@@ -354,6 +354,8 @@ Select a machine and press **Look inside**.
 
 ## Upgrades
 
+**See every one, with pictures, in [the catalogue](chemistry-upgrades.md).** This table says when each is worth it.
+
 | Upgrade | Worth it when | What it gives |
 | --- | --- | --- |
 | **Firebrick coat** (kiln) | Always | A third less wood for the same lime |
