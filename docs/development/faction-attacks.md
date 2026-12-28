@@ -1379,7 +1379,7 @@ Every row cited from another record was checked against that record's status lin
 `src/` and, for the game and other mods, with `scripts/query-code.py`; nothing of another author's was run, and none of their code is
 copied here. The save's figures came through the save index, read-only.
 
-**Linked from [bombs from the ramp](ramp-bombs.md)** (29 Dec 2026, design only): FA49: no raider carries a very large bomb, whatever their aircraft [A].
+**Linked from [bombs from the ramp](ramp-bombs.md)** (29 Dec 2026, design only): FA49: no raider carries a very large bomb, whatever their aircraft [O].
 
 **Linked from [attack runs and sorties](aircraft-attack-runs.md)** (23 Dec 2026, design only): FA49: enemy air strikes fly the same kinds of run, drawn for the player only once seen; slice `fa-s7` waits on `ar-s2` (built). A missile of theirs finds our radars by `GroundSeekers`, which already leaves them be while RD17's setting is off; our jammers' own setting is still to be asked. **Linked from [the F-35B](vehicle-f35b.md)** (23 Dec 2026, design only): FA52: a parked jet is the richest target a raid on aircraft has; FA37 and FA46, the kept motor pools and airfields, are where every aircraft she fights comes from (JA rows).
 

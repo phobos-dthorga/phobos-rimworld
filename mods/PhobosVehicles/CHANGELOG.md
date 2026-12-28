@@ -4,6 +4,18 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.187.1] - 2026-12-29 - Draft
+
+The owner's picks of the pictures for the C-27J's ramp loads, 29 Dec 2026: the other six stay as they were. No setting is added, removed or given a new default.
+
+### Changed
+
+- **The cluster bomb looks longer and thinner**, nearer the real Mk 20.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.187.0] - 2026-12-29 - Draft
 
 Slice rb-s4.1 of bombs from the C-27J's ramp (docs/development/ramp-bombs.md, RB31; the owner's go of 29 Dec 2026, "Build everything in order"): the half that waits for nothing. Rows of plain bombs

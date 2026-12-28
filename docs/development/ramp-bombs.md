@@ -163,7 +163,7 @@ She weighs 17,000 kg empty and may leave at 32,500, which leaves 15,500 for bomb
 
 | Where | What happens |
 | --- | --- |
-| **In a raid on us** | **No raider ever carries one** [A]. Enemy air strikes (FA49, `fa-s7`, off by default) may use racks, never a large bomb, unless the owner says otherwise |
+| **In a raid on us** | **No raider ever carries one** [O] (29 Dec 2026: "a no-brainer; I don't want to lose my entire colony"). Enemy air strikes (FA49, `fa-s7`, off by default) may use racks, never a large bomb |
 | **At a base we attack** | A parked C-27J carries none |
 | **One we capture** | Takes the fit as ours does |
 | **Their people under ours** | RB10 to RB13. A town struck counts its dead as after any fight on its map |
@@ -183,8 +183,9 @@ in the first two zones. **Not measured.** To be measured with one BLU-82 on a wo
 | `rb-s5` | A pallet of drums |
 | All | One sound of its own for a very large burst, near and far; the game's largest stands in until then |
 
-**All seven paid pictures are made** (29 Dec 2026; request `assets/phobos-vehicles/requests/ramp-bombs-paid.json`; two sheets, two tries of each, US$0.18 of the US$2). In use for now, picked by the agent
-until the owner picks: the M121, try 1; the BLU-82, try 1; the MOAB, try 2, as the first has white holes in its fins; the case, try 2; the pallet of drums, try 2; the fire bomb, try 1; the cluster bomb, try 2.
+**All seven paid pictures are made** (29 Dec 2026; request `assets/phobos-vehicles/requests/ramp-bombs-paid.json`; two sheets, two tries of each, US$0.18 of the US$2). The owner took the
+agent's lean for each: the M121, try 1; the BLU-82, try 1; the MOAB, try 2, as the first has white holes in its fins; the case, try 2; the pallet of drums, try 2; the fire bomb, try 1; the cluster bomb, try 1
+(Vehicles 0.187.1), as it is long and thin like the real one.
 
 ## Build slices
 
@@ -280,5 +281,5 @@ The zones, the fall, the wind's miss and the sum for who runs are game-free rule
 
 ## Who chose what
 
-**The owner**: the three bombs, built in her hold, the fillings and their amounts, the choice of burst, survivors who run, the setting on, rows of bombs and fuel drums, what the pictures may cost, and the go. **Agent proposals**: every row and
-figure marked [A], above all the zones, the sum for who runs, no large bombs for raiders, and the cradle's 10,000 kg limit, which is beyond her maker's figures. The pick of the pictures is open.
+**The owner**: the three bombs, built in her hold, the fillings and their amounts, the choice of burst, survivors who run, the setting on, rows of bombs and fuel drums, what the pictures may cost, the pictures themselves, no large bombs for raiders, and the go. **Agent proposals**: every row and
+figure marked [A], above all the zones, the sum for who runs, and the cradle's 10,000 kg limit, which is beyond her maker's figures.
