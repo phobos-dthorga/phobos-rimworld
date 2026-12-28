@@ -23,26 +23,6 @@
    "slices": [
     "ar-s2"
    ]
-  },
-  {
-   "id": "fh-shared-rule",
-   "question": "Today's rule for RimWorld is: a shared library takes only what two mods use, and a mod's own code lives in that mod. Should that become a shared rule for every game's repository (Project Zomboid's PhobosLib, Ostranauts)?",
-   "options": [
-    {
-     "id": "every-game",
-     "label": "Yes, every repository",
-     "detail": "It goes into phobos-modkit's rules, and each game's library is held to it. The check that enforces it here reads C#; another game would need its own reader, written when that game is next worked on"
-    },
-    {
-     "id": "rimworld-only",
-     "label": "RimWorld only, for now",
-     "detail": "It stays in this repository's rules. The other games' libraries are small, and the rule can move later"
-    }
-   ],
-   "lean": "every-game",
-   "why": "The same pressure exists wherever several mods share one library, and it is cheaper to state the rule before a library grows than after",
-   "from": "docs/development/framework-homes.md",
-   "asked": "2026-12-28"
   }
  ]
 }

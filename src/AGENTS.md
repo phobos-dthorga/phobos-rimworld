@@ -65,28 +65,26 @@ for word; the root's rules apply here too.
 ## RimWorld engineering
 
 - **Shared code lives once.** A service two of our mods use goes in the shared library mod, in the change that adds
-  the second use (the next rule); policy, balance, art and content stay in the content mod. One provider per Def or service, no circular dependencies. Other authors must be able
+  the second use ("A mod's own code lives in that mod", below); policy, balance, art and content stay in the content mod. One provider per Def or service, no circular dependencies. Other authors must be able
   to use a framework without our content mods. Name meaningful constants; derive displayed figures from
   the authoritative rule; extract duplication when you meet it, not later.
 - **Code kept in one place is held by a code guard**: the shared rule, `external/phobos-modkit/rules/one-place.md` (moved there on the
   owner's card of 1 Dec 2026, "Yes, every repository"). This repository's guards are `config/code-guards.json`; its first record is
   `docs/development/archive/code-tidy-2026-12-01.md`.
-- **A mod's own code lives in that mod; the Framework's core takes only what two of our mods use today** (owner, 28 Dec 2026:
-  "The Framework mod has become the dumping ground for all new code in general and we need to change that. We need to take
-  advantage of the uniqueness of each individual mods' own traits"). The core (`src/PhobosFramework`, `mods/PhobosFramework`'s
-  root folders) is loaded for every player of every mod of ours, so everything in it is paid for by the player who wanted one
-  small mod. **This replaces the rule of 8 November 2026** ("Generic functions go to the Framework core ... When in doubt, put
-  it in the core"), under which the core grew from 90 rule files to 409 in five weeks.
-  - **New code starts in the mod it is for**: its rules in that mod's own `Rules/`, its comps, components, patches, windows
-    and Defs in that mod's own folders. "It could be generic" is not a reason for the core.
-  - **It moves to the core when a second mod of ours uses it, in the change that adds that second use**, and not before. A mod
-    that needs the other is not a second user: what only D'thorga Industry and Signals and Society use is Signals and
-    Society's, and what only D'thorga Farming and the vehicle part use is the vehicle part's.
-  - **What every player pays for needs a reason of its own**: a game, world or map component (the game makes one for every
-    game, world or map), a start-up class, or a Harmony patch new to the core is listed under `shared` in
-    `config/framework-homes.json`, saying why every mod needs it and what it costs when unused.
-  - **When in doubt, put it in the mod.** Moving a class up later is cheap: a save finds a class by its full name in any
-    assembly (`GenTypes.GetTypeInAnyAssembly`), so keep its namespace and name and no save needs converting.
+- **A mod's own code lives in that mod; the Framework's core takes only what two of our mods use today**: the shared rule,
+  `external/phobos-modkit/rules/libraries.md` (owner, 28 Dec 2026, for this repository; moved there the same day on the owner's
+  card, "Yes, every repository"). **Read it before writing a mod's code.** What is RimWorld's own:
+  - **The shared library here is the Framework's core** (`src/PhobosFramework`, `mods/PhobosFramework`'s root folders). The rule
+    **replaces the one of 8 November 2026** ("Generic functions go to the Framework core ... When in doubt, put it in the core").
+  - **Where a mod's code goes**: its rules in that mod's own `Rules/`, its comps, components, patches, windows and Defs in that
+    mod's own folders.
+  - **Mods that need another, here**: what only D'thorga Industry and Signals and Society use is Signals and Society's, and what
+    only D'thorga Farming and the vehicle part use is the vehicle part's.
+  - **What every player pays for, here**: a game, world or map component (the game makes one for every game, world or map), a
+    start-up class, or a Harmony patch new to the core is listed under `shared` in `config/framework-homes.json`, saying why
+    every mod needs it and what it costs when unused.
+  - **What a move must keep**: a class's namespace and name. A save finds a class by its full name in any assembly
+    (`GenTypes.GetTypeInAnyAssembly`), so no save then needs converting.
   - **`python scripts/framework-homes.py` answers who uses what** (`list`, `folder NAME`, `rules`), and its `check` is the
     gate's "framework homes" step: it refuses a file new to the core that one mod alone uses, or that sits in a folder
     bound for another mod. Each folder's home is in `config/framework-homes.json`; the plan for moving the code that is

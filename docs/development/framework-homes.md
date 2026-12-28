@@ -10,8 +10,8 @@ towns' initiative kit into Signals and Society (Framework 0.950.0, Signals and S
 The other moves are the rest of `fh-s2`, `fh-s3` and `fh-s5`, and `fh-s6` to `fh-s8` in `config/designs/fh.json`. **The owner
 answered all six cards on 28 Dec 2026** ("The owner's choices", below): the buildings the core carries follow their code, the
 shared world code and process plants each become a part of the Framework, the kits promised to other authors stay, and the
-vehicle part is sorted in its own round. One card is still to act on: `fh-shared-rule`, whose rule is written in phobos-modkit
-first. The figures below are from before any move.
+vehicle part is sorted in its own round, and **the rule is now a shared rule for every game** (card `fh-shared-rule`;
+phobos-modkit 1.350.0, `external/phobos-modkit/rules/libraries.md`). The figures below are from before any move.
 
 The owner, 28 Dec 2026: "The Framework mod has become the dumping ground for all new code in general and we need to change that.
 We need to take advantage of the uniqueness of each individual mods' own traits and hone in on that when it comes to the code
@@ -67,8 +67,10 @@ use it; the core never names it.
 
 ## The rule, and what holds it
 
-The rule is in [`src/AGENTS.md`](../../src/AGENTS.md), "A mod's own code lives in that mod". It **replaces the owner's rule of
-8 Nov 2026** ("Generic functions go to the Framework core ... When in doubt, put it in the core"), on the owner's words above.
+The rule is the shared one, `external/phobos-modkit/rules/libraries.md` (moved there on 28 Dec 2026, phobos-modkit 1.350.0, on the
+owner's card `fh-shared-rule`); what is RimWorld's own is in [`src/AGENTS.md`](../../src/AGENTS.md), "A mod's own code lives in
+that mod". It **replaces the owner's rule of 8 Nov 2026** ("Generic functions go to the Framework core ... When in doubt, put it
+in the core"), on the owner's words above.
 
 - `config/framework-homes.json` gives each of the core's folders (65 on 28 Dec 2026) a home and a reason, and lists every file the core held on
   28 Dec 2026 (the baseline, which only shrinks). **Every home is an agent default [A]**, for the owner to revise.
@@ -174,8 +176,8 @@ Before it: `python scripts/framework-homes.py folder Tapes`, and the lessons und
 
 ## The owner's choices
 
-**All six were answered on 28 Dec 2026**, each as the agent leaned. Five are recorded here, in the list and in the homes
-table, and their cards are gone from `config/decisions.json`; `fh-shared-rule` stays there until its rule is in phobos-modkit.
+**All six were answered on 28 Dec 2026**, each as the agent leaned. They are recorded here, in the list and in the homes
+table, and their cards are gone from `config/decisions.json`.
 
 | Card | The owner's answer |
 | --- | --- |
@@ -183,7 +185,7 @@ table, and their cards are gone from `config/decisions.json`; `fh-shared-rule` s
 | `fh-kits` | **Stay in the Framework**: the satellite kit and Correspondence, so another author can build on them with the Framework alone |
 | `fh-plants` | **A part of the Framework**, loaded only while D'thorga Chemistry or another mod that uses plants is active (`fh-s7`) |
 | `fh-vehicle-part` | **Stay, and sort them in their own round**: after the core, what only our own vehicles use moves to D'thorga Vehicles, Farming or Submarines (`fh-s8`) |
-| `fh-shared-rule` | **Yes, every repository**: the rule goes into phobos-modkit's rules. To act on |
+| `fh-shared-rule` | **Yes, every repository**: the rule is phobos-modkit's `rules/libraries.md` (kit 1.350.0), read before writing a mod's code, and `src/AGENTS.md` keeps only what is RimWorld's own |
 | `fh-core-buildings` | **Each follows its code**: the generator halls, the stores trunk and the fuel feeder go with the rooms code into the vehicle part (`fh-s2.2`); the line transformer goes with the power lines into Signals and Society (`fh-s3.3`) |
 
 The questions as they were asked:
@@ -194,7 +196,7 @@ The questions as they were asked:
 | `fh-kits` | Kits only Signals and Society uses but other authors are promised (the satellite kit, people who write to each other): stay in the core (lean), or go to Signals and Society |
 | `fh-plants` | Process plants: a part loaded with its users (lean), the core as now, or a first assembly for D'thorga Chemistry |
 | `fh-vehicle-part` | The vehicle part: stays in the Framework's download and is sorted in its own round (lean), or moves into D'thorga Vehicles |
-| `fh-shared-rule` | Whether "a library takes only what two mods use" becomes a shared rule for every game |
+| `fh-shared-rule` | Whether "a library takes only what two mods use" becomes a shared rule for every game: yes, every repository (lean), or RimWorld only for now |
 | `fh-core-buildings` | The buildings the core itself puts on every player's build menu (two generator halls, a stores trunk, a fuel feeder, a line transformer): each follows its code into the vehicle part or Signals and Society (lean), they stay for every player, or they become a part loaded with the bigger mods |
 
 ## What changes in other designs
@@ -225,7 +227,8 @@ The questions as they were asked:
 - **Other sessions.** The check reads what is staged, so one session's unfinished files never fail another's commit. A session
   mid-work on a new core file meets the refusal at its next commit, with the mod named and the way out.
 - **Other games.** The rule and the table are game-free; the reading is of C# and RimWorld's XML. Project Zomboid's PhobosLib
-  has the same risk and would need its own reader of who uses a file (card `fh-shared-rule`).
+  and Ostranauts' Framework have the same risk, and each needs its own reader of who uses a file, written when that game is
+  next worked on. The shared rule says so, and that the table and the refusals move to the kit with the second game's reader.
 - **The game changing.** The lookup by full name is the game's own and has been since before 1.6; `scripts/check-targets.py`
   does not watch it, and the test row above would show its loss at once.
 - **Slipping back.** The gate's step is what holds it. `list` ends with each home's totals: the core's line count should only
