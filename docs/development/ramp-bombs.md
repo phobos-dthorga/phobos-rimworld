@@ -1,6 +1,6 @@
 # Bombs from the ramp: the C-27J Spartan as a bomber (29 Dec 2026)
 
-**Status (29 Dec 2026):** designed, rows RB1 to RB34; the owner's go is for every slice in order. **`rb-s1` to `rb-s3` are built** (Framework 0.961.0 to 0.963.0, D'thorga Vehicles 0.185.0; [as built](#as-built)): she carries all three bombs. Its slices are in `config/designs/rb.json`. It takes over the C-27J's half of
+**Status (29 Dec 2026):** designed, rows RB1 to RB34; the owner's go is for every slice in order. **`rb-s1`, `rb-s2`, `rb-s3` and `rb-s5` are built** (Framework 0.961.0 to 0.964.0, D'thorga Vehicles 0.186.0; [as built](#as-built)): she carries all three bombs, and fuel drums. `rb-s4` waits for the F-35B's Mk 82. Its slices are in `config/designs/rb.json`. It takes over the C-27J's half of
 [attack runs](aircraft-attack-runs.md) row AR46 (fire bombs and cluster bombs from her ramp) and adds very large bombs, rows of ordinary ones, and pallets of fuel drums.
 
 **How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[P]** a primary source; **[S]** another named
@@ -142,7 +142,7 @@ She weighs 17,000 kg empty and may leave at 32,500, which leaves 15,500 for bomb
 
 - **RB31. Racks** (slice `rb-s4`): rows of up to 28 Mk 82s [S for the number, from the An-12's 28 to 36; her payload would allow more], up to 12 fire bombs or 12 cluster bombs [A]. They go out one after another, so the row is long. They fly the kinds already built,
   AR21 to AR23. The Mk 82 is the F-35B's own item, never a second one. Duds keep their setting, off.
-- **RB32. Pallets of fuel drums** (slice `rb-s5`): up to 16 pallets of four drums [S for the 64], filled with plain chemfuel, lit by a flare on each pallet [A]. They fall wide of the mark by a fixed
+- **RB32. Pallets of fuel drums** (slice `rb-s5`): up to 12 pallets of four drums (C-130s took 16 [S]; at 750 kg each, twelve is what she lifts), filled with plain chemfuel, lit by a flare on each pallet [A]. They fall wide of the mark by a fixed
   pattern, burst on the ground and burn in patches. Rain, snow and wet ground shrink the patches, and the preview shows it, as for fire bombs. **The early, cheap one**: it needs no research beyond hers.
 
 ## Later (sketch `rb-s6`)
@@ -184,7 +184,7 @@ in the first two zones. **Not measured.** To be measured with one BLU-82 on a wo
 | All | One sound of its own for a very large burst, near and far; the game's largest stands in until then |
 
 **All seven paid pictures are made** (29 Dec 2026; request `assets/phobos-vehicles/requests/ramp-bombs-paid.json`; two sheets, two tries of each, US$0.18 of the US$2). In use for now, picked by the agent
-until the owner picks: the M121, try 1; the BLU-82, try 1; the MOAB, try 2, as the first has white holes in its fins; the case, try 2.
+until the owner picks: the M121, try 1; the BLU-82, try 1; the MOAB, try 2, as the first has white holes in its fins; the case, try 2; the pallet of drums, try 2.
 
 ## Build slices
 
@@ -253,6 +253,17 @@ In `config/designs/rb.json`. The owner's go of 29 Dec 2026 covers every firm one
 - **The munitions tag's traders are in the Framework now**, moved from the F-35B's waiting folder.
 - **What Combat Extended changes** is the filling alone, by one patch file.
 - **To see it**: test rows 3329 to 3334.
+
+**`rb-s5`** (Framework 0.964.0 and D'thorga Vehicles 0.186.0, 29 Dec 2026), before `rb-s4`, which still waits for the F-35B's Mk 82. The agent's choices, for the owner to revise:
+
+- **Twelve pallets, not sixteen**: four drums of fuel and their pallet weigh 750 kg, and sixteen would be 12 tonnes, beyond what she lifts.
+- **A pallet costs 40 steel and 75 chemfuel**, far short of its weight, as a mortar shell's cost is. Twelve are 900 chemfuel, under half of a BLU-82's filling, and burn some 340 cells on dry ground.
+- **A run kind of its own on the fire bomb's rule**: a round patch 6 cells across for each, not a strip that runs forward.
+- **They always land wide**: up to 3 cells from the mark, by the same fixed pattern the dark uses, and 6 in the dark with no night sight. The preview rings it and counts our people inside.
+- **A fire or a hit on them aboard** counts a twentieth of their weight as explosive: fuel burns, it does not shatter.
+- **The cradle no longer needs the bombs' research**, so the drums need nothing beyond the aircraft's own, as RB32 says.
+- **Nobody sells them**: any town sells the chemfuel and the steel.
+- **To see it**: test rows 3335 and 3336.
 
 ## What a next game would need
 

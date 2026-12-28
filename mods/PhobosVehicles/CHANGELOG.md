@@ -4,6 +4,24 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.186.0] - 2026-12-29 - Draft
+
+Slice rb-s5 of bombs from the C-27J's ramp (docs/development/ramp-bombs.md, RB32; the owner's go of 29 Dec 2026, "Build everything in order"). Needs D'thorga Framework 0.964.0. The figures and texts are
+agent-authored. The pallet's picture is AI-generated, chosen by the agent for now, with the owner's own pick awaited. No setting is added, removed or given a new default.
+
+### Added
+
+- **The C-27J Spartan drops pallets of fuel drums** that burn a wide place cheaply. Up to twelve fit her bomb cradle's rollers. Make each at a machining table from 40 steel and 75 chemfuel. They land wide of their marks, and rain
+  makes their fires smaller. In store they burn as chemfuel does.
+
+### Changed
+
+- **The bomb cradle no longer needs very large bombs researched.** Only the bombs do, so drums can be dropped as soon as you have the aircraft.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.185.0] - 2026-12-29 - Draft
 
 Slice rb-s3 of bombs from the C-27J's ramp (docs/development/ramp-bombs.md, RB23 to RB30; the owner's go of 29 Dec 2026, "Build everything in order"). Needs D'thorga Framework 0.963.0. The three bombs,

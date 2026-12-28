@@ -6,7 +6,7 @@ an unexploded bomblet lies as.
 
 Why by script (agent's choice, 23 Dec 2026, for the owner to revise; docs/development/aircraft-attack-runs.md, slice ar-s1): buttons only,
 drawn the same way as the quiet switch's and the systems schematic's, with no graphics card, the same files every time. Shapes come from
-icon_shapes.py. The six kinds of slice ar-s2 were added on 28 Dec 2026, each showing the weapon itself, so they are told apart at a glance; the one that points an aircraft coming down, the same day; the heavy bomb on 29 Dec 2026.
+icon_shapes.py. The six kinds of slice ar-s2 were added on 28 Dec 2026, each showing the weapon itself, so they are told apart at a glance; the one that points an aircraft coming down, the same day; the heavy bomb and the fuel drums on 29 Dec 2026.
 The unexploded bomblet is a stand-in: it lies in the world, where the final picture is the owner's to pick.
 """
 from __future__ import annotations
@@ -57,6 +57,7 @@ WHAT = {
     'RunSeeker': "an attack run's button for missiles that follow a radar (AR25), a missile flying at a dish that is transmitting",
     'RunHeavy': "an attack run's button for a heavy bomb (RB14 of docs/development/ramp-bombs.md), one great bomb falling nose down beneath its small "
                 "parachute",
+    'RunDrums': "an attack run's button for pallets of fuel drums (RB32 of docs/development/ramp-bombs.md), two drums on a pallet over a front of flame",
     'PointDown': "the Put down over here button of an aircraft that is coming down (AR37), its nose lowered toward the ground and its way there",
     'UnexplodedBomblet': "a bomblet from a cluster bomb that did not go off (AR23), a small round bomb with its tail ribbon, half dug into the "
                          "earth",
@@ -64,7 +65,7 @@ WHAT = {
 
 # The day each was drawn where it was not the first, 23 Dec 2026; the size where it is not a button's; and those that only stand in.
 WHEN = {name: '28 Dec 2026' for name in ('RunRockets', 'RunBombs', 'RunFire', 'RunCluster', 'RunGuided', 'RunSeeker', 'PointDown', 'UnexplodedBomblet')}
-WHEN['RunHeavy'] = WHEN['BombCradle'] = '29 Dec 2026'
+WHEN['RunHeavy'] = WHEN['BombCradle'] = WHEN['RunDrums'] = '29 Dec 2026'
 # Those that are another mod's, and ship with --only: the C-27J's fit in D'thorga Vehicles.
 ELSEWHERE = {'BombCradle'}
 SIZES = {'UnexplodedBomblet': 64}
@@ -233,6 +234,18 @@ def run_heavy():
     return big
 
 
+def run_drums():
+    big, d = shapes.canvas()
+    flames(d, (10, 74, 118, 118), [0.6, 0.9, 1.0, 0.85, 0.6])
+    # The pallet, and two drums on it with their hoops.
+    shapes.pipe(d, [(18, 72), (110, 72)], EARTH, width=10)
+    for left in (24, 68):
+        shapes.block(d, (left, 14, left + 36, 64), STRIKE)
+        for y in (30, 48):
+            shapes.pipe(d, [(left + 3, y), (left + 33, y)], STEEL, width=3)
+    return big
+
+
 def bomb_cradle():
     big, d = shapes.canvas()
     s = shapes.SCALE
@@ -274,6 +287,7 @@ def unexploded_bomblet():
 
 ICONS = {'GunLine': gun_line, 'BreakOff': break_off, 'RunSettings': run_settings, 'RunLines': run_lines, 'RunRockets': run_rockets,
          'RunBombs': run_bombs, 'RunFire': run_fire, 'RunCluster': run_cluster, 'RunGuided': run_guided, 'RunSeeker': run_seeker, 'RunHeavy': run_heavy,
+         'RunDrums': run_drums,
          'BombCradle': bomb_cradle, 'PointDown': point_down, 'UnexplodedBomblet': unexploded_bomblet}
 
 

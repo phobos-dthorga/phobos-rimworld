@@ -90,6 +90,9 @@ public class PhobosAttackRunKindDef : Def
     /// how far from its mark a thing let go may come down (AR48). 0: the dark makes no difference. A guided one is guided, and strays only where it
     /// falls for want of a signal.</summary>
     public float darkWideCells;
+    /// <summary>How far from its mark each may come down in any light, cells: a load pushed out of a hold is not aimed as a bomb is (Framework 0.964.0; RB32 of
+    /// docs/development/ramp-bombs.md). The dark comes on top.</summary>
+    public float wideCells;
 
     /// <summary>A heavy bomb's fall (RB15, RB17): how long it takes in reality, seconds, and the share of the wind's speed so heavy a thing takes on. On
     /// the map it takes half the time, as our parachute loads do.</summary>
@@ -129,6 +132,7 @@ public class PhobosAttackRunKindDef : Def
         if (heightMetres <= 0f) yield return "heightMetres is above 0";
         if (leavesLabel.NullOrEmpty()) yield return "leavesLabel says where the weapon leaves (guns open)";
         if (darkWideCells is < 0f or > 20f) yield return "darkWideCells is from 0 to 20 cells";
+        if (wideCells is < 0f or > 20f || (wideCells > 0f && shape is RunShape.GunLine or RunShape.Heavy)) yield return "wideCells is from 0 to 20 cells, for things let go; a gun and a heavy bomb have none";
         if (unitsLabel.NullOrEmpty() || goneLabel.NullOrEmpty()) yield return "unitsLabel and goneLabel name what it fires and one that is gone (rounds, fired)";
         if (shape != RunShape.GunLine)
         {

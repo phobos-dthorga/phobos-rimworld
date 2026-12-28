@@ -77,8 +77,8 @@ public partial class CompPhobosFlight : IPhobosRunStores
         for (int i = 0; i < testStores.Count; i++)
         {
             if (testStores[i].store != store) continue;
-            // A heavy bomb goes out over the ramp, on her middle line.
-            bool ramp = PhobosStoreExtension.Of(store) is { kind.shape: RunShape.Heavy };
+            // A heavy bomb, and a load that is pushed out unaimed, go out over the ramp, on her middle line.
+            bool ramp = PhobosStoreExtension.Of(store) is { kind: { } kind } && (kind.shape == RunShape.Heavy || kind.wideCells > 0f);
             double along = ramp ? -RampBehind : 0, side = ramp ? 0 : aside;
             into.Add(new RunStation(LeftStation, -side, along, testStores[i].left));
             into.Add(new RunStation(RightStation, side, along, testStores[i].right));

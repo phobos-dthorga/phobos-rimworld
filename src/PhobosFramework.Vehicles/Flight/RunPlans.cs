@@ -72,6 +72,8 @@ public sealed class RunPlan
     public readonly float StripShare;
     /// <summary>How far from its mark each may land, cells, in the dark it was planned in with no night sight working; 0 otherwise (AR48).</summary>
     public readonly float Wide;
+    /// <summary>Whether the dark makes any of that; else all of it is the kind's own.</summary>
+    public bool ByDark => Wide > Kind.wideCells + 0.01f;
 
     public RunPlan(PhobosAttackRunKindDef kind, GunLinePlan gun, List<PlannedDrop> drops, bool falls, bool duds, float stripShare, float wide) =>
         (Kind, Gun, Drops, Falls, Duds, StripShare, Wide) = (kind, gun with { Wide = wide }, drops, falls, duds, stripShare, wide);
@@ -177,7 +179,7 @@ public sealed class RunPlan
             for (int i = 0; i < stick.Count; i++) drops.Add(new PlannedDrop(stick[i], order[i].Station));
         }
         return new RunPlan(kind, default, drops, falls, kind.shape == RunShape.Bomblets && VehicleSystemsMod.Settings.clusterDuds, WeatherShare(map, kind),
-            kind.Targeted && !falls ? 0f : DarkWide(flight, kind));
+            kind.Targeted && !falls ? 0f : kind.wideCells + DarkWide(flight, kind));
     }
 
     /// <summary>

@@ -29,6 +29,15 @@
     <markLetter>L</markLetter>
   </Phobos.VehicleSystems.PhobosStoreClassDef>
 
+  <!-- Loads pushed over a ramp on pallets (Framework 0.964.0; RB32). -->
+  <Phobos.VehicleSystems.PhobosStoreClassDef>
+    <defName>PhobosStoreClass_PalletLoad</defName>
+    <label>pallet load</label>
+    <description>A load on a pallet that is pushed out over a cargo ramp.</description>
+    <color>(0.92, 0.66, 0.30)</color>
+    <markLetter>D</markLetter>
+  </Phobos.VehicleSystems.PhobosStoreClassDef>
+
   <Phobos.VehicleSystems.PhobosStoreClassDef>
     <defName>PhobosStoreClass_GuidedBomb</defName>
     <label>guided bomb</label>

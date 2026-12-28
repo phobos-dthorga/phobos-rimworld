@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.964.0] - 2026-12-29 - Draft
+
+Slice rb-s5 of bombs from the C-27J's ramp (docs/development/ramp-bombs.md, RB32; the owner's go of 29 Dec 2026, "Build everything in order"), with D'thorga Vehicles 0.186.0, which has the pallets.
+The figures and texts are the agent's, for the owner to revise. No setting is added, removed or given a new default. The button's picture is drawn by script.
+
+### Added
+
+- **A fuel drum run: pallets of fuel pushed over a cargo ramp, one after another.** Each bursts on the ground and burns in a round patch. They are not aimed as bombs are, so the label says how far from their marks they may land.
+
+### For modders
+
+- wideCells on an attack run kind is how far from its mark a thing lands in any light; darkWideCells comes on top. The kind PhobosAttackRun_Drums and the class PhobosStoreClass_PalletLoad ship.
+- burstShare on PhobosCarriedStoreExtension is the share of a store's weight that counts as explosive in a hit or a fire: 1 by default, less for a load that only burns.
+
+### Save compatibility
+
+- Safe to add mid-game. Nothing new is saved.
+
 ## [0.963.0] - 2026-12-29 - Draft
 
 Slice rb-s3 of bombs from the C-27J's ramp (docs/development/ramp-bombs.md, RB23 to RB30; the owner's go of 29 Dec 2026, "Build everything in order"), with D'thorga Vehicles 0.185.0, which has the

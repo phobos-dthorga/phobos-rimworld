@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Pallets of fuel drums the C-27J pushes over her ramp (D'thorga Vehicles 0.186.0, slice rb-s5; docs/development/ramp-bombs.md, RB32), after the pallets of
+       four 55 US gallon drums C-130s dropped in April 1968. 750 kg: four drums of 208 litres at 0.8 kg a litre, 18 kg of steel each, and the pallet [worked
+       out]. What it is made of is authored and far short of that weight, as a mortar shell's is. The early, cheap load: no research beyond hers. Lying in
+       store it burns as chemfuel does. Its name is saved in the game: never rename it. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosRampLoad_DrumPallet</defName>
+    <label>pallet of fuel drums</label>
+    <description>Four steel drums of chemfuel strapped to a pallet, with a flare to light them. Pushed out over an aircraft's cargo ramp, it bursts on the ground and burns in a wide patch. It is not aimed like a bomb, and rain puts its fire out. Keep it away from fire.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <tickerType>Normal</tickerType>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Phobos/Vehicles/RampStores/DrumPallet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6, 1.6)</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <drawGUIOverlay>false</drawGUIOverlay>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Mass>750</Mass>
+      <Flammability>1.5</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+      <WorkToMake>900</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>40</Steel>
+      <Chemfuel>75</Chemfuel>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>PhobosResearch_C27J</researchPrerequisite>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+    </recipeMaker>
+    <comps>
+      <!-- As a pile of 75 chemfuel does in the game. -->
+      <li Class="CompProperties_Explosive">
+        <explosiveRadius>3.9</explosiveRadius>
+        <explosiveDamageType>Flame</explosiveDamageType>
+        <startWickOnDamageTaken>
+          <li>Flame</li>
+        </startWickOnDamageTaken>
+        <startWickHitPointsPercent>0.333</startWickHitPointsPercent>
+        <preExplosionSpawnThingDef>Filth_Fuel</preExplosionSpawnThingDef>
+        <preExplosionSpawnChance>1</preExplosionSpawnChance>
+        <wickTicks>70~150</wickTicks>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosCarriedStoreExtension">
+        <storeClass>PhobosStoreClass_PalletLoad</storeClass>
+        <plainly>four drums of fuel, burns a wide patch</plainly>
+        <perStation>12</perStation>
+        <burstShare>0.05</burstShare>
+      </li>
+      <li Class="Phobos.VehicleSystems.PhobosStoreExtension">
+        <kind>PhobosAttackRun_Drums</kind>
+        <damage>Flame</damage>
+        <damageAmount>10</damageAmount>
+        <blastRadius>1.9</blastRadius>
+        <stripCells>6</stripCells>
+        <stripWidth>6</stripWidth>
+        <stripShortCells>3</stripShortCells>
+        <frontCellsPerSecond>6</frontCellsPerSecond>
+        <fireSize>0.6</fireSize>
+        <drawLength>1.6</drawLength>
+        <drawWidth>1.6</drawWidth>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

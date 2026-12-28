@@ -124,7 +124,9 @@
       ],
       "rows": [
         "RB32"
-      ]
+      ],
+      "tests": ["3335", "3336"],
+      "built": [{"mod": "PhobosFramework", "version": "0.964.0"}, {"mod": "PhobosVehicles", "version": "0.186.0"}]
     },
     {
       "id": "rb-s6",

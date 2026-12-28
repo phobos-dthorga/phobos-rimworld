@@ -164,7 +164,7 @@ public sealed class PlacedAttackRun : PlacedPass
         double onLine = Flight.ShareOnLine(kind);
         if (!kind.Targeted && onLine < 0.995) text.AppendLine("PhobosAttackRun_PlacerOffLine".Translate(((float)(1 - onLine)).ToStringPercent().Named("SHARE")).Resolve());
         if (now.Plan.Wide > 0f)
-            text.AppendLine((now.Plan.Stores ? "PhobosAttackRun_PlacerDarkStores" : "PhobosAttackRun_PlacerDark").Translate(now.Plan.Wide.ToString("0.#").Named("CELLS"), units).Resolve());
+            text.AppendLine((!now.Plan.Stores ? "PhobosAttackRun_PlacerDark" : now.Plan.ByDark ? "PhobosAttackRun_PlacerDarkStores" : "PhobosAttackRun_PlacerWideStores").Translate(now.Plan.Wide.ToString("0.#").Named("CELLS"), units).Resolve());
         if (kind.shape == RunShape.Fire && now.Plan.StripShare < 0.995f)
             text.AppendLine("PhobosAttackRun_PlacerWeather".Translate(now.Plan.StripShare.ToStringPercent().Named("SHARE")).Resolve());
         if (!now.Path.Inside(Flight.RunBounds())) text.AppendLine("PhobosAttackRun_PlacerEdge".Translate().Resolve());

@@ -286,7 +286,7 @@
   <ResearchProjectDef ParentName="PhobosResearchTruckBase">
     <defName>PhobosResearch_LargeBombs</defName>
     <label>very large bombs</label>
-    <description>Bombs of five to ten tonnes, cast as empty cases, filled in an aircraft's hold and slid down its ramp under a parachute. Unlocks the C-27J Spartan's bomb cradle, and the M121, BLU-82 and MOAB bombs.</description>
+    <description>Bombs of five to ten tonnes, cast as empty cases, filled in an aircraft's hold and slid down its ramp under a parachute. Unlocks the M121, BLU-82 and MOAB bombs, for the C-27J Spartan's bomb cradle.</description>
     <baseCost>3500</baseCost>
     <researchViewX>4</researchViewX>
     <researchViewY>5.93</researchViewY>

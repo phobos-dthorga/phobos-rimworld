@@ -74,6 +74,30 @@
     </modExtensions>
   </ThingDef>
 
+  <!-- Fuel drums pushed over a ramp: a round patch each, up to 3 cells from its mark (Framework 0.964.0; docs/development/ramp-bombs.md, RB32). -->
+  <ThingDef ParentName="PhobosTestStoreBase">
+    <defName>PhobosTestStore_FuelDrums</defName>
+    <label>test fuel drums</label>
+    <graphicData>
+      <texPath>Things/Item/Resource/Chemfuel</texPath>
+    </graphicData>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosStoreExtension">
+        <kind>PhobosAttackRun_Drums</kind>
+        <damage>Flame</damage>
+        <damageAmount>10</damageAmount>
+        <blastRadius>1.9</blastRadius>
+        <stripCells>6</stripCells>
+        <stripWidth>6</stripWidth>
+        <stripShortCells>3</stripShortCells>
+        <frontCellsPerSecond>6</frontCellsPerSecond>
+        <fireSize>0.6</fireSize>
+        <drawLength>1.6</drawLength>
+        <drawWidth>1.6</drawWidth>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
   <!-- Forty bomblets over an oval 18 cells long and 10 wide, one in five heard. One in twenty fails, where the player lets them (off by default). -->
   <ThingDef ParentName="PhobosTestStoreBase">
     <defName>PhobosTestStore_ClusterBomb</defName>

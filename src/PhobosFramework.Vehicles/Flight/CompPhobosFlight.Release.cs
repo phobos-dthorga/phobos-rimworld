@@ -77,7 +77,7 @@ public partial class CompPhobosFlight
         FlightPose left = ReleaseLanding.Point(Pose, station.Along, station.Aside);
         float height = Mathf.Max(1f, climb * Props.flightHeightMetres);
         int now = Find.TickManager.TicksGame;
-        // In the dark with no night sight it strays by where the crew have weaved to as it leaves (AR48).
+        // In the dark with no night sight, or let go unaimed, it strays by where the crew have weaved to as it leaves (AR48).
         (double Along, double Aside) strayed = DarkAimRule.Strays(index, plan.Wide, (now + v.thingIDNumber) / (double)TicksPerSecond);
         StoreLanding landing = ReleaseLanding.Where(map, r.Line, plan, index, RunPlan.HeightMetres(this, kind), RunSpeed(kind), r.Aims, strayed);
         FlightPose to = landing.At;
@@ -97,7 +97,7 @@ public partial class CompPhobosFlight
         if (at.InBounds(map)) figures.releaseSound?.PlayOneShot(new TargetInfo(at, map));
         // One that falls for want of the navigation signal is noted apart from those that are guided.
         string seen = plan.Falls ? "Unguided" : kind.shape.ToString();
-        if (plan.Wide > 0f && Seen.Wants("aircraft.run-dark-wide", v, seen))
+        if (plan.ByDark && Seen.Wants("aircraft.run-dark-wide", v, seen))
         {
             Seen.Note("aircraft.run-dark-wide", v, weapon.Label, seen, new List<KeyValuePair<string, double>>
             {
@@ -109,6 +109,7 @@ public partial class CompPhobosFlight
             Seen.Note("aircraft.run-released", v, weapon.Label, seen, new List<KeyValuePair<string, double>>
             {
                 new("degreesOff", Math.Abs(FlightPathRule.Turn(heading, r.lineHeading))), new("cellsAhead", cells), new("seconds", seconds), new("metresUp", height),
+                new("strayed", Math.Sqrt(strayed.Along * strayed.Along + strayed.Aside * strayed.Aside)),
             });
         }
     }

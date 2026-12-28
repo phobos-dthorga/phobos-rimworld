@@ -1945,8 +1945,8 @@ To give your own forward gun a run, add the extension to its `Vehicles.VehicleTu
 
 ### Bombs, rockets and missiles
 
-Eight kinds ship: `PhobosAttackRun_GunLine`, `_Rockets`, `_Bombs`, `_Incendiary`, `_Cluster`, `_Guided`, `_Seeker` and `_Heavy`. **The C-27J
-carries the last; no aircraft of ours carries the six between yet**. The dev action **Aircraft: fit a test load...** hangs one of each on any aircraft, from the Defs in `AttackRuns_Stores.xml`.
+Nine kinds ship: `PhobosAttackRun_GunLine`, `_Rockets`, `_Bombs`, `_Incendiary`, `_Drums`, `_Cluster`, `_Guided`, `_Seeker` and `_Heavy`. **The C-27J
+carries drums and the heavy bomb; no aircraft of ours carries the others yet**. The dev action **Aircraft: fit a test load...** hangs one of each on any aircraft, from the Defs in `AttackRuns_Stores.xml`.
 Something an aircraft lets go of names its kind on its own ThingDef:
 
 ```xml
@@ -1978,6 +1978,7 @@ Something an aircraft lets go of names its kind on its own ThingDef:
 | `gapCells`, `leastGapCells`, `mostGapCells` | The gap along the line, and how far the player's drag may close or open it (4, 2, 16). |
 | `storesAPass`, `salvoes` | The most a pass lets go (24), and the choices offered: `One`, `Pair`, `Half`, `All`. |
 | `maxTargets`, `noseDegrees`, `secondsBetween` | For guided kinds: targets a run takes (1), how far off the nose one may lie (60) and the time between two leaving (1.5). |
+| `wideCells` | How far from its mark each may land in any light, cells (0); `darkWideCells` comes on top. |
 | `realFallSeconds`, `windTaken` | For `Heavy`: how long it falls in reality (26; the map takes half), and the share of the wind's speed it takes on (0.5). |
 | `unitsLabel`, `goneLabel` | The words for what it fires and for one that has gone (`rounds`, `fired`). |
 
@@ -2072,11 +2073,12 @@ A store's own Def has this extension, and `PhobosStoreExtension` too when a run 
 
 | Field of `PhobosCarriedStoreExtension` | What it does (default) |
 | --- | --- |
-| `storeClass` | Its class. **Required.** Ten ship: `PhobosStoreClass_GunPod`, `_Bomb`, `_GuidedBomb`, `_Incendiary`, `_ClusterBomb`, `_RocketPod`, `_AirToAir`, `_AntiRadar`, `_Pod` and `_LargeBomb`. |
+| `storeClass` | Its class. **Required.** Eleven ship: `PhobosStoreClass_GunPod`, `_Bomb`, `_GuidedBomb`, `_Incendiary`, `_ClusterBomb`, `_RocketPod`, `_AirToAir`, `_AntiRadar`, `_Pod`, `_LargeBomb` and `_PalletLoad`. |
 | `plainly` | What it is, in a few plain words, shown under its name. |
 | `perStation` | How many go on one station's rack (1). |
 | `outsideSquareMetres`, `outsideLoss` | Each one's radar cross-section in the open (0.1), and the share of the aircraft's reach it costs there (0.03). |
 | `outsideOnly`, `bursts` | Too big for any bay (false), and whether a hit or a fire can set it off (true). |
+| `burstShare` | The share of its weight that counts as explosive then (1); less for a load that only burns. |
 
 - **A pod with a gun in it** (Framework 0.930.0) has a comp too, `Phobos.VehicleSystems.CompProperties_PhobosGunPod`, whose `gun` names a `VehicleTurretDef` that no vehicle
   lists. That Def gives its `projectile`, `shotSound`, first fire mode, `magazineCapacity`, `ammunition` and `chargePerAmmoCount`, and names a gun line's run kind with

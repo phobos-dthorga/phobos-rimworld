@@ -62,6 +62,11 @@ public class PhobosCarriedStoreExtension : DefModExtension
     public bool outsideOnly;
     /// <summary>Whether it bursts where a hit or a fire sets it off (JW16). A pod does not, and neither does a nuclear bomb.</summary>
     public bool bursts = true;
+    /// <summary>The share of its weight that counts as explosive when it does: 1 for a bomb, far less for a load that only burns (Framework 0.964.0).</summary>
+    public float burstShare = 1f;
+
+    /// <summary>The kilograms of explosive one of these is to a hit or a fire; 0 for one that never bursts.</summary>
+    public static float Explosive(Thing? thing) => thing != null && Of(thing.def) is { bursts: true } figures ? StoreWeight.Now(thing) * figures.burstShare : 0f;
 
     public static PhobosCarriedStoreExtension? Of(ThingDef? def) => def?.GetModExtension<PhobosCarriedStoreExtension>();
 
@@ -71,6 +76,7 @@ public class PhobosCarriedStoreExtension : DefModExtension
         if (storeClass == null) yield return "PhobosCarriedStoreExtension names no class (storeClass)";
         if (perStation < 1) yield return "PhobosCarriedStoreExtension: perStation is at least 1";
         if (outsideSquareMetres < 0f || outsideLoss is < 0f or > 0.5f) yield return "PhobosCarriedStoreExtension: outsideSquareMetres is not below 0, and outsideLoss from 0 to 0.5";
+        if (burstShare is <= 0f or > 1f) yield return "PhobosCarriedStoreExtension: burstShare is above 0 and at most 1";
     }
 }
 

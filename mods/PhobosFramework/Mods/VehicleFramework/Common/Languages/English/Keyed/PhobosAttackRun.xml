@@ -90,6 +90,7 @@
   <PhobosAttackRun_PlacerWeather>Wet or snowy ground shortens the fire to {SHARE} of its dry length.</PhobosAttackRun_PlacerWeather>
   <PhobosAttackRun_PlacerDark>DARK, and no night sight works aboard: {UNITS} land up to {CELLS} cells to each side of the line.</PhobosAttackRun_PlacerDark>
   <PhobosAttackRun_PlacerDarkStores>DARK, and no night sight works aboard: {UNITS} may land up to {CELLS} cells from their marks (ringed).</PhobosAttackRun_PlacerDarkStores>
+  <PhobosAttackRun_PlacerWideStores>Pushed out of the hold, not aimed: {UNITS} may land up to {CELLS} cells from their marks (ringed).</PhobosAttackRun_PlacerWideStores>
   <PhobosAttackRun_PlacerTargets>{COUNT} of up to {MOST} targets marked.</PhobosAttackRun_PlacerTargets>
   <PhobosAttackRun_PlacerEdge>It joins the line from beyond the map's edge.</PhobosAttackRun_PlacerEdge>
   <PhobosAttackRun_PlacerTarget>Laid on {TARGET}: the line moves with it until the aircraft's last turn.</PhobosAttackRun_PlacerTarget>

@@ -1000,7 +1000,7 @@
     },
     "Phobos_C27J_UpgradeTree/BombCradle": {
       "depth": "full",
-      "note": "brings a station whose bomb is filled, fuzed, weighed, flown and burnt by its own model",
+      "note": "brings a station whose bomb is filled, fuzed, weighed, flown and burnt by its own model, and whose pallets of drums land and burn by theirs",
       "code": "src/PhobosFramework.Vehicles/Stores/CompPhobosStores.Bombs.cs"
     }
   }

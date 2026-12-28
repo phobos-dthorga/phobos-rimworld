@@ -143,6 +143,43 @@
     <fuelReserveSeconds>60</fuelReserveSeconds>
   </Phobos.VehicleSystems.PhobosAttackRunKindDef>
 
+  <!-- Fuel drums on pallets (Framework 0.964.0, slice rb-s5; docs/development/ramp-bombs.md, RB32): pushed out over a cargo ramp one after another, from 60 m or as
+       high as she flies. Each is a round patch of fire, not a strip that runs forward, and comes down up to 3 cells from its mark, as the real ones were
+       not aimed. -->
+  <Phobos.VehicleSystems.PhobosAttackRunKindDef>
+    <defName>PhobosAttackRun_Drums</defName>
+    <label>fuel drum run</label>
+    <description>The aircraft flies level and its loadmaster pushes pallets of fuel drums over the ramp, one after another. They burst on the ground, and a flare on each sets the fuel alight. They are not aimed as bombs are, so they land wide. Rain, snow and wet ground make each fire smaller.</description>
+    <shape>Fire</shape>
+    <iconPath>Phobos/VehicleSystems/Flight/RunDrums</iconPath>
+    <leavesLabel>pallets pushed out</leavesLabel>
+    <unitsLabel>pallets</unitsLabel>
+    <goneLabel>dropped</goneLabel>
+    <leadInCells>16</leadInCells>
+    <runOutCells>10</runOutCells>
+    <heightMetres>60</heightMetres>
+    <speedShare>0.8</speedShare>
+    <maxDegreesOff>4</maxDegreesOff>
+    <maxCellsAside>2</maxCellsAside>
+    <perRelease>1</perRelease>
+    <gapCells>4</gapCells>
+    <leastGapCells>3</leastGapCells>
+    <mostGapCells>10</mostGapCells>
+    <storesAPass>12</storesAPass>
+    <salvoes>
+      <li>All</li>
+      <li>Half</li>
+      <li>Pair</li>
+      <li>One</li>
+    </salvoes>
+    <wallHeightMetres>3</wallHeightMetres>
+    <wideCells>3</wideCells>
+    <darkWideCells>3</darkWideCells>
+    <gapSeconds>6</gapSeconds>
+    <fuelPhase>AttackRun</fuelPhase>
+    <fuelReserveSeconds>60</fuelReserveSeconds>
+  </Phobos.VehicleSystems.PhobosAttackRunKindDef>
+
   <!-- Cluster bombs (AR23): earlier and higher, 60 m or as high as she flies, so the case has room to open. -->
   <Phobos.VehicleSystems.PhobosAttackRunKindDef>
     <defName>PhobosAttackRun_Cluster</defName>

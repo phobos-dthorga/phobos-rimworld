@@ -363,7 +363,7 @@ public sealed class RunLayout : PassLayout
         }
         if (layout.Plan.Stores && layout.Plan.Wide > 0f)
         {
-            // In the dark with no night sight each may stray from its mark: whoever any of them could reach counts (AR48).
+            // In the dark with no night sight, or pushed out of a hold unaimed, each may stray from its mark: whoever any of them could reach counts (AR48).
             strayed.Clear();
             var reach = new List<IntVec3>();
             for (int i = 0; i < layout.Landings.Count; i++)

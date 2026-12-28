@@ -630,7 +630,7 @@
     <comps>
       <!-- Guns filled by hand while parked, by several at once (0.174.0, slice ar-s5; AR41). -->
       <li Class="Phobos.VehicleSystems.CompProperties_PhobosGunLoading" />
-      <!-- One station, in her hold, that the bomb cradle brings (D'thorga Vehicles 0.185.0; docs/development/ramp-bombs.md, RB23). 10,000 kg is beyond her
+      <!-- One station, in her hold, that the bomb cradle and its roller floor bring (D'thorga Vehicles 0.185.0; docs/development/ramp-bombs.md, RB23). 10,000 kg is beyond her
            maker's figure for one load dropped by parachute, so the largest bomb fits [A]. The ramp takes 4 seconds to open, and adds 5 m2 to what a radar
            sees while it is [A]. Its key is saved: never rename it. -->
       <li Class="Phobos.VehicleSystems.CompProperties_PhobosStores">
@@ -645,6 +645,7 @@
             <mostKilograms>10000</mostKilograms>
             <classes>
               <li>PhobosStoreClass_LargeBomb</li>
+              <li>PhobosStoreClass_PalletLoad</li>
             </classes>
             <part>AftHold</part>
             <along>-3</along>

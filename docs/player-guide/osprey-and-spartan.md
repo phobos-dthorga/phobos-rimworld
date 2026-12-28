@@ -2,7 +2,7 @@
 
 **Our two aircraft: the V-22 Osprey, a tiltrotor that lifts off like a helicopter and crosses the world like an aeroplane, and the
 C-27J Spartan, a turboprop transport that flies from rough strips and drops by parachute.** Part of D'thorga Vehicles. How every
-aircraft flies, fuels and lifts loads is in [aircraft and sling loads](aircraft-and-sling-loads.md).
+aircraft flies and lifts loads is in [aircraft and sling loads](aircraft-and-sling-loads.md).
 [Back to working vehicles](working-vehicles.md).
 
 ## Read this first (gotchas)
@@ -159,7 +159,7 @@ aircraft parts.
 | **Stretchers** | 36 for downed people, tended by anyone in the crew who can doctor |
 | **MC-27J gun kit** | A 30 mm cannon out of the left door, worked by the loadmaster. **Told to circle, it always turns left**, so the gun faces the centre |
 | **Fire-fighting tank** | 7,950 litres. Landed beside water, **Pump water aboard** fills it in about 20 minutes (plumbing first, then a water bowser or tanker, then a river, lake or marsh within 6 cells). In the air, **Water drop pass** empties it along a 26-cell line. Full, it weighs nearly 8 tonnes more |
-| **Bomb cradle and roller floor** | One [very large bomb](bombs-from-the-ramp.md) |
+| **Bomb cradle and roller floor** | [Large bombs or drums](bombs-from-the-ramp.md) |
 
 <!-- guide covers: Phobos_Osprey at v-22-osprey -->
 <!-- guide covers: Phobos_C27J at c-27j-spartan -->

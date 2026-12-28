@@ -2945,6 +2945,9 @@
       ],
       "note": "a dock's gear, by its trade tag DThorga_HarbourGear: our parts traders and a town's shipyard (docs/development/strategic-submarine-yard.md, YD26 [A]; Framework 0.936.0)"
     },
+    "PhobosRampLoad_DrumPallet": {
+      "nobody": "four drums anybody fills at a machining table from steel and chemfuel, which every town sells; only an aircraft with a ramp has a use for it (agent, 29 Dec 2026)"
+    },
     "PhobosRampBomb_MediumCase": {
       "sellers": [
         "Base_Outlander_Standard",

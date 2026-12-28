@@ -41,8 +41,8 @@ public sealed partial class CompPhobosStores
     void Finished(StoreStation station, Thing hung)
     {
         string label = hung.LabelNoCount, place = station.Spec!.label;
-        float kilograms = StoreWeight.Now(hung) * hung.stackCount;
-        bool bursts = PhobosCarriedStoreExtension.Of(hung.def)?.bursts == true && CookOff.Allowed && Vehicle.Spawned;
+        float kilograms = PhobosCarriedStoreExtension.Explosive(hung) * hung.stackCount;
+        bool bursts = kilograms > 0f && CookOff.Allowed && Vehicle.Spawned;
         station.Held.Remove(hung);
         hung.Destroy();
         Changed();
@@ -63,7 +63,7 @@ public sealed partial class CompPhobosStores
             float kilograms = 0f;
             for (int i = 0; i < stations.Count; i++)
             {
-                if (stations[i].Hung is { } hung && PhobosCarriedStoreExtension.Of(hung.def)?.bursts == true) kilograms += StoreWeight.Now(hung) * stations[i].Count;
+                kilograms += PhobosCarriedStoreExtension.Explosive(stations[i].Hung) * stations[i].Count;
             }
             return kilograms;
         }
@@ -75,9 +75,9 @@ public sealed partial class CompPhobosStores
         double left = kilograms;
         while (left > 0)
         {
-            StoreStation? next = stations.Where(s => PhobosCarriedStoreExtension.Of(s.Store)?.bursts == true).OrderBy(s => StoreWeight.Now(s.Hung!)).FirstOrDefault();
+            StoreStation? next = stations.Where(s => PhobosCarriedStoreExtension.Explosive(s.Hung) > 0f).OrderBy(s => PhobosCarriedStoreExtension.Explosive(s.Hung)).FirstOrDefault();
             if (next == null) break;
-            left -= Mathf.Max(0.001f, StoreWeight.Now(next.Hung!));
+            left -= Mathf.Max(0.001f, PhobosCarriedStoreExtension.Explosive(next.Hung));
             TakeOne(next);
         }
         Changed();
