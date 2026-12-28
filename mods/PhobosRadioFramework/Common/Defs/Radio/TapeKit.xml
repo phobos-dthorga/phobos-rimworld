@@ -6,6 +6,10 @@
 
     A tape is a book to the game, so the game's shelves take it and haulers shelve it. Nobody reads one: Tapes/TapeReading.cs. Neither ticks: a tape lying about costs
     the game nothing.
+
+    These Defs were D'thorga Framework's (its Tapes.xml) until Signals and Society 0.576.0, when the tapes' code moved here too, as only this mod uses it. Their names, their
+    classes' names and their pictures' paths are unchanged, so a save finds them as before. The job that brings a book to what holds it stays the Framework's
+    (its BookHolders.xml).
   -->
 
   <!-- No quality and no worth: a tape is somebody's own, and cannot be sold. Its colour is its kind's. -->
@@ -107,29 +111,6 @@
       </li>
     </modExtensions>
   </ThingDef>
-
-  <!-- ==================== Bringing a book to what holds it ==================== -->
-  <!-- For every book that holds books: the tape wallet here, the research papers' folder in the Radio Framework. -->
-  <JobDef>
-    <defName>Phobos_FileBook</defName>
-    <driverClass>Phobos.Framework.Items.JobDriver_PhobosFileBook</driverClass>
-    <reportString>bringing TargetA to TargetB.</reportString>
-    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
-  </JobDef>
-
-  <!-- Above ordinary hauling (15): the player asked for these by hand. -->
-  <WorkGiverDef>
-    <defName>Phobos_FileBooks</defName>
-    <label>bring papers and tapes to what they are kept in</label>
-    <giverClass>Phobos.Framework.Items.WorkGiver_PhobosFileBooks</giverClass>
-    <workType>Hauling</workType>
-    <verb>bring to its folder or wallet what is at</verb>
-    <gerund>bringing to its folder or wallet what is at</gerund>
-    <priorityInType>40</priorityInType>
-    <requiredCapacities>
-      <li>Manipulation</li>
-    </requiredCapacities>
-  </WorkGiverDef>
 
   <!-- ==================== What counts as a screen ==================== -->
   <!--

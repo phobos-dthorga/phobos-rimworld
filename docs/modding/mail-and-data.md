@@ -34,7 +34,7 @@ Each is a constant on its window, in `Phobos.Radio.UI`.
 | QSL album | `Dialog_QslAlbum.CardsList`, `PhobosRadio.Station.QslCards` | `QslCard` |
 | Picture album | `Dialog_SstvAlbum.PicturesList`, `PhobosRadio.Station.Pictures` | `SstvPicture` |
 | Papers not in a folder | `Window_PapersAndFolders.PapersList`, `PhobosRadio.Papers.Loose` | `PaperRow` |
-| Tapes (D'thorga Framework) | `Window_PhobosTapes.TapesList`, `PhobosFramework.Tapes` | `TapeRow` (`Phobos.Framework.Interface`) |
+| Tapes | `Window_PhobosTapes.TapesList`, `PhobosFramework.Tapes` | `TapeRow` (`Phobos.Framework.Interface`) |
 
 ## Add an order or a filter
 
@@ -487,7 +487,8 @@ Some of our code is for one letter of ours alone. It would break for you with ev
 
 ## Tapes (Framework 0.466.0)
 
-Tapes are D'thorga Framework's, in `Phobos.Framework.Tapes`; the Radio Framework brings the recording and the playing. **A tape is a `Book`**, so the game's bookcases and haulers take it, and nobody picks one up to read.
+Tapes are D'thorga Signals and Society's, with the recording and the playing. **Gotcha:** they keep the namespace `Phobos.Framework.Tapes` from when the Framework carried them (until its 0.953.0), but your
+mod needs Signals and Society, and its C# refers to `PhobosRadio.dll`. **A tape is a `Book`**, so the game's bookcases and haulers take it, and nobody picks one up to read.
 
 **Something of yours that plays or records tapes** needs one comp, and no code:
 
@@ -547,6 +548,7 @@ cell has. D'thorga Radio Framework's `TapeHardware.xml` is a whole example.
 
 - **It costs nothing while it stands, however full**: it is left out of the game's repeated check of whether each thing in a bookcase should be hauled away.
 - **So haulers only bring.** Things leave by the tapes window, `ITab_PhobosTapeShelf` (put it in `inspectorTabs` in place of the game's) or a job of yours.
+- **A keeper of books that is no tape shelf** fills the Framework's `IPhobosBookKeeper` (`Phobos.Framework.Items`): the filing job `Phobos_FileBook` then brings a book to it, as it does to the shelf.
 - **Gotcha:** `BookcaseBase` takes the whole category of books. Write `<categories Inherit="False" />` in both filters to take only your own.
 - **Pictures by fullness**: the extension `PhobosTapeShelfExtension` names them without their step (`Shelf` for `Shelf1_south` and `Shelf1_east`), and how many steps there are. Only the empty one
   needs a picture from behind. Leave it out, and the Def's own picture serves.

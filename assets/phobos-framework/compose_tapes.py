@@ -21,7 +21,7 @@ import art_paths  # noqa: E402
 import export_sprite  # noqa: E402
 
 GENERATED = ROOT / "assets" / "phobos-framework" / "generated"
-FRAMEWORK = "mods/PhobosFramework/Common/Textures/Phobos/Framework/Tapes"
+FRAMEWORK = "mods/PhobosRadioFramework/Common/Textures/Phobos/Framework/Tapes"
 RADIO = "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Tapes"
 CELL = 128
 

@@ -17,7 +17,7 @@ ENGLISH = ROOT / 'mods' / 'PhobosRadioFramework' / 'Common' / 'Languages' / 'Eng
 RECORD = ROOT / 'src' / 'PhobosRadio' / 'Work' / 'RecordTape.cs'
 FOLDER = ROOT / 'src' / 'PhobosRadio' / 'Things' / 'PaperFolder.cs'
 ROUTES = ROOT / 'src' / 'PhobosRadio' / 'Rules' / 'TapeRouteRule.cs'
-DEAD = ROOT / 'src' / 'PhobosFramework' / 'Rules' / 'KinTapeRule.cs'
+DEAD = ROOT / 'src' / 'PhobosRadio' / 'Rules' / 'KinTapeRule.cs'
 KIN = ('partner', 'family', 'friend', 'all')
 
 

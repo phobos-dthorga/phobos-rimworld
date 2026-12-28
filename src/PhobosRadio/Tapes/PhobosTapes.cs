@@ -34,7 +34,7 @@ public static class PhobosTapes
             try { all.AddRange(actions[i](home, ticked)); }
             catch (Exception e)
             {
-                FrameworkMod.Logger.Error("Tapes: a mod's buttons for the tapes window failed and are left out from now on (" + actions[i].Method.DeclaringType?.FullName + "): " + e);
+                Phobos.Radio.RadioMod.Logger.Error("Tapes: a mod's buttons for the tapes window failed and are left out from now on (" + actions[i].Method.DeclaringType?.FullName + "): " + e);
                 actions.RemoveAt(i);
             }
         return all;
@@ -47,7 +47,7 @@ public static class PhobosTapes
             try { all.AddRange(menus[i](tape, pawn)); }
             catch (Exception e)
             {
-                FrameworkMod.Logger.Error("Tapes: a mod's menu lines for a tape failed and are left out from now on (" + menus[i].Method.DeclaringType?.FullName + "): " + e);
+                Phobos.Radio.RadioMod.Logger.Error("Tapes: a mod's menu lines for a tape failed and are left out from now on (" + menus[i].Method.DeclaringType?.FullName + "): " + e);
                 menus.RemoveAt(i);
             }
         return all;

@@ -45,7 +45,7 @@ public class PhobosTapeWallet : PhobosBookHolder<PhobosTape>, IPhobosNotRead
 
     public override void Notify_Brought(Pawn by, Book book)
     {
-        if (Seen.Wants("framework.tape-brought", by)) Seen.Note("framework.tape-brought", by, book.Title);
+        if (Phobos.Radio.Seen.Wants("framework.tape-brought", by)) Phobos.Radio.Seen.Note("framework.tape-brought", by, book.Title);
     }
 
     public override IEnumerable<FloatMenuOption> GetFloatMenuOptions(Pawn selPawn)
@@ -145,7 +145,7 @@ public static class TapeArchive
         if (put.Later > 0) text += " " + "PhobosTapes_ToBring".Translate(put.Later.Named("COUNT")).Resolve();
         if (put.NoRoom > 0) text += " " + "PhobosTapes_NoRoom".Translate(put.NoRoom.Named("COUNT"), wallet.Holds.Named("ROOM")).Resolve();
         Messages.Message(text, wallet, put.NoRoom > 0 ? MessageTypeDefOf.CautionInput : MessageTypeDefOf.TaskCompletion, historical: false);
-        if (put.Now > 0 && Seen.Wants("framework.tape-wallet", wallet)) Seen.Note("framework.tape-wallet", wallet, wallet.Title, null, new[] { new KeyValuePair<string, double>("tapes", wallet.Tapes.Count) });
+        if (put.Now > 0 && Phobos.Radio.Seen.Wants("framework.tape-wallet", wallet)) Phobos.Radio.Seen.Note("framework.tape-wallet", wallet, wallet.Title, null, new[] { new KeyValuePair<string, double>("tapes", wallet.Tapes.Count) });
         return wallet;
     }
 

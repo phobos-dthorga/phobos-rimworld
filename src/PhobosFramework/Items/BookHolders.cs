@@ -375,16 +375,28 @@ public class WorkGiver_PhobosFileBooks : WorkGiver_Scanner
 }
 
 /// <summary>
-/// Fetches one book, from the ground, a shelf or another holder, and puts it in its own; or, where the player asked for it, in a shelf or a recorder of ours
-/// (Framework 0.468.0: <see cref="Tapes.TapeArchive.PutIn"/>).
+/// Something that is no book and keeps books somebody was sent to it with: a shelf or a recorder (Framework 0.953.0). The filing job asks it through this, so the Framework's core
+/// never names the mod such a thing is from; D'thorga Signals and Society's tape shelf is one.
+/// </summary>
+public interface IPhobosBookKeeper
+{
+    /// <summary>Whether it stands and has room for one more.</summary>
+    bool TakesOneMore { get; }
+    /// <summary>Somebody sent with a book puts it in, whatever its storage settings say: the player asked for this one. Whether it went in.</summary>
+    bool Brought(Pawn pawn, Book book);
+}
+
+/// <summary>
+/// Fetches one book, from the ground, a shelf or another holder, and puts it in its own; or, where the player asked for it, in something that keeps books
+/// (<see cref="IPhobosBookKeeper"/>: a tape shelf or a recorder, from Framework 0.468.0).
 /// </summary>
 public class JobDriver_PhobosFileBook : JobDriver
 {
     Book? Filed => job.GetTarget(TargetIndex.A).Thing as Book;
     IPhobosBookHolder? Into => job.GetTarget(TargetIndex.B).Thing as IPhobosBookHolder;
-    Tapes.Building_PhobosTapeShelf? Shelf => job.GetTarget(TargetIndex.B).Thing as Tapes.Building_PhobosTapeShelf;
+    IPhobosBookKeeper? Keeper => job.GetTarget(TargetIndex.B).Thing as IPhobosBookKeeper;
 
-    bool StillWanted(Book book) => Into is { } holder ? BookHolders.InPlace(holder.Holder) && holder.IsWanted(book) : Shelf is { Spawned: true, RoomLeft: > 0 };
+    bool StillWanted(Book book) => Into is { } holder ? BookHolders.InPlace(holder.Holder) && holder.IsWanted(book) : Keeper is { TakesOneMore: true };
 
     /// <summary>The holder it was taken from, if it was in one.</summary>
     IPhobosBookHolder? from;
@@ -399,10 +411,10 @@ public class JobDriver_PhobosFileBook : JobDriver
         // As the game's own reading job takes a book from a shelf.
         yield return Toils_Haul.StartCarryThing(TargetIndex.A, canTakeFromInventory: true);
         yield return Toils_General.Do(() => BookHolders.Tidy(from));
-        yield return Walk("Phobos_GoToBookHolder", () => Into?.Holder ?? (Thing?)Shelf);
+        yield return Walk("Phobos_GoToBookHolder", () => Into?.Holder ?? Keeper as Thing);
         yield return Toils_General.Do(() =>
         {
-            if (Filed is not { } book || !(Into is { } holder ? BookHolders.Brought(pawn, book, holder) : Shelf?.Brought(pawn, book) == true)) EndJobWith(JobCondition.Incompletable);
+            if (Filed is not { } book || !(Into is { } holder ? BookHolders.Brought(pawn, book, holder) : Keeper?.Brought(pawn, book) == true)) EndJobWith(JobCondition.Incompletable);
         });
     }
 

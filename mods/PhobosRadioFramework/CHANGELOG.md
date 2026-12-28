@@ -5,6 +5,27 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.576.0] - 2026-12-28 - Draft
+
+Needs D'thorga Framework 0.953.0. Slice fh-s3.2 of docs/development/framework-homes.md, on the owner's go of 28 Dec 2026 ("Go ahead with the tapes kit next"): the tapes kit moved here from the
+Framework's core, as only this mod uses it: the tape, its wallet, the tapes window, the shelf's tab, the list of screens, their texts and pictures, and four game-free rules. The moved Defs and texts
+are word for word as they were, agent-authored and held for the owner's review as before. No setting is added, removed or given a new default.
+
+### Changed
+
+- **Tapes, tape wallets and the tapes window are now this mod's own**, where D'thorga Framework carried them before. Recording, playing, shelving and wallets work as they did. Nothing changes in play.
+
+### For modders
+
+- The classes of Phobos.Framework.Tapes, the tapes window and the shelf's tab (Window_PhobosTapes, TapeRow, ITab_PhobosTapeShelf), and the rules KinTapeRule, ScreenRule, TapeShelfRule and TapeWearRule
+  now ship in this mod's code file, under the same names and namespaces. The Defs Phobos_Tape, Phobos_TapeWallet and Phobos_Screens are in this mod's TapeKit.xml, and their pictures keep their paths.
+- The tape shelf fills the Framework's new IPhobosBookKeeper, which is how the Framework's filing job puts a tape on it.
+- The patch that keeps tapes from being read as novels now has the Harmony ID PhobosDthorga.RadioFramework.Tapes.
+
+### Save compatibility
+
+- Safe to update mid-game. Update D'thorga Framework to 0.953.0 at the same time: tapes, wallets, shelves and their wear are found again under the same names.
+
 ## [0.575.0] - 2026-12-28 - Draft
 
 Needs D'thorga Framework 0.952.0. Slice fh-s5.3 of docs/development/framework-homes.md, on the owner's direction of 28 Dec 2026: 33 game-free rules only this mod uses moved here from the Framework's

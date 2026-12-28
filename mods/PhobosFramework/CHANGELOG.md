@@ -4,6 +4,34 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.953.0] - 2026-12-28 - Draft
+
+The owner's direction of 28 Dec 2026 ("The Framework mod has become the dumping ground for all new code in general and we need to change that") and go of the same day ("Go ahead with the tapes kit
+next"): slice fh-s3.2 (docs/development/framework-homes.md), the tapes kit leaves the Framework's core for D'thorga Signals and Society, the one mod that uses it. Update D'thorga Signals and Society to
+0.576.0 at the same time. The interface below and where the filing job's Defs now sit are the agent's choices. No setting is added, removed or given a new default.
+
+### Changed
+
+- **Tapes, tape wallets and the tapes window now load only with D'thorga Signals and Society.** That mod alone records and plays tapes. A game without it no longer keeps a record of tape wear, and no
+  longer gives every kind of bookcase a part that waits for tapes. Nothing changes in play.
+
+### For modders
+
+- The classes of Phobos.Framework.Tapes (PhobosTape, PhobosTapeKindDef, PhobosTapeWorker, PhobosTapes, TapeArchive, TapeRegistry, TapeWear, PhobosScreens, Building_PhobosTapeShelf and the rest), the
+  tapes window and the shelf's tab (Window_PhobosTapes, TapeRow, ITab_PhobosTapeShelf), and the rules KinTapeRule, ScreenRule, TapeShelfRule and TapeWearRule now ship in D'thorga Signals and Society's
+  code file. Their names and namespaces are unchanged, so XML that names them still works. A mod that adds a kind of tape, something that plays tapes or a screen needs Signals and Society, and its C#
+  refers to that code file.
+- The Defs Phobos_Tape, Phobos_TapeWallet and Phobos_Screens, the PhobosTapes texts and the tape pictures are that mod's too, with the same names and picture paths.
+- New: IPhobosBookKeeper in Phobos.Framework.Items, for something that is no book and keeps books somebody is sent to it with (a shelf, a recorder). The filing job Phobos_FileBook asks it whether it
+  takes one more and hands the book over, so the Framework no longer names the tape shelf. The job and its work giver stay here, in BookHolders.xml.
+- The patch that keeps tapes from being read as novels now has the Harmony ID PhobosDthorga.RadioFramework.Tapes.
+
+### Save compatibility
+
+- Safe to update mid-game, with D'thorga Signals and Society updated at the same time: tapes, wallets, shelves and their wear are found again under the same names.
+- A colony without Signals and Society never had tapes. By the game's rule for a saved part it no longer finds, its first load after this update is expected to show one error for the empty tape record,
+  which is then dropped.
+
 ## [0.952.0] - 2026-12-28 - Draft
 
 The owner's direction of 28 Dec 2026 ("The Framework mod has become the dumping ground for all new code in general and we need to change that"): slice fh-s5.3 (docs/development/framework-homes.md), the

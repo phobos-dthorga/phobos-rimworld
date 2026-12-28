@@ -2,7 +2,7 @@
 <Defs>
   <!--
     Tapes colonists record for each other, and what hearing one does (Radio 0.221.0; docs/development/radio-care-mail.md, CL18, CL22, CL28 and CL29). The tape, its wallet
-    and the list of screens are D'thorga Framework's (Tapes.xml there). Every figure and every word here is agent-authored, for the owner's review.
+    and the list of screens are in TapeKit.xml beside this file. Every figure and every word here is agent-authored, for the owner's review.
 
     How a tape's words are made: r_tape is put together from the lines below. What it is about is given as [speaker], [listener], [home] and [weather], and as questions a
     line may ask in brackets before its arrow: kin (partner, family, friend or all: who the listener is to the speaker) and skilled (whether the speaker talks well).
@@ -95,7 +95,7 @@
   </Phobos.Framework.Tapes.PhobosTapeKindDef>
 
   <!-- ==================== Screens ==================== -->
-  <!-- Ours, and one of another mod's whose class is its own. The general kinds are in D'thorga Framework's list. -->
+  <!-- Ours, and one of another mod's whose class is its own. The general kinds are in TapeKit.xml's list. -->
   <Phobos.Framework.Tapes.PhobosScreensDef>
     <defName>PhobosRadio_Screens</defName>
     <screens>

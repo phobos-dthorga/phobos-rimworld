@@ -30,7 +30,7 @@ public class PhobosTapeShelfExtension : DefModExtension
 /// </list>
 /// <para>Cost: nothing while it stands. One look at a count when something is put in or taken out.</para>
 /// </summary>
-public class Building_PhobosTapeShelf : Building_Bookcase, IHaulSource, IThingHolderEvents<Book>
+public class Building_PhobosTapeShelf : Building_Bookcase, IHaulSource, IThingHolderEvents<Book>, IPhobosBookKeeper
 {
     /// <summary>With more than this on it, its right-click menu names only what can be read.</summary>
     const int MenuNames = 12;
@@ -83,7 +83,7 @@ public class Building_PhobosTapeShelf : Building_Bookcase, IHaulSource, IThingHo
     {
         if (Spawned) base.Notify_ItemAdded(item);
         Look();
-        if (Seen.Wants("framework.tape-shelf", this, "step " + step)) Seen.Note("framework.tape-shelf", this, item.LabelCap, "step " + step, new[] { new KeyValuePair<string, double>("held", HeldBooks.Count) });
+        if (Phobos.Radio.Seen.Wants("framework.tape-shelf", this, "step " + step)) Phobos.Radio.Seen.Note("framework.tape-shelf", this, item.LabelCap, "step " + step, new[] { new KeyValuePair<string, double>("held", HeldBooks.Count) });
     }
 
     public new void Notify_ItemRemoved(Book item)
@@ -102,7 +102,7 @@ public class Building_PhobosTapeShelf : Building_Bookcase, IHaulSource, IThingHo
     public override void Kill(DamageInfo? dinfo = null, Hediff? exactCulprit = null)
     {
         burnt = dinfo?.Def == DamageDefOf.Flame || this.IsBurning();
-        List<(Book Book, int Tapes)>? held = burnt && Seen.On ? HeldBooks.Select(static book => (book, book is PhobosTapeWallet wallet ? wallet.Count : book is PhobosTape ? 1 : 0)).ToList() : null;
+        List<(Book Book, int Tapes)>? held = burnt && Phobos.Radio.Seen.On ? HeldBooks.Select(static book => (book, book is PhobosTapeWallet wallet ? wallet.Count : book is PhobosTape ? 1 : 0)).ToList() : null;
         base.Kill(dinfo, exactCulprit);
         if (held != null) NoteBurnt(held);
     }
@@ -112,8 +112,8 @@ public class Building_PhobosTapeShelf : Building_Bookcase, IHaulSource, IThingHo
     {
         int tapes = held.Sum(static each => each.Tapes), left = held.Where(static each => !each.Book.Destroyed).Sum(static each => each.Tapes);
         bool gone = Destroyed && left == 0;
-        if (tapes > 0 && Seen.WantsResult("framework.tape-shelf-burnt", gone, this))
-            Seen.Result("framework.tape-shelf-burnt", gone, this, null, null, new[] { new KeyValuePair<string, double>("held", tapes), new KeyValuePair<string, double>("left", left) });
+        if (tapes > 0 && Phobos.Radio.Seen.WantsResult("framework.tape-shelf-burnt", gone, this))
+            Phobos.Radio.Seen.Result("framework.tape-shelf-burnt", gone, this, null, null, new[] { new KeyValuePair<string, double>("held", tapes), new KeyValuePair<string, double>("left", left) });
     }
 
     public override void DeSpawn(DestroyMode mode = DestroyMode.Vanish)
@@ -146,18 +146,21 @@ public class Building_PhobosTapeShelf : Building_Bookcase, IHaulSource, IThingHo
             foreach (int at in each) wallet.GetDirectlyHeldThings().TryAdd(loose[at], canMergeWithExistingStacks: false);
             held.TryAdd(wallet, canMergeWithExistingStacks: false);
         }
-        if (Seen.Wants("framework.tape-shelf-packed", this)) Seen.Note("framework.tape-shelf-packed", this, loose.Count + " tapes", null, new[] { new KeyValuePair<string, double>("tapes", loose.Count) });
+        if (Phobos.Radio.Seen.Wants("framework.tape-shelf-packed", this)) Phobos.Radio.Seen.Note("framework.tape-shelf-packed", this, loose.Count + " tapes", null, new[] { new KeyValuePair<string, double>("tapes", loose.Count) });
     }
 
     /// <summary>How many more things it has room for.</summary>
     public int RoomLeft => MaximumBooks - HeldBooks.Count;
 
+    /// <summary>Whether it stands and has room for one more: what the Framework's filing job asks before it carries a book here (<see cref="IPhobosBookKeeper"/>).</summary>
+    bool IPhobosBookKeeper.TakesOneMore => Spawned && RoomLeft > 0;
+
     /// <summary>Somebody sent with a book puts it in, whatever its storage settings say: the player asked for this one. Whether it went in.</summary>
-    internal bool Brought(Pawn pawn, Book book)
+    bool IPhobosBookKeeper.Brought(Pawn pawn, Book book)
     {
         if (!Spawned || RoomLeft <= 0 || pawn.carryTracker.CarriedThing != book) return false;
         if (!pawn.carryTracker.innerContainer.TryTransferToContainer(book, GetDirectlyHeldThings(), canMergeWithExistingStacks: false)) return false;
-        if (Seen.Wants("framework.tape-put-in", this)) Seen.Note("framework.tape-put-in", this, book.LabelCap);
+        if (Phobos.Radio.Seen.Wants("framework.tape-put-in", this)) Phobos.Radio.Seen.Note("framework.tape-put-in", this, book.LabelCap);
         return true;
     }
 

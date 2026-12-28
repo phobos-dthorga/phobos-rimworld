@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Bringing a book to what holds it (Framework 0.466.0; docs/development/radio-care-mail.md, CL12). These two Defs stood in Tapes.xml until Framework 0.953.0, when the tapes
+    themselves moved to D'thorga Signals and Society (its Defs/Radio/TapeKit.xml). They stay here with the code they name, Items/BookHolders.cs, and their names are unchanged.
+    Every word here is agent-authored, for the owner's review.
+  -->
+
+  <!-- For every book that holds books (the tape wallet and the research papers' folder, both D'thorga Signals and Society's), and for anything that keeps books somebody is sent to it with. -->
+  <JobDef>
+    <defName>Phobos_FileBook</defName>
+    <driverClass>Phobos.Framework.Items.JobDriver_PhobosFileBook</driverClass>
+    <reportString>bringing TargetA to TargetB.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <!-- Above ordinary hauling (15): the player asked for these by hand. -->
+  <WorkGiverDef>
+    <defName>Phobos_FileBooks</defName>
+    <label>bring papers and tapes to what they are kept in</label>
+    <giverClass>Phobos.Framework.Items.WorkGiver_PhobosFileBooks</giverClass>
+    <workType>Hauling</workType>
+    <verb>bring to its folder or wallet what is at</verb>
+    <gerund>bringing to its folder or wallet what is at</gerund>
+    <priorityInType>40</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+</Defs>

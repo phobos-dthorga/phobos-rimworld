@@ -15,6 +15,9 @@ namespace Phobos.Framework.Tapes;
 /// </summary>
 public static class TapeReading
 {
+    /// <summary>Whose patch it is, as Harmony names it: D'thorga Signals and Society's since the tapes moved there from the Framework's core (Signals and Society 0.576.0).</summary>
+    const string HarmonyId = "PhobosDthorga.RadioFramework.Tapes";
+
     static SwitchedPatch? patch;
     static bool told;
 
@@ -22,12 +25,12 @@ public static class TapeReading
     public static void Need()
     {
         if (patch is { Applied: true }) return;
-        patch ??= new SwitchedPatch(new Harmony(FrameworkMod.PackageId + ".Tapes"),
+        patch ??= new SwitchedPatch(new Harmony(HarmonyId),
             () => AccessTools.Method("Verse.BookUtility:IsValidBook"),
             prefix: AccessTools.Method(typeof(TapeReading), nameof(Prefix)));
         if (patch.Set(true) || told) return;
         told = true;
-        FrameworkMod.Logger.Warn("Tapes: the game's check for a book to read could not be patched (" + patch.Problem + "), so colonists may pick tapes up to read. Nothing else is affected.");
+        Phobos.Radio.RadioMod.Logger.Warn("Tapes: the game's check for a book to read could not be patched (" + patch.Problem + "), so colonists may pick tapes up to read. Nothing else is affected.");
     }
 
     static bool Prefix(Thing thing, ref bool __result)
