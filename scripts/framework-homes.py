@@ -16,10 +16,14 @@ What the check refuses:
 - a file new to the core that one mod alone uses, or that sits in a folder whose home is another mod: it goes in that mod;
 - a file new to the core that every player would pay for (a game, world or map component, a start-up class, a Harmony
   patch) with no reason given under "shared";
-- a baseline entry whose file has gone (run it with --write).
+- a baseline entry whose file has gone (run it with --write);
+- a folder whose home is another mod while the core's own Defs name its classes, with nothing said of those Defs: what they
+  make (a building on every player's menu) would go with the code, which is the owner's choice, never a silent one. The row
+  says what becomes of them in "coreDefs".
 
 "Uses" is read from the source: a type of the core counts as used by a file when its name is a word there and the file can see
-its namespace (a using, a full name, or a namespace it sits inside), and by a mod's XML when the XML names it in full. It is
+its namespace (a using, a full name, or a namespace it sits inside), and by a mod's XML when the XML names it in full. The
+core's own XML is never a second user, and is shown apart ("Core's own Defs"): it is what every player gets from the core. It is
 approximate in one known way: two types of one name in one namespace are not told apart. It reads through phobos-modkit's
 tree, so the commit guard can ask it about what is staged ("atCommit").
 
@@ -89,6 +93,7 @@ class Reading:
         self.always = set()                # core files with something every player pays for
         self.users = defaultdict(lambda: defaultdict(int))        # core file -> family -> files using it
         self.core_users = defaultdict(lambda: defaultdict(int))   # core file -> core folder using it -> files
+        self.core_defs = defaultdict(set)  # core file -> the core's own XML files that name it (what every player gets)
         self._read(files)
 
     @staticmethod
@@ -150,18 +155,20 @@ class Reading:
             for key in self._uses(files.read_text(name, encoding="utf-8-sig"), extra):
                 for target in self.declared[key]:
                     self.users[target][family] += 1
-        # XML naming a core class in full: a mod's Defs and patches. The Framework's own root XML is the core itself.
+        # XML naming a core class in full: a mod's Defs and patches. The Framework's own root XML is the core itself: never a
+        # second user, but kept apart, since a Def there is something every player gets (a building, a job, a map kind).
         for name in files.glob("mods/**/*.xml", "examples/**/*.xml"):
             family = self._xml_family(name)
-            if family is None:
-                continue
             text = files.read_text(name, encoding="utf-8-sig")
             if "Phobos." not in text:
                 continue
             for full in set(FULL_NAME.findall(text)):
                 namespace, _, kind = full.rpartition(".")
                 for target in self.declared.get((namespace, kind), ()):
-                    self.users[target][family] += 1
+                    if family is None:
+                        self.core_defs[target].add(name.rsplit("/", 1)[-1])
+                    else:
+                        self.users[target][family] += 1
 
     @staticmethod
     def _project_usings(files, folder):
@@ -210,6 +217,14 @@ class Reading:
     def folders(self):
         return sorted({self.folder(rel) for rel in self.lines})
 
+    def folder_core_defs(self, folder):
+        """The core's own XML files that name a class of this folder."""
+        found = set()
+        for rel, names in self.core_defs.items():
+            if self.folder(rel) == folder:
+                found.update(names)
+        return sorted(found)
+
 
 def check(files, table, reading, write=False):
     problems = []
@@ -218,9 +233,16 @@ def check(files, table, reading, write=False):
         if folder not in table["folders"]:
             problems.append(f"{reading.core}{folder}/ has no row in {TABLE}: give it a home (\"core\", or the mod it is for) and "
                             "say why. A folder new to the core needs two of our mods using it.")
-    for folder in table["folders"]:
+    for folder, row in table["folders"].items():
         if folder not in folders:
             problems.append(f"{TABLE} has a row for {folder}, which the core no longer holds: take the row out.")
+            continue
+        names = reading.folder_core_defs(folder)
+        if row.get("home") != CORE and names and not row.get("coreDefs"):
+            problems.append(f"{TABLE} gives {folder}/ the home {row.get('home')}, and the core's own Defs name its classes "
+                            f"({', '.join(names[:4])}{' ...' if len(names) > 4 else ''}): what those Defs make is every player's "
+                            "today. Say in the row's \"coreDefs\" what becomes of them (they move with the code, on the owner's "
+                            "word, or they stay and the code is reached another way), or give the folder the home \"core\".")
     baseline = set(table["baseline"])
     shared = {row["path"]: row for row in table.get("shared", [])}
     gone = sorted(baseline - set(reading.lines))
@@ -277,7 +299,7 @@ def folder_rows(reading):
         rows.append({"folder": folder, "home": row.get("home", "?"), "kind": row.get("kind", ""), "why": row.get("why", ""),
                      "files": len(mine), "lines": sum(reading.lines[rel] for rel in mine),
                      "always": sum(1 for rel in mine if rel in reading.always),
-                     "mods": dict(mods), "coreFolders": dict(core_folders)})
+                     "mods": dict(mods), "coreFolders": dict(core_folders), "coreDefs": reading.folder_core_defs(folder)})
     return rows
 
 
@@ -289,12 +311,13 @@ def cmd_list(reading, args):
         print(json.dumps(rows, indent=1))
         return 0
     print("# The Framework's core, folder by folder\n")
-    print("Mods: how many of the folder's files each mod uses. Always: files every player pays for (components, start-up, patches).\n")
-    print("| Folder | Home | Files | Lines | Always | Used by (files) | Core folders using it |")
-    print("| --- | --- | ---: | ---: | ---: | --- | --- |")
+    print("Mods: how many of the folder's files each mod uses. Always: files every player pays for (components, start-up, patches). "
+          "Core's own Defs: the core's XML files that name the folder's classes, which every player gets.\n")
+    print("| Folder | Home | Files | Lines | Always | Used by (files) | Core folders using it | Core's own Defs |")
+    print("| --- | --- | ---: | ---: | ---: | --- | --- | --- |")
     for row in rows:
         print(f"| {row['folder']} | {row['home']} | {row['files']} | {row['lines']} | {row['always']} | {describe(row['mods'])} | "
-              f"{', '.join(sorted(row['coreFolders'])) or '-'} |")
+              f"{', '.join(sorted(row['coreFolders'])) or '-'} | {', '.join(row['coreDefs']) or '-'} |")
     totals = defaultdict(lambda: [0, 0])
     for row in rows:
         totals[row["home"]][0] += row["files"]
@@ -312,12 +335,14 @@ def cmd_folder(reading, args):
         return 1
     row = reading.table["folders"].get(reading.folder(wanted[0]), {})
     print(f"# {reading.folder(wanted[0])}: home {row.get('home', '?')}. {row.get('why', '')}\n")
-    print("| File | Lines | Always | Used by (files) | Core folders using it |")
-    print("| --- | ---: | --- | --- | --- |")
+    if row.get("coreDefs"):
+        print(f"The core's own Defs that name it: {row['coreDefs']}\n")
+    print("| File | Lines | Always | Used by (files) | Core folders using it | Core's own Defs |")
+    print("| --- | ---: | --- | --- | --- | --- |")
     for rel in wanted:
         others = {f: n for f, n in reading.core_users.get(rel, {}).items() if f != reading.folder(rel)}
         print(f"| {rel} | {reading.lines[rel]} | {'yes' if rel in reading.always else ''} | {describe(reading.users.get(rel, {}))} | "
-              f"{describe(others)} |")
+              f"{describe(others)} | {', '.join(sorted(reading.core_defs.get(rel, ()))) or '-'} |")
     return 0
 
 

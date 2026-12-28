@@ -10,7 +10,7 @@
   "slices": [
     {
       "id": "fh-s2",
-      "name": "The vehicle part's own folders move into it: Bulk first, then Rooms, Insides, Bridges and Runs; Stores once the screen preview can run the vehicle part",
+      "name": "The vehicle part's own folders move into it: Bulk first, then Rooms, Insides and Bridges; Stores once the screen preview can run the vehicle part",
       "state": "firm",
       "go": {
         "date": "2026-12-28",
@@ -21,7 +21,6 @@
         "src/PhobosFramework/Rooms/",
         "src/PhobosFramework/Insides/",
         "src/PhobosFramework/Bridges/",
-        "src/PhobosFramework/Runs/",
         "src/PhobosFramework.Vehicles/",
         "mods/PhobosFramework/",
         "config/framework-homes.json"
@@ -47,7 +46,7 @@
         },
         {
           "id": "fh-s2.2",
-          "name": "Rooms, Insides, Bridges and Runs move into the vehicle part"
+          "name": "Rooms, Insides and Bridges move into the vehicle part, with the generator halls, the stores trunk and the fuel feeder the core builds on them, if card fh-core-buildings says so"
         },
         {
           "id": "fh-s2.3",
@@ -57,7 +56,7 @@
     },
     {
       "id": "fh-s3",
-      "name": "Signals and Society's own folders move into it: Computing, PowerLines, Operations, Tapes and Initiatives",
+      "name": "Signals and Society's own folders move into it: Computing, Operations, Tapes and Initiatives; PowerLines once card fh-core-buildings says where its line transformer goes",
       "state": "firm",
       "go": {
         "date": "2026-12-28",

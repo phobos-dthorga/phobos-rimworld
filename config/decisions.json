@@ -155,6 +155,35 @@
    "why": "The same pressure exists wherever several mods share one library, and it is cheaper to state the rule before a library grows than after",
    "from": "docs/development/framework-homes.md",
    "asked": "2026-12-28"
+  },
+  {
+   "id": "fh-core-buildings",
+   "question": "D'thorga Framework's core puts a few buildings of its own on every player's build menu, whichever of our mods they play: two generator halls with their research, a stores trunk, a fuel feeder and a line transformer. The code behind them (rooms that close and walk-in machines, about 3,800 lines with three patches; power lines between towns, about 2,200) is otherwise used only by the vehicle systems and by Signals and Society. Where should these buildings live?",
+   "options": [
+    {
+     "id": "follow",
+     "label": "Each follows its code",
+     "detail": "The generator halls, the stores trunk and the fuel feeder go with the rooms code into the vehicle part, so they are on the build menu only with Vehicle Framework active. The line transformer goes with the power lines into Signals and Society. A player of one small mod no longer loads any of it. Nothing is published yet, so no player loses a hall; your own game has both"
+    },
+    {
+     "id": "stay",
+     "label": "They stay for every player",
+     "detail": "The buildings and the code behind them stay in the core, and their folders' homes become the core. Every player keeps a generator hall, and goes on loading about 6,000 lines for it"
+    },
+    {
+     "id": "part",
+     "label": "A part loaded with the bigger mods",
+     "detail": "The rooms code and its buildings become a part of the Framework, loaded while Vehicle Framework, Signals and Society, D'thorga Chemistry or D'thorga Industry is active: the mods whose machines want that much power. Needs the answer to card fh-parts to be a part of the Framework"
+    }
+   ],
+   "lean": "follow",
+   "why": "It needs no new machinery, every other user of that code is already where it would go, and it can still be widened into a part later. A library that carries buildings of its own is how the core grew; the other buildings it carries (ditches and firing pits, radioisotope generators, fuel line pumps) sit on shared code and are not in question here",
+   "from": "docs/development/framework-homes.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "fh-s2",
+    "fh-s3"
+   ]
   }
  ]
 }

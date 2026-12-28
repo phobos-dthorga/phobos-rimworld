@@ -72,7 +72,8 @@
     "Bridges": {
       "home": "vehicle part",
       "kind": "own",
-      "why": "hatches and bridges into a room that closes: used only by Rooms and Insides, and goes where they go"
+      "why": "hatches and bridges into a room that closes: used only by Rooms and Insides, and goes where they go",
+      "coreDefs": "the owner's card fh-core-buildings decides: Bridges.xml puts a stores trunk and a fuel feeder on every player's build menu"
     },
     "Buildings": {
       "home": "core",
@@ -82,7 +83,8 @@
     "Computing": {
       "home": "PhobosRadioFramework",
       "kind": "own",
-      "why": "the computers kit's stores, jobs and data net: only Signals and Society uses it; the core's Plants names two of its types, to untangle first"
+      "why": "the computers kit's stores, jobs and data net: only Signals and Society uses it; the core's Plants names two of its types, to untangle first",
+      "coreDefs": "they move with the code: computer jobs, a work giver and two machine systems, nothing on the build menu (read 28 Dec 2026)"
     },
     "Correspondence": {
       "home": "core",
@@ -157,7 +159,8 @@
     "Insides": {
       "home": "vehicle part",
       "kind": "own",
-      "why": "a machine's walk-in inside: only the vehicle part uses it from outside the core"
+      "why": "a machine's walk-in inside: the vehicle part uses it from outside the core, and the core's own generator halls are built on it",
+      "coreDefs": "the owner's card fh-core-buildings decides: GeneratorHall.xml puts two generator halls on every player's build menu, with two research projects; Insides.xml and WalkIns.xml are their rooms and jobs"
     },
     "Items": {
       "home": "core",
@@ -217,7 +220,8 @@
     "Operations": {
       "home": "PhobosRadioFramework",
       "kind": "own",
-      "why": "factions' plans of attack and raid accounts: only Signals and Society uses it; the core's WorldMap names three of its types"
+      "why": "factions' plans of attack and raid accounts: only Signals and Society uses it; the core's WorldMap names three of its types",
+      "coreDefs": "they move with the code: the attack plans' rules, reasons and notice kinds, nothing a player builds (read 28 Dec 2026)"
     },
     "Patching": {
       "home": "core",
@@ -247,7 +251,8 @@
     "PowerLines": {
       "home": "PhobosRadioFramework",
       "kind": "own",
-      "why": "power lines between towns on the world map: only Signals and Society uses it"
+      "why": "power lines between towns on the world map: only Signals and Society uses it",
+      "coreDefs": "the owner's card fh-core-buildings decides: PowerLines.xml puts a line transformer on every player's build menu, and PowerStations.xml makes five world objects"
     },
     "Recall": {
       "home": "core",
@@ -262,7 +267,8 @@
     "Rooms": {
       "home": "vehicle part",
       "kind": "own",
-      "why": "rooms that close (a cabin, a submarine's inside): the vehicle part and D'thorga Submarines, which needs it"
+      "why": "rooms that close (a cabin, a submarine's inside): the vehicle part and D'thorga Submarines, which needs it",
+      "coreDefs": "the owner's card fh-core-buildings decides: Hulls.xml is the room map behind the generator halls' and the hulls' hatches"
     },
     "Rules": {
       "home": "core",
@@ -270,9 +276,9 @@
       "why": "game-free rules of every folder here and of the mods: each rule file is judged by who uses it (the tool's 'rules' report)"
     },
     "Runs": {
-      "home": "vehicle part",
-      "kind": "own",
-      "why": "runs between rooms: nothing outside the core uses it, and it reads only Rooms"
+      "home": "core",
+      "kind": "plumbing",
+      "why": "the run harness the tools start the game through (the start-up check, screens, a new colony): one look at the command line at start-up, and nothing more for a player. Its round trips read Rooms, and go where Rooms goes; corrected 28 Dec 2026, when its home read the vehicle part"
     },
     "Sea": {
       "home": "core",
@@ -327,7 +333,8 @@
     "Tapes": {
       "home": "PhobosRadioFramework",
       "kind": "own",
-      "why": "tapes and their filing: only Signals and Society uses it; the core's UI names some of its types"
+      "why": "tapes and their filing: only Signals and Society uses it; the core's UI names some of its types",
+      "coreDefs": "they move with the code: two items, a job, a work giver and the screens list, nothing on the build menu (read 28 Dec 2026)"
     },
     "TopUp": {
       "home": "core",

@@ -114,6 +114,30 @@ class NewCoreFiles(unittest.TestCase):
         self.assertEqual(len(found), 1)
         self.assertIn("belongs to PhobosRadioFramework", found[0])
 
+    def test_a_folder_bound_for_a_mod_says_what_becomes_of_the_cores_own_defs(self):
+        files = {
+            "src/PhobosFramework/Sky/Stars.cs": core_file("Sky", "Stars"),
+            "src/PhobosRadio/Uses.cs": user("Sky", "Stars"),
+            "mods/PhobosFramework/Common/Defs/Hall.xml": '<li Class="Phobos.Framework.Sky.Stars" />',
+        }
+        the_table = {**table(Sky="PhobosRadioFramework"), "baseline": ["Sky/Stars.cs"]}
+        found = problems(files, the_table)
+        self.assertEqual(len(found), 1)
+        self.assertIn("the core's own Defs name its classes (Hall.xml)", found[0])
+        the_table["folders"]["Sky"]["coreDefs"] = "the owner's card decides"
+        self.assertEqual(problems(files, the_table), [])
+        # A folder whose home is the core has nothing to say: its Defs stay where its code is.
+        self.assertEqual(problems(files, {**table(Sky="core"), "baseline": ["Sky/Stars.cs"]}), [])
+
+    def test_a_tie_in_folders_xml_is_not_the_cores_own(self):
+        tree = Files({
+            "src/PhobosFramework/Sky/Stars.cs": core_file("Sky", "Stars"),
+            "mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Cabins.xml": '<li Class="Phobos.Framework.Sky.Stars" />',
+        })
+        reading = homes.Reading(tree, table(Sky="vehicle part"))
+        self.assertEqual(reading.folder_core_defs("Sky"), [])
+        self.assertEqual(dict(reading.users["Sky/Stars.cs"]), {"vehicle part": 1})
+
     def test_a_helper_of_a_folder_bound_for_a_mod_is_that_mods(self):
         found = problems({
             "src/PhobosFramework/Rules/StarRule.cs": core_file("Rules", "StarRule"),

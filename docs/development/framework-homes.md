@@ -4,7 +4,8 @@
 the core without two users. **Two moves are built**: `fh-s4`, protective-gear lines into D'thorga Medical (Framework 0.948.0,
 Medical 0.57.0), and `fh-s2.1`, bulk holds and pouring into the vehicle part (Framework 0.949.0, Farming 0.23.1). The other moves
 are the rest of `fh-s2`, and `fh-s3` and `fh-s5` to `fh-s8` in `config/designs/fh.json`; three have the owner's go, and four wait
-for cards. The figures below are from before any move.
+for cards. **Six cards wait**; `fh-core-buildings` holds `Rooms`, `Insides`, `Bridges` and `PowerLines`. The figures below are
+from before any move.
 
 The owner, 28 Dec 2026: "The Framework mod has become the dumping ground for all new code in general and we need to change that.
 We need to take advantage of the uniqueness of each individual mods' own traits and hone in on that when it comes to the code
@@ -63,7 +64,7 @@ use it; the core never names it.
 The rule is in [`src/AGENTS.md`](../../src/AGENTS.md), "A mod's own code lives in that mod". It **replaces the owner's rule of
 8 Nov 2026** ("Generic functions go to the Framework core ... When in doubt, put it in the core"), on the owner's words above.
 
-- `config/framework-homes.json` gives each of the core's 65 folders a home and a reason, and lists every file the core held on
+- `config/framework-homes.json` gives each of the core's folders (65 on 28 Dec 2026) a home and a reason, and lists every file the core held on
   28 Dec 2026 (the baseline, which only shrinks). **Every home is an agent default [A]**, for the owner to revise.
 - The gate's "framework homes" step refuses a file new to the core that one mod alone uses, one in a folder bound for another
   mod, and a new component, start-up class or Harmony patch with no reason given. It names the mod the file belongs in.
@@ -73,8 +74,8 @@ The rule is in [`src/AGENTS.md`](../../src/AGENTS.md), "A mod's own code lives i
 
 | Slice | What | Waits for |
 | --- | --- | --- |
-| `fh-s2` | The vehicle part's own folders move into it. **`fh-s2.1`, `Bulk`, is built** (Framework 0.949.0, Farming 0.23.1); `fh-s2.2` is `Rooms`, `Insides`, `Bridges` and `Runs`; `fh-s2.3` is `Stores`, once the screen preview can run the vehicle part | The owner's go (given) |
-| `fh-s3` | Signals and Society's own folders move into it: `Computing`, `PowerLines`, `Operations`, `Tapes`, `Initiatives` | The owner's go (given) |
+| `fh-s2` | The vehicle part's own folders move into it. **`fh-s2.1`, `Bulk`, is built** (Framework 0.949.0, Farming 0.23.1); `fh-s2.2` is `Rooms`, `Insides` and `Bridges`; `fh-s2.3` is `Stores`, once the screen preview can run the vehicle part | `fh-s2.2`: card `fh-core-buildings` |
+| `fh-s3` | Signals and Society's own folders move into it: `Computing`, `Operations`, `Tapes`, `Initiatives`; then `PowerLines` | The owner's go (given); `PowerLines`: card `fh-core-buildings` |
 | `fh-s4` | Medical's `Protection` moves into D'thorga Medical | **Built** (Framework 0.948.0, Medical 0.57.0) |
 | `fh-s5` | Each rule one mod alone uses moves to that mod's own `Rules/`, its tests with it | The owner's go (given) |
 | `fh-s6` | The world part: territory, launch, trade, dispatches, the sky, the sea and what each side knows, loaded only with a mod that uses them | Card `fh-parts` |
@@ -95,6 +96,13 @@ The rule is in [`src/AGENTS.md`](../../src/AGENTS.md), "A mod's own code lives i
   `Stores`, the aircraft load screen, **stays in the core until the preview can run the vehicle part**; its home in the table
   says so. And the replay tools (`tools/*/*.csproj`) compile rules by their path: a rule that moves takes its line there with it.
   **Look for both before any move.**
+- **The core's own Defs are a user too, and the tool now shows them** (found 28 Dec 2026, preparing `fh-s2.2`). `Rooms`,
+  `Insides` and `Bridges` looked like the vehicle part's alone, and are not: the core's own Defs build **two generator halls, a
+  stores trunk and a fuel feeder** on them, on every player's build menu, and `PowerLines` has a line transformer there. Moving
+  that code takes those buildings with it, which is the owner's choice (card `fh-core-buildings`), never a plain move. The
+  tool's lists carry a "Core's own Defs" column, and its check refuses a folder bound for a mod whose row does not say what
+  becomes of them (`coreDefs`). The same reading corrected one home: `Runs` is the run harness the tools start the game
+  through, so it stays in the core.
 - **What `fh-s4` taught**: the core's own `Seen` is not open to other mods, so moved code notes through its new mod's `Seen`
   with the same keys; text keys move to the new mod's own Keyed file; a rule's test moves to the new mod's rule tests.
 - **What `fh-s2.1` taught**: a picture moves with its code, and its record under `assets/records/` moves to the same place as
@@ -114,6 +122,7 @@ In `config/decisions.json`, each with the agent's lean:
 | `fh-plants` | Process plants: a part loaded with its users (lean), the core as now, or a first assembly for D'thorga Chemistry |
 | `fh-vehicle-part` | The vehicle part: stays in the Framework's download and is sorted in its own round (lean), or moves into D'thorga Vehicles |
 | `fh-shared-rule` | Whether "a library takes only what two mods use" becomes a shared rule for every game |
+| `fh-core-buildings` | The buildings the core itself puts on every player's build menu (two generator halls, a stores trunk, a fuel feeder, a line transformer): each follows its code into the vehicle part or Signals and Society (lean), they stay for every player, or they become a part loaded with the bigger mods |
 
 ## What changes in other designs
 
