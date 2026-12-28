@@ -10,13 +10,16 @@ towns' initiative kit into Signals and Society (Framework 0.950.0, Signals and S
 the generator halls, the stores trunk and the fuel feeder (Framework 0.954.0, Submarines 0.35.1;
 [as built](#rooms-insides-and-bridges-as-built-fh-s22)); `fh-s2.3`, the aircraft load screen into the vehicle part (Framework
 0.955.0; [as built](#the-load-screen-as-built-fh-s23)), which ends `fh-s2`; and `fh-s3.3`, power lines into Signals and Society
-(Framework 0.956.0, Signals and Society 0.577.0; [as built](#power-lines-as-built-fh-s33)). **The core went from 1,110 files to
-937**, about 20,300 lines fewer. **`fh-s3.4` and `fh-s3.5` are not built, and each waits for a card**: read before moving, neither
-`Operations` nor `Computing` turned out to be Signals and Society's alone ([what the read found](#operations-and-computing-read-before-moving)).
-**Three cards wait**: `fh-operations-home`, `fh-computers-kit`, and `fh-line-settings` (where the power lines' four settings
-live). The owner answered `fh-rooms-without-vf` the same day (whoever is held in a closed room is lost with the vehicles when
-Vehicle Framework itself is removed).
-The other moves are the rest of `fh-s2`, `fh-s3` and `fh-s5`, and `fh-s6` to `fh-s8` in `config/designs/fh.json`. **The owner
+(Framework 0.956.0, Signals and Society 0.577.0; [as built](#power-lines-as-built-fh-s33)). **The world part is built too,
+`fh-s6`** (Framework 0.957.0; [as built](#the-world-part-as-built-fh-s6)): 97 files and 41 rules, about 20,300 lines, eleven
+components and 17 patched methods now load only with Vehicle Framework, Signals and Society or D'thorga Industry. With it went
+**the end of `fh-s3`** on the owner's three cards (`Operations` with the world part, `Computing` stays as a kit, two power line
+settings hidden without Signals and Society) and **the end of `fh-s5`**: eleven more rules to the mod that uses each
+([as built](#the-last-rules-as-built-fh-s52-fh-s54-fh-s55)). **The core went from 1,110 files to 788**, about 39,000 lines
+fewer. **Three cards wait**, each on a choice the agent made while building: `fh-world-settings-hidden`, `fh-merchants-home` and
+`fh-launch-home` (`Launch` stayed whole in the core, for the satellite kit). The owner answered `fh-rooms-without-vf` the same
+day (whoever is held in a closed room is lost with the vehicles when Vehicle Framework itself is removed).
+What is left is `fh-s7` to `fh-s9` in `config/designs/fh.json`, and `fh-s6.2` if the owner splits `Launch`. **The owner
 answered all six cards on 28 Dec 2026** ("The owner's choices", below): the buildings the core carries follow their code, the
 shared world code and process plants each become a part of the Framework, the kits promised to other authors stay, and the
 vehicle part is sorted in its own round, and **the rule is now a shared rule for every game** (card `fh-shared-rule`;
@@ -92,10 +95,10 @@ in the core"), on the owner's words above.
 | Slice | What | Waits for |
 | --- | --- | --- |
 | `fh-s2` | The vehicle part's own folders move into it. **`fh-s2.1`, `Bulk`, is built** (Framework 0.949.0, Farming 0.23.1); **`fh-s2.2`, `Rooms`, `Insides` and `Bridges`, is built** (Framework 0.954.0, Submarines 0.35.1; [as built](#rooms-insides-and-bridges-as-built-fh-s22)); **`fh-s2.3`, `Stores`, is built** (Framework 0.955.0; [as built](#the-load-screen-as-built-fh-s23)) | **Built**, all three pieces |
-| `fh-s3` | Signals and Society's own folders move into it. **`fh-s3.1`, `Initiatives`, is built** (Framework 0.950.0, Signals and Society 0.574.0, Industry 0.11.1); **`fh-s3.2`, `Tapes`, is built** (Framework 0.953.0, Signals and Society 0.576.0; as built, below); **`fh-s3.3`, `PowerLines`, is built** (Framework 0.956.0, Signals and Society 0.577.0; [as built](#power-lines-as-built-fh-s33)); `fh-s3.4` `Operations` and `fh-s3.5` `Computing` each wait for a card ([what the read found](#operations-and-computing-read-before-moving)) | Cards `fh-operations-home` and `fh-computers-kit` |
+| `fh-s3` | Signals and Society's own folders move into it. **`fh-s3.1`, `Initiatives`, is built** (Framework 0.950.0, Signals and Society 0.574.0, Industry 0.11.1); **`fh-s3.2`, `Tapes`, is built** (Framework 0.953.0, Signals and Society 0.576.0; as built, below); **`fh-s3.3`, `PowerLines`, is built** (Framework 0.956.0, Signals and Society 0.577.0; [as built](#power-lines-as-built-fh-s33)); `fh-s3.4` `Operations` went with the world part and `fh-s3.5` `Computing` stays in the core as a kit, each on the owner's card ([what the read found](#operations-and-computing-read-before-moving)) | **Built**, or settled by the owner's cards |
 | `fh-s4` | Medical's `Protection` moves into D'thorga Medical | **Built** (Framework 0.948.0, Medical 0.57.0) |
-| `fh-s5` | Each rule one mod alone uses moves to that mod's own `Rules/`, its tests with it. **`fh-s5.1` is built**: 73 of the vehicle part's, with 69 test files (Framework 0.951.0). **`fh-s5.3` is built**: 33 of Signals and Society's, with 32 test files (Framework 0.952.0, Signals and Society 0.575.0, Industry 0.11.2). `fh-s5.2` is the 14 vehicle rules a core file that stays still uses; `fh-s5.5` the 11 of Signals and Society's still held back the same way (three by `Operations`; `PowerLineRule` and `PowerStationRule` went with `fh-s3.3`; originally five by `Operations` and `PowerLines`, which wait for `fh-s3.3` and `fh-s3.4`; eight by `HallRule` and other core rules; the four tape rules went with `fh-s3.2`); `fh-s5.4` the small mods' eight | The owner's go (given) |
-| `fh-s6` | The world part: territory, launch, trade, dispatches, the sky, the sea and what each side knows, loaded only with a mod that uses them | Nothing (the owner: a part of the Framework); to be planned file by file first |
+| `fh-s5` | Each rule one mod alone uses moves to that mod's own `Rules/`, its tests with it. **`fh-s5.1` is built**: 73 of the vehicle part's, with 69 test files (Framework 0.951.0). **`fh-s5.3` is built**: 33 of Signals and Society's, with 32 test files (Framework 0.952.0, Signals and Society 0.575.0, Industry 0.11.2). `fh-s5.2` is the 14 vehicle rules a core file that stays still uses; `fh-s5.5` the 11 of Signals and Society's still held back the same way (three by `Operations`; `PowerLineRule` and `PowerStationRule` went with `fh-s3.3`; originally five by `Operations` and `PowerLines`, which wait for `fh-s3.3` and `fh-s3.4`; eight by `HallRule` and other core rules; the four tape rules went with `fh-s3.2`); `fh-s5.4` the small mods' eight. **`fh-s5.2`, `fh-s5.4` and `fh-s5.5` are built** as far as each rule is free to go (Framework 0.957.0; [as built](#the-last-rules-as-built-fh-s52-fh-s54-fh-s55)) | **Built**; the rules a core file still uses stay |
+| `fh-s6` | The world part: territory, trade, dispatches, the sky, the sea, what each side knows and factions' plans of attack, loaded only with a mod that uses them. **Built** (Framework 0.957.0; [as built](#the-world-part-as-built-fh-s6)). `Launch` and `WorldLines` stayed in the core | **Built**; `fh-s6.2`, splitting `Launch`, waits for card `fh-launch-home` |
 | `fh-s7` | Process plants as a part, loaded with D'thorga Chemistry and the others that use them | Nothing (the owner: a part of the Framework) |
 | `fh-s8` | The vehicle part sorted the same way: 136,000 lines, some of them our own vehicles' and not every vehicle's | The core's moves first (the owner: stay, and sort in its own round) |
 | `fh-s9` | Measured: the three starts of `fwc-s4` before the moves, and again after | The night queue |
@@ -270,7 +273,9 @@ namespaces and names kept, with two test files, three Def files, three text file
     `LineMachines`, `LineFetch`, `World/PowerLine` and `PowerLinePlanned`): fuel and water lines draw with them.
 - **Opened for the move**: `PowerLineWorks.DevFinish` and `WorldLineEnemies.Day` were `internal`, and are `public`.
 - **The four settings stay in the Framework's window** [A]: lines wear and raiders cut lines are read by the core's fuel and
-  water lines too; fires and tapping only by the moved code. Card `fh-line-settings` asks whether those two should follow.
+  water lines too; fires and tapping only by the moved code. **The owner's answer to card `fh-line-settings` (28 Dec 2026):
+  "Leave them, but hide the two without Signals and Society".** Built in Framework 0.957.0: the settings window draws fires and
+  tapping, and the setup wizard asks of them, only while Signals and Society is active. No value moved.
 - **The drawing scripts follow the pictures**: `draw_power_lines.py` writes each picture to the mod that ships it, and
   `draw_power_places.py` and the power cable half of `draw_sea_cables.py` write to Signals and Society.
 - **Left as they were**: art requests of earlier nights that name the old picture paths as style references, as records of
@@ -289,6 +294,99 @@ because no other mod's files name them. Reading the code showed more [observed],
 - **Why the tool missed it**: `framework-homes.py` counts the mods whose files name a folder. A use that reaches a folder through
   another core file (the vehicle part through `MotorPools`) is not counted, and a promise to other authors is in no file it reads.
   **Read a folder's saved components and its design record before trusting "one mod alone uses it".**
+- **The owner answered both cards on 28 Dec 2026, each as the agent leaned.** `Operations` went with the world part
+  (Framework 0.957.0), whole and with no call turned round. `Computing` stays in the core as a kit, as the satellite kit does;
+  its row in the homes table says so, and `sv-s7` keeps its path.
+
+## The world part, as built (`fh-s6`)
+
+**Built on 28 Dec 2026** (Framework 0.957.0, Signals and Society 0.577.1, Industry 0.11.3), on the owner's cards `fh-parts` and
+`fh-operations-home`. The part is its own code file, `PhobosFramework.World.dll`, built from `src/PhobosFramework.World` into
+`mods/PhobosFramework/Mods/World/`. `LoadFolders.xml` loads it while **Vehicle Framework, Signals and Society or D'thorga
+Industry** is active. Every class kept its namespace and name, so no save needs converting.
+
+| What moved | How much |
+| --- | --- |
+| Whole folders | `Dispatches` (15 files), `Skies` (10), `Operations` (7), `Sea` (2), `Knowledge` (2) |
+| Most of a folder | `WorldMap` 43 of 49, `Trade` 8 of 11, `Incidents` 6 of 8 |
+| Single files | `Buildings/NoticedWorks.cs`, and three dev-mode action files |
+| Rules | 41, among them the radar sum, the path loss, the sea voyage, way-finding and the attack plans |
+| Defs, texts, pictures | 20 Def files, 278 English texts (nine files whole, three new ones cut from core files), six pictures with their records |
+| What every player no longer pays for | Eight game components and three world components, and 17 of the core's 68 patched methods |
+
+- **Read in the game's code before building** [observed, the 1.7 decompile]: `IfModActive="a,b,c"` loads a folder for any one of
+  the mods named. A mod's code files load in the order of the lines in `LoadFolders.xml`, and each is checked as it loads, so
+  **the world part's lines sit before the vehicle part's**, which builds on it.
+- **Who refers to it**: the vehicle part and Signals and Society, and through them Vehicles, Farming, Submarines and Industry.
+  The core never names it. A small mod's code cannot name a moved class: its project has no reference to the part.
+- **The core's uses, turned round** [A], each in a core file that was already there:
+
+| The core needed | Now |
+| --- | --- |
+| Territory's figures, whether it stands down, the most a traveller's way can be lost by, whether the sky is in use (the settings window and the load line) | `IPhobosWorldPart`, which the part gives the core at start-up as `FrameworkMod.World`; empty without the part |
+| A staged build telling the notice kit that a work was built, lost or changed | `IPhobosWorkNotices` in `StagedBuild.cs`, filled by the part's `NoticedWorks` |
+| A missile strike telling a town of its dead | `MissileStrikes.TownLost`, a hook the part fills |
+| `SiteStage`, the base of a staged build's own map stage | The class sits in the core's `WorldMap/CaravanHands.cs` |
+| The UI kit's world map buttons, which territory's own patch drew | One patch in the core's `KitWorldButtons`; territory's button is now a kit button, placed first |
+| A town shop naming the goods family a hall must make | `hallMaking` is the family's Def name, a string, so the shop's Def needs no class of the part |
+
+- **Stayed in the core, against the slice's first name** [A]:
+  - **`Launch`** (22 files). The satellite kit, promised to other authors on the Framework alone, launches through five of its
+    files. The other fifteen are missiles', and could follow: card `fh-launch-home`, slice `fh-s6.2`.
+  - **`WorldLines`** (20 files). The hygiene tie-in loads without the world part and lays water lines with it, and the line
+    example mod builds on it.
+  - **Merchants and town shops** (three files of `Trade`). They sell every mod's goods through data: D'thorga Medical's
+    supplier is one of the merchants. Card `fh-merchants-home`.
+  - **Six files of `WorldMap`** the core itself reads: world places, a tile's air, sea and ground, a caravan's hands, and the
+    hook Industry's halls fill.
+- **The settings window and the wizard** [A]: without the part, the sections "Territory" and "Flights over the world map" and
+  all of "Other factions" but "Introduce new merchants" are not drawn, and nine wizard questions are not asked. Nothing reads
+  those settings then. A value chosen earlier is kept. Card `fh-world-settings-hidden` asks whether hidden is right.
+- **What a game with the Framework and none of the three mods no longer has**: factions holding land, slower crossing, losing
+  the way at night, towns' kinds and losses, factions' plans of attack and a raid letter's reason, help called from other
+  factions, the picture of the sky, remote trade and town trucks. Most needed a vehicle or a radio to matter. **Two did not**
+  [observed]: a comms console's call for a supply drop, and parts or fuel for a stuck gravship, worked with the Framework and
+  Odyssey alone. They went with `Dispatches`, as the slice named it; the guide's page says what it needs now. A save from such
+  a game shows one error for each of the eleven components at its next load and drops what they kept.
+- **The tool learnt the part**: `config/framework-homes.json` has the family "world part" and says which mods need it, so a
+  file new to the core that only the vehicle part and Signals and Society use is now refused, with the world part named.
+- **What this move taught**:
+  - **A use through data is no file's use.** The tool gave `Trade` to the world part; the medical supplier's Def, in the core's
+    own XML, showed otherwise. Read the Defs a folder serves before moving it.
+  - **A use by a member's full name** (`WorldMap.Territory.F`) hides from a search by type name. The build found eleven.
+  - **A kit's patch may live in code that is no kit's.** The world map buttons were drawn by territory's patch; moved with it,
+    the kit would have stopped drawing for another author.
+  - **A test that asks for a load-after** took the part for a tie-in with the mods that switch it on. Those mods load after the
+    Framework, so `tests/test_tie_in_load_order.py` now asks instead that such a part refers to none of their projects.
+- **What a next game would need**: nothing here is shared code yet. Another game's library would need its own way to load a
+  part only with its users, and the kit's reader of who uses a file, as the shared rule says.
+
+## The last rules, as built (`fh-s5.2`, `fh-s5.4`, `fh-s5.5`)
+
+**Built on 28 Dec 2026** (Framework 0.957.0), in the same commit as the world part, since most of the rules held back were held
+by files that went there.
+
+| Rules | Went to | Tests |
+| --- | --- | --- |
+| `BridgeRule`, `HullPlanRule`, `RoomRoundTripRule`, `RowPlanRule` (`fh-s5.2`) | The vehicle part | Four files, to its rule tests |
+| `HeavyLandingRule`, `RollRule`, `WorldRangeRule` (`fh-s5.2`); `AttackPlanRule`, `AttackReasonRule`, `StorePlaceRule` (`fh-s5.5`) | The world part, among its 41 | Stay in the Framework's rule tests |
+| `FieldWorkRule`, `HarvestRule` | D'thorga Farming | A new project, `tests/PhobosFarming.Rules.Tests` |
+| `SmokeBook` | D'thorga Industry | A new project, `tests/PhobosIndustry.Rules.Tests` |
+| `VitaminDRule` | D'thorga Medical, its `Sunlight` part | To Medical's rule tests |
+| `DefRenameRule`, `RearmRule` | D'thorga Patches (its Harrier and aircraft rearm parts) | To Patches' rule tests |
+| `BedWaterRule` | The Framework's hygiene tie-in | Stays in the Framework's rule tests |
+
+- **The Framework's rule tests keep covering its parts** [A]: `tests/PhobosFramework.Rules.Tests` compiles the world part's and
+  the hygiene tie-in's rules too, so 39 test files did not move. A rule that goes to another mod takes its tests with it.
+- **The vehicle part's rule tests take the core's and the world part's rules whole** [A], as Signals and Society's do, in place
+  of 33 lines that each named one rule.
+- **Still in the core, each used by a core file that stays**: of `fh-s5.2`, `AttackRunRule`, `CabinLayoutRule`, `DarkAimRule`,
+  `OrbitRule`, `PartLoadRule`, `SignatureRule`, `StandingOrderRule` and `TankRule`; of `fh-s5.5`, `AlmanacRule`, `CarriageRule`,
+  `GoodsPriceRule`, `GoodsTownRule`, `IndustryDealRule`, `IndustryWorldRule`, `InitiativeRule` and `PlanLifeRule`. Five of the
+  first list are held by `Launch` and would follow it. `fh-s5.4` counted three rules of D'thorga Patches: the third,
+  `BatteryChargeRule`, stays, since the core's `StorageBatteryRule` uses it.
+- **Every test file moved whole**: 7,635 rule tests ran after the move, in nine projects, and the one test changed was a path
+  to a moved Def file.
 
 ## The owner's choices
 
@@ -304,6 +402,11 @@ table, and their cards are gone from `config/decisions.json`. **A seventh, `fh-r
 | `fh-shared-rule` | **Yes, every repository**: the rule is phobos-modkit's `rules/libraries.md` (kit 1.350.0), read before writing a mod's code, and `src/AGENTS.md` keeps only what is RimWorld's own |
 | `fh-core-buildings` | **Each follows its code**: the generator halls, the stores trunk and the fuel feeder go with the rooms code into the vehicle part (`fh-s2.2`); the line transformer goes with the power lines into Signals and Society (`fh-s3.3`) |
 | `fh-rooms-without-vf` | **Lost with the vehicles**: removing Vehicle Framework itself from a save loses whoever and whatever a closed room holds; nothing goes back into the core for it |
+| `fh-line-settings` | **"Leave them, but hide the two without Signals and Society"**: the power lines' four settings stay in the Framework's window; fires and tapping show only with Signals and Society (Framework 0.957.0) |
+| `fh-operations-home` | **"With the world part (fh-s6)"**: factions' plans of attack and the raids' accounts moved there whole (Framework 0.957.0) |
+| `fh-computers-kit` | **"Stay in the Framework, as the satellite kit does"**: the computers kit stays in the core, so another author can build on it with the Framework alone |
+
+The last three were answered on 28 Dec 2026 too, after `fh-s3.3`, each as the agent leaned.
 
 The questions as they were asked:
 
@@ -316,6 +419,9 @@ The questions as they were asked:
 | `fh-shared-rule` | Whether "a library takes only what two mods use" becomes a shared rule for every game: yes, every repository (lean), or RimWorld only for now |
 | `fh-core-buildings` | The buildings the core itself puts on every player's build menu (two generator halls, a stores trunk, a fuel feeder, a line transformer): each follows its code into the vehicle part or Signals and Society (lean), they stay for every player, or they become a part loaded with the bigger mods |
 | `fh-rooms-without-vf` | Closed rooms load only with Vehicle Framework since `fh-s2.2`, so removing Vehicle Framework itself loses the people and goods held in them, where before they were set down at home with a letter: keep it so, lost with the vehicles (lean), or keep the ledger in the core (about three of the eighteen moved files, loaded by every player again) |
+| `fh-line-settings` | The power lines' four settings after the lines moved to Signals and Society: leave all four in the Framework, move fires and tapping to Signals and Society, or leave them and hide those two without it (lean) |
+| `fh-operations-home` | Where `Operations` goes, once read: with the world part (lean), or into Signals and Society as first planned, with an interface of about twelve calls and a save conversion |
+| `fh-computers-kit` | The computers kit: stay in the Framework as the satellite kit does (lean), move to Signals and Society anyway, or become a part of its own |
 
 ## What changes in other designs
 
@@ -324,9 +430,12 @@ The questions as they were asked:
   never its assembly. The other was another download for players, which a part is not. Its `fwc-s2` (the wizard asks once about
   the D'thorga world) **waits for card `fh-parts`**: with a world part, a small-mod player never has the world to be asked
   about, and the question is left for a player with Vehicle Framework and no Signals and Society. `fwc-s3` is unchanged.
-  `fwc-s4`'s three starts become the "before" of `fh-s9`.
+  `fwc-s4`'s three starts become the "before" of `fh-s9`. **The world part is built (Framework 0.957.0), so `fwc-s2` is now
+  that smaller question**, and its files are in `src/PhobosFramework.World/`.
 - **Slices waiting to be built that name a folder bound to move**: `f35-s3` (`Stores`), `sv-s7` (`Computing`), `fwc-s2`
   (`Operations`). Their `touches` change in the commit that moves the folder. Twenty-six more name folders that stay.
+  **With the world part, ten lists had paths changed** (`ar`, `f35`, `fa`, `fh`, `fwc`, `sub`, `sv`, `wi`, `wl` and the code
+  guards): each names the same file in its new place. `Computing` stays, so `sv-s7` is unchanged.
 - **[Fewer, broader mods](archive/mod-consolidation.md)** (owner, 7 Nov 2026) is kept: no new mod is made. Its line that the
   Framework "must stay free of content" is what this work returns to.
 - **[The architecture page](architecture.md)** and the generated tables in [building.md](building.md) change with the first

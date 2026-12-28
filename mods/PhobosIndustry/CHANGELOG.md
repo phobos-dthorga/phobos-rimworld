@@ -4,6 +4,25 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.11.3] - 2026-12-28 - Draft
+
+Needs D'thorga Framework 0.957.0 and D'thorga Signals and Society 0.577.1. This is slice fh-s5.4 and slice fh-s6.1 of docs/development/framework-homes.md, on the owner's direction of 28 Dec 2026: the world code
+this mod builds on (goods families, the ground sheet, where an industry may stand) moved from the Framework's core into its world part, the smoke book came here, and this mod is built again. No
+setting is added, removed or given a new default.
+
+### Changed
+
+- **Built for D'thorga Framework 0.957.0**, which keeps its world code in a part that loads whenever this mod is active. Nothing changes in play.
+
+### For modders
+
+- SmokeBook, the rule that keeps each tile's smoke, ships in this mod's code file now, under the same name and namespace (Phobos.Framework.Rules). Its tests are in a project of this mod's own.
+- A town shop's hallMaking is read as the goods family's Def name.
+
+### Save compatibility
+
+- Safe to update mid-game. Update D'thorga Framework to 0.957.0 and Signals and Society to 0.577.1 at the same time: with an older Framework this version would not load.
+
 ## [0.11.2] - 2026-12-28 - Draft
 
 Needs D'thorga Framework 0.952.0 and D'thorga Signals and Society 0.575.0. Slice fh-s5.3 of docs/development/framework-homes.md, on the owner's direction of 28 Dec 2026: the gazette's rule moved from the

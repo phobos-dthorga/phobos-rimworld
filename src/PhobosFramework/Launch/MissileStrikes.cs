@@ -51,6 +51,9 @@ public static class MissileStrikes
 {
     /// <summary>A town with no map open was struck, and lost this many of its people.</summary>
     public static event Action<Settlement, WorldObject_PhobosMissile, int>? StruckTown;
+    /// <summary>A town lost people to a strike that left it standing: the Framework's world part keeps the town's losses (its TownLosses), and sets this as
+    /// it starts (Framework 0.957.0), so the launch kit names nothing of the world's towns.</summary>
+    public static Action<Settlement, int>? TownLost;
 
     /// <summary>The missile has arrived: strike, and tell.</summary>
     public static void Arrive(WorldObject_PhobosMissile missile)
@@ -86,7 +89,7 @@ public static class MissileStrikes
             NuclearTownEnd ending = figures.warhead == WarheadKind.Nuclear ? FrameworkMod.Settings.nuclearTown : NuclearTownEnd.HeavyLosses;
             if (ending == NuclearTownEnd.HeavyLosses)
             {
-                if (people > 0) TownLosses.Struck(town, people);
+                if (people > 0) TownLost?.Invoke(town, people);
                 end = figures.warhead == WarheadKind.HighBurst ? StrikeEnd.HighBurst : StrikeEnd.BySums;
             }
             else

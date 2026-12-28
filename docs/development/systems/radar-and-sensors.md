@@ -63,7 +63,7 @@ flowchart LR
 
 | Piece | Figure or rule | Where | Status |
 | --- | --- | --- | --- |
-| Echo | NAWCWD TP 8347 two-way form, sections 4-3 and 4-4 | `src/PhobosFramework/Rules/RadarRule.cs` (`EchoDbm`) | Built |
+| Echo | NAWCWD TP 8347 two-way form, sections 4-3 and 4-4 | `src/PhobosFramework.World/Rules/RadarRule.cs` (`EchoDbm`) | Built |
 | Target as a gain | Gσ = 10 log σ + 20 log f(MHz) − 38.54 | `RadarRule.TargetGainConstantDb` | Built |
 | Seeing a target | 21.1 dB above noise for a flickering target (Swerling 1); 13.1 dB for a steady one | `RadarRule.FluctuatingTargetSnrDb`, `SteadyTargetSnrDb` | Built |
 | Noise | `NoiseFloor.ThermalDbm(bandwidth, noise figure)` | `src/PhobosRadio/Physics/NoiseFloor.cs` | Built |
@@ -72,8 +72,8 @@ flowchart LR
 | Clutter | +10 dB (`radarClutterDb`) when looking down on a target or a target below 100 m; a radar that tells moving targets pays none but loses still ones | `RadarRule`, `CarriedRadars.cs` | Built |
 | Rain | ITU-R P.838-3 by band; rain rate × 6 mm/h over a 20 km cell (`radarRainCellKm`); range falls as 1/40 of the dB lost; on a map only | `RadarRule.RainDbPerKm`, `RangeInRainMetres` | Built |
 | Heard by a warning receiver | One-way sum (`HeardRangeMetres`) | `RadarRule` | Built |
-| Jamming on the colony picture | Burn-through by the sum (`BurnThroughRule`): R = radius × factor × √(d ÷ radius), factor = ((P·G) ÷ (10 kW·30 dBi))^¼ | `src/PhobosFramework/Rules/BurnThroughRule.cs` | Built |
-| Jamming of one radar by an aircraft's own (F-35B JS17) | Noise over the jammed radar's floor, one way, spread over 200 MHz (`RadarJamRule.RaiseDb`); 30 dB less where what it looks at is not in line with the jammer; range falls as 1/40 of the dB. A site on the world map through `SkySight.RegisterNoise`, a hostile vehicle on a map through `AirCombat.RadarSeesAt`. Only near the jammer's own frequency (12%), ahead, over the horizon; a site's is `radarMegahertz` | `src/PhobosFramework/Rules/RadarJamRule.cs`, `src/PhobosFramework.Vehicles/Service/AimedJamming.cs` | Built (Framework 0.943.0); on no aircraft of ours yet |
+| Jamming on the colony picture | Burn-through by the sum (`BurnThroughRule`): R = radius × factor × √(d ÷ radius), factor = ((P·G) ÷ (10 kW·30 dBi))^¼ | `src/PhobosFramework.World/Rules/BurnThroughRule.cs` | Built |
+| Jamming of one radar by an aircraft's own (F-35B JS17) | Noise over the jammed radar's floor, one way, spread over 200 MHz (`RadarJamRule.RaiseDb`); 30 dB less where what it looks at is not in line with the jammer; range falls as 1/40 of the dB. A site on the world map through `SkySight.RegisterNoise`, a hostile vehicle on a map through `AirCombat.RadarSeesAt`. Only near the jammer's own frequency (12%), ahead, over the horizon; a site's is `radarMegahertz` | `src/PhobosFramework.World/Rules/RadarJamRule.cs`, `src/PhobosFramework.Vehicles/Service/AimedJamming.cs` | Built (Framework 0.943.0); on no aircraft of ours yet |
 | Jamming on a carried radar | No term in its `Reach()` (as read on 8 Dec) | `CarriedRadar.cs` | Planned: see [autonomous aircraft](../autonomous-aircraft.md) UA27 |
 | World-map rain for the weather radar | `BackboneWeather.RainAt(tile)` exists; the picture's rain is null off a map | | Planned: UA11 |
 
@@ -168,7 +168,7 @@ emitters (EW15, RD17: `JammerHunters`, behind its settings). Enemy aircraft that
 
 | File | What it holds |
 | --- | --- |
-| `src/PhobosFramework/Rules/RadarRule.cs`, `BurnThroughRule.cs`, `SkyRule.cs` | The sums, shared with the Framework |
+| `src/PhobosFramework.World/Rules/RadarRule.cs`, `BurnThroughRule.cs`, `SkyRule.cs` | The sums, shared with the Framework |
 | `src/PhobosFramework.Vehicles/Service/CarriedRadars.cs`, `OnMapFlight.cs`, `Transponder.cs`, `EmissionControl.cs`, `AimedJamming.cs`, `AirCombat.cs` | Carried radar data, airborne state, identity, what it sends, jamming one radar, aircraft combat |
 | `src/PhobosRadio.Vehicles/CarriedRadar.cs`, `CarriedRadarLink.cs`, `DataLinks.cs`, `CarriedRadarSorties.cs`, `AircraftRadarTargets.cs`, `DirectionFinding.cs` | Carried pictures, sending home, data links, being heard, targets, direction finding |
 | `src/PhobosRadio/Services/RadarPicture.cs`, `EnemyRadars.cs`, `PassiveRadar.cs`, `RadarWarning.cs`, `LivingSky/RadarTracks.cs`, `OverHorizon/` | Colony radar, enemy radar, tracks, early warning |

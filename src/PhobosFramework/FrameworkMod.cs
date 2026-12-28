@@ -394,6 +394,24 @@ public class FrameworkSettings : ModSettings
 }
 
 /// <summary>
+/// What the Framework's world part tells the core's settings window and load line (Framework 0.957.0; docs/development/framework-homes.md, slice
+/// fh-s6): the core keeps the settings, since their saved keys are its own, and names nothing of the part's classes.
+/// </summary>
+public interface IPhobosWorldPart
+{
+    /// <summary>The land each faction holds must be worked out again: a setting it rests on changed.</summary>
+    void TerritoryStale();
+    /// <summary>Territory's figures, from its rules Def.</summary>
+    TerritoryFigures Territory { get; }
+    /// <summary>Territory stands down for another mod that keeps its own.</summary>
+    bool TerritoryStandsDown { get; }
+    /// <summary>The most of its way a caravan can lose in the dark, as a share.</summary>
+    float WayLossMost { get; }
+    /// <summary>Whether anything flies the world's skies in this game: air defences have something to mistake.</summary>
+    bool SkiesInUse { get; }
+}
+
+/// <summary>
 /// D'thorga Framework: the shared library every Phobos RimWorld mod with C# depends on. It holds the gas layer (what a pawn
 /// breathes, the game's and other mods' gases reused first, and the framework's own additive room gases), the health layer the
 /// medical mods share (who the doctors look after, how dangerous a condition is, per-pawn care choices) and the small helpers the
@@ -403,11 +421,17 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.956.0";
+    public const string ModVersion = "0.957.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
     public static FrameworkSettings Settings { get; private set; } = new();
+
+    /// <summary>
+    /// The Framework's world part, while it is loaded (Framework 0.957.0): it sets this as it starts. Null with no mod that uses the world's territory,
+    /// towns, travellers, dispatches or skies, and then nothing of them is in the game.
+    /// </summary>
+    public static IPhobosWorldPart? World { get; set; }
 
     /// <summary>The mod itself, for its folder (Debug/SeenInPlay reads the installed TestRows.tsv there).</summary>
     public static FrameworkMod? Instance { get; private set; }
@@ -523,13 +547,13 @@ public class FrameworkMod : SettingsBookMod
         Tick("framework.factionsHoldLand", "FactionsHoldLand", () => Settings.factionsHoldLand, v =>
         {
             Settings.factionsHoldLand = v;
-            WorldMap.Territory.MarkStale();
+            World?.TerritoryStale();
         }, Defaults.factionsHoldLand);
         Tick("framework.crossingSlowed", "CrossingSlowed", () => Settings.crossingSlowed, v => Settings.crossingSlowed = v, Defaults.crossingSlowed,
-            () => "PhobosFramework_SettingCrossingSlowedDesc".Translate(WorldMap.Territory.F.crossingSlower.ToStringPercent().Named("SHARE"),
-                WorldMap.Territory.F.borderWaitHours.ToString("0.#").Named("HOURS")));
+            () => "PhobosFramework_SettingCrossingSlowedDesc".Translate((World?.Territory ?? new TerritoryFigures()).crossingSlower.ToStringPercent().Named("SHARE"),
+                (World?.Territory ?? new TerritoryFigures()).borderWaitHours.ToString("0.#").Named("HOURS")));
         Tick("framework.travellersLoseWay", "TravellersLoseWay", () => Settings.travellersLoseWay, v => Settings.travellersLoseWay = v, Defaults.travellersLoseWay,
-            () => "PhobosFramework_SettingTravellersLoseWayDesc".Translate(WorldMap.PhobosWayFindingRulesDef.Current.maxLoss.ToStringPercent().Named("SHARE")));
+            () => "PhobosFramework_SettingTravellersLoseWayDesc".Translate((World?.WayLossMost ?? 0f).ToStringPercent().Named("SHARE")));
         Tick("framework.rescues", "Rescues", () => Settings.rescues, v => Settings.rescues = v, Defaults.rescues);
         Tick("framework.keepOutOfBadAir", "KeepOutOfBadAir", () => Settings.keepOutOfBadAir, v => Settings.keepOutOfBadAir = v, Defaults.keepOutOfBadAir);
         Tick("framework.firesNeedAir", "FiresNeedAir", () => Settings.firesNeedAir, v => Settings.firesNeedAir = v, Defaults.firesNeedAir);
@@ -646,10 +670,11 @@ public class FrameworkMod : SettingsBookMod
         else report.Off(landRunning, "setting");
         const string territory = "factions hold land round their towns, shaded on the world map";
         if (!Settings.factionsHoldLand) report.Off(territory, "setting");
-        else if (WorldMap.Territory.StandsDown) report.Off(territory, "RimPacts keeps its own");
+        else if (World == null) report.Off(territory, "no mod that uses the world part");
+        else if (World.TerritoryStandsDown) report.Off(territory, "RimPacts keeps its own");
         else report.On(territory + (Settings.showTerritory ? "" : " (the picture hidden)"));
         const string crossing = "crossing another faction's land is slower without a passage treaty";
-        if (Settings.factionsHoldLand && Settings.crossingSlowed && !WorldMap.Territory.StandsDown) report.On(crossing);
+        if (Settings.factionsHoldLand && Settings.crossingSlowed && World is { TerritoryStandsDown: false }) report.On(crossing);
         else report.Off(crossing, Settings.crossingSlowed ? "no land of ours" : "setting");
         const string way = "caravans can lose their way in the dark";
         if (Settings.travellersLoseWay) report.On(way);
@@ -657,7 +682,7 @@ public class FrameworkMod : SettingsBookMod
         const string shotDown = "what other factions send can be shot down on the way", mistakes = "air defences sometimes fire at friends";
         if (Settings.helpersShotDown) report.On(shotDown);
         else report.Off(shotDown, "setting");
-        if (Settings.friendlyFire && Skies.WorldComponent_PhobosSkies.InUse) report.On(mistakes);
+        if (Settings.friendlyFire && World is { SkiesInUse: true }) report.On(mistakes);
         else report.Off(mistakes, "setting");
         if (OptionalMods.IsActive(OptionalMods.VehicleFramework))
         {
@@ -803,80 +828,95 @@ public class FrameworkMod : SettingsBookMod
                     x => ("PhobosFramework_StoreFull" + x + "Desc").Translate(), "PhobosFramework_SettingStoreFullDesc".Translate());
         }
 
+        // Dispatches, territory and the skies are the Framework's world part's (Framework 0.957.0; docs/development/framework-homes.md, slice fh-s6), which
+        // loads only while Vehicle Framework, D'thorga Signals and Society or D'thorga Industry is active: without it nothing reads these settings, so
+        // they are not shown (the agent's choice, after the owner's card fh-line-settings of 28 Dec 2026 hid two power line settings the same way).
+        // The merchants' introductions are the core's (every mod's goods are sold through them), so that one setting is always shown, in its old place.
         list.Section("PhobosFramework_SectionDispatches".Translate());
-        list.Check("PhobosFramework_SettingRescues".Translate(), ref s.rescues, Defaults.rescues, "PhobosFramework_SettingRescuesDesc".Translate());
-        if (s.rescues)
+        if (World != null)
         {
-            list.Indent();
-            list.Check("PhobosFramework_SettingRescueMechanics".Translate(), ref s.rescueMechanics, Defaults.rescueMechanics, "PhobosFramework_SettingRescueMechanicsDesc".Translate());
-            list.Outdent();
-        }
-        list.Check("PhobosFramework_SettingBeatenRaidsWeaken".Translate(), ref s.beatenRaidsWeaken, Defaults.beatenRaidsWeaken,
-            "PhobosFramework_SettingBeatenRaidsWeakenDesc".Translate(((int)Rules.TownLossRule.RecoverDays).Named("DAYS"),
-                ((int)System.Math.Round(Rules.TownLossRule.LeastDefenderShare * 100)).Named("PERCENT")));
-        list.Check("PhobosFramework_SettingFactionsPlanAttacks".Translate(), ref s.factionsPlanAttacks, Defaults.factionsPlanAttacks,
-            "PhobosFramework_SettingFactionsPlanAttacksDesc".Translate());
-        list.Check("PhobosFramework_SettingMerchantIntroductions".Translate(), ref s.merchantIntroductions, Defaults.merchantIntroductions,
-            "PhobosFramework_SettingMerchantIntroductionsDesc".Translate());
-        list.Check("PhobosFramework_SettingLandShapesTowns".Translate(), ref s.landShapesTowns, Defaults.landShapesTowns, "PhobosFramework_SettingLandShapesTownsDesc".Translate());
-        if (s.landShapesTowns)
-        {
-            list.Indent();
-            list.Check("PhobosFramework_SettingLandShapesRunningWorlds".Translate(), ref s.landShapesRunningWorlds, Defaults.landShapesRunningWorlds,
-                "PhobosFramework_SettingLandShapesRunningWorldsDesc".Translate());
-            list.Outdent();
-        }
-
-        // Framework 0.695.0: territory (docs/development/territories.md, TE8 and its settings).
-        list.Section("PhobosFramework_SectionTerritory".Translate());
-        if (list.Check("PhobosFramework_SettingFactionsHoldLand".Translate(), ref s.factionsHoldLand, Defaults.factionsHoldLand, "PhobosFramework_SettingFactionsHoldLandDesc".Translate()))
-            WorldMap.Territory.MarkStale();
-        if (s.factionsHoldLand)
-        {
-            list.Indent();
-            list.Check("PhobosFramework_SettingShowTerritory".Translate(), ref s.showTerritory, Defaults.showTerritory, "PhobosFramework_SettingShowTerritoryDesc".Translate());
-            if (s.showTerritory)
-                list.Radio("PhobosFramework_SettingTerritoryShading".Translate(), ref s.territoryShading, Defaults.territoryShading, TerritoryShadings,
-                    shading => shading.ToStringPercent(), null, "PhobosFramework_SettingTerritoryShadingDesc".Translate());
-            TerritoryFigures crossing = WorldMap.Territory.F;
-            list.Check("PhobosFramework_SettingCrossingSlowed".Translate(), ref s.crossingSlowed, Defaults.crossingSlowed,
-                "PhobosFramework_SettingCrossingSlowedDesc".Translate(crossing.crossingSlower.ToStringPercent().Named("SHARE"),
-                    crossing.borderWaitHours.ToString("0.#").Named("HOURS")));
-            list.Outdent();
-        }
-        list.Check("PhobosFramework_SettingTravellersLoseWay".Translate(), ref s.travellersLoseWay, Defaults.travellersLoseWay,
-            "PhobosFramework_SettingTravellersLoseWayDesc".Translate(WorldMap.PhobosWayFindingRulesDef.Current.maxLoss.ToStringPercent().Named("SHARE")));
-
-        list.Section("PhobosFramework_SectionSkies".Translate());
-        list.Check("PhobosFramework_SettingHelpersShotDown".Translate(), ref s.helpersShotDown, Defaults.helpersShotDown, "PhobosFramework_SettingHelpersShotDownDesc".Translate());
-        if (s.helpersShotDown)
-        {
-            list.Indent();
-            list.Check("PhobosFramework_SettingCrashEnemies".Translate(), ref s.crashEnemies, Defaults.crashEnemies, "PhobosFramework_SettingCrashEnemiesDesc".Translate());
-            list.Outdent();
-        }
-        if (OptionalMods.IsActive(OptionalMods.VehicleFramework))
-        {
-            list.Check("PhobosFramework_SettingAircraftShotAt".Translate(), ref s.aircraftShotAt, Defaults.aircraftShotAt, "PhobosFramework_SettingAircraftShotAtDesc".Translate());
-            if (s.aircraftShotAt)
+            list.Check("PhobosFramework_SettingRescues".Translate(), ref s.rescues, Defaults.rescues, "PhobosFramework_SettingRescuesDesc".Translate());
+            if (s.rescues)
             {
                 list.Indent();
-                list.Check("PhobosFramework_SettingCrewlessIgnoreDefences".Translate(), ref s.crewlessIgnoreDefences, Defaults.crewlessIgnoreDefences,
-                    "PhobosFramework_SettingCrewlessIgnoreDefencesDesc".Translate());
-                if (!s.crewlessIgnoreDefences)
-                    list.Radio("PhobosFramework_SettingCrewlessRisk".Translate(), ref s.crewlessRiskPercent, Defaults.crewlessRiskPercent, FrameworkSettings.CrewlessRiskChoices,
-                        percent => "PhobosFramework_CrewlessRiskOption".Translate(percent.Named("PERCENT")), null, "PhobosFramework_SettingCrewlessRiskDesc".Translate());
+                list.Check("PhobosFramework_SettingRescueMechanics".Translate(), ref s.rescueMechanics, Defaults.rescueMechanics, "PhobosFramework_SettingRescueMechanicsDesc".Translate());
                 list.Outdent();
             }
+            list.Check("PhobosFramework_SettingBeatenRaidsWeaken".Translate(), ref s.beatenRaidsWeaken, Defaults.beatenRaidsWeaken,
+                "PhobosFramework_SettingBeatenRaidsWeakenDesc".Translate(((int)Rules.TownLossRule.RecoverDays).Named("DAYS"),
+                    ((int)System.Math.Round(Rules.TownLossRule.LeastDefenderShare * 100)).Named("PERCENT")));
+            list.Check("PhobosFramework_SettingFactionsPlanAttacks".Translate(), ref s.factionsPlanAttacks, Defaults.factionsPlanAttacks,
+                "PhobosFramework_SettingFactionsPlanAttacksDesc".Translate());
         }
-        if (Skies.WorldComponent_PhobosSkies.InUse)
-            list.Check("PhobosFramework_SettingFriendlyFire".Translate(), ref s.friendlyFire, Defaults.friendlyFire, "PhobosFramework_SettingFriendlyFireDesc".Translate());
+        list.Check("PhobosFramework_SettingMerchantIntroductions".Translate(), ref s.merchantIntroductions, Defaults.merchantIntroductions,
+            "PhobosFramework_SettingMerchantIntroductionsDesc".Translate());
+        if (World is { } world)
+        {
+            list.Check("PhobosFramework_SettingLandShapesTowns".Translate(), ref s.landShapesTowns, Defaults.landShapesTowns, "PhobosFramework_SettingLandShapesTownsDesc".Translate());
+            if (s.landShapesTowns)
+            {
+                list.Indent();
+                list.Check("PhobosFramework_SettingLandShapesRunningWorlds".Translate(), ref s.landShapesRunningWorlds, Defaults.landShapesRunningWorlds,
+                    "PhobosFramework_SettingLandShapesRunningWorldsDesc".Translate());
+                list.Outdent();
+            }
+
+            // Framework 0.695.0: territory (docs/development/territories.md, TE8 and its settings).
+            list.Section("PhobosFramework_SectionTerritory".Translate());
+            if (list.Check("PhobosFramework_SettingFactionsHoldLand".Translate(), ref s.factionsHoldLand, Defaults.factionsHoldLand, "PhobosFramework_SettingFactionsHoldLandDesc".Translate()))
+                World?.TerritoryStale();
+            if (s.factionsHoldLand)
+            {
+                list.Indent();
+                list.Check("PhobosFramework_SettingShowTerritory".Translate(), ref s.showTerritory, Defaults.showTerritory, "PhobosFramework_SettingShowTerritoryDesc".Translate());
+                if (s.showTerritory)
+                    list.Radio("PhobosFramework_SettingTerritoryShading".Translate(), ref s.territoryShading, Defaults.territoryShading, TerritoryShadings,
+                        shading => shading.ToStringPercent(), null, "PhobosFramework_SettingTerritoryShadingDesc".Translate());
+                TerritoryFigures crossing = world.Territory;
+                list.Check("PhobosFramework_SettingCrossingSlowed".Translate(), ref s.crossingSlowed, Defaults.crossingSlowed,
+                    "PhobosFramework_SettingCrossingSlowedDesc".Translate(crossing.crossingSlower.ToStringPercent().Named("SHARE"),
+                        crossing.borderWaitHours.ToString("0.#").Named("HOURS")));
+                list.Outdent();
+            }
+            list.Check("PhobosFramework_SettingTravellersLoseWay".Translate(), ref s.travellersLoseWay, Defaults.travellersLoseWay,
+                "PhobosFramework_SettingTravellersLoseWayDesc".Translate(world.WayLossMost.ToStringPercent().Named("SHARE")));
+
+            list.Section("PhobosFramework_SectionSkies".Translate());
+            list.Check("PhobosFramework_SettingHelpersShotDown".Translate(), ref s.helpersShotDown, Defaults.helpersShotDown, "PhobosFramework_SettingHelpersShotDownDesc".Translate());
+            if (s.helpersShotDown)
+            {
+                list.Indent();
+                list.Check("PhobosFramework_SettingCrashEnemies".Translate(), ref s.crashEnemies, Defaults.crashEnemies, "PhobosFramework_SettingCrashEnemiesDesc".Translate());
+                list.Outdent();
+            }
+            if (OptionalMods.IsActive(OptionalMods.VehicleFramework))
+            {
+                list.Check("PhobosFramework_SettingAircraftShotAt".Translate(), ref s.aircraftShotAt, Defaults.aircraftShotAt, "PhobosFramework_SettingAircraftShotAtDesc".Translate());
+                if (s.aircraftShotAt)
+                {
+                    list.Indent();
+                    list.Check("PhobosFramework_SettingCrewlessIgnoreDefences".Translate(), ref s.crewlessIgnoreDefences, Defaults.crewlessIgnoreDefences,
+                        "PhobosFramework_SettingCrewlessIgnoreDefencesDesc".Translate());
+                    if (!s.crewlessIgnoreDefences)
+                        list.Radio("PhobosFramework_SettingCrewlessRisk".Translate(), ref s.crewlessRiskPercent, Defaults.crewlessRiskPercent, FrameworkSettings.CrewlessRiskChoices,
+                            percent => "PhobosFramework_CrewlessRiskOption".Translate(percent.Named("PERCENT")), null, "PhobosFramework_SettingCrewlessRiskDesc".Translate());
+                    list.Outdent();
+                }
+            }
+            if (world.SkiesInUse)
+                list.Check("PhobosFramework_SettingFriendlyFire".Translate(), ref s.friendlyFire, Defaults.friendlyFire, "PhobosFramework_SettingFriendlyFireDesc".Translate());
+        }
 
         list.Section("PhobosFramework_SectionPowerLines".Translate());
         list.Check("PhobosFramework_SettingPowerLinesWear".Translate(), ref s.powerLinesWear, Defaults.powerLinesWear, "PhobosFramework_SettingPowerLinesWearDesc".Translate());
-        list.Check("PhobosFramework_SettingPowerLinesBurn".Translate(), ref s.powerLinesBurn, Defaults.powerLinesBurn, "PhobosFramework_SettingPowerLinesBurnDesc".Translate());
+        // Fire and tapping are the power lines' alone, which D'thorga Signals and Society brings (Framework 0.956.0), so they are shown only with it
+        // (the owner's card of 28 Dec 2026: "Leave them, but hide the two without Signals and Society"). Wear and cutting hold for fuel and water lines too.
+        bool powerLines = OptionalMods.IsActive(OptionalMods.RadioFramework);
+        if (powerLines)
+            list.Check("PhobosFramework_SettingPowerLinesBurn".Translate(), ref s.powerLinesBurn, Defaults.powerLinesBurn, "PhobosFramework_SettingPowerLinesBurnDesc".Translate());
         list.Check("PhobosFramework_SettingPowerLinesCut".Translate(), ref s.powerLinesCut, Defaults.powerLinesCut, "PhobosFramework_SettingPowerLinesCutDesc".Translate());
-        list.Check("PhobosFramework_SettingPowerLinesTapped".Translate(), ref s.powerLinesTapped, Defaults.powerLinesTapped, "PhobosFramework_SettingPowerLinesTappedDesc".Translate());
+        if (powerLines)
+            list.Check("PhobosFramework_SettingPowerLinesTapped".Translate(), ref s.powerLinesTapped, Defaults.powerLinesTapped, "PhobosFramework_SettingPowerLinesTappedDesc".Translate());
 
         // Only where some mod brings such instruments (D'thorga Weather).
         if (Forecasts.WeatherInstruments.Exist)

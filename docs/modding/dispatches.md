@@ -7,6 +7,9 @@ work that a visitor does, or a way to get there. It is part of D'thorga Framewor
 
 ## Read this first (gotchas)
 
+- **Dispatches are in the Framework's world part**, `PhobosFramework.World.dll` in its `Mods/World` folder, which loads only while
+  Vehicle Framework, D'thorga Signals and Society or D'thorga Industry is active. C# of yours refers to that file as well as
+  `PhobosFramework.dll`, and your Defs are read only then: put them in a folder of your own that loads with one of those mods.
 - **A new kind of load needs no code**, only a `PhobosDispatchDef`.
 - **Neither end has to be the player.** A `DispatchOrder` between two other factions is an order with a start, an end and two times.
 - **Nothing is worked out until a call opens or somebody arrives.** Keep it so in your own classes: `Find()` and `Wanted` should read, never search
@@ -20,7 +23,7 @@ work that a visitor does, or a way to get there. It is part of D'thorga Framewor
 - It shows on every comms console's call to a faction that is not hostile, and on a radio call with D'thorga Radio Framework.
 - Where it does not apply, it is refused with its reason.
 
-From `mods/PhobosFramework/Common/Defs/Phobos/Dispatches.xml`, trimmed to one choice:
+From `mods/PhobosFramework/Mods/World/Common/Defs/Phobos/Dispatches.xml`, trimmed to one choice:
 
 ```xml
 <Phobos.Framework.Dispatches.PhobosDispatchDef>

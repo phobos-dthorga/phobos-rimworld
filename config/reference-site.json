@@ -45,6 +45,7 @@
   ],
   "projects": [
     "src/PhobosFramework",
+    "src/PhobosFramework.World",
     "src/PhobosFramework.Hygiene",
     "src/PhobosFramework.Vehicles",
     "src/PhobosFramework.Vehicles.Hygiene",

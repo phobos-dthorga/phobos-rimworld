@@ -1066,7 +1066,7 @@
     {
       "id": "sub-wm-s1",
       "name": "What each faction knows of her, and her window's list",
-      "touches": ["src/PhobosFramework/Knowledge/", "src/PhobosSubmarines/World/"],
+      "touches": ["src/PhobosFramework.World/Knowledge/", "src/PhobosSubmarines/World/"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -1118,7 +1118,7 @@
     {
       "id": "sub-wm-s4",
       "name": "Their water: caught in someone's water, with its one setting",
-      "touches": ["src/PhobosFramework/WorldMap/Territory.cs", "src/PhobosSubmarines/World/"],
+      "touches": ["src/PhobosFramework.World/WorldMap/Territory.cs", "src/PhobosSubmarines/World/"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -1135,7 +1135,7 @@
     {
       "id": "sub-wm-s5",
       "name": "Port calls, and ports that refuse",
-      "touches": ["src/PhobosFramework/WorldMap/Ports.cs", "src/PhobosSubmarines/World/"],
+      "touches": ["src/PhobosFramework.World/WorldMap/Ports.cs", "src/PhobosSubmarines/World/"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -1152,7 +1152,7 @@
     {
       "id": "sub-wm-s6",
       "name": "Treaties that count tubes",
-      "touches": ["src/PhobosFramework/WorldMap/Treaties.cs", "src/PhobosRadio/Rules/TreatyRule.cs", "src/PhobosRadio/Services/Diplomacy/Treaties.cs"],
+      "touches": ["src/PhobosFramework.World/WorldMap/Treaties.cs", "src/PhobosRadio/Rules/TreatyRule.cs", "src/PhobosRadio/Services/Diplomacy/Treaties.cs"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -1505,7 +1505,7 @@
     {
       "id": "sub-yd-s7",
       "name": "What building her does to a region (Part five)",
-      "touches": ["src/PhobosFramework/Buildings/NoticedWorks.cs", "src/PhobosRadio/Services/LivingEconomy/", "src/PhobosRadio/Space/WatcherSightings.cs"],
+      "touches": ["src/PhobosFramework.World/Buildings/NoticedWorks.cs", "src/PhobosRadio/Services/LivingEconomy/", "src/PhobosRadio/Space/WatcherSightings.cs"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",

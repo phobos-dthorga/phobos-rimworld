@@ -36,38 +36,6 @@ public class PhobosNoticedWorkExtension : DefModExtension
     }
 }
 
-/// <summary>Building work that is a whole great work of its own, built in stages, as others see it.</summary>
-public interface IPhobosNoticedWork : IBuildingWork
-{
-    /// <summary>Whether it is still being built.</summary>
-    bool BeingBuilt { get; }
-    /// <summary>How many of its stages stand, as the player counts them.</summary>
-    int StagesStanding { get; }
-    /// <summary>What its stages still take: the one under way less what was brought, and those after it.</summary>
-    List<(ThingDef What, int Count)> StillWanted();
-    /// <summary>The tick it was begun; below 0 for one begun before this was kept.</summary>
-    int BegunTick { get; }
-    /// <summary>It carries on a work begun as another thing, a frame that gave way to it.</summary>
-    void CarriesOn(int begunTick);
-}
-
-/// <summary>Somebody of another faction's who saw a work, and has not left with word of it yet.</summary>
-public sealed class PhobosWorkWitness : IExposable
-{
-    public Pawn? pawn;
-    public Faction? faction;
-    /// <summary>The work, by its ID number, and how many stages stood when they last saw it.</summary>
-    public int work, stages;
-
-    public void ExposeData()
-    {
-        Scribe_References.Look(ref pawn, "PhobosPawn");
-        Scribe_References.Look(ref faction, "PhobosFaction");
-        Scribe_Values.Look(ref work, "PhobosWork");
-        Scribe_Values.Look(ref stages, "PhobosStages");
-    }
-}
-
 /// <summary>
 /// The great works being built at the colony's homes, and who knows of them. A visitor who saw one tells their people once home; one who dies here, or is
 /// taken prisoner, or joins the colony, never does.
@@ -75,6 +43,17 @@ public sealed class PhobosWorkWitness : IExposable
 /// </summary>
 public static class NoticedWorks
 {
+    /// <summary>What a build in stages in the core asks of this (Framework 0.957.0): set once as the world part starts.</summary>
+    sealed class Notices : IPhobosWorkNotices
+    {
+        public void Gone(Thing work) => NoticedWorks.Gone(work);
+        public void Became(Thing was, Thing now) => NoticedWorks.Became(was, now);
+        public string? InspectLine(Thing work) => NoticedWorks.InspectLine(work);
+        public void Hourly(List<PhobosWorkWitness> witnesses) => NoticedWorks.Hourly(witnesses);
+    }
+
+    internal static void Register() => StagedBuildNotices.Kit = new Notices();
+
     /// <summary>The share of it that must lie under the open sky for a camera above to make it out [A].</summary>
     public const float OpenShare = 0.25f;
 

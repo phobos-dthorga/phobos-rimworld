@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Texts only the Framework's world part asks for, cut out of the core's PhobosFramework.xml when that code moved (Framework 0.957.0;
+       docs/development/framework-homes.md, slice fh-s6). The keys are as they were. -->
+  <PhobosRaidHome_Letter>They came from {TOWN}, about {DISTANCE} to the {DIRECTION}.</PhobosRaidHome_Letter>
+  <PhobosRaidHome_LetterNear>They came from {TOWN}, close by.</PhobosRaidHome_LetterNear>
+  <PhobosAttackReason_TownGone>a town of theirs that is gone</PhobosAttackReason_TownGone>
+  <PhobosAttackReason_WrongParty>the traders your people fell on</PhobosAttackReason_WrongParty>
+  <PhobosAttackReason_WrongShip>the ship your people boarded</PhobosAttackReason_WrongShip>
+  <PhobosAttackReason_WrongShotDown>their people your guns shot from the sky</PhobosAttackReason_WrongShotDown>
+  <PhobosAttackReason_Land>{PLACE}, on their land</PhobosAttackReason_Land>
+  <PhobosAttackReason_Prize>what their raiders saw at {PLACE}</PhobosAttackReason_Prize>
+  <PhobosAttackReason_Letter>They come for {CAUSE}.</PhobosAttackReason_Letter>
+  <PhobosAttackReason_LetterNone>No cause we know of.</PhobosAttackReason_LetterNone>
+  <PhobosRaidAccount_Pane>Their last raid on you: {DATE}, for {CAUSE}; {END}.</PhobosRaidAccount_Pane>
+  <PhobosRaidAccount_PaneNoCause>Their last raid on you: {DATE}, for no cause we know of; {END}.</PhobosRaidAccount_PaneNoCause>
+  <PhobosRaidAccount_UnderWay>still under way</PhobosRaidAccount_UnderWay>
+  <PhobosRaidAccount_BeatenOff>beaten off</PhobosRaidAccount_BeatenOff>
+  <PhobosRaidAccount_Left>they left with none lost</PhobosRaidAccount_Left>
+  <PhobosRaidAccount_Unknown>how it ended is not known</PhobosRaidAccount_Unknown>
+  <PhobosRaidAccount_Planned>They had planned it since {DATE}.</PhobosRaidAccount_Planned>
+  <PhobosRaidAccount_Knew>They knew of {WHAT}.</PhobosRaidAccount_Knew>
+  <PhobosRaidAccount_KnewOne>{WHAT} ({HOW})</PhobosRaidAccount_KnewOne>
+  <PhobosRaidNet_VehiclesBehind>The vehicles of {FACTION} have lost touch under our jamming: they hold back for now.</PhobosRaidNet_VehiclesBehind>
+  <PhobosTownLosses_PaneOne>Lost a fighter to a beaten raid lately; at full strength again in about {DAYS} days.</PhobosTownLosses_PaneOne>
+  <PhobosTownLosses_Pane>Lost about {COUNT} fighters to beaten raids lately; at full strength again in about {DAYS} days.</PhobosTownLosses_Pane>
+  <PhobosRaidReach_Tab>Who may raid</PhobosRaidReach_Tab>
+  <PhobosRaidReach_Title>Who may raid {COLONY}</PhobosRaidReach_Title>
+  <PhobosRaidReach_Hint>The towns of your enemies whose raids may come here, most likely first. A raid sets out from a town of its faction: bigger towns and nearer ones send more. When raids come, and who sends them, is still your storyteller's choice.</PhobosRaidReach_Hint>
+  <PhobosRaidReach_None>None of your enemies has a town on this part of the world.</PhobosRaidReach_None>
+  <PhobosRaidReach_Share>about {PERCENT}% of {FACTION}'s raids here</PhobosRaidReach_Share>
+  <PhobosRaidReach_Size>{KIND} of about {PEOPLE}</PhobosRaidReach_Size>
+  <PhobosRaidReach_SizeUnknown>size not known</PhobosRaidReach_SizeUnknown>
+  <PhobosRaidReach_Where>{DISTANCE} to the {DIRECTION}</PhobosRaidReach_Where>
+  <PhobosRaidReach_Losses>Short of about {COUNT} fighters after a beaten raid</PhobosRaidReach_Losses>
+  <PhobosRaidReach_RowTip>Click to show {TOWN} on the world map.</PhobosRaidReach_RowTip>
+  <PhobosFramework_TerritoryToggle>Territory: the land each faction holds, shaded in its colour. A town held until the peace is shaded in its holder's colour, paler and cross-hatched, inside its owner's border.</PhobosFramework_TerritoryToggle>
+  <PhobosFramework_TerritoryToggleWaiting>The land is being worked out.</PhobosFramework_TerritoryToggleWaiting>
+  <PhobosFramework_TerritoryToggleHeld>{TILES} tiles held by {HOLDERS} factions, last worked out {PERIOD} ago.</PhobosFramework_TerritoryToggleHeld>
+  <PhobosFramework_TerritoryNobodys>Nobody's land</PhobosFramework_TerritoryNobodys>
+  <PhobosFramework_TerritoryLandOf>Land of {FACTION}, from {TOWN}</PhobosFramework_TerritoryLandOf>
+  <PhobosFramework_TerritoryWatersOf>Waters of {FACTION}, off {TOWN}</PhobosFramework_TerritoryWatersOf>
+  <PhobosFramework_TerritoryLandHeld>Land of {OWNER}, from {TOWN}, held by {FACTION} until the peace</PhobosFramework_TerritoryLandHeld>
+  <PhobosFramework_TerritoryWatersHeld>Waters of {OWNER}, off {TOWN}, held by {FACTION} until the peace</PhobosFramework_TerritoryWatersHeld>
+  <PhobosLand_Pane>Land: {GRADE}</PhobosLand_Pane>
+  <PhobosLand_Poor>poor</PhobosLand_Poor>
+  <PhobosLand_Meagre>meagre</PhobosLand_Meagre>
+  <PhobosLand_Fair>fair</PhobosLand_Fair>
+  <PhobosLand_Good>good</PhobosLand_Good>
+  <PhobosLand_Rich>rich</PhobosLand_Rich>
+  <PhobosFramework_CrossingLine>On the land of {FACTION} with no passage treaty: {SHARE} slower.</PhobosFramework_CrossingLine>
+  <PhobosFramework_CrossingBorderLine>Entering the land of {FACTION} with no passage treaty: {HOURS} hours at the border, then {SHARE} slower.</PhobosFramework_CrossingBorderLine>
+  <PhobosWayFinding_LostLine>Finding its way in the dark: {SHARE} slower.</PhobosWayFinding_LostLine>
+  <PhobosSeason_SnowComes>Snow reaches the ground {PLACE} in about {DAYS} days.</PhobosSeason_SnowComes>
+  <PhobosSeason_SnowLifts>The snow {PLACE} lifts in about {DAYS} days.</PhobosSeason_SnowLifts>
+</LanguageData>

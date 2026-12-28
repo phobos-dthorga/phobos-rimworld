@@ -25,82 +25,72 @@
    ]
   },
   {
-   "id": "fh-line-settings",
-   "question": "Power lines moved from D'thorga Framework into D'thorga Signals and Society (slice fh-s3.3). Their four settings (lines wear, lines catch fire, raiders cut lines, towns tap lines) are still in the Framework's settings window. Two of them, fires and tapping, are now read only by Signals and Society. Where should they live?",
+   "id": "fh-world-settings-hidden",
+   "question": "D'thorga Framework's world part (slice fh-s6) now loads only with Vehicle Framework, Signals and Society or D'thorga Industry. Without any of them, nothing reads the settings under 'Other factions', 'Territory' and 'Flights over the world map' in the Framework's settings window, so I hid those sections there, as you chose for two power line settings (card fh-line-settings). 'Introduce new merchants' stays shown, since merchants still come. Is hidden right?",
    "options": [
     {
-     "id": "stay-together",
-     "label": "Leave all four in the Framework",
-     "detail": "Nothing changes for players. Wear and cutting are shared with fuel and water lines, so they must stay in the Framework anyway; the four stay side by side under one heading. A game without Signals and Society shows two switches that do nothing there."
+     "id": "hidden",
+     "label": "Hidden without the world part (as built)",
+     "detail": "A player with only a small mod (Medical, Chemistry, Patches) sees none of these switches, and the setup wizard asks none of their questions. With any of the three mods, the window is exactly as before. No value is lost: a setting chosen earlier is kept and shows again when the part loads."
     },
     {
-     "id": "move-two",
-     "label": "Move fires and tapping to Signals and Society",
-     "detail": "Each setting sits with the mod that reads it. The two values a player chose are carried over once at the first start. The four are then split across two settings windows, and the Framework's keep 'lines wear' and 'raiders cut lines'."
-    },
-    {
-     "id": "hide-two",
-     "label": "Leave them, but hide the two without Signals and Society",
-     "detail": "All four stay in the Framework's window; fires and tapping are drawn only while Signals and Society is active. No value moves, and nobody sees a switch that does nothing."
+     "id": "greyed",
+     "label": "Shown, greyed, with the reason",
+     "detail": "The sections stay in the window for everyone; without the world part each switch is greyed and its tooltip says which mods bring it to life. Players can see what exists, at the price of a long list of switches they cannot use."
     }
    ],
-   "lean": "hide-two",
-   "why": "It keeps the four together where players already found them, moves nobody's chosen values, and still shows no dead switch. Moving two splits one subject over two windows for little gain.",
+   "lean": "hidden",
+   "why": "It follows your answer on the power lines: nobody sees a switch that does nothing. The greyed form suits a setting the player could act on; these need another mod.",
    "from": "docs/development/framework-homes.md",
    "asked": "2026-12-28",
    "slices": [
-    "fh-s3.3"
+    "fh-s6.1"
    ]
   },
   {
-   "id": "fh-operations-home",
-   "question": "Slice fh-s3.4 was to move Operations (factions' plans of attack and the raids' accounts) out of D'thorga Framework into Signals and Society. Reading it first showed it is not Signals and Society's alone: its saved store also keeps the towns' motor pools, which road parties and raider aircraft of the vehicle part use, and the Framework's own raid code calls it in six files. Where should it go?",
-   "options": [
-    {
-     "id": "world-part",
-     "label": "With the world part (fh-s6)",
-     "detail": "It stays where it is for now and moves with the rest of the world code (territory, raid homes, town losses) into the part of the Framework that loads only with Vehicle Framework, Signals and Society or D'thorga Industry. Nothing is turned round, no save needs converting, and every mod that uses it still finds it."
-    },
-    {
-     "id": "signals-now",
-     "label": "Into Signals and Society now, as first planned",
-     "detail": "Plans, reasons and accounts move. The Framework's raid code reaches them through a new interface of about twelve calls, and the motor pools get a store of their own in the Framework, with a save conversion. Without Signals and Society, factions no longer plan their raids and a raid letter no longer says why they came."
-    }
-   ],
-   "lean": "world-part",
-   "why": "It is shared by the vehicle part and Signals and Society through the Framework's raid code, which is what the world part is for. Moving it twice, or cutting its store in two, buys nothing.",
-   "from": "docs/development/framework-homes.md",
-   "asked": "2026-12-28",
-   "slices": [
-    "fh-s3.4"
-   ]
-  },
-  {
-   "id": "fh-computers-kit",
-   "question": "Slice fh-s3.5 was to move the computers kit (stores, jobs, the data cable) out of D'thorga Framework into Signals and Society. On 10 Dec 2026 you asked for it as a kit other modders can benefit from too, kept in the Framework and usable without the radio. Your answer to card fh-kits kept the satellite kit and Correspondence in the Framework for that same reason; the card did not name the computers kit. Should the computers kit stay too?",
+   "id": "fh-merchants-home",
+   "question": "The world part (slice fh-s6) took remote trade, town trucks and road ambushes out of D'thorga Framework's core. I left the merchants and the town shops in the core, because they sell every mod's goods: the medical supplier is one of the merchants, and D'thorga Medical loads without the world part. Should they stay?",
    "options": [
     {
      "id": "stay",
-     "label": "Stay in the Framework, as the satellite kit does",
-     "detail": "Another author can build computers on the Framework alone, as you asked on 10 Dec. Nothing moves. Its two map components and one game component stay among what every player loads; the list of what the Framework costs when unused (fwc) is where that is made cheap."
+     "label": "Stay in the core (as built)",
+     "detail": "The radio dealer, the parts trader and the medical supplier, their introductions and the town shops work with any mod of ours. Three files and about 650 lines stay among what every player loads, with one game component."
     },
     {
-     "id": "move",
-     "label": "Move to Signals and Society anyway",
-     "detail": "The Framework's core loses about 3,200 lines and three components every player pays for. Another author who wants computers then needs Signals and Society. Mail keeps a small seam in the Framework so letters still reach a store."
-    },
-    {
-     "id": "own-part",
-     "label": "A part of the Framework, loaded with its users",
-     "detail": "As the world part and process plants: its own code file in the Framework's download, loaded only while Signals and Society or another mod that names it is active. Another author still needs only the Framework, and players without computers load none of it. More work than either: a new part."
+     "id": "world-part",
+     "label": "Move to the world part",
+     "detail": "The core loses those three files and the component. A player with only D'thorga Medical then gets no medical supplier, no introduction letter and no town shop; its goods still reach the game's own traders through their trade tags."
     }
    ],
    "lean": "stay",
-   "why": "It matches your own wish of 10 Dec and your answer on the other two kits. The part is the better end, and can follow the world part once that pattern is built.",
+   "why": "A small mod's goods need somewhere to be sold, and that is what the merchants are for. The cost to a player who uses none of it is one small component.",
    "from": "docs/development/framework-homes.md",
    "asked": "2026-12-28",
    "slices": [
-    "fh-s3.5"
+    "fh-s6.1"
+   ]
+  },
+  {
+   "id": "fh-launch-home",
+   "question": "Slice fh-s6 named Launch (launch points, missions, missiles and their strikes: 22 files, about 3,800 lines) as part of the world part. I left it in the core, because the satellite kit, which you promised to other authors on the Framework alone, launches its rockets through five of those files. The other fifteen (missile strikes, the two keys, standing orders, what a warhead does) are used only by Signals and Society and the vehicle part. Should Launch be split?",
+   "options": [
+    {
+     "id": "split",
+     "label": "Split it, as a slice of its own",
+     "detail": "The five files the satellite kit names (the launch kit, launch points, missions, the launch look and its icons, about 1,150 lines) stay in the core. The rest, about 2,300 lines with two of its three components, moves to the world part. The files call each other, so some calls are turned round first; a session of its own."
+    },
+    {
+     "id": "stay",
+     "label": "Leave Launch whole in the core",
+     "detail": "Nothing more moves. Every player keeps loading the missile code and its three components, used or not; the list of what the Framework costs when unused (fwc) is where that is made cheap."
+    }
+   ],
+   "lean": "split",
+   "why": "It is what the rule asks: the core keeps only what the kit needs, and missiles are no small mod's. It is real work with calls to turn round, so it wants its own session and your go, not a rider on this one.",
+   "from": "docs/development/framework-homes.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "fh-s6.2"
    ]
   }
  ]

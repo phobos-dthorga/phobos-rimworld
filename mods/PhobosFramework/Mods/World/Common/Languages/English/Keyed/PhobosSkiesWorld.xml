@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Texts only the Framework's world part asks for, cut out of the core's PhobosSkies.xml when that code moved (Framework 0.957.0;
+       docs/development/framework-homes.md, slice fh-s6). The keys are as they were. -->
+  <PhobosSky_SiteAtTown>{FACTION}'s {SITE} at {PLACE}</PhobosSky_SiteAtTown>
+  <PhobosSky_SiteAlone>{FACTION}'s {SITE} {PLACE}</PhobosSky_SiteAlone>
+  <PhobosSky_Learnt>You have found {SITE}.</PhobosSky_Learnt>
+  <PhobosSky_TownInspect>{SITE}, reaching {DISTANCE}</PhobosSky_TownInspect>
+  <PhobosSky_StationInspect>Its radar warns {FACTION}'s missiles within {DISTANCE}.</PhobosSky_StationInspect>
+  <PhobosSky_StationInspectDown>Its radar is destroyed, and {FACTION}'s missiles here are no longer warned.</PhobosSky_StationInspectDown>
+  <PhobosSky_KnownBy>How we know: {WAY}, {AGO} ago, {SURE} sure of the place.</PhobosSky_KnownBy>
+  <PhobosSky_TownDownLabel>Town's missiles destroyed</PhobosSky_TownDownLabel>
+  <PhobosSky_TownDown>The radar that guided {TOWN}'s {SITE} is destroyed. {FACTION}'s missiles there fire at nothing that flies past, until they put up another in about {TIME}.</PhobosSky_TownDown>
+  <PhobosSky_StationDownLabel>Radar station destroyed</PhobosSky_StationDownLabel>
+  <PhobosSky_StationDown>{FACTION}'s radar is destroyed. Their missiles within {DISTANCE} of here are no longer warned by it: they reach less far and miss more often.\n\nThey will put up another somewhere else in about {TIME}.</PhobosSky_StationDown>
+  <PhobosSky_CrashInvite>You can go to where it came down, if you are quick. Somebody may have lived through it, and some of what it carried may still be good. {FACTION}'s own people need about {TIME} to get there.</PhobosSky_CrashInvite>
+  <PhobosSky_CrashInviteHome>You can go to where it came down, if you are quick: somebody may have lived through it. {FACTION}'s own people need about {TIME} to get there.</PhobosSky_CrashInviteHome>
+  <PhobosSky_CrashNowhere>It came down where nobody could go.</PhobosSky_CrashNowhere>
+  <PhobosSky_CrashArrived>The flight lies in pieces. Those of {FACTION}'s people who lived through it cannot walk.\n\nDraft somebody who can treat them, and right-click one to do it. Or have somebody carry them to the edge of the map, where their own people will take them over, or put them on a vehicle's stretcher rack. Each one you save will be remembered.</PhobosSky_CrashArrived>
+  <PhobosSky_CrashHunted>You are not the only ones who saw it fall. {ENEMY} are on their way here, and will come within hours.</PhobosSky_CrashHunted>
+  <PhobosSky_CrashSafe>{PERSON} will live, thanks to you. {FACTION} will fetch them.</PhobosSky_CrashSafe>
+  <PhobosSky_CrashDied>{PERSON} of {FACTION} has died.</PhobosSky_CrashDied>
+  <PhobosSky_CrashLeft>{FACTION}'s own people found {PEOPLE} after you left.</PhobosSky_CrashLeft>
+  <PhobosSky_CrashOver>{FACTION}'s own people have fetched those who came down {PLACE}.</PhobosSky_CrashOver>
+  <PhobosSky_CarryOut>Carry {PERSON} to the edge, for their own people</PhobosSky_CarryOut>
+</LanguageData>

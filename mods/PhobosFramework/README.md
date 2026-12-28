@@ -10,7 +10,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.956.0, built 28 December 2026 for House D'thorga.
+Version 0.957.0, built 28 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -121,6 +121,10 @@ setting that needs a restart says so beside its name, and closing the window aft
 offers to restart). RimWorld saves only what you change.
 
 ### D'thorga Framework
+
+**Some rows show only with a bigger mod.** Help with a breakdown, beaten raids, planned raids, land and town sizes, territory,
+losing the way and flights over the world map need **Vehicle Framework, D'thorga Signals and Society or D'thorga Industry**.
+"Fallen power lines start fires" and "Enemies tap power lines" need **Signals and Society**.
 
 | Page | Setting | What it does | Default |
 | --- | --- | --- | --- |

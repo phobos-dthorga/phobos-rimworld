@@ -8,14 +8,19 @@ owner's docs rewrite, step 4. It says how the code works now; the design records
 
 - **`Rules/` files are compiled into test projects without the game.** Each rule-test project includes `src/<Project>/Rules/*.cs`
   straight from the source (`tests/PhobosFramework.Vehicles.Rules.Tests/PhobosFramework.Vehicles.Rules.Tests.csproj`). A rule
-  that adds `using Verse`, `RimWorld`, `UnityEngine` or `Vehicles` breaks the gate's build, not just a test. A vehicle rule may
-  call only one core rule, `PowerUnits`; to use another, add its file to that project's `Compile` list.
+  that adds `using Verse`, `RimWorld`, `UnityEngine` or `Vehicles` breaks the gate's build, not just a test. The vehicle rule
+  tests take every rule of the core and of the world part too (Framework 0.957.0), so a vehicle rule may call any of them.
 - **Namespaces do not follow folders, and must not be "tidied".** Saves name classes by namespace. The vehicle systems' code is
   `Phobos.VehicleSystems` in almost every folder (279 files), their rules `Phobos.Framework.Vehicles.Rules`, and D'thorga
   Medical keeps each former mod's namespace (`Phobos.BurnsAndSmoke`, `Phobos.Triage` …) ([why](archive/mod-consolidation.md)).
 - **The vehicle systems live in D'thorga Framework, not D'thorga Vehicles.** `PhobosFramework.Vehicles` is a tie-in assembly
   that loads only with Vehicle Framework. D'thorga Vehicles has no C# at all: it is Defs, patches and art. The systems attach
   to **every** mod's vehicles, not just ours (see [the worked example](#worked-example-a-brake-pad-wearing-down)).
+- **The world code is a part too** (Framework 0.957.0; [a home for every piece of the Framework's code](framework-homes.md)).
+  `PhobosFramework.World` holds territory, towns, raids' homes and plans, dispatches, the sky, the sea and remote trade. It
+  loads only while Vehicle Framework, Signals and Society or D'thorga Industry is active, before the vehicle part, which builds
+  on it. **The core never names it**: the core declares an interface or a hook, and the part fills it at start-up. A small
+  mod's code cannot use it.
 - **Real work never runs every tick.** It runs on the rare tick (every 250 ticks), on a pass every 60 ticks, or on request,
   and catches up by the hours that passed. The whole vehicle model's budget is **0.05 ms a tick on average**
   ([vehicle health design, Performance](archive/vehicle-health-design.md#performance)).

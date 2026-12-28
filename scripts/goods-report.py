@@ -1,7 +1,7 @@
 """How the goods families sort a mod list's tradeable goods, and the input table its recipes give (docs/development/world-industry.md, IN10 and IN12).
 
 Reads the patched-Defs file D'thorga Framework writes (dev mode, then a restart; see query-defs.py) and the families in
-mods/PhobosFramework/Common/Defs/Phobos/WorldIndustry/GoodsFamilies.xml, and runs them through tools/GoodsReport, the program that compiles
+mods/PhobosFramework/Mods/World/Common/Defs/Phobos/WorldIndustry/GoodsFamilies.xml, and runs them through tools/GoodsReport, the program that compiles
 the real rules from src/PhobosFramework/Rules (GoodsFamilyRule.cs, GoodsInputRule.cs). The rules are never written a second time here. Writes
 nothing.
 
@@ -13,7 +13,7 @@ nothing.
 What this script adds is how the game's XML says what the game itself works out in play, and each is an approximation, labelled in the report:
 which things are goods (tradeability, items and buildings that pack up), the game's implied "make" recipes (from each thing's recipeMaker and
 cost list), what a choice of inputs allows (a filter's things and categories), and a thing's worth where its Def gives none (its costs and work,
-as the game reckons a market value). In play the framework asks the game for each of these instead (src/PhobosFramework/WorldMap/GoodsFamilies.cs).
+as the game reckons a market value). In play the framework asks the game for each of these instead (src/PhobosFramework.World/WorldMap/GoodsFamilies.cs).
 An offline report is not an in-game test.
 """
 import argparse
@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _modkit  # noqa: E402  (the shared tools' import path)
 
-FAMILIES_FILE = ROOT / 'mods' / 'PhobosFramework' / 'Common' / 'Defs' / 'Phobos' / 'WorldIndustry' / 'GoodsFamilies.xml'
+FAMILIES_FILE = ROOT / 'mods' / 'PhobosFramework' / 'Mods' / 'World' / 'Common' / 'Defs' / 'Phobos' / 'WorldIndustry' / 'GoodsFamilies.xml'
 TOOL = ROOT / 'tools' / 'GoodsReport'
 FAMILY_TAG = 'Phobos.Framework.WorldMap.PhobosGoodsFamilyDef'
 EXTENSION_CLASS = 'Phobos.Framework.WorldMap.PhobosGoodsFamilyExtension'

@@ -316,7 +316,7 @@ Under `src/PhobosFarming/` unless named.
 | `src/PhobosFramework.Vehicles/Field/IVehicleFieldWorker.cs`, `Implements.cs` | The worker contract; held, driven and lowered |
 | `src/PhobosFramework.Vehicles/Field/FieldConditions.cs`, `FieldMachinePaths.cs` | Engine-load conditions; straight rows |
 | `src/PhobosFramework.Vehicles/Tanks/CompPhobosBulkHold.cs` | Bulk holds on vehicles |
-| `src/PhobosFramework/Rules/RowPlanRule.cs`, `HarvestRule.cs`, `FieldWorkRule.cs` | Rows and strips; harvest; draught and seed (game-free) |
+| `src/PhobosFramework.Vehicles/Rules/RowPlanRule.cs`, `HarvestRule.cs`, `FieldWorkRule.cs` | Rows and strips; harvest; draught and seed (game-free) |
 
 ## Defs and XML
 

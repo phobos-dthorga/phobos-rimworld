@@ -6,6 +6,23 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.57.1] - 2026-12-28 - Draft
+
+Needs D'thorga Framework 0.957.0. This is slice fh-s5.4 of docs/development/framework-homes.md, on the owner's direction of 28 Dec 2026: the vitamin D rule, which only this mod uses, moved here from the
+Framework's core. No setting is added, removed or given a new default.
+
+### Changed
+
+- **Built for D'thorga Framework 0.957.0.** The sum behind vitamin D from sunlight is this mod's own now. Nothing changes in play.
+
+### For modders
+
+- VitaminDRule ships in this mod's code file, under the same name and namespace (Phobos.Framework.Rules), in the Sunlight part.
+
+### Save compatibility
+
+- Safe to update mid-game. Update D'thorga Framework to 0.957.0 at the same time: this mod's older build looks for the rule in the Framework, where it no longer is.
+
 ## [0.57.0] - 2026-12-28 - Draft
 
 The owner's direction of 28 Dec 2026 ("The Framework mod has become the dumping ground for all new code in general and we need to change that"), with D'thorga Framework 0.948.0: slice fh-s4

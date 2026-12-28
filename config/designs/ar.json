@@ -32,7 +32,7 @@
       "touches": [
         "src/PhobosFramework.Vehicles/Flight/",
         "src/PhobosFramework.Vehicles/Rules/ReleaseRule.cs",
-        "src/PhobosFramework/Skies/NavigationSignal.cs",
+        "src/PhobosFramework.World/Skies/NavigationSignal.cs",
         "mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems/",
         "record: docs/development/aircraft-attack-runs.md"
       ],

@@ -114,7 +114,7 @@ pieces 1 to 5, and one after 6 to 9, so there are two test lists, not nine.
 
 ### 1. The rule: `IndustryPlaceRule` (Framework, `Rules/`)
 
-Game-free, with tests in `tests/PhobosFramework.Rules.Tests/IndustryPlaceRuleTests.cs`. It answers:
+Game-free, with tests in `tests/PhobosIndustry.Rules.Tests/IndustryPlaceRuleTests.cs`. It answers:
 
 | Question | Input | Answer |
 | --- | --- | --- |

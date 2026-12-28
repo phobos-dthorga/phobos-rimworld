@@ -423,12 +423,12 @@
     {
       "id": "console-call-options",
       "rule": "What a faction can be asked for on a comms console's call is a dispatch: one patch of the game's dialog adds every kind's option.",
-      "use": "PhobosDispatchDef and DispatchOffers (src/PhobosFramework/Dispatches/)",
+      "use": "PhobosDispatchDef and DispatchOffers (src/PhobosFramework.World/Dispatches/)",
       "pattern": "HarmonyPatch\\(typeof\\(FactionDialogMaker\\)",
       "files": ["src/**/*.cs"],
       "except": [
         {
-          "path": "src/PhobosFramework/Dispatches/DispatchConsole.cs",
+          "path": "src/PhobosFramework.World/Dispatches/DispatchConsole.cs",
           "why": "the shared place itself"
         }
       ]
@@ -436,12 +436,12 @@
     {
       "id": "gravship-launch-notes",
       "rule": "What the window before a gravship launches should also say is added by one patch, so two notes never look for the window in two ways.",
-      "use": "GravshipLaunchNotes.Register (src/PhobosFramework/Dispatches/GravshipLaunchNotes.cs)",
+      "use": "GravshipLaunchNotes.Register (src/PhobosFramework.World/Dispatches/GravshipLaunchNotes.cs)",
       "pattern": "nameof\\(GravshipUtility\\.PreLaunchConfirmation\\)",
       "files": ["src/**/*.cs"],
       "except": [
         {
-          "path": "src/PhobosFramework/Dispatches/GravshipLaunchNotes.cs",
+          "path": "src/PhobosFramework.World/Dispatches/GravshipLaunchNotes.cs",
           "why": "the shared place itself"
         }
       ]
@@ -558,13 +558,13 @@
     },
     {
       "id": "radar-sum",
-      "rule": "The two-way radar sum and the free-space loss under it are worked out once, in the Framework core, so the colony's radars, other factions' stations, the SAM batteries and a vehicle's radar all ask the same sum (GAT6, docs/development/frameworks-to-gather-2026-12-06.md).",
-      "use": "RadarRule and PathLossRule (src/PhobosFramework/Rules/RadarRule.cs, PathLossRule.cs)",
+      "rule": "The two-way radar sum and the free-space loss under it are worked out once, in the Framework (its world part since 0.957.0), so the colony's radars, other factions' stations, the SAM batteries and a vehicle's radar all ask the same sum (GAT6, docs/development/frameworks-to-gather-2026-12-06.md).",
+      "use": "RadarRule and PathLossRule (src/PhobosFramework.World/Rules/RadarRule.cs, PathLossRule.cs)",
       "pattern": "\\b(?:38\\.54|32\\.4[45])\\b",
       "files": ["src/**/*.cs"],
       "except": [
-        {"path": "src/PhobosFramework/Rules/RadarRule.cs", "why": "the shared radar sum itself"},
-        {"path": "src/PhobosFramework/Rules/PathLossRule.cs", "why": "the shared free-space loss itself"}
+        {"path": "src/PhobosFramework.World/Rules/RadarRule.cs", "why": "the shared radar sum itself"},
+        {"path": "src/PhobosFramework.World/Rules/PathLossRule.cs", "why": "the shared free-space loss itself"}
       ]
     },
     {
@@ -624,14 +624,14 @@
     {
       "id": "port-test",
       "rule": "Whether a town is a port is asked of Ports, so ships that call, cargo by sea and the economy's sea trade never disagree about a coast (ST1 in docs/development/living-economy-next.md).",
-      "use": "Ports.Is (src/PhobosFramework/WorldMap/Ports.cs)",
+      "use": "Ports.Is (src/PhobosFramework.World/WorldMap/Ports.cs)",
       "pattern": "TileSea\\.WaterFor\\(\\s*\\w+\\.Tile\\s*\\)\\.Valid",
       "files": ["src/**/*.cs"]
     },
     {
       "id": "town-holder",
       "rule": "Who holds a town in a World War (RimPacts' list of occupied towns, wwOccupier) is read in one place, so the economy, change of hands, the air war and the client states never disagree about it (WW2 in docs/development/client-states-wars-diplomacy.md).",
-      "use": "TownHolders.Of, TownHolders.OccupierOf or TownHolders.RimPactsLedger (src/PhobosFramework/WorldMap/TownHolders.cs)",
+      "use": "TownHolders.Of, TownHolders.OccupierOf or TownHolders.RimPactsLedger (src/PhobosFramework.World/WorldMap/TownHolders.cs)",
       "pattern": "\"wwOccupier\"",
       "files": [
         "src/**/*.cs"
@@ -639,7 +639,7 @@
       "strings": true,
       "except": [
         {
-          "path": "src/PhobosFramework/WorldMap/TownHolders.cs",
+          "path": "src/PhobosFramework.World/WorldMap/TownHolders.cs",
           "why": "the one reader itself"
         }
       ]
@@ -679,7 +679,7 @@
     {
       "id": "caravan-kind-pick",
       "rule": "Which kind of caravan a faction sends is drawn by commonality, as the game's arrivals draw it, never evenly or by hand (the owner's card of 15 Dec 2026, \"Weigh by commonality\").",
-      "use": "CaravanKinds.Pick (src/PhobosFramework/Trade/CaravanKinds.cs)",
+      "use": "CaravanKinds.Pick (src/PhobosFramework.World/Trade/CaravanKinds.cs)",
       "pattern": "caravanTraderKinds\\b[^;]*\\.(?:Try)?RandomElement",
       "files": [
         "src/**/*.cs"
@@ -704,18 +704,18 @@
     {
       "id": "knowledge-kit",
       "rule": "What a faction, a town or the colony knows of something, with its date and how it was learned, is kept by the knowledge kit, so every mod asks one store (FA102 in docs/development/faction-attacks.md; slice 1, with the owner's go of 15 Dec 2026).",
-      "use": "GameComponent_PhobosKnowledge.Note, Known and Forget, with a PhobosWayOfLearningDef (src/PhobosFramework/Knowledge/GameComponent_PhobosKnowledge.cs)",
+      "use": "GameComponent_PhobosKnowledge.Note, Known and Forget, with a PhobosWayOfLearningDef (src/PhobosFramework.World/Knowledge/GameComponent_PhobosKnowledge.cs)",
       "pattern": "class\\s+\\w*(?:Sighting|Heard|Hunt|Known|Spotted)\\w*\\s*:[^{\\n]*\\bIExposable",
       "files": [
         "src/**/*.cs"
       ],
       "except": [
         {
-          "path": "src/PhobosFramework/Knowledge/GameComponent_PhobosKnowledge.cs",
+          "path": "src/PhobosFramework.World/Knowledge/GameComponent_PhobosKnowledge.cs",
           "why": "the kit itself: the fact as a save holds it"
         },
         {
-          "path": "src/PhobosFramework/Skies/WorldComponent_PhobosSkies.cs",
+          "path": "src/PhobosFramework.World/Skies/WorldComponent_PhobosSkies.cs",
           "why": "SkyHeard, radars heard before the kit: kept by name so an older save loads, and handed to the kit once"
         },
         {
@@ -953,10 +953,10 @@
       "use": "PlanLifeRule.Next, Afoot, ReachedAt, ToldEnded, MayMake (src/PhobosFramework/Rules/PlanLifeRule.cs)",
       "pattern": "PlanStage\\.\\w+\\s+when\\b|\\bnow\\s*-\\s*(?:\\w+\\.)?[Ss]ince\\s*>=|\\bheld\\s*>=",
       "files": [
-        "src/PhobosFramework/Operations/**/*.cs",
+        "src/PhobosFramework.World/Operations/**/*.cs",
         "src/PhobosRadio/Initiatives/**/*.cs",
-        "src/PhobosFramework/Rules/AttackPlanRule.cs",
-        "src/PhobosFramework/Rules/AttackReasonRule.cs",
+        "src/PhobosFramework.World/Rules/AttackPlanRule.cs",
+        "src/PhobosFramework.World/Rules/AttackReasonRule.cs",
         "src/PhobosFramework/Rules/InitiativeRule.cs",
         "src/PhobosIndustry/**/*.cs",
         "tools/AttackReplay/**/*.cs"
@@ -1013,18 +1013,18 @@
     {
       "id": "town-goods-read",
       "rule": "What a town has for sale is read in one place, which guards the reading: the goods can be any mod's, and one broken item, or a stock the game cannot make, must cost only itself (the trade net's fault of 27 Dec 2026; Framework 0.945.2, Signals and Society 0.572.2).",
-      "use": "SellerGoods.Ask, with ReadEachRule and SellerGoods.PassedOver for each thing (src/PhobosFramework/Trade/SellerGoods.cs)",
+      "use": "SellerGoods.Ask, with ReadEachRule and SellerGoods.PassedOver for each thing (src/PhobosFramework.World/Trade/SellerGoods.cs)",
       "pattern": "\\bStockListForReading\\b",
       "files": [
         "src/**/*.cs"
       ],
       "except": [
         {
-          "path": "src/PhobosFramework/Trade/SellerGoods.cs",
+          "path": "src/PhobosFramework.World/Trade/SellerGoods.cs",
           "why": "the shared place itself"
         },
         {
-          "path": "src/PhobosFramework/Trade/RemoteTrader.cs",
+          "path": "src/PhobosFramework.World/Trade/RemoteTrader.cs",
           "why": "hands the goods to the game's own trade window, which reads them its own way"
         },
         {
@@ -1032,7 +1032,7 @@
           "why": "hands the goods to the game's own trade window, which reads them its own way"
         },
         {
-          "path": "src/PhobosFramework/Trade/TradePlaces.cs",
+          "path": "src/PhobosFramework.World/Trade/TradePlaces.cs",
           "why": "the goods of a town or of a trader place alike, for a caravan standing there: a town's silver and its fuel, asked of one place at a time"
         },
         {

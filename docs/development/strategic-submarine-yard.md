@@ -39,7 +39,7 @@ upkeep), who sells what, what building her does to a region, tools, and a contra
   there for scale, never copied.
 - **Vehicle Framework builds a vehicle in one go** [C]: a vehicle's build Def (`VehicleBuildDef`, a ThingDef with `thingToSpawn`) is one
   frame with one cost and one work figure, and the vehicle appears when it is done. **A build in stages is ours**, in D'thorga
-  Framework's core, as the world map's staged places already are (`SiteStage` and `SiteBuild`, `src/PhobosFramework/WorldMap/SiteBuild.cs`
+  Framework's core, as the world map's staged places already are (`SiteStage` and `SiteBuild`, `src/PhobosFramework.World/WorldMap/SiteBuild.cs`
   [C], used by power stations and radar sites since Framework 0.457.0).
 - **Her dock is 11 cells wide inside, and that is not chosen at random**: a roof holds up to 6.9 cells from a wall or pillar [C:
   `RoofCollapseUtility.RoofMaxSupportDistance`], so a hall over an 11-wide basin, walled each side, needs no pillar where her hull lies

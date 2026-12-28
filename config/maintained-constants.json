@@ -46,7 +46,7 @@
     "PhobosFramework.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.956.0",
+      "value": "0.957.0",
       "description": "D'thorga Framework's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -60,6 +60,10 @@
         {
           "path": "src/PhobosFramework/FrameworkMod.cs",
           "pattern": "\\bModVersion\\s*=\\s*\"(?P<value>[0-9.]+)\""
+        },
+        {
+          "path": "src/PhobosFramework.World/PhobosFramework.World.csproj",
+          "pattern": "<Version>(?P<value>[0-9.]+)</Version>"
         },
         {
           "path": "src/PhobosFramework.Hygiene/PhobosFramework.Hygiene.csproj",
@@ -114,7 +118,7 @@
     "PhobosMedical.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.57.0",
+      "value": "0.57.1",
       "description": "D'thorga Medical's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -158,7 +162,7 @@
     "PhobosPatches.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.67.1",
+      "value": "0.67.2",
       "description": "D'thorga Patches's version: About.xml, src/PhobosPatches.props (every part's projects and their PatchesPart.ModVersion read it), both READMEs and its Workshop page",
       "targets": [
         {
@@ -190,7 +194,7 @@
     "PhobosRadioFramework.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.577.0",
+      "value": "0.577.1",
       "description": "D'thorga Radio Framework's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -302,7 +306,7 @@
     "PhobosFarming.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.23.1",
+      "value": "0.23.2",
       "description": "D'thorga Farming's version: About.xml, its project, its ModVersion constant and both READMEs and its Workshop page",
       "targets": [
         {
@@ -366,7 +370,7 @@
     "PhobosIndustry.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.11.2",
+      "value": "0.11.3",
       "description": "D'thorga Industry's version: About.xml, its project, its ModVersion constant, both READMEs and its Workshop page",
       "targets": [
         {

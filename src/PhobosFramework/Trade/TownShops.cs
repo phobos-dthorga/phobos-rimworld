@@ -33,9 +33,10 @@ public sealed class PhobosTownShopDef : Def
     /// <summary>
     /// The family of goods a hall of the town's must make for it to keep this shop (Framework 0.936.0; a shipyard's, YD25 of
     /// docs/development/strategic-submarine-yard.md), whatever its faction unless <see cref="factions"/> says so. None: a hall is not asked for. Where no
-    /// mod keeps halls (D'thorga Industry does), no town has one.
+    /// mod keeps halls (D'thorga Industry does), no town has one. The family's Def name: goods families are the Framework's world part's since
+    /// Framework 0.957.0, and shops stay in the core, where every mod's goods are sold, so this names one without holding it.
     /// </summary>
-    public PhobosGoodsFamilyDef? hallMaking;
+    [NoTranslate] public string? hallMaking;
     /// <summary>What the shop sells by the size of that hall, small to large; <see cref="traderKind"/> for a size this has none for.</summary>
     public List<TraderKindDef> traderKindsByHall = new();
 
@@ -53,7 +54,7 @@ public sealed class PhobosTownShopDef : Def
     bool AnyFaction => hallMaking != null && factions.Count == 0 && factionsLike.Count == 0;
 
     /// <summary>The size of the town's hall this shop sells for, or null where it has none or the shop asks for none.</summary>
-    public HallSize? HallAt(Settlement town) => hallMaking == null ? null : IndustryHalls.Making(town.ID, hallMaking.defName);
+    public HallSize? HallAt(Settlement town) => hallMaking == null ? null : IndustryHalls.Making(town.ID, hallMaking);
 
     /// <summary>What the shop stocks and buys at a hall of this size.</summary>
     public TraderKindDef? KindAt(HallSize? hall) => hall is { } size && (int)size < traderKindsByHall.Count ? traderKindsByHall[(int)size] : traderKind;

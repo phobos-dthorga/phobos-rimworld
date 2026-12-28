@@ -13,8 +13,8 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../src/PhobosFramework/Rules/SeaRule.cs" Link="Rules/SeaRule.cs" />
-    <Compile Include="../../src/PhobosFramework/Rules/SeaVoyageRule.cs" Link="Rules/SeaVoyageRule.cs" />
-    <Compile Include="../../src/PhobosFramework/Rules/SeaLaneRule.cs" Link="Rules/SeaLaneRule.cs" />
+    <Compile Include="../../src/PhobosFramework.World/Rules/SeaVoyageRule.cs" Link="Rules/SeaVoyageRule.cs" />
+    <Compile Include="../../src/PhobosFramework.World/Rules/SeaLaneRule.cs" Link="Rules/SeaLaneRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/TileRouteRule.cs" Link="Rules/TileRouteRule.cs" />
   </ItemGroup>
 </Project>

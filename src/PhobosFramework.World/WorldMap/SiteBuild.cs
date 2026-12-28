@@ -9,29 +9,6 @@ using Verse;
 
 namespace Phobos.Framework.WorldMap;
 
-/// <summary>One of the things a place on the world map is built by: what it takes, how long, and how it looks once it stands.</summary>
-public class SiteStage
-{
-    [MustTranslate] public string label = "";
-    public List<ThingDefCountClass> cost = new();
-    /// <summary>Its work, in days of one person of middling skill at building.</summary>
-    public float personDays = 6f;
-    /// <summary>The Construction somebody there must have.</summary>
-    public int skill;
-    /// <summary>The place's picture on the world map once this stands.</summary>
-    [NoTranslate] public string picture = "";
-    /// <summary>For a place that makes power: the share of all it can that it makes once this stands.</summary>
-    public float makes;
-
-    public string CostText => cost.Select(static one => one.count + " " + one.thingDef.label).ToCommaList(useAnd: true);
-
-    public static IEnumerable<string> Errors(List<SiteStage> stages)
-    {
-        if (stages.Count == 0) yield return "such a place needs stages";
-        if (stages.Exists(static stage => stage.personDays <= 0f || stage.cost.Count == 0)) yield return "each stage needs personDays above 0 and a cost";
-    }
-}
-
 /// <summary>
 /// A place on the world map that is built in stages from what caravans bring, by whoever is there (Framework 0.457.0; D'thorga Radio Framework's radar sites had it to themselves). The first stage is paid when
 /// the place is founded. The place owns one, asks it to <see cref="Work"/> now and then, and saves it under its own keys.

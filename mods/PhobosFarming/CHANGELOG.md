@@ -4,6 +4,23 @@ Maintained from 20 November 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.23.2] - 2026-12-28 - Draft
+
+Needs D'thorga Framework 0.957.0. This is slice fh-s5.4 of docs/development/framework-homes.md, on the owner's direction of 28 Dec 2026: two game-free rules only this mod uses moved here from the Framework's
+core. No setting is added, removed or given a new default.
+
+### Changed
+
+- **Built for D'thorga Framework 0.957.0.** The sums behind field work and harvesting are this mod's own now. Nothing changes in play.
+
+### For modders
+
+- FieldWorkRule and HarvestRule ship in this mod's code file, under the same names and namespace (Phobos.Framework.Rules). Their tests are in a project of this mod's own.
+
+### Save compatibility
+
+- Safe to update mid-game. Update D'thorga Framework to 0.957.0 at the same time: this mod's older build looks for the two rules in the Framework, where they no longer are.
+
 ## [0.23.1] - 2026-12-28 - Draft
 
 Needs D'thorga Framework 0.949.0. Slice fh-s2.1 of docs/development/framework-homes.md, on the owner's direction of 28 Dec 2026: the bulk holds this mod's silos and grain tanks use moved from the Framework's

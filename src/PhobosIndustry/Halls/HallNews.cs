@@ -147,7 +147,7 @@ static class HallNews
     static PhobosTownShopDef? SellsAt(Settlement town, TownHall hall)
     {
         string? family = PhobosHallKindDef.Of(hall.State.Kind)?.Family;
-        return TownShops.ShopDefs.FirstOrDefault(shop => shop.hallMaking != null && shop.hallMaking.defName == family && shop.KeptAt(town));
+        return TownShops.ShopDefs.FirstOrDefault(shop => shop.hallMaking == family && shop.KeptAt(town));
     }
 
     /// <summary>The page's lines: each hall with its size, how it does and why it opened; each place on the world map likewise; the work afoot; what it would do and cannot.</summary>

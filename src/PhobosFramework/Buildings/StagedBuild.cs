@@ -28,6 +28,60 @@ namespace Phobos.Framework.Buildings;
 // It is the part of the contract for other authors that says how a build goes in stages (YD32; docs/modding/ships-in-a-dock.md). A mistake in a Def
 // is named at load: this extension's own with dev mode on, and a ship's and a dock's always (DockContract, in the vehicle tie-in).
 
+/// <summary>Building work that is a whole great work of its own, built in stages, as others see it.</summary>
+public interface IPhobosNoticedWork : IBuildingWork
+{
+    /// <summary>Whether it is still being built.</summary>
+    bool BeingBuilt { get; }
+    /// <summary>How many of its stages stand, as the player counts them.</summary>
+    int StagesStanding { get; }
+    /// <summary>What its stages still take: the one under way less what was brought, and those after it.</summary>
+    List<(ThingDef What, int Count)> StillWanted();
+    /// <summary>The tick it was begun; below 0 for one begun before this was kept.</summary>
+    int BegunTick { get; }
+    /// <summary>It carries on a work begun as another thing, a frame that gave way to it.</summary>
+    void CarriesOn(int begunTick);
+}
+
+/// <summary>Somebody of another faction's who saw a work, and has not left with word of it yet.</summary>
+public sealed class PhobosWorkWitness : IExposable
+{
+    public Pawn? pawn;
+    public Faction? faction;
+    /// <summary>The work, by its ID number, and how many stages stood when they last saw it.</summary>
+    public int work, stages;
+
+    public void ExposeData()
+    {
+        Scribe_References.Look(ref pawn, "PhobosPawn");
+        Scribe_References.Look(ref faction, "PhobosFaction");
+        Scribe_Values.Look(ref work, "PhobosWork");
+        Scribe_Values.Look(ref stages, "PhobosStages");
+    }
+}
+
+/// <summary>
+/// Who tells others of a great work (Framework 0.957.0): the Framework's world part fills it (its NoticedWorks, with the knowledge kit), so the core
+/// names neither. With nobody there, a build in stages is noticed by no one.
+/// </summary>
+public interface IPhobosWorkNotices
+{
+    /// <summary>A work, or what it became, is gone for good.</summary>
+    void Gone(Thing work);
+    /// <summary>A work now stands as another thing: what was known of it is known of that.</summary>
+    void Became(Thing was, Thing now);
+    /// <summary>The line for its inspect pane: whom the colony can tell know of it; null for nobody.</summary>
+    string? InspectLine(Thing work);
+    /// <summary>The hourly look at who walks past a work and who got home with word of it.</summary>
+    void Hourly(List<PhobosWorkWitness> witnesses);
+}
+
+/// <summary>Where the one that tells others of great works stands, if any does.</summary>
+public static class StagedBuildNotices
+{
+    public static IPhobosWorkNotices? Kit;
+}
+
 /// <summary>One stage of a build in stages on a map: the world map's <see cref="SiteStage"/>, with what a map adds.</summary>
 public class PhobosMapStage : SiteStage
 {
@@ -158,7 +212,7 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
         if (mode == DestroyMode.Deconstruct && Spawned) BuildingWorks.PutDown(GivenBack(def.resourcesFractionWhenDeconstructed), Position, Map);
         base.Destroy(mode);
         // What others knew of it goes with it; a frame that gave way has handed that on already (GiveWay).
-        NoticedWorks.Gone(this);
+        StagedBuildNotices.Kit?.Gone(this);
     }
 
     /// <summary>What taking it down gives back, good by good.</summary>
@@ -272,7 +326,7 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
             }
             spawned = made;
         }
-        NoticedWorks.Became(this, spawned);
+        StagedBuildNotices.Kit?.Became(this, spawned);
         // What was brought and no stage used is set down beside it (Framework 0.933.0): a frame of an older save may hold goods its stages no longer ask for.
         BuildingWorks.PutDown(work.TakeBrought(), at, map);
         Destroy(DestroyMode.Vanish);
@@ -372,7 +426,7 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
                 ? "PhobosStagedBuild_InspectBecomes".Translate(StageCount.Named("ALL"), becomes.label.Named("BECOMES")).Resolve()
                 : "PhobosStagedBuild_InspectAllBuilt".Translate(StageCount.Named("ALL")).Resolve());
         foreach (string line in work.InspectLines(Hands)) Line(line);
-        if (NoticedWorks.InspectLine(this) is { } known) Line(known);
+        if (StagedBuildNotices.Kit?.InspectLine(this) is { } known) Line(known);
         return text.ToString();
     }
 
@@ -475,14 +529,14 @@ public static class StagedBuildsGivingWay
     }
 }
 
-/// <summary>The hourly looks of what is built in stages: <see cref="StagedBuildsGivingWay"/>, and since Framework 0.937.0 <see cref="NoticedWorks"/>, whose
+/// <summary>The hourly looks of what is built in stages: <see cref="StagedBuildsGivingWay"/>, and since Framework 0.937.0 the works others notice (<see cref="StagedBuildNotices"/>), whose
 /// witnesses it saves.</summary>
 public sealed class GameComponent_PhobosStagedBuilds : GameComponent
 {
     bool tried; // not saved: the first look after a load comes at once
 
     /// <summary>Other factions' people who saw a great work and have not left yet.</summary>
-    internal List<PhobosWorkWitness> witnesses = new();
+    public List<PhobosWorkWitness> witnesses = new();
 
     public GameComponent_PhobosStagedBuilds(Game game) { }
 
@@ -491,7 +545,7 @@ public sealed class GameComponent_PhobosStagedBuilds : GameComponent
         if (tried && Find.TickManager.TicksGame % GenDate.TicksPerHour != 0) return;
         tried = true;
         StagedBuildsGivingWay.TryAll();
-        NoticedWorks.Hourly(witnesses);
+        StagedBuildNotices.Kit?.Hourly(witnesses);
     }
 
     public override void ExposeData()

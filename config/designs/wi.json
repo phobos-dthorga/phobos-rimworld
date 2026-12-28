@@ -166,8 +166,8 @@
           ],
           "touches": [
             "src/PhobosFramework/Rules/GoodsManifestRule.cs",
-            "src/PhobosFramework/WorldMap/RoadTravellers.cs",
-            "src/PhobosFramework/WorldMap/RoadParties.cs",
+            "src/PhobosFramework.World/WorldMap/RoadTravellers.cs",
+            "src/PhobosFramework.World/WorldMap/RoadParties.cs",
             "src/PhobosRadio/Services/LivingEconomy/LivingEconomy.Cargo.cs",
             "src/PhobosRadio/Services/LivingGround/GameComponent_PhobosSeaTraffic.cs",
             "src/PhobosRadio/Services/LivingEconomy/GoodsLoads.cs",
@@ -434,7 +434,7 @@
           ],
           "touches": [
             "src/PhobosFramework/Rules/IndustryPlaceRule.cs",
-            "tests/PhobosFramework.Rules.Tests/IndustryPlaceRuleTests.cs"
+            "tests/PhobosIndustry.Rules.Tests/IndustryPlaceRuleTests.cs"
           ]
         },
         {
@@ -477,7 +477,7 @@
           ],
           "touches": [
             "src/PhobosIndustry/Places/",
-            "src/PhobosFramework/WorldMap/IndustryPlaces.cs"
+            "src/PhobosFramework.World/WorldMap/IndustryPlaces.cs"
           ]
         },
         {
@@ -489,8 +489,8 @@
           "touches": [
             "src/PhobosIndustry/Places/",
             "mods/PhobosIndustry/Common/Defs/Phobos/Industry/",
-            "src/PhobosFramework/WorldMap/Territory.cs",
-            "src/PhobosFramework/WorldMap/GroundSheets.cs",
+            "src/PhobosFramework.World/WorldMap/Territory.cs",
+            "src/PhobosFramework.World/WorldMap/GroundSheets.cs",
             "tools/EconomyReplay/PlacesReplay.cs"
           ],
           "built": [

@@ -32,8 +32,8 @@ import deploy  # noqa: E402  (shared path settings)
 
 ROOT = Path(__file__).resolve().parents[1]
 REPLAY = 'attack-plans'
-RULES = ROOT / 'mods' / 'PhobosFramework' / 'Common' / 'Defs' / 'Phobos' / 'Framework' / 'AttackPlans.xml'
-PASS_SOURCE = ROOT / 'src' / 'PhobosFramework' / 'Operations' / 'AttackPlans.cs'
+RULES = ROOT / 'mods' / 'PhobosFramework' / 'Mods' / 'World' / 'Common' / 'Defs' / 'Phobos' / 'Framework' / 'AttackPlans.xml'
+PASS_SOURCE = ROOT / 'src' / 'PhobosFramework.World' / 'Operations' / 'AttackPlans.cs'
 FIGURES = ('lookDays', 'gatherDays', 'gatherDaysPerHundredTiles', 'ripeDays', 'worldCap')
 TICKS_PER_QUADRUM = 900000
 QUADRUMS = ('Aprimay', 'Jugust', 'Septober', 'Decembary')

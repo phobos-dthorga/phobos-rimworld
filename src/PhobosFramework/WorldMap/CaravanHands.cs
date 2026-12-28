@@ -76,3 +76,28 @@ public static class CaravanTravel
     public static bool SendTo(Caravan caravan, PlanetTile tile) =>
         SendConvoy?.Invoke(caravan, tile) ?? Find.WorldReachability.CanReach(caravan, tile) && caravan.pather.StartPath(tile, null, repathImmediately: true);
 }
+
+// Kept in the core when the world map's places moved to the Framework's world part (Framework 0.957.0): a build in stages on a map
+// (Buildings/StagedBuild) keeps this shape too, so one idea has one shape.
+/// <summary>One of the things a place on the world map is built by: what it takes, how long, and how it looks once it stands.</summary>
+public class SiteStage
+{
+    [MustTranslate] public string label = "";
+    public List<ThingDefCountClass> cost = new();
+    /// <summary>Its work, in days of one person of middling skill at building.</summary>
+    public float personDays = 6f;
+    /// <summary>The Construction somebody there must have.</summary>
+    public int skill;
+    /// <summary>The place's picture on the world map once this stands.</summary>
+    [NoTranslate] public string picture = "";
+    /// <summary>For a place that makes power: the share of all it can that it makes once this stands.</summary>
+    public float makes;
+
+    public string CostText => cost.Select(static one => one.count + " " + one.thingDef.label).ToCommaList(useAnd: true);
+
+    public static IEnumerable<string> Errors(List<SiteStage> stages)
+    {
+        if (stages.Count == 0) yield return "such a place needs stages";
+        if (stages.Exists(static stage => stage.personDays <= 0f || stage.cost.Count == 0)) yield return "each stage needs personDays above 0 and a cost";
+    }
+}

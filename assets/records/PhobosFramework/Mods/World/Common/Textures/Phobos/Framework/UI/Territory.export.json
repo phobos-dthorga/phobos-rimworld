@@ -1,5 +1,5 @@
 {
-  "target": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Territory.png",
+  "target": "mods/PhobosFramework/Mods/World/Common/Textures/Phobos/Framework/UI/Territory.png",
   "source": "assets/phobos-framework/generated/territory-toggle/territory-toggle-463.png",
   "source_sha256": "5e4eadcb71080138cc131d5949507921075cd1e3f047562f8cea754a65b69e0b",
   "target_sha256": "ad0c19fd7ea0b37e8c9c5c56cf38a72db2e915465497847a2378e189f5cb4f3b",

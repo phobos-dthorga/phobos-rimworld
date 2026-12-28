@@ -23,6 +23,8 @@
     <Compile Include="../../src/PhobosFramework/Rules/*.cs" Link="Framework/Rules/%(Filename)%(Extension)" />
     <Compile Include="../../src/PhobosFramework/Computing/Rules/*.cs" Link="Framework/Computing/Rules/%(Filename)%(Extension)" />
     <Compile Include="../../src/PhobosFramework/Space/Rules/*.cs" Link="Framework/Space/Rules/%(Filename)%(Extension)" />
+    <!-- The world part's rules (Framework 0.957.0, slice fh-s6): the radar sum, the path loss and the sensors went there. -->
+    <Compile Include="../../src/PhobosFramework.World/Rules/*.cs" Link="World/Rules/%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />

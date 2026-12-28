@@ -179,6 +179,11 @@
     <description>Raiders you down, kill or take prisoner are a loss for their town, which then sends less until it recovers.</description>
     <topic>PhobosSetupTopic_Land</topic>
     <order>100</order>
+    <whenAnyMod>
+      <li>SmashPhil.VehicleFramework</li>
+      <li>PhobosDthorga.RadioFramework</li>
+      <li>PhobosDthorga.Industry</li>
+    </whenAnyMod>
     <setting>framework.beatenRaidsWeaken</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
@@ -189,6 +194,11 @@
     <topic>PhobosSetupTopic_Land</topic>
     <order>101</order>
     <gentle>false</gentle>
+    <whenAnyMod>
+      <li>SmashPhil.VehicleFramework</li>
+      <li>PhobosDthorga.RadioFramework</li>
+      <li>PhobosDthorga.Industry</li>
+    </whenAnyMod>
     <setting>framework.factionsPlanAttacks</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
@@ -198,6 +208,11 @@
     <description>In a new world, towns on good land are more often big, and towns on poor land small.</description>
     <topic>PhobosSetupTopic_Land</topic>
     <order>102</order>
+    <whenAnyMod>
+      <li>SmashPhil.VehicleFramework</li>
+      <li>PhobosDthorga.RadioFramework</li>
+      <li>PhobosDthorga.Industry</li>
+    </whenAnyMod>
     <setting>framework.landShapesTowns</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
@@ -207,6 +222,11 @@
     <description>Each town, and each of your homes, holds the land round it as far as its people reach, shown on the world map.</description>
     <topic>PhobosSetupTopic_Land</topic>
     <order>103</order>
+    <whenAnyMod>
+      <li>SmashPhil.VehicleFramework</li>
+      <li>PhobosDthorga.RadioFramework</li>
+      <li>PhobosDthorga.Industry</li>
+    </whenAnyMod>
     <setting>framework.factionsHoldLand</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
@@ -220,6 +240,11 @@
     <whenAnswers>
       <li><question>PhobosSetupQ_FactionsHoldLand</question><answers><li>true</li></answers></li>
     </whenAnswers>
+    <whenAnyMod>
+      <li>SmashPhil.VehicleFramework</li>
+      <li>PhobosDthorga.RadioFramework</li>
+      <li>PhobosDthorga.Industry</li>
+    </whenAnyMod>
     <setting>framework.crossingSlowed</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
@@ -230,6 +255,11 @@
     <topic>PhobosSetupTopic_Land</topic>
     <order>105</order>
     <gentle>false</gentle>
+    <whenAnyMod>
+      <li>SmashPhil.VehicleFramework</li>
+      <li>PhobosDthorga.RadioFramework</li>
+      <li>PhobosDthorga.Industry</li>
+    </whenAnyMod>
     <setting>framework.travellersLoseWay</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
@@ -239,6 +269,11 @@
     <description>When a vehicle or gravship of yours is stuck far away, a friendly faction can be called to bring what it needs.</description>
     <topic>PhobosSetupTopic_Land</topic>
     <order>106</order>
+    <whenAnyMod>
+      <li>SmashPhil.VehicleFramework</li>
+      <li>PhobosDthorga.RadioFramework</li>
+      <li>PhobosDthorga.Industry</li>
+    </whenAnyMod>
     <setting>framework.rescues</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
@@ -258,6 +293,7 @@
     <description>A live line that comes down in hot, dry country can set the land alight.</description>
     <topic>PhobosSetupTopic_Land</topic>
     <order>111</order>
+    <whenMods><li>PhobosDthorga.RadioFramework</li></whenMods>
     <harsh>true</harsh>
     <risk>moderate</risk>
     <setting>framework.powerLinesBurn</setting>
@@ -280,6 +316,7 @@
     <description>A hostile town near one of your lines may hang its own wire on it and take part of the power.</description>
     <topic>PhobosSetupTopic_Land</topic>
     <order>113</order>
+    <whenMods><li>PhobosDthorga.RadioFramework</li></whenMods>
     <harsh>true</harsh>
     <setting>framework.powerLinesTapped</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
@@ -359,6 +396,11 @@
     <order>90</order>
     <harsh>true</harsh>
     <risk>moderate</risk>
+    <whenAnyMod>
+      <li>SmashPhil.VehicleFramework</li>
+      <li>PhobosDthorga.RadioFramework</li>
+      <li>PhobosDthorga.Industry</li>
+    </whenAnyMod>
     <setting>framework.helpersShotDown</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
@@ -372,6 +414,11 @@
     <whenAnswers>
       <li><question>PhobosSetupQ_HelpersShotDown</question><answers><li>true</li></answers></li>
     </whenAnswers>
+    <whenAnyMod>
+      <li>SmashPhil.VehicleFramework</li>
+      <li>PhobosDthorga.RadioFramework</li>
+      <li>PhobosDthorga.Industry</li>
+    </whenAnyMod>
     <setting>framework.crashEnemies</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 

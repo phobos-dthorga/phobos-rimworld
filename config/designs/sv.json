@@ -279,8 +279,8 @@
     "SV130-SV134"
    ],
    "touches": [
-    "src/PhobosFramework/Knowledge/",
-    "mods/PhobosFramework/Common/Defs/Phobos/Framework/Knowledge.xml",
+    "src/PhobosFramework.World/Knowledge/",
+    "mods/PhobosFramework/Mods/World/Common/Defs/Phobos/Framework/Knowledge.xml",
     "record: docs/development/faction-attacks.md"
    ]
   },

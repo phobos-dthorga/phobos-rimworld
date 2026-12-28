@@ -9,7 +9,10 @@ less. The page also covers raids: where one came from, why, who warns you, and m
 
 ## Read this first (gotchas)
 
-- **Any comms console will do**, a gravship's own too. A gravship needs no vehicles and no radio of ours.
+- **It needs Vehicle Framework, D'thorga Signals and Society or D'thorga Industry.** With D'thorga Framework and only smaller mods
+  of ours, nothing on this page is in your game.
+- **Any comms console will do**, a gravship's own too. A gravship needs no vehicle and no radio of ours built, only one of those
+  three mods active.
 - **It costs goodwill, never silver.** The price is shown before you choose.
 - **Two ways to be helped.** They **send a mechanic**, who costs more and does it for you, or they send the parts alone: then keep
   somebody who can do construction work for a breakdown, and a hauler for fuel.

@@ -4,6 +4,53 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.957.0] - 2026-12-28 - Draft
+
+The owner's direction of 28 Dec 2026 ("The Framework mod has become the dumping ground for all new code in general and we need to change that"), their three cards answered the same day (fh-line-settings:
+"Leave them, but hide the two without Signals and Society"; fh-operations-home: "With the world part (fh-s6)"; fh-computers-kit: "Stay in the Framework, as the satellite kit does") and their word to go
+on through the rest of fh-s3, then fh-s5 and fh-s6 before one commit: slice fh-s3.6, slice fh-s5.2, slice fh-s5.4, slice fh-s5.5 and slice fh-s6.1 (docs/development/framework-homes.md). The world code that only the bigger mods use leaves
+the Framework's core for a part of its own, which loads only with Vehicle Framework, D'thorga Signals and Society or D'thorga Industry. Update D'thorga Signals and Society to 0.577.1, Industry to
+0.11.3, Farming to 0.23.2, Medical to 0.57.1 and Patches to 0.67.2 at the same time. What stayed in the core, how the core's uses of the moved code were turned round, and hiding the settings nothing
+reads are the agent's choices, for the owner to revise; three cards ask about them (fh-world-settings-hidden, fh-merchants-home, fh-launch-home). No setting is added, removed or given a new default.
+
+### Changed
+
+- **The world code now loads only with Vehicle Framework, D'thorga Signals and Society or D'thorga Industry.** That is factions holding land, slower crossing of others' land, losing the way in the
+  dark, towns' kinds and their losses, enemies planning raids from their towns, help called from other factions (for a gravship too), the picture of the sky and air defence, travellers by road and sea, remote trade and
+  town trucks. With any of the three active, nothing changes in play. A game with D'thorga Framework and only smaller mods no longer has them, and starts with eleven fewer stores kept for each game
+  and 17 fewer changes to the game's own code.
+- **Settings nothing reads are no longer shown.** Without those three mods, the settings window leaves out Territory, Flights over the world map, and everything under Other factions but Introduce
+  new merchants, and the setup wizard skips their nine questions. What you chose earlier is kept, and shows again once one of the three is active.
+- **Fallen power lines start fires and Enemies tap power lines show only with D'thorga Signals and Society**, which has carried the power lines since 0.956.0. The other two power line settings stay
+  for everyone, since fuel and water lines read them.
+- Merchants and town shops, fuel and water lines, missiles and their launchers, the satellite kit and the computers kit stay in the core, for every mod.
+- The territory button on the world map sits where it did, first among our buttons.
+
+### For modders
+
+- The classes of Phobos.Framework.Dispatches, Skies, Sea, Knowledge and Operations, and most of Phobos.Framework.WorldMap, Trade and Incidents, now ship in a code file of their own,
+  PhobosFramework.World.dll, in the Framework's Mods/World folder, under the same names and namespaces. C# of yours that names one refers to that file too, and it is there only while Vehicle
+  Framework, D'thorga Signals and Society or D'thorga Industry is active.
+- Their Defs moved with them, into Mods/World/Common, every Def name unchanged: dispatches and visits, passage, raid columns, road and sea travellers, the skies, town kinds, attack plans and
+  reasons, ways of learning, motor pools, sea finding, territory, way-finding, goods families and the ground sheet. Their texts and six pictures moved too; picture paths are unchanged.
+- 41 game-free rules moved to the part, among them RadarRule, PathLossRule, SensorRule, DataLinkRule, SeaVoyageRule, WayRule, PassageRule, AttackPlanRule and WorldWarRule. BridgeRule, HullPlanRule,
+  RoomRoundTripRule and RowPlanRule moved to the vehicle part, and BedWaterRule to the hygiene tie-in. FieldWorkRule and HarvestRule are D'thorga Farming's now, SmokeBook is Industry's, VitaminDRule
+  Medical's, DefRenameTable and RearmRule Patches'. All keep the namespace Phobos.Framework.Rules.
+- New in the core, for a part to fill: FrameworkMod.World (IPhobosWorldPart), StagedBuildNotices.Kit (IPhobosWorkNotices) and MissileStrikes.TownLost. Each is empty without the world part.
+- The UI kit's world map buttons are drawn by a patch of the kit's own, Patch_PlaySettings_DoPlaySettingsGlobalControls_WorldButtons, so they draw with the Framework alone.
+  Patch_PlaySettings_DoPlaySettingsGlobalControls_Territory is gone: territory's button is a kit button now. KitWorldButtons.Add takes first: true to put a button before the others.
+- PhobosTownShopDef.hallMaking is the goods family's Def name as text, where it was a reference to the Def. XML that sets it reads the same.
+- The part's Harmony ID is PhobosDthorga.Framework.World. SiteStage, IPhobosNoticedWork and PhobosWorkWitness stay in the core's code file.
+- Nine setup questions (PhobosSetupQ_BeatenRaidsWeaken, FactionsPlanAttacks, LandShapesTowns, FactionsHoldLand, CrossingSlowed, TravellersLoseWay, Rescues, HelpersShotDown, CrashEnemies) are asked
+  only with one of the three mods, and PhobosSetupQ_PowerLinesBurn and PowerLinesTapped only with Signals and Society.
+
+### Save compatibility
+
+- **Safe to update mid-game, with D'thorga Signals and Society 0.577.1, Industry 0.11.3, Farming 0.23.2, Medical 0.57.1 and Patches 0.67.2 updated together.** Every class keeps its full name, so
+  territory, wars, plans, dispatches and the rest load as they were. An older build of one of those mods beside this Framework would not find the classes it names.
+- **A save played with none of Vehicle Framework, Signals and Society and Industry drops what the world code kept**: territory, wars, towns' losses and kinds, plans of attack, dispatches and the
+  picture of the sky, with one error for each of eleven stores at the first load. Nothing else in the save is touched.
+
 ## [0.956.0] - 2026-12-28 - Draft
 
 The owner's direction of 28 Dec 2026 ("The Framework mod has become the dumping ground for all new code in general and we need to change that"), their card fh-core-buildings ("each follows its code") and

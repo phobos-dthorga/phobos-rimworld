@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 AIMS = ROOT / 'src' / 'PhobosRadio' / 'Services' / 'RaidAims.cs'
 WORKS = ROOT / 'src' / 'PhobosRadio' / 'Services' / 'GreatWorkAim.cs'
-RULE = ROOT / 'src' / 'PhobosFramework' / 'Rules' / 'StorePlaceRule.cs'
+RULE = ROOT / 'src' / 'PhobosFramework.World' / 'Rules' / 'StorePlaceRule.cs'
 LOOK = re.compile(r'Scribe_\w+\.Look\(\s*ref\s+\w+\s*,\s*"(\w+)"')
 
 # Signals and Society 0.494.0, Framework 0.716.0. Never to change.

@@ -22,8 +22,8 @@ CLASSES = (
     ('PhobosDockBuiltExtension', 'src/PhobosFramework.Vehicles/Harbour/DockContract.cs', None),
     ('PhobosStagedBuildExtension', 'src/PhobosFramework/Buildings/StagedBuild.cs', None),
     ('PhobosMapStage', 'src/PhobosFramework/Buildings/StagedBuild.cs', None),
-    ('SiteStage', 'src/PhobosFramework/WorldMap/SiteBuild.cs', None),
-    ('PhobosNoticedWorkExtension', 'src/PhobosFramework/Buildings/NoticedWorks.cs', None),
+    ('SiteStage', 'src/PhobosFramework/WorldMap/CaravanHands.cs', None),
+    ('PhobosNoticedWorkExtension', 'src/PhobosFramework.World/Buildings/NoticedWorks.cs', None),
     # What comes after this line is a submarine's upkeep, which the guide only points at.
     ('CompProperties_PhobosHullYard', 'src/PhobosFramework.Vehicles/Hulls/HullYard.cs', '// ---- Keeping her'),
 )

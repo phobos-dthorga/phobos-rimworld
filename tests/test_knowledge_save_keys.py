@@ -16,7 +16,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKIES = ROOT / 'src' / 'PhobosFramework' / 'Skies' / 'WorldComponent_PhobosSkies.cs'
+SKIES = ROOT / 'src' / 'PhobosFramework.World' / 'Skies' / 'WorldComponent_PhobosSkies.cs'
 SIGHTINGS = ROOT / 'src' / 'PhobosRadio' / 'Space' / 'WatcherSightings.cs'
 WATCHERS = ROOT / 'src' / 'PhobosRadio' / 'Space' / 'Watchers.cs'
 HUNT = ROOT / 'src' / 'PhobosRadio' / 'Services' / 'EmitterHunt.cs'
@@ -35,8 +35,8 @@ HUNT_KEYS = {
 SIGHTING_KEYS = {'faction', 'map', 'taken', 'things'}
 HEARD_KEYS = {'faction', 'thing', 'until'}
 # The knowledge kit's (Framework 0.700.0). Never to change.
-KIT = ROOT / 'src' / 'PhobosFramework' / 'Knowledge' / 'GameComponent_PhobosKnowledge.cs'
-RULE = ROOT / 'src' / 'PhobosFramework' / 'Rules' / 'KnowledgeRule.cs'
+KIT = ROOT / 'src' / 'PhobosFramework.World' / 'Knowledge' / 'GameComponent_PhobosKnowledge.cs'
+RULE = ROOT / 'src' / 'PhobosFramework.World' / 'Rules' / 'KnowledgeRule.cs'
 FACT_KEYS = {'PhobosKnowerKind', 'PhobosKnower', 'PhobosSubjectKind', 'PhobosSubject', 'PhobosWay', 'PhobosLearned', 'PhobosUntil', 'PhobosSure',
              'PhobosDetail'}
 KINDS = {'KnowerKind': ['Faction', 'Town', 'Site', 'Colony'], 'SubjectKind': ['Thing', 'WorldObject', 'Map', 'Tile', 'Kind', 'Plan']}

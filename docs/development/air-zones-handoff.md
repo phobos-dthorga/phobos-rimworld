@@ -45,8 +45,8 @@ only. **Ask the owner which to take next before building any of it.** Before you
 | One missile at a flight | `MapComponent_PhobosAirDefence.FireAtFlight` (`Services/AirDefence.cs`) |
 | Flight plans | `AirZones.TakesPlans` from `SkyDanger_OwnBatteries.Along` (`Services/EnemyRadars.cs`); plans filed hourly from the dispatches on their way (`AirZones.FilePlans`) |
 | The window | `src/PhobosRadio/UI/Window_PhobosAirZone.cs`, opened by the station's button in `CompRadio.CompGetGizmosExtra` |
-| The see-through bar | `IffRule.SeeThroughBar` and `IffRule.SeesThrough` (`src/PhobosFramework/Rules/IffRule.cs`), tests `EnemyClaimRuleTests.cs` |
-| Whom a bluff claims (shared with RD36) | `src/PhobosFramework/WorldMap/BluffClaims.cs` |
+| The see-through bar | `IffRule.SeeThroughBar` and `IffRule.SeesThrough` (`src/PhobosFramework.World/Rules/IffRule.cs`), tests `EnemyClaimRuleTests.cs` |
+| Whom a bluff claims (shared with RD36) | `src/PhobosFramework.World/WorldMap/BluffClaims.cs` |
 | An enemy's claim: Weigh, Logged, Caught, FliesNear, Aids | `src/PhobosRadio/Services/EnemyClaims.cs` |
 | The held raid's claim | `RadarWarning.Claimed`; three new saved fields on `PhobosInboundRaid` (`claim`, `claimWeighed`, `claimBelieved`, plus `claimed`) |
 | A scout's claim into a zone | `AirZones.Saw`, for an enemy flight with `lookAt >= 0` |

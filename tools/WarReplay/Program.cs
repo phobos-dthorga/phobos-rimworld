@@ -14,7 +14,7 @@ namespace Phobos.Tools.WarReplay;
 /// history}</c>, the history from <c>python scripts/war-replay.py inputs</c>. Standard output: each town's quadrums, by where it stood in the war.
 /// <para><b>What is the game's and what is ours here.</b> The land, the fronts, the falls, the town kinds and the war's end are the rules' own.
 /// <b>How a quadrum runs</b> mirrors <c>WorldWarKeeper.Turn</c> and <c>Territory.Seeds</c> (src/PhobosRadio/Services/WorldWar/WorldWarKeeper.cs,
-/// src/PhobosFramework/WorldMap/Territory.cs), which are bound to the game and cannot be compiled here: the land is worked out from every town's
+/// src/PhobosFramework.World/WorldMap/Territory.cs), which are bound to the game and cannot be compiled here: the land is worked out from every town's
 /// holder as the quadrum begins, the fronts weighed on it, the falls made, then each bloc's weariness judged. With <c>mode: "tension"</c> it
 /// answers instead each pair of factions' border part now, by facing towns and by shared edges.</para>
 /// </summary>

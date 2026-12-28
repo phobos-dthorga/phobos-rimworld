@@ -18,7 +18,7 @@
       },
       "touches": [
         "src/PhobosFramework/FrameworkMod.cs",
-        "src/PhobosFramework/WorldMap/GoodsFamilies.cs",
+        "src/PhobosFramework.World/WorldMap/GoodsFamilies.cs",
         "src/PhobosFramework/Environment/GroundWetness.cs",
         "src/PhobosFramework/Work/Watches.cs",
         "src/PhobosFramework/Identity/",
@@ -48,7 +48,7 @@
       "touches": [
         "src/PhobosFramework/FrameworkMod.cs",
         "src/PhobosFramework/WorldMap/",
-        "src/PhobosFramework/Operations/",
+        "src/PhobosFramework.World/Operations/",
         "src/PhobosFramework/Trade/",
         "mods/PhobosFramework/"
       ]

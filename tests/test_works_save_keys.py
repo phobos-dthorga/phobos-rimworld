@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / 'src'
 WORKS = json.loads((ROOT / 'config' / 'works.json').read_text(encoding='utf-8'))
 CHECKS = {c['id']: c for c in json.loads((ROOT / 'config' / 'checks.json').read_text(encoding='utf-8'))['checks']}
-STAGED, SITE = SRC / 'PhobosFramework' / 'Buildings' / 'StagedWork.cs', SRC / 'PhobosFramework' / 'WorldMap' / 'SiteBuild.cs'
+STAGED, SITE = SRC / 'PhobosFramework' / 'Buildings' / 'StagedWork.cs', SRC / 'PhobosFramework.World' / 'WorldMap' / 'SiteBuild.cs'
 YARD = SRC / 'PhobosFramework.Vehicles' / 'Hulls'
 # The work each entry reads: where its owner names the prefix, how, and which shared work gives the endings.
 OWNERS = {

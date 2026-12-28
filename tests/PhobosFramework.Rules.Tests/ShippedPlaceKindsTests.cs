@@ -87,7 +87,7 @@ public class ShippedPlaceKindsTests
     [Fact]
     public void EveryFamilyAndYieldNamedIsReal()
     {
-        string industry = Path.Combine(Root(), "mods", "PhobosFramework", "Common", "Defs", "Phobos", "WorldIndustry");
+        string industry = Path.Combine(Root(), "mods", "PhobosFramework", "Mods", "World", "Common", "Defs", "Phobos", "WorldIndustry");
         var families = XDocument.Load(Path.Combine(industry, "GoodsFamilies.xml")).Descendants("defName").Select(static d => d.Value).ToHashSet();
         var yields = XDocument.Load(Path.Combine(industry, "GroundSheet.xml")).Descendants("yield").Select(static y => y.Value).ToHashSet();
         // The three the sheet's own sums give, and the biome's two.

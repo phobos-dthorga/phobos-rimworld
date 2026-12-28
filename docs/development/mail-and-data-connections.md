@@ -351,7 +351,7 @@ trade window's patches) and `src/PhobosRadio/UI/Dialog_PhobosTownGoods.cs` (the 
 ### Their truck, as built (Radio 0.343.0 with Framework 0.553.0, 8 Dec 2026)
 
 Row 2140 of the [test list](in-game-test-pass.md). The owner's card of 8 Dec 2026: **"Real truck drives in"**, not a driver walking in alone.
-Code: `src/PhobosFramework/Trade/TownTrucks.cs` (the core's hook), `src/PhobosFramework.Vehicles/Dispatches/TownTruckRuns.cs` (the driving), and
+Code: `src/PhobosFramework.World/Trade/TownTrucks.cs` (the core's hook), `src/PhobosFramework.Vehicles/Dispatches/TownTruckRuns.cs` (the driving), and
 `TownGoods.TruckArrives` in Radio.
 
 | Piece | As built |
@@ -401,7 +401,7 @@ in time and the goods and people are saved; late, a site with what is left. RimM
 
 **As built (Radio 0.349.0 with Framework 0.555.0, row 2148):** the design above, on the owner's word of 9 Dec 2026 ("Let's build the
 what could come next"). Code: `src/PhobosRadio/Services/TownGoods.cs` (`UnderAttack`, `RoadEnded`), and the place itself, game-free of
-who sends what, in Framework's `src/PhobosFramework/Trade/RoadAmbushes.cs` (FD21's crash site the pattern). Setting **Save ambushed couriers**, on.
+who sends what, in Framework's `src/PhobosFramework.World/Trade/RoadAmbushes.cs` (FD21's crash site the pattern). Setting **Save ambushed couriers**, on.
 - **When the call comes [agent's choice]:** at the moment the caravan would have arrived, not halfway through its trip; the place is still
   halfway along the world path (`WorldPlaces.FreeMiddle`, moved into the Framework from the Radio's world meetings), and once saved the
   rest of the way takes half the whole trip.

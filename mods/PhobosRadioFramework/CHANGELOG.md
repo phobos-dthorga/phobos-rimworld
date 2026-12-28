@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.577.1] - 2026-12-28 - Draft
+
+Needs D'thorga Framework 0.957.0. This is slice fh-s6.1 of docs/development/framework-homes.md, on the owner's direction of 28 Dec 2026: the world code this mod builds on (territory, towns, plans of attack,
+dispatches, the sky, the sea, the radar sum) moved from the Framework's core into its world part, and this mod is built again to find it there. No setting is added, removed or given a new default.
+
+### Changed
+
+- **Built for D'thorga Framework 0.957.0**, which keeps its world code in a part that loads whenever this mod is active. Nothing changes in play.
+- **Fallen power lines start fires and Enemies tap power lines**, two settings in D'thorga Framework's window, are shown there only while this mod is active.
+
+### Save compatibility
+
+- Safe to update mid-game. Update D'thorga Framework to 0.957.0 at the same time: with an older Framework this version would not load.
+
 ## [0.577.0] - 2026-12-28 - Draft
 
 Needs D'thorga Framework 0.956.0. Slice fh-s3.3 of docs/development/framework-homes.md, on the owner's card fh-core-buildings ("each follows its code") and their word of 28 Dec 2026 to go through fh-s2

@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Compiles D'thorga Industry's game-free rules straight from src/, so these tests need no RimWorld and run on GitHub. Its
+       smoke book came from the Framework's core with the tests that read it (Industry 0.11.3; slice fh-s5.4 in
+       docs/development/framework-homes.md); the tests keep the namespace Phobos.Framework.Rules.Tests, as the rule keeps its own. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>Phobos.Industry.Rules.Tests</RootNamespace>
+    <OutputPath>bin/</OutputPath>
+    <GenerateDependencyFile>true</GenerateDependencyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/PhobosIndustry/Rules/*.cs" Link="Rules/%(Filename)%(Extension)" />
+    <!-- Every game-free rule of the Framework's core, as its own rule tests take them: the smoke book fills the core's rule of
+         where an industry may stand, and its tests read both. -->
+    <Compile Include="../../src/PhobosFramework/Rules/*.cs" Link="Framework/Rules/%(Filename)%(Extension)" />
+    <Compile Include="../../src/PhobosFramework/Computing/Rules/*.cs" Link="Framework/Computing/Rules/%(Filename)%(Extension)" />
+    <Compile Include="../../src/PhobosFramework/Space/Rules/*.cs" Link="Framework/Space/Rules/%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1" />
+  </ItemGroup>
+</Project>

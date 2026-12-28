@@ -16,9 +16,9 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PLANS = ROOT / 'src' / 'PhobosFramework' / 'Operations' / 'AttackPlans.cs'
-STORE = ROOT / 'src' / 'PhobosFramework' / 'Operations' / 'RaidAccounts.cs'
-RULE = ROOT / 'src' / 'PhobosFramework' / 'Rules' / 'AttackPlanRule.cs'
+PLANS = ROOT / 'src' / 'PhobosFramework.World' / 'Operations' / 'AttackPlans.cs'
+STORE = ROOT / 'src' / 'PhobosFramework.World' / 'Operations' / 'RaidAccounts.cs'
+RULE = ROOT / 'src' / 'PhobosFramework.World' / 'Rules' / 'AttackPlanRule.cs'
 FIXTURE = ROOT / 'tests' / 'fixtures' / 'attack-reasons-save' / 'plans.xml'
 LOOK = re.compile(r'Scribe_\w+\.Look\(\s*ref\s+\w+\s*,\s*"(\w+)"')
 
@@ -28,15 +28,15 @@ POOL_KEYS = {'PhobosPoolTown', 'PhobosPoolDefs', 'PhobosPoolFull', 'PhobosPoolHo
              'PhobosPoolAircraftMade',
              # Framework 0.856.0: the clock of a town's next trade.
              'PhobosPoolTradeSince'}
-POOLS = ROOT / 'src' / 'PhobosFramework' / 'WorldMap' / 'MotorPools.cs'
+POOLS = ROOT / 'src' / 'PhobosFramework.World' / 'WorldMap' / 'MotorPools.cs'
 PLAN_KEYS = {'PhobosPlanId', 'PhobosPlanFaction', 'PhobosPlanTown', 'PhobosPlanTownName', 'PhobosPlanTargetKind', 'PhobosPlanTarget',
              'PhobosPlanReason', 'PhobosPlanCause', 'PhobosPlanStage', 'PhobosPlanSince', 'PhobosPlanTiles', 'PhobosPlanStages',
              'PhobosPlanStageTicks', 'PhobosPlanCampaign', 'PhobosPlanCommander',
              # Framework 0.802.0 (FA29, slice fa-s4 step 4): the means a plan gathered, and the share its town still had.
              'PhobosPlanMeansFighters', 'PhobosPlanMeansVehicles', 'PhobosPlanMeansLeft'}
 # Framework 0.861.0 (FA30, FA31, slice fa-s5): a held raid's place on the road, the raid while it is fought there, and that fight.
-HOLDS = ROOT / 'src' / 'PhobosFramework' / 'Incidents' / 'RaidHolds.cs'
-COLUMNS = ROOT / 'src' / 'PhobosFramework' / 'WorldMap' / 'RaidColumns.cs'
+HOLDS = ROOT / 'src' / 'PhobosFramework.World' / 'Incidents' / 'RaidHolds.cs'
+COLUMNS = ROOT / 'src' / 'PhobosFramework.World' / 'WorldMap' / 'RaidColumns.cs'
 HELD_KEYS = {'def', 'map', 'faction', 'points', 'fireTick', 'PhobosHome', 'PhobosPlan', 'PhobosKnown', 'PhobosRoad', 'PhobosMet', 'PhobosMetLeft'}
 FIGHT_KEYS = {'PhobosMet_Raiders', 'PhobosMet_CameWith', 'PhobosMet_Settled'}
 STAGES = {'Look', 'Gather', 'Ripe', 'Struck', 'StoodDown'}

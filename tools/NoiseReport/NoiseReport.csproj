@@ -15,8 +15,8 @@
   <ItemGroup>
     <!-- The whole physics folder and the Framework rules it stands on, as tests/PhobosRadio.Physics.Tests lists them. -->
     <Compile Include="../../src/PhobosRadio/Physics/*.cs" Link="Physics/%(Filename)%(Extension)" />
-    <Compile Include="../../src/PhobosFramework/Rules/PathLossRule.cs" Link="Rules/PathLossRule.cs" />
-    <Compile Include="../../src/PhobosFramework/Rules/RadarRule.cs" Link="Rules/RadarRule.cs" />
+    <Compile Include="../../src/PhobosFramework.World/Rules/PathLossRule.cs" Link="Rules/PathLossRule.cs" />
+    <Compile Include="../../src/PhobosFramework.World/Rules/RadarRule.cs" Link="Rules/RadarRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/SeededPickRule.cs" Link="Rules/SeededPickRule.cs" />
     <Compile Include="../../src/PhobosRadio/Rules/ReadEachRule.cs" Link="Rules/ReadEachRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/CardArtRule.cs" Link="Rules/CardArtRule.cs" />

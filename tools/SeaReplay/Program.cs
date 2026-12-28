@@ -15,7 +15,7 @@ namespace Phobos.Tools.SeaReplay;
 /// coasters that set out on it.
 /// <para><b>What is the game's and what is ours here.</b> The wind, the waves, the choice to sail, wait, turn back or run on, which places she reads
 /// and how far ahead, and the lane itself are the rules' own. <b>How a voyage runs between her looks</b> mirrors
-/// <c>WorldObject_PhobosShip.LookAtSea</c> and the road traveller's movement (src/PhobosFramework/WorldMap/SeaTravellers.cs, RoadTravellers.cs),
+/// <c>WorldObject_PhobosShip.LookAtSea</c> and the road traveller's movement (src/PhobosFramework.World/WorldMap/SeaTravellers.cs, RoadTravellers.cs),
 /// which are bound to the game and cannot be compiled here: in port she looks every 6 hours, at sea once a day, and a ship that has not left her
 /// first tile still counts as in port, as in the game. She moves an hour at a time, where the game moves her every 250 ticks.</para>
 /// </summary>

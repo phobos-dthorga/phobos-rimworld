@@ -6,6 +6,23 @@ says the owner tested it.
 
 ## [Unreleased]
 
+## [0.67.2] - 2026-12-28 - Draft
+
+Needs D'thorga Framework 0.957.0. This is slice fh-s5.4 of docs/development/framework-homes.md, on the owner's direction of 28 Dec 2026: two game-free rules only this mod uses moved here from the Framework's
+core. No setting is added, removed or given a new default.
+
+### Changed
+
+- **Built for D'thorga Framework 0.957.0.** The table that carries a save across renamed items, and the rule of which ammunition a magazine may take, are this mod's own now. Nothing changes in play.
+
+### For modders
+
+- DefRenameTable ships in the Harrier part's code file and RearmRule in the aircraft rearm part's, under the same names and namespace (Phobos.Framework.Rules).
+
+### Save compatibility
+
+- Safe to update mid-game. Update D'thorga Framework to 0.957.0 at the same time: this mod's older build looks for the two rules in the Framework, where they no longer are.
+
 ## [0.67.1] - 2026-12-27 - Draft
 
 RimPacts fixed its own fault in its build of 9 Dec 2026, so our replacement for it is gone (docs/development/temporary-patches.md, row 5), and the setting that rode on it moved to RimPacts' new method. No setting is added, removed or given a new default.

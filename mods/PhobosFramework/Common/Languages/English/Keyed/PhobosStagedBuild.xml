@@ -13,7 +13,4 @@
   <PhobosStagedBuild_InspectHands>Up to {HANDS} builders at once, Construction {SKILL} or better.</PhobosStagedBuild_InspectHands>
 
   <!-- A great work that others notice (Framework 0.937.0; YD29). -->
-  <PhobosNoticedWork_Seen>{PAWN} of {FACTION} has seen {WORK} being built, and will tell of it at home.</PhobosNoticedWork_Seen>
-  <PhobosNoticedWork_One>{FACTION} ({HOW})</PhobosNoticedWork_One>
-  <PhobosNoticedWork_KnownTo>Others know of it: {LIST}.</PhobosNoticedWork_KnownTo>
 </LanguageData>

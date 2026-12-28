@@ -86,8 +86,6 @@
         "words": "The Framework mod has become the dumping ground for all new code in general and we need to change that"
       },
       "touches": [
-        "src/PhobosFramework/Computing/",
-        "src/PhobosFramework/Operations/",
         "src/PhobosRadio/",
         "mods/PhobosFramework/",
         "mods/PhobosRadioFramework/",
@@ -183,11 +181,30 @@
         },
         {
           "id": "fh-s3.4",
-          "name": "Operations (factions' plans of attack and raid accounts) moves, the core's WorldMap uses turned round first"
+          "name": "Operations (factions' plans of attack and raid accounts) moves, the core's WorldMap uses turned round first",
+          "state": "merged",
+          "into": "fh-s6",
+          "why": "the owner chose that it goes with the world part (card fh-operations-home, 28 Dec 2026)"
         },
         {
           "id": "fh-s3.5",
-          "name": "Computing (the computers kit's stores, jobs and data net) moves, the core's Plants uses turned round first"
+          "name": "Computing (the computers kit's stores, jobs and data net) moves, the core's Plants uses turned round first",
+          "state": "dropped",
+          "why": "the owner chose that the computers kit stays in the Framework, as the satellite kit does (card fh-computers-kit, 28 Dec 2026)"
+        },
+        {
+          "id": "fh-s3.6",
+          "name": "The power lines' settings of fire and tapping are shown, and asked by the setup wizard, only with Signals and Society (the owner's card fh-line-settings, 28 Dec 2026)",
+          "touches": [
+            "src/PhobosFramework/FrameworkMod.cs",
+            "mods/PhobosFramework/Common/Defs/Phobos/Framework/SetupQuestions.xml"
+          ],
+          "built": [
+            {
+              "mod": "PhobosFramework",
+              "version": "0.957.0"
+            }
+          ]
         }
       ]
     },
@@ -228,6 +245,7 @@
       "touches": [
         "src/PhobosFramework/Rules/",
         "src/PhobosFramework.Vehicles/Rules/",
+        "src/PhobosFramework.World/Rules/",
         "src/PhobosRadio/",
         "tests/PhobosFramework.Rules.Tests/",
         "config/framework-homes.json"
@@ -249,7 +267,18 @@
         },
         {
           "id": "fh-s5.2",
-          "name": "The fourteen vehicle rules held back, each used by a core file that stays: they follow that file, or the use is turned round (AttackRunRule, BridgeRule, CabinLayoutRule, DarkAimRule, HeavyLandingRule, HullPlanRule, OrbitRule, PartLoadRule, RollRule, RowPlanRule, SignatureRule, StandingOrderRule, TankRule, WorldRangeRule)"
+          "name": "The fourteen vehicle rules held back: BridgeRule, HullPlanRule, RoomRoundTripRule and RowPlanRule went to the vehicle part, and HeavyLandingRule, RollRule and WorldRangeRule to the world part; AttackRunRule, CabinLayoutRule, DarkAimRule, OrbitRule, PartLoadRule, SignatureRule, StandingOrderRule and TankRule stay, each used by a core file that stays",
+          "touches": [
+            "src/PhobosFramework.Vehicles/Rules/",
+            "src/PhobosFramework.World/Rules/",
+            "tests/PhobosFramework.Vehicles.Rules.Tests/"
+          ],
+          "built": [
+            {
+              "mod": "PhobosFramework",
+              "version": "0.957.0"
+            }
+          ]
         },
         {
           "id": "fh-s5.3",
@@ -276,32 +305,115 @@
         },
         {
           "id": "fh-s5.4",
-          "name": "The small mods' rules: Patches' three, Farming's two, and one each of Medical, Industry and the hygiene tie-in"
+          "name": "The small mods' rules: Patches' two (the third, BatteryChargeRule, stays for a core rule), Farming's two, and one each of Medical, Industry and the hygiene tie-in",
+          "touches": [
+            "src/PhobosFarming/Rules/",
+            "src/PhobosIndustry/Rules/",
+            "src/PhobosMedical/Sunlight/Rules/",
+            "src/PhobosPatches.Harrier/Rules/",
+            "src/PhobosPatches.AircraftRearm/Rules/",
+            "src/PhobosFramework.Hygiene/Rules/",
+            "tests/PhobosFarming.Rules.Tests/",
+            "tests/PhobosIndustry.Rules.Tests/",
+            "tests/PhobosMedical.Rules.Tests/Sunlight/",
+            "tests/PhobosPatches.Rules.Tests/"
+          ],
+          "built": [
+            {
+              "mod": "PhobosFramework",
+              "version": "0.957.0"
+            },
+            {
+              "mod": "PhobosFarming",
+              "version": "0.23.2"
+            },
+            {
+              "mod": "PhobosIndustry",
+              "version": "0.11.3"
+            },
+            {
+              "mod": "PhobosMedical",
+              "version": "0.57.1"
+            },
+            {
+              "mod": "PhobosPatches",
+              "version": "0.67.2"
+            }
+          ]
         },
         {
           "id": "fh-s5.5",
-          "name": "The eleven rules of Signals and Society still held back, each used by a core file that stays: three follow Operations (AttackPlanRule, AttackReasonRule, StorePlaceRule), the rest are used by HallRule and other core rules (AlmanacRule, CarriageRule, GoodsPriceRule, GoodsTownRule, IndustryDealRule, IndustryWorldRule, InitiativeRule, PlanLifeRule); the four tape rules went with the tapes kit in fh-s3.2, and PowerLineRule and PowerStationRule with the power lines in fh-s3.3"
+          "name": "The eleven rules of Signals and Society still held back: AttackPlanRule, AttackReasonRule and StorePlaceRule went to the world part with Operations; AlmanacRule, CarriageRule, GoodsPriceRule, GoodsTownRule, IndustryDealRule, IndustryWorldRule, InitiativeRule and PlanLifeRule stay, each used by HallRule or another core rule",
+          "touches": [
+            "src/PhobosFramework.World/Rules/"
+          ],
+          "built": [
+            {
+              "mod": "PhobosFramework",
+              "version": "0.957.0"
+            }
+          ]
         }
       ]
     },
     {
       "id": "fh-s6",
-      "name": "The world part: territory, launch, trade, dispatches, the sky, the sea and what each side knows become a part of the Framework with its own code file, loaded only while Vehicle Framework, Signals and Society or D'thorga Industry is active (the owner, 28 Dec 2026); the satellite kit and Correspondence stay in the core, as promised to other authors",
-      "state": "sketch",
-      "after": [
-        "fh-s3"
-      ],
+      "name": "The world part: territory, trade, dispatches, the sky, the sea, what each side knows and factions' plans of attack become a part of the Framework with its own code file, loaded only while Vehicle Framework, Signals and Society or D'thorga Industry is active (the owner, 28 Dec 2026); the satellite kit, the computers kit and Correspondence stay in the core, as promised to other authors",
+      "state": "firm",
       "touches": [
-        "src/PhobosFramework/WorldMap/",
-        "src/PhobosFramework/WorldLines/",
-        "src/PhobosFramework/Launch/",
-        "src/PhobosFramework/Trade/",
-        "src/PhobosFramework/Dispatches/",
-        "src/PhobosFramework/Skies/",
-        "src/PhobosFramework/Sea/",
-        "src/PhobosFramework/Knowledge/",
+        "src/PhobosFramework.World/",
+        "mods/PhobosFramework/Mods/World/",
         "mods/PhobosFramework/LoadFolders.xml",
         "config/framework-homes.json"
+      ],
+      "go": {
+        "date": "2026-12-28",
+        "words": "You're welcome to continue with `fh-s5` and then `fh-s6` afterwards, too, before doing one final commit"
+      },
+      "pieces": [
+        {
+          "id": "fh-s6.1",
+          "name": "The part itself: Dispatches, Skies, Sea, Knowledge and Operations whole, most of WorldMap, Trade and Incidents, 41 rules, 20 Def files, their texts and six pictures; the core's uses turned round; the settings and wizard questions nothing reads hidden without it",
+          "touches": [
+            "src/PhobosFramework.World/",
+            "src/PhobosFramework/FrameworkMod.cs",
+            "src/PhobosFramework/Buildings/StagedBuild.cs",
+            "src/PhobosFramework/Kit/KitWorldButtons.cs",
+            "src/PhobosFramework/Launch/MissileStrikes.cs",
+            "src/PhobosFramework/Trade/TownShops.cs",
+            "src/PhobosFramework/WorldMap/CaravanHands.cs",
+            "mods/PhobosFramework/Mods/World/",
+            "mods/PhobosFramework/LoadFolders.xml",
+            "mods/PhobosFramework/Common/Defs/Phobos/Framework/SetupQuestions.xml",
+            "assets/records/PhobosFramework/Mods/World/",
+            "tests/test_tie_in_load_order.py",
+            "docs/development/tie-in-register.md",
+            "docs/development/architecture.md",
+            "config/framework-homes.json"
+          ],
+          "built": [
+            {
+              "mod": "PhobosFramework",
+              "version": "0.957.0"
+            },
+            {
+              "mod": "PhobosRadioFramework",
+              "version": "0.577.1"
+            },
+            {
+              "mod": "PhobosIndustry",
+              "version": "0.11.3"
+            }
+          ]
+        },
+        {
+          "id": "fh-s6.2",
+          "name": "Launch split: the five files the satellite kit launches through stay in the core, and missiles, their strikes, the two keys and standing orders go to the world part, the calls between them turned round first (waits for card fh-launch-home)",
+          "touches": [
+            "src/PhobosFramework/Launch/",
+            "src/PhobosFramework.World/"
+          ]
+        }
       ]
     },
     {

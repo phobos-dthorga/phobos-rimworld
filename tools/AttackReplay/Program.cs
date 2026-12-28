@@ -14,7 +14,7 @@ namespace Phobos.Tools.AttackReplay;
 /// from one.
 /// <para><b>What is the game's and what is ours here.</b> A plan's stages, how long each lasts, whether a faction may make one (one at a time, the
 /// world's cap) and when a ripe plan stands down are the rule's own. <b>The day's pass and a raid's call</b> mirror <c>AttackPlans.Pass</c> and
-/// <c>AttackPlans.CallOn</c> (src/PhobosFramework/Operations/AttackPlans.cs), which are bound to the game: once a day at the pass's tick plans
+/// <c>AttackPlans.CallOn</c> (src/PhobosFramework.World/Operations/AttackPlans.cs), which are bound to the game: once a day at the pass's tick plans
 /// move on and a faction with none makes one, and a raid by a faction while its plan is ripe becomes that plan. A plan's reason, its town and its
 /// target are taken to hold throughout (the save keeps no history of goodwill or of causes), and a raid is never held back on its way in.</para>
 /// </summary>
@@ -22,7 +22,7 @@ public static class Program
 {
     const int TicksPerDay = 60000, TicksPerQuadrum = TicksPerDay * 15;
 
-    /// <summary>The figures a run may change, with the values PhobosAttackPlansRulesDef's fields start at (src/PhobosFramework/Operations/AttackPlans.cs);
+    /// <summary>The figures a run may change, with the values PhobosAttackPlansRulesDef's fields start at (src/PhobosFramework.World/Operations/AttackPlans.cs);
     /// the history's <c>ruleFigures</c>, read from the Def as installed, stand over them.</summary>
     static Dictionary<string, double> CodeDefaults() => new()
     {

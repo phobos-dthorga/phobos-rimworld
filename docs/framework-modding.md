@@ -15,7 +15,12 @@ every D'thorga mod shares (settings, logging, long jobs, rules Defs).
 ## Read this first (gotchas)
 
 - **Load after D'thorga Framework** and list it in your `modDependencies`. It needs Harmony and no other mod.
-- **The core patches only its own few places with Harmony**: the Architect's sub-tabs, the loop watch and a comms console's call.
+- **The world map's code is in a second file, the world part** (`PhobosFramework.World.dll` in `Mods/World`, Framework 0.957.0):
+  dispatches, the skies, territory, way-finding, towns that are lost, and trade over a radio. It loads only while Vehicle Framework,
+  D'thorga Signals and Society or D'thorga Industry is active, so C# of yours that names its classes refers to that file too and runs
+  only then. The namespaces are as before (`Phobos.Framework.WorldMap`, `Phobos.Framework.Dispatches`).
+- **The core patches only its own few places with Harmony**: the Architect's sub-tabs and the loop watch, for two; the world part
+  patches a comms console's call.
   Where a service needs a patch of the game (protective-gear lines), the consuming mod applies it and calls the core.
 - **Reuse what exists before adding a gas.** Smoke is the game's or Combat Extended's; the framework carries its own gas only where
   nothing else does.

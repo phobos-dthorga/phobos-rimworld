@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Texts only the Framework's world part asks for, cut out of the core's PhobosStagedBuild.xml when that code moved (Framework 0.957.0;
+       docs/development/framework-homes.md, slice fh-s6). The keys are as they were. -->
+  <PhobosNoticedWork_Seen>{PAWN} of {FACTION} has seen {WORK} being built, and will tell of it at home.</PhobosNoticedWork_Seen>
+  <PhobosNoticedWork_One>{FACTION} ({HOW})</PhobosNoticedWork_One>
+  <PhobosNoticedWork_KnownTo>Others know of it: {LIST}.</PhobosNoticedWork_KnownTo>
+</LanguageData>

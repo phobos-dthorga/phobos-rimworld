@@ -18,7 +18,7 @@
       "state": "firm",
       "touches": [
         "src/PhobosFramework.Vehicles/Flight/",
-        "src/PhobosFramework/Rules/RollRule.cs",
+        "src/PhobosFramework.World/Rules/RollRule.cs",
         "src/PhobosFramework.Vehicles/Defs/PowertrainDefs.cs",
         "record: docs/development/vehicle-f35b.md"
       ],
@@ -98,7 +98,7 @@
       "state": "firm",
       "touches": [
         "src/PhobosFramework.Vehicles/Stores/",
-        "src/PhobosFramework/Rules/HungStoresRule.cs",
+        "src/PhobosFramework.World/Rules/HungStoresRule.cs",
         "mods/PhobosVehicles/Defs/Phobos/Vehicles/F35B/",
         "config/trade-stock.json",
         "record: docs/development/vehicle-f35b-stores.md"
@@ -298,7 +298,7 @@
       "touches": [
         "src/PhobosFramework.Vehicles/Flight/",
         "src/PhobosFramework.Vehicles/World/",
-        "src/PhobosFramework/Knowledge/",
+        "src/PhobosFramework.World/Knowledge/",
         "record: docs/development/vehicle-f35b-keeping.md"
       ],
       "go": "waits",
@@ -471,7 +471,7 @@
       "state": "firm",
       "touches": [
         "src/PhobosFramework.Vehicles/Service/AimedJamming.cs",
-        "src/PhobosFramework/Rules/RadarJamRule.cs",
+        "src/PhobosFramework.World/Rules/RadarJamRule.cs",
         "mods/PhobosVehicles/Mods/EA6BProwler/",
         "record: docs/development/vehicle-f35b-signature-sensors.md"
       ],

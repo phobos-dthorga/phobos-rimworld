@@ -59,6 +59,13 @@ public static class TerritoryLook
 
     static TerritoryLook()
     {
+        // Territory's button on the world map's own overlay buttons, bottom right (TE8), shown while territory is worked out at all. One of the UI kit's
+        // world buttons since Framework 0.957.0 (the kit's patch of that row stays in the core), added first so it stands where it always has.
+        Kit.KitWorldButtons.Add(new Kit.KitWorldButton("PhobosFramework_Territory", Icon, TerritoryPicture.Tip, static () =>
+        {
+            FrameworkMod.Settings.showTerritory = !FrameworkMod.Settings.showTerritory;
+            TerritoryPicture.Toggled();
+        }, static () => Territory.On, static () => FrameworkMod.Settings.showTerritory), first: true);
         // TE7: drawn on the surface; added in code, as the power lines are, so every planet layer Def another mod adds is covered too.
         foreach (PlanetLayerDef layer in DefDatabase<PlanetLayerDef>.AllDefsListForReading)
             if (!layer.isSpace && layer.worldDrawLayers != null && !layer.worldDrawLayers.Contains(typeof(WorldDrawLayer_PhobosTerritory))) layer.worldDrawLayers.Add(typeof(WorldDrawLayer_PhobosTerritory));
@@ -249,27 +256,6 @@ public static class TerritoryPicture
         LoadedModManager.GetMod<FrameworkMod>()?.WriteSettings();
         if (Seen.Wants("world.territory-shown", null, FrameworkMod.Settings.showTerritory ? "shown" : "hidden"))
             Seen.Note("world.territory-shown", null, "territory " + (FrameworkMod.Settings.showTerritory ? "shown" : "hidden"), FrameworkMod.Settings.showTerritory ? "shown" : "hidden");
-    }
-}
-
-/// <summary>
-/// Adds territory's button to the world map's own overlay buttons, bottom right (TE8), while territory is worked out at all, and then every button
-/// another part or mod has added to <see cref="Kit.KitWorldButtons"/> (Framework 0.847.0: launch control's), so no second patch is written there. A
-/// postfix: the game has no way to add a button there.
-/// </summary>
-[HarmonyPatch(typeof(PlaySettings), nameof(PlaySettings.DoPlaySettingsGlobalControls), new[] { typeof(WidgetRow), typeof(bool) })]
-public static class Patch_PlaySettings_DoPlaySettingsGlobalControls_Territory
-{
-    public static void Postfix(WidgetRow row, bool worldView)
-    {
-        if (!worldView || row == null) return;
-        if (Territory.On)
-        {
-            bool was = FrameworkMod.Settings.showTerritory;
-            row.ToggleableIcon(ref FrameworkMod.Settings.showTerritory, TerritoryLook.Icon, TerritoryPicture.Tip(), SoundDefOf.Mouseover_ButtonToggle);
-            if (was != FrameworkMod.Settings.showTerritory) TerritoryPicture.Toggled();
-        }
-        Kit.KitWorldButtons.Draw(row);
     }
 }
 

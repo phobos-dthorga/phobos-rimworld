@@ -660,7 +660,7 @@ this keeps what differs from the design, and the choices made on the way.
 - **The rule** [A]: `AttackReasonRule`, game-free with its tests. The reason most strongly felt now names the raid; where two are felt alike,
   the one whose matter lies nearest the raid's town; then the oldest; then the first given. **A reason fades in a straight line to half its
   strength by the end of its shelf life**, so a fresh wrong outweighs an old one of the same kind. No dice.
-- **Reasons are Defs** (FA106): `PhobosAttackReasonDef` with a worker, in `src/PhobosFramework/Operations/`. The Framework has a town taken
+- **Reasons are Defs** (FA106): `PhobosAttackReasonDef` with a worker, in `src/PhobosFramework.World/Operations/`. The Framework has a town taken
   (strength 3, 180 days, the wars' own fade for a town lost), a wrong (2, 60 days) and land (1, while it stands); Signals and Society a war (2.5,
   while fought), your client (1.5, 180 days) and hunger (1, while it lasts). **Every strength is authored** [A], for the replay (FA123) to set.
 - **What ends a reason** (FA19) [A]: a town still held by the colony, or by its client, is a standing cause, whatever the shelf life; given back
@@ -868,7 +868,7 @@ by the session "faction attacks slice 3", on the owner's card `fa-plan-aim` [O]:
 
 ### Step 2: by road only with a pool (FA38)
 
-Built in Framework 0.800.0 (`src/PhobosFramework/WorldMap/MotorPoolPicks.cs`).
+Built in Framework 0.800.0 (`src/PhobosFramework.World/WorldMap/MotorPoolPicks.cs`).
 
 - **What changes** [A]: VehicleRaid Framework still decides whether a raid brings vehicles (its own chance) and which kinds suit the raid
   (its own lists and the raid's points). We only refuse a pick the raid's home town (`RaidHomes.For(parms)`) has none of at home, counting
@@ -913,7 +913,7 @@ Built in Framework 0.801.0 (`src/PhobosFramework.Vehicles/Flight/RaiderFlight.cs
 
 ### Step 4: means lost shrink or slow a plan (FA29, FA36)
 
-Built in Framework 0.802.0 (`src/PhobosFramework/Operations/AttackPlans.cs`, `AttackPlanRule`'s `MeansLeft`, `Slip`, `SlippedSince`, `TooWeak`).
+Built in Framework 0.802.0 (`src/PhobosFramework.World/Operations/AttackPlans.cs`, `AttackPlanRule`'s `MeansLeft`, `Slip`, `SlippedSince`, `TooWeak`).
 
 - **A plan's means** [A]: when it begins gathering, a plan notes its town's fighters (`TownLossRule.Fighters` of its people, less the losses it
   still feels) and its vehicles at home (step 1's pool). A plan already gathering when this version loads notes them at the next day's pass.
@@ -942,7 +942,7 @@ Built in Framework 0.802.0 (`src/PhobosFramework/Operations/AttackPlans.cs`, `At
 ## Slice 5, move is the hold, as built (23 Dec 2026)
 
 Slice `fa-s5` (FA30, FA31, FA39), on the owner's go of 19 Dec 2026 (card `fa-later-slices-go`, "They have my go"). D'thorga Framework 0.861.0
-(`src/PhobosFramework/WorldMap/RaidColumns.cs`, `Rules/RaidColumnRule.cs`, `Incidents/RaidHolds.cs`) and Signals and Society 0.544.0.
+(`src/PhobosFramework.World/WorldMap/RaidColumns.cs`, `Rules/RaidColumnRule.cs`, `Incidents/RaidHolds.cs`) and Signals and Society 0.544.0.
 
 - **What makes a column**: any hold that calls `RaidHolds.MarkHeld`. That is every raid warning we have. The raid must walk in, from a town of its faction with a way
   by land to the colony. Its faction, strategy and way in are chosen when it is held, by the game's own methods (`RaidChoices.MakeNow`). They stay

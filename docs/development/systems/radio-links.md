@@ -56,7 +56,7 @@ flowchart LR
 
 | Piece | Formula or figure | Where | Status |
 | --- | --- | --- | --- |
-| Free-space loss | 20 log d(km) + 20 log f(MHz) + 32.45 | `src/PhobosFramework/Rules/PathLossRule.cs` | Built |
+| Free-space loss | 20 log d(km) + 20 log f(MHz) + 32.45 | `src/PhobosFramework.World/Rules/PathLossRule.cs` | Built |
 | Plane-earth loss | 40 log d − 20 log h1·h2 (the worse of the two is used) | `src/PhobosRadio/Physics/Propagation.cs` | Built |
 | Radio horizon | 4.12 (√h1 + √h2) km, heights in metres (4/3-Earth) | `PathLossRule`, `Propagation.RadioHorizonMetres` | Built |
 | Past the horizon | +200 dB (`overHorizonLossDb`): no VHF/UHF link closes | `LinkBudgetService.EvaluateTiles` | Built |
@@ -240,7 +240,7 @@ jamming**, because both see the same density and the picture needs more.
 | --- | --- |
 | `src/PhobosRadio/Services/LinkBudgetService.cs` | Every link's sum, on a map and between tiles |
 | `src/PhobosRadio/Physics/` | `NoiseFloor`, `LinkSheet` (`LinkMath`, `LinkBudget`, `MarginBands`), `OtherMode`, `DataSpeed`, `Channels`, `PictureRule`, `RelayRule`, `Jamming`, `Coax`, `Amplifier`, `SkyPass`, `Propagation` |
-| `src/PhobosFramework/Rules/PathLossRule.cs` | Free space and the horizon, shared with the Framework |
+| `src/PhobosFramework.World/Rules/PathLossRule.cs` | Free space and the horizon, shared with the Framework |
 | `src/PhobosRadio/Services/RelayNodes.cs` | Repeater chains |
 | `src/PhobosRadio/Services/RadioJamming.cs`, `NoiseService.cs`, `Jammers.cs` | Jamming |
 | `src/PhobosRadio.Vehicles/FlightRadio.cs`, `AircraftRelay.cs`, `VehicleRadios.cs`, `SatelliteDome.cs` | Radios on vehicles and aircraft |

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- D'thorga Framework's world part (docs/development/framework-homes.md, slice fh-s6; the owner's card fh-parts, 28 Dec 2026): the
+       world code the vehicle part and D'thorga Signals and Society share and no small mod uses (territory and wars, towns, raids' homes
+       and plans, travellers by road and sea, trade, dispatches, the sky, the sea, what each side knows). Its own assembly in
+       Mods/World/<version>, which LoadFolders.xml loads only while Vehicle Framework, Signals and Society or D'thorga Industry is
+       active, and before the vehicle part, which builds on it. It may use the core; the core never names it. Every class keeps the
+       namespace it had in the core (Phobos.Framework.WorldMap and the rest), so a save finds it as before. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Phobos.Framework</RootNamespace>
+    <AssemblyName>PhobosFramework.World</AssemblyName>
+    <ModFolder>PhobosFramework</ModFolder>
+    <TieInFolder>Mods/World/</TieInFolder>
+    <UsesHarmony>true</UsesHarmony>
+    <Version>0.957.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../PhobosFramework/PhobosFramework.csproj" Private="false" />
+  </ItemGroup>
+</Project>

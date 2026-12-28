@@ -31,21 +31,22 @@ Generated from the project files by `python scripts/doc-tables.py --write`: chan
 | --- | --- | --- | --- | --- | --- |
 | `PhobosFactory` | `mods/PhobosFactoryAdditions/` | `PhobosFramework` | `PipeSystem`, `VanillaFurnitureExpandedFactory` | yes | `PhobosFactory.Rules.Tests` |
 | `PhobosFactory.Hygiene` | `mods/PhobosFactoryAdditions/Mods/DubsBadHygiene/` | `PhobosFactory`, `PhobosFramework.Hygiene` | `PipeSystem`, `BadHygiene` | yes | none |
-| `PhobosFarming` | `mods/PhobosFarming/` | `PhobosFramework`, `PhobosFramework.Vehicles` | `Vehicles`, `SmashTools`, `CoreLib` | yes | none |
-| `PhobosFramework` | `mods/PhobosFramework/` | none | none | yes | `PhobosFramework.Rules.Tests`, `PhobosFramework.Vehicles.Rules.Tests`, `PhobosRadio.Physics.Tests` |
-| `PhobosFramework.Hygiene` | `mods/PhobosFramework/Mods/DubsBadHygiene/` | `PhobosFramework` | `BadHygiene` | yes | none |
+| `PhobosFarming` | `mods/PhobosFarming/` | `PhobosFramework`, `PhobosFramework.Vehicles` | `Vehicles`, `SmashTools`, `CoreLib` | yes | `PhobosFarming.Rules.Tests` |
+| `PhobosFramework` | `mods/PhobosFramework/` | none | none | yes | `PhobosFramework.Rules.Tests`, `PhobosFramework.Vehicles.Rules.Tests`, `PhobosIndustry.Rules.Tests`, `PhobosRadio.Physics.Tests` |
+| `PhobosFramework.Hygiene` | `mods/PhobosFramework/Mods/DubsBadHygiene/` | `PhobosFramework` | `BadHygiene` | yes | `PhobosFramework.Rules.Tests` |
 | `PhobosFramework.Plants.Rimefeller` | `mods/PhobosFramework/Mods/PlantsRimefeller/` | `PhobosFramework` | `Rimefeller` | no | none |
-| `PhobosFramework.Vehicles` | `mods/PhobosFramework/Mods/VehicleFramework/` | `PhobosFramework` | `Vehicles`, `SmashTools`, `SmashTools.PathFinder`, `CoreLib` | yes | `PhobosFramework.Vehicles.Rules.Tests` |
+| `PhobosFramework.Vehicles` | `mods/PhobosFramework/Mods/VehicleFramework/` | `PhobosFramework`, `PhobosFramework.World` | `Vehicles`, `SmashTools`, `SmashTools.PathFinder`, `CoreLib` | yes | `PhobosFramework.Vehicles.Rules.Tests` |
 | `PhobosFramework.Vehicles.Dmse` | `mods/PhobosFramework/Mods/VehiclesDmse/` | `PhobosFramework`, `PhobosFramework.Vehicles` | `Fortified`, `Vehicles`, `SmashTools` | yes | none |
 | `PhobosFramework.Vehicles.Hygiene` | `mods/PhobosFramework/Mods/VehiclesHygiene/` | `PhobosFramework`, `PhobosFramework.Hygiene`, `PhobosFramework.Vehicles` | `Vehicles`, `BadHygiene` | yes | none |
 | `PhobosFramework.Vehicles.Outposts` | `mods/PhobosFramework/Mods/VehiclesOutposts/` | `PhobosFramework`, `PhobosFramework.Vehicles` | `Outposts`, `Vehicles`, `SmashTools` | no | none |
 | `PhobosFramework.Vehicles.Pipes` | `mods/PhobosFramework/Mods/VehiclesPipes/` | `PhobosFramework`, `PhobosFramework.Vehicles` | `Vehicles`, `PipeSystem` | no | none |
 | `PhobosFramework.Vehicles.Rimefeller` | `mods/PhobosFramework/Mods/VehiclesRimefeller/` | `PhobosFramework`, `PhobosFramework.Vehicles` | `Vehicles`, `SmashTools`, `Rimefeller` | yes | none |
-| `PhobosIndustry` | `mods/PhobosIndustry/` | `PhobosFramework`, `PhobosRadio` | none | no | none |
+| `PhobosFramework.World` | `mods/PhobosFramework/Mods/World/` | `PhobosFramework` | none | yes | `PhobosFramework.Rules.Tests`, `PhobosFramework.Vehicles.Rules.Tests`, `PhobosRadio.Physics.Tests` |
+| `PhobosIndustry` | `mods/PhobosIndustry/` | `PhobosFramework`, `PhobosFramework.World`, `PhobosRadio` | none | no | `PhobosIndustry.Rules.Tests` |
 | `PhobosMedical` | `mods/PhobosMedical/` | `PhobosFramework` | `PipeSystem` | yes | `PhobosMedical.Rules.Tests` |
 | `PhobosMedical.Hygiene` | `mods/PhobosMedical/Mods/DubsBadHygiene/` | `PhobosMedical`, `PhobosFramework.Hygiene` | `BadHygiene` | yes | none |
 | `PhobosMedical.UsefulMarks` | `mods/PhobosMedical/Mods/UsefulMarks/` | `PhobosMedical` | `UsefulColonistBar` | no | none |
-| `PhobosPatches.AircraftRearm` | `mods/PhobosPatches/Mods/AircraftRearm/` | `PhobosFramework` | `Vehicles`, `SmashTools`, `CoreLib`, `UpdateLogTool` | yes | none |
+| `PhobosPatches.AircraftRearm` | `mods/PhobosPatches/Mods/AircraftRearm/` | `PhobosFramework` | `Vehicles`, `SmashTools`, `CoreLib`, `UpdateLogTool` | yes | `PhobosPatches.Rules.Tests` |
 | `PhobosPatches.ApexMechanoids` | `mods/PhobosPatches/Mods/ApexMechanoids/` | `PhobosFramework` | none | yes | none |
 | `PhobosPatches.Biotech` | `mods/PhobosPatches/Mods/Biotech/` | `PhobosFramework` | none | yes | none |
 | `PhobosPatches.Classical` | `mods/PhobosPatches/Mods/Classical/` | `PhobosFramework` | none | yes | none |
@@ -61,7 +62,7 @@ Generated from the project files by `python scripts/doc-tables.py --write`: chan
 | `PhobosPatches.RimPacts` | `mods/PhobosPatches/Mods/RimPacts/` | `PhobosFramework` | none | yes | `PhobosPatches.Rules.Tests` |
 | `PhobosPatches.VehicleFramework` | `mods/PhobosPatches/Mods/VehicleFramework/` | `PhobosFramework` | `Vehicles`, `SmashTools` | yes | `PhobosPatches.Rules.Tests` |
 | `PhobosPatches.VisitSettlements` | `mods/PhobosPatches/Mods/VisitSettlements/` | `PhobosFramework` | none | yes | `PhobosPatches.Rules.Tests` |
-| `PhobosRadio` | `mods/PhobosRadioFramework/` | `PhobosFramework` | `PipeSystem`, `Outposts` | yes | `PhobosRadio.Physics.Tests` |
+| `PhobosRadio` | `mods/PhobosRadioFramework/` | `PhobosFramework`, `PhobosFramework.World` | `PipeSystem`, `Outposts` | yes | `PhobosRadio.Physics.Tests` |
 | `PhobosRadio.CombatExtended` | `mods/PhobosRadioFramework/Mods/CombatExtended/` | `PhobosRadio`, `PhobosFramework` | `CombatExtended` | yes | none |
 | `PhobosRadio.DeadMansSwitch` | `mods/PhobosRadioFramework/Mods/DeadMansSwitch/` | `PhobosRadio`, `PhobosFramework` | `DMS`, `Fortified` | yes | none |
 | `PhobosRadio.Fortified` | `mods/PhobosRadioFramework/Mods/Fortified/` | `PhobosRadio`, `PhobosFramework` | `Fortified` | no | none |
@@ -70,7 +71,7 @@ Generated from the project files by `python scripts/doc-tables.py --write`: chan
 | `PhobosSubmarines` | `mods/PhobosSubmarines/` | `PhobosFramework`, `PhobosFramework.Vehicles` | `Vehicles`, `SmashTools`, `CoreLib` | no | none |
 | `PhobosWaterTap` | `mods/PhobosWaterTap/` | `PhobosFramework.Hygiene` | `BadHygiene` | no | `PhobosWaterTap.Rules.Tests` |
 
-40 projects (30 using Harmony) and 7 test projects. Read from each project file as written: MSBuild is not run, so a value set only in `Directory.Build.props` or `Directory.Build.targets` is not shown. Harmony: its own C# files have `using HarmonyLib` or a `[HarmonyPatch]`. Test projects: those that reference the project or compile its files.
+41 projects (31 using Harmony) and 9 test projects. Read from each project file as written: MSBuild is not run, so a value set only in `Directory.Build.props` or `Directory.Build.targets` is not shown. Harmony: its own C# files have `using HarmonyLib` or a `[HarmonyPatch]`. Test projects: those that reference the project or compile its files.
 <!-- end generated -->
 
 What the table cannot read from the files, kept by hand:
@@ -133,12 +134,13 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFactory` | 14 | 0 | 0 | 0 |
 | `PhobosFactory.Hygiene` | 4 | 0 | 0 | 0 |
 | `PhobosFarming` | 8 | 0 | 0 | 0 |
-| `PhobosFramework` | 68 | 12 | 1 | 0 |
+| `PhobosFramework` | 51 | 2 | 1 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
 | `PhobosFramework.Vehicles` | 149 | 23 | 1 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Rimefeller` | 1 | 0 | 0 | 0 |
+| `PhobosFramework.World` | 17 | 10 | 0 | 0 |
 | `PhobosMedical` | 12 | 0 | 6 | 0 |
 | `PhobosMedical.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosPatches.AircraftRearm` | 0 | 0 | 10 | 0 |
@@ -212,7 +214,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework</code>: 68 patched methods, 12 by name</summary>
+<details><summary><code>PhobosFramework</code>: 51 patched methods, 2 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework/`) |
 | --- | --- | --- |
@@ -221,9 +223,6 @@ Every HarmonyPatch attribute was read.
 | `Bill_Production.ShouldDoNow` | postfix | `Buildings/Building_PhobosWorkTable.cs` |
 | `Building_Door.GetInspectString` | postfix | `Gases/BadAirPatches.cs` |
 | `Building_Grave.TryAcceptThing` | postfix | `Identity/IdentityPatches.cs` |
-| `Caravan.GetInspectString` | postfix | `WorldMap/WayFinding.cs` |
-| `Caravan_PathFollower.CostToMove` | postfix | `WorldMap/WayFinding.cs` |
-| `Caravan_PathFollower.SetupMoveIntoNextTile` | postfix | `WorldMap/WayFinding.cs` |
 | `CompBreakdownable.CheckForBreakdown` | prefix | `Machines/RunningDays.cs` |
 | `CompExplosive.Detonate` | prefix | `Health/RadiationBurstPatches.cs` |
 | `CompRefuelable.Refuel` | prefix | `Items/FuelPerUnit.cs`, `Space/SpaceLaunch.cs` |
@@ -232,24 +231,16 @@ Every HarmonyPatch attribute was read.
 | `DefGenerator.GenerateImpliedDefs_PreResolve` | postfix | `Items/StudyAtWork.cs` |
 | `DesignationCategoryDef.ResolvedAllowedDesignators (getter)` | postfix | `UI/ArchitectSubTabs.cs` |
 | `Dialog_InfoCard.DoWindowContents` | postfix | `Guide/GuideDoors.cs` |
-| `Dialog_Trade.SetupPlayerCaravanVariables` | prefix | `Trade/RemoteTrader.cs` |
-| `FactionDialogMaker.FactionDialogFor` | postfix | `Dispatches/DispatchConsole.cs` |
 | `FactionGiftUtility.GiveGift` | prefix | `Identity/IdentityPatches.cs` |
 | `FireUtility.GetEffectiveVacuumForFire` | postfix | `Gases/BadAirPatches.cs` |
 | `GameComponent_PawnDuplicator.Duplicate` | postfix | `Identity/IdentityPatches.cs` |
 | `GenSpawn.SpawningWipes` | postfix | `Plants/Pipes/PipeUndersides.cs` |
-| `GravshipUtility.PreLaunchConfirmation` | postfix | `Dispatches/GravshipLaunchNotes.cs` |
 | `IncidentWorker_NeutralGroup.TryResolveParmsGeneral` | postfix | `Trade/Merchants.cs` |
 | `IncidentWorker_OrbitalTraderArrival.TryExecuteWorker` | prefix | `Trade/Merchants.cs` |
-| `IncidentWorker_Raid.TryGenerateRaidInfo` | postfix | `WorldMap/TownLossPatches.cs` |
-| `IncidentWorker_RaidEnemy.GetLetterText` | postfix | `WorldMap/RaidHomePatches.cs` |
 | `IncidentWorker_TraderCaravanArrival.TryExecuteWorker` | postfix | `Trade/Merchants.cs` |
 | `JobDriver_DoBill.MakeNewToils` | postfix | `Identity/IdentityPatches.cs` |
 | `JobGiver_GetRest.GetPriority` | prefix | `Work/Watches.cs` |
 | `JobGiver_Work.GetPriority` | prefix | `Work/Watches.cs` |
-| `Lord.Notify_PawnLost` | postfix | `WorldMap/TownLossPatches.cs` |
-| `LordMaker.MakeNewLord` | postfix | `WorldMap/ColonyHarms.cs` |
-| `LordManager.RemoveLord` | prefix | `WorldMap/ColonyHarms.cs` |
 | `MainMenuDrawer.MainMenuOnGUI` | postfix | `Setup/Page_PhobosColonySetup.cs` |
 | `MainTabWindow_Architect.CacheDesPanels` | postfix | `UI/ArchitectSubTabs.cs` |
 | `MainTabWindow_Research.PreOpen` | postfix | `Research/ResearchStudy.cs` |
@@ -261,11 +252,9 @@ Every HarmonyPatch attribute was read.
 | `Pawn_ApparelTracker.Wear` | prefix | `Items/StackedApparel.cs` |
 | `Pawn_DuplicateTracker.Notify_PawnKilled` | prefix | `Identity/IdentityPatches.cs` |
 | `Pawn_JobTracker.StartJob` | postfix | `Work/LoopWatch.cs` |
-| `PawnGroupMakerUtility.GeneratePawns` | prefix | `WorldMap/TownLossPatches.cs` |
-| `PawnsFinder.AllCaravansAndTravellingTransporters_AliveOrDead (getter)` | postfix | `WorldMap/Passage.cs` |
 | `Plant.MakeLeafless` | prefix, postfix | `Mail/CropNews.cs` |
 | `PlayDataLoader.ClearAllPlayData` | postfix | `Defs/DefReloads.cs` |
-| `PlaySettings.DoPlaySettingsGlobalControls` | postfix | `Health/FalloutOverlay.cs`, `WorldMap/TerritoryView.cs` |
+| `PlaySettings.DoPlaySettingsGlobalControls` | postfix | `Health/FalloutOverlay.cs`, `Kit/KitWorldButtons.cs` |
 | `Projectile_Explosive.Explode` | prefix | `Health/RadiationBurstPatches.cs` |
 | `RefuelWorkGiverUtility.CanRefuel` | postfix | `Upgrades/LauncherReadyPatches.cs` |
 | `RefuelWorkGiverUtility.FindBestFuel` | postfix | `Upgrades/LauncherReadyPatches.cs` |
@@ -276,22 +265,12 @@ Every HarmonyPatch attribute was read.
 | `Settlement_TraderTracker.TraderKind (getter)` | postfix | `Trade/TownShops.cs` |
 | `SkillRecord.Learn` | prefix | `Skills/LearnWhileHelped.cs` |
 | `StoryState.Notify_IncidentFired` | postfix | `Incidents/StoryMercy.cs` |
-| `Storyteller.TryFire` | prefix, finalizer | `Incidents/RaidHolds.cs` |
 | `TendUtility.DoTend` | prefix, finalizer | `Skills/TendActScope.cs` |
 | `TimeAssignmentSelector.DrawTimeAssignmentSelectorGrid` | postfix | `Work/Watches.cs` |
-| `TradeDeal.InSellablePosition` | postfix | `Trade/RemoteTrader.cs` |
 | `WeatherDecider.ChooseNextWeather` | postfix | `Forecasts/MapComponent_PhobosForecast.cs` |
 | `WeatherDecider.StartNextWeather` | postfix | `Forecasts/MapComponent_PhobosForecast.cs` |
-| `WorldInspectPane.TileInspectString (getter)` | postfix | `WorldMap/TerritoryView.cs` |
-| `WorldPawns.PassToWorld` | postfix | `WorldMap/TownLossPatches.cs` |
 | by name in TargetMethod | prefix | `Health/RimatomicsStrikeBurst.cs` |
-| by name in TargetMethod (3 classes) | prefix, postfix, finalizer | `Incidents/RaidHolds.cs` |
-| by name in TargetMethod | postfix | `Incidents/RaidVehicleAutoFill.cs` |
-| by name in TargetMethod | prefix | `Incidents/RaidVehiclesBehind.cs` |
-| by name in TargetMethod (3 classes) | prefix, finalizer | `WorldMap/MotorPoolPicks.cs` |
-| by name in TargetMethod | postfix | `WorldMap/TownVehicles.cs` |
 | by name in TargetMethods | postfix | `Gases/BadAirPatches.cs` |
-| by name in TargetMethods | prefix, finalizer | `WorldMap/WayFinding.cs` |
 
 </details>
 
@@ -488,6 +467,36 @@ Every HarmonyPatch attribute was read.
 | Patched method | Kinds | Where (in `src/PhobosFramework.Vehicles.Rimefeller/`) |
 | --- | --- | --- |
 | `PlaceWorker_DeepWellHead.HasScanner` | postfix | `RigJob_OilWell.cs` |
+
+</details>
+
+<details><summary><code>PhobosFramework.World</code>: 17 patched methods, 10 by name</summary>
+
+| Patched method | Kinds | Where (in `src/PhobosFramework.World/`) |
+| --- | --- | --- |
+| `Caravan.GetInspectString` | postfix | `WorldMap/WayFinding.cs` |
+| `Caravan_PathFollower.CostToMove` | postfix | `WorldMap/WayFinding.cs` |
+| `Caravan_PathFollower.SetupMoveIntoNextTile` | postfix | `WorldMap/WayFinding.cs` |
+| `Dialog_Trade.SetupPlayerCaravanVariables` | prefix | `Trade/RemoteTrader.cs` |
+| `FactionDialogMaker.FactionDialogFor` | postfix | `Dispatches/DispatchConsole.cs` |
+| `GravshipUtility.PreLaunchConfirmation` | postfix | `Dispatches/GravshipLaunchNotes.cs` |
+| `IncidentWorker_Raid.TryGenerateRaidInfo` | postfix | `WorldMap/TownLossPatches.cs` |
+| `IncidentWorker_RaidEnemy.GetLetterText` | postfix | `WorldMap/RaidHomePatches.cs` |
+| `Lord.Notify_PawnLost` | postfix | `WorldMap/TownLossPatches.cs` |
+| `LordMaker.MakeNewLord` | postfix | `WorldMap/ColonyHarms.cs` |
+| `LordManager.RemoveLord` | prefix | `WorldMap/ColonyHarms.cs` |
+| `PawnGroupMakerUtility.GeneratePawns` | prefix | `WorldMap/TownLossPatches.cs` |
+| `PawnsFinder.AllCaravansAndTravellingTransporters_AliveOrDead (getter)` | postfix | `WorldMap/Passage.cs` |
+| `Storyteller.TryFire` | prefix, finalizer | `Incidents/RaidHolds.cs` |
+| `TradeDeal.InSellablePosition` | postfix | `Trade/RemoteTrader.cs` |
+| `WorldInspectPane.TileInspectString (getter)` | postfix | `WorldMap/TerritoryView.cs` |
+| `WorldPawns.PassToWorld` | postfix | `WorldMap/TownLossPatches.cs` |
+| by name in TargetMethod (3 classes) | prefix, postfix, finalizer | `Incidents/RaidHolds.cs` |
+| by name in TargetMethod | postfix | `Incidents/RaidVehicleAutoFill.cs` |
+| by name in TargetMethod | prefix | `Incidents/RaidVehiclesBehind.cs` |
+| by name in TargetMethod (3 classes) | prefix, finalizer | `WorldMap/MotorPoolPicks.cs` |
+| by name in TargetMethod | postfix | `WorldMap/TownVehicles.cs` |
+| by name in TargetMethods | prefix, finalizer | `WorldMap/WayFinding.cs` |
 
 </details>
 

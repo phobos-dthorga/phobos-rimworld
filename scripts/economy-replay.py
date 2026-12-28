@@ -43,9 +43,9 @@ ROUNDING = 0.051                  # the save keeps a sum to one decimal place
 ECONOMY_LINES = ("SELECT value FROM component_view WHERE component LIKE '%GameComponent_PhobosEconomy' "
                  "AND path = 'PhobosEconomy_Places/li' ORDER BY id")
 PLACE_KINDS = ROOT / 'mods' / 'PhobosIndustry' / 'Common' / 'Defs' / 'Phobos' / 'Industry' / 'PlaceKinds.xml'
-GROUND_SHEET = ROOT / 'mods' / 'PhobosFramework' / 'Common' / 'Defs' / 'Phobos' / 'WorldIndustry' / 'GroundSheet.xml'
+GROUND_SHEET = ROOT / 'mods' / 'PhobosFramework' / 'Mods' / 'World' / 'Common' / 'Defs' / 'Phobos' / 'WorldIndustry' / 'GroundSheet.xml'
 HALL_KINDS = ROOT / 'mods' / 'PhobosIndustry' / 'Common' / 'Defs' / 'Phobos' / 'Industry' / 'HallKinds.xml'
-TOWN_KINDS = ROOT / 'mods' / 'PhobosFramework' / 'Common' / 'Defs' / 'Phobos' / 'TownKinds.xml'
+TOWN_KINDS = ROOT / 'mods' / 'PhobosFramework' / 'Mods' / 'World' / 'Common' / 'Defs' / 'Phobos' / 'TownKinds.xml'
 NEED_PER_PERSON = 10.0            # an ordinary quadrum's output a person (EconomyFigures: 4 of harvest and 6 of crafts)
 ROUTE_VALUES = ("SELECT path, value FROM component_view WHERE component LIKE '%GameComponent_PhobosGroundTraffic' "
                 "AND path LIKE 'PhobosRadio_GroundRoutes/li/%' ORDER BY id")

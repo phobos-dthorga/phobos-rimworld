@@ -17,8 +17,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-WARS = ROOT / 'src' / 'PhobosFramework' / 'WorldMap' / 'WorldWars.cs'
-ACCOUNTS = ROOT / 'src' / 'PhobosFramework' / 'Operations' / 'RaidAccounts.cs'
+WARS = ROOT / 'src' / 'PhobosFramework.World' / 'WorldMap' / 'WorldWars.cs'
+ACCOUNTS = ROOT / 'src' / 'PhobosFramework.World' / 'Operations' / 'RaidAccounts.cs'
 FIXTURE = ROOT / 'tests' / 'fixtures' / 'attack-reasons-save' / 'wars.xml'
 ACCOUNTS_FIXTURE = ROOT / 'tests' / 'fixtures' / 'attack-reasons-save' / 'operations.xml'
 LOOK = re.compile(r'Scribe_\w+\.Look\(\s*ref\s+\w+\s*,\s*"(\w+)"')

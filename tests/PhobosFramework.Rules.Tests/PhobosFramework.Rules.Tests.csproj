@@ -14,6 +14,11 @@
     <Compile Include="../../src/PhobosFramework/Space/Rules/*.cs" Link="Space/Rules/%(Filename)%(Extension)" />
     <!-- The computers kit's game-free rules (CK1 to CK9 in docs/development/computers-kit.md). -->
     <Compile Include="../../src/PhobosFramework/Computing/Rules/*.cs" Link="Computing/Rules/%(Filename)%(Extension)" />
+    <!-- The rules of the Framework's own parts (Framework 0.957.0; slices fh-s5.4 and fh-s6 in docs/development/framework-homes.md):
+         the world part's, and the hygiene tie-in's one. Their tests stay in this project: a part is the Framework still, and a rule
+         that goes to another mod takes its tests with it. -->
+    <Compile Include="../../src/PhobosFramework.World/Rules/*.cs" Link="World/Rules/%(Filename)%(Extension)" />
+    <Compile Include="../../src/PhobosFramework.Hygiene/Rules/*.cs" Link="Hygiene/Rules/%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />

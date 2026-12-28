@@ -52,7 +52,7 @@
     {
       "id": "wl-s5",
       "name": "Aircraft that fly from tile to tile along a line, crews that send a vehicle home for more material, and machines that help build places on the world map",
-      "touches": ["src/PhobosFramework/WorldLines/", "src/PhobosFramework/WorldMap/SiteBuild.cs", "src/PhobosFramework.Vehicles/Service/"],
+      "touches": ["src/PhobosFramework/WorldLines/", "src/PhobosFramework.World/WorldMap/SiteBuild.cs", "src/PhobosFramework.Vehicles/Service/"],
       "state": "firm",
       "go": {"date": "2026-12-24", "words": "I want you to go through, wl-s3, towards, wl-s5, sequentially, if need be. One after the other"},
       "after": ["wl-s1"],
@@ -63,7 +63,7 @@
     {
       "id": "wl-s6",
       "name": "Far wells: a place with a pump and no home, built in stages, for water beside a river or lake and for crude where a mod says there is oil, with a crude line to bring it home",
-      "touches": ["src/PhobosFramework/WorldLines/", "src/PhobosFramework/WorldMap/SiteBuild.cs", "mods/PhobosFramework/Common/Defs/"],
+      "touches": ["src/PhobosFramework/WorldLines/", "src/PhobosFramework.World/WorldMap/SiteBuild.cs", "mods/PhobosFramework/Common/Defs/"],
       "state": "sketch",
       "after": ["wl-s3", "wl-s5"],
       "rows": ["WL22-WL26"]

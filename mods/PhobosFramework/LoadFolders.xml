@@ -12,6 +12,11 @@
     <li IfModActive="Dubwise.DubsBadHygiene">Mods/DubsBadHygiene/1.7</li>
     <!-- 0.441.0: the radioisotope generators made with Dubs Rimatomics' plutonium. -->
     <li IfModActive="Dubwise.Rimatomics">Mods/Rimatomics</li>
+    <!-- 0.957.0: the world part (territory and wars, towns, raids' homes and plans, travellers by road and sea, trade on the road, dispatches, the
+         skies, what each side knows): loaded while any one of the mods that use it is active, and listed before the vehicle part, whose code
+         file builds on its (the game loads a mod's code files in the order of these lines). -->
+    <li IfModActive="SmashPhil.VehicleFramework,PhobosDthorga.RadioFramework,PhobosDthorga.Industry">Mods/World/Common</li>
+    <li IfModActive="SmashPhil.VehicleFramework,PhobosDthorga.RadioFramework,PhobosDthorga.Industry">Mods/World/1.7</li>
     <li IfModActive="SmashPhil.VehicleFramework">Mods/VehicleFramework/Common</li>
     <li IfModActive="SmashPhil.VehicleFramework">Mods/VehicleFramework/1.7</li>
     <li IfModActiveAll="SmashPhil.VehicleFramework,Dubwise.DubsBadHygiene">Mods/VehiclesHygiene/Common</li>

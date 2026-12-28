@@ -5,6 +5,9 @@
   "source": "src",
   "coreMod": "PhobosFramework",
   "families": {
+    "world part": [
+      "PhobosFramework.World"
+    ],
     "vehicle part": [
       "PhobosFramework.Vehicles"
     ],
@@ -22,6 +25,7 @@
     ]
   },
   "coreModParts": {
+    "World": "world part",
     "VehicleFramework": "vehicle part",
     "VehiclesHygiene": "vehicle part",
     "VehiclesRimefeller": "vehicle part",
@@ -35,19 +39,29 @@
     "PlantsRimefeller": "PhobosFramework.Plants.Rimefeller"
   },
   "needs": {
+    "vehicle part": [
+      "world part"
+    ],
+    "PhobosRadioFramework": [
+      "world part"
+    ],
     "PhobosIndustry": [
-      "PhobosRadioFramework"
+      "PhobosRadioFramework",
+      "world part"
     ],
     "PhobosSubmarines": [
       "PhobosRadioFramework",
       "vehicle part",
-      "PhobosVehicles"
+      "PhobosVehicles",
+      "world part"
     ],
     "PhobosVehicles": [
-      "vehicle part"
+      "vehicle part",
+      "world part"
     ],
     "PhobosFarming": [
-      "vehicle part"
+      "vehicle part",
+      "world part"
     ],
     "PhobosWaterTap": [
       "PhobosFramework.Hygiene"
@@ -75,10 +89,9 @@
       "why": "builds in stages and work tables: five users"
     },
     "Computing": {
-      "home": "PhobosRadioFramework",
-      "kind": "own",
-      "why": "the computers kit's stores, jobs and data net: only Signals and Society uses it today, but the owner asked for it on 10 Dec 2026 as a kit for other modders, usable without the radio; the core's Mail, Plants and settings name its types. Card fh-computers-kit asks whether it stays, as the satellite kit does",
-      "coreDefs": "they move with the code: computer jobs, a work giver and two machine systems, nothing on the build menu (read 28 Dec 2026)"
+      "home": "core",
+      "kind": "kit",
+      "why": "the computers kit's stores, jobs and data net: only Signals and Society uses it today, but the owner asked for it on 10 Dec 2026 as a kit for other modders, usable without the radio, and chose that it stays in the Framework as the satellite kit does (28 Dec 2026, card fh-computers-kit)"
     },
     "Correspondence": {
       "home": "core",
@@ -94,11 +107,6 @@
       "home": "core",
       "kind": "plumbing",
       "why": "the base of every rules Def"
-    },
-    "Dispatches": {
-      "home": "core",
-      "kind": "shared",
-      "why": "people and craft sent by factions: the vehicle part and Signals and Society (the record's world part)"
     },
     "Effects": {
       "home": "core",
@@ -143,7 +151,7 @@
     "Incidents": {
       "home": "core",
       "kind": "shared",
-      "why": "raid holds, the storyteller's say, raid vehicles: Signals and Society and the vehicle part"
+      "why": "the storyteller's mercy and kindness, which every mod's troubles go by; the raid holds, raid vehicles and timed quests went to the world part (Framework 0.957.0, slice fh-s6)"
     },
     "Items": {
       "home": "core",
@@ -155,15 +163,10 @@
       "kind": "kit",
       "why": "the UI kit: Signals and Society, the vehicle part, Factory Additions, and other authors (the UI kit example)"
     },
-    "Knowledge": {
-      "home": "core",
-      "kind": "shared",
-      "why": "what each side knows: Signals and Society and the vehicle part (the record's world part)"
-    },
     "Launch": {
       "home": "core",
       "kind": "shared",
-      "why": "launch points, missions and missile strikes: Signals and Society and the vehicle part (the record's world part)"
+      "why": "launch points, missions and missile strikes: Signals and Society and the vehicle part, and the satellite kit (Space, promised to other authors) launches through it, so it stayed when the world part was made (Framework 0.957.0, slice fh-s6; the agent's choice, card fh-launch-home)"
     },
     "Logging": {
       "home": "core",
@@ -199,12 +202,6 @@
       "home": "core",
       "kind": "plumbing",
       "why": "notices the mailbox and machines tell the player of"
-    },
-    "Operations": {
-      "home": "PhobosRadioFramework",
-      "kind": "own",
-      "why": "factions' plans of attack and raid accounts: Signals and Society names it, and so does the core's own raid code in six files; its saved store also keeps the motor pools the vehicle part uses (read 28 Dec 2026). Card fh-operations-home asks whether it goes with the world part instead",
-      "coreDefs": "they move with the code: the attack plans' rules, reasons and notice kinds, nothing a player builds (read 28 Dec 2026)"
     },
     "Patching": {
       "home": "core",
@@ -251,11 +248,6 @@
       "kind": "plumbing",
       "why": "the run harness the tools start the game through (the start-up check, screens, a new colony): one look at the command line at start-up, and nothing more for a player. Its round trips went to the vehicle part with Rooms (Framework 0.954.0, slice fh-s2.2), which gives them to GameRuns.RoundTrips at start-up; corrected 28 Dec 2026, when its home read the vehicle part"
     },
-    "Sea": {
-      "home": "core",
-      "kind": "shared",
-      "why": "sea lanes and voyages: the vehicle part and Signals and Society (the record's world part)"
-    },
     "Settling": {
       "home": "core",
       "kind": "shared",
@@ -265,11 +257,6 @@
       "home": "core",
       "kind": "plumbing",
       "why": "the setup wizard every mod's pages join"
-    },
-    "Skies": {
-      "home": "core",
-      "kind": "shared",
-      "why": "the picture of the sky and air defence: the vehicle part and Signals and Society (the record's world part)"
     },
     "Skills": {
       "home": "core",
@@ -304,7 +291,7 @@
     "Trade": {
       "home": "core",
       "kind": "shared",
-      "why": "trade stock and merchants: Signals and Society and the vehicle part (the record's world part)"
+      "why": "merchants and town shops, which sell every mod's goods through data (Medical's supplier is one); remote trade, town trucks, road ambushes and trade stock went to the world part (Framework 0.957.0, slice fh-s6; the agent's choice, card fh-merchants-home)"
     },
     "UI": {
       "home": "core",
@@ -329,12 +316,12 @@
     "WorldLines": {
       "home": "core",
       "kind": "kit",
-      "why": "lines over the world map: Signals and Society, the vehicle part, the hygiene tie-in, and other authors (the line example)"
+      "why": "lines over the world map: Signals and Society, the vehicle part, the hygiene tie-in (which loads without the world part), and other authors (the line example), so it stayed when the world part was made (Framework 0.957.0, slice fh-s6)"
     },
     "WorldMap": {
       "home": "core",
       "kind": "shared",
-      "why": "territory, crossing, way-finding, goods families: Signals and Society and the vehicle part; small mods never use it (the record's world part)"
+      "why": "what the core itself reads of the world map: world places, a tile's air, sea and ground, a caravan's hands, a site's stage, and the hook Industry's halls fill for town shops; territory, crossing, way-finding, goods families, towns and the sea went to the world part (Framework 0.957.0, slice fh-s6)"
     }
   },
   "baseline": [
@@ -352,7 +339,6 @@
     "Buildings/Footprints.cs",
     "Buildings/Graphic_PhobosUpright.cs",
     "Buildings/LinksLike.cs",
-    "Buildings/NoticedWorks.cs",
     "Buildings/StageLists.cs",
     "Buildings/StagedBuild.cs",
     "Buildings/StagedWork.cs",
@@ -384,7 +370,6 @@
     "Debug/FrameworkDebugActions.cs",
     "Debug/GameMeter.cs",
     "Debug/GameMeterMaps.cs",
-    "Debug/GroundSheetDebugActions.cs",
     "Debug/IdentityDebugActions.cs",
     "Debug/LogProbeDebugActions.cs",
     "Debug/MachineDebugActions.cs",
@@ -392,32 +377,15 @@
     "Debug/OwnErrors.cs",
     "Debug/PatchedDefsDump.cs",
     "Debug/PhobosTiming.cs",
-    "Debug/RaidColumnDebugActions.cs",
     "Debug/SectionMeter.cs",
     "Debug/Seen.cs",
     "Debug/SeenInPlay.cs",
     "Debug/SeenNotes.cs",
-    "Debug/SkyDebugActions.cs",
     "Debug/TimingCaptures.cs",
     "DefComps.cs",
     "Defs/DefReloads.cs",
     "Defs/NestedConfigChecks.cs",
     "Defs/PhobosRulesDef.cs",
-    "Dispatches/DispatchCarrier.cs",
-    "Dispatches/DispatchConsole.cs",
-    "Dispatches/DispatchCourier.cs",
-    "Dispatches/DispatchDefs.cs",
-    "Dispatches/DispatchOffers.cs",
-    "Dispatches/DispatchOrders.cs",
-    "Dispatches/DispatchTarget.cs",
-    "Dispatches/DispatchTroubles.cs",
-    "Dispatches/DispatchVisit.cs",
-    "Dispatches/DispatchVisitWork.cs",
-    "Dispatches/DispatchWay.cs",
-    "Dispatches/GravshipLaunchNotes.cs",
-    "Dispatches/GravshipTank.cs",
-    "Dispatches/Gravships.cs",
-    "Dispatches/PlaceDanger.cs",
     "DisplayMode.cs",
     "Effects/BuildingFx.cs",
     "Effects/CompPhobosWorkLooks.cs",
@@ -516,14 +484,8 @@
     "Identity/Keepsakes.cs",
     "Identity/PersonalEffects.cs",
     "Identity/PhobosIdentityCardDef.cs",
-    "Incidents/RaidChoices.cs",
-    "Incidents/RaidHolds.cs",
-    "Incidents/RaidVehicleAutoFill.cs",
-    "Incidents/RaidVehicles.cs",
-    "Incidents/RaidVehiclesBehind.cs",
     "Incidents/StoryKindness.cs",
     "Incidents/StoryMercy.cs",
-    "Incidents/TimedQuests.cs",
     "Items/BookHolders.cs",
     "Items/BookWords.cs",
     "Items/CarriedBattery.cs",
@@ -596,8 +558,6 @@
     "Kit/LedgerPages.cs",
     "Kit/WorldComponent_PhobosKitGlobe.cs",
     "Kit/WorldObject_PhobosKitMark.cs",
-    "Knowledge/GameComponent_PhobosKnowledge.cs",
-    "Knowledge/PhobosWayOfLearningDef.cs",
     "Launch/CompPhobosBackblast.cs",
     "Launch/CompPhobosHatch.cs",
     "Launch/CompPhobosLaunchBay.cs",
@@ -692,13 +652,6 @@
     "News/PhobosNewsDef.cs",
     "News/Window_PhobosNews.cs",
     "Notices/PhobosNotices.cs",
-    "Operations/AttackPlans.cs",
-    "Operations/AttackReasons.cs",
-    "Operations/CarriedHome.cs",
-    "Operations/FrameworkReasons.cs",
-    "Operations/PhobosAttackReasonDef.cs",
-    "Operations/PlanKnowledge.cs",
-    "Operations/RaidAccounts.cs",
     "OptionalMods.cs",
     "OthersCode.cs",
     "Patching/CompLookupLock.cs",
@@ -775,29 +728,21 @@
     "Rules/AirPlantRule.cs",
     "Rules/AirSpreadRule.cs",
     "Rules/AlmanacRule.cs",
-    "Rules/AmbushRule.cs",
     "Rules/AskedCodeRule.cs",
-    "Rules/AttackPlanRule.cs",
-    "Rules/AttackReasonRule.cs",
     "Rules/AttackRunRule.cs",
     "Rules/BadAirRule.cs",
     "Rules/BallisticRule.cs",
     "Rules/BandLayoutRule.cs",
     "Rules/BatteryChargeRule.cs",
     "Rules/BayPackRule.cs",
-    "Rules/BearingRule.cs",
-    "Rules/BedWaterRule.cs",
     "Rules/BoardRule.cs",
-    "Rules/BoardingRule.cs",
     "Rules/BodyPathRule.cs",
     "Rules/BoilOffRule.cs",
     "Rules/BreathingRule.cs",
-    "Rules/BridgeRule.cs",
     "Rules/BuildBillRule.cs",
     "Rules/BuildingLampRule.cs",
     "Rules/BuildingUpgradeRule.cs",
     "Rules/BuiltVersionRule.cs",
-    "Rules/BurnThroughRule.cs",
     "Rules/CabinLayoutRule.cs",
     "Rules/CapturePlanRule.cs",
     "Rules/CardArtRule.cs",
@@ -809,7 +754,6 @@
     "Rules/ChargeRules.cs",
     "Rules/ClassFamilyRule.cs",
     "Rules/ClearGroundRule.cs",
-    "Rules/ColonyTradeRule.cs",
     "Rules/ConditionDangerRule.cs",
     "Rules/ConstructorDefaultsRule.cs",
     "Rules/ContrastRule.cs",
@@ -817,15 +761,11 @@
     "Rules/CountdownRule.cs",
     "Rules/CrewPostRule.cs",
     "Rules/CrossingRule.cs",
-    "Rules/CutOutRule.cs",
     "Rules/DamageMarkRule.cs",
     "Rules/DarkAimRule.cs",
-    "Rules/DataLinkRule.cs",
-    "Rules/DefRenameRule.cs",
     "Rules/DefWorkers.cs",
     "Rules/DepthLadderRule.cs",
     "Rules/DialRule.cs",
-    "Rules/DispatchRule.cs",
     "Rules/DryingRule.cs",
     "Rules/EarthworkRule.cs",
     "Rules/EconomyRule.cs",
@@ -839,8 +779,6 @@
     "Rules/FalloutRule.cs",
     "Rules/FaultLatch.cs",
     "Rules/FieldCareRule.cs",
-    "Rules/FieldWorkRule.cs",
-    "Rules/FindingRule.cs",
     "Rules/FireAirRule.cs",
     "Rules/FireSmokeRule.cs",
     "Rules/FlareRule.cs",
@@ -867,26 +805,19 @@
     "Rules/GroundWetnessRule.cs",
     "Rules/GuideRule.cs",
     "Rules/HallRule.cs",
-    "Rules/HarvestRule.cs",
     "Rules/HeatedLineRule.cs",
     "Rules/HeatedStoreRule.cs",
-    "Rules/HeavyLandingRule.cs",
     "Rules/HeldAfterLoadRule.cs",
     "Rules/History.cs",
     "Rules/HopLayoutRule.cs",
-    "Rules/HullPlanRule.cs",
-    "Rules/HungStoresRule.cs",
     "Rules/HydraulicsRule.cs",
-    "Rules/IffRule.cs",
     "Rules/IndustryDealRule.cs",
     "Rules/IndustryPlaceRule.cs",
     "Rules/IndustryWorldRule.cs",
     "Rules/InitiativeRule.cs",
     "Rules/KeepsakeRule.cs",
     "Rules/KindMarkRule.cs",
-    "Rules/KnowledgeRule.cs",
     "Rules/LampRule.cs",
-    "Rules/LandQualityRule.cs",
     "Rules/LastingRule.cs",
     "Rules/LaunchPropellantRule.cs",
     "Rules/LaunchRule.cs",
@@ -916,7 +847,6 @@
     "Rules/MissileCruiseRule.cs",
     "Rules/MissileDefenceRule.cs",
     "Rules/MissionRule.cs",
-    "Rules/MotorPoolRule.cs",
     "Rules/NearHelpRule.cs",
     "Rules/NewsRule.cs",
     "Rules/NoticeRule.cs",
@@ -927,10 +857,7 @@
     "Rules/PaperRule.cs",
     "Rules/ParachuteRule.cs",
     "Rules/ParameterFitRule.cs",
-    "Rules/ParleyRule.cs",
     "Rules/PartLoadRule.cs",
-    "Rules/PassageRule.cs",
-    "Rules/PathLossRule.cs",
     "Rules/PipeDrawRule.cs",
     "Rules/PipeLayerRule.cs",
     "Rules/PipeLineRule.cs",
@@ -962,48 +889,34 @@
     "Rules/ProcessPlant.cs",
     "Rules/ProcessVessel.cs",
     "Rules/QuaysideRule.cs",
-    "Rules/RadarJamRule.cs",
-    "Rules/RadarRule.cs",
     "Rules/RadiationBurstRule.cs",
     "Rules/RadiationShelterRule.cs",
     "Rules/RadioisotopeRule.cs",
-    "Rules/RaidColumnRule.cs",
-    "Rules/RaidHomeRule.cs",
     "Rules/Reaction.cs",
     "Rules/ReactionRule.cs",
-    "Rules/RearmRule.cs",
     "Rules/RecallRule.cs",
     "Rules/ResearchRules.cs",
     "Rules/ResearchStudyRule.cs",
     "Rules/ResumeRule.cs",
     "Rules/RingLayoutRule.cs",
-    "Rules/RollRule.cs",
     "Rules/RoomCensusRule.cs",
     "Rules/RoomLedgerRule.cs",
-    "Rules/RoomRoundTripRule.cs",
     "Rules/RoomSpoilRule.cs",
-    "Rules/RowPlanRule.cs",
     "Rules/RunningLifeRule.cs",
     "Rules/SchematicRule.cs",
-    "Rules/SeaDistressRule.cs",
-    "Rules/SeaLaneRule.cs",
     "Rules/SeaRule.cs",
-    "Rules/SeaVoyageRule.cs",
     "Rules/SealedHazardRule.cs",
     "Rules/SectionMeterRule.cs",
     "Rules/SeededPickRule.cs",
     "Rules/SeenLineRule.cs",
     "Rules/SeenSampleRule.cs",
-    "Rules/SensorRule.cs",
     "Rules/SetAsideRule.cs",
     "Rules/SettleUpRule.cs",
     "Rules/SettlingLineRule.cs",
     "Rules/SetupRule.cs",
     "Rules/SignalRule.cs",
     "Rules/SignatureRule.cs",
-    "Rules/SkyRule.cs",
     "Rules/SliceBudgetRule.cs",
-    "Rules/SmokeBook.cs",
     "Rules/SoilRule.cs",
     "Rules/SoundVolumeRule.cs",
     "Rules/SourceRule.cs",
@@ -1019,15 +932,11 @@
     "Rules/StepRule.cs",
     "Rules/StorageBatteryRule.cs",
     "Rules/StoreBreachRule.cs",
-    "Rules/StorePlaceRule.cs",
-    "Rules/StoresFlightRule.cs",
     "Rules/StoryKindnessRule.cs",
     "Rules/StoryMercyRule.cs",
     "Rules/StoryRules.cs",
     "Rules/Substance.cs",
     "Rules/SystemIntegrator.cs",
-    "Rules/TakeoffRule.cs",
-    "Rules/TakeoffWayRule.cs",
     "Rules/TankRule.cs",
     "Rules/TerritoryRule.cs",
     "Rules/TestRowsRule.cs",
@@ -1035,10 +944,8 @@
     "Rules/TimeLaneRule.cs",
     "Rules/ToolWearRule.cs",
     "Rules/TopUpRule.cs",
-    "Rules/TownKindRule.cs",
     "Rules/TownLossRule.cs",
     "Rules/TownShopRule.cs",
-    "Rules/TownVehicleRule.cs",
     "Rules/ToxicReleaseRule.cs",
     "Rules/TraceRule.cs",
     "Rules/TrackFiguresRule.cs",
@@ -1051,27 +958,19 @@
     "Rules/Vec3.cs",
     "Rules/VentLookRule.cs",
     "Rules/VersionLedgerRule.cs",
-    "Rules/VitaminDRule.cs",
     "Rules/WaitRule.cs",
     "Rules/WalkInRule.cs",
     "Rules/WarheadRule.cs",
     "Rules/WatchBillRule.cs",
-    "Rules/WayRule.cs",
     "Rules/WindRule.cs",
-    "Rules/WinterForecastRule.cs",
     "Rules/WorkGiverOrderRule.cs",
     "Rules/WorkTypeSeedRule.cs",
     "Rules/WorldLineRule.cs",
-    "Rules/WorldRangeRule.cs",
-    "Rules/WorldTileGroundRule.cs",
-    "Rules/WorldWarRule.cs",
     "Runs/GameRuns.cs",
     "Runs/RunColony.cs",
     "Runs/RunHost.cs",
     "Runs/RunPutDown.cs",
     "Runs/RunScreens.cs",
-    "Sea/PhobosDepthLadderDef.cs",
-    "Sea/SeaFinding.cs",
     "SessionComps.cs",
     "SettingsImport.cs",
     "Settling/Census.cs",
@@ -1092,16 +991,6 @@
     "Setup/SetupWizard.cs",
     "Setup/SetupWizardMenuWindow.cs",
     "SingleUseWeapons.cs",
-    "Skies/CrashSite.cs",
-    "Skies/FlightLists.cs",
-    "Skies/NavigationSignal.cs",
-    "Skies/Skies.cs",
-    "Skies/SkyDefs.cs",
-    "Skies/SkySight.cs",
-    "Skies/SkySites.cs",
-    "Skies/SkyWay.cs",
-    "Skies/WatchStation.cs",
-    "Skies/WorldComponent_PhobosSkies.cs",
     "Skills/LearnWhileHelped.cs",
     "Skills/SkillLifts.cs",
     "Skills/TendActScope.cs",
@@ -1142,17 +1031,9 @@
     "TopUp/PhobosTopUpDef.cs",
     "TopUp/TopUpExplain.cs",
     "TopUp/TopUps.cs",
-    "Trade/CaravanKinds.cs",
-    "Trade/GoodsWanted.cs",
     "Trade/Merchants.cs",
-    "Trade/RemoteTrader.cs",
-    "Trade/RoadAmbushes.cs",
-    "Trade/SellerGoods.cs",
     "Trade/TownPricedTrader.cs",
     "Trade/TownShops.cs",
-    "Trade/TownTrucks.cs",
-    "Trade/TradePlaces.cs",
-    "Trade/TraderPlaceGifts.cs",
     "UI/Alert_PhobosNamed.cs",
     "UI/ArchitectSubTabs.cs",
     "UI/CardLandscape.cs",
@@ -1226,54 +1107,20 @@
     "WorldLines/WorldPipes.cs",
     "WorldLines/WorldStretch.cs",
     "WorldMap/BiomeGround.cs",
-    "WorldMap/BluffClaims.cs",
     "WorldMap/CaravanHands.cs",
-    "WorldMap/ColonyHarms.cs",
-    "WorldMap/Crossing.cs",
-    "WorldMap/FactionThanks.cs",
-    "WorldMap/FactionWars.cs",
-    "WorldMap/GoodsFamilies.cs",
-    "WorldMap/GoodsFamilyDef.cs",
-    "WorldMap/GroundSheetDefs.cs",
-    "WorldMap/GroundSheets.cs",
-    "WorldMap/GroundSurveys.cs",
     "WorldMap/IndustryHalls.cs",
-    "WorldMap/IndustryPlaces.cs",
-    "WorldMap/LandQuality.cs",
-    "WorldMap/MotorPoolPicks.cs",
-    "WorldMap/MotorPools.cs",
-    "WorldMap/Passage.cs",
-    "WorldMap/PlanetsmithClimate.cs",
-    "WorldMap/Ports.cs",
-    "WorldMap/RaidColumns.cs",
-    "WorldMap/RaidHomePatches.cs",
-    "WorldMap/RaidHomes.cs",
-    "WorldMap/RaidReach.cs",
-    "WorldMap/RealisticOres.cs",
-    "WorldMap/RoadParties.cs",
-    "WorldMap/RoadTravellers.cs",
-    "WorldMap/SeaCargo.cs",
-    "WorldMap/SeaDistress.cs",
-    "WorldMap/SeaMeetings.cs",
-    "WorldMap/SeaTrade.cs",
-    "WorldMap/SeaTravellers.cs",
-    "WorldMap/SiteBuild.cs",
-    "WorldMap/Territory.cs",
-    "WorldMap/TerritoryView.cs",
     "WorldMap/TileAir.cs",
     "WorldMap/TileSea.cs",
-    "WorldMap/TownFortunes.cs",
-    "WorldMap/TownHolders.cs",
-    "WorldMap/TownKinds.cs",
-    "WorldMap/TownLossPatches.cs",
-    "WorldMap/TownLosses.cs",
-    "WorldMap/TownVehicles.cs",
-    "WorldMap/Treaties.cs",
-    "WorldMap/WITab_PhobosRaidReach.cs",
-    "WorldMap/WayFinding.cs",
-    "WorldMap/WorldPlaces.cs",
-    "WorldMap/WorldSeasons.cs",
-    "WorldMap/WorldWars.cs"
+    "WorldMap/WorldPlaces.cs"
   ],
-  "shared": []
+  "shared": [
+    {
+      "path": "Kit/KitWorldButtons.cs",
+      "mods": [
+        "world part",
+        "examples"
+      ],
+      "why": "the one patch that draws the UI kit's world map buttons (Framework 0.957.0). Until then territory's own patch drew them; territory went to the world part, and a kit promised to other authors must draw with the Framework alone. Unused, it costs one call a frame on the world map, over an empty list"
+    }
+  ]
 }
