@@ -6,6 +6,20 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.57.2] - 2026-12-28 - Draft
+
+Found by the audit the owner called on 28 Dec 2026, with the savings the owner asked for beside it. The change is the agent's choice, for the owner to revise. No setting is added, removed or
+given a new default.
+
+### Changed
+
+- **Cheaper path finding while nobody has been turned back from a protected zone.** Each cell a path looked at asked the zones whether that colonist had lately been turned back; it now asks
+  only while a turning back is still in force for anyone. Nothing changes in play.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.57.1] - 2026-12-28 - Draft
 
 Needs D'thorga Framework 0.957.0. This is slice fh-s5.4 of docs/development/framework-homes.md, on the owner's direction of 28 Dec 2026: the vitamin D rule, which only this mod uses, moved here from the

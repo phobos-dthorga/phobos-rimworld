@@ -513,6 +513,38 @@ A steady cost of a millisecond matters less than one tick that takes a quarter o
 
 The sum itself (one pass over the bands two ends share) was not made cheaper: every contact goes through it, and a change there is a change to physics.
 
+### Small savings, built with the audit's fixes (28 Dec 2026)
+
+Found by reading the code of 23 to 28 Dec beside the recording. Each is small; together they are for the owner's "a fraction of a millisecond per tick matters". **None is measured yet**: the
+next recording shows them through `perf.py savings` and `compare`.
+
+| What | Before | Now | Where |
+| --- | --- | --- | --- |
+| The radio net's round | Read a stopwatch's elapsed time at every step | Reads the clock once at the start, and again only after a link was worked | `RadioNet.Refresh`, `LinkOf` (Signals and Society 0.579.1) |
+| A feedline's loss and length | `foreach` over a read-only list, which makes a new reader each time | A loop by index | `RadioEndpoint.FeedLossDb`, `FeedlineMetres` |
+| Ground-wave ground by tile | Worked out from the biome at every ask | Kept by biome | `HfService.GroundAt` |
+| Line hum | A closure made for every ask, and asked on a world with no lines | No closure; nothing at all with no lines; room for 8,192 kept answers | `LineHum.YearsAt` |
+| A whip antenna's note | Built its text before asking whether notes were wanted | Asks first | `LinkBudgetService.NoteWhip` |
+| A colonist carrying upgrade materials | Its `FailOn` worked out everything the building lacked, every tick | Once a second | `UpgradeJobs` (Framework 0.958.3) |
+| A colonist fitting an upgrade | Worked out the order several times a tick | Once a tick | `UpgradeJobs` |
+| A data cable's picture | `Map.GetComponent<T>()` for every neighbour drawn | The net kept on the cable when it is placed | `DataNet` |
+| A call into another mod's code, timed | Built its label even with nothing measuring | Returns at once unless a meter, a capture or dev mode is on | `OthersCode`, `PhobosTiming.Measuring` |
+| Path finding near protected zones | Every cell asked whether this colonist was lately turned back | Asked only while a turning back is in force for anyone | `ProtectionLine.AllowsCell` (Medical 0.57.2) |
+| A belt looking for storage beside it | The game's generic search by kind | A plain look through the cell's things | `BeltAccess.StorageAt` (Factory Additions 0.23.3) |
+
+### Seen by the audit and left for sessions of their own (28 Dec 2026)
+
+Each needs a design choice or a recording of its own, so none was built in passing:
+
+- **A faction's reach worked out afresh** (`FactionDoctors.WorkOut`, 74 ms hitches): spread within a faction, as the bounce search now is.
+- **Local noise at an antenna** (`RadioNet.NoisePrint`, `LocalNoiseAtAntenna`): summed again every round, about 140 ms of the minute; keep it by cell until a machine changes.
+- **Counting noisy machines** (`NoiseService.Count`): a checked store into a list for every building, a `ToString` for each machine, a list for each power net.
+- **Smaller ones in the radio**: `RadioUpgrades.BandsOf` built again at every read, `RelayRule.Best` making its tables at every call, `HfStorms` asked afresh each time, the cable part of
+  `WireWays.AnyHomeSends` outside its kept answer, and three screens that build a note before asking whether notes are wanted.
+- **An attack run's weapon looked up from nothing each tick** (`AttackRunWeapons.Find`), and its buttons and pilot's view worked out every frame.
+- **Belts**: the gate's table from cell to comp, and the prefix that wakes a stuck belt, which is the owner's design to change.
+- **First sightings at a load**: 1,052 seen-in-play lines were held back in one start, 45 of them one note for 45 different drones.
+
 ## Measuring it
 
 Same save (PG11), same view, zoom and speed, 60 seconds each, in D'thorga Companion:

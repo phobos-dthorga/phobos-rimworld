@@ -29,21 +29,32 @@ public class WorkGiver_PhobosDeliverUpgradeMaterials : WorkGiver_Scanner
 
     public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn) => Wanting(pawn).Select(work => (Thing)work.Building);
 
-    static IEnumerable<IBuildingWork> Wanting(Pawn pawn) => BuildingWorks.On(pawn.Map, pawn.Faction).Where(work => work.Missing().Count > 0);
+    static IEnumerable<IBuildingWork> Wanting(Pawn pawn) => BuildingWorks.On(pawn.Map, pawn.Faction).Where(static work => work.WantsMaterials);
 
     public override Job? JobOnThing(Pawn pawn, Thing thing, bool forced = false)
     {
         if (BuildingWorks.At(thing, ready: false) is not { } work || thing.IsForbidden(pawn) || !pawn.CanReach(thing, PathEndMode.Touch, Danger.Some)) return null;
         List<(ThingDef what, int count)> missing = work.Missing();
+        bool coming = false;
         foreach ((ThingDef what, int count) in missing)
         {
+            // Framework 0.958.3: less what others already carry here or have set out for. Before, three colonists each fetched the whole
+            // amount, and two of them dropped theirs on the way. Several still bring a load too big for one.
+            int left = count - BuildingWorks.AlreadyComing(thing, pawn, what);
+            if (left <= 0)
+            {
+                coming = true;
+                continue;
+            }
             Thing? found = GenClosest.ClosestThingReachable(pawn.Position, pawn.Map, ThingRequest.ForDef(what), PathEndMode.ClosestTouch,
                 TraverseParms.For(pawn), 9999f, x => !x.IsForbidden(pawn) && pawn.CanReserve(x));
             if (found == null) continue;
             Job job = JobMaker.MakeJob(UpgradeJobDefOf.PhobosFramework_DeliverUpgradeMaterials, found, thing);
-            job.count = System.Math.Min(count, found.stackCount);
+            job.count = System.Math.Min(left, found.stackCount);
             return job;
         }
+        // Everything still missing is on its way in other hands: nothing to say, and nothing to do.
+        if (coming) return null;
         JobFailReason.Is("PhobosUpgrade_NoMaterial".Translate(missing[0].what.label.Named("MATERIAL")));
         return null;
     }
@@ -58,12 +69,26 @@ public class JobDriver_PhobosDeliverUpgradeMaterials : JobDriver
     /// <summary>It has been put in: what is missing now is no failure.</summary>
     bool delivered;
 
+    /// <summary>How often it asks whether the work still wants anything, ticks: a walk of the map's works, so not every tick of every step
+    /// (Framework 0.958.3; the delivery put down what is no longer wanted anyway).</summary>
+    const int StillWantedTicks = 60;
+    int askAgainAt;
+
+    /// <summary>Whether the work has stopped wanting materials, as last asked.</summary>
+    bool NoLongerWanted()
+    {
+        int now = Find.TickManager.TicksGame;
+        if (now < askAgainAt) return false;
+        askAgainAt = now + StillWantedTicks;
+        return BuildingWorks.At(job.GetTarget(Building).Thing, ready: false) == null;
+    }
+
     public override bool TryMakePreToilReservations(bool errorOnFailed) => pawn.Reserve(job.GetTarget(Material), job, 1, -1, null, errorOnFailed);
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
         this.FailOnDespawnedNullOrForbidden(Building);
-        this.FailOn(() => !delivered && BuildingWorks.At(job.GetTarget(Building).Thing, ready: false) == null);
+        this.FailOn(() => !delivered && NoLongerWanted());
         yield return Toils_Goto.GotoThing(Material, PathEndMode.ClosestTouch).FailOnDespawnedNullOrForbidden(Material).FailOnSomeonePhysicallyInteracting(Material);
         yield return Toils_Haul.StartCarryThing(Material, putRemainderInQueue: false, subtractNumTakenFromJobCount: true);
         yield return Toils_Goto.GotoThing(Building, PathEndMode.Touch);
@@ -113,7 +138,20 @@ public class JobDriver_PhobosFitBuildingUpgrade : JobDriver
     /// <summary>Construction experience a tick of this work gives, as the game's frame work does.</summary>
     const float LearnPerTick = 0.25f;
 
-    IBuildingWork? Order => BuildingWorks.At(TargetA.Thing, ready: true);
+    /// <summary>The work that is ready here, looked for once a tick: the fail test, the work step and the progress bar all ask (Framework 0.958.3).</summary>
+    IBuildingWork? Order
+    {
+        get
+        {
+            int now = Find.TickManager.TicksGame;
+            if (now == orderAt) return order;
+            orderAt = now;
+            return order = BuildingWorks.At(TargetA.Thing, ready: true);
+        }
+    }
+
+    IBuildingWork? order;
+    int orderAt = -1;
 
     /// <summary>The work finished this job: the order is gone then, and that is no failure.</summary>
     bool finished;
@@ -151,6 +189,7 @@ public class JobDriver_PhobosFitBuildingUpgrade : JobDriver
             float amount = work.actor.GetStatValue(StatDefOf.ConstructionSpeed) * WorkPerSpeed * delta;
             work.actor.skills?.Learn(SkillDefOf.Construction, LearnPerTick * delta);
             if (!order.Work(work.actor, amount)) return;
+            orderAt = -1;
             finished = true;
             ReadyForNextToil();
         };

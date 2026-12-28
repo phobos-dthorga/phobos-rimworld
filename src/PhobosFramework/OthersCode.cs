@@ -25,6 +25,8 @@ public static class OthersCode
     /// <summary>What a Def's worker answers, or <paramref name="otherwise"/>. One that gives a list must make it whole in <paramref name="what"/>, or its fault comes later, when nobody looks.</summary>
     public static T Ask<T>(Def def, Func<T> what, T otherwise)
     {
+        // The label is made only while something measures (Framework 0.958.3): it was a new string on every call.
+        if (!PhobosTiming.Measuring) return asked.Ask(def, what, otherwise, Prefs.DevMode);
         using (PhobosTiming.Measure("Def: " + def.defName)) return asked.Ask(def, what, otherwise, Prefs.DevMode);
     }
 

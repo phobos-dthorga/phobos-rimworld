@@ -14,7 +14,8 @@ namespace Phobos.Radio.Services;
 /// </summary>
 public static class LineHum
 {
-    static readonly TickCache<int, float> years = new(GenTicks.TickRareInterval, 256);
+    // Room for every place a reach sweep asks about: at 256 a sweep over the world's towns emptied it again and again (Radio 0.579.1).
+    static readonly TickCache<int, float> years = new(GenTicks.TickRareInterval, 8192);
 
     /// <summary>How far it raises a band's noise at a tile now, in dB.</summary>
     public static double DbOn(BandDef band, PlanetTile tile)
@@ -25,6 +26,14 @@ public static class LineHum
     }
 
     /// <summary>The years since anybody saw to the line that hums the most at a place, or nought.</summary>
-    public static float YearsAt(PlanetTile tile) => !tile.Valid || !FrameworkMod.Settings.powerLinesWear || WorldComponent_PhobosPowerLines.Current is not { Spans.Count: > 0 } ? 0f
-        : years.Get(tile.tileId, _ => WorldComponent_PhobosPowerLines.Current?.YearsUntendedAt(tile) ?? 0f);
+    /// <para>Radio 0.579.1: written without a lambda, which made two new objects on every ask, kept answer or not; and only lines over land are
+    /// counted, since nothing hums under the sea.</para>
+    public static float YearsAt(PlanetTile tile)
+    {
+        if (!tile.Valid || !FrameworkMod.Settings.powerLinesWear || WorldComponent_PhobosPowerLines.Current is not { } lines || lines.Works.All.Count == 0) return 0f;
+        if (years.TryGet(tile.tileId, out float kept)) return kept;
+        float now = lines.YearsUntendedAt(tile);
+        years.Set(tile.tileId, now);
+        return now;
+    }
 }

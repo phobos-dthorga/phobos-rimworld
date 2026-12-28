@@ -24,9 +24,19 @@ namespace Phobos.Framework.Gases;
 public static class SealedRooms
 {
     static readonly HashSet<Map> maps = new();
+    static Game? mapsOf;
 
     /// <summary>This map is a sealed room now.</summary>
-    public static void Note(Map map) => maps.Add(map);
+    public static void Note(Map map)
+    {
+        // Another game's rooms are let go (Framework 0.958.3): a room open when a save was left kept its whole map alive for the session.
+        if (mapsOf != Current.Game)
+        {
+            maps.Clear();
+            mapsOf = Current.Game;
+        }
+        maps.Add(map);
+    }
 
     /// <summary>This map is one no more (it closed, or was removed).</summary>
     public static void Forget(Map map) => maps.Remove(map);

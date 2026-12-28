@@ -22,7 +22,7 @@ sys.path.insert(0, str(HERE))
 import art_paths  # noqa: E402
 import icon_shapes as shapes  # noqa: E402
 
-OUT = ROOT / 'mods' / 'PhobosFramework' / 'Common' / 'Textures' / 'Phobos' / 'Plants'
+OUT = ROOT / 'mods' / 'PhobosFramework' / 'Mods' / 'Plants' / 'Common' / 'Textures' / 'Phobos' / 'Plants'
 S = 4
 LINE = (22, 18, 17, 255)
 

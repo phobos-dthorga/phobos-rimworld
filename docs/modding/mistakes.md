@@ -78,6 +78,13 @@ still waiting to be fixed when written up here.
 | A Def that inherits from another ignores the figures in its own extension | The parent's extension is kept beside it, and is read first | `<modExtensions Inherit="False">` |
 | "Could not resolve symbol" for one kind of thing only, and an alert that stops working | One text, filled by several callers that each name different placeholders | Fill it in one place that names them all |
 | A vehicle upgrade that adds a gun shows as fitted, with no gun and no button for one | The vehicle's Def has no turret comp for Vehicle Framework to hold it in | Give every vehicle whose upgrades can add a gun an empty `Vehicles.CompProperties_VehicleTurrets` |
+| A vehicle taken apart destroys what your comp held, though the comp sets things down "when deconstructed" | Vehicle Framework tells a vehicle's comps it vanished, whatever mode was asked for | Keep the mode in a prefix on `VehiclePawn.Destroy`, and read it from there |
+| The last bomb, shell or item of a set appears in the wrong place | Where it sat was looked up after it was taken out, and an empty place is no longer listed | Read the place first, then take the thing |
+| People in a carried vehicle get hungry, tired or bleed twice as fast | Two comps on one carrier each tick everyone it holds | Let only the first to ask in a tick do the work |
+| An aircraft sent to a place that has since gone disappears, with everyone aboard | Vehicle Framework's arrival ends the flight first and looks for the place second | Check the place yourself before calling the arrival |
+| A thing later in a list is never reached, only when a certain other one comes first | `break` where `continue` was meant | Ask of each early exit: is this over for the whole loop, or for this one? |
+| Three haulers each bring everything a job needs, and most of it is carried back | Each job counts what is missing, not what is already on its way | Take off what other pawns' jobs are bringing |
+| A machine that stopped still shows last hour's output, and draws working power | The round skips a stopped machine, so nothing resets it | Give every machine a turn, if only to be told it stood still |
 
 ## Red errors when another mod is missing
 
@@ -365,7 +372,8 @@ adds up.
 set of the Defs that carry a rare comp, and ask it before searching the comps. Scan the map once, by `ThingsOfDef` over Defs gathered at
 start-up, never inside a loop.
 
-**Ours:** a client-state patch on every settlement's tick, a submarine lookup on every vehicle, a book scan four times over (16 Dec 2026).
+**Ours:** a client-state patch on every settlement's tick, a submarine lookup on every vehicle, a book scan four times over (16 Dec 2026). On 28 Dec 2026: a carrying job's `FailOn`, which the
+game asks every tick, worked out everything its building still lacked each time (now once a second), and a cable's picture asked `Map.GetComponent<T>()` for every neighbour it drew.
 
 ## Work every frame in a letter or a window
 
@@ -780,7 +788,8 @@ holder in the constructor arguments, the object's parent is also unset until the
 after the line, so the object is never missing.
 
 **Ours:** D'thorga Framework's room ledger and walk-in stowage, found by the mid-work review of 20 Dec 2026 and fixed in Framework 0.804.5.
-No code of ours asked in that moment yet.
+No code of ours asked in that moment yet. The same holds for a list read with `Scribe_Collections.Look`: an aircraft's list of weapon stations was null until the end of the load in a save
+that wrote none (found 28 Dec 2026, fixed in Framework 0.958.3).
 
 ## A building destroyed before what replaces it is placed
 
@@ -1088,6 +1097,90 @@ a `TurretUpgrade`, find the vehicle that names the tree and look for the comp.
 **Ours:** the C-27J Spartan's gun kit and the survey truck's smoke dischargers, found on 28 Dec 2026 when the owner fitted the kit and saw no gun. The Osprey had the same fault on 19 Nov 2026;
 it was fixed for that one vehicle, with no check, so it came back twice. Fixed in D'thorga Vehicles 0.184.1. `scripts/check-upgrade-trees.py` now refuses such a tree, and D'thorga Framework
 0.958.2 mounts the missing gun on a vehicle already fitted, when its save is loaded (`FittedGunMend`).
+
+## A vehicle taken apart that tells its comps it vanished
+
+**What you see.** A vehicle is taken apart, and things your comp held on it are gone: weapons on its stations, a pitched camp, a load set out beside it. Your comp's `PostDestroy` drops them for
+`DestroyMode.Deconstruct`, and the code looks right. Nothing is in the log.
+
+**Why.** Vehicle Framework's `VehiclePawn.Destroy` hands on only two modes. "Vanish" and "killed" go through; every other mode (deconstruct, refund, cancel) becomes "vanish" before `Pawn.Destroy`
+runs. It drops the vehicle's cargo itself, so its own things are safe, and a comp's `PostDestroy` and `PostDeSpawn` hear "vanish": the same as for a vehicle that was sold or drove off the map.
+
+**The fix.** Put a prefix on `VehiclePawn.Destroy(DestroyMode)` that keeps the mode asked for against the vehicle, and a finalizer that forgets it. In `PostDestroy` and `PostDeSpawn`, read that
+mode where there is one, and the mode you were handed otherwise. A vehicle that only leaves the map (a gravship lifting it, with "will replace") is de-spawned directly and hears the true mode.
+
+**Ours:** three comps read a mode they never heard, found by reading the code on 28 Dec 2026: an aircraft's hung weapons were destroyed, a pitched camp was packed into a vehicle about to be
+gone, and a set-out trailer lost what it held. Fixed in Framework 0.958.3: `VehicleAccess.ModeOf` gives the true mode, and `tests/test_vehicle_destroy_mode.py` refuses a vehicle comp that
+reads a hidden mode without asking it.
+
+## A place looked up after the thing left it
+
+**What you see.** The last of a set behaves differently from the rest. The last bomb off a pylon is drawn leaving from the middle of the aircraft; the others leave from the pylon.
+
+**Why.** The code takes the thing out, then asks where it was. A list of "places that hold something" no longer has the place once its last thing is gone, and the look-up falls back to a
+default. With two or more things there, the look-up still finds it, so most tests pass.
+
+**The fix.** Read everything you need about where a thing is before you take it. Hand what you read on as an argument, so the later step cannot look it up again.
+
+**Ours:** an attack run's release, found by reading the code on 28 Dec 2026 and fixed in Framework 0.958.3.
+
+## Two comps that each do one shared job
+
+**What you see.** Something runs at twice its speed on one kind of thing only: hunger, rest and bleeding for people sitting in a vehicle that a certain carrier holds.
+
+**Why.** The job belongs to the carrier ("tick everyone in the vehicles I hold"), but it was written as a helper that each holder comp owns and ticks. A carrier with one such comp is right. One
+with two (a hold and a sling) runs the whole job twice, since each helper walks everything the carrier holds, not only what its own comp holds.
+
+**The fix.** Either make each helper walk only its own comp's things, or let the first to ask in a tick do the work and the rest stand down: a static tick number and a set of carrier IDs is
+enough. Then check every Def that could carry two of the comps.
+
+**Ours:** the tiltrotor, which has a hold and a sling. Found by reading the code on 28 Dec 2026 and fixed in Framework 0.958.3.
+
+## An arrival that ends the flight before it checks the place
+
+**What you see.** An aircraft sent to a camp or a quest's site never arrives and is nowhere: not on a map, not in flight, not in the world's lists. Its crew are gone with it.
+
+**Why.** Vehicle Framework's `ArrivalAction_LoadMap.Arrived` calls its base first, which destroys the flight's world object, and only then asks `Find.WorldObjects.MapParentAt` for the place. A
+place that left the world while the aircraft was on its way (a camp with a time limit, a site that ended) gives null, and the method returns with the vehicle held by nothing.
+
+**The fix.** In your own arrival action, override `Arrived` and look for the place yourself before calling the base. With none, leave the aircraft in flight, tell the player, and send it home.
+
+**Ours:** the mission arrival, found by reading the code on 28 Dec 2026 and fixed in Framework 0.958.3.
+
+## `break` where `continue` was meant
+
+**What you see.** A thing is left out, but only when another thing comes before it in a list. Change the order (load a different save, build things in another order) and it works.
+
+**Why.** Inside a loop over mixed cases, a line gives up on the first case that cannot work: "this map has no antenna, so stop". That is true for things that need the antenna, and wrong for the
+ones later in the list that do not.
+
+**The fix.** For each early exit in a loop, ask whether it ends the matter for every later item, or only for this one. Write `continue` unless you can say why no later item could differ.
+
+**Ours:** a linked vehicle standing at a colony with no antenna was not counted as home there, when a linked vehicle elsewhere came first. Found by reading the code on 28 Dec 2026 and fixed in
+Signals and Society 0.579.1.
+
+## Several haulers each fetching the whole amount
+
+**What you see.** A building wants 60 steel. Three colonists each walk off for 60, the first to arrive delivers it, and the other two carry theirs back or drop it.
+
+**Why.** A work giver that lets several pawns serve one target (as it should) gives each of them a job for everything still missing. What is missing only changes on delivery, so every job given
+before the first delivery asks for all of it.
+
+**The fix.** Before giving a job, count what other pawns are already bringing: for each pawn on your delivery job to the same target, its job's count and what it carries. Ask for the rest, and
+give no job when the rest is nothing. The game's own construction deliveries do the same.
+
+**Ours:** building upgrades, found by reading the code on 28 Dec 2026 and fixed in Framework 0.958.3 (`BuildingWorks.AlreadyComing`).
+
+## A machine left out of the round keeps last round's figure
+
+**What you see.** A pump with no power shows the flow of its last working hour, and its power draw stays at the working figure.
+
+**Why.** An hourly round works out each machine's figures from what it did. A machine that is off is skipped early, as it has nothing to do, so nothing writes its figures at all, and they stay
+at whatever the last working round left.
+
+**The fix.** Give every machine a turn in the round. The ones that did nothing are told so, and set their figures to "stood still".
+
+**Ours:** the pumps of a pipe on the world map, found by reading the code on 28 Dec 2026 and fixed in Framework 0.958.3.
 
 ## Catching these before players do
 

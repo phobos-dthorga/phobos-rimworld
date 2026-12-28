@@ -36,6 +36,9 @@ public sealed partial class CompPhobosStores : ITopUpMany
 
     int ITopUpMany.TakeIn(ThingOwner hands, Thing brought, Pawn by)
     {
+        // Framework 0.958.3: she may have lifted into a hover, or begun to roll, while it was being fitted. Nothing is hung on her then; the
+        // bringer sets it down beside her, as the other three ways to her stations already refuse.
+        if (!OnTheGround) return 0;
         ThingDef what = brought.def;
         int taken = 0;
         for (int i = 0; i < stations.Count && !brought.Destroyed && hands.Contains(brought); i++)

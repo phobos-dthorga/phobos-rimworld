@@ -23,6 +23,22 @@ public static class HeldRiders
     /// <summary>How deep a vehicle within a vehicle is followed: a chain of trailers with a machine on one of them (authored, a guard).</summary>
     const int MostDeep = 16;
 
+    // The carriers whose held people were ticked this tick, by ID. Not saved: it lasts one tick.
+    static int tickedAt = -1;
+    static readonly HashSet<int> ticked = new();
+
+    /// <summary>Whether nobody has ticked this carrier's held people yet this tick.</summary>
+    static bool FirstThisTick(VehiclePawn carrier)
+    {
+        int now = Find.TickManager.TicksGame;
+        if (now != tickedAt)
+        {
+            tickedAt = now;
+            ticked.Clear();
+        }
+        return ticked.Add(carrier.thingIDNumber);
+    }
+
     /// <summary>Whether another vehicle, a garage or a depot of ours holds this one now.</summary>
     public static bool IsHeld(VehiclePawn vehicle) => vehicle.ParentHolder is IPhobosVehicleHolder;
 
@@ -147,7 +163,9 @@ public static class HeldRiders
         /// <summary>One tick for them; after Vehicle Framework's own wait on standing ground they get down.</summary>
         public void Tick(VehiclePawn carrier)
         {
-            if (!carrier.Spawned) return;
+            // Framework 0.958.3: a carrier with two holder comps (a hold and a sling) has two watches, and each ticks everyone the carrier
+            // holds. Only the first to ask in a tick does; before, their needs and bleeding ran twice as fast.
+            if (!carrier.Spawned || !FirstThisTick(carrier)) return;
             TickSeats(Vehicles(carrier));
             idle = HeldRiderRule.Idle(idle, 1, carrier.Spawned, Standing(carrier));
             if (!HeldRiderRule.GetDown(idle, VehiclePawn.TicksTillDismount)) return;

@@ -111,6 +111,8 @@ public abstract class UpgradeQueue : IUpgradeWork
     protected abstract void PutAside(UpgradeJob job);
     /// <summary>Calls the job under way off for good.</summary>
     protected abstract void CancelUnderWay();
+    /// <summary>Why the job under way cannot be called off where its thing is now, in words for the player, or null (Framework 0.958.3).</summary>
+    protected virtual string? CancelRefusal => null;
     protected abstract string LabelOf(UpgradeJob job);
     /// <summary>How far along the job under way is, in words.</summary>
     protected abstract string UnderWaySays();
@@ -184,7 +186,15 @@ public abstract class UpgradeQueue : IUpgradeWork
     public void TakeOut(string id)
     {
         if (Find(id) is not { } job) return;
-        if (UnderWay?.key == id) CancelUnderWay();
+        if (UnderWay?.key == id)
+        {
+            if (CancelRefusal is { } refused)
+            {
+                Messages.Message(refused, MessageTypeDefOf.RejectInput, historical: false);
+                return;
+            }
+            CancelUnderWay();
+        }
         Drop(job);
         last = UnderWay?.key;
         Look();

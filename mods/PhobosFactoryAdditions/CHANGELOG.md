@@ -5,6 +5,19 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.23.3] - 2026-12-28 - Draft
+
+Found by the audit the owner called on 28 Dec 2026, with the savings the owner asked for beside it. The change is the agent's choice, for the owner to revise. No setting is added, removed or
+given a new default.
+
+### Changed
+
+- **Belts cost a little less to run.** A belt looking for the storage beside it reads that cell's things directly, without the game's slower search by kind. Nothing changes in play.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.23.2] - 2026-12-27 - Draft
 
 Vanilla Expanded Framework fixed the lost and repeated batches in its build of 12 Dec 2026, so the output guard is cut back to what that build does not do (row 24 of docs/development/temporary-patches.md; read in its code on 27 Dec 2026). The words are agent-authored. No setting is added, removed or given a new default.

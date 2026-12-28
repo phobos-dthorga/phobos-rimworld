@@ -1049,6 +1049,8 @@ public sealed class CompPhobosSupplyRun : VehicleComp
         Scribe_Values.Look(ref leaving, "PhobosRunLeaving", PlanetTile.Invalid);
         Scribe_Values.Look(ref detour, "PhobosRunDetour", PlanetTile.Invalid);
         Scribe_Values.Look(ref errand, "PhobosRunErrand");
+        // Framework 0.958.3: a crew merged or lost since is not written; the errand stays set, so the truck can still say its crew is gone.
+        if (Scribe.mode == LoadSaveMode.Saving && crew is { Destroyed: true }) crew = null;
         if (errand) Scribe_References.Look(ref crew, "PhobosRunCrew");
         if (Scribe.mode == LoadSaveMode.PostLoadInit) stops ??= new List<SupplyStop>();
     }

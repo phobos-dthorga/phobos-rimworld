@@ -73,6 +73,8 @@ public sealed class ChoiceLetter_PhobosHeavyLanding : ChoiceLetter_PhobosOffer
     {
         base.ExposeData();
         Scribe_References.Look(ref aircraft, "PhobosHeavyAircraft");
+        // Framework 0.958.3: a home abandoned since is not written; a reference to it could not be found on the next load.
+        if (Scribe.mode == LoadSaveMode.Saving && home is { Destroyed: true }) home = null!;
         Scribe_References.Look(ref home, "PhobosHeavyHome");
     }
 }

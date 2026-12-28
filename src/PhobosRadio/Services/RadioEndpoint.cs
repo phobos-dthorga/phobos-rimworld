@@ -341,8 +341,9 @@ public sealed class RadioEndpoint
 
     public float FeedLossDb(BandDef band)
     {
+        // By index (Radio 0.579.1): the list is read through its interface, and a foreach made a new object on every call, several a band a link.
         var total = 0f;
-        foreach (var segment in Feedline) total += segment.LossDb(band);
+        for (int i = 0; i < Feedline.Count; i++) total += Feedline[i].LossDb(band);
         return total;
     }
 
@@ -351,7 +352,7 @@ public sealed class RadioEndpoint
         get
         {
             var total = 0f;
-            foreach (var segment in Feedline) total += segment.Metres;
+            for (int i = 0; i < Feedline.Count; i++) total += Feedline[i].Metres;
             return total;
         }
     }

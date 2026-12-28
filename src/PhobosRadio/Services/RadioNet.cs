@@ -169,7 +169,6 @@ public sealed class RadioNet : MapComponent
     /// (F1: no longer every wall, roof and machine on the map, which each link now weighs on its own line and at its own ends).</summary>
     private int mapPrint;
     private RadioCoverage? coverage;
-    private readonly System.Diagnostics.Stopwatch budgetWatch = new();
 
     public RadioNet(Map map) : base(map) { }
 
@@ -233,16 +232,20 @@ public sealed class RadioNet : MapComponent
         if (allowed <= 0) return;
         var metresPerCell = RadioMod.Settings.metresPerCell;
         int worked = 0;
-        budgetWatch.Restart();
-        while (refreshAt < toRefresh.Count && budgetWatch.Elapsed.TotalMilliseconds < allowed)
+        // Radio 0.579.1: the clock is read only after a link was really worked. Read at every turn, also for links that had gone, the reading
+        // cost about seven times what the links did (the recording of 28 Dec 2026).
+        long began = System.Diagnostics.Stopwatch.GetTimestamp();
+        double spent = 0;
+        while (refreshAt < toRefresh.Count && spent < allowed)
         {
             var link = toRefresh[refreshAt++];
             link.Queued = false;
             if (link.NextA is not { } a || link.NextB is not { } b || a.Thing.Destroyed || b.Thing.Destroyed) continue;
             Work(link, a, b, link.NextPrint, rules, metresPerCell);
             worked++;
+            spent = System.Diagnostics.Stopwatch.GetElapsedTime(began).TotalMilliseconds;
         }
-        RadioNetBudget.Spent(budgetWatch.Elapsed.TotalMilliseconds, worked, rules);
+        RadioNetBudget.Spent(spent, worked, rules);
     }
 
     /// <summary>Works a kept link out now, from these ends, and notes what it was worked out from.</summary>
@@ -275,9 +278,9 @@ public sealed class RadioNet : MapComponent
         if (!kept.TryGetValue(key, out var link))
         {
             link = new KeptLink();
-            var clock = System.Diagnostics.Stopwatch.StartNew();
+            long began = System.Diagnostics.Stopwatch.GetTimestamp();
             Work(link, radio, stationEnd, print, rules, metresPerCell);
-            RadioNetBudget.Spent(clock.Elapsed.TotalMilliseconds, 0, rules);
+            RadioNetBudget.Spent(System.Diagnostics.Stopwatch.GetElapsedTime(began).TotalMilliseconds, 0, rules);
             keptNow[key] = link;
             link.Met = round;
             return link.Link;

@@ -165,7 +165,9 @@ public class Window_PhobosPowerLines : KitPanel
             tiles.Add(new WorldLineTile("PhobosLine_TileInto".Translate(), LineText.Watts(run.Into), "PhobosLine_TileIntoTip".Translate().Resolve()));
             // More than the wire itself would lose: somebody may be helping themselves, and this is all the player is told of it.
             bool odd = run.Lost > run.Warms + 1f;
-            string tip = "PhobosLine_TileLostTip".Translate(run.YearsUntended.ToString("0.0").Named("YEARS")).Resolve();
+            string tip = "PhobosLine_TileLostTip".Translate().Resolve();
+            // Only a line that can be seen to says when it last was: a cable under the sea never is (Radio 0.579.1).
+            if (net.Kind.fallChancePerDay > 0f) tip += "\n\n" + "PhobosLine_TileLostSeenTo".Translate(run.YearsUntended.ToString("0.0").Named("YEARS")).Resolve();
             if (odd) tip += "\n\n" + "PhobosLine_TileLostOdd".Translate(LineText.Watts(run.Warms).Named("WARMS")).Resolve();
             tiles.Add(new WorldLineTile("PhobosLine_TileLost".Translate(), carries ? LineText.Watts(run.Lost) : "-", tip, odd ? PhobosWidgets.Caution : null));
         }

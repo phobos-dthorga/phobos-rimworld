@@ -42,6 +42,7 @@
   <PhobosUpgradeQueue_WaitEnemies>Waits for the enemies here to be gone.</PhobosUpgradeQueue_WaitEnemies>
   <PhobosUpgradeQueue_WaitOther>Cannot be fitted to this vehicle as it now is.</PhobosUpgradeQueue_WaitOther>
   <PhobosUpgradeQueue_VehicleStarts>{VEHICLE}: next in its queue, {UPGRADE}. It stays parked until the work is done.</PhobosUpgradeQueue_VehicleStarts>
+  <PhobosUpgradeQueue_RefuseAway>{VEHICLE} is aboard another vehicle or on the road. The work under way can be called off once it stands on a map of its own.</PhobosUpgradeQueue_RefuseAway>
   <PhobosUpgradeQueue_Bringing>Still to be brought: {MATERIALS}.</PhobosUpgradeQueue_Bringing>
   <PhobosUpgradeQueue_Progress>{DONE} done.</PhobosUpgradeQueue_Progress>
   <PhobosUpgradeQueue_CalledOffHeld>{THING}: {UPGRADE} called off. The rest of its queue is held until you press Release.</PhobosUpgradeQueue_CalledOffHeld>

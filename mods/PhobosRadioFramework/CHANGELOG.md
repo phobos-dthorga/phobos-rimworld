@@ -5,6 +5,28 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.579.1] - 2026-12-28 - Draft
+
+Found by the audit the owner called on 28 Dec 2026, by reading the code of 23 to 28 Dec and their recording of that night (20261228-225318), with the savings
+the owner asked for beside it. Every fix and its wording are the agent's choices, for the owner to revise (docs/development/performance-savings.md, round six). No setting is added, removed or
+given a new default.
+
+### Fixed
+
+- **A linked vehicle standing at a colony with no antenna is counted as home there.** It needs no antenna to reach the map it stands on, yet it was left out whenever a linked vehicle somewhere
+  else came before it in the list.
+- **A line that never falls no longer says when it was last seen to.** The Lost on the way tooltip says how long ago a line's oldest tile was seen to only for a kind of line that can fall; a
+  cable under the sea never is.
+
+### Changed
+
+- **The radio net costs a little less each tick.** Its round reads the clock once a link worked, not at every step; a feedline's loss and length are summed without making a new list reader each time; ground-wave
+  figures are kept by biome; line hum is not worked out on a world with no lines, and its kept answers have more room; and a whip antenna's note is built only when seen-in-play notes want it.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.579.0] - 2026-12-28 - Draft
 
 Found by the audit the owner called on 28 Dec 2026, in their recording of that night (20261228-225318): the hourly search for open orbit bounces held the game for 233 ms in one tick. Spreading it,

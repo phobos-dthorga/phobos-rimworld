@@ -313,9 +313,11 @@ public sealed partial class CompPhobosStores : VehicleComp, IThingHolder
         Scribe_Values.Look(ref testStations, "PhobosStores_TestStations");
         // An aircraft with no station, as most have none, writes nothing.
         if (Scribe.mode != LoadSaveMode.Saving || stations.Count > 0) Scribe_Collections.Look(ref stations, "PhobosStores_Stations", LookMode.Deep);
+        // Framework 0.958.3: the game leaves the list null where the save wrote none, and this comp is the last of hers to finish loading. Anything
+        // that asked her weight before then met a null list.
+        stations ??= new List<StoreStation>();
         ExposeDoors();
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
-        stations ??= new List<StoreStation>();
         stations.RemoveAll(s => s == null);
         specs = null;
         Settle();

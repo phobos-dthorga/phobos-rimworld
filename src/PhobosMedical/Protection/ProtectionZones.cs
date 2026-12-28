@@ -153,7 +153,18 @@ public sealed class ProtectionZones : MapComponent
         lineGear.RemoveAll(a => a == null || a.Destroyed || (a.Wearer == null && !a.Spawned));
     }
 
-    public void TurnBack(Pawn pawn, int untilTick) => turnedBackUntil[pawn.thingIDNumber] = untilTick;
+    /// <summary>
+    /// The latest tick anybody on any map is turned back until (Medical 0.57.2). The game's allowed-area check asks about every cell a pawn
+    /// weighs, so it compares this one number before it looks anything up; nobody is turned back in an ordinary hour. Not saved, as who is
+    /// turned back is not; a figure left over from another game only costs the look-up it saved.
+    /// </summary>
+    public static int AnyTurnedBackUntil { get; private set; }
+
+    public void TurnBack(Pawn pawn, int untilTick)
+    {
+        turnedBackUntil[pawn.thingIDNumber] = untilTick;
+        if (untilTick > AnyTurnedBackUntil) AnyTurnedBackUntil = untilTick;
+    }
 
     public bool TurnedBack(Pawn pawn) =>
         turnedBackUntil.TryGetValue(pawn.thingIDNumber, out int until) && Verse.Find.TickManager.TicksGame < until;

@@ -16,7 +16,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
-PIECES = ROOT / 'mods' / 'PhobosFramework' / 'Common' / 'Textures' / 'Phobos' / 'Plants'
+PIECES = ROOT / 'mods' / 'PhobosFramework' / 'Mods' / 'Plants' / 'Common' / 'Textures' / 'Phobos' / 'Plants'
 GROUND = (28, 30, 33, 255)
 
 

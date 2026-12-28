@@ -16,6 +16,9 @@ public interface IBuildingWork
     ThingWithComps Building { get; }
     /// <summary>What is still to be brought; nothing where there is no work, or it takes no materials.</summary>
     List<(ThingDef what, int count)> Missing();
+    /// <summary>Whether anything is still to be brought (Framework 0.958.3). Asked of every work on the map by each construction scan, so a work
+    /// that can tell without making <see cref="Missing"/>'s list says so itself.</summary>
+    bool WantsMaterials => Missing().Count > 0;
     /// <summary>There is work, and everything for it is there.</summary>
     bool ReadyForWork { get; }
     /// <summary>The Construction skill it takes.</summary>
@@ -73,9 +76,28 @@ public static class BuildingWorks
         IReadOnlyList<IBuildingWork> all = MapRegistry<IBuildingWork>.On(building.MapHeld);
         for (int i = 0; i < all.Count; i++)
         {
-            if (all[i].Building == building && (ready ? all[i].ReadyForWork : all[i].Missing().Count > 0)) return all[i];
+            if (all[i].Building == building && (ready ? all[i].ReadyForWork : all[i].WantsMaterials)) return all[i];
         }
         return null;
+    }
+
+    /// <summary>How many of a material other pawns of this one's faction already carry to a building's work, or have set out to fetch for it
+    /// (Framework 0.958.3), as the topping-up kit counts its own.</summary>
+    public static int AlreadyComing(Thing building, Pawn except, ThingDef material)
+    {
+        if (building.MapHeld is not { } map) return 0;
+        int coming = 0;
+        List<Pawn> pawns = map.mapPawns.SpawnedPawnsInFaction(except.Faction);
+        for (int i = 0; i < pawns.Count; i++)
+        {
+            Pawn pawn = pawns[i];
+            if (pawn == except || pawn.CurJob is not { } job || job.def != UpgradeJobDefOf.PhobosFramework_DeliverUpgradeMaterials || job.targetB.Thing != building) continue;
+            Thing? carried = pawn.carryTracker?.CarriedThing;
+            if ((carried ?? job.targetA.Thing)?.def != material) continue;
+            // What it has in hand, plus what its job still means to pick up (nothing, once it carries).
+            coming += System.Math.Max(0, job.count) + (carried?.stackCount ?? 0);
+        }
+        return coming;
     }
 
     /// <summary>How many builders may be at a building's work at once: what its work says (<see cref="IBuildingWorkHands"/>), else by its size.</summary>

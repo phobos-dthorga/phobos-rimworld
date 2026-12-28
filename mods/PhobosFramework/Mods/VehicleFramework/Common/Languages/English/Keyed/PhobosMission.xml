@@ -41,6 +41,7 @@
   <PhobosMission_RefusePlace>An aircraft cannot come in over {PLACE}.</PhobosMission_RefusePlace>
   <PhobosMission_RefuseFuel>The {VEHICLE} needs {NEEDED} fuel to get there, work a while and come home. It has {ABOARD}.</PhobosMission_RefuseFuel>
   <PhobosMission_RefuseFuelOneWay>The {VEHICLE} has the fuel to get there, but not to come home. It needs {NEEDED} for both, and has {ABOARD}.</PhobosMission_RefuseFuelOneWay>
+  <PhobosMission_MsgPlaceGone>The place the {VEHICLE} was sent to is no longer there, so its mission is called off.</PhobosMission_MsgPlaceGone>
   <PhobosMission_MsgSent>The {VEHICLE} is on its way.</PhobosMission_MsgSent>
   <PhobosMission_MsgTaxi>The {VEHICLE} is taxiing to a strip, and sets out on its mission from there.</PhobosMission_MsgTaxi>
   <PhobosMission_MsgTaxiStopped>The {VEHICLE} was stopped before it reached its strip, so its mission is called off.</PhobosMission_MsgTaxiStopped>

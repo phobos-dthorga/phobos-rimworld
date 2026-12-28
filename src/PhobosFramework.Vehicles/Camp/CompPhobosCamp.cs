@@ -1335,6 +1335,9 @@ public sealed class CompPhobosCamp : VehicleComp, IThingHolder, IVehicleLookSwit
         campAtBase = false;
         // A sleeper aboard when it leaves rides on as a passenger: on the road the caravan's own beds (the bunk among them) take over.
         asleep = false;
+        // Framework 0.958.3: the mode she is really destroyed in. Taken apart, the mode heard here is "vanish", and the camp was struck into a
+        // vehicle about to be gone.
+        mode = VehicleAccess.ModeOf(Vehicle, mode);
         if (IsPitched)
         {
             if (mode is DestroyMode.KillFinalize or DestroyMode.Deconstruct or DestroyMode.FailConstruction or DestroyMode.Cancel)

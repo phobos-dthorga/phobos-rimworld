@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "scripts/art"))
 import art_paths  # noqa: E402
 import icon_shapes as shapes  # noqa: E402
 
-TEXTURES = ROOT / "mods/PhobosFramework/Common/Textures/Phobos/Framework/World"
+TEXTURES = ROOT / "mods/PhobosFramework/Mods/World/Common/Textures/Phobos/Framework/World"
 S = shapes.SCALE
 INK = shapes.OUTLINE
 WHITE, GREY, DARK = (244, 244, 244), (196, 196, 196), (150, 150, 150)

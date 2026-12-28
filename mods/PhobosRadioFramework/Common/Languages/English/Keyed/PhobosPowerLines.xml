@@ -140,7 +140,8 @@
   <PhobosLine_TileInto>Goes in</PhobosLine_TileInto>
   <PhobosLine_TileIntoTip>What goes into the line at its sending end now.</PhobosLine_TileIntoTip>
   <PhobosLine_TileLost>Lost on the way</PhobosLine_TileLost>
-  <PhobosLine_TileLostTip>What only warms the wire. Twice the power loses about four times as much, and twice the distance twice as much.\n\nIts oldest tile was last seen to {YEARS} years ago.</PhobosLine_TileLostTip>
+  <PhobosLine_TileLostTip>What only warms the wire. Twice the power loses about four times as much, and twice the distance twice as much.</PhobosLine_TileLostTip>
+  <PhobosLine_TileLostSeenTo>Its oldest tile was last seen to {YEARS} years ago.</PhobosLine_TileLostSeenTo>
   <PhobosLine_TileLostOdd>The wire itself loses only {WARMS}. Something else on this line takes the rest. A caravan that goes over it will find out.</PhobosLine_TileLostOdd>
   <PhobosLine_TileNeeds>Still takes</PhobosLine_TileNeeds>
   <PhobosLine_TileNeedsTip>What a caravan must carry to lay all of it. It can also be laid a piece at a time.</PhobosLine_TileNeedsTip>

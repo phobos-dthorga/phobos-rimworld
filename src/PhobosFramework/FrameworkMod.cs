@@ -421,7 +421,7 @@ public interface IPhobosWorldPart
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.958.2";
+    public const string ModVersion = "0.958.3";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -651,23 +651,25 @@ public class FrameworkMod : SettingsBookMod
         else report.On(topUps);
         string drones = Recall.Recalls.KindCount + " kind(s) of drone";
         foreach (Recall.PhobosRecallDef broken in Recall.Recalls.Problems) drones += "; " + broken.defName + " stands down (" + broken.problem + ")";
+        // Framework 0.958.3: what only the world part does is said to be off where no mod that uses that part is active. Before, this line called
+        // each of them on by its setting alone, in a game where none of their code was loaded.
+        void WorldOnly(string what, bool on)
+        {
+            if (World == null) report.Off(what, "no mod that uses the world part");
+            else if (on) report.On(what);
+            else report.Off(what, "setting");
+        }
         const string rescues = "other factions can be asked to help with a breakdown";
-        if (Settings.rescues) report.On(rescues);
-        else report.Off(rescues, "setting");
+        WorldOnly(rescues, Settings.rescues);
         const string mechanics = "a mechanic may land and work beside a breakdown";
-        if (Settings.rescues && Settings.rescueMechanics) report.On(mechanics);
-        else report.Off(mechanics, "setting");
+        WorldOnly(mechanics, Settings.rescues && Settings.rescueMechanics);
         const string weakened = "a raid beaten back weakens the town it came from";
-        if (Settings.beatenRaidsWeaken) report.On(weakened);
-        else report.Off(weakened, "setting");
+        WorldOnly(weakened, Settings.beatenRaidsWeaken);
         const string plans = "hostile factions plan their attacks, and a ripe plan becomes their next raid";
-        if (Settings.factionsPlanAttacks) report.On(plans);
-        else report.Off(plans, "setting");
+        WorldOnly(plans, Settings.factionsPlanAttacks);
         const string land = "good land grows bigger towns in new worlds", landRunning = "and in worlds already under way";
-        if (Settings.landShapesTowns) report.On(land);
-        else report.Off(land, "setting");
-        if (Settings.landShapesTowns && Settings.landShapesRunningWorlds) report.On(landRunning);
-        else report.Off(landRunning, "setting");
+        WorldOnly(land, Settings.landShapesTowns);
+        WorldOnly(landRunning, Settings.landShapesTowns && Settings.landShapesRunningWorlds);
         const string territory = "factions hold land round their towns, shaded on the world map";
         if (!Settings.factionsHoldLand) report.Off(territory, "setting");
         else if (World == null) report.Off(territory, "no mod that uses the world part");
@@ -677,11 +679,9 @@ public class FrameworkMod : SettingsBookMod
         if (Settings.factionsHoldLand && Settings.crossingSlowed && World is { TerritoryStandsDown: false }) report.On(crossing);
         else report.Off(crossing, Settings.crossingSlowed ? "no land of ours" : "setting");
         const string way = "caravans can lose their way in the dark";
-        if (Settings.travellersLoseWay) report.On(way);
-        else report.Off(way, "setting");
+        WorldOnly(way, Settings.travellersLoseWay);
         const string shotDown = "what other factions send can be shot down on the way", mistakes = "air defences sometimes fire at friends";
-        if (Settings.helpersShotDown) report.On(shotDown);
-        else report.Off(shotDown, "setting");
+        WorldOnly(shotDown, Settings.helpersShotDown);
         if (Settings.friendlyFire && World is { SkiesInUse: true }) report.On(mistakes);
         else report.Off(mistakes, "setting");
         if (OptionalMods.IsActive(OptionalMods.VehicleFramework))
@@ -691,8 +691,7 @@ public class FrameworkMod : SettingsBookMod
             else report.Off(shotAt, "setting");
         }
         const string hunted = "enemies may go to where a helper came down";
-        if (Settings.crashEnemies && Settings.helpersShotDown) report.On(hunted);
-        else report.Off(hunted, "setting");
+        WorldOnly(hunted, Settings.crashEnemies && Settings.helpersShotDown);
         const string callHome = "drones called home while their power covers the walk";
         if (Settings.recallInTime) report.On(callHome + ": " + drones);
         else report.Off(callHome, "setting");

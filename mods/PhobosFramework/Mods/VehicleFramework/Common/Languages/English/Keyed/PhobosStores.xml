@@ -16,6 +16,7 @@
   <PhobosStores_RefuseNoStations>The {VEHICLE} has nowhere to hang anything.</PhobosStores_RefuseNoStations>
   <PhobosStores_RefuseNothingOutside>Nothing hangs outside the {VEHICLE}.</PhobosStores_RefuseNothingOutside>
   <PhobosStores_RefuseJammed>The {STATION} of the {VEHICLE} is jammed shut with the {STORE} inside. Mend it first.</PhobosStores_RefuseJammed>
+  <PhobosStores_RefuseJammedOpen>The {STATION} of the {VEHICLE} is jammed with its doors open, and the {STORE} will not leave it. Mend it first.</PhobosStores_RefuseJammedOpen>
   <PhobosStores_RefusePodEmpty>The {WEAPON} is empty. Its rounds are loaded by hand once the {VEHICLE} is on the ground.</PhobosStores_RefusePodEmpty>
 
   <!-- What the selected aircraft shows -->

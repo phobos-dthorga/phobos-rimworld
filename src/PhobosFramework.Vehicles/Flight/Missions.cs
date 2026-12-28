@@ -37,6 +37,25 @@ public class ArrivalAction_PhobosMission : ArrivalAction_AttackSettlement
         Scribe_Values.Look(ref point, "phobosPoint", IntVec3.Invalid);
     }
 
+    /// <summary>
+    /// Framework 0.958.3: the place may have gone while she crossed the world (a camp with a time limit, a quest's site). Vehicle Framework's
+    /// arrival ends her flight first and only then looks for the place, so with none she was on no map and in no flight: lost, with everyone
+    /// aboard. With no place there she stays in flight over the tile, the player is told, and she turns for home if she can.
+    /// </summary>
+    public override void Arrived(GlobalTargetInfo target)
+    {
+        if (Find.WorldObjects.MapParentAt(target.Tile) != null)
+        {
+            base.Arrived(target);
+            return;
+        }
+        AerialVehicleInFlight? flight = AerialVehicle;
+        Messages.Message("PhobosMission_MsgPlaceGone".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve(), flight != null ? new LookTargets(flight) : LookTargets.Invalid,
+            MessageTypeDefOf.NegativeEvent);
+        // Home, where she has the fuel for it; where she has not, that is said, and she waits over the tile for an order.
+        if (flight != null && vehicle.GetComp<CompPhobosFlight>() is { } comp) AircraftHome.FromWorld(flight, comp);
+    }
+
     protected override void MapLoaded(Map map, bool generatedMap)
     {
         // A map already open was attacked, or not, when it was opened; a site is no town.

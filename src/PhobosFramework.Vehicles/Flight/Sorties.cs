@@ -132,6 +132,11 @@ public static class Sorties
     {
         VehiclePawn vehicle = flight.Vehicle;
         PlanetTile from = TileOf(vehicle);
+        // Framework 0.958.3: the way she is sent is chosen from where she is now. The one handed in was picked when the button was pressed, and
+        // while a point was picked she may have landed, or left the map: its launcher then held her no longer.
+        if (vehicle.Spawned) send = vehicle.CompVehicleLauncher.Launch;
+        else if (vehicle.ParentHolder is AerialVehicleInFlight crossing) send = crossing.Launch;
+        else from = PlanetTile.Invalid;
         string? refused = !from.Valid ? "PhobosMission_RefuseGone".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve() : vehicle.Spawned ? flight.MissionRefusal() : null;
         if (refused != null) Messages.Message(refused, MessageTypeDefOf.RejectInput, historical: false);
         // The map it is over already: a mission here, with no flight across the world.

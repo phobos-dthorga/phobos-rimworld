@@ -37,6 +37,9 @@ public partial class CompPhobosFlight
         while (run == r && r.fired + r.held < plan.Count && plan.Drops[r.fired + r.held].leaves <= at)
         {
             int index = r.fired + r.held;
+            // Framework 0.958.3: where it hangs is read before it is let go. The last one off a station left that station out of the holder's list,
+            // so it was drawn leaving from her middle.
+            RunStation station = weapon.Station(plan.Drops[index].station);
             if (!MayRelease(r, weapon, plan, index) || !weapon.Holder.Release(weapon.Def, plan.Drops[index].station))
             {
                 r.held++;
@@ -45,7 +48,7 @@ public partial class CompPhobosFlight
             }
             r.fired++;
             r.lastLeft = Find.TickManager.TicksGame;
-            Launch(r, weapon, plan, index);
+            Launch(r, weapon, plan, index, station);
         }
     }
 
@@ -64,14 +67,13 @@ public partial class CompPhobosFlight
     static LocalTargetInfo TargetOf(AttackRun r, int index) =>
         index < r.aims.Count ? r.aims[index] : new LocalTargetInfo(GunLineLanding.CellAt(r.lineX, r.lineZ));
 
-    /// <summary>One leaves its station for where the plan puts it (or for its target).</summary>
-    void Launch(AttackRun r, RunStore weapon, RunPlan plan, int index)
+    /// <summary>One leaves its station, where it hung until now, for where the plan puts it (or for its target).</summary>
+    void Launch(AttackRun r, RunStore weapon, RunPlan plan, int index, RunStation station)
     {
         VehiclePawn v = Vehicle;
         Map map = v.Map;
         PhobosAttackRunKindDef kind = weapon.Kind;
         PhobosStoreExtension figures = weapon.Figures;
-        RunStation station = weapon.Station(plan.Drops[index].station);
         FlightPose left = ReleaseLanding.Point(Pose, station.Along, station.Aside);
         float height = Mathf.Max(1f, climb * Props.flightHeightMetres);
         int now = Find.TickManager.TicksGame;

@@ -226,9 +226,10 @@ public static class AimedJamming
         string kind = target.Site != null ? "site" : "vehicle";
         if (!Seen.Wants("aircraft.radar-jam", vehicle, kind)) return;
         (RadarJamLook look, _) = Stands(vehicle, radar, target);
-        CarriedRadarExtension? theirs = target.Vehicle is { } other ? RadarOf(other) : null;
+        // Plain figures where her set stopped working between the menu and the press, as everywhere else here (Framework 0.958.3: this threw).
+        CarriedRadarExtension theirs = target.Vehicle is { } other ? RadarOf(other) ?? plain : plain;
         double raise = target.Site != null ? RadarJamRule.RaiseDb(radar.jamWatts, radar.gainDbi, look.TheirMegahertz, look.Metres, inLine: false)
-            : RadarJamRule.RaiseDb(radar.jamWatts, radar.gainDbi, look.TheirMegahertz, look.Metres, inLine: true, theirs!.gainDbi, theirs.noiseFigureDb);
+            : RadarJamRule.RaiseDb(radar.jamWatts, radar.gainDbi, look.TheirMegahertz, look.Metres, inLine: true, theirs.gainDbi, theirs.noiseFigureDb);
         Seen.Note("aircraft.radar-jam", vehicle, target.Says, kind, new List<KeyValuePair<string, double>>
         {
             new("km", look.Metres / 1000.0), new("raiseDb", raise), new("share", RadarJamRule.SeesShare(raise)), new("searches", CarriedRadars.Transmitting(vehicle, radar) ? 1 : 0),

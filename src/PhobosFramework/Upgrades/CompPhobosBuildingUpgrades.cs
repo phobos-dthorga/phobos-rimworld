@@ -131,6 +131,9 @@ public class CompPhobosBuildingUpgrades : ThingComp, IBuildingWork, IPhobosFitte
 
     public float Progress => BuildingUpgradeRule.Progress(workDone, TotalWork);
 
+    /// <summary>Whether the order still lacks something. A building with no order, as most have none, answers without making a list.</summary>
+    public bool WantsMaterials => ordered != null && !removing && Missing().Count > 0;
+
     /// <summary>An order with everything brought, ready for a colonist to work.</summary>
     public bool ReadyForWork => ordered != null && Missing().Count == 0;
 

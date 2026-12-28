@@ -144,6 +144,7 @@ public static class ProtectionLine
     /// it takes up other work rather than walking back to the line.</summary>
     public static bool AllowsCell(Pawn pawn, IntVec3 cell)
     {
+        if (Verse.Find.TickManager.TicksGame >= ProtectionZones.AnyTurnedBackUntil) return true;
         ProtectionZones? zones = ProtectionZones.For(pawn.Map);
         if (zones == null || !zones.Active || !zones.TurnedBack(pawn)) return true;
         return zones.ZoneAt(cell) == null;

@@ -255,6 +255,11 @@ public sealed class TreeUpgradeQueue : UpgradeQueue
 
     protected override void CancelUnderWay() => Tree!.ClearUpgrade();
 
+    /// <summary>Vehicle Framework calls an upgrade off on the vehicle's own map, where it sets the materials down: one aboard another vehicle or on
+    /// the road has none, and the call threw (Framework 0.958.3). The colony's list shows such a vehicle's queue, so its button says why not.</summary>
+    protected override string? CancelRefusal =>
+        vehicle.Map == null ? "PhobosUpgradeQueue_RefuseAway".Translate(vehicle.LabelShortCap.Named("VEHICLE")).Resolve() : null;
+
     protected override string LabelOf(UpgradeJob job)
     {
         string label = NodeOf(job.key)?.label ?? job.key;

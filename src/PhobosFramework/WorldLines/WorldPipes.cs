@@ -125,6 +125,8 @@ public class WorldPipeWorker : WorldLineWorker
                 Seen.Result("framework.pipe-line.kept", kept, null, lost.ToString("0.###") + " lost in an hour", Kind.defName, new[] { new KeyValuePair<string, double>("lost", System.Math.Abs(lost)) });
         }
         foreach ((CompPhobosLinePump pump, _) in takers) pump.Deliver();
+        foreach (CompPhobosLinePump pump in pumps)
+            if (!pump.Sends && !pump.Takes) pump.Stood();
     }
 
     // ---- What it says ----

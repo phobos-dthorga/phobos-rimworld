@@ -481,6 +481,9 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         down = DownHow.None;
         downLayout = null;
         slideGround = null;
+        // Framework 0.958.3: a spot the camera was kept on belongs to the map she was over. Kept past a landing, a bare cell was read as a cell
+        // of the next map, and a laser-guided run there was refused for a camera "kept on another place".
+        FreeCamera();
         RunWantsAfterburner = false;
         Vehicle.Transform.rotation = 0f;
         FlightRegistry.Remove(this);

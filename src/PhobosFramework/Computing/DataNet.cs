@@ -206,15 +206,21 @@ public class Building_PhobosDataCable : Building
         base.Notify_ColorChanged();
     }
 
+    /// <summary>The map's network while it lies on one, kept (Framework 0.958.3): its picture asks four times for each cable drawn, and the game
+    /// finds a map's component by walking all of them.</summary>
+    internal MapComponent_PhobosDataNet? Net { get; private set; }
+
     public override void SpawnSetup(Map map, bool respawningAfterLoad)
     {
         base.SpawnSetup(map, respawningAfterLoad);
-        map.GetComponent<MapComponent_PhobosDataNet>().Add(this);
+        Net = map.GetComponent<MapComponent_PhobosDataNet>();
+        Net.Add(this);
     }
 
     public override void DeSpawn(DestroyMode mode = DestroyMode.Vanish)
     {
-        Map.GetComponent<MapComponent_PhobosDataNet>().Remove(this);
+        (Net ?? Map.GetComponent<MapComponent_PhobosDataNet>()).Remove(this);
+        Net = null;
         base.DeSpawn(mode);
     }
 
@@ -233,7 +239,8 @@ public sealed class Graphic_PhobosDataCable : Graphic_Linked
     public Graphic_PhobosDataCable(Graphic subGraphic) : base(subGraphic) { }
 
     public override bool ShouldLinkWith(IntVec3 c, Thing parent) =>
-        parent.Spawned && c.InBounds(parent.Map) && parent.Map.GetComponent<MapComponent_PhobosDataNet>().Meets(c);
+        parent.Spawned && c.InBounds(parent.Map)
+        && ((parent as Building_PhobosDataCable)?.Net ?? parent.Map.GetComponent<MapComponent_PhobosDataNet>()).Meets(c);
 }
 
 /// <summary>

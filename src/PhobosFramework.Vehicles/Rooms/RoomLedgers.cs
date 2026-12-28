@@ -259,6 +259,9 @@ public static class RoomLedgers
             if (place.thing is Pawn { Dead: true } dead && dead.Corpse is { } body && ledger.Held.Contains(body)) place.thing = body;
             else if (place.thing is { Destroyed: true }) ledger.places.RemoveAt(i);
         }
+        // Framework 0.958.3: the written count follows, as it does wherever else a thing leaves. Left as it was, the save check that holds the
+        // held list to it (RL9) called a thing a hit destroyed "lost".
+        ledger.heldCount = ledger.Held.Count;
     }
 
     /// <summary>A failed close: what the ledger refused goes back where it stood, or nearby (A10).</summary>

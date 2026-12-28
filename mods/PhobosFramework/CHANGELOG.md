@@ -4,6 +4,52 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.958.3] - 2026-12-28 - Draft
+
+Found by the audit the owner called on 28 Dec 2026 ("a bug and issue hunt for the past few days of changes"), by reading the code of 23 to 28 Dec, with the savings the owner asked for beside it
+("If you see any way to make performance optimizations ... absolutely take that advantage"). Every fix and its wording are the agent's choices, for the owner to revise; the new texts are three
+refusals and messages (a bay jammed open, a mission's place gone, an upgrade called off away from a map). No setting is added, removed or given a new default.
+
+### Fixed
+
+- **Taking an aircraft apart sets down what hangs on it.** Bombs, missiles and pods on its stations were destroyed with it. They are now set down whole beside it, as its cargo is. The
+  same goes for a vehicle taken apart with its camp pitched, and for a trailer taken apart while set out: what each held is set down, and what stood beside it stays.
+- **An aircraft sent to a place that has gone is no longer lost.** If a camp or a quest's site vanished while she crossed the world, she and everyone aboard were gone for good. A message now says
+  the mission is called off, and she turns for home if she has the fuel.
+- **People sitting in a vehicle that a tiltrotor carries are no longer hungry and tired twice as fast.** A carrier with both a hold and a sling ticked everyone inside the vehicles it carried
+  twice a tick, so their needs, and any bleeding, ran at double speed.
+- **Several haulers no longer each fetch the whole of a building upgrade's materials.** Each now brings only what nobody else is already carrying, and one with nothing left to bring does other work.
+- **Calling off a vehicle's upgrade while it is aboard another vehicle or on the road is refused, with the reason.** It threw an error, since the materials had no map to be set down on.
+- **A weapon is no longer hung on an aircraft that lifted off while it was being fitted.** The one bringing it sets it down beside her.
+- **A bay that jammed with its doors open says so.** The refusal to release from it said it was jammed shut.
+- **The last bomb or missile off a station leaves from that station.** It was drawn leaving from the middle of the aircraft.
+- **A camera kept on a spot is freed when the aircraft lands.** Kept past a landing, the spot was read as a cell of the next map she flew over, and a laser-guided run there was refused.
+- **A mission whose point was picked while the aircraft landed or left the map is sent from where she now is.** It was sent by a launcher that no longer held her.
+- **A pump on a world line that stood still for an hour shows no flow.** With no power, or broken down, it kept showing the last working hour's flow and drawing its working power.
+- **Starting aimed jamming no longer throws an error** when the other vehicle's radar stopped working between the menu and the press (only with seen-in-play notes on).
+- **Two errors at loading are gone:** a heavy landing offer whose home was abandoned since, and a supply truck's errand whose crew was merged or lost since, no longer write a reference the next
+  load cannot find. An aircraft with no stations asked its weight while loading no longer meets an empty list.
+- **A closed room's count follows a thing a hit destroyed inside it,** so the save check no longer calls it lost.
+- **Rooms of an earlier game are forgotten when another game is loaded,** for hull plans and sealed rooms alike.
+- **The Framework's line in the log no longer calls world features on in a game without them.** With no mod that uses the world part (asking other factions for help, factions planning
+  attacks, land growing bigger towns, caravans losing their way), each was listed as on by its setting alone. Nothing changed in play; a fault report now says what is really loaded.
+
+### Changed
+
+- **Upgrade work, data cables and the timing meter cost less to run.** A colonist carrying upgrade materials asks whether they are still wanted once a second, not every tick; one fitting an upgrade works out the order once a tick; a data
+  cable finds its network without searching the map's components each time it is drawn; and the timing meter builds no label while nothing is measuring.
+
+### For modders
+
+- VehicleAccess.ModeOf(vehicle, mode) gives the mode a vehicle is really being destroyed in. Vehicle Framework's VehiclePawn.Destroy hands a comp's PostDestroy and PostDeSpawn only vanish and
+  killed, so a comp that reads deconstruct, refund or cancel there must ask it first; tests/test_vehicle_destroy_mode.py refuses one of ours that does not.
+- IBuildingWork has a new member with a default, WantsMaterials (true while anything is missing), and BuildingWorks.AlreadyComing counts what other haulers are bringing. UpgradeQueue has a new
+  virtual, CancelRefusal: why the job under way cannot be called off where its thing is now.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.958.2] - 2026-12-28 - Draft
 
 The owner's report of 28 Dec 2026: the C-27J's gun kit, fitted, with no gun (D'thorga Vehicles 0.184.1 mends its Def). Vehicle Framework mounts an upgrade's weapons once, as it is fitted, so a vehicle

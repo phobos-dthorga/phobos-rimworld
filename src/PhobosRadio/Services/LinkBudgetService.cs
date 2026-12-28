@@ -136,13 +136,15 @@ public static partial class LinkBudgetService
     /// <summary>Test row 466: what the two kinds of ground-plane gain, as links by them had it. With no tune-up or array on them, which would add to it.</summary>
     private static void NoteWhip(RadioEndpoint station, BandDef band)
     {
+        // Asked first (Radio 0.579.1): once the note is written, nothing below is read again.
+        if (!Seen.Wants("radio.ground-plane-gain")) return;
         if (station.TunedDb != 0f || station.ArrayDbi > 0f || !UnityData.IsInMainThread || station.Thing is not { Spawned: true, Map: { } map } || !station.Cell.InBounds(map)) return;
         foreach (Thing thing in station.Cell.GetThingList(map))
         {
             if (thing.def.defName == "PhobosRadio_Whip") compactDbi = station.GainOn(band);
             else if (thing.def.defName == "PhobosRadio_WhipFullSize") fullSizeDbi = station.GainOn(band);
         }
-        if (!float.IsNaN(compactDbi) && !float.IsNaN(fullSizeDbi) && Seen.Wants("radio.ground-plane-gain"))
+        if (!float.IsNaN(compactDbi) && !float.IsNaN(fullSizeDbi))
             Seen.Note("radio.ground-plane-gain", null, band.label, null, new[] { new KeyValuePair<string, double>("compactDbi", compactDbi), new KeyValuePair<string, double>("fullSizeDbi", fullSizeDbi) });
     }
 

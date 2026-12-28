@@ -141,6 +141,14 @@ public class CompPhobosLinePump : ThingComp
         Draw(Props.idleWatts);
     }
 
+    /// <summary>It neither sent nor took this hour (no power, broken down): nothing flowed, and it draws what it does standing by
+    /// (Framework 0.958.3; before, it kept the last working hour's flow and draw).</summary>
+    internal void Stood()
+    {
+        flowed = 0f;
+        Draw(Props.idleWatts);
+    }
+
     void Draw(float watts)
     {
         if (power != null) power.PowerOutput = -watts;

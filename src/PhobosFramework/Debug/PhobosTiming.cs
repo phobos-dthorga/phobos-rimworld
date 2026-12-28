@@ -60,7 +60,10 @@ public static class PhobosTiming
     internal static bool Listening;
 
     /// <summary>Starts timing a piece of work; dispose the result to stop. Empty, and free, while nothing measures.</summary>
-    public static Scope Measure(string label) => Listening || TimingCaptures.On || Prefs.DevMode ? new Scope(label) : default;
+    public static Scope Measure(string label) => Measuring ? new Scope(label) : default;
+
+    /// <summary>Whether a section is timed now: a tool listens, a capture runs, or dev mode is on. For a caller whose label costs something to make.</summary>
+    public static bool Measuring => Listening || TimingCaptures.On || Prefs.DevMode;
 
     /// <summary>Every section timed so far, and every kind counted now, whether it has run yet or not.</summary>
     internal static IEnumerable<string> Labels()

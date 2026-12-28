@@ -117,7 +117,10 @@ public sealed partial class CompPhobosStores : IPhobosRunStores
             if (!Jammed(spec)) return null;
             jammed = spec;
         }
-        return jammed == null ? null
+        if (jammed == null) return null;
+        // Framework 0.958.3: a bay that jammed with its doors open is not "jammed shut", as the message of that hit already said.
+        return DoorsStuck
+            ? "PhobosStores_RefuseJammedOpen".Translate(jammed.label.Named("STATION"), store.label.Named("STORE"), Vehicle.LabelShort.Named("VEHICLE")).Resolve()
             : "PhobosStores_RefuseJammed".Translate(jammed.label.Named("STATION"), store.label.Named("STORE"), Vehicle.LabelShort.Named("VEHICLE")).Resolve();
     }
 

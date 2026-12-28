@@ -202,9 +202,12 @@ public static class Patch_VehicleListers_Flight
 [HarmonyPatch(typeof(VehiclePawn), nameof(VehiclePawn.Destroy))]
 public static class Patch_VehiclePawn_Destroy_Access
 {
-    public static void Prefix(VehiclePawn __instance)
+    public static void Prefix(VehiclePawn __instance, DestroyMode mode)
     {
         VehicleAccess.Destroying.Add(__instance);
+        // Framework 0.958.3: the mode asked for is kept while she is destroyed. Vehicle Framework turns every mode but "vanish" and "killed"
+        // into "vanish" before any comp hears of it, so this is the only place that still knows she is being taken apart.
+        VehicleAccess.DestroyingAs[__instance] = mode;
         // Framework 0.155.0: whoever is on its ropes or hoist falls before it is gone.
         if (FlightRegistry.Any && FlightRegistry.InAir(__instance)) CompPhobosFlight.OnDestroying(__instance);
     }
@@ -212,6 +215,7 @@ public static class Patch_VehiclePawn_Destroy_Access
     public static Exception? Finalizer(VehiclePawn __instance, Exception? __exception)
     {
         VehicleAccess.Destroying.Remove(__instance);
+        VehicleAccess.DestroyingAs.Remove(__instance);
         return __exception;
     }
 }
@@ -224,6 +228,18 @@ public static class VehicleAccess
 {
     /// <summary>Vehicles being destroyed now: their people are let out whatever else holds.</summary>
     public static readonly HashSet<VehiclePawn> Destroying = new();
+
+    /// <summary>The mode each of them was asked to be destroyed in (Framework 0.958.3).</summary>
+    internal static readonly Dictionary<VehiclePawn, DestroyMode> DestroyingAs = new();
+
+    /// <summary>
+    /// The mode a vehicle is really being destroyed in, for a comp's PostDestroy or PostDeSpawn (Framework 0.958.3). Vehicle Framework's
+    /// VehiclePawn.Destroy hands on only "vanish" and "killed": taken apart, a vehicle's comps hear "vanish", as for one that was sold or flew
+    /// away. **Ask here before reading the mode**: a comp that set things down "when deconstructed" never did. For a vehicle not being
+    /// destroyed (it only leaves the map) this is the mode heard.
+    /// </summary>
+    public static DestroyMode ModeOf(VehiclePawn? vehicle, DestroyMode heard) =>
+        vehicle != null && DestroyingAs.TryGetValue(vehicle, out DestroyMode asked) ? asked : heard;
 
     /// <summary>The aircraft whose hoist is putting someone aboard now (Framework 0.155.0): its own boarding and loading guards let it.</summary>
     public static VehiclePawn? Lines;

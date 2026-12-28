@@ -398,6 +398,8 @@ public sealed class CompPhobosSetOut : VehicleComp, ISetUpPart, IThingHolder
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
     {
         SetOuts.Unregister(this);
+        // Framework 0.958.3: the mode it is really destroyed in. Taken apart, the mode heard here is "vanish", and what it held was lost.
+        mode = VehicleAccess.ModeOf(Vehicle, mode);
         if (mode is DestroyMode.KillFinalize or DestroyMode.Deconstruct or DestroyMode.FailConstruction or DestroyMode.Cancel)
         {
             // Destroyed while set up: what stands beside it stays as ordinary buildings, and what it held is set down, never lost.

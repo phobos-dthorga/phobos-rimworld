@@ -86,23 +86,30 @@ public sealed partial class CompPhobosStores
     public override void PostDestroy(DestroyMode mode, Map previousMap)
     {
         base.PostDestroy(mode, previousMap);
-        // Only a wreck leaves anything: one that left the map took its load with it.
-        bool wreck = mode == DestroyMode.KillFinalize && previousMap != null;
+        // A wreck leaves what still holds together, and one taken apart everything, whole, as Vehicle Framework sets down her cargo
+        // (Framework 0.958.3: before, taking her apart destroyed all of it, since the mode heard here is "vanish" for that too). Any other way
+        // she ends (sold, flown off by her own faction) takes her load with her.
+        DestroyMode asked = VehicleAccess.ModeOf(Vehicle, mode);
+        bool wreck = asked == DestroyMode.KillFinalize && previousMap != null;
+        bool whole = asked is DestroyMode.Deconstruct or DestroyMode.Refund && previousMap != null;
         int lie = 0;
         for (int i = 0; i < stations.Count; i++)
         {
             ThingOwner<Thing> held = stations[i].Held;
-            for (int h = held.Count - 1; wreck && h >= 0; h--)
+            for (int h = held.Count - 1; (wreck || whole) && h >= 0; h--)
             {
                 Thing thing = held[h];
-                int after = thing.HitPoints - Mathf.CeilToInt(thing.MaxHitPoints * LostInAWreck);
-                if (after <= 0) continue;
-                thing.HitPoints = after;
+                if (wreck)
+                {
+                    int after = thing.HitPoints - Mathf.CeilToInt(thing.MaxHitPoints * LostInAWreck);
+                    if (after <= 0) continue;
+                    thing.HitPoints = after;
+                }
                 if (held.TryDrop(thing, parent.Position, previousMap!, ThingPlaceMode.Near, out _)) lie++;
             }
             held.ClearAndDestroyContents();
         }
-        if (lie > 0 && Seen.Wants("aircraft.stores-in-wreck", parent)) Seen.Note("aircraft.stores-in-wreck", parent, values: new List<KeyValuePair<string, double>> { new("things", lie) });
+        if (lie > 0 && wreck && Seen.Wants("aircraft.stores-in-wreck", parent)) Seen.Note("aircraft.stores-in-wreck", parent, values: new List<KeyValuePair<string, double>> { new("things", lie) });
         Forget();
     }
 

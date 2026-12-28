@@ -260,8 +260,17 @@ public static class HfService
     }
 
     /// <summary>A tile's ground for HF, by its biome; medium dry ground where the tile cannot be read.</summary>
-    public static HfGround GroundAt(PlanetTile tile) =>
-        BiomeGround.TryRead(tile, out TileGround read) && read.Biome != null ? GroundWave.GroundOf(read.Biome.defName) : HfGround.Medium;
+    /// <para>Radio 0.579.1: the biome is read alone and its ground kept. Before, both ends of every HF band of every world link read the tile's whole
+    /// ground, its winter and its typical terrain, for the biome's name, and searched that name again.</para>
+    public static HfGround GroundAt(PlanetTile tile)
+    {
+        if (!tile.Valid || Find.WorldGrid is not { } grid || grid[tile]?.PrimaryBiome is not { } biome) return HfGround.Medium;
+        if (!grounds.TryGetValue(biome, out HfGround ground)) grounds[biome] = ground = GroundWave.GroundOf(biome.defName);
+        return ground;
+    }
+
+    // A biome's ground never changes while the game runs: Defs are fixed after start-up.
+    static readonly System.Collections.Generic.Dictionary<BiomeDef, HfGround> grounds = new();
 
     /// <summary>The least a ground wave can lose over this distance, in dB, or null without the band: over the sea, both aerials upright at the
     /// table's tallest (Radio 0.137.0: what a search asks before it reads any ground).</summary>

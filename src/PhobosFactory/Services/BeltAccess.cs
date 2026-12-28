@@ -143,6 +143,14 @@ public static class BeltAccess
     {
         var map = belt.Map;
         var cell = belt.Position + side.FacingCell;
-        return map != null && cell.InBounds(map) ? cell.GetFirstThing<Building_Storage>(map) : null;
+        if (map == null || !cell.InBounds(map)) return null;
+        // A plain test on each thing there (Factory Additions 0.23.3), as FeedsInputCell does: the game's GetFirstThing<T> goes through a slow
+        // cast, which was nearly all this cost for every belt with nothing behind it.
+        var things = map.thingGrid.ThingsListAtFast(cell);
+        for (int i = 0; i < things.Count; i++)
+        {
+            if (things[i] is Building_Storage storage) return storage;
+        }
+        return null;
     }
 }

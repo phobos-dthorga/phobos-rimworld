@@ -174,7 +174,9 @@ public static class DataLinks
                 if (sending[i].Place.map != map)
                 {
                     if (!asked) (antenna, asked) = (HomeMetres(map), true);
-                    if (antenna is not { } metres) break;
+                    // On to the next (Radio 0.579.1): one that stands on this very map needs no antenna here. A break left it unreached whenever
+                    // a linked vehicle elsewhere came first in the list.
+                    if (antenna is not { } metres) continue;
                     if (!Reaches(sending[i].Place, wide.Figures, new DevicePlace(null, IntVec3.Invalid, map.Tile, metres, false), wide.Figures, rules, out _)) continue;
                 }
                 done.Add(net[i]);

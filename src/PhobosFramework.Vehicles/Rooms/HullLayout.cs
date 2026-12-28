@@ -115,9 +115,16 @@ public static class HullLayout
 public static class HullMaps
 {
     static readonly Dictionary<Map, PhobosHullPlanDef> plans = new();
+    static Game? plansOf;
 
     public static void Note(Map map, PhobosHullPlanDef plan)
     {
+        // Another game's rooms are let go (Framework 0.958.3), as the gases' own list of them is.
+        if (plansOf != Current.Game)
+        {
+            plans.Clear();
+            plansOf = Current.Game;
+        }
         plans[map] = plan;
         Gases.SealedRooms.Note(map);
     }
