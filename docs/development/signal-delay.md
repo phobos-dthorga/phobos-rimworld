@@ -6,7 +6,8 @@ as a hook in Framework 0.687.0 and Radio 0.474.0 (the owner's card, 14 Dec 2026:
 every outcome in play is as before; [below](#what-the-build-found-lt3-to-lt5-14-dec-2026)); LT4 waits for UA17's console; LT6 designed, not built. It designs in full the delay row of
 [autonomous aircraft](autonomous-aircraft.md) (UA24), which the owner chose on 8 Dec 2026, and takes the owner's guidance of
 14 Dec 2026 that it must not hurt play too much. **The owner answered both open questions the same day**: mostly slower, a little less
-accurate; and no setting. LT1 and LT2 have a [hand-off](archive/signal-delay-handoff.md) (14 Dec 2026).
+accurate; and no setting. LT1 and LT2 have a [hand-off](archive/signal-delay-handoff.md) (14 Dec 2026). **LT8, towns on other planets by space
+radio, is the owner's direction of 29 Dec 2026**: written down with its facts, not yet designed ([below](#lt8-towns-on-other-planets-29-dec-2026)).
 
 ## Read this first
 
@@ -37,6 +38,7 @@ accurate; and no setting. LT1 and LT2 have a [hand-off](archive/signal-delay-han
 | 14 Dec 2026, by card | No setting, confirming 8 Dec against the shared rule on risky behaviours | "No setting: physics" |
 | 14 Dec 2026, by card (LT7) | The hand-over stays at 2 s and LT4 is built, though no link in the game reaches it today | "Keep 2 s, build LT4" |
 | 14 Dec 2026, by card (LT7) | The stacking cap stays at the picture's own worst, 50% | "Keep the cap at 50%" |
+| 29 Dec 2026 (LT8) | Factions on other planets are reachable, by space radio, with signal delay; not left out | "Absolutely make them reachable by space radio, with signal delay!" |
 
 The conversation that led here: the owner compared Starlink's round trip of about 25 to 40 ms with older satellite internet, and asked
 whether our mods should have latency, and whether it would hurt play.
@@ -240,6 +242,49 @@ What it found, against the owner's guidance that delay must not hurt play too mu
 - **A frame's wait is lost in the light time**: 8.1 ms even on the coarsest picture, against 0.55 s or more.
 - **Jamming adds no delay**: it moves the link down the bands, and below a picture there is no hands-on aiming for delay to touch.
 
+## LT8: towns on other planets (29 Dec 2026)
+
+**The owner's direction [O]**: factions on other planets are reachable by space radio, with signal delay. The question put was whether to leave them
+out of our mods or make them reachable only by space radio. Nothing here is designed yet: this section keeps the direction and the facts for the session
+that designs it.
+
+**Where such towns come from.** The Workshop mod [Universe: Interplanetary Exploration](https://steamcommunity.com/sharedfiles/filedetails/?id=3858351775)
+by Patrick Schwarzer adds four planets and a moon as layers of the world, with ten factions that live only on the four planets. The owner is subscribed and
+does not run it yet. Read in its version 1.18.4 on 29 Dec 2026, never seen running with our mods.
+
+**The delays its own distances give.** It keeps a fixed orbit radius and angle for each planet, and the planets do not move along them. The radii read as
+astronomical units, with the home world at 1.05; **that unit is our inference, not the mod's word**. The arithmetic is ours:
+
+| From the home world to | Distance | One way | Round trip | Round trip in play, on the colony's clock (normal speed) |
+| --- | --- | --- | --- | --- |
+| The moon (its distance taken as our own Moon's) | 384,400 km | 1.28 s | 2.56 s | about 2 ticks |
+| Esper | 0.74 au | 6.2 min | 12.4 min | 515 ticks, about 9 s |
+| Ignar | 1.26 au | 10.5 min | 21.0 min | 875 ticks, about 15 s |
+| Kryos | 1.66 au | 13.8 min | 27.6 min | 1,150 ticks, about 19 s |
+| Lumis | 2.46 au | 20.4 min | 40.9 min | 1,703 ticks, about 28 s |
+
+**What it changes in this record.** [Where it shows](#where-it-shows) leaves voice calls, mail and trade alone because no link is longer than about a second.
+**Between planets that reason no longer holds**: nobody can talk back and forth over a round trip of 12 to 41 minutes. A call becomes a message sent and an answer
+waited for. Everything on the home world and in its orbit stays as it is.
+
+**Which clock [A, open]**: this record's hands-on curve counts a second as 60 ticks, as a hand on the controls feels it. A message between planets fits the colony's own
+clock better, where an hour is 2,500 ticks: the answer from Lumis comes in about half a minute of play. Counted the first way it would take 41 minutes
+of the player's own time. The lean is the colony's clock.
+
+**What our code does today [found, by reading]**:
+
+- `SpacePath.Pairs` lets two places talk on one layer, or one on the ground and one in orbit. **Two planets are never a pair**, so no radio of ours reaches them.
+- `WorldPlaces.TilesApart` is infinite across layers, so raids, raid reach, war fronts and border tensions leave them out already.
+- `WorldPlaces.OnSurface` means "not in space", so it is true on another planet: `WorldComponent_PhobosSkies.PlaceStations` would put radar stations there.
+- `WorldWarKeeper.DrawBlocs` takes every faction, so one from another planet could join a bloc and never have a front.
+- `JointResearch.BestInWorld` counts every town's technology, whatever its planet.
+- **Not read**: the living economy, client states, treaties, the gazette, power lines' customers and merchants.
+
+**For the design to settle**: what a station needs to be heard that far (dish, power, band, and how slow the data is, from the one link budget); whether a planet
+is below the horizon for part of the day; what may be done over it (mail, trade, joint research, treaties) and what may not; what a mod that gives no distance falls back
+on; and how it is read without tying us to one mod. The designs it meets: [radio from orbit](radio-from-orbit.md) (which pairs may talk), [mail and data from anywhere](remote-mail-and-data.md)
+(the way-finder should carry the delay), and the hands-on hand-over (LT4), which every such link is past.
+
 ## Still open
 
 **For LT3: the delay along the way control really takes** [A, 14 Dec 2026]. LT1 sums only the hops a link sheet holds. LT3 needs the same
@@ -272,6 +317,7 @@ Both questions put on 14 Dec 2026 are answered (above). Left for play: the curve
 
 - **Owner**: delay as physics dictates, with no setting (8 Dec 2026, UA24; confirmed by card, 14 Dec 2026); that it must not hurt play
   too much (14 Dec 2026); mostly slower, a little less accurate (by card, 14 Dec 2026).
+- **Owner, 29 Dec 2026**: factions on other planets reachable by space radio, with signal delay (LT8).
 - **Agent's choices [A]**: the curve and its four figures; hands-on riding the picture link's speed;
   a frame's time only at digital relays; the cap on stacking; the hand-over floor; which uses are left alone; the low grade; the steps.
 
