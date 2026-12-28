@@ -9,6 +9,9 @@
   <PhobosGazette_SectionColony>At home</PhobosGazette_SectionColony>
   <PhobosGazette_SectionRegion>Around the region</PhobosGazette_SectionRegion>
   <PhobosGazette_SectionSky>In the sky</PhobosGazette_SectionSky>
+  <!-- What the editor picked from the towns' notice boards (Radio 0.590.0). -->
+  <PhobosGazette_BoardSection>From the towns' boards</PhobosGazette_BoardSection>
+  <PhobosGazette_Notice>{TOWN}, {AGE}: {WORDS}</PhobosGazette_Notice>
   <PhobosGazette_TownToThe>a town to the {WAY}</PhobosGazette_TownToThe>
   <PhobosGazette_TownFar>a far-off town</PhobosGazette_TownFar>
 

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Notices on the towns' boards, with no code at all (Radio 0.590.0). The first is a small notice: which town has one up, and about what, follows from the town and the day. It claims nothing, so it can never be
+    untrue. The second is put up only while something is so of the town, which D'thorga Radio Framework works out from the world: see the guide for all that can be.
+  -->
+  <Phobos.Radio.BoardNoticeDef>
+    <defName>DthorgaMailExample_NoticePumpkin</defName>
+    <label>about the pumpkin</label>
+    <section>PhobosRadio_SectionSmall</section>
+    <workerClass>Phobos.Radio.Services.BoardSmallNotice</workerClass>
+    <words>DthorgaMailExample_NoticePumpkinWords</words>
+    <topics><li>size</li><li>wheels</li></topics>
+  </Phobos.Radio.BoardNoticeDef>
+
+  <RulePackDef>
+    <defName>DthorgaMailExample_NoticePumpkinWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_notice(topic==size)->Come and see the pumpkin at [town]. Bring a second person, to stand beside it.</li>
+        <li>r_notice(topic==size)->The pumpkin is not for sale. The pumpkin is not to be sat on.</li>
+        <li>r_notice(topic==wheels)->Wanted: two wheels and an axle. Do not ask about the pumpkin.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.BoardNoticeDef>
+    <defName>DthorgaMailExample_NoticeHardTimes</defName>
+    <label>boots for food</label>
+    <section>PhobosRadio_SectionWanted</section>
+    <workerClass>Phobos.Radio.Services.BoardOwnNews</workerClass>     <!-- only where one of the topics is so -->
+    <words>DthorgaMailExample_NoticeHardTimesWords</words>
+    <topics><li>hard</li></topics>                                    <!-- the town has had a bad season -->
+    <keepDays>15</keepDays>                                           <!-- how old it may grow; 10 days if you leave it out -->
+  </Phobos.Radio.BoardNoticeDef>
+
+  <RulePackDef>
+    <defName>DthorgaMailExample_NoticeHardTimesWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_notice->Good boots, worn by one careful owner, for anything that can be boiled.</li>
+        <li>r_notice->We have three pairs of boots here and nothing to eat. It is not hard to see where this is going.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+</Defs>

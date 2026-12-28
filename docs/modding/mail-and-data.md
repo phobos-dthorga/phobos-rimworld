@@ -25,6 +25,7 @@ Each is a constant on its window, in `Phobos.Radio.UI`.
 | What can be sent | `Window_RadioMail.SendList`, `PhobosRadio.Mail.Send` | `Window_RadioMail.KindRow` |
 | What can be asked | `Window_RadioMail.AskList`, `PhobosRadio.Mail.Ask` | `Window_RadioMail.AskRow` |
 | What is asked every few days | `Window_RadioMail.OrdersList`, `PhobosRadio.Mail.Orders` | `MailOrder` |
+| The towns' boards (Radio 0.590.0) | `Window_RadioMail.BoardList`, `PhobosRadio.Mail.Board` | `Window_RadioMail.BoardRow` |
 | Under way | `Window_RadioMail.UnderWayList`, `PhobosRadio.Mail.UnderWay` | `Window_RadioMail.PieceRow` |
 | Who writes | `Window_RadioMail.SendersList`, `PhobosRadio.Mail.Senders` | `Window_RadioMail.SenderRow` |
 | Places that hold mail | `Window_RadioMail.PlacesList`, `PhobosRadio.Mail.Places` | `Window_RadioMail.PlaceRow` |
@@ -498,6 +499,46 @@ public class LostMule : WorldLetterWorker
 - What may come to a home: `ComesHere`.
 - Posting to the inbox in our form: `RadioMail.Letter`, `Picture`, `Book`, `Parcel`, `HomeLetter`.
 - **Our own workers for kinds of mail are not sealed**: yours can begin from one of them and change a part.
+
+## A notice on the towns' boards (Radio 0.590.0)
+
+**It needs no code.** Choose a part of the board, a worker, and what it may be about:
+
+<!-- from examples/DthorgaMailExample/Defs/Notice_NoCode.xml -->
+```xml
+<Phobos.Radio.BoardNoticeDef>
+  <defName>DthorgaMailExample_NoticeHardTimes</defName>
+  <label>boots for food</label>
+  <section>PhobosRadio_SectionWanted</section>
+  <workerClass>Phobos.Radio.Services.BoardOwnNews</workerClass>     <!-- only where one of the topics is so -->
+  <words>DthorgaMailExample_NoticeHardTimesWords</words>
+  <topics><li>hard</li></topics>                                    <!-- the town has had a bad season -->
+  <keepDays>15</keepDays>                                           <!-- how old it may grow; 10 days if you leave it out -->
+</Phobos.Radio.BoardNoticeDef>
+```
+
+| Worker | Who has one up | What its words can use, beside `[town]`, `[faction]` and `[season]` |
+| --- | --- | --- |
+| `BoardOwnNews` | Every town of which one of the `topics` is so | By topic, in the table below |
+| `BoardSmallNotice` | One town in four, eight days at a time. The town and the day choose the topic | Nothing: **it must claim nothing** |
+| `BoardNextTown` | The nearest town with a board, about one that has none here. `events` says of what | `[other]`, `[count]` |
+| `BoardWordOfTown` | A town within 40 tiles of one that did well or badly. A far one still tells last quadrum's news | `[other]` |
+| `BoardCampNear` | A town with armed enemies camped within 15 tiles | `[who]`, `[distance]`, `[way]` |
+
+| Topic of `BoardOwnNews` | It is so when | Its facts |
+| --- | --- | --- |
+| `boom`, `hard` | The town did well, or badly, last quadrum | None |
+| `spare`, `short` | It has goods nobody has a deal for, or lacks some that no deal brings | `[goods]`, `[weight]`; `price` can be asked for: low, usual, high |
+| `goodfields`, `poorfields`, `frost` | Its fields do well or badly; frost took a twentieth or more | `[share]`, for frost |
+| `struck`, `burst`, `besieged` | It was hit from the air; by a nuclear weapon; its supplies are cut | None |
+| `owner` | Others hold it now | `[holder]` |
+| `lost`, `guests`, `away` | It lost people; people of another town live there; people of its own have left | `[count]`; `[other]`, for guests |
+| `robbed` | Loads of its were robbed this quadrum | `[silver]` |
+| `works` | A hall of its opened, grew or closed | `[story]` |
+
+- **A line may use a fact only under a topic that has it.** The game's grammar gives up on any other, and the notice is empty.
+- **A topic of your own is so of no town**, so `BoardOwnNews` never puts it up. Something else that can be so needs a `BoardNoticeWorker` with `Notices(reading)`: return what hangs now, with its day. It is asked once a game hour while the tab is open, and once an issue of the paper. **Read; change nothing.**
+- **A town's everyday letters use the same topics**, through `WorldLetterTrueNews`. A topic there that isn't in the table is small talk.
 
 ## How somebody writes: manners (open to code from Radio 0.227.0)
 

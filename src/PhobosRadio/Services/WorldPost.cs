@@ -372,6 +372,9 @@ public static class WorldPost
 
     const string AsideMark = "besides";
 
+    /// <summary>What a town has written about lately in one kind of letter, as far as it is still remembered (Radio 0.590.0): so that it does not tell the same twice running.</summary>
+    internal static List<string> TopicsFrom(WorldLetterDef def, Settlement town) => affairs.Where(affair => affair.def == def && affair.town == town && affair.letters > 0).Select(static affair => affair.topic).ToList();
+
     public static WorldAffair? WithId(int id) => affairs.Find(affair => affair.id == id);
 
     static PhobosMessage Compose(WorldAffair affair, string subject, string letter)

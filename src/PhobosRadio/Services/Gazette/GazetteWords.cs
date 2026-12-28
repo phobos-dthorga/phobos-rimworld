@@ -45,6 +45,10 @@ public static class GazetteWords
         return way.Length > 0 ? "PhobosGazette_TownToThe".Translate(way.Named("WAY")).Resolve() : "PhobosGazette_TownFar".Translate().Resolve();
     }
 
+    /// <summary>A notice off a town's board as the page prints it: the town, how old it was when the issue came out, and its words.</summary>
+    public static string Notice(GazetteIssue issue, GazetteNotice notice) => "PhobosGazette_Notice".Translate(notice.Town.Named("TOWN"),
+        TownBoards.AgeText(issue.toDay - notice.Day, notice.UpTo).Named("AGE"), notice.Words.Named("WORDS")).Resolve();
+
     static string Silver(double silver) => ((float)Mathf.RoundToInt((float)System.Math.Abs(silver))).ToStringMoney();
 
     /// <summary>One story as a line of the page.</summary>
@@ -95,6 +99,14 @@ public static class GazetteWords
         }).Resolve();
     }
 
+    static void AddBoard(GazetteIssue issue, List<string> lines)
+    {
+        if (issue.board.Count == 0) return;
+        lines.Add("");
+        lines.Add("PhobosGazette_BoardSection".Translate().Resolve());
+        lines.AddRange(issue.board.Select(each => "  " + Notice(issue, each)));
+    }
+
     /// <summary>The whole issue as lines of text, for a printed copy's words: the front page first, then each section's stories.</summary>
     public static List<string> Lines(GazetteIssue issue)
     {
@@ -102,6 +114,7 @@ public static class GazetteWords
         if (issue.Front is not { } front)
         {
             lines.Add("PhobosGazette_QuietWeek".Translate().Resolve());
+            AddBoard(issue, lines);
             return lines;
         }
         lines.Add("PhobosGazette_FrontPage".Translate(Line(front).Named("STORY")).Resolve());
@@ -113,6 +126,7 @@ public static class GazetteWords
             lines.Add(Section(section));
             lines.AddRange(stories.Select(static s => "  " + Line(s)));
         }
+        AddBoard(issue, lines);
         return lines;
     }
 }

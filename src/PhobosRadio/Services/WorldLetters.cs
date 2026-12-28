@@ -109,6 +109,37 @@ public class WorldLetterNews : WorldLetterWorker
     public override void Answered(WorldAffair affair, string answer) => WorldPost.Goodwill(affair.town?.Faction, Def.goodwill);
 }
 
+/// <summary>
+/// Everyday news that is so (Radio 0.590.0, RW30): of what is true of their town now (<see cref="TownTruths"/>), the newest that the Def has lines for and that they have not just written about. With
+/// nothing to tell, small talk: a topic no truth is about, which claims nothing.
+/// </summary>
+public class WorldLetterTrueNews : WorldLetterNews
+{
+    public override bool Begin(WorldAffair affair)
+    {
+        if (!base.Begin(affair)) return false;
+        Settlement town = affair.town!;
+        List<string> told = WorldPost.TopicsFrom(Def, town);
+        List<string> small = Def.topics.Where(static topic => !TownTruths.Topics.Contains(topic)).ToList();
+        TownTruth? news = new TownTruths().Of(town).FirstOrDefault(truth => Def.topics.Contains(truth.Topic) && !told.Contains(truth.Topic));
+        if (news == null && small.Count == 0) return false;
+        affair.topic = news?.Topic ?? small.Where(topic => !told.Contains(topic)).RandomElementWithFallback(small[0]);
+        string? Of(string name) => news?.Say.GetValueOrDefault(name);
+        Say(affair, "count", Of("count"));
+        Say(affair, "other", Of("other"));
+        Say(affair, "silver", Of("silver"));
+        Say(affair, "share", Of("share"));
+        Say(affair, "goods", Of("goods"));
+        Say(affair, "weight", Of("weight"));
+        Say(affair, "holder", Of("holder"));
+        Say(affair, "story", Of("story"));
+        if (Seen.Wants("radio.town-news", null, affair.topic))
+            Seen.Note("radio.town-news", null, town.LabelCap + ": " + affair.topic, affair.topic,
+                new[] { new KeyValuePair<string, double>("true", news != null ? 1 : 0), new KeyValuePair<string, double>("days", news?.Days ?? 0) });
+        return true;
+    }
+}
+
 /// <summary>Thanks for a favour the colony has really done their faction.</summary>
 public class WorldLetterThanks : WorldLetterWorker { }
 

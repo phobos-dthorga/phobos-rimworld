@@ -397,11 +397,11 @@ On the owner's word of 4 Dec 2026: "Go with both Slice 5 and 6, please! ^ ^" [O]
 | A quarrel | Two real towns within 45 tiles of each other, and your word changes what both factions think of you |
 | People you have met, and kin | The same person as in the game, and the same one walks in if they ask to come and you say yes |
 | Not for you | Opened, it holds that town's real prices or one of the game's own quests; or only that somebody misses somebody |
-| **Everyday news** | **Made up** [simplification]: towns have no weddings or harvests of their own in the game. **No longer true of the world** (29 Dec 2026): towns have real harvests, halls, wars and pasts since, and [RW30](research-letters-and-payback.md) would have the news read them (design only) |
+| **Everyday news** | **Since 0.590.0, what is so of that town** ([RW30](research-letters-and-payback.md#rw-s5-the-board-signals-and-society-05900)): its fields, its season, its halls, who was lost, what it is short of. With nothing to tell, small talk that claims nothing. Before, it was made up |
 
 **What differs from the design, or was settled while building [A]:**
 
-- **How often:** a letter from a town, kin or a stray one about every 6 days, and one from a stranger about every 9, taken over a long time, and never two such within a day. Rules Def, `worldTownDays` and `worldStrangerDays`. **Nothing caps the total of unasked mail**; the owner chose one budget for all of it on 29 Dec 2026 ([RW28](research-letters-and-payback.md#the-owners-answers-29-dec-2026); design only).
+- **How often:** a letter from a town, kin or a stray one about every 6 days, and one from a stranger about every 9, taken over a long time, and never two such within a day. Rules Def, `worldTownDays` and `worldStrangerDays`. **Nothing caps the total of unasked mail**; the owner chose one budget for all of it on 29 Dec 2026, [built in 0.582.0](research-letters-and-payback.md#as-built) (RW28).
 - **An answer is mail, and counts when it is there.** It can be lost or called back, and the question then stands again for three days.
 - **Silence costs nothing by itself** but that the same town writes less, until you answer it once.
 - **Whether a stranger is honest is settled when they write, and their letter reads the same either way.** A test holds the words to that. **Since 0.582.0 it is a fact of the town it was handed in at**, no longer a roll [O, card 4 of 29 Dec 2026, [RW35](research-letters-and-payback.md#as-built)]: before, one prince in six, one seller of oil in six, one map in five and two sick children in five were true. A prince asks three times at most, for half as much again each time.

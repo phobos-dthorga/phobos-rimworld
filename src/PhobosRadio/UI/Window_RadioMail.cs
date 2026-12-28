@@ -16,9 +16,10 @@ namespace Phobos.Radio.UI;
 
 /// <summary>
 /// The colony's mail (Radio 0.184.0; docs/development/radio-mail.md, slice 1; before that the mail and data window of Radio 0.144.0): the map across the top, with every piece on
-/// its way, and beneath it one of six panes. <b>Inbox</b>: what has come, as a list and a letter on paper. <b>Under way</b>: what has been sent, what it waits for, and the satellites
+/// its way, and beneath it one of its panes. <b>Inbox</b>: what has come, as a list and a letter on paper. <b>Under way</b>: what has been sent, what it waits for, and the satellites
 /// that carry it. <b>Write</b>: to whom, what, and how urgent. <b>Ask</b> (Radio 0.191.0): what a town can be asked for, once or every few days. <b>Who writes</b>: how each sender's letters make themselves known, and whose are thrown away.
 /// Those of the colony who are away are in a part of their own (Radio 0.189.0, Window_RadioMail.Road.cs).
+/// <b>Board</b> (Radio 0.590.0): what the towns this home's mail reaches have pinned up (Window_RadioMail.Board.cs).
 /// <b>Places and hours</b> (Radio 0.188.0): who holds the colony's mail on its way, and when its stations connect. A home with HF's modem has the radio strip along the bottom (<see cref="MailStrip"/>).
 /// Presentation only: <see cref="PhobosMail"/> keeps the mail, <see cref="SatelliteMail"/> carries it, and a letter's own buttons are its kind's worker's.
 /// <para>Cost: nothing while shut. Open, what it shows is read again every <see cref="ReadTicks"/> ticks or when something has changed (the towns every game hour), the rest is
@@ -26,7 +27,7 @@ namespace Phobos.Radio.UI;
 /// </summary>
 public sealed partial class Window_RadioMail : KitPanel
 {
-    enum Pane { Inbox, UnderWay, Sent, Write, Ask, Senders, Places, Ties }
+    enum Pane { Inbox, UnderWay, Sent, Write, Ask, Board, Senders, Places, Ties }
 
     const int ReadTicks = 60, KindsTicks = 250, TownsTicks = 2500;
     const float TitleHigh = 36f, TabsHigh = 28f, Gap = 8f;
@@ -129,7 +130,7 @@ public sealed partial class Window_RadioMail : KitPanel
 
     void ReadAll()
     {
-        kindsTick = asksTick = townsTick = readTick = -99999;
+        kindsTick = asksTick = townsTick = boardTick = readTick = -99999;
     }
 
     void Read()
@@ -173,6 +174,8 @@ public sealed partial class Window_RadioMail : KitPanel
         ReadPieces();
         ReadInbox();
         if (pane == Pane.Ask) ReadAsks();
+        // Radio 0.590.0 (RW29): the towns' boards, only while their tab is open.
+        if (pane == Pane.Board) ReadBoard();
         if (pane == Pane.Senders) ReadSenders();
         if (pane == Pane.Places) ReadPlaces();
         // Radio 0.274.0 (MA58): who is tied to whom, only while its tab is open.
@@ -269,6 +272,7 @@ public sealed partial class Window_RadioMail : KitPanel
             case Pane.Sent: Sent(body); break;
             case Pane.Write: Write(body); break;
             case Pane.Ask: Ask(body); break;
+            case Pane.Board: Board(body); break;
             case Pane.Senders: Senders(body); break;
             case Pane.Places: Places(body); break;
             case Pane.Ties: Ties(body); break;
@@ -309,6 +313,7 @@ public sealed partial class Window_RadioMail : KitPanel
         Tab(Pane.Sent, "PhobosRadioSent_Tab".Translate().Resolve(), "PhobosRadioSent_TabTip".Translate().Resolve());
         Tab(Pane.Write, "PhobosRadioPost_TabWrite".Translate().Resolve(), "PhobosRadioPost_TabWriteTip".Translate().Resolve());
         Tab(Pane.Ask, "PhobosRadioAsk_Tab".Translate().Resolve(), "PhobosRadioAsk_TabTip".Translate().Resolve());
+        Tab(Pane.Board, "PhobosBoard_Tab".Translate().Resolve(), "PhobosBoard_TabTip".Translate().Resolve());
         Tab(Pane.Senders, "PhobosRadioPost_TabSenders".Translate().Resolve(), "PhobosRadioPost_TabSendersTip".Translate().Resolve());
         Tab(Pane.Places, "PhobosRadioSteps_Tab".Translate().Resolve(), "PhobosRadioSteps_TabTip".Translate().Resolve());
         Tab(Pane.Ties, "PhobosRadioTies_Tab".Translate().Resolve(), "PhobosRadioTies_TabTip".Translate().Resolve());

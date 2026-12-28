@@ -36,6 +36,7 @@
 | **Sent** | What this home sent that is done, and what came of it. **Show the answer** opens the letter that answered it |
 | **Write** | Send from this home |
 | **Ask** | [Ask a town for something](#ask-a-town-for-something) |
+| **Board** | [What the towns have pinned up](#the-towns-boards), to read when you like |
 | **Who writes** | Every sender: how their mail makes itself known, whom you take none from, and how often your own report |
 | **Places and hours** | Who holds your mail on its way, and when your stations connect by HF |
 
@@ -222,7 +223,7 @@ Press **Ask**, pick a town, tick what you want, then **Ask for what is ticked**.
 
 | Who | What they write | What you can do |
 | --- | --- | --- |
-| **A town** | News, thanks, a new leader | Send good wishes: a little goodwill |
+| **A town** | What has really happened there, thanks, a new leader. Sometimes only small talk | Send good wishes: a little goodwill |
 | **A town, after a raid on you** | Are you alive? | Say so: 2 goodwill |
 | **A town** | It needs something, and pays a fifth over its worth | **Load a caravan**, then **Hand over** there: 7 goodwill. A gift by pod counts too, unpaid |
 | **A town** | Come to our feast or fair, 11 to 16 days off | Have a caravan there that day: 8 goodwill and a good mood. **We will come** is a promise in your ledger. **Said yes and nobody came: -3 goodwill**, and a broken promise |
@@ -255,6 +256,25 @@ Press **Ask**, pick a town, tick what you want, then **Ask for what is ticked**.
 - **Keep the letter.** The envelope is with it. It is pinned; thrown away, it is gone.
 
 **Too many strangers?** Block one, or turn **Strangers write to you** off (Calling page, under Mail).
+
+### The towns' boards
+
+**The Board tab shows what the towns your mail reaches have pinned up.** Nothing on it alerts you, and nothing waits for an answer.
+
+| Part | What you find there |
+| --- | --- |
+| **For sale** | What a town has most of that nobody has asked for, and whether its price is low |
+| **Wanted** | What a town is shortest of, and how its season goes |
+| **Lost and found** | Loads robbed on the road, and smaller things |
+| **People** | Who was lost, who has moved in, who has gone |
+| **Warnings** | Towns struck, besieged, frozen or under a new flag, armed camps near a town, and bad news of towns your mail doesn't reach |
+| **News of towns** | Halls opened and closed, fields good and bad, and what neighbours have heard |
+| **Small notices** | Nothing you need do anything about |
+
+- **All but the small ones are true**, and each says how old it is. "In the last 9 days" means some time since the quadrum began.
+- **Word travels 12 tiles a day between towns.** A far one may still tell last quadrum's news, so trust the newer notice.
+- **Write** opens a letter to that town. A notice holds nobody to anything: sell and buy there as you always do.
+- **Your newspaper prints a pick of them**, two to six by the editor's skill, and keeps them as they were.
 
 ## Your own people by mail
 

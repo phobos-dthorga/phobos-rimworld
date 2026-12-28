@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The towns' notice boards (Radio 0.590.0; docs/development/research-letters-and-payback.md, slice rw-s5: RW29 and RW30).
+
+    A BoardSectionDef is a part of the boards; its order is where it stands, on the screen and in the colony's paper. A BoardNoticeDef is a kind of notice: its worker says who has one up and what is
+    so, and its words begin at r_notice. Every notice but the small ones is worked out from the world as it is, and tells how old it is. Nothing is saved and nothing is drawn for. The words, the
+    order and the figures are the agent's [A], for the owner to revise.
+  -->
+
+  <!-- ==== The parts of the board ==== -->
+
+  <Phobos.Radio.BoardSectionDef>
+    <defName>PhobosRadio_SectionSale</defName>
+    <label>for sale</label>
+    <description>What towns have more of than they can use, and no buyer for.</description>
+    <order>10</order>
+    <colour>(0.45, 0.72, 0.45)</colour>
+  </Phobos.Radio.BoardSectionDef>
+
+  <Phobos.Radio.BoardSectionDef>
+    <defName>PhobosRadio_SectionWanted</defName>
+    <label>wanted</label>
+    <description>What towns are short of, and what else they could do with.</description>
+    <order>20</order>
+    <colour>(0.42, 0.63, 0.85)</colour>
+  </Phobos.Radio.BoardSectionDef>
+
+  <Phobos.Radio.BoardSectionDef>
+    <defName>PhobosRadio_SectionLost</defName>
+    <label>lost and found</label>
+    <description>Loads that robbers took on the road, and smaller things.</description>
+    <order>30</order>
+    <colour>(0.80, 0.66, 0.40)</colour>
+  </Phobos.Radio.BoardSectionDef>
+
+  <Phobos.Radio.BoardSectionDef>
+    <defName>PhobosRadio_SectionPeople</defName>
+    <label>people</label>
+    <description>People who have come, gone, or not come back. Nobody counts births and weddings in other towns, so the boards tell of none.</description>
+    <order>40</order>
+    <colour>(0.74, 0.56, 0.80)</colour>
+  </Phobos.Radio.BoardSectionDef>
+
+  <Phobos.Radio.BoardSectionDef>
+    <defName>PhobosRadio_SectionWarnings</defName>
+    <label>warnings</label>
+    <description>What a traveller should know before setting out.</description>
+    <order>50</order>
+    <colour>(0.88, 0.42, 0.36)</colour>
+  </Phobos.Radio.BoardSectionDef>
+
+  <Phobos.Radio.BoardSectionDef>
+    <defName>PhobosRadio_SectionTownNews</defName>
+    <label>news of towns</label>
+    <description>How towns fare, by their own word and by their neighbours'. Word takes days to travel, so two towns can disagree with neither of them lying.</description>
+    <order>60</order>
+    <colour>(0.55, 0.72, 0.74)</colour>
+  </Phobos.Radio.BoardSectionDef>
+
+  <Phobos.Radio.BoardSectionDef>
+    <defName>PhobosRadio_SectionSmall</defName>
+    <label>small notices</label>
+    <description>Nothing that anybody need do anything about.</description>
+    <order>70</order>
+    <colour>(0.60, 0.60, 0.60)</colour>
+  </Phobos.Radio.BoardSectionDef>
+
+  <!-- ==== What is so ==== -->
+
+  <Phobos.Radio.BoardNoticeDef>
+    <defName>PhobosRadio_BoardForSale</defName>
+    <label>goods to spare</label>
+    <section>PhobosRadio_SectionSale</section>
+    <workerClass>Phobos.Radio.Services.BoardOwnNews</workerClass>
+    <words>PhobosRadio_BoardForSaleWords</words>
+    <facts><li>goods</li><li>weight</li><li>price</li></facts>
+    <topics><li>spare</li></topics>
+    <keepDays>15</keepDays>
+  </Phobos.Radio.BoardNoticeDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_BoardForSaleWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_notice->For sale: [goods]. We have about [weight] more a season than we can use, and nobody has asked for it. [asking]</li>
+        <li>r_notice->To whoever is short of [goods]: we are not. About [weight] a season stands here with no buyer. [asking]</li>
+        <li>r_notice->We have [goods], about [weight] a season more than anybody here knows what to do with. [asking]</li>
+        <li>asking(price==low)->It goes for less than it is worth, because it has to go.</li>
+        <li>asking(price==low)->Our storehouse is full and our price is low, and the one follows from the other.</li>
+        <li>asking(price==usual)->Our price is the usual one.</li>
+        <li>asking(price==usual)->We ask what anybody would ask.</li>
+        <li>asking(price==high)->It is not cheap this season, and we know it.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.BoardNoticeDef>
+    <defName>PhobosRadio_BoardWanted</defName>
+    <label>what a town could do with</label>
+    <section>PhobosRadio_SectionWanted</section>
+    <workerClass>Phobos.Radio.Services.BoardOwnNews</workerClass>
+    <words>PhobosRadio_BoardWantedWords</words>
+    <facts><li>goods</li><li>weight</li><li>price</li></facts>
+    <topics><li>short</li><li>hard</li><li>boom</li></topics>
+    <keepDays>15</keepDays>
+  </Phobos.Radio.BoardNoticeDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_BoardWantedWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_notice(topic==short)->Wanted: [goods]. We are about [weight] a season short, and no deal we have makes it up. [paying]</li>
+        <li>r_notice(topic==short)->Does anybody have [goods]? We could use about [weight] more a season than we get. [paying]</li>
+        <li>r_notice(topic==short)->Wanted here: [goods], about [weight] a season. Ask at the gate for anybody at all. [paying]</li>
+        <li>paying(price==high)->We pay over the usual, having no choice.</li>
+        <li>paying(price==high)->Bring some, and you will be liked, and paid more than the usual.</li>
+        <li>paying(price==usual)->We pay the usual price.</li>
+        <li>paying(price==low)->We know what it is worth, and we cannot pay that.</li>
+        <li>r_notice(topic==hard)->It is a lean season here. We would sooner be paid in food, seed or medicine than in silver, and sooner in silver than in promises.</li>
+        <li>r_notice(topic==hard)->Wanted at [town]: patience, from everybody we owe. This has not been our season.</li>
+        <li>r_notice(topic==hard)->Anybody who has thought of selling to us: come later. Anybody who has thought of helping us: come now.</li>
+        <li>r_notice(topic==boom)->We have more work than hands this season, and more orders than hours. Bring what you want sold, and bring it early.</li>
+        <li>r_notice(topic==boom)->Trade is good at [town]. If you have been waiting for the right season to come to us, this is it.</li>
+        <li>r_notice(topic==boom)->Everything is selling here, even the ugly pots.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.BoardNoticeDef>
+    <defName>PhobosRadio_BoardRobbed</defName>
+    <label>a load lost on the road</label>
+    <section>PhobosRadio_SectionLost</section>
+    <workerClass>Phobos.Radio.Services.BoardOwnNews</workerClass>
+    <words>PhobosRadio_BoardRobbedWords</words>
+    <facts><li>silver</li></facts>
+    <topics><li>robbed</li></topics>
+    <keepDays>15</keepDays>
+  </Phobos.Radio.BoardNoticeDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_BoardRobbedWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_notice->Lost on the way, with [silver] worth of goods in it: a load of ours. If you are offered it cheaply, now you know why it is cheap.</li>
+        <li>r_notice->Gone between here and where it was going: goods of ours worth [silver]. Whoever has them, we hope the knots were hard.</li>
+        <li>r_notice->If anybody is selling what they should not have, some of it may be ours: [silver] worth, all told.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.BoardNoticeDef>
+    <defName>PhobosRadio_BoardPeople</defName>
+    <label>people come and gone</label>
+    <section>PhobosRadio_SectionPeople</section>
+    <workerClass>Phobos.Radio.Services.BoardOwnNews</workerClass>
+    <words>PhobosRadio_BoardPeopleWords</words>
+    <facts><li>count</li><li>other</li></facts>
+    <topics><li>lost</li><li>guests</li><li>away</li></topics>
+    <keepDays>15</keepDays>
+  </Phobos.Radio.BoardNoticeDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_BoardPeopleWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_notice(topic==lost)->We have lost people of ours this season, by our count [count]. The names are on the board at the gate, and there is a candle by it.</li>
+        <li>r_notice(topic==lost)->Our dead and missing since the season began: [count]. If you knew any of them, write to us. There is room on the wall.</li>
+        <li>r_notice(topic==guests)->Living here now, from [other]: [count] or so. If you have kin there and hear nothing, ask us before you give up.</li>
+        <li>r_notice(topic==guests)->To anybody looking for people of [other]: some are with us, about [count]. They came with what they could carry.</li>
+        <li>r_notice(topic==away)->Some of ours live elsewhere since times grew hard, about [count]. If they are with you, tell them we have kept their doors oiled.</li>
+        <li>r_notice(topic==away)->About [count] of ours have gone where there was more to eat. We blame nobody. We would like to hear from them.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.BoardNoticeDef>
+    <defName>PhobosRadio_BoardWarning</defName>
+    <label>a town's own warning</label>
+    <section>PhobosRadio_SectionWarnings</section>
+    <workerClass>Phobos.Radio.Services.BoardOwnNews</workerClass>
+    <words>PhobosRadio_BoardWarningWords</words>
+    <facts><li>holder</li><li>share</li></facts>
+    <topics><li>struck</li><li>burst</li><li>owner</li><li>besieged</li><li>frost</li></topics>
+    <keepDays>15</keepDays>
+  </Phobos.Radio.BoardNoticeDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_BoardWarningWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_notice(topic==struck)->We have been struck from the air. If you are on your way to us, look up now and then.</li>
+        <li>r_notice(topic==struck)->Something came down on us from the sky. The well still stands. The house beside it does not.</li>
+        <li>r_notice(topic==burst)->There was a second sun over [town], and then there was not. Do not come here. Do not eat what grew here. Tell others.</li>
+        <li>r_notice(topic==burst)->Keep away from [town] until you hear otherwise from somebody you trust. It was one of those, and the wind is nobody's friend.</li>
+        <li>r_notice(topic==owner)->Be it known: [town] answers to [holder] now. Old passes are no longer good at the gate.</li>
+        <li>r_notice(topic==owner)->There is another flag over [town], that of [holder]. The market is where it was.</li>
+        <li>r_notice(topic==besieged)->No load has reached us in days, and it is not for want of asking. Anybody bound for [town]: wait, or bring friends.</li>
+        <li>r_notice(topic==besieged)->The road to [town] is not safe, and we would not tell you so if we did not need you on it.</li>
+        <li>r_notice(topic==frost)->Frost had [share] of what stood in our fields. If yours are still green, cover them tonight and thank us later.</li>
+        <li>r_notice(topic==frost)->A warning to anybody who planted early: so did we. The frost took [share] of it.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.BoardNoticeDef>
+    <defName>PhobosRadio_BoardNextTown</defName>
+    <label>bad news of another town</label>
+    <section>PhobosRadio_SectionWarnings</section>
+    <workerClass>Phobos.Radio.Services.BoardNextTown</workerClass>
+    <words>PhobosRadio_BoardNextTownWords</words>
+    <facts><li>other</li><li>count</li></facts>
+    <events><li>TownFallen</li><li>TownHit</li><li>Nuclear</li><li>NewOwner</li><li>PeopleLost</li></events>
+  </Phobos.Radio.BoardNoticeDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_BoardNextTownWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_notice(topic==TownFallen)->[other] is gone. Do not go there. There is nothing left to go to.</li>
+        <li>r_notice(topic==TownFallen)->Travellers tell us that [other] is no more. If you had business there, you have none now, and we are sorry.</li>
+        <li>r_notice(topic==TownHit)->We hear that [other] was struck from the air. We saw nothing of it ourselves.</li>
+        <li>r_notice(topic==TownHit)->Word from the direction of [other]: something fell on it out of the sky.</li>
+        <li>r_notice(topic==Nuclear)->The light in the sky was [other]. Shut your windows if the wind is from there, and take the washing in.</li>
+        <li>r_notice(topic==Nuclear)->Nobody is to go to [other]. Anybody who has come from there is to wash first and tell us second.</li>
+        <li>r_notice(topic==NewOwner)->[other] has changed hands. Whoever you knew there, knock before you walk in.</li>
+        <li>r_notice(topic==NewOwner)->We hear there is another flag over [other]. Whose, you had better ask on the way.</li>
+        <li>r_notice(topic==PeopleLost)->We hear that [other] has lost people, [count] at the last count. Nobody there will say where.</li>
+        <li>r_notice(topic==PeopleLost)->At [other] they are short of [count] they had before. We do not say how it came about. You may know.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.BoardNoticeDef>
+    <defName>PhobosRadio_BoardCamp</defName>
+    <label>armed people near a town</label>
+    <section>PhobosRadio_SectionWarnings</section>
+    <workerClass>Phobos.Radio.Services.BoardCampNear</workerClass>
+    <words>PhobosRadio_BoardCampWords</words>
+    <facts><li>who</li><li>distance</li><li>way</li></facts>
+    <keepDays>30</keepDays>
+  </Phobos.Radio.BoardNoticeDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_BoardCampWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_notice->People of [who] sit [distance] to the [way] of us, armed, and in no hurry to leave. Go round.</li>
+        <li>r_notice->There is smoke [distance] to the [way] of [town], and it is [who] who made it. We count our goats twice now.</li>
+        <li>r_notice->If your road passes [distance] to the [way] of here, find another. [who] found that one first.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.BoardNoticeDef>
+    <defName>PhobosRadio_BoardTownNews</defName>
+    <label>a town's own news</label>
+    <section>PhobosRadio_SectionTownNews</section>
+    <workerClass>Phobos.Radio.Services.BoardOwnNews</workerClass>
+    <words>PhobosRadio_BoardTownNewsWords</words>
+    <facts><li>story</li></facts>
+    <topics><li>works</li><li>goodfields</li><li>poorfields</li></topics>
+  </Phobos.Radio.BoardNoticeDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_BoardTownNewsWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_notice(topic==works)->[story] We put this up so that nobody can say they were not told.</li>
+        <li>r_notice(topic==works)->[story]</li>
+        <li>r_notice(topic==goodfields)->Our fields are doing better this [season] than they have any right to. Come and see, and bring a sack.</li>
+        <li>r_notice(topic==goodfields)->Anybody who said nothing would grow at [town]: come and look at this [season].</li>
+        <li>r_notice(topic==poorfields)->Our fields are doing badly this [season]. We are not asking for anything yet.</li>
+        <li>r_notice(topic==poorfields)->A thin [season] in the fields of [town]. We have promised people a harvest, and so did somebody promise us.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.BoardNoticeDef>
+    <defName>PhobosRadio_BoardWordOfTown</defName>
+    <label>word of a neighbour</label>
+    <section>PhobosRadio_SectionTownNews</section>
+    <workerClass>Phobos.Radio.Services.BoardWordOfTown</workerClass>
+    <words>PhobosRadio_BoardWordOfTownWords</words>
+    <facts><li>other</li></facts>
+    <topics><li>boom</li><li>hard</li></topics>
+    <keepDays>30</keepDays>
+  </Phobos.Radio.BoardNoticeDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_BoardWordOfTownWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_notice(topic==boom)->They say trade is good at [other]. They would say so, but they paid our people without counting twice.</li>
+        <li>r_notice(topic==boom)->If you have something to sell, we hear that [other] is buying. Tell them who sent you.</li>
+        <li>r_notice(topic==hard)->We hear that [other] has fallen on hard times. If you pass, do not haggle.</li>
+        <li>r_notice(topic==hard)->Word is that [other] cannot pay this season. We have it from somebody they owe.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ==== Small notices: they claim nothing that the world could show to be untrue ==== -->
+
+  <Phobos.Radio.BoardNoticeDef>
+    <defName>PhobosRadio_BoardLostThings</defName>
+    <label>small things lost and found</label>
+    <section>PhobosRadio_SectionLost</section>
+    <workerClass>Phobos.Radio.Services.BoardSmallNotice</workerClass>
+    <words>PhobosRadio_BoardLostThingsWords</words>
+    <topics><li>glove</li><li>teeth</li><li>key</li><li>umbrella</li></topics>
+  </Phobos.Radio.BoardNoticeDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_BoardLostThingsWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_notice(topic==glove)->Found: one glove, left hand. We will keep it until somebody comes for it or loses the other.</li>
+        <li>r_notice(topic==glove)->Lost: one glove. It is no use to you unless you are missing the same one.</li>
+        <li>r_notice(topic==teeth)->Found by the well: teeth, a full set, not in anybody. Whoever misses them need not explain.</li>
+        <li>r_notice(topic==teeth)->Whoever left their teeth at our table: they are in a cup by the door, and the cup is not to go with them.</li>
+        <li>r_notice(topic==key)->Found: a key. If it is yours, tell us what it opens. If it is not, we would still like to know.</li>
+        <li>r_notice(topic==key)->Lost: a key, by somebody who is writing this outside.</li>
+        <li>r_notice(topic==umbrella)->Would whoever borrowed the good umbrella bring it back. It has rained since. You know that it has.</li>
+        <li>r_notice(topic==umbrella)->Found: half an umbrella. It would keep half of somebody dry.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.BoardNoticeDef>
+    <defName>PhobosRadio_BoardSmall</defName>
+    <label>small notices</label>
+    <section>PhobosRadio_SectionSmall</section>
+    <workerClass>Phobos.Radio.Services.BoardSmallNotice</workerClass>
+    <words>PhobosRadio_BoardSmallWords</words>
+    <topics><li>goat</li><li>chair</li><li>choir</li><li>chess</li><li>song</li><li>cook</li><li>argument</li><li>board</li></topics>
+  </Phobos.Radio.BoardNoticeDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_BoardSmallWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_notice(topic==goat)->A goat, free to anybody who has never met it.</li>
+        <li>r_notice(topic==goat)->The goat is no longer free. The goat is no longer here. Shut your gates.</li>
+        <li>r_notice(topic==chair)->Chairs mended. Tables mended. Not the one by the window, which has been mended enough.</li>
+        <li>r_notice(topic==chair)->We have a chair with three good legs, and would hear from anybody with one.</li>
+        <li>r_notice(topic==choir)->The choir of [town] seeks one more voice, low, and one fewer, high. You know who you are.</li>
+        <li>r_notice(topic==choir)->Singing at [town], on the usual evening. Nobody is made to stay.</li>
+        <li>r_notice(topic==chess)->Somebody at [town] would like to play chess by post. They are not good, but they are patient.</li>
+        <li>r_notice(topic==chess)->We have thirty-one chessmen. If you have one, write to us.</li>
+        <li>r_notice(topic==song)->Does anybody know the end of the song that begins with the river? We have been singing the middle twice.</li>
+        <li>r_notice(topic==song)->Whoever taught our children that song: come and take it back.</li>
+        <li>r_notice(topic==cook)->Lessons in cooking. Given or wanted, by now we would take either.</li>
+        <li>r_notice(topic==cook)->Wanted: whatever our grandmothers put in the dumplings. None of them wrote it down.</li>
+        <li>r_notice(topic==argument)->To settle a matter between two of us: is a soup with nothing in it still a soup? Answers to [town].</li>
+        <li>r_notice(topic==argument)->It was not a wolf. It was never a wolf. This is the last we will say of it.</li>
+        <li>r_notice(topic==board)->Please do not write on the other notices. It was funny. Please do not.</li>
+        <li>r_notice(topic==board)->This space is free. It has been free for some time.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+</Defs>

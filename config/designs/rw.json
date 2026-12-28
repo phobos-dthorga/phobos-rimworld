@@ -140,6 +140,18 @@
    "touches": [
     "record: docs/development/colony-gazette.md",
     "record: docs/development/mail-and-data-connections.md"
+   ],
+   "tests": [
+    "3383",
+    "3384",
+    "3385",
+    "3386"
+   ],
+   "built": [
+    {
+     "mod": "PhobosRadioFramework",
+     "version": "0.590.0"
+    }
    ]
   },
   {

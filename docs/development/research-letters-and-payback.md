@@ -1,9 +1,9 @@
 # Research, letters and payback: more ways to research, papers that mean something, mail that comes to something (29 Dec 2026)
 
-**Status (29 Dec 2026):** slices `rw-s1`, the mail budget, `rw-s2`, the kinds opened, `rw-s3`, papers that keep their promises, and `rw-s4`, long affairs, are built (Signals and Society 0.582.0, 0.583.0, 0.586.0 and 0.588.0: [as built](#as-built)); the rest is designed only. Rows RW1 to RW61; the list is `config/designs/rw.json` (24 slices; it also
+**Status (29 Dec 2026):** slices `rw-s1`, the mail budget, `rw-s2`, the kinds opened, `rw-s3`, papers that keep their promises, `rw-s4`, long affairs, and `rw-s5`, the board, are built (Signals and Society 0.582.0, 0.583.0, 0.586.0, 0.588.0 and 0.590.0: [as built](#as-built)); the rest is designed only. Rows RW1 to RW61; the list is `config/designs/rw.json` (24 slices; it also
 adopts five joint research rows that sat on no list, DL75, DL76, DL78, DL79 and DL86, and MA22 of the mail answers). The owner answered four cards in the session
 and ten more by card the same day ([all fourteen answers](#the-owners-answers-29-dec-2026)). **Slices `rw-s1` to `rw-s6` have
-the owner's go**, in order ("I want you to go through, `rw-s1`, towards, `rw-s6`, sequentially", 29 Dec 2026). One card waits in `config/decisions.json`: `rw-friend-leads` asks about something built and holds nothing.
+the owner's go**, in order ("I want you to go through, `rw-s1`, towards, `rw-s6`, sequentially", 29 Dec 2026). **`rw-s6` is written and waits for the owner's word**: later that day they had every session stop after its slice in hand. One card waits in `config/decisions.json`: `rw-friend-leads` asks about something built and holds nothing.
 
 **Where it came from.** The owner, 29 Dec 2026 [O], with six pictures of the Mail and data window, the Joint research window and two
 open papers: "I want to explore: Different ways of doing research. Research that pays differently to the norm. Varied research papers,
@@ -415,7 +415,7 @@ guard** (card `rw-budget-rule`), a slice that adds a sender of unasked mail come
 | `rw-s2` | **Open the kinds**: paper kinds, payback kinds, the ways of a round and the mail ways' routing become Defs. No new behaviour | RW24, RW37 | **Built** (0.583.0) |
 | `rw-s3` | **Papers that keep their promises**: real figures, the reprint, the last copy, the open question, true acknowledgements | RW19 to RW22, RW27 | **Built** (0.586.0) |
 | `rw-s4` | **Long affairs**: comes due on a fact, the report, and three of them (the sealed envelope, the swindle, the pen friend who rises) | RW39 to RW41, RW43, RW48, RW50 | **Built** (0.588.0) |
-| `rw-s5` | **The board**, as a tab and as a pick in the gazette, and everyday news made true | RW29, RW30 | Nothing |
+| `rw-s5` | **The board**, as a tab and as a pick in the gazette, and everyday news made true | RW29, RW30 | **Built** (0.590.0) |
 | `rw-s6` | **Payback from a town's real state**: a result that is a thing, honours and names, what shows in their trade. `fc-s5` comes after it | RW13, RW14, RW38, DL75 | `rw-s2` |
 | `rw-s7` | New asks | RW1 | `rw-s2` |
 | `rw-s8` | The appointed hour | RW2 | `rw-s6` |
@@ -540,14 +540,32 @@ version to raise.
 - **For a next game**: `LongAffairRule` names no game. It would need its own facts, and somewhere to keep what waits.
 - **Test rows** 3378 to 3382.
 
+### `rw-s5`: the board (Signals and Society 0.590.0)
+
+| Row | As built | Where |
+| --- | --- | --- |
+| RW29, the tab | **Board**, a tab of the Mail and data window: the notices of every town this home's mail reaches, as cards, by part of the board, newest, nearest or town. Read when the tab opens and once a game hour while it stays open. **Nothing is saved, nothing is drawn for, nothing alerts.** Its one button writes to the town | `TownBoards`, `BoardWorkers`, `BoardView`, `Boards.xml` |
+| RW29, the pick | Each issue of the colony's paper prints two to six by the editor's skill: the newest of each part of the board first, then the next newest, the nearer first. What the issue already tells is left out. The issue keeps the words, so a page never changes | `TownBoardRule.Pick`, `GazetteIssue.board` |
+| RW29, what a poster knows | A town tells its own news at once. Of others it hears after a day for each 12 tiles, and a far one goes on telling last quadrum's news of a neighbour until word comes (GZ28): two notices can disagree with neither lying | `TownBoardRule.WordDays`, `Believes` |
+| RW30, everyday news | A town's letter tells something that is so of it: strikes, a new owner, people lost, a siege, frost, its fields, robbers, people come and gone, its season, a hall, goods to spare or short. With nothing to tell it is small talk, which claims nothing. The five lines a town spoke by voice about weddings, births, harvests and storms went the same way | `TownTruths`, `WorldLetterTrueNews` |
+
+- **No births, weddings or deaths by name** [A]. RW29 lists births and deaths; nobody counts births in the world's towns, so none is told, and deaths are the people a town truly lost. The board says so in its "people" tip.
+- **What is so of a town is worked out in one place**, `TownTruths`, for the board and the letters alike, from the living economy, world industry and what the colony's paper has noted. `rw-s6` reads it too.
+- **Small notices are the only ones made up**, and say nothing the world could show to be untrue: a glove, a goat, a chess player. There are two kinds, and one town in four has one of each up at a time [A].
+- **Another town's news is told by the nearest that has a board here**: a hostile one's, a far one's, or one that is no more.
+- **Not built**: our own circulars and classifieds (MD12) and the towns' digest (GZ29) would stand here; a notice answered by a caravan rather than a letter. A town's "For sale" and "Wanted" are what its market really lacks or has too much of,
+  so a trader there already pays or asks accordingly; the notice promises nothing more.
+- **Cost**: nothing while nobody reads. A look is one pass over the world's deals and a few numbers a town, once a game hour while the tab is open; the words are put together only for the cards on the screen. An issue looks once.
+- **For a next game**: `TownBoardRule` names no game. It would need its own truths, and a paper to print them if it has one.
+- **Test rows** 3383 to 3386.
+
 ## Limits and unknowns
 
 - **Nothing here was seen in the game.** Every "built" is the word of the code or of a record, read on 29 Dec 2026.
 - **Every figure is authored** [A]: the cap of 24 affairs, the three papers that make a specialist, and the method sheets' three in a
   room at 2% each (the owner chose the option that carried those figures).
 - **Left for the slices' plans after the nine answers**: how much trust makes a town send its prize question (RW3); what the radio way
-  of the gathering gives beside the journey (RW4); how the gazette chooses its pick of the board, and how an issue keeps it (RW29);
-  and which hard times count for MA22 and how much each thing sent shortens them.
+  of the gathering gives beside the journey (RW4); and which hard times count for MA22 and how much each thing sent shortens them.
 - **Which fields hold real figures** (RW19) is counted now: thirteen of fifteen ([rw-s3](#rw-s3-papers-that-keep-their-promises-signals-and-society-05860)).
 - **RW2 needs the game's conditions to be known in advance** to set an hour; whether each can be is unread.
 - **No history page was opened.** Every [S] line below is a search excerpt. Three parallels have no source at all and are marked

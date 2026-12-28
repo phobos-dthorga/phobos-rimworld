@@ -308,6 +308,7 @@ public static class Gazette
         if (halls > 0 && Seen.Wants("radio.gazette-halls", null))
             Seen.Note("radio.gazette-halls", null, "issue " + issue.number, null, new[] { new KeyValuePair<string, double>("halls", halls) });
         GazetteTowns.Fill(issue);
+        TownBoards.Print(issue, editor.MapHeld);
         GazetteRule.Keep(store.issues, issue, RadioMod.Settings.almanacYears, GenDate.DaysPerYear);
         store.lastNumber = issue.number;
         store.lastTo = to;

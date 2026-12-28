@@ -9,7 +9,7 @@ modders](../../docs/modding/mail-and-data.md) explains every part of it, and its
 - **Needs D'thorga Radio Framework**, loaded before it. That brings D'thorga Framework, Vanilla Expanded Framework and Harmony.
 - **Build the code before you start the game**: in `Source`, run `dotnet build -p:DthorgaMods="<your Mods folder>"`. You need the .NET
   10 SDK. Without the built assembly the game says in red that it cannot find the classes.
-- **Want no code?** Copy `About` with `Defs/Friends_NoCode.xml`, `Defs/Paper_NoCode.xml` or `Defs/LongAffair_NoCode.xml` alone. None needs the rest.
+- **Want no code?** Copy `About` with `Defs/Friends_NoCode.xml`, `Defs/Paper_NoCode.xml`, `Defs/LongAffair_NoCode.xml` or `Defs/Notice_NoCode.xml` alone. None needs the rest.
 - **Rename before you publish**: the `packageId` first, then the `DthorgaMailExample` prefix everywhere, the namespace too. Never change
   either once players have your mod in a save.
 - **Never ship our two DLLs with your mod.** The project file leaves them out already.
@@ -26,6 +26,7 @@ modders](../../docs/modding/mail-and-data.md) explains every part of it, and its
 | `Source/MyMailLists.cs` | **An order and a filter** for the list of towns in the mail window | 15 lines |
 | `Defs/Paper_NoCode.xml` | **A joint research paper of its own**, an outline written early in a project | No |
 | `Defs/LongAffair_NoCode.xml` | **A letter that comes to something a year later**: a bet that the colony won't last, and what became of it | No |
+| `Defs/Notice_NoCode.xml` | **Two notices for the towns' boards**: a small one that claims nothing, and one that hangs only in a town having a bad season | No |
 | `Defs/WorldLetter.xml`, `Source/LostMule.cs` | **A letter towns write of their own accord**, with two answers, goodwill, and a second letter with food in it | 40 lines |
 
 Every figure is an example.
@@ -49,6 +50,7 @@ Every figure is an example.
   comes of the world's letters, now** brings the second one.
 
 - **The bet**: it is among those letters too. Let it come, then use **Mail: what waits comes true now**, and the second one is on its way.
+- **The notices**: the mail window's **Board** tab. The dev action **Mail: log the towns' boards** writes every notice into the log with its Def's name.
 - **The paper**: the dev action **Joint research: make sample papers** puts one of every kind on a few projects where you click, the outline among them.
 
 ## Where next

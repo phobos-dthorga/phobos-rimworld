@@ -248,17 +248,21 @@
 
   <!-- ==== Towns ==== -->
 
+  <!--
+    Everyday news (true since Radio 0.590.0, RW30): the topic is what is so of the town now, the newest first. The last four are small talk, for a town with nothing to tell: they claim nothing that the
+    world could show to be untrue. The weddings, births and deaths it told of before are gone, as towns have none that anybody counts.
+  -->
   <Phobos.Radio.WorldLetterDef>
     <defName>PhobosRadio_TownNewsLetter</defName>
     <label>everyday news</label>
-    <workerClass>Phobos.Radio.Services.WorldLetterNews</workerClass>
+    <workerClass>Phobos.Radio.Services.WorldLetterTrueNews</workerClass>
     <from>Town</from>
     <weight>4</weight>
     <everyDays>5</everyDays>
     <kind>PhobosRadio_TownWrites</kind>
     <words>PhobosRadio_TownNewsWords</words>
-    <facts><li>who</li><li>whom</li></facts>
-    <topics><li>wedding</li><li>birth</li><li>harvest</li><li>roof</li><li>dog</li><li>death</li><li>school</li><li>fair</li></topics>
+    <facts><li>who</li><li>whom</li><li>count</li><li>other</li><li>silver</li><li>share</li><li>goods</li><li>weight</li><li>holder</li><li>story</li></facts>
+    <topics><li>struck</li><li>owner</li><li>lost</li><li>besieged</li><li>frost</li><li>goodfields</li><li>poorfields</li><li>robbed</li><li>guests</li><li>away</li><li>boom</li><li>hard</li><li>works</li><li>spare</li><li>short</li><li>roof</li><li>dog</li><li>school</li><li>fair</li></topics>
     <answerDays>8</answerDays>
     <goodwill>1</goodwill>
   </Phobos.Radio.WorldLetterDef>
@@ -267,33 +271,101 @@
     <defName>PhobosRadio_TownNewsWords</defName>
     <rulePack>
       <rulesStrings>
-        <li>r_subject(topic==wedding)->A wedding at [town]</li>
-        <li>r_subject(topic==birth)->One more of us at [town]</li>
-        <li>r_subject(topic==harvest)->The harvest at [town]</li>
+        <li>r_subject(topic==struck)->It fell on [town]</li>
+        <li>r_subject(topic==owner)->[town] has another flag</li>
+        <li>r_subject(topic==lost)->Sad news from [town]</li>
+        <li>r_subject(topic==besieged)->Nothing gets through to [town]</li>
+        <li>r_subject(topic==frost)->The frost at [town]</li>
+        <li>r_subject(topic==goodfields)->Our fields this [season]</li>
+        <li>r_subject(topic==poorfields)->Our fields this [season]</li>
+        <li>r_subject(topic==robbed)->A load that never came</li>
+        <li>r_subject(topic==guests)->We are more than we were</li>
+        <li>r_subject(topic==away)->We are fewer than we were</li>
+        <li>r_subject(topic==boom)->A good season at [town]</li>
+        <li>r_subject(topic==hard)->A lean season at [town]</li>
+        <li>r_subject(topic==works)->What is new at [town]</li>
+        <li>r_subject(topic==spare)->We have too much of something</li>
+        <li>r_subject(topic==short)->We are short of something</li>
         <li>r_subject(topic==roof)->About our roof</li>
         <li>r_subject(topic==dog)->About the dog</li>
-        <li>r_subject(topic==death)->Sad news from [town]</li>
         <li>r_subject(topic==school)->Our children have a question</li>
         <li>r_subject(topic==fair)->The fair at [town]</li>
         <li>r_letter->[hello]\n\n[news] [more]\n\n[bye]</li>
 
-        <li>news(topic==wedding)->[who] and [whom] were married here two days ago, which surprised nobody but the two of them.</li>
-        <li>news(topic==wedding)->We have had a wedding: [who] and [whom]. It rained on them, and they say that is lucky.</li>
-        <li>more(topic==wedding)->The dancing went on until the floor gave way in one corner, and then it went on around the hole.</li>
-        <li>more(topic==wedding)->There were speeches. There were far too many speeches.</li>
-        <li>more(topic==wedding)->If you know a good carpenter, they need a wider bed.</li>
+        <li>news(topic==struck)->Something has come down on us out of the sky. We heard it before we saw it, and then there was nothing to see but dust.</li>
+        <li>news(topic==struck)->We have been struck from the air. We write so that somebody outside this valley knows it, in case it comes again.</li>
+        <li>more(topic==struck)->[who] says the next house is always the safest. [who] lives in the next house.</li>
+        <li>more(topic==struck)->The mast stands, as you can tell. We are putting the rest up round it.</li>
 
-        <li>news(topic==birth)->[who] has a daughter, and the whole town has an opinion about her name.</li>
-        <li>news(topic==birth)->There is one more of us since this morning. [who] is well, the boy is well, and [whom], who is the father, had to lie down.</li>
-        <li>more(topic==birth)->She has a voice that carries further than our transmitter.</li>
-        <li>more(topic==birth)->We had no bell to ring, so we hit a pan.</li>
-        <li>more(topic==birth)->Nobody here has slept, and nobody minds yet.</li>
+        <li>news(topic==owner)->[town] belongs to [holder] now. It went faster than anybody would have thought, and we are still here.</li>
+        <li>news(topic==owner)->If you see another flag over us, that is [holder]'s. We are the same people under it.</li>
+        <li>more(topic==owner)->[who] has kept the old one, folded, and tells everybody that it is a tablecloth.</li>
+        <li>more(topic==owner)->The new people count everything. [whom] has been counted three times.</li>
 
-        <li>news(topic==harvest)->The harvest is in, and for once the barn is too small instead of too big.</li>
-        <li>news(topic==harvest)->We have brought in what there was this [season]. It is enough, if nobody visits.</li>
-        <li>more(topic==harvest)->[who] grew a gourd the size of a child, and will not let anybody cook it.</li>
-        <li>more(topic==harvest)->Our backs are broken and our cellar is full, which is the right way round.</li>
-        <li>more(topic==harvest)->We thought of you out there, and hope your fields were kind as well.</li>
+        <li>news(topic==lost)->We have lost people since the season began. By our count it is [count], and we have gone over it often enough.</li>
+        <li>news(topic==lost)->There are [count] fewer of us than when the season began. It is a small town, and we knew them all.</li>
+        <li>more(topic==lost)->We wanted somebody outside this valley to know it.</li>
+        <li>more(topic==lost)->It is very quiet by the stove.</li>
+
+        <li>news(topic==besieged)->No load has reached us for days, and there are people on the road who mean it to stay so.</li>
+        <li>news(topic==besieged)->We are shut in. The mail goes out because nobody has found a way to stop a mast from talking.</li>
+        <li>more(topic==besieged)->[who] has begun to count the potatoes aloud, which helps nobody.</li>
+        <li>more(topic==besieged)->We do not ask you for anything. We only like to think that somebody is reading this.</li>
+
+        <li>news(topic==frost)->The frost came in the night and took [share] of what stood in our fields.</li>
+        <li>news(topic==frost)->We lost [share] of the crop to frost. [who] had said it would come, and has not stopped saying so.</li>
+        <li>more(topic==frost)->We have sown again. What else would we do.</li>
+        <li>more(topic==frost)->If you had it too, we are sorry. If you did not, do not write back about it.</li>
+
+        <li>news(topic==goodfields)->Our fields are doing better this [season] than anybody dared to say aloud before now.</li>
+        <li>news(topic==goodfields)->It has been a kind [season] in the fields. We hope that yours were let in on it.</li>
+        <li>more(topic==goodfields)->[who] grew a gourd the size of a child, and will not let anybody cook it.</li>
+        <li>more(topic==goodfields)->Our backs are broken and our cellar is filling, which is the right way round.</li>
+
+        <li>news(topic==poorfields)->The fields are thin this [season]. We walk along them in the evening, and nobody says much.</li>
+        <li>news(topic==poorfields)->It is a poor [season] in the fields. We have had worse, and we remember those by name.</li>
+        <li>more(topic==poorfields)->[who] blames the weather, and [whom] blames [who].</li>
+        <li>more(topic==poorfields)->We will manage. We say that every time, and so far it has been true.</li>
+
+        <li>news(topic==robbed)->We had goods on the road worth [silver], and somebody else has them now.</li>
+        <li>news(topic==robbed)->A load of ours never came to where it was going: [silver] worth. Those who drove it walked home.</li>
+        <li>more(topic==robbed)->If anybody offers you something cheap that smells of our cellar, you know why.</li>
+        <li>more(topic==robbed)->[who] says we should have sent more people. [whom] was one of the people.</li>
+
+        <li>news(topic==guests)->There are people from [other] living with us now, about [count]. They came with what they could carry.</li>
+        <li>news(topic==guests)->We have taken in people from [other], [count] or so. The tables were too long for us anyway.</li>
+        <li>more(topic==guests)->They cook with twice as much garlic as we do, and we are all the better for it.</li>
+        <li>more(topic==guests)->[who] has learned to say good morning the way they do, and says it at all hours.</li>
+
+        <li>news(topic==away)->About [count] of ours have left since times grew hard. They went where there was more to eat, and we would have done the same.</li>
+        <li>news(topic==away)->There are doors here that nobody opens in the morning. About [count] of us live elsewhere now.</li>
+        <li>more(topic==away)->[who] sweeps their steps all the same.</li>
+        <li>more(topic==away)->If any of them comes by you, tell them that the key is where it was.</li>
+
+        <li>news(topic==boom)->It is a good season for us. Everything we make is sold before it is finished.</li>
+        <li>news(topic==boom)->We are doing well, and we say so quietly, in case somebody hears.</li>
+        <li>more(topic==boom)->[who] has bought a hat, and [whom] a bigger one.</li>
+        <li>more(topic==boom)->If you have anything to sell, this is the season for it.</li>
+
+        <li>news(topic==hard)->It is a lean season here. Nobody goes hungry to bed, but nobody asks what is for supper either.</li>
+        <li>news(topic==hard)->Times are hard at [town]. We write about it because it is that or talk about it.</li>
+        <li>more(topic==hard)->[who] has mended the same coat four times, and says that it is four coats now.</li>
+        <li>more(topic==hard)->It will turn. It always has, though never when we were told it would.</li>
+
+        <li>news(topic==works)->You will have heard it from others, but you should hear it from us. [story]</li>
+        <li>news(topic==works)->[story] There is talk of nothing else at our tables.</li>
+        <li>more(topic==works)->[who] thinks it a mistake, and has thought so of everything since the well.</li>
+        <li>more(topic==works)->[whom] made a speech about it. It was longer than the thing itself took.</li>
+
+        <li>news(topic==spare)->We have more [goods] here than we can use, about [weight] a season, and nobody has asked for it.</li>
+        <li>news(topic==spare)->Our storehouse is full of [goods]. Some [weight] a season has nowhere to go.</li>
+        <li>more(topic==spare)->[who] sleeps in there now, as there is no room left in the house.</li>
+        <li>more(topic==spare)->We do not say that you should buy it. We only say that it is here.</li>
+
+        <li>news(topic==short)->We are short of [goods], about [weight] a season, and nobody near us has any to spare.</li>
+        <li>news(topic==short)->You do not know what you use [goods] for until you have none. We know it now.</li>
+        <li>more(topic==short)->[who] has gone round every cellar in town, and come back with a cat.</li>
+        <li>more(topic==short)->If you ever have more than you need, think of us before you think of others.</li>
 
         <li>news(topic==roof)->The roof of our meeting hall has come down. Nobody was under it, because nobody ever comes to meetings.</li>
         <li>news(topic==roof)->We have put a new roof on the hall. It leaks in different places now.</li>
@@ -306,12 +378,6 @@
         <li>more(topic==dog)->It sleeps on [who]'s bed. [who] sleeps on the floor.</li>
         <li>more(topic==dog)->It has bitten [whom] twice, and the town is divided about whether that counts against it.</li>
         <li>more(topic==dog)->If it was yours, we are sorry, and you cannot have it back.</li>
-
-        <li>news(topic==death)->Old [who] died in the night, in bed, with the window open, as [whom] says it was always meant to be.</li>
-        <li>news(topic==death)->We have buried [who]. Everybody here under thirty learned to read from that voice.</li>
-        <li>more(topic==death)->We wanted somebody outside this valley to know the name.</li>
-        <li>more(topic==death)->The stories are longer already than they were when they happened.</li>
-        <li>more(topic==death)->It is very quiet by the stove.</li>
 
         <li>news(topic==school)->Our children are learning about other places, and [who] told them to ask somebody who lives in one.</li>
         <li>news(topic==school)->The little ones here have written down what they want to know about [home]. We have left out most of it.</li>

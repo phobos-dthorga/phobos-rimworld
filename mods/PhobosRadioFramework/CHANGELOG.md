@@ -5,6 +5,34 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.590.0] - 2026-12-29 - Draft
+
+The towns' notice boards, and everyday news that is true (docs/development/research-letters-and-payback.md, slice rw-s5, rows RW29 and RW30), on the owner's go of 29 Dec 2026 and their answer to card rw-board,
+"Both": a tab, and a pick in the gazette. Agent-authored, for the owner's review: every word of the notices and letters; the seven parts of the board; that no births or weddings are told, since nobody counts
+them; word travelling 12 tiles a day; camps within 15 tiles; how long a notice hangs (10, 15 or 30 days); two to six notices an issue. No setting is added, removed or given a new default.
+
+### Added
+
+- **The mail window has a Board tab**: what the towns your mail reaches have pinned up. Goods for sale and wanted, loads robbed, people come and gone, warnings, news of towns, and small notices about
+  goats. All but the small ones are true, and each says how old it is. It never alerts you. **Write** opens a letter to that town.
+- **Your newspaper prints a pick of the towns' boards**, two to six notices by the editor's skill.
+
+### Changed
+
+- **A town's everyday letter tells what has really happened there**: a strike, a siege, frost, its harvest, people lost or taken in, a hall opened, goods it has too much of. Before, it made up weddings and
+  harvests. With nothing to tell, it is small talk.
+- **Towns no longer speak by radio of births, weddings, harvests or storms that never were.**
+
+### Save compatibility
+
+- Safe to update mid-game. Issues of your newspaper printed before have no notices in them. Going back to an older version leaves the notices out of the page, and nothing else.
+
+### For modders
+
+- **A notice can be added with no code**: a BoardNoticeDef with a shipped worker and your own words. The mail example mod has two. A BoardSectionDef is a part of the board, with its order and colour.
+- A BoardNoticeWorker of your own returns the notices that hang now. TownTruths says what is so of a town, for the boards and for letters: WorldLetterTrueNews is the worker that writes from it.
+- The list is Window_RadioMail.BoardList, with rows of Window_RadioMail.BoardRow. An issue of the paper has them in GazetteIssue.board.
+
 ## [0.589.0] - 2026-12-29 - Draft
 
 A boat under in another side's water, for trust and for the news (docs/development/strategic-submarine-world.md): slice sub-wm-s4, rows WM23 to WM25, on the owner's go of 16 Dec 2026. Needs D'thorga

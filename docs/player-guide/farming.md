@@ -178,7 +178,8 @@ what a full cover adds there.
    (after Electricity), faster.
 3. **Type the issue.** Add **Type an issue with carbons** (one newsprint and one carbon paper: **five copies**) or **Type an issue** (one
    newsprint: one copy). The editor's **Intellectual** skill decides how many stories fit: three for a novice, up to thirteen for a
-   master. It carries the colony's news, the region's from towns your radio hears, and the sky's. The first issue asks you to **name
+   master. It carries the colony's news, the region's from towns your radio hears, the sky's, and a few notices off
+   [the towns' boards](radio-mail.md#the-towns-boards). The first issue asks you to **name
    the paper**.
 4. **Read it.** Colonists read copies for recreation: fresh news is a real pleasure **once**; news they have read, or an old copy, gives
    little. Someone on the front page for a deed, a big kill or a wedding is pleased once it is read, and so are their friends. Select a

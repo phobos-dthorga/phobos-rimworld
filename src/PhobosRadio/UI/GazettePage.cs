@@ -60,6 +60,7 @@ public static class GazettePage
                     y += 6f;
                 }
             }
+            y = DrawBoard(issue, width, y);
             y = DrawWants(issue, width, y);
             DrawOutput(new Rect(0f, view.height - Graph, width, Graph));
         }
@@ -69,6 +70,7 @@ public static class GazettePage
     static float Height(GazetteIssue issue, string paper, float width)
     {
         float h = 64f + Graph + 10f;
+        if (issue.board.Count > 0) h += Line + 10f + issue.board.Sum(each => NoticeHigh(issue, each, width) + 2f);
         if (issue.Front is not { } front) return h + Line;
         using (new TextBlock(GameFont.Medium)) h += Mathf.Max(Portrait, Text.CalcHeight(GazetteWords.Line(front), width - Portrait - 10f)) + 12f;
         foreach (GazetteStory story in issue.stories.Skip(1)) h += Mathf.Max(Line, Text.CalcHeight(GazetteWords.Line(story), width)) + 2f;
@@ -106,6 +108,26 @@ public static class GazettePage
         return y + height + 2f;
     }
 
+    static float NoticeHigh(GazetteIssue issue, GazetteNotice notice, float width) => Mathf.Max(Line, Text.CalcHeight(GazetteWords.Notice(issue, notice), width));
+
+    /// <summary>What the editor picked from the towns' notice boards (Radio 0.590.0), each line taking you to its town.</summary>
+    public static float DrawBoard(GazetteIssue issue, float width, float y)
+    {
+        if (issue.board.Count == 0) return y;
+        using (new TextBlock(GameFont.Small, TextAnchor.LowerLeft)) Widgets.Label(new Rect(0f, y, width, Line), "PhobosGazette_BoardSection".Translate().Colorize(Ink));
+        y += Line;
+        Widgets.DrawBoxSolid(new Rect(0f, y, width, 1f), Rule);
+        y += 4f;
+        foreach (GazetteNotice each in issue.board)
+        {
+            var rect = new Rect(0f, y, width, NoticeHigh(issue, each, width));
+            Widgets.Label(rect, GazetteWords.Notice(issue, each));
+            Clickable(rect, TownOf(each.Key));
+            y = rect.yMax + 2f;
+        }
+        return y + 6f;
+    }
+
     /// <summary>The colony's needs and its goods for sale (GZ11), under one heading, when the issue printed them (from Radio 0.407.0).</summary>
     static float DrawWants(GazetteIssue issue, float width, float y)
     {
@@ -122,9 +144,10 @@ public static class GazettePage
     }
 
     /// <summary>A line that takes you to whom or where it tells of, when they can still be found.</summary>
-    static void Clickable(Rect rect, GazetteStory story)
+    static void Clickable(Rect rect, GazetteStory story) => Clickable(rect, TargetOf(story));
+
+    static void Clickable(Rect rect, GlobalTargetInfo target)
     {
-        GlobalTargetInfo target = TargetOf(story);
         if (!target.IsValid) return;
         if (Mouse.IsOver(rect)) Widgets.DrawHighlight(rect);
         TooltipHandler.TipRegion(rect, "PhobosGazette_LineTip".Translate());
@@ -134,11 +157,11 @@ public static class GazettePage
     static GlobalTargetInfo TargetOf(GazetteStory story)
     {
         if (Gazette.PawnOf(story.Key) is { } pawn) return pawn;
-        if (story.Heard && story.Key.Length > 1 && story.Key[0] == 't' && int.TryParse(story.Key.Substring(1), out int id)
-            && Find.WorldObjects.Settlements.FirstOrDefault(s => s.ID == id) is { } town)
-            return town;
-        return GlobalTargetInfo.Invalid;
+        return story.Heard ? TownOf(story.Key) : GlobalTargetInfo.Invalid;
     }
+
+    static GlobalTargetInfo TownOf(string key) => key.Length > 1 && key[0] == 't' && int.TryParse(key.Substring(1), out int id)
+        && Find.WorldObjects.Settlements.FirstOrDefault(s => s.ID == id) is { } town ? town : GlobalTargetInfo.Invalid;
 
     /// <summary>The region's output over the quadrums kept (HV's sparkline), when the living economy has measured two or more.</summary>
     static void DrawOutput(Rect rect)

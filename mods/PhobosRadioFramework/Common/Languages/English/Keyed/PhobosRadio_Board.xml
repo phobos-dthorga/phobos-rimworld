@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The towns' notice boards (Radio 0.590.0; docs/development/research-letters-and-payback.md, slice rw-s5). Agent-authored, for the owner's review. -->
+  <PhobosBoard_Tab>Board</PhobosBoard_Tab>
+  <PhobosBoard_TabTip>What the towns your mail reaches have pinned up: what they sell and want, who came and went, and what a traveller should know.\n\nIt is there to be read when you like. Nothing on it waits for an answer.</PhobosBoard_TabTip>
+  <PhobosBoard_About>Notices from the boards of the towns your mail reaches. Each tells what its town knows, and how old that is: a far town hears of things later, so two of them may disagree.</PhobosBoard_About>
+  <PhobosBoard_Empty>No town your mail reaches has anything pinned up at the moment.</PhobosBoard_Empty>
+  <PhobosBoard_NoTowns>Your mail reaches no town now, so there is no board to read. A mail satellite, HF radio, data radio or a line to a town would change that.</PhobosBoard_NoTowns>
+  <PhobosBoard_GroupSection>Which part of the board</PhobosBoard_GroupSection>
+  <PhobosBoard_Poster>{TOWN}, {FACTION}</PhobosBoard_Poster>
+  <PhobosBoard_Write>Write</PhobosBoard_Write>
+  <PhobosBoard_WriteTip>Write to this town. A notice holds nobody to anything: what comes of it, comes by letter.</PhobosBoard_WriteTip>
+  <PhobosBoard_TownGone>a town that is no more</PhobosBoard_TownGone>
+
+  <!-- The orders the list can stand in. -->
+  <PhobosRadioList_BySection>As the board stands</PhobosRadioList_BySection>
+  <PhobosRadioList_ByNewest>Newest</PhobosRadioList_ByNewest>
+
+  <!-- How old a notice is. -->
+  <PhobosBoard_Today>today</PhobosBoard_Today>
+  <PhobosBoard_Yesterday>yesterday</PhobosBoard_Yesterday>
+  <PhobosBoard_DaysAgo>{DAYS} days ago</PhobosBoard_DaysAgo>
+  <PhobosBoard_InTheLast>in the last {DAYS} days</PhobosBoard_InTheLast>
+</LanguageData>

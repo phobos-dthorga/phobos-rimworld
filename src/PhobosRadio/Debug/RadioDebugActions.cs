@@ -139,6 +139,10 @@ public static class RadioDebugActions
     [DebugAction(Category, "Mail: log the world's letters", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void WorldWords() => Log.Message(Find.AnyPlayerHomeMap is { } home ? "[PhobosRadio] What the world might write:\n" + WorldPost.Samples(home) : "[PhobosRadio] No home to write to.");
 
+    /// <summary>Radio 0.590.0: every notice on the boards of the towns this home's mail reaches, in words, with what each tells of.</summary>
+    [DebugAction(Category, "Mail: log the towns' boards", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void LogBoards() => Log.Message(Find.AnyPlayerHomeMap is { } home ? "[PhobosRadio] Boards read at " + home.Parent.Label + ": " + TownBoards.All(home) : "[PhobosRadio] No home to read them at.");
+
     /// <summary>Radio 0.197.0: a false letter comes now, whatever the setting says; only with an enemy on the world and another town that passes mail.</summary>
     [DebugAction(Category, "Mail: a false letter", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void FalseLetter() => Log.Message(Find.AnyPlayerHomeMap is { } home ? "[PhobosRadio] Come, and false if it can be: " + WorldLetterMeeting.FalseNow(home) : "[PhobosRadio] No home to write to.");

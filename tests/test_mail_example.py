@@ -10,7 +10,7 @@ import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from tests import test_pen_letters as pen, test_world_letters as world
+from tests import test_pen_letters as pen, test_town_boards as boards, test_world_letters as world
 from tests.test_joint_letters import PAPER_ONLY_IF, PAPERS_CODE, SYMBOL, Grammar, told
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,7 +21,7 @@ DEFS = {path.name: ET.parse(path).getroot() for path in sorted((EXAMPLE / 'Defs'
 SOURCE = {path.name: path.read_text(encoding='utf-8') for path in sorted((EXAMPLE / 'Source').glob('*.cs'))}
 MARK = re.compile(r'<!-- from (examples/\S+) -->\n+```(?:xml|csharp)\n(.*?)\n```', re.S)
 # Elements whose text is the name of a Def.
-NAMES = ('words', 'mail', 'letterThought', 'opinionThought', 'lostThought', 'folder', 'kind')
+NAMES = ('words', 'section', 'mail', 'letterThought', 'opinionThought', 'lostThought', 'folder', 'kind')
 
 
 def lines(text):
@@ -120,6 +120,17 @@ class TheWords(Grammar):
         common = world.packs(world.read())[1][world.COMMON]
         for part, friend in itertools.product(parts, ('true', 'false')):
             self.check_resolves('the bet', part, rules + common, world.FACTS, dict(topic='', outcome='', friend=friend, helped='false'))
+
+    def test_the_notices_can_be_put_together(self):
+        root, true = DEFS['Notice_NoCode.xml'], boards.truths()
+        packs = {pack.findtext('defName'): own_lines(pack) for pack in root.iter('RulePackDef')}
+        notices = list(root.iter('Phobos.Radio.BoardNoticeDef'))
+        self.assertEqual(len(notices), 2)
+        for notice in notices:
+            own = notice.findtext('workerClass').endswith('.BoardOwnNews')
+            for topic in (each.text for each in notice.findall('topics/li')):
+                self.assertEqual(own, topic in true, topic)
+                self.check_resolves(notice.findtext('defName'), 'r_notice', packs[notice.findtext('words')], boards.FACTS | true.get(topic, set()), dict(topic=topic))
 
     def test_the_lost_mules_letters_can_be_put_together(self):
         root, code = DEFS['WorldLetter.xml'], SOURCE['LostMule.cs']

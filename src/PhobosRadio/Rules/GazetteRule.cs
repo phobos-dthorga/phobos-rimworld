@@ -83,6 +83,18 @@ public sealed record GazetteStory(GazetteKind Kind, int Day, string Subject, str
 }
 
 /// <summary>
+/// One notice off a town's board, as an issue printed it (Radio 0.590.0; the board's RW29): its section and its town by their keys, the town's name as it was, the day it tells of (with
+/// <paramref name="UpTo"/>, the earliest it can have been), and its words. The words are kept, so a page never changes once it is printed.
+/// </summary>
+public sealed record GazetteNotice(string Section, string Key, string Town, int Day, bool UpTo, string Words)
+{
+    public string ToField() => string.Join(";", GazetteRule.Clean(Section), GazetteRule.Clean(Key), GazetteRule.Clean(Town), Day.ToString(CultureInfo.InvariantCulture), UpTo ? "1" : "0",
+        GazetteRule.Clean(Words));
+
+    public static GazetteNotice? FromField(string? field) => field?.Split(';') is { Length: 6 } p && p[5].Length > 0 ? new GazetteNotice(p[0], p[1], p[2], GazetteRule.I(p[3]), p[4] == "1", p[5]) : null;
+}
+
+/// <summary>
 /// One issue of the colony's paper (GZ1, GZ3, GZ6): its number, the days it covers (from, inclusive, to, exclusive), who wrote it and their skill, and its
 /// stories in print order, the front page first. Saved as one readable line, as the almanac's years are.
 /// </summary>
@@ -95,6 +107,8 @@ public sealed class GazetteIssue
     public readonly List<string> wanted = new();
     /// <summary>What the colony has plenty of, for sale (GZ11): up to three goods by their key.</summary>
     public readonly List<string> plenty = new();
+    /// <summary>What the editor picked from the towns' notice boards (Radio 0.590.0), in print order. Empty in an older issue, and in one from a home no board reaches.</summary>
+    public readonly List<GazetteNotice> board = new();
 
     /// <summary>The front-page story: the largest of the issue (GZ3), or none in a quiet week.</summary>
     public GazetteStory? Front => stories.Count > 0 ? stories[0] : null;
@@ -106,6 +120,7 @@ public sealed class GazetteIssue
             .Append(toDay.ToString(CultureInfo.InvariantCulture)).Append('|').Append(skill.ToString(CultureInfo.InvariantCulture)).Append('|').Append(GazetteRule.Clean(editor))
             .Append('|').Append(string.Join("^", stories.Select(static s => s.ToField())))
             .Append('|').Append(string.Join(",", wanted.Select(GazetteRule.Clean))).Append('|').Append(string.Join(",", plenty.Select(GazetteRule.Clean)));
+        if (board.Count > 0) line.Append('|').Append(string.Join("^", board.Select(static each => each.ToField())));
         return line.ToString();
     }
 
@@ -120,6 +135,10 @@ public sealed class GazetteIssue
         // Radio 0.407.0 (GZ11): the needs and the goods for sale, two fields an older issue does not have.
         if (f.Length > 6) issue.wanted.AddRange(f[6].Split(',').Where(static s => s.Length > 0));
         if (f.Length > 7) issue.plenty.AddRange(f[7].Split(',').Where(static s => s.Length > 0));
+        // Radio 0.590.0: the towns' notices, which an older issue does not have.
+        if (f.Length > 8)
+            foreach (string each in f[8].Split('^'))
+                if (GazetteNotice.FromField(each) is { } notice) issue.board.Add(notice);
         return issue;
     }
 }
