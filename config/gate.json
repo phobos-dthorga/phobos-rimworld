@@ -56,6 +56,7 @@
         {"name": "declared effects", "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "effects", "check", "--root", "../../.."]},
         {"name": "trade stock", "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "trade-stock", "check", "--root", "../../.."]},
         {"name": "code guards", "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "code", "guards", "--root", "../../.."]},
+        {"name": "framework homes", "run": ["{python}", "scripts/framework-homes.py", "check"], "atCommit": true},
         {"name": "words", "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "words", "check", "--root", "../../.."]},
         {"name": "in-game guide", "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "guide", "check", "--root", "../../.."]},
         {"name": "products", "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "products", "check", "--root", "../../.."]},

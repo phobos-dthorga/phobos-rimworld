@@ -1,0 +1,392 @@
+"""Who uses what of D'thorga Framework's core, where each folder of it belongs, and whether new code went to the right mod.
+
+The owner, 28 Dec 2026: "The Framework mod has become the dumping ground for all new code in general and we need to change
+that." The core (src/PhobosFramework) is loaded for every player of every mod of ours, so it holds only what two of our mods
+or more use; a mod's own code lives in that mod (src/AGENTS.md, "A mod's own code lives in that mod";
+docs/development/framework-homes.md). This tool answers the questions that rule asks, from the code itself:
+
+    python scripts/framework-homes.py list                 each folder: its home, its size, and which mods use it
+    python scripts/framework-homes.py folder WorldMap      one folder, file by file: who uses each
+    python scripts/framework-homes.py rules                the core's game-free rules, sorted by who uses them
+    python scripts/framework-homes.py check                the gate's check (config/gate.json, "framework homes")
+    python scripts/framework-homes.py check --write        take files that have left the core out of the table's baseline
+
+What the check refuses:
+- a folder of the core with no row in config/framework-homes.json (give it a home and say why);
+- a file new to the core that one mod alone uses, or that sits in a folder whose home is another mod: it goes in that mod;
+- a file new to the core that every player would pay for (a game, world or map component, a start-up class, a Harmony
+  patch) with no reason given under "shared";
+- a baseline entry whose file has gone (run it with --write).
+
+"Uses" is read from the source: a type of the core counts as used by a file when its name is a word there and the file can see
+its namespace (a using, a full name, or a namespace it sits inside), and by a mod's XML when the XML names it in full. It is
+approximate in one known way: two types of one name in one namespace are not told apart. It reads through phobos-modkit's
+tree, so the commit guard can ask it about what is staged ("atCommit").
+
+What a next game would need: the reading is of C# and RimWorld's XML; the table and the rule are game-free. A game with one
+shared library (Project Zomboid's PhobosLib) would give its own reader of "who uses this file".
+"""
+import argparse
+from collections import defaultdict
+import json
+from pathlib import Path
+import re
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _modkit  # noqa: E402  (the shared tools' import path)
+
+_modkit.ensure()
+from phobos_modkit.gate import tree  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+TABLE = "config/framework-homes.json"
+CORE = "core"
+
+DECLARED = re.compile(r"\b(?:class|struct|interface|enum|record)\s+([A-Z][A-Za-z0-9_]*)")
+NAMESPACE = re.compile(r"^\s*namespace\s+([A-Za-z0-9_.]+)", re.M)
+USING = re.compile(r"^\s*(?:global\s+)?using\s+(?:static\s+)?([A-Za-z0-9_.]+)\s*;", re.M)
+PROJECT_USING = re.compile(r"<Using\s+Include=\"([A-Za-z0-9_.]+)\"")
+WORD = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+COMMENT = re.compile(r"//[^\n]*|/\*.*?\*/", re.S)
+FULL_NAME = re.compile(r"Phobos(?:\.[A-Za-z0-9_]+)+")
+# What every player pays for once the assembly is loaded: the game makes one of each component for every game, world or map,
+# runs every start-up class, and a Harmony patch changes the game's own method.
+ALWAYS_RUNS = re.compile(r":\s*(?:GameComponent|WorldComponent|MapComponent)\b|\[StaticConstructorOnStartup\]|\[HarmonyPatch\b")
+
+
+class TableError(RuntimeError):
+    pass
+
+
+def load_table(files):
+    if not files.is_file(TABLE):
+        raise TableError(f"{TABLE} is missing")
+    return json.loads(files.read_text(TABLE))
+
+
+def family_of(project, table):
+    """The mod a project of src/ belongs to, by the table's 'families' (first match wins); its own name otherwise."""
+    for family, prefixes in table["families"].items():
+        if any(project == p or project.startswith(p + ".") for p in prefixes):
+            return family
+    return project
+
+
+def strip(text):
+    return COMMENT.sub("", text)
+
+
+class Reading:
+    """Everything read once: what the core declares, and who uses each of its files."""
+
+    def __init__(self, files, table):
+        self.table = table
+        self.core = table["core"].rstrip("/") + "/"
+        self.declared = defaultdict(set)   # (namespace, type) -> core files (relative to the core)
+        self.by_name = defaultdict(set)    # type -> namespaces
+        self.lines = {}                    # core file -> lines
+        self.always = set()                # core files with something every player pays for
+        self.users = defaultdict(lambda: defaultdict(int))        # core file -> family -> files using it
+        self.core_users = defaultdict(lambda: defaultdict(int))   # core file -> core folder using it -> files
+        self._read(files)
+
+    @staticmethod
+    def folder(rel):
+        return rel.split("/")[0] if "/" in rel else "(root)"
+
+    def _uses(self, text, extra_usings=()):
+        code = strip(text)
+        visible = set(USING.findall(code)) | set(extra_usings)
+        match = NAMESPACE.search(code)
+        if match:
+            bits = match.group(1).split(".")
+            visible.update(".".join(bits[:i]) for i in range(1, len(bits) + 1))
+        found = set()
+        for word in set(WORD.findall(code)):
+            for namespace in self.by_name.get(word, ()):
+                if namespace in visible or f"{namespace}.{word}" in code:
+                    found.add((namespace, word))
+        return found
+
+    def _read(self, files):
+        core_texts = {}
+        for name in files.glob(self.core + "**/*.cs"):
+            rel = name[len(self.core):]
+            if rel.startswith(("obj/", "bin/")):
+                continue
+            text = files.read_text(name, encoding="utf-8-sig")
+            core_texts[rel] = text
+            self.lines[rel] = text.count("\n") + 1
+            code = strip(text)
+            if ALWAYS_RUNS.search(code):
+                self.always.add(rel)
+            match = NAMESPACE.search(code)
+            namespace = match.group(1) if match else ""
+            for kind in set(DECLARED.findall(code)):
+                self.declared[(namespace, kind)].add(rel)
+                self.by_name[kind].add(namespace)
+        # The core's own files using each other, by folder.
+        for rel, text in core_texts.items():
+            mine = self.folder(rel)
+            for key in self._uses(text):
+                for target in self.declared[key]:
+                    if target != rel:
+                        self.core_users[target][mine] += 1
+        # Every other project of ours, and the example mods other authors copy from.
+        source = self.table.get("source", "src").rstrip("/") + "/"
+        seen_projects = {}
+        for name in files.glob(source + "**/*.cs", "examples/**/*.cs"):
+            if name.startswith(self.core) or "/obj/" in name or "/bin/" in name:
+                continue
+            if name.startswith(source):
+                project = name[len(source):].split("/")[0]
+                family = family_of(project, self.table)
+                if project not in seen_projects:
+                    seen_projects[project] = self._project_usings(files, source + project)
+                extra = seen_projects[project]
+            else:
+                family, extra = "examples", ()
+            for key in self._uses(files.read_text(name, encoding="utf-8-sig"), extra):
+                for target in self.declared[key]:
+                    self.users[target][family] += 1
+        # XML naming a core class in full: a mod's Defs and patches. The Framework's own root XML is the core itself.
+        for name in files.glob("mods/**/*.xml", "examples/**/*.xml"):
+            family = self._xml_family(name)
+            if family is None:
+                continue
+            text = files.read_text(name, encoding="utf-8-sig")
+            if "Phobos." not in text:
+                continue
+            for full in set(FULL_NAME.findall(text)):
+                namespace, _, kind = full.rpartition(".")
+                for target in self.declared.get((namespace, kind), ()):
+                    self.users[target][family] += 1
+
+    @staticmethod
+    def _project_usings(files, folder):
+        found = set()
+        for name in files.glob(folder + "/*.csproj"):
+            found.update(PROJECT_USING.findall(files.read_text(name, encoding="utf-8-sig")))
+        return found
+
+    def _xml_family(self, name):
+        bits = name.split("/")
+        if bits[0] == "examples":
+            return "examples"
+        mod = bits[1]
+        if mod != self.table["coreMod"]:
+            return mod
+        if "Mods" in bits[2:5]:
+            tie_in = bits[bits.index("Mods", 2) + 1]
+            return self.table.get("coreModParts", {}).get(tie_in, f"{mod} [{tie_in}]")
+        return None
+
+    def home(self, folder):
+        row = self.table["folders"].get(folder)
+        return row["home"] if row else None
+
+    def standing_alone(self, mods):
+        """Of these mods, those that need none of the others: Industry needs Signals and Society, so what only those two use
+        is Signals and Society's, not the core's (the table's 'needs')."""
+        needs = self.table.get("needs", {})
+        return {mod for mod in mods if not any(other in mods for other in needs.get(mod, ()))}
+
+    def interested(self, rel):
+        """The mods a core file is there for: those that use it directly, and the homes of the core folders that do; then only
+        those of them that stand alone."""
+        mods = set(self.users.get(rel, {}))
+        core_homes = False
+        for folder in self.core_users.get(rel, {}):
+            if folder == self.folder(rel):
+                continue
+            home = self.home(folder)
+            if home in (None, CORE):
+                core_homes = True
+            else:
+                mods.add(home)
+        return self.standing_alone(mods), core_homes
+
+    def folders(self):
+        return sorted({self.folder(rel) for rel in self.lines})
+
+
+def check(files, table, reading, write=False):
+    problems = []
+    folders = reading.folders()
+    for folder in folders:
+        if folder not in table["folders"]:
+            problems.append(f"{reading.core}{folder}/ has no row in {TABLE}: give it a home (\"core\", or the mod it is for) and "
+                            "say why. A folder new to the core needs two of our mods using it.")
+    for folder in table["folders"]:
+        if folder not in folders:
+            problems.append(f"{TABLE} has a row for {folder}, which the core no longer holds: take the row out.")
+    baseline = set(table["baseline"])
+    shared = {row["path"]: row for row in table.get("shared", [])}
+    gone = sorted(baseline - set(reading.lines))
+    if gone and write:
+        table["baseline"] = sorted(baseline - set(gone))
+        (ROOT / TABLE).write_text(json.dumps(table, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"Took {len(gone)} file(s) that left the core out of the baseline in {TABLE}.")
+    elif gone:
+        problems.append(f"{len(gone)} file(s) in {TABLE}'s baseline have left the core ({', '.join(gone[:4])}"
+                        f"{' ...' if len(gone) > 4 else ''}): run python scripts/framework-homes.py check --write, and commit the table.")
+    for path in sorted(shared):
+        if path not in reading.lines:
+            problems.append(f"{TABLE} lists {path} under \"shared\", and the core does not hold it: take the entry out.")
+    for rel in sorted(set(reading.lines) - baseline):
+        if rel in shared:
+            continue
+        folder = reading.folder(rel)
+        home = reading.home(folder)
+        where = f"{reading.core}{rel}"
+        if home not in (None, CORE):
+            problems.append(f"{where} is new, and {folder}/ belongs to {home}: put the file in that mod's own code. "
+                            f"The core takes only what two of our mods use (src/AGENTS.md). If code still in the core must "
+                            f"call it before the folder moves, add it to \"shared\" in {TABLE} saying so.")
+            continue
+        mods, core_homes = reading.interested(rel)
+        if len(mods) == 1 and not core_homes:
+            only = next(iter(mods))
+            problems.append(f"{where} is new, and only {only} uses it: put it in that mod's own code. If a second mod is about "
+                            f"to use it, add it to \"shared\" in {TABLE} with the two mods and why.")
+        elif rel in reading.always:
+            problems.append(f"{where} is new and every player pays for it (a component the game makes for each game, world or "
+                            f"map, a start-up class or a Harmony patch): put it in the mod it is for, or add it to \"shared\" in "
+                            f"{TABLE} saying why every mod needs it and what it costs when unused.")
+    return problems
+
+
+def describe(mods):
+    return ", ".join(f"{name}:{count}" for name, count in sorted(mods.items(), key=lambda kv: (-kv[1], kv[0]))) or "-"
+
+
+def folder_rows(reading):
+    rows = []
+    for folder in reading.folders():
+        mine = [rel for rel in reading.lines if reading.folder(rel) == folder]
+        mods = defaultdict(int)
+        core_folders = defaultdict(int)
+        for rel in mine:
+            for family in reading.users.get(rel, {}):
+                mods[family] += 1
+            for other in reading.core_users.get(rel, {}):
+                if other != folder:
+                    core_folders[other] += 1
+        row = reading.table["folders"].get(folder, {})
+        rows.append({"folder": folder, "home": row.get("home", "?"), "kind": row.get("kind", ""), "why": row.get("why", ""),
+                     "files": len(mine), "lines": sum(reading.lines[rel] for rel in mine),
+                     "always": sum(1 for rel in mine if rel in reading.always),
+                     "mods": dict(mods), "coreFolders": dict(core_folders)})
+    return rows
+
+
+def cmd_list(reading, args):
+    rows = sorted(folder_rows(reading), key=lambda row: (row["home"] != CORE, row["home"], -row["lines"]))
+    if args.home:
+        rows = [row for row in rows if row["home"].lower() == args.home.lower()]
+    if args.json:
+        print(json.dumps(rows, indent=1))
+        return 0
+    print("# The Framework's core, folder by folder\n")
+    print("Mods: how many of the folder's files each mod uses. Always: files every player pays for (components, start-up, patches).\n")
+    print("| Folder | Home | Files | Lines | Always | Used by (files) | Core folders using it |")
+    print("| --- | --- | ---: | ---: | ---: | --- | --- |")
+    for row in rows:
+        print(f"| {row['folder']} | {row['home']} | {row['files']} | {row['lines']} | {row['always']} | {describe(row['mods'])} | "
+              f"{', '.join(sorted(row['coreFolders'])) or '-'} |")
+    totals = defaultdict(lambda: [0, 0])
+    for row in rows:
+        totals[row["home"]][0] += row["files"]
+        totals[row["home"]][1] += row["lines"]
+    print("\n| Home | Files | Lines |\n| --- | ---: | ---: |")
+    for home, (count, lines) in sorted(totals.items(), key=lambda kv: -kv[1][1]):
+        print(f"| {home} | {count} | {lines} |")
+    return 0
+
+
+def cmd_folder(reading, args):
+    wanted = [rel for rel in sorted(reading.lines) if reading.folder(rel).lower() == args.name.lower()]
+    if not wanted:
+        print(f"The core has no folder {args.name}. Its folders: {', '.join(reading.folders())}")
+        return 1
+    row = reading.table["folders"].get(reading.folder(wanted[0]), {})
+    print(f"# {reading.folder(wanted[0])}: home {row.get('home', '?')}. {row.get('why', '')}\n")
+    print("| File | Lines | Always | Used by (files) | Core folders using it |")
+    print("| --- | ---: | --- | --- | --- |")
+    for rel in wanted:
+        others = {f: n for f, n in reading.core_users.get(rel, {}).items() if f != reading.folder(rel)}
+        print(f"| {rel} | {reading.lines[rel]} | {'yes' if rel in reading.always else ''} | {describe(reading.users.get(rel, {}))} | "
+              f"{describe(others)} |")
+    return 0
+
+
+def cmd_rules(reading, args):
+    groups = defaultdict(lambda: [0, 0, []])
+    for rel in sorted(reading.lines):
+        if reading.folder(rel) != "Rules":
+            continue
+        mods, core_homes = reading.interested(rel)
+        key = " + ".join(sorted(mods) + ([CORE] if core_homes else [])) or "(other rules only, or nothing)"
+        group = groups[key]
+        group[0] += 1
+        group[1] += reading.lines[rel]
+        group[2].append(rel[len("Rules/"):-3])
+    print("# The core's rules, by who they are for\n")
+    print("A rule is for the mods that use it, and for the home of each core folder that does.\n")
+    print("| For | Files | Lines |\n| --- | ---: | ---: |")
+    for key, (count, lines, _names) in sorted(groups.items(), key=lambda kv: -kv[1][1]):
+        print(f"| {key} | {count} | {lines} |")
+    if args.names:
+        for key, (_count, _lines, names) in sorted(groups.items(), key=lambda kv: -kv[1][1]):
+            if args.names.lower() in key.lower():
+                print(f"\n**{key}**: {', '.join(names)}")
+    return 0
+
+
+def cmd_check(files, table, reading, args):
+    problems = check(files, table, reading, write=args.write)
+    for problem in problems:
+        print(problem)
+    if problems:
+        print(f"\nframework homes: {len(problems)} problem(s). The rule and its reasons: src/AGENTS.md, "
+              "\"A mod's own code lives in that mod\"; docs/development/framework-homes.md.")
+        return 1
+    print(f"framework homes: {len(reading.lines)} core files in {len(reading.folders())} folders, each with a home; "
+          f"{len(set(reading.lines) - set(table['baseline']))} new since the baseline, all with two users or a reason.")
+    return 0
+
+
+def main(argv=None):
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = parser.add_subparsers(dest="command", required=True)
+    listing = sub.add_parser("list", help="each folder: its home, its size, and which mods use it")
+    listing.add_argument("--home", help="only folders with this home")
+    listing.add_argument("--json", action="store_true")
+    one = sub.add_parser("folder", help="one folder, file by file")
+    one.add_argument("name")
+    rules = sub.add_parser("rules", help="the core's rules, sorted by who uses them")
+    rules.add_argument("--names", help="also name the files of each group whose users contain this word")
+    checking = sub.add_parser("check", help="the gate's check")
+    checking.add_argument("--write", action="store_true", help="take files that have left the core out of the baseline")
+    args = parser.parse_args(argv)
+    files = tree.at(ROOT)
+    try:
+        table = load_table(files)
+    except (TableError, ValueError) as error:
+        print(f"framework homes: {error}")
+        return 1
+    reading = Reading(files, table)
+    if args.command == "list":
+        return cmd_list(reading, args)
+    if args.command == "folder":
+        return cmd_folder(reading, args)
+    if args.command == "rules":
+        return cmd_rules(reading, args)
+    return cmd_check(files, table, reading, args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

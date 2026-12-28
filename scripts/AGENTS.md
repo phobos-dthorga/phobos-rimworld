@@ -58,6 +58,7 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
 | Whether a fitting, tune or upgrade node declares a grant, figure, mount or key nothing reads | the kit's `effects` (gate step "declared effects") | `effects.md` |
 | What asks for each text a player reads, what looks wrong in it, and what was judged of it | the kit's `words` | `words.md` |
 | Harmony targets and by-name lookups | `check-targets.py` | `rimworld-targets.md` |
+| Which mods use each folder and file of D'thorga Framework's core (`list`, `folder NAME`), who its rules are for (`rules`), and whether a file new to the core has two users (`check`, the gate's "framework homes"). **Run `list` before and after moving code out of the core**; the homes are `config/framework-homes.json` | `framework-homes.py` | `docs/development/framework-homes.md` (this repository) |
 | Whether every element of our Defs fills a real field, and every class and Def it names exists (the gate's "Def check") | the kit's `rimworld-def-check` | `rimworld-def-check.md` |
 | The generated tables in our docs: projects, Harmony patches, what each mod needs, each mod's settings, the player guide's fact columns (costs, power, research, recipes, defaults) | `doc-tables.py` | `doc-tables.md` |
 | What the tools, builds and tests left behind | `cleanup.py` | `cleanup.md` |

@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "fh",
+    "title": "A home for every piece of the Framework's code",
+    "records": [
+      "docs/development/framework-homes.md"
+    ]
+  },
+  "slices": [
+    {
+      "id": "fh-s2",
+      "name": "The vehicle part's own folders move into it: Stores and Bulk first, then Rooms, Insides, Bridges and Runs",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-28",
+        "words": "The Framework mod has become the dumping ground for all new code in general and we need to change that"
+      },
+      "touches": [
+        "src/PhobosFramework/Stores/",
+        "src/PhobosFramework/Bulk/",
+        "src/PhobosFramework/Rooms/",
+        "src/PhobosFramework/Insides/",
+        "src/PhobosFramework/Bridges/",
+        "src/PhobosFramework/Runs/",
+        "src/PhobosFramework.Vehicles/",
+        "mods/PhobosFramework/",
+        "config/framework-homes.json"
+      ]
+    },
+    {
+      "id": "fh-s3",
+      "name": "Signals and Society's own folders move into it: Computing, PowerLines, Operations, Tapes and Initiatives",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-28",
+        "words": "The Framework mod has become the dumping ground for all new code in general and we need to change that"
+      },
+      "touches": [
+        "src/PhobosFramework/Computing/",
+        "src/PhobosFramework/PowerLines/",
+        "src/PhobosFramework/Operations/",
+        "src/PhobosFramework/Tapes/",
+        "src/PhobosFramework/Initiatives/",
+        "src/PhobosRadio/",
+        "mods/PhobosFramework/",
+        "mods/PhobosRadioFramework/",
+        "config/framework-homes.json"
+      ]
+    },
+    {
+      "id": "fh-s4",
+      "name": "Medical's Protection moves into D'thorga Medical",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-28",
+        "words": "The Framework mod has become the dumping ground for all new code in general and we need to change that"
+      },
+      "touches": [
+        "src/PhobosFramework/Protection/",
+        "src/PhobosMedical/",
+        "mods/PhobosFramework/",
+        "mods/PhobosMedical/",
+        "config/framework-homes.json"
+      ]
+    },
+    {
+      "id": "fh-s5",
+      "name": "Each rule one mod alone uses moves to that mod's own Rules, its tests with it",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-28",
+        "words": "The Framework mod has become the dumping ground for all new code in general and we need to change that"
+      },
+      "touches": [
+        "src/PhobosFramework/Rules/",
+        "src/PhobosFramework.Vehicles/Rules/",
+        "src/PhobosRadio/",
+        "tests/PhobosFramework.Rules.Tests/",
+        "config/framework-homes.json"
+      ]
+    },
+    {
+      "id": "fh-s6",
+      "name": "The world part: territory, launch, trade, dispatches, the sky, the sea and what each side knows, loaded only with a mod that uses them",
+      "state": "sketch",
+      "after": [
+        "fh-s3"
+      ],
+      "touches": [
+        "src/PhobosFramework/WorldMap/",
+        "src/PhobosFramework/WorldLines/",
+        "src/PhobosFramework/Launch/",
+        "src/PhobosFramework/Trade/",
+        "src/PhobosFramework/Dispatches/",
+        "src/PhobosFramework/Skies/",
+        "src/PhobosFramework/Sea/",
+        "src/PhobosFramework/Knowledge/",
+        "mods/PhobosFramework/LoadFolders.xml",
+        "config/framework-homes.json"
+      ]
+    },
+    {
+      "id": "fh-s7",
+      "name": "Process plants as a part, loaded with D'thorga Chemistry and the others that use them",
+      "state": "sketch",
+      "touches": [
+        "src/PhobosFramework/Plants/",
+        "mods/PhobosFramework/LoadFolders.xml",
+        "config/framework-homes.json"
+      ]
+    },
+    {
+      "id": "fh-s8",
+      "name": "The vehicle part sorted the same way: what is every vehicle's, and what is our own vehicles', Farming's or the submarine's",
+      "state": "sketch",
+      "touches": [
+        "src/PhobosFramework.Vehicles/",
+        "scripts/framework-homes.py"
+      ]
+    },
+    {
+      "id": "fh-s9",
+      "name": "Measured: three starts on a test copy before the moves (fwc-s4's), and again after",
+      "state": "sketch",
+      "after": [
+        "fwc-s4"
+      ],
+      "touches": [
+        "scripts/game-runs.py",
+        "config/game-runs.json"
+      ]
+    }
+  ]
+}

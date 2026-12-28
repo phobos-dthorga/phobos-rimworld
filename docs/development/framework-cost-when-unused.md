@@ -160,6 +160,8 @@ the answers.
 **Weighed and not proposed: splitting the Framework into several mods.** It would win little time, since most of the start-up is textures and
 patches that already load only with Vehicle Framework. It would cost players another download to
 manage, and a saved game names these classes by where they live, so running games could lose data.
+**Looked at again on 28 Dec 2026** ([a home for every piece of the Framework's code](framework-homes.md)): a save names a
+class's namespace, never its code file, and a part of the Framework that loads only with the mods that use it is no extra download.
 
 **Not proposed: sleeping map and world components.** Idle ones cost too little to see. The work would add risk to saves for no gain
 a player could notice.
