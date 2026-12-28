@@ -41,7 +41,7 @@ public sealed partial class CompPhobosStores
     void Finished(StoreStation station, Thing hung)
     {
         string label = hung.LabelNoCount, place = station.Spec!.label;
-        float kilograms = hung.def.BaseMass * hung.stackCount;
+        float kilograms = StoreWeight.Now(hung) * hung.stackCount;
         bool bursts = PhobosCarriedStoreExtension.Of(hung.def)?.bursts == true && CookOff.Allowed && Vehicle.Spawned;
         station.Held.Remove(hung);
         hung.Destroy();
@@ -63,7 +63,7 @@ public sealed partial class CompPhobosStores
             float kilograms = 0f;
             for (int i = 0; i < stations.Count; i++)
             {
-                if (stations[i].Hung is { } hung && PhobosCarriedStoreExtension.Of(hung.def)?.bursts == true) kilograms += hung.def.BaseMass * stations[i].Count;
+                if (stations[i].Hung is { } hung && PhobosCarriedStoreExtension.Of(hung.def)?.bursts == true) kilograms += StoreWeight.Now(hung) * stations[i].Count;
             }
             return kilograms;
         }
@@ -75,9 +75,9 @@ public sealed partial class CompPhobosStores
         double left = kilograms;
         while (left > 0)
         {
-            StoreStation? next = stations.Where(s => PhobosCarriedStoreExtension.Of(s.Store)?.bursts == true).OrderBy(s => s.Hung!.def.BaseMass).FirstOrDefault();
+            StoreStation? next = stations.Where(s => PhobosCarriedStoreExtension.Of(s.Store)?.bursts == true).OrderBy(s => StoreWeight.Now(s.Hung!)).FirstOrDefault();
             if (next == null) break;
-            left -= Mathf.Max(0.001f, next.Hung!.def.BaseMass);
+            left -= Mathf.Max(0.001f, StoreWeight.Now(next.Hung!));
             TakeOne(next);
         }
         Changed();
@@ -99,6 +99,7 @@ public sealed partial class CompPhobosStores
             for (int h = held.Count - 1; (wreck || whole) && h >= 0; h--)
             {
                 Thing thing = held[h];
+                Empty(thing, parent.Position, previousMap!, wreck ? LostInAWreck : 0, wreck ? "wreck" : "taken apart");
                 if (wreck)
                 {
                     int after = thing.HitPoints - Mathf.CeilToInt(thing.MaxHitPoints * LostInAWreck);
@@ -115,13 +116,13 @@ public sealed partial class CompPhobosStores
 
     // ---- Dropping what hangs outside (JW14) ----
 
-    /// <summary>What a drop would let go: everything in the open, its pylons and rails only when asked. A bay is never opened for it.</summary>
+    /// <summary>What a drop would let go: everything in the open and on a ramp, its pylons and rails only when asked. A bay is never opened for it.</summary>
     public IEnumerable<(StoreStation Station, Thing Thing)> ToDrop(bool carriersToo)
     {
         for (int i = 0; i < stations.Count; i++)
         {
             StoreStation station = stations[i];
-            if (station.Spec is not { Outside: true } spec) continue;
+            if (station.Spec is not { Sheds: true } spec || Jammed(spec)) continue;
             for (int h = 0; h < station.Held.Count; h++)
             {
                 if (carriersToo || station.Held[h].def != spec.carrier) yield return (station, station.Held[h]);
@@ -130,17 +131,17 @@ public sealed partial class CompPhobosStores
     }
 
     /// <summary>The kilograms a drop would shed.</summary>
-    public double DropKilograms(bool carriersToo) => ToDrop(carriersToo).Sum(d => (double)d.Thing.def.BaseMass * d.Thing.stackCount);
+    public double DropKilograms(bool carriersToo) => ToDrop(carriersToo).Sum(d => (double)StoreWeight.Now(d.Thing) * d.Thing.stackCount);
 
     /// <summary>Lets everything in the open go. Over a map each falls unarmed, from where it hung; between places it is simply gone. The number that
     /// went.</summary>
-    internal int LetFall(bool carriersToo, System.Action<ThingDef, StationSpec>? falls)
+    internal int LetFall(bool carriersToo, System.Action<Thing, StationSpec>? falls)
     {
         List<(StoreStation Station, Thing Thing)> going = ToDrop(carriersToo).ToList();
         int went = 0;
         foreach ((StoreStation station, Thing thing) in going)
         {
-            for (int n = 0; n < thing.stackCount; n++) falls?.Invoke(thing.def, station.Spec!);
+            for (int n = 0; n < thing.stackCount; n++) falls?.Invoke(thing, station.Spec!);
             went += thing.stackCount;
             station.Held.Remove(thing);
             thing.Destroy();

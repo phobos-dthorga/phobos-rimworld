@@ -220,6 +220,12 @@ public class PhobosStoreExtension : DefModExtension
     public SoundDef? releaseSound;
     /// <summary>How long and wide its picture is drawn, cells, pointing the way it flies.</summary>
     public float drawLength = 1.6f, drawWidth = 0.6f;
+    /// <summary>Its picture as it falls, where that is not the item's own: a bomb that lies in store as an empty case (Framework 0.963.0). A square one, nose up,
+    /// drawn as wide as it is long; drawWidth is then its shadow's.</summary>
+    [NoTranslate] public string? fallingPath;
+
+    /// <summary>That picture, or null for the item's own. Asked for only as one is drawn, and kept by the game.</summary>
+    public UnityEngine.Material? FallingPicture => fallingPath == null ? null : MaterialPool.MatFrom(fallingPath, ShaderDatabase.Cutout);
 
     public DamageDef Damage => damage ?? RimWorld.DamageDefOf.Bomb;
 

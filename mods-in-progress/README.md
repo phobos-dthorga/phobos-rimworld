@@ -9,7 +9,7 @@ loadout, parts bill, two researches, sale, Combat Extended armour, and her first
 - move both folders into [`mods/PhobosVehicles`](../mods/PhobosVehicles/README.md), which loads them with no line to add;
 - pin her two researches to a joint field in D'thorga Signals and Society's `JointFields.xml`, without which `check-research` fails;
 - give her the vehicle trade tag's rows, her place in the raid lists and her sounds;
-- move the stock lines of `Traders_Munitions.xml` into D'thorga Framework's `Traders_Tags.xml`, and give each weapon and part its row in `config/trade-stock.json`;
+- give each weapon and part its row in `config/trade-stock.json` (the munitions tag's traders are in D'thorga Framework's `Traders_Tags.xml` since 0.963.0);
 - copy the bomb case and seeker head pictures from D'thorga Patches under the names her weapons' Defs use;
 - write her upgrade tree, whose nodes wait for what they change: her signature, sensors and engine cooling (slices `f35-s4` to `f35-s6`).
 

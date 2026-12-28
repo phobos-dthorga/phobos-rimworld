@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!-- The C-27J Spartan's upgrades (docs/development/vehicle-c27j.md, "The upgrade tree"): the defensive aids, which stand alone, and the
-       three hold fits (D'thorga Vehicles 0.128.0), either/or with each other because each fills the hold: stretchers, the MC-27J gun kit
-       and the fire-fighting tank. Each fit's weight is carried mass, taking cargo room (owner, 19 Nov 2026: "weight counts like cargo");
+       four hold fits (D'thorga Vehicles 0.128.0 and 0.185.0), either/or with each other because each fills the hold: stretchers, the MC-27J gun
+       kit, the fire-fighting tank and the bomb cradle. Each fit's weight is carried mass, taking cargo room (owner, 19 Nov 2026: "weight counts like cargo");
        the weights are authored. Node keys are saved in the game: never rename or remove one. -->
   <Vehicles.UpgradeTreeDef>
     <defName>Phobos_C27J_UpgradeTree</defName>
@@ -66,7 +66,7 @@
       <key>Stretchers</key>
       <label>Stretchers</label>
       <displayLabel>true</displayLabel>
-      <description>Stanchions and 36 stretchers along the hold: an air ambulance. Downed people are carried lying down, and anyone in the crew who can doctor tends them. Fills the hold: either this, the gun kit or the fire-fighting tank.</description>
+      <description>Stanchions and 36 stretchers along the hold: an air ambulance. Downed people are carried lying down, and anyone in the crew who can doctor tends them. Fills the hold: either this, the gun kit, the bomb cradle or the fire-fighting tank.</description>
       <icon>Phobos/VehicleSystems/Fittings/LitterKit</icon>
       <work>2500</work>
       <gridCoordinate>(7, 2)</gridCoordinate>
@@ -77,6 +77,7 @@
       <disableIfUpgradeNodesEnabled>
         <li>GunKit</li>
         <li>FireTank</li>
+        <li>BombCradle</li>
       </disableIfUpgradeNodesEnabled>
       <upgrades>
         <li Class="Vehicles.StatUpgrade">
@@ -111,7 +112,7 @@
       <key>FireTank</key>
       <label>Fire-fighting tank</label>
       <displayLabel>true</displayLabel>
-      <description>A roll-on tank of 7,950 litres with its discharge pipe out of the left door. Pumped full from open water on the ground, it empties along a water drop pass, putting out the fires beneath; full, it weighs nearly eight tonnes more. Fills the hold: either this, the stretchers or the gun kit.</description>
+      <description>A roll-on tank of 7,950 litres with its discharge pipe out of the left door. Pumped full from open water on the ground, it empties along a water drop pass, putting out the fires beneath; full, it weighs nearly eight tonnes more. Fills the hold: either this, the stretchers, the bomb cradle or the gun kit.</description>
       <icon>Phobos/Vehicles/C27J/Upgrades/FireTank</icon>
       <work>3000</work>
       <gridCoordinate>(12, 2)</gridCoordinate>
@@ -122,6 +123,7 @@
       <disableIfUpgradeNodesEnabled>
         <li>Stretchers</li>
         <li>GunKit</li>
+        <li>BombCradle</li>
       </disableIfUpgradeNodesEnabled>
       <upgrades>
         <li Class="Vehicles.StatUpgrade">
@@ -159,6 +161,50 @@
       </graphicOverlays>
     </li>
     <li>
+      <!-- A cradle on rollers, for one bomb of tonnes at the ramp (docs/development/ramp-bombs.md, RB23): it brings the station of her hold
+           (Vehicle_C27J.xml, needs Phobos_BombCradle), where the bomb is filled and fuzed. 400 kg [A]. No C-27J is known to have carried such bombs:
+           C-130s and MC-130s did. Its icon is drawn by script. -->
+      <key>BombCradle</key>
+      <label>Bomb cradle and roller floor</label>
+      <displayLabel>true</displayLabel>
+      <description>A cradle on rollers down to the ramp, for one very large bomb. The bomb is filled and fuzed in the hold on the ground, then let go on a heavy bomb run, or shed unarmed in an emergency. No vehicle fits in the hold beside it. Fills the hold: either this, the stretchers, the gun kit or the fire-fighting tank.</description>
+      <icon>Phobos/Vehicles/C27J/Upgrades/BombCradle</icon>
+      <work>3000</work>
+      <gridCoordinate>(17, 2)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_LargeBombs</li>
+      </researchPrerequisites>
+      <disableIfUpgradeNodesEnabled>
+        <li>Stretchers</li>
+        <li>GunKit</li>
+        <li>FireTank</li>
+      </disableIfUpgradeNodesEnabled>
+      <upgrades>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>Phobos_BombCradle</def>
+              <value>1</value>
+            </li>
+            <li>
+              <def>CargoCapacity</def>
+              <value>-400</value>
+            </li>
+            <li>
+              <def>Phobos_KitKilograms</def>
+              <value>400</value>
+            </li>
+          </vehicleStats>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosSystemsUpgrade" />
+      </upgrades>
+      <ingredients>
+        <Steel>200</Steel>
+        <ComponentIndustrial>4</ComponentIndustrial>
+      </ingredients>
+    </li>
+    <li>
       <!-- Leonardo's MC-27J gun kit [S]: a 30 mm cannon on a roll-on pallet firing out of the left jump door (Turrets_C27J.xml). The
            loadmaster works it; its side-gun marker turns the aircraft's circles left, so the gun faces the centre (the owner's card of 26 Nov
            2026). Its arc is the left side, 60 degrees either way of straight out [A]. It stops with the aft hold it is mounted in [A]. The
@@ -166,7 +212,7 @@
       <key>GunKit</key>
       <label>MC-27J gun kit</label>
       <displayLabel>true</displayLabel>
-      <description>A 30 mm cannon on a roll-on pallet, firing out of the left door, worked by the loadmaster. Told to circle a point, the aircraft turns left so the gun faces the centre and fires on what is inside the circle. Fills the hold: either this, the stretchers or the fire-fighting tank.</description>
+      <description>A 30 mm cannon on a roll-on pallet, firing out of the left door, worked by the loadmaster. Told to circle a point, the aircraft turns left so the gun faces the centre and fires on what is inside the circle. Fills the hold: either this, the stretchers, the bomb cradle or the fire-fighting tank.</description>
       <icon>Phobos/Vehicles/C27J/Upgrades/GunKit</icon>
       <work>3000</work>
       <gridCoordinate>(29, 2)</gridCoordinate>
@@ -177,6 +223,7 @@
       <disableIfUpgradeNodesEnabled>
         <li>Stretchers</li>
         <li>FireTank</li>
+        <li>BombCradle</li>
       </disableIfUpgradeNodesEnabled>
       <upgrades>
         <li Class="Vehicles.VehicleUpgrade">

@@ -1,6 +1,6 @@
 # Bombs from the ramp: the C-27J Spartan as a bomber (29 Dec 2026)
 
-**Status (29 Dec 2026):** designed, rows RB1 to RB34; the owner's go is for every slice in order. **`rb-s1` and `rb-s2` are built** (Framework 0.961.0 and 0.962.0; [as built](#as-built)): the whole of it flies with test bombs. Its slices are in `config/designs/rb.json`. It takes over the C-27J's half of
+**Status (29 Dec 2026):** designed, rows RB1 to RB34; the owner's go is for every slice in order. **`rb-s1` to `rb-s3` are built** (Framework 0.961.0 to 0.963.0, D'thorga Vehicles 0.185.0; [as built](#as-built)): she carries all three bombs. Its slices are in `config/designs/rb.json`. It takes over the C-27J's half of
 [attack runs](aircraft-attack-runs.md) row AR46 (fire bombs and cluster bombs from her ramp) and adds very large bombs, rows of ordinary ones, and pallets of fuel drums.
 
 **How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[P]** a primary source; **[S]** another named
@@ -29,6 +29,7 @@ By question card, 29 Dec 2026. Every option offered is listed; the agent's lean 
 | What does a burst do to those who live through it? | **Deafened, and some run** · Deafened and stunned only · Blast harm only | Deafened, and some run |
 | How does its setting start? | **On** · Off, by the shared rule · On, and two people agree | On |
 | What happens after the record? | **Build the parts needing no art** · Record only for now · Build everything in order | Build everything in order |
+| What may the pictures cost? | **Up to US$2, all seven** · Up to US$1, the first four only · No paid pictures, shapes drawn by script · Not yet | Up to US$2, all seven |
 
 Earlier choices this stands on: fire bombs and cluster bombs on the C-27J (23 Dec 2026, card `ar-other-carriers`); our own people in a run are counted and warned of, never asked about
 (`ar-friends`); honest data, not dice (the shared rule). **One is departed from**: the F-35B's heavy bombs are brought by one person, slower (28 Dec 2026, `f35-heavy-store-hands`). That
@@ -132,7 +133,7 @@ She weighs 17,000 kg empty and may leave at 32,500, which leaves 15,500 for bomb
 - **RB26. Many hands**, by the top-up kit [code]: each hauler reserves only their own stack, under **Rearm and refuel** and hauling. The order is on her load screen, which gains a station for the hold. Then one person of
   Crafting 8 fuzes it [A].
 - **RB27. Weight is honest**: the case weighs what it weighs, and the filling adds the rest of the real weight in step with how full it is. The load screen gives the fuel she can still leave with, before anything is carried.
-- **RB28. Unloading** gives the filling and the case back whole. A bomb part filled keeps what it holds.
+- **RB28. Unloading** gives the filling and the case back whole. A bomb part filled keeps what it holds. A wreck leaves half the filling [A].
 - **RB29. Hit, burning or down** [A]. Unfuzed until it leaves the ramp, so **no crash and no bullet sets it off**. A fire that reaches a filled bomb does, after a warning of 20 seconds with a letter, as stored shells
   do in this game. Shed in flight, it falls unarmed.
 - **RB30. Every item has its trade row** when it is made: the cases and finished parts carry the munitions tag; nobody sells a large bomb whole [A].
@@ -177,10 +178,13 @@ in the first two zones. **Not measured.** To be measured with one BLU-82 on a wo
 | Slice | Needs |
 | --- | --- |
 | `rb-s1`, `rb-s2` | None: test bombs wear the game's own shell picture. The flash, dust and smoke are drawn by code and the game's own flecks |
-| `rb-s3` | Three bombs, seen from above, falling and lying; the case; the fit's icon. **What they may cost is asked by card first** |
+| `rb-s3` | Three bombs, seen from above and falling; one case for all three; the fit's icon, drawn by script |
 | `rb-s4` | A fire bomb and a cluster bomb. The Mk 82's picture comes with the F-35B's weapons (`f35-s10.2`) |
 | `rb-s5` | A pallet of drums |
 | All | One sound of its own for a very large burst, near and far; the game's largest stands in until then |
+
+**All seven paid pictures are made** (29 Dec 2026; request `assets/phobos-vehicles/requests/ramp-bombs-paid.json`; two sheets, two tries of each, US$0.18 of the US$2). In use for now, picked by the agent
+until the owner picks: the M121, try 1; the BLU-82, try 1; the MOAB, try 2, as the first has white holes in its fins; the case, try 2.
 
 ## Build slices
 
@@ -235,11 +239,26 @@ In `config/designs/rb.json`. The owner's go of 29 Dec 2026 covers every firm one
 - **No parachute is drawn yet.** It comes with the bombs' own pictures, in `rb-s3`.
 - **To see it**: an aircraft in the air and the dev action **Aircraft: fit a test load...**; test rows 3325 to 3328.
 
+**`rb-s3`** (Framework 0.963.0 and D'thorga Vehicles 0.185.0, 29 Dec 2026). The agent's choices, for the owner to revise:
+
+- **The item is the empty case, one for each bomb.** Filled, the same item is the bomb. So there is no second item to make, sell or lose.
+- **The cradle brings a station**, by a vehicle stat (`Phobos_BombCradle`), and anybody's aircraft may do the same in XML. A bomb never vanishes because its fit is missing: its station stays until it is taken out.
+- **A bomb and a vehicle shut each other out** of the hold. Seats stay.
+- **The ramp takes 4 seconds to open** and adds 5 m² to what radar sees while it is.
+- **Not dropped until it is full and fuzed**: one person, Crafting 8, an hour's work at ordinary speed, kept if they stop.
+- **Two rows were corrected.** *Drop stores* sheds the bomb, though it lies inside. And RB29's fire follows the player's setting for ammunition that cooks off in a fire, as other ammunition aboard does.
+- **A fire on a bomb part filled, or with the setting for very large bombs off**, makes a burst as large as ordinary ammunition of its filling's weight. A full one bursts as if on the ground, and the aircraft is gone.
+- **It costs a research project of its own**, *very large bombs*, 3,500, after the C-27J's. The cases are made at the machining table with Crafting 9, 10 and 12, and need some cloth and components, for the parachute and fuze.
+- **Who sells the cases**: arms dealers in orbit and industrial towns. No caravan, as each weighs near a tonne or more.
+- **The munitions tag's traders are in the Framework now**, moved from the F-35B's waiting folder.
+- **What Combat Extended changes** is the filling alone, by one patch file.
+- **To see it**: test rows 3329 to 3334.
+
 ## What a next game would need
 
 The zones, the fall, the wind's miss and the sum for who runs are game-free rules with tests. A next game supplies its own map scale, its own way of hurting things, and its own fear.
 
 ## Who chose what
 
-**The owner**: the three bombs, built in her hold, the fillings and their amounts, the choice of burst, survivors who run, the setting on, rows of bombs and fuel drums, and the go. **Agent proposals**: every row and
-figure marked [A], above all the zones, the sum for who runs, no large bombs for raiders, and the cradle's 10,000 kg limit, which is beyond her maker's figures. No card is open.
+**The owner**: the three bombs, built in her hold, the fillings and their amounts, the choice of burst, survivors who run, the setting on, rows of bombs and fuel drums, what the pictures may cost, and the go. **Agent proposals**: every row and
+figure marked [A], above all the zones, the sum for who runs, no large bombs for raiders, and the cradle's 10,000 kg limit, which is beyond her maker's figures. The pick of the pictures is open.

@@ -1281,6 +1281,8 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         HealthViewVersion++;
         // A newly fitted extinguisher arrives full (Framework 0.241.0, FR10).
         FireFighting.FittingsChanged(this);
+        // A station an upgrade brings comes and goes with it (Framework 0.963.0).
+        Vehicle.GetComp<CompPhobosStores>()?.FittingsChanged();
         // A turbocharger fitted is a new one, and one taken off leaves its part at nothing (Framework 0.320.0).
         Turbochargers.FittingsChanged(this);
         // A store kept as a share of a capacity keeps its amount when a fitting changes the capacity (Framework 0.344.0).

@@ -120,6 +120,7 @@
   <PhobosHold_RefuseKind>{LOAD} is not a kind of vehicle that {VEHICLE} carries.</PhobosHold_RefuseKind>
   <PhobosHold_RefuseNested>{LOAD} is carrying, towing or holding another vehicle.</PhobosHold_RefuseNested>
   <PhobosHold_RefuseTooBig>{LOAD} is too big for the hold of {VEHICLE}, which takes up to {WIDTH} by {LENGTH} cells.</PhobosHold_RefuseTooBig>
+  <PhobosHold_RefuseBomb>The {STORE} fills the hold of {VEHICLE}. It must be taken out or dropped first.</PhobosHold_RefuseBomb>
   <PhobosHold_RefuseFull>The hold of {VEHICLE} is full.</PhobosHold_RefuseFull>
   <PhobosHold_RefuseTooHeavy>{LOAD} weighs {KILOGRAMS} kg; the hold has room for {ROOM} kg more.</PhobosHold_RefuseTooHeavy>
   <PhobosHold_RefuseNotAtRamp>{LOAD} must be close behind the ramp of {VEHICLE}.</PhobosHold_RefuseNotAtRamp>

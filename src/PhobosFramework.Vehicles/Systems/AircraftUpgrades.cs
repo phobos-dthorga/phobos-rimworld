@@ -25,6 +25,8 @@ public static class AircraftUpgradeDefOf
     public static VehicleStatDef Phobos_FireTankLitres = null!;
     /// <summary>What fitted radar reflectors add to her radar cross-section, square metres (Framework 0.931.0; <see cref="AircraftSignature"/>); 0 with none.</summary>
     public static VehicleStatDef Phobos_ReflectorSquareMetres = null!;
+    /// <summary>A bomb cradle in the hold (Framework 0.963.0; docs/development/ramp-bombs.md, RB23): above 0 while one is fitted.</summary>
+    public static VehicleStatDef Phobos_BombCradle = null!;
 
     static AircraftUpgradeDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(AircraftUpgradeDefOf));
 }
@@ -40,7 +42,11 @@ public class PhobosSystemsUpgrade : Upgrade
 
     public override void Unlock(VehiclePawn vehicle, bool unlockingPostLoad) => Rebuild(vehicle, unlockingPostLoad ? "loaded" : "fitted");
 
-    public override void Refund(VehiclePawn vehicle) => Rebuild(vehicle, "removed");
+    public override void Refund(VehiclePawn vehicle)
+    {
+        Rebuild(vehicle, "removed");
+        vehicle.GetComp<CompPhobosStores>()?.FitTakenOff();
+    }
 
     void Rebuild(VehiclePawn vehicle, string how)
     {

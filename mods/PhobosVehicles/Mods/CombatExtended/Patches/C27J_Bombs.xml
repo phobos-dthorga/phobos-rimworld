@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The ramp's bombs with Combat Extended (docs/development/ramp-bombs.md, RB25; the owner's amounts of 29 Dec 2026): high explosive in place of chemfuel, and
+       for the largest some prometheum. Each case has its bulk [A]. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="PhobosRampBomb_MediumCase"]/comps/li[@Class="Phobos.VehicleSystems.CompProperties_PhobosBombFilling"]/filling</xpath>
+    <value>
+      <filling>
+        <FSX>450</FSX>
+      </filling>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosRampBomb_MediumCase"]/statBases</xpath>
+    <value>
+      <Bulk>120</Bulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="PhobosRampBomb_HeavyCase"]/comps/li[@Class="Phobos.VehicleSystems.CompProperties_PhobosBombFilling"]/filling</xpath>
+    <value>
+      <filling>
+        <FSX>700</FSX>
+      </filling>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosRampBomb_HeavyCase"]/statBases</xpath>
+    <value>
+      <Bulk>160</Bulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="PhobosRampBomb_MassiveCase"]/comps/li[@Class="Phobos.VehicleSystems.CompProperties_PhobosBombFilling"]/filling</xpath>
+    <value>
+      <filling>
+        <FSX>800</FSX>
+        <Prometheum>300</Prometheum>
+      </filling>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosRampBomb_MassiveCase"]/statBases</xpath>
+    <value>
+      <Bulk>220</Bulk>
+    </value>
+  </Operation>
+</Patch>

@@ -20,6 +20,15 @@
     <markLetter>B</markLetter>
   </Phobos.VehicleSystems.PhobosStoreClassDef>
 
+  <!-- Bombs of tonnes, for a cradle in a cargo hold (Framework 0.963.0; docs/development/ramp-bombs.md, RB23). -->
+  <Phobos.VehicleSystems.PhobosStoreClassDef>
+    <defName>PhobosStoreClass_LargeBomb</defName>
+    <label>very large bomb</label>
+    <description>A bomb of several tonnes that slides down a cargo ramp and falls by parachute.</description>
+    <color>(0.93, 0.42, 0.42)</color>
+    <markLetter>L</markLetter>
+  </Phobos.VehicleSystems.PhobosStoreClassDef>
+
   <Phobos.VehicleSystems.PhobosStoreClassDef>
     <defName>PhobosStoreClass_GuidedBomb</defName>
     <label>guided bomb</label>
@@ -108,6 +117,28 @@
     <priorityInType>140</priorityInType>
     <requiredCapacities>
       <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <!-- Setting the fuze of a bomb filled aboard (Framework 0.963.0; docs/development/ramp-bombs.md, RB26). -->
+  <JobDef>
+    <defName>PhobosVehicleSystems_FuzeBomb</defName>
+    <driverClass>Phobos.VehicleSystems.JobDriver_PhobosFuzeBomb</driverClass>
+    <reportString>setting the fuze of the bomb in TargetA.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>PhobosVehicleSystems_FuzeBombs</defName>
+    <label>set bomb fuzes</label>
+    <giverClass>Phobos.VehicleSystems.WorkGiver_PhobosFuzeBomb</giverClass>
+    <workType>Crafting</workType>
+    <verb>fuze</verb>
+    <gerund>fuzing the bomb in</gerund>
+    <priorityInType>110</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+      <li>Sight</li>
     </requiredCapacities>
   </WorkGiverDef>
 </Defs>

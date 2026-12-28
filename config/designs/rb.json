@@ -73,12 +73,11 @@
       "after": [
         "rb-s2"
       ],
-      "waits": [
-        "pictures of the three bombs, the case and the fit's icon, with a card first for what they may cost"
-      ],
       "rows": [
         "RB23-RB30"
-      ]
+      ],
+      "tests": ["3329", "3330", "3331", "3332", "3333", "3334"],
+      "built": [{"mod": "PhobosFramework", "version": "0.963.0"}, {"mod": "PhobosVehicles", "version": "0.185.0"}]
     },
     {
       "id": "rb-s4",
@@ -99,7 +98,7 @@
         "f35-s3"
       ],
       "waits": [
-        "pictures of a fire bomb and a cluster bomb"
+        "the owner's pick of the fire bomb and cluster bomb pictures, which are made"
       ],
       "rows": [
         "RB31"
@@ -122,9 +121,6 @@
       },
       "after": [
         "rb-s3"
-      ],
-      "waits": [
-        "a picture of a pallet of drums"
       ],
       "rows": [
         "RB32"

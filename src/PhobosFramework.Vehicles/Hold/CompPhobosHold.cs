@@ -123,6 +123,7 @@ public sealed class CompPhobosHold : VehicleComp, IThingHolder, IVehicleCarriedL
         if (!HoldRule.Fits(size.x, size.z, Props.maxSize.x, Props.maxSize.z))
             return (Deck != null ? "PhobosDeck_RefuseTooBig" : "PhobosHold_RefuseTooBig").Translate(load, who, Props.maxSize.x.Named("WIDTH"), Props.maxSize.z.Named("LENGTH")).Resolve();
         if (held.Count >= Props.slots) return FullRefusal(who);
+        if (BombRefusal(who) is { } bomb) return bomb;
         float kg = Airdrop.VehicleKg(other);
         if (!HoldRule.Takes(kg, CarriedKilograms, Props.maxKg))
         {
@@ -143,6 +144,10 @@ public sealed class CompPhobosHold : VehicleComp, IThingHolder, IVehicleCarriedL
 
     string FullRefusal(NamedArgument who) => (Deck != null ? "PhobosDeck_RefuseFull" : "PhobosHold_RefuseFull").Translate(who).Resolve();
 
+    /// <summary>A very large bomb lies where a vehicle would stand (Framework 0.963.0).</summary>
+    string? BombRefusal(NamedArgument who) =>
+        Vehicle.GetComp<CompPhobosStores>()?.InTheHold is { } bomb ? "PhobosHold_RefuseBomb".Translate(who, bomb.def.label.Named("STORE")).Resolve() : null;
+
     /// <summary>Why the hold cannot be emptied now, or null (<see cref="VehicleHolds.UnloadRefusal"/>).</summary>
     public string? UnloadRefusal() => VehicleHolds.UnloadRefusal(Vehicle);
 
@@ -152,6 +157,7 @@ public sealed class CompPhobosHold : VehicleComp, IThingHolder, IVehicleCarriedL
         VehiclePawn v = Vehicle;
         NamedArgument who = v.LabelShort.Named("VEHICLE");
         if (held.Count >= Props.slots) return FullRefusal(who);
+        if (BombRefusal(who) is { } bomb) return bomb;
         if (!v.Spawned || FlightRegistry.InAir(v)) return "PhobosHold_RefuseNotOnGround".Translate(who).Resolve();
         return Deck?.RampRefusal();
     }

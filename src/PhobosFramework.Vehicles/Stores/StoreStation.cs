@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using System.Linq;
 using Phobos.Framework.Rules;
+using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
 using Vehicles;
 using Verse;
@@ -78,6 +80,12 @@ public sealed class StoreStation : IExposable, IThingHolder
     /// <summary>The magazine of what hangs there, where it is a pod with a gun in it.</summary>
     public CompPhobosGunPod? Pod => Hung?.TryGetComp<CompPhobosGunPod>();
 
+    /// <summary>What hangs there, where it is a bomb filled and fuzed aboard.</summary>
+    public CompPhobosBombFilling? Bomb => Hung?.TryGetComp<CompPhobosBombFilling>();
+
+    /// <summary>Whether what hangs there may be let go: anything but a bomb still to be filled or fuzed.</summary>
+    public bool Ready => Bomb is not { } bomb || bomb.Stage == BombStage.Ready;
+
     public int Count
     {
         get
@@ -120,20 +128,37 @@ public sealed class StoreStation : IExposable, IThingHolder
         return Count - kept + (Carrier != null && !(plan.Carrier || plan.Store != null) ? 1 : 0);
     }
 
-    /// <summary>The next thing to bring to it, and how many; null when nothing is wanted, or something must come off first.</summary>
-    public (ThingDef What, int Count)? Wants
+    /// <summary>What to bring to it next, and how many; nothing when nothing is wanted, or something must come off first. More than one thing only for a bomb
+    /// filled aboard, whose fillings come together.</summary>
+    public IEnumerable<(ThingDef What, int Count)> Wants()
     {
-        get
+        if (spec == null || InTheWay != null) yield break;
+        if (wantedCarrier && Carrier == null && spec.carrier is { } carrier) yield return (carrier, 1);
+        else if (wantedStore is { } store && Count < wantedCount) yield return (store, wantedCount - Count);
+        else
         {
-            if (spec == null || InTheWay != null) return null;
-            if (wantedCarrier && Carrier == null && spec.carrier is { } carrier) return (carrier, 1);
-            if (wantedStore is { } store && Count < wantedCount) return (store, wantedCount - Count);
-            return Reload;
+            foreach ((ThingDef What, int Count) more in Fed()) yield return more;
         }
     }
 
-    /// <summary>What the magazine of the pod that hangs there wants, and how many; null where none does, or nobody wants the pod.</summary>
-    (ThingDef What, int Count)? Reload => wantedStore != null && Store == wantedStore ? Pod?.Wants(stores?.Vehicle?.MapHeld) : null;
+    /// <summary>How many of a thing it wants next.</summary>
+    public int WantsOf(ThingDef what)
+    {
+        foreach ((ThingDef wanted, int count) in Wants())
+        {
+            if (wanted == what) return count;
+        }
+        return 0;
+    }
+
+    /// <summary>What goes into the thing that hangs there: rounds for a pod's gun, a bomb's filling. Nothing where neither does, or nobody wants it.</summary>
+    IEnumerable<(ThingDef What, int Count)> Fed()
+    {
+        if (wantedStore == null || Store != wantedStore) yield break;
+        if (Pod?.Wants(stores?.Vehicle?.MapHeld) is { } rounds) yield return rounds;
+        if (Bomb is not { } bomb) yield break;
+        foreach ((ThingDef What, int Count) more in bomb.Wants()) yield return more;
+    }
 
     /// <summary>Everything still to come before the plan is met: a pylon and what hangs on it are two.</summary>
     public IEnumerable<(ThingDef What, int Count)> StillToCome() => StillToCome(Plan);
@@ -142,24 +167,36 @@ public sealed class StoreStation : IExposable, IThingHolder
     public IEnumerable<(ThingDef What, int Count)> StillToCome(StationPlan plan)
     {
         if ((plan.Carrier || plan.Store != null) && Carrier == null && spec?.carrier is { } carrier) yield return (carrier, 1);
-        if (plan.Store is { } store && CountOf(store) < plan.Count) yield return (store, plan.Count - CountOf(store));
-        else if (plan.Store != null && plan.Store == Store && Pod?.Wants(stores?.Vehicle?.MapHeld) is { } rounds) yield return rounds;
+        if (plan.Store is not { } store) yield break;
+        if (CountOf(store) is var here && here < plan.Count)
+        {
+            yield return (store, plan.Count - here);
+            // One filled aboard wants its filling as well as its case.
+            if (CompProperties_PhobosBombFilling.Of(store) is not { } figures) yield break;
+            foreach (ThingDefCountClass filling in figures.filling) yield return (filling.thingDef, filling.count * (plan.Count - here));
+        }
+        else if (store == Store)
+        {
+            if (Pod?.Wants(stores?.Vehicle?.MapHeld) is { } rounds) yield return rounds;
+            if (Bomb is not { } bomb) yield break;
+            foreach ((ThingDef What, int Count) more in bomb.Wants()) yield return more;
+        }
     }
 
-    public bool AsWanted => InTheWay == null && Wants == null;
+    public bool AsWanted => InTheWay == null && (wantedStore == null || Ready) && !Wants().Any();
 
     // ---- What it comes to ----
 
     /// <summary>What hangs there, for the sums: its pylon and its stores.</summary>
-    public IEnumerable<HungStore> ForSum() => spec == null ? new List<HungStore>() : ForSum(spec, new StationPlan(Store, Count, Carrier != null));
+    public IEnumerable<HungStore> ForSum() => spec == null ? new List<HungStore>() : ForSum(spec, new StationPlan(Store, Count, Carrier != null), Hung is { } hung ? StoreWeight.Now(hung) : null);
 
-    /// <summary>The same for what might hang there.</summary>
-    public static IEnumerable<HungStore> ForSum(StationSpec spec, StationPlan plan)
+    /// <summary>The same for what might hang there, each as heavy as it is flown unless said.</summary>
+    public static IEnumerable<HungStore> ForSum(StationSpec spec, StationPlan plan, float? each = null)
     {
         if (plan.Carrier && spec.carrier is { } carrier && PhobosStoreCarrierExtension.Of(carrier) is { } rack)
             yield return new HungStore(spec.place, 1, carrier.BaseMass, rack.outsideSquareMetres, rack.outsideLoss);
         if (plan.Store is { } store && PhobosCarriedStoreExtension.Of(store) is { } figures)
-            yield return new HungStore(spec.place, plan.Count, store.BaseMass, figures.outsideSquareMetres, figures.outsideLoss);
+            yield return new HungStore(spec.place, plan.Count, each ?? StoreWeight.Full(store), figures.outsideSquareMetres, figures.outsideLoss);
     }
 
     // ---- Holding ----

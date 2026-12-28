@@ -6,7 +6,7 @@
     authored [A], held for the owner's review. Each bomb bursts in store where fire or a hit sets it off, as the game's shells do (JW22).
 
     WAITING IN mods-in-progress FOR THEIR PICTURES (piece f35-s10.2): one lying in store, and one hanging under a wing, for each thing here. Every item
-    here needs its row in config/trade-stock.json, and the tag's traders are in Patches/Traders_Munitions.xml, when they move.
+    here needs its row in config/trade-stock.json, and the tag's traders are in D'thorga Framework's Traders_Tags.xml, when they move.
   -->
   <ThingDef Name="PhobosMunitionBase" ParentName="PhobosMunitionPartBase" Abstract="True">
     <drawGUIOverlay>false</drawGUIOverlay>

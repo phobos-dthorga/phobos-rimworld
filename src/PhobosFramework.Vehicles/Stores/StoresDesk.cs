@@ -133,7 +133,7 @@ public sealed class StoresDesk : IStoresDesk
     {
         PhobosStoreClassDef? of = PhobosCarriedStoreExtension.Of(plan.Store)?.storeClass;
         return new StationView(spec.label.CapitalizeFirst(), spec.place, plan.Store?.LabelCap.Resolve(), plan.Count, of?.Mark, of?.color ?? Color.white, spec.carrier?.label, plan.Carrier,
-            plan.Store == null ? 0f : plan.Store.BaseMass * plan.Count, spec.mostKilograms, state);
+            plan.Store == null ? 0f : StoreWeight.Full(plan.Store) * plan.Count, spec.mostKilograms, state);
     }
 
     /// <summary>How many lie in store on her map, none of them forbidden.</summary>
@@ -182,7 +182,7 @@ public sealed class StoresDesk : IStoresDesk
             StoreFit.TooHeavy => "PhobosStoresScreen_WhyTooHeavy".Translate(Mathf.RoundToInt(spec.mostKilograms).ToString("N0").Named("MOST")).Resolve(),
             _ => null,
         };
-        return new StoreView(kind.LabelCap, figures.plainly.CapitalizeFirst(), of.label, of.Mark, of.color, kind.BaseMass, InStock(kind), most, refused);
+        return new StoreView(kind.LabelCap, figures.plainly.CapitalizeFirst(), of.label, of.Mark, of.color, StoreWeight.Full(kind), InStock(kind), most, refused);
     }
 
     /// <summary>The station and, where both sides are asked for, its twin.</summary>

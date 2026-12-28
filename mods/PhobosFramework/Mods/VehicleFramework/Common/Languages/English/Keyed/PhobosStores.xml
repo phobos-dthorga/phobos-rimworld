@@ -5,16 +5,16 @@
 
   <!-- The buttons -->
   <PhobosStores_Button>Stores...</PhobosStores_Button>
-  <PhobosStores_ButtonDesc>Choose what hangs on the {VEHICLE}: bombs, missiles and pods, station by station. The screen shows what each choice costs in weight, take-off and reach before anyone lifts a thing.</PhobosStores_ButtonDesc>
+  <PhobosStores_ButtonDesc>Choose what the {VEHICLE} carries: bombs, missiles and pods, station by station. The screen shows what each choice costs in weight, take-off and reach before anyone lifts a thing.</PhobosStores_ButtonDesc>
   <PhobosStores_Drop>Drop stores...</PhobosStores_Drop>
-  <PhobosStores_DropDesc>Let go of everything that hangs outside the {VEHICLE}, to be lighter and harder to see at once. Bombs fall unarmed. What is dropped is lost, and it still hits what it falls on.</PhobosStores_DropDesc>
-  <PhobosStores_DropStores>Everything outside ({KILOGRAMS} kg)</PhobosStores_DropStores>
-  <PhobosStores_DropAll>Everything outside, with its pylons and rails ({KILOGRAMS} kg)</PhobosStores_DropAll>
+  <PhobosStores_DropDesc>Let go of everything that hangs outside the {VEHICLE} or lies on its ramp, to be lighter at once. Bombs fall unarmed. What is dropped is lost, and it still hits what it falls on.</PhobosStores_DropDesc>
+  <PhobosStores_DropStores>All bombs, missiles and pods it can shed ({KILOGRAMS} kg)</PhobosStores_DropStores>
+  <PhobosStores_DropAll>The same, with its pylons and rails ({KILOGRAMS} kg)</PhobosStores_DropAll>
 
   <!-- Refusals -->
   <PhobosStores_RefuseNotOurs>Only an aircraft of your own can be armed.</PhobosStores_RefuseNotOurs>
   <PhobosStores_RefuseNoStations>The {VEHICLE} has nowhere to hang anything.</PhobosStores_RefuseNoStations>
-  <PhobosStores_RefuseNothingOutside>Nothing hangs outside the {VEHICLE}.</PhobosStores_RefuseNothingOutside>
+  <PhobosStores_RefuseNothingOutside>The {VEHICLE} has nothing outside or on its ramp to let go.</PhobosStores_RefuseNothingOutside>
   <PhobosStores_RefuseJammed>The {STATION} of the {VEHICLE} is jammed shut with the {STORE} inside. Mend it first.</PhobosStores_RefuseJammed>
   <PhobosStores_RefuseJammedOpen>The {STATION} of the {VEHICLE} is jammed with its doors open, and the {STORE} will not leave it. Mend it first.</PhobosStores_RefuseJammedOpen>
   <PhobosStores_RefusePodEmpty>The {WEAPON} is empty. Its rounds are loaded by hand once the {VEHICLE} is on the ground.</PhobosStores_RefusePodEmpty>
@@ -30,8 +30,25 @@
 
   <!-- Messages -->
   <PhobosStores_MsgAsWanted>The {VEHICLE} is armed as ordered.</PhobosStores_MsgAsWanted>
-  <PhobosStores_MsgDropped>The {VEHICLE} has dropped what hung outside: {COUNT} things, {KILOGRAMS} kg.</PhobosStores_MsgDropped>
+  <PhobosStores_MsgDropped>The {VEHICLE} has let go of {KILOGRAMS} kg, dropped unarmed. Things dropped: {COUNT}.</PhobosStores_MsgDropped>
   <PhobosStores_MsgBurst>A hit has set off the {STORE} at the {STATION} of the {VEHICLE}.</PhobosStores_MsgBurst>
   <PhobosStores_MsgRuined>A hit has ruined the {STORE} at the {STATION} of the {VEHICLE}.</PhobosStores_MsgRuined>
   <PhobosStores_MsgDoorsStuck>A hit has jammed the {STATION} of the {VEHICLE} with its doors open. Radar sees it from further until the bay is mended.</PhobosStores_MsgDoorsStuck>
+
+  <!-- Bombs filled and fuzed aboard (Framework 0.963.0; docs/development/ramp-bombs.md, RB23 to RB29). -->
+  <PhobosBomb_EmptyCase>{BOMB} (empty case)</PhobosBomb_EmptyCase>
+  <PhobosBomb_InspectCase>Filled once it is in an aircraft's hold, with {FILLING}</PhobosBomb_InspectCase>
+  <PhobosBomb_StateFilling>{SHARE} filled</PhobosBomb_StateFilling>
+  <PhobosBomb_StateFilled>filled, its fuze still to be set</PhobosBomb_StateFilled>
+  <PhobosBomb_StateFuzing>filled, its fuze {SHARE} set</PhobosBomb_StateFuzing>
+  <PhobosBomb_StateReady>filled and fuzed</PhobosBomb_StateReady>
+  <PhobosBomb_StateFire>FIRE: {SECONDS} seconds until it goes off</PhobosBomb_StateFire>
+  <PhobosBomb_WaitsHold>Arming waits for the vehicle in the hold to be driven out.</PhobosBomb_WaitsHold>
+  <PhobosBomb_WaitsFuze>The {STORE} is full. It waits for a crafter of skill {SKILL} or better to set its fuze.</PhobosBomb_WaitsFuze>
+  <PhobosBomb_FuzeSkill>needs Crafting {SKILL} to set the fuze</PhobosBomb_FuzeSkill>
+  <PhobosBomb_RefuseNotFull>The {STORE} in the {VEHICLE} is only {SHARE} filled. Haulers bring the rest while it is on the ground.</PhobosBomb_RefuseNotFull>
+  <PhobosBomb_RefuseNotFuzed>The fuze of the {STORE} in the {VEHICLE} is not set. A crafter of skill {SKILL} or better sets it on the ground.</PhobosBomb_RefuseNotFuzed>
+  <PhobosBomb_FireLetter>Fire at a bomb</PhobosBomb_FireLetter>
+  <PhobosBomb_FireLetterText>The {VEHICLE} is on fire with the {STORE} aboard. If the fire is not out within {SECONDS} seconds, the bomb goes off.\n\nPut the fire out, or get everyone away. In the air it can still be let go: it falls unarmed.</PhobosBomb_FireLetterText>
+  <PhobosBomb_MsgSafe>The fire is out in time. The {STORE} in the {VEHICLE} did not go off.</PhobosBomb_MsgSafe>
 </LanguageData>

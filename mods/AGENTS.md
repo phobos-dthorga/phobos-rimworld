@@ -154,7 +154,8 @@ for word; the root's rules apply here too.
   seed's is. Stock patches live in `mods/<Mod>/Common/Patches/Traders_*.xml`; counts and prices are authored [A] and say so.
 - **Our eight tags** (owner, 14 Dec 2026, card `ts-tags`): `DThorga_RadioGoods`, `DThorga_Antennas`, `DThorga_Computing`,
   `DThorga_Medical`, `DThorga_LabChemicals`, `DThorga_FarmGoods`, `DThorga_VehicleParts`, `DThorga_CampGear`. (Two more since 28 Dec 2026,
-  the agent's: `DThorga_HarbourGear`, a dock's gear, and `DThorga_HullParts`, read by a town's shipyard alone.) **A tag's stock lines
+  the agent's: `DThorga_HarbourGear`, a dock's gear, and `DThorga_HullParts`, read by a town's shipyard alone. And since 29 Dec 2026
+  `DThorga_Munitions`, for bombs and their parts [the owner's card f35-munitions-tag].) **A tag's stock lines
   live once, in the Framework's `Common/Patches/Phobos/Framework/Traders_Tags.xml`**, which every mod of ours depends on: a mod
   adding its own line for a tag would double that trader's stock. A new good only writes its tag in its own Def.
 - **Every good writes a `techLevel`** (owner, 14 Dec 2026, card `ts-tech-levels`): its research project's, Industrial with none, or

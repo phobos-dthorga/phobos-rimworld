@@ -64,6 +64,21 @@
     </showOnVehicleTypes>
   </Vehicles.VehicleStatDef>
   <Vehicles.VehicleStatDef>
+    <!-- Framework 0.963.0 (docs/development/ramp-bombs.md, RB23): above 0 while a node has fitted a cradle, which brings the stations that need it. -->
+    <defName>Phobos_BombCradle</defName>
+    <label>bomb cradle</label>
+    <description>A cradle on rollers in the hold, from which a very large bomb slides down the ramp.</description>
+    <category>VehicleBasics</category>
+    <defaultBaseValue>0</defaultBaseValue>
+    <minValue>0</minValue>
+    <toStringStyle>Integer</toStringStyle>
+    <operationType>None</operationType>
+    <upgradeEffectType>Positive</upgradeEffectType>
+    <showOnVehicleTypes>
+      <li>Air</li>
+    </showOnVehicleTypes>
+  </Vehicles.VehicleStatDef>
+  <Vehicles.VehicleStatDef>
     <defName>Phobos_TerrainRadar</defName>
     <label>terrain-following radar</label>
     <description>A radar that lets the aircraft fly low and blind, at night and in weather.</description>

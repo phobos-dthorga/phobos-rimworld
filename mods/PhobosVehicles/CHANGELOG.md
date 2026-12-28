@@ -4,6 +4,24 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.185.0] - 2026-12-29 - Draft
+
+Slice rb-s3 of bombs from the C-27J's ramp (docs/development/ramp-bombs.md, RB23 to RB30; the owner's go of 29 Dec 2026, "Build everything in order"). Needs D'thorga Framework 0.963.0. The three bombs,
+their filling and its amounts are the owner's; the other figures and the texts are agent-authored. The pictures are AI-generated, chosen by the agent for now, with the owner's own pick awaited; the
+upgrade's icon is drawn by script. No setting is added, removed or given a new default.
+
+### Added
+
+- **The C-27J Spartan drops very large bombs from her ramp.** One bomb clears a landing place out of a forest, or wrecks a camp. No real C-27J is known to have done it: the bombs are real, and fell from larger transports.
+- **Three bombs: the M121, the BLU-82 and the MOAB**, of 4.5, 6.8 and 9.8 tonnes. The largest steers itself onto its mark. Make the empty case at a machining table, then fill it in her hold with 1,500, 2,300 or 3,400 chemfuel. With
+  Combat Extended it is 450, 700 or 800 FSX, and 300 prometheum as well for the MOAB.
+- **An upgrade, the bomb cradle and roller floor.** It fills the hold, so it is this, the stretchers, the gun kit or the fire-fighting tank.
+- **A research project, very large bombs**, after the turboprop transport.
+
+### Save compatibility
+
+- Safe to update mid-game. Before you remove the mod, take any bomb out of her hold.
+
 ## [0.184.1] - 2026-12-28 - Draft
 
 The owner's report of 28 Dec 2026: the C-27J's gun kit, fitted, with no gun. The aircraft's Def lacked Vehicle Framework's turret comp, as the Osprey's had until 0.82.0, so Vehicle Framework threw as the

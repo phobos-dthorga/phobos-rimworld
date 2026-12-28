@@ -997,6 +997,11 @@
     "Phobos_WaterBowser_UpgradeTree/PhobosTrailerElectricPump": {
       "depth": "full",
       "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_C27J_UpgradeTree/BombCradle": {
+      "depth": "full",
+      "note": "brings a station whose bomb is filled, fuzed, weighed, flown and burnt by its own model",
+      "code": "src/PhobosFramework.Vehicles/Stores/CompPhobosStores.Bombs.cs"
     }
   }
 }

@@ -41,6 +41,8 @@ corners). No game or other author's art was used; running the script again draws
 WHAT = {
     'GunLine': "an attack run's button for a gun line (AR1, AR19), an aircraft seen from above at the lower left with a row of three amber "
                "shell strikes walking away from its nose",
+    'BombCradle': "the C-27J's bomb cradle fit in her upgrade tree (RB23 of docs/development/ramp-bombs.md), a great bomb lying in two saddles on a beam with "
+                  "rollers beneath",
     'BreakOff': "the Break off button of an attack run (AR12), the row of shell strikes struck through in red and the aircraft's path "
                 "turning away from it",
     'RunSettings': "the button for an attack run's choices (AR11, AR19), a short dense row of shell strikes above a long thin one, and "
@@ -62,7 +64,9 @@ WHAT = {
 
 # The day each was drawn where it was not the first, 23 Dec 2026; the size where it is not a button's; and those that only stand in.
 WHEN = {name: '28 Dec 2026' for name in ('RunRockets', 'RunBombs', 'RunFire', 'RunCluster', 'RunGuided', 'RunSeeker', 'PointDown', 'UnexplodedBomblet')}
-WHEN['RunHeavy'] = '29 Dec 2026'
+WHEN['RunHeavy'] = WHEN['BombCradle'] = '29 Dec 2026'
+# Those that are another mod's, and ship with --only: the C-27J's fit in D'thorga Vehicles.
+ELSEWHERE = {'BombCradle'}
 SIZES = {'UnexplodedBomblet': 64}
 STAND_INS = {'UnexplodedBomblet'}
 
@@ -229,6 +233,24 @@ def run_heavy():
     return big
 
 
+def bomb_cradle():
+    big, d = shapes.canvas()
+    s = shapes.SCALE
+    # The bomb lying on its side in the cradle: tail fins, a long body with a band, a blunt nose.
+    shapes.pipe(d, [(18, 30), (30, 48), (18, 66)], STEEL, width=8)
+    for grow, colour in ((shapes.OUTLINE_PX, shapes.OUTLINE), (0, shapes.shade(BOMB, 0))):
+        points = [(22 - grow, 32 - grow), (92, 32 - grow), (108 + grow * 0.7, 40), (116 + grow, 48), (108 + grow * 0.7, 56), (92, 64 + grow), (22 - grow, 64 + grow)]
+        d.polygon([(x * s, y * s) for x, y in points], fill=colour)
+    d.rectangle((78 * s, 32 * s, 86 * s, 64 * s), fill=shapes.shade(ROUND, 0))
+    # Two saddles, the beam they stand on, and the rollers beneath it.
+    for x in (36, 92):
+        shapes.block(d, (x - 9, 60, x + 9, 86), STEEL)
+    shapes.pipe(d, [(16, 88), (112, 88)], STEEL, width=14)
+    for x in (22, 43, 64, 85, 106):
+        shapes.disc(d, (x, 107), 9, PATH)
+    return big
+
+
 def point_down():
     big, d = shapes.canvas()
     shapes.block(d, (8, 100, 120, 120), EARTH)                                     # the ground
@@ -252,14 +274,17 @@ def unexploded_bomblet():
 
 ICONS = {'GunLine': gun_line, 'BreakOff': break_off, 'RunSettings': run_settings, 'RunLines': run_lines, 'RunRockets': run_rockets,
          'RunBombs': run_bombs, 'RunFire': run_fire, 'RunCluster': run_cluster, 'RunGuided': run_guided, 'RunSeeker': run_seeker, 'RunHeavy': run_heavy,
-         'PointDown': point_down, 'UnexplodedBomblet': unexploded_bomblet}
+         'BombCradle': bomb_cradle, 'PointDown': point_down, 'UnexplodedBomblet': unexploded_bomblet}
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--ship', help='write the icons into this folder, and their records beside the mirror')
+    parser.add_argument('--only', choices=sorted(ICONS), help='draw this one alone')
     args = parser.parse_args(argv)
     for name, draw in ICONS.items():
+        if args.only != name if args.only else args.ship and name in ELSEWHERE:
+            continue
         size = SIZES.get(name, shapes.SIZE)
         standin = "**A stand-in**, until the owner picks a picture for it.\n\n" if name in STAND_INS else ''
         record = RECORD.format(name=name, what=WHAT[name], when=WHEN.get(name, '23 Dec 2026'), size=size, standin=standin)

@@ -137,7 +137,7 @@ aircraft parts.
 - **It never hovers.** It takes off and lands along a strip, circles where a helicopter would hold, and cannot sling a load, work
   ropes or a hoist. Its drops are passes.
 - **Crew:** two pilots, a loadmaster at the ramp, 40 seats in the hold.
-- **Its take-off roll grows with its weight**: about 12 cells light, up to 35 at its full 32,500 kg. Select it and the strip is
+- **Its take-off roll grows with its weight**: about 12 cells light, up to 35 at its full 32,500 kg. Selected, its strip is
   outlined, green when clear. **Rough ground will do.** Landing, it rolls on about 25 cells.
 - **Its fuel counts**: with full tanks it lifts about 5,800 kg. Too heavy, the button says how many kilograms to shed: **drag its
   fuel bar's target down**.
@@ -145,9 +145,9 @@ aircraft parts.
 - **It drops by parachute**: people from two doors, bundles two a second, and up to two vehicles on platforms of up to 6,000 kg
   ([dropping by parachute](air-drops-and-rescue.md#dropping-by-parachute)).
 - **Low extraction (LAPES)**: press **Low extraction**, pick where the load should touch down and the way it slides, on a clear
-  level strip. It comes down to a few feet and pulls one empty vehicle of up to 5,000 kg out on its platform, to slide about 6
-  cells and stop where you put it. It needs a heavy-drop rig in its cargo. **The load lands hard more often than by parachute, and
-  now and then the aircraft strikes the ground.** Setting: D'thorga Framework, Airdrops.
+  level strip. It comes down to a few feet and pulls one empty vehicle of up to 5,000 kg out on its platform, which stops
+  where you put it. It needs a heavy-drop rig in its cargo. **The load lands hard more often than by parachute, and
+  sometimes the aircraft strikes the ground.** Setting: D'thorga Framework, Airdrops.
 - **Defensive aids**, its upgrade: an infrared jammer and chaff and flare dispensers, cued by its missile warning receiver. Haulers
   fill the dispensers' 60 cartridges.
 - **Enemy C-27Js bring paratroopers**, and your guns can shoot them down.
@@ -159,6 +159,7 @@ aircraft parts.
 | **Stretchers** | 36 for downed people, tended by anyone in the crew who can doctor |
 | **MC-27J gun kit** | A 30 mm cannon out of the left door, worked by the loadmaster. **Told to circle, it always turns left**, so the gun faces the centre |
 | **Fire-fighting tank** | 7,950 litres. Landed beside water, **Pump water aboard** fills it in about 20 minutes (plumbing first, then a water bowser or tanker, then a river, lake or marsh within 6 cells). In the air, **Water drop pass** empties it along a 26-cell line. Full, it weighs nearly 8 tonnes more |
+| **Bomb cradle and roller floor** | One [very large bomb](bombs-from-the-ramp.md) |
 
 <!-- guide covers: Phobos_Osprey at v-22-osprey -->
 <!-- guide covers: Phobos_C27J at c-27j-spartan -->

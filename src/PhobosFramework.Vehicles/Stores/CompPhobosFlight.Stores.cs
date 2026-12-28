@@ -64,7 +64,7 @@ public partial class CompPhobosFlight
     }
 
     /// <summary>One falls from its station, forward as it was carried, unarmed.</summary>
-    void Falls(MapComponent_PhobosAttackRuns falling, ThingDef what, StationSpec station)
+    void Falls(MapComponent_PhobosAttackRuns falling, Thing what, StationSpec station)
     {
         float height = Mathf.Max(1f, climb * Props.flightHeightMetres);
         double seconds = ReleaseRule.FallSeconds(height);
@@ -73,7 +73,7 @@ public partial class CompPhobosFlight
         int now = Find.TickManager.TicksGame;
         falling.Add(new StoreInAir
         {
-            store = what, from = Vehicle, faction = Vehicle.Faction, fromX = (float)left.X, fromZ = (float)left.Z, fromHeight = height, toX = (float)to.X, toZ = (float)to.Z,
+            store = what.def, kilograms = StoreWeight.Now(what), from = Vehicle, faction = Vehicle.Faction, fromX = (float)left.X, fromZ = (float)left.Z, fromHeight = height, toX = (float)to.X, toZ = (float)to.Z,
             heading = heading, leftTick = now, landTick = now + Mathf.Max(1, Mathf.RoundToInt((float)seconds * TicksPerSecond)), unarmed = true,
         });
     }
@@ -90,7 +90,8 @@ public static class UnarmedFalls
         FleckMaker.ThrowDustPuffThick(cell.ToVector3Shifted(), map, 2.5f, Color.grey);
         if (cell.GetRoof(map) is { isThickRoof: true }) return;
         if (cell.Roofed(map) && cell.GetEdifice(map) is not { def.Fillage: FillCategory.Full }) RoofCollapserImmediate.DropRoofInCells(cell, map);
-        int harm = HungStoresRule.FallHarm(what.BaseMass), hit = 0;
+        float kilograms = store.kilograms > 0f ? store.kilograms : what.BaseMass;
+        int harm = HungStoresRule.FallHarm(kilograms), hit = 0;
         foreach (Thing thing in cell.GetThingList(map).ToList())
         {
             if (thing.Destroyed || !thing.def.useHitPoints && thing is not Pawn) continue;
@@ -98,6 +99,6 @@ public static class UnarmedFalls
             hit++;
         }
         if (Seen.Wants("aircraft.store-fell", store.from))
-            Seen.Note("aircraft.store-fell", store.from, what.label, values: new List<KeyValuePair<string, double>> { new("harm", harm), new("hit", hit), new("kilograms", what.BaseMass) });
+            Seen.Note("aircraft.store-fell", store.from, what.label, values: new List<KeyValuePair<string, double>> { new("harm", harm), new("hit", hit), new("kilograms", kilograms) });
     }
 }

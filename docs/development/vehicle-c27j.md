@@ -103,7 +103,7 @@ explained in a comment beside it there. The main ones:
 - **Risk**: the load lands hard more often than by parachute **[A]**; the aircraft can strike the ground (a small chance **[A]**,
   damaging its landing gear and belly, rarely more), after the two fatal LAPES crashes of 1982 and 1987 **[S]**.
 
-## The upgrade tree (owner's card: all four fits; agent's layout)
+## The upgrade tree (owner's card: the first four fits; the fifth is the owner's too, 29 Dec 2026; agent's layout)
 
 | Node | What it does | Real basis |
 | --- | --- | --- |
@@ -111,8 +111,9 @@ explained in a comment beside it there. The main ones:
 | Stretchers | **Built** (Vehicles 0.128.0): 36 stretchers in the hold, carried and tended as the litter kit's (Framework's `Phobos_Litters`); 360 kg **[A]**; either/or with the gun kit and the tank (they fill the hold) | **[P1]** |
 | MC-27J gun kit | **Built**: a 30 mm gun on a pallet (`Phobos_C27J_GunKit`, 200 rounds a minute **[S]**, 45 cells, 75 with Combat Extended's 30x173 mm **[A]**), out of the left door, worked by the loadmaster; its side-gun marker makes it circle left; 1,000 kg **[A]**; either/or with the stretchers and the tank | Leonardo's MC-27J **[S]** |
 | Fire-fighting tank | **Built**: a roll-on tank of 7,950 L (Framework's `CompPhobosFireTank`), pumped from open water at 400 L a minute within 6 cells **[A]**, emptied along a water drop pass 3 cells wide at 100 L a cell (the bucket's rule); 2,000 kg empty **[A]**, its water weighed as cargo; either/or with the others | Leonardo's fit **[P1]** |
+| Bomb cradle and roller floor | **Built** (Vehicles 0.185.0): one very large bomb, filled and fuzed in the hold and let go over the ramp; 400 kg **[A]**; either/or with the others. The whole of it: [bombs from the ramp](ramp-bombs.md) | None known for her; C-130s dropped such bombs **[S]** |
 
-The three hold fits are either/or (they fill the same hold); defensive aids stand alone. The tree's Mermaid diagram comes from
+The four hold fits are either/or (they fill the same hold); defensive aids stand alone. The tree's Mermaid diagram comes from
 `scripts/check-upgrade-trees.py --write` once built.
 
 <!-- upgrade-tree: Phobos_C27J_UpgradeTree -->
@@ -122,6 +123,7 @@ flowchart TB
     Stretchers["Stretchers"]
     GunKit["MC-27J gun kit"]
     FireTank["Fire-fighting tank"]
+    BombCradle["Bomb cradle and roller floor"]
   end
   DefensiveAids["Defensive aids"]
 ```

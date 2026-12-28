@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The three very large bombs the C-27J drops from her ramp (D'thorga Vehicles 0.185.0, slice rb-s3; docs/development/ramp-bombs.md, RB23 to RB30). The item is
+       the empty case at its real weight in steel, half a kilogram a unit; haulers fill it in her hold with what the filling lists, and somebody fuzes it
+       there. The amounts are the owner's (29 Dec 2026: "Precious"), far short of the real weight on purpose; with Combat Extended they are
+       FSX and prometheum instead (Mods/CombatExtended/Patches/C27J_Bombs.xml). The bursts are authored: the first zones of the M121 and the BLU-82 are the
+       size of the clearings the real ones made. Names are saved in the game: never rename one. -->
+  <ThingDef Name="PhobosRampBombBase" ParentName="ResourceBase" Abstract="True">
+    <thingClass>ThingWithComps</thingClass>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Phobos/Vehicles/RampStores/Case</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2, 2)</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <drawGUIOverlay>false</drawGUIOverlay>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <tradeTags>
+      <li>DThorga_Munitions</li>
+    </tradeTags>
+    <statBases>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+    <recipeMaker>
+      <researchPrerequisite>PhobosResearch_LargeBombs</researchPrerequisite>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRampBombBase">
+    <defName>PhobosRampBomb_MediumCase</defName>
+    <label>M121 bomb</label>
+    <description>A bomb of four and a half tonnes, first made to clear a landing place out of forest in one burst. It slides down a cargo ramp and falls slowly under a small parachute. What is made at the bench is its empty case: it is filled and fuzed in the hold it will be dropped from.</description>
+    <statBases>
+      <MaxHitPoints>600</MaxHitPoints>
+      <Mass>850</Mass>
+      <WorkToMake>6000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>1700</Steel>
+      <Cloth>40</Cloth>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>9</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <comps>
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosBombFilling">
+        <filledKilograms>4500</filledKilograms>
+        <filling>
+          <Chemfuel>1500</Chemfuel>
+        </filling>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosCarriedStoreExtension">
+        <storeClass>PhobosStoreClass_LargeBomb</storeClass>
+        <plainly>4.5-tonne bomb, falls by parachute</plainly>
+        <bursts>false</bursts>
+      </li>
+      <li Class="Phobos.VehicleSystems.PhobosStoreExtension">
+        <kind>PhobosAttackRun_Heavy</kind>
+        <drawLength>2.6</drawLength>
+        <drawWidth>1.3</drawWidth>
+        <fallingPath>Phobos/Vehicles/RampStores/BombM</fallingPath>
+      </li>
+      <li Class="Phobos.VehicleSystems.PhobosLargeBurst">
+        <flattenedCells>15</flattenedCells>
+        <hurtCells>26</hurtCells>
+        <heardCells>39</heardCells>
+        <craterCells>3</craterCells>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRampBombBase">
+    <defName>PhobosRampBomb_HeavyCase</defName>
+    <label>BLU-82 bomb</label>
+    <description>A bomb of nearly seven tonnes with a long rod on its nose, so that it bursts just above the ground and fells every tree around. It falls under a small parachute. What is made at the bench is its empty case: it is filled and fuzed in the hold it will be dropped from.</description>
+    <statBases>
+      <MaxHitPoints>700</MaxHitPoints>
+      <Mass>1090</Mass>
+      <WorkToMake>8000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>2180</Steel>
+      <Cloth>60</Cloth>
+      <ComponentIndustrial>6</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>10</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <comps>
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosBombFilling">
+        <filledKilograms>6800</filledKilograms>
+        <filling>
+          <Chemfuel>2300</Chemfuel>
+        </filling>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosCarriedStoreExtension">
+        <storeClass>PhobosStoreClass_LargeBomb</storeClass>
+        <plainly>6.8-tonne bomb, falls by parachute</plainly>
+        <bursts>false</bursts>
+      </li>
+      <li Class="Phobos.VehicleSystems.PhobosStoreExtension">
+        <kind>PhobosAttackRun_Heavy</kind>
+        <drawLength>3.4</drawLength>
+        <drawWidth>1.7</drawWidth>
+        <fallingPath>Phobos/Vehicles/RampStores/BombBLU</fallingPath>
+      </li>
+      <li Class="Phobos.VehicleSystems.PhobosLargeBurst">
+        <flattenedCells>26</flattenedCells>
+        <hurtCells>45</hurtCells>
+        <heardCells>68</heardCells>
+        <craterCells>5</craterCells>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRampBombBase">
+    <defName>PhobosRampBomb_MassiveCase</defName>
+    <label>MOAB bomb</label>
+    <description>The largest bomb an aeroplane drops, nearly ten tonnes, with wings and lattice fins that steer it by the navigation signal. It is drawn out of the ramp by a parachute. What is made at the bench is its empty case: it is filled and fuzed in the hold it will be dropped from.</description>
+    <statBases>
+      <MaxHitPoints>900</MaxHitPoints>
+      <Mass>1370</Mass>
+      <WorkToMake>12000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>2740</Steel>
+      <Cloth>60</Cloth>
+      <ComponentIndustrial>8</ComponentIndustrial>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>12</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <comps>
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosBombFilling">
+        <filledKilograms>9840</filledKilograms>
+        <filling>
+          <Chemfuel>3400</Chemfuel>
+        </filling>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosCarriedStoreExtension">
+        <storeClass>PhobosStoreClass_LargeBomb</storeClass>
+        <plainly>9.8-tonne bomb, steers by satellite</plainly>
+        <bursts>false</bursts>
+      </li>
+      <li Class="Phobos.VehicleSystems.PhobosStoreExtension">
+        <kind>PhobosAttackRun_Heavy</kind>
+        <guidance>Satellite</guidance>
+        <driftCellsPerSecond>0</driftCellsPerSecond>
+        <drawLength>6</drawLength>
+        <drawWidth>1.6</drawWidth>
+        <fallingPath>Phobos/Vehicles/RampStores/BombMOAB</fallingPath>
+      </li>
+      <li Class="Phobos.VehicleSystems.PhobosLargeBurst">
+        <flattenedCells>30</flattenedCells>
+        <hurtCells>52</hurtCells>
+        <heardCells>78</heardCells>
+        <craterCells>6</craterCells>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

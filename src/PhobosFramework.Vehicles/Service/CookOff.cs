@@ -27,6 +27,9 @@ public static class CookOff
 
     static bool Enabled => VehicleSystemsMod.Settings.ammoCookOff && !VehicleSystemsMod.Settings.showOnly && CombatExtendedAmmo.SystemOn;
 
+    /// <summary>Whether a fire may set off a very large bomb aboard (Framework 0.963.0; RB29): the player's setting alone, as such a bomb needs no ammunition system.</summary>
+    public static bool FireMayBurst => VehicleSystemsMod.Settings.ammoCookOff && !VehicleSystemsMod.Settings.showOnly;
+
     /// <summary>Whether ammunition may go up at all now; the turret-blown-off reaction follows it (Framework 0.116.0, T8).</summary>
     public static bool Allowed => Enabled;
 
@@ -50,7 +53,8 @@ public static class CookOff
         VehiclePawn vehicle = comp.Vehicle;
         if (vehicle == null || !vehicle.Spawned) return;
         float fire = comp.FireShare;
-        if (fire <= 0f || !Enabled) return;
+        vehicle.GetComp<CompPhobosStores>()?.FireLook(fire > 0f);
+        if (fire <= 0f || !Enabled || !vehicle.Spawned) return;
         float kilograms = AmmoKilograms(vehicle);
         PhobosVehicleRulesDef rules = PhobosVehicleRulesDef.Current<PhobosVehicleRulesDef>();
         double mtb = CookOffRule.MeanHoursBetween(fire, kilograms, rules.cookOffMtbHours);

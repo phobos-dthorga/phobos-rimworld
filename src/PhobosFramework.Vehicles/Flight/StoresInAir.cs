@@ -31,8 +31,9 @@ public sealed class StoreInAir : IExposable
     /// <summary>What the plan fixed: the share of its strip of fire the weather leaves, and whether some bomblets fail.</summary>
     public float stripShare = 1f;
     public bool duds;
-    /// <summary>Dropped, not aimed (Framework 0.929.0): it falls unarmed, whatever it is.</summary>
+    /// <summary>Dropped, not aimed (Framework 0.929.0): it falls unarmed, whatever it is; and what it weighed then (Framework 0.963.0), 0 for its own Mass.</summary>
     public bool unarmed;
+    public float kilograms;
     /// <summary>A heavy bomb's (Framework 0.962.0; RB17 to RB19): its mark, how far the wind its crew read carries it over the whole fall, cells east and north,
     /// and whether it bursts on the ground.</summary>
     public float markX, markZ, windX, windZ;
@@ -70,6 +71,7 @@ public sealed class StoreInAir : IExposable
         Scribe_Values.Look(ref stripShare, "stripShare", 1f);
         Scribe_Values.Look(ref duds, "duds");
         Scribe_Values.Look(ref unarmed, "unarmed");
+        Scribe_Values.Look(ref kilograms, "kilograms");
         Scribe_Values.Look(ref markX, "markX");
         Scribe_Values.Look(ref markZ, "markZ");
         Scribe_Values.Look(ref windX, "windX");
@@ -425,6 +427,9 @@ public sealed class MapComponent_PhobosAttackRuns : MapComponent
 public static class StoreDrawing
 {
     static readonly Material Shadow = MaterialPool.MatFrom("Things/Skyfaller/SkyfallerShadowCircle", ShaderDatabase.Transparent);
+    static readonly Material Canopy = MaterialPool.MatFrom("Phobos/VehicleSystems/Airdrop/CanopyOpen", ShaderDatabase.Cutout);
+    /// <summary>The canopy that slows a heavy bomb: how wide it is beside the bomb's length, and how far behind it (authored).</summary>
+    const float CanopyWidth = 1.3f, CanopyBehind = 1.15f;
     static readonly Material Bomblet = SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.15f, 0.15f, 0.14f));
 
     public static void Draw(StoreInAir store, Vector3 at, float heightMetres, float through, float opens)
@@ -453,8 +458,17 @@ public static class StoreDrawing
         Quaternion turned = Quaternion.AngleAxis(store.heading, Vector3.up);
         var shadowAt = new Vector3(at.x + (float)ox, ground, at.z + (float)oz);
         Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(shadowAt, turned, new Vector3(width, 1f, length)), Shadow, 0);
-        if (def.graphic is not { } graphic) return;
-        Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, air, at.z), turned, new Vector3(width * size, 1f, length * size)),
-            graphic.MatSingle, 0);
+        // One its parachute slows trails it, over the bomb, as the canopy is higher (Framework 0.963.0; RB15). One that was shed never opens it.
+        if (!store.unarmed && figures!.kind!.shape == RunShape.Heavy)
+        {
+            Vector3 behind = new Vector3(at.x, air + 0.02f, at.z) - turned * Vector3.forward * (length * size * CanopyBehind);
+            GenDraw.DrawLineBetween(new Vector3(at.x, air + 0.01f, at.z), behind, SimpleColor.White, 0.06f);
+            float wide = length * size * CanopyWidth;
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(behind, turned, new Vector3(wide, 1f, wide)), Canopy, 0);
+        }
+        Material? picture = figures?.FallingPicture;
+        if (picture != null) width = length;
+        else if ((picture = def.graphic?.MatSingle) == null) return;
+        Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, air, at.z), turned, new Vector3(width * size, 1f, length * size)), picture, 0);
     }
 }

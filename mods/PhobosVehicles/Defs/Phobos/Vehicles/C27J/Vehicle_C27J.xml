@@ -630,6 +630,30 @@
     <comps>
       <!-- Guns filled by hand while parked, by several at once (0.174.0, slice ar-s5; AR41). -->
       <li Class="Phobos.VehicleSystems.CompProperties_PhobosGunLoading" />
+      <!-- One station, in her hold, that the bomb cradle brings (D'thorga Vehicles 0.185.0; docs/development/ramp-bombs.md, RB23). 10,000 kg is beyond her
+           maker's figure for one load dropped by parachute, so the largest bomb fits [A]. The ramp takes 4 seconds to open, and adds 5 m2 to what a radar
+           sees while it is [A]. Its key is saved: never rename it. -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosStores">
+        <doorTicks>240</doorTicks>
+        <doorStaysTicks>180</doorStaysTicks>
+        <doorsSquareMetres>5</doorsSquareMetres>
+        <stations>
+          <li>
+            <key>Hold</key>
+            <label>hold and ramp</label>
+            <place>Bay</place>
+            <mostKilograms>10000</mostKilograms>
+            <classes>
+              <li>PhobosStoreClass_LargeBomb</li>
+            </classes>
+            <part>AftHold</part>
+            <along>-3</along>
+            <needs>Phobos_BombCradle</needs>
+            <sheds>true</sheds>
+            <fillsHold>true</fillsHold>
+          </li>
+        </stations>
+      </li>
       <!-- Damage pictures while a part is below 60% health (D'thorga Vehicles 0.129.0; the owner saw the parts cut on 27 Nov 2026): the
            bulk tanker's marks clipped to each part's outline from Segment Anything, by assets/phobos-vehicles/export_c27j.py, as the
            Osprey's are. Agent placements. Over the fits' overlays (layer 1), under nothing else. -->

@@ -1,0 +1,110 @@
+[
+ {
+  "name": "ramp-bombs-large",
+  "title": "The three very large bombs from the ramp, and an empty case",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosPatches/Mods/HarrierVtol/Textures/Phobos/VehiclePatches/BombCaseMk84.png",
+    "role": "our approved small case from the same game: match its outline weight, flat shading and finish only; do not draw it"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosRampBomb_M, PhobosRampBomb_BLU, PhobosRampBomb_MOAB falling, and the case each lies in store as (docs/development/ramp-bombs.md, RB23 to RB30, slice rb-s3)",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/RampStores",
+   "size": "the largest is drawn 6 cells long as it falls, 768 px in game; near 900 px here",
+   "why": "they fall over the map and lie in store, so in the game world and the paid route (assets/AGENTS.md)",
+   "note": "four on one sheet, to spend less; a script cuts them apart. Every nose points up, so the game can turn them",
+   "cut": "ai",
+   "sheet": [
+    4,
+    1
+   ],
+   "pieces": [
+    {
+     "name": "BombM",
+     "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/RampStores/BombM.png",
+     "size": 512,
+     "square": true
+    },
+    {
+     "name": "BombBLU",
+     "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/RampStores/BombBLU.png",
+     "size": 512,
+     "square": true
+    },
+    {
+     "name": "BombMOAB",
+     "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/RampStores/BombMOAB.png",
+     "size": 1024,
+     "square": true
+    },
+    {
+     "name": "Case",
+     "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/RampStores/Case.png",
+     "size": 256,
+     "square": true
+    }
+   ]
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Show no perspective and no tilt.\n\nBACKGROUND: plain pure white, everywhere, edge to edge. No black, no dark backdrop, no gradient, no vignette, no glow, no halo and no shadow anywhere. The white must touch each object's black outline directly on every side.\n\nCreate ORIGINAL game sprites: a SHEET OF 4 SEPARATE LONG OBJECTS, each lying flat and seen from straight above, each pointing straight UP the canvas, in 4 equal columns in one row. Each is centred in its own column and touches no other: wide clear white lies between them. Nothing joins them, and nothing else is in the picture.\n\n1. FIRST COLUMN: a short, very fat steel cylinder, about twice as long as it is wide, dark olive green. A smoothly rounded top end with one short thin grey steel rod standing out of its very tip. Two welded seams run across it. Two small square lifting lugs on its middle line. Its bottom end is a slightly narrower plain steel ring with four short straight plates.\n2. SECOND COLUMN: a big fat drum-shaped steel tank, about two and a half times as long as it is wide, pale grey-green. A blunt cone for its top end, and out of the tip of the cone a LONG THIN straight grey steel rod, a third as long as the drum. Three darker bands run across the drum. Its bottom end is a flat round steel plate with a square folded canvas pack strapped to it.\n3. THIRD COLUMN: a very long, slim, smooth tube, about eight times as long as it is wide, olive green, filling nearly the full height of the canvas. A sharp pointed top end with one narrow dull yellow band behind the point. Two short, straight, stubby wings stand out left and right at its middle. At its bottom end four small square lattice panels, like little window grilles, stand out round the tube.\n4. FOURTH COLUMN: an EMPTY steel shell taken apart, dull bare grey-green steel: two long half-round trough sections lying side by side with their hollow dark insides facing up and a row of bolts along each edge, and above them a separate hollow cone. The three parts lie close together as one bundle, held by two brown straps.\n\nImage 1 is an approved item from the same game: match its outline weight, flat shading and finish only; draw completely different objects.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, a muted palette, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. Each must read at once when drawn only 100 pixels long.\n\nNo ground, floor, trailer, stand, people, hands, text, letters, numbers, logos, flags, fire, smoke, sparks, parachute or loose cables."
+ },
+ {
+  "name": "ramp-bombs-small",
+  "title": "The smaller loads from the ramp: a fire bomb, a cluster bomb and a pallet of fuel drums",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosPatches/Mods/HarrierVtol/Textures/Phobos/VehiclePatches/BombCaseMk84.png",
+    "role": "our approved small case from the same game: match its outline weight, flat shading and finish only; do not draw it"
+   }
+  ],
+  "art_plan": {
+   "item": "the fire bomb and cluster bomb of slice rb-s4, and the pallet of fuel drums of rb-s5 (docs/development/ramp-bombs.md, RB31, RB32)",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/RampStores",
+   "size": "about 2 cells each, 256 px in game; near 500 px here",
+   "why": "they fall over the map and lie in store, so in the game world and the paid route (assets/AGENTS.md)",
+   "note": "three on one sheet, to spend less; a script cuts them apart",
+   "cut": "ai",
+   "sheet": [
+    3,
+    1
+   ],
+   "pieces": [
+    {
+     "name": "BombFire",
+     "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/RampStores/BombFire.png",
+     "size": 256,
+     "square": true
+    },
+    {
+     "name": "BombCluster",
+     "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/RampStores/BombCluster.png",
+     "size": 256,
+     "square": true
+    },
+    {
+     "name": "DrumPallet",
+     "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/RampStores/DrumPallet.png",
+     "size": 256,
+     "square": true
+    }
+   ]
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Show no perspective and no tilt.\n\nBACKGROUND: plain pure white, everywhere, edge to edge. No black, no dark backdrop, no gradient, no vignette, no glow, no halo and no shadow anywhere. The white must touch each object's black outline directly on every side.\n\nCreate ORIGINAL game sprites: a SHEET OF 3 SEPARATE OBJECTS, each lying flat and seen from straight above, in 3 equal columns in one row. Each is centred in its own column and touches no other: wide clear white lies between them. Nothing joins them, and nothing else is in the picture.\n\n1. FIRST COLUMN: a long smooth cigar-shaped metal canister pointing straight UP the canvas, about five times as long as it is wide, bare dull silver aluminium, both ends drawn out to a soft point, no fins and no wings. Two small square lifting lugs on its middle line, one round filler cap near each end, and one narrow red band behind the top end.\n2. SECOND COLUMN: a long blunt canister pointing straight UP the canvas, about five times as long as it is wide, olive green, with a short rounded top end and one narrow dull yellow band behind it. One straight seam runs down its whole length, where the case would open. Four short square-cut fins stand out at its bottom end.\n3. THIRD COLUMN: a square flat pallet of worn pale wood planks, its edges straight up and down the canvas, carrying FOUR round steel drums standing upright close together, two by two, so that each drum is seen from above as a round lid with a raised rim and one small screw cap. The drums are faded red-brown. Two crossed brown webbing straps run over them to the pallet's edges, and a small dull orange tube is tied where the straps cross.\n\nImage 1 is an approved item from the same game: match its outline weight, flat shading and finish only; draw completely different objects.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, a muted palette, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. Each must read at once when drawn only 100 pixels long.\n\nNo ground, floor, trailer, stand, people, hands, text, letters, numbers, logos, flags, fire, smoke, sparks, parachute or loose cables."
+ }
+]

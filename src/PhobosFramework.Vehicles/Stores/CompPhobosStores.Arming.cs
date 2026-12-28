@@ -3,6 +3,7 @@ using Phobos.Framework;
 using Phobos.Framework.Items;
 using Phobos.Framework.Rules;
 using Phobos.Framework.TopUp;
+using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
 using UnityEngine;
 using Vehicles;
@@ -25,10 +26,13 @@ public sealed partial class CompPhobosStores : ITopUpMany
         if (stations.Count == 0 || !OnTheGround) return;
         for (int i = 0; i < stations.Count; i++)
         {
-            if (stations[i].Wants is not { } wants) continue;
-            int at = into.FindIndex(w => w.Material == wants.What);
-            if (at < 0) into.Add(new TopUpWant(wants.What, wants.Count, 1));
-            else into[at] = new TopUpWant(wants.What, into[at].Amount + wants.Count, 1);
+            if (HoldTaken(stations[i])) continue;
+            foreach ((ThingDef what, int count) in stations[i].Wants())
+            {
+                int at = into.FindIndex(w => w.Material == what);
+                if (at < 0) into.Add(new TopUpWant(what, count, 1));
+                else into[at] = new TopUpWant(what, into[at].Amount + count, 1);
+            }
         }
     }
 
@@ -43,9 +47,11 @@ public sealed partial class CompPhobosStores : ITopUpMany
         int taken = 0;
         for (int i = 0; i < stations.Count && !brought.Destroyed && hands.Contains(brought); i++)
         {
-            if (stations[i].Wants is not { } wants || wants.What != what) continue;
-            int some = Mathf.Min(wants.Count, brought.stackCount);
-            taken += stations[i].Pod is { } pod && what != stations[i].Store ? LoadPod(pod, brought, some) : ThingMoves.Transfer(hands, brought, stations[i].Held, some);
+            if (HoldTaken(stations[i]) || stations[i].WantsOf(what) is not (> 0 and var wants)) continue;
+            int some = Mathf.Min(wants, brought.stackCount);
+            taken += what == stations[i].Store ? ThingMoves.Transfer(hands, brought, stations[i].Held, some)
+                : stations[i].Pod is { } pod ? LoadPod(pod, brought, some)
+                : stations[i].Bomb is { } bomb ? FillBomb(bomb, brought, some) : ThingMoves.Transfer(hands, brought, stations[i].Held, some);
         }
         if (taken == 0) return 0;
         Changed();
@@ -73,6 +79,39 @@ public sealed partial class CompPhobosStores : ITopUpMany
                 new("things", count), new("before", before), new("rounds", pod.Rounds), new("most", pod.Most),
             });
         return count;
+    }
+
+    /// <summary>A bomb takes its filling, and what it was is no more. Returns how many things it took.</summary>
+    int FillBomb(CompPhobosBombFilling bomb, Thing brought, int count)
+    {
+        float before = bomb.Kilograms;
+        string what = brought.def.label;
+        bomb.Fill(brought.def, count);
+        brought.SplitOff(count).Destroy();
+        string variant = bomb.Stage == BombStage.Filling ? "part" : "full";
+        if (Seen.Wants("aircraft.bomb-filled", Vehicle, variant))
+            Seen.Note("aircraft.bomb-filled", Vehicle, what, variant, new List<KeyValuePair<string, double>>
+            {
+                new("things", count), new("share", bomb.Share), new("gained", bomb.Kilograms - before), new("kilograms", bomb.Kilograms), new("armers", Armers()),
+            });
+        return count;
+    }
+
+    /// <summary>Whether a station waits for the hold it lies in: a vehicle stands there, and nothing of it hangs yet.</summary>
+    bool HoldTaken(StoreStation station) => station.Spec is { fillsHold: true } && station.Held.Count == 0 && station.Plan.Store != null
+        && Vehicle.GetComp<CompPhobosHold>() is { Held.Count: > 0 };
+
+    /// <summary>What lies in the hold on a station of hers, so that no vehicle can be driven in; or null.</summary>
+    public Thing? InTheHold
+    {
+        get
+        {
+            for (int i = 0; i < stations.Count; i++)
+            {
+                if (stations[i].Spec is { fillsHold: true } && stations[i].Hung is { } hung) return hung;
+            }
+            return null;
+        }
     }
 
     /// <summary>How many people are bringing something to her, or taking something off, now.</summary>
@@ -104,17 +143,17 @@ public sealed partial class CompPhobosStores : ITopUpMany
         if (stations.Count == 0 || !OnTheGround) return -1;
         for (int i = 0; i < stations.Count; i++)
         {
-            if (stations[i].InTheWay != null && !AtWork(i, by)) return i;
+            if (stations[i].InTheWay != null && !AtWork(i, by, StoresDefOf.PhobosVehicleSystems_TakeOffStore)) return i;
         }
         return -1;
     }
 
-    bool AtWork(int station, Pawn except)
+    bool AtWork(int station, Pawn except, JobDef at)
     {
         List<Pawn> pawns = Vehicle.Map.mapPawns.SpawnedPawnsInFaction(except.Faction);
         for (int i = 0; i < pawns.Count; i++)
         {
-            if (pawns[i] != except && pawns[i].CurJob is { } job && job.def == StoresDefOf.PhobosVehicleSystems_TakeOffStore && job.targetA.Thing == Vehicle && job.count == station)
+            if (pawns[i] != except && pawns[i].CurJob is { } job && job.def == at && job.targetA.Thing == Vehicle && job.count == station)
                 return true;
         }
         return false;
@@ -122,13 +161,14 @@ public sealed partial class CompPhobosStores : ITopUpMany
 
     /// <summary>How long taking off what is in the way at a station takes, ticks; 0 when nothing is.</summary>
     public int TicksToTakeOff(int station) =>
-        station >= 0 && station < stations.Count && stations[station].InTheWay is { } thing ? HungStoresRule.FitTicks(thing.def.BaseMass * thing.stackCount) : 0;
+        station >= 0 && station < stations.Count && stations[station].InTheWay is { } thing ? HungStoresRule.FitTicks(StoreWeight.Handled(thing) * thing.stackCount) : 0;
 
     /// <summary>Takes off what is in the way at a station and sets it down beside whoever did it. The thing set down, or null.</summary>
     public Thing? TakeOff(int station, Pawn by)
     {
         if (station < 0 || station >= stations.Count || !OnTheGround || stations[station].InTheWay is not { } thing) return null;
-        string label = thing.LabelNoCount;
+        string label = thing.def.label;
+        Empty(thing, by.Position, by.Map, 0, "taken off");
         if (!stations[station].Held.TryDrop(thing, by.Position, by.Map, ThingPlaceMode.Near, out Thing dropped)) return null;
         Changed();
         if (Seen.Wants("aircraft.store-taken-off", Vehicle))

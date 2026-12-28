@@ -869,6 +869,7 @@ public class VehicleSystemsMod : SettingsBookMod
         Tick("vehicles.slingHeatDerating", "PhobosSling_SettingHeat", () => Settings.slingHeatDerating, x => Settings.slingHeatDerating = x, Defaults.slingHeatDerating);
         Tick("vehicles.slingWeather", "PhobosSling_SettingWeather", () => Settings.slingWeather, x => Settings.slingWeather = x, Defaults.slingWeather);
         Tick("vehicles.slingSlowFlight", "PhobosSling_SettingSlowFlight", () => Settings.slingSlowFlight, x => Settings.slingSlowFlight = x, Defaults.slingSlowFlight);
+        Tick("vehicles.largeBombs", "PhobosVehicleSystems_SettingLargeBombs", () => Settings.largeBombs, x => Settings.largeBombs = x, Defaults.largeBombs);
         Tick("vehicles.aircraftShotDown", "PhobosVehicleSystems_SettingShotDown", () => Settings.aircraftShotDown, x => Settings.aircraftShotDown = x, Defaults.aircraftShotDown);
         Tick("vehicles.slingGroundCrew", "PhobosSling_SettingCrew", () => Settings.slingGroundCrew, x => Settings.slingGroundCrew = x, Defaults.slingGroundCrew);
         Tick("vehicles.depotFuelAgeing", "PhobosDepot_SettingFuelAgeing", () => Settings.depotFuelAgeing, x => Settings.depotFuelAgeing = x, Defaults.depotFuelAgeing);

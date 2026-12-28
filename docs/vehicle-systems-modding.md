@@ -1945,8 +1945,8 @@ To give your own forward gun a run, add the extension to its `Vehicles.VehicleTu
 
 ### Bombs, rockets and missiles
 
-Eight kinds ship: `PhobosAttackRun_GunLine`, `_Rockets`, `_Bombs`, `_Incendiary`, `_Cluster`, `_Guided`, `_Seeker` and `_Heavy`. **No aircraft of ours carries
-the last seven yet**; the dev action **Aircraft: fit a test load...** hangs one of each on any aircraft, from the Defs in `AttackRuns_Stores.xml`.
+Eight kinds ship: `PhobosAttackRun_GunLine`, `_Rockets`, `_Bombs`, `_Incendiary`, `_Cluster`, `_Guided`, `_Seeker` and `_Heavy`. **The C-27J
+carries the last; no aircraft of ours carries the six between yet**. The dev action **Aircraft: fit a test load...** hangs one of each on any aircraft, from the Defs in `AttackRuns_Stores.xml`.
 Something an aircraft lets go of names its kind on its own ThingDef:
 
 ```xml
@@ -1968,6 +1968,7 @@ Something an aircraft lets go of names its kind on its own ThingDef:
 | `guidance`, `reachCells`, `driftCellsPerSecond` | `Laser` or `Satellite`; how far it reaches from where it leaves (60); how fast it runs long once it is lost (3). |
 | `seeker`, `seekCells` | `Emitter`: it follows a radar or a jammer that transmits, and looks this far round for another (12). |
 | `trail`, `releaseSound`, `drawLength`, `drawWidth` | Smoke behind it, its sound as it leaves, and the size its own picture is drawn at in the air. |
+| `fallingPath` | The picture of it on its way down, where the item looks otherwise (its own). |
 
 | More fields of the kind | What they do (default) |
 | --- | --- |
@@ -2057,6 +2058,8 @@ Give the vehicle the comp:
 | `part` | The vehicle part it hangs from, or whose door covers it. A hit there reaches what hangs there, and a bay whose part is badly hurt is jammed. |
 | `aside`, `along` | Cells to the right of the aircraft's middle and ahead of it: where it shows on the picture, and where a bomb falls from. |
 | `twin` | The station opposite, which "both sides at once" fills too. |
+| `needs` | A vehicle stat: she has the station only while it is above 0, so an upgrade can bring one (none). |
+| `sheds`, `fillsHold` | A drop of stores lets it go though it is inside (false); it takes the hold a vehicle would be driven into (false). |
 
 Beside the stations: `doorTicks` and `doorStaysTicks` (90 each), `doorsSquareMetres` (what an open bay adds to its radar cross-section, 1), `doorJamsBelow` (0.3 of
 the part's health) and `guidePage`.
@@ -2069,7 +2072,7 @@ A store's own Def has this extension, and `PhobosStoreExtension` too when a run 
 
 | Field of `PhobosCarriedStoreExtension` | What it does (default) |
 | --- | --- |
-| `storeClass` | Its class. **Required.** Nine ship: `PhobosStoreClass_GunPod`, `_Bomb`, `_GuidedBomb`, `_Incendiary`, `_ClusterBomb`, `_RocketPod`, `_AirToAir`, `_AntiRadar` and `_Pod`. |
+| `storeClass` | Its class. **Required.** Ten ship: `PhobosStoreClass_GunPod`, `_Bomb`, `_GuidedBomb`, `_Incendiary`, `_ClusterBomb`, `_RocketPod`, `_AirToAir`, `_AntiRadar`, `_Pod` and `_LargeBomb`. |
 | `plainly` | What it is, in a few plain words, shown under its name. |
 | `perStation` | How many go on one station's rack (1). |
 | `outsideSquareMetres`, `outsideLoss` | Each one's radar cross-section in the open (0.1), and the share of the aircraft's reach it costs there (0.03). |
@@ -2079,6 +2082,9 @@ A store's own Def has this extension, and `PhobosStoreExtension` too when a run 
   lists. That Def gives its `projectile`, `shotSound`, first fire mode, `magazineCapacity`, `ammunition` and `chargePerAmmoCount`, and names a gun line's run kind with
   `PhobosAttackRunExtension`; `CETurretDataDefModExtension` gives its Combat Extended ammunition set. The pod is made full, keeps its rounds wherever it goes, and is
   refilled by the people who arm the aircraft. Its `stackLimit` is 1.
+- **A bomb too heavy to be made whole** (Framework 0.963.0) is an item that is its empty case, with `Phobos.VehicleSystems.CompProperties_PhobosBombFilling`:
+  `filledKilograms` (what it weighs full), `filling` (things and how many), `fuzeSkill` (8) and `fuzeTicks` (2500). Its `stackLimit` is 1 and its `Mass` the case's. The people who
+  arm the aircraft fill it aboard, and a crafter then fuzes it. `Bombs_C27J.xml` in D'thorga Vehicles has three.
 - **Its weight is the item's own `Mass`**, which counts in the aircraft's from the moment it hangs there until it leaves.
 - **Your own class** is a `PhobosStoreClassDef`: `color`, a mark (`markShape`, `markBar`, `markLetter`), `weapon` (true: an aircraft with none left has run dry) and
   `leaves` (true: it is not counted on for the landing at home).

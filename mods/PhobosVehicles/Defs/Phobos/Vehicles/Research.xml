@@ -282,6 +282,25 @@
     </modExtensions>
   </ResearchProjectDef>
 
+  <!-- The bombs of tonnes the C-27J drops from her ramp (docs/development/ramp-bombs.md; D'thorga Vehicles 0.185.0). Cost and place authored: beside her. -->
+  <ResearchProjectDef ParentName="PhobosResearchTruckBase">
+    <defName>PhobosResearch_LargeBombs</defName>
+    <label>very large bombs</label>
+    <description>Bombs of five to ten tonnes, cast as empty cases, filled in an aircraft's hold and slid down its ramp under a parachute. Unlocks the C-27J Spartan's bomb cradle, and the M121, BLU-82 and MOAB bombs.</description>
+    <baseCost>3500</baseCost>
+    <researchViewX>4</researchViewX>
+    <researchViewY>5.93</researchViewY>
+    <prerequisites>
+      <li>PhobosResearch_C27J</li>
+    </prerequisites>
+    <!-- Brand new: it replaces nothing an existing colony has already researched. -->
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
+
   <!-- The V-22 Osprey's upgrades, each its own small project (the record's "Cost and research", decided as written by the owner on
        18 Nov 2026; D'thorga Vehicles 0.72.0). Costs and places authored. -->
   <ResearchProjectDef ParentName="PhobosResearchTruckBase">

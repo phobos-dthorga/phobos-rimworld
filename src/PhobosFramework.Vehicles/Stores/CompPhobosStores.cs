@@ -43,13 +43,13 @@ public sealed partial class CompPhobosStores : VehicleComp, IThingHolder
     // ---- Her stations ----
 
     /// <summary>Her stations as designed; the kit's test ones on an aircraft with none that a dev action gave them to.</summary>
-    public IReadOnlyList<StationSpec> Specs => specs ??= Props.stations.Count > 0 ? Props.stations
+    public IReadOnlyList<StationSpec> Specs => specs ??= Own() is { Count: > 0 } own ? own
         : testStations && StoreCatalogue.TestStations is { } test ? test.stations : new List<StationSpec>();
 
     public bool HasStations => Specs.Count > 0;
 
     /// <summary>Whether she has none of her own, so that a dev action may give her the test ones.</summary>
-    public bool MayTakeTestStations => Props.stations.Count == 0 && StoreCatalogue.TestStations != null;
+    public bool MayTakeTestStations => (testStations || Specs.Count == 0) && StoreCatalogue.TestStations != null;
 
     public bool TestStations => testStations;
 
@@ -159,8 +159,8 @@ public sealed partial class CompPhobosStores : VehicleComp, IThingHolder
     {
         for (int i = 0; i < stations.Count; i++)
         {
-            // A gun pod with nothing in it fights no more than an empty gun does.
-            if (PhobosCarriedStoreExtension.Of(stations[i].Store)?.storeClass?.weapon == true && stations[i].Pod is not { Rounds: 0 }) return true;
+            // A gun pod with nothing in it fights no more than an empty gun does, nor does a bomb still to be filled or fuzed.
+            if (PhobosCarriedStoreExtension.Of(stations[i].Store)?.storeClass?.weapon == true && stations[i].Pod is not { Rounds: 0 } && stations[i].Ready) return true;
             if (planned && PhobosCarriedStoreExtension.Of(stations[i].Plan.Store)?.storeClass?.weapon == true) return true;
         }
         return false;
@@ -195,8 +195,8 @@ public sealed partial class CompPhobosStores : VehicleComp, IThingHolder
     {
         PhobosCarriedStoreExtension? figures = PhobosCarriedStoreExtension.Of(store);
         if (figures == null) return (StoreFit.WrongKind, 0);
-        StoreFit fit = HungStoresRule.Fit(spec.place, spec.mostKilograms, spec.Takes(figures.storeClass), store.BaseMass, 1, figures.outsideOnly);
-        return (fit, fit == StoreFit.Fits ? HungStoresRule.MostThere(spec.mostKilograms, store.BaseMass, figures.perStation) : 0);
+        StoreFit fit = HungStoresRule.Fit(spec.place, spec.mostKilograms, spec.Takes(figures.storeClass), StoreWeight.Full(store), 1, figures.outsideOnly);
+        return (fit, fit == StoreFit.Fits ? HungStoresRule.MostThere(spec.mostKilograms, StoreWeight.Full(store), figures.perStation) : 0);
     }
 
     /// <summary>The player's order (JW7): what each station should hold. A plan, not a spawn: people carry it out from what lies in store.</summary>
@@ -273,6 +273,7 @@ public sealed partial class CompPhobosStores : VehicleComp, IThingHolder
         string text = "PhobosStores_Inspect".Translate(ready.Named("READY"), planned.Named("STATIONS"), Mathf.RoundToInt(Kilograms).ToString("N0").Named("KILOGRAMS")).Resolve();
         for (int i = 0; i < stations.Count; i++)
         {
+            if (stations[i].Bomb is { } bomb) text += "\n" + "PhobosStores_InspectPod".Translate(bomb.parent.def.LabelCap.Named("STORE"), bomb.State().Named("ROUNDS")).Resolve();
             if (stations[i].Pod is { Endless: false } pod) text += "\n" + "PhobosStores_InspectPod".Translate(pod.parent.def.LabelCap.Named("STORE"), pod.Count.Named("ROUNDS")).Resolve();
         }
         return WaitsFor() is { } waits ? text + "\n" + waits : text;
@@ -284,6 +285,10 @@ public sealed partial class CompPhobosStores : VehicleComp, IThingHolder
         if (AsWanted) return null;
         if (!Vehicle.Spawned || Vehicle.Map is not { } map) return null;
         if (OnMapFlight.Airborne(Vehicle)) return "PhobosStores_WaitsLanding".Translate().Resolve();
+        for (int i = 0; i < stations.Count; i++)
+        {
+            if (HoldTaken(stations[i])) return "PhobosBomb_WaitsHold".Translate().Resolve();
+        }
         foreach ((ThingDef what, int count) in StillToCome())
         {
             int here = 0;
@@ -295,6 +300,7 @@ public sealed partial class CompPhobosStores : VehicleComp, IThingHolder
             if (here < count)
                 return (here == 0 ? "PhobosStores_WaitsNone" : "PhobosStores_WaitsFew").Translate(count.Named("COUNT"), what.label.Named("STORE"), here.Named("HERE")).Resolve();
         }
+        if (WaitsForFuze() is { } fuze) return "PhobosBomb_WaitsFuze".Translate(fuze.parent.def.label.Named("STORE"), fuze.Props.fuzeSkill.Named("SKILL")).Resolve();
         return "PhobosStores_WaitsHands".Translate().Resolve();
     }
 
@@ -320,6 +326,9 @@ public sealed partial class CompPhobosStores : VehicleComp, IThingHolder
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         stations.RemoveAll(s => s == null);
         specs = null;
+        loading = true;
         Settle();
+        loading = false;
+        specs = null;
     }
 }

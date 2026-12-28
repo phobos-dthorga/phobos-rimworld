@@ -44,7 +44,8 @@ public class PhobosStoreClassDef : Def
 
 /// <summary>
 /// On the ThingDef of something that hangs on an aircraft's station (JW2): its class, how many one station's rack takes, and what each does while
-/// it hangs in the open. Its weight is the item's own Mass, so the bench, the trader and the aircraft all read one figure. How it is flown and
+/// it hangs in the open. Its weight is the item's own Mass, so the bench, the trader and the aircraft all read one figure; a bomb filled aboard
+/// weighs what is in it (<see cref="StoreWeight"/>). How it is flown and
 /// what it does where it lands is <see cref="PhobosStoreExtension"/>, beside this one; a pod that never leaves has only this.
 /// </summary>
 public class PhobosCarriedStoreExtension : DefModExtension
@@ -101,8 +102,17 @@ public class StationSpec
     public float aside, along;
     /// <summary>The key of the station opposite, which a choice for both sides at once fills too.</summary>
     public string? twin;
+    /// <summary>She has it only while this figure of hers is above 0: a station an upgrade brings (Framework 0.963.0). None: always.</summary>
+    public VehicleStatDef? needs;
+    /// <summary>What lies there goes with what she sheds in the air, though it is inside: a bomb on a ramp, not one behind a bay's door.</summary>
+    public bool sheds;
+    /// <summary>It takes up the hold a vehicle would be driven into, so it is one or the other.</summary>
+    public bool fillsHold;
 
     public bool Outside => place != StationPlace.Bay;
+
+    /// <summary>Whether what lies there goes when she sheds her load (JW14).</summary>
+    public bool Sheds => Outside || sheds;
 
     public bool Takes(PhobosStoreClassDef? storeClass) => storeClass != null && classes.Contains(storeClass);
 }
@@ -173,7 +183,7 @@ public static class StoreCatalogue
 {
     /// <summary>Every thing with a class of store, by its class and then its weight.</summary>
     public static readonly List<ThingDef> All = DefDatabase<ThingDef>.AllDefsListForReading.Where(d => PhobosCarriedStoreExtension.Of(d)?.storeClass != null)
-        .OrderBy(d => PhobosCarriedStoreExtension.Of(d)!.storeClass!.index).ThenBy(d => d.BaseMass).ThenBy(d => d.label).ToList();
+        .OrderBy(d => PhobosCarriedStoreExtension.Of(d)!.storeClass!.index).ThenBy(StoreWeight.Full).ThenBy(d => d.label).ToList();
 
     public static PhobosTestStationsDef? TestStations => DefDatabase<PhobosTestStationsDef>.AllDefsListForReading.FirstOrDefault();
 

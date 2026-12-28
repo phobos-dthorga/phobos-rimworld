@@ -5,6 +5,19 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.580.2] - 2026-12-29 - Draft
+
+One line toward slice rb-s3 of bombs from the C-27J's ramp (docs/development/ramp-bombs.md), in one commit with Framework 0.963.0 and D'thorga Vehicles 0.185.0. No setting is added, removed or given a new
+default.
+
+### Fixed
+
+- **Joint research counts very large bombs as arms.** The project is new in D'thorga Vehicles.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.580.1] - 2026-12-29 - Draft
 
 The owner's answer of 29 Dec 2026 to card seen-radar-note, "A note of its own for the radar", in one commit with Framework 0.960.0 (one run of the checks, as for 0.580.0). Test row 931 picked

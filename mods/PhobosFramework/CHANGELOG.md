@@ -4,6 +4,35 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.963.0] - 2026-12-29 - Draft
+
+Slice rb-s3 of bombs from the C-27J's ramp (docs/development/ramp-bombs.md, RB23 to RB30; the owner's go of 29 Dec 2026, "Build everything in order"), with D'thorga Vehicles 0.185.0, which has the
+bombs themselves. The agent's choices, for the owner to revise, are in the record's "As built". The new texts are a bomb's states, a letter and a message about a fire, and the refusals. No setting is
+added, removed or given a new default: the first-load setup now asks the one 0.962.0 brought, Aircraft may drop very large bombs.
+
+### Added
+
+- **A very large bomb is built inside the aircraft.** Haulers carry its empty case into the hold, then its filling, several people at once. Somebody of Crafting 8 or better sets its fuze. It cannot be dropped before that.
+- **It weighs what is in it.** The load screen gives the finished weight, and the fuel left for it, before anyone lifts a thing.
+- **A fire can set it off, after a warning.** A letter gives you 20 seconds to put the fire out or get away. No bullet and no crash does. It follows the setting for ammunition that cooks off in a fire.
+- **Take it out again and you get the case and all its filling back.** A wreck leaves about half.
+- **Arms traders and industrial towns sell munitions**, once a mod has some. They do not sell the bombs of tonnes on the road.
+
+### Changed
+
+- **Drop stores also lets go of what lies on a cargo ramp**, unarmed.
+- **A very large bomb falls under a small parachute** you can see.
+
+### For modders
+
+- A station with needs exists only while that vehicle stat is above 0, so an upgrade can bring one. sheds puts an inside station among what Drop stores lets go; fillsHold makes it and a vehicle in the hold one or the other.
+- CompProperties_PhobosBombFilling makes an item an empty case that is filled and fuzed aboard: filledKilograms, filling, fuzeSkill, fuzeTicks. StoreWeight gives a store's weight full, now and as handled.
+- The class PhobosStoreClass_LargeBomb, the vehicle stat Phobos_BombCradle, and fallingPath on PhobosStoreExtension, the picture of a bomb on its way down. The trade tag DThorga_Munitions has its traders.
+
+### Save compatibility
+
+- Safe to add mid-game. How full a bomb is, its fuze and a fire at it are saved.
+
 ## [0.962.0] - 2026-12-29 - Draft
 
 Slice rb-s2 of bombs from the C-27J's ramp (docs/development/ramp-bombs.md, RB14 to RB22; the owner's go of 29 Dec 2026, "Build everything in order"): the pass that drops a very large bomb, flown

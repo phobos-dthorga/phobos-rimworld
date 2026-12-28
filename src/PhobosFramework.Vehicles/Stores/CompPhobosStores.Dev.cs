@@ -15,15 +15,17 @@ public sealed partial class CompPhobosStores
             {
                 if (!Vehicle.Spawned || !station.Held.TryDrop(thing, Vehicle.Position, Vehicle.Map, ThingPlaceMode.Near, out _)) thing.Destroy();
             }
-            while (station.Wants is { } wants)
+            while (station.Wants().ToList() is { Count: > 0 } wants)
             {
-                if (station.Pod is { } pod && wants.What != station.Store)
+                (ThingDef what, int count) = wants[0];
+                if (what != station.Store && station.Pod is { } pod) pod.Load(what, count);
+                else if (what != station.Store && station.Bomb is { } bomb) bomb.Fill(what, count);
+                else
                 {
-                    pod.Load(wants.What, wants.Count);
-                    continue;
+                    for (int i = 0; i < count; i++) station.Held.TryAdd(ThingMaker.MakeThing(what), canMergeWithExistingStacks: false);
                 }
-                for (int i = 0; i < wants.Count; i++) station.Held.TryAdd(ThingMaker.MakeThing(wants.What), canMergeWithExistingStacks: false);
             }
+            station.Bomb?.WorkOnFuze(float.MaxValue);
         }
         Changed();
         Armed();

@@ -103,7 +103,7 @@ public sealed partial class CompPhobosStores : IPhobosRunStores
         for (int o = 0; o < order.Count; o++)
         {
             StoreStation station = stations[order[o]];
-            if (station.Spec is not { } spec || station.CountOf(store) is not (> 0 and var count) || Jammed(spec)) continue;
+            if (station.Spec is not { } spec || station.CountOf(store) is not (> 0 and var count) || Jammed(spec) || !station.Ready) continue;
             into.Add(new RunStation(order[o], spec.aside, spec.along, count));
         }
     }
@@ -111,13 +111,15 @@ public sealed partial class CompPhobosStores : IPhobosRunStores
     string? IPhobosRunStores.Refusal(ThingDef store)
     {
         StationSpec? jammed = null;
+        string? unready = null;
         for (int i = 0; i < stations.Count; i++)
         {
             if (stations[i].Spec is not { } spec || stations[i].CountOf(store) == 0) continue;
-            if (!Jammed(spec)) return null;
-            jammed = spec;
+            if (Jammed(spec)) jammed = spec;
+            else if (Unready(stations[i]) is { } why) unready = why;
+            else return null;
         }
-        if (jammed == null) return null;
+        if (jammed == null || unready != null) return unready;
         // Framework 0.958.3: a bay that jammed with its doors open is not "jammed shut", as the message of that hit already said.
         return DoorsStuck
             ? "PhobosStores_RefuseJammedOpen".Translate(jammed.label.Named("STATION"), store.label.Named("STORE"), Vehicle.LabelShort.Named("VEHICLE")).Resolve()
@@ -153,7 +155,7 @@ public sealed partial class CompPhobosStores : IPhobosRunStores
     {
         if (station < 0 || station >= stations.Count) return false;
         StoreStation from = stations[station];
-        if (from.Spec is not { } spec || from.CountOf(store) <= 0 || Jammed(spec) || (!spec.Outside && (!DoorsOpen || TicksToOpen > 0))) return false;
+        if (from.Spec is not { } spec || from.CountOf(store) <= 0 || Jammed(spec) || !from.Ready || (!spec.Outside && (!DoorsOpen || TicksToOpen > 0))) return false;
         double before = Kilograms;
         TakeOne(from);
         Changed();
