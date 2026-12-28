@@ -37,6 +37,7 @@ Written by hand: the table below lists a mod once one of ours names it.
 | Mod | Its source | Licence | How active | Report a fault | Our plans |
 | --- | --- | --- | --- | --- | --- |
 | [Altered Carbon 2: ReSleeved](https://steamcommunity.com/sharedfiles/filedetails/?id=2196278117) by Helixien | [Helixien/AlteredCarbon2-ReSleeved](https://github.com/Helixien/AlteredCarbon2-ReSleeved): C# for 1.5 and 1.6, the 1.6 half being what 1.7 loads | CC-BY-NC-ND-4.0, with added terms (its LICENSE file): **patches, translations and add-ons relying on its code are allowed; its code and art may not be uploaded again** | Active on 27 Dec 2026: Workshop update 29 Oct, source changed 24 Dec, the author's last reply 20 Dec. Source newer than the Workshop build is not in the game yet | [GitHub issues](https://github.com/Helixien/AlteredCarbon2-ReSleeved/issues) (1 open) | [The tie-ins](altered-carbon-tie-ins.md) |
+| [Gene Data Center](https://steamcommunity.com/sharedfiles/filedetails/?id=3861825968) by Eclair155 | Not looked for yet: slice `gn-s1` reads it | Not read yet | Active on 29 Dec 2026: Workshop update 25 Dec, the author's last reply 25 Dec, 11,479 subscribers | Its Workshop comments, until a tracker is found | [D'thorga Genomes](genomes.md): a data cable to it (GN31 to GN34) |
 
 ## The mods, the most used first
 

@@ -198,3 +198,5 @@ into the same rule, and its own tab or window. The QSL painter's rule is already
 split, rule apart from the game.
 
 **Linked from [mail and data from anywhere](../remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X11: the card names whose patient chart it is, and a stranger's chart can be asked for from their home town by mail.
+
+**Linked from [D'thorga Genomes](../genomes.md)** (29 Dec 2026, design only): GN16: a person's genome would be one more card on the Identity tab, closed for a stranger until they are scanned or looked through.

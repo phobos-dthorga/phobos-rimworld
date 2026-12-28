@@ -188,3 +188,5 @@ The rows are settled. On the owner's word to build: test rows and versions are c
 slice in Signals and Society with its rule in the Framework, the relief camp (NC11) as its last step since it is the most to build. The player guide's client states chapter gains a section, and NC9's line.
 
 **Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV52: refugees who arrive as stacks, settled as fast as bodies are grown.
+
+**Linked from [D'thorga Genomes](genomes.md)** (29 Dec 2026, design only): GN71: a cadet house begins where a colonist of the House's blood or name settles at a client town (NC8), so that row's slice `gn-s10` waits on this one.

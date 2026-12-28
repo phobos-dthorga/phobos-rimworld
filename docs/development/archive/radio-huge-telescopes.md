@@ -352,3 +352,5 @@ Given on the Companion's Decisions page on 4 Dec 2026: **all three, then one tes
 - **A message as a picture**: [the Arecibo message, Wikipedia](https://en.wikipedia.org/wiki/Arecibo_message): 1,679 pulses, which only make sense as 73 rows of 23
 
 **Linked from [Altered Carbon tie-ins](../altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV61: a cast not meant for us, caught as the odd signal is.
+
+**Linked from [D'thorga Genomes](../genomes.md)** (29 Dec 2026, design only): GN79, a sketch: the odd signal (HT14) ending in a message that carries a genome.

@@ -631,3 +631,5 @@ Every option offered is here; what was chosen is bold.
 **Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): story kinds for a cure given or withheld and a poisoning traced. That record's cards were answered on 24 Dec 2026; rows here change with the slice that builds them.
 
 **Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV56: a sleeve's death is not an obituary; returns, copies and arrivals by link are news; the paper is a witness to dealings.
+
+**Linked from [D'thorga Genomes](genomes.md)** (29 Dec 2026, design only): births, deaths and marriages are gathered already (GZ1); a claim to be an heir and a named heir would be new facts (GN54, GN69). A kin secret printed is known to whoever reads the issue (GZ12; GN24).

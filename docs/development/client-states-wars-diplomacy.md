@@ -189,7 +189,7 @@ To be designed in full after the client states. The shape [A]:
 | DY4 | **Embargo**: RimPacts' pressure from measured ties is already honest; ours reads the economy's real trade with that faction |
 | DY5 | **Corridors and truces through the colony** (LR26, LR27): one side asks to pass over; a truce is made at the colony's radio desk |
 | DY1 to DY5 | **Reviewed by card, 14 Dec 2026**: [slice 7](#slice-7-diplomacy-a-design-review-14-dec-2026), rows DP1 to DP14 |
-| DY6 | **Left for later**: courts, hegemons, coalitions, notoriety, spies, civil wars. The owner named none of them; each waits for their word |
+| DY6 | **Left for later**: courts, hegemons, coalitions, notoriety, spies, civil wars. The owner named none of them; each waits for their word. **Courts and civil wars are opened as sketches only** (the owner's answer to card `gn-courts`, 29 Dec 2026; [D'thorga Genomes](genomes.md), GN64 to GN75): nothing of them is planned or built without a later word |
 
 ## Where randomness stays
 
@@ -1370,3 +1370,5 @@ Each slice waits for the owner's word.
 **Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): a dependency part beside loyalty, trust ledger entries, a sickness call, and stimulants for levies. That record's cards were answered on 24 Dec 2026; rows here change with the slice that builds them.
 
 **Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV48, SV50 and SV67 to SV71: embassy sleeves and stacks as hostages; the spies and puppets among them are open **as sketches only** (the owner's card `sv-spies`, 27 Dec 2026). The rest of DY6 stays left for later.
+
+**Linked from [D'thorga Genomes](genomes.md)** (29 Dec 2026, design only): proposed kinds of treaty beside DP1's: marriage (GN66) and "neither reads the other's people" (GN67); a reading found out as a proposed entry in the trust ledger (DS7); a governor of the House's blood or name as the start of a cadet house (CS5; GN71). Other houses' lines are slice `gn-s10`, a sketch.

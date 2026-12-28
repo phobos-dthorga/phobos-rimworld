@@ -314,3 +314,5 @@ switches machines (card 10).
   the four questions and their leans; X15's grade and setting.
 
 **Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): cross-link rows for an unassayed dose, a culture host and a dependency on a chart that travels. That record's cards were answered on 24 Dec 2026; rows here change with the slice that builds them.
+
+**Linked from [D'thorga Genomes](genomes.md)** (29 Dec 2026, design only): the chart's file (RMD13) and a genome's file (GN17) need the same thing of the store, a kind another mod can add; the genome belongs to the body's half of the chart (RMD9; GN23); genome files follow the same disk rule (RMD15; GN22), with the body as the copy that survives.

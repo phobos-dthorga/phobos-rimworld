@@ -295,6 +295,10 @@ power in its ledger) · [rooms that close](rooms-that-close.md) (SV38) · [the c
 [huge radio telescopes](archive/radio-huge-telescopes.md) (SV61) · [standby power](archive/standby-power.md) (SV25). The two
 records under "Settled by the owner's answers" carry a line too.
 
+**Linked from [D'thorga Genomes](genomes.md)** (29 Dec 2026, design only): the genome file is part of a sleeve's logbook (SV26; GN16). Sleeves bred for the job (SV34)
+are taken further by a sleeve from one's own file and an edited embryo (GN42, GN43). Wearing their face (SV68) may start from a scan
+or a heard file (GN35, GN48), still under card `sv-spies`.
+
 ### Thought through ahead [A]
 
 - **Their mod updates, or its author goes quiet.** Every tie is optional, in its own tie-in folder, looking their code up by name. A

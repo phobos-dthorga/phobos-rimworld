@@ -576,6 +576,7 @@ result that is a thing).
 | [World industry](world-industry.md) | Halls and places that hold a key; FC43's dealings in `wi-s6`, behind their setting, off [O]; FC45, stealing a seed, in `wi-s7`, allowed [O] |
 | [Living region](living-region.md), [mail answers](radio-mail-answers.md), [gazette](colony-gazette.md) | A town's sickness remembered; a plague letter with priced replies; story kinds for a cure given or withheld |
 | [Joint research](radio-data-links.md) | A result that is a thing, not research points (its DL75): given at a project's end and never bought [O, card `fc-culture-result`], so "Nothing is traded" stands |
+| [D'thorga Genomes](genomes.md) (29 Dec 2026, design only) | This part's dealings rules and witnesses, reused beside each of its parts and not asked again; real reagents, purity and yield for writing genes as a later tie (GN76, slice `gn-s11`, a sketch); a leader's genome file as a different hold from a person held (GN50) |
 
 ## Where it lives
 

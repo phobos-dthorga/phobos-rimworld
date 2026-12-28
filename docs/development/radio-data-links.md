@@ -1749,3 +1749,5 @@ for the East–West route; a title for the ITU's recommendation on designing lin
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): RMD1 and RMD16: what crosses the way out is a DL2 transfer, and the way-finder gives `DataWays` an end with no map.
 
 **Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): a joint research result that is a thing, not research points (DL75). The owner answered card fc-culture-result on 24 Dec 2026: yes, as a new kind of result, given and not bought; noted beside "Nothing is traded". Design only.
+
+**Linked from [D'thorga Genomes](genomes.md)** (29 Dec 2026, design only): its research would fall in the field "genes and the mind" (DL82). A genome's sizes (about 4 MB as differences from a reference, about 775 MB for the reference; GN27) join the payload table when its slice `gn-s3` is planned.

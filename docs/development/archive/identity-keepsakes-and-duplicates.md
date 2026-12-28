@@ -228,3 +228,5 @@ Both were answered by the owner on 5 Dec 2026 and taken out of `config/decisions
 The keepsake is a snapshot of a person's cards as plain values, made on request, and the duplicate rules need only "who copied whom".
 Another game would need a way to mark a body for work (a designation), an item that carries the snapshot, and its own source for
 copies, if it has any.
+
+**Linked from [D'thorga Genomes](../genomes.md)** (29 Dec 2026, design only): GN57: a clone, a body grown from a dead person's genome, is a new person and not a duplicate; GN41: a keepsake whose own material holds a letter.

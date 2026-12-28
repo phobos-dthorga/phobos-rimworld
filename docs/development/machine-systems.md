@@ -983,3 +983,5 @@ here.
 - The code facts were read on 11 Dec 2026 [code], at commit 656547b41.
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X15, a control room: any machine's tab, log and alert read from a desk on its data network; whether a desk may switch a machine is an open question.
+
+**Linked from [D'thorga Genomes](genomes.md)** (29 Dec 2026, design only): GN1: its scanner and sequencer would be machines under this model (a Machine tab, running days, stepped work), never a second one. GN40: a mark written into what is made is what "lots" (`ms-s13`) would carry.

@@ -1,0 +1,201 @@
+{
+ "schemaVersion": 1,
+ "project": {
+  "id": "gn",
+  "title": "D'thorga Genomes: living things read, kept, sent and written, and a House's line",
+  "records": [
+   "docs/development/genomes.md"
+  ]
+ },
+ "slices": [
+  {
+   "id": "gn-s1",
+   "name": "The checks, reading only: Gene Data Center's code, licence and whether its database spans maps; the game's scanners, gene complexity, relations, embryos, heirs and faction leaders; how Altered Carbon grows a sleeve; whether Medical's care reaches scanning sickness; what Anomaly hides in a person; the name on the Workshop",
+   "state": "firm",
+   "rows": [
+    "GN81"
+   ],
+   "touches": [
+    "record: docs/development/genomes.md",
+    "record: docs/development/third-party-sources.md"
+   ]
+  },
+  {
+   "id": "gn-s2",
+   "name": "Material and files: the scanner and its four scans, the genome as a card and a file, the roll with kin and the inbreeding figure (the owner's first slice)",
+   "state": "sketch",
+   "after": [
+    "gn-s1",
+    "sv-s2"
+   ],
+   "rows": [
+    "GN1-GN12",
+    "GN16-GN24"
+   ],
+   "touches": [
+    "src/PhobosFramework/Computing/DataStore.cs",
+    "record: docs/development/computers-kit.md",
+    "record: docs/development/altered-carbon-plans.md"
+   ]
+  },
+  {
+   "id": "gn-s3",
+   "name": "Keep and send: a genome on our data links, the reference at both ends, sealed or heard, a gene sold as a file",
+   "state": "sketch",
+   "after": [
+    "gn-s2"
+   ],
+   "waits": [
+    "fetching across the way out (CK28's second half, docs/development/computers-kit.md; remote mail's slices, docs/development/remote-mail-and-data.md)"
+   ],
+   "rows": [
+    "GN27-GN30",
+    "GN35"
+   ]
+  },
+  {
+   "id": "gn-s4",
+   "name": "The data cable to Gene Data Center: scanned genes into its database, its genes out over our links, the rack's mind at its keyboard",
+   "state": "sketch",
+   "after": [
+    "gn-s1",
+    "gn-s2"
+   ],
+   "rows": [
+    "GN31-GN34"
+   ]
+  },
+  {
+   "id": "gn-s5",
+   "name": "Writing a gene as the data center does, late and dear; one database, never two; marks; a gift with a slow flaw",
+   "state": "sketch",
+   "after": [
+    "gn-s2"
+   ],
+   "rows": [
+    "GN37-GN40",
+    "GN45"
+   ]
+  },
+  {
+   "id": "gn-s6",
+   "name": "A sleeve from one's own file, with Altered Carbon 2; the borrowed face",
+   "state": "sketch",
+   "after": [
+    "gn-s2",
+    "sv-s2"
+   ],
+   "waits": [
+    "Altered Carbon 2's next version, read again (docs/development/altered-carbon-tie-ins.md)",
+    "the owner's word for spies, for the borrowed face (card sv-spies: as sketches only)"
+   ],
+   "rows": [
+    "GN42",
+    "GN48"
+   ]
+  },
+  {
+   "id": "gn-s7",
+   "name": "The House's line: the tree, heirs by blood, mind, name and gift, three proofs weighed by custom, clones as new people",
+   "state": "sketch",
+   "after": [
+    "gn-s2"
+   ],
+   "rows": [
+    "GN51-GN58",
+    "GN60-GN63"
+   ]
+  },
+  {
+   "id": "gn-s8",
+   "name": "Objects that carry data: a signet holding the roll, a keepsake holding a letter, orders in a button",
+   "state": "sketch",
+   "after": [
+    "gn-s5"
+   ],
+   "rows": [
+    "GN41",
+    "GN49"
+   ]
+  },
+  {
+   "id": "gn-s9",
+   "name": "Editing an embryo, and a child of two files; the inherited leash, castes, the stolen heir",
+   "state": "sketch",
+   "after": [
+    "gn-s5"
+   ],
+   "rows": [
+    "GN43",
+    "GN44",
+    "GN46",
+    "GN47",
+    "GN50"
+   ]
+  },
+  {
+   "id": "gn-s10",
+   "name": "Other houses: a ledger with no pawns, a past from the world's seed, marriage as a treaty, who follows a ruler, pretenders, flaws carried by marriage, cadet houses",
+   "state": "sketch",
+   "after": [
+    "gn-s7"
+   ],
+   "waits": [
+    "settling your own people at a client town (NC8, docs/development/settling-people-with-clients.md, design only)",
+    "the kinds of treaty (DP1, docs/development/client-states-wars-diplomacy.md)"
+   ],
+   "rows": [
+    "GN64-GN75"
+   ]
+  },
+  {
+   "id": "gn-s11",
+   "name": "The D'thorga Chemistry tie: real reagents, purity and yield by length (the owner: a possible future idea)",
+   "state": "sketch",
+   "after": [
+    "gn-s5"
+   ],
+   "rows": [
+    "GN76"
+   ]
+  },
+  {
+   "id": "gn-s12",
+   "name": "What the roll tells us of other factions, and them of us: ways of learning in the knowledge kit, found through kin, a roll worth a raid",
+   "state": "sketch",
+   "after": [
+    "gn-s2",
+    "sv-s19",
+    "sub-wm-s1"
+   ],
+   "rows": [
+    "GN25",
+    "GN26",
+    "GN36"
+   ]
+  },
+  {
+   "id": "gn-s13",
+   "name": "A reader in a doorway, and a field reader on a vehicle",
+   "state": "sketch",
+   "after": [
+    "gn-s2"
+   ],
+   "rows": [
+    "GN13",
+    "GN14"
+   ]
+  },
+  {
+   "id": "gn-s14",
+   "name": "A scan that reads two genomes in one body: a transplanted organ, and with Anomaly loaded, something hidden in a person",
+   "state": "sketch",
+   "after": [
+    "gn-s2"
+   ],
+   "rows": [
+    "GN15"
+   ]
+  }
+ ]
+}

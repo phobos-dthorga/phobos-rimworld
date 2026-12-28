@@ -80,6 +80,11 @@ own papers and their hours of practice, and their pen pals' letters stop.
 | Keepsake marks; a copy's own papers | A sleeve's own logbook (SV26, later) |
 | What they have read in the gazette, and news of their life | The marks a doctor leaves |
 | Who they are to a client state, a town, a base's defence | Which vehicle seat it is in |
+| Who they are to a house, by name and by mind ([D'thorga Genomes](genomes.md), GN23) | Its genome file, and how well it was read (GN23) |
+
+**The genome stays with the body** [A] (added 29 Dec 2026 with [D'thorga Genomes](genomes.md), design only): a genome file describes the body it was
+read from, so it is listed as the body's under SV92's guard when that mod's first slice (`gn-s2`) is built, after this one. **Nothing
+this slice builds changes.**
 
 **"Searched" is on both sides on purpose** [A]: the person stays known after a move, and a body lying in the grass has still had its
 pockets emptied.
