@@ -4,6 +4,26 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.945.1] - 2026-12-28 - Draft
+
+Goods on a dock's floor are safe when a ship is laid down, and the rules for other mods' ships say what they mean (docs/development/strategic-submarine-yard.md, "As built: the contract"; test row 3282, and 3276
+with new words). Found by a second reading of 0.945.0's code. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **Pressing Lay down no longer destroys goods lying on the dock floor.** Steel, parts or anything else lying where the hull will lie is moved aside. Until now it was lost, with no message.
+
+### For modders
+
+- A gate, a frame or a ship that adds its extension to the one it inherits is told so in the log. The game keeps both and only the parent's is read, so the new figures did nothing. Write the list with Inherit="False".
+- mostHands is kept to below four as well. Until now at least four people could work on a ship, whatever it said.
+- A stage with no goods or no work is named in the log with dev mode off too, for frames and for ships built in a dock.
+- A ship whose docks are all something else is no longer told that there are no docks.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.945.0] - 2026-12-28 - Draft
 
 Another mod's ship can be built in a dry dock stage by stage, and another mod can bring a dock of any size, in XML alone: slice sub-yd-s9 of the strategic submarine's yard

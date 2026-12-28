@@ -13,8 +13,10 @@ public readonly record struct DockFault(string Text, bool Stops = false);
 /// <param name="Water">Its waterTerrain's name, or null.</param>
 /// <param name="GetsPumps">Pumps are built in, or an upgrade it can take grants them.</param>
 /// <param name="SaidLength">Its largestLength and <paramref name="SaidBeam"/> as written; 0 for whatever fits the basin.</param>
+/// <param name="Extensions">How many PhobosDryDockExtensions it has: two where it added its own to its parent's, and only the parent's is read.</param>
 public sealed record DockDef(string Name, bool HasComp, bool TicksRarely, bool HasFloor, string? Water, bool WaterTemporary, bool WaterSailed, bool WaterTakesFloor,
-    bool GetsPumps, float FloodRate, float DrainRate, bool HasPlaceWorker, int BasinWidth, int BasinLength, int GateDepth, int SaidLength, int SaidBeam)
+    bool GetsPumps, float FloodRate, float DrainRate, bool HasPlaceWorker, int BasinWidth, int BasinLength, int GateDepth, int SaidLength, int SaidBeam,
+    int Extensions = 1)
 {
     /// <summary>The rows behind the gate: what a hull has to lie in.</summary>
     public int Room => BasinLength - GateDepth;
@@ -33,10 +35,10 @@ public sealed record DockDef(string Name, bool HasComp, bool TicksRarely, bool H
 /// <param name="FrameOnMenu">The frame is on the build menu, so it can be set down outside a dock.</param>
 /// <param name="SaidAfter">The frame's stagesAfter, and <paramref name="SaidBefore"/> the ship's stagesBefore, as written; 0 where left out.</param>
 /// <param name="YardStages">How many stages are worked round the ship once it is a vehicle.</param>
-/// <param name="TrialsWithoutDiving">Its sea trials ask for sealed hours below, and it cannot dive.</param>
 /// <param name="NoDocks">What its list of docks names that is no dock.</param>
+/// <param name="Extensions">How many PhobosDockBuiltExtensions it has: two where it added its own to its parent's, and only the parent's is read.</param>
 public sealed record DockShipDef(string Name, bool Boat, int Wide, int Long, bool OnMenu, string? Frame, int FrameStages, int FrameWide, int FrameLong, string? FrameBecomes,
-    bool FrameOnMenu, int SaidAfter, int SaidBefore, int YardStages, bool TrialsWithoutDiving, IReadOnlyList<string> NoDocks);
+    bool FrameOnMenu, int SaidAfter, int SaidBefore, int YardStages, IReadOnlyList<string> NoDocks, int Extensions = 1);
 
 /// <summary>
 /// The contract that lets another author's ship be built in stages in a dock (YD32 to YD34 of docs/development/strategic-submarine-yard.md; Framework
@@ -50,6 +52,12 @@ public static class DockContractRule
     {
         var faults = new List<DockFault>();
         void Fault(string text) => faults.Add(new DockFault(text));
+        if (dock.Extensions > 1)
+        {
+            // Everything read of it is its parent's, so nothing more said of it would be true.
+            faults.Add(Twice("PhobosDryDockExtension"));
+            return faults;
+        }
         if (!dock.HasComp) Fault("a dock needs the comp Phobos.VehicleSystems.CompProperties_PhobosDryDock, which floods and drains it");
         if (!dock.TicksRarely) Fault("a dock needs <tickerType>Rare</tickerType>, or its pumps never run");
         if (!dock.HasFloor) Fault("a dock needs a floorTerrain: the floor every cell of its basin must have");
@@ -78,6 +86,11 @@ public static class DockContractRule
     {
         var faults = new List<DockFault>();
         void Fault(string text, bool stops = false) => faults.Add(new DockFault(text, stops));
+        if (ship.Extensions > 1)
+        {
+            faults.Add(Twice("PhobosDockBuiltExtension"));
+            return faults;
+        }
         if (ship.Frame == null)
         {
             Fault("PhobosDockBuiltExtension names no frame: write <frame>, the ThingDef it is built as in stages", stops: true);
@@ -92,7 +105,8 @@ public static class DockContractRule
         if (ship.FrameWide != ship.Wide || ship.FrameLong != ship.Long)
             Fault("it is " + Size(ship.Wide, ship.Long) + " and its frame " + ship.Frame + " is " + Size(ship.FrameWide, ship.FrameLong) + ": they must be the same size", stops: true);
         foreach (string name in ship.NoDocks) Fault("its docks name " + name + ", which is no dock: it has no PhobosDryDockExtension");
-        if (Fits(ship, docks) == 0)
+        // Where every dock it names is none, that was said above.
+        if (Fits(ship, docks) == 0 && (docks.Count > 0 || ship.NoDocks.Count == 0))
             Fault(docks.Count == 0 ? "there is no dock to build it in: need D'thorga Vehicles in your About.xml, or bring a dock of your own"
                 : "none of the docks it may be built in takes a hull of " + Size(ship.Wide, ship.Long));
         if (ship.FrameOnMenu) Fault("its frame " + ship.Frame + " is on the build menu, so it could be set down outside a dock: leave out its designationCategory");
@@ -101,9 +115,12 @@ public static class DockContractRule
             Fault("its frame says that " + ship.SaidAfter + " stages come after it, and it has " + ship.YardStages + ": leave stagesAfter out, and it is counted");
         if (ship.SaidBefore != 0 && ship.SaidBefore != ship.FrameStages)
             Fault("it says that " + ship.SaidBefore + " stages stood before its own, and its frame has " + System.Math.Max(ship.FrameStages, 0) + ": leave stagesBefore out, and it is counted");
-        if (ship.TrialsWithoutDiving) Fault("its sea trials ask for hours sealed below, and it cannot dive: write <trialSealedHours>0</trialSealedHours>");
         return faults;
     }
+
+    /// <summary>A Def that added its own extension to the one it inherits: the game keeps both, its parent's first, and only the first is read.</summary>
+    public static DockFault Twice(string extension) =>
+        new("it has " + extension + " twice, its parent's and its own, and only its parent's is read: write its own list as <modExtensions Inherit=\"False\">", Stops: true);
 
     /// <summary>A frame that becomes a vehicle, is on no build menu, and is named by no ship: nothing can ever lay it down.</summary>
     public static DockFault Unclaimed(string becomes) =>

@@ -73,6 +73,8 @@ still waiting to be fixed when written up here.
 | One broken item in one town stops your whole daily round | Your loop reads other mods' things with nothing round each one | Guard each one: log it once, leave it out, go on |
 | A vehicle spawned in place of a building lies one cell off it, but only facing south or west | An even-sized vehicle covers other cells than a building of the same size | Ask the vehicle for its cells before you spawn it |
 | A building's own picture never shows, with no error | Something else you print for it lies on a higher layer | Print one or the other |
+| Goods on the ground vanish where your code puts a building | `GenSpawn.Spawn` destroys what lies there unless told otherwise | Pass `WipeMode.VanishOrMoveAside` |
+| A Def that inherits from another ignores the figures in its own extension | The parent's extension is kept beside it, and is read first | `<modExtensions Inherit="False">` |
 
 ## Red errors when another mod is missing
 
@@ -1001,6 +1003,27 @@ cells you want. If they differ, try the eight cells round it. D'thorga Framework
 
 **Ours:** a ship built in a dock takes the place of its frame. Our own submarine is 9 by 45, odd both ways, so it never showed. It was found by reading the code when the dock was opened to other mods'
 ships, and fixed in Framework 0.945.0.
+
+## Goods that vanish where a building lands
+
+**What you see.** A button of yours puts a building on the map at once. Steel or meals lying there are gone, with no message and no error.
+
+**Why.** `GenSpawn.Spawn` clears the cells for a building nobody can walk through, and by default that destroys goods too. The game's own construction never meets this: haulers carry goods away before a
+frame goes up.
+
+**The fix.** Pass `WipeMode.VanishOrMoveAside`, which puts goods down beside the building. Checking for a building or a person in the way isn't enough: goods are neither.
+
+**Ours:** the button that lays a submarine down in a dry dock, from Framework 0.934.0. A dock floor is just where people leave a hull's steel. Found by reading the code, and fixed in 0.945.1.
+
+## An extension that is there twice
+
+**What you see.** A Def of yours takes another as its parent and gives its own `modExtensions`. It behaves exactly like its parent, and nothing is said in the log.
+
+**Why.** A list in a child is added to its parent's. The Def then has two extensions of the same class, the parent's first, and `GetModExtension` returns the first it finds.
+
+**The fix.** Write the child's list as `<modExtensions Inherit="False">`, and repeat in it whatever you still want from the parent. The same goes for `comps`.
+
+**Ours:** Framework 0.945.0 let other mods make a dry dock from our gate, and told a gate with this mistake to add the pumps it had already written. Since 0.945.1 the log names the mistake itself.
 
 ## A picture hidden under your own tiles
 

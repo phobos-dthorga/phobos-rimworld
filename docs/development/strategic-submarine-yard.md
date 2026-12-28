@@ -602,6 +602,10 @@ that would go wrong (another size than its frame, no boat, a frame that becomes 
   odd both ways. A frame's vehicle is now set down where it covers the frame's own cells (`Footprints`).
 - **A stage's picture lay under the frame's tiles**, which nobody saw because no stage has one yet.
 
+**A fresh reader, given only the code, found eight more faults the same day**, after every test had passed. Seven were the contract's own words and checks (a gate that added its figures to its parent's was judged by
+the parent's; fewer than four builders could not be asked for; a stage with no goods was named only in dev mode). **One was older and could cost a player**: pressing **Lay down** destroyed goods lying where the
+hull would lie. They are moved aside now (Framework 0.945.1).
+
 **The four questions, for the contract:**
 
 | Lets the player | Stops | Changes | Who notices |

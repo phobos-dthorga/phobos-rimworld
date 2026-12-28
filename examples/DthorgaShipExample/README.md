@@ -6,7 +6,7 @@ through it, and its examples are taken from these files.
 
 ## Read this first (gotchas)
 
-- **Needs Vehicle Framework, D'thorga Framework 0.945.0 or later and D'thorga Vehicles 0.182.0 or later**, loaded before it.
+- **Needs Vehicle Framework, D'thorga Framework 0.945.1 or later and D'thorga Vehicles 0.182.0 or later**, loaded before it.
 - **There is nothing to build.** Copy, rename and play.
 - **Rename before you publish**: the `packageId` first, then the `DthorgaShipExample` prefix everywhere. Never change them once players have your
   mod in a save.
@@ -36,7 +36,7 @@ It has no pictures of its own, so it shows D'thorga Vehicles' flatbed trailer an
 - **Select the gate and press Lay down: example barge.** Its tooltip lists three stages. The frame lies right behind the gate.
 - **Build the first stage**, or press **DEV: Finish this stage**. Its picture takes the place of the game's frame look.
 - **Build the second.** The frame turns into the barge, and the gate won't open until the barge's own last stage is done.
-- **Do the last stage, then open the gate.** The barge floats, and sails.
+- **Do the last stage, load chemfuel and put a crew aboard, then open the gate.** Nobody can wade out to it once the dock is flooded. The barge floats, and sails.
 - **With D'thorga Submarines installed**, this gate's button for the strategic submarine is grey: the dock is too small for her. In D'thorga Vehicles' large
   dock both can be built, one at a time.
 

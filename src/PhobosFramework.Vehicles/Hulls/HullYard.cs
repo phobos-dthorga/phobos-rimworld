@@ -79,7 +79,8 @@ public class CompProperties_PhobosHullYard : VehicleCompProperties, IPhobosStage
             foreach (string error in Phobos.Framework.WorldMap.SiteStage.Errors(stages.Cast<Phobos.Framework.WorldMap.SiteStage>().ToList())) yield return error;
         if (overhaul.Count > 0)
             foreach (string error in Phobos.Framework.WorldMap.SiteStage.Errors(overhaul.Cast<Phobos.Framework.WorldMap.SiteStage>().ToList())) yield return "overhaul: " + error;
-        if (trialSealedHours > 0f && parentDef.GetCompProperties<CompProperties_PhobosSubmersible>() == null) yield return "sea trials need CompProperties_PhobosSubmersible";
+        if (trialSealedHours > 0f && parentDef.GetCompProperties<CompProperties_PhobosSubmersible>() == null) 
+            yield return "its sea trials ask for hours sealed below, and it cannot dive: write <trialSealedHours>0</trialSealedHours>";
     }
 }
 

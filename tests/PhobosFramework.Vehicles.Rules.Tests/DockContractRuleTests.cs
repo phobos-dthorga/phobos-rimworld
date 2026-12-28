@@ -17,7 +17,7 @@ public class DockContractRuleTests
 
     /// <summary>A barge of 3 by 7, its Defs leaving out all they may.</summary>
     static readonly DockShipDef Barge = new("Barge", Boat: true, Wide: 3, Long: 7, OnMenu: false, Frame: "BargeFrame", FrameStages: 2, FrameWide: 3, FrameLong: 7, FrameBecomes: null,
-        FrameOnMenu: false, SaidAfter: 0, SaidBefore: 0, YardStages: 1, TrialsWithoutDiving: false, NoDocks: Array.Empty<string>());
+        FrameOnMenu: false, SaidAfter: 0, SaidBefore: 0, YardStages: 1, NoDocks: Array.Empty<string>());
 
     static readonly DockDef[] Both = { OurDock, SmallDock };
 
@@ -115,8 +115,19 @@ public class DockContractRuleTests
         SaysOnly("can be built whole", Barge with { OnMenu = true });
         SaysOnly("2 stages come after it, and it has 1", Barge with { SaidAfter = 2 });
         SaysOnly("3 stages stood before its own, and its frame has 2", Barge with { SaidBefore = 3 });
-        SaysOnly("<trialSealedHours>0", Barge with { TrialsWithoutDiving = true });
     }
+
+    [Fact]
+    public void AnExtensionAddedToTheParentsIsTheOneThingSaid()
+    {
+        // What is read is the parent's, so its own figures are not judged: a gate that wrote its pumps is not told to write them.
+        Assert.Contains("PhobosDryDockExtension twice", Only(DockContractRule.Of(OurDock with { Extensions = 2, GetsPumps = false, HasFloor = false })));
+        StopsFor("PhobosDockBuiltExtension twice", Barge with { Extensions = 2, FrameBecomes = "OtherShip" });
+    }
+
+    [Fact]
+    public void AShipWhoseDocksAreNoneIsNotToldThatThereAreNone() =>
+        Assert.Contains("which is no dock", Assert.Single(DockContractRule.Of(Barge with { NoDocks = new[] { "Wall" } }, Array.Empty<DockDef>())).Text);
 
     [Fact]
     public void AShipWithNoDockAtAllIsToldWhereToFindOne()

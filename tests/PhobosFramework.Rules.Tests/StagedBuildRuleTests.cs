@@ -79,13 +79,15 @@ public class StagedBuildRuleTests
         Assert.Equal(40, StagedBuildRule.GivenBack(40, 100, 0f));
     }
 
-    // YD7: one for each four cells of her length, up to 12; never fewer than a large thing takes.
+    // YD7: one for each four cells of her length, up to 12; no fewer than a large thing takes, unless its Def says fewer.
     [Theory]
     [InlineData(45, 4, 12, 12)]
     [InlineData(49, 4, 12, 12)]
     [InlineData(8, 4, 12, 4)]
     [InlineData(30, 4, 12, 8)]
-    [InlineData(45, 4, 2, 4)]
+    [InlineData(45, 4, 2, 2)]
+    [InlineData(7, 2, 4, 4)]
+    [InlineData(45, 4, 0, 1)]
     [InlineData(45, 0, 12, 4)]
     public void HandsGoByLength(int length, int perHand, int most, int expected) =>
         Assert.Equal(expected, ManyHandsRule.ByLength(length, perHand, most));

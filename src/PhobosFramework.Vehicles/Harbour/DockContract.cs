@@ -70,14 +70,18 @@ public static class DockContract
             List<DockDef> takes = (built.docks.Count == 0 ? docks.Keys : built.docks.Where(docks.ContainsKey)).Select(gate => docks[gate]).ToList();
             List<DockFault> faults = DockContractRule.Of(Read(ship, built, docks), takes);
             foreach (DockFault fault in faults) Say(ship, fault);
+            if (ship.GetCompProperties<CompProperties_PhobosHullYard>() is { } yard) SayAlways(ship, yard.ConfigErrors(ship));
             if (built.frame == null || faults.Exists(static fault => fault.Stops)) continue;
             FillIn(ship, built.frame);
             ships.Add(new DockShip(ship, built.frame, built.docks));
         }
         foreach (ThingDef frame in things)
         {
+            if (frame.GetModExtension<PhobosStagedBuildExtension>() is not { } stages) continue;
+            if (Count<PhobosStagedBuildExtension>(frame) > 1) Say(frame, DockContractRule.Twice(nameof(PhobosStagedBuildExtension)));
+            SayAlways(frame, stages.ConfigErrors());
             if (!named.Contains(frame) && !frame.BuildableByPlayer && PhobosStagedBuildExtension.IsFrame(frame)
-                && frame.GetModExtension<PhobosStagedBuildExtension>()?.becomes is VehicleDef becomes)
+                && stages.becomes is VehicleDef becomes)
                 Say(frame, DockContractRule.Unclaimed(becomes.defName));
         }
         VehicleSystemsMod.Logger.Debug($"Ships built in docks: {ships.Count}, at {docks.Count} kinds of dock.");
@@ -87,6 +91,16 @@ public static class DockContract
     {
         if (!def.ignoreConfigErrors) Log.Error("Config error in " + def.defName + ": " + fault.Text);
     }
+
+    /// <summary>A Def's own checks, which the game makes only with dev mode on: said here with it off, so that a stage with no goods is never silent.</summary>
+    static void SayAlways(Def def, IEnumerable<string> errors)
+    {
+        if (Prefs.DevMode) return;
+        foreach (string error in errors) Say(def, new DockFault(error));
+    }
+
+    /// <summary>How many extensions of one kind a Def has: its parent's comes first, and only the first is read.</summary>
+    static int Count<T>(Def def) where T : DefModExtension => def.modExtensions?.Count(static one => one is T) ?? 0;
 
     /// <summary>What the Defs left out: her frame becomes her, and the player's count of stages runs through both.</summary>
     static void FillIn(VehicleDef ship, ThingDef frame)
@@ -116,7 +130,8 @@ public static class DockContract
         BasinLength: shape.basinLength,
         GateDepth: gate.size.z,
         SaidLength: shape.largestLength,
-        SaidBeam: shape.largestBeam);
+        SaidBeam: shape.largestBeam,
+        Extensions: Count<PhobosDryDockExtension>(gate));
 
     static DockShipDef Read(VehicleDef ship, PhobosDockBuiltExtension built, Dictionary<ThingDef, DockDef> docks)
     {
@@ -138,7 +153,7 @@ public static class DockContract
             SaidAfter: stages?.stagesAfter ?? 0,
             SaidBefore: yard?.stagesBefore ?? 0,
             YardStages: yard?.stages.Count ?? 0,
-            TrialsWithoutDiving: yard is { trialSealedHours: > 0f } && ship.GetCompProperties<CompProperties_PhobosSubmersible>() == null,
-            NoDocks: built.docks.Where(gate => !docks.ContainsKey(gate)).Select(static gate => gate.defName).ToList());
+            NoDocks: built.docks.Where(gate => !docks.ContainsKey(gate)).Select(static gate => gate.defName).ToList(),
+            Extensions: Count<PhobosDockBuiltExtension>(ship));
     }
 }

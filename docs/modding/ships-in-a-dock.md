@@ -11,13 +11,15 @@ dock. Every marked example is taken word for word from its files. The design is
 
 ## Read this first (gotchas)
 
-- **Your mod needs Vehicle Framework, D'thorga Framework 0.945.0 or later, and D'thorga Vehicles 0.182.0 or later**, loaded before it.
+- **Your mod needs Vehicle Framework, D'thorga Framework 0.945.1 or later, and D'thorga Vehicles 0.182.0 or later**, loaded before it.
   D'thorga Vehicles has the dock, its floor and its water.
 - **It takes three Defs**: the ship, its blueprint, and the frame it is built as. The ship names the frame.
 - **The ship and its frame must be the same size**, beam first, then length.
 - **Take the blueprint off the build menu.** Vehicle Framework puts it there unless you write `<designationCategory Inherit="False" />`.
 - **A frame builds one ship.** A second ship that inherits from the first inherits the extension too: give it
   `<modExtensions Inherit="False">` with a frame of its own, or nothing.
+- **A gate that takes ours as its parent writes `<comps Inherit="False">` and `<modExtensions Inherit="False">`.** Otherwise the game keeps our
+  figures beside yours, and only ours are read.
 - **Every stage needs at least one good in its `cost`**, even if a [parts bill](#parts-by-role) brings the rest.
 - **One hull lies in a dock at a time**, right behind the gate, however long the dock is.
 - **Mistakes are named in the log at every start**, with dev mode on or off: search it for `Config error in` and your Def's name. A ship that
@@ -63,8 +65,8 @@ dock. Every marked example is taken word for word from its files. The design is
 | Field | What it does |
 | --- | --- |
 | `stages` | The stages, in order. At least one |
-| `cellsPerHand` | One builder at once for each this many cells of length (4) |
-| `mostHands` | Never more builders than this (12) |
+| `cellsPerHand` | One builder at once for each this many cells of length (4), and no fewer than four |
+| `mostHands` | Never more builders than this (12), even below four |
 | `workScale` | A factor on every stage's work, for a setting of yours to write from code (1) |
 | `color` | The colour of the game's frame look (white) |
 | `becomes` | What the frame turns into. **Leave it out for a ship**: it is the ship that names it. For a building of yours, name the building |
@@ -168,8 +170,8 @@ its parent:
 A gate with a parent of its own also needs `<tickerType>Rare</tickerType>`, the comp `Phobos.VehicleSystems.CompProperties_PhobosDryDock` and the place
 worker `Phobos.VehicleSystems.PlaceWorker_PhobosDryDock`. A gate with no power comp needs no power.
 
-**For a ship longer or broader than ours takes** (9 by 45), bring a larger dock: same parent, a wider `size`, a longer `basinLength`. A roof over
-more than 13 cells needs pillars, and there is no room for one in a basin.
+**For a ship longer or broader than ours takes** (9 by 45), bring a larger dock: the example's gate with a wider `size` and a longer `basinLength`. A
+roof over a basin more than 12 cells wide needs pillars, and there is no room for one in a basin.
 
 ## A ship that already exists
 
@@ -209,7 +211,8 @@ buying gives it away. This only tells them: it sends no raid by itself.
 | No button for your ship on any gate | The log says what stops it: search for `Config error in` and your ship |
 | The button is grey: the dock is too small | `largestLength` and `largestBeam` of that dock, or the room behind its gate |
 | The dock won't flood, and names your ship | Its last stages are not done yet |
-| Your ship's inspect text stays at **Fitting out** | It has sea trials and can't dive: write `trialSealedHours` 0 |
+| Its last message sends your ship out for its trials | It has sea trials and can't dive: write `trialSealedHours` 0 |
+| Your own dock has our size, or no pumps | It has our figures beside its own: `<modExtensions Inherit="False">` |
 | The ship can also be built from the menu | Its blueprint still has a `designationCategory` |
 
 **To try it fast**, turn dev mode on: the gate has **DEV: Lay down**, **DEV: Flood now** and **DEV: Drain now**, and the frame and the ship have **DEV: Finish

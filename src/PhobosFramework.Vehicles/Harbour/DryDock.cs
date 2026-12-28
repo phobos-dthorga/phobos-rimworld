@@ -753,7 +753,15 @@ public static class DryDocks
         }
         Thing laid = ThingMaker.MakeThing(hull);
         laid.SetFaction(gate.Faction);
-        GenSpawn.Spawn(laid, Footprints.CellCovering(laid, rect, rect.CenterCell, gate.Rotation), gate.Map, gate.Rotation);
+        // Goods lying where she will lie are moved aside, as the game does for a thing that lands (Framework 0.945.1): spawned plainly, she destroyed them.
+        Dictionary<ThingDef, int>? lying = Lying(rect, gate.Map);
+        GenSpawn.Spawn(laid, Footprints.CellCovering(laid, rect, rect.CenterCell, gate.Rotation), gate.Map, gate.Rotation, WipeMode.VanishOrMoveAside);
+        if (lying != null)
+        {
+            bool kept = lying.All(before => CountOf(before.Key, gate.Map) == before.Value);
+            if (Seen.WantsResult("vehicles.dry-dock.goods-kept", kept, gate))
+                Seen.Result("vehicles.dry-dock.goods-kept", kept, gate, lying.Keys.Select(static def => def.label).ToCommaList());
+        }
         if (!laid.OccupiedRect().Equals(rect))
         {
             // Never expected: her size is checked at start-up, and an even one is set where it lies square (Framework 0.945.0).
@@ -766,6 +774,18 @@ public static class DryDocks
         if (Seen.Wants("vehicles.dry-dock.laid-down", gate)) Seen.Note("vehicles.dry-dock.laid-down", gate, hull.defName);
         return true;
     }
+
+    /// <summary>Each kind of goods lying on these cells and how many of it are on the whole map, to be counted again; null for none.</summary>
+    static Dictionary<ThingDef, int>? Lying(CellRect rect, Map map)
+    {
+        Dictionary<ThingDef, int>? lying = null;
+        foreach (IntVec3 c in rect)
+            foreach (Thing thing in map.thingGrid.ThingsListAtFast(c))
+                if (thing.def.category == ThingCategory.Item && lying?.ContainsKey(thing.def) != true) (lying ??= new())[thing.def] = CountOf(thing.def, map);
+        return lying;
+    }
+
+    static int CountOf(ThingDef def, Map map) => map.listerThings.ThingsOfDef(def).Sum(static thing => thing.stackCount);
 
     /// <summary>The basin in blue, its walls green where they hold and red where a wall is wanting, and the way out for its largest hull.</summary>
     public static void Draw(DockBasin basin, PhobosDryDockExtension shape, Map map)

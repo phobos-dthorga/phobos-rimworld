@@ -47,7 +47,7 @@ public class PhobosStagedBuildExtension : DefModExtension, IPhobosStages
     IReadOnlyList<PhobosMapStage> IPhobosStages.BuildStages => stages;
     /// <summary>One builder for each this many cells of the frame's length (YD7) ...</summary>
     public int cellsPerHand = 4;
-    /// <summary>... and never more than this many at once.</summary>
+    /// <summary>... at least four, as at any large thing, and never more than this many at once (one of four or fewer is kept to since Framework 0.945.1).</summary>
     public int mostHands = 12;
     /// <summary>The pace the owning mod's setting sets (half, normal or double, the owner's card yd-build-scale); written there, read here.</summary>
     public float workScale = 1f;
@@ -75,7 +75,7 @@ public class PhobosStagedBuildExtension : DefModExtension, IPhobosStages
         foreach (string error in base.ConfigErrors()) yield return error;
         foreach (string error in SiteStage.Errors(stages.Cast<SiteStage>().ToList())) yield return error;
         if (stages.Exists(static stage => stage.hitPoints <= 0)) yield return "each stage needs hitPoints above 0";
-        if (cellsPerHand <= 0 || mostHands <= 0) yield return "cellsPerHand and mostHands need to be 1 or more, or nobody can build it";
+        if (cellsPerHand <= 0 || mostHands <= 0) yield return "cellsPerHand and mostHands need to be 1 or more";
         if (stagesAfter < 0) yield return "stagesAfter cannot be below 0";
         if (frame != null && !IsFrame(frame)) yield return "a build in stages needs <thingClass>" + typeof(Building_PhobosStagedBuild).FullName + "</thingClass>";
         if (becomes != null && becomes == frame) yield return "it cannot become itself";
