@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Linq;
 using RimWorld.Planet;
 using Phobos.Framework.Machines;
-using Phobos.Framework.Rooms;
 using Phobos.Framework.Rules;
 using RimWorld;
 using Verse;
@@ -12,10 +11,33 @@ namespace Phobos.Framework.Gases;
 /// <summary>
 /// What a plant can do to a sealed room (Framework 0.832.0; docs/development/strategic-submarine-plant.md, SP22 to SP27, the hub's SB27): batteries
 /// on charge give off hydrogen, a running burner takes it and carbon monoxide out, the room's hydrogen is watched against the point where it can
-/// catch, and at that point a spark in the room (a running machine or a fire) sets it off. Only on a map laid out from a hull plan
-/// (<see cref="HullMaps.Sealed"/>); on any other map it costs one dictionary look-up a rare tick. Every step follows from what is in the room,
+/// catch, and at that point a spark in the room (a running machine or a fire) sets it off. Only on a map told to be a sealed room
+/// (<see cref="SealedRooms.Is"/>: one laid out from a hull plan); on any other map it costs one look-up a rare tick. Every step follows from what is in the room,
 /// never a roll. Leaking and burning need no setting in RimWorld (the owner, 16 Dec 2026), so it has none.
 /// </summary>
+/// <summary>
+/// Which open maps are sealed rooms (Framework 0.954.0, slice fh-s2.2): nothing leaks in or out of one, so its gases stay until something takes
+/// them out, and the hydrogen of batteries on charge gathers. Whoever lays a room out tells it here as the room opens and after a load, and
+/// again as it closes (the vehicle part's <c>HullMaps</c>, for a room laid out from a hull plan), so the core's gases never name that part. Not
+/// saved. With nothing told, every map is an ordinary one, and this costs one look-up of an empty set.
+/// </summary>
+public static class SealedRooms
+{
+    static readonly HashSet<Map> maps = new();
+
+    /// <summary>This map is a sealed room now.</summary>
+    public static void Note(Map map) => maps.Add(map);
+
+    /// <summary>This map is one no more (it closed, or was removed).</summary>
+    public static void Forget(Map map) => maps.Remove(map);
+
+    /// <summary>Whether a map is a sealed room.</summary>
+    public static bool Is(Map? map) => map != null && maps.Count > 0 && maps.Contains(map);
+
+    /// <summary>Every sealed room open now, for the alert.</summary>
+    public static IEnumerable<Map> Maps => maps;
+}
+
 public sealed class MapComponent_PhobosSealedHazards : MapComponent
 {
     /// <summary>A rare tick, 250 ticks: a tenth of an in-game hour.</summary>
@@ -60,7 +82,7 @@ public sealed class MapComponent_PhobosSealedHazards : MapComponent
     public override void MapComponentTick()
     {
         if ((Find.TickManager.TicksGame + map.uniqueID) % PassTicks != 0) return;
-        if (!HullMaps.Sealed(map))
+        if (!SealedRooms.Is(map))
         {
             if (lastStored.Count > 0 || shares.Count > 0)
             {
@@ -181,7 +203,7 @@ public class Alert_PhobosHydrogen : Alert_Critical
     public override AlertReport GetReport()
     {
         places.Clear();
-        foreach (Map map in HullMaps.SealedMaps)
+        foreach (Map map in SealedRooms.Maps)
         {
             if (map.Disposed || MapComponent_PhobosSealedHazards.For(map) is not { } hazards) continue;
             (float share, IntVec3 cell) = hazards.Worst;

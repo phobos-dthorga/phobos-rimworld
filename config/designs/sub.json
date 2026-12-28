@@ -101,7 +101,7 @@
         {
           "id": "sub-s1.5",
           "name": "The round trip, a full room closed and opened a hundred times and compared (step 5)",
-          "touches": ["src/PhobosFramework/Rooms/", "src/PhobosFramework.Vehicles/Cabins/", "scripts/query-save.py", "config/place-trips.json"],
+          "touches": ["src/PhobosFramework.Vehicles/Rooms/", "src/PhobosFramework.Vehicles/Cabins/", "scripts/query-save.py", "config/place-trips.json"],
           "rows": [
             "SB6",
             "RL8"
@@ -967,7 +967,7 @@
     {
       "id": "sub-pe-s3",
       "name": "The settling lines, for her rooms and for places that sleep",
-      "touches": ["src/PhobosFramework/Settling/", "src/PhobosFramework/Rooms/", "record: docs/development/places-that-sleep.md"],
+      "touches": ["src/PhobosFramework/Settling/", "src/PhobosFramework.Vehicles/Rooms/", "record: docs/development/places-that-sleep.md"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -1185,7 +1185,7 @@
     {
       "id": "sub-ls-s1",
       "name": "Her loss, the forced close and the muster",
-      "touches": ["src/PhobosFramework.Vehicles/Hulls/HullLoss.cs", "src/PhobosFramework.Vehicles/Hulls/HullWreck.cs", "src/PhobosFramework.Vehicles/Rules/HullLossRule.cs", "src/PhobosFramework/Rooms/"],
+      "touches": ["src/PhobosFramework.Vehicles/Hulls/HullLoss.cs", "src/PhobosFramework.Vehicles/Hulls/HullWreck.cs", "src/PhobosFramework.Vehicles/Rules/HullLossRule.cs", "src/PhobosFramework.Vehicles/Rooms/"],
       "state": "firm",
       "built": [
         {

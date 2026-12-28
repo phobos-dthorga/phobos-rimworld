@@ -3,12 +3,12 @@
   <!--
     Walk-in cabins (Framework, vehicle cabins; owner, 22 Nov 2026; docs/development/vehicle-cabins.md): a vehicle's cabin is a small pocket map,
     the game's own (in every copy, DLC or not), made when the first person goes in and removed once nobody is inside and the vehicle stands
-    on a map. Since Framework 0.573.1 its own wall stands one cell round the layout (PhobosCabinWall, now in the core). The seat, litter and way out are our own pictures (the owner's picks of
+    on a map. Since Framework 0.573.1 its own wall stands one cell round the layout (PhobosCabinWall, in Insides.xml). The seat, litter and way out are our own pictures (the owner's picks of
     25 Nov 2026, Framework 0.280.1), the bunks our swag and the tanks our ferry tank fitting's. The map's temperature, 21 degrees C, is only the fallback: since Framework 0.230.0 a cabin
     takes its vehicle's cab temperature where the vehicle's Cabin system works one out (DeckTentAir).
     Since Framework 0.721.0 (docs/development/walk-in-machines.md, WR2) the cabin's map, its biome, its layout step, the fixtures' base
-    and the wall are the core's (Defs/Phobos/Framework/Insides.xml), their names kept, so a building can have an inside without Vehicle
-    Framework. The fittings below are the vehicle's own.
+    and the wall are in Insides.xml beside this folder, their names kept: the core's until Framework 0.954.0, and the vehicle part's
+    since, with the walk-in machines. The fittings below are the vehicle's own.
   -->
 
   <ThingDef ParentName="PhobosCabinFixtureBase">

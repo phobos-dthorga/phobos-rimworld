@@ -22,7 +22,7 @@ namespace Phobos.Framework.Runs;
 /// request names and saves a picture of each screen on its list (<see cref="RunScreens"/>; the request is FOLDER/request.txt,
 /// <see cref="GameRunRule.ReadRequest"/>), writing FOLDER/screens.json with what was taken and what was passed over; and <c>colony</c>
 /// (gate review item 4), which starts a new colony, runs it, saves it and loads it again (<see cref="RunColony"/>); and <c>round-trip</c>
-/// (rooms that close, step 5), which loads the request's save and makes its trip lines' round trips (<see cref="RunTrips"/>), writing
+/// (rooms that close, step 5), which loads the request's save and makes its trip lines' round trips (<see cref="RoundTrips"/>), writing
 /// FOLDER/trips.jsonl, and screens.json to say whether the save loaded. The tools (phobos-modkit's <c>game-runs</c>) start the
 /// game with a data folder of its own, so a run never writes the player's saves, settings or mod list.
 /// </remarks>
@@ -42,6 +42,12 @@ public static class GameRuns
     public const string ScreensFile = "screens.json";
 
     static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework", "Runs");
+
+    /// <summary>
+    /// Makes a round-trip run's trips and writes their prints to the folder (Framework 0.954.0, slice fh-s2.2): given at start-up by the part
+    /// that has rooms that close (the vehicle part's <c>RunTrips.Take</c>), so the harness names none. Null with no such part: the run says so.
+    /// </summary>
+    public static Func<IEnumerable<RunTrip>, string, IEnumerator>? RoundTrips;
 
     /// <summary>
     /// Whether the game was started for one of the tools' runs (this harness, the kit's pictures or the setup wizard's), which want the
@@ -96,7 +102,8 @@ public static class GameRuns
                 bool opened = false;
                 if (trips.Save.Length > 0) yield return RunScreens.LoadSave(trips.Save, ok => opened = ok);
                 found["loadedSave"] = opened ? "true" : "false";
-                if (opened) yield return RunTrips.Take(trips.Trips, folder);
+                if (opened && RoundTrips == null) Logger.Error("No part here makes round trips (the vehicle part does, with Vehicle Framework), so none was made.");
+                else if (opened) yield return RoundTrips!(trips.Trips, folder);
                 WriteScreens(folder, trips.Save, opened, new List<string>(), new List<(string key, string why)>());
                 break;
             default:

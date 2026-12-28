@@ -27,7 +27,7 @@ public static class HerDeck
     /// closed room with their need for the outdoors and their recreation as they went in (PE21, PE23); with "A short watch tires her crew" off,
     /// they come out as rested as a full bill leaves them (PE22). Only a boat that dives; any other host keeps the core's lines.
     /// </summary>
-    static Framework.Settling.MindPlan RoomPlan(Framework.Rooms.PhobosRoomLedger ledger, Framework.Settling.MindPlan plan)
+    static Framework.Settling.MindPlan RoomPlan(Framework.Settling.IPhobosHeldRoom ledger, Framework.Settling.MindPlan plan)
     {
         if ((ledger.ParentHolder as Framework.Rooms.IPhobosRoomHost)?.RoomHost is not VehiclePawn vehicle || Submersibles.CompOf(vehicle) == null) return plan;
         if (!SubmarinesMod.Settings.monthsBelow) plan = plan with { Lines = plan.Lines & ~(SettleLines.Outdoors | SettleLines.Recreation) };

@@ -12,6 +12,16 @@ using Verse;
 namespace Phobos.Framework.Machines;
 
 /// <summary>
+/// A machine's walk-in inside, as the machine's own service reads it (Framework 0.954.0, slice fh-s2.2): a comp on the same building. The
+/// vehicle part's <c>CompPhobosWalkIn</c> is one, so a machine asks its inside without the core naming that part.
+/// </summary>
+public interface IPhobosMachineInside
+{
+    /// <summary>Whether a team may work on its large repair now, by the player's choice of who switches it off.</summary>
+    bool MayWork { get; }
+}
+
+/// <summary>
 /// A building of ours that carries the shared machine model (Framework 0.629.0; docs/development/machine-systems.md, slice 2, MS4): its
 /// systems' readings move by their flows, take stages and do what the stages say, exactly as a vehicle's do, on the building's rare tick.
 /// It is the model's host for a building; what only a building has (the work done at it, its power, its fuel, a builder's service) is
@@ -87,7 +97,8 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
     /// <summary>How loud it is while it runs, or null (a cache of its own comp, not saved).</summary>
     Phobos.Framework.Sounds.CompPhobosLoud? loud;
     /// <summary>Its inside's comp, or null (a cache of its own comp, not saved).</summary>
-    Phobos.Framework.Insides.CompPhobosWalkIn? walkIn;
+    IPhobosMachineInside? walkIn;
+    bool walkInFound;
     /// <summary>Its upgrades' comp, or null (a cache of its own comp, not saved).</summary>
     CompPhobosBuildingUpgrades? upgrades;
     bool upgradesFound;
@@ -104,7 +115,19 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
     }
 
     /// <summary>Its inside, for a walk-in machine (Framework 0.723.0; docs/development/walk-in-machines.md, WR1), or null.</summary>
-    public Phobos.Framework.Insides.CompPhobosWalkIn? WalkIn => walkIn ??= parent.GetComp<Phobos.Framework.Insides.CompPhobosWalkIn>();
+    public IPhobosMachineInside? WalkIn
+    {
+        get
+        {
+            if (walkInFound) return walkIn;
+            walkInFound = true;
+            foreach (ThingComp comp in parent.AllComps)
+            {
+                if (comp is IPhobosMachineInside inside) return walkIn = inside;
+            }
+            return null;
+        }
+    }
 
     public IReadOnlyList<MachineSystemState> States
     {

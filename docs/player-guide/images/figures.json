@@ -10,7 +10,7 @@
     "chem": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/",
     "weather": "mods/PhobosWeather/Common/Textures/Phobos/Weather/",
     "sky": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Weather/",
-    "hall": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/"
+    "hall": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/Framework/GeneratorHall/"
   },
   "figures": [
     {

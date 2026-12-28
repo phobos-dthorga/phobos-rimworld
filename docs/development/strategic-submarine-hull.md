@@ -173,7 +173,7 @@ hub's rule that anything another mod could use goes to the Framework.
 **Built in Framework 0.782.0 and D'thorga Submarines 0.7.0** [A unless marked], so a later session (being hit, SF18 to SF20) can map her hull's
 parts to her compartments from it:
 
-- **The Def is `Phobos.Framework.Rooms.PhobosHullPlanDef`** (`src/PhobosFramework/Rooms/HullPlans.cs`). Where the table above named `size`,
+- **The Def is `Phobos.Framework.Rooms.PhobosHullPlanDef`** (`src/PhobosFramework.Vehicles/Rooms/HullPlans.cs`). Where the table above named `size`,
   `wall`, `fixed` and `hatches` as separate fields, **the plan is one set of rows**, one character a cell, written bow first, the wall among
   them, so the map's size is the rows' and a reader sees her shape at a glance. `pieces` name each mark's ThingDef and turn, `hatches` each
   hatch mark's key (`outside` for her way to her berth, else the room it leads to), `compartments` and `places` give spans of columns

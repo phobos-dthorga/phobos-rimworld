@@ -2031,6 +2031,9 @@
       "name": "generator-halls",
       "options": {
         "game": "rimworld",
+        "with": [
+          "SmashPhil.VehicleFramework"
+        ],
         "find": "Fact | **Generator hall** | **Large generator hall**",
         "cells": {
           "Research": {

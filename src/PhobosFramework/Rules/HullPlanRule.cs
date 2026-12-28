@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace Phobos.Framework.Rules;
 
 // Framework 0.782.0 (docs/development/strategic-submarine-hull.md, "Her plan, as data", SB13 and SB72): a hull plan read from its rows, game-free.
-// The Def that carries it is PhobosHullPlanDef (src/PhobosFramework/Rooms/HullPlans.cs); her plan is D'thorga Submarines' PhobosSubmarines_HerPlan.
+// The Def that carries it is PhobosHullPlanDef (src/PhobosFramework.Vehicles/Rooms/HullPlans.cs); her plan is D'thorga Submarines' PhobosSubmarines_HerPlan.
 // Nothing here names a submarine: the large workboat, a bunker or an orbital station takes a plan the same way.
 
 /// <summary>What kind of use a place on a plan is suited to: advice on the plan, never a rule (SB14).</summary>

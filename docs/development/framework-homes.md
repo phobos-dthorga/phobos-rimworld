@@ -1,12 +1,15 @@
 # A home for every piece of the Framework's code
 
 **Status (28 Dec 2026):** the rule, the table of homes, the tool and the gate's check are in place, so nothing new can be put in
-the core without two users. **Six moves are built**: `fh-s4`, protective-gear lines into D'thorga Medical (Framework 0.948.0,
+the core without two users. **Seven moves are built**: `fh-s4`, protective-gear lines into D'thorga Medical (Framework 0.948.0,
 Medical 0.57.0); `fh-s2.1`, bulk holds and pouring into the vehicle part (Framework 0.949.0, Farming 0.23.1); `fh-s3.1`, the
 towns' initiative kit into Signals and Society (Framework 0.950.0, Signals and Society 0.574.0, Industry 0.11.1); `fh-s5.1`,
 73 rules only the vehicle part uses (Framework 0.951.0); `fh-s5.3`, 33 rules only Signals and Society uses (Framework
-0.952.0, Signals and Society 0.575.0, Industry 0.11.2); and `fh-s3.2`, the tapes kit into Signals and Society (Framework
-0.953.0, Signals and Society 0.576.0). **The core went from 1,110 files to 974**, about 11,800 lines fewer.
+0.952.0, Signals and Society 0.575.0, Industry 0.11.2); `fh-s3.2`, the tapes kit into Signals and Society (Framework
+0.953.0, Signals and Society 0.576.0); and `fh-s2.2`, rooms that close, walk-in insides and bridges into the vehicle part, with
+the generator halls, the stores trunk and the fuel feeder (Framework 0.954.0, Submarines 0.35.1;
+[as built](#rooms-insides-and-bridges-as-built-fh-s22)). **The core went from 1,110 files to 956**, about 15,700 lines fewer.
+**One card waits**: `fh-rooms-without-vf`, on what removing Vehicle Framework itself does to a closed room.
 The other moves are the rest of `fh-s2`, `fh-s3` and `fh-s5`, and `fh-s6` to `fh-s8` in `config/designs/fh.json`. **The owner
 answered all six cards on 28 Dec 2026** ("The owner's choices", below): the buildings the core carries follow their code, the
 shared world code and process plants each become a part of the Framework, the kits promised to other authors stay, and the
@@ -82,7 +85,7 @@ in the core"), on the owner's words above.
 
 | Slice | What | Waits for |
 | --- | --- | --- |
-| `fh-s2` | The vehicle part's own folders move into it. **`fh-s2.1`, `Bulk`, is built** (Framework 0.949.0, Farming 0.23.1); `fh-s2.2` is `Rooms`, `Insides` and `Bridges`; `fh-s2.3` is `Stores`, once the screen preview can run the vehicle part | `fh-s2.2`: nothing (the owner: each building follows its code) |
+| `fh-s2` | The vehicle part's own folders move into it. **`fh-s2.1`, `Bulk`, is built** (Framework 0.949.0, Farming 0.23.1); **`fh-s2.2`, `Rooms`, `Insides` and `Bridges`, is built** (Framework 0.954.0, Submarines 0.35.1; [as built](#rooms-insides-and-bridges-as-built-fh-s22)); `fh-s2.3` is `Stores`, once the screen preview can run the vehicle part | `fh-s2.3`: the screen preview running the vehicle part |
 | `fh-s3` | Signals and Society's own folders move into it. **`fh-s3.1`, `Initiatives`, is built** (Framework 0.950.0, Signals and Society 0.574.0, Industry 0.11.1); **`fh-s3.2`, `Tapes`, is built** (Framework 0.953.0, Signals and Society 0.576.0; as built, below); `fh-s3.4` `Operations` and `fh-s3.5` `Computing`, each use inside the core turned round first; `fh-s3.3` is `PowerLines` | The owner's go (given); `fh-s3.3`: nothing (the owner: the line transformer follows its code) |
 | `fh-s4` | Medical's `Protection` moves into D'thorga Medical | **Built** (Framework 0.948.0, Medical 0.57.0) |
 | `fh-s5` | Each rule one mod alone uses moves to that mod's own `Rules/`, its tests with it. **`fh-s5.1` is built**: 73 of the vehicle part's, with 69 test files (Framework 0.951.0). **`fh-s5.3` is built**: 33 of Signals and Society's, with 32 test files (Framework 0.952.0, Signals and Society 0.575.0, Industry 0.11.2). `fh-s5.2` is the 14 vehicle rules a core file that stays still uses; `fh-s5.5` the 13 of Signals and Society's still held back the same way (five by `Operations` and `PowerLines`, which wait for `fh-s3.3` and `fh-s3.4`; eight by `HallRule` and other core rules; the four tape rules went with `fh-s3.2`); `fh-s5.4` the small mods' eight | The owner's go (given) |
@@ -174,10 +177,62 @@ built from the core's package ID in moved code. **A later candidate**: by the to
 Before it: `python scripts/framework-homes.py folder Tapes`, and the lessons under "The slices" above. After it: the homes table loses the `Tapes` row,
 `framework-homes.py check --write`, and D'thorga Industry is built again only if it names a moved class.
 
+## Rooms, Insides and Bridges, as built (`fh-s2.2`)
+
+**Built on 28 Dec 2026** (Framework 0.954.0, Submarines 0.35.1), on the owner's go "Go ahead with fh-s2.2 as a new session" and
+their card `fh-core-buildings`. **18 files, about 3,900 lines, left the core**: `Rooms` (10), `Insides` (4), `Bridges` (3) and
+`Runs/RunTrips.cs`, into `src/PhobosFramework.Vehicles/` under the same folder names, every namespace and class name kept. With
+them went five Def files (`Bridges.xml`, `GeneratorHall.xml`, `Hulls.xml`, `Insides.xml`, `WalkIns.xml`), twelve pictures with
+their records, and their texts, all to `mods/PhobosFramework/Mods/VehicleFramework/Common/`; no Def name or picture path changed.
+
+**What a game without Vehicle Framework no longer has**: the two generator halls, their two research projects and three spare
+parts, the stores trunk and the fuel feeder; the rooms' record in every save (`GameComponent_PhobosRooms`), the walk-in sweep
+(`WorldComponent_PhobosWalkInSweep`) and three Harmony patches.
+
+**Seven uses inside the core were turned round** [A], each by something the core keeps in a file it already had (a new core
+file used by one mod is refused by the gate), which the vehicle part fills or tells at start-up:
+
+| The core's code | What it named | What it asks now |
+| --- | --- | --- |
+| Gases (`MapComponent_PhobosSealedHazards`, `MapComponent_PhobosRoomGases`) | `HullMaps.Sealed` | `Gases.SealedRooms`, a list of maps the hull code tells as a room opens and closes |
+| Settling (`MindLines`, `HeldMemories`, `SettleUp`) | `PhobosRoomLedger` | `Settling.IPhobosHeldRoom`, which the ledger fills. `MindLines.RegisterRoomPlan` takes it now |
+| Places that rest (`PlaceRest`) | `RoomLedgers.Facts` | `Places.CloseCounts`, the count itself, which the rooms now read from the core |
+| Machines (`CompPhobosMachine`, `MachineService`) | `CompPhobosWalkIn` | `Machines.IPhobosMachineInside`, found once among the building's parts |
+| Watches (`JobGiver_PhobosStandWatch`) | The job `PhobosHull_ThroughHatch` | `IPhobosPostHost.Through`, the job the host gives |
+| The game meter (`GameMeterMaps`) | `WalkIns.InsideOf` | A holder the vehicle part adds with `AddHolder` |
+| The run harness (`GameRuns`) | `RunTrips.Take` | `GameRuns.RoundTrips`, which the vehicle part sets; with none, the run says so in the log |
+
+Other choices of the agent's [A], for the owner to revise:
+
+- **`RunTrips` moved with `Rooms`**, as the homes table said its round trips would. `Runs` itself stays in the core.
+- **One text stayed**: `PhobosRooms_OperationWaiting`, which the core's `Health/WorseningConditions.cs` reads. The walk-in texts
+  were cut out of the core's `PhobosFramework.xml` into a new `PhobosWalkIns.xml`; `PhobosBridges.xml`, `PhobosHulls.xml` and
+  `PhobosRooms.xml` moved whole.
+- **The three patches' Harmony ID is now the vehicle part's.** Nothing saved holds it.
+- **Nothing was changed in another mod's Defs.** D'thorga Chemistry's asphalt patch on the halls already stands down when they are
+  not there, and Signals and Society pins the two research projects by name in a list of plain names, which a missing project
+  does not trouble. The art requests that name `GeneratorHall/Hall.png` as a style reference are left as written, as records of
+  their day.
+- **D'thorga Submarines is built again** (0.35.1): its code names the moved classes.
+
+**What rooms that close lost, and the card that asks about it.** [RL10](rooms-that-close.md) promised that a host gone with its
+mod leaves its people set down at home, because the ledgers were "saved in the core's own game component". That still holds
+when a vehicle mod goes. **It no longer holds when Vehicle Framework itself goes**: the component is then not loaded, and whoever
+is held in a closed room is lost with the vehicles. Card `fh-rooms-without-vf` asks whether to keep that (the agent's lean) or to
+put the ledger and its keeper back in the core.
+
+**What `fh-s2.2` taught**: read the core for uses by *member*, not only by type. `Rooms.HullDefOf.PhobosHull_ThroughHatch` and
+`RoomLedgers.Facts` were named from folders the tool lists (`Work`, `Places`), and each needed its own way round, planned before
+any file moved. **A use is cheapest turned round by an interface or a list in a core file that already exists**; the part
+fills it in its own start-up. **A design promise can rest on "the core always loads"**: search the records for that phrase and
+for the moved classes before a move, and say in the changelog what the promise is now. And **a Def file that moves takes its
+`PhobosFramework_` texts with it**: `PhobosFramework_HallBearingsFailed` is named only by `GeneratorHall.xml`.
+
 ## The owner's choices
 
 **All six were answered on 28 Dec 2026**, each as the agent leaned. They are recorded here, in the list and in the homes
-table, and their cards are gone from `config/decisions.json`.
+table, and their cards are gone from `config/decisions.json`. **A seventh, `fh-rooms-without-vf`, waits there since `fh-s2.2`**
+([as built](#rooms-insides-and-bridges-as-built-fh-s22)).
 
 | Card | The owner's answer |
 | --- | --- |

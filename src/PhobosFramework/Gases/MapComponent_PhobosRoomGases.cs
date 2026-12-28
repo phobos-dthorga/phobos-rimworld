@@ -112,7 +112,7 @@ public sealed class MapComponent_PhobosRoomGases : MapComponent
         pass.AddRange(states.Values);
         // Framework 0.832.0 (docs/development/strategic-submarine-plant.md, SP22): a gas fading on its own stands for what is lost through doors,
         // vents and roof gaps. A room laid out from a hull plan has none, so there a gas stays until something takes it out (her burner, SP24).
-        bool sealedMap = Rooms.HullMaps.Sealed(map);
+        bool sealedMap = SealedRooms.Is(map);
         for (int s = 0; s < pass.Count; s++)
         {
             RoomGasState state = pass[s];

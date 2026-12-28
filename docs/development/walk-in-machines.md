@@ -1,5 +1,11 @@
 # Walk-in machines, and a generator hall of ours (15 Dec 2026)
 
+**Since Framework 0.954.0 (28 Dec 2026) walk-in machines and the generator halls need Vehicle Framework**: their code, Defs, texts and
+pictures moved into the vehicle part (`src/PhobosFramework.Vehicles/Insides/`, `Mods/VehicleFramework/Common/`), on the owner's card
+`fh-core-buildings` ("each follows its code"; [as built](framework-homes.md#rooms-insides-and-bridges-as-built-fh-s22)). So **WR2's aim, an
+inside for a building without Vehicle Framework, no longer holds**; the layout rule (`CabinLayoutRule`) is still the core's. Lines below
+written before then say "the core" for what moved.
+
 **Status (16 Dec 2026):** **the hall is the first host of the bridges between rooms** (Framework 0.733.0: a hatch to load it, a stores trunk and a fuel feeder against it, and a stores rack inside whose goods stay when the last one leaves, card `br-walkin-stows`, kept as built by the owner on 16 Dec 2026; [rooms that close, as built: the bridges](rooms-that-close.md#as-built-the-bridges)); the inside repair's lock-out is the player's choice (Framework 0.724.0, [Limits](#limits-and-unknowns)); step 1 built (Framework 0.721.0: the layout rule, the layout step and the inside's map Defs are the core's);
 step 2 built (Framework 0.722.0: the fuel rules in the core and the generator hall in two sizes, [as built](#step-2-as-built-framework-07220));
 step 3 built (Framework 0.723.0, on the owner's go of 16 Dec 2026, "Build now", with the cost stated before and measured after:
@@ -84,9 +90,9 @@ Nothing a player sees changes, and nothing is saved by it. Every Def name, class
 | --- | --- | --- |
 | `CabinCell`, `CabinPlan`, `CabinLayoutRule` (reading a layout) | The core's `src/PhobosFramework/Rules/CabinLayoutRule.cs`, its namespace `Phobos.Framework.Vehicles.Rules` kept so every mod that names them reads them as before | The tie-in's `Rules/CabinLayoutRule.cs` |
 | `CabinRoomRule` (a vehicle's seats and cabin share one limit) | Stays in the tie-in (`Rules/CabinRoomRule.cs`): it counts passenger seats, which only a vehicle has | Same file as the layout rule |
-| Laying a plan on a map: floor, roof, the wall round it, seats facing the aisle | The core's `GenStep_PhobosInsideLayout` and `InsideLayout.Lay` (`src/PhobosFramework/Insides/InsideLayout.cs`), told which Def stands on each kind of cell and what is done to each after (`InsideGeneration.Fittings`, `Fitted`) | `GenStep_PhobosVehicleCabin` |
+| Laying a plan on a map: floor, roof, the wall round it, seats facing the aisle | The core's `GenStep_PhobosInsideLayout` and `InsideLayout.Lay` (`src/PhobosFramework.Vehicles/Insides/InsideLayout.cs`), told which Def stands on each kind of cell and what is done to each after (`InsideGeneration.Fittings`, `Fitted`) | `GenStep_PhobosVehicleCabin` |
 | Which fitting a cabin has on each kind of cell, and the way out learning its vehicle | `GenStep_PhobosVehicleCabin.FittingFor` and `CabinGeneration.Generating`, in the tie-in; the class keeps its name, now a subclass of the core's step | The same GenStep |
-| `PhobosVehicleCabinBiome`, `PhobosVehicleCabinMap`, `PhobosVehicleCabinLayout`, `PhobosCabinFixtureBase`, `PhobosCabinWall` | The core's `Common/Defs/Phobos/Framework/Insides.xml`; the layout step's Def now names the core's class | The tie-in's `Cabins.xml` |
+| `PhobosVehicleCabinBiome`, `PhobosVehicleCabinMap`, `PhobosVehicleCabinLayout`, `PhobosCabinFixtureBase`, `PhobosCabinWall` | The core's `Common/Defs/Phobos/Framework/Insides.xml` (the vehicle part's `Mods/VehicleFramework/Common/Defs/Phobos/Framework/Insides.xml` since Framework 0.954.0); the layout step's Def now names the core's class | The tie-in's `Cabins.xml` |
 | The seat, litter, beds, tank and way out | Stay in the tie-in's `Cabins.xml`: their pictures and the way out's class are the vehicle's | Same |
 
 A closed cabin opening bare (rooms that close, RL6) still lays nothing: `InsideGeneration.Bare` is what `CabinGeneration.Bare` sets [C].

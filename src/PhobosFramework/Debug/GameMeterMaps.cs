@@ -4,7 +4,6 @@ using System.Diagnostics;
 using System.Diagnostics.Metrics;
 using System.Threading;
 using HarmonyLib;
-using Phobos.Framework.Insides;
 using Phobos.Framework.Patching;
 using Phobos.Framework.Places;
 using Phobos.Framework.Rules;
@@ -72,7 +71,7 @@ public static class GameMeterMaps
 
     /// <summary>What holds a pocket map, from each part that makes them (a machine for a walk-in, a vehicle for a cabin); asked only when a
     /// map gets a slot, never on a tick.</summary>
-    static readonly List<Func<Map, Thing?>> holders = new() { static map => WalkIns.InsideOf(map)?.parent };
+    static readonly List<Func<Map, Thing?>> holders = new();
 
     /// <summary>A part that makes pocket maps says what holds one (Framework 0.727.0), so the meter can name it.</summary>
     public static void AddHolder(Func<Map, Thing?> holderOf) => holders.Add(holderOf);

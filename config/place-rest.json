@@ -411,7 +411,7 @@
         "host": "a walk-in machine of ours (CompProperties_PhobosWalkIn)",
         "verdict": "never",
         "read": "2026-12-16",
-        "source": "our own code (src/PhobosFramework/Insides/WalkIn.cs)",
+        "source": "our own code (src/PhobosFramework.Vehicles/Insides/WalkIn.cs)",
         "why": "A walk-in's inside is removed once the last one is out, and its machine works outside (a generator hall's power): nothing to rest."
       },
       {

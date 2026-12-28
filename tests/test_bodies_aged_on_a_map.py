@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-LEDGERS = ROOT / 'src/PhobosFramework/Rooms/RoomLedgers.cs'
+LEDGERS = ROOT / 'src/PhobosFramework.Vehicles/Rooms/RoomLedgers.cs'
 HELD = re.compile(r'\bSpoil\s*\(\s*[\w.!?]*\bHeld\b')
 SET_DOWN = re.compile(r'\b(?:GenPlace\.TryPlaceThing|GenSpawn\.Spawn|TryDropAll)\s*\(')
 

@@ -184,7 +184,7 @@ Each service, `Phobos.Framework.Machines.MachineServiceSpec`:
 | `label` | The work, finishing "A builder is wanted to ..." |
 | `work`, `constructionSkill` | How much work, and the least Construction skill |
 | `costList` | What a builder brings |
-| `inside` | Done by a team inside, for a machine with an inside of its own (the generator hall) |
+| `inside` | Done by a team inside, for a machine with an inside of its own (the generator hall). **An inside (`CompProperties_PhobosWalkIn`) needs Vehicle Framework active** since Framework 0.954.0: list it in your `modDependencies` |
 
 **One service at a time**: the first wanted, in the order you list them.
 

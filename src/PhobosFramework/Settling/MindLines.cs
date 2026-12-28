@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Mood;
-using Phobos.Framework.Rooms;
 using Phobos.Framework.Rules;
 using RimWorld;
 using Verse;
@@ -14,6 +13,26 @@ namespace Phobos.Framework.Settling;
 /// <see cref="MindLines.NoBill"/> when nobody stands watches there and people sleep a night each day.
 /// </summary>
 public readonly record struct MindPlan(SettleLines Lines, int Sections);
+
+/// <summary>
+/// A room that holds its people and things off any map while it is closed, as the settling lines read it (Framework 0.954.0, slice fh-s2.2). The
+/// vehicle part's room ledger is one, so the core settles a closed room without naming that part; whatever it holds is its
+/// <see cref="IThingHolder.GetDirectlyHeldThings"/>, and its host its <see cref="IThingHolder.ParentHolder"/>.
+/// </summary>
+public interface IPhobosHeldRoom : IThingHolder
+{
+    /// <summary>Whether it is closed now: nobody held in it ticks.</summary>
+    bool Closed { get; }
+
+    /// <summary>The tick it closed at, or below nought.</summary>
+    int ClosedAt { get; }
+
+    /// <summary>What it is called in the log ("main of Thing_Osprey123").</summary>
+    string LogName { get; }
+
+    /// <summary>Its air when it closed, degrees, or null where it kept none.</summary>
+    float? AirAtClosing { get; }
+}
 
 /// <summary>What the mind lines did, for the log and a seen-in-play note.</summary>
 public sealed class MindReport
@@ -48,22 +67,22 @@ public static class MindLines
     /// <summary>How many people one daylight panel lights at a time [A]: about a table's worth under its glow.</summary>
     public const int DaylightPlacesPerPanel = 4;
 
-    static readonly List<Func<PhobosRoomLedger, MindPlan, MindPlan>> shapers = new();
+    static readonly List<Func<IPhobosHeldRoom, MindPlan, MindPlan>> shapers = new();
 
     /// <summary>
     /// A mod tells the core what its rooms' days were: a watch bill's sections, or a setting that leaves a line out. Each shaper is given the plan
     /// so far and gives it back changed or not; registered once, from its mod's start.
     /// </summary>
-    public static void RegisterRoomPlan(Func<PhobosRoomLedger, MindPlan, MindPlan> shaper) => shapers.Add(shaper);
+    public static void RegisterRoomPlan(Func<IPhobosHeldRoom, MindPlan, MindPlan> shaper) => shapers.Add(shaper);
 
     /// <summary>The plan for a closed room: every mind line of a room and no watch bill, then each mod's word on it.</summary>
-    public static MindPlan PlanFor(PhobosRoomLedger ledger)
+    public static MindPlan PlanFor(IPhobosHeldRoom ledger)
     {
         var plan = new MindPlan(SettleLines.Room & SettleLines.Minds, NoBill);
-        foreach (Func<PhobosRoomLedger, MindPlan, MindPlan> shaper in shapers)
+        foreach (Func<IPhobosHeldRoom, MindPlan, MindPlan> shaper in shapers)
         {
             try { plan = shaper(ledger, plan); }
-            catch (Exception error) { Logger.Error($"a room plan for {ledger.roomKey} of {ledger.hostId} failed; its lines stand as they were", error); }
+            catch (Exception error) { Logger.Error($"a room plan for {ledger.LogName} failed; its lines stand as they were", error); }
         }
         return plan;
     }
@@ -90,11 +109,11 @@ public static class MindLines
     public static void RegisterHeldLine(Action<HeldDays> line) => heldLines.Add(line);
 
     /// <summary>Reads a closed room's people and comforts, before opening empties it.</summary>
-    public static RoomMinds Read(PhobosRoomLedger ledger)
+    public static RoomMinds Read(IPhobosHeldRoom ledger)
     {
         var people = new List<Pawn>();
         var things = new List<Thing>();
-        foreach (Thing thing in ledger.Held)
+        foreach (Thing thing in ledger.GetDirectlyHeldThings())
         {
             if (thing is Pawn pawn)
             {
@@ -102,7 +121,7 @@ public static class MindLines
             }
             else things.Add(thing);
         }
-        return new RoomMinds(people, RecreationKinds(things), things.Count(static t => t.TryGetComp<CompPhobosDaylight>() != null), ledger.closedAt,
+        return new RoomMinds(people, RecreationKinds(things), things.Count(static t => t.TryGetComp<CompPhobosDaylight>() != null), ledger.ClosedAt,
             people.Count == 0 ? default : PlanFor(ledger), things);
     }
 

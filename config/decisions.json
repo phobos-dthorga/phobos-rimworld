@@ -23,6 +23,29 @@
    "slices": [
     "ar-s2"
    ]
+  },
+  {
+   "id": "fh-rooms-without-vf",
+   "question": "Closed rooms (a cabin, the submarine's inside) now load only with Vehicle Framework, as you chose for their buildings. If a player removes Vehicle Framework itself from a save, the people and goods held in closed rooms are lost with the vehicles. Before the move they were set down at home with a letter. Keep it so?",
+   "options": [
+    {
+     "id": "accept",
+     "label": "Yes, lost with the vehicles",
+     "detail": "As built in Framework 0.954.0. Removing Vehicle Framework already takes every vehicle, and is expected to take whoever sits in one. The removal steps say: open every room and bring everyone out first. Removing only a vehicle mod (ours or another author's) still sets people down at home, as before"
+    },
+    {
+     "id": "keeper",
+     "label": "Keep the ledger in the core",
+     "detail": "The saved ledger and its keeper go back to the core (about three files of the eighteen moved), so a save without Vehicle Framework still loads them and sets everyone down at home with a letter. Every player then loads that code again, used or not"
+    }
+   ],
+   "lean": "accept",
+   "why": "Every host of a room needs Vehicle Framework now, so the case is one step only: taking out the mod all vehicles stand on, which nobody does lightly and which loses far more than the rooms. Nothing is published yet, and your own game has Vehicle Framework. The keeper would put code back that every small-mod player loads for a case they can never meet",
+   "from": "docs/development/framework-homes.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "fh-s2.2"
+   ]
   }
  ]
 }

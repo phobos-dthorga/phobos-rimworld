@@ -4,6 +4,45 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.954.0] - 2026-12-28 - Draft
+
+The owner's direction of 28 Dec 2026 ("The Framework mod has become the dumping ground for all new code in general and we need to change that"), their card fh-core-buildings ("each follows its code") and
+their go of the same day ("Go ahead with fh-s2.2 as a new session"): slice fh-s2.2 (docs/development/framework-homes.md), rooms that close, walk-in insides and the bridges between rooms leave the
+Framework's core for its vehicle part, with the buildings the core built on them. Update D'thorga Submarines to 0.35.1 at the same time. How each use inside the core was turned round is the agent's
+choice, and one question is left for the owner as card fh-rooms-without-vf. No setting is added, removed or given a new default.
+
+### Changed
+
+- **The generator halls, the stores trunk and the fuel feeder now need Vehicle Framework.** So do the two generator hall research projects and the hall's three spare parts. Their code is the code of
+  vehicle cabins and hulls, which only a game with vehicles uses. With Vehicle Framework nothing changes in play.
+- **A game without Vehicle Framework no longer loads rooms that close, walk-in insides or hatches**: 18 files, about 3,900 lines, one record kept in every save, one watch over the world and three changes
+  to the game's own rules that such a game never used.
+
+### For modders
+
+- The classes of Phobos.Framework.Rooms, Phobos.Framework.Insides and Phobos.Framework.Bridges, and RunTrips of Phobos.Framework.Runs, now ship in the Framework's vehicle code file,
+  PhobosFramework.Vehicles.dll. Their names and namespaces are unchanged, so XML that names them still works. A mod that gives a building an inside (CompProperties_PhobosWalkIn), a hatch, a hull plan or
+  a room that closes needs Vehicle Framework active, lists it in its modDependencies, and its C# refers to that code file.
+- The Defs of Bridges.xml, GeneratorHall.xml, Hulls.xml, Insides.xml and WalkIns.xml load only with Vehicle Framework, with the same names and picture paths. A patch of yours on a generator hall should
+  stand down when the hall is not there, as a PatchOperationConditional does.
+- New in the core, for what it still asks of a room without naming one: IPhobosHeldRoom in Phobos.Framework.Settling (what settling reads of a closed room; MindLines.RegisterRoomPlan now takes it in
+  place of PhobosRoomLedger, so C# that registers a room plan changes its parameter's type); IPhobosMachineInside in Phobos.Framework.Machines (whether a machine's inside lets its team work);
+  SealedRooms in Phobos.Framework.Gases (which maps are a sealed hull's rooms); CloseCounts in Phobos.Framework.Places (what holds a room or a place open); IPhobosPostHost.Through (the job that takes
+  a watchkeeper through a hatch); and GameRuns.RoundTrips (the round-trip run, given by the vehicle part).
+- The three patches that came with the rooms (threat points for a room with no map beneath it, the colony not counted lost while its people are held in a closed room, and what may be built in a hull room) now carry the vehicle part's
+  Harmony ID.
+
+### Save compatibility
+
+- **With Vehicle Framework: safe to update mid-game**, with D'thorga Submarines updated at the same time. Halls, trunks, feeders, cabins, hulls and everyone held in a closed room are found again under
+  the same names.
+- **Without Vehicle Framework, a colony that built these loses them.** By the game's rule for things it no longer finds, the first load after this update is expected to show an error for each generator
+  hall, stores trunk, fuel feeder and spare generator part, and to remove them; the two research projects are gone with them. Nothing else in the colony is touched. Add Vehicle Framework before
+  updating to keep them.
+- **Without Vehicle Framework, a colony that never built them** is expected to show one error at its first load, for the empty record of rooms, which is then dropped.
+- **Removing Vehicle Framework from a save now loses whoever and whatever is held in a closed room**, with the vehicles. Before, they were set down at home with a letter. Open every room and bring
+  everyone out first. Removing only a vehicle mod still sets them down at home, as before.
+
 ## [0.953.0] - 2026-12-28 - Draft
 
 The owner's direction of 28 Dec 2026 ("The Framework mod has become the dumping ground for all new code in general and we need to change that") and go of the same day ("Go ahead with the tapes kit

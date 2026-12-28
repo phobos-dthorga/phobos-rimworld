@@ -165,7 +165,7 @@ fires a rare tick. Nothing saved: each battery's last charge is read again after
 | --- | --- |
 | `SealedHazardRule` (game-free, with tests) | `src/PhobosFramework/Rules/` |
 | `MapComponent_PhobosSealedHazards`, `Alert_PhobosHydrogen`, `PhobosGas_BatteryHydrogen` | `src/PhobosFramework/Gases/`, `Gases.xml` |
-| `HullMaps.Sealed`, `PlaceWorker_PhobosSealedRoomOnly` | `src/PhobosFramework/Rooms/HullLayout.cs` |
+| `HullMaps.Sealed`, `PlaceWorker_PhobosSealedRoomOnly` | `src/PhobosFramework.Vehicles/Rooms/HullLayout.cs` |
 
 | Piece | Where |
 | --- | --- |

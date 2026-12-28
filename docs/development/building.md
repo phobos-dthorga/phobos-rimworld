@@ -133,9 +133,9 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFactory` | 14 | 0 | 0 | 0 |
 | `PhobosFactory.Hygiene` | 4 | 0 | 0 | 0 |
 | `PhobosFarming` | 8 | 0 | 0 | 0 |
-| `PhobosFramework` | 71 | 12 | 1 | 0 |
+| `PhobosFramework` | 68 | 12 | 1 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
-| `PhobosFramework.Vehicles` | 146 | 23 | 1 | 0 |
+| `PhobosFramework.Vehicles` | 149 | 23 | 1 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Rimefeller` | 1 | 0 | 0 | 0 |
@@ -212,7 +212,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework</code>: 71 patched methods, 12 by name</summary>
+<details><summary><code>PhobosFramework</code>: 68 patched methods, 12 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework/`) |
 | --- | --- | --- |
@@ -237,8 +237,6 @@ Every HarmonyPatch attribute was read.
 | `FactionGiftUtility.GiveGift` | prefix | `Identity/IdentityPatches.cs` |
 | `FireUtility.GetEffectiveVacuumForFire` | postfix | `Gases/BadAirPatches.cs` |
 | `GameComponent_PawnDuplicator.Duplicate` | postfix | `Identity/IdentityPatches.cs` |
-| `GameEnder.CheckOrUpdateGameOver` | postfix | `Rooms/RoomGameOver.cs` |
-| `GenConstruct.CanPlaceBlueprintAt_NewTemp` | postfix | `Rooms/HullLayout.cs` |
 | `GenSpawn.SpawningWipes` | postfix | `Plants/Pipes/PipeUndersides.cs` |
 | `GravshipUtility.PreLaunchConfirmation` | postfix | `Dispatches/GravshipLaunchNotes.cs` |
 | `IncidentWorker_NeutralGroup.TryResolveParmsGeneral` | postfix | `Trade/Merchants.cs` |
@@ -279,7 +277,6 @@ Every HarmonyPatch attribute was read.
 | `SkillRecord.Learn` | prefix | `Skills/LearnWhileHelped.cs` |
 | `StoryState.Notify_IncidentFired` | postfix | `Incidents/StoryMercy.cs` |
 | `Storyteller.TryFire` | prefix, finalizer | `Incidents/RaidHolds.cs` |
-| `StorytellerUtility.DefaultThreatPointsNow` | prefix | `Rooms/PocketSourceGuard.cs` |
 | `TendUtility.DoTend` | prefix, finalizer | `Skills/TendActScope.cs` |
 | `TimeAssignmentSelector.DrawTimeAssignmentSelectorGrid` | postfix | `Work/Watches.cs` |
 | `TradeDeal.InSellablePosition` | postfix | `Trade/RemoteTrader.cs` |
@@ -298,7 +295,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework.Vehicles</code>: 146 patched methods, 23 by name</summary>
+<details><summary><code>PhobosFramework.Vehicles</code>: 149 patched methods, 23 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework.Vehicles/`) |
 | --- | --- | --- |
@@ -352,6 +349,8 @@ Every HarmonyPatch attribute was read.
 | `FuelTargetUpdater.TargeterUpdate` | postfix | `Service/CruiseHeightPatches.cs` |
 | `FuelTargetUpdater.ValidateTargets` | postfix | `Service/CruiseHeightPatches.cs`, `Service/FlightCargoReachPatches.cs`, `Service/LandingCheck.cs` |
 | `Game.DeinitAndRemoveMap` | prefix | `Flight/FlightSupport.cs` |
+| `GameEnder.CheckOrUpdateGameOver` | postfix | `Rooms/RoomGameOver.cs` |
+| `GenConstruct.CanPlaceBlueprintAt_NewTemp` | postfix | `Rooms/HullLayout.cs` |
 | `GenLeaving.DoLeavingsFor` | prefix | `Service/UnderlayRefunds.cs` |
 | `GenRecipe.MakeRecipeProducts` | postfix | `SetOut/PasteBake.cs` |
 | `GravshipPlacementUtility.PlaceGravshipInMap` | postfix | `Service/GravshipLandingAlignment.cs` |
@@ -386,6 +385,7 @@ Every HarmonyPatch attribute was read.
 | `ShortCircuitUtility.DoShortCircuit` | prefix | `Service/ShortCircuits.cs` |
 | `ShotReport.HitReportFor` | postfix | `Flight/CrossingShots.cs` |
 | `StashedVehicle.Create` | prefix | `Service/HeldRiders.cs` |
+| `StorytellerUtility.DefaultThreatPointsNow` | prefix | `Rooms/PocketSourceGuard.cs` |
 | `TendUtility.CalculateBaseTendQuality` | postfix | `Camp/CrewMachines.cs` |
 | `ThingListGroupHelper.Includes` | postfix | `Tanks/PasteTapFoodSourcePatch.cs` |
 | `ThingOwnerUtility.TryGetFixedTemperature` | postfix | `Service/Patches.cs` |

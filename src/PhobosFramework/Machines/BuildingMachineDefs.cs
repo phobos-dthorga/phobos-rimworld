@@ -57,7 +57,7 @@ public class MachineServiceSpec
     /// <summary>
     /// A large repair, done inside the machine (Framework 0.723.0; docs/development/walk-in-machines.md, WR9): its materials are brought to
     /// the hatch as any service's, and its work is done by a team inside, at the inside's work points. On a machine with no inside
-    /// (<see cref="Phobos.Framework.Insides.CompProperties_PhobosWalkIn"/>) it is done at the hatch like any other.
+    /// (the vehicle part's <c>CompProperties_PhobosWalkIn</c>) it is done at the hatch like any other.
     /// </summary>
     public bool inside;
 }

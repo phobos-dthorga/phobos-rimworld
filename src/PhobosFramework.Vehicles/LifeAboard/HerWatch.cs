@@ -139,6 +139,8 @@ public class CompPhobosWatchBill : ThingComp, IPhobosPostHost
         return null;
     }
 
+    public Verse.AI.Job Through(Thing way) => JobMaker.MakeJob(HullDefOf.PhobosHull_ThroughHatch, way);
+
     public Thing? WayTo(Map from, PostKind kind)
     {
         if (Rooms is not { } rooms || rooms.KeyOf(from) is not { } here) return null;
@@ -208,7 +210,7 @@ public static class HerWatch
     /// still there as the first room opens (they are cleared at the next look). A room of hers closed while another stood open held people
     /// who stood no watch: they slept a night a day, as with no bill.
     /// </summary>
-    static Phobos.Framework.Settling.MindPlan RoomPlan(PhobosRoomLedger ledger, Phobos.Framework.Settling.MindPlan plan)
+    static Phobos.Framework.Settling.MindPlan RoomPlan(Phobos.Framework.Settling.IPhobosHeldRoom ledger, Phobos.Framework.Settling.MindPlan plan)
     {
         if ((ledger.ParentHolder as IPhobosRoomHost)?.RoomHost?.TryGetComp<CompPhobosWatchBill>() is not { closedSections: >= 0 } comp) return plan;
         return plan with { Sections = comp.closedSections };

@@ -7,6 +7,7 @@ D'thorga Framework. [Back to the guide](README.md).
 
 ## Read this first (gotchas)
 
+- **It needs Vehicle Framework.** Without that mod the halls, their research and their parts are not in your game.
 - **It burns at its full rate while your batteries have room to fill.** Once they are full it burns by what your colony uses, never
   under three tenths of its full rate while it runs. Switch it off when you do not need it.
 - **It heats the room it stands in.** In a small closed room the air gets hot, then its coolant runs hot and it gives less, then it stops.

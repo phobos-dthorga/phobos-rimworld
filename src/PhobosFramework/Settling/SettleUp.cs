@@ -125,11 +125,11 @@ public static class SettleUp
     /// <paramref name="outside"/>, with no hours of power, as the ledger keeps none of its machines' power (step 4's rule). For a room set
     /// down again and a room set ashore alike (fault-read A11).
     /// </summary>
-    public static int ClosedRotTicks(Rooms.PhobosRoomLedger ledger, float outside)
+    public static int ClosedRotTicks(IPhobosHeldRoom ledger, float outside)
     {
         // The room's air at closing: the first room the ledger wrote (packed cell, then hundredths of a degree), else the air outside now.
-        float closedAt = ledger.temperatures.Count >= 2 ? ledger.temperatures[1] / 100f : outside;
-        var spell = new ClosedSpell(RoomSpoilRule.HoursClosed(ledger.closedAt, GameNow.Ticks()), 0.0, closedAt, outside, RoomSpoilRule.DefaultDriftHours);
+        float closedAt = ledger.AirAtClosing ?? outside;
+        var spell = new ClosedSpell(RoomSpoilRule.HoursClosed(ledger.ClosedAt, GameNow.Ticks()), 0.0, closedAt, outside, RoomSpoilRule.DefaultDriftHours);
         return RoomSpoilRule.RotTicks(spell);
     }
 

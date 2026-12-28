@@ -69,12 +69,6 @@
       "kind": "shared",
       "why": "supplied oxygen and shared air: Medical and the vehicle part"
     },
-    "Bridges": {
-      "home": "vehicle part",
-      "kind": "own",
-      "why": "hatches and bridges into a room that closes: used only by Rooms and Insides, and goes where they go",
-      "coreDefs": "they move with the code (the owner, 28 Dec 2026, card fh-core-buildings: each follows its code): Bridges.xml puts a stores trunk and a fuel feeder on every player's build menu"
-    },
     "Buildings": {
       "home": "core",
       "kind": "shared",
@@ -150,12 +144,6 @@
       "home": "core",
       "kind": "shared",
       "why": "raid holds, the storyteller's say, raid vehicles: Signals and Society and the vehicle part"
-    },
-    "Insides": {
-      "home": "vehicle part",
-      "kind": "own",
-      "why": "a machine's walk-in inside: the vehicle part uses it from outside the core, and the core's own generator halls are built on it",
-      "coreDefs": "they move with the code (the owner, 28 Dec 2026, card fh-core-buildings: each follows its code): GeneratorHall.xml puts two generator halls on every player's build menu, with two research projects; Insides.xml and WalkIns.xml are their rooms and jobs"
     },
     "Items": {
       "home": "core",
@@ -259,12 +247,6 @@
       "kind": "plumbing",
       "why": "research helpers six mods' Defs use"
     },
-    "Rooms": {
-      "home": "vehicle part",
-      "kind": "own",
-      "why": "rooms that close (a cabin, a submarine's inside): the vehicle part and D'thorga Submarines, which needs it",
-      "coreDefs": "they move with the code (the owner, 28 Dec 2026, card fh-core-buildings: each follows its code): Hulls.xml is the room map behind the generator halls' and the hulls' hatches"
-    },
     "Rules": {
       "home": "core",
       "kind": "mixed",
@@ -273,7 +255,7 @@
     "Runs": {
       "home": "core",
       "kind": "plumbing",
-      "why": "the run harness the tools start the game through (the start-up check, screens, a new colony): one look at the command line at start-up, and nothing more for a player. Its round trips read Rooms, and go where Rooms goes; corrected 28 Dec 2026, when its home read the vehicle part"
+      "why": "the run harness the tools start the game through (the start-up check, screens, a new colony): one look at the command line at start-up, and nothing more for a player. Its round trips went to the vehicle part with Rooms (Framework 0.954.0, slice fh-s2.2), which gives them to GameRuns.RoundTrips at start-up; corrected 28 Dec 2026, when its home read the vehicle part"
     },
     "Sea": {
       "home": "core",
@@ -373,9 +355,6 @@
     "Bills/StageBill.cs",
     "Breathing/PhobosBreathing.cs",
     "Breathing/SharedAir.cs",
-    "Bridges/Bridges.cs",
-    "Bridges/Hatch.cs",
-    "Bridges/TrunkAndFeeder.cs",
     "Buildings/BillCrew.cs",
     "Buildings/BuildOver.cs",
     "Buildings/BuildingFacing.cs",
@@ -557,10 +536,6 @@
     "Incidents/StoryKindness.cs",
     "Incidents/StoryMercy.cs",
     "Incidents/TimedQuests.cs",
-    "Insides/InsideLayout.cs",
-    "Insides/InsidePassage.cs",
-    "Insides/WalkIn.cs",
-    "Insides/WalkInJobs.cs",
     "Items/BookHolders.cs",
     "Items/BookWords.cs",
     "Items/CarriedBattery.cs",
@@ -823,16 +798,6 @@
     "Research/ResearchGrant.cs",
     "Research/ResearchStudy.cs",
     "Research/SetAsideResearch.cs",
-    "Rooms/GameComponent_PhobosRooms.cs",
-    "Rooms/HullLayout.cs",
-    "Rooms/HullPlans.cs",
-    "Rooms/PhobosRoomLedger.cs",
-    "Rooms/PocketSourceGuard.cs",
-    "Rooms/RoomFill.cs",
-    "Rooms/RoomGameOver.cs",
-    "Rooms/RoomLedgers.cs",
-    "Rooms/RoomPrints.cs",
-    "Rooms/RoomTrips.cs",
     "Rules/AirPlantRule.cs",
     "Rules/AirSpreadRule.cs",
     "Rules/AlmanacRule.cs",
@@ -1134,7 +1099,6 @@
     "Runs/RunHost.cs",
     "Runs/RunPutDown.cs",
     "Runs/RunScreens.cs",
-    "Runs/RunTrips.cs",
     "Sea/PhobosDepthLadderDef.cs",
     "Sea/SeaFinding.cs",
     "SessionComps.cs",

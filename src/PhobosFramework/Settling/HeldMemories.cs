@@ -77,7 +77,7 @@ public class GameComponent_PhobosHeldMemories : GameComponent
 public static class HeldMemories
 {
     /// <summary>Whether this person is held in a closed room now, and so does not tick.</summary>
-    public static bool Held(Pawn pawn) => pawn.ParentHolder is Rooms.PhobosRoomLedger { closed: true };
+    public static bool Held(Pawn pawn) => pawn.ParentHolder is IPhobosHeldRoom { Closed: true };
 
     /// <summary>Gives a memory now, or keeps it for the person's room opening. False when the person has no mind for it.</summary>
     public static bool Give(Pawn pawn, ThoughtDef def, Pawn? other = null)

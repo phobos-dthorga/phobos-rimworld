@@ -735,6 +735,9 @@ public class VehicleSystemsMod : SettingsBookMod
         // Framework 0.727.0: the game meter names a cabin's map by its vehicle ("cabin of Osprey"), for the kit's per-map report.
         Phobos.Framework.Debug.GameMeterMaps.AddHolder(static map =>
             map.generatorDef == VehicleCabinDefOf.PhobosVehicleCabinMap ? VehicleCabins.WayOut(map)?.Vehicle : null);
+        // Framework 0.954.0 (slice fh-s2.2): walk-in insides and the round-trip run moved here from the core, which asks through these two.
+        Phobos.Framework.Debug.GameMeterMaps.AddHolder(static map => Phobos.Framework.Insides.WalkIns.InsideOf(map)?.parent);
+        Phobos.Framework.Runs.GameRuns.RoundTrips = Phobos.Framework.Runs.RunTrips.Take;
         LongEventHandler.ExecuteWhenFinished(VehicleLoadOut.AddSwitches);
         LongEventHandler.ExecuteWhenFinished(Contracts.ApplyFrequency);
         LongEventHandler.ExecuteWhenFinished(LogLoaded);

@@ -95,6 +95,8 @@ public interface IPhobosPostHost
     PostKind? KindFor(Pawn pawn);
     /// <summary>What to go through from this map toward a needed post of this kind in another of the host's rooms, or null.</summary>
     Thing? WayTo(Map from, PostKind kind);
+    /// <summary>The job that takes someone through that way (Framework 0.954.0): the host's own, so the core names no hatch.</summary>
+    Job Through(Thing way);
 }
 
 /// <summary>Who hosts the posts on a map: each mod that has hosts gives a finder, asked in turn (the vehicles give one for a hull's rooms).</summary>
@@ -252,7 +254,7 @@ public class JobGiver_PhobosStandWatch : ThinkNode_JobGiver
         // Their section's post is in another of the host's rooms: the watch bill takes them there (SB20).
         if (host?.KindFor(pawn) is PostKind kind && host.WayTo(pawn.Map, kind) is { } way && pawn.CanReach(way, PathEndMode.Touch, Danger.Some))
         {
-            return JobMaker.MakeJob(Rooms.HullDefOf.PhobosHull_ThroughHatch, way);
+            return host.Through(way);
         }
         return null;
     }
