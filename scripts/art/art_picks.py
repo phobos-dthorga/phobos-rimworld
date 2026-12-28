@@ -34,6 +34,13 @@ def item_id(name: str, kind: str) -> str:
     return pick_id(SOUND_PREFIX + name if kind == "sound" else name)
 
 
+def one_file(place: str | None) -> str:
+    """The one file a pick would become, or '' for a folder: a sheet of several things names the folder they go to, and a picture a script must lay
+    names no ending, so a session puts those in. A folder given as the file made two sheets for one folder one pick, so picking one refused
+    the other unseen (28 Dec 2026); phobos-modkit 1.349.0 refuses it."""
+    return place if place and Path(place).suffix else ""
+
+
 def _picks():
     sys.path.insert(0, str(ROOT / "scripts"))
     import _modkit  # noqa: PLC0415  (the shared tools, from the pinned submodule)
@@ -56,10 +63,11 @@ def offer(name: str, title: str, kind: str, tries: list[tuple], in_use: str | No
     (phobos-modkit 1.176.0; a sound's copy with the highs moved down, its picture). Offering the same name again replaces it, for tries made again.
 
     `slot` is the file the tries ship as (phobos-modkit 1.125.0, the owner's choice "One pick per file"): cards with the same slot,
-    such as one icon asked in several wordings, are one pick on the Companion's Picks page, and picking one answers them all. `slices` are the design slices the pick holds up."""
+    such as one icon asked in several wordings, are one pick on the Companion's Picks page, and picking one answers them all. A folder is
+    left out (`one_file`), so each such card stands alone. `slices` are the design slices the pick holds up."""
     item = {"id": item_id(name, kind), "title": title, "kind": kind, "inUse": in_use, "context": context, "from": source,
             "tries": [_try(*found) for found in tries]}
-    if slot:
+    if one_file(slot):
         item["slot"] = slot
     if slices:
         item["slices"] = slices

@@ -135,12 +135,9 @@ def maker_of(entry: dict) -> str | None:
 
 
 def goes_to(entry: dict) -> str:
-    """The one file a pick would become, or '' where a session must put it in: a sheet of several things names the folder they go to, and a picture
-    a script must lay names no ending. A folder is never said as the file (28 Dec 2026): the Picks page took two sheets for one folder as tries of
-    one picture, so picking one refused the other, and the Companion offers nothing for a place that is a folder already."""
+    """The one file a pick would become, or '' where a session must put it in (`art_picks.one_file` says why a folder is never said)."""
     plan = entry.get('art_plan') or {}
-    goes = plan.get('ships_as') or (plan.get('export') or {}).get('target') or ''
-    return goes if Path(goes).suffix else ''
+    return art_picks.one_file(plan.get('ships_as') or (plan.get('export') or {}).get('target'))
 
 
 def shown(file: Path, entry: dict, missing: list, send: list[str], root=ROOT) -> dict:

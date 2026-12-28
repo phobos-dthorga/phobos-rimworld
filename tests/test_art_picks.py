@@ -37,6 +37,13 @@ class ArtPicksTests(unittest.TestCase):
         self.assertEqual(slots, {'purge-a': 'mods/Sample/Textures/Purge.png', 'purge-b': 'mods/Sample/Textures/Purge.png',
                                  'kettle': None})
 
+    def test_sheets_for_one_folder_are_never_tries_of_one_picture(self):
+        try_file = Path(self.dir.name) / 'parts-1.png'
+        try_file.write_bytes(b'png')
+        for name in ('parts-a', 'parts-b'):
+            art_picks.offer(name, name, 'picture', [('1', 'Try 1', try_file, '')], root=self.root, slot='mods/Sample/Textures/Parts')
+        self.assertEqual([p.get('slot') for p in self.read()['picks']], [None, None])
+
     def test_a_name_becomes_a_pick_id(self):
         self.assertEqual(art_picks.pick_id('Billy Kettle (redraw)'), 'billy-kettle-redraw')
         self.assertEqual(art_picks.pick_id('!!'), 'pick')
