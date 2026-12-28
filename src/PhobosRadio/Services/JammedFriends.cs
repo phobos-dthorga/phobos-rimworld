@@ -48,7 +48,8 @@ public static class JammedFriends
             "PhobosRadioJammedFriends_Words".Translate(hours.Named("HOURS"), bandList.Named("BANDS"), faction.Name.Named("FACTION")).Resolve()) { signed = town.LabelCap }
             .From(town).To(home);
         letter.data = MailFactsRule.Set(letter.data, FactTown, new[] { town.ID.ToString(System.Globalization.CultureInfo.InvariantCulture) });
-        PhobosMail.Deliver(letter);
+        // It has a raid's clock on it, so it goes whether there is room or not, and the rest wait the longer (Radio 0.582.0, RW28).
+        MailBudget.Deliver(letter);
         // Radio 0.314.0 (MA52): counted in the jammer's week.
         MachineMail.Wrote(home);
         if (Seen.Wants("radio.jammed-friends", null, "wrote")) Seen.Note("radio.jammed-friends", null, town.LabelCap + ", " + hours + " h, " + bandList, "wrote");

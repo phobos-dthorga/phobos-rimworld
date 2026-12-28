@@ -41,6 +41,12 @@ open again** (owner, 23 Nov 2026), after its time on the back burner from 9 Nov 
 
 ## Radio framework rules
 
+- **Every letter nobody asked for draws on its home's one budget** (owner, 29 Dec 2026, card `rw-budget-rule`; RW28 in
+  `docs/development/research-letters-and-payback.md`): "How busy the mail is" says how much, for the colony's every home. Code that would
+  write unasked asks `MailBudget.Room(home)` first and sends with `MailBudget.Deliver(letter)`, or goes through the world's post
+  (`WorldPost.Happened`). What finds no room **waits**, is **told another way** (news), or **goes anyway because it has a clock** (a warning),
+  and each kind says which. **An answer to the colony's own letter never draws on it.** The code guard "radio-unasked-mail" holds this:
+  a file that puts mail straight in the box is listed there with why nobody can call it unasked.
 - **One link-budget service decides every contact.** Plain, Operator and Engineer modes change only what
   the UI shows, never the outcome.
 - **Decibels everywhere.** Gains and losses add in dB; distance follows the inverse-square law (doubling

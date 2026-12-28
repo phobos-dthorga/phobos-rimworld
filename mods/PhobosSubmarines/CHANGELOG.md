@@ -4,6 +4,19 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.37.0] - 2026-12-29 - Draft
+
+What the world makes of her, the first part (docs/development/strategic-submarine-world.md): slice sub-wm-s1, row WM5, on the owner's go of 16 Dec 2026. Needs D'thorga Framework 0.970.0; satellites need
+D'thorga Signals and Society 0.581.0. The texts are agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **Her window lists who you can tell knows of her, and how you can tell**: a ping her crew heard, raiders who got home, a visitor who saw her being built, a satellite you know of. A listener or a satellite that keeps quiet is never listed, so others may know of her too.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved by this mod. Update D'thorga Framework to 0.970.0 at the same time.
+
 ## [0.36.0] - 2026-12-28 - Draft
 
 Needs D'thorga Framework 0.958.0. Slice fh-s8 of docs/development/framework-homes.md, on the owner's direction of 28 Dec 2026 that a mod's own code lives in that mod: the launch tubes, factions' own

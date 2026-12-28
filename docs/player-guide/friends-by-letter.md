@@ -92,13 +92,14 @@ Two pen pals who fall out for good may become frenemies instead. About half of t
 
 ## How busy the mail is
 
-| Choice | Friends for each person | In all |
-| --- | --- | --- |
-| **Quiet** | 1, or 2 | 20 |
-| **Normal** | 2, or 3 | 40 |
-| **Lively** | 4, or 6 | 80 |
+| Choice | Friends for each person | In all | Mail nobody asked for, at each home |
+| --- | --- | --- | --- |
+| **Quiet** | 1, or 2 | 20 | A letter every 2 days at most |
+| **Normal** | 2, or 3 | 40 | One a day at most |
+| **Lively** | 4, or 6 | 80 | Two a day at most |
 
-**Choose Quiet on a slower computer.** Friendships there are already go on either way.
+**Choose Quiet on a slower computer.** Friendships there are already go on either way. What counts as mail nobody asked for is under
+[the world writes to you](radio-mail.md#the-world-writes-to-you).
 
 ## To stop it
 

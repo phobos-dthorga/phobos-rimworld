@@ -25,4 +25,11 @@
   <!-- Her class's name (0.12.0; docs/development/strategic-submarine-hull.md, "As built: her class's name"): the name the colony gives its first boat. -->
   <PhobosSubmarines_ClassLabel>{NAME}-class submarine</PhobosSubmarines_ClassLabel>
   <PhobosSubmarines_ClassNamed>Her class is named for {VEHICLE}: she and her sisters, other factions' too, now read as "{LABEL}".</PhobosSubmarines_ClassNamed>
+  <!-- What the world makes of her (0.37.0; docs/development/strategic-submarine-world.md, WM5): a list in her window of whom the colony can tell know of her. -->
+  <PhobosSubmarines_KnownTitle>What we know they know</PhobosSubmarines_KnownTitle>
+  <PhobosSubmarines_KnownTip>Who you can tell knows of her, and how you can tell. A listener or a satellite that keeps quiet tells you nothing, so others may know of her too.</PhobosSubmarines_KnownTip>
+  <PhobosSubmarines_KnownNobody>Nobody knows of her, as far as you can tell.</PhobosSubmarines_KnownNobody>
+  <PhobosSubmarines_KnownLine>{FACTION}: {HOW}, {AGO} ago</PhobosSubmarines_KnownLine>
+  <PhobosSubmarines_KnownTubes>They have counted her tubes: {COUNT}.</PhobosSubmarines_KnownTubes>
+  <PhobosSubmarines_KnownForGood>{FACTION} will not forget that she exists. Where she is, they know only for a while: at sea she can slip away from them, and at her berth they know where to find her.</PhobosSubmarines_KnownForGood>
 </LanguageData>

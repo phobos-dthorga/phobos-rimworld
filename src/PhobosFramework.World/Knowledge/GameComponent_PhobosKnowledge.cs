@@ -23,11 +23,11 @@ public sealed class PhobosKnownFact : KnownFact, IExposable
         Scribe_Values.Look(ref until, "PhobosUntil", KnowledgeRule.Never);
         Scribe_Values.Look(ref sure, "PhobosSure", 1f);
         Scribe_Collections.Look(ref detail, "PhobosDetail", LookMode.Value);
-        if (Scribe.mode == LoadSaveMode.PostLoadInit)
-        {
-
-            detail ??= new List<int>();
-        }
+        // Written only where it says something (Framework 0.970.0), so most facts take no more room than before.
+        string? came = from.NullOrEmpty() ? null : from;
+        Scribe_Values.Look(ref came, "PhobosFrom");
+        from = came ?? "";
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) detail ??= new List<int>();
     }
 }
 
@@ -105,14 +105,15 @@ public sealed class GameComponent_PhobosKnowledge : GameComponent
 
     /// <summary>
     /// Notes what a knower learned of a subject, by a way. <paramref name="until"/> is the tick it ends at, <see cref="KnowledgeRule.Never"/> for
-    /// none, or null for the way's own lasting. True when this is news: the knower did not know it by this way already.
+    /// none, or null for the way's own lasting. True when this is news: the knower did not know it by this way already. <paramref name="from"/>: for a lasting
+    /// fact made from another, the way that one was learned by.
     /// </summary>
-    public bool Note(Knower knower, Subject subject, PhobosWayOfLearningDef way, int learned, int? until = null, IEnumerable<int>? detail = null, float sure = 1f)
+    public bool Note(Knower knower, Subject subject, PhobosWayOfLearningDef way, int learned, int? until = null, IEnumerable<int>? detail = null, float sure = 1f, string from = "")
     {
         int now = Find.TickManager.TicksGame;
         var fresh = new PhobosKnownFact
         {
-            knowerKind = knower.Kind, knower = knower.Id, subjectKind = subject.Kind, subject = subject.Id, way = way.defName, learned = learned, sure = sure,
+            knowerKind = knower.Kind, knower = knower.Id, subjectKind = subject.Kind, subject = subject.Id, way = way.defName, learned = learned, sure = sure, from = from,
             until = until ?? (way.LastingTicks == KnowledgeRule.Never ? KnowledgeRule.Never : learned + way.LastingTicks),
         };
         if (detail != null) fresh.detail.AddRange(detail);

@@ -217,7 +217,8 @@ Press **Ask**, pick a town, tick what you want, then **Ask for what is ticked**.
 
 - **You never have to answer.** A town never answered writes less.
 - **Your answer counts when it is there**, not when you press the button.
-- **Most strangers are lying. A few are telling the truth, and their letters read the same.** Silver is lost only if you send it. **The sick child may be real**, and dies if nobody helps.
+- **There is a limit**: about one letter a day at each home that nobody asked for, or two together after a quiet while. [How busy the mail is](friends-by-letter.md#how-busy-the-mail-is) halves or doubles it. The rest wait their turn. An answer to your own letter always comes.
+- **Most strangers are lying, and the postmark is the clue.** The words read the same. Ask whether a town like that one has what the letter promises (below). Silver is lost only if you send it. **The sick child may be real**, and dies if nobody helps.
 
 | Who | What they write | What you can do |
 | --- | --- | --- |
@@ -232,6 +233,15 @@ Press **Ask**, pick a town, tick what you want, then **Ask for what is ticked**.
 | **Strangers** | Silver to move, oil for the knees, a newsletter, a chain letter | Pay, cancel, send on, or throw it away |
 | **A stranger** | My child is ill | Bring medicine, or let a doctor of yours write what to do |
 | **Nobody you know** | A letter meant for somebody else | **Send it on** for goodwill with both towns, or **open it**. Do both and they may notice |
+
+**When a stranger tells the truth**, by the town on the postmark:
+
+| The letter | It is true from |
+| --- | --- |
+| **Silver to move** | A city that is not in hard times, or a large town doing well |
+| **Oil for the knees** | A town whose doctor has Medical 13 or more |
+| **A map** | A town within 12 tiles of your home |
+| **My child is ill** | A village, or any town in hard times, besieged or hit not long ago |
 
 **Too many strangers?** Block one, or turn **Strangers write to you** off (Calling page, under Mail).
 

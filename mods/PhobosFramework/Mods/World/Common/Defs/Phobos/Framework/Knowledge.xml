@@ -12,6 +12,8 @@
     <description>A site of theirs heard the radar send, and warned the faction's missile sites of it.</description>
     <newer>Extend</newer>
     <forgetWhenEnded>true</forgetWhenEnded>
+    <tellsOf>true</tellsOf>
+    <tellsWhere>true</tellsWhere>
   </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
 
   <!-- Framework 0.709.0 (FA22, FA16): a raid's people got away from one of the colony's homes, and told their own what they saw there: how
@@ -35,5 +37,54 @@
     <description>One of their people walked past while it was being built, and told of it at home.</description>
     <newer>Replace</newer>
     <colonyTold>true</colonyTold>
+    <tellsOf>true</tellsOf>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+
+  <!-- Framework 0.970.0 (WM1 in docs/development/strategic-submarine-world.md): a side knows that a boat or a silo with missiles exists, whatever it knows of where
+       she is. It lasts until she is gone: a navy does not forget another's missile boat. Kept from whichever way told it first (ArmsKnowledgeRule); its
+       detail is how many launchers they know of, what they know is in them, and the part of it the owner can tell they know. -->
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosFramework_WayArmsKnown</defName>
+    <label>known to exist</label>
+    <description>They know that it exists, and do not forget it. Where it is now is another matter.</description>
+    <newer>Extend</newer>
+    <tellsOf>true</tellsOf>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+
+  <!-- WM2 and WM5: another's sonar found her with a ping. Her crew heard it, so the colony can tell. Six hours [A], as a hearing's. -->
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosFramework_WayPinged</defName>
+    <label>found by its sonar</label>
+    <description>Their sonar found the boat with a ping, and her crew heard it.</description>
+    <newer>Replace</newer>
+    <forgetWhenEnded>true</forgetWhenEnded>
+    <lastsHours>6</lastsHours>
+    <colonyTold>true</colonyTold>
+    <tellsOf>true</tellsOf>
+    <tellsWhere>true</tellsWhere>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+
+  <!-- WM2: their people saw her at sea with their own eyes. Told only when her crew could see them watching, so the one noting it says. Six hours [A]. -->
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosFramework_WaySeenAtSea</defName>
+    <label>seen at sea</label>
+    <description>Their people saw the boat at sea with their own eyes.</description>
+    <newer>Replace</newer>
+    <forgetWhenEnded>true</forgetWhenEnded>
+    <lastsHours>6</lastsHours>
+    <tellsOf>true</tellsOf>
+    <tellsWhere>true</tellsWhere>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+
+  <!-- WM2 and WM3: a recon satellite pictured her where she lay at home, under the open sky. How long it is of use is the satellite's own figure (freshDays of D'thorga
+       Signals and Society's watchers), given with each picture, so it lives in one place. A later picture with no boat in it takes it back. -->
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosFramework_WayPicturedAtHome</defName>
+    <label>pictured by its satellite</label>
+    <description>A satellite of theirs pictured the boat where she lay, under the open sky.</description>
+    <newer>Replace</newer>
+    <forgetWhenEnded>true</forgetWhenEnded>
+    <tellsOf>true</tellsOf>
+    <tellsWhere>true</tellsWhere>
   </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
 </Defs>

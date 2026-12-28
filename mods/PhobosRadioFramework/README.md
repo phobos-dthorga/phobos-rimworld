@@ -9,7 +9,7 @@ pals, savings and loans, joint research, help from other factions, client states
 
 One of House D'thorga's mods (also spelt dthorga). Formerly D'thorga Radio Framework.
 
-Version 0.580.3, built 29 December 2026 for House D'thorga.
+Version 0.582.0, built 29 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -297,7 +297,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Rain weakens microwave links | Rain over either end slows a link, and on the higher bands can cut it until it stops: 6 GHz hardly notices, 24 GHz most. Off, every link runs as if dry | On |
 | Thunderstorms crackle on HF | A thunderstorm fills the HF bands with static, worst on the low ones, until it has moved off some hours later; places within about 290 km hear it too, and a weather station's home hears it coming. Off, HF hears only the usual sky. | On |
 | Researchers read copied schematics at work | A schematic printed from another of your homes is read at a research bench as research work, but only while one of the projects it helps is the research in hand. It can then add more research than a researcher's own bench work. Off, copies are read for recreation only, as the game's own schematics are | Off |
-| Strangers write to you | Now and then somebody you have never heard of writes: a prince with silver to move, a seller of oil for the knees, a parent whose child is ill. Most of it is nonsense, some is true, and it reads the same. Off, only towns, family and people you have met write | On |
+| Strangers write to you | Now and then somebody you have never heard of writes: a prince with silver to move, a seller of oil for the knees, a parent whose child is ill. Most of it is nonsense and some is true: ask whether the town on the postmark would have it. Off, only towns, family and people you have met write | On |
 | How much towns' radios differ | Alike: every town of a faction has the same. Mixed: small towns lack a good deal, cities little. Very mixed: more lack something. A faction's main town has everything, and what you use is never taken away | Mixed |
 | All towns' radios known from the start | Every town's Radio tab shows all it has. Off, it fills in as you hear and are told | Off |
 | How often towns' radios change by themselves | Storms take masts, sets burn out, raiders silence a town, and a good year brings it nearer its next radio: never, seldom (about once in eight years a town), sometimes (once in three) or often (most years). You are told when a town you have heard falls silent, and when it is back | Sometimes |
@@ -312,7 +312,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | The lowest goodwill they may spend down to | Down to 0, 20, 40 or 60, or never any. For the letters they write by themselves; a faction that is not your ally asks 3 for an answer. What you send yourself is not held to it | Down to 20 |
 | People make friends by letter | Your people find somebody to write to, and are written to. It costs no goodwill. What each person may do is chosen in the mail window: the Personal folder, **Who writes** | On |
 | People have their frenemies | Two who think both well and badly of each other leave each other notes, about every 3 days. One each at most | On |
-| How busy the mail is | Quiet (about half as many friends), Normal, or Lively (about twice as many). Choose Quiet on a slower computer | Normal |
+| How busy the mail is | How much mail nobody asked for each home gets, and how many friends by letter your people have. Quiet: a letter every 2 days at most. Normal: one a day. Lively: two a day. Answers to your own letters always come. Choose Quiet on a slower computer | Normal |
 | Show microwave links and data on the world map | A beam along each link: blue at full speed, amber as rain slows it, broken red while down, with lights running along it while it carries a call. Also a thin green line where mail crosses by data radio or goes up to a satellite, where a road camera's picture crosses, and a thin amber line where mail crosses by HF | On |
 | Show the grey line on the world map | The day and night edge round the globe while your colony is selected; HF often opens along it at dawn and dusk | Off |
 | Show HF skip zones on the world map | A ring round your colony for each HF band, where the sky first brings it back down this hour | Off |

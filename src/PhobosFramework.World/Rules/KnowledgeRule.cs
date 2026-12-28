@@ -73,6 +73,8 @@ public class KnownFact
     public float sure = 1f;
     /// <summary>Plain numbers the way gives meaning to; empty for most.</summary>
     public List<int> detail = new();
+    /// <summary>For a lasting fact made from another (Framework 0.970.0; WM1): the way it came by, as a word. Empty for most.</summary>
+    public string from = "";
 
     public Knower Knower => new(knowerKind, knower);
 
@@ -121,6 +123,7 @@ public static class KnowledgeRule
             held.until = fresh.until;
             held.sure = fresh.sure;
             held.detail = fresh.detail;
+            held.from = fresh.from;
             return held;
         }
         facts[at] = fresh;

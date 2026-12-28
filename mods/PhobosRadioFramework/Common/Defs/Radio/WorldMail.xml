@@ -870,7 +870,11 @@
     <answerDays>8</answerDays>
     <thenDays>2~4</thenDays>
     <silver>100~220</silver>
-    <trueChance>0.17</trueChance>
+    <!-- Silver by the chest is in a city that is not in hard times, or in a large town that is doing well (0.582.0). The postmark names the town. -->
+    <trueFrom>
+      <li><leastSize>City</leastSize><times>NotHard</times></li>
+      <li><leastSize>LargeTown</leastSize><times>Good</times></li>
+    </trueFrom>
     <returns>5</returns>
     <gladThought>PhobosRadio_PrinceWasReal</gladThought>
     <sorryThought>PhobosRadio_PaidAPrince</sorryThought>
@@ -930,7 +934,10 @@
     <answerDays>8</answerDays>
     <thenDays>2~5</thenDays>
     <silver>40~80</silver>
-    <trueChance>0.17</trueChance>
+    <!-- Where there is a really good doctor, somebody knows what is worth putting in a jar (0.582.0). -->
+    <trueFrom>
+      <li><doctor>13</doctor></li>
+    </trueFrom>
     <things>
       <Chemfuel>10~20</Chemfuel>
     </things>
@@ -978,7 +985,10 @@
     <answerDays>8</answerDays>
     <thenDays>1~3</thenDays>
     <silver>90~180</silver>
-    <trueChance>0.2</trueChance>
+    <!-- "A place not far from you": only somebody who lives near here has seen it (0.582.0). -->
+    <trueFrom>
+      <li><withinTiles>12</withinTiles></li>
+    </trueFrom>
     <gladThought>PhobosRadio_GoodBargain</gladThought>
     <sorryThought>PhobosRadio_MapToNowhere</sorryThought>
     <leads>
@@ -1104,7 +1114,11 @@
     <answerDays>9</answerDays>
     <thenDays>1~3</thenDays>
     <goodwill>10</goodwill>
-    <trueChance>0.4</trueChance>
+    <!-- A village has no doctor to speak of, and a town in trouble has too few (0.582.0). -->
+    <trueFrom>
+      <li><mostSize>Village</mostSize></li>
+      <li><times>Hard</times></li>
+    </trueFrom>
     <things>
       <MedicineIndustrial>3~6</MedicineIndustrial>
       <MedicineHerbal>8~14</MedicineHerbal>

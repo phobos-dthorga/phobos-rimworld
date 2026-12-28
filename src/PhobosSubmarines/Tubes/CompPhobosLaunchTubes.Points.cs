@@ -17,6 +17,8 @@ public partial class CompPhobosLaunchTubes
 {
     PlanetTile IPhobosLaunchHull.LaunchTile => From;
 
+    bool IPhobosLaunchHull.HiddenFromAbove => Submersibles.IsHidden(Vehicle);
+
     IEnumerable<IPhobosLaunchPoint> IPhobosLaunchHull.LaunchPoints
     {
         get

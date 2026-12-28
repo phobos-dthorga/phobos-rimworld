@@ -187,6 +187,7 @@ public class Window_PhobosHull : KitPanel
             y += RoomRow + 4f;
         }
         DrawUpkeep(ref y, rect);
+        foreach (HullWindowSection section in Sections()) section.Draw(ref y, rect.x, rect.width);
         PhobosWidgets.Section(ref y, rect.x, rect.width, "PhobosHullWindow_Budgets".Translate());
         if (comp.Budgets is not { } b)
         {
@@ -206,6 +207,18 @@ public class Window_PhobosHull : KitPanel
         Widgets.Label(new Rect(rect.x, y, rect.width, height), text);
         scroll.End(y + height);
     }
+
+    /// <summary>The sections mods give her (Framework 0.970.0), asked again every half second: their words are lists and dates, not for every frame.</summary>
+    List<HullWindowSection> Sections()
+    {
+        if (sections != null && Time.realtimeSinceStartup < sectionsUntil) return sections;
+        sectionsUntil = Time.realtimeSinceStartup + SectionSeconds;
+        return sections = HullWindowSections.Of(comp.Vehicle);
+    }
+
+    const float SectionSeconds = 0.5f;
+    List<HullWindowSection>? sections;
+    float sectionsUntil;
 
     CompPhobosWatchBill? HullCrewsButton => comp.Vehicle.GetComp<CompPhobosWatchBill>();
 

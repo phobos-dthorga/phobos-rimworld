@@ -43,7 +43,7 @@ public static class Referrals
         News();
         // A letter only, with no place to go to, so a town need not be on the ground (as before the shared query).
         if (!Pace.Due() || FriendlyTowns.InReach(ReachTiles, onSurface: false,
-                static (town, home) => MailedAdvice.LevelAt(town) is > 0 and var theirs && ReferralRule.Writes(MailedAdvice.LevelAt(home), theirs)) is not (var town, var near)) return;
+                static (town, home) => MailedAdvice.LevelAt(town) is > 0 and var theirs && ReferralRule.Writes(MailedAdvice.LevelAt(home), theirs)) is not (var town, var near) || !Pace.Room(near)) return;
         Pace.Sent();
         var ailment = (ReferralAilment)Rand.Range(0, 4);
         int theirLevel = MailedAdvice.LevelAt(town);
@@ -52,7 +52,7 @@ public static class Referrals
         data = MailFactsRule.Set(data, FactTheirs, new[] { theirLevel.ToString(CultureInfo.InvariantCulture) });
         var letter = new PhobosMessage(ReferralDefOf.PhobosRadio_Referral, MailGrade.Priority, "PhobosRadioReferral_Subject".Translate(town.LabelCap.Named("TOWN")).Resolve(),
             "PhobosRadioReferral_Words".Translate(town.LabelCap.Named("TOWN"), AilmentText(ailment).Named("AILMENT")).Resolve()) { signed = town.LabelCap, data = data }.From(town).To(near.Parent);
-        PhobosMail.Deliver(letter);
+        MailBudget.Deliver(letter);
         if (Seen.Wants("radio.referral", null, "asked")) Seen.Note("radio.referral", null, town.LabelCap + ": " + ailment, "asked");
     }
 

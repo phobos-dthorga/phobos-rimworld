@@ -30,6 +30,8 @@ public class WorldPartMod : Mod
         MissileStrikes.TownLost = static (town, people) => TownLosses.Struck(town, people);
         // A mission from a boat waits for her to reach her patrol box: boats and their boxes are kept here, the missions in the core.
         MissionWorker.WaitsForPlace = PatrolBoxes.Refusal;
+        // A boat with missiles heard at sea, or placed by two bearings, is known to exist from then on: the hearing itself ends in hours.
+        Sea.SeaFinding.AddHearer(Knowledge.KnownArms.HeardAtSea);
         HarmonyPatchApplier.ApplyEach(new Harmony(HarmonyId), typeof(WorldPartMod).Assembly, FrameworkMod.LogPrefix);
     }
 

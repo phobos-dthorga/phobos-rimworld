@@ -1079,6 +1079,20 @@
       "rows": [
         "SB52",
         "WM1-WM7"
+      ],
+      "built": [
+        {
+          "mod": "D'thorga Framework",
+          "version": "0.970.0"
+        },
+        {
+          "mod": "D'thorga Signals and Society",
+          "version": "0.581.0"
+        },
+        {
+          "mod": "D'thorga Submarines",
+          "version": "0.37.0"
+        }
       ]
     },
     {

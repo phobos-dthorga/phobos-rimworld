@@ -110,6 +110,7 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobo
         base.PostDestroy(mode, previousMap);
         // A silo taken down or wrecked leaves its missile beside it, as a destroyed container does.
         if (previousMap != null && mode != DestroyMode.Vanish) held.TryDropAll(parent.Position, previousMap, ThingPlaceMode.Near);
+        Knowledge.KnownArms.Gone(parent);
     }
 
     public override void CompTickRare()

@@ -55,19 +55,28 @@ public sealed class LetterPace
     readonly float everyDays, dailyChance;
     long lastAt;
     Game? lastGame;
+    // Its day came and the home's box had no room (Radio 0.582.0, RW28): it asks again each day, with no new chance. Not saved: after a load the chance is simply drawn again.
+    bool waits;
 
     /// <param name="kind">The letter's kind, asked when first needed (a DefOf is filled after the static fields are made).</param>
     public LetterPace(Func<PhobosMailKindDef> kind, float everyDays, float dailyChance) => (this.kind, this.everyDays, this.dailyChance) = (kind, everyDays, dailyChance);
 
-    /// <summary>Whether today may bring one: the days since the last are up, and then the day's chance fell.</summary>
+    /// <summary>Whether today may bring one: the days since the last are up, and then the day's chance fell, or fell before and found no room.</summary>
     public bool Due()
     {
-        if (lastGame != Current.Game) (lastGame, lastAt) = (Current.Game, LastKept());
-        return Find.TickManager.TicksAbs - lastAt >= (long)(everyDays * GenDate.TicksPerDay) && Rand.Chance(dailyChance);
+        if (lastGame != Current.Game) (lastGame, lastAt, waits) = (Current.Game, LastKept(), false);
+        return Find.TickManager.TicksAbs - lastAt >= (long)(everyDays * GenDate.TicksPerDay) && (waits || Rand.Chance(dailyChance));
+    }
+
+    /// <summary>Whether the home it would go to has room for a letter nobody asked for (<see cref="MailBudget"/>); where not, it waits for a day that has.</summary>
+    public bool Room(Map home)
+    {
+        waits = !MailBudget.Room(home.Parent);
+        return !waits;
     }
 
     /// <summary>One was written now.</summary>
-    public void Sent() => lastAt = Find.TickManager.TicksAbs;
+    public void Sent() => (lastAt, waits) = (Find.TickManager.TicksAbs, false);
 
     /// <summary>When the last letter of this kind kept in the mail came; 0 with none.</summary>
     long LastKept()

@@ -26,9 +26,12 @@ public static class CarriedHome
     /// <summary>A group ended on a map: one sent to attack a home, with people who got away, carries word of that home to its faction.</summary>
     internal static void LordEnded(Lord lord, Map map)
     {
-        if (lord.faction is not { IsPlayer: false } faction || !faction.def.humanlikeFaction || !map.IsPlayerHome || !ColonyHarms.Attacks(lord.LordJob)) return;
+        if (lord.faction is not { IsPlayer: false } faction || !faction.def.humanlikeFaction || !ColonyHarms.Attacks(lord.LordJob)) return;
         if (Faction.OfPlayerSilentFail is not { } player || !faction.HostileTo(player)) return;
         if (lord.numPawnsEverGained - lord.numPawnsLostViolently <= 0 || GameComponent_PhobosKnowledge.Current is not { } kit) return;
+        // Framework 0.970.0 (WM2): and of any boat or silo with missiles there, at home or where they met her.
+        KnownArms.CarriedHome(faction, map);
+        if (!map.IsPlayerHome) return;
         int stored = (int)map.wealthWatcher.WealthItems, built = (int)map.wealthWatcher.WealthBuildings;
         // Framework 0.716.0 (FA18's aim): and where the stores were, and what they held.
         List<StorePlace> places = StorePlaceRule.Remember(Count(map));

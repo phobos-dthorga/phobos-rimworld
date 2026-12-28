@@ -30,6 +30,14 @@ public class PhobosWayOfLearningDef : Def
     /// have seen.</summary>
     public bool colonyTold;
 
+    /// <summary>Whether a fact of this way tells its knower that the thing exists (Framework 0.970.0; WM1 in docs/development/strategic-submarine-world.md): a boat
+    /// heard, a build seen. Off for a guess, such as talk of how much steel is bought.</summary>
+    public bool tellsOf;
+
+    /// <summary>Whether a fact of this way tells its knower where the thing is, for as long as it holds (Framework 0.970.0; WM3, WM4): it has been found by whoever
+    /// holds one.</summary>
+    public bool tellsWhere;
+
     /// <summary>The ticks a fact lasts when its noter gives no end.</summary>
     public int LastingTicks => KnowledgeRule.Lasting(lastsHours, GenDate.TicksPerHour);
 
@@ -48,6 +56,18 @@ public static class KnowledgeDefOf
 
     /// <summary>Somebody of theirs walked past a great work while it was built, and got home (<c>NoticedWorks</c>, Framework 0.937.0).</summary>
     public static PhobosWayOfLearningDef PhobosFramework_WayWorkSeen = null!;
+
+    /// <summary>A thing that launches missiles is known to exist (<see cref="KnownArms"/>, Framework 0.970.0): it lasts, whatever is known of where it is.</summary>
+    public static PhobosWayOfLearningDef PhobosFramework_WayArmsKnown = null!;
+
+    /// <summary>Another's sonar found a boat with a ping, and her crew heard it (Framework 0.970.0).</summary>
+    public static PhobosWayOfLearningDef PhobosFramework_WayPinged = null!;
+
+    /// <summary>Another's people saw a boat at sea (Framework 0.970.0).</summary>
+    public static PhobosWayOfLearningDef PhobosFramework_WaySeenAtSea = null!;
+
+    /// <summary>A recon satellite pictured a boat where she lay at home (Framework 0.970.0).</summary>
+    public static PhobosWayOfLearningDef PhobosFramework_WayPicturedAtHome = null!;
 
     static KnowledgeDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(KnowledgeDefOf));
 }

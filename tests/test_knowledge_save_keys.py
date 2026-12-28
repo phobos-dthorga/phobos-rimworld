@@ -38,7 +38,7 @@ HEARD_KEYS = {'faction', 'thing', 'until'}
 KIT = ROOT / 'src' / 'PhobosFramework.World' / 'Knowledge' / 'GameComponent_PhobosKnowledge.cs'
 RULE = ROOT / 'src' / 'PhobosFramework.World' / 'Rules' / 'KnowledgeRule.cs'
 FACT_KEYS = {'PhobosKnowerKind', 'PhobosKnower', 'PhobosSubjectKind', 'PhobosSubject', 'PhobosWay', 'PhobosLearned', 'PhobosUntil', 'PhobosSure',
-             'PhobosDetail'}
+             'PhobosDetail', 'PhobosFrom'}
 KINDS = {'KnowerKind': ['Faction', 'Town', 'Site', 'Colony'], 'SubjectKind': ['Thing', 'WorldObject', 'Map', 'Tile', 'Kind', 'Plan']}
 
 

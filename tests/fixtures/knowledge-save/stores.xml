@@ -84,6 +84,24 @@
         <PhobosLearned>3940000</PhobosLearned>
         <PhobosUntil>4380000</PhobosUntil>
       </li>
+      <!-- Framework 0.970.0: a boat with missiles known to exist, and the way that was first told of. -->
+      <li>
+        <PhobosKnowerKind>Faction</PhobosKnowerKind>
+        <PhobosKnower>9</PhobosKnower>
+        <PhobosSubjectKind>Thing</PhobosSubjectKind>
+        <PhobosSubject>4100</PhobosSubject>
+        <PhobosWay>PhobosFramework_WayArmsKnown</PhobosWay>
+        <PhobosLearned>4390000</PhobosLearned>
+        <PhobosDetail>
+          <li>8</li>
+          <li>0</li>
+          <li>-1</li>
+          <li>4390000</li>
+          <li>8</li>
+          <li>0</li>
+        </PhobosDetail>
+        <PhobosFrom>PhobosFramework_WayPicturedAtHome</PhobosFrom>
+      </li>
     </PhobosKnowledge_Facts>
   </kit>
 </stores>

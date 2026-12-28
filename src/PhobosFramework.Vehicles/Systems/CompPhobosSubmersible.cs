@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Environment;
+using Phobos.Framework.Knowledge;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Sea;
 using Phobos.Framework.Vehicles.Rules;
@@ -535,10 +536,18 @@ public class CompPhobosSubmersible : VehicleComp
     }
 
     /// <summary>Watchers know where this hull is, for a while. The one way a hull becomes spotted, so sonar and the like can call it too. Its crew
-    /// is told only when the way it was found is one a crew could know (SF14): quiet eyes and a silent listener tell it nothing.</summary>
-    public void Spot(FoundBy way)
+    /// is told only when the way it was found is one a crew could know (SF14): quiet eyes and a silent listener tell it nothing. <paramref name="by"/>: whose they are,
+    /// where that is known (Framework 0.970.0): a boat with missiles is then known to that side (<see cref="KnownArms"/>, WM2).</summary>
+    public void Spot(FoundBy way, Faction? by = null)
     {
         if (!Hidden) return;
+        if (by != null)
+            KnownArms.Locate(by, Vehicle, way switch
+            {
+                FoundBy.Pinged => KnowledgeDefOf.PhobosFramework_WayPinged,
+                FoundBy.Heard => FrameworkSeaDefOf.PhobosFramework_WayHeardAtSea,
+                _ => KnowledgeDefOf.PhobosFramework_WaySeenAtSea,
+            }, FindingRule.CrewKnows(way));
         trackedUntilTick = Find.TickManager.TicksGame + (int)(Props.trackedSeconds * TicksPerSecond);
         if (spottedTold || !FindingRule.CrewKnows(way)) return;
         spottedTold = true;
@@ -561,11 +570,16 @@ public class CompPhobosSubmersible : VehicleComp
     /// <summary>A hull seen going down is followed under: the way to get away is to dive out of sight.</summary>
     void CheckSeenGoingDown()
     {
-        if (Vehicle.Spawned && Vehicle.Map.attackTargetsCache.GetPotentialTargetsFor(Vehicle).Any(CanWatch)) Spot(FoundBy.SeenGoingDown);
+        if (!Vehicle.Spawned) return;
+        foreach (Faction? watching in Vehicle.Map.attackTargetsCache.GetPotentialTargetsFor(Vehicle).Where(CanWatch).Select(static watcher => watcher.Thing.Faction).Distinct().ToList())
+            Spot(FoundBy.SeenGoingDown, watching);
     }
 
     /// <summary>Whether eyes above can see the hull at all at its depth: any depth for a hull with no ladder, as before; for one with a ladder, only near the surface.</summary>
     bool ShallowEnoughToSee => Ladder == null || DepthNow <= Props.seenToMetres;
+
+    /// <summary>Whose eyes added in the look being taken; empty between looks, and kept only so a look makes nothing new.</summary>
+    static readonly HashSet<Faction?> lookers = new();
 
     /// <summary>One look by everyone hostile on the map (SF9: honest data, not dice). Each watcher who can see the hull adds to its exposure, most from right above it, more
     /// on the move; a look nobody sees it fades it. At 1 it is spotted. The line of sight, the costly part, is checked only for a watcher who would add, and no
@@ -581,17 +595,19 @@ public class CompPhobosSubmersible : VehicleComp
         // the move as before.
         double wake = WakeRule.SeenFactor(Ladder != null, MastsUp, moving, snorkelling, Props.movingSpotFactor, Props.snorkelSpotFactor);
         double gain = 0;
+        lookers.Clear();
         foreach (IAttackTarget watcher in Vehicle.Map.attackTargetsCache.GetPotentialTargetsFor(Vehicle))
         {
             double adds = FindingRule.SightGain(Props.exposurePerLook, watcher.Thing.Position.DistanceTo(at), Props.spotRange, visibility, wake, noise, shallow);
             if (adds <= 0 || !CanWatch(watcher)) continue;
             gain += adds;
+            lookers.Add(watcher.Thing.Faction);
             if (exposure + gain >= 1) break;
         }
         exposure = FindingRule.ExposureAfter(exposure, gain, Props.exposureFade);
         if (FindingRule.Seen(exposure))
         {
-            Spot(FoundBy.Sight);
+            foreach (Faction? looker in lookers) Spot(FoundBy.Sight, looker);
             return;
         }
         if (!spottedTold || Tracked) return;
@@ -779,7 +795,7 @@ public class CompPhobosSubmersible : VehicleComp
         float left = DiveRule.DamageBelow(dinfo.Amount, Reaches(dinfo.Def), Props.damageFactor);
         if (left <= 0f) return true;
         // A blast close enough to hurt shows where the hull is: oil, air and wreckage come up.
-        Spot(FoundBy.Hit);
+        Spot(FoundBy.Hit, dinfo.Instigator?.Faction);
         dinfo.SetAmount(left);
         return false;
     }

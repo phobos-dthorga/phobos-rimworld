@@ -1,6 +1,7 @@
 # What the world makes of her: Part I of the strategic submarine (18 Dec 2026)
 
-**Status (18 Dec 2026):** design only; nothing in it is built. It is Part I (SB52 to SB57) of [the strategic
+**Status (29 Dec 2026):** **what each faction knows of her is built, and her window lists what the colony can tell of it** (WM1 to WM7: D'thorga
+Framework 0.970.0, Signals and Society 0.581.0, Submarines 0.37.0; [as built](#as-built-what-each-faction-knows-wm1-to-wm7-29-dec-2026)). The rest is design. It is Part I (SB52 to SB57) of [the strategic
 submarine](strategic-submarine.md#part-i-what-the-world-makes-of-her-sb52-to-sb57), which the owner opened for building toward
 feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"). Rows
 WM1 to WM38. **The owner answered its eight cards on 18 Dec 2026** ([the cards](#the-cards)): six as the agent leaned, and two not: **deterrence
@@ -148,6 +149,30 @@ results). **What we take from each is our reading, and every figure of ours is a
 | Port calls (WM26 to WM31) | Not modelled: another faction's boat calling at its friends' towns is world news only [A] | — | — |
 | After a strike (WM32 to WM38) | Laid by what our radars saw; SB61 (whether others ever fire on the player) stays open on the owner's word | — | — |
 
+## As built: what each faction knows (WM1 to WM7, 29 Dec 2026)
+
+D'thorga Framework 0.970.0, Signals and Society 0.581.0 and Submarines 0.37.0 (slice sub-wm-s1). **Every figure is authored [A].**
+
+- **It counts anything with a bay that can take a strike load**, by asking its launch points: her tubes and a strike silo alike, loaded or not. WM16, WM17 and
+  WM34 need silos known as well, so the kit half (`KnownArms`, in the Framework's world part) names no submarine. Her window's list is this mod's.
+- **WM1: that she exists** is a fact of a way of its own, `PhobosFramework_WayArmsKnown`, that never ends and is forgotten only when she is destroyed. It holds how many
+  launchers they know of, what they know is in them, and **apart from that, the part of it the colony can tell they know**. What a silent satellite counted never shows in the
+  list, even after a ping gives that faction away. What was learned while she was built (a visitor's word, a picture) counts too. A guess from the steel she bought does not.
+- **WM2: the ways built** are heard at sea (over the world map, and by a listening array on a map), found by a ping, seen at sea by their people, her radar heard, her picture
+  taken at home, and word carried home by raiders who got away, from her home or from wherever they met her. **Seen in port, a launch seen, told by treaty and learned by
+  holding her come with the slices that make them happen.**
+- **WM3: where she is** ends by itself: six hours for a hearing, a fix, a sighting, a ping or her radar; five days for a picture (the satellites' own `freshDays`).
+  **A later picture with no boat in it takes the older one back** [A]: her berth is empty, or a roof is over it.
+- **WM4: found** is one question, `KnownArms.Found`: a fact of where she is, or knowing of her while she lies at home. Each faction counts only its own facts.
+- **WM5: the list** says each faction once, by the newest way that showed itself, with how long ago. It is empty for a boat nobody has shown they know of, and says that others may know.
+- **WM6: cost.** Nothing between events. A hearing repeated by the hour writes nothing new. The window asks for its list twice a second while it is open.
+- **WM7: their boats** go through the same calls: the colony learns of another faction's boat at sea as they learn of hers. No such boat sails yet (sub-s11.3), so that half has
+  only its rule tests.
+
+**What it does not do yet:** a visitor who walks past her once she is finished tells nobody (card `wm-visitor-berth`), and nothing reads who knows of her until deterrence (WM8) does.
+
+**In play:** test rows 3345 to 3347. In the debug menu, **Missile boats: what each side knows of the selected** writes the truth to the log, silent listeners included.
+
 ## Settings with their risk
 
 Grades are the agent's proposals until the owner confirms them (the shared rule: a behaviour that puts the player's things or people
@@ -256,9 +281,8 @@ tried in play, as slice 6's were, and are not cards.
 
 ## Limits and unknowns
 
-- **Nothing is built, measured or tested in game.**
-- **Whether the recon camera can picture a vehicle** (her hull at a berth) as it pictures buildings is not read [I]: it pictures
-  generators, batteries and turrets on the colony's maps [C], and a vehicle is a pawn to the game.
+- **Nothing after WM7 is built, and nothing here is measured in the running game.**
+- **The recon camera pictures her as it pictures a great work being built** (more than a quarter of her under no roof, no thick smoke over her middle, and not under water): built with WM2.
 - **The game's meme closest to a movement against such arms** is named from memory of the game's Ideology content (nature primacy), and
   is read with `query-defs.py` before WM30 is built [I].
 - **How a held boat waits at a port** as a world object, with her people aboard, rests on rooms that close and her ledger; whether

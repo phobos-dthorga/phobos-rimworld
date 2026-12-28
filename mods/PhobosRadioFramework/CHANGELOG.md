@@ -5,6 +5,47 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.582.0] - 2026-12-29 - Draft
+
+One limit for all mail nobody asked for, and two rolls made facts (docs/development/research-letters-and-payback.md, slice rw-s1, rows RW8, RW28 and RW35), on the owner's cards 1, 4 and 11 of 29 Dec
+2026 and their go the same day. The words, the kinds of town a stranger tells the truth from and the weights of who was right are agent-authored. **The setting "How busy the mail is" now does more**
+(in the mod's settings, under Mail): it also holds how many letters nobody asked for each home gets. Its default stays Normal, and the setup wizard asks about it for the first
+time. No setting is added or removed. A code guard, radio-unasked-mail, holds new letters to the limit.
+
+### Added
+
+- **Letters nobody asked for keep to a limit you choose.** Each home gets one every 2 days on Quiet, one a day on Normal and two a day on Lively. Answers, subscriptions, reports and your own people's
+  mail come as before. What finds no room waits, and a friend's warning or a funeral always comes.
+- **The postmark now tells you whether to believe a stranger.** A rich city may have a prince, a town with a good doctor may have the oil, and a map is worth trusting from close by. Once a letter has
+  proved false, a line under it says what kind of town it came from.
+- **When a joint researcher doubts your figures, better work wins.** Who was right follows from each side's skill, bench and hours, and the paper says so with both sides' figures. It was chance before.
+
+### Changed
+
+- The setup wizard asks how much mail you want that nobody asked for.
+
+### Save compatibility
+
+- Safe to update mid-game. A stranger's letter already in your mail keeps the truth it was written with, and so does a doubt already raised.
+
+### For modders
+
+- A stranger's letter (PhobosWorldLetterDef) may say where it is true with trueFrom, a list of kinds of town, in place of trueChance. A letter with trueChance works as before.
+
+## [0.581.0] - 2026-12-29 - Draft
+
+The satellites' half of what other factions know of the strategic submarine (docs/development/strategic-submarine-world.md): slice sub-wm-s1, rows WM2 and WM3, on the owner's go of 16 Dec 2026, in one
+commit with D'thorga Framework 0.970.0 and D'thorga Submarines 0.37.0. The text is agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **Other factions' satellites picture your submarine and your strike silos.** One that passes in daylight, with nothing over them, shows its owners what you have and how many missiles it can carry. A roof, or smoke, hides them.
+- **You are told, once for each**, when a satellite you know of has pictured one.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved by this mod. Update D'thorga Framework to 0.970.0 at the same time.
+
 ## [0.580.3] - 2026-12-29 - Draft
 
 One saving from the owner's recording of 29 Dec 2026 (20261229-034610; round seven of docs/development/performance-savings.md): 260 ms of its minute, in runs of up to 25 ms. The saving itself

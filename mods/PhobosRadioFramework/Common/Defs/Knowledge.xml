@@ -20,6 +20,7 @@
     <label>pictured from orbit</label>
     <description>Their satellite pictured it under the open sky while it was being built.</description>
     <newer>Replace</newer>
+    <tellsOf>true</tellsOf>
   </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
 
   <!-- Radio 0.567.0 (YD29): the colony bought so much of what a great work of its own takes that the peoples who sold it guessed. Sixty days [A, authored]:

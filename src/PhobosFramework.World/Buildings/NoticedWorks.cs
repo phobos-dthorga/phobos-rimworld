@@ -95,8 +95,10 @@ public static class NoticedWorks
         return told && !toldBefore;
     }
 
-    /// <summary>Whether the colony can tell that a work is known by this fact.</summary>
-    static bool Told(KnownFact fact) => fact.detail.Count > 1 ? fact.detail[1] != 0 : PhobosWayOfLearningDef.Named(fact.way) is { colonyTold: true };
+    /// <summary>Whether the colony can tell that a work is known by this fact. Only a way that notes a work says so: what is known of a boat herself, and of where
+    /// she is (<see cref="KnownArms"/>), is another matter.</summary>
+    internal static bool Told(KnownFact fact) => PhobosWayOfLearningDef.Named(fact.way) is { tellsWhere: false } way && way != KnowledgeDefOf.PhobosFramework_WayArmsKnown
+        && (fact.detail.Count > 1 ? fact.detail[1] != 0 : way.colonyTold);
 
     /// <summary>Whether a faction knows of a work now, by any way.</summary>
     public static bool Knows(Faction faction, Thing work) =>

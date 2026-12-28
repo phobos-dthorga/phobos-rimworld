@@ -4,6 +4,8 @@
   <PhobosRadioWork_Talk>Traders of {FACTIONS} are talking about all the {GOODS} you have bought. They have guessed that something large is being built: {WORK}.</PhobosRadioWork_Talk>
   <PhobosRadioWork_TalkPaper>Traders of {FACTIONS} wonder aloud what we are building with all the {GOODS} we buy.</PhobosRadioWork_TalkPaper>
   <PhobosRadioWork_Pictured>{SATELLITE} has pictured {WORK} while it is being built: {FACTION} knows of it now. A roof over it would have hidden it.</PhobosRadioWork_Pictured>
+  <!-- Radio 0.581.0 (WM2 of docs/development/strategic-submarine-world.md): a boat or a silo with missiles, pictured where it lies. -->
+  <PhobosRadioWork_ArmsPictured>{SATELLITE} has pictured {ARMS} under the open sky: {FACTION} knows of it from now on. A roof over it would have hidden it.</PhobosRadioWork_ArmsPictured>
   <!-- Radio 0.573.0 (card yd-raid-first): a hostile faction that pictured it goes for it first. The last two stand in a raid's letter; the first of them alone, the second after a line that says where else they go first. -->
   <PhobosRadioWork_PicturedHostile>{SATELLITE} has pictured {WORK} while it is being built: {FACTION} knows of it now, and their next raid may go for it first. A roof over it would have hidden it.</PhobosRadioWork_PicturedHostile>
   <PhobosRadioWork_RaidFirst>{FACTION} knows what you are building: their satellite pictured {WORK} {AGO} ago. They go for it first, for up to {HOURS} hours, to undo the work under way. Finished stages are safe.</PhobosRadioWork_RaidFirst>

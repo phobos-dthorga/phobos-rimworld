@@ -45,7 +45,8 @@ public static class Apprentices
             if (tie.b != null || tie.a is not Settlement { Destroyed: false, Faction: { IsPlayer: false } faction } town || faction.HostileTo(Faction.OfPlayer) || !FactionDoctors.Talks(faction))
                 continue;
             if (MailFactsRule.Get(tie.data, FactSkill).FirstOrDefault() is { } skillName) Learn(tie, town, skillName);
-            else if (MailTies.Stage(tie) >= FromStage && Now - MailFactsRule.Long(tie.data, FactOffered) >= (long)(AgainDays * GenDate.TicksPerDay) && Rand.Chance(OfferChance))
+            else if (MailTies.Stage(tie) >= FromStage && Now - MailFactsRule.Long(tie.data, FactOffered) >= (long)(AgainDays * GenDate.TicksPerDay)
+                && MailBudget.Room(TownPost.Nearest(town)?.Parent) && Rand.Chance(OfferChance))
                 Write(tie, town);
         }
     }
@@ -63,7 +64,7 @@ public static class Apprentices
             (city ? "PhobosRadioApprentice_OfferSubject" : "PhobosRadioApprentice_AskSubject").Translate(town.LabelCap.Named("TOWN"), skill.label.Named("TRADE")).Resolve(),
             (city ? "PhobosRadioApprentice_OfferWords" : "PhobosRadioApprentice_AskWords").Translate(town.LabelCap.Named("TOWN"), skill.label.Named("TRADE"),
                 ((int)SeasonDays).Named("DAYS")).Resolve()) { signed = town.LabelCap, data = data }.From(town).To(home.Parent);
-        PhobosMail.Deliver(letter);
+        MailBudget.Deliver(letter);
         if (Seen.Wants("radio.apprentice", null, city ? "offered" : "asked")) Seen.Note("radio.apprentice", null, town.LabelCap + ": " + skill.defName, city ? "offered" : "asked");
     }
 

@@ -524,7 +524,7 @@ public class WorldLetterPrince : WorldLetterPays
     void Ends(WorldAffair affair)
     {
         if (affair.paid == 0) return;
-        string text = "PhobosRadioWorldPost_NeverAgain".Translate(affair.writer.Named("WRITER"), affair.paid.Named("SILVER")).Resolve();
+        string text = "PhobosRadioWorldPost_NeverAgain".Translate(affair.writer.Named("WRITER"), affair.paid.Named("SILVER")).Resolve() + WorldPost.Postmark(affair);
         WorldPost.Note(affair, text);
         Tell(text, LookTargets.Invalid, MessageTypeDefOf.NegativeEvent);
         Fooled(affair);
@@ -551,8 +551,13 @@ public class WorldLetterSale : WorldLetterPays
         if (affair.thing is not { } goods) return;
         message.thing = WorldPost.Bring(home, goods, affair.count);
         message.note = (affair.honest ? "PhobosRadioWorldPost_SaleTrue" : "PhobosRadioWorldPost_SaleFalse").Translate(WorldPost.Amount(goods, affair.count).Named("GOODS")).Resolve();
-        if (affair.honest) Right(affair);
-        else Fooled(affair);
+        if (affair.honest)
+        {
+            Right(affair);
+            return;
+        }
+        message.note += WorldPost.Postmark(affair);
+        Fooled(affair);
     }
 }
 
@@ -570,7 +575,7 @@ public class WorldLetterMap : WorldLetterPays
         if (affair.outcome.Length == 0 || affair.town is not { } town) return;
         if (!affair.honest)
         {
-            message.note = "PhobosRadioWorldPost_MapFalse".Translate().Resolve();
+            message.note = "PhobosRadioWorldPost_MapFalse".Translate().Resolve() + WorldPost.Postmark(affair);
             Fooled(affair);
             return;
         }

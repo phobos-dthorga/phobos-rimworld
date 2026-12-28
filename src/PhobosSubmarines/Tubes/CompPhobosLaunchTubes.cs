@@ -561,6 +561,13 @@ public partial class CompPhobosLaunchTubes : VehicleComp
         Find.WindowStack.Add(new FloatMenu(options));
     }
 
+    /// <summary>Sunk or broken up: what anyone knew of her goes with her (Submarines 0.37.0; WM1 in docs/development/strategic-submarine-world.md).</summary>
+    public override void PostDestroy(DestroyMode mode, Map? previousMap)
+    {
+        base.PostDestroy(mode, previousMap);
+        Framework.Knowledge.KnownArms.Gone(parent);
+    }
+
     public override void PostExposeData()
     {
         base.PostExposeData();

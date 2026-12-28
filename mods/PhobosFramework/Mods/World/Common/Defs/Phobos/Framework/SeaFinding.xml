@@ -10,6 +10,8 @@
     <newer>Replace</newer>
     <forgetWhenEnded>true</forgetWhenEnded>
     <lastsHours>6</lastsHours>
+    <tellsOf>true</tellsOf>
+    <tellsWhere>true</tellsWhere>
   </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
 
   <!-- Framework 0.731.0 (SF13): two bearings on the vessel, taken from two places, crossed well enough to say where she was. The fact holds her
@@ -21,5 +23,7 @@
     <newer>Replace</newer>
     <forgetWhenEnded>true</forgetWhenEnded>
     <lastsHours>6</lastsHours>
+    <tellsOf>true</tellsOf>
+    <tellsWhere>true</tellsWhere>
   </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
 </Defs>

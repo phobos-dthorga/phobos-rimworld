@@ -88,6 +88,8 @@ public sealed class WorldComponent_PhobosSkies : WorldComponent
         if (GameComponent_PhobosKnowledge.Current is not { } kit) return false;
         HandOverHeard(kit);
         int now = Find.TickManager.TicksGame;
+        // A boat with missiles that sends is a boat with missiles known of, long after the warning ends (Framework 0.970.0, WM2). The colony is told of each hearing.
+        KnownArms.Learn(faction, thing, KnowledgeDefOf.PhobosFramework_WayRadarHeard, told: true);
         return kit.Note(Known.Of(faction), Known.Of(thing), KnowledgeDefOf.PhobosFramework_WayRadarHeard, now, now + ticks);
     }
 

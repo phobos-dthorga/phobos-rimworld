@@ -261,7 +261,7 @@ public static class RadioDebugActions
 
     /// <summary>Radio 0.171.0: a town's researcher writes first now, if any could.</summary>
     [DebugAction(Category, "Joint research: a town writes first", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
-    private static void JointTownWrites() => Log.Message("[PhobosRadio] " + (JointInitiative.WriteNow() ? "A town has written." : "No town could write: none in reach is free, friendly enough and able to."));
+    private static void JointTownWrites() => Log.Message("[PhobosRadio] " + (JointInitiative.WriteNow(always: true) ? "A town has written." : "No town could write: none in reach is free, friendly enough and able to."));
 
     /// <summary>Radio 0.171.0: whoever waits for the colony asks whether anybody is there; and, pressed again, closes the file.</summary>
     [DebugAction(Category, "Joint research: towns tire of waiting", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]

@@ -141,7 +141,7 @@ public class CompPhobosSonar : VehicleComp
             if (boat != null)
             {
                 boats++;
-                boat.Spot(FoundBy.Pinged);
+                boat.Spot(FoundBy.Pinged, Vehicle.Faction);
             }
             if (nearest < 0f || distance < nearest)
             {

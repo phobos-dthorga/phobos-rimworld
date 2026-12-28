@@ -68,13 +68,13 @@
 
   <!-- The setting. Its choices' names are put together in code. -->
   <PhobosRadio_SettingMailBusy>How busy the mail is</PhobosRadio_SettingMailBusy>
-  <PhobosRadio_SettingMailBusyDesc>How many friends your people have by letter, and how often they look for a new one. Fewer friends mean fewer letters, and less for a slower computer to do. Friendships there are already go on either way.</PhobosRadio_SettingMailBusyDesc>
+  <PhobosRadio_SettingMailBusyDesc>How much mail nobody asked for comes to each of your homes (towns, strangers, notices, offers of work), and how many friends your people have by letter. Answers to your own letters always come. Less mail is also less for a slower computer to do. Friendships there are already go on either way.</PhobosRadio_SettingMailBusyDesc>
   <PhobosRadio_MailBusyQuiet>Quiet</PhobosRadio_MailBusyQuiet>
-  <PhobosRadio_MailBusyQuietDesc>About half as many: 1 or 2 friends for each person, 20 in all.</PhobosRadio_MailBusyQuietDesc>
+  <PhobosRadio_MailBusyQuietDesc>At most a letter every 2 days that nobody asked for. 1 or 2 friends by letter for each person, 20 in all.</PhobosRadio_MailBusyQuietDesc>
   <PhobosRadio_MailBusyNormal>Normal</PhobosRadio_MailBusyNormal>
-  <PhobosRadio_MailBusyNormalDesc>2 friends for each person, 3 for a sociable one, 40 in all.</PhobosRadio_MailBusyNormalDesc>
+  <PhobosRadio_MailBusyNormalDesc>At most a letter a day that nobody asked for. 2 friends by letter for each person, 3 for a sociable one, 40 in all.</PhobosRadio_MailBusyNormalDesc>
   <PhobosRadio_MailBusyLively>Lively</PhobosRadio_MailBusyLively>
-  <PhobosRadio_MailBusyLivelyDesc>About twice as many: 4 friends for each person, 6 for a sociable one, 80 in all.</PhobosRadio_MailBusyLivelyDesc>
+  <PhobosRadio_MailBusyLivelyDesc>At most 2 letters a day that nobody asked for. 4 friends by letter for each person, 6 for a sociable one, 80 in all.</PhobosRadio_MailBusyLivelyDesc>
   <!-- A copied person (Radio 0.229.0; docs/development/identity-keepsakes-and-duplicates.md, DU2 and DU5). -->
   <PhobosRadioDup_Licensed>{NAME} remembers every hour on the air, and is licensed at once, under a callsign of their own: {CALLSIGN}.</PhobosRadioDup_Licensed>
   <PhobosRadioDup_TwoHandsLabel>Two letters in the same hand</PhobosRadioDup_TwoHandsLabel>

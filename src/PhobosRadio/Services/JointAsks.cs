@@ -38,6 +38,11 @@ public sealed class JointAsk : IExposable
     public bool first;
     /// <summary>Of figures that did not agree: they were let stand; or they were run again, and the colony's were the right ones.</summary>
     public bool stood, ours;
+    /// <summary>
+    /// Of figures that did not agree (Radio 0.582.0, RW8): the bench work behind the colony's and behind the town's, settled when the doubt was raised, since whoever was right was right already then.
+    /// Hours are 0 for a doubt raised before that.
+    /// </summary>
+    public float oursSkill, oursBench, oursHours, theirsSkill, theirsBench, theirsHours;
     /// <summary>What they ask to be taught.</summary>
     public ResearchProjectDef? lesson;
 
@@ -68,6 +73,12 @@ public sealed class JointAsk : IExposable
         Scribe_Values.Look(ref first, "PhobosJointAskFirst");
         Scribe_Values.Look(ref stood, "PhobosJointAskStood");
         Scribe_Values.Look(ref ours, "PhobosJointAskOurs");
+        Scribe_Values.Look(ref oursSkill, "PhobosJointAskOursSkill");
+        Scribe_Values.Look(ref oursBench, "PhobosJointAskOursBench");
+        Scribe_Values.Look(ref oursHours, "PhobosJointAskOursHours");
+        Scribe_Values.Look(ref theirsSkill, "PhobosJointAskTheirsSkill");
+        Scribe_Values.Look(ref theirsBench, "PhobosJointAskTheirsBench");
+        Scribe_Values.Look(ref theirsHours, "PhobosJointAskTheirsHours");
         Scribe_Defs.Look(ref lesson, "PhobosJointAskLesson");
     }
 }

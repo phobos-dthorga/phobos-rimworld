@@ -124,6 +124,8 @@ public static class PeopleMet
                 continue;
             }
             if (Now < met.nextAt || pawn.Spawned) continue;
+            // Whoever would write waits for room, and has not failed to (Radio 0.582.0, RW28).
+            if (!MailBudget.Room(home.Parent)) return;
             if (!FactionDoctors.Talks(faction) || !Writes(met, home, faction))
             {
                 met.nextAt = Now + GenDate.TicksPerDay;
@@ -262,7 +264,7 @@ public static class LastLetters
                 continue;
             }
             if (Now - pen.goneAt < GenDate.TicksPerDay) continue;
-            if (WorldPost.WriteOf(WorldDefOf.PhobosRadio_LastLetter, home, null, "", null, pen) || Now - pen.goneAt > GiveUpDays * GenDate.TicksPerDay) towns.RemoveAt(i);
+            if (MailBudget.Room(home.Parent) && WorldPost.WriteOf(WorldDefOf.PhobosRadio_LastLetter, home, null, "", null, pen) || Now - pen.goneAt > GiveUpDays * GenDate.TicksPerDay) towns.RemoveAt(i);
         }
         int now = Find.TickManager.TicksGame;
         if (now - readTick < GenDate.TicksPerDay && now >= readTick) return;

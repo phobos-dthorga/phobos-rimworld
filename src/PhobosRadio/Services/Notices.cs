@@ -47,7 +47,7 @@ public static class Notices
     internal static void Daily()
     {
         Thank();
-        if (!Pace.Due() || FriendlyTowns.InReach(ReachTiles, onSurface: true) is not (var town, var near)) return;
+        if (!Pace.Due() || FriendlyTowns.InReach(ReachTiles, onSurface: true) is not (var town, var near) || !Pace.Room(near)) return;
         var kind = (NoticeKind)Rand.Range(0, 3);
         Pace.Sent();
         string data = MailFactsRule.Set("", FactTown, new[] { town.ID.ToString(CultureInfo.InvariantCulture) });
@@ -62,7 +62,7 @@ public static class Notices
                 "PhobosRadioNotice_WordsWanted".Translate(town.LabelCap.Named("TOWN"), ThanksGoodwill.Named("GOODWILL")).Resolve()),
         };
         var letter = new PhobosMessage(NoticeDefOf.PhobosRadio_Notice, MailGrade.Routine, subject, words) { signed = town.LabelCap, data = data }.From(town).To(near.Parent);
-        PhobosMail.Deliver(letter);
+        MailBudget.Deliver(letter);
         if (Seen.Wants("radio.notice", null, "posted")) Seen.Note("radio.notice", null, town.LabelCap + ": " + kind, "posted");
     }
 

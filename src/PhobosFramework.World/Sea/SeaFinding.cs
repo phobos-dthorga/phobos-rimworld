@@ -10,8 +10,9 @@ using Verse;
 
 namespace Phobos.Framework.Sea;
 
-/// <summary>A vessel at sea on the world map, as a host gives it to <see cref="SeaFinding"/> each look: where it is, how deep, how loud, and whose.</summary>
-public readonly record struct SeaVessel(PlanetTile Tile, double DepthMetres, double SourceLevelDb, Faction? Faction, Subject Subject, GlobalTargetInfo Target, string Label);
+/// <summary>A vessel at sea on the world map, as a host gives it to <see cref="SeaFinding"/> each look: where it is, how deep, how loud, and whose.
+/// <paramref name="Thing"/> is the vessel herself, where the host has her as a thing (Framework 0.970.0).</summary>
+public readonly record struct SeaVessel(PlanetTile Tile, double DepthMetres, double SourceLevelDb, Faction? Faction, Subject Subject, GlobalTargetInfo Target, string Label, Thing? Thing = null);
 
 /// <summary>A listener at sea on the world map: where it is, how deep its ear is, its set's gain and threshold, its own noise, and whose. A listener that
 /// rides a vessel names that vessel as <paramref name="Self"/>, so it never hears itself.</summary>

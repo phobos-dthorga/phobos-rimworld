@@ -1040,6 +1040,103 @@
           "why": "CurrentStock only: makes the stock before goods are moved in or out of it, and an order must stop where that fails"
         }
       ]
+    },
+    {
+      "id": "radio-unasked-mail",
+      "rule": "Every letter nobody asked for draws on its home's one budget (How busy the mail is; the owner's card rw-budget-rule, 29 Dec 2026, RW28): only answers, what the colony asked for or subscribed to, its own people's and machines' post and friends by letter go straight into the mailbox.",
+      "use": "MailBudget.Room, then MailBudget.Deliver, or WorldPost.Happened (src/PhobosRadio/Services/MailBudget.cs)",
+      "pattern": "\\bPhobosMail\\.Deliver\\(",
+      "files": ["src/PhobosRadio/**/*.cs", "src/PhobosRadio.*/**/*.cs"],
+      "except": [
+        {
+          "path": "src/PhobosRadio/Services/MailBudget.cs",
+          "why": "the shared place itself"
+        },
+        {
+          "path": "src/PhobosRadio/Services/Apprentices.cs",
+          "why": "one letter only: how the apprentice the colony took on or sent has done, at the end of what was agreed"
+        },
+        {
+          "path": "src/PhobosRadio/Services/CreditUnion.cs",
+          "why": "a statement of the colony's own account"
+        },
+        {
+          "path": "src/PhobosRadio/Services/FarPlaces.cs",
+          "why": "the colony's own people at a far place"
+        },
+        {
+          "path": "src/PhobosRadio/Services/FixNotes.cs",
+          "why": "the colony's own people, about a repair"
+        },
+        {
+          "path": "src/PhobosRadio/Services/FrenemyWorker.cs",
+          "why": "notes between two people who write to each other: the same setting holds their number (PenPalRule.Share)"
+        },
+        {
+          "path": "src/PhobosRadio/Services/HfWeek.cs",
+          "why": "the colony asked for it"
+        },
+        {
+          "path": "src/PhobosRadio/Services/LastHeard.cs",
+          "why": "the colony's own caravans and convoys"
+        },
+        {
+          "path": "src/PhobosRadio/Services/MachineMail.cs",
+          "why": "the colony's own machines"
+        },
+        {
+          "path": "src/PhobosRadio/Services/MailedAdvice.cs",
+          "why": "a doctor's answer to the colony's letter"
+        },
+        {
+          "path": "src/PhobosRadio/Services/MailedTherapy.cs",
+          "why": "a counsellor's answer to the colony's letter"
+        },
+        {
+          "path": "src/PhobosRadio/Services/MarketCircular.cs",
+          "why": "the colony subscribed to it"
+        },
+        {
+          "path": "src/PhobosRadio/Services/OwnPost.cs",
+          "why": "brings what is on its way already: a letter of the world's took its share when it was written (WorldPost)"
+        },
+        {
+          "path": "src/PhobosRadio/Services/PenPalWorker.cs",
+          "why": "letters between friends: the same setting holds their number (PenPalRule.Share)"
+        },
+        {
+          "path": "src/PhobosRadio/Services/RadarReports.cs",
+          "why": "an answer to the colony's report, or one it asked to be sent"
+        },
+        {
+          "path": "src/PhobosRadio/Services/RadioMail.cs",
+          "why": "answers to the colony's letters, letters between its homes, and joint research; a researcher who writes first says MailBudget.Wrote beside it (JointInitiative)"
+        },
+        {
+          "path": "src/PhobosRadio/Services/Referrals.cs",
+          "why": "one letter only: how the patient the colony advised on has done"
+        },
+        {
+          "path": "src/PhobosRadio/Services/SignalReports.cs",
+          "why": "an answer to the colony's report"
+        },
+        {
+          "path": "src/PhobosRadio/Services/TownLeads.cs",
+          "why": "an answer to the colony's question"
+        },
+        {
+          "path": "src/PhobosRadio/Services/TownNews.cs",
+          "why": "an answer to the colony's question"
+        },
+        {
+          "path": "src/PhobosRadio/Services/TownPrices.cs",
+          "why": "an answer to the colony's question"
+        },
+        {
+          "path": "src/PhobosRadio/Services/TownPromises.cs",
+          "why": "thanks for a promise the colony kept, or word that it did not"
+        }
+      ]
     }
   ]
 }

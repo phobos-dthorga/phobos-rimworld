@@ -158,11 +158,15 @@
   <PhobosRadioJoint_DoubtLabel>{RESEARCHER} disagrees</PhobosRadioJoint_DoubtLabel>
   <PhobosRadioJoint_CheckYes>Run it again</PhobosRadioJoint_CheckYes>
   <PhobosRadioJoint_CheckNo>Let it stand</PhobosRadioJoint_CheckNo>
-  <PhobosRadioJoint_CheckTip>The notes that came with it count either way. If you send the next papers without an answer, the figures are let stand.</PhobosRadioJoint_CheckTip>
+  <PhobosRadioJoint_CheckTip>The notes that came with it count either way. If you send the next papers without an answer, the figures are let stand.
+
+The better bench work is the right one: more hours, a more skilled researcher and a better bench.</PhobosRadioJoint_CheckTip>
   <PhobosRadioJoint_CheckNoTip>Leave the two figures as they are. It costs nothing, and your next papers need not wait.</PhobosRadioJoint_CheckNoTip>
   <PhobosRadioJoint_Stood>The two figures are let stand. {RESEARCHER} will have something to say about it.</PhobosRadioJoint_Stood>
   <PhobosRadioJoint_CheckedOurs>Your own figures were right, and the slip is {RESEARCHER}'s. They will add {MORE} more to your next papers.</PhobosRadioJoint_CheckedOurs>
   <PhobosRadioJoint_CheckedTheirs>{RESEARCHER} was right, and the slip is put right. They will add {MORE} more to your next papers.</PhobosRadioJoint_CheckedTheirs>
+  <PhobosRadioJoint_CheckedWhy>Behind your figures: {OURS}. Behind {RESEARCHER}'s: {THEIRS}.</PhobosRadioJoint_CheckedWhy>
+  <PhobosRadioJoint_CheckedWork>{TIME} of work, Intellectual {SKILL}, at a bench of {BENCH} research speed</PhobosRadioJoint_CheckedWork>
   <PhobosRadioJoint_QuietAsksLabel>{RESEARCHER} asks if you are there</PhobosRadioJoint_QuietAsksLabel>
   <PhobosRadioJoint_QuietAsks>{RESEARCHER} of {TOWN} has had no sign of life from you for {TIME}. If there is still none in {LEFT}, they will close the file: you no longer share a project, and you lose {GOODWILL} goodwill and a little of how well they know you. Any work you do for it is enough.</PhobosRadioJoint_QuietAsks>
   <PhobosRadioJoint_QuietWaits>{RESEARCHER} has asked whether you are still there, and closes the file in {LEFT} unless something is done.</PhobosRadioJoint_QuietWaits>

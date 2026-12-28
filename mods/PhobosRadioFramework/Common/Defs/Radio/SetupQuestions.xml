@@ -451,10 +451,20 @@
     <gentle>false</gentle>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
+  <!-- 0.582.0: the setting now covers every letter nobody asked for, so everybody is asked once. -->
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_RadioMailBusy</defName>
+    <label>How much mail that nobody asked for?</label>
+    <description>Towns, strangers and people you have met write to you, and your people make friends by letter. Quiet: at most a letter every 2 days at each home. Normal: one a day. Lively: two a day. Answers to your own letters always come.</description>
+    <topic>PhobosSetupTopic_Radio</topic>
+    <order>129</order>
+    <setting>radio.mailBusy</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_RadioStrangersWrite</defName>
     <label>Should strangers write to you?</label>
-    <description>Now and then somebody you have never heard of writes: a prince with silver to move, a newsletter, a parent whose child is ill. Most is nonsense and some is true, and it reads the same. Silver is lost only if you send it.</description>
+    <description>Now and then somebody you have never heard of writes: a prince with silver to move, a newsletter, a parent whose child is ill. Most is nonsense and some is true: the words read the same, and the postmark is the clue. Silver is lost only if you send it.</description>
     <topic>PhobosSetupTopic_Radio</topic>
     <order>130</order>
     <setting>radio.strangersWrite</setting>

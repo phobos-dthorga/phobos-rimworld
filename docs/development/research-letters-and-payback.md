@@ -1,9 +1,9 @@
 # Research, letters and payback: more ways to research, papers that mean something, mail that comes to something (29 Dec 2026)
 
-**Status (29 Dec 2026):** a design record only. Rows RW1 to RW61; the list is `config/designs/rw.json` (24 slices; it also
+**Status (29 Dec 2026):** slice `rw-s1`, the mail budget, is built (Signals and Society 0.582.0: [as built](#as-built)); the rest is designed only. Rows RW1 to RW61; the list is `config/designs/rw.json` (24 slices; it also
 adopts five joint research rows that sat on no list, DL75, DL76, DL78, DL79 and DL86, and MA22 of the mail answers). The owner answered four cards in the session
-and nine more by card the same day ([all thirteen answers](#the-owners-answers-29-dec-2026)). **Slice `rw-s1`, the mail budget, has the owner's go and is the
-first to be built** (card `rw-first`); no other slice has one. One new card waits in `config/decisions.json`, `rw-extra-share`. No setting is added, removed or changed.
+and nine more by card the same day ([all thirteen answers](#the-owners-answers-29-dec-2026)). **Slices `rw-s1` to `rw-s6` have
+the owner's go**, in order ("I want you to go through, `rw-s1`, towards, `rw-s6`, sequentially", 29 Dec 2026). One card waits in `config/decisions.json`, `rw-extra-share`; it holds only `rw-s11`.
 
 **Where it came from.** The owner, 29 Dec 2026 [O], with six pictures of the Mail and data window, the Joint research window and two
 open papers: "I want to explore: Different ways of doing research. Research that pays differently to the norm. Varied research papers,
@@ -364,7 +364,7 @@ A "linked from" line and nothing else, because the tie is real and nothing in th
 Named in the slices, and changed only then:
 
 - **Test rows taken back when `rw-s1` is built:** 1501, 1151 to 1156, and the busy-setting rows among 1828 to 1912.
-- **The setup wizard:** the question for "How busy the mail is" raises its `version`, so players who saw it are asked again.
+- **The setup wizard:** "How busy the mail is" gets a question of its own (it had none).
 - **Saves:** a paper saves its kind from a fixed list. Opening the kinds (`rw-s2`) needs a save conversion and a "For modders"
   changelog line, as the stability rule asks before the first public release.
 - **A rule, on the owner's word** [O, card `rw-budget-rule`, 29 Dec 2026: "A rule for the radio, with its guard"]: "every unasked
@@ -403,17 +403,17 @@ Named in the slices, and changed only then:
 
 ## An order of slices (agent's default)
 
-**Only `rw-s1` has a go** [O, card `rw-first`, 29 Dec 2026]. The list is `config/designs/rw.json`. **Since the owner chose the rule and its
+**`rw-s1` to `rw-s6` have a go** [O, card `rw-first` and the owner's words in a session, both 29 Dec 2026]. The list is `config/designs/rw.json`. **Since the owner chose the rule and its
 guard** (card `rw-budget-rule`), a slice that adds a sender of unasked mail comes after `rw-s1`: the list says so for `rw-s4`, `rw-s5`,
 `rw-s9`, `rw-s10`, `rw-s16` and `rw-s24`, and the guard holds any other [A].
 
 | Slice | What | Rows | Waits for |
 | --- | --- | --- | --- |
-| `rw-s1` | **One budget for unasked mail**, and the two built rolls made honest; the radio's rule and its guard | RW8, RW28, RW35 | **Nothing: it has its go**, and is built first |
-| `rw-s2` | **Open the kinds**: paper kinds, payback kinds, the ways of a round and the mail ways' routing become Defs. No new behaviour | RW24, RW37 | A go |
+| `rw-s1` | **One budget for unasked mail**, and the two built rolls made honest; the radio's rule and its guard | RW8, RW28, RW35 | **Built** (0.582.0) |
+| `rw-s2` | **Open the kinds**: paper kinds, payback kinds, the ways of a round and the mail ways' routing become Defs. No new behaviour | RW24, RW37 | Nothing |
 | `rw-s3` | **Papers that keep their promises**: real figures, the reprint, the last copy, the open question, true acknowledgements | RW19 to RW22, RW27 | `rw-s2`, `sv-s2` |
 | `rw-s4` | **Long affairs**: comes due on a fact, the report, and three of them (the sealed envelope, the swindle, the pen friend who rises) | RW39 to RW41, RW43, RW48, RW50 | `rw-s1`, `sv-s2` |
-| `rw-s5` | **The board**, as a tab and as a pick in the gazette, and everyday news made true | RW29, RW30 | `rw-s1`; a go |
+| `rw-s5` | **The board**, as a tab and as a pick in the gazette, and everyday news made true | RW29, RW30 | Nothing |
 | `rw-s6` | **Payback from a town's real state**: a result that is a thing, honours and names, what shows in their trade. `fc-s5` comes after it | RW13, RW14, RW38, DL75 | `rw-s2` |
 | `rw-s7` | New asks | RW1 | `rw-s2` |
 | `rw-s8` | The appointed hour | RW2 | `rw-s6` |
@@ -434,6 +434,31 @@ guard** (card `rw-budget-rule`), a slice that adds a sender of unasked mail come
 | `rw-s23` | Research taken | DL86 | As its record left it |
 | `rw-s24` | A friendly town in hard times writes | MA22 of [mail answers](radio-mail-answers.md) | `rw-s1`; a go |
 
+## As built
+
+### `rw-s1`: one budget, and two rolls made facts (Signals and Society 0.582.0)
+
+**The owner's colony, counted first.** In a copy of the save of 29 Dec 2026 about 36 letters nobody asked for had come in 25 days, among
+some 860 reports. So **one a day at Normal is a limit a busy week meets and an ordinary one does not**.
+
+| What | How it is |
+| --- | --- |
+| The budget (RW28) | One saved number a home: when its box is empty again. A letter moves it one letter's time on: 2 days on Quiet, 1 on Normal, half a day on Lively. Two may come together after a quiet while; the letters that go anyway can put a home behind by four at most [A] |
+| Who waits | Towns, strangers, people met, last letters, occasions (after a raid, a new leader, thanks, a radar's noise), notices, referrals, offers of work, apprentices, prisoners' towns, a town asking for a satellite pass, a researcher who writes first |
+| Who is told another way | A town's own news: only with room to spare. A call still tells what was not written |
+| Who goes anyway, the rest waiting longer | A friend's warning of jamming, a funeral, and news that breaks a promise or a tie |
+| What never draws on it | Answers, what the colony asked for or subscribed to, its own people's and machines' post, joint research under way. **Friends by letter do not either** [A]: the same setting already holds their number, and each letter of theirs answers one |
+| The stranger's honesty (RW35) | `trueFrom` on the letter's Def names the kinds of town where it is true. Silver: a city not in hard times, or a large town doing well. Oil: a doctor of Medical 13 or more. A map: within 12 tiles. A child: a village, or a town in hard times, besieged or hit lately [A, every figure]. Once a letter has proved false a line under it says what kind of town it came from |
+| Why that cannot be farmed | A true prince pays five times, but only 2 or 3 towns in 20 are cities or large towns doing well, a stranger writes about every 9 days and a prince at most every 25: a careful colony gains what it did by luck before, and loses less |
+| Who was right (RW8) | The error of a repeated measurement falls with the square root of the hours, and with a surer hand and a better bench: skill x bench x root of hours, ours against theirs. Settled when the doubt is raised, told when the work has been run again. A town's researcher is as skilled as its other learned people, better in a city and in its own field, and works the hours the round already took [A] |
+| Rolls that stay | Whether a set of notes is doubted at all (15 in 100, never twice running): a slip has no cause the game holds. When a town or a stranger writes: about every so many days. Both only say when, never what is true |
+
+**Not built of these rows:** the forger's town noticing that it was seen through (RW35's last part). A false meeting letter's forger
+is a real enemy and the strangers' are nobody the game holds a grudge for.
+
+**The setup wizard** asks about the setting for the first time: it had never had a question, only a reason for none, so there was no
+version to raise.
+
 ## Limits and unknowns
 
 - **Nothing here was seen in the game.** Every "built" is the word of the code or of a record, read on 29 Dec 2026.
@@ -442,7 +467,6 @@ guard** (card `rw-budget-rule`), a slice that adds a sender of unasked mail come
 - **Left for the slices' plans after the nine answers**: how much trust makes a town send its prize question (RW3); what the radio way
   of the gathering gives beside the journey (RW4); how the gazette chooses its pick of the board, and how an issue keeps it (RW29);
   which hard times count for MA22 and how much each thing sent shortens them; and the size of each extra share (card `rw-extra-share`).
-- **How a town's kind decides a stranger's honesty** (RW35) is not worked out: which measures of a town count is for the slice's plan.
 - **Which fields hold real figures** (RW19) was not counted. Farming, medicine, radio and power plainly do; several of the fifteen may
   have none, and keep a sketch.
 - **RW2 needs the game's conditions to be known in advance** to set an hour; whether each can be is unread.

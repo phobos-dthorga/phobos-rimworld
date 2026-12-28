@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Persistence;
 using Phobos.Framework.Rules;
+using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -64,6 +65,8 @@ public sealed class JointRound : IExposable
     public JointCase? carried;
     /// <summary>What they add to this round besides, because the colony did something for them (Radio 0.171.0).</summary>
     public float bonus;
+    /// <summary>The bench work behind it (Radio 0.582.0, RW8): the skill of those who did it, their bench and the points they made in an hour, each averaged over its points; 0 for work done before then.</summary>
+    public float skill, bench, pace;
 
     /// <summary>No papers at all, only what a town had asked for, going by itself (Radio 0.171.0).</summary>
     public bool Own => project == null && !last && work <= 0f;
@@ -82,6 +85,9 @@ public sealed class JointRound : IExposable
         if (Scribe.mode == LoadSaveMode.Saving && carried is { Destroyed: true } or { Discarded: true }) carried = null;
         Scribe_Values.Look(ref way, "PhobosJointWay");
         Scribe_Values.Look(ref bonus, "PhobosJointRoundBonus");
+        Scribe_Values.Look(ref skill, "PhobosJointRoundSkill");
+        Scribe_Values.Look(ref bench, "PhobosJointRoundBench");
+        Scribe_Values.Look(ref pace, "PhobosJointRoundPace");
         Scribe_Values.Look(ref sentAt, "PhobosJointSentAt");
         Scribe_Values.Look(ref visitor, "PhobosJointVisitor", "");
         Scribe_Values.Look(ref hours, "PhobosJointHours");
@@ -142,6 +148,8 @@ public sealed class JointPartner : IExposable
     /// <summary>Bench work gathered and not yet sent, which outlives a project, and who did it.</summary>
     public float work;
     public Dictionary<string, float> by = new();
+    /// <summary>The skill, the bench and the points an hour behind that work, averaged over its points (Radio 0.582.0, RW8): whose figures are right comes from them. 0 before then.</summary>
+    public float skill, bench, pace;
     /// <summary>Points of theirs that did not fit in the last project, for the next.</summary>
     public float held;
     /// <summary>What they have asked for and the colony still owes them, or null; what is met and goes with the next papers; and the kind asked for last (Radio 0.165.0).</summary>
@@ -200,6 +208,9 @@ public sealed class JointPartner : IExposable
         Scribe_Values.Look(ref sendsItself, "PhobosJointSendsItself", true);
         Scribe_Deep.Look(ref round, "PhobosJointRound");
         Scribe_Values.Look(ref work, "PhobosJointWork");
+        Scribe_Values.Look(ref skill, "PhobosJointWorkSkill");
+        Scribe_Values.Look(ref bench, "PhobosJointWorkBench");
+        Scribe_Values.Look(ref pace, "PhobosJointWorkPace");
         Scribe_Collections.Look(ref by, "PhobosJointBy", LookMode.Value, LookMode.Value);
         Scribe_Values.Look(ref held, "PhobosJointHeld");
         Scribe_Deep.Look(ref ask, "PhobosJointAsk");
@@ -469,7 +480,7 @@ public static class JointResearch
     /// </summary>
     static void Count()
     {
-        var done = new List<(string Name, float Points)>();
+        var done = new List<(Pawn Who, float Points)>();
         var now = new Dictionary<string, float>();
         float all = 0f, kept = 0f;
         foreach (Pawn pawn in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_Colonists)
@@ -478,7 +489,7 @@ public static class JointResearch
             kept += record;
             now[pawn.ThingID] = record;
             if (!records.TryGetValue(pawn.ThingID, out float before) || record <= before) continue;
-            done.Add((pawn.LabelShort, record - before));
+            done.Add((pawn, record - before));
             all += record - before;
         }
         records = now;
@@ -495,8 +506,34 @@ public static class JointResearch
             partner.Heard();
             if (all <= 0f) continue;
             left -= work;
-            foreach ((string name, float points) in done) partner.by[name] = partner.by.GetValueOrDefault(name) + work * points / all;
+            float before = partner.work - work;
+            foreach ((Pawn pawn, float points) in done)
+            {
+                float part = work * points / all;
+                partner.by[pawn.LabelShort] = partner.by.GetValueOrDefault(pawn.LabelShort) + part;
+                if (BenchOf(pawn) is { } at) Behind(partner, before, pawn.skills?.GetSkill(SkillDefOf.Intellectual).Level ?? 0, at.GetStatValue(StatDefOf.ResearchSpeedFactor), PointsPerTick(pawn, at, project) * GenDate.TicksPerHour, part);
+                before += part;
+            }
         }
+    }
+
+    /// <summary>Counts how good some bench work was into what is known of the work gathered (Radio 0.582.0, RW8).</summary>
+    static void Behind(JointPartner partner, float work, float skill, float bench, float pace, float more)
+    {
+        partner.skill = (float)FiguresRule.Mean(partner.skill, work, skill, more);
+        partner.bench = (float)FiguresRule.Mean(partner.bench, work, bench, more);
+        partner.pace = (float)FiguresRule.Mean(partner.pace, work, pace, more);
+    }
+
+    /// <summary>The bench somebody does research at now, else the quickest one where they are; null with none.</summary>
+    static Building_ResearchBench? BenchOf(Pawn pawn)
+    {
+        if (pawn.CurJobDef == JobDefOf.Research && pawn.CurJob.targetA.Thing is Building_ResearchBench at) return at;
+        Building_ResearchBench? best = null;
+        if (pawn.MapHeld is not { } map) return null;
+        foreach (Thing thing in map.listerThings.ThingsInGroup(ThingRequestGroup.ResearchBench))
+            if (thing is Building_ResearchBench bench && (best == null || bench.GetStatValue(StatDefOf.ResearchSpeedFactor) > best.GetStatValue(StatDefOf.ResearchSpeedFactor))) best = bench;
+        return best;
     }
 
     // ---- Every game hour ----
@@ -678,7 +715,8 @@ public static class JointResearch
         // Papers sent are an answer too: figures nobody has run again are let stand.
         if (partner.ask is { offered: true } && JointInitiative.IsCheck(partner.ask)) JointInitiative.Decline(partner);
         float work = NextWork(partner, way);
-        var round = new JointRound { way = way, bonus = partner.bonus, sentAt = Find.TickManager.TicksAbs, work = work, project = project, colonist = MostBy(partner), extra = JointFields.ExtraFor(partner.town, project) };
+        var round = new JointRound { way = way, bonus = partner.bonus, sentAt = Find.TickManager.TicksAbs, work = work, project = project, colonist = MostBy(partner), extra = JointFields.ExtraFor(partner.town, project),
+            skill = partner.skill, bench = partner.bench, pace = partner.pace };
         switch (way)
         {
             case JointWay.Voice:
@@ -788,6 +826,7 @@ public static class JointResearch
     {
         partner.round = null;
         round.DropCase();
+        if (round.pace > 0f) Behind(partner, partner.work, round.skill, round.bench, round.pace, round.work);
         partner.work += round.work;
         partner.met ??= round.brought;
         partner.bonus = Math.Max(partner.bonus, round.bonus);

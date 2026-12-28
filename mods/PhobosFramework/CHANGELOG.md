@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.970.0] - 2026-12-29 - Draft
+
+What other factions know of the strategic submarine (docs/development/strategic-submarine-world.md): slice sub-wm-s1, rows WM1 to WM7, on the owner's go of 16 Dec 2026. The list in her window is D'thorga
+Submarines 0.37.0's, and the satellites' half is D'thorga Signals and Society 0.581.0's. Knowing of her changes nothing else yet: the slices after this one read it. Nothing here aims, sizes, adds or cancels a
+raid. The figures and texts are agent-authored, with eight more rule tests. No setting is added, removed or given a new default.
+
+### Added
+
+- **Other factions learn that you have a submarine or a strike silo, and do not forget it.** They learn of her by hearing or seeing her at sea, from her radar, and from raiders who got away from a place where she lay.
+- **Knowing that she exists is not knowing where she is.** A faction that found her at sea knows her place for about six hours, and then loses it. At her berth, everyone who knows of her knows where to find her.
+
+### For modders
+
+- KnownArms answers what a faction knows of a thing that launches missiles: Knows, KnowsWhere, Found, WordOf and Told. Learn and Locate teach it. Any faction's vessel or launch bay counts, by what its bays can take.
+- PhobosWayOfLearningDef gains tellsOf (a fact of this way says the thing exists) and tellsWhere (it says where, for as long as it lasts). Four new ways: known to exist, found by its sonar, seen at sea, pictured by its satellite.
+- HullWindowSections.Add puts a section of words in a hull's window. IPhobosLaunchHull gains HiddenFromAbove, which is false unless a hull says so.
+- Three entries in the debug menu, under Missile boats: what each side knows of the selected one, every side learns of it, and every side pictures this map.
+
+### Save compatibility
+
+- Safe to update mid-game. What factions learned while she was being built is still known. A boat finished before this version is known to nobody else until someone finds her.
+- What is known of her is kept with the save's other knowledge. An older version leaves it unread.
+
 ## [0.969.0] - 2026-12-29 - Draft
 
 The last part of the aeroplane flight the owner asked for on 29 Dec 2026 (docs/development/aeroplane-flight.md): slice pf-s3, row PF11, on the owner's answer "Both". The rules are our

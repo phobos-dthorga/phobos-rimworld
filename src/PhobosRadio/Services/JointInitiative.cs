@@ -4,6 +4,7 @@ using System.Linq;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
+using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -104,10 +105,12 @@ public static class JointInitiative
     }
 
     /// <summary>One town writes now, if any could. A town busy with the colony, or one that would not work with it, does not.</summary>
-    internal static bool WriteNow()
+    internal static bool WriteNow(bool always = false)
     {
         foreach (Map home in Find.Maps.Where(static map => map.IsPlayerHome).InRandomOrder())
         {
+            // Nobody asked them to (Radio 0.582.0, RW28): with no room they are looked at again tomorrow.
+            if (!always && !MailBudget.Room(home.Parent)) continue;
             // Nobody asks a place that does no research.
             if (JointResearch.BestPerHour(home, null) <= 0f) continue;
             var towns = JointJourneys.Towns(home).Where(town => Idle(town) && JointResearch.TownRefusal(home, town) == null)
@@ -142,6 +145,7 @@ public static class JointInitiative
         string gives = "PhobosRadioJoint_FirstGives".Translate(researcher, Figures.nextShare.ToString("P0").Named("MORE"), RadioRulesDef.Current.jointFavourGoodwill.Named("GOODWILL")).Resolve();
         RadioMail.Research(partner, home, MailGrade.Priority, "PhobosRadioJoint_FirstLabel".Translate(researcher).Resolve(), written, facts + " " + JointAsks.AsksText(partner) + "\n\n" + gives
             + RadioFavours.LetterNote(partner.faction!, RadioRulesDef.Current.jointFavourGoodwill), null, way, Find.TickManager.TicksAbs, offer: true);
+        MailBudget.Wrote(home.Parent);
         RadioLog.Add(RadioLogKind.Diplomacy, facts);
         string variant = way == JointWay.Mail ? "mail" : "road";
         if (Seen.Wants("radio.joint-first", null, variant)) Seen.Note("radio.joint-first", null, partner.researcher + ", " + partner.townName + ": " + (partner.ask.def?.label ?? "?"), variant);
@@ -186,18 +190,52 @@ public static class JointInitiative
         if (!JointWorkRule.Disagrees(partner.rounds, last, JointResearch.Room(partner) - round.worth - partner.held, roll, Figures)) return null;
         partner.doubted = true;
         if (Seen.Wants("radio.joint-doubt")) Seen.Note("radio.joint-doubt", null, partner.researcher + ", " + partner.townName);
-        return Offer(new JointAsk { def = JointResearchDefOf.PhobosRadio_AskCheck, points = points, need = points });
+        var ask = new JointAsk { def = JointResearchDefOf.PhobosRadio_AskCheck, points = points, need = points };
+        Settle(partner, ask, round.project ?? partner.project, round.work, round.skill, round.bench, round.pace);
+        return Offer(ask);
     }
 
-    /// <summary>The work has been run again: one of the two was wrong, and both know more. In words, for the player.</summary>
+    /// <summary>
+    /// Whose figures are right (Radio 0.582.0, RW8): the bench work behind the round against what the town's researcher put into it. No coin: the hours, the hands and the bench on each side
+    /// (<see cref="FiguresRule"/>). For work from before that was counted, the colony's best researcher at its best bench stands for it.
+    /// </summary>
+    static void Settle(JointPartner partner, JointAsk ask, ResearchProjectDef? project, float work, float skill, float bench, float pace)
+    {
+        if (pace <= 0f && partner.HomeMap is { } home)
+        {
+            pace = JointResearch.BestPerHour(home, project);
+            skill = home.mapPawns.FreeColonistsSpawned.Where(static pawn => !pawn.WorkTypeIsDisabled(WorkTypeDefOf.Research)).Select(static pawn => pawn.skills?.GetSkill(SkillDefOf.Intellectual).Level ?? 0).DefaultIfEmpty(0).Max();
+            bench = home.listerThings.ThingsInGroup(ThingRequestGroup.ResearchBench).Select(static thing => thing.GetStatValue(StatDefOf.ResearchSpeedFactor)).DefaultIfEmpty(1f).Max();
+        }
+        int tech = (int)(partner.faction?.def.techLevel ?? TechLevel.Industrial);
+        var ours = new BenchCare(skill, bench, FiguresRule.Hours(work, pace));
+        var theirs = new BenchCare(
+            FiguresRule.TownSkill(tech, partner.faction is { } faction ? FactionDoctors.LevelOf(faction) : 0, partner.town is { } town ? TownPost.SizeLevels(town) : 0, JointFields.GoodAt(partner.town, project)),
+            FiguresRule.TownBench(tech), JointWorkRule.PartnerHours(work, project?.Cost ?? 0f, Figures));
+        (ask.oursSkill, ask.oursBench, ask.oursHours) = (skill, bench, (float)ours.Hours);
+        (ask.theirsSkill, ask.theirsBench, ask.theirsHours) = ((float)theirs.Skill, (float)theirs.Bench, (float)theirs.Hours);
+        ask.ours = FiguresRule.OursRight(ours, theirs);
+    }
+
+    /// <summary>The work has been run again: one of the two was wrong, and both know more. In words, for the player, with what stood behind each.</summary>
     internal static string Checked(JointPartner partner, JointAsk ask)
     {
-        ask.ours = Rand.Bool;
+        if (ask.theirsHours <= 0f) Settle(partner, ask, partner.lastAbout ?? partner.project, ask.points / Mathf.Max(0.01f, Figures.askPart * Figures.share), 0f, 0f, 0f);
         partner.bonus = Mathf.Max(partner.bonus, Figures.nextShare);
         string variant = ask.ours ? "ours" : "theirs";
-        if (Seen.Wants("radio.joint-checked", null, variant)) Seen.Note("radio.joint-checked", null, partner.townName, variant);
-        return (ask.ours ? "PhobosRadioJoint_CheckedOurs" : "PhobosRadioJoint_CheckedTheirs").Translate(partner.researcher.Named("RESEARCHER"), Figures.nextShare.ToString("P0").Named("MORE")).Resolve();
+        if (Seen.Wants("radio.joint-checked", null, variant))
+            Seen.Note("radio.joint-checked", null, partner.townName, variant, new[]
+            {
+                new KeyValuePair<string, double>("ours", FiguresRule.Sureness(new BenchCare(ask.oursSkill, ask.oursBench, ask.oursHours))),
+                new KeyValuePair<string, double>("theirs", FiguresRule.Sureness(new BenchCare(ask.theirsSkill, ask.theirsBench, ask.theirsHours))),
+            });
+        NamedArgument researcher = partner.researcher.Named("RESEARCHER");
+        return (ask.ours ? "PhobosRadioJoint_CheckedOurs" : "PhobosRadioJoint_CheckedTheirs").Translate(researcher, Figures.nextShare.ToString("P0").Named("MORE")).Resolve()
+            + "\n\n" + "PhobosRadioJoint_CheckedWhy".Translate(Behind(ask.oursHours, ask.oursSkill, ask.oursBench).Named("OURS"), researcher, Behind(ask.theirsHours, ask.theirsSkill, ask.theirsBench).Named("THEIRS")).Resolve();
     }
+
+    static string Behind(float hours, float skill, float bench) => "PhobosRadioJoint_CheckedWork".Translate(Mathf.Max(GenDate.TicksPerHour, (int)(hours * GenDate.TicksPerHour)).ToStringTicksToPeriod().Named("TIME"),
+        Mathf.RoundToInt(skill).Named("SKILL"), bench.ToString("P0").Named("BENCH")).Resolve();
 
     // ---- They give up waiting (DL73) ----
 

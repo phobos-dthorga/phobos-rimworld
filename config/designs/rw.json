@@ -26,19 +26,22 @@
     "src/PhobosRadio/Physics/WorldPostRule.cs",
     "src/PhobosRadio/Physics/PenPalRule.cs",
     "src/PhobosRadio/Services/JointInitiative.cs",
-    "mods/PhobosRadioFramework/Common/Defs/Radio/SetupPages.xml",
+    "mods/PhobosRadioFramework/Common/Defs/Radio/SetupQuestions.xml",
     "config/test-evidence.json",
     "config/code-guards.json",
     "src/PhobosRadio/AGENTS.md",
     "record: docs/development/radio-mail.md",
     "record: docs/development/radio-care-mail.md",
     "record: docs/development/radio-data-links.md"
-   ]
+   ],
+   "tests": ["1154", "1501", "1502", "1503", "3344"],
+   "built": [{"mod": "PhobosRadioFramework", "version": "0.582.0"}]
   },
   {
    "id": "rw-s2",
    "name": "Open the kinds: paper kinds, payback kinds, the ways of a round and the mail ways' routing become Defs with workers; a save conversion for papers; no new behaviour",
    "state": "firm",
+   "go": {"date": "2026-12-29", "words": "I want you to go through, rw-s1, towards, rw-s6, sequentially (in the session)"},
    "rows": [
     "RW24",
     "RW37"
@@ -55,7 +58,8 @@
   {
    "id": "rw-s3",
    "name": "Papers that keep their promises: real figures where the game holds them, a reprint from the other place, the last copy, the open question answered, true acknowledgements",
-   "state": "sketch",
+   "state": "firm",
+   "go": {"date": "2026-12-29", "words": "I want you to go through, rw-s1, towards, rw-s6, sequentially (in the session)"},
    "after": [
     "rw-s2",
     "sv-s2"
@@ -73,7 +77,8 @@
   {
    "id": "rw-s4",
    "name": "Long affairs: a letter's affair may wait for a fact of the world; traceable after; a cap; the report and 'come due now'; three of them (the sealed envelope, the swindle, the pen friend who rises)",
-   "state": "sketch",
+   "state": "firm",
+   "go": {"date": "2026-12-29", "words": "I want you to go through, rw-s1, towards, rw-s6, sequentially (in the session)"},
    "after": [
     "rw-s1",
     "sv-s2"
@@ -96,7 +101,8 @@
   {
    "id": "rw-s5",
    "name": "The board, in two places: a tab of the Mail and data window, with notices worked out from the world while it is open, each as old as what its poster knows; and a pick of it printed in each issue of the colony's gazette; everyday news made true",
-   "state": "sketch",
+   "state": "firm",
+   "go": {"date": "2026-12-29", "words": "I want you to go through, rw-s1, towards, rw-s6, sequentially (in the session)"},
    "after": [
     "rw-s1"
    ],
@@ -112,7 +118,8 @@
   {
    "id": "rw-s6",
    "name": "Payback from a town's real state: a result that is a thing, given and never bought; honours and a name on the world; what a town learnt showing in its trade; the two limits on all payback",
-   "state": "sketch",
+   "state": "firm",
+   "go": {"date": "2026-12-29", "words": "I want you to go through, rw-s1, towards, rw-s6, sequentially (in the session)"},
    "after": [
     "rw-s2"
    ],

@@ -44,7 +44,7 @@ public static class SeaFindingHosts
             {
                 CompPhobosSubmersible? boat = Submersibles.CompOf(vehicle);
                 double level = boat?.SourceLevelNow ?? SeaFinding.SurfaceVesselDb + SeaFinding.Figures.speedLawDb * System.Math.Log10(caravan.pather.MovingNow ? 1 : SeaFinding.Figures.creepShare);
-                yield return new SeaVessel(caravan.Tile, boat?.DepthNow ?? 0, level, vehicle.Faction, Known.Of(vehicle), caravan, vehicle.LabelShort);
+                yield return new SeaVessel(caravan.Tile, boat?.DepthNow ?? 0, level, vehicle.Faction, Known.Of(vehicle), caravan, vehicle.LabelShort, vehicle);
             }
         }
     }

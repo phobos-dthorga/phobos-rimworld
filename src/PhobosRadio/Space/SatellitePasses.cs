@@ -1,6 +1,7 @@
 using System.Linq;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
+using Phobos.Radio.Services;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -59,9 +60,11 @@ public static class SatellitePasses
             long last = MailFactsRule.Long(tie.data, FactLastAsked);
             if (last != 0 && Now - last < (long)AgainDays * GenDate.TicksPerDay) continue;
             if (MailOrders.Orders.FirstOrDefault(order => order.town == town)?.home is not { HasMap: true, Destroyed: false } home) continue;
+            // Asked again tomorrow (Radio 0.582.0, RW28).
+            if (!MailBudget.Room(home)) continue;
             var letter = new PhobosMessage(RadioMailDefOf.PhobosRadio_Letter, MailGrade.Routine, "PhobosRadioPass_Subject".Translate(town.LabelCap.Named("TOWN")).Resolve(),
                 "PhobosRadioPass_Words".Translate(home.LabelCap.Named("HOME"), PassSilver.Named("SILVER"), WaitDays.Named("DAYS")).Resolve()) { signed = town.LabelCap }.From(town).To(home);
-            PhobosMail.Deliver(letter);
+            MailBudget.Deliver(letter);
             tie.data = MailFactsRule.SetLong(tie.data, FactAsked, Now);
             tie.data = MailFactsRule.SetLong(tie.data, FactLastAsked, Now);
             tie.data = MailFactsRule.SetLong(tie.data, FactLetter, letter.id);

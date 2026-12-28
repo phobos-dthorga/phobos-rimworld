@@ -45,6 +45,8 @@ public static class Prisoners
                 if (!home.IsPlayerHome) continue;
                 List<Pawn> theirs = Held(home, faction).ToList();
                 if (theirs.Count == 0) continue;
+                // They have days to write in, so they wait for room as anybody does (Radio 0.582.0, RW28).
+                if (!MailBudget.Room(home.Parent)) break;
                 Write(home, loss, theirs);
                 break;
             }
@@ -79,7 +81,7 @@ public static class Prisoners
         if (ours != null) words += "\n\n" + "PhobosRadioPrisoners_WordsOurs".Translate(ours.LabelShort.Named("OURS"), town.LabelCap.Named("TOWN")).Resolve();
         var letter = new PhobosMessage(PrisonersDefOf.PhobosRadio_PrisonerAsk, MailGrade.Priority, "PhobosRadioPrisoners_Subject".Translate(town.LabelCap.Named("TOWN")).Resolve(), words)
             { signed = town.LabelCap, data = data }.From(town).To(home.Parent);
-        PhobosMail.Deliver(letter);
+        MailBudget.Deliver(letter);
         if (Seen.Wants("radio.prisoners", null, "asked"))
             Seen.Note("radio.prisoners", null, town.LabelCap + ": " + names, "asked", new[] { new KeyValuePair<string, double>("prisoners", theirs.Count), new KeyValuePair<string, double>("silver", silver) });
     }

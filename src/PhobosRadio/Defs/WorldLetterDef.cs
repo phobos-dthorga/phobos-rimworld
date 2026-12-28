@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
+using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
 using Verse;
@@ -10,6 +12,19 @@ namespace Phobos.Radio;
 
 /// <summary>Who writes a letter of the world's: a town, somebody the colony has met, or a stranger.</summary>
 public enum WorldWriter { Town, Met, Stranger }
+
+/// <summary>A kind of town, by what is so of it now (Radio 0.582.0, RW35): every condition given must hold (<see cref="Physics.StrangerRule"/>).</summary>
+public class TownTrait
+{
+    public TownSize leastSize = TownSize.Village, mostSize = TownSize.City;
+    public TownTimes times = TownTimes.Any;
+    /// <summary>How near the home written to it must lie, in world tiles; nought for any distance.</summary>
+    public float withinTiles;
+    /// <summary>The least Medical skill of the best doctor there; nought for no matter.</summary>
+    public int doctor;
+
+    public bool Of(TownFacts town) => StrangerRule.Is(town, (int)leastSize, (int)mostSize, times, withinTiles, doctor);
+}
 
 /// <summary>
 /// A letter the world writes to the colony of its own accord (Radio 0.196.0; docs/development/radio-mail.md, slice 5). Its words are a rule pack of its own; what it means, and
@@ -38,7 +53,13 @@ public class WorldLetterDef : Def
     public int goodwill;
     /// <summary>The silver it asks for.</summary>
     public IntRange silver;
-    /// <summary>How often it is all true; it reads the same either way.</summary>
+    /// <summary>
+    /// The kinds of town where what it says is so (Radio 0.582.0, RW35): it is true when it was handed in at one of them, and nowhere else, so the postmark tells. It reads the same either way.
+    /// </summary>
+    public List<TownTrait> trueFrom = new();
+    /// <summary>
+    /// How often it is all true, for a letter that names no kinds of town in <see cref="trueFrom"/>: then nothing in the game says whether its writer is honest, and only a chance can. None of ours uses it.
+    /// </summary>
     public float trueChance = 1f;
     /// <summary>For one that turns out true: how many times over the silver comes back.</summary>
     public float returns = 5f;
@@ -64,5 +85,8 @@ public class WorldLetterDef : Def
         if (words == null) yield return "it has no words";
         if (kind == null) yield return "it has no kind of message";
         if (trueChance is < 0f or > 1f) yield return "trueChance is a share from 0 to 1";
+        if (trueFrom.Count > 0 && trueChance < 1f) yield return "trueChance is not read beside trueFrom: leave one of the two out";
+        foreach (TownTrait trait in trueFrom)
+            if (trait.leastSize > trait.mostSize) yield return "a kind of town in trueFrom has a leastSize above its mostSize, so no town is ever one";
     }
 }

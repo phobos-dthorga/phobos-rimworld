@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework;
 using Phobos.Framework.Mail;
+using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
@@ -31,7 +32,6 @@ public static class WorldPost
     static Dictionary<string, long> wrote = new();
     static Dictionary<int, string> leaders = new();
     static int nextId = 1, raids = -1;
-    static long anyAt;
     /// <summary>Who was to write when a day of HF was still being worked out: asked again at the next hour.</summary>
     static WorldWriter? again;
     static bool thinking;
@@ -47,7 +47,8 @@ public static class WorldPost
         said = new Dictionary<int, int>();
         wrote = new Dictionary<string, long>();
         leaders = new Dictionary<int, string>();
-        (nextId, raids, anyAt, again) = (1, -1, 0, null);
+        (nextId, raids, again) = (1, -1, null);
+        MailBudget.Clear();
         PeopleMet.Clear();
         LastLetters.Clear();
     }
@@ -62,7 +63,8 @@ public static class WorldPost
         Scribe_Collections.Look(ref leaders, "PhobosRadioWorldLeaders", LookMode.Value, LookMode.Value);
         Scribe_Values.Look(ref nextId, "PhobosRadioWorldNextId", 1);
         Scribe_Values.Look(ref raids, "PhobosRadioWorldRaids", -1);
-        Scribe_Values.Look(ref anyAt, "PhobosRadioWorldAnyAt");
+        // Radio 0.582.0 (RW28): one budget for every home's unasked mail, where a day between two of the world's letters was kept here before.
+        MailBudget.ExposeData();
         PeopleMet.ExposeData();
         LastLetters.ExposeData();
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
@@ -91,7 +93,10 @@ public static class WorldPost
         bool stranger = RadioMod.Settings.strangersWrite && Rand.Chance((float)WorldPostRule.HourlyChance(Rules.worldStrangerDays));
         WorldWriter? from = again ?? (town ? WorldWriter.Town : stranger ? WorldWriter.Stranger : null);
         again = null;
-        if (from is { } writer && Now - anyAt >= GenDate.TicksPerDay) Draw(writer, home);
+        if (from is not { } writer) return;
+        // Whoever would write while the box has had its share waits until there is room (RW28).
+        if (MailBudget.Room(home.Parent)) Draw(writer, home);
+        else again = writer;
     }
 
     /// <summary>A home whose station can take mail in; null with none, and then nobody writes.</summary>
@@ -186,7 +191,7 @@ public static class WorldPost
             WorldOccasion occasion = occasions[i];
             if (Now < occasion.at) continue;
             Map? home = occasion.home is { HasMap: true } there && SatelliteMail.HasStation(there.Map) ? there.Map : Home();
-            bool written = home != null && Write(occasion.def!, home, occasion.faction, occasion.word);
+            bool written = home != null && MailBudget.Room(home.Parent) && Write(occasion.def!, home, occasion.faction, occasion.word);
             if (written || Now - occasion.at > OccasionDays * GenDate.TicksPerDay) occasions.RemoveAt(i);
         }
     }
@@ -212,7 +217,8 @@ public static class WorldPost
 
     /// <summary>
     /// Somebody writes this to a home now, from a town that can send it: of <paramref name="faction"/>, or of any. False where nobody can, or has reason to. <paramref name="word"/> is what its
-    /// worker finds in <see cref="WorldAffair.say"/> under "word". Open to other mods since Radio 0.227.0; <see cref="Happened"/> is kinder, as it waits a day and tries again.
+    /// worker finds in <see cref="WorldAffair.say"/> under "word". Open to other mods since Radio 0.227.0; <see cref="Happened"/> is kinder, as it waits a day and tries again. It takes the home's share
+    /// of unasked mail whether there is room or not (Radio 0.582.0): for a letter that can wait, ask <see cref="MailBudget.Room"/> first, as <see cref="Happened"/> does.
     /// </summary>
     public static bool Write(WorldLetterDef def, Map home, Faction? faction = null, string word = "") => WriteOf(def, home, faction, word, null, null);
 
@@ -227,7 +233,7 @@ public static class WorldPost
             if (Unwanted(affair) || !OthersCode.Ask(def, () => Send(affair, "r_subject", "r_letter"), false)) return false;
             affairs.Add(affair);
             wrote[def.defName] = Now;
-            anyAt = Now;
+            MailBudget.Wrote(home.Parent);
             return true;
         }
         return false;
@@ -237,7 +243,7 @@ public static class WorldPost
     {
         var affair = new WorldAffair
         {
-            id = nextId++, def = def, home = home.Parent, town = town, townName = town.LabelCap, honest = Rand.Chance(def.trueChance), silver = def.silver.max > 0 ? WorldPostRule.Round(def.silver.RandomInRange) : 0,
+            id = nextId++, def = def, home = home.Parent, town = town, townName = town.LabelCap, honest = Honest(def, town, home), silver = def.silver.max > 0 ? WorldPostRule.Round(def.silver.RandomInRange) : 0,
             topic = met?.how ?? (def.topics.Count > 0 ? def.topics.RandomElement() : ""), pawn = met?.pawn, dear = met?.helper, sender = PhobosMail.KeyOf(town),
         };
         affair.writer = def.from == WorldWriter.Stranger ? NameFor(town.Faction) : met?.pawn?.LabelShortCap ?? JointResearchers.Of(town).Name;
@@ -252,6 +258,29 @@ public static class WorldPost
         }
         return affair;
     }
+
+    /// <summary>
+    /// Whether what a letter says is so (Radio 0.582.0, RW35): by the town it is handed in at, where it says which kinds of town have what it promises. One that names none has nothing in the game to go
+    /// by, which is the one reason a chance is still drawn for it.
+    /// </summary>
+    static bool Honest(WorldLetterDef def, Settlement town, Map home)
+    {
+        if (def.trueFrom.Count == 0) return def.trueChance >= 1f || Rand.Chance(def.trueChance);
+        TownFacts facts = FactsOf(town, home.Tile);
+        return def.trueFrom.Any(trait => trait.Of(facts));
+    }
+
+    /// <summary>What is so of a town now, for a letter handed in there.</summary>
+    public static TownFacts FactsOf(Settlement town, PlanetTile home)
+    {
+        EconomyVerdict verdict = LivingEconomy.Of(town)?.run.Verdict ?? EconomyVerdict.Normal;
+        bool hard = verdict == EconomyVerdict.Recession || LivingEconomy.Besieged(town) || TownLosses.Felt(town) > 0.0;
+        return new TownFacts((int)(TownKinds.Of(town)?.Size ?? TownSize.Village), verdict == EconomyVerdict.Boom, hard, SpacePath.Apart(home, town.Tile), MailedAdvice.DoctorOf(town));
+    }
+
+    /// <summary>What the postmark could have told, once it is known that nothing in a letter was so: the town, and what kind of town it is.</summary>
+    internal static string Postmark(WorldAffair affair) => affair.def?.trueFrom.Count > 0 && affair.town is { } town && TownKinds.Of(town) is { } kind
+        ? " " + "PhobosRadioWorldPost_Postmark".Translate(town.LabelCap.Named("TOWN"), kind.Def.label.Named("KIND")).Resolve() : "";
 
     /// <summary>The same for all that one person writes, whether they lived here once or not.</summary>
     public static string KeyOf(Pawn pawn) => "PhobosPerson_" + pawn.thingIDNumber;
@@ -347,12 +376,18 @@ public static class WorldPost
 
     /// <summary>
     /// They write about the same again; an hour later if nothing takes it now, and not at all after many days of that. Whether it is written. <paramref name="subject"/> and <paramref name="letter"/>
-    /// are the parts of its words it begins with, such as r_endsubject and r_end. The letter before it can be answered no more.
+    /// are the parts of its words it begins with, such as r_endsubject and r_end. The letter before it can be answered no more. Where nobody here did anything about the last, this one is unasked too,
+    /// and waits for room (Radio 0.582.0, RW28).
     /// </summary>
     public static bool WriteAgain(WorldAffair affair, string subject, string letter)
     {
         if (Unwanted(affair) || affair.town is not { Destroyed: false } || Now - affair.wroteAt > 2 * LostDays * GenDate.TicksPerDay) return false;
-        if (Send(affair, subject, letter)) return true;
+        bool unasked = affair.answer.Length == 0 && affair.paid == 0 && affair.outcome is "" or "gone" or "missed";
+        if ((!unasked || MailBudget.Room(affair.home)) && Send(affair, subject, letter))
+        {
+            if (unasked) MailBudget.Wrote(affair.home);
+            return true;
+        }
         affair.dueAt = Now + GenDate.TicksPerHour;
         return false;
     }

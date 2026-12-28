@@ -198,6 +198,8 @@ satellites** (after communications satellites), make one at the fabrication benc
   hidden. **A raid from that faction within five days goes for those first**, and its letter says so.
 - **It pictures a [great hull in an open dry dock](strategic-submarine.md#who-learns-that-you-are-building-her) too**, and its faction then knows what
   you are building. If they are hostile, **their next raid within five days goes for her before anything else**, for up to three hours.
+- **It pictures strike silos, and a finished submarine at her berth.** Its faction then
+  [knows you have them](strategic-submarine.md#who-knows-of-her), and does not forget.
 - **To hide from a pass**: roof them over, or smoke them; nothing is pictured at night. Launch control's timeline gives each pass's time.
 - **The satellite dazzler** (research: Satellite dazzler) blinds a hostile satellite you know of as it passes over its home, so it takes no
   picture. It needs power and the open sky: 150 W waiting, 6 kW during a pass.

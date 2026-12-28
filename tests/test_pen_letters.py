@@ -116,11 +116,23 @@ class PenPalDefs(unittest.TestCase):
         self.assertEqual(len(tales), len(set(tales)))
 
     def test_the_settings_words_give_the_defs_own_figures(self):
-        english = (KEYED / 'PhobosRadio_PenPals.xml').read_text(encoding='utf-8')
+        english = ET.parse(KEYED / 'PhobosRadio_PenPals.xml').getroot()
         each, all_ = int(KIND.findtext('mostEach')), int(KIND.findtext('mostInAll'))
-        self.assertIn(f'<PhobosRadio_MailBusyNormalDesc>{each} friends for each person, {each + 1} for a sociable one, {all_} in all.<', english)
-        self.assertIn(f'{each * 2} friends for each person, {(each + 1) * 2} for a sociable one, {all_ * 2} in all.<', english)
-        self.assertIn(f'{all_ // 2} in all.<', english)
+        normal = english.findtext('PhobosRadio_MailBusyNormalDesc')
+        self.assertIn(f'{each} friends by letter for each person, {each + 1} for a sociable one, {all_} in all.', normal)
+        lively = english.findtext('PhobosRadio_MailBusyLivelyDesc')
+        self.assertIn(f'{each * 2} friends by letter for each person, {(each + 1) * 2} for a sociable one, {all_ * 2} in all.', lively)
+        quiet = english.findtext('PhobosRadio_MailBusyQuietDesc')
+        self.assertIn(f'{all_ // 2} in all.', quiet)
+
+    def test_the_settings_words_give_the_budgets_own_figures(self):
+        """One letter nobody asked for a day on Normal, a figure of MailBudgetRule's; half as often on Quiet, twice as often on Lively (slice rw-s1)."""
+        english = ET.parse(KEYED / 'PhobosRadio_PenPals.xml').getroot()
+        rule = (RULE.parent / 'MailBudgetRule.cs').read_text(encoding='utf-8')
+        self.assertIn('NormalDays = 1.0;', rule)
+        self.assertIn('Days(MailBusy busy) => NormalDays / PenPalRule.Share(busy);', rule)
+        for choice, words in (('Quiet', 'At most a letter every 2 days'), ('Normal', 'At most a letter a day'), ('Lively', 'At most 2 letters a day')):
+            self.assertTrue(english.findtext(f'PhobosRadio_MailBusy{choice}Desc').startswith(words), choice)
 
     def test_everybody_is_asked_about_love_by_our_own_rule_first(self):
         """Nobody under 18, and no counsellor: the one place that says so is asked wherever two become more than friends."""

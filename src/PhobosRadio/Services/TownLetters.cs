@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
+using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -23,8 +24,10 @@ public static class TownLetters
     internal static void Happened(Settlement town, TownEvent happened)
     {
         if (Current.ProgramState != ProgramState.Playing || !Writes(town) || TownPost.Nearest(town) is not { } home) return;
-        string data = MailFactsRule.Set("", FactEvent, new[] { happened.def.defName });
         bool broke = happened.def.breaks != TownBreaks.None;
+        // News asks nothing, so it only takes room to spare, and a call still tells what was not written; news that ends something goes whatever there is (Radio 0.582.0, RW28).
+        if (!MailBudget.Room(home.Parent, broke ? MailTurn.Goes : MailTurn.Spare)) return;
+        string data = MailFactsRule.Set("", FactEvent, new[] { happened.def.defName });
         if (broke) data = MailFactsRule.Set(data, FactBroke, new[] { "1" });
         // It is told now, as a call would tell it.
         happened.told = true;
@@ -34,7 +37,7 @@ public static class TownLetters
         {
             data = data, isSealed = CodeBooks.Between(town, home.Parent),
         };
-        PhobosMail.Deliver(message.From(town).To(home.Parent));
+        MailBudget.Deliver(message.From(town).To(home.Parent));
         RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioTownLetter_Log".Translate(town.Label.Named("TOWN"), words.Named("WHAT")).Resolve());
         string variant = broke ? "broke" : "other";
         if (Seen.Wants("radio.town-letter", null, variant)) Seen.Note("radio.town-letter", null, town.LabelCap + ": " + words, variant);

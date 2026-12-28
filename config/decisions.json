@@ -237,6 +237,30 @@
    "slices": [
     "fg-s4"
    ]
+  },
+  {
+   "id": "wm-visitor-berth",
+   "question": "Should a visitor who walks past her at her berth, once she is finished, tell their people of her?",
+   "context": "While she is being built, a visitor who comes within 30 cells with a clear view, and gets home, tells their people of her. Once she is afloat a visitor who passes her berth tells nobody yet: only satellites, raiders who got away, and whoever finds her at sea do. Factions never forget that she exists once they know, so this decides how long you can keep a finished boat secret.",
+   "options": [
+    {
+     "id": "yes",
+     "label": "Yes, as while she is built",
+     "detail": "The same rule: within 30 cells, with a clear view, and they get home. A roof alone does not help; walls and doors round her berth do. Her window says who told."
+    },
+    {
+     "id": "no",
+     "label": "No, only while she is built",
+     "detail": "As it is now. A finished boat at her berth is learned of from above, from raiders, and at sea."
+    }
+   ],
+   "lean": "yes",
+   "why": "A trader who could see her frame can see the whole boat, and the walls that kept the dock private are already there.",
+   "from": "docs/development/strategic-submarine-world.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "sub-wm-s1"
+   ]
   }
  ]
 }

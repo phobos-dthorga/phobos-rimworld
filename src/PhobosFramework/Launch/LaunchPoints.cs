@@ -65,6 +65,8 @@ public interface IPhobosLaunchHull
     /// <summary>Where it would launch from now; invalid while it is nowhere.</summary>
     PlanetTile LaunchTile { get; }
     IEnumerable<IPhobosLaunchPoint> LaunchPoints { get; }
+    /// <summary>Whether a camera above could not make it out now whatever stands over it (Framework 0.970.0): a boat that is under. Not unless it says so.</summary>
+    bool HiddenFromAbove => false;
 }
 
 /// <summary>A launch point that keeps its own number, given once by <see cref="LaunchPoints"/> and saved by it. Public since Framework 0.958.0, when

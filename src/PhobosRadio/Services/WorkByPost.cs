@@ -34,7 +34,7 @@ public static class WorkByPost
     {
         // The contract quest wants a town whose faction has a leader.
         if (!Pace.Due() || DefDatabase<QuestScriptDef>.GetNamedSilentFail(ContractQuest) is not { } script
-            || FriendlyTowns.InReach(ReachTiles, onSurface: true, static (town, _) => town.Faction.leader != null) is not (var town, var near)) return;
+            || FriendlyTowns.InReach(ReachTiles, onSurface: true, static (town, _) => town.Faction.leader != null) is not (var town, var near) || !Pace.Room(near)) return;
         string discovered = "PhobosRadioWork_Discovered".Translate(town.LabelCap.Named("TOWN")).Resolve();
         if (TownLeads.MakeOf(new[] { script }, near, town, discovered, slate =>
             {
@@ -48,7 +48,7 @@ public static class WorkByPost
             System.Math.Max(0, quest.TicksUntilExpiry).ToStringTicksToPeriod().Named("TIME")).Resolve();
         var letter = new PhobosMessage(WorkByPostDefOf.PhobosRadio_WorkOffer, MailGrade.Priority, quest.name, words) { signed = town.LabelCap, data = data }.From(town).To(near.Parent);
         // Where their letters are thrown away or the box is full, the game tells of the quest as it would any other.
-        if (!PhobosMail.Deliver(letter) && !quest.hidden && quest.root is { sendAvailableLetter: true }) QuestUtility.SendLetterQuestAvailable(quest, discovered);
+        if (!MailBudget.Deliver(letter) && !quest.hidden && quest.root is { sendAvailableLetter: true }) QuestUtility.SendLetterQuestAvailable(quest, discovered);
         if (Seen.Wants("radio.work-by-post", null, "offered")) Seen.Note("radio.work-by-post", null, town.LabelCap + ": " + quest.name, "offered");
     }
 

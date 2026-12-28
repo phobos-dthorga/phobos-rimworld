@@ -84,6 +84,8 @@ Settings (Calling page): **Research together with friendly towns** and **Towns c
 
 From the second round on, a letter may say so. **Run it again** costs the bench work they would have asked anyway, and gives 15% more next round. **Let it stand** costs nothing. Either way the notes count.
 
+**Whose figures were right is never luck.** It is the side with the more and better bench work behind that round: hours, Intellectual, and the bench's research speed. The message says what stood behind each.
+
 ## Towns with no radio
 
 **Tribes and medieval towns need somebody to go there.** Their researcher is an **elder**, who knows as much as their people, and up to **industrial** in their own fields.

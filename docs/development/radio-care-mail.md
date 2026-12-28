@@ -248,7 +248,7 @@ All authored by the agent [A], for the owner to revise.
 | **The lowest goodwill they may spend down to** (built, Radio 0.224.0) | 20, of 0, 20, 40, 60 and never any | 3 | Card 1 |
 | **People make friends by letter** (built, Radio 0.225.0) | On | 4 | Card 5; made from the kind's Def |
 | **People have their frenemies** (built, Radio 0.226.0) | On | 4 | Card 5; made from the kind's Def |
-| **How busy the mail is** (built, Radio 0.225.0) | Normal, of Quiet, Normal, Lively | 4 | Card 6. Quiet is about half the pen pals and letters, Lively about double. **To reach every unasked letter** (the owner's card 1 of 29 Dec 2026, [RW28](research-letters-and-payback.md#the-owners-answers-29-dec-2026)): design only, and the setting is unchanged until that is built |
+| **How busy the mail is** (built, Radio 0.225.0) | Normal, of Quiet, Normal, Lively | 4 | Card 6. Quiet is about half the pen pals and letters, Lively about double. **Since 0.582.0 it also holds every letter nobody asked for** (the owner's card 1 of 29 Dec 2026, [RW28](research-letters-and-payback.md#as-built)): one every 2 days, one a day or two a day at each home |
 | **The most a counsellor sends back** (built, Radio 0.222.0) | A video, of A letter, Their voice, A video | 2 | Card 2: "the best the link carries in time; you can cap it" |
 
 Step 1 added no setting. Each list's order and ticks belong to the colony and are kept in the save.
@@ -687,4 +687,4 @@ No source outside the game and our own code was read for this record. Read on 4 
 - **[G] For therapy**, read on 5 Dec 2026: `JobGiver_Work` as far as how it asks a work giver with no thing of its own, `MentalState.RecoverFromState`, `Thought_Memory.permanent`, and the thoughts on the game's `PawnRelationDef`s.
 - **[C] Our code**: `MailedAdvice`, `SatelliteMail`, `PhobosMail`, `MailboxRule`, `PaperFolder`, `JointPapers`, `RadioFriends`, `RadioPenFriends`, `PeopleMet`, `HfMail`, read where this record names them.
 
-**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): "How busy the mail is" would become the one budget for all mail nobody asked for (RW28); a post day (RW36) would be a choice within it.
+**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026): "How busy the mail is" is the one budget for all mail nobody asked for since 0.582.0 (RW28); a post day (RW36) would be a choice within it.

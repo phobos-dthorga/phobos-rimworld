@@ -60,11 +60,12 @@ Once the caravan stands at the town it has a button to hand them over. A gift by
   <PhobosRadioWorldPost_Joined>{WRITER} has come from {TOWN}, as was written, and has joined you.</PhobosRadioWorldPost_Joined>
 
   <PhobosRadioWorldPost_Pay>Send {SILVER} silver</PhobosRadioWorldPost_Pay>
-  <PhobosRadioWorldPost_PayTip>{SILVER} silver goes at once, from by your trade beacons, and is not coming back unless {WRITER} is honest. Nothing here can tell you whether they are.
+  <PhobosRadioWorldPost_PayTip>{SILVER} silver goes at once, from by your trade beacons, and is not coming back unless {WRITER} is honest. Look at the postmark: would a town like that one have what this letter promises?
 
 To do nothing, do nothing.</PhobosRadioWorldPost_PayTip>
   <PhobosRadioWorldPost_SilverBack>It was true. {SILVER} silver came with this letter, for the {PAID} you had sent.</PhobosRadioWorldPost_SilverBack>
   <PhobosRadioWorldPost_NeverAgain>Nothing more was ever heard of {WRITER}, or of the {SILVER} silver. Everybody who saw the letters has brought it up.</PhobosRadioWorldPost_NeverAgain>
+  <PhobosRadioWorldPost_Postmark>The letter was handed in at {TOWN}, {KIND}, and nobody there had any such thing to offer.</PhobosRadioWorldPost_Postmark>
   <PhobosRadioWorldPost_SaleTrue>There are {GOODS} in the crate, and they are good.</PhobosRadioWorldPost_SaleTrue>
   <PhobosRadioWorldPost_SaleFalse>There are {GOODS} in the crate. It can be used, though not on knees.</PhobosRadioWorldPost_SaleFalse>
   <PhobosRadioWorldPost_MapFalse>There is no such place. The river on this map runs uphill.</PhobosRadioWorldPost_MapFalse>
@@ -76,7 +77,7 @@ To do nothing, do nothing.</PhobosRadioWorldPost_PayTip>
   <PhobosRadioWorldPost_PassOn>Send it on</PhobosRadioWorldPost_PassOn>
   <PhobosRadioWorldPost_PassOnTip>It goes on to {TOWNS}. It amuses people here for some days. Over there it does not: {GOODWILL} goodwill with each of their factions.</PhobosRadioWorldPost_PassOnTip>
 
-  <PhobosRadioWorldPost_ChildNote>They ask for {GOODS}, at {TOWN}, within {TIME}; or for a doctor's letter. Nothing here can tell you whether there is a child.</PhobosRadioWorldPost_ChildNote>
+  <PhobosRadioWorldPost_ChildNote>They ask for {GOODS}, at {TOWN}, within {TIME}; or for a doctor's letter. Look at the postmark: is that a town with no good doctor, or one in trouble?</PhobosRadioWorldPost_ChildNote>
   <PhobosRadioWorldPost_Advice>A doctor writes back</PhobosRadioWorldPost_Advice>
   <PhobosRadioWorldPost_AdviceTip>{DOCTOR} writes down what to do. The chance that this is enough is {CHANCE} (by Medical skill). If it is not, the medicine can still be brought.</PhobosRadioWorldPost_AdviceTip>
   <PhobosRadioWorldPost_NoDoctor>There is nobody at this home who could.</PhobosRadioWorldPost_NoDoctor>

@@ -123,7 +123,7 @@ public class CompPhobosListening : VehicleComp
             {
                 boats++;
                 // Heard is found: the boat's position is known, as when it is seen; a listener makes no sound, so its crew never knows.
-                boat.Spot(FoundBy.Heard);
+                boat.Spot(FoundBy.Heard, Vehicle.Faction);
             }
             if (nearest < 0f || distance < nearest)
             {

@@ -113,7 +113,10 @@ public static class MailedAdvice
 
     /// <summary>The skill of whoever would read it at a town; nought where they have no doctor who would.</summary>
     /// <remarks>Radio 0.273.0 (MA19): a city's doctor is better, a village's worse, by <see cref="TownPost.SizeLevels"/>.</remarks>
-    internal static int LevelAt(Settlement town) => town.Faction is { } faction && FactionDoctors.On && FactionDoctors.Counted(faction, FactionDoctors.LevelOf(faction), SkillDefOf.Medicine) is > 0 and var level
+    internal static int LevelAt(Settlement town) => FactionDoctors.On ? DoctorOf(town) : 0;
+
+    /// <summary>The Medical skill of a town's best doctor, whether towns give advice in this game or not (Radio 0.582.0); nought with none.</summary>
+    internal static int DoctorOf(Settlement town) => town.Faction is { } faction && FactionDoctors.Counted(faction, FactionDoctors.LevelOf(faction), SkillDefOf.Medicine) is > 0 and var level
         ? System.Math.Clamp(level + TownPost.SizeLevels(town), 1, SkillRecord.MaxLevel) : 0;
 
     /// <summary>The best doctor at another home, or null.</summary>

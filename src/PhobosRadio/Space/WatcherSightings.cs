@@ -44,7 +44,7 @@ public class WatcherSighting : IExposable
 /// storyteller sends from that faction within days of the picture goes first for what was seen then, not for what stands there now: whatever
 /// is gone since drops out, and what was hidden was never seen. The raid itself (its size, kind and arrival) stays the storyteller's.</para>
 /// <para>Since Radio 0.567.0 (YD29) it also pictures the colony's great works while they are built (<see cref="NoticedWorks"/>): what its owners then know, by a
-/// way of its own. Since Radio 0.573.0 a hostile faction's next raid goes for such a work first, for a while (card yd-raid-first; <see cref="GreatWorkAim"/>).</para>
+/// way of its own. Since Radio 0.581.0 it pictures boats and silos with missiles too (<see cref="KnownArms"/>). Since Radio 0.573.0 a hostile faction's next raid goes for such a work first, for a while (card yd-raid-first; <see cref="GreatWorkAim"/>).</para>
 /// <para>Cost: at each pass of another faction's satellite over a home in daylight, one look over the colony's buildings on that map (a list the
 /// game keeps) and a roof and smoke read for each that matters. Nothing at other times.</para>
 /// </summary>
@@ -100,6 +100,7 @@ public static class WatcherSightings
                 Messages.Message("PhobosRadioWatch_Pictured".Translate(satellite.Label.Named("SATELLITE"), map.Parent.LabelCap.Named("HOME"),
                     seen.Count.Named("SEEN"), hidden.Named("HIDDEN")), new GlobalTargetInfo(satellite), MessageTypeDefOf.CautionInput, historical: false);
             Works(satellite, faction, map);
+            Arms(satellite, faction, map, (int)(rules.freshDays * GenDate.TicksPerDay));
             string how = hidden > 0 ? "some-hidden" : seen.Count > 0 ? "seen" : "nothing";
             if (Seen.Wants("radio.watcher-picture", null, how)) Seen.Note("radio.watcher-picture", null, satellite.Label + " over " + map.Parent.LabelCap + ": " + seen.Count + " seen, " + hidden + " hidden", how);
         }
@@ -122,6 +123,17 @@ public static class WatcherSightings
             if (Seen.Wants("radio.watcher-work", thing, how))
                 Seen.Note("radio.watcher-work", thing, satellite.Label + " of " + faction.Name, how, new[] { new KeyValuePair<string, double>("stages", work.StagesStanding) });
         }
+    }
+
+    /// <summary>
+    /// The boats and silos with missiles that lie open to the sky there (Radio 0.581.0; WM2 and WM3 in docs/development/strategic-submarine-world.md): their owners know of
+    /// each from now on, and where a boat lies for as long as a picture is of use. The colony is told once for each, and only of a satellite it knows of.
+    /// </summary>
+    static void Arms(WorldObject_PhobosWatcherSatellite satellite, Faction faction, Map map, int lastsTicks)
+    {
+        foreach (Thing thing in KnownArms.Pictured(faction, map, lastsTicks, told: satellite.KnownToPlayer))
+            Messages.Message("PhobosRadioWork_ArmsPictured".Translate(satellite.Label.Named("SATELLITE"), thing.LabelShort.Named("ARMS"), faction.Name.Named("FACTION")), thing,
+                MessageTypeDefOf.CautionInput, historical: true);
     }
 
     /// <summary>The tick from which a picture still aims a raid; null while the player has their satellites aim none.</summary>
