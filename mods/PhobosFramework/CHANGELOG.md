@@ -4,6 +4,37 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.956.0] - 2026-12-28 - Draft
+
+The owner's direction of 28 Dec 2026 ("The Framework mod has become the dumping ground for all new code in general and we need to change that"), their card fh-core-buildings ("each follows its code") and
+their word of the same day to go through fh-s2 and then fh-s3, one after the other: slice fh-s3.3 (docs/development/framework-homes.md), power lines across the world map leave the Framework's core for
+D'thorga Signals and Society, the one mod that uses them, with the line transformer, the power places and the undersea power cable. Update D'thorga Signals and Society to 0.577.0 at the same time. How
+the core's one use of the moved code was turned round is the agent's choice, for the owner to revise. No setting is added, removed or given a new default: the four power line settings stay in this
+mod's settings window, where they were, and a card asks whether two of them should follow the lines.
+
+### Changed
+
+- **Power lines across the world map now need D'thorga Signals and Society.** The line transformer, the lines and their wires, the dam, the wind ridge, the geothermal plant and the solar field, the
+  undersea power cable and the contracts with towns are that mod's from now on. With both mods active nothing changes in play. A game with D'thorga Framework alone no longer has them.
+- Fuel and water lines, and the earth-moving machines that help lay any line, stay here and work as before.
+
+### For modders
+
+- The classes of Phobos.Framework.PowerLines and the rules PowerLineRule, PowerStationRule and PowerFlowRule now ship in Signals and Society's code file, PhobosRadio.dll, under the same names and
+  namespaces. Their Defs (PhobosFramework_LineTransformer, PhobosFramework_PowerLine, the wires, the four power places, the two cables and PhobosFramework_PowerLineRules) are in that mod's Defs, with
+  their texts and pictures; every Def name and picture path is unchanged.
+- The world-lines kit stays in the core, with PhobosFramework_WorldLineRules now in a file of its own, WorldLines.xml, and the kit's default line pictures and tool buttons where they were.
+- New in the core: WorldLineHarm.TownsNear(tiles, within) lists the towns of other factions within a distance of a line's tiles, for a line of your own that angers the towns it crosses. A pipe's Def
+  takes townTiles (3 by default), the distance a leak's anger reaches; it had read the power lines' figure.
+- PowerLineWorks.DevFinish and WorldLineEnemies.Day are public now, so a line kit in another mod can call them.
+- The three dev-mode actions under World lines (finish a line's work, age a line, cut a line) are in a class of their own, WorldLineDebugActions.
+
+### Save compatibility
+
+- **Safe to update mid-game with D'thorga Signals and Society 0.577.0 updated together.** Every class keeps its full name, so transformers, lines, power places and contracts load as they were.
+- **A save played without Signals and Society loses its power lines**: line transformers, lines, power places and town contracts are dropped at the first load, with errors in the log. Fuel and water
+  lines are kept.
+
 ## [0.955.0] - 2026-12-28 - Draft
 
 The owner's direction of 28 Dec 2026 ("The Framework mod has become the dumping ground for all new code in general and we need to change that") and their word of the same day to go through fh-s2 and

@@ -199,7 +199,7 @@ Away from home:
 
 ## Power lines
 
-A home's power can be sent across the world map, to other homes of yours, far radar sites and towns that pay for it: [power lines](power-lines.md).
+With D'thorga Signals and Society, a home's power can be sent across the world map, to other homes of yours, far radar sites and towns that pay for it: [power lines](power-lines.md).
 
 ## Research
 

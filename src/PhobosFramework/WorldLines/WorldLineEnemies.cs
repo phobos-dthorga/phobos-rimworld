@@ -34,7 +34,7 @@ public static class WorldLineEnemies
         near.Where(static stretch => stretch.Live && !Watched(stretch.a) && !Watched(stretch.b)).ToList();
 
     /// <summary>One day of every hostile town near a line.</summary>
-    internal static void Day<TStretch>(WorldLineNet<TStretch> net) where TStretch : WorldStretch, new()
+    public static void Day<TStretch>(WorldLineNet<TStretch> net) where TStretch : WorldStretch, new()
     {
         if (!FrameworkMod.Settings.powerLinesCut || net.Kind.cutEveryDays <= 0f) return;
         foreach (Settlement town in Towns)

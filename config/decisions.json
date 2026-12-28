@@ -23,6 +23,34 @@
    "slices": [
     "ar-s2"
    ]
+  },
+  {
+   "id": "fh-line-settings",
+   "question": "Power lines moved from D'thorga Framework into D'thorga Signals and Society (slice fh-s3.3). Their four settings (lines wear, lines catch fire, raiders cut lines, towns tap lines) are still in the Framework's settings window. Two of them, fires and tapping, are now read only by Signals and Society. Where should they live?",
+   "options": [
+    {
+     "id": "stay-together",
+     "label": "Leave all four in the Framework",
+     "detail": "Nothing changes for players. Wear and cutting are shared with fuel and water lines, so they must stay in the Framework anyway; the four stay side by side under one heading. A game without Signals and Society shows two switches that do nothing there."
+    },
+    {
+     "id": "move-two",
+     "label": "Move fires and tapping to Signals and Society",
+     "detail": "Each setting sits with the mod that reads it. The two values a player chose are carried over once at the first start. The four are then split across two settings windows, and the Framework's keep 'lines wear' and 'raiders cut lines'."
+    },
+    {
+     "id": "hide-two",
+     "label": "Leave them, but hide the two without Signals and Society",
+     "detail": "All four stay in the Framework's window; fires and tapping are drawn only while Signals and Society is active. No value moves, and nobody sees a switch that does nothing."
+    }
+   ],
+   "lean": "hide-two",
+   "why": "It keeps the four together where players already found them, moves nobody's chosen values, and still shows no dead switch. Moving two splits one subject over two windows for little gain.",
+   "from": "docs/development/framework-homes.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "fh-s3.3"
+   ]
   }
  ]
 }

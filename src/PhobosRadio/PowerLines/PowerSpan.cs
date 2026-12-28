@@ -96,7 +96,7 @@ public static class PowerLinePlaces
                 }
                 catch (System.Exception error)
                 {
-                    FrameworkMod.Logger.Warn("A kind of place on power lines failed and takes no power from now on: " + error);
+                    Phobos.Radio.RadioMod.Logger.Warn("A kind of place on power lines failed and takes no power from now on: " + error);
                     sources.RemoveAt(i);
                 }
             }

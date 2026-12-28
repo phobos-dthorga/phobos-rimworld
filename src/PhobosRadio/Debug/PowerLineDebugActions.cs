@@ -9,27 +9,12 @@ using Verse;
 
 namespace Phobos.Framework.Debug;
 
-/// <summary>For trying power lines without the weeks of work (Framework 0.455.0). Each changes the running game, as its name says.</summary>
+/// <summary>
+/// For trying power lines without the weeks of work (Framework 0.455.0; in Signals and Society with the power lines since its 0.577.0). Each changes the running game, as its
+/// name says. The actions for every other line are the core's (Debug/WorldLineDebugActions).
+/// </summary>
 public static class PowerLineDebugActions
 {
-    [DebugAction(DebugCategory.Name, "World lines: finish every planned line and mend every fallen one, but power lines", allowedGameStates = AllowedGameStates.Playing)]
-    public static void FinishOthers() => Say((WorldComponent_PhobosWorldLines.Current?.Nets.Sum(static net => net.DevFinish()) ?? 0) + " stretches stand.");
-
-    [DebugAction(DebugCategory.Name, "World lines: bring down a stretch, but no power line", allowedGameStates = AllowedGameStates.Playing)]
-    public static void FallOthers()
-    {
-        if ((WorldComponent_PhobosWorldLines.Current?.Nets ?? new List<WorldLineNet>()).SelectMany(static net => net.All.Where(static stretch => stretch.Live).Select(stretch => (net, stretch))).TryRandomElement(out (WorldLineNet Net, WorldStretch Stretch) one)) one.Net.Fall(one.Stretch);
-        else Say("No line stands.");
-    }
-
-    [DebugAction(DebugCategory.Name, "World lines: burst a full pipe, and have it burn if it can", allowedGameStates = AllowedGameStates.Playing)]
-    public static void Burst()
-    {
-        if ((WorldComponent_PhobosWorldLines.Current?.Nets ?? new List<WorldLineNet>()).SelectMany(static net => net.All.Where(static stretch => stretch.Live && stretch is PipeStretch).Select(stretch => (net, stretch)))
-            .TryRandomElement(out (WorldLineNet Net, WorldStretch Stretch) one)) one.Net.Fall(one.Stretch, worst: true);
-        else Say("No pipe stands.");
-    }
-
     static void Say(string text) => Messages.Message(text, MessageTypeDefOf.TaskCompletion, historical: false);
 
     [DebugAction(DebugCategory.Name, "Power lines: finish every planned line and mend every fallen one", allowedGameStates = AllowedGameStates.Playing)]

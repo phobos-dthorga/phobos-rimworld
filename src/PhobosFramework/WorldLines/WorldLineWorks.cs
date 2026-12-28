@@ -309,7 +309,7 @@ public abstract class WorldLineWorks<TStretch> where TStretch : class, IWorldStr
     }
 
     /// <summary>For trying it: every planned stretch stands, and every fallen one is mended.</summary>
-    internal int DevFinish()
+    public int DevFinish()
     {
         int now = Find.TickManager.TicksGame, count = 0;
         foreach (TStretch stretch in Stretches.ToList())

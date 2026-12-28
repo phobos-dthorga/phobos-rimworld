@@ -35,7 +35,7 @@ PIPE_FILES = ('WorldPipes.cs', 'CompPhobosLinePump.cs')
 PIPE_CODE = '\n'.join((KIT / name).read_text(encoding='utf-8') for name in PIPE_FILES)
 KIT_CODE = '\n'.join(path.read_text(encoding='utf-8') for path in sorted(KIT.glob('*.cs')) if path.name not in PIPE_FILES)
 SHARED = keyed(KEYED_FOLDER / 'PhobosWorldLines.xml')
-POWER = keyed(KEYED_FOLDER / 'PhobosPowerLines.xml')
+POWER = keyed(ROOT / 'mods' / 'PhobosRadioFramework' / 'Common' / 'Languages' / 'English' / 'Keyed' / 'PhobosPowerLines.xml')
 PIPES = keyed(KEYED_FOLDER / 'PhobosPipeLines.xml')
 # Sentences that name no line at all, so every kind of line says them alike and a power line needs no copy.
 ANY_LINE = {'FireHome', 'FireRained', 'NoShore', 'NeedsBoat', 'NeedsLandCrew', 'JobFlying'}
@@ -122,7 +122,7 @@ class TheSaves(unittest.TestCase):
     def test_the_saved_names_are_the_ones_power_lines_have_always_had(self):
         def saved(path):
             return set(re.findall(r'Scribe_\w+\.Look\(ref \w+, "(\w+)"', path.read_text(encoding='utf-8')))
-        power = KIT.parent / 'PowerLines'
+        power = ROOT / 'src' / 'PhobosRadio' / 'PowerLines'
         self.assertEqual(saved(KIT / 'WorldStretch.cs'), {'PhobosLineA', 'PhobosLineB', 'PhobosLineWire', 'PhobosLineBuilt', 'PhobosLinePart', 'PhobosLineDown', 'PhobosLineTakeDown', 'PhobosLineTended'})
         self.assertEqual(saved(power / 'PowerSpan.cs') - {'PhobosLeaveTown', 'PhobosLeaveGiven', 'PhobosLeaveMinded'}, {'PhobosLineTappedBy', 'PhobosLineTapWatts'})
         self.assertEqual(saved(KIT / 'WorldLineNet.cs'), {'PhobosLineSpans', 'PhobosLineJobs', 'PhobosLinePlanned'})

@@ -5,6 +5,30 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.577.0] - 2026-12-28 - Draft
+
+Needs D'thorga Framework 0.956.0. Slice fh-s3.3 of docs/development/framework-homes.md, on the owner's card fh-core-buildings ("each follows its code") and their word of 28 Dec 2026 to go through fh-s2
+and then fh-s3: power lines across the world map moved here from the Framework's core, as only this mod uses them: the line transformer, the lines and their wires, the four power places, the undersea
+power cable, the contracts with towns, their texts and pictures, and three game-free rules. The moved Defs and texts are word for word as they were, agent-authored and held for the owner's review as
+before. No setting is added, removed or given a new default; the four power line settings stay in D'thorga Framework's settings window.
+
+### Changed
+
+- **Power lines across the world map are now this mod's own**, where D'thorga Framework carried them before: the line transformer, the dam, the wind ridge, the geothermal plant and the solar field,
+  the undersea power cable and power sold to towns. Planning, laying, mending and selling work as they did. Nothing changes in play.
+
+### For modders
+
+- The classes of Phobos.Framework.PowerLines and the rules PowerLineRule, PowerStationRule and PowerFlowRule now ship in this mod's code file, under the same names and namespaces. The Defs keep their
+  names (PhobosFramework_LineTransformer, PhobosFramework_PowerLine, PhobosFramework_PowerDam and the rest) and are in this mod's PowerLines.xml, PowerStations.xml and PowerCable.xml; their pictures
+  keep their paths.
+- The towns a power line angers are found through the Framework's new WorldLineHarm.TownsNear, shared with fuel and water lines.
+- The dev-mode actions under Power lines are this mod's; the three under World lines stay in the Framework.
+
+### Save compatibility
+
+- **Safe to update mid-game with D'thorga Framework 0.956.0 updated together.** Every class keeps its full name, so transformers, lines, power places and contracts load as they were.
+
 ## [0.576.0] - 2026-12-28 - Draft
 
 Needs D'thorga Framework 0.953.0. Slice fh-s3.2 of docs/development/framework-homes.md, on the owner's go of 28 Dec 2026 ("Go ahead with the tapes kit next"): the tapes kit moved here from the

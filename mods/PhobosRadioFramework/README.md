@@ -9,7 +9,7 @@ pals, savings and loans, joint research, help from other factions, client states
 
 One of House D'thorga's mods (also spelt dthorga). Formerly D'thorga Radio Framework.
 
-Version 0.576.0, built 28 December 2026 for House D'thorga.
+Version 0.577.0, built 28 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -92,6 +92,7 @@ settings.** Start at [Radio](../../docs/player-guide/radio.md).
 | [Mail and data](../../docs/player-guide/radio-mail.md) | The inbox and its four grades of urgency; writing to towns and asking them for prices, news and books; the world writing to you; your own people's reports; data speeds by the signal; mail by satellite, HF modem, power line and microwave; books, lessons and letters between your homes; code books, meetings and mailbags; every list searched, ordered and filtered |
 | [Research together](../../docs/player-guide/joint-research.md) | A bench project shared with a town's researcher by mail, radio or a case of papers; papers and folders; the weekly research net |
 | [Client states](../../docs/player-guide/client-states.md) | Towns your people found, or towns you beat, kept as client states under your protection: loyalty measured from how they are treated, goods and people when asked, tiers from tribe to federation, and the Ledger's Client states page (Statecraft research) |
+| [Power lines](../../docs/player-guide/power-lines.md) | Your power across the world map: to other homes, far radar sites and towns that pay; dams, wind ridges, geothermal and solar fields; an undersea power cable |
 | [The logbook, cards and pictures](../../docs/player-guide/radio-log.md) | The Log tab and its strip of time; how well you heard everybody over 15 days; QSL cards and awards; DX expeditions and contests; SSTV pictures and prints |
 
 ### Small things the chapters leave out

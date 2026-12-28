@@ -180,7 +180,7 @@ What a worker keeps:
 **A pipe needs no code.** Our fuel line is all XML: copy `Common/Defs/Phobos/Framework/FuelLines.xml` from the Framework's folder. It takes:
 
 1. `WorldPipeWorker` as the line's `workerClass`, and `PipeStretch` as its `stretchClass`.
-2. `PhobosWorldPipe` among its `modExtensions`: `perDayAtOneTile`, `heldPerTile`, and what comes of a break (`spill`, `fireChance`, `fireChanceCut`, `goodwill`).
+2. `PhobosWorldPipe` among its `modExtensions`: `perDayAtOneTile`, `heldPerTile`, and what comes of a break (`spill`, `fireChance`, `fireChanceCut`, `goodwill`, and `townTiles`, how far a town may be and still mind: 3).
 3. A building with `CompProperties_PhobosLinePump`, which names the `line`. It needs power, and a `tank` or the game's own fuel tank.
 4. A `PipeAmount` text, which gives your numbers their unit.
 
@@ -211,7 +211,7 @@ For a line that is part of something larger, as power lines are part of who gets
 4. Have it drawn with `WorldLineNets.Register`, once at start-up.
 5. Its buttons are `WorldLineButtons.Plan` and `ForCaravan`; its cards in a window, `WorldLineCards`.
 
-`src/PhobosFramework/PowerLines` is the worked example: `PowerLineWorks` and `WorldComponent_PhobosPowerLines`.
+`src/PhobosRadio/PowerLines` (in D'thorga Signals and Society) is the worked example: `PowerLineWorks` and `WorldComponent_PhobosPowerLines`.
 
 ## The pieces
 

@@ -87,7 +87,6 @@
       },
       "touches": [
         "src/PhobosFramework/Computing/",
-        "src/PhobosFramework/PowerLines/",
         "src/PhobosFramework/Operations/",
         "src/PhobosRadio/",
         "mods/PhobosFramework/",
@@ -148,7 +147,39 @@
         },
         {
           "id": "fh-s3.3",
-          "name": "PowerLines moves into Signals and Society, its line transformer and its world objects with it (the owner, 28 Dec 2026: each follows its code)"
+          "name": "PowerLines moves into Signals and Society, its line transformer and its world objects with it (the owner, 28 Dec 2026: each follows its code); the water and fuel pipes' use of its towns list is turned round first",
+          "touches": [
+            "src/PhobosRadio/PowerLines/",
+            "src/PhobosRadio/Debug/PowerLineDebugActions.cs",
+            "src/PhobosRadio/Rules/",
+            "src/PhobosFramework/WorldLines/",
+            "src/PhobosFramework/Debug/WorldLineDebugActions.cs",
+            "mods/PhobosFramework/Common/Defs/Phobos/Framework/WorldLines.xml",
+            "mods/PhobosFramework/Common/Languages/English/Keyed/PhobosLineWork.xml",
+            "mods/PhobosRadioFramework/Common/Defs/Radio/PowerLines.xml",
+            "mods/PhobosRadioFramework/Common/Defs/Radio/PowerStations.xml",
+            "mods/PhobosRadioFramework/Common/Defs/Radio/PowerCable.xml",
+            "mods/PhobosRadioFramework/Common/Languages/English/Keyed/",
+            "mods/PhobosRadioFramework/Common/Textures/Phobos/Framework/",
+            "assets/records/PhobosRadioFramework/Common/Textures/Phobos/Framework/",
+            "assets/phobos-framework/draw_power_lines.py",
+            "assets/phobos-framework/draw_power_places.py",
+            "assets/phobos-framework/draw_sea_cables.py",
+            "tests/test_line_example.py",
+            "tests/test_works_save_keys.py",
+            "docs/player-guide/power-lines.md",
+            "docs/modding/world-lines.md"
+          ],
+          "built": [
+            {
+              "mod": "PhobosFramework",
+              "version": "0.956.0"
+            },
+            {
+              "mod": "PhobosRadioFramework",
+              "version": "0.577.0"
+            }
+          ]
         },
         {
           "id": "fh-s3.4",
@@ -249,7 +280,7 @@
         },
         {
           "id": "fh-s5.5",
-          "name": "The thirteen rules of Signals and Society still held back, each used by a core file that stays: five follow Operations and PowerLines (AttackPlanRule, AttackReasonRule, StorePlaceRule, PowerLineRule, PowerStationRule), the rest are used by HallRule and other core rules (AlmanacRule, CarriageRule, GoodsPriceRule, GoodsTownRule, IndustryDealRule, IndustryWorldRule, InitiativeRule, PlanLifeRule); the four tape rules went with the tapes kit in fh-s3.2"
+          "name": "The eleven rules of Signals and Society still held back, each used by a core file that stays: three follow Operations (AttackPlanRule, AttackReasonRule, StorePlaceRule), the rest are used by HallRule and other core rules (AlmanacRule, CarriageRule, GoodsPriceRule, GoodsTownRule, IndustryDealRule, IndustryWorldRule, InitiativeRule, PlanLifeRule); the four tape rules went with the tapes kit in fh-s3.2, and PowerLineRule and PowerStationRule with the power lines in fh-s3.3"
         }
       ]
     },

@@ -5,6 +5,7 @@ using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
+using Seen = Phobos.Radio.Seen;
 
 namespace Phobos.Framework.PowerLines;
 

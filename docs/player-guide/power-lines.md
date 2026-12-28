@@ -1,6 +1,6 @@
 # Power lines across the world map
 
-**D'thorga Framework lets you send a home's power across the country**: to another home of yours, to a far radar site, and to towns that pay
+**D'thorga Signals and Society lets you send a home's power across the country**: to another home of yours, to a far radar site, and to towns that pay
 for it. [Back to the guide](README.md).
 
 ![A lineworker up a pole stringing wires across the hills at dusk, a lit settlement beyond](banners/power-lines.png)

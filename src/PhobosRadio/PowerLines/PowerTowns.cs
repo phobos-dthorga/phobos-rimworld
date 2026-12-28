@@ -3,11 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Items;
 using Phobos.Framework.Rules;
+using Phobos.Framework.WorldLines;
 using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
+using Seen = Phobos.Radio.Seen;
 
 namespace Phobos.Framework.PowerLines;
 
@@ -102,8 +104,7 @@ public static class PowerTowns
     // ---- Leave to pass ----
 
     /// <summary>The other factions' towns within so many tiles of any of these.</summary>
-    public static List<Settlement> Near(IReadOnlyCollection<PlanetTile> tiles) => tiles.Count == 0 ? new List<Settlement>() : Find.WorldObjects.Settlements
-        .Where(town => Owner(town) != null && tiles.Any(tile => WorldPlaces.TilesApart(tile, town.Tile) <= Rules.townTiles)).ToList();
+    public static List<Settlement> Near(IReadOnlyCollection<PlanetTile> tiles) => WorldLineHarm.TownsNear(tiles, Rules.townTiles);
 
     static PowerLeave LeaveOf(WorldComponent_PhobosPowerLines lines, Settlement town)
     {

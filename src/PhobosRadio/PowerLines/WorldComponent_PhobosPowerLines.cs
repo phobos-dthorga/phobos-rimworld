@@ -9,6 +9,7 @@ using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
+using Seen = Phobos.Radio.Seen;
 
 namespace Phobos.Framework.PowerLines;
 

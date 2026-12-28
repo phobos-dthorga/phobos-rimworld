@@ -9,7 +9,7 @@
     {
       "id": "wl-s1",
       "name": "One engine for the crews that lay, mend, go over and take down anything across the world map, power lines its first user; vehicles and aircraft help and burn fuel for it; a caravan stuck on its way says why",
-      "touches": ["src/PhobosFramework/WorldLines/", "src/PhobosFramework/PowerLines/", "src/PhobosFramework/WorldMap/CaravanHands.cs", "src/PhobosFramework.Vehicles/Service/LineMachines.cs", "mods/PhobosFramework/Common/Defs/Phobos/Framework/PowerLines.xml"],
+      "touches": ["src/PhobosFramework/WorldLines/", "src/PhobosRadio/PowerLines/", "src/PhobosFramework/WorldMap/CaravanHands.cs", "src/PhobosFramework.Vehicles/Service/LineMachines.cs", "mods/PhobosFramework/Common/Defs/Phobos/Framework/PowerLines.xml"],
       "state": "firm",
       "go": {"date": "2026-12-22", "words": "It really needs to make use of the vehicles, aircraft, boats, submersibles, etc. that are already part of the caravan which it does not currently."},
       "rows": ["WL1-WL9"],
@@ -19,7 +19,7 @@
     {
       "id": "wl-s2",
       "name": "The other half of the kit, for modders: planning, keeping, drawing and wear as pieces; a kind of line written in XML; a guide, an example mod and the names promised",
-      "touches": ["src/PhobosFramework/WorldLines/", "src/PhobosFramework/PowerLines/", "docs/modding/", "examples/"],
+      "touches": ["src/PhobosFramework/WorldLines/", "src/PhobosRadio/PowerLines/", "docs/modding/", "examples/"],
       "state": "firm",
       "go": {"date": "2026-12-22", "words": "Pressing this button is the owner's go for wl-s2 only"},
       "after": ["wl-s1"],

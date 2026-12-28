@@ -10,7 +10,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.955.0, built 28 December 2026 for House D'thorga.
+Version 0.956.0, built 28 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -79,9 +79,6 @@ Version 0.955.0, built 28 December 2026 for House D'thorga.
   D'thorga Medical ([triage](../../docs/player-guide/medical.md#triage)).
 - **Standby power**: idle buildings draw a tenth of their power and lights in empty rooms go dark ([standby
   power](../../docs/player-guide/getting-started.md#standby-power)).
-- **Power lines across the world map**: your power sent to another home, to far radar sites, and to towns that pay for it, and dams,
-  wind ridges, geothermal and solar fields to feed them
-  ([power lines](../../docs/player-guide/power-lines.md)).
 - **Generator halls** (with Vehicle Framework only): a big diesel engine and alternator, 5,000 W or 12,000 W, that burns any fuel by its energy and less of it at a
   light load; its engine wears, wants oil changes and runs hot in a hot room (research **generator halls**). Its big repairs, an
   overhaul or new main bearings, are done by a team of up to four builders who walk inside it; inside a running hall it is deafening.

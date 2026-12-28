@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Environment;
-using Phobos.Framework.PowerLines;
 using Phobos.Framework.Rules;
 using RimWorld;
 using RimWorld.Planet;
@@ -26,8 +25,9 @@ public class PhobosWorldPipe : DefModExtension
     public float fireChanceCut;
     public int fireSpots = 4;
     public float fireSize = 0.6f;
-    /// <summary>What a town near the leak thinks of it.</summary>
+    /// <summary>What a town near the leak thinks of it, and how many tiles away "near" reaches (the power lines' own figure says the same three for theirs).</summary>
     public int goodwill;
+    public float townTiles = 3f;
     public HistoryEventDef? goodwillEvent;
 
     public override IEnumerable<string> ConfigErrors()
@@ -37,6 +37,7 @@ public class PhobosWorldPipe : DefModExtension
         if (heldPerTile < 0f) yield return "heldPerTile must not be below 0";
         if (fireChance is < 0f or > 1f || fireChanceCut is < 0f or > 1f) yield return "fireChance and fireChanceCut must be from 0 to 1";
         if (goodwill != 0 && goodwillEvent == null) yield return "goodwill needs a goodwillEvent";
+        if (townTiles < 0f) yield return "townTiles must not be below 0";
     }
 }
 
@@ -173,7 +174,7 @@ public class WorldPipeWorker : WorldLineWorker
             said.AddRange(WorldLineHarm.FiresAtHomes(here, Kind.Texts, figures.fireSpots, figures.fireSize));
         }
         if (figures.goodwill != 0)
-            said.AddRange(WorldLineHarm.Anger(PowerTowns.Near(new[] { broken.a, broken.b }), figures.goodwill, figures.goodwillEvent!,
+            said.AddRange(WorldLineHarm.Anger(WorldLineHarm.TownsNear(new[] { broken.a, broken.b }, figures.townTiles), figures.goodwill, figures.goodwillEvent!,
                 (town, faction, goodwill) => Kind.Texts.Of("PipeTown", town, faction, goodwill)));
         string what = burns ? "burnt" : "leaked";
         if (Seen.Wants("framework.pipe-line", null, Kind.defName + " " + what)) Seen.Note("framework.pipe-line", null, ran.ToString("0.#") + " ran out", Kind.defName + " " + what);

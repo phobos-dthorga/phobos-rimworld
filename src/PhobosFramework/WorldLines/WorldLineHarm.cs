@@ -52,6 +52,10 @@ public static class WorldLineHarm
         return where;
     }
 
+    /// <summary>The other factions' towns within so many tiles of any of these: who a line's harm, or its passing, is near enough to matter to.</summary>
+    public static List<Settlement> TownsNear(IReadOnlyCollection<PlanetTile> tiles, float within) => tiles.Count == 0 ? new List<Settlement>() : Find.WorldObjects.Settlements
+        .Where(town => town.Faction is { IsPlayer: false, defeated: false, Hidden: false } && tiles.Any(tile => WorldMap.WorldPlaces.TilesApart(tile, town.Tile) <= within)).ToList();
+
     /// <summary>These towns know whose it was. Each faction that is no enemy is told of once. Returns what to say of each; <paramref name="say"/> is given TOWN, FACTION and GOODWILL.</summary>
     public static IEnumerable<string> Anger(IEnumerable<Settlement> towns, int goodwill, HistoryEventDef why, Func<NamedArgument, NamedArgument, NamedArgument, string> say)
     {

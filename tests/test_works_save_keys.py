@@ -22,7 +22,7 @@ OWNERS = {
     'blocks': (SRC / 'PhobosFramework' / 'Buildings' / 'StagedBuild.cs', r'work\.Expose\("(\w+)"\)', STAGED),
     'machinery': (YARD / 'HullYard.cs', r'work\.Expose\("(\w+)"\)', STAGED),
     'overhaul': (YARD / 'HullYard.Upkeep.cs', r'overhaul\.Expose\("(\w+)"\)', STAGED),
-    'power': (SRC / 'PhobosFramework' / 'PowerLines' / 'PowerStation.cs', r'new SiteBuild\([^,]+, "(\w+)"\)', SITE),
+    'power': (SRC / 'PhobosRadio' / 'PowerLines' / 'PowerStation.cs', r'new SiteBuild\([^,]+, "(\w+)"\)', SITE),
     'radar': (SRC / 'PhobosRadio' / 'Services' / 'OverHorizon' / 'RadarSite.cs', r'new SiteBuild\([^,]+, "(\w+)"\)', SITE),
 }
 SAVED = ('done', 'share', 'brought', 'paid')
