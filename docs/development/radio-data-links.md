@@ -529,7 +529,7 @@ sequenceDiagram
 | What | Figure [A] | Why |
 | --- | --- | --- |
 | The town's share | 0.4 of the bench work a round carried; 0.15 more where the project's field is one of the town's; 0.05 more for this season's interest; up to 0.15 more with trust. So 0.4 to 0.75 | At 0.5 a project is done on two-thirds of the bench work: a third faster, and still mostly the colony's own |
-| The most a town does | 40% of a project's cost, over all rounds and papers' starts | The bench always does more than half |
+| The most a town does | 40% of a project's cost, over all rounds and papers' starts. **New ways of helping a project would be extra, above this** [O, card `rw-outside-help`, 29 Dec 2026, [research, letters and payback](research-letters-and-payback.md#four-rules-the-record-rests-on)]: design only, and this figure is unchanged | The bench always does more than half |
 | The least a round carries | A tenth of the project's cost | At most about seven rounds a project: enough letters to know someone, few enough to read |
 | A round's size | 50 kB for each point of bench work, each way; never under 1 MB (first written as 20 kB) | A 1,000-point project is the table's 50 MB. At 20 kB every link did equally well |
 | The most a round holds | 64 MB, a mail satellite's memory [C]; by a visitor's voice, 400 points | 1,280 points; a bigger round goes in two, by microwave, or by carrier. Without its own limit a voice out-carried the data modem |

@@ -169,11 +169,8 @@
   },
   {
    "id": "sv-s9",
-   "name": "Stored minds: at work, with mail, in fast time; the matrix as a computer; bit errors; the rogue core and the shelf",
+   "name": "Stored minds: at work, with mail, in fast time, their research counted as a person's bench work in a round of joint research; the matrix as a computer; bit errors; the rogue core and the shelf",
    "state": "sketch",
-   "waits": [
-    "card rw-stored-mind-round (docs/development/research-letters-and-payback.md): does a stored mind's research count as bench work in a round of joint research"
-   ],
    "rows": [
     "SV17-SV22"
    ]

@@ -12,8 +12,9 @@
  "slices": [
   {
    "id": "rw-s1",
-   "name": "One budget for every unasked letter, drawn from 'How busy the mail is'; and the two built rolls made honest: a stranger's honesty from who wrote, a disagreement settled by the bench work",
+   "name": "One budget for every unasked letter, drawn from 'How busy the mail is'; and the two built rolls made honest: a stranger's honesty from who wrote, a disagreement settled by the bench work; the radio's written rule and its code guard",
    "state": "firm",
+   "go": {"date": "2026-12-29", "words": "The mail budget first (card rw-first)"},
    "rows": [
     "RW8",
     "RW28",
@@ -28,6 +29,7 @@
     "mods/PhobosRadioFramework/Common/Defs/Radio/SetupPages.xml",
     "config/test-evidence.json",
     "config/code-guards.json",
+    "src/PhobosRadio/AGENTS.md",
     "record: docs/development/radio-mail.md",
     "record: docs/development/radio-care-mail.md",
     "record: docs/development/radio-data-links.md"
@@ -93,13 +95,10 @@
   },
   {
    "id": "rw-s5",
-   "name": "The board: notices worked out from the world while its window is open, each as old as what its poster knows; everyday news made true",
+   "name": "The board, in two places: a tab of the Mail and data window, with notices worked out from the world while it is open, each as old as what its poster knows; and a pick of it printed in each issue of the colony's gazette; everyday news made true",
    "state": "sketch",
    "after": [
     "rw-s1"
-   ],
-   "waits": [
-    "card rw-board (docs/development/research-letters-and-payback.md): where the board lives, or whether it is built"
    ],
    "rows": [
     "RW29",
@@ -158,10 +157,10 @@
   },
   {
    "id": "rw-s9",
-   "name": "The prize question: a town's academy sets a question from what it truly lacks",
+   "name": "The prize question: the academy of a town that trusts the colony sets a question from what it truly lacks",
    "state": "sketch",
-   "waits": [
-    "card rw-prize (docs/development/research-letters-and-payback.md)"
+   "after": [
+    "rw-s1"
    ],
    "rows": [
     "RW3"
@@ -169,10 +168,10 @@
   },
   {
    "id": "rw-s10",
-   "name": "The gathering: a yearly meeting at a real town, by travel or by radio",
+   "name": "The gathering: a yearly meeting at a real town, by travel and by radio, both built together",
    "state": "sketch",
-   "waits": [
-    "card rw-gathering (docs/development/research-letters-and-payback.md)"
+   "after": [
+    "rw-s1"
    ],
    "rows": [
     "RW4"
@@ -180,10 +179,13 @@
   },
   {
    "id": "rw-s11",
-   "name": "Reading written up as a review; a specimen lent; the colony as a town's subject of study",
+   "name": "Reading written up as a review; a specimen lent; the colony as a town's subject of study; each new way of helping a project adds its own small share above the town's and the machines' caps",
    "state": "sketch",
    "after": [
     "rw-s2"
+   ],
+   "waits": [
+    "card rw-extra-share (docs/development/research-letters-and-payback.md): how much the new ways may add to one project, all together"
    ],
    "rows": [
     "RW5-RW7"
@@ -191,11 +193,8 @@
   },
   {
    "id": "rw-s12",
-   "name": "A method sheet works where it hangs",
+   "name": "A method sheet works where it hangs: at most three count in a room, 2% each, for projects in the sheet's own field",
    "state": "sketch",
-   "waits": [
-    "card rw-method-sheets (docs/development/research-letters-and-payback.md)"
-   ],
    "rows": [
     "RW23"
    ]
@@ -327,13 +326,10 @@
   },
   {
    "id": "rw-s24",
-   "name": "A town in hard times writes (MA22, offered on 7 Dec 2026 and not chosen; put again)",
+   "name": "A friendly town in hard times writes, and what is sent shortens its hard time (MA22, offered on 7 Dec 2026 and not chosen; put again and chosen on 29 Dec 2026, without the road to peace)",
    "state": "sketch",
    "after": [
     "rw-s1"
-   ],
-   "waits": [
-    "card rw-ma22 (docs/development/research-letters-and-payback.md)"
    ],
    "rows": [
     "MA22"

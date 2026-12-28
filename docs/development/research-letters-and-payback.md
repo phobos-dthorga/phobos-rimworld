@@ -1,8 +1,9 @@
 # Research, letters and payback: more ways to research, papers that mean something, mail that comes to something (29 Dec 2026)
 
-**Status (29 Dec 2026):** a design record only. Rows RW1 to RW61; the list is `config/designs/rw.json` (24 slices, none with a go; it also
-adopts five joint research rows that sat on no list, DL75, DL76, DL78, DL79 and DL86, and MA22 of the mail answers). The owner answered four cards the same day
-([their answers](#the-owners-answers-29-dec-2026)); nine more wait in `config/decisions.json`. No setting is added, removed or changed.
+**Status (29 Dec 2026):** a design record only. Rows RW1 to RW61; the list is `config/designs/rw.json` (24 slices; it also
+adopts five joint research rows that sat on no list, DL75, DL76, DL78, DL79 and DL86, and MA22 of the mail answers). The owner answered four cards in the session
+and nine more by card the same day ([all thirteen answers](#the-owners-answers-29-dec-2026)). **Slice `rw-s1`, the mail budget, has the owner's go and is the
+first to be built** (card `rw-first`); no other slice has one. One new card waits in `config/decisions.json`, `rw-extra-share`. No setting is added, removed or changed.
 
 **Where it came from.** The owner, 29 Dec 2026 [O], with six pictures of the Mail and data window, the Joint research window and two
 open papers: "I want to explore: Different ways of doing research. Research that pays differently to the norm. Varied research papers,
@@ -20,9 +21,14 @@ search excerpt on 29 Dec 2026 with the page itself not opened; **[unverified]** 
 
 ## Read this first
 
-- **Nothing here is built, and nothing is built without the owner's word**, a slice at a time.
+- **Nothing here is built, and nothing is built without the owner's word**, a slice at a time. **One slice has that word**: `rw-s1`,
+  the mail budget, which the owner chose to be built first (card `rw-first`, 29 Dec 2026).
 - **One slice has to come before any new kind of mail**: nothing caps the total of mail nobody asked for today, so every new kind would
-  add to the pile. The owner chose one budget for all of it ([card 1](#the-owners-answers-29-dec-2026); RW28, slice `rw-s1`).
+  add to the pile. The owner chose one budget for all of it ([card 1](#the-owners-answers-29-dec-2026); RW28, slice `rw-s1`), and that
+  it becomes a written rule of the radio, held by a guard, when that slice is built (card `rw-budget-rule`).
+- **The owner chose against the agent's lean twice.** The board lives in two places, a tab and the gazette (RW29). And new ways of
+  helping a project are **extra**, above the town's 40% and the machines' quarter ([rule 4](#four-rules-the-record-rests-on)); how
+  much they may add together is the one card that waits.
 - **A paper's chart stands for nothing in the game today**, and a paper's own words make two promises nothing keeps. Both can be made
   true ([Part C](#part-c-papers-that-mean-what-they-show)).
 - **Much of what was asked for in mail is already built.** [The map below](#what-exists-today-wish-by-wish) lists it, so the new rows
@@ -53,7 +59,7 @@ them into measures.
 
 ## Four rules the record rests on
 
-Proposals [A], for the owner to revise.
+Proposals [A], for the owner to revise. Rule 4's last part is the owner's [O].
 
 1. **Paid in what only that town could give.** Joint research already pays the town in what only the colony can make [C]. The mirror:
    what a town gives back comes from its real state: what its halls make, what grows on its land, what it has seen, who lives there.
@@ -62,10 +68,14 @@ Proposals [A], for the owner to revise.
    (MA12, built) and the payoff names the letter that began it. So the owner's "nothing's happening invisibly" (7 Dec 2026) still holds.
 3. **Lore is pulled, never pushed.** World colour lives where the player goes to read it. Only mail that wants an answer may raise a
    letter, and all of that draws on one budget (RW28).
-4. **The bench still does most of the work.** The owner raised research costs on purpose, chose "a trickle" for telescope finds and
-   "modest" for machine help, and set the analytical lab aside for getting in the game's way (11 Dec 2026). So every way here uses
-   instruments that exist and adds no bench. A town may do at most 40% of a project and machines a quarter [C]; **every new way of a
-   town's helping counts inside that town's 40%** (card `rw-outside-help` asks whether the two should be one cap).
+4. **The bench still has its part, and no bench is added.** The owner raised research costs on purpose, chose "a trickle" for telescope
+   finds and "modest" for machine help, and set the analytical lab aside for getting in the game's way (11 Dec 2026). So every way here
+   uses instruments that exist and adds no bench. A town may do at most 40% of a project and machines a quarter [C]; both caps stay as
+   built. **Each new way of helping a project adds its own small share above both caps** [O, card `rw-outside-help`, 29 Dec 2026: "New
+   ways are extra"]. The agent had proposed that every new way count inside the town's 40%; the owner chose otherwise. **Which rows
+   are "new ways" is the agent's reading** [A]: a review written up (RW5), a specimen lent (RW6), and any later row that gives a
+   project progress the bench did not make. A paper's start stays as built: 2%, counted as the partner's part on a shared project
+   [C]. **How small a share is, and whether the shares have a ceiling together, is not settled**: card `rw-extra-share`.
 
 ## Part A. Ways of doing research
 
@@ -76,8 +86,8 @@ the shared design rules (`external/phobos-modkit/rules/designs.md`); then its ki
 | --- | --- | --- | --- | --- | --- |
 | RW1 | **New asks, as data** [A; H] | An ask is a Def already. More of them: go and look at a place near both of us (a survey package, [MD10](mail-and-data-connections.md)); a count of something over a season; a specimen; a trial plot; hours on the colony's computers; a talk on tape; "repeat our experiment". **Runs on** the place, the count, the plot, the hours: each is measured where it happens. After Darwin's printed queries of 1867, sent to correspondents round the world [S1] | **Lets** research send people out of the laboratory. **Stops** nothing. **Changes** an ask from a parcel into an errand. **Noticed by** the town, the people sent, the vehicle's log | XML, with a worker each where the count is new. Counted when the round is made, never between | Low |
 | RW2 | **The appointed hour** [A; H] | Several towns observe one real event at once: an eclipse, an aurora, a flare, fallout. The colony's station or telescope must be staffed at that hour. Builds on DL75 (experiments one site cannot do) and is HL13's case made general. **Runs on** the game's own conditions and dates. After the transits of Venus of 1761 and 1769, watched from many stations at once [S2] | **Lets** one night matter. **Stops** the round counting if nobody was at the instrument. **Changes** research into something with a date. **Noticed by** every town that took part, the gazette | C#, on the game's own condition starting; nothing while none runs | Low: a missed hour loses only that round |
-| RW3 | **The prize question** [A; H] | A town's academy sets one question a year, from what it truly lacks (a shortage, a sickness, a failed harvest). Entries are sealed and the answer comes next season, with an honourable mention for a near miss. **Runs on** the town's real shortages and the colony's measured bench work in that field. After the academies' prize questions, about 1720 to 1900 [S3]. Card `rw-prize` | **Lets** the colony choose what to research for somebody else's reason. **Stops** nothing. **Changes** what a town's hard year means to a researcher. **Noticed by** the town, the other entrants, the gazette | C#, a `WorldAffair` with a date. One look a year a town | Low |
-| RW4 | **The gathering** [A; H] | Once a year a real town hosts. A colonist who travels there reads a paper and comes home with others' papers and introductions; by radio it is cheaper and gives less. **Runs on** the town, the journey, the papers held. After the meetings of the learned societies [unverified]. Card `rw-gathering` | **Lets** a truck, a boat or an aircraft carry a researcher somewhere for research's sake. **Stops** nothing. **Changes** papers from things that arrive into things fetched. **Noticed by** the host, the people met (`PeopleMet`), whoever stayed behind | C#, an errand as supply runs are, and a date | Moderate: a person travels. Its own setting, on |
+| RW3 | **The prize question** [O that it is built and who asks, card `rw-prize`, 29 Dec 2026; A; H] | **Only a town that trusts the colony sends its question** [O: "Yes, only from towns that trust the colony"]. A town's academy sets one question a year, from what it truly lacks (a shortage, a sickness, a failed harvest). Entries are sealed and the answer comes next season, with an honourable mention for a near miss. **Runs on** the town's real shortages, its trust in the colony as joint research keeps it, and the colony's measured bench work in that field. Its letter is unasked, so it draws on the one budget (RW28) [A]. After the academies' prize questions, about 1720 to 1900 [S3] | **Lets** the colony choose what to research for somebody else's reason. **Stops** nothing. **Changes** what a town's hard year means to a researcher. **Noticed by** the town, the other entrants, the gazette | C#, a `WorldAffair` with a date. One look a year a town | Low |
+| RW4 | **The gathering** [O that it is built, and both ways of taking part, card `rw-gathering`, 29 Dec 2026; A; H] | Once a year a real town hosts. **By travel and by radio** [O]: a colonist who travels there reads a paper and comes home with others' papers and introductions; by radio it is cheaper and gives less, so a colony with no vehicle can still take part. **Runs on** the town, the journey, the papers held. Its invitation is unasked, so it draws on the one budget (RW28) [A]. After the meetings of the learned societies [unverified] | **Lets** a truck, a boat or an aircraft carry a researcher somewhere for research's sake. **Stops** nothing. **Changes** papers from things that arrive into things fetched. **Noticed by** the host, the people met (`PeopleMet`), whoever stayed behind | C#, an errand as supply runs are, and a date | Moderate: a person travels. Its own setting, on |
 | RW5 | **Reading, written up** [A] | A full folder in one field can be written up as a review: one paper worth more than its parts, which uses none of them up. **Runs on** the papers really held, and the hours at the desk. After review articles [unverified] | **Lets** a full folder be the start of something. **Stops** nothing. **Changes** the folder from a shelf into material. **Noticed by** every co-author's town, named in it | C#, a bill at a desk. Once, when written | None |
 | RW6 | **A specimen lent** [A; H] | A town sends a thing to study, which then works through the built "one to study" rule (JK21). Given, never bought (the owner's card `fc-culture-result`). **Runs on** the thing itself, and that it comes home. After the cavity magnetron the Tizard Mission carried to the United States in 1940 [S4] | **Lets** a town's own machine speed a project. **Stops** nothing. **Changes** trust into something with weight. **Noticed by** the lender, who asks for it back, and remembers if it does not come | Data on the built rule; one affair with a date | Moderate: a borrowed thing can be lost. Its own setting, on |
 | RW7 | **The colony as the subject** [A; H] | A town's researcher studies the colony itself, from the facts the gazette already gathers (GZ1) and the almanac, and publishes it. The colony may answer their questions or decline. **Runs on** those facts and nothing else. After Mass Observation [unverified] | **Lets** the colony read what the world makes of it. **Stops** nothing. **Changes** who is studied. **Noticed by** every town that takes that paper; a secret in it is known to whoever reads it (GZ12) | C#, when the paper is made | Low: it prints only what the gazette already holds |
@@ -117,7 +127,7 @@ first is built].
 | RW20 | **A reprint from the other place** [A] | The paper says "the full tables are kept at both places". So a burnt or lost paper can be asked for again from the co-author's town, by mail, once. **Runs on** the paper's saved co-author and whether that town still stands | **Lets** a fire be less final. **Stops** a reprint where the town has fallen. **Changes** nothing else. **Noticed by** the co-author | C#, a kind of mail. Once | None |
 | RW21 | **The last copy** [A] | If the co-author's town falls, the colony holds the only copy, and somebody will one day want it: its survivors, a rival, a collector. **Runs on** the town's real fall | **Lets** a paper become a thing worth guarding. **Stops** nothing. **Changes** what a fallen town leaves behind. **Noticed by** those who come asking | C#, a long affair (RW39) | Low |
 | RW22 | **The open question, answered** [A] | The paper says "we do not know whether it holds in places much warmer or colder than ours, and would like to be told". The question is a real one: bench work done somewhere colder, higher or wetter than both places answers it, and makes a reply paper. **Runs on** the place the work was done in | **Lets** an expedition, a ship or a far base do research that home cannot. **Stops** nothing. **Changes** where research is done. **Noticed by** both authors' towns | C#, checked when a round is made | Low |
-| RW23 | **A method sheet works where it hangs** [A] | A few sheets pinned beside a bench; benches of that field work a little faster while they hang. A chart at a hospital bed already does the like in D'thorga Medical [C]. Card `rw-method-sheets` | **Lets** a paper be used, not only read once. **Stops** nothing. **Changes** a laboratory's walls. **Noticed by** the room, a fire | XML and a comp read when the bench's speed is asked, cached by the room | None |
+| RW23 | **A method sheet works where it hangs** [O that it is built, and its size, card `rw-method-sheets`, 29 Dec 2026: "Yes, small"; A] | Sheets pinned beside a bench; benches work a little faster while they hang. **At most three sheets count in a room, 2% each, and only for projects in the sheet's own field** [O chose the option; the figures are authored, A]: 6% at most, and a fire can take it away. A chart at a hospital bed already does the like in D'thorga Medical [C] | **Lets** a paper be used, not only read once. **Stops** nothing. **Changes** a laboratory's walls. **Noticed by** the room, a fire | XML and a comp read when the bench's speed is asked, cached by the room | None |
 | RW24 | **More kinds, as data** [A] | A review (RW5), a rebuttal (from a disagreement), a data paper (from an ask met), a field report, a prize essay (RW3), a thesis, a talk on tape, a map that shows a place, an elder's knowledge written down, a last paper when a town falls. Each a Def with its worker | **Lets** another mod add a kind in XML. **Stops** nothing. **Changes** the folder into a library. **Noticed by** nothing by itself | A Def and a worker in place of the list of three. **A save conversion**, and a "For modders" changelog line | None |
 | RW25 | **The academy's pages** [A] | What towns really worked on this quadrum, and the colony's own paper where it published, printed in the towns' papers (GZ27 to GZ31). Paid for in papers sent, never silver | **Lets** the colony see the region's research. **Stops** nothing. **Changes** nothing. **Noticed by** readers | Waits on the towns' papers, which are on no list | None |
 | RW26 | **Offprints as gifts** [A] | Worth less than its paper to a trader; to a researcher whose season's interest it matches, it earns trust. **Runs on** the researcher's real interest this season | **Lets** a spare copy be a courtesy. **Stops** it being sold for gain: a printed paper is worth less than what it is printed on (built). **Changes** little. **Noticed by** the researcher | XML and a gift rule | None |
@@ -127,11 +137,11 @@ first is built].
 
 | # | Row | What it is, and what it runs on | Lets · stops · changes · noticed by | Kind and cost | Risk |
 | --- | --- | --- | --- | --- | --- |
-| RW28 | **One budget for everything unasked** [O, card 1] | "How busy the mail is" (Quiet, Normal, Lively) becomes the one budget every unasked letter draws from. Each kind keeps its own limit beneath it (IN37's "one a quadrum", a prince's three asks). What does not fit waits or is dropped, by its kind's own rule. **Mail that answers the player's own letter never draws on it** | **Lets** new kinds be added without more mail. **Stops** two unasked letters where one was the day's share. **Changes** what the setting covers: its question in the setup wizard is asked again. **Noticed by** every sender, who writes less when the box is full | C#, one counter a home, read when a sender would write | None. **Changes built behaviour**: the busy-setting rows among test rows 1828 to 1912 are taken back by the version that builds it |
-| RW29 | **The board** [A] | For sale, wanted, lost and found, births, deaths, warnings: worked out from the world when the window opens and saved nowhere. **It never alerts.** Each notice holds what its poster knows, with its age (GZ28): the world is honest, and two towns may still disagree. The home that our circulars and classifieds (MD12) and the towns' digest (GZ29) were waiting for. Card `rw-board` | **Lets** the world be read at leisure. **Stops** nothing. **Changes** where colour lives: out of the inbox. **Noticed by** nobody until the player answers a notice, which is then mail | C#, only while its window is open. Saves nothing | None |
+| RW28 | **One budget for everything unasked** [O, card 1] | "How busy the mail is" (Quiet, Normal, Lively) becomes the one budget every unasked letter draws from. Each kind keeps its own limit beneath it (IN37's "one a quadrum", a prince's three asks). What does not fit waits or is dropped, by its kind's own rule. **Mail that answers the player's own letter never draws on it.** "Every unasked letter draws on the one budget" **becomes a written rule of the radio, held by a code guard, when slice `rw-s1` is built** [O, card `rw-budget-rule`, 29 Dec 2026] | **Lets** new kinds be added without more mail. **Stops** two unasked letters where one was the day's share. **Changes** what the setting covers: its question in the setup wizard is asked again. **Noticed by** every sender, who writes less when the box is full | C#, one counter a home, read when a sender would write | None. **Changes built behaviour**: the busy-setting rows among test rows 1828 to 1912 are taken back by the version that builds it |
+| RW29 | **The board** [O that it is built, and where it lives, card `rw-board`, 29 Dec 2026: "Both"; A] | For sale, wanted, lost and found, births, deaths, warnings. **It lives in two places** [O]: **a tab of the Mail and data window**, live, worked out from the world when the window opens and saved nowhere; and **the colony's gazette, which prints a pick of it in each issue**, as old as the issue. **It never alerts.** Each notice holds what its poster knows, with its age (GZ28): the world is honest, and two towns may still disagree. The home that our circulars and classifieds (MD12) and the towns' digest (GZ29) were waiting for | **Lets** the world be read at leisure, on the screen or on paper. **Stops** nothing. **Changes** where colour lives: out of the inbox. **Noticed by** nobody until the player answers a notice, which is then mail; a printed pick is read by whoever reads that issue | C#. The tab works only while its window is open and saves nothing; the pick is chosen once, when an issue is made | None |
 | RW30 | **Everyday news made true** [A] | The mail record says town news is "made up: towns have no weddings or harvests of their own". Since then towns have real harvests, halls, wars and pasts [C]. The board and a town's letters read those | **Lets** small talk be evidence. **Stops** nothing. **Changes** what a careful reader can learn. **Noticed by** nobody | C#, in the letter's worker | None |
 | RW31 | **Carriers as data** [A; H] | Each from something built: a trader's caravan takes a letter (slow, free, lost if the caravan is); a ship's packet; our aircraft and a drop by parachute; a relay of operators hop by hop, as a radiogram with its word count; a rider with a satchel from towns that keep no radio. After the pigeon post into Paris of 1870 and 1871, which carried many thousands of messages on film [S6] | **Lets** a letter go where no link reaches. **Stops** nothing. **Changes** a way from a postmark into a route that can be lost. **Noticed by** whoever carries it | A Def and a worker in place of the routing fixed in code | Low: a carried letter can be lost, and says so |
-| RW32 | **New unasked kinds, each from a real cause** [A] | A seed list from a town's garden; a catalogue of a town's real stock, as a book to leaf through; a questionnaire; a letter for someone who has died; a complaint that the colony's own transmitter is dirty (the noise really measured: `machine-noise`). **Two were older rows**: a town in hard times writing is MA22 (card `rw-ma22`), and a listener's report is MA36, which waits for the station on the air | **Lets** the world write for reasons. **Stops** nothing. **Changes** nothing unless answered. **Noticed by** the writer, if nobody answers | XML, a `WorldLetterDef` each. All draw on RW28 | Low |
+| RW32 | **New unasked kinds, each from a real cause** [A] | A seed list from a town's garden; a catalogue of a town's real stock, as a book to leaf through; a questionnaire; a letter for someone who has died; a complaint that the colony's own transmitter is dirty (the noise really measured: `machine-noise`). **Two were older rows**: a town in hard times writing is MA22, **which the owner chose to have built, for friendly towns** [O, card `rw-ma22`, 29 Dec 2026; slice `rw-s24`], and a listener's report is MA36, which waits for the station on the air | **Lets** the world write for reasons. **Stops** nothing. **Changes** nothing unless answered. **Noticed by** the writer, if nobody answers | XML, a `WorldLetterDef` each. All draw on RW28 | Low |
 | RW33 | **New things to send** [A] | Seeds, a recipe, condolences after a town is hit, a will, a wanted notice with a reward, and a letter to be opened in five years (kept in the keepsake of [GN41](genomes.md) where D'thorga Genomes is in the game; in the mailbox otherwise) | **Lets** the colony be the one who writes first. **Stops** nothing. **Changes** nothing by itself. **Noticed by** the town, the person | XML, a `SatelliteMailDef` each | Low |
 | RW34 | **Mail from those who are not friends** [A] | An exile writing in secret; forms in triplicate from an empire; bursts from machines that are not for us, logged and never answered. (A commander's letter after a raid is FA87's.) | **Lets** the inbox hold more than friends. **Stops** nothing. **Changes** nothing unless answered. **Noticed by** the exile's own faction, if the letters are ever found (FC42's rule) | XML and a worker. All draw on RW28 | Low |
 | RW35 | **The stranger's honesty, from who wrote** [O, card 4] | A stranger is a real person in a real town. What kind of town it is decides whether they lie, and the postmark is the clue, as false letters already have a real forger and a clue [C] | **Lets** a careful player tell. **Stops** nothing: a careless one still pays. **Changes** a roll into a fact. **Noticed by** the forger's town | C#, when the letter is written | None. **Changes built behaviour**: test row 1501 ("about one in six sends back five times what you paid") is taken back by the version that builds it |
@@ -251,21 +261,31 @@ days before "honest data, not dice". Should the stranger's honesty change?
 
 What follows: RW35.
 
+### Nine more answers, by card (29 Dec 2026)
+
+Answered by card, each with no words added [O for the answers; A for the cards, their options
+and what follows]. **Seven follow the agent's lean. Two do not**: `rw-board` (the lean was the tab alone) and `rw-outside-help` (the lean was to count
+new ways inside the town's 40%).
+
+| Card and its question | The owner chose | Offered and not chosen | What follows |
+| --- | --- | --- | --- |
+| `rw-first`: which slice should be built first, if any | **The mail budget first** | Open the kinds first · Both, the budget then the kinds · Nothing yet | **A go to build `rw-s1`** [A: read from the question, "built first, if any", and from "Nothing yet" being offered and not chosen]. `rw-s2` has no go: "Both" was offered and not chosen. Nothing is built by this record |
+| `rw-board`: where the world's small notices live (RW29) | **Both** | A tab of the Mail and data window (the agent's lean) · Pages of the gazette · No board | The tab is live; the colony's gazette prints a pick of it in each issue. `rw-s5` no longer waits on a card. The pick uses the gazette that is built (GZ1 to GZ8), never the towns' own papers, which are on no list [A] |
+| `rw-method-sheets`: may a method sheet pinned beside a bench speed benches of its field (RW23) | **Yes, small** | Yes, as the room's own bonus · No | At most three sheets count in a room, 2% each, for projects in the sheet's field only [authored]. `rw-s12` no longer waits on a card |
+| `rw-gathering`: should a real town host a yearly meeting of researchers (RW4) | **By travel and by radio** | By radio only · By travel only · No gathering | Both ways are built together. A person travels, so the journey keeps its own setting, on [A]. `rw-s10` no longer waits on a card, and comes after `rw-s1` because its invitation is unasked mail [A] |
+| `rw-prize`: should a town's academy set a question each year, from what it truly lacks (RW3) | **Yes, only from towns that trust the colony** | Yes, a question a year for each town with a researcher · No | Fewer questions, each from somebody known. `rw-s9` no longer waits on a card, and comes after `rw-s1` because the question is unasked mail [A]. How much trust is enough is for the slice's plan |
+| `rw-stored-mind-round`: does research done by a stored mind count as bench work in a round of joint research | **It counts, as a person's** | It counts as machine help · It counts at half · It does not count | A mind is a person (SV84) and a copy is its own person (SV87), so each one's research is bench work and is sent. The town's 40% still holds. `sv-s9` of `config/designs/sv.json` no longer waits on a card, and its plan must have `JointResearch.Count()` count a stored mind [A] |
+| `rw-ma22`: a town in hard times writes (MA22), put again | **Yes, friendly towns in hard times** | That, and the road to peace · Leave it | A friendly town short of food, medicine or fighters asks for help; what is sent shortens its hard time, and the letter shows by how much. **The road to peace is not chosen** and stays a design of its own. `rw-s24` no longer waits on a card; it still comes after `rw-s1` |
+| `rw-outside-help`: how much of one project may come from outside the bench | **New ways are extra** | New ways count inside the town's 40% (the agent's lean) · One cap of 40% for everything | Each new way adds its own small share above both caps; the caps stay as built. [Rule 4](#four-rules-the-record-rests-on) is rewritten. **It raises a question the card did not ask**: how small, and how much together. That is card `rw-extra-share`, which `rw-s11` waits on |
+| `rw-budget-rule`: should "every unasked letter draws on the one budget" become a written rule | **A rule for the radio, with its guard** | That, and both rules for every game · No rule | The rule goes in `src/PhobosRadio/AGENTS.md` and its guard in `config/code-guards.json` **when `rw-s1` is built, not before**. The two rules for every game (one budget for whatever a game sends unasked; a late consequence names its cause) are not written anywhere: they can be asked again when a second game needs them [A] |
+
 ## Cards that wait
 
-In `config/decisions.json`, each with its options and the agent's lean [A]:
+One, in `config/decisions.json`, with its options and the agent's lean [A]:
 
-| Card | The question |
-| --- | --- |
-| `rw-first` | Which slice is built first, if any |
-| `rw-board` | The board (RW29): a tab of the Mail and data window, pages of the gazette, both, or not |
-| `rw-method-sheets` | May method sheets pinned beside a bench speed it (RW23) |
-| `rw-gathering` | The yearly gathering (RW4): by travel and by radio, one of the two, or not |
-| `rw-prize` | The prize question (RW3) |
-| `rw-stored-mind-round` | Does a stored mind's research count as bench work in a round (for slice `sv-s9`) |
-| `rw-ma22` | A town in hard times writes: MA22, put again with what has changed since 7 Dec 2026 |
-| `rw-outside-help` | Whether a town's 40% and the machines' quarter stay two caps or become one |
-| `rw-budget-rule` | Whether "every unasked letter draws on the budget" becomes a rule of the radio, and two rules for every game |
+| Card | The question | The options | The agent's lean |
+| --- | --- | --- | --- |
+| `rw-extra-share` | New ways of helping a project are extra: how much may they add to one project, all together | 5% a way, 15% together · 2% a way, 10% together · 5% a way, no ceiling · Decide with each way | **5% a way, 15% together**: it keeps the owner's choice whole, and the bench still keeps a fifth of every project |
 
 **No card asks about the grim rows**: the owner's dealings rules of 24 Dec 2026 already cover them, and are not asked again.
 
@@ -293,11 +313,11 @@ files and its waits, the rows below in their own records, and the handoffs in `.
 | List and slice | What changed, 29 Dec 2026 |
 | --- | --- |
 | `sv.json`, `sv-s2` (go given, not built) | Two more files: `JointResearch.cs` and `JointPaper.cs` |
-| `sv.json`, `sv-s9` (stored minds at work) | **A question it had not met:** a round counts only bench work by the colony's people, so a stored mind's research would count as "progress from elsewhere" and never be sent. It waits on card `rw-stored-mind-round` |
+| `sv.json`, `sv-s9` (stored minds at work) | **A question it had not met:** a round counts only bench work by the colony's people, so a stored mind's research would count as "progress from elsewhere" and never be sent. **Answered the same day** [O, card `rw-stored-mind-round`]: it counts, as a person's. The slice's wait on the card is removed |
 | `fc.json`, `fc-s5` (the key, "earned by joint research") | Comes after `rw-s6`, which builds the result that is a thing its row FC16 leans on. Before today nothing built it |
 | `wi.json`, `wi-s6` (towns come to you, IN37) | Comes after `rw-s1`: its letters draw on the one budget. Its own "at most one a quadrum" stays as the kind's limit beneath it |
 | `fa.json`, `fa-s8` (commanders who write, FA87) | Comes after `rw-s1`, for the same reason |
-| `rw.json` (new) | Adopts DL75, DL76, DL78, DL79 and DL86, so the Design progress page shows them; and MA22, in a slice of its own that its card holds |
+| `rw.json` (new) | Adopts DL75, DL76, DL78, DL79 and DL86, so the Design progress page shows them; and MA22, in a slice of its own. **After the nine answers**: `rw-s1` has its go and names the radio's rules file; `rw-s5`, `rw-s9`, `rw-s10`, `rw-s12` and `rw-s24` lose their card waits; `rw-s9` and `rw-s10` come after `rw-s1`; `rw-s11` waits on card `rw-extra-share` |
 
 **Left as they are:** `sv-s19` (RW11 comes after it); `fc-s12` (RW9, RW10 and RW12 come after it); `gn-s8` (RW33 and RW61 use its
 keepsake where it exists).
@@ -309,17 +329,18 @@ on the air (MA36).
 
 | Record | What was rewritten or added |
 | --- | --- |
-| [Data over the radio](radio-data-links.md) | "Nothing is traded" gains the owner's card 2; "Why it cannot be worked round" gains a row for paid work; DL74 is marked as a coin flip to become a measure (RW8); "Later, as the owner picks" points to list `rw`; "a patient's notes, a crop's figures" points to RW1 |
+| [Data over the radio](radio-data-links.md) | "Nothing is traded" gains the owner's card 2; "Why it cannot be worked round" gains a row for paid work; DL74 is marked as a coin flip to become a measure (RW8); "Later, as the owner picks" points to list `rw`; "a patient's notes, a crop's figures" points to RW1. **After the nine answers**: "The most a town does" says that new ways are extra, above the 40% |
 | [Radio mail](radio-mail.md) | The odds of an honest stranger gain the owner's card 4; "How often" gains the budget; "Everyday news: made up" is marked as no longer true of the world |
 | [Care mail](radio-care-mail.md) | "How busy the mail is" gains today's card: the same setting, a wider reach |
-| [Mail answers](radio-mail-answers.md) | MA22 is put again (card `rw-ma22`), never as a new idea; MA36 is where the listener's report belongs |
-| [Mail and data connections](mail-and-data-connections.md) | MD12 and MD7 are taken up as the board; MD10 as a go-and-look ask; MD14 beside RW20 and RW52 |
-| [The colony gazette](colony-gazette.md) | GZ28 governs the board. The first plan said the board was "all of it true", which was wrong |
-| [The computers kit](computers-kit.md) | **Corrected against the first plan**: CK29's cap is built, at a quarter of a project, on the owner's cards of 13 Dec 2026. It is not open. Card `rw-outside-help` asks only how it sits beside a town's 40% |
+| [Mail answers](radio-mail-answers.md) | MA22 is put again (card `rw-ma22`), never as a new idea, **and chosen: friendly towns in hard times**; MA36 is where the listener's report belongs |
+| [Mail and data connections](mail-and-data-connections.md) | MD12 and MD7 are taken up as the board, **which the owner chose to have as a tab and in the gazette**; MD10 as a go-and-look ask; MD14 beside RW20 and RW52 |
+| [The colony gazette](colony-gazette.md) | GZ28 governs the board. The first plan said the board was "all of it true", which was wrong. **After the nine answers**: the colony's own paper prints a pick of the board in each issue (card `rw-board`) |
+| [The computers kit](computers-kit.md) | **Corrected against the first plan**: CK29's cap is built, at a quarter of a project, on the owner's cards of 13 Dec 2026. It is not open. Card `rw-outside-help` asked only how it sits beside a town's 40%, **and the answer leaves it as built**: new ways are extra, above both caps |
 | [Client states and wars](client-states-wars-diplomacy.md) | CS8 is RW17's road for a client state |
 | [The fine chemicals works](chemistry-fine-chemicals.md) | FC16 names `rw-s6` as where "earned" is built; FC42's witnesses are the ledger the grim rows share |
 | [Mail and data from anywhere](remote-mail-and-data.md) | New rows X51 to X53: the board at a networked desk, a paper's real figure on a screen, long affairs seen from a desk |
 | [Altered Carbon: the plans](altered-carbon-plans.md) | The fault above |
+| [Altered Carbon tie-ins](altered-carbon-tie-ins.md) | **After the nine answers**: a stored mind's research counts as a person's bench work in a round (card `rw-stored-mind-round`), said beside SV17 to SV22 |
 | [The weather station](weather-station.md), [numbers stations](numbers-stations.md), [ground listening](ground-listening.md), [the radio station](radio-broadcast-station.md), [the living economy, next](living-economy-next.md) | Each has a payoff that comes later or a letter sent unasked. One line each: built as a long affair, drawing on the one budget, never a mechanism of its own |
 
 A "linked from" line and nothing else, because the tie is real and nothing in them changes: [world industry](world-industry.md),
@@ -334,7 +355,8 @@ A "linked from" line and nothing else, because the tie is real and nothing in th
 - **The queue:** none waited (0 not taken, 6 taken).
 - **`.local/handoff/2026-12-13-computers-kit-after-arrays.md`**, the one live handoff this touches, gained two notes dated 29 Dec 2026:
   at its item 2, to ask in the same cards whether a research paper is a file of its own kind; at its item 5, that the report counting
-  letters not yet on the notice layer is the same count the budget needs.
+  letters not yet on the notice layer is the same count the budget needs. **After the nine answers** its item 5 says that `rw-s1`
+  has its go and that the guard is chosen (card `rw-budget-rule`).
 - **Overtaken, left as they are:** the mail answers handoff of 7 Dec 2026, MD17's and MD18's of 8 and 9 Dec 2026, the gazette's 4b.
 
 ### What a later build would change in what exists
@@ -345,8 +367,10 @@ Named in the slices, and changed only then:
 - **The setup wizard:** the question for "How busy the mail is" raises its `version`, so players who saw it are asked again.
 - **Saves:** a paper saves its kind from a fixed list. Opening the kinds (`rw-s2`) needs a save conversion and a "For modders"
   changelog line, as the stability rule asks before the first public release.
-- **A rule, on the owner's word** (card `rw-budget-rule`): "every unasked letter draws on the budget", in `src/PhobosRadio/AGENTS.md`,
-  held by a code guard.
+- **A rule, on the owner's word** [O, card `rw-budget-rule`, 29 Dec 2026: "A rule for the radio, with its guard"]: "every unasked
+  letter draws on the budget", in `src/PhobosRadio/AGENTS.md`, held by a code guard that refuses a new sender which does not ask the
+  budget. Both are written in the commit that builds `rw-s1`.
+- **The colony's gazette** gains a pick of the board in each issue (card `rw-board`), when `rw-s5` is built.
 
 ### Earlier choices this changes
 
@@ -355,7 +379,8 @@ Named in the slices, and changed only then:
 | "Nothing is traded" (the agent's, from the owner's "you can still cheese it") | 3 Dec 2026 | RW15 pays for measured bench work in goods and favours (card 2) |
 | "How busy the mail is": one setting, three buttons, for friends by letter | 5 Dec 2026 | RW28 widens the same setting to all unasked mail (card 1) |
 | One prince in six is real ("jokes, truths and traps") | 4 Dec 2026 | RW35 replaces the roll with who wrote (card 4) |
-| MA22 not chosen ("Build soil and seed by post") | 7 Dec 2026 | Not changed: put again as a card, with what has changed |
+| MA22 not chosen ("Build soil and seed by post") | 7 Dec 2026 | **Changed** [O, card `rw-ma22`, 29 Dec 2026]: put again with what has changed, and chosen for friendly towns in hard times. The road to peace is still not chosen |
+| The most a town does: 40% of a project, "over all rounds and papers' starts" | 3 Dec 2026 | Kept as built. **New ways of helping are extra, above it and above the machines' quarter** [O, card `rw-outside-help`, 29 Dec 2026] |
 | A paper gives a small start; the folder takes our papers only | 3 Dec 2026 | Kept. New kinds go in the same folder |
 | The analytical lab set aside | 11 Dec 2026 | Kept: rule 4, no new bench |
 | The Research Commission left alone | 3 Dec 2026 | Kept: no row touches it |
@@ -365,7 +390,7 @@ Named in the slices, and changed only then:
 | Concern | The answer |
 | --- | --- |
 | **Speed** (the radio's first rule) | Nothing each tick. Long affairs are looked at once a day and come due from events that already fire; real figures are fixed when a paper is made and drawn only while it is open; the board is worked out only while its window is open. Each row states its cost |
-| **Save size** | A long affair is the built affair plus one fact, with a cap (RW41). The board saves nothing |
+| **Save size** | A long affair is the built affair plus one fact, with a cap (RW41). The board's tab saves nothing; a pick printed in the gazette is kept as that issue keeps its other pages |
 | **Power cuts** | Nothing writes outside the save |
 | **Any mod list** | No row names a mod or a project. Kinds are Defs; fields sort other mods' research as today |
 | **Other modders** | `rw-s2` turns the fixed kinds into Defs with workers, and `examples/DthorgaMailExample` gains a paper kind and a long affair |
@@ -378,22 +403,24 @@ Named in the slices, and changed only then:
 
 ## An order of slices (agent's default)
 
-None has a go. The list is `config/designs/rw.json`.
+**Only `rw-s1` has a go** [O, card `rw-first`, 29 Dec 2026]. The list is `config/designs/rw.json`. **Since the owner chose the rule and its
+guard** (card `rw-budget-rule`), a slice that adds a sender of unasked mail comes after `rw-s1`: the list says so for `rw-s4`, `rw-s5`,
+`rw-s9`, `rw-s10`, `rw-s16` and `rw-s24`, and the guard holds any other [A].
 
 | Slice | What | Rows | Waits for |
 | --- | --- | --- | --- |
-| `rw-s1` | **One budget for unasked mail**, and the two built rolls made honest | RW8, RW28, RW35 | A go |
+| `rw-s1` | **One budget for unasked mail**, and the two built rolls made honest; the radio's rule and its guard | RW8, RW28, RW35 | **Nothing: it has its go**, and is built first |
 | `rw-s2` | **Open the kinds**: paper kinds, payback kinds, the ways of a round and the mail ways' routing become Defs. No new behaviour | RW24, RW37 | A go |
 | `rw-s3` | **Papers that keep their promises**: real figures, the reprint, the last copy, the open question, true acknowledgements | RW19 to RW22, RW27 | `rw-s2`, `sv-s2` |
 | `rw-s4` | **Long affairs**: comes due on a fact, the report, and three of them (the sealed envelope, the swindle, the pen friend who rises) | RW39 to RW41, RW43, RW48, RW50 | `rw-s1`, `sv-s2` |
-| `rw-s5` | **The board**, and everyday news made true | RW29, RW30 | `rw-s1`; card `rw-board` |
+| `rw-s5` | **The board**, as a tab and as a pick in the gazette, and everyday news made true | RW29, RW30 | `rw-s1`; a go |
 | `rw-s6` | **Payback from a town's real state**: a result that is a thing, honours and names, what shows in their trade. `fc-s5` comes after it | RW13, RW14, RW38, DL75 | `rw-s2` |
 | `rw-s7` | New asks | RW1 | `rw-s2` |
 | `rw-s8` | The appointed hour | RW2 | `rw-s6` |
-| `rw-s9` | The prize question | RW3 | Card `rw-prize` |
-| `rw-s10` | The gathering | RW4 | Card `rw-gathering` |
-| `rw-s11` | Reading written up; a specimen lent; the colony as the subject | RW5 to RW7 | `rw-s2` |
-| `rw-s12` | Method sheets | RW23 | Card `rw-method-sheets` |
+| `rw-s9` | The prize question, from towns that trust the colony | RW3 | `rw-s1`; a go |
+| `rw-s10` | The gathering, by travel and by radio | RW4 | `rw-s1`; a go |
+| `rw-s11` | Reading written up; a specimen lent; the colony as the subject | RW5 to RW7 | `rw-s2`; card `rw-extra-share` |
+| `rw-s12` | Method sheets: three in a room, 2% each, in their own field | RW23 | A go |
 | `rw-s13` | Commissioned work, paid in stages | RW15 | `rw-s4`, `rw-s6` |
 | `rw-s14` | It pays in the person, in the town and in news | RW16 to RW18 | `rw-s6`, `sv-s2` |
 | `rw-s15` | The academy's pages; offprints | RW25, RW26 | The towns' own papers (GZ27 to GZ31, on no list) |
@@ -405,12 +432,16 @@ None has a go. The list is `config/designs/rw.json`.
 | `rw-s21` | A season away | DL78 | As its record left it |
 | `rw-s22` | Rounds overheard | DL79 | As its record left it |
 | `rw-s23` | Research taken | DL86 | As its record left it |
-| `rw-s24` | A town in hard times writes | MA22 of [mail answers](radio-mail-answers.md) | `rw-s1`; card `rw-ma22` |
+| `rw-s24` | A friendly town in hard times writes | MA22 of [mail answers](radio-mail-answers.md) | `rw-s1`; a go |
 
 ## Limits and unknowns
 
 - **Nothing here was seen in the game.** Every "built" is the word of the code or of a record, read on 29 Dec 2026.
-- **Every figure is authored** [A]: the cap of 24 affairs, the three papers that make a specialist, "a few" method sheets.
+- **Every figure is authored** [A]: the cap of 24 affairs, the three papers that make a specialist, and the method sheets' three in a
+  room at 2% each (the owner chose the option that carried those figures).
+- **Left for the slices' plans after the nine answers**: how much trust makes a town send its prize question (RW3); what the radio way
+  of the gathering gives beside the journey (RW4); how the gazette chooses its pick of the board, and how an issue keeps it (RW29);
+  which hard times count for MA22 and how much each thing sent shortens them; and the size of each extra share (card `rw-extra-share`).
 - **How a town's kind decides a stranger's honesty** (RW35) is not worked out: which measures of a town count is for the slice's plan.
 - **Which fields hold real figures** (RW19) was not counted. Farming, medicine, radio and power plainly do; several of the fifteen may
   have none, and keep a sketch.
@@ -420,11 +451,13 @@ None has a go. The list is `config/designs/rw.json`.
 
 ## Who chose what
 
-- **[O]** The six wishes; that this is research and record only; the four answers of 29 Dec 2026; that the plan be worked against the
+- **[O]** The six wishes; that this is research and record only; the four answers of 29 Dec 2026 and the nine by card the same day,
+  among them the go for `rw-s1` and that new ways of helping are extra; that the plan be worked against the
   other designs and their handoffs; the dealings rules of 24 Dec 2026 that the grim rows follow; "honest data, not dice"; the intent of
   8 Dec 2026 that a consequence need not be foreseen.
-- **[A]** Every row, name, figure and grade; the four rules; the order of slices; the cards that wait and each lean; which older rows
-  each idea turned out to be.
+- **[A]** Every row, name, figure and grade; the four rules, but for rule 4's last part; the order of slices; every card, its options
+  and its lean; which older rows each idea turned out to be; what follows from each answer, where the answer's own words do not say
+  it (that `rw-first` is a go to build, which rows are "new ways", and which slices come after `rw-s1`).
 
 ## Sources
 
