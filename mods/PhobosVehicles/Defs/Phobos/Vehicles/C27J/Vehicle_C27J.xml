@@ -857,6 +857,10 @@
           </landingProperties>
         </launchProtocol>
       </li>
+      <!-- It carries no gun as built, but its tree fits the MC-27J gun kit, and Vehicle Framework's turret upgrade needs this comp to hold
+           it: without it the kit counted as fitted and its cannon was refused (the owner's report of 28 Dec 2026; D'thorga Vehicles
+           0.184.1). scripts/check-upgrade-trees.py now refuses a tree that fits a gun on a vehicle without it. -->
+      <li Class="Vehicles.CompProperties_VehicleTurrets" />
       <!-- Its upgrades: UpgradeTree_C27J.xml. -->
       <li Class="Vehicles.CompProperties_UpgradeTree">
         <def>Phobos_C27J_UpgradeTree</def>

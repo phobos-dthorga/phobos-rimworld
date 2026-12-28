@@ -4,6 +4,26 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.958.2] - 2026-12-28 - Draft
+
+The owner's report of 28 Dec 2026: the C-27J's gun kit, fitted, with no gun (D'thorga Vehicles 0.184.1 mends its Def). Vehicle Framework mounts an upgrade's weapons once, as it is fitted, so a vehicle
+fitted while its Def was wrong would have stayed without them. The mend (FittedGunMend, with its rule FittedGunRule), its message's words and test row 3321 are the agent's choices, for the owner to
+revise. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **A weapon upgrade that was fitted without its weapon gets it when the save is loaded.** This puts right a C-27J Spartan's gun kit, or a survey truck's smoke dischargers, fitted before D'thorga
+  Vehicles 0.184.1. A message names the vehicle, the upgrade and the weapon.
+
+### For modders
+
+- The mend works on any upgrade tree. When a vehicle is placed on a map, each turret a fitted node's Vehicles.TurretUpgrade adds and the vehicle does not carry is mounted, unless a fitted node takes
+  that key off. A vehicle whose Def has no Vehicles.CompProperties_VehicleTurrets is left alone: nothing can hold a turret on it, so give its Def one.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.958.1] - 2026-12-28 - Draft
 
 Found by the audit the owner called on 28 Dec 2026 ("a bug and issue hunt for the past few days of changes"), from test row 2214, which the test list had taken back for this fault. The fix, its one

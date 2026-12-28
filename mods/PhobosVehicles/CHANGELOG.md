@@ -4,6 +4,21 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.184.1] - 2026-12-28 - Draft
+
+The owner's report of 28 Dec 2026: the C-27J's gun kit, fitted, with no gun. The aircraft's Def lacked Vehicle Framework's turret comp, as the Osprey's had until 0.82.0, so Vehicle Framework threw as the
+kit was fitted and still counted it as fitted. The survey truck's Def had the same gap, found by the check this adds to scripts/check-upgrade-trees.py, which now refuses a tree that fits a gun on a
+vehicle of ours that cannot hold one. The kit's test row is 617; the mend's is 3321 (D'thorga Framework 0.958.2). No setting is added, removed or given a new default.
+
+### Fixed
+
+- **The C-27J Spartan's MC-27J gun kit now mounts its 30 mm side gun.** Before, the kit took its materials and counted as fitted, but the aircraft had no gun and no button for one.
+- **The survey truck's smoke dischargers now mount too.** They had the same fault.
+
+### Save compatibility
+
+- Safe to update mid-game. A kit you fitted before this version gets its gun when the save is loaded, with D'thorga Framework 0.958.2 or newer. There is no need to remove it and fit it again.
+
 ## [0.184.0] - 2026-12-28 - Draft
 
 Two of the owner's answers of 28 Dec 2026: slice f35-s19 (docs/development/vehicle-f35b-signature-sensors.md, JS24; docs/development/vehicle-f35b-keeping.md, JK19 and JK23; test rows 3318 to 3320). Needs

@@ -19,6 +19,10 @@ Also fails a node whose icon or overlay names a picture of ours (a path under Ph
 Busbar's jammer mast was given an icon still to be drawn): Vehicle Framework draws a missing icon as nothing and throws, so the Upgrades
 tab stops drawing at that node and every node after it vanishes. Leave graphicOverlays out until the overlay's art exists, and give the
 node a borrowed icon until its own is drawn.
+Also fails a tree that fits a gun (a Vehicles.TurretUpgrade with turrets) on a vehicle of ours whose Def has no
+Vehicles.CompProperties_VehicleTurrets (28 Dec 2026, after the C-27J's gun kit and the survey truck's smoke dischargers, and the Osprey's
+three guns on 19 Nov before them): Vehicle Framework holds every gun in that comp, so without it the upgrade throws as it is fitted, the
+node still counts as fitted, and the vehicle has no gun and no button for one.
 Exit code 1 when anything is wrong.
 """
 import argparse
@@ -31,6 +35,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TREE_TAG = 'Vehicles.UpgradeTreeDef'
 ANY_OF_CLASS = 'Phobos.VehicleSystems.PhobosUpgradeAnyOf'
+VEHICLE_TAG = 'Vehicles.VehicleDef'
+TREE_COMP = 'Vehicles.CompProperties_UpgradeTree'
+TURRETS_COMP = 'Vehicles.CompProperties_VehicleTurrets'
+TURRET_UPGRADE = 'Vehicles.TurretUpgrade'
+COMPS_XPATH = re.compile(r'VehicleDef\[defName="([^"]+)"\]/comps\s*$')
 NODES_XPATH = re.compile(r'UpgradeTreeDef\[defName="([^"]+)"\]/nodes\s*$')
 TIE_IN_FOLDER = re.compile(r'[\\/]Mods[\\/]([^\\/]+)[\\/]')
 MARKER = re.compile(r'^<!-- upgrade-tree: (\S+) -->\s*$')
@@ -73,6 +82,7 @@ class Node:
     tie_in: str | None  # the Mods/<Other> folder that adds it, or None for a node of the tree itself
     size: tuple = DEFAULT_SIZE  # drawSize, in pixels
     pictures: list = field(default_factory=list)  # (what, path): its icon and each overlay's texPath
+    fits_gun: bool = False  # a Vehicles.TurretUpgrade of its adds a turret
 
 
 @dataclass
@@ -103,7 +113,12 @@ def _node(element, source, tie_in):
     return Node(key=(element.findtext('key') or '').strip(), label=(element.findtext('label') or '').strip(),
                 coord=re.sub(r'\s', '', element.findtext('gridCoordinate') or ''), prereqs=_items(element, 'prerequisiteNodes'),
                 excludes=excludes, source=source, tie_in=tie_in, size=_pair(element.findtext('drawSize')) or DEFAULT_SIZE,
-                pictures=_pictures(element))
+                pictures=_pictures(element), fits_gun=_fits_gun(element))
+
+
+def _fits_gun(element):
+    return any(upgrade.get('Class') == TURRET_UPGRADE and upgrade.find('turrets/li') is not None
+               for upgrade in element.findall('upgrades/li'))
 
 
 def _pictures(element):
@@ -197,6 +212,66 @@ def check_layout(tree):
             if ra[0] - gap < rb[2] + gap and rb[0] - gap < ra[2] + gap and ra[1] - gap < rb[3] + gap and rb[1] - gap < ra[3] + gap:
                 problems.append(f'{tree.name}: {a.key} at {a.coord} and {b.key} at {b.coord} touch or overlap: '
                                 f'leave {GRID_SPACING} pixels (one grid step) between them')
+    return problems
+
+
+@dataclass
+class Vehicle:
+    name: str
+    source: str
+    tree: str | None  # the upgrade tree its Def names, its own or a parent's
+    holds_guns: bool  # it, a parent of ours or a patch of ours gives it Vehicle Framework's turret comp
+
+
+def vehicles(mods):
+    """Every vehicle Def of ours with the upgrade tree it names and whether it can hold a gun. A comp counts when the Def lists it, a
+    parent of ours does (comps are inherited), or a patch of ours adds it to that Def's comps. A parent of another author's is not
+    read: Vehicle Framework's own base vehicle has neither comp."""
+    elements, patched = [], set()
+    for path in sorted(mods.rglob('*.xml')):
+        try:
+            root = ET.parse(path).getroot()
+        except ET.ParseError:
+            continue
+        rel = path.relative_to(mods.parent).as_posix()
+        elements.extend((element, rel) for element in root.findall(VEHICLE_TAG))
+        for operation in root.iter('Operation'):
+            match = COMPS_XPATH.search(operation.findtext('xpath') or '')
+            if match and any(li.get('Class') == TURRETS_COMP for li in operation.findall('value/li')):
+                patched.add(match.group(1))
+    named = {element.get('Name'): element for element, _ in elements if element.get('Name')}
+
+    def chain(element):
+        seen = set()
+        while element is not None and id(element) not in seen:
+            seen.add(id(element))
+            yield element
+            element = named.get(element.get('ParentName'))
+
+    found = []
+    for element, rel in elements:
+        name = (element.findtext('defName') or '').strip()
+        if not name or element.get('Abstract', '').lower() == 'true':
+            continue
+        comps = [li for link in chain(element) for li in link.findall('comps/li')]
+        tree = next(((li.findtext('def') or '').strip() for li in comps if li.get('Class') == TREE_COMP), None)
+        found.append(Vehicle(name=name, source=rel, tree=tree or None,
+                             holds_guns=name in patched or any(li.get('Class') == TURRETS_COMP for li in comps)))
+    return found
+
+
+def check_guns(trees, found):
+    """Each vehicle of ours whose tree fits a gun while its Def has no comp to hold one."""
+    problems = []
+    for vehicle in found:
+        tree = trees.get(vehicle.tree)
+        if tree is None or vehicle.holds_guns:
+            continue
+        guns = [node.key for node in tree.nodes.values() if node.fits_gun]
+        if guns:
+            problems.append(f'{tree.name}: {", ".join(guns)} fit{"s" if len(guns) == 1 else ""} a gun, but {vehicle.name} '
+                            f'({vehicle.source}) has no {TURRETS_COMP}: Vehicle Framework throws as the node is fitted, counts it as '
+                            f'fitted and adds no gun; add <li Class="{TURRETS_COMP}" /> to its comps')
     return problems
 
 
@@ -485,6 +560,7 @@ def main(argv=None):
         return 0
     known = textures(Path(args.mods))
     problems = [p for tree in trees.values() for p in check_tree(tree) + check_layout(tree) + check_pictures(tree, known)]
+    problems += check_guns(trees, vehicles(Path(args.mods)))
     problems += check_diagrams(trees, Path(args.docs), args.write)
     for problem in problems:
         print(problem)

@@ -77,6 +77,7 @@ still waiting to be fixed when written up here.
 | Goods on the ground vanish where your code puts a building | `GenSpawn.Spawn` destroys what lies there unless told otherwise | Pass `WipeMode.VanishOrMoveAside` |
 | A Def that inherits from another ignores the figures in its own extension | The parent's extension is kept beside it, and is read first | `<modExtensions Inherit="False">` |
 | "Could not resolve symbol" for one kind of thing only, and an alert that stops working | One text, filled by several callers that each name different placeholders | Fill it in one place that names them all |
+| A vehicle upgrade that adds a gun shows as fitted, with no gun and no button for one | The vehicle's Def has no turret comp for Vehicle Framework to hold it in | Give every vehicle whose upgrades can add a gun an empty `Vehicles.CompProperties_VehicleTurrets` |
 
 ## Red errors when another mod is missing
 
@@ -1071,6 +1072,22 @@ text written with one caller in mind breaks in the other. A check that compares 
 **Ours:** when vehicles and buildings came to share one hydraulics model (Framework 0.784.0), its texts said `{MACHINE}`. The vehicles' "need attention" alert named only `{VEHICLE}` and
 `{SYSTEM}`, so a vehicle low on hydraulic fluid broke the alert. Found on 28 Dec 2026, when the test list took a row back for it. Fixed in Framework 0.958.1: `MachineAttention.Words` fills
 every stage text, and `tests/test_stage_words_placeholders.py` holds the texts to its three names.
+
+## A gun upgrade on a vehicle that cannot hold a gun
+
+**What you see.** A vehicle's upgrade that adds a gun is paid for, built and shown as fitted. The vehicle has no gun, no button for one and nothing drawn. The log has one red error from the
+moment it was fitted, `[VehicleFramework] Unable to unlock Vehicles.TurretUpgrade`, with a `NullReferenceException`, and nothing after that.
+
+**Why.** Vehicle Framework keeps every gun of a vehicle in one comp, `CompVehicleTurrets`. A vehicle with no gun as built does not need it, so its Def leaves it out. A `Vehicles.TurretUpgrade`
+then has nowhere to put its gun: it throws, Vehicle Framework catches the error, and the node is still written down as fitted. It mounts a node's guns only at that one moment (after a load it
+reads them from the save), so adding the comp to the Def later does not help a vehicle already fitted.
+
+**The fix.** Give every vehicle whose upgrade tree can add a gun an empty `<li Class="Vehicles.CompProperties_VehicleTurrets" />` in its `comps`. Check it without the game: for each tree with
+a `TurretUpgrade`, find the vehicle that names the tree and look for the comp.
+
+**Ours:** the C-27J Spartan's gun kit and the survey truck's smoke dischargers, found on 28 Dec 2026 when the owner fitted the kit and saw no gun. The Osprey had the same fault on 19 Nov 2026;
+it was fixed for that one vehicle, with no check, so it came back twice. Fixed in D'thorga Vehicles 0.184.1. `scripts/check-upgrade-trees.py` now refuses such a tree, and D'thorga Framework
+0.958.2 mounts the missing gun on a vehicle already fitted, when its save is loaded (`FittedGunMend`).
 
 ## Catching these before players do
 

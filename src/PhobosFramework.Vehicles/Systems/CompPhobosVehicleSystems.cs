@@ -743,6 +743,8 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         if (Usable) Fittings.GiveFactoryFittings();
         // Framework 0.444.0: what a wrong hit weight cost a vehicle in an older save, given back once.
         if (Usable) Fittings.ReturnLostFittings();
+        // Framework 0.958.2: a gun a fitted upgrade never got (a Def that lacked Vehicle Framework's turret comp) is mounted, once.
+        if (Usable) FittedGunMend.AfterSpawn(Vehicle);
         // Raiders arrive with the journey behind them (Framework 0.192.0, EM5): set once, on another faction's first spawn.
         if (!respawningAfterLoad) RaidFuel.SetOnArrival(this);
         powertrain?.ForgetGround();

@@ -464,6 +464,9 @@
         <fuelConsumptionWorldMultiplier>0.5</fuelConsumptionWorldMultiplier>
         <fuelCapacity>120</fuelCapacity>
       </li>
+      <!-- Empty as built: its tree fits smoke dischargers, and Vehicle Framework's turret upgrade needs this comp to hold them (found with
+           the C-27J's gun kit, 28 Dec 2026; D'thorga Vehicles 0.184.1). -->
+      <li Class="Vehicles.CompProperties_VehicleTurrets" />
       <li Class="Vehicles.CompProperties_UpgradeTree">
         <def>Phobos_SurveyTruck_UpgradeTree</def>
       </li>

@@ -189,6 +189,47 @@ class CheckUpgradeTreesTests(unittest.TestCase):
         self.write('TestMod/Defs/Tree.xml', TREE.replace('<label>Tank A</label>', '<label>Tank A</label><icon>UI/Icons/Other</icon>'))
         self.assertEqual([], self.pictures())
 
+    GUN = ('<label>Tank A</label><upgrades><li Class="Vehicles.TurretUpgrade"><turrets><li><key>Gun</key></li></turrets></li>'
+           '</upgrades>')
+    VEHICLE = ('<?xml version="1.0" encoding="utf-8"?>\n<Defs>{parent}<Vehicles.VehicleDef{attributes}><defName>Test_Truck</defName>'
+               '<comps>{comps}<li Class="Vehicles.CompProperties_UpgradeTree"><def>Test_Tree</def></li></comps>'
+               '</Vehicles.VehicleDef></Defs>\n')
+    HOLDER = '<li Class="Vehicles.CompProperties_VehicleTurrets" />'
+
+    def guns(self, comps='', parent='', attributes='', gun=True):
+        if gun:
+            self.write('TestMod/Defs/Tree.xml', TREE.replace('<label>Tank A</label>', self.GUN))
+        self.write('TestMod/Defs/Vehicle.xml', self.VEHICLE.format(comps=comps, parent=parent, attributes=attributes))
+        return trees.check_guns(trees.gather(self.mods), trees.vehicles(self.mods))
+
+    def test_a_gun_node_on_a_vehicle_that_cannot_hold_one_fails(self):
+        # The C-27J's gun kit (28 Dec 2026): fitted, counted as fitted, and no gun.
+        found = self.guns()
+        self.assertEqual(1, len(found))
+        self.assertIn('Test_Tree: TankA fits a gun, but Test_Truck', found[0])
+
+    def test_a_gun_node_passes_with_the_turret_comp(self):
+        self.assertEqual([], self.guns(comps=self.HOLDER))
+
+    def test_a_tree_with_no_gun_needs_no_turret_comp(self):
+        self.assertEqual([], self.guns(gun=False))
+
+    def test_a_parents_turret_comp_counts(self):
+        parent = f'<Vehicles.VehicleDef Name="TestBase" Abstract="True"><comps>{self.HOLDER}</comps></Vehicles.VehicleDef>'
+        self.assertEqual([], self.guns(parent=parent, attributes=' ParentName="TestBase"'))
+
+    def test_a_turret_comp_added_by_a_patch_counts(self):
+        self.write('TestMod/Patches/Holder.xml', '<?xml version="1.0" encoding="utf-8"?>\n<Patch><Operation Class="PatchOperationAdd">'
+                   '<xpath>Defs/Vehicles.VehicleDef[defName="Test_Truck"]/comps</xpath>'
+                   f'<value>{self.HOLDER}</value></Operation></Patch>\n')
+        self.assertEqual([], self.guns())
+
+    def test_a_gun_node_from_a_tie_in_needs_the_turret_comp_too(self):
+        self.write('TestMod/Mods/Other/Patches/Extra.xml', TIE_IN.replace('<label>Extra</label>', self.GUN.replace('Tank A', 'Extra')))
+        found = self.guns(gun=False)
+        self.assertEqual(1, len(found))
+        self.assertIn('Extra fits a gun', found[0])
+
     def test_the_shipped_trees_pass(self):
         mods = Path(ROOT) / 'mods'
         found = trees.gather(mods)
@@ -196,6 +237,7 @@ class CheckUpgradeTreesTests(unittest.TestCase):
         self.assertGreater(len(found), 0)
         self.assertEqual([], [p for tree in found.values()
                               for p in trees.check_tree(tree) + trees.check_layout(tree) + trees.check_pictures(tree, known)])
+        self.assertEqual([], trees.check_guns(found, trees.vehicles(mods)))
 
 
 if __name__ == '__main__':
