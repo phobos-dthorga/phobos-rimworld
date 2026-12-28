@@ -247,7 +247,7 @@ run**: one addition per shut room at each hourly census, and the places' sums on
 
 | Piece | Where |
 | --- | --- |
-| `BoatReserveRule.WakeShare`, `WakeHours` (game-free, with tests) | `src/PhobosFramework/Rules/BoatReserveRule.cs` |
+| `BoatReserveRule.WakeShare`, `WakeHours` (game-free, with tests) | `src/PhobosFramework.Vehicles/Rules/BoatReserveRule.cs` |
 | `HullReserves.Opened`, `Wake`, `ReturnTank`; `PhobosPlantWaking`; the breathed hours, waking rooms and tank to return on her hull rooms | `src/PhobosFramework.Vehicles/Hulls/` |
 | Her Def without her tank | `mods/PhobosSubmarines/Common/Defs/Phobos/Submarines/Her.xml` |
 

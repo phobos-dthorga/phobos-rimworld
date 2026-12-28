@@ -15,9 +15,6 @@
     <!-- Framework 0.130.0 (step S3): the vehicle rules change power's units through the core's one rule. -->
     <Compile Include="../../src/PhobosFramework/Rules/PowerUnits.cs" Link="Rules/PowerUnits.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/PartLoadRule.cs" Link="Rules/PartLoadRule.cs" />
-    <!-- Framework 0.360.0: the standard atmosphere, which the engine feed rule reads for the air at cruising height. -->
-    <Compile Include="../../src/PhobosFramework/Rules/HingeRule.cs" Link="Rules/HingeRule.cs" />
-    <Compile Include="../../src/PhobosFramework/Rules/AirRule.cs" Link="Rules/AirRule.cs" />
     <!-- Framework 0.423.0: the stages and the time since the last look, which buildings with parts use too. -->
     <Compile Include="../../src/PhobosFramework/Rules/StageRule.cs" Link="Rules/StageRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/ElapsedRule.cs" Link="Rules/ElapsedRule.cs" />
@@ -25,15 +22,39 @@
          with buildings; the vehicle rules still build on them. -->
     <Compile Include="../../src/PhobosFramework/Rules/SystemIntegrator.cs" Link="Rules/SystemIntegrator.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/MachineRules.cs" Link="Rules/MachineRules.cs" />
-    <!-- Framework 0.679.0: Vehicle Framework's step in tiles a tick, kept once in the core's flight speed rule, which air combat and reach
-         read; it reads the world's scale. -->
-    <Compile Include="../../src/PhobosFramework/Rules/WorldFlightSpeedRule.cs" Link="Rules/WorldFlightSpeedRule.cs" />
+    <!-- Framework 0.679.0: the storyteller's rules, which the flight speed rule (the vehicle part's own since 0.951.0) reads beside. -->
     <Compile Include="../../src/PhobosFramework/Rules/StoryRules.cs" Link="Rules/StoryRules.cs" />
     <!-- Framework 0.721.0 (docs/development/walk-in-machines.md, WR2): the cabin layout rule moved into the core, so a building can have an
          inside; its namespace is kept, and the cabin tests read it as before. -->
     <Compile Include="../../src/PhobosFramework/Rules/CabinLayoutRule.cs" Link="Rules/CabinLayoutRule.cs" />
     <!-- Framework 0.857.0: the parachute rule, read by the rule for another author's drops (AuthorDropRule). -->
     <Compile Include="../../src/PhobosFramework/Rules/ParachuteRule.cs" Link="Rules/ParachuteRule.cs" />
+    <!-- Framework 0.951.0 (docs/development/framework-homes.md, slice fh-s5.1): 73 rules only the vehicle part uses moved here from
+         the core with their tests; these are the core rules they, and their tests, lean on. -->
+    <Compile Include="../../src/PhobosFramework/Rules/AmbushRule.cs" Link="Rules/AmbushRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/AttackRunRule.cs" Link="Rules/AttackRunRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/ChargeReserveRule.cs" Link="Rules/ChargeReserveRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/ChargeRules.cs" Link="Rules/ChargeRules.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/CutOutRule.cs" Link="Rules/CutOutRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/DarkAimRule.cs" Link="Rules/DarkAimRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/DepthLadderRule.cs" Link="Rules/DepthLadderRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/EventMarkRule.cs" Link="Rules/EventMarkRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/FlightPathRule.cs" Link="Rules/FlightPathRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/HeavyLandingRule.cs" Link="Rules/HeavyLandingRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/HullPlanRule.cs" Link="Rules/HullPlanRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/LastingRule.cs" Link="Rules/LastingRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/ListViewRule.cs" Link="Rules/ListViewRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/MachineLog.cs" Link="Rules/MachineLog.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/OrbitRule.cs" Link="Rules/OrbitRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/PlantLog.cs" Link="Rules/PlantLog.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/PlantSumsRule.cs" Link="Rules/PlantSumsRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/RollRule.cs" Link="Rules/RollRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/RoomSpoilRule.cs" Link="Rules/RoomSpoilRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/SettleUpRule.cs" Link="Rules/SettleUpRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/SpreadRule.cs" Link="Rules/SpreadRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/StartReserveRule.cs" Link="Rules/StartReserveRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/ToolWearRule.cs" Link="Rules/ToolWearRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/WarheadRule.cs" Link="Rules/WarheadRule.cs" />
   </ItemGroup>
   <ItemGroup>
     <Using Include="Phobos.Framework.Rules" />

@@ -295,7 +295,7 @@ All under `src/PhobosFramework.Vehicles/` unless named.
 | `Systems/CompPhobosVehicleSystems.cs` | The house battery, outlet, fridge and camp-load plumbing in the hub |
 | `Rules/` | `AccessoryRules`, `CampRule`, `CampLayoutRule`, `CabinRoomRule`, `CaravanCookRule`, `LifeAboardRule`, `NightDriveRule` |
 | `src/PhobosFramework/Rules/CabinLayoutRule.cs`, `src/PhobosFramework/Insides/InsideLayout.cs` | Reading a layout, and laying it out on a map (the core's since Framework 0.721.0) |
-| `src/PhobosFramework/Rules/ShelterComfort.cs` | The cab mood's stages |
+| `src/PhobosFramework.Vehicles/Rules/ShelterComfort.cs` | The cab mood's stages |
 | `src/PhobosFramework/Rules/StartReserveRule.cs` | The line a camp load keeps clear of on the starting battery, and when it is held |
 | `src/PhobosFramework.Vehicles.Hygiene/CompPhobosCrewWater.cs` | The crew water tank (Dubs Bad Hygiene) |
 

@@ -229,7 +229,7 @@ All under `src/PhobosFramework.Vehicles/` unless named.
 | `Rules/FuelRateRule.cs` | `FuelUse`, the fading fuel-rate figure, Vehicle Framework's idle share, the rate factor |
 | `Rules/EngineRoundTwoRules.cs` | `StartSequenceRule`, `StripDebrisRule`, `SideTankRule` |
 | `Rules/DescentRule.cs`, `Rules/DriveHeatRules.cs` | Retarders, regeneration, brake fade; gearbox heat |
-| `src/PhobosFramework/Rules/AirRule.cs` | Pressure, density, piston and turbine power with height |
+| `src/PhobosFramework.Vehicles/Rules/AirRule.cs` | Pressure, density, piston and turbine power with height |
 | `Defs/PowertrainDefs.cs` | `PhobosVehicleDrivetrainDef`, its blocks (`EngineXml`, `TurbineXml` …), `LoadoutDrivetrain` |
 | `Defs/ShaftLoadDefs.cs` | `PhobosVehicleShaftLoadDef`, `ShaftLoadNow` |
 | `Systems/Powertrain.cs` | `Powertrain`: building the spec, sampling, mass, ground, engines, hover checks, fuel |

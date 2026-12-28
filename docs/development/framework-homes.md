@@ -1,12 +1,13 @@
 # A home for every piece of the Framework's code
 
 **Status (28 Dec 2026):** the rule, the table of homes, the tool and the gate's check are in place, so nothing new can be put in
-the core without two users. **Three moves are built**: `fh-s4`, protective-gear lines into D'thorga Medical (Framework 0.948.0,
-Medical 0.57.0); `fh-s2.1`, bulk holds and pouring into the vehicle part (Framework 0.949.0, Farming 0.23.1); and `fh-s3.1`, the
-towns' initiative kit into Signals and Society (Framework 0.950.0, Signals and Society 0.574.0, Industry 0.11.1). The other moves
-are the rest of `fh-s2` and `fh-s3`, and `fh-s5` to `fh-s8` in `config/designs/fh.json`; three have the owner's go, and four wait
-for cards. **Six cards wait**; `fh-core-buildings` holds `Rooms`, `Insides`, `Bridges` and `PowerLines`. The figures below are
-from before any move.
+the core without two users. **Four moves are built**: `fh-s4`, protective-gear lines into D'thorga Medical (Framework 0.948.0,
+Medical 0.57.0); `fh-s2.1`, bulk holds and pouring into the vehicle part (Framework 0.949.0, Farming 0.23.1); `fh-s3.1`, the
+towns' initiative kit into Signals and Society (Framework 0.950.0, Signals and Society 0.574.0, Industry 0.11.1); and `fh-s5.1`,
+73 rules only the vehicle part uses (Framework 0.951.0). **The core went from 1,110 files to 1,020**, about 7,000 lines fewer.
+The other moves are the rest of `fh-s2`, `fh-s3` and `fh-s5`, and `fh-s6` to `fh-s8` in `config/designs/fh.json`; three have
+the owner's go, and four wait for cards. **Six cards wait**; `fh-core-buildings` holds `Rooms`, `Insides`, `Bridges` and
+`PowerLines`. The figures below are from before any move.
 
 The owner, 28 Dec 2026: "The Framework mod has become the dumping ground for all new code in general and we need to change that.
 We need to take advantage of the uniqueness of each individual mods' own traits and hone in on that when it comes to the code
@@ -78,7 +79,7 @@ The rule is in [`src/AGENTS.md`](../../src/AGENTS.md), "A mod's own code lives i
 | `fh-s2` | The vehicle part's own folders move into it. **`fh-s2.1`, `Bulk`, is built** (Framework 0.949.0, Farming 0.23.1); `fh-s2.2` is `Rooms`, `Insides` and `Bridges`; `fh-s2.3` is `Stores`, once the screen preview can run the vehicle part | `fh-s2.2`: card `fh-core-buildings` |
 | `fh-s3` | Signals and Society's own folders move into it. **`fh-s3.1`, `Initiatives`, is built** (Framework 0.950.0, Signals and Society 0.574.0, Industry 0.11.1); `fh-s3.2` is `Tapes`, `Operations` and `Computing`, each use inside the core turned round first; `fh-s3.3` is `PowerLines` | The owner's go (given); `fh-s3.3`: card `fh-core-buildings` |
 | `fh-s4` | Medical's `Protection` moves into D'thorga Medical | **Built** (Framework 0.948.0, Medical 0.57.0) |
-| `fh-s5` | Each rule one mod alone uses moves to that mod's own `Rules/`, its tests with it | The owner's go (given) |
+| `fh-s5` | Each rule one mod alone uses moves to that mod's own `Rules/`, its tests with it. **`fh-s5.1` is built**: 73 of the vehicle part's, with 69 test files (Framework 0.951.0). `fh-s5.2` is the 14 vehicle rules a core file that stays still uses; `fh-s5.3` Signals and Society's 50; `fh-s5.4` the small mods' eight | The owner's go (given) |
 | `fh-s6` | The world part: territory, launch, trade, dispatches, the sky, the sea and what each side knows, loaded only with a mod that uses them | Card `fh-parts` |
 | `fh-s7` | Process plants as a part, loaded with D'thorga Chemistry and the others that use them | Card `fh-plants` |
 | `fh-s8` | The vehicle part sorted the same way: 136,000 lines, some of them our own vehicles' and not every vehicle's | Card `fh-vehicle-part`; its own round |
@@ -115,6 +116,12 @@ The rule is in [`src/AGENTS.md`](../../src/AGENTS.md), "A mod's own code lives i
   core for `fh-s5`, since a core rule (`HallRule`) uses one of them; the moved code reads them as any mod reads a core rule.
   Moved code logs through its new mod's log, and a Python test or a code guard that names the folder's path moves its path in
   the same commit (`tests/test_initiative_save_keys.py`, `config/code-guards.json`).
+- **What `fh-s5.1` taught**: the tool's `rules` report counts a rule as one mod's when no other *folder* of the core uses it,
+  but another rule beside it may. So a move is planned file by file: a rule moves only when no core file that stays names its
+  types, which held 14 of 87 back. The rule tests split cleanly (6,031 tests before and after, none lost): each test file that
+  names a moved rule moves too, and the vehicle rule tests' project lists by path the core rules those lean on. Records that
+  name a moved rule by its full path were changed; a table that names it only as `Rules/Name.cs` under a "all in
+  `src/PhobosFramework/`" heading was not, and reads as of its day.
 
 ## The owner's choices to make
 

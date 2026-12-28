@@ -361,8 +361,8 @@ All under `src/PhobosFramework.Vehicles/` unless named.
 | File | What it holds |
 | --- | --- |
 | `src/PhobosFramework/Rules/FlightPathRule.cs`, `RollRule.cs`, `OrbitRule.cs` | Speed, thresholds, forced-landing wear; rolling shares and strips; circles |
-| `src/PhobosFramework/Rules/CruiseRule.cs`, `LineRule.cs`, `RaidLandingRule.cs` | Floor, ceiling, oxygen and factors; ropes, hoist and falls; raid spots |
-| `src/PhobosFramework/Rules/SlingRule.cs`, `WaterDropRule.cs` | Hook capacity, weather, strain, slung flight, drops; the bucket |
+| `src/PhobosFramework.Vehicles/Rules/CruiseRule.cs`, `LineRule.cs`, `RaidLandingRule.cs` | Floor, ceiling, oxygen and factors; ropes, hoist and falls; raid spots |
+| `src/PhobosFramework.Vehicles/Rules/SlingRule.cs`, `WaterDropRule.cs` | Hook capacity, weather, strain, slung flight, drops; the bucket |
 | `Rules/RotorRule.cs`, `TiltrotorRule.cs`, `LandingSurfaceRule.cs`, `PhaseReachRule.cs`, `FormationRule.cs` | Rotor spin, nacelles, dust, phases, rings |
 | `Rules/AvionicsRule.cs`, `AirCombatRule.cs`, `JamFieldRule.cs` | Fit values and amps; aim, dodge, countermeasures, lopsided thrust; fields |
 | `Flight/CompPhobosFlight.cs` (and `.Lines`, `.Raider`, `.Rotors`) | The flight comp: states, orders, ticks, lines, a raider's flight, rotors |

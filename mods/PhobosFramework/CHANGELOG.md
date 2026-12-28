@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.951.0] - 2026-12-28 - Draft
+
+The owner's direction of 28 Dec 2026 ("The Framework mod has become the dumping ground for all new code in general and we need to change that"): slice fh-s5.1 (docs/development/framework-homes.md), the
+first of the rules one mod alone uses to leave the Framework's core. No other mod needs building again. No setting is added, removed or given a new default.
+
+### Changed
+
+- **The vehicle systems' arithmetic now loads only with Vehicle Framework.** The figures behind flight, engines, armour, digging, camps and a hull's loss were used by the vehicle systems alone: 73 files, about
+  5,200 lines. A game without Vehicle Framework no longer loads them. Nothing changes in play.
+
+### For modders
+
+- Seventy-three rule classes of Phobos.Framework.Rules that only the vehicle systems used (AirRule, HingeRule, WorldFlightSpeedRule, DigRule, HullLossRule and others) now ship in the Framework's vehicle code
+  file, loaded only with Vehicle Framework. Their names and namespace are unchanged. C# of yours that calls one refers to that code file.
+
+### Save compatibility
+
+- Safe to update mid-game. These rules keep nothing in a save.
+
 ## [0.950.0] - 2026-12-28 - Draft
 
 The owner's direction of 28 Dec 2026 ("The Framework mod has become the dumping ground for all new code in general and we need to change that"), with D'thorga Signals and Society 0.574.0 and D'thorga

@@ -215,9 +215,9 @@ All under `src/PhobosFramework.Vehicles/` unless named.
 | File | What it holds |
 | --- | --- |
 | `Service/ServiceYard.cs`, `Service/ServiceYards.cs` | The yard zone, its tool and equipment extension; the map component, line, pumps and making room |
-| `src/PhobosFramework/Rules/ServiceYardRule.cs` | The allowance, whether it works, the line, the pumps' order (game-free) |
+| `src/PhobosFramework.Vehicles/Rules/ServiceYardRule.cs` | The allowance, whether it works, the line, the pumps' order (game-free) |
 | `Service/BayTrips.cs`, `Service/CompPhobosBayTrip.cs`, `Service/CompPhobosBayTrip.Carry.cs` | What sends a vehicle; the trip's stages; towing and pushing |
-| `src/PhobosFramework/Rules/BayTripRule.cs` | Triggers, how to carry, where home is (game-free) |
+| `src/PhobosFramework.Vehicles/Rules/BayTripRule.cs` | Triggers, how to carry, where home is (game-free) |
 | `Service/VehiclePark.cs`, `Systems/DepotBays.cs` | The park; depot bays and their pads |
 | `Systems/CompPhobosFuelPump.cs`, `Systems/CompPhobosTuningRig.cs` | The fuel pump and charging cable; the dyno bay as a station |
 | `Service/FleetService.cs`, `Presentation/MainTabWindow_PhobosFleet.cs` | The fleet board's rows and the parked warning; its window (read only) |
@@ -226,7 +226,7 @@ All under `src/PhobosFramework.Vehicles/` unless named.
 | `Sling/SlingWreck.cs`, `Presentation/Dialog_PhobosDepot.cs` | The depot's world object and daily tick; the depot dialog |
 | `Service/LoadingChute.cs`, `Service/VehicleUnloadBays.cs`, `Service/VehicleLoadOut.cs` | The chute; unloading bays; the storage switches |
 | `src/PhobosFramework/Upgrades/`, `src/PhobosFramework/Rules/BuildingUpgradeRule.cs` | Building upgrades, their jobs and rule |
-| `src/PhobosFramework.Vehicles.Outposts/`, `src/PhobosFramework/Rules/GarageRule.cs` | The garage outpost and its repairs |
+| `src/PhobosFramework.Vehicles.Outposts/`, `src/PhobosFramework.Vehicles/Rules/GarageRule.cs` | The garage outpost and its repairs |
 | `src/PhobosFramework.Vehicles.Pipes/PipeNetLink.cs` | Refuelling a parked vehicle from a fuel line |
 
 ## Defs and XML

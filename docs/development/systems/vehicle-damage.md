@@ -241,7 +241,7 @@ All under `src/PhobosFramework.Vehicles/` unless named.
 | `Rules/WeaponMountRule.cs`, `MobilityRule.cs`, `TurretPowerRule.cs`, `CrewRule.cs`, `Defs/KnockOutDefs.cs` | Knock-out rules |
 | `Service/Spall.cs`, `Rules/SpallRule.cs`, `Defs/SpallDefs.cs` | Spall and liners |
 | `Service/Glass.cs`, `GlassBlastPatch.cs`, `Rules/GlassRule.cs`, `Defs/GlassDefs.cs` | Glass |
-| `Armour/ArmourDefs.cs`, `Armour/CombatExtendedHitWidth.cs`, `src/PhobosFramework/Rules/ArmourClassRule.cs` | Classes; CE hit box |
+| `Armour/ArmourDefs.cs`, `Armour/CombatExtendedHitWidth.cs`, `src/PhobosFramework.Vehicles/Rules/ArmourClassRule.cs` | Classes; CE hit box |
 | `Service/FireWear.cs`, `FireFighting.cs`, `CookOff.cs`, `LeakFire.cs`, `TyreFire.cs`, `ShortCircuits.cs` | Fire |
 | `Rules/FireWearRule.cs`, `FireFightingRule.cs`, `CookOffRule.cs`, `Defs/FireWearDefs.cs`, `FireFightingDefs.cs` | Fire rules |
 | `Service/VehicleBlasts.cs`, `VehicleEmp.cs`, `Rules/VehicleBlastRule.cs`, `EmpRule.cs`, `Defs/VehicleBlastDefs.cs` | Blasts and EMP |

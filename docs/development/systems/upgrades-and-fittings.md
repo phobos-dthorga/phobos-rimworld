@@ -234,7 +234,7 @@ All under `src/PhobosFramework.Vehicles/` unless named.
 
 | File | What it holds |
 | --- | --- |
-| `src/PhobosFramework/Rules/FittingRule.cs`, `FitCostRule.cs`, `BuildBillRule.cs` | Share per part, matched sets, grades, tanks, wear; costs; bills |
+| `src/PhobosFramework.Vehicles/Rules/FittingRule.cs`, `FitCostRule.cs`, `BuildBillRule.cs` | Share per part, matched sets, grades, tanks, wear; costs; bills |
 | `Defs/FittingDefs.cs` | Fitting, tune, grade, fit set and family Defs; stat, parameter and floor specs |
 | `Defs/PartSupplyDefs.cs`, `Defs/VehicleBillDefs.cs`, `src/PhobosFramework/Bills/BillDefs.cs` | Part supplies; vehicle and node bills |
 | `src/PhobosFramework/Bills/PartsBills.cs` | Applies every bill at start-up; resolves a role |

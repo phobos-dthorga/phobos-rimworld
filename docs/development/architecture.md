@@ -223,7 +223,7 @@ reach `WorldComponentUpdate`, and a dev-only gas overlay.
 
 - **Catch up by hours.** One update moves a vehicle on by however many hours passed (`ElapsedRule.Hours`), so a rare tick, a
   caravan on the world map and a towed trailer (caught up by its tower, `CatchUpTowedBy`) all use the same code.
-- **Detail tiers.** `DetailTierRule.For` (`src/PhobosFramework/Rules/DetailTierRule.cs:22`): a player's vehicle runs the full
+- **Detail tiers.** `DetailTierRule.For` (`src/PhobosFramework.Vehicles/Rules/DetailTierRule.cs:22`): a player's vehicle runs the full
   model; another faction's on a map runs a lite tier (hits counted, a few quantities such as the driver's fitness, nothing
   else evolves); one off the map runs nothing.
 - **Passes, not ticks.** Gases make one pass every 60 ticks (`GasMixRule.PassTicks`), over rooms that hold gas only

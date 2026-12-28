@@ -61,7 +61,7 @@ will notice. Thin air is nothing at the owner's settlement and matters most to h
 
 ### The rule
 
-`AirRule` in the Framework's core (game-free, `src/PhobosFramework/Rules/AirRule.cs`), from a tile's height in metres:
+`AirRule` in the Framework's core (game-free, `src/PhobosFramework.Vehicles/Rules/AirRule.cs`), from a tile's height in metres:
 
 | Figure | Formula | Whose |
 | --- | --- | --- |

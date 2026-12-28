@@ -144,6 +144,34 @@
         "src/PhobosRadio/",
         "tests/PhobosFramework.Rules.Tests/",
         "config/framework-homes.json"
+      ],
+      "pieces": [
+        {
+          "id": "fh-s5.1",
+          "name": "Seventy-three rules only the vehicle part uses move into it, with their 69 test files",
+          "touches": [
+            "src/PhobosFramework.Vehicles/Rules/",
+            "tests/PhobosFramework.Vehicles.Rules.Tests/"
+          ],
+          "built": [
+            {
+              "mod": "PhobosFramework",
+              "version": "0.951.0"
+            }
+          ]
+        },
+        {
+          "id": "fh-s5.2",
+          "name": "The fourteen vehicle rules held back, each used by a core file that stays: they follow that file, or the use is turned round (AttackRunRule, BridgeRule, CabinLayoutRule, DarkAimRule, HeavyLandingRule, HullPlanRule, OrbitRule, PartLoadRule, RollRule, RowPlanRule, SignatureRule, StandingOrderRule, TankRule, WorldRangeRule)"
+        },
+        {
+          "id": "fh-s5.3",
+          "name": "Signals and Society's rules (50 files, about 5,500 lines) move into it; the replay tools' project files name some by path"
+        },
+        {
+          "id": "fh-s5.4",
+          "name": "The small mods' rules: Patches' three, Farming's two, and one each of Medical, Industry and the hygiene tie-in"
+        }
       ]
     },
     {

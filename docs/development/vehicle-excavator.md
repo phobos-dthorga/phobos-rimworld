@@ -106,7 +106,7 @@ digging. At × 12 that is **about 18 hours**: a hard day and night for one machi
 - **Yield** [O]: the driver's own mining yield, times 0.9 [A], because a bucket is less careful than a pick. Good miners stay valuable, and picks
   still win on rare ore.
 - **Loading**: what falls goes into a vehicle beside it if one has room, under the Talus's own limits (`GrabRule` in
-  `src/PhobosFramework/Rules/TipRule.cs`, `VehicleLoadOut`) [code]. No truck, and it falls where it would have.
+  `src/PhobosFramework.Vehicles/Rules/TipRule.cs`, `VehicleLoadOut`) [code]. No truck, and it falls where it would have.
 - **The pair**: one Fossor and two Taluses keep each other busy. Every ninety or so chunks a truck leaves and the next pulls in, which the
   depots and autodrive already do ([Talus](vehicle-tipper-hauler.md)).
 
@@ -329,7 +329,7 @@ None of the three is built, and no empty hook is added for them.
 
 | Piece | Where | What it does |
 | --- | --- | --- |
-| Digging rules | `src/PhobosFramework/Rules/DigRule.cs` (tests: `DigRuleTests`) | Work over a stretch of ticks = a builder's 1.7 a tick x the tool's rate on this ground x the driver's pace x power to work (up to 1) x sharpness (up to 1). Reach, arm pose (tucked, working, stretched), heading and the house's turn |
+| Digging rules | `src/PhobosFramework.Vehicles/Rules/DigRule.cs` (tests: `DigRuleTests`) | Work over a stretch of ticks = a builder's 1.7 a tick x the tool's rate on this ground x the driver's pace x power to work (up to 1) x sharpness (up to 1). Reach, arm pose (tucked, working, stretched), heading and the house's turn |
 | Ground kinds | `mods/PhobosFramework/Common/Defs/Phobos/Framework/Digging.xml`, `src/PhobosFramework/Machines/Digging.cs` | Soil (hardness 1, dust 1), packed (2, 1.25), soft stone (5, 1.6), hard stone (10, 2). Terrain and rock rows say which is which; a terrain with no row is soil if it is diggable, soft stone otherwise |
 | What counts as digging | `PhobosDiggingDef` lists: the game's grave here; the dock basin in D'thorga Vehicles' `DockDigging.xml` | A data list, so another mod adds its own dug order in XML |
 | Tools | `PhobosToolExtension` on the tool's ThingDef | A size (light, heavy) and a purpose (digging, ditching, breaking ...), wear an hour on its own ground, a rate per ground kind, blunt stages, and what renewing it takes |
@@ -361,7 +361,7 @@ Talus"). The owner chose the yield (the driver's, times 0.9); every other figure
 
 | Piece | Where | What it does |
 | --- | --- | --- |
-| Quarrying rule | `src/PhobosFramework/Rules/QuarryRule.cs` (tests: `QuarryRuleTests`) | A pick's damage a tick as the game's own (0.8 on natural rock, 0.4 otherwise) x the tool's rate x the driver's pace x power to work x sharpness. Yield: 0.9 of each blow's share, passed to the game's `Notify_TookMiningDamage`, which adds the driver's own mining yield. Whole figures carried as remainders, never dice |
+| Quarrying rule | `src/PhobosFramework.Vehicles/Rules/QuarryRule.cs` (tests: `QuarryRuleTests`) | A pick's damage a tick as the game's own (0.8 on natural rock, 0.4 otherwise) x the tool's rate x the driver's pace x power to work x sharpness. Yield: 0.9 of each blow's share, passed to the game's `Notify_TookMiningDamage`, which adds the driver's own mining yield. Whole figures carried as remainders, never dice |
 | Rock as orders | `CompPhobosDigRun` | Rock under the game's **Mine** and **Mine vein** marks joins the run's orders; a vein floods as the game's does. The last blow goes through `DestroyMined`, so ore strikes, the mined-cells record and the tale are the game's own. The driver learns Mining |
 | What ground rock is | `Digging.xml` `minedOtherwise`, `Digging.KindOfMineable` | A rock with no row of its own is hard stone (not soft stone, as a terrain with no row is) |
 | Loading | `CompPhobosDigRun.AimAtTruck`, `EmptyBucket`; `CompPhobosTipper.TakesALoadFromAbove` | With a tool that `loadsWhatItDigs` (the bucket), what fell from the face is gathered and the house swings to the Talus in reach with most room. It goes in under the truck's own room and `GrabRule.CountForLift`; what does not fit stays where it fell. No truck, and it lies where it fell, as by hand |
