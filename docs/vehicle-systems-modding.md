@@ -1985,6 +1985,7 @@ Something an aircraft lets go of names its kind on its own ThingDef:
   weapon or a piece of clothing. Smoke, a roof and heavy weather break its line.
 - **To take the navigation signal away** over a map, register once at start-up: `NavigationSignal.RegisterLoss(map => ...)`.
 - **To be found by an anti-radar missile**, register what transmits with `EmitterList.Register`, with its use set to `Radar` or `Jams`.
+  **For a building**, let its comp implement `IPhobosSendingBuilding` instead: call `SendingBuildings.Join` as it spawns, `Leave` as it goes, and `Changed` when its power or switch changes.
 
 ## Stations and stores
 

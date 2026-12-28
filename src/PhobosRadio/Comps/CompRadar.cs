@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Phobos.Framework.Effects;
+using Phobos.Framework.Emitters;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Upgrades;
 using Phobos.Radio.Physics;
@@ -38,6 +39,10 @@ public class CompProperties_Radar : CompProperties
     /// <summary>A short word for the band, for the inspect line ("S band").</summary>
     public string bandLabel = "";
 
+    IReadOnlyList<FloatRange>? mhz;
+    /// <summary>Its frequency as the emitter list wants it.</summary>
+    internal IReadOnlyList<FloatRange>? Mhz => mhz ??= RadarEmitters.At(megahertz);
+
     public CompProperties_Radar() => compClass = typeof(CompRadar);
 
     public override IEnumerable<string> ConfigErrors(ThingDef parentDef)
@@ -55,7 +60,7 @@ public class CompProperties_Radar : CompProperties
 /// <para>Cost: a roof look over its footprint once a rare tick; the antenna is one mesh drawn a frame while on screen; the sums are asked by
 /// the radar picture only.</para>
 /// </summary>
-public class CompRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote
+public class CompRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote, IPhobosSendingBuilding
 {
     /// <summary>The taller tower's figure, the antenna's height in metres (RadioUpgrades.HeightMetres).</summary>
     public const string TowerFigure = RadioUpgrades.HeightMetres;
@@ -84,10 +89,15 @@ public class CompRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote
     public bool Powered => (power == null || power.PowerOn) && (flick == null || flick.SwitchIsOn) && !Services.RadioPulse.Tripped(parent);
 
     /// <summary>It has power and open sky, and, in short bursts, this is one of them (Radio 0.334.0, RD17): between bursts it sees nothing.</summary>
-    public bool Working => parent.Spawned && Powered && !roofed && !parent.IsBrokenDown() && (!bursts || InBurst);
+    public bool Working => Transmitting && !roofed;
 
     /// <summary>It sends at all: powered and standing, in bursts or not, roofed or not (a roof blinds it; it does not silence it). For being found.</summary>
     public bool Radiating => parent.Spawned && Powered && !parent.IsBrokenDown();
+
+    /// <summary>It sends at this moment: between two bursts it is silent (Radio 0.572.0).</summary>
+    public bool Transmitting => Radiating && (!bursts || InBurst);
+
+    Emitter IPhobosSendingBuilding.AsEmitter() => RadarEmitters.Of(parent, Props.Mhz, Props.peakPowerWatts, Props.antennaGainDbi, Transmitting);
 
     /// <summary>Sending in short bursts (Radio 0.334.0, RD17): a burst each game hour [A], so it is found far more slowly and sees only in its bursts.</summary>
     public bool Bursts => bursts;
@@ -120,6 +130,7 @@ public class CompRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote
     {
         bursts = on;
         if (parent.Spawned) MapComponent_PhobosRadar.For(parent.Map).MarkDirty();
+        SendingBuildings.Changed(parent);
         if (on && Seen.Wants("radio.radar-bursts", parent)) Seen.Note("radio.radar-bursts", parent, "short bursts", parent.def.defName);
     }
 
@@ -185,12 +196,14 @@ public class CompRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote
         LookAtRoof();
         LookAtWeatherAndJamming();
         MapComponent_PhobosRadar.For(parent.Map).Add(this);
+        SendingBuildings.Join(parent, this);
     }
 
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
     {
         base.PostDeSpawn(map, mode);
         MapComponent_PhobosRadar.For(map).Remove(this);
+        SendingBuildings.Leave(this, map);
     }
 
     /// <summary>Destroyed, not only taken down: a fix on it goes with it (Radio 0.485.0), as it did when the comp held it.</summary>
@@ -250,6 +263,8 @@ public class CompRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote
         if (!parent.Spawned) return;
         if (signal == CompPhobosBuildingUpgrades.ChangedSignal) LookAtWeatherAndJamming();
         MapComponent_PhobosRadar.For(parent.Map).MarkDirty();
+        // Power, its switch and a breakdown each come as a signal, with the state already changed.
+        SendingBuildings.Changed(parent);
     }
 
     private void LookAtRoof()

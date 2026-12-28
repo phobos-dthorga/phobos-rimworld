@@ -127,7 +127,7 @@ sight; anything else is Unknown for `radarIdentifyBaseTicks` (2,500) times a sha
 | Early warning that holds a raid (one hold a raid) | `RadarWarning`, `RaidHolds` | Built |
 | Over-the-horizon radar: blind under 17 tiles, sees 17 to 100, up to a day's warning | `src/PhobosRadio/Services/OverHorizon/` | Built |
 | Passive radar | `PassiveRadar.cs` | Built |
-| Radar rows still research or planned | RD12, RD15, RD17, RD18, RD20 to RD27, RD29 to RD31, RD34 | Planned: [radar and air defence](../radar-and-air-defence.md) |
+| Radar rows still research or planned | RD12, RD15, RD18 (an enemy's missiles at our radars), RD20 to RD27, RD29 to RD31, RD34 | Planned: [radar and air defence](../radar-and-air-defence.md) |
 
 ### Being heard
 
@@ -135,8 +135,8 @@ sight; anything else is Unknown for `radarIdentifyBaseTicks` (2,500) times a sha
 send a look-see flight (`CarriedRadarSorties`, `SkySorties`). `CarriedRadarFleet` lists transmitting vehicles (kept 60 ticks), shared with
 direction finding. A **data link** is heard too (JS14, Radio 0.570.0): the wide one as far as the site listens and the horizon allows, a beam only from beside it
 (`DataLinkRule.HeardMetres`). A radar that **jams** is heard as one at full power (JS17, Radio 0.571.0). Enemy sites use the radio's full sums through `EnemyRadars` (`SkySight`), so terrain and clutter apply to them too.
-Our jammers hide our aircraft near home from other factions' radars (`Jammers.RadarSeesThroughTiles`, JAM7). Raiders hunting our emitters
-(EW15 / RD17) and enemy aircraft that turn away or fly low when heard (RD16's other half): Planned.
+Our jammers hide our aircraft near home from other factions' radars (`Jammers.RadarSeesThroughTiles`, JAM7). Raiders hunt our
+emitters (EW15, RD17: `JammerHunters`, behind its settings). Enemy aircraft that turn away or fly low when heard (RD16's other half): Planned.
 
 ### Direction finding, the warning receiver and the transponder
 
@@ -148,7 +148,7 @@ Our jammers hide our aircraft near home from other factions' radars (`Jammers.Ra
 | Warning receiver | World map, player's flights: hears enemy sites (`SkyRule.HeardTiles`, `SkySight.HeardAloft`) and other aircraft's radars (`RadarRule.HeardRangeMetres`, `EmitterList.Overhead`); a message once per emitter; on a map `AirCombat.WarningHears` (Tracked, Locked, Launched) and the tone; a launch fires a salvo automatically | `src/PhobosFramework.Vehicles/Flight/WarningReceiver.cs`, `AirCombat.cs` | Built |
 | Emission control (UA9, F-35B JS18) | Silent, or sending: radar, data links and transponder together. Three levels for a radar with a quiet mode or a wide data link, each shown with how far it sees and is heard. Quiet: radar turned down, narrow link talks, wide link listens, transponder friends only, no plots home by radio | `src/PhobosFramework.Vehicles/Service/EmissionControl.cs` | Built |
 | Transponder | Friends only, or answering everyone (non-enemies hold fire; enemy radars find it at full reach); while it answers everyone, an emitter (1,090 MHz, 250 W). Told to be quiet or silent, an aircraft answers nobody but friends whatever this switch says (Framework 0.943.0) | `src/PhobosFramework.Vehicles/Service/Transponder.cs` | Built |
-| Emitters | One model for every emitter (use, MHz span, watts, gain, on/standby), refreshed every 60 ticks a map | `Phobos.Framework.Emitters.Emitter`, `EmitterList` (GAT5) | Built |
+| Emitters | One model for every emitter (use, MHz span, watts, gain, on/standby), refreshed every 60 ticks a map, and at once when a radar building says it changed (`SendingBuildings`, Framework 0.944.0). An anti-radar missile asks it (`GroundSeekers`) | `Phobos.Framework.Emitters.Emitter`, `EmitterList` (GAT5) | Built |
 | A structured threat picture for flight code | Warning receiver and direction finding only send messages and ID lists today | | Planned: UA1 |
 
 ### Light and night

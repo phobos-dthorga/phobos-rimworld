@@ -4,6 +4,34 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.944.0] - 2026-12-28 - Draft
+
+An anti-radar missile finds radars that are buildings: attack runs' AR25 and the first half of RD18 (docs/development/aircraft-attack-runs.md, "Radar buildings, found by the missile"; test
+rows 3273 and 3274). With D'thorga Signals and Society 0.572.0, which puts its own radars on the list of what transmits. No aircraft of ours carries such a missile yet: dev mode's test
+load does. No setting is added, removed or given a new default.
+
+### Added
+
+- **An anti-radar missile now homes on an enemy's radar building while it sends**: a radar or a missile battery's guidance radar from D'thorga Signals and Society, or the radar of a hostile
+  radar station. Until now it found only jammers and radars carried by vehicles.
+- **A radar switched off, or left without power, is lost to the missile at once**, even with the missile in the air. It then looks for another one nearby, or lands long.
+
+### Fixed
+
+- **Pointing such a missile at a radar of your own says that it is yours.** It would have said that it is not transmitting.
+- **An anti-radar missile no longer turns to a missile in flight.** With its target silent it could have chased the missile that a battery had just fired.
+
+### For modders
+
+- A building that transmits: its comp implements IPhobosSendingBuilding and calls SendingBuildings.Join as it spawns, Leave as it goes and Changed when its power or switch changes. It
+  costs nothing each tick.
+- EmitterList.Changed has one map's list read afresh the next time somebody asks. Emitter.Spared marks one that whatever hunts by signal leaves alone.
+- The comp of a radar station's radar takes peakPowerWatts and antennaGainDbi.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.943.0] - 2026-12-28 - Draft
 
 An aircraft's own radar can jam an enemy's, and one button now says how much it sends: slice f35-s6 of the F-35B's design (docs/development/vehicle-f35b-signature-sensors.md, "Jamming and

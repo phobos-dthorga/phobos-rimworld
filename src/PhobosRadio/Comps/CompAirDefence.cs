@@ -2,6 +2,7 @@ using Phobos.Framework.Buildings;
 using System;
 using System.Collections.Generic;
 using Phobos.Framework.Effects;
+using Phobos.Framework.Emitters;
 using Phobos.Framework.Upgrades;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
@@ -29,7 +30,12 @@ public class CompProperties_FireControlRadar : CompProperties
     /// <summary>Its peak power and antenna gain, for how well it sees through jamming (RD5's burn-through).</summary>
     public float peakPowerWatts = 10000f;
     public float antennaGainDbi = 30f;
+    /// <summary>The frequency it works on, in MHz (Radio 0.572.0), for who listens for it; left at 0, it is taken as sending on every band.</summary>
+    public float megahertz;
     public string bandLabel = "";
+    IReadOnlyList<FloatRange>? mhz;
+    /// <summary>Its frequency as the emitter list wants it.</summary>
+    internal IReadOnlyList<FloatRange>? Mhz => mhz ??= RadarEmitters.At(megahertz);
     /// <summary>The dish or array, drawn over it: turned to its target while it tracks one, scanning slowly otherwise.</summary>
     public string? dishTexPath;
     public Vector2 dishDrawSize = new(2f, 2f);
@@ -50,6 +56,7 @@ public class CompProperties_FireControlRadar : CompProperties
         foreach (var error in base.ConfigErrors(parentDef)) yield return error;
         if (system.NullOrEmpty()) yield return $"{parentDef.defName}: CompProperties_FireControlRadar needs a system";
         if (channels < 1) yield return $"{parentDef.defName}: CompProperties_FireControlRadar needs at least one channel";
+        if (megahertz < 0f) yield return $"{parentDef.defName}: CompProperties_FireControlRadar needs megahertz of 0 or more";
     }
 }
 
@@ -57,7 +64,7 @@ public class CompProperties_FireControlRadar : CompProperties
 /// <para>Cost: a roof look and a pass over the map's jammers once a rare tick; the dish is one mesh a frame while on screen. The firing
 /// itself is <see cref="MapComponent_PhobosAirDefence"/>'s.</para>
 /// </summary>
-public class CompFireControlRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote
+public class CompFireControlRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote, IPhobosSendingBuilding
 {
     /// <summary>The upgrades' figure: how many targets it guides at once.</summary>
     public const string ChannelsFigure = "fireChannels";
@@ -91,7 +98,12 @@ public class CompFireControlRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpg
 
     public bool HoldFire => holdFire;
 
-    public bool Working => parent.Spawned && (power == null || power.PowerOn) && (flick == null || flick.SwitchIsOn) && !roofed && !parent.IsBrokenDown();
+    public bool Working => Transmitting && !roofed;
+
+    /// <summary>It sends (Radio 0.572.0): powered and standing, tracking or only scanning, holding fire or not; a roof blinds it, it does not silence it.</summary>
+    public bool Transmitting => parent.Spawned && (power == null || power.PowerOn) && (flick == null || flick.SwitchIsOn) && !parent.IsBrokenDown();
+
+    Emitter IPhobosSendingBuilding.AsEmitter() => RadarEmitters.Of(parent, Props.Mhz, Props.peakPowerWatts, Props.antennaGainDbi, Transmitting);
 
     /// <summary>How far its launchers and guns may stand from it without buried cables, in cells.</summary>
     public float LinkCells => Props.linkCells;
@@ -153,12 +165,14 @@ public class CompFireControlRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpg
         flick = parent.GetComp<CompFlickable>();
         Look();
         MapComponent_PhobosAirDefence.For(parent.Map).Add(this);
+        SendingBuildings.Join(parent, this);
     }
 
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
     {
         base.PostDeSpawn(map, mode);
         MapComponent_PhobosAirDefence.For(map).Remove(this);
+        SendingBuildings.Leave(this, map);
     }
 
     /// <summary>Destroyed on a town's map, a town's site's own radar takes its missiles off the world map (Radio 0.453.0).</summary>
@@ -189,6 +203,7 @@ public class CompFireControlRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpg
         base.ReceiveCompSignal(signal);
         RadioUpgrades.Notice(parent, signal);
         if (signal == CompPhobosBuildingUpgrades.ChangedSignal) Look();
+        SendingBuildings.Changed(parent);
     }
 
     public override void PostExposeData()

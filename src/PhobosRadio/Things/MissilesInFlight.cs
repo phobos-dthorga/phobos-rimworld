@@ -13,7 +13,8 @@ namespace Phobos.Radio;
 /// leaves as it despawns, so nothing scans a map for them.
 /// <para>Two readers: the radar scope's colony view draws the colony's own, each with a line to its target; and a radar-guided one is on D'thorga
 /// Framework's one list of emitters while it flies (<see cref="OnMap"/>), as its guidance link: the radar's commands up to it and its
-/// transponder's answer down, both counted at the missile in one band [simplification: the guiding radar itself is not placed]. The colony's
+/// transponder's answer down, both counted at the missile in one band [simplification]. The guiding radar itself is in that list too, as a building
+/// (<see cref="Services.RadarEmitters"/>, Radio 0.572.0). The colony's
 /// direction finding already leaves its own side's out, so this is there for an enemy's missiles when they come.</para>
 /// <para>Cost: a set add and remove a missile; the emitter list reads it at most once a second a map; the scope only while it is open.</para>
 /// </summary>

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Emitters;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Knowledge;
 using Phobos.Framework.Rules;
@@ -51,12 +52,41 @@ public sealed class WorldObject_PhobosWatchStation : Site
 /// <summary>On the building that is a radar station's radar (Framework 0.458.0): destroyed, the station is gone.</summary>
 public class CompProperties_PhobosWatchRadar : CompProperties
 {
+    /// <summary>Its peak power and its antenna's gain (Framework 0.944.0), for who listens for it: authored, as D'thorga Signals and Society's long-range warning radar.</summary>
+    public float peakPowerWatts = 1000000f;
+    public float antennaGainDbi = 38f;
+
     public CompProperties_PhobosWatchRadar() => compClass = typeof(CompPhobosWatchRadar);
 }
 
-/// <summary>The radar that makes a place a station: without it, it is only an outpost.</summary>
-public sealed class CompPhobosWatchRadar : ThingComp
+/// <summary>
+/// The radar that makes a place a station: without it, it is only an outpost. It looks out as long as it stands, by the station's own power, so it sends all that
+/// time (Framework 0.944.0): an anti-radar missile homes on it, and a direction-finding set hears it. It works on the frequency its kind of station names.
+/// </summary>
+public sealed class CompPhobosWatchRadar : ThingComp, IPhobosSendingBuilding
 {
+    IReadOnlyList<FloatRange>? mhz;
+
+    CompProperties_PhobosWatchRadar Props => (CompProperties_PhobosWatchRadar)props;
+
+    Emitter IPhobosSendingBuilding.AsEmitter()
+    {
+        if (mhz == null && (parent.Map.Parent as WorldObject_PhobosWatchStation)?.Station?.def.radarMegahertz is { } megahertz) mhz = new[] { new FloatRange(megahertz, megahertz) };
+        return new Emitter(parent.TrueCenter(), PlanetTile.Invalid, 0.0, parent.Faction, parent, EmitterUse.Radar, 0f, Props.peakPowerWatts, mhz, Props.antennaGainDbi, true);
+    }
+
+    public override void PostSpawnSetup(bool respawningAfterLoad)
+    {
+        base.PostSpawnSetup(respawningAfterLoad);
+        SendingBuildings.Join(parent, this);
+    }
+
+    public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
+    {
+        base.PostDeSpawn(map, mode);
+        SendingBuildings.Leave(this, map);
+    }
+
     public override void PostDestroy(DestroyMode mode, Map previousMap)
     {
         base.PostDestroy(mode, previousMap);

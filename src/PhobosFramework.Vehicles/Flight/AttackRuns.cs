@@ -301,7 +301,8 @@ public sealed class RunLayout : PassLayout
             NamedArgument target = TargetName(landing.Target).Named("TARGET");
             if (landing.Meets == RoundMeets.OffMap) return "PhobosAttackRun_RefuseOffMap".Translate().Resolve();
             if (Kind.shape == RunShape.Seeker && !GroundSeekers.Finds(vehicle.Map, vehicle.Faction, landing.Target.Thing))
-                return "PhobosAttackRun_RefuseNotSending".Translate(target, store.Label.Named("WEAPON")).Resolve();
+                return (GroundSeekers.OwnSends(vehicle.Map, vehicle.Faction, landing.Target.Thing) ? "PhobosAttackRun_RefuseOwn" : "PhobosAttackRun_RefuseNotSending")
+                    .Translate(target, store.Label.Named("WEAPON")).Resolve();
             if (!ReleaseRule.InsideReach(Line.Ahead(Plan.Drops[landing.Drop].leaves), landing.At.X, landing.At.Z, store.Figures.reachCells, Kind.noseDegrees))
                 return "PhobosAttackRun_RefuseReach".Translate(target, store.Figures.reachCells.ToString("0").Named("REACH"), Kind.noseDegrees.ToString("0").Named("DEGREES")).Resolve();
         }

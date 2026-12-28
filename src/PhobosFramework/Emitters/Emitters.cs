@@ -31,8 +31,8 @@ public enum EmitterUse
 /// radios its <see cref="watts"/>.
 /// <para>On a map it stands at <see cref="centre"/>; over the world map (an aircraft holding station or passing) at <see cref="tile"/>, at
 /// <see cref="heightMetres"/> over the ground there.</para>
-/// <para>The jammers are its first users: the Busbar's mast, the Prowler's pods and the radio jamming pod. A carried radar, heard by enemy
-/// stations, comes next (RMV9 in docs/development/radar-on-the-move.md).</para>
+/// <para>The jammers were its first users: the Busbar's mast, the Prowler's pods and the radio jamming pod. Carried radars followed (RMV9 in
+/// docs/development/radar-on-the-move.md), then the radars that are buildings (<see cref="SendingBuildings"/>).</para>
 /// </summary>
 public readonly struct Emitter
 {
@@ -56,10 +56,16 @@ public readonly struct Emitter
     public readonly float gainDbi;
     /// <summary>Whether it is sending (or listening) now; false on standby.</summary>
     public readonly bool on;
+    /// <summary>Whether what hunts by its signal leaves it be (<see cref="Spared"/>).</summary>
+    public readonly bool spared;
 
     public Emitter(Vector3 centre, PlanetTile tile, double heightMetres, Faction? faction, Thing? source, EmitterUse use, float jamRadius, float watts,
-        IReadOnlyList<FloatRange>? mhz, float gainDbi, bool on)
+        IReadOnlyList<FloatRange>? mhz, float gainDbi, bool on) : this(centre, tile, heightMetres, faction, source, use, jamRadius, watts, mhz, gainDbi, on, false) { }
+
+    Emitter(Vector3 centre, PlanetTile tile, double heightMetres, Faction? faction, Thing? source, EmitterUse use, float jamRadius, float watts,
+        IReadOnlyList<FloatRange>? mhz, float gainDbi, bool on, bool spared)
     {
+        this.spared = spared;
         this.centre = centre;
         this.tile = tile;
         this.heightMetres = heightMetres;
@@ -83,6 +89,10 @@ public readonly struct Emitter
 
     /// <summary>Whether it is a jammer switched on.</summary>
     public bool Jams => on && (use & EmitterUse.Jams) != 0;
+
+    /// <summary>The same, left alone by whatever goes for a thing by its signal, or not (Framework 0.944.0; RD18): the player's radars, while the setting that
+    /// lets enemies hunt them is off. It is still sent, and heard by who listens.</summary>
+    public Emitter Spared(bool spared) => new(centre, tile, heightMetres, faction, source, use, jamRadius, watts, mhz, gainDbi, on, spared);
 }
 
 /// <summary>
@@ -91,7 +101,7 @@ public readonly struct Emitter
 /// three registrations of jammers (D'thorga Framework's jam fields; the radio's jammers, on a map and over the world; the radar's jam fields),
 /// which each listed the same jammers again.
 /// <para>A map's emitters are read again from every source at most once a second of game time, as the jam fields were, and never saved; maps
-/// that have closed are let go. Over the world map, every source is read whenever asked: the radio asks at most every
+/// that have closed are let go. What knows that it changed says so (<see cref="Changed"/>), and is read afresh at the next ask. Over the world map, every source is read whenever asked: the radio asks at most every
 /// <c>worldJammerRefreshTicks</c> of its rules. A source that throws is left out until the next start.</para>
 /// </summary>
 public static class EmitterList
@@ -145,6 +155,12 @@ public static class EmitterList
         {
             reading = false;
         }
+    }
+
+    /// <summary>What a map's emitters send has changed (Framework 0.944.0): the list kept for it is let go, so whoever asks next reads it afresh. It reads nothing itself.</summary>
+    public static void Changed(Map? map)
+    {
+        if (map != null) byMap.Remove(map);
     }
 
     static bool reading, loopSaid;

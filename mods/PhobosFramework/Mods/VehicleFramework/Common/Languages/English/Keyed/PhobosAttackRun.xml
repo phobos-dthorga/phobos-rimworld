@@ -37,6 +37,7 @@
   <PhobosAttackRun_RefuseNoStores>The {VEHICLE} has no {WEAPON} left aboard.</PhobosAttackRun_RefuseNoStores>
   <PhobosAttackRun_RefuseReach>{TARGET} is out of reach from this line as the weapon leaves: it must be within {REACH} cells and within {DEGREES} degrees of the nose. Turn the line, or mark targets closer together.</PhobosAttackRun_RefuseReach>
   <PhobosAttackRun_RefuseNotSending>{TARGET} is not transmitting, so the {WEAPON} has nothing to follow. It needs an enemy radar or jammer that is switched on.</PhobosAttackRun_RefuseNotSending>
+  <PhobosAttackRun_RefuseOwn>{TARGET} is our own. The {WEAPON} needs an enemy radar or jammer that is switched on.</PhobosAttackRun_RefuseOwn>
   <PhobosAttackRun_RefuseTargets>One run takes {MOST} targets at most.</PhobosAttackRun_RefuseTargets>
   <PhobosAttackRun_RefuseOffMap>The run must be laid on the map.</PhobosAttackRun_RefuseOffMap>
   <PhobosAttackRun_RefuseNoLine>There is no room for a line here: it would leave the map at once.</PhobosAttackRun_RefuseNoLine>

@@ -1020,6 +1020,29 @@
    "slices": [
     "f35-s6"
    ]
+  },
+  {
+   "id": "ar-seeker-friends",
+   "question": "An anti-radar missile whose target falls silent looks for another radar within 12 cells. May it turn to one that belongs to somebody who is not your enemy?",
+   "options": [
+    {
+     "id": "anybody",
+     "label": "Yes, any side's but yours",
+     "detail": "As it is now. The missile follows a signal and cannot tell whose it is, so a friend's radar beside an enemy's can be hit by accident"
+    },
+    {
+     "id": "enemies",
+     "label": "Only an enemy's",
+     "detail": "It never turns to a friend's or a neutral town's radar by itself. You could still aim one at such a radar on purpose"
+    }
+   ],
+   "lean": "anybody",
+   "why": "A real missile of this kind cannot tell friend from enemy either, and firing one near friends should be a choice with a price. It happens only where both stand on one map, so seldom",
+   "from": "docs/development/aircraft-attack-runs.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "ar-s2"
+   ]
   }
  ]
 }

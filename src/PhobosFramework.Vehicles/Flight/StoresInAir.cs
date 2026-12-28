@@ -185,7 +185,7 @@ public sealed class MapComponent_PhobosAttackRuns : MapComponent
         {
             if (store.blindSince >= 0) return;
             store.blindSince = now;
-            if (Seen.Wants("aircraft.run-guidance", store.from, "lost")) Seen.Note("aircraft.run-guidance", store.from, store.store?.label, "lost");
+            if (Seen.Wants("aircraft.run-guidance", store.from, "lost")) Seen.Note("aircraft.run-guidance", store.from, Sent(store), "lost");
             return;
         }
         store.blindSince = -1;
@@ -238,12 +238,15 @@ public sealed class MapComponent_PhobosAttackRuns : MapComponent
         if (shape == RunShape.Fire) Front(store, figures, at, now);
         if (Seen.Wants("aircraft.run-landed", store.from, shape.ToString()))
         {
-            Seen.Note("aircraft.run-landed", store.from, store.store?.label, shape.ToString(), new List<KeyValuePair<string, double>>
+            Seen.Note("aircraft.run-landed", store.from, Sent(store), shape.ToString(), new List<KeyValuePair<string, double>>
             {
                 new("cellsOff", OffTarget(store, at)), new("blind", store.blindSince < 0 ? 0 : 1), new("radius", figures.blastRadius),
             });
         }
     }
+
+    /// <summary>What it is, and the kind of thing it went for where it follows one, for a note.</summary>
+    static string? Sent(StoreInAir store) => store.target.Thing is { } thing ? store.store?.label + " at " + thing.def.defName : store.store?.label;
 
     /// <summary>How far from where it was sent it came down, cells: from its target where it follows one.</summary>
     static double OffTarget(StoreInAir store, FlightPose at)

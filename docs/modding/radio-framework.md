@@ -80,7 +80,7 @@ A big transmitter that sends at a lower power while it is too hot takes two comp
 
 What to know:
 
-- An `Emitter` also says what it does (`EmitterUse`: talks, radar, jams, listens), its antenna gain and whether it is on. **Only switched-on jammers are read.**
+- An `Emitter` also says what it does (`EmitterUse`: talks, radar, jams, listens), its antenna gain and whether it is on. **Only switched-on jammers are read as jamming**; direction-finding sets and anti-radar missiles read radars too.
 - **A jammer registers once for everything**: the same list blinds radars and our vehicles' radar and warning receivers by its reach.
 - The radio reads a map's list about once a second. It spreads a jammer's power evenly over the bands whose centres its ranges cover, and the noise falls off by free space with no radius.
 - A source that throws is left out until the next start.
@@ -155,7 +155,7 @@ figures the radio reads. `Common/Defs/Radio/Upgrades.xml` has ours.
 
 - **A radar's upgrades** are figures on any `PhobosBuildingUpgradeDef` for a building with our comps: `movingTargetFilter` (1), `jamSpreadDb` (how thin hopping spreads a jammer, in dB), `watchAlarm` (1, a console), `opticalTracker` and `phasedArray` (1, a fire-control radar), `readyRack` (1, a launcher) and `passiveRadar` (1, a station with a VHF antenna).
 - **A radar of your own**: `towerAntennaOffset` on `CompProperties_Radar` is where its antenna turns once a tower lifts it.
-  - A **fire-control radar** has `cameraMetres`, `cameraTexPath`, `cameraDrawSize` and `cameraOffset`; the array's own picture is the upgrade's look.
+  - A **fire-control radar** has `megahertz`, what it is heard on (0 for every band), and `cameraMetres`, `cameraTexPath`, `cameraDrawSize` and `cameraOffset`; the array's own picture is the upgrade's look.
   - A **launcher** has `rackOffsets`, `rackAngle`, `rackMissileDrawSize` and `rackMissilesAPlace`, where the missiles on its rack are drawn. `readyRack` doubles the `fuelCapacity` of that one launcher.
 - **What a passive radar hears** is in the rules Def: `passiveRadarTownWatts`, `passiveRadarTownMastMetres`, `passiveRadarTownTiles`, `passiveRadarTownsMost` and `passiveRadarFarthestMetres`. `radarAlarmQuietTicks` is the least time between two bells.
 - **What flies over the region** is a `Phobos.Radio.PhobosSkyTrafficDef`:

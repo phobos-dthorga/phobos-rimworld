@@ -86,11 +86,15 @@ public static class TargetLights
 /// <summary>
 /// What a missile that homes on a transmitter finds on the ground (AR25; radar and air defence RD18; electronic warfare EW13): a radar or a jammer of
 /// another side that is sending now, by the one list of everything that sends (<see cref="EmitterList"/>). One switched off is found by nothing.
+/// <para>Since Framework 0.944.0 that list holds radars that are buildings too. So a missile in flight, which is in it by its guidance link, is no target
+/// (it would draw this one off a battery whose radar fell silent), and neither is a radar marked as spared: the player's own, for an enemy's missile,
+/// while the setting that lets enemies hunt them is off.</para>
 /// </summary>
 public static class GroundSeekers
 {
     static bool Sends(in Emitter emitter, Faction? side) =>
-        emitter.on && (emitter.use & (EmitterUse.Radar | EmitterUse.Jams)) != 0 && emitter.source is { Spawned: true } && (side == null || emitter.faction != side);
+        emitter.on && !emitter.spared && (emitter.use & (EmitterUse.Radar | EmitterUse.Jams)) != 0 && emitter.source is Building { Spawned: true } or Pawn { Spawned: true }
+        && (side == null || emitter.faction != side);
 
     /// <summary>Whether this thing is sending now.</summary>
     public static bool Finds(Map map, Faction? side, Thing? target)
@@ -100,6 +104,18 @@ public static class GroundSeekers
         for (int i = 0; i < emitters.Count; i++)
         {
             if (emitters[i].source == target && Sends(emitters[i], side)) return true;
+        }
+        return false;
+    }
+
+    /// <summary>Whether this is one of its own side's that is sending now: never a target, and not for being silent, so a refusal can say which.</summary>
+    public static bool OwnSends(Map map, Faction? side, Thing? target)
+    {
+        if (target == null || side == null || !EmitterList.Any) return false;
+        IReadOnlyList<Emitter> emitters = EmitterList.On(map);
+        for (int i = 0; i < emitters.Count; i++)
+        {
+            if (emitters[i].source == target && emitters[i].on && emitters[i].faction == side) return true;
         }
         return false;
     }

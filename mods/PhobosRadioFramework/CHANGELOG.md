@@ -5,6 +5,26 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.572.0] - 2026-12-28 - Draft
+
+Every radar building is on D'thorga Framework's list of what transmits, while it does: attack runs' AR25 and the first half of RD18 (docs/development/radar-and-air-defence.md, "RD18, our half,
+as built"; test rows 3273 and 3274). Needs D'thorga Framework 0.944.0. No aircraft of ours carries an anti-radar missile yet. No setting is added, removed or given a new default.
+
+### Added
+
+- **An aircraft's anti-radar missile homes on another faction's radar**: a gap-filler, air-search or long-range radar, or the guidance radar of a missile battery. With no power, switched off
+  or between two short bursts, a radar gives it nothing to follow.
+- **Direction-finding sets and arrays now hear another faction's radar buildings on a map**, such as a town's missile battery, and draw a line towards each while it sends.
+- **Your own radars are in no new danger.** Nothing of an enemy's can fire such a missile.
+
+### For modders
+
+- A fire-control radar takes megahertz: the frequency it is heard on, or 0 for every band.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.571.1] - 2026-12-28 - Draft
 
 The second half of the mend for the error that stopped the trade net on 27 Dec 2026 (test row 916; docs/modding/mistakes.md, "One broken item that stops the whole round").

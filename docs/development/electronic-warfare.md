@@ -190,6 +190,7 @@ flown on balloons and the cross-band repeater on the International Space Station
 | A jam field's source | The Prowler; a Busbar mast; other mods' jammers (EW21) | `JamFields`, which already knows each field's source |
 | A fire-control or search radar | The Dead Man's Switch Expedition | Its public list (`MapComponent_BVRCombat.fireControlRadars`, per [air-defence tie-ins](air-defence-tie-ins.md)) |
 | A vehicle's radar | Any vehicle with our systems, raiders' included | Our avionics |
+| A radar building | Ours, a town's battery's, a hostile radar station's | `SendingBuildings`, in the one list of emitters (Framework 0.944.0) |
 | An uplink, while it calls | The Dead Man's Switch | EW18 |
 | A station or a relay, while it transmits | Ours | The net's last pass |
 
@@ -575,6 +576,6 @@ python scripts/vehicle-bindings.py
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X42: devices are links like any other under jamming.
 
-**Linked from [the F-35B's signature and sensors](vehicle-f35b-signature-sensors.md)** (designed 23 Dec 2026, built 28 Dec 2026, Framework 0.943.0): JS17 to JS19: her radar jams one other radar at a time (`AimedJamming`); every emitter of hers but her voice radio is declared, so EW4's and EW10's listeners hear her; EW13's missile is flown by attack runs' AR25.
+**Linked from [the F-35B's signature and sensors](vehicle-f35b-signature-sensors.md)** (designed 23 Dec 2026, built 28 Dec 2026, Framework 0.943.0): JS17 to JS19: her radar jams one other radar at a time (`AimedJamming`); every emitter of hers but her voice radio is declared, so EW4's and EW10's listeners hear her; EW13's missile is flown by attack runs' AR25, and homes on radar buildings too since Framework 0.944.0. The Prowler's own missile is unchanged.
 
 **Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV4 and SV5: a cast is a link under jamming and an emitter that can be found; an unsealed one can be read.

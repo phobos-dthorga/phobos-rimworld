@@ -1,6 +1,6 @@
 # Attack runs and sorties, for any aircraft of ours (23 Dec 2026)
 
-**Status (28 Dec 2026):** slice `ar-s1` is built (Framework 0.876.0, Vehicles 0.173.0): the run kit and the gun line, AR1 to AR19 ([what was built and what differs](#what-ar-s1-built-and-how-it-differs-from-the-design)). **`ar-s5` is built** (Framework 0.879.0 and 0.879.1, Vehicles 0.174.0 and 0.175.0, Patches 0.67.0): the Osprey's belly minigun flies the gun line, so does a fixed .50 nose gun as a new upgrade, guns are filled by many hands, and the drop pass is laid on the same placer ([what was built](#what-ar-s5-built-and-how-it-differs-from-the-design)). **`ar-s2` is built** (Framework 0.919.0): rockets, plain bombs, fire bombs, cluster bombs, guided bombs and missiles at a radar, AR20 to AR25, flown with test loads until an aircraft carries its own ([what was built](#what-ar-s2-built-and-how-it-differs-from-the-design)). **`ar-s3` is built** (Framework 0.922.0): the sortie, with its reach drawn on the world map, the fuel for the time over the place chosen before she goes, and the point she circles picked where the place is open, AR28 to AR34 ([what was built](#what-ar-s3-built-and-how-it-differs-from-the-design)). **`ar-s4` is built** (Framework 0.923.0): an aircraft can be shot down over a map, and glides, is pointed at open ground and slides to a stop, AR35 to AR40 and AR45, behind its setting, which starts on ([what was built](#what-ar-s4-built-and-how-it-differs-from-the-design)). AR26, AR27, AR43 and AR46 are designed, not built. **The owner answered its six cards the same day** ([the answers](#open-questions-as-cards)). This is tracker row MV10 (attack runs, damage and fire on a
+**Status (28 Dec 2026):** slice `ar-s1` is built (Framework 0.876.0, Vehicles 0.173.0): the run kit and the gun line, AR1 to AR19 ([what was built and what differs](#what-ar-s1-built-and-how-it-differs-from-the-design)). **`ar-s5` is built** (Framework 0.879.0 and 0.879.1, Vehicles 0.174.0 and 0.175.0, Patches 0.67.0): the Osprey's belly minigun flies the gun line, so does a fixed .50 nose gun as a new upgrade, guns are filled by many hands, and the drop pass is laid on the same placer ([what was built](#what-ar-s5-built-and-how-it-differs-from-the-design)). **`ar-s2` is built** (Framework 0.919.0): rockets, plain bombs, fire bombs, cluster bombs, guided bombs and missiles at a radar, AR20 to AR25, flown with test loads until an aircraft carries its own ([what was built](#what-ar-s2-built-and-how-it-differs-from-the-design)); its missile finds radars that are buildings since Framework 0.944.0 ([how](#radar-buildings-found-by-the-missile-framework-09440)). **`ar-s3` is built** (Framework 0.922.0): the sortie, with its reach drawn on the world map, the fuel for the time over the place chosen before she goes, and the point she circles picked where the place is open, AR28 to AR34 ([what was built](#what-ar-s3-built-and-how-it-differs-from-the-design)). **`ar-s4` is built** (Framework 0.923.0): an aircraft can be shot down over a map, and glides, is pointed at open ground and slides to a stop, AR35 to AR40 and AR45, behind its setting, which starts on ([what was built](#what-ar-s4-built-and-how-it-differs-from-the-design)). AR26, AR27, AR43 and AR46 are designed, not built. **The owner answered its six cards the same day** ([the answers](#open-questions-as-cards)). This is tracker row MV10 (attack runs, damage and fire on a
 shoot-down, an emergency landing, wobble), designed as a shared kit in D'thorga Framework. Its slices are in `config/designs/ar.json`, and what is
 still open is a card on the Decisions page (`ar-` ids). Its first user is [the F-35B](vehicle-f35b.md).
 
@@ -459,7 +459,7 @@ through the same interface a real store will use. They weigh and cost nothing, a
 | AR23 | From 60 m, or as high as she flies: 40 bomblets in a fixed pattern over an oval 18 cells by 10, one in five heard, drawn falling apart from where the case opens | **A roof stops a bomblet**: it is too light to break one |
 | AR23, duds | Behind "Some cluster bomblets fail to go off", off: one in twenty by the pattern, crossed on the preview. It lies as a building that goes off under anyone of body size 0.25 or more, every time, and when shot or burnt. A builder of Construction 5 clears it, by themselves inside the home area, on the player's order elsewhere | Its own side knows where each lies and walks round it, by the game's own rule for traps. One that cannot lie where it falls (a wall, water) goes off. **Its picture is a stand-in** drawn by script |
 | AR24 | One bomb to a target, four at most, from 45 cells out and 1.5 seconds apart. A laser one follows its target while something of ours lights it; a satellite one flies to the place it was given | **A light is new**: an aircraft, a weapon or clothing with `PhobosTargetLightExtension`. None ships yet, apart from the test load's. Smoke, a roof, fog and heavy rain or snow break its line. Lost guidance is never a roll: it lands long, 3 cells for each second it flew blind. With no navigation signal **one** falls as a plain bomb and the rest stay aboard |
-| AR25 | A missile at a hostile radar or jammer that is transmitting, from 70 cells out; silent in flight, it turns to another within 12 cells, or flies on and lands long | **It finds what D'thorga's one list of emitters holds**: jammers, and radars carried by vehicles. **The radio mod's radar buildings are not in that list yet** (RD17), so it does not find them |
+| AR25 | A missile at a hostile radar or jammer that is transmitting, from 70 cells out; silent in flight, it turns to another within 12 cells, or flies on and lands long | **It finds what D'thorga's one list of emitters holds**: jammers, and radars carried by vehicles. **Radar buildings joined it in Framework 0.944.0** ([below](#radar-buildings-found-by-the-missile-framework-09440)) |
 | All | What a shield that stops falling things covers is stopped there. A built roof falls in and the burst is beneath it; a mountain's roof refuses the run | The F-35B's rows ask a bay door to open first: `TicksToReady` and `MakeReady` are in the interface, and nothing uses them yet |
 
 **What holds a store** is a comp that implements `IPhobosRunStores` (what hangs where, why it cannot leave, and taking one off). The run asks for nothing else, so the
@@ -473,8 +473,36 @@ are the only physics here; every other figure is authored, in `AttackRuns.xml` a
 **Its cost (AR44)**: with nothing falling, one check a tick for a map; a falling store is one step a tick, and a guided one looks for its light or its
 transmitter four times a second. The placer lays its picture again when the cell, the way or a choice changes, and once a second. **Not measured.**
 
-**What it leaves**: the radar buildings above; pictures for the unexploded bomblet and for each real store, with the aircraft that first carries it; a target light
+**What it leaves**: pictures for the unexploded bomblet and for each real store, with the aircraft that first carries it; a target light
 a person can carry (the designator AR24 names), which needs an item, its research and who sells it.
+
+### Radar buildings, found by the missile (Framework 0.944.0)
+
+On the owner's request of 28 Dec 2026, with Signals and Society 0.572.0. **Not seen** in the running game by the agent. Test rows 3273 and 3274.
+
+**What the missile finds now**, while it sends: the three search radars, the three guidance radars of the missile batteries, and the radar of a hostile radar
+station. Each counts for whoever owns it, so a town's battery is found on the town's map.
+
+| The radar is | In the list? |
+| --- | --- |
+| Powered and switched on | Yes, tracking or not, told to hold fire or not |
+| Switched off, without power, broken down or taken down | **No, at once**: the building says so as it happens |
+| Beneath a roof | Yes: a roof blinds it and does not silence it (RD17's rule) |
+| Sending in short bursts | Only during a burst. Its start and end are noticed within a second |
+| Tripped by a pulse (a search radar) | No, within a second |
+
+- **Nothing runs each tick.** A building joins the list as it is placed, leaves as it goes, and says when its power or switch changes (`SendingBuildings`). The
+  list is then read afresh by whoever asks next. **Not measured.**
+- **Your own radar is never a target**, and the refusal says it is ours, not that it is silent.
+- **A missile in flight is no target either.** One is in the list by its guidance link, so ours would have turned from a silent radar to the missile it had fired.
+- **An enemy's missile at our radars is not built**: nothing of theirs can fire one. It would come with `fa-s7` of [faction attacks](faction-attacks.md). Ours are
+  already marked as spared (`Emitter.spared`) while **Enemies hunt our running radars and stations** is off, and `GroundSeekers` passes over what is marked.
+- **It may turn to any other side's radar within 12 cells**, an ally's too [A]. That was so for jammers already. Card `ar-seeker-friends`.
+- **The frequencies of the guidance radars are authored** [A]: 22.5 GHz (short range), 9.4 GHz (medium) and 3 GHz (long). A battery on the world map keeps the
+  figure of its own kind there, which differs for the short and the long one (`radarMegahertz`, for jamming from an aircraft).
+- **Who else reads the list**: a direction-finding set now hears these radars on a map, as its guide already said. Jamming, noise and the warning receiver do not
+  read radars from it, so nothing changed for them.
+- **Left out** [A]: other authors' radars, a telescope used as a radar, the coast station's weather radar and the sites that see over the horizon.
 
 ## What ar-s3 built, and how it differs from the design
 

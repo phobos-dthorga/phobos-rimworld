@@ -540,6 +540,8 @@
         <!-- Authored: a small tracker, 20 kW peak, 38 dBi from a narrow beam. -->
         <peakPowerWatts>20000</peakPowerWatts>
         <antennaGainDbi>38</antennaGainDbi>
+        <!-- Authored: the middle of K band, 18 to 27 GHz. -->
+        <megahertz>22500</megahertz>
         <dishTexPath>Phobos/Radio/Things/AirDefence/FireControlShortRangeDish</dishTexPath>
         <dishDrawSize>(1.8,1.8)</dishDrawSize>
         <!-- A camera beside it (Radio 0.192.0, RU29): authored, half of its own missiles' reach. -->
@@ -736,6 +738,8 @@
         <!-- Authored: a continuous-wave illuminator, taken as 125 kW peak-equivalent, 42 dBi. -->
         <peakPowerWatts>125000</peakPowerWatts>
         <antennaGainDbi>42</antennaGainDbi>
+        <!-- Authored: in X band, as the region's medium-range missiles (Skies.xml in D'thorga Framework). -->
+        <megahertz>9400</megahertz>
         <dishTexPath>Phobos/Radio/Things/AirDefence/FireControlMediumRangeDish</dishTexPath>
         <dishDrawSize>(2.6,2.6)</dishDrawSize>
         <!-- A camera beside it (Radio 0.192.0, RU29): authored, half of its own missiles' reach. -->
@@ -922,6 +926,8 @@
         <!-- Authored: 600 kW peak, 38 dBi. -->
         <peakPowerWatts>600000</peakPowerWatts>
         <antennaGainDbi>38</antennaGainDbi>
+        <!-- Authored: in S band, in the middle of its missiles' guidance link (MissilesInFlight). -->
+        <megahertz>3000</megahertz>
         <dishTexPath>Phobos/Radio/Things/AirDefence/FireControlLongRangeDish</dishTexPath>
         <dishDrawSize>(3.4,3.4)</dishDrawSize>
         <!-- A camera beside it (Radio 0.192.0, RU29): authored, half of its own missiles' reach. -->
