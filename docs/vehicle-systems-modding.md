@@ -1946,7 +1946,7 @@ To give your own forward gun a run, add the extension to its `Vehicles.VehicleTu
 ### Bombs, rockets and missiles
 
 Nine kinds ship: `PhobosAttackRun_GunLine`, `_Rockets`, `_Bombs`, `_Incendiary`, `_Drums`, `_Cluster`, `_Guided`, `_Seeker` and `_Heavy`. **The C-27J
-carries drums and the heavy bomb; no aircraft of ours carries the others yet**. The dev action **Aircraft: fit a test load...** hangs one of each on any aircraft, from the Defs in `AttackRuns_Stores.xml`.
+carries drums, fire bombs, cluster bombs and the heavy bomb; no aircraft of ours carries the others yet**. The dev action **Aircraft: fit a test load...** hangs one of each on any aircraft, from the Defs in `AttackRuns_Stores.xml`.
 Something an aircraft lets go of names its kind on its own ThingDef:
 
 ```xml
@@ -2060,6 +2060,7 @@ Give the vehicle the comp:
 | `aside`, `along` | Cells to the right of the aircraft's middle and ahead of it: where it shows on the picture, and where a bomb falls from. |
 | `twin` | The station opposite, which "both sides at once" fills too. |
 | `needs` | A vehicle stat: she has the station only while it is above 0, so an upgrade can bring one (none). |
+| `racks` | How many of a class go there, in place of each store's own `perStation`: `<li><storeClass>PhobosStoreClass_Incendiary</storeClass><most>12</most></li>` (none). |
 | `sheds`, `fillsHold` | A drop of stores lets it go though it is inside (false); it takes the hold a vehicle would be driven into (false). |
 
 Beside the stations: `doorTicks` and `doorStaysTicks` (90 each), `doorsSquareMetres` (what an open bay adds to its radar cross-section, 1), `doorJamsBelow` (0.3 of

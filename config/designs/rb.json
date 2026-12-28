@@ -22,9 +22,7 @@
         "date": "2026-12-29",
         "words": "Build everything in order"
       },
-      "rows": [
-        "RB1-RB13"
-      ],
+      "rows": ["RB1-RB13"],
       "tests": ["3322", "3323", "3324"],
       "built": [{"mod": "PhobosFramework", "version": "0.961.0"}]
     },
@@ -44,13 +42,8 @@
         "date": "2026-12-29",
         "words": "Build everything in order"
       },
-      "after": [
-        "rb-s1",
-        "ar-s2"
-      ],
-      "rows": [
-        "RB14-RB22"
-      ],
+      "after": ["rb-s1", "ar-s2"],
+      "rows": ["RB14-RB22"],
       "tests": ["3325", "3326", "3327", "3328"],
       "built": [{"mod": "PhobosFramework", "version": "0.962.0"}]
     },
@@ -70,12 +63,8 @@
         "date": "2026-12-29",
         "words": "Build everything in order"
       },
-      "after": [
-        "rb-s2"
-      ],
-      "rows": [
-        "RB23-RB30"
-      ],
+      "after": ["rb-s2"],
+      "rows": ["RB23-RB30"],
       "tests": ["3329", "3330", "3331", "3332", "3333", "3334"],
       "built": [{"mod": "PhobosFramework", "version": "0.963.0"}, {"mod": "PhobosVehicles", "version": "0.185.0"}]
     },
@@ -93,15 +82,22 @@
         "date": "2026-12-29",
         "words": "Build everything in order"
       },
-      "after": [
-        "rb-s3",
-        "f35-s3"
-      ],
-      "waits": [
-        "the owner's pick of the fire bomb and cluster bomb pictures, which are made"
-      ],
-      "rows": [
-        "RB31"
+      "after": ["rb-s3"],
+      "rows": ["RB31"],
+      "pieces": [
+        {
+          "id": "rb-s4.1",
+          "name": "Rows of fire bombs and of cluster bombs",
+          "rows": ["RB31"],
+          "tests": ["3337", "3338"],
+          "built": [{"mod": "PhobosVehicles", "version": "0.187.0"}]
+        },
+        {
+          "id": "rb-s4.2",
+          "name": "Rows of plain bombs, the F-35B's own Mk 82, up to twenty-eight",
+          "rows": ["RB31"],
+          "waits": ["the F-35B's Mk 82 and its picture (pieces f35-s3.4 and f35-s10.2)"]
+        }
       ]
     },
     {
@@ -119,12 +115,8 @@
         "date": "2026-12-29",
         "words": "Build everything in order"
       },
-      "after": [
-        "rb-s3"
-      ],
-      "rows": [
-        "RB32"
-      ],
+      "after": ["rb-s3"],
+      "rows": ["RB32"],
       "tests": ["3335", "3336"],
       "built": [{"mod": "PhobosFramework", "version": "0.964.0"}, {"mod": "PhobosVehicles", "version": "0.186.0"}]
     },
@@ -132,13 +124,8 @@
       "id": "rb-s6",
       "name": "Who else hears a very large burst, other authors' transports taking the cradle, and missiles on pallets",
       "state": "sketch",
-      "after": [
-        "rb-s3"
-      ],
-      "rows": [
-        "RB33",
-        "RB34"
-      ]
+      "after": ["rb-s3"],
+      "rows": ["RB33", "RB34"]
     }
   ]
 }

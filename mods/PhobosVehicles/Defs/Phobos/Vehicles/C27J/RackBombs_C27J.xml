@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The bombs the C-27J rolls out of her ramp in a row (D'thorga Vehicles 0.187.0, piece rb-s4.1; docs/development/ramp-bombs.md, RB31; the owner's choice of
+       23 Dec 2026, card ar-other-carriers). Each flies the run of its kind that the test loads flew. Made whole at the bench, 230 kg as the real ones about were [C].
+       What they are made of is authored: the case at half a kilogram of steel a unit, the filling far short of its weight. With Combat Extended some of it is
+       prometheum or high explosive (Mods/CombatExtended/Patches/C27J_Bombs.xml). Plain bombs wait for the F-35B's Mk 82. Names are saved: never rename one. -->
+  <ThingDef Name="PhobosRampRackBase" ParentName="ResourceBase" Abstract="True">
+    <thingClass>ThingWithComps</thingClass>
+    <tickerType>Normal</tickerType>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.7, 1.7)</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <drawGUIOverlay>false</drawGUIOverlay>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <tradeTags>
+      <li>DThorga_Munitions</li>
+    </tradeTags>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Mass>230</Mass>
+      <Flammability>1</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>Mortars</li>
+        <li>PhobosResearch_C27J</li>
+      </researchPrerequisites>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRampRackBase">
+    <defName>PhobosRampRack_FireBomb</defName>
+    <label>Mk 77 fire bomb</label>
+    <description>A thin metal tank of thickened fuel. Let go low and level, it opens with a small burst and lays a strip of fire along the aircraft's path. Rain and wet ground shorten the fire. Keep it away from flames.</description>
+    <graphicData>
+      <texPath>Phobos/Vehicles/RampStores/BombFire</texPath>
+    </graphicData>
+    <statBases>
+      <WorkToMake>1200</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>90</Steel>
+      <Chemfuel>220</Chemfuel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <comps>
+      <li Class="CompProperties_Explosive">
+        <explosiveRadius>4.9</explosiveRadius>
+        <explosiveDamageType>Flame</explosiveDamageType>
+        <preExplosionSpawnThingDef>Filth_Fuel</preExplosionSpawnThingDef>
+        <preExplosionSpawnChance>1</preExplosionSpawnChance>
+        <startWickOnDamageTaken>
+          <li>Flame</li>
+        </startWickOnDamageTaken>
+        <startWickHitPointsPercent>0.5</startWickHitPointsPercent>
+        <wickTicks>70~150</wickTicks>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosCarriedStoreExtension">
+        <storeClass>PhobosStoreClass_Incendiary</storeClass>
+        <plainly>230 kg fire bomb, lays a strip of fire</plainly>
+        <burstShare>0.2</burstShare>
+      </li>
+      <li Class="Phobos.VehicleSystems.PhobosStoreExtension">
+        <kind>PhobosAttackRun_Incendiary</kind>
+        <damage>Flame</damage>
+        <damageAmount>10</damageAmount>
+        <blastRadius>2.4</blastRadius>
+        <stripCells>16</stripCells>
+        <stripWidth>5</stripWidth>
+        <stripShortCells>2</stripShortCells>
+        <frontCellsPerSecond>18</frontCellsPerSecond>
+        <fireSize>0.6</fireSize>
+        <drawLength>2.2</drawLength>
+        <drawWidth>0.7</drawWidth>
+        <fallingPath>Phobos/Vehicles/RampStores/BombFire</fallingPath>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRampRackBase">
+    <defName>PhobosRampRack_ClusterBomb</defName>
+    <label>Mk 20 cluster bomb</label>
+    <description>A case that opens in the air and scatters forty small bombs over an oval of ground. It is for people and vehicles in the open: a roof stops what falls on it.</description>
+    <graphicData>
+      <texPath>Phobos/Vehicles/RampStores/BombCluster</texPath>
+    </graphicData>
+    <statBases>
+      <WorkToMake>2500</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>280</Steel>
+      <Chemfuel>150</Chemfuel>
+      <ComponentIndustrial>5</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <comps>
+      <li Class="CompProperties_Explosive">
+        <explosiveRadius>3.9</explosiveRadius>
+        <explosiveDamageType>Bomb</explosiveDamageType>
+        <damageAmountBase>50</damageAmountBase>
+        <startWickOnDamageTaken>
+          <li>Flame</li>
+        </startWickOnDamageTaken>
+        <startWickHitPointsPercent>0.5</startWickHitPointsPercent>
+        <wickTicks>70~150</wickTicks>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosCarriedStoreExtension">
+        <storeClass>PhobosStoreClass_ClusterBomb</storeClass>
+        <plainly>230 kg cluster bomb, forty bomblets</plainly>
+        <burstShare>0.4</burstShare>
+      </li>
+      <li Class="Phobos.VehicleSystems.PhobosStoreExtension">
+        <kind>PhobosAttackRun_Cluster</kind>
+        <damageAmount>20</damageAmount>
+        <blastRadius>1.9</blastRadius>
+        <bomblets>40</bomblets>
+        <spreadAlong>9</spreadAlong>
+        <spreadAcross>5</spreadAcross>
+        <soundEvery>5</soundEvery>
+        <dudShare>0.05</dudShare>
+        <dud>PhobosUnexplodedBomblet</dud>
+        <drawLength>2.2</drawLength>
+        <drawWidth>0.7</drawWidth>
+        <fallingPath>Phobos/Vehicles/RampStores/BombCluster</fallingPath>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

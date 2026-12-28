@@ -196,7 +196,7 @@ public sealed partial class CompPhobosStores : VehicleComp, IThingHolder
         PhobosCarriedStoreExtension? figures = PhobosCarriedStoreExtension.Of(store);
         if (figures == null) return (StoreFit.WrongKind, 0);
         StoreFit fit = HungStoresRule.Fit(spec.place, spec.mostKilograms, spec.Takes(figures.storeClass), StoreWeight.Full(store), 1, figures.outsideOnly);
-        return (fit, fit == StoreFit.Fits ? HungStoresRule.MostThere(spec.mostKilograms, StoreWeight.Full(store), figures.perStation) : 0);
+        return (fit, fit == StoreFit.Fits ? HungStoresRule.MostThere(spec.mostKilograms, StoreWeight.Full(store), spec.RackFor(figures)) : 0);
     }
 
     /// <summary>The player's order (JW7): what each station should hold. A plan, not a spawn: people carry it out from what lies in store.</summary>

@@ -646,7 +646,14 @@
             <classes>
               <li>PhobosStoreClass_LargeBomb</li>
               <li>PhobosStoreClass_PalletLoad</li>
+              <li>PhobosStoreClass_Incendiary</li>
+              <li>PhobosStoreClass_ClusterBomb</li>
             </classes>
+            <!-- Twelve of each on the rollers [A] (0.187.0, RB31). -->
+            <racks>
+              <li><storeClass>PhobosStoreClass_Incendiary</storeClass><most>12</most></li>
+              <li><storeClass>PhobosStoreClass_ClusterBomb</storeClass><most>12</most></li>
+            </racks>
             <part>AftHold</part>
             <along>-3</along>
             <needs>Phobos_BombCradle</needs>

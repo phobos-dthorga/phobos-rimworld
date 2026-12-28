@@ -2948,6 +2948,22 @@
     "PhobosRampLoad_DrumPallet": {
       "nobody": "four drums anybody fills at a machining table from steel and chemfuel, which every town sells; only an aircraft with a ramp has a use for it (agent, 29 Dec 2026)"
     },
+    "PhobosRampRack_FireBomb": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_CombatSupplier"
+      ],
+      "note": "by its trade tag Munitions (owner's card f35-munitions-tag, 23 Dec 2026; Framework's Traders_Tags.xml)"
+    },
+    "PhobosRampRack_ClusterBomb": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_CombatSupplier"
+      ],
+      "note": "by its trade tag Munitions (owner's card f35-munitions-tag, 23 Dec 2026; Framework's Traders_Tags.xml)"
+    },
     "PhobosRampBomb_MediumCase": {
       "sellers": [
         "Base_Outlander_Standard",

@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/RampStores/BombCluster.png",
+  "source": "assets/phobos-vehicles/generated/ramp-bombs-small/ramp-bombs-small-2.png",
+  "source_sha256": "5e2835e84562f279a25e1cd9bd1dd614b3d479b3d786a647d56b664d770296e5",
+  "target_sha256": "8b01fef0003497e5ff1dc5e05295508cc68439f3bb77062aa5a92f8f9771e9a8",
+  "size": [
+    256,
+    256
+  ],
+  "square": 2,
+  "date": "2026-12-29T02:25:45",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

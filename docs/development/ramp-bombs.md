@@ -1,6 +1,6 @@
 # Bombs from the ramp: the C-27J Spartan as a bomber (29 Dec 2026)
 
-**Status (29 Dec 2026):** designed, rows RB1 to RB34; the owner's go is for every slice in order. **`rb-s1`, `rb-s2`, `rb-s3` and `rb-s5` are built** (Framework 0.961.0 to 0.964.0, D'thorga Vehicles 0.186.0; [as built](#as-built)): she carries all three bombs, and fuel drums. `rb-s4` waits for the F-35B's Mk 82. Its slices are in `config/designs/rb.json`. It takes over the C-27J's half of
+**Status (29 Dec 2026):** designed, rows RB1 to RB34; the owner's go is for every slice in order. **All but one piece is built** (Framework 0.961.0 to 0.965.0, D'thorga Vehicles 0.185.0 to 0.187.0; [as built](#as-built)): she carries all three large bombs, fuel drums, fire bombs and cluster bombs. Rows of plain bombs (`rb-s4.2`) wait for the F-35B's Mk 82. Its slices are in `config/designs/rb.json`. It takes over the C-27J's half of
 [attack runs](aircraft-attack-runs.md) row AR46 (fire bombs and cluster bombs from her ramp) and adds very large bombs, rows of ordinary ones, and pallets of fuel drums.
 
 **How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[P]** a primary source; **[S]** another named
@@ -184,7 +184,7 @@ in the first two zones. **Not measured.** To be measured with one BLU-82 on a wo
 | All | One sound of its own for a very large burst, near and far; the game's largest stands in until then |
 
 **All seven paid pictures are made** (29 Dec 2026; request `assets/phobos-vehicles/requests/ramp-bombs-paid.json`; two sheets, two tries of each, US$0.18 of the US$2). In use for now, picked by the agent
-until the owner picks: the M121, try 1; the BLU-82, try 1; the MOAB, try 2, as the first has white holes in its fins; the case, try 2; the pallet of drums, try 2.
+until the owner picks: the M121, try 1; the BLU-82, try 1; the MOAB, try 2, as the first has white holes in its fins; the case, try 2; the pallet of drums, try 2; the fire bomb, try 1; the cluster bomb, try 2.
 
 ## Build slices
 
@@ -264,6 +264,15 @@ In `config/designs/rb.json`. The owner's go of 29 Dec 2026 covers every firm one
 - **The cradle no longer needs the bombs' research**, so the drums need nothing beyond the aircraft's own, as RB32 says.
 - **Nobody sells them**: any town sells the chemfuel and the steel.
 - **To see it**: test rows 3335 and 3336.
+
+**`rb-s4.1`** (Framework 0.965.0 and D'thorga Vehicles 0.187.0, 29 Dec 2026): fire bombs and cluster bombs, split from `rb-s4` because only the plain bombs wait. The agent's choices, for the owner to revise:
+
+- **The Mk 77 and the Mk 20**, each about 230 kg [C]. Not the CBU-87 of the F-35B's table: another author's aircraft already has one of that name in this game.
+- **Each flies the figures its test load flew**, so a run seen with the one is a run seen with the other.
+- **Twelve of one kind**, by a rack of the station's own, so a fire bomb on another aircraft's pylon is still one.
+- **After the game's mortars and her own research**, not the very large bombs'.
+- **Any trader of munitions sells them**, caravans too: at 230 kg one can be carried.
+- **To see it**: test rows 3337 and 3338.
 
 ## What a next game would need
 

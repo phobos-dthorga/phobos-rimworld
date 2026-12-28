@@ -45,4 +45,30 @@
       <Bulk>220</Bulk>
     </value>
   </Operation>
+  <!-- The bombs in rows (0.187.0, RB31), by the same exchange: some prometheum thickens the fire bomb, and the bomblets hold high explosive [A]. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="PhobosRampRack_FireBomb"]/costList/Chemfuel</xpath>
+    <value>
+      <Chemfuel>150</Chemfuel>
+      <Prometheum>10</Prometheum>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosRampRack_FireBomb"]/statBases</xpath>
+    <value>
+      <Bulk>40</Bulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="PhobosRampRack_ClusterBomb"]/costList/Chemfuel</xpath>
+    <value>
+      <FSX>12</FSX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosRampRack_ClusterBomb"]/statBases</xpath>
+    <value>
+      <Bulk>40</Bulk>
+    </value>
+  </Operation>
 </Patch>

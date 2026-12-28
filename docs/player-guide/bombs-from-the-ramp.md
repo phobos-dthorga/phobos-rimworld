@@ -1,13 +1,13 @@
 # Bombs from the ramp
 
-**The C-27J Spartan can drop one very large bomb over her cargo ramp, to clear a landing place out of a forest or wreck a camp, or a row of fuel drums
-to burn a wide place cheaply.** Part of D'thorga Vehicles. Both are real, but fell from larger transports: no real C-27J is known to have dropped one.
+**The C-27J Spartan can drop one very large bomb over her cargo ramp, to clear a landing place out of a forest or wreck a camp, or a row of fuel drums,
+fire bombs or cluster bombs.** Part of D'thorga Vehicles. The loads are real, but fell from larger transports: no real C-27J is known to have dropped one.
 [Back to the Osprey and the Spartan](osprey-and-spartan.md#c-27j-spartan).
 
 ## Read this first (gotchas)
 
 - **Fit the bomb cradle and roller floor** first. It fills her hold: no stretchers, gun kit, fire-fighting tank or vehicle beside it. **The bombs also
-  need very large bombs researched**, after the turboprop transport. The fuel drums need nothing more.
+  need very large bombs researched**, after the turboprop transport. The fuel drums need nothing more, and the fire and cluster bombs only **mortars**.
 - **Your own people are counted, never spared.** Read the label before you order the run.
 - **Fire is the danger on the ground.** A letter gives you 20 seconds to put it out or get away. Bullets and crashes do not set a bomb off.
 - **The heavier the bomb, the less fuel she leaves with**: about half her tanks with the MOAB. The load screen shows it before anyone lifts a thing.
@@ -21,6 +21,19 @@ load screen. A drum run pushes them out one after another; drag to spread them.
 - **They are not aimed like bombs**: each may land 3 cells from its mark, and more in the dark with no night sight. Keep your own people well away.
 - **Each burns in a round patch.** Rain, snow and wet ground make it smaller, and the label says by how much. Dry woods and crops spread it.
 - **Keep the pallets away from fire**: they go up as chemfuel does.
+
+## Fire bombs and cluster bombs
+
+**She takes up to twelve of one kind**, put on **hold and ramp**. They go out one after another; drag to spread them. One pass drops eight fire bombs or six
+cluster bombs at most.
+
+| Bomb | Made from | With Combat Extended | What it does |
+| --- | --- | --- | --- |
+| **Mk 77 fire bomb** | 90 steel, 220 chemfuel, 1 component | 150 chemfuel and 10 prometheum | A strip of fire 16 cells long, from low down |
+| **Mk 20 cluster bomb** | 280 steel, 150 chemfuel, 5 components | 12 FSX in place of the chemfuel | Forty small bombs over an oval 18 by 10 cells. Any roof stops them |
+
+- **Some cluster bomblets may lie unexploded** only if you switch that on: D'thorga Framework, Aircraft and sling loads (off).
+- **Keep them away from fire** in store.
 
 ## Very large bombs
 
@@ -39,5 +52,6 @@ load screen. A drum run pushes them out one after another; drag to spread them.
 - **Those who live through a burst have ringing ears, and some run.** Your own people too.
 - **Take it out and you get everything back.** In the air, **Drop stores** lets it fall unarmed.
 
+<!-- guide covers: PhobosRampRack_FireBomb, PhobosRampRack_ClusterBomb at fire-bombs-and-cluster-bombs -->
 <!-- guide covers: PhobosRampLoad_DrumPallet at fuel-drums -->
 <!-- guide covers: PhobosRampBomb_MediumCase, PhobosRampBomb_HeavyCase, PhobosRampBomb_MassiveCase at very-large-bombs -->

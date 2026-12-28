@@ -89,6 +89,13 @@ public class PhobosStoreCarrierExtension : DefModExtension
     public static PhobosStoreCarrierExtension? Of(ThingDef? def) => def?.GetModExtension<PhobosStoreCarrierExtension>();
 }
 
+/// <summary>How many of a class of store a station's own rack takes.</summary>
+public class StoreClassRack
+{
+    public PhobosStoreClassDef? storeClass;
+    public int most = 1;
+}
+
 /// <summary>One station of an aircraft (JW1): where it is, what it holds, and what it needs first. In XML, on <see cref="CompProperties_PhobosStores"/>.</summary>
 public class StationSpec
 {
@@ -100,6 +107,9 @@ public class StationSpec
     public float mostKilograms = 500f;
     /// <summary>The classes of store it takes.</summary>
     public List<PhobosStoreClassDef> classes = new();
+    /// <summary>Racks of its own: how many of a class go there, in place of what each store says for itself (Framework 0.965.0; RB31). A wing pylon takes one fire
+    /// bomb, a cargo hold twelve.</summary>
+    public List<StoreClassRack> racks = new();
     /// <summary>What must hang there first: a pylon or a rail. None: things hang on it as it is.</summary>
     public ThingDef? carrier;
     /// <summary>The key of the vehicle's part it hangs from, or whose door covers it. A hit on that part reaches what hangs there.</summary>
@@ -121,6 +131,16 @@ public class StationSpec
     public bool Sheds => Outside || sheds;
 
     public bool Takes(PhobosStoreClassDef? storeClass) => storeClass != null && classes.Contains(storeClass);
+
+    /// <summary>How many of a store its rack has room for, whatever they weigh.</summary>
+    public int RackFor(PhobosCarriedStoreExtension figures)
+    {
+        for (int i = 0; i < racks.Count; i++)
+        {
+            if (racks[i].storeClass == figures.storeClass) return racks[i].most;
+        }
+        return figures.perStation;
+    }
 }
 
 /// <summary>
@@ -163,6 +183,7 @@ public class CompProperties_PhobosStores : VehicleCompProperties
             else if (!keys.Add(station.key)) yield return "two stations are called " + station.key;
             if (station.label.NullOrEmpty()) yield return "station " + station.key + " has no label";
             if (station.mostKilograms <= 0f) yield return "station " + station.key + " holds nothing (mostKilograms)";
+            if (station.racks.Any(r => r.most < 1 || !station.Takes(r.storeClass))) yield return "station " + station.key + ": a rack is for a class the station takes, and holds at least 1 (racks)";
             if (station.classes.Count == 0) yield return "station " + station.key + " takes no class of store (classes)";
             if (station.carrier != null && PhobosStoreCarrierExtension.Of(station.carrier) == null)
                 yield return "station " + station.key + ": its carrier " + station.carrier.defName + " has no PhobosStoreCarrierExtension";

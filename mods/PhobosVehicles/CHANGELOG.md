@@ -4,6 +4,21 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.187.0] - 2026-12-29 - Draft
+
+Slice rb-s4.1 of bombs from the C-27J's ramp (docs/development/ramp-bombs.md, RB31; the owner's go of 29 Dec 2026, "Build everything in order"): the half that waits for nothing. Rows of plain bombs
+wait for the F-35B's own. Needs D'thorga Framework 0.965.0. The figures and texts are agent-authored. Both pictures are AI-generated, chosen by the agent for now, with the owner's own pick awaited. No
+setting is added, removed or given a new default.
+
+### Added
+
+- **The C-27J Spartan drops rows of fire bombs and cluster bombs** from her bomb cradle's rollers, up to twelve of one kind. The Mk 77 lays a strip of fire along her path. The Mk 20 scatters forty small bombs over an oval of open
+  ground. Make them at a machining table, after mortars and the aircraft's own research, or buy them from traders who sell munitions.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.186.0] - 2026-12-29 - Draft
 
 Slice rb-s5 of bombs from the C-27J's ramp (docs/development/ramp-bombs.md, RB32; the owner's go of 29 Dec 2026, "Build everything in order"). Needs D'thorga Framework 0.964.0. The figures and texts are

@@ -4,6 +4,18 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.965.0] - 2026-12-29 - Draft
+
+Toward slice rb-s4.1 of bombs from the C-27J's ramp (docs/development/ramp-bombs.md, RB31), which D'thorga Vehicles 0.187.0 completes. No setting is added, removed or given a new default.
+
+### For modders
+
+- racks on a station: how many of a class of store go there, in place of what each store says for itself. A wing pylon takes one fire bomb, a cargo hold twelve.
+
+### Save compatibility
+
+- Safe to add mid-game. Nothing new is saved.
+
 ## [0.964.0] - 2026-12-29 - Draft
 
 Slice rb-s5 of bombs from the C-27J's ramp (docs/development/ramp-bombs.md, RB32; the owner's go of 29 Dec 2026, "Build everything in order"), with D'thorga Vehicles 0.186.0, which has the pallets.
