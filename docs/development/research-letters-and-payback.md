@@ -1,9 +1,9 @@
 # Research, letters and payback: more ways to research, papers that mean something, mail that comes to something (29 Dec 2026)
 
-**Status (29 Dec 2026):** slices `rw-s1`, the mail budget, `rw-s2`, the kinds opened, and `rw-s3`, papers that keep their promises, are built (Signals and Society 0.582.0, 0.583.0 and 0.586.0: [as built](#as-built)); the rest is designed only. Rows RW1 to RW61; the list is `config/designs/rw.json` (24 slices; it also
+**Status (29 Dec 2026):** slices `rw-s1`, the mail budget, `rw-s2`, the kinds opened, `rw-s3`, papers that keep their promises, and `rw-s4`, long affairs, are built (Signals and Society 0.582.0, 0.583.0, 0.586.0 and 0.588.0: [as built](#as-built)); the rest is designed only. Rows RW1 to RW61; the list is `config/designs/rw.json` (24 slices; it also
 adopts five joint research rows that sat on no list, DL75, DL76, DL78, DL79 and DL86, and MA22 of the mail answers). The owner answered four cards in the session
-and nine more by card the same day ([all thirteen answers](#the-owners-answers-29-dec-2026)). **Slices `rw-s1` to `rw-s6` have
-the owner's go**, in order ("I want you to go through, `rw-s1`, towards, `rw-s6`, sequentially", 29 Dec 2026). One card waits in `config/decisions.json`, `rw-extra-share`; it holds only `rw-s11`.
+and ten more by card the same day ([all fourteen answers](#the-owners-answers-29-dec-2026)). **Slices `rw-s1` to `rw-s6` have
+the owner's go**, in order ("I want you to go through, `rw-s1`, towards, `rw-s6`, sequentially", 29 Dec 2026). One card waits in `config/decisions.json`: `rw-friend-leads` asks about something built and holds nothing.
 
 **Where it came from.** The owner, 29 Dec 2026 [O], with six pictures of the Mail and data window, the Joint research window and two
 open papers: "I want to explore: Different ways of doing research. Research that pays differently to the norm. Varied research papers,
@@ -75,7 +75,8 @@ Proposals [A], for the owner to revise. Rule 4's last part is the owner's [O].
    ways are extra"]. The agent had proposed that every new way count inside the town's 40%; the owner chose otherwise. **Which rows
    are "new ways" is the agent's reading** [A]: a review written up (RW5), a specimen lent (RW6), and any later row that gives a
    project progress the bench did not make. A paper's start stays as built: 2%, counted as the partner's part on a shared project
-   [C]. **How small a share is, and whether the shares have a ceiling together, is not settled**: card `rw-extra-share`.
+   [C]. **A way adds at most 5% of a project, and all of them together at most 15%** [O, card `rw-extra-share`,
+   29 Dec 2026: "5% a way, 15% together"], so the bench always does at least a fifth.
 
 ## Part A. Ways of doing research
 
@@ -276,7 +277,8 @@ new ways inside the town's 40%).
 | `rw-prize`: should a town's academy set a question each year, from what it truly lacks (RW3) | **Yes, only from towns that trust the colony** | Yes, a question a year for each town with a researcher · No | Fewer questions, each from somebody known. `rw-s9` no longer waits on a card, and comes after `rw-s1` because the question is unasked mail [A]. How much trust is enough is for the slice's plan |
 | `rw-stored-mind-round`: does research done by a stored mind count as bench work in a round of joint research | **It counts, as a person's** | It counts as machine help · It counts at half · It does not count | A mind is a person (SV84) and a copy is its own person (SV87), so each one's research is bench work and is sent. The town's 40% still holds. `sv-s9` of `config/designs/sv.json` no longer waits on a card, and its plan must have `JointResearch.Count()` count a stored mind [A] |
 | `rw-ma22`: a town in hard times writes (MA22), put again | **Yes, friendly towns in hard times** | That, and the road to peace · Leave it | A friendly town short of food, medicine or fighters asks for help; what is sent shortens its hard time, and the letter shows by how much. **The road to peace is not chosen** and stays a design of its own. `rw-s24` no longer waits on a card; it still comes after `rw-s1` |
-| `rw-outside-help`: how much of one project may come from outside the bench | **New ways are extra** | New ways count inside the town's 40% (the agent's lean) · One cap of 40% for everything | Each new way adds its own small share above both caps; the caps stay as built. [Rule 4](#four-rules-the-record-rests-on) is rewritten. **It raises a question the card did not ask**: how small, and how much together. That is card `rw-extra-share`, which `rw-s11` waits on |
+| `rw-outside-help`: how much of one project may come from outside the bench | **New ways are extra** | New ways count inside the town's 40% (the agent's lean) · One cap of 40% for everything | Each new way adds its own small share above both caps; the caps stay as built. [Rule 4](#four-rules-the-record-rests-on) is rewritten. **It raises a question the card did not ask**: how small, and how much together. That was card `rw-extra-share`, answered the same day (the last row) |
+| `rw-extra-share`: how much the new ways may add to one project, all together | **5% a way, 15% together** | 2% a way, 10% together · 5% a way, no ceiling · Decide with each way | The agent's lean, taken. Three ways at their full share fit under it; a later way shares the same 15%. With the towns' 40% and the machines' quarter the bench still does at least 20% of every project. `rw-s11` no longer waits on a card, and needs a go [A] |
 | `rw-budget-rule`: should "every unasked letter draws on the one budget" become a written rule | **A rule for the radio, with its guard** | That, and both rules for every game · No rule | The rule goes in `src/PhobosRadio/AGENTS.md` and its guard in `config/code-guards.json` **when `rw-s1` is built, not before**. The two rules for every game (one budget for whatever a game sends unasked; a late consequence names its cause) are not written anywhere: they can be asked again when a second game needs them [A] |
 
 ## Cards that wait
@@ -285,7 +287,7 @@ One, in `config/decisions.json`, with its options and the agent's lean [A]:
 
 | Card | The question | The options | The agent's lean |
 | --- | --- | --- | --- |
-| `rw-extra-share` | New ways of helping a project are extra: how much may they add to one project, all together | 5% a way, 15% together · 2% a way, 10% together · 5% a way, no ceiling · Decide with each way | **5% a way, 15% together**: it keeps the owner's choice whole, and the bench still keeps a fifth of every project |
+| `rw-friend-leads` | May somebody one of ours has written to for a year come to lead their people because they are good at it (built in `rw-s4`) | Yes, if they are better · Only if the game picks them · Friends only, never rivals | **Yes, if they are better**: it makes a year of letters matter, and leaves room for the bad ending |
 
 **No card asks about the grim rows**: the owner's dealings rules of 24 Dec 2026 already cover them, and are not asked again.
 
@@ -317,7 +319,7 @@ files and its waits, the rows below in their own records, and the handoffs in `.
 | `fc.json`, `fc-s5` (the key, "earned by joint research") | Comes after `rw-s6`, which builds the result that is a thing its row FC16 leans on. Before today nothing built it |
 | `wi.json`, `wi-s6` (towns come to you, IN37) | Comes after `rw-s1`: its letters draw on the one budget. Its own "at most one a quadrum" stays as the kind's limit beneath it |
 | `fa.json`, `fa-s8` (commanders who write, FA87) | Comes after `rw-s1`, for the same reason |
-| `rw.json` (new) | Adopts DL75, DL76, DL78, DL79 and DL86, so the Design progress page shows them; and MA22, in a slice of its own. **After the nine answers**: `rw-s1` has its go and names the radio's rules file; `rw-s5`, `rw-s9`, `rw-s10`, `rw-s12` and `rw-s24` lose their card waits; `rw-s9` and `rw-s10` come after `rw-s1`; `rw-s11` waits on card `rw-extra-share` |
+| `rw.json` (new) | Adopts DL75, DL76, DL78, DL79 and DL86, so the Design progress page shows them; and MA22, in a slice of its own. **After the nine answers**: `rw-s1` has its go and names the radio's rules file; `rw-s5`, `rw-s9`, `rw-s10`, `rw-s12` and `rw-s24` lose their card waits; `rw-s9` and `rw-s10` come after `rw-s1`; `rw-s11` waited on card `rw-extra-share`, answered the same day |
 
 **Left as they are:** `sv-s19` (RW11 comes after it); `fc-s12` (RW9, RW10 and RW12 come after it); `gn-s8` (RW33 and RW61 use its
 keepsake where it exists).
@@ -412,14 +414,14 @@ guard** (card `rw-budget-rule`), a slice that adds a sender of unasked mail come
 | `rw-s1` | **One budget for unasked mail**, and the two built rolls made honest; the radio's rule and its guard | RW8, RW28, RW35 | **Built** (0.582.0) |
 | `rw-s2` | **Open the kinds**: paper kinds, payback kinds, the ways of a round and the mail ways' routing become Defs. No new behaviour | RW24, RW37 | **Built** (0.583.0) |
 | `rw-s3` | **Papers that keep their promises**: real figures, the reprint, the last copy, the open question, true acknowledgements | RW19 to RW22, RW27 | **Built** (0.586.0) |
-| `rw-s4` | **Long affairs**: comes due on a fact, the report, and three of them (the sealed envelope, the swindle, the pen friend who rises) | RW39 to RW41, RW43, RW48, RW50 | `rw-s1` |
+| `rw-s4` | **Long affairs**: comes due on a fact, the report, and three of them (the sealed envelope, the swindle, the pen friend who rises) | RW39 to RW41, RW43, RW48, RW50 | **Built** (0.588.0) |
 | `rw-s5` | **The board**, as a tab and as a pick in the gazette, and everyday news made true | RW29, RW30 | Nothing |
 | `rw-s6` | **Payback from a town's real state**: a result that is a thing, honours and names, what shows in their trade. `fc-s5` comes after it | RW13, RW14, RW38, DL75 | `rw-s2` |
 | `rw-s7` | New asks | RW1 | `rw-s2` |
 | `rw-s8` | The appointed hour | RW2 | `rw-s6` |
 | `rw-s9` | The prize question, from towns that trust the colony | RW3 | `rw-s1`; a go |
 | `rw-s10` | The gathering, by travel and by radio | RW4 | `rw-s1`; a go |
-| `rw-s11` | Reading written up; a specimen lent; the colony as the subject | RW5 to RW7 | `rw-s2`; card `rw-extra-share` |
+| `rw-s11` | Reading written up; a specimen lent; the colony as the subject: at most 5% of a project a way, 15% together | RW5 to RW7 | `rw-s2`; a go |
 | `rw-s12` | Method sheets: three in a room, 2% each, in their own field | RW23 | A go |
 | `rw-s13` | Commissioned work, paid in stages | RW15 | `rw-s4`, `rw-s6` |
 | `rw-s14` | It pays in the person, in the town and in news | RW16 to RW18 | `rw-s6`, `sv-s2` |
@@ -513,6 +515,31 @@ version to raise.
 - **Left out** [A]: rain from the almanac, the link log and the power ledger as sources (the first two would need a long record at that home, the last says little against anything); a Def for each is all they need.
 - **Test rows** 3373 to 3377.
 
+### `rw-s4`: long affairs (Signals and Society 0.588.0)
+
+| Row | As built | Where |
+| --- | --- | --- |
+| RW39, waiting for a fact | A letter's Def names a `WorldFactDef` in `waitsFor`, and what is written then in `thenWrites`. When nothing more comes of a letter by itself, it waits. Looked at once a day, and at once where the game says that it has happened. No chance is drawn anywhere | `LongAffairs`, `WorldFacts`, `LongAffairRule` |
+| RW40, traceable | What comes of it says "This goes back to" the first letter and its day, and that letter gains a dot, **Came of it**. `python scripts/query-save.py lists waits` lists what waits in a save. Dev mode: **Mail: what waits comes true now** | `PhobosRadioResult_Later`; `config/save-lists.json`, phobos-modkit 1.353.0 |
+| RW41, the cap | 24 for a home. One that can't come true any more makes way; with none of those, a new one is let go, and nothing already waiting is pushed out. An end with nothing to show is said under the letter and in the radio log | `LongAffairRule.MakesWay` |
+| RW43, the sealed envelope | From a researcher the colony has finished a project with, once each, while their town is in hard times, besieged or lately hit. Its inside is written when it is sealed | `SealedEnvelopes`, `WorldLetterEnvelope` |
+| RW48, the swindle | Silver lost to a false prince waits for the next town that would pay: 15 to 120 days on, within 60 tiles of where his letters are posted, doing well, with as much put by as the colony lost. That town writes. The colony has him taken (half its silver back) or asks for his camp (the game's own bandit camp quest) | `WorldLetterFellow` |
+| RW50, the friend who rises | A year and six letters, close friends or rivals. The new leader's first letter comes in place of the town's news of one | `FriendsWhoLead` |
+
+- **Who leads** [A; card `rw-friend-leads`]. The game picks a new leader from people nobody has met, so left alone RW50 would almost never happen. Where somebody the colony has written with for a year has more
+  Social skill than the one the game picked, they lead instead. Never for a people whose leaders come by title, from a fixed list or from the people on a map.
+- **The friend who rises saves nothing**: the letters between the two are what waits, and the game says when a people has a new leader. So RW41's cap doesn't count them.
+- **"The false prisoner" is three built letters**: a prince, a widow and a banker with silver to move, after the Spanish Prisoner [S10]. A true one waits for nothing.
+- **A town's researcher is a name, not one of the game's people**, so "or they truly die" (RW43) can't be known. Only their town's fall opens the envelope.
+- **What the envelope is worth** [A]: the notes that were with them when their town fell, or the least that makes a round where none were, at the share their trust earned, and what they had put by. It goes into the
+  next notes read in, under the same limit of 40% a project. Opened early: half their trust, and 8 goodwill.
+- **Facts shipped with no letter of ours**: a year has passed, and whoever wrote now leads. Other mods and `rw-s17` have them. "A harvest came in" is left for `rw-s17`, which has the first letter that asks for it [A].
+- **It didn't wait for `sv-s2`** [A]: a pair of friends by letter already follows the person, and the envelope knows its researcher by their number in joint research.
+- **One Harmony patch**, on the game's choice of a new leader. It looks only where somebody the colony writes with is of that people.
+- **Cost**: one question a day for each letter that waits, 24 a home at most, and one for each researcher the colony has finished work with. With none, nothing.
+- **For a next game**: `LongAffairRule` names no game. It would need its own facts, and somewhere to keep what waits.
+- **Test rows** 3378 to 3382.
+
 ## Limits and unknowns
 
 - **Nothing here was seen in the game.** Every "built" is the word of the code or of a record, read on 29 Dec 2026.
@@ -520,7 +547,7 @@ version to raise.
   room at 2% each (the owner chose the option that carried those figures).
 - **Left for the slices' plans after the nine answers**: how much trust makes a town send its prize question (RW3); what the radio way
   of the gathering gives beside the journey (RW4); how the gazette chooses its pick of the board, and how an issue keeps it (RW29);
-  which hard times count for MA22 and how much each thing sent shortens them; and the size of each extra share (card `rw-extra-share`).
+  and which hard times count for MA22 and how much each thing sent shortens them.
 - **Which fields hold real figures** (RW19) is counted now: thirteen of fifteen ([rw-s3](#rw-s3-papers-that-keep-their-promises-signals-and-society-05860)).
 - **RW2 needs the game's conditions to be known in advance** to set an hour; whether each can be is unread.
 - **No history page was opened.** Every [S] line below is a search excerpt. Three parallels have no source at all and are marked
@@ -528,7 +555,7 @@ version to raise.
 
 ## Who chose what
 
-- **[O]** The six wishes; that this is research and record only; the four answers of 29 Dec 2026 and the nine by card the same day,
+- **[O]** The six wishes; that this is research and record only; the four answers of 29 Dec 2026 and the ten by card the same day,
   among them the go for `rw-s1` and that new ways of helping are extra; that the plan be worked against the
   other designs and their handoffs; the dealings rules of 24 Dec 2026 that the grim rows follow; "honest data, not dice"; the intent of
   8 Dec 2026 that a consequence need not be foreseen.

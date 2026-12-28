@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "description": "Lists our mods keep in a save, for phobos-modkit's rimworld-save lists (external/phobos-modkit/docs/rimworld-save.md, \"Lists\"): python scripts/query-save.py lists NAME. The paths are saved keys, held by tests/test_save_lists_keys.py; defaults are what the game leaves out of a save when a value equals its default. A new list is an entry here, never code.",
+  "lists": {
+    "waits": {
+      "question": "Which letters wait for something to come true, and since when?",
+      "select": {"component": "Phobos.Radio.Services.GameComponent_PhobosSatelliteMail", "list": "PhobosRadioWorldAffairs"},
+      "where": {"PhobosAffairStage": ["Waits", "True"]},
+      "defaults": {"PhobosAffairStage": "None", "PhobosAffairPaid": 0},
+      "columns": [
+        {"label": "Letter", "read": "PhobosAffairKind"},
+        {"label": "Its first subject", "read": "PhobosAffairFirstSubject"},
+        {"label": "Writer", "read": "PhobosAffairWriter"},
+        {"label": "Town", "read": "PhobosAffairTownName"},
+        {"label": "Came", "read": "PhobosAffairFirstAt", "as": "world-tick"},
+        {"label": "Has waited since", "read": "PhobosAffairWaitsSince", "as": "world-tick"},
+        {"label": "Stage", "read": "PhobosAffairStage"},
+        {"label": "Silver sent", "read": "PhobosAffairPaid"}
+      ]
+    },
+    "letters": {
+      "question": "What is open between the world and the colony by letter?",
+      "select": {"component": "Phobos.Radio.Services.GameComponent_PhobosSatelliteMail", "list": "PhobosRadioWorldAffairs"},
+      "where": {"PhobosAffairStage": ["None", "Over"]},
+      "defaults": {"PhobosAffairStage": "None", "PhobosAffairCame": "False", "PhobosAffairLetters": 0},
+      "columns": [
+        {"label": "Letter", "read": "PhobosAffairKind"},
+        {"label": "Writer", "read": "PhobosAffairWriter"},
+        {"label": "Town", "read": "PhobosAffairTownName"},
+        {"label": "Letters so far", "read": "PhobosAffairLetters"},
+        {"label": "Has come", "read": "PhobosAffairCame"},
+        {"label": "Answer", "read": "PhobosAffairAnswer"},
+        {"label": "Last written", "read": "PhobosAffairWroteAt", "as": "world-tick"}
+      ]
+    }
+  }
+}

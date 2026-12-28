@@ -5,6 +5,41 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.588.0] - 2026-12-29 - Draft
+
+Letters that come to something long after (docs/development/research-letters-and-payback.md, slice rw-s4, rows RW39 to RW41, RW43, RW48 and RW50), on the owner's go of 29 Dec 2026. Agent-authored, for the
+owner's review: who may come to lead a people (decision card rw-friend-leads); every word of the letters and messages; at most 24 letters waiting for a home; the envelope's price for being opened early (half
+the researcher's trust, 8 goodwill); the swindler's next town (15 to 120 days on, within 60 tiles, with as much put by), half the silver back and 5 goodwill; a year and six letters for a friend who leads,
+with 12 goodwill, or 8 lost for a rival; the three moods. No setting is added, removed or given a new default.
+
+### Added
+
+- **Some letters come to something long after**, when something has really happened in the world. The new letter says which one it goes back to, and the old one gains a purple dot. Nothing counts down, and
+  some never come to anything.
+- **A researcher in trouble may leave you a sealed envelope.** It comes from somebody you have finished joint research with, while their town has a hard time. If the town falls, open it: it says where they
+  are now, and their unfinished work goes into your next notes. Open it early and they will know.
+- **Silver lost to a stranger may come back.** Weeks later another town pays the same swindler, and writes to you. Have them taken, for half your silver, or ask where they sleep and get a bandit camp as a
+  quest.
+- **A friend by letter may come to lead their people.** After a year of letters, a close friend with more Social skill than the one who would have led takes over when their leader is gone. Your colonist
+  gets their first letter. A rival by letter may rise too.
+
+### Changed
+
+- **When a researcher's town falls, the message says so if they left you an envelope.**
+
+### Save compatibility
+
+- Safe to update mid-game. Swindles you paid for before this update don't count, unless the last letter is still to come. Going back to an older version forgets what was waiting, and an envelope's letter
+  loses its button.
+
+### For modders
+
+- **A letter of the world's can wait for something to come true, with no code**: name a WorldFactDef in waitsFor, and give the letter r_latersubject and r_later, or another letter in thenWrites. The mail
+  example mod has one.
+- WorldFactDef has a WorldFactWorker with Check, CanBe and Make. LongAffairs.Look says that a fact of yours has just come true.
+- WorldLetterWorker has MayWait, StillWaits, ComesTrue, WritesFrom, Keeps and GoesBack, which need not be overridden. WorldPost.WriteFrom has a letter written from one town.
+- One new Harmony patch, a postfix on Faction.TryGenerateNewLeader.
+
 ## [0.587.0] - 2026-12-29 - Draft
 
 What follows a missile strike, for trust and for towns' harvests (docs/development/strategic-submarine-world.md): slice sub-wm-s3, rows WM35 and WM37, on the owner's go of 16 Dec 2026. Needs D'thorga

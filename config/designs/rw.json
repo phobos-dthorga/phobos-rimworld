@@ -110,6 +110,19 @@
     "examples/DthorgaMailExample/",
     "record: docs/development/radio-mail.md",
     "record: docs/development/mail-and-data-connections.md"
+   ],
+   "tests": [
+    "3378",
+    "3379",
+    "3380",
+    "3381",
+    "3382"
+   ],
+   "built": [
+    {
+     "mod": "PhobosRadioFramework",
+     "version": "0.588.0"
+    }
    ]
   },
   {
@@ -200,13 +213,10 @@
   },
   {
    "id": "rw-s11",
-   "name": "Reading written up as a review; a specimen lent; the colony as a town's subject of study; each new way of helping a project adds its own small share above the town's and the machines' caps",
+   "name": "Reading written up as a review; a specimen lent; the colony as a town's subject of study; each new way of helping a project adds its own small share above the town's and the machines' caps, at most 5% a way and 15% together",
    "state": "sketch",
    "after": [
     "rw-s2"
-   ],
-   "waits": [
-    "card rw-extra-share (docs/development/research-letters-and-payback.md): how much the new ways may add to one project, all together"
    ],
    "rows": [
     "RW5-RW7"

@@ -13,7 +13,7 @@ from pathlib import Path
 from tests.test_joint_letters import ASK, RULE, SYMBOL, Grammar, fits
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFS = ROOT / 'mods' / 'PhobosRadioFramework' / 'Common' / 'Defs' / 'Radio' / 'WorldMail.xml'
+DEFS = [ROOT / 'mods' / 'PhobosRadioFramework' / 'Common' / 'Defs' / 'Radio' / name for name in ('WorldMail.xml', 'LongAffairs.xml')]
 SERVICES = ROOT / 'src' / 'PhobosRadio' / 'Services'
 COMMON = 'PhobosRadio_WorldLetter'
 # How often a line is taken beside its fellows, which is no question.
@@ -28,6 +28,16 @@ ENDS = {'WorldLetterQuarrel': ('Backed', 'Peace', 'Failed', 'Out')}
 TOPICS = {'WorldLetterKin': ['family', 'partner'], 'WorldLetterAstray': ['prices', 'lead', 'nothing'], 'WorldLetterMet': MET, 'WorldLetterJoin': MET}
 # Written before anybody knows how it ends: nothing here may ask.
 FIRST = ('r_subject', 'r_letter', 'r_againsubject', 'r_again')
+# What any letter that waits for something may write itself (Radio 0.588.0): none of ours does, and the example mod's does.
+LATER = {'r_latersubject', 'r_later'}
+
+
+def read():
+    """The Defs of every letter of the world's, as one, however many files they are in."""
+    root = ET.Element('Defs')
+    for path in DEFS:
+        root.extend(ET.parse(path).getroot())
+    return root
 
 
 def packs(root):
@@ -53,15 +63,17 @@ def packs(root):
 class WorldLetters(Grammar):
     @classmethod
     def setUpClass(cls):
-        root = ET.parse(DEFS).getroot()
+        root = read()
         cls.own, cls.packs = packs(root)
-        cls.code = ''.join((SERVICES / name).read_text(encoding='utf-8') for name in ('WorldLetters.cs', 'WorldPost.cs', 'WorldMeetings.cs', 'PaperPromises.cs', 'OverHorizon/RadarNoise.cs'))
+        cls.code = ''.join((SERVICES / name).read_text(encoding='utf-8') for name in ('WorldLetters.cs', 'WorldPost.cs', 'WorldMeetings.cs', 'PaperPromises.cs', 'OverHorizon/RadarNoise.cs',
+                                                                                       'LongAffairs.cs', 'FriendsWhoLead.cs'))
         cls.letters = []
         for each in root.iter('Phobos.Radio.WorldLetterDef'):
             worker = each.findtext('workerClass').rsplit('.', 1)[-1]
             cls.letters.append({
                 'name': each.findtext('defName'), 'worker': worker, 'words': each.findtext('words'), 'from': each.findtext('from'),
                 'facts': {fact.text for fact in each.findall('facts/li')},
+                'waits': each.findtext('waitsFor'), 'then': each.findtext('thenWrites'),
                 'topics': TOPICS.get(worker) or [topic.text for topic in each.findall('topics/li')] or [''],
             })
 
@@ -83,7 +95,23 @@ class WorldLetters(Grammar):
     def test_every_part_is_written_and_every_part_that_is_written_is_there(self):
         written = set(re.findall(r'"(r_\w+)"', self.code))
         there = {root for letter in self.letters for root in self.roots(letter)}
-        self.assertEqual(written, there)
+        self.assertEqual(written - LATER, there)
+
+    def test_what_waits_for_something_says_what_comes_of_it(self):
+        """A letter that waits names a fact there is, and another letter with the same topics, or writes again itself; and a worker of its own may do something else with it."""
+        facts = {each.findtext('defName'): each.findtext('workerClass').rsplit('.', 1)[-1] for path in DEFS for each in ET.parse(path).getroot().iter('Phobos.Radio.WorldFactDef')}
+        code = (SERVICES / 'WorldFacts.cs').read_text(encoding='utf-8')
+        for name, worker in facts.items():
+            self.assertIn('class ' + worker + ' ', code, name)
+        by_name = {letter['name']: letter for letter in self.letters}
+        waiting = [letter for letter in self.letters if letter['waits']]
+        self.assertGreaterEqual(len(waiting), 2)
+        for letter in waiting:
+            self.assertIn(letter['waits'], facts, letter['name'])
+            if letter['then']:
+                self.assertEqual(letter['topics'], by_name[letter['then']]['topics'], letter['name'])
+            elif not LATER <= set(self.roots(letter)):
+                self.assertRegex(self.code, r'class ' + letter['worker'] + r' [\s\S]*?override bool ComesTrue', letter['name'])
 
     def test_every_fact_is_told_by_a_worker(self):
         told = set(re.findall(r'Say\(affair, "(\w+)"', self.code))

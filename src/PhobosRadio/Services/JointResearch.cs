@@ -189,6 +189,8 @@ public sealed class JointPartner : IExposable
     public List<string> taught = new();
     /// <summary>Who of the colony's has helped away from the bench since the last results paper, and with what (Radio 0.586.0, RW27).</summary>
     public List<JointHelp> helped = new();
+    /// <summary>They have left a sealed envelope with the colony (Radio 0.588.0, RW43): once is enough.</summary>
+    public bool envelope;
     /// <summary>Who of the colony's has been in their town for the work, and so has met them.</summary>
     public List<string> visitors = new();
 
@@ -252,6 +254,7 @@ public sealed class JointPartner : IExposable
         taught ??= new List<string>();
         Scribe_Collections.Look(ref helped, "PhobosJointHelped", LookMode.Deep);
         helped ??= new List<JointHelp>();
+        Scribe_Values.Look(ref envelope, "PhobosJointEnvelope");
         Scribe_Collections.Look(ref visitors, "PhobosJointVisitors", LookMode.Value);
         visitors ??= new List<string>();
         by ??= new Dictionary<string, float>();
@@ -569,10 +572,7 @@ public static class JointResearch
             JointPartner partner = partners[i];
             if (partner.town is { Destroyed: false } town && town.Faction == partner.faction) continue;
             partners.RemoveAt(i);
-            partner.round?.DropCase();
-            string text = "PhobosRadioJoint_TownGone".Translate(partner.researcher.Named("RESEARCHER"), partner.townName.Named("TOWN")).Resolve() + PaperPromises.Fell(partner);
-            RadioLog.Add(RadioLogKind.Diplomacy, text);
-            Messages.Message(text, MessageTypeDefOf.NegativeEvent, historical: false);
+            Fell(partner);
         }
         if (partners.Any(partner => partner.project != null)) Count();
         if (!On) return;
@@ -587,6 +587,53 @@ public static class JointResearch
             if (partner.lastWord is { } about && SendWord(partner, about) || ByItself(partner) && SendWord(partner, null)) continue;
             if (partner.sendsItself && partner.project != null && WayNow(partner) is { } way) Send(partner, way);
         }
+    }
+
+    static void Fell(JointPartner partner)
+    {
+        partner.round?.DropCase();
+        string text = "PhobosRadioJoint_TownGone".Translate(partner.researcher.Named("RESEARCHER"), partner.townName.Named("TOWN")).Resolve() + PaperPromises.Fell(partner) + SealedEnvelopes.Fell(partner);
+        RadioLog.Add(RadioLogKind.Diplomacy, text);
+        Messages.Message(text, MessageTypeDefOf.NegativeEvent, historical: false);
+        // Radio 0.588.0 (RW39): whatever waits for a town to fall is looked at now.
+        LongAffairs.Look(LongDefOf.PhobosRadio_FactTownFell);
+    }
+
+    /// <summary>For testing: a researcher is gone as if their town had fallen, though it stands.</summary>
+    internal static void FallNow(int id)
+    {
+        if (ById(id) is not { } partner) return;
+        partners.Remove(partner);
+        Fell(partner);
+    }
+
+    /// <summary>
+    /// A researcher whose town fell has been found, at another (Radio 0.588.0, RW43): all that was between them and the colony goes on from there. Where the colony works with somebody there already,
+    /// what they had not finished goes to those two. Whoever the colony writes to there now.
+    /// </summary>
+    internal static JointPartner Return(JointPartner partner, Settlement town)
+    {
+        if (PartnerOf(town) is { } there)
+        {
+            there.held += partner.held;
+            return there;
+        }
+        (partner.town, partner.faction, partner.townName) = (town, town.Faction, town.Label);
+        // Somebody else may have taken the project up meanwhile, or the colony finished it alone; and what the colony did meanwhile it did alone.
+        if (partner.project is { } project && (project.IsFinished || partners.Any(other => other.project == project))) partner.project = null;
+        if (partner.project is { } open) partner.counted = Find.ResearchManager.GetProgress(open);
+        partner.Heard();
+        partners.Add(partner);
+        return partner;
+    }
+
+    /// <summary>With nobody left to go on with, what they had not finished goes into their project, as far as it fits (Radio 0.588.0). Which, or null where it can't.</summary>
+    internal static ResearchProjectDef? LastWork(JointPartner partner)
+    {
+        if (partner.project is not { IsFinished: false } project || !Possible(project) || partner.held <= 0f) return null;
+        Count();
+        Find.ResearchManager.AddProgress(project, Math.Min(partner.held, project.Cost - Find.ResearchManager.GetProgress(project)));
+        return project;
     }
 
     /// <summary>With no project to read them into, notes that are home are kept for the next.</summary>

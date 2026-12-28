@@ -111,6 +111,16 @@ class TheWords(Grammar):
         for root, thing, field in itertools.product(('r_title', 'r_summary'), ('true', 'false'), ('true', 'false')):
             self.check_resolves('outline', root, rules, facts, dict(stage='0', kind='', shape='Climbs', hasThing=thing, hasField=field))
 
+    def test_the_bets_letters_can_be_put_together(self):
+        root = DEFS['LongAffair_NoCode.xml']
+        self.assertIn(root.findtext('.//waitsFor'), {name.text for name in world.read().iter('defName')})
+        rules = own_lines(root.find('RulePackDef'))
+        parts = {word for word, _, _ in rules if word.startswith('r_')}
+        self.assertEqual(parts, {'r_subject', 'r_letter', 'r_latersubject', 'r_later'})
+        common = world.packs(world.read())[1][world.COMMON]
+        for part, friend in itertools.product(parts, ('true', 'false')):
+            self.check_resolves('the bet', part, rules + common, world.FACTS, dict(topic='', outcome='', friend=friend, helped='false'))
+
     def test_the_lost_mules_letters_can_be_put_together(self):
         root, code = DEFS['WorldLetter.xml'], SOURCE['LostMule.cs']
         facts = {each.text for each in root.iterfind('.//facts/li')}
@@ -119,7 +129,7 @@ class TheWords(Grammar):
         parts = {word for word, _, _ in rules if word.startswith('r_')}
         self.assertEqual(parts, {'r_subject', 'r_letter'} | set(re.findall(r'"(r_\w+)"', code)))
         self.assertLessEqual({word for word, _, _ in rules} - parts, {symbol for _, _, text in rules for symbol in SYMBOL.findall(text)})
-        common = world.packs(ET.parse(world.DEFS).getroot())[1][world.COMMON]
+        common = world.packs(world.read())[1][world.COMMON]
         for part, friend in itertools.product(parts, ('true', 'false')):
             self.check_resolves('lost mule', part, rules + common, world.FACTS | facts, dict(topic='', outcome='', friend=friend, helped='false'))
 

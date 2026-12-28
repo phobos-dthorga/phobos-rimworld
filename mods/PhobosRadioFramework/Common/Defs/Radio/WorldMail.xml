@@ -928,6 +928,9 @@
     <returns>5</returns>
     <gladThought>PhobosRadio_PrinceWasReal</gladThought>
     <sorryThought>PhobosRadio_PaidAPrince</sorryThought>
+    <!-- Where silver was sent and nothing of it was so, they go on to another town (0.587.0, RW48), and somebody there writes. -->
+    <waitsFor>PhobosRadio_FactVictim</waitsFor>
+    <thenWrites>PhobosRadio_FellowVictim</thenWrites>
   </Phobos.Radio.WorldLetterDef>
 
   <RulePackDef>

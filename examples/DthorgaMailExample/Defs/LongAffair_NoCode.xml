@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    A letter that comes to something long after, with no code at all: a stranger bets the colony that it will not last the year, and writes again once a year has passed. What it waits for is a fact
+    of the world's (waitsFor): this one is one of D'thorga Radio Framework's. Nothing is written until it is so. The second letter says which letter it goes back to, and the first gains a dot.
+  -->
+  <Phobos.Radio.WorldLetterDef>
+    <defName>DthorgaMailExample_YearBet</defName>
+    <label>a bet on the colony</label>
+    <from>Stranger</from>                                          <!-- a stranger at some town: nobody here has met them -->
+    <weight>1</weight>
+    <everyDays>90</everyDays>
+    <kind>PhobosRadio_StrangerWrites</kind>
+    <words>DthorgaMailExample_YearBetWords</words>
+    <waitsFor>PhobosRadio_FactYear</waitsFor>                      <!-- 60 days, a year in the game -->
+    <!-- <thenWrites>AnotherLetter</thenWrites> would have a letter of another kind, from another writer, come of it instead. -->
+  </Phobos.Radio.WorldLetterDef>
+
+  <!-- r_subject and r_letter are the first letter; r_latersubject and r_later are what is written once it has come true. -->
+  <RulePackDef>
+    <defName>DthorgaMailExample_YearBetWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject->A bet has been laid on you</li>
+        <li>r_letter->[hello]\n\n[bet] I have written the day down, and I shall look you up when a year is out.\n\n[bye]</li>
+        <li>bet->There is a man at [town] who says that nobody at [home] will see another year. I have put my boots against it.</li>
+        <li>bet->We were talking about [home] last night, and it came to money, as it does. I said that you would last a year. I was the only one.</li>
+        <li>r_latersubject->You are still there</li>
+        <li>r_later->[hello]\n\n[won] I thought that you should know what you were worth.\n\n[bye]</li>
+        <li>won->A year is out, and [home] is where it was. I have my boots, and another man's as well. They do not fit.</li>
+        <li>won->I looked for smoke over [home], and there was smoke, the good kind. He has paid, and will not talk to me.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+</Defs>

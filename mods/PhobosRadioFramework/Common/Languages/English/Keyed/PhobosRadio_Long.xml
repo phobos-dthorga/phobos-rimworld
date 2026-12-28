@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Letters that come to something long after (Radio 0.588.0; docs/development/research-letters-and-payback.md, slice rw-s4). -->
+  <PhobosRadioLong_GoesBack>This goes back to "{SUBJECT}", which came on {DAY}.</PhobosRadioLong_GoesBack>
+  <PhobosRadioLong_GoesBackLetters>This goes back to the letters between {OURS} and {WRITER}, which began on {DAY}.</PhobosRadioLong_GoesBackLetters>
+  <PhobosRadioLong_Over>Nothing more will come of "{SUBJECT}", from {WRITER}.</PhobosRadioLong_Over>
+
+  <PhobosRadioLong_EnvelopeNote>{WRITER} asks you to open it only if {TOWN} falls. The envelope is kept with this letter, which is pinned: throw the letter away and it is gone.</PhobosRadioLong_EnvelopeNote>
+  <PhobosRadioLong_EnvelopeNow>{RESEARCHER} left a sealed envelope with you, for this.</PhobosRadioLong_EnvelopeNow>
+  <PhobosRadioLong_EnvelopeOpenNow>{TOWN} is gone, and {WRITER} asked you to open their envelope if that ever happened. It came on {DAY}, and is in the mail.</PhobosRadioLong_EnvelopeOpenNow>
+  <PhobosRadioLong_WentQuiet>{TOWN} has gone quiet. It is time to open it</PhobosRadioLong_WentQuiet>
+  <PhobosRadioLong_Open>Open the envelope</PhobosRadioLong_Open>
+  <PhobosRadioLong_OpenTip>{WRITER} asked you to, now that their town is gone. It says where they would go, and holds the work they had not finished.</PhobosRadioLong_OpenTip>
+  <PhobosRadioLong_OpenEarlyTip>Their town still stands. {WRITER} will know that it was opened: half their trust in you is lost, and goodwill with their people changes by {GOODWILL}. What is in it is of no use while they are well.</PhobosRadioLong_OpenEarlyTip>
+  <PhobosRadioLong_OpenSure>{WRITER} asked you to open this only if {TOWN} falls, and it stands. They will know. Open it all the same?</PhobosRadioLong_OpenSure>
+  <PhobosRadioLong_OpenedEarly>The envelope was opened while {TOWN} still stands. {WRITER} knows: a new thread never lies the way the old one did. They trust you half as much as they did.</PhobosRadioLong_OpenedEarly>
+  <PhobosRadioLong_Found>{RESEARCHER} is alive, at {TOWN}, and works with you from there. All that they trusted you with still holds, and {POINTS} points of unfinished work go into the next notes you read in.</PhobosRadioLong_Found>
+  <PhobosRadioLong_FoundWith>{RESEARCHER} is alive, at {TOWN}, and works beside {OTHER}, who writes to you already. {POINTS} points of unfinished work go into the next notes you read in from there.</PhobosRadioLong_FoundWith>
+  <PhobosRadioLong_FoundWork>No town is left that {RESEARCHER} could have gone to. Their last pages on {PROJECT} were worth {POINTS} points, as far as those fitted.</PhobosRadioLong_FoundWork>
+  <PhobosRadioLong_FoundNobody>No town is left that {RESEARCHER} could have gone to, and nobody here can go on from their last pages.</PhobosRadioLong_FoundNobody>
+
+  <PhobosRadioLong_Watch>Have them taken at {TOWN}</PhobosRadioLong_Watch>
+  <PhobosRadioLong_WatchTip>Asks the watch at {TOWN} to open the door. If they still can when your letter gets there, {SILVER} of your silver comes back, and goodwill with {FACTION} changes by {GOODWILL}.</PhobosRadioLong_WatchTip>
+  <PhobosRadioLong_Where>Ask where they sleep</PhobosRadioLong_Where>
+  <PhobosRadioLong_WhereTip>{WRITER} sends you what they know of the camp, and it becomes a quest: a bandit camp, for you to go to or not.</PhobosRadioLong_WhereTip>
+  <PhobosRadioLong_NoWatch>{TOWN} has nobody who could: a village keeps no watch, and a town in hard times can't pay one.</PhobosRadioLong_NoWatch>
+  <PhobosRadioLong_PostGone>{TOWN} is no more.</PhobosRadioLong_PostGone>
+  <PhobosRadioLong_PostHostile>{TOWN} would do nothing for you: its people are your enemies.</PhobosRadioLong_PostHostile>
+  <PhobosRadioLong_Taken>With it came {SILVER} silver, of the {PAID} you had lost.</PhobosRadioLong_Taken>
+  <PhobosRadioLong_CampFrom>From a letter sent by {TOWN}.</PhobosRadioLong_CampFrom>
+  <PhobosRadioLong_CampGone>There is nobody at the camp any more, as far as anybody can tell.</PhobosRadioLong_CampGone>
+</LanguageData>

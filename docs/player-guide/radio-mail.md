@@ -243,6 +243,17 @@ Press **Ask**, pick a town, tick what you want, then **Ask for what is ticked**.
 | **A map** | A town within 12 tiles of your home |
 | **My child is ill** | A village, or any town in hard times, besieged or hit not long ago |
 
+**Some letters come to something long after**, when something has really happened. Nothing counts down and nothing is certain. The letter that comes says which one it goes back to, and the old one gains a purple dot, **Came of it**.
+
+| It begins with | Then | What you can do |
+| --- | --- | --- |
+| **A sealed envelope**, from a researcher you have finished work with whose town has a hard time | Their town falls | **Open the envelope.** It says where they are now: they work with you from there, and their unfinished work goes into your next notes |
+| **Silver lost to a stranger** | From 15 days on, a rich town near where the letters are posted pays too, and writes to you | **Have them taken**: half your silver back, and 5 goodwill. **Or ask where they sleep**: a bandit camp, as a quest |
+| **A year of letters** between one of yours and somebody of another people | [They come to lead their people](friends-by-letter.md#what-comes-of-it) | Nothing. It is a letter from a friend, or from a rival |
+
+- **Opening the envelope early costs you**: half that researcher's trust, and 8 goodwill. The button asks first.
+- **Keep the letter.** The envelope is with it. It is pinned; thrown away, it is gone.
+
 **Too many strangers?** Block one, or turn **Strangers write to you** off (Calling page, under Mail).
 
 ## Your own people by mail

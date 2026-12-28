@@ -50,6 +50,24 @@ public class WorldLetterWorker
     /// <summary>Nobody has answered in time.</summary>
     public virtual void Lapsed(WorldAffair affair) { }
 
+    // ---- What waits for something to come true (Radio 0.588.0, RW39), for a Def with a waitsFor ----
+
+    /// <summary>Nothing comes by itself any more, but it is not over: something of its own can still be done about its letter.</summary>
+    public virtual bool Keeps(WorldAffair affair) => false;
+    /// <summary>Whether it now begins to wait. Asked once, when nothing more comes of it by itself.</summary>
+    public virtual bool MayWait(WorldAffair affair) => true;
+    /// <summary>Whether there is still a reason to, whatever the fact's own worker says. Asked once a day.</summary>
+    public virtual bool StillWaits(WorldAffair affair) => true;
+    /// <summary>Who writes what comes of it: a town, or null for any that can.</summary>
+    public virtual Settlement? WritesFrom(WorldAffair affair) => affair.town is { Destroyed: false } town ? town : null;
+    /// <summary>
+    /// What it waited for is so. On its own it has the Def's thenWrites written, or else its own words from r_latersubject and r_later, and where there is no room or no way for it now it is asked again
+    /// an hour later. True once it is done.
+    /// </summary>
+    public virtual bool ComesTrue(WorldAffair affair) => Def.thenWrites is { } then ? LongAffairs.Writes(affair, then, WritesFrom(affair)) : WorldPost.WriteAgain(affair, "r_latersubject", "r_later");
+    /// <summary>What a letter says of the one it goes back to.</summary>
+    public virtual string GoesBack(WorldAffair affair) => LongAffairs.GoesBack(affair);
+
     protected static void Say(WorldAffair affair, string name, string? text)
     {
         if (!text.NullOrEmpty()) affair.say[name] = text!;
@@ -520,6 +538,19 @@ public class WorldLetterPrince : WorldLetterPays
     }
 
     public override void Lapsed(WorldAffair affair) => Ends(affair);
+
+    // Radio 0.588.0 (RW48): whoever took the colony's silver goes on to somebody else, and they write.
+    public override bool MayWait(WorldAffair affair) => affair is { honest: false, paid: > 0 };
+    public override Settlement? WritesFrom(WorldAffair affair) => affair.other;
+
+    public override bool ComesTrue(WorldAffair affair)
+    {
+        if (affair.other is not { Destroyed: false } victim) return true;
+        if (!base.ComesTrue(affair)) return false;
+        // What they paid is gone from what their town has put by.
+        Framework.Initiatives.TownPurses.Pay(victim, affair.paid);
+        return true;
+    }
 
     void Ends(WorldAffair affair)
     {

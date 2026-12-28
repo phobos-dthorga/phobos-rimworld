@@ -128,4 +128,6 @@ Intellectual and is in a better mood.
 
 **If a paper is lost**, ask the town for its copy: **Mail and data**, then **Ask**. It works once for each paper. **If that town has fallen, yours is the last copy.** Somebody may write and ask for one, and a town you send it to keeps it for you too.
 
+**A researcher in trouble may send you a sealed envelope**, once: [open it if their town falls](radio-mail.md#the-world-writes-to-you), and you find them again.
+
 **To put papers in a folder**: select one, press **Papers**, tick two or more, then **New folder**. A folder holds 24 and takes one place on a shelf. **If it burns, its papers burn with it.**

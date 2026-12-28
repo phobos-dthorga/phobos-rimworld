@@ -378,7 +378,7 @@ On the owner's word of 4 Dec 2026: "Go with both Slice 5 and 6, please! ^ ^" [O]
 | Part | Where | What it is |
 | --- | --- | --- |
 | Who writes, when | `Services/WorldPost.cs`, `Physics/WorldPostRule.cs` | One look a game hour. A letter is handed in at a real town and comes by whatever carries mail |
-| One matter, from its first letter to its end | `Services/WorldAffair.cs` | Saved: who, what about, what was answered, what is still to come of it |
+| One matter, from its first letter to its end | `Services/WorldAffair.cs` | Saved: who, what about, what was answered, what is still to come of it. **Since 0.588.0 it may wait for something to come true** instead of ending ([long affairs](research-letters-and-payback.md#rw-s4-long-affairs-signals-and-society-05880)) |
 | The letters | `Defs/Radio/WorldMail.xml`, `Defs/WorldLetterDef.cs` | 18 Defs with their words, figures and moods. Anybody can add more |
 | What each means | `Services/WorldLetters.cs` | A worker for each sort: news, thanks, alive?, a new leader, a request, a feast, a quarrel, the met, kin, a prince, a sale, a map, a newsletter, a chain letter, a sick child, not for you, the last letter |
 | People you have met (ML30) | `Services/PeopleMet.cs` | Who was tended, let go or traded with, kept by the game until they have written |
@@ -677,4 +677,4 @@ Read on 4 Dec 2026. Figures are the authors'; how they are used here is ours, an
 - **[S5] Wikipedia**, ["Automatic Packet Reporting System"](https://en.wikipedia.org/wiki/Automatic_Packet_Reporting_System) (secondary): Bob Bruninga, WB4APR, its speed and its relays. That Winlink is a registered mark was seen
   in a search summary only.
 
-**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026): one budget for every unasked letter (RW28) and the stranger's honesty from who wrote (RW35), [built in 0.582.0](research-letters-and-payback.md#as-built); design only: carriers as data (RW31), new kinds from real causes (RW32 to RW34), the stranger's honesty from who wrote (RW35), and a letter's affair that may wait for a fact of the world in place of a date (RW39 to RW61).
+**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026): one budget for every unasked letter (RW28) and the stranger's honesty from who wrote (RW35), [built in 0.582.0](research-letters-and-payback.md#as-built); a letter's affair that waits for a fact of the world in place of a date (RW39 to RW41, RW43, RW48, RW50), [built in 0.588.0](research-letters-and-payback.md#rw-s4-long-affairs-signals-and-society-05880); design only: carriers as data (RW31), new kinds from real causes (RW32 to RW34), and more affairs that wait (RW42 to RW61).

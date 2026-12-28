@@ -78,7 +78,7 @@ Each guide says so in its own words:
 
 **Not promised yet, whatever its page shows**: [ships in a dock](ships-in-a-dock.md) (from Framework 0.945.0): `PhobosStagedBuildExtension`, `PhobosMapStage`, `PhobosStagedFrameBase`,
 `PhobosStageBillDef`, `PhobosDryDockExtension` and `PhobosDockBuiltExtension`. They will be once D'thorga Submarines is public.
-**Nor are the members of** `JointPaperKindWorker`, `JointWayWorker`, `JointPaybackWorker` and `MailRouteWorker` (from Radio 0.583.0), nor of `JointFigureWorker` (from Radio 0.586.0): later work on research and mail may add to them or
+**Nor are the members of** `JointPaperKindWorker`, `JointWayWorker`, `JointPaybackWorker` and `MailRouteWorker` (from Radio 0.583.0), nor of `JointFigureWorker` (from Radio 0.586.0) and `WorldFactWorker` (from Radio 0.588.0): later work on research and mail may add to them or
 change them. The `defName`s of such Defs are kept, as saves hold them.
 
 In practice that means:

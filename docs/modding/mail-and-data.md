@@ -454,6 +454,44 @@ public class LostMule : WorldLetterWorker
 | To send one now, from code of your own | `WorldPost.Write(def, home)`, with a faction where it must be theirs. Give it a `weight` of 0 if only your code should send it |
 | Somebody to write about something that happened | `WorldPost.Happened(def)`. It is written in a day or so, as soon as somebody can, and `Write` only now or never |
 
+### A letter that waits for something to come true (Radio 0.588.0)
+
+**It needs no code.** Name what it waits for, and give it words for the day:
+
+<!-- from examples/DthorgaMailExample/Defs/LongAffair_NoCode.xml -->
+```xml
+<Phobos.Radio.WorldLetterDef>
+  <defName>DthorgaMailExample_YearBet</defName>
+  <label>a bet on the colony</label>
+  <from>Stranger</from>                                          <!-- a stranger at some town: nobody here has met them -->
+  <weight>1</weight>
+  <everyDays>90</everyDays>
+  <kind>PhobosRadio_StrangerWrites</kind>
+  <words>DthorgaMailExample_YearBetWords</words>
+  <waitsFor>PhobosRadio_FactYear</waitsFor>                      <!-- 60 days, a year in the game -->
+```
+
+- **It begins to wait when nothing more comes of it by itself.** Then it is looked at once a day. **Nothing is drawn for**, and some never come true.
+- **What comes of it says which letter it goes back to and the day it came**, and that letter gains a dot. You write neither.
+- **At most 24 wait for one home.** One that can't come true any more makes way first; with none of those, a new one doesn't wait.
+
+| `waitsFor` | It is so when |
+| --- | --- |
+| `PhobosRadio_FactYear` | 60 days have passed |
+| `PhobosRadio_FactTownFell` | The town it came from is no more, or others hold it |
+| `PhobosRadio_FactLeads` | Whoever wrote leads their people. For letters `from` Met |
+| `PhobosRadio_FactVictim` | 15 to 120 days after, a town within 60 tiles of the postmark does well and has as much put by as was paid |
+
+**A fact of your own** is a `Phobos.Radio.WorldFactDef` with a `WorldFactWorker`:
+
+| Override | What it answers |
+| --- | --- |
+| `Check(affair)` | Is it so? Asked once a day: read what is at hand |
+| `CanBe(affair)` | Can it still come true? False ends the wait, and says so under the letter |
+| `Make(affair)` | For the dev action **Mail: what waits comes true now**: set what your letter needs to know |
+
+**When it happens, say so**: `LongAffairs.Look(fact)` looks at once, not at the day's end. A letter's own worker may refuse to wait (`MayWait`), stop waiting (`StillWaits`) or write something else (`ComesTrue`).
+
 **Also open**:
 
 - What a town can be asked: `TownPrices.Learn`, `TownLeads.Make`.

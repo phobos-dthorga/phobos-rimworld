@@ -47,6 +47,8 @@
 | **A quarrel** | Seldom, and more often between two who get on badly. They make up, or it ends |
 | **Mourning** | When the friend dies. If yours dies, the friend writes once more, to all of you |
 
+**A friend may come to lead their people.** When that people loses its leader, somebody who has written with one of yours for a year, and is a close friend, leads instead if they have more Social skill than whoever would have. Their first letter is to your colonist: **12 goodwill**, and +8 mood for 15 days. **A rival by letter may rise too**: 8 goodwill lost. They go on writing. Never in the Empire, whose leaders come by title.
+
 **How close they are** goes up with each letter: new to each other, friends, close friends, dear to each other. The letter's note says which.
 
 ## Love

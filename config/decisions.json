@@ -2,37 +2,32 @@
  "schemaVersion": 1,
  "decisions": [
   {
-   "id": "rw-extra-share",
-   "question": "New ways of helping a project are extra (your answer of 29 Dec 2026). How much may they add to one project, all together?",
-   "context": "You chose that each new way of helping a project (a review written up from a full folder, a specimen a town lends, and any later way) adds its own small share above the town's 40% and the machines' quarter. Those two caps leave the bench at least 35% of a project today. Nothing yet says how small a share is, or whether the shares have a ceiling together. With no ceiling, a colony that used every way at once could finish a project with very little bench work. You raised research costs on purpose. Every figure here is authored.",
+   "id": "rw-friend-leads",
+   "question": "May somebody one of yours has written to for a year come to lead their people because they are good at it?",
+   "context": "The game picks a new leader from people nobody has met, so a friend by letter would almost never be the one. As built, when a people has lost its leader, a close friend or a rival by letter of a year or more leads in place of the game's pick, if they have more Social skill. It is never done for the Empire, for peoples with fixed leaders, or while the old leader lives. The first letter from the new leader is then from somebody you know: 12 goodwill from a friend, 8 lost from a rival.",
    "options": [
     {
-     "id": "five-fifteen",
-     "label": "5% a way, 15% together",
-     "detail": "Each way adds at most 5% of a project, and all of them together at most 15%. The bench always does at least 20%."
+     "id": "merit",
+     "label": "Yes, if they are better",
+     "detail": "As it is now. Rare, since a leader must die first, and it can turn out well or badly for you."
     },
     {
-     "id": "two-ten",
-     "label": "2% a way, 10% together",
-     "detail": "Each way is as small as a paper's start is today. The bench always does at least 25%."
+     "id": "game",
+     "label": "Only if the game picks them",
+     "detail": "Nothing of ours ever changes who leads. The letter is still written if it happens, which is next to never."
     },
     {
-     "id": "no-ceiling",
-     "label": "5% a way, no ceiling",
-     "detail": "Each way keeps to its 5% and nothing limits them together. Every way added later leaves the bench less."
-    },
-    {
-     "id": "each-way",
-     "label": "Decide with each way",
-     "detail": "No figure now. Each slice's plan proposes its own share and asks you then."
+     "id": "friends",
+     "label": "Friends only, never rivals",
+     "detail": "As now, but a rival by letter can't rise. Kinder, and less of a story."
     }
    ],
-   "lean": "five-fifteen",
-   "why": "It keeps your choice whole: three ways at their full share fit under it, above the towns and the machines. The bench still keeps a fifth of every project, so the costs you raised still count.",
+   "lean": "merit",
+   "why": "It makes a year of letters matter, needs no luck, and leaves room for the bad ending as well as the good one.",
    "from": "docs/development/research-letters-and-payback.md",
    "asked": "2026-12-29",
    "slices": [
-    "rw-s11"
+    "rw-s4"
    ]
   },
   {

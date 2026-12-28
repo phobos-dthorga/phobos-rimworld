@@ -71,6 +71,13 @@ public class WorldLetterDef : Def
     public List<string> topics = new();
     /// <summary>How its people take it when it ends well, and when it does not.</summary>
     public ThoughtDef? gladThought, sorryThought;
+    /// <summary>
+    /// What it waits for once nothing more comes of it by itself (Radio 0.588.0, RW39): nothing is written until that is so, however long it takes, and some never come true. What is written then is
+    /// <see cref="thenWrites"/>, or with none its own words again, from r_latersubject and r_later. At most 24 wait at once for one home.
+    /// </summary>
+    public WorldFactDef? waitsFor;
+    /// <summary>The letter that is written when what it waits for has come true, by whoever writes such letters.</summary>
+    public WorldLetterDef? thenWrites;
     /// <summary>The quests one of which a map is, where the game has none of its own that traders pass on.</summary>
     public List<QuestScriptDef> leads = new();
 
@@ -85,6 +92,7 @@ public class WorldLetterDef : Def
         if (words == null) yield return "it has no words";
         if (kind == null) yield return "it has no kind of message";
         if (trueChance is < 0f or > 1f) yield return "trueChance is a share from 0 to 1";
+        if (thenWrites != null && waitsFor == null) yield return "thenWrites is read only beside waitsFor: say what it waits for, or leave it out";
         if (trueFrom.Count > 0 && trueChance < 1f) yield return "trueChance is not read beside trueFrom: leave one of the two out";
         foreach (TownTrait trait in trueFrom)
             if (trait.leastSize > trait.mostSize) yield return "a kind of town in trueFrom has a leastSize above its mostSize, so no town is ever one";

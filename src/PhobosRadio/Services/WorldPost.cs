@@ -24,7 +24,8 @@ public static class WorldPost
 {
     const int MostOpen = 12, MostTries = 4;
     /// <summary>How long a letter may be on its way, and an occasion wait for somebody who can write, before it is let go, in days.</summary>
-    const int LostDays = 30, OccasionDays = 4;
+    internal const int LostDays = 30;
+    const int OccasionDays = 4;
 
     static List<WorldAffair> affairs = new();
     static List<WorldOccasion> occasions = new();
@@ -39,6 +40,9 @@ public static class WorldPost
     static long Now => Find.TickManager.TicksAbs;
     static RadioRulesDef Rules => RadioRulesDef.Current;
 
+    /// <summary>What is open between the world and the colony, and what waits for something to come true (<see cref="WorldAffair.stage"/>). Never change it from here.</summary>
+    public static IReadOnlyList<WorldAffair> Affairs => affairs;
+
     public static void Clear()
     {
         affairs = new List<WorldAffair>();
@@ -51,6 +55,7 @@ public static class WorldPost
         MailBudget.Clear();
         PeopleMet.Clear();
         LastLetters.Clear();
+        LongAffairs.Clear();
     }
 
     public static void ExposeData()
@@ -85,7 +90,12 @@ public static class WorldPost
         foreach (WorldAffair affair in affairs.ToList())
             if (affair.def is { } def) OthersCode.Run(def, () => Move(affair));
         Watch();
-        if (affairs.Count >= MostOpen || Home() is not { } home) return;
+        LongAffairs.Daily();
+        // What waits for something to come true holds nobody else's letter up (Radio 0.588.0).
+        int open = 0;
+        foreach (WorldAffair affair in affairs)
+            if (affair.stage != LongStage.Waits) open++;
+        if (open >= MostOpen || Home() is not { } home) return;
         PeopleMet.Hourly(home);
         LastLetters.Hourly(home);
         Occasions();
@@ -112,6 +122,8 @@ public static class WorldPost
     static void Move(WorldAffair affair)
     {
         WorldLetterWorker worker = affair.def!.Worker;
+        // Looked at once a day, and at once when something happens (LongAffairs).
+        if (affair.stage == LongStage.Waits) return;
         if (!affair.came)
         {
             if (Now - affair.wroteAt > LostDays * GenDate.TicksPerDay) Close(affair);
@@ -121,6 +133,11 @@ public static class WorldPost
         {
             if (SatelliteMail.HomeOf(affair.home) is not { } elsewhere) return;
             affair.home = elsewhere.Parent;
+        }
+        if (affair.stage == LongStage.True)
+        {
+            LongAffairs.Comes(affair);
+            return;
         }
         worker.Hour(affair);
         if (affair.dueAt > 0 && Now >= affair.dueAt)
@@ -134,11 +151,11 @@ public static class WorldPost
             if (worker.Minds && affair.town is { } town) unanswered[town.ID] = unanswered.GetValueOrDefault(town.ID) + 1;
             worker.Lapsed(affair);
         }
-        // Nothing more can come of it.
-        if (affair is { came: true, dueAt: 0, until: 0 } && (affair.answer.Length == 0 || affair.answerSent)) Close(affair);
+        // Nothing more can come of it, unless something of the world's comes true.
+        if (affair is { came: true, dueAt: 0, until: 0 } && (affair.answer.Length == 0 || affair.answerSent) && !worker.Keeps(affair) && !LongAffairs.Waits(affair)) Close(affair);
     }
 
-    static void Close(WorldAffair affair)
+    internal static void Close(WorldAffair affair)
     {
         affairs.Remove(affair);
         if (affair.def is { } def) OthersCode.Run(def, () => def.Worker.Over(affair));
@@ -167,7 +184,10 @@ public static class WorldPost
             else if (!was.StartsWith(leader.thingIDNumber + "|"))
             {
                 leaders[faction.loadID] = NameOf(leader);
-                Happened(WorldDefOf.PhobosRadio_TownLeader, null, faction, was.Substring(was.IndexOf('|') + 1));
+                string old = was.Substring(was.IndexOf('|') + 1);
+                // Radio 0.588.0 (RW50): somebody the colony has written with for a year writes to say so themselves.
+                if (!FriendsWhoLead.Rose(faction, leader, old)) Happened(WorldDefOf.PhobosRadio_TownLeader, null, faction, old);
+                LongAffairs.Look(LongDefOf.PhobosRadio_FactLeads);
             }
         }
     }
@@ -222,13 +242,17 @@ public static class WorldPost
     /// </summary>
     public static bool Write(WorldLetterDef def, Map home, Faction? faction = null, string word = "") => WriteOf(def, home, faction, word, null, null);
 
-    /// <summary>The same by somebody the colony has met, or about a town that is gone.</summary>
-    internal static bool WriteOf(WorldLetterDef def, Map home, Faction? faction, string word, MetPerson? met, PenTown? gone)
+    /// <summary>The same from one town and no other (Radio 0.588.0). False where it can't send it now.</summary>
+    public static bool WriteFrom(WorldLetterDef def, Map home, Settlement town, string word = "") => WriteOf(def, home, null, word, null, null, town);
+
+    /// <summary>The same by somebody the colony has met, or about a town that is gone; or because of an older matter that something has come of.</summary>
+    internal static bool WriteOf(WorldLetterDef def, Map home, Faction? faction, string word, MetPerson? met, PenTown? gone, Settlement? only = null, WorldAffair? before = null)
     {
         thinking = false;
-        foreach (Settlement town in Towns(home, faction, def.kilobytes))
+        foreach (Settlement town in only == null ? Towns(home, faction, def.kilobytes) : Takes(only, home, def.kilobytes) ? new[] { only } : Enumerable.Empty<Settlement>())
         {
             WorldAffair affair = Begin(def, home, town, word, met, gone);
+            if (before != null) (affair.before, affair.firstData, affair.firstSubject, affair.firstAt) = (before, before.firstData, before.firstSubject, before.firstAt);
             if (!OthersCode.Ask(def, () => def.Worker.Begin(affair), false)) continue;
             if (Unwanted(affair) || !OthersCode.Ask(def, () => Send(affair, "r_subject", "r_letter"), false)) return false;
             affairs.Add(affair);
@@ -245,6 +269,7 @@ public static class WorldPost
         {
             id = nextId++, def = def, home = home.Parent, town = town, townName = town.LabelCap, honest = Honest(def, town, home), silver = def.silver.max > 0 ? WorldPostRule.Round(def.silver.RandomInRange) : 0,
             topic = met?.how ?? (def.topics.Count > 0 ? def.topics.RandomElement() : ""), pawn = met?.pawn, dear = met?.helper, sender = PhobosMail.KeyOf(town),
+            whose = town.Faction,
         };
         affair.writer = def.from == WorldWriter.Stranger ? NameFor(town.Faction) : met?.pawn?.LabelShortCap ?? JointResearchers.Of(town).Name;
         if (def.from == WorldWriter.Stranger) affair.sender = "PhobosStranger_" + affair.id;
@@ -381,14 +406,17 @@ public static class WorldPost
     /// </summary>
     public static bool WriteAgain(WorldAffair affair, string subject, string letter)
     {
-        if (Unwanted(affair) || affair.town is not { Destroyed: false } || Now - affair.wroteAt > 2 * LostDays * GenDate.TicksPerDay) return false;
-        bool unasked = affair.answer.Length == 0 && affair.paid == 0 && affair.outcome is "" or "gone" or "missed";
+        // What has waited for something to come true was written long ago, and nobody here expects it (Radio 0.588.0).
+        bool late = affair.stage == LongStage.True;
+        if (Unwanted(affair) || affair.town is not { Destroyed: false } || !late && Now - affair.wroteAt > 2 * LostDays * GenDate.TicksPerDay) return false;
+        bool unasked = late || affair.answer.Length == 0 && affair.paid == 0 && affair.outcome is "" or "gone" or "missed";
         if ((!unasked || MailBudget.Room(affair.home)) && Send(affair, subject, letter))
         {
             if (unasked) MailBudget.Wrote(affair.home);
             return true;
         }
-        affair.dueAt = Now + GenDate.TicksPerHour;
+        // One that waits is tried again every hour as it is.
+        if (!late) affair.dueAt = Now + GenDate.TicksPerHour;
         return false;
     }
 
@@ -408,11 +436,13 @@ public static class WorldPost
         if (Of(message) is not { def: { } def } affair) return;
         affair.came = true;
         affair.home = home.Parent;
+        if (affair.firstAt == 0) (affair.firstData, affair.firstSubject, affair.firstAt) = (message.data, message.subject, Now);
         OthersCode.Run(def, () =>
         {
             if (def.answerDays > 0f && def.Worker.Asks(affair)) affair.until = Now + (long)(def.answerDays * GenDate.TicksPerDay);
             def.Worker.Came(affair, message, home);
         });
+        LongAffairs.Told(affair, message);
         RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioWorldPost_Log".Translate(message.from.Named("FROM"), message.fromWhere.Named("WHERE"), message.subject.Named("SUBJECT")).Resolve());
         if (Seen.Wants("radio.world-letter", null, def.defName)) Seen.Note("radio.world-letter", null, message.from + ", " + message.subject + ": " + message.words, def.defName);
         // Test row 1982: a town below wrote to a home in orbit (Radio 0.249.0).
@@ -470,10 +500,16 @@ public static class WorldPost
         affair.answerSent = true;
         if (affair.town is { } town) unanswered.Remove(town.ID);
         if (Seen.Wants("radio.world-answer", null, affair.def!.defName)) Seen.Note("radio.world-answer", null, affair.answer + " to " + affair.writer + ", " + affair.townName, affair.def.defName);
+        Under(affair, () => OthersCode.Run(affair.def!, () => affair.def!.Worker.Answered(affair, affair.answer)));
+    }
+
+    /// <summary>What is done to goodwill meanwhile is written under this matter's last letter (Radio 0.588.0: for what an answer does, and for a letter that is opened).</summary>
+    internal static void Under(WorldAffair affair, System.Action what)
+    {
         settling = LetterOf(affair);
         try
         {
-            OthersCode.Run(affair.def!, () => affair.def!.Worker.Answered(affair, affair.answer));
+            what();
         }
         finally
         {
@@ -493,11 +529,10 @@ public static class WorldPost
         item.data.Split(':') is [{ } first, { } choice] && int.TryParse(first, out int id) ? affairs.Find(affair => affair.id == id && affair.answer == choice && !affair.answerSent) : null;
 
     /// <summary>Its last letter, while the player keeps it.</summary>
-    static PhobosMessage? LetterOf(WorldAffair affair)
-    {
-        string data = DataOf(affair);
-        return PhobosMail.Messages.LastOrDefault(message => message.data == data && message.kind == affair.def!.kind);
-    }
+    internal static PhobosMessage? LetterOf(WorldAffair affair) => LetterOf(DataOf(affair));
+
+    /// <summary>The letter of the world's with this mark, while the player keeps it.</summary>
+    internal static PhobosMessage? LetterOf(string data) => data.Length == 0 ? null : PhobosMail.Messages.LastOrDefault(message => message.data == data && message.kind?.Worker is UI.RadioMailWorld);
 
     /// <summary>Says beside its letter what has come of it.</summary>
     public static void Note(WorldAffair affair, string text)
@@ -602,7 +637,9 @@ public static class WorldPost
     /// <summary>A part of its words, put together by the game's grammar from what is so. "" where it has none.</summary>
     public static string Words(WorldAffair affair, string root)
     {
-        if (affair is not { def: { words: { } words }, town: { } town }) return "";
+        if (affair is not { def: { words: { } words } }) return "";
+        // One that has waited may be of a town that is no more (Radio 0.588.0).
+        Settlement? town = affair.town;
         GrammarRequest request = default;
         request.Includes.Add(WorldDefOf.PhobosRadio_WorldLetter);
         request.Includes.Add(words);
@@ -615,12 +652,12 @@ public static class WorldPost
         foreach (KeyValuePair<string, string> each in affair.say) Fact(each.Key, each.Value);
         Fact("writer", affair.writer);
         Fact("home", affair.home?.Label ?? "?");
-        Fact("town", town.Label);
-        Fact("faction", town.Faction?.Name ?? "?");
-        Fact("season", GenLocalDate.Season(town.Tile).Label());
+        Fact("town", town?.Label ?? affair.townName);
+        Fact("faction", (town?.Faction ?? affair.whose)?.Name ?? "?");
+        Fact("season", (town != null ? GenLocalDate.Season(town.Tile) : affair.home is { } home ? GenLocalDate.Season(home.Tile) : Season.Spring).Label());
         request.Constants["topic"] = affair.topic;
         request.Constants["outcome"] = affair.outcome;
-        request.Constants["friend"] = town.Faction is { } faction && faction.PlayerGoodwill >= FriendGoodwill ? "true" : "false";
+        request.Constants["friend"] = town?.Faction is { } faction && faction.PlayerGoodwill >= FriendGoodwill ? "true" : "false";
         request.Constants["helped"] = affair.say.ContainsKey("helper") ? "true" : "false";
         request.customizer = new JointLetters.Least(said, facts);
         return GrammarResolver.Resolve(root, request, "PhobosRadio world letter").Trim();
@@ -674,7 +711,7 @@ public static class WorldPost
     {
         foreach (WorldAffair affair in affairs.ToList())
         {
-            if (!affair.came) continue;
+            if (!affair.came || affair.stage == LongStage.Waits) continue;
             if (affair.answer.Length > 0 && !affair.answerSent) Reached(affair);
             if (affair.dueAt > 0) affair.dueAt = Now;
             Move(affair);

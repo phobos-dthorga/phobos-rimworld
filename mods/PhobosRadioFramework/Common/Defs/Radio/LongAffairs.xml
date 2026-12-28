@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Letters that come to something long after (Radio 0.588.0; docs/development/research-letters-and-payback.md, slice rw-s4: RW39 to RW41, RW43, RW48, RW50).
+
+    A WorldFactDef is something of the world's that a letter can wait for: its worker says whether it is so. A WorldLetterDef names one in waitsFor, and what is written once it is so in thenWrites;
+    with no thenWrites it writes again itself, from its r_latersubject and r_later. It is looked at once a day, and at once when the game says that it has happened. Nothing is drawn for, and some
+    never come true. At most 24 wait at once for a home. The words and the figures are the agent's [A], for the owner to revise.
+  -->
+
+  <!-- ==== What can be waited for ==== -->
+
+  <Phobos.Radio.WorldFactDef>
+    <defName>PhobosRadio_FactTownFell</defName>
+    <label>the fall of a town</label>
+    <description>The town the letter came from is no more, or another people hold it.</description>
+    <workerClass>Phobos.Radio.Services.WorldFactTownFell</workerClass>
+  </Phobos.Radio.WorldFactDef>
+
+  <Phobos.Radio.WorldFactDef>
+    <defName>PhobosRadio_FactLeads</defName>
+    <label>somebody's rise to lead their people</label>
+    <description>Whoever wrote the letter leads their people. It needs a letter from somebody the colony has met, as only they are people of the game's.</description>
+    <workerClass>Phobos.Radio.Services.WorldFactLeads</workerClass>
+  </Phobos.Radio.WorldFactDef>
+
+  <Phobos.Radio.WorldFactDef>
+    <defName>PhobosRadio_FactYear</defName>
+    <label>the passing of a year</label>
+    <description>Sixty days have passed since the letter began to wait.</description>
+    <workerClass>Phobos.Radio.Services.WorldFactYear</workerClass>
+  </Phobos.Radio.WorldFactDef>
+
+  <Phobos.Radio.WorldFactDef>
+    <defName>PhobosRadio_FactVictim</defName>
+    <label>the swindler's next town</label>
+    <description>From fifteen to a hundred and twenty days after, a town within 60 tiles of where the letters were posted is doing well, and has as much put by as the colony lost.</description>
+    <workerClass>Phobos.Radio.Services.WorldFactVictim</workerClass>
+  </Phobos.Radio.WorldFactDef>
+
+  <!-- The dot an old letter gains when something has come of it. -->
+  <Phobos.Framework.Mail.PhobosMailResultDef>
+    <defName>PhobosRadioResult_Later</defName>
+    <label>came of it</label>
+    <line>Came of it: {WHO}</line>
+    <mark>Dot</mark>
+    <colour>(0.75, 0.65, 0.95)</colour>
+    <order>60</order>
+  </Phobos.Framework.Mail.PhobosMailResultDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_SwindlerTaken</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>they were caught</label>
+        <description>Somebody opened the door of a rented room, and there were the ink, the seals and four hundred letters. Half our silver is back. It is not about the silver.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_FriendWhoLeads</defName>
+    <durationDays>15</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my friend leads their people</label>
+        <description>I have a drawer full of letters from somebody who now leads a whole people. The last one still asks after my knee.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_RivalWhoLeads</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>they gave it to THEM</label>
+        <description>Of everybody they could have chosen. I have it in writing what that person is like. I have most of it in writing.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ==== The sealed envelope (RW43) ==== -->
+
+  <!-- Written by code alone, once for each researcher the colony has finished a project with, while their town really has a hard time. r_inside is written when it is sealed, and read when it is opened. -->
+  <Phobos.Radio.WorldLetterDef>
+    <defName>PhobosRadio_SealedEnvelope</defName>
+    <label>a sealed envelope</label>
+    <workerClass>Phobos.Radio.Services.WorldLetterEnvelope</workerClass>
+    <from>Town</from>
+    <weight>0</weight>
+    <everyDays>0</everyDays>
+    <kind>PhobosRadio_MetWrites</kind>
+    <grade>Priority</grade>
+    <kilobytes>4</kilobytes>
+    <words>PhobosRadio_SealedEnvelopeWords</words>
+    <facts><li>refuge</li><li>work</li></facts>
+    <waitsFor>PhobosRadio_FactTownFell</waitsFor>
+  </Phobos.Radio.WorldLetterDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_SealedEnvelopeWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject->Please keep this shut</li>
+        <li>r_subject->An envelope, and what to do with it</li>
+        <li>r_subject->To be opened if we go quiet</li>
+        <li>r_letter->[times]\n\n[ask] [until]\n\n[thanks]</li>
+        <li>times->Things are not good at [town]. I would sooner not say more than that in a letter that others carry.</li>
+        <li>times->You will have heard how it is with us this [season]. It may pass. I would like to be somebody who planned for its not passing.</li>
+        <li>times->We are eating what we meant to sell, and the wall has a gap where the money for it went. So I have been tidying my desk.</li>
+        <li>times->I am told that I worry too much. I have been told that by three people who are no longer at [town].</li>
+        <li>ask->With this comes an envelope with my seal on it. Put it somewhere dry.</li>
+        <li>ask->There is an envelope inside this one, tied with a thread and sealed. I am asking you to keep it and not to open it.</li>
+        <li>ask->I am leaving something with you, because you finish what you begin. It is sealed. Please let it stay so.</li>
+        <li>until->If [town] goes quiet, and I mean really quiet, open it. Until then it is nobody's business but mine.</li>
+        <li>until->Open it on the day there is no [town] to write to. I hope that you never do.</li>
+        <li>until->You will know when. If you open it before then I will know that too: there is a trick to the thread.</li>
+        <li>thanks->I feel better already. Now I can go back to my work.</li>
+        <li>thanks->It is odd how much lighter a desk is with one envelope less in it.</li>
+        <li>thanks->Do not write back to say that you are honoured. Write back about the work.</li>
+        <li>r_inside->[opened]\n\n[place] [notes]\n\n[last]</li>
+        <li>opened->If this is open for the reason I gave you, then I am sorry, and I am probably on a road.</li>
+        <li>opened->So it came to that. I wrote this at my own desk with the window open, and it was a fine day, if that helps.</li>
+        <li>opened->Whoever reads this: good. It means that somebody kept it.</li>
+        <li>place->We agreed on [refuge], those of us who agreed on anything. Ask for me there.</li>
+        <li>place->If I got out, I went to [refuge]. They need somebody who can count, everybody does.</li>
+        <li>place->Look for me at [refuge]. I know one person there, and one is enough.</li>
+        <li>notes->Folded in with this is what I had not finished on [work]. It is in order. The page with the ring from a cup on it is the important one.</li>
+        <li>notes->These are my last pages on [work]. You will see where I was going with it, and you will probably see where I was wrong.</li>
+        <li>notes->What I still owed you on [work] is all here. I do not like to leave a table half filled in.</li>
+        <li>last->Go on with it, whatever has become of me.</li>
+        <li>last->I liked our letters. I should have said so in one of them.</li>
+        <li>last->Tell whoever asks that the figures were right.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ==== The swindle (RW48) ==== -->
+
+  <!-- Somebody at a town that has really paid the same swindler. What the first letters were about is its topic: a prince, a widow or a banker. -->
+  <Phobos.Radio.WorldLetterDef>
+    <defName>PhobosRadio_FellowVictim</defName>
+    <label>another who paid</label>
+    <workerClass>Phobos.Radio.Services.WorldLetterFellow</workerClass>
+    <from>Town</from>
+    <weight>0</weight>
+    <everyDays>0</everyDays>
+    <kind>PhobosRadio_TownAsks</kind>
+    <grade>Priority</grade>
+    <words>PhobosRadio_FellowVictimWords</words>
+    <facts><li>swindler</li><li>silver</li><li>post</li></facts>
+    <topics><li>prince</li><li>widow</li><li>banker</li></topics>
+    <answerDays>12</answerDays>
+    <thenDays>2~5</thenDays>
+    <goodwill>5</goodwill>
+    <gladThought>PhobosRadio_SwindlerTaken</gladThought>
+    <leads><li>OpportunitySite_BanditCamp</li></leads>
+  </Phobos.Radio.WorldLetterDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_FellowVictimWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject->Did you ever hear from [swindler]?</li>
+        <li>r_subject->About some silver, and somebody we both know</li>
+        <li>r_subject->Your name was on a list</li>
+        <li>r_letter->[hello]\n\n[paid] [list]\n\n[know]\n\n[bye]</li>
+        <li>paid(topic==prince)->We have paid a prince [silver] silver. You will understand that this is not easy to write.</li>
+        <li>paid(topic==prince)->There was a prince, and he had nine moons, or eight. He has our [silver] silver now as well.</li>
+        <li>paid(topic==widow)->A general's widow wrote to us, with not long to live. She has lived on [silver] silver of ours since.</li>
+        <li>paid(topic==widow)->We sent [silver] silver to the widow of a general. There was no general. We asked, afterwards.</li>
+        <li>paid(topic==banker)->Somebody who kept the books of a bank wrote to [town], and we are [silver] silver poorer for the stamp duty.</li>
+        <li>paid(topic==banker)->We bought a stamp for [silver] silver from a clerk who had found a mistake. The mistake was ours.</li>
+        <li>list->With the last letter came a page that was not meant for us: names, and what each had sent. [home] is on it, with the same sum beside it.</li>
+        <li>list->They forgot a page in the envelope. It is a list. You are on it above us, with a tick beside your name.</li>
+        <li>list->One of ours went through every envelope with a glass. Under the paste of one was a list of others, and you were on it.</li>
+        <li>know->We know this much: every one of the letters was handed in at [post], and by the same hand. There is a watch at some towns that would open a door if two of us asked. Or we could tell you where they sleep, and leave it to you.</li>
+        <li>know->It was all posted at [post]. A carter told us about a room, and about a camp outside where they go when somebody asks questions. Which would you sooner have, the watch or the camp?</li>
+        <li>know->They have a room at [post], where everything is posted, and friends in a camp for when that gets too warm. We can't do anything alone. We thought that you might like to be asked.</li>
+        <li>r_takensubject->They have been taken</li>
+        <li>r_takensubject->It is done, at [post]</li>
+        <li>r_taken->[hello]\n\n[door] [half]\n\n[bye]</li>
+        <li>door->The watch at [post] went in before sunrise. There was a desk, a very good chair, and four hundred letters with the names left out.</li>
+        <li>door->They opened a door at [post] on the strength of your letter and ours. [swindler] was asleep. It is not even the right name.</li>
+        <li>door->[post] had been wondering who bought so much sealing wax. They are not wondering now.</li>
+        <li>half->Half of what they had from you was in a biscuit tin, and it comes with this. The other half they had eaten.</li>
+        <li>half->Your half of what was left is in this parcel. We counted it twice, as we are careful with silver these days.</li>
+        <li>r_awaysubject->The room was empty</li>
+        <li>r_awaysubject->Too late at [post]</li>
+        <li>r_away->[hello]\n\n[empty] [well]\n\n[bye]</li>
+        <li>empty->Nobody at [post] could open the door in time, and when somebody did there was only the chair.</li>
+        <li>empty->They had gone from [post] by the time anybody listened. The ink was still wet, we are told, but people always say that.</li>
+        <li>well->We will know the handwriting. So will you.</li>
+        <li>well->Somebody else will hear from them, and will write to us both one day.</li>
+        <li>r_wheresubject->Where they sleep</li>
+        <li>r_wheresubject->The camp</li>
+        <li>r_where->[hello]\n\n[camp] [careful]\n\n[bye]</li>
+        <li>camp->Here is what the carter told us, with a sketch. They are not alone there, and the others are not letter writers.</li>
+        <li>camp->We have drawn it as well as we could. It is a camp, with people in it who do for a living what [swindler] does by post.</li>
+        <li>careful->Go carefully, or not at all. We would not think less of you.</li>
+        <li>careful->If you find our silver too, keep it. We would only give it to somebody.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ==== The friend by letter who leads (RW50) ==== -->
+
+  <!-- Written by whoever leads their people now, where somebody here has written with them for a year: a friend, or a rival by letter. -->
+  <Phobos.Radio.WorldLetterDef>
+    <defName>PhobosRadio_FriendLeads</defName>
+    <label>a friend who leads</label>
+    <workerClass>Phobos.Radio.Services.WorldLetterFriendLeads</workerClass>
+    <from>Met</from>
+    <weight>0</weight>
+    <everyDays>0</everyDays>
+    <kind>PhobosRadio_MetWrites</kind>
+    <grade>Priority</grade>
+    <words>PhobosRadio_FriendLeadsWords</words>
+    <facts><li>old</li><li>reader</li><li>letters</li></facts>
+    <topics><li>friend</li><li>rival</li></topics>
+    <goodwill>12</goodwill>
+    <gladThought>PhobosRadio_FriendWhoLeads</gladThought>
+    <sorryThought>PhobosRadio_RivalWhoLeads</sorryThought>
+  </Phobos.Radio.WorldLetterDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_FriendLeadsWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject(topic==friend)->[reader], you will not believe this</li>
+        <li>r_subject(topic==friend)->From your friend, who leads [faction] now</li>
+        <li>r_subject(topic==friend)->The first letter from this desk is yours</li>
+        <li>r_subject(topic==rival)->To [reader], from the leader of [faction]</li>
+        <li>r_subject(topic==rival)->I thought you should hear it from me</li>
+        <li>r_subject(topic==rival)->Guess who, [reader]</li>
+        <li>r_letter->[reader],\n\n[news] [past]\n\n[now]\n\n[end]</li>
+        <li>news->[old] is gone, and [faction] have a new leader. It is me.</li>
+        <li>news->They have asked me to lead [faction], after [old]. I said yes before I had thought about it.</li>
+        <li>news->You wrote once that I ought to be in charge. As of this [season] I am, of all of [faction].</li>
+        <li>past(topic==friend)->There have been [letters] letters there and back between us, and I learnt more about talking to people from those than from anybody here.</li>
+        <li>past(topic==friend)->When they asked whom I knew outside, I said [home], and it turned out that this counted for something.</li>
+        <li>past(topic==friend)->I have every one of your letters in a box, and the box has come with me into the big room.</li>
+        <li>past(topic==rival)->[letters] letters, there and back, and you did not once admit that I was right. I had one of them read aloud at the table when they chose me.</li>
+        <li>past(topic==rival)->You were very good practice. After you, everybody else is easy to argue with.</li>
+        <li>now(topic==friend)->I can't promise you the moon. But [home] will not be a name on a map to us while I sit here.</li>
+        <li>now(topic==friend)->Whatever comes between our people, it will be you and me who write about it first. That is an order. I can give those now.</li>
+        <li>now(topic==friend)->I have told them that [home] are friends, and nobody argued, which is another thing that has changed.</li>
+        <li>now(topic==rival)->I will be fair to [home]. I will also be slow to answer, and you will know why.</li>
+        <li>now(topic==rival)->My people have asked me what [home] is like. I read them a page or two of yours.</li>
+        <li>end(topic==friend)->Write to me as you always did. Nobody else here does.</li>
+        <li>end(topic==friend)->Tell me about the small things. I get enough of the large ones now.</li>
+        <li>end(topic==friend)->How is your garden? I mean it. I would really like to know.</li>
+        <li>end(topic==rival)->Do write back. I have somebody to open them for me now.</li>
+        <li>end(topic==rival)->I look forward to your corrections.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+</Defs>

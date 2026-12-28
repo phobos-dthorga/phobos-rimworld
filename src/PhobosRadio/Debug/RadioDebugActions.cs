@@ -119,6 +119,18 @@ public static class RadioDebugActions
     [DebugAction(Category, "Mail: what comes of the world's letters, now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void WorldMovesOn() => Log.Message($"[PhobosRadio] {WorldPost.MoveOn()} matter(s) between the world and the colony are open.");
 
+    /// <summary>Radio 0.588.0: what is waited for has come true, whatever the world says; what comes of it still has to travel, and waits for room in the mail. The log says what waited.</summary>
+    [DebugAction(Category, "Mail: what waits comes true now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void LongAffairsComeDue() => Log.Message("[PhobosRadio] Waited for something to come true:\n" + LongAffairs.ComeDue());
+
+    /// <summary>Radio 0.588.0: the best speaker of those the colony writes with leads their people now, and will write.</summary>
+    [DebugAction(Category, "Mail: a friend by letter comes to lead", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void FriendRises() => Log.Message("[PhobosRadio] " + FriendsWhoLead.RiseNow() + ".");
+
+    /// <summary>Radio 0.588.0: a researcher the colony has finished a project with leaves an envelope, as if their town were having a hard time.</summary>
+    [DebugAction(Category, "Mail: a sealed envelope", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void SealedEnvelope() => Log.Message("[PhobosRadio] " + SealedEnvelopes.Now());
+
     /// <summary>Radio 0.196.0: everybody the colony has met and is remembered by writes at the next hour's look, where a town can send it.</summary>
     [DebugAction(Category, "Mail: everybody met writes", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void MetWrite() => Log.Message($"[PhobosRadio] {PeopleMet.AllDue()} people the colony has met would write at the next hours' looks, one a day.");
