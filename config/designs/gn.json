@@ -12,6 +12,10 @@
    "id": "gn-s1",
    "name": "The checks, reading only: Gene Data Center's code, licence and whether its database spans maps; the game's scanners, gene complexity, relations, embryos, heirs and faction leaders; how Altered Carbon grows a sleeve; whether Medical's care reaches scanning sickness; what Anomaly hides in a person; the name on the Workshop",
    "state": "firm",
+   "go": {
+    "date": "2026-12-29",
+    "words": "The owner's button for slice gn-s1: the checks, reading only"
+   },
    "rows": [
     "GN81"
    ],
