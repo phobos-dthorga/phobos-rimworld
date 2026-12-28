@@ -1,7 +1,8 @@
 # Aeroplanes that fly like aeroplanes (29 Dec 2026)
 
-**Status (29 Dec 2026):** design only. The faults in today's flight were found by reading the code and flying its rules on a page; the rework waits
-for the owner's look at that page and three cards (`pf-` on the Decisions page). Its slices are in `config/designs/pf.json`.
+**Status (29 Dec 2026):** the owner answered its three cards the same day and gave the go for all three slices (`config/designs/pf.json`): build
+it as the page shows, for every aircraft of ours while it cannot hover, leaning into turns and growing with height. Each slice's build is noted
+under "What is built".
 
 **How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[S]** another
 named source, in our own words; **[code]** read in our own code. **Not seen**: the agent watched none of this in the running game.
@@ -86,11 +87,21 @@ it. From 50 cells in, about a quarter did, by up to 44 cells.
 | The Osprey too heavy to hover, [the F-35B](vehicle-f35b.md) on her wings | They use the same circling code and so have the same faults. Card `pf-which` |
 | Aircraft that come later, and factions' own | Every figure sits in the aircraft's Def, so the next aeroplane states its own turn rate, circle and approach |
 
-## The cards
+## The cards, answered
 
-- **`pf-go`**: rework her flight as on the page, change some of it first, or leave it.
-- **`pf-lean`**: whether she leans into turns and grows with height.
-- **`pf-which`**: the C-27J alone, or every aircraft while it cannot hover.
+All three [O], 29 Dec 2026, on the Decisions page. The session that builds the slices is the owner's go for each.
+
+| Card | The owner's answer | What else was offered |
+| --- | --- | --- |
+| `pf-go`: rework her flight as on the page? | **"Build it as shown"**: 28 cells from the centre, a straight climb out, a straight approach, going round when out of line | The same with tighter turns (a circle of about 22 cells); with wider ones (about 36); leave her as she is |
+| `pf-lean`: lean into turns, grow with height? | **"Both"**: she leans in turns, and grows by up to 12 per cent at full height | Lean only; grow only; neither |
+| `pf-which`: which aircraft? | **"Every aircraft of ours while it cannot hover"**: the C-27J, the Osprey when too heavy to hover, the F-35B on her wings, and raiders' ones, each with its own figures | The C-27J first and the others after a look; the C-27J alone |
+
+**Helicopters stay as they are** [O]. The Osprey's and the F-35B's own figures for turning and circling are the agent's [A], for the owner to revise.
+
+## What is built
+
+Nothing yet: the slices are built in turn, `pf-s1`, `pf-s2`, then `pf-s3`.
 
 ## Sources
 

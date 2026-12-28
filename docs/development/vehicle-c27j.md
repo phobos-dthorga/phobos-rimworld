@@ -7,7 +7,7 @@ voice (Vehicles 0.127.0) and defensive aids pods (0.127.1); then the three hold 
 Then its damage looks and cracked glass, its sounds in the air, taxiing and in the cabin, and the tank filled from a bowser, a tanker or
 plumbing (Vehicles 0.129.0, Framework 0.331.0).
 
-**How she flies over a map** is to be reworked, on the owner's report of 29 Dec 2026: [aeroplanes that fly like aeroplanes](aeroplane-flight.md). It waits for the owner's cards.
+**How she flies over a map** is to be reworked, on the owner's report of 29 Dec 2026: [aeroplanes that fly like aeroplanes](aeroplane-flight.md). The owner answered its cards the same day: built as its page shows, in three slices.
 
 **As a bomber**: very large bombs, rows of ordinary ones, fire and cluster bombs and fuel drums from her ramp are designed in [bombs from the ramp](ramp-bombs.md) (29 Dec 2026), with a fourth hold fit.
 

@@ -18,7 +18,7 @@
         "mods/PhobosVehicles/Patches/C27J/Flight_C27J.xml",
         "record: docs/development/aeroplane-flight.md"
       ],
-      "go": "waits",
+      "go": {"date": "2026-12-29", "words": "Build it as shown (card pf-go); Every aircraft of ours while it cannot hover (card pf-which)"},
       "rows": ["PF1-PF6", "PF10"]
     },
     {
@@ -30,7 +30,7 @@
         "src/PhobosFramework.Vehicles/Rules/",
         "record: docs/development/aeroplane-flight.md"
       ],
-      "go": "waits",
+      "go": {"date": "2026-12-29", "words": "Build it as shown (card pf-go); Every aircraft of ours while it cannot hover (card pf-which)"},
       "after": ["pf-s1"],
       "rows": ["PF7-PF9", "PF12"]
     },
@@ -42,7 +42,7 @@
         "src/PhobosFramework.Vehicles/Flight/",
         "record: docs/development/aeroplane-flight.md"
       ],
-      "go": "waits",
+      "go": {"date": "2026-12-29", "words": "Both (card pf-lean); Every aircraft of ours while it cannot hover (card pf-which)"},
       "after": ["pf-s1"],
       "rows": ["PF11"]
     }
