@@ -51,6 +51,7 @@ And on 28 Dec 2026, about what `ar-s2` and `ar-s3` had built:
 | `ar-target-light`: may a person on the ground carry a light for guided bombs | **Aircraft only** | Yes: the lean was a light to carry |
 | `ar-over-hours`: the times to choose from over a place | **1, 2, 4 or 8 hours**, as built | No |
 | `ar-bomblet-picture`: an unexploded bomblet's picture | **A painted one**, with the next paid pictures | No |
+| `ar-seeker-friends`: may an anti-radar missile whose target falls silent turn to a radar of somebody who is not your enemy | **Any side's but yours**, as built. Their own answer: "How do these work in real-life? Because my understanding is that anyone is fair game"; real ones agree ([how](#what-a-real-anti-radar-missile-does)) | No |
 
 And three notes the same day, which shaped the kinds below: "Potemkinvillager does it differently whether you are using like cannons or say,
 cluster bombs"; "It even differentiates differences between incindiary weapons and regular bombs"; "Oh yeah, rockets are again different! He
@@ -506,12 +507,31 @@ station. Each counts for whoever owns it, so a town's battery is found on the to
 - **A missile in flight is no target either.** One is in the list by its guidance link, so ours would have turned from a silent radar to the missile it had fired.
 - **An enemy's missile at our radars is not built**: nothing of theirs can fire one. It would come with `fa-s7` of [faction attacks](faction-attacks.md). Ours are
   already marked as spared (`Emitter.spared`) while **Enemies hunt our running radars and stations** is off, and `GroundSeekers` passes over what is marked.
-- **It may turn to any other side's radar within 12 cells**, an ally's too [A]. That was so for jammers already. Card `ar-seeker-friends`.
+- **It may turn to any other side's radar within 12 cells**, an ally's too [O, card `ar-seeker-friends`, 28 Dec 2026: "my understanding is that anyone is fair
+  game"]. That was so for jammers already. Nothing was changed for it.
 - **The frequencies of the guidance radars are authored** [A]: 22.5 GHz (short range), 9.4 GHz (medium) and 3 GHz (long). A battery on the world map keeps the
   figure of its own kind there, which differs for the short and the long one (`radarMegahertz`, for jamming from an aircraft).
 - **Who else reads the list**: a direction-finding set now hears these radars on a map, as its guide already said. Jamming, noise and the warning receiver do not
   read radars from it, so nothing changed for them.
 - **Left out** [A]: other authors' radars, a telescope used as a radar, the coast station's weather radar and the sites that see over the horizon.
+
+#### What a real anti-radar missile does
+
+The owner asked, in answering card `ar-seeker-friends`. Read on 28 Dec 2026 from search summaries of the pages named under [Sources](#sources), not page by
+page; said in our own words.
+
+- **Its seeker follows a signal and cannot ask whose it is** [C]. Before launch the aircraft's receiver sorts signals by kind (frequency, pulse timing) against
+  a list of threats; the missile carries nothing that tells a friend's radar from an enemy's of a like kind.
+- **Friends have been hit, twice on record** [S]. In the Gulf War of 1991 a United States Air Force F-4G's AGM-88 HARM went for the tail gun radar of a B-52G, which
+  landed with its tail torn open (The War Zone's account; accounts differ on the cause). On 24 March 2003 an F-16CJ fired a HARM at a United States Army
+  Patriot battery whose radar had locked on to it, and destroyed the radar; nobody was hurt (the Associated Press, from Central Command).
+- **The newest ones are told where not to go** [S]. The AGM-88E keeps flying to the place by GPS when the radar falls silent, looks for it with a radar of its
+  own, and takes planned "Missile Impact Zones and Missile Avoidance Zones in an effort to reduce fratricide" (the Director, Operational Test and Evaluation's
+  report for 2016; Northrop Grumman's datasheet says the same of impact zones). That is a line on a map drawn before the flight, still not a question asked
+  of the radar.
+- **So the owner's understanding holds**, and ours is the older kind: a silent target sends it to the nearest other signal. **A zone to keep out of is not
+  proposed** [A]: a friend's radar within 12 cells of an enemy's, on one map, is seldom met, and a warning before firing is already the rule (card
+  `ar-friends`, warn only).
 
 ## What ar-s3 built, and how it differs from the design
 
@@ -626,6 +646,7 @@ Every option offered is listed, the agent's lean in bold [A]; the last column is
 | `ar-bomblet-picture` | Which picture should an unexploded bomblet have? (asked 28 Dec 2026) | Keep the drawn one · **A painted one** | A painted one (28 Dec 2026) |
 | `ar-target-light` | May a person on the ground carry a light for guided bombs? (asked 28 Dec 2026) | **Yes, a light to carry** · Yes, and drones may carry one · Aircraft only | Aircraft only (28 Dec 2026) |
 | `ar-over-hours` | Which times over a place may be chosen? (asked 28 Dec 2026) | **1, 2, 4 or 8 hours** · 2, 6, 12 or 24 hours · By attack runs instead | 1, 2, 4 or 8 hours (28 Dec 2026) |
+| `ar-seeker-friends` | An anti-radar missile whose target falls silent looks for another radar within 12 cells. May it turn to one that belongs to somebody who is not your enemy? (asked 28 Dec 2026) | **Yes, any side's but yours** (as built) · Only an enemy's | Their own answer: "How do these work in real-life? Because my understanding is that anyone is fair game" (28 Dec 2026): any side's but yours, as built |
 | `ar-raider-down` | What should become of a raiders' aircraft that comes to rest whole? (asked 28 Dec 2026) | **Lost, with nothing left of it** · A hull to take apart · Yours to capture and mend | Their own answer: "A mix of all three depending on circumstances? Chance only comes into it as a last choice" (28 Dec 2026): AR47 |
 | `ar-other-carriers` | Which aircraft first carries the rockets, incendiaries and cluster bombs the jet does not? | **The Osprey, with rockets** · The C-27J · A later aircraft | Their own answer: "Both the Osprey and C-27J as suggested each by you?" |
 
@@ -643,5 +664,12 @@ potemkinvillager's Close Air Support, Harrier VTOL and EA-6B Prowler (Steam Work
 shipped in each mod's folder and its players' comments, read 23 Dec 2026 and summarised in our own words; no licence was found, so nothing of
 theirs is used. Our earlier reads are in [close air support jets](archive/close-air-support-jets.md) and
 [flight over the map](archive/vehicle-flight-over-the-map.md). No endorsement by its author is implied.
+
+**For what a real anti-radar missile does** (search summaries, 28 Dec 2026; none read page by page, no endorsement implied): the Director, Operational Test and
+Evaluation, [FY 2016 report on AARGM](https://www.dote.osd.mil/Portals/97/pub/reports/FY2016/navy/2016aargm.pdf); Northrop Grumman,
+[AARGM datasheet](https://www.northropgrumman.com/wp-content/uploads/AARGM-Datasheet.pdf); Naval Air Systems Command, [AARGM](https://www.navair.navy.mil/product/AARGM);
+The War Zone, [the F-4G's missile and the B-52's tail](https://www.twz.com/10314/the-time-a-f-4g-wild-weasels-anti-radiation-missile-blew-apart-a-b-52s-tail);
+F-16.net's news of 25 March 2003, [the F-16 and the Patriot battery](https://www.f-16.net/news_article787.html); Wikipedia's editors,
+[AGM-88 HARM](https://en.wikipedia.org/wiki/AGM-88_HARM).
 
 **Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV39 and SV41: after a shoot-down (slice `ar-s4`) a kept mind survives the wreck and calls.

@@ -3,11 +3,14 @@
 How your own mod can add substances, reactions and whole machines that are worked out by real chemistry. Players start at [the mod's
 README](../../mods/PhobosChemistry/README.md) and [the player guide](../player-guide/chemistry.md).
 
-**All of the code is in D'thorga Framework**, and D'thorga Chemistry is data. A mod of yours needs only the Framework to make a machine of its own kind, and Chemistry as well to
-use its substances or join its pipes. Every field of every class is on the reference site's [XML types](https://phobos-dthorga.github.io/phobos-rimworld/xml-types.html) page.
+**All of the code is in D'thorga Framework**, and D'thorga Chemistry is data. **The Framework loads this code only while D'thorga Chemistry is active** (Framework 0.958.0), so
+a mod of yours that makes a machine of its own kind needs Chemistry active too. To make one with the Framework alone, ask us: your mod's package ID goes on the Framework's list
+in its next version. Every field of every class is on the reference site's [XML types](https://phobos-dthorga.github.io/phobos-rimworld/xml-types.html) page.
 
 ## Read this first (gotchas)
 
+- **Without D'thorga Chemistry active, the `Phobos.Framework.Plants` classes are not loaded**, and every Def of yours that names one is an error: list Chemistry in your
+  mod's `modDependencies`, or ask us as above.
 - **Everything wrong is said when the game starts**, as red config errors with the Def's name: a reaction whose atoms do not balance, a port on no vessel, a part nobody can
   mend. Read the log once before testing.
 - **Never write a heat of reaction, a yield or a ceiling.** They are worked out from the substances' own figures. If yours comes out wrong, a substance's figure is wrong.

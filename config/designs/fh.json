@@ -462,7 +462,7 @@
     },
     {
       "id": "fh-s8",
-      "name": "The vehicle part stays in the Framework and is sorted in its own round, after the core (the owner, 28 Dec 2026): the home tool reads a part as it reads the core, and the sixteen files one mod alone used went to that mod (the launch tubes and factions' vessels to Submarines, three to Farming, five to Signals and Society's vehicle tie-in); ten that are D'thorga Vehicles' wait for card fh-vehicles-own-code, and the Defs for card fh-vehicle-defs-sort",
+      "name": "The vehicle part stays in the Framework and is sorted in its own round, after the core (the owner, 28 Dec 2026): the home tool reads a part as it reads the core, and the sixteen files one mod alone used went to that mod (the launch tubes and factions' vessels to Submarines, three to Farming, five to Signals and Society's vehicle tie-in); ten that are D'thorga Vehicles' stay in the vehicle part (the owner's card fh-vehicles-own-code), and the Defs are read in fh-s10",
       "state": "firm",
       "touches": [
         "src/PhobosFramework.Vehicles/",
@@ -494,6 +494,20 @@
           "version": "0.578.0"
         }
       ]
+    },
+    {
+      "id": "fh-s10",
+      "name": "The home tool reads the vehicle part's Defs: which of its systems, parts, fittings and jobs one mod's vehicles and buildings alone name, and so which code is one mod's though the part's own Defs name it. A report first: nothing moves until the owner has seen the list (the owner's card fh-vehicle-defs-sort, 28 Dec 2026)",
+      "state": "firm",
+      "touches": [
+        "scripts/framework-homes.py",
+        "config/framework-homes.json",
+        "docs/development/framework-homes.md"
+      ],
+      "go": {
+        "date": "2026-12-28",
+        "words": "Read the Defs too, report first"
+      }
     },
     {
       "id": "fh-s9",
