@@ -1,11 +1,11 @@
 # The catalogue of fittings, tunes and upgrades
 
-**Status (29 Dec 2026):** slices fg-s1 to fg-s4 are built, so every upgrade, fitting, tune and grade of ours is in the guide: the
+**Status (29 Dec 2026):** slices fg-s1 to fg-s5 are built, so every upgrade, fitting, tune and grade of ours is in the guide: the
 Framework's page, [Fittings and tunes](../player-guide/fittings-and-tunes.md), the vehicles', [Vehicle upgrades](../player-guide/vehicle-upgrades.md),
 the radio's, [Radio, radar and satellite upgrades](../player-guide/signals-upgrades.md), the [farm machines'](../player-guide/farming-upgrades.md),
 [chemistry's](../player-guide/chemistry-upgrades.md), and a table each in the [strategic submarine](../player-guide/strategic-submarine.md#her-upgrades)
-and [weather](../player-guide/weather.md#away-from-home-the-weather-mast) chapters, all made by one command. Icons in the game and the Workshop
-grids are designed, not built.
+and [weather](../player-guide/weather.md#away-from-home-the-weather-mast) chapters, all made by one command. The game's own guide shows
+the same pictures. The Workshop grids and new icons are designed, not built.
 
 The owner chose this on 27 Dec 2026 ("the full catalogue in the guide would be better") over putting every fitting on the Workshop
 pages, which have 7,500 bytes each.
@@ -49,7 +49,7 @@ Labels: **[O]** the owner's word, **[A]** an agent's default, for the owner to r
 | FG4 | **Tie-ins say so** [A] | "(with Biotech)" after a name that needs another mod |
 | FG5 | **Shared upgrades once** [O] | The armour kits on five trucks are one row, naming the trucks: a group with `fits` joins rows with the same name, picture and line (kit 1.345.0) |
 | FG6 | **Building upgrades show their look** [A] | Most have no icon. A picture the building wears while it is fitted (its looks or overlay) stands in, where one exists. Built 28 Dec 2026: see [below](#the-radio-page-built-28-dec-2026) |
-| FG7 | **Icons in the game's guide** [A] | The in-game table shows words only today, so its picture column is left out. Framework draws the icon from the loaded mod, with no copies shipped |
+| FG7 | **Icons in the game's guide** [A] | Each row of a table draws its picture from the loaded mod, with no copies shipped. Built 29 Dec 2026: see [below](#pictures-in-the-games-guide-built-29-dec-2026) |
 | FG8 | **Six-tile Workshop grids** [O] | Drawn by the kit's `workshop-cards`, on the pages with room: Vehicles, Farming, Chemistry. The others get the link |
 | FG9 | **Icons for those with none** [A] | The navigation set, autopilot, night sight, radar and weather radar have none in the game either, nor do the Pegasus 11-61, the R-195, the extra flare dispensers and the A-10's uprated engines, the direction-finding set, 65 of the radio's building upgrades and five of the yard's, halls' and dock's; each is new art, so it waits for the owner's word |
 
@@ -93,6 +93,20 @@ Slice fg-s4, on the owner's go of 29 Dec 2026 ("go through, `fg-s4`, towards, `f
 - **A tree two models share names both** (the Thane T60 and its F, the two Tillman cultivators): `holders` takes a list (kit 1.351.0).
 - **A tractor's gain in weight is not in the row**: it differs on each, and would have made five rows of one.
 - **Five have no picture in the game either**: the faster pump, the second roller set, the two radiator fans and the dock pumps (FG9).
+
+## Pictures in the game's guide, built 29 Dec 2026
+
+Slice fg-s5, on the same go (kit 1.352.0, D'thorga Framework 0.971.0). Every choice here is an agent's.
+
+- **The first column of pictures alone becomes each row's picture**, on every page of the guide, not only the catalogue's: 255 rows on
+  seven pages on the day it was built.
+- **A mod's own texture is named, never copied**, so the download grows only by the pictures cut out for the guide (20 small files).
+- **A row whose picture belongs to a mod that is not loaded shows none**, and its words stay in line with the others. A table where not one picture is found has no
+  picture column.
+- **Pictures are 44 pixels**, near the 48 of the web page, and a row's words sit level with the picture's middle.
+- **A long table is measured once**, when its page opens, and only the rows in view are drawn. Before, every row was measured on every frame.
+- **The Framework goes to the Workshop first**: an older one does not know a row's picture, and would log an error for each. The kit's
+  `batch-plan` holds a mod back while its library on Steam is older.
 
 ## Checked against the other designs
 

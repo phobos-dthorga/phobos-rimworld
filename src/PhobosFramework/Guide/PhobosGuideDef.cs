@@ -80,9 +80,11 @@ public class PhobosGuideItem
     public int depth;
 }
 
-/// <summary>A row of a table.</summary>
+/// <summary>A row of a table: its cells, and the picture shown before them.</summary>
 public class PhobosGuideRow
 {
+    /// <summary>A texture path, as a block's picture (Framework 0.971.0). Often another mod's own texture, so it may not be there: the row then shows none.</summary>
+    [NoTranslate] public string picture = "";
     public List<string> cells = new();
 }
 

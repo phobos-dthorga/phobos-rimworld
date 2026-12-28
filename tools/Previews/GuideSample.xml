@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A short page of the in-game guide for the previews (GuideScenes.cs), in the shape phobos-modkit's guide writes. It is no page players read. -->
+  <Phobos.Framework.Guide.PhobosGuideDef>
+    <defName>PhobosGuide_sample</defName>
+    <label>A sample page</label>
+    <description>A page for the previews.</description>
+    <page>sample</page>
+    <order>1</order>
+    <revision>0</revision>
+    <sections>
+      <li>
+        <blocks>
+          <li>
+            <kind>Text</kind>
+            <text>&lt;b&gt;A page for the previews.&lt;/b&gt; Its first table has a picture in each row but two: one names a picture no loaded mod has, one names none.</text>
+          </li>
+        </blocks>
+      </li>
+      <li>
+        <heading>With pictures</heading>
+        <anchor>with-pictures</anchor>
+        <blocks>
+          <li>
+            <kind>Table</kind>
+            <header>
+              <li>Fitting</li>
+              <li>What it does</li>
+              <li>Goes on</li>
+            </header>
+            <rows>
+              <li>
+                <picture>Phobos/VehicleSystems/Fittings/UpratedRadiator</picture>
+                <cells>
+                  <li>&lt;b&gt;Uprated radiator&lt;/b&gt;</li>
+                  <li>The engine sheds heat faster, so it is slower to boil on a long pull</li>
+                  <li>Engine</li>
+                </cells>
+              </li>
+              <li>
+                <picture>Phobos/VehicleSystems/Fittings/Snorkel</picture>
+                <cells>
+                  <li>&lt;b&gt;Snorkel&lt;/b&gt;</li>
+                  <li>The engine breathes high and dry, so the vehicle can cross a river without drawing water into the engine, and four lines of words are taller than the picture beside them, so the row grows with the words and the picture sits level with their middle</li>
+                  <li>Engine</li>
+                </cells>
+              </li>
+              <li>
+                <picture>Phobos/NoLoadedMod/HasThis</picture>
+                <cells>
+                  <li>&lt;b&gt;From a mod not loaded&lt;/b&gt;</li>
+                  <li>Its picture's place stays empty</li>
+                  <li>Anything</li>
+                </cells>
+              </li>
+              <li>
+                <cells>
+                  <li>&lt;b&gt;With no picture&lt;/b&gt;</li>
+                  <li>The same</li>
+                  <li>Anything</li>
+                </cells>
+              </li>
+            </rows>
+          </li>
+        </blocks>
+      </li>
+      <li>
+        <heading>Words alone</heading>
+        <anchor>words-alone</anchor>
+        <blocks>
+          <li>
+            <kind>Table</kind>
+            <header>
+              <li>Grade</li>
+              <li>What it changes</li>
+            </header>
+            <rows>
+              <li>
+                <picture>Phobos/NoLoadedMod/HasThis</picture>
+                <cells>
+                  <li>&lt;b&gt;Not one picture found&lt;/b&gt;</li>
+                  <li>The words start at the table's edge</li>
+                </cells>
+              </li>
+              <li>
+                <cells>
+                  <li>&lt;b&gt;Second row&lt;/b&gt;</li>
+                  <li>Shaded</li>
+                </cells>
+              </li>
+            </rows>
+          </li>
+        </blocks>
+      </li>
+    </sections>
+  </Phobos.Framework.Guide.PhobosGuideDef>
+</Defs>

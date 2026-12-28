@@ -4,6 +4,28 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.971.0] - 2026-12-29 - Draft
+
+The in-game guide's half of the fittings catalogue (docs/development/fittings-catalogue.md): slice fg-s5, row FG7, on the owner's go of 29 Dec 2026. The tables themselves are made from the mods' Defs. How
+large a picture is drawn, and where its words stand beside it, are agent-authored. A mod built with this version's guide needs this version or a newer one, so D'thorga Framework goes to the Workshop
+before the others. No setting is added, removed or given a new default.
+
+### Added
+
+- **The guide in the game shows a picture beside each upgrade and fitting**, as the guide on GitHub does: the vehicles' upgrades, the farm and chemistry machines', the radio gear's and every fitting. A picture that belongs to a mod you do not have is left out, and its words stay.
+
+### Changed
+
+- **A long table in the guide costs less to scroll.** Its rows are measured once for each width of the window, and only the rows in view are drawn.
+
+### For modders
+
+- PhobosGuideRow gains picture, a texture's path as a Def writes one. An older version of the Framework reports it as a field it does not know, once for each row, and shows the words alone.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing is saved.
+
 ## [0.970.0] - 2026-12-29 - Draft
 
 What other factions know of the strategic submarine (docs/development/strategic-submarine-world.md): slice sub-wm-s1, rows WM1 to WM7, on the owner's go of 16 Dec 2026. The list in her window is D'thorga

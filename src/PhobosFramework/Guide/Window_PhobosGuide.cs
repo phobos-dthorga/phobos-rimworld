@@ -23,12 +23,17 @@ public sealed class Window_PhobosGuide : KitPanel
     const float LinkHeight = 22f;
     const float CellPad = 4f;
     const float LeastColumn = 60f;
+    const float RowPicture = 44f;
+
+    /// <summary>A table as measured at a width: its picture column's width (0 for none), its columns', and its header's and rows' heights.</summary>
+    sealed record TableLayout(float Width, float Picture, float[] Columns, float Header, float[] Rows);
 
     readonly KitScroll listScroll = new();
     readonly KitScroll pageScroll = new();
     readonly QuickSearchWidget search = new();
     readonly HashSet<string> inColony;
     readonly Dictionary<PhobosGuideBlock, (float width, float height)> heights = new();
+    readonly Dictionary<PhobosGuideBlock, TableLayout> tables = new();
     readonly Dictionary<string, Texture2D?> pictures = new();
     PhobosGuideDef? page;
     string? goToSection;
@@ -51,9 +56,24 @@ public sealed class Window_PhobosGuide : KitPanel
         goToSection = section.NullOrEmpty() ? null : section;
         pageScroll.ToTop();
         heights.Clear();
+        tables.Clear();
         if (page == null) return;
         changedWhenOpened = ModGuide.ChangedSinceRead(page);
         ModGuide.MarkRead(page);
+        NotePictures(page);
+    }
+
+    /// <summary>Notes how many of the page's rows name a picture, and how many of those a loaded mod has.</summary>
+    void NotePictures(PhobosGuideDef shown)
+    {
+        if (!Seen.Wants("framework.guide-pictures", variant: shown.page)) return;
+        List<string> named = shown.sections.SelectMany(s => s.blocks).SelectMany(b => b.rows).Select(r => r.picture).Where(p => !p.NullOrEmpty()).ToList();
+        if (named.Count == 0) return;
+        Seen.Note("framework.guide-pictures", null, shown.LabelCap, shown.page, new[]
+        {
+            new KeyValuePair<string, double>("named", named.Count),
+            new KeyValuePair<string, double>("shown", named.Count(p => Shown(p) != null)),
+        });
     }
 
     protected override void DrawBody(Rect body, Rect whole)
@@ -241,10 +261,31 @@ public sealed class Window_PhobosGuide : KitPanel
         return y;
     }
 
-    static float Table(float x, float y, float width, PhobosGuideBlock block, bool draw)
+    float Table(float x, float y, float width, PhobosGuideBlock block, bool draw)
     {
+        TableLayout layout = LayoutOf(block, width);
+        if (!draw) return y + layout.Header + layout.Rows.Sum();
+        if (layout.Columns.Length == 0) return y;
+        Row(new Rect(x, y, width, layout.Header), layout, block.header, null, header: true, shade: false);
+        y += layout.Header;
+        for (int r = 0; r < block.rows.Count; r++)
+        {
+            var row = new Rect(x, y, width, layout.Rows[r]);
+            if (pageScroll.InView(row.y, row.height)) Row(row, layout, block.rows[r].cells, Shown(block.rows[r].picture), header: false, shade: r % 2 == 1);
+            y += row.height;
+        }
+        return y;
+    }
+
+    /// <summary>The table's widths and heights at this width, worked out once: a long table is only drawn, never measured, on the frames after.</summary>
+    TableLayout LayoutOf(PhobosGuideBlock block, float width)
+    {
+        if (tables.TryGetValue(block, out TableLayout? known) && Mathf.Approximately(known.Width, width)) return known;
         int columns = Mathf.Max(block.header.Count, block.rows.Count == 0 ? 0 : block.rows.Max(r => r.cells.Count));
-        if (columns == 0) return y;
+        if (columns == 0) return tables[block] = new TableLayout(width, 0f, System.Array.Empty<float>(), 0f, System.Array.Empty<float>());
+        // The rows' pictures have a narrow column of their own before the words, or none where no loaded mod has a single one of them.
+        float picture = block.rows.Any(r => Shown(r.picture) != null) ? RowPicture + CellPad * 2f : 0f;
+        float forWords = width - picture;
         // Each column takes a share of the width by the longest words it holds, never less than LeastColumn.
         var want = new float[columns];
         IEnumerable<List<string>> lines = new[] { block.header }.Concat(block.rows.Select(r => r.cells));
@@ -252,36 +293,36 @@ public sealed class Window_PhobosGuide : KitPanel
             for (int c = 0; c < cells.Count && c < columns; c++)
                 want[c] = Mathf.Max(want[c], Mathf.Min(320f, cells[c].Length * 7f));
         float total = want.Sum();
-        var widths = want.Select(w => Mathf.Max(LeastColumn, total <= 0f ? width / columns : width * w / total)).ToArray();
-        float scale = width / widths.Sum();
+        var widths = want.Select(w => Mathf.Max(LeastColumn, total <= 0f ? forWords / columns : forWords * w / total)).ToArray();
+        float scale = forWords / widths.Sum();
         for (int c = 0; c < columns; c++) widths[c] *= scale;
-
-        y = Row(x, y, widths, block.header, header: true, shade: false, draw);
-        for (int r = 0; r < block.rows.Count; r++) y = Row(x, y, widths, block.rows[r].cells, header: false, shade: r % 2 == 1, draw);
-        return y;
+        return tables[block] = new TableLayout(width, picture, widths, RowHeightOf(widths, block.header, header: true, 0f),
+            block.rows.Select(r => RowHeightOf(widths, r.cells, header: false, Shown(r.picture) == null ? 0f : RowPicture)).ToArray());
     }
 
-    static float Row(float x, float y, float[] widths, List<string> cells, bool header, bool shade, bool draw)
+    static float RowHeightOf(float[] widths, List<string> cells, bool header, float least)
     {
-        float height = 0f;
+        float height = least;
         using (new TextBlock(GameFont.Small))
             for (int c = 0; c < widths.Length; c++)
                 height = Mathf.Max(height, Verse.Text.CalcHeight(Cell(cells, c, header), widths[c] - CellPad * 2f));
-        height += CellPad;
-        if (draw)
-        {
-            float rowWidth = widths.Sum();
-            if (header) Widgets.DrawBoxSolid(new Rect(x, y, rowWidth, height), new Color(1f, 1f, 1f, 0.08f));
-            else if (shade) Widgets.DrawBoxSolid(new Rect(x, y, rowWidth, height), new Color(1f, 1f, 1f, 0.03f));
-            float left = x;
-            for (int c = 0; c < widths.Length; c++)
+        return height + CellPad;
+    }
+
+    static void Row(Rect row, TableLayout layout, List<string> cells, Texture2D? picture, bool header, bool shade)
+    {
+        if (header) Widgets.DrawBoxSolid(row, new Color(1f, 1f, 1f, 0.08f));
+        else if (shade) Widgets.DrawBoxSolid(row, new Color(1f, 1f, 1f, 0.03f));
+        if (picture != null) GUI.DrawTexture(new Rect(row.x + CellPad, row.y + (row.height - RowPicture) / 2f, RowPicture, RowPicture), picture, ScaleMode.ScaleToFit);
+        float left = row.x + layout.Picture;
+        // In a table with pictures, a row's words sit level with the picture's middle.
+        using (new TextBlock(GameFont.Small, layout.Picture > 0f ? TextAnchor.MiddleLeft : TextAnchor.UpperLeft))
+            for (int c = 0; c < layout.Columns.Length; c++)
             {
-                Widgets.Label(new Rect(left + CellPad, y + CellPad / 2f, widths[c] - CellPad * 2f, height), Cell(cells, c, header));
-                left += widths[c];
+                Widgets.Label(new Rect(left + CellPad, row.y + CellPad / 2f, layout.Columns[c] - CellPad * 2f, row.height - CellPad), Cell(cells, c, header));
+                left += layout.Columns[c];
             }
-            if (header) Widgets.DrawLineHorizontal(x, y + height, rowWidth);
-        }
-        return y + height;
+        if (header) Widgets.DrawLineHorizontal(row.x, row.yMax, row.width);
     }
 
     static string Cell(List<string> cells, int c, bool header)
@@ -290,11 +331,18 @@ public sealed class Window_PhobosGuide : KitPanel
         return header && text.Length > 0 ? "<b>" + text + "</b>" : text;
     }
 
+    /// <summary>The texture at this path, looked up once; null for no path, or one no loaded mod has.</summary>
+    Texture2D? Shown(string path)
+    {
+        if (path.NullOrEmpty()) return null;
+        if (!pictures.TryGetValue(path, out Texture2D? texture))
+            pictures[path] = texture = ContentFinder<Texture2D>.Get(path, reportFailure: false);
+        return texture;
+    }
+
     float Picture(float x, float y, float width, PhobosGuideBlock block, bool draw)
     {
-        if (!pictures.TryGetValue(block.picture, out Texture2D? texture))
-            pictures[block.picture] = texture = ContentFinder<Texture2D>.Get(block.picture, reportFailure: false);
-        if (texture == null) return y;
+        if (Shown(block.picture) is not { } texture) return y;
         float shownWidth = Mathf.Min(width, MostPictureWidth, texture.width);
         float height = shownWidth * texture.height / Mathf.Max(1f, texture.width);
         if (draw)

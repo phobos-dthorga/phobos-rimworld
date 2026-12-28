@@ -60,7 +60,8 @@
       "state": "firm",
       "go": {"date": "2026-12-29", "words": "I want you to go through, `fg-s4`, towards, `fg-s7`, sequentially, if need be."},
       "after": ["fg-s2", "fg-s3"],
-      "rows": ["FG5", "FG6"]
+      "rows": ["FG5", "FG6"],
+      "built": [{"commit": "506f1155b"}]
     },
     {
       "id": "fg-s5",
@@ -71,9 +72,14 @@
         "src/PhobosFramework/Guide/"
       ],
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-29", "words": "I want you to go through, `fg-s4`, towards, `fg-s7`, sequentially, if need be."},
       "after": ["fg-s1"],
-      "rows": ["FG7"]
+      "rows": ["FG7"],
+      "tests": ["3348"],
+      "built": [
+        {"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.352.0"},
+        {"mod": "D'thorga Framework", "version": "0.971.0"}
+      ]
     },
     {
       "id": "fg-s6",
