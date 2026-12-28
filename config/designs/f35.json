@@ -411,7 +411,8 @@
       "go": "waits",
       "after": [
         "f35-s3",
-        "ar-s2"
+        "ar-s2",
+        "rb-s2"
       ],
       "rows": [
         "JW18",

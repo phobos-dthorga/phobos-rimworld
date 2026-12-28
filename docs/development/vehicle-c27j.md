@@ -7,6 +7,8 @@ voice (Vehicles 0.127.0) and defensive aids pods (0.127.1); then the three hold 
 Then its damage looks and cracked glass, its sounds in the air, taxiing and in the cabin, and the tank filled from a bowser, a tanker or
 plumbing (Vehicles 0.129.0, Framework 0.331.0).
 
+**As a bomber**: very large bombs, rows of ordinary ones, fire and cluster bombs and fuel drums from her ramp are designed in [bombs from the ramp](ramp-bombs.md) (29 Dec 2026), with a fourth hold fit.
+
 The owner asked, 26 Nov 2026, after the parachute airdrops were built ([airdrops](airdrop.md)): "C-27J Spartan", the transport aeroplane
 that record and [modern military vehicles](modern-military-vehicles.md) (MV7, "the rough-strip transport aeroplane") named as the real
 vehicle carrier. It keeps its real name (that record's decision 12).

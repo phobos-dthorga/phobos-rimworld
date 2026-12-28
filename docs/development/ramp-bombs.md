@@ -1,0 +1,216 @@
+# Bombs from the ramp: the C-27J Spartan as a bomber (29 Dec 2026)
+
+**Status (29 Dec 2026):** designed, rows RB1 to RB34; the owner's go is for every slice in order. Its slices are in `config/designs/rb.json`. It takes over the C-27J's half of
+[attack runs](aircraft-attack-runs.md) row AR46 (fire bombs and cluster bombs from her ramp) and adds very large bombs, rows of ordinary ones, and pallets of fuel drums.
+
+**How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[P]** a primary source; **[S]** another named
+source; **[C]** general knowledge, unsourced; **[code]** read in our code. Web sources were read as search summaries on 29 Dec 2026, not page by page.
+
+## Read this first
+
+- **The real C-27J is not known to have dropped a bomb.** Nothing was found that says she has. The bombs are real and fell from the ramps of C-130s. The guide says both.
+- **Three very large bombs** [O]: the M121 (4.5 t), the BLU-82 (6.8 t) and the satellite-guided GBU-43/B MOAB (9.8 t). **The heavier the bomb, the less fuel she leaves with.**
+- **Nobody lifts one.** It is built inside her hold: a cradle, an empty case, then its filling carried in by many people at once [O].
+- **The player picks where it bursts** [O]: above the ground (wide, flattens forest, leaves the soil whole) or on it (narrower, wrecks walls, digs a crater).
+- **She can clear her own airstrip.** A BLU-82 flattens a circle about 52 cells across; she lands on 25 cells and leaves fully loaded on 35 [code].
+- **The burst is built before the pass**, because the preview may only draw what the burst really does.
+
+## The owner's choices
+
+By question card, 29 Dec 2026. Every option offered is listed; the agent's lean is in bold.
+
+| Question | Options | Answer [O] |
+| --- | --- | --- |
+| Which very large bombs? | **M121 and BLU-82** · Those two and the MOAB · Only the BLU-82 · Only the M121 | Those two and the MOAB |
+| How does one get into her hold? | **Built in her hold** · Moved by a vehicle · One person, slowly | Their own answer: "Built in her hold, and when CE is detected, we fill with materials like FSX and/or Prometheum (I imagine both for the MOAB), but without CE, we just use Chemfuel?" |
+| Where does it burst? | **Player picks each time** · Above the ground only · On the ground only | Player picks each time |
+| What else rolls out? (several could be picked) | Rows of ordinary bombs · Pallets of fuel drums · Nothing more | Rows of ordinary bombs, and pallets of fuel drums |
+| How much filling? | **Precious** (450, 700, and 800 with 300 Prometheum; 1,500, 2,300 and 3,400 chemfuel without Combat Extended) · Half of that · Double that | Precious |
+| What does a burst do to those who live through it? | **Deafened, and some run** · Deafened and stunned only · Blast harm only | Deafened, and some run |
+| How does its setting start? | **On** · Off, by the shared rule · On, and two people agree | On |
+| What happens after the record? | **Build the parts needing no art** · Record only for now · Build everything in order | Build everything in order |
+
+Earlier choices this stands on: fire bombs and cluster bombs on the C-27J (23 Dec 2026, card `ar-other-carriers`); our own people in a run are counted and warned of, never asked about
+(`ar-friends`); honest data, not dice (the shared rule). **One is departed from**: the F-35B's heavy bombs are brought by one person, slower (28 Dec 2026, `f35-heavy-store-hands`). That
+stands for her; a bomb of tonnes is built aboard instead.
+
+## The real thing
+
+| Bomb | Weight, filling | How it fell | Sources |
+| --- | --- | --- | --- |
+| **M121** | 4,500 kg; 3,650 kg of Tritonal (TNT with aluminium powder) | From C-130s and a CH-54 helicopter in Vietnam, from December 1968, to clear landing grounds | [Wikipedia](https://en.wikipedia.org/wiki/M121_(bomb)) [S]; one article gives a clearing 150 ft (46 m) across |
+| **BLU-82/B** "Daisy Cutter" | 6,800 kg; 5,700 kg of ammonium nitrate slurry with aluminium powder | On a standard airdrop pallet, pulled out by a parachute from about 6,000 ft, falling about 26 seconds, bursting just above the ground so it left no crater. Clearings about 260 ft (79 m) across | [National Museum of the US Air Force](https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196739/) [P]; [Wikipedia](https://en.wikipedia.org/wiki/BLU-82) [S] |
+| **GBU-43/B MOAB** | about 9,850 kg; about 8,480 kg of H-6 (RDX, TNT and aluminium powder); about 9.1 m long, 1.03 m across | On a cradle, drawn out by a parachute, then guided by satellite | [Wikipedia](https://en.wikipedia.org/wiki/GBU-43/B_MOAB) [S]; [Air Force Armament Museum](https://afarmamentmuseum.com/artifact/gbu43/) [S] |
+
+- **Ordinary bombs from a transport**: Indian An-12 crews pushed 227 kg bombs out of the back at night in 1971, 28 to 36 to an aircraft ([Key.Aero](https://www.key.aero/article/wolves-sheeps-clothing) [S]).
+- **Fuel drums**: in April 1968 C-130s dropped pallets of 55 US gallon drums, 64 to an aircraft, to set forest alight. The fires died once the fuel was gone, and the drops were inaccurate
+  ([GlobalSecurity](https://www.globalsecurity.org/military/ops/banish-beach.htm) [S]). Ours keep both faults.
+- **All three large fillings hold aluminium powder**, which burns late and hot. So Prometheum beside FSX in the MOAB is a fair stand-in [A]; the owner's instinct matches the chemistry.
+
+### What the aircraft can really take
+
+She weighs 17,000 kg empty and may leave at 32,500, which leaves 15,500 for bomb, cradle, crew and fuel ([her record](vehicle-c27j.md)). A cradle is 400 kg and a crew 300 [A].
+
+| Bomb | Against her maker's figures | Most fuel she leaves with |
+| --- | --- | --- |
+| M121 | Inside the 6,000 kg for one platform | Full tanks |
+| BLU-82 | **Over 6,000 for one platform**, inside 9,000 for two | About 82 % |
+| MOAB | **Over the 9,000 kg drop limit** and our hold's 8,600; inside her 11,300 kg payload. Longer than the 8.58 m floor, inside 11.43 m with the ramp | About 51 % |
+
+**So the cradle is a fit of its own with its own limit**, 10,000 kg [A], and the hold's 8,600 for vehicles stays as it is. The guide says which two are beyond what her maker gives.
+
+## The four questions
+
+| Question | Answer |
+| --- | --- |
+| **What does it let the player do?** | Clear a landing ground in a forest in one pass; break a siege or a camp; wreck a strongpoint; burn a wide place cheaply; lay a long row of bombs |
+| **What does it stop?** | Nothing that was possible before. While a bomb is aboard, her hold carries no vehicle, stretchers, gun or water |
+| **What does it change?** | FSX is saved up for a purpose. The stand becomes a work site for a day, and a rich target. A map with no road or strip can be opened from the air |
+| **Who outside notices?** | Everyone within earshot, on every side; survivors who run; a town that loses its people; radars, which see a slow transport coming; later the gazette and seismographs (RB33) |
+
+## The burst (slice `rb-s1`)
+
+- **RB1. One large burst, for any large bomb** [A]. The game's own explosion stops at about 56 cells and does everything in one go. Ours works outward from the middle over several frames,
+  as the nuclear strike does, on the same pacing rule [code: `StrikePaceRule`]. It is **not** the nuclear strike: no fireball that erases, no dose, no pulse, no fallout.
+- **RB2. Three zones** [A], read by the preview and the burst from **one game-free rule**, `LargeBurstRule`:
+
+  | Cells from the middle | M121 | BLU-82 | MOAB | What happens, burst above the ground |
+  | --- | --- | --- | --- | --- |
+  | **Flattened** | 15 | 26 | 30 | Trees and plants are gone; people in the open die or nearly; light buildings fall, strong walls are hurt; thin roofs fall in |
+  | **Hurt** | 26 | 45 | 52 | Wounds that lessen outward; doors, glass and light things are hurt; people are thrown down |
+  | **Heard** | 39 | 68 | 78 | Ringing ears and frightened people, no wounds |
+
+  The first row's 15 and 26 are the real clearings at our flight's 1.5 m a cell; the MOAB's 30 is scaled from the BLU-82 by the cube root of its filling, as blast scales [C]. **The other two
+  rows are squeezed**: at their real size they would cover the map and pass our nuclear missile (flattened 45, reach 120 [code]), which would make no sense in play.
+- **RB3. On the ground instead** [A]: each zone is seven tenths as wide. Inside the first, walls and heavy buildings take three times as much, and a crater of 3, 5 or 6 cells is dug.
+- **RB4. Felled trees leave part of their wood** [A], a quarter, lying where they stood. No stumps, so the ground is clear for a strip at once.
+- **RB5. What shelters** [A]: a mountain's roof, wholly. A wall between a person and the burst halves what reaches them, except inside the first zone. Lying in a room with walls standing counts.
+- **RB6. Vehicles** take it through the large blast service [code: `LargeBlasts`], by weight and distance, their crews too. An aircraft in the air inside the second zone is hit as well, **she herself included**.
+- **RB7. Armour is not a magic wall.** A blunt hit of no penetration does nothing under Combat Extended [code], so each hit carries that mod's own blast penetration for its damage.
+- **RB8. A few fires** [A], one cell in fifty of the first zone, fewer in rain and snow. It is a blast weapon, not a fire bomb.
+- **RB9. Shields** that stop what falls from the air stop it, as they stop any bomb of ours [code].
+
+### Those who live through it
+
+- **RB10. Ringing ears** [A]: everyone in the second zone hears badly for about a day, everyone in the third for some hours, by distance. Ear protection the Framework already knows of counts. The
+  sign is seen as well as heard: a health entry, and a word over them.
+- **RB11. Some run** [O], **and no dice decide it**. Each enemy in the second and third zones has a sum [A]: how near they were, how many of their own they saw fall to it, and their own nerve (the game's
+  mental break threshold, with traits as they already move it). Over the line, they flee the map. The same burst on the same people gives the same answer.
+- **RB12. Mechanoids and the like do not care.** Neither does anyone who feels no fear by the game's own marks.
+- **RB13. Ours suffer the same** [O]: ringing ears, and a colonist over the line runs for shelter for a few minutes, not off the map. A bad memory for those who lost someone to it.
+
+## The pass (slice `rb-s2`)
+
+- **RB14. A kind of run of its own** [A], "heavy bomb run", on the ramp. It falls from its real height, 1,830 m (6,000 ft), though she is drawn at her usual height. That is the honest simplification
+  parachute drops already make.
+- **RB15. A slowed fall** [A]: 26 seconds in reality, 13 on the map by the airdrop's own time share of a half [code]. At her run speed, about 7 cells a second, she is about 94 cells on by then, beyond even the
+  MOAB's third zone.
+- **RB16. The preview says where she will be** when it bursts, and in words if she would be hurt. It draws the three zones as three named rings, each with its own line style, and counts our people in each: "2 of ours
+  flattened, 5 hurt, 11 deafened".
+- **RB17. Wind, not luck** [A]. The crew let it go upwind by the wind they read. It then falls through the wind there really is, so it misses by however much the wind changed in those 13 seconds. On a still day it lands on the mark. The preview
+  draws how far a turning wind could take it.
+- **RB18. The MOAB steers itself** by the navigation signal, onto its mark. With the signal lost it falls as the others do, and the preview says so [code: `NavigationSignal`].
+- **RB19. Above or on the ground** is a choice on the weapon's button, beside the others, kept for each aircraft, with the rings changing at once.
+- **RB20. Warned, never asked**, about our own people (card `ar-friends`); **a press that would hurt her own crew is refused** [A], as nobody means that.
+- **RB21. A mountain's roof** over the mark refuses it. She may be over the edge when it bursts, as for any run.
+- **RB22. Test bombs first**: the dev action that hangs test loads gains one of each size, so the whole of it flies before her hold has anything to hold.
+- **The F-35B's nuclear bomb uses this same pass** (JW26 of [her stores](vehicle-f35b-stores.md)), so `f35-s14` waits for this slice.
+
+## In her hold (slice `rb-s3`)
+
+- **RB23. A fourth hold fit** [A]: **Bomb cradle and roller floor**, in her upgrade tree, either/or with the stretchers, the gun kit and the fire-fighting tank, since each fills the hold. 400 kg. It takes one large bomb, or the racks
+  and pallets of the slices after.
+- **RB24. The case** [A] is made at the machining table in sections nobody needs a crane for, at the real empty weight in steel, 0.5 kg a unit, as the smaller bombs' cases are: 1,700, 2,180 and 2,740 steel.
+- **RB25. The filling** [O, card: "Precious"]:
+
+  | | M121 | BLU-82 | MOAB |
+  | --- | --- | --- | --- |
+  | With Combat Extended | 450 FSX | 700 FSX | 800 FSX and 300 Prometheum |
+  | Without | 1,500 chemfuel | 2,300 chemfuel | 3,400 chemfuel |
+
+  Far short of the real weight, on purpose. By the ratio of our Mk 82 the M121 alone would want 840 FSX and 12,800 chemfuel, dearer than a nuclear missile.
+- **RB26. Many hands**, by the top-up kit [code]: each hauler reserves only their own stack, under **Rearm and refuel** and hauling. The order is on her load screen, which gains a station for the hold. Then one person of
+  Crafting 8 fuzes it [A].
+- **RB27. Weight is honest**: the case weighs what it weighs, and the filling adds the rest of the real weight in step with how full it is. The load screen gives the fuel she can still leave with, before anything is carried.
+- **RB28. Unloading** gives the filling and the case back whole. A bomb part filled keeps what it holds.
+- **RB29. Hit, burning or down** [A]. Unfuzed until it leaves the ramp, so **no crash and no bullet sets it off**. A fire that reaches a filled bomb does, after a warning of 20 seconds with a letter, as stored shells
+  do in this game. Shed in flight, it falls unarmed.
+- **RB30. Every item has its trade row** when it is made: the cases and finished parts carry the munitions tag; nobody sells a large bomb whole [A].
+
+## Smaller loads from the same ramp
+
+- **RB31. Racks** (slice `rb-s4`): rows of up to 28 Mk 82s [S for the number, from the An-12's 28 to 36; her payload would allow more], up to 12 fire bombs or 12 cluster bombs [A]. They go out one after another, so the row is long. They fly the kinds already built,
+  AR21 to AR23. The Mk 82 is the F-35B's own item, never a second one. Duds keep their setting, off.
+- **RB32. Pallets of fuel drums** (slice `rb-s5`): up to 16 pallets of four drums [S for the 64], filled with plain chemfuel, lit by a flare on each pallet [A]. They fall wide of the mark by a fixed
+  pattern, burst on the ground and burn in patches. Rain, snow and wet ground shrink the patches, and the preview shows it, as for fire bombs. **The early, cheap one**: it needs no research beyond hers.
+
+## Later (sketch `rb-s6`)
+
+- **RB33. The rest of the world hears it**: the gazette, a seismograph ([ground listening](ground-listening.md), GL11, whose question "bomb or earthquake?" this answers on a living world), a neighbour's opinion of whoever used one.
+- **RB34. Other transports and other loads**: the C-130 and C-17 of other authors taking the cradle in XML; cruise missiles on pallets, as the US Air Force has tried [S:
+  [AFRL, Rapid Dragon](https://afresearchlab.com/technology/rapid-dragon)]. Ideas only.
+
+## Risk and settings
+
+| Behaviour | What can be lost | Grade [A] | Setting, default |
+| --- | --- | --- | --- |
+| A very large bomb | Part of a base and its people at once. Always by the player's own order, seen and counted first | High | **"Aircraft may drop very large bombs"**, **on** [O, against the high-risk rule's "off"] |
+| A filled bomb caught by fire | The aircraft, its stand and whoever is near | High, with a warning | None: munitions that burst in a fire are part of this game, as stored shells are (JW22; the owner on leaks and fire, 16 Dec 2026) |
+| Cluster bomblets that lie waiting | As AR23 | High | Its own, off, as now |
+
+## Other factions
+
+| Where | What happens |
+| --- | --- |
+| **In a raid on us** | **No raider ever carries one** [A]. Enemy air strikes (FA49, `fa-s7`, off by default) may use racks, never a large bomb, unless the owner says otherwise |
+| **At a base we attack** | A parked C-27J carries none |
+| **One we capture** | Takes the fit as ours does |
+| **Their people under ours** | RB10 to RB13. A town struck counts its dead as after any fight on its map |
+
+## Its cost
+
+Nothing until a bomb is in the air. The burst is spread over frames by the pacing rule; the widest zone is about 19,000 cells, but only people are looked at in the third. The preview counts people once as the mouse enters a new cell, and buildings only
+in the first two zones. **Not measured.** To be measured with one BLU-82 on a wooded map.
+
+## Pictures and sounds
+
+| Slice | Needs |
+| --- | --- |
+| `rb-s1`, `rb-s2` | None: test bombs wear the game's own shell picture. The flash, dust and smoke are drawn by code and the game's own flecks |
+| `rb-s3` | Three bombs, seen from above, falling and lying; the case; the fit's icon. **What they may cost is asked by card first** |
+| `rb-s4` | A fire bomb and a cluster bomb. The Mk 82's picture comes with the F-35B's weapons (`f35-s10.2`) |
+| `rb-s5` | A pallet of drums |
+| All | One sound of its own for a very large burst, near and far; the game's largest stands in until then |
+
+## Build slices
+
+In `config/designs/rb.json`. The owner's go of 29 Dec 2026 covers every firm one, in order.
+
+| Slice | What it builds | Rows | Waits for |
+| --- | --- | --- | --- |
+| `rb-s1` | The large burst: zones, above or on the ground, felled trees, crater, ringing ears, who runs | RB1 to RB13 | - |
+| `rb-s2` | The heavy bomb run: slowed fall, wind, guidance, the three rings, its setting, test bombs | RB14 to RB22 | `rb-s1` |
+| `rb-s3` | The cradle and the three bombs, built and filled in her hold | RB23 to RB30 | `rb-s2`, pictures |
+| `rb-s4` | Racks: rows of ordinary bombs, fire bombs and cluster bombs | RB31 | `rb-s3`, pictures, the Mk 82 (`f35-s3`) |
+| `rb-s5` | Pallets of fuel drums | RB32 | `rb-s3`, a picture |
+| `rb-s6` | Sketch: who else hears it, other transports, missiles on pallets | RB33, RB34 | `rb-s3` |
+
+## Checked against the other designs
+
+| Design | What changes there |
+| --- | --- |
+| [Attack runs](aircraft-attack-runs.md), AR46, `ar-s6` | The C-27J's fire and cluster bombs move here. `ar-s6` keeps the Osprey's rockets, side guns, the dive and other authors' aircraft |
+| [The F-35B's stores](vehicle-f35b-stores.md), JW26, `f35-s14` | Its nuclear bomb flies `rb-s2`'s pass, so it waits for it. Her stations, load screen and Mk 82 are used here as they are |
+| [Nuclear strike effects](nuclear-strike-effects.md), NK21 | It argued against a general rule for every large explosion. Kept: only bombs of ours that say so are large bursts, and no shell of another mod's changes |
+| [Airdrops](airdrop.md) | Same ramp, same wind, same time share. Her two-platform limit of 6,000 kg each stays for parachute loads |
+| [Faction attacks](faction-attacks.md), `fa-s7` | Told that large bombs are not for raiders |
+| [Ground listening](ground-listening.md) | GL11 gains a real blast to hear, once both are built |
+
+## What a next game would need
+
+The zones, the fall, the wind's miss and the sum for who runs are game-free rules with tests. A next game supplies its own map scale, its own way of hurting things, and its own fear.
+
+## Who chose what
+
+**The owner**: the three bombs, built in her hold, the fillings and their amounts, the choice of burst, survivors who run, the setting on, rows of bombs and fuel drums, and the go. **Agent proposals**: every row and
+figure marked [A], above all the zones, the sum for who runs, no large bombs for raiders, and the cradle's 10,000 kg limit, which is beyond her maker's figures. No card is open.

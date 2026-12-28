@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "rb",
+    "title": "Bombs from the ramp: the C-27J Spartan",
+    "records": [
+      "docs/development/ramp-bombs.md"
+    ]
+  },
+  "slices": [
+    {
+      "id": "rb-s1",
+      "name": "The large burst for any large bomb: three zones, above or on the ground, felled trees, a crater, ringing ears, and who runs",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework/Strikes/",
+        "src/PhobosFramework/Rules/LargeBurstRule.cs",
+        "mods/PhobosFramework/Common/Defs/Phobos/Framework/",
+        "record: docs/development/ramp-bombs.md"
+      ],
+      "go": {
+        "date": "2026-12-29",
+        "words": "Build everything in order"
+      },
+      "rows": [
+        "RB1-RB13"
+      ]
+    },
+    {
+      "id": "rb-s2",
+      "name": "The heavy bomb run: a high pass with a slowed fall through the wind, satellite guidance, three rings that count our people, its setting, and test bombs",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Flight/",
+        "src/PhobosFramework.Vehicles/Rules/ReleaseRule.cs",
+        "mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems/",
+        "record: docs/development/ramp-bombs.md"
+      ],
+      "go": {
+        "date": "2026-12-29",
+        "words": "Build everything in order"
+      },
+      "after": [
+        "rb-s1",
+        "ar-s2"
+      ],
+      "rows": [
+        "RB14-RB22"
+      ]
+    },
+    {
+      "id": "rb-s3",
+      "name": "The bomb cradle in the C-27J's hold, and the M121, BLU-82 and MOAB built and filled there by many hands",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Stores/",
+        "mods/PhobosVehicles/Defs/Phobos/Vehicles/C27J/",
+        "mods/PhobosVehicles/Textures/",
+        "config/trade-stock.json",
+        "record: docs/development/ramp-bombs.md",
+        "record: docs/development/vehicle-c27j.md"
+      ],
+      "go": {
+        "date": "2026-12-29",
+        "words": "Build everything in order"
+      },
+      "after": [
+        "rb-s2"
+      ],
+      "waits": [
+        "pictures of the three bombs, the case and the fit's icon, with a card first for what they may cost"
+      ],
+      "rows": [
+        "RB23-RB30"
+      ]
+    },
+    {
+      "id": "rb-s4",
+      "name": "Racks on the ramp: rows of ordinary bombs, fire bombs and cluster bombs",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Stores/",
+        "mods/PhobosVehicles/Defs/Phobos/Vehicles/C27J/",
+        "config/trade-stock.json",
+        "record: docs/development/ramp-bombs.md"
+      ],
+      "go": {
+        "date": "2026-12-29",
+        "words": "Build everything in order"
+      },
+      "after": [
+        "rb-s3",
+        "f35-s3"
+      ],
+      "waits": [
+        "pictures of a fire bomb and a cluster bomb"
+      ],
+      "rows": [
+        "RB31"
+      ]
+    },
+    {
+      "id": "rb-s5",
+      "name": "Pallets of fuel drums, dropped and set alight",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Stores/",
+        "src/PhobosFramework.Vehicles/Flight/",
+        "mods/PhobosVehicles/Defs/Phobos/Vehicles/C27J/",
+        "config/trade-stock.json",
+        "record: docs/development/ramp-bombs.md"
+      ],
+      "go": {
+        "date": "2026-12-29",
+        "words": "Build everything in order"
+      },
+      "after": [
+        "rb-s3"
+      ],
+      "waits": [
+        "a picture of a pallet of drums"
+      ],
+      "rows": [
+        "RB32"
+      ]
+    },
+    {
+      "id": "rb-s6",
+      "name": "Who else hears a very large burst, other authors' transports taking the cradle, and missiles on pallets",
+      "state": "sketch",
+      "after": [
+        "rb-s3"
+      ],
+      "rows": [
+        "RB33",
+        "RB34"
+      ]
+    }
+  ]
+}

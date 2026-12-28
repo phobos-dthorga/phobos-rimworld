@@ -154,7 +154,7 @@ page says so. Every row is the agent's proposal for the owner to revise. Our nuc
   heard, jammed or doubted. **Read from the person's real mood, traits and break risk, and shown before the keys are turned, never rolled in
   secret.** A pilot releasing it where nobody ordered would be graded high, with a setting of its own. Nothing here is decided: it gets
   its own plan and cards when opened, with silos and the submarine in it, since their keys are turned by people too.
-- **JW26. The run** [A]: a kind of its own on the plain bomb's run, higher, with a fall slowed by its parachute so she is well away. The preview draws
+- **JW26. The run** [A] (since 29 Dec 2026 the heavy bomb run of [bombs from the ramp](ramp-bombs.md), slice `rb-s2`, which this waits for): a kind of its own on the plain bomb's run, higher, with a fall slowed by its parachute so she is well away. The preview draws
   the fireball, the blast and the heat's reach as three named rings, the side the fallout will drift to, and **where she will be when it
   bursts**. If she would be inside the heat's reach, the label says so in words and with the distance. Friends inside are counted and warned of,
   as for any run (AR7). A place whose map is not open is asked about first (AR28); there is no strike by sums from an aircraft (AR34).

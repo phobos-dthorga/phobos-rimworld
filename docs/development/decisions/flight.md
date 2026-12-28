@@ -169,7 +169,11 @@ that overturns an earlier one says so. Engine rows from the same records are in 
 | 23 Dec | An F-35B is sold by a close ally for less or an arms dealer for more; learning to build one goes faster with one to study; the House D'thorga template is the crest's colours | owner's cards | "A close-ally for cheaper or an arms dealer for a premium." | [f35], Open questions |
 | 23 Dec | The Osprey carries rockets, the C-27J incendiaries and cluster bombs, since the F-35B carries none of them | owner's card | "Both the Osprey and C-27J as suggested" | [ar], Open questions |
 | 23 Dec | What hangs outside the F-35B adds a fifth of the first proposed radar sizes, so each store counts; the 2,000 lb GBU-31 is in her first batch | owner's cards | "Smaller figures, so each store counts" | [f35], Open questions |
+| 29 Dec | The C-27J drops the M121, BLU-82 and MOAB from her ramp, built and filled in her hold: FSX (with Prometheum in the MOAB) under Combat Extended, chemfuel without; 450, 700 and 800 FSX | owner's cards | "Built in her hold"; "Precious" | [rb], The owner's choices |
+| 29 Dec | A large bomb bursts above or on the ground as the player picks; survivors are deafened and some run; its setting starts on, against the high-risk rule | owner's cards | As answered | [rb], The owner's choices |
+| 29 Dec | No raider carries a very large bomb | agent choice | A base lost to one press of nobody's | [rb], Other factions |
 
+[rb]: ../ramp-bombs.md
 [fo]: ../archive/vehicle-flight-over-the-map.md
 [av]: ../archive/vehicle-avionics.md
 [sl]: ../archive/vehicle-sling-design.md

@@ -275,7 +275,7 @@ Built on "Fly a mission" ([aircraft orders](archive/aircraft-orders.md), AO1), w
   each by you?"; the agent had leaned to the Osprey alone]:
   - **The Osprey: rockets**, in pods, as a node in her upgrade tree. The pods need pictures of their own. The real one is said to have fired
     rockets in trials [C, **unverified**: check before the guide says so].
-  - **The C-27J: incendiaries and cluster bombs**, rolled out of her open ramp, on the pass her cargo drop already flies [A: how]. She flies
+  - **The C-27J: incendiaries and cluster bombs** (**designed since 29 Dec 2026 in [bombs from the ramp](ramp-bombs.md)**, slice `rb-s4`, with very large bombs beside them), rolled out of her open ramp, on the pass her cargo drop already flies [A: how]. She flies
     straight and level over the place to do it, so she is the easier of the two to shoot at, and the preview says so.
   - Which is built first is not chosen [A: rockets, since the run is most unlike a bomb's]. Cluster duds keep their setting, off.
 
@@ -320,7 +320,7 @@ In `config/designs/ar.json`; each is its own session.
 | `ar-s4` | **Built** (Framework 0.923.0). Being shot at over a map: disable before destroy, the emergency landing, fire, wobble, behind its setting, which starts on; players told first (AR35 to AR40, AR45) | `ar-s1` |
 | `ar-s5` | **Built** (Framework 0.879.0 and 0.879.1). Rearming guns by many hands; the Osprey's belly gun on the gun line, then her fixed nose gun; the drop pass on the new placer (AR41, AR42) | `ar-s1` |
 | `ar-s7` | **Built** (Framework 0.947.0). Two answers of 28 Dec 2026: what a raiders' aircraft leaves (AR47), and runs in the dark (AR48) | `ar-s4` |
-| `ar-s6` | Sketch: side guns in a circle, the dive, other authors' aircraft, and the kinds the jet leaves: rockets on the Osprey, incendiaries and cluster bombs on the C-27J (AR26, AR27, AR43, AR46) | `ar-s2` |
+| `ar-s6` | Sketch: side guns in a circle, the dive, other authors' aircraft, and rockets on the Osprey (AR26, AR27, AR43, AR46). The C-27J's fire and cluster bombs are [`rb-s4`](ramp-bombs.md) | `ar-s2` |
 
 ## What ar-s1 built, and how it differs from the design
 

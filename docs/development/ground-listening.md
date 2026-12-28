@@ -92,6 +92,8 @@ truck's geophone array, machines that make radio noise by how they are built, an
 | GL14 | **Shaking by drilling** | Where another mod makes the ground tremble for too much drilling, the pier sees small shakes first and says that they are growing | **Lets** the pumps be eased in time. **Stops** nothing. **Changes** how hard an oil field is worked. **Noticed** by nobody |
 | GL15 | **Earthquakes of our own** | A rare quake: lamps swing, people stumble, shelves spill. At the harsh setting, weak walls crack and unsupported roof falls. The pier feels small shakes first, some of the time | **Lets** the planet itself be a character. **Stops** nothing. **Changes** how wide a hall one dares to dig. **Noticed** by every town near, who may need help. **High risk: its own setting, off at first** |
 
+**Linked from [bombs from the ramp](ramp-bombs.md)** (29 Dec 2026, design only): a very large bomb is a real blast for GL11 to tell from an earthquake (RB33).
+
 ## What the player sees
 
 - **The drum.** Dark paper on a slowly turning cylinder, with a pale line for each pen. A quiet night is a faint tremble. Digging is a comb of short strokes that grows. Steps are beats. A far blast is one tall spike and a long tail.
