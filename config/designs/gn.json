@@ -16,6 +16,11 @@
     "date": "2026-12-29",
     "words": "The owner's button for slice gn-s1: the checks, reading only"
    },
+   "built": [
+    {
+     "commit": "aa7ca06f7"
+    }
+   ],
    "rows": [
     "GN81"
    ],
