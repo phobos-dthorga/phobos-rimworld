@@ -543,8 +543,12 @@ D'thorga Framework 0.938.0, phobos-modkit 1.347.0 and D'thorga Companion 0.231.0
 - **"A stage done with its goods missing" cannot be read from a save**, since a finished stage's goods are gone into it. The check looks for work on the stage under way with nothing brought.
 - **"A frame and her vehicle both present" is no fault**: a colony may build a second. The works report shows two on one spot as something to look at.
 - **"A boat on water with the gate shut and dry beside it" has no check**: the gate has no open or shut of its own, and a part-flooded basin is how a dock fills.
-- **Her stages have no pictures of their own yet**, so each shows the game's own frame look, filled further. Nobody has asked for them to be painted: a request for the three in YD5's table is the
-  next step for her art. The run is ready for them, and nobody has run it yet.
+- **Her stages have no pictures of their own yet**, so each shows the game's own frame look, filled further. **Stages 1 to 3 of YD5's table are asked for** (28 Dec 2026:
+  `assets/phobos-submarines/requests/hull-stages-paid.json`, two tries each) and wait for the owner to run them and pick. The game run is ready for them, and nobody has run it yet.
+  - **They are drawn to line up**: on her finished hull's own canvas, stages 1 and 2 after plans drawn by `assets/phobos-submarines/draw_stage_plans.py` (blocks, sections and rings as her bills count
+    them, all inside her finished outline), stage 3 as an edit of her finished hull's original. A session puts the picks in, by her hull's own transform; a press would crop them.
+  - **Stage 3 has no propellers and no red band**: her propellers come at stage 5 and nothing is painted yet. Her finished hull, shown from stage 4, already has both [A: left as it is].
+  - **Cost**: a ceiling of US$8.26 for the six tries by the dry run, which counts high on purpose; her finished hull's two tries, at this size and quality, cost US$0.085 together.
 - **YD31c, the patrol replay, is not here**: it belongs to [finding and depth](submarine-finding-and-depth.md).
 
 **A next game** needs an adapter that reads its saves into the same snapshot, and its own `config/works.json` (the kit's `docs/works.md`).

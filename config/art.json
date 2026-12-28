@@ -8,6 +8,7 @@
   ],
   "waiting": [
     "assets/phobos-submarines/requests/hull-parts-paid.json",
+    "assets/phobos-submarines/requests/hull-stages-paid.json",
     "assets/phobos-vehicles/requests/harbour-gear-paid.json"
   ],
   "sets": [
