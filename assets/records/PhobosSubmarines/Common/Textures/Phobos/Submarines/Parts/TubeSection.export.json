@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/TubeSection.png",
+  "source": "assets/phobos-submarines/generated/hull-parts-shop/hull-parts-shop-1.png",
+  "source_sha256": "51c2b96bfa2cb63826730076097e489fff2e6fcbb65f2aa2992f5e4a412037c6",
+  "target_sha256": "f9c2347fddef05ab5f6b4145e3af23e8ca2c11891db13c3b06c7698222f46fc2",
+  "size": [
+    256,
+    256
+  ],
+  "square": 6,
+  "date": "2026-12-28T11:16:53",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

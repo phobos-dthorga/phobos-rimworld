@@ -15,8 +15,9 @@
     became the measuring hull (Submarines 0.7.0), which stays for the recording.
 
     Every figure is authored [A]: the person-days are YD5's; each stage's cost here is its shell, weld metal, bolts and wire,
-    and her own parts are added to it by role at start-up (HerParts.xml's stage bills; YD11 to YD13); the hit points are a stage's share of the hull. Her stage pictures wait for her own art: the frame draws the
-    game's own frame look, filling as she is built.
+    and her own parts are added to it by role at start-up (HerParts.xml's stage bills; YD11 to YD13); the hit points are a stage's share of the hull. Each of her first three stages has a picture once it stands
+    (Submarines 0.35.0; the owner's picks of 28 Dec 2026), laid by her finished hull's own transform so that it lies where the next one will
+    (scripts/art/ship_submarine_stages.py). Until the first stands, the frame draws the game's own frame look.
   -->
   <ThingDef ParentName="PhobosStagedFrameBase">
     <defName>PhobosSubmarines_HerFrame</defName>
@@ -58,6 +59,11 @@
             <cost>
               <Steel>100</Steel>
             </cost>
+            <graphicData>
+              <texPath>Phobos/Submarines/Stages/LaidDown</texPath>
+              <graphicClass>Graphic_Single</graphicClass>
+              <drawSize>(10, 46)</drawSize>
+            </graphicData>
           </li>
           <li>
             <label>her pressure hulls</label>
@@ -68,6 +74,11 @@
               <Steel>200</Steel>
               <ComponentIndustrial>10</ComponentIndustrial>
             </cost>
+            <graphicData>
+              <texPath>Phobos/Submarines/Stages/PressureHulls</texPath>
+              <graphicClass>Graphic_Single</graphicClass>
+              <drawSize>(10, 46)</drawSize>
+            </graphicData>
           </li>
           <li>
             <label>outer hull, sail and tubes</label>
@@ -77,6 +88,11 @@
             <cost>
               <Steel>200</Steel>
             </cost>
+            <graphicData>
+              <texPath>Phobos/Submarines/Stages/OuterHull</texPath>
+              <graphicClass>Graphic_Single</graphicClass>
+              <drawSize>(10, 46)</drawSize>
+            </graphicData>
           </li>
           <li>
             <label>her fixed pieces</label>

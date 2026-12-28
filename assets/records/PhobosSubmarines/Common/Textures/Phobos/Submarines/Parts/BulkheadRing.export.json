@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/BulkheadRing.png",
+  "source": "assets/phobos-submarines/generated/hull-parts-shop/hull-parts-shop-1.png",
+  "source_sha256": "51c2b96bfa2cb63826730076097e489fff2e6fcbb65f2aa2992f5e4a412037c6",
+  "target_sha256": "e4f21c751e7500bc31c291554d96ee000172306316b0e02dd980728c85e21a2b",
+  "size": [
+    256,
+    256
+  ],
+  "square": 3,
+  "date": "2026-12-28T11:16:52",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

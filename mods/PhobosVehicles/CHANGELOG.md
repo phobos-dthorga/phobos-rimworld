@@ -4,6 +4,19 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.183.0] - 2026-12-28 - Draft
+
+Pictures for a dry dock's gear (assets/phobos-vehicles/requests/harbour-gear-paid.json; docs/development/strategic-submarine-yard.md, YD26), made for the owner on 28 Dec 2026 and put in by the agent, as
+the Picks page could not offer them. AI-generated art, disclosed in each picture's record. No setting is added, removed or given a new default.
+
+### Added
+
+- **The dock pump set and the dock gate section have their own pictures.** They used to borrow a hydraulic ram and the whole gate.
+
+### Save compatibility
+
+- Safe to update.
+
 ## [0.182.0] - 2026-12-28 - Draft
 
 The dry dock can build other mods' ships, and other mods' docks can be made from its gate: slice sub-yd-s9 of the strategic submarine's yard (docs/development/strategic-submarine-yard.md, YD33). Needs

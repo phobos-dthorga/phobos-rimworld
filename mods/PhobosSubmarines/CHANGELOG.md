@@ -4,6 +4,23 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.35.0] - 2026-12-28 - Draft
+
+Pictures for building her: the owner's picks of 28 Dec 2026 (assets/phobos-submarines/requests/hull-stages-paid.json and hull-parts-paid.json; docs/development/strategic-submarine-yard.md, Parts two
+and six). The five fitted parts were put in by the agent, as the Picks page could not offer them. Needs D'thorga Framework 0.945.0, which draws a stage's picture in place of the frame look. AI-generated
+art, disclosed in each picture's record. No setting is added, removed or given a new default.
+
+### Added
+
+- **You can see how far she is built.** Once a stage stands, her frame shows it: keel blocks with one piece of hull, then her long hulls side by side, then her whole shape, plain. Each lies exactly
+  where the next one will.
+- **The hull shop has its own picture**: plate rolls, a ring clamped in its jig, and a welding bench under a small crane.
+- **All thirteen of her parts have their own pictures**, from keel blocks to masts. They used to borrow others.
+
+### Save compatibility
+
+- Safe to update. A submarine half built shows her last finished stage at once.
+
 ## [0.34.0] - 2026-12-28 - Draft
 
 The strategic submarine is built by the same rules any other mod's ship can now use: slice sub-yd-s9 (docs/development/strategic-submarine-yard.md, YD32 to YD34). **Needs D'thorga Framework 0.945.0**

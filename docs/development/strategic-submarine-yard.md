@@ -16,8 +16,8 @@ built, and towns offer to supply her** (YD27 to YD29: Framework 0.937.0, D'thorg
 and D'thorga Companion shows it** (YD30 and YD31: Framework 0.938.0, phobos-modkit 1.347.0, Companion 0.231.0;
 [as built](#as-built-the-tools-yd30-and-yd31-28-dec-2026)). **Another author's long ship can be built in a dock in stages, in XML
 alone, and so can a dock of another size** (YD32 to YD34: Framework 0.945.0, D'thorga Vehicles 0.182.0, D'thorga Submarines 0.34.0;
-[as built](#as-built-the-contract-yd32-to-yd34-28-dec-2026)). **Every row is built. What is left is the pictures of her stages**, asked for and not
-yet painted, and one card about several ships in one dock. The owner answered the second slice's five cards on 18 Dec 2026, all as the agent leaned. It is Part L (SB66 to SB72) of [the strategic submarine](strategic-submarine.md),
+[as built](#as-built-the-contract-yd32-to-yd34-28-dec-2026)). **Every row is built, and her first three stages, her
+parts, the hull shop and a dock's gear have pictures of their own** (28 Dec 2026: D'thorga Submarines 0.35.0, D'thorga Vehicles 0.183.0). What is left is one card about several ships in one dock. The owner answered the second slice's five cards on 18 Dec 2026, all as the agent leaned. It is Part L (SB66 to SB72) of [the strategic submarine](strategic-submarine.md),
 which the owner opened for building toward feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as
 feature-complete as soon as possible"). Rows YD1 to YD34. **The owner answered all eleven cards on 17 Dec 2026** ([the cards](#the-cards)):
 ten as the agent leaned, and one against it: **her hull sections are also sold by towns with a shipyard hall** (YD25). The rows below
@@ -231,10 +231,9 @@ its last stage stands. The choices this slice settles by the agent's lean are on
 - **The dock will not flood while she lies in it**: the dock's own refusal (YD8) counts her as a building that would sink, and names her.
 - **Taking her down** gives back what was brought for the stage under way, whole, and the game's own deconstruction share of what the
   finished stages used (`resourcesFractionWhenDeconstructed`) [O, card `yd-frame-down`].
-- **Her picture is the game's own frame look** (its underfield, corners and tiles, from `Frame.DrawAt` read on 18 Dec 2026, filling by how
-  much of the whole build stands), printed once into the map's mesh and again only when another tile is due: nothing a frame. A stage may
-  name its own picture (`graphicData`) for when her art is drawn (card `sh-outside-drawing`); none does yet, so nothing shows gear she does
-  not have.
+- **Until her first stage stands, her picture is the game's own frame look** (its underfield, corners and tiles, from `Frame.DrawAt` read on
+  18 Dec 2026, filling by how much of the whole build stands), printed once into the map's mesh and again only when another tile is due:
+  nothing a frame. From then on each stage draws its own picture (`graphicData`; [Part six](#as-built-the-tools-yd30-and-yd31-28-dec-2026)).
 - **How she is laid down**: a dev button on a dry dock's gate, **DEV: Lay down** (any frame built in stages that fits the basin), lays her
   right behind the gate, in the middle of its width, facing as the dock faces, leaving the two rows at the head for staging. It refuses a
   dock holding water, a basin without floor and a place where something stands.
@@ -367,7 +366,8 @@ her research). Every figure is authored [A].
 - **She is laid down from the gate** [A]: **Lay down: strategic submarine**, greyed with its reason (research, the dock not drained or not fit, no room). It costs nothing, and its tooltip lists every
   stage. The dev button stays for tests.
 - **None of the thirteen was in any trader's hold** (YD25) until the shipyard hall came, the same day (slice sub-yd-s6).
-- **Pictures**: borrowed ones until the owner has run and picked `assets/phobos-submarines/requests/hull-parts-paid.json` (two sheets and the hull shop).
+- **Pictures**: their own since D'thorga Submarines 0.35.0, from `assets/phobos-submarines/requests/hull-parts-paid.json`: thirteen goods from two sheets, and the hull shop in one view that the
+  game turns. **The five fitted goods were put in by the agent**, not picked: the Picks page showed both sheets as one pick. The goods are drawn 0.9 to 1.8 cells across, never to scale [A].
 
 ## Part three: keeping her (SB68; YD17 to YD23)
 
@@ -443,7 +443,8 @@ D'thorga Framework 0.936.0, Submarines 0.32.0, Vehicles 0.181.0 and Industry 0.1
 - **No yard without Industry**: without it no town keeps halls, so her parts are made at the hull shop or not at all, as the first design had it.
 - **What the replay cannot say**: `economy-replay.py` counts every town as one by the water, so it would open more shipyards than the game.
 - **Other factions** (the vehicles' rule): a hall is its town's, so an enemy town with a shipyard sells to nobody of ours, and taking the town ends it, as with every hall.
-- **Pictures**: borrowed until the owner has run and picked `assets/phobos-vehicles/requests/harbour-gear-paid.json` (one sheet, two goods).
+- **Pictures**: their own since D'thorga Vehicles 0.183.0, from `assets/phobos-vehicles/requests/harbour-gear-paid.json`. **Put in by the agent**, not picked: the sheet was made, but never reached
+  the Picks page.
 
 ## Part five: what building her does to a region (SB70; YD27 to YD29)
 
@@ -546,12 +547,15 @@ D'thorga Framework 0.938.0, phobos-modkit 1.347.0 and D'thorga Companion 0.231.0
 - **"A stage done with its goods missing" cannot be read from a save**, since a finished stage's goods are gone into it. The check looks for work on the stage under way with nothing brought.
 - **"A frame and her vehicle both present" is no fault**: a colony may build a second. The works report shows two on one spot as something to look at.
 - **"A boat on water with the gate shut and dry beside it" has no check**: the gate has no open or shut of its own, and a part-flooded basin is how a dock fills.
-- **Her stages have no pictures of their own yet**, so each shows the game's own frame look, filled further. **Stages 1 to 3 of YD5's table are asked for** (28 Dec 2026:
-  `assets/phobos-submarines/requests/hull-stages-paid.json`, two tries each) and wait for the owner to run them and pick. The game run is ready for them, and nobody has run it yet.
+- **Stages 1 to 3 of YD5's table have pictures of their own** (D'thorga Submarines 0.35.0; the owner's picks of 28 Dec 2026 from `assets/phobos-submarines/requests/hull-stages-paid.json`).
+  Stage 4's would never be seen, as she becomes a boat then. The game run that pictures them (test row 3272) has not been taken since.
   - **They are drawn to line up**: on her finished hull's own canvas, stages 1 and 2 after plans drawn by `assets/phobos-submarines/draw_stage_plans.py` (blocks, sections and rings as her bills count
-    them, all inside her finished outline), stage 3 as an edit of her finished hull's original. A session puts the picks in, by her hull's own transform; a press would crop them.
+    them, all inside her finished outline), stage 3 as an edit of her finished hull's original. `scripts/art/ship_submarine_stages.py` lays each by her hull's own transform, and refuses one that sticks out of her finished shape by more
+    than an eighth of a cell. One picture each: the game turns it with her frame.
+  - **Stage 1's blocks came too large, and all of it about a cell too near her stern**, so that script brings its twelve blocks and barrel in to 86% [A] and stands each on its place in the plan.
   - **Stage 3 has no propellers and no red band**: her propellers come at stage 5 and nothing is painted yet. Her finished hull, shown from stage 4, already has both [A: left as it is].
-  - **Cost**: a ceiling of US$8.26 for the six tries by the dry run, which counts high on purpose; her finished hull's two tries, at this size and quality, cost US$0.085 together.
+  - **Cost**: about US$0.15 for the three, at US$0.05 each, against a ceiling of US$0.20 each. All seven pictures of 28 Dec 2026 cost US$0.33. The image service's safety check refused stage 2 once
+    ("violence") and drew it the second time from the same words.
 - **YD31c, the patrol replay, is not here**: it belongs to [finding and depth](submarine-finding-and-depth.md).
 
 **A next game** needs an adapter that reads its saves into the same snapshot, and its own `config/works.json` (the kit's `docs/works.md`).

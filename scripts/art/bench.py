@@ -135,8 +135,12 @@ def maker_of(entry: dict) -> str | None:
 
 
 def goes_to(entry: dict) -> str:
+    """The one file a pick would become, or '' where a session must put it in: a sheet of several things names the folder they go to, and a picture
+    a script must lay names no ending. A folder is never said as the file (28 Dec 2026): the Picks page took two sheets for one folder as tries of
+    one picture, so picking one refused the other, and the Companion offers nothing for a place that is a folder already."""
     plan = entry.get('art_plan') or {}
-    return plan.get('ships_as') or (plan.get('export') or {}).get('target') or ''
+    goes = plan.get('ships_as') or (plan.get('export') or {}).get('target') or ''
+    return goes if Path(goes).suffix else ''
 
 
 def shown(file: Path, entry: dict, missing: list, send: list[str], root=ROOT) -> dict:
@@ -389,7 +393,8 @@ def plan(said: dict, root=ROOT) -> dict:
         'does': [clipped(f"{opening}{clipped(title, LONGEST_LINE - len(opening) - 2)}”."),
                  *(['They are made here, on your processor, beside your game.'] if sound else []),
                  clipped(f"Keep each original and its record in {folder}."),
-                 clipped(f"If you then pick one, it can go in as {goes}." if goes else 'Nothing in the mods is named for it yet, so a session puts the one you pick in.')],
+                 clipped(f"If you then pick one, it can go in as {goes}." if goes else 'It holds several things, so a session cuts the one you pick apart and puts them in.'
+                         if (entry.get('art_plan') or {}).get('sheet') else 'Nothing in the mods is named for it yet, so a session puts the one you pick in.')],
         'files': files + ([request] if rewrite else []), 'minutes': SOUND_MINUTES if sound else PICTURE_MINUTES, 'tries': seeds,
         'pick': {'id': art_picks.item_id(entry['name'], 'sound' if sound else 'picture'), 'title': clipped(title)},
         'ask': {'with': ask.get('with'), 'prompt': entry['prompt'], 'width': entry.get('width'), 'height': entry.get('height'),

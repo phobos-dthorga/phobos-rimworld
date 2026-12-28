@@ -6,8 +6,7 @@
     at a bill, by the many-hands rule for a thing this size). General Dynamics Electric Boat's Quonset Point makes a submarine's hull sections in a shop of
     its own and sends them to the yard to be joined; this is that work on a colony's scale (the yard record's sources).
 
-    Every figure here is authored [A]. Its picture is the game's own fabrication bench, by path, until its own is made
-    (assets/phobos-submarines/requests/hull-parts-paid.json); config/art-audit.json says so.
+    Every figure here is authored [A].
   -->
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosSubmarines_HullShop</defName>
@@ -16,9 +15,10 @@
     <description>Plate rolls, a frame jig and heavy welding gear on one long bed. It makes the great pieces of a hull: keel blocks, pressure hull sections, bulkhead rings, outer panels, sail and tube sections, door sets and shafts. Each is a long job, and up to four people can share it.\n\nIt is loud. Put it near the dock, so that the sections have less far to go.</description>
     <thingClass>Phobos.Framework.Buildings.Building_PhobosWorkTable</thingClass>
     <graphicData>
-      <texPath>Things/Building/Production/FabricationBench</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(9,5.2)</drawSize>
+      <!-- The owner's pick of 28 Dec 2026, one view, turned by the game for its other sides (assets/phobos-submarines/requests/hull-parts-paid.json). -->
+      <texPath>Phobos/Submarines/HullShop/HullShop</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(7,3)</drawSize>
     </graphicData>
     <size>(7,3)</size>
     <altitudeLayer>Building</altitudeLayer>

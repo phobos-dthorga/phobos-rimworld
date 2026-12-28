@@ -66,7 +66,7 @@ no game: it asks `scripts/art/bench.py`, which uses the same tools as below.
 | What is asked | The owner's words in a style of `config/art.json`, or a request file a session listed there under `waiting`. **The owner sets how many tries when it is planned** (17 Dec 2026), a waiting request's too: fewer of those not made yet, or new numbers after every one used, and its request file is written to say so. **Several can be queued and made one after the other** in one job; two from the same request file each keep their change |
 | A picture | The Companion asks the paid service after the owner's yes, with the owner's key. The original, its record and the request land where a session's would |
 | A sound | `art-run.py generate --cpu`: `sa3-sfx` on the processor, beside the game, as [sound generation](sound-generation.md) allows |
-| The tries | `review_cards.py`'s export and edge check, or `painted_cutaway.py`'s cut for a request with flat magenta windows, or `sound_review.py`'s levelled, lowered and drawn copies, on the Picks page |
+| The tries | `review_cards.py`'s export and edge check, or `painted_cutaway.py`'s cut for a request with flat magenta windows, or `sound_review.py`'s levelled, lowered and drawn copies, on the Picks page. A sheet of several things is a pick of its own, never joined to another sheet for the same folder (28 Dec 2026) |
 | The pick, put in | `ship_picks.py` or `export_sound.py`, writing under the folder `PHOBOS_ART_OUT` names; the Companion then puts the files in place. **A picture must come out as the very one picked**, pixel by pixel |
 
 **A request entry says how big its picture ships and how it is cut** (17 Dec 2026, after the tank farm's picks came out of `put` at

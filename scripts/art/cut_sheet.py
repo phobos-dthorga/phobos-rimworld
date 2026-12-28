@@ -1,6 +1,6 @@
 """Cut a picture that holds several separate objects in a grid into one picture each, as the request's art_plan.pieces says.
 
-    python scripts/art/cut_sheet.py REQUEST.json NAME=TRY [--only PIECE] [--to FOLDER]
+    python scripts/art/cut_sheet.py REQUEST.json NAME=TRY [--only PIECE] [--to FOLDER] [--chosen "HOW."]
 
 art_plan.sheet is [columns, rows] and art_plan.pieces lists the objects left to right, top to bottom: each {"name", "ships_as", "size"} with its longer side in
 pixels, or null for one nobody wants. Colours are cut as painted_cutaway.py cuts them: white outside, and flat magenta spaces, become clear. White shut in by an object
@@ -8,7 +8,8 @@ pixels, or null for one nobody wants. Colours are cut as painted_cutaway.py cuts
 game's items are, or in a larger one of that many pixels; "middle" is how far down the piece, as a share, the square's middle falls (a valve's pipe, not its lever); "clear" is a box, in shares of the piece, to leave out, where something of the machine lies over it; "turn" turns the piece that many degrees clockwise (90, 180
 or 270), where it lies on its machine another way than it was drawn. With art_plan.cut "ai" the sheet is cut as the sprite exporter cuts a master, through the
 background AI's masks, for a sheet whose background came out dark rather than white (run clean_backgrounds.py masks first). A sheet the generator made
-transparent itself (13 Dec 2026: gpt-image-2 chose it for the rocket fuel goods) is cut by its own alpha, whatever art_plan.cut says. --to writes them all in a folder for looking at, with no records. The master is never changed.
+transparent itself (13 Dec 2026: gpt-image-2 chose it for the rocket fuel goods) is cut by its own alpha, whatever art_plan.cut says. --to writes them all in a folder for looking at, with no records. --chosen says how the try was chosen where the owner did not pick it on the Picks page,
+in place of the record's words that they did. The master is never changed.
 """
 import argparse
 import datetime as _dt
@@ -102,6 +103,7 @@ def main(argv=None):
     parser.add_argument('pick', metavar='NAME=TRY')
     parser.add_argument('--only')
     parser.add_argument('--to', type=Path)
+    parser.add_argument('--chosen', metavar='SENTENCE', help="how the try was chosen, where the owner did not pick it on the Picks page")
     args = parser.parse_args(argv)
     request_file = Path(args.request).resolve()
     name, pick = args.pick.split('=', 1)
@@ -140,6 +142,8 @@ def main(argv=None):
         text = ship_picks.record_text(name, pick, entry, request_file.relative_to(ROOT).as_posix(), made, source, target, piece['size'])
         text = text.replace('Exported by `scripts/art/export_sprite.py`', f'Object {number} of its sheet, cut by `scripts/art/cut_sheet.py`').replace(
             ' after the background AI had looked at the master, by `scripts/art/ship_picks.py`.', f' on its longer side, {how}.')
+        if args.chosen:
+            text = text.replace(f'Picked by the owner on the Picks page (try {pick}).', args.chosen)
         if piece.get('turn'):
             text += f"\nTurned {piece['turn']} degrees clockwise after cutting: {piece.get('turn_why', 'it lies that way on its machine')}.\n"
         base = target.with_suffix('')

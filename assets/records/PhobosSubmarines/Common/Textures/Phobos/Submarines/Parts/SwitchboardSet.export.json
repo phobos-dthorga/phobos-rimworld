@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/SwitchboardSet.png",
+  "source": "assets/phobos-submarines/generated/hull-parts-bench/hull-parts-bench-1.png",
+  "source_sha256": "e41db25944183fd23ca03d940865997946b6ad30c758bd82413fd9c7b736f732",
+  "target_sha256": "d247931d383c0b45921254acfdce10a669b32166125d20a112cc816220d383b1",
+  "size": [
+    256,
+    256
+  ],
+  "square": 2,
+  "date": "2026-12-28T11:16:53",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

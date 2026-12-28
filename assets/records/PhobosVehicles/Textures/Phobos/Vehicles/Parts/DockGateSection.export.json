@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Parts/DockGateSection.png",
+  "source": "assets/phobos-vehicles/generated/harbour-gear-goods/harbour-gear-goods-1.png",
+  "source_sha256": "69f6651af2c7956fa36b1b11d9c97cbdec069be39dafaecca97fa761bfc663b5",
+  "target_sha256": "9d89e091536fc40fdf4af03d806a80c11693d85ebd6c4c8a87f557f26c692e2e",
+  "size": [
+    256,
+    256
+  ],
+  "square": 2,
+  "date": "2026-12-28T11:16:54",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

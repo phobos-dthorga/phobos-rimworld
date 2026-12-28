@@ -1,97 +1,94 @@
 [
-  {
-    "name": "hull-stage-1",
-    "title": "Her build, stage 1: keel blocks and one ring",
-    "engine": "openai",
-    "quality": "medium",
-    "width": 3840,
-    "height": 1280,
-    "seeds": [
-      1,
-      2
-    ],
-    "references": [
-      {
-        "image": "assets/phobos-submarines/references/hull-stage-1-plan.png",
-        "role": "the plan of this very picture, drawn by our own script (assets/phobos-submarines/draw_stage_plans.py): keep every shape's place, size and count exactly"
-      },
-      {
-        "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/DryDockGate.png",
-        "role": "our approved dry dock gate, the owner's pick of 19 Dec 2026, which stands beside this in the game: match its outline weight, shading and steel finish only; do not draw it"
-      }
-    ],
-    "art_plan": {
-      "item": "the strategic submarine once her first stage stands, laying down (docs/development/strategic-submarine-yard.md, YD5, \"Her stages\"): six keel block sets and two of her pressure hull sections",
-      "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Stages/LaidDown",
-      "size": "drawn 10 by 46 cells over her 9 by 45, 1,280 by 5,888 px in game at 128 a cell; asked for at 3,840 by 1,280, as her finished hull was (card sh-outside-drawing)",
-      "why": "it stands in the dock through a whole stage's work, so in the game world and the paid route (assets/AGENTS.md)",
-      "note": "bow at the right, on the very canvas of hull-outside try 1. A session puts the pick in, never a press: it is laid by her own hull's transform (generated/hull-outside/export/Hull.transform.json), not cropped to its content, so each stage lies where the next will. Run draw_stage_plans.py first where the plan is missing: references/ is kept off main",
-      "cost": "at most US$2.79 for the two tries by the dry run of 28 Dec 2026, a ceiling set high on purpose; her finished hull's two, at this size and quality, cost US$0.085 together",
-      "pixels": 640,
-      "cut": "ai"
-    },
-    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces, no tilt and no perspective.\n\nBACKGROUND: plain pure white over the whole canvas, touching every object's black outline directly on every side, between the objects too. No dark backdrop, no floor, no dock, no ground, no gradient, no glow, no halo and no shadow on the white.\n\nCreate an ORIGINAL game sprite of TWELVE SEPARATE HEAVY SUPPORT BLOCKS standing in two long rows, with ONE SHORT ROUND STEEL BARREL lying on its side across two of them. Nothing else is in the picture: no ship, no boat, no hull, no crane, no scaffolding, no tools, no people.\n\nImage 1 is the plan of this picture, drawn to scale: keep every shape in its place, at its size and in its number exactly, and redraw each one with real detail. Image 2 is an approved steel dock gate from the same game: match its outline weight, its shading and its steel finish only; do not draw it.\n\nWide landscape canvas. The parts:\n(1) THE BLOCKS: twelve alike, six in an upper row and six in a lower row, evenly spaced from left to right, each a narrow upright rectangle taller than it is wide. Each is a dark grey steel box seen from above, its rim showing all round, capped with three thick brown timber beams lying side by side, top to bottom.\n(2) THE BARREL: in the upper row, resting across the second and third blocks from the left, whose dark steel ends show just above and below it. It is one short piece of a very large steel tube lying on its side, its length running left to right, so from above it is a wide rectangle with a rounded top surface: lightest a little above its middle, darkest along its lower edge. A single welded seam runs from top to bottom across its middle. At its left and right ends the cut edge of the thick plate shows as a narrow upright band of bare lighter steel.\n\nMaterials: grey-green primed steel for the barrel, bare lighter steel at its cut ends and seam, dark grey steel boxes, worn brown timber.\n\nLight: from the top edge of the canvas.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art, not a blueprint. It must read clearly when drawn small.\n\nNo text, letters, numbers, markings, logos, sparks, smoke, lamps, ropes, ladders, rust streaks, water or damage."
+ {
+  "name": "hull-stage-1",
+  "title": "Her build, stage 1: keel blocks and one ring",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 3840,
+  "height": 1280,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "assets/phobos-submarines/references/hull-stage-1-plan.png",
+    "role": "the plan of this very picture, drawn by our own script (assets/phobos-submarines/draw_stage_plans.py): keep every shape's place, size and count exactly"
+   },
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/DryDockGate.png",
+    "role": "our approved dry dock gate, the owner's pick of 19 Dec 2026, which stands beside this in the game: match its outline weight, shading and steel finish only; do not draw it"
+   }
+  ],
+  "art_plan": {
+   "item": "the strategic submarine once her first stage stands, laying down (docs/development/strategic-submarine-yard.md, YD5, \"Her stages\"): six keel block sets and two of her pressure hull sections",
+   "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Stages/LaidDown",
+   "size": "drawn 10 by 46 cells over her 9 by 45, 1,280 by 5,888 px in game at 128 a cell; asked for at 3,840 by 1,280, as her finished hull was (card sh-outside-drawing)",
+   "why": "it stands in the dock through a whole stage's work, so in the game world and the paid route (assets/AGENTS.md)",
+   "note": "bow at the right, on the very canvas of hull-outside try 1. A session puts the pick in, never a press: it is laid by her own hull's transform (generated/hull-outside/export/Hull.transform.json), not cropped to its content, so each stage lies where the next will. Run draw_stage_plans.py first where the plan is missing: references/ is kept off main",
+   "cost": "at most US$2.79 for the two tries by the dry run of 28 Dec 2026, a ceiling set high on purpose; her finished hull's two, at this size and quality, cost US$0.085 together",
+   "pixels": 640,
+   "cut": "ai"
   },
-  {
-    "name": "hull-stage-2",
-    "title": "Her build, stage 2: her long pressure hulls, side by side",
-    "engine": "openai",
-    "quality": "medium",
-    "width": 3840,
-    "height": 1280,
-    "seeds": [
-      1,
-      2
-    ],
-    "references": [
-      {
-        "image": "assets/phobos-submarines/references/hull-stage-2-plan.png",
-        "role": "the plan of this very picture, drawn by our own script (assets/phobos-submarines/draw_stage_plans.py): keep every shape's place, size and count exactly"
-      },
-      {
-        "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/DryDockGate.png",
-        "role": "our approved dry dock gate, the owner's pick of 19 Dec 2026, which stands beside this in the game: match its outline weight, shading and steel finish only; do not draw it"
-      }
-    ],
-    "art_plan": {
-      "item": "the strategic submarine once her second stage stands, her pressure hulls (docs/development/strategic-submarine-yard.md, YD5, \"Her stages\"): eighteen sections, nine a hull, and eight bulkhead rings where her plan has her bulkheads",
-      "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Stages/PressureHulls",
-      "size": "drawn 10 by 46 cells over her 9 by 45, 1,280 by 5,888 px in game at 128 a cell; asked for at 3,840 by 1,280, as her finished hull was (card sh-outside-drawing)",
-      "why": "it stands in the dock through a whole stage's work, so in the game world and the paid route (assets/AGENTS.md)",
-      "note": "bow at the right, on the very canvas of hull-outside try 1. A session puts the pick in, never a press: it is laid by her own hull's transform (generated/hull-outside/export/Hull.transform.json), not cropped to its content, so each stage lies where the next will. The gap ahead of the middle hull is where her tubes go at stage 3. Run draw_stage_plans.py first where the plan is missing: references/ is kept off main",
-      "cost": "at most US$2.79 for the two tries by the dry run of 28 Dec 2026, a ceiling set high on purpose; her finished hull's two, at this size and quality, cost US$0.085 together",
-      "pixels": 640,
-      "cut": "ai"
-    },
-    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. The long axis of everything runs exactly left to right across the canvas. Show no vertical front or side faces, no tilt and no perspective.\n\nBACKGROUND: plain pure white over the whole canvas, touching the black outlines directly on every side, and in the open gap at the right between the two long tubes. No dark backdrop, no floor, no dock, no ground, no gradient, no glow, no halo and no shadow on the white.\n\nCreate an ORIGINAL game sprite of TWO VERY LONG ROUND STEEL TANKS lying side by side, alike, each with rounded ends, with ONE SHORTER, NARROWER TANK lying between them in the left and middle part. They are bare welded pressure vessels and nothing more. Nothing else is in the picture: no outer casing, no deck, no tower, no fins, no propellers, no hatches, no pipes, no crane, no scaffolding, no people.\n\nImage 1 is the plan of this picture, drawn to scale: keep every shape in its place, at its size and in its number exactly, and redraw each one with real detail. Image 2 is an approved steel dock gate from the same game: match its outline weight, its shading and its steel finish only; do not draw it.\n\nWide landscape canvas. The parts:\n(1) THE TWO LONG TANKS, one above the other on the canvas: each a long straight round tube with a smooth domed end at the left and at the right, made of nine equal lengths of thick plate joined by straight welded seams running from top to bottom. The rounded top surface is lightest a little above its middle and darkest along its lower edge.\n(2) THREE RAISED BANDS on each long tank, at the places the plan shows, over three of its seams: narrow flat steel hoops, slightly wider than the tank, a lighter grey.\n(3) THE MIDDLE TANK, filling the space between the two long ones from near their left ends to a little past the middle: the same steel and the same shading, a smaller domed end at each end, with two of the same raised bands, one part-way along it and one at its right end.\n(4) BLOCK ENDS: small dark grey steel ends of the support blocks beneath, showing just past the outer edges of the long tanks at six places along each, and in the open gap at the right.\n\nMaterials: grey-green primed steel plate, bare lighter steel along the seams and on the raised bands, dark grey steel block ends.\n\nLight: from the top edge of the canvas.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art, not a blueprint. It must read clearly when drawn small.\n\nNo text, letters, numbers, markings, logos, sparks, smoke, lamps, ropes, ladders, rivets, rust streaks, water or damage."
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces, no tilt and no perspective.\n\nBACKGROUND: plain pure white over the whole canvas, touching every object's black outline directly on every side, between the objects too. No dark backdrop, no floor, no dock, no ground, no gradient, no glow, no halo and no shadow on the white.\n\nCreate an ORIGINAL game sprite of TWELVE SEPARATE HEAVY SUPPORT BLOCKS standing in two long rows, with ONE SHORT ROUND STEEL BARREL lying on its side across two of them. Nothing else is in the picture: no ship, no boat, no hull, no crane, no scaffolding, no tools, no people.\n\nImage 1 is the plan of this picture, drawn to scale: keep every shape in its place, at its size and in its number exactly, and redraw each one with real detail. Image 2 is an approved steel dock gate from the same game: match its outline weight, its shading and its steel finish only; do not draw it.\n\nWide landscape canvas. The parts:\n(1) THE BLOCKS: twelve alike, six in an upper row and six in a lower row, evenly spaced from left to right, each a narrow upright rectangle taller than it is wide. Each is a dark grey steel box seen from above, its rim showing all round, capped with three thick brown timber beams lying side by side, top to bottom.\n(2) THE BARREL: in the upper row, resting across the second and third blocks from the left, whose dark steel ends show just above and below it. It is one short piece of a very large steel tube lying on its side, its length running left to right, so from above it is a wide rectangle with a rounded top surface: lightest a little above its middle, darkest along its lower edge. A single welded seam runs from top to bottom across its middle. At its left and right ends the cut edge of the thick plate shows as a narrow upright band of bare lighter steel.\n\nMaterials: grey-green primed steel for the barrel, bare lighter steel at its cut ends and seam, dark grey steel boxes, worn brown timber.\n\nLight: from the top edge of the canvas.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art, not a blueprint. It must read clearly when drawn small.\n\nNo text, letters, numbers, markings, logos, sparks, smoke, lamps, ropes, ladders, rust streaks, water or damage."
+ },
+ {
+  "name": "hull-stage-2",
+  "title": "Her build, stage 2: her long pressure hulls, side by side",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 3840,
+  "height": 1280,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "assets/phobos-submarines/references/hull-stage-2-plan.png",
+    "role": "the plan of this very picture, drawn by our own script (assets/phobos-submarines/draw_stage_plans.py): keep every shape's place, size and count exactly"
+   },
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/DryDockGate.png",
+    "role": "our approved dry dock gate, the owner's pick of 19 Dec 2026, which stands beside this in the game: match its outline weight, shading and steel finish only; do not draw it"
+   }
+  ],
+  "art_plan": {
+   "item": "the strategic submarine once her second stage stands, her pressure hulls (docs/development/strategic-submarine-yard.md, YD5, \"Her stages\"): eighteen sections, nine a hull, and eight bulkhead rings where her plan has her bulkheads",
+   "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Stages/PressureHulls",
+   "size": "drawn 10 by 46 cells over her 9 by 45, 1,280 by 5,888 px in game at 128 a cell; asked for at 3,840 by 1,280, as her finished hull was (card sh-outside-drawing)",
+   "why": "it stands in the dock through a whole stage's work, so in the game world and the paid route (assets/AGENTS.md)",
+   "note": "bow at the right, on the very canvas of hull-outside try 1. A session puts the pick in, never a press: it is laid by her own hull's transform (generated/hull-outside/export/Hull.transform.json), not cropped to its content, so each stage lies where the next will. The gap ahead of the middle hull is where her tubes go at stage 3. Run draw_stage_plans.py first where the plan is missing: references/ is kept off main",
+   "cost": "at most US$2.79 for the two tries by the dry run of 28 Dec 2026, a ceiling set high on purpose; her finished hull's two, at this size and quality, cost US$0.085 together",
+   "pixels": 640,
+   "cut": "ai"
   },
-  {
-    "name": "hull-stage-3",
-    "title": "Her build, stage 3: her shape, plain, before her fittings",
-    "engine": "openai",
-    "quality": "medium",
-    "width": 3840,
-    "height": 1280,
-    "seeds": [
-      1,
-      2
-    ],
-    "references": [
-      {
-        "image": "assets/phobos-submarines/generated/hull-outside/hull-outside-1.png",
-        "role": "her finished hull, the owner's pick of 19 Dec 2026: this very boat, one stage later. Keep her outline, place, size, camera and light exactly; change only what the prompt lists"
-      }
-    ],
-    "art_plan": {
-      "item": "the strategic submarine once her third stage stands, outer hull, sail and tubes (docs/development/strategic-submarine-yard.md, YD5, \"Her stages\"): twenty outer panels, four sail sections, eight tube sections",
-      "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Stages/OuterHull",
-      "size": "drawn 10 by 46 cells over her 9 by 45, 1,280 by 5,888 px in game at 128 a cell; asked for at 3,840 by 1,280, as her finished hull was (card sh-outside-drawing)",
-      "why": "it stands in the dock through a whole stage's work, so in the game world and the paid route (assets/AGENTS.md)",
-      "note": "an edit of hull-outside try 1 (master on art-masters), so its outline must be hers: compare the two before it is offered, and refuse a try that moved. No propellers, whose set comes at stage 5, and no painted band. A session puts the pick in, never a press: it is laid by her own hull's transform (generated/hull-outside/export/Hull.transform.json), not cropped to its content",
-      "cost": "at most US$2.69 for the two tries by the dry run of 28 Dec 2026, a ceiling set high on purpose; her finished hull's two, at this size and quality, cost US$0.085 together",
-      "pixels": 640,
-      "cut": "ai"
-    },
-    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. The hull's long axis runs exactly left to right across the canvas, the BOW at the RIGHT EDGE and the STERN at the LEFT EDGE. Show no vertical side faces, no tilt and no perspective.\n\nBACKGROUND: plain pure white over the whole canvas, touching the hull's black outline directly on every side. No dark backdrop, no floor, no dock, no ground, no gradient, no glow, no halo and no shadow on the white.\n\nImage 1 is our approved submarine, finished. Redraw THIS SAME SUBMARINE AS SHE LOOKED EARLIER, WHILE STILL BEING BUILT: her outer plating is on, but she is unpainted and unfitted. KEEP HER OUTLINE, HER PLACE ON THE CANVAS, HER SIZE, THE CAMERA, THE LIGHT AND THE OUTLINE WEIGHT EXACTLY AS IN IMAGE 1, so that the two pictures could be laid one over the other. Every part stays where it is.\n\nChange ONLY these five things:\n(1) THE CASING keeps its near-black rubber tiles and its two long lighter seams, but the joints between its great panels are still open: nine straight narrow strips of BARE LIGHT GREY STEEL cross the hull from side to side, evenly spaced along her length, with the tiles stopping short of each. They pass beneath the tower and the hatch panel, never over them.\n(2) THE NARROW RED BAND along each side is NOT PAINTED YET: the same band, in the same place, in bare light grey steel. No red anywhere.\n(3) THE TOWER in the middle has the same shape and place, but is bare grey steel, lighter than in Image 1, with three plain welded joints across it. Its top is smooth and shut.\n(4) THE HATCH PANEL at the right keeps its eight round lids in two rows of four, all SHUT and flush, in the same bare grey steel.\n(5) THE TWO ROUND RINGS at the stern are EMPTY: each is only an open round steel ring with plain flat dark grey inside it. No propellers, no blades, no hub.\n\nThe flat fins at the stern stay as they are, in bare grey steel.\n\nMaterials: matt near-black rubber tiles, bare light grey steel, bare mid-grey steel.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn small.\n\nNo masts, periscopes, antennas, open hatches, propellers, red paint, text, letters, numbers, markings, logos, people, cranes, scaffolding, sparks, smoke, lamps, water, rust streaks or damage."
-  }
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. The long axis of everything runs exactly left to right across the canvas. Show no vertical front or side faces, no tilt and no perspective.\n\nBACKGROUND: plain pure white over the whole canvas, touching the black outlines directly on every side, and in the open gap at the right between the two long tubes. No dark backdrop, no floor, no dock, no ground, no gradient, no glow, no halo and no shadow on the white.\n\nCreate an ORIGINAL game sprite of TWO VERY LONG ROUND STEEL TANKS lying side by side, alike, each with rounded ends, with ONE SHORTER, NARROWER TANK lying between them in the left and middle part. They are bare welded pressure vessels and nothing more. Nothing else is in the picture: no outer casing, no deck, no tower, no fins, no propellers, no hatches, no pipes, no crane, no scaffolding, no people.\n\nImage 1 is the plan of this picture, drawn to scale: keep every shape in its place, at its size and in its number exactly, and redraw each one with real detail. Image 2 is an approved steel dock gate from the same game: match its outline weight, its shading and its steel finish only; do not draw it.\n\nWide landscape canvas. The parts:\n(1) THE TWO LONG TANKS, one above the other on the canvas: each a long straight round tube with a smooth domed end at the left and at the right, made of nine equal lengths of thick plate joined by straight welded seams running from top to bottom. The rounded top surface is lightest a little above its middle and darkest along its lower edge.\n(2) THREE RAISED BANDS on each long tank, at the places the plan shows, over three of its seams: narrow flat steel hoops, slightly wider than the tank, a lighter grey.\n(3) THE MIDDLE TANK, filling the space between the two long ones from near their left ends to a little past the middle: the same steel and the same shading, a smaller domed end at each end, with two of the same raised bands, one part-way along it and one at its right end.\n(4) BLOCK ENDS: small dark grey steel ends of the support blocks beneath, showing just past the outer edges of the long tanks at six places along each, and in the open gap at the right.\n\nMaterials: grey-green primed steel plate, bare lighter steel along the seams and on the raised bands, dark grey steel block ends.\n\nLight: from the top edge of the canvas.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art, not a blueprint. It must read clearly when drawn small.\n\nNo text, letters, numbers, markings, logos, sparks, smoke, lamps, ropes, ladders, rivets, rust streaks, water or damage."
+ },
+ {
+  "name": "hull-stage-3",
+  "title": "Her build, stage 3: her shape, plain, before her fittings",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 3840,
+  "height": 1280,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "assets/phobos-submarines/generated/hull-outside/hull-outside-1.png",
+    "role": "her finished hull, the owner's pick of 19 Dec 2026: this very boat, one stage later. Keep her outline, place, size, camera and light exactly; change only what the prompt lists"
+   }
+  ],
+  "art_plan": {
+   "item": "the strategic submarine once her third stage stands, outer hull, sail and tubes (docs/development/strategic-submarine-yard.md, YD5, \"Her stages\"): twenty outer panels, four sail sections, eight tube sections",
+   "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Stages/OuterHull",
+   "size": "drawn 10 by 46 cells over her 9 by 45, 1,280 by 5,888 px in game at 128 a cell; asked for at 3,840 by 1,280, as her finished hull was (card sh-outside-drawing)",
+   "why": "it stands in the dock through a whole stage's work, so in the game world and the paid route (assets/AGENTS.md)",
+   "note": "an edit of hull-outside try 1 (master on art-masters), so its outline must be hers: compare the two before it is offered, and refuse a try that moved. No propellers, whose set comes at stage 5, and no painted band. A session puts the pick in, never a press: it is laid by her own hull's transform (generated/hull-outside/export/Hull.transform.json), not cropped to its content",
+   "cost": "at most US$2.69 for the two tries by the dry run of 28 Dec 2026, a ceiling set high on purpose; her finished hull's two, at this size and quality, cost US$0.085 together",
+   "pixels": 640,
+   "cut": "ai"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. The hull's long axis runs exactly left to right across the canvas, the BOW at the RIGHT EDGE and the STERN at the LEFT EDGE. Show no vertical side faces, no tilt and no perspective.\n\nBACKGROUND: plain pure white over the whole canvas, touching the hull's black outline directly on every side. No dark backdrop, no floor, no dock, no ground, no gradient, no glow, no halo and no shadow on the white.\n\nImage 1 is our approved submarine, finished. Redraw THIS SAME SUBMARINE AS SHE LOOKED EARLIER, WHILE STILL BEING BUILT: her outer plating is on, but she is unpainted and unfitted. KEEP HER OUTLINE, HER PLACE ON THE CANVAS, HER SIZE, THE CAMERA, THE LIGHT AND THE OUTLINE WEIGHT EXACTLY AS IN IMAGE 1, so that the two pictures could be laid one over the other. Every part stays where it is.\n\nChange ONLY these five things:\n(1) THE CASING keeps its near-black rubber tiles and its two long lighter seams, but the joints between its great panels are still open: nine straight narrow strips of BARE LIGHT GREY STEEL cross the hull from side to side, evenly spaced along her length, with the tiles stopping short of each. They pass beneath the tower and the hatch panel, never over them.\n(2) THE NARROW RED BAND along each side is NOT PAINTED YET: the same band, in the same place, in bare light grey steel. No red anywhere.\n(3) THE TOWER in the middle has the same shape and place, but is bare grey steel, lighter than in Image 1, with three plain welded joints across it. Its top is smooth and shut.\n(4) THE HATCH PANEL at the right keeps its eight round lids in two rows of four, all SHUT and flush, in the same bare grey steel.\n(5) THE TWO ROUND RINGS at the stern are EMPTY: each is only an open round steel ring with plain flat dark grey inside it. No propellers, no blades, no hub.\n\nThe flat fins at the stern stay as they are, in bare grey steel.\n\nMaterials: matt near-black rubber tiles, bare light grey steel, bare mid-grey steel.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn small.\n\nNo masts, periscopes, antennas, open hatches, propellers, red paint, text, letters, numbers, markings, logos, people, cranes, scaffolding, sparks, smoke, lamps, water, rust streaks or damage."
+ }
 ]

@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/StationConsole.png",
+  "source": "assets/phobos-submarines/generated/hull-parts-bench/hull-parts-bench-1.png",
+  "source_sha256": "e41db25944183fd23ca03d940865997946b6ad30c758bd82413fd9c7b736f732",
+  "target_sha256": "acb0f75d31ab50bd40c85b517670c4e6d91811ba8ae207f09b525ed66cad8c94",
+  "size": [
+    256,
+    256
+  ],
+  "square": 1,
+  "date": "2026-12-28T11:16:53",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

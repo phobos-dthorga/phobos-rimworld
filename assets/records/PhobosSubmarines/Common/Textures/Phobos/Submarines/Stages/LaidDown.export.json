@@ -1,0 +1,14 @@
+{
+  "master": "assets/phobos-submarines/generated/hull-stage-1/hull-stage-1-1.png",
+  "master_sha256": "4ac71b7469fc32dac56613ac370c1c459536cdcac0615526ec5934f3254c7e55",
+  "files": {
+    "LaidDown.png": "5269132c4dbe879a370e18fc60c8351e83198933ca8f0e9ff3a07956d3ee383a"
+  },
+  "date": "2026-12-28",
+  "tool": "scripts/art/export_vehicle.py",
+  "kind": "build stage",
+  "like": "Hull.transform.json",
+  "turned": "bow up",
+  "fitted": 0.86,
+  "plan": "assets/phobos-submarines/draw_stage_plans.py"
+}

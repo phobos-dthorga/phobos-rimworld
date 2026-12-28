@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/BallastPump.png",
+  "source": "assets/phobos-submarines/generated/hull-parts-bench/hull-parts-bench-1.png",
+  "source_sha256": "e41db25944183fd23ca03d940865997946b6ad30c758bd82413fd9c7b736f732",
+  "target_sha256": "329ab153136c40ac507ad2b3fa85e083f63f8937e32393612d81b8d72a85fa72",
+  "size": [
+    256,
+    256
+  ],
+  "square": 3,
+  "date": "2026-12-28T11:16:53",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

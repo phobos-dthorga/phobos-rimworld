@@ -6,7 +6,7 @@
     trade tag DThorga_HarbourGear (D'thorga Framework's Traders_Merchants.xml). The dock's whole cost in materials is what it was before [A]: 600 steel and 6
     components for the gate, 150 steel and 8 components for the pumps; what is new is the bench work. Every figure is authored [A].
 
-    Pictures: borrowed until they have their own (assets/phobos-vehicles/requests/harbour-gear-paid.json); config/art-audit.json says so.
+    Pictures: their own since D'thorga Vehicles 0.183.0 (assets/phobos-vehicles/requests/harbour-gear-paid.json).
   -->
 
   <ThingDef Name="PhobosVehicles_HarbourGearBase" ParentName="ResourceBase" Abstract="True">
@@ -35,7 +35,7 @@
     <label>dock pump set</label>
     <description>A pair of electric pumps on one steel bed, with their valves and strainers. Two sets empty a dry dock in half a day.</description>
     <graphicData>
-      <texPath>Phobos/Vehicles/Parts/HydraulicActuator</texPath>
+      <texPath>Phobos/Vehicles/Parts/DockPumpSet</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1.4,1.4)</drawSize>
     </graphicData>
@@ -71,9 +71,9 @@
     <label>dock gate section</label>
     <description>A stiffened steel box, a fifth of a dry dock's gate, with a timber and rubber face along its edge to keep the sea out.</description>
     <graphicData>
-      <texPath>Phobos/Vehicles/Harbour/DryDockGate</texPath>
+      <texPath>Phobos/Vehicles/Parts/DockGateSection</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(2,0.4)</drawSize>
+      <drawSize>(1.6,1.6)</drawSize>
     </graphicData>
     <stackLimit>2</stackLimit>
     <statBases>

@@ -216,6 +216,13 @@ class MadeTests(Repository):
         with Image.open(self.root / 'show' / made['tries'][0]['file']) as card:
             self.assertEqual((card.size, card.convert('RGBA').getpixel((0, 0))[3]), ((768, 512), 0))
 
+    def test_a_sheet_is_never_offered_as_the_folder_its_things_go_to(self):
+        (self.root / 'mods/Kettles/Textures/Kettles').mkdir(parents=True, exist_ok=True)
+        made = self.made_of({'cut': 'ai', 'sheet': [3, 2], 'pieces': []})
+        self.assertEqual((made['slot'], made['inUse']), (None, None), 'two sheets for one folder are two picks')
+        planned = self.plan(key='assets/kettles/requests/left.json#kettle', go_by=[], tries=1)
+        self.assertIn('It holds several things, so a session cuts the one you pick apart and puts them in.', planned['does'])
+
     def test_a_picture_paid_for_is_kept_and_offered_when_cutting_it_fails(self):
         import review_cards
         with mock.patch.object(review_cards, 'export', side_effect=RuntimeError('the scissors broke')):

@@ -11,8 +11,8 @@
 
     No trader carries them: only a town with a shipyard hall sells them (the owner's card yd-sections-source; Submarines 0.32.0), by the trade tag DThorga_HullParts,
     which no trader kind but the shipyard's reads. The keel block set is a dock's gear for any boat, by DThorga_HarbourGear (YD26). Every cost, work and weight here is authored [A]: about 123 days of one person's work at the benches in all,
-    near the 120 of the yard's table. The pictures are borrowed until her parts have their own (assets/phobos-submarines/requests/hull-parts-paid.json);
-    config/art-audit.json says so.
+    near the 120 of the yard's table. Each has a picture of its own since Submarines 0.35.0 (assets/phobos-submarines/requests/hull-parts-paid.json), drawn as large
+    as the game shows heavy goods, never to scale.
   -->
 
   <ThingDef Name="PhobosSubmarines_HullPartBase" ParentName="ResourceBase" Abstract="True">
@@ -44,10 +44,9 @@
       <li>DThorga_HarbourGear</li>
     </tradeTags>
     <graphicData>
-      <texPath>Things/Building/Ship/ShipBeam</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(1,2)</drawSize>
-      <color>(150,120,85)</color>
+      <texPath>Phobos/Submarines/Parts/KeelBlock</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
     </graphicData>
     <stackLimit>5</stackLimit>
     <statBases>
@@ -82,10 +81,9 @@
     <description>A thick steel ring with its frames welded inside, one slice of a hull strong enough to go deep. One person can roll it along on its own frame. A great submarine takes eighteen, in two hulls of nine.</description>
     <techLevel>Industrial</techLevel>
     <graphicData>
-      <texPath>Things/Building/Ship/ShipEngine</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
+      <texPath>Phobos/Submarines/Parts/HullSection</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1.8,1.8)</drawSize>
-      <color>(120,124,130)</color>
     </graphicData>
     <stackLimit>1</stackLimit>
     <statBases>
@@ -166,10 +164,9 @@
     <description>A heavy ring that stiffens a pressure hull where one of her bulkheads will stand.</description>
     <techLevel>Industrial</techLevel>
     <graphicData>
-      <texPath>Things/Building/Ship/ShipBeam</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(1,1.8)</drawSize>
-      <color>(120,124,130)</color>
+      <texPath>Phobos/Submarines/Parts/BulkheadRing</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
     </graphicData>
     <stackLimit>2</stackLimit>
     <statBases>
@@ -205,9 +202,9 @@
     <description>A curved steel plate for a submarine's light outer hull, faced with soft tiles that swallow sound. The tiles are made with chemfuel.</description>
     <techLevel>Industrial</techLevel>
     <graphicData>
-      <texPath>Phobos/Vehicles/Parts/SpallLinerPanel</texPath>
+      <texPath>Phobos/Submarines/Parts/OuterPanel</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(1.2,1.2)</drawSize>
+      <drawSize>(1.5,1.5)</drawSize>
     </graphicData>
     <stackLimit>5</stackLimit>
     <statBases>
@@ -242,10 +239,9 @@
     <description>One part of the tall fin above a submarine's hull, where her masts stand and her watch stands on the surface.</description>
     <techLevel>Industrial</techLevel>
     <graphicData>
-      <texPath>Things/Building/Ship/ShipBeam</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(1.2,2)</drawSize>
-      <color>(70,74,80)</color>
+      <texPath>Phobos/Submarines/Parts/SailSection</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
     </graphicData>
     <stackLimit>1</stackLimit>
     <statBases>
@@ -281,9 +277,9 @@
     <description>A smooth steel tube with its hatch and its lining, the height of a submarine's hull, for one large missile.</description>
     <techLevel>Industrial</techLevel>
     <graphicData>
-      <texPath>Phobos/Radio/Things/SkyGear/SatelliteMissileHatch</texPath>
+      <texPath>Phobos/Submarines/Parts/TubeSection</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(1.4,1.4)</drawSize>
+      <drawSize>(1.6,1.6)</drawSize>
     </graphicData>
     <stackLimit>1</stackLimit>
     <statBases>
@@ -319,7 +315,7 @@
     <description>Plates for one watertight bulkhead with its door, hinges, clips and seals, cut and drilled to go together inside a hull.</description>
     <techLevel>Industrial</techLevel>
     <graphicData>
-      <texPath>Phobos/Submarines/Structure/WatertightDoor</texPath>
+      <texPath>Phobos/Submarines/Parts/DoorSet</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1.2,1.2)</drawSize>
     </graphicData>
@@ -356,7 +352,7 @@
     <description>A long steel shaft with its bearings and seals, and a broad propeller with many curved blades that turns slowly to stay quiet.</description>
     <techLevel>Industrial</techLevel>
     <graphicData>
-      <texPath>Phobos/Framework/GeneratorHall/Parts/Crankshaft</texPath>
+      <texPath>Phobos/Submarines/Parts/ShaftSet</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1.8,1.8)</drawSize>
     </graphicData>
@@ -394,10 +390,9 @@
     <description>A steel desk of dials, switches and lamps for one post in a submarine's control room, wired and ready to bolt down.</description>
     <techLevel>Industrial</techLevel>
     <graphicData>
-      <texPath>Things/Building/Misc/CommsConsole</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(1.6,1.1)</drawSize>
-      <color>(110,120,110)</color>
+      <texPath>Phobos/Submarines/Parts/StationConsole</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
     </graphicData>
     <stackLimit>1</stackLimit>
     <statBases>
@@ -432,10 +427,9 @@
     <description>A tall steel cabinet of breakers and bars that shares a submarine's power between her motors, her batteries and her rooms.</description>
     <techLevel>Industrial</techLevel>
     <graphicData>
-      <texPath>Things/Building/Power/Battery</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(1,2)</drawSize>
-      <color>(110,120,110)</color>
+      <texPath>Phobos/Submarines/Parts/SwitchboardSet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
     </graphicData>
     <stackLimit>1</stackLimit>
     <statBases>
@@ -470,7 +464,7 @@
     <description>A heavy sea-water pump with its valves, to empty a tank against the weight of the sea.</description>
     <techLevel>Industrial</techLevel>
     <graphicData>
-      <texPath>Phobos/Vehicles/Parts/HydraulicActuator</texPath>
+      <texPath>Phobos/Submarines/Parts/BallastPump</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1.2,1.2)</drawSize>
     </graphicData>
@@ -507,9 +501,9 @@
     <description>A tall lead battery cell in a rubber case, one of the many that move a submarine while she is below. It holds far more than an ordinary battery of its size, and is as heavy as it looks.</description>
     <techLevel>Industrial</techLevel>
     <graphicData>
-      <texPath>Things/Building/Power/Battery</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(0.6,1.2)</drawSize>
+      <texPath>Phobos/Submarines/Parts/BatteryCell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.9,0.9)</drawSize>
     </graphicData>
     <stackLimit>10</stackLimit>
     <statBases>
@@ -544,9 +538,9 @@
     <description>A sliding steel mast with its hoist and seals, made to carry a periscope, a breathing pipe or an aerial up through the sail.</description>
     <techLevel>Industrial</techLevel>
     <graphicData>
-      <texPath>Phobos/Vehicles/Parts/TrackSet</texPath>
+      <texPath>Phobos/Submarines/Parts/MastSet</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(1.2,1.2)</drawSize>
+      <drawSize>(1.5,1.5)</drawSize>
     </graphicData>
     <stackLimit>2</stackLimit>
     <statBases>

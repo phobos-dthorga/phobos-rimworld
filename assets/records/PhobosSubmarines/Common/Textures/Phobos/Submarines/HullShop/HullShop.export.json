@@ -1,0 +1,20 @@
+{
+  "target": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/HullShop/HullShop.png",
+  "source": "assets/phobos-submarines/generated/hull-shop/hull-shop-1.png",
+  "source_sha256": "10a822caf0ff340442f450ceb8529529b7e901c4ea3e1d1229a75ce9a8a7a9d4",
+  "target_sha256": "46b0f1483b5813c081d152609ad085243f2ba71363157360f1194e044b1b52d7",
+  "size": [
+    896,
+    384
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "10a822caf0ff340442f450ceb8529529b7e901c4ea3e1d1229a75ce9a8a7a9d4",
+  "holes": [],
+  "margin": 0.0,
+  "white_left": [],
+  "date": "2026-12-28T11:16:57",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

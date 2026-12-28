@@ -1,174 +1,174 @@
 [
-  {
-    "name": "hull-parts-shop",
-    "title": "Her hull's great pieces: keel blocks, hull section, bulkhead ring, outer panel, sail section, tube section, door set, shaft and propeller",
-    "engine": "openai",
-    "quality": "high",
-    "width": 1536,
-    "height": 1024,
-    "seeds": [
-      1,
-      2
-    ],
-    "references": [
-      {
-        "image": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/WatertightDoor.png",
-        "role": "our approved watertight door from the same boat, the owner's pick of 19 Dec 2026: match its camera, outline weight, shading, colours and materials; do not draw it again"
-      }
-    ],
-    "art_plan": {
-      "item": "the eight goods the hull shop makes (PhobosSubmarines_KeelBlock, HullSection, BulkheadRing, OuterPanel, SailSection, TubeSection, DoorSet, ShaftSet; docs/development/strategic-submarine-yard.md, YD13)",
-      "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts",
-      "size": "one cell each on the ground, 64 px in game at normal zoom",
-      "why": "eight goods that lie at a dock for a season; items and a building in the game world take the paid service (assets/AGENTS.md)",
-      "note": "eight on one sheet, to spend less; a script cuts them apart. Until picked they borrow other pictures (config/art-audit.json)",
-      "cut": "ai",
-      "sheet": [
-        4,
-        2
-      ],
-      "pieces": [
-        {
-          "name": "KeelBlock",
-          "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/KeelBlock.png",
-          "size": 128,
-          "square": true
-        },
-        {
-          "name": "HullSection",
-          "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/HullSection.png",
-          "size": 128,
-          "square": true
-        },
-        {
-          "name": "BulkheadRing",
-          "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/BulkheadRing.png",
-          "size": 128,
-          "square": true
-        },
-        {
-          "name": "OuterPanel",
-          "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/OuterPanel.png",
-          "size": 128,
-          "square": true
-        },
-        {
-          "name": "SailSection",
-          "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/SailSection.png",
-          "size": 128,
-          "square": true
-        },
-        {
-          "name": "TubeSection",
-          "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/TubeSection.png",
-          "size": 128,
-          "square": true
-        },
-        {
-          "name": "DoorSet",
-          "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/DoorSet.png",
-          "size": 128,
-          "square": true
-        },
-        {
-          "name": "ShaftSet",
-          "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/ShaftSet.png",
-          "size": 128,
-          "square": true
-        }
-      ]
+ {
+  "name": "hull-parts-shop",
+  "title": "Her hull's great pieces: keel blocks, hull section, bulkhead ring, outer panel, sail section, tube section, door set, shaft and propeller",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/WatertightDoor.png",
+    "role": "our approved watertight door from the same boat, the owner's pick of 19 Dec 2026: match its camera, outline weight, shading, colours and materials; do not draw it again"
+   }
+  ],
+  "art_plan": {
+   "item": "the eight goods the hull shop makes (PhobosSubmarines_KeelBlock, HullSection, BulkheadRing, OuterPanel, SailSection, TubeSection, DoorSet, ShaftSet; docs/development/strategic-submarine-yard.md, YD13)",
+   "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts",
+   "size": "one cell each on the ground, 64 px in game at normal zoom",
+   "why": "eight goods that lie at a dock for a season; items and a building in the game world take the paid service (assets/AGENTS.md)",
+   "note": "eight on one sheet, to spend less; a script cuts them apart. Until picked they borrow other pictures (config/art-audit.json)",
+   "cut": "ai",
+   "sheet": [
+    4,
+    2
+   ],
+   "pieces": [
+    {
+     "name": "KeelBlock",
+     "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/KeelBlock.png",
+     "size": 256,
+     "square": true
     },
-    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate ORIGINAL game sprites of EIGHT SEPARATE HEAVY STEEL PIECES of a large submarine, each lying on the ground and seen from straight above. Image 1 is our approved watertight door from the same boat: match its camera, outline weight, shading, colours and materials; do not draw it again.\n\nLandscape canvas, plain pure white background, holding a SHEET OF 8 SEPARATE OBJECTS in 4 equal columns and 2 equal rows. Each object is centred in its own cell, fills about 75 percent of it, and touches no other: wide clear white lies between them. Nothing joins them.\n\nTOP ROW, left to right. 1: TWO HEAVY CRADLE BLOCKS side by side, each a long steel box capped with thick brown timber beams. 2: ONE SLICE OF A PRESSURE HULL lying on its end: a very thick round steel ring, hollow in the middle, with short frame ribs inside it all the way round. 3: ONE FLAT STIFFENING RING: a thin round steel ring, hollow in the middle, with evenly spaced bolt holes and four stout gussets. 4: ONE CURVED OUTER HULL PANEL: a wide plate covered in square matt-black rubber tiles with narrow joints between them, two of its edges bare grey steel.\n\nBOTTOM ROW, left to right. 5: ONE PIECE OF A SUBMARINE'S SAIL: a long rounded black steel fairing, blunt at one end and tapering at the other, open inside with two cross frames. 6: ONE LAUNCH TUBE SECTION lying on its end: a round steel tube with a thick flange and a round hinged lid folded open beside it. 7: ONE DOOR SET packed flat: a rounded steel door with a central hand wheel laid on a steel bulkhead frame. 8: ONE SHAFT AND PROPELLER: a long straight steel shaft lying from left to right with a broad seven-bladed bronze propeller at one end.\n\nMaterials: dark grey steel, worn lighter steel at edges, matt-black rubber, brown timber, dull bronze.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. Each must read at once when drawn only 64 pixels wide.\n\nNo smoke, sparks, fire, glow, steam, people, text, letters, numbers, logos or gauges. No floor, concrete, slab, grid lines, ground or shadow outside the objects, no perspective or tilt."
+    {
+     "name": "HullSection",
+     "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/HullSection.png",
+     "size": 256,
+     "square": true
+    },
+    {
+     "name": "BulkheadRing",
+     "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/BulkheadRing.png",
+     "size": 256,
+     "square": true
+    },
+    {
+     "name": "OuterPanel",
+     "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/OuterPanel.png",
+     "size": 256,
+     "square": true
+    },
+    {
+     "name": "SailSection",
+     "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/SailSection.png",
+     "size": 256,
+     "square": true
+    },
+    {
+     "name": "TubeSection",
+     "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/TubeSection.png",
+     "size": 256,
+     "square": true
+    },
+    {
+     "name": "DoorSet",
+     "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/DoorSet.png",
+     "size": 256,
+     "square": true
+    },
+    {
+     "name": "ShaftSet",
+     "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/ShaftSet.png",
+     "size": 256,
+     "square": true
+    }
+   ]
   },
-  {
-    "name": "hull-parts-bench",
-    "title": "Her fitted pieces: station console, switchboard, ballast pump, battery cell, mast",
-    "engine": "openai",
-    "quality": "high",
-    "width": 1536,
-    "height": 1024,
-    "seeds": [
-      1,
-      2
-    ],
-    "references": [
-      {
-        "image": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/WatertightDoor.png",
-        "role": "our approved watertight door from the same boat, the owner's pick of 19 Dec 2026: match its camera, outline weight, shading, colours and materials; do not draw it again"
-      }
-    ],
-    "art_plan": {
-      "item": "the five goods the vehicle parts bench makes for her (PhobosSubmarines_StationConsole, SwitchboardSet, BallastPump, BatteryCell, MastSet; YD13)",
-      "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts",
-      "size": "one cell each on the ground, 64 px in game at normal zoom",
-      "why": "five goods that lie at a dock for a season; items and a building in the game world take the paid service (assets/AGENTS.md)",
-      "note": "five on one sheet of six, to spend less; the sixth cell stays empty",
-      "cut": "ai",
-      "sheet": [
-        3,
-        2
-      ],
-      "pieces": [
-        {
-          "name": "StationConsole",
-          "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/StationConsole.png",
-          "size": 128,
-          "square": true
-        },
-        {
-          "name": "SwitchboardSet",
-          "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/SwitchboardSet.png",
-          "size": 128,
-          "square": true
-        },
-        {
-          "name": "BallastPump",
-          "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/BallastPump.png",
-          "size": 128,
-          "square": true
-        },
-        {
-          "name": "BatteryCell",
-          "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/BatteryCell.png",
-          "size": 128,
-          "square": true
-        },
-        {
-          "name": "MastSet",
-          "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/MastSet.png",
-          "size": 128,
-          "square": true
-        },
-        null
-      ]
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate ORIGINAL game sprites of EIGHT SEPARATE HEAVY STEEL PIECES of a large submarine, each lying on the ground and seen from straight above. Image 1 is our approved watertight door from the same boat: match its camera, outline weight, shading, colours and materials; do not draw it again.\n\nLandscape canvas, plain pure white background, holding a SHEET OF 8 SEPARATE OBJECTS in 4 equal columns and 2 equal rows. Each object is centred in its own cell, fills about 75 percent of it, and touches no other: wide clear white lies between them. Nothing joins them.\n\nTOP ROW, left to right. 1: TWO HEAVY CRADLE BLOCKS side by side, each a long steel box capped with thick brown timber beams. 2: ONE SLICE OF A PRESSURE HULL lying on its end: a very thick round steel ring, hollow in the middle, with short frame ribs inside it all the way round. 3: ONE FLAT STIFFENING RING: a thin round steel ring, hollow in the middle, with evenly spaced bolt holes and four stout gussets. 4: ONE CURVED OUTER HULL PANEL: a wide plate covered in square matt-black rubber tiles with narrow joints between them, two of its edges bare grey steel.\n\nBOTTOM ROW, left to right. 5: ONE PIECE OF A SUBMARINE'S SAIL: a long rounded black steel fairing, blunt at one end and tapering at the other, open inside with two cross frames. 6: ONE LAUNCH TUBE SECTION lying on its end: a round steel tube with a thick flange and a round hinged lid folded open beside it. 7: ONE DOOR SET packed flat: a rounded steel door with a central hand wheel laid on a steel bulkhead frame. 8: ONE SHAFT AND PROPELLER: a long straight steel shaft lying from left to right with a broad seven-bladed bronze propeller at one end.\n\nMaterials: dark grey steel, worn lighter steel at edges, matt-black rubber, brown timber, dull bronze.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. Each must read at once when drawn only 64 pixels wide.\n\nNo smoke, sparks, fire, glow, steam, people, text, letters, numbers, logos or gauges. No floor, concrete, slab, grid lines, ground or shadow outside the objects, no perspective or tilt."
+ },
+ {
+  "name": "hull-parts-bench",
+  "title": "Her fitted pieces: station console, switchboard, ballast pump, battery cell, mast",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/WatertightDoor.png",
+    "role": "our approved watertight door from the same boat, the owner's pick of 19 Dec 2026: match its camera, outline weight, shading, colours and materials; do not draw it again"
+   }
+  ],
+  "art_plan": {
+   "item": "the five goods the vehicle parts bench makes for her (PhobosSubmarines_StationConsole, SwitchboardSet, BallastPump, BatteryCell, MastSet; YD13)",
+   "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts",
+   "size": "one cell each on the ground, 64 px in game at normal zoom",
+   "why": "five goods that lie at a dock for a season; items and a building in the game world take the paid service (assets/AGENTS.md)",
+   "note": "five on one sheet of six, to spend less; the sixth cell stays empty",
+   "cut": "ai",
+   "sheet": [
+    3,
+    2
+   ],
+   "pieces": [
+    {
+     "name": "StationConsole",
+     "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/StationConsole.png",
+     "size": 256,
+     "square": true
     },
-    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate ORIGINAL game sprites of FIVE SEPARATE PIECES OF EQUIPMENT for a large submarine of the 1980s, each standing or lying on the ground and seen from straight above. Image 1 is our approved watertight door from the same boat: match its camera, outline weight, shading, colours and materials; do not draw it again.\n\nLandscape canvas, plain pure white background, holding a SHEET OF 5 SEPARATE OBJECTS in 3 equal columns and 2 equal rows, with the bottom right cell left completely empty and white. Each object is centred in its own cell, fills about 75 percent of it, and touches no other: wide clear white lies between them. Nothing joins them.\n\nTOP ROW, left to right. 1: ONE OPERATOR'S CONSOLE: a wide grey-green steel desk seen from above with two dark blank screens set in its sloping top, a row of plain push buttons and a small shelf. 2: ONE SWITCHBOARD: a long grey steel cabinet seen from above, with a flat lid, a row of heavy lever handles along one long side and three thick black cables coiled at one end. 3: ONE BALLAST PUMP: a round cast-iron pump body with a bolted cover, a short electric motor in muted industrial blue in line with it, and two wide pipe flanges.\n\nBOTTOM ROW, left to right. 4: ONE LARGE BATTERY CELL: a tall square black cell seen from above, with two thick copper terminals, a filler cap between them and two lifting straps. 5: ONE FOLDED MAST: three slim steel tubes lying side by side, one ending in a small flat radar bar, one in a periscope head with a dark lens, one in a plain breathing-pipe cap, held together by two steel clamps.\n\nMaterials: grey-green and dark grey steel, cast iron, muted industrial blue paint, matt black, dull copper.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. Each must read at once when drawn only 64 pixels wide.\n\nNo smoke, sparks, fire, glow, steam, people, text, letters, numbers, logos or gauges. No floor, concrete, slab, grid lines, ground or shadow outside the objects, no perspective or tilt."
+    {
+     "name": "SwitchboardSet",
+     "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/SwitchboardSet.png",
+     "size": 256,
+     "square": true
+    },
+    {
+     "name": "BallastPump",
+     "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/BallastPump.png",
+     "size": 256,
+     "square": true
+    },
+    {
+     "name": "BatteryCell",
+     "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/BatteryCell.png",
+     "size": 256,
+     "square": true
+    },
+    {
+     "name": "MastSet",
+     "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Parts/MastSet.png",
+     "size": 256,
+     "square": true
+    },
+    null
+   ]
   },
-  {
-    "name": "hull-shop",
-    "title": "The hull shop: plate rolls, a frame jig and welding gear on one long bed (7 by 3 cells)",
-    "engine": "openai",
-    "quality": "high",
-    "width": 1536,
-    "height": 1024,
-    "seeds": [
-      1,
-      2
-    ],
-    "references": [
-      {
-        "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Hall.png",
-        "role": "our approved generator hall, the owner's pick of 16 Dec 2026, seen from above: match its camera, outline weight, shading, colours and materials; do not draw the hall"
-      }
-    ],
-    "art_plan": {
-      "item": "PhobosSubmarines_HullShop, a 7 by 3 cell work bench beside the dry dock (YD12)",
-      "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/HullShop/HullShop.png",
-      "size": "7 by 3 cells, 448 by 192 px in game at normal zoom",
-      "why": "the largest bench in the yard, in view for a season; items and a building in the game world take the paid service (assets/AGENTS.md)",
-      "note": "one view, turned by the game for its other sides if it is symmetrical enough; if the owner likes it, its sides can be asked for later. Until picked it borrows the game's fabrication bench (config/art-audit.json)",
-      "cut": "ai"
-    },
-    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game sprite of ONE LONG HEAVY WORKSHOP MACHINE BED for shaping a submarine's hull plates, seen from straight above. Image 1 is our approved generator hall from the same game: match its camera, outline weight, shading, colours and materials; do not draw the hall.\n\nLandscape canvas, plain pure white background. The machine is ONE single rectangular object, exactly seven units wide and three units deep, centred, filling about 90 percent of the canvas width. LEFT THIRD: THREE THICK PLATE ROLLS, long polished steel cylinders lying side by side in a heavy cast frame, with a curved steel plate part-way through them. MIDDLE THIRD: a ROUND FRAME JIG: a flat steel turntable with a half-finished hull ring clamped on it by eight clamps. RIGHT THIRD: a WELDING STATION: a steel bench top with two gas bottles lying in a rack, a coiled hose, a welding torch on a hook and a small overhead crane beam with a hook reaching back across the jig. All three stand on one continuous dark steel bed with a yellow and black edge strip along the front.\n\nMaterials: dark cast iron, polished steel, worn grey steel, muted industrial blue paint on the drives, faded safety yellow.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. Each must read at once when drawn only 64 pixels wide.\n\nNo smoke, sparks, fire, glow, steam, people, text, letters, numbers, logos or gauges. No floor, concrete, slab, grid lines, ground or shadow outside the objects, no perspective or tilt."
-  }
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate ORIGINAL game sprites of FIVE SEPARATE PIECES OF EQUIPMENT for a large submarine of the 1980s, each standing or lying on the ground and seen from straight above. Image 1 is our approved watertight door from the same boat: match its camera, outline weight, shading, colours and materials; do not draw it again.\n\nLandscape canvas, plain pure white background, holding a SHEET OF 5 SEPARATE OBJECTS in 3 equal columns and 2 equal rows, with the bottom right cell left completely empty and white. Each object is centred in its own cell, fills about 75 percent of it, and touches no other: wide clear white lies between them. Nothing joins them.\n\nTOP ROW, left to right. 1: ONE OPERATOR'S CONSOLE: a wide grey-green steel desk seen from above with two dark blank screens set in its sloping top, a row of plain push buttons and a small shelf. 2: ONE SWITCHBOARD: a long grey steel cabinet seen from above, with a flat lid, a row of heavy lever handles along one long side and three thick black cables coiled at one end. 3: ONE BALLAST PUMP: a round cast-iron pump body with a bolted cover, a short electric motor in muted industrial blue in line with it, and two wide pipe flanges.\n\nBOTTOM ROW, left to right. 4: ONE LARGE BATTERY CELL: a tall square black cell seen from above, with two thick copper terminals, a filler cap between them and two lifting straps. 5: ONE FOLDED MAST: three slim steel tubes lying side by side, one ending in a small flat radar bar, one in a periscope head with a dark lens, one in a plain breathing-pipe cap, held together by two steel clamps.\n\nMaterials: grey-green and dark grey steel, cast iron, muted industrial blue paint, matt black, dull copper.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. Each must read at once when drawn only 64 pixels wide.\n\nNo smoke, sparks, fire, glow, steam, people, text, letters, numbers, logos or gauges. No floor, concrete, slab, grid lines, ground or shadow outside the objects, no perspective or tilt."
+ },
+ {
+  "name": "hull-shop",
+  "title": "The hull shop: plate rolls, a frame jig and welding gear on one long bed (7 by 3 cells)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Hall.png",
+    "role": "our approved generator hall, the owner's pick of 16 Dec 2026, seen from above: match its camera, outline weight, shading, colours and materials; do not draw the hall"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosSubmarines_HullShop, a 7 by 3 cell work bench beside the dry dock (YD12)",
+   "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/HullShop/HullShop.png",
+   "size": "7 by 3 cells, 448 by 192 px in game at normal zoom",
+   "why": "the largest bench in the yard, in view for a season; items and a building in the game world take the paid service (assets/AGENTS.md)",
+   "note": "one view, turned by the game for its other sides if it is symmetrical enough; if the owner likes it, its sides can be asked for later. Until picked it borrows the game's fabrication bench (config/art-audit.json)",
+   "cut": "ai",
+   "aspect": "7:3",
+   "pixels": 384,
+   "margin": 0
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game sprite of ONE LONG HEAVY WORKSHOP MACHINE BED for shaping a submarine's hull plates, seen from straight above. Image 1 is our approved generator hall from the same game: match its camera, outline weight, shading, colours and materials; do not draw the hall.\n\nLandscape canvas, plain pure white background. The machine is ONE single rectangular object, exactly seven units wide and three units deep, centred, filling about 90 percent of the canvas width. LEFT THIRD: THREE THICK PLATE ROLLS, long polished steel cylinders lying side by side in a heavy cast frame, with a curved steel plate part-way through them. MIDDLE THIRD: a ROUND FRAME JIG: a flat steel turntable with a half-finished hull ring clamped on it by eight clamps. RIGHT THIRD: a WELDING STATION: a steel bench top with two gas bottles lying in a rack, a coiled hose, a welding torch on a hook and a small overhead crane beam with a hook reaching back across the jig. All three stand on one continuous dark steel bed with a yellow and black edge strip along the front.\n\nMaterials: dark cast iron, polished steel, worn grey steel, muted industrial blue paint on the drives, faded safety yellow.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. Each must read at once when drawn only 64 pixels wide.\n\nNo smoke, sparks, fire, glow, steam, people, text, letters, numbers, logos or gauges. No floor, concrete, slab, grid lines, ground or shadow outside the objects, no perspective or tilt."
+ }
 ]

@@ -61,6 +61,7 @@ Each stage also takes some plain steel, plasteel or components; the inspect pane
 - **One stage after another.** The inspect pane names the stage and the one thing it waits for: its goods, or its builders. Once all its
   goods are there, **up to twelve builders** work on her at once, from Construction 6 for the first stage and 8 after it. A builder
   called away loses nothing.
+- **You see how far she is.** First keel blocks with one piece of hull on them, then her long hulls side by side, then her whole shape, plain and with no propellers.
 - **A hit undoes only some of the stage being worked on**, never a finished stage, and she cannot be destroyed.
 - **The dock will not flood while she lies in it unfinished.** Taking her frame down gives back what was brought for the stage under
   way, and part of what the finished stages used.

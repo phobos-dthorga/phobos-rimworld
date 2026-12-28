@@ -7,8 +7,7 @@
   "width": 1536,
   "height": 1024,
   "seeds": [
-   1,
-   2
+   1
   ],
   "references": [
    {
@@ -31,13 +30,13 @@
     {
      "name": "DockPumpSet",
      "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Parts/DockPumpSet.png",
-     "size": 128,
+     "size": 256,
      "square": true
     },
     {
      "name": "DockGateSection",
      "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Parts/DockGateSection.png",
-     "size": 128,
+     "size": 256,
      "square": true
     }
    ]

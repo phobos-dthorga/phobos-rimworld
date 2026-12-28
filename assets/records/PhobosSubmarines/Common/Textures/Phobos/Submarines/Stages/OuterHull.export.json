@@ -1,0 +1,12 @@
+{
+  "master": "assets/phobos-submarines/generated/hull-stage-3/hull-stage-3-1.png",
+  "master_sha256": "bfa4791a3b315f685b3d76276f84c1047a71a46ef0bb436396a4f86be7668f54",
+  "files": {
+    "OuterHull.png": "684fe618d5384be7a2c9c0d143abc0388f3920d8f1a17952d7369621604dba84"
+  },
+  "date": "2026-12-28",
+  "tool": "scripts/art/export_vehicle.py",
+  "kind": "build stage",
+  "like": "Hull.transform.json",
+  "turned": "bow up"
+}
