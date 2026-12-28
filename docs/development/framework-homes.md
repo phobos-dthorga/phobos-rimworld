@@ -11,9 +11,11 @@ the generator halls, the stores trunk and the fuel feeder (Framework 0.954.0, Su
 [as built](#rooms-insides-and-bridges-as-built-fh-s22)); `fh-s2.3`, the aircraft load screen into the vehicle part (Framework
 0.955.0; [as built](#the-load-screen-as-built-fh-s23)), which ends `fh-s2`; and `fh-s3.3`, power lines into Signals and Society
 (Framework 0.956.0, Signals and Society 0.577.0; [as built](#power-lines-as-built-fh-s33)). **The core went from 1,110 files to
-937**, about 20,300 lines fewer. **One card waits**, `fh-line-settings`: where the power lines' four settings live. The owner
-answered `fh-rooms-without-vf` the same day (whoever is held in a closed room is lost with the vehicles when Vehicle Framework
-itself is removed).
+937**, about 20,300 lines fewer. **`fh-s3.4` and `fh-s3.5` are not built, and each waits for a card**: read before moving, neither
+`Operations` nor `Computing` turned out to be Signals and Society's alone ([what the read found](#operations-and-computing-read-before-moving)).
+**Three cards wait**: `fh-operations-home`, `fh-computers-kit`, and `fh-line-settings` (where the power lines' four settings
+live). The owner answered `fh-rooms-without-vf` the same day (whoever is held in a closed room is lost with the vehicles when
+Vehicle Framework itself is removed).
 The other moves are the rest of `fh-s2`, `fh-s3` and `fh-s5`, and `fh-s6` to `fh-s8` in `config/designs/fh.json`. **The owner
 answered all six cards on 28 Dec 2026** ("The owner's choices", below): the buildings the core carries follow their code, the
 shared world code and process plants each become a part of the Framework, the kits promised to other authors stay, and the
@@ -90,9 +92,9 @@ in the core"), on the owner's words above.
 | Slice | What | Waits for |
 | --- | --- | --- |
 | `fh-s2` | The vehicle part's own folders move into it. **`fh-s2.1`, `Bulk`, is built** (Framework 0.949.0, Farming 0.23.1); **`fh-s2.2`, `Rooms`, `Insides` and `Bridges`, is built** (Framework 0.954.0, Submarines 0.35.1; [as built](#rooms-insides-and-bridges-as-built-fh-s22)); **`fh-s2.3`, `Stores`, is built** (Framework 0.955.0; [as built](#the-load-screen-as-built-fh-s23)) | **Built**, all three pieces |
-| `fh-s3` | Signals and Society's own folders move into it. **`fh-s3.1`, `Initiatives`, is built** (Framework 0.950.0, Signals and Society 0.574.0, Industry 0.11.1); **`fh-s3.2`, `Tapes`, is built** (Framework 0.953.0, Signals and Society 0.576.0; as built, below); **`fh-s3.3`, `PowerLines`, is built** (Framework 0.956.0, Signals and Society 0.577.0; [as built](#power-lines-as-built-fh-s33)); `fh-s3.4` `Operations` and `fh-s3.5` `Computing`, each use inside the core turned round first | The owner's go (given) |
+| `fh-s3` | Signals and Society's own folders move into it. **`fh-s3.1`, `Initiatives`, is built** (Framework 0.950.0, Signals and Society 0.574.0, Industry 0.11.1); **`fh-s3.2`, `Tapes`, is built** (Framework 0.953.0, Signals and Society 0.576.0; as built, below); **`fh-s3.3`, `PowerLines`, is built** (Framework 0.956.0, Signals and Society 0.577.0; [as built](#power-lines-as-built-fh-s33)); `fh-s3.4` `Operations` and `fh-s3.5` `Computing` each wait for a card ([what the read found](#operations-and-computing-read-before-moving)) | Cards `fh-operations-home` and `fh-computers-kit` |
 | `fh-s4` | Medical's `Protection` moves into D'thorga Medical | **Built** (Framework 0.948.0, Medical 0.57.0) |
-| `fh-s5` | Each rule one mod alone uses moves to that mod's own `Rules/`, its tests with it. **`fh-s5.1` is built**: 73 of the vehicle part's, with 69 test files (Framework 0.951.0). **`fh-s5.3` is built**: 33 of Signals and Society's, with 32 test files (Framework 0.952.0, Signals and Society 0.575.0, Industry 0.11.2). `fh-s5.2` is the 14 vehicle rules a core file that stays still uses; `fh-s5.5` the 13 of Signals and Society's still held back the same way (five by `Operations` and `PowerLines`, which wait for `fh-s3.3` and `fh-s3.4`; eight by `HallRule` and other core rules; the four tape rules went with `fh-s3.2`); `fh-s5.4` the small mods' eight | The owner's go (given) |
+| `fh-s5` | Each rule one mod alone uses moves to that mod's own `Rules/`, its tests with it. **`fh-s5.1` is built**: 73 of the vehicle part's, with 69 test files (Framework 0.951.0). **`fh-s5.3` is built**: 33 of Signals and Society's, with 32 test files (Framework 0.952.0, Signals and Society 0.575.0, Industry 0.11.2). `fh-s5.2` is the 14 vehicle rules a core file that stays still uses; `fh-s5.5` the 11 of Signals and Society's still held back the same way (three by `Operations`; `PowerLineRule` and `PowerStationRule` went with `fh-s3.3`; originally five by `Operations` and `PowerLines`, which wait for `fh-s3.3` and `fh-s3.4`; eight by `HallRule` and other core rules; the four tape rules went with `fh-s3.2`); `fh-s5.4` the small mods' eight | The owner's go (given) |
 | `fh-s6` | The world part: territory, launch, trade, dispatches, the sky, the sea and what each side knows, loaded only with a mod that uses them | Nothing (the owner: a part of the Framework); to be planned file by file first |
 | `fh-s7` | Process plants as a part, loaded with D'thorga Chemistry and the others that use them | Nothing (the owner: a part of the Framework) |
 | `fh-s8` | The vehicle part sorted the same way: 136,000 lines, some of them our own vehicles' and not every vehicle's | The core's moves first (the owner: stay, and sort in its own round) |
@@ -273,6 +275,20 @@ namespaces and names kept, with two test files, three Def files, three text file
   `draw_power_places.py` and the power cable half of `draw_sea_cables.py` write to Signals and Society.
 - **Left as they were**: art requests of earlier nights that name the old picture paths as style references, as records of
   their day.
+
+## Operations and Computing, read before moving
+
+**Read on 28 Dec 2026, before `fh-s3.4` and `fh-s3.5`; nothing was moved.** The homes table gave both to Signals and Society
+because no other mod's files name them. Reading the code showed more [observed], so each has a card and waits.
+
+| Folder | What the table said | What the code shows | The card, and the agent's lean |
+| --- | --- | --- | --- |
+| `Operations` (7 files, 1,423 lines) | Only Signals and Society uses it; the core's `WorldMap` names three of its types | Its game component, `GameComponent_PhobosOperations`, saves **the towns' motor pools** as well as plans and accounts, and `MotorPools.Of` serves the vehicle part's road parties and raider aircraft from it. The core's raid code calls it in six files (`RaidHomes`, `RaidColumns`, `RaidHolds`, `ColonyHarms`, `RaidHomePatches`, `MotorPools`), and it calls back into `RaidHomes`, `TownLosses` and `MotorPools`. With the Framework alone, factions plan their raids and a raid letter says why they came | `fh-operations-home`: **with the world part, `fh-s6`** [A]. The other way is an interface of about twelve calls, the store cut in two and a save conversion |
+| `Computing` (15 files, 3,216 lines) | Only Signals and Society uses it; the core's `Plants` names two of its types | **The owner asked for it as a kit for other modders** (10 Dec 2026: "a unified computers and servers kit/framework that other modders can benefit from too"; `computers-kit.md`, CK36), held apart from the radio by `tests/test_computing_kit_apart.py`. Card `fh-kits` kept the satellite kit and Correspondence in the Framework for that reason, and did not name this kit. The core's `Mail` fills its `IDataFile`, and a setting is of its `StoreFull` | `fh-computers-kit`: **stay, as the satellite kit does** [A]; a part of its own is the better end, after the world part |
+
+- **Why the tool missed it**: `framework-homes.py` counts the mods whose files name a folder. A use that reaches a folder through
+  another core file (the vehicle part through `MotorPools`) is not counted, and a promise to other authors is in no file it reads.
+  **Read a folder's saved components and its design record before trusting "one mod alone uses it".**
 
 ## The owner's choices
 

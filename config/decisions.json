@@ -51,6 +51,57 @@
    "slices": [
     "fh-s3.3"
    ]
+  },
+  {
+   "id": "fh-operations-home",
+   "question": "Slice fh-s3.4 was to move Operations (factions' plans of attack and the raids' accounts) out of D'thorga Framework into Signals and Society. Reading it first showed it is not Signals and Society's alone: its saved store also keeps the towns' motor pools, which road parties and raider aircraft of the vehicle part use, and the Framework's own raid code calls it in six files. Where should it go?",
+   "options": [
+    {
+     "id": "world-part",
+     "label": "With the world part (fh-s6)",
+     "detail": "It stays where it is for now and moves with the rest of the world code (territory, raid homes, town losses) into the part of the Framework that loads only with Vehicle Framework, Signals and Society or D'thorga Industry. Nothing is turned round, no save needs converting, and every mod that uses it still finds it."
+    },
+    {
+     "id": "signals-now",
+     "label": "Into Signals and Society now, as first planned",
+     "detail": "Plans, reasons and accounts move. The Framework's raid code reaches them through a new interface of about twelve calls, and the motor pools get a store of their own in the Framework, with a save conversion. Without Signals and Society, factions no longer plan their raids and a raid letter no longer says why they came."
+    }
+   ],
+   "lean": "world-part",
+   "why": "It is shared by the vehicle part and Signals and Society through the Framework's raid code, which is what the world part is for. Moving it twice, or cutting its store in two, buys nothing.",
+   "from": "docs/development/framework-homes.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "fh-s3.4"
+   ]
+  },
+  {
+   "id": "fh-computers-kit",
+   "question": "Slice fh-s3.5 was to move the computers kit (stores, jobs, the data cable) out of D'thorga Framework into Signals and Society. On 10 Dec 2026 you asked for it as a kit other modders can benefit from too, kept in the Framework and usable without the radio. Your answer to card fh-kits kept the satellite kit and Correspondence in the Framework for that same reason; the card did not name the computers kit. Should the computers kit stay too?",
+   "options": [
+    {
+     "id": "stay",
+     "label": "Stay in the Framework, as the satellite kit does",
+     "detail": "Another author can build computers on the Framework alone, as you asked on 10 Dec. Nothing moves. Its two map components and one game component stay among what every player loads; the list of what the Framework costs when unused (fwc) is where that is made cheap."
+    },
+    {
+     "id": "move",
+     "label": "Move to Signals and Society anyway",
+     "detail": "The Framework's core loses about 3,200 lines and three components every player pays for. Another author who wants computers then needs Signals and Society. Mail keeps a small seam in the Framework so letters still reach a store."
+    },
+    {
+     "id": "own-part",
+     "label": "A part of the Framework, loaded with its users",
+     "detail": "As the world part and process plants: its own code file in the Framework's download, loaded only while Signals and Society or another mod that names it is active. Another author still needs only the Framework, and players without computers load none of it. More work than either: a new part."
+    }
+   ],
+   "lean": "stay",
+   "why": "It matches your own wish of 10 Dec and your answer on the other two kits. The part is the better end, and can follow the world part once that pattern is built.",
+   "from": "docs/development/framework-homes.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "fh-s3.5"
+   ]
   }
  ]
 }
