@@ -28,13 +28,16 @@ public sealed class TreatyFigures
     public float raid = -10f;
     /// <summary>An attack on the colony's people away from home.</summary>
     public float attack = -8f;
-    /// <summary>The share of a broken treaty's or a missile strike's weight every other faction the colony has met books when it hears of it.</summary>
+    /// <summary>The share of a broken treaty's, a missile strike's or a held boat's weight every other faction the colony has met books when it hears of it.</summary>
     public float heardShare = 0.2f;
     /// <summary>A missile strike on them that they lay to the colony (Radio 0.587.0; the owner's card wm-strike-price), and a nuclear one.</summary>
     public float struck = -15f;
     public float struckNuclear = -40f;
     /// <summary>The first nuclear strike of the game, once, with everyone who hears of it.</summary>
     public float firstNuclear = -20f;
+    /// <summary>A boat of the colony's found under in their own water (Radio 0.589.0; WM23), and one they held for it. Others hear of the second alone.</summary>
+    public float caughtInWater = -3f;
+    public float heldInWater = -10f;
 
     // Fading (DS6, card S4).
     /// <summary>Years for an entry to fade to half its weight.</summary>

@@ -43,6 +43,7 @@
   <PhobosTubes_Check_Keys>Keys</PhobosTubes_Check_Keys>
   <PhobosTubes_Check_Steady>Steady</PhobosTubes_Check_Steady>
   <PhobosTubes_Check_Ice>Ice</PhobosTubes_Check_Ice>
+  <PhobosTubes_Check_Port>In port</PhobosTubes_Check_Port>
   <!-- Framework 0.852.0: a boat's other lights on her page in launch control. They warn, and stop nothing by themselves. -->
   <PhobosTubes_Lamp_Fix>Her position</PhobosTubes_Lamp_Fix>
   <PhobosTubes_FixNotModelled>How sure she is of her own position is not worked out yet, so it does not stop a launch or change where a missile lands.</PhobosTubes_FixNotModelled>

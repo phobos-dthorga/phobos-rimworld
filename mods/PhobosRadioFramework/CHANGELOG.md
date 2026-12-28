@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.589.0] - 2026-12-29 - Draft
+
+A boat under in another side's water, for trust and for the news (docs/development/strategic-submarine-world.md): slice sub-wm-s4, rows WM23 to WM25, on the owner's go of 16 Dec 2026. Needs D'thorga
+Framework 0.974.0, in one commit with it. The trust figures are agent-authored ones the owner has not revised. No setting is added, removed or given a new default here.
+
+### Added
+
+- **A boat of yours found under a faction's water costs 3 trust with it, and 10 if they had to hold her.** Every other faction you have met hears of one that was held, and trusts you 2 less. An apology by radio halves it.
+- **The radio log and your colony's paper tell of a boat held, and of one given back.**
+
+### Save compatibility
+
+- Safe to update mid-game. Going back to an older version afterwards loses those entries of the trust ledger, and a paper that told of a held boat shows that story without its words.
+
 ## [0.588.0] - 2026-12-29 - Draft
 
 Letters that come to something long after (docs/development/research-letters-and-payback.md, slice rw-s4, rows RW39 to RW41, RW43, RW48 and RW50), on the owner's go of 29 Dec 2026. Agent-authored, for the

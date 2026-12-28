@@ -3,7 +3,8 @@
 **Status (29 Dec 2026):** **what each faction knows of her is built, and her window lists what the colony can tell of it** (WM1 to WM7: D'thorga
 Framework 0.970.0, Signals and Society 0.581.0, Submarines 0.37.0; [as built](#as-built-what-each-faction-knows-wm1-to-wm7-29-dec-2026)), **and at sea, unfound, she holds
 others back from wars of ours** (WM8 to WM14: Signals and Society 0.584.0, Submarines 0.38.0; [as built](#as-built-deterrence-wm8-to-wm14-29-dec-2026)), **and a strike is laid
-to her by those who can tell** (WM32 to WM38: Framework 0.973.0, Signals and Society 0.587.0, Submarines 0.39.0; [as built](#as-built-after-a-strike-wm32-to-wm38-29-dec-2026)). The rest is design. It is Part I (SB52 to SB57) of [the strategic
+to her by those who can tell** (WM32 to WM38: Framework 0.973.0, Signals and Society 0.587.0, Submarines 0.39.0; [as built](#as-built-after-a-strike-wm32-to-wm38-29-dec-2026)), **and dived in
+another's water she is challenged, and may be held** (WM21 to WM25: Framework 0.974.0, Signals and Society 0.589.0, Submarines 0.40.0; [as built](#as-built-their-water-wm21-to-wm25-29-dec-2026)). The rest is design. It is Part I (SB52 to SB57) of [the strategic
 submarine](strategic-submarine.md#part-i-what-the-world-makes-of-her-sb52-to-sb57), which the owner opened for building toward
 feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"). Rows
 WM1 to WM38. **The owner answered its eight cards on 18 Dec 2026** ([the cards](#the-cards)): six as the agent leaned, and two not: **deterrence
@@ -232,6 +233,35 @@ Framework 0.973.0, Signals and Society 0.587.0 and Submarines 0.39.0 (slice sub-
 
 **In play:** test rows 3354 to 3357.
 
+## As built: their water (WM21 to WM25, 29 Dec 2026)
+
+Framework 0.974.0, Signals and Society 0.589.0 and Submarines 0.40.0 (slice sub-wm-s4). **Every figure is authored [A]** unless a line says otherwise.
+
+- **Where each part lives.** The rule (`ForeignWaterRule`), whose water a tile is (`ForeignWaters`) and the coast's ears (`ShoreWatch`) are the Framework's world part's, for any side's boat.
+  What becomes of a boat that is caught (`WaterCases`) is the vehicle part's, which knows how she is. Trust, the radio log and the paper are Signals and Society's.
+- **WM21: any boat that dives**, not only the missile boat. A passage treaty, an alliance or being a client state's overlord opens the water to her.
+- **WM22: the watch.** The town whose water it is must stand on the coast itself; a town inland that only holds the shore keeps none. Its array lies half a tile nearer than the town. **A fault was
+  found on the way**: a vessel's own noise was counted into the noise that hides her, so with a gain below the threshold (10 against 14 here) nobody could ever be heard; it no longer is, for
+  any listener. By the sums, every hull of ours is 130 dB at her best speed, so a town hears a fast boat in a fairly calm sea and never a slow one.
+  - A boat on the surface near a town is seen from the shore, and those who see her learn of her in silence.
+  - Any listener of theirs counts, a boat of theirs too. Coasters are heard as before and never challenged.
+- **WM23: the stages**, by the hour, a little after the finding sums. One case for each convoy and side.
+  - **Seen out** as soon as she has left, or when the 12 hours are up and she lies on the surface able to go. **Still under** when they are up: the same trust, and a new challenge when they hear
+    her again.
+  - **Held** only when she lies on the surface, can neither sail nor dive, and nobody claimed distress; or when the player chose to wait for them. She is moved to the nearest coastal
+    town of theirs at once: the days she is held stand for the tow.
+  - **She stays the convoy she is** [A], on the town's tile, so her people, cargo and the save need nothing new. No order moves her, her buttons are greyed with the reason, and the storyteller
+    does not pick her. The hosts keep her people fed.
+  - **They learn** her tubes and the loads in them and in her hold. That grows old once she has been home, where her loads may be changed; that they know of her does not.
+  - The town falls or changes hands: she is free. **War breaks out: her people slip her out by night** [A] (card `wm-held-war`).
+- **WM24: distress** is believed by what her plant shows: a reserve too low to dive on, water or holes, fire, or no way to move. She must be on the surface. It costs nothing at all.
+- **WM25: the wrong** is kept a year with the town's name; a plan of attack or a raid's letter may name it.
+- **An enemy** challenges nobody: it lets her know that she was heard, and does no more until boats of theirs sail.
+
+**Limits:** only the colony's boats are challenged, since no other side's dives in anyone's water yet; the news is the colony's own log and paper, not the other factions' (generation 2).
+
+**In play:** test rows 3358 to 3362.
+
 ## Settings with their risk
 
 Grades are the agent's proposals until the owner confirms them (the shared rule: a behaviour that puts the player's things or people
@@ -246,7 +276,7 @@ at risk has its own setting, on unless the risk is high).
 | Ports that refuse (WM30) | A visit; nothing taken | None | None |
 | Whom a strike is laid to (WM34) | Nothing of the player's beyond what striking already costs | None | None |
 
-**One new setting, when WM23 is built** (the owner kept holding, card `wm-held`): **Boats can be held in others' water** (Moderate, on), in D'thorga Framework's settings
+**One new setting** (Framework 0.974.0; the owner kept holding, card `wm-held`): **Boats can be held in others' water** (Moderate, on), in D'thorga Framework's settings
 under Territory, beside **Crossing others' land is slower**. The owner is told of it in the reply that delivers it.
 
 ## Cost to run
@@ -340,12 +370,10 @@ tried in play, as slice 6's were, and are not cards.
 
 ## Limits and unknowns
 
-- **WM15 to WM31 are not built, and nothing here is measured in the running game.**
+- **WM15 to WM20 and WM26 to WM31 are not built, and nothing here is measured in the running game.**
 - **The recon camera pictures her as it pictures a great work being built** (more than a quarter of her under no roof, no thick smoke over her middle, and not under water): built with WM2.
 - **The game's meme closest to a movement against such arms** is named from memory of the game's Ideology content (nature primacy), and
   is read with `query-defs.py` before WM30 is built [I].
-- **How a held boat waits at a port** as a world object, with her people aboard, rests on rooms that close and her ledger; whether
-  Vehicle Framework lets a caravan be held still for days with no order is not read [I].
 - **A town's radio news reaching other factions** is generation 2 (FA27), so port calls and incidents are known only to the faction
   involved until then.
 - **The parallels are our reading**; the sources below say which pages were opened and which were only seen in search results.

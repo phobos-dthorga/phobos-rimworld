@@ -68,6 +68,13 @@
   <PhobosRadioDiplomacy_DeedHeardStrike>heard your missile struck another</PhobosRadioDiplomacy_DeedHeardStrike>
   <PhobosRadioDiplomacy_DeedHeardNuclear>heard your nuclear missile struck another</PhobosRadioDiplomacy_DeedHeardNuclear>
   <PhobosRadioDiplomacy_DeedFirstNuclear>you were the first to use a nuclear missile</PhobosRadioDiplomacy_DeedFirstNuclear>
+  <PhobosRadioDiplomacy_DeedCaughtInWater>your boat was found under their water</PhobosRadioDiplomacy_DeedCaughtInWater>
+  <PhobosRadioDiplomacy_DeedHeldInWater>your boat was found under their water, and they held her</PhobosRadioDiplomacy_DeedHeldInWater>
+  <PhobosRadioDiplomacy_DeedHeardHeld>heard another had to hold a boat of yours</PhobosRadioDiplomacy_DeedHeardHeld>
+  <PhobosRadioWater_LogHeld>A boat of the colony was held off {PLACE}: {BOAT} lies at {PORT}, for about {DAYS} days, by order of {FACTION}.</PhobosRadioWater_LogHeld>
+  <PhobosRadioWater_LogReturned>{FACTION} gave {BOAT} back at {PORT}.</PhobosRadioWater_LogReturned>
+  <PhobosRadioWater_PaperHeld>Our {BOAT} was held off {PLACE}. {FACTION} say she was found under their water, and keep her at {PORT} for about {DAYS} days.</PhobosRadioWater_PaperHeld>
+  <PhobosRadioWater_PaperReturned>{FACTION} gave our {BOAT} back at {PORT}, with everyone aboard, after {DAYS} days.</PhobosRadioWater_PaperReturned>
   <PhobosRadioDiplomacy_TermYears>{YEARS} year(s)</PhobosRadioDiplomacy_TermYears>
   <PhobosRadioDiplomacy_TermUntilEnded>until ended</PhobosRadioDiplomacy_TermUntilEnded>
   <PhobosRadioDiplomacy_WayDesk>by radio desk</PhobosRadioDiplomacy_WayDesk>

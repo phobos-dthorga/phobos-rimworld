@@ -100,4 +100,29 @@
     <tellsOf>true</tellsOf>
     <tellsWhere>true</tellsWhere>
   </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+
+  <!-- WM22 and WM3 (Framework 0.974.0): a coast's watch heard her under in its own water, and told her so. How long that is of use is the foreign-water rules' knownHours
+       (ForeignWater.xml), given with each catch, so it lives in one place. -->
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosFramework_WayCaughtInWater</defName>
+    <label>caught in its own water</label>
+    <description>A coast of theirs heard the boat under in their own water, and let her know it.</description>
+    <newer>Replace</newer>
+    <forgetWhenEnded>true</forgetWhenEnded>
+    <colonyTold>true</colonyTold>
+    <tellsOf>true</tellsOf>
+    <tellsWhere>true</tellsWhere>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+
+  <!-- WM23 (Framework 0.974.0): they held her at a port of theirs, looked her over, and know her tubes and what is in them. -->
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosFramework_WayHeldHer</defName>
+    <label>looked over in its port</label>
+    <description>They held the boat at a port of theirs, and went through her from end to end.</description>
+    <newer>Replace</newer>
+    <forgetWhenEnded>true</forgetWhenEnded>
+    <colonyTold>true</colonyTold>
+    <tellsOf>true</tellsOf>
+    <tellsWhere>true</tellsWhere>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
 </Defs>

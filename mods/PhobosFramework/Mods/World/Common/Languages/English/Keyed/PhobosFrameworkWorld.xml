@@ -8,6 +8,7 @@
   <PhobosAttackReason_Struck>{PLACE}, which your missile struck</PhobosAttackReason_Struck>
   <PhobosAttackReason_StruckNuclear>{PLACE}, which your nuclear missile burned</PhobosAttackReason_StruckNuclear>
   <PhobosAttackReason_WrongParty>the traders your people fell on</PhobosAttackReason_WrongParty>
+  <PhobosAttackReason_WrongBoat>the boat they found off {PLACE}</PhobosAttackReason_WrongBoat>
   <PhobosAttackReason_WrongShip>the ship your people boarded</PhobosAttackReason_WrongShip>
   <PhobosAttackReason_WrongShotDown>their people your guns shot from the sky</PhobosAttackReason_WrongShotDown>
   <PhobosAttackReason_Land>{PLACE}, on their land</PhobosAttackReason_Land>

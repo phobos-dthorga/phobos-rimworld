@@ -4,6 +4,35 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.974.0] - 2026-12-29 - Draft
+
+A boat under in another side's water (docs/development/strategic-submarine-world.md): slice sub-wm-s4, rows WM21 to WM25, on the owner's go of 16 Dec 2026 and their cards of 18 Dec 2026. The trust is
+D'thorga Signals and Society 0.589.0's, in one commit. The figures and texts are agent-authored, with nineteen more rule tests. One setting is added: Boats can be held in others' water, in this mod's settings
+under Territory, on by default.
+
+### Added
+
+- **A boat of yours that dives in another faction's coastal water can be caught.** Coastal towns from industry up listen to their own water. They challenge her by letter, and she has 12 hours to leave or come up. A passage treaty or an alliance lets her pass.
+- **You can answer them**: apologise by radio, or say that she is in distress, if it shows that she is.
+- **They may hold her at a port** for about ten days, if she can neither sail nor dive when the time is up. Everyone aboard is safe, and she comes back whole. They look her over, and 500 silver brings her back 2 days sooner.
+- **A setting for that**: **Boats can be held in others' water**, under **Territory**, on by default.
+- **Your own coastal homes listen to your water**, and tell you when they hear a vessel in it.
+
+### Fixed
+
+- **A vessel's own noise no longer hides her from those who listen for her.** It was counted into the noise of the sea around the listener, so the louder she was, the better she hid, and a weak listener heard nobody at all.
+
+### For modders
+
+- ForeignWaters.ClosedTo says in whose water a boat of any side would be in breach, and ForeignWaters.Settled tells how each case ended. The figures are in the Def PhobosFramework_ForeignWater.
+- What a side learned of a boat's missiles holds until she has been home. A hull with launch points may say when it last was: IPhobosLaunchHull.LastAtHome.
+- KnownArms.LoadsOf says what strike loads are aboard a thing that launches missiles.
+- Three entries in the debug menu, under Others' water: challenge the selected convoy, hold it, and end every boat's waiting time now.
+
+### Save compatibility
+
+- Safe to update mid-game. If you go back to an older version while a boat is held, she stays where she lies and can sail at once.
+
 ## [0.973.0] - 2026-12-29 - Draft
 
 What follows a missile strike (docs/development/strategic-submarine-world.md): slice sub-wm-s3, rows WM32 to WM38, on the owner's go of 16 Dec 2026 and their card of 18 Dec 2026 on whom a strike is laid

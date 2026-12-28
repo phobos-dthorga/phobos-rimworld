@@ -138,7 +138,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFramework` | 50 | 2 | 1 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
 | `PhobosFramework.Plants` | 1 | 0 | 0 | 0 |
-| `PhobosFramework.Vehicles` | 152 | 24 | 1 | 0 |
+| `PhobosFramework.Vehicles` | 153 | 24 | 1 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Rimefeller` | 1 | 0 | 0 | 0 |
@@ -165,7 +165,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 5 | 0 | 0 | 0 |
 
-347 patched methods named in attributes, 57 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+348 patched methods named in attributes, 57 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -283,7 +283,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework.Vehicles</code>: 152 patched methods, 24 by name</summary>
+<details><summary><code>PhobosFramework.Vehicles</code>: 153 patched methods, 24 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework.Vehicles/`) |
 | --- | --- | --- |
@@ -382,12 +382,13 @@ Every HarmonyPatch attribute was read.
 | `Toils_LayDown.ApplyBedThoughts` | postfix | `Camp/CampJobs.cs` |
 | `TransferableVehicleWidget.CanCaravan` | postfix | `Hitch/CaravanForming.cs` |
 | `TurretShotReport.HitReportFor` | postfix | `Flight/CrossingShots.cs`, `Service/TurretPacePatches.cs` |
+| `VehicleCaravan.GetGizmos` | postfix | `Harbour/WaterChallenge.cs` |
 | `VehicleCaravan.GetInspectString` | postfix | `Camp/WayFindingConvoys.cs` |
 | `VehicleCaravan.Launch` | prefix | `Flight/EnemySkies.cs` |
 | `VehicleCaravan.Notify_MemberDied` | prefix | `Service/HeldRiders.cs`, `Service/LostConvoys.cs` |
 | `VehicleCaravan.RecacheVehicles` | postfix | `Service/HeldRiders.cs` |
 | `VehicleCaravan_PathFollower.SetupMoveIntoNextTile` | postfix | `Camp/WayFindingConvoys.cs`, `Service/SubmersiblePatches.cs` |
-| `VehicleCaravan_PathFollower.StartPath` | prefix, postfix | `Remote/RoadOrders.cs` |
+| `VehicleCaravan_PathFollower.StartPath` | prefix, postfix | `Harbour/WaterChallenge.cs`, `Remote/RoadOrders.cs` |
 | `VehicleCaravanPathingHelper.EstimatedTicksToArrive` | prefix, postfix, finalizer | `Camp/NightDriving.cs` |
 | `VehicleCaravanTicksPerMoveUtility.GetTicksPerMove` | postfix | `Service/Patches.cs` |
 | `VehicleComponent.ApplyEMPDamage` | prefix, postfix, finalizer | `Service/VehicleEmp.cs` |

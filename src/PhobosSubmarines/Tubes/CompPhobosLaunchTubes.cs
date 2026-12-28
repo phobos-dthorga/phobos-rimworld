@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Knowledge;
 using Phobos.Framework.Launch;
 using Phobos.Framework.Rules;
 using RimWorld;
@@ -52,6 +53,8 @@ public partial class CompPhobosLaunchTubes : VehicleComp
     /// <summary>When the chamber's present cycle began, and how many have gone out in it (Framework 0.766.0).</summary>
     int cycleStart = -1;
     int cycleUsed;
+    /// <summary>When she last left a home of her owner's (Submarines 0.40.0): what others learned of her loads before then is out of date.</summary>
+    int lastAtHome = -1;
 
     public CompProperties_PhobosLaunchTubes Props => (CompProperties_PhobosLaunchTubes)props;
 
@@ -101,6 +104,7 @@ public partial class CompPhobosLaunchTubes : VehicleComp
     public string? Refusal(ThingDef? which = null)
     {
         if (Loaded == 0) return "PhobosTubes_Empty".Translate().Resolve();
+        if (WaterCases.HeldWhy(Vehicle) is { } held) return held;
         if ((DepthRefusal() ?? SteadyRefusal() ?? IceRefusal()) is { } deep) return deep;
         if (!From.Valid) return "PhobosLaunchBay_NotHere".Translate().Resolve();
         // Two keys (TB16): her crew is at the panel already, so two able and willing aboard suffice. A satellite needs no keys.
@@ -568,6 +572,12 @@ public partial class CompPhobosLaunchTubes : VehicleComp
         Framework.Knowledge.KnownArms.Gone(parent);
     }
 
+    public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
+    {
+        base.PostDeSpawn(map, mode);
+        if (KnownArms.HomeOf(Vehicle.Faction, map)) lastAtHome = Find.TickManager.TicksGame;
+    }
+
     public override void PostExposeData()
     {
         base.PostExposeData();
@@ -575,6 +585,7 @@ public partial class CompPhobosLaunchTubes : VehicleComp
         Scribe_Collections.Look(ref counts, "PhobosTubesCount", LookMode.Value);
         Scribe_Values.Look(ref cycleStart, "PhobosTubesChamberCycle", -1);
         Scribe_Values.Look(ref cycleUsed, "PhobosTubesChamberUsed");
+        Scribe_Values.Look(ref lastAtHome, "PhobosTubesLastAtHome", -1);
         ExposeOrder();
         ExposePage();
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;

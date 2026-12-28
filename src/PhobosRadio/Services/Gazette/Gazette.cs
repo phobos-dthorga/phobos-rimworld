@@ -243,6 +243,9 @@ public static class Gazette
     /// <summary>Traders talk about what the colony buys for a great work of its own (Radio 0.567.0; YD29): the whole sentence, and the worth of what was bought.</summary>
     internal static void Work(string work, string sentence, double silver) => Note(new GazetteStory(GazetteKind.WorkTalk, Today, work, "", true, 0, silver, 0, sentence));
 
+    /// <summary>Another side held a boat of the colony's, or gave her back (Radio 0.589.0): the whole sentence.</summary>
+    internal static void Boat(string boat, string sentence) => Note(new GazetteStory(GazetteKind.BoatHeld, Today, boat, "", true, 0, 0, 0, sentence));
+
     /// <summary>A town that has gone, from its tile: it has no name to give any more unless the colony had heard it.</summary>
     internal static void Gone(string name, PlanetTile tile, bool heard) =>
         Note(new GazetteStory(GazetteKind.TownFallen, Today, name, "", heard, 0, 0, 0, Way(tile)));

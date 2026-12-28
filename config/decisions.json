@@ -304,6 +304,35 @@
    "slices": [
     "fg-s7.2"
    ]
+  },
+  {
+   "id": "wm-held-war",
+   "question": "If war breaks out with a faction while it holds a boat of yours at its port, what becomes of her?",
+   "context": "A boat found dived in a faction's water, that can neither sail nor dive, is held at a port of theirs for about ten days and then given back. If the two of you come to war in those days, her people slip her lines by night and she is free to sail from there today. A letter says so. Boarding and taking a boat by force has a setting of its own for later, high risk and off.",
+   "options": [
+    {
+     "id": "slips",
+     "label": "She slips out",
+     "detail": "As it is now. She is free at once, in an enemy's port, and they know where she is for a day."
+    },
+    {
+     "id": "kept",
+     "label": "They keep her until peace",
+     "detail": "She stays held, with her people aboard and safe, until the war ends or her port falls. A strong reason to make peace, or to take the port."
+    },
+    {
+     "id": "sent",
+     "label": "They send her out",
+     "detail": "They give her a day's safe conduct out of their water, as neutral ports did with warships. She is free, and nobody hunts her for that day."
+    }
+   ],
+   "lean": "slips",
+   "why": "It never takes the boat from the player for longer than the letter said, and it makes a small story. Keeping her would make the hold a much higher risk than the setting says.",
+   "from": "docs/development/strategic-submarine-world.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "sub-wm-s4"
+   ]
   }
  ]
 }

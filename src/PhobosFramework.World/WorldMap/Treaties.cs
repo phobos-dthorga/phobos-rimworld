@@ -85,6 +85,12 @@ public enum TrustDeed
     HeardNuclear,
     /// <summary>The colony was the first in this world to use one: booked once in a game, with everyone who heard of it.</summary>
     FirstNuclear,
+    /// <summary>A boat of the colony's was found under in their own water, and was seen out of it or would not go (Framework 0.974.0; WM23).</summary>
+    CaughtInWater,
+    /// <summary>The same, and they held her at a port of theirs.</summary>
+    HeldInWater,
+    /// <summary>Another faction heard that someone else held a boat of the colony's.</summary>
+    HeardHeld,
 }
 
 /// <summary>One entry of the trust ledger (DS6): a faction, a side, a deed, its weight when booked and its day. Faded by age when read.</summary>

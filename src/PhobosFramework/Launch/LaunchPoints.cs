@@ -67,6 +67,8 @@ public interface IPhobosLaunchHull
     IEnumerable<IPhobosLaunchPoint> LaunchPoints { get; }
     /// <summary>Whether a camera above could not make it out now whatever stands over it (Framework 0.970.0): a boat that is under. Not unless it says so.</summary>
     bool HiddenFromAbove => false;
+    /// <summary>The last tick it lay at a home of its owner's, where its loads may have been changed (Framework 0.974.0); -1 for never, or where it keeps no count.</summary>
+    int LastAtHome => -1;
 }
 
 /// <summary>A launch point that keeps its own number, given once by <see cref="LaunchPoints"/> and saved by it. Public since Framework 0.958.0, when

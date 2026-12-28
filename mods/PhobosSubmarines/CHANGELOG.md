@@ -4,6 +4,23 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.40.0] - 2026-12-29 - Draft
+
+She may be held in another side's port (docs/development/strategic-submarine-world.md): slice sub-wm-s4, rows WM22 and WM23, on the owner's go of 16 Dec 2026. Needs D'thorga Framework 0.974.0, in one commit
+with it, which has the setting for it. No setting is added, removed or given a new default here.
+
+### Added
+
+- **While another faction holds her at its port, nothing can be launched from her**, and the button says why. They learn how many tubes she has and what is in them, and what they learned of her missiles is out of date once she has been home.
+
+### Fixed
+
+- **How far off she is heard after a launch** no longer counts her own noise as cover.
+
+### Save compatibility
+
+- Safe to update mid-game. Update D'thorga Framework to 0.974.0 at the same time.
+
 ## [0.39.0] - 2026-12-29 - Draft
 
 What follows a missile strike of hers (docs/development/strategic-submarine-world.md): slice sub-wm-s3, rows WM33 and WM38, on the owner's go of 16 Dec 2026. Needs D'thorga Framework 0.973.0, in one

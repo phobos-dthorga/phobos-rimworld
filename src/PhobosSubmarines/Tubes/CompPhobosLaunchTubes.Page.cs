@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Knowledge;
 using Phobos.Framework.Launch;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Sea;
@@ -57,7 +58,7 @@ public partial class CompPhobosLaunchTubes : IPhobosLaunchBoat
             int known = boat.LoudUntil + FrameworkSeaDefOf.PhobosFramework_WayHeardAtSea.LastingTicks;
             if (Find.TickManager.TicksGame >= known) return null;
             PlanetTile tile = From;
-            return new BoatExposure(boat.LoudUntil - CompPhobosSubmersible.LoudTicks, boat.LoudUntil, known, tile.Valid ? SeaFinding.TypicallyHeardWithin(tile, boat.LoudLevel) / 1000.0 : 0);
+            return new BoatExposure(boat.LoudUntil - CompPhobosSubmersible.LoudTicks, boat.LoudUntil, known, tile.Valid ? SeaFinding.TypicallyHeardWithin(tile, boat.LoudLevel, Known.Of(Vehicle)) / 1000.0 : 0);
         }
     }
 
@@ -65,6 +66,7 @@ public partial class CompPhobosLaunchTubes : IPhobosLaunchBoat
     {
         var lamps = new List<BoatLamp>();
         CompPhobosSubmersible? boat = Submersibles.CompOf(Vehicle);
+        if (WaterCases.HeldWhy(Vehicle) is { } held) Stops("Port", held, "PhobosTubes_Check_Port".Translate().Resolve());
         if (boat != null)
         {
             Stops("Depth", DepthRefusal(), "PhobosTubes_Check_Depth".Translate().Resolve());

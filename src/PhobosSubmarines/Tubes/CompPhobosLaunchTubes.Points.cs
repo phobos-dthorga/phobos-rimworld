@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Knowledge;
 using Phobos.Framework.Launch;
 using RimWorld.Planet;
 using UnityEngine;
@@ -18,6 +19,8 @@ public partial class CompPhobosLaunchTubes
     PlanetTile IPhobosLaunchHull.LaunchTile => From;
 
     bool IPhobosLaunchHull.HiddenFromAbove => Submersibles.IsHidden(Vehicle);
+
+    int IPhobosLaunchHull.LastAtHome => KnownArms.LiesAtHome(Vehicle) ? Find.TickManager.TicksGame : lastAtHome;
 
     IEnumerable<IPhobosLaunchPoint> IPhobosLaunchHull.LaunchPoints
     {
@@ -73,6 +76,8 @@ public partial class CompPhobosLaunchTubes
         {
             ThingDef? held = Held;
             yield return new LaunchCheck("NotLoaded", held != null ? null : "PhobosTubes_Empty".Translate().Resolve(), "PhobosSpace_Check_NotLoaded".Translate().Resolve());
+            // Only named while it holds her: a lamp for it would say nothing on every other day.
+            if (WaterCases.HeldWhy(boat.Vehicle) is { } heldAt) yield return new LaunchCheck("Port", heldAt, "PhobosTubes_Check_Port".Translate().Resolve());
             yield return new LaunchCheck("Depth", boat.DepthRefusal(), "PhobosTubes_Check_Depth".Translate().Resolve());
             yield return new LaunchCheck("Steady", boat.SteadyRefusal(), "PhobosTubes_Check_Steady".Translate().Resolve());
             yield return new LaunchCheck("Ice", boat.IceRefusal(), "PhobosTubes_Check_Ice".Translate().Resolve());

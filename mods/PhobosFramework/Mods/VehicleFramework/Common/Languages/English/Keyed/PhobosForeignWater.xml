@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A boat caught under in another side's water: the challenge, what her people can say, held at a port and given back (Framework 0.974.0;
+     docs/development/strategic-submarine-world.md, WM21 to WM25). Every line is agent-authored, for the owner to revise. -->
+<LanguageData>
+  <PhobosWater_ChallengeLabel>{VEHICLE} heard off {PLACE}</PhobosWater_ChallengeLabel>
+  <PhobosWater_ChallengeRadio>{FACTION} heard {VEHICLE} moving under water in the sea that belongs to {PLACE}, and called her by radio. A boat may pass through their water on the surface with her flag shown. Under it, she is taken for a spy.</PhobosWater_ChallengeRadio>
+  <PhobosWater_ChallengePing>{FACTION} heard {VEHICLE} moving under water in the sea that belongs to {PLACE}, and sent a ping ringing through her hull. A boat may pass through their water on the surface with her flag shown. Under it, she is taken for a spy.</PhobosWater_ChallengePing>
+  <PhobosWater_ChallengeHours>{VEHICLE} has {HOURS} hours to leave their water or come up. {FACTION} will trust the colony less for it, and will remember it for a year.</PhobosWater_ChallengeHours>
+  <PhobosWater_ChallengeHeld>If she lies on the surface when the hours are up and can neither sail nor dive, {FACTION} will take her in to a port, look her over and hold her for about {DAYS} days.</PhobosWater_ChallengeHeld>
+  <PhobosWater_ChallengeSay>Sailing out needs no answer.</PhobosWater_ChallengeSay>
+  <PhobosWater_AnswerApologise>Apologise by radio (half the trust lost)</PhobosWater_AnswerApologise>
+  <PhobosWater_AnswerDistress>Say that she is in distress (no trust lost)</PhobosWater_AnswerDistress>
+  <PhobosWater_AnswerWait>Come up and wait for {FACTION} to take her in</PhobosWater_AnswerWait>
+  <PhobosWater_AlreadyApologised>{FACTION} has had the colony's apology</PhobosWater_AlreadyApologised>
+  <PhobosWater_NoRadio>{VEHICLE} is too deep to use her radio, and the colony has no powered comms console</PhobosWater_NoRadio>
+  <PhobosWater_DistressUnder>{VEHICLE} is under water: a boat in distress comes up</PhobosWater_DistressUnder>
+  <PhobosWater_NoDistress>{VEHICLE} can sail and dive, takes no water and is not on fire</PhobosWater_NoDistress>
+  <PhobosWater_ToldApology>{FACTION} heard the colony's apology for {VEHICLE}.</PhobosWater_ToldApology>
+  <PhobosWater_ToldDistress>{FACTION} saw that {VEHICLE} is in distress. She may lie where she is, and nothing is held against the colony.</PhobosWater_ToldDistress>
+  <PhobosWater_ToldWaits>{VEHICLE} waits on the surface for {FACTION}.</PhobosWater_ToldWaits>
+  <PhobosWater_ToldGranted>{FACTION} now lets the colony's boats pass. The matter of {VEHICLE} is closed.</PhobosWater_ToldGranted>
+  <PhobosWater_ToldSeenOut>{VEHICLE} is out of {FACTION}'s water. They trust the colony less for having found her there.</PhobosWater_ToldSeenOut>
+  <PhobosWater_ToldFlagShown>{VEHICLE} came up with her flag shown, and {FACTION} lets her pass. They trust the colony less for having found her under water.</PhobosWater_ToldFlagShown>
+  <PhobosWater_ToldStillThere>{HOURS} hours are up, and {VEHICLE} is still under {FACTION}'s water. They trust the colony less for it, and they go on listening.</PhobosWater_ToldStillThere>
+  <PhobosWater_EnemyLabel>{VEHICLE} found off {PLACE}</PhobosWater_EnemyLabel>
+  <PhobosWater_EnemyText>{FACTION} heard {VEHICLE} moving under water in the sea that belongs to {PLACE}, and sent a ping ringing through her hull. They are the colony's enemies: they ask nothing and offer nothing.\n\nFor about {HOURS} hours they know where she was.</PhobosWater_EnemyText>
+  <!-- The three that end in NoTubes are for a boat that carries no missiles. -->
+  <PhobosWater_EnemyTextNoTubes>{FACTION} heard {VEHICLE} moving under water in the sea that belongs to {PLACE}, and sent a ping ringing through her hull. They are the colony's enemies: they ask nothing and offer nothing.</PhobosWater_EnemyTextNoTubes>
+  <PhobosWater_HeldTextNoTubes>{FACTION} took {VEHICLE} in to {PORT}, with everyone aboard. They went through her from end to end.\n\nThey will give her back in {TIME}. Her people are fed and well treated until then, but she takes no orders.\n\nSelect her to pay for her: each {SILVER} silver brings her back {DAYS} days sooner.</PhobosWater_HeldTextNoTubes>
+  <PhobosWater_ReturnedTextNoTubes>{FACTION} gave {VEHICLE} back at {PORT}, with everyone and everything aboard. She can sail.</PhobosWater_ReturnedTextNoTubes>
+  <PhobosWater_HeldLabel>{VEHICLE} held at {PORT}</PhobosWater_HeldLabel>
+  <PhobosWater_HeldText>{FACTION} took {VEHICLE} in to {PORT}, with everyone aboard. They went through her from end to end, and now know how many missile tubes she has and what is in them.\n\nThey will give her back in {TIME}. Her people are fed and well treated until then, but she takes no orders.\n\nSelect her to pay for her: each {SILVER} silver brings her back {DAYS} days sooner.</PhobosWater_HeldText>
+  <PhobosWater_ReturnedLabel>{VEHICLE} given back</PhobosWater_ReturnedLabel>
+  <PhobosWater_ReturnedText>{FACTION} gave {VEHICLE} back at {PORT}, with everyone and everything aboard. She can sail.\n\nFor about {HOURS} more hours they know where she is.</PhobosWater_ReturnedText>
+  <PhobosWater_FreedLabel>{VEHICLE} is free</PhobosWater_FreedLabel>
+  <PhobosWater_FreedGone>{FACTION} no longer holds {PORT}, and nobody there keeps {VEHICLE} any more. She can sail.</PhobosWater_FreedGone>
+  <PhobosWater_FreedWar>It has come to war with {FACTION}. In the dark, before anyone came for them, the people of {VEHICLE} slipped her lines and took her out of {PORT}. She can sail.</PhobosWater_FreedWar>
+  <PhobosWater_Held>{VEHICLE} is held at {PORT} by {FACTION}, who will give her back in {TIME}</PhobosWater_Held>
+  <PhobosWater_HoursLeft>{VEHICLE} was found under {FACTION}'s water: {TIME} left to sail out or come up</PhobosWater_HoursLeft>
+  <PhobosWater_Pay>Pay {SILVER} silver</PhobosWater_Pay>
+  <PhobosWater_PayDesc>Pay {FACTION} {SILVER} silver to have {VEHICLE} back {DAYS} days sooner.\n\nIt is taken from what the convoy carries, or from a home's silver that lies near a powered trade beacon.</PhobosWater_PayDesc>
+  <PhobosWater_NoSilver>Neither the convoy nor a trade beacon at home has {SILVER} silver</PhobosWater_NoSilver>
+  <PhobosWater_ToldPaid>{FACTION} took the silver. {VEHICLE} will be given back in {TIME}.</PhobosWater_ToldPaid>
+</LanguageData>

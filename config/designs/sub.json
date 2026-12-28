@@ -1156,7 +1156,7 @@
     {
       "id": "sub-wm-s4",
       "name": "Their water: caught in someone's water, with its one setting",
-      "touches": ["src/PhobosFramework.World/WorldMap/Territory.cs", "src/PhobosSubmarines/World/"],
+      "touches": ["src/PhobosFramework.World/WorldMap/ForeignWaters.cs", "src/PhobosFramework.World/Sea/ShoreWatch.cs", "src/PhobosFramework.Vehicles/Harbour/WaterCases.cs", "src/PhobosRadio/Services/Diplomacy/ForeignBoats.cs"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -1168,6 +1168,20 @@
       "rows": [
         "SB55",
         "WM21-WM25"
+      ],
+      "built": [
+        {
+          "mod": "D'thorga Framework",
+          "version": "0.974.0"
+        },
+        {
+          "mod": "D'thorga Signals and Society",
+          "version": "0.589.0"
+        },
+        {
+          "mod": "D'thorga Submarines",
+          "version": "0.40.0"
+        }
       ]
     },
     {

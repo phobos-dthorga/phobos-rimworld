@@ -48,7 +48,7 @@ public class AttackReasonWorker_TownTaken : AttackReasonWorker
 
 /// <summary>
 /// A wrong the colony did them (Framework 0.701.0; FA12, FA15; the owner's card "A ledger of their own"): a party of theirs attacked on the road, a
-/// ship of theirs boarded, their people shot down on their way in, from the wars' ledger of the colony's own wrongs, kept a year.
+/// ship of theirs boarded, their people shot down on their way in, a boat caught in their water, from the wars' ledger of the colony's own wrongs, kept a year.
 /// </summary>
 public class AttackReasonWorker_Wrong : AttackReasonWorker
 {
@@ -63,6 +63,7 @@ public class AttackReasonWorker_Wrong : AttackReasonWorker
                 PhobosColonyWrongKind.PartyAttacked => "PhobosAttackReason_WrongParty".Translate(),
                 PhobosColonyWrongKind.ShipBoarded => "PhobosAttackReason_WrongShip".Translate(),
                 PhobosColonyWrongKind.TownAttacked => "PhobosAttackReason_WrongTown".Translate(),
+                PhobosColonyWrongKind.BoatInWater => "PhobosAttackReason_WrongBoat".Translate(wrong.about.Named("PLACE")),
                 _ => "PhobosAttackReason_WrongShotDown".Translate(),
             }).Resolve();
             into.Add(new AttackMatter(wrong.tick, wrong.tile, words));

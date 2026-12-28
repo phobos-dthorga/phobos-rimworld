@@ -72,5 +72,11 @@ public static class KnowledgeDefOf
     /// <summary>Another's radar or listener saw or heard a missile leave (Framework 0.973.0).</summary>
     public static PhobosWayOfLearningDef PhobosFramework_WayLaunchSeen = null!;
 
+    /// <summary>A coast's watch caught a boat under in its own water, and called her or pinged her (<see cref="Sea.ShoreWatch"/>, Framework 0.974.0).</summary>
+    public static PhobosWayOfLearningDef PhobosFramework_WayCaughtInWater = null!;
+
+    /// <summary>They held a boat at a port of theirs and looked her over (Framework 0.974.0).</summary>
+    public static PhobosWayOfLearningDef PhobosFramework_WayHeldHer = null!;
+
     static KnowledgeDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(KnowledgeDefOf));
 }

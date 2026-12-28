@@ -111,13 +111,14 @@ public static class SubmersibleNoLandingBelow
     }
 }
 
-/// <summary>A caravan that is wholly under is no target for ambushes, demands or meetings: the storyteller picks targets by these tags. A postfix; it only ever takes tags away.</summary>
+/// <summary>A caravan that is wholly under is no target for ambushes, demands or meetings, nor is one held at a port (Framework 0.974.0, <see cref="WaterCases"/>): the storyteller
+/// picks targets by these tags. A postfix; it only ever takes tags away.</summary>
 [HarmonyPatch(typeof(WorldObject), nameof(WorldObject.IncidentTargetTags))]
 public static class SubmersibleCaravanNotATarget
 {
     public static void Postfix(WorldObject __instance, ref IEnumerable<IncidentTargetTagDef> __result)
     {
-        if (__instance is VehicleCaravan caravan && Submersibles.CaravanHidden(caravan)) __result = Enumerable.Empty<IncidentTargetTagDef>();
+        if (__instance is VehicleCaravan caravan && (Submersibles.CaravanHidden(caravan) || WaterCases.HeldUnder(caravan) != null)) __result = Enumerable.Empty<IncidentTargetTagDef>();
     }
 }
 

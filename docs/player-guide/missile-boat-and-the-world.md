@@ -23,6 +23,7 @@ where to find her. At sea she can slip away.
 | Their boat hears her, or their sonar finds her with a ping | 6 hours | Go slowly and deep, with her machines quiet |
 | Their people see her at sea | 6 hours | Stay under, and keep her masts down |
 | Their listeners hear her radar | 6 hours | Leave the radar off |
+| Their coast hears her in [their own water](#in-somebody-elses-water) | A day | Come up, slow down, or keep out |
 | Their satellite pictures her at her berth by day | 5 days, or until a picture shows her berth empty | A roof over her berth |
 | Raiders who get away from where she lay tell of her | Only that she exists | Let none get away |
 
@@ -52,6 +53,33 @@ quarter more would have done. The same goes for a war with one of your client st
   with you, under **Arms**.
 - **A faction that had already warned you of war** and is now held back lets it be: a notice says so.
 - **A second boat closes the gap** while the first is home for stores or a refit.
+
+## In somebody else's water
+
+**Every faction's coastal water reaches 2 tiles out from its land.** This holds for any boat of yours that dives, not only for her.
+
+- **On the surface you may pass**, as any ship may.
+- **Under water you may not**, unless you have a **passage treaty** or an alliance with them.
+- **Their coastal towns listen**, from industry up. A quiet boat slips past them; a fast one is heard. So is one that passes their own
+  boats.
+
+**When they catch her they challenge her**, by letter. She has **12 hours** to leave or come up.
+
+| What happens | What it costs |
+| --- | --- |
+| She leaves, comes up, or is still under when the time is up | 3 trust. If she stays under, they may challenge her again |
+| You **apologise by radio**, from her or from your comms console | Half of that |
+| She comes up, and it shows that she is **in distress**: batteries flat, water aboard, on fire, or unable to move | Nothing |
+| She lies on the surface when the time is up, and can neither sail nor dive; or you choose to wait for them | **They hold her**: 10 trust, and 2 with everyone else you have met |
+
+**Held, she lies at their nearest port for about ten days**: fewer with a faction that likes you, more with one that doesn't. Everyone aboard is
+fed and safe, but she takes no orders. **They look her over**, so they learn how many tubes she has and what is in them, until she has been
+home again. **Pay 500 silver** to have her back 2 days sooner: select her, and press **Pay 500 silver**.
+
+- **An enemy asks nothing.** It never holds her, but knows where she is for a day.
+- **They remember it for a year.** An attack of theirs may be for the boat they found. It never brings an extra raid.
+- **To never have her held**, switch off **Boats can be held in others' water** in D'thorga Framework's settings, under **Territory**.
+- **Your own coastal homes listen too**, and tell you when they hear a vessel in your water.
 
 ## After a strike
 

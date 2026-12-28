@@ -54,6 +54,27 @@ public static class KnownArms
         return bays;
     }
 
+    /// <summary>
+    /// What strike loads are aboard a thing that launches missiles, for whoever goes through it from end to end (Framework 0.974.0): in its bays, and in a boat's hold. A decoy
+    /// carries nothing, so it is none; a warhead that bursts high is a nuclear one.
+    /// </summary>
+    public static LoadsKnown LoadsOf(Thing? thing)
+    {
+        if (thing is not ThingWithComps holder) return LoadsKnown.Unknown;
+        LoadsKnown most = LoadsKnown.None;
+        if (LaunchPoints.HullOf(holder) is { } hull)
+            foreach (IPhobosLaunchPoint tube in hull.LaunchPoints) most = More(most, tube.Held);
+        foreach (ThingComp comp in holder.AllComps)
+            if (comp is IPhobosLaunchPoint bay) most = More(most, bay.Held);
+        if (holder is Pawn { inventory: { } hold })
+            foreach (Thing cargo in hold.innerContainer) most = More(most, cargo.def);
+        return most;
+    }
+
+    static LoadsKnown More(LoadsKnown most, ThingDef? load) => load == null || PhobosLaunchLoadExtension.Of(load) is not { kind: LaunchLoadKind.Strike, warhead: not WarheadKind.Decoy } figures ? most
+        : figures.warhead is WarheadKind.Nuclear or WarheadKind.HighBurst ? LoadsKnown.Nuclear
+        : most == LoadsKnown.Nuclear ? most : LoadsKnown.Plain;
+
     /// <summary>The colony's things on a map that launch missiles, each with its bays.</summary>
     public static List<(Thing Holder, int Launchers)> On(Map map)
     {
@@ -101,7 +122,10 @@ public static class KnownArms
 
     /// <summary>Whether it lies at a home of its owner's, where whoever knows of it finds it (WM4): a boat at her berth or in her dock, and any silo.</summary>
     public static bool LiesAtHome(Thing thing) =>
-        thing.MapHeld is { } map && (thing is Building || (thing.Faction == Faction.OfPlayer && map.IsPlayerHome) || (thing.Faction != null && map.ParentFaction == thing.Faction));
+        thing.MapHeld is { } map && (thing is Building || HomeOf(thing.Faction, map));
+
+    /// <summary>Whether a map is a home of this side's.</summary>
+    public static bool HomeOf(Faction? side, Map map) => side == Faction.OfPlayer && map.IsPlayerHome || side != null && map.ParentFaction == side;
 
     // ---- What a side knows ----
 
@@ -123,9 +147,13 @@ public static class KnownArms
     /// <summary>Whether a side has found it (WM4): it knows where it is, or knows of it while it lies at home.</summary>
     public static bool Found(Faction faction, Thing thing) => ArmsKnowledgeRule.Found(Knows(faction, thing), KnowsWhere(faction, thing), LiesAtHome(thing));
 
-    /// <summary>All a side knows of its launchers and loads; nothing but that it may exist where it has no lasting word of it.</summary>
+    /// <summary>All a side knows of its launchers and loads; nothing but that it may exist where it has no lasting word of it. What they learned of its loads holds until a boat
+    /// has lain at her own home again, where they may have been changed (Framework 0.974.0).</summary>
     public static ArmsWord WordOf(Faction faction, Thing thing) =>
-        Kit?.Known(Known.Of(faction), Known.Of(thing), KnowledgeDefOf.PhobosFramework_WayArmsKnown) is { } fact ? ArmsKnowledgeRule.Read(fact.detail) : ArmsWord.Bare;
+        Kit?.Known(Known.Of(faction), Known.Of(thing), KnowledgeDefOf.PhobosFramework_WayArmsKnown) is { } fact ? AsOfNow(ArmsKnowledgeRule.Read(fact.detail), thing) : ArmsWord.Bare;
+
+    static ArmsWord AsOfNow(ArmsWord word, Thing thing) =>
+        word.LoadsTick == ArmsWord.NotKnown || LaunchPoints.HullOf(thing) is not { } hull ? word : ArmsKnowledgeRule.AsOf(word, hull.LastAtHome);
 
     /// <summary>
     /// Whom its owner can tell know of it, the latest first (WM5): each side once, by the newest way that showed itself. Never one that only listened or looked in
@@ -141,7 +169,7 @@ public static class KnownArms
             ToldOfArms one;
             if (fact.way == KnowledgeDefOf.PhobosFramework_WayArmsKnown.defName)
             {
-                ArmsWord word = ArmsKnowledgeRule.Read(fact.detail);
+                ArmsWord word = AsOfNow(ArmsKnowledgeRule.Read(fact.detail), thing);
                 if (!word.Told || PhobosWayOfLearningDef.Named(fact.from) is not { } by) continue;
                 one = new ToldOfArms(faction, by, word.ToldTick, word);
             }

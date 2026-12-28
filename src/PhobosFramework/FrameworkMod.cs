@@ -125,6 +125,10 @@ public class FrameworkSettings : ModSettings
     /// (WorldMap/Crossing; docs/development/territories.md, PA9). On by default: graded low by the record, as only hours are lost and the arrival time
     /// shows them. Off, crossing land costs nothing and a passage treaty grants nothing more. Nothing is saved, so either way is safe.</summary>
     public bool crossingSlowed = true;
+    /// <summary>A faction may take in a boat of the colony's it caught under in its own water, when she cannot leave or her people wait for it, and hold her and
+    /// her crew for days (the vehicle part's WaterCases; docs/development/strategic-submarine-world.md, WM23, "Settings with their risk": moderate). On by default, the
+    /// owner's card wm-held; off, she is only told to leave. A boat held already is let go at the next hour once it is off.</summary>
+    public bool boatsHeld = true;
     /// <summary>Caravans lose pace in the dark with nothing to steer by (WorldMap/WayFinding; docs/development/way-finding.md, Framework 0.715.0). On by
     /// default: graded low by the record, as only hours are lost and the arrival time shows them; the owner's card wf-go. Off, nobody loses their way and
     /// known ground is not marked; what is marked stays saved.</summary>
@@ -342,6 +346,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref factionsHoldLand, "PhobosFramework_FactionsHoldLand", true);
         Scribe_Values.Look(ref showTerritory, "PhobosFramework_ShowTerritory", true);
         Scribe_Values.Look(ref crossingSlowed, "PhobosFramework_CrossingSlowed", true);
+        Scribe_Values.Look(ref boatsHeld, "PhobosFramework_BoatsHeld", true);
         Scribe_Values.Look(ref travellersLoseWay, "PhobosFramework_TravellersLoseWay", true);
         Scribe_Values.Look(ref territoryShading, "PhobosFramework_TerritoryShading", 0.3f);
         Scribe_Values.Look(ref helpersShotDown, "PhobosFramework_HelpersShotDown", false);
@@ -421,7 +426,7 @@ public interface IPhobosWorldPart
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.973.0";
+    public const string ModVersion = "0.974.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -552,6 +557,7 @@ public class FrameworkMod : SettingsBookMod
         Tick("framework.crossingSlowed", "CrossingSlowed", () => Settings.crossingSlowed, v => Settings.crossingSlowed = v, Defaults.crossingSlowed,
             () => "PhobosFramework_SettingCrossingSlowedDesc".Translate((World?.Territory ?? new TerritoryFigures()).crossingSlower.ToStringPercent().Named("SHARE"),
                 (World?.Territory ?? new TerritoryFigures()).borderWaitHours.ToString("0.#").Named("HOURS")));
+        Tick("framework.boatsHeld", "BoatsHeld", () => Settings.boatsHeld, v => Settings.boatsHeld = v, Defaults.boatsHeld);
         Tick("framework.travellersLoseWay", "TravellersLoseWay", () => Settings.travellersLoseWay, v => Settings.travellersLoseWay = v, Defaults.travellersLoseWay,
             () => "PhobosFramework_SettingTravellersLoseWayDesc".Translate((World?.WayLossMost ?? 0f).ToStringPercent().Named("SHARE")));
         Tick("framework.rescues", "Rescues", () => Settings.rescues, v => Settings.rescues = v, Defaults.rescues);
@@ -874,6 +880,9 @@ public class FrameworkMod : SettingsBookMod
                 list.Check("PhobosFramework_SettingCrossingSlowed".Translate(), ref s.crossingSlowed, Defaults.crossingSlowed,
                     "PhobosFramework_SettingCrossingSlowedDesc".Translate(crossing.crossingSlower.ToStringPercent().Named("SHARE"),
                         crossing.borderWaitHours.ToString("0.#").Named("HOURS")));
+                // Only vehicles go to sea.
+                if (OptionalMods.IsActive("SmashPhil.VehicleFramework"))
+                    list.Check("PhobosFramework_SettingBoatsHeld".Translate(), ref s.boatsHeld, Defaults.boatsHeld, "PhobosFramework_SettingBoatsHeldDesc".Translate());
                 list.Outdent();
             }
             list.Check("PhobosFramework_SettingTravellersLoseWay".Translate(), ref s.travellersLoseWay, Defaults.travellersLoseWay,

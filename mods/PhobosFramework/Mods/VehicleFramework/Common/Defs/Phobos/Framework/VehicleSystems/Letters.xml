@@ -20,4 +20,14 @@
     <flashInterval>90</flashInterval>
     <arriveSound>LetterArrive</arriveSound>
   </LetterDef>
+
+  <!-- A boat of the colony's caught under in another side's water (Framework 0.974.0; WM24 in docs/development/strategic-submarine-world.md): a question, answered in the letter. -->
+  <LetterDef>
+    <defName>PhobosVehicleSystems_WaterChallenge</defName>
+    <letterClass>Phobos.VehicleSystems.ChoiceLetter_PhobosWaterChallenge</letterClass>
+    <color>(204, 196, 135)</color>
+    <flashColor>(204, 196, 135)</flashColor>
+    <flashInterval>90</flashInterval>
+    <arriveSound>LetterArrive_BadUrgentSmall</arriveSound>
+  </LetterDef>
 </Defs>

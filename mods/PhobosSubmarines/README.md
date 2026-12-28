@@ -5,7 +5,7 @@ missile tubes ahead of the sail. She lies at a berth, modest outside and large i
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.39.0, built 29 December 2026 for House D'thorga.
+Version 0.40.0, built 29 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 

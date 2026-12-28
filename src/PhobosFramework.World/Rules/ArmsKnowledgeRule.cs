@@ -55,6 +55,13 @@ public static class ArmsKnowledgeRule
     }
 
     /// <summary>
+    /// A side's word as it stands now (Framework 0.974.0): what it learned of the loads is worth nothing once a boat has lain at her own home since, for they may have been
+    /// changed there. <paramref name="lastAtHome"/>: the last tick she did, or <see cref="ArmsWord.NotKnown"/>.
+    /// </summary>
+    public static ArmsWord AsOf(ArmsWord word, int lastAtHome) =>
+        word.LoadsTick == ArmsWord.NotKnown || lastAtHome <= word.LoadsTick ? word : word with { Loads = LoadsKnown.Unknown, LoadsTick = ArmsWord.NotKnown, ToldLoads = LoadsKnown.Unknown };
+
+    /// <summary>
     /// Whether a side has found it (WM4; the owner's card of 15 Dec 2026, "Only at sea and unfound"): it holds a fact of where it is, or it knows of it while it lies
     /// at its own home, since a berth and a silo do not move.
     /// </summary>

@@ -15,8 +15,10 @@ namespace Phobos.Framework.Sea;
 public readonly record struct SeaVessel(PlanetTile Tile, double DepthMetres, double SourceLevelDb, Faction? Faction, Subject Subject, GlobalTargetInfo Target, string Label, Thing? Thing = null);
 
 /// <summary>A listener at sea on the world map: where it is, how deep its ear is, its set's gain and threshold, its own noise, and whose. A listener that
-/// rides a vessel names that vessel as <paramref name="Self"/>, so it never hears itself.</summary>
-public readonly record struct SeaListener(PlanetTile Tile, double DepthMetres, double ArrayGainDb, double ThresholdDb, double OwnNoiseDb, Faction? Faction, Subject Self, GlobalTargetInfo Target, string Label);
+/// rides a vessel names that vessel as <paramref name="Self"/>, so it never hears itself. A coastal town's watch names its town as <paramref name="Watch"/>: it hears only what
+/// is in that town's own water, and only what is sent to sea to hide or to fight (Framework 0.974.0, <see cref="ShoreWatch"/>).</summary>
+public readonly record struct SeaListener(PlanetTile Tile, double DepthMetres, double ArrayGainDb, double ThresholdDb, double OwnNoiseDb, Faction? Faction, Subject Self, GlobalTargetInfo Target, string Label,
+    Settlement? Watch = null);
 
 /// <summary>A bearing a side holds on a vessel (SF13): from where it was heard, which way, how wide its error, when, and who heard it. Kept for the
 /// hours the way of learning lasts, never saved.</summary>
@@ -60,6 +62,7 @@ public static class SeaFinding
 
     static readonly List<Func<IEnumerable<SeaVessel>>> vesselHosts = new();
     static readonly List<Func<IEnumerable<SeaListener>>> listenerHosts = new();
+    static readonly List<Func<IReadOnlyList<SeaVessel>, IEnumerable<SeaListener>>> watchHosts = new();
     static readonly List<Action<SeaHearing, bool>> hearers = new();
 
     /// <summary>Adds a host of vessels: asked once a look for the vessels it holds at sea now. Call once, at start-up.</summary>
@@ -67,6 +70,9 @@ public static class SeaFinding
 
     /// <summary>Adds a host of listeners. Call once, at start-up.</summary>
     public static void AddListeners(Func<IEnumerable<SeaListener>> host) => listenerHosts.Add(host);
+
+    /// <summary>Adds a host of listeners that are only there for the vessels near them (a coast's watch), so it is given those at sea now. Call once, at start-up.</summary>
+    internal static void AddWatches(Func<IReadOnlyList<SeaVessel>, IEnumerable<SeaListener>> host) => watchHosts.Add(host);
 
     /// <summary>Adds something told of every hearing after it is noted: the hearing, and whether it is news to the listener's side.</summary>
     public static void AddHearer(Action<SeaHearing, bool> hearer) => hearers.Add(hearer);
@@ -150,13 +156,14 @@ public static class SeaFinding
         return float.IsPositiveInfinity(tiles) ? double.PositiveInfinity : Math.Max(SameTileMetres, tiles * MetresPerTile);
     }
 
-    /// <summary>The sea's noise at a tile now (SF11), with these vessels' noise carried to it.</summary>
-    public static double NoiseAt(PlanetTile tile, IEnumerable<SeaVessel> ships, Subject? leaveOut = null)
+    /// <summary>The sea's noise at a tile now (SF11), with these vessels' noise carried to it: all but the listener's own and the vessel listened for (<paramref name="heardFor"/>),
+    /// whose sound is what is sought and no part of what hides it.</summary>
+    public static double NoiseAt(PlanetTile tile, IEnumerable<SeaVessel> ships, Subject? leaveOut = null, Subject? heardFor = null)
     {
         var heard = new List<double>();
         foreach (SeaVessel ship in ships)
         {
-            if (leaveOut is { } own && ship.Subject == own) continue;
+            if (leaveOut is { } own && ship.Subject == own || heardFor is { } sought && ship.Subject == sought) continue;
             if (WorldPlaces.TilesApart(tile, ship.Tile) > ShippingTiles) continue;
             heard.Add(ship.SourceLevelDb - FindingRule.SpreadingLoss(MetresApart(tile, ship.Tile), SeaFloor.AtTile(ship.Tile)));
         }
@@ -164,9 +171,10 @@ public static class SeaFinding
         return FindingRule.SeaNoise(WavesAt(tile), 0, ice, heard, Figures);
     }
 
-    /// <summary>How far a typical array would hear a vessel this loud at this tile now, in metres: the figure a crew keeps of its own noise (SF14).</summary>
-    public static double TypicallyHeardWithin(PlanetTile tile, double sourceLevelDb) =>
-        FindingRule.HeardWithin(sourceLevelDb, NoiseAt(tile, Vessels()), TypicalGainDb, TypicalThresholdDb, SeaFloor.AtTile(tile));
+    /// <summary>How far a typical array would hear a vessel this loud at this tile now, in metres: the figure a crew keeps of its own noise (SF14). <paramref name="vessel"/> is
+    /// the vessel herself, so that her own noise does not hide her.</summary>
+    public static double TypicallyHeardWithin(PlanetTile tile, double sourceLevelDb, Subject? vessel = null) =>
+        FindingRule.HeardWithin(sourceLevelDb, NoiseAt(tile, Vessels(), vessel), TypicalGainDb, TypicalThresholdDb, SeaFloor.AtTile(tile));
 
     static List<SeaVessel> Vessels()
     {
@@ -176,16 +184,18 @@ public static class SeaFinding
     }
 
     /// <summary>
-    /// What one listener hears of one vessel now, or null for nothing; never its own side's or itself. <paramref name="noise"/> is the sea's noise at the listener, worked
-    /// out at the first vessel near enough to need it and given back for the next.
+    /// What one listener hears of one vessel now, or null for nothing; never its own side's or itself. The sea's noise is worked out only for one near enough to be heard at all.
     /// </summary>
-    static SeaHearing? Hears(SeaListener listener, SeaVessel vessel, List<SeaVessel> vessels, FindingFigures f, ref double noise)
+    static SeaHearing? Hears(SeaListener listener, SeaVessel vessel, List<SeaVessel> vessels, FindingFigures f)
     {
         if (vessel.Subject == listener.Self || (listener.Faction != null && vessel.Faction == listener.Faction)) return null;
+        if (listener.Watch != null && (vessel.Thing == null || ShoreWatch.TownOf(vessel.Tile) != listener.Watch)) return null;
         double floor = SeaFloor.AtTile(vessel.Tile);
         double range = MetresApart(listener.Tile, vessel.Tile);
+        // A coast's array lies off the shore, half a tile nearer the sea than its town's middle, as its eyes do (Sees).
+        if (listener.Watch != null) range = Math.Max(SameTileMetres, range - SameTileMetres);
         if (range > FindingRule.HeardWithin(vessel.SourceLevelDb, f.calmSeaDb, listener.ArrayGainDb, listener.ThresholdDb, floor)) return null;
-        if (double.IsNaN(noise)) noise = FindingRule.AddPowers(NoiseAt(listener.Tile, vessels, listener.Self), listener.OwnNoiseDb);
+        double noise = FindingRule.AddPowers(NoiseAt(listener.Tile, vessels, listener.Self, vessel.Subject), listener.OwnNoiseDb);
         double layer = LayerAt(vessel.Tile);
         double loss = FindingRule.TransmissionLoss(range, floor, listener.DepthMetres, vessel.DepthMetres, layer, f);
         double excess = FindingRule.SignalExcess(vessel.SourceLevelDb, loss, noise, listener.ArrayGainDb, listener.ThresholdDb);
@@ -204,13 +214,17 @@ public static class SeaFinding
         List<SeaVessel> vessels = Vessels();
         int at = vessels.FindIndex(vessel => vessel.Thing == one);
         if (at < 0) return heard;
-        foreach (Func<IEnumerable<SeaListener>> host in listenerHosts)
-            foreach (SeaListener listener in host())
-            {
-                double noise = double.NaN;
-                if (Hears(listener, vessels[at], vessels, Figures, ref noise) is { } hearing) heard.Add(hearing);
-            }
+        foreach (SeaListener listener in Listeners(vessels))
+            if (Hears(listener, vessels[at], vessels, Figures) is { } hearing) heard.Add(hearing);
         return heard;
+    }
+
+    static List<SeaListener> Listeners(List<SeaVessel> vessels)
+    {
+        var all = new List<SeaListener>();
+        foreach (Func<IEnumerable<SeaListener>> host in listenerHosts) all.AddRange(host());
+        foreach (Func<IReadOnlyList<SeaVessel>, IEnumerable<SeaListener>> host in watchHosts) all.AddRange(host(vessels));
+        return all;
     }
 
     /// <summary>
@@ -220,21 +234,20 @@ public static class SeaFinding
     /// </summary>
     public static void Look()
     {
-        if (vesselHosts.Count == 0 || listenerHosts.Count == 0) return;
+        if (vesselHosts.Count == 0 || listenerHosts.Count + watchHosts.Count == 0) return;
         List<SeaVessel> vessels = Vessels();
         if (vessels.Count == 0) return;
-        var listeners = new List<SeaListener>();
-        foreach (Func<IEnumerable<SeaListener>> host in listenerHosts) listeners.AddRange(host());
+        ShoreWatch.LookOut(vessels);
+        List<SeaListener> listeners = Listeners(vessels);
         if (listeners.Count == 0) return;
         GameComponent_PhobosKnowledge? kit = GameComponent_PhobosKnowledge.Current;
         int now = Find.TickManager.TicksGame;
         FindingFigures f = Figures;
         foreach (SeaListener listener in listeners)
         {
-            double noise = double.NaN;
             foreach (SeaVessel vessel in vessels)
             {
-                if (Hears(listener, vessel, vessels, f, ref noise) is not { } hearing) continue;
+                if (Hears(listener, vessel, vessels, f) is not { } hearing) continue;
                 bool news = listener.Faction != null && kit != null && kit.Note(Known.Of(listener.Faction), vessel.Subject, FrameworkSeaDefOf.PhobosFramework_WayHeardAtSea, now,
                     detail: new[] { (int)Math.Round(hearing.Heading), (int)Math.Round(hearing.Excess) });
                 if (listener.Faction != null && listener.Tile != vessel.Tile)

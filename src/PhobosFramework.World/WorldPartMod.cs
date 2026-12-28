@@ -32,6 +32,8 @@ public class WorldPartMod : Mod
         MissionWorker.WaitsForPlace = PatrolBoxes.Refusal;
         // A boat with missiles heard at sea, or placed by two bearings, is known to exist from then on: the hearing itself ends in hours.
         Sea.SeaFinding.AddHearer(Knowledge.KnownArms.HeardAtSea);
+        // Each coastal town listens and looks out over its own water, for what is sent to sea to hide or to fight.
+        Sea.ShoreWatch.Register();
         // Every large nuclear burst over the world is kept, other mods' too, for the fallout it lays on the farms downwind.
         WorldFallout.Register();
         HarmonyPatchApplier.ApplyEach(new Harmony(HarmonyId), typeof(WorldPartMod).Assembly, FrameworkMod.LogPrefix);

@@ -374,6 +374,7 @@ until it no longer counts at all.
 | A gift or help | +2, once a day at most |
 | You declared war on them | -15 |
 | [Your missile struck them](missile-boat-and-the-world.md#after-a-strike), and they can tell | -15, or -40 for a nuclear one; every other faction you have met, -3 or -8 |
+| [Your boat was found under their water](missile-boat-and-the-world.md#in-somebody-elses-water) | -3, or -10 if they held her; half after an apology |
 
 **Your trust in them** is a record for you to read: nothing is decided by it. It is kept the same way, from what they do to you: a raid on your colony -10, another attack -8, a war they declare -15, a treaty they break -30, a promise of theirs kept +3 or broken -6.
 
@@ -411,6 +412,8 @@ them.
 - Nobody's land, your own and your client states' land cost nothing.
 - The caravan's pane says when it is paying, and its arrival time counts it. **Routes are not planned round it.**
 - **Crossing others' land is slower** in D'thorga Framework's settings, under Territory, turns it off.
+- **A boat of yours that dives in their coastal water** without a passage treaty or an alliance
+  [may be challenged, and held](missile-boat-and-the-world.md#in-somebody-elses-water).
 - **A home of yours on their land**: a faction whose land your home stands on may count it as a reason to attack. The land beneath a home
   or outpost is still read as whoever would hold it without you.
 

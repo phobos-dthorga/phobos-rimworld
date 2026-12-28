@@ -1053,7 +1053,7 @@ public class CompPhobosSubmersible : VehicleComp
     public double HeardWithinKmAt(float share)
     {
         PlanetTile tile = Caravan is { } caravan ? caravan.Tile : Vehicle.MapHeld?.Tile ?? PlanetTile.Invalid;
-        return tile.Valid ? SeaFinding.TypicallyHeardWithin(tile, SourceLevelAt(share)) / 1000.0 : 0;
+        return tile.Valid ? SeaFinding.TypicallyHeardWithin(tile, SourceLevelAt(share), Known.Of(Vehicle)) / 1000.0 : 0;
     }
 
     /// <summary>Sets its speed order and says so. The one way any speed order reaches the boat.</summary>
@@ -1073,7 +1073,7 @@ public class CompPhobosSubmersible : VehicleComp
         int now = Find.TickManager.TicksGame;
         if (ownNoiseTick < 0 || now - ownNoiseTick >= GenTicks.TickRareInterval)
         {
-            ownNoiseKm = SeaFinding.TypicallyHeardWithin(caravan.Tile, SourceLevelNow) / 1000.0;
+            ownNoiseKm = SeaFinding.TypicallyHeardWithin(caravan.Tile, SourceLevelNow, Known.Of(Vehicle)) / 1000.0;
             ownNoiseTick = now;
         }
         double km = ownNoiseKm;

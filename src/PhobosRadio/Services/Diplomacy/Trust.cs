@@ -53,17 +53,20 @@ public static class Trust
         TrustDeed.HeardStrike => F.struck * F.heardShare,
         TrustDeed.HeardNuclear => F.struckNuclear * F.heardShare,
         TrustDeed.FirstNuclear => F.firstNuclear,
+        TrustDeed.CaughtInWater => F.caughtInWater,
+        TrustDeed.HeldInWater => F.heldInWater,
+        TrustDeed.HeardHeld => F.heldInWater * F.heardShare,
         _ => 0f,
     };
 
     /// <summary>Whether a faction may hold trust at all: people of another faction, not beaten.</summary>
     static bool Counts(Faction? faction) => faction is { IsPlayer: false, defeated: false } && faction.def.humanlikeFaction;
 
-    /// <summary>Books a deed in the ledger now, at its weight (DS7). Nothing for the colony itself or a faction with no people.</summary>
-    public static void Book(Faction? faction, TrustSide side, TrustDeed deed, string about = "")
+    /// <summary>Books a deed in the ledger now, at its weight (DS7) or a share of it. Nothing for the colony itself or a faction with no people.</summary>
+    public static void Book(Faction? faction, TrustSide side, TrustDeed deed, string about = "", float share = 1f)
     {
         if (!Counts(faction) || Store is not { } store) return;
-        store.Book(faction!, side, deed, WeightOf(deed), Find.TickManager.TicksGame, about);
+        store.Book(faction!, side, deed, WeightOf(deed) * share, Find.TickManager.TicksGame, about);
     }
 
     /// <summary>An entry's weight now, faded by its age.</summary>
@@ -90,7 +93,7 @@ public static class Trust
     }
 
     /// <summary>Every faction that hears of what the colony did to this one.</summary>
-    static IEnumerable<Faction> Others(Faction partner) => Find.FactionManager.AllFactionsVisible.Where(other => other != partner && Counts(other) && !other.Hidden);
+    internal static IEnumerable<Faction> Others(Faction partner) => Find.FactionManager.AllFactionsVisible.Where(other => other != partner && Counts(other) && !other.Hidden);
 
     // ---- Where deeds happen ----
 

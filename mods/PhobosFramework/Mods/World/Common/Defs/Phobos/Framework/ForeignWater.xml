@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A boat caught under in another side's water (Framework 0.974.0; WM22 to WM24 in docs/development/strategic-submarine-world.md). One Def; the first loaded wins, so another
+       mod may patch these. Every figure is authored [A]. The array is of the same family as a boat's own set (15 dB of gain, a threshold of 10): a town's is older and
+       further from her, so a quiet boat slips past. The ten days are how long S-363 lay off Karlskrona in 1981. -->
+  <Phobos.Framework.WorldMap.PhobosForeignWaterRulesDef>
+    <defName>PhobosFramework_ForeignWater</defName>
+    <label>another side's water</label>
+    <figures>
+      <arrayGainDb>10</arrayGainDb>
+      <thresholdDb>14</thresholdDb>
+      <arrayDepthMetres>30</arrayDepthMetres>
+      <leaveHours>12</leaveHours>
+      <heldDays>10</heldDays>
+      <daysPerGoodwillStep>2</daysPerGoodwillStep>
+      <goodwillStep>20</goodwillStep>
+      <leastHeldDays>1</leastHeldDays>
+      <silverPerPayment>500</silverPerPayment>
+      <daysPerPayment>2</daysPerPayment>
+      <apologyShare>0.5</apologyShare>
+      <knownHours>24</knownHours>
+    </figures>
+  </Phobos.Framework.WorldMap.PhobosForeignWaterRulesDef>
+</Defs>

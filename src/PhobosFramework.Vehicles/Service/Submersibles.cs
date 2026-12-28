@@ -317,6 +317,7 @@ public class WorldObjectComp_PhobosSubmersibleCaravan : WorldObjectComp
             .Select(p => "PhobosSubmersible_CaravanLine".Translate(p.vehicle.LabelShort.Named("VEHICLE"), p.comp!.StateLine().Named("STATE")).Resolve()).ToList();
         foreach (VehiclePawn vehicle in caravan.VehiclesListForReading)
             if (HullHits.Of(vehicle) is { } hits && HullHits.Inspect(hits) is { Length: > 0 } water) lines.Add(vehicle.LabelShort + ": " + water);
+        if (WaterCases.InspectLine(caravan) is { } caught) lines.Add(caught);
         return lines.Count == 0 ? null : string.Join("\n", lines);
     }
 

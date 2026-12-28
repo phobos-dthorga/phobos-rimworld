@@ -203,6 +203,9 @@ static class DiplomacyPage
         TrustDeed.HeardStrike => "PhobosRadioDiplomacy_DeedHeardStrike".Translate(),
         TrustDeed.HeardNuclear => "PhobosRadioDiplomacy_DeedHeardNuclear".Translate(),
         TrustDeed.FirstNuclear => "PhobosRadioDiplomacy_DeedFirstNuclear".Translate(),
+        TrustDeed.CaughtInWater => "PhobosRadioDiplomacy_DeedCaughtInWater".Translate(),
+        TrustDeed.HeldInWater => "PhobosRadioDiplomacy_DeedHeldInWater".Translate(),
+        TrustDeed.HeardHeld => "PhobosRadioDiplomacy_DeedHeardHeld".Translate(),
         _ => "PhobosRadioDiplomacy_DeedHeardBreak".Translate(),
     }).Resolve();
 

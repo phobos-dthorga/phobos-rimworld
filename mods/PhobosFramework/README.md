@@ -10,7 +10,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.973.0, built 29 December 2026 for House D'thorga.
+Version 0.974.0, built 29 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -152,6 +152,7 @@ losing the way and flights over the world map need **Vehicle Framework, D'thorga
 | General | Show territory on the world map (under the one above) | Each faction's land shaded in its colour; a town held until the peace paler and cross-hatched. The same switch as the button among the world map's buttons | On |
 | General | Territory shading (under the one above) | How strongly the land is shaded: 10% to 60% | 30% |
 | General | Crossing others' land is slower (under Factions hold land) | Your caravans, vehicle convoys and boats on another faction's land or coastal water take each step a fifth longer and wait 2 hours at the border each time they enter, unless you have a passage treaty or an alliance with them; your client states' land is free. Its pane says so, and its arrival time counts it. Off: crossing costs nothing, so a passage treaty grants nothing more | On |
+| General | Boats can be held in others' water (under Territory) | A faction that catches a boat of yours under water off its coast, with no passage treaty or alliance, tells her to leave. If she cannot, or her people choose to wait, they hold her at their nearest port for about ten days, her crew with her, and paying gets her back sooner. Off: she is only told to leave, and their trust in you still falls | On |
 | General | Travellers can lose their way in the dark | A caravan crossing the world map in the dark, off a road or river, on ground your colony has not crossed in the last year, with nothing to steer by, goes up to 15% slower: in full on open ground, half elsewhere. Everyone's caravans do. Its pane says so, and its arrival time counts it. Off: nobody loses their way | On |
 | General | Help from other factions can be shot down on its way | Enemies of those who help you have missiles at their larger towns, and radar stations that warn them. What you ask for may be lost on the way, with what you paid. You are told the danger first and can have them go round. Off: everything gets through | **Off** |
 | General | Enemies may go after those who came down (under the one above) | Whoever shot a helper down sometimes sends people to the crash site, some hours after you get there. You are told as you arrive | **Off** |

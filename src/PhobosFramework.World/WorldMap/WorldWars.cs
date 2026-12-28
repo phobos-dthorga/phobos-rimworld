@@ -163,6 +163,8 @@ public enum PhobosColonyWrongKind
     MissileStrike,
     /// <summary>The same with a nuclear warhead (Framework 0.973.0; WM36), kept five years.</summary>
     NuclearStrike,
+    /// <summary>A boat of the colony's was caught under in their own water (Framework 0.974.0; WM25).</summary>
+    BoatInWater,
 }
 
 /// <summary>
