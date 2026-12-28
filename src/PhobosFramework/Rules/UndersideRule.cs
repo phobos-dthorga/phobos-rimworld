@@ -121,8 +121,17 @@ public static class UndersideRule
     /// <summary>
     /// Whether a vehicle's pieces should lie beneath it now (Framework 0.108.0; owner, 13 Nov 2026): a vehicle of the player's, standing on a map and not moving.
     /// Framework 0.618.1 (the owner's answer of 12 Dec 2026, R5, "Keep them down until it moves"): starting the engine no longer takes them up.
+    /// Framework 0.965.1: nor one in the air. An aircraft flying over the map is on it and drives nowhere, so it read as parked, and laid its
+    /// conduits and pipes on whatever ground it was over.
     /// </summary>
-    public static bool Lays(bool spawned, bool players, bool moving) => spawned && players && !moving;
+    public static bool Lays(bool spawned, bool players, bool moving, bool airborne = false) => spawned && players && !moving && !airborne;
+
+    /// <summary>
+    /// Whether a piece we laid is taken up again at a look though its vehicle stands parked (Framework 0.965.1): when it no longer lies beneath
+    /// it. However the vehicle came to stand elsewhere (flown, slid, or put there by another mod with no word of it), what it left behind is not
+    /// its own underside any more. A battery metered through such a piece charged from a grid the vehicle did not stand on, or from none.
+    /// </summary>
+    public static bool TakesUpLeftBehind(bool laidByUs, bool sameMap, bool beneathNow) => laidByUs && !(sameMap && beneathNow);
 
     /// <summary>
     /// Whether a service draws water, so its vehicle lays plumbing: a fixed figure of litres, or a parameter that holds them (Framework 0.296.1: the steam

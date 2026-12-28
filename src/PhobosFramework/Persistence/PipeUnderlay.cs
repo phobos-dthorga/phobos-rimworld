@@ -189,6 +189,34 @@ public sealed class PipeUnderlay : IExposable
         }
     }
 
+    /// <summary>
+    /// Takes up every piece that no longer lies beneath its thing (Framework 0.965.1), and forgets the cells the player had cleared there. Asked at
+    /// each look before the rest, so a save whose aircraft left conduits all over its map is put right at its first look. Costs one pass over its own
+    /// pieces. Gives the area on this map where pieces went, empty for none, for a network whose drawing is behind its pieces.
+    /// </summary>
+    public CellRect KeepBeneath(Map map, Func<IntVec3, bool> beneath)
+    {
+        NoteGone();
+        CellRect left = CellRect.Empty;
+        for (int i = pieces.Count - 1; i >= 0; i--)
+        {
+            Thing piece = pieces[i];
+            if (!piece.Spawned || !UndersideRule.TakesUpLeftBehind(laidByUs: true, piece.Map == map, beneath(piece.Position))) continue;
+            if (piece.Map == map) left = left.IsEmpty ? CellRect.SingleCell(piece.Position) : left.Encapsulate(CellRect.SingleCell(piece.Position));
+            pieces.RemoveAt(i);
+            cells.RemoveAt(i);
+            Unregister(piece);
+            piece.Destroy(DestroyMode.Vanish);
+            Changes++;
+            LeftBehind++;
+        }
+        declined.RemoveAll(cell => !beneath(cell));
+        return left;
+    }
+
+    /// <summary>How many pieces were taken up because they no longer lay beneath their thing, since it was made or loaded. Never saved.</summary>
+    public int LeftBehind { get; private set; }
+
     /// <summary>Takes up every piece this underlay laid, and forgets which cells the player had cleared: the thing is being moved or packed up.</summary>
     public void Clear()
     {

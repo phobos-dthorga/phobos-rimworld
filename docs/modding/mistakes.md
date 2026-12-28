@@ -36,6 +36,7 @@ still waiting to be fixed when written up here.
 | People or things stuck after a setting is turned off | The way out sits behind the same switch as the way in | Always offer the way out |
 | A stopped generator still heats its room | The game's powered heat pusher asks only whether power is on | A heat pusher that also asks your output |
 | The power button shows the wrong state, and the player's choice is ignored | Only half of `CompFlickable`'s switch was set | Set both halves |
+| Something a vehicle does only while parked happens in mid-air, and stays there | An aircraft flying over the map is spawned and its pather is not moving, so it reads as parked | Ask whether it is in the air too, and take up what no longer lies beneath it |
 | Death a few minutes after "stops short of death" | A hediff capped just below lethal, with the need left empty | Cap with real time to spare |
 | Every build takes as long as the first, and replaces every DLL though nothing changed | `DebugType` set to `none` in `Directory.Build.targets`, too late for the build tools to heed | Set it in `Directory.Build.props` or in the project |
 | Something runs ten times faster than its description says | A speed-up written into both the rate and the work it is divided by | Put the speed-up in one place, and work out the result by hand |
@@ -1278,6 +1279,20 @@ textures to check) is plain text that nothing compiles, so it goes on pointing a
 else (which means it is not made yet, not moved).
 
 **Ours:** 62 paths in 17 picture requests after code and textures left the Framework's core on 28 Dec 2026 (`tests/test_request_paths.py`).
+
+## An aircraft in flight that counts as parked
+
+**What you see:** things meant for a parked vehicle turn up on the ground an aircraft flew over. In our case, patches of hidden power conduit in the middle of nowhere, and an aircraft whose battery never charged although it
+stood on a powered grid.
+
+**Why:** we asked "is it on the map, and is its pather not moving?". Mods that fly aircraft over the map keep them spawned and move them by setting their position. The pather never moves, so an aircraft at full speed answers
+"parked". Ours laid its conduits under itself in the air. It then landed elsewhere and never looked at them again, because our code only ever added missing pieces. The first piece in its list was its power meter, and that one
+now stood on a dead patch.
+
+**The fix**, in two halves:
+
+- Ask whether it is in the air as well. Each flight mod has its own sign for that, so keep the question in one place.
+- **Anything a moving thing lays down must check, each time it looks, that what it laid still lies beneath it.** That also mends old saves, and covers every other way a vehicle can come to stand somewhere else.
 
 ## Catching these before players do
 

@@ -52,7 +52,8 @@ public static class InspectText
         if (engine != null) lines.Add(engine);
         string? air = ThinAirLine(comp, mode);
         if (air != null) lines.Add(air);
-        string? electrics = ElectricsLine(comp.Electrics, mode);
+        // A battery that stands half full or better is not worth a line here; the Systems tab says it whatever the charge.
+        string? electrics = comp.Electrics is { Trend: ElectricalTrend.NotCharging, Charge: >= NotChargingWorthSaying } ? null : ElectricsLine(comp.Electrics, mode);
         if (electrics != null) lines.Add(electrics);
         // Framework 0.249.0: headlights burning on the battery's voltage.
         if (comp.Beams.On && comp.LampShare is var lamps && lamps > 0f && lamps < 0.95f)
@@ -73,7 +74,7 @@ public static class InspectText
 
     /// <summary>The battery in words (Framework 0.104.0; owner, 12 Nov 2026), in every mode: running down, with the switched loads that run
     /// it down named, or charging; nothing when it is steady. Operator and Engineer add the current. Reads the systems' cached status.</summary>
-    static string? ElectricsLine(ElectricalStatus status, DisplayMode mode)
+    internal static string? ElectricsLine(ElectricalStatus status, DisplayMode mode)
     {
         // Framework 0.119.1 (the owner's screenshot, 17 Nov 2026: "running down ... about 0 seconds left" on an empty battery): with under a
         // minute of charge left there is nothing to count down, so the line says the battery is flat.
@@ -92,9 +93,16 @@ public static class InspectText
             ElectricalTrend.RunningDown => "PhobosVehicleSystems_InspectBatteryRunningDown".Translate().Resolve(),
             ElectricalTrend.Charging => "PhobosVehicleSystems_InspectBatteryCharging".Translate().Resolve(),
             ElectricalTrend.ChargingFromGrid => "PhobosVehicleSystems_InspectBatteryChargingFromGrid".Translate().Resolve(),
+            // Framework 0.965.1 (29 Dec 2026): a parked battery nothing charges said nothing at all.
+            ElectricalTrend.NotCharging => (status.Gap switch
+            {
+                Phobos.Framework.Rules.ChargingGap.LineEmpty => "PhobosVehicleSystems_InspectBatteryGridEmpty",
+                Phobos.Framework.Rules.ChargingGap.NoRoom => "PhobosVehicleSystems_InspectBatteryNoRoom",
+                _ => "PhobosVehicleSystems_InspectBatteryNoLine",
+            }).Translate(status.Charge.ToStringPercent().Named("CHARGE")).Resolve(),
             _ => null,
         };
-        if (line != null && mode != DisplayMode.Plain && status.Trend != ElectricalTrend.Flat)
+        if (line != null && mode != DisplayMode.Plain && status.Trend is not (ElectricalTrend.Flat or ElectricalTrend.NotCharging))
         {
             line = "PhobosVehicleSystems_InspectBatteryAmps".Translate(line.Named("LINE"), status.Amps.ToString("0.#").Named("AMPS")).Resolve();
         }
@@ -112,6 +120,9 @@ public static class InspectText
         }
         return line;
     }
+
+    /// <summary>Below this charge the inspect pane says why nothing charges a parked battery (authored).</summary>
+    const float NotChargingWorthSaying = 0.5f;
 
     /// <summary>The one thing the vehicle waits for: a mechanic, a supply, water, or the reason it will not move; null when nothing.</summary>
     public static string? WaitingLine(CompPhobosVehicleSystems comp)

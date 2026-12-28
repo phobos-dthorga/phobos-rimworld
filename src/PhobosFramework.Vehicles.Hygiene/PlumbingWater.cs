@@ -66,6 +66,8 @@ public sealed class PlumbingLink : VehiclePipes.ILink
                 if (piece.Spawned && piece.Map == map) footprint = footprint.Encapsulate(piece.OccupiedRect());
             }
         }
+        CellRect left = VehiclePipes.KeepBeneath(comp, underlay, map, footprint, "water");
+        if (!left.IsEmpty) DubsPipes.Redraw(map, left);
         underlay.Renew(DubsPipes.Def, DubsPipes.Make);
         // Plumbing stands on any ground a vehicle can park on but water, as the game will not build a pipe in water, unless she is served at a post.
         underlay.Fill(footprint, map, cell => DubsPipes.IsPiped(cell, map), DubsPipes.Make, cell => ground.CanLay(cell, map));

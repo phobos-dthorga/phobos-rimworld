@@ -144,4 +144,18 @@ public class ElectricsRuleTests
         Assert.Equal(0.5, ElectricsRule.HoursLeft(0.25, 30, 15), 9);
         Assert.True(double.IsPositiveInfinity(ElectricsRule.HoursLeft(0.5, 45, 0)));
     }
+
+    // 29 Dec 2026: a parked Hind stood at a sixth of its charge for days, and no screen said why.
+    [Theory]
+    [InlineData(true, false, true, false, false, false, false, ChargingGap.NoLine)]
+    [InlineData(true, false, true, false, true, false, false, ChargingGap.NoLine)]
+    [InlineData(true, false, true, false, false, true, false, ChargingGap.NoRoom)]
+    [InlineData(true, false, true, false, true, true, false, ChargingGap.LineEmpty)]
+    [InlineData(true, false, true, false, true, true, true, ChargingGap.None)]
+    [InlineData(false, false, true, false, false, false, false, ChargingGap.None)]
+    [InlineData(true, true, true, false, false, false, false, ChargingGap.None)]
+    [InlineData(true, false, false, false, false, false, false, ChargingGap.None)]
+    [InlineData(true, false, true, true, false, false, false, ChargingGap.None)]
+    public void AParkedBatteryNothingChargesSaysWhy(bool parked, bool running, bool shortOfFull, bool charging, bool hookedUp, bool beside, bool gives, ChargingGap why) =>
+        Assert.Equal(why, ElectricsRule.WhyNotCharging(parked, running, shortOfFull, charging, hookedUp, beside, gives));
 }

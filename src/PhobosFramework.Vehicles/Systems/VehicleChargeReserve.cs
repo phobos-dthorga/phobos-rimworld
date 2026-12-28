@@ -273,6 +273,13 @@ internal sealed class VehicleChargeReserve
             {
                 return new ElectricalStatus(comp.EngineRunning ? ElectricalTrend.Charging : ElectricalTrend.ChargingFromGrid, amps, loads, shed);
             }
+            ChargingGap gap = comp.HookUp.WhyNotCharging(state.values[q] < NearlyFull, net > SteadyChargePerHour);
+            if (gap != ChargingGap.None)
+            {
+                if (Seen.Wants("vehicles.not-charging-why", comp.Vehicle, gap.ToString()))
+                    Seen.Note("vehicles.not-charging-why", comp.Vehicle, ((float)state.values[q]).ToStringPercent(), gap.ToString());
+                return new ElectricalStatus(gap, (float)state.values[q], shed);
+            }
             return shed.Length > 0 ? new ElectricalStatus(ElectricalTrend.None, amps, loads, shed) : default;
         }
         return default;

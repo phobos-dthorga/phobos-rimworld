@@ -288,6 +288,7 @@ water, power conduit if it has a battery, and the pipe of any line it uses (a ta
   battery's charge, paid for in watts from your grid.
 - **Only when the grid has power to spare** and has switched the vehicle on, and **never while the engine runs**. A conduit
   touching only a corner, or a powered machine standing beside it, does not count.
+- **The Systems tab says why a parked vehicle is not charging**, at the top of its electrical loads.
 - **You cannot lay your own conduit under a parked vehicle**: the cells hold its own wiring.
 - **The pieces go the moment it drives off**, and come back when it stops. A piece you deconstruct stays gone until the vehicle
   is parked again, and gives nothing back.

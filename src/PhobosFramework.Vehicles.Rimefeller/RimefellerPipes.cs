@@ -44,9 +44,10 @@ public sealed class RimefellerPipeLink : VehiclePipes.ILink
             return;
         }
         Map map = comp.Vehicle.Map;
-        underlay.Renew(HiddenPipe, Make);
         // A tanker boat moored at the steel bollards takes the pipeline over the water and out to the post (working boats, WB46).
         var ground = new VehiclePipes.Ground(comp.Vehicle);
+        VehiclePipes.KeepBeneath(comp, underlay, map, ground.Footprint, "oil");
+        underlay.Renew(HiddenPipe, Make);
         underlay.Fill(ground.Footprint, map, cell => Piped(cell, map), Make, cell => ground.CanLay(cell, map));
     }
 

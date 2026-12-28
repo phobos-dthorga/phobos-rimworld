@@ -30,6 +30,8 @@ public enum ElectricalTrend
     ChargingFromGrid,
     /// <summary>Too flat to power anything, with nothing else carrying the loads (Framework 0.129.1, check C1).</summary>
     Flat,
+    /// <summary>Parked short of full, with nothing charging it (Framework 0.965.1); <see cref="ElectricalStatus.Gap"/> says why.</summary>
+    NotCharging,
 }
 
 /// <summary>
@@ -46,6 +48,17 @@ public readonly struct ElectricalStatus
     /// <summary>Game hours the charge lasts at this drain (Framework 0.106.0); infinity when not running down.</summary>
     public readonly float HoursLeft;
 
+    /// <summary>Why nothing charges it, when the trend is NotCharging (Framework 0.965.1).</summary>
+    public readonly Phobos.Framework.Rules.ChargingGap Gap;
+    /// <summary>The battery's charge, 0 to 1, when the trend is NotCharging.</summary>
+    public readonly float Charge;
+
+    public ElectricalStatus(Phobos.Framework.Rules.ChargingGap gap, float charge, string shed) : this(ElectricalTrend.NotCharging, 0f, "", shed)
+    {
+        Gap = gap;
+        Charge = charge;
+    }
+
     public ElectricalStatus(ElectricalTrend trend, float amps, string loads, string shed = "", float hoursLeft = float.PositiveInfinity)
     {
         Trend = trend;
@@ -53,5 +66,7 @@ public readonly struct ElectricalStatus
         Loads = loads;
         Shed = shed;
         HoursLeft = hoursLeft;
+        Gap = Phobos.Framework.Rules.ChargingGap.None;
+        Charge = 0f;
     }
 }

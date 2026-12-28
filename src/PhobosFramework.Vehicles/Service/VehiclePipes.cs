@@ -96,6 +96,20 @@ public static class VehiclePipes
             : cell == post || hull.Contains(cell) || berth.Contains(cell);
     }
 
+    /// <summary>
+    /// Takes up what a vehicle left behind of one network: pieces of its own that no longer lie beneath it (Framework 0.965.1; UndersideRule). Every
+    /// link asks this at each look, before it lays anything. Gives the area they went from, empty for none.
+    /// </summary>
+    public static CellRect KeepBeneath(IHost host, Phobos.Framework.Persistence.PipeUnderlay underlay, Map map, CellRect footprint, string network)
+    {
+        int before = underlay.LeftBehind;
+        CellRect left = underlay.KeepBeneath(map, footprint.Contains);
+        int taken = underlay.LeftBehind - before;
+        if (taken > 0 && Seen.Wants("vehicles.pipes-left-behind", host.Vehicle, network))
+            Seen.Note("vehicles.pipes-left-behind", host.Vehicle, taken + " pieces", network, new[] { new KeyValuePair<string, double>("pieces", taken) });
+        return left;
+    }
+
     /// <summary>The vehicle's tank, which says by its contents what it pumps through: on a truck or a trailer alike.</summary>
     public static CompPhobosTank? Tank(IHost host) => host.Vehicle.GetComp<CompPhobosTank>();
 

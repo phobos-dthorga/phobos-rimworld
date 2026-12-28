@@ -42,6 +42,16 @@ public sealed class VehicleConduits : VehiclePipes.ILink
         return host.Underlay(Key).FirstStanding?.TryGetComp<CompPowerTrader>();
     }
 
+    /// <summary>Whether a conduit lies beneath the vehicle that is not its own (Framework 0.965.1).</summary>
+    public static bool ConduitBeneath(VehiclePawn vehicle)
+    {
+        foreach (IntVec3 cell in vehicle.OccupiedRect())
+        {
+            if (cell.InBounds(vehicle.Map) && cell.GetTransmitter(vehicle.Map) != null) return true;
+        }
+        return false;
+    }
+
     public static Thing MakeConduit() => ThingMaker.MakeThing(Conduit);
 
     /// <summary>
@@ -73,8 +83,9 @@ public sealed class VehicleConduits : VehiclePipes.ILink
             return;
         }
         Map map = comp.Vehicle.Map;
-        underlay.Renew(Conduit, MakeConduit);
         var ground = new VehiclePipes.Ground(comp.Vehicle);
+        VehiclePipes.KeepBeneath(comp, underlay, map, ground.Footprint, "power");
+        underlay.Renew(Conduit, MakeConduit);
         underlay.Fill(ground.Footprint, map, cell => cell.GetTransmitter(map) != null, MakeConduit, cell => CanLay(cell, map, ground));
         if (ground.ServedBy != null && Seen.Wants("vehicles.mooring.shore-power", comp.Vehicle))
             Seen.Note("vehicles.mooring.shore-power", comp.Vehicle, ground.ServedBy.parent.LabelShort);

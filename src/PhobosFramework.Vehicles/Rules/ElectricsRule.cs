@@ -2,6 +2,19 @@ using System;
 
 namespace Phobos.Framework.Rules;
 
+/// <summary>Why a parked vehicle's battery takes no charge (Framework 0.965.1).</summary>
+public enum ChargingGap
+{
+    /// <summary>It charges, is full, or something else explains it (the engine runs, it is on the move).</summary>
+    None,
+    /// <summary>No power conduit touches it.</summary>
+    NoLine,
+    /// <summary>A conduit touches it, and that grid has nothing to give.</summary>
+    LineEmpty,
+    /// <summary>The player's own conduits fill every cell beneath it, so it has nowhere to hook up.</summary>
+    NoRoom,
+}
+
 /// <summary>
 /// A vehicle's electrics when the charging fails, game-free (Framework 0.106.0; cross-links round three G16 and avionics A5, A6;
 /// docs/development/vehicle-crosslinks.md, docs/development/vehicle-avionics.md). Every threshold is authored.
@@ -96,6 +109,19 @@ public static class ElectricsRule
         double output = Math.Max(0, Math.Min(1, spoolOutput));
         if (engines <= 0) return output;
         return output * Math.Max(0, Math.Min(engines, workingEngines)) / engines;
+    }
+
+    /// <summary>
+    /// Why a vehicle's battery takes no charge as it stands (Framework 0.965.1; the owner's Hind of 29 Dec 2026, at a sixth of its charge for days
+    /// with nothing to say why): asked only of one parked on a map with its engine off and its battery short of full. First what stops it hooking up
+    /// at all, then a grid with nothing to give.
+    /// </summary>
+    public static ChargingGap WhyNotCharging(bool parked, bool engineRunning, bool shortOfFull, bool charging, bool hookedUp, bool lineBeside, bool lineGives)
+    {
+        if (!parked || engineRunning || !shortOfFull || charging) return ChargingGap.None;
+        if (!hookedUp) return lineBeside ? ChargingGap.NoRoom : ChargingGap.NoLine;
+        if (!lineBeside) return ChargingGap.NoLine;
+        return lineGives ? ChargingGap.None : ChargingGap.LineEmpty;
     }
 
     /// <summary>The game hours a battery lasts at this drain: charge (0 to 1) times capacity over the current; infinity with no drain.</summary>

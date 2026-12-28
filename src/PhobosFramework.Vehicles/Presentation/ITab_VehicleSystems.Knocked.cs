@@ -242,6 +242,10 @@ public partial class ITab_VehicleSystems
         Seen.Note("vehicles.systems-tab.loads-card", comp.Vehicle);
         PhobosWidgets.CardHeader(ref y, 0f, width, "PhobosVehicleSystems_SysLoads".Translate(),
             anyNoPower ? PhobosWidgets.Bad : anyShed ? PhobosWidgets.Caution : PhobosWidgets.Good);
+        // Framework 0.965.1: what the battery is doing, in the inspect pane's own words, above what draws on it: charging, running down, or why
+        // nothing charges it.
+        if (InspectText.ElectricsLine(comp.Electrics, VehicleSystemsMod.Settings.displayMode) is { } battery)
+            y += PhobosWidgets.WrappedLine(6f, y, width - 12f, battery.Colorize(DetailColour)) + 4f;
         foreach (ElectricalLoadSpec load in loadScratch)
         {
             LoadState state = comp.StateOf(load);

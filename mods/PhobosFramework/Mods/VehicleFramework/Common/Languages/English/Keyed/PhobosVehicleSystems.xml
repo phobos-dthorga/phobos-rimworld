@@ -306,6 +306,9 @@
   <PhobosVehicleSystems_InspectBatteryCharging>The alternator is charging the battery.</PhobosVehicleSystems_InspectBatteryCharging>
   <PhobosVehicleSystems_InspectLampsDim>The headlights burn dim, at {SHARE} of their light: the battery is carrying them.</PhobosVehicleSystems_InspectLampsDim>
   <PhobosVehicleSystems_InspectBatteryChargingFromGrid>The battery is charging from the power nearby.</PhobosVehicleSystems_InspectBatteryChargingFromGrid>
+  <PhobosVehicleSystems_InspectBatteryNoLine>The battery is at {CHARGE} and nothing is charging it. Lay a power conduit up to any side of it, or run the engine.</PhobosVehicleSystems_InspectBatteryNoLine>
+  <PhobosVehicleSystems_InspectBatteryGridEmpty>The battery is at {CHARGE} and is not charging: the power grid it stands on has nothing to spare.</PhobosVehicleSystems_InspectBatteryGridEmpty>
+  <PhobosVehicleSystems_InspectBatteryNoRoom>The battery is at {CHARGE} and is not charging: your conduits fill all the ground beneath it, which leaves it no place to connect. Take one of them up, or park it beside them.</PhobosVehicleSystems_InspectBatteryNoRoom>
   <PhobosVehicleSystems_InspectBatteryAmps>{LINE} ({AMPS} A)</PhobosVehicleSystems_InspectBatteryAmps>
   <PhobosVehicleSystems_InspectBatteryTimeLeft>{LINE} About {TIME} left.</PhobosVehicleSystems_InspectBatteryTimeLeft>
   <PhobosVehicleSystems_InspectLoadsShed>Saving the battery: {LOADS} off.</PhobosVehicleSystems_InspectLoadsShed>

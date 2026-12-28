@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.965.1] - 2026-12-29 - Draft
+
+The owner's report of 29 Dec 2026 that a Hind's battery never charges. Its loads were not the cause, nor its generators. The cause was proven from a save: the aircraft had laid its hidden conduits on the
+ground while it flew, kept them after it landed, and hooked up to those. An Osprey, a C-27J and a HEMTT in the same save were metered through conduits they no longer stood on. No setting is added, removed or
+given a new default. The new texts are agent-authored.
+
+### Fixed
+
+- **A parked aircraft charges from your power grid again.** An aircraft flying over the map laid its hidden power conduits, water pipes and fuel lines on the ground below, left them there, and then tried to charge from them. It now lays them only where it stands.
+- **What was left behind is taken up by itself**, for every vehicle, a few seconds after you load an older save.
+
+### Added
+
+- **The Systems tab says what the battery is doing**, and why a parked one is not charging: no power conduit touches it, the grid has nothing to spare, or your own conduits leave it no place to connect. Below half charge the vehicle's own inspect pane says so too.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.965.0] - 2026-12-29 - Draft
 
 Toward slice rb-s4.1 of bombs from the C-27J's ramp (docs/development/ramp-bombs.md, RB31), which D'thorga Vehicles 0.187.0 completes. No setting is added, removed or given a new default.

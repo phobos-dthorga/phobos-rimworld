@@ -14,6 +14,22 @@ public class UndersideRuleTests
     public void AMovingVehicleLaysNothing() =>
         Assert.False(UndersideRule.Lays(spawned: true, players: true, moving: true));
 
+    // 29 Dec 2026: a Hind flying over the map laid its conduits in the air, and its battery metered the patch it had left there.
+    [Fact]
+    public void AnAircraftInTheAirLaysNothing() =>
+        Assert.False(UndersideRule.Lays(spawned: true, players: true, moving: false, airborne: true));
+
+    [Theory]
+    [InlineData(true, true, false)]
+    [InlineData(true, false, true)]
+    [InlineData(false, true, true)]
+    [InlineData(false, false, true)]
+    public void APieceLeftBehindIsTakenUp(bool sameMap, bool beneath, bool takenUp)
+    {
+        Assert.Equal(takenUp, UndersideRule.TakesUpLeftBehind(laidByUs: true, sameMap, beneath));
+        Assert.False(UndersideRule.TakesUpLeftBehind(laidByUs: false, sameMap, beneath));
+    }
+
     [Fact]
     public void AnotherFactionsVehicleLaysNothing() =>
         Assert.False(UndersideRule.Lays(spawned: true, players: false, moving: false));

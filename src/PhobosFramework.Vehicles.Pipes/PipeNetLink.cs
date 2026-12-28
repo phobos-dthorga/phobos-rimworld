@@ -177,6 +177,7 @@ public sealed class PipeNetLink : VehiclePipes.ILink, IReservoirPipes
                 string key = Prefix + net.defName;
                 var underlay = comp.Underlay(key);
                 bool Piped(IntVec3 cell) => manager.GetPipeNetAt(cell, net) != null;
+                VehiclePipes.KeepBeneath(comp, underlay, map, footprint, net.defName);
                 underlay.Renew(PipeOf(net), () => Make(net));
                 // Read before laying: only a run that is not ours makes a line worth drawing from.
                 bool touches = underlay.TouchesRun(footprint, map, Piped);
@@ -196,6 +197,7 @@ public sealed class PipeNetLink : VehiclePipes.ILink, IReservoirPipes
                     string key = Prefix + OutPrefix + net.defName;
                     var underlay = comp.Underlay(key);
                     bool Piped(IntVec3 cell) => manager.GetPipeNetAt(cell, net) != null;
+                    underlay.KeepBeneath(map, new HashSet<IntVec3>(cells).Contains);
                     underlay.Renew(PipeOf(net), () => Make(net));
                     wanted.Add(key);
                     foreach (IntVec3 cell in cells)

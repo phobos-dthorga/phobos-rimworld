@@ -158,6 +158,32 @@ internal sealed class VehicleHookUp
     }
 
     /// <summary>
+    /// Why nothing charges this vehicle's battery as it stands (Framework 0.965.1; ElectricsRule.WhyNotCharging). A boat afloat is left out: no
+    /// conduit goes on water, and her mooring's own words say where she takes power. Costs a look over the hook-up's own power net, only for a
+    /// parked vehicle short of charge.
+    /// </summary>
+    internal ChargingGap WhyNotCharging(bool shortOfFull, bool charging)
+    {
+        VehiclePawn vehicle = comp.Vehicle;
+        if (!shortOfFull || charging || comp.EngineRunning || !comp.ParkedForPipes || vehicle.VehicleDef.type == VehicleType.Sea) return ChargingGap.None;
+        if (comp.AccessoryPower.OutletGiving) return ChargingGap.None;
+        CompPowerTrader? meter = VehicleConduits.Meter(comp);
+        bool beside = meter == null ? VehicleConduits.ConduitBeneath(vehicle) : LineBeside(meter);
+        return ElectricsRule.WhyNotCharging(parked: true, comp.EngineRunning, shortOfFull, charging, meter != null, beside, meter != null && NetOffers(meter));
+    }
+
+    /// <summary>Whether the meter's net is more than vehicles' own hook-ups: something of the player's touches it.</summary>
+    static bool LineBeside(CompPowerTrader meter)
+    {
+        if (meter.PowerNet is not { } net) return false;
+        for (int i = 0; i < net.transmitters.Count; i++)
+        {
+            if (net.transmitters[i].parent.def != VehicleConduits.Conduit) return true;
+        }
+        return false;
+    }
+
+    /// <summary>
     /// Whether the parked vehicle has shore power: a generator set's service lead feeding it, or its grid hook-up delivering. Read at most once
     /// per update. Framework 0.120.5 (fault-read G3): it was any powered net within a cell, the meter on or not, so the battery charged
     /// with nothing billed beside a powered appliance, on a grid short of surplus, or in a brown-out. A vehicle standing where every cell

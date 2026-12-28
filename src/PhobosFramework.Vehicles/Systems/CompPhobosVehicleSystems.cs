@@ -961,7 +961,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
                 if (Vehicle.GetComp<CompPhobosFireFighting>() is { } fireFighting) FireFighting.Look(fireFighting);
                 // The player's crew leaves a burning vehicle once it stops (Framework 0.245.0, FR8; a setting): after suppression has had its go.
                 CrewBailOut.PlayerRareTick(this);
-                if (++pipeLooks >= RareTicksPerPipeLook)
+                if (Underlays.LookDue() | (++pipeLooks >= RareTicksPerPipeLook))
                 {
                     pipeLooks = 0;
                     using (PhobosTiming.Measure("vehicle pipes")) VehiclePipes.Update(this);
