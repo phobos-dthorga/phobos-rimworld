@@ -11,7 +11,7 @@ namespace Phobos.VehicleSystems;
 /// What a destroyed vehicle leaves (Framework 0.187.0; docs/development/vehicle-emergent-play.md, EM2 and EM3). Vehicle Framework can leave
 /// a hull where a vehicle is destroyed (the vehicle's own frame at a tenth of its health, drawn as the vehicle) but none of its callers asks
 /// for one; with the setting on, every faction's destroyed vehicle leaves one, except where a design says it never may (a raiders' aircraft
-/// is never a prize, the owner's choice). Taking a hull apart gives salvaged parts, not its materials: Vehicle Framework already gave a
+/// smashed to pieces, AR47). Taking a hull apart gives salvaged parts, not its materials: Vehicle Framework already gave a
 /// quarter of them back where the vehicle died, and the parts are another quarter of its worth (SalvageRule).
 /// </summary>
 [StaticConstructorOnStartup]
@@ -27,7 +27,7 @@ public static class VehicleHulls
     public static ThingDef? SalvagedParts => salvaged ??= DefDatabase<ThingDef>.GetNamedSilentFail("PhobosVehicleSystems_SalvagedParts");
     static ThingDef? salvaged;
 
-    /// <summary>While open, a destroyed vehicle leaves no hull: a raiders' aircraft brought down, which is never a prize.</summary>
+    /// <summary>While open, a destroyed vehicle leaves no hull: a raiders' aircraft smashed to pieces (AR47).</summary>
     public static IDisposable Suppress() => new Scope();
 
     sealed class Scope : IDisposable

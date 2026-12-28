@@ -516,7 +516,7 @@ Setting: **Jamming reaches radios**, on. Off, jammers blind radar only.
 
 **A direction-finding set on a vehicle shows which way each radar, jammer and transmitter of other people lies.** Fit it at the vehicle
 workshop (its own mount, on any vehicle, boat or aircraft; Software radio research). It starts on standby: switch it on with its load's
-switch.
+switch. **The EA-6B Prowler needs no set**: its own receivers do it, three times as exactly.
 
 - **Two bearings fix a place.** Two vehicles with sets, apart, or one that drives a leg and listens again. Where the lines cross well,
   the fog on the map lifts round that spot, with a message. The set is a few degrees off, so the spot may be a little out.

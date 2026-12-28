@@ -20,7 +20,7 @@ public sealed class StoresScenes : IScenes
     {
         scenes.Window("stores-inside", "Two bombs and two missiles inside, with all the fuel she holds", () => new Window_PhobosStores(Desk.Inside()));
         scenes.Window("stores-full", "Everything outside too, half of it still to bring", () => new Window_PhobosStores(Desk.Full()));
-        scenes.Window("stores-far", "The same, further than she reaches", () => new Window_PhobosStores(Desk.Full(tiles: 26f)));
+        scenes.Window("stores-far", "The same, further than she reaches", () => new Window_PhobosStores(Desk.Full(tiles: 346f)));
         scenes.Window("stores-none", "Nothing in stock that hangs on her", () => new Window_PhobosStores(new Desk(Array.Empty<Desk.Kind>())));
     }
 
@@ -32,7 +32,7 @@ public sealed class StoresScenes : IScenes
         sealed record Spot(string Label, StationPlace Place, float Aside, float Along, float Most, string? Carrier, int Twin, bool MissilesOnly = false, bool PodsOnly = false);
 
         const float PylonKg = 120f, RailKg = 45f, TankUnits = 1780f, CellsAcross = 19f;
-        const double Dry = 14850, KgPerUnit = 6125.0 / 1780, HoverLimit = 18349, Constant = 6078;
+        const double Dry = 14850, KgPerUnit = 6125.0 / 1780, HoverLimit = 18349, Constant = 81000;
 
         static readonly StationPlace[] Everywhere = { StationPlace.Bay, StationPlace.Wing }, Wings = { StationPlace.Wing }, Middle = { StationPlace.Centreline };
 
@@ -69,7 +69,7 @@ public sealed class StoresScenes : IScenes
             return desk;
         }
 
-        internal static Desk Full(float tiles = 9f)
+        internal static Desk Full(float tiles = 120f)
         {
             Desk desk = Inside();
             foreach (int inner in new[] { 2, 8 }) desk.chosen[inner] = (Kinds[4], true, false);
@@ -139,7 +139,7 @@ public sealed class StoresScenes : IScenes
         public float Tank => TankUnits;
         public double KilogramsAUnit => KgPerUnit;
         public float Tiles { get; set; } = 9f;
-        public float MostTiles => 34f;
+        public float MostTiles => 450f;
         public double HoursEachWay => Tiles * WorldScaleRule.KilometresPerTile / 950;
         public float HomeCelsius => 15f;
         public string HomeName => "Audeamus";

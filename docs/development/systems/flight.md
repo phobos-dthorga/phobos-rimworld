@@ -46,7 +46,9 @@ drivetrains](engines-and-drivetrain.md); how the vehicle code is laid out is in 
 - **Two dodges, never both.** Ours (`mapEvasion`) is set only on the A-10 and Su-25, whose mod has none. The Harrier's and the
   Prowler's own dodges are scaled by a postfix. The Hind's, Mongoose's, Chinook's and Caracal's are left alone.
 - **Turning the engines off in the air lands the aircraft**; the separate **Cut engines** button drops it as a fall.
-- **A raiders' aircraft is never a prize.** Shot down it is a wreck with no hull; with its crew lost on the ground it is scuttled.
+- **What a raiders' aircraft leaves follows from how it came down** (`RaiderDownRule`, AR47, never a roll): smashed, nothing; burning or broken, a
+  hull; whole, its own people wreck it if any near is fit to, and if none is it can be claimed. With its crew lost on the ground it is scuttled, and
+  leaves a hull.
 - **Almost everything is derived.** Speed, margin, cruise legs, salvo windows, jam fields and tracks are worked out again after a
   load. What is saved is listed under [Saved data](#saved-data-and-removal).
 - **Every figure is authored unless the XML or code names a source.** Real figures (the Osprey's weights, the hoist's rating, the

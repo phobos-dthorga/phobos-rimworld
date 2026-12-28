@@ -27,6 +27,8 @@ public class AttackRun : IExposable
     public List<PlannedDrop> drops = new();
     public bool falls, duds;
     public float stripShare = 1f;
+    /// <summary>How far from its mark each may land, for the dark this pass was planned in (Framework 0.947.0, AR48).</summary>
+    public float wide;
     /// <summary>The targets it was laid on, one for each guided thing, and how far each way the player stretched a stick.</summary>
     public List<LocalTargetInfo> aims = new();
     public float stretch;
@@ -58,11 +60,11 @@ public class AttackRun : IExposable
 
     // Not saved: the plan put together from the figures above, made again when they change.
     RunPlan? plan;
-    public RunPlan Plan => plan ??= new RunPlan(kind!, drops.Count > 0 ? default : new GunLinePlan(rounds, length), drops, falls, duds, stripShare);
+    public RunPlan Plan => plan ??= new RunPlan(kind!, drops.Count > 0 ? default : new GunLinePlan(rounds, length), drops, falls, duds, stripShare, wide);
 
     public void SetPlan(RunPlan laid)
     {
-        (rounds, length, drops, falls, duds, stripShare) = (laid.Count, (float)laid.Length, laid.Drops, laid.Falls, laid.Duds, laid.StripShare);
+        (rounds, length, drops, falls, duds, stripShare, wide) = (laid.Count, (float)laid.Length, laid.Drops, laid.Falls, laid.Duds, laid.StripShare, laid.Wide);
         plan = laid;
     }
 
@@ -100,6 +102,7 @@ public class AttackRun : IExposable
         Scribe_Values.Look(ref falls, "falls");
         Scribe_Values.Look(ref duds, "duds");
         Scribe_Values.Look(ref stripShare, "stripShare", 1f);
+        Scribe_Values.Look(ref wide, "wide");
         Scribe_Collections.Look(ref aims, "aims", LookMode.LocalTargetInfo);
         Scribe_Values.Look(ref stretch, "stretch");
         Scribe_Values.Look(ref lastLeft, "lastLeft", -9999);
@@ -528,7 +531,12 @@ public partial class CompPhobosFlight
             && (weapon.Turret is not { } gun || (gun.ReloadTicks <= 0 && RunGuns.PointsAhead(gun, heading, kind.maxDegreesOff)));
         float height = GunLineLanding.HeightCells(this, kind);
         int countBefore = weapon.Rounds, firedBefore = r.fired;
-        if (r.fired == 0 && may && weapon.Rounds > 0) WatchGunPass(r, kind, line, plan, height);
+        if (r.fired == 0 && may && weapon.Rounds > 0)
+        {
+            WatchGunPass(r, kind, line, plan, height);
+            if (plan.Wide > 0 && Seen.Wants("aircraft.run-dark-wide", v, kind.shape.ToString()))
+                Seen.Note("aircraft.run-dark-wide", v, weapon.Label, kind.shape.ToString(), new List<KeyValuePair<string, double>> { new("wide", plan.Wide), new("strayed", Math.Abs(plan.RoundAside(0))) });
+        }
         while (r.fired + r.held < due)
         {
             int round = r.fired + r.held;

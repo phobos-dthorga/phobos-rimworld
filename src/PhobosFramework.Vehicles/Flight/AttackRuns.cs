@@ -40,7 +40,7 @@ public static class GunLineLanding
     public static IntVec3 CellAt(double x, double z) => new((int)Math.Floor(x), 0, (int)Math.Floor(z));
 
     public static RoundLanding Where(Map map, FlightPose line, GunLinePlan plan, PhobosAttackRunKindDef kind, float heightCells, int round) =>
-        Meet(map, line.Ahead(plan.RoundAt(round)), GunLineRule.ShadeCells(kind.wallHeightMetres / FlightRules.MetresPerCell, heightCells, kind.aimAheadCells));
+        Meet(map, ReleaseLanding.Point(line, plan.RoundAt(round), plan.RoundAside(round)), GunLineRule.ShadeCells(kind.wallHeightMetres / FlightRules.MetresPerCell, heightCells, kind.aimAheadCells));
 
     /// <summary>What something coming down on a point meets, flying the way the pose points: a full wall within its shade short of the point, then a
     /// roof over the point or over where it comes down through roof height, then a wall standing on the point, else the ground.</summary>
@@ -323,6 +323,7 @@ public sealed class RunLayout : PassLayout
     }
 
     static readonly HashSet<Thing> counted = new();
+    static readonly HashSet<IntVec3> strayed = new();
 
     static void CountFriends(RunLayout layout, Map map, VehiclePawn vehicle)
     {
@@ -347,7 +348,25 @@ public sealed class RunLayout : PassLayout
                 }
             }
         }
-        if (layout.Plan.Stores)
+        if (layout.Plan.Stores && layout.Plan.Wide > 0f)
+        {
+            // In the dark with no night sight each may stray from its mark: whoever any of them could reach counts (AR48).
+            strayed.Clear();
+            var reach = new List<IntVec3>();
+            for (int i = 0; i < layout.Landings.Count; i++)
+            {
+                foreach (IntVec3 cell in layout.Landings[i].Cells)
+                {
+                    foreach (IntVec3 near in GenRadial.RadialCellsAround(cell, layout.Plan.Wide, useCenter: true))
+                    {
+                        if (near.InBounds(map) && strayed.Add(near)) reach.Add(near);
+                    }
+                }
+            }
+            strayed.Clear();
+            Look(reach);
+        }
+        else if (layout.Plan.Stores)
         {
             for (int i = 0; i < layout.Landings.Count; i++) Look(layout.Landings[i].Cells);
         }

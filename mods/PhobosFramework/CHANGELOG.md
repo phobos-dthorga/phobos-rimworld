@@ -4,6 +4,35 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.947.0] - 2026-12-28 - Draft
+
+Four of the owner's answers of 28 Dec 2026, with D'thorga Vehicles 0.184.0: slice ar-s7 (what a raiders' aircraft leaves when it comes down, and attack runs in the dark; docs/development/aircraft-attack-runs.md,
+AR47 and AR48; test rows 3307, 3316 and 3317) and slice f35-s19 (launch warners for older aircraft; docs/development/vehicle-f35b-signature-sensors.md, JS24; test row 3318). The figures are
+agent-authored. No setting is added, removed or given a new default; two settings' descriptions say what is new: "Sights and weather affect an aircraft's aim" and "Destroyed vehicles leave a hull".
+
+### Added
+
+- **A raiders' aircraft can be yours.** If one comes down whole and none of its people can wreck it, select it and press Claim. It is badly damaged, and its cargo is still aboard.
+- **An aircraft can see a missile launch by its flare**, even while its warning receiver is jammed or shot out, so chaff and flares still go in time. D'thorga Vehicles gives this to the Osprey and four other
+  transports.
+
+### Changed
+
+- **What a raiders' aircraft leaves depends on how it came down.** Smashed into something, nothing. Burning, too broken to fly, or wrecked by its own people, it leaves a hull to take apart. Until now it always
+  left nothing.
+- **An attack run in the dark lands wider with no night sight working.** The preview says so and shows how wide, before you give the order. With a night sight fitted it lands as by day. Turn it off with Sights
+  and weather affect an aircraft's aim.
+
+### For modders
+
+- An attack run's kind has darkWideCells, how many cells wider it lands in the dark. Left out, it is 0.
+- An aircraft's list of sensors takes the kind LaunchWarning.
+- The dev action that hurts an aircraft can put everyone aboard to sleep.
+
+### Save compatibility
+
+- Safe to update mid-game. An attack run already being flown lands as it was laid.
+
 ## [0.946.0] - 2026-12-28 - Draft
 
 A hit on a ship in her last building stages takes work off the stage, as it always did on her frame, with D'thorga Signals and Society 0.573.0's raiders who go for her

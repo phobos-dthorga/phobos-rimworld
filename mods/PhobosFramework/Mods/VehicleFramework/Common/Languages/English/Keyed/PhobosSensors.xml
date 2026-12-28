@@ -4,6 +4,7 @@
        SENSORS is the list; an item that does not work is written with PhobosSensor_Out, and WHY is one of the four reasons. -->
   <PhobosSensor_Line>Sensors: {SENSORS}.</PhobosSensor_Line>
   <PhobosSensor_HeatWarning>heat warning</PhobosSensor_HeatWarning>
+  <PhobosSensor_LaunchWarning>launch warner</PhobosSensor_LaunchWarning>
   <PhobosSensor_Listening>listening gear</PhobosSensor_Listening>
   <PhobosSensor_Camera>camera</PhobosSensor_Camera>
   <PhobosSensor_Out>{SENSOR} ({WHY})</PhobosSensor_Out>

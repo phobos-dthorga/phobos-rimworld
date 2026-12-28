@@ -124,8 +124,8 @@ knowledge, **[code]** read in code. **Unverified** means not read on its own pag
   **Built (Framework 0.925.0)** [A: the figures]: an ally's has flown 5 to 40 hours, a dealer's 150 to 600. The hours follow from who sells it and the season,
   or from which trader it is, with no dice at the sale, and each named part is worn by hours over its life. A trader's ship with no people of its own
   hires a pilot from people at peace with us. **No trader deals in arms yet**: the tag comes with the munitions, in `f35-s3`. Until then only the
-  ally's offer can open. **The V-22 Osprey and the C-27J have a sale each, offered only in dev mode**; whether they are sold to everyone is a card
-  (`f35-osprey-for-sale`).
+  ally's offer can open. **The V-22 Osprey and the C-27J have a sale each, open to everyone since Vehicles 0.184.0**, after the research that
+  builds each [O, card `f35-osprey-for-sale`, 28 Dec 2026]: 18,000 and 15,000 silver from a close ally.
 
 ### How the order window reads
 

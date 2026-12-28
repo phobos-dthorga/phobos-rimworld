@@ -4,6 +4,7 @@ using Phobos.Framework.Environment;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Skies;
 using UnityEngine;
+using Vehicles;
 using Verse;
 
 namespace Phobos.VehicleSystems;
@@ -68,9 +69,11 @@ public sealed class RunPlan
     public readonly bool Duds;
     /// <summary>The share of its dry length a strip of fire covers in the weather it was planned in (AR22).</summary>
     public readonly float StripShare;
+    /// <summary>How far from its mark each may land, cells, in the dark it was planned in with no night sight working; 0 otherwise (AR48).</summary>
+    public readonly float Wide;
 
-    public RunPlan(PhobosAttackRunKindDef kind, GunLinePlan gun, List<PlannedDrop> drops, bool falls, bool duds, float stripShare) =>
-        (Kind, Gun, Drops, Falls, Duds, StripShare) = (kind, gun, drops, falls, duds, stripShare);
+    public RunPlan(PhobosAttackRunKindDef kind, GunLinePlan gun, List<PlannedDrop> drops, bool falls, bool duds, float stripShare, float wide) =>
+        (Kind, Gun, Drops, Falls, Duds, StripShare, Wide) = (kind, gun with { Wide = wide }, drops, falls, duds, stripShare, wide);
 
     public bool Stores => Kind.shape != RunShape.GunLine;
     /// <summary>Whether each has a target of its own and is guided to it.</summary>
@@ -124,7 +127,7 @@ public sealed class RunPlan
         if (weapon is RunGun gun)
         {
             return new RunPlan(kind, GunLineRule.Plan(gun.Rounds, kind.roundsAPass, dense ? kind.denseRoundsPerCell : kind.thinRoundsPerCell,
-                gun.RoundsPerSecond, speed, Math.Min(kind.longestCells, longest)), new List<PlannedDrop>(), false, false, 1f);
+                gun.RoundsPerSecond, speed, Math.Min(kind.longestCells, longest)), new List<PlannedDrop>(), false, false, 1f, DarkWide(flight, kind));
         }
         var store = (RunStore)weapon;
         Map map = flight.Vehicle.Map;
@@ -157,7 +160,20 @@ public sealed class RunPlan
             List<ReleaseDrop> stick = ReleaseRule.Stick(lanes, kind.perRelease, gap, kind.releaseCells > 0 ? kind.releaseCells : thrown, kind.keepLanes);
             for (int i = 0; i < stick.Count; i++) drops.Add(new PlannedDrop(stick[i], order[i].Station));
         }
-        return new RunPlan(kind, default, drops, falls, kind.shape == RunShape.Bomblets && VehicleSystemsMod.Settings.clusterDuds, WeatherShare(map, kind));
+        return new RunPlan(kind, default, drops, falls, kind.shape == RunShape.Bomblets && VehicleSystemsMod.Settings.clusterDuds, WeatherShare(map, kind),
+            kind.Targeted && !falls ? 0f : DarkWide(flight, kind));
+    }
+
+    /// <summary>
+    /// How much wider this kind lands now (AR48; owner, 28 Dec 2026, by card): the kind's figure where it is as dark as blunts an aircraft's aim and no
+    /// night sight or pilot's display works aboard; else nothing. The same setting as its guns' aim in ordinary fire (vehicle-avionics.md, A11).
+    /// </summary>
+    static float DarkWide(CompPhobosFlight flight, PhobosAttackRunKindDef kind)
+    {
+        VehiclePawn vehicle = flight.Vehicle;
+        if (kind.darkWideCells <= 0f || !VehicleSystemsMod.Settings.avionicsAim || AirCombat.Systems(vehicle) is not { Usable: true } || !PilotView.Dark(vehicle.Map))
+            return 0f;
+        return AirCombat.Works(vehicle, AirCombat.NightSightQuantity) || PilotView.ReachCells(vehicle) > 0 ? 0f : kind.darkWideCells;
     }
 
     /// <summary>What today's weather leaves of a strip of fire: wet ground, rain or snow falling, and snow lying. 1 for every other kind.</summary>
@@ -207,12 +223,13 @@ public static class ReleaseLanding
         return new FlightPose(on.X + Math.Cos(rad) * aside, on.Z - Math.Sin(rad) * aside, line.Heading);
     }
 
-    /// <summary>Where one thing of the plan comes down on this line, with what it meets.</summary>
-    public static StoreLanding Where(Map map, FlightPose line, RunPlan plan, int drop, double heightMetres, double speed, RunAims? aims)
+    /// <summary>Where one thing of the plan comes down on this line, with what it meets: at its mark, or so far from it as it strayed in leaving (AR48).</summary>
+    public static StoreLanding Where(Map map, FlightPose line, RunPlan plan, int drop, double heightMetres, double speed, RunAims? aims,
+        (double Along, double Aside) strayed = default)
     {
         PlannedDrop planned = plan.Drops[drop];
         PhobosAttackRunKindDef kind = plan.Kind;
-        FlightPose at = Point(line, planned.along, planned.aside);
+        FlightPose at = Point(line, planned.along + strayed.Along, planned.aside + strayed.Aside);
         var landing = new StoreLanding { Drop = drop, Group = planned.group };
         double shade = 0;
         if (plan.Targeted)

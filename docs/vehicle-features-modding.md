@@ -2133,7 +2133,8 @@ From `mods/PhobosVehicles/Defs/Phobos/Vehicles/BulkTanker/UpgradeTree_BulkTanker
 a destroyed vehicle leaves its frame where it fell, and taking it apart gives salvaged parts, not materials. **Added by the Framework** to
 every `VehicleBuildDef`. No fields.
 
-- **A vehicle with no `buildDef` leaves no hull.** A raiders' aircraft brought down leaves none either.
+- **A vehicle with no `buildDef` leaves no hull**, nor does a raiders' aircraft smashed to pieces. One that comes to rest leaves its hull, or can be
+  claimed if it is whole and nobody of theirs, aboard or within `claimGuardCells`, is fit to wreck it (Framework 0.947.0).
 
 ### Smoke dischargers
 

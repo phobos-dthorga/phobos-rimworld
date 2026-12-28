@@ -2,7 +2,10 @@
 <Defs>
   <!-- Attack runs (D'thorga Framework 0.876.0, slice ar-s1; docs/development/aircraft-attack-runs.md, AR18 and AR19). A kind of run is
        data: a gun names its kind with Phobos.VehicleSystems.PhobosAttackRunExtension on its turret Def, and another modder adds a kind
-       or a weapon here in XML (docs/vehicle-systems-modding.md, "Attack runs"). Every figure is authored [A], at our map scale. -->
+       or a weapon here in XML (docs/vehicle-systems-modding.md, "Attack runs"). Every figure is authored [A], at our map scale.
+       darkWideCells (AR48, Framework 0.947.0) is how much wider a kind lands in the dark with no night sight working: least for guns walked along
+       a line, most for what is let go from high up. A guided bomb is guided, and strays only where it falls for want of a signal; a missile
+       that homes needs no light at all. -->
 
   <!-- The gun line (AR19): guns that point ahead of her and down, walked along a line at her speed. She flies it at 15 m, her guns
        pointing 18 cells ahead, so shells come down at about 29 degrees and a 3 m wall shades the 3.6 cells behind it. A pass fires up to
@@ -26,6 +29,7 @@
     <thinRoundsPerCell>2</thinRoundsPerCell>
     <longestCells>40</longestCells>
     <wallHeightMetres>3</wallHeightMetres>
+    <darkWideCells>1</darkWideCells>
     <gapSeconds>3</gapSeconds>
     <fuelPhase>AttackRun</fuelPhase>
     <fuelReserveSeconds>60</fuelReserveSeconds>
@@ -66,6 +70,7 @@
     </salvoes>
     <keepLanes>true</keepLanes>
     <wallHeightMetres>3</wallHeightMetres>
+    <darkWideCells>2</darkWideCells>
     <gapSeconds>3</gapSeconds>
     <fuelPhase>AttackRun</fuelPhase>
     <fuelReserveSeconds>60</fuelReserveSeconds>
@@ -99,6 +104,7 @@
       <li>All</li>
     </salvoes>
     <wallHeightMetres>3</wallHeightMetres>
+    <darkWideCells>3</darkWideCells>
     <gapSeconds>5</gapSeconds>
     <fuelPhase>AttackRun</fuelPhase>
     <fuelReserveSeconds>60</fuelReserveSeconds>
@@ -131,6 +137,7 @@
       <li>All</li>
     </salvoes>
     <wallHeightMetres>3</wallHeightMetres>
+    <darkWideCells>2</darkWideCells>
     <gapSeconds>5</gapSeconds>
     <fuelPhase>AttackRun</fuelPhase>
     <fuelReserveSeconds>60</fuelReserveSeconds>
@@ -162,6 +169,7 @@
       <li>Pair</li>
       <li>All</li>
     </salvoes>
+    <darkWideCells>4</darkWideCells>
     <gapSeconds>6</gapSeconds>
     <fuelPhase>AttackRun</fuelPhase>
     <fuelReserveSeconds>60</fuelReserveSeconds>
@@ -189,6 +197,7 @@
     <secondsBetween>1.5</secondsBetween>
     <storesAPass>4</storesAPass>
     <wallHeightMetres>3</wallHeightMetres>
+    <darkWideCells>3</darkWideCells>
     <gapSeconds>3</gapSeconds>
     <fuelPhase>AttackRun</fuelPhase>
     <fuelReserveSeconds>60</fuelReserveSeconds>

@@ -161,7 +161,7 @@ The contact says who sees it, not by which sensor. Nothing yet shoots at a conta
 map for themself; a place on the world map is corrected by any newer picture, as a satellite's mark is.
 
 **What JS16 leaves out** [A]: **only an aircraft made to be flown by a display** (`AvionicsFit.needsPilotView`, hers alone) needs one for a run in the dark. Every
-other aircraft of the player's still makes its runs by night as by day, with a night sight or without, as before (card `f35-night-runs`). No other aircraft of
+other aircraft of the player's still makes its runs by night, with a night sight or without; without one they land wider since Framework 0.947.0 ([attack runs](aircraft-attack-runs.md), AR48). No other aircraft of
 ours is offered the display: it would need a heat warning to show.
 
 **Its cost, as built**: no radar, heat or listening sensor ticks. A picture is worked out only when a scope, the world map or home asks, at most every 30 ticks.
@@ -235,6 +235,14 @@ Two slices of their own, neither built. The owner's choice is the go for each [A
 - **Checked against** the Prowler's own jamming field over a battle (stays, and shares the pods: a pod jams a field or a radar, never both), the share between radar and radios
   (`AircraftJamming`), electronic warfare's EW4 and EW10, and the attack plans' own look at jammers. Its owner is another author: the button is ours, added in D'thorga Vehicles' tie-in, and nothing of theirs is changed.
 
+### What aircraft already here gained (`f35-s19`)
+
+- **JS24. Launch warners, and the Prowler's ears** [O, card `f35-older-sensors`: "That, and a heat warning for the military transports", one that sees launches only; the agent had leaned to the Prowler alone].
+  **Built** (Framework 0.947.0, Vehicles 0.184.0; test row 3318). A new kind of sensor, `LaunchWarning`, sees a missile leave the ground and nothing else: it shows no aircraft and draws no picture, so it is not
+  the F-35B's heat warning. It is on the Osprey, the C-27J, the C-17, the C-130 Hercules and the UH-60 [A: which ones; the C-295 and the civil machines are left out], in the sensor station outside, apart from
+  the radar warning receiver in the avionics bay. **What it adds**: with that receiver jammed or shot out, the crew still know, and chaff and flares still have their cue. The Prowler listens with the receivers in
+  its fin, with no direction-finding set fitted: a bearing to 1 degree and signals down to -120 dBm, the F-35B's figures [A]. It runs from the mission avionics, and is hurt where they are.
+
 ## Risk and settings
 
 | Behaviour | What can be lost | Grade | Setting |
@@ -275,9 +283,9 @@ Every option offered is listed; the agent's lean is in bold.
 | --- | --- | --- | --- |
 | `f35-jam-bands` | Which enemy radars can the F-35B's own radar jam? | **Those near its own frequency: short- and medium-range missiles** · Those and long-range missiles · Every one, radar stations too | Those near its own frequency: as built (28 Dec 2026) |
 | `f35-prowler-jams` | Should the Prowler jam enemy radars over the world map too? | **Yes, any radar, several at once** · Yes, one at a time as the F-35B does · No, only over a map as now | Yes, any radar, several at once (28 Dec 2026): slice `f35-s18` |
-| `f35-night-runs` | May the player's other aircraft make attack runs in the dark without a night sight? | Yes, as well as by day · **Yes, but they hit less well** · No, a night sight is needed | Waiting (asked 28 Dec 2026) |
+| `f35-night-runs` | May the player's other aircraft make attack runs in the dark without a night sight? | Yes, as well as by day · **Yes, but they hit less well** · No, a night sight is needed | Yes, but they hit less well (28 Dec 2026): built, [attack runs](aircraft-attack-runs.md), AR48 |
 | `f35-link-home-end` | What does a home need to be on the wide data link? | **Any working radio station or radar** · An upgrade for one of its radio stations · A terminal of its own to build | An upgrade for one of its radio stations (28 Dec 2026): slice `f35-s17` |
 | `f35-link-fitting` | Which of the player's other vehicles may carry the wide data link, as a fitting? | **Aircraft, and vehicles with a radar on a mast** · Every vehicle with a radio · None: the F-35B alone | Aircraft, and vehicles with a radar on a mast (28 Dec 2026): slice `f35-s17` |
 | `f35-camera-pictures` | Does an aircraft with a camera picture what it passes on the world map from the start? | **Only once the player switches it on** · From the start | Only once the player switches it on: as built (28 Dec 2026) |
-| `f35-older-sensors` | Should aircraft the player already has get these sensors? | **The Prowler gets listening gear** · That, and a launch-only heat warning for the military transports · None: hers alone | Waiting (asked 28 Dec 2026) |
+| `f35-older-sensors` | Should aircraft the player already has get these sensors? | **The Prowler gets listening gear** · That, and a launch-only heat warning for the military transports · None: hers alone | That, and a launch-only heat warning for the military transports (28 Dec 2026): built, JS24 |
 | `f35-open-doors` | How plain is she while a bay door is open? | **Plainer than anything she can hang: 1.0 m²** · As plain as one bomb on its pylon: 0.25 m² | Plainer than anything she can hang: as built (28 Dec 2026) |

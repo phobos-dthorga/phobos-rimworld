@@ -138,8 +138,11 @@ public static class AttackRunDrawing
                 GenDraw.DrawLineBetween(new Vector3(c.x - 0.15f, Y, c.z), new Vector3(c.x + 0.15f, Y, c.z), colour, 0.3f);
             }
         }
-        if (past || !layout.Plan.Targeted) return;
+        if (past) return;
         at.y = Y;
+        // In the dark with no night sight: how far from its mark it may land (AR48).
+        if (layout.Plan.Wide > 0f) GenDraw.DrawCircleOutline(at, layout.Plan.Wide + 0.5f, refused ? SimpleColor.Red : SimpleColor.Yellow);
+        if (!layout.Plan.Targeted) return;
         GenDraw.DrawCircleOutline(at, 0.9f, colour);
         if (layout.ReachCells > 0f) GenDraw.DrawCircleOutline(at, layout.ReachCells, colour);
         if (layout.SeekCells > 0f) GenDraw.DrawCircleOutline(at, layout.SeekCells, SimpleColor.Yellow);

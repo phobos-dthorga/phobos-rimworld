@@ -365,7 +365,7 @@ public static class AirCombat
         VehiclePawn? vehicle = flight?.Vehicle;
         if (vehicle == null) return;
         bool launched = warning == Warning.Launched;
-        // Framework 0.939.0 (JS10): a launch is seen by its flare too, by an aircraft with a heat warning, whatever deafens its receiver.
+        // Framework 0.939.0 (JS10): a launch is seen by its flare too, by an aircraft with a heat warning or a launch warner, whatever deafens its receiver.
         bool receiver = Works(vehicle, WarningQuantity) || launched && AircraftSensors.Warned(vehicle, false, "world");
         // Fired on the receiver's cue, or late, by eye, without it: either way a shot is answered while cartridges last.
         bool fired = launched && SpendSalvo(vehicle);

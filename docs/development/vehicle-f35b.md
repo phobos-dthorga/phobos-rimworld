@@ -375,7 +375,7 @@ Every option offered is listed, the agent's lean in bold [A]; the last column is
 | `f35-heavy-bomb` | Should she carry a 2,000 lb bomb under her wings? | **Yes, in the first batch** · Later · No | Yes, in the first batch |
 | `f35-picture-cap` | What is the most her pictures may cost, and may they be made? | **Up to US$5: her body and doors first** · Up to US$15: everything in one go · Not yet | **Up to US$5: her body and doors first** (28 Dec 2026). Her weapons' pictures are asked about once her body is picked |
 | `f35-osprey-exhaust` | Should the Osprey's exhaust burn and wear floors too? | **Yes, once the heat-proof pad can be built** · Yes, now · No, only jets | Yes, once the heat-proof pad can be built: "Gate this behind a setting." (28 Dec 2026) |
-| `f35-osprey-for-sale` | May the Osprey and the C-27J be bought whole too? | **Yes, both, after the research that builds them** · Yes, before any research · No, only the F-35B | Waiting (asked 28 Dec 2026) |
+| `f35-osprey-for-sale` | May the Osprey and the C-27J be bought whole too? | **Yes, both, after the research that builds them** · Yes, before any research · No, only the F-35B | Yes, both, after the research that builds them (28 Dec 2026): in Vehicles 0.184.0 |
 
 ## Who chose what
 

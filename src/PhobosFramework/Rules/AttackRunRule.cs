@@ -211,11 +211,15 @@ public static class AttackRunRule
     public static double Fuel(double cells, double speed, double perSecond) => speed <= 0 ? 0 : Math.Max(0, cells) / speed * Math.Max(0, perSecond);
 }
 
-/// <summary>What one gun pass fires: its rounds, and the line they are spread over, cells.</summary>
-public readonly record struct GunLinePlan(int Rounds, double Length)
+/// <summary>What one gun pass fires: its rounds, the line they are spread over, cells, and how far to each side of it they land in the dark with no
+/// night sight (0 with one, and by day).</summary>
+public readonly record struct GunLinePlan(int Rounds, double Length, double Wide = 0)
 {
     /// <summary>How far along the line a round lands: evenly spread (AR19).</summary>
     public double RoundAt(int round) => Rounds <= 0 ? 0 : (round + 0.5) * Length / Rounds;
+
+    /// <summary>How far to the right of the line a round lands (left where negative): on it, but for the dark (AR48).</summary>
+    public double RoundAside(int round) => DarkAimRule.RoundAside(round, Wide);
 
     /// <summary>How many rounds are due once her guns' aim point is this far along the line.</summary>
     public int Due(double aimAlong) => Length <= 0 ? 0 : Math.Clamp((int)Math.Floor(aimAlong * Rounds / Length + 0.5), 0, Rounds);

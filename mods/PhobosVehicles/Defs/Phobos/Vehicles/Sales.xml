@@ -2,8 +2,8 @@
 <Defs>
   <!--
     Our aircraft sold whole and flown in by their seller (D'thorga Vehicles 0.179.0; docs/development/vehicle-f35b.md, JK19 and JK23), after the
-    research that lets the colony build one. Only while dev mode is on until the owner has said whether these two are sold at all (the card
-    f35-osprey-for-sale): take devOnly out of each to sell it to everyone.
+    research that lets the colony build one (owner, 28 Dec 2026, by card: "Yes, both, after the research that builds each"). Sold to everyone since
+    0.184.0; <devOnly>true</devOnly> in one keeps it to dev mode.
     Each role's life in hours is authored: about a turboshaft's or turboprop's time between overhauls, the propellers' gearboxes and the hydraulic pump a
     little less, the flight controls more.
   -->
@@ -12,7 +12,6 @@
     <label>V-22 Osprey for sale</label>
     <description>A tiltrotor for 24 passengers or 5,600 kg, straight up or from a short roll.</description>
     <aircraft>Phobos_Osprey</aircraft>
-    <devOnly>true</devOnly>
     <research>
       <li>PhobosResearch_Osprey</li>
     </research>
@@ -31,7 +30,6 @@
     <label>C-27J Spartan for sale</label>
     <description>A transport aeroplane for people, vehicles and freight. It cannot hover, so it needs a strip to come in on.</description>
     <aircraft>Phobos_C27J</aircraft>
-    <devOnly>true</devOnly>
     <research>
       <li>PhobosResearch_C27J</li>
     </research>

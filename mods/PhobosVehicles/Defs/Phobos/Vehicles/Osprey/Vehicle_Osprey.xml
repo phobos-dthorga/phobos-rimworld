@@ -1072,6 +1072,16 @@
       <navigation>Full</navigation>
       <autopilot>true</autopilot>
       <warning>true</warning>
+      <!-- A launch warner (JS24, Framework 0.947.0; owner, 28 Dec 2026, by card): the AN/AAR-47 [S]. It sees a missile's motor light and nothing else, so it shows no
+           aircraft. It sits in the sensor station on the outside, apart from the warning receiver in the avionics bay: jammed or shot out, the
+           receiver still leaves the crew this. It draws nothing of its own [A]. -->
+      <sensors>
+        <li>
+          <kind>LaunchWarning</kind>
+          <role>SensorMount</role>
+          <load>avionics</load>
+        </li>
+      </sensors>
       <oxygen>true</oxygen>
       <cruisesHigh>true</cruisesHigh>
       <airTrack>

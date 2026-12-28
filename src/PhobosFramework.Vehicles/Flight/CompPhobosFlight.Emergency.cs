@@ -629,10 +629,11 @@ public partial class CompPhobosFlight
         double share = ForcedLandingRule.PartShare(slideTouch, slideWalls);
         string? wreck = swallowed ? "PhobosFlight_SpotGround".Translate().Resolve()
             : slideWalls > ForcedLandingRule.WreckedAbove ? "PhobosFlight_DownTooHard".Translate().Resolve() : blocked;
-        if (Seen.Wants("aircraft.slid", v, wreck != null || IsRaider ? "wrecked" : "mendable"))
+        string left = wreck != null ? "wrecked" : IsRaider ? "raiders" : "mendable";
+        if (Seen.Wants("aircraft.slid", v, left))
         {
             double drawn = DownLayoutNow()?.Slide.Cells ?? -1;
-            Seen.Note("aircraft.slid", v, wreck, wreck != null || IsRaider ? "wrecked" : "mendable", new List<KeyValuePair<string, double>>
+            Seen.Note("aircraft.slid", v, wreck, left, new List<KeyValuePair<string, double>>
             {
                 new("cells", slideGone), new("drawn", drawn), new("apart", Math.Abs(slideGone - drawn)), new("touch", slideTouch), new("walls", slideWalls), new("parts", share),
             });
@@ -649,7 +650,7 @@ public partial class CompPhobosFlight
         Rot4 rot = FlightRules.Rot4For(heading);
         IntVec3 cell = FlightRules.CellFor(v, x, z, new Rot8(rot));
         string? wreck = FlightRules.SpotRefusal(v, cell, rot, forced: true);
-        Seen.Note("aircraft.fell", v, wreck, wreck != null || IsRaider ? "wrecked" : "mendable");
+        Seen.Note("aircraft.fell", v, wreck, wreck != null ? "wrecked" : IsRaider ? "raiders" : "mendable");
         SoundDefOf.MetalHitImportant.PlayOneShot(new TargetInfo(v.Position, v.Map));
         FleckMaker.ThrowDustPuffThick(TrueCenter, v.Map, 4f, new Color(0.6f, 0.55f, 0.45f));
         HurtAboard(v, (float)FlightPathRule.ForcedLandingHarm(0));
@@ -662,12 +663,17 @@ public partial class CompPhobosFlight
         VehiclePawn v = Vehicle;
         NamedArgument who = v.LabelShort.Named("VEHICLE");
         aside = 0f;
-        if (wreck == null && !IsRaider)
+        if (wreck == null)
         {
             HurtParts(v, (float)share);
+            if (IsRaider)
+            {
+                RaiderRests(cell, rot, share);
+                return;
+            }
             if (v.GetStatValue(VehicleStatDefOf.BodyIntegrity) < 0.01f) wreck = "PhobosFlight_WhyAirframe".Translate().Resolve();
         }
-        if (wreck != null || IsRaider)
+        if (wreck != null)
         {
             Spill(v, 1);
             Wreck(cell, wreck);

@@ -4,6 +4,22 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.184.0] - 2026-12-28 - Draft
+
+Two of the owner's answers of 28 Dec 2026: slice f35-s19 (docs/development/vehicle-f35b-signature-sensors.md, JS24; docs/development/vehicle-f35b-keeping.md, JK19 and JK23; test rows 3318 to 3320). Needs
+D'thorga Framework 0.947.0. The figures are agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **You can buy a V-22 Osprey or a C-27J Spartan, flown in by its seller**, once you know how to build one. Use the comms console: a close ally with spacer technology asks 18,000 silver for the Osprey and 15,000
+  for the Spartan, half when you order and half as it lands. It needs a free aircraft stand or a clear strip.
+- **Five transports see a missile launch by its flare**: the Osprey, the Spartan, the C-17, the C-130 Hercules and the UH-60 Black Hawk. It matters when their warning receiver is jammed or shot out.
+- **The EA-6B Prowler finds radars by listening**, with no direction-finding set fitted and three times as exactly as one. Needs D'thorga Signals and Society.
+
+### Save compatibility
+
+- Safe to update mid-game. Aircraft you already have gain these too.
+
 ## [0.183.0] - 2026-12-28 - Draft
 
 Pictures for a dry dock's gear (assets/phobos-vehicles/requests/harbour-gear-paid.json; docs/development/strategic-submarine-yard.md, YD26), made for the owner on 28 Dec 2026 and put in by the agent, as

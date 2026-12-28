@@ -272,8 +272,10 @@ For **aircraft that fly over the map**, such as our [Osprey and Spartan](osprey-
 - **On open ground it can be mended where it stands.** Where it hits too hard, or rests on deep water or among walls, it is wrecked.
 - **Everyone aboard is hurt**, a little on open ground and badly against a wall. **Its fuel spills and may burn**: the more aboard, the likelier. Get everyone out.
 - **Badly damaged, it refuses to take off** until it is mended.
-- **A fast aircraft is harder to hit** when it crosses in front of the gun, not when it flies straight at it. Combat Extended has its own way for this.
-- **A raiders' aircraft that comes down is always a wreck**, never yours.
+- **A fast aircraft is harder to hit** when it crosses in front of the gun, not when it flies straight at it (Combat Extended has its own way).
+- **What a raiders' aircraft leaves depends on how it came down.** Smashed into something, nothing. Burning, or too broken to
+  fly: a hull to take apart. Whole: its people wreck it, if anyone aboard or close by is awake and has working hands.
+  **If nobody can, select it, press Claim, and it is yours to mend.**
 
 **Aircraft can be shot down over a map**, in the settings under **Aircraft and sling loads**, turns it off. Then only lost engines, fuel or crew bring one down, straight down.
 
@@ -316,6 +318,7 @@ and can hurt people in its seats. **It comes down at a crash site only if it can
 - **A prompt names the danger** before you send it near one.
 - **Warning receivers** (the Harrier, Hind, Mongoose, Apache, Alligator, Chinook and Caracal) tell you when a radar tracks, locks on or
   launches, and **sound a tone** when a guided missile is launched at your aircraft.
+- **Launch warners** (the Osprey, Spartan, C-17, Hercules and Black Hawk) still see a launch while that receiver is jammed or shot out.
 - **Low flyers are seen later**: helicopters and the low cruise stay under the radar's horizon longer.
 - **The transponder** (button **Transponder answers everyone**, on the map and in flight) comes switched off. **Turn it on through
   neutral skies, and off over enemy ground**:

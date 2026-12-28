@@ -15,7 +15,7 @@
 
   <!-- The settings -->
   <PhobosVehicleSystems_SettingHullsStay>Destroyed vehicles leave a hull</PhobosVehicleSystems_SettingHullsStay>
-  <PhobosVehicleSystems_SettingHullsStayDesc>A vehicle destroyed on a map, yours or anyone's, leaves its hull where it fell. Taken apart, a hull gives salvaged vehicle parts, worth a quarter of the vehicle, which pay for a part fitted at the salvaged grade. A raiders' aircraft brought down still leaves nothing.</PhobosVehicleSystems_SettingHullsStayDesc>
+  <PhobosVehicleSystems_SettingHullsStayDesc>A vehicle destroyed on a map, yours or anyone's, leaves its hull where it fell. Taken apart, a hull gives salvaged vehicle parts, worth a quarter of the vehicle, which pay for a part fitted at the salvaged grade. A raiders' aircraft smashed to pieces leaves nothing.</PhobosVehicleSystems_SettingHullsStayDesc>
   <PhobosVehicleSystems_SettingLostConvoysStay>Lost convoys stay where they stopped</PhobosVehicleSystems_SettingLostConvoysStay>
   <PhobosVehicleSystems_SettingLostConvoysStayDesc>When the last colonist of a convoy dies on the road, its vehicles, their cargo and anyone else aboard stay on the world map where it stopped, for a caravan to come back for. Off, they are lost with the convoy, as before.</PhobosVehicleSystems_SettingLostConvoysStayDesc>
 

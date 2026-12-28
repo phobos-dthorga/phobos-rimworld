@@ -238,7 +238,7 @@ message says when it reaches the crew.
 ## Hulls and wrecks
 
 - **A destroyed vehicle leaves its hull** (the setting **Destroyed vehicles leave a hull**, on by default): yours or anyone's,
-  where it fell. A raiders' aircraft brought down leaves nothing.
+  where it fell. A raiders' aircraft smashed to pieces leaves nothing; one that comes to rest [may](aircraft-and-sling-loads.md#shot-down-over-a-map).
 - **Mark it to Deconstruct**: it gives **salvaged vehicle parts**, worth a quarter of the vehicle, on top of the quarter of its
   materials Vehicle Framework drops where it is destroyed.
 - **A vehicle that dies burning leaves a burnt-out hull**, named so, which gives **half** the salvaged parts.

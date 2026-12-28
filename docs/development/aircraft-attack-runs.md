@@ -1,6 +1,6 @@
 # Attack runs and sorties, for any aircraft of ours (23 Dec 2026)
 
-**Status (28 Dec 2026):** slice `ar-s1` is built (Framework 0.876.0, Vehicles 0.173.0): the run kit and the gun line, AR1 to AR19 ([what was built and what differs](#what-ar-s1-built-and-how-it-differs-from-the-design)). **`ar-s5` is built** (Framework 0.879.0 and 0.879.1, Vehicles 0.174.0 and 0.175.0, Patches 0.67.0): the Osprey's belly minigun flies the gun line, so does a fixed .50 nose gun as a new upgrade, guns are filled by many hands, and the drop pass is laid on the same placer ([what was built](#what-ar-s5-built-and-how-it-differs-from-the-design)). **`ar-s2` is built** (Framework 0.919.0): rockets, plain bombs, fire bombs, cluster bombs, guided bombs and missiles at a radar, AR20 to AR25, flown with test loads until an aircraft carries its own ([what was built](#what-ar-s2-built-and-how-it-differs-from-the-design)); its missile finds radars that are buildings since Framework 0.944.0 ([how](#radar-buildings-found-by-the-missile-framework-09440)). **`ar-s3` is built** (Framework 0.922.0): the sortie, with its reach drawn on the world map, the fuel for the time over the place chosen before she goes, and the point she circles picked where the place is open, AR28 to AR34 ([what was built](#what-ar-s3-built-and-how-it-differs-from-the-design)). **`ar-s4` is built** (Framework 0.923.0): an aircraft can be shot down over a map, and glides, is pointed at open ground and slides to a stop, AR35 to AR40 and AR45, behind its setting, which starts on ([what was built](#what-ar-s4-built-and-how-it-differs-from-the-design)). AR26, AR27, AR43 and AR46 are designed, not built. **The owner answered its six cards the same day** ([the answers](#open-questions-as-cards)). This is tracker row MV10 (attack runs, damage and fire on a
+**Status (28 Dec 2026):** slice `ar-s1` is built (Framework 0.876.0, Vehicles 0.173.0): the run kit and the gun line, AR1 to AR19 ([what was built and what differs](#what-ar-s1-built-and-how-it-differs-from-the-design)). **`ar-s5` is built** (Framework 0.879.0 and 0.879.1, Vehicles 0.174.0 and 0.175.0, Patches 0.67.0): the Osprey's belly minigun flies the gun line, so does a fixed .50 nose gun as a new upgrade, guns are filled by many hands, and the drop pass is laid on the same placer ([what was built](#what-ar-s5-built-and-how-it-differs-from-the-design)). **`ar-s2` is built** (Framework 0.919.0): rockets, plain bombs, fire bombs, cluster bombs, guided bombs and missiles at a radar, AR20 to AR25, flown with test loads until an aircraft carries its own ([what was built](#what-ar-s2-built-and-how-it-differs-from-the-design)); its missile finds radars that are buildings since Framework 0.944.0 ([how](#radar-buildings-found-by-the-missile-framework-09440)). **`ar-s3` is built** (Framework 0.922.0): the sortie, with its reach drawn on the world map, the fuel for the time over the place chosen before she goes, and the point she circles picked where the place is open, AR28 to AR34 ([what was built](#what-ar-s3-built-and-how-it-differs-from-the-design)). **`ar-s4` is built** (Framework 0.923.0): an aircraft can be shot down over a map, and glides, is pointed at open ground and slides to a stop, AR35 to AR40 and AR45, behind its setting, which starts on ([what was built](#what-ar-s4-built-and-how-it-differs-from-the-design)). **`ar-s7` is built** (Framework 0.947.0): what a raiders' aircraft leaves when it comes down, and runs in the dark, [AR47 and AR48](#two-answers-of-28-december-2026-framework-09470). AR26, AR27, AR43 and AR46 are designed, not built. **The owner answered its six cards the same day** ([the answers](#open-questions-as-cards)). This is tracker row MV10 (attack runs, damage and fire on a
 shoot-down, an emergency landing, wobble), designed as a shared kit in D'thorga Framework. Its slices are in `config/designs/ar.json`, and what is
 still open is a card on the Decisions page (`ar-` ids). Its first user is [the F-35B](vehicle-f35b.md).
 
@@ -318,6 +318,7 @@ In `config/designs/ar.json`; each is its own session.
 | `ar-s3` | **Built** (Framework 0.922.0). The sortie: reach rings, time over the target, over the target, going home (AR28 to AR34) | `ar-s1`, `ao-s2` |
 | `ar-s4` | **Built** (Framework 0.923.0). Being shot at over a map: disable before destroy, the emergency landing, fire, wobble, behind its setting, which starts on; players told first (AR35 to AR40, AR45) | `ar-s1` |
 | `ar-s5` | **Built** (Framework 0.879.0 and 0.879.1). Rearming guns by many hands; the Osprey's belly gun on the gun line, then her fixed nose gun; the drop pass on the new placer (AR41, AR42) | `ar-s1` |
+| `ar-s7` | **Built** (Framework 0.947.0). Two answers of 28 Dec 2026: what a raiders' aircraft leaves (AR47), and runs in the dark (AR48) | `ar-s4` |
 | `ar-s6` | Sketch: side guns in a circle, the dive, other authors' aircraft, and the kinds the jet leaves: rockets on the Osprey, incendiaries and cluster bombs on the C-27J (AR26, AR27, AR43, AR46) | `ar-s2` |
 
 ## What ar-s1 built, and how it differs from the design
@@ -563,7 +564,7 @@ open map**; between places on the world map nothing changed.
 length drawn beside the length slid.
 
 **Other choices of the agent's, for the owner to revise**: **Cut the engines** keeps its old fall, since it is the player's own order; **raiders' aircraft** glide and slide as ours do and
-**always end as a wreck** (card `ar-raider-down`); a crewless one gives a message where a crewed one gives a letter; "hurt" is an engine out, controls under 85% or an airframe
+**always ended as a wreck** until Framework 0.947.0 ([AR47](#two-answers-of-28-december-2026-framework-09470)); a crewless one gives a message where a crewed one gives a letter; "hurt" is an engine out, controls under 85% or an airframe
 under half; the swing is up to 2 cells for worn controls, 0.6 for gusts and 1.5 more for both, from 14 to 37 knots of wind, over 5 seconds; the glide is 14 at 62 m/s on wings and 4 at
 30 m/s on rotors, **authored figures, not any aircraft's own**.
 
@@ -575,6 +576,35 @@ in the letter, the button and the guide; Escape leaves the pointing and she keep
 one layout, its people counted once a second. Nothing for an aircraft on the ground that is not selected. **Not measured.**
 
 **What it leaves**: a deep-water ditching is a wreck (the raft is WB11's); a beacon (SV110), since she is in plain view; the pilot's ejection and the wreck to be salvaged, with the jet (`f35-s9`).
+
+## Two answers of 28 December 2026 (Framework 0.947.0)
+
+Slice `ar-s7`. Test rows 3307, 3316 and 3317. **Not seen** in the running game by the agent.
+
+- **AR47. What a raiders' aircraft leaves follows from how it came down** [O, card `ar-raider-down`: "A mix of all three depending on circumstances? Chance only comes into it as a last
+  choice."; the agent had leaned to nothing left, as before]. Chance is not needed: what happened to it says which. Asked in the order things happen [A: the order and the tests], in one rule,
+  `RaiderDownRule`:
+
+  | What happened | What is left |
+  | --- | --- |
+  | It hit something too hard, or stopped in deep water or among walls | **Nothing** |
+  | It came to rest and its fuel caught | **A burnt-out hull**, with half the parts |
+  | It came to rest with too little airframe or controls left to fly by | **A hull** |
+  | It came to rest whole, and its owners are no enemies of ours | **A hull**: they gave it up, and it is not ours to take |
+  | It came to rest whole, and one of its people aboard or within 12 cells (the distance that guards a vehicle from being claimed) is awake and can use their hands | **A hull**: they wrecked it themselves |
+  | It came to rest whole, with nobody fit to wreck it | **It stands there**, badly hurt, its people laid beside it and its cargo aboard, for whoever claims it by the order that claims any vehicle |
+
+  **So a prize is earned**: its crew have to be hurt before it comes down, or killed by the landing, and nobody of theirs may be near. A hull's parts are worth a quarter of the aircraft, which
+  for an Osprey is much. The setting **Destroyed vehicles leave a hull** still decides whether hulls stay. With its crew lost on the ground its raiders still wreck it; that leaves a hull now too [A].
+  **The other way round**: ours come down by the same landing, and an enemy claims nothing yet.
+- **AR48. A run in the dark lands wider** [O, card `f35-night-runs`: "Yes, but they hit less well"]. In the dark that blunts an aircraft's aim in ordinary fire, with neither a night sight nor a
+  pilot's display working aboard, each kind lands wider by its own figure (`darkWideCells`) [A]: guns 1 cell to each side of the line, rockets 2, bombs 3, fire bombs 2, cluster bombs 4. A guided bomb
+  strays, by 3, only when it falls for want of a signal; a missile that homes never does. **No dice** [A, by the shared rule]: a gun's rounds follow a fixed pattern across the wider strip, and a
+  bomb goes where the crew's slow weave has carried them at the moment it leaves, so the same run at another second lands elsewhere. **It is seen before the order**: the label says DARK and how far, each
+  mark has its ring, and people of ours are counted out to the ring's edge. Under the setting **Sights and weather affect an aircraft's aim**, and for every faction's aircraft. The night sight is
+  a fitting any aircraft of ours takes.
+
+**Its cost**: one look at the aircraft's people and those within 12 cells, once as it stops; a sum for each round or bomb as it leaves. Nothing else runs.
 
 ## What a next game would need
 
@@ -596,6 +626,7 @@ Every option offered is listed, the agent's lean in bold [A]; the last column is
 | `ar-bomblet-picture` | Which picture should an unexploded bomblet have? (asked 28 Dec 2026) | Keep the drawn one · **A painted one** | A painted one (28 Dec 2026) |
 | `ar-target-light` | May a person on the ground carry a light for guided bombs? (asked 28 Dec 2026) | **Yes, a light to carry** · Yes, and drones may carry one · Aircraft only | Aircraft only (28 Dec 2026) |
 | `ar-over-hours` | Which times over a place may be chosen? (asked 28 Dec 2026) | **1, 2, 4 or 8 hours** · 2, 6, 12 or 24 hours · By attack runs instead | 1, 2, 4 or 8 hours (28 Dec 2026) |
+| `ar-raider-down` | What should become of a raiders' aircraft that comes to rest whole? (asked 28 Dec 2026) | **Lost, with nothing left of it** · A hull to take apart · Yours to capture and mend | Their own answer: "A mix of all three depending on circumstances? Chance only comes into it as a last choice" (28 Dec 2026): AR47 |
 | `ar-other-carriers` | Which aircraft first carries the rockets, incendiaries and cluster bombs the jet does not? | **The Osprey, with rockets** · The C-27J · A later aircraft | Their own answer: "Both the Osprey and C-27J as suggested each by you?" |
 
 ## Who chose what

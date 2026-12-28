@@ -1589,9 +1589,15 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         HurtAboard(v, (float)FlightPathRule.ForcedLandingHarm(m));
         string? wreck = FlightRules.SpotRefusal(v, cell, rot, forced: true);
         NamedArgument who = v.LabelShort.Named("VEHICLE");
-        if (wreck != null || IsRaider)
+        if (wreck != null)
         {
             Wreck(cell, wreck);
+            return;
+        }
+        if (IsRaider)
+        {
+            HurtParts(v, (float)ForcedLandingRule.FallPartShare);
+            RaiderRests(cell, rot, ForcedLandingRule.FallPartShare);
             return;
         }
         PutDown(cell, rot);
@@ -1612,19 +1618,21 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         EnginesOffAfterLanding(v);
     }
 
-    /// <summary>It is lost where it came down: said, its cargo set down beside it, and destroyed through Vehicle Framework.</summary>
-    void Wreck(IntVec3 cell, string? wreck)
+    /// <summary>It is lost where it came down: said, its cargo set down beside it, and destroyed through Vehicle Framework. For a raiders' aircraft that
+    /// came to rest first, <paramref name="hull"/> says why it is a hull now (AR47).</summary>
+    void Wreck(IntVec3 cell, string? wreck, RaiderDownWhy hull = RaiderDownWhy.Smashed)
     {
         VehiclePawn v = Vehicle;
         NamedArgument who = v.LabelShort.Named("VEHICLE");
         bool wasRaider = IsRaider;
         if (wasRaider)
         {
-            // Framework 0.157.0: a raiders' aircraft that comes down is always a wreck, never a prize (the owner's choice).
             LostToHome();
             raider = null;
             Seen.Note("aircraft.raider", v, variant: "shot-down");
-            Messages.Message("PhobosFlight_MsgRaiderDown".Translate(who, (v.Faction?.Name ?? "").Named("FACTION")).Resolve(), new TargetInfo(cell, v.Map),
+            string text = ("PhobosFlight_MsgRaiderDown" + (hull == RaiderDownWhy.Smashed ? "" : hull.ToString())).Translate(who, (v.Faction?.Name ?? "").Named("FACTION")).Resolve();
+            if (hull != RaiderDownWhy.Smashed && VehicleHulls.Leaves(v)) text += " " + "PhobosFlight_MsgRaiderDownHull".Translate().Resolve();
+            Messages.Message(text, new TargetInfo(cell, v.Map),
                 v.Faction != null && v.Faction.HostileTo(Faction.OfPlayer) ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NegativeEvent);
         }
         else
@@ -1636,10 +1644,9 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         FlightRegistry.Remove(this);
         StopTicking();
         UnloadBeforeWreck(v, cell);
-        // Fault-read W9 (Framework 0.167.0): through Vehicle Framework's own destruction, its wreck left as the design says; a raiders'
-        // aircraft leaves none, so it is never a prize.
-        // Framework 0.187.0: with hulls left on, a raiders' aircraft still leaves none (the owner's choice: never a prize).
-        using (wasRaider ? VehicleHulls.Suppress() : null) v.Kill(null, DestroyMode.KillFinalize, spawnWreckage: !wasRaider);
+        // Fault-read W9 (Framework 0.167.0): through Vehicle Framework's own destruction, its wreck left as the design says.
+        // Framework 0.947.0 (AR47): a raiders' aircraft smashed to pieces leaves nothing; one that came to rest leaves its hull, where hulls stay.
+        using (wasRaider && hull == RaiderDownWhy.Smashed ? VehicleHulls.Suppress() : null) v.Kill(null, DestroyMode.KillFinalize, spawnWreckage: !wasRaider);
     }
 
     /// <summary>

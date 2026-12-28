@@ -83,7 +83,8 @@ that overturns an earlier one says so. Engine rows from the same records are in 
 | 19 Nov | Generic fittings serve every aircraft; trees its own | owner | Stretchers, tanks, hook, oxygen | [os], The first batch |
 | 19 Nov | Raiders may come by air, a setting, on; the aircraft then leaves | owner | Free transport, as drop pods | [fo], Built: a raider's flight |
 | 19 Nov | They land past the turrets, rope in, or come close | owner | "A mix of all three" | [fo], Built: a raider's flight |
-| 19 Nov | A raiders' aircraft is a wreck, never a prize | owner | No free aircraft | [fo], Built: a raider's flight |
+| 19 Nov | A raiders' aircraft is a wreck, never a prize | owner | No free aircraft. **Overturned 28 Dec** | [fo], Built: a raider's flight |
+| 28 Dec | Nothing, a hull or a prize, by how it came down | owner | "A mix of all three"; chance a last choice, and none is needed | [Attack runs](../aircraft-attack-runs.md), AR47 |
 | 19 Nov | An arrival mode for attack-now raids; three aircraft at most | agent choice | No Harmony; VTOL Raids' limit | [fo], Built: a raider's flight |
 | 19 Nov | Stock helicopters: a speed floor of 4 cells a second | agent choice | Else slower than walking | [fo], Built: stock helicopters on our flight |
 | 19 Nov | Passengers on oxygen only with a cabin fitting | owner | Overturns 18 Nov | [fo], Built: the cruising height |

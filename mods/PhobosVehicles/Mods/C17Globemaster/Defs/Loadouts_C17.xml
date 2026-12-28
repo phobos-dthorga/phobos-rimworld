@@ -112,6 +112,16 @@
       <!-- The AN/AAR-47 missile warning system and AN/ALE-47 flare dispensers (secondary: Airforce Technology); 56 of the Air Force's carry
            the LAIRCM laser jammer as well, which this does not model. Its cartridge load was not found: 120, authored. -->
       <warning>true</warning>
+      <!-- A launch warner (JS24, Framework 0.947.0; owner, 28 Dec 2026, by card): the AN/AAR-47 named above. It sees a missile's motor light and nothing else, so it shows no
+           aircraft. It sits in the sensor station on the outside, apart from the warning receiver in the avionics bay: jammed or shot out, the
+           receiver still leaves the crew this. It draws nothing of its own [A]. -->
+      <sensors>
+        <li>
+          <kind>LaunchWarning</kind>
+          <role>SensorMount</role>
+          <load>avionics</load>
+        </li>
+      </sensors>
       <countermeasures>true</countermeasures>
       <countermeasureCartridges>120</countermeasureCartridges>
       <oxygen>true</oxygen>

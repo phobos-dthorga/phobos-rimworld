@@ -6,8 +6,8 @@ namespace Phobos.Framework.Rules;
 /// How far an aircraft flies on its fuel, from what it weighs (D'thorga Framework 0.928.0, slice f35-s3.1; docs/development/vehicle-f35b-stores.md,
 /// "What the page showed", finding 5): Breguet's range sum. The fuel burnt over a kilometre is in proportion to the weight at that moment, so a
 /// laden aircraft burns more and an emptying tank stretches the rest. One constant per aircraft, in kilometres, holds its cruise speed, its
-/// wings and its engine together; what hangs outside takes a share more for every kilometre. Game-free. The F-35B's constant is worked out from
-/// her published combat radius, and every case of her record's table is a test.
+/// wings and its engine together; what hangs outside takes a share more for every kilometre. Game-free. The F-35B's true constant is worked out
+/// from her published combat radius, and every case of her record's table is a test; her Def multiplies it, as the whole fleet's reach is stretched.
 /// </summary>
 public static class WorldRangeRule
 {

@@ -107,6 +107,18 @@
       <!-- Its whole purpose is hearing enemy radars: the ALQ-99's receivers warn it (agent's inference; no separate warning receiver in
            service was found). -->
       <warning>true</warning>
+      <!-- And its trade (JS24, Framework 0.947.0; owner, 28 Dec 2026, by card): the same receivers take bearings on every radar and radio they hear,
+           with no direction-finding set fitted, three times as exact as one: a degree against its three, and signals ten times weaker [A, the
+           F-35B's figures]. They sit where the ICAP upgrades go, and run from the mission avionics. -->
+      <sensors>
+        <li>
+          <kind>Listening</kind>
+          <role>EwReceivers</role>
+          <load>missionAvionics</load>
+          <errorDegrees>1</errorDegrees>
+          <floorDbm>-120</floorDbm>
+        </li>
+      </sensors>
       <!-- ALE-39 chaff and flare dispensers (secondary, read only in a search extract). No cartridge count was found: 60 is authored, a
            quarter of the A-10's 240. -->
       <countermeasures>true</countermeasures>

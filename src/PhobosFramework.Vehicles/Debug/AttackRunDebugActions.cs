@@ -173,6 +173,11 @@ public static class AttackRunDebugActions
             HashSet<VehicleComponent> kept = comp.PartsOf("Engine").Concat(Controls(v)).ToHashSet();
             foreach (VehicleComponent part in v.statHandler.components.Where(p => !kept.Contains(p)).ToList()) comp.BreakPart(part, Mathf.Max(0f, part.HealthPercent - 0.05f));
         });
+        // Nobody can fly it, so it falls; and nobody of its own is fit to wreck it once it is down (AR47).
+        Add("Everyone aboard asleep", (v, _) =>
+        {
+            foreach (Pawn pawn in v.AllPawnsAboard.ToList()) HealthUtility.TryAnesthetize(pawn);
+        });
         Add("Every part mended", (v, comp) =>
         {
             foreach (VehicleComponent part in v.statHandler.components.ToList()) comp.RestorePart(part, 1f);

@@ -142,6 +142,26 @@
       ]
     },
     {
+      "id": "ar-s7",
+      "name": "Two answers of 28 Dec 2026: what a raiders' aircraft leaves follows from how it came down (nothing, a hull, or one to claim), and a run in the dark with no night sight lands wider",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Flight/",
+        "src/PhobosFramework/Rules/",
+        "record: docs/development/aircraft-attack-runs.md"
+      ],
+      "go": {"date": "2026-12-28", "words": "A mix of all three depending on circumstances? Chance only comes into it as a last choice (card ar-raider-down); Yes, but they hit less well (card f35-night-runs)"},
+      "after": [
+        "ar-s4"
+      ],
+      "rows": [
+        "AR47",
+        "AR48"
+      ],
+      "tests": ["3307", "3316", "3317"],
+      "built": [{"mod": "PhobosFramework", "version": "0.947.0"}]
+    },
+    {
       "id": "ar-s6",
       "name": "Side guns in a circle, the dive, other authors' aircraft taking a kind in XML, and the kinds of weapon the F-35B leaves to others: rockets on the Osprey, incendiaries and cluster bombs on the C-27J",
       "state": "sketch",

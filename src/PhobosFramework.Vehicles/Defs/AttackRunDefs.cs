@@ -82,6 +82,11 @@ public class PhobosAttackRunKindDef : Def
     [MustTranslate] public string unitsLabel = "rounds";
     [MustTranslate] public string goneLabel = "fired";
 
+    /// <summary>In the dark with no night sight working, how much wider it lands, cells: how far to each side of its line a gun's rounds are spread, and
+    /// how far from its mark a thing let go may come down (AR48). 0: the dark makes no difference. A guided one is guided, and strays only where it
+    /// falls for want of a signal.</summary>
+    public float darkWideCells;
+
     /// <summary>With several aircraft on one run (AR8): the seconds between one leaving the line and the next reaching it.</summary>
     public float gapSeconds = 3f;
     /// <summary>The flight phase her engines are in on the run (AR13), by the flight profile's name for it. A profile that does not list it
@@ -107,6 +112,7 @@ public class PhobosAttackRunKindDef : Def
         if (speedShare <= 0f || speedShare > 1f) yield return "speedShare is a share of her top speed, above 0 and at most 1";
         if (heightMetres <= 0f) yield return "heightMetres is above 0";
         if (leavesLabel.NullOrEmpty()) yield return "leavesLabel says where the weapon leaves (guns open)";
+        if (darkWideCells is < 0f or > 20f) yield return "darkWideCells is from 0 to 20 cells";
         if (unitsLabel.NullOrEmpty() || goneLabel.NullOrEmpty()) yield return "unitsLabel and goneLabel name what it fires and one that is gone (rounds, fired)";
         if (shape != RunShape.GunLine)
         {

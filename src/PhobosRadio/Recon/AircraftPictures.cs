@@ -30,8 +30,8 @@ public sealed class AircraftRoll : IExposable
 /// <summary>
 /// Pictures an aircraft takes of what it passes on the world map (Radio 0.569.0; JS9 in docs/development/vehicle-f35b-signature-sensors.md): the recon satellites'
 /// own pictures, read at the same desks and ageing as theirs do, but brought home in the aircraft and not sent down. It looks at one place at a time: by day
-/// a picture in light, by night one in heat, sharp because it is near. Off until the player switches it on, for each picture takes a reader two hours [the
-/// agent's choice, for the owner to revise: card f35-camera-pictures].
+/// a picture in light, by night one in heat, sharp because it is near. Off until the player switches it on, for each picture takes a reader two hours (owner,
+/// 28 Dec 2026, by card).
 /// <para>What an aircraft is and whether its camera works is the vehicle part's to say; this holds the pictures. Cost: nothing while none is switched on; then a
 /// walk over the world's objects at each look of an aircraft in flight.</para>
 /// </summary>

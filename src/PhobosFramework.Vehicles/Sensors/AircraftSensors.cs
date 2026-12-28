@@ -14,6 +14,9 @@ public enum SensorKind
     Radar,
     /// <summary>Sees heat in every direction without sending: aircraft by their engines, missiles by their motors (JS10).</summary>
     HeatWarning,
+    /// <summary>Sees a missile's motor light, whatever the missile homes on, and nothing else: an older aircraft's launch warner (JS24; Framework 0.947.0). It
+    /// shows no aircraft and puts nothing on any picture.</summary>
+    LaunchWarning,
     /// <summary>Hears radars and radios and tells which way they are, and where from two bearings (JS11), as a fitted direction-finding set does.</summary>
     Listening,
     /// <summary>A camera that looks at one place at a time, by day and by its heat at night (JS9).</summary>
@@ -197,17 +200,22 @@ public static class AircraftSensors
     public static double Air(Map? map) => map == null ? 1.0 : Math.Min(1.0, map.weatherManager.CurWeatherAccuracyMultiplier);
 
     /// <summary>
-    /// Whether a launch at her is seen by its flare, whatever the missile homes on: her heat warning works. It neither hears nor sends, so a jammer that deafens
+    /// Whether a launch at her is seen by its flare, whatever the missile homes on: her heat warning works, or her launch warner. It neither hears nor sends, so a jammer that deafens
     /// her warning receiver does nothing to it.
     /// </summary>
-    public static bool SeesLaunch(VehiclePawn vehicle) => Working(vehicle, SensorKind.HeatWarning) != null;
+    public static bool SeesLaunch(VehiclePawn vehicle) =>
+        Working(vehicle, SensorKind.HeatWarning) != null || Working(vehicle, SensorKind.LaunchWarning) != null;
 
     /// <summary>Whether her crew knows at once of a launch at her: by the warning receiver, or by the flare.</summary>
     internal static bool Warned(VehiclePawn vehicle, bool receiver, string where)
     {
         if (receiver) return true;
         if (!SeesLaunch(vehicle)) return false;
-        if (Seen.Wants("aircraft.launch-seen-by-heat", vehicle, where)) Seen.Note("aircraft.launch-seen-by-heat", vehicle, null, where);
+        if (Working(vehicle, SensorKind.HeatWarning) != null)
+        {
+            if (Seen.Wants("aircraft.launch-seen-by-heat", vehicle, where)) Seen.Note("aircraft.launch-seen-by-heat", vehicle, null, where);
+        }
+        else if (Seen.Wants("aircraft.launch-seen-by-warner", vehicle, where)) Seen.Note("aircraft.launch-seen-by-warner", vehicle, null, where);
         return true;
     }
 

@@ -484,6 +484,25 @@
         "JS22",
         "JS23"
       ]
+    },
+    {
+      "id": "f35-s19",
+      "name": "What aircraft already here gained: a launch warner on the military transports, the EA-6B Prowler listening with its own receivers, and the Osprey and the C-27J sold whole",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Sensors/",
+        "mods/PhobosVehicles/",
+        "record: docs/development/vehicle-f35b-signature-sensors.md"
+      ],
+      "go": {"date": "2026-12-28", "words": "That, and a heat warning for the military transports (card f35-older-sensors); Yes, both, after the research that builds each (card f35-osprey-for-sale)"},
+      "after": [
+        "f35-s5"
+      ],
+      "rows": [
+        "JS24"
+      ],
+      "tests": ["3318", "3319"],
+      "built": [{"mod": "PhobosFramework", "version": "0.947.0"}, {"mod": "PhobosVehicles", "version": "0.184.0"}]
     }
   ]
 }

@@ -74,9 +74,11 @@ public partial class CompPhobosFlight
         RunStation station = weapon.Station(plan.Drops[index].station);
         FlightPose left = ReleaseLanding.Point(Pose, station.Along, station.Aside);
         float height = Mathf.Max(1f, climb * Props.flightHeightMetres);
-        StoreLanding landing = ReleaseLanding.Where(map, r.Line, plan, index, RunPlan.HeightMetres(this, kind), RunSpeed(kind), r.Aims);
-        FlightPose to = landing.At;
         int now = Find.TickManager.TicksGame;
+        // In the dark with no night sight it strays by where the crew have weaved to as it leaves (AR48).
+        (double Along, double Aside) strayed = DarkAimRule.Strays(index, plan.Wide, (now + v.thingIDNumber) / (double)TicksPerSecond);
+        StoreLanding landing = ReleaseLanding.Where(map, r.Line, plan, index, RunPlan.HeightMetres(this, kind), RunSpeed(kind), r.Aims, strayed);
+        FlightPose to = landing.At;
         double cells = Math.Sqrt((to.X - left.X) * (to.X - left.X) + (to.Z - left.Z) * (to.Z - left.Z));
         double seconds = kind.storeSpeed > 0f ? cells / kind.storeSpeed : ReleaseRule.FallSeconds(height);
         // A guided bomb glides: never faster over the ground than she let it go at.
@@ -92,6 +94,13 @@ public partial class CompPhobosFlight
         if (at.InBounds(map)) figures.releaseSound?.PlayOneShot(new TargetInfo(at, map));
         // One that falls for want of the navigation signal is noted apart from those that are guided.
         string seen = plan.Falls ? "Unguided" : kind.shape.ToString();
+        if (plan.Wide > 0f && Seen.Wants("aircraft.run-dark-wide", v, seen))
+        {
+            Seen.Note("aircraft.run-dark-wide", v, weapon.Label, seen, new List<KeyValuePair<string, double>>
+            {
+                new("wide", plan.Wide), new("strayed", Math.Sqrt(strayed.Along * strayed.Along + strayed.Aside * strayed.Aside)),
+            });
+        }
         if (Seen.Wants("aircraft.run-released", v, seen))
         {
             Seen.Note("aircraft.run-released", v, weapon.Label, seen, new List<KeyValuePair<string, double>>

@@ -152,7 +152,13 @@
   <PhobosFlight_MsgHoistByHand>{WHY} The crew of the {VEHICLE} are winding the hoist by hand, slowly.</PhobosFlight_MsgHoistByHand>
   <PhobosFlight_MsgLinesStopping>The {VEHICLE} will send nobody more down its lines, and climbs back once the last one is off.</PhobosFlight_MsgLinesStopping>
   <PhobosFlight_MsgLineFall>{PERSON} fell about {METRES} m from the {VEHICLE}'s line as it came down.</PhobosFlight_MsgLineFall>
-  <PhobosFlight_MsgRaiderDown>The {VEHICLE} of {FACTION} came down and was wrecked.</PhobosFlight_MsgRaiderDown>
+  <PhobosFlight_MsgRaiderDown>The {VEHICLE} of {FACTION} came down and was smashed to pieces. Nothing is left of it.</PhobosFlight_MsgRaiderDown>
+  <PhobosFlight_MsgRaiderDownBurning>The {VEHICLE} of {FACTION} came down and burnt out.</PhobosFlight_MsgRaiderDownBurning>
+  <PhobosFlight_MsgRaiderDownBroken>The {VEHICLE} of {FACTION} came down too broken ever to fly again.</PhobosFlight_MsgRaiderDownBroken>
+  <PhobosFlight_MsgRaiderDownFriends>The {VEHICLE} of {FACTION} came down, and its owners have given it up for lost.</PhobosFlight_MsgRaiderDownFriends>
+  <PhobosFlight_MsgRaiderDownTheirPeople>The {VEHICLE} of {FACTION} came down whole, and its own people wrecked it so that nobody else could fly it.</PhobosFlight_MsgRaiderDownTheirPeople>
+  <PhobosFlight_MsgRaiderDownHull>Its hull can be taken apart for salvaged parts.</PhobosFlight_MsgRaiderDownHull>
+  <PhobosFlight_MsgRaiderDownNobody>The {VEHICLE} of {FACTION} came down whole, with nobody aboard fit to wreck it. Send somebody to claim it, and it is yours to mend.</PhobosFlight_MsgRaiderDownNobody>
   <PhobosFlight_MsgAllyAircraftWrecked>With nobody left to fly it, the {VEHICLE} of {FACTION} has been wrecked.</PhobosFlight_MsgAllyAircraftWrecked>
   <PhobosFlight_MsgRaiderScuttled>With nobody left to fly it, {FACTION}'s people wrecked their {VEHICLE} rather than let it be taken.</PhobosFlight_MsgRaiderScuttled>
   <PhobosFlight_MsgRollAborted>The {VEHICLE} stopped its take-off roll: {WHY}. It has braked to a stop and is no longer leaving.</PhobosFlight_MsgRollAborted>

@@ -14,6 +14,8 @@ aircraft flies, fuels and lifts loads is in [aircraft and sling loads](aircraft-
 - **A landing ends with the engines off. Draft it again to start them** before taking off.
 - **Dry soil and sand wear the Osprey's engines** at each take-off and landing. **Build it a landing pad.**
 - **Hold steady on ropes and the hoist**: if it comes down while anyone is on a line, they fall 20 m.
+- **Either can be bought** after its research, from a close spacer-level ally at the comms console: 18,000 silver for the Osprey, 15,000 for the
+  Spartan, half of it now. **Have a stand or a clear strip ready.**
 
 ## V-22 Osprey
 
@@ -65,24 +67,23 @@ straight, firing down it.
 **The Osprey does it with her belly gun**, which swings ahead and is yours again after its last round, **or her nose gun**.
 
 1. **Press Run:** and the weapon's name. It must be flying.
-2. **Lay the line.** Press where it starts, or press and drag to point it. By keys: the arrows move it a cell (the view moves with it),
+2. **Lay the line.** Press where it starts, or press and drag to point it. By keys: the arrows move it a cell,
    the rotate keys turn it 15 degrees, **Enter** orders it, **Escape** leaves. Hold **Shift** and press on a person, animal or building to
    lay it on that target; it follows the target until the last turn.
 3. **Read the label before you press.** It says how many rounds go over how many cells, when the guns open, and **how many of yours are
-   inside**. Your own people and buildings on the line are outlined. **The press gives the order: nothing asks again, and the aircraft
-   never holds fire for them.**
+   inside**, outlined. **The press gives the order: nothing asks again, and the aircraft never holds fire for them.**
 
-- **What is drawn is what is hit**: the way in, the bar marked **guns open**, each cell the rounds land on, and the run-out. Cells dim as
-  their rounds go. **Show attack runs**, a view toggle at the bottom right, hides them.
-- **Afterwards a message says what was seen** of it, and by whom. Darkness, smoke, fog and distance hide it.
+- **What is drawn is what is hit**: the way in, the bar marked **guns open**, each cell the rounds land on, and the run-out.
+  **Show attack runs**, a toggle at the bottom right, hides them.
+- **Afterwards a message says what was seen**, and by whom. Darkness, smoke, fog and distance hide it.
 - **Walls and roofs.** Shells come down at a slant from the aircraft's side of the line, so a wall takes them and the 3 to 4 cells behind
-  it are out of reach from that side. A roof takes the round. Under a mountain the run is refused.
-- **Near the map's edge it turns in from outside**, where nobody on the map can shoot at it.
-- **It fires only when lined up**, within 4 degrees and a cell of the line. [Worn controls or a gale](aircraft-and-sling-loads.md#shot-down-over-a-map) swing it off.
+  it are safe from that side. A roof takes the round. Under a mountain the run is refused.
+- **At night its fire lands wider**, as the preview shows, unless you fit a [night sight](aircraft-and-sling-loads.md#avionics).
+- **Near the map's edge it turns in from outside**, where nobody can shoot at it.
+- **It fires only when lined up**, within 4 degrees and a cell. [Worn controls or a gale](aircraft-and-sling-loads.md#shot-down-over-a-map) swing it off.
 - **Runs:** chooses **short and dense** or **long and thin** (the same rounds over twice the cells), and **once** or **again until
   empty**. **Break off**, any other order, low fuel or an empty gun ends a run.
-- **Several aircraft** selected together fly one run, one after another.
-- **A run burns more fuel**, and is refused with too little.
+- **Several aircraft** selected together fly it one after another. **A run burns more fuel**, and is refused with too little.
 
 ### The cabin, ropes and hoist
 
@@ -121,13 +122,12 @@ Each has research after tiltrotor aircraft ([pictures](vehicle-upgrades.md#v-22-
 the aft cabin (nose gun: the cockpit) is wrecked.
 
 **Raiders may come in by Osprey**: up to three on an industrial or better faction's raid, putting raiders down beyond your turrets,
-roping them in close, or landing. Shoot one down and it is wrecked. **You cannot keep a raiders' Osprey.** Setting: **Raiders may
-arrive by aircraft** (D'thorga Framework).
+roping them in close, or landing. Bring one down whole, with its people past wrecking it, and
+[you may claim it](aircraft-and-sling-loads.md#shot-down-over-a-map). Setting: **Raiders may arrive by aircraft** (D'thorga Framework).
 
 **A raid comes by air only from a town that keeps aircraft**, with **Enemies plan their raids** and **A beaten raid weakens the town it
-came from** on (both are on to start): a large town of theirs has one to three at home, and sends only those that can fly to you and back on
-a full tank. **One you shoot down is gone from that town** until it replaces it, about fifteen days later; a town's card says how many
-vehicles it has at home.
+came from** on (both start on): a large town has one to three, and sends only those that can reach you and return on
+a full tank. **One you shoot down is gone from that town** for about fifteen days.
 
 ## C-27J Spartan
 

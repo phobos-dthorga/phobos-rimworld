@@ -15,8 +15,9 @@ namespace Phobos.VehicleSystems;
 /// <summary>
 /// A raiders' aircraft (D'thorga Framework 0.157.0; docs/development/vehicle-flight-over-the-map.md, slice 6's raider half; the owner's answers
 /// of 19 Nov 2026). It flies in, puts its raiders down by its plan's way, and leaves the way it came. Its orders are given here, inside the
-/// flight, not through the player's buttons, so the player's refusals (fog, roofs it cannot see) are not its own. Shot down it is wrecked,
-/// and with its crew lost on the ground its raiders wreck it: never a prize (the owner's choice).
+/// flight, not through the player's buttons, so the player's refusals (fog, roofs it cannot see) are not its own. Shot down, what becomes of it
+/// is decided by how it came down and who of its people can still act (Framework 0.947.0, AR47: <see cref="RaiderDownRule"/>); with its crew lost
+/// on the ground its raiders wreck it.
 /// </summary>
 public partial class CompPhobosFlight
 {
@@ -26,7 +27,7 @@ public partial class CompPhobosFlight
 
     RaiderPlan? raider;
 
-    /// <summary>Whether this is a raiders' aircraft on a raid: never claimable, wrecked rather than set down hard.</summary>
+    /// <summary>Whether this is a raiders' aircraft on a raid: not to be claimed while it is.</summary>
     public bool IsRaider => raider != null;
 
     /// <summary>The spot a raiders' aircraft is making for, or stands on (Framework 0.174.0): where it lands, the point it hovers over for its
@@ -232,7 +233,57 @@ public partial class CompPhobosFlight
         }
     }
 
-    /// <summary>Its crew lost on the ground: its raiders wreck it rather than leave it to be taken (the owner's choice).</summary>
+    /// <summary>
+    /// It came to rest after an emergency, its parts already hurt (AR47; owner, 28 Dec 2026, by card): burnt out, broken, given up by friends or wrecked
+    /// by those of its people still fit to, it is a hull; stopped whole with nobody fit to wreck it, it stands there for whoever claims it, its people
+    /// laid on the ground beside it and its cargo aboard.
+    /// </summary>
+    void RaiderRests(IntVec3 cell, Rot4 rot, double share)
+    {
+        VehiclePawn v = Vehicle;
+        PutDown(cell, rot);
+        CrushPlants(v);
+        LandingSurface.OnTouchDown(v, rolling: false);
+        bool burning = Spill(v, share) > 0 || Phobos.Framework.Environment.AttachedFires.OnFire(v);
+        bool holds = new FlightFitness(v).HoldsTogether;
+        int fit = FitToWreckIt(v);
+        (RaiderDown fate, RaiderDownWhy why) = RaiderDownRule.For(rests: true, burning, holds, v.Faction != null && v.Faction.HostileTo(Faction.OfPlayer), fit);
+        if (Seen.Wants("aircraft.raider-down", v, fate + "-" + why))
+        {
+            Seen.Note("aircraft.raider-down", v, variant: fate + "-" + why, values: new List<KeyValuePair<string, double>>
+            {
+                new("burning", burning ? 1 : 0), new("holds", holds ? 1 : 0), new("fit", fit), new("airframe", v.GetStatValue(VehicleStatDefOf.BodyIntegrity)), new("parts", share),
+            });
+        }
+        if (fate != RaiderDown.Prize)
+        {
+            Wreck(cell, null, why);
+            return;
+        }
+        LostToHome();
+        raider = null;
+        downed = true;
+        foreach (Pawn pawn in v.AllPawnsAboard.ToList()) v.DisembarkPawn(pawn);
+        if (!WantsTicks) StopTicking();
+        Messages.Message("PhobosFlight_MsgRaiderDownNobody".Translate(v.LabelShort.Named("VEHICLE"), (v.Faction?.Name ?? "").Named("FACTION")).Resolve(), v, MessageTypeDefOf.PositiveEvent);
+    }
+
+    /// <summary>How many of its own people, aboard or as near as would guard it from being claimed, are awake and can use their hands.</summary>
+    static int FitToWreckIt(VehiclePawn v)
+    {
+        if (v.Faction is not { } theirs) return 0;
+        bool Fit(Pawn pawn) => pawn is { Dead: false, Downed: false } && pawn is not VehiclePawn && pawn.Faction == theirs && pawn.RaceProps.ToolUser && pawn.Awake()
+            && pawn.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation);
+        int fit = v.AllPawnsAboard.Count(Fit);
+        float reach = PhobosVehicleRulesDef.Current<PhobosVehicleRulesDef>().claimGuardCells;
+        foreach (Pawn pawn in v.Map.mapPawns.SpawnedPawnsInFaction(theirs))
+        {
+            if (pawn.Position.InHorDistOf(v.Position, reach) && Fit(pawn)) fit++;
+        }
+        return fit;
+    }
+
+    /// <summary>Its crew lost on the ground: its raiders wreck it rather than leave it to be taken. It leaves a hull, where hulls stay (AR47).</summary>
     void Scuttle()
     {
         VehiclePawn v = Vehicle;
