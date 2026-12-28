@@ -149,8 +149,8 @@ public static class RadioUpgrades
 
     /// <summary>
     /// A building's own bands with those its fitted upgrades add (Radio 0.49.0), into <paramref name="into"/>: the aviation transceiver on a
-    /// station, the aviation antennas on a mast. Called when the net works its links out, about once a second; a building with no
-    /// upgrade comp adds nothing.
+    /// station, the aviation antennas on a mast. A building with no upgrade comp adds nothing. Its callers keep the list until an upgrade
+    /// is fitted or taken off (Radio 0.580.0): the net asks for a set's bands thousands of times each time it works its links out.
     /// </summary>
     public static void BandsOf(Thing building, List<BandDef> own, List<BandDef> into)
     {

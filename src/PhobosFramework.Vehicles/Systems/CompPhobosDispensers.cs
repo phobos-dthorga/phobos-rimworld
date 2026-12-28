@@ -188,7 +188,10 @@ public sealed class CompPhobosDispensers : VehicleComp, IThingHolder
     public override void PostDestroy(DestroyMode mode, Map previousMap)
     {
         base.PostDestroy(mode, previousMap);
-        // The cartridges burn with the aircraft.
+        // Taken apart on a map, her cartridges are set down whole, as Vehicle Framework sets down her cargo (Framework 0.959.0: before,
+        // they were destroyed then too, as the mode heard here is "vanish" for that). Any other way she ends, they burn with the aircraft.
+        if (previousMap != null && VehicleAccess.ModeOf(Vehicle, mode) is DestroyMode.Deconstruct or DestroyMode.Refund)
+            magazine.TryDropAll(parent.Position, previousMap, ThingPlaceMode.Near);
         magazine.ClearAndDestroyContents();
     }
 

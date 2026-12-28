@@ -18,7 +18,7 @@
   ],
   "art_plan": {
    "item": "the generator hall, a 6 by 4 building that is not turned: one engine and alternator on a plinth inside an open steel frame (docs/development/walk-in-machines.md, WR15)",
-   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Hall.png",
+   "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/Framework/GeneratorHall/Hall.png",
    "size": "a 6 by 4 building, about 770 px on its long side in game; requested at 1536",
    "why": "stands in the game world, so the paid service (assets/AGENTS.md); the owner's cards of 15 Dec 2026 (wi-generator-size, wi-generator-name)",
    "note": "the roof is left off so the machine shows, as the game's own generators do; the station's picture must show two of the same engine side by side",
@@ -45,7 +45,7 @@
   ],
   "art_plan": {
    "item": "the larger generator hall, a 9 by 6 building that is not turned: two engine and generator sets side by side under one open frame (docs/development/walk-in-machines.md, WR15; its parts bill takes two of each part)",
-   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Station.png",
+   "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/Framework/GeneratorHall/Station.png",
    "size": "a 9 by 6 building, about 1150 px on its long side in game; requested at 1536",
    "why": "stands in the game world, so the paid service (assets/AGENTS.md); the owner's card of 15 Dec 2026 (wi-generator-size, \"Two sizes\")",
    "note": "once the hall's picture is picked, a third try may take it as a reference so the two read as one family",
@@ -83,19 +83,19 @@
    "pieces": [
     {
      "name": "EngineBlock",
-     "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Parts/EngineBlock.png",
+     "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/Framework/GeneratorHall/Parts/EngineBlock.png",
      "size": 128,
      "square": true
     },
     {
      "name": "Crankshaft",
-     "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Parts/Crankshaft.png",
+     "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/Framework/GeneratorHall/Parts/Crankshaft.png",
      "size": 128,
      "square": true
     },
     {
      "name": "Alternator",
-     "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Parts/Alternator.png",
+     "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/Framework/GeneratorHall/Parts/Alternator.png",
      "size": 128,
      "square": true
     }

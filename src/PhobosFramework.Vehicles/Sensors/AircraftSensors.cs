@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Phobos.Framework.Persistence;
 using Phobos.Framework.Rules;
 using RimWorld;
 using Vehicles;
@@ -104,6 +105,10 @@ public static class AircraftSensors
     // ---- A set to try on any aircraft, from dev mode; kept in memory only, never saved ----
 
     static readonly HashSet<int> tested = new(), shown = new();
+    /// <summary>A load or a new game takes the test set off (Framework 0.959.0). The sets go by a thing's number in its save, and were never
+    /// emptied: after another save was loaded in the same run, whichever aircraft had that number carried sensors it never had, and its
+    /// seen-in-play notes were written from them.</summary>
+    static readonly PerGame game = new(static () => { tested.Clear(); shown.Clear(); });
 
     /// <summary>What dev mode gives: the F-35B's own figures, needing no load.</summary>
     static readonly List<AircraftSensorSpec> testSet = new()
@@ -138,6 +143,7 @@ public static class AircraftSensors
     /// <summary>A dev action: gives this aircraft the test set in place of its own list, or takes it away with its display. Whether it has it now.</summary>
     internal static bool GiveOrTakeTest(VehiclePawn vehicle)
     {
+        game.Check();
         shown.Remove(vehicle.thingIDNumber);
         if (tested.Remove(vehicle.thingIDNumber)) return false;
         return tested.Add(vehicle.thingIDNumber);
@@ -148,7 +154,13 @@ public static class AircraftSensors
         !Testing(vehicle) ? null : !shown.Remove(vehicle.thingIDNumber) && shown.Add(vehicle.thingIDNumber);
 
     /// <summary>Whether she carries dev mode's test set.</summary>
-    internal static bool Testing(VehiclePawn vehicle) => tested.Count > 0 && tested.Contains(vehicle.thingIDNumber);
+    internal static bool Testing(VehiclePawn vehicle)
+    {
+        // Asked for every sensor read of every aircraft: with nothing on test, one comparison.
+        if (tested.Count == 0) return false;
+        game.Check();
+        return tested.Contains(vehicle.thingIDNumber);
+    }
 
     /// <summary>Her own list: her loadout's, or the test set.</summary>
     static List<AircraftSensorSpec> Own(CompPhobosVehicleSystems comp) =>

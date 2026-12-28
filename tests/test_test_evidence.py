@@ -123,6 +123,25 @@ class TestEvidenceMapTests(unittest.TestCase):
         self.assertEqual(set(), sampled & (figures | ordered), 'take these off SeenSampleRule.Keys: a note left out could be the fault')
         self.assertEqual(set(), sampled - self.mapped, 'sampled keys no row of config/test-evidence.json names')
 
+    # A sampled key that a row picks by its detail, known and waiting for the owner's answer: the key and the row, and its card in
+    # config/decisions.json. Take the line out in the change that acts on the card.
+    SAMPLED_BY_DETAIL = {('radio.machine-noise', '931'): 'seen-radar-note'}
+
+    def test_a_sampled_key_is_not_picked_by_its_detail(self):
+        """Framework 0.959.0 (found on 28 Dec 2026): a session notes the first ten things of a sampled key's case, whichever the code
+        reaches first, so the one thing a row waits for by the words of its detail may never be among them. Row 931 lost its radar
+        that way when radio.machine-noise was sampled on 23 Dec 2026: one machine in about 950."""
+        source = read('src/PhobosFramework/Rules/SeenSampleRule.cs')
+        sampled = set(re.findall(r'^\s+"([^"]+)",$', source, re.MULTILINE))
+        picked = {(item.key, row) for row, parts in testpass.parse_mapping(self.map).items() for part in parts for item in part.items
+                  if item.key in sampled and item.detail is not None}
+        self.assertEqual(set(), picked - set(self.SAMPLED_BY_DETAIL),
+                         'take these off SeenSampleRule.Keys, or give the row a note of its own: its thing may never be among the ten')
+        self.assertEqual(set(), set(self.SAMPLED_BY_DETAIL) - picked, 'no longer so: take these out of SAMPLED_BY_DETAIL')
+        cards = {card.get('id') for card in json.loads(read('config/decisions.json')).get('decisions', [])}
+        self.assertEqual(set(), set(self.SAMPLED_BY_DETAIL.values()) - cards,
+                         'a known one whose card is gone from config/decisions.json: act on the answer, then take it out here')
+
     def test_a_new_row_comes_with_its_claims(self):
         """docs/development/accepting-tests.md, TA8: from the map's claimsFrom on, each thing a row says passes is a part, with what settles it."""
         self.assertIsInstance(self.map.get('claimsFrom'), int)

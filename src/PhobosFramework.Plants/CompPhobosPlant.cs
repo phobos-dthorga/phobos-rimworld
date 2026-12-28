@@ -677,7 +677,8 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
         MapRegistry<CompPhobosPlant>.Remove(map, this);
         MapRegistry<IBuildingMachine>.Remove(map, this);
         MapRegistry<IBuildingWork>.Remove(map, Mending);
-        Mending.StopWork(map);
+        // Lifted to be set down again, mending under way goes along (Framework 0.959.0).
+        if (!BuildingWorks.GoesAlong(parent)) Mending.StopWork(map);
         sounds?.End();
         foreach (PipeKind kind in PipeKinds) MapComponent_PhobosPipes.For(map, kind).Remove(this);
         MapComponent_PhobosFx.For(map)?.RemoveSource(parent);

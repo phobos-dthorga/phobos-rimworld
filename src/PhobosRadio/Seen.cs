@@ -16,6 +16,10 @@ public static class Seen
     /// <summary>Whether notes are being taken: check it before building a note's key at the call.</summary>
     public static bool On => Notes.On;
 
+    /// <summary>For a screen that must work something out before it can ask whether a result is wanted: whether notes are being taken and
+    /// this is one of the few frames a second to do that work on (<see cref="SeenInPlay.OnThisFrame"/>; Radio 0.580.0).</summary>
+    public static bool OnThisFrame => SeenInPlay.OnThisFrame;
+
     /// <summary>Whether this note would be written now: check it before building a note's text or figures at the call.</summary>
     public static bool Wants(string key, Thing? on = null, string? variant = null) => Notes.Wants(key, on, variant);
 

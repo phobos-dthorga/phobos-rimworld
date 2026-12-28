@@ -18,10 +18,6 @@ namespace Phobos.Radio.Services;
 /// </summary>
 public static class HfReach
 {
-    static readonly List<Settlement> towns = new();
-    static readonly List<RelayNode> ends = new();
-    static readonly List<double> bounds = new();
-
     /// <summary>The ends that work HF, from a place on the ground: the sky is above the ground, which a home in orbit is above.</summary>
     public static List<RelayNode> HfEnds(IReadOnlyList<RelayNode> froms)
     {
@@ -46,52 +42,114 @@ public static class HfReach
     public static FactionDoctorLink? Best(IReadOnlyList<RelayNode> froms, RadioRulesDef rules, System.Predicate<Faction> asks, ModeDef? mode = null,
         bool faint = false)
     {
-        List<RelayNode> ours = HfEnds(froms);
-        if (ours.Count == 0) return null;
-        return Best(ours, rules, asks, mode, faint, allies: true) ?? Best(ours, rules, asks, mode, faint, allies: false);
+        var hunt = new Hunt(froms, rules, asks, mode, faint);
+        hunt.Run(double.PositiveInfinity);
+        return hunt.Found;
     }
 
-    static FactionDoctorLink? Best(List<RelayNode> ours, RadioRulesDef rules, System.Predicate<Faction> asks, ModeDef? mode, bool faint, bool allies)
+    /// <summary>
+    /// One search, which can stop and go on (Radio 0.580.0): the allies' towns first, then, with none of theirs reached, the others'. Each side's
+    /// towns and their bounds are gathered as it begins, so a search spread over many ticks weighs one moment's world. <see cref="Best"/> is
+    /// this, run to its end at once, so a spread search and one done at once give the same answer from the same world.
+    /// </summary>
+    internal sealed class Hunt
     {
-        PlanetTile tile = ours[0].Tile;
-        towns.Clear();
-        ends.Clear();
-        bounds.Clear();
-        Dictionary<BandDef, HfSide> sides = SidesOf(ours, rules);
-        double need = NeedOf(ours, mode);
-        foreach (Settlement town in Find.WorldObjects.Settlements)
+        readonly List<RelayNode> ours;
+        readonly RadioRulesDef rules;
+        readonly System.Predicate<Faction> asks;
+        readonly ModeDef? mode;
+        readonly bool faint;
+        readonly List<Settlement> towns = new();
+        readonly List<RelayNode> ends = new();
+        readonly List<double> bounds = new();
+        // Where it stands: which side it is on, that side's walk from the highest bound down, and the best of the side so far.
+        bool allies = true, done;
+        HfSearchRule.Walk? walk;
+        double least;
+
+        /// <summary>What it found, once <see cref="Run"/> has said it is done; null with none.</summary>
+        public FactionDoctorLink? Found { get; private set; }
+
+        public Hunt(IReadOnlyList<RelayNode> froms, RadioRulesDef rules, System.Predicate<Faction> asks, ModeDef? mode, bool faint)
         {
-            // Our own homes first: the game has no relation between a faction and itself, and logs an error when asked (Radio 0.140.0).
-            if (town.Faction is not { IsPlayer: false } faction || (FactionDoctors.StandingOf(faction) == FactionStanding.Ally) != allies || !asks(faction)) continue;
-            if (town.Tile == tile || !WorldPlaces.SameLayer(tile, town.Tile)) continue;
-            float tiles = WorldPlaces.TilesApart(tile, town.Tile);
-            if (rules.hfSearchTiles > 0 && tiles > rules.hfSearchTiles) continue;
-            if (SettlementRadios.EndOf(town) is not { } end) continue;
-            double bound = BoundAt(sides, tile, end, tiles * rules.hfMetresPerWorldTile / 1000.0, need, rules);
-            if (double.IsNegativeInfinity(bound)) continue;
-            towns.Add(town);
-            ends.Add(end);
-            bounds.Add(bound);
+            ours = HfEnds(froms);
+            this.rules = rules;
+            this.asks = asks;
+            this.mode = mode;
+            this.faint = faint;
+            done = ours.Count == 0;
         }
-        if (towns.Count == 0) return null;
-        FactionDoctorLink? found = null;
-        double best = double.NegativeInfinity;
-        double least = faint ? SpeechLines.LeastDb(mode, rules) : rules.workableDb;
-        HfSearchRule.Best(System.Runtime.InteropServices.CollectionsMarshal.AsSpan(bounds), least, i =>
+
+        /// <summary>Goes on for about this long, in milliseconds, stopping only between two towns; true once it is done. Each call weighs at
+        /// least one town, so a search always ends.</summary>
+        public bool Run(double budgetMs)
         {
-            if (LinkTo(ours, ends[i], rules, mode) is not { } link || link.MarginDb < least) return null;
-            if (link.MarginDb > best)
+            long began = System.Diagnostics.Stopwatch.GetTimestamp();
+            while (!done)
             {
-                best = link.MarginDb;
-                found = new FactionDoctorLink(towns[i].Faction, towns[i], link.MarginDb, link.Band, link.Mode).WithOurEnd(link);
+                walk ??= Gather();
+                if (walk.Next(out int place))
+                {
+                    Weigh(place);
+                    if (System.Diagnostics.Stopwatch.GetElapsedTime(began).TotalMilliseconds >= budgetMs) return false;
+                    continue;
+                }
+                // This side is done: the allies' answer stands where there is one, and the others are looked at only with none.
+                Note();
+                if (Found != null || !allies) done = true;
+                allies = false;
+                walk = null;
             }
-            return link.MarginDb;
-        }, out _, out int weighed);
-        if (found != null && Seen.Wants("radio.hf-planet", null, found.Mode?.defName))
+            return true;
+        }
+
+        /// <summary>One side's towns in reach, with the most any antenna could have to spare at each.</summary>
+        HfSearchRule.Walk Gather()
+        {
+            PlanetTile tile = ours[0].Tile;
+            towns.Clear();
+            ends.Clear();
+            bounds.Clear();
+            Dictionary<BandDef, HfSide> sides = SidesOf(ours, rules);
+            double need = NeedOf(ours, mode);
+            foreach (Settlement town in Find.WorldObjects.Settlements)
+            {
+                // Our own homes first: the game has no relation between a faction and itself, and logs an error when asked (Radio 0.140.0).
+                if (town.Faction is not { IsPlayer: false } faction || (FactionDoctors.StandingOf(faction) == FactionStanding.Ally) != allies || !asks(faction)) continue;
+                if (town.Tile == tile || !WorldPlaces.SameLayer(tile, town.Tile)) continue;
+                float tiles = WorldPlaces.TilesApart(tile, town.Tile);
+                if (rules.hfSearchTiles > 0 && tiles > rules.hfSearchTiles) continue;
+                if (SettlementRadios.EndOf(town) is not { } end) continue;
+                double bound = BoundAt(sides, tile, end, tiles * rules.hfMetresPerWorldTile / 1000.0, need, rules);
+                if (double.IsNegativeInfinity(bound)) continue;
+                towns.Add(town);
+                ends.Add(end);
+                bounds.Add(bound);
+            }
+            least = faint ? SpeechLines.LeastDb(mode, rules) : rules.workableDb;
+            return new HfSearchRule.Walk(System.Runtime.InteropServices.CollectionsMarshal.AsSpan(bounds), least);
+        }
+
+        /// <summary>Every antenna of ours against one town, in full.</summary>
+        void Weigh(int place)
+        {
+            if (LinkTo(ours, ends[place], rules, mode) is not { } link || link.MarginDb < least)
+            {
+                walk!.Found(place, null);
+                return;
+            }
+            bool better = link.MarginDb > walk!.Margin;
+            walk.Found(place, link.MarginDb);
+            if (better) Found = new FactionDoctorLink(towns[place].Faction, towns[place], link.MarginDb, link.Band, link.Mode).WithOurEnd(link);
+        }
+
+        void Note()
+        {
+            if (Found is not { } found || !Seen.Wants("radio.hf-planet", null, found.Mode?.defName)) return;
             Seen.Note("radio.hf-planet", null, found.Faction.Name + ", " + found.Settlement.LabelCap + ", " + found.Band?.label + " by " + found.Our?.AntennaLabel,
-                found.Mode?.defName, new[] { new KeyValuePair<string, double>("tiles", WorldPlaces.TilesApart(tile, found.Settlement.Tile)),
-                    new KeyValuePair<string, double>("marginDb", found.MarginDb), new KeyValuePair<string, double>("weighed", weighed) });
-        return found;
+                found.Mode?.defName, new[] { new KeyValuePair<string, double>("tiles", WorldPlaces.TilesApart(ours[0].Tile, found.Settlement.Tile)),
+                    new KeyValuePair<string, double>("marginDb", found.MarginDb), new KeyValuePair<string, double>("weighed", walk!.Weighed) });
+        }
     }
 
     /// <summary>The best link from any of these ends to one far end, on HF, or null.</summary>

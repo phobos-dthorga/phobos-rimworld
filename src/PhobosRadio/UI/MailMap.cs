@@ -172,7 +172,7 @@ public sealed class MailMap
             foreach (MailMapWay way in ways)
                 if (way != shown) Envelope(way, inside, shown == null ? 1f : 0.6f);
             if (shown != null) Envelope(shown, inside, 1f);
-            if (Seen.On && !map.ByHand && OwnLegend == null && Event.current.type == EventType.Repaint) NoteEnds(ways, inside);
+            if (Seen.OnThisFrame && !map.ByHand && OwnLegend == null && Event.current.type == EventType.Repaint) NoteEnds(ways, inside);
             return clicked != null;
         }, foot =>
         {

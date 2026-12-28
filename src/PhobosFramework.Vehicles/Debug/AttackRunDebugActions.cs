@@ -4,6 +4,7 @@ using System.Linq;
 using LudeonTK;
 using Phobos.Framework.Debug;
 using Phobos.Framework.Emitters;
+using Phobos.Framework.Persistence;
 using Phobos.Framework.Skies;
 using RimWorld;
 using UnityEngine;
@@ -103,11 +104,16 @@ public static class AttackRunDebugActions
             MessageTypeDefOf.NeutralEvent, historical: false);
     }
 
-    /// <summary>Things made to transmit for a test, as an enemy's radar would. Not saved: forgotten when the game closes.</summary>
+    /// <summary>Things made to transmit for a test, as an enemy's radar would. Not saved: forgotten at a load or a new game (Framework 0.959.0:
+    /// before, only when the game closed, so the set kept the last game's things in memory, and one of them could read as standing on the
+    /// next game's map of the same number: a radar nobody built).</summary>
     static readonly HashSet<Thing> transmitters = new();
+    static readonly PerGame game = new(static () => transmitters.Clear());
 
     static IEnumerable<Emitter> TestTransmitters(Map map)
     {
+        if (transmitters.Count == 0) yield break;
+        game.Check();
         foreach (Thing thing in transmitters)
         {
             if (thing.Spawned && thing.Map == map)
@@ -120,6 +126,7 @@ public static class AttackRunDebugActions
     static void ToggleTransmitter()
     {
         EmitterList.Register(TestTransmitters);
+        game.Check();
         Thing? thing = UI.MouseCell().GetThingList(Find.CurrentMap).FirstOrDefault(t => t is Building or VehiclePawn);
         if (thing == null)
         {

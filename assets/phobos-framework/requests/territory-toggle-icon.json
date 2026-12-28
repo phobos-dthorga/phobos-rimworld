@@ -20,7 +20,7 @@
   "lora": "phobos-private-vanilla.safetensors",
   "art_plan": {
    "button": "Territory toggle (the world map's own buttons, bottom right; TerritoryLook.IconPath, D'thorga Framework 0.695.0)",
-   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Territory.png",
+   "ships_as": "mods/PhobosFramework/Mods/World/Common/Textures/Phobos/Framework/UI/Territory.png",
    "why": "an icon only, made locally (assets/AGENTS.md); until a picture ships at this path the button borrows the game's world features icon, and picks this one up with no code change. Queued 15 Dec 2026 for the owner's next GPU go (docs/development/territories.md)"
   }
  }

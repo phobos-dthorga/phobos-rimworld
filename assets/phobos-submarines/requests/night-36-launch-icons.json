@@ -87,7 +87,7 @@
   ],
   "lora": "phobos-private-house-v2.safetensors",
   "art_plan": {
-   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Launch/TwoKeys.png",
+   "ships_as": "mods/PhobosFramework/Mods/World/Common/Textures/Phobos/Framework/UI/Launch/TwoKeys.png",
    "why": "docs/development/strategic-submarine-tubes.md (the owner's cards of 17 Dec 2026): two people turn keys to launch; next slice, TB16. Asked for by another session for the 17 Dec 2026 run"
   }
  },
@@ -110,7 +110,7 @@
   ],
   "lora": "phobos-private-house-v2.safetensors",
   "art_plan": {
-   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Launch/StandingOrder.png",
+   "ships_as": "mods/PhobosFramework/Mods/World/Common/Textures/Phobos/Framework/UI/Launch/StandingOrder.png",
    "why": "docs/development/strategic-submarine-tubes.md (the owner's cards of 17 Dec 2026): the sealed standing order written before she sails, read only if home falls silent; later slice, TB17. Asked for by another session for the 17 Dec 2026 run"
   }
  },
@@ -133,7 +133,7 @@
   ],
   "lora": "phobos-private-house-v2.safetensors",
   "art_plan": {
-   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Launch/ActOfWar.png",
+   "ships_as": "mods/PhobosFramework/Mods/World/Common/Textures/Phobos/Framework/UI/Launch/ActOfWar.png",
    "why": "docs/development/strategic-submarine-tubes.md (the owner's cards of 17 Dec 2026): the targeter's warning that a strike starts a war; built now as text, an icon may follow. Asked for by another session for the 17 Dec 2026 run"
   }
  },
@@ -156,7 +156,7 @@
   ],
   "lora": "phobos-private-house-v2.safetensors",
   "art_plan": {
-   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Launch/WarheadPenetrator.png",
+   "ships_as": "mods/PhobosFramework/Mods/World/Common/Textures/Phobos/Framework/UI/Launch/WarheadPenetrator.png",
    "why": "docs/development/strategic-submarine-tubes.md (the owner's cards of 17 Dec 2026): warhead mark on the choose menu; a few generations ahead. Asked for by another session for the 17 Dec 2026 run"
   }
  },
@@ -179,7 +179,7 @@
   ],
   "lora": "phobos-private-house-v2.safetensors",
   "art_plan": {
-   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Launch/WarheadSubmunitions.png",
+   "ships_as": "mods/PhobosFramework/Mods/World/Common/Textures/Phobos/Framework/UI/Launch/WarheadSubmunitions.png",
    "why": "docs/development/strategic-submarine-tubes.md (the owner's cards of 17 Dec 2026): warhead mark on the choose menu; a few generations ahead. Asked for by another session for the 17 Dec 2026 run"
   }
  },
@@ -202,7 +202,7 @@
   ],
   "lora": "phobos-private-house-v2.safetensors",
   "art_plan": {
-   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Launch/WarheadHighBurst.png",
+   "ships_as": "mods/PhobosFramework/Mods/World/Common/Textures/Phobos/Framework/UI/Launch/WarheadHighBurst.png",
    "why": "docs/development/strategic-submarine-tubes.md (the owner's cards of 17 Dec 2026): warhead mark on the choose menu; a few generations ahead. Asked for by another session for the 17 Dec 2026 run"
   }
  }

@@ -5,6 +5,40 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.580.0] - 2026-12-29 - Draft
+
+The radio's share of the audit's follow-ups, in one commit with Framework 0.959.0 on the owner's word (little CPU to spare, so one run of the checks for all five pieces). The savings are those
+round six of docs/development/performance-savings.md left for a session of their own, read against the owner's recording of 28 Dec 2026 (20261228-225318). **No physics changed**: every
+answer is the one the old code gave, which game-free tests hold for the two that keep an answer (KeptNoiseTests, HfSearchRuleTests). **None is measured yet.** The half millisecond a tick
+is an agent default, the bounce search's own. Left alone, as the recording shows no cost for them: HF storms, and the cable part of a home's sending. No setting is added, removed or given a
+new default.
+
+### Changed
+
+- **Working out which towns a faction can be reached through no longer makes the game hitch.** Every few seconds one faction's reach from each home was worked out in one go, up to 74
+  ms in a single tick on a large world. It is now worked through at most half a millisecond a tick, and the answer before stands until the new one is done. A reach asked for that
+  nobody holds is still worked out at once.
+- **The noise an antenna hears from machines near it is kept until a machine there changes.** It was summed again for every antenna every second. A machine switched on or off, built, taken
+  down, or drawing different power throws away only what the antennas near it kept.
+- **Counting the noisy machines on a map costs less.** No list is filled and no name written for machines that make no noise, and nothing is prepared for seen-in-play notes while they are
+  switched off.
+- **Small savings in the radio net.** The bands an antenna or a radio can use are kept until its upgrades change; the search for the best chain of repeaters works out each hop once; and
+  three screens (a town's radio tab, line hum and the mail map) write their seen-in-play notes at one frame in fifteen, not at every frame.
+
+### Fixed
+
+- **A lost aircraft's camera is forgotten with it.** An aircraft destroyed with its camera switched on stayed in the save for good, and kept the camera's look running each second for nothing.
+
+### For modders
+
+- RadioRulesDef has a new figure, factionReachBudgetMsPerTick (0.5): the most of a faction's reach worked out in one tick. HfSearchRule.Walk is the planet-wide search as steps that can stop
+  and go on, and gives what HfSearchRule.Best gives.
+- KeptNoise keeps a sum by cell and throws away by block; AircraftPictures.Lost(aircraft) drops an aircraft's roll of pictures.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved. A camera kept for an aircraft lost before this version stays in that save, with its small cost.
+
 ## [0.579.1] - 2026-12-28 - Draft
 
 Found by the audit the owner called on 28 Dec 2026, by reading the code of 23 to 28 Dec and their recording of that night (20261228-225318), with the savings

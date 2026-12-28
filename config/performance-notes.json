@@ -13,6 +13,14 @@
       "note": "Kept on purpose (Framework 0.804.7; docs/development/machine-systems.md, \"Standby power's look, read again\"). In the owner's recording of 20 Dec 2026 about half its 41 ms a minute was Seen.Note writing each building's first wake and first idle of the session (\"Note what is seen in play\", a testing setting, off by default): once a building, so it falls away as a session goes on. The rest is the game relighting a light that switches on or off (CompGlower.UpdateLit, the glow grid and the map mesh, with TD Enhancement Pack's and Endless Horizon's patches on them), which is what a light going dark is, and only when one switches."
     },
     {
+      "method": "StuckBelts.WakeIfStuck",
+      "note": "Kept on purpose, waiting for the owner's card belts-stuck-look (29 Dec 2026; docs/development/performance-savings.md, round six). It is the owner's design of 30 Oct 2026 (Factory Additions 0.7.0): 58 ms a minute, 0.034 ms a tick in the recording of 28 Dec 2026, and already cut once (0.19.1). Do not change it without the card's answer."
+    },
+    {
+      "method": "BeltGate.PrefixActsAt",
+      "note": "Kept on purpose (docs/development/performance-savings.md, round six): 18 ms a minute, 0.010 ms a tick in the recording of 28 Dec 2026. It is one look-up in a set of numbers for each pull a belt tries, not a table built at each call; the belts' own mod keeps each belt's neighbours, so there is nothing cheaper to ask."
+    },
+    {
       "method": "Phobos.LocalFixes.*",
       "note": "A fix for the owner's own game, kept in .local and not shipped; its code is in no public repository."
     }

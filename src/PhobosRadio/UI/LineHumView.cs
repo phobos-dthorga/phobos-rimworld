@@ -20,7 +20,7 @@ public static class LineHumView
     public static float Panel(Thing station, IReadOnlyList<HfBoardBand> bands, float width, float y)
     {
         List<HfBoardBand> spoilt = bands.Where(static band => band.HumDb > 0).ToList();
-        if (Seen.On) NoteGone(station, bands, spoilt);
+        if (Seen.OnThisFrame) NoteGone(station, bands, spoilt);
         if (spoilt.Count == 0) return y;
         float years = LineHum.YearsAt(station.MapHeld.Tile);
         string text = "PhobosLineHum_Panel".Translate(spoilt.Select(static band => "PhobosRadarNoise_PanelBand".Translate(band.Band.ShortLabel.Named("BAND"), band.HumDb.ToString("0").Named("DB")).Resolve())

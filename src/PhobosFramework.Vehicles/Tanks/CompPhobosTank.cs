@@ -319,6 +319,26 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
         base.PostDeSpawn(map, mode);
     }
 
+    /// <summary>
+    /// Taken apart or wrecked on a map with a load aboard, the load spills where she stood, as when a tank is taken off with a load in it
+    /// (Framework 0.959.0: before, the whole load went without a trace or a word, since nothing here heard of her end). Vehicle Framework
+    /// calls this while she still stands on the map, and only <see cref="VehicleAccess.ModeOf"/> knows which end it is. Any other end (sold,
+    /// flown off by her own faction) takes the load with her.
+    /// </summary>
+    public override void OnDestroy()
+    {
+        base.OnDestroy();
+        if (!Vehicle.Spawned || !HasLoad) return;
+        if (VehicleAccess.ModeOf(Vehicle, DestroyMode.Vanish) is not (DestroyMode.Deconstruct or DestroyMode.Refund or DestroyMode.KillFinalize)) return;
+        foreach (TankCompartment compartment in Compartments)
+        {
+            if (!compartment.HasLoad) continue;
+            SpillOnGround(compartment.contents, compartment.amount);
+            compartment.Clear();
+        }
+        Tell("PhobosVehicleSystems_TankLostSpilled".Translate(Vehicle.LabelShort.Named("VEHICLE")), MessageTypeDefOf.NegativeEvent);
+    }
+
     /// <summary>The game's work bar while the pump runs (owner, 12 Nov 2026): the pumped compartment's fill, rising as it fills and
     /// falling as it empties. Not shown while the pump holds or waits on something; the inspect pane says what.</summary>
     public override void PostDraw()

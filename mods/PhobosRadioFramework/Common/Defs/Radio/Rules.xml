@@ -218,6 +218,9 @@
          (0: the whole planet); the pace, the beam's while and the Morse call's length are agent defaults, authored. -->
     <hfSearchTiles>0</hfSearchTiles>
     <factionReachStepTicks>200</factionReachStepTicks>
+    <!-- That round, spread within a faction (Radio 0.580.0; an agent default, the bounce search's own): at most this many milliseconds of it
+         in one tick. A reach somebody asks for that nobody holds is still worked out at once. -->
+    <factionReachBudgetMsPerTick>0.5</factionReachBudgetMsPerTick>
     <callBeamTicks>2500</callBeamTicks>
     <morseCallTicks>1250</morseCallTicks>
     <!-- A radio friend (Radio 0.29.0; the owner's card of 27 Nov 2026: mood, and a little goodwill). All agent defaults, authored. -->

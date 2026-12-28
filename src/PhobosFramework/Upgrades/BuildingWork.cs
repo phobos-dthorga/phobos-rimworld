@@ -137,6 +137,16 @@ public static class BuildingWorks
         return moved;
     }
 
+    /// <summary>
+    /// Whether a thing leaving its map is being lifted to be set down again as it is: aboard a gravship taking off, or in one of our rooms
+    /// that close (both mark it with the game's own PreSwapMap before they take it off the map). Then work under way on it, and what was
+    /// brought for that work, go along with it: **ask this in PostDeSpawn before putting anything down** (Framework 0.959.0). Put down
+    /// then, the goods were new stacks on the map being left, which the lift had already listed: a gravship left them behind, and a room
+    /// refused its first close over them. The mode alone will not do: a building replaced by a blueprint leaves with "will replace" too,
+    /// and its goods should be put down.
+    /// </summary>
+    public static bool GoesAlong(Thing thing) => thing.BeingTransportedOnGravship;
+
     /// <summary>Puts materials down beside a place, as stacks.</summary>
     public static void PutDown(Dictionary<ThingDef, int> materials, IntVec3 at, Map map)
     {

@@ -184,6 +184,9 @@ public class CompRadio : ThingComp
     }
 
     private readonly List<BandDef> bands = new();
+    /// <summary>Whether <see cref="bands"/> holds the answer: a cache, not saved, worked out again after any comp signal (an upgrade fitted or
+    /// taken off) and at a spawn (Radio 0.580.0: the list was filled again at every read).</summary>
+    private bool bandsKept;
 
     /// <summary>
     /// The bands this set works through an antenna on its coax: its own, and any its fitted upgrades add (Radio 0.49.0: the aviation
@@ -193,7 +196,11 @@ public class CompRadio : ThingComp
     {
         get
         {
-            RadioUpgrades.BandsOf(parent, Props.bands, bands);
+            if (!bandsKept)
+            {
+                RadioUpgrades.BandsOf(parent, Props.bands, bands);
+                bandsKept = true;
+            }
             if (bands.Count > Props.bands.Count && Seen.Wants("radio.aviation-bands", parent, "station") && AddsSendingBand(bands))
                 Seen.Note("radio.aviation-bands", parent, bands.Count + " bands", "station");
             if (bands.Count > Props.bands.Count && RadioUpgrades.AnyHearsOnlyBand && Seen.Wants("radio.mf-receiver", parent) && AddsHearingBand(bands))
@@ -319,6 +326,7 @@ public class CompRadio : ThingComp
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
         base.PostSpawnSetup(respawningAfterLoad);
+        bandsKept = false;
         if (Props.isStation && parent is Building) Phobos.Framework.Environment.MapRegistry<CompRadio>.Add(parent.Map, this);
     }
 
@@ -412,6 +420,7 @@ public class CompRadio : ThingComp
     /// <summary>An upgrade fitted to a station or taken off: the net and the picture work it in at once (Radio 0.4.0).</summary>
     public override void ReceiveCompSignal(string signal)
     {
+        bandsKept = false;
         if (Props.isStation) RadioUpgrades.Notice(parent, signal);
     }
 

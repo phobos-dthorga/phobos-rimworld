@@ -97,6 +97,29 @@ public static class VehicleHolds
         return SetDown(carrier, load, carrier.Rotation.Opposite, say);
     }
 
+    /// <summary>
+    /// Stands a vehicle on the map whose carrier is being destroyed there: as near <paramref name="centre"/> as it fits, clear of
+    /// <paramref name="avoid"/>; with no room anywhere it waits at a depot on the world map beside this place, as a lost convoy does, never
+    /// in limbo and never destroyed (Framework 0.293.0 for the hold; one place since 0.959.0, when the sling and the hitch came to it). It
+    /// must be out of its holder already. True when it stands on the map; false when it went to <paramref name="depot"/>, made here the
+    /// first time one is needed. With <paramref name="underRoof"/>, roofed ground will do: a vehicle that drove in, not one from the air.
+    /// </summary>
+    internal static bool PutOutOrKeep(VehiclePawn vehicle, IntVec3 centre, Map map, CellRect avoid, ref PhobosSlingWreck? depot, bool underRoof = false)
+    {
+        if (SlingPlacement.TryFindClear(vehicle.VehicleDef, Rot4.North, map, centre, GenRadial.MaxRadialPatternRadius - 1f, avoid, out IntVec3 spot, underRoof))
+        {
+            GenSpawn.Spawn(vehicle, spot, map, Rot4.North, WipeMode.Vanish);
+            return true;
+        }
+        if (depot == null)
+        {
+            RimWorld.Planet.PlanetTile near = PhobosSlingWreck.FreeTileNear(map.Tile);
+            depot = PhobosSlingWreck.MakeDepot(near.Valid ? near : map.Tile);
+        }
+        depot.Keep(vehicle);
+        return false;
+    }
+
     /// <summary>Whether there is room behind the ramp for a vehicle facing this way, and where.</summary>
     internal static bool RoomBehind(VehiclePawn carrier, VehiclePawn load, Rot4 facing, out IntVec3 spot) =>
         SlingPlacement.TryFindClear(load.VehicleDef, facing, carrier.Map, RampCell(carrier), PutOutRadius, carrier.VehicleRect(), out spot, underRoof: true);

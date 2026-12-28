@@ -42,6 +42,17 @@ public static class SeenInPlay
     /// <summary>Whether notes are being taken (the setting).</summary>
     public static bool On => FrameworkMod.Settings.noteSeenInPlay;
 
+    /// <summary>One frame in this many is a frame a screen may work a result out on (authored: a few times a second at most).</summary>
+    const int ScreenFrames = 15;
+
+    /// <summary>
+    /// For a screen that must work something out before it can ask whether a result is wanted (<see cref="WantsResult"/> needs to know
+    /// whether it held first): whether notes are being taken and this is one of the frames to do that work on (Framework 0.959.0). A
+    /// screen is drawn every frame, and three of ours did that work at every one of them while notes were taken. What a screen shows
+    /// stands for many frames, so nothing it would have noted is missed.
+    /// </summary>
+    public static bool OnThisFrame => FrameworkMod.Settings.noteSeenInPlay && RealTime.frameCount % ScreenFrames == 0;
+
     /// <summary>
     /// Whether a note would be written now: the setting is on and this key, case and thing have not been seen this session (Framework
     /// 0.138.1). Makes nothing, so a call site can ask it before putting a note's text together; tests/test_seen_note_cost.py holds every

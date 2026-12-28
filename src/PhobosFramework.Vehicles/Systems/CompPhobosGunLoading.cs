@@ -162,6 +162,10 @@ public sealed class CompPhobosGunLoading : VehicleComp, IThingHolder, ITopUpRece
     public override void PostDestroy(DestroyMode mode, Map previousMap)
     {
         base.PostDestroy(mode, previousMap);
+        // Taken apart on a map, the ammunition waiting to be loaded is set down whole, as Vehicle Framework sets down her cargo (Framework
+        // 0.959.0: before, it was destroyed then too). Any other way she ends, it goes with her.
+        if (previousMap != null && VehicleAccess.ModeOf(Vehicle, mode) is DestroyMode.Deconstruct or DestroyMode.Refund)
+            store.TryDropAll(parent.Position, previousMap, ThingPlaceMode.Near);
         store.ClearAndDestroyContents();
     }
 

@@ -18,7 +18,7 @@
   ],
   "art_plan": {
    "item": "PhobosFramework_LineTransformer, 2 by 2 (docs/development/remote-power.md, RP12)",
-   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/PowerLines/LineTransformer.png",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Framework/PowerLines/LineTransformer.png",
    "size": "a 2 by 2 building drawn about 2.2 cells wide, 288 px; requested at 1024",
    "why": "stands in the game world, so the paid service; the owner's power lines of 4 Dec 2026. It has a script-drawn stand-in until then. One try at about US$0.06: the owner's choice of 5 Dec 2026, as tries of one request come out very similar"
   },

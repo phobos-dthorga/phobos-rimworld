@@ -228,17 +228,7 @@ public sealed class CompPhobosHold : VehicleComp, IThingHolder, IVehicleCarriedL
         foreach (VehiclePawn vehicle in held.InnerListForReading.ToList())
         {
             held.Remove(vehicle);
-            if (SlingPlacement.TryFindClear(vehicle.VehicleDef, Rot4.North, previousMap, parent.Position, GenRadial.MaxRadialPatternRadius - 1f, CellRect.Empty, out IntVec3 spot))
-            {
-                GenSpawn.Spawn(vehicle, spot, previousMap, Rot4.North, WipeMode.Vanish);
-                continue;
-            }
-            if (depot == null)
-            {
-                RimWorld.Planet.PlanetTile near = PhobosSlingWreck.FreeTileNear(previousMap.Tile);
-                depot = PhobosSlingWreck.MakeDepot(near.Valid ? near : previousMap.Tile);
-            }
-            depot.Keep(vehicle);
+            if (VehicleHolds.PutOutOrKeep(vehicle, parent.Position, previousMap, CellRect.Empty, ref depot)) continue;
             Seen.Note("vehicle.hold", vehicle, variant: "to-depot");
             if (vehicle.Faction == Faction.OfPlayer)
                 Messages.Message("PhobosHold_MsgToDepot".Translate(vehicle.LabelShort.Named("LOAD")).Resolve(), depot, MessageTypeDefOf.NegativeEvent);

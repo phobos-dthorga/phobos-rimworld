@@ -80,6 +80,9 @@ public enum AskFor { Talk, Help, Parley }
 /// <para>Radio 0.137.0 (docs/development/radio-hf-planet.md): HF looks over the whole planet (<see cref="HfReach"/>) wherever the near search found
 /// no clean line, and the better of the two carries the call. For a home with stations one faction's reach is worked out afresh every
 /// <see cref="RadioRulesDef.factionReachStepTicks"/> (200), in place of every faction's at once on the hour (<see cref="Refresh"/>).</para>
+/// <para>Radio 0.580.0: that one faction's reach is spread too, at most <see cref="RadioRulesDef.factionReachBudgetMsPerTick"/> a tick
+/// (<see cref="Step"/>). A reach somebody asks for that nobody holds is still worked out at once, so nothing reads "out of reach" wrongly after
+/// a load; only the round that keeps answers fresh is spread.</para>
 /// </summary>
 public static class FactionDoctors
 {
@@ -115,6 +118,7 @@ public static class FactionDoctors
         reach.Empty();
         callEnds.Empty();
         refreshNext = 0;
+        spreading.Clear();
         wanted.Clear();
     }
 
@@ -315,13 +319,21 @@ public static class FactionDoctors
 
     private static int refreshNext;
 
+    /// <summary>The homes whose reach to one faction is being worked out afresh, the first of them a little each tick (Radio 0.580.0); not saved,
+    /// as it only keeps answers fresh that anything asking would work out for itself.</summary>
+    private static readonly List<Spread> spreading = new();
+
     /// <summary>
-    /// One more faction's reach worked out afresh for each home with stations (Radio 0.137.0), every
+    /// One more faction's reach started afresh for each home with stations (Radio 0.137.0), every
     /// <see cref="RadioRulesDef.factionReachStepTicks"/>: each faction in turn, so all are fresh while their answers are kept, and nothing that asks
     /// for every faction at once (the logbook, the trade net, the hourly news) has to work them all out in one tick.
+    /// <para>Radio 0.580.0: one faction's reach was itself a hitch on a world with many towns, 74 ms in one tick in the owner's recording of
+    /// 28 Dec 2026. It is now only started here and worked through by <see cref="Step"/>, and a faction's turn waits while the one before is
+    /// still under way.</para>
     /// </summary>
     public static void Refresh()
     {
+        if (spreading.Count > 0) return;
         List<Faction> all = Find.FactionManager.AllFactionsListForReading;
         for (int tried = 0; tried < all.Count; tried++)
         {
@@ -331,11 +343,93 @@ public static class FactionDoctors
             foreach (Map map in Find.Maps)
             {
                 if (!WorldPlaces.PlayersPlace(map) || RadioNet.For(map).Stations.Count == 0) continue;
-                // Radio 0.178.0: and its faint line where it has no better, so that no list of every faction has them all to look for at once.
-                if (WorkOut((map, faction, AskFor.Talk, ReachBy.Voice), map.Tile, CallEnds(map), RadioRulesDef.Current) == null && SpeechLines.ByWords)
-                    WorkOut((map, faction, AskFor.Talk, ReachBy.Faint), map.Tile, CallEnds(map), RadioRulesDef.Current);
+                spreading.Add(new Spread(map, faction, CallEnds(map), RadioRulesDef.Current));
             }
             return;
+        }
+    }
+
+    /// <summary>
+    /// A little of the first waiting home's reach, every tick, from the radio's game component (Radio 0.580.0): at most
+    /// <see cref="RadioRulesDef.factionReachBudgetMsPerTick"/> of it, one home at a time, so several homes never add up in a tick. With none
+    /// waiting, which is most ticks, it is one comparison.
+    /// </summary>
+    public static void Step()
+    {
+        if (spreading.Count == 0) return;
+        Spread spread = spreading[0];
+        // A home that was left, or a faction that stopped talking, while its reach was worked out: nobody has a use for the answer.
+        if (!Find.Maps.Contains(spread.Map) || !Talks(spread.Faction) || spread.Run(RadioRulesDef.Current.factionReachBudgetMsPerTick)) spreading.RemoveAt(0);
+    }
+
+    /// <summary>
+    /// One home's reach to one faction, by voice and then, with none, by a faint voice, which can stop and go on (Radio 0.580.0). It is the
+    /// round's two searches (<see cref="WorkOut"/> for <see cref="ReachBy.Voice"/>, then for <see cref="ReachBy.Faint"/>) cut where they can be:
+    /// after the search near home through the repeaters, which is one piece, and between any two towns of the search over the planet by HF
+    /// (<see cref="HfReach.Hunt"/>). Each answer is kept as it is found, so the one before stands until then. The home's ends are those of
+    /// the tick it began.
+    /// </summary>
+    private sealed class Spread
+    {
+        public readonly Map Map;
+        public readonly Faction Faction;
+        private readonly IReadOnlyList<RelayNode> ends;
+        private readonly RadioRulesDef rules;
+        private readonly PlanetTile tile;
+        // Where it stands: which of the two searches, what that one found near home, and its search over the planet once begun.
+        private bool faint;
+        private FactionDoctorLink? near;
+        private HfReach.Hunt? hunt;
+
+        public Spread(Map map, Faction faction, IReadOnlyList<RelayNode> ends, RadioRulesDef rules)
+        {
+            Map = map;
+            Faction = faction;
+            this.ends = ends;
+            this.rules = rules;
+            tile = map.Tile;
+        }
+
+        /// <summary>Goes on for about this long, in milliseconds; true once both searches are done.</summary>
+        public bool Run(double budgetMs)
+        {
+            long began = System.Diagnostics.Stopwatch.GetTimestamp();
+            while (true)
+            {
+                if (hunt == null)
+                {
+                    // With no working station, or a faint voice no longer counted, the answer is "none", as WorkOut's is.
+                    if (ends.Count == 0 || faint && !SpeechLines.ByWords)
+                    {
+                        if (Keep(null)) return true;
+                        continue;
+                    }
+                    near = Search(Map, tile, ends, rules, Faction, AskFor.Talk, faint);
+                    if (!Enough(near, Faction, rules)) hunt = new HfReach.Hunt(ends, rules, faction => Asks(faction, Faction, AskFor.Talk), null, faint);
+                    else if (Keep(near)) return true;
+                }
+                else
+                {
+                    if (!hunt.Run(budgetMs - System.Diagnostics.Stopwatch.GetElapsedTime(began).TotalMilliseconds)) return false;
+                    if (Keep(Better(near, hunt.Found, rules))) return true;
+                }
+                if (System.Diagnostics.Stopwatch.GetElapsedTime(began).TotalMilliseconds >= budgetMs) return false;
+            }
+        }
+
+        /// <summary>Keeps one search's answer, as <see cref="WorkOut"/> does; true when the whole is over, false when the faint voice is still
+        /// to look for.</summary>
+        private bool Keep(FactionDoctorLink? found)
+        {
+            // A town that fell or changed hands while it was weighed: nothing is kept, and whoever asks next works it out afresh.
+            if (found is { } link && (link.Settlement.Destroyed || link.Settlement.Faction != Faction)) return true;
+            Kept((Map, Faction, AskFor.Talk, faint ? ReachBy.Faint : ReachBy.Voice), found);
+            // Radio 0.178.0: and its faint line where it has no better, so that no list of every faction has them all to look for at once.
+            if (found != null || faint || !SpeechLines.ByWords) return true;
+            faint = true;
+            near = null;
+            hunt = null;
+            return false;
         }
     }
 
@@ -460,10 +554,17 @@ public static class FactionDoctors
                 _ => SearchFaint(key.origin, tile, ends, rules, key.only, key.ask) ?? SearchDigital(ends, rules, key.only),
             };
         }
+        Kept(key, found);
+        return found;
+    }
+
+    /// <summary>Keeps a search's answer for the rules' while, and writes what a home heard of a faction into its history: the one place both a
+    /// search done at once and one spread over ticks (<see cref="Spread"/>) end in.</summary>
+    private static void Kept((object origin, Faction? only, AskFor ask, ReachBy by) key, FactionDoctorLink? found)
+    {
         reach.Set(key, found);
         // Radio 0.215.0 (docs/development/history-views.md, HV4): what a home heard of a faction, as it was looked for anyway. A faint line counts as one.
         if (key is { origin: Map home, only: { } faction, ask: AskFor.Talk, by: ReachBy.Voice or ReachBy.Faint }) SignalBook.Note(SignalBook.Town(home, faction), found?.MarginDb);
-        return found;
     }
 
     /// <summary>Whether a search may ring this faction: the one asked for or any; one that talks, for help on terms it allows now, or hostile and

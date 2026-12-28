@@ -154,7 +154,7 @@
   ],
   "references": [
    {
-    "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Hall.png",
+    "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/Framework/GeneratorHall/Hall.png",
     "role": "our approved generator hall, the owner's pick of 16 Dec 2026, seen from above: match its camera, outline weight, shading, colours and materials; do not draw the hall"
    }
   ],

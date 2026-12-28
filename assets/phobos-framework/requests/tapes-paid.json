@@ -85,7 +85,7 @@
   ],
   "art_plan": {
    "item": "Phobos_TapeWallet (docs/development/radio-care-mail.md, CL12)",
-   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Tapes/TapeWallet.png",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Framework/Tapes/TapeWallet.png",
    "size": "an item drawn at 0.8 cells, 128 px; requested at 1024",
    "why": "as the tape shelf's"
   },
@@ -108,7 +108,7 @@
   ],
   "art_plan": {
    "item": "Phobos_Tape (docs/development/radio-care-mail.md, CL11)",
-   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Tapes/Tape.png, with a mask by script so that its label takes the colour of its kind",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Framework/Tapes/Tape.png, with a mask by script so that its label takes the colour of its kind",
    "size": "an item drawn at 0.6 cells, 128 px; requested at 1024",
    "why": "as the tape shelf's"
   },

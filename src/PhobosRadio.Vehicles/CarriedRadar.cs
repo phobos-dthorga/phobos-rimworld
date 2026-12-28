@@ -784,6 +784,13 @@ public class CompPhobosCarriedRadar : VehicleComp
         foreach (Gizmo gizmo in AircraftCamera.Buttons(Vehicle)) yield return gizmo;
     }
 
+    /// <summary>Destroyed, however: her camera's switch and the pictures still aboard go with her (Radio 0.580.0).</summary>
+    public override void PostDestroy(DestroyMode mode, Map previousMap)
+    {
+        base.PostDestroy(mode, previousMap);
+        Recon.AircraftPictures.Lost(Vehicle);
+    }
+
     /// <summary>Who it shares what it sees with (Radio 0.570.0; JS14), and the pictures its camera has aboard (Radio 0.569.0; JS9).</summary>
     public override string CompInspectStringExtra() => DataLinks.InspectWithCamera(Vehicle) ?? base.CompInspectStringExtra();
 

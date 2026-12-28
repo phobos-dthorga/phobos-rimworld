@@ -586,6 +586,13 @@ nothing kept.** Times are single runs on the owner's PC, on phobos-rimworld, wit
 - **The kit's own version is in no key**: each kind of kept piece has a number of its own, raised when how it is read changes.
 - **SP19 needed no change where the notes are made**: the count is inside `SeenInPlay`, so the standby and radio code is untouched. How much
   slower the file grows is to be read from the owner's next sessions; nothing is promised here.
+- **SP19 widened, 29 Dec 2026** (Framework 0.959.0; a follow-up of the audit of 28 Dec, the agent's choice of keys [A]): ten more keys are sampled, each
+  one noted for dozens of things and standing in its rows by its case alone. In the owner's two starts of 28 Dec the first ten minutes after a load
+  held 1,452 and 1,497 notes; with the ten sampled, 1,131 and 1,179 [C: the notes' file, read again with the new list].
+- **Two things it found, left as cards** [O to answer]: a sampled note must never be picked by the words of its detail, yet row 931 picks its radar
+  that way from `radio.machine-noise`, sampled on 23 Dec, so its radar may never be among the ten (`seen-radar-note`; `tests/test_test_evidence.py`
+  refuses any other); and sampling cannot bring a load under the log's 400 Info lines a mod in ten minutes, since about 1,050 notes would remain
+  with every key sampled (`seen-log-lines`). Keys whose rows count things or read figures were left alone.
 
 ### SP18, as built
 

@@ -91,7 +91,8 @@ public sealed class CompPhobosUpgradeQueue : ThingComp, ISteadyLook
         base.PostDeSpawn(map, mode);
         MapRegistry<ISteadyLook>.Remove(map, this);
         MapRegistry<IUpgradeWork>.Remove(map, Queue);
-        Queue.Left(map, parent.Position);
+        // Parked on a gravship as it lifts, what was brought for her upgrades goes along (Framework 0.959.0).
+        if (!BuildingWorks.GoesAlong(parent)) Queue.Left(map, parent.Position);
     }
 
     public override void PostExposeData()

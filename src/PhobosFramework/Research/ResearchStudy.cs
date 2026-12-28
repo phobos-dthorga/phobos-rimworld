@@ -86,8 +86,16 @@ public static class ResearchStudy
         string text = project.description ?? "";
         if (state.added.Length > 0 && text.EndsWith(state.added, StringComparison.Ordinal)) text = text.Substring(0, text.Length - state.added.Length);
         state.added = project.IsFinished ? "" : "\n\n" + Line(state);
-        project.description = text + state.added;
+        string now = text + state.added;
+        if (now == project.description) return;
+        project.description = now;
+        // Framework 0.959.0: the tip shown over a project in the research tree is put together once and kept by the game [C:
+        // ResearchProjectDef.GetTip], so it went on saying what stood at the first hover of the run: "neither yet" after one was owned, or
+        // a past game's aircraft by name. Emptied here, the game puts it together again from the new words.
+        CachedTip(project) = null;
     }
+
+    static readonly AccessTools.FieldRef<ResearchProjectDef, string?> CachedTip = AccessTools.FieldRefAccess<ResearchProjectDef, string?>("cachedDescription");
 
     static string Line(State state)
     {

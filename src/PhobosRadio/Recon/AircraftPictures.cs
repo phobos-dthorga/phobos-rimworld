@@ -144,6 +144,10 @@ public static class AircraftPictures
         rolls.RemoveAll(static roll => !roll.on && roll.aboard.Count == 0);
     }
 
+    /// <summary>An aircraft that is destroyed takes its camera's switch and what was aboard with it (Radio 0.580.0). Nothing else told this of a
+    /// loss: a roll left switched on was kept, and saved, for ever, and kept every flying aircraft's camera looking each second.</summary>
+    public static void Lost(Thing aircraft) => rolls.RemoveAll(roll => roll.aircraft == aircraft.thingIDNumber);
+
     internal static void Clear() => rolls = new List<AircraftRoll>();
 
     internal static void ExposeData()

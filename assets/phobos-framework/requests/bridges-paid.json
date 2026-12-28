@@ -11,7 +11,7 @@
   ],
   "references": [
    {
-    "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Hall.png",
+    "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/Framework/GeneratorHall/Hall.png",
     "role": "our approved generator hall, the owner's pick of 16 Dec 2026, seen from above: these two pieces stand against it; match its camera, outline weight, shading, colours and materials; do not draw the hall"
    }
   ],
@@ -29,13 +29,13 @@
    "pieces": [
     {
      "name": "StoresTrunk",
-     "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Bridges/StoresTrunk_south.png",
+     "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/Framework/Bridges/StoresTrunk_south.png",
      "size": 128,
      "square": true
     },
     {
      "name": "FuelFeeder",
-     "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Bridges/FuelFeeder.png",
+     "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/Framework/Bridges/FuelFeeder.png",
      "size": 128,
      "square": true
     }

@@ -12,7 +12,7 @@
   ],
   "references": [
    {
-    "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/PowerLines/LineTransformer.png",
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Framework/PowerLines/LineTransformer.png",
     "role": "our approved line transformer from the same game, seen from above: these two machines belong to its family; match its camera, outline weight, shading and finish only; do not draw the transformer"
    }
   ],

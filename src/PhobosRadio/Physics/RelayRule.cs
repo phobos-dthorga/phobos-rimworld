@@ -28,14 +28,31 @@ public static class RelayRule
     public static Chain Best(int nodes, int start, Func<int, bool> isTarget, Func<int, bool> canRelay, Func<int, int, double?> hop, int maxHops)
     {
         if (nodes <= 0 || start < 0 || start >= nodes || maxHops <= 0) return None;
-        var asked = new Dictionary<(int, int), double?>();
-        double? Hop(int a, int b)
+        return Search(nodes, start, isTarget, canRelay, Once(nodes, hop), maxHops);
+    }
+
+    /// <summary>The most pairs a table of hops is given room for at its making: past it the table grows as it fills, as before.</summary>
+    const int MostPairsAtOnce = 4096;
+
+    /// <summary>
+    /// A hop that is asked once and then remembered, either way round. The table has room for every pair from the start (Radio 0.580.0):
+    /// it grew a step at a time before, and that growing was most of what a search cost beside its hops.
+    /// </summary>
+    static Func<int, int, double?> Once(int nodes, Func<int, int, double?> hop)
+    {
+        var asked = new Dictionary<(int, int), double?>((int)Math.Min((long)nodes * (nodes - 1) / 2, MostPairsAtOnce));
+        return (a, b) =>
         {
             var key = a < b ? (a, b) : (b, a);
             if (!asked.TryGetValue(key, out var margin)) asked[key] = margin = hop(a, b);
             return margin;
-        }
+        };
+    }
 
+    /// <summary>The search itself. <paramref name="Hop"/> must remember its answers (<see cref="Once"/>): it is asked for a pair many times.</summary>
+    static Chain Search(int nodes, int start, Func<int, bool> isTarget, Func<int, bool> canRelay, Func<int, int, double?> Hop, int maxHops)
+    {
+        if (nodes <= 0 || start < 0 || start >= nodes || maxHops <= 0) return None;
         // One layer a hop count: worst[k][n] is the best worst-hop margin reaching n in exactly k hops, came[k][n] the node before it, so a
         // chain read back from layer k is always k hops, never more.
         var worst = new double[maxHops + 1][];
@@ -94,15 +111,9 @@ public static class RelayRule
     public static Chain BestByClass(int nodes, int start, Func<int, bool> isTarget, Func<int, bool> canRelay, Func<int, int, double?> hop, int maxHops,
         Func<int, int> classOf, double tieDb)
     {
-        var asked = new Dictionary<(int, int), double?>();
-        double? Hop(int a, int b)
-        {
-            var key = a < b ? (a, b) : (b, a);
-            if (!asked.TryGetValue(key, out var margin)) asked[key] = margin = hop(a, b);
-            return margin;
-        }
-
-        Chain best = Best(nodes, start, isTarget, canRelay, Hop, maxHops);
+        // One table for every pass (Radio 0.580.0: each pass kept a second of its own on top of this one).
+        Func<int, int, double?> Hop = Once(Math.Max(nodes, 0), hop);
+        Chain best = Search(nodes, start, isTarget, canRelay, Hop, maxHops);
         if (!best.Found || best.Relays == 0) return best;
         var used = 0;
         for (var i = 1; i < best.Path.Count - 1; i++) used = Math.Max(used, classOf(best.Path[i]));
@@ -115,7 +126,7 @@ public static class RelayRule
         }
         foreach (var c in lower)
         {
-            var chain = Best(nodes, start, isTarget, i => canRelay(i) && classOf(i) <= c, Hop, maxHops);
+            var chain = Search(nodes, start, isTarget, i => canRelay(i) && classOf(i) <= c, Hop, maxHops);
             if (chain.Found && chain.WorstMarginDb >= best.WorstMarginDb - tieDb) return chain;
         }
         return best;

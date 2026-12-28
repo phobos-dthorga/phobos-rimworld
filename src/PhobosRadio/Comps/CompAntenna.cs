@@ -90,6 +90,10 @@ public class CompAntenna : ThingComp, IPhobosUpgradeNote
     public CompProperties_Antenna Props => (CompProperties_Antenna)props;
 
     private readonly List<BandDef> bands = new();
+    /// <summary>Which feeding <see cref="bands"/> was last filled for (1 as an upright, 2 otherwise; 0 for not yet): a cache, not saved,
+    /// worked out again after any comp signal (an upgrade fitted or taken off) and at a spawn (Radio 0.580.0: the list was filled again at
+    /// every read, thousands of times each round of the net).</summary>
+    private byte bandsFor;
 
     private bool feedFlat;
 
@@ -109,6 +113,7 @@ public class CompAntenna : ThingComp, IPhobosUpgradeNote
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
         base.PostSpawnSetup(respawningAfterLoad);
+        bandsFor = 0;
         DirectionFinding.MastChanged(parent);
     }
 
@@ -166,13 +171,19 @@ public class CompAntenna : ThingComp, IPhobosUpgradeNote
         get
         {
             // Fed as an upright, a dipole is one wire on its own band: any fan wires hang idle.
-            if (AntennaFigures.Now(this).FedUpright)
+            bool upright = AntennaFigures.Now(this).FedUpright;
+            byte wanted = upright ? (byte)1 : (byte)2;
+            if (bandsFor != wanted)
             {
-                bands.Clear();
-                bands.AddRange(Props.bands);
-                return bands;
+                if (upright)
+                {
+                    bands.Clear();
+                    bands.AddRange(Props.bands);
+                }
+                else RadioUpgrades.BandsOf(parent, Props.bands, bands);
+                bandsFor = wanted;
             }
-            RadioUpgrades.BandsOf(parent, Props.bands, bands);
+            if (upright) return bands;
             if (bands.Count > Props.bands.Count && Seen.Wants("radio.aviation-bands", parent, "antenna"))
                 Seen.Note("radio.aviation-bands", parent, bands.Count + " bands", "antenna");
             return bands;
@@ -192,6 +203,7 @@ public class CompAntenna : ThingComp, IPhobosUpgradeNote
     /// <summary>An upgrade fitted or taken off: the net and the picture work it in at once (Radio 0.4.0).</summary>
     public override void ReceiveCompSignal(string signal)
     {
+        bandsFor = 0;
         RadioUpgrades.Notice(parent, signal);
         // Radio 0.331.0: a mast's direction-finding array joins or leaves the sets that take bearings.
         if (signal == CompPhobosBuildingUpgrades.ChangedSignal) DirectionFinding.MastChanged(parent);

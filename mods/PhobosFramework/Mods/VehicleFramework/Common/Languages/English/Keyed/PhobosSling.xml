@@ -42,6 +42,7 @@
   <PhobosSling_SetDownGizmoDesc>Set {LOAD} down on the nearest clear open ground beside the helicopter. It is still on the hook because there was no room when the helicopter landed.</PhobosSling_SetDownGizmoDesc>
   <PhobosSling_NoSpot>There is no clear open ground near the helicopter to set {LOAD} down on. It stays on the hook until there is.</PhobosSling_NoSpot>
   <PhobosSling_SetDownFailed>{LOAD} could not be set down and is still on the hook. Move the helicopter to open ground and set the load down again.</PhobosSling_SetDownFailed>
+  <PhobosSling_MsgToDepot>{HELICOPTER} is gone, and there was no room to set {LOAD} down where it was: {LOAD} waits at a depot nearby on the world map.</PhobosSling_MsgToDepot>
 
   <PhobosSling_InspectHooked>On the hook: {LOAD}, {WEIGHT} kg of {CAPACITY} kg today ({SHARE})</PhobosSling_InspectHooked>
   <PhobosSling_InspectAwaitingCrew>Waiting for someone to hook it up.</PhobosSling_InspectAwaitingCrew>

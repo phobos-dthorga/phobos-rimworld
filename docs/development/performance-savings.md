@@ -486,7 +486,7 @@ A steady cost of a millisecond matters less than one tick that takes a quarter o
 | What | How long | How often | Why | What became of it |
 | --- | --- | --- | --- | --- |
 | The hourly search for open orbit bounces (`RadioEme.Work`) | **233 ms in one tick** | Once a game hour for each home with a station that can bounce, asked by a powered sky mount's regular look | Every object in orbit, against every settlement of a faction that talks (twice where the town turns a beam up), against each of our ends: one whole link sum for each. It grows with the world's settlements | **Built, Signals and Society 0.579.0**, below |
-| One faction's reach worked out afresh (`FactionDoctors.WorkOut`) | 74 ms at the longest, 243 ms over the minute in nine runs | One faction every 200 ticks (`factionReachStepTicks`), since Radio 0.137.0 | An HF link sum for each of the faction's settlements with each of our ends, and the repeater chain to the nearest | **Left alone here**: it is spread by faction already, and spreading it within a faction is a design of its own. Proposed as a session |
+| One faction's reach worked out afresh (`FactionDoctors.WorkOut`) | 74 ms at the longest, 243 ms over the minute in nine runs | One faction every 200 ticks (`factionReachStepTicks`), since Radio 0.137.0 | An HF link sum for each of the faction's settlements with each of our ends, and the repeater chain to the nearest | Left alone by the audit; **built in the follow-ups, Signals and Society 0.580.0**, below |
 
 **How the bounce search is spread** (Signals and Society 0.579.0; the agent's choices, for the owner to revise):
 
@@ -544,6 +544,44 @@ Each needs a design choice or a recording of its own, so none was built in passi
 - **An attack run's weapon looked up from nothing each tick** (`AttackRunWeapons.Find`), and its buttons and pilot's view worked out every frame.
 - **Belts**: the gate's table from cell to comp, and the prefix that wakes a stuck belt, which is the owner's design to change.
 - **First sightings at a load**: 1,052 seen-in-play lines were held back in one start, 45 of them one note for 45 different drones.
+
+### The follow-ups: what was built and what was left (29 Dec 2026)
+
+The owner asked for the list above as one session (little CPU to spare on their PC, a failing cooler, so one run of the checks and one commit for all of it), with no new recording: every
+figure below is from `20261228-225318`, read with `perf.py callers`. **None of what was built is measured yet.** The next recording shows each through `perf.py savings` and `compare`. Every
+choice here is the agent's, for the owner to revise.
+
+**Built** (Signals and Society 0.580.0, Framework 0.959.0):
+
+| What | In the recording | What was built | What it costs in truth |
+| --- | --- | --- | --- |
+| A faction's reach worked out afresh (`FactionDoctors.WorkOut`) | 299 ms of the minute in nine runs, 74 ms the longest: 265 ms the radio net's own round asked for at once, 34 ms the search over the planet by HF (`HfReach.Best`, 224 ms in all its callers) | The round only starts a faction's reach; `FactionDoctors.Step` works through it from the radio's game component, at most 0.5 ms a tick (`RadioRulesDef.factionReachBudgetMsPerTick`, the bounce search's own figure), one home at a time. The search over the planet can stop between any two towns (`HfSearchRule.Walk`, `HfReach.Hunt`) | **The hitch moves, not the work**: the same sums, over about 150 ticks for the longest. The search near home through the repeaters is still one piece (about 8 ms a run). The answer before stands until the new one is done; a reach nobody holds is still worked out at once |
+| Local noise at an antenna (`LocalNoiseAtAntenna`, `NoisePrint`) | 148 ms of the minute; a snapshot every round (100 ms) threw every kept sum away | `KeptNoise` keeps each cell's sum from one snapshot to the next, and throws away only the cells a changed source can reach | **How much it keeps is not known**: a source whose power moves each round (a wind turbine, a solar panel at dusk) counts as changed, and takes the cells in its reach with it. A kept sum is a fresh one but for the last bit of a double, from the order sources are added in (`KeptNoiseTests`) |
+| Counting noisy machines (`NoiseService.Count`) | 67 ms of the minute, 39 ms of it a checked store into a list of the game's base type | The list holds a small struct, so no store is checked; a rest state's name is a constant, not a `ToString`; nothing is put together for notes with them off | None |
+| The bands a station can use (`RadioUpgrades.BandsOf`) | 31 ms | Kept on the antenna and the radio until an upgrade is fitted or taken off | None |
+| The best chain of repeaters (`RelayRule.Best`) | About 25 ms of its own | Each hop's sum is asked once a search (`Once`), up to 4,096 pairs | None |
+| Three screens' testing notes | Not in the recording (none was open) | A town's radio tab, line hum and the mail map put a note together at one frame in fifteen (`Seen.OnThisFrame`) | A note may come fourteen frames late |
+| First sightings at a load | 1,452 and 1,497 notes in the first ten minutes of two starts | Ten more keys sampled (`SeenSampleRule.Keys`): 1,131 and 1,179 left | **Not enough**: each mod's log allows 400 Info lines in ten minutes, and with every key sampled about 1,050 would remain. Card `seen-log-lines` |
+
+**Looked at and left alone**, each with its reason:
+
+| What | Why it was left |
+| --- | --- |
+| HF storms asked afresh (`HfStorms`) | 2 ms of the minute, and no storm ran: the recording shows no cost to cut |
+| The cable part of `WireWays.AnyHomeSends` | No stack in the recording leads there |
+| "A list for each power net" in the count | Not found in our code: there is one list for a map |
+| An attack run's weapon looked up each tick (`AttackRunWeapons.Find`), its buttons (`RunGizmos`), the pilot's view (`PilotView`), the emission button, a dry dock's lay-down buttons, the abandon-ship look for a shore | **None is in the recording, and none could be**: no aircraft flew or was selected, and no gate or foundering hull was selected. The handoff's rule was to change only what the recording shows. What reading found, for a session with such a recording: find the weapon once in `RunStep` and hand it on; work the pilot's view out once an inspect pane; let `HullLoss.Abandon` find the shore once. None changes an answer |
+| Belts: the gate's table (`BeltGate`) | 18 ms of the minute in `PrefixActsAt`, 0.010 ms a tick. It is a set of numbers looked up, not a table built at each call, and round one's reason holds: the belts' own mod keeps each belt's neighbours |
+| Belts: the look that wakes a stuck belt (`StuckBelts.WakeIfStuck`) | 58 ms of the minute, 0.034 ms a tick, about 29% of Factory Additions' 209 ms. **The owner's design (30 Oct 2026), so a card, not a change**: `belts-stuck-look` |
+| D'thorga Industry: a trader with no faction, goods nobody can carry | Ruled out by reading: neither can happen as the code stands |
+
+**Beside the savings**, the same commit put right what the audit's first piece asked about (what a vehicle's sling, tow bar, tanks and magazines do with their load when it ends) and six
+leftovers; they are in Framework 0.959.0's changelog and [the mistakes page](../modding/mistakes.md#what-a-comp-holds-goes-nowhere-by-itself). Two of its choices wait for the owner as cards:
+whether a tank's load spills when its vehicle is taken apart, as built (`tank-taken-apart`), and what becomes of a vehicle carried in a hold when its carrier is lost away from any map, which
+was left as it is (`hold-lost-off-map`). **The colony's noise sums did not move**: `python scripts/machine-noise.py colony`
+was run on save PG11 (3,342 machines making noise, 816 sources once merged, 17 antennas and telescopes), and the same machines were handed to the build of `tools/NoiseReport` made on
+28 Dec, before this work: the two answers are the same to the last digit. That holds for the physics the tool compiles. The tool never goes through `NoiseService`, so it cannot
+prove the kept sums in the game; the game-free tests do.
 
 ## Measuring it
 

@@ -261,7 +261,8 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
         if (partWork != null) MapRegistry<IBuildingWork>.Remove(map, partWork);
         if (service == null) return;
         MapRegistry<IBuildingWork>.Remove(map, service);
-        service.StopWork(map);
+        // Lifted to be set down again, a service under way goes along (Framework 0.959.0).
+        if (!BuildingWorks.GoesAlong(parent)) service.StopWork(map);
     }
 
     public override void PostDestroy(DestroyMode mode, Map? previousMap)

@@ -237,6 +237,9 @@ public class CompPhobosBuildingUpgrades : ThingComp, IBuildingWork, IPhobosFitte
         MapRegistry<IBuildingWork>.Remove(map, this);
         MapRegistry<IUpgradeWork>.Remove(map, Queue);
         MapRegistry<ISteadyLook>.Remove(map, this);
+        // Lifted to be set down again (a gravship, a room that closes): the order, what was brought and the queue go along, and carry on
+        // where it lands (Framework 0.959.0).
+        if (BuildingWorks.GoesAlong(parent)) return;
         // Taken down, moved or destroyed with work under way: what was brought for it is put down where the building stood. Fitted
         // upgrades stay with the building, so a building moved keeps them; so does its queue, which starts again where it is put down (0.884.0).
         if (ordered != null) BuildingWorks.PutDown(ClearOrder(), parent.Position, map);

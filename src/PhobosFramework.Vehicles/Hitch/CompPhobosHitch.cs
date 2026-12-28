@@ -559,10 +559,30 @@ public sealed partial class CompPhobosHitch : VehicleComp
             held!.Remove(lost);
             trailer = null;
             Hitches.Forget(lost);
-            if (!lost.Destroyed) lost.Destroy();
+            // Framework 0.959.0: on a map with the trailer still on the tow bar (it found no room when she arrived, and is tried again
+            // every few seconds), it is set down as near her as it fits, or waits at a depot beside this place. Before, it was destroyed
+            // here too, with its cargo, and whoever rode in it was lost to the world. Vehicle Framework runs this while she still stands.
+            if (Vehicle.Spawned) SetDownAsLost(lost);
+            else if (!lost.Destroyed) lost.Destroy();
         }
         else if (trailer != null) Unhitch(quiet: true);
         Hitches.NoteWaiting(this, false);
+    }
+
+    /// <summary>Stands a trailer that was still held on the map its vehicle is being destroyed on, let go as <see cref="Unhitch"/> lets go.</summary>
+    void SetDownAsLost(VehiclePawn lost)
+    {
+        PhobosSlingWreck? depot = null;
+        if (!VehicleHolds.PutOutOrKeep(lost, Vehicle.Position, Vehicle.Map, Vehicle.VehicleRect(), ref depot, underRoof: true))
+        {
+            if (Vehicle.Faction == Faction.OfPlayer || lost.Faction == Faction.OfPlayer)
+                Messages.Message("PhobosHitch_MsgToDepot".Translate(lost.LabelShort.Named("TRAILER"), Vehicle.LabelShort.Named("TRACTOR")).Resolve(), depot,
+                    MessageTypeDefOf.NegativeEvent);
+            return;
+        }
+        Hitches.LookAtPipes(lost);
+        Implements.Lift(lost);
+        lost.Transform.rotation = 0f;
     }
 
     public override void PostExposeData()

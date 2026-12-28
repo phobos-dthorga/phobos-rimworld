@@ -43,6 +43,10 @@ public sealed class NoiseService
             Loudest = loudest;
         }
 
+        /// <summary>What decides its part of a sum at any cell (Radio 0.580.0): two sources equal in this add the same everywhere, so a sum
+        /// kept from the snapshot before still holds where no source that differs reaches (<see cref="KeptNoise"/>).</summary>
+        public NoiseReach Reach => new(X, Z, MilliwattsAt1m, RadiusCells, Kind, Carried);
+
         /// <summary>What it adds at a cell, in milliwatts: 0 past its reach.</summary>
         public double At(IntVec3 cell, float metresPerCell, float fadeStartFraction)
         {
@@ -103,15 +107,26 @@ public sealed class NoiseService
     private readonly List<NoisePoint> points = new();
     private readonly List<NoisePoint> merged = new();
     private readonly Dictionary<(int, int, NoiseKind), NoiseMerge> mergeWork = new();
-    /// <summary>The machines counted, by their number in <see cref="points"/>.</summary>
-    private readonly List<Building> counted = new();
+    /// <summary>The machines counted, by their number in <see cref="points"/>. Each in a struct of its own (Radio 0.580.0): a list of
+    /// buildings checks the type of every one put into it, a workbench or a turret being more than a Building, and with as many kinds of
+    /// building as a large mod list has that check was most of what counting a machine cost.</summary>
+    private readonly List<Counted> counted = new();
+
+    private readonly struct Counted
+    {
+        public readonly Building Machine;
+        public Counted(Building machine) => Machine = machine;
+    }
     /// <summary>Running engines and the like, as the last snapshot was told of them (Radio 0.564.0).</summary>
     private readonly List<CarriedNoise> carried = new();
     private readonly List<Jam> jams = new();
     private readonly List<Phobos.Framework.Emitters.Emitter> collected = new();
     private float fadeStartFraction = 1f;
-    /// <summary>The noise at each antenna's cell asked about since the last snapshot, and the scale it was worked out at (Radio 0.189.1).</summary>
-    private readonly Dictionary<IntVec3, LocalNoise> atAntenna = new();
+    /// <summary>The noise at each antenna's cell asked about, and the scale it was worked out at (Radio 0.189.1). Since Radio 0.580.0 a new
+    /// snapshot throws away only the cells a changed source reaches, and those nobody asked about since the one before (<see cref="KeptNoise"/>).</summary>
+    private readonly KeptNoise atAntenna = new();
+    /// <summary>This snapshot's sources as the kept sums see them: scratch, filled at the end of each snapshot.</summary>
+    private readonly List<NoiseReach> reaches = new();
     private float antennaScale = -1f;
     private const int MostCellsKept = 2048;
 
@@ -178,7 +193,6 @@ public sealed class NoiseService
         sources.Clear();
         points.Clear();
         counted.Clear();
-        atAntenna.Clear();
         fadeStartFraction = rules.noiseFadeStartFraction;
         RadioMachineNoiseDef machines = RadioMachineNoiseDef.Current;
         NoiseGuessDepth depth = RadioMod.Settings.machineNoiseDepth;
@@ -200,13 +214,18 @@ public sealed class NoiseService
             // Radio 0.158.0: from the merged level, so thirty small machines in one room reach as far as one large one.
             int radius = point.RadiusCells > 0 ? point.RadiusCells
                 : MachineNoise.RadiusCells(level, machines.reachFloorDbm, RadioMod.Settings.metresPerCell, machines.radiusLeastCells, machines.radiusMostCells);
-            sources.Add(new Source(point, radius, point.Machine >= 0 ? counted[point.Machine] : null));
+            sources.Add(new Source(point, radius, point.Machine >= 0 ? counted[point.Machine].Machine : null));
             // Not the exact place or reach, which shift a little with every machine's load: the step of the level stands for both.
             signature = unchecked(signature * 31 + Gen.HashCombineInt(point.X / System.Math.Max(machines.mergeBlockCells, 1), point.Z / System.Math.Max(machines.mergeBlockCells, 1))
                                   + MachineNoise.Step(level, machines.signatureStepDb) * 7 + (int)point.Kind);
         }
         counted.Clear();
         signature = SnapshotCarried(map, machines, depth, signature);
+        // Radio 0.580.0: every source is in now, the carried ones too. The sums kept at antennas' cells stand where none that changed reaches;
+        // jammers are no part of them (they are asked by band, JammingDbm).
+        reaches.Clear();
+        foreach (Source source in sources) reaches.Add(source.Reach);
+        atAntenna.Sources(reaches, fadeStartFraction);
         int jamSignature = SnapshotJammers(map, 17);
         JamSignature = unchecked(jamSignature * 31 + jams.Count);
         Signature = unchecked((signature * 31 + jamSignature) * 31 + merged.Count * 7 + jams.Count);
@@ -246,10 +265,13 @@ public sealed class NoiseService
         double level = profile.LevelNow(building, watts, atRest, machines);
         if (double.IsNegativeInfinity(level)) return;
         points.Add(new NoisePoint(building.Position.x, building.Position.z, Decibels.ToMilliwatts(level), profile.RadiusCells, profile.Kind, counted.Count));
-        counted.Add(building);
+        counted.Add(new Counted(building));
+        // Radio 0.580.0: nothing of the notes below is worked out with seen-in-play off (the first made a word of the machine's rest for
+        // every machine standing by, before it asked whether a note was wanted).
+        if (!Seen.On) return;
         // Seen in play (Radio 0.158.0, row 1064): a machine standing by, and a worn one arcing.
-        if (atRest && Seen.Wants("radio.machine-standby", building, profile.Rest.ToString()))
-            Seen.Note("radio.machine-standby", building, building.def.label + ", " + level.ToString("0") + " dBm at 1 m", profile.Rest.ToString());
+        if (atRest && Seen.Wants("radio.machine-standby", building, RestWord(profile.Rest)))
+            Seen.Note("radio.machine-standby", building, building.def.label + ", " + level.ToString("0") + " dBm at 1 m", RestWord(profile.Rest));
         if (profile.SoundHitPoints > 0 && building.HitPoints < profile.SoundHitPoints * machines.wornBelowShare && Seen.Wants("radio.machine-worn", building))
             Seen.Note("radio.machine-worn", building, building.def.label + ", " + profile.WornDb(building, machines).ToString("0") + " dB louder for its wear");
         // Seen in play (Radio 0.115.0, row 902): a machine counted, by the layer that decided it.
@@ -257,6 +279,16 @@ public sealed class NoiseService
         if (Seen.Wants("radio.machine-noise", building, layer))
             Seen.Note("radio.machine-noise", building, profile.Why + ", " + level.ToString("0") + " dBm at 1 m", layer);
     }
+
+    /// <summary>The case of the standing-by note, by the names the test list knows them by (row 1064): the rest's own name, kept, not made at each ask.</summary>
+    static string RestWord(NoiseRest rest) => rest switch
+    {
+        NoiseRest.Never => nameof(NoiseRest.Never),
+        NoiseRest.Mostly => nameof(NoiseRest.Mostly),
+        NoiseRest.Unattended => nameof(NoiseRest.Unattended),
+        NoiseRest.NoTarget => nameof(NoiseRest.NoTarget),
+        _ => rest.ToString(),
+    };
 
     static string LayerWord(NoiseLayer layer) => layer switch
     {
@@ -342,9 +374,11 @@ public sealed class NoiseService
     }
 
     /// <summary>
-    /// <see cref="LocalNoiseAt"/> for a cell an antenna stands at, kept until the next snapshot (Radio 0.189.1): every radio on a map is weighed
+    /// <see cref="LocalNoiseAt"/> for a cell an antenna stands at, kept (Radio 0.189.1): every radio on a map is weighed
     /// against every antenna of every station, each time with the noise at both ends, so without this the same few cells were summed over every
     /// source dozens of times a pass. A picture asking about each cell once asks <see cref="LocalNoiseAt"/>, and keeps nothing.
+    /// <para>Radio 0.580.0: kept past the next snapshot too, where no source that changed reaches the cell. Until then every round began by
+    /// summing every source again at both ends of every kept link (about 140 ms of the minute in the owner's recording of 28 Dec 2026).</para>
     /// </summary>
     public LocalNoise LocalNoiseAtAntenna(IntVec3 cell, float metresPerCell)
     {
@@ -354,8 +388,10 @@ public sealed class NoiseService
             atAntenna.Clear();
             antennaScale = metresPerCell;
         }
-        if (atAntenna.TryGetValue(cell, out LocalNoise held)) return held;
-        return atAntenna[cell] = LocalNoiseAt(cell, metresPerCell, withMoving: true);
+        if (atAntenna.TryGet(cell.x, cell.z, out LocalNoise held)) return held;
+        LocalNoise now = LocalNoiseAt(cell, metresPerCell, withMoving: true);
+        atAntenna.Set(cell.x, cell.z, now);
+        return now;
     }
 
     /// <summary>

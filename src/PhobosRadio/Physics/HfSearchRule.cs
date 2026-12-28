@@ -44,26 +44,69 @@ public static class HfSearchRule
     /// </summary>
     public static int Best(ReadOnlySpan<double> bounds, double least, Func<int, double?> weigh, out double margin, out int weighed)
     {
-        margin = double.NegativeInfinity;
-        weighed = 0;
-        int best = -1;
-        Span<int> order = bounds.Length <= 256 ? stackalloc int[bounds.Length] : new int[bounds.Length];
-        Span<double> keys = bounds.Length <= 256 ? stackalloc double[bounds.Length] : new double[bounds.Length];
-        for (int i = 0; i < bounds.Length; i++)
+        var walk = new Walk(bounds, least);
+        while (walk.Next(out int place)) walk.Found(place, weigh(place));
+        margin = walk.Margin;
+        weighed = walk.Weighed;
+        return walk.Best;
+    }
+
+    /// <summary>
+    /// The same search, a place at a time (Radio 0.580.0), for a caller that spreads the weighing over several ticks: <see cref="Next"/> names the
+    /// place to weigh, from the highest bound down, and <see cref="Found"/> takes what weighing it gave. <see cref="Best"/> above is this, run
+    /// to its end at once, so the two can never give different answers.
+    /// </summary>
+    public sealed class Walk
+    {
+        readonly int[] order;
+        readonly double[] keys;
+        readonly double least;
+        int next;
+
+        /// <summary>The most to spare found so far; negative infinity with none.</summary>
+        public double Margin { get; private set; } = double.NegativeInfinity;
+
+        /// <summary>The place with the most to spare so far, or -1 with none.</summary>
+        public int Best { get; private set; } = -1;
+
+        /// <summary>How many places were weighed in full.</summary>
+        public int Weighed { get; private set; }
+
+        public Walk(ReadOnlySpan<double> bounds, double least)
         {
-            order[i] = i;
-            keys[i] = -bounds[i];
+            this.least = least;
+            order = new int[bounds.Length];
+            keys = new double[bounds.Length];
+            for (int i = 0; i < bounds.Length; i++)
+            {
+                order[i] = i;
+                keys[i] = -bounds[i];
+            }
+            Array.Sort(keys, order);
         }
-        keys.Sort(order);
-        for (int k = 0; k < order.Length; k++)
+
+        /// <summary>The next place to weigh; false once no bound left can beat the best found or reach the least asked for.</summary>
+        public bool Next(out int place)
         {
-            double bound = -keys[k];
-            if (double.IsNaN(bound) || double.IsNegativeInfinity(bound) || bound < least || bound <= margin) break;
-            weighed++;
-            if (weigh(order[k]) is not { } found || found < least || found <= margin) continue;
-            margin = found;
-            best = order[k];
+            place = -1;
+            if (next >= order.Length) return false;
+            double bound = -keys[next];
+            if (double.IsNaN(bound) || double.IsNegativeInfinity(bound) || bound < least || bound <= Margin)
+            {
+                next = order.Length;
+                return false;
+            }
+            place = order[next++];
+            Weighed++;
+            return true;
         }
-        return best;
+
+        /// <summary>What weighing a place gave: null where there is no link.</summary>
+        public void Found(int place, double? margin)
+        {
+            if (margin is not { } found || found < least || found <= Margin) return;
+            Margin = found;
+            Best = place;
+        }
     }
 }

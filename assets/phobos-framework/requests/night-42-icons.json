@@ -6,8 +6,8 @@
   "prompt": "phobosdthorga, A grey rocky hill with a dark square tunnel mouth framed by three thick brown wooden beams, and a small iron cart heaped with orange-brown ore on two short rails in front of it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
   "subject": "a grey rocky hill with a dark square tunnel mouth framed by three thick brown wooden beams, and a small iron cart heaped with orange-brown ore on two short rails in front of it",
   "references": [
-   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/CrashSite.png",
-   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
+   "mods/PhobosFramework/Mods/World/Common/Textures/Phobos/Framework/World/CrashSite.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
   ],
   "width": 1024,
   "height": 1024,
@@ -30,8 +30,8 @@
   "prompt": "phobosdthorga, A tall brown wooden tower of crossed beams with one big spoked wheel at its top, standing on a low mound of grey broken rock. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
   "subject": "a tall brown wooden tower of crossed beams with one big spoked wheel at its top, standing on a low mound of grey broken rock",
   "references": [
-   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/CrashSite.png",
-   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
+   "mods/PhobosFramework/Mods/World/Common/Textures/Phobos/Framework/World/CrashSite.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
   ],
   "width": 1024,
   "height": 1024,
@@ -54,8 +54,8 @@
   "prompt": "phobosdthorga, A red-brown barn with a pale gambrel roof and a wide door, standing behind three thick rows of golden wheat on a strip of brown soil. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
   "subject": "a red-brown barn with a pale gambrel roof and a wide door, standing behind three thick rows of golden wheat on a strip of brown soil",
   "references": [
-   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/CrashSite.png",
-   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
+   "mods/PhobosFramework/Mods/World/Common/Textures/Phobos/Framework/World/CrashSite.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
   ],
   "width": 1024,
   "height": 1024,
@@ -78,8 +78,8 @@
   "prompt": "phobosdthorga, A small brown wooden building with a steep roof and one large wooden water wheel on its side, blue water running under the wheel, two cut logs lying in front. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
   "subject": "a small brown wooden building with a steep roof and one large wooden water wheel on its side, blue water running under the wheel, two cut logs lying in front",
   "references": [
-   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/CrashSite.png",
-   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
+   "mods/PhobosFramework/Mods/World/Common/Textures/Phobos/Framework/World/CrashSite.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
   ],
   "width": 1024,
   "height": 1024,
@@ -102,8 +102,8 @@
   "prompt": "phobosdthorga, A heap of rusty scrap metal, a bent grey beam, a big cog and a crushed car body, behind a short fence of grey corrugated sheets. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
   "subject": "a heap of rusty scrap metal, a bent grey beam, a big cog and a crushed car body, behind a short fence of grey corrugated sheets",
   "references": [
-   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/CrashSite.png",
-   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
+   "mods/PhobosFramework/Mods/World/Common/Textures/Phobos/Framework/World/CrashSite.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
   ],
   "width": 1024,
   "height": 1024,
@@ -126,8 +126,8 @@
   "prompt": "phobosdthorga, A grey rocky hill with a dark tunnel mouth whose wooden beams have broken and fallen across it, two crossed planks nailed over the opening, an empty rusty cart lying on its side. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
   "subject": "a grey rocky hill with a dark tunnel mouth whose wooden beams have broken and fallen across it, two crossed planks nailed over the opening, an empty rusty cart lying on its side",
   "references": [
-   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/CrashSite.png",
-   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
+   "mods/PhobosFramework/Mods/World/Common/Textures/Phobos/Framework/World/CrashSite.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
   ],
   "width": 1024,
   "height": 1024,
@@ -150,8 +150,8 @@
   "prompt": "phobosdthorga, A square of bare brown soil with four wooden stakes joined by a pale rope, a stack of yellow planks and a small green tent. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
   "subject": "a square of bare brown soil with four wooden stakes joined by a pale rope, a stack of yellow planks and a small green tent",
   "references": [
-   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/CrashSite.png",
-   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
+   "mods/PhobosFramework/Mods/World/Common/Textures/Phobos/Framework/World/CrashSite.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
   ],
   "width": 1024,
   "height": 1024,
@@ -187,7 +187,7 @@
   ],
   "lora": "phobos-private-house-v2.safetensors",
   "art_plan": {
-   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/ColumnMarch.png",
+   "ships_as": "mods/PhobosFramework/Mods/World/Common/Textures/Phobos/Framework/World/ColumnMarch.png",
    "why": "Asked for by the session building slice fa-s5: a held raid walking to the colony. It ships now with the game's icon. Tinted by code, so white and mid grey only. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
   }
  },
@@ -211,7 +211,7 @@
   ],
   "lora": "phobos-private-house-v2.safetensors",
   "art_plan": {
-   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/ColumnMet.png",
+   "ships_as": "mods/PhobosFramework/Mods/World/Common/Textures/Phobos/Framework/World/ColumnMet.png",
    "why": "Asked for by the session building slice fa-s5: the fight with a raid met on the road. It ships now with the game's icon. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
   }
  },
@@ -509,8 +509,8 @@
   "prompt": "phobosdthorga, A deep grey concrete basin seen from the front with its gate open and blue water pouring in, a thick white arrow pointing up above the water. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
   "subject": "a deep grey concrete basin seen from the front with its gate open and blue water pouring in, a thick white arrow pointing up above the water",
   "references": [
-   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/CrashSite.png",
-   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
+   "mods/PhobosFramework/Mods/World/Common/Textures/Phobos/Framework/World/CrashSite.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
   ],
   "width": 1024,
   "height": 1024,
@@ -533,8 +533,8 @@
   "prompt": "phobosdthorga, A deep grey concrete basin seen from the front with its gate shut and only a little blue water left at the bottom, a thick white arrow pointing down above it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
   "subject": "a deep grey concrete basin seen from the front with its gate shut and only a little blue water left at the bottom, a thick white arrow pointing down above it",
   "references": [
-   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/CrashSite.png",
-   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
+   "mods/PhobosFramework/Mods/World/Common/Textures/Phobos/Framework/World/CrashSite.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
   ],
   "width": 1024,
   "height": 1024,
@@ -570,7 +570,7 @@
   ],
   "lora": "phobos-private-house-v2.safetensors",
   "art_plan": {
-   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Launch/TakeAboard.png",
+   "ships_as": "mods/PhobosFramework/Mods/World/Common/Textures/Phobos/Framework/UI/Launch/TakeAboard.png",
    "why": "Borrows a game icon today (art audit, 23 Dec 2026). LaunchIcons.TakeAboard, which the code picks up by name. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
   }
  },
@@ -677,8 +677,8 @@
   "prompt": "phobosdthorga, A brick workshop hall with a saw-tooth roof of three glass slopes, one short chimney and a wide open door glowing orange. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
   "subject": "a brick workshop hall with a saw-tooth roof of three glass slopes, one short chimney and a wide open door glowing orange",
   "references": [
-   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/CrashSite.png",
-   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
+   "mods/PhobosFramework/Mods/World/Common/Textures/Phobos/Framework/World/CrashSite.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
   ],
   "width": 1024,
   "height": 1024,
@@ -701,8 +701,8 @@
   "prompt": "phobosdthorga, A stepped pit cut into pale grey stone, three wide steps going down, with one big square cut block hanging from a short wooden crane. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
   "subject": "a stepped pit cut into pale grey stone, three wide steps going down, with one big square cut block hanging from a short wooden crane",
   "references": [
-   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/CrashSite.png",
-   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
+   "mods/PhobosFramework/Mods/World/Common/Textures/Phobos/Framework/World/CrashSite.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
   ],
   "width": 1024,
   "height": 1024,
@@ -725,8 +725,8 @@
   "prompt": "phobosdthorga, Three shallow square pans of pale blue water in a row with white salt heaped in a cone beside them and a wooden rake lying across. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
   "subject": "three shallow square pans of pale blue water in a row with white salt heaped in a cone beside them and a wooden rake lying across",
   "references": [
-   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/CrashSite.png",
-   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
+   "mods/PhobosFramework/Mods/World/Common/Textures/Phobos/Framework/World/CrashSite.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
   ],
   "width": 1024,
   "height": 1024,

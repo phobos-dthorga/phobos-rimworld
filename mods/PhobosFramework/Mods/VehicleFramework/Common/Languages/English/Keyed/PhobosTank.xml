@@ -16,6 +16,7 @@
   <PhobosVehicleSystems_TankDrainFirst>empty the {CONTENTS} first</PhobosVehicleSystems_TankDrainFirst>
   <PhobosVehicleSystems_TankPurgeFirst>purge the {CONTENTS} from the tank first</PhobosVehicleSystems_TankPurgeFirst>
   <PhobosVehicleSystems_TankRemovedSpilled>The tank came off {VEHICLE} with its load still in it, and the load spilled.</PhobosVehicleSystems_TankRemovedSpilled>
+  <PhobosVehicleSystems_TankLostSpilled>{VEHICLE} is gone with a load still in its tank, and the load spilled where it stood.</PhobosVehicleSystems_TankLostSpilled>
   <PhobosVehicleSystems_TankBurst>The tank on {VEHICLE} has burst, and its {CONTENTS} is lost!</PhobosVehicleSystems_TankBurst>
   <PhobosVehicleSystems_TankVenting>The relief valve on {VEHICLE} is venting its {CONTENTS}!</PhobosVehicleSystems_TankVenting>
   <PhobosVehicleSystems_TankSpoiled>The {CONTENTS} in {VEHICLE} has {SPOILED}. The tank needs purging.</PhobosVehicleSystems_TankSpoiled>

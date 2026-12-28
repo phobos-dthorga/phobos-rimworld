@@ -850,21 +850,61 @@ public sealed class CompPhobosSling : VehicleComp, IThingHolder, IKeepsTicking, 
         if (OnMapFlight.FliesItself(Vehicle)) liftedFrom = null;
     }
 
-    /// <summary>The helicopter is destroyed: on a map, what hung from it falls where it was; elsewhere it is lost with it.</summary>
+    /// <summary>The helicopter is destroyed, by a wreck or by being taken apart: on a map, what hung from it comes down where the helicopter
+    /// was; off a map it is lost with it.</summary>
     public override void PostDestroy(DestroyMode mode, Map previousMap)
     {
         base.PostDestroy(mode, previousMap);
         Thing? load = Load;
         if (load == null) return;
         held.Remove(load);
-        if (previousMap != null && SlingPlacement.TryFindSpot(load, Vehicle, previousMap, Rules.slingReachCells, out IntVec3 cell))
+        if (previousMap == null)
+        {
+            if (!load.Destroyed) load.Destroy();
+            return;
+        }
+        // Framework 0.959.0: the helicopter is off the map by now, and the old search took the place of a helicopter not on a map to be
+        // the load's own, which is where the load last stood: the cell it was lifted from, often on another map. So it came down there, or,
+        // with no room within the sling's reach of that cell, was destroyed, with its cargo and with whoever rode in it lost to the world.
+        // parent.Position is still hers (the game does not clear it), and nothing on a map is destroyed for want of room.
+        IntVec3 under = parent.Position;
+        if (load is VehiclePawn vehicle)
+        {
+            PhobosSlingWreck? depot = null;
+            if (VehicleHolds.PutOutOrKeep(vehicle, under, previousMap, CellRect.Empty, ref depot)) return;
+            SaidToDepot(vehicle, depot!);
+            return;
+        }
+        if (SlingPlacement.TryFindNear(load, under, previousMap, out IntVec3 cell))
         {
             GenSpawn.Spawn(load, cell, previousMap, Rot4.North);
+            return;
         }
-        else if (!load.Destroyed)
+        if (load is Building_PhobosCargoNet net)
         {
-            load.Destroy();
+            // No room for the net itself: what it holds is put down, and the net comes apart, as when one is let go in flight.
+            net.Netted.TryDropAll(under, previousMap, ThingPlaceMode.Near);
+            if (!net.Destroyed) net.Destroy();
+            return;
         }
+        if (IsLiftableThing(load))
+        {
+            if (GenPlace.TryPlaceThing(load, under, previousMap, ThingPlaceMode.Near)) return;
+            RimWorld.Planet.PlanetTile near = PhobosSlingWreck.FreeTileNear(previousMap.Tile);
+            PhobosSlingWreck kept = PhobosSlingWreck.MakeDepot(near.Valid ? near : previousMap.Tile);
+            kept.Keep(load);
+            SaidToDepot(load, kept);
+            return;
+        }
+        // A hull with no clear ground as far as the search goes breaks up, as one let go from cruising height does: it holds nothing.
+        if (!load.Destroyed) load.Destroy();
+    }
+
+    void SaidToDepot(Thing load, PhobosSlingWreck depot)
+    {
+        if (Vehicle.Faction != Faction.OfPlayer && load.Faction != Faction.OfPlayer) return;
+        Messages.Message("PhobosSling_MsgToDepot".Translate(load.LabelShort.Named("LOAD"), Vehicle.LabelShort.Named("HELICOPTER")).Resolve(), depot,
+            MessageTypeDefOf.NegativeEvent);
     }
 
     // ---- From a hover, on our own flight (Framework 0.161.0; the sling record's hover, set aside on 12 Nov 2026 and possible now) ----
@@ -1244,6 +1284,22 @@ public static class SlingPlacement
         {
             IntVec3 cell = centre + GenRadial.RadialPattern[i];
             if (!Fits(load, rotation, map, cell, avoid)) continue;
+            found = cell;
+            return true;
+        }
+        found = IntVec3.Invalid;
+        return false;
+    }
+
+    /// <summary>The nearest cell to a place where any load fits, facing north, as far out as the game's pattern of cells goes: for a load
+    /// whose helicopter is no longer there to set it down beside (Framework 0.959.0).</summary>
+    public static bool TryFindNear(Thing load, IntVec3 centre, Map map, out IntVec3 found)
+    {
+        int count = GenRadial.NumCellsInRadius(GenRadial.MaxRadialPatternRadius - 1f);
+        for (int i = 0; i < count; i++)
+        {
+            IntVec3 cell = centre + GenRadial.RadialPattern[i];
+            if (!Fits(load, Rot4.North, map, cell, CellRect.Empty)) continue;
             found = cell;
             return true;
         }

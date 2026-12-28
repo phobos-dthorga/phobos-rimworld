@@ -68,6 +68,30 @@ public class HfSearchRuleTests
     }
 
     [Fact]
+    public void AWalkTakenAPlaceAtATimeEndsWhereTheSearchAtOnceDoes()
+    {
+        // Radio 0.580.0: a faction's reach is weighed a few towns a tick. The walk names them from the highest bound down and stops as
+        // soon as no bound left can beat what was found, whenever its caller comes back to it.
+        double[] bounds = { 10, 30, double.NegativeInfinity, 25, 8, 5 };
+        double?[] margins = { 9, 12, null, null, 7.5, 4 };
+        var walk = new HfSearchRule.Walk(bounds, 6);
+        Assert.True(walk.Next(out int first));
+        Assert.Equal(1, first);
+        walk.Found(first, margins[first]);
+        Assert.Equal((1, 12.0, 1), (walk.Best, walk.Margin, walk.Weighed));
+        // The place with no link is weighed and changes nothing.
+        Assert.True(walk.Next(out int second));
+        Assert.Equal(3, second);
+        walk.Found(second, margins[second]);
+        Assert.Equal((1, 12.0, 2), (walk.Best, walk.Margin, walk.Weighed));
+        // A bound of 10 cannot beat the 12 found: the walk is over, and stays over.
+        Assert.False(walk.Next(out _));
+        Assert.False(walk.Next(out _));
+        Assert.Equal(1, HfSearchRule.Best(bounds, 6, i => margins[i], out double margin, out int weighed));
+        Assert.Equal((walk.Margin, walk.Weighed), (margin, weighed));
+    }
+
+    [Fact]
     public void NothingReachableWeighsNothing()
     {
         Assert.Equal(-1, HfSearchRule.Best(new[] { 5.9, -20, double.NegativeInfinity }, 6, _ => throw new InvalidOperationException(), out _, out int weighed));

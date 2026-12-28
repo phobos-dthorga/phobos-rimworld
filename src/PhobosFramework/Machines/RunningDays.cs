@@ -101,7 +101,16 @@ public class CompPhobosRunningDays : ThingComp
     {
         base.PostSpawnSetup(respawningAfterLoad);
         MapRegistry<CompPhobosRunningDays>.Add(parent.Map, this);
-        Settle();
+        // Framework 0.959.0: a service already begun is listed whether it is wanted or not, so the next look (Settle) takes an unwanted
+        // one off and puts its steel down. Before, a save loaded with the setting off, or after it stopped wearing this way, left the
+        // steel inside unseen: "listed" is not saved, so not wanted and not listed looked settled. Never put down from here: nothing is
+        // spawned from PostSpawnSetup. A listed service that is not wanted asks for nothing.
+        if (service is { Started: true })
+        {
+            registered = true;
+            MapRegistry<IBuildingWork>.Add(parent.Map, service);
+        }
+        else Settle();
     }
 
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
@@ -111,7 +120,8 @@ public class CompPhobosRunningDays : ThingComp
         if (service == null) return;
         if (registered) MapRegistry<IBuildingWork>.Remove(map, service);
         registered = false;
-        service.StopWork(map);
+        // Lifted to be set down again, a service begun goes along (Framework 0.959.0); PostSpawnSetup lists it again.
+        if (!BuildingWorks.GoesAlong(parent)) service.StopWork(map);
     }
 
     /// <summary>The game's pass reached it. True when the dice are to be left alone: the setting is on.</summary>

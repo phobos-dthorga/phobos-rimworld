@@ -960,6 +960,14 @@ public class RadioRulesDef : Def
     /// <summary>How often one more faction's reach is worked out afresh for a home with stations, in ticks (Radio 0.137.0, agent default): so every
     /// faction is fresh within the hour a reach is kept, and no single moment works them all out.</summary>
     public int factionReachStepTicks = 200;
+    /// <summary>
+    /// The longest that round goes on in one tick, in milliseconds (Radio 0.580.0; an agent default, for the owner to revise: the same as
+    /// <see cref="bounceBudgetMsPerTick"/>). One faction's reach took 74 ms at the longest on the owner's world of 28 Dec 2026, so at this figure it
+    /// is spread over about 150 ticks, inside the <see cref="factionReachStepTicks"/> before the next faction's turn. The search near home through
+    /// the repeaters is one piece and may take longer than this; a reach somebody asks for that nobody holds is still worked out at once
+    /// (<see cref="Services.FactionDoctors"/>).
+    /// </summary>
+    public float factionReachBudgetMsPerTick = 0.5f;
     /// <summary>How long a call keeps a beam antenna turned to whoever it is to, in ticks (Radio 0.137.0, agent default: a game hour).</summary>
     public int callBeamTicks = 2500;
     /// <summary>How long a call by Morse takes to key and copy before the other side has answered, in ticks (Radio 0.137.0, agent default, authored:

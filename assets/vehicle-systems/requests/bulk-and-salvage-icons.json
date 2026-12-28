@@ -19,7 +19,7 @@
   "art_plan": {
    "for": "Pour (bulk holds)",
    "since": "Framework 0.189.0",
-   "ships_as": "mods/PhobosFramework/Textures/Phobos/Framework/Bulk/Pour.png (proposed)",
+   "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/Framework/Bulk/Pour.png (proposed)",
    "why": "replaces the game's borrowed eject picture (UI/Commands/PodEject) in BulkPour.cs, the same picture Deliver borrows"
   }
  },
@@ -43,7 +43,7 @@
   "art_plan": {
    "for": "Pour (bulk holds)",
    "since": "Framework 0.189.0",
-   "ships_as": "mods/PhobosFramework/Textures/Phobos/Framework/Bulk/Pour.png (proposed)",
+   "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/Framework/Bulk/Pour.png (proposed)",
    "why": "replaces the game's borrowed eject picture (UI/Commands/PodEject) in BulkPour.cs, the same picture Deliver borrows"
   }
  },

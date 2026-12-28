@@ -101,7 +101,7 @@ public class WITab_PhobosTownRadio : KitWorldTab
         using (new TextBlock(KitColours.Quiet)) Paragraph(Hint(town), area, ref y);
         DrawPast(town, TownRadios.CardOf(town), new Rect(area.xMax + Between, area.y, RightWidth, area.height));
         if (years > 0f) TownYearsView.Draw(town, new Rect(rect.x, area.yMax, rect.width, years));
-        if (Seen.On && Event.current.type == EventType.Repaint && town.Faction?.HostileTo(Faction.OfPlayer) == true) NoteEnemy(town);
+        if (Seen.OnThisFrame && Event.current.type == EventType.Repaint && town.Faction?.HostileTo(Faction.OfPlayer) == true) NoteEnemy(town);
     }
 
     /// <summary>Test row 1735: an enemy's town that would save for something tells nothing of it: no line of its state is the one about savings, and there is no button for gifts.</summary>

@@ -4,6 +4,53 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.959.0] - 2026-12-29 - Draft
+
+The five follow-ups of the audit of 28 Dec 2026, done as one session and one commit with Signals and Society 0.580.0, on the owner's word (little CPU to spare, so one run of the checks for all
+five): what a vehicle's sling, tow bar, tanks and magazines do with what they hold when it ends; six leftovers; the seen-in-play notes at a load; and the picture requests' paths. Every fix and
+its wording are the agent's choices, for the owner to revise; so is the tank's spill (card tank-taken-apart). Left as cards: a carrier lost away from a map (hold-lost-off-map), the look that
+wakes a stuck belt (belts-stuck-look), row 931's radar note (seen-radar-note) and the notes' lines in the log (seen-log-lines). The costs in aircraft runs are not in the recording
+(20261228-225318, with no aircraft flying) and were left alone; D'thorga Industry's two leftovers were ruled out by reading. The new texts are three messages (a slung load and a trailer sent to
+a depot, a tank's load spilled). Nothing here is measured yet (docs/development/performance-savings.md, round six). No setting is added, removed or given a new default.
+
+### Fixed
+
+- **A helicopter lost or taken apart with a load on its sling sets the load down beneath it.** The load came down at the place it was first lifted from, or, with no room there, was destroyed
+  with its cargo and whoever rode in it. With no room beneath the helicopter, a slung vehicle or item now waits at a depot nearby on the world map, and a message says so; a cargo net
+  with no room puts its goods down.
+- **A trailer still on the tow bar when its tractor is lost or taken apart is set down beside it.** A trailer that found no room when they arrived stays on the tow bar, and it was destroyed
+  with the tractor, cargo and riders too. With no room, it waits at a depot nearby, and a message says so.
+- **A tank's load spills when its vehicle is taken apart or wrecked.** The load vanished without a word. It now spills where the vehicle stood, as the load of a tank taken off does, and
+  a message says so. Pump a tanker out before taking it apart to keep its load.
+- **Taking an aircraft apart sets down its chaff and flare cartridges, and the ammunition waiting to be loaded into its guns.** Both were destroyed with it.
+- **Work under way on a building goes along when a gravship lifts it.** An upgrade being fitted, a service begun and a plant's mending were called off, and what had been brought for them was
+  put down under the lift and left behind. The same goes for a vehicle's upgrades when it is parked aboard, and for anything in a room that closes.
+- **Steel brought for a machine's service is given back when Machines break down by use, not by chance is switched off.** After a load with the setting off, the steel already brought
+  stayed inside the machine unseen. It is now put down beside the machine.
+- **A research project's tip in the research tree keeps up with what you have studied.** The game keeps a project's tip from the first time the mouse is over it, so a project studied faster
+  from an example went on saying what stood then, even in another game loaded afterwards.
+- **Two dev-mode test lists are emptied when another game is loaded:** the sensors put on test, and the test transmitters for attack runs.
+
+### Changed
+
+- **Fewer seen-in-play notes at a load.** Ten more notes that only show a thing works are written for the first ten things of each kind in a session, not for every one. This matters only
+  with Note features as they are seen working (for testing) switched on, and takes about 320 of some 1,450 notes off a load's first ten minutes in a large colony.
+- **Screens that write a seen-in-play note do so at one frame in fifteen, not at every frame.**
+
+### For modders
+
+- BuildingWorks.GoesAlong(thing) says whether a thing leaving its map is being lifted to be set down again (a gravship, a room that closes). Ask it in PostDeSpawn before putting down what
+  was brought for work on the thing; tests/test_work_goes_along.py refuses a PostDeSpawn of ours that stops work or puts goods down without asking.
+- tests/test_vehicle_destroy_mode.py now reads every vehicle comp that holds things, and refuses one that neither sets its load down nor says in the test's table what becomes of it.
+- SeenInPlay.OnThisFrame is true at one frame in fifteen: put a note's work in a window's drawing behind it. A sampled key may not be picked by a test row through the
+  words of its detail (tests/test_test_evidence.py).
+- tests/test_request_paths.py refuses an art request that names a texture path where no file is, while the same picture sits in another folder. Sixty-two paths in seventeen requests were put
+  right after the moves of 28 Dec 2026, and three pictures not yet made now go to the world part.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.958.3] - 2026-12-28 - Draft
 
 Found by the audit the owner called on 28 Dec 2026 ("a bug and issue hunt for the past few days of changes"), by reading the code of 23 to 28 Dec, with the savings the owner asked for beside it

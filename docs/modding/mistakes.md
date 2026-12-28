@@ -85,6 +85,12 @@ still waiting to be fixed when written up here.
 | A thing later in a list is never reached, only when a certain other one comes first | `break` where `continue` was meant | Ask of each early exit: is this over for the whole loop, or for this one? |
 | Three haulers each bring everything a job needs, and most of it is carried back | Each job counts what is missing, not what is already on its way | Take off what other pawns' jobs are bringing |
 | A machine that stopped still shows last hour's output, and draws working power | The round skips a stopped machine, so nothing resets it | Give every machine a turn, if only to be told it stood still |
+| Things your comp held are gone with its parent, with nothing in the log | The game neither drops nor destroys what a comp holds | Say in the comp what becomes of its load, for every way its parent can end |
+| A thing set down in a far corner, or on another map's cell, or lost for want of room that was plainly there | A search centred on the `Position` of a thing that is held or off the map | Take the centre from something that stands there, and read it before it leaves |
+| Goods left behind on the ground when a gravship lifts off | Your `PostDeSpawn` put them down for a thing that was only being lifted | Ask `BeingTransportedOnGravship` before putting anything down |
+| A research project's tooltip says what was true an hour ago, or in another game | You changed the Def's description; the game keeps the tip it first built | Empty the game's kept tip when you change the words |
+| The one line you are waiting for never comes, though the code runs | A sample keeps the first ten of a kind, and yours is one in hundreds | Never pick one thing out of a sampled set; give it a line of its own |
+| A check or a tool reports nothing wrong after files were moved | The lists that name those files by path still point at the old folders | Hold every such path to a file on disk with a test |
 
 ## Red errors when another mod is missing
 
@@ -149,6 +155,10 @@ after a load the store could throw the letter out.
 and after a load the game makes new objects, so every link is gone. A raid queued or held across a save comes back as new parms. Save an ID
 beside whatever holds the raid, and put the link back when it is released. Ours: a planned raid held for a radar warning lost its plan
 after a load (found by reading on 16 Dec 2026).
+
+**A mark that can be worked out again need not be saved, but then it must be worked out again.** A machine kept "my service is on the map's list of work" as a field that was not
+saved, and after a load took "not wanted, and not listed" to mean nothing was owed. Steel already brought for the service stayed inside unseen. At spawn, set such a mark from what
+was saved (a service already begun is listed), never from its default. Ours: `CompPhobosRunningDays`, Framework 0.959.0.
 
 ## "Collection was modified"
 
@@ -357,7 +367,8 @@ A static reference to `World`, `Game` or a `Map` keeps the whole old world in me
 filled for. Key a cache by a stamp or a `WeakReference`, never by holding the world itself.
 
 **Ours:** five cases in D'thorga Framework and Signals and Society on 16 Dec 2026: sea finding, hidden submarines, territory, a raid's
-aim and resting places.
+aim and resting places. On 28 Dec 2026, two dev-mode sets (sensors put on test, by a thing's ID number, which another game uses again for another thing; and test transmitters, which held the things themselves)
+(Framework 0.959.0, through `PerGame`).
 
 ## Looking things up again on a hot path
 
@@ -385,7 +396,8 @@ or a tooltip given as a finished string to `TooltipHandler.TipRegion`, is built 
 **The fix.** Keep a letter's "still open" test to a field check, or keep its answer for the tick. Build a window's lists when something
 changes, and give tooltips as a `TipSignal` built only when the mouse is over them.
 
-**Ours:** a peace letter that walked every settlement each frame, and two windows (16 Dec 2026).
+**Ours:** a peace letter that walked every settlement each frame, and two windows (16 Dec 2026). On 28 Dec 2026, three radio screens that put a testing note together at every
+frame while the notes were switched on; they now do so at one frame in fifteen (`Seen.OnThisFrame`, Signals and Society 0.580.0).
 
 ## A look ahead that leaves something behind
 
@@ -1181,6 +1193,91 @@ at whatever the last working round left.
 **The fix.** Give every machine a turn in the round. The ones that did nothing are told so, and set their figures to "stood still".
 
 **Ours:** the pumps of a pipe on the world map, found by reading the code on 28 Dec 2026 and fixed in Framework 0.958.3.
+
+## What a comp holds goes nowhere by itself
+
+**What you see.** A vehicle or building is destroyed or taken apart, and what one of its comps held is simply gone: no items on the ground, no error. Or the reverse: taking it apart
+destroys things a player would expect back.
+
+**Why.** `Thing.Destroy` tells whoever holds the thing that it is gone, calls each comp's `PostDestroy`, and stops there. It never looks inside a comp's `ThingOwner`, so nothing drops
+those things and nothing destroys them either: they are left held by a comp nobody can reach. A load kept as a number (litres in a tank) is lost the same way. The game's own holders
+(a casket, a transporter) each empty themselves in their own code; a comp of yours has to as well. It is easy to write the "destroyed" case and forget the
+others, or to write none because the comp "only carries" things.
+
+**The fix.** For every comp that holds things, or a load as a number, write down what becomes of the load for each way its parent can end: killed, taken apart, given back, sold or flown
+off. Then put it in `PostDestroy` (or, for a Vehicle Framework comp, `OnDestroy`, which runs while the vehicle still stands on its map). Drop with `TryDropAll(parent.Position,
+previousMap, ThingPlaceMode.Near)`; `parent.Position` is still good there. Never destroy for want of room what a player could have kept: put it somewhere it can be fetched from.
+Then write a test that lists every such comp and fails for one with no ending at all.
+
+**Ours:** found by reading on 28 Dec 2026 and fixed in Framework 0.959.0. A tank had no ending at all, so its load vanished; chaff, flares and ammunition waiting to be loaded were destroyed
+even when their aircraft was taken apart; and a trailer still on the tow bar was destroyed with its tractor, cargo and riders too. `tests/test_vehicle_destroy_mode.py` now reads every
+vehicle comp that holds things and refuses one that neither sets its load down nor is named in its table with the reason.
+
+## A search centred on a thing that is not there
+
+**What you see.** Something is set down far from where it should be, or the code says there was no room when the ground was plainly clear. With bad luck the place is a cell number
+from another map.
+
+**Why.** A thing that is held (carried, slung, inside a container) keeps the `Position` it last stood at, and a thing just taken off the map keeps its own. A helper written as "find a
+spot near this vehicle" asks the vehicle for its place; called once the vehicle is gone or held, it may quietly fall back to another thing's place, such as the load's, which is the
+cell the load was lifted from days ago.
+
+**The fix.** In `PostDestroy`, take the centre from `parent.Position` and the map from `previousMap`, and pass both to the search as arguments. A helper that takes a thing and reads
+its place should refuse a thing that is not spawned, not guess.
+
+**Ours:** a helicopter destroyed with a load on its sling. The load came down where it had first been picked up, or was destroyed when that place had no room (Framework 0.959.0).
+
+## Goods put down as a gravship lifts
+
+**What you see.** After a gravship takes off, materials lie on the ground where a building of yours stood, and the work they were brought for has been called off aboard.
+
+**Why.** A gravship takes each thing off its map with `DeSpawn(DestroyMode.WillReplace)` and spawns the same thing again where it lands. A comp whose `PostDeSpawn` tidies up ("the
+building is leaving, put down what was brought for its upgrade") runs for that too. The goods become new stacks on the map being left, after the ship has already listed what it
+takes. The mode alone cannot tell you: a building replaced by a blueprint leaves with "will replace" as well, and its goods should be put down.
+
+**The fix.** The ship calls `Thing.PreSwapMap()` first, which sets `BeingTransportedOnGravship`. Ask it in `PostDeSpawn`, and when it is true leave work under way and its goods as
+they are: the thing comes back with them. If you lift things yourself (a room that closes), call `PreSwapMap` and `PostSwapMap` as the ship does, so every mod's comps can tell.
+
+**Ours:** building upgrades, a machine's service, a plant's mending and a vehicle's upgrade queue (Framework 0.959.0: `BuildingWorks.GoesAlong`, held by
+`tests/test_work_goes_along.py`).
+
+## A tooltip the game built once
+
+**What you see.** You change a research project's description in play (to add a line about progress, say). The research tree's tooltip goes on showing the words from the first time
+the mouse was over the project, even after another save is loaded.
+
+**Why.** `ResearchProjectDef.GetTip` puts the tip together once and keeps it in a private field, `cachedDescription`. A Def lives as long as the program, so the kept tip outlives the
+game it was built in. Other Defs keep built text the same way.
+
+**The fix.** When you change words the game may have built on, empty what it kept (here, set that field to `null` through `AccessTools.FieldRefAccess`), and only when the words
+really changed. Better still, leave the Def's own text alone and show your line somewhere you draw yourself.
+
+**Ours:** research studied faster from an example (`ResearchStudy.Look`), fixed in Framework 0.959.0.
+
+## Picking one out of a sample
+
+**What you see.** A line you are waiting for in a log, or a note a check needs, never appears, though the code that writes it runs every time.
+
+**Why.** To keep a log short, a kind of line is cut to its first ten in a session. Later somebody waits for one particular line of that kind (the one for the radar, among every
+machine's), found by its words. Which ten are written depends on the order the code reaches things in, so the one wanted may never be among them.
+
+**The fix.** A sampled line shows that a thing works, nothing more. Give a thing you need to see a line or a key of its own, outside the sample, and test that nothing picks from a
+sampled kind by its words.
+
+**Ours:** a test row waited for a radar among about 950 noisy machines after their note was sampled on 23 Dec 2026 (found 28 Dec 2026; `tests/test_test_evidence.py` now refuses it,
+and the row's own answer waits for the owner).
+
+## Lists that name files after the files moved
+
+**What you see.** Nothing, at first. Much later a tool writes a file into a folder that no longer ships, or skips work because "the file is missing".
+
+**Why.** When folders are reorganised, code moves with the compiler's help and the files move with it. Data that names those files by path (a request for a picture, a list of
+textures to check) is plain text that nothing compiles, so it goes on pointing at the old place.
+
+**The fix.** After a move, search every data file for the old folder's name. Then add a test: each path such a file names either is a file, or no file of that name exists anywhere
+else (which means it is not made yet, not moved).
+
+**Ours:** 62 paths in 17 picture requests after code and textures left the Framework's core on 28 Dec 2026 (`tests/test_request_paths.py`).
 
 ## Catching these before players do
 
