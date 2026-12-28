@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using Phobos.Framework.Buildings;
+using Phobos.Framework.Knowledge;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -43,7 +44,7 @@ public class WatcherSighting : IExposable
 /// storyteller sends from that faction within days of the picture goes first for what was seen then, not for what stands there now: whatever
 /// is gone since drops out, and what was hidden was never seen. The raid itself (its size, kind and arrival) stays the storyteller's.</para>
 /// <para>Since Radio 0.567.0 (YD29) it also pictures the colony's great works while they are built (<see cref="NoticedWorks"/>): what its owners then know, by a
-/// way of its own. No raid is aimed by it: such a frame cannot be wrecked, so raiders sent for it alone would never move on (card yd-raid-first).</para>
+/// way of its own. Since Radio 0.573.0 a hostile faction's next raid goes for such a work first, for a while (card yd-raid-first; <see cref="GreatWorkAim"/>).</para>
 /// <para>Cost: at each pass of another faction's satellite over a home in daylight, one look over the colony's buildings on that map (a list the
 /// game keeps) and a roof and smoke read for each that matters. Nothing at other times.</para>
 /// </summary>
@@ -112,19 +113,36 @@ public static class WatcherSightings
             Thing thing = work.Building;
             bool open = NoticedWorks.SeenFromAbove(thing);
             if (open && NoticedWorks.Learn(faction, thing, RadioKnowledgeDefOf.PhobosRadio_WayWorkPictured, work.StagesStanding, told: satellite.KnownToPlayer))
-                Messages.Message("PhobosRadioWork_Pictured".Translate(satellite.Label.Named("SATELLITE"), thing.LabelShort.Named("WORK"), faction.Name.Named("FACTION")), thing,
-                    MessageTypeDefOf.CautionInput, historical: true);
+            {
+                NamedArgument by = satellite.Label.Named("SATELLITE"), what = thing.LabelShort.Named("WORK"), who = faction.Name.Named("FACTION");
+                Messages.Message(FreshSince != null && faction.HostileTo(Faction.OfPlayer) ? "PhobosRadioWork_PicturedHostile".Translate(by, what, who)
+                    : "PhobosRadioWork_Pictured".Translate(by, what, who), thing, MessageTypeDefOf.CautionInput, historical: true);
+            }
             string how = open ? "seen" : "hidden";
             if (Seen.Wants("radio.watcher-work", thing, how))
                 Seen.Note("radio.watcher-work", thing, satellite.Label + " of " + faction.Name, how, new[] { new KeyValuePair<string, double>("stages", work.StagesStanding) });
         }
     }
 
+    /// <summary>The tick from which a picture still aims a raid; null while the player has their satellites aim none.</summary>
+    static int? FreshSince => RadioMod.Settings.betterAimedRaids && PhobosReconWatchersDef.Only is { } rules
+        ? Find.TickManager.TicksGame - (int)(rules.freshDays * GenDate.TicksPerDay) : null;
+
+    /// <summary>The great works still being built on a map that a faction pictured within the days it keeps a picture for (Radio 0.573.0), each with when.</summary>
+    internal static List<(Thing Work, int Taken)> FreshWorks(Faction faction, Map map)
+    {
+        var works = new List<(Thing, int)>();
+        if (FreshSince is not { } since || GameComponent_PhobosKnowledge.Current is not { } kit) return works;
+        foreach ((IPhobosNoticedWork work, _) in NoticedWorks.On(map))
+            if (kit.Known(Known.Of(faction), Known.Of(work.Building), RadioKnowledgeDefOf.PhobosRadio_WayWorkPictured) is { } fact && fact.learned >= since)
+                works.Add((work.Building, fact.learned));
+        return works;
+    }
+
     /// <summary>The newest picture a faction took of a map within the days it keeps one for, with something in it still standing; null otherwise.</summary>
     internal static WatcherSighting? Fresh(Faction faction, Map map)
     {
-        if (!RadioMod.Settings.betterAimedRaids || GameComponent_PhobosWatchers.Current is not { } watch || PhobosReconWatchersDef.Only is not { } rules) return null;
-        int since = Find.TickManager.TicksGame - (int)(rules.freshDays * GenDate.TicksPerDay);
+        if (FreshSince is not { } since || GameComponent_PhobosWatchers.Current is not { } watch) return null;
         // One picture a faction a home: a newer takes the older's place (GameComponent_PhobosWatchers.Saw).
         WatcherSighting? newest = watch.PictureOf(faction, map);
         return newest != null && newest.taken >= since && newest.things.Any(static thing => thing is { Spawned: true }) ? newest : null;

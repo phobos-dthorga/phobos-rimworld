@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.946.0] - 2026-12-28 - Draft
+
+A hit on a ship in her last building stages takes work off the stage, as it always did on her frame, with D'thorga Signals and Society 0.573.0's raiders who go for her
+(docs/development/strategic-submarine-yard.md, "As built: raiders go for her first, for a while"; the owner's card yd-raid-first; test row 3315). No setting is added, removed or given a new default.
+
+### Changed
+
+- **A ship being built in a dock can't be wrecked in her last stage either.** From that stage on she was damaged like any other vehicle, and enough of it would have destroyed her. Now a hit takes only
+  work off the stage under way, and a message says how much is left. Once her last stage is done she is damaged as any vehicle is.
+
+### For modders
+
+- A hull's hitPoints for a stage are now used in every stage, also once her frame has become the ship. Until now those of the last stages did nothing.
+- NoticedWorks.Of is public: the great work a thing is, if it is one. StagedWork.TellHit gives your own staged work the same message about a hit, once an hour at most.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.945.2] - 2026-12-28 - Draft
 
 One shared way to read what a town has for sale, for D'thorga Signals and Society 0.572.2 (docs/modding/mistakes.md, "One broken item that stops the whole round"). No setting is added,

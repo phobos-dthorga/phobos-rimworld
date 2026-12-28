@@ -170,6 +170,23 @@ public partial class CompPhobosHullYard : VehicleComp, IPhobosNoticedWork, IBuil
                 { new KeyValuePair<string, double>("stage", work.NumberDone), new KeyValuePair<string, double>("stages", work.NumberOfAll) });
     }
 
+    /// <summary>
+    /// A hit on her while her last stages are worked (Framework 0.946.0; YD10): it takes work off the stage under way, as it did on her frame, and none of
+    /// her own parts, so what is built stays built and a half-built hull is never wrecked. True when the hit was taken here. One that does no harm by itself
+    /// (an EMP, foam on a fire) is left to Vehicle Framework.
+    /// </summary>
+    internal bool TakesHit(DamageInfo dinfo)
+    {
+        if (!building || dinfo.Def is not { harmsHealth: true } || dinfo.Amount <= 0f) return false;
+        float lost = work.Hit(dinfo.Amount);
+        if (lost <= 0f) return true;
+        work.TellHit(parent, lost);
+        if (Seen.Wants("vehicles.hull-yard.hit", parent))
+            Seen.Note("vehicles.hull-yard.hit", parent, work.Stage?.label, values: new[]
+                { new KeyValuePair<string, double>("damage", dinfo.Amount), new KeyValuePair<string, double>("lost", lost), new KeyValuePair<string, double>("left", work.Share) });
+        return true;
+    }
+
     // ---- Her trials ----
 
     /// <summary>Whether any of her trials is still to be done and she is in a state to do it.</summary>

@@ -5,6 +5,39 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.573.0] - 2026-12-28 - Draft
+
+A hostile faction whose satellite pictured a ship being built in an open dock sends its next raids to her first, for a while (docs/development/strategic-submarine-yard.md, "As built: raiders go for her
+first, for a while"; the owner's card yd-raid-first, "Her first, for a while"; test rows 3312 to 3314). Needs D'thorga Framework 0.946.0. No setting is added, removed or given a new default;
+"Hostile satellites aim raids" says more.
+
+### Added
+
+- **Raiders go for a ship you are building in an open dock**, if their faction's satellite pictured her in the last five days. They spend up to three hours on her before anything else, undoing work on
+  the stage under way, then go on with their raid. Finished stages are safe, and she can't be destroyed. The raid's letter says so, and a message says when they leave her.
+- **A roof over the dock keeps her out of their pictures.** The setting Hostile satellites aim raids, on by default, turns this off with the rest of what their satellites do for raids.
+
+### Changed
+
+- **The message that a hostile faction's satellite has pictured her now warns** that their next raid may go for her first.
+
+### Fixed
+
+- **A raid's letter no longer says that raiders go first for your jammer, generators or stores when they won't.** Sieges, raiders who gather before they attack, psychic ritual sieges and shamblers never
+  did, though the letter could say so. A jammer they had tracked down is still known to them for their next raid.
+
+### Dependencies
+
+- Needs D'thorga Framework 0.946.0 or newer.
+
+### For modders
+
+- This works for any thing with PhobosNoticedWorkExtension, so for another mod's ship too.
+
+### Save compatibility
+
+- Safe to update mid-game. Raiders on their way to such a ship are saved with the map, so don't take this mod out while they are there.
+
 ## [0.572.2] - 2026-12-28 - Draft
 
 The rest of 0.571.1's mend: three more places read a town's goods with nothing to catch a broken item (docs/modding/mistakes.md, "One broken item that stops the whole round" and "An error after an

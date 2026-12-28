@@ -95,14 +95,9 @@ public class PhobosStagedBuildExtension : DefModExtension, IPhobosStages
 /// </summary>
 public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildingWorkHands
 {
-    /// <summary>The share of a stage a hit must take before the player is told, and the hours between such messages [A].</summary>
-    const float TellShare = 0.01f;
-    const int TellEveryTicks = 2500;
-
     readonly StagedWork work;
     int begun = -1; // the tick it was laid down; a frame of an older save has none
 
-    int toldAt = -TellEveryTicks; // not saved: only spaces out the messages of hits
     int tilesPrinted = -1; // not saved: a cache of what the map's mesh shows
     GraphicData? picturePrinted; // not saved: a cache of what the map's mesh shows
     bool failedToGiveWay; // not saved: only keeps a try that fails again each hour out of the log's errors
@@ -315,14 +310,7 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
         SetHitPoints();
         Redraw();
         if (lost <= 0f) return;
-        // Told once an hour at most, and only for a hit that took a noticeable share, so a fire's many small hits do not fill the messages.
-        int now = Find.TickManager.TicksGame;
-        if (lost >= TellShare && now - toldAt >= TellEveryTicks)
-        {
-            toldAt = now;
-            Messages.Message("PhobosStagedBuild_Hit".Translate(LabelShort.Named("BUILD"), stage.label.Named("STAGE"), share.ToStringPercent().Named("LEFT")),
-                this, MessageTypeDefOf.NegativeEvent);
-        }
+        work.TellHit(this, lost);
         if (Seen.Wants("framework.staged-build.hit", this))
             Seen.Note("framework.staged-build.hit", this, stage.label, values: new[]
                 { new KeyValuePair<string, double>("damage", dinfo.Amount), new KeyValuePair<string, double>("lost", lost), new KeyValuePair<string, double>("left", share) });

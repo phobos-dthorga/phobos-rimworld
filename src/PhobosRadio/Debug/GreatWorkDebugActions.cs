@@ -32,6 +32,25 @@ public static class GreatWorkDebugActions
         Say(works == 0 ? "Nothing others would notice is being built on this map." : works + " being built here; " + told + " peoples learnt of it now.");
     }
 
+    [DebugAction(Category, "Great works: every hostile people pictures those in the open now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    static void HostilesPicture()
+    {
+        int works = 0, open = 0, took = 0;
+        foreach ((IPhobosNoticedWork work, _) in NoticedWorks.On(Find.CurrentMap))
+        {
+            works++;
+            if (!NoticedWorks.SeenFromAbove(work.Building)) continue;
+            open++;
+            foreach (Faction faction in Find.FactionManager.AllFactionsVisible)
+            {
+                if (faction is not { IsPlayer: false, defeated: false, temporary: false } || !faction.HostileTo(Faction.OfPlayer)) continue;
+                NoticedWorks.Learn(faction, work.Building, RadioKnowledgeDefOf.PhobosRadio_WayWorkPictured, work.StagesStanding, told: true);
+                took++;
+            }
+        }
+        Say(works == 0 ? "Nothing others would notice is being built on this map." : works + " being built here, " + open + " of them in the open; " + took + " pictures taken now.");
+    }
+
     [DebugAction(Category, "Great works: ask the towns for an offer now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     static void OfferNow() =>
         Say(WorkOffers.Ask() ? "A town wrote: see its letter."

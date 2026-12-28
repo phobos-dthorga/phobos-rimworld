@@ -46,6 +46,8 @@ public static class SubmersibleDrawnAsShadow
 /// Extended's does; at the usual priority that one ran first, being loaded earlier, and a hull that was under took the whole hit. Running first, this one shrinks
 /// or refuses the hit before anyone reads it. A refused hit is also set to nothing, in case a later prefix still looks at it.
 /// </para>
+/// <para>Since Framework 0.946.0 it also hands a hit on a hull still being built to the stage under way (<see cref="CompPhobosHullYard.TakesHit"/>), for the
+/// same reason and at the same place. Cost: one comp looked up for each hit on a vehicle.</para>
 /// </summary>
 [HarmonyPatch(typeof(VehicleStatHandler), nameof(VehicleStatHandler.ApplyDamage))]
 public static class SubmersibleDamageBelow
@@ -59,6 +61,11 @@ public static class SubmersibleDamageBelow
         // Framework 0.147.0: an aircraft of ours in the air is out of reach of blows and of fire on the ground, as a hull under water is of most
         // things; shots and blasts still hit it, by its own parts and hit boxes. The same one rule (VehicleAccess).
         if (FlightRegistry.Any && FlightRegistry.InAir(___vehicle) && !VehicleAccess.ReachesInAir(dinfo))
+        {
+            dinfo.SetAmount(0f);
+            return false;
+        }
+        if (HullYards.Of(___vehicle)?.TakesHit(dinfo) == true)
         {
             dinfo.SetAmount(0f);
             return false;

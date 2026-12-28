@@ -307,7 +307,9 @@ every 250 ticks; the alert reads one list kept for 250 ticks.
   their health together [authored]), and then on with the game's whole assault. Only raiders sent to assault the colony are turned; a siege
   or any other plan keeps its own, and a raid a jammer hunt has claimed goes for the jammer. The raid letter ends with a line saying they
   knew. A message at each picture says how much was seen and hidden, when the player knows of the satellite. Setting "Hostile satellites
-  aim raids", on. Strikes are not aimed by it yet: we have no strike of others' to aim.
+  aim raids", on. Strikes are not aimed by it yet: we have no strike of others' to aim. **Since Radio 0.573.0 a great work pictured while it was
+  built is gone for before all of these**, for up to three hours [O, card `yd-raid-first`]
+  ([as built](strategic-submarine-yard.md#as-built-raiders-go-for-her-first-for-a-while-28-dec-2026)).
 - **Hiding from a pass** (RS22, for their camera): the camera's own rules run the other way. Nothing is pictured below the least light (the
   game's sun glow of 0.3, RS1's figure); a roofed cell, or smoke thicker than a quarter of the game's blind smoke [authored], hides what
   stands there. Their satellites carry only the camera, so cold engines, quiet radios and a running jammer (against RS2 to RS4) wait for

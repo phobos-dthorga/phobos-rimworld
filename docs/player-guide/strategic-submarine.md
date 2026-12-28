@@ -89,7 +89,9 @@ Each stage also takes some plain steel, plasteel or components; the inspect pane
 | **Whoever sells you metal** | You buy 4,000 silver's worth of metals from towns within 60 days, once she is laid down | Stock up first, or mine your own |
 
 - **A visitor who never gets home tells nobody.** Their people will hold their death against you, as always.
-- **Nobody raids you for it.** Raids come as they did.
+- **A hostile satellite's picture brings the next raid to her first.** For five days after it, a raid from that faction spends up to three hours on her before
+  anything else, undoing work on the stage under way. Finished stages are safe, and she can't be destroyed. No extra raid comes for her.
+- **To stop that**, roof the dock before they pass, or turn off "Hostile satellites aim raids" (D'thorga Signals and Society, Satellites).
 - **A town that knows may offer to supply her**: once a quadrum at most, if it is a friendly one whose own [halls](radio-towns.md#towns-own-halls)
   make something she still needs. Choose to have it brought by caravan or to collect it. You pay when you take the goods.
 - The last two rows and the offers need D'thorga Signals and Society with its living economy; the halls need D'thorga Industry.

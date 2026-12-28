@@ -154,7 +154,8 @@ public static class NoticedWorks
         if (was is IPhobosNoticedWork before) Of(now)?.CarriesOn(before.BegunTick);
     }
 
-    static IPhobosNoticedWork? Of(Thing thing) => thing as IPhobosNoticedWork ?? (thing as ThingWithComps)?.AllComps.OfType<IPhobosNoticedWork>().FirstOrDefault();
+    /// <summary>A thing as a work others may notice: a frame, or what it became while its last stages are worked; null for anything else.</summary>
+    public static IPhobosNoticedWork? Of(Thing thing) => thing as IPhobosNoticedWork ?? (thing as ThingWithComps)?.AllComps.OfType<IPhobosNoticedWork>().FirstOrDefault();
 
     /// <summary>A work, or what it became, is gone for good: what was known of it goes too.</summary>
     public static void Gone(Thing work)

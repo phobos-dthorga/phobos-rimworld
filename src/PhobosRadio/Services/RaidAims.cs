@@ -20,6 +20,10 @@ namespace Phobos.Radio.Services;
 /// <item>Since Radio 0.494.0, a planned raid's own aim (FA18; the owner's card fa-plan-aim, "Go for the stores, then assault"): a plan from
 /// hunger heads for the food or fuel its people saw, one for a prize for the richest store, then assaults (<see cref="StoreAim"/>).</item>
 /// </list>
+/// <b>In front of all three</b>, since Radio 0.573.0 (the owner's card yd-raid-first, 28 Dec 2026: "Her first, for a while"): a great work of the colony's that
+/// their satellite pictured lately while it was built (<see cref="GreatWorkAim"/>). It claims no raid from the others: its raiders spend up to three hours on
+/// the work, then do whatever the raid would have done without it, so it is asked last and put first.
+/// <para/>
 /// Before this they were two patches, ordered by Harmony priority. Gathered, nothing changes in play: the same order, the same lines, the same
 /// lords. A plan's own aim (FA18's "food and fuel where they know it is kept", a prize's stores) joins as the third, here, never as a patch of its
 /// own; the code guard <c>raid-aims</c> holds it.
@@ -35,6 +39,7 @@ internal static class RaidAims
         if (JammerHunters.LetterLine(parms) is { } hunted) lines = hunted;
         if (WatcherSightings.LetterLine(parms) is { } pictured) lines = lines == null ? pictured : lines + "\n\n" + pictured;
         if (StoreAim.LetterLine(parms) is { } stores) lines = lines == null ? stores : lines + "\n\n" + stores;
+        if (GreatWorkAim.LetterLine(parms, others: lines != null) is { } work) lines = lines == null ? work : lines + "\n\n" + work;
         return lines;
     }
 
@@ -44,6 +49,7 @@ internal static class RaidAims
         JammerHunters.AfterRaid(parms);
         WatcherSightings.AfterRaid(parms);
         StoreAim.AfterRaid(parms);
+        GreatWorkAim.AfterRaid(parms);
         // Whatever this raid was, no earlier letter's aim can still be waiting for its lords (fault-read of 16 Dec 2026, E11): a letter written
         // for a raid that never came would otherwise hold its raid, and the raid's map, until a raid with the same parameters came.
         Forget();
@@ -55,6 +61,7 @@ internal static class RaidAims
         JammerHunters.Forget();
         WatcherSightings.Forget();
         StoreAim.Forget();
+        GreatWorkAim.Forget();
     }
 }
 
@@ -70,30 +77,43 @@ internal static class AimedLords
     static readonly AccessTools.FieldRef<LordJob_AssaultColony, bool> Breachers = AccessTools.FieldRefAccess<LordJob_AssaultColony, bool>("breachers");
 
     /// <summary>
-    /// Whether a raid's strategy lets an aim send its raiders somewhere first: not the game's sapper or breaching raids (smart breaching is one).
+    /// Whether a raid's strategy lets an aim send its raiders somewhere first: not the game's sapper or breaching raids (smart breaching is one), nor, since
+    /// Radio 0.573.0, those that do not assault at once: a siege, a psychic ritual's, one that gathers before it attacks, or shamblers.
     /// Asked by each aim's letter line, which is written before the lords are made, so the letter never promises what the raid will not do.
     /// A modded strategy that makes sappers is still left alone when its lords are made (<see cref="Send"/>).
     /// </summary>
     internal static bool StrategyLetsAim(IncidentParms parms) =>
-        parms.raidStrategy?.Worker is not (RaidStrategyWorker_ImmediateAttackSappers or RaidStrategyWorker_ImmediateAttackBreaching);
+        parms.raidStrategy?.Worker is not (RaidStrategyWorker_ImmediateAttackSappers or RaidStrategyWorker_ImmediateAttackBreaching or RaidStrategyWorker_Siege
+            or RaidStrategyWorker_PsychicRitualSiege or RaidStrategyWorker_StageThenAttack or RaidStrategyWorker_ShamblerAssault);
 
     /// <summary>
     /// Each of the faction's newly made assault lords on the map, except sappers and breachers, is replaced by the one <paramref name="aim"/> makes
     /// from its own assault; <paramref name="sent"/> is told how many raiders each new lord took.
     /// </summary>
-    internal static void Send(Map map, Faction faction, System.Func<LordJob_AssaultColony, LordJob> aim, System.Action<int> sent)
+    internal static void Send(Map map, Faction faction, System.Func<LordJob_AssaultColony, LordJob> aim, System.Action<int> sent) =>
+        Replace(map, faction, Plain, job => aim((LordJob_AssaultColony)job), sent);
+
+    /// <summary>
+    /// Each of the faction's newly made lords that assaults the colony, or that an aim has just sent somewhere first, is replaced by the one
+    /// <paramref name="first"/> makes, which does something of its own and then what the lord was about to do.
+    /// </summary>
+    internal static void PutFirst(Map map, Faction faction, System.Func<LordJob, LordJob> first, System.Action<int> sent) =>
+        Replace(map, faction, static job => job is LordJob_PhobosForJammer or LordJob_PhobosForStores || Plain(job), first, sent);
+
+    static bool Plain(LordJob job) => job is LordJob_AssaultColony assault && !Sappers(assault) && !Breachers(assault);
+
+    static void Replace(Map map, Faction faction, System.Predicate<LordJob> which, System.Func<LordJob, LordJob> with, System.Action<int> sent)
     {
         var lords = new List<Lord>();
         foreach (Lord lord in map.lordManager.lords)
-            if (lord.faction == faction && lord.LordJob is LordJob_AssaultColony assault && !Sappers(assault) && !Breachers(assault)
-                && lord.ownedPawns.Count > 0 && lord.ticksInToil < 2) lords.Add(lord);
+            if (lord.faction == faction && which(lord.LordJob) && lord.ownedPawns.Count > 0 && lord.ticksInToil < 2) lords.Add(lord);
         foreach (Lord lord in lords)
         {
-            var assault = (LordJob_AssaultColony)lord.LordJob;
+            LordJob job = lord.LordJob;
             var pawns = new List<Pawn>(lord.ownedPawns);
             lord.RemoveAllPawns(interruptPawnJobs: false);
             map.lordManager.RemoveLord(lord);
-            LordMaker.MakeNewLord(faction, aim(assault), map, pawns);
+            LordMaker.MakeNewLord(faction, with(job), map, pawns);
             sent(pawns.Count);
         }
     }

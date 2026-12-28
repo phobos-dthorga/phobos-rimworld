@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Rules;
+using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -15,6 +16,11 @@ namespace Phobos.Framework.Buildings;
 /// </summary>
 public sealed class StagedWork
 {
+    /// <summary>The share of a stage a hit must take before the player is told, and the ticks between such messages [A].</summary>
+    const float TellShare = 0.01f;
+    const int TellEveryTicks = 2500;
+
+    int toldAt = -TellEveryTicks; // not saved: only spaces out the messages of hits
     readonly Func<IReadOnlyList<PhobosMapStage>> stages;
     readonly Func<float> workScale;
     readonly Func<int> before, whole;
@@ -122,6 +128,17 @@ public sealed class StagedWork
         float had = share;
         share = StagedBuildRule.Hit(share, damage, stage.hitPoints);
         return had - share;
+    }
+
+    /// <summary>Tells the player of a hit that took this much of the stage under way: once an hour at most, and only for a noticeable share, so a fire's
+    /// many small hits do not fill the messages.</summary>
+    public void TellHit(Thing build, float lost)
+    {
+        int now = Find.TickManager.TicksGame;
+        if (Stage is not { } stage || lost < TellShare || now - toldAt < TellEveryTicks) return;
+        toldAt = now;
+        Messages.Message("PhobosStagedBuild_Hit".Translate(build.LabelShort.Named("BUILD"), stage.label.Named("STAGE"), share.ToStringPercent().Named("LEFT")),
+            build, MessageTypeDefOf.NegativeEvent);
     }
 
     /// <summary>The stage under way stands: its goods are built in, and the next stage waits for its own. The stage, or null when none was left.</summary>

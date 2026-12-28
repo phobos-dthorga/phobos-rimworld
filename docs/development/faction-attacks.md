@@ -810,6 +810,11 @@ by the session "faction attacks slice 3", on the owner's card `fa-plan-aim` [O]:
 - **Saved**: the lord job's faction, cell and what the place held (keys pinned in `tests/test_raid_aim_save_keys.py`). **No setting** is new:
   it sits under **Enemies plan their raids**. **Cost**: one walk over the map's stockpiles when a raid's lord ends; one lookup when a raid
   letter is written; nothing per tick.
+- **Put in front of all three since Signals and Society 0.573.0** [O, card `yd-raid-first`, 28 Dec 2026: "Her first, for a while"]: a great work of the colony's that their
+  satellite pictured while it was built. It claims no raid from the others: the raiders spend up to three hours on it, then go for the jammer, the pictured
+  things or the stores, or straight to their assault ([as built](strategic-submarine-yard.md#as-built-raiders-go-for-her-first-for-a-while-28-dec-2026)).
+- **An aim leaves alone every raid that doesn't assault at once** (the same version): a siege, a psychic ritual's, one that gathers before it attacks, and shamblers. Their
+  raiders were never sent anywhere first, but the letter said so and a jammer's fix was spent on them.
 
 ## Slice 4 as built (19 Dec 2026)
 

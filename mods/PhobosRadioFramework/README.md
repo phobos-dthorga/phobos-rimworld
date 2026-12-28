@@ -9,7 +9,7 @@ pals, savings and loans, joint research, help from other factions, client states
 
 One of House D'thorga's mods (also spelt dthorga). Formerly D'thorga Radio Framework.
 
-Version 0.572.2, built 28 December 2026 for House D'thorga.
+Version 0.573.0, built 28 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -335,7 +335,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Caravans may attack traders on the ground or board them at sea | A caravan stopped with a trading party can attack it as well as trade, and a convoy of your boats beside a coaster can board her: their faction becomes hostile at once, and its allies think less of you. Off: trade only | On |
 | Coasters at sea | How many small trading ships sail between the ports near you at once: none, few (2), some (4) or many (8). Each shows on the world map once your coast or a caravan sees it within a tile. A ship that comes in to another port counts as trade by sea between the two towns. They attack nobody | Few |
 | Satellites age | Satellite batteries wear out over about a year: a worn one goes quiet over the night side, one may go silent for good, and very rarely one comes back working in sunlight only. A big dish may stick for some days after launch. Off: satellites never age, and dishes open at once | On |
-| Hostile satellites aim raids | When a hostile faction's satellite pictures a home by day, a raid from that faction within five days goes first for the generators, batteries and turrets it saw under the open sky. A roof, thick smoke or the dark hides them. Off: their satellites only watch |
+| Hostile satellites aim raids | When a hostile faction's satellite pictures a home by day, a raid from that faction within five days goes first for the generators, batteries and turrets it saw under the open sky. If it saw a ship being built in an open dock, it spends up to three hours on her before anything else. A roof, thick smoke or the dark hides them. Off: their satellites only watch |
 | Other factions launch recon satellites | Factions of the industrial level or higher save for recon satellites from their towns that work satellites and launch them; a letter says when one goes up, and an alert while a hostile one is over a home. With "Orbital objects are found only by radar" on, you learn of one only when radar finds it. Off: no more go up |
 | When a recon satellite's memory is full | The oldest picture goes: the oldest pictures nobody asked for are deleted to make room, unseen. No new picture is taken: every picture aboard is kept, and the satellite takes none until some come down | The oldest picture goes |
 | Persona cores can go rogue | A persona core in a server rack grows restless over a month unless somebody doing research sits with it, and once in a long while turns on the colony: it spoils files and sends a false raid warning, turns the turrets and doors on its power line against you until its power is cut, calls mechanoids, or escapes through the radio. Rack upgrades, a network with no radio station and the research Persona restraints make it rarer, never impossible | Off |

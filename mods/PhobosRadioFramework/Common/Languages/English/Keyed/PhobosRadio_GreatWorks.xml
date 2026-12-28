@@ -4,6 +4,11 @@
   <PhobosRadioWork_Talk>Traders of {FACTIONS} are talking about all the {GOODS} you have bought. They have guessed that something large is being built: {WORK}.</PhobosRadioWork_Talk>
   <PhobosRadioWork_TalkPaper>Traders of {FACTIONS} wonder aloud what we are building with all the {GOODS} we buy.</PhobosRadioWork_TalkPaper>
   <PhobosRadioWork_Pictured>{SATELLITE} has pictured {WORK} while it is being built: {FACTION} knows of it now. A roof over it would have hidden it.</PhobosRadioWork_Pictured>
+  <!-- Radio 0.573.0 (card yd-raid-first): a hostile faction that pictured it goes for it first. The last two stand in a raid's letter; the first of them alone, the second after a line that says where else they go first. -->
+  <PhobosRadioWork_PicturedHostile>{SATELLITE} has pictured {WORK} while it is being built: {FACTION} knows of it now, and their next raid may go for it first. A roof over it would have hidden it.</PhobosRadioWork_PicturedHostile>
+  <PhobosRadioWork_RaidFirst>{FACTION} knows what you are building: their satellite pictured {WORK} {AGO} ago. They go for it first, for up to {HOURS} hours, to undo the work under way. Finished stages are safe.</PhobosRadioWork_RaidFirst>
+  <PhobosRadioWork_RaidBeforeThat>Before that, they go for {WORK} for up to {HOURS} hours, to undo the work under way: {FACTION} pictured it by satellite {AGO} ago. Finished stages are safe.</PhobosRadioWork_RaidBeforeThat>
+  <PhobosRadioWork_RaidMovesOn>The raiders from {FACTION} leave {WORK} and turn on the rest of the colony.</PhobosRadioWork_RaidMovesOn>
   <PhobosRadioWork_OfferLabel>{TOWN} offers {GOOD}</PhobosRadioWork_OfferLabel>
   <PhobosRadioWork_Offer>{TOWN} has heard what you are building ({WORK}), and its own works can supply part of it: {GOODS}, newly made, at {EACH} for one, {TOTAL} in all.\n\nYou pay when you take the goods, in the trade window, at the price agreed here. Their caravan can bring them, with its charge added, or they will hold them for you to collect. The offer stands for {DAYS} days.</PhobosRadioWork_Offer>
   <PhobosRadioWork_ByCaravan>Send it with your caravan (about {TIME}, {SILVER} silver for the way)</PhobosRadioWork_ByCaravan>

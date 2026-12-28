@@ -58,57 +58,6 @@
    ]
   },
   {
-   "id": "yd-contract-several",
-   "question": "May a large dry dock build several ships at once, now that other mods' ships can be built in one?",
-   "options": [
-    {
-     "id": "one-at-a-time",
-     "label": "One at a time, as built",
-     "detail": "A ship lies right behind the gate, however large the dock is. For a second ship, build a second dock."
-    },
-    {
-     "id": "in-line",
-     "label": "Several, one behind the other",
-     "detail": "Each new ship lies behind the last, while there is room. The dock can't be flooded until all of them can float, so the first one finished waits for the last."
-    },
-    {
-     "id": "player-places",
-     "label": "Several, where you set them down",
-     "detail": "Lay down becomes a placement: you pick the cells in the basin, side by side too. The same wait for the last one, and the most work to build."
-    }
-   ],
-   "lean": "one-at-a-time",
-   "why": "The strategic submarine fills her dock, and no other ship is built in one yet. Several ships share one flood, so the gain is small until somebody has a fleet of small ones.",
-   "from": "docs/development/strategic-submarine-yard.md",
-   "asked": "2026-12-28",
-   "slices": [
-    "sub-yd-s9"
-   ]
-  },
-  {
-   "id": "yd-raid-first",
-   "question": "When a hostile satellite has pictured the strategic submarine half-built in an open dock, should the next raid go for her first?",
-   "options": [
-    {
-     "id": "leave-her-out",
-     "label": "No, as built",
-     "detail": "Raids aim only at your pictured generators, batteries and turrets. A satellite's picture of her only tells its faction what you are building."
-    },
-    {
-     "id": "her-first",
-     "label": "Her first, for a while",
-     "detail": "They go for her before anything else for up to three hours, knocking work off the stage under way, then carry on with their assault. Only if she was pictured in the last five days, and only with 'Hostile satellites aim raids' on."
-    }
-   ],
-   "lean": "her-first",
-   "why": "She is the most telling thing in the picture, and it makes a roof over the dock matter. A finished stage is never lost and she cannot be destroyed, so it costs work, not the boat. It is out today because her frame cannot be wrecked, so raiders sent for her alone would never move on: it needs the time limit.",
-   "from": "docs/development/strategic-submarine-yard.md",
-   "asked": "2026-12-28",
-   "slices": [
-    "sub-yd-s7"
-   ]
-  },
-  {
    "id": "f35-older-sensors",
    "question": "Should aircraft you already have get the new sensors too (the heat warning that sees aircraft and missiles, and the listening gear that finds radars)?",
    "options": [

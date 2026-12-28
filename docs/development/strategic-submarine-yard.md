@@ -17,7 +17,8 @@ and D'thorga Companion shows it** (YD30 and YD31: Framework 0.938.0, phobos-modk
 [as built](#as-built-the-tools-yd30-and-yd31-28-dec-2026)). **Another author's long ship can be built in a dock in stages, in XML
 alone, and so can a dock of another size** (YD32 to YD34: Framework 0.945.0, D'thorga Vehicles 0.182.0, D'thorga Submarines 0.34.0;
 [as built](#as-built-the-contract-yd32-to-yd34-28-dec-2026)). **Every row is built, and her first three stages, her
-parts, the hull shop and a dock's gear have pictures of their own** (28 Dec 2026: D'thorga Submarines 0.35.0, D'thorga Vehicles 0.183.0). What is left is one card about several ships in one dock. The owner answered the second slice's five cards on 18 Dec 2026, all as the agent leaned. It is Part L (SB66 to SB72) of [the strategic submarine](strategic-submarine.md),
+parts, the hull shop and a dock's gear have pictures of their own** (28 Dec 2026: D'thorga Submarines 0.35.0, D'thorga Vehicles 0.183.0). **Raiders whose satellite pictured her in an open dock go for her first, for a while** (card `yd-raid-first`: Framework 0.946.0, Signals
+and Society 0.573.0; [as built](#as-built-raiders-go-for-her-first-for-a-while-28-dec-2026)). No card waits. The owner answered the second slice's five cards on 18 Dec 2026, all as the agent leaned. It is Part L (SB66 to SB72) of [the strategic submarine](strategic-submarine.md),
 which the owner opened for building toward feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as
 feature-complete as soon as possible"). Rows YD1 to YD34. **The owner answered all eleven cards on 17 Dec 2026** ([the cards](#the-cards)):
 ten as the agent leaned, and one against it: **her hull sections are also sold by towns with a shipyard hall** (YD25). The rows below
@@ -491,8 +492,8 @@ unsold. Mended for every order.
 **The four questions.** It **lets** a great work move prices and make a trading friend, and lets a colony keep her secret; it **stops** nothing; it **changes** a roof and a wall from
 comfort into strategy; and **who notices** is every faction with eyes, traders and the paper.
 
-**Risk: none by itself.** Knowing of her starts no war and sends no raid. **A satellite's picture of her does not aim raids**, though it does for generators and turrets: her frame cannot
-be wrecked (a hit takes only work off the stage under way), so raiders sent for her alone would never move on. Whether they should go for her first for a while is the card `yd-raid-first`.
+**Risk: none by itself.** Knowing of her starts no war and sends no raid. A satellite's picture of her did not aim raids at first; it does since the owner answered
+the card `yd-raid-first` ([below](#as-built-raiders-go-for-her-first-for-a-while-28-dec-2026)).
 
 **Not built from the design's rows**: treaties that count docks. There is no treaty about boats yet to count them for; it comes with the missiles' treaties (SB53).
 
@@ -501,6 +502,38 @@ be wrecked (a hit takes only work off the stage under way), so raiders sent for 
 **Cost [A, not measured]**: once an hour, for each such work, the other factions' people on its map and one line of sight for each one near; once a day a walk of the trades kept; once a quadrum a walk of the towns.
 
 **Tools**: two dev actions in D'thorga Signals and Society, under **Great works**, make every people hear of her and ask the towns for an offer at once.
+
+### As built: raiders go for her first, for a while (28 Dec 2026)
+
+D'thorga Framework 0.946.0 and Signals and Society 0.573.0. **The owner's choice [O]**, card `yd-raid-first`: "Her first, for a while".
+
+- **When** [O]: a raid the storyteller sends, from a hostile faction whose satellite pictured her within five days while she was being built, with the setting **Hostile
+  satellites aim raids** on. The raid's time, kind, size and sender stay the storyteller's: no raid is added.
+- **What they do** [O]: they go for her before anything else, for at most three hours from the moment they come, then carry on with their raid.
+- **They leave sooner** [A] once they have undone all there was of the stage under way, or she is finished or gone. A stage with no work done yet holds them the
+  whole three hours: they can't tell.
+- **What the raid would have done without her comes after her** [A]: the jammer they hunt, the generators a picture showed, the stores a plan is for, or the plain assault.
+  So she is put in front of the three aims in `RaidAims` and takes no raid from them.
+- **They go by the picture** [A], as for generators: a roof put up afterwards doesn't turn them until the five days are over.
+- **The colony is told**: the satellite's message says that their next raid may go for her, the raid's letter that they do and for how long, and a message when they leave her.
+- **Not every raid** [A]: a sapper or breaching raid, a siege, a psychic ritual's, one that gathers first and shamblers keep their own way.
+- **For any great work** with `PhobosNoticedWorkExtension`, another author's ship too.
+
+**In her last stage a hit now takes work, not her** (YD10). Her frame has always taken every hit on the stage under way. Once she was a vehicle, though, Vehicle Framework damaged
+her own parts, and enough of it would have wrecked her: the 1,500 hit points of her last stage were in her Def and nothing read them. The card promised that finished stages are never
+lost and that she can't be destroyed, so a hit on a hull with stages left now comes off the stage under way, for every ship built in a dock. From her last stage on she is a
+vehicle like any other. An overhaul in the dock is not her building, so she can be damaged then.
+
+**The four questions.** It **lets** a picture from orbit matter to a dock; it **stops** nothing; it **changes** a roof from a comfort into a defence, and gives the colony up to three
+hours in which it knows where the raiders are; and **who notices** is the player, by three messages.
+
+**Risk: moderate**: some of one stage's work, never a stage and never her. **No new setting.** **Saved**: the raiders' lord job with the map (its keys are pinned by
+`tests/test_raid_aim_save_keys.py`). Signals and Society can't be taken out while such a raid is on the map, as with its other aims.
+
+**Cost [A, not measured]**: one fact looked up for each great work when a raid's letter is written; once a second, for such raiders only, a look at the works they came for; one
+comp looked up for each hit on a vehicle.
+
+**A dev action**: **Great works: every hostile people pictures those in the open now**, under **Phobos Radio**.
 
 ## Part six: tools (SB71; YD30, YD31)
 
@@ -613,13 +646,13 @@ hull would lie. They are moved aside now (Framework 0.945.1).
 | Build another author's long ship in our dock, in stages, by many hands | A ship built whole from the menu, if its author takes it off; a ship too large for its dock | A gate has a button for each ship, grey with its reason where the ship doesn't fit | As her: whoever the frame's `PhobosNoticedWorkExtension` lets notice it |
 
 **Other factions' ships.** The contract is about building, so it does nothing to a ship nobody is building: a raider's, one at a base we attack and one we capture are finished ships in commission, whatever
-their Def says. Only a frame that becomes a ship starts its stages. A half-built ship of any mod's is hit as hers is, a stage at a time (YD10).
+their Def says. Only a frame that becomes a ship starts its stages. A half-built ship of any mod's is hit as hers is, a stage at a time (YD10), in her last stages too since Framework 0.946.0.
 
 **Cost**: one pass over the Defs at start-up; nothing each tick, and nothing saved. **No setting.**
 
 **For the owner to revise**, or on a card:
 
-- **One ship lies in a dock at a time**, right behind the gate, however large the dock (card `yd-contract-several`).
+- **One ship lies in a dock at a time**, right behind the gate, however large the dock: since 28 Dec 2026 the owner's choice [O, card `yd-contract-several`].
 - **A gate shows a button for every ship any mod adds**, those too large for it included, so the player learns that a larger dock is needed.
 - **The names are not promised yet** (SB72): the guide and the stability page both say so.
 
@@ -637,7 +670,7 @@ their Def says. Only a frame that becomes a ship starts its stages. A half-built
 
 | Behaviour | What the player can lose | Grade | Setting [A] |
 | --- | --- | --- | --- |
-| A half-built hull hit by raiders (YD10) | Some of a stage's work, never a stage | Moderate | None of ours: the vanilla raid is the risk. Raiders aiming for her are faction attacks' own setting |
+| A half-built hull hit by raiders (YD10) | Some of a stage's work, never a stage | Moderate | None of ours: the vanilla raid is the risk. Raiders go for her first only with **Hostile satellites aim raids** on |
 | Wear and hull fatigue (YD17, YD18) | A failed system, warned before | Low | On; hull fatigue on, with its own switch [A] |
 | A boat left too long (YD23) | Systems, one by one | Low | On, with wear |
 | **Build work** (YD5) | Nothing: a pace | None | **A preset setting**, "Submarine build work": half, normal, double [O, card `yd-build-scale`: "with a setting"]; added with the build, and then reported to the owner as every new setting is |
@@ -701,11 +734,12 @@ Every option offered is kept here.
 | `yd-plan-field` | Strategic weapons; arms, as it was | **Strategic weapons** | Her eight tubes are what she is for, and the silo her missiles share is in that field | **Strategic weapons** (Signals and Society 0.572.1) |
 | `yd-plan-after` | The satellite missile, as built; only the strike missile and its silo; nothing of missiles | **The satellite missile** | Her tubes follow the research of the silos, and the satellite missile is the last of it. It keeps her a late, great work | **The satellite missile, as built** |
 
-**One card from the contract**, 28 Dec 2026, waiting on the Decisions page.
+**Two last cards, answered on the Decisions page on 28 Dec 2026**, both as the agent leaned: one from the contract, one from what building her does to a region.
 
-| Card | Options offered | The agent's lean [A] | Why |
-| --- | --- | --- | --- |
-| `yd-contract-several` | One ship at a time, as built; several where they fit, one behind the other; several, each where the player sets it down | **One at a time, as built** | The strategic submarine fills her dock, and no other ship is built in one yet. Several would share one flood, so the first ship finished waits for the last |
+| Card | Options offered | The agent's lean [A] | Why | The owner chose [O] |
+| --- | --- | --- | --- | --- |
+| `yd-contract-several` | One ship at a time, as built; several where they fit, one behind the other; several, each where the player sets it down | **One at a time, as built** | The strategic submarine fills her dock, and no other ship is built in one yet. Several would share one flood, so the first ship finished waits for the last | **One at a time, as built** |
+| `yd-raid-first` | No, as built: a picture of her only tells its faction what is being built; her first, for a while: up to three hours on her before anything else, then their assault, only within five days of the picture and with "Hostile satellites aim raids" on | **Her first, for a while** | She is the most telling thing in the picture, and it makes a roof over the dock matter. It costs work, not the boat | **Her first, for a while** ([as built](#as-built-raiders-go-for-her-first-for-a-while-28-dec-2026)) |
 
 ## Who chose what
 
@@ -716,6 +750,7 @@ Every option offered is kept here.
   stage 4; about two quadrums for ten people, with a setting; hull sections also sold by towns with a shipyard hall; making for the dock
   and hull shop, arms for her plan; refits at her berth, the dock for what is under water; two crews; recon pictures, visitors and steel
   buying; hull fatigue; trials before commissioning.
+- **The owner, by card, 28 Dec 2026 [O]:** raiders who pictured her go for her first, for up to three hours; one ship in a dock at a time.
 - **The agent [A]:** every row's design, the dock's size, the stages and their work figures, the parts list, the research steps, the
   refit ratio's use, the tools, the contract's shape, every card's lean.
 
