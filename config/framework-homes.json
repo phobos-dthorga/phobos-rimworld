@@ -320,9 +320,9 @@
       "why": "the satellite kit: Signals and Society above all, one file of the vehicle part, and other authors (the satellite example)"
     },
     "Stores": {
-      "home": "vehicle part",
-      "kind": "own",
-      "why": "carried stores: only the vehicle part uses it"
+      "home": "core",
+      "kind": "shared",
+      "why": "an aircraft's load screen: only the vehicle part uses it, but the screen preview draws it (tools/Previews/StoresScenes.cs) and can run the core's code file, not the vehicle part's. It stays until the preview can; found 28 Dec 2026"
     },
     "Strikes": {
       "home": "core",

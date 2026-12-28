@@ -10,7 +10,7 @@
   "slices": [
     {
       "id": "fh-s2",
-      "name": "The vehicle part's own folders move into it: Stores and Bulk first, then Rooms, Insides, Bridges and Runs",
+      "name": "The vehicle part's own folders move into it: Bulk first, then Rooms, Insides, Bridges and Runs; Stores once the screen preview can run the vehicle part",
       "state": "firm",
       "go": {
         "date": "2026-12-28",

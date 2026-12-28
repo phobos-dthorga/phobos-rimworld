@@ -72,7 +72,7 @@ The rule is in [`src/AGENTS.md`](../../src/AGENTS.md), "A mod's own code lives i
 
 | Slice | What | Waits for |
 | --- | --- | --- |
-| `fh-s2` | The vehicle part's own folders move into it: `Stores`, `Bulk`, then `Rooms`, `Insides`, `Bridges`, `Runs` | The owner's go (given) |
+| `fh-s2` | The vehicle part's own folders move into it: `Bulk`, then `Rooms`, `Insides`, `Bridges`, `Runs`; `Stores` once the screen preview can run the vehicle part | The owner's go (given) |
 | `fh-s3` | Signals and Society's own folders move into it: `Computing`, `PowerLines`, `Operations`, `Tapes`, `Initiatives` | The owner's go (given) |
 | `fh-s4` | Medical's `Protection` moves into D'thorga Medical | **Built** (Framework 0.948.0, Medical 0.57.0) |
 | `fh-s5` | Each rule one mod alone uses moves to that mod's own `Rules/`, its tests with it | The owner's go (given) |
@@ -84,11 +84,16 @@ The rule is in [`src/AGENTS.md`](../../src/AGENTS.md), "A mod's own code lives i
 - **Each move is one commit**: the files, the uses turned round, the Defs that go with them, both mods' versions and changelogs
   (a "For modders" line: the class now ships in another assembly), the table's baseline, and the `touches` of every waiting
   slice that names a moved folder.
-- **Order within a slice is cleanest first** [A]: `Stores` and `Protection` have no user inside the core, so they prove the
+- **Order within a slice is cleanest first** [A]: `Protection` and `Bulk` have no user inside the core, so they prove the
   way before `Rooms` or `Computing`.
 - **A move changes nothing a player sees, so it adds no test row.** The rows that already cover the moved feature keep
   watching it, since the moved code writes their notes (rows 32, 96 and 606 for protective-gear lines). What a move could break
   is a save's loading: `python scripts/query-save.py components` before and after, and the log's first load, show it.
+- **Two users the tool does not see, found on 28 Dec 2026 while preparing `fh-s2`.** The screen preview (`tools/Previews/`)
+  runs the core's code file and Signals and Society's, never the vehicle part's, which needs Vehicle Framework's own files. So
+  `Stores`, the aircraft load screen, **stays in the core until the preview can run the vehicle part**; its home in the table
+  says so. And the replay tools (`tools/*/*.csproj`) compile rules by their path: a rule that moves takes its line there with it.
+  **Look for both before any move.**
 - **What `fh-s4` taught**: the core's own `Seen` is not open to other mods, so moved code notes through its new mod's `Seen`
   with the same keys; text keys move to the new mod's own Keyed file; a rule's test moves to the new mod's rule tests.
 
