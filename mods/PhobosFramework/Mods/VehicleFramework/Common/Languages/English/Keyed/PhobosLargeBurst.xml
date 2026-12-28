@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A very large bomb's burst (Framework 0.961.0; docs/development/ramp-bombs.md). EarsRing floats over a person. COUNT is a number of people. -->
+  <PhobosBurst_EarsRing>ears ringing</PhobosBurst_EarsRing>
+  <PhobosBurst_Fled>Enemies running from the blast: {COUNT}.</PhobosBurst_Fled>
+  <PhobosBurst_OursRan>Your people running for shelter from the blast: {COUNT}.</PhobosBurst_OursRan>
+</LanguageData>

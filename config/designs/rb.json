@@ -13,9 +13,9 @@
       "name": "The large burst for any large bomb: three zones, above or on the ground, felled trees, a crater, ringing ears, and who runs",
       "state": "firm",
       "touches": [
-        "src/PhobosFramework/Strikes/",
-        "src/PhobosFramework/Rules/LargeBurstRule.cs",
-        "mods/PhobosFramework/Common/Defs/Phobos/Framework/",
+        "src/PhobosFramework.Vehicles/Strikes/",
+        "src/PhobosFramework.Vehicles/Rules/LargeBurstRule.cs",
+        "mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems/",
         "record: docs/development/ramp-bombs.md"
       ],
       "go": {
@@ -24,7 +24,9 @@
       },
       "rows": [
         "RB1-RB13"
-      ]
+      ],
+      "tests": ["3322", "3323", "3324"],
+      "built": [{"mod": "PhobosFramework", "version": "0.961.0"}]
     },
     {
       "id": "rb-s2",

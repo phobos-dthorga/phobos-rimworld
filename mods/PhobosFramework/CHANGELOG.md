@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.961.0] - 2026-12-29 - Draft
+
+Slice rb-s1 of bombs from the C-27J's ramp (docs/development/ramp-bombs.md, RB1 to RB13; the owner's go of 29 Dec 2026, "Build everything in order"): the burst of a very large bomb, before any
+aircraft can drop one. It lives in the vehicle part, since only aircraft use it. The agent's choices, for the owner to revise, are in the record's "As built". The new texts are two messages, a
+word over people, and one health condition. No setting is added, removed or given a new default: the one for these bombs comes with the run that drops them.
+
+### Added
+
+- **The burst of a very large bomb.** Trees in a wide circle are gone, leaving some wood and no stumps. People in the open there die or nearly, light buildings fall and roofs fall in. Further out are wounds, and
+  further still ringing ears. Burst on the ground it reaches less far, breaks strong walls and digs a crater. No aircraft drops one yet.
+- **Ringing ears**, a health condition that spoils hearing and passes by itself within a day.
+- **Some of those who live through such a burst run.** It goes by how near they were, how many of their own they saw fall, and their nerve, never by chance. Enemies leave the map; your people run to the nearest roof for a
+  short while. Mechanoids do not care.
+
+### For modders
+
+- PhobosLargeBurst on a ThingDef gives how far each zone of its burst reaches, and LargeBursts.Burst sets it off. What each zone does is PhobosLargeBurstRulesDef. See Very large bombs in the vehicle systems page.
+- The dev action Aircraft: burst a very large bomb sets off one of three test sizes where you press.
+
+### Save compatibility
+
+- Safe to add mid-game. A game saved in the second or so a burst takes loses the rest of it. Ringing ears are saved, and are lost if the mod is removed.
+
 ## [0.960.0] - 2026-12-29 - Draft
 
 The owner's answers of 29 Dec 2026 to the cards 0.959.0 left, acted on in one commit with Signals and Society 0.580.1 (one run of the checks, as for 0.959.0: little CPU to spare). They are

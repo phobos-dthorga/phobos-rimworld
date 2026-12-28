@@ -147,6 +147,28 @@ public static class AttackRunDebugActions
         Messages.Message(found.Count == 0 ? "Nothing hostile on this map is transmitting." : "Transmitting now: " + found.ToCommaList() + ".",
             MessageTypeDefOf.NeutralEvent, historical: false);
     }
+    /// <summary>Sets a very large test bomb off where the next press lands, above the ground or on it (Framework 0.961.0, slice rb-s1), so its burst can be
+    /// seen before an aircraft carries one. No aircraft lets it go, so it counts as the colony's.</summary>
+    [DebugAction(DebugCategory.Name, "Aircraft: burst a very large bomb...", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    static void BurstLarge()
+    {
+        var options = new List<DebugMenuOption>();
+        foreach (ThingDef each in DefDatabase<ThingDef>.AllDefs.Where(d => PhobosLargeBurst.Of(d) != null).OrderBy(d => PhobosLargeBurst.Of(d)!.flattenedCells))
+        {
+            ThingDef bomb = each;
+            for (int i = 0; i < 2; i++)
+            {
+                bool onGround = i == 1;
+                options.Add(new DebugMenuOption(bomb.label + (onGround ? ", on the ground" : ", above the ground"), DebugMenuOptionMode.Tool, () =>
+                {
+                    IntVec3 cell = UI.MouseCell();
+                    if (cell.InBounds(Find.CurrentMap)) LargeBursts.Burst(Find.CurrentMap, cell, PhobosLargeBurst.Of(bomb)!, onGround, null, bomb);
+                }));
+            }
+        }
+        Find.WindowStack.Add(new Dialog_DebugOptionListLister(options));
+    }
+
     /// <summary>Hurts the selected aircraft in one way, or mends it, so each way down can be seen without waiting to be shot at (Framework 0.923.0).</summary>
     [DebugAction(DebugCategory.Name, "Aircraft: hurt it, or bring it down...", allowedGameStates = AllowedGameStates.PlayingOnMap)]
     static void Hurt()

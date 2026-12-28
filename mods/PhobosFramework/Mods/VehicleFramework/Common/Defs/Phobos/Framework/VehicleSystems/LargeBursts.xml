@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A very large bomb's burst (D'thorga Framework 0.961.0, slice rb-s1; docs/development/ramp-bombs.md, RB1 to RB13). A bomb says how far each of
+       its three zones reaches with Phobos.VehicleSystems.PhobosLargeBurst on its ThingDef; what happens in them is here, once for every such bomb. The first
+       loaded instance wins; another mod may patch it in XML. Every figure is authored [A], for a map of 1.5 m to a cell. -->
+  <Phobos.VehicleSystems.PhobosLargeBurstRulesDef>
+    <defName>PhobosLargeBurstRules</defName>
+    <!-- On the ground each zone is seven tenths as wide, and walls in the first are struck three times as hard. -->
+    <groundShare>0.7</groundShare>
+    <groundWallFactor>3</groundWallFactor>
+    <!-- Harm to a person, by where they were. About 150 kills. A wall between them and the burst halves it, outside the first zone. -->
+    <personMiddle>160</personMiddle>
+    <personEdge>70</personEdge>
+    <blowMost>20</blowMost>
+    <wallShare>0.5</wallShare>
+    <stunSeconds>6</stunSeconds>
+    <!-- Hit points a building loses: a wooden wall has 195, a steel one 300, a granite one 510. Items lose a quarter of it, trees beyond the first zone half. -->
+    <buildingMiddle>900</buildingMiddle>
+    <buildingEdge>220</buildingEdge>
+    <itemShare>0.25</itemShare>
+    <treeShare>0.5</treeShare>
+    <!-- The blast wind on a vehicle: 1 wrecks one of 20 tonnes (VehicleBlast.xml). -->
+    <windMiddle>1.6</windMiddle>
+    <windEdge>0.6</windEdge>
+    <!-- A felled tree leaves a quarter of its wood. One cell in fifty of the first zone catches fire, fewer in rain or snow. -->
+    <woodShare>0.25</woodShare>
+    <fireOneIn>50</fireOneIn>
+    <fireSize>0.5</fireSize>
+    <!-- Ringing ears: a day in the first zone, 0.6 of it at the second's edge, 0.15 at the third's; half as long beneath a mountain. -->
+    <ringingDays>1</ringingDays>
+    <ringingAtHurtEdge>0.6</ringingAtHurtEdge>
+    <ringingAtHeardEdge>0.15</ringingAtHeardEdge>
+    <ringingUnderMountain>0.5</ringingUnderMountain>
+    <!-- Who runs: 0.6 for having been nearest, 0.1 for each of their own seen to fall (five at most), and 1.5 times how far their mental break
+         threshold lies above the usual 0.35. At 0.5 they run. Nothing is rolled. -->
+    <fearNearness>0.6</fearNearness>
+    <fearEachFallen>0.1</fearEachFallen>
+    <fearMostFallen>5</fearMostFallen>
+    <fearNerve>1.5</fearNerve>
+    <usualBreakThreshold>0.35</usualBreakThreshold>
+    <fearLine>0.5</fearLine>
+    <fallenSeenCells>30</fallenSeenCells>
+  </Phobos.VehicleSystems.PhobosLargeBurstRulesDef>
+
+  <!-- Its severity is the days it has left (RB10). -->
+  <HediffDef>
+    <defName>PhobosRingingEars</defName>
+    <label>ringing ears</label>
+    <description>A very large bomb went off nearby, and little can be heard over the ringing. Hearing comes back by itself, within a day at most.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.8, 0.8, 0.55)</defaultLabelColor>
+    <initialSeverity>0.5</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <isBad>true</isBad>
+    <tendable>false</tendable>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-1</severityPerDay>
+        <showDaysToRecover>true</showDaysToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>slight</label>
+        <capMods>
+          <li>
+            <capacity>Hearing</capacity>
+            <offset>-0.3</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <label>severe</label>
+        <minSeverity>0.5</minSeverity>
+        <capMods>
+          <li>
+            <capacity>Hearing</capacity>
+            <offset>-0.7</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- Test bombs: nobody makes or sells them. Their first zones are the size of the real clearings of the M121 (150 ft across) and the BLU-82 (260 ft); the
+       third is scaled from the BLU-82's by the cube root of its filling, as a blast's reach is. The outer zones are squeezed to fit a map. -->
+  <ThingDef ParentName="PhobosTestStoreBase">
+    <defName>PhobosTestStore_BombM</defName>
+    <label>test M121 bomb</label>
+    <graphicData>
+      <texPath>Things/Projectile/ShellAntigrainWarhead</texPath>
+    </graphicData>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosLargeBurst">
+        <flattenedCells>15</flattenedCells>
+        <hurtCells>26</hurtCells>
+        <heardCells>39</heardCells>
+        <craterCells>3</craterCells>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosTestStoreBase">
+    <defName>PhobosTestStore_BombBLU</defName>
+    <label>test BLU-82 bomb</label>
+    <graphicData>
+      <texPath>Things/Projectile/ShellAntigrainWarhead</texPath>
+    </graphicData>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosLargeBurst">
+        <flattenedCells>26</flattenedCells>
+        <hurtCells>45</hurtCells>
+        <heardCells>68</heardCells>
+        <craterCells>5</craterCells>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosTestStoreBase">
+    <defName>PhobosTestStore_BombMOAB</defName>
+    <label>test MOAB bomb</label>
+    <graphicData>
+      <texPath>Things/Projectile/ShellAntigrainWarhead</texPath>
+    </graphicData>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosLargeBurst">
+        <flattenedCells>30</flattenedCells>
+        <hurtCells>52</hurtCells>
+        <heardCells>78</heardCells>
+        <craterCells>6</craterCells>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

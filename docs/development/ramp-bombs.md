@@ -1,6 +1,6 @@
 # Bombs from the ramp: the C-27J Spartan as a bomber (29 Dec 2026)
 
-**Status (29 Dec 2026):** designed, rows RB1 to RB34; the owner's go is for every slice in order. Its slices are in `config/designs/rb.json`. It takes over the C-27J's half of
+**Status (29 Dec 2026):** designed, rows RB1 to RB34; the owner's go is for every slice in order. **`rb-s1` is built** (Framework 0.961.0; [as built](#as-built)). Its slices are in `config/designs/rb.json`. It takes over the C-27J's half of
 [attack runs](aircraft-attack-runs.md) row AR46 (fire bombs and cluster bombs from her ramp) and adds very large bombs, rows of ordinary ones, and pallets of fuel drums.
 
 **How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[P]** a primary source; **[S]** another named
@@ -92,12 +92,12 @@ She weighs 17,000 kg empty and may leave at 32,500, which leaves 15,500 for bomb
 
 ### Those who live through it
 
-- **RB10. Ringing ears** [A]: everyone in the second zone hears badly for about a day, everyone in the third for some hours, by distance. Ear protection the Framework already knows of counts. The
+- **RB10. Ringing ears** [A]: everyone in the second zone hears badly for about a day, everyone in the third for some hours, by distance. Whoever hears nothing already is spared. The
   sign is seen as well as heard: a health entry, and a word over them.
 - **RB11. Some run** [O], **and no dice decide it**. Each enemy in the second and third zones has a sum [A]: how near they were, how many of their own they saw fall to it, and their own nerve (the game's
   mental break threshold, with traits as they already move it). Over the line, they flee the map. The same burst on the same people gives the same answer.
 - **RB12. Mechanoids and the like do not care.** Neither does anyone who feels no fear by the game's own marks.
-- **RB13. Ours suffer the same** [O]: ringing ears, and a colonist over the line runs for shelter for a few minutes, not off the map. A bad memory for those who lost someone to it.
+- **RB13. Ours suffer the same** [O]: ringing ears, and a colonist over the line runs for shelter for a few minutes, not off the map. Grief for those who fell to it is the game's own.
 
 ## The pass (slice `rb-s2`)
 
@@ -205,6 +205,20 @@ In `config/designs/rb.json`. The owner's go of 29 Dec 2026 covers every firm one
 | [Airdrops](airdrop.md) | Same ramp, same wind, same time share. Her two-platform limit of 6,000 kg each stays for parachute loads |
 | [Faction attacks](faction-attacks.md), `fa-s7` | Told that large bombs are not for raiders |
 | [Ground listening](ground-listening.md) | GL11 gains a real blast to hear, once both are built |
+
+## As built
+
+**`rb-s1`** (Framework 0.961.0, 29 Dec 2026). The agent's choices, for the owner to revise:
+
+- **It lives in the vehicle part, not the Framework's core**: only aircraft use it (`src/PhobosFramework.Vehicles/Strikes/`, `LargeBurstRule`). The three sizes are test bombs until `rb-s3` makes the real ones.
+- **Two rows were corrected.** The Framework knows no ear protection, so RB10 spares only those who hear nothing already. RB13's bad memory is the game's own grief, which it already gives.
+- **Height counts for an aircraft** (RB6): 60 m up is 40 cells, so straight over a BLU-82 she is inside its second zone, and over an M121 she is out of it.
+- **Neutral people do as ours do** (RB11): guests and traders run for a roof, not off the map. Only enemies of whoever dropped it flee.
+- **Buried cables and pipes are spared**, except in the crater, and so is the map's own rock.
+- **The sum for who runs**: 0.6 for having been nearest, 0.1 for each of their own seen to fall (five at most), and 1.5 times how far their break threshold lies above the usual 0.35. At 0.5 they run. So one of ordinary nerve runs from the
+  first zone with nobody hurt, and from the middle of the second after seeing three fall.
+- **Saved while it is being worked out**, the rest of a burst is lost, as the nuclear strike's is. It takes a second or so.
+- **To see it**: the dev action **Aircraft: burst a very large bomb...**; test rows 3322 to 3324.
 
 ## What a next game would need
 

@@ -1988,6 +1988,32 @@ Something an aircraft lets go of names its kind on its own ThingDef:
 - **To be found by an anti-radar missile**, register what transmits with `EmitterList.Register`, with its use set to `Radar` or `Jams`.
   **For a building**, let its comp implement `IPhobosSendingBuilding` instead: call `SendingBuildings.Join` as it spawns, `Leave` as it goes, and `Changed` when its power or switch changes.
 
+### Very large bombs
+
+`Phobos.VehicleSystems.PhobosLargeBurst` on a ThingDef gives it a burst too wide for the game's own explosion, worked outward over several frames.
+From `LargeBursts.xml`:
+
+```xml
+<li Class="Phobos.VehicleSystems.PhobosLargeBurst">
+  <flattenedCells>26</flattenedCells>
+  <hurtCells>45</hurtCells>
+  <heardCells>68</heardCells>
+  <craterCells>5</craterCells>
+</li>
+```
+
+| Field | What happens inside it (default) |
+| --- | --- |
+| `flattenedCells` | Trees go, leaving a quarter of their wood. People in the open die or nearly, light buildings fall, thin roofs fall in (15, at most 50). |
+| `hurtCells` | Wounds and damage that lessen outward; people are stunned (26). |
+| `heardCells` | Ringing ears, and the frightened run (39). |
+| `craterCells` | The crater of one that bursts on the ground (3). |
+
+- **On the ground** each zone is seven tenths as wide, and walls in the first are struck three times as hard.
+- **What each zone does** is one Def for every such bomb, `PhobosLargeBurstRulesDef`: patch it to change the harm, the ringing or who runs.
+- **From code**: `LargeBursts.Burst(map, cell, burst, onGround, from, weapon)`. Shields and roofs over the place are yours to ask about first.
+- **To see one**: the dev action **Aircraft: burst a very large bomb...**. No attack run lets one go yet.
+
 ## Stations and stores
 
 An aircraft on our flight carries bombs, missiles and pods on **stations** (Framework 0.929.0). A store is an ordinary item: people make it, haul it and hang it. The

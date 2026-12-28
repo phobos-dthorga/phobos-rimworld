@@ -169,8 +169,8 @@ public sealed class MapComponent_PhobosAttackRuns : MapComponent
         if (!Reports.Idle) Reports.Tick(now, Pending);
     }
 
-    /// <summary>Whether something this aircraft let go is still to come down, to burn or to burst.</summary>
-    bool Pending(VehiclePawn? from) => falling.Exists(one => one.from == from) || after.Exists(one => one.from == from);
+    /// <summary>Whether something this aircraft let go is still to come down, to burn or to burst, or its burst is still being worked out.</summary>
+    bool Pending(VehiclePawn? from) => falling.Exists(one => one.from == from) || after.Exists(one => one.from == from) || LargeBursts.Working(from);
 
     // ---- Guidance (AR24, AR25) ----
 
