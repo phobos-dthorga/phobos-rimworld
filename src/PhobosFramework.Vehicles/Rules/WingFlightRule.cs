@@ -243,8 +243,14 @@ public static class WingFlightRule
     /// <summary>On final and this close to the strip, cells, it goes round if it is this far aside, cells, or this far off the strip's line, degrees (authored).</summary>
     public const double GoRoundInsideCells = 14, GoRoundAsideCells = 0.8, GoRoundDegrees = 4;
 
+    /// <summary>On final and close in, it goes round if it is this share of its flight height above the height it should have there (authored).</summary>
+    public const double GoRoundHighShare = 0.15;
+
     /// <summary>How many times it goes round for a strip that stays blocked before it gives the landing up and circles (authored).</summary>
     public const int GoRoundsForABlockedStrip = 3;
+
+    /// <summary>How many times it goes round for one landing, whatever the cause, before it gives the landing up and circles (authored).</summary>
+    public const int MostGoRounds = 6;
 
     /// <summary>Over the last cells before the strip it flattens out: its height there is this share of the straight line down, rising to all of it (authored).</summary>
     public const double FlareCells = 12, FlareShare = 0.55;
@@ -257,6 +263,9 @@ public static class WingFlightRule
 
     /// <summary>On the strip its nose comes onto the strip's line at this rate, degrees a second (authored).</summary>
     public const double RolloutDegreesPerSecond = 10;
+
+    /// <summary>On the strip and aside of its line, its nose points back toward the line by this much for each cell aside, degrees, up to the most (authored).</summary>
+    public const double RolloutAsideDegreesPerCell = 6, RolloutMostAsideDegrees = 5;
 
     /// <summary>Over the first half of its roll it brakes at this share of what would stop it at the strip's end; over the second, all of it (PF9, authored).</summary>
     public const double LightBrakingShare = 0.6;
@@ -288,6 +297,11 @@ public static class WingFlightRule
     public static bool GoesRound(double left, double aside, double degreesOff) =>
         left < GoRoundInsideCells && (Math.Abs(aside) > GoRoundAsideCells || Math.Abs(degreesOff) > GoRoundDegrees);
 
+    /// <summary>Whether it goes round for its height (PF8): on final, close in, and still well above where it should be, as after a way in too
+    /// short to come down over.</summary>
+    public static bool TooHigh(double left, double climb, double descentCells) =>
+        left < GoRoundInsideCells && climb > ApproachHeight(left, descentCells) + GoRoundHighShare;
+
     /// <summary>The speed it wants on final (PF3): its approach speed, a little slower over the last cells, never under its least.</summary>
     public static double FinalSpeed(double left, double approachSpeed, double leastSpeed) =>
         Math.Max(leastSpeed, approachSpeed - (left < ShortFinalCells ? ShortFinalSlower : 0));
@@ -306,6 +320,13 @@ public static class WingFlightRule
     /// <summary>Its height a step on, toward the one wanted: down no quicker than <see cref="SinkSeconds"/> allows, up at its climb rate.</summary>
     public static double HeightToward(double climb, double wanted, double climbSeconds, double seconds) =>
         wanted < climb ? Math.Max(wanted, climb - seconds / SinkSeconds) : Math.Min(1, Math.Min(wanted, climb + seconds / Math.Max(0.01, climbSeconds)));
+
+    /// <summary>Whether it gives a landing up (PF8): gone round this often in all, or this often for a strip that stayed blocked.</summary>
+    public static bool GivesUp(int goRounds, int blockedRounds) => goRounds >= MostGoRounds || blockedRounds >= GoRoundsForABlockedStrip;
+
+    /// <summary>The way its nose should point on the strip (PF9): along it, and a little toward its line where it is aside (right where positive).</summary>
+    public static double RolloutHeading(double stripHeading, double aside) =>
+        stripHeading - Math.Clamp(aside * RolloutAsideDegreesPerCell, -RolloutMostAsideDegrees, RolloutMostAsideDegrees);
 
     /// <summary>
     /// One step of the roll after touching down (PF9): light braking over the first half of the strip, then all it takes to stop at its end; its

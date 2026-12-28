@@ -51,7 +51,7 @@ height where passengers need oxygen.
 - **Switching its engines off in the air lands it** on the nearest clear spot within about 15 cells, or says why it cannot.
 
 **Too heavy to hover, it rolls.** Hot, high or loaded, select it and the strip it needs is outlined ahead, **green
-when clear, red when blocked**: 5 to 20 cells, longer the heavier it is. While it cannot hover it flies as an aeroplane does, **circling** wherever it would stop,
+when clear, red when blocked**: 5 to 20 cells, longer the heavier it is. While it cannot hover it flies and [lands as an aeroplane does](#c-27j-spartan), **circling** wherever it would stop,
 and **Land here** rolls on 20 cells. **Dump fuel** lightens it in flight. Heavier still, the button says how much to unload. **Right-click Take off to
 choose how it goes**, each with its strip and fuel.
 
@@ -139,7 +139,10 @@ aircraft parts.
   ahead first. **Give it room**: near the map's edge it may fly outside for some seconds.
 - **Crew:** two pilots, a loadmaster at the ramp, 40 seats in the hold.
 - **Its take-off roll grows with its weight**: about 12 cells light, up to 35 at its full 32,500 kg. Selected, its strip is
-  outlined, green when clear. **Rough ground will do.** Landing, it rolls on about 25 cells.
+  outlined, green when clear. **Rough ground will do.**
+- **Land here lays a strip of 25 cells and draws its way in**: green where it may land, red where not. The rotate keys turn the strip
+  a quarter. It flies a straight approach of 20 to 45 cells, coming down, and its wheels touch where the strip begins.
+  **Leave open sky before the strip.** Out of line, too high or the strip blocked, it **goes round**, says why and tries again.
 - **Its fuel counts**: with full tanks it lifts about 5,800 kg. Too heavy, the button says how many kilograms to shed: **drag its
   fuel bar's target down**.
 - **Its hold takes one vehicle** up to 2 by 5 cells and 8,600 kg, up the ramp.

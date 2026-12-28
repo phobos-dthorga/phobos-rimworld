@@ -4,6 +4,20 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.189.0] - 2026-12-29 - Draft
+
+The landing of the aeroplane flight the owner asked for on 29 Dec 2026: slice pf-s2 of docs/development/aeroplane-flight.md. Needs D'thorga Framework 0.968.0, which holds the approach. The
+C-27J's figures are those of the comparison page the owner chose; the Osprey's are agent-authored, for the owner to revise. No setting is added, removed or given a new default.
+
+### Changed
+
+- **The C-27J Spartan comes in on a straight approach of 45 cells**, 20 where the map's edge is close behind her strip, at 6 cells a second, coming down over the last 75 cells of her way in. Her strip is still 25 cells.
+- **An Osprey too heavy to hover lands the same way**: an approach of 30 cells, 14 at the least, at 4.6 cells a second, coming down over 50 cells, onto its 20-cell strip.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.188.0] - 2026-12-29 - Draft
 
 The owner's report of 29 Dec 2026 that the C-27J flies unrealistically, and their answers of the same day: slice pf-s1 of docs/development/aeroplane-flight.md. Needs D'thorga Framework 0.967.0, which holds

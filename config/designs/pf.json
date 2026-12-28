@@ -34,7 +34,9 @@
       ],
       "go": {"date": "2026-12-29", "words": "Build it as shown (card pf-go); Every aircraft of ours while it cannot hover (card pf-which)"},
       "after": ["pf-s1"],
-      "rows": ["PF7-PF9", "PF12"]
+      "rows": ["PF7-PF9", "PF12"],
+      "tests": ["3342"],
+      "built": [{"mod": "PhobosFramework", "version": "0.968.0"}, {"mod": "PhobosVehicles", "version": "0.189.0"}]
     },
     {
       "id": "pf-s3",

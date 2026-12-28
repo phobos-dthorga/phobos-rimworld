@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.968.0] - 2026-12-29 - Draft
+
+The second part of the aeroplane flight the owner asked for on 29 Dec 2026 (docs/development/aeroplane-flight.md): slice pf-s2, rows PF7 to PF9 and PF12. The lean in turns follows in a
+later version. The rules are our own, flown over 200 made-up landings in the rule tests. The figures and texts are agent-authored. D'thorga Vehicles 0.189.0 gives the C-27J and the Osprey
+their approach figures. No setting is added, removed or given a new default.
+
+### Changed
+
+- **An aircraft that cannot hover lands off a straight approach.** Before, it flew to the start of its strip and was set straight there all at once. Now it turns onto the strip's line well before the strip, comes down along that line at its approach speed, and its wheels touch where the strip begins.
+- **It goes round when a landing will not work.** Close in and out of line, still too high, or with something on its strip, it climbs away, says why and flies its approach again. After three tries at a strip that stays blocked, or six in all, it gives the landing up, says so and circles nearby.
+- **Its roll after landing brakes lightly at first, then harder**, and stops at the strip's end as before. The strip to keep clear is the same length.
+- **Land here draws the whole way in** for an aircraft that cannot hover: its turn onto the approach, the approach, where its wheels touch, and the strip. Green where it may land, red where it may not, with a cross on the first cell in the way. Press to place it, drag to point it; the rotate keys turn it a quarter, the arrows move it a cell, Enter orders it.
+- **Its text says when it is on its way in to its strip, and when it is going round.**
+
+### For modders
+
+- CompProperties_PhobosFlight gains approachSpeedCellsPerSecond, approachCells, leastApproachCells and approachDescentCells. Left out, an aircraft approaches at its circling speed over 45 cells (20 at the least) and comes down over 75.
+- A pass laid on the placer (PlacedPass) may set HeadingStep, how far the rotate keys turn it; PlacedLanding turns by quarters.
+
+### Save compatibility
+
+- Safe to update mid-game. An aircraft saved on its way to a strip lays its approach again from where it is. One saved in its landing roll comes down and stops at the strip's end.
+
 ## [0.967.0] - 2026-12-29 - Draft
 
 The owner's report of 29 Dec 2026 that the C-27J "flies in an extremely unrealistic manner", and their three answers of the same day (docs/development/aeroplane-flight.md): slice pf-s1, rows PF1 to PF6

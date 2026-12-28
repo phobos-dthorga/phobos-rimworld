@@ -165,6 +165,15 @@ public class CompProperties_PhobosFlight : VehicleCompProperties
     /// <summary>After a take-off roll it climbs straight ahead until this share of its flight height (PF6; authored), sooner where the map's
     /// edge is close ahead.</summary>
     public float straightClimbShare = (float)WingFlightRule.StraightClimbShare;
+    /// <summary>Its speed on the way in to a strip, cells a second (Framework 0.968.0; PF7); left out, its circling speed. It never flies
+    /// slower than it leaves a strip at.</summary>
+    public float approachSpeedCellsPerSecond = float.NaN;
+    /// <summary>The straight approach it flies before a strip, cells, and the shortest it makes do with where the map's edge is close (PF7;
+    /// authored).</summary>
+    public float approachCells = 45f;
+    public float leastApproachCells = 20f;
+    /// <summary>The cells before a strip over which it comes down from its flight height (PF7; authored).</summary>
+    public float approachDescentCells = 75f;
 
     /// <summary>The height it comes down to for its ropes and hoist, metres (Framework 0.155.0; authored from the Army's 90 ft fast ropes less a
     /// margin, about 21 m, a rule read on a study card and unverified).</summary>
@@ -235,6 +244,9 @@ public class CompProperties_PhobosFlight : VehicleCompProperties
     /// <summary>Its speed circling, cells a second.</summary>
     public float OrbitSpeed => float.IsNaN(orbitSpeedCellsPerSecond) ? speedCellsPerSecond * 0.7f : orbitSpeedCellsPerSecond;
 
+    /// <summary>Its speed on the way in to a strip, cells a second.</summary>
+    public float ApproachSpeed => float.IsNaN(approachSpeedCellsPerSecond) ? OrbitSpeed : approachSpeedCellsPerSecond;
+
     /// <summary>How fast it turns while it flies on its wings, degrees a second.</summary>
     public float WingTurnDegrees => float.IsNaN(wingTurnDegreesPerSecond) ? turnDegreesPerSecond : wingTurnDegreesPerSecond;
 
@@ -271,6 +283,9 @@ public class CompProperties_PhobosFlight : VehicleCompProperties
         if (wingTurnDegreesPerSecond <= 0f) yield return "wingTurnDegreesPerSecond must be above 0, or left out";
         if (turnEaseSeconds < 0f) yield return "turnEaseSeconds may not be negative";
         if (straightClimbShare < 0f || straightClimbShare > 1f) yield return "straightClimbShare is a share of its flight height: 0 to 1";
+        if (approachSpeedCellsPerSecond <= 0f) yield return "approachSpeedCellsPerSecond must be above 0, or left out";
+        if (leastApproachCells <= 0f || approachCells < leastApproachCells) yield return "leastApproachCells must be above 0, and approachCells no shorter";
+        if (approachDescentCells <= 0f) yield return "approachDescentCells must be above 0";
         if (orbitRadiiCells != null)
         {
             if (orbitRadiiCells.Count != OrbitRule.SizeShares.Length) yield return $"orbitRadiiCells needs {OrbitRule.SizeShares.Length} radii, smallest first";
@@ -929,6 +944,10 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
             ? "PhobosFlight_RefuseLand".Translate(who, why.Named("WHY")).Resolve() : null;
     }
 
+    /// <summary>Whether a landing ordered now would be one along a strip (judged afresh): it cannot hover, and it can roll. The button asks,
+    /// to lay the strip with its way in.</summary>
+    public bool WouldLandRolling() => NeedsRollingLanding() && CanRoll;
+
     /// <summary>Whether a landing now must roll: its engines cannot hold it in a hover (judged afresh).</summary>
     bool NeedsRollingLanding()
     {
@@ -950,6 +969,8 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         landCell = cell;
         landRot = rot;
         landRolling = NeedsRollingLanding();
+        goRounds = blockedRounds = 0;
+        wingFinalFrom = float.NaN;
         Vector3 c = Ext_Vehicles.TrueCenter(cell, new Rot8(rot), Vehicle.VehicleDef.Size, 0f);
         (targetX, targetZ) = (c.x, c.z);
         LeaveOrbit();
@@ -1151,8 +1172,8 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
                     PassStep(laid, dt);
                     break;
                 }
-                // After a roll it climbs as it flies on.
-                if (climb < 1f) climb = Mathf.Min(1f, climb + ClimbStep(dt));
+                // After a roll it climbs as it flies on; on the way in to a strip its height is the approach's (Framework 0.968.0, PF7).
+                if (climb < 1f && !OnApproach) climb = Mathf.Min(1f, climb + ClimbStep(dt));
                 Step(dt);
                 break;
             case FlightState.Settling:
@@ -1375,9 +1396,15 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         if (landCell.IsValid && (landRolling || hold == FlightHold.ForwardOnly) && CanRoll)
         {
             // Fault-read W7 (Framework 0.167.0): the whole strip is looked at as it arrives, a rolling landing chosen earlier too.
-            if (FlightRules.StripRefusal(Vehicle, landCell, landRot, Props.LandingRollCells, Props.needsBuiltFloor, out _) == null)
+            if (FlightRules.StripRefusal(Vehicle, landCell, landRot, Props.LandingRollCells, Props.needsBuiltFloor, out _) is not { } blocked)
             {
                 BeginRollingLanding();
+                return;
+            }
+            // Framework 0.968.0 (PF8): on its wings it goes round and tries again, and gives the landing up only after several.
+            if (KeepsFlying)
+            {
+                if (!GoRound(blocked)) GiveLandingUp(blocked);
                 return;
             }
             landRolling = false;
@@ -1476,11 +1503,29 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         }
     }
 
-    /// <summary>Over the start of its strip: it turns to face along it, comes down over its first part and rolls to a stop at its end.</summary>
+    /// <summary>
+    /// At the start of its strip: it rolls to a stop at its end. Off an approach on its wings (Framework 0.968.0, PF7) it is down and in line
+    /// already, and what is left of either is eased out on the roll; one that flew over the spot as a helicopter does turns to face along it.
+    /// </summary>
     void BeginRollingLanding()
     {
         VehiclePawn v = Vehicle;
-        heading = landRot.AsAngle;
+        if (KeepsFlying)
+        {
+            // Read back as its wheels touch: how far aside of the strip's line it is, and how far off its direction.
+            (_, double aside) = AttackRunRule.OnLine(new FlightPose(targetX, targetZ, landRot.AsAngle), x, z);
+            double off = FlightPathRule.Turn(heading, landRot.AsAngle);
+            bool inLine = Math.Abs(aside) <= WingFlightRule.GoRoundAsideCells && Math.Abs(off) <= WingFlightRule.GoRoundDegrees;
+            if (Seen.WantsResult("aircraft.wing-touch-down", inLine, v))
+            {
+                Seen.Result("aircraft.wing-touch-down", inLine, v, values: new List<KeyValuePair<string, double>>
+                {
+                    new("aside", aside), new("degrees", off), new("climb", climb), new("rounds", goRounds),
+                });
+            }
+        }
+        else heading = landRot.AsAngle;
+        goRounds = blockedRounds = 0;
         rollFromX = x;
         rollFromZ = z;
         rollCells = Props.LandingRollCells;
@@ -1494,16 +1539,20 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
     }
 
     /// <summary>
-    /// One tick of a rolling landing: down over the first two-fifths of the strip (authored), braking evenly to stop at its end, the strip
-    /// ahead looked at every half second. Blocked, it stops hard where it is.
+    /// One tick of a rolling landing (Framework 0.968.0, PF9): braking lightly over the first half of the strip and then as hard as stops it at
+    /// its end (<see cref="WingFlightRule.Rollout"/>), its nose eased onto the strip's line, the strip ahead looked at every half second.
+    /// Blocked, it stops hard where it is. Whatever height it still has (a short approach; a save made in a landing before this version, which
+    /// came down over the strip's first two-fifths) comes off at its quickest.
     /// </summary>
     void RollingLandingStep(float dt, int now)
     {
         VehiclePawn v = Vehicle;
-        float dx = targetX - x, dz = targetZ - z;
-        float left = Mathf.Sqrt(dx * dx + dz * dz);
-        float braking = Mathf.Max(0.5f, speed * speed / (2f * Mathf.Max(0.5f, left)));
-        speed = Mathf.Max(0.3f, speed - braking * dt);
+        // The strip's end, pointing along it: how far short of it, and how far aside of its line.
+        var end = new FlightPose(targetX, targetZ, landRot.AsAngle);
+        (double past, double aside) = AttackRunRule.OnLine(end, x, z);
+        float left = Mathf.Max(0f, (float)-past);
+        WingFlight next = WingFlightRule.Rollout(new WingFlight(x, z, heading, 0, speed), WingFlightRule.RolloutHeading(end.Heading, aside), left, rollCells, dt);
+        (heading, speed) = ((float)next.Heading, (float)next.Speed);
         float move = Mathf.Min(left, speed * dt);
         float wasX = x, wasZ = z;
         MoveAlongHeading(move);
@@ -1513,7 +1562,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
             RolledIn(v.Position, hard: false, null);
             return;
         }
-        climb = Mathf.Clamp01(1f - Rolled() / (0.4f * rollCells));
+        climb = (float)WingFlightRule.HeightToward(climb, 0, Props.climbSeconds, dt);
         if (climb <= 0f && (now + v.thingIDNumber) % 30 == 0)
         {
             int ahead = Mathf.CeilToInt(left);
@@ -1525,8 +1574,14 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         }
         if (left - move <= 0.05f)
         {
-            IntVec3 end = landCell + landRot.FacingCell * rollCells;
-            RolledIn(end, hard: false, null);
+            if (Seen.Wants("aircraft.wing-landing", v, "rolled-out"))
+            {
+                Seen.Note("aircraft.wing-landing", v, v.def.defName, "rolled-out", new List<KeyValuePair<string, double>>
+                {
+                    new("rolled", Rolled()), new("aside", aside), new("degrees", FlightPathRule.Turn(heading, end.Heading)),
+                });
+            }
+            RolledIn(landCell + landRot.FacingCell * rollCells, hard: false, null);
         }
     }
 

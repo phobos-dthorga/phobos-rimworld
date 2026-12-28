@@ -43,6 +43,12 @@
           <li>36</li>
           <li>45</li>
         </orbitRadiiCells>
+        <!-- Landing (D'thorga Framework 0.968.0; PF7 [A], the comparison page's figures): a straight approach of 45 cells before her strip, 20
+             where the map's edge is close, flown at 6 cells a second, her height coming down over the last 75 cells of her way in. -->
+        <approachSpeedCellsPerSecond>6</approachSpeedCellsPerSecond>
+        <approachCells>45</approachCells>
+        <leastApproachCells>20</leastApproachCells>
+        <approachDescentCells>75</approachDescentCells>
         <!-- Its propellers (Vehicle_C27J.xml's two overlays): 27 degrees a tick at full speed (authored: a six-blade propeller turned more than
              30 degrees a tick looks to turn backwards on screen; the real 1,020 rpm or so would be 102). Spun up over 15 seconds as the
              engines start and run down over 20 (authored). -->

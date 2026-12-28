@@ -468,8 +468,13 @@ public static class FlightGizmos
             defaultLabel = "PhobosFlight_Land".Translate(),
             defaultDesc = "PhobosFlight_LandDesc".Translate(who),
             icon = Icon("Land"),
-            action = () => LandingTargeter.Instance.BeginTargeting(vehicle, vehicle.Map, (target, rot) => flight.Land(target.Cell, rot),
-                target => flight.LandRefusal(target.Cell, vehicle.Rotation) == null, allowRotating: vehicle.VehicleDef.rotatable),
+            // Framework 0.968.0 (PF12): one that must land along a strip lays the strip with its whole way in, on the passes' placer.
+            action = () =>
+            {
+                if (flight.WouldLandRolling()) PassTargeter.Begin(new PlacedLanding(flight));
+                else LandingTargeter.Instance.BeginTargeting(vehicle, vehicle.Map, (target, rot) => flight.Land(target.Cell, rot),
+                    target => flight.LandRefusal(target.Cell, vehicle.Rotation) == null, allowRotating: vehicle.VehicleDef.rotatable);
+            },
         };
         if (flight.LandRefusal() is { } landRefused) land.Disable(landRefused);
         yield return land;
@@ -646,6 +651,8 @@ public static class FlightText
             FlightState.TakeoffRoll => "PhobosFlight_StateTakeoffRoll".Translate().Resolve(),
             FlightState.RollingLanding => "PhobosFlight_StateRollingLanding".Translate().Resolve(),
             FlightState.Moving or FlightState.Orbit when flight.ClimbingOut => "PhobosFlight_StateClimbingOut".Translate().Resolve(),
+            FlightState.Moving when flight.GoingRound => "PhobosFlight_StateGoingRound".Translate().Resolve(),
+            FlightState.Moving when flight.OnApproach => "PhobosFlight_StateOnApproach".Translate().Resolve(),
             FlightState.Moving => "PhobosFlight_StateMoving".Translate().Resolve(),
             FlightState.Orbit => "PhobosFlight_StateOrbit".Translate().Resolve(),
             FlightState.LineWork when flight.Lines == LineJob.RopeDown => "PhobosFlight_StateRoping".Translate().Resolve(),

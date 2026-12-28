@@ -35,6 +35,13 @@
              revise). At its 5 cells a second that is a turn of 10.2 cells, so its 12-cell circle still holds. Able to hover, it turns as before. -->
         <wingTurnDegreesPerSecond>28</wingTurnDegreesPerSecond>
         <turnEaseSeconds>1</turnEaseSeconds>
+        <!-- Landing rolling (D'thorga Framework 0.968.0; PF7): a straight approach of 30 cells before its strip, 14 where the map's edge is
+             close, flown at 4.6 cells a second, its height coming down over the last 50 cells of its way in (all the agent's figures [A],
+             the C-27J's scaled by its slower flight, for the owner to revise). -->
+        <approachSpeedCellsPerSecond>4.6</approachSpeedCellsPerSecond>
+        <approachCells>30</approachCells>
+        <leastApproachCells>14</leastApproachCells>
+        <approachDescentCells>50</approachDescentCells>
         <!-- Ropes and a hoist (Framework 0.155.0): its work height (authored, about the Army's 90 ft rope less a margin), its two fast-rope
              points and its 600 lb hoist [P, the V-22 guide]; the hoist's speeds from the Army manual and Breeze-Eastern's 600 lb hoist. -->
         <workHeightMetres>20</workHeightMetres>

@@ -6,8 +6,8 @@ using Xunit;
 namespace Phobos.Framework.Vehicles.Rules.Tests;
 
 /// <summary>
-/// Flight on wings (docs/development/aeroplane-flight.md, PF1 to PF6 and PF10): the C-27J's figures flown over made-up trips, as the comparison
-/// page's own check flies them. What must never happen: a slide, a jump of her nose, a speed under the one she flies at.
+/// Flight on wings (docs/development/aeroplane-flight.md, PF1 to PF10): the C-27J's figures flown over made-up trips, as the comparison
+/// page's own check flies them. What must never happen: a slide, a jump of her nose, a speed under the one she flies at, a landing out of line.
 /// </summary>
 public class WingFlightRuleTests
 {
@@ -77,6 +77,51 @@ public class WingFlightRuleTests
         public double Final;
         public int WentRound;
 
+        // A whole landing (PF7 to PF9), as the comp flies it: the final fitted to the map, her height and speed coming down along the way in,
+        // and the roll after her wheels touch.
+        public const double ApproachSpeed = 6, Descent = 75, LandRoll = 25;
+        public bool Descends, RollingOut, Stopped;
+        public double TouchAside, TouchOff, TouchClimb, TouchSpeed, EndAside, EndOff, EndSpeed, SpeedHalfWay = -1, Rolled;
+
+        public void LandWhole(FlightPose at)
+        {
+            Land(at, WingFlightRule.FinalCells(at, 45, 20, Box));
+            Descends = true;
+        }
+
+        void Approach(RunPath way, FlightPose to)
+        {
+            (double along, double aside, double wish) = WingFlightRule.Follow(way, Along, At);
+            Along = along;
+            double left = WayEnds - along, wanted = WingFlightRule.Pace(way, along, At.Speed, f);
+            if (left < Descent) wanted = Math.Min(wanted, WingFlightRule.FinalSpeed(left, ApproachSpeed, f.LeastSpeed));
+            Climb = WingFlightRule.HeightToward(Climb, WingFlightRule.ApproachHeight(left, Descent), ClimbSeconds, Dt);
+            if (along >= way.Length && (WingFlightRule.GoesRound(left, aside, FlightPathRule.Turn(At.Heading, to.Heading)) || WingFlightRule.TooHigh(left, Climb, Descent)))
+            {
+                WentRound++;
+                LandWhole(to);
+                return;
+            }
+            At = WingFlightRule.Step(At, wish, wanted, f, Dt);
+            if (along < WayEnds) return;
+            (TouchAside, TouchOff, TouchClimb, TouchSpeed) = (AttackRunRule.OnLine(to, At.X, At.Z).Aside, FlightPathRule.Turn(At.Heading, to.Heading), Climb, At.Speed);
+            (RollingOut, Way) = (true, null);
+        }
+
+        void RollOut(FlightPose to)
+        {
+            FlightPose end = to.Ahead(LandRoll);
+            (double past, double aside) = AttackRunRule.OnLine(end, At.X, At.Z);
+            double left = Math.Max(0, -past);
+            WingFlight before = At;
+            At = WingFlightRule.Rollout(At, WingFlightRule.RolloutHeading(end.Heading, aside), left, LandRoll, Dt);
+            Rolled += Math.Sqrt((At.X - before.X) * (At.X - before.X) + (At.Z - before.Z) * (At.Z - before.Z));
+            Climb = WingFlightRule.HeightToward(Climb, 0, ClimbSeconds, Dt);
+            if (SpeedHalfWay < 0 && left <= LandRoll / 2) SpeedHalfWay = At.Speed;
+            if (left - At.Speed * Dt > 0.05) return;
+            (Stopped, EndAside, EndOff, EndSpeed) = (true, aside, FlightPathRule.Turn(At.Heading, end.Heading), At.Speed);
+        }
+
         public void ToPoint(double x, double z)
         {
             Centre = null;
@@ -88,6 +133,12 @@ public class WingFlightRuleTests
 
         public void Step()
         {
+            if (Stopped) return;
+            if (RollingOut)
+            {
+                RollOut(landing!.Value);
+                return;
+            }
             if (Rolling)
             {
                 // The roll is the comp's own, unchanged: an even push to her flying speed along the strip.
@@ -96,6 +147,11 @@ public class WingFlightRuleTests
                 At = strip.Ahead(rolled) is var p ? new WingFlight(p.X, p.Z, p.Heading, 0, speed) : At;
                 if (rolled < Roll) return;
                 (Rolling, StraightOut, Climb) = (false, true, 0.01);
+                return;
+            }
+            if (Descends && Way is { } wayIn && landing is { } to && Centre == null)
+            {
+                Approach(wayIn, to);
                 return;
             }
             Climb = Math.Min(1, Climb + WingFlightRule.ClimbShare(Climb, ClimbSeconds, Dt));
@@ -389,6 +445,146 @@ public class WingFlightRuleTests
         Assert.True(worst.RateJump <= 17 / 1.2 / 60 + 1e-9);
         // Going round is the exception: from the shortest approach there is, fewer than one trip in five.
         Assert.True(wentRound < 60, $"{wentRound} go-rounds in 300 trips; worst end {worstAside:0.00} aside, {worstOff:0.0} degrees off");
+    }
+
+    // ---- Landing (PF7 to PF9) ----
+
+    [Fact]
+    public void TheFinalIsTheOneWanted_ShorterNearTheMapsEdge_NeverUnderTheLeast()
+    {
+        // A strip pointing north: its final lies south of its start.
+        Assert.Equal(45, WingFlightRule.FinalCells(new FlightPose(120, 120, 0), 45, 20, Box));
+        Assert.Equal(30, WingFlightRule.FinalCells(new FlightPose(120, 38, 0), 45, 20, Box));
+        Assert.Equal(20, WingFlightRule.FinalCells(new FlightPose(120, 15, 0), 45, 20, Box));
+    }
+
+    [Fact]
+    public void HerHeightFallsAlongTheApproach_FlattensOverTheLastCells_AndComesDownNoQuickerThanSixSeconds()
+    {
+        Assert.Equal(1, WingFlightRule.ApproachHeight(90, 75));
+        Assert.Equal(0, WingFlightRule.ApproachHeight(0, 75));
+        double last = 1;
+        for (double left = 80; left >= 0; left -= 0.5)
+        {
+            double height = WingFlightRule.ApproachHeight(left, 75);
+            Assert.True(height <= last + 1e-12, $"her height rises at {left} cells");
+            last = height;
+        }
+        // Over the last cells she is under the straight line down: she flattens out.
+        Assert.True(WingFlightRule.ApproachHeight(6, 75) < 6.0 / 75);
+        // From full height with nothing left she is still a second's sink lower, no more; told to climb, she climbs at her own rate.
+        Assert.Equal(1 - 1 / WingFlightRule.SinkSeconds, WingFlightRule.HeightToward(1, 0, ClimbSeconds, 1), 9);
+        Assert.Equal(0.5 + 1 / ClimbSeconds, WingFlightRule.HeightToward(0.5, 1, ClimbSeconds, 1), 9);
+        Assert.Equal(0.2, WingFlightRule.HeightToward(0.25, 0.2, ClimbSeconds, 1), 9);
+    }
+
+    [Fact]
+    public void OnFinalSheFliesHerApproachSpeed_ALittleSlowerCloseIn_NeverUnderHerLeast()
+    {
+        Assert.Equal(6, WingFlightRule.FinalSpeed(40, 6, 5.4));
+        Assert.Equal(5.4, WingFlightRule.FinalSpeed(10, 6, 5.4), 9);
+        Assert.Equal(5.4, WingFlightRule.FinalSpeed(10, 5.5, 5.4), 9);
+        Assert.Equal(5.4, WingFlightRule.FinalSpeed(40, 5, 5.4), 9);
+    }
+
+    [Fact]
+    public void OutOfLineCloseInSheGoesRound_FurtherOutSheFliesOn_AndSheGivesUpAfterThreeBlockedOrSixInAll()
+    {
+        Assert.False(WingFlightRule.GoesRound(13, 0.7, 3.5));
+        Assert.True(WingFlightRule.GoesRound(13, 0.9, 0));
+        Assert.True(WingFlightRule.GoesRound(13, -0.9, 0));
+        Assert.True(WingFlightRule.GoesRound(13, 0, -4.5));
+        Assert.False(WingFlightRule.GoesRound(15, 3, 20));
+        Assert.False(WingFlightRule.GivesUp(2, 2));
+        Assert.True(WingFlightRule.GivesUp(3, 3));
+        Assert.False(WingFlightRule.GivesUp(5, 0));
+        Assert.True(WingFlightRule.GivesUp(6, 0));
+    }
+
+    [Fact]
+    public void ToldToLandFromTheFinalsStartAtFullHeight_SheGoesRoundOnce_AndIsLowTheSecondTime()
+    {
+        // Twenty cells are too few to come down over: at her quickest she would still be at two fifths of her height over the strip's start.
+        var strip = new FlightPose(125, 125, 0);
+        var pilot = new Pilot(strip.Ahead(-20), Spartan) { Rolling = false, Climb = 1 };
+        pilot.At = new WingFlight(125, 105, 0, 0, 7);
+        // A final of 20 cells, as a map's edge close behind the strip would give her; the way round after it is laid as the comp lays it.
+        pilot.Land(strip, 20);
+        pilot.Descends = true;
+        for (int i = 0; i < 60 * 300 && !pilot.Stopped; i++) pilot.Step();
+        Assert.True(pilot.Stopped);
+        Assert.Equal(1, pilot.WentRound);
+        Assert.True(pilot.TouchClimb <= 0.05, $"still at {pilot.TouchClimb:0.00} of her height over the strip's start");
+        Assert.False(WingFlightRule.TooHigh(13, 13.0 / 75 + 0.1, 75));
+        Assert.True(WingFlightRule.TooHigh(13, 13.0 / 75 + 0.2, 75));
+        Assert.False(WingFlightRule.TooHigh(20, 1, 75));
+    }
+
+    [Fact]
+    public void OnTheStripHerNosePointsBackTowardItsLine_ByAFewDegreesAtMost()
+    {
+        Assert.Equal(90, WingFlightRule.RolloutHeading(90, 0));
+        // Right of the line she points left of it, and the other way; never by more than the most.
+        Assert.Equal(90 - 0.5 * WingFlightRule.RolloutAsideDegreesPerCell, WingFlightRule.RolloutHeading(90, 0.5), 9);
+        Assert.Equal(90 + WingFlightRule.RolloutMostAsideDegrees, WingFlightRule.RolloutHeading(90, -3), 9);
+    }
+
+    [Fact]
+    public void TwoHundredLandings_WheelsDownInLineAtTheStripsStart_LowAndSlow_StoppedOnTheLineAtItsEnd()
+    {
+        Func<double> dice = Dice(13);
+        double worstClimb = 0, worstEndAside = 0, worstEndOff = 0;
+        int wentRound = 0;
+        for (int trip = 0; trip < 200; trip++)
+        {
+            var strip = new FlightPose(40 + dice() * 170, 40 + dice() * 170, Math.Floor(dice() * 4) * 90);
+            var line = new FlightPose(40 + dice() * 170, 40 + dice() * 170, Math.Floor(dice() * 4) * 90);
+            (double px, double pz) = (dice() * 250, dice() * 250);
+            int landAt = (int)((30 + dice() * 60) * 60);
+            var pilot = new Pilot(strip, Spartan);
+            pilot.WhenUp = () => pilot.CircleRound(px, pz);
+            double jump = 0, slide = 0, least = 99, fastestOnStrip = 0;
+            bool told = false;
+            for (int i = 0; i < 60 * 600 && !pilot.Stopped; i++)
+            {
+                if (i >= landAt && !told && !pilot.Rolling && !pilot.StraightOut)
+                {
+                    told = true;
+                    pilot.LandWhole(line);
+                }
+                WingFlight before = pilot.At;
+                bool rollingOut = pilot.RollingOut;
+                pilot.Step();
+                WingFlight after = pilot.At;
+                double dx = after.X - before.X, dz = after.Z - before.Z;
+                if (dx * dx + dz * dz > 1e-8 && !pilot.Rolling) slide = Math.Max(slide, Math.Abs(FlightPathRule.Turn(after.Heading, Math.Atan2(dx, dz) * 180 / Math.PI)));
+                jump = Math.Max(jump, Math.Abs(FlightPathRule.Turn(before.Heading, after.Heading)));
+                if (!pilot.Rolling && !pilot.RollingOut && pilot.Climb > 0.05) least = Math.Min(least, after.Speed);
+                if (rollingOut)
+                {
+                    // On the strip she only ever slows.
+                    Assert.True(after.Speed <= before.Speed + 1e-9, $"trip {trip} speeds up on the strip");
+                    fastestOnStrip = Math.Max(fastestOnStrip, after.Speed);
+                }
+            }
+            Assert.True(pilot.Stopped, $"trip {trip} never stopped on its strip");
+            Assert.True(slide < 0.6, $"trip {trip} slides {slide:0.0} degrees");
+            Assert.True(jump < 0.4, $"trip {trip}: her nose jumps {jump:0.00} degrees in a tick");
+            Assert.True(least >= 5.4 - 1e-9, $"trip {trip} flies at {least:0.00}");
+            // Wheels down: inside the limits she goes round for, at no more than her approach speed and a little, and low.
+            Assert.True(Math.Abs(pilot.TouchAside) <= 0.8 && Math.Abs(pilot.TouchOff) <= 4, $"trip {trip} touches {pilot.TouchAside:0.00} aside, {pilot.TouchOff:0.0} degrees off");
+            Assert.InRange(pilot.TouchSpeed, 5.4 - 1e-9, Pilot.ApproachSpeed + 0.3);
+            Assert.True(pilot.TouchClimb <= 0.05, $"trip {trip} is still at {pilot.TouchClimb:0.00} of her height over the strip's start");
+            // The roll: its whole length and no more, lighter braking first, stopped on the line.
+            Assert.InRange(pilot.Rolled, Pilot.LandRoll - 1.0, Pilot.LandRoll + 0.2);
+            Assert.True(pilot.SpeedHalfWay > pilot.TouchSpeed * Math.Sqrt(0.5) + 0.2, $"trip {trip} brakes as hard early as late: {pilot.SpeedHalfWay:0.00} half way from {pilot.TouchSpeed:0.00}");
+            Assert.True(pilot.EndSpeed <= 1.0, $"trip {trip} reaches the strip's end at {pilot.EndSpeed:0.00}");
+            Assert.True(Math.Abs(pilot.EndAside) <= 0.3 && Math.Abs(pilot.EndOff) <= 2, $"trip {trip} stops {pilot.EndAside:0.00} aside, {pilot.EndOff:0.0} degrees off");
+            Assert.True(pilot.WentRound <= 2, $"trip {trip} goes round {pilot.WentRound} times");
+            wentRound += pilot.WentRound;
+            (worstClimb, worstEndAside, worstEndOff) = (Math.Max(worstClimb, pilot.TouchClimb), Math.Max(worstEndAside, Math.Abs(pilot.EndAside)), Math.Max(worstEndOff, Math.Abs(pilot.EndOff)));
+        }
+        Assert.True(wentRound < 40, $"{wentRound} go-rounds in 200 landings; worst height at the strip {worstClimb:0.00}, worst stop {worstEndAside:0.00} aside, {worstEndOff:0.0} degrees off");
     }
 
     [Fact]

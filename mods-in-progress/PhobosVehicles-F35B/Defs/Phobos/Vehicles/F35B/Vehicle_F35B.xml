@@ -675,6 +675,13 @@
           <li>75</li>
         </orbitRadiiCells>
         <turnEaseSeconds>0.8</turnEaseSeconds>
+        <!-- Landing along a strip (D'thorga Framework 0.968.0; PF7): a straight approach of 60 cells before it, 28 where the map's edge is
+             close, flown at 9 cells a second, her height coming down over the last 100 cells of her way in (all the agent's figures [A],
+             the C-27J's scaled by her faster flight, for the owner to revise). -->
+        <approachSpeedCellsPerSecond>9</approachSpeedCellsPerSecond>
+        <approachCells>60</approachCells>
+        <leastApproachCells>28</leastApproachCells>
+        <approachDescentCells>100</approachDescentCells>
         <!-- The real jet can dump fuel [C]; no rate was read, so a full tank in 100 seconds, as the Osprey's [A]. -->
         <fuelDumpPerSecond>18</fuelDumpPerSecond>
         <!-- Where her exhaust falls standing on her thrust: the nozzle's under the tail, the fan's cool air behind the cockpit [P: the layout; A: the

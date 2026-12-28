@@ -1,8 +1,8 @@
 # Aeroplanes that fly like aeroplanes (29 Dec 2026)
 
-**Status (29 Dec 2026):** slice `pf-s1` is built (D'thorga Framework 0.967.0, D'thorga Vehicles 0.188.0): flight where the nose points, eased
-turns, a least speed, ways onto circles, circle sizes of an aircraft's own and the straight climb after take-off. Slices `pf-s2` (the landing's
-approach) and `pf-s3` (leaning and growing) are not built yet. The owner answered its three cards the same day and gave the go for all three.
+**Status (29 Dec 2026):** slices `pf-s1` and `pf-s2` are built: flight where the nose points, eased turns, a least speed, ways onto circles,
+circle sizes of an aircraft's own and the straight climb after take-off (D'thorga Framework 0.967.0, D'thorga Vehicles 0.188.0); the landing's
+approach, going round, the roll after it and the way in drawn by Land here (0.968.0, 0.189.0). Slice `pf-s3` (leaning and growing) is not built yet. The owner answered its three cards the same day and gave the go for all three.
 
 **How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[S]** another
 named source, in our own words; **[code]** read in our own code. **Not seen**: the agent watched none of this in the running game.
@@ -121,6 +121,30 @@ none of it in the running game.
   properties; left out, it keeps the shared circle shares and eases over one second.
 - **Saves** [code]: the way and the turn rate are saved; a save made in flight before this version has none, so the way is laid again from
   where she is, and a circle tighter than she can fly is widened.
+
+**Slice `pf-s2`, PF7 to PF9 and PF12** (D'thorga Framework 0.968.0, D'thorga Vehicles 0.189.0; test row 3342). Not seen: the agent watched
+none of it in the running game.
+
+- **The rules** are in `WingFlightRule` too, with seven more rule tests: 200 made-up landings, each with her wheels down inside 0.8 cell and
+  4 degrees of the strip's line, under a twentieth of her height, at her approach speed or under; each rolled the strip's length and stopped
+  inside 0.3 cell and 2 degrees of its line; 0 to 2 go-rounds a landing.
+- **The way in** [code]: the approach is one way, onto the strip's line where the final begins, and then straight down the final. Her height
+  falls over the last 75 cells of that whole way, so on a final of 20 cells she is already coming down in her last turn.
+- **What differs from the page** [A]:
+  - **Too high is a reason to go round too.** A landing ordered from close to the final's start leaves too little way to come down over.
+    Still more than 15 per cent of her height above where she should be inside 14 cells, she goes round, and comes back low.
+  - **Six go-rounds in all end a landing**, as three for a blocked strip do, so a strip she can never line up with does not hold her for ever.
+  - **On the strip her nose points a little toward its line** (6 degrees a cell aside, 5 at the most), so she stops on it and is not moved
+    sideways as she is put down.
+  - **A blocked strip is looked at inside 14 cells**, every half second, and once more as her wheels would touch.
+- **Land here** [A]: for an aircraft that would land along a strip, the button opens the passes' placer with a landing (`PlacedLanding`). A
+  strip faces one of four ways, so the rotate keys turn it a quarter and a drag is taken to the nearest. Before a way is chosen it faces the
+  way that is clear and soonest flown. One that can hover keeps Vehicle Framework's own landing picker.
+- **The Osprey** [A]: an approach of 30 cells (14 at the least) at 4.6 cells a second, down over 50. **The F-35B** [A]: 60 cells (28 at the
+  least) at 9 cells a second, down over 100. Both are the C-27J's, scaled by their speed.
+- **For the next aeroplane** [A]: `approachSpeedCellsPerSecond`, `approachCells`, `leastApproachCells` and `approachDescentCells`.
+- **Saves** [code]: an aircraft saved on its way to a strip before this version has no final, so its approach is laid again. One saved in its
+  landing roll, which then came down over the strip's first two-fifths, loses what height it has at its quickest and stops at the strip's end.
 
 ## Sources
 

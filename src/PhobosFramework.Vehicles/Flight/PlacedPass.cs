@@ -46,6 +46,8 @@ public abstract class PlacedPass
     public virtual bool Stretches => false;
     /// <summary>The player's own choices that change it, so that it is laid again when one does.</summary>
     public virtual int Choices => 0;
+    /// <summary>How far a rotate key turns it, degrees: a pass's 15, or a strip's quarter turn.</summary>
+    public virtual double HeadingStep => AttackRunRule.HeadingStep;
 
     /// <summary>The direction she can join it soonest from where she is.</summary>
     public abstract double SoonestHeading(IntVec3 cell, RunAims aims);
@@ -317,6 +319,102 @@ public sealed class PlacedDropPass : PlacedPass
                 Mathf.CeilToInt((float)now.SecondsToLast).Named("TOTAL"), Mathf.RoundToInt((float)now.RunOn).Named("RUNON")).Resolve());
         }
         text.Append(Keys("PhobosAirdrop_PlacerKeys"));
+        return text.ToString();
+    }
+}
+
+/// <summary>
+/// A landing on a strip laid out (Framework 0.968.0; docs/development/aeroplane-flight.md, PF12): the strip's start and line, the straight
+/// final before it, the way onto the final from where she is, and the strip's cells. Holds nothing saved.
+/// </summary>
+public sealed class LandingLayout : PassLayout
+{
+    public IntVec3 Cell;
+    public Rot4 Rot;
+    public double FinalCells;
+    public int RollCells;
+    public readonly List<IntVec3> Strip = new();
+    /// <summary>The first cell of the strip that will not do, where one will not.</summary>
+    public IntVec3 BlockedAt = IntVec3.Invalid;
+
+    public double SecondsToStrip => Speed <= 0 ? 0 : (Path.Length + FinalCells) / Speed;
+}
+
+/// <summary>
+/// A landing along a strip, as the placer lays it (PF12): for an aircraft that cannot hover, <b>Land here</b> shows the strip and the whole
+/// way in to it, green where it may land and red where it may not. A strip faces one of four ways, so the rotate keys turn it a quarter.
+/// </summary>
+public sealed class PlacedLanding : PlacedPass
+{
+    public PlacedLanding(CompPhobosFlight flight) : base(flight)
+    {
+    }
+
+    public override bool Ready => Flight.LandRefusal() == null;
+    public override double HeadingStep => 90;
+
+    static Rot4 Facing(double heading) => Rot4.FromAngleFlat((float)heading);
+
+    /// <summary>The way a strip here should face: of the four, one that is clear before one that is not, and then the shortest way in.</summary>
+    public override double SoonestHeading(IntVec3 cell, RunAims aims)
+    {
+        VehiclePawn v = Flight.Vehicle;
+        int roll = Flight.Props.LandingRollCells;
+        double best = Flight.Pose.Heading, least = double.PositiveInfinity;
+        for (int i = 0; i < 4; i++)
+        {
+            var rot = new Rot4(i);
+            bool clear = FlightRules.StripRefusal(v, cell, rot, roll, Flight.Props.needsBuiltFloor, out _) == null;
+            RunPath way = Flight.ApproachTo(cell, rot, out _, out double final);
+            double cost = way.Length + final + (clear ? 0 : 1e6);
+            if (cost >= least) continue;
+            (best, least) = (rot.AsAngle, cost);
+        }
+        return best;
+    }
+
+    public override PassLayout? Lay(IntVec3 cell, double heading, RunAims aims)
+    {
+        VehiclePawn v = Flight.Vehicle;
+        Map map = v.Map;
+        if (!cell.InBounds(map)) return null;
+        Rot4 rot = Facing(heading);
+        var layout = new LandingLayout { Cell = cell, Rot = rot, RollCells = Flight.Props.LandingRollCells, Speed = Flight.ApproachSpeedNow };
+        layout.Path = Flight.ApproachTo(cell, rot, out layout.Line, out layout.FinalCells);
+        foreach (IntVec3 c in FlightRules.StripCells(v, cell, rot, layout.RollCells))
+        {
+            if (c.InBounds(map)) layout.Strip.Add(c);
+        }
+        layout.Refusal = Flight.LandRefusal(cell, rot);
+        if (layout.Refusal != null) FlightRules.StripRefusal(v, cell, rot, layout.RollCells, Flight.Props.needsBuiltFloor, out layout.BlockedAt);
+        return layout;
+    }
+
+    public override void Draw(PassLayout layout, Map map) => AttackRunDrawing.Draw((LandingLayout)layout, map);
+
+    public override void Word(PassLayout layout) => AttackRunDrawing.Word((LandingLayout)layout);
+
+    public override bool Order(PassLayout layout, RunAims aims, VehiclePawn? ahead)
+    {
+        var now = (LandingLayout)layout;
+        if (Flight.LandRefusal(now.Cell, now.Rot) != null) return false;
+        Flight.Land(now.Cell, now.Rot);
+        return true;
+    }
+
+    public override string Label(PassLayout layout, RunAims aims, int aircraft)
+    {
+        var now = (LandingLayout)layout;
+        var text = new StringBuilder();
+        text.AppendLine("PhobosFlight_PlacerLandTitle".Translate(Flight.Vehicle.LabelShort.Named("VEHICLE")).Resolve());
+        if (now.Refusal != null) text.AppendLine(now.Refusal);
+        else
+        {
+            text.AppendLine("PhobosFlight_PlacerLandWay".Translate(Mathf.RoundToInt((float)now.FinalCells).Named("FINAL"), now.RollCells.Named("ROLL"),
+                Mathf.CeilToInt((float)now.SecondsToStrip).Named("SECONDS")).Resolve());
+            if (!now.Path.Inside(Flight.RunBounds())) text.AppendLine("PhobosFlight_PlacerLandEdge".Translate().Resolve());
+        }
+        text.Append(Keys("PhobosFlight_PlacerLandKeys"));
         return text.ToString();
     }
 }

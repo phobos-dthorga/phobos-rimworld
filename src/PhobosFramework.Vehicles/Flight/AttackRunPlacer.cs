@@ -239,6 +239,44 @@ public static class AttackRunDrawing
         }
     }
 
+    /// <summary>
+    /// Draws a landing along a strip laid out (Framework 0.968.0; PF12): the way onto the final, a bar where the final begins, the final with
+    /// marks moving her way, a bar across the strip's start where her wheels touch, and the strip's outline with a cross on the first cell that
+    /// will not do. Green where she may land there, red where she may not.
+    /// </summary>
+    public static void Draw(LandingLayout layout, Map map)
+    {
+        bool refused = layout.Refusal != null;
+        SimpleColor way = refused ? SimpleColor.Red : SimpleColor.Green;
+        RunPath path = layout.Path;
+        FlightPose before = path.At(0);
+        for (double s = 1.5; s < path.Length; s += 1.5)
+        {
+            FlightPose next = path.At(s);
+            Line(before, next, way, 0.1f);
+            before = next;
+        }
+        FlightPose joined = path.At(path.Length);
+        Line(before, joined, way, 0.1f);
+        Line(Across(joined).Ahead(-1), Across(joined).Ahead(1), way);
+        Line(joined, layout.Line, way, 0.1f);
+        for (double s = Time.realtimeSinceStartup * 4 % 4; s < layout.FinalCells; s += 4)
+        {
+            FlightPose mark = joined.Ahead(s);
+            Line(mark.Ahead(-0.6), mark.Ahead(0.6), way, 0.35f);
+        }
+        Line(Across(layout.Line).Ahead(-2), Across(layout.Line).Ahead(2), way, 0.25f);
+        if (layout.Strip.Count > 0) GenDraw.DrawFieldEdges(layout.Strip, refused ? Color.red : Color.green);
+        if (layout.BlockedAt.IsValid && layout.BlockedAt.InBounds(map)) Cross(layout.BlockedAt, both: true, SimpleColor.Red);
+    }
+
+    /// <summary>The word of a landing on the map: where her wheels touch, written beside the bar across the strip's start.</summary>
+    public static void Word(LandingLayout layout)
+    {
+        FlightPose touch = Across(layout.Line).Ahead(3.5);
+        GenMapUI.DrawText(new Vector2((float)touch.X, (float)touch.Z), "PhobosFlight_PlacerLandTouch".Translate().Resolve(), layout.Refusal != null ? Refused : Color.green);
+    }
+
     static void Cross(IntVec3 cell, bool both, SimpleColor colour)
     {
         float y = Y;
@@ -355,7 +393,7 @@ public static class Patch_ThreatDisabled_BeyondEdge
 /// <summary>
 /// Laying a pass on the map (AR2, AR4, AR7, AR8, AR42), by mouse or by keys: press where it starts, or press and drag to point it; arrows
 /// move it a cell, the rotate keys turn it 15 degrees, Enter orders it, Escape leaves; Shift and a press on a target lays a run on the
-/// target. What is laid, an attack run or a drop pass, is a <see cref="PlacedPass"/>. With several aircraft an attack run is one run for all
+/// target. What is laid, an attack run, a drop pass or a landing along a strip (which turns by quarters), is a <see cref="PlacedPass"/>. With several aircraft an attack run is one run for all
 /// of them, flown in turn. Presentation only. Vehicle Framework makes one of each of its targeters at start-up, this one among them.
 /// </summary>
 public class PassTargeter : BaseTargeter
@@ -502,8 +540,8 @@ public class PassTargeter : BaseTargeter
             StopTargeting();
             e.Use();
         }
-        else if (KeyBindingDefOf.Designator_RotateRight.KeyDownEvent) Turn(AttackRunRule.HeadingStep);
-        else if (KeyBindingDefOf.Designator_RotateLeft.KeyDownEvent) Turn(-AttackRunRule.HeadingStep);
+        else if (KeyBindingDefOf.Designator_RotateRight.KeyDownEvent) Turn(pass.HeadingStep);
+        else if (KeyBindingDefOf.Designator_RotateLeft.KeyDownEvent) Turn(-pass.HeadingStep);
         else if (e.type == EventType.KeyDown)
         {
             switch (e.keyCode)
@@ -526,7 +564,8 @@ public class PassTargeter : BaseTargeter
     void Turn(double degrees)
     {
         Current();
-        heading = FlightPathRule.Normalise(Math.Round(heading / AttackRunRule.HeadingStep) * AttackRunRule.HeadingStep + degrees);
+        double step = Math.Abs(degrees);
+        heading = FlightPathRule.Normalise(Math.Round(heading / step) * step + degrees);
         headingChosen = true;
         SoundDefOf.DragSlider.PlayOneShotOnCamera();
         Event.current.Use();
