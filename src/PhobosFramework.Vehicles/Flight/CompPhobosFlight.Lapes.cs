@@ -95,6 +95,12 @@ public partial class CompPhobosFlight
     {
         (float sx, float cz) = LineDirection(run);
         float back = LapesApproachCells();
+        if (KeepsFlying)
+        {
+            // Framework 0.967.0: on its wings it turns onto the line there, pointing along it.
+            (run.aimX, run.aimZ) = AimOntoLine(new FlightPose(run.lineX, run.lineZ, run.lineHeading).Ahead(-back));
+            return;
+        }
         AimLapes(run, run.lineX - sx * back, run.lineZ - cz * back);
     }
 
@@ -132,7 +138,9 @@ public partial class CompPhobosFlight
             if (dx * dx + dz * dz > 4f) return;
             run.linedUp = true;
             float on = LapesStripCells(LapesLoad()) + PassRunOn();
-            AimLapes(run, run.lineX + sx * on, run.lineZ + cz * on);
+            // Framework 0.967.0: on its wings it holds the line itself, not a course for its far end.
+            if (KeepsFlying) (run.aimX, run.aimZ) = AimAlongLine(new FlightPose(run.lineX, run.lineZ, run.lineHeading).Ahead(-LapesApproachCells()), LapesApproachCells() + on);
+            else AimLapes(run, run.lineX + sx * on, run.lineZ + cz * on);
             return;
         }
         // Down to a few feet over the line: against the climb its flight adds while it moves, and down at its descent rate.

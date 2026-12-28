@@ -392,7 +392,8 @@ public static class FlightGizmos
         var flyTo = new Command_Action
         {
             defaultLabel = "PhobosFlight_FlyTo".Translate(),
-            defaultDesc = (flight.WingBorne ? "PhobosFlight_FlyToDescWings" : "PhobosFlight_FlyToDesc").Translate(who),
+            defaultDesc = (!flight.Props.canHover ? "PhobosFlight_FlyToDescAeroplane".Translate(who)
+                : flight.WingBorne ? "PhobosFlight_FlyToDescWings".Translate(who) : "PhobosFlight_FlyToDesc".Translate(who)),
             icon = Icon("FlyTo"),
             action = () => Find.Targeter.BeginTargeting(CellsOnly, target => flight.FlyTo(target.Cell)),
         };
@@ -644,6 +645,7 @@ public static class FlightText
             FlightState.LiftingOff => "PhobosFlight_StateLiftingOff".Translate().Resolve(),
             FlightState.TakeoffRoll => "PhobosFlight_StateTakeoffRoll".Translate().Resolve(),
             FlightState.RollingLanding => "PhobosFlight_StateRollingLanding".Translate().Resolve(),
+            FlightState.Moving or FlightState.Orbit when flight.ClimbingOut => "PhobosFlight_StateClimbingOut".Translate().Resolve(),
             FlightState.Moving => "PhobosFlight_StateMoving".Translate().Resolve(),
             FlightState.Orbit => "PhobosFlight_StateOrbit".Translate().Resolve(),
             FlightState.LineWork when flight.Lines == LineJob.RopeDown => "PhobosFlight_StateRoping".Translate().Resolve(),

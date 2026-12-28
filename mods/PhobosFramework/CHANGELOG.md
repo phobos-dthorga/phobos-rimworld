@@ -4,6 +4,28 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.967.0] - 2026-12-29 - Draft
+
+The owner's report of 29 Dec 2026 that the C-27J "flies in an extremely unrealistic manner", and their three answers of the same day (docs/development/aeroplane-flight.md): slice pf-s1, rows PF1 to PF6
+and PF10. The landing's approach and the lean in turns follow in later versions. The rules are our own, flown over 300 made-up trips in the rule tests. The figures and texts are agent-authored.
+D'thorga Vehicles 0.188.0 gives the C-27J and the Osprey their figures. No setting is added, removed or given a new default.
+
+### Changed
+
+- **An aircraft that cannot hover flies where its nose points.** Before, it moved straight at its target while its nose turned round after it, so it slid sideways or backwards. Now it turns at a limited rate that begins and ends gently, and never flies slower than it left the strip at. This holds for an aeroplane always, for a tiltrotor too heavy to hover, and for raiders' aeroplanes. Helicopters fly as before.
+- **Fly to and Circle here take it on one smooth path onto a circle round the spot.** Before, it flew onto the exact spot and then out again.
+- **After a take-off roll it climbs straight ahead** to about a third of its height before its first turn, sooner where the map's edge is close ahead. Its text says it is climbing straight out.
+- **It needs more room.** Its turn onto an attack run, a bomb run, an airdrop, a low extraction and a water drop is wider. Near the map's edge it may fly outside for some seconds, as on an attack run.
+- **A water drop on wings** wets the line the aircraft really flies through the point after its turn.
+
+### For modders
+
+- CompProperties_PhobosFlight gains orbitRadiiCells (three circle sizes of an aircraft's own), wingTurnDegreesPerSecond (its turn while it cannot hover), turnEaseSeconds and straightClimbShare. Left out, an aircraft keeps its circles and turns as before, easing over one second on its wings.
+
+### Save compatibility
+
+- Safe to update mid-game. An aircraft saved in the air flies on: its way is laid again from where it is, and a circle tighter than it can now fly is widened.
+
 ## [0.966.0] - 2026-12-29 - Draft
 
 The owner's report of 29 Dec 2026 that the C-27J's 30 mm side gun does not fire. Two causes. Proven from a save: the gun's automatic aim was off, and Vehicle Framework then never looks for a target. Found

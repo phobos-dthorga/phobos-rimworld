@@ -1,8 +1,8 @@
 # Aeroplanes that fly like aeroplanes (29 Dec 2026)
 
-**Status (29 Dec 2026):** the owner answered its three cards the same day and gave the go for all three slices (`config/designs/pf.json`): build
-it as the page shows, for every aircraft of ours while it cannot hover, leaning into turns and growing with height. Each slice's build is noted
-under "What is built".
+**Status (29 Dec 2026):** slice `pf-s1` is built (D'thorga Framework 0.967.0, D'thorga Vehicles 0.188.0): flight where the nose points, eased
+turns, a least speed, ways onto circles, circle sizes of an aircraft's own and the straight climb after take-off. Slices `pf-s2` (the landing's
+approach) and `pf-s3` (leaning and growing) are not built yet. The owner answered its three cards the same day and gave the go for all three.
 
 **How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[S]** another
 named source, in our own words; **[code]** read in our own code. **Not seen**: the agent watched none of this in the running game.
@@ -101,7 +101,26 @@ All three [O], 29 Dec 2026, on the Decisions page. The session that builds the s
 
 ## What is built
 
-Nothing yet: the slices are built in turn, `pf-s1`, `pf-s2`, then `pf-s3`.
+**Slice `pf-s1`, PF1 to PF6 and PF10** (D'thorga Framework 0.967.0, D'thorga Vehicles 0.188.0; test row 3341). Not seen: the agent watched
+none of it in the running game.
+
+- **The rules** are `WingFlightRule` (the vehicle part's `Rules/`), a port of the page's own, with 22 rule tests: 300 made-up trips with no
+  slide, no jump of her nose, never under 5.4 cells a second, each ending on its line.
+- **Who flies so** [code]: any aircraft in the states Moving or Orbit whose `KeepsFlying` is true. That is the owner's "while it cannot hover"
+  with no switch in a Def: the C-27J always, the Osprey when too heavy, the F-35B on her wings, raiders' aeroplanes.
+- **What differs from the page** [A]:
+  - A way onto a circle ends in a turn the way the circle goes. With the last turn the other way she flew outside the map in one trip of sixty.
+  - A landing in this slice joins the strip's line 20 cells before it and is still set straight at the strip's start; `pf-s2` replaces that.
+  - A point she is sent to and cannot stop at (a pass's far end, a strip found blocked) becomes a circle beside her course, not round the point.
+  - A raiders' aeroplane over the edge it leaves by is gone at once. Before, it came back to that point from a circle, a whole turn more on wings.
+- **Passes on wings** [A]: a low extraction turns onto its line by a laid way and then holds the line; a water drop's line is the way she comes
+  through the point after her turn; attack runs and laid drop passes are followed with the eased turn, at the radius her new turn rate gives.
+- **The Osprey** [A]: a turn of 28 degrees a second on its wings, eased over a second; its 12-cell circle stays. **The F-35B** [A]: circles of
+  34, 50 and 75 cells, eased over 0.8 seconds; her 30 cells were tighter than a laid way allows at 20 degrees a second.
+- **For the next aeroplane** [A]: `orbitRadiiCells`, `wingTurnDegreesPerSecond`, `turnEaseSeconds` and `straightClimbShare` in its flight
+  properties; left out, it keeps the shared circle shares and eases over one second.
+- **Saves** [code]: the way and the turn rate are saved; a save made in flight before this version has none, so the way is laid again from
+  where she is, and a circle tighter than she can fly is widened.
 
 ## Sources
 

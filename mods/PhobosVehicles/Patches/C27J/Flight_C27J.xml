@@ -9,15 +9,19 @@
 
   <!-- The flight comp. Speeds over a map, turn, climb and descent are authored at the map's compressed scale, in proportion to its speed between
        places (22) as the Osprey's are to its 17.5: 9 cells a second against the Osprey's 7. Slower to speed up and to turn than the Osprey [A].
-       Its flight height over a map is the Osprey's 60 m [A], a low transit height for a map, so its shadow sits as the Osprey's does. -->
+       Its flight height over a map is the Osprey's 60 m [A], a low transit height for a map, so its shadow sits as the Osprey's does.
+       From D'thorga Framework 0.967.0 (docs/development/aeroplane-flight.md, PF2, PF3, PF6) she flies only where her nose points: a turn of up
+       to 17 degrees a second that eases in and out over 1.2 seconds, speed changing by 0.8 cells a second each second, and 12 seconds to her
+       height, the first third of it straight ahead after a roll (all [A], from the comparison page the owner chose "Build it as shown" on). -->
   <Operation Class="PatchOperationAdd">
     <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_C27J"]/comps</xpath>
     <value>
       <li Class="Phobos.VehicleSystems.CompProperties_PhobosFlight">
         <speedCellsPerSecond>9</speedCellsPerSecond>
-        <accelerationCellsPerSecond>1.2</accelerationCellsPerSecond>
-        <turnDegreesPerSecond>24</turnDegreesPerSecond>
-        <climbSeconds>10</climbSeconds>
+        <accelerationCellsPerSecond>0.8</accelerationCellsPerSecond>
+        <turnDegreesPerSecond>17</turnDegreesPerSecond>
+        <turnEaseSeconds>1.2</turnEaseSeconds>
+        <climbSeconds>12</climbSeconds>
         <descentSeconds>12</descentSeconds>
         <fallSeconds>4</fallSeconds>
         <flightHeightMetres>60</flightHeightMetres>
@@ -30,10 +34,15 @@
         <fullRollCells>35</fullRollCells>
         <landingRollCells>25</landingRollCells>
         <needsBuiltFloor>false</needsBuiltFloor>
-        <!-- Circling: 7 cells a second and a tightest circle of 18 cells (both authored, at the map's compressed scale; wider than the
-             Osprey's 12, as an aeroplane's turn is), against the 16.7 its 24 degrees a second would allow at that speed. -->
+        <!-- Circling: 7 cells a second, in her own three sizes of 28, 36 and 45 cells from the centre (PF5 [A]): the tightest is what 17 degrees
+             a second allows at that speed (23.6 cells) and the margin her ways are laid with; the widest stays inside her side gun's 45 cells. -->
         <orbitSpeedCellsPerSecond>7</orbitSpeedCellsPerSecond>
-        <orbitRadiusCells>18</orbitRadiusCells>
+        <orbitRadiusCells>28</orbitRadiusCells>
+        <orbitRadiiCells>
+          <li>28</li>
+          <li>36</li>
+          <li>45</li>
+        </orbitRadiiCells>
         <!-- Its propellers (Vehicle_C27J.xml's two overlays): 27 degrees a tick at full speed (authored: a six-blade propeller turned more than
              30 degrees a tick looks to turn backwards on screen; the real 1,020 rpm or so would be 102). Spun up over 15 seconds as the
              engines start and run down over 20 (authored). -->

@@ -292,11 +292,14 @@ public partial class CompPhobosFlight
     public string? OwnFuelPhase => Afterburning && Profile?.Phase(PhaseReader_OwnFlight.Afterburner) != null ? PhaseReader_OwnFlight.Afterburner
         : state == FlightState.Moving ? RunFuelPhase : null;
 
-    /// <summary>One tick's climb, a share of its flight height: quicker by as much as the afterburner adds to its thrust.</summary>
+    /// <summary>One tick's climb, a share of its flight height: quicker by as much as the afterburner adds to its thrust. On its wings it
+    /// leaves the ground gently, at its whole rate from a ninth of its height (Framework 0.967.0, PF6).</summary>
     float ClimbStep(float dt)
     {
         double share = Afterburning ? Train!.AfterburnerRollShare : 1;
-        return dt / Props.climbSeconds * (share is > 0 and < 1 ? (float)(1 / share) : 1f);
+        float quicker = share is > 0 and < 1 ? (float)(1 / share) : 1f;
+        if (OnWingsNow) return (float)WingFlightRule.ClimbShare(climb, Props.climbSeconds, dt) * quicker;
+        return dt / Props.climbSeconds * quicker;
     }
 
     // ---- A dash between tiles ----

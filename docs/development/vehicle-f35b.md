@@ -109,7 +109,7 @@ leaves heavy along a strip and comes back light, straight down.**
 | Picture | about 13 by 18 cells, at the Osprey's 1.175 cells a metre | [A], by the owner's scale for the C-27J |
 | Speed between places | 900 km/h, written as `cruiseKmh` in the fleet's `AircraftCruise.xml` (12 points of flight speed at 75 km/h a point). **Corrected 23 Dec 2026**: this said 33 at 27 km/h a point, a scale the Framework has since corrected, which would have flown her at about 2,500 km/h | [A]; the scale [code: `WorldFlightSpeedRule`] |
 | Speed over a map | 14 cells a second (the C-27J: 9); 10 when circling | [O: real proportion]; the figures [A] |
-| Turn, tightest circle | 20 degrees a second; 30 cells | [A] |
+| Turn, circles | 20 degrees a second, easing in and out over 0.8 seconds; circles of 34, 50 and 75 cells ([aeroplane flight](aeroplane-flight.md), 29 Dec 2026: 30 was tighter than she can fly a laid way) | [A] |
 | Flight height over a map | 60 m in transit, as the fleet's; a run's own height is the run's | [A] |
 | Crew | One pilot, needed | [A], as the real one |
 | Cargo | 150 kg, the pilot's kit; weapons are stores, not cargo | [A] |

@@ -51,7 +51,7 @@ height where passengers need oxygen.
 - **Switching its engines off in the air lands it** on the nearest clear spot within about 15 cells, or says why it cannot.
 
 **Too heavy to hover, it rolls.** Hot, high or loaded, select it and the strip it needs is outlined ahead, **green
-when clear, red when blocked**: 5 to 20 cells, longer the heavier it is. While it cannot hover it **circles** wherever it would stop,
+when clear, red when blocked**: 5 to 20 cells, longer the heavier it is. While it cannot hover it flies as an aeroplane does, **circling** wherever it would stop,
 and **Land here** rolls on 20 cells. **Dump fuel** lightens it in flight. Heavier still, the button says how much to unload. **Right-click Take off to
 choose how it goes**, each with its strip and fuel.
 
@@ -90,9 +90,8 @@ straight, firing down it.
 - **A walk-in cabin** (setting **Walk-in cabins**, on): right-click the Osprey with colonists selected and choose **Go into the
   cabin**, or right-click a downed colonist to **carry them in**; a downed enemy is **captured** into it, onto a litter for
   prisoners. **Seats and cabin hold the same 24 people**, and nobody leaves in the air. **Close cabin** holds everyone and everything
-  in it, at no cost to the game, until **Open cabin** or someone going in puts it back; food in it ages by the hours closed
-  ([walk-in cabins](camping.md#walk-in-cabins)). With the **litter kit**, 6 seats and 8 litters, where doctors aboard tend the wounded in flight; with a ferry tank, 8
-  seats.
+  in it until **Open cabin** ([walk-in cabins](camping.md#walk-in-cabins)). With the **litter kit**, 6 seats and 8 litters, where
+  doctors aboard tend the wounded in flight; with a ferry tank, 8 seats.
 - **Fast-rope bar**: hovering steadily, **Rope down** puts everyone in a passenger's or crew chief's seat down two ropes onto the
   ground behind the ramp. **Stop** sends nobody more.
 - **Rescue hoist**: **Hoist** lifts someone of yours within 3 cells of the ground behind the ramp, or lowers someone, one at a time,
@@ -134,8 +133,10 @@ a full tank. **One you shoot down is gone from that town** for about fifteen day
 Leonardo's twin-turboprop transport. Research **turboprop transport** (after tiltrotor aircraft) and build it at the motor pool from
 aircraft parts.
 
-- **It never hovers.** It takes off and lands along a strip, circles where a helicopter would hold, and cannot sling a load, work
-  ropes or a hoist. Its drops are passes.
+- **It never hovers, and flies as an aeroplane does**: only where its nose points, in wide turns. It takes off and lands along a
+  strip, and cannot sling a load, work ropes or a hoist; its drops are passes.
+- **Fly to** and **Circle here** put it on a circle round the spot, 28, 36 or 45 cells out; after take-off it climbs straight
+  ahead first. **Give it room**: near the map's edge it may fly outside for some seconds.
 - **Crew:** two pilots, a loadmaster at the ramp, 40 seats in the hold.
 - **Its take-off roll grows with its weight**: about 12 cells light, up to 35 at its full 32,500 kg. Selected, its strip is
   outlined, green when clear. **Rough ground will do.** Landing, it rolls on about 25 cells.
@@ -144,9 +145,8 @@ aircraft parts.
 - **Its hold takes one vehicle** up to 2 by 5 cells and 8,600 kg, up the ramp.
 - **It drops by parachute**: people from two doors, bundles two a second, and up to two vehicles on platforms of up to 6,000 kg
   ([dropping by parachute](air-drops-and-rescue.md#dropping-by-parachute)).
-- **Low extraction (LAPES)**: press **Low extraction**, pick where the load should touch down and the way it slides, on a clear
-  level strip. It comes down to a few feet and pulls one empty vehicle of up to 5,000 kg out on its platform, which stops
-  where you put it. It needs a heavy-drop rig in its cargo. **The load lands hard more often than by parachute, and
+- **Low extraction (LAPES)**: press **Low extraction** and pick where the load touches down and which way it slides, on a clear
+  level strip. A few feet up, it pulls one empty vehicle of up to 5,000 kg out on its platform. It needs a heavy-drop rig in its cargo. **The load lands hard more often than by parachute, and
   sometimes the aircraft strikes the ground.** Setting: D'thorga Framework, Airdrops.
 - **Defensive aids**, its upgrade: an infrared jammer and chaff and flare dispensers, cued by its missile warning receiver. Haulers
   fill the dispensers' 60 cartridges.

@@ -79,7 +79,7 @@ explained in a comment beside it there. The main ones:
 | Mass stat, flight speed | 2,200; 22 | The Osprey's 1,950 and 17.5, scaled by empty weight and by 602 km/h **[I]** |
 | Cargo | 11,300 kg, the real maximum payload **[P1]**; the hold 8,600 kg (owner's card) | Take-off is judged on the whole weight: with full fuel it lifts about 5,800 kg, so a full hold needs less fuel, as the real one (owner's card, 26 Nov 2026: "Keep the real trade"). Drag the fuel bar's target down, or have a colonist take fuel out (Vehicle Framework's own) |
 | Fuel | 2,830 units, 12,168 L of the real 9,734 kg **[P1]** | About 2.5 times the Osprey's endurance **[I]** |
-| Flight | 9 cells a second, turn 24 degrees a second, circle 18 cells at 7 a second; rolls 12 to 35 cells, landing 25 **[A]** | The map's compressed scale |
+| Flight | 9 cells a second, turn up to 17 degrees a second eased over 1.2 seconds, circles of 28, 36 and 45 cells at 7 a second ([aeroplane flight](aeroplane-flight.md), 29 Dec 2026; before: 24 degrees and 18 cells); rolls 12 to 35 cells, landing 25 **[A]** | The map's compressed scale |
 | Propellers | Edge-on bars from above, still or a blur (owner's card, 26 Nov 2026: "Edge-on bar"; Framework's `CompPhobosPropellers`) | A tractor propeller spins upright ahead of its nacelle |
 | Defensive aids | One node: the infrared jammer and chaff and flare dispensers, 60 cartridges **[A]** (owner's card: per aircraft; Framework's `countermeasuresByUpgrade`) | The RAAF's suite **[P4]** |
 | Raids | Always paratroopers: an aeroplane cannot land on a spot or rope down | Framework's raider flight |

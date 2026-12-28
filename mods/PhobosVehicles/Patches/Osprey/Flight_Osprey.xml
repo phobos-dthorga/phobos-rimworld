@@ -30,6 +30,11 @@
              would allow at that speed (both authored, at the map's compressed scale). -->
         <orbitSpeedCellsPerSecond>5</orbitSpeedCellsPerSecond>
         <orbitRadiusCells>12</orbitRadiusCells>
+        <!-- Too heavy to hover, it flies as an aeroplane (D'thorga Framework 0.967.0; docs/development/aeroplane-flight.md, the owner's card
+             pf-which): a turn of up to 28 degrees a second, easing in and out over a second (both the agent's figures [A], for the owner to
+             revise). At its 5 cells a second that is a turn of 10.2 cells, so its 12-cell circle still holds. Able to hover, it turns as before. -->
+        <wingTurnDegreesPerSecond>28</wingTurnDegreesPerSecond>
+        <turnEaseSeconds>1</turnEaseSeconds>
         <!-- Ropes and a hoist (Framework 0.155.0): its work height (authored, about the Army's 90 ft rope less a margin), its two fast-rope
              points and its 600 lb hoist [P, the V-22 guide]; the hoist's speeds from the Army manual and Breeze-Eastern's 600 lb hoist. -->
         <workHeightMetres>20</workHeightMetres>

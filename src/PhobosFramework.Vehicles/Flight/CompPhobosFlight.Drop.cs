@@ -209,7 +209,7 @@ public partial class CompPhobosFlight
     public double PassSpeed => Props.speedCellsPerSecond * LoadSpeedShare;
 
     /// <summary>The radius she joins a pass's line at.</summary>
-    public double PassRadius => AttackRunRule.JoinRadius(PassSpeed, Props.turnDegreesPerSecond);
+    public double PassRadius => AttackRunRule.JoinRadius(PassSpeed, JoinTurnDegrees);
 
     /// <summary>How far behind her middle her ramp is, cells.</summary>
     public double RampBehind => Vehicle.VehicleDef.Size.z / 2.0;
@@ -241,7 +241,7 @@ public partial class CompPhobosFlight
     /// <summary>One tick of flight along a laid drop pass. The drop itself (DropStep) lets go by where her ramp is on the line.</summary>
     void PassStep(AirdropRun pass, float dt)
     {
-        if (climb < 1f) climb = Mathf.Min(1f, climb + dt / Props.climbSeconds);
+        if (climb < 1f) climb = Mathf.Min(1f, climb + ClimbStep(dt));
         FollowWay(pass.way!.Path, ref pass.way.along, PassSpeed, dt);
         SyncPosition();
     }
@@ -317,7 +317,7 @@ public partial class CompPhobosFlight
     }
 
     /// <summary>How far past the release point a pass ordered over the map flies on before it holds, cells (authored).</summary>
-    public float PassRunOn() => Mathf.Max(15f, Props.orbitRadiusCells);
+    public float PassRunOn() => Mathf.Max(15f, RadiusOfSize(0));
 
     /// <summary>Where its people (or its main load) must be let go for the wind to carry them onto <paramref name="cell"/>.</summary>
     Vector3 ReleasePoint(IntVec3 cell) => ReleasePoint(cell, MainLoad());

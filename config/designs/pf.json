@@ -19,7 +19,9 @@
         "record: docs/development/aeroplane-flight.md"
       ],
       "go": {"date": "2026-12-29", "words": "Build it as shown (card pf-go); Every aircraft of ours while it cannot hover (card pf-which)"},
-      "rows": ["PF1-PF6", "PF10"]
+      "rows": ["PF1-PF6", "PF10"],
+      "tests": ["3341"],
+      "built": [{"mod": "PhobosFramework", "version": "0.967.0"}, {"mod": "PhobosVehicles", "version": "0.188.0"}]
     },
     {
       "id": "pf-s2",

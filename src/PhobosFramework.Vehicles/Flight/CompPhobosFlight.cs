@@ -155,6 +155,16 @@ public class CompProperties_PhobosFlight : VehicleCompProperties
     public float orbitSpeedCellsPerSecond = float.NaN;
     /// <summary>Its tightest circle's radius, cells: never tighter than its turn allows at its circling speed.</summary>
     public float orbitRadiusCells = 12f;
+    /// <summary>Its three circle sizes, cells from the centre, smallest first (Framework 0.967.0; docs/development/aeroplane-flight.md, PF5): an
+    /// aircraft's own, where the shares of <see cref="orbitRadiusCells"/> that every aircraft has would not suit it. Left out, those shares.</summary>
+    public List<float>? orbitRadiiCells;
+    /// <summary>How fast it turns while it flies on its wings, degrees a second (PF2); left out, <see cref="turnDegreesPerSecond"/>.</summary>
+    public float wingTurnDegreesPerSecond = float.NaN;
+    /// <summary>On its wings, the seconds its turn takes to build from none to its fastest, and to ease off again (PF2; authored). 0: at once.</summary>
+    public float turnEaseSeconds = 1f;
+    /// <summary>After a take-off roll it climbs straight ahead until this share of its flight height (PF6; authored), sooner where the map's
+    /// edge is close ahead.</summary>
+    public float straightClimbShare = (float)WingFlightRule.StraightClimbShare;
 
     /// <summary>The height it comes down to for its ropes and hoist, metres (Framework 0.155.0; authored from the Army's 90 ft fast ropes less a
     /// margin, about 21 m, a rule read on a study card and unverified).</summary>
@@ -225,6 +235,16 @@ public class CompProperties_PhobosFlight : VehicleCompProperties
     /// <summary>Its speed circling, cells a second.</summary>
     public float OrbitSpeed => float.IsNaN(orbitSpeedCellsPerSecond) ? speedCellsPerSecond * 0.7f : orbitSpeedCellsPerSecond;
 
+    /// <summary>How fast it turns while it flies on its wings, degrees a second.</summary>
+    public float WingTurnDegrees => float.IsNaN(wingTurnDegreesPerSecond) ? turnDegreesPerSecond : wingTurnDegreesPerSecond;
+
+    /// <summary>A circle size's radius, cells: its own three where its Def gives them, else the shares every aircraft has of its tightest.</summary>
+    public float RadiusOfSize(int size)
+    {
+        int index = Mathf.Clamp(size, 0, OrbitRule.SizeShares.Length - 1);
+        return orbitRadiiCells is { } own && own.Count == OrbitRule.SizeShares.Length ? own[index] : orbitRadiusCells * (float)OrbitRule.SizeShares[index];
+    }
+
     public CompProperties_PhobosFlight() => compClass = typeof(CompPhobosFlight);
 
     public override IEnumerable<string> ConfigErrors(ThingDef parentDef)
@@ -248,6 +268,19 @@ public class CompProperties_PhobosFlight : VehicleCompProperties
         if (glideFigure <= 0f || glideMetresPerSecond <= 0f) yield return "glideFigure and glideMetresPerSecond must be above 0, or left out";
         if (landingRollCells > 0 && landingRollCells < shortestRollCells) yield return "landingRollCells may not be shorter than shortestRollCells";
         if (orbitRadiusCells < tightest) yield return $"orbitRadiusCells {orbitRadiusCells} is tighter than it can turn at its circling speed ({tightest:0.0} cells)";
+        if (wingTurnDegreesPerSecond <= 0f) yield return "wingTurnDegreesPerSecond must be above 0, or left out";
+        if (turnEaseSeconds < 0f) yield return "turnEaseSeconds may not be negative";
+        if (straightClimbShare < 0f || straightClimbShare > 1f) yield return "straightClimbShare is a share of its flight height: 0 to 1";
+        if (orbitRadiiCells != null)
+        {
+            if (orbitRadiiCells.Count != OrbitRule.SizeShares.Length) yield return $"orbitRadiiCells needs {OrbitRule.SizeShares.Length} radii, smallest first";
+            else if (orbitRadiiCells[0] <= 0f || orbitRadiiCells[1] < orbitRadiiCells[0] || orbitRadiiCells[2] < orbitRadiiCells[1])
+                yield return "orbitRadiiCells must be above 0 and rise from the smallest";
+        }
+        // An aeroplane's ways are laid a little wider than its tightest turn (WingFlightRule.RadiusMargin); its smallest circle must take one.
+        double least = OrbitRule.TightestRadius(Math.Max(OrbitSpeed, speedCellsPerSecond * liftOffSpeedShare), WingTurnDegrees) * WingFlightRule.RadiusMargin;
+        if (OnWings && RadiusOfSize(0) < least - 0.05)
+            yield return $"its smallest circle ({RadiusOfSize(0):0.#} cells) is tighter than it flies on its wings ({least:0.0} cells): widen it, or it is widened in flight";
     }
 }
 
@@ -386,6 +419,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         Scribe_Values.Look(ref orbitClockwise, "PhobosFlight_OrbitClockwise", true);
         Scribe_Values.Look(ref sideGunAimed, "PhobosFlight_SideGunAimed");
         ExposeLeaving();
+        ExposeWings();
         ExposeLines();
         ExposeRaider();
         ExposeDrop();
@@ -475,6 +509,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         rollAfterburner = false;
         rollWay = TakeoffWay.StraightUp;
         stopThere = false;
+        WingsOff();
         departNodes = null;
         departAction = null;
         inTransit = false;
@@ -794,7 +829,8 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         return null;
     }
 
-    /// <summary>Flies to the middle of a cell and holds there (as near as the map's edge allows).</summary>
+    /// <summary>Flies to the middle of a cell and holds there (as near as the map's edge allows). One that cannot stop there flies onto a
+    /// circle round it instead (Framework 0.967.0, PF4): one smooth path, never over the spot first.</summary>
     public void FlyTo(IntVec3 cell)
     {
         if (FlyToRefusal(cell) is { } refused)
@@ -804,11 +840,20 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         }
         CancelDeparture();
         Vector3 c = cell.ToVector3Shifted();
-        (targetX, targetZ) = Clamped(c.x, c.z);
         landCell = IntVec3.Invalid;
         // As circling and the two passes do (Framework 0.802.1): a rolling landing ordered earlier is given up with its spot, or an engine
         // switched off in the air later would not look for a clear spot nearby.
         landRolling = false;
+        // Just come in over the edge it has not been judged yet: whether it can hover is asked now.
+        if (!judged) NeedsRollingLanding();
+        if (state != FlightState.Settling && KeepsFlying)
+        {
+            ClearTarget();
+            BeginOrbit(c.x, c.z);
+            FleckMaker.Static(cell, Vehicle.Map, FleckDefOf.FeedbackGoto);
+            return;
+        }
+        (targetX, targetZ) = Clamped(c.x, c.z);
         if (state == FlightState.Settling) state = FlightState.LiftingOff;
         else LeaveOrbit();
         FleckMaker.Static(cell, Vehicle.Map, FleckDefOf.FeedbackGoto);
@@ -959,7 +1004,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
     public bool SideGunSetsWay => SideGuns.CirclesClockwise(Vehicle) != null;
 
     /// <summary>A circle size's radius for this aircraft, cells, before fitting it to the map.</summary>
-    public float RadiusOfSize(int size) => Props.orbitRadiusCells * (float)OrbitRule.SizeShares[Mathf.Clamp(size, 0, OrbitRule.SizeShares.Length - 1)];
+    public float RadiusOfSize(int size) => Props.RadiusOfSize(size);
 
     /// <summary>Sets the size of its circles; a circle under way widens or tightens at once.</summary>
     public void SetOrbitSize(int size)
@@ -979,7 +1024,9 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
     {
         (float ex, float ez) = EdgeBounds();
         IntVec3 size = Vehicle.Map.Size;
-        return (float)OrbitRule.FitRadius(RadiusOfSize(OrbitSize), ex, size.x - ex, ez, size.z - ez);
+        float fitted = (float)OrbitRule.FitRadius(RadiusOfSize(OrbitSize), ex, size.x - ex, ez, size.z - ez);
+        // Framework 0.967.0: on its wings, never tighter than it can fly, though the circle then passes over the map's edge (PF10).
+        return KeepsFlying ? Mathf.Max(fitted, (float)WingFiguresNow.LeastCircle) : fitted;
     }
 
     /// <summary>Starts circling a centre (moved inward as little as it must be so the circle stays on the map).</summary>
@@ -1009,6 +1056,13 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
             state = FlightState.Moving;
             return;
         }
+        // Framework 0.967.0 (PF1 to PF6): one that cannot stop flies its circle as an aeroplane does.
+        if (KeepsFlying)
+        {
+            WingOrbitStep(dt);
+            return;
+        }
+        WingsOff();
         if (climb < 1f) climb = Mathf.Min(1f, climb + dt / Props.climbSeconds);
         double wanted = OrbitRule.Heading(x, z, orbitX, orbitZ, orbitRadius, OrbitClockwise, heading);
         heading = (float)FlightPathRule.TurnToward(heading, wanted, TurnRate * dt);
@@ -1264,15 +1318,15 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
     /// <summary>One tick of flight toward the target: turn, speed up or brake, move, and arrive.</summary>
     void Step(float dt)
     {
+        // Framework 0.967.0 (PF1 to PF6): one that cannot stop flies where its nose points, along a way to its target.
+        if (state == FlightState.Moving && KeepsFlying)
+        {
+            WingStep(dt);
+            return;
+        }
+        WingsOff();
         if (!HasTarget)
         {
-            if (state == FlightState.Moving && KeepsFlying)
-            {
-                // Framework 0.153.0: nowhere to go and unable to stop: it circles on from its course.
-                (double cx, double cz) = OrbitRule.CentreFrom(x, z, heading, OrbitRadiusNow(), OrbitClockwise);
-                BeginOrbit((float)cx, (float)cz);
-                return;
-            }
             speed = 0f;
             if (state == FlightState.Moving) state = FlightState.Hover;
             return;
@@ -1284,8 +1338,8 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         double wanted = FlightPathRule.HeadingTo(dx, dz, heading);
         heading = (float)FlightPathRule.TurnToward(heading, wanted, TurnRate * dt);
         double share = FlightPathRule.TurnSpeedShare(FlightPathRule.Turn(heading, wanted));
-        bool mustKeepMoving = (KeepsFlying && state == FlightState.Moving) || Departing || raider is { stage: RaiderStage.Leaving };
-        // An aircraft that cannot hover flies its leg through at speed; it does not brake to stop where it cannot hold.
+        // Leaving over the edge it flies its leg through at speed. (One that cannot hover flies on its wings, above.)
+        bool mustKeepMoving = Departing || raider is { stage: RaiderStage.Leaving };
         speed = (float)FlightPathRule.NextSpeed(speed, mustKeepMoving ? 1e6 : distance, Props.speedCellsPerSecond * share * LoadSpeedShare, Props.accelerationCellsPerSecond, dt);
         float move = speed * dt;
         if (move >= distance)
@@ -1333,13 +1387,23 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
             // Framework 0.153.0: over a point it cannot hover at, it circles over it (the design's holding). Sent to land there and no strip
             // clear ahead of the spot, it circles too, and says why, rather than come down where it is.
             VehiclePawn v = Vehicle;
+            // Framework 0.967.0: a raiders' aeroplane over the edge it leaves by is gone, as its next look would have it; before, it came back
+            // to that point from a circle, which on wings is a whole turn more.
+            if (!landCell.IsValid && raider is { stage: RaiderStage.Inbound or RaiderStage.Leaving } plan && Mathf.Abs(x - plan.exitX) + Mathf.Abs(z - plan.exitZ) < 3f)
+            {
+                Vanish();
+                return;
+            }
             if (landCell.IsValid && v.Faction == Faction.OfPlayer)
             {
                 Messages.Message("PhobosFlight_MsgCannotLandCircling".Translate(v.LabelShort.Named("VEHICLE")).Resolve(), v, MessageTypeDefOf.CautionInput);
             }
             landCell = IntVec3.Invalid;
             ClearTarget();
-            BeginOrbit(x, z);
+            // Framework 0.967.0 (PF4): the circle begins beside its course, so it is on it at once; before, it was round the point it had
+            // just reached, which it then had to fly out of.
+            (double cx, double cz) = OrbitRule.CentreFrom(x, z, heading, OrbitRadiusNow(), OrbitClockwise);
+            BeginOrbit((float)cx, (float)cz);
             Seen.Note("aircraft.flight-orbit", v, variant: "holding");
             return;
         }
@@ -1385,15 +1449,16 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         rollAfterburner = false;
         climb = 0.01f;
         Seen.Note("aircraft.flight-roll", Vehicle, variant: "lifted-off");
-        if (HasTarget) state = FlightState.Moving;
-        else if (hold == FlightHold.Hover && !WingBorne) state = FlightState.Hover;
-        else
+        if (hold == FlightHold.Hover && !WingBorne)
         {
-            // Framework 0.153.0: rolled off with no journey, it circles on from its course, climbing, until it is told where to go.
-            (double cx, double cz) = OrbitRule.CentreFrom(x, z, heading, OrbitRadiusNow(), OrbitClockwise);
-            BeginOrbit((float)cx, (float)cz);
-            Seen.Note("aircraft.flight-orbit", Vehicle, variant: "holding");
+            state = HasTarget ? FlightState.Moving : FlightState.Hover;
+            return;
         }
+        // Framework 0.967.0 (PF6): on its wings it climbs straight ahead first, then turns for where it was going; with no journey it circles
+        // on from its course, climbing, until it is told where to go (Framework 0.153.0).
+        WingsOff();
+        straightOut = true;
+        state = FlightState.Moving;
     }
 
     /// <summary>The roll is stopped (the strip blocked, the engines failing): it brakes to a stop where it is, the journey off, and says why.</summary>

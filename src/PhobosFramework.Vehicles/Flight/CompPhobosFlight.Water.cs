@@ -60,9 +60,17 @@ public partial class CompPhobosFlight
             waterHalf = Mathf.Max(1f, tank.Litres / (LitresPerCell * width) / 2f),
         };
         drop = run;
-        (float sx, float cz) = LineDirection(run);
         float on = run.waterHalf + PassRunOn();
-        AimLapes(run, c.x + sx * on, c.z + cz * on);
+        if (KeepsFlying)
+        {
+            // Framework 0.967.0: on its wings the run lies the way it comes through the point after its turn, not the way it pointed when told.
+            (run.lineHeading, run.aimX, run.aimZ) = AimThrough(c.x, c.z, on);
+        }
+        else
+        {
+            (float sx, float cz) = LineDirection(run);
+            AimLapes(run, c.x + sx * on, c.z + cz * on);
+        }
         Seen.Note("aircraft.water-pass", v, variant: "ordered");
         if (v.Faction == Faction.OfPlayer)
         {

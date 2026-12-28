@@ -14,7 +14,7 @@
   <PhobosFireTank_RefuseNoWaterPlumbing>No water for {VEHICLE}'s pump: no plumbing with water under or beside it, no water tanker parked beside it, and no open water within {CELLS} cells.</PhobosFireTank_RefuseNoWaterPlumbing>
   <PhobosFireTank_MsgFull>{VEHICLE}'s fire-fighting tank is full.</PhobosFireTank_MsgFull>
   <PhobosFireTank_Pass>Water drop pass</PhobosFireTank_Pass>
-  <PhobosFireTank_PassDesc>Choose a point. {VEHICLE} flies a straight line through it from where it is and empties its fire-fighting tank onto a strip along the line, centred on the point, putting out the fires beneath. Then it flies on and holds.</PhobosFireTank_PassDesc>
+  <PhobosFireTank_PassDesc>Choose a point. {VEHICLE} flies straight through it, turning toward it first if it must, and empties its fire-fighting tank onto a strip along its course, centred on the point, putting out the fires beneath. Then it flies on and holds.</PhobosFireTank_PassDesc>
   <PhobosFireTank_MsgPassStarted>{VEHICLE} is making a water drop pass with {LITRES} L, wetting about {CELLS} cells along its line.</PhobosFireTank_MsgPassStarted>
   <PhobosFireTank_MsgPassCalledOff>{VEHICLE} has called off its water drop pass; the water stays aboard.</PhobosFireTank_MsgPassCalledOff>
   <PhobosFireTank_MsgPassDone>{VEHICLE} has dropped {LITRES} L of water and put out {FIRES} fires.</PhobosFireTank_MsgPassDone>

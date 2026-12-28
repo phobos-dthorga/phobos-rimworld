@@ -664,7 +664,17 @@
         <needsBuiltFloor>true</needsBuiltFloor>
         <dashSpeedFactor>1.6</dashSpeedFactor>
         <orbitSpeedCellsPerSecond>10</orbitSpeedCellsPerSecond>
-        <orbitRadiusCells>30</orbitRadiusCells>
+        <!-- On her wings she flies where her nose points (D'thorga Framework 0.967.0; docs/development/aeroplane-flight.md, the owner's card
+             pf-which). Her own three circles, 34, 50 and 75 cells from the centre, and a turn that eases in and out over 0.8 seconds: the agent's
+             figures [A], for the owner to revise. The tightest is what 20 degrees a second allows at 10 cells a second (28.6 cells) and the
+             margin her ways are laid with (32.9); the others are the old shares of 30. -->
+        <orbitRadiusCells>34</orbitRadiusCells>
+        <orbitRadiiCells>
+          <li>34</li>
+          <li>50</li>
+          <li>75</li>
+        </orbitRadiiCells>
+        <turnEaseSeconds>0.8</turnEaseSeconds>
         <!-- The real jet can dump fuel [C]; no rate was read, so a full tank in 100 seconds, as the Osprey's [A]. -->
         <fuelDumpPerSecond>18</fuelDumpPerSecond>
         <!-- Where her exhaust falls standing on her thrust: the nozzle's under the tail, the fan's cool air behind the cockpit [P: the layout; A: the

@@ -4,6 +4,21 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.188.0] - 2026-12-29 - Draft
+
+The owner's report of 29 Dec 2026 that the C-27J flies unrealistically, and their answers of the same day: slice pf-s1 of docs/development/aeroplane-flight.md. Needs D'thorga Framework 0.967.0, which holds
+the new flight. The C-27J's figures are those of the comparison page the owner chose; the Osprey's are agent-authored, for the owner to revise. No setting is added, removed or given a new default.
+
+### Changed
+
+- **The C-27J Spartan flies like an aeroplane.** She goes only where her nose points, turning at up to 17 degrees a second (before: 24) and easing into and out of each turn. She gathers speed more slowly and takes 12 seconds to her height.
+- **Her three circles are 28, 36 and 45 cells from the centre** (before: 18, 29 and 45). The widest still keeps her side gun in reach.
+- **An Osprey too heavy to hover flies the same way**, in turns of up to 28 degrees a second. Able to hover, it flies as before.
+
+### Save compatibility
+
+- Safe to update mid-game. A C-27J saved while circling moves out onto her wider circle.
+
 ## [0.187.2] - 2026-12-29 - Draft
 
 The owner's report of 29 Dec 2026 that the C-27J's side gun does not fire. Needs D'thorga Framework 0.966.0, which also lets the gun see and shoot over walls from the air. No setting is added, removed or

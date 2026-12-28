@@ -292,7 +292,7 @@ public partial class CompPhobosFlight
     public double RunSpeed(PhobosAttackRunKindDef kind) => Props.speedCellsPerSecond * kind.speedShare * LoadSpeedShare;
 
     /// <summary>The radius she joins a line at.</summary>
-    public double RunRadius(PhobosAttackRunKindDef kind) => AttackRunRule.JoinRadius(RunSpeed(kind), Props.turnDegreesPerSecond);
+    public double RunRadius(PhobosAttackRunKindDef kind) => AttackRunRule.JoinRadius(RunSpeed(kind), JoinTurnDegrees);
 
     /// <summary>The part of the map her centre is held inside when nothing takes her over its edge.</summary>
     public FlightBounds RunBounds()
@@ -461,6 +461,8 @@ public partial class CompPhobosFlight
     /// far along she is.</summary>
     double FollowWay(RunPath path, ref float along, double wantedSpeed, float dt)
     {
+        // Framework 0.967.0 (PF1, PF2): one that cannot stop follows it with its eased turn.
+        if (KeepsFlying) return FollowWayOnWings(path, ref along, wantedSpeed, dt);
         speed = (float)FlightPathRule.NextSpeed(speed, 1e6, wantedSpeed, Props.accelerationCellsPerSecond, dt);
         (double now, double turned) = AttackRunRule.Steer(path, along, Pose, speed, TurnRate * dt);
         along = (float)now;
