@@ -370,3 +370,5 @@ Icon: the truck from the north with the boom raised, on the house palette. Body 
   mass; the 4,500 kg is the owner's round figure.
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X47: survey packages sent from the cab as files.
+
+**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): a "go and look at a place near both of us" ask in joint research (RW1) would reuse the truck's samples and finds.

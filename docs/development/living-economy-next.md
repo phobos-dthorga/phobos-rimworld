@@ -629,3 +629,5 @@ Kit and Companion work (game-free: every game with a replay gets it), not a mod'
 3. **Claim it**: `python -m phobos_modkit claims take "living economy WF" --by <session>`; release once committed.
 4. Build the game-free rule with its tests first, then the adapter; **re-run `python scripts/economy-replay.py`** for anything that moves
    verdicts; state its cost; update this record's status line in the same commit.
+
+**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): WF4's share of what was saved is the model for paying the colony back (rule 1 of that record); CI3's statement letter and PC3's letter in spring draw on the one budget for unasked mail (RW28); a debt paid in kind when the harvest comes good is a long affair (RW59).

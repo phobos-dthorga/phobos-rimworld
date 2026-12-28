@@ -305,7 +305,7 @@ record (build 1.7.9805), **[RC]** read from Research Commission's code and summa
 | DL71 | **A round by carrier.** The papers in a storage case, by truck, caravan or drop pod (DL51), where the link is slow. The window says which is quicker ([F10](#what-it-found)) | A round's size, the link's speed, the road → a choice | **Lets** a colony with a poor link still work with a town. **Notices**: whoever robs the caravan | With DL51 | Moderate, as DL51. **Later** |
 | DL72 | **A town writes first.** Its researcher asks for help with the town's own work: bench hours and an ask. In return trust, and a better share next time, never points to keep. A town below a project's level may ask to be taught something the colony has finished (DL42) | The town's interest, goodwill → a letter the player may take up | **Lets** the colony be the one that helps. **Changes** who starts things. **Notices**: the faction | C#, a roll now and then | None. **Built** (0.171.0, [as built](#slice-j5-as-built-radio-framework-01710-3-dec-2026)) |
 | DL73 | **Going quiet: the file closes, and a little is lost** [O: by card]. A colony that leaves a round or an ask unanswered for long is warned, then finds the joint project closed | Days with no answer → a warning, then the project closed, a little trust and a little goodwill lost | **Stops** a town being kept waiting for nothing. **Notices**: the researcher, the faction | C#, looked at once an hour | Low: seen coming, small. Its own setting, on. **Built** (0.171.0, [as built](#slice-j5-as-built-radio-framework-01710-3-dec-2026)) |
-| DL74 | **A reply can disagree.** Now and then the notes say the two sets of figures do not agree. The player may have the work run again (bench hours, a larger share next round) or let it stand | A roll from the round's seed → a small choice in the letter | **Lets** the letters carry a decision now and then. **Notices**: the researcher | C#, in the reply | None. **Built** (0.171.0, [as built](#slice-j5-as-built-radio-framework-01710-3-dec-2026)) |
+| DL74 | **A reply can disagree.** Now and then the notes say the two sets of figures do not agree. The player may have the work run again (bench hours, a larger share next round) or let it stand | A roll from the round's seed → a small choice in the letter | **Lets** the letters carry a decision now and then. **Notices**: the researcher | C#, in the reply | None. **Built** (0.171.0, [as built](#slice-j5-as-built-radio-framework-01710-3-dec-2026)). **Who was right is a coin flip** [C, read 29 Dec 2026]; [RW8](research-letters-and-payback.md) would settle it by whose bench work was more and better (design only) |
 | DL75 | **Experiments one site cannot do.** Sounding the HF path between two stations gives a better forecast of openings to that town [C: the HF forecast is built]. Two direction-finders place a hidden transmitter (DL36). Two dishes far apart listen more sharply (DL37) | Two stations' readings → a result that is not research points | **Lets** joint work give something neither side could make. **Notices**: the HF board, the world map | C#, each its own piece | None. **Record only** for now |
 | DL76 | **Review before the last step.** A project nearly done is sent to be checked. It costs a round; a checked project gives the next one in its field a small start [authored] | A finished round → a mark on the field | **Lets** care be worth something. **Changes**: finishing at once or finishing checked | C# | None. **Later** |
 | DL77 | **The research net.** A weekly round on the air where towns say what they are working on [C: nets and schedules are built]. Listening is enough (DL5) | The towns in reach → this season's interests, heard | **Lets** the player find a partner by ear. **Notices**: anyone listening | C#, once a week | None. **Built** in 0.176.0 ([as built](#the-research-net-as-built-radio-framework-01760-3-dec-2026)) |
@@ -484,6 +484,8 @@ for our QSL cards and added excellent depth and character just where it needs to
 - **Nothing is traded** [A]. A project may one day end in a thing given, never bought (a culture, a key or a pattern: the owner, 24 Dec 2026,
   card `fc-culture-result` of [the fine chemicals works](chemistry-fine-chemicals.md); design only). No research is bought or sold, for silver, goodwill or other research. A town does part of the work on a project
   the colony is researching itself, and is paid in things only that colony can make. So there is no price to work round.
+  **Work may be paid for; research is still never sold** [O, card 2 of 29 Dec 2026, [research, letters and payback](research-letters-and-payback.md#the-owners-answers-29-dec-2026)]: a town
+  may commission bench work on its own problem and pay in goods and favours, never silver (RW15). Design only: nothing here is built.
 - **The gain is a share of the colony's own bench work.** With nobody at a bench there is nothing to send, and nothing comes back.
 - **A round is mail** [C: built]. It uses the mail window, the satellites, the microwave links, the channels and the speeds that exist. A faster
   link gives more rounds in a season; a lost link delays a round and loses none of it.
@@ -546,6 +548,7 @@ sizes anything [RC].
 | The attempt | What stops it |
 | --- | --- |
 | Buy research, sell it on, round a ring of factions | Nothing that can be handed on is ever made |
+| Be paid for bench work that was never done (RW15 of [research, letters and payback](research-letters-and-payback.md), design only) | The pay is for bench hours measured (DL61), and its last part waits until the town's own hall makes the thing |
 | Send empty papers | A round's size, and so its reply, is the bench work measured (DL61) |
 | Count progress from somewhere else as bench work: a techprint, research another mod sold, the town's own notes | The round takes the smaller of what the project gained and what the colony's people researched [G: each person's research record], less what towns gave |
 | Many towns on one project | One town a project |
@@ -692,7 +695,7 @@ game.
 | HF soundings | The bands logged over some days | Small | Beacons and the forecast are [C] |
 | A picture of a named thing | A still picture, by slow scan or as data | 30 kB | Slow scan is [C] |
 | Samples | A few of something the colony grows or digs, by truck, caravan or pod | A load | Supply runs are [C] |
-| A patient's notes, a crop's figures | With D'thorga Medical and D'thorga Farming | Small | Later |
+| A patient's notes, a crop's figures | With D'thorga Medical and D'thorga Farming | Small | Later: among the new asks of [RW1](research-letters-and-payback.md) (29 Dec 2026, design only) |
 
 An ask is a Def (what counts, its size, the fields it suits), so a modder adds a kind in XML.
 
@@ -749,7 +752,7 @@ Each waits for the owner's word. **J1 to J5 are built** ("Go ahead with the firs
 | J4 | Towns with no radio, and rounds by carrier | DL70, DL71 |
 | J5 | A town writes first; going quiet; a reply can disagree | DL72 to DL74 |
 | The research net | Built in 0.176.0, on the owner's "Go ahead with the weekly research net" (3 Dec 2026) | DL77 |
-| Later | The rest, as the owner picks | DL75, DL76, DL78 to DL80 |
+| Later | The rest, as the owner picks. **On a list since 29 Dec 2026**: `config/designs/rw.json` of [research, letters and payback](research-letters-and-payback.md) holds DL75, DL76, DL78, DL79 and DL86 as slices, none with a go | DL75, DL76, DL78 to DL80 |
 
 ### Real radio, for joint work
 
@@ -1751,3 +1754,5 @@ for the East–West route; a title for the ITU's recommendation on designing lin
 **Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): a joint research result that is a thing, not research points (DL75). The owner answered card fc-culture-result on 24 Dec 2026: yes, as a new kind of result, given and not bought; noted beside "Nothing is traded". Design only.
 
 **Linked from [D'thorga Genomes](genomes.md)** (29 Dec 2026, design only): its research would fall in the field "genes and the mind" (DL82). A genome's sizes (about 4 MB as differences from a reference, about 775 MB for the reference; GN27) join the payload table when its slice `gn-s3` is planned.
+
+**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): ways of joint research beyond the built ones (RW1 to RW8), research that pays differently (RW13 to RW18) and papers that mean what they show (RW19 to RW27). The owner's card 2 is noted beside "Nothing is traded", and DL74's coin flip beside its row. `JointResearch.Count()` and a paper's home author name a person by the pawn's `ThingID` text, which slice `sv-s2` now sorts as following the mind.

@@ -189,3 +189,5 @@ wreck's secrets on; her greys with paint masks and a House D'thorga template in 
 proposals**: every row, the grades, and how each answer is met. No card of this part is open.
 
 **Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV34 and SV41: a captured pilot's own knowledge where their mind is kept (slice `f35-s9`), and a body grown for high g.
+
+**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): JK21's built rule, a research that goes faster with one to study, is what a specimen lent by a town would work through (RW6).

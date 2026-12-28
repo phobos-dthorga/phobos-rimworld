@@ -611,7 +611,7 @@ lots; goods of the game's own kind stay, plain.
 | | **Stop here and play it** | | The owner's verdict |
 | fc-s3 | Parting and purifying: mixer-settler, crystalliser and filter, campaigns; routes two and three | FC9, FC10, FC12, FC18, FC19 | Two liquid layers in the engine |
 | fc-s4 | Lots and the assay | FC13, FC14 | ms-s13; the analyser bench's AB1 |
-| fc-s5 | Handedness and the key: a poor one researched, a better one found, bought or earned | FC15, FC16 | fc-s3 |
+| fc-s5 | Handedness and the key: a poor one researched, a better one found, bought or earned | FC15, FC16 | fc-s3; `rw-s6` of [research, letters and payback](research-letters-and-payback.md), which builds "earned" (added 29 Dec 2026) |
 | fc-s6 | The fermenter; penoxycyline, go-juice, wake-up | FC11, FC20, FC21 | ms-s12 |
 | fc-s7 | The real medicines, made in mass | FC22 | **On the back bench** [O, 24 Dec 2026] |
 | fc-s8 | The spine | FC26 to FC29 | fc-s4 |
@@ -723,3 +723,5 @@ of shield, were proposals of that hour and are not part of this design.
   neutron reactions and their energies; carbon-14's activity; heavy hydrogen in seawater; Norsk Hydro's Vemork plant and the raid of
   1943; fusors; sealed neutron sources; heavy-water reactors on natural uranium; deuterated medicines; boron neutron capture therapy.
 - **Other authors' mods** are named for what their Defs hold in the owner's game; none endorses this record.
+
+**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): FC16's key "earned by joint research" had no slice that built it: `rw-s6` now does (a result that is a thing, DL75), and `fc-s5` comes after it. The grim ways of research (RW9 to RW12) follow this record's dealings rules and share its witnesses (FC42); the trial ladder stays FC36's, and only writing a trial up as a paper is added.

@@ -188,3 +188,5 @@ Answered by card on 3 Dec 2026. The agent's lean is first in each row.
 - **Harry Wendt, Wayne Orchiston and Bruce Slee**, on the Christiansen and Hindman survey, Journal of Astronomical History and Heritage 11(3), 2008 [S, summary; title to be confirmed when read].
 - **NASA**, [Radio JOVE](https://radiojove.gsfc.nasa.gov/): amateurs hearing the Sun, Jupiter and the galaxy, on far lower frequencies than ours.
 - **Western Australian Government**, [radio quiet zone](https://www.jtsi.wa.gov.au/what-we-do/science-and-innovation/radio-astronomy/radio-quiet-in-the-mid-west/radio-quiet-zone); **ACMA**, RALI MS32 [both S, summary].
+
+**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): HL13, two telescopes with a town, is the built case of the appointed hour (RW2); the owner's "a trickle" for telescope finds is why every new way of research there stays small.

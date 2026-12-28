@@ -1,4 +1,287 @@
 {
  "schemaVersion": 1,
- "decisions": []
+ "decisions": [
+  {
+   "id": "rw-first",
+   "question": "Research, letters and payback: which slice should be built first, if any?",
+   "context": "The record is design only, as you asked. Two slices need nothing else first. One caps the mail nobody asked for and replaces two built rolls with measures. The other only turns kinds fixed in code into data, so every later slice has somewhere to go.",
+   "options": [
+    {
+     "id": "budget",
+     "label": "The mail budget first",
+     "detail": "Slice rw-s1: 'How busy the mail is' becomes the one budget for every unasked letter; a stranger's honesty comes from who wrote; a disagreement is settled by the bench work. Changes built behaviour, and seven or more test rows are taken back."
+    },
+    {
+     "id": "kinds",
+     "label": "Open the kinds first",
+     "detail": "Slice rw-s2: paper kinds, payback kinds and carriers become Defs. Nothing a player sees changes. Needs a save conversion for papers."
+    },
+    {
+     "id": "both",
+     "label": "Both, the budget then the kinds",
+     "detail": "Two sessions, one after the other."
+    },
+    {
+     "id": "wait",
+     "label": "Nothing yet",
+     "detail": "The record stands as a record."
+    }
+   ],
+   "lean": "budget",
+   "why": "It mends something already wrong today (no cap on unasked mail, two dice older than your rule), whether or not any new idea is ever built.",
+   "from": "docs/development/research-letters-and-payback.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "rw-s1",
+    "rw-s2"
+   ]
+  },
+  {
+   "id": "rw-board",
+   "question": "The board (RW29): where should the world's small notices live?",
+   "context": "For sale, wanted, lost and found, births, deaths and warnings, worked out from the world only while its window is open and saved nowhere. It never alerts. Each notice holds what its poster knows, with its age, so two towns may honestly disagree. You chose one budget for mail on 29 Dec 2026; the board was the other half of an option you did not pick, so it is asked here by itself.",
+   "options": [
+    {
+     "id": "tab",
+     "label": "A tab of the Mail and data window",
+     "detail": "Beside Write and Ask. The player opens it when they wish; answering a notice makes ordinary mail."
+    },
+    {
+     "id": "gazette",
+     "label": "Pages of the gazette",
+     "detail": "The colony's own paper prints the region's notices in each issue. Nothing new to open, but only as fresh as the last issue."
+    },
+    {
+     "id": "both",
+     "label": "Both",
+     "detail": "The tab is live; the gazette prints a pick of it."
+    },
+    {
+     "id": "none",
+     "label": "No board",
+     "detail": "World colour stays in letters, inside the budget."
+    }
+   ],
+   "lean": "tab",
+   "why": "It keeps colour out of the inbox altogether, costs nothing while closed, and gives our circulars and classifieds (MD12) and the towns' digest (GZ29) the home they were waiting for.",
+   "from": "docs/development/research-letters-and-payback.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "rw-s5"
+   ]
+  },
+  {
+   "id": "rw-method-sheets",
+   "question": "May a method sheet pinned beside a bench make benches of its field work a little faster (RW23)?",
+   "context": "A paper gives a 2% start on a project once, and is then only a book. This would let a method paper be used: hung in a laboratory, it speeds research in its field while it hangs. You raised research costs on purpose, so the size matters.",
+   "options": [
+    {
+     "id": "small",
+     "label": "Yes, small",
+     "detail": "At most three sheets count in a room, 2% each, for projects in the sheet's field only [authored figures]."
+    },
+    {
+     "id": "room",
+     "label": "Yes, as the room's own bonus",
+     "detail": "Sheets add to the room's research speed as the game's reading bonus adds to reading: any project, a smaller figure."
+    },
+    {
+     "id": "no",
+     "label": "No",
+     "detail": "A paper stays a start and a book."
+    }
+   ],
+   "lean": "small",
+   "why": "6% at most, only in a field the colony has truly published in, and a fire can take it away. It makes papers worth keeping without making the bench matter less.",
+   "from": "docs/development/research-letters-and-payback.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "rw-s12"
+   ]
+  },
+  {
+   "id": "rw-gathering",
+   "question": "The gathering (RW4): should a real town host a yearly meeting of researchers?",
+   "context": "A colonist who travels there reads a paper and comes home with others' papers and introductions. It is an errand for a truck, a boat or an aircraft. Taking part by radio is cheaper and gives less. A person travels, so it would have its own setting, on.",
+   "options": [
+    {
+     "id": "both",
+     "label": "By travel and by radio",
+     "detail": "Go in person for papers and introductions, or read the paper over the air for less."
+    },
+    {
+     "id": "radio",
+     "label": "By radio only",
+     "detail": "No journey. A reading on the research net, and one paper back."
+    },
+    {
+     "id": "travel",
+     "label": "By travel only",
+     "detail": "The journey is the point."
+    },
+    {
+     "id": "none",
+     "label": "No gathering",
+     "detail": "Papers go on arriving by mail only."
+    }
+   ],
+   "lean": "both",
+   "why": "It gives vehicles a peaceful errand with a date, and the radio way keeps it open to a colony with no vehicle.",
+   "from": "docs/development/research-letters-and-payback.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "rw-s10"
+   ]
+  },
+  {
+   "id": "rw-prize",
+   "question": "The prize question (RW3): should a town's academy set a question each year, from what it truly lacks?",
+   "context": "A town short of a medicine, a crop or a part asks the region how to do without it. Entries are bench work in that field, sealed until next season. The best entry is honoured and named; a near miss gets an honourable mention. Nothing is rolled: the question comes from the town's real shortage and the answer from bench work measured.",
+   "options": [
+    {
+     "id": "yearly",
+     "label": "Yes, a question a year for each town with a researcher",
+     "detail": "Held inside the mail budget, so a Quiet colony sees few."
+    },
+    {
+     "id": "trusted",
+     "label": "Yes, only from towns that trust the colony",
+     "detail": "Fewer questions, and each from somebody known."
+    },
+    {
+     "id": "no",
+     "label": "No",
+     "detail": "Towns set no questions."
+    }
+   ],
+   "lean": "trusted",
+   "why": "A question from a stranger's town is one more unasked letter; one from a town the colony already works with reads as an invitation.",
+   "from": "docs/development/research-letters-and-payback.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "rw-s9"
+   ]
+  },
+  {
+   "id": "rw-stored-mind-round",
+   "question": "Does research done by a stored mind count as bench work in a round of joint research?",
+   "context": "Found while checking this record against the Altered Carbon plans. A round takes the smaller of what the project gained and what the colony's people researched, so research from anywhere else never counts. Slice sv-s9 has stored minds at work, in fast time, up to ten copies. Nothing says which side of that line they fall on. A town may never do more than 40% of a project, whatever is sent.",
+   "options": [
+    {
+     "id": "counts",
+     "label": "It counts, as a person's",
+     "detail": "A mind is a person (SV84), and a copy is its own person (SV87). The 40% cap still holds."
+    },
+    {
+     "id": "machine",
+     "label": "It counts as machine help",
+     "detail": "Inside the machines' quarter of a project, and never sent to a town."
+    },
+    {
+     "id": "half",
+     "label": "It counts at half",
+     "detail": "A mind without hands does the reading and not the bench."
+    },
+    {
+     "id": "not",
+     "label": "It does not count",
+     "detail": "Only a living body at a bench is sent."
+    }
+   ],
+   "lean": "counts",
+   "why": "Your plan for sv-s2 has a person's records follow the mind; treating a stored mind as a machine would say they stop being a person when their body does.",
+   "from": "docs/development/research-letters-and-payback.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "sv-s9"
+   ]
+  },
+  {
+   "id": "rw-ma22",
+   "question": "A town in hard times writes (MA22), put again: should it be built now?",
+   "context": "You were offered MA22 on 7 Dec 2026 and chose 'Build soil and seed by post'. Then, the only weakened towns were the homes of beaten raids, nearly always enemies, so a friendly town in need hardly ever occurred. Since then towns have shortages and wars of their own, so a friendly town in a hard year is no longer rare. Its letter would draw on the mail budget.",
+   "options": [
+    {
+     "id": "friendly",
+     "label": "Yes, friendly towns in hard times",
+     "detail": "A town short of food, medicine or fighters asks for help; what is sent shortens its hard time, and the letter shows by how much."
+    },
+    {
+     "id": "peace",
+     "label": "That, and the road to peace",
+     "detail": "As well, a hostile town while weak may ask for quiet, in steps the player may walk or not."
+    },
+    {
+     "id": "leave",
+     "label": "Leave it",
+     "detail": "MA22 stays a recorded idea."
+    }
+   ],
+   "lean": "friendly",
+   "why": "The reason it was left has gone. The road to peace is a design of its own and can wait.",
+   "from": "docs/development/research-letters-and-payback.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "rw-s24"
+   ]
+  },
+  {
+   "id": "rw-outside-help",
+   "question": "How much of one project may come from outside the bench?",
+   "context": "Today a town may do at most 40% of a project and idle computers at most a quarter, each with its own cap, so up to 65% can be done away from the bench. This record adds ways for a town to help (a specimen lent, a gathering, an answered question). You raised research costs on purpose, so the bench should stay the main road.",
+   "options": [
+    {
+     "id": "town-share",
+     "label": "New ways count inside the town's 40%",
+     "detail": "Nothing built changes. Machines keep their quarter. At least 35% is always bench work."
+    },
+    {
+     "id": "one-cap",
+     "label": "One cap of 40% for everything",
+     "detail": "Towns and machines share it. The machines' quarter, built on 13 Dec 2026, would shrink while a town helps."
+    },
+    {
+     "id": "extra",
+     "label": "New ways are extra",
+     "detail": "Each new way adds its own small share above both caps."
+    }
+   ],
+   "lean": "town-share",
+   "why": "It keeps your figures of 3 and 13 Dec 2026 as they are and stops new ways from stacking.",
+   "from": "docs/development/research-letters-and-payback.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "rw-s11"
+   ]
+  },
+  {
+   "id": "rw-budget-rule",
+   "question": "Should 'every unasked letter draws on the one budget' become a written rule?",
+   "context": "You chose one budget for all unasked mail on 29 Dec 2026. A budget holds only if every later kind of letter joins it. In the radio's own rules, a code guard would refuse a new sender that does not ask the budget. Two rules might also hold in every game: one budget for whatever a game sends the player unasked, and a late consequence names what caused it.",
+   "options": [
+    {
+     "id": "radio",
+     "label": "A rule for the radio, with its guard",
+     "detail": "In src/PhobosRadio/AGENTS.md, added when slice rw-s1 is built."
+    },
+    {
+     "id": "radio-and-shared",
+     "label": "That, and both rules for every game",
+     "detail": "The two game-free rules go to the shared rules in phobos-modkit as well."
+    },
+    {
+     "id": "none",
+     "label": "No rule",
+     "detail": "Each new kind is checked by hand."
+    }
+   ],
+   "lean": "radio",
+   "why": "The radio rule is needed the day the budget is built. The two wider rules have one game behind them so far; they can move when a second game needs them.",
+   "from": "docs/development/research-letters-and-payback.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "rw-s1"
+   ]
+  }
+ ]
 }

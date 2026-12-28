@@ -354,3 +354,5 @@ Given on the Companion's Decisions page on 4 Dec 2026: **all three, then one tes
 **Linked from [Altered Carbon tie-ins](../altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV61: a cast not meant for us, caught as the odd signal is.
 
 **Linked from [D'thorga Genomes](../genomes.md)** (29 Dec 2026, design only): GN79, a sketch: the odd signal (HT14) ending in a message that carries a genome.
+
+**Linked from [research, letters and payback](../research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): the book of telescope finds (HT8) is a paper of a kind already; RW24 would let kinds be added as data.

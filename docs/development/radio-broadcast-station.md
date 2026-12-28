@@ -318,3 +318,5 @@ Read on 4 Dec 2026. None of their authors has endorsed anything here.
 - **[S10]** Wikipedia, [Radio Australia](https://en.wikipedia.org/wiki/Radio_Australia): shortwave over a wide region from Shepparton, Victoria, 1941 to 2017. The last rung, "the planet", has its feel.
 - **[S11]** ITU-R, [Recommendation BS.703](https://www.itu.int/rec/R-REC-BS.703/en), on reference receivers: **not read**, as only a scan was found. No figure here rests on it.
 - **[S12]** Steam Workshop details, through `scripts/workshop-research.py`: [RazzleDazzle! (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=2024612321) and [Silts Radio (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=2404731911), which declare 1.7, and several voice packs. Some pages could not be opened.
+
+**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): BR36's fan letters and BR38's towns that "say so when they meet you" draw on the one budget for unasked mail (RW28); a listener's card that becomes a new station on the air is a long affair (RW46), after MA36.

@@ -416,3 +416,5 @@ any of it reaches a player. Nothing here implies its authors endorse our use.
   *Nature Communications*, 2017: lambs kept growing for up to four weeks. A sleeve grown whole in 19 days is fiction.
 - **Not yet sourced** [unverified]: flight recorders' survival and their pinger (SV40, SV41); cryopreserving organs (SV33);
   hostages given to seal treaties (SV50).
+
+**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): **a question SV17 to SV22 had not met**: a round of joint research counts only bench work by the colony's people, so research done by a stored mind would count as "progress from elsewhere" and never be sent. Slice `sv-s9` waits on card `rw-stored-mind-round`.

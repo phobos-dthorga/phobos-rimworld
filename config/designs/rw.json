@@ -1,0 +1,343 @@
+{
+ "schemaVersion": 1,
+ "project": {
+  "id": "rw",
+  "title": "Research, letters and payback: more ways to research, papers that mean something, mail that comes to something",
+  "records": [
+   "docs/development/research-letters-and-payback.md",
+   "docs/development/radio-data-links.md",
+   "docs/development/radio-mail-answers.md"
+  ]
+ },
+ "slices": [
+  {
+   "id": "rw-s1",
+   "name": "One budget for every unasked letter, drawn from 'How busy the mail is'; and the two built rolls made honest: a stranger's honesty from who wrote, a disagreement settled by the bench work",
+   "state": "firm",
+   "rows": [
+    "RW8",
+    "RW28",
+    "RW35"
+   ],
+   "touches": [
+    "src/PhobosRadio/Services/WorldPost.cs",
+    "src/PhobosRadio/Services/WorldLetters.cs",
+    "src/PhobosRadio/Physics/WorldPostRule.cs",
+    "src/PhobosRadio/Physics/PenPalRule.cs",
+    "src/PhobosRadio/Services/JointInitiative.cs",
+    "mods/PhobosRadioFramework/Common/Defs/Radio/SetupPages.xml",
+    "config/test-evidence.json",
+    "config/code-guards.json",
+    "record: docs/development/radio-mail.md",
+    "record: docs/development/radio-care-mail.md",
+    "record: docs/development/radio-data-links.md"
+   ]
+  },
+  {
+   "id": "rw-s2",
+   "name": "Open the kinds: paper kinds, payback kinds, the ways of a round and the mail ways' routing become Defs with workers; a save conversion for papers; no new behaviour",
+   "state": "firm",
+   "rows": [
+    "RW24",
+    "RW37"
+   ],
+   "touches": [
+    "src/PhobosRadio/Things/JointPaper.cs",
+    "src/PhobosRadio/Services/JointPapers.cs",
+    "src/PhobosRadio/Services/JointResearch.cs",
+    "examples/DthorgaMailExample/",
+    "record: docs/modding/stability.md",
+    "record: docs/development/radio-data-links.md"
+   ]
+  },
+  {
+   "id": "rw-s3",
+   "name": "Papers that keep their promises: real figures where the game holds them, a reprint from the other place, the last copy, the open question answered, true acknowledgements",
+   "state": "sketch",
+   "after": [
+    "rw-s2",
+    "sv-s2"
+   ],
+   "rows": [
+    "RW19-RW22",
+    "RW27"
+   ],
+   "touches": [
+    "src/PhobosRadio/Physics/JointFigureRule.cs",
+    "src/PhobosRadio/Things/JointPaper.cs",
+    "record: docs/development/radio-data-links.md"
+   ]
+  },
+  {
+   "id": "rw-s4",
+   "name": "Long affairs: a letter's affair may wait for a fact of the world; traceable after; a cap; the report and 'come due now'; three of them (the sealed envelope, the swindle, the pen friend who rises)",
+   "state": "sketch",
+   "after": [
+    "rw-s1",
+    "sv-s2"
+   ],
+   "rows": [
+    "RW39-RW41",
+    "RW43",
+    "RW48",
+    "RW50"
+   ],
+   "touches": [
+    "src/PhobosRadio/Services/WorldAffair.cs",
+    "src/PhobosRadio/Services/WorldPost.cs",
+    "scripts/query-save.py",
+    "examples/DthorgaMailExample/",
+    "record: docs/development/radio-mail.md",
+    "record: docs/development/mail-and-data-connections.md"
+   ]
+  },
+  {
+   "id": "rw-s5",
+   "name": "The board: notices worked out from the world while its window is open, each as old as what its poster knows; everyday news made true",
+   "state": "sketch",
+   "after": [
+    "rw-s1"
+   ],
+   "waits": [
+    "card rw-board (docs/development/research-letters-and-payback.md): where the board lives, or whether it is built"
+   ],
+   "rows": [
+    "RW29",
+    "RW30"
+   ],
+   "touches": [
+    "record: docs/development/colony-gazette.md",
+    "record: docs/development/mail-and-data-connections.md"
+   ]
+  },
+  {
+   "id": "rw-s6",
+   "name": "Payback from a town's real state: a result that is a thing, given and never bought; honours and a name on the world; what a town learnt showing in its trade; the two limits on all payback",
+   "state": "sketch",
+   "after": [
+    "rw-s2"
+   ],
+   "rows": [
+    "RW13",
+    "RW14",
+    "RW38",
+    "DL75"
+   ],
+   "touches": [
+    "src/PhobosRadio/Services/JointResearch.cs",
+    "config/trade-stock.json",
+    "record: docs/development/radio-data-links.md",
+    "record: docs/development/chemistry-fine-chemicals.md"
+   ]
+  },
+  {
+   "id": "rw-s7",
+   "name": "New asks, as data: go and look, a count over a season, a specimen, a trial plot, computer hours, a talk on tape, repeat our experiment",
+   "state": "sketch",
+   "after": [
+    "rw-s2"
+   ],
+   "rows": [
+    "RW1"
+   ],
+   "touches": [
+    "src/PhobosRadio/Defs/JointAskDef.cs",
+    "src/PhobosRadio/Services/JointAsks.cs"
+   ]
+  },
+  {
+   "id": "rw-s8",
+   "name": "The appointed hour: several towns observe one real event at once",
+   "state": "sketch",
+   "after": [
+    "rw-s6"
+   ],
+   "rows": [
+    "RW2"
+   ]
+  },
+  {
+   "id": "rw-s9",
+   "name": "The prize question: a town's academy sets a question from what it truly lacks",
+   "state": "sketch",
+   "waits": [
+    "card rw-prize (docs/development/research-letters-and-payback.md)"
+   ],
+   "rows": [
+    "RW3"
+   ]
+  },
+  {
+   "id": "rw-s10",
+   "name": "The gathering: a yearly meeting at a real town, by travel or by radio",
+   "state": "sketch",
+   "waits": [
+    "card rw-gathering (docs/development/research-letters-and-payback.md)"
+   ],
+   "rows": [
+    "RW4"
+   ]
+  },
+  {
+   "id": "rw-s11",
+   "name": "Reading written up as a review; a specimen lent; the colony as a town's subject of study",
+   "state": "sketch",
+   "after": [
+    "rw-s2"
+   ],
+   "rows": [
+    "RW5-RW7"
+   ]
+  },
+  {
+   "id": "rw-s12",
+   "name": "A method sheet works where it hangs",
+   "state": "sketch",
+   "waits": [
+    "card rw-method-sheets (docs/development/research-letters-and-payback.md)"
+   ],
+   "rows": [
+    "RW23"
+   ]
+  },
+  {
+   "id": "rw-s13",
+   "name": "Commissioned work, paid in stages in goods and favours",
+   "state": "sketch",
+   "after": [
+    "rw-s4",
+    "rw-s6"
+   ],
+   "rows": [
+    "RW15"
+   ]
+  },
+  {
+   "id": "rw-s14",
+   "name": "Research that pays in the person, further into the town, and in news",
+   "state": "sketch",
+   "after": [
+    "rw-s6",
+    "sv-s2"
+   ],
+   "rows": [
+    "RW16-RW18"
+   ]
+  },
+  {
+   "id": "rw-s15",
+   "name": "The academy's pages in the towns' papers; offprints as gifts",
+   "state": "sketch",
+   "waits": [
+    "the towns' own newspapers (GZ27 to GZ31, docs/development/colony-gazette.md), which are on no slice list"
+   ],
+   "rows": [
+    "RW25",
+    "RW26"
+   ]
+  },
+  {
+   "id": "rw-s16",
+   "name": "Carriers as data, new unasked kinds from real causes, new things to send, mail from those who are not friends, a post day",
+   "state": "sketch",
+   "after": [
+    "rw-s1",
+    "rw-s2"
+   ],
+   "waits": [
+    "the station on the air (MA36, docs/development/radio-mail-answers.md), for a listener's report only"
+   ],
+   "rows": [
+    "RW31-RW34",
+    "RW36"
+   ]
+  },
+  {
+   "id": "rw-s17",
+   "name": "The other long affairs",
+   "state": "sketch",
+   "after": [
+    "rw-s4"
+   ],
+   "waits": [
+    "each row's own wait: the weather balloon (WX5), the station on the air (MA36), the board (rw-s5), lending papers (MD14), the keepsake (gn-s8) where that mod is in the game"
+   ],
+   "rows": [
+    "RW42",
+    "RW44-RW47",
+    "RW49",
+    "RW51-RW61"
+   ]
+  },
+  {
+   "id": "rw-s18",
+   "name": "The grim ways of research, each with its setting: the anatomy table, a researcher taken, a trial written up",
+   "state": "sketch",
+   "after": [
+    "fc-s12"
+   ],
+   "rows": [
+    "RW9",
+    "RW10",
+    "RW12"
+   ]
+  },
+  {
+   "id": "rw-s19",
+   "name": "What a prisoner's town was researching, as one more thing that can be truly known",
+   "state": "sketch",
+   "after": [
+    "sv-s19"
+   ],
+   "rows": [
+    "RW11"
+   ]
+  },
+  {
+   "id": "rw-s20",
+   "name": "Review before the last step (adopted from joint research, as its record left it)",
+   "state": "sketch",
+   "rows": [
+    "DL76"
+   ]
+  },
+  {
+   "id": "rw-s21",
+   "name": "A season away (adopted from joint research, as its record left it)",
+   "state": "sketch",
+   "rows": [
+    "DL78"
+   ]
+  },
+  {
+   "id": "rw-s22",
+   "name": "Rounds overheard (adopted from joint research, as its record left it)",
+   "state": "sketch",
+   "rows": [
+    "DL79"
+   ]
+  },
+  {
+   "id": "rw-s23",
+   "name": "Research taken (adopted from joint research, as its record left it)",
+   "state": "sketch",
+   "rows": [
+    "DL86"
+   ]
+  },
+  {
+   "id": "rw-s24",
+   "name": "A town in hard times writes (MA22, offered on 7 Dec 2026 and not chosen; put again)",
+   "state": "sketch",
+   "after": [
+    "rw-s1"
+   ],
+   "waits": [
+    "card rw-ma22 (docs/development/research-letters-and-payback.md)"
+   ],
+   "rows": [
+    "MA22"
+   ]
+  }
+ ]
+}

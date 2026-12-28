@@ -424,7 +424,10 @@
     {
       "id": "fa-s8",
       "name": "Commanders (generation 2)",
-      "state": "sketch"
+      "state": "sketch",
+      "after": [
+        "rw-s1"
+      ]
     }
   ]
 }

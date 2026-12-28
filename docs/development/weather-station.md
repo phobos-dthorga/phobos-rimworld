@@ -218,3 +218,5 @@ Answered by card on 3 Dec 2026. The agent's lean is first in each row.
 - **RimWorld 1.7's code** (Ludeon Studios), summarised in our own words: `WeatherDecider`, `TileTemperaturesComp`, `Plant`.
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X24, the farm office: the forecast and frost warning at a desk by the fields.
+
+**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): WX5's balloon label, posted back by whoever finds it, is the same shape as the drift bottle (RW42): built as a long affair, never a mechanism of its own.

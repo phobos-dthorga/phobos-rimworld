@@ -1372,3 +1372,5 @@ Each slice waits for the owner's word.
 **Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV48, SV50 and SV67 to SV71: embassy sleeves and stacks as hostages; the spies and puppets among them are open **as sketches only** (the owner's card `sv-spies`, 27 Dec 2026). The rest of DY6 stays left for later.
 
 **Linked from [D'thorga Genomes](genomes.md)** (29 Dec 2026, design only): proposed kinds of treaty beside DP1's: marriage (GN66) and "neither reads the other's people" (GN67); a reading found out as a proposed entry in the trust ledger (DS7); a governor of the House's blood or name as the start of a cadet house (CS5; GN71). Other houses' lines are slice `gn-s10`, a sketch.
+
+**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): CS8 (a client rises by research the colony shares) is the road RW17 takes for a client state: research that reaches a town's harvest, its sickness and its strength in a war. For any other town it goes through the living economy.

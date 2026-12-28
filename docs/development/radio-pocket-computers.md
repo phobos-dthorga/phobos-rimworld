@@ -269,3 +269,5 @@ Read on 4 Dec 2026 in the summaries of a web search, not in full.
   keys. Which page said which was not checked.
 - **[S2]** Wikipedia, [Timing advance](https://en.wikipedia.org/wiki/Timing_advance): the time a GSM phone's signal may take limits a cell to about 35 km.
 - **[S3]** A search of the Steam Workshop for phones, laptops and cell masts found none that gives colonists a working phone or laptop. A search that finds nothing proves little.
+
+**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): PT4's paper work from bed would include writing a review from a full folder (RW5) and reading the board (RW29).

@@ -397,14 +397,14 @@ On the owner's word of 4 Dec 2026: "Go with both Slice 5 and 6, please! ^ ^" [O]
 | A quarrel | Two real towns within 45 tiles of each other, and your word changes what both factions think of you |
 | People you have met, and kin | The same person as in the game, and the same one walks in if they ask to come and you say yes |
 | Not for you | Opened, it holds that town's real prices or one of the game's own quests; or only that somebody misses somebody |
-| **Everyday news** | **Made up** [simplification]: towns have no weddings or harvests of their own in the game |
+| **Everyday news** | **Made up** [simplification]: towns have no weddings or harvests of their own in the game. **No longer true of the world** (29 Dec 2026): towns have real harvests, halls, wars and pasts since, and [RW30](research-letters-and-payback.md) would have the news read them (design only) |
 
 **What differs from the design, or was settled while building [A]:**
 
-- **How often:** a letter from a town, kin or a stray one about every 6 days, and one from a stranger about every 9, taken over a long time, and never two such within a day. Rules Def, `worldTownDays` and `worldStrangerDays`.
+- **How often:** a letter from a town, kin or a stray one about every 6 days, and one from a stranger about every 9, taken over a long time, and never two such within a day. Rules Def, `worldTownDays` and `worldStrangerDays`. **Nothing caps the total of unasked mail**; the owner chose one budget for all of it on 29 Dec 2026 ([RW28](research-letters-and-payback.md#the-owners-answers-29-dec-2026); design only).
 - **An answer is mail, and counts when it is there.** It can be lost or called back, and the question then stands again for three days.
 - **Silence costs nothing by itself** but that the same town writes less, until you answer it once.
-- **Whether a stranger is honest is settled when they write, and their letter reads the same either way.** A test holds the words to that. One prince in six, one seller of oil in six, one map in five and two sick children in five are true. A prince asks three times at most, for half as much again each time.
+- **Whether a stranger is honest is settled when they write, and their letter reads the same either way.** A test holds the words to that. One prince in six, one seller of oil in six, one map in five and two sick children in five are true. A prince asks three times at most, for half as much again each time. **These rolls are to become a fact of who wrote** [O, card 4 of 29 Dec 2026, [RW35](research-letters-and-payback.md#the-owners-answers-29-dec-2026)]: design only, and the rolls stand until it is built.
 - **A child who was real and whom nobody helped dies**, and one letter says so. No goodwill is lost; everybody at home feels it for six days.
 - **A doctor's letter may be enough**: 4 % for each level of Medical, 70 % at most. If it is not, the medicine can still be brought.
 - **Goods that come with a letter are set down where traders' goods land** [simplification]: whoever carried them is not seen.
@@ -676,3 +676,5 @@ Read on 4 Dec 2026. Figures are the authors'; how they are used here is ours, an
   noise is over the simulator's 3 kHz. Simulator by Rick Muething, KN6KB, and Tom Lafleur, KA6IQA.
 - **[S5] Wikipedia**, ["Automatic Packet Reporting System"](https://en.wikipedia.org/wiki/Automatic_Packet_Reporting_System) (secondary): Bob Bruninga, WB4APR, its speed and its relays. That Winlink is a registered mark was seen
   in a search summary only.
+
+**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): one budget for every unasked letter (RW28), carriers as data (RW31), new kinds from real causes (RW32 to RW34), the stranger's honesty from who wrote (RW35), and a letter's affair that may wait for a fact of the world in place of a date (RW39 to RW61).

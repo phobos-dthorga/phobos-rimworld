@@ -68,3 +68,5 @@ Each card as put, the chosen option first.
 | N3 | Can you run one of your own? | **Orders and deception** (recommended): one-way orders to far client states, and false traffic to mislead | Orders to clients only · Not ours |
 
 **Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV67: an agent in place would take orders by numbers station. Open as a sketch only (the owner's card `sv-spies`, 27 Dec 2026).
+
+**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): NS5's pad pays off long after the logs were kept. If it is built with a letter, that letter is a long affair (RW39) and draws on the one budget for unasked mail (RW28).

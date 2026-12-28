@@ -233,3 +233,5 @@ add a setting then XD". Against the lean: IG17 is always shown and IG18 is not b
   machine's main button, taking no tile (GB7, card `gz-guide`).
 - The other seven answers match the design as written: IG5 to IG7 come first; IG14 is in slice 3; IG11 becomes a gate failure once
   every player-facing Def has its page; IG12 stays a report.
+
+**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): a new kind of paper, mail or payback needs its guide page in the slice that builds it.

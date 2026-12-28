@@ -431,3 +431,5 @@ loot and trader distributions; Kenshi's, its traders' inventories. The rule (`ru
 game-free.
 
 **Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV58 and SV76: our merchants never stock the other mod's goods (the owner's card `sv-their-goods`, 27 Dec 2026: "No").
+
+**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): a new item from that record (a medal, a certificate, a method sheet, a specimen) needs its row in `config/trade-stock.json` in the slice that builds it; RW14 would have a town stock what it learnt to make.

@@ -398,3 +398,5 @@ Read as search excerpts on 29 Dec 2026; the papers themselves were not opened. N
 - National Bureau of Economic Research working paper 16874, on adopted heirs in Japanese family firms (its authors not read here):
   [the paper](https://nber.org/system/files/working_papers/w16874/w16874.pdf).
 - [Gene Data Center](https://steamcommunity.com/sharedfiles/filedetails/?id=3861825968) by Eclair155: its Def, read in the owner's game.
+
+**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): GN41's keepsake would hold a letter to be opened in five years (RW33, RW61) where this mod is in the game; the waiting is that record's. Slice `gn-s8` is unchanged.

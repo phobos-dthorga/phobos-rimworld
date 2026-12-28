@@ -633,3 +633,5 @@ Every option offered is here; what was chosen is bold.
 **Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV56: a sleeve's death is not an obituary; returns, copies and arrivals by link are news; the paper is a witness to dealings.
 
 **Linked from [D'thorga Genomes](genomes.md)** (29 Dec 2026, design only): births, deaths and marriages are gathered already (GZ1); a claim to be an heir and a named heir would be new facts (GN54, GN69). A kin secret printed is known to whoever reads the issue (GZ12; GN24).
+
+**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): **GZ28 governs the board** (RW29): each notice holds what its poster knows, with its age, and two towns may disagree honestly. The towns' digest (GZ29) would be read there. The academy's pages (RW25) wait on the towns' own papers (GZ27 to GZ31), which are on no slice list. The colony as a town's subject of study (RW7) reads only the facts GZ1 gathers.

@@ -649,6 +649,9 @@
       "id": "wi-s6",
       "name": "Dealings: offers, shares, undercutting, the kits' other users",
       "state": "sketch",
+      "after": [
+        "rw-s1"
+      ],
       "rows": [
         "IN37",
         "IN41",

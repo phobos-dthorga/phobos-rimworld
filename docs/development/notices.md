@@ -72,3 +72,5 @@ The rule (`NoticeRule`, `MailboxRule`'s grades and ways) is game-free and would 
 own letter and line at the top of the screen) and a keeper where it has a mailbox; the kind Def is the game's own Def type.
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X27: a notice may name the desk or device that can act on it, and open there.
+
+**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): every new unasked letter is a kind on this layer, and the one budget (RW28) sits above each kind's loudness; the board (RW29) never raises a notice.

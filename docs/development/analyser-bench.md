@@ -91,3 +91,5 @@ vehicle. AB4 runs on the camp's existing set-out code.
 - The game's own Defs, read with `python scripts/query-defs.py show MultiAnalyzer` and `show HiTechResearchBench`.
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X9: the bench's findings arrive as pages of the patient's chart.
+
+**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): no new bench is added for research (rule 4 of that record); a specimen or a sample asked for in joint research would be read on this bench where it exists.

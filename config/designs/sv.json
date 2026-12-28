@@ -48,6 +48,8 @@
     "src/PhobosFramework/Correspondence/Correspondences.cs",
     "src/PhobosFramework/Settling/HeldMemories.cs",
     "src/PhobosRadio/Services/RadioLicences.cs",
+    "src/PhobosRadio/Services/JointResearch.cs",
+    "src/PhobosRadio/Things/JointPaper.cs",
     "mods/PhobosFramework/LoadFolders.xml",
     "config/code-guards.json",
     "config/patch-watch.json",
@@ -169,6 +171,9 @@
    "id": "sv-s9",
    "name": "Stored minds: at work, with mail, in fast time; the matrix as a computer; bit errors; the rogue core and the shelf",
    "state": "sketch",
+   "waits": [
+    "card rw-stored-mind-round (docs/development/research-letters-and-payback.md): does a stored mind's research count as bench work in a round of joint research"
+   ],
    "rows": [
     "SV17-SV22"
    ]

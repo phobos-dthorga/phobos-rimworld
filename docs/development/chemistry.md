@@ -419,3 +419,5 @@ Answered by card on 3 Dec 2026. The agent's lean is first in each row.
 - **US Chemical Safety Board**, ["West Fertilizer Explosion and Fire"](https://www.csb.gov/west-fertilizer-explosion-and-fire-/), final report 28 Jan 2016 (its page read, not the report).
 - **In our own records**: lime for nitrogen (Limestone Coast Landscape Board, 2021) and nutrients in grain (Summit Fertilizers), both in [soil rules](farming-soil.md#sources).
 - **Code read** on 3 Dec 2026: Dubs Bad Hygiene's 1.7 build (Dubwise); RimWorld 1.7's `PollutionGrid`, `CompPollutionPump`, `WaterBody` and `SurfaceTile`.
+
+**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): a culture, a key or a pattern given at the end of a joint project (DL75) would be built in slice `rw-s6`.

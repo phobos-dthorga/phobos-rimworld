@@ -181,3 +181,5 @@ flowchart LR
 [usgs-slides]: https://nctr.pmel.noaa.gov/education/ITTI/seismic/EQ_location_USGS.pdf
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X41: a device that sends can be found.
+
+**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): GL10's far shake may bring a town's letter asking what the colony felt. Such a letter draws on the one budget (RW28), and readings a town asks for are a kind of ask in joint research (RW1).

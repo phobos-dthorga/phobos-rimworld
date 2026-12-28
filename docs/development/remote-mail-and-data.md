@@ -235,6 +235,9 @@ built; each waits for the owner's word, and most wait for the slice named.
 | X48 | Vanilla Outposts Expanded, MD16: a record only; remote farms | An outpost's statements read on a device on the way there | **Lets** a visit be planned on the road | Tie-in, later |
 | X49 | The carried battery; [charge reserve](archive/charge-reserve.md) and [the house battery](archive/house-battery.md): built | A device's charge follows the shared rule: it warns, then shuts, never flat by surprise; it charges in a vehicle from the house battery | **Stops** a dead device with no warning | C#, 4 |
 | X50 | [History views](archive/history-views.md): part built | A device's ways home over time, drawn as links and signals already are | **Lets** a dead spot on a road be seen afterwards | C#, later |
+| X51 | [Research, letters and payback](research-letters-and-payback.md), RW29: a record only (added 29 Dec 2026) | The board read at any networked desk, and a notice answered from there | **Lets** the world be read from the workshop | C#, later |
+| X52 | The same record, RW19: a record only | A paper's real figure on a screen, drawn from the same records the desk's other pages read | **Lets** a paper be read where its subject is | C#, later |
+| X53 | The same record, RW39 and RW40: a record only | An affair that came due, seen from a desk: the first letter, the day, and what came of it | **Noticed by** whoever answers the next letter | C#, later |
 
 ### Left out, with the reason
 
@@ -310,7 +313,7 @@ switches machines (card 10).
 - **[O]** The four cards that followed: a little better treatment for a chart read; voice at every desktop; a desk that switches
   machines too; a device that keeps text, records and a few pictures.
 - **[O]** That there were more cross-links to find than the first plan's five.
-- **[A]** Every row, figure, grade and name; the record-file kind; all fifty cross-links and their slices; the order after slice 1;
+- **[A]** Every row, figure, grade and name; the record-file kind; all fifty cross-links and their slices (X51 to X53 were added on 29 Dec 2026 with another record); the order after slice 1;
   the four questions and their leans; X15's grade and setting.
 
 **Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): cross-link rows for an unassayed dose, a culture host and a dependency on a chart that travels. That record's cards were answered on 24 Dec 2026; rows here change with the slice that builds them.

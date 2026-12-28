@@ -250,10 +250,11 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Data over the radio](radio-data-links.md) (3 Dec 2026): speeds, satellites, microwave, joint research (DL1 to DL81). Built: slices 1 to 7, J1-J5.
 - [The hydrogen line](radio-hydrogen-line.md) (3 Dec 2026): radio astronomy, HL1 to HL20. Built, a telescope in orbit too (0.185.0).
 - [Radio mail](radio-mail.md) (4 Dec 2026): inbox, postmarks, mail that waits and crosses by HF. All six slices built (0.197.0), but ML24.
-- [Mail and data from anywhere](remote-mail-and-data.md) (14 Dec 2026): networked desk, patient records, far devices; RMD1-29, X1-50. Slice 1 built (0.467.0).
+- [Mail and data from anywhere](remote-mail-and-data.md) (14 Dec 2026): networked desk, patient records, far devices; RMD1-29, X1-53. Slice 1 built (0.467.0).
 - [A laptop, a pocket terminal and a phone](radio-pocket-computers.md) (4 Dec 2026): mail, text, cells, letters. Letters' faults built; devices design only.
 - [A radio station for music and talk](radio-broadcast-station.md) (4 Dec 2026): hosts, tapes, fans, crews, towns; BR1 to BR49. Design only.
 - [Care, friends and frenemies by mail](radio-care-mail.md) (5 Dec 2026): therapy, tapes, pen pals; CL1-CL44. Built whole (0.227.0); six pictures wait.
+- [Research, letters and payback](research-letters-and-payback.md) (29 Dec 2026): ways to research, real papers, a mail budget; RW1-RW61. Design only.
 - [A living region](living-region.md) (4 Dec 2026): towns' radios, air, crossfire, traffic by land and sea. Slices 1, 2, 4, G, H, I1 built.
 - [A living economy](living-economy.md) (9 Dec 2026): booms and recessions from honest data, RimPacts set by ours, graphs, shares. Slice 1 built (10 Dec).
 - [The living economy: five new directions](living-economy-next.md) (10 Dec 2026): five directions; frost loss and the whole almanac built.

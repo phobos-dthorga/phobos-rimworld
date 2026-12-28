@@ -408,3 +408,5 @@ page itself. Nothing here implies that any of these authors endorses our design.
   (read with `scripts/query-defs.py`), `Pawn_NeedsTracker.NeedsTrackerTickInterval` (every 150 ticks), `TimeAssignmentDefOf`,
   `IncidentWorker_Disease.PotentialVictims` and `IncidentWorker_DiseaseHuman.PotentialVictimCandidates`. Ours: `SettleUpRule`,
   `SealedAir`, `InsideLayout`, `RoomLedgers`, `JointNet`.
+
+**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): answers written aboard wait and go together when she sends the mail (PE26 to PE30, built), which is the shape of a post day (RW36).

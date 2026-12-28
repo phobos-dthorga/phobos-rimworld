@@ -67,7 +67,7 @@ own papers and their hours of practice, and their pen pals' letters stop.
 | SV89 | **What holds the pawn itself is told** | "This person is now that body" is raised once a move, never during a cast. Correspondences, held memories, base defenders, lent people and people met change the pawn they point at | Once a move | None |
 | SV90 | **The sorting table** | The next heading. Every use is sorted once, by hand, in the change that converts it | None | None |
 | SV91 | **What was already left behind is found** | The first time our tie-in meets a mind with no number of ours, it takes the person its last body was. Saya Lisitsin's hours, left under an old number in the owner's save, come back this way | Once a mind | None |
-| SV92 | **A guard keeps it so** | A new use of a person's number or load ID in our code fails the gate's "code guards" until it asks `PersonOf`, or is listed as the body's with its reason | At the gate | None |
+| SV92 | **A guard keeps it so** | A new use of a person's number, load ID or `ThingID` text (the third added 29 Dec 2026: joint research uses it) in our code fails the gate's "code guards" until it asks `PersonOf`, or is listed as the body's with its reason | At the gate | None |
 | SV93 | **Lists count a person once** | While somebody casts, our colonist lists show one line for them, at the body they are awake in, with "resting at home" beside it. An old corpse is never listed as the person who left it | A check while a list is drawn | None |
 
 ### Mind or body
@@ -81,10 +81,17 @@ own papers and their hours of practice, and their pen pals' letters stop.
 | What they have read in the gazette, and news of their life | The marks a doctor leaves |
 | Who they are to a client state, a town, a base's defence | Which vehicle seat it is in |
 | Who they are to a house, by name and by mind ([D'thorga Genomes](genomes.md), GN23) | Its genome file, and how well it was read (GN23) |
+| Bench work done this round of joint research, and whose name is on a paper (added 29 Dec 2026) | The paper itself, wherever it lies |
 
 **The genome stays with the body** [A] (added 29 Dec 2026 with [D'thorga Genomes](genomes.md), design only): a genome file describes the body it was
 read from, so it is listed as the body's under SV92's guard when that mod's first slice (`gn-s2`) is built, after this one. **Nothing
 this slice builds changes.**
+
+**Joint research names a person by a fourth form** [C] (added 29 Dec 2026 with [research, letters and payback](research-letters-and-payback.md#a-fault-in-a-slice-that-has-its-go-sv-s2)):
+the audit counted a person's number, their load ID and the pawn itself. `JointResearch.Count()` keeps each person's research record
+under the pawn's `ThingID` text, and a paper saves its home author the same way (`PhobosPaperHomeAuthorId`). Unsorted, a person's bench
+work would not be counted for the round in which they moved, and an author would lose "my name is on a paper". **Both follow the
+mind**, and `sv-s2` in `config/designs/sv.json` names `JointResearch.cs` and `JointPaper.cs` since that day.
 
 **"Searched" is on both sides on purpose** [A]: the person stays known after a move, and a body lying in the grass has still had its
 pockets emptied.
@@ -503,3 +510,5 @@ because it answers a wait in another design, the leash (FC40): "a person to hold
 
 **What would have to be asked before it is firmed:** the go for spies at all, whether a player's leader can be done the same way, and
 whether a puppet knows.
+
+**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): the fault above, in `sv-s2`. RW11 (what a prisoner's town was researching) is one more thing that can be truly known, in a slice that comes after `sv-s19`. A name on the world, a specialist's standing and a pen friend who rises (RW13, RW16, RW50) follow the mind.

@@ -655,3 +655,5 @@ Asked by question cards after this read; each card as put, the chosen option fir
 **Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): the measure of sickness in towns that withholding a cure waits on. That record's cards were answered on 24 Dec 2026; rows here change with the slice that builds them.
 
 **Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV55 and SV75: sleeve insurance, and an organ price that falls as it is flooded.
+
+**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): EC16 (what towns pay follows their means) is the rule payback from a town's real state rests on (RW37); research that reaches a town's harvest or its sickness goes through this economy (RW17).
