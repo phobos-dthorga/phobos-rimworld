@@ -129,6 +129,7 @@ public static class HomePrinting
         var print = new PrintWaiting { def = def, content = content, home = there.Parent, from = from, id = nextId++, arrived = Find.TickManager.TicksAbs };
         if (!DataFiles.Arrive(there, print))
         {
+            NeverPrinted(content);
             content.Destroy();
             return false;
         }
@@ -140,8 +141,15 @@ public static class HomePrinting
     internal static bool Lose(PrintWaiting print)
     {
         if (!waiting.Remove(print)) return false;
+        NeverPrinted(print.content);
         print.content?.Destroy();
         return true;
+    }
+
+    /// <summary>Something is lost before anybody printed it: a paper's other town still has it (Radio 0.586.0).</summary>
+    static void NeverPrinted(Thing? content)
+    {
+        if (content is JointPaper paper) PaperPromises.Lost(paper, printed: false);
     }
 
     /// <summary>The next thing to print at a home, or null.</summary>

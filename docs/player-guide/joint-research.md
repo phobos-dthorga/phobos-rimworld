@@ -119,4 +119,13 @@ Intellectual and is in a better mood.
    folder, to a research bench, reads it for about an hour with a bar over the bench, and puts it back on a shelf. The task is
    **Read papers for research**, just above the game's own research. Colonists still read papers for fun too.
 
+**The figure is real where the game keeps figures**: work done by skill, the year's weather, words heard by radio, and more. It then has numbers on its axes and says what they are from. Otherwise it is a sketch, and says so. Space and strategic weapons only have sketches.
+
+**The results paper also:**
+
+- **Thanks by name** whoever carried the papers or samples, read them out, took a picture or worked on the town's own question: **+2** for four days.
+- **Leaves a question open**, about places colder, warmer, higher or wetter than both of yours. Finish other research in the same field with a town, at a home in such a place, and a fourth paper, a **reply**, is written.
+
+**If a paper is lost**, ask the town for its copy: **Mail and data**, then **Ask**. It works once for each paper. **If that town has fallen, yours is the last copy.** Somebody may write and ask for one, and a town you send it to keeps it for you too.
+
 **To put papers in a folder**: select one, press **Papers**, tick two or more, then **New folder**. A folder holds 24 and takes one place on a shelf. **If it burns, its papers burn with it.**

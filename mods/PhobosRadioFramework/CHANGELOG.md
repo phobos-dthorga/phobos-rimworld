@@ -5,6 +5,42 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.586.0] - 2026-12-29 - Draft
+
+Joint research papers keep the promises they make (docs/development/research-letters-and-payback.md, slice rw-s3, rows RW19 to RW22 and RW27), on the owner's go of 29 Dec 2026 and their card 3 (real
+figures "wherever the game has them"). Agent-authored, for the owner's review: which figures each field shows; every word in the papers, letters and messages; how far is far enough for an open question
+(15 °C, 800 m, 1,000 mm of rain); 6 goodwill for a copy of a last paper, and 3 lost with those whose town it was; +2 mood for being thanked. It no longer waits for the work that would let a person be known in a new body (toward slice sv-s2, not built). No setting is added,
+removed or given a new default.
+
+### Added
+
+- **Research papers show real figures from your colony.** Where the game keeps figures for a field, the chart is drawn from them: work done by skill, the year's weather, words heard from each town.
+  It has numbers on its axes and says what they are from. If they show nothing, the paper says that too.
+- **A lost paper can be had again.** The town you wrote it with has a copy. If yours burns or is left behind, ask for it in **Mail and data**, under **Ask**. This works once for each paper, and for
+  papers you already have.
+- **When a town falls, your papers with it are the last copies.** Somebody may write and ask for one: its own people elsewhere, whoever took it, or strangers. A town you send one to keeps it for you as
+  well.
+- **A results paper leaves an open question, and you can answer it.** It asks about places colder, warmer, higher or wetter than both of yours. Finish other research in the same field with a town, at a
+  home in such a place, and a fourth paper is written: a reply.
+- **Papers thank the people who helped.** Whoever carried the papers or the samples, read them out, took the picture or worked on the town's own question is named, and is glad of it for four days.
+
+### Changed
+
+- **A chart with nothing measured in it says that it is a sketch**, on the papers you already have too.
+
+### Save compatibility
+
+- Safe to update mid-game. Papers from before keep their words and their charts. Going back to an older version afterwards forgets which papers were lost and which questions are open, and a paper with real
+  figures shows a sketch.
+
+### For modders
+
+- **A new Def type, JointFigureSourceDef**, says where a paper's figure comes from. A figure with a point for each colonist needs no code. Fields of yours have sketches until one names them.
+- JointPaperKindDef has leavesQuestion and thanksHelpers, and its worker has Prepare and Written.
+- **What a paper says of its figure is a pack of its own**, PhobosRadio_JointPaperFigures: include it to use figure in your words. If you patched figure lines into PhobosRadio_JointPaperWords, move them.
+- A paper's words may ask real, hasQuestion, hasHelp and met, and use counted, where and helped. The comment at the top of JointPapers.xml says when.
+- Dialog_JointPaper is opened with Open, or made with something that reads a PaperSheetView.
+
 ## [0.585.0] - 2026-12-29 - Draft
 
 Two upgrades show what they are (docs/development/fittings-catalogue.md): slice fg-s7.1, row FG9, on the owner's go of 29 Dec 2026. Needs D'thorga Framework 0.972.0. No setting is added, removed or given a

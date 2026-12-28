@@ -54,7 +54,8 @@ public class OldKindsRuleTests
     [Fact]
     public void Every_old_name_is_a_Def()
     {
-        Assert.Equal(new[] { OldKindsRule.Findings, OldKindsRule.Method, OldKindsRule.Results }, Names(Kinds, "JointPaperKindDef"));
+        // A kind added since stands after them (Radio 0.586.0 added a reply); no old paper is one.
+        Assert.Equal(new[] { OldKindsRule.Findings, OldKindsRule.Method, OldKindsRule.Results }, Names(Kinds, "JointPaperKindDef").Take(3));
         Assert.Equal(new[] { OldKindsRule.Mail, OldKindsRule.Voice, OldKindsRule.Road }, Names(Kinds, "JointWayDef"));
         // Steps before microwave, as each look asked them; a satellite last, as it takes whatever is left.
         Assert.Equal(new[] { OldKindsRule.Steps, OldKindsRule.Microwave, OldKindsRule.DataRadio, OldKindsRule.Satellite }, Names(Routes, "MailRouteDef"));
@@ -63,7 +64,7 @@ public class OldKindsRuleTests
     [Fact]
     public void Papers_are_written_when_they_were()
     {
-        List<XElement> papers = Of(Kinds, "JointPaperKindDef");
+        List<XElement> papers = Of(Kinds, "JointPaperKindDef").Take(3).ToList(); // the three there were
         Assert.Equal(1.0 / 3, ShippedDefs.Figure(papers[0], "writtenAt"), 6);
         Assert.Equal(2.0 / 3, ShippedDefs.Figure(papers[1], "writtenAt"), 6);
         Assert.Null(papers[2].Element("writtenAt"));

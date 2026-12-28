@@ -29,6 +29,17 @@
     <order>20</order>
     <stage>2</stage>
     <withLastWord>true</withLastWord>
+    <leavesQuestion>true</leavesQuestion>
+    <thanksHelpers>true</thanksHelpers>
+  </Phobos.Radio.JointPaperKindDef>
+
+  <!-- With the last word on a project finished in the kind of place that an earlier results paper's open question asks about, in the same field (Radio 0.586.0). -->
+  <Phobos.Radio.JointPaperKindDef>
+    <defName>PhobosRadio_PaperReply</defName>
+    <label>reply</label>
+    <workerClass>Phobos.Radio.Services.JointPaperReply</workerClass>
+    <order>30</order>
+    <words>PhobosRadio_ReplyPaperWords</words>
   </Phobos.Radio.JointPaperKindDef>
 
   <!-- The ways of a round. -->

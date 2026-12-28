@@ -522,6 +522,56 @@
     </rulePack>
   </RulePackDef>
 
+  <!-- Somebody wants the last copy of what was found out with a town that has fallen (Radio 0.586.0; docs/development/research-letters-and-payback.md, RW21). topic: own, the fallen town's own
+       people; taker, whoever holds it now; other, anybody else. Written by the papers' code alone. -->
+  <Phobos.Radio.WorldLetterDef>
+    <defName>PhobosRadio_LastCopy</defName>
+    <label>the last copy</label>
+    <workerClass>Phobos.Radio.Services.WorldLetterLastCopy</workerClass>
+    <from>Town</from>
+    <weight>0</weight>
+    <everyDays>0</everyDays>
+    <kind>PhobosRadio_TownAsks</kind>
+    <grade>Priority</grade>
+    <words>PhobosRadio_LastCopyWords</words>
+    <facts><li>fallen</li><li>author</li><li>title</li><li>about</li></facts>
+    <topics><li>own</li><li>taker</li><li>other</li></topics>
+    <answerDays>12</answerDays>
+    <thenDays>2~4</thenDays>
+    <goodwill>6</goodwill>
+  </Phobos.Radio.WorldLetterDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_LastCopyWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject->Is there still a copy of "[title]"?</li>
+        <li>r_subject->About the work of [author]</li>
+        <li>r_subject(topic==own)->What is left of [fallen]</li>
+        <li>r_letter->[hello]\n\n[who] [want]\n\n[offer]\n\n[bye]</li>
+        <li>who(topic==own)->[fallen] was ours. We have been through everything that was carried out of it, and there are no papers.</li>
+        <li>who(topic==own)->We write for [fallen], as nobody is left there who can. [author] worked on [about] with one of yours, and we are told that it was finished.</li>
+        <li>who(topic==taker)->We hold [fallen] now. Think of that what you like. The shelves in the room where [author] worked were empty when we came to them.</li>
+        <li>who(topic==taker)->[fallen] is ours these days, and it has fallen to me to put its workroom in order. There is a desk with the name of [author] on it, and nothing in the desk.</li>
+        <li>who(topic==other)->You will not know us. We heard that [fallen] is gone, and that somebody there had worked on [about] with one of yours.</li>
+        <li>who(topic==other)->We never met [author]. We only heard of the work on [about], and then that [fallen] was no more.</li>
+        <li>want->As far as anybody can tell us, yours is the only copy left of "[title]". Could one be made of it for us?</li>
+        <li>want->What we ask for is a copy of "[title]", and of whatever else the two of them wrote. Keep your own: we would not ask anybody for their last one.</li>
+        <li>want->We would like "[title]" to be in two places again. At present one careless candle would be the end of it.</li>
+        <li>offer->It would stand on a dry shelf here, and if yours were ever lost you would only have to write.</li>
+        <li>offer->We would keep it for you as well as for ourselves, and send it back the day you needed it.</li>
+        <li>r_thankssubject->"[title]" is here</li>
+        <li>r_thankssubject->There are two of them now</li>
+        <li>r_thanks->[hello]\n\n[came] [keep]\n\n[bye]</li>
+        <li>came->The copy came, every page of it, and it has been read twice already.</li>
+        <li>came->"[title]" stands on a shelf at [town], between a book on drains and a book on bees.</li>
+        <li>came(topic==own)->There are people here who knew [author]. They read it aloud, all of it, the tables too.</li>
+        <li>keep->If yours is ever lost, write to us. That is what the second one is for.</li>
+        <li>keep->It would take two fires now.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
   <Phobos.Radio.WorldLetterDef>
     <defName>PhobosRadio_TownFeast</defName>
     <label>an invitation</label>

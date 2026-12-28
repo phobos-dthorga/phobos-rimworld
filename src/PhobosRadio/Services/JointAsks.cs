@@ -451,7 +451,10 @@ public static class JointAsks
             given += take;
             return take;
         })) thing.Destroy();
-        if (given > 0) Brought(partner, given, caravan.PawnsListForReading.FirstOrDefault(pawn => pawn.IsColonist)?.LabelShort ?? "", caravan, "caravan");
+        if (given <= 0) return;
+        Pawn? by = caravan.PawnsListForReading.FirstOrDefault(pawn => pawn.IsColonist);
+        JointThanks.Note(partner, by, JointDeed.Hauled);
+        Brought(partner, given, by?.LabelShort ?? "", caravan, "caravan");
     }
 
     /// <summary>Samples among what reaches a town as a gift, by drop pod, by airdrop or by a supply run: they are taken out first, and the rest is the gift.</summary>

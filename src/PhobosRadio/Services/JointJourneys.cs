@@ -169,7 +169,7 @@ public static class JointJourneys
         switch (round.stage)
         {
             case JointRoundStage.ReadingOut:
-                if (Read(round, town)) Arrived(partner, round);
+                if (Read(partner, round, town)) Arrived(partner, round);
                 break;
             case JointRoundStage.There:
                 if (Find.TickManager.TicksGame >= round.readyAt) NotesReady(partner, round);
@@ -180,19 +180,21 @@ public static class JointJourneys
             case JointRoundStage.ReadingBack:
                 // With nobody left to read, the town's own mail may still bring them.
                 if (Visit(town) is not { CanRead: true }) ByMail(partner, round, town);
-                else if (partner.HomeMap is { } there && Read(round, town)) ReadHome(partner, round, there);
+                else if (partner.HomeMap is { } there && Read(partner, round, town)) ReadHome(partner, round, there);
                 break;
         }
     }
 
     /// <summary>An hour of reading, for as long as somebody there can be heard at home. True when all of it has been read.</summary>
-    static bool Read(JointRound round, Settlement town)
+    static bool Read(JointPartner partner, JointRound round, Settlement town)
     {
         if (Visit(town) is not { CanRead: true, Speaker: { } speaker }) return false;
         round.hours += 1f;
         round.visitor = speaker.LabelShort;
         speaker.skills?.Learn(SkillDefOf.Intellectual, RadioRulesDef.Current.jointVisitorLearning);
-        return round.hours >= JointWorkRule.VoiceHours(round.work, Figures);
+        if (round.hours < JointWorkRule.VoiceHours(round.work, Figures)) return false;
+        JointThanks.Note(partner, speaker, JointDeed.ReadOut);
+        return true;
     }
 
     static float TownHours(JointRound round) => round.last ? Figures.partnerLeastHours : (float)JointWorkRule.PartnerHours(round.work, Math.Max(1f, round.project?.Cost ?? 1f), Figures);
@@ -327,7 +329,12 @@ public static class JointJourneys
                 defaultDesc = "PhobosRadioJoint_HandOverPapersDesc".Translate(researcher, there),
                 icon = papers.def.uiIcon,
                 defaultIconColor = papers.def.uiIconColor,
-                action = () => HandOver(partner, Speaker(caravan)?.LabelShort ?? "", caravan, "caravan"),
+                action = () =>
+                {
+                    Pawn? by = Speaker(caravan);
+                    JointThanks.Note(partner, by, JointDeed.Carried);
+                    HandOver(partner, by?.LabelShort ?? "", caravan, "caravan");
+                },
             };
         if (partner.round is { stage: JointRoundStage.Ready or JointRoundStage.ReadingBack })
             yield return new Command_Action
@@ -363,6 +370,7 @@ public static class JointJourneys
         round.stage = JointRoundStage.Returning;
         round.carried = notes;
         CaravanInventoryUtility.GiveThing(caravan, notes);
+        JointThanks.Note(partner, Speaker(caravan), JointDeed.Carried);
         Messages.Message("PhobosRadioJoint_NotesTaken".Translate(partner.researcher.Named("RESEARCHER"), caravan.LabelCap.Named("CARAVAN")).Resolve(), caravan, MessageTypeDefOf.TaskCompletion, historical: false);
     }
 

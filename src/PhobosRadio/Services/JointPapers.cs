@@ -43,9 +43,18 @@ public static class JointPaperWords
             Fact("researcher", paper.TownAuthor);
             Fact("measure", paper.Measure);
             Fact("against", paper.Against);
+            Fact("counted", paper.Real?.counted);
+            LeftOpen? left = PaperPromises.Question(paper.QuestionId);
+            Fact("where", left == null ? null : PaperPromises.Words(left.question, left.limit));
+            string helped = JointThanks.Words(paper.Thanked, paper.Town);
+            Fact("helped", helped);
             request.Constants["stage"] = (paper.Kind?.stage ?? 0).ToString();
             request.Constants["kind"] = paper.Kind?.defName ?? "";
-            request.Constants["shape"] = JointFigureRule.Shape(paper.Seed).ToString();
+            request.Constants["shape"] = paper.Shape.ToString();
+            Says("real", paper.Real != null);
+            Says("hasQuestion", left != null);
+            Says("hasHelp", helped.Length > 0);
+            Says("met", paper.AuthorsMet);
             Says("hasThing", thing != null);
             Says("hasField", paper.Field != null);
             if (paper.Kind is { } kind) OthersCode.Run(kind, () => kind.Worker.Tell(paper, new LetterTold(Fact, (name, value) => request.Constants.TryAdd(name, value))));
@@ -75,6 +84,7 @@ public static class JointPapers
     {
         written = new HashSet<string>();
         storageTaught = false;
+        PaperPromises.Clear();
     }
 
     public static void ExposeData()
@@ -82,6 +92,7 @@ public static class JointPapers
         Scribe_Collections.Look(ref written, "PhobosJointPapersHad", LookMode.Value);
         Scribe_Values.Look(ref storageTaught, "PhobosJointPapersTaught");
         written ??= new HashSet<string>();
+        PaperPromises.ExposeData();
         if (Scribe.mode != LoadSaveMode.LoadingVars) return;
         // Before Radio 0.583.0: a number for each project, a bit for each of the three papers there were.
         Dictionary<string, int>? marks = null;
@@ -141,11 +152,24 @@ public static class JointPapers
         if (Had(project, kind) || AuthorOf(partner.lastColonist, reader, home) is not { } author) return false;
         written.Add(OldKindsRule.Mark(project.defName, kind.defName));
         JointPaper paper = Make(project, kind, author, home, partner.town, partner.faction, partner.townName, partner.researcher,
-            Gen.HashCombineInt(Gen.HashCombineInt(partner.id, GenText.StableStringHash(kind.defName)), project.shortHash));
+            Gen.HashCombineInt(Gen.HashCombineInt(partner.id, GenText.StableStringHash(kind.defName)), project.shortHash), paper => Fill(paper, partner, project, kind, home));
+        if (PaperPromises.Question(paper.QuestionId) is { } left) left.paper = paper.Title;
         HomePrinting.Wait(JointResearchDefOf.PhobosRadio_MailResearch, paper, home, partner.townName,
             "PhobosRadioPapers_Written".Translate(author.LabelShort.Named("PAWN"), partner.researcher.Named("RESEARCHER"), partner.townName.Named("TOWN"), paper.Title.Named("TITLE")).Resolve());
+        OthersCode.Run(kind, () => kind.Worker.Written(paper, partner, home));
         if (Seen.Wants("radio.joint-paper-written", null, kind.defName)) Seen.Note("radio.joint-paper-written", null, paper.Title + ", " + partner.townName, kind.defName);
         return true;
+    }
+
+    /// <summary>What a paper speaks of that is so (Radio 0.586.0): the town it can be asked for again from, its real figure where the game has one, its open question and whom it thanks.</summary>
+    static void Fill(JointPaper paper, JointPartner partner, ResearchProjectDef project, JointPaperKindDef kind, Map home)
+    {
+        paper.PartnerId = partner.id;
+        paper.Real = PaperFigures.For(paper.Field, home, paper.Seed);
+        if (kind.leavesQuestion) paper.QuestionId = PaperPromises.Leave(paper.Field, partner, home, paper.Seed)?.id ?? 0;
+        paper.AuthorsMet = JointThanks.WasThere(partner, paper.HomeAuthorId);
+        if (kind.thanksHelpers) paper.Thanked = JointThanks.Take(partner, paper.HomeAuthorId);
+        OthersCode.Run(kind, () => kind.Worker.Prepare(paper, partner, project, home));
     }
 
     /// <summary>Who signs for the colony: whoever did most of the work last sent, else whoever read the notes in, else the home's best researcher.</summary>
@@ -153,15 +177,18 @@ public static class JointPapers
         (name.Length == 0 ? null : PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_Colonists.FirstOrDefault(pawn => pawn.LabelShort == name)) ?? reader
         ?? home.mapPawns.FreeColonists.Where(pawn => !pawn.WorkTypeIsDisabled(WorkTypeDefOf.Research)).OrderByDescending(pawn => pawn.skills?.GetSkill(SkillDefOf.Intellectual).Level ?? 0).FirstOrDefault();
 
-    static JointPaper Make(ResearchProjectDef project, JointPaperKindDef kind, Pawn author, Map home, Settlement? town, Faction? faction, string townName, string researcher, int seed) =>
-        JointPaper.Make(new JointPaperFacts(kind, project.defName, project.label ?? project.defName, JointFields.Of(project), home.Parent.Label, author.Name?.ToStringFull ?? author.LabelShort, author.ThingID,
+    static JointPaper Make(ResearchProjectDef project, JointPaperKindDef kind, Pawn author, Map home, Settlement? town, Faction? faction, string townName, string researcher, int seed,
+        Action<JointPaper>? fill = null) =>
+        JointPaper.Make(new JointPaperFacts(kind, project.defName, project.label ?? project.defName, JointFields.Of(project), home.Parent.Label, author.Name?.ToStringFull ?? author.LabelShort, PeopleById.Of(author),
             townName, researcher, faction?.Name ?? "", faction?.def.techLevel ?? TechLevel.Industrial, faction?.Color ?? Color.gray, faction?.def.HasRoyalTitles ?? false, Find.TickManager.TicksAbs,
-            Gen.HashCombineInt(seed, Find.World.info.Seed)));
+            Gen.HashCombineInt(seed, Find.World.info.Seed)), fill);
 
-    /// <summary>It has been printed: a good moment for the colonist whose name is on it.</summary>
+    /// <summary>It has been printed: a good moment for the colonist whose name is on it, and for those it thanks. A copy of one that was lost is no news to them.</summary>
     internal static void Printed(JointPaper paper)
     {
-        if (PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_Colonists.FirstOrDefault(pawn => pawn.ThingID == paper.HomeAuthorId) is { needs.mood.thoughts.memories: { } memories } author)
+        if (paper.Reprint) return;
+        JointThanks.Printed(paper);
+        if (PeopleById.Find(paper.HomeAuthorId) is { needs.mood.thoughts.memories: { } memories } author)
         {
             memories.TryGainMemory(JointResearchDefOf.PhobosRadio_NameOnPaper);
             if (Seen.Wants("radio.joint-paper-printed", author)) Seen.Note("radio.joint-paper-printed", author, paper.Title);
@@ -249,7 +276,11 @@ public static class JointPapers
         foreach (ResearchProjectDef project in projects)
             foreach (JointPaperKindDef kind in JointPaperKindDef.InOrder)
             {
-                JointPaper paper = Make(project, kind, author, map, town, town.Faction, town.Label, JointResearchers.Of(town).Name, Rand.Int);
+                JointPaper paper = Make(project, kind, author, map, town, town.Faction, town.Label, JointResearchers.Of(town).Name, Rand.Int, paper =>
+                {
+                    paper.Real = PaperFigures.For(paper.Field, map, paper.Seed);
+                    if (kind.thanksHelpers) paper.Thanked.Add(new JointHelp { id = PeopleById.Of(author), name = author.LabelShort, deed = (JointDeed)Rand.Range(0, 5), times = 1 });
+                });
                 GenPlace.TryPlaceThing(paper, cell, map, ThingPlaceMode.Near);
                 text.AppendLine("--- " + paper.Title).AppendLine(paper.FlavorUI).AppendLine();
             }

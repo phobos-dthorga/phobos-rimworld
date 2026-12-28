@@ -42,14 +42,18 @@ OWN_SYMBOL = {'asked': 'ask', 'count': 'ask', 'gave': 'thanks', 'helper': 'thank
 FRAME = ('notes', 'asks', 'again', 'done', 'hasPaper', 'hasThanks', 'hasColonist', 'learnt')
 # What they write of their own accord (Radio 0.171.0): nothing has been sent, so no line of these may speak of the work done.
 OWN_WORDS = ('hello', 'promise', 'quiet', 'shut', 'owed')
-PAPER_ONLY_IF = {'thing': ('hasThing', 'true'), 'field': ('hasField', 'true'), 'measure': ('hasField', 'true'), 'against': ('hasField', 'true')}
+PAPER_ONLY_IF = {'thing': ('hasThing', 'true'), 'field': ('hasField', 'true'), 'measure': ('hasField', 'true'), 'against': ('hasField', 'true'), 'counted': ('real', 'true'),
+                 'where': ('hasQuestion', 'true'), 'helped': ('hasHelp', 'true')}
+FIGURES = 'PhobosRadio_JointPaperFigures'
+PROMISES_CODE, SOURCES = SERVICES / 'PaperPromises.cs', RADIO / 'PaperFigures.xml'
+QUESTIONS_CODE = ROOT / 'src' / 'PhobosRadio' / 'Physics' / 'OpenQuestionRule.cs'
 
 
 def packs(path):
     out = {}
     for pack in ET.parse(path).getroot().iter('RulePackDef'):
         rules = []
-        for line in pack.iter('li'):
+        for line in pack.findall('rulePack/rulesStrings/li'):
             match = RULE.match(line.text)
             assert match, 'not a rule: ' + line.text
             asks = []
@@ -293,19 +297,52 @@ class JointAsks(Grammar):
 class JointPapers(Grammar):
     @classmethod
     def setUpClass(cls):
-        cls.rules = packs(PAPERS)['PhobosRadio_JointPaperWords']
+        cls.packs = packs(PAPERS)
+        cls.rules = cls.packs['PhobosRadio_JointPaperWords'] + cls.packs[FIGURES]
         cls.facts, cls.questions = told(PAPERS_CODE)
         cls.shapes = re.search(r'enum JointShape \{ ([^}]+) \}', FIGURE_CODE.read_text(encoding='utf-8'))[1].split(', ')
 
     def states(self):
         kinds = [(each.findtext('stage'), each.findtext('defName')) for each in ET.parse(KINDS).getroot().iter('Phobos.Radio.JointPaperKindDef') if each.find('words') is None]
         self.assertEqual(list('012'), [stage for stage, _ in kinds])
-        for (stage, kind), shape, thing, field in itertools.product(kinds, self.shapes, ('true', 'false'), ('true', 'false')):
-            yield {'stage': stage, 'kind': kind, 'shape': shape, 'hasThing': thing, 'hasField': field}
+        for (stage, kind), thing, asked, helped, met, figure in itertools.product(kinds, *[('true', 'false')] * 4, self.figures()):
+            if asked == 'false' or figure['hasField'] == 'true':    # a question is always in a field
+                yield {'stage': stage, 'kind': kind, 'hasThing': thing, 'hasQuestion': asked, 'hasHelp': helped, 'met': met} | figure
+
+    def figures(self):
+        """A sketch of any shape but no rule at all; real measurements of any; and a paper in no field, whose shape nobody asks after."""
+        yield {'hasField': 'false', 'real': 'false', 'shape': self.shapes[0]}
+        for shape in self.shapes:
+            if shape != 'NoRule':
+                yield {'hasField': 'true', 'real': 'false', 'shape': shape}
+            yield {'hasField': 'true', 'real': 'true', 'shape': shape}
 
     def test_lines_ask_and_use_only_what_the_paper_is_told(self):
-        self.assertEqual({'stage', 'kind', 'shape', 'hasThing', 'hasField'}, self.questions)
+        self.assertEqual({'stage', 'kind', 'shape', 'hasThing', 'hasField', 'real', 'hasQuestion', 'hasHelp', 'met'}, self.questions)
         self.check_lines('papers', self.rules, self.questions, PAPER_ONLY_IF)
+
+    def test_an_open_question_is_named_and_so_is_everybody_who_helped(self):
+        """Where there is one, the paper asks it and says for what kind of place, and thanks those who helped by name: neither is left to chance."""
+        for word, needs, symbol in (('left', 'hasQuestion', 'where'), ('thanks', 'hasHelp', 'helped')):
+            lines = [text for each, asks, text in self.rules if each == word and fits(asks, {needs: 'true', 'met': 'false'})]
+            self.assertGreaterEqual(len(lines), 3, word)
+            for text in lines:
+                self.assertIn(f'[{symbol}]', text)
+
+    def test_nobody_who_has_met_says_that_they_have_not(self):
+        for _, asks, text in self.rules:
+            if 'never met' in text:
+                self.assertIn(('met', '==', 'false'), asks)
+
+    def test_real_measurements_say_what_they_are_from_and_no_more_than_they_show(self):
+        for shape in self.shapes:
+            lines = [text for word, asks, text in self.rules if word == 'figure' and fits(asks, {'hasField': 'true', 'real': 'true', 'shape': shape})]
+            self.assertGreaterEqual(len(lines), 3, shape)
+            for text in lines:
+                self.assertIn('[counted]', text)
+        for word, asks, text in self.rules:
+            if 'depends on' in text:
+                self.assertIn(('real', '==', 'false'), asks, text)
 
     def test_every_paper_can_be_put_together(self):
         for state in self.states():
@@ -324,6 +361,53 @@ class JointPapers(Grammar):
             for name, _, value in asks:
                 if name == 'shape':
                     self.assertIn(value, self.shapes, text)
+
+
+class ReplyPapers(Grammar):
+    """The paper that answers a question an earlier one left open (Radio 0.586.0)."""
+
+    def test_a_reply_can_always_be_put_together(self):
+        pack = packs(PAPERS)
+        rules, figures = pack['PhobosRadio_ReplyPaperWords'], pack[FIGURES]
+        code = PROMISES_CODE.read_text(encoding='utf-8')
+        facts, questions = told(PAPERS_CODE)
+        facts |= set(re.findall(r'told\.Fact\("(\w+)"', code))
+        own = set(re.findall(r'told\.Asked\("(\w+)"', code))
+        self.assertEqual({'question', 'stands'}, own)
+        kinds = [each for each in re.search(r'enum OpenQuestion \{ ([^}]+) \}', QUESTIONS_CODE.read_text(encoding='utf-8'))[1].split(', ') if each != 'None']
+        self.assertEqual(4, len(kinds))
+        # A question is always in a field, and it always has a place.
+        self.check_lines('reply', rules, questions | own, {'thing': ('hasThing', 'true')})
+        shapes = re.search(r'enum JointShape \{ ([^}]+) \}', FIGURE_CODE.read_text(encoding='utf-8'))[1].split(', ')
+        for question, stands, real, shape in itertools.product(kinds, ('true', 'false'), ('true', 'false'), shapes):
+            if real == 'false' and shape == 'NoRule':
+                continue
+            state = {'question': question, 'stands': stands, 'real': real, 'shape': shape, 'hasField': 'true'}
+            for root in ('r_title', 'r_summary'):
+                self.check_resolves('reply', root, rules + figures, facts, state)
+            titles = [text for word, asks, text in rules if word == 'r_title' and fits(asks, state)]
+            self.assertGreaterEqual(len(titles), 5, state)
+            for title in titles:
+                self.assertIn('[project]', title)
+
+
+class PaperFigures(unittest.TestCase):
+    """Where a paper's figures come from (Radio 0.586.0)."""
+
+    def test_every_field_but_two_has_something_real_to_show(self):
+        fields = {field.findtext('defName') for field in ET.parse(FIELDS).getroot().iter('Phobos.Radio.JointFieldDef')}
+        served, code = set(), (SERVICES / 'PaperFigures.cs').read_text(encoding='utf-8')
+        for source in ET.parse(SOURCES).getroot().iter('Phobos.Radio.JointFigureSourceDef'):
+            name = source.findtext('defName')
+            self.assertIn('class ' + source.findtext('workerClass').rsplit('.', 1)[-1] + ' ', code, name)
+            for field in source.findall('fields/li'):
+                self.assertIn(field.text, fields, name)
+                served.add(field.text)
+            for part in ('measure', 'against', 'counted'):
+                self.assertTrue(source.findtext(part), f'{name}: {part}')
+            self.assertNotRegex(source.findtext('measure') + source.findtext('against') + source.findtext('counted'), r'\bdB\b|decibel', name)
+        # What the player guide says has only a sketch.
+        self.assertEqual({'PhobosRadio_FieldStrategic', 'PhobosRadio_FieldSpace'}, fields - served)
 
 
 class JointWays(unittest.TestCase):

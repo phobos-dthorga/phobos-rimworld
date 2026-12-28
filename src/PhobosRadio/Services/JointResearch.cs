@@ -187,6 +187,10 @@ public sealed class JointPartner : IExposable
     public int heard, quietAt;
     /// <summary>The projects the colony has taught them, by name.</summary>
     public List<string> taught = new();
+    /// <summary>Who of the colony's has helped away from the bench since the last results paper, and with what (Radio 0.586.0, RW27).</summary>
+    public List<JointHelp> helped = new();
+    /// <summary>Who of the colony's has been in their town for the work, and so has met them.</summary>
+    public List<string> visitors = new();
 
     /// <summary>A sign of life from the colony: whatever they were waiting for, they wait from now.</summary>
     public void Heard()
@@ -246,6 +250,10 @@ public sealed class JointPartner : IExposable
         Scribe_Values.Look(ref quietAt, "PhobosJointQuietAt");
         Scribe_Collections.Look(ref taught, "PhobosJointTaught", LookMode.Value);
         taught ??= new List<string>();
+        Scribe_Collections.Look(ref helped, "PhobosJointHelped", LookMode.Deep);
+        helped ??= new List<JointHelp>();
+        Scribe_Collections.Look(ref visitors, "PhobosJointVisitors", LookMode.Value);
+        visitors ??= new List<string>();
         by ??= new Dictionary<string, float>();
         letters ??= new List<JointLetter>();
         used ??= new Dictionary<int, int>();
@@ -553,6 +561,7 @@ public static class JointResearch
         {
             JointInitiative.Look();
             JointNet.Look();
+            PaperPromises.Look();
         }
         if (partners.Count == 0) return;
         for (int i = partners.Count - 1; i >= 0; i--)
@@ -561,7 +570,7 @@ public static class JointResearch
             if (partner.town is { Destroyed: false } town && town.Faction == partner.faction) continue;
             partners.RemoveAt(i);
             partner.round?.DropCase();
-            string text = "PhobosRadioJoint_TownGone".Translate(partner.researcher.Named("RESEARCHER"), partner.townName.Named("TOWN")).Resolve();
+            string text = "PhobosRadioJoint_TownGone".Translate(partner.researcher.Named("RESEARCHER"), partner.townName.Named("TOWN")).Resolve() + PaperPromises.Fell(partner);
             RadioLog.Add(RadioLogKind.Diplomacy, text);
             Messages.Message(text, MessageTypeDefOf.NegativeEvent, historical: false);
         }
@@ -995,6 +1004,7 @@ public static class JointResearch
         partner.ask!.done += PointsPerTick(pawn, bench, partner.lastAbout) * ticks;
         partner.Heard();
         if (!partner.ask.Met) return false;
+        JointThanks.Note(partner, pawn, JointDeed.Bench);
         JointAsks.Met(partner, pawn.LabelShort, pawn);
         return true;
     }

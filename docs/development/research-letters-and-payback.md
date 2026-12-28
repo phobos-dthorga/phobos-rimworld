@@ -1,6 +1,6 @@
 # Research, letters and payback: more ways to research, papers that mean something, mail that comes to something (29 Dec 2026)
 
-**Status (29 Dec 2026):** slices `rw-s1`, the mail budget, and `rw-s2`, the kinds opened, are built (Signals and Society 0.582.0 and 0.583.0: [as built](#as-built)); the rest is designed only. Rows RW1 to RW61; the list is `config/designs/rw.json` (24 slices; it also
+**Status (29 Dec 2026):** slices `rw-s1`, the mail budget, `rw-s2`, the kinds opened, and `rw-s3`, papers that keep their promises, are built (Signals and Society 0.582.0, 0.583.0 and 0.586.0: [as built](#as-built)); the rest is designed only. Rows RW1 to RW61; the list is `config/designs/rw.json` (24 slices; it also
 adopts five joint research rows that sat on no list, DL75, DL76, DL78, DL79 and DL86, and MA22 of the mail answers). The owner answered four cards in the session
 and nine more by card the same day ([all thirteen answers](#the-owners-answers-29-dec-2026)). **Slices `rw-s1` to `rw-s6` have
 the owner's go**, in order ("I want you to go through, `rw-s1`, towards, `rw-s6`, sequentially", 29 Dec 2026). One card waits in `config/decisions.json`, `rw-extra-share`; it holds only `rw-s11`.
@@ -399,7 +399,7 @@ Named in the slices, and changed only then:
 | **The game changing** | Real figures read the game's own records; `check-targets.py` holds each source |
 | **Dice** | Every chance is named with its reason. The two built rolls are listed to change (RW8, RW35) |
 | **Any storyteller** | No row adds, cancels or resizes a threat, and no kindness is repaid with a rescue that is sure to come |
-| **A person in a new body** | Authorship, a name on the world and a pen friend follow the mind (SV90), so `rw-s3` and `rw-s4` come after `sv-s2` |
+| **A person in a new body** | Authorship, a name on the world and a pen friend follow the mind (SV90), so `rw-s3` and `rw-s4` were to come after `sv-s2`. **They no longer wait** [A, 29 Dec 2026]: the owner asked for them in order, and `sv-s2` is not built. Every place where a paper knows a person now goes through one small class, `PeopleById`, which is what `sv-s2` has to change |
 
 ## An order of slices (agent's default)
 
@@ -410,9 +410,9 @@ guard** (card `rw-budget-rule`), a slice that adds a sender of unasked mail come
 | Slice | What | Rows | Waits for |
 | --- | --- | --- | --- |
 | `rw-s1` | **One budget for unasked mail**, and the two built rolls made honest; the radio's rule and its guard | RW8, RW28, RW35 | **Built** (0.582.0) |
-| `rw-s2` | **Open the kinds**: paper kinds, payback kinds, the ways of a round and the mail ways' routing become Defs. No new behaviour | RW24, RW37 | Nothing |
-| `rw-s3` | **Papers that keep their promises**: real figures, the reprint, the last copy, the open question, true acknowledgements | RW19 to RW22, RW27 | `rw-s2`, `sv-s2` |
-| `rw-s4` | **Long affairs**: comes due on a fact, the report, and three of them (the sealed envelope, the swindle, the pen friend who rises) | RW39 to RW41, RW43, RW48, RW50 | `rw-s1`, `sv-s2` |
+| `rw-s2` | **Open the kinds**: paper kinds, payback kinds, the ways of a round and the mail ways' routing become Defs. No new behaviour | RW24, RW37 | **Built** (0.583.0) |
+| `rw-s3` | **Papers that keep their promises**: real figures, the reprint, the last copy, the open question, true acknowledgements | RW19 to RW22, RW27 | **Built** (0.586.0) |
+| `rw-s4` | **Long affairs**: comes due on a fact, the report, and three of them (the sealed envelope, the swindle, the pen friend who rises) | RW39 to RW41, RW43, RW48, RW50 | `rw-s1` |
 | `rw-s5` | **The board**, as a tab and as a pick in the gazette, and everyday news made true | RW29, RW30 | Nothing |
 | `rw-s6` | **Payback from a town's real state**: a result that is a thing, honours and names, what shows in their trade. `fc-s5` comes after it | RW13, RW14, RW38, DL75 | `rw-s2` |
 | `rw-s7` | New asks | RW1 | `rw-s2` |
@@ -477,6 +477,42 @@ version to raise.
 - **The words of a round** are chosen by a way's `said`. A new way brings lines of its own to each manner, or says one of ours.
 - **A test row** for an older save: 3349.
 
+### `rw-s3`: papers that keep their promises (Signals and Society 0.586.0)
+
+| Row | As built | Where |
+| --- | --- | --- |
+| RW19, the real figure | Sixteen sources serve thirteen of the fifteen fields. A paper takes one that has at least five measurements when it is written, and keeps them | `JointFigureSourceDef`, `PaperFigures.xml`, `PaperFigures` |
+| RW20, the reprint | A paper burnt, lost or left behind can be asked for once from the town it was written with: a kind of mail under Ask, 300 kB a paper, printed like the first. An older paper's town is known by its name | `PaperPromises`, `PhobosRadio_AskReprint` |
+| RW21, the last copy | 15 days or more after a town falls, somebody writes for its papers, once, if there is room in the mail: its own people elsewhere, else whoever holds it, else anybody. A copy brings 6 goodwill, and that town can send reprints from then on. One for those who took the town costs 3 with those who lost it | `WorldLetterLastCopy` |
+| RW22, the open question | A results paper asks of a kind of place that is really in this world: 15 °C colder or warmer than both places, 800 m higher or 1,000 mm wetter. Finishing other research in the field at a home in such a place writes a reply | `OpenQuestionRule`, `JointPaperReply` |
+| RW27, the thanks | Who carried the papers, took the samples, read them out, took the picture or worked on the town's own question is noted as they do it. Up to four are named, for what each did most | `JointThanks` |
+
+**The figures, by field** [A]:
+
+| Field | Up the side, against along the foot |
+| --- | --- |
+| Growing | Plants brought in an hour, skill with plants; or the year's warmth |
+| Food and drink | Meals cooked a day, skill at the stove |
+| Medicine | Wounds and ills tended an hour, skill in medicine; or days in a sickbed, age |
+| Arms | Hits to the head in a hundred shots, skill in shooting |
+| Clothing and armour | Cold kept out, weight, for each piece worn |
+| Power and heat | The year's warmth |
+| Making and materials | Things made a day, skill at the bench; or rock cleared an hour, skill in mining |
+| Building; engines and machines | Pieces or repairs finished an hour, skill in construction |
+| Signals and computing | Words in a hundred that get through to each town, distance: the radio's own reckoning |
+| Genes and the mind | How content everybody was, day by day; or how content they are, hours in bed a day |
+| Arts and music | Beauty, how well it was made |
+| Letters and statecraft | Goodwill, distance to their nearest town |
+| Strategic weapons; space and orbit | **None**: the game keeps nothing to measure. Always a sketch |
+
+- **A paper says only what its figures show.** A straight line and a curve are fitted by least squares, and count only where chance would give a slope that size less than about once in twenty times
+  (Student's t, two-sided; the test is textbook statistics, and its use here is ours). Where nothing passes, the paper says that there is no rule in it. The words never say that one thing makes the other.
+- **A sketch says that it is one**, under every figure with no measurements, older papers' too.
+- **It didn't wait for `sv-s2`** [A]: where a paper or a thank-you knows a person, it asks `PeopleById`, which goes by the game's own ID today. `sv-s2` changes that one class.
+- **"The authors have never met"** is said only where it is true.
+- **Left out** [A]: rain from the almanac, the link log and the power ledger as sources (the first two would need a long record at that home, the last says little against anything); a Def for each is all they need.
+- **Test rows** 3373 to 3377.
+
 ## Limits and unknowns
 
 - **Nothing here was seen in the game.** Every "built" is the word of the code or of a record, read on 29 Dec 2026.
@@ -485,8 +521,7 @@ version to raise.
 - **Left for the slices' plans after the nine answers**: how much trust makes a town send its prize question (RW3); what the radio way
   of the gathering gives beside the journey (RW4); how the gazette chooses its pick of the board, and how an issue keeps it (RW29);
   which hard times count for MA22 and how much each thing sent shortens them; and the size of each extra share (card `rw-extra-share`).
-- **Which fields hold real figures** (RW19) was not counted. Farming, medicine, radio and power plainly do; several of the fifteen may
-  have none, and keep a sketch.
+- **Which fields hold real figures** (RW19) is counted now: thirteen of fifteen ([rw-s3](#rw-s3-papers-that-keep-their-promises-signals-and-society-05860)).
 - **RW2 needs the game's conditions to be known in advance** to set an hour; whether each can be is unread.
 - **No history page was opened.** Every [S] line below is a search excerpt. Three parallels have no source at all and are marked
   [unverified]: the Anatomy Act of 1832, Mass Observation, and the learned societies' meetings.

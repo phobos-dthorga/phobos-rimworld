@@ -27,6 +27,8 @@ public class JointPaperKindDef : Def
     public RulePackDef? words;
     /// <summary>What its words ask with stage==, so that one pack may serve several kinds; they may ask kind== with its defName as well.</summary>
     public int stage;
+    /// <summary>It leaves a question open that somewhere in this world could answer (Radio 0.586.0, RW22); and it thanks those who helped away from the bench (RW27).</summary>
+    public bool leavesQuestion, thanksHelpers;
 
     [Unsaved] JointPaperKindWorker? worker;
     static List<JointPaperKindDef>? inOrder;
@@ -54,8 +56,14 @@ public class JointPaperKindWorker
     /// the town's last word on it (<paramref name="last"/>).</summary>
     public virtual bool Due(JointPartner partner, ResearchProjectDef project, float part, bool last) => last ? Def.withLastWord : Def.writtenAt > 0f && part >= Def.writtenAt;
 
+    /// <summary>One is about to be written (Radio 0.586.0): give the paper whatever only this kind has.</summary>
+    public virtual void Prepare(JointPaper paper, JointPartner partner, ResearchProjectDef project, Map home) { }
+
     /// <summary>What its own words may use or ask beside what every paper knows.</summary>
     public virtual void Tell(JointPaper paper, LetterTold told) { }
+
+    /// <summary>One has been written, and waits to be printed (Radio 0.586.0).</summary>
+    public virtual void Written(JointPaper paper, JointPartner partner, Map home) { }
 }
 
 /// <summary>

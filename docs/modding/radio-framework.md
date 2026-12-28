@@ -283,9 +283,15 @@ figures the radio reads. `Common/Defs/Radio/Upgrades.xml` has ours.
   - `writtenAt` is how far a project has come when it is written, as a part of it; `withLastWord` has it come with the town's last word instead. Each kind is written once a game for each project.
   - `words` is its rule pack, with `r_title` and `r_summary`; the comment at the top of `JointPapers.xml` lists the facts and questions. With none it shares ours, by its `stage`.
   - With a `workerClass` (a `JointPaperKindWorker`), `Due` says when it is written and `Tell` gives its words more to use. `JointPapers.Write` has one written at any time.
+  - `leavesQuestion` has it ask a question that a place in this world could answer, and `thanksHelpers` has it name who helped (Radio 0.586.0). Its worker's `Prepare` gives a paper more before its words are written, and `Written` is told after.
+  - Include the pack `PhobosRadio_JointPaperFigures` in your words to say what the figure shows with `[figure]`.
   - How near counts as together is `paperReachCells` in `RadioRulesDef`.
   - A paper's start and reading time, and a folder's room, are on the two things' book comps (`startPart`, `readHours`, `room`).
   - Every building of the game's bookcase class gets the **Papers** button by itself.
+- **What a paper's figure is made from** is a `Phobos.Radio.JointFigureSourceDef` (Radio 0.586.0; ours are in `PaperFigures.xml`): the `fields` it serves, `measure` up the side, `against` along the foot, `counted` (what it is from; `{COUNT}` and `{HOME}` may stand in it), `figure` and `least`, the fewest measurements.
+  - **A figure of people needs no code**: `Phobos.Radio.Services.FigureOfPeople` takes two numbers for each colonist, `up` and `along`. Each is a `record` (with `per`, `times` and `least`), a `skill`, a `stat`, their `age` or their `mood`.
+  - A `JointFigureWorker` of your own returns the measurements. **Return only what the game really keeps.** What they show is worked out from them by a test against chance (`FigureFitRule`), and the paper's words follow it.
+  - A paper keeps its figures as they were when it was written. A field with no source, or too little to show, has a sketch that says it is one.
 - **A way a round goes to a town** is a `Phobos.Radio.JointWayDef` with a `JointWayWorker` (Radio 0.583.0): why it cannot go (`Refusal`), how it sets out (`SetOut`), how long it takes (`Hours`) and what is said of it.
   - `said` is what the letters ask with `way==`, so **give yours a word of its own and the manners lines for it**, or say one of ours (`mail`, `voice`, `road`) where it fits.
   - `byItself` lets rounds go by it unasked. Without it the way is the player's choice, in a menu beside the case for the road.

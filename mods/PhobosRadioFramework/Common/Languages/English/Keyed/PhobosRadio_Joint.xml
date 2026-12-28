@@ -216,7 +216,44 @@ The better bench work is the right one: more hours, a more skilled researcher an
   <PhobosRadioPapers_General>general</PhobosRadioPapers_General>
   <PhobosRadioPapers_Head>{STAGE} · {FIELD} · {DATE}</PhobosRadioPapers_Head>
   <PhobosRadioPapers_Authors>{HOMEAUTHOR}, {HOME}\n{TOWNAUTHOR}, {TOWN}, {FACTION}</PhobosRadioPapers_Authors>
-  <PhobosRadioPapers_Figure>Figure 1. {MEASURE} against {AGAINST}.</PhobosRadioPapers_Figure>
+  <!-- Under a figure: a sketch gives no figures and says so; one with real measurements says what they are from. -->
+  <PhobosRadioPapers_Figure>Figure 1. {MEASURE} against {AGAINST}. A sketch, to show the idea: nothing in it was measured.</PhobosRadioPapers_Figure>
+  <PhobosRadioPapers_FigureBars>Figure 1. {MEASURE} against {AGAINST}, from {COUNTED}.</PhobosRadioPapers_FigureBars>
+  <PhobosRadioPapers_FigureLine>Figure 1. {MEASURE} against {AGAINST}, from {COUNTED}. The line is the one that fits them best.</PhobosRadioPapers_FigureLine>
+  <PhobosRadioPapers_FigureNoLine>Figure 1. {MEASURE} against {AGAINST}, from {COUNTED}. No line fits them better than chance would.</PhobosRadioPapers_FigureNoLine>
+  <!-- Whom a paper thanks, one after another. -->
+  <PhobosRadioPapers_DidCarry>{PAWN}, who carried the papers between us</PhobosRadioPapers_DidCarry>
+  <PhobosRadioPapers_DidHaul>{PAWN}, who took the samples to {TOWN}</PhobosRadioPapers_DidHaul>
+  <PhobosRadioPapers_DidRead>{PAWN}, who sat at {TOWN} and read out what could not be sent</PhobosRadioPapers_DidRead>
+  <PhobosRadioPapers_DidPicture>{PAWN}, who took the picture that was asked for</PhobosRadioPapers_DidPicture>
+  <PhobosRadioPapers_DidBench>{PAWN}, who gave days at the bench to a question of {TOWN}'s own</PhobosRadioPapers_DidBench>
+  <!-- The kind of place an open question asks about. It follows "whether it holds" and "places". -->
+  <PhobosRadioPapers_QuestionColder>where the year is colder than {LIMIT} on average</PhobosRadioPapers_QuestionColder>
+  <PhobosRadioPapers_QuestionHotter>where the year is warmer than {LIMIT} on average</PhobosRadioPapers_QuestionHotter>
+  <PhobosRadioPapers_QuestionHigher>higher than {LIMIT} m above the sea</PhobosRadioPapers_QuestionHigher>
+  <PhobosRadioPapers_QuestionWetter>where more than {LIMIT} mm of rain falls in a year</PhobosRadioPapers_QuestionWetter>
+  <!-- Under an open paper: what became of its question, and who else has a copy. -->
+  <PhobosRadioPapers_StillOpen>Its question is still open: does it hold {WHERE}? Finish other research in {FIELD} together with a town, at a home in such a place, and a reply is written.</PhobosRadioPapers_StillOpen>
+  <PhobosRadioPapers_NowAnswered>Its question has been answered, in "{TITLE}".</PhobosRadioPapers_NowAnswered>
+  <PhobosRadioPapers_OtherCopy>{TOWN} keeps a copy. If this one is lost, it can be asked for once, under Ask in Mail and data.</PhobosRadioPapers_OtherCopy>
+  <PhobosRadioPapers_IsReprint>This is a copy, sent by {TOWN} after the first was lost. There will not be another.</PhobosRadioPapers_IsReprint>
+  <PhobosRadioPapers_OnlyCopy>{TOWN} has fallen, and its copy with it. This is the only one there is.</PhobosRadioPapers_OnlyCopy>
+  <!-- When one is lost, and when a town falls. -->
+  <PhobosRadioPapers_LostOne>"{TITLE}" is lost, but {TOWN} keeps a copy. Ask for it under Ask in Mail and data.</PhobosRadioPapers_LostOne>
+  <PhobosRadioPapers_LostMany>Research papers have been lost, but {TOWN} keeps copies of {COUNT} of them. Ask for them under Ask in Mail and data.</PhobosRadioPapers_LostMany>
+  <PhobosRadioPapers_LastGone>"{TITLE}" is lost for good. The other copy was at {TOWN}, and {TOWN} has fallen.</PhobosRadioPapers_LastGone>
+  <PhobosRadioPapers_OnlyCopies>Your copies of the papers you wrote together are now the only ones: {COUNT}.</PhobosRadioPapers_OnlyCopies>
+  <PhobosRadioPapers_CopiesLost>With it go the copies of papers you had lost: {COUNT}.</PhobosRadioPapers_CopiesLost>
+  <PhobosRadioPapers_NoneKept>You have lost no paper that {TOWN} keeps a copy of.</PhobosRadioPapers_NoneKept>
+  <PhobosRadioPapers_ReprintCame>{TOWN} has sent its copy of "{TITLE}".</PhobosRadioPapers_ReprintCame>
+  <!-- The answers to somebody who asks for the last copy. -->
+  <PhobosRadioPapers_SendCopy>Send them a copy</PhobosRadioPapers_SendCopy>
+  <PhobosRadioPapers_CopyHurts>{FACTION}, whose town it was, will hear of it: {GOODWILL} goodwill.</PhobosRadioPapers_CopyHurts>
+  <PhobosRadioPapers_NoCopyLeft>There is no paper written with {TOWN} here any more, so there is nothing to copy.</PhobosRadioPapers_NoCopyLeft>
+  <PhobosRadioPapers_KeepIt>Keep it to yourselves</PhobosRadioPapers_KeepIt>
+  <PhobosRadioPapers_KeepItTip>Write back that it stays where it is. They will think no worse of you.</PhobosRadioPapers_KeepItTip>
+  <PhobosRadioPapers_CopyThere>{TOWN} has a copy now. If yours is lost, it can be asked for there.</PhobosRadioPapers_CopyThere>
+  <PhobosRadioPapers_Answers>"{TITLE}" answers the question that "{ASKED}", written with {TOWN}, had left open.</PhobosRadioPapers_Answers>
   <PhobosRadioPapers_Start>Read through, it gives a start of {PART} to the next research in {FIELD} you take up, other than {PROJECT}. Once.</PhobosRadioPapers_Start>
   <PhobosRadioPapers_StartGeneral>Read through, it gives a start of {PART} to the next research you take up that has no field of its own, other than {PROJECT}. Once.</PhobosRadioPapers_StartGeneral>
   <PhobosRadioPapers_StartSpent>Read through, and its start has been used.</PhobosRadioPapers_StartSpent>

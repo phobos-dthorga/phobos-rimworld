@@ -11,18 +11,23 @@ namespace Phobos.Radio.UI;
 
 /// <summary>
 /// A joint paper, open (Radio 0.161.0; docs/development/radio-data-links.md, DL68): its title, both its authors, its summary, its figure and their signatures, on the
-/// stock of the town it was written with. Presentation only.
+/// stock of the town it was written with; and under them, since Radio 0.586.0, who else has a copy and what became of its question. Presentation only: <see cref="PaperSheet"/> works it out.
 /// </summary>
 public class Dialog_JointPaper : KitPanel
 {
-    const float FigureHeight = 220f;
+    const float PlotHeight = 160f, AxisWidth = 44f;
+    /// <summary>How often what is under the paper is worked out again while it is open, in frames.</summary>
+    const int LookFrames = 60;
 
-    readonly JointPaper paper;
+    readonly Func<PaperSheetView?> read;
+    PaperSheetView? view;
+    int looked;
     Vector2 scroll;
 
-    Dialog_JointPaper(JointPaper paper)
+    /// <summary>Shows whatever is read, and closes when there is nothing to read any more.</summary>
+    public Dialog_JointPaper(Func<PaperSheetView?> read)
     {
-        this.paper = paper;
+        this.read = read;
         doCloseButton = true;
     }
 
@@ -30,16 +35,21 @@ public class Dialog_JointPaper : KitPanel
 
     public static void Open(JointPaper paper)
     {
-        KitWindow.Open(new Dialog_JointPaper(paper));
+        KitWindow.Open(new Dialog_JointPaper(() => paper.Destroyed ? null : PaperSheet.Of(paper)));
     }
 
     protected override void DrawBody(Rect inRect, Rect whole)
     {
-        if (paper.Destroyed) { Close(); return; }
-        Draw(new Rect(inRect.x, inRect.y + 24f, inRect.width, inRect.height - 24f - CloseButSize.y - 8f));
+        if (view == null || --looked < 0)
+        {
+            view = read();
+            looked = LookFrames;
+        }
+        if (view == null) { Close(); return; }
+        Draw(new Rect(inRect.x, inRect.y + 24f, inRect.width, inRect.height - 24f - CloseButSize.y - 8f), view);
     }
 
-    void Draw(Rect sheet)
+    void Draw(Rect sheet, PaperSheetView paper)
     {
         (Color stock, Color ink, Color edge, int edgeWidth) = PaperStock.Of(paper.Tech, paper.Colour, paper.Gilt);
         Color soft = Color.Lerp(ink, stock, 0.35f);
@@ -49,39 +59,47 @@ public class Dialog_JointPaper : KitPanel
         GUI.color = Color.white;
         Rect inside = sheet.ContractedBy(24f, 18f);
         float width = inside.width - 18f, y = 0f;
-        float titleHigh, authorsHigh, wordsHigh;
-        string authors = "PhobosRadioPapers_Authors".Translate(paper.HomeAuthor.Named("HOMEAUTHOR"), paper.Home.Named("HOME"), paper.TownAuthor.Named("TOWNAUTHOR"), paper.Town.Named("TOWN"),
-            paper.FactionName.Named("FACTION")).Resolve();
+        float titleHigh, authorsHigh, wordsHigh, captionHigh = 0f;
+        float[] footHigh;
         using (new TextBlock(GameFont.Medium)) titleHigh = Text.CalcHeight(paper.Title, width);
         using (new TextBlock(GameFont.Small))
         {
-            authorsHigh = Text.CalcHeight(authors, width);
-            wordsHigh = Text.CalcHeight(paper.FlavorUI, width);
+            authorsHigh = Text.CalcHeight(paper.Authors, width);
+            wordsHigh = Text.CalcHeight(paper.Words, width);
         }
-        bool figure = paper.Measure.Length > 0;
-        float high = 22f + titleHigh + 8f + authorsHigh + 14f + wordsHigh + 14f + (figure ? FigureHeight + 12f : 0f) + 78f;
+        using (new TextBlock(GameFont.Tiny))
+        {
+            if (paper.Figure is { } drawn) captionHigh = Text.CalcHeight(drawn.Caption, width);
+            footHigh = paper.Foot.ConvertAll(line => Text.CalcHeight(line, width)).ToArray();
+        }
+        float figureHigh = paper.Figure == null ? 0f : 20f + PlotHeight + 22f + captionHigh + 12f;
+        float high = 22f + titleHigh + 8f + authorsHigh + 14f + wordsHigh + 14f + figureHigh + 56f;
+        foreach (float each in footHigh) high += each + 4f;
         Widgets.BeginScrollView(inside, ref scroll, new Rect(0f, 0f, width, high));
-        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, soft))
-            Widgets.Label(new Rect(0f, y, width, 20f), "PhobosRadioPapers_Head".Translate(paper.KindLabel.Named("STAGE"), (paper.Field?.label ?? "PhobosRadioPapers_General".Translate().Resolve()).Named("FIELD"),
-                GenDate.DateShortStringAt(paper.At, Vector2.zero).Named("DATE")));
+        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, soft)) Widgets.Label(new Rect(0f, y, width, 20f), paper.Head);
         y += 22f;
         using (new TextBlock(GameFont.Medium, TextAnchor.UpperLeft, ink)) Widgets.Label(new Rect(0f, y, width, titleHigh), paper.Title);
         y += titleHigh + 8f;
-        using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, soft)) Widgets.Label(new Rect(0f, y, width, authorsHigh), authors);
+        using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, soft)) Widgets.Label(new Rect(0f, y, width, authorsHigh), paper.Authors);
         y += authorsHigh + 6f;
         Widgets.DrawBoxSolid(new Rect(0f, y, width, 1f), soft);
         y += 8f;
-        using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, ink)) Widgets.Label(new Rect(0f, y, width, wordsHigh), paper.FlavorUI);
+        using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, ink)) Widgets.Label(new Rect(0f, y, width, wordsHigh), paper.Words);
         y += wordsHigh + 14f;
-        if (figure)
+        if (paper.Figure is { } figure)
         {
-            Figure(new Rect(0f, y, width, FigureHeight), ink, soft, edge);
-            y += FigureHeight + 12f;
+            // The edge's colour is the town's own; where it would not show on its stock, the ink stands in.
+            Figure(new Rect(0f, y, width, figureHigh - 12f), figure, captionHigh, ink, soft, Mathf.Abs(edge.grayscale - stock.grayscale) > 0.2f ? edge : ink);
+            y += figureHigh;
         }
         Signature(new Rect(0f, y, width / 2f - 10f, 50f), paper.HomeAuthor, ink, soft);
         Signature(new Rect(width / 2f + 10f, y, width / 2f - 10f, 50f), paper.TownAuthor, ink, soft);
         y += 56f;
-        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, soft)) Widgets.Label(new Rect(0f, y, width, 22f), JointPapers.StartText(paper));
+        for (int i = 0; i < paper.Foot.Count; i++)
+        {
+            using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, soft)) Widgets.Label(new Rect(0f, y, width, footHigh[i]), paper.Foot[i]);
+            y += footHigh[i] + 4f;
+        }
         Widgets.EndScrollView();
     }
 
@@ -92,32 +110,37 @@ public class Dialog_JointPaper : KitPanel
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, soft)) Widgets.Label(new Rect(rect.x, rect.y + 32f, rect.width, 18f), name.Truncate(rect.width));
     }
 
-    /// <summary>The figure: what was measured up its side, against what along its foot, with no figures on either, as they stand for nothing.</summary>
-    void Figure(Rect rect, Color ink, Color soft, Color edge)
+    /// <summary>The figure: what was measured up its side, against what along its foot. One with real measurements has numbers at the ends of both; a sketch has none, as it stands for nothing.</summary>
+    static void Figure(Rect rect, PaperFigureView figure, float captionHigh, Color ink, Color soft, Color mark)
     {
-        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, soft)) Widgets.Label(new Rect(rect.x, rect.y, rect.width, 18f), paper.Measure.CapitalizeFirst());
-        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperRight, soft)) Widgets.Label(new Rect(rect.x, rect.yMax - 36f, rect.width, 18f), paper.Against.CapitalizeFirst());
-        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, ink))
-            Widgets.Label(new Rect(rect.x, rect.yMax - 18f, rect.width, 18f), "PhobosRadioPapers_Figure".Translate(paper.Measure.CapitalizeFirst().Named("MEASURE"), paper.Against.Named("AGAINST")));
-        var plot = new Rect(rect.x + 6f, rect.y + 20f, rect.width - 12f, rect.height - 60f);
+        bool numbers = figure.SideHigh.Length > 0;
+        float axis = numbers ? AxisWidth : 6f;
+        var plot = new Rect(rect.x + axis, rect.y + 20f, rect.width - axis - 6f, PlotHeight);
+        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, soft)) Widgets.Label(new Rect(rect.x, rect.y, rect.width, 18f), figure.Measure.CapitalizeFirst());
+        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperCenter, soft)) Widgets.Label(new Rect(plot.x + 50f, plot.yMax + 2f, plot.width - 100f, 18f), figure.Against.CapitalizeFirst().Truncate(plot.width - 100f));
+        if (numbers)
+        {
+            using (new TextBlock(GameFont.Tiny, TextAnchor.UpperRight, soft))
+            {
+                Widgets.Label(new Rect(rect.x, plot.y - 4f, axis - 5f, 18f), figure.SideHigh);
+                Widgets.Label(new Rect(rect.x, plot.yMax - 14f, axis - 5f, 18f), figure.SideLow);
+                Widgets.Label(new Rect(plot.xMax - 50f, plot.yMax + 2f, 50f, 18f), figure.FootHigh);
+            }
+            using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, soft)) Widgets.Label(new Rect(plot.x, plot.yMax + 2f, 50f, 18f), figure.FootLow);
+        }
+        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, ink)) Widgets.Label(new Rect(rect.x, rect.yMax - captionHigh, rect.width, captionHigh), figure.Caption);
         for (int i = 1; i <= 4; i++) Widgets.DrawBoxSolid(new Rect(plot.x, plot.yMax - plot.height * i / 4f, plot.width, 1f), new Color(soft.r, soft.g, soft.b, 0.18f));
         Widgets.DrawBoxSolid(new Rect(plot.x, plot.y, 1f, plot.height), ink);
         Widgets.DrawBoxSolid(new Rect(plot.x, plot.yMax, plot.width, 1f), ink);
-        // The edge's colour is the town's own; where it would not show on its stock, the ink stands in.
-        Color mark = Mathf.Abs(edge.grayscale - PaperStock.Of(paper.Tech, paper.Colour, paper.Gilt).Paper.grayscale) > 0.2f ? edge : ink;
-        Vector2 At(float along, float height) => new(plot.x + along * plot.width, plot.yMax - height * plot.height);
-        (float Along, float Height)[] points = JointFigureRule.Points(paper.Figure, paper.Seed);
-        if (paper.Figure != JointFigure.Bars)
+        Vector2 At(Vector2 place) => new(plot.x + place.x * plot.width, plot.yMax - place.y * plot.height);
+        for (int i = 1; i < figure.Line.Count; i++) Widgets.DrawLine(At(figure.Line[i - 1]), At(figure.Line[i]), mark, 1.6f);
+        float bar = plot.width / Math.Max(1, figure.Points.Count), nought = plot.yMax - figure.Nought * plot.height;
+        // Bars stand on nought, which is part-way up where some of them go below it.
+        if (figure.Drawn == JointFigure.Bars && figure.Nought > 0f) Widgets.DrawBoxSolid(new Rect(plot.x, nought, plot.width, 1f), soft);
+        foreach (Vector2 place in figure.Points)
         {
-            JointShape shape = JointFigureRule.Shape(paper.Seed);
-            const int Steps = 32;
-            for (int i = 0; i < Steps; i++)
-                Widgets.DrawLine(At(i / (float)Steps, JointFigureRule.Line(shape, paper.Seed, i / (float)Steps)), At((i + 1f) / Steps, JointFigureRule.Line(shape, paper.Seed, (i + 1f) / Steps)), mark, 1.6f);
-        }
-        foreach ((float along, float height) in points)
-        {
-            Vector2 at = At(along, height);
-            if (paper.Figure == JointFigure.Bars) Widgets.DrawBoxSolid(new Rect(at.x - plot.width / points.Length * 0.32f, at.y, plot.width / points.Length * 0.64f, plot.yMax - at.y), mark);
+            Vector2 at = At(place);
+            if (figure.Drawn == JointFigure.Bars) Widgets.DrawBoxSolid(new Rect(at.x - bar * 0.32f, Math.Min(at.y, nought), bar * 0.64f, Math.Max(1f, Math.Abs(nought - at.y))), mark);
             else Widgets.DrawBoxSolid(new Rect(at.x - 2.5f, at.y - 2.5f, 5f, 5f), ink);
         }
     }

@@ -222,7 +222,9 @@ public class JobDriver_PhobosTakeJointPicture : JobDriver
         yield return take;
         yield return Toils_General.Do(() =>
         {
-            if (JointAsks.Picture(pawn.Map, TargetThingA) is { } partner) JointAsks.Met(partner, pawn.LabelShort, pawn);
+            if (JointAsks.Picture(pawn.Map, TargetThingA) is not { } partner) return;
+            JointThanks.Note(partner, pawn, JointDeed.Picture);
+            JointAsks.Met(partner, pawn.LabelShort, pawn);
         });
     }
 }

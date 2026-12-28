@@ -5,13 +5,13 @@ namespace Phobos.Radio.Physics;
 /// <summary>How a joint paper's figure is drawn (Radio 0.161.0).</summary>
 public enum JointFigure { Curve, Bars, Scatter }
 
-/// <summary>What a paper's measurements did, which its words say as well.</summary>
-public enum JointShape { Climbs, Levels, Peaks, Falls, Dips }
+/// <summary>What a paper's measurements did, which its words say as well. <see cref="NoRule"/>, since Radio 0.586.0, only of real ones (<see cref="FigureFitRule"/>): nothing that is more than chance.</summary>
+public enum JointShape { Climbs, Levels, Peaks, Falls, Dips, NoRule }
 
 /// <summary>
-/// The figure in a joint paper (Radio 0.161.0; docs/development/radio-data-links.md, DL68), from its seed alone: what the measurements did, and the measurements
+/// The figure in a joint paper whose field the game holds no figures for (Radio 0.161.0; docs/development/radio-data-links.md, DL68), from its seed alone: what the measurements did, and the measurements
 /// themselves, so the figure and the words agree and the same paper always draws the same figure. Game-free; heights are fractions of the figure, from its foot.
-/// Invented measurements: they stand for nothing in the game.
+/// Invented measurements: they stand for nothing in the game, and since Radio 0.586.0 the paper says that it is a sketch.
 /// </summary>
 public static class JointFigureRule
 {
@@ -29,6 +29,7 @@ public static class JointFigureRule
             JointShape.Levels => 0.12f + 0.72f * (1f - (float)Math.Exp(-4.5 * t)),
             JointShape.Peaks => 0.86f - 0.62f * off * off,
             JointShape.Falls => 0.12f + 0.76f * (float)Math.Exp(-3.0 * t),
+            JointShape.NoRule => 0.5f,
             _ => 0.18f + 0.62f * off * off,
         };
     }

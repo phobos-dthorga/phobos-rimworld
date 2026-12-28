@@ -50,6 +50,7 @@ public static class JointResearchDefOf
     public static ThingDef PhobosRadio_JointPaper = null!;
     public static ThingDef PhobosRadio_PaperFolder = null!;
     public static ThoughtDef PhobosRadio_NameOnPaper = null!;
+    public static ThoughtDef PhobosRadio_ThankedInPaper = null!;
     /// <summary>The research net (Radio 0.176.0): what anybody may say on it, its letter, and the mood of a colonist a town speaks of.</summary>
     public static RulePackDef PhobosRadio_NetWords = null!;
     public static LetterDef PhobosRadio_ResearchNetLetter = null!;

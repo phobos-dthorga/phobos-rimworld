@@ -202,4 +202,28 @@
       <li>The sketch is mine, and the hills are about where I have put them. The cross is where you want to be.</li>
     </replies>
   </Phobos.Radio.SatelliteMailDef>
+
+  <!-- Copies of joint papers that the colony has lost (Radio 0.586.0; docs/development/research-letters-and-payback.md, RW20): the town each was written with kept one. The size is for each paper:
+       ten pages, as pictures. -->
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_AskReprint</defName>
+    <label>copies of lost papers</label>
+    <description>Research papers you wrote with them and have lost since, sent again from the copies they kept. They are printed at your station, like the first ones. Each can be had again once.</description>
+    <workerClass>Phobos.Radio.Services.SatelliteMailReprint</workerClass>
+    <order>135</order>
+    <iconThing>PhobosRadio_JointPaper</iconThing>
+    <asked>true</asked>
+    <perTown>true</perTown>
+    <bringsCloser>false</bringsCloser>
+    <requestKilobytes>2</requestKilobytes>
+    <replyKilobytes>300</replyKilobytes>
+    <answerHours>4~12</answerHours>
+    <everyDays>1</everyDays>
+    <replies>
+      <li>Here is what you lost, as it was written. We keep everything, and are laughed at for it until a day like this one.</li>
+      <li>Copied tonight from our own, word for word, mistakes and all. Put it somewhere other than where the last one was.</li>
+      <li>We were sorry to hear of it. What two people found out should not hang on one shelf.</li>
+      <li>It was where it should be, under a teapot. You will find a ring on the second page, which is not a result.</li>
+    </replies>
+  </Phobos.Radio.SatelliteMailDef>
 </Defs>

@@ -31,6 +31,11 @@ public class JointPaper : Book, IPhobosStudyProgress
     int seed;
     float read;
     bool startSpent;
+    // Since Radio 0.586.0 (docs/development/research-letters-and-payback.md, slice rw-s3).
+    int partnerId, questionId, answersId;
+    PaperFigure? real;
+    List<JointHelp> thanked = new();
+    bool reprint;
 
     /// <summary>What kind of paper it is; null once the mod it came from is gone.</summary>
     public JointPaperKindDef? Kind => kind;
@@ -55,12 +60,28 @@ public class JointPaper : Book, IPhobosStudyProgress
     public int Seed => seed;
     public bool StartSpent => startSpent;
 
-    public JointFigure Figure => inField?.figure ?? JointFigure.Curve;
-    /// <summary>What its figure shows up the side, and against what along the foot; empty for a paper of no field.</summary>
-    public string Measure => inField is { measures.Count: > 0 } of ? of.measures[QslRule.Pick(seed, of.measures.Count)] : "";
-    public string Against => inField is { against.Count: > 0 } of ? of.against[QslRule.Pick(seed + 1, of.against.Count)] : "";
+    /// <summary>The researcher it was written with, as joint research numbers them; 0 for one from before Radio 0.586.0, which is known by its town's name.</summary>
+    public int PartnerId { get => partnerId; internal set => partnerId = value; }
+    /// <summary>Its figure's own measurements, where the game had them when it was written (RW19); null for a paper whose figure is a sketch.</summary>
+    public PaperFigure? Real { get => real; internal set => real = value; }
+    /// <summary>Those of the colony's who helped with it, as it thanks them (RW27).</summary>
+    public List<JointHelp> Thanked { get => thanked; internal set => thanked = value; }
+    /// <summary>Whether the two of them have sat at one table over it. Asked only while its words are written.</summary>
+    internal bool AuthorsMet { get; set; }
+    /// <summary>The question it leaves open, and the one it answers, as <see cref="PaperPromises.Question"/> knows them; 0 for none (RW22).</summary>
+    public int QuestionId { get => questionId; internal set => questionId = value; }
+    public int AnswersId { get => answersId; internal set => answersId = value; }
+    /// <summary>It is a copy, sent because the first was lost (RW20). There is no third.</summary>
+    public bool Reprint => reprint;
 
-    public static JointPaper Make(JointPaperFacts facts)
+    public JointFigure Figure => real?.drawn ?? inField?.figure ?? JointFigure.Curve;
+    public JointShape Shape => real?.Fit.Shape ?? JointFigureRule.Shape(seed);
+    /// <summary>What its figure shows up the side, and against what along the foot; empty for a paper of no field.</summary>
+    public string Measure => real?.measure ?? (inField is { measures.Count: > 0 } of ? of.measures[QslRule.Pick(seed, of.measures.Count)] : "");
+    public string Against => real?.against ?? (inField is { against.Count: > 0 } of ? of.against[QslRule.Pick(seed + 1, of.against.Count)] : "");
+
+    /// <summary>Makes one, and writes it. <paramref name="fill"/> is given the paper before its words are written, for what they are to speak of besides (its figure, its question, its thanks).</summary>
+    public static JointPaper Make(JointPaperFacts facts, System.Action<JointPaper>? fill = null)
     {
         var paper = (JointPaper)ThingMaker.MakeThing(JointResearchDefOf.PhobosRadio_JointPaper);
         paper.kind = facts.Kind;
@@ -79,9 +100,36 @@ public class JointPaper : Book, IPhobosStudyProgress
         paper.gilt = facts.Gilt;
         paper.at = facts.At;
         paper.seed = facts.Seed;
+        fill?.Invoke(paper);
         (string title, string summary) = JointPaperWords.Write(paper);
         BookWords.Set(paper, title, summary);
         return paper;
+    }
+
+    /// <summary>The same paper again, as its other town would send it: every word and figure as they were, and a start that has been used stays used.</summary>
+    internal JointPaper Copy()
+    {
+        var copy = (JointPaper)ThingMaker.MakeThing(JointResearchDefOf.PhobosRadio_JointPaper);
+        (copy.kind, copy.kindLabel, copy.projectName, copy.projectLabel, copy.inField) = (kind, kindLabel, projectName, projectLabel, inField);
+        (copy.home, copy.homeAuthor, copy.homeAuthorId, copy.town, copy.townAuthor, copy.faction) = (home, homeAuthor, homeAuthorId, town, townAuthor, faction);
+        (copy.tech, copy.colour, copy.gilt, copy.at, copy.seed, copy.read, copy.startSpent) = (tech, colour, gilt, at, seed, read, startSpent);
+        (copy.partnerId, copy.questionId, copy.answersId, copy.real, copy.thanked, copy.reprint) = (partnerId, questionId, answersId, real?.Copy(), thanked.ListFullCopy(), true);
+        BookWords.Set(copy, Title, FlavorUI);
+        return copy;
+    }
+
+    /// <summary>What it stood for is not lost with it where another town keeps a copy (<see cref="PaperPromises"/>).</summary>
+    public override void Destroy(DestroyMode mode = DestroyMode.Vanish)
+    {
+        if (!Destroyed) PaperPromises.Destroying(this);
+        base.Destroy(mode);
+    }
+
+    /// <summary>Left behind when its map was given up.</summary>
+    public override void Notify_AbandonedAtTile(RimWorld.Planet.PlanetTile tile)
+    {
+        base.Notify_AbandonedAtTile(tile);
+        PaperPromises.Lost(this);
     }
 
     /// <summary>Its words are its authors', never the game's book namer's.</summary>
@@ -147,6 +195,14 @@ public class JointPaper : Book, IPhobosStudyProgress
         Scribe_Values.Look(ref seed, "PhobosPaperSeed");
         Scribe_Values.Look(ref read, "PhobosPaperRead");
         Scribe_Values.Look(ref startSpent, "PhobosPaperStartSpent");
+        Scribe_Values.Look(ref partnerId, "PhobosPaperPartner");
+        Scribe_Values.Look(ref questionId, "PhobosPaperQuestion");
+        Scribe_Values.Look(ref answersId, "PhobosPaperAnswers");
+        Scribe_Values.Look(ref reprint, "PhobosPaperReprint");
+        Scribe_Deep.Look(ref real, "PhobosPaperFigure");
+        Scribe_Collections.Look(ref thanked, "PhobosPaperThanks", LookMode.Deep);
+        thanked ??= new List<JointHelp>();
+        if (Scribe.mode == LoadSaveMode.PostLoadInit && real is { Count: < 3 }) real = null;
     }
 }
 

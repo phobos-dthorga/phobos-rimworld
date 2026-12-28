@@ -10,6 +10,9 @@
     results), shape (Climbs, Levels, Peaks, Falls or Dips: what its figure does), hasThing and hasField. A line that uses [field], [measure] or [against] must ask
     hasField==true, and one that uses [thing] must ask hasThing==true. Every title names the project. Add lines freely.
 
+    Since Radio 0.586.0 a line may also ask real (the figure is made of real measurements, and then shape may be NoRule: nothing that is more than chance) and use [counted], what they are
+    from; hasQuestion, and use [where], the kind of place its open question asks about; hasHelp, and use [helped], who helped and with what; and met (the two authors have sat at one table).
+
     Which papers there are, and when each is written, is JointKinds.xml since Radio 0.583.0. These words serve the first three; a kind of another mod's brings a pack of its own in its
     <words>, with r_title and r_summary, and may ask kind== with a defName where one pack serves several.
   -->
@@ -131,6 +134,19 @@
     </stages>
   </ThoughtDef>
 
+  <ThoughtDef>
+    <defName>PhobosRadio_ThankedInPaper</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>thanked in a paper</label>
+        <description>It is only one line, near the end, but it has my name in it and it says what I did. They did not have to put that in.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- Kept only so that a save made while somebody was carrying a paper still loads: the work itself is the Framework's from Radio 0.221.0 (its Phobos_FileBooks), for
        every book that holds books. -->
   <JobDef>
@@ -140,9 +156,57 @@
     <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
   </JobDef>
 
+  <!-- What a paper says of its figure (a pack of its own since Radio 0.586.0): any paper's words may take it in with <include>, and use [figure]. -->
+  <RulePackDef>
+    <defName>PhobosRadio_JointPaperFigures</defName>
+    <rulePack>
+      <rulesStrings>
+        <!-- A sketch: the field has nothing to measure, or too little yet. Its caption says that it is one. -->
+        <li>figure(real==false,hasField==true,shape==Climbs)->Figure 1 shows [measure] against [against]. It climbs all the way across, and we ran out of patience before it ran out of slope.</li>
+        <li>figure(real==false,hasField==true,shape==Climbs)->In figure 1, [measure] is set against [against]. The one goes up with the other, as far as we could take it.</li>
+        <li>figure(real==false,hasField==true,shape==Climbs)->See figure 1, of [measure] against [against]. More gives more. We looked hard for a catch.</li>
+        <li>figure(real==false,hasField==true,shape==Levels)->Figure 1 shows [measure] against [against]. It climbs at first and then levels off, so there is a point past which nothing is gained.</li>
+        <li>figure(real==false,hasField==true,shape==Levels)->In figure 1, [measure] is set against [against]. Most of the gain is in the first third. The rest is effort.</li>
+        <li>figure(real==false,hasField==true,shape==Levels)->See figure 1, of [measure] against [against]. After the bend it hardly moves, and neither, by then, did we.</li>
+        <li>figure(real==false,hasField==true,shape==Peaks)->Figure 1 shows [measure] against [against]. It rises to a best place and falls away again on the far side. Find that place and stay there.</li>
+        <li>figure(real==false,hasField==true,shape==Peaks)->In figure 1, [measure] is set against [against]. There is such a thing as too much, and the figure shows where it starts.</li>
+        <li>figure(real==false,hasField==true,shape==Peaks)->See figure 1, of [measure] against [against]. The top of it is the number people will want. It is further along than we had guessed.</li>
+        <li>figure(real==false,hasField==true,shape==Falls)->Figure 1 shows [measure] against [against]. It falls from the start and does not turn back.</li>
+        <li>figure(real==false,hasField==true,shape==Falls)->In figure 1, [measure] is set against [against]. The more of the one, the less of the other, at both benches and on every day we tried.</li>
+        <li>figure(real==false,hasField==true,shape==Falls)->See figure 1, of [measure] against [against]. It goes down steeply and then more kindly.</li>
+        <li>figure(real==false,hasField==true,shape==Dips)->Figure 1 shows [measure] against [against]. It dips in the middle and comes up again, which we did not expect and have now seen forty times.</li>
+        <li>figure(real==false,hasField==true,shape==Dips)->In figure 1, [measure] is set against [against]. Both ends are high and the middle is low. We have no good name for this and have stopped trying to find one.</li>
+        <li>figure(real==false,hasField==true,shape==Dips)->See figure 1, of [measure] against [against]. The low place is real. We have each been to it.</li>
+
+        <!-- Real measurements, and what they did. Nothing here may say more than the figures do: one thing going with another is not one thing making another. -->
+        <li>figure(real==true,hasField==true,shape==Climbs)->Figure 1 shows [measure] against [against], from [counted]. The one goes up with the other, further than chance would take it.</li>
+        <li>figure(real==true,hasField==true,shape==Climbs)->In figure 1, [measure] is set against [against], from [counted]. The points scatter and the slope stays: more of the one goes with more of the other.</li>
+        <li>figure(real==true,hasField==true,shape==Climbs)->See figure 1, of [measure] against [against], from [counted]. It climbs. We do not say that the one makes the other, only that they go up together.</li>
+        <li>figure(real==true,hasField==true,shape==Levels)->Figure 1 shows [measure] against [against], from [counted]. It climbs at first and then levels off.</li>
+        <li>figure(real==true,hasField==true,shape==Levels)->In figure 1, [measure] is set against [against], from [counted]. Most of the climb is in the first half, and after that there is little to choose between them.</li>
+        <li>figure(real==true,hasField==true,shape==Levels)->See figure 1, of [measure] against [against], from [counted]. It bends over and runs flat, or nearly.</li>
+        <li>figure(real==true,hasField==true,shape==Peaks)->Figure 1 shows [measure] against [against], from [counted]. It is highest somewhere in the middle, and lower on both sides.</li>
+        <li>figure(real==true,hasField==true,shape==Peaks)->In figure 1, [measure] is set against [against], from [counted]. There is a top to it, and it is at neither end.</li>
+        <li>figure(real==true,hasField==true,shape==Peaks)->See figure 1, of [measure] against [against], from [counted]. It rises and it falls again, in that order.</li>
+        <li>figure(real==true,hasField==true,shape==Falls)->Figure 1 shows [measure] against [against], from [counted]. The one goes down as the other goes up.</li>
+        <li>figure(real==true,hasField==true,shape==Falls)->In figure 1, [measure] is set against [against], from [counted]. It falls from left to right, by more than chance would explain.</li>
+        <li>figure(real==true,hasField==true,shape==Falls)->See figure 1, of [measure] against [against], from [counted]. The more of the one, the less of the other. We had hoped for something kinder.</li>
+        <li>figure(real==true,hasField==true,shape==Dips)->Figure 1 shows [measure] against [against], from [counted]. It is lowest somewhere in the middle, and higher on both sides.</li>
+        <li>figure(real==true,hasField==true,shape==Dips)->In figure 1, [measure] is set against [against], from [counted]. There is a bottom to it, and it is at neither end.</li>
+        <li>figure(real==true,hasField==true,shape==Dips)->See figure 1, of [measure] against [against], from [counted]. It goes down and it comes up again, in that order.</li>
+        <li>figure(real==true,hasField==true,shape==NoRule)->Figure 1 shows [measure] against [against], from [counted]. We can see no rule in it, and have drawn no line.</li>
+        <li>figure(real==true,hasField==true,shape==NoRule)->In figure 1, [measure] is set against [against], from [counted]. The points lie where they like. We print them so that nobody else need go and look.</li>
+        <li>figure(real==true,hasField==true,shape==NoRule)->See figure 1, of [measure] against [against], from [counted]. We had expected a slope. There is none here that chance could not have made.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
   <!-- ==================== What every paper is made of ==================== -->
   <RulePackDef>
     <defName>PhobosRadio_JointPaperWords</defName>
+    <include>
+      <li>PhobosRadio_JointPaperFigures</li>
+    </include>
     <rulePack>
       <rulesStrings>
         <!-- Titles. -->
@@ -168,7 +232,9 @@
         <li>r_title(stage==2)->[project], concluded</li>
         <li>r_title(stage==2)->the whole of [project] in one table</li>
         <li>r_title(stage==2,hasThing==true)->[project] and the [thing]: the last word, for now</li>
-        <li>r_title(stage==2,hasField==true)->how [measure] depends on [against]: the results of [project]</li>
+        <li>r_title(stage==2,hasField==true,real==false)->how [measure] depends on [against]: the results of [project]</li>
+        <li>r_title(stage==2,hasField==true,real==true,shape!=NoRule)->[measure] and [against], and the results of [project]</li>
+        <li>r_title(stage==2,hasField==true,real==true,shape==NoRule)->[measure] and [against], which have less to do with each other than we thought: the results of [project]</li>
         <li>r_title(stage==2,hasField==true)->[project]: a small addition to [field]</li>
 
         <!-- What each of the three says, in order. -->
@@ -235,35 +301,72 @@
         <li>proof->We went back and repeated the first trials with what we know now, and they behaved.</li>
         <li>proof->The full tables are kept at [home] and at [town], in case something should happen to either.</li>
 
-        <li>left->One thing is left to explain, and we have agreed to leave it to somebody younger.</li>
-        <li>left->We do not know whether it holds in places much warmer or colder than ours, and would like to be told.</li>
-        <li>left->The points we could not explain at the start have all been dealt with, except one, which we have grown fond of.</li>
-        <li>left->There is more to find here, and neither of us could promise to leave it alone.</li>
-        <li>left->It may be that there is a simpler way. If so it was not for want of looking.</li>
+        <!-- A question that somewhere in this world could answer, in [where]: research in the same field, done there, does. -->
+        <li>left(hasQuestion==true)->We do not know whether it holds [where], and would like to be told.</li>
+        <li>left(hasQuestion==true,hasField==true)->Neither of us lives [where], so whether it holds there is an open question. Somebody who works on [field] in such a place could settle it.</li>
+        <li>left(hasQuestion==true)->One thing is left: somebody should try this [where]. Until they have, nobody should take our word for it there.</li>
+        <li>left(hasQuestion==true)->We make no claim for places [where]. If you do this work in one, write it down, and we will gladly be wrong.</li>
+        <li>left(hasQuestion==false)->One thing is left to explain, and we have agreed to leave it to somebody younger.</li>
+        <li>left(hasQuestion==false)->The points we could not explain at the start have all been dealt with, except one, which we have grown fond of.</li>
+        <li>left(hasQuestion==false)->There is more to find here, and neither of us could promise to leave it alone.</li>
+        <li>left(hasQuestion==false)->It may be that there is a simpler way. If so it was not for want of looking.</li>
 
-        <li>thanks->We thank everyone at [home] and [town] who held something, fetched something, or kept quiet when asked.</li>
-        <li>thanks->[colonist] wishes to thank [researcher], and [researcher] wishes to thank [colonist]. Neither would agree to leave it out.</li>
-        <li>thanks->Our thanks to the operators at both ends, without whom this would have been two worse papers.</li>
-        <li>thanks->The authors have never met. They would like it known that this is nobody's fault, and may yet be put right.</li>
-        <li>thanks->We thank the people who cooked. No work on [project] was ever done before breakfast.</li>
-        <li>thanks->For the paper this is printed on, and for not asking too soon what it was all for, we thank our neighbours.</li>
+        <li>thanks(hasHelp==false)->We thank everyone at [home] and [town] who held something, fetched something, or kept quiet when asked.</li>
+        <li>thanks(hasHelp==false)->[colonist] wishes to thank [researcher], and [researcher] wishes to thank [colonist]. Neither would agree to leave it out.</li>
+        <li>thanks(hasHelp==false)->Our thanks to the operators at both ends, without whom this would have been two worse papers.</li>
+        <li>thanks(hasHelp==false,met==false)->The authors have never met. They would like it known that this is nobody's fault, and may yet be put right.</li>
+        <li>thanks(hasHelp==false)->We thank the people who cooked. No work on [project] was ever done before breakfast.</li>
+        <li>thanks(hasHelp==false)->For the paper this is printed on, and for not asking too soon what it was all for, we thank our neighbours.</li>
+        <!-- Those who really helped, away from the bench: [helped] names each of them and what they did. -->
+        <li>thanks(hasHelp==true)->We thank by name: [helped].</li>
+        <li>thanks(hasHelp==true)->Two names stand at the top of this, and it took more than two people. The others are [helped].</li>
+        <li>thanks(hasHelp==true)->Thanks are owed, and this is to whom: [helped].</li>
+        <li>thanks(hasHelp==true)->None of this was done by sitting still. For the part that was not, we thank [helped].</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
 
-        <!-- What its figure shows, as drawn. -->
-        <li>figure(hasField==true,shape==Climbs)->Figure 1 shows [measure] against [against]. It climbs all the way across, and we ran out of patience before it ran out of slope.</li>
-        <li>figure(hasField==true,shape==Climbs)->In figure 1, [measure] is set against [against]. The one goes up with the other, as far as we could take it.</li>
-        <li>figure(hasField==true,shape==Climbs)->See figure 1, of [measure] against [against]. More gives more. We looked hard for a catch.</li>
-        <li>figure(hasField==true,shape==Levels)->Figure 1 shows [measure] against [against]. It climbs at first and then levels off, so there is a point past which nothing is gained.</li>
-        <li>figure(hasField==true,shape==Levels)->In figure 1, [measure] is set against [against]. Most of the gain is in the first third. The rest is effort.</li>
-        <li>figure(hasField==true,shape==Levels)->See figure 1, of [measure] against [against]. After the bend it hardly moves, and neither, by then, did we.</li>
-        <li>figure(hasField==true,shape==Peaks)->Figure 1 shows [measure] against [against]. It rises to a best place and falls away again on the far side. Find that place and stay there.</li>
-        <li>figure(hasField==true,shape==Peaks)->In figure 1, [measure] is set against [against]. There is such a thing as too much, and the figure shows where it starts.</li>
-        <li>figure(hasField==true,shape==Peaks)->See figure 1, of [measure] against [against]. The top of it is the number people will want. It is further along than we had guessed.</li>
-        <li>figure(hasField==true,shape==Falls)->Figure 1 shows [measure] against [against]. It falls from the start and does not turn back.</li>
-        <li>figure(hasField==true,shape==Falls)->In figure 1, [measure] is set against [against]. The more of the one, the less of the other, at both benches and on every day we tried.</li>
-        <li>figure(hasField==true,shape==Falls)->See figure 1, of [measure] against [against]. It goes down steeply and then more kindly.</li>
-        <li>figure(hasField==true,shape==Dips)->Figure 1 shows [measure] against [against]. It dips in the middle and comes up again, which we did not expect and have now seen forty times.</li>
-        <li>figure(hasField==true,shape==Dips)->In figure 1, [measure] is set against [against]. Both ends are high and the middle is low. We have no good name for this and have stopped trying to find one.</li>
-        <li>figure(hasField==true,shape==Dips)->See figure 1, of [measure] against [against]. The low place is real. We have each been to it.</li>
+  <!--
+    A reply (Radio 0.586.0): the paper on a project finished in the kind of place that an earlier paper's open question asks about. Beside what every paper knows: [asked], the earlier paper's
+    title; [askedtown], the town it was written with; [where], the kind of place; question (Colder, Hotter, Higher or Wetter); and stands (that town still does). It is always in a field.
+  -->
+  <RulePackDef>
+    <defName>PhobosRadio_ReplyPaperWords</defName>
+    <include>
+      <li>PhobosRadio_JointPaperFigures</li>
+    </include>
+    <rulePack>
+      <rulesStrings>
+        <li>r_title->[project]: a reply to a question left open</li>
+        <li>r_title->[project], tried again somewhere harder</li>
+        <li>r_title->to those who asked: [project] at [home]</li>
+        <li>r_title->yes, it holds here too: [project]</li>
+        <li>r_title(question==Colder)->[project] in the cold: an answer</li>
+        <li>r_title(question==Hotter)->[project] in the heat: an answer</li>
+        <li>r_title(question==Higher)->[project] in thin air: an answer</li>
+        <li>r_title(question==Wetter)->[project] in the rain: an answer</li>
+
+        <li>r_summary->[asks] [done]\n\n[figure] [close]\n\n[regards]</li>
+
+        <li>asks->"[asked]", written with [askedtown], ended on a question: does work like this hold [where]? [home] is such a place, so we are able to say.</li>
+        <li>asks->It has been asked in print whether what is known of [field] can be trusted [where]. We live in such a place, and had the work on [project] in hand already.</li>
+        <li>asks->This is a reply. The question is in the last lines of "[asked]", and is about places [where]. Ours is one.</li>
+
+        <li>done->We did the work on [project] as it would be done anywhere, changed nothing to suit the place, and it came out as it should.</li>
+        <li>done->We looked for the place to make a difference, and found only that it made us slower.</li>
+        <li>done(question==Colder)->It holds. The ink froze twice and our fingers more often than that, and the figures came out the same.</li>
+        <li>done(question==Hotter)->It holds. We worked by night and slept by day, and the figures came out the same.</li>
+        <li>done(question==Higher)->It holds. Water boils too soon up here, and everybody is out of breath on the stairs, and the figures came out the same.</li>
+        <li>done(question==Wetter)->It holds. Nothing here is ever quite dry, the notebooks least of all, and the figures came out the same.</li>
+
+        <li>close->For places like ours, the question is closed.</li>
+        <li>close->If anybody works in a worse place than this one, we should like to hear from them, and we are sorry for them.</li>
+        <li>close->We thank those who asked it, instead of guessing.</li>
+
+        <li>regards->[colonist] and [researcher] share the blame for this in equal parts.</li>
+        <li>regards(stands==true)->To [askedtown], with our compliments: you may cross it out now.</li>
+        <li>regards(stands==true)->A copy goes to [askedtown], where it was asked.</li>
+        <li>regards(stands==false)->[askedtown], where it was asked, is no more. We have answered it all the same.</li>
       </rulesStrings>
     </rulePack>
   </RulePackDef>

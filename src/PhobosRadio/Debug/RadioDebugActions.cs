@@ -480,6 +480,10 @@ public static class RadioDebugActions
     [DebugAction(Category, "Joint research: make sample papers", actionType = DebugActionType.ToolMap, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void MakeJointPapers() => Log.Message("[PhobosRadio]\n" + JointPapers.Samples(Find.CurrentMap, Verse.UI.MouseCell()));
 
+    /// <summary>Radio 0.586.0: whoever would want the papers written with a town that has fallen writes for them now, if there is room in the mail.</summary>
+    [DebugAction(Category, "Joint research: somebody asks for a fallen town's papers", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void AskForLastCopies() => Log.Message("[PhobosRadio]\n" + PaperPromises.ComeDue());
+
     /// <summary>Radio 0.36.0: a neighbour asks now, for testing, if any can (the letter, as by chance).</summary>
     [DebugAction(Category, "Neighbour asks for help now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void NeighbourAsksNow() => RadioNeighbours.TryAsk(forced: true);

@@ -43,6 +43,13 @@ public class PaperFolder : PhobosBookHolder<JointPaper>, IPhobosStudyProgress
     protected override void Retitle() => BookWords.Set(this, "PhobosRadioPapers_FolderTitle".Translate(RenamableLabel.Named("NAME"), Papers.Count.Named("COUNT")).Resolve(),
         Papers.Select(paper => paper.Title).ToLineList("  "));
 
+    /// <summary>What becomes of it becomes of its papers, and another town may keep copies of them (<see cref="PaperPromises"/>).</summary>
+    public override void Destroy(DestroyMode mode = DestroyMode.Vanish)
+    {
+        if (!Destroyed) PaperPromises.Destroying(this);
+        base.Destroy(mode);
+    }
+
     public override void Notify_Brought(Pawn by, Book book)
     {
         if (Seen.Wants("radio.joint-paper-brought", by)) Seen.Note("radio.joint-paper-brought", by, book.Title);
