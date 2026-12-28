@@ -9,7 +9,8 @@ towns' initiative kit into Signals and Society (Framework 0.950.0, Signals and S
 0.953.0, Signals and Society 0.576.0); and `fh-s2.2`, rooms that close, walk-in insides and bridges into the vehicle part, with
 the generator halls, the stores trunk and the fuel feeder (Framework 0.954.0, Submarines 0.35.1;
 [as built](#rooms-insides-and-bridges-as-built-fh-s22)). **The core went from 1,110 files to 956**, about 15,700 lines fewer.
-**One card waits**: `fh-rooms-without-vf`, on what removing Vehicle Framework itself does to a closed room.
+**No card waits**: the owner answered `fh-rooms-without-vf` the same day (whoever is held in a closed room is lost with the
+vehicles when Vehicle Framework itself is removed).
 The other moves are the rest of `fh-s2`, `fh-s3` and `fh-s5`, and `fh-s6` to `fh-s8` in `config/designs/fh.json`. **The owner
 answered all six cards on 28 Dec 2026** ("The owner's choices", below): the buildings the core carries follow their code, the
 shared world code and process plants each become a part of the Framework, the kits promised to other authors stay, and the
@@ -215,11 +216,12 @@ Other choices of the agent's [A], for the owner to revise:
   their day.
 - **D'thorga Submarines is built again** (0.35.1): its code names the moved classes.
 
-**What rooms that close lost, and the card that asks about it.** [RL10](rooms-that-close.md) promised that a host gone with its
+**What rooms that close lost, and the owner's answer.** [RL10](rooms-that-close.md) promised that a host gone with its
 mod leaves its people set down at home, because the ledgers were "saved in the core's own game component". That still holds
 when a vehicle mod goes. **It no longer holds when Vehicle Framework itself goes**: the component is then not loaded, and whoever
-is held in a closed room is lost with the vehicles. Card `fh-rooms-without-vf` asks whether to keep that (the agent's lean) or to
-put the ledger and its keeper back in the core.
+is held in a closed room is lost with the vehicles. **The owner keeps it so** [O] (card `fh-rooms-without-vf`, 28 Dec 2026:
+"Accept it for fh-rooms-without-vf: lost with the vehicles"), over putting the ledger and its keeper back in the core. The
+player guide's removal steps say to open every closed cabin and room first.
 
 **What `fh-s2.2` taught**: read the core for uses by *member*, not only by type. `Rooms.HullDefOf.PhobosHull_ThroughHatch` and
 `RoomLedgers.Facts` were named from folders the tool lists (`Work`, `Places`), and each needed its own way round, planned before
@@ -231,8 +233,7 @@ for the moved classes before a move, and say in the changelog what the promise i
 ## The owner's choices
 
 **All six were answered on 28 Dec 2026**, each as the agent leaned. They are recorded here, in the list and in the homes
-table, and their cards are gone from `config/decisions.json`. **A seventh, `fh-rooms-without-vf`, waits there since `fh-s2.2`**
-([as built](#rooms-insides-and-bridges-as-built-fh-s22)).
+table, and their cards are gone from `config/decisions.json`. **A seventh, `fh-rooms-without-vf`, asked by `fh-s2.2`, was answered the same day**, as the agent leaned too.
 
 | Card | The owner's answer |
 | --- | --- |
@@ -242,6 +243,7 @@ table, and their cards are gone from `config/decisions.json`. **A seventh, `fh-r
 | `fh-vehicle-part` | **Stay, and sort them in their own round**: after the core, what only our own vehicles use moves to D'thorga Vehicles, Farming or Submarines (`fh-s8`) |
 | `fh-shared-rule` | **Yes, every repository**: the rule is phobos-modkit's `rules/libraries.md` (kit 1.350.0), read before writing a mod's code, and `src/AGENTS.md` keeps only what is RimWorld's own |
 | `fh-core-buildings` | **Each follows its code**: the generator halls, the stores trunk and the fuel feeder go with the rooms code into the vehicle part (`fh-s2.2`); the line transformer goes with the power lines into Signals and Society (`fh-s3.3`) |
+| `fh-rooms-without-vf` | **Lost with the vehicles**: removing Vehicle Framework itself from a save loses whoever and whatever a closed room holds; nothing goes back into the core for it |
 
 The questions as they were asked:
 
@@ -253,6 +255,7 @@ The questions as they were asked:
 | `fh-vehicle-part` | The vehicle part: stays in the Framework's download and is sorted in its own round (lean), or moves into D'thorga Vehicles |
 | `fh-shared-rule` | Whether "a library takes only what two mods use" becomes a shared rule for every game: yes, every repository (lean), or RimWorld only for now |
 | `fh-core-buildings` | The buildings the core itself puts on every player's build menu (two generator halls, a stores trunk, a fuel feeder, a line transformer): each follows its code into the vehicle part or Signals and Society (lean), they stay for every player, or they become a part loaded with the bigger mods |
+| `fh-rooms-without-vf` | Closed rooms load only with Vehicle Framework since `fh-s2.2`, so removing Vehicle Framework itself loses the people and goods held in them, where before they were set down at home with a letter: keep it so, lost with the vehicles (lean), or keep the ledger in the core (about three of the eighteen moved files, loaded by every player again) |
 
 ## What changes in other designs
 

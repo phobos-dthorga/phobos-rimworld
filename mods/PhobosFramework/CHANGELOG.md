@@ -9,7 +9,7 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 The owner's direction of 28 Dec 2026 ("The Framework mod has become the dumping ground for all new code in general and we need to change that"), their card fh-core-buildings ("each follows its code") and
 their go of the same day ("Go ahead with fh-s2.2 as a new session"): slice fh-s2.2 (docs/development/framework-homes.md), rooms that close, walk-in insides and the bridges between rooms leave the
 Framework's core for its vehicle part, with the buildings the core built on them. Update D'thorga Submarines to 0.35.1 at the same time. How each use inside the core was turned round is the agent's
-choice, and one question is left for the owner as card fh-rooms-without-vf. No setting is added, removed or given a new default.
+choice, and one question was left for the owner as card fh-rooms-without-vf, answered the same day: lost with the vehicles. No setting is added, removed or given a new default.
 
 ### Changed
 

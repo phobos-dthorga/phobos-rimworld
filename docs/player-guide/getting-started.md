@@ -266,7 +266,8 @@ for what went missing, and with vehicles the save may fail to load.
 2. **Take every vehicle out of every garage.**
 3. **Recover every sling wreck, lost convoy and depot** on the world map.
 4. **Let a water drop run land and unload every litter.** Switch off **Take casualties aboard** first, or carriers keep bringing more.
-5. **Take any extra fuel tank off** and **open every closed cabin** (Open cabin on the Osprey).
+5. **Take any extra fuel tank off** and **open every closed cabin and room** (Open cabin on the Osprey), and bring everyone out:
+   whoever a closed one still holds is lost when Vehicle Framework goes.
 6. **Finish or let run out every open contract from a settlement**: its quest would not load.
 7. Sell or use up jump-start kits and booster packs for a clean log: they vanish with an error line each.
 8. Press **Remove the added parts from this colony's vehicles** in **D'thorga Vehicle Systems** settings, then save.
