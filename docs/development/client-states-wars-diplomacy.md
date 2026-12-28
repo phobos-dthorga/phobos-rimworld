@@ -251,7 +251,7 @@ Asked by card in the session, before slice 1 was built ("Go for slice 1, client 
 ## Slice 1 as built (Radio Framework 0.408.0)
 
 What differs from the rows above, or settles what they left open. Every figure is the agent's [A] ballpark in `ClientFigures` on the
-radio's rules Def, for the owner to tune; the rules are `src/PhobosFramework/Rules/ClientStateRule.cs`, with 28 tests.
+radio's rules Def, for the owner to tune; the rules are `src/PhobosRadio/Rules/ClientStateRule.cs`, with 28 tests.
 
 - **Founding (CS2).** At least 2 stay; food for 15 days each at the game's 1.6 nutrition a day; 150 pieces of anything the game builds a
   wall of. The kit is used up there, never turned into silver. Those who stay leave the colony for the client's faction; a governor stays
@@ -312,7 +312,7 @@ The owner gave the word for slice 2 ("go for Slice #2") and answered four cards 
 ## Slice 2 as built (Radio Framework 0.411.0)
 
 Built on the owner's word of 12 Dec 2026, with D'thorga Framework 0.628.0 (the rules). Rows 2346 to 2351. Code: `src/PhobosRadio/Services/ClientStates/`
-(`ClientOrders.cs`, `ClientWorks.cs`, `ClientCalls.cs`), rules in `src/PhobosFramework/Rules/ClientStateRule.cs` (seven new tests).
+(`ClientOrders.cs`, `ClientWorks.cs`, `ClientCalls.cs`), rules in `src/PhobosRadio/Rules/ClientStateRule.cs` (seven new tests).
 
 - **Orders (CS12)**: `ClientOrders.Send` gives an order by radio where `RadioDiplomacy.InReach` holds a town of the client's faction for one of
   the colony's homes (the region's own reach, kept about an hour), said by the best colonist at a desk (`RadioDeskCall`, the radio's rule);

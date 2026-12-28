@@ -5,6 +5,25 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.575.0] - 2026-12-28 - Draft
+
+Needs D'thorga Framework 0.952.0. Slice fh-s5.3 of docs/development/framework-homes.md, on the owner's direction of 28 Dec 2026: 33 game-free rules only this mod uses moved here from the Framework's
+core, with their tests. No setting is added, removed or given a new default.
+
+### Changed
+
+- **This mod now carries its own arithmetic for towns, treaties and warnings**, which D'thorga Framework carried before: client states, treaties, insurance, loans, supply deals, the gazette, raid and
+  missile warnings, air zones and launch control. Nothing changes in play.
+
+### For modders
+
+- Thirty-three rule classes of Phobos.Framework.Rules (ClientStateRule, TreatyRule, InsuranceRule, GazetteRule, RaidWarningRule, LaunchControlRule and others) now ship in this mod's code file, under the
+  same names and namespace.
+
+### Save compatibility
+
+- Safe to update mid-game. Update D'thorga Framework to 0.952.0 and D'thorga Industry to 0.11.2 at the same time.
+
 ## [0.574.0] - 2026-12-28 - Draft
 
 Needs D'thorga Framework 0.950.0. Slice fh-s3.1 of docs/development/framework-homes.md, on the owner's direction of 28 Dec 2026: the kit by which towns take up works of their own moved here from the

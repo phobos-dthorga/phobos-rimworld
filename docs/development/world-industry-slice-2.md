@@ -233,7 +233,7 @@ own at "none", so one setting says how strongly the economy is felt. Not taken: 
 
 | Files | Rule |
 | --- | --- |
-| **New** `src/PhobosFramework/Rules/GoodsStockRule.cs`: `CountFactor(made, need, span)`, `SilverFactor(output, trend, span)`, the floor of one | Game-free, with tests |
+| **New** `src/PhobosRadio/Rules/GoodsStockRule.cs`: `CountFactor(made, need, span)`, `SilverFactor(output, trend, span)`, the floor of one | Game-free, with tests |
 | **New** `src/PhobosRadio/Patches/Patch_TraderStock.cs` (a postfix; the seam named once confirmed) | A comment says what it changes and why |
 | `tests/test_world_industry_watch_only.py`: lifts "a trader's stock" for the patch and `GoodsPrices.cs` only | On purpose |
 
@@ -324,7 +324,7 @@ is words, not an outcome, and also takes the seed [A].
 
 | Files | Rule |
 | --- | --- |
-| **New** `src/PhobosFramework/Rules/TripDemandRule.cs`: `Next(deals, near, now)` (longest due first, seeded tie), `RunDay(seed, week, every)` | Game-free, with tests |
+| **New** `src/PhobosRadio/Rules/TripDemandRule.cs`: `Next(deals, near, now)` (longest due first, seeded tie), `RunDay(seed, week, every)` | Game-free, with tests |
 | `GameComponent_PhobosGroundTraffic.cs`: `Pick` from the deals; `NewTrip` passes the deal on | The living region's rows LR32 and LR36 change: **that record's status line and rows are updated in the same commit** (EC12: "with that record") |
 | `GroundHabits.cs`: runs from deals; the dice taken out [O] | |
 | `tests/test_world_industry_watch_only.py`: lifts "a trip by road or sea" for `TripDemandRule.cs` and the two traffic files only | On purpose |

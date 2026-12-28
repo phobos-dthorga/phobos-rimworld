@@ -10,7 +10,7 @@
   "slices": [
     {
       "id": "fh-s2",
-      "name": "The vehicle part's own folders move into it: Bulk first, then Rooms, Insides and Bridges; Stores once the screen preview can run the vehicle part",
+      "name": "The vehicle part's own folders move into it: Bulk first, then Rooms, Insides and Bridges with the buildings the core builds on them; Stores once the screen preview can run the vehicle part",
       "state": "firm",
       "go": {
         "date": "2026-12-28",
@@ -46,7 +46,7 @@
         },
         {
           "id": "fh-s2.2",
-          "name": "Rooms, Insides and Bridges move into the vehicle part, with the generator halls, the stores trunk and the fuel feeder the core builds on them, if card fh-core-buildings says so"
+          "name": "Rooms, Insides and Bridges move into the vehicle part, with the generator halls, the stores trunk and the fuel feeder the core builds on them (the owner, 28 Dec 2026: each follows its code), so they are on the build menu only with Vehicle Framework"
         },
         {
           "id": "fh-s2.3",
@@ -56,7 +56,7 @@
     },
     {
       "id": "fh-s3",
-      "name": "Signals and Society's own folders move into it: Initiatives first, then Computing, Operations and Tapes; PowerLines once card fh-core-buildings says where its line transformer goes",
+      "name": "Signals and Society's own folders move into it: Initiatives first, then Tapes, Operations and Computing; PowerLines with its line transformer",
       "state": "firm",
       "go": {
         "date": "2026-12-28",
@@ -96,11 +96,24 @@
         },
         {
           "id": "fh-s3.2",
-          "name": "Tapes, Operations and Computing move into Signals and Society, each use inside the core turned round first"
+          "name": "The tapes kit moves into Signals and Society: its seven files, its two screens, its Defs, text and pictures, and the four tape rules held back; the book-filing job's use of the tape shelf is turned round first",
+          "touches": [
+            "src/PhobosFramework/Tapes/",
+            "src/PhobosFramework/Items/BookHolders.cs",
+            "src/PhobosRadio/Tapes/"
+          ]
         },
         {
           "id": "fh-s3.3",
-          "name": "PowerLines moves, once card fh-core-buildings says where its line transformer goes"
+          "name": "PowerLines moves into Signals and Society, its line transformer and its world objects with it (the owner, 28 Dec 2026: each follows its code)"
+        },
+        {
+          "id": "fh-s3.4",
+          "name": "Operations (factions' plans of attack and raid accounts) moves, the core's WorldMap uses turned round first"
+        },
+        {
+          "id": "fh-s3.5",
+          "name": "Computing (the computers kit's stores, jobs and data net) moves, the core's Plants uses turned round first"
         }
       ]
     },
@@ -166,17 +179,40 @@
         },
         {
           "id": "fh-s5.3",
-          "name": "Signals and Society's rules (50 files, about 5,500 lines) move into it; the replay tools' project files name some by path"
+          "name": "Thirty-three rules only Signals and Society uses move into it, with their 32 test files",
+          "touches": [
+            "src/PhobosRadio/Rules/",
+            "src/PhobosRadio/Space/Rules/",
+            "tests/PhobosRadio.Physics.Tests/Rules/"
+          ],
+          "built": [
+            {
+              "mod": "PhobosFramework",
+              "version": "0.952.0"
+            },
+            {
+              "mod": "PhobosRadioFramework",
+              "version": "0.575.0"
+            },
+            {
+              "mod": "PhobosIndustry",
+              "version": "0.11.2"
+            }
+          ]
         },
         {
           "id": "fh-s5.4",
           "name": "The small mods' rules: Patches' three, Farming's two, and one each of Medical, Industry and the hygiene tie-in"
+        },
+        {
+          "id": "fh-s5.5",
+          "name": "The seventeen rules of Signals and Society held back, each used by a core file that stays: seven follow Tapes, Operations and PowerLines (KinTapeRule, ScreenRule, TapeShelfRule, TapeWearRule, AttackPlanRule, AttackReasonRule, StorePlaceRule, PowerLineRule, PowerStationRule), the rest are used by HallRule and other core rules (AlmanacRule, CarriageRule, GoodsPriceRule, GoodsTownRule, IndustryDealRule, IndustryWorldRule, InitiativeRule, PlanLifeRule)"
         }
       ]
     },
     {
       "id": "fh-s6",
-      "name": "The world part: territory, launch, trade, dispatches, the sky, the sea and what each side knows, loaded only with a mod that uses them",
+      "name": "The world part: territory, launch, trade, dispatches, the sky, the sea and what each side knows become a part of the Framework with its own code file, loaded only while Vehicle Framework, Signals and Society or D'thorga Industry is active (the owner, 28 Dec 2026); the satellite kit and Correspondence stay in the core, as promised to other authors",
       "state": "sketch",
       "after": [
         "fh-s3"
@@ -196,7 +232,7 @@
     },
     {
       "id": "fh-s7",
-      "name": "Process plants as a part, loaded with D'thorga Chemistry and the others that use them",
+      "name": "Process plants become a part of the Framework with its own code file, loaded only while D'thorga Chemistry or another mod that uses plants is active (the owner, 28 Dec 2026)",
       "state": "sketch",
       "touches": [
         "src/PhobosFramework/Plants/",
@@ -206,7 +242,7 @@
     },
     {
       "id": "fh-s8",
-      "name": "The vehicle part sorted the same way: what is every vehicle's, and what is our own vehicles', Farming's or the submarine's",
+      "name": "The vehicle part stays in the Framework and is sorted in its own round, after the core (the owner, 28 Dec 2026): what is every vehicle's stays, and what is our own vehicles', Farming's or the submarine's moves to that mod",
       "state": "sketch",
       "touches": [
         "src/PhobosFramework.Vehicles/",

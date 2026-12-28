@@ -39,7 +39,7 @@ DEFS = '''<Defs>
 
 class JointFieldsTests(unittest.TestCase):
     def test_the_weights_are_the_games_defaults(self):
-        source = (ROOT / 'src' / 'PhobosFramework' / 'Rules' / 'EvidenceVoteRule.cs').read_text(encoding='utf-8')
+        source = (ROOT / 'src' / 'PhobosRadio' / 'Rules' / 'EvidenceVoteRule.cs').read_text(encoding='utf-8')
         body = source.split('class JointFieldVoteFigures', 1)[1].split('\n}', 1)[0]
         defaults = {name: float(value) for name, value in re.findall(r'public (?:float|int) (\w+) = ([\d.]+)f?;', body)}
         self.assertEqual(defaults, {key: float(value) for key, value in jf.WEIGHTS.items()})

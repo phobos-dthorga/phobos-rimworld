@@ -588,7 +588,7 @@ half-done Framework version was in the owner's checkout.
 | --- | --- |
 | LC23a | `src/PhobosFramework/Launch/StrikeMissions.cs`: `PhobosStrikeMission`, `MissionWorker_Strike`, `IPhobosStrikePoint`; the kind `PhobosMission_Strike` in `Missions.xml` |
 | LC23b | `TwoKeys.NeededPlanned` and `CallPlanned`; `CompPhobosLaunchBay.CallKeys` and its keys lamp |
-| LC23c | The sums in `src/PhobosRadio/Space/StrikeTrial.cs` and `src/PhobosFramework/Rules/MissileWarningRule.cs`; the steps in `Window_LaunchControl.Strike.cs`; the rings and marks in `LaunchControlMarks.cs` |
+| LC23c | The sums in `src/PhobosRadio/Space/StrikeTrial.cs` and `src/PhobosRadio/Rules/MissileWarningRule.cs`; the steps in `Window_LaunchControl.Strike.cs`; the rings and marks in `LaunchControlMarks.cs` |
 | LC23d | `MissileDefence.RadarOn`, given by `RadioMissiles`; the tile in `LaunchBoard.cs` |
 
 **Agent choices, for the owner to revise** [A]:
@@ -1157,7 +1157,7 @@ Asked and answered on 22 Dec 2026, with no words added [O]; the agent's lean is 
 
 | Rows | Where |
 | --- | --- |
-| LC51 to LC55, which is shown and how | `src/PhobosFramework/Rules/OrbitFilterRule.cs`, with `OrbitFilterRuleTests` |
+| LC51 to LC55, which is shown and how | `src/PhobosRadio/Space/Rules/OrbitFilterRule.cs`, with `OrbitFilterRuleTests` |
 | LC49, LC52, LC56, the choice and the list | `src/PhobosRadio/Space/LaunchControlFilter.cs`, saved by `WorldComponent_PhobosSatellitePlans` |
 | LC50, LC51, LC57, the switches; LC55, the click on a lane | `src/PhobosRadio/Space/Window_LaunchControl.Filter.cs` |
 | LC53, LC54, what each draws | `SpaceGlobe.Draw` with a list of `SpaceGlobeLook`; `LaunchControlMarks.ForFlatMap`; `LaunchTimeline`; `KitLane.Faint` |

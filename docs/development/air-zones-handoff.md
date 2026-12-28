@@ -39,7 +39,7 @@ only. **Ask the owner which to take next before building any of it.** Before you
 
 | What | Where |
 | --- | --- |
-| Zone rule (game-free): Inside, Entry, Judge, Fires (through `IffRule.Fires`), Resents, Defiant | `src/PhobosFramework/Rules/AirZoneRule.cs`, tests `tests/PhobosFramework.Rules.Tests/AirZoneRuleTests.cs` |
+| Zone rule (game-free): Inside, Entry, Judge, Fires (through `IffRule.Fires`), Resents, Defiant | `src/PhobosRadio/Rules/AirZoneRule.cs`, tests `tests/PhobosRadio.Physics.Tests/Rules/AirZoneRuleTests.cs` |
 | Zone state, judgement, firing, the quadrum's turn, plans, the globe picture | `src/PhobosRadio/Services/AirZones.cs` (`WorldComponent_PhobosAirZones`, `AirZones`, `AirZonePicture`) |
 | A flight plotted, judged by the zone | `RadarTracks.Look` calls `AirZones.Saw` (`Services/LivingSky/RadarTracks.cs`) |
 | One missile at a flight | `MapComponent_PhobosAirDefence.FireAtFlight` (`Services/AirDefence.cs`) |

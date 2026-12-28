@@ -1238,7 +1238,7 @@ DL58 to DL62, DL65 and DL66: [joint research](#joint-research-with-friendly-town
 
 | Part | Where | As built |
 | --- | --- | --- |
-| The sums | `src/PhobosFramework/Rules/JointWorkRule.cs` (Framework 0.411.0) | Game-free, tested: trust, share, what is measured, a round's size and time, the most a partner does, the ask, and how long a project takes alone and together. A test holds the mock-up's finding: never more than four hours slower than alone |
+| The sums | `src/PhobosRadio/Rules/JointWorkRule.cs` (Framework 0.411.0) | Game-free, tested: trust, share, what is measured, a round's size and time, the most a partner does, the ask, and how long a project takes alone and together. A test holds the mock-up's finding: never more than four hours slower than alone |
 | Partners, rounds, letters | `Services/JointResearch.cs` | Saved. Once a game hour the colony's own work is counted, and a round goes by itself when there is enough |
 | Measured, never claimed (DL61) | `JointResearch.Count` | The smaller of what the project gained and what the colonists' own research records gained. Each hour counts for one project. Where nothing writes those records, the project's gain stands |
 | A round is mail (DL59) | `SatelliteMailDef.fromItsOwnWindow`, `SatelliteMail.SendSized` | A piece can now have a size of its own. The passes, memory, channels and waiting are the mail's, unchanged |
@@ -1275,7 +1275,7 @@ DL63, DL64, DL68 and DL81: what a project is about, what a town is good at, and 
 
 | Part | Where | As built |
 | --- | --- | --- |
-| The sums | `src/PhobosFramework/Rules/JointWorkRule.cs`, `SeededPickRule.cs` (Framework 0.412.0) | Game-free, tested: what a field and an interest add, and a weighted choice from a seed |
+| The sums | `src/PhobosRadio/Rules/JointWorkRule.cs`, `SeededPickRule.cs` (Framework 0.412.0) | Game-free, tested: what a field and an interest add, and a weighted choice from a seed |
 | A project's field (DL63) | `Services/JointFields.cs`, `Defs/JointFieldDef.cs`, `Defs/Radio/JointFields.xml` | Everything it unlocks (things to build, sow and make, floors, operations) goes by the tests of ten fields; the highest sum wins. Its own name and its tab's only where that says nothing. General otherwise. Never saved |
 | A town's fields (DL64) | `JointFields.Of(town)` | Two or three, by the town's number, the world's seed, its land and its faction's tech level; one of them each quadrum is what it is taken up with. On its pane on the world map and in the window |
 | A paper (DL68) | `Things/JointPaper.cs`, `Services/JointPapers.cs`, `Defs/Radio/JointPapers.xml`, `UI/Dialog_JointPaper.cs` | The game's book class. Its words are put together once by the game's grammar and kept; its figure is drawn from its seed, and its words say what the figure shows. On the QSL cards' stock. Printed as data from another home is |
@@ -1321,7 +1321,7 @@ go up with the papers, by satellite.
 
 | Part | Where | As built |
 | --- | --- | --- |
-| The sums | `src/PhobosFramework/Rules/JointWorkRule.cs` (Framework 0.414.0) | Game-free, tested: how long a log is kept, how many make a sample, how much better their people are |
+| The sums | `src/PhobosRadio/Rules/JointWorkRule.cs` (Framework 0.414.0) | Game-free, tested: how long a log is kept, how many make a sample, how much better their people are |
 | A kind of ask | `Defs/JointAskDef.cs`, `Defs/Radio/JointAsks.xml` | What it needs, the fields it suits, its size, what the notes must have saved, how patient they are, its texts and its two packs of words. **A new kind of log is a Def alone** |
 | What counts, and whether it can be met | `Services/JointAsks.cs` (`JointAskWorker` and six of them) | Bench, a log (weather, radar, HF soundings), a picture, samples |
 | Choosing one | `JointAsks.New` | When notes come: among the kinds this home could meet now, by weight, those that suit the town's fields five times as often, never the same twice running while another will do; bench work where nothing else fits |
@@ -1366,7 +1366,7 @@ DL70 and DL71, with as much of DL51 as they need: rounds by a visitor's voice, r
 
 | Part | Where | As built |
 | --- | --- | --- |
-| The sums | `src/PhobosFramework/Rules/JointWorkRule.cs` (Framework 0.417.0) | Game-free, tested: a round's limit by what carries it, and how long it takes to read out |
+| The sums | `src/PhobosRadio/Rules/JointWorkRule.cs` (Framework 0.417.0) | Game-free, tested: a round's limit by what carries it, and how long it takes to read out |
 | The journey of a round | `Services/JointJourneys.cs` | Each round has a way (mail, voice, road) and a stage. Once a game hour each round by voice or road moves on |
 | Can a caravan talk home? | `Services/AwayCallHome.cs` | A convoy's own radio answers through Vehicle Framework's tie-in; any other caravan by the radios its people carry (since 0.169.0 every kind, with an antenna pointed at the sky once it stops) and the relays. **A voice is needed**: Morse and digital messages do not count, and a convoy must stand still |
 | Who sits with them | `JointJourneys.Speaker` | The colonist of that caravan who can talk and knows most of research |
@@ -1414,7 +1414,7 @@ with a visitor, whose call is [carried by relays](radio-advice-and-relays.md#rel
 
 | Part | Where | As built |
 | --- | --- | --- |
-| The sums | `src/PhobosFramework/Rules/JointWorkRule.cs` (Framework 0.419.0) | Game-free, tested: whether the figures disagree, when a partner asks and when they close the file, and what that costs in trust |
+| The sums | `src/PhobosRadio/Rules/JointWorkRule.cs` (Framework 0.419.0) | Game-free, tested: whether the figures disagree, when a partner asks and when they close the file, and what that costs in trust |
 | All three behaviours | `Services/JointInitiative.cs` | Who writes and how it comes; offers and their answers; the doubt; whose turn it is |
 | What is asked | `Services/JointAsks.cs`, `Defs/Radio/JointAsks.xml` | The kinds there were, and two new ones: the work run again, and a lesson. Each kind says how often a town asks for it of its own accord |
 | What goes by itself | `JointResearch.ByItself` | A round with no project in it: what they asked for goes up, and only thanks come back |

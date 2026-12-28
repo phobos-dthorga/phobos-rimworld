@@ -4,6 +4,19 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.11.2] - 2026-12-28 - Draft
+
+Needs D'thorga Framework 0.952.0 and D'thorga Signals and Society 0.575.0. Slice fh-s5.3 of docs/development/framework-homes.md, on the owner's direction of 28 Dec 2026: the gazette's rule moved from the
+Framework's core into Signals and Society, and this mod is built again to find it there. No setting is added, removed or given a new default.
+
+### Changed
+
+- **Built for D'thorga Signals and Society 0.575.0**, which now carries the gazette's arithmetic. Nothing changes in play.
+
+### Save compatibility
+
+- Safe to update mid-game. Update D'thorga Framework and D'thorga Signals and Society at the same time: with older ones, this version's news of halls and places would not load.
+
 ## [0.11.1] - 2026-12-28 - Draft
 
 Needs D'thorga Framework 0.950.0 and D'thorga Signals and Society 0.574.0. Slice fh-s3.1 of docs/development/framework-homes.md, on the owner's direction of 28 Dec 2026: the kit towns' choices are built

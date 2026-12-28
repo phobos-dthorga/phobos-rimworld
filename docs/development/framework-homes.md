@@ -1,13 +1,16 @@
 # A home for every piece of the Framework's code
 
 **Status (28 Dec 2026):** the rule, the table of homes, the tool and the gate's check are in place, so nothing new can be put in
-the core without two users. **Four moves are built**: `fh-s4`, protective-gear lines into D'thorga Medical (Framework 0.948.0,
+the core without two users. **Five moves are built**: `fh-s4`, protective-gear lines into D'thorga Medical (Framework 0.948.0,
 Medical 0.57.0); `fh-s2.1`, bulk holds and pouring into the vehicle part (Framework 0.949.0, Farming 0.23.1); `fh-s3.1`, the
-towns' initiative kit into Signals and Society (Framework 0.950.0, Signals and Society 0.574.0, Industry 0.11.1); and `fh-s5.1`,
-73 rules only the vehicle part uses (Framework 0.951.0). **The core went from 1,110 files to 1,020**, about 7,000 lines fewer.
-The other moves are the rest of `fh-s2`, `fh-s3` and `fh-s5`, and `fh-s6` to `fh-s8` in `config/designs/fh.json`; three have
-the owner's go, and four wait for cards. **Six cards wait**; `fh-core-buildings` holds `Rooms`, `Insides`, `Bridges` and
-`PowerLines`. The figures below are from before any move.
+towns' initiative kit into Signals and Society (Framework 0.950.0, Signals and Society 0.574.0, Industry 0.11.1); `fh-s5.1`,
+73 rules only the vehicle part uses (Framework 0.951.0); and `fh-s5.3`, 33 rules only Signals and Society uses (Framework
+0.952.0, Signals and Society 0.575.0, Industry 0.11.2). **The core went from 1,110 files to 987**, about 10,200 lines fewer.
+The other moves are the rest of `fh-s2`, `fh-s3` and `fh-s5`, and `fh-s6` to `fh-s8` in `config/designs/fh.json`. **The owner
+answered all six cards on 28 Dec 2026** ("The owner's choices", below): the buildings the core carries follow their code, the
+shared world code and process plants each become a part of the Framework, the kits promised to other authors stay, and the
+vehicle part is sorted in its own round. One card is still to act on: `fh-shared-rule`, whose rule is written in phobos-modkit
+first. The figures below are from before any move.
 
 The owner, 28 Dec 2026: "The Framework mod has become the dumping ground for all new code in general and we need to change that.
 We need to take advantage of the uniqueness of each individual mods' own traits and hone in on that when it comes to the code
@@ -76,13 +79,13 @@ The rule is in [`src/AGENTS.md`](../../src/AGENTS.md), "A mod's own code lives i
 
 | Slice | What | Waits for |
 | --- | --- | --- |
-| `fh-s2` | The vehicle part's own folders move into it. **`fh-s2.1`, `Bulk`, is built** (Framework 0.949.0, Farming 0.23.1); `fh-s2.2` is `Rooms`, `Insides` and `Bridges`; `fh-s2.3` is `Stores`, once the screen preview can run the vehicle part | `fh-s2.2`: card `fh-core-buildings` |
-| `fh-s3` | Signals and Society's own folders move into it. **`fh-s3.1`, `Initiatives`, is built** (Framework 0.950.0, Signals and Society 0.574.0, Industry 0.11.1); `fh-s3.2` is `Tapes`, `Operations` and `Computing`, each use inside the core turned round first; `fh-s3.3` is `PowerLines` | The owner's go (given); `fh-s3.3`: card `fh-core-buildings` |
+| `fh-s2` | The vehicle part's own folders move into it. **`fh-s2.1`, `Bulk`, is built** (Framework 0.949.0, Farming 0.23.1); `fh-s2.2` is `Rooms`, `Insides` and `Bridges`; `fh-s2.3` is `Stores`, once the screen preview can run the vehicle part | `fh-s2.2`: nothing (the owner: each building follows its code) |
+| `fh-s3` | Signals and Society's own folders move into it. **`fh-s3.1`, `Initiatives`, is built** (Framework 0.950.0, Signals and Society 0.574.0, Industry 0.11.1); `fh-s3.2` is `Tapes` (sized below, the owner's "Go ahead with the tapes kit next" of 28 Dec 2026); `fh-s3.4` `Operations` and `fh-s3.5` `Computing`, each use inside the core turned round first; `fh-s3.3` is `PowerLines` | The owner's go (given); `fh-s3.3`: nothing (the owner: the line transformer follows its code) |
 | `fh-s4` | Medical's `Protection` moves into D'thorga Medical | **Built** (Framework 0.948.0, Medical 0.57.0) |
-| `fh-s5` | Each rule one mod alone uses moves to that mod's own `Rules/`, its tests with it. **`fh-s5.1` is built**: 73 of the vehicle part's, with 69 test files (Framework 0.951.0). `fh-s5.2` is the 14 vehicle rules a core file that stays still uses; `fh-s5.3` Signals and Society's 50; `fh-s5.4` the small mods' eight | The owner's go (given) |
-| `fh-s6` | The world part: territory, launch, trade, dispatches, the sky, the sea and what each side knows, loaded only with a mod that uses them | Card `fh-parts` |
-| `fh-s7` | Process plants as a part, loaded with D'thorga Chemistry and the others that use them | Card `fh-plants` |
-| `fh-s8` | The vehicle part sorted the same way: 136,000 lines, some of them our own vehicles' and not every vehicle's | Card `fh-vehicle-part`; its own round |
+| `fh-s5` | Each rule one mod alone uses moves to that mod's own `Rules/`, its tests with it. **`fh-s5.1` is built**: 73 of the vehicle part's, with 69 test files (Framework 0.951.0). **`fh-s5.3` is built**: 33 of Signals and Society's, with 32 test files (Framework 0.952.0, Signals and Society 0.575.0, Industry 0.11.2). `fh-s5.2` is the 14 vehicle rules a core file that stays still uses; `fh-s5.5` the 17 of Signals and Society's held back the same way (seven by `Tapes`, `Operations` and `PowerLines`, which wait for `fh-s3.2` and the card; ten by `HallRule` and other core rules); `fh-s5.4` the small mods' eight | The owner's go (given) |
+| `fh-s6` | The world part: territory, launch, trade, dispatches, the sky, the sea and what each side knows, loaded only with a mod that uses them | Nothing (the owner: a part of the Framework); to be planned file by file first |
+| `fh-s7` | Process plants as a part, loaded with D'thorga Chemistry and the others that use them | Nothing (the owner: a part of the Framework) |
+| `fh-s8` | The vehicle part sorted the same way: 136,000 lines, some of them our own vehicles' and not every vehicle's | The core's moves first (the owner: stay, and sort in its own round) |
 | `fh-s9` | Measured: the three starts of `fwc-s4` before the moves, and again after | The night queue |
 
 - **Each move is one commit**: the files, the uses turned round, the Defs that go with them, both mods' versions and changelogs
@@ -122,10 +125,50 @@ The rule is in [`src/AGENTS.md`](../../src/AGENTS.md), "A mod's own code lives i
   names a moved rule moves too, and the vehicle rule tests' project lists by path the core rules those lean on. Records that
   name a moved rule by its full path were changed; a table that names it only as `Rules/Name.cs` under a "all in
   `src/PhobosFramework/`" heading was not, and reads as of its day.
+- **What `fh-s5.3` taught**: three more users the plan must look for. **A doc comment's `<see cref>`**: the core named four moved
+  rules that way, and a name it can no longer see fails the build, so each became plain words. **A Python test that builds a
+  path from parts** (`ROOT / 'src' / 'PhobosFramework' / 'Rules' / ...`) is missed by a search for the full path. **The replay and
+  report tools' project files** (`tools/EconomyReplay`, `GoodsReport`, `NoiseReport`, `WarReplay`) compile rules by path and moved
+  theirs. The moved tests sit in `tests/PhobosRadio.Physics.Tests/Rules/` and keep the namespace `Phobos.Framework.Rules.Tests`:
+  under `Phobos.Radio.Physics` a rule's name would find a physics type of the same name first (`TrackRule` is both). That project
+  now takes the core's rules by glob, as the core's own rule tests do, in place of a line a rule. **A code guard that keeps a kind
+  of code in one folder holds for moved code too**: `satellite-layer` refused `OrbitFilterRule` in `Rules/`, so it went to
+  `src/PhobosRadio/Space/Rules/`; run the code guards straight after a move, before building.
 
-## The owner's choices to make
+## The tapes kit, sized (`fh-s3.2`)
 
-In `config/decisions.json`, each with the agent's lean:
+Read on 28 Dec 2026, before any of it moved; the owner's go is "Go ahead with the tapes kit next but as a new session". [C] where
+it names a file, the agent's plan otherwise.
+
+| What | Where it is | Note |
+| --- | --- | --- |
+| The kit: 7 files, about 1,080 lines | `src/PhobosFramework/Tapes/` | `PhobosTapes` and `TapeWear` run for every player today |
+| Its two screens | `src/PhobosFramework/UI/ITab_PhobosTapeShelf.cs`, `Window_PhobosTapes.cs` | They move with it; `PhobosTapes.cs` opens the window |
+| Four tape rules held back by `fh-s5.3` | `KinTapeRule`, `ScreenRule`, `TapeShelfRule`, `TapeWearRule` in `src/PhobosFramework/Rules/` | Their only users are the kit; `TapeRouteRule` is in Signals and Society already. Their tests move to `tests/PhobosRadio.Physics.Tests/Rules/` |
+| **The one use to turn round** | `src/PhobosFramework/Items/BookHolders.cs`, `JobDriver_PhobosFileBook` | It names `Tapes.Building_PhobosTapeShelf` and `TapeArchive.PutIn`. The book holders stay in the core, so the job asks through an interface the core keeps and the shelf fills, or the shelf's branch becomes a job of the kit's own. The job's Def name stays |
+| The core's own Defs | `mods/PhobosFramework/Common/Defs/Phobos/Framework/Tapes.xml` | Two items, a job, a work giver and the screens list; nothing on the build menu. They move to Signals and Society, Def names unchanged |
+| Text | `mods/PhobosFramework/Common/Languages/English/Keyed/PhobosTapes.xml` | Moves; the keys stay as they are |
+| Pictures | `mods/PhobosFramework/Common/Textures/Phobos/Framework/Tapes/` and the nine records under `assets/records/PhobosFramework/.../Framework/Tapes/` | Move together, texture paths in the Defs changed to match, or kept by keeping the folder names under the new mod |
+| Tests and lists that name the paths | `tests/test_tapes.py`, `config/trade-stock.json`, `config/code-guards.json`, the screen preview's scenes | Look in each before moving; the preview runs the core's and Signals and Society's code, so a scene of the tapes window still draws |
+
+Before it: `python scripts/framework-homes.py folder Tapes`, and the lessons under "The slices" above. After it: the homes table loses the `Tapes` row,
+`framework-homes.py check --write`, and D'thorga Industry is built again only if it names a moved class.
+
+## The owner's choices
+
+**All six were answered on 28 Dec 2026**, each as the agent leaned. Five are recorded here, in the list and in the homes
+table, and their cards are gone from `config/decisions.json`; `fh-shared-rule` stays there until its rule is in phobos-modkit.
+
+| Card | The owner's answer |
+| --- | --- |
+| `fh-parts` | **A part of the Framework**: its own code file in the Framework's download, loaded only while Vehicle Framework, Signals and Society or D'thorga Industry is active. No new mod (`fh-s6`) |
+| `fh-kits` | **Stay in the Framework**: the satellite kit and Correspondence, so another author can build on them with the Framework alone |
+| `fh-plants` | **A part of the Framework**, loaded only while D'thorga Chemistry or another mod that uses plants is active (`fh-s7`) |
+| `fh-vehicle-part` | **Stay, and sort them in their own round**: after the core, what only our own vehicles use moves to D'thorga Vehicles, Farming or Submarines (`fh-s8`) |
+| `fh-shared-rule` | **Yes, every repository**: the rule goes into phobos-modkit's rules. To act on |
+| `fh-core-buildings` | **Each follows its code**: the generator halls, the stores trunk and the fuel feeder go with the rooms code into the vehicle part (`fh-s2.2`); the line transformer goes with the power lines into Signals and Society (`fh-s3.3`) |
+
+The questions as they were asked:
 
 | Card | The question |
 | --- | --- |

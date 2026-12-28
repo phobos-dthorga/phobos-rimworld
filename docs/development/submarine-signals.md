@@ -302,7 +302,7 @@ Built 16 Dec 2026, under the same go as slices 1 and 2. What differs from the ro
   readings of the map's weather and one sum an array, and one look at the flare. Nothing for a colony without a VLF station.
 - **Saved**: each station's ice on each array, the array being heated, and its filler choice (`PhobosVlf_IceMm`, `PhobosVlf_Heating`,
   `PhobosVlf_Fill`). Safe to add to a running colony, as before.
-- **Tests**: rows 2613 to 2616 in the [test pass](in-game-test-pass.md); the ice in `tests/PhobosFramework.Rules.Tests/IcingRuleTests.cs`.
+- **Tests**: rows 2613 to 2616 in the [test pass](in-game-test-pass.md); the ice in `tests/PhobosRadio.Physics.Tests/Rules/IcingRuleTests.cs`.
 
 ## The boat's first receiver as built (Radio 0.508.0, Framework 0.754.0)
 

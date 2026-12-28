@@ -42,7 +42,7 @@ checked before a figure is used.
 | The figures | `RadioRulesDef.economy` (`Rules.xml`) | Every [A] figure is a field there |
 | Forecasts | `src/PhobosFramework/Rules/ForecastRule.cs` (`Skills`, `Best`, `Chart`, `Neighbour`), `src/PhobosFramework/Forecasts/` (`FrostWarning.Foreseen`, `MapComponent_PhobosForecast`) | A station's skill for each distance ahead |
 | Weather by radio | `src/PhobosRadio/Services/WeatherByRadio.cs` (MA33), `PrevailingWindRule` | Who is upwind and downwind; the HF chart |
-| Credit union | `src/PhobosRadio/Services/CreditUnion.cs`, `CreditUnion.Loans.cs`, `CreditUnionMail.cs`, `src/PhobosFramework/Rules/LoanRule.cs` | Accounts, vaults, statements by mail, hardship |
+| Credit union | `src/PhobosRadio/Services/CreditUnion.cs`, `CreditUnion.Loans.cs`, `CreditUnionMail.cs`, `src/PhobosRadio/Rules/LoanRule.cs` | Accounts, vaults, statements by mail, hardship |
 | Town money and trade | `src/PhobosRadio/Services/TownSavings.cs`, `TownHappenings.cs`, `src/PhobosFramework/Mail/MailTies.cs` | Savings, events a town remembers, closeness |
 | Traffic | `src/PhobosRadio/Services/LivingGround/GameComponent_PhobosGroundTraffic.cs` | Trade that really moved |
 | The sea | `src/PhobosFramework/Rules/SeaRule.cs` (WB1) | Waves at any place and hour |
@@ -445,7 +445,7 @@ install.
 CI1 to CI5 in one build, as the owner answered: the colony and towns both, the colony's policy measuring its tile's harvest share, a margin of
 0.25 tuned with the replay. Test rows 2237 to 2239.
 
-- **The rule** (Framework `Rules/InsuranceRule.cs`, tested in `InsuranceRuleTests`) [C]: a place keeps the harvest shares of its last 12
+- **The rule** (`src/PhobosRadio/Rules/InsuranceRule.cs`, tested in `InsuranceRuleTests`) [C]: a place keeps the harvest shares of its last 12
   quadrums (`EconomyPlace.shares`). Its **risk** is the share of them below the line, its **mean loss** the shortfall then, and its
   **expected loss** their product. The **premium** is the cover × the expected loss × 1.25, **never below a floor** of 0.005 of the cover
   [A]: a place whose past knew no bad harvest still pays, so cover is never free. A **claim** is the cover × the shortfall below the line.
@@ -497,7 +497,7 @@ CC1 to CC5 in one build, as the owner answered: an ask is a letter that answers 
 waits for our own chemicals (CC-c, so CC6 is left out), goods are matched by what they do, delivery uses the colony's existing ways, and
 a contract never starts, lengthens or ends a war. Test rows 2240 to 2242.
 
-- **The rule** (Framework `Rules/SupplyContractRule.cs`, tested in `SupplyContractRuleTests`) [A, the figures]: a town's needs come from
+- **The rule** (`src/PhobosRadio/Rules/SupplyContractRule.cs`, tested in `SupplyContractRuleTests`) [A, the figures]: a town's needs come from
   its closing quadrum: medicine 60 a hit, 10 a person lost, 8 a war day and 400 for a nuclear strike; lime 80 a hit and 400 for a strike;
   fertiliser the harvest's shortfall below the cause line × its people × the silver a person's harvest makes; fuel 15 a war day. It asks
   for **the largest need at or over 150 silver, held to 1,000**. The price is the worth × the town's hardship, **held to 0.8 to 1.5** (the

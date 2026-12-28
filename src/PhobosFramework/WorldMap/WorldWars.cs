@@ -295,7 +295,7 @@ public sealed class PhobosTreatyRecord : IExposable
 
 /// <summary>
 /// A town one faction lost to another (Framework 0.664.0; docs/development/client-states-wars-diplomacy.md, WA2): who lost it, who took it, which
-/// town and when. Old losses fade over three years (<see cref="WarTensionRule.LossLeft"/>) and are then forgotten. Saved.
+/// town and when. Old losses fade over three years (<c>WarTensionRule.LossLeft</c>, in Signals and Society) and are then forgotten. Saved.
 /// </summary>
 public sealed class PhobosTownLoss : IExposable
 {

@@ -11,22 +11,18 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../src/PhobosRadio/Physics/*.cs" Link="Physics/%(Filename)%(Extension)" />
-    <!-- The Framework's game-free draws, which the towns' past is drawn by. -->
-    <!-- The radar sum and the free-space loss under it, in the Framework core since GAT6. -->
-    <Compile Include="../../src/PhobosFramework/Rules/PathLossRule.cs" Link="Rules/PathLossRule.cs" />
-    <Compile Include="../../src/PhobosFramework/Rules/RadarRule.cs" Link="Rules/RadarRule.cs" />
-    <Compile Include="../../src/PhobosFramework/Rules/SeededPickRule.cs" Link="Rules/SeededPickRule.cs" />
-    <!-- One broken item costs only itself: the trade net's and the price lists' reading of a town's goods. -->
-    <Compile Include="../../src/PhobosFramework/Rules/ReadEachRule.cs" Link="Rules/ReadEachRule.cs" />
-    <Compile Include="../../src/PhobosFramework/Rules/CardArtRule.cs" Link="Rules/CardArtRule.cs" />
-    <Compile Include="../../src/PhobosFramework/Rules/CorrespondenceRule.cs" Link="Rules/CorrespondenceRule.cs" />
-    <!-- The satellite kit's game-free rules and the vector they share with the galaxy rules (SK3 in docs/development/satellite-kit.md). -->
-    <!-- And the spans the launch-window rule sums (SK10). -->
-    <Compile Include="../../src/PhobosFramework/Rules/SpanRule.cs" Link="Rules/SpanRule.cs" />
-    <Compile Include="../../src/PhobosFramework/Rules/Vec3.cs" Link="Rules/Vec3.cs" />
-    <Compile Include="../../src/PhobosFramework/Computing/Rules/TransferRule.cs" Link="Computing/Rules/TransferRule.cs" />
-    <Compile Include="../../src/PhobosFramework/Computing/Rules/StoreRule.cs" Link="Computing/Rules/StoreRule.cs" />
-    <Compile Include="../../src/PhobosFramework/Space/Rules/*.cs" Link="Space/Rules/%(Filename)%(Extension)" />
+    <!-- Signals and Society's other game-free rules (Framework 0.952.0, Signals and Society 0.575.0; slice fh-s5.3 in
+         docs/development/framework-homes.md): 33 moved here from the Framework's core, the one mod that uses them. Their tests sit
+         in this project's Rules/ folder and keep the namespace Phobos.Framework.Rules.Tests: under Phobos.Radio.Physics a rule's
+         name would find a physics type of the same name first (TrackRule is both). -->
+    <Compile Include="../../src/PhobosRadio/Rules/*.cs" Link="Radio/Rules/%(Filename)%(Extension)" />
+    <!-- Its game-free rules of satellites and orbits stay in its Space folder, where the code guard "satellite-layer" keeps them. -->
+    <Compile Include="../../src/PhobosRadio/Space/Rules/*.cs" Link="Radio/Space/Rules/%(Filename)%(Extension)" />
+    <!-- Every game-free rule of the Framework's core, as its own rule tests take them: the physics and the rules above lean on many
+         (the draws, the radar sum, the path loss, the spans, the satellite kit's rules), and a line a rule went stale at every move. -->
+    <Compile Include="../../src/PhobosFramework/Rules/*.cs" Link="Framework/Rules/%(Filename)%(Extension)" />
+    <Compile Include="../../src/PhobosFramework/Computing/Rules/*.cs" Link="Framework/Computing/Rules/%(Filename)%(Extension)" />
+    <Compile Include="../../src/PhobosFramework/Space/Rules/*.cs" Link="Framework/Space/Rules/%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />

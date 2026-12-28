@@ -30,7 +30,7 @@ FILES = [
     # Slice 2, piece 4: the load model, game-free; GoodsLoads.cs, which uses it to load parties and count their worth, is traffic, not watched.
     'src/PhobosFramework/Rules/GoodsManifestRule.cs',
     # Slice 2, piece 5: the order trips go in, game-free; GameComponent_PhobosGroundTraffic.cs and GroundHabits.cs, which send them, are traffic.
-    'src/PhobosFramework/Rules/TripDemandRule.cs',
+    'src/PhobosRadio/Rules/TripDemandRule.cs',
 ]
 
 # Lines a later piece lifted on purpose, by file: each names the piece and why. Every other line still holds for that file.

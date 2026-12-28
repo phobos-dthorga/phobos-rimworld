@@ -57,7 +57,7 @@ public sealed class MailTie : IExposable
     public float points;
     /// <summary>When something last passed between them, as a tick since the world began.</summary>
     public long lastAt;
-    /// <summary>Whatever else whoever uses it keeps (<see cref="MailFactsRule"/>), such as when a town last wrote unasked.</summary>
+    /// <summary>Whatever else whoever uses it keeps (<c>MailFactsRule</c>, in Signals and Society), such as when a town last wrote unasked.</summary>
     public string data = "";
 
     public void ExposeData()

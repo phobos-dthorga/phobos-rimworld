@@ -13,7 +13,7 @@ namespace Phobos.Framework.Trade;
 /// The one place that reads what a town has for sale (Framework 0.945.2; test row 916's fault of 27 Dec 2026). The goods can be any mod's, and reading them
 /// runs that mod's code: the game makes the stock when it is first asked for, and asks each thing its price and its name. So a broken one can throw, and
 /// whoever goes from town to town, or is in the middle of something else, must not be stopped by it. <see cref="Ask"/> guards a question about one seller,
-/// and <see cref="ReadEachRule"/> with <see cref="PassedOver(PhobosLog, string, Settlement, Thing, Exception, string, int)"/> guards each thing within it.
+/// and <c>ReadEachRule</c> (in Signals and Society, the one mod that reads goods one by one) with <see cref="PassedOver(PhobosLog, string, Settlement, Thing, Exception, string, int)"/> guards each thing within it.
 /// <para>Nothing is hidden: the first of each in a session is one red error, in full, for each place in the code that asks. Later ones are left out in the
 /// same way and not said again.</para>
 /// </summary>

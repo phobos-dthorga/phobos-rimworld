@@ -488,7 +488,7 @@ public sealed class EconomyPlace
     /// growth lost. Set by <see cref="Turn"/>; never saved, as it is read at that turn.</summary>
     public double frostSavedSilver;
     /// <summary>The town's own people living elsewhere, or gone for good (PL1), with fractions; and the people of other towns it hosts, by their town's id
-    /// (PL2). Its people are those it was founded with, less the first, with the second (<see cref="PeopleLeavingRule.People"/>).</summary>
+    /// (PL2). Its people are those it was founded with, less the first, with the second (<c>PeopleLeavingRule.People</c>, in Signals and Society).</summary>
     public double away;
     public readonly Dictionary<int, double> guests = new();
     /// <summary>Crop insurance (CI1 to CI5): the harvest shares of the place's last quadrums, newest last, that its cover is priced from; whether a town

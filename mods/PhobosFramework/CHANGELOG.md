@@ -4,6 +4,26 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.952.0] - 2026-12-28 - Draft
+
+The owner's direction of 28 Dec 2026 ("The Framework mod has become the dumping ground for all new code in general and we need to change that"): slice fh-s5.3 (docs/development/framework-homes.md), the
+rules D'thorga Signals and Society alone uses leave the Framework's core for that mod. Update D'thorga Signals and Society to 0.575.0 and D'thorga Industry to 0.11.2 at the same time. No setting is
+added, removed or given a new default.
+
+### Changed
+
+- **The arithmetic of towns, treaties and warnings now loads only with D'thorga Signals and Society.** The figures behind client states, treaties, insurance, loans, supply deals, the gazette, raid and
+  missile warnings, air zones and launch control were used by that mod alone: 33 files, about 3,200 lines. A game without it no longer loads them. Nothing changes in play.
+
+### For modders
+
+- Thirty-three rule classes of Phobos.Framework.Rules that only D'thorga Signals and Society used (ClientStateRule, TreatyRule, InsuranceRule, GazetteRule, RaidWarningRule, LaunchControlRule and others)
+  now ship in that mod's code file. Their names and namespace are unchanged. C# of yours that calls one refers to that code file, and so needs that mod.
+
+### Save compatibility
+
+- Safe to update mid-game, with D'thorga Signals and Society and D'thorga Industry updated at the same time. These rules keep nothing in a save.
+
 ## [0.951.0] - 2026-12-28 - Draft
 
 The owner's direction of 28 Dec 2026 ("The Framework mod has become the dumping ground for all new code in general and we need to change that"): slice fh-s5.1 (docs/development/framework-homes.md), the

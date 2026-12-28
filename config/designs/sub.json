@@ -1152,7 +1152,7 @@
     {
       "id": "sub-wm-s6",
       "name": "Treaties that count tubes",
-      "touches": ["src/PhobosFramework/WorldMap/Treaties.cs", "src/PhobosFramework/Rules/TreatyRule.cs", "src/PhobosRadio/Services/Diplomacy/Treaties.cs"],
+      "touches": ["src/PhobosFramework/WorldMap/Treaties.cs", "src/PhobosRadio/Rules/TreatyRule.cs", "src/PhobosRadio/Services/Diplomacy/Treaties.cs"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",

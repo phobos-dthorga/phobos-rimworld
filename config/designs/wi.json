@@ -192,7 +192,7 @@
             "EC12"
           ],
           "touches": [
-            "src/PhobosFramework/Rules/TripDemandRule.cs",
+            "src/PhobosRadio/Rules/TripDemandRule.cs",
             "src/PhobosRadio/Services/LivingGround/GameComponent_PhobosGroundTraffic.cs",
             "src/PhobosRadio/Services/LivingGround/GroundHabits.cs",
             "tests/test_world_industry_watch_only.py"

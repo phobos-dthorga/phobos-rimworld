@@ -7,7 +7,7 @@ mods/PhobosRadioFramework/Common/Defs/Radio/JointFields.xml. Writes nothing. Two
   casts one vote of its own weight, shared between the fields it points to, and the field with most votes wins. The kinds: what it
   unlocks; the architect tabs and thing categories of what it unlocks, learned from the pinned projects' things; its name; its
   description; its neighbours in the tree; the other projects on its research tab. Too little evidence, and it is general. Its weights are JointFieldVoteFigures' defaults
-  (src/PhobosFramework/Rules/EvidenceVoteRule.cs); tests/test_joint_fields.py holds the two together.
+  (src/PhobosRadio/Rules/EvidenceVoteRule.cs); tests/test_joint_fields.py holds the two together.
 - cascade: the way Radio sorted before 0.473.0, kept for comparison: a pin by name; else what it unlocks, or its own name and its
   tab's; else its neighbours in the tree; else its tab's, where four in ten of the tab share one.
 

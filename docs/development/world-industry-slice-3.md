@@ -218,7 +218,7 @@ lacks.
 | --- | --- |
 | `src/PhobosRadio/Initiatives/TownPurses.cs` (in the Framework until 0.950.0) | The contract: what a town has, `Pay`, `Put`; registered by the mod that fills it, and empty without one |
 | `src/PhobosRadio/Services/LivingEconomy/WorksPurse.cs` | Signals and Society fills it on the living economy's quadrum turn: a share of the town's output, less in hard times, nothing while fallen. Saved as one line a town |
-| `src/PhobosFramework/Rules/PurseRule.cs` | Game-free: how much goes in from output and verdict, the most it holds, what a gift adds |
+| `src/PhobosRadio/Rules/PurseRule.cs` | Game-free: how much goes in from output and verdict, the most it holds, what a gift adds |
 
 **The figures** [A, for the replay to set]: **2 in 100 of a quadrum's output** goes in, and a purse holds at most **two years of that**.
 So a town of the middle size (about 8,051 silver a quadrum [measured, the record]) puts by about 160 a quadrum, and a small hall
