@@ -1,0 +1,34 @@
+{
+  "file": "harbour-gear-goods-1.png",
+  "sha256": "69f6651af2c7956fa36b1b11d9c97cbdec069be39dafaecca97fa761bfc663b5",
+  "date": "2026-12-28T11:02:59",
+  "prompt": "SLIGHTLY TILTED TOP-DOWN VIEW, as the game RimWorld draws an item lying on the ground: mostly from above, with a little of the front side showing.\n\nCreate TWO ORIGINAL item sprites on one sheet, side by side, each alone in the middle of its own half with plenty of empty space round it, on a plain pure white background. Image 1 is our approved dry dock gate from the same game: match its outline weight, shading, steel colours and bolts only; do not draw the gate.\n\nLEFT: a dock pump set. Two stout electric pumps side by side on one flat steel bed frame, each a short round grey-blue motor with cooling ribs joined to a rounded dark iron pump casing, with one thick pipe with a bolted flange coming out of each at the front and a small muted orange hand valve on top of each pipe.\n\nRIGHT: a dock gate section. One stiffened steel box, a little wider than it is deep, about as deep as it is high: grey-blue riveted plate with two raised stiffening ribs across its top, a heavy black rubber seal along its front edge on a strip of brown timber, and bolt holes along both ends where the next section joins.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. They must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals, boats, water or ground, and no shadow outside the objects.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-vehicles/requests/harbour-gear-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "asked_by": "D'thorga Companion's art and sound plugin, with the owner's own key",
+  "cost_usd": null,
+  "cost_is_estimate": true,
+  "cost_note": "what it cost is in the Companion, under what plugins did and in the month's sum",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "references": [
+    {
+      "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/DryDockGate.png",
+      "sha256": "ca7a4bc8555aabb731fe537986ede2765f5fcba80632cabc34712449d432f19a",
+      "role": "our approved dry dock gate, the owner's pick of 19 Dec 2026, which both goods are built into: match its outline weight, shading, steel colours and bolts; do not draw it again"
+    }
+  ]
+}

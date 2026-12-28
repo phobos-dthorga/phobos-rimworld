@@ -1,0 +1,34 @@
+{
+  "file": "hull-stage-3-1.png",
+  "sha256": "bfa4791a3b315f685b3d76276f84c1047a71a46ef0bb436396a4f86be7668f54",
+  "date": "2026-12-28T11:02:21",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. The hull's long axis runs exactly left to right across the canvas, the BOW at the RIGHT EDGE and the STERN at the LEFT EDGE. Show no vertical side faces, no tilt and no perspective.\n\nBACKGROUND: plain pure white over the whole canvas, touching the hull's black outline directly on every side. No dark backdrop, no floor, no dock, no ground, no gradient, no glow, no halo and no shadow on the white.\n\nImage 1 is our approved submarine, finished. Redraw THIS SAME SUBMARINE AS SHE LOOKED EARLIER, WHILE STILL BEING BUILT: her outer plating is on, but she is unpainted and unfitted. KEEP HER OUTLINE, HER PLACE ON THE CANVAS, HER SIZE, THE CAMERA, THE LIGHT AND THE OUTLINE WEIGHT EXACTLY AS IN IMAGE 1, so that the two pictures could be laid one over the other. Every part stays where it is.\n\nChange ONLY these five things:\n(1) THE CASING keeps its near-black rubber tiles and its two long lighter seams, but the joints between its great panels are still open: nine straight narrow strips of BARE LIGHT GREY STEEL cross the hull from side to side, evenly spaced along her length, with the tiles stopping short of each. They pass beneath the tower and the hatch panel, never over them.\n(2) THE NARROW RED BAND along each side is NOT PAINTED YET: the same band, in the same place, in bare light grey steel. No red anywhere.\n(3) THE TOWER in the middle has the same shape and place, but is bare grey steel, lighter than in Image 1, with three plain welded joints across it. Its top is smooth and shut.\n(4) THE HATCH PANEL at the right keeps its eight round lids in two rows of four, all SHUT and flush, in the same bare grey steel.\n(5) THE TWO ROUND RINGS at the stern are EMPTY: each is only an open round steel ring with plain flat dark grey inside it. No propellers, no blades, no hub.\n\nThe flat fins at the stern stay as they are, in bare grey steel.\n\nMaterials: matt near-black rubber tiles, bare light grey steel, bare mid-grey steel.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn small.\n\nNo masts, periscopes, antennas, open hatches, propellers, red paint, text, letters, numbers, markings, logos, people, cranes, scaffolding, sparks, smoke, lamps, water, rust streaks or damage.",
+  "seed": 1,
+  "size": [
+    3840,
+    1280
+  ],
+  "request_file": "assets/phobos-submarines/requests/hull-stages-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "asked_by": "D'thorga Companion's art and sound plugin, with the owner's own key",
+  "cost_usd": null,
+  "cost_is_estimate": true,
+  "cost_note": "what it cost is in the Companion, under what plugins did and in the month's sum",
+  "returned_size": [
+    3840,
+    1280
+  ],
+  "references": [
+    {
+      "image": "assets/phobos-submarines/generated/hull-outside/hull-outside-1.png",
+      "sha256": "0d4ca59f15f20ef1e2dc3c99c0ce6a9eef15c7e37e9d8000d62882770d34e2f8",
+      "role": "her finished hull, the owner's pick of 19 Dec 2026: this very boat, one stage later. Keep her outline, place, size, camera and light exactly; change only what the prompt lists"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "file": "hull-parts-shop-1.png",
+  "sha256": "51c2b96bfa2cb63826730076097e489fff2e6fcbb65f2aa2992f5e4a412037c6",
+  "date": "2026-12-28T10:58:53",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate ORIGINAL game sprites of EIGHT SEPARATE HEAVY STEEL PIECES of a large submarine, each lying on the ground and seen from straight above. Image 1 is our approved watertight door from the same boat: match its camera, outline weight, shading, colours and materials; do not draw it again.\n\nLandscape canvas, plain pure white background, holding a SHEET OF 8 SEPARATE OBJECTS in 4 equal columns and 2 equal rows. Each object is centred in its own cell, fills about 75 percent of it, and touches no other: wide clear white lies between them. Nothing joins them.\n\nTOP ROW, left to right. 1: TWO HEAVY CRADLE BLOCKS side by side, each a long steel box capped with thick brown timber beams. 2: ONE SLICE OF A PRESSURE HULL lying on its end: a very thick round steel ring, hollow in the middle, with short frame ribs inside it all the way round. 3: ONE FLAT STIFFENING RING: a thin round steel ring, hollow in the middle, with evenly spaced bolt holes and four stout gussets. 4: ONE CURVED OUTER HULL PANEL: a wide plate covered in square matt-black rubber tiles with narrow joints between them, two of its edges bare grey steel.\n\nBOTTOM ROW, left to right. 5: ONE PIECE OF A SUBMARINE'S SAIL: a long rounded black steel fairing, blunt at one end and tapering at the other, open inside with two cross frames. 6: ONE LAUNCH TUBE SECTION lying on its end: a round steel tube with a thick flange and a round hinged lid folded open beside it. 7: ONE DOOR SET packed flat: a rounded steel door with a central hand wheel laid on a steel bulkhead frame. 8: ONE SHAFT AND PROPELLER: a long straight steel shaft lying from left to right with a broad seven-bladed bronze propeller at one end.\n\nMaterials: dark grey steel, worn lighter steel at edges, matt-black rubber, brown timber, dull bronze.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. Each must read at once when drawn only 64 pixels wide.\n\nNo smoke, sparks, fire, glow, steam, people, text, letters, numbers, logos or gauges. No floor, concrete, slab, grid lines, ground or shadow outside the objects, no perspective or tilt.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-submarines/requests/hull-parts-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "asked_by": "D'thorga Companion's art and sound plugin, with the owner's own key",
+  "cost_usd": null,
+  "cost_is_estimate": true,
+  "cost_note": "what it cost is in the Companion, under what plugins did and in the month's sum",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "references": [
+    {
+      "image": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/WatertightDoor.png",
+      "sha256": "3f23618f608f926041efeab2a9b13157d94ad5fabd98639f9cff6cfc5ca3baf3",
+      "role": "our approved watertight door from the same boat, the owner's pick of 19 Dec 2026: match its camera, outline weight, shading, colours and materials; do not draw it again"
+    }
+  ]
+}

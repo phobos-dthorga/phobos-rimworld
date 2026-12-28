@@ -1,0 +1,39 @@
+{
+  "file": "hull-stage-1-1.png",
+  "sha256": "4ac71b7469fc32dac56613ac370c1c459536cdcac0615526ec5934f3254c7e55",
+  "date": "2026-12-28T11:01:45",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces, no tilt and no perspective.\n\nBACKGROUND: plain pure white over the whole canvas, touching every object's black outline directly on every side, between the objects too. No dark backdrop, no floor, no dock, no ground, no gradient, no glow, no halo and no shadow on the white.\n\nCreate an ORIGINAL game sprite of TWELVE SEPARATE HEAVY SUPPORT BLOCKS standing in two long rows, with ONE SHORT ROUND STEEL BARREL lying on its side across two of them. Nothing else is in the picture: no ship, no boat, no hull, no crane, no scaffolding, no tools, no people.\n\nImage 1 is the plan of this picture, drawn to scale: keep every shape in its place, at its size and in its number exactly, and redraw each one with real detail. Image 2 is an approved steel dock gate from the same game: match its outline weight, its shading and its steel finish only; do not draw it.\n\nWide landscape canvas. The parts:\n(1) THE BLOCKS: twelve alike, six in an upper row and six in a lower row, evenly spaced from left to right, each a narrow upright rectangle taller than it is wide. Each is a dark grey steel box seen from above, its rim showing all round, capped with three thick brown timber beams lying side by side, top to bottom.\n(2) THE BARREL: in the upper row, resting across the second and third blocks from the left, whose dark steel ends show just above and below it. It is one short piece of a very large steel tube lying on its side, its length running left to right, so from above it is a wide rectangle with a rounded top surface: lightest a little above its middle, darkest along its lower edge. A single welded seam runs from top to bottom across its middle. At its left and right ends the cut edge of the thick plate shows as a narrow upright band of bare lighter steel.\n\nMaterials: grey-green primed steel for the barrel, bare lighter steel at its cut ends and seam, dark grey steel boxes, worn brown timber.\n\nLight: from the top edge of the canvas.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art, not a blueprint. It must read clearly when drawn small.\n\nNo text, letters, numbers, markings, logos, sparks, smoke, lamps, ropes, ladders, rust streaks, water or damage.",
+  "seed": 1,
+  "size": [
+    3840,
+    1280
+  ],
+  "request_file": "assets/phobos-submarines/requests/hull-stages-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "asked_by": "D'thorga Companion's art and sound plugin, with the owner's own key",
+  "cost_usd": null,
+  "cost_is_estimate": true,
+  "cost_note": "what it cost is in the Companion, under what plugins did and in the month's sum",
+  "returned_size": [
+    3840,
+    1280
+  ],
+  "references": [
+    {
+      "image": "assets/phobos-submarines/references/hull-stage-1-plan.png",
+      "sha256": "f718a375741f59f9bfd60fbaaa45cfd00240aa078c706970cee787af79ec0292",
+      "role": "the plan of this very picture, drawn by our own script (assets/phobos-submarines/draw_stage_plans.py): keep every shape's place, size and count exactly"
+    },
+    {
+      "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/DryDockGate.png",
+      "sha256": "ca7a4bc8555aabb731fe537986ede2765f5fcba80632cabc34712449d432f19a",
+      "role": "our approved dry dock gate, the owner's pick of 19 Dec 2026, which stands beside this in the game: match its outline weight, shading and steel finish only; do not draw it"
+    }
+  ]
+}

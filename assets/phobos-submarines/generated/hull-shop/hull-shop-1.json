@@ -1,0 +1,34 @@
+{
+  "file": "hull-shop-1.png",
+  "sha256": "10a822caf0ff340442f450ceb8529529b7e901c4ea3e1d1229a75ce9a8a7a9d4",
+  "date": "2026-12-28T11:01:17",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game sprite of ONE LONG HEAVY WORKSHOP MACHINE BED for shaping a submarine's hull plates, seen from straight above. Image 1 is our approved generator hall from the same game: match its camera, outline weight, shading, colours and materials; do not draw the hall.\n\nLandscape canvas, plain pure white background. The machine is ONE single rectangular object, exactly seven units wide and three units deep, centred, filling about 90 percent of the canvas width. LEFT THIRD: THREE THICK PLATE ROLLS, long polished steel cylinders lying side by side in a heavy cast frame, with a curved steel plate part-way through them. MIDDLE THIRD: a ROUND FRAME JIG: a flat steel turntable with a half-finished hull ring clamped on it by eight clamps. RIGHT THIRD: a WELDING STATION: a steel bench top with two gas bottles lying in a rack, a coiled hose, a welding torch on a hook and a small overhead crane beam with a hook reaching back across the jig. All three stand on one continuous dark steel bed with a yellow and black edge strip along the front.\n\nMaterials: dark cast iron, polished steel, worn grey steel, muted industrial blue paint on the drives, faded safety yellow.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. Each must read at once when drawn only 64 pixels wide.\n\nNo smoke, sparks, fire, glow, steam, people, text, letters, numbers, logos or gauges. No floor, concrete, slab, grid lines, ground or shadow outside the objects, no perspective or tilt.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-submarines/requests/hull-parts-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "asked_by": "D'thorga Companion's art and sound plugin, with the owner's own key",
+  "cost_usd": null,
+  "cost_is_estimate": true,
+  "cost_note": "what it cost is in the Companion, under what plugins did and in the month's sum",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "references": [
+    {
+      "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Hall.png",
+      "sha256": "c2eee2929dcc7d4248d02900b9bb108ec99c564a9e2b8492c6ee3f418a3a35e1",
+      "role": "our approved generator hall, the owner's pick of 16 Dec 2026, seen from above: match its camera, outline weight, shading, colours and materials; do not draw the hall"
+    }
+  ]
+}
