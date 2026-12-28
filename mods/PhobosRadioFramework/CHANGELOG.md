@@ -5,6 +5,27 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.585.0] - 2026-12-29 - Draft
+
+Two upgrades show what they are (docs/development/fittings-catalogue.md): slice fg-s7.1, row FG9, on the owner's go of 29 Dec 2026. Needs D'thorga Framework 0.972.0. No setting is added, removed or given a
+new default.
+
+### Added
+
+- **The repeater and the VLF receiver have a picture in the Upgrades window** and in the guide: the ones their vehicle and submarine versions already had. The other upgrades that sit inside a station get theirs later.
+
+### Fixed
+
+- **A raid that has destroyed your great work no longer sends a message that it leaves "none".** With nothing left standing there is no message.
+
+### For modders
+
+- The textures Phobos/Radio/Fittings/RepeaterKit and Phobos/Radio/Fittings/VlfReceiver now load without Vehicle Framework too. Their paths are the same.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing is saved.
+
 ## [0.584.0] - 2026-12-29 - Draft
 
 What the world makes of the strategic submarine, the second part (docs/development/strategic-submarine-world.md): slice sub-wm-s2, rows WM8 to WM14, on the owner's go of 16 Dec 2026 and their cards of

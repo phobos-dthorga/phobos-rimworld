@@ -483,9 +483,10 @@ The capsule is strong, but a blast that wrecks the station can open it and scatt
   <!-- The VLF receiver (Radio 0.496.0; docs/development/submarine-signals.md, VL6): a home's station hears the colony's VLF broadcasts and letters, from
        any of its homes or caravans' stations far away. Through a ferrite loop inside its case [S: real VLF receivers use ferrite loops]: with the
        sky's noise the limit, a small loop hears as well as a big aerial (signal and noise both come through it), so it needs no aerial on the
-       coax. Gear inside the case, so no picture. It only listens. Costs and work authored [A], as the MF receiver's. -->
+       coax. Gear inside the case, so nothing shows on the station; its card in the Upgrades window has the boat receiver's picture. It only listens. Costs and work authored [A], as the MF receiver's. -->
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeVlfReceiver</defName>
+    <iconPath>Phobos/Radio/Fittings/VlfReceiver</iconPath>
     <label>VLF receiver</label>
     <description>A receiver in the station for the very low frequencies, with a ferrite loop inside its case. The station hears VLF broadcasts and letters sent from your other homes' VLF stations, across much of the world. It only listens: nothing can answer on these waves.</description>
     <buildings>

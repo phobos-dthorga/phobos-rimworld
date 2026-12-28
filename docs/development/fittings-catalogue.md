@@ -1,11 +1,11 @@
 # The catalogue of fittings, tunes and upgrades
 
-**Status (29 Dec 2026):** slices fg-s1 to fg-s6 are built, so every upgrade, fitting, tune and grade of ours is in the guide: the
+**Status (29 Dec 2026):** slices fg-s1 to fg-s6 and piece fg-s7.1 are built, so every upgrade, fitting, tune and grade of ours is in the guide: the
 Framework's page, [Fittings and tunes](../player-guide/fittings-and-tunes.md), the vehicles', [Vehicle upgrades](../player-guide/vehicle-upgrades.md),
 the radio's, [Radio, radar and satellite upgrades](../player-guide/signals-upgrades.md), the [farm machines'](../player-guide/farming-upgrades.md),
 [chemistry's](../player-guide/chemistry-upgrades.md), and a table each in the [strategic submarine](../player-guide/strategic-submarine.md#her-upgrades)
 and [weather](../player-guide/weather.md#away-from-home-the-weather-mast) chapters, all made by one command. The game's own guide shows
-the same pictures, and each mod's Workshop page links to its own. Icons for those that have none are slice fg-s7.
+the same pictures, and each mod's Workshop page links to its own. Icons for those that have none are piece fg-s7.2, and wait for the owner's picks.
 
 The owner chose this on 27 Dec 2026 ("the full catalogue in the guide would be better") over putting every fitting on the Workshop
 pages, which have 7,500 bytes each.
@@ -51,7 +51,7 @@ Labels: **[O]** the owner's word, **[A]** an agent's default, for the owner to r
 | FG6 | **Building upgrades show their look** [A] | Most have no icon. A picture the building wears while it is fitted (its looks or overlay) stands in, where one exists. Built 28 Dec 2026: see [below](#the-radio-page-built-28-dec-2026) |
 | FG7 | **Icons in the game's guide** [A] | Each row of a table draws its picture from the loaded mod, with no copies shipped. Built 29 Dec 2026: see [below](#pictures-in-the-games-guide-built-29-dec-2026) |
 | FG8 | **Six-tile Workshop grids** [O] | Drawn by the kit's `workshop-cards`, on the pages with room: Vehicles, Farming, Chemistry. The others get the link ([as built](#the-workshop-pages-built-29-dec-2026)) |
-| FG9 | **Icons for those with none** [A] | The navigation set, autopilot, night sight, radar and weather radar have none in the game either, nor do the Pegasus 11-61, the R-195, the extra flare dispensers and the A-10's uprated engines, the direction-finding set, 65 of the radio's building upgrades and five of the yard's, halls' and dock's; each is new art, so it waits for the owner's word |
+| FG9 | **Icons for those with none** [A] | The navigation set, autopilot, night sight, radar and weather radar have none in the game either, nor do the Pegasus 11-61, the R-195, the extra flare dispensers and the A-10's uprated engines, the direction-finding set, 65 of the radio's building upgrades and five of the yard's, halls' and dock's; the owner gave the graphics card for the night of 29 Dec 2026, and picks each. An upgrade that never shows on its building has its picture on its card in the Upgrades window (Framework 0.972.0) |
 
 ## The vehicles' page, as built (28 Dec 2026)
 
@@ -125,6 +125,23 @@ Slice fg-s5, on the same go (kit 1.352.0, D'thorga Framework 0.971.0). Every cho
 - **Medical, Patches, Factory Additions, Industry and Water Tap have no link**: the catalogue has nothing of theirs.
 - **The Framework's and the radio's pages are nearly full**: about 30 bytes left of 7,500 as sent, so the next line there needs one taken out.
 - **No version was raised for them**: a page can be sent by itself (kit 1.344.0). The owner sends them from D'thorga Companion.
+
+## Icons for those with none, begun 29 Dec 2026
+
+Slice fg-s7, on the same go, in two pieces. Every choice here is an agent's.
+
+- **fg-s7.1, built** (D'thorga Framework 0.972.0, D'thorga Signals and Society 0.585.0): `PhobosBuildingUpgradeDef` has an `iconPath`. The Upgrades window draws
+  it 48 pixels wide at the left of the card, and both guides show it. A card with none keeps its words' full width.
+- **The window has a preview now** (`tools/Previews/UpgradeScenes.cs`, kit 1.352.1). Its first drawing showed "In place of: none." on every card: the game's `ToCommaList` says
+  "none" for an empty list. Mended there and in one message of the radio's; [mistakes](../modding/mistakes.md#an-empty-list-that-says-none) has it.
+- **The repeater and the VLF receiver show the pictures their vehicle fittings had**. The two files moved from the Vehicle Framework folder to the
+  mod's common one, so they load without that mod; their texture paths are the same.
+- **fg-s7.2, the 71 pictures**: made on the owner's own graphics card with our own icons as the only references, two tries each, one card each on the
+  Picks page. Nothing is named in a Def until the owner has picked it.
+- **71, not one for each**: the same thing on two stations has one picture (the HF modem, the digital interface, the halls' radiator fans), and so do
+  seven dipoles' fan wires, and frequency hopping with the radars' frequency agility.
+- **Three vehicle fittings that borrow the repeater kit's picture** (the Morse key, the aviation radio and the marine radio) take the new ones too.
+- **An upgrade that shows on its building has no small icon**: its card already draws the building with it fitted. Card `fg-icons-for-shown-upgrades` asks.
 
 ## Checked against the other designs
 

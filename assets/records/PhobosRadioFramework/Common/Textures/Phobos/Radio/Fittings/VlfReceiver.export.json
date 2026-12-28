@@ -1,5 +1,5 @@
 {
-  "target": "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/VlfReceiver.png",
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Fittings/VlfReceiver.png",
   "source": "assets/phobos-radio/generated/vlf-receiver/vlf-receiver-3713.png",
   "source_sha256": "e1cf7631e0380c8010d848e090703cdf94620908aaef022e28e7f3d255722ac6",
   "target_sha256": "cc60187efa72248dc743d3da72115157c72b63abedebaf424e9353ccdd348fe1",

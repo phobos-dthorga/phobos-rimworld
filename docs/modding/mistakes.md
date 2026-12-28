@@ -18,6 +18,7 @@ still waiting to be fixed when written up here.
 | "Inspect string for ... contains empty lines" | One `AppendLine` too many | `Append`, like the lines beside it |
 | Items lost when a building is taken down | The building held them as data, not as things | Give them back in `PostDestroy` |
 | Something that should end never does, at the very end of a process | A filter hides the final state | Check what your filter leaves out |
+| "In place of: none.", or "none" where a line should not be there at all | `ToCommaList` gives the word "none" for an empty list | `emptyIfNone: true`, or test the list itself |
 | Words in a window run into each other, or a heading loses its first line | Labels drawn without measuring them | Measure, then move, cut or wrap what doesn't fit |
 | A window meant to open on the main menu at start-up never does, with no error | It was opened before the game made the main menu | Wait for the main menu to settle, then open it |
 | A vehicle sent off the map waits for ever, or vanishes where it stands | It was sent to a cell on the very edge, which a vehicle's body can't reach | Keep the cell a vehicle's padding inside the edge, and try other ways out |
@@ -1307,6 +1308,22 @@ trouble in another place: a shell starts at the `shotHeight` in the gun's Def, c
 
 **The fix:** set `AutoTarget` once, as the gun is fitted, never at every load, or you overrule the player. For the flying case, answer "yes" after `CanSee` says no when your vehicle is in the air and no roof covers the target, and
 raise `shotHeight` for the length of that one shot. Combat Extended draws a shell north of its place by its height, so do not use the true height of an aircraft.
+
+## An empty list that says "none"
+
+**What you see:** a line such as "In place of: none." on things it has nothing to do with, or a message about "none".
+
+**Why:** the game's `ToCommaList` returns the translated word "none" for an empty list, never an empty text. A test such as
+`!text.NullOrEmpty()` is then always true.
+
+**The fix:** ask for an empty text, or test the list before making the words.
+
+```csharp
+string rivals = others.Select(o => o.label).ToCommaList(emptyIfNone: true);
+if (!rivals.NullOrEmpty()) DrawLine("In place of: " + rivals);
+```
+
+Ours was in every building's Upgrades window, and showed the first time that window was drawn without the game.
 
 ## Catching these before players do
 

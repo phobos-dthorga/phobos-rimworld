@@ -1,5 +1,5 @@
 {
-  "target": "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/RepeaterKit.png",
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Fittings/RepeaterKit.png",
   "source": "assets/phobos-radio/generated/icon-repeater-kit/icon-repeater-kit-1.png",
   "source_sha256": "46888db7ad3ced3a2d600acc8f6d39c390ac18cb21c542124d1bc13c5c441195",
   "target_sha256": "4efec33f4bbd5312c69491f1a83762d5780c60a9bceaeef74094fb712cf0e9a1",

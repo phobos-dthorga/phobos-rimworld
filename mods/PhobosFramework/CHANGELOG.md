@@ -4,6 +4,27 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.972.0] - 2026-12-29 - Draft
+
+A small picture for an upgrade that stays inside its building (docs/development/fittings-catalogue.md): slice fg-s7.1, row FG9, on the owner's go of 29 Dec 2026. How large it is drawn and where are
+agent-authored. No upgrade of the Framework's own has one yet: their pictures wait for the owner's picks. No setting is added, removed or given a new default.
+
+### Added
+
+- **An upgrade can show a small picture beside its words**, in a building's Upgrades window and in the guide, as a vehicle's fittings do. It is for those that sit inside the building, where nothing you can see changes.
+
+### Fixed
+
+- **The Upgrades window no longer says "In place of: none."** on every upgrade that replaces nothing.
+
+### For modders
+
+- PhobosBuildingUpgradeDef gains iconPath, a texture's path. An older version of the Framework reports it as a field it does not know, so a mod that uses it needs this version or a newer one.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing is saved.
+
 ## [0.971.0] - 2026-12-29 - Draft
 
 The in-game guide's half of the fittings catalogue (docs/development/fittings-catalogue.md): slice fg-s5, row FG7, on the owner's go of 29 Dec 2026. The tables themselves are made from the mods' Defs. How

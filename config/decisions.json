@@ -285,6 +285,30 @@
    "slices": [
     "sub-wm-s2"
    ]
+  },
+  {
+   "id": "fg-icons-for-shown-upgrades",
+   "question": "In a building's Upgrades window, should an upgrade that already shows on the building have a small icon too?",
+   "context": "Since D'thorga Framework 0.972.0, an upgrade can have a small picture at the left of its card in the Upgrades window, as a vehicle's fitting has. I am making one for each of the upgrades that sit inside their building and change nothing you can see: about 60 of the radio's and five others. The other 40 or so, such as antennas on a mast, already have a larger picture of the building with the upgrade fitted, at the foot of the same card. I left those without a small one.",
+   "options": [
+    {
+     "id": "only-hidden",
+     "label": "Only those you cannot see",
+     "detail": "A card has one picture: the building with the part on it, or the part alone. Nothing more to draw."
+    },
+    {
+     "id": "every-one",
+     "label": "Every upgrade gets one",
+     "detail": "Every card starts the same way, and a list is quicker to scan. About 40 more icons to make and pick, and those cards show the part twice."
+    }
+   ],
+   "lean": "only-hidden",
+   "why": "The larger picture shows the same part on your own building, which says more than an icon.",
+   "from": "docs/development/fittings-catalogue.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "fg-s7.2"
+   ]
   }
  ]
 }

@@ -19,7 +19,7 @@
   ],
   "lora": "phobos-private-house-v2.safetensors",
   "art_plan": {
-   "ships_as": "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/VlfReceiver.png",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Fittings/VlfReceiver.png",
    "why": "docs/development/submarine-signals.md, VL6 and VL17: a submarine's VLF fitting (Signals and Society 0.508.0; the owner's card vl-elf-when, 'With the boat's first receiver'). A fitting icon, so local (assets/AGENTS.md)",
    "retry": "the owner picked none of the first four (17 Dec 2026): new wording and new references, as assets/AGENTS.md asks"
   }

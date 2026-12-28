@@ -19,21 +19,21 @@ to a vehicle, with what each does.** [Back to the guide](README.md).
 
 These fit the radio base station, the radio terminal and the HF station.
 
-| Upgrade | What it does |
-| --- | --- |
-| **Subpersona operator** | A small machine mind inside the set that keeps radio watch by itself, day and night |
-| **Morse key** | With it, the station keeps in touch by Morse with a convoy that also has a key, far beyond the reach of voice |
-| **Noise blanker** | A circuit in the receiver that silences the sharp clicks of the colony's own machines (engines, motors, thermostats) as they arrive, almost entirely |
-| **Noise canceller** | It silences the one machine loudest at the station's antenna, with any of its kind right beside it, whatever kind of noise it makes |
-| **Ferrite chokes** | Ferrite rings clipped on the coax and power leads, so the antenna's RF stays outside instead of coming back down the cables into the radio room |
-| **Beacon monitor** | On the HF station's bands tab it shows which far towns each band is really open to now, not just how often it usually is |
-| **Frequency hopping** | Enemies who cannot hop themselves can no longer overhear its calls |
-| **Lead-acid station battery** | When the power fails the station runs on it, for about seven and a half hours on HF, until it cuts out at half its charge to spare itself |
-| **Lithium station battery** | When the power fails the station runs on it nearly to empty, for about thirteen and a half hours on HF |
-| **Station solar panel** | By day it charges the battery with no grid at all, so a remote station or a repeater hut can stand on its own |
-| **Radioisotope cell** | It gives 70 watts day and night, for longer than anybody will live, with nothing to fill, charge or wear out |
-| **MF receiver** | A receiver in the station for the medium waves ships use: 518 kHz, the band for forecasts and warnings, and the 2 MHz marine calling band |
-| **VLF receiver** | The station hears VLF broadcasts and letters sent from your other homes' VLF stations, across much of the world |
+| Picture | Upgrade | What it does |
+| --- | --- | --- |
+| | **Subpersona operator** | A small machine mind inside the set that keeps radio watch by itself, day and night |
+| | **Morse key** | With it, the station keeps in touch by Morse with a convoy that also has a key, far beyond the reach of voice |
+| | **Noise blanker** | A circuit in the receiver that silences the sharp clicks of the colony's own machines (engines, motors, thermostats) as they arrive, almost entirely |
+| | **Noise canceller** | It silences the one machine loudest at the station's antenna, with any of its kind right beside it, whatever kind of noise it makes |
+| | **Ferrite chokes** | Ferrite rings clipped on the coax and power leads, so the antenna's RF stays outside instead of coming back down the cables into the radio room |
+| | **Beacon monitor** | On the HF station's bands tab it shows which far towns each band is really open to now, not just how often it usually is |
+| | **Frequency hopping** | Enemies who cannot hop themselves can no longer overhear its calls |
+| | **Lead-acid station battery** | When the power fails the station runs on it, for about seven and a half hours on HF, until it cuts out at half its charge to spare itself |
+| | **Lithium station battery** | When the power fails the station runs on it nearly to empty, for about thirteen and a half hours on HF |
+| | **Station solar panel** | By day it charges the battery with no grid at all, so a remote station or a repeater hut can stand on its own |
+| | **Radioisotope cell** | It gives 70 watts day and night, for longer than anybody will live, with nothing to fill, charge or wear out |
+| | **MF receiver** | A receiver in the station for the medium waves ships use: 518 kHz, the band for forecasts and warnings, and the 2 MHz marine calling band |
+| <img src="../../mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Fittings/VlfReceiver.png" width="48" alt=""> | **VLF receiver** | The station hears VLF broadcasts and letters sent from your other homes' VLF stations, across much of the world |
 
 ## The radio base station and the radio terminal
 
@@ -53,13 +53,13 @@ These fit either desk.
 
 ## The radio base station alone
 
-| Upgrade | What it does |
-| --- | --- |
-| **Receive preamplifier** | It makes the station's receiver about 3 dB quieter, so it hears faint hand-helds better where the colony is quiet |
-| **Repeater** | With it, the station passes your convoys' radio calls on toward your other colonies, on two channels |
-| **All-mode transceiver** | A dearer, less common VHF and UHF set that adds single sideband and Morse to the desk's FM, as weak-signal operators use on two metres and seventy centimetres |
-| **Digital interface** | A small computer and a sound-card interface on the desk's all-mode set, sending and decoding weak-signal digital messages over single sideband |
-| **HF modem** | Mail then crosses the world with no satellite, whenever a band opens |
+| Picture | Upgrade | What it does |
+| --- | --- | --- |
+| | **Receive preamplifier** | It makes the station's receiver about 3 dB quieter, so it hears faint hand-helds better where the colony is quiet |
+| <img src="../../mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Fittings/RepeaterKit.png" width="48" alt=""> | **Repeater** | With it, the station passes your convoys' radio calls on toward your other colonies, on two channels |
+| | **All-mode transceiver** | A dearer, less common VHF and UHF set that adds single sideband and Morse to the desk's FM, as weak-signal operators use on two metres and seventy centimetres |
+| | **Digital interface** | A small computer and a sound-card interface on the desk's all-mode set, sending and decoding weak-signal digital messages over single sideband |
+| | **HF modem** | Mail then crosses the world with no satellite, whenever a band opens |
 
 ## The radio terminal alone
 
@@ -227,12 +227,12 @@ Everything from here on needs Vehicle Framework, and is ordered as any vehicle f
 | Picture | Fitting | What it does |
 | --- | --- | --- |
 | <img src="../../mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/DualBandRadio.png" width="48" alt=""> | **Dual-band radio** | Your colonists' hand-helds talk to it from anywhere it reaches on the same map, and it sends their calls on at once toward home |
-| <img src="../../mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/RepeaterKit.png" width="48" alt=""> | **Aviation radio** | With it, the aircraft is in touch with any station on the same map that has an aviation transceiver and aviation antennas on its mast |
-| <img src="../../mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/RepeaterKit.png" width="48" alt=""> | **Marine radio** | With it, the boat is in touch with any station on the same map that has a marine transceiver and a marine antenna on its mast |
+| <img src="../../mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Fittings/RepeaterKit.png" width="48" alt=""> | **Aviation radio** | With it, the aircraft is in touch with any station on the same map that has an aviation transceiver and aviation antennas on its mast |
+| <img src="../../mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Fittings/RepeaterKit.png" width="48" alt=""> | **Marine radio** | With it, the boat is in touch with any station on the same map that has a marine transceiver and a marine antenna on its mast |
 | <img src="../../mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Signal.png" width="48" alt=""> | **Remote control kit** | With a radio station in reach and a colonist working it, the vehicle can be driven from the station with nobody aboard, and any gun on it that no seat works fires while the station has its picture |
-| <img src="../../mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/RepeaterKit.png" width="48" alt=""> | **Repeater kit** | With it, a vehicle standing still on the world map (in a stopped convoy, or left at a depot) passes your convoys' radio calls on toward home |
+| <img src="../../mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Fittings/RepeaterKit.png" width="48" alt=""> | **Repeater kit** | With it, a vehicle standing still on the world map (in a stopped convoy, or left at a depot) passes your convoys' radio calls on toward home |
 | <img src="../../mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png" width="48" alt=""> | **Slow-scan console** | Still pictures from another vehicle's remote control kit come in over a voice channel, about one a minute, so a passenger can drive that vehicle from the road while somebody else drives this one |
-| <img src="../../mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/RepeaterKit.png" width="48" alt=""> | **Morse key** | With a base station at home that has a Morse key too, a convoy keeps in touch with home by Morse far beyond the reach of voice |
+| <img src="../../mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Fittings/RepeaterKit.png" width="48" alt=""> | **Morse key** | With a base station at home that has a Morse key too, a convoy keeps in touch with home by Morse far beyond the reach of voice |
 
 ## Vehicles: HF sets and their antennas
 
@@ -252,7 +252,7 @@ Everything from here on needs Vehicle Framework, and is ordered as any vehicle f
 | --- | --- | --- |
 | <img src="../../mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SatelliteFlat.png" width="48" alt=""> | **Flat satellite antenna** | With it the vehicle calls through a big-dish satellite at any hour and on the move, and hears low satellites better as they pass overhead |
 | <img src="../../mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SatelliteDome.png" width="48" alt=""> | **Satellite dome** | With it the vehicle calls through a satellite that stands still far above, at any hour and on the move, and holds passing satellites far longer |
-| <img src="../../mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/VlfReceiver.png" width="48" alt=""> | **VLF receiver** | The boat hears the colony's VLF broadcasts and letters while she is no deeper than the station's signal still reaches, under way or not |
+| <img src="../../mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Fittings/VlfReceiver.png" width="48" alt=""> | **VLF receiver** | The boat hears the colony's VLF broadcasts and letters while she is no deeper than the station's signal still reaches, under way or not |
 | <img src="../../mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/VlfTrailedWire.png" width="48" alt=""> | **VLF receiver and trailed wire** | The wire floats just under the surface, so while she is no deeper than 60 m and running no faster than a third of her best speed, she hears VLF as if she were on the surface |
 | | **Direction-finding set** | Switched on, it takes a bearing on every radar, jammer and transmitter of other people it hears, on the map and across the world |
 | <img src="../../mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Fittings/EcmPod.png" width="48" alt=""> | **Radio jamming pod** | A jamming pod on a pylon that floods the radio bands with noise below the aircraft: every radio under it, ours as well, hears less |

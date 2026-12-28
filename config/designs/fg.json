@@ -88,13 +88,38 @@
       "state": "firm",
       "go": {"date": "2026-12-29", "words": "I want you to go through, `fg-s4`, towards, `fg-s7`, sequentially, if need be."},
       "after": ["fg-s4"],
-      "rows": ["FG8"]
+      "rows": ["FG8"],
+      "built": [{"commit": "6c3beaf5b"}]
     },
     {
       "id": "fg-s7",
-      "name": "Icons for the fittings that have none, in the game and the guide",
-      "state": "sketch",
-      "rows": ["FG9"]
+      "name": "Icons for the fittings and upgrades that have none, in the game and the guide",
+      "touches": [
+        "src/PhobosFramework/Upgrades/",
+        "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/",
+        "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/",
+        "mods/PhobosVehicles/Textures/Phobos/Vehicles/",
+        "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/"
+      ],
+      "state": "firm",
+      "go": {"date": "2026-12-29", "words": "I want you to go through, `fg-s4`, towards, `fg-s7`, sequentially, if need be."},
+      "after": ["fg-s1"],
+      "rows": ["FG9"],
+      "pieces": [
+        {
+          "id": "fg-s7.1",
+          "name": "An upgrade can have a small picture of its own, on its card in the Upgrades window and in the guide; the repeater and the VLF receiver show theirs",
+          "rows": ["FG9"],
+          "tests": ["3353"],
+          "built": [{"mod": "D'thorga Framework", "version": "0.972.0"}, {"mod": "D'thorga Signals and Society", "version": "0.585.0"}]
+        },
+        {
+          "id": "fg-s7.2",
+          "name": "The 71 pictures: made on the owner's graphics card, picked on the Picks page, shipped and named in the Defs",
+          "rows": ["FG9"],
+          "waits": ["the owner's picks of the pictures, on D'thorga Companion's Picks page"]
+        }
+      ]
     }
   ]
 }

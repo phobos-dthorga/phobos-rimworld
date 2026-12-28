@@ -134,7 +134,7 @@ public class LordJob_PhobosForGreatWork : LordJob, ILordAvoidTraps
     /// <summary>They turn from the work to the rest of their raid: the player is told, and the time they spent is read back.</summary>
     void MovedOn()
     {
-        string what = works.Where(static thing => thing is { Spawned: true }).Select(static thing => thing.LabelShort).Distinct().ToCommaList(useAnd: true);
+        string what = works.Where(static thing => thing is { Spawned: true }).Select(static thing => thing.LabelShort).Distinct().ToCommaList(useAnd: true, emptyIfNone: true);
         if (faction != null && what.Length > 0)
             Messages.Message("PhobosRadioWork_RaidMovesOn".Translate(faction.Name.Named("FACTION"), what.Named("WORK")), new LookTargets(lord.ownedPawns), MessageTypeDefOf.ThreatSmall);
         float hours = lord.ticksInToil / (float)GenDate.TicksPerHour;

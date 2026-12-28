@@ -10,6 +10,7 @@
 
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeRepeater</defName>
+    <iconPath>Phobos/Radio/Fittings/RepeaterKit</iconPath>
     <label>repeater</label>
     <description>A duplexer and a second receiver beside the desk, so the station can hear a call and send it on at once. With it, the station passes your convoys' radio calls on toward your other colonies, on two channels: up to five convoys talking by turns, or two vehicles driven by radio.</description>
     <buildings>

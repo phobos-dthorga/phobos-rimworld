@@ -3,6 +3,7 @@ using System.Linq;
 using Phobos.Framework.Machines;
 using Phobos.VehicleSystems;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace Phobos.Framework.Upgrades;
@@ -52,6 +53,11 @@ public class PhobosBuildingUpgradeDef : Def
     public float removeWorkShare = 0.5f;
     /// <summary>A picture drawn over the building while it is fitted; none where the inspect text is enough.</summary>
     public GraphicData? overlay;
+    /// <summary>
+    /// A small picture of the upgrade itself (Framework 0.972.0; docs/development/fittings-catalogue.md, FG9), drawn beside its words on its card, as a
+    /// vehicle fitting's is: for one that sits inside its building, so the building looks the same with it.
+    /// </summary>
+    [NoTranslate] public string? iconPath;
     /// <summary>False for one no longer offered (0.416.0): a building that has it keeps it, and it can be taken off.</summary>
     public bool offered = true;
     /// <summary>The overlay's height above the building (authored: just over it).</summary>
@@ -73,9 +79,22 @@ public class PhobosBuildingUpgradeDef : Def
     List<PhobosBuildingUpgradeDef>? hiddenBy;
 
     [Unsaved] Graphic? overlayGraphic;
+    [Unsaved] Texture2D? icon;
+    [Unsaved] bool iconSought;
 
     /// <summary>The overlay, made on first use on the main thread (pictures cannot be loaded while Defs are read).</summary>
     public Graphic? OverlayGraphic => overlay == null ? null : overlayGraphic ??= overlay.Graphic;
+
+    /// <summary>The small picture, looked for once, on first draw; none where it names none or no loaded mod has it, so a card without one keeps its words' full width.</summary>
+    public Texture2D? Icon
+    {
+        get
+        {
+            if (iconSought) return icon;
+            iconSought = true;
+            return icon = iconPath.NullOrEmpty() ? null : ContentFinder<Texture2D>.Get(iconPath, reportFailure: false);
+        }
+    }
 
     public bool Researched => researchPrerequisite == null || researchPrerequisite.IsFinished;
 

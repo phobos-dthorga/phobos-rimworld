@@ -273,12 +273,16 @@ takes them up into orbit ([the satellite kit](modding/satellite-kit.md)):
     <texPath>MyMod/PumpCable</texPath>
     <graphicClass>Graphic_Single</graphicClass>
   </overlay>
+  <iconPath>MyMod/Upgrades/FasterPump</iconPath> <!-- optional small picture beside its words (0.972.0) -->
 </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 ```
 
 Your own comp reads it from `parent.GetComp<CompPhobosBuildingUpgrades>()`: `Grants("MyMod_CanDoThing")` and
 `Figure("pumpPerHour", yourDefault)`. Both cost one lookup and allocate nothing. **Where two fitted upgrades set the same figure the
 larger is used, never the sum**, so name figures so that larger is better ("noiseFigureReductionDb", not "noiseFigureDb").
+
+**One that stays inside** its building changes nothing you can see, so give it an `iconPath`: a square picture of the part, 128 pixels,
+drawn on its card in the Upgrades window and in the in-game guide.
 
 **Upgrades that show.** `overlay`, above, is one picture always added. Where the picture depends on what else is fitted, or takes
 the place of the building's own, put the pictures on the building:

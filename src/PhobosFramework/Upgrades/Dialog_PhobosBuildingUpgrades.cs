@@ -25,6 +25,8 @@ public class Dialog_PhobosBuildingUpgrades : KitDialog
     readonly CompPhobosBuildingUpgrades comp;
     /// <summary>The most pixels a cell is drawn at in an upgrade's picture, and the tallest such a picture is (0.416.0, authored).</summary>
     const float MostPixelsACell = 44f, TallestPicture = 190f;
+    /// <summary>How large an upgrade's own picture is drawn at the left of its card (0.972.0), and the gap after it: as large as a fitting's in the guide.</summary>
+    const float IconSize = 48f, IconGap = 8f;
     /// <summary>How long a worked-out picture and note are kept, in seconds: another upgrade fitted shows soon after.</summary>
     const float KeptSeconds = 1f;
     /// <summary>The soil-like ground a picture stands on, so dark wires and pale masts both show.</summary>
@@ -64,15 +66,22 @@ public class Dialog_PhobosBuildingUpgrades : KitDialog
         List<PhobosBuildingUpgradeDef> upgrades = comp.Available;
         for (int i = 0; i < upgrades.Count; i++) rowY += DrawRow(new Rect(0f, rowY, view.width, 0f), upgrades[i]) + RowGap;
         scroll.End(rowY);
-        // Test row 1262: the window drawn, for which building and with which upgrades in it.
+        // Test row 1262: the window drawn, for which building and with which upgrades in it; 0.972.0: how many name a picture, and how many of those are there.
         if (Seen.Wants("framework.upgrade-window", comp.parent, comp.parent.def.defName))
-            Seen.Note("framework.upgrade-window", comp.parent, string.Join(", ", upgrades.ConvertAll(static def => def.defName)), comp.parent.def.defName);
+            Seen.Note("framework.upgrade-window", comp.parent, string.Join(", ", upgrades.ConvertAll(static def => def.defName)), comp.parent.def.defName, new[]
+            {
+                new KeyValuePair<string, double>("named", upgrades.Count(static def => !def.iconPath.NullOrEmpty())),
+                new KeyValuePair<string, double>("shown", upgrades.Count(static def => def.Icon != null)),
+            });
     }
 
     /// <summary>One upgrade's card; returns the height it took.</summary>
     float DrawRow(Rect at, PhobosBuildingUpgradeDef def)
     {
-        float textWidth = at.width - ButtonWidth - 24f;
+        Texture2D? icon = def.Icon;
+        float indent = icon == null ? 0f : IconSize + IconGap;
+        float textWidth = at.width - ButtonWidth - 24f - indent;
+        var said = new Rect(at.x + indent, at.y, at.width - indent, 0f);
         bool fitted = comp.Has(def);
         // 0.353.1: the upgrade under way, being fitted or taken off, and what it waits for.
         string? order = comp.Ordered == def ? BuildingUpgrades.OrderLine(comp) : null;
@@ -80,14 +89,15 @@ public class Dialog_PhobosBuildingUpgrades : KitDialog
         int place = order == null ? comp.Queue.PlaceOf(def.defName) : 0;
         if (place > 0) order = QueuedLine(def, place);
         Shown extras = ShownFor(def);
-        float words = Mathf.Max(Words(at, def, textWidth, fitted, order, place, extras.Notes, draw: false) + 12f, ButtonHeight + 34f);
+        float words = Mathf.Max(Words(said, def, textWidth, fitted, order, place, extras.Notes, draw: false) + 12f, ButtonHeight + 34f);
         float pixels = extras.Pieces == null ? 0f : Mathf.Min(MostPixelsACell, (at.width - 24f) / extras.Bounds.width, TallestPicture / extras.Bounds.height);
         float picture = extras.Pieces == null ? 0f : extras.Bounds.height * pixels + 18f;
         float height = words + picture;
         var card = new Rect(at.x, at.y, at.width, height);
         Widgets.DrawMenuSection(card);
         if (order != null && place == 0) Widgets.DrawHighlightSelected(card);
-        Words(at, def, textWidth, fitted, order, place, extras.Notes, draw: true);
+        if (icon != null) GUI.DrawTexture(new Rect(at.x + 8f, at.y + 8f, IconSize, IconSize), icon, ScaleMode.ScaleToFit);
+        Words(said, def, textWidth, fitted, order, place, extras.Notes, draw: true);
         if (extras.Pieces != null)
         {
             var frame = new Rect(card.x + 6f, card.y + words, card.width - 12f, picture - 6f);
@@ -167,7 +177,7 @@ public class Dialog_PhobosBuildingUpgrades : KitDialog
         foreach (string note in notes) y += Line(x, y, width, note, NoteColour, draw);
         y += Line(x, y, width, "PhobosUpgrade_Cost".Translate(def.CostText.Named("COST")), KitColours.Quiet, draw);
         if (def.prerequisite != null) y += Line(x, y, width, "PhobosUpgrade_BuildsOn".Translate(def.prerequisite.label.Named("FIRST")), KitColours.Quiet, draw);
-        string rivals = DefDatabase<PhobosBuildingUpgradeDef>.AllDefsListForReading.Where(other => other.offered && def.Rival(other)).Select(other => other.label).ToCommaList(useAnd: false);
+        string rivals = DefDatabase<PhobosBuildingUpgradeDef>.AllDefsListForReading.Where(other => other.offered && def.Rival(other)).Select(other => other.label).ToCommaList(emptyIfNone: true);  // The game says "none" for an empty list otherwise.
         if (!rivals.NullOrEmpty()) y += Line(x, y, width, "PhobosUpgrade_InPlaceOf".Translate(rivals.Named("OTHER")), KitColours.Quiet, draw);
         if (def.researchPrerequisite != null)
         {

@@ -19,13 +19,12 @@ import art_paths  # noqa: E402
 REQUEST = 'assets/phobos-radio/requests/advice-and-relays-paid.json'
 GENERATED = ROOT / 'assets' / 'phobos-radio' / 'generated'
 RADIO = 'mods/PhobosRadioFramework/Common/Textures/Phobos/Radio'
-RADIO_VF = 'mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio'
 SIZE = 128
 
 # request name, the owner's pick (27 Nov 2026), target without extension, what it is
 PICKS = [
     ('item-medical-chest', 2, f'{RADIO}/Things/MedicalChest', 'the numbered medical chest, an item lying in the game world'),
-    ('icon-repeater-kit', 1, f'{RADIO_VF}/Fittings/RepeaterKit',
+    ('icon-repeater-kit', 1, f'{RADIO}/Fittings/RepeaterKit',
      "the repeater kit's icon in the vehicle fittings window and its power load, which had borrowed the mast antenna's picture"),
     ('relay-mast', 2, f'{RADIO}/World/RelayMast',
      "the relay mast's and the radio relay post's world map icon and the convoy's Put up a relay mast button, which had borrowed the "

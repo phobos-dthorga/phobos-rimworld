@@ -45,7 +45,7 @@
     ],
     "art_plan": {
       "fitting": "PhobosFitting_RepeaterKit, the repeater kit (Radio 0.22.0, built by the road-work session; the owner's card of 26 Nov 2026: a relay between tiles needs a repeater, a duplexer)",
-      "ships_as": "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/RepeaterKit.png",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Fittings/RepeaterKit.png",
       "size": "exported at 128, the fittings window's icon",
       "why": "it borrows the mast antenna's picture; the owner asked for paid art for kits (26 Nov 2026)"
     },
