@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.955.0] - 2026-12-28 - Draft
+
+The owner's direction of 28 Dec 2026 ("The Framework mod has become the dumping ground for all new code in general and we need to change that") and their word of the same day to go through fh-s2 and
+then fh-s3, one after the other: slice fh-s2.3 (docs/development/framework-homes.md), the aircraft load screen leaves the Framework's core for its vehicle part. It had waited for the screen preview,
+which now draws it from the vehicle code file. No setting is added, removed or given a new default.
+
+### Changed
+
+- **The aircraft load screen now loads only with Vehicle Framework.** Only an aircraft opens it, so a game without vehicles no longer carries its window or its words. Nothing changes in play.
+
+### For modders
+
+- Window_PhobosStores and IStoresDesk, with StationView, StoreView and the other types of Phobos.Framework.Stores, now ship in the Framework's vehicle code file, PhobosFramework.Vehicles.dll. Their
+  names and namespaces are unchanged. C# that opens the load screen for a craft of its own refers to that code file and needs Vehicle Framework active.
+
+### Save compatibility
+
+- **Safe to update mid-game.** The load screen saves nothing; an aircraft's stores and saved loads were already kept by the vehicle part.
+
 ## [0.954.0] - 2026-12-28 - Draft
 
 The owner's direction of 28 Dec 2026 ("The Framework mod has become the dumping ground for all new code in general and we need to change that"), their card fh-core-buildings ("each follows its code") and

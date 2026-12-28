@@ -10,14 +10,13 @@
   "slices": [
     {
       "id": "fh-s2",
-      "name": "The vehicle part's own folders move into it: Bulk first, then Rooms, Insides and Bridges with the buildings the core builds on them; Stores once the screen preview can run the vehicle part",
+      "name": "The vehicle part's own folders move into it: Bulk first, then Rooms, Insides and Bridges with the buildings the core builds on them; Stores last, once the screen preview drew it from the vehicle part",
       "state": "firm",
       "go": {
         "date": "2026-12-28",
         "words": "The Framework mod has become the dumping ground for all new code in general and we need to change that"
       },
       "touches": [
-        "src/PhobosFramework/Stores/",
         "src/PhobosFramework.Vehicles/",
         "mods/PhobosFramework/",
         "config/framework-homes.json"
@@ -63,7 +62,18 @@
         },
         {
           "id": "fh-s2.3",
-          "name": "Stores moves once the screen preview can run the vehicle part's code file"
+          "name": "Stores, the aircraft load screen, moves into the vehicle part with its words; the screen preview runs the vehicle part's code file and draws its four scenes from there",
+          "touches": [
+            "src/PhobosFramework.Vehicles/Stores/",
+            "mods/PhobosFramework/Mods/VehicleFramework/Common/Languages/English/Keyed/PhobosStoresScreen.xml",
+            "config/screen-previews.json"
+          ],
+          "built": [
+            {
+              "mod": "PhobosFramework",
+              "version": "0.955.0"
+            }
+          ]
         }
       ]
     },

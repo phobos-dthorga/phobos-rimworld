@@ -1,14 +1,15 @@
 # A home for every piece of the Framework's code
 
 **Status (28 Dec 2026):** the rule, the table of homes, the tool and the gate's check are in place, so nothing new can be put in
-the core without two users. **Seven moves are built**: `fh-s4`, protective-gear lines into D'thorga Medical (Framework 0.948.0,
+the core without two users. **Eight moves are built**: `fh-s4`, protective-gear lines into D'thorga Medical (Framework 0.948.0,
 Medical 0.57.0); `fh-s2.1`, bulk holds and pouring into the vehicle part (Framework 0.949.0, Farming 0.23.1); `fh-s3.1`, the
 towns' initiative kit into Signals and Society (Framework 0.950.0, Signals and Society 0.574.0, Industry 0.11.1); `fh-s5.1`,
 73 rules only the vehicle part uses (Framework 0.951.0); `fh-s5.3`, 33 rules only Signals and Society uses (Framework
 0.952.0, Signals and Society 0.575.0, Industry 0.11.2); `fh-s3.2`, the tapes kit into Signals and Society (Framework
-0.953.0, Signals and Society 0.576.0); and `fh-s2.2`, rooms that close, walk-in insides and bridges into the vehicle part, with
+0.953.0, Signals and Society 0.576.0); `fh-s2.2`, rooms that close, walk-in insides and bridges into the vehicle part, with
 the generator halls, the stores trunk and the fuel feeder (Framework 0.954.0, Submarines 0.35.1;
-[as built](#rooms-insides-and-bridges-as-built-fh-s22)). **The core went from 1,110 files to 956**, about 15,700 lines fewer.
+[as built](#rooms-insides-and-bridges-as-built-fh-s22)); and `fh-s2.3`, the aircraft load screen into the vehicle part (Framework
+0.955.0; [as built](#the-load-screen-as-built-fh-s23)), which ends `fh-s2`. **The core went from 1,110 files to 954**, about 16,200 lines fewer.
 **No card waits**: the owner answered `fh-rooms-without-vf` the same day (whoever is held in a closed room is lost with the
 vehicles when Vehicle Framework itself is removed).
 The other moves are the rest of `fh-s2`, `fh-s3` and `fh-s5`, and `fh-s6` to `fh-s8` in `config/designs/fh.json`. **The owner
@@ -86,7 +87,7 @@ in the core"), on the owner's words above.
 
 | Slice | What | Waits for |
 | --- | --- | --- |
-| `fh-s2` | The vehicle part's own folders move into it. **`fh-s2.1`, `Bulk`, is built** (Framework 0.949.0, Farming 0.23.1); **`fh-s2.2`, `Rooms`, `Insides` and `Bridges`, is built** (Framework 0.954.0, Submarines 0.35.1; [as built](#rooms-insides-and-bridges-as-built-fh-s22)); `fh-s2.3` is `Stores`, once the screen preview can run the vehicle part | `fh-s2.3`: the screen preview running the vehicle part |
+| `fh-s2` | The vehicle part's own folders move into it. **`fh-s2.1`, `Bulk`, is built** (Framework 0.949.0, Farming 0.23.1); **`fh-s2.2`, `Rooms`, `Insides` and `Bridges`, is built** (Framework 0.954.0, Submarines 0.35.1; [as built](#rooms-insides-and-bridges-as-built-fh-s22)); **`fh-s2.3`, `Stores`, is built** (Framework 0.955.0; [as built](#the-load-screen-as-built-fh-s23)) | **Built**, all three pieces |
 | `fh-s3` | Signals and Society's own folders move into it. **`fh-s3.1`, `Initiatives`, is built** (Framework 0.950.0, Signals and Society 0.574.0, Industry 0.11.1); **`fh-s3.2`, `Tapes`, is built** (Framework 0.953.0, Signals and Society 0.576.0; as built, below); `fh-s3.4` `Operations` and `fh-s3.5` `Computing`, each use inside the core turned round first; `fh-s3.3` is `PowerLines` | The owner's go (given); `fh-s3.3`: nothing (the owner: the line transformer follows its code) |
 | `fh-s4` | Medical's `Protection` moves into D'thorga Medical | **Built** (Framework 0.948.0, Medical 0.57.0) |
 | `fh-s5` | Each rule one mod alone uses moves to that mod's own `Rules/`, its tests with it. **`fh-s5.1` is built**: 73 of the vehicle part's, with 69 test files (Framework 0.951.0). **`fh-s5.3` is built**: 33 of Signals and Society's, with 32 test files (Framework 0.952.0, Signals and Society 0.575.0, Industry 0.11.2). `fh-s5.2` is the 14 vehicle rules a core file that stays still uses; `fh-s5.5` the 13 of Signals and Society's still held back the same way (five by `Operations` and `PowerLines`, which wait for `fh-s3.3` and `fh-s3.4`; eight by `HallRule` and other core rules; the four tape rules went with `fh-s3.2`); `fh-s5.4` the small mods' eight | The owner's go (given) |
@@ -104,9 +105,8 @@ in the core"), on the owner's words above.
   watching it, since the moved code writes their notes (rows 32, 96 and 606 for protective-gear lines). What a move could break
   is a save's loading: `python scripts/query-save.py components` before and after, and the log's first load, show it.
 - **Two users the tool does not see, found on 28 Dec 2026 while preparing `fh-s2`.** The screen preview (`tools/Previews/`)
-  runs the core's code file and Signals and Society's, never the vehicle part's, which needs Vehicle Framework's own files. So
-  `Stores`, the aircraft load screen, **stays in the core until the preview can run the vehicle part**; its home in the table
-  says so. And the replay tools (`tools/*/*.csproj`) compile rules by their path: a rule that moves takes its line there with it.
+  runs the code files `config/screen-previews.json` lists: the core's and Signals and Society's then, and the vehicle part's too
+  since `fh-s2.3`. A screen it draws moves only to a code file on that list. And the replay tools (`tools/*/*.csproj`) compile rules by their path: a rule that moves takes its line there with it.
   **Look for both before any move.**
 - **The core's own Defs are a user too, and the tool now shows them** (found 28 Dec 2026, preparing `fh-s2.2`). `Rooms`,
   `Insides` and `Bridges` looked like the vehicle part's alone, and are not: the core's own Defs build **two generator halls, a
@@ -229,6 +229,23 @@ any file moved. **A use is cheapest turned round by an interface or a list in a 
 fills it in its own start-up. **A design promise can rest on "the core always loads"**: search the records for that phrase and
 for the moved classes before a move, and say in the changelog what the promise is now. And **a Def file that moves takes its
 `PhobosFramework_` texts with it**: `PhobosFramework_HallBearingsFailed` is named only by `GeneratorHall.xml`.
+
+## The load screen, as built (`fh-s2.3`)
+
+**Built on 28 Dec 2026** (Framework 0.955.0), on the owner's word to go through `fh-s2` and then `fh-s3`. `Stores/IStoresDesk.cs`
+and `Window_PhobosStores.cs` (516 lines) went to `src/PhobosFramework.Vehicles/Stores/`, namespace and names kept, and their
+90 texts (`PhobosStoresScreen.xml`) to the vehicle part's own Keyed folder. Nothing in the core named them.
+
+- **The wait was not needed** [observed]: with `PhobosFramework.Vehicles.dll` added to `config/screen-previews.json`, the preview
+  builds, and draws the four `stores-` scenes from the vehicle code file. The window touches no type of Vehicle Framework's, and
+  .NET loads a type only when code reaches it, so Vehicle Framework's own files are never asked for. **A scene that reaches a
+  vehicle class would fail**, since the kit has no stand-in for Vehicle Framework: keep such a scene to screens that draw from an
+  interface, as this one does.
+- **`HungStoresRule` and `StoresFlightRule` stay in the core** [A]: Signals and Society, the aircraft tie-in of D'thorga Patches
+  and the core's `SignatureRule` use their types too.
+- **Found on the way, not of this move**: the preview's nine computer scenes (`parts-` and `machine-`) fail since Framework
+  0.915.0 gave `MapComponent_PhobosDataNet.Add` a loop over a thing's cells. The kit's blank `CellRect.Enumerator` cannot be
+  disposed, so the loop stops with "Entry point was not found". It is the kit's to fix.
 
 ## The owner's choices
 

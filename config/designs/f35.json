@@ -99,7 +99,6 @@
       "touches": [
         "src/PhobosFramework.Vehicles/Stores/",
         "src/PhobosFramework/Rules/HungStoresRule.cs",
-        "src/PhobosFramework/Stores/",
         "mods/PhobosVehicles/Defs/Phobos/Vehicles/F35B/",
         "config/trade-stock.json",
         "record: docs/development/vehicle-f35b-stores.md"

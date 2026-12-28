@@ -297,11 +297,6 @@
       "kind": "kit",
       "why": "the satellite kit: Signals and Society above all, one file of the vehicle part, and other authors (the satellite example); the owner chose that it stays in the Framework (28 Dec 2026, card fh-kits)"
     },
-    "Stores": {
-      "home": "core",
-      "kind": "shared",
-      "why": "an aircraft's load screen: only the vehicle part uses it, but the screen preview draws it (tools/Previews/StoresScenes.cs) and can run the core's code file, not the vehicle part's. It stays until the preview can; found 28 Dec 2026"
-    },
     "Strikes": {
       "home": "core",
       "kind": "shared",
@@ -1163,8 +1158,6 @@
     "Space/SpaceUsers.cs",
     "Space/SpaceWindows.cs",
     "Space/WorldObject_PhobosSpaceThing.cs",
-    "Stores/IStoresDesk.cs",
-    "Stores/Window_PhobosStores.cs",
     "Strikes/CombatExtendedFragments.cs",
     "Strikes/NuclearStrikeDefs.cs",
     "Strikes/NuclearStrikeWork.cs",

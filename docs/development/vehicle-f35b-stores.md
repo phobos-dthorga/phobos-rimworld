@@ -223,7 +223,7 @@ visit in two [A].
 
 ## The load screen
 
-**Built: Framework 0.929.0** [code: `Window_PhobosStores`, in the core, knows no vehicle; `StoresDesk` answers it for an aircraft; `StoresFlightRule` is the sum]. It meets the seven lines below as written, but for
+**Built: Framework 0.929.0** [code: `Window_PhobosStores` knows no vehicle (in the vehicle part since Framework 0.955.0, `fh-s2.3`; in the core before); `StoresDesk` answers it for an aircraft; `StoresFlightRule` is the sum]. It meets the seven lines below as written, but for
 three: her radar distance joins the closing sentence with `f35-s4`, which works it out; the sentence comes before the saved loads, so nothing moves under the pointer; and the page's 15 °C day is the air
 over her home at that moment, named on both landing figures. Pictures of it: `python -m phobos_modkit screen-preview draw`, scenes `stores-inside`, `stores-full`, `stores-far` and `stores-none`.
 

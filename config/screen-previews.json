@@ -5,6 +5,7 @@
   "mods": ["mods/PhobosFramework", "mods/PhobosFramework/Mods/VehicleFramework", "mods/PhobosRadioFramework"],
   "assemblies": [
     {"file": "mods/PhobosFramework/1.7/Assemblies/PhobosFramework.dll", "project": "src/PhobosFramework/PhobosFramework.csproj"},
+    {"file": "mods/PhobosFramework/Mods/VehicleFramework/1.7/Assemblies/PhobosFramework.Vehicles.dll", "project": "src/PhobosFramework.Vehicles/PhobosFramework.Vehicles.csproj"},
     {"file": "mods/PhobosRadioFramework/1.7/Assemblies/PhobosRadio.dll", "project": "src/PhobosRadio/PhobosRadio.csproj"}
   ],
   "scenes": ["tools/Previews/*.cs"]
