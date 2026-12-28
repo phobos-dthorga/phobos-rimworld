@@ -5,6 +5,19 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.572.1] - 2026-12-28 - Draft
+
+The strategic submarine's plan is shared as a strategic weapon (docs/development/strategic-submarine-yard.md, YD15; the owner's card yd-plan-field). No setting is added, removed or given a new default.
+
+### Changed
+
+- **Joint research on the strategic submarine is now in the field of strategic weapons**, with strike missiles, silos and warheads. It was in arms. Look for a town that works on
+  strategic weapons to share it with.
+
+### Save compatibility
+
+- Safe to update mid-game. Research already shared is kept.
+
 ## [0.572.0] - 2026-12-28 - Draft
 
 Every radar building is on D'thorga Framework's list of what transmits, while it does: attack runs' AR25 and the first half of RD18 (docs/development/radar-and-air-defence.md, "RD18, our half,

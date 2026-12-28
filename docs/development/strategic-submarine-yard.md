@@ -362,8 +362,8 @@ her research). Every figure is authored [A].
 - **Three projects** (YD14) on the tab **D'thorga: Submarines**: **dry docks** (2,000; Stonecutting, Machining, Electricity; D'thorga Vehicles', given free once to a colony that is older),
   **pressure hulls** (4,000; and Fabrication, at a hi-tech bench) and **strategic submarine** (6,000 with a multi-analyser; and vehicle parts, batteries and the satellite
   missile, whose tubes hers follow [A]). The Fathom's own projects moved to a tab of their own, **D'thorga: Seabed**, which stays set aside.
-- **Their fields** (YD15; Signals and Society 0.566.0): dry docks and pressure hulls in making, her plan in arms, as the owner answered. A **strategic weapons** field has come since; whether her plan belongs
-  there is the card `yd-plan-field`.
+- **Their fields** (YD15; Signals and Society 0.566.0): dry docks and pressure hulls in making, her plan in **strategic weapons** since Signals and Society 0.572.1 [O, card
+  `yd-plan-field`, 28 Dec 2026: "Strategic weapons"]. It was in arms, as the owner answered on 17 Dec 2026, before there was such a field.
 - **She is laid down from the gate** [A]: **Lay down: strategic submarine**, greyed with its reason (research, the dock not drained or not fit, no room). It costs nothing, and its tooltip lists every
   stage. The dev button stays for tests.
 - **None of the thirteen was in any trader's hold** (YD25) until the shipyard hall came, the same day (slice sub-yd-s6).
@@ -685,6 +685,13 @@ Every option offered is kept here.
 | --- | --- | --- | --- | --- |
 | `yd-becomes-which` | The measuring hull, for now; stay a finished frame until she is drawn | **The measuring hull** | The whole path from laying down to fitting out can be played now, at her size and plan; her own Def later is one line | **The measuring hull, for now** |
 | `yd-flood-before-machinery` | The dock holds its flooding until stage 5 stands; she floats once flooded, whatever is built | **Hold until stage 5** | Her machinery is what makes her a working boat | **The dock holds its flooding until stage 5 stands** (built with stage 5) |
+
+**Two cards from her research, answered on the Decisions page on 28 Dec 2026**, both as the agent leaned.
+
+| Card | Options offered | The agent's lean [A] | Why | The owner chose [O] |
+| --- | --- | --- | --- | --- |
+| `yd-plan-field` | Strategic weapons; arms, as it was | **Strategic weapons** | Her eight tubes are what she is for, and the silo her missiles share is in that field | **Strategic weapons** (Signals and Society 0.572.1) |
+| `yd-plan-after` | The satellite missile, as built; only the strike missile and its silo; nothing of missiles | **The satellite missile** | Her tubes follow the research of the silos, and the satellite missile is the last of it. It keeps her a late, great work | **The satellite missile, as built** |
 
 **One card from the contract**, 28 Dec 2026, waiting on the Decisions page.
 

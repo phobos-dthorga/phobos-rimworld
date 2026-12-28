@@ -757,57 +757,6 @@
    ]
   },
   {
-   "id": "yd-plan-field",
-   "question": "Which joint research field should the strategic submarine's own plan fall in?",
-   "options": [
-    {
-     "id": "strategic-weapons",
-     "label": "Strategic weapons",
-     "detail": "The field that has come since you answered: strike missiles, silos and warheads. Towns that share research in it hear of her plan."
-    },
-    {
-     "id": "arms",
-     "label": "Arms, as now",
-     "detail": "Your answer of 17 Dec 2026, when there was no such field. Her plan sits with guns and armour."
-    }
-   ],
-   "lean": "strategic-weapons",
-   "why": "Her eight tubes are what she is for, and the silo her missiles share is already in that field. It is arms today, by your answer.",
-   "from": "docs/development/strategic-submarine-yard.md",
-   "asked": "2026-12-28",
-   "slices": [
-    "sub-yd-s4"
-   ]
-  },
-  {
-   "id": "yd-plan-after",
-   "question": "What should the strategic submarine's plan ask to be researched first, besides pressure hulls, vehicle parts and batteries?",
-   "options": [
-    {
-     "id": "satellite-missile",
-     "label": "The satellite missile, as built",
-     "detail": "The latest missile research her tubes share. She comes late, after a colony knows how to launch from a silo."
-    },
-    {
-     "id": "strike-silo",
-     "label": "Only the strike missile and its silo",
-     "detail": "She comes a step earlier, for a colony that never wanted to shoot at satellites."
-    },
-    {
-     "id": "nothing-more",
-     "label": "Nothing of missiles",
-     "detail": "She can be built as a boat first, and her tubes stay empty until a strike missile is researched."
-    }
-   ],
-   "lean": "satellite-missile",
-   "why": "Her tubes were designed to follow the research of the silos, and the satellite missile is the last of it. It keeps her a late, great work.",
-   "from": "docs/development/strategic-submarine-yard.md",
-   "asked": "2026-12-28",
-   "slices": [
-    "sub-yd-s4"
-   ]
-  },
-  {
    "id": "yd-contract-several",
    "question": "May a large dry dock build several ships at once, now that other mods' ships can be built in one?",
    "options": [
