@@ -4,6 +4,20 @@ Maintained from 20 November 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.23.1] - 2026-12-28 - Draft
+
+Needs D'thorga Framework 0.949.0. Slice fh-s2.1 of docs/development/framework-homes.md, on the owner's direction of 28 Dec 2026: the bulk holds this mod's silos and grain tanks use moved from the Framework's
+core into its vehicle part, and this mod is built again to find them there. No setting is added, removed or given a new default.
+
+### Changed
+
+- **Built for D'thorga Framework 0.949.0**, which keeps silos, grain tanks and pouring with its vehicle systems. Nothing changes in play.
+
+### Save compatibility
+
+- Safe to update mid-game. Update D'thorga Framework to 0.949.0 at the same time: with an older Framework this version's silos and grain tanks would not load.
+
+
 ## [0.23.0] - 2026-12-24 - Draft
 
 Needs D'thorga Framework 0.900.0. The pulp vat wears (slice ms-s8.1 of docs/development/machine-systems.md); figures and words are agent-authored. No setting is

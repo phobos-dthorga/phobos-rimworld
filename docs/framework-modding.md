@@ -403,6 +403,8 @@ A building with a bulk store (`CompProperties_PhobosBulkStore`) holds loose good
 The player pours it into another hold within reach (a combine's tank, a chaser bin) or onto the ground beside it, and loads it from
 stacks lying within reach. Its contents age at the building's temperature, and an aired store slows spoiling while it has power.
 
+- **It needs Vehicle Framework active** (since Framework 0.949.0): bulk goods ship in the Framework's vehicle part, as the tanks
+  they pour into do. Your mod lists Vehicle Framework in its `modDependencies`, and C# of yours refers to `PhobosFramework.Vehicles.dll`.
 - **Give the building `<tickerType>Rare</tickerType>`.** The store ages, pours and loads only on its rare tick.
 - **What a store takes in is chosen by effect, not by name**: whatever a crop (never a tree) yields as its harvest, and any item whose
   Def carries `PhobosBulkGoodsExtension`. Only stackable items go in; steel, weapons and bodies never do.

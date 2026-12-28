@@ -79,11 +79,6 @@
       "kind": "shared",
       "why": "builds in stages and work tables: five users"
     },
-    "Bulk": {
-      "home": "vehicle part",
-      "kind": "own",
-      "why": "bulk holds that pour (a silo, a grain tank): D'thorga Farming's, which needs the vehicle part"
-    },
     "Computing": {
       "home": "PhobosRadioFramework",
       "kind": "own",
@@ -399,9 +394,6 @@
     "Buildings/StagedWork.cs",
     "Buildings/UsedInPlace.cs",
     "Buildings/VitalsMonitors.cs",
-    "Bulk/BulkContents.cs",
-    "Bulk/BulkPour.cs",
-    "Bulk/CompPhobosBulkStore.cs",
     "CombatExtendedAmmo.cs",
     "Computing/ComputerJobs.cs",
     "Computing/ComputerMinds.cs",
@@ -886,8 +878,6 @@
     "Rules/BuildingLampRule.cs",
     "Rules/BuildingUpgradeRule.cs",
     "Rules/BuiltVersionRule.cs",
-    "Rules/BulkHoldRule.cs",
-    "Rules/BulkOrderRule.cs",
     "Rules/BurnThroughRule.cs",
     "Rules/CabinLayoutRule.cs",
     "Rules/CapturePlanRule.cs",

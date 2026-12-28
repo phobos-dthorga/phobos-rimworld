@@ -223,7 +223,7 @@ All under `src/PhobosFramework/` unless named.
 | `src/PhobosFramework.Hygiene/BedWater.cs`, `Rules/BedWaterRule.cs` | Water for whoever lies in a linked bed |
 | `Environment/MapComponent_PhobosSteadyLooks.cs`, `Rules/SteadyLookRule.cs` | A turn every 250 ticks for a comp whose building may not tick it |
 | `Buildings/BuildOver.cs`, `Buildings/LinksLike.cs` | Building over what lies under the floor; linking like another building |
-| `Bulk/BulkContents.cs`, `BulkPour.cs`, `CompPhobosBulkStore.cs`, `Rules/BulkHoldRule.cs` | Bulk holds, pouring, the building store |
+| `src/PhobosFramework.Vehicles/Bulk/BulkContents.cs`, `BulkPour.cs`, `CompPhobosBulkStore.cs`, `Rules/BulkHoldRule.cs` | Bulk holds, pouring, the building store (in the vehicle part since Framework 0.949.0) |
 
 ## Defs and XML
 
@@ -340,7 +340,8 @@ Every tie-in is in the [tie-in register](../tie-in-register.md).
 None of these is a test in game.
 
 - **Rule tests** (`tests/PhobosFramework.Rules.Tests`): `StandbyPowerRuleTests`, `TopUpRuleTests`, `BuildBillRuleTests`,
-  `ResearchRulesTests`, `SetAsideRuleTests`, `UndersideRuleTests`, `BulkHoldRuleTests`, `BulkOrderRuleTests`.
+  `ResearchRulesTests`, `SetAsideRuleTests`, `UndersideRuleTests`; in `tests/PhobosFramework.Vehicles.Rules.Tests`,
+  `BulkHoldRuleTests` and `BulkOrderRuleTests`.
 - **Python**: `tests/test_parts_bills.py`, `tests/test_check_research.py`.
 - **Dev actions**: "Framework: list every parts bill", "Why isn't this topped up?" (`TopUpExplain`).
 - **In game** ([the test list](../in-game-test-pass.md)): **passed** 130, 190, 341, 383; **passed in part** 26;

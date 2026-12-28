@@ -1,9 +1,10 @@
 # A home for every piece of the Framework's code
 
 **Status (28 Dec 2026):** the rule, the table of homes, the tool and the gate's check are in place, so nothing new can be put in
-the core without two users. **The first move is built**: `fh-s4`, protective-gear lines into D'thorga Medical (Framework 0.948.0,
-Medical 0.57.0). The other moves are slices `fh-s2`, `fh-s3` and `fh-s5` to `fh-s8` in `config/designs/fh.json`; three have the
-owner's go, and four wait for cards. The figures below are from before any move.
+the core without two users. **Two moves are built**: `fh-s4`, protective-gear lines into D'thorga Medical (Framework 0.948.0,
+Medical 0.57.0), and `fh-s2.1`, bulk holds and pouring into the vehicle part (Framework 0.949.0, Farming 0.23.1). The other moves
+are the rest of `fh-s2`, and `fh-s3` and `fh-s5` to `fh-s8` in `config/designs/fh.json`; three have the owner's go, and four wait
+for cards. The figures below are from before any move.
 
 The owner, 28 Dec 2026: "The Framework mod has become the dumping ground for all new code in general and we need to change that.
 We need to take advantage of the uniqueness of each individual mods' own traits and hone in on that when it comes to the code
@@ -72,7 +73,7 @@ The rule is in [`src/AGENTS.md`](../../src/AGENTS.md), "A mod's own code lives i
 
 | Slice | What | Waits for |
 | --- | --- | --- |
-| `fh-s2` | The vehicle part's own folders move into it: `Bulk`, then `Rooms`, `Insides`, `Bridges`, `Runs`; `Stores` once the screen preview can run the vehicle part | The owner's go (given) |
+| `fh-s2` | The vehicle part's own folders move into it. **`fh-s2.1`, `Bulk`, is built** (Framework 0.949.0, Farming 0.23.1); `fh-s2.2` is `Rooms`, `Insides`, `Bridges` and `Runs`; `fh-s2.3` is `Stores`, once the screen preview can run the vehicle part | The owner's go (given) |
 | `fh-s3` | Signals and Society's own folders move into it: `Computing`, `PowerLines`, `Operations`, `Tapes`, `Initiatives` | The owner's go (given) |
 | `fh-s4` | Medical's `Protection` moves into D'thorga Medical | **Built** (Framework 0.948.0, Medical 0.57.0) |
 | `fh-s5` | Each rule one mod alone uses moves to that mod's own `Rules/`, its tests with it | The owner's go (given) |
@@ -96,6 +97,11 @@ The rule is in [`src/AGENTS.md`](../../src/AGENTS.md), "A mod's own code lives i
   **Look for both before any move.**
 - **What `fh-s4` taught**: the core's own `Seen` is not open to other mods, so moved code notes through its new mod's `Seen`
   with the same keys; text keys move to the new mod's own Keyed file; a rule's test moves to the new mod's rule tests.
+- **What `fh-s2.1` taught**: a picture moves with its code, and its record under `assets/records/` moves to the same place as
+  under `mods/`, with the `target` in its `.export.json` changed; the path the code asks the game for stays the same. A mod
+  whose code names a moved class is built again and takes a fix number (D'thorga Farming 0.23.1), since its old code file would
+  look for the class in the core. **A building-only bulk store of another modder's now needs Vehicle Framework** [A]: nobody
+  but D'thorga Farming builds one, and nothing is published yet.
 
 ## The owner's choices to make
 

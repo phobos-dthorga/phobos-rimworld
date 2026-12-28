@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.949.0] - 2026-12-28 - Draft
+
+The owner's direction of 28 Dec 2026 ("The Framework mod has become the dumping ground for all new code in general and we need to change that"), with D'thorga Farming 0.23.1: slice fh-s2.1
+(docs/development/framework-homes.md), the first of the vehicle part's own folders to leave the Framework's core. No setting is added, removed or given a new default.
+
+### Changed
+
+- **Bulk holds and pouring now load only with Vehicle Framework.** Grain tanks, chaser bins and silos, their Pour and Load buttons, their texts and their picture are used only by vehicles and by D'thorga Farming,
+  which needs Vehicle Framework too. A game without Vehicle Framework no longer loads them. Nothing changes in play.
+
+### For modders
+
+- The classes of Phobos.Framework.Bulk, with BulkHoldRule and BulkOrderRule, now ship in the Framework's vehicle code file, loaded only with Vehicle Framework. Their names are unchanged, so XML that names them
+  still works; a mod that builds a bulk store or hold of its own now needs Vehicle Framework active, and its code refers to that code file.
+
+### Save compatibility
+
+- Safe to update mid-game. Update D'thorga Farming to 0.23.1 at the same time: what a silo or a grain tank holds is found again under the same names.
+
 ## [0.948.0] - 2026-12-28 - Draft
 
 The owner's direction of 28 Dec 2026 ("The Framework mod has become the dumping ground for all new code in general and we need to change that"), with D'thorga Medical 0.57.0: slice fh-s4

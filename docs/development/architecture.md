@@ -137,7 +137,7 @@ Each layer below is a folder of `src/PhobosFramework.Vehicles`, with what it hol
 
 **The core (`src/PhobosFramework`)** follows the same split with different folders: `Rules/` (90 files, game-free, tested by
 `tests/PhobosFramework.Rules.Tests`); `Defs/` (`PhobosRulesDef`, the base of every rules Def); feature folders that are
-services and comps (`Gases/`, `Health/`, `Environment/`, `Power/`, `Protection/`, `Work/`, `Upgrades/`, `Bills/`, `Bulk/`,
+services and comps (`Gases/`, `Health/`, `Environment/`, `Power/`, `Work/`, `Upgrades/`, `Bills/`,
 `TopUp/`, `Recall/`, `Research/`, `WorldMap/` …); and shared plumbing: `UI/` (widgets, `SettingsBook`, tab state),
 `Persistence/`, `Logging/`, `Debug/`, `Uninstall/`, `Patching/` (`PatchFlags`), and root files such as `OptionalMods.cs`,
 `LoadReport.cs` and `DisplayMode.cs`. The other mods use the same names at smaller scale: Factory Additions and Water Tap have

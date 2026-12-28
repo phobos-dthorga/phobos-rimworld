@@ -418,7 +418,11 @@ public static class BulkPour
         }
         state.moved += moved;
         hold.ContentsChanged();
-        if (Seen.Wants("bulk.load-from-ground", hold.HoldThing)) Seen.Note("bulk.load-from-ground", hold.HoldThing, def.defName);
+        // The vehicle part's own notes: the core's are closed to other code files, and by its namespace this file would reach for those.
+        if (Phobos.VehicleSystems.Seen.Wants("bulk.load-from-ground", hold.HoldThing))
+        {
+            Phobos.VehicleSystems.Seen.Note("bulk.load-from-ground", hold.HoldThing, def.defName);
+        }
     }
 
     /// <summary>How much of its life a stack has used: its rot progress against when it starts to rot; nought for what never rots.</summary>
@@ -465,7 +469,7 @@ public static class BulkPour
 
     // ---- The buttons ----
 
-    /// <summary>Our pour picture (the owner's pick of 20 Nov 2026), in the Framework's Common textures.</summary>
+    /// <summary>Our pour picture (the owner's pick of 20 Nov 2026), in the vehicle part's textures (Mods/VehicleFramework/Common).</summary>
     const string PourIcon = "Phobos/Framework/Bulk/Pour";
     /// <summary>The game's own eject picture (the cryptosleep casket's), should ours ever be missing; confirmed in the game's code.</summary>
     const string PourFallbackIcon = "UI/Commands/PodEject";

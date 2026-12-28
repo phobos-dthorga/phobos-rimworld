@@ -1,7 +1,7 @@
 using Phobos.Framework.Rules;
 using Xunit;
 
-namespace Phobos.Framework.Rules.Tests;
+namespace Phobos.Framework.Vehicles.Rules.Tests;
 
 public class BulkHoldRuleTests
 {

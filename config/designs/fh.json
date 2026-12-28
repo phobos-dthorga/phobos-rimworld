@@ -18,7 +18,6 @@
       },
       "touches": [
         "src/PhobosFramework/Stores/",
-        "src/PhobosFramework/Bulk/",
         "src/PhobosFramework/Rooms/",
         "src/PhobosFramework/Insides/",
         "src/PhobosFramework/Bridges/",
@@ -26,6 +25,34 @@
         "src/PhobosFramework.Vehicles/",
         "mods/PhobosFramework/",
         "config/framework-homes.json"
+      ],
+      "pieces": [
+        {
+          "id": "fh-s2.1",
+          "name": "Bulk holds and pouring move into the vehicle part, with their two rules, their texts and their picture",
+          "touches": [
+            "src/PhobosFramework.Vehicles/Bulk/",
+            "mods/PhobosFramework/Mods/VehicleFramework/Common/"
+          ],
+          "built": [
+            {
+              "mod": "PhobosFramework",
+              "version": "0.949.0"
+            },
+            {
+              "mod": "PhobosFarming",
+              "version": "0.23.1"
+            }
+          ]
+        },
+        {
+          "id": "fh-s2.2",
+          "name": "Rooms, Insides, Bridges and Runs move into the vehicle part"
+        },
+        {
+          "id": "fh-s2.3",
+          "name": "Stores moves once the screen preview can run the vehicle part's code file"
+        }
       ]
     },
     {
