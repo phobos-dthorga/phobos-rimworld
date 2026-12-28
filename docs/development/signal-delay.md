@@ -39,6 +39,7 @@ radio, is the owner's direction of 29 Dec 2026**: written down with its facts, n
 | 14 Dec 2026, by card (LT7) | The hand-over stays at 2 s and LT4 is built, though no link in the game reaches it today | "Keep 2 s, build LT4" |
 | 14 Dec 2026, by card (LT7) | The stacking cap stays at the picture's own worst, 50% | "Keep the cap at 50%" |
 | 29 Dec 2026 (LT8) | Factions on other planets are reachable, by space radio, with signal delay; not left out | "Absolutely make them reachable by space radio, with signal delay!" |
+| 29 Dec 2026 (LT8) | The delay between planets runs on the colony's clock, not the player's own minutes | "The colony's clock, definitely!", so that no player sits through "a 41 minute torture wait" |
 
 The conversation that led here: the owner compared Starlink's round trip of about 25 to 40 ms with older satellite internet, and asked
 whether our mods should have latency, and whether it would hurt play.
@@ -267,9 +268,9 @@ astronomical units, with the home world at 1.05; **that unit is our inference, n
 **Between planets that reason no longer holds**: nobody can talk back and forth over a round trip of 12 to 41 minutes. A call becomes a message sent and an answer
 waited for. Everything on the home world and in its orbit stays as it is.
 
-**Which clock [A, open]**: this record's hands-on curve counts a second as 60 ticks, as a hand on the controls feels it. A message between planets fits the colony's own
-clock better, where an hour is 2,500 ticks: the answer from Lumis comes in about half a minute of play. Counted the first way it would take 41 minutes
-of the player's own time. The lean is the colony's clock.
+**Which clock: the colony's own [O]** (answered 29 Dec 2026, so no card asks it again). A message between planets is timed as the colony's clocks would time it, where an
+hour is 2,500 ticks: the answer from Lumis comes in about half a minute of play at normal speed, and sooner at a faster one. The other way, a second as 60 ticks,
+would have kept the player waiting 41 minutes. **The hands-on curve keeps its own count** of 60 ticks to a second, as a hand on the controls feels it [A].
 
 **What our code does today [found, by reading]**:
 
@@ -317,7 +318,7 @@ Both questions put on 14 Dec 2026 are answered (above). Left for play: the curve
 
 - **Owner**: delay as physics dictates, with no setting (8 Dec 2026, UA24; confirmed by card, 14 Dec 2026); that it must not hurt play
   too much (14 Dec 2026); mostly slower, a little less accurate (by card, 14 Dec 2026).
-- **Owner, 29 Dec 2026**: factions on other planets reachable by space radio, with signal delay (LT8).
+- **Owner, 29 Dec 2026**: factions on other planets reachable by space radio, with signal delay, on the colony's clock (LT8).
 - **Agent's choices [A]**: the curve and its four figures; hands-on riding the picture link's speed;
   a frame's time only at digital relays; the cap on stacking; the hand-over floor; which uses are left alone; the low grade; the steps.
 
