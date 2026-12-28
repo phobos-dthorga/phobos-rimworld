@@ -299,7 +299,7 @@ public static class MailSteps
                 if (item.byMicrowave || !item.bySteps && item.Done > 0 || home == null || item.Far == null) return false;
                 if (!item.bySteps && !Possible || SatelliteMail.Way(home, item.otherHome) != null)
                 {
-                    item.bySteps = false;
+                    if (item.bySteps) item.route = null;
                     return false;
                 }
             }
@@ -323,9 +323,8 @@ public static class MailSteps
         if (item.held != null || home == null || item.Far is not { } far) return;
         bool by = MailStepRule.BySteps(item.bySteps, Finish(item, item.plan), SatelliteMail.OtherFinish(item, home, far));
         if (by == item.bySteps) return;
-        item.bySteps = by;
+        item.route = by ? MailRouteDefOf.PhobosRadio_RouteSteps : null;
         item.Done = 0;
-        item.byRadio = false;
         item.satellite = null;
         item.chosenTick = -99999;
         SatelliteMail.Changed();

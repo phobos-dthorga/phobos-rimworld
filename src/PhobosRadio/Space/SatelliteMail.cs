@@ -26,10 +26,13 @@ public sealed class SatelliteMailItem : IExposable, IMailPiece, ILoadReferenceab
     public MapParent? otherHome;
     /// <summary>What it brings to the other home, made when it was sent: a copy of a book, a lesson, a set of drawings. Null for words and pictures.</summary>
     public Thing? content;
+    /// <summary>What carries it now (Radio 0.583.0; before, three ticks): null is a satellite, or none yet.</summary>
+    public MailRouteDef? route;
+    public MailRouteDef Route => route ?? MailRouteDefOf.PhobosRadio_RouteSatellite;
     /// <summary>Whether it crosses the colony's microwave links now, with no satellite.</summary>
-    public bool byMicrowave;
+    public bool byMicrowave => route == MailRouteDefOf.PhobosRadio_RouteMicrowave;
     /// <summary>Whether it crosses by data radio (Radio 0.174.0 between two homes, 0.175.0 to a town), with no satellite.</summary>
-    public bool byRadio;
+    public bool byRadio => route == MailRouteDefOf.PhobosRadio_RouteDataRadio;
     /// <summary>The town's name when it was sent, for when the town is no more.</summary>
     public string townName = "?";
     /// <summary>The satellite it goes by; null while it waits on the ground for one that serves both places.</summary>
@@ -62,7 +65,7 @@ public sealed class SatelliteMailItem : IExposable, IMailPiece, ILoadReferenceab
 
     // Radio 0.188.0 (docs/development/radio-mail.md, ML7 to ML11): by steps across the planet, which MailSteps moves on.
     /// <summary>Whether it goes by steps, held at places on the way.</summary>
-    public bool bySteps;
+    public bool bySteps => route == MailRouteDefOf.PhobosRadio_RouteSteps;
     /// <summary>The place that holds it now, with its name for when it is no more; null where its leg begins, and while nothing has held it.</summary>
     public WorldObject? held;
     public string heldName = "";
@@ -114,8 +117,16 @@ public sealed class SatelliteMailItem : IExposable, IMailPiece, ILoadReferenceab
         Scribe_References.Look(ref town, "PhobosMailTown");
         Scribe_References.Look(ref otherHome, "PhobosMailOtherHome");
         Scribe_Deep.Look(ref content, "PhobosMailContent");
-        Scribe_Values.Look(ref byMicrowave, "PhobosMailByMicrowave");
-        Scribe_Values.Look(ref byRadio, "PhobosMailByRadio");
+        Scribe_Defs.Look(ref route, "PhobosMailRoute");
+        if (Scribe.mode == LoadSaveMode.LoadingVars && route == null)
+        {
+            // From before Radio 0.583.0.
+            bool microwave = false, dataRadio = false, steps = false;
+            Scribe_Values.Look(ref microwave, "PhobosMailByMicrowave");
+            Scribe_Values.Look(ref dataRadio, "PhobosMailByRadio");
+            Scribe_Values.Look(ref steps, "PhobosMailBySteps");
+            if (microwave || dataRadio || steps) route = OldKinds.Route(microwave, dataRadio, steps);
+        }
         Scribe_Values.Look(ref townName, "PhobosMailTownName", "?");
         Scribe_References.Look(ref satellite, "PhobosMailSatellite");
         Scribe_Values.Look(ref answerTicks, "PhobosMailAnswerTicks");
@@ -131,7 +142,6 @@ public sealed class SatelliteMailItem : IExposable, IMailPiece, ILoadReferenceab
         Scribe_Collections.Look(ref marks, "PhobosMailMarks", LookMode.Deep);
         marks ??= new List<MailPostmark>();
         Scribe_Values.Look(ref wayThere, "PhobosMailWayThere", "");
-        Scribe_Values.Look(ref bySteps, "PhobosMailBySteps");
         Scribe_References.Look(ref held, "PhobosMailHeldAt");
         Scribe_Values.Look(ref heldName, "PhobosMailHeldName", "");
         Scribe_Values.Look(ref stops, "PhobosMailStops");
@@ -332,7 +342,7 @@ public static class SatelliteMail
     }
 
     /// <summary>What a satellite can carry for a home, by each of its grounds (Radio 0.179.0).</summary>
-    static List<SkyFigures> Skies(WorldObject_PhobosSatellite satellite, Map home) => SatelliteSky.Grounds(satellite, home).ConvertAll(static ground => ground.Sky);
+    internal static List<SkyFigures> Skies(WorldObject_PhobosSatellite satellite, Map home) => SatelliteSky.Grounds(satellite, home).ConvertAll(static ground => ground.Sky);
 
     /// <summary>What it can carry over a town, or for another home of the colony's.</summary>
     internal static List<SkyFigures> Skies(WorldObject_PhobosSatellite satellite, WorldObject? far) =>
@@ -374,7 +384,7 @@ public static class SatelliteMail
     }
 
     /// <summary>The bits such a way moves in a tick: its slowest link's slower way.</summary>
-    static double BitsPerTick(BackboneWay way) => way.Worth * SkyFigures.SecondsPerTick;
+    internal static double BitsPerTick(BackboneWay way) => way.Worth * SkyFigures.SecondsPerTick;
 
     static double BitsPerTick(DataRadioWay way) => way.Slower * SkyFigures.SecondsPerTick;
 
@@ -423,8 +433,18 @@ public static class SatelliteMail
 
     static int? Estimate(SatelliteMailItem draft, Map home, MapParent far)
     {
-        double? finish = Way(home, far) is { } way ? MailRule.FinishDirect(draft, BitsPerTick(way)) : Sooner(OtherFinish(draft, home, far), MailSteps.Finish(draft));
-        return finish is { } at ? Mathf.Max(0, (int)(at - Find.TickManager.TicksAbs)) : null;
+        return Soonest(draft, home, far) is { } at ? Mathf.Max(0, (int)(at - Find.TickManager.TicksAbs)) : null;
+    }
+
+    /// <summary>When a piece not yet on its way would be done, by whatever would carry it: the first route that always takes what it can, else the soonest of the rest.</summary>
+    static double? Soonest(SatelliteMailItem draft, Map home, MapParent far)
+    {
+        foreach (MailRouteDef route in MailRouteDef.InOrder)
+            if (route.always && route.Worker.Finish(draft, home, far) is { } sure) return sure;
+        double? best = null;
+        foreach (MailRouteDef route in MailRouteDef.InOrder)
+            if (!route.always) best = Sooner(best, route.Worker.Finish(draft, home, far));
+        return best;
     }
 
     /// <summary>When a piece's answer would be home were it this big and written now, in ticks from now; null when never, or while it cannot be said yet (Radio 0.222.0).</summary>
@@ -443,15 +463,20 @@ public static class SatelliteMail
         item.chosenTick = -99999;
     }
 
-    static double? RadioFinish(SatelliteMailItem item, Map home, MapParent far) =>
+    internal static double? RadioFinish(SatelliteMailItem item, Map home, MapParent far) =>
         RadioWay(home, far) is { } way ? MailRule.FinishDirect(item, BitsPerTick(way)) : null;
+
+    /// <summary>The same by a satellite, whichever would have it home first.</summary>
+    internal static double? BestFinish(SatelliteMailItem item, Map home, MapParent far) => Best(item, home, far)?.Finish;
 
     /// <summary>When a piece would be done from its leg's start by data radio or a satellite, whichever is sooner: what going by steps has to better (Radio 0.188.0).</summary>
     internal static double? OtherFinish(SatelliteMailItem item, Map home, MapParent far)
     {
         double done = item.Done;
         item.Done = 0;
-        double? finish = Sooner(RadioFinish(item, home, far), Best(item, home, far)?.Finish);
+        double? finish = null;
+        foreach (MailRouteDef route in MailRouteDef.InOrder)
+            if (!route.always && route != MailRouteDefOf.PhobosRadio_RouteSteps) finish = Sooner(finish, route.Worker.Finish(item, home, far));
         item.Done = done;
         return finish;
     }
@@ -665,10 +690,7 @@ public static class SatelliteMail
         MailTowns.Wrote(far);
         if (ours) def.Worker.SentHome(item, home, far.Map);
         else if (far is Settlement town) def.Worker.Sent(item, home, town);
-        string text = (item.byMicrowave ? "PhobosRadioHomes_SentMicrowave".Translate(def.label.Named("KIND"), far.LabelCap.Named("HOME"))
-            : item.byRadio ? "PhobosRadioHomes_SentRadio".Translate(def.label.Named("KIND"), far.LabelCap.Named("HOME"))
-            : item.bySteps ? "PhobosRadioSteps_Sent".Translate(def.label.Named("KIND"), far.LabelCap.Named("TOWN"), MailSteps.Text(item).Named("DOING"))
-            : "PhobosRadioMail_Sent".Translate(def.label.Named("KIND"), far.LabelCap.Named("TOWN"), (item.satellite?.Label ?? "?").Named("CALL"))).Resolve();
+        string text = item.Route.Worker.SentText(item, far);
         RadioLog.Add(LogKind(item), text);
         if (!quiet) Messages.Message(text, new GlobalTargetInfo(far), MessageTypeDefOf.TaskCompletion, historical: false);
         if (Seen.Wants("radio.mail-sent", null, def.defName)) Seen.Note("radio.mail-sent", null, far.LabelCap + " by " + CarrierOf(item), def.defName);
@@ -707,9 +729,30 @@ public static class SatelliteMail
         if (SpacePath.InSpace(home.Tile) && Seen.Wants("radio.mail-from-orbit", null, CarrierOf(item)))
             Seen.Note("radio.mail-from-orbit", null, home.Parent.LabelCap + " to " + far.LabelCap + " by " + CarrierOf(item), CarrierOf(item));
         Version++;
-        item.byMicrowave = Way(home, far) != null;
         // Radio 0.188.0: by steps where that is sooner; one that can set out at once does.
-        if (!item.byMicrowave && !MailSteps.Goes(item, home) && !ByRadio(item, home)) Choose(item, home, far);
+        Taken(item, home);
+    }
+
+    /// <summary>The route that has a piece now: each is asked in order, and the first that takes it has it. One that takes a piece from another begins its leg again.</summary>
+    static MailRouteDef? Taken(SatelliteMailItem item, Map? home)
+    {
+        foreach (MailRouteDef route in MailRouteDef.InOrder)
+        {
+            // A step may have brought it home.
+            if (item.Stage == MailStage.Home) return null;
+            MailRouteDef asked = route;
+            if (!(route.Ours ? route.Worker.Takes(item, home) : OthersCode.Ask(route, () => asked.Worker.Takes(item, home), false))) continue;
+            if (item.Route != route) Give(item, route);
+            return route;
+        }
+        return null;
+    }
+
+    static void Give(SatelliteMailItem item, MailRouteDef route)
+    {
+        (item.route, item.satellite, item.chosenTick) = (route, null, -99999);
+        if (item.Stage != MailStage.Answering) item.Done = 0;
+        Version++;
     }
 
     /// <summary>
@@ -781,7 +824,7 @@ public static class SatelliteMail
         var item = new SatelliteMailItem
         {
             id = nextId++, def = RoadDefOf.PhobosRadio_OwnPost, home = home.Parent, townName = letter.from, kilobytes = letter.kilobytes, grade = letter.grade, letter = letter, marks = letter.marks.ToList(),
-            sentAt = Find.TickManager.TicksAbs, At = Find.TickManager.TicksAbs, Stage = MailStage.UpFromTown, bySteps = true, held = place, heldName = place.LabelCap,
+            sentAt = Find.TickManager.TicksAbs, At = Find.TickManager.TicksAbs, Stage = MailStage.UpFromTown, route = MailRouteDefOf.PhobosRadio_RouteSteps, held = place, heldName = place.LabelCap,
         };
         items.Insert(MailboxRule.PlaceOf(items.ConvertAll(static other => other.grade), item.grade), item);
         Version++;
@@ -796,7 +839,7 @@ public static class SatelliteMail
         OwnPost.Deliver(letter, home);
     }
 
-    static string CarrierOf(SatelliteMailItem item) => item.byMicrowave ? "microwave" : item.byRadio ? "data radio" : item.bySteps ? "steps" : item.satellite?.Label ?? "none";
+    static string CarrierOf(SatelliteMailItem item) => item.Route.Worker.Carrier(item);
 
     internal static RadioLogKind LogKind(SatelliteMailItem item) => item.def is { betweenHomes: true } ? RadioLogKind.Talk : RadioLogKind.Diplomacy;
 
@@ -883,40 +926,37 @@ public static class SatelliteMail
         foreach (SatelliteMailItem item in items)
         {
             Map? home = item.HomeMap;
-            // One whose last step has brought it home has nothing more to do here but be opened, below.
-            if (MailSteps.Goes(item, home) || item.Stage == MailStage.Home) continue;
+            if (Taken(item, home) is not { } route) continue;
+            // A route that moves a piece as it takes it has told of that itself; the others begin from here.
             MailStage before = item.Stage;
-            if (item.otherHome != null && home != null && ByMicrowave(item, home) is { } way)
-            {
-                MailRule.AdvanceDirect(item, now, BitsPerTick(way));
-                if (before != MailStage.Answering || item.Stage != before) Backbone.Carry(way, Find.TickManager.TicksGame + LookTicks * 2);
-                Came(item, before);
-                continue;
-            }
-            if (home != null && ByRadio(item, home))
-            {
-                MailRule.AdvanceDirect(item, now, RadioBitsPerTick(item, home));
-                Came(item, before);
-                continue;
-            }
-            if (home != null && item.Far != null && OnGround(item)
-                && (item.satellite == null || Find.TickManager.TicksGame - item.chosenTick >= ChooseAgainTicks)) Choose(item, home, item.Far);
-            // With no satellite, or a silent one, only the town's writing goes on.
-            WorldObject_PhobosSatellite? satellite = item.satellite is { Silent: false } working ? working : null;
-            MailLink up = NoLink, town = NoLink;
-            if (satellite != null)
-            {
-                if (home != null) up = HomeLinkOf(satellite, home);
-                if (item.FarMap is { } other) town = HomeLinkOf(satellite, other);
-                else if (item.town is { Destroyed: false } there) town = LinkOf(satellite, there.Tile, SatelliteSky.Over(satellite, there));
-            }
-            MailRule.Advance(item, now, satellite?.LaunchedTick ?? 0, up, town, bits => satellite != null && Held(satellite, item) + bits <= satellite.Payload.MemoryBits);
-            if (satellite != null && item.town is { Destroyed: false } lit && town.BusyUntil > 0) SatelliteSky.Carry(satellite, lit.Tile, Find.TickManager.TicksGame + LookTicks * 2);
-            (up as HomeMailLink)?.NoteIfUsed();
-            (town as HomeMailLink)?.NoteIfUsed();
-            Came(item, before);
+            if (route.Ours) route.Worker.Look(item, home, now, before);
+            else OthersCode.Run(route, () => route.Worker.Look(item, home, now, before));
         }
         LetGoOfFinished();
+    }
+
+    /// <summary>Looks for a better satellite for a piece still on the ground, now and then; one with none looks every time.</summary>
+    internal static void ChooseAgain(SatelliteMailItem item, Map? home)
+    {
+        if (home != null && item.Far != null && OnGround(item)
+            && (item.satellite == null || Find.TickManager.TicksGame - item.chosenTick >= ChooseAgainTicks)) Choose(item, home, item.Far);
+    }
+
+    /// <summary>Moves a piece on by the satellite it has. With none, or a silent one, only the town's writing goes on.</summary>
+    internal static void MoveBySatellite(SatelliteMailItem item, Map? home, double now)
+    {
+        WorldObject_PhobosSatellite? satellite = item.satellite is { Silent: false } working ? working : null;
+        MailLink up = NoLink, town = NoLink;
+        if (satellite != null)
+        {
+            if (home != null) up = HomeLinkOf(satellite, home);
+            if (item.FarMap is { } other) town = HomeLinkOf(satellite, other);
+            else if (item.town is { Destroyed: false } there) town = LinkOf(satellite, there.Tile, SatelliteSky.Over(satellite, there));
+        }
+        MailRule.Advance(item, now, satellite?.LaunchedTick ?? 0, up, town, bits => satellite != null && Held(satellite, item) + bits <= satellite.Payload.MemoryBits);
+        if (satellite != null && item.town is { Destroyed: false } lit && town.BusyUntil > 0) SatelliteSky.Carry(satellite, lit.Tile, Find.TickManager.TicksGame + LookTicks * 2);
+        (up as HomeMailLink)?.NoteIfUsed();
+        (town as HomeMailLink)?.NoteIfUsed();
     }
 
     /// <summary>A piece has changed how it goes or where it is: whoever shows it reads it again.</summary>
@@ -955,13 +995,12 @@ public static class SatelliteMail
     /// The microwave way a piece between two homes crosses now, or null when it goes by satellite. A way found takes over whatever has not left the ground
     /// whole; a way lost hands what has not crossed whole to a satellite, from its start.
     /// </summary>
-    static BackboneWay? ByMicrowave(SatelliteMailItem item, Map home)
+    internal static BackboneWay? ByMicrowave(SatelliteMailItem item, Map home)
     {
         if (item.Stage is MailStage.DownToTown or MailStage.DownToHome) return null;
         BackboneWay? way = Way(home, item.otherHome);
         if (item.byMicrowave == (way != null)) return way;
-        item.byMicrowave = way != null;
-        item.byRadio = item.bySteps = false;
+        item.route = way != null ? MailRouteDefOf.PhobosRadio_RouteMicrowave : null;
         item.satellite = null;
         item.chosenTick = -99999;
         if (item.Stage != MailStage.Answering) item.Done = 0;
@@ -973,7 +1012,7 @@ public static class SatelliteMail
     /// the radio where it would be across sooner than by satellite, or where no satellite serves both places. What is across stays across while the radio is
     /// out of touch; a satellite that would be sooner even then takes the piece from its start.
     /// </summary>
-    static bool ByRadio(SatelliteMailItem item, Map home)
+    internal static bool ByRadio(SatelliteMailItem item, Map home)
     {
         if (item.Far is not { } far || !MailRule.GoesUp(item.Stage)) return item.byRadio;
         // One with nothing to carry it looks every time, as it does for a satellite.
@@ -989,7 +1028,7 @@ public static class SatelliteMail
         if (!by && !item.byRadio) return false;
         item.chosenTick = Find.TickManager.TicksGame;
         if (by == item.byRadio) return by;
-        item.byRadio = by;
+        item.route = by ? MailRouteDefOf.PhobosRadio_RouteDataRadio : null;
         item.Done = 0;
         item.satellite = by ? null : best?.Satellite;
         return by;
@@ -1006,7 +1045,7 @@ public static class SatelliteMail
     }
 
     /// <summary>The bits a piece crossing by radio moves in a tick of this look: its way's, in the share the calls at both ends leave; and what it takes is noted.</summary>
-    static double RadioBitsPerTick(SatelliteMailItem item, Map home)
+    internal static double RadioBitsPerTick(SatelliteMailItem item, Map home)
     {
         if (!MailRule.GoesUp(item.Stage) || item.Far is not { } far || RadioWay(home, far) is not { } way || !crossing.Add(Pair(home, far))) return 0;
         (double share, DataRoom first, DataRoom last) = DataWays.RoomOf(way);
@@ -1040,7 +1079,7 @@ public static class SatelliteMail
         if (Seen.Wants("radio.home-data", null, def.defName))
             Seen.Note("radio.home-data", null, item.townName + " by " + CarrierOf(item), def.defName,
                 new[] { new KeyValuePair<string, double>("hours", (Find.TickManager.TicksAbs - item.sentAt) / (double)GenDate.TicksPerHour) });
-        string how = item.byMicrowave ? "microwave" : item.byRadio ? "radio" : item.bySteps ? "steps" : "satellite";
+        string how = item.Route.note;
         if (Seen.Wants("radio.home-data-way", null, how)) Seen.Note("radio.home-data-way", null, def.label + " to " + item.townName, how);
     }
 
@@ -1214,11 +1253,15 @@ public static class SatelliteMail
     public static (MailWait Wait, int Ticks) WaitOf(SatelliteMailItem item)
     {
         if (item.Stage == MailStage.Answering) return (MailWait.Writing, 0);
-        if (item.bySteps && MailRule.GoesUp(item.Stage)) return (MailWait.Steps, 0);
+        MailRouteDef route = item.Route;
+        Map? home = item.HomeMap;
+        if (route.needsStation && (home == null || (MailRule.AtHome(item.Stage) ? home : item.FarMap) is { } ground && !HasStation(ground))) return (MailWait.NoStation, 0);
+        return route.Worker.WaitOf(item, home);
+    }
+
+    internal static (MailWait Wait, int Ticks) SatelliteWaitOf(SatelliteMailItem item, Map home)
+    {
         bool atHome = MailRule.AtHome(item.Stage);
-        if (item.HomeMap is not { } home || (atHome ? home : item.FarMap) is { } ground && !HasStation(ground)) return (MailWait.NoStation, 0);
-        if (item.byMicrowave) return (MailWait.Microwave, 0);
-        if (item.byRadio) return (RadioWaitOf(item, home), 0);
         if (item.satellite is not { } satellite) return (MailWait.NoSatellite, 0);
         if (satellite.Silent) return (MailWait.Silent, 0);
         bool down = !MailRule.GoesUp(item.Stage);
@@ -1247,7 +1290,7 @@ public static class SatelliteMail
         return (MailWait.Moving, 0);
     }
 
-    static MailWait RadioWaitOf(SatelliteMailItem item, Map home)
+    internal static MailWait RadioWaitOf(SatelliteMailItem item, Map home)
     {
         if (item.Far is not { } far || RadioWay(home, far) is not { } way) return MailWait.NoRadio;
         foreach (SatelliteMailItem before in items)
@@ -1271,6 +1314,7 @@ public static class SatelliteMail
     /// <summary>The same in words, one line.</summary>
     public static string WaitText(SatelliteMailItem item)
     {
+        if (item.Stage != MailStage.Answering && item.Route.Worker.WaitText(item) is { } own) return own;
         (MailWait wait, int ticks) = WaitOf(item);
         SkyGround? far = wait is MailWait.Moving or MailWait.Pass ? FarGround(item) : null;
         NamedArgument call = (item.satellite?.Label ?? "?").Named("CALL"), place = (far?.Label ?? PlaceOf(item)).Named("PLACE");
@@ -1317,11 +1361,7 @@ public static class SatelliteMail
     public static int? LeftTicks(SatelliteMailItem item)
     {
         if (item.HomeMap is not { } home || item.Far is not { } far) return null;
-        double? finish = item.byMicrowave ? Way(home, far) is { } way ? MailRule.FinishDirect(item, BitsPerTick(way)) : null
-            : item.byRadio ? RadioFinish(item, home, far)
-            : item.bySteps && MailRule.GoesUp(item.Stage) ? MailSteps.Finish(item)
-            : item.satellite is { } satellite ? MailRule.Finish(item, satellite.LaunchedTick, Skies(satellite, home), Skies(satellite, far)) : null;
-        return finish is { } at ? Mathf.Max(0, (int)(at - Find.TickManager.TicksAbs)) : null;
+        return item.Route.Worker.Left(item, home, far) is { } at ? Mathf.Max(0, (int)(at - Find.TickManager.TicksAbs)) : null;
     }
 
     /// <summary>How far through its leg a piece is, from 0 to 1.</summary>
@@ -1434,5 +1474,6 @@ public class GameComponent_PhobosSatelliteMail : GameComponent
     {
         DeskWork.TeachReadingPolicies();
         JointPapers.TeachStorage();
+        OldKinds.Loaded();
     }
 }

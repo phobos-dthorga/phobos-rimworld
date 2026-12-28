@@ -9,6 +9,9 @@
     [colonist], [researcher], [measure] and [against], and as questions a line may ask in brackets before its arrow: stage (0 the findings, 1 the method, 2 the
     results), shape (Climbs, Levels, Peaks, Falls or Dips: what its figure does), hasThing and hasField. A line that uses [field], [measure] or [against] must ask
     hasField==true, and one that uses [thing] must ask hasThing==true. Every title names the project. Add lines freely.
+
+    Which papers there are, and when each is written, is JointKinds.xml since Radio 0.583.0. These words serve the first three; a kind of another mod's brings a pack of its own in its
+    <words>, with r_title and r_summary, and may ask kind== with a defName where one pack serves several.
   -->
 
   <!-- No quality of its own: it is as good as the work it is about. -->

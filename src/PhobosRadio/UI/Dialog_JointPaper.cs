@@ -62,7 +62,7 @@ public class Dialog_JointPaper : KitPanel
         float high = 22f + titleHigh + 8f + authorsHigh + 14f + wordsHigh + 14f + (figure ? FigureHeight + 12f : 0f) + 78f;
         Widgets.BeginScrollView(inside, ref scroll, new Rect(0f, 0f, width, high));
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, soft))
-            Widgets.Label(new Rect(0f, y, width, 20f), "PhobosRadioPapers_Head".Translate(JointPapers.StageText(paper.Stage).Named("STAGE"), (paper.Field?.label ?? "PhobosRadioPapers_General".Translate().Resolve()).Named("FIELD"),
+            Widgets.Label(new Rect(0f, y, width, 20f), "PhobosRadioPapers_Head".Translate(paper.KindLabel.Named("STAGE"), (paper.Field?.label ?? "PhobosRadioPapers_General".Translate().Resolve()).Named("FIELD"),
                 GenDate.DateShortStringAt(paper.At, Vector2.zero).Named("DATE")));
         y += 22f;
         using (new TextBlock(GameFont.Medium, TextAnchor.UpperLeft, ink)) Widgets.Label(new Rect(0f, y, width, titleHigh), paper.Title);

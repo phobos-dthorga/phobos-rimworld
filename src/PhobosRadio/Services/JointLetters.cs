@@ -89,12 +89,12 @@ public static class JointLetters
     }
 
     /// <summary>They write first (Radio 0.171.0), with what they ask for.</summary>
-    internal static string WriteFirst(JointPartner partner, JointWay way, Map home) =>
+    internal static string WriteFirst(JointPartner partner, JointWayDef way, Map home) =>
         Write(partner, new JointRound { way = way, colonist = partner.lastColonist }, false, false, 0f, null, home, false, JointJourneys.NoRadio(partner.town), SeedOf(partner, Find.TickManager.TicksAbs), First);
 
     /// <summary>They have heard nothing for so many ticks (Radio 0.171.0): they ask whether anybody is there, or close the file.</summary>
     internal static string WriteQuiet(JointPartner partner, bool closed, int silent) => partner.HomeMap is not { } home ? ""
-        : Write(partner, new JointRound { way = JointWay.Road, colonist = partner.lastColonist, project = partner.project }, false, false, silent / (float)GenDate.TicksPerDay, null, home, false,
+        : Write(partner, new JointRound { way = JointKindDefOf.PhobosRadio_RoundByRoad, colonist = partner.lastColonist, project = partner.project }, false, false, silent / (float)GenDate.TicksPerDay, null, home, false,
             JointJourneys.NoRadio(partner.town), SeedOf(partner, Find.TickManager.TicksAbs), closed ? Shut : Quiet);
 
     static string Write(JointPartner partner, JointRound round, bool done, bool paper, float days, WorldObject_PhobosSatellite? satellite, Map home, bool again, bool elder, int seed, string kind = Answer)
@@ -146,9 +146,9 @@ public static class JointLetters
             float warmth = partner.town is { } town ? GenTemperature.GetTemperatureFromSeasonAtTile(Find.TickManager.TicksAbs, town.Tile) : 15f;
             void Says(string name, bool is_) => request.Constants[name] = is_ ? "true" : "false";
             request.Constants["trust"] = (partner.Trust < 0.34f ? 0 : partner.Trust < 1f ? 1 : 2).ToString();
-            request.Constants["way"] = round.way switch { JointWay.Voice => "voice", JointWay.Road => "road", _ => "mail" };
+            request.Constants["way"] = round.Way.said;
             // Radio 0.175.0: whether a satellite carried it, or would carry what they write first. By data radio, nobody speaks of one.
-            Says("sky", round.way == JointWay.Mail && (satellite != null
+            Says("sky", round.Way == JointKindDefOf.PhobosRadio_RoundByMail && (satellite != null
                 || kind == First && partner.town is { } writer && SatelliteMail.RadioWay(home, writer) == null));
             Says("elder", elder);
             Says("hasVisitor", round.visitor.Length > 0);
@@ -202,19 +202,19 @@ public static class JointLetters
             foreach (float sent in new[] { 0f, 1.5f, 3f })
             {
                 var partner = new JointPartner { town = town, faction = town.Faction, townName = town.Label, researcher = JointResearchers.Of(town).Name, manner = manner, sent = sent, home = home.Parent };
-                foreach (JointWay way in manner.elder ? new[] { JointWay.Voice, JointWay.Road } : new[] { JointWay.Mail, JointWay.Voice, JointWay.Road })
+                foreach (JointWayDef way in JointWayDef.InOrder.Where(each => !manner.elder || each != JointKindDefOf.PhobosRadio_RoundByMail))
                 {
-                    bool done = way == JointWay.Road;
+                    bool done = way == JointKindDefOf.PhobosRadio_RoundByRoad;
                     // Something else asked for, and thanked for, in each.
                     JointAsk brought = JointAsks.New(partner, home, 60f, 1000f);
                     brought.helper = colonist;
                     partner.ask = JointAsks.New(partner, home, 60f, 1000f);
-                    var round = new JointRound { way = way, project = projects.RandomElement(), colonist = colonist, visitor = way == JointWay.Mail ? "" : colonist, worth = 100f, brought = brought };
-                    text.AppendLine("--- " + manner.LabelCap + ", " + JointResearch.TrustText(partner.Trust) + ", by " + way + "; thanks for: " + brought.def?.label + "; asks for: " + partner.ask.def?.label)
+                    var round = new JointRound { way = way, project = projects.RandomElement(), colonist = colonist, visitor = way == JointKindDefOf.PhobosRadio_RoundByMail ? "" : colonist, worth = 100f, brought = brought };
+                    text.AppendLine("--- " + manner.LabelCap + ", " + JointResearch.TrustText(partner.Trust) + ", by " + way.said + "; thanks for: " + brought.def?.label + "; asks for: " + partner.ask.def?.label)
                         .AppendLine(Write(partner, round, done, done, done ? 5f : 1f, null, home, false, manner.elder, Rand.Int)).AppendLine();
                 }
                 // What they write of their own accord (Radio 0.171.0).
-                var own = new JointRound { way = JointWay.Road, colonist = colonist };
+                var own = new JointRound { way = JointKindDefOf.PhobosRadio_RoundByRoad, colonist = colonist };
                 partner.ask = JointAsks.New(partner, home, 60f, 1000f, first: true);
                 text.AppendLine("--- " + manner.LabelCap + ", writing first; asks for: " + partner.ask.def?.label).AppendLine(Write(partner, own, false, false, 0f, null, home, false, manner.elder, Rand.Int, First)).AppendLine();
                 own.brought = partner.ask;

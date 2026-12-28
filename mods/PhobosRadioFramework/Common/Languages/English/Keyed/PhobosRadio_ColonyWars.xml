@@ -61,6 +61,8 @@
   <PhobosRadioColonyWar_OnUsText>{FACTION} has declared war on your colony, over {CAUSE}. The war's score moves only by what is done in it; at +{PEACE} they will offer peace. Ask for peace from Your colony's wars on the Ledger.</PhobosRadioColonyWar_OnUsText>
   <PhobosRadioColonyWar_WarnLabel>{FACTION} warns your colony</PhobosRadioColonyWar_WarnLabel>
   <PhobosRadioColonyWar_WarnText>{FACTION} has come on the radio with a warning, over {CAUSE}. The tension between you has reached {TENSION}, past the line of {LINE}, and they are the stronger along your border. If nothing changes by the next quadrum, they will declare war.</PhobosRadioColonyWar_WarnText>
+  <PhobosRadioColonyWar_HoldsBackLabel>{FACTION} holds back from war</PhobosRadioColonyWar_HoldsBackLabel>
+  <PhobosRadioColonyWar_HoldsBackText>{FACTION} warned your colony of war, and has not declared it. They know of {BOAT}, and they cannot find her. If she comes home, or they find her, nothing holds them back any longer.</PhobosRadioColonyWar_HoldsBackText>
 
   <!-- Peace -->
   <PhobosRadioColonyWar_RefusedLabel>{FACTION} fights on</PhobosRadioColonyWar_RefusedLabel>

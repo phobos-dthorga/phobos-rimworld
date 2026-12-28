@@ -169,6 +169,7 @@ the same way; each mod's README lists its own.
 | [Bombs from the ramp](bombs-from-the-ramp.md) | D'thorga Vehicles | The C-27J's bombs and fuel drums |
 | [Submarines](submarines.md) | D'thorga Vehicles and D'thorga Framework | Running a submarine: dive, hide, listen, ping, do research at sea |
 | [The strategic submarine](strategic-submarine.md) | D'thorga Submarines | Building the great missile boat in a dry dock, her sea trials, her tubes, and how she is found and lost |
+| [The world and your missile boat](missile-boat-and-the-world.md) | D'thorga Submarines | Who knows of her, and how she keeps neighbours from war while they can't find her |
 | [Medical](medical.md) | D'thorga Medical | Keeping burned, gassed or badly hurt colonists alive, triage and hospital equipment |
 | [Burns, smoke and gas](medical-fire-and-gas.md) | D'thorga Medical | Burn shock, carbon monoxide, starved fires, tox gas, acid, toxic control |
 | [Doctors who dose](medical-doses.md) | D'thorga Medical | Painkillers, cures, preventives, vaccines and long-term care |

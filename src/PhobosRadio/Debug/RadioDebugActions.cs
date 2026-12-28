@@ -476,7 +476,7 @@ public static class RadioDebugActions
     [DebugAction(Category, "Joint research: log every project's field", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void LogJointFields() => Log.Message("[PhobosRadio]\n" + JointFields.Everything());
 
-    /// <summary>Radio 0.161.0: nine papers, on three projects, beside the cell clicked, and their words in the log.</summary>
+    /// <summary>Radio 0.161.0: a paper of every kind, on three projects, beside the cell clicked, and their words in the log.</summary>
     [DebugAction(Category, "Joint research: make sample papers", actionType = DebugActionType.ToolMap, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void MakeJointPapers() => Log.Message("[PhobosRadio]\n" + JointPapers.Samples(Find.CurrentMap, Verse.UI.MouseCell()));
 

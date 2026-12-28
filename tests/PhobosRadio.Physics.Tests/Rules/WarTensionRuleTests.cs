@@ -186,6 +186,8 @@ public class WarTensionRuleTests
     [InlineData(TensionCause.Hunger)]
     [InlineData(TensionCause.Faith)]
     [InlineData(TensionCause.Goodwill)]
+    [InlineData(TensionCause.Pact)]
+    [InlineData(TensionCause.Arms)]
     public void ACausesWordNamesItBack(TensionCause cause) => Assert.Equal(cause, WarTensionRule.CauseOf(WarTensionRule.CauseWord(cause)));
 
     [Fact]
@@ -193,6 +195,35 @@ public class WarTensionRuleTests
     {
         Assert.Null(WarTensionRule.CauseOf("carried"));
         Assert.Null(WarTensionRule.CauseOf("truce"));
+    }
+
+    // ---- Held back by a deterrent (WM9, WM13) ----
+
+    [Fact]
+    public void ADeterredSideBeginsNoWarUnlessItIsTwiceAsStrong()
+    {
+        Assert.Equal(2, WarTensionRule.Starter(100, 199, false, false, false, F));
+        Assert.Equal(0, WarTensionRule.Starter(100, 199, false, false, false, F, deterredB: true));
+        Assert.Equal(2, WarTensionRule.Starter(100, 200, false, false, false, F, deterredB: true));
+        Assert.Equal(0, WarTensionRule.Starter(199, 100, false, false, false, F, deterredA: true));
+        // Only the side that would begin is asked: the weaker one deterred changes nothing.
+        Assert.Equal(2, WarTensionRule.Starter(100, 150, false, false, false, F, deterredA: true));
+        // Something against nothing is hope still.
+        Assert.True(WarTensionRule.Hope(1, 0, truce: false, losing: false, F, deterred: true));
+    }
+
+    [Fact]
+    public void TheArmsPartIsWorthATenthAtMostAndCanBeTheCause()
+    {
+        TensionParts parts = WarTensionRule.Parts(0, 0, 0, 0, false, false, 0, F, armsWorry: 1.0);
+        Assert.Equal(0.1, parts.Arms, 6);
+        Assert.Equal(0.1, parts.Total, 6);
+        Assert.Equal(TensionCause.Arms, parts.Cause);
+        Assert.Equal(0.05, WarTensionRule.Parts(0, 0, 0, 0, false, false, 0, F, armsWorry: 0.5).Arms, 6);
+        Assert.Equal(0.1, WarTensionRule.Parts(0, 0, 0, 0, false, false, 0, F, armsWorry: 5.0).Arms, 6);
+        // Any larger part is the cause in its place, and none is the default.
+        Assert.Equal(TensionCause.Border, WarTensionRule.Parts(F.borderFull, 0, 0, 0, false, false, 0, F, armsWorry: 1.0).Cause);
+        Assert.Equal(0.0, WarTensionRule.Parts(F.borderFull, 0, 0, 0, false, false, 0, F).Arms);
     }
 
     // ---- Fought by fronts (WA4) ----

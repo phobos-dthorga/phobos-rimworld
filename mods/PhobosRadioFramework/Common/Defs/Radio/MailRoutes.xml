@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    What carries the colony's mail (Radio 0.583.0; docs/development/research-letters-and-payback.md, slice rw-s2). Every piece asks these in their order, when it is handed over and at each look:
+    the first that takes it has it. A satellite is last, as it takes whatever nothing else will, even while there is none. The word on a postmark is the way's (Mail.xml).
+  -->
+  <Phobos.Radio.MailRouteDef>
+    <defName>PhobosRadio_RouteSteps</defName>
+    <label>by steps</label>
+    <workerClass>Phobos.Radio.Services.MailRouteSteps</workerClass>
+    <order>0</order>
+    <!-- Each step has a way of its own; this is what it is taken for before the first is chosen. -->
+    <way>PhobosRadio_ByHF</way>
+    <needsStation>false</needsStation>
+    <note>steps</note>
+  </Phobos.Radio.MailRouteDef>
+
+  <Phobos.Radio.MailRouteDef>
+    <defName>PhobosRadio_RouteMicrowave</defName>
+    <label>by microwave</label>
+    <workerClass>Phobos.Radio.Services.MailRouteMicrowave</workerClass>
+    <order>10</order>
+    <way>PhobosRadio_ByMicrowave</way>
+    <direct>true</direct>
+    <always>true</always>
+    <note>microwave</note>
+  </Phobos.Radio.MailRouteDef>
+
+  <Phobos.Radio.MailRouteDef>
+    <defName>PhobosRadio_RouteDataRadio</defName>
+    <label>by data radio</label>
+    <workerClass>Phobos.Radio.Services.MailRouteDataRadio</workerClass>
+    <order>20</order>
+    <way>PhobosRadio_ByDataRadio</way>
+    <direct>true</direct>
+    <note>radio</note>
+  </Phobos.Radio.MailRouteDef>
+
+  <Phobos.Radio.MailRouteDef>
+    <defName>PhobosRadio_RouteSatellite</defName>
+    <label>by satellite</label>
+    <workerClass>Phobos.Radio.Services.MailRouteSatellite</workerClass>
+    <order>1000</order>
+    <way>PhobosRadio_BySatellite</way>
+    <note>satellite</note>
+  </Phobos.Radio.MailRouteDef>
+</Defs>

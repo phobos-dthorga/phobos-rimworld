@@ -4,6 +4,20 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.38.0] - 2026-12-29 - Draft
+
+What the world makes of her, the second part (docs/development/strategic-submarine-world.md): slice sub-wm-s2, rows WM8 to WM14, on the owner's go of 16 Dec 2026 and their cards of 18 Dec 2026. Needs
+D'thorga Signals and Society 0.584.0, whose war tension asks her. The figures and texts are agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **At sea and not found, she keeps neighbours from starting a war with you.** Whoever knows of her and can't find her needs twice your strength along your border first, where a quarter more would do. The same goes for your client states. In her berth she keeps nobody back, and she never stops a raid.
+- **She makes neighbours uneasy.** Whoever knows of her, and is neither your ally nor your client state, has a little more war tension with you.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved. Update D'thorga Signals and Society to 0.584.0 at the same time.
+
 ## [0.37.0] - 2026-12-29 - Draft
 
 What the world makes of her, the first part (docs/development/strategic-submarine-world.md): slice sub-wm-s1, row WM5, on the owner's go of 16 Dec 2026. Needs D'thorga Framework 0.970.0; satellites need

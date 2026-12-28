@@ -1110,6 +1110,16 @@
       "rows": [
         "SB53",
         "WM8-WM14"
+      ],
+      "built": [
+        {
+          "mod": "D'thorga Signals and Society",
+          "version": "0.584.0"
+        },
+        {
+          "mod": "D'thorga Submarines",
+          "version": "0.38.0"
+        }
       ]
     },
     {

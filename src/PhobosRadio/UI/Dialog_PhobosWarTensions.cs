@@ -10,23 +10,22 @@ namespace Phobos.Radio.UI;
 
 /// <summary>
 /// Tensions between neighbours (Radio 0.456.0; client-states-wars-diplomacy.md, WA1): every pair of factions whose towns meet, the tensest first,
-/// with the five parts of their tension, each explained in its column's tooltip and the facts behind them in the row's, and whether a war stands to
+/// with the parts of their tension, each explained in its column's tooltip and the facts behind them in the row's, and whether a war stands to
 /// begin between them and why not (Radio 0.458.0, WA3). Presentation only: the figures are <see cref="WarTensions.Now"/>, read once when the window
-/// opens, and each pair's standing is <see cref="WarTensions.StandingOf"/>.
+/// opens, and each pair's standing is <see cref="WarTensions.StandingOf"/>. Since Radio 0.584.0 the standings are read again twice a second while it is
+/// open, with a live line under a pair of the colony's whose other side knows of a deterrent of ours (WM12, the owner's card wm-deter-shown).
 /// </summary>
 public class Dialog_PhobosWarTensions : KitDialog
 {
-    const float Row = 26f, Head = 28f, NameWidth = 300f, StandingWidth = 80f;
+    const float ReadEverySeconds = 0.5f;
 
-    readonly KitScroll scroll = new();
     readonly IReadOnlyList<WarTension> pairs;
-    readonly string intro;
-    readonly (string Label, string Tip)[] columns;
-    readonly List<string> rowTips = new();
-    readonly List<(string Word, string Tip, WarStanding Standing)> standings = new();
-    readonly string standingHead, standingTip;
+    readonly string intro, line;
+    readonly WarTensionTable table;
+    readonly List<WarTensionRow> rows = new();
+    float readAgain;
 
-    protected override Vector2 WantedSize => new(900f, 620f);
+    protected override Vector2 WantedSize => new(960f, 620f);
 
     protected override string? Title => "PhobosRadioWar_TensionsTitle".Translate();
 
@@ -35,14 +34,13 @@ public class Dialog_PhobosWarTensions : KitDialog
         pairs = WarTensions.Now;
         WarFigures f = WarTensions.F;
         int tiles = Mathf.RoundToInt(WorldWarKeeper.F.frontTiles);
-        string half = f.pastHalf.ToString("0.##"), line = WarTensions.Line.ToString("0.##");
+        string half = f.pastHalf.ToString("0.##");
+        line = WarTensions.Line.ToString("0.##");
         bool byLand = WarTensions.ByLand;
         intro = (pairs.Count == 0 ? (byLand ? "PhobosRadioWar_TensionsNoneLand".Translate() : "PhobosRadioWar_TensionsNone".Translate())
             : byLand ? "PhobosRadioWar_TensionsIntroLand".Translate(pairs.Count.Named("COUNT"), f.frontWildSteps.Named("STEPS"), half.Named("HALF"), line.Named("LINE"))
             : "PhobosRadioWar_TensionsIntro".Translate(pairs.Count.Named("COUNT"), tiles.Named("TILES"), half.Named("HALF"), line.Named("LINE"))).Resolve();
-        standingHead = "PhobosRadioWar_TensionsStanding".Translate();
-        standingTip = "PhobosRadioWar_TensionsStandingTip".Translate();
-        columns = new[]
+        table = new WarTensionTable("PhobosRadioWar_TensionsPair".Translate(), new[]
         {
             ("PhobosRadioWar_TensionsTotal".Translate().Resolve(), "PhobosRadioWar_TensionsTotalTip".Translate(half.Named("HALF")).Resolve()),
             ("PhobosRadioWar_TensionsBorder".Translate().Resolve(), (byLand
@@ -53,14 +51,11 @@ public class Dialog_PhobosWarTensions : KitDialog
                 f.lossFull.ToString("0.#").Named("FULL"), Most(f.lossWeight).Named("MOST")).Resolve()),
             ("PhobosRadioWar_TensionsFaith".Translate().Resolve(), "PhobosRadioWar_TensionsFaithTip".Translate(Most(f.faithWeight).Named("MOST")).Resolve()),
             ("PhobosRadioWar_TensionsGoodwill".Translate().Resolve(), "PhobosRadioWar_TensionsGoodwillTip".Translate(Most(f.goodwillWeight).Named("MOST")).Resolve()),
-        };
-        foreach (WarTension pair in pairs)
-        {
-            rowTips.Add(RowTip(pair));
-            WarStanding standing = WarTensions.StandingOf(pair);
-            (string word, string tip) = Standing(standing, pair, line);
-            standings.Add((word, tip, standing));
-        }
+            ("PhobosRadioWar_TensionsPact".Translate().Resolve(), "PhobosRadioWar_TensionsPactTip".Translate(Most(f.pactWeight).Named("MOST")).Resolve()),
+            ("PhobosRadioWar_TensionsArms".Translate().Resolve(), "PhobosRadioWar_TensionsArmsTip".Translate(Most(f.armsWeight).Named("MOST")).Resolve()),
+        }, ("PhobosRadioWar_TensionsStanding".Translate(), "PhobosRadioWar_TensionsStandingTip".Translate()));
+        foreach (WarTension pair in pairs) rows.Add(RowOf(pair, f));
+        Read();
         // The case is the line the player chose (WA13), for row 2470.
         if (Seen.Wants("radio.war-tension-window", null, WarTensions.Warlike.ToString()))
             Seen.Note("radio.war-tension-window", null, pairs.Count + " pairs, line " + line, WarTensions.Warlike.ToString(),
@@ -68,6 +63,51 @@ public class Dialog_PhobosWarTensions : KitDialog
     }
 
     static string Most(float weight) => weight.ToString("0.##");
+
+    static WarTensionRow RowOf(WarTension pair, WarFigures f)
+    {
+        var row = new WarTensionRow { Names = pair.a.Name + " / " + pair.b.Name, Tip = RowTip(pair) };
+        TensionParts parts = pair.parts;
+        row.Cells.Add((Figure(pair.Tension), WarTensionRule.PastHalf(pair.Tension, f) ? KitColours.Bad : pair.Tension >= f.pastHalf * 0.8f ? KitColours.Caution : Color.white));
+        foreach (double part in new[] { parts.Border, parts.Hunger, parts.Losses, parts.Faith, parts.Goodwill, parts.Pact, parts.Arms })
+            row.Cells.Add((Figure(part), part <= 0 ? KitColours.Quiet : Color.white));
+        return row;
+    }
+
+    static string Figure(double part) => part.ToString("0.00");
+
+    /// <summary>What can change while the window is open: each pair's standing, and the line under a pair of the colony's.</summary>
+    void Read()
+    {
+        readAgain = Time.realtimeSinceStartup + ReadEverySeconds;
+        for (int i = 0; i < pairs.Count; i++)
+        {
+            WarStanding standing = WarTensions.StandingOf(pairs[i]);
+            (string word, string tip) = Standing(standing, pairs[i], line);
+            rows[i].Standing = (word, tip, ColourOf(standing));
+            rows[i].Line = Deterrence(pairs[i]);
+        }
+    }
+
+    /// <summary>
+    /// The live line (WM12): whether the colony's deterrent holds this neighbour back, while the colony can tell that they know of it. The owner's exception to the
+    /// rule that the player never learns what the crew could not: it says when she has been found.
+    /// </summary>
+    static (string Words, string Tip, Color Colour)? Deterrence(WarTension pair)
+    {
+        if (!pair.Colony) return null;
+        DeterrentReading reading = Deterrents.Of(pair.Other, pair.a.IsPlayer ? pair.a : pair.b);
+        if (!reading.Told || reading.What is not { } what || reading.State == DeterrentState.None) return null;
+        NamedArgument boat = what.LabelShort.Named("BOAT"), times = WarTensions.F.deterredHopeMargin.ToString("0.##").Named("TIMES"), faction = pair.Other.Name.Named("FACTION");
+        string state = reading.State.ToString();
+        if (Seen.Wants("radio.deterrence-line", null, state)) Seen.Note("radio.deterrence-line", null, pair.Other.Name + ": " + what.LabelShort, state);
+        return reading.State switch
+        {
+            DeterrentState.Holds => ("PhobosRadioWar_DeterredLine".Translate(boat, times).Resolve(), "PhobosRadioWar_DeterredLineTip".Translate(faction, boat, times).Resolve(), KitColours.Good),
+            DeterrentState.Found => ("PhobosRadioWar_DeterredFound".Translate(boat).Resolve(), "PhobosRadioWar_DeterredFoundTip".Translate(faction, boat).Resolve(), KitColours.Bad),
+            _ => ("PhobosRadioWar_DeterredEmpty".Translate(boat).Resolve(), "PhobosRadioWar_DeterredEmptyTip".Translate(faction, boat).Resolve(), KitColours.Caution),
+        };
+    }
 
     /// <summary>A pair's standing as to war: its word in the column, and why, in the cell's tooltip.</summary>
     static (string Word, string Tip) Standing(WarStanding standing, WarTension pair, string line)
@@ -87,6 +127,8 @@ public class Dialog_PhobosWarTensions : KitDialog
             WarStanding.Held => ("PhobosRadioWar_StandingHeld".Translate(), "PhobosRadioWar_StandingHeldTip".Translate()),
             WarStanding.Off => ("PhobosRadioWar_StandingOff".Translate(), "PhobosRadioWar_StandingOffTip".Translate()),
             WarStanding.Treaty => ("PhobosRadioWar_StandingTreaty".Translate(), "PhobosRadioWar_StandingTreatyTip".Translate()),
+            WarStanding.Deterred => ("PhobosRadioWar_StandingDeterred".Translate(),
+                "PhobosRadioWar_StandingDeterredTip".Translate(stronger, WarTensions.F.deterredHopeMargin.ToString("0.##").Named("TIMES")).Resolve()),
             _ => ("PhobosRadioWar_StandingBelow".Translate(), "PhobosRadioWar_StandingBelowTip".Translate(atLine).Resolve()),
         };
     }
@@ -96,6 +138,7 @@ public class Dialog_PhobosWarTensions : KitDialog
         WarStanding.AtWar or WarStanding.WouldBegin or WarStanding.Threat => KitColours.Bad,
         WarStanding.NoHope or WarStanding.Losing or WarStanding.Off or WarStanding.Held => KitColours.Caution,
         WarStanding.Below => KitColours.Quiet,
+        WarStanding.Deterred => KitColours.Good,
         _ => Color.white,
     };
 
@@ -119,49 +162,7 @@ public class Dialog_PhobosWarTensions : KitDialog
             y += introHeight + 8f;
         }
         if (pairs.Count == 0) return;
-        float cell = (body.width - NameWidth - StandingWidth - 20f) / columns.Length;
-        float standingX = NameWidth + columns.Length * cell;
-        using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft))
-        {
-            Widgets.Label(new Rect(body.x, y, NameWidth, Head), "PhobosRadioWar_TensionsPair".Translate());
-            for (int c = 0; c < columns.Length; c++)
-            {
-                var head = new Rect(body.x + NameWidth + c * cell, y, cell, Head);
-                Widgets.Label(head, columns[c].Label);
-                TooltipHandler.TipRegion(head, columns[c].Tip);
-            }
-            var standingRect = new Rect(body.x + standingX, y, StandingWidth, Head);
-            Widgets.Label(standingRect, standingHead);
-            TooltipHandler.TipRegion(standingRect, standingTip);
-        }
-        y += Head;
-        Widgets.DrawLineHorizontal(body.x, y, body.width);
-        Rect view = scroll.Begin(new Rect(body.x, y + 2f, body.width, body.yMax - y - 2f));
-        WarFigures f = WarTensions.F;
-        for (int i = 0; i < pairs.Count; i++)
-        {
-            float top = i * Row;
-            if (!scroll.InView(top, Row)) continue;
-            WarTension pair = pairs[i];
-            var row = new Rect(0f, top, view.width, Row);
-            if (i % 2 == 1) Widgets.DrawLightHighlight(row);
-            if (Mouse.IsOver(row)) Widgets.DrawHighlight(row);
-            TooltipHandler.TipRegion(row, rowTips[i]);
-            using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft))
-            {
-                Widgets.Label(new Rect(4f, top, NameWidth - 8f, Row), (pair.a.Name + " / " + pair.b.Name).Truncate(NameWidth - 8f));
-                double[] values = { pair.Tension, pair.parts.Border, pair.parts.Hunger, pair.parts.Losses, pair.parts.Faith, pair.parts.Goodwill };
-                for (int c = 0; c < values.Length; c++)
-                {
-                    Color colour = c == 0 ? WarTensionRule.PastHalf(pair.Tension, f) ? KitColours.Bad : pair.Tension >= f.pastHalf * 0.8f ? KitColours.Caution : Color.white
-                        : values[c] <= 0 ? KitColours.Quiet : Color.white;
-                    using (new TextBlock(colour)) Widgets.Label(new Rect(NameWidth + c * cell, top, cell, Row), values[c].ToString("0.00"));
-                }
-                var standingCell = new Rect(standingX, top, StandingWidth, Row);
-                using (new TextBlock(ColourOf(standings[i].Standing))) Widgets.Label(standingCell, standings[i].Word);
-                TooltipHandler.TipRegion(standingCell, standings[i].Tip);
-            }
-        }
-        scroll.End(pairs.Count * Row);
+        if (Time.realtimeSinceStartup >= readAgain) Read();
+        table.Draw(new Rect(body.x, y, body.width, body.yMax - y), rows);
     }
 }

@@ -119,8 +119,7 @@ public sealed partial class Window_RadioMail
 
     static string TitleOf(SatelliteMailItem item)
     {
-        string by = item.byMicrowave ? "PhobosRadioHomes_ByMicrowave".Translate().Resolve() : item.byRadio ? "PhobosRadioHomes_ByRadio".Translate().Resolve()
-            : item.bySteps ? MailSteps.ByText(item) : item.satellite?.Label ?? "PhobosRadioMail_NoneYet".Translate().Resolve();
+        string by = item.Route.Worker.ByText(item);
         // Radio 0.189.0: what one of the colony's own has written.
         if (item.letter is { } letter) return "PhobosRadioAway_Piece".Translate(letter.from.Named("FROM"), letter.subject.Named("SUBJECT"), by.Named("CALL")).Resolve();
         return item.content is { } content

@@ -17,6 +17,8 @@
     <Compile Include="../../src/PhobosFramework.World/Rules/WorldTileGroundRule.cs" Link="Rules/WorldTileGroundRule.cs" />
     <Compile Include="../../src/PhobosFramework.World/Rules/WorldWarRule.cs" Link="Rules/WorldWarRule.cs" />
     <Compile Include="../../src/PhobosRadio/Rules/WarTensionRule.cs" Link="Rules/WarTensionRule.cs" />
+    <Compile Include="../../src/PhobosRadio/Rules/DeterrenceRule.cs" Link="Rules/DeterrenceRule.cs" />
+    <Compile Include="../../src/PhobosFramework.World/Rules/ArmsKnowledgeRule.cs" Link="Rules/ArmsKnowledgeRule.cs" />
     <Compile Include="../../src/PhobosFramework.World/Rules/TownKindRule.cs" Link="Rules/TownKindRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/SeededPickRule.cs" Link="Rules/SeededPickRule.cs" />
     <Compile Include="../../src/PhobosFramework.World/Rules/LandQualityRule.cs" Link="Rules/LandQualityRule.cs" />

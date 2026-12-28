@@ -36,6 +36,8 @@ public enum WarStanding
     Off,
     /// <summary>A pair with the colony bound by a treaty that closes it to war (DS8, Radio 0.480.0): neither declares while it holds.</summary>
     Treaty,
+    /// <summary>Past the line, and strong enough for hope but for the colony's deterrent, which the colony can tell they know of (WM9 and WM12, Radio 0.584.0).</summary>
+    Deterred,
 }
 
 /// <summary>
@@ -74,8 +76,19 @@ public sealed class WarTension
 
     public long Key => WorldWarRule.PairKey(a.loadID, b.loadID);
 
-    /// <summary>Which side would begin their war (WA3): 1 for <see cref="a"/>, 2 for <see cref="b"/>, 0 for neither.</summary>
-    public int Starter(WarFigures f) => WarTensionRule.Starter(strengthA, strengthB, truce, losingA, losingB, f);
+    /// <summary>
+    /// Which side would begin their war (WA3): 1 for <see cref="a"/>, 2 for <see cref="b"/>, 0 for neither. Whether one is deterred (WM9) is asked now, not as the
+    /// pair was measured: a boat found, or come home, deters nobody from that hour.
+    /// </summary>
+    public int Starter(WarFigures f) =>
+        WouldStart(f) is var starter && starter != 0 && Deterrents.Holds(starter == 1 ? a : b, starter == 1 ? b : a)
+            ? WarTensionRule.Starter(strengthA, strengthB, truce, losingA, losingB, f, deterredA: starter == 1, deterredB: starter == 2) : starter;
+
+    /// <summary>The same with nobody deterred: who would have hope by strength alone.</summary>
+    public int WouldStart(WarFigures f) => WarTensionRule.Starter(strengthA, strengthB, truce, losingA, losingB, f);
+
+    /// <summary>The side a deterrent alone holds back from this war, or null.</summary>
+    public Faction? HeldBack(WarFigures f) => WouldStart(f) is var starter && starter != 0 && Starter(f) == 0 ? starter == 1 ? a : b : null;
 }
 
 /// <summary>
@@ -198,8 +211,10 @@ public static class WarTensions
             pair.goodwill = GoodwillBefore(worldWar, a, b) ?? a.GoodwillWith(b);
             // DS13 (Radio 0.480.0): a pair with the colony gains the pact part where the colony has a defence treaty or an alliance with the other's enemy.
             bool pact = (a.IsPlayer || b.IsPlayer) && Treaties.PactWithEnemyOf(a.IsPlayer ? b : a);
+            // WM13 (Radio 0.584.0): and the arms part where the other knows of a missile boat of the colony's.
+            double worry = pair.Colony ? Deterrents.Worry(a.IsPlayer ? a : b, pair.Other) : 0.0;
             pair.parts = WarTensionRule.Parts(pair.facingA + pair.facingB, pair.hardA, pair.hardB, pair.lostByA + pair.lostByB, pair.differentFaiths, pair.conquest,
-                pair.goodwill, F, pact, pair.edges);
+                pair.goodwill, F, pact, pair.edges, worry);
             pairs.Add(pair);
         }
         pairs.Sort(static (x, y) => y.Tension.CompareTo(x.Tension));
@@ -270,7 +285,8 @@ public static class WarTensions
             if (Treaties.NoWar(pair.a, pair.b)) return WarStanding.Treaty;
             // WA7 (Radio 0.468.0): the colony's neighbour past the line, with hope against it, warns and then declares, behind the setting (card 3).
             if (!WarTensionRule.PastLine(pair.Tension, Warlike, F) || !RadioMod.Settings.factionsMayDeclareOnColony || pair.held) return WarStanding.Colony;
-            return pair.Starter(F) == (pair.a.IsPlayer ? 2 : 1) ? WarStanding.Threat : WarStanding.Colony;
+            if (pair.Starter(F) == (pair.a.IsPlayer ? 2 : 1)) return WarStanding.Threat;
+            return ToldHeldBack(pair) ? WarStanding.Deterred : WarStanding.Colony;
         }
         if (!WarTensionRule.PastLine(pair.Tension, Warlike, F)) return WarStanding.Below;
         if (!RadioMod.Settings.warsMayBegin) return WarStanding.Off;
@@ -280,9 +296,13 @@ public static class WarTensions
         int starter = pair.Starter(F);
         if (starter != 0 && ClientWars.WaitsOnOrder(starter == 1 ? pair.a : pair.b)) return WarStanding.Client;
         if (starter != 0) return WarStanding.WouldBegin;
+        if (ToldHeldBack(pair)) return WarStanding.Deterred;
         bool strongerLosing = pair.strengthA >= pair.strengthB ? pair.losingA : pair.losingB;
         return strongerLosing ? WarStanding.Losing : WarStanding.NoHope;
     }
+
+    /// <summary>Whether the colony can tell that its deterrent, and nothing else, holds a side back from this war (WM12): never shown otherwise.</summary>
+    static bool ToldHeldBack(WarTension pair) => pair.HeldBack(F) is { } held && Deterrents.Of(held, held == pair.a ? pair.b : pair.a).Told;
 
     // ---- The quadrum's turn (WA1, WA2, WA3, WA10) ----
 
@@ -315,6 +335,7 @@ public static class WarTensions
             told++;
         }
         engine.pastHalf = past;
+        NoteHeldBack(pairs);
         int begun = Begin(store, pairs, now);
         // WA7 (Radio 0.468.0): a neighbour of the colony's past the line with hope warns, and one that warned last quadrum declares.
         int onColony = ColonyWars.Threats(engine, pairs);
@@ -326,6 +347,23 @@ public static class WarTensions
                 new KeyValuePair<string, double>("top", pairs.Count > 0 ? pairs[0].Tension : 0), new KeyValuePair<string, double>("begun", begun),
                 new KeyValuePair<string, double>("onColony", onColony),
             });
+    }
+
+    /// <summary>For testing: each war that would have begun this quadrum but for a deterrent (WM9), with how many times the other's strength the side held back has.</summary>
+    static void NoteHeldBack(List<WarTension> pairs)
+    {
+        foreach (WarTension pair in pairs)
+        {
+            if (pair.atWar || !WarTensionRule.PastLine(pair.Tension, Warlike, F) || pair.HeldBack(F) is not { } held) continue;
+            Faction other = held == pair.a ? pair.b : pair.a;
+            string on = pair.Colony ? "colony" : "client";
+            if (Seen.Wants("radio.war-deterred", null, on))
+                Seen.Note("radio.war-deterred", null, held.Name + " held back from " + other.Name, on, new[]
+                {
+                    new KeyValuePair<string, double>("hope", StrengthOf(pair, held) / System.Math.Max(0.001, StrengthOf(pair, other))),
+                    new KeyValuePair<string, double>("needs", F.deterredHopeMargin),
+                });
+        }
     }
 
     /// <summary>
@@ -402,6 +440,7 @@ public static class WarTensions
         TensionCause.Faith => "PhobosRadioWar_CauseFaith".Translate(),
         TensionCause.Goodwill => "PhobosRadioWar_CauseGoodwill".Translate(),
         TensionCause.Pact => "PhobosRadioWar_CausePact".Translate(),
+        TensionCause.Arms => "PhobosRadioWar_CauseArms".Translate(),
         _ => "PhobosRadioWar_CauseBorder".Translate(),
     }).Resolve();
 

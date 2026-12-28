@@ -38,6 +38,7 @@
   <PhobosRadioJoint_SendsItself>Send rounds without asking</PhobosRadioJoint_SendsItself>
   <PhobosRadioJoint_SendsItselfTip>On: a round goes as soon as there is bench work enough for one, by mail or by the voice of somebody who is there. Off: it waits for you to press the button, so you can gather more first and choose when your link is busy.</PhobosRadioJoint_SendsItselfTip>
   <PhobosRadioJoint_SendNow>Send a round now</PhobosRadioJoint_SendNow>
+  <PhobosRadioJoint_OtherWays>Another way...</PhobosRadioJoint_OtherWays>
   <PhobosRadioJoint_SendMailTip>Send {RESEARCHER} the bench work gathered so far by mail: by data radio or by satellite, whichever is sooner.</PhobosRadioJoint_SendMailTip>
   <PhobosRadioJoint_SendVoiceTip>Somebody of yours who is there reads the bench work gathered so far out to {RESEARCHER}, over your caravan's radio.</PhobosRadioJoint_SendVoiceTip>
   <PhobosRadioJoint_Pack>Pack for the road</PhobosRadioJoint_Pack>
@@ -212,9 +213,6 @@ The better bench work is the right one: more hours, a more skilled researcher an
   <PhobosRadioPapers_Written>{PAWN} and {RESEARCHER} of {TOWN} have written a paper together: {TITLE}.</PhobosRadioPapers_Written>
   <PhobosRadioPapers_Open>Open</PhobosRadioPapers_Open>
   <PhobosRadioPapers_OpenDesc>Look at this paper: what it says, its figure, and who signed it.</PhobosRadioPapers_OpenDesc>
-  <PhobosRadioPapers_StageFindings>first findings</PhobosRadioPapers_StageFindings>
-  <PhobosRadioPapers_StageMethod>method</PhobosRadioPapers_StageMethod>
-  <PhobosRadioPapers_StageResults>results</PhobosRadioPapers_StageResults>
   <PhobosRadioPapers_General>general</PhobosRadioPapers_General>
   <PhobosRadioPapers_Head>{STAGE} · {FIELD} · {DATE}</PhobosRadioPapers_Head>
   <PhobosRadioPapers_Authors>{HOMEAUTHOR}, {HOME}\n{TOWNAUTHOR}, {TOWN}, {FACTION}</PhobosRadioPapers_Authors>

@@ -215,7 +215,7 @@ one already looming or fought goes on.
 ## Tensions between neighbours
 
 **Only without RimPacts, or once you have moved off it** (below). Each quadrum, every two factions whose towns lie within 40 tiles of each
-other have a **tension** from 0 to 1. There are no dice: it is made of five things you can see.
+other have a **tension** from 0 to 1. There are no dice: it is made of things you can see.
 
 | Part | What counts | Worth up to |
 | --- | --- | --- |
@@ -224,6 +224,8 @@ other have a **tension** from 0 to 1. There are no dice: it is made of five thin
 | **Losses** | Towns they took from each other, each counting less every year, gone after three: full at 4 | 0.3 |
 | **Faith** | Two different faiths, one of them a faith of conquest (supremacist or raider) | 0.1 |
 | **Goodwill** | Hostile goodwill adds; allied goodwill takes as much away | 0.1 |
+| **Pact** | Only with your colony: your defence pact or alliance with an enemy of theirs | 0.15 |
+| **Arms** | Only with your colony: a [missile boat](missile-boat-and-the-world.md#war-and-a-boat-they-cant-find) of yours they know of | 0.1 |
 
 **Past half:**
 
@@ -237,7 +239,8 @@ other have a **tension** from 0 to 1. There are no dice: it is made of five thin
 At a quadrum's turn, two other factions whose tension has reached **the line you chose** go to war, if the stronger along their border
 has **hope**:
 
-- it is at least **a quarter stronger** than the other along their border;
+- it is at least **a quarter stronger** than the other along their border, or **twice as strong** where
+  [your missile boat](missile-boat-and-the-world.md#war-and-a-boat-they-cant-find) holds it back;
 - **no truce** holds between them;
 - it is **not losing** a war it already fights (a quarter of its side's towns lost in a world war, or a quarter of its own towns held by
   the enemy in any other war).
@@ -245,7 +248,9 @@ has **hope**:
 The stronger declares, over the largest part of their tension. Their goodwill falls to -100, so they turn hostile. You hear of it in a
 **war news** notice, the radio log and the gazette ("War on the border").
 
-- Pirates never start one, and no war begins this way with your colony.
+- Pirates never start one.
+- **With your colony** a war begins this way only while **Factions may declare war on the colony** is on (the same settings), and they warn you a
+  quadrum before.
 - A faction may go to war with one of your client states this way (see
   [Your client states in your wars](#your-client-states-in-your-wars)).
 
@@ -311,7 +316,7 @@ peace**. The word goes from a radio desk that reaches them, or by a courier.
 
 ### The window
 
-On the Ledger's **Client states** page, press **Tensions between neighbours** for every pair, the tensest first, with its five parts.
+On the Ledger's **Client states** page, press **Tensions between neighbours** for every pair, the tensest first, with each part.
 Hover over a column heading or a row for the facts behind it. The **War** column says whether they are at war, or go to war at the next
 quadrum's turn (**soon**), and if not, why not.
 

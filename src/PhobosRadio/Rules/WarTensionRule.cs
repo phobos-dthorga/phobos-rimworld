@@ -26,6 +26,11 @@ public sealed class WarFigures
     /// </summary>
     public float pactWeight = 0.15f;
     /// <summary>
+    /// A neighbour's worry over the colony's missile boat, once it knows of one (Radio 0.584.0; WM13 in docs/development/strategic-submarine-world.md, the owner's
+    /// card wm-arms-tension: "Yes, a small part named arms, up to 0.1"): added on top, only in a pair with the colony, never for an ally.
+    /// </summary>
+    public float armsWeight = 0.1f;
+    /// <summary>
     /// Facing towns (of both sides together) at which the border part is full. Tried on PG22: a share of all a pair's towns scored a large faction's
     /// long border at most 0.09 of 0.3, so a count it is.
     /// </summary>
@@ -59,6 +64,11 @@ public sealed class WarFigures
     /// by the side that expects to win it, never by an even match.
     /// </summary>
     public float hopeMargin = 1.25f;
+    /// <summary>
+    /// The same for a side that is deterred (Radio 0.584.0; WM9, the owner's card wm-deter-where: "they need twice your strength"): what it needs before it begins
+    /// a war on the colony, or on a client of the colony's, while it knows of a missile boat at sea and cannot find her.
+    /// </summary>
+    public float deterredHopeMargin = 2f;
     /// <summary>A faction that has lost this share of what it began a war with is losing it, and starts no other (WA3).</summary>
     public float losingShare = 0.25f;
     /// <summary>Goodwill set between two factions when a war of ours begins between them: as a World War sets it across its blocs (WW8).</summary>
@@ -182,10 +192,11 @@ public enum Warlike
 /// <summary>What a pair's tension is made of (WA1), each part already weighed, so they add up to the whole.</summary>
 /// <para><see cref="Pact"/> (Framework 0.694.0, slice 7's DS13): the colony's defence treaty or alliance with this faction's enemy; only a pair with the
 /// colony has it.</para>
-public readonly record struct TensionParts(double Border, double Hunger, double Losses, double Faith, double Goodwill, double Pact = 0.0)
+/// <para><see cref="Arms"/> (Radio 0.584.0, WM13): a neighbour's worry over a missile boat of the colony's it knows of; only a pair with the colony has it.</para>
+public readonly record struct TensionParts(double Border, double Hunger, double Losses, double Faith, double Goodwill, double Pact = 0.0, double Arms = 0.0)
 {
     /// <summary>The pair's tension: the parts added, from 0 to 1 (allied goodwill may take a little away).</summary>
-    public double Total => Math.Clamp(Border + Hunger + Losses + Faith + Goodwill + Pact, 0.0, 1.0);
+    public double Total => Math.Clamp(Border + Hunger + Losses + Faith + Goodwill + Pact + Arms, 0.0, 1.0);
 
     /// <summary>The largest part: what a war between them would be over (WA3).</summary>
     public TensionCause Cause
@@ -198,7 +209,8 @@ public readonly record struct TensionParts(double Border, double Hunger, double 
             if (Hunger > most) (cause, most) = (TensionCause.Hunger, Hunger);
             if (Faith > most) (cause, most) = (TensionCause.Faith, Faith);
             if (Goodwill > most) (cause, most) = (TensionCause.Goodwill, Goodwill);
-            if (Pact > most) cause = TensionCause.Pact;
+            if (Pact > most) (cause, most) = (TensionCause.Pact, Pact);
+            if (Arms > most) cause = TensionCause.Arms;
             return cause;
         }
     }
@@ -214,6 +226,8 @@ public enum TensionCause
     Goodwill,
     /// <summary>The colony's pact with this faction's enemy (DS13).</summary>
     Pact,
+    /// <summary>The colony's missile boat (WM13, Radio 0.584.0).</summary>
+    Arms,
 }
 
 /// <summary>
@@ -266,13 +280,14 @@ public static class WarTensionRule
     /// worked out), the border part is the length of the border they share, by <see cref="BorderByLand"/>; else the facing towns, by <see cref="Border"/>.
     /// </summary>
     public static TensionParts Parts(int facing, double hardShareA, double hardShareB, double fadedLosses, bool differentFaiths, bool eitherConquers,
-        int goodwill, WarFigures f, bool pactWithEnemy = false, int borderEdges = -1) => new(
+        int goodwill, WarFigures f, bool pactWithEnemy = false, int borderEdges = -1, double armsWorry = 0.0) => new(
         f.borderWeight * (borderEdges >= 0 ? BorderByLand(borderEdges, f) : Border(facing, f)),
         f.hungerWeight * Hunger(hardShareA, hardShareB),
         f.lossWeight * Losses(fadedLosses, f),
         f.faithWeight * Faith(differentFaiths, eitherConquers),
         f.goodwillWeight * Goodwill(goodwill),
-        pactWithEnemy ? f.pactWeight : 0.0);
+        pactWithEnemy ? f.pactWeight : 0.0,
+        f.armsWeight * Math.Clamp(armsWorry, 0.0, 1.0));
 
     /// <summary>Whether a pair's tension is past half (<see cref="WarFigures.pastHalf"/>): its goodwill falls each quadrum, and its quarrel is news.</summary>
     public static bool PastHalf(double tension, WarFigures f) => tension >= f.pastHalf;
@@ -290,22 +305,24 @@ public static class WarTensionRule
 
     /// <summary>
     /// Whether the side that would begin a war has hope (WA3): along their shared front it is at least <see cref="WarFigures.hopeMargin"/> times as
-    /// strong as the other, no truce holds between them, and it is losing no war of its own.
+    /// strong as the other (or <see cref="WarFigures.deterredHopeMargin"/> times where it is deterred, WM9), no truce holds between them, and it is
+    /// losing no war of its own.
     /// </summary>
-    public static bool Hope(double own, double other, bool truce, bool losing, WarFigures f) =>
-        !truce && !losing && own > 0.0 && own >= Math.Max(0.0, other) * f.hopeMargin;
+    public static bool Hope(double own, double other, bool truce, bool losing, WarFigures f, bool deterred = false) =>
+        !truce && !losing && own > 0.0 && own >= Math.Max(0.0, other) * DeterrenceRule.Margin(deterred, f);
 
     /// <summary>Whether a faction that has lost so much of what it began a war with is losing it (WA3): a quarter or more.</summary>
     public static bool Losing(double lostShare, WarFigures f) => lostShare >= f.losingShare;
 
     /// <summary>
     /// Which side of a pair would begin their war (WA3): the one stronger along their shared front, 1 for the first and 2 for the second, or 0 when
-    /// neither has hope. Only the stronger can have hope, since hope is being a quarter stronger.
+    /// neither has hope. Only the stronger can have hope, since hope is being a quarter stronger. <paramref name="deterredA"/> and
+    /// <paramref name="deterredB"/>: each is deterred from a war on the other (WM9).
     /// </summary>
-    public static int Starter(double strengthA, double strengthB, bool truce, bool losingA, bool losingB, WarFigures f) =>
+    public static int Starter(double strengthA, double strengthB, bool truce, bool losingA, bool losingB, WarFigures f, bool deterredA = false, bool deterredB = false) =>
         strengthA >= strengthB
-            ? Hope(strengthA, strengthB, truce, losingA, f) ? 1 : 0
-            : Hope(strengthB, strengthA, truce, losingB, f) ? 2 : 0;
+            ? Hope(strengthA, strengthB, truce, losingA, f, deterredA) ? 1 : 0
+            : Hope(strengthB, strengthA, truce, losingB, f, deterredB) ? 2 : 0;
 
     /// <summary>What a war begun from a pair's tension is over, as the war list keeps it: the largest part's name.</summary>
     public static string CauseWord(TensionCause cause) => cause switch
@@ -315,6 +332,7 @@ public static class WarTensionRule
         TensionCause.Faith => "faith",
         TensionCause.Goodwill => "goodwill",
         TensionCause.Pact => "pact",
+        TensionCause.Arms => "arms",
         _ => "border",
     };
 
@@ -465,6 +483,7 @@ public static class WarTensionRule
         "faith" => TensionCause.Faith,
         "goodwill" => TensionCause.Goodwill,
         "pact" => TensionCause.Pact,
+        "arms" => TensionCause.Arms,
         _ => null,
     };
 }

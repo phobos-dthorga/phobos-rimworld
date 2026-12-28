@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Phobos.Framework;
 using Phobos.Framework.Items;
 using Phobos.Radio.Physics;
 using RimWorld;
@@ -25,10 +26,11 @@ public static class JointPaperWords
         try
         {
             GrammarRequest request = default;
-            request.Includes.Add(JointResearchDefOf.PhobosRadio_JointPaperWords);
+            request.Includes.Add(paper.Kind?.words ?? JointResearchDefOf.PhobosRadio_JointPaperWords);
+            var facts = new HashSet<string>();
             void Fact(string name, string? text)
             {
-                if (!text.NullOrEmpty()) request.Rules.Add(new Rule_String(name, text));
+                if (!text.NullOrEmpty() && facts.Add(name)) request.Rules.Add(new Rule_String(name, text));
             }
             void Says(string name, bool is_) => request.Constants[name] = is_ ? "true" : "false";
             string? thing = JointLetters.ThingOf(DefDatabase<ResearchProjectDef>.GetNamedSilentFail(paper.ProjectName));
@@ -41,10 +43,12 @@ public static class JointPaperWords
             Fact("researcher", paper.TownAuthor);
             Fact("measure", paper.Measure);
             Fact("against", paper.Against);
-            request.Constants["stage"] = ((int)paper.Stage).ToString();
+            request.Constants["stage"] = (paper.Kind?.stage ?? 0).ToString();
+            request.Constants["kind"] = paper.Kind?.defName ?? "";
             request.Constants["shape"] = JointFigureRule.Shape(paper.Seed).ToString();
             Says("hasThing", thing != null);
             Says("hasField", paper.Field != null);
+            if (paper.Kind is { } kind) OthersCode.Run(kind, () => kind.Worker.Tell(paper, new LetterTold(Fact, (name, value) => request.Constants.TryAdd(name, value))));
             return (GenText.CapitalizeAsTitle(GrammarResolver.Resolve("r_title", request, "PhobosRadio joint paper")).StripTags(),
                 GrammarResolver.Resolve("r_summary", request, "PhobosRadio joint paper").Trim());
         }
@@ -57,27 +61,33 @@ public static class JointPaperWords
 
 /// <summary>
 /// The papers of joint research and the folders they are kept in (Radio 0.161.0; docs/development/radio-data-links.md, DL68 and DL81). Three are written through a
-/// project's run, each printed at the station; a colony may then keep them on a shelf, or several together in a folder, whole.
+/// project's run (<see cref="JointPaperKindDef"/>; a mod may add kinds), each printed at the station; a colony may then keep them on a shelf, or several together in a folder, whole.
 /// <para>Cost: nothing on its own. A home's papers are looked up while their window is open; a colonist looking for hauling reads one count, and the folders that wait
 /// for papers.</para>
 /// </summary>
 public static class JointPapers
 {
-    /// <summary>Which papers each project has had, by its name in code: each is written once a game, however often the project is shared or let go.</summary>
-    static Dictionary<string, int> written = new();
+    /// <summary>Which papers each project has had (<see cref="OldKindsRule.Mark"/>): each is written once a game, however often the project is shared or let go.</summary>
+    static HashSet<string> written = new();
     static bool storageTaught;
 
     public static void Clear()
     {
-        written = new Dictionary<string, int>();
+        written = new HashSet<string>();
         storageTaught = false;
     }
 
     public static void ExposeData()
     {
-        Scribe_Collections.Look(ref written, "PhobosJointPapersWritten", LookMode.Value, LookMode.Value);
+        Scribe_Collections.Look(ref written, "PhobosJointPapersHad", LookMode.Value);
         Scribe_Values.Look(ref storageTaught, "PhobosJointPapersTaught");
-        written ??= new Dictionary<string, int>();
+        written ??= new HashSet<string>();
+        if (Scribe.mode != LoadSaveMode.LoadingVars) return;
+        // Before Radio 0.583.0: a number for each project, a bit for each of the three papers there were.
+        Dictionary<string, int>? marks = null;
+        Scribe_Collections.Look(ref marks, "PhobosJointPapersWritten", LookMode.Value, LookMode.Value);
+        foreach ((string project, int had) in marks ?? new Dictionary<string, int>())
+            foreach (string kind in OldKindsRule.Had(had)) written.Add(OldKindsRule.Mark(project, kind));
     }
 
     /// <summary>
@@ -101,26 +111,40 @@ public static class JointPapers
 
     // ---- Writing them ----
 
-    /// <summary>A project has gained a town's notes: whichever of its first two papers it has come far enough for is written.</summary>
+    /// <summary>A project has gained a town's notes: whichever papers it has come far enough for are written.</summary>
     internal static void AfterNotes(JointPartner partner, ResearchProjectDef project, Pawn reader, Map home)
     {
         float part = Find.ResearchManager.GetProgress(project) / Math.Max(1f, project.Cost);
-        if (part >= RadioRulesDef.Current.jointPaperFindingsAt) Write(partner, project, JointPaperStage.Findings, reader, home);
-        if (part >= RadioRulesDef.Current.jointPaperMethodAt) Write(partner, project, JointPaperStage.Method, reader, home);
+        WriteDue(partner, project, part, last: false, reader, home);
     }
 
-    /// <summary>The last paper, with the town's last word on a finished project. Whether one came.</summary>
-    internal static bool Results(JointPartner partner, ResearchProjectDef project, Map home) => Write(partner, project, JointPaperStage.Results, null, home);
+    /// <summary>The papers that come with the town's last word on a finished project. Whether any did.</summary>
+    internal static bool LastWord(JointPartner partner, ResearchProjectDef project, Map home) => WriteDue(partner, project, 1f, last: true, null, home);
 
-    static bool Write(JointPartner partner, ResearchProjectDef project, JointPaperStage stage, Pawn? reader, Map home)
+    static bool WriteDue(JointPartner partner, ResearchProjectDef project, float part, bool last, Pawn? reader, Map home)
     {
-        int mark = 1 << (int)stage, had = written.GetValueOrDefault(project.defName);
-        if ((had & mark) != 0 || AuthorOf(partner.lastColonist, reader, home) is not { } author) return false;
-        written[project.defName] = had | mark;
-        JointPaper paper = Make(project, stage, author, home, partner.town, partner.faction, partner.townName, partner.researcher, Gen.HashCombineInt(partner.id * 8 + (int)stage, project.shortHash));
+        bool any = false;
+        foreach (JointPaperKindDef each in JointPaperKindDef.InOrder)
+        {
+            JointPaperKindDef kind = each;
+            if (!Had(project, kind) && OthersCode.Ask(kind, () => kind.Worker.Due(partner, project, part, last), false)) any |= Write(partner, project, kind, reader, home);
+        }
+        return any;
+    }
+
+    /// <summary>Whether a project has had its paper of a kind already.</summary>
+    public static bool Had(ResearchProjectDef project, JointPaperKindDef kind) => written.Contains(OldKindsRule.Mark(project.defName, kind.defName));
+
+    /// <summary>Has a paper of a kind written with a town, once a game for each project, and printed at a home (open to other mods since Radio 0.583.0). False when there has been one, or nobody can sign it.</summary>
+    public static bool Write(JointPartner partner, ResearchProjectDef project, JointPaperKindDef kind, Pawn? reader, Map home)
+    {
+        if (Had(project, kind) || AuthorOf(partner.lastColonist, reader, home) is not { } author) return false;
+        written.Add(OldKindsRule.Mark(project.defName, kind.defName));
+        JointPaper paper = Make(project, kind, author, home, partner.town, partner.faction, partner.townName, partner.researcher,
+            Gen.HashCombineInt(Gen.HashCombineInt(partner.id, GenText.StableStringHash(kind.defName)), project.shortHash));
         HomePrinting.Wait(JointResearchDefOf.PhobosRadio_MailResearch, paper, home, partner.townName,
             "PhobosRadioPapers_Written".Translate(author.LabelShort.Named("PAWN"), partner.researcher.Named("RESEARCHER"), partner.townName.Named("TOWN"), paper.Title.Named("TITLE")).Resolve());
-        if (Seen.Wants("radio.joint-paper-written", null, stage.ToString())) Seen.Note("radio.joint-paper-written", null, paper.Title + ", " + partner.townName, stage.ToString());
+        if (Seen.Wants("radio.joint-paper-written", null, kind.defName)) Seen.Note("radio.joint-paper-written", null, paper.Title + ", " + partner.townName, kind.defName);
         return true;
     }
 
@@ -129,8 +153,8 @@ public static class JointPapers
         (name.Length == 0 ? null : PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_Colonists.FirstOrDefault(pawn => pawn.LabelShort == name)) ?? reader
         ?? home.mapPawns.FreeColonists.Where(pawn => !pawn.WorkTypeIsDisabled(WorkTypeDefOf.Research)).OrderByDescending(pawn => pawn.skills?.GetSkill(SkillDefOf.Intellectual).Level ?? 0).FirstOrDefault();
 
-    static JointPaper Make(ResearchProjectDef project, JointPaperStage stage, Pawn author, Map home, Settlement? town, Faction? faction, string townName, string researcher, int seed) =>
-        JointPaper.Make(new JointPaperFacts(stage, project.defName, project.label ?? project.defName, JointFields.Of(project), home.Parent.Label, author.Name?.ToStringFull ?? author.LabelShort, author.ThingID,
+    static JointPaper Make(ResearchProjectDef project, JointPaperKindDef kind, Pawn author, Map home, Settlement? town, Faction? faction, string townName, string researcher, int seed) =>
+        JointPaper.Make(new JointPaperFacts(kind, project.defName, project.label ?? project.defName, JointFields.Of(project), home.Parent.Label, author.Name?.ToStringFull ?? author.LabelShort, author.ThingID,
             townName, researcher, faction?.Name ?? "", faction?.def.techLevel ?? TechLevel.Industrial, faction?.Color ?? Color.gray, faction?.def.HasRoyalTitles ?? false, Find.TickManager.TicksAbs,
             Gen.HashCombineInt(seed, Find.World.info.Seed)));
 
@@ -204,8 +228,6 @@ public static class JointPapers
 
     // ---- Words ----
 
-    public static string StageText(JointPaperStage stage) => ("PhobosRadioPapers_Stage" + stage).Translate().Resolve();
-
     /// <summary>What the start a paper gives is worth, and whether it has been used.</summary>
     public static string StartText(JointPaper paper, float part) =>
         paper.StartSpent ? "PhobosRadioPapers_StartSpent".Translate().Resolve()
@@ -216,7 +238,7 @@ public static class JointPapers
 
     // ---- Testing ----
 
-    /// <summary>For testing: a paper of each stage on a few projects, as if written with the first friendly town, beside a cell.</summary>
+    /// <summary>For testing: a paper of each kind on a few projects, as if written with the first friendly town, beside a cell.</summary>
     internal static string Samples(Map map, IntVec3 cell)
     {
         Settlement? town = Find.WorldObjects.Settlements.Where(each => each.Faction is { IsPlayer: false }).RandomElementWithFallback();
@@ -225,9 +247,9 @@ public static class JointPapers
         if (town == null || author == null || projects.Count == 0) return "No town, colonist or project to make a paper of.";
         var text = new StringBuilder();
         foreach (ResearchProjectDef project in projects)
-            foreach (JointPaperStage stage in Enum.GetValues(typeof(JointPaperStage)))
+            foreach (JointPaperKindDef kind in JointPaperKindDef.InOrder)
             {
-                JointPaper paper = Make(project, stage, author, map, town, town.Faction, town.Label, JointResearchers.Of(town).Name, Rand.Int);
+                JointPaper paper = Make(project, kind, author, map, town, town.Faction, town.Label, JointResearchers.Of(town).Name, Rand.Int);
                 GenPlace.TryPlaceThing(paper, cell, map, ThingPlaceMode.Near);
                 text.AppendLine("--- " + paper.Title).AppendLine(paper.FlavorUI).AppendLine();
             }

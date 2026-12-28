@@ -5,6 +5,57 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.584.0] - 2026-12-29 - Draft
+
+What the world makes of the strategic submarine, the second part (docs/development/strategic-submarine-world.md): slice sub-wm-s2, rows WM8 to WM14, on the owner's go of 16 Dec 2026 and their cards of
+18 Dec 2026. The boat herself answers from D'thorga Submarines 0.38.0, in one commit with 0.583.0 below. The figures (twice the strength, the 0.1 of tension) and the texts are agent-authored. No setting
+is added, removed or given a new default.
+
+### Added
+
+- **A missile submarine at sea can hold back a war.** A neighbour that knows of yours and can't find her needs twice your strength before it begins a war on you or on a client state of yours. A line in **Tensions between neighbours** says so, and says when they have found her.
+- **One that warned you of war may think again**, and tells you on the radio.
+- **Tension has a part named Arms**: a known missile submarine makes a neighbour that is no friend a little more uneasy.
+
+### Changed
+
+- **Tensions between neighbours** has columns for treaties (Pact) and for Arms, so the parts in the table add up to the whole.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved. Without D'thorga Submarines nothing changes but the two columns.
+
+### For modders
+
+- Anything a power holds may deter: write a class with IPhobosDeterrent and add it with Deterrents.Add at start-up. The guide for modders says what it is asked.
+
+## [0.583.0] - 2026-12-29 - Draft
+
+The kinds of joint paper, the ways a round goes, what a town gives back and what carries mail are written as data, where they were fixed lists in code (docs/development/research-letters-and-payback.md,
+slice rw-s2, rows RW24 and RW37), on the owner's go of 29 Dec 2026. Nothing plays differently by it: the next versions add new kinds. The example mod's paper is agent-authored. No setting is added,
+removed or given a new default.
+
+### Changed
+
+- **Joint papers, rounds and mail are ready for new kinds.** Everything goes as it did before. Other mods can now add papers, ways to send a round, things a town gives back, and ways for mail to
+  travel, and where one adds a way you choose yourself, the joint research window has an **Another way** menu for it.
+
+### Save compatibility
+
+- Safe to update mid-game. Papers on your shelves, rounds under way and mail in transit are read from the older save as what they were. Going back to 0.582.0 afterwards is not safe for them: papers would
+  all read as first findings, and mail would wait for a satellite.
+- A paper of a kind from a mod you remove stays, with its words and its name.
+
+### For modders
+
+- **Four new Def types in the Radio, each with a worker:** JointPaperKindDef, JointWayDef, JointPaybackDef and MailRouteDef. A kind of paper needs no code, and the mail example mod has one. The guide
+  for modders says how each is used. Their workers may still change; the names of such Defs are kept, as saves hold them.
+- **Two lists in code are gone:** the enums JointPaperStage and JointWay. JointPaper.Stage is now Kind (with KindLabel and Order), and JointRound.way is a JointWayDef; JointResearch.Send, SendRefusal and
+  LeastWork take one. The keys PhobosRadioPapers_StageFindings, StageMethod and StageResults are gone: a kind's own label says it.
+- **jointPaperFindingsAt and jointPaperMethodAt have left RadioRulesDef** for writtenAt on the two kinds of paper. A patch that sets them must set those instead.
+- SatelliteMailItem's byMicrowave, byRadio and bySteps can be read and no longer set: what carries a piece is its route.
+- A paper's words may ask kind== with a defName beside stage==.
+
 ## [0.582.0] - 2026-12-29 - Draft
 
 One limit for all mail nobody asked for, and two rolls made facts (docs/development/research-letters-and-payback.md, slice rw-s1, rows RW8, RW28 and RW35), on the owner's cards 1, 4 and 11 of 29 Dec

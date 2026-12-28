@@ -303,6 +303,29 @@ Its Def names that worker, and is otherwise as above:
 - **The mood of a note needs one stage for each sort**, in this order: Barb, Good, Dare, Kind, Grumble, Thanks.
 - On a friendship, `fallsTo` names the kind that some who part go on as.
 
+## A joint paper of your own (Radio 0.583.0)
+
+A project shared with a town has three papers of ours. A fourth is a Def and its words, with no code:
+
+<!-- from examples/DthorgaMailExample/Defs/Paper_NoCode.xml -->
+```xml
+<Phobos.Radio.JointPaperKindDef>
+  <defName>DthorgaMailExample_Outline</defName>
+  <label>outline</label>                    <!-- what the lists of papers call it -->
+  <order>-10</order>                        <!-- before our three, which are 0, 10 and 20 -->
+  <writtenAt>0.1</writtenAt>                <!-- once a tenth of the project is done -->
+  <words>DthorgaMailExample_OutlineWords</words>
+</Phobos.Radio.JointPaperKindDef>
+...
+      <li>r_title->[project]: what we mean to find out</li>
+      <li>r_title->a plan for [project], from [home] and [town]</li>
+      <li>r_summary->[plan] [share]</li>
+```
+
+- **It is written when a town's notes are read in** and the project has come so far, once a game for each project, and printed like ours. It gives the same small start to research in its field, so **be sparing with kinds**.
+- **Say only what is so.** Its facts and questions are listed at the top of `JointPapers.xml`; `[field]`, `[measure]` and `[against]` must ask `hasField==true`, and `[thing]` `hasThing==true`.
+- **A worker decides for itself when it is due**, and may tell the words more ([joint research](radio-framework.md#joint-research)).
+
 ## A button under somebody else's letters (Framework 0.471.0)
 
 A small Def says under which kinds of letter it stands, and a worker says what it does. This one lets everybody at home hear a letter:

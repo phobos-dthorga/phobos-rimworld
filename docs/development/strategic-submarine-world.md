@@ -1,7 +1,8 @@
 # What the world makes of her: Part I of the strategic submarine (18 Dec 2026)
 
 **Status (29 Dec 2026):** **what each faction knows of her is built, and her window lists what the colony can tell of it** (WM1 to WM7: D'thorga
-Framework 0.970.0, Signals and Society 0.581.0, Submarines 0.37.0; [as built](#as-built-what-each-faction-knows-wm1-to-wm7-29-dec-2026)). The rest is design. It is Part I (SB52 to SB57) of [the strategic
+Framework 0.970.0, Signals and Society 0.581.0, Submarines 0.37.0; [as built](#as-built-what-each-faction-knows-wm1-to-wm7-29-dec-2026)), **and at sea, unfound, she holds
+others back from wars of ours** (WM8 to WM14: Signals and Society 0.584.0, Submarines 0.38.0; [as built](#as-built-deterrence-wm8-to-wm14-29-dec-2026)). The rest is design. It is Part I (SB52 to SB57) of [the strategic
 submarine](strategic-submarine.md#part-i-what-the-world-makes-of-her-sb52-to-sb57), which the owner opened for building toward
 feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"). Rows
 WM1 to WM38. **The owner answered its eight cards on 18 Dec 2026** ([the cards](#the-cards)): six as the agent leaned, and two not: **deterrence
@@ -173,6 +174,31 @@ D'thorga Framework 0.970.0, Signals and Society 0.581.0 and Submarines 0.37.0 (s
 
 **In play:** test rows 3345 to 3347. In the debug menu, **Missile boats: what each side knows of the selected** writes the truth to the log, silent listeners included.
 
+## As built: deterrence (WM8 to WM14, 29 Dec 2026)
+
+Signals and Society 0.584.0 and Submarines 0.38.0 (slice sub-wm-s2). **Every figure is authored [A].**
+
+- **Where each half lives.** Signals and Society's war tension asks `Deterrents`, which any mod may add to with `Deterrents.Add`; the boat's half, `HerDeterrence`, is this mod's.
+  The rule itself (`DeterrenceRule`) is game-free, with tests. Neither half names the other's things: a next mod's bomber force would add itself the same way.
+- **WM8, asked now and never kept.** Whether a side is held back is worked out when it is asked: at the quadrum's turn, and twice a second while the tensions window is open. So a
+  boat found, or home, holds nobody from that moment (WM14), and a second boat closes the gap by being asked too.
+- **WM9: hope.** `deterredHopeMargin` 2.0 beside `hopeMargin` 1.25, for whoever would begin a war on the colony **or on a client state of the colony's** (DS4). Only the side that
+  would have begun it is asked.
+- **WM10: who.** Not an ally, and one the colony could treat with. Its reach test reads the longest strike missile her tubes take, her first depth's floor, and the sea tiles deep
+  enough for it, sampled evenly to about 6,000 on any world, so its error is about ten tiles on the largest. It is kept until the side's number of towns changes.
+- **WM12: the live line** stands under the pair's row in **Tensions between neighbours**, only for a side the colony can tell knows of her. It has a third wording, for a side that
+  has learned her tubes are empty. **Where she holds back a side that has shown nothing, the row's standing does not say so**: its words now read that the stronger may have a
+  reason of its own to hold back.
+- **WM13: arms** is a seventh part with a column of its own; Pact, which had no column, has one now. A boat known to be empty worries them half as much [A], since tubes can be
+  filled. **The rule that goodwill falls each quadrum past half does not touch the colony's own pairs** [C: `WarTensions`], so the row's words on goodwill come to nothing here.
+- **A side that had warned the colony of war**, and is held back when the quadrum turns, says so by a notice and in the radio log. It warns again if she is found and nothing else has
+  changed.
+
+**What it does not do yet:** a strike silo neither deters nor adds the arms part: WM8 asks for something at sea, and WM13 names her (card `wm-silo-arms`). No other faction's boats
+sail, so they deter nobody (sub-s11.3); the rule takes any power's.
+
+**In play:** test rows 3350 to 3352.
+
 ## Settings with their risk
 
 Grades are the agent's proposals until the owner confirms them (the shared rule: a behaviour that puts the player's things or people
@@ -281,7 +307,7 @@ tried in play, as slice 6's were, and are not cards.
 
 ## Limits and unknowns
 
-- **Nothing after WM7 is built, and nothing here is measured in the running game.**
+- **Nothing after WM14 is built, and nothing here is measured in the running game.**
 - **The recon camera pictures her as it pictures a great work being built** (more than a quarter of her under no roof, no thick smoke over her middle, and not under water): built with WM2.
 - **The game's meme closest to a movement against such arms** is named from memory of the game's Ideology content (nature primacy), and
   is read with `query-defs.py` before WM30 is built [I].

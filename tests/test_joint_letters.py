@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RADIO = ROOT / 'mods' / 'PhobosRadioFramework' / 'Common' / 'Defs' / 'Radio'
 DEFS, PAPERS, FIELDS, ASKS = RADIO / 'JointResearch.xml', RADIO / 'JointPapers.xml', RADIO / 'JointFields.xml', RADIO / 'JointAsks.xml'
+KINDS = RADIO / 'JointKinds.xml'
 SERVICES = ROOT / 'src' / 'PhobosRadio' / 'Services'
 CODE, PAPERS_CODE = SERVICES / 'JointLetters.cs', SERVICES / 'JointPapers.cs'
 FIGURE_CODE = ROOT / 'src' / 'PhobosRadio' / 'Physics' / 'JointFigureRule.cs'
@@ -297,11 +298,13 @@ class JointPapers(Grammar):
         cls.shapes = re.search(r'enum JointShape \{ ([^}]+) \}', FIGURE_CODE.read_text(encoding='utf-8'))[1].split(', ')
 
     def states(self):
-        for stage, shape, thing, field in itertools.product('012', self.shapes, ('true', 'false'), ('true', 'false')):
-            yield {'stage': stage, 'shape': shape, 'hasThing': thing, 'hasField': field}
+        kinds = [(each.findtext('stage'), each.findtext('defName')) for each in ET.parse(KINDS).getroot().iter('Phobos.Radio.JointPaperKindDef') if each.find('words') is None]
+        self.assertEqual(list('012'), [stage for stage, _ in kinds])
+        for (stage, kind), shape, thing, field in itertools.product(kinds, self.shapes, ('true', 'false'), ('true', 'false')):
+            yield {'stage': stage, 'kind': kind, 'shape': shape, 'hasThing': thing, 'hasField': field}
 
     def test_lines_ask_and_use_only_what_the_paper_is_told(self):
-        self.assertEqual({'stage', 'shape', 'hasThing', 'hasField'}, self.questions)
+        self.assertEqual({'stage', 'kind', 'shape', 'hasThing', 'hasField'}, self.questions)
         self.check_lines('papers', self.rules, self.questions, PAPER_ONLY_IF)
 
     def test_every_paper_can_be_put_together(self):
@@ -321,6 +324,11 @@ class JointPapers(Grammar):
             for name, _, value in asks:
                 if name == 'shape':
                     self.assertIn(value, self.shapes, text)
+
+
+class JointWays(unittest.TestCase):
+    def test_every_way_is_one_the_letters_are_tried_with(self):
+        self.assertEqual({journey['way'] for journey in JOURNEYS}, {each.findtext('said') for each in ET.parse(KINDS).getroot().iter('Phobos.Radio.JointWayDef')})
 
 
 class JointFields(unittest.TestCase):

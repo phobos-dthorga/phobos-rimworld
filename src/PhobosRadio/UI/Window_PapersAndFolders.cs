@@ -68,7 +68,7 @@ public class Window_PapersAndFolders : KitPanel
         foreach (IGrouping<Building_Bookcase?, JointPaper> place in papers.GroupBy(JointPapers.ShelfOf).OrderBy(place => place.Key == null).ThenBy(place => place.Key?.thingIDNumber))
         {
             string where = place.Key == null ? "PhobosRadioPapers_LyingAbout".Translate().Resolve() : place.Key.LabelCap.ToString();
-            foreach (JointPaper paper in place.OrderBy(paper => paper.ProjectLabel).ThenBy(paper => paper.Stage)) this.papers.Add(new PaperRow(paper, where, JointPapers.WaitedForBy(paper)));
+            foreach (JointPaper paper in place.OrderBy(paper => paper.ProjectLabel).ThenBy(paper => paper.Order)) this.papers.Add(new PaperRow(paper, where, JointPapers.WaitedForBy(paper)));
         }
         papersVersion++;
         Bar.SetFilters(Filters(), "field");
@@ -81,7 +81,7 @@ public class Window_PapersAndFolders : KitPanel
     {
         ListOrder<PaperRow>.Given("where", "PhobosRadioList_ByWhere".Translate()),
         new("project", "PhobosRadioList_ByProject".Translate(), static (a, b) => string.Compare(a.Project, b.Project, StringComparison.CurrentCultureIgnoreCase)),
-        new("stage", "PhobosRadioList_ByStage".Translate(), static (a, b) => a.Paper.Stage.CompareTo(b.Paper.Stage)),
+        new("stage", "PhobosRadioList_ByStage".Translate(), static (a, b) => a.Paper.Order.CompareTo(b.Paper.Order)),
         new("field", "PhobosRadioList_ByField".Translate(), static (a, b) => string.Compare(a.Field, b.Field, StringComparison.CurrentCultureIgnoreCase)),
     }, static (row, looked) => ListViewRule.Matches(looked, row.Paper.Title, row.Field, row.Paper.TownAuthor, row.Place), changed: () => papersScroll = Vector2.zero);
 
@@ -219,7 +219,7 @@ public class Window_PapersAndFolders : KitPanel
     {
         bool start = !paper.StartSpent;
         using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft)) Widgets.Label(new Rect(rect.x, rect.y + 1f, rect.width - 28f, 22f), paper.Title.Truncate(rect.width - 30f));
-        string what = instead ?? "PhobosRadioPapers_Line".Translate(JointPapers.StageText(paper.Stage).Named("STAGE"), (paper.Field?.label ?? "PhobosRadioPapers_General".Translate().Resolve()).Named("FIELD"),
+        string what = instead ?? "PhobosRadioPapers_Line".Translate(paper.KindLabel.Named("STAGE"), (paper.Field?.label ?? "PhobosRadioPapers_General".Translate().Resolve()).Named("FIELD"),
             paper.TownAuthor.Named("TOWNAUTHOR")).Resolve();
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, instead != null ? PhobosWidgets.Caution : Soft)) Widgets.Label(new Rect(rect.x, rect.y + 21f, rect.width - 28f, 18f), what.Truncate(rect.width - 30f));
         if (start) KitRows.Edge(new Rect(rect.x - 4f, rect.y + 4f, 4f, rect.height - 8f), PhobosWidgets.Good);

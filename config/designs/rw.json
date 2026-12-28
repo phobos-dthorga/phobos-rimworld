@@ -53,7 +53,9 @@
     "examples/DthorgaMailExample/",
     "record: docs/modding/stability.md",
     "record: docs/development/radio-data-links.md"
-   ]
+   ],
+   "tests": ["1075", "3349"],
+   "built": [{"mod": "PhobosRadioFramework", "version": "0.583.0"}]
   },
   {
    "id": "rw-s3",

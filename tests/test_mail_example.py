@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from tests import test_pen_letters as pen, test_world_letters as world
-from tests.test_joint_letters import SYMBOL, Grammar
+from tests.test_joint_letters import PAPER_ONLY_IF, PAPERS_CODE, SYMBOL, Grammar, told
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE = ROOT / 'examples' / 'DthorgaMailExample'
@@ -103,6 +103,13 @@ class TheWords(Grammar):
                 self.assertIn(value, letters.given[name], text)
         for topic, heard in itertools.product(topics, ['none'] + topics):
             self.check_resolves('watchers', 'r_ours', letters.rules + added, letters.facts, letters.state(letters, first='false', topic=topic, heard=heard))
+
+    def test_the_outline_can_be_put_together(self):
+        rules = own_lines(DEFS['Paper_NoCode.xml'].find('RulePackDef'))
+        facts, questions = told(PAPERS_CODE)
+        self.check_lines('outline', rules, questions, PAPER_ONLY_IF)
+        for root, thing, field in itertools.product(('r_title', 'r_summary'), ('true', 'false'), ('true', 'false')):
+            self.check_resolves('outline', root, rules, facts, dict(stage='0', kind='', shape='Climbs', hasThing=thing, hasField=field))
 
     def test_the_lost_mules_letters_can_be_put_together(self):
         root, code = DEFS['WorldLetter.xml'], SOURCE['LostMule.cs']

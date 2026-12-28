@@ -228,7 +228,11 @@ public static class ColonyWars
         int declared = 0, now = Find.TickManager.TicksGame;
         foreach (WarTension pair in pairs)
         {
-            if (!pair.Colony || WarTensions.StandingOf(pair) != WarStanding.Threat) continue;
+            if (!pair.Colony) continue;
+            WarStanding standing = WarTensions.StandingOf(pair);
+            // WM9 (Radio 0.584.0): one that warned, and is held back now by a boat it knows of and cannot find, does not declare. Its warning is let go.
+            if (standing == WarStanding.Deterred && engine.warned.ContainsKey(pair.Other.loadID)) HoldsBack(pair.Other);
+            if (standing != WarStanding.Threat) continue;
             Faction foe = pair.Other;
             if (!foe.CanChangeGoodwillFor(player, -1)) continue;
             if (engine.warned.TryGetValue(foe.loadID, out int warned))
@@ -242,6 +246,17 @@ public static class ColonyWars
         }
         engine.warned = still;
         return declared;
+    }
+
+    /// <summary>A faction that warned of war holds back (WM9): told as the warning was, by a notice and the radio log.</summary>
+    static void HoldsBack(Faction foe)
+    {
+        if (Deterrents.Of(foe, Faction.OfPlayer).What is not { } what) return;
+        string label = "PhobosRadioColonyWar_HoldsBackLabel".Translate(foe.Name.Named("FACTION")).Resolve();
+        Phobos.Framework.Notices.PhobosNotices.Send(WorldWarDefOf.PhobosRadio_WarNews, label,
+            words: "PhobosRadioColonyWar_HoldsBackText".Translate(foe.Name.Named("FACTION"), what.LabelShort.Named("BOAT")).Resolve());
+        RadioLog.Add(RadioLogKind.World, label);
+        if (Seen.Wants("radio.colony-war-held-back")) Seen.Note("radio.colony-war-held-back", null, foe.Name + ": " + what.LabelShort);
     }
 
     /// <summary>A faction warns the colony on the radio before it declares (card 3: "told by radio first"): a notice, and the radio log.</summary>

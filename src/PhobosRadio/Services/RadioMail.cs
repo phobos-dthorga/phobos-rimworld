@@ -121,7 +121,7 @@ public static class RadioMail
     internal static bool Blocked(Settlement town) => PhobosMail.Blocked(KeyOf(town));
 
     /// <summary>A letter from a town's researcher. <paramref name="item"/> is what carried it, where that was mail; else it came by <paramref name="way"/>, having left at <paramref name="left"/>.</summary>
-    internal static void Research(JointPartner partner, Map home, MailGrade grade, string subject, string words, string note, SatelliteMailItem? item, JointWay way, long left, bool offer = false)
+    internal static void Research(JointPartner partner, Map home, MailGrade grade, string subject, string words, string note, SatelliteMailItem? item, JointWayDef way, long left, bool offer = false)
     {
         if (partner.town is not { } town) return;
         long now = Find.TickManager.TicksAbs;
@@ -131,21 +131,12 @@ public static class RadioMail
         {
             note = note, signed = partner.researcher, data = offer ? OfferData(partner) : partner.id.ToString(),
             // A letter with no papers is as small as any other.
-            kilobytes = item != null ? (float)(item.ReplyBits / 8000.0) : way == JointWay.Mail ? LetterKilobytes : 0f,
+            kilobytes = item != null ? (float)(item.ReplyBits / 8000.0) : way.letterKilobytes,
         }.From(town, partner.researcher).To(home.Parent);
         message.sender = KeyOf(town);
-        message.marks = item != null ? item.marks.ToList() : MailRoutes.Straight(town, home.Parent, WayOf(way, home, town), left, now);
+        message.marks = item != null ? item.marks.ToList() : MailRoutes.Straight(town, home.Parent, way.Worker.Postmark(home, town), left, now);
         PhobosMail.Deliver(message, offer ? () => JointInitiative.OfferLetter(partner, subject, note + (words.Length > 0 ? "\n\n" + words : "")) : null);
     }
-
-    const float LetterKilobytes = 2f;
-
-    static PhobosMailWayDef WayOf(JointWay way, Map home, Settlement town) => way switch
-    {
-        JointWay.Road => RadioMailDefOf.PhobosRadio_ByHand,
-        JointWay.Voice => RadioMailDefOf.PhobosRadio_ByVoice,
-        _ => SatelliteMail.RadioWay(home, town) != null ? RadioMailDefOf.PhobosRadio_ByDataRadio : WireWays.Joins(home, town) ? RadioMailDefOf.PhobosRadio_ByWire : RadioMailDefOf.PhobosRadio_BySatellite,
-    };
 
     static string OfferData(JointPartner partner) => partner.id + ":" + (partner.ask?.until ?? 0);
 

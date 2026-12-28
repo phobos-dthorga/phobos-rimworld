@@ -1,6 +1,6 @@
 # Research, letters and payback: more ways to research, papers that mean something, mail that comes to something (29 Dec 2026)
 
-**Status (29 Dec 2026):** slice `rw-s1`, the mail budget, is built (Signals and Society 0.582.0: [as built](#as-built)); the rest is designed only. Rows RW1 to RW61; the list is `config/designs/rw.json` (24 slices; it also
+**Status (29 Dec 2026):** slices `rw-s1`, the mail budget, and `rw-s2`, the kinds opened, are built (Signals and Society 0.582.0 and 0.583.0: [as built](#as-built)); the rest is designed only. Rows RW1 to RW61; the list is `config/designs/rw.json` (24 slices; it also
 adopts five joint research rows that sat on no list, DL75, DL76, DL78, DL79 and DL86, and MA22 of the mail answers). The owner answered four cards in the session
 and nine more by card the same day ([all thirteen answers](#the-owners-answers-29-dec-2026)). **Slices `rw-s1` to `rw-s6` have
 the owner's go**, in order ("I want you to go through, `rw-s1`, towards, `rw-s6`, sequentially", 29 Dec 2026). One card waits in `config/decisions.json`, `rw-extra-share`; it holds only `rw-s11`.
@@ -21,8 +21,8 @@ search excerpt on 29 Dec 2026 with the page itself not opened; **[unverified]** 
 
 ## Read this first
 
-- **Nothing here is built, and nothing is built without the owner's word**, a slice at a time. **One slice has that word**: `rw-s1`,
-  the mail budget, which the owner chose to be built first (card `rw-first`, 29 Dec 2026).
+- **Nothing is built without the owner's word**, a slice at a time. **Six slices have it**: `rw-s1`, the mail budget, chosen to be
+  first (card `rw-first`), and `rw-s2` to `rw-s6` after it, in order (the owner, 29 Dec 2026). [As built](#as-built) says which are done.
 - **One slice has to come before any new kind of mail**: nothing caps the total of mail nobody asked for today, so every new kind would
   add to the pile. The owner chose one budget for all of it ([card 1](#the-owners-answers-29-dec-2026); RW28, slice `rw-s1`), and that
   it becomes a written rule of the radio, held by a guard, when that slice is built (card `rw-budget-rule`).
@@ -458,6 +458,24 @@ is a real enemy and the strangers' are nobody the game holds a grudge for.
 
 **The setup wizard** asks about the setting for the first time: it had never had a question, only a reason for none, so there was no
 version to raise.
+
+### `rw-s2`: the kinds are data (Signals and Society 0.583.0)
+
+**Nothing plays differently.** Each fixed list is a Def type with a worker, ours are the same as before, and tests hold them to it.
+
+| Was | Is | Saved |
+| --- | --- | --- |
+| Three papers, an enum | `JointPaperKindDef`: when it is written, its words, its stage. No code needed for a new one | `PhobosPaperKind`, with the kind's name in words, so a paper outlives the mod that brought it. Read from the old stage |
+| Which papers a project has had, a number's bits | The project and the kind, by name | `PhobosJointPapersHad`, read from the old number |
+| Three ways of a round, an enum | `JointWayDef`: refusal, setting out, how long, what is said. A way may keep a round to itself (`JointRoundStage.Going`) | `PhobosJointWayKind`, read from the old name |
+| Thanks, learning and the last paper, in code | `JointPaybackDef`: asks the town whether it has it, then gives it | Nothing |
+| Microwave, data radio and steps, three ticks on each piece of mail | `MailRouteDef`, asked in order; a satellite takes the rest | `PhobosMailRoute`, read from the old ticks |
+
+- **`RW24` and `RW37` are ready to be filled, not filled**: the new papers and payments themselves are `rw-s3`, `rw-s6`, `rw-s7` and later [A].
+- **A letter carried by hand is not a route yet** [A]. A `MailRouteDef` moves bits; one that can be lost with whoever carries it is RW31's
+  (`rw-s16`), and today's mailbag stays as it is.
+- **The words of a round** are chosen by a way's `said`. A new way brings lines of its own to each manner, or says one of ours.
+- **A test row** for an older save: 3349.
 
 ## Limits and unknowns
 

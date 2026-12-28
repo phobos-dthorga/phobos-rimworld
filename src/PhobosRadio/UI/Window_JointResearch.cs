@@ -45,7 +45,7 @@ public class Window_JointResearch : KitPanel
     JointWorkPlan? plan;
     string? refusal;
     string wait = "", sendRefusal = "", packRefusal = "", ways = "", asks = "", helpers = "", call = "";
-    JointWay sendWay;
+    JointWayDef sendWay = JointKindDefOf.PhobosRadio_RoundByMail;
     JointLetter? letter;
     int readTick = -99999, listTick = -99999;
     Vector2 townsScroll, projectsScroll, lettersScroll, textScroll;
@@ -99,7 +99,7 @@ public class Window_JointResearch : KitPanel
         {
             wait = Lines(JointInitiative.QuietText(partner), JointResearch.WaitText(partner), JointInitiative.BonusText(partner));
             sendRefusal = JointResearch.SendRefusal(partner) ?? "";
-            packRefusal = JointResearch.SendRefusal(partner, JointWay.Road) ?? "";
+            packRefusal = JointResearch.SendRefusal(partner, JointKindDefOf.PhobosRadio_RoundByRoad) ?? "";
             sendWay = JointResearch.WayNow(partner) ?? JointResearch.UsualWay(town);
             choices.Clear();
             project = partner.project;
@@ -507,9 +507,9 @@ public class Window_JointResearch : KitPanel
         }
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft))
         {
-            JointWay usual = JointResearch.UsualWay(town);
+            JointWayDef usual = JointResearch.UsualWay(town);
             NamedArgument work = with.work.ToString("N0").Named("WORK"), least = JointResearch.LeastWork(on, usual).ToString("N0").Named("LEAST");
-            string gathered = (usual == JointWay.Mail
+            string gathered = (usual.Worker.MostWork == null
                 ? "PhobosRadioJoint_Gathered".Translate(work, RadioData.Size(JointWorkRule.Kilobytes(JointResearch.NextWork(with, usual), JointResearch.Figures) * 8000.0).Named("SIZE"), least)
                 : "PhobosRadioJoint_GatheredVoice".Translate(work, least, JointResearch.Figures.voiceMostWork.ToString("N0").Named("MOST"))).Resolve();
             Widgets.Label(new Rect(6f, y, rect.width - 12f, 20f), gathered);
@@ -546,8 +546,10 @@ public class Window_JointResearch : KitPanel
         else
         {
             SendButton(new Rect(rect.width - 3f * Step, foot, Wide, 32f), "PhobosRadioJoint_SendNow".Translate(), sendRefusal,
-                (sendWay == JointWay.Mail ? "PhobosRadioJoint_SendMailTip" : "PhobosRadioJoint_SendVoiceTip").Translate(with.researcher.Named("RESEARCHER")), with, sendWay);
-            SendButton(pack, "PhobosRadioJoint_Pack".Translate(), packRefusal, "PhobosRadioJoint_PackTip".Translate(with.townName.Named("TOWN")), with, JointWay.Road);
+                sendWay.Worker.SendTip(with.researcher, with.townName), with, sendWay);
+            // Ways that another mod adds and that are the player's to choose stand in a menu with the case for the road.
+            if (ChosenWays.Count > 1) OtherWays(pack, with);
+            else SendButton(pack, "PhobosRadioJoint_Pack".Translate(), packRefusal, JointKindDefOf.PhobosRadio_RoundByRoad.Worker.SendTip(with.researcher, with.townName), with, JointKindDefOf.PhobosRadio_RoundByRoad);
         }
         var leave = new Rect(rect.width - Step, foot, Wide, 32f);
         TooltipHandler.TipRegion(leave, "PhobosRadioJoint_LetGoTip".Translate());
@@ -560,7 +562,23 @@ public class Window_JointResearch : KitPanel
         Widgets.EndGroup();
     }
 
-    void SendButton(Rect rect, string label, string refusal, string tip, JointPartner with, JointWay way)
+    static List<JointWayDef>? chosenWays;
+    /// <summary>The ways a round never goes by itself, which the player chooses.</summary>
+    static List<JointWayDef> ChosenWays => chosenWays ??= JointWayDef.InOrder.Where(static way => !way.byItself).ToList();
+
+    void OtherWays(Rect rect, JointPartner with)
+    {
+        if (!Widgets.ButtonText(rect, "PhobosRadioJoint_OtherWays".Translate())) return;
+        Find.WindowStack.Add(new FloatMenu(ChosenWays.Select(way => JointResearch.SendRefusal(with, way) is { } why
+            ? new FloatMenuOption(way.LabelCap + ": " + why, null)
+            : new FloatMenuOption(way.LabelCap, () =>
+            {
+                JointResearch.Send(with, way);
+                ReadAll();
+            })).ToList()));
+    }
+
+    void SendButton(Rect rect, string label, string refusal, string tip, JointPartner with, JointWayDef way)
     {
         TooltipHandler.TipRegion(rect, refusal.Length > 0 ? refusal : tip);
         if (!Widgets.ButtonText(rect, label, active: refusal.Length == 0) || refusal.Length > 0) return;

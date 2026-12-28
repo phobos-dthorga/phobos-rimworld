@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework;
 using Phobos.Framework.Persistence;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
@@ -113,7 +114,7 @@ public static class JointJourneys
     internal static string? VoiceRefusal(Settlement town) => VisitRefusal(town);
 
     /// <summary>Begins to read a round out. False when nobody can.</summary>
-    internal static bool SetOutByVoice(JointPartner partner, JointRound round)
+    public static bool SetOutByVoice(JointPartner partner, JointRound round)
     {
         if (partner.town is not { } town || Visit(town) is not { CanRead: true, Speaker: { } speaker }) return false;
         round.stage = JointRoundStage.ReadingOut;
@@ -122,7 +123,7 @@ public static class JointJourneys
     }
 
     /// <summary>Puts a round's papers in a case beside the bench it was done at, else beside a station.</summary>
-    internal static bool Pack(JointPartner partner, JointRound round, Map home)
+    public static bool Pack(JointPartner partner, JointRound round, Map home)
     {
         Thing? beside = round.project == null ? null : JointResearch.BenchFor(round.project, home);
         beside ??= RadioNet.For(home).Stations.FirstOrDefault()?.parent;
@@ -148,6 +149,10 @@ public static class JointJourneys
         if (partner.round is not { } round || partner.town is not { } town) return;
         switch (round.stage)
         {
+            case JointRoundStage.Going:
+                JointWayDef way = round.Way;
+                OthersCode.Run(way, () => way.Worker.Hour(partner, round));
+                return;
             case JointRoundStage.Packed or JointRoundStage.Returning:
                 if (HandCarried.Gone(round.carried)) Lost(partner, round);
                 else if (round.stage == JointRoundStage.Returning && round.carried!.MapHeld is { IsPlayerHome: true } home) Open(partner, round, home);
@@ -192,14 +197,14 @@ public static class JointJourneys
 
     static float TownHours(JointRound round) => round.last ? Figures.partnerLeastHours : (float)JointWorkRule.PartnerHours(round.work, Math.Max(1f, round.project?.Cost ?? 1f), Figures);
 
-    /// <summary>The town has the papers, and sets to work.</summary>
-    static void Arrived(JointPartner partner, JointRound round)
+    /// <summary>The town has the papers, and sets to work. A way of another mod's calls this once a round it kept itself is there.</summary>
+    public static void Arrived(JointPartner partner, JointRound round)
     {
         round.stage = JointRoundStage.There;
         round.hours = 0f;
         partner.Heard();
         round.readyAt = Find.TickManager.TicksGame + (int)(TownHours(round) * GenDate.TicksPerHour);
-        if (round.way == JointWay.Voice && Seen.Wants("radio.joint-voice", null, "out")) Seen.Note("radio.joint-voice", null, partner.townName + ", " + round.visitor, "out", new[] { new KeyValuePair<string, double>("work", round.work) });
+        if (round.Way == JointKindDefOf.PhobosRadio_RoundByVoice && Seen.Wants("radio.joint-voice", null, "out")) Seen.Note("radio.joint-voice", null, partner.townName + ", " + round.visitor, "out", new[] { new KeyValuePair<string, double>("work", round.work) });
     }
 
     /// <summary>The notes are done: they set out at once where there is a way, and otherwise the player is told that they wait.</summary>
@@ -310,9 +315,9 @@ public static class JointJourneys
                 defaultLabel = "PhobosRadioJoint_ReadOut".Translate(),
                 defaultDesc = "PhobosRadioJoint_ReadOutDesc".Translate(researcher, Figures.voicePointsPerHour.ToString("N0").Named("POINTS"), Figures.voiceMostWork.ToString("N0").Named("MOST")),
                 icon = UI.RadioTextures.RadioCalls,
-                action = () => JointResearch.Send(partner, JointWay.Voice),
+                action = () => JointResearch.Send(partner, JointKindDefOf.PhobosRadio_RoundByVoice),
             };
-            if (JointResearch.SendRefusal(partner, JointWay.Voice) is { } why) read.Disable(why);
+            if (JointResearch.SendRefusal(partner, JointKindDefOf.PhobosRadio_RoundByVoice) is { } why) read.Disable(why);
             yield return read;
         }
         if (Aboard(caravan, partner) is { } papers)
@@ -373,7 +378,7 @@ public static class JointJourneys
     static readonly TickCache<(int Home, int Town), int> roads = new(GenDate.TicksPerDay, 64);
 
     /// <summary>The ticks people on foot take from a home to a town; null with no way. Kept a day.</summary>
-    static int? RoadTicks(Map home, Settlement town)
+    internal static int? RoadTicks(Map home, Settlement town)
     {
         int ticks = roads.Get((home.uniqueID, town.ID), _ => WorldPlaces.SameLayer(home.Tile, town.Tile) && Find.WorldReachability.CanReach(home.Tile, town.Tile)
             ? CaravanArrivalTimeEstimator.EstimatedTicksToArrive(home.Tile, town.Tile, null) : 0);
@@ -387,15 +392,11 @@ public static class JointJourneys
     public static string WaysText(JointPartner? partner, Map home, Settlement town, ResearchProjectDef project)
     {
         double cost = Math.Max(1f, project.Cost);
-        double Work(JointWay way) => Math.Max(JointResearch.LeastWork(project, way), partner == null ? 0f : JointResearch.NextWork(partner, way));
         var ways = new List<(double Hours, string Text)>();
-        if (!NoRadio(town) && JointResearch.MailHours(Work(JointWay.Mail), cost, home, town) is { } mail) ways.Add((mail, "PhobosRadioJoint_WayMail".Translate(Period(mail).Named("TIME")).Resolve()));
-        double voice = VoiceHours(Work(JointWay.Voice), cost);
-        ways.Add((voice, "PhobosRadioJoint_WayVoice".Translate(Period(voice).Named("TIME")).Resolve()));
-        if (RoadTicks(home, town) is { } there)
+        foreach (JointWayDef way in JointWayDef.InOrder)
         {
-            double road = 2.0 * there / GenDate.TicksPerHour + JointWorkRule.PartnerHours(Work(JointWay.Road), cost, Figures);
-            ways.Add((road, "PhobosRadioJoint_WayRoad".Translate(Period(road).Named("TIME")).Resolve()));
+            double work = Math.Max(JointResearch.LeastWork(project, way), partner == null ? 0f : JointResearch.NextWork(partner, way));
+            if (way.Worker.Hours(work, cost, home, town) is { } hours) ways.Add((hours, way.Worker.HoursText(Period(hours))));
         }
         return "PhobosRadioJoint_Ways".Translate(ways.OrderBy(way => way.Hours).Select(way => way.Text).ToCommaList().Named("WAYS")).Resolve();
     }
@@ -416,6 +417,7 @@ public static class JointJourneys
                 if (partner.town == null || VisitRefusal(partner.town) is not { } why)
                     return (outward ? "PhobosRadioJoint_WaitReadingOut" : "PhobosRadioJoint_WaitReadingBack").Translate(round.visitor.Named("VISITOR"), researcher, left).Resolve();
                 return (outward ? "PhobosRadioJoint_WaitReadingOutStopped" : "PhobosRadioJoint_WaitReadingBackStopped").Translate(researcher, left, why.Named("WHY")).Resolve();
+            case JointRoundStage.Going: return OthersCode.Ask(round.Way, () => round.Way.Worker.WaitText(partner, round), "");
             case JointRoundStage.Packed: return "PhobosRadioJoint_WaitPacked".Translate(town, researcher, HandCarried.WhereText(round.carried).Named("WHERE")).Resolve();
             case JointRoundStage.There:
                 return "PhobosRadioJoint_WaitThere".Translate(researcher, Period(Math.Max(0, round.readyAt - Find.TickManager.TicksGame) / (double)GenDate.TicksPerHour).Named("TIME")).Resolve();
@@ -442,7 +444,7 @@ public static class JointJourneys
             moved++;
             switch (round.stage)
             {
-                case JointRoundStage.ReadingOut: Arrived(partner, round); break;
+                case JointRoundStage.ReadingOut or JointRoundStage.Going: Arrived(partner, round); break;
                 case JointRoundStage.Packed: HandOver(partner, "", town, "testing"); break;
                 case JointRoundStage.There: NotesReady(partner, round); break;
                 case var _ when partner.HomeMap is { } home: Open(partner, round, home); break;

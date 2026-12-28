@@ -54,7 +54,7 @@ public static class MailRoutes
                 break;
             case MailStage.DownToTown:
                 CameDown(item, item.Far, farName, item.FarMap);
-                if (!item.byMicrowave && !item.byRadio) MailEyes.Hop(item.letter, home, item.Far, RadioMailDefOf.PhobosRadio_BySatellite);
+                if (!item.Route.direct) MailEyes.Hop(item.letter, home, item.Far, RadioMailDefOf.PhobosRadio_BySatellite);
                 break;
             case MailStage.Answering:
                 Begin(item, farName, item.Far, item.At);
@@ -77,7 +77,7 @@ public static class MailRoutes
         }
     }
 
-    static PlanetTile TileOf(WorldObject? place) => place is { Destroyed: false } ? place.Tile : PlanetTile.Invalid;
+    internal static PlanetTile TileOf(WorldObject? place) => place is { Destroyed: false } ? place.Tile : PlanetTile.Invalid;
 
     static void Begin(SatelliteMailItem item, string name, WorldObject? place, double at)
     {
@@ -91,7 +91,7 @@ public static class MailRoutes
 
     static void Left(SatelliteMailItem item, WorldObject? from, WorldObject? to, string toName, bool back)
     {
-        if (item.byMicrowave || item.byRadio)
+        if (item.Route.direct)
         {
             PhobosMailWayDef way = WayOf(item);
             List<(string Name, PlanetTile Tile)> passed = Passed(item);
@@ -135,7 +135,7 @@ public static class MailRoutes
 
     static void CameDown(SatelliteMailItem item, WorldObject? to, string toName, Map? home)
     {
-        if (item.byMicrowave || item.byRadio) return;
+        if (item.Route.direct) return;
         PhobosMailWayDef way = RadioMailDefOf.PhobosRadio_BySatellite;
         if (item.satellite is { } satellite && SatelliteMail.GroundUsed(satellite, home) is { Site: WorldObject ground })
         {
@@ -146,23 +146,10 @@ public static class MailRoutes
     }
 
     /// <summary>By which way a piece goes now; a satellite's where it waits for one, and by steps the one it is on, or its next.</summary>
-    public static PhobosMailWayDef WayOf(SatelliteMailItem item) =>
-        item.bySteps ? (item.step ?? item.plan?.FirstOrDefault())?.way ?? RadioMailDefOf.PhobosRadio_ByHF : item.byMicrowave ? RadioMailDefOf.PhobosRadio_ByMicrowave : item.byRadio ? RadioMailDefOf.PhobosRadio_ByDataRadio : RadioMailDefOf.PhobosRadio_BySatellite;
+    public static PhobosMailWayDef WayOf(SatelliteMailItem item) => item.Route.Worker.WayOf(item);
 
     /// <summary>The places a piece passes with no satellite, in order from its home: the towers of its microwave way, or the relays of its data radio. One that moves has no tile.</summary>
-    public static List<(string Name, PlanetTile Tile)> Passed(SatelliteMailItem item)
-    {
-        var passed = new List<(string, PlanetTile)>();
-        if (item.HomeMap is not { } home) return passed;
-        if (item.byMicrowave && SatelliteMail.Way(home, item.otherHome) is { } way)
-        {
-            foreach ((BackboneLink link, bool forward) in Backbone.Links(way))
-                if ((forward ? link.b.place : link.a.place) is { } site && site != item.otherHome) passed.Add((site.LabelCap, TileOf(site)));
-        }
-        else if (item.byRadio && SatelliteMail.RadioWay(home, item.Far) is { } radio)
-            foreach (RelayNode relay in radio.Through) passed.Add((relay.Label.CapitalizeFirst(), WorldPlaces.OnSurface(relay.Tile) ? relay.Tile : PlanetTile.Invalid));
-        return passed;
-    }
+    public static List<(string Name, PlanetTile Tile)> Passed(SatelliteMailItem item) => item.Route.Worker.Passed(item);
 
     /// <summary>The marks of what came straight from one place to another, with nothing to note on the way.</summary>
     public static List<MailPostmark> Straight(WorldObject from, WorldObject to, PhobosMailWayDef way, double left, double came) =>

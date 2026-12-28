@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    What joint research is made of, as data (Radio 0.583.0; docs/development/research-letters-and-payback.md, slice rw-s2, RW24 and RW37): the kinds of paper, the ways a round goes to
+    a town, and what a town gives back. Another mod adds its own beside these: docs/modding/radio-framework.md says how. Saves hold the defNames of papers and ways.
+  -->
+
+  <!-- Papers. Their words are the pack PhobosRadio_JointPaperWords (JointPapers.xml), which asks for each with stage==. -->
+  <Phobos.Radio.JointPaperKindDef>
+    <defName>PhobosRadio_PaperFindings</defName>
+    <label>first findings</label>
+    <order>0</order>
+    <stage>0</stage>
+    <!-- A third of the way through the project. -->
+    <writtenAt>0.3333333</writtenAt>
+  </Phobos.Radio.JointPaperKindDef>
+
+  <Phobos.Radio.JointPaperKindDef>
+    <defName>PhobosRadio_PaperMethod</defName>
+    <label>method</label>
+    <order>10</order>
+    <stage>1</stage>
+    <writtenAt>0.6666667</writtenAt>
+  </Phobos.Radio.JointPaperKindDef>
+
+  <Phobos.Radio.JointPaperKindDef>
+    <defName>PhobosRadio_PaperResults</defName>
+    <label>results</label>
+    <order>20</order>
+    <stage>2</stage>
+    <withLastWord>true</withLastWord>
+  </Phobos.Radio.JointPaperKindDef>
+
+  <!-- The ways of a round. -->
+  <Phobos.Radio.JointWayDef>
+    <defName>PhobosRadio_RoundByMail</defName>
+    <label>by mail</label>
+    <workerClass>Phobos.Radio.Services.JointWayByMail</workerClass>
+    <order>0</order>
+    <byItself>true</byItself>
+    <said>mail</said>
+    <letterKilobytes>2</letterKilobytes>
+  </Phobos.Radio.JointWayDef>
+
+  <Phobos.Radio.JointWayDef>
+    <defName>PhobosRadio_RoundByVoice</defName>
+    <label>read out by a visitor</label>
+    <workerClass>Phobos.Radio.Services.JointWayByVoice</workerClass>
+    <order>10</order>
+    <byItself>true</byItself>
+    <said>voice</said>
+    <readOut>true</readOut>
+  </Phobos.Radio.JointWayDef>
+
+  <Phobos.Radio.JointWayDef>
+    <defName>PhobosRadio_RoundByRoad</defName>
+    <label>in a case, by road</label>
+    <workerClass>Phobos.Radio.Services.JointWayByRoad</workerClass>
+    <order>20</order>
+    <said>road</said>
+  </Phobos.Radio.JointWayDef>
+
+  <!-- What a town gives back for a project done together, beside the points of every round. The last word's letter speaks of a paper, so that is asked first. -->
+  <Phobos.Radio.JointPaybackDef>
+    <defName>PhobosRadio_PaybackLearnt</defName>
+    <label>their own people learnt</label>
+    <workerClass>Phobos.Radio.Services.JointPaybackLearnt</workerClass>
+    <when>Finished</when>
+    <order>0</order>
+  </Phobos.Radio.JointPaybackDef>
+
+  <Phobos.Radio.JointPaybackDef>
+    <defName>PhobosRadio_PaybackPaper</defName>
+    <label>a paper with both names on it</label>
+    <workerClass>Phobos.Radio.Services.JointPaybackPaper</workerClass>
+    <when>LastWord</when>
+    <order>0</order>
+  </Phobos.Radio.JointPaybackDef>
+
+  <Phobos.Radio.JointPaybackDef>
+    <defName>PhobosRadio_PaybackThanks</defName>
+    <label>their thanks</label>
+    <workerClass>Phobos.Radio.Services.JointPaybackThanks</workerClass>
+    <when>LastWord</when>
+    <order>10</order>
+  </Phobos.Radio.JointPaybackDef>
+</Defs>

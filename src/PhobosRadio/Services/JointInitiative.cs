@@ -130,24 +130,28 @@ public static class JointInitiative
     /// <summary>Whether there is nothing between a town and the colony just now, and the player has not shut the mail to its researcher (Radio 0.184.0).</summary>
     static bool Idle(Settlement town) => !RadioMail.Blocked(town) && JointResearch.PartnerOf(town) is null or { project: null, ask: null, met: null, round: null, lastWord: null };
 
-    /// <summary>A letter is small: data radio or a satellite that serves both brings it at once, and a traveller does from a town that people could walk from.</summary>
-    static JointWay? HowTheyWrite(Map home, Settlement town) =>
-        !JointJourneys.NoRadio(town) && JointResearch.MailHours(0, 1, home, town) != null ? JointWay.Mail : JointJourneys.ByRoad(home, town) ? JointWay.Road : null;
+    /// <summary>The first way there is for a town's letter: by mail where that reaches, and by a traveller from a town that people could walk from.</summary>
+    static JointWayDef? HowTheyWrite(Map home, Settlement town)
+    {
+        foreach (JointWayDef way in JointWayDef.InOrder)
+            if (way.Worker.Writes(home, town)) return way;
+        return null;
+    }
 
-    static void Write(Map home, Settlement town, JointWay way)
+    static void Write(Map home, Settlement town, JointWayDef way)
     {
         JointPartner partner = JointResearch.Meet(town, home);
         partner.ask = Offer(JointAsks.New(partner, home, Figures.favourHours * JointResearch.BestPerHour(home, partner.lastAbout), float.MaxValue, first: true));
         string written = JointLetters.WriteFirst(partner, way, home);
         JointResearch.Keep(partner, "PhobosRadioJoint_AboutFirst".Translate().Resolve(), written);
-        NamedArgument researcher = partner.researcher.Named("RESEARCHER"), place = partner.townName.Named("TOWN");
-        string facts = (way == JointWay.Mail ? "PhobosRadioJoint_FirstMail" : "PhobosRadioJoint_FirstRoad").Translate(researcher, place).Resolve();
+        NamedArgument researcher = partner.researcher.Named("RESEARCHER");
+        string facts = way.Worker.WroteText(partner.researcher, partner.townName);
         string gives = "PhobosRadioJoint_FirstGives".Translate(researcher, Figures.nextShare.ToString("P0").Named("MORE"), RadioRulesDef.Current.jointFavourGoodwill.Named("GOODWILL")).Resolve();
         RadioMail.Research(partner, home, MailGrade.Priority, "PhobosRadioJoint_FirstLabel".Translate(researcher).Resolve(), written, facts + " " + JointAsks.AsksText(partner) + "\n\n" + gives
             + RadioFavours.LetterNote(partner.faction!, RadioRulesDef.Current.jointFavourGoodwill), null, way, Find.TickManager.TicksAbs, offer: true);
         MailBudget.Wrote(home.Parent);
         RadioLog.Add(RadioLogKind.Diplomacy, facts);
-        string variant = way == JointWay.Mail ? "mail" : "road";
+        string variant = way.said;
         if (Seen.Wants("radio.joint-first", null, variant)) Seen.Note("radio.joint-first", null, partner.researcher + ", " + partner.townName + ": " + (partner.ask.def?.label ?? "?"), variant);
     }
 
@@ -299,7 +303,7 @@ public static class JointInitiative
     static void Post(JointPartner partner, string subject, string written, string facts)
     {
         if (partner is not { HomeMap: { } home, town: { } town }) return;
-        RadioMail.Research(partner, home, MailGrade.Priority, subject, written, facts, null, HowTheyWrite(home, town) ?? JointWay.Road, Find.TickManager.TicksAbs);
+        RadioMail.Research(partner, home, MailGrade.Priority, subject, written, facts, null, HowTheyWrite(home, town) ?? JointKindDefOf.PhobosRadio_RoundByRoad, Find.TickManager.TicksAbs);
     }
 
     static void Ask(JointPartner partner)

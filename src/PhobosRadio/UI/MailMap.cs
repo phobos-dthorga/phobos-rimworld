@@ -141,7 +141,7 @@ public sealed class MailMap
             return Mathf.Clamp01(done / legs);
         }
         float share = SatelliteMail.LegShare(item);
-        bool direct = item.byMicrowave || item.byRadio;
+        bool direct = item.Route.direct;
         return item.Stage switch
         {
             MailStage.UpFromHome => direct ? share : share * 0.5f,

@@ -712,9 +712,6 @@ public class RadioRulesDef : Def
     public float jointVisitorLearning = 100f;
     /// <summary>The hours a day somebody is taken to be at the bench, for what a project would gain.</summary>
     public float jointBenchHoursADay = 8f;
-    /// <summary>How far a project has come, as a part of it, when its first and its second paper are written (Radio 0.161.0). The last comes when it is finished.</summary>
-    public float jointPaperFindingsAt = 1f / 3f;
-    public float jointPaperMethodAt = 2f / 3f;
     /// <summary>How near papers must be to go in a folder at once, in cells; those farther off are brought.</summary>
     public float paperReachCells = 3f;
 

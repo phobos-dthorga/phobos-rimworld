@@ -261,6 +261,30 @@
    "slices": [
     "sub-wm-s1"
    ]
+  },
+  {
+   "id": "wm-silo-arms",
+   "question": "Should a strike silo that neighbours know of make them uneasy too, as a missile boat does?",
+   "context": "A neighbour that knows of your missile boat, and is neither your ally nor your client state, has up to 0.1 more war tension with you, under Arms. A strike silo fires the same missiles and is learned of the same ways, but adds nothing today. Either way a silo holds nobody back from war: it stays where it is, so it can be struck first. The coming treaty that limits launchers counts silos and lifts the Arms part for whoever signs it.",
+   "options": [
+    {
+     "id": "yes",
+     "label": "Yes, the same part",
+     "detail": "Knowing of a boat or a silo gives the one part of up to 0.1, never twice. A colony with silos and no boat becomes a little less welcome, and has a reason to sign the treaty."
+    },
+    {
+     "id": "no",
+     "label": "No, only her",
+     "detail": "As it is now. Silos are quiet diplomacy: no neighbour minds them until one is fired."
+    }
+   ],
+   "lean": "yes",
+   "why": "The same missile worries a neighbour as much from a silo as from a boat, and it gives a silo colony a use for the launcher treaty.",
+   "from": "docs/development/strategic-submarine-world.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "sub-wm-s2"
+   ]
   }
  ]
 }

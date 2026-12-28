@@ -9,11 +9,8 @@ using Verse;
 
 namespace Phobos.Radio;
 
-/// <summary>Which of a project's three papers it is. Saved by name.</summary>
-public enum JointPaperStage { Findings, Method, Results }
-
 /// <summary>What a paper says of itself when it is written, all of it kept, so that it reads the same when its project, its town or its authors are gone.</summary>
-public sealed record JointPaperFacts(JointPaperStage Stage, string ProjectName, string ProjectLabel, JointFieldDef? Field, string Home, string HomeAuthor, string HomeAuthorId, string Town,
+public sealed record JointPaperFacts(JointPaperKindDef Kind, string ProjectName, string ProjectLabel, JointFieldDef? Field, string Home, string HomeAuthor, string HomeAuthorId, string Town,
     string TownAuthor, string Faction, TechLevel Tech, Color Colour, bool Gilt, long At, int Seed);
 
 /// <summary>
@@ -23,7 +20,8 @@ public sealed record JointPaperFacts(JointPaperStage Stage, string ProjectName, 
 /// </summary>
 public class JointPaper : Book, IPhobosStudyProgress
 {
-    JointPaperStage stage;
+    JointPaperKindDef? kind;
+    string kindLabel = "";
     string projectName = "", projectLabel = "?", home = "?", homeAuthor = "?", homeAuthorId = "", town = "?", townAuthor = "?", faction = "";
     JointFieldDef? inField;
     TechLevel tech = TechLevel.Industrial;
@@ -34,7 +32,12 @@ public class JointPaper : Book, IPhobosStudyProgress
     float read;
     bool startSpent;
 
-    public JointPaperStage Stage => stage;
+    /// <summary>What kind of paper it is; null once the mod it came from is gone.</summary>
+    public JointPaperKindDef? Kind => kind;
+    /// <summary>The same in words: the kind's own, or as it was called when it was written.</summary>
+    public string KindLabel => kind?.label ?? kindLabel;
+    /// <summary>Where it stands among the papers on its project.</summary>
+    public int Order => kind?.order ?? int.MaxValue;
     /// <summary>Its project's name in code, kept as text: the project may be another mod's, and that mod gone.</summary>
     public string ProjectName => projectName;
     public string ProjectLabel => projectLabel;
@@ -60,7 +63,8 @@ public class JointPaper : Book, IPhobosStudyProgress
     public static JointPaper Make(JointPaperFacts facts)
     {
         var paper = (JointPaper)ThingMaker.MakeThing(JointResearchDefOf.PhobosRadio_JointPaper);
-        paper.stage = facts.Stage;
+        paper.kind = facts.Kind;
+        paper.kindLabel = facts.Kind.label ?? facts.Kind.defName;
         paper.projectName = facts.ProjectName;
         paper.projectLabel = facts.ProjectLabel;
         paper.inField = facts.Field;
@@ -117,7 +121,16 @@ public class JointPaper : Book, IPhobosStudyProgress
     public override void ExposeData()
     {
         base.ExposeData();
-        Scribe_Values.Look(ref stage, "PhobosPaperStage");
+        Scribe_Defs.Look(ref kind, "PhobosPaperKind");
+        Scribe_Values.Look(ref kindLabel, "PhobosPaperKindLabel", "");
+        if (Scribe.mode == LoadSaveMode.LoadingVars && kind == null && kindLabel.Length == 0)
+        {
+            // From before Radio 0.583.0, when a paper kept one of three stages: the first of them was left out of the save. One written since names its kind in words as well.
+            string? stage = null;
+            Scribe_Values.Look(ref stage, "PhobosPaperStage");
+            kind = OldKinds.Paper(stage);
+            kindLabel = kind?.label ?? "";
+        }
         Scribe_Values.Look(ref projectName, "PhobosPaperProject", "");
         Scribe_Values.Look(ref projectLabel, "PhobosPaperProjectLabel", "?");
         Scribe_Defs.Look(ref inField, "PhobosPaperField");

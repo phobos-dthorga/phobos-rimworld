@@ -189,6 +189,9 @@ figures the radio reads. `Common/Defs/Radio/Upgrades.xml` has ours.
   - Its worker gives the things to choose from (`Choices`), makes what crosses (`Pack`), and acts when it is there (`Reached`, with `HomePrinting.Take` for a thing to print) or answered (`AnsweredHome`).
   - Shipped ones: `HomeDataLetter`, `HomeDataPicture`, `HomeDataBook`, `HomeDataLesson`, `HomeDataDrawings`.
 - **A kind of mail sent from a window of its own** is the same Def with `fromItsOwnWindow`: the mail window does not offer it, and code sends it with `SatelliteMail.SendSized`, each piece of a size of its own. Its worker may act when an answer is home (`Answered` with the piece, the home and the town) and when a piece will not come back (`Lost`). Shipped one: `SatelliteMailJointResearch`.
+- **What carries mail** is a `Phobos.Radio.MailRouteDef` with a `MailRouteWorker` (Radio 0.583.0; ours are in `MailRoutes.xml`). Every piece asks them in their `order`, and the first whose `Takes` says yes has it.
+  - `way` is the word on its postmark. `direct` is for one that crosses in a single leg; `MailRule.AdvanceDirect` moves bits at a speed for you.
+  - **Keep your `order` below 1000**: the satellite's is last, and takes whatever nothing else will.
 - **What may go by mailbag** needs no code: an `asked` kind whose answer is too big for HF, or a `betweenHomes` and `oneWay` kind that is, is offered by mailbag where nothing on the air takes it. When the bag is opened, `Answered` is called for a town's and `Reached` for another home's.
 - **What a kind of mail leaves in the inbox**: a worker posts with `Phobos.Framework.Mail.PhobosMail.Deliver` ([the colony's mail](../framework-modding.md#the-colonys-mail-framework-04390)), **never with a game letter**.
   - The piece has its `grade`, and its `marks`: the postmarks of the legs it has crossed, for the message's own.
@@ -276,10 +279,19 @@ figures the radio reads. `Common/Defs/Radio/Upgrades.xml` has ours.
   - `metText` does not say how it goes to the town: the code adds that.
   - A manner's lines use `[asked]`, not `[hours]`.
   - A field's `samples` are the categories a town good at it asks for, and its `helperSkill` (`Medicine` or `Construction`) whose help by radio gets better; by how much is `helperLevels` and `helperMostLevels` in `jointWork`, and what saying no costs is `jointAskRefusedGoodwill` in `RadioRulesDef`.
-- **What a joint paper says** is the rule pack `PhobosRadio_JointPaperWords`, with `r_title` and `r_summary`; the comment at the top of `JointPapers.xml` lists its facts and questions.
-  - When papers are written, and how near counts as together, are `jointPaperFindingsAt`, `jointPaperMethodAt` and `paperReachCells` in `RadioRulesDef`.
+- **A kind of joint paper** is a `Phobos.Radio.JointPaperKindDef` (Radio 0.583.0; ours are in `JointKinds.xml`). **One needs no code**: [an example](mail-and-data.md#a-joint-paper-of-your-own-radio-05830).
+  - `writtenAt` is how far a project has come when it is written, as a part of it; `withLastWord` has it come with the town's last word instead. Each kind is written once a game for each project.
+  - `words` is its rule pack, with `r_title` and `r_summary`; the comment at the top of `JointPapers.xml` lists the facts and questions. With none it shares ours, by its `stage`.
+  - With a `workerClass` (a `JointPaperKindWorker`), `Due` says when it is written and `Tell` gives its words more to use. `JointPapers.Write` has one written at any time.
+  - How near counts as together is `paperReachCells` in `RadioRulesDef`.
   - A paper's start and reading time, and a folder's room, are on the two things' book comps (`startPart`, `readHours`, `room`).
   - Every building of the game's bookcase class gets the **Papers** button by itself.
+- **A way a round goes to a town** is a `Phobos.Radio.JointWayDef` with a `JointWayWorker` (Radio 0.583.0): why it cannot go (`Refusal`), how it sets out (`SetOut`), how long it takes (`Hours`) and what is said of it.
+  - `said` is what the letters ask with `way==`, so **give yours a word of its own and the manners lines for it**, or say one of ours (`mail`, `voice`, `road`) where it fits.
+  - `byItself` lets rounds go by it unasked. Without it the way is the player's choice, in a menu beside the case for the road.
+  - A way hands the round to one of ours (`JointJourneys.Pack`, `SetOutByVoice`) or keeps it: it sets `JointRoundStage.Going`, moves it on in `Hour`, and calls `JointJourneys.Arrived`.
+- **Something a town gives back for a finished project** is a `Phobos.Radio.JointPaybackDef` with a `JointPaybackWorker` (Radio 0.583.0): `when` is `Finished` or `LastWord`, `Has` asks the town whether it has it, and `Give` gives it and returns what to say.
+  - **Give only what the town really has**, and nothing for a letter being opened.
 
 ### Telescopes
 
@@ -295,6 +307,14 @@ figures the radio reads. `Common/Defs/Radio/Upgrades.xml` has ours.
 - **How fast somebody works out a tape** is the stat `PhobosRadio_TapeSpeed`, times their research speed. Give it from a gene, a trait, an expertise or gear.
 - **The figures of play** are on the `Phobos.Radio.TelescopeRulesDef` `PhobosRadio_TelescopeRules`: points, hours, how many pulsars make a clock, the oven, the signal, guests. The names finders give are the `RulePackDef` `PhobosRadio_TelescopeNames` (roots `r_rock` and `r_odd`, with the fact `[finder]`).
 - **Dev buttons** are on a selected telescope: **Fill tapes**, **Work out all tapes**, **Rock**, **Odd signal**, **Other mods**, **Somebody asks for hours**.
+
+### Something that deters a war
+
+- **A weapon or vessel of yours that makes a neighbour think twice** is a class with `Phobos.Radio.Services.IPhobosDeterrent`, added once at start-up with `Deterrents.Add(new Yours())` (Radio 0.584.0).
+  - `Of(power, other)` says what it makes of one side now: `Holds`, `Found`, `Empty` or `None`, the thing it rests on, and whether its owner can tell that they know.
+  - `Worry(power, other)` says how uneasy that side is, 0 to 1: the Arms part of tension.
+  - Answer from facts, never by chance, and cheaply: it is asked at each quadrum's turn and twice a second while the tensions window is open. It bears on wars only, never on raids.
+- **The figures** are `deterredHopeMargin` and `armsWeight` under `wars` on `RadioRulesDef`.
 
 ## Microwave dishes and bands
 

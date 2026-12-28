@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    A joint research paper with no code at all: an outline, written once a tenth of a project shared with a town is done. Everything else (who signs it, printing it, the shelf, the folder, the
+    small start it gives) is D'thorga Radio Framework's.
+  -->
+  <Phobos.Radio.JointPaperKindDef>
+    <defName>DthorgaMailExample_Outline</defName>
+    <label>outline</label>                    <!-- what the lists of papers call it -->
+    <order>-10</order>                        <!-- before our three, which are 0, 10 and 20 -->
+    <writtenAt>0.1</writtenAt>                <!-- once a tenth of the project is done -->
+    <words>DthorgaMailExample_OutlineWords</words>
+  </Phobos.Radio.JointPaperKindDef>
+
+  <!-- The facts and questions are listed at the top of the framework's JointPapers.xml. Every title should name the project. -->
+  <RulePackDef>
+    <defName>DthorgaMailExample_OutlineWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_title->[project]: what we mean to find out</li>
+        <li>r_title->a plan for [project], from [home] and [town]</li>
+        <li>r_summary->[plan] [share]</li>
+
+        <li>plan->We have begun on [project], and before we go further we write down what we expect, so that nobody can say afterwards we knew it all along.</li>
+        <li>plan->This is the order in which we mean to go about [project]. It will not survive the first month, and we print it so that you can see where it broke.</li>
+        <!-- A line that uses [field] asks first whether there is one. -->
+        <li>plan(hasField==true)->What is known of [project] is scattered through [field]. We list what we shall try, and what others have tried already.</li>
+
+        <li>share->[researcher] at [town] takes the first half and [colonist] at [home] the second, and each will check the other's.</li>
+        <li>share->The work is divided between [home] and [town], and the doubts are held in common.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+</Defs>

@@ -132,6 +132,7 @@ development mode makes, for testing.)
    map while she travels.
 
 - **A faction you are not at war with becomes your enemy when the missile lands.**
+- **At sea and not found, she keeps others from starting a war with you**: [the world and your missile boat](missile-boat-and-the-world.md).
 - **She launches only on the surface or at launch depth (50 m)**, holding steady: deep, or while changing depth, the button is greyed
   and says why.
 - **Every launch is loud**: listeners nearby can hear where she is.
@@ -174,7 +175,7 @@ With D'thorga Signals and Society, press **Launch control** among her buttons an
 - **How she stands**: her weight, trim, list, power, heat and air as gauges.
 - **Keeping her**: what is worn, what its refit takes, and her overhaul.
 - **Her two crews**, to name and to call aboard.
-- **What we know they know**: [who you can tell knows of her](#who-knows-of-her), and how you can tell.
+- **What we know they know**: [who you can tell knows of her](missile-boat-and-the-world.md#who-knows-of-her), and how you can tell.
 
 **Fill the watches** splits whoever is aboard into three watches of eight hours, fewer and longer with too few hands. **Name her captain** picks who
 commands her and stands no watch. She will not go deeper with nobody able to stand her helm or her ballast panel.
@@ -221,23 +222,6 @@ easiest to find while she charges.**
 - **Her caravan's text at sea** says how far off she can be heard, and whether most of it is her machines. **Her window** sets her machines
   against her own way through the water.
 - **Her own noise deafens her listening array** too.
-
-## Who knows of her
-
-**Once a faction knows she exists, it never forgets. Where she is, it knows only for a while.** At her berth, everyone who knows of her knows
-where to find her. At sea she can slip away.
-
-| How they learn | How long they know where she is | How to stop it |
-| --- | --- | --- |
-| Their boat hears her, or their sonar finds her with a ping | 6 hours | Go slowly and deep, with her machines quiet |
-| Their people see her at sea | 6 hours | Stay under, and keep her masts down |
-| Their listeners hear her radar | 6 hours | Leave the radar off |
-| Their satellite pictures her at her berth by day | 5 days, or until a picture shows her berth empty | A roof over her berth |
-| Raiders who get away from where she lay tell of her | Only that she exists | Let none get away |
-
-- **Her window lists who you can tell knows of her.** Whoever only listened, or has a satellite you don't know of, is not in the list.
-- **A strike silo is known the same way**, and stays where it is.
-- **Nothing more comes of it yet**: no raid comes for her because of it.
 
 ## When she is holed, and lost
 

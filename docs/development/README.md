@@ -123,7 +123,7 @@ research or design with nothing built, and **living** means kept current by ever
 - [Her yard: building her, keeping her, and the tools](strategic-submarine-yard.md) (17 Dec 2026): Part L, YD1-YD34. Built; pictures of her stages to come.
 - [Her people](strategic-submarine-people.md) (18 Dec 2026): the submarine's Part E, PE1-PE36: watches, comforts, daylight, mail, sickness. Built.
 - [Loss, escape and raising her](strategic-submarine-loss.md) (18 Dec 2026): Part K, LS1-LS34: loss, escape, rescue, the wreck. LS1-LS9 built, the rest not.
-- [What the world makes of her](strategic-submarine-world.md) (18 Dec 2026): Part I, WM1-WM38: deterrence, treaties, ports, strikes. Built: who knows of her.
+- [What the world makes of her](strategic-submarine-world.md) (18 Dec 2026): WM1-WM38. Built: who knows of her, deterrence. Left: strikes, ports, treaties.
 - [Depth, being found and being hit](submarine-finding-and-depth.md) (15 Dec 2026): Part F: depth ladder, finding by sums. Built.
 - [Signals and knowing where she is](submarine-signals.md) (15 Dec 2026): Part G: VLF, ELF, her fix; VL1 to VL20. Slices 1 to 3 built; the rest on cards.
 - [Places that sleep](places-that-sleep.md) (16 Dec 2026): far camps and second maps rest or sleep; PS1-PS16. Slices 1 and 2 built (rest, settling up).
@@ -254,7 +254,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [A laptop, a pocket terminal and a phone](radio-pocket-computers.md) (4 Dec 2026): mail, text, cells, letters. Letters' faults built; devices design only.
 - [A radio station for music and talk](radio-broadcast-station.md) (4 Dec 2026): hosts, tapes, fans, crews, towns; BR1 to BR49. Design only.
 - [Care, friends and frenemies by mail](radio-care-mail.md) (5 Dec 2026): therapy, tapes, pen pals; CL1-CL44. Built whole (0.227.0); six pictures wait.
-- [Research, letters and payback](research-letters-and-payback.md) (29 Dec 2026): real papers, a mail budget; RW1-RW61. Design only; `rw-s1` has its go.
+- [Research, letters and payback](research-letters-and-payback.md) (29 Dec 2026): RW1-RW61. Built: `rw-s1`, `rw-s2`; `rw-s3` to `rw-s6` have their go.
 - [A living region](living-region.md) (4 Dec 2026): towns' radios, air, crossfire, traffic by land and sea. Slices 1, 2, 4, G, H, I1 built.
 - [A living economy](living-economy.md) (9 Dec 2026): booms and recessions from honest data, RimPacts set by ours, graphs, shares. Slice 1 built (10 Dec).
 - [The living economy: five new directions](living-economy-next.md) (10 Dec 2026): five directions; frost loss and the whole almanac built.
