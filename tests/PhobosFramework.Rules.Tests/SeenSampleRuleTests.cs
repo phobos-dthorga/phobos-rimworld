@@ -25,6 +25,7 @@ public class SeenSampleRuleTests
     [InlineData("patches.mech-power.draw", false)]
     [InlineData("radiation.dose-taken", false)]
     [InlineData("radio.machine-noise-merged", false)]
+    [InlineData("radio.radar-noise", false)]
     [InlineData("Radio.Machine-Noise", false)]
     [InlineData("vehicles.field-refit", false)]
     public void Only_the_named_keys_are_sampled(string key, bool sampled) => Assert.Equal(sampled, SeenSampleRule.Sampled(key));

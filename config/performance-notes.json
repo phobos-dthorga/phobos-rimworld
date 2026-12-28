@@ -14,7 +14,7 @@
     },
     {
       "method": "StuckBelts.WakeIfStuck",
-      "note": "Kept on purpose, waiting for the owner's card belts-stuck-look (29 Dec 2026; docs/development/performance-savings.md, round six). It is the owner's design of 30 Oct 2026 (Factory Additions 0.7.0): 58 ms a minute, 0.034 ms a tick in the recording of 28 Dec 2026, and already cut once (0.19.1). Do not change it without the card's answer."
+      "note": "Kept on purpose, on the owner's answer to card belts-stuck-look (29 Dec 2026: \"Leave it as it is\"; docs/development/performance-savings.md, round six). It is the owner's design of 30 Oct 2026 (Factory Additions 0.7.0): 58 ms a minute, 0.034 ms a tick in the recording of 28 Dec 2026, and already cut once (0.19.1). Nobody knows yet why a belt sticks, so a slower look could leave one standing; find that cause before proposing a change again."
     },
     {
       "method": "BeltGate.PrefixActsAt",

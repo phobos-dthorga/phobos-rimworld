@@ -1,7 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.WorldMap;
 using RimWorld;
+using RimWorld.Planet;
 using Vehicles;
+using Vehicles.World;
 using Verse;
 
 namespace Phobos.VehicleSystems;
@@ -113,11 +116,33 @@ public static class VehicleHolds
         }
         if (depot == null)
         {
-            RimWorld.Planet.PlanetTile near = PhobosSlingWreck.FreeTileNear(map.Tile);
+            PlanetTile near = PhobosSlingWreck.FreeTileNear(map.Tile);
             depot = PhobosSlingWreck.MakeDepot(near.Valid ? near : map.Tile);
         }
         depot.Keep(vehicle);
         return false;
+    }
+
+    /// <summary>
+    /// A depot for what a carrier held when she is destroyed away from any map: shot down over the world map, or lost with a convoy
+    /// (Framework 0.960.0; the owner's answer to card hold-lost-off-map, 29 Dec 2026: "A wreck site on the world map"). It lies on the
+    /// tile beneath her, or the nearest free ground to it, which over the sea is the nearest shore (<see cref="PhobosSlingWreck.FreeTileWithin"/>).
+    /// <b>Ask while she is still held</b>, in a comp's OnDestroy, which Vehicle Framework calls first: once the game has destroyed her,
+    /// nothing holds her and she has no tile. With no tile to be found at all, the depot lies beside the player's home; null, with a
+    /// line in the log, only when there is no home either. Agent choices, for the owner to revise: the nearest shore over the sea, and
+    /// that what was carried is not harmed by the carrier's fall.
+    /// </summary>
+    internal static PhobosSlingWreck? DepotOffMap(VehiclePawn carrier)
+    {
+        PlanetTile under = carrier.ParentHolder is AerialVehicleInFlight { Flying: true } flight ? FlightPlace.TileUnder(flight) : WorldPlaces.TileOf(carrier);
+        if (!under.Valid) under = Find.AnyPlayerHomeMap?.Tile ?? PlanetTile.Invalid;
+        if (!under.Valid)
+        {
+            VehicleSystemsMod.Logger.Warn(carrier.LabelShort + " was destroyed away from any map with vehicles aboard, and no place on the world could be found for them.");
+            return null;
+        }
+        PlanetTile free = PhobosSlingWreck.FreeTileWithin(under);
+        return PhobosSlingWreck.MakeDepot(free.Valid ? free : under);
     }
 
     /// <summary>Whether there is room behind the ramp for a vehicle facing this way, and where.</summary>

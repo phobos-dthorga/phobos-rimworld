@@ -64,6 +64,19 @@ public static class TankRule
         return whole > 0 || limit < unitsPerItem ? whole : 1;
     }
 
+    /// <summary>A count this close below a whole item is that item: a load pumped in by items and never leaked reads a hair under.</summary>
+    const float ItemSlack = 0.001f;
+
+    /// <summary>
+    /// The whole items a load makes when its tank ends with the load still in it (Framework 0.960.0): counted down, never up, so no item
+    /// comes from nothing. What is left over, less than one item, is let go as the pump lets its dregs go.
+    /// </summary>
+    public static int ItemsSetDown(float units, float unitsPerItem)
+    {
+        if (unitsPerItem <= 0f || units <= 0f || float.IsNaN(units)) return 0;
+        return (int)MathF.Floor(units / unitsPerItem + ItemSlack);
+    }
+
     /// <summary>
     /// The tank units a building's fuel store stands for (Framework 0.349.0): the game counts a refuelable building's store as items times
     /// its fuel multiplier, and a tank counts unitsPerItem to the item (one to a wastepack since Framework 0.632.0). Nothing for a broken figure.

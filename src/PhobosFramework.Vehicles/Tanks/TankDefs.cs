@@ -109,6 +109,20 @@ public class PhobosTankContentsDef : Def
         }
     }
 
+    /// <summary>The item this load is set down as when its tank ends with the load still in it, and how many units make one (Framework
+    /// 0.960.0): its item port's thing, such as chemfuel. Null for a load no item stands for, which can only spill.</summary>
+    public (ThingDef item, float units)? ItemForm
+    {
+        get
+        {
+            foreach (TankPort port in ports)
+            {
+                if (port is Port_Items { thing: { } item, unitsPerItem: > 0f } items) return (item, items.unitsPerItem);
+            }
+            return null;
+        }
+    }
+
     public bool IsFood => foodStatus switch
     {
         TankFoodStatus.Food => true,

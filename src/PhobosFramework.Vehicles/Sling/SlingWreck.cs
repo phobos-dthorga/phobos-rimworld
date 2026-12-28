@@ -183,6 +183,29 @@ public class PhobosSlingWreck : MapParent, IThingHolder, IPhobosVehicleHolder
         return PlanetTile.Invalid;
     }
 
+    /// <summary>The most tiles looked over for ground a site can lie on (authored: about eighty tiles out over open sea).</summary>
+    const int MostTilesSearched = 20000;
+
+    /// <summary>
+    /// The nearest tile where a wreck or a depot can lie, however far (Framework 0.960.0): this tile or one beside it first
+    /// (<see cref="FreeTileNear"/>), then outward tile by tile, over sea and land alike, to the first that is free. For what comes down
+    /// far from land, such as a carrier lost over the sea. Invalid only when nothing free lies within the search. One look outward
+    /// from one place, for something that happens rarely: never ask it every tick.
+    /// </summary>
+    public static PlanetTile FreeTileWithin(PlanetTile tile)
+    {
+        PlanetTile near = FreeTileNear(tile);
+        if (near.Valid || !tile.Valid) return near;
+        PlanetTile found = PlanetTile.Invalid;
+        tile.Layer.Filler.FloodFill(tile, _ => true, (PlanetTile at) =>
+        {
+            if (!Free(at)) return false;
+            found = at;
+            return true;
+        }, MostTilesSearched);
+        return found;
+    }
+
     /// <summary>
     /// The tile under a point on the globe, found by walking from a nearby tile to whichever neighbour is closer until none is (an aircraft's
     /// own tile can be where its leg of the flight began). Vehicle Framework's own finder reads every tile on the planet, and is not used.

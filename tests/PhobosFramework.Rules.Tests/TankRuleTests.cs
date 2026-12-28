@@ -36,6 +36,19 @@ public class TankRuleTests
     public void NothingToMoveMovesNothing(float most, float unitsPerItem, float limit) =>
         Assert.Equal(0, TankRule.WholeItems(most, unitsPerItem, limit));
 
+    [Theory]
+    [InlineData(3300f, 1f, 3300)]
+    [InlineData(74.9996f, 1f, 75)]
+    [InlineData(74.6f, 1f, 74)]
+    [InlineData(89f, 30f, 2)]
+    [InlineData(0.6f, 1f, 0)]
+    [InlineData(0f, 1f, 0)]
+    [InlineData(-3f, 1f, 0)]
+    [InlineData(50f, 0f, 0)]
+    [InlineData(float.NaN, 1f, 0)]
+    public void ALoadSetDownMakesWholeItemsCountedDown(float units, float unitsPerItem, int items) =>
+        Assert.Equal(items, TankRule.ItemsSetDown(units, unitsPerItem));
+
     [Fact]
     public void AStoreOfWholePacksIsThirtyUnitsAPack() => Assert.Equal(300f, TankRule.UnitsInStore(10f, 1f, 30f), 3);
 

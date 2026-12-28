@@ -218,6 +218,27 @@ public sealed class CompPhobosHold : VehicleComp, IThingHolder, IVehicleCarriedL
             }, target => { if (target.Thing is VehiclePawn other) Load(other); });
     }
 
+    /// <summary>
+    /// Destroyed away from any map with vehicles aboard, they wait at a depot on the world map beneath her, with whoever is inside them
+    /// (Framework 0.960.0; the owner's answer to card hold-lost-off-map, 29 Dec 2026: "A wreck site on the world map"). Before, they were
+    /// left held by a hold that no longer existed, on no map and in no place. Done here and not in PostDestroy: Vehicle Framework calls
+    /// this while her flight or convoy still holds her, the last moment her place on the world can be read. On a map, PostDestroy
+    /// below puts them out beside her.
+    /// </summary>
+    public override void OnDestroy()
+    {
+        base.OnDestroy();
+        if (held.Count == 0 || Vehicle.Spawned) return;
+        if (VehicleHolds.DepotOffMap(Vehicle) is not { } depot) return;
+        foreach (VehiclePawn vehicle in held.InnerListForReading.ToList())
+        {
+            depot.Keep(vehicle);
+            if (vehicle.Faction == Faction.OfPlayer)
+                Messages.Message("PhobosHold_MsgLostToDepot".Translate(Vehicle.LabelShort.Named("VEHICLE"), vehicle.LabelShort.Named("LOAD")).Resolve(), depot,
+                    MessageTypeDefOf.NegativeEvent);
+        }
+    }
+
     public override void PostDestroy(DestroyMode mode, Map? previousMap)
     {
         base.PostDestroy(mode, previousMap);

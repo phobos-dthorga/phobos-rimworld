@@ -124,8 +124,9 @@ class TestEvidenceMapTests(unittest.TestCase):
         self.assertEqual(set(), sampled - self.mapped, 'sampled keys no row of config/test-evidence.json names')
 
     # A sampled key that a row picks by its detail, known and waiting for the owner's answer: the key and the row, and its card in
-    # config/decisions.json. Take the line out in the change that acts on the card.
-    SAMPLED_BY_DETAIL = {('radio.machine-noise', '931'): 'seen-radar-note'}
+    # config/decisions.json. Take the line out in the change that acts on the card. None waits now: row 931's radar has a note of its
+    # own (radio.radar-noise, Radio 0.580.1).
+    SAMPLED_BY_DETAIL: dict = {}
 
     def test_a_sampled_key_is_not_picked_by_its_detail(self):
         """Framework 0.959.0 (found on 28 Dec 2026): a session notes the first ten things of a sampled key's case, whichever the code

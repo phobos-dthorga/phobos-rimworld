@@ -28,6 +28,8 @@ public sealed class MachineNoiseProfile
     public float SoundHitPoints;
     public NoiseWhen When = NoiseWhen.PowerOn;
     public bool Computer;
+    /// <summary>A radar of ours (Radio 0.580.1): counted as noise, it writes a seen-in-play note of its own, read from the Def once.</summary>
+    public bool Radar;
 
     /// <summary>Whether it is only standing by now (Radio 0.158.0). A bench is looked at through the cell its worker stands on, so this costs a
     /// look at one cell for a bench and nothing for most machines.</summary>
@@ -140,7 +142,16 @@ public static class MachineNoiseProfiles
             profile.Computer = tag.computerNoise;
         }
         if (def.useHitPoints && !def.MadeFromStuff) profile.SoundHitPoints = def.GetStatValueAbstract(StatDefOf.MaxHitPoints);
+        profile.Radar = HasRadar(def);
         return profile.Kind == NoiseKind.Quiet ? null : profile;
+    }
+
+    static bool HasRadar(ThingDef def)
+    {
+        if (def.comps == null) return false;
+        foreach (CompProperties props in def.comps)
+            if (props.compClass != null && typeof(Phobos.Radio.CompRadar).IsAssignableFrom(props.compClass)) return true;
+        return false;
     }
 
     static void Guess(MachineNoiseProfile profile, NoiseLayer layer, NoiseKind kind, string why, RadioMachineNoiseDef rules)

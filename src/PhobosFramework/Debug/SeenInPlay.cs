@@ -19,6 +19,8 @@ namespace Phobos.Framework.Debug;
 /// once a session per key, case and thing (a few keys only for the first ten things of a case, Framework 0.863.0), and with dev mode and the second setting on, a message says when a listed test happened.
 /// Framework 0.877.0 (docs/development/accepting-tests.md, TA5): a result that did not hold is written too, even after a good one, so
 /// "no fault noted" means something; our own errors and each session's start are noted by <see cref="OwnErrors"/>.
+/// Framework 0.960.0 (the owner's answer to card seen-log-lines, 29 Dec 2026: "One log line for each key and case, each start"): the
+/// file keeps every note, and the log one line for each key and case a session, since the test list reads the file and never the log.
 /// </summary>
 public static class SeenInPlay
 {
@@ -34,6 +36,10 @@ public static class SeenInPlay
     static readonly ConcurrentDictionary<(string Key, string Variant), int> sampledThisSession = new();
     /// <summary>What went wrong this session (Framework 0.877.0), apart from what was seen working: a good first result never hides a bad second.</summary>
     static readonly ConcurrentDictionary<(string Key, string Variant, int Thing), bool> failedThisSession = new();
+    /// <summary>The keys and cases the log has had a line for this session (Framework 0.960.0): the file takes every note, the log the first of
+    /// each. About 1,450 notes in the ten minutes after a load were each a log line, against the 400 Info lines the log allows a mod in that
+    /// time, so hundreds were held back and other lines of ours with them.</summary>
+    static readonly ConcurrentDictionary<(string Key, string Variant), bool> loggedThisSession = new();
     static readonly HashSet<string> rowsSaidThisSession = new();
     static readonly object gate = new();
     static bool failureLogged;
@@ -88,18 +94,26 @@ public static class SeenInPlay
         if (!(failed ? failedThisSession : seenThisSession).TryAdd(SeenLineRule.Identity(key, variant, on?.thingIDNumber), true)) return;
         if (!failed && SeenSampleRule.Sampled(key)) sampledThisSession.AddOrUpdate((key, variant ?? ""), 1, (_, noted) => noted + 1);
         // Built only for a sighting that is new: a thing's ID is text the game puts together each time it is asked.
-        Write(mod, version, key, detail, on?.ThingID, on?.def?.defName, variant, values, failed);
+        // The log gets the first note of each key and case a session; a result that did not hold is a fault, and always gets its line.
+        bool toLog = failed || loggedThisSession.TryAdd((key, variant ?? ""), true);
+        if (toLog && !failed && loggedThisSession.Count == 1)
+            FrameworkMod.Logger.Info("Seen-in-play notes: the log has one line for each kind of note, and " + OutputPath + " has every note.");
+        Write(mod, version, key, detail, on?.ThingID, on?.def?.defName, variant, values, failed, toLog: toLog);
         if (!failed) SayTestRow(key, variant, detail, on);
     }
 
-    /// <summary>Writes one line to the file and to the log, whatever was written before: the caller has asked whether it is wanted.</summary>
+    /// <summary>Writes one line to the file, whatever was written before: the caller has asked whether it is wanted. The log gets its
+    /// line too unless <paramref name="toLog"/> says not: <see cref="Note"/> gives the log only the first note of each key and case a
+    /// session, and every result that did not hold (that a fault always gets its line is the agent's choice, for the owner to revise).
+    /// A caller that writes here itself (our own errors, a session's start) writes few lines, and each goes to the log.</summary>
     internal static void Write(string mod, string version, string key, string? detail, string? onId = null, string? kind = null, string? variant = null,
-        IReadOnlyList<KeyValuePair<string, double>>? values = null, bool failed = false, IReadOnlyList<string>? through = null)
+        IReadOnlyList<KeyValuePair<string, double>>? values = null, bool failed = false, IReadOnlyList<string>? through = null, bool toLog = true)
     {
         string line = SeenLineRule.Line(DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture), key, mod, version, detail,
             onId, kind, variant, values, failed, through);
-        FrameworkMod.Logger.Info((failed ? "seen going wrong: " : "seen in play: ") + key + (string.IsNullOrEmpty(variant) ? "" : " [" + variant + "]")
-            + (string.IsNullOrEmpty(detail) ? "" : " (" + detail + ")") + ", " + mod + " " + version);
+        if (toLog)
+            FrameworkMod.Logger.Info((failed ? "seen going wrong: " : "seen in play: ") + key + (string.IsNullOrEmpty(variant) ? "" : " [" + variant + "]")
+                + (string.IsNullOrEmpty(detail) ? "" : " (" + detail + ")") + ", " + mod + " " + version);
         try
         {
             string path = OutputPath;

@@ -278,6 +278,11 @@ public sealed class NoiseService
         string layer = LayerWord(profile.Layer);
         if (Seen.Wants("radio.machine-noise", building, layer))
             Seen.Note("radio.machine-noise", building, profile.Why + ", " + level.ToString("0") + " dBm at 1 m", layer);
+        // A radar counted has a note of its own (Radio 0.580.1, row 931; the owner's answer to card seen-radar-note, 29 Dec 2026: "A note
+        // of its own for the radar"). The note above is sampled, the first ten machines of each layer a session, so one radar among
+        // hundreds of machines might never be among them; this one is never sampled, and is asked only of a radar.
+        if (profile.Radar && Seen.Wants("radio.radar-noise", building, layer))
+            Seen.Note("radio.radar-noise", building, building.def.label + ": " + profile.Why + ", " + level.ToString("0") + " dBm at 1 m", layer);
     }
 
     /// <summary>The case of the standing-by note, by the names the test list knows them by (row 1064): the rest's own name, kept, not made at each ask.</summary>

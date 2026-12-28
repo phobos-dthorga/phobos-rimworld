@@ -320,8 +320,9 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
     }
 
     /// <summary>
-    /// Taken apart or wrecked on a map with a load aboard, the load spills where she stood, as when a tank is taken off with a load in it
-    /// (Framework 0.959.0: before, the whole load went without a trace or a word, since nothing here heard of her end). Vehicle Framework
+    /// Taken apart or wrecked on a map with a load aboard, the load comes out where she stood, as when a tank is taken off with a load in
+    /// it (Framework 0.959.0: before, the whole load went without a trace or a word, since nothing here heard of her end). It is set down
+    /// as its own item where it has one, and spills only as the last resort (<see cref="ComeOut"/>, Framework 0.960.0). Vehicle Framework
     /// calls this while she still stands on the map, and only <see cref="VehicleAccess.ModeOf"/> knows which end it is. Any other end (sold,
     /// flown off by her own faction) takes the load with her.
     /// </summary>
@@ -330,13 +331,15 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
         base.OnDestroy();
         if (!Vehicle.Spawned || !HasLoad) return;
         if (VehicleAccess.ModeOf(Vehicle, DestroyMode.Vanish) is not (DestroyMode.Deconstruct or DestroyMode.Refund or DestroyMode.KillFinalize)) return;
+        LoadOut came = LoadOut.None;
         foreach (TankCompartment compartment in Compartments)
         {
             if (!compartment.HasLoad) continue;
-            SpillOnGround(compartment.contents, compartment.amount);
+            came |= ComeOut(compartment, compartment.amount);
             compartment.Clear();
         }
-        Tell("PhobosVehicleSystems_TankLostSpilled".Translate(Vehicle.LabelShort.Named("VEHICLE")), MessageTypeDefOf.NegativeEvent);
+        TellCameOut(came, "PhobosVehicleSystems_TankLostSetDown".Translate(Vehicle.LabelShort.Named("VEHICLE")),
+                "PhobosVehicleSystems_TankLostSpilled".Translate(Vehicle.LabelShort.Named("VEHICLE")));
     }
 
     /// <summary>The game's work bar while the pump runs (owner, 12 Nov 2026): the pumped compartment's fill, rising as it fills and
@@ -365,15 +368,21 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
         SyncDamage();
     }
 
-    /// <summary>Taking a tank off with a load in it spills the load: Vehicle Framework has no way to refuse the job (agent's choice, 8 Nov
-    /// 2026, instead of a Harmony patch). A new tank starts clean.</summary>
+    /// <summary>Taking a tank off with a load in it puts the load out: Vehicle Framework has no way to refuse the job (agent's choice, 8 Nov
+    /// 2026, instead of a Harmony patch). Since Framework 0.960.0 it is set down as its own item where it has one, and spills only as the
+    /// last resort (<see cref="ComeOut"/>). A new tank starts clean.</summary>
     void OnTankRemoved()
     {
         if (Fitted != null) return;
         if (HasLoad)
         {
-            foreach (TankCompartment compartment in Compartments) SpillOnGround(compartment.contents, compartment.amount);
-            Tell("PhobosVehicleSystems_TankRemovedSpilled".Translate(Vehicle.LabelShort.Named("VEHICLE")), MessageTypeDefOf.NegativeEvent);
+            LoadOut came = LoadOut.None;
+            foreach (TankCompartment compartment in Compartments)
+            {
+                if (compartment.HasLoad) came |= ComeOut(compartment, compartment.amount);
+            }
+            TellCameOut(came, "PhobosVehicleSystems_TankRemovedSetDown".Translate(Vehicle.LabelShort.Named("VEHICLE")),
+                "PhobosVehicleSystems_TankRemovedSpilled".Translate(Vehicle.LabelShort.Named("VEHICLE")));
         }
         compartments.Clear();
         selected = 0;
@@ -384,21 +393,22 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
         AfterLoadChange();
     }
 
-    /// <summary>Makes the compartments match the tree and the player's setting. What no longer fits is spilled, and the player is told, as when
-    /// a tank is taken off with a load in it.</summary>
+    /// <summary>Makes the compartments match the tree and the player's setting. What no longer fits comes out (<see cref="ComeOut"/>), and the
+    /// player is told, as when a tank is taken off with a load in it.</summary>
     void SyncCompartments()
     {
         EnsureOne();
         int wanted = WantedCompartments;
         while (compartments.Count < wanted) compartments.Add(new TankCompartment());
-        bool spilled = false;
+        bool lost = false;
+        LoadOut came = LoadOut.None;
         for (int i = compartments.Count - 1; i >= wanted; i--)
         {
             TankCompartment extra = compartments[i];
             if (extra.HasLoad)
             {
-                SpillOnGround(extra.contents, extra.amount);
-                spilled = true;
+                came |= ComeOut(extra, extra.amount);
+                lost = true;
             }
             compartments.RemoveAt(i);
         }
@@ -408,12 +418,13 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
         {
             float room = CapacityOf(compartment);
             if (room <= 0f || compartment.amount <= room + 0.5f) continue;
-            SpillOnGround(compartment.contents, compartment.amount - room);
+            came |= ComeOut(compartment, compartment.amount - room);
             compartment.amount = room;
-            spilled = true;
+            lost = true;
         }
-        if (!spilled) return;
-        Tell("PhobosVehicleSystems_TankCompartmentsSpilled".Translate(Vehicle.LabelShort.Named("VEHICLE")), MessageTypeDefOf.NegativeEvent);
+        if (!lost) return;
+        TellCameOut(came, "PhobosVehicleSystems_TankCompartmentsSetDown".Translate(Vehicle.LabelShort.Named("VEHICLE")),
+                "PhobosVehicleSystems_TankCompartmentsSpilled".Translate(Vehicle.LabelShort.Named("VEHICLE")));
         AfterLoadChange();
     }
 
@@ -922,6 +933,77 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
         return null;
     }
 
+    /// <summary>How a load came out of a tank that ended under it: set down as items, spilled, or some of each.</summary>
+    [System.Flags]
+    enum LoadOut
+    {
+        None = 0,
+        SetDown = 1,
+        Spilled = 2,
+    }
+
+    /// <summary>
+    /// Puts out a load whose tank is ending while the vehicle is not being shot at: she is taken apart or wrecked, her tank is taken
+    /// off, or a compartment goes (Framework 0.960.0; the owner's answer to card tank-taken-apart, 29 Dec 2026: "If it's chemfuel, then
+    /// it should 'spill out' as chemfuel itself, not the puddles ... The puddles, etc. are a last resort"). Where the load has an item
+    /// (<see cref="PhobosTankContentsDef.ItemForm"/>) whole items are set down beside her, carrying what the load was made from; less
+    /// than one item is let go, as the pump lets its dregs go. A load with no item, and whatever finds no ground to lie on, spills as
+    /// before. A leak, a hit, an open valve and a burst are damage and still spill (<see cref="SpillOnGround"/>). That taking a tank off
+    /// and losing a compartment follow the same rule is the agent's reading of that answer, for the owner to revise.
+    /// </summary>
+    LoadOut ComeOut(TankCompartment compartment, float units)
+    {
+        PhobosTankContentsDef? fluid = compartment.contents;
+        if (fluid == null || !Vehicle.Spawned || units <= 0f) return LoadOut.None;
+        if (fluid.ItemForm is not { } form)
+        {
+            SpillOnGround(fluid, units);
+            return LoadOut.Spilled;
+        }
+        Map map = Vehicle.Map;
+        int wanted = TankRule.ItemsSetDown(units, form.units);
+        int down = 0;
+        while (down < wanted)
+        {
+            Thing stack = ThingMaker.MakeThing(form.item);
+            int count = Mathf.Min(wanted - down, form.item.stackLimit);
+            stack.stackCount = count;
+            if (stack.TryGetComp<CompIngredients>() is { } made)
+            {
+                foreach (ThingDef ingredient in compartment.ingredients) made.RegisterIngredient(ingredient);
+            }
+            if (GenPlace.TryPlaceThing(stack, Vehicle.Position, map, ThingPlaceMode.Near))
+            {
+                down += count;
+                continue;
+            }
+            // No ground for all of it: part of the stack may have joined stacks already lying there.
+            if (!stack.Destroyed)
+            {
+                down += count - stack.stackCount;
+                if (!stack.Spawned) stack.Destroy();
+            }
+            else down += count;
+            break;
+        }
+        LoadOut came = down > 0 ? LoadOut.SetDown : LoadOut.None;
+        if (down < wanted)
+        {
+            SpillOnGround(fluid, (wanted - down) * form.units);
+            came |= LoadOut.Spilled;
+        }
+        return came;
+    }
+
+    /// <summary>Says how a load came out: one message when it was set down, one when any of it spilled.</summary>
+    void TellCameOut(LoadOut came, string setDown, string spilled)
+    {
+        if ((came & LoadOut.SetDown) != 0) Tell(setDown, MessageTypeDefOf.NeutralEvent);
+        if ((came & LoadOut.Spilled) != 0) Tell(spilled, MessageTypeDefOf.NegativeEvent);
+    }
+
+    /// <summary>What a spill leaves: the load's puddles, its fire where it lights by itself, and its pollution. For a load lost to damage,
+    /// and the last resort for one whose tank ends under it (<see cref="ComeOut"/>).</summary>
     void SpillOnGround(PhobosTankContentsDef? fluid, float units)
     {
         if (fluid == null || !Vehicle.Spawned || units <= 0f) return;

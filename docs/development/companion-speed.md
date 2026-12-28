@@ -593,6 +593,12 @@ nothing kept.** Times are single runs on the owner's PC, on phobos-rimworld, wit
   that way from `radio.machine-noise`, sampled on 23 Dec, so its radar may never be among the ten (`seen-radar-note`; `tests/test_test_evidence.py`
   refuses any other); and sampling cannot bring a load under the log's 400 Info lines a mod in ten minutes, since about 1,050 notes would remain
   with every key sampled (`seen-log-lines`). Keys whose rows count things or read figures were left alone.
+- **Both answered and built, 29 Dec 2026** [O]. `seen-radar-note`, "A note of its own for the radar": a radar of ours counted as noise writes
+  `radio.radar-noise`, never sampled and asked only of a radar, and row 931 reads it (Signals and Society 0.580.1). `seen-log-lines`, "One log
+  line for each key and case, each start": the file keeps every note and the log the first of each key and case a session, with one line a
+  session saying so (Framework 0.960.0, `SeenInPlay.Note`). A result that did not hold always gets its log line, and so do our own errors and
+  each session's start, which are few: both the agent's choices [A]. How many lines that leaves in a load's first ten minutes is to be read
+  from the owner's next start; the card's estimate was about 320.
 
 ### SP18, as built
 

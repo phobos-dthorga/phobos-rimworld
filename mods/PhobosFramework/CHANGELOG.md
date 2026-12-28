@@ -4,6 +4,41 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.960.0] - 2026-12-29 - Draft
+
+The owner's answers of 29 Dec 2026 to the cards 0.959.0 left, acted on in one commit with Signals and Society 0.580.1 (one run of the checks, as for 0.959.0: little CPU to spare). They are
+separate changes. Card tank-taken-apart, "It spills, both ways", with the owner's note that chemfuel should come out as chemfuel itself and puddles are a last resort; card hold-lost-off-map,
+"A wreck site on the world map"; card seen-log-lines, "One log line for each key and case, each start"; card belts-stuck-look, "Leave it as it is", which changes no code
+(config/performance-notes.json). The agent's choices, for the owner to revise: a tank taken off and a compartment lost follow the tank's new rule too; less than one item's worth is let go;
+over the sea the depot lies on the nearest shore, and what was carried takes no harm from the carrier's fall; a result that did not hold always gets its log line. The new texts are four
+messages (a load set down, three ways; a carrier lost with a vehicle aboard). No setting is added, removed or given a new default.
+
+### Changed
+
+- **A tank's load is set down as its own item when its vehicle is taken apart or wrecked.** A load that is also an item, such as chemfuel, now lies where the vehicle stood as that item, and a
+  message says so. It spilled as puddles before. A load with no item still spills, and so does whatever finds no ground to lie on. The same goes for a tank taken off with a load in it,
+  and for a compartment taken off. Less than one item's worth is lost. A leak, a hit and a burst spill as before.
+- **Fewer seen-in-play lines in the log.** With Note features as they are seen working (for testing) switched on, the log has one line for each kind of note each time the game starts, not
+  one for every note: about 1,450 lines in the ten minutes after a load crowded other lines out. The notes' own file still has every note, and a note of something going wrong always gets
+  its line.
+
+### Fixed
+
+- **Vehicles in the hold of a carrier lost away from any map wait at a depot on the world map.** A carrier destroyed in flight over the world map, or with a convoy, left the vehicles in its
+  hold and anyone inside them in no place at all. They now wait at a depot on the tile beneath it, or on the nearest free ground (over the sea, the nearest shore), and a message says so.
+  A trailer's deck does the same.
+
+### For modders
+
+- PhobosTankContentsDef.ItemForm is the item a load is set down as (its item port's thing) and the units that make one; TankRule.ItemsSetDown counts the whole items, down.
+- PhobosSlingWreck.FreeTileWithin finds the nearest tile a depot or wreck can lie on, however far, looking outward over sea and land. For rare events: never ask it every tick.
+- VehicleHolds.DepotOffMap makes the depot for what a carrier held when she is destroyed away from a map. Ask it in a comp's OnDestroy, while she is still held: afterwards she has no tile.
+- SeenInPlay.Write takes toLog: false writes the file's line and no log line.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved. A vehicle an earlier version left in no place is not brought back.
+
 ## [0.959.0] - 2026-12-29 - Draft
 
 The five follow-ups of the audit of 28 Dec 2026, done as one session and one commit with Signals and Society 0.580.0, on the owner's word (little CPU to spare, so one run of the checks for all

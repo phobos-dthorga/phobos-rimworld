@@ -5,6 +5,21 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.580.1] - 2026-12-29 - Draft
+
+The owner's answer of 29 Dec 2026 to card seen-radar-note, "A note of its own for the radar", in one commit with Framework 0.960.0 (one run of the checks, as for 0.580.0). Test row 931 picked
+its radar by the words of a note that has been sampled since 23 Dec 2026, the first ten machines of each kind a session, so one radar among some 950 machines might never be among them. The
+row now reads the new note, radio.radar-noise. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **A radar counted as radio noise is noted for testing every time.** With Note features as they are seen working (for testing) switched on, a radar of ours that counts as a noisy machine
+  writes a note of its own, once a session. Nothing changes in play.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.580.0] - 2026-12-29 - Draft
 
 The radio's share of the audit's follow-ups, in one commit with Framework 0.959.0 on the owner's word (little CPU to spare, so one run of the checks for all five pieces). The savings are those

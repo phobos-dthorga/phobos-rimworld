@@ -96,6 +96,7 @@
   <PhobosAirdrop_InspectBundle>Strapped in, waiting to be de-rigged: {CONTENTS}</PhobosAirdrop_InspectBundle>
   <PhobosFlight_MsgMapGoneCaravan>{VEHICLE} left as the place was given up, and has come down on the world map as a caravan.</PhobosFlight_MsgMapGoneCaravan>
   <PhobosHold_MsgToDepot>There was no room to put {LOAD} out of the wrecked hold: it waits at a depot nearby on the world map.</PhobosHold_MsgToDepot>
+  <PhobosHold_MsgLostToDepot>{VEHICLE} was lost while carrying {LOAD}: {LOAD} waits at a depot nearby on the world map.</PhobosHold_MsgLostToDepot>
   <PhobosAirdrop_MsgGiftDropped>{VEHICLE} dropped its cargo on {PLACE} as a gift.</PhobosAirdrop_MsgGiftDropped>
 
   <!-- World map arrival options -->

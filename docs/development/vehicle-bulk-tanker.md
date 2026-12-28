@@ -154,6 +154,12 @@ Built on the owner's go. Comps and rules are in D'thorga Framework (`src/PhobosF
 **Differences from the design above, each the agent's choice for the owner to revise:**
 
 - **Removing a tank with a load in it spills the load.** Vehicle Framework gives no way to refuse the job, so this needs no Harmony patch.
+  **Since Framework 0.960.0 the load is set down as its own item where it has one** (the owner's answer to card `tank-taken-apart`, 29 Dec
+  2026: "If it's chemfuel, then it should 'spill out' as chemfuel itself, not the puddles, for example. The puddles, etc. are a last
+  resort"). The card asked about a vehicle taken apart or wrecked, and the owner chose the same for both; that a tank taken off and a
+  compartment lost follow it too is the agent's reading [A], for the owner to revise. Whole items only: less than one item is let go, as
+  the pump lets its dregs go. A load with no item, and whatever finds no ground, spills as before. A leak, a hit, an open valve and a
+  burst are damage and still spill (`CompPhobosTank.ComeOut`, `TankRule.ItemsSetDown`).
 - **The insulated tank halves the spoilage clock** (`spoilRate` 0.5). The approved table said it buys time on hot hauls, but a clock that only pauses below 0 °C would give it nothing to do above freezing.
 - **The contamination clause is dropped for fuel:** purging is required before a change of contents, so water cannot follow chemfuel unpurged. Dubs Bad Hygiene's own quality is tracked instead: contaminated water pumped into a tower contaminates it.
 - **A fresh load of something that can freeze arrives 5 °C above its freezing point** and cools in the tank, otherwise an empty tank could never load water in the cold.

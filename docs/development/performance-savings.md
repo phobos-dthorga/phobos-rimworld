@@ -572,13 +572,16 @@ choice here is the agent's, for the owner to revise.
 | "A list for each power net" in the count | Not found in our code: there is one list for a map |
 | An attack run's weapon looked up each tick (`AttackRunWeapons.Find`), its buttons (`RunGizmos`), the pilot's view (`PilotView`), the emission button, a dry dock's lay-down buttons, the abandon-ship look for a shore | **None is in the recording, and none could be**: no aircraft flew or was selected, and no gate or foundering hull was selected. The handoff's rule was to change only what the recording shows. What reading found, for a session with such a recording: find the weapon once in `RunStep` and hand it on; work the pilot's view out once an inspect pane; let `HullLoss.Abandon` find the shore once. None changes an answer |
 | Belts: the gate's table (`BeltGate`) | 18 ms of the minute in `PrefixActsAt`, 0.010 ms a tick. It is a set of numbers looked up, not a table built at each call, and round one's reason holds: the belts' own mod keeps each belt's neighbours |
-| Belts: the look that wakes a stuck belt (`StuckBelts.WakeIfStuck`) | 58 ms of the minute, 0.034 ms a tick, about 29% of Factory Additions' 209 ms. **The owner's design (30 Oct 2026), so a card, not a change**: `belts-stuck-look` |
+| Belts: the look that wakes a stuck belt (`StuckBelts.WakeIfStuck`) | 58 ms of the minute, 0.034 ms a tick, about 29% of Factory Additions' 209 ms. **The owner's design (30 Oct 2026), so a card, not a change**: `belts-stuck-look`, answered 29 Dec 2026, "Leave it as it is" |
 | D'thorga Industry: a trader with no faction, goods nobody can carry | Ruled out by reading: neither can happen as the code stands |
 
 **Beside the savings**, the same commit put right what the audit's first piece asked about (what a vehicle's sling, tow bar, tanks and magazines do with their load when it ends) and six
 leftovers; they are in Framework 0.959.0's changelog and [the mistakes page](../modding/mistakes.md#what-a-comp-holds-goes-nowhere-by-itself). Two of its choices wait for the owner as cards:
 whether a tank's load spills when its vehicle is taken apart, as built (`tank-taken-apart`), and what becomes of a vehicle carried in a hold when its carrier is lost away from any map, which
-was left as it is (`hold-lost-off-map`). **The colony's noise sums did not move**: `python scripts/machine-noise.py colony`
+was left as it is (`hold-lost-off-map`). **Both were answered on 29 Dec 2026 and built in Framework 0.960.0**: a load is set down as its own item
+where it has one, and spills only as the last resort (the owner: "If it's chemfuel, then it should 'spill out' as chemfuel itself, not the puddles"), and a carrier lost away from a map leaves
+what she carried at a depot beneath her ("A wreck site on the world map"). **The belts' look stays as it is** (card `belts-stuck-look`, the same day: "Leave it as it is";
+`config/performance-notes.json` says so). **The colony's noise sums did not move**: `python scripts/machine-noise.py colony`
 was run on save PG11 (3,342 machines making noise, 816 sources once merged, 17 antennas and telescopes), and the same machines were handed to the build of `tools/NoiseReport` made on
 28 Dec, before this work: the two answers are the same to the last digit. That holds for the physics the tool compiles. The tool never goes through `NoiseService`, so it cannot
 prove the kept sums in the game; the game-free tests do.
