@@ -71,10 +71,25 @@ public class PhobosAutoTargetUpgrade : Upgrade
 
     public override void Unlock(VehiclePawn vehicle, bool unlockingPostLoad)
     {
-        if (unlockingPostLoad || vehicle.CompVehicleTurrets?.Turrets is not { } turrets) return;
+        if (unlockingPostLoad) return;
+        foreach (string key in turretKeys) SwitchOn(vehicle, key);
+    }
+
+    static void SwitchOn(VehiclePawn vehicle, string gunKey)
+    {
+        if (vehicle.CompVehicleTurrets?.Turrets is not { } turrets) return;
         foreach (VehicleTurret turret in turrets)
         {
-            if (turretKeys.Contains(turret.key)) turret.AutoTarget = true;
+            if (turret.key == gunKey) turret.AutoTarget = true;
+        }
+    }
+
+    /// <summary>A gun mounted late for a fitted upgrade (FittedGunMend) is switched on as its fitting would have done.</summary>
+    public static void AfterMounting(VehiclePawn vehicle, UpgradeNode node, string gunKey)
+    {
+        foreach (Upgrade upgrade in node.upgrades)
+        {
+            if (upgrade is PhobosAutoTargetUpgrade aims && aims.turretKeys.Contains(gunKey)) SwitchOn(vehicle, gunKey);
         }
     }
 

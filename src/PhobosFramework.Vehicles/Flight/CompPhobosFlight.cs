@@ -384,6 +384,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         Scribe_Values.Look(ref orbitRadius, "PhobosFlight_OrbitRadius");
         Scribe_Values.Look(ref orbitSize, "PhobosFlight_OrbitSize", 1);
         Scribe_Values.Look(ref orbitClockwise, "PhobosFlight_OrbitClockwise", true);
+        Scribe_Values.Look(ref sideGunAimed, "PhobosFlight_SideGunAimed");
         ExposeLeaving();
         ExposeLines();
         ExposeRaider();
@@ -951,6 +952,9 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
     /// </summary>
     public bool OrbitClockwise => SideGuns.CirclesClockwise(Vehicle) ?? orbitClockwise;
 
+    // Whether its side gun's automatic aim has been switched on for it once (SideGuns.AimOnce); from then on it is the player's.
+    bool sideGunAimed;
+
     /// <summary>Whether a fitted side gun sets which way it circles, so the player's choice does not.</summary>
     public bool SideGunSetsWay => SideGuns.CirclesClockwise(Vehicle) != null;
 
@@ -987,6 +991,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         (double fx, double fz) = OrbitRule.FitCentre(cx, cz, orbitRadius, ex, size.x - ex, ez, size.z - ez);
         (orbitX, orbitZ) = ((float)fx, (float)fz);
         state = FlightState.Orbit;
+        if (!sideGunAimed) sideGunAimed = SideGuns.AimOnce(Vehicle);
     }
 
     /// <summary>Stops circling, flying on to whatever target it now has.</summary>
@@ -1891,6 +1896,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         if (EmergencyInspect() is { } comingDown) text += "\n" + comingDown;
         if (RunInspect() is { } onRun) text += "\n" + onRun;
         if ((HeavyInspect() ?? HomeInspect() ?? MissionInspect()) is { } errand) text += "\n" + errand;
+        if (state == FlightState.Orbit && SideGuns.Inspect(Vehicle) is { } sideGun) text += "\n" + sideGun;
         if (CameraInspect() is { } camera) text += "\n" + camera;
         if (PilotView.Inspect(Vehicle) is { } view) text += "\n" + view;
         return text;

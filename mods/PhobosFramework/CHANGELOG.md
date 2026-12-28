@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.966.0] - 2026-12-29 - Draft
+
+The owner's report of 29 Dec 2026 that the C-27J's 30 mm side gun does not fire. Two causes. Proven from a save: the gun's automatic aim was off, and Vehicle Framework then never looks for a target. Found
+by reading the code: a gun on a flying aircraft was treated as standing on the ground, so every wall blocked its view and its shells. The dark, the gun's range, its arc and the loadmaster's seat were
+checked and cleared. D'thorga Vehicles 0.187.2 switches the aim on in the kit itself. No setting is added, removed or given a new default. The texts and the heights shells leave from are agent-authored.
+
+### Fixed
+
+- **A gunship's side gun fires.** The first time an aircraft with a side gun circles, its automatic aim is switched on and a message says so. After that the gun's own button is yours.
+- **Aircraft in the air see and shoot over walls**, for guns that aim by themselves and for targets you pick. A roof still hides what is under it. Raiders' aircraft gain the same.
+
+### Added
+
+- **A circling aircraft says what its side gun is doing**: it has a target, it is looking for one, its automatic aim is off, it is out of ammunition, or it cannot fire and why.
+
+### Save compatibility
+
+- Safe to update mid-game. An aircraft remembers that its side gun was switched on once.
+
 ## [0.965.1] - 2026-12-29 - Draft
 
 The owner's report of 29 Dec 2026 that a Hind's battery never charges. Its loads were not the cause, nor its generators. The cause was proven from a save: the aircraft had laid its hidden conduits on the

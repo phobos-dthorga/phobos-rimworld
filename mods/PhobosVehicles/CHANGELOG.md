@@ -4,6 +4,19 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.187.2] - 2026-12-29 - Draft
+
+The owner's report of 29 Dec 2026 that the C-27J's side gun does not fire. Needs D'thorga Framework 0.966.0, which also lets the gun see and shoot over walls from the air. No setting is added, removed or
+given a new default.
+
+### Fixed
+
+- **The C-27J's 30 mm side gun aims by itself once its kit is fitted**, as its description says. One already fitted is switched on the first time you tell the aircraft to circle.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.187.1] - 2026-12-29 - Draft
 
 The owner's picks of the pictures for the C-27J's ramp loads, 29 Dec 2026: the other six stay as they were. No setting is added, removed or given a new default.

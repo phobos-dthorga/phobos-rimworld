@@ -11,7 +11,7 @@ aircraft flies and lifts loads is in [aircraft and sling loads](aircraft-and-sli
 - **Built from aircraft parts**: make them at the vehicle parts bench first.
 - **The Osprey is thirsty**: 200 chemfuel a day from a 1,500 tank. If it cannot stay up it comes down where it is, wrecked over a
   building, a roof, another vehicle or deep water. **Watch its fuel.**
-- **A landing ends with the engines off. Draft it again to start them** before taking off.
+- **Landing stops the engines. Draft it again to start them.**
 - **Dry soil and sand wear the Osprey's engines** at each take-off and landing. **Build it a landing pad.**
 - **Hold steady on ropes and the hoist**: if it comes down while anyone is on a line, they fall 20 m.
 - **Either can be bought** after its research, from a close spacer-level ally at the comms console: 18,000 silver for the Osprey, 15,000 for the
@@ -99,7 +99,7 @@ straight, firing down it.
   about a minute each (up to 272 kg with their gear). It needs someone else awake aboard and **draws heavily on the battery: keep
   the engines running**.
 
-For either, it comes down to about 20 m, does the work and climbs back, and takes no other order until the last person is off a line.
+For either, it comes down to about 20 m and takes no other order until the last person is off a line.
 
 ### Upgrades and guns
 
@@ -121,8 +121,8 @@ Each has research after tiltrotor aircraft ([pictures](vehicle-upgrades.md#v-22-
 **Colonists fill the guns while it is parked**: 7.62x51 mm NATO or .50 BMG under Combat Extended's ammunition, otherwise a little steel. A gun stops if
 the aft cabin (nose gun: the cockpit) is wrecked.
 
-**Raiders may come in by Osprey**: up to three on an industrial or better faction's raid, putting raiders down beyond your turrets,
-roping them in close, or landing. Bring one down whole, with its people past wrecking it, and
+**Raiders may come in by Osprey**, up to three from an industrial or better faction: landing beyond your turrets or roping in close.
+Bring one down whole, with its people past wrecking it, and
 [you may claim it](aircraft-and-sling-loads.md#shot-down-over-a-map). Setting: **Raiders may arrive by aircraft** (D'thorga Framework).
 
 **A raid comes by air only from a town that keeps aircraft**, with **Enemies plan their raids** and **A beaten raid weakens the town it
@@ -157,7 +157,7 @@ aircraft parts.
 | Fit | What it does |
 | --- | --- |
 | **Stretchers** | 36 for downed people, tended by anyone in the crew who can doctor |
-| **MC-27J gun kit** | A 30 mm cannon out of the left door, worked by the loadmaster. **Told to circle, it always turns left**, so the gun faces the centre |
+| **MC-27J gun kit** | A 30 mm cannon out of the left door, worked by the loadmaster. **Told to circle, it always turns left**, so the gun faces the centre. It aims by itself, over walls but not under roofs; her text says what it is doing |
 | **Fire-fighting tank** | 7,950 litres. Landed beside water, **Pump water aboard** fills it in about 20 minutes (plumbing first, then a water bowser or tanker, then a river, lake or marsh within 6 cells). In the air, **Water drop pass** empties it along a 26-cell line. Full, it weighs nearly 8 tonnes more |
 | **Bomb cradle and roller floor** | [Large bombs or drums](bombs-from-the-ramp.md) |
 

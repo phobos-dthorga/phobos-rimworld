@@ -22,6 +22,12 @@
   <PhobosFlight_CircleSizeOption>Circle {SIZE} ({CELLS} cells out)</PhobosFlight_CircleSizeOption>
   <PhobosFlight_CircleCurrent>{OPTION} (now)</PhobosFlight_CircleCurrent>
   <PhobosFlight_CircleOtherWay>Go round {WAY}</PhobosFlight_CircleOtherWay>
+  <PhobosFlight_MsgSideGunAims>{VEHICLE}: automatic aim is on for the {GUN}. It fires by itself on enemies in the open inside the circle. Its own button switches that off.</PhobosFlight_MsgSideGunAims>
+  <PhobosFlight_SideGunOut>{GUN}: cannot fire. {REASON}</PhobosFlight_SideGunOut>
+  <PhobosFlight_SideGunEmpty>{GUN}: out of ammunition.</PhobosFlight_SideGunEmpty>
+  <PhobosFlight_SideGunFiring>{GUN}: has a target.</PhobosFlight_SideGunFiring>
+  <PhobosFlight_SideGunLooking>{GUN}: looking for a target. It sees no enemy in the open on its side.</PhobosFlight_SideGunLooking>
+  <PhobosFlight_SideGunByHand>{GUN}: automatic aim is off. Switch it on at the gun's button, or pick its targets yourself.</PhobosFlight_SideGunByHand>
   <PhobosFlight_CircleWaySetByGun>{VEHICLE} circles toward its side gun, so the gun faces the centre</PhobosFlight_CircleWaySetByGun>
   <PhobosFlight_RopeDown>Rope down</PhobosFlight_RopeDown>
   <PhobosFlight_RopeDownDesc>From a steady hover, the {VEHICLE} comes down to about {METRES} m and everyone in a passenger's or crew chief's seat slides down the fast ropes, two at a time, onto the ground behind the ramp. Then it climbs back. It must hold still the whole time: if it has to come down, whoever is on a rope falls.</PhobosFlight_RopeDownDesc>

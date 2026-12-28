@@ -88,6 +88,7 @@ public static class FittedGunMend
             }
             if (Seen.WantsResult("vehicles.fitted-gun-mounted", carried, vehicle, nodeKey)) Seen.Result("vehicles.fitted-gun-mounted", carried, vehicle, gunKey, nodeKey);
             if (!carried) continue;
+            PhobosAutoTargetUpgrade.AfterMounting(vehicle, node, gunKey);
             VehicleSystemsMod.Logger.Info($"mounted the {gunKey} of the fitted upgrade {nodeKey} on {vehicle.LabelShort}: it was fitted without it.");
             if (lastNode != null && lastNode != nodeKey) Tell(vehicle, nodes, lastNode, ref labels);
             lastNode = nodeKey;

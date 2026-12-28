@@ -254,6 +254,13 @@
             </li>
           </turrets>
         </li>
+        <!-- After the gun itself (0.187.2; the owner's report of 29 Dec 2026): the description says it fires on what is inside the circle, and
+             Vehicle Framework switches automatic aim on only for other factions. -->
+        <li Class="Phobos.VehicleSystems.PhobosAutoTargetUpgrade">
+          <turretKeys>
+            <li>GunKit</li>
+          </turretKeys>
+        </li>
         <li Class="Vehicles.StatUpgrade">
           <vehicleStats>
             <li>

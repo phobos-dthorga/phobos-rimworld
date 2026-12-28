@@ -36,6 +36,7 @@ still waiting to be fixed when written up here.
 | People or things stuck after a setting is turned off | The way out sits behind the same switch as the way in | Always offer the way out |
 | A stopped generator still heats its room | The game's powered heat pusher asks only whether power is on | A heat pusher that also asks your output |
 | The power button shows the wrong state, and the player's choice is ignored | Only half of `CompFlickable`'s switch was set | Set both halves |
+| A vehicle's gun is fitted, loaded and manned, and never fires | Vehicle Framework gives the player's guns automatic aim switched off, and it checks sight along the ground even for a vehicle in the air | Switch it on as the gun is fitted; for a flying vehicle, answer the sight check yourself |
 | Something a vehicle does only while parked happens in mid-air, and stays there | An aircraft flying over the map is spawned and its pather is not moving, so it reads as parked | Ask whether it is in the air too, and take up what no longer lies beneath it |
 | Death a few minutes after "stops short of death" | A hediff capped just below lethal, with the need left empty | Cap with real time to spare |
 | Every build takes as long as the first, and replaces every DLL though nothing changed | `DebugType` set to `none` in `Directory.Build.targets`, too late for the build tools to heed | Set it in `Directory.Build.props` or in the project |
@@ -1293,6 +1294,19 @@ now stood on a dead patch.
 
 - Ask whether it is in the air as well. Each flight mod has its own sign for that, so keep the question in one place.
 - **Anything a moving thing lays down must check, each time it looks, that what it laid still lies beneath it.** That also mends old saves, and covers every other way a vehicle can come to stand somewhere else.
+
+## A gun with everything it needs that never fires
+
+**What you see:** the gun shows, it has rounds, its gunner sits at it, enemies are in range, and nothing happens. There is no error.
+
+**Why, first:** a `VehicleTurret` with `<autoTargeting>true</autoTargeting>` may aim by itself, but whether it does is a switch, `AutoTarget`. Vehicle Framework turns that switch on for other factions and leaves it off for the
+player's own. It is written to a save only while on, so look for `autoTargetingActive` there. If it is missing, the gun is not looking for anything.
+
+**Why, second, for a vehicle that flies over the map:** Vehicle Framework asks the game's `CanSee`, which draws a line along the ground from the cell beneath the vehicle, so any wall hides the target. Combat Extended has the same
+trouble in another place: a shell starts at the `shotHeight` in the gun's Def, chest height for a turret on a truck, and hits the first wall.
+
+**The fix:** set `AutoTarget` once, as the gun is fitted, never at every load, or you overrule the player. For the flying case, answer "yes" after `CanSee` says no when your vehicle is in the air and no roof covers the target, and
+raise `shotHeight` for the length of that one shot. Combat Extended draws a shell north of its place by its height, so do not use the true height of an aircraft.
 
 ## Catching these before players do
 
