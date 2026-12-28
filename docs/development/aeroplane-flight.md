@@ -1,8 +1,8 @@
 # Aeroplanes that fly like aeroplanes (29 Dec 2026)
 
-**Status (29 Dec 2026):** slices `pf-s1` and `pf-s2` are built: flight where the nose points, eased turns, a least speed, ways onto circles,
+**Status (29 Dec 2026):** all three slices are built: flight where the nose points, eased turns, a least speed, ways onto circles,
 circle sizes of an aircraft's own and the straight climb after take-off (D'thorga Framework 0.967.0, D'thorga Vehicles 0.188.0); the landing's
-approach, going round, the roll after it and the way in drawn by Land here (0.968.0, 0.189.0). Slice `pf-s3` (leaning and growing) is not built yet. The owner answered its three cards the same day and gave the go for all three.
+approach, going round, the roll after it and the way in drawn by Land here (0.968.0, 0.189.0); the lean in turns and the growth with height (0.969.0). The owner answered its three cards the same day and gave the go for all three.
 
 **How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[S]** another
 named source, in our own words; **[code]** read in our own code. **Not seen**: the agent watched none of this in the running game.
@@ -145,6 +145,29 @@ none of it in the running game.
 - **For the next aeroplane** [A]: `approachSpeedCellsPerSecond`, `approachCells`, `leastApproachCells` and `approachDescentCells`.
 - **Saves** [code]: an aircraft saved on its way to a strip before this version has no final, so its approach is laid again. One saved in its
   landing roll, which then came down over the strip's first two-fifths, loses what height it has at its quickest and stops at the strip's end.
+
+**Slice `pf-s3`, PF11** (D'thorga Framework 0.969.0; test row 3343). Not seen: the agent watched none of it in the running game, and how
+it looks is the owner's to judge.
+
+- **The rules** are in `WingFlightRule` too, with three more rule tests: her lean follows her turn a share of the gap at a time and never
+  jumps; her picture's width is the lean's cosine; and over 200 made-up poses a point on her nose moves by her growth alone, her wing tip
+  by her growth and her lean, and her centre not at all.
+- **The figures**: at her fastest turn she leans 35 degrees, so her picture is 82 per cent of its width across her nose's line **[A]**, the
+  page's figure; the lean closes three times its gap a second **[A]**, the page's too; at her flying height she is drawn 12 per cent larger
+  **[O]**. The C-27J on her 28-cell circle turns at about five sixths of her fastest, so she is drawn at about 87 per cent there.
+- **Who leans, who grows** [A]: any aircraft leans while it flies on its wings (the owner's "while it cannot hover"), and comes level the
+  same way when it can hover again. Only one whose Def flies on wings grows (the C-27J, the F-35B): the Osprey would change size as it
+  went from wings to a hover, and the owner's helicopters stay as they are.
+- **How it is drawn** [code]: Vehicle Framework draws a body, an overlay and a gun each as a mesh at a place and an angle, with no size
+  to give. Each of those three draws now ends in `FlightLook.DrawMesh` (one transpiler, three methods), which is the game's own call unless
+  one of our aircraft is being drawn leaning or grown; then every mesh is moved about her centre by the one look, so wings, propellers,
+  nacelles and guns stay together. Her height in the layers is untouched. Her shadow narrows with her; it does not grow.
+- **What is not leaned** [code]: the people drawn in open seats, a gun's aiming lines, and an overlay whose picture is not Vehicle
+  Framework's own kind. Not checked: whether any aircraft of ours draws such a seat.
+- **Another mod on the same draw** [S]: Rimarrow: Search & Rescue puts a prefix on the overlay's draw that may skip it for its own
+  rotors; ours changes one call inside the original, so the two do not meet.
+- **For the next aeroplane** [A]: `leanDegrees` (35; 0 for none) and `growShare` (left out: 0.12 on wings, 0 for one that hovers).
+- **Saves** [code]: nothing new is saved. Her lean is worked out again, from level, after a load.
 
 ## Sources
 

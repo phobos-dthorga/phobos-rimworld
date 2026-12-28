@@ -76,6 +76,27 @@ public partial class CompPhobosFlight
     /// <summary>How fast it is turning now, degrees a second, clockwise above 0; 0 off its wings.</summary>
     public float WingTurnNow => OnWingsNow ? wingTurn : 0f;
 
+    // Its lean now, -1 all the way left to 1 all the way right (PF11). Not saved: after a load it eases in again from level.
+    float bank;
+
+    /// <summary>One tick of its lean (Framework 0.969.0; PF11): toward its turn on its wings, and back to level off them, never at a jump.</summary>
+    void LookStep(float dt)
+    {
+        float turn = WingTurnNow;
+        if (bank == 0f && turn == 0f) return;
+        bank = (float)WingFlightRule.BankToward(bank, turn, Props.WingTurnDegrees, dt);
+        if (turn == 0f && Mathf.Abs(bank) < LevelBelowBank) bank = 0f;
+    }
+
+    // A lean smaller than this, with no turn, is level: it changes its picture's width by less than a ten-thousandth.
+    const float LevelBelowBank = 0.02f;
+
+    /// <summary>How wide its picture is drawn across its nose's line now, as a share of its own width: under 1 while it leans in a turn.</summary>
+    public float LeanWidth => bank != 0f && Airborne ? (float)WingFlightRule.LeanWidth(bank, Props.leanDegrees) : 1f;
+
+    /// <summary>How much larger its picture is drawn now for its height: 1 on the ground, and always for one that hovers.</summary>
+    public float Grow => Props.GrowShare > 0f ? (float)WingFlightRule.Grow(Climb, Props.GrowShare) : 1f;
+
     /// <summary>The turn rate its ways onto a line are laid for, degrees a second: its wings' while it cannot hover, else its own.</summary>
     float JoinTurnDegrees => KeepsFlying ? Props.WingTurnDegrees : Props.turnDegreesPerSecond;
 

@@ -685,7 +685,8 @@ public static class FlightDrawing
         Vector3 centre = flight.DrawnCenter;
         var at = new Vector3(centre.x + (float)ox, AltitudeLayer.Shadows.AltitudeFor(), centre.z + (float)oz);
         float shrink = 1f - 0.3f * climb;
-        var scale = new Vector3(size.x * shrink, 1f, size.z * shrink);
+        // Framework 0.969.0 (PF11): narrower across its nose's line while it leans, as its picture is.
+        var scale = new Vector3(size.x * shrink * flight.LeanWidth, 1f, size.z * shrink);
         Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.AngleAxis(flight.Heading, Vector3.up), scale), ShadowMaterial, 0);
     }
 

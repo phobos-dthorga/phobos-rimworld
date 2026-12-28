@@ -48,7 +48,9 @@
       ],
       "go": {"date": "2026-12-29", "words": "Both (card pf-lean); Every aircraft of ours while it cannot hover (card pf-which)"},
       "after": ["pf-s1"],
-      "rows": ["PF11"]
+      "rows": ["PF11"],
+      "tests": ["3343"],
+      "built": [{"mod": "PhobosFramework", "version": "0.969.0"}]
     }
   ]
 }

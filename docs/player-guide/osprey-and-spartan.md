@@ -133,7 +133,7 @@ a full tank. **One you shoot down is gone from that town** for about fifteen day
 Leonardo's twin-turboprop transport. Research **turboprop transport** (after tiltrotor aircraft) and build it at the motor pool from
 aircraft parts.
 
-- **It never hovers, and flies as an aeroplane does**: only where its nose points, in wide turns. It takes off and lands along a
+- **It never hovers, and flies as an aeroplane does**: only where its nose points, in wide turns it leans into, drawn a little larger up high. It takes off and lands along a
   strip, and cannot sling a load, work ropes or a hoist; its drops are passes.
 - **Fly to** and **Circle here** put it on a circle round the spot, 28, 36 or 45 cells out; after take-off it climbs straight
   ahead first. **Give it room**: near the map's edge it may fly outside for some seconds.

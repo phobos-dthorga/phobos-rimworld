@@ -4,6 +4,27 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.969.0] - 2026-12-29 - Draft
+
+The last part of the aeroplane flight the owner asked for on 29 Dec 2026 (docs/development/aeroplane-flight.md): slice pf-s3, row PF11, on the owner's answer "Both". The rules are our
+own, with three more rule tests. The lean's 35 degrees and how quickly it follows a turn are agent-authored, as the comparison page drew them; the 12 per cent is the owner's. No setting
+is added, removed or given a new default.
+
+### Added
+
+- **An aircraft on its wings leans into its turns.** Seen from above, its picture is drawn a little narrower across its nose's line while it turns, most in its tightest turn, and comes back to its full width as it straightens. Its propellers, nacelles, guns and shadow lean with it.
+- **An aeroplane is drawn a little larger the higher it is**: by 12 per cent at its flying height, and its own size on the ground. One that hovers, such as the Osprey, stays the size it is.
+
+### For modders
+
+- CompProperties_PhobosFlight gains leanDegrees (35; 0 for none) and growShare (left out: 0.12 for an aircraft that flies on wings, 0 for one that hovers).
+- FlightLook holds the look of the aircraft being drawn. A part that draws itself on one of our aircraft passes its placing through FlightLook.Apply to lean and grow with it.
+- Three of Vehicle Framework's draws (a vehicle's body, an overlay and a gun) now end in FlightLook.DrawMesh. It is the game's own mesh draw unless one of our aircraft is being drawn leaning or grown.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved: an aircraft loaded in a turn eases into its lean again.
+
 ## [0.968.0] - 2026-12-29 - Draft
 
 The second part of the aeroplane flight the owner asked for on 29 Dec 2026 (docs/development/aeroplane-flight.md): slice pf-s2, rows PF7 to PF9 and PF12. The lean in turns follows in a

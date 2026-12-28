@@ -642,4 +642,71 @@ public class WingFlightRuleTests
                 + $"{FlightPathRule.Turn(at.Heading, line.Heading):0.0} degrees off");
         }
     }
+
+    // ---- How she looks from above (PF11) ----
+
+    [Fact]
+    public void HerLeanFollowsHerTurnAndNeverJumps()
+    {
+        double bank = 0, most = 0;
+        // Her turn goes from none to her fastest at once (it cannot, but the lean must not jump even then), then back to none.
+        for (int i = 0; i < 180; i++)
+        {
+            double next = WingFlightRule.BankToward(bank, i < 90 ? 17 : 0, 17, Dt);
+            most = Math.Max(most, Math.Abs(next - bank));
+            bank = next;
+            if (i == 89) Assert.InRange(bank, 0.95, 1);
+        }
+        Assert.InRange(bank, 0, 0.05);
+        Assert.InRange(most, 0, WingFlightRule.BankEasePerSecond * Dt + 1e-9);
+        // To the left it leans the other way, and a turn faster than her fastest leans her no further.
+        Assert.True(WingFlightRule.BankToward(0, -17, 17, Dt) < 0);
+        Assert.Equal(WingFlightRule.BankToward(0, 17, 17, Dt), WingFlightRule.BankToward(0, 40, 17, Dt), 9);
+        Assert.Equal(0, WingFlightRule.BankToward(0, 5, 0, Dt));
+    }
+
+    [Fact]
+    public void LeaningNarrowsHerAndHeightGrowsHer()
+    {
+        Assert.Equal(1, WingFlightRule.LeanWidth(0, 35));
+        Assert.Equal(Math.Cos(35 * Math.PI / 180), WingFlightRule.LeanWidth(1, 35), 9);
+        Assert.Equal(WingFlightRule.LeanWidth(0.6, 35), WingFlightRule.LeanWidth(-0.6, 35), 9);
+        Assert.Equal(WingFlightRule.LeanWidth(1, 35), WingFlightRule.LeanWidth(3, 35), 9);
+        // No Def's figure can turn her picture inside out or edge on.
+        Assert.True(WingFlightRule.LeanWidth(1, 500) > 0.15);
+        Assert.Equal(1, WingFlightRule.LeanWidth(1, -20));
+        Assert.Equal(1, WingFlightRule.Grow(0, 0.12));
+        Assert.Equal(1.12, WingFlightRule.Grow(1, 0.12), 9);
+        Assert.Equal(1.06, WingFlightRule.Grow(0.5, 0.12), 9);
+        Assert.Equal(1.12, WingFlightRule.Grow(4, 0.12), 9);
+        Assert.Equal(1, WingFlightRule.Grow(1, -1));
+    }
+
+    [Fact]
+    public void HerLookNarrowsAcrossHerNoseOnlyAndKeepsHerCentre()
+    {
+        Func<double> dice = Dice(11);
+        for (int trip = 0; trip < 200; trip++)
+        {
+            double heading = dice() * 360, width = 0.8 + dice() * 0.2, grow = 1 + dice() * 0.12, cx = dice() * 250, cz = dice() * 250;
+            WingLook look = WingFlightRule.Look(heading, width, grow);
+            var centre = new FlightPose(cx, cz, heading);
+            (double x, double z) = look.Point(cx, cz, cx, cz);
+            Assert.Equal(cx, x, 9);
+            Assert.Equal(cz, z, 9);
+            // A point on her nose, 8 cells ahead, moves by her growth alone; her right wing tip, 11 cells out, by her growth and her lean.
+            FlightPose nose = centre.Ahead(8), tip = (centre with { Heading = heading + 90 }).Ahead(11);
+            (x, z) = look.Point(nose.X, nose.Z, cx, cz);
+            (double along, double aside) = AttackRunRule.OnLine(centre, x, z);
+            Assert.Equal(8 * grow, along, 6);
+            Assert.Equal(0, aside, 6);
+            (x, z) = look.Point(tip.X, tip.Z, cx, cz);
+            (along, aside) = AttackRunRule.OnLine(centre, x, z);
+            Assert.Equal(0, along, 6);
+            Assert.Equal(11 * width * grow, Math.Abs(aside), 6);
+        }
+        // Level and on the ground, nothing moves at all.
+        WingLook plain = WingFlightRule.Look(73, 1, 1);
+        Assert.Equal((12.5, -4), plain.Point(12.5, -4, 3, 3));
+    }
 }

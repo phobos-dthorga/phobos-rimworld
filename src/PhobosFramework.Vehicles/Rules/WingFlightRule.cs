@@ -340,4 +340,53 @@ public static class WingFlightRule
         double rad = heading * Math.PI / 180, move = Math.Min(Math.Max(0, left), speed * seconds);
         return new WingFlight(now.X + Math.Sin(rad) * move, now.Z + Math.Cos(rad) * move, heading, 0, speed);
     }
+
+    // ---- How it looks from above (PF11) ----
+
+    /// <summary>How quickly its lean follows its turn: the share of the gap closed in a second (authored, as the comparison page drew it).</summary>
+    public const double BankEasePerSecond = 3;
+
+    /// <summary>The most its picture is ever narrowed, whatever a Def says: a lean of this many degrees (authored).</summary>
+    public const double MostLeanDegrees = 80;
+
+    /// <summary>
+    /// Its lean a step on (PF11), -1 for all the way left to 1 for all the way right: toward its turn rate as a share of its fastest, a share of
+    /// the gap at a time, so that it never jumps. Off its wings the turn rate given is 0, and it comes level the same way.
+    /// </summary>
+    public static double BankToward(double bank, double turnRate, double fastestTurn, double seconds)
+    {
+        double wanted = fastestTurn > 0 ? Math.Clamp(turnRate / fastestTurn, -1, 1) : 0;
+        return bank + (wanted - bank) * Math.Clamp(seconds * BankEasePerSecond, 0, 1);
+    }
+
+    /// <summary>How wide its picture is drawn across its nose's line while it leans, as a share of its own width: a wing seen from above at that
+    /// lean, <paramref name="leanDegrees"/> at its fastest turn.</summary>
+    public static double LeanWidth(double bank, double leanDegrees) =>
+        Math.Cos(Math.Min(1, Math.Abs(bank)) * Math.Clamp(leanDegrees, 0, MostLeanDegrees) * Math.PI / 180);
+
+    /// <summary>How much larger its picture is drawn at this height (PF11): by <paramref name="growShare"/> at its flying height, by nothing on the ground.</summary>
+    public static double Grow(double climb, double growShare) => 1 + Math.Max(0, growShare) * Math.Clamp(climb, 0, 1);
+
+    /// <summary>The look of an aircraft pointing <paramref name="heading"/>: <paramref name="width"/> across its nose's line, and
+    /// <paramref name="grow"/> both ways.</summary>
+    public static WingLook Look(double heading, double width, double grow)
+    {
+        double rad = heading * Math.PI / 180, sin = Math.Sin(rad), cos = Math.Cos(rad), across = width * grow;
+        return new WingLook(across * cos * cos + grow * sin * sin, (grow - across) * sin * cos, across * sin * sin + grow * cos * cos);
+    }
+}
+
+/// <summary>
+/// How an aircraft's picture is drawn about its centre (PF11): each point's place east and north of the centre becomes
+/// (<see cref="XX"/> east + <see cref="XZ"/> north, <see cref="XZ"/> east + <see cref="ZZ"/> north). Made by <see cref="WingFlightRule.Look"/>;
+/// everything drawn of it goes through the one look, so its wings, propellers and guns stay together.
+/// </summary>
+public readonly record struct WingLook(double XX, double XZ, double ZZ)
+{
+    /// <summary>Where a point is drawn, about this centre.</summary>
+    public (double X, double Z) Point(double x, double z, double centreX, double centreZ)
+    {
+        double east = x - centreX, north = z - centreZ;
+        return (centreX + XX * east + XZ * north, centreZ + XZ * east + ZZ * north);
+    }
 }

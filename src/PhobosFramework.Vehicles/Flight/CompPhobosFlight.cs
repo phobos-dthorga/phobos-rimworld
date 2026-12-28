@@ -174,6 +174,12 @@ public class CompProperties_PhobosFlight : VehicleCompProperties
     public float leastApproachCells = 20f;
     /// <summary>The cells before a strip over which it comes down from its flight height (PF7; authored).</summary>
     public float approachDescentCells = 75f;
+    /// <summary>How far it leans at its fastest turn on its wings, degrees (Framework 0.969.0; PF11; authored, as the comparison page drew
+    /// it): its picture is drawn narrower across its nose's line by the lean's cosine. 0: it never leans.</summary>
+    public float leanDegrees = 35f;
+    /// <summary>How much larger its picture is drawn at its flight height, as a share (PF11; the owner's 12 per cent, 0.12); left out, 0.12
+    /// for one that flies on wings and nothing for one that hovers, which stays as it is. 0: it never grows.</summary>
+    public float growShare = float.NaN;
 
     /// <summary>The height it comes down to for its ropes and hoist, metres (Framework 0.155.0; authored from the Army's 90 ft fast ropes less a
     /// margin, about 21 m, a rule read on a study card and unverified).</summary>
@@ -246,6 +252,9 @@ public class CompProperties_PhobosFlight : VehicleCompProperties
 
     /// <summary>Its speed on the way in to a strip, cells a second.</summary>
     public float ApproachSpeed => float.IsNaN(approachSpeedCellsPerSecond) ? OrbitSpeed : approachSpeedCellsPerSecond;
+    public float GrowShare => !float.IsNaN(growShare) ? growShare : OnWings ? DefaultGrowShare : 0f;
+    /// <summary>The owner's figure (29 Dec 2026): an aeroplane's picture is 12 per cent larger at its flight height.</summary>
+    public const float DefaultGrowShare = 0.12f;
 
     /// <summary>How fast it turns while it flies on its wings, degrees a second.</summary>
     public float WingTurnDegrees => float.IsNaN(wingTurnDegreesPerSecond) ? turnDegreesPerSecond : wingTurnDegreesPerSecond;
@@ -286,6 +295,8 @@ public class CompProperties_PhobosFlight : VehicleCompProperties
         if (approachSpeedCellsPerSecond <= 0f) yield return "approachSpeedCellsPerSecond must be above 0, or left out";
         if (leastApproachCells <= 0f || approachCells < leastApproachCells) yield return "leastApproachCells must be above 0, and approachCells no shorter";
         if (approachDescentCells <= 0f) yield return "approachDescentCells must be above 0";
+        if (leanDegrees < 0f || leanDegrees > WingFlightRule.MostLeanDegrees) yield return "leanDegrees must be 0 to " + WingFlightRule.MostLeanDegrees;
+        if (growShare < 0f || growShare > 1f) yield return "growShare must be 0 to 1, or left out";
         if (orbitRadiiCells != null)
         {
             if (orbitRadiiCells.Count != OrbitRule.SizeShares.Length) yield return $"orbitRadiiCells needs {OrbitRule.SizeShares.Length} radii, smallest first";
@@ -1122,6 +1133,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         float dt = 1f / TicksPerSecond;
         RotorStep();
         SwingStep(dt);
+        LookStep(dt);
         CameraStep(now);
         ViewStep(now);
         // Framework 0.174.0: the sound of its flight, except while Vehicle Framework's own launch sound plays for a journey.

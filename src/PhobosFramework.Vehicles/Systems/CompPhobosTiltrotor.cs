@@ -164,14 +164,15 @@ public class CompPhobosTiltrotor : VehicleComp
             Vector2 nacelleSize = SizeOf(nacelle, nacelleGraphic);
             Vector3 nacelleAt = transform.position + turn * new Vector3(side.pivot.x, 0f, side.pivot.y + nacelleSize.y / 2f);
             nacelleAt.y = baseY + Altitudes.AltInc * 2f;
-            Graphics.DrawMesh(mesh, Matrix4x4.TRS(nacelleAt, turn, new Vector3(nacelleSize.x, 1f, nacelleSize.y)), nacelleGraphic.MatSingle, 0);
+            // Framework 0.969.0 (PF11): each part with the look of the aircraft being drawn, so they stay on a wing that leans.
+            Graphics.DrawMesh(mesh, FlightLook.Apply(Matrix4x4.TRS(nacelleAt, turn, new Vector3(nacelleSize.x, 1f, nacelleSize.y))), nacelleGraphic.MatSingle, 0);
             if (Vehicle.statHandler?.GetComponent(side.part) is { } part && part.HealthPercent < Props.damageBelowHealth)
             {
                 string damage = Props.nacellePath + angle + "Damage" + side.damageSide;
                 Graphic damageGraphic = Bare(damage, seeThrough: true);
                 Vector3 damageAt = nacelleAt;
                 damageAt.y = baseY + Altitudes.AltInc * 2.5f;
-                Graphics.DrawMesh(mesh, Matrix4x4.TRS(damageAt, turn, new Vector3(nacelleSize.x, 1f, nacelleSize.y)), damageGraphic.MatSingle, 0);
+                Graphics.DrawMesh(mesh, FlightLook.Apply(Matrix4x4.TRS(damageAt, turn, new Vector3(nacelleSize.x, 1f, nacelleSize.y))), damageGraphic.MatSingle, 0);
             }
             // The rotor: on the hub upright, moving forward as the nacelle tips, its disc shortened along the length by the cosine.
             // The spinning disc is a see-through blur; the still blades are solid.
@@ -185,7 +186,7 @@ public class CompPhobosTiltrotor : VehicleComp
             Matrix4x4 rotor = Matrix4x4.TRS(rotorAt, turn, new Vector3(1f, 1f, TiltrotorRule.DiscLength(tilt)))
                               * Matrix4x4.TRS(Vector3.zero, Quaternion.AngleAxis(spin, Vector3.up),
                                               new Vector3(Props.rotorDrawCells, 1f, Props.rotorDrawCells));
-            Graphics.DrawMesh(mesh, rotor, rotorGraphic.MatSingle, 0);
+            Graphics.DrawMesh(mesh, FlightLook.Apply(rotor), rotorGraphic.MatSingle, 0);
             noted = true;
         }
         if (noted && Seen.Wants("vehicles.tiltrotor-drawn", Vehicle, VariantOf(tilt, running)))

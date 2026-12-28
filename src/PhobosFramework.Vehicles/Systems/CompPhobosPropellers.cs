@@ -92,7 +92,8 @@ public class CompPhobosPropellers : VehicleComp
         {
             Vector3 at = transform.position + turn * new Vector3(hub.x, 0f, hub.y);
             at.y = transform.position.y + Altitudes.AltInc * 3f;
-            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, turn, size), graphic.MatSingle, 0);
+            // Framework 0.969.0 (PF11): with the look of the aircraft being drawn, so the propellers stay on a wing that leans or has grown.
+            Graphics.DrawMesh(MeshPool.plane10, FlightLook.Apply(Matrix4x4.TRS(at, turn, size)), graphic.MatSingle, 0);
         }
         if (Seen.Wants("vehicles.propellers-drawn", Vehicle, turning ? "turning" : "still"))
             Seen.Note("vehicles.propellers-drawn", Vehicle, variant: turning ? "turning" : "still");
