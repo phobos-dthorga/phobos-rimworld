@@ -1945,8 +1945,8 @@ To give your own forward gun a run, add the extension to its `Vehicles.VehicleTu
 
 ### Bombs, rockets and missiles
 
-Seven kinds ship: `PhobosAttackRun_GunLine`, `_Rockets`, `_Bombs`, `_Incendiary`, `_Cluster`, `_Guided` and `_Seeker`. **No aircraft of ours carries
-the last six yet**; the dev action **Aircraft: fit a test load...** hangs one of each on any aircraft, from the Defs in `AttackRuns_Stores.xml`.
+Eight kinds ship: `PhobosAttackRun_GunLine`, `_Rockets`, `_Bombs`, `_Incendiary`, `_Cluster`, `_Guided`, `_Seeker` and `_Heavy`. **No aircraft of ours carries
+the last seven yet**; the dev action **Aircraft: fit a test load...** hangs one of each on any aircraft, from the Defs in `AttackRuns_Stores.xml`.
 Something an aircraft lets go of names its kind on its own ThingDef:
 
 ```xml
@@ -1971,12 +1971,13 @@ Something an aircraft lets go of names its kind on its own ThingDef:
 
 | More fields of the kind | What they do (default) |
 | --- | --- |
-| `shape` | `GunLine`, `Rockets`, `Bombs`, `Fire`, `Bomblets`, `Guided` or `Seeker`. |
+| `shape` | `GunLine`, `Rockets`, `Bombs`, `Fire`, `Bomblets`, `Guided`, `Seeker` or `Heavy`. |
 | `releaseCells`, `storeSpeed` | How far short of its place it leaves, and its speed under its own motor. **Left at 0, both follow from the fall**: the aircraft's speed and height, with no drag. |
 | `perRelease`, `keepLanes` | One at a time or a pair (1), and whether each keeps the lane of the place it hung in. |
 | `gapCells`, `leastGapCells`, `mostGapCells` | The gap along the line, and how far the player's drag may close or open it (4, 2, 16). |
 | `storesAPass`, `salvoes` | The most a pass lets go (24), and the choices offered: `One`, `Pair`, `Half`, `All`. |
 | `maxTargets`, `noseDegrees`, `secondsBetween` | For guided kinds: targets a run takes (1), how far off the nose one may lie (60) and the time between two leaving (1.5). |
+| `realFallSeconds`, `windTaken` | For `Heavy`: how long it falls in reality (26; the map takes half), and the share of the wind's speed it takes on (0.5). |
 | `unitsLabel`, `goneLabel` | The words for what it fires and for one that has gone (`rounds`, `fired`). |
 
 - **What holds them**: give the aircraft [stations](#stations-and-stores), and nothing need be written. To hold them another way, a comp on the vehicle implements `IPhobosRunStores`: what is aboard, the places each kind hangs and
@@ -2012,7 +2013,10 @@ From `LargeBursts.xml`:
 - **On the ground** each zone is seven tenths as wide, and walls in the first are struck three times as hard.
 - **What each zone does** is one Def for every such bomb, `PhobosLargeBurstRulesDef`: patch it to change the harm, the ringing or who runs.
 - **From code**: `LargeBursts.Burst(map, cell, burst, onGround, from, weapon)`. Shields and roofs over the place are yours to ask about first.
-- **To see one**: the dev action **Aircraft: burst a very large bomb...**. No attack run lets one go yet.
+- **To have an aircraft drop it**, give the same ThingDef a `PhobosStoreExtension` with the kind `PhobosAttackRun_Heavy`; `<guidance>Satellite</guidance>` makes it steer
+  itself onto its mark. The aircraft keeps its own height, flies straight on for the whole fall, and is refused a run that would hurt it. The preview draws the three zones.
+- **It misses by the wind alone**: it is let go upwind for the wind of a moment before the last turn, and is carried off by whatever changes after that.
+- **To see one**: the dev action **Aircraft: burst a very large bomb...**, or **Aircraft: fit a test load...** to drop it.
 
 ## Stations and stores
 

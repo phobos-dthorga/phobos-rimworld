@@ -124,6 +124,10 @@ public class VehicleSystemsSettings : ModSettings
     /// AR23 of docs/development/aircraft-attack-runs.md; the owner's card ar-duds: a setting, off by default). High risk: our own people, long
     /// after the raid. Live: a run keeps what it was ordered with.</summary>
     public bool clusterDuds;
+    /// <summary>Aircraft may drop very large bombs, whose burst fells a wood and kills anyone in the open near it, our own too (Framework 0.962.0; docs/development/
+    /// ramp-bombs.md; the owner's card of 29 Dec 2026: a setting, on by default). High risk, and never by surprise: the player lays each one, and its preview
+    /// counts who of ours it reaches. Live: off, a run already ordered keeps its bomb aboard.</summary>
+    public bool largeBombs = true;
     /// <summary>An aircraft over a map can be shot down: its worn controls, its airframe, its engines and its crew decide whether it stays up, and it is
     /// steered down, slides and may burn (Framework 0.923.0; AR36 to AR40 of docs/development/aircraft-attack-runs.md; the owner's card
     /// ar-shot-down: a setting, on by default). High risk: an aircraft and its crew at once. Live: one already coming down finishes.</summary>
@@ -467,6 +471,7 @@ public class VehicleSystemsSettings : ModSettings
         "altitudeHypoxia" => altitudeHypoxia,
         "flaresStartFires" => flaresStartFires,
         "clusterDuds" => clusterDuds,
+        "largeBombs" => largeBombs,
         "aircraftShotDown" => aircraftShotDown,
         "airDefenceSeesAircraft" => airDefenceSeesAircraft,
         "roughLandings" => roughLandings,
@@ -576,6 +581,7 @@ public class VehicleSystemsSettings : ModSettings
         Scribe_Values.Look(ref altitudeHypoxia, "PhobosVehicleSystems_AltitudeHypoxia", false);
         Scribe_Values.Look(ref flaresStartFires, "PhobosVehicleSystems_FlaresStartFires", false);
         Scribe_Values.Look(ref clusterDuds, "PhobosVehicleSystems_ClusterDuds", false);
+        Scribe_Values.Look(ref largeBombs, "PhobosVehicleSystems_LargeBombs", true);
         Scribe_Values.Look(ref aircraftShotDown, "PhobosVehicleSystems_AircraftShotDown", true);
         Scribe_Values.Look(ref roughLandings, "PhobosVehicleSystems_RoughLandings", true);
         Scribe_Values.Look(ref avionicsAim, "PhobosVehicleSystems_AvionicsAim", true);
@@ -1114,6 +1120,7 @@ public class VehicleSystemsMod : SettingsBookMod
         list.Check("PhobosVehicleSystems_SettingFlaresStartFires".Translate(), ref s.flaresStartFires, d.flaresStartFires, "PhobosVehicleSystems_SettingFlaresStartFiresDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingShotDown".Translate(), ref s.aircraftShotDown, d.aircraftShotDown, "PhobosVehicleSystems_SettingShotDownDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingClusterDuds".Translate(), ref s.clusterDuds, d.clusterDuds, "PhobosVehicleSystems_SettingClusterDudsDesc".Translate());
+        list.Check("PhobosVehicleSystems_SettingLargeBombs".Translate(), ref s.largeBombs, d.largeBombs, "PhobosVehicleSystems_SettingLargeBombsDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingRoughLandings".Translate(), ref s.roughLandings, d.roughLandings, "PhobosVehicleSystems_SettingRoughLandingsDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingAvionicsAim".Translate(), ref s.avionicsAim, d.avionicsAim, "PhobosVehicleSystems_SettingAvionicsAimDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingStockHelicopters".Translate(), ref s.stockHelicoptersFly, d.stockHelicoptersFly, "PhobosVehicleSystems_SettingStockHelicoptersDesc".Translate());

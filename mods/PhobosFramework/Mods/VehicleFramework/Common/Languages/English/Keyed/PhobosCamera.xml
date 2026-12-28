@@ -34,6 +34,7 @@
   <PhobosStrike_Burning>buildings burning: {COUNT}</PhobosStrike_Burning>
   <PhobosStrike_Halted>vehicles brought to a stop: {COUNT}</PhobosStrike_Halted>
   <PhobosStrike_Down>people and animals down: {COUNT}</PhobosStrike_Down>
+  <PhobosStrike_Trees>trees felled: {COUNT}</PhobosStrike_Trees>
   <PhobosStrike_WhySmoke>smoke lay over the place</PhobosStrike_WhySmoke>
   <PhobosStrike_WhyWeather>the weather hid it</PhobosStrike_WhyWeather>
   <PhobosStrike_WhyDark>it was too dark for eyes</PhobosStrike_WhyDark>

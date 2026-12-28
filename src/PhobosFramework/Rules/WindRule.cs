@@ -35,6 +35,9 @@ public static class WindRule
     /// <summary>The most a wandering direction turns in one step, degrees (Combat Extended's figure: five, each rare tick).</summary>
     public const double WanderStepDegrees = 5;
 
+    /// <summary>How long one step lasts, ticks (Combat Extended's: a rare tick).</summary>
+    public const int WanderStepTicks = 250;
+
     /// <summary>
     /// One step of a wandering direction toward its target, by Combat Extended's rule: within <paramref name="stepDegrees"/> (a random share of
     /// <see cref="WanderStepDegrees"/>), the short way round. Degrees clockwise from north, 0 to 360.

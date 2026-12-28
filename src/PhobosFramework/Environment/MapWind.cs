@@ -94,8 +94,6 @@ public static class PhobosWind
 /// </summary>
 public sealed class MapComponent_PhobosWind : MapComponent
 {
-    const int StepTicks = 250;
-
     float bearing = float.NaN, target = float.NaN;
 
     public MapComponent_PhobosWind(Map map) : base(map) { }
@@ -120,7 +118,7 @@ public sealed class MapComponent_PhobosWind : MapComponent
 
     public override void MapComponentTick()
     {
-        if ((Find.TickManager.TicksGame + map.uniqueID) % StepTicks != 0 || PhobosWind.FromCombatExtended) return;
+        if ((Find.TickManager.TicksGame + map.uniqueID) % WindRule.WanderStepTicks != 0 || PhobosWind.FromCombatExtended) return;
         if (float.IsNaN(bearing) || float.IsNaN(target)) Start();
         if (WindRule.Reached(bearing, target)) target = Rand.Range(0f, 360f);
         bearing = (float)WindRule.Wander(bearing, target, Rand.Range(0f, (float)WindRule.WanderStepDegrees));

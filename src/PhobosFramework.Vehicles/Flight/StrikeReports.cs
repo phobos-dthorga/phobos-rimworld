@@ -69,6 +69,9 @@ public sealed class StrikeLook : IExposable
     /// <summary>A gun's pass: its rounds are too many to watch one by one, so only what they left is looked at.</summary>
     public bool gun;
     public int count, seen, stopped;
+    /// <summary>A very large burst's: how many trees stood in the open within this many cells of it (Framework 0.962.0).</summary>
+    public int trees;
+    public float treeCells;
     /// <summary>The best look at any of them coming down, and why the last that was not seen was not.</summary>
     public StrikeSeenBy by;
     public StrikeUnseen why;
@@ -86,6 +89,8 @@ public sealed class StrikeLook : IExposable
         Scribe_Values.Look(ref count, "count");
         Scribe_Values.Look(ref seen, "seen");
         Scribe_Values.Look(ref stopped, "stopped");
+        Scribe_Values.Look(ref trees, "trees");
+        Scribe_Values.Look(ref treeCells, "treeCells");
         Scribe_Values.Look(ref by, "by");
         Scribe_Values.Look(ref why, "why");
         // What is gone by the time of the save comes back as nothing, which the report counts as gone.
@@ -179,6 +184,29 @@ public sealed class StrikeReports
         if (!stopped) look.Take(map, Reached(store, figures, at, cell));
         look.at = cell;
         look.due = Find.TickManager.TicksGame + SettleTicks;
+        if (stopped || kind.shape != RunShape.Heavy || PhobosLargeBurst.Of(store.store) is not { } burst) return;
+        look.treeCells = (float)burst.Reach(store.onGround).Flattened;
+        look.trees = TreesIn(cell, look.treeCells);
+    }
+
+    /// <summary>How many trees stand within so many cells, none of those beneath a mountain.</summary>
+    int TreesIn(IntVec3 at, float cells)
+    {
+        int count = 0;
+        foreach (IntVec3 cell in Within(at, cells))
+        {
+            if (cell.GetPlant(map) is { def.plant.IsTree: true } && cell.GetRoof(map) is not { isThickRoof: true }) count++;
+        }
+        return count;
+    }
+
+    /// <summary>The map's cells within so many of one, however many: the game's own circle table ends at about 56.</summary>
+    IEnumerable<IntVec3> Within(IntVec3 at, float cells)
+    {
+        foreach (IntVec3 cell in CellRect.CenteredOn(at, UnityEngine.Mathf.CeilToInt(cells)).ClipInsideMap(map))
+        {
+            if (cell.InHorDistOf(at, cells)) yield return cell;
+        }
     }
 
     /// <summary>The first round of a gun's pass is about to leave: where they all will come down.</summary>
@@ -212,6 +240,7 @@ public sealed class StrikeReports
             foreach (IntVec3 each in ReleaseLanding.Bomblets(at, figures)) cells.AddRange(GenRadial.RadialCellsAround(each, figures.blastRadius, useCenter: true));
             return cells;
         }
+        if (figures.kind.shape == RunShape.Heavy && PhobosLargeBurst.Of(store.store) is { } burst) return Within(cell, (float)burst.Reach(store.onGround).Hurt);
         if (figures.blastRadius > 0f) cells.AddRange(GenRadial.RadialCellsAround(cell, figures.blastRadius, useCenter: true));
         if (figures.kind.shape == RunShape.Fire)
             foreach ((IntVec3 each, double _) in ReleaseLanding.Strip(map, at, figures, store.stripShare)) cells.Add(each);
@@ -269,6 +298,7 @@ public sealed class StrikeReports
             Part(parts, "PhobosStrike_Burning", burning);
             Part(parts, "PhobosStrike_Halted", halted);
             Part(parts, "PhobosStrike_Down", down);
+            if (look.trees > 0) Part(parts, "PhobosStrike_Trees", look.trees - TreesIn(look.at, look.treeCells));
             result = parts.Count == 0 ? "PhobosStrike_ResultNone".Translate().Resolve() : "PhobosStrike_Result".Translate(parts.ToCommaList().Named("PARTS")).Resolve();
         }
         NamedArgument count = look.count.Named("COUNT"), units = look.kind!.unitsLabel.Named("UNITS");

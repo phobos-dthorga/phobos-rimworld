@@ -56,7 +56,7 @@ public partial class CompPhobosFlight
     {
         PhobosAttackRunKindDef kind = weapon.Kind;
         if (weapon.Refusal() != null || weapon.Holder.TicksToReady(weapon.Def) > 0) return false;
-        if (!plan.Targeted) return AttackRunRule.MayFire(r.Line, SwungPose, kind.maxDegreesOff, kind.maxCellsAside);
+        if (!plan.Targeted) return AttackRunRule.MayFire(plan.Flown(r.Line), SwungPose, kind.maxDegreesOff, kind.maxCellsAside);
         LocalTargetInfo target = TargetOf(r, index);
         Vector3 there = ReleaseLanding.TargetPoint(target);
         if (!ReleaseRule.InsideReach(Pose, there.x, there.z, weapon.Figures.reachCells, kind.noseDegrees)) return false;
@@ -82,15 +82,16 @@ public partial class CompPhobosFlight
         StoreLanding landing = ReleaseLanding.Where(map, r.Line, plan, index, RunPlan.HeightMetres(this, kind), RunSpeed(kind), r.Aims, strayed);
         FlightPose to = landing.At;
         double cells = Math.Sqrt((to.X - left.X) * (to.X - left.X) + (to.Z - left.Z) * (to.Z - left.Z));
-        double seconds = kind.storeSpeed > 0f ? cells / kind.storeSpeed : ReleaseRule.FallSeconds(height);
+        double seconds = plan.Heavy ? kind.MapFallSeconds : kind.storeSpeed > 0f ? cells / kind.storeSpeed : ReleaseRule.FallSeconds(height);
         // A guided bomb glides: never faster over the ground than she let it go at.
         if (plan.Targeted && kind.storeSpeed <= 0f) seconds = Math.Max(seconds, cells / Math.Max(1.0, speed));
         MapComponent_PhobosAttackRuns.Of(map)?.Add(new StoreInAir
         {
             store = weapon.Def, from = v, faction = v.Faction, fromX = (float)left.X, fromZ = (float)left.Z, fromHeight = height,
-            toX = (float)to.X, toZ = (float)to.Z, heading = (float)(cells > 1 ? FlightPathRule.HeadingTo(to.X - left.X, to.Z - left.Z, heading) : heading),
+            toX = (float)to.X, toZ = (float)to.Z, heading = (float)(cells > 1 && !plan.Heavy ? FlightPathRule.HeadingTo(to.X - left.X, to.Z - left.Z, heading) : heading),
             leftTick = now, landTick = now + Math.Max(1, (int)Math.Round(seconds * 60)), target = plan.Targeted ? landing.Target : LocalTargetInfo.Invalid,
             stripShare = plan.StripShare, duds = plan.Duds,
+            markX = (float)to.X, markZ = (float)to.Z, windX = plan.WindX, windZ = plan.WindZ, onGround = plan.OnGround,
         });
         IntVec3 at = GunLineLanding.CellAt(left.X, left.Z);
         if (at.InBounds(map)) figures.releaseSound?.PlayOneShot(new TargetInfo(at, map));

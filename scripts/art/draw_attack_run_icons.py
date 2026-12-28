@@ -6,7 +6,7 @@ an unexploded bomblet lies as.
 
 Why by script (agent's choice, 23 Dec 2026, for the owner to revise; docs/development/aircraft-attack-runs.md, slice ar-s1): buttons only,
 drawn the same way as the quiet switch's and the systems schematic's, with no graphics card, the same files every time. Shapes come from
-icon_shapes.py. The six kinds of slice ar-s2 were added on 28 Dec 2026, each showing the weapon itself, so they are told apart at a glance; the one that points an aircraft coming down, the same day.
+icon_shapes.py. The six kinds of slice ar-s2 were added on 28 Dec 2026, each showing the weapon itself, so they are told apart at a glance; the one that points an aircraft coming down, the same day; the heavy bomb on 29 Dec 2026.
 The unexploded bomblet is a stand-in: it lies in the world, where the final picture is the owner's to pick.
 """
 from __future__ import annotations
@@ -53,6 +53,8 @@ WHAT = {
     'RunCluster': "an attack run's button for cluster bombs (AR23), a case open in two halves over an oval of bomblets",
     'RunGuided': "an attack run's button for guided bombs (AR24), a bomb falling into a red aiming ring",
     'RunSeeker': "an attack run's button for missiles that follow a radar (AR25), a missile flying at a dish that is transmitting",
+    'RunHeavy': "an attack run's button for a heavy bomb (RB14 of docs/development/ramp-bombs.md), one great bomb falling nose down beneath its small "
+                "parachute",
     'PointDown': "the Put down over here button of an aircraft that is coming down (AR37), its nose lowered toward the ground and its way there",
     'UnexplodedBomblet': "a bomblet from a cluster bomb that did not go off (AR23), a small round bomb with its tail ribbon, half dug into the "
                          "earth",
@@ -60,6 +62,7 @@ WHAT = {
 
 # The day each was drawn where it was not the first, 23 Dec 2026; the size where it is not a button's; and those that only stand in.
 WHEN = {name: '28 Dec 2026' for name in ('RunRockets', 'RunBombs', 'RunFire', 'RunCluster', 'RunGuided', 'RunSeeker', 'PointDown', 'UnexplodedBomblet')}
+WHEN['RunHeavy'] = '29 Dec 2026'
 SIZES = {'UnexplodedBomblet': 64}
 STAND_INS = {'UnexplodedBomblet'}
 
@@ -210,6 +213,22 @@ def run_seeker():
     return big
 
 
+def run_heavy():
+    big, d = shapes.canvas()
+    s = shapes.SCALE
+    # The small parachute it is drawn out by, its cords, and the bomb, larger than any other button's: fins, a blunt body, a pointed nose, a band.
+    for x in (36, 92):
+        shapes.pipe(d, [(x, 32), (64, 60)], STEEL, width=4)
+    d.chord((24 * s, 2 * s, 104 * s, 66 * s), 180, 360, fill=shapes.OUTLINE)
+    d.chord((30 * s, 8 * s, 98 * s, 54 * s), 180, 360, fill=shapes.shade(PATH, 0))
+    shapes.pipe(d, [(34, 58), (50, 68), (78, 68), (94, 58)], STEEL, width=8)
+    for grow, colour in ((shapes.OUTLINE_PX, shapes.OUTLINE), (0, shapes.shade(BOMB, 0))):
+        points = [(46 - grow, 58 - grow), (82 + grow, 58 - grow), (82 + grow, 98), (72 + grow * 0.7, 114), (64, 121 + grow * 0.7), (56 - grow * 0.7, 114), (46 - grow, 98)]
+        d.polygon([(x * s, y * s) for x, y in points], fill=colour)
+    d.rectangle((46 * s, 84 * s, 82 * s, 92 * s), fill=shapes.shade(ROUND, 0))
+    return big
+
+
 def point_down():
     big, d = shapes.canvas()
     shapes.block(d, (8, 100, 120, 120), EARTH)                                     # the ground
@@ -232,7 +251,7 @@ def unexploded_bomblet():
 
 
 ICONS = {'GunLine': gun_line, 'BreakOff': break_off, 'RunSettings': run_settings, 'RunLines': run_lines, 'RunRockets': run_rockets,
-         'RunBombs': run_bombs, 'RunFire': run_fire, 'RunCluster': run_cluster, 'RunGuided': run_guided, 'RunSeeker': run_seeker,
+         'RunBombs': run_bombs, 'RunFire': run_fire, 'RunCluster': run_cluster, 'RunGuided': run_guided, 'RunSeeker': run_seeker, 'RunHeavy': run_heavy,
          'PointDown': point_down, 'UnexplodedBomblet': unexploded_bomblet}
 
 

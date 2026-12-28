@@ -61,6 +61,24 @@ public static class LargeBursts
     }
 }
 
+/// <summary>How a very large burst here reaches somebody or a vehicle (RB2, RB5, RB6): how far off, in which zone, and whether beneath a mountain or in the
+/// air. The burst and its preview both ask here (Framework 0.962.0).</summary>
+public readonly record struct LargeBurstTouch(double Cells, LargeBurstZone Zone, bool UnderMountain, bool Flying)
+{
+    public static LargeBurstTouch Of(Pawn pawn, Map map, IntVec3 at, LargeBurstReach reach)
+    {
+        if (FlightRegistry.Get(pawn as VehiclePawn) is { } flight)
+        {
+            // Her own place, which may lie beyond the map's edge, where the cell she is held on does not.
+            double dx = flight.Pose.X - at.x - 0.5, dz = flight.Pose.Z - at.z - 0.5;
+            double up = LargeBurstRule.AirDistance(Math.Sqrt(dx * dx + dz * dz), flight.HeightMetresNow / FlightRules.MetresPerCell);
+            return new LargeBurstTouch(up, LargeBurstRule.Zone(up, reach), false, true);
+        }
+        double from = (pawn.Position - at).LengthHorizontal;
+        return new LargeBurstTouch(from, LargeBurstRule.Zone(from, reach), pawn.Position.GetRoof(map) is { isThickRoof: true }, false);
+    }
+}
+
 /// <summary>
 /// One very large burst, worked outward from its middle a slice a frame (RB1 to RB13; Framework 0.961.0), as our nuclear strike is, and with none of what
 /// makes that one nuclear: no fireball that erases, no dose, no pulse, no fallout. In order: people and vehicles, then the first zone's ground (roofs,
@@ -155,16 +173,8 @@ public sealed class LargeBurstWork : FrameWork
 
     void Judge(Pawn pawn)
     {
-        double from = CellsFrom(pawn.Position);
-        bool flying = false;
-        if (FlightRegistry.Get(pawn as VehiclePawn) is { } flight)
-        {
-            flying = true;
-            from = LargeBurstRule.AirDistance(from, flight.HeightMetresNow / FlightRules.MetresPerCell);
-        }
-        LargeBurstZone zone = LargeBurstRule.Zone(from, reach);
+        (double from, LargeBurstZone zone, bool mountain, bool flying) = LargeBurstTouch.Of(pawn, map, at, reach);
         if (zone == LargeBurstZone.None) return;
-        bool mountain = !flying && UnderMountain(pawn.Position);
         bool wall = !flying && !mountain && zone == LargeBurstZone.Hurt && !GenSight.LineOfSight(at, pawn.Position, map, skipFirstCell: true);
         people.Add(new Person
         {

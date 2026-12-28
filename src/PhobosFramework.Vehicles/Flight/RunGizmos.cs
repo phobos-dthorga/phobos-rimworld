@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Phobos.Framework.Rules;
 using RimWorld;
@@ -6,6 +7,14 @@ using Vehicles;
 using Verse;
 
 namespace Phobos.VehicleSystems;
+
+/// <summary>A run's button, with that weapon's own choices on a right-click where it has any (Framework 0.962.0).</summary>
+public sealed class Command_PhobosRun : Command_Action
+{
+    public Func<IEnumerable<FloatMenuOption>>? Choices;
+
+    public override IEnumerable<FloatMenuOption> RightClickFloatMenuOptions => Choices?.Invoke() ?? base.RightClickFloatMenuOptions;
+}
 
 /// <summary>
 /// The attack run buttons on an aircraft's bar (Framework 0.876.0; docs/development/aircraft-attack-runs.md, AR1): one for each weapon that takes a
@@ -20,21 +29,25 @@ public static class RunGizmos
     {
         VehiclePawn vehicle = flight.Vehicle;
         NamedArgument who = vehicle.LabelShort.Named("VEHICLE");
-        bool any = false, lines = false;
+        bool any = false, lines = false, heavy = false;
         List<PhobosAttackRunKindDef>? salvoes = null;
         foreach (RunWeapon weapon in AttackRunWeapons.Of(flight))
         {
             any = true;
             PhobosAttackRunKindDef kind = weapon.Kind;
+            bool large = kind.shape == RunShape.Heavy;
+            heavy |= large;
             if (kind.shape == RunShape.GunLine) lines = true;
             else if (kind.salvoes.Count > 1 && salvoes?.Contains(kind) != true) (salvoes ??= new List<PhobosAttackRunKindDef>()).Add(kind);
             string key = weapon.Key;
             NamedArgument kindName = kind.label.Named("KIND"), name = weapon.Label.Named("WEAPON"), aboard = weapon.Rounds.Named("ROUNDS"),
                 pass = weapon.PassMost.Named("PASS"), units = kind.unitsLabel.Named("UNITS");
-            var run = new Command_Action
+            var run = new Command_PhobosRun
             {
+                Choices = large ? () => BurstOptions(flight) : null,
                 defaultLabel = "PhobosAttackRun_Button".Translate(weapon.Label.CapitalizeFirst().Named("WEAPON")),
                 defaultDesc = kind.Targeted ? "PhobosAttackRun_ButtonDescTargets".Translate(who, kindName, name, aboard, pass, units)
+                    : large ? "PhobosBurst_ButtonDesc".Translate(who, name, BurstName(flight.BurstOnGround).Named("BURST"), aboard)
                     : kind.shape != RunShape.GunLine ? "PhobosAttackRun_ButtonDescStores".Translate(who, kindName, name, aboard, pass, units)
                     : "PhobosAttackRun_ButtonDesc".Translate(who, kindName, name, aboard, pass),
                 icon = weapon.Icon,
@@ -57,24 +70,25 @@ public static class RunGizmos
         }
         yield return new Command_Action
         {
-            defaultLabel = "PhobosAttackRun_SettingsChoices".Translate(Choices(flight, lines, salvoes).Named("CHOICES")),
+            defaultLabel = "PhobosAttackRun_SettingsChoices".Translate(Choices(flight, lines, heavy, salvoes).Named("CHOICES")),
             defaultDesc = "PhobosAttackRun_SettingsDesc".Translate(who),
             icon = Icon("RunSettings"),
-            action = () => Find.WindowStack.Add(new FloatMenu(Options(flight, lines, salvoes))),
+            action = () => Find.WindowStack.Add(new FloatMenu(Options(flight, lines, heavy, salvoes))),
         };
     }
 
-    /// <summary>The choices as they stand, in few words: the line where she has a gun, each kind's salvo, and whether she comes round again.</summary>
-    static string Choices(CompPhobosFlight flight, bool lines, List<PhobosAttackRunKindDef>? salvoes)
+    /// <summary>The choices as they stand, in few words: the line where she has a gun, each kind's salvo, where a heavy bomb bursts, and whether she comes round again.</summary>
+    static string Choices(CompPhobosFlight flight, bool lines, bool heavy, List<PhobosAttackRunKindDef>? salvoes)
     {
         var words = new List<string>();
         if (lines) words.Add((flight.RunDense ? "PhobosAttackRun_Dense" : "PhobosAttackRun_Thin").Translate().Resolve());
         for (int i = 0; salvoes != null && i < salvoes.Count; i++) words.Add(SalvoName(flight.SalvoFor(salvoes[i])));
+        if (heavy) words.Add(BurstName(flight.BurstOnGround));
         words.Add((flight.RunAgain ? "PhobosAttackRun_Again" : "PhobosAttackRun_Once").Translate().Resolve());
         return words.ToCommaList();
     }
 
-    static List<FloatMenuOption> Options(CompPhobosFlight flight, bool lines, List<PhobosAttackRunKindDef>? salvoes)
+    static List<FloatMenuOption> Options(CompPhobosFlight flight, bool lines, bool heavy, List<PhobosAttackRunKindDef>? salvoes)
     {
         var options = new List<FloatMenuOption>();
         if (lines)
@@ -91,10 +105,20 @@ public static class RunGizmos
                     () => flight.SetSalvo(kind, salvo)));
             }
         }
+        if (heavy) options.AddRange(BurstOptions(flight));
         options.Add(new FloatMenuOption("PhobosAttackRun_OptionOnce".Translate(), () => flight.SetRunAgain(false)));
         options.Add(new FloatMenuOption("PhobosAttackRun_OptionAgain".Translate(), () => flight.SetRunAgain(true)));
         return options;
     }
+
+    /// <summary>Where her heavy bombs burst (Framework 0.962.0; RB19): above the ground, or on it.</summary>
+    static IEnumerable<FloatMenuOption> BurstOptions(CompPhobosFlight flight)
+    {
+        yield return new FloatMenuOption("PhobosBurst_OptionAbove".Translate(), () => flight.SetBurstOnGround(false));
+        yield return new FloatMenuOption("PhobosBurst_OptionGround".Translate(), () => flight.SetBurstOnGround(true));
+    }
+
+    static string BurstName(bool onGround) => (onGround ? "PhobosBurst_ChoiceGround" : "PhobosBurst_ChoiceAbove").Translate().Resolve();
 
     static string SalvoName(ReleaseSalvo salvo) => salvo switch
     {

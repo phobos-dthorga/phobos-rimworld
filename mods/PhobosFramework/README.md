@@ -10,7 +10,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.961.0, built 29 December 2026 for House D'thorga.
+Version 0.962.0, built 29 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -257,6 +257,7 @@ losing the way and flights over the world map need **Vehicle Framework, D'thorga
 | Aircraft and sling loads | Chinook, Caracal and Griffon: whose cargo hook (shown with Transport Helicopters) | Ours lifts a vehicle on a sling (11,793 kg on the Chinook, 4,750 kg on the Caracal, 2,000 kg on the Griffon); their author's carries a cargo net of goods or downed people. Ours only, theirs only, or both. **Set down any net before switching theirs off.** Needs a restart | Ours only |
 | Aircraft and sling loads | Chinook, Caracal and Griffon: whose searchlight (the same) | Ours is a searchlight fitting under the nose, switched by hand, drawing on the battery; their author's is aimed by the co-pilot and dazzles. Ours only, theirs only, or both. Needs a restart | Ours only |
 | Aircraft and sling loads | Hot days lift less / A ground crew hooks the load up / Weather can ground a lift / Slung loads fly slower and burn more / Emergency release and drops | Each sling rule on its own | All on |
+| Aircraft and sling loads | Aircraft may drop very large bombs | A bomb of several tonnes over a cargo aircraft's ramp fells a wide circle of trees and kills or badly hurts anyone in the open there, yours too. The preview counts your people in it before you order it. Off: none leaves an aircraft. No aircraft carries one yet | On |
 | Aircraft and sling loads | Some cluster bomblets fail to go off | About one bomblet in twenty does not go off and lies on the ground. It goes off under anyone who steps on it, yours too, days later. A builder with Construction 5 can make it safe. No aircraft carries cluster bombs yet | Off |
 | Aircraft and sling loads | Aircraft can be shot down over a map | Hits wear an aircraft's flight controls, engines and airframe, and one that can no longer stay up comes down. With somebody at the controls you choose the ground it slides to a stop on; everyone aboard is hurt, and its fuel may burn. It holds for everyone's aircraft. Off: only lost engines, fuel or crew bring one down | On |
 | Steam and electric | Realistic feed water | Off: a water stop draws a tenth of the real tender | Off |

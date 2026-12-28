@@ -207,6 +207,7 @@ public sealed class RunStore : RunWeapon
     public override string? Refusal()
     {
         if (Holder.Refusal(Def) is { } why) return why;
+        if (!VehicleSystemsMod.Settings.largeBombs && PhobosLargeBurst.Of(Def) != null) return "PhobosBurst_RefuseNotAllowed".Translate().Resolve();
         return Rounds > 0 ? null : "PhobosAttackRun_RefuseNoStores".Translate(Flight.Vehicle.LabelShort.Named("VEHICLE"), Label.Named("WEAPON")).Resolve();
     }
 }

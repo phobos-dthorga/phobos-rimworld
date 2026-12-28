@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Phobos.Framework.Environment;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Skies;
+using Phobos.Framework.Vehicles.Rules;
 using UnityEngine;
 using Vehicles;
 using Verse;
@@ -75,6 +76,20 @@ public sealed class RunPlan
     public RunPlan(PhobosAttackRunKindDef kind, GunLinePlan gun, List<PlannedDrop> drops, bool falls, bool duds, float stripShare, float wide) =>
         (Kind, Gun, Drops, Falls, Duds, StripShare, Wide) = (kind, gun with { Wide = wide }, drops, falls, duds, stripShare, wide);
 
+    /// <summary>A heavy bomb's (RB17, RB19; Framework 0.962.0): whether it bursts on the ground, and how far the wind the crew read carries it over its whole
+    /// fall, cells east and north.</summary>
+    public bool OnGround { get; init; }
+    public float WindX { get; init; }
+    public float WindZ { get; init; }
+
+    public bool Heavy => Kind.shape == RunShape.Heavy;
+
+    /// <summary>How far to the right of the line through the mark she flies, pointing this way: a heavy bomb is let go upwind.</summary>
+    public double FliesAside(double heading) => Heavy ? HeavyDropRule.FliesAside(HeavyDropRule.FromLine(WindX, WindZ, heading).Aside) : 0;
+
+    /// <summary>The line she really flies: the one laid, or for a heavy bomb the one beside it, upwind.</summary>
+    public FlightPose Flown(FlightPose line) => Heavy ? ReleaseLanding.Point(line, 0, FliesAside(line.Heading)) : line;
+
     public bool Stores => Kind.shape != RunShape.GunLine;
     /// <summary>Whether each has a target of its own and is guided to it.</summary>
     public bool Targeted => Kind.Targeted && !Falls;
@@ -118,9 +133,9 @@ public sealed class RunPlan
 
     /// <summary>
     /// The plan of a pass with what is aboard now. <paramref name="longest"/> is the most line a gun has room for (its start and the way it points
-    /// decide it); nothing else asks where the line lies.
+    /// decide it); <paramref name="heading"/> is the way she flies it, which a heavy bomb's wind is read from. Nothing else asks where the line lies.
     /// </summary>
-    public static RunPlan For(CompPhobosFlight flight, RunWeapon weapon, bool dense, RunAims? aims, double longest)
+    public static RunPlan For(CompPhobosFlight flight, RunWeapon weapon, bool dense, RunAims? aims, double longest, double heading)
     {
         PhobosAttackRunKindDef kind = weapon.Kind;
         double speed = flight.RunSpeed(kind);
@@ -133,6 +148,7 @@ public sealed class RunPlan
         Map map = flight.Vehicle.Map;
         stations.Clear();
         store.Holder.Stations(store.Def, stations);
+        if (kind.shape == RunShape.Heavy) return HeavyRun.Plan(flight, store, stations, flight.BurstOnGround, heading);
         var held = new List<(int Station, double Lane, int Count)>(stations.Count);
         int aboard = 0;
         for (int i = 0; i < stations.Count; i++)
@@ -245,8 +261,8 @@ public static class ReleaseLanding
             shade = kind.releaseCells > 0 ? GunLineRule.ShadeCells(wall, heightMetres / FlightRules.MetresPerCell, kind.releaseCells)
                 : ReleaseRule.ShadeCells(wall, speed, heightMetres, FlightRules.MetresPerCell);
         }
-        // A case opens in the air: its bomblets fall steeply, past any wall on the way.
-        RoundLanding meets = GunLineLanding.Meet(map, at, kind.shape == RunShape.Bomblets ? 0 : shade);
+        // A case opens in the air: its bomblets fall steeply, past any wall on the way. So does a heavy bomb.
+        RoundLanding meets = GunLineLanding.Meet(map, at, kind.shape is RunShape.Bomblets or RunShape.Heavy ? 0 : shade);
         landing.Cell = meets.Cell;
         landing.Meets = meets.Meets;
         landing.At = meets.Cell == GunLineLanding.CellAt(at.X, at.Z) ? at : new FlightPose(meets.Cell.x + 0.5, meets.Cell.z + 0.5, at.Heading);

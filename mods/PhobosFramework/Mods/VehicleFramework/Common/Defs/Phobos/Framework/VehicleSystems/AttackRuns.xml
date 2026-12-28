@@ -230,6 +230,33 @@
     <fuelReserveSeconds>60</fuelReserveSeconds>
   </Phobos.VehicleSystems.PhobosAttackRunKindDef>
 
+  <!-- The heavy bomb run (Framework 0.962.0, slice rb-s2; docs/development/ramp-bombs.md, RB14 to RB22): one bomb of tonnes from the ramp. She stays at
+       her own height, whatever heightMetres says; the bomb falls as from its real one, 1,830 m (6,000 ft), 26 seconds in reality and 13 on the map, and takes on
+       half the wind's speed. The crew let it go upwind by the wind they read, so it misses by what the wind does afterwards. She flies straight on for the
+       whole of the fall, however short runOutCells is. The dark makes no difference: a mark this large needs no night sight. -->
+  <Phobos.VehicleSystems.PhobosAttackRunKindDef>
+    <defName>PhobosAttackRun_Heavy</defName>
+    <label>heavy bomb run</label>
+    <description>The aircraft flies level at its usual height and lets one very large bomb go over its ramp. A small parachute slows the bomb, so the aircraft is far away when it bursts. The crew let it go upwind of the mark, and a wind that turns meanwhile takes it off.</description>
+    <shape>Heavy</shape>
+    <iconPath>Phobos/VehicleSystems/Flight/RunHeavy</iconPath>
+    <leavesLabel>bomb released</leavesLabel>
+    <unitsLabel>large bombs</unitsLabel>
+    <goneLabel>released</goneLabel>
+    <leadInCells>20</leadInCells>
+    <runOutCells>20</runOutCells>
+    <heightMetres>1830</heightMetres>
+    <speedShare>0.8</speedShare>
+    <maxDegreesOff>6</maxDegreesOff>
+    <maxCellsAside>2</maxCellsAside>
+    <realFallSeconds>26</realFallSeconds>
+    <windTaken>0.5</windTaken>
+    <storesAPass>1</storesAPass>
+    <gapSeconds>20</gapSeconds>
+    <fuelPhase>AttackRun</fuelPhase>
+    <fuelReserveSeconds>60</fuelReserveSeconds>
+  </Phobos.VehicleSystems.PhobosAttackRunKindDef>
+
   <!-- The practice gun: no vehicle lists it. A dev action fits it to any aircraft on our flight (Aircraft: fit a practice gun for attack
        runs), so the run kit can be flown before an aircraft has a forward gun of its own. The run reads this Def's bullet, sound and rate
        of fire (2 ticks between shots is 30 rounds a second); its rounds are counted by the aircraft's flight and cost nothing. With Combat

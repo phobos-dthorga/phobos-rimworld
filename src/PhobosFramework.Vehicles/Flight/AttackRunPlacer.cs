@@ -40,9 +40,11 @@ public static class AttackRunDrawing
         PhobosAttackRunKindDef kind = layout.Kind;
         bool refused = layout.Refusal != null;
         SimpleColor way = refused ? SimpleColor.Red : SimpleColor.White;
-        WayIn(layout.Path, layout.Line.Ahead(layout.Plan.FirstAt), kind.leadInCells, alongNow, way);
+        FlightPose flown = layout.Plan.Flown(layout.Line);
+        WayIn(layout.Path, flown.Ahead(layout.Plan.FirstAt), kind.leadInCells, alongNow, way);
         if (layout.Plan.Stores) Stores(layout, firedOrHeld, refused);
         else Rounds(layout, firedOrHeld, refused);
+        if (layout.Burst is { } burst) LargeBurstDrawing.Draw(layout, burst, refused, firedOrHeld > 0);
         if (layout.Walls.Count > 0)
         {
             GenDraw.DrawFieldEdges(layout.Walls, Stopped);
@@ -60,9 +62,9 @@ public static class AttackRunDrawing
         }
 
         // The run-out, with an arrowhead where she turns away.
-        FlightPose end = layout.Line.Ahead(layout.Plan.Stores ? layout.Plan.LastAt : layout.Plan.Length);
-        if (layout.Plan.Stores) Line(layout.Line.Ahead(layout.Plan.FirstAt), end, way, 0.1f);
-        RunOut(end, kind.runOutCells, way);
+        FlightPose end = flown.Ahead(layout.Plan.Stores ? layout.Plan.LastAt : layout.Plan.Length);
+        if (layout.Plan.Stores) Line(flown.Ahead(layout.Plan.FirstAt), end, way, 0.1f);
+        RunOut(end, layout.RunOut, way);
 
         // Our own in it, outlined.
         for (int i = 0; i < layout.Friends.Count; i++)
@@ -247,8 +249,10 @@ public static class AttackRunDrawing
     /// <summary>The word for where the weapon leaves, written on the map beside its bar (called while the interface is drawn).</summary>
     public static void Word(RunLayout layout)
     {
-        FlightPose opens = Across(layout.Line.Ahead(layout.Plan.FirstAt)).Ahead(3.5);
-        GenMapUI.DrawText(new Vector2((float)opens.X, (float)opens.Z), layout.Kind.leavesLabel, layout.Refusal != null ? Refused : Pending);
+        FlightPose opens = Across(layout.Plan.Flown(layout.Line).Ahead(layout.Plan.FirstAt)).Ahead(3.5);
+        Color colour = layout.Refusal != null ? Refused : Pending;
+        GenMapUI.DrawText(new Vector2((float)opens.X, (float)opens.Z), layout.Kind.leavesLabel, colour);
+        if (layout.Burst is { } burst) LargeBurstDrawing.Word(burst, colour);
     }
 }
 
@@ -287,8 +291,9 @@ public static class AttackRunView
         FlightPose from = flight.Airborne ? flight.Pose : new FlightPose(v.DrawPos.x, v.DrawPos.z, v.FullRotation.AsAngle);
         exampleBuilt = Time.frameCount;
         // As if she were on her line this moment, with the lead-in still ahead.
-        double ahead = weapon.Kind.leadInCells - RunPlan.For(flight, weapon, flight.RunDense, null, weapon.Kind.longestCells).FirstAt;
-        return example = RunLayout.Build(flight, weapon, from.Ahead(ahead), flight.RunDense, from, judge: false);
+        RunPlan plan = RunPlan.For(flight, weapon, flight.RunDense, null, weapon.Kind.longestCells, from.Heading);
+        FlightPose line = ReleaseLanding.Point(from, weapon.Kind.leadInCells - plan.FirstAt, -plan.FliesAside(from.Heading));
+        return example = RunLayout.Build(flight, weapon, line, flight.RunDense, from, judge: false);
     }
 
     public static void Update(Map map)

@@ -34,7 +34,9 @@
       "state": "firm",
       "touches": [
         "src/PhobosFramework.Vehicles/Flight/",
-        "src/PhobosFramework.Vehicles/Rules/ReleaseRule.cs",
+        "src/PhobosFramework.Vehicles/Defs/AttackRunDefs.cs",
+        "src/PhobosFramework.Vehicles/Rules/HeavyDropRule.cs",
+        "src/PhobosFramework.Vehicles/Strikes/LargeBursts.cs",
         "mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems/",
         "record: docs/development/ramp-bombs.md"
       ],
@@ -48,7 +50,9 @@
       ],
       "rows": [
         "RB14-RB22"
-      ]
+      ],
+      "tests": ["3325", "3326", "3327", "3328"],
+      "built": [{"mod": "PhobosFramework", "version": "0.962.0"}]
     },
     {
       "id": "rb-s3",

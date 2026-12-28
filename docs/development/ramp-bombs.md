@@ -1,6 +1,6 @@
 # Bombs from the ramp: the C-27J Spartan as a bomber (29 Dec 2026)
 
-**Status (29 Dec 2026):** designed, rows RB1 to RB34; the owner's go is for every slice in order. **`rb-s1` is built** (Framework 0.961.0; [as built](#as-built)). Its slices are in `config/designs/rb.json`. It takes over the C-27J's half of
+**Status (29 Dec 2026):** designed, rows RB1 to RB34; the owner's go is for every slice in order. **`rb-s1` and `rb-s2` are built** (Framework 0.961.0 and 0.962.0; [as built](#as-built)): the whole of it flies with test bombs. Its slices are in `config/designs/rb.json`. It takes over the C-27J's half of
 [attack runs](aircraft-attack-runs.md) row AR46 (fire bombs and cluster bombs from her ramp) and adds very large bombs, rows of ordinary ones, and pallets of fuel drums.
 
 **How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[P]** a primary source; **[S]** another named
@@ -219,6 +219,21 @@ In `config/designs/rb.json`. The owner's go of 29 Dec 2026 covers every firm one
   first zone with nobody hurt, and from the middle of the second after seeing three fall.
 - **Saved while it is being worked out**, the rest of a burst is lost, as the nuclear strike's is. It takes a second or so.
 - **To see it**: the dev action **Aircraft: burst a very large bomb...**; test rows 3322 to 3324.
+
+**`rb-s2`** (Framework 0.962.0, 29 Dec 2026). The agent's choices, for the owner to revise:
+
+- **A shape of its own in the run kit**, `RunShape.Heavy`, so another modder's bomb of any size flies it from XML. The kind is `PhobosAttackRun_Heavy`.
+- **The line stays through the mark, and she flies beside it, upwind.** So a press still says where it bursts, and the drawing shows her real way.
+- **Half the wind's speed** (`windTaken`), a fifth of the drift shown on the map as for a parachute load: 10 knots is about 9 cells. The bomb is let go that far upwind.
+- **The crew read the wind for the last time about 12 cells before the last turn** and move over for it, if that makes no longer way. The blue ring holds every turn the wind can make from then until it bursts, at
+  the five degrees a step it turns by. A wind that also grows much stronger can take it a little further.
+- **She flies straight on for the whole fall**, at her own speed: about 94 cells for the C-27J. A slower aircraft is nearer when it bursts, and is refused if it would be hurt.
+- **"Hurt" means the first two zones, in the air as on the ground.** Ringing ears for her crew refuse nothing.
+- **Our people under a mountain are counted as deafened**, as the burst treats them. Buildings of ours are counted in the first two zones, not outlined.
+- **The dark changes nothing**: a mark that size needs no night sight.
+- **The setting is asked in the first-load setup from `rb-s3`**, when an aircraft first carries such a bomb. Until then it is in the settings window, on.
+- **No parachute is drawn yet.** It comes with the bombs' own pictures, in `rb-s3`.
+- **To see it**: an aircraft in the air and the dev action **Aircraft: fit a test load...**; test rows 3325 to 3328.
 
 ## What a next game would need
 

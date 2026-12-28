@@ -21,7 +21,7 @@ public sealed class TestStoreLoad : IExposable
 /// <summary>
 /// Test loads for attack runs (Framework 0.919.0, slice ar-s2): bombs, rockets and missiles a dev action hangs on any aircraft on our flight, so that
 /// every kind of run can be flown before an aircraft carries its own. The first user of <see cref="IPhobosRunStores"/>: two stations, one either
-/// side of her middle. They weigh nothing and cost nothing.
+/// side of her middle, or both at her ramp for a heavy bomb. They weigh nothing and cost nothing.
 /// </summary>
 public partial class CompPhobosFlight : IPhobosRunStores
 {
@@ -77,8 +77,11 @@ public partial class CompPhobosFlight : IPhobosRunStores
         for (int i = 0; i < testStores.Count; i++)
         {
             if (testStores[i].store != store) continue;
-            into.Add(new RunStation(LeftStation, -aside, 0, testStores[i].left));
-            into.Add(new RunStation(RightStation, aside, 0, testStores[i].right));
+            // A heavy bomb goes out over the ramp, on her middle line.
+            bool ramp = PhobosStoreExtension.Of(store) is { kind.shape: RunShape.Heavy };
+            double along = ramp ? -RampBehind : 0, side = ramp ? 0 : aside;
+            into.Add(new RunStation(LeftStation, -side, along, testStores[i].left));
+            into.Add(new RunStation(RightStation, side, along, testStores[i].right));
         }
     }
 

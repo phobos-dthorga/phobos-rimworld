@@ -33,18 +33,22 @@ public sealed class StoreInAir : IExposable
     public bool duds;
     /// <summary>Dropped, not aimed (Framework 0.929.0): it falls unarmed, whatever it is.</summary>
     public bool unarmed;
+    /// <summary>A heavy bomb's (Framework 0.962.0; RB17 to RB19): its mark, how far the wind its crew read carries it over the whole fall, cells east and north,
+    /// and whether it bursts on the ground.</summary>
+    public float markX, markZ, windX, windZ;
+    public bool onGround;
 
     public PhobosStoreExtension? Figures => PhobosStoreExtension.Of(store);
 
     public float Through(int tick) => landTick <= leftTick ? 1f : Mathf.Clamp01((tick - leftTick) / (float)(landTick - leftTick));
 
-    /// <summary>Where it comes down as things stand: on past its last aim point where it lost its guidance (AR24).</summary>
+    /// <summary>Where it comes down as things stand: on past its last aim point where it lost its guidance (AR24). A heavy bomb is moved as it falls instead.</summary>
     public FlightPose LandsAt
     {
         get
         {
             var aim = new FlightPose(toX, toZ, heading);
-            return blindSince < 0 || Figures is not { } figures ? aim : aim.Ahead(ReleaseRule.DriftCells((landTick - blindSince) / 60.0, figures.driftCellsPerSecond));
+            return blindSince < 0 || Figures is not { kind.shape: not RunShape.Heavy } figures ? aim : aim.Ahead(ReleaseRule.DriftCells((landTick - blindSince) / 60.0, figures.driftCellsPerSecond));
         }
     }
 
@@ -66,6 +70,11 @@ public sealed class StoreInAir : IExposable
         Scribe_Values.Look(ref stripShare, "stripShare", 1f);
         Scribe_Values.Look(ref duds, "duds");
         Scribe_Values.Look(ref unarmed, "unarmed");
+        Scribe_Values.Look(ref markX, "markX");
+        Scribe_Values.Look(ref markZ, "markZ");
+        Scribe_Values.Look(ref windX, "windX");
+        Scribe_Values.Look(ref windZ, "windZ");
+        Scribe_Values.Look(ref onGround, "onGround");
     }
 }
 
@@ -99,7 +108,7 @@ public sealed class StoreAfter : IExposable
 public sealed class MapComponent_PhobosAttackRuns : MapComponent
 {
     /// <summary>How often a guided one looks for its light, its signal or its transmitter, ticks.</summary>
-    const int GuideEveryTicks = 15;
+    internal const int GuideEveryTicks = 15;
     /// <summary>How far through its fall a case opens, and how long its bomblets then take to spread over their oval, ticks (authored).</summary>
     const float CaseOpens = 0.6f;
     const int BombletSpreadTicks = 40;
@@ -178,6 +187,11 @@ public sealed class MapComponent_PhobosAttackRuns : MapComponent
     /// another. While it has nothing, it flies on, and lands long.</summary>
     void Guide(StoreInAir store, PhobosStoreExtension figures, int now)
     {
+        if (figures.kind!.shape == RunShape.Heavy)
+        {
+            HeavyRun.Fall(store, figures, map, now);
+            return;
+        }
         if (!store.target.IsValid) return;
         bool has = figures.kind!.shape == RunShape.Seeker ? Homes(store, figures)
             : figures.guidance == StoreGuidance.Laser ? TargetLights.Lit(map, store.faction, store.target, out _) : NavigationSignal.On(map);
@@ -231,6 +245,11 @@ public sealed class MapComponent_PhobosAttackRuns : MapComponent
         if (shape == RunShape.Bomblets)
         {
             Scatter(store, figures, at, now);
+            return;
+        }
+        if (shape == RunShape.Heavy && PhobosLargeBurst.Of(store.store) is { } large)
+        {
+            HeavyRun.Burst(store, figures, large, map, cell);
             return;
         }
         if (cell.Roofed(map) && cell.GetEdifice(map) is not { def.Fillage: FillCategory.Full }) RoofCollapserImmediate.DropRoofInCells(cell, map);
@@ -379,9 +398,9 @@ public sealed class MapComponent_PhobosAttackRuns : MapComponent
         return new Vector3(Mathf.Lerp(store.fromX, (float)to.X, t), 0f, Mathf.Lerp(store.fromZ, (float)to.Z, t));
     }
 
-    /// <summary>How high it is, metres: one with a motor comes down evenly, the rest fall ever faster.</summary>
+    /// <summary>How high it is, metres: one with a motor comes down evenly, and so does one slowed by its parachute; the rest fall ever faster.</summary>
     static float Height(StoreInAir store, PhobosStoreExtension? figures, float through) =>
-        store.fromHeight * (!store.unarmed && figures!.kind!.storeSpeed > 0f ? 1f - through : (float)ReleaseRule.HeightShare(through));
+        store.fromHeight * (!store.unarmed && figures!.kind! is { storeSpeed: > 0f } or { shape: RunShape.Heavy } ? 1f - through : (float)ReleaseRule.HeightShare(through));
 
     public override void MapComponentUpdate()
     {

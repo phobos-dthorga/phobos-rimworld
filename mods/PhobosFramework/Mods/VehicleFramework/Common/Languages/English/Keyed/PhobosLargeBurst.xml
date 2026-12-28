@@ -4,4 +4,33 @@
   <PhobosBurst_EarsRing>ears ringing</PhobosBurst_EarsRing>
   <PhobosBurst_Fled>Enemies running from the blast: {COUNT}.</PhobosBurst_Fled>
   <PhobosBurst_OursRan>Your people running for shelter from the blast: {COUNT}.</PhobosBurst_OursRan>
+
+  <!-- The heavy bomb run (Framework 0.962.0; slice rb-s2). The three zones, in the order they lie outward: their names stand beside their rings on the map. -->
+  <PhobosBurst_ZoneFlattened>flattened</PhobosBurst_ZoneFlattened>
+  <PhobosBurst_ZoneHurt>hurt</PhobosBurst_ZoneHurt>
+  <PhobosBurst_ZoneHeard>ears ring</PhobosBurst_ZoneHeard>
+  <PhobosBurst_RingOurs>{ZONE}: {COUNT} of ours</PhobosBurst_RingOurs>
+  <PhobosBurst_HereThen>aircraft here when it bursts</PhobosBurst_HereThen>
+
+  <!-- The run's button and choices. BURST is one of the two ChoiceX texts. -->
+  <PhobosBurst_ButtonDesc>Drop the {VEHICLE}'s {WEAPON} on a place. Press where it should burst, or press and drag to point the run. The aircraft joins its line, lets the bomb go upwind of the place and flies straight on. It falls for about 13 seconds.\n\nThree rings show what the burst flattens, whom it hurts, and whose ears will ring. Anyone of yours inside counts.\n\nIt will burst {BURST}. Right-click to change that.\n\nAboard: {ROUNDS}. One pass drops one.</PhobosBurst_ButtonDesc>
+  <PhobosBurst_ChoiceAbove>above the ground</PhobosBurst_ChoiceAbove>
+  <PhobosBurst_ChoiceGround>on the ground</PhobosBurst_ChoiceGround>
+  <PhobosBurst_OptionAbove>Large bombs burst above the ground: wider, and no crater</PhobosBurst_OptionAbove>
+  <PhobosBurst_OptionGround>Large bombs burst on the ground: narrower, breaks strong walls, digs a crater</PhobosBurst_OptionGround>
+
+  <!-- The label by the mouse, line by line. Every figure is a number of cells, but SECONDS, KNOTS and the counts of ours. -->
+  <PhobosBurst_LabelAbove>Bursts above the ground: flattened to {FLATTENED} cells, hurt to {HURT}, ears ring to {HEARD}.</PhobosBurst_LabelAbove>
+  <PhobosBurst_LabelGround>Bursts on the ground: flattened to {FLATTENED} cells, hurt to {HURT}, ears ring to {HEARD}, and a crater.</PhobosBurst_LabelGround>
+  <PhobosBurst_LabelFall>It falls for {SECONDS} s. The {VEHICLE} is {CELLS} cells away when it bursts.</PhobosBurst_LabelFall>
+  <PhobosBurst_LabelWind>Wind {KNOTS} knots: let go {UPWIND} cells upwind. If the wind turns, it may land up to {STRAY} cells off (blue ring).</PhobosBurst_LabelWind>
+  <PhobosBurst_LabelSteers>It steers itself onto the mark by the navigation signal, whatever the wind does.</PhobosBurst_LabelSteers>
+  <PhobosBurst_LabelNoneOurs>None of ours inside.</PhobosBurst_LabelNoneOurs>
+  <PhobosBurst_LabelOurs>WARNING, ours inside: {FLATTENED} flattened, {HURT} hurt, {DEAFENED} deafened; {BUILDINGS} buildings struck.</PhobosBurst_LabelOurs>
+  <PhobosBurst_LabelWhole>{LEAVES} in {SECONDS} s; it turns away after {TOTAL} s.</PhobosBurst_LabelWhole>
+  <PhobosBurst_WarnNoSignal>NO NAVIGATION SIGNAL: the {WEAPON} cannot steer itself. It goes where the wind takes it.</PhobosBurst_WarnNoSignal>
+
+  <!-- Refusals -->
+  <PhobosBurst_RefuseHer>The {VEHICLE} would still be too close: {CELLS} cells away when it bursts, and it hurts to {HURT}.</PhobosBurst_RefuseHer>
+  <PhobosBurst_RefuseNotAllowed>Very large bombs are not allowed in this colony.</PhobosBurst_RefuseNotAllowed>
 </LanguageData>

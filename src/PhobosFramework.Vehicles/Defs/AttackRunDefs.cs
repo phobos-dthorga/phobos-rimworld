@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using Phobos.Framework.Rules;
+using Phobos.Framework.Vehicles.Rules;
 using Verse;
 
 namespace Phobos.VehicleSystems;
@@ -21,6 +23,8 @@ public enum RunShape
     Guided,
     /// <summary>One missile on each target its seeker can find.</summary>
     Seeker,
+    /// <summary>One bomb of tonnes from the ramp, falling slowly from its real height through the wind (Framework 0.962.0; docs/development/ramp-bombs.md).</summary>
+    Heavy,
 }
 
 /// <summary>
@@ -87,6 +91,11 @@ public class PhobosAttackRunKindDef : Def
     /// falls for want of a signal.</summary>
     public float darkWideCells;
 
+    /// <summary>A heavy bomb's fall (RB15, RB17): how long it takes in reality, seconds, and the share of the wind's speed so heavy a thing takes on. On
+    /// the map it takes half the time, as our parachute loads do.</summary>
+    public float realFallSeconds = 26f;
+    public float windTaken = 0.5f;
+
     /// <summary>With several aircraft on one run (AR8): the seconds between one leaving the line and the next reaching it.</summary>
     public float gapSeconds = 3f;
     /// <summary>The flight phase her engines are in on the run (AR13), by the flight profile's name for it. A profile that does not list it
@@ -98,6 +107,13 @@ public class PhobosAttackRunKindDef : Def
     public string iconPath = "Phobos/VehicleSystems/Flight/GunLine";
     /// <summary>The word for where the weapon leaves, on the preview: "guns open".</summary>
     [MustTranslate] public string leavesLabel = "guns open";
+
+    /// <summary>How long a heavy bomb falls on the map, seconds.</summary>
+    public double MapFallSeconds => HeavyDropRule.MapSeconds(realFallSeconds);
+
+    /// <summary>How far past the last release she flies before she turns away, cells: for a heavy bomb never less than the whole of its fall, so that it
+    /// bursts well behind her.</summary>
+    public double RunOutAt(double cellsPerSecond) => shape == RunShape.Heavy ? Math.Max(runOutCells, cellsPerSecond * MapFallSeconds) : runOutCells;
 
     /// <summary>Whether it takes targets, one weapon each, and flies no line over them.</summary>
     public bool Targeted => shape is RunShape.Guided or RunShape.Seeker;
@@ -123,6 +139,8 @@ public class PhobosAttackRunKindDef : Def
                 yield return "a guided kind has releaseCells, maxTargets, noseDegrees and secondsBetween above 0";
             if (shape is RunShape.Rockets or RunShape.Seeker && (releaseCells <= 0f || storeSpeed <= 0f))
                 yield return "a kind that flies by its own motor has releaseCells and storeSpeed above 0";
+            if (shape == RunShape.Heavy && (realFallSeconds <= 0f || windTaken is < 0f or > 1f || storesAPass != 1))
+                yield return "a heavy bomb run has realFallSeconds above 0, windTaken from 0 to 1, and storesAPass 1";
             yield break;
         }
         if (aimAheadCells <= 0f) yield return "aimAheadCells is above 0";

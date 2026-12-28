@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Phobos.Framework.Rules;
+using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
 using UnityEngine;
 using Vehicles;
@@ -174,13 +175,17 @@ public sealed class RunLayout : PassLayout
     public string? Warning;
     /// <summary>What letting go does besides, where something is worth saying (Framework 0.931.0): an open bay is seen from further.</summary>
     public string? Notice;
-    /// <summary>Our people, guests, prisoners, animals and buildings in the cells it reaches (AR7).</summary>
+    /// <summary>What a very large burst would do here (Framework 0.962.0; RB16); null for every other weapon.</summary>
+    public LargeBurstPreview? Burst;
+    /// <summary>Our people, guests, prisoners, animals and buildings in the cells it reaches (AR7); for a very large burst, all but the buildings.</summary>
     public readonly List<Thing> Friends = new();
 
     /// <summary>How far along the way she is as the first leaves, and as the last does; and where the pass ends.</summary>
     public double OpenAlong => Path.Length + Kind.leadInCells;
     public double CloseAlong => OpenAlong + Plan.LastAt - Plan.FirstAt;
-    public double EndAlong => CloseAlong + Kind.runOutCells;
+    public double EndAlong => CloseAlong + RunOut;
+    /// <summary>How far past the last release she flies on, cells.</summary>
+    public double RunOut => Kind.RunOutAt(Speed);
     /// <summary>Where she is off the line herself, past the last place anything lands.</summary>
     public double ClearAlong => CloseAlong + Plan.PastEnd;
 
@@ -191,7 +196,7 @@ public sealed class RunLayout : PassLayout
     public override double ReachEachWay => Plan.Stores ? Plan.Length / 2 : 0;
 
     /// <summary>Where she joins the line: the lead-in before the first one leaves.</summary>
-    public static FlightPose JoinPoint(FlightPose line, RunPlan plan) => line.Ahead(plan.FirstAt - plan.Kind.leadInCells);
+    public static FlightPose JoinPoint(FlightPose line, RunPlan plan) => plan.Flown(line).Ahead(plan.FirstAt - plan.Kind.leadInCells);
 
     /// <summary>
     /// Lays a run out for an aircraft from where she is now. A run already ordered passes its plan and the way she flies, so that it is drawn as it
@@ -204,7 +209,7 @@ public sealed class RunLayout : PassLayout
         Map map = vehicle.Map;
         PhobosAttackRunKindDef kind = weapon.Kind;
         var layout = new RunLayout { Kind = kind, Line = line, Speed = flight.RunSpeed(kind), HeightCells = GunLineLanding.HeightCells(flight, kind) };
-        layout.Plan = ordered ?? RunPlan.For(flight, weapon, dense, aims, weapon is RunGun ? InsideLength(map, line, kind.longestCells) : 0);
+        layout.Plan = ordered ?? RunPlan.For(flight, weapon, dense, aims, weapon is RunGun ? InsideLength(map, line, kind.longestCells) : 0, line.Heading);
         layout.Path = flown ?? AttackRunRule.Join(from, JoinPoint(line, layout.Plan), flight.RunRadius(kind), flight.RunBounds());
         bool thick = weapon is RunStore store ? layout.LayStores(flight, store, map, aims) : layout.LayRounds(map);
         CountFriends(layout, map, vehicle);
@@ -215,6 +220,8 @@ public sealed class RunLayout : PassLayout
         else if (layout.Plan.Count <= 0 || (layout.Plan.Stores && layout.Landings.TrueForAll(l => l.Meets == RoundMeets.OffMap)))
             layout.Refusal = "PhobosAttackRun_RefuseNoLine".Translate(who).Resolve();
         else if (thick) layout.Refusal = "PhobosAttackRun_RefuseMountain".Translate().Resolve();
+        else if (layout.Burst is { HerZone: LargeBurstZone.Flattened or LargeBurstZone.Hurt } near)
+            layout.Refusal = "PhobosBurst_RefuseHer".Translate(who, Mathf.RoundToInt((float)near.HerCells).Named("CELLS"), Mathf.CeilToInt((float)near.Reach.Hurt).Named("HURT")).Resolve();
         else if (layout.Plan.Targeted && layout.TargetRefusal(vehicle, (RunStore)weapon) is { } target) layout.Refusal = target;
         else if (flight.RunFuel(kind) is { } fuel)
         {
@@ -272,11 +279,17 @@ public sealed class RunLayout : PassLayout
             Landings.Add(landing);
             if (landing.Meets == RoundMeets.OffMap) continue;
             thick |= landing.Cell.GetRoof(map) is { isThickRoof: true };
+            if (Plan.Heavy && PhobosLargeBurst.Of(store.Def) is { } large)
+            {
+                Burst = LargeBurstPreview.Build(flight, this, large, HeavyRun.Steers(store.Figures, map), Friends);
+                continue;
+            }
             if (landing.Meets == RoundMeets.Wall && !Walls.Contains(landing.Cell)) Walls.Add(landing.Cell);
             else if (landing.Meets == RoundMeets.Roof && !Roofs.Contains(landing.Cell)) Roofs.Add(landing.Cell);
             ReleaseLanding.Reach(map, landing, store.Figures, Kind, Plan.StripShare, Plan.Duds);
         }
-        if (Plan.Falls) Warning = "PhobosAttackRun_WarnNoSignal".Translate(store.Label.Named("WEAPON")).Resolve();
+        if (Plan.Falls && Plan.Heavy) Warning = "PhobosBurst_WarnNoSignal".Translate(store.Label.Named("WEAPON")).Resolve();
+        else if (Plan.Falls) Warning = "PhobosAttackRun_WarnNoSignal".Translate(store.Label.Named("WEAPON")).Resolve();
         else if (Plan.Targeted && store.Figures.guidance == StoreGuidance.Laser)
         {
             for (int i = 0; i < Landings.Count && Warning == null; i++)

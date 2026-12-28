@@ -78,13 +78,13 @@ public sealed class PlacedAttackRun : PlacedPass
     public override bool TakesTarget => true;
     public override int TargetsMost => Weapon is { Kind: { Targeted: true } kind } weapon ? Math.Min(kind.maxTargets, Math.Max(1, weapon.Rounds)) : 0;
     public override bool Stretches => Weapon is { Kind.Stretches: true };
-    public override int Choices => Weapon is { Kind: { } kind } ? (Flight.RunDense ? 1 : 0) + 2 * (int)Flight.SalvoFor(kind) : 0;
+    public override int Choices => Weapon is { Kind: { } kind } ? (Flight.RunDense ? 1 : 0) + (Flight.BurstOnGround ? 2 : 0) + 4 * (int)Flight.SalvoFor(kind) : 0;
 
     public override double SoonestHeading(IntVec3 cell, RunAims aims)
     {
         if (Weapon is not { Kind: { } kind } weapon) return 0;
         Vector3 start = cell.ToVector3Shifted();
-        double lead = kind.leadInCells - RunPlan.For(Flight, weapon, Flight.RunDense, aims, kind.longestCells).FirstAt;
+        double lead = kind.leadInCells - RunPlan.For(Flight, weapon, Flight.RunDense, aims, kind.longestCells, Flight.Pose.Heading).FirstAt;
         return AttackRunRule.SoonestHeading(Flight.Pose, start.x, start.z, lead, Flight.RunRadius(kind), Flight.RunBounds());
     }
 
@@ -144,8 +144,9 @@ public sealed class PlacedAttackRun : PlacedPass
         NamedArgument units = kind.unitsLabel.Named("UNITS");
         var text = new StringBuilder();
         text.AppendLine("PhobosAttackRun_PlacerTitle".Translate(kind.LabelCap.Named("KIND"), weapon.Label.Named("WEAPON")).Resolve());
-        text.AppendLine((now.Plan.Stores ? "PhobosAttackRun_PlacerPartsStores" : "PhobosAttackRun_PlacerParts").Translate(
-            Mathf.RoundToInt(kind.leadInCells).Named("LEADIN"), kind.leavesLabel.Named("LEAVES"), Mathf.RoundToInt(kind.runOutCells).Named("RUNOUT")).Resolve());
+        if (now.Burst is { } burst) LargeBurstDrawing.Describe(text, now, burst, Flight);
+        else text.AppendLine((now.Plan.Stores ? "PhobosAttackRun_PlacerPartsStores" : "PhobosAttackRun_PlacerParts").Translate(
+            Mathf.RoundToInt(kind.leadInCells).Named("LEADIN"), kind.leavesLabel.Named("LEAVES"), Mathf.RoundToInt((float)now.RunOut).Named("RUNOUT")).Resolve());
         if (now.Walls.Count + now.Roofs.Count > 0)
             text.AppendLine((now.Plan.Stores ? "PhobosAttackRun_PlacerStoppedStores" : "PhobosAttackRun_PlacerStopped").Translate(
                 now.Walls.Count.Named("WALLS"), now.Roofs.Count.Named("ROOFS")).Resolve());
@@ -170,10 +171,13 @@ public sealed class PlacedAttackRun : PlacedPass
         if (kind.Targeted) text.AppendLine("PhobosAttackRun_PlacerTargets".Translate(Math.Max(1, aims.Targets.Count).Named("COUNT"), TargetsMost.Named("MOST")).Resolve());
         else if (aims.Thing is { Spawned: true } target) text.AppendLine("PhobosAttackRun_PlacerTarget".Translate(target.LabelShort.Named("TARGET")).Resolve());
         if (aircraft > 1) text.AppendLine("PhobosAttackRun_PlacerSeveral".Translate(aircraft.Named("COUNT")).Resolve());
-        if (now.Friends.Count > 0) text.AppendLine("PhobosAttackRun_PlacerFriends".Translate(now.Friends.Count.Named("COUNT")).Resolve());
+        if (now.Friends.Count > 0 && now.Burst == null) text.AppendLine("PhobosAttackRun_PlacerFriends".Translate(now.Friends.Count.Named("COUNT")).Resolve());
         if (now.Notice != null) text.AppendLine(now.Notice);
         if (now.Warning != null) text.AppendLine(now.Warning);
         if (now.Refusal != null) text.AppendLine("PhobosAttackRun_PlacerRefused".Translate(now.Refusal.Named("WHY")).Resolve());
+        else if (now.Burst != null)
+            text.AppendLine("PhobosBurst_LabelWhole".Translate(kind.leavesLabel.Named("LEAVES"), Mathf.CeilToInt((float)now.SecondsToOpen).Named("SECONDS"),
+                Mathf.CeilToInt((float)now.SecondsToEnd).Named("TOTAL")).Resolve());
         else
         {
             text.AppendLine((now.Plan.Length >= 1 ? "PhobosAttackRun_PlacerWhole" : "PhobosAttackRun_PlacerWholeOn").Translate(now.Plan.Count.Named("ROUNDS"), units,

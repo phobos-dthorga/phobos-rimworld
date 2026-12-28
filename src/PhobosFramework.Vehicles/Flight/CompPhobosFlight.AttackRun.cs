@@ -29,6 +29,9 @@ public class AttackRun : IExposable
     public float stripShare = 1f;
     /// <summary>How far from its mark each may land, for the dark this pass was planned in (Framework 0.947.0, AR48).</summary>
     public float wide;
+    /// <summary>A heavy bomb's: whether it bursts on the ground, and how far the wind the crew last read carries it, cells east and north (Framework 0.962.0).</summary>
+    public bool onGround;
+    public float windX, windZ;
     /// <summary>The targets it was laid on, one for each guided thing, and how far each way the player stretched a stick.</summary>
     public List<LocalTargetInfo> aims = new();
     public float stretch;
@@ -45,7 +48,7 @@ public class AttackRun : IExposable
     public bool onLine;
     /// <summary>Our own in the shape when it was ordered.</summary>
     public int friendsAtOrder;
-    /// <summary>A run laid on a target (AR14): the target, and whether its place is fixed yet.</summary>
+    /// <summary>A run laid on a target (AR14): the target, and whether its place is fixed yet; for a heavy bomb, whether the wind has been read for the last time.</summary>
     public Thing? target;
     public bool targetFixed;
     /// <summary>The circle she goes back to; none where she was not circling.</summary>
@@ -60,11 +63,15 @@ public class AttackRun : IExposable
 
     // Not saved: the plan put together from the figures above, made again when they change.
     RunPlan? plan;
-    public RunPlan Plan => plan ??= new RunPlan(kind!, drops.Count > 0 ? default : new GunLinePlan(rounds, length), drops, falls, duds, stripShare, wide);
+    public RunPlan Plan => plan ??= new RunPlan(kind!, drops.Count > 0 ? default : new GunLinePlan(rounds, length), drops, falls, duds, stripShare, wide)
+    {
+        OnGround = onGround, WindX = windX, WindZ = windZ,
+    };
 
     public void SetPlan(RunPlan laid)
     {
         (rounds, length, drops, falls, duds, stripShare, wide) = (laid.Count, (float)laid.Length, laid.Drops, laid.Falls, laid.Duds, laid.StripShare, laid.Wide);
+        (onGround, windX, windZ) = (laid.OnGround, laid.WindX, laid.WindZ);
         plan = laid;
     }
 
@@ -103,6 +110,9 @@ public class AttackRun : IExposable
         Scribe_Values.Look(ref duds, "duds");
         Scribe_Values.Look(ref stripShare, "stripShare", 1f);
         Scribe_Values.Look(ref wide, "wide");
+        Scribe_Values.Look(ref onGround, "onGround");
+        Scribe_Values.Look(ref windX, "windX");
+        Scribe_Values.Look(ref windZ, "windZ");
         Scribe_Collections.Look(ref aims, "aims", LookMode.LocalTargetInfo);
         Scribe_Values.Look(ref stretch, "stretch");
         Scribe_Values.Look(ref lastLeft, "lastLeft", -9999);
@@ -203,7 +213,7 @@ public partial class CompPhobosFlight
 {
     AttackRun? run;
     // The player's choices for her runs, kept between runs.
-    bool runDense = true, runAgain;
+    bool runDense = true, runAgain, burstOnGround;
     // How much each kind of store lets go in a pass, where the player chose other than the kind's first.
     Dictionary<PhobosAttackRunKindDef, ReleaseSalvo> runSalvoes = new();
     // The practice gun a dev action fits: whether it is aboard, and its rounds.
@@ -217,6 +227,8 @@ public partial class CompPhobosFlight
     public bool OnRun => run is { waiting: false };
     public bool RunDense => runDense;
     public bool RunAgain => runAgain;
+    /// <summary>Whether her heavy bombs burst on the ground, not above it (RB19).</summary>
+    public bool BurstOnGround => burstOnGround;
     public bool PracticeGunFitted => practiceGun;
     public int PracticeRounds => practiceRounds;
     public FlightPose Pose => new(x, z, heading);
@@ -242,6 +254,7 @@ public partial class CompPhobosFlight
         Scribe_Deep.Look(ref run, "PhobosFlight_AttackRun");
         Scribe_Values.Look(ref runDense, "PhobosFlight_RunDense", true);
         Scribe_Values.Look(ref runAgain, "PhobosFlight_RunAgain", false);
+        Scribe_Values.Look(ref burstOnGround, "PhobosFlight_BurstOnGround", false);
         Scribe_Values.Look(ref practiceGun, "PhobosFlight_PracticeGun", false);
         Scribe_Values.Look(ref practiceRounds, "PhobosFlight_PracticeRounds", 0);
         Scribe_Collections.Look(ref runSalvoes, "PhobosFlight_RunSalvoes", LookMode.Def, LookMode.Value);
@@ -255,6 +268,7 @@ public partial class CompPhobosFlight
 
     public void SetRunDense(bool dense) => runDense = dense;
     public void SetRunAgain(bool again) => runAgain = again;
+    public void SetBurstOnGround(bool onGround) => burstOnGround = onGround;
 
     /// <summary>How much of a kind of store one pass lets go: the player's choice, else the first the kind offers, else one.</summary>
     public ReleaseSalvo SalvoFor(PhobosAttackRunKindDef kind) =>
@@ -342,7 +356,7 @@ public partial class CompPhobosFlight
         run = new AttackRun
         {
             weaponKey = weapon.Key, kind = weapon.Kind, lineX = (float)line.X, lineZ = (float)line.Z, lineHeading = (float)line.Heading,
-            friendsAtOrder = layout!.Friends.Count, target = target, targetFixed = target == null, ahead = ahead, waiting = ahead != null,
+            friendsAtOrder = layout!.Friends.Count, target = target, targetFixed = target == null && weapon.Kind.shape != RunShape.Heavy, ahead = ahead, waiting = ahead != null,
             stretch = (float)(aims?.Stretch ?? 0),
         };
         run.SetPlan(layout.Plan);
@@ -470,11 +484,11 @@ public partial class CompPhobosFlight
         double open = path.Length + kind.leadInCells, close = open + plan.LastAt - plan.FirstAt;
         // Down to the run's height in time for the line, and up again once she is past its end.
         float low = Mathf.Clamp01(kind.heightMetres / Props.flightHeightMetres);
-        double descent = speed * Props.descentSeconds * (1f - low);
-        if (along >= path.Length - descent && along < close + plan.PastEnd) climb = Mathf.Max(low, climb - dt / Props.descentSeconds);
+        double descent = speed * Props.descentSeconds * (1f - low), runOut = kind.RunOutAt(RunSpeed(kind));
+        if (low < 1f && along >= path.Length - descent && along < close + plan.PastEnd) climb = Mathf.Max(low, climb - dt / Props.descentSeconds);
         else if (climb < 1f) climb = Mathf.Min(1f, climb + ClimbStep(dt));
 
-        if (!r.targetFixed && along >= path.First + path.Straight) FixRunTarget(r, kind);
+        if (!r.targetFixed && along >= path.First + path.Straight - HeavyRun.ReadsBefore(kind, path)) FixRunTarget(r, kind);
         if (!r.onLine && along >= path.Length)
         {
             r.onLine = true;
@@ -491,7 +505,7 @@ public partial class CompPhobosFlight
         SyncPosition();
         if (BeyondEdge && Seen.Wants("aircraft.attack-run-beyond-edge", Vehicle)) Seen.Note("aircraft.attack-run-beyond-edge", Vehicle);
         // Firing may have ended the run (the weapon out of action); only a run still hers is flown out.
-        if (run == r && along >= close + kind.runOutCells) PassFlown(r);
+        if (run == r && along >= close + runOut) PassFlown(r);
     }
 
     /// <summary>Holds the run's gun ahead of her from her last turn until the last round is due, and gives it back after (AR42). A gun fixed ahead,
@@ -585,22 +599,31 @@ public partial class CompPhobosFlight
     }
 
     /// <summary>A run laid on a target is fixed as she starts her last turn (AR14): the line is moved to where the target is now, if she can
-    /// still roll out on it without a longer way round; else it stays where it was laid.</summary>
+    /// still roll out on it without a longer way round; else it stays where it was laid. For a heavy bomb the crew read the wind for the last time then,
+    /// and move over for it in the same way (RB17).</summary>
     void FixRunTarget(AttackRun r, PhobosAttackRunKindDef kind)
     {
         r.targetFixed = true;
-        if (r.target is not { Spawned: true } target || target.Map != Vehicle.Map) return;
-        Vector3 at = target.DrawPos;
-        FlightPose line = new FlightPose(at.x, at.z, r.lineHeading).Ahead(-r.Plan.Middle);
-        if (!GunLineLanding.CellAt(line.X, line.Z).InBounds(Vehicle.Map)) return;
+        FlightPose line = r.Line;
+        bool moved = false;
+        if (r.target is { Spawned: true } target && target.Map == Vehicle.Map)
+        {
+            Vector3 at = target.DrawPos;
+            FlightPose there = new FlightPose(at.x, at.z, r.lineHeading).Ahead(-r.Plan.Middle);
+            if (GunLineLanding.CellAt(there.X, there.Z).InBounds(Vehicle.Map)) (line, moved) = (there, true);
+        }
+        RunPlan plan = r.Plan;
+        if (kind.shape == RunShape.Heavy && AttackRunWeapons.Find(this, r.weaponKey) is RunStore heavy) plan = HeavyRun.ReadAgain(this, heavy, plan, line.Heading);
+        else if (!moved) return;
         RunPath old = r.Path;
-        RunPath path = AttackRunRule.Join(Pose, RunLayout.JoinPoint(line, r.Plan), old.Radius, RunBounds());
+        RunPath path = AttackRunRule.Join(Pose, RunLayout.JoinPoint(line, plan), old.Radius, RunBounds());
         // A fresh way from here that is no longer than what was left of the old one, give or take her own width of error.
         if (path.Length > old.Length - r.along + AttackRunRule.HeadingStep) return;
         (r.lineX, r.lineZ) = ((float)line.X, (float)line.Z);
+        if (plan != r.Plan) r.SetPlan(plan);
         r.SetPath(path);
         runLayout = null;
-        Seen.Note("aircraft.attack-run-target-fixed", Vehicle);
+        if (moved) Seen.Note("aircraft.attack-run-target-fixed", Vehicle);
     }
 
     /// <summary>As she rolls out on the line, our own in the shape are counted again, and she says so if there are more (AR7).</summary>
@@ -646,6 +669,7 @@ public partial class CompPhobosFlight
         }
         r.SetPlan(again.Plan);
         (r.fired, r.held) = (0, 0);
+        if (again.Plan.Heavy) r.targetFixed = false;    // the wind is read again for every pass
         r.SetPath(again.Path);
         runLayout = null;
         if (Seen.Wants("aircraft.attack-run-again", Vehicle)) Seen.Note("aircraft.attack-run-again", Vehicle, values: new List<KeyValuePair<string, double>> { new("pass", r.passes) });

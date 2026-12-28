@@ -4,6 +4,36 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.962.0] - 2026-12-29 - Draft
+
+Slice rb-s2 of bombs from the C-27J's ramp (docs/development/ramp-bombs.md, RB14 to RB22; the owner's go of 29 Dec 2026, "Build everything in order"): the pass that drops a very large bomb, flown
+with test bombs until her hold has its own. One setting is added, on by default by the owner's card of 29 Dec 2026: Aircraft may drop very large bombs. The first-load setup asks it once an
+aircraft carries such a bomb. The agent's choices, for the owner to revise, are in the record's "As built". The new texts are the run's button, choices, label and refusals, and one line of a strike's
+report. The button's picture is drawn by script.
+
+### Added
+
+- **A heavy bomb run: one very large bomb over the ramp.** The aircraft stays at its usual height and flies straight on while the bomb falls for about 13 seconds, so it is far away when the bomb bursts. No aircraft carries
+  one yet: only a developer's test load.
+- **Three named rings before you order it.** They show what the burst flattens, whom it hurts and whose ears will ring, and the label counts your people in each. A run whose own aircraft would be hurt is refused.
+- **Wind, not luck, decides where it lands.** The crew let it go upwind for the wind they read. A blue ring shows how far a turning wind may take it. The largest steers itself by the navigation signal.
+- **Burst it above the ground or on it.** Right-click the run's button, or use the Runs button. Each aircraft keeps its own choice.
+- **A strike's report counts the trees felled** by a very large bomb.
+- **A setting, Aircraft may drop very large bombs**, on. Off, none leaves an aircraft.
+
+### Fixed
+
+- **An aircraft beyond the map's edge is judged by where it really is** when a very large bomb bursts. It was judged by the edge.
+
+### For modders
+
+- RunShape Heavy, with realFallSeconds and windTaken on the kind, and the kind PhobosAttackRun_Heavy. Give a bomb PhobosStoreExtension with that kind and PhobosLargeBurst; guidance Satellite makes it steer itself.
+- A kind's run-out is RunOutAt(speed): a heavy bomb's lasts at least its whole fall. LargeBurstTouch.Of says how a burst reaches somebody; WindRule.WanderStepTicks is how often the wind turns.
+
+### Save compatibility
+
+- Safe to add mid-game. A bomb on its way down, a run under way and each aircraft's choice of burst are saved.
+
 ## [0.961.0] - 2026-12-29 - Draft
 
 Slice rb-s1 of bombs from the C-27J's ramp (docs/development/ramp-bombs.md, RB1 to RB13; the owner's go of 29 Dec 2026, "Build everything in order"): the burst of a very large bomb, before any
