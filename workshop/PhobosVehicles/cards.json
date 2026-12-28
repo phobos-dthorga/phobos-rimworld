@@ -175,6 +175,43 @@
       ]
     },
     {
+      "name": "vehicle-upgrades",
+      "layout": "grid",
+      "headline": "An upgrade for every job",
+      "tiles": [
+        {
+          "label": "Long-range array",
+          "line": "Search nearby lands for one ore",
+          "icon": "mods/PhobosVehicles/Textures/Phobos/Vehicles/SurveyTruck/Upgrades/LongRangeArray.png"
+        },
+        {
+          "label": "Diamond core bit",
+          "line": "Drill at 20 times a deep drill",
+          "icon": "mods/PhobosVehicles/Textures/Phobos/Vehicles/DrillRig/Upgrades/DiamondBit.png"
+        },
+        {
+          "label": "Loading grab",
+          "line": "Lift loose chunks aboard",
+          "icon": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Stations/Grab.png"
+        },
+        {
+          "label": "Electric pump",
+          "line": "Pump with the engine off",
+          "icon": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Fittings/ElectricPump.png"
+        },
+        {
+          "label": "Second cargo hook",
+          "line": "Sling 6,804 kg, not 4,536 kg",
+          "icon": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/SecondHook.png"
+        },
+        {
+          "label": "Fire-fighting tank",
+          "line": "Drop water on a fire from the air",
+          "icon": "mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/FireTank.png"
+        }
+      ]
+    },
+    {
       "name": "armour",
       "layout": "section",
       "source": "assets/phobos-previews/generated/guide-damage-repairs/guide-damage-repairs-1.png",

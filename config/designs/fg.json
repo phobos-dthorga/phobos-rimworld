@@ -86,7 +86,7 @@
       "name": "A six-tile fittings grid on the Workshop pages with room, and a link to the catalogue on every page that has fittings or upgrades",
       "touches": ["workshop/"],
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-29", "words": "I want you to go through, `fg-s4`, towards, `fg-s7`, sequentially, if need be."},
       "after": ["fg-s4"],
       "rows": ["FG8"]
     },

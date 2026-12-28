@@ -49,6 +49,43 @@
       ]
     },
     {
+      "name": "machine-upgrades",
+      "layout": "grid",
+      "headline": "Upgrades for the machines",
+      "tiles": [
+        {
+          "label": "Wide grain front",
+          "line": "Cuts eight cells on a pass",
+          "icon": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Upgrades/FrontWide.png"
+        },
+        {
+          "label": "Corn header",
+          "line": "For corn and sunflowers",
+          "icon": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Upgrades/FrontCorn.png"
+        },
+        {
+          "label": "Tank extension",
+          "line": "Holds a third more grain",
+          "icon": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Upgrades/TankExtension.png"
+        },
+        {
+          "label": "Dual rear wheels",
+          "line": "More grip on soft ground",
+          "icon": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Upgrades/DualWheels.png"
+        },
+        {
+          "label": "Wing extension",
+          "line": "Plough, till or sow wider",
+          "icon": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Upgrades/CultivatorWings.png"
+        },
+        {
+          "label": "Fast auger",
+          "line": "Unloads half as fast again",
+          "icon": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Upgrades/FastAuger.png"
+        }
+      ]
+    },
+    {
       "name": "grain-and-soil",
       "layout": "grid",
       "headline": "Keep grain and tend soil",
@@ -79,9 +116,9 @@
           "icon": "mods/PhobosFarming/Common/Textures/Phobos/Farming/UI/SoilLime.png"
         },
         {
-          "label": "Machine upgrades",
-          "line": "Fit fronts and wider implements",
-          "icon": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Upgrades/FrontCorn.png"
+          "label": "Seed grain",
+          "line": "Keep some back, or buy it",
+          "icon": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Things/Seed.png"
         }
       ]
     },

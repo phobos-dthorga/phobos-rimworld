@@ -1,11 +1,11 @@
 # The catalogue of fittings, tunes and upgrades
 
-**Status (29 Dec 2026):** slices fg-s1 to fg-s5 are built, so every upgrade, fitting, tune and grade of ours is in the guide: the
+**Status (29 Dec 2026):** slices fg-s1 to fg-s6 are built, so every upgrade, fitting, tune and grade of ours is in the guide: the
 Framework's page, [Fittings and tunes](../player-guide/fittings-and-tunes.md), the vehicles', [Vehicle upgrades](../player-guide/vehicle-upgrades.md),
 the radio's, [Radio, radar and satellite upgrades](../player-guide/signals-upgrades.md), the [farm machines'](../player-guide/farming-upgrades.md),
 [chemistry's](../player-guide/chemistry-upgrades.md), and a table each in the [strategic submarine](../player-guide/strategic-submarine.md#her-upgrades)
 and [weather](../player-guide/weather.md#away-from-home-the-weather-mast) chapters, all made by one command. The game's own guide shows
-the same pictures. The Workshop grids and new icons are designed, not built.
+the same pictures, and each mod's Workshop page links to its own. Icons for those that have none are slice fg-s7.
 
 The owner chose this on 27 Dec 2026 ("the full catalogue in the guide would be better") over putting every fitting on the Workshop
 pages, which have 7,500 bytes each.
@@ -50,7 +50,7 @@ Labels: **[O]** the owner's word, **[A]** an agent's default, for the owner to r
 | FG5 | **Shared upgrades once** [O] | The armour kits on five trucks are one row, naming the trucks: a group with `fits` joins rows with the same name, picture and line (kit 1.345.0) |
 | FG6 | **Building upgrades show their look** [A] | Most have no icon. A picture the building wears while it is fitted (its looks or overlay) stands in, where one exists. Built 28 Dec 2026: see [below](#the-radio-page-built-28-dec-2026) |
 | FG7 | **Icons in the game's guide** [A] | Each row of a table draws its picture from the loaded mod, with no copies shipped. Built 29 Dec 2026: see [below](#pictures-in-the-games-guide-built-29-dec-2026) |
-| FG8 | **Six-tile Workshop grids** [O] | Drawn by the kit's `workshop-cards`, on the pages with room: Vehicles, Farming, Chemistry. The others get the link |
+| FG8 | **Six-tile Workshop grids** [O] | Drawn by the kit's `workshop-cards`, on the pages with room: Vehicles, Farming, Chemistry. The others get the link ([as built](#the-workshop-pages-built-29-dec-2026)) |
 | FG9 | **Icons for those with none** [A] | The navigation set, autopilot, night sight, radar and weather radar have none in the game either, nor do the Pegasus 11-61, the R-195, the extra flare dispensers and the A-10's uprated engines, the direction-finding set, 65 of the radio's building upgrades and five of the yard's, halls' and dock's; each is new art, so it waits for the owner's word |
 
 ## The vehicles' page, as built (28 Dec 2026)
@@ -107,6 +107,24 @@ Slice fg-s5, on the same go (kit 1.352.0, D'thorga Framework 0.971.0). Every cho
 - **A long table is measured once**, when its page opens, and only the rows in view are drawn. Before, every row was measured on every frame.
 - **The Framework goes to the Workshop first**: an older one does not know a row's picture, and would log an error for each. The kit's
   `batch-plan` holds a mod back while its library on Steam is older.
+
+## The Workshop pages, built 29 Dec 2026
+
+| Page | Its grid | Its link goes to |
+| --- | --- | --- |
+| Vehicles | **An upgrade for every job**: long-range array, diamond core bit, loading grab, electric pump, second cargo hook, fire-fighting tank | Vehicle upgrades |
+| Farming | **Upgrades for the machines**: wide grain front, corn header, tank extension, dual rear wheels, wing extension, fast auger | Farm machine upgrades |
+| Chemistry | **Upgrades for the works**, in place of "Run and refine the works": the six every colony can fit | Chemistry upgrades |
+| Framework | none, for want of room | Fittings and tunes |
+| Signals and Society | none, for want of room | Radio, radar and satellite upgrades |
+| Submarines | none: three upgrades are not a grid | her chapter's table |
+| Weather | none: one fitting | the weather mast |
+
+- **The tiles are the agent's pick** [A]: one per kind of vehicle or machine, each doing something a player would want it for.
+- **Farming's grain card gained a seed grain tile** where "Machine upgrades" was, and Chemistry's pipes and valves moved into words under its bulk stores.
+- **Medical, Patches, Factory Additions, Industry and Water Tap have no link**: the catalogue has nothing of theirs.
+- **The Framework's and the radio's pages are nearly full**: about 30 bytes left of 7,500 as sent, so the next line there needs one taken out.
+- **No version was raised for them**: a page can be sent by itself (kit 1.344.0). The owner sends them from D'thorga Companion.
 
 ## Checked against the other designs
 

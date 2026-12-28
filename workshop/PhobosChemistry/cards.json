@@ -73,37 +73,37 @@
     {
       "name": "working-works",
       "layout": "grid",
-      "headline": "Run and refine the works",
+      "headline": "Upgrades for the works",
       "tiles": [
-        {
-          "label": "Gas and liquid pipes",
-          "line": "Nine kinds that never join",
-          "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/UI/GasPipe.png"
-        },
-        {
-          "label": "Valves",
-          "line": "Separate a pipe by hand",
-          "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/GasValve.png"
-        },
         {
           "label": "Firebrick coat",
           "line": "Burn less wood for lime",
           "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/KilnBrick.png"
         },
         {
-          "label": "Second stack",
-          "line": "Make more hydrogen",
+          "label": "Flue heater",
+          "line": "Use the smoke's heat to save wood",
+          "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/FlueHeater.png"
+        },
+        {
+          "label": "Second cell stack",
+          "line": "Make twice the hydrogen",
           "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/SecondStack.png"
         },
         {
-          "label": "Gas recovery",
-          "line": "Recover gas from the converter",
-          "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/GasRecovery.png"
+          "label": "Separator refrigerator",
+          "line": "Turn more ammonia to liquid",
+          "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/Refrigerator.png"
         },
         {
-          "label": "Flue heater",
-          "line": "Use heat to save wood",
-          "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/FlueHeater.png"
+          "label": "Longer iron bed",
+          "line": "Make more ammonia on each pass",
+          "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/IronCollar.png"
+        },
+        {
+          "label": "Gas recovery pack",
+          "line": "Send lost hydrogen back round",
+          "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/GasRecovery.png"
         }
       ]
     },
