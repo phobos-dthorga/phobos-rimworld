@@ -52,3 +52,33 @@ quarter more would have done. The same goes for a war with one of your client st
   with you, under **Arms**.
 - **A faction that had already warned you of war** and is now held back lets it be: a notice says so.
 - **A second boat closes the gap** while the first is home for stores or a refit.
+
+## After a strike
+
+The same for her missiles and a strike silo's.
+
+**A strike is laid to you only by those who can tell that it was yours.** The letter that says it landed says which:
+
+| They | What follows |
+| --- | --- |
+| **Saw or heard it leave** | They know that it was yours, and become your enemy. **They know where she is for a day**, so slow down, go deep and leave |
+| **Did not, but know that you have such missiles** | They lay it to you all the same, and become your enemy |
+| **Did neither** | They name nobody, and stay what they were to you. They never blame somebody else |
+
+- **Who can see it leave**: any faction with a radar near where you fire, near the missile's way, or at the target. Many cities have one, towns
+  fewer, villages none. A listener at sea can hear her fire.
+- **A cruise missile flies low**, so only a radar near where you fired it can tell where it came from.
+- **It costs trust**, once a day for each faction struck however many missiles you send:
+
+| | The faction struck | Every other faction you have met |
+| --- | --- | --- |
+| A plain warhead | -15 | -3 |
+| A nuclear one, or a high burst | -40 | -8 |
+| **The first nuclear strike of the game** | -20 more | -20 more |
+
+- **If they name nobody**, only the factions who saw it leave think less of you.
+- **They remember it**: a year for a plain warhead, five for a nuclear one. An attack of theirs may then be for the town you struck. It never
+  brings an extra raid.
+- **A nuclear warhead's fallout drifts with the wind**, up to 6 tiles, and spoils the harvests of the towns under it: for weeks far off, for
+  years where it burst. The letter names the towns, and the Ledger shows **fallout on its fields**. A high burst makes none. **Needs D'thorga
+  Medical** (radiation) and D'thorga Signals and Society (towns' harvests).

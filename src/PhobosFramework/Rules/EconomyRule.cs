@@ -39,8 +39,11 @@ public enum EconomyCause
     FedBySea,
     /// <summary>Its deals brought less than usual (world industry slice 2, piece 6): a deal broken or a seller short.</summary>
     GoodsShort,
-    /// <summary>Its deals brought more than usual (slice 2, piece 6). Always last: a saved line clamps its causes to it.</summary>
+    /// <summary>Its deals brought more than usual (slice 2, piece 6).</summary>
     GoodsPlenty,
+    /// <summary>Fallout lay on its fields and spoiled the harvest (Framework 0.973.0; WM37 in docs/development/strategic-submarine-world.md). Always last: a saved line
+    /// clamps its causes to it.</summary>
+    Fallout,
 }
 
 /// <summary>
@@ -347,7 +350,8 @@ public static class EconomyRule
         if (q.peopleLost > 0) return EconomyCause.PeopleLost;
         if (q.robbed > 0 && q.robbed >= q.trade * 0.25) return EconomyCause.Robbed;
         if (q.HarvestShare(f) is var share && share < 1f - f.causeHarvest)
-            return q.frostLost - q.frostUsual > 0 && q.frostLost - q.frostUsual >= 0.5 * (q.ordinaryGrowth - q.realGrowth - q.frostUsual)
+            // What fallout took of a day's growth, set against all the harvest is short by.
+            return q.days > 0 && q.fallout > 0 && q.fallout / q.days >= 0.5 * (1f - share) ? EconomyCause.Fallout : q.frostLost - q.frostUsual > 0 && q.frostLost - q.frostUsual >= 0.5 * (q.ordinaryGrowth - q.realGrowth - q.frostUsual)
                 ? EconomyCause.Frost : EconomyCause.PoorHarvest;
         if (share > 1f + f.causeHarvest) return EconomyCause.GoodHarvest;
         double scale = Math.Max(1.0, Math.Max(lastOutput, output));
@@ -383,6 +387,9 @@ public sealed class EconomyQuadrum
     /// <summary>The days measured, the world's blight factor summed over them, and the tile's pollution last seen.</summary>
     public int days;
     public double blight;
+    /// <summary>What fallout on its fields took of the harvest (WM37): each day's loss, 0 to 1, summed over the days measured. Already in <see cref="blight"/>; kept to name
+    /// the cause.</summary>
+    public double fallout;
     public float pollution;
     /// <summary>Trade that arrived, in silver; robbed, in silver; the spill from partners last quadrum; the trade's change from the last quadrum (set at the turn).</summary>
     public double trade, robbed, spill, tradeChange;
@@ -710,7 +717,8 @@ public sealed class EconomyPlace
         line.Append('|').Append(string.Join(";", outputs.Select(N)));
         line.Append('|').Append(string.Join(";", causes.Select(static c => ((int)c).ToString(CultureInfo.InvariantCulture))));
         line.Append('|').Append(G(q.realGrowth)).Append(';').Append(G(q.ordinaryGrowth)).Append(';').Append(q.days).Append(';').Append(N(q.blight)).Append(';')
-            .Append(Math.Round(q.pollution, 2).ToString("0.##", CultureInfo.InvariantCulture)).Append(';').Append(G(q.frostLost)).Append(';').Append(G(q.frostSaved));
+            .Append(Math.Round(q.pollution, 2).ToString("0.##", CultureInfo.InvariantCulture)).Append(';').Append(G(q.frostLost)).Append(';').Append(G(q.frostSaved))
+            .Append(';').Append(G(q.fallout));
         line.Append('|').Append(N(q.trade)).Append(';').Append(N(q.robbed)).Append(';').Append(N(q.spill)).Append(';').Append(N(lastTrade)).Append(';').Append(N(tradeBefore));
         line.Append('|').Append(q.hits).Append(';').Append(q.peopleLost).Append(';').Append(q.warDays).Append(';').Append(q.neighboursFallen).Append(';')
             .Append(q.newOwner ? 1 : 0).Append(';').Append(q.nuclear ? 1 : 0);
@@ -744,13 +752,14 @@ public sealed class EconomyPlace
         string[] run = Part(1);
         if (run.Length >= 3) place.run = new VerdictRun((EconomyVerdict)Math.Clamp(I(run[0]), 0, 2), I(run[1]), I(run[2]));
         place.outputs.AddRange(Part(2).Select(D));
-        place.causes.AddRange(Part(3).Select(static c => (EconomyCause)Math.Clamp(I(c), 0, (int)EconomyCause.GoodsPlenty)));
+        place.causes.AddRange(Part(3).Select(static c => (EconomyCause)Math.Clamp(I(c), 0, (int)EconomyCause.Fallout)));
         while (place.causes.Count < place.outputs.Count) place.causes.Insert(0, EconomyCause.None);
         while (place.causes.Count > place.outputs.Count) place.causes.RemoveAt(0);
         var q = place.now;
         if (Part(4) is { Length: >= 5 } h) (q.realGrowth, q.ordinaryGrowth, q.days, q.blight, q.pollution) = (D(h[0]), D(h[1]), I(h[2]), D(h[3]), (float)D(h[4]));
         if (Part(4) is { Length: >= 6 } hf) q.frostLost = D(hf[5]);
         if (Part(4) is { Length: >= 7 } hs) q.frostSaved = D(hs[6]);
+        if (Part(4) is { Length: >= 8 } hh) q.fallout = D(hh[7]);
         // A line from before trade was averaged has no trade before the last: the last stands for it, so no change is read into the load.
         if (Part(5) is { Length: >= 4 } t)
             (q.trade, q.robbed, q.spill, place.lastTrade, place.tradeBefore) = (D(t[0]), D(t[1]), D(t[2]), D(t[3]), D(t.Length > 4 ? t[4] : t[3]));

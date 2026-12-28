@@ -14,7 +14,8 @@ namespace Phobos.Framework.Launch;
 /// border (the cross-map rules, 1). It flies by <see cref="BallisticRule"/>'s sums and strikes on arrival through <see cref="MissileStrikes"/>,
 /// unless a missile defence has stopped it first (<see cref="MissileDefence"/>). Whose it is decides who it is hostile to: the player's own, or
 /// another faction's, fired at the colony.
-/// <para>Saved: its two tiles, its times, its load, its faction (the world object's own) and, when stopped, when and by whom.</para>
+/// <para>Saved: its two tiles, its times, its load, its faction (the world object's own), what fired it, who saw it leave (Framework 0.973.0,
+/// <see cref="LaunchWitnesses"/>) and, when stopped, when and by whom.</para>
 /// <para>Cost: one comparison a tick against its arrival or its stopping; its place drawn on the world map while seen. A few at most.</para>
 /// </summary>
 public class WorldObject_PhobosMissile : WorldObject
@@ -23,6 +24,8 @@ public class WorldObject_PhobosMissile : WorldObject
     int launched, arrives, stoppedAt = -1;
     ThingDef? load;
     string stoppedBy = "", firedFrom = "", toName = "";
+    Thing? holder;
+    List<Faction> seenBy = new();
 
     static readonly List<WorldObject_PhobosMissile> inAir = new();
 
@@ -58,11 +61,18 @@ public class WorldObject_PhobosMissile : WorldObject
     public bool HostileToPlayer => Faction != null && Faction != Faction.OfPlayer && Faction.HostileTo(Faction.OfPlayer);
     /// <summary>Where it was fired from, as its firer would name it (a silo's label, a boat's name).</summary>
     public string FiredFrom => firedFrom;
+    /// <summary>The silo or the boat that fired it, while it stands; null where that is not known (Framework 0.973.0).</summary>
+    public Thing? Holder => holder is { Destroyed: false } ? holder : null;
+    /// <summary>Whether this faction saw or heard it leave, so it knows where it came from (Framework 0.973.0).</summary>
+    public bool SeenBy(Faction faction) => seenBy.Contains(faction);
+    /// <summary>Every faction that did.</summary>
+    public IReadOnlyList<Faction> Witnesses => seenBy;
     /// <summary>Where it is going, named once as it left (a town, or near one).</summary>
     public string ToName => toName;
 
-    /// <summary>Sends a missile of this load from one tile to another, now: its flight's length is the sums'. Returns it, in the world.</summary>
-    public static WorldObject_PhobosMissile Send(ThingDef load, PlanetTile from, PlanetTile to, Faction? faction, string firedFrom)
+    /// <summary>Sends a missile of this load from one tile to another, now: its flight's length is the sums'. <paramref name="holder"/>: the silo or the boat that fires it,
+    /// which whoever sees the launch learns of. Returns it, in the world.</summary>
+    public static WorldObject_PhobosMissile Send(ThingDef load, PlanetTile from, PlanetTile to, Faction? faction, string firedFrom, Thing? holder = null)
     {
         var missile = (WorldObject_PhobosMissile)WorldObjectMaker.MakeWorldObject(LaunchWorldDefOf.PhobosFramework_Missile);
         missile.from = from;
@@ -77,6 +87,8 @@ public class WorldObject_PhobosMissile : WorldObject
         Find.WorldObjects.Add(missile);
         FrameworkMod.Logger.Info($"A missile ({load.defName}) left {WorldPlaces.Describe(from)} for {WorldPlaces.Describe(to)}: {missile.GroundKm:0} km, "
             + $"{missile.arrives - missile.launched} ticks, {faction?.Name ?? "no faction"}.");
+        missile.holder = holder;
+        missile.seenBy = LaunchWitnesses.Note(missile, holder);
         return missile;
     }
 
@@ -153,6 +165,11 @@ public class WorldObject_PhobosMissile : WorldObject
         Scribe_Values.Look(ref firedFrom, "PhobosMissileFiredFrom", "");
         Scribe_Values.Look(ref toName, "PhobosMissileToName", "");
         Scribe_Defs.Look(ref load, "PhobosMissileLoad");
+        Scribe_References.Look(ref holder, "PhobosMissileHolder");
+        Scribe_Collections.Look(ref seenBy, "PhobosMissileSeenBy", LookMode.Reference);
+        if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        seenBy ??= new List<Faction>();
+        seenBy.RemoveAll(static faction => faction == null);
     }
 }
 

@@ -26,6 +26,8 @@ LOOK = re.compile(r'Scribe_\w+\.Look\(\s*ref\s+\w+\s*,\s*"(\w+)"')
 # Framework 0.701.0. Never to change.
 LEDGER_KEY = 'PhobosWars_ColonyWrongs'
 COLONY_WRONG_KEYS = {'faction', 'kind', 'tick', 'tile'}
+# Added since, each with a default, so a save from before loads as it did. Framework 0.973.0: the place's name, for a strike.
+COLONY_WRONG_KEYS_ADDED = {'about'}
 COLONY_WRONG_KINDS = {'PartyAttacked', 'ShipBoarded', 'ShotDown', 'TownAttacked'}
 ACCOUNTS_KEY = 'PhobosOperations_Accounts'
 ACCOUNT_KEYS = {'faction', 'town', 'townName', 'reason', 'cause', 'begun', 'ended', 'end', 'map', 'lords', 'plan', 'stages', 'stageTicks',
@@ -72,7 +74,7 @@ class AttackReasonSaveKeys(unittest.TestCase):
         self.assertIn(ACCOUNTS_KEY, set(LOOK.findall(class_body(self.accounts, 'GameComponent_PhobosOperations'))))
 
     def test_a_wrong_saves_exactly_its_keys(self):
-        self.assertEqual(COLONY_WRONG_KEYS, set(LOOK.findall(class_body(self.wars, 'PhobosColonyWrong'))))
+        self.assertEqual(COLONY_WRONG_KEYS | COLONY_WRONG_KEYS_ADDED, set(LOOK.findall(class_body(self.wars, 'PhobosColonyWrong'))))
         self.assertEqual(ACCOUNT_KEYS, set(LOOK.findall(class_body(self.accounts, 'PhobosRaidAccount'))))
 
     def test_every_kind_a_save_holds_is_still_a_kind(self):

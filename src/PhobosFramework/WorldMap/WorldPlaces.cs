@@ -47,6 +47,12 @@ public static class WorldPlaces
     public static float TilesApart(PlanetTile a, PlanetTile b) => SameLayer(a, b) ? Find.WorldGrid.ApproxDistanceInTiles(a, b) : float.PositiveInfinity;
 
     /// <summary>
+    /// What to allow where "within so many tiles" is meant as a player counts them on the map (Framework 0.973.0): the game measures in average tiles, and two that touch may lie
+    /// up to 1.08 of those apart, so a plain "within 1" misses more than half of a tile's neighbours. The next ring begins past 1.5.
+    /// </summary>
+    public const float TouchingSlack = 0.15f;
+
+    /// <summary>
     /// How many tiles an angle at the planet's centre spans on its surface, in radians (Framework 0.802.2): for a distance between two points
     /// that are not tiles, such as an aircraft between waypoints, and for turning tiles to radians (the span of one radian). With
     /// <see cref="TilesApart"/> it is the only place our code asks the game for a distance in tiles (the code guard "world-distance"),

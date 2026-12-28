@@ -362,7 +362,7 @@ more, until ended 15 more.
 If they refuse, a notice says which line is short and by how much. A treaty signed is in the radio log and the gazette, and the speaker
 learns from it.
 
-**How trust grows and falls.** Each thing done is an entry, and every entry counts half as much every two years (a break every four),
+**How trust grows and falls.** Each thing done is an entry, and every entry counts half as much every two years (a break or a nuclear strike every four),
 until it no longer counts at all.
 
 | What happened | Their trust in you |
@@ -373,6 +373,7 @@ until it no longer counts at all.
 | Their call for help answered, or ignored | +4, or -6 |
 | A gift or help | +2, once a day at most |
 | You declared war on them | -15 |
+| [Your missile struck them](missile-boat-and-the-world.md#after-a-strike), and they can tell | -15, or -40 for a nuclear one; every other faction you have met, -3 or -8 |
 
 **Your trust in them** is a record for you to read: nothing is decided by it. It is kept the same way, from what they do to you: a raid on your colony -10, another attack -8, a war they declare -15, a treaty they break -30, a promise of theirs kept +3 or broken -6.
 

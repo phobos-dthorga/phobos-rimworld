@@ -65,6 +65,29 @@ public static class KnownArms
         return all;
     }
 
+    /// <summary>A power's boats with tubes that can take a strike missile, on a map or in a caravan.</summary>
+    public static IEnumerable<Pawn> BoatsOf(Faction power)
+    {
+        foreach (Map map in Find.Maps)
+            foreach (Pawn pawn in map.mapPawns.SpawnedPawnsInFaction(power))
+                if (LaunchPoints.HullOf(pawn) != null && Launchers(pawn) > 0) yield return pawn;
+        foreach (Caravan caravan in Find.WorldObjects.Caravans)
+        {
+            if (caravan.Faction != power) continue;
+            foreach (Pawn pawn in caravan.PawnsListForReading)
+                if (LaunchPoints.HullOf(pawn) != null && Launchers(pawn) > 0) yield return pawn;
+        }
+    }
+
+    /// <summary>Everything of a power's that launches missiles: its silos on every map, and its boats (Framework 0.973.0).</summary>
+    public static IEnumerable<Thing> HeldBy(Faction power)
+    {
+        foreach (Map map in Find.Maps)
+            foreach (Thing silo in LaunchPoints.On(map).Select(static point => point.Owner).Distinct())
+                if (silo is Building && silo.Faction == power && Launchers(silo) > 0) yield return silo;
+        foreach (Pawn boat in BoatsOf(power)) yield return boat;
+    }
+
     // ---- Where it is ----
 
     /// <summary>Whether it is at sea (WM8): in a caravan on a tile of water, or on a map of open water that is nobody's home. Never at a berth, in a dock or at a port.</summary>

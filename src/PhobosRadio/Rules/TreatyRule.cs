@@ -28,13 +28,18 @@ public sealed class TreatyFigures
     public float raid = -10f;
     /// <summary>An attack on the colony's people away from home.</summary>
     public float attack = -8f;
-    /// <summary>The share of a broken treaty's weight every other faction the colony has met books when it hears of the break.</summary>
+    /// <summary>The share of a broken treaty's or a missile strike's weight every other faction the colony has met books when it hears of it.</summary>
     public float heardShare = 0.2f;
+    /// <summary>A missile strike on them that they lay to the colony (Radio 0.587.0; the owner's card wm-strike-price), and a nuclear one.</summary>
+    public float struck = -15f;
+    public float struckNuclear = -40f;
+    /// <summary>The first nuclear strike of the game, once, with everyone who hears of it.</summary>
+    public float firstNuclear = -20f;
 
     // Fading (DS6, card S4).
     /// <summary>Years for an entry to fade to half its weight.</summary>
     public float halfLifeYears = 2f;
-    /// <summary>Years for a broken treaty to fade to half: betrayal is remembered longer.</summary>
+    /// <summary>Years for a broken treaty or a nuclear strike to fade to half: such things are remembered longer.</summary>
     public float breakHalfLifeYears = 4f;
     /// <summary>An entry faded below this weight, either way, is let go.</summary>
     public float forgetBelow = 0.5f;

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Fallout over the world's tiles (Framework 0.973.0; WM37 in docs/development/strategic-submarine-world.md): what a nuclear burst costs the farms of towns with no map
+       open. One Def; the first loaded wins, so another mod may patch these. The rate where it burst is the strike rules' falloutGraysPerHour (NuclearStrike.xml), and the
+       share beside it their neighbourFalloutShare: the figures of an open map. The plume's length, fall and width are authored [A] after the shape of the idealised
+       patterns in Glasstone and Dolan 1977, chapter IX; a tile is 30 km. -->
+  <Phobos.Framework.WorldMap.PhobosWorldFalloutRulesDef>
+    <defName>PhobosFramework_WorldFallout</defName>
+    <label>fallout over the world</label>
+    <figures>
+      <plumeTiles>6</plumeTiles>
+      <plumeFallTiles>1.5</plumeFallTiles>
+      <plumeHalfWidth>0.5</plumeHalfWidth>
+      <plumeWidens>0.15</plumeWidens>
+      <!-- A farm loses its whole harvest at 10 mGy an hour and nothing at 10 µGy, the rate at which fallout on a map is let go; by tenths between. -->
+      <farmsLostAt>0.01</farmsLostAt>
+      <farmsSafeAt>0.00001</farmsSafeAt>
+    </figures>
+  </Phobos.Framework.WorldMap.PhobosWorldFalloutRulesDef>
+</Defs>

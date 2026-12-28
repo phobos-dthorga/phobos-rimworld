@@ -123,7 +123,7 @@ research or design with nothing built, and **living** means kept current by ever
 - [Her yard: building her, keeping her, and the tools](strategic-submarine-yard.md) (17 Dec 2026): Part L, YD1-YD34. Built; pictures of her stages to come.
 - [Her people](strategic-submarine-people.md) (18 Dec 2026): the submarine's Part E, PE1-PE36: watches, comforts, daylight, mail, sickness. Built.
 - [Loss, escape and raising her](strategic-submarine-loss.md) (18 Dec 2026): Part K, LS1-LS34: loss, escape, rescue, the wreck. LS1-LS9 built, the rest not.
-- [What the world makes of her](strategic-submarine-world.md) (18 Dec 2026): WM1-WM38. Built: who knows of her, deterrence. Left: strikes, ports, treaties.
+- [What the world makes of her](strategic-submarine-world.md) (18 Dec 2026): WM1-WM38. Built: knowledge, deterrence, strikes. Left: water, ports, treaties.
 - [Depth, being found and being hit](submarine-finding-and-depth.md) (15 Dec 2026): Part F: depth ladder, finding by sums. Built.
 - [Signals and knowing where she is](submarine-signals.md) (15 Dec 2026): Part G: VLF, ELF, her fix; VL1 to VL20. Slices 1 to 3 built; the rest on cards.
 - [Places that sleep](places-that-sleep.md) (16 Dec 2026): far camps and second maps rest or sleep; PS1-PS16. Slices 1 and 2 built (rest, settling up).

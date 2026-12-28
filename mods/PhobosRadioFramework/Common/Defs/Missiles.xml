@@ -372,7 +372,7 @@
   <ThingDef ParentName="PhobosRadio_MissileSiloBase">
     <defName>PhobosRadio_StrikeSilo</defName>
     <label>strike silo</label>
-    <description>A concrete silo under a sliding hatch that holds one medium-range missile. Choose which missile it keeps loaded, then a town or camp within the missile's reach (a faction not at war with you becomes your enemy when it lands): a charge of gas throws the missile out, it lights above the ground and climbs away. The warhead comes down in the town's middle minutes later, unless thick rock is overhead there.</description>
+    <description>A concrete silo under a sliding hatch that holds one medium-range missile. Choose which missile it keeps loaded, then a town or camp within the missile's reach (a faction not at war with you becomes your enemy when it lands, if they see where it came from or know that you have such missiles): a charge of gas throws the missile out, it lights above the ground and climbs away. The warhead comes down in the town's middle minutes later, unless thick rock is overhead there.</description>
     <researchPrerequisites>
       <li>PhobosRadio_StrikeMissile</li>
     </researchPrerequisites>

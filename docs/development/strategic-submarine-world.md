@@ -2,7 +2,8 @@
 
 **Status (29 Dec 2026):** **what each faction knows of her is built, and her window lists what the colony can tell of it** (WM1 to WM7: D'thorga
 Framework 0.970.0, Signals and Society 0.581.0, Submarines 0.37.0; [as built](#as-built-what-each-faction-knows-wm1-to-wm7-29-dec-2026)), **and at sea, unfound, she holds
-others back from wars of ours** (WM8 to WM14: Signals and Society 0.584.0, Submarines 0.38.0; [as built](#as-built-deterrence-wm8-to-wm14-29-dec-2026)). The rest is design. It is Part I (SB52 to SB57) of [the strategic
+others back from wars of ours** (WM8 to WM14: Signals and Society 0.584.0, Submarines 0.38.0; [as built](#as-built-deterrence-wm8-to-wm14-29-dec-2026)), **and a strike is laid
+to her by those who can tell** (WM32 to WM38: Framework 0.973.0, Signals and Society 0.587.0, Submarines 0.39.0; [as built](#as-built-after-a-strike-wm32-to-wm38-29-dec-2026)). The rest is design. It is Part I (SB52 to SB57) of [the strategic
 submarine](strategic-submarine.md#part-i-what-the-world-makes-of-her-sb52-to-sb57), which the owner opened for building toward
 feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"). Rows
 WM1 to WM38. **The owner answered its eight cards on 18 Dec 2026** ([the cards](#the-cards)): six as the agent leaned, and two not: **deterrence
@@ -26,10 +27,10 @@ inference. Every figure marked [A] is a ballpark to tune in play.
   never cancels, delays or shrinks a raid, which stays the storyteller's. Being caught in a faction's water, a refused port and a strike
   give the world reasons and memories; none of them adds a raid. Real history says the same thing: the stand-off between the great
   powers held while lesser fighting went on beneath it (the "stability-instability paradox", WM13; our reading [I], its source not opened).
-- **Today every strike is laid to the colony** [C: `MissileStrikes.StartWar` turns the struck faction hostile through the game's
+- **Until 29 Dec 2026 every strike was laid to the colony** [C: `MissileStrikes.StartWar` turned the struck faction hostile through the game's
   `AttackedSettlement` event, whoever saw the launch]. The owner chose that a strike may go at anyone, as an act of war (card
   `tb-fire-at-whom`, 17 Dec 2026). SB57's "who it was laid to" changes who learns it was the colony: **the owner chose "by what
-  was seen, with suspicion, else nobody"** (card `wm-laid-to`, 18 Dec 2026), so building WM34 changes that built behaviour.
+  was seen, with suspicion, else nobody"** (card `wm-laid-to`, 18 Dec 2026), so building WM34 changed that built behaviour.
 - **The crew's rule holds for the colony too** (the vehicle rule of 10 Nov 2026: never show the player what their own crew could not
   know). The colony learns what other factions know of her only by ways it could (FA26): a ping, a challenge, a prisoner, a treaty's data,
   the news. **A window that showed deterrence vanish the moment a hunter held her would tell the player she had been found**, which a
@@ -199,6 +200,38 @@ sail, so they deter nobody (sub-s11.3); the rule takes any power's.
 
 **In play:** test rows 3350 to 3352.
 
+## As built: after a strike (WM32 to WM38, 29 Dec 2026)
+
+Framework 0.973.0, Signals and Society 0.587.0 and Submarines 0.39.0 (slice sub-wm-s3). **Every figure is authored [A]** unless a line says otherwise.
+
+- **Where each part lives.** The Framework's world part says who saw a launch (`LaunchWitnesses`), whom a strike is laid to (`StrikeBlame`) and where fallout lies over the
+  world (`WorldFallout`), for a silo's missile and a boat's alike. Signals and Society books the trust and spoils the harvests. The three rules (`LaunchSightRule`,
+  `WorldFalloutRule`, the economy's cause) are game-free, with tests.
+- **WM33: who sees it.** Any side's missile is asked the same.
+  - **Radars**: a town's own (3, 5 or 9 tiles) and the radar stations' (10), by the radar's own sums. The whole missile is 3 m² while its motor burns, two minutes, and its warhead
+    0.1 m² after. A radar that sees any part of a ballistic flight can work back to where it began, as early warning radars do, so **a radar at the target counts**. A cruise
+    missile turns and flies low: it gives its launch away only within 2 tiles of it.
+  - **Listeners**: whoever hears the launch itself (180 dB) by the finding sums. One listener's bearing alone would not place her; that it does here is a simplification.
+  - **Town radars count whether or not enemy skies are switched on**, since the towns have them either way; the stations stand only where that setting has placed them.
+  - A witness learns at the launch, minutes before its radar would have seen a warhead come down.
+- **WM34: whom it is laid to**, by what the struck side knows as it lands. By suspicion where it knows of **any** silo or boat of the colony's. Laid to nobody, no war begins and no
+  goodwill or trust is lost with them. A decoy follows the same rule.
+- **WM35: trust.** Missiles on one faction within a day are one strike, however many. **Where the struck side names nobody, the others who saw it leave still think less of the colony**,
+  each by its own fifth. A high burst counts as nuclear: its load is a small fission device. The first nuclear strike is counted when somebody first hears of one.
+- **WM36: the ledger** keeps the place's name, since the place may be gone. Two reasons for an attack read it: 3 for 60 days, 5 for 300 days, against 2 for a robbery. A town destroyed
+  goes on the wars' ledger of losses too, where war tension reads it.
+- **WM37: fallout over the world.** The struck tile has the open map's own rate (1.5 Gy an hour in its first hour), the tiles beside it three tenths, and a plume runs downwind 6 tiles,
+  falling to a third each 1.5 tiles; the wind is the prevailing one for the latitude, or the open map's own. **A farm loses everything at 10 mGy an hour, nothing at 10 µGy, and
+  by tenths between**: the struck town's fields are lost whole for about three days, two thirds for a season's worth, and are clean after fourteen years; three tiles downwind they are clean after
+  about a hundred days. It needs D'thorga Medical's radiation, as fallout on a map does.
+- **InterRim Ballistic Missile's and Rimatomics' bursts lay it too**, through the sky blackout their tie-ins already tell of. Who fired those is not known to us, so they are laid to nobody by us.
+- **WM38** is the fact of WM33: found for a day, she holds nobody back.
+
+**Limits:** an open map made later beside a strike does not have the world's fallout on it, and the colony's crop insurance does not pay for it; an ally's town that
+[reports flights](radio-framework-design.md) does not count as a witness; a town struck on an open map and lost by battle is not noted as destroyed by the strike.
+
+**In play:** test rows 3354 to 3357.
+
 ## Settings with their risk
 
 Grades are the agent's proposals until the owner confirms them (the shared rule: a behaviour that puts the player's things or people
@@ -307,7 +340,7 @@ tried in play, as slice 6's were, and are not cards.
 
 ## Limits and unknowns
 
-- **Nothing after WM14 is built, and nothing here is measured in the running game.**
+- **WM15 to WM31 are not built, and nothing here is measured in the running game.**
 - **The recon camera pictures her as it pictures a great work being built** (more than a quarter of her under no roof, no thick smoke over her middle, and not under water): built with WM2.
 - **The game's meme closest to a movement against such arms** is named from memory of the game's Ideology content (nature primacy), and
   is read with `query-defs.py` before WM30 is built [I].

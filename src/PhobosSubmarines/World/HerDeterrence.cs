@@ -26,7 +26,7 @@ public sealed class HerDeterrence : IPhobosDeterrent
     public DeterrentReading Of(Faction power, Faction other)
     {
         DeterrentReading best = DeterrentReading.Nothing;
-        foreach (Pawn boat in BoatsOf(power))
+        foreach (Pawn boat in KnownArms.BoatsOf(power))
         {
             DeterrentState state = DeterrenceRule.One(KnownArms.AtSea(boat), KnownArms.Knows(other, boat), KnownArms.Found(other, boat), KnownArms.WordOf(other, boat).Loads,
                 SeaReach.Reaches(boat, other));
@@ -40,7 +40,7 @@ public sealed class HerDeterrence : IPhobosDeterrent
     public double Worry(Faction power, Faction other)
     {
         double most = 0.0;
-        foreach (Pawn boat in BoatsOf(power))
+        foreach (Pawn boat in KnownArms.BoatsOf(power))
             most = System.Math.Max(most, DeterrenceRule.Worry(KnownArms.Knows(other, boat), KnownArms.WordOf(other, boat).Loads, SeaReach.Reaches(boat, other)));
         return most;
     }
@@ -50,19 +50,5 @@ public sealed class HerDeterrence : IPhobosDeterrent
         foreach (ToldOfArms told in KnownArms.Told(boat))
             if (told.Faction == other) return true;
         return false;
-    }
-
-    /// <summary>A power's boats with tubes that can take a strike missile, on a map or in a caravan.</summary>
-    static IEnumerable<Pawn> BoatsOf(Faction power)
-    {
-        foreach (Map map in Find.Maps)
-            foreach (Pawn pawn in map.mapPawns.SpawnedPawnsInFaction(power))
-                if (LaunchPoints.HullOf(pawn) != null && KnownArms.Launchers(pawn) > 0) yield return pawn;
-        foreach (Caravan caravan in Find.WorldObjects.Caravans)
-        {
-            if (caravan.Faction != power) continue;
-            foreach (Pawn pawn in caravan.PawnsListForReading)
-                if (LaunchPoints.HullOf(pawn) != null && KnownArms.Launchers(pawn) > 0) yield return pawn;
-        }
     }
 }

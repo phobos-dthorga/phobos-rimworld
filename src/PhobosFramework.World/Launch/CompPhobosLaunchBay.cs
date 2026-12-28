@@ -362,7 +362,7 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobo
         ThingDef def = load.def;
         held.ClearAndDestroyContents();
         Play();
-        WorldObject_PhobosMissile missile = WorldObject_PhobosMissile.Send(def, map.Tile, tile, Faction.OfPlayer, parent.LabelCap);
+        WorldObject_PhobosMissile missile = WorldObject_PhobosMissile.Send(def, map.Tile, tile, Faction.OfPlayer, parent.LabelCap, parent);
         Messages.Message("PhobosLaunchBay_Launched".Translate(missile.ToName.Named("PLACE"), (missile.Arrives - missile.Launched).ToStringTicksToPeriod().Named("TIME")),
             parent, MessageTypeDefOf.NeutralEvent, historical: false);
         if (def != Props.defaultLoad && Seen.Wants("framework.launch-bay-other-load", parent, def.defName))

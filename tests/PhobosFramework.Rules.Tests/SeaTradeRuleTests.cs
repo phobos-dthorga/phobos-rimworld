@@ -164,7 +164,7 @@ public class SeaTradeRuleTests
         EconomyPlace old = EconomyPlace.Parse(older)!;
         Assert.Equal(0, old.now.bySea);
         Assert.Empty(old.seaPartners);
-        // A cause past the last known is held to it (since Framework 0.783.0, plenty from deals: world industry slice 2, piece 6).
-        Assert.Equal(EconomyCause.GoodsPlenty, EconomyPlace.Parse("t1|0;0;0|100|99")!.causes[0]);
+        // A cause past the last known is held to it (since Framework 0.973.0, fallout on its fields).
+        Assert.Equal(EconomyCause.Fallout, EconomyPlace.Parse("t1|0;0;0|100|99")!.causes[0]);
     }
 }

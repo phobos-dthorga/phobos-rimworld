@@ -26,7 +26,7 @@
           "label": "Every launch is loud",
           "line": "Listeners nearby can hear where she is"
         },
-        "A faction you are not at war with becomes your enemy when the missile lands"
+        "A faction you are not at war with becomes your enemy if it can tell the missile was yours"
       ]
     },
     {

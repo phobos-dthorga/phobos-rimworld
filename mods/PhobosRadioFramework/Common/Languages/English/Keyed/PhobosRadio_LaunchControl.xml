@@ -118,7 +118,7 @@
   <PhobosLaunchCtl_StrikeOrderTip>On: at its time people are called to the silo to turn their launch keys, and the missile leaves once they have. Before that, colonists load one if no silo there holds it. Off: only a letter comes, and you order the strike at the silo yourself.</PhobosLaunchCtl_StrikeOrderTip>
   <PhobosLaunchCtl_StrikeKeys>Launch keys needed: {KEYS}. People who are asleep are woken for it. Drafted people are not called.</PhobosLaunchCtl_StrikeKeys>
   <PhobosLaunchCtl_StrikePlanned>A strike on {TARGET} is planned.</PhobosLaunchCtl_StrikePlanned>
-  <PhobosLaunchCtl_WarAsk>{FACTION} are not our enemies now. This strike will start a war with them. Do you agree?</PhobosLaunchCtl_WarAsk>
+  <PhobosLaunchCtl_WarAsk>{FACTION} are not our enemies now. This strike may start a war with them: it will if they see where it came from, or know that we have such missiles. Do you agree?</PhobosLaunchCtl_WarAsk>
   <PhobosLaunchCtl_StrikeAnyway>Strike anyway</PhobosLaunchCtl_StrikeAnyway>
   <PhobosLaunchCtl_StrikeSiloTip>Which silo the strike goes from. Changing it turns back any launch key already turned.</PhobosLaunchCtl_StrikeSiloTip>
   <PhobosLaunchCtl_StrikeGoes>{KIND} at {TARGET}</PhobosLaunchCtl_StrikeGoes>

@@ -75,6 +75,16 @@ public enum TrustDeed
     Attack,
     /// <summary>Another faction heard the colony broke a treaty with someone else.</summary>
     HeardBreak,
+    /// <summary>A missile of the colony's struck a place of theirs, and they lay it to the colony (Framework 0.973.0; WM35 in docs/development/strategic-submarine-world.md).</summary>
+    Struck,
+    /// <summary>The same, with a nuclear warhead.</summary>
+    StruckNuclear,
+    /// <summary>Another faction heard of a missile strike of the colony's on someone else.</summary>
+    HeardStrike,
+    /// <summary>The same, with a nuclear warhead.</summary>
+    HeardNuclear,
+    /// <summary>The colony was the first in this world to use one: booked once in a game, with everyone who heard of it.</summary>
+    FirstNuclear,
 }
 
 /// <summary>One entry of the trust ledger (DS6): a faction, a side, a deed, its weight when booked and its day. Faded by age when read.</summary>
@@ -100,8 +110,8 @@ public sealed class PhobosTrustEntry : IExposable
         this.about = about;
     }
 
-    /// <summary>Whether it fades at the break's slower rate.</summary>
-    public bool IsBreak => deed is TrustDeed.TreatyBroken or TrustDeed.HeardBreak;
+    /// <summary>Whether it fades at the slower rate: a broken treaty, and a nuclear strike.</summary>
+    public bool FadesSlowly => deed is TrustDeed.TreatyBroken or TrustDeed.HeardBreak or TrustDeed.StruckNuclear or TrustDeed.HeardNuclear or TrustDeed.FirstNuclear;
 
     public void ExposeData()
     {
@@ -195,6 +205,16 @@ public sealed partial class GameComponent_PhobosWars
         return entry;
     }
 
+    bool firstNuclear;
+
+    /// <summary>True once in a game: the first time anyone hears that the colony used a nuclear missile (Framework 0.973.0; WM35).</summary>
+    public bool TakeFirstNuclear()
+    {
+        if (firstNuclear) return false;
+        firstNuclear = true;
+        return true;
+    }
+
     /// <summary>Lets go of entries whose faction is gone, or that <paramref name="forgotten"/> says have faded away.</summary>
     public int Forget(System.Func<PhobosTrustEntry, bool> forgotten) => trust.RemoveAll(entry => entry.faction == null || forgotten(entry));
 
@@ -253,6 +273,7 @@ public sealed partial class GameComponent_PhobosWars
     {
         Scribe_Collections.Look(ref trust, "PhobosWars_Trust", LookMode.Deep);
         Scribe_Collections.Look(ref pacts, "PhobosWars_Pacts", LookMode.Deep);
+        Scribe_Values.Look(ref firstNuclear, "PhobosWars_FirstNuclear");
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         trust ??= new List<PhobosTrustEntry>();
         trust.RemoveAll(static each => each?.faction == null);

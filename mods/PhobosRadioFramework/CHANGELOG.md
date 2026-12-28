@@ -5,6 +5,25 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.587.0] - 2026-12-29 - Draft
+
+What follows a missile strike, for trust and for towns' harvests (docs/development/strategic-submarine-world.md): slice sub-wm-s3, rows WM35 and WM37, on the owner's go of 16 Dec 2026. Needs D'thorga
+Framework 0.973.0, in one commit with it. The trust figures are agent-authored ones the owner has not revised. No setting is added, removed or given a new default.
+
+### Added
+
+- **A missile strike costs trust with everyone who hears that it was yours.** The faction struck: 15 for a plain warhead, 40 for a nuclear one. Every other faction you have met: a fifth of that. The first nuclear strike of the game costs 20 more with all of them, once.
+- **Fallout spoils towns' harvests.** A town under a nuclear warhead's fallout grows little until its fields are clean again: weeks downwind, years where it burst. Its card on the Ledger says **fallout on its fields**. Needs D'thorga Medical's radiation.
+
+### Changed
+
+- **A nuclear warhead of yours counts as a nuclear strike in the towns' economy**, as other mods' already did.
+- **The warnings before a strike** in launch control and on the strike silo say when it would start a war.
+
+### Save compatibility
+
+- Safe to update mid-game. Going back to an older version afterwards is safe too: a harvest lost to fallout then reads as another cause.
+
 ## [0.586.0] - 2026-12-29 - Draft
 
 Joint research papers keep the promises they make (docs/development/research-letters-and-payback.md, slice rw-s3, rows RW19 to RW22 and RW27), on the owner's go of 29 Dec 2026 and their card 3 (real

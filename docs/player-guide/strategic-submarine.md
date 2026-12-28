@@ -131,7 +131,8 @@ development mode makes, for testing.)
    missile's reach. With more than one kind of missile aboard, it asks which to fire first. It works on a map and from the world
    map while she travels.
 
-- **A faction you are not at war with becomes your enemy when the missile lands.**
+- **A faction you are not at war with becomes your enemy when the missile lands**, if it
+  [can tell that it was yours](missile-boat-and-the-world.md#after-a-strike).
 - **At sea and not found, she keeps others from starting a war with you**: [the world and your missile boat](missile-boat-and-the-world.md).
 - **She launches only on the surface or at launch depth (50 m)**, holding steady: deep, or while changing depth, the button is greyed
   and says why.

@@ -22,7 +22,7 @@ public static class RadioMissiles
 {
     /// <summary>A warhead's radar size, in m² [authored]: a re-entry body is small, smaller than a fighter (the same figure as InterRim Ballistic
     /// Missile's missiles are given).</summary>
-    public const double MissileSquareMetres = 0.1;
+    public const double MissileSquareMetres = LaunchSightRule.WarheadSquareMetres;
 
     static RadioMissiles()
     {

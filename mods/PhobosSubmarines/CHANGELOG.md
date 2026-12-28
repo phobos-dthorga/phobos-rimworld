@@ -4,6 +4,24 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.39.0] - 2026-12-29 - Draft
+
+What follows a missile strike of hers (docs/development/strategic-submarine-world.md): slice sub-wm-s3, rows WM33 and WM38, on the owner's go of 16 Dec 2026. Needs D'thorga Framework 0.973.0, in one
+commit with it. No setting is added, removed or given a new default.
+
+### Added
+
+- **Firing gives her away for a day.** Any faction whose radar sees the missile, or whose listener hears it leave, knows that she exists and where she was. Until she has slipped away she holds none of them back from a war.
+- **A strike nobody saw is laid to nobody**, if they don't already know of her. The letter that says it landed says what they make of it.
+
+### Changed
+
+- **Launch from a tube** says when a strike would start a war, since it no longer always does.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved by this mod. Update D'thorga Framework to 0.973.0 at the same time.
+
 ## [0.38.0] - 2026-12-29 - Draft
 
 What the world makes of her, the second part (docs/development/strategic-submarine-world.md): slice sub-wm-s2, rows WM8 to WM14, on the owner's go of 16 Dec 2026 and their cards of 18 Dec 2026. Needs

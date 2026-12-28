@@ -44,7 +44,8 @@ public enum StrikeEnd
 /// is destroyed, or is left a ruin (<see cref="NuclearTowns"/>); and open maps beside the target take its heat and fallout
 /// (<see cref="NuclearStrikes.StrikeNeighbours"/>, the owner's card tb-nuclear-neighbours).
 /// <para>A strike on a faction not at war with the colony makes it hostile as it lands (the owner's card tb-fire-at-whom, Framework 0.751.0),
-/// as the game's own attack on a settlement does: the game's goodwill, with its "attacked settlement" history event. Every end is told by
+/// as the game's own attack on a settlement does: the game's goodwill, with its "attacked settlement" history event. Since Framework 0.973.0 only
+/// where they lay it to the colony (<see cref="StrikeBlame"/>, the owner's card wm-laid-to). Every end is told by
 /// letter, and never by showing what the colony could not see (the cross-map rules, 6).</para>
 /// </summary>
 public static class MissileStrikes
@@ -69,14 +70,17 @@ public static class MissileStrikes
         FactionRelationKind before = struckFaction is { IsPlayer: false } ? struckFaction.PlayerRelationKind : FactionRelationKind.Hostile;
         string label = missile.Load?.label ?? "missile";
         StrikeEnd end;
-        int people = 0;
+        int people = 0, townGone = -1;
+        // By what they know as it lands: what the strike itself destroys, a radar's keepers among them, changes nothing of it.
+        LaidTo laid = StrikeBlame.Of(missile, struckFaction);
+        bool ours = missile.Faction is { IsPlayer: true } && laid != LaidTo.Nobody;
         TaggedString more = TaggedString.Empty;
         Map? struckMap = parent is { HasMap: true } ? parent.Map : null;
         if (figures.warhead == WarheadKind.Decoy)
         {
             // It carries nothing: no blast, no loss on a town's record and no war, but some goodwill (the owner's card tb-decoy-war).
             end = StrikeEnd.Decoy;
-            if (missile.Faction is { IsPlayer: true }) more = DecoyGoodwill(struckFaction, before, figures.goodwillLost);
+            if (ours) more = DecoyGoodwill(struckFaction, before, figures.goodwillLost);
         }
         else if (struckMap != null)
         {
@@ -94,7 +98,8 @@ public static class MissileStrikes
             }
             else
             {
-                more = NuclearTowns.End(town, missile.Faction is { IsPlayer: true }, ending == NuclearTownEnd.Ruin, missile.Load, label);
+                townGone = town.ID;
+                more = NuclearTowns.End(town, ours, ending == NuclearTownEnd.Ruin, missile.Load, label);
                 end = ending == NuclearTownEnd.Ruin ? StrikeEnd.TownRuined : StrikeEnd.TownDestroyed;
             }
             if (figures.warhead == WarheadKind.Nuclear && Seen.Wants("framework.nuclear-strike", null, "by sums"))
@@ -107,8 +112,13 @@ public static class MissileStrikes
         if (figures.warhead == WarheadKind.Nuclear && PhobosNuclearBlast.Of(missile.Load) is { } nuclear
             && NuclearStrikes.StrikeNeighbours(missile.To, struckMap, nuclear, missile.Load, label) is var neighbours and > 0)
             more += "\n\n" + "PhobosMissile_NeighboursStruck".Translate(neighbours.Named("COUNT"));
+        bool nuclearLoad = figures.warhead is WarheadKind.Nuclear or WarheadKind.HighBurst;
+        // Kept over the world, and what it lays on the farms downwind (WM37): a high burst makes no fallout to speak of. Before the sky is told of, so it is kept once.
+        if (nuclearLoad) WorldFallout.Note(missile.To, struckFaction, fallout: figures.warhead == WarheadKind.Nuclear);
+        if (figures.warhead == WarheadKind.Nuclear && WorldFallout.Words(missile.To) is { RawText.Length: > 0 } drift) more += "\n\n" + drift;
         if (figures.warhead == WarheadKind.HighBurst) SkyBlackouts.Tell(missile.To, PhobosSkyBlackout.Of(missile.Load), label);
-        TaggedString war = end is not (StrikeEnd.Nothing or StrikeEnd.Decoy) && missile.Faction is { IsPlayer: true } ? StartWar(struckFaction, before) : TaggedString.Empty;
+        bool struck = end is not (StrikeEnd.Nothing or StrikeEnd.Decoy);
+        TaggedString war = struck ? StrikeBlame.Words(missile, struckFaction, laid) + (ours ? StartWar(struckFaction, before) : TaggedString.Empty) : TaggedString.Empty;
         if (end == StrikeEnd.Decoy && Seen.Wants("framework.missile-decoy", null, "arrived"))
             Seen.Note("framework.missile-decoy", null, missile.ToName, "arrived");
         Tell(missile, end, parent, people, war + more);
@@ -116,6 +126,7 @@ public static class MissileStrikes
         if (Seen.Wants("framework.missile-strike", null, end.ToString()))
             Seen.Note("framework.missile-strike", null, missile.ToName, end.ToString(),
                 new[] { new KeyValuePair<string, double>("km", missile.GroundKm), new KeyValuePair<string, double>("people", people) });
+        if (end != StrikeEnd.Decoy) StrikeBlame.Settle(new StrikeAnswer(missile, struck ? struckFaction : null, laid, nuclearLoad, townGone, missile.ToName));
     }
 
     /// <summary>The warhead on an open map, at its middle.</summary>

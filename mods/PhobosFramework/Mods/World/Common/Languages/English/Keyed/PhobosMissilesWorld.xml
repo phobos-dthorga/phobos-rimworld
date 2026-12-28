@@ -13,11 +13,11 @@
   <PhobosLaunchBay_Ours>That place is ours, or nobody's.</PhobosLaunchBay_Ours>
   <PhobosLaunchBay_NoMapNoTown>Nobody here could see where it came down: a camp can be struck only while our people are there.</PhobosLaunchBay_NoMapNoTown>
   <PhobosLaunchBay_FireLabel>Launch at a place</PhobosLaunchBay_FireLabel>
-  <PhobosLaunchBay_FireDesc>Choose a town or camp within {REACH} km. A faction we are not at war with becomes our enemy when it lands. The missile is thrown out of the silo, lights above it and climbs away; its warhead comes down there minutes later.</PhobosLaunchBay_FireDesc>
+  <PhobosLaunchBay_FireDesc>Choose a town or camp within {REACH} km. A faction we are not at war with becomes our enemy when it lands, if they see where it came from or know that we have such missiles. The missile is thrown out of the silo, lights above it and climbs away; its warhead comes down there minutes later.</PhobosLaunchBay_FireDesc>
   <PhobosLaunchBay_TargetLine>{KM} km: it would arrive in {TIME}.</PhobosLaunchBay_TargetLine>
   <PhobosLaunchBay_Launched>The missile is away, bound for {PLACE}. It arrives in {TIME}.</PhobosLaunchBay_Launched>
   <PhobosLaunchBay_ReadyStrike>Loaded with a {LOAD}: ready to launch at a place within {REACH} km.</PhobosLaunchBay_ReadyStrike>
-  <PhobosLaunchBay_StartsWar>Striking here starts a war: {FACTION} will become our enemy.</PhobosLaunchBay_StartsWar>
+  <PhobosLaunchBay_StartsWar>Striking here may start a war: {FACTION} will become our enemy if they see where it came from, or know that we have such missiles.</PhobosLaunchBay_StartsWar>
   <PhobosLaunchBay_ChooseLabel>Keep loaded: {LOAD}</PhobosLaunchBay_ChooseLabel>
   <PhobosLaunchBay_ChooseDesc>Choose which missile haulers bring to it. One already inside stays until it is fired or taken out.</PhobosLaunchBay_ChooseDesc>
   <PhobosLaunchBay_KeepLoadedLabel>Keep it loaded</PhobosLaunchBay_KeepLoadedLabel>
@@ -41,6 +41,11 @@
   <PhobosMissile_HighBurst>A missile burst high above {PLACE}. Nobody below was hurt, but radios there went quiet, and the sky over the region is soaking up long-range radio.</PhobosMissile_HighBurst>
   <PhobosMissile_DecoyOurs>Our decoy came down at {PLACE}, carrying nothing, as it was built to.</PhobosMissile_DecoyOurs>
   <PhobosMissile_DecoyGoodwill>{FACTION} took being fired on badly, even with nothing aboard: they lost {COUNT} goodwill with us.</PhobosMissile_DecoyGoodwill>
+  <PhobosMissile_LaidSeen>{FACTION} saw where it came from. They know that it was ours.</PhobosMissile_LaidSeen>
+  <PhobosMissile_LaidSuspicion>{FACTION} did not see where it came from, but they know that we have such missiles, and they lay it to us.</PhobosMissile_LaidSuspicion>
+  <PhobosMissile_LaidNobody>{FACTION} have named nobody. They did not see where it came from, and it seems they do not know that we have such missiles.</PhobosMissile_LaidNobody>
+  <PhobosFallout_Drifts>The wind carries its fallout {DIRECTION}, over land where no town farms.</PhobosFallout_Drifts>
+  <PhobosFallout_DriftsOver>The wind carries its fallout {DIRECTION}, over the fields of {PLACES}.</PhobosFallout_DriftsOver>
   <PhobosMissile_DecoyTheirs>A missile came down at {PLACE}, but it carried nothing: it was a decoy.</PhobosMissile_DecoyTheirs>
   <PhobosMissile_StruckNothing>The missile came down at {PLACE}, but nobody was there any more.</PhobosMissile_StruckNothing>
   <PhobosMissile_StoppedLabel>Missile stopped</PhobosMissile_StoppedLabel>

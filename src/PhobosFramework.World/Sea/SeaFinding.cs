@@ -176,6 +176,44 @@ public static class SeaFinding
     }
 
     /// <summary>
+    /// What one listener hears of one vessel now, or null for nothing; never its own side's or itself. <paramref name="noise"/> is the sea's noise at the listener, worked
+    /// out at the first vessel near enough to need it and given back for the next.
+    /// </summary>
+    static SeaHearing? Hears(SeaListener listener, SeaVessel vessel, List<SeaVessel> vessels, FindingFigures f, ref double noise)
+    {
+        if (vessel.Subject == listener.Self || (listener.Faction != null && vessel.Faction == listener.Faction)) return null;
+        double floor = SeaFloor.AtTile(vessel.Tile);
+        double range = MetresApart(listener.Tile, vessel.Tile);
+        if (range > FindingRule.HeardWithin(vessel.SourceLevelDb, f.calmSeaDb, listener.ArrayGainDb, listener.ThresholdDb, floor)) return null;
+        if (double.IsNaN(noise)) noise = FindingRule.AddPowers(NoiseAt(listener.Tile, vessels, listener.Self), listener.OwnNoiseDb);
+        double layer = LayerAt(vessel.Tile);
+        double loss = FindingRule.TransmissionLoss(range, floor, listener.DepthMetres, vessel.DepthMetres, layer, f);
+        double excess = FindingRule.SignalExcess(vessel.SourceLevelDb, loss, noise, listener.ArrayGainDb, listener.ThresholdDb);
+        if (!FindingRule.Heard(excess)) return null;
+        float heading = listener.Tile == vessel.Tile ? 0f : Find.WorldGrid.GetHeadingFromTo(listener.Tile, vessel.Tile);
+        return new SeaHearing(listener, vessel, range, excess, noise, FindingRule.AcrossLayer(listener.DepthMetres, vessel.DepthMetres, layer), heading);
+    }
+
+    /// <summary>
+    /// Everyone who hears this one now, as loud as she is this moment (Framework 0.973.0): the sums of the hourly look, for one vessel, noting nothing. Empty for one that
+    /// is not at sea.
+    /// </summary>
+    public static List<SeaHearing> WhoHears(Thing one)
+    {
+        var heard = new List<SeaHearing>();
+        List<SeaVessel> vessels = Vessels();
+        int at = vessels.FindIndex(vessel => vessel.Thing == one);
+        if (at < 0) return heard;
+        foreach (Func<IEnumerable<SeaListener>> host in listenerHosts)
+            foreach (SeaListener listener in host())
+            {
+                double noise = double.NaN;
+                if (Hears(listener, vessels[at], vessels, Figures, ref noise) is { } hearing) heard.Add(hearing);
+            }
+        return heard;
+    }
+
+    /// <summary>
     /// One look over the whole sea. For each listener, each vessel of another side within its greatest reach (worked out from the calmest sea, so
     /// most pairs are never summed) is summed; a hearing is noted in the knowledge kit and told to the hearers. The cost is one sum for each such
     /// pair: a few logarithms each.
@@ -196,21 +234,11 @@ public static class SeaFinding
             double noise = double.NaN;
             foreach (SeaVessel vessel in vessels)
             {
-                if (vessel.Subject == listener.Self || (listener.Faction != null && vessel.Faction == listener.Faction)) continue;
-                double floor = SeaFloor.AtTile(vessel.Tile);
-                double range = MetresApart(listener.Tile, vessel.Tile);
-                if (range > FindingRule.HeardWithin(vessel.SourceLevelDb, f.calmSeaDb, listener.ArrayGainDb, listener.ThresholdDb, floor)) continue;
-                if (double.IsNaN(noise)) noise = FindingRule.AddPowers(NoiseAt(listener.Tile, vessels, listener.Self), listener.OwnNoiseDb);
-                double layer = LayerAt(vessel.Tile);
-                double loss = FindingRule.TransmissionLoss(range, floor, listener.DepthMetres, vessel.DepthMetres, layer, f);
-                double excess = FindingRule.SignalExcess(vessel.SourceLevelDb, loss, noise, listener.ArrayGainDb, listener.ThresholdDb);
-                if (!FindingRule.Heard(excess)) continue;
-                float heading = listener.Tile == vessel.Tile ? 0f : Find.WorldGrid.GetHeadingFromTo(listener.Tile, vessel.Tile);
-                var hearing = new SeaHearing(listener, vessel, range, excess, noise, FindingRule.AcrossLayer(listener.DepthMetres, vessel.DepthMetres, layer), heading);
-                bool news = listener.Faction != null && kit != null
-                    && kit.Note(Known.Of(listener.Faction), vessel.Subject, FrameworkSeaDefOf.PhobosFramework_WayHeardAtSea, now, detail: new[] { (int)Math.Round(heading), (int)Math.Round(excess) });
+                if (Hears(listener, vessel, vessels, f, ref noise) is not { } hearing) continue;
+                bool news = listener.Faction != null && kit != null && kit.Note(Known.Of(listener.Faction), vessel.Subject, FrameworkSeaDefOf.PhobosFramework_WayHeardAtSea, now,
+                    detail: new[] { (int)Math.Round(hearing.Heading), (int)Math.Round(hearing.Excess) });
                 if (listener.Faction != null && listener.Tile != vessel.Tile)
-                    taken.Add(new SeaBearing(listener.Faction, listener.Tile, heading, FindingRule.BearingError(0, f), now, vessel.Subject, vessel.Tile, listener.Label));
+                    taken.Add(new SeaBearing(listener.Faction, listener.Tile, hearing.Heading, FindingRule.BearingError(0, f), now, vessel.Subject, vessel.Tile, listener.Label));
                 foreach (Action<SeaHearing, bool> hearer in hearers) hearer(hearing, news);
             }
         }

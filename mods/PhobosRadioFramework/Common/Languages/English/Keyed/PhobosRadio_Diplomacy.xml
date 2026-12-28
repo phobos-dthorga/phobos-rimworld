@@ -63,6 +63,11 @@
   <PhobosRadioDiplomacy_DeedRaid>a raid on your home</PhobosRadioDiplomacy_DeedRaid>
   <PhobosRadioDiplomacy_DeedAttack>an attack on your people</PhobosRadioDiplomacy_DeedAttack>
   <PhobosRadioDiplomacy_DeedHeardBreak>heard you broke a treaty with another</PhobosRadioDiplomacy_DeedHeardBreak>
+  <PhobosRadioDiplomacy_DeedStruck>your missile struck them</PhobosRadioDiplomacy_DeedStruck>
+  <PhobosRadioDiplomacy_DeedStruckNuclear>your nuclear missile struck them</PhobosRadioDiplomacy_DeedStruckNuclear>
+  <PhobosRadioDiplomacy_DeedHeardStrike>heard your missile struck another</PhobosRadioDiplomacy_DeedHeardStrike>
+  <PhobosRadioDiplomacy_DeedHeardNuclear>heard your nuclear missile struck another</PhobosRadioDiplomacy_DeedHeardNuclear>
+  <PhobosRadioDiplomacy_DeedFirstNuclear>you were the first to use a nuclear missile</PhobosRadioDiplomacy_DeedFirstNuclear>
   <PhobosRadioDiplomacy_TermYears>{YEARS} year(s)</PhobosRadioDiplomacy_TermYears>
   <PhobosRadioDiplomacy_TermUntilEnded>until ended</PhobosRadioDiplomacy_TermUntilEnded>
   <PhobosRadioDiplomacy_WayDesk>by radio desk</PhobosRadioDiplomacy_WayDesk>

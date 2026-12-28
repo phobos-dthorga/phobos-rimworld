@@ -57,7 +57,7 @@ public class AttackReasonWorker_Wrong : AttackReasonWorker
         if (GameComponent_PhobosWars.Current is not { } store) return;
         foreach (PhobosColonyWrong wrong in store.ColonyWrongs)
         {
-            if (wrong.faction != faction) continue;
+            if (wrong.faction != faction || wrong.kind is PhobosColonyWrongKind.MissileStrike or PhobosColonyWrongKind.NuclearStrike) continue;
             string words = (wrong.kind switch
             {
                 PhobosColonyWrongKind.PartyAttacked => "PhobosAttackReason_WrongParty".Translate(),
@@ -68,6 +68,30 @@ public class AttackReasonWorker_Wrong : AttackReasonWorker
             into.Add(new AttackMatter(wrong.tick, wrong.tile, words));
         }
     }
+}
+
+/// <summary>
+/// A place of theirs a missile of the colony's struck (Framework 0.973.0; WM36 in docs/development/strategic-submarine-world.md), where they lay it to the colony: a reason
+/// of its own, stronger than a wrong and longer remembered, named by the place. From the same ledger.
+/// </summary>
+public class AttackReasonWorker_Struck : AttackReasonWorker
+{
+    protected virtual PhobosColonyWrongKind Kind => PhobosColonyWrongKind.MissileStrike;
+    protected virtual string Key => "PhobosAttackReason_Struck";
+
+    public override void Held(Faction faction, Settlement? from, List<AttackMatter> into)
+    {
+        if (GameComponent_PhobosWars.Current is not { } store) return;
+        foreach (PhobosColonyWrong wrong in store.ColonyWrongs)
+            if (wrong.faction == faction && wrong.kind == Kind) into.Add(new AttackMatter(wrong.tick, wrong.tile, Key.Translate(wrong.about.Named("PLACE")).Resolve()));
+    }
+}
+
+/// <summary>The same for a nuclear warhead: the strongest reason there is, and remembered for years.</summary>
+public class AttackReasonWorker_StruckNuclear : AttackReasonWorker_Struck
+{
+    protected override PhobosColonyWrongKind Kind => PhobosColonyWrongKind.NuclearStrike;
+    protected override string Key => "PhobosAttackReason_StruckNuclear";
 }
 
 /// <summary>

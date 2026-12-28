@@ -198,6 +198,11 @@ static class DiplomacyPage
         TrustDeed.WarDeclared => "PhobosRadioDiplomacy_DeedWarDeclared".Translate(),
         TrustDeed.Raid => "PhobosRadioDiplomacy_DeedRaid".Translate(),
         TrustDeed.Attack => "PhobosRadioDiplomacy_DeedAttack".Translate(),
+        TrustDeed.Struck => "PhobosRadioDiplomacy_DeedStruck".Translate(),
+        TrustDeed.StruckNuclear => "PhobosRadioDiplomacy_DeedStruckNuclear".Translate(),
+        TrustDeed.HeardStrike => "PhobosRadioDiplomacy_DeedHeardStrike".Translate(),
+        TrustDeed.HeardNuclear => "PhobosRadioDiplomacy_DeedHeardNuclear".Translate(),
+        TrustDeed.FirstNuclear => "PhobosRadioDiplomacy_DeedFirstNuclear".Translate(),
         _ => "PhobosRadioDiplomacy_DeedHeardBreak".Translate(),
     }).Resolve();
 

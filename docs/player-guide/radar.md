@@ -306,8 +306,8 @@ an enemy's scout over your zone. Tribal and medieval factions never do. **Whoeve
 
 1. At the strike silo press **"Launch at a place"** and pick a town or camp on the world map: **any faction's**, within the missile's
    reach. Over each tile the pointer says why not, or how far and how long. A camp can be struck only while your people have its map open.
-2. **Striking a faction you are not at war with starts a war**: the pointer warns you, and when the missile lands they become your
-   enemy, as attacking their town would.
+2. **Striking a faction you are not at war with may start a war**: when the missile lands they become your enemy, if they
+   [can tell that it was yours](missile-boat-and-the-world.md#after-a-strike). The pointer warns you.
 3. **Two keys** (setting **Two keys to launch a strike**, D'thorga Framework, General page, on by default): pressing Fire calls the two
    nearest colonists who are awake, calm and willing to do violence. The missile goes once both have turned their keys; **Stand down**
    calls it off. With the setting off, a strike fires on your order alone.

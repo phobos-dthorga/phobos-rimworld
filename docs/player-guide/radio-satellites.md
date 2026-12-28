@@ -119,7 +119,7 @@ With a [strike silo](radar.md#silos-our-own-missile-and-a-missile-defence) or a 
    missiles and decoys leave together.
 3. **Where to**: click a town or camp on the flat map, or **Choose on the globe**. The ring is how far the missile reaches. You see the
    distance, when it lands, and **how long before that their radar sees it**. Only industrial or more advanced towns with a radio have one.
-4. **When**: the time, and how long it may wait. **Plan it** asks first if the strike would start a war.
+4. **When**: the time, and how long it may wait. **Plan it** asks first if the strike may start a war.
 
 - **It never leaves by itself.** At its time people are called to the silo to turn their launch keys: two, or one with **Two keys to
   launch a strike** off. Sleepers are woken; drafted people are not called. **Keep someone fit and undrafted at home.**

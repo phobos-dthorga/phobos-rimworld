@@ -327,6 +327,22 @@ public class EconomyRuleTests
     }
 
     [Fact]
+    public void FalloutIsNamedWhereItTookMostOfWhatIsMissing()
+    {
+        // A tenth of the harvest left for want of sun, and fallout on the fields for ten days of fifteen.
+        var q = new EconomyQuadrum { realGrowth = 9, ordinaryGrowth = 10, days = 15, blight = 5, fallout = 10 };
+        Assert.Equal(EconomyCause.Fallout, EconomyRule.MainCause(q, 1000, 700, F));
+        // A light fall under a season that failed by itself: the season is the cause.
+        var cold = new EconomyQuadrum { realGrowth = 3, ordinaryGrowth = 10, days = 15, blight = 14, fallout = 1 };
+        Assert.Equal(EconomyCause.PoorHarvest, EconomyRule.MainCause(cold, 1000, 700, F));
+        var place = new EconomyPlace { key = "t7" };
+        place.now.fallout = 2.625;
+        Assert.Equal(2.625, EconomyPlace.Parse(place.ToLine())!.now.fallout, 6);
+        // A line from before fallout was kept reads as none.
+        Assert.Equal(0, EconomyPlace.Parse("t7|0;0;0|||5;6;7;7;0;0;0")!.now.fallout);
+    }
+
+    [Fact]
     public void BesiegedNeedsWarAHitAndQuietRoads()
     {
         Assert.True(EconomyRule.Besieged(true, 3, 12, true, F));

@@ -41,6 +41,7 @@
   <PhobosEconomy_CauseFedBySea>food landed by ship after a poor harvest</PhobosEconomy_CauseFedBySea>
   <PhobosEconomy_CauseGoodsShort>goods its trade deals failed to bring</PhobosEconomy_CauseGoodsShort>
   <PhobosEconomy_CauseGoodsPlenty>more goods than usual from its trade deals</PhobosEconomy_CauseGoodsPlenty>
+  <PhobosEconomy_CauseFallout>fallout on its fields</PhobosEconomy_CauseFallout>
   <PhobosEconomy_CauseSpill>its trading partners' fortunes</PhobosEconomy_CauseSpill>
 
   <!-- News on the radio and by letter. -->
@@ -106,6 +107,7 @@
   <PhobosAlmanac_NameFedBySea>the Grain Ships</PhobosAlmanac_NameFedBySea>
   <PhobosAlmanac_NameGoodsShort>Empty Shelves</PhobosAlmanac_NameGoodsShort>
   <PhobosAlmanac_NameGoodsPlenty>Full Wagons</PhobosAlmanac_NameGoodsPlenty>
+  <PhobosAlmanac_NameFallout>the Poisoned Fields</PhobosAlmanac_NameFallout>
   <PhobosAlmanac_NameQuiet>Quiet Fields</PhobosAlmanac_NameQuiet>
   <PhobosAlmanac_World>Of {QUADRUMS} quadrums told, the world spent {HARD} in hard times and {GOOD} in good times.</PhobosAlmanac_World>
   <PhobosAlmanac_Moved>What moved the towns most: {PARTS}.</PhobosAlmanac_Moved>

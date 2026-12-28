@@ -212,7 +212,7 @@ public partial class CompPhobosLaunchTubes : VehicleComp
         if (!Tubes.Contains(which) || Refusal(which) != null || MissileOrders.Refusal(From, PhobosLaunchLoadExtension.Of(which), tile) != null) return false;
         if (TakeOne(which, tube) is not { } load) return false;
         PlayLaunch();
-        WorldObject_PhobosMissile missile = WorldObject_PhobosMissile.Send(load, From, tile, Faction.OfPlayer, Vehicle.LabelCap);
+        WorldObject_PhobosMissile missile = WorldObject_PhobosMissile.Send(load, From, tile, Faction.OfPlayer, Vehicle.LabelCap, Vehicle);
         Messages.Message("PhobosLaunchBay_Launched".Translate(missile.ToName.Named("PLACE"), (missile.Arrives - missile.Launched).ToStringTicksToPeriod().Named("TIME")),
             MessageTypeDefOf.NeutralEvent, historical: false);
         if (Seen.Wants("framework.missile-launch", Vehicle, "tube"))

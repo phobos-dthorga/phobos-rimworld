@@ -3,7 +3,7 @@
   <!-- A boat's launch tubes (here since Submarines 0.36.0, from D'thorga Framework: only this mod's boats have tubes). -->
   <!-- A vehicle's launch tubes (TB13), and their other loads (Framework 0.766.0, TB19). -->
   <PhobosTubes_FireLabel>Launch from a tube ({COUNT} of {TUBES})</PhobosTubes_FireLabel>
-  <PhobosTubes_FireDesc>Choose what to fire, if she carries more than one kind. A missile or decoy then needs a town or camp within its reach: a faction we are not at war with becomes our enemy when a missile lands. A satellite goes straight up into orbit over where she is. She must be on the surface or at launch depth, holding steady. A launch is loud: anyone listening may learn where she is.</PhobosTubes_FireDesc>
+  <PhobosTubes_FireDesc>Choose what to fire, if she carries more than one kind. A missile or decoy then needs a town or camp within its reach: a faction we are not at war with becomes our enemy when a missile lands, if they see where it came from or know that we have such missiles. A satellite goes straight up into orbit over where she is. She must be on the surface or at launch depth, holding steady. A launch is loud: anyone listening may learn where she is.</PhobosTubes_FireDesc>
   <PhobosTubes_LoadLabel>Load tubes from the hold</PhobosTubes_LoadLabel>
   <PhobosTubes_LoadDesc>Put missiles, satellites and lockout chambers from her hold into her tubes: one in each, except cruise missiles, which go several to a tube.</PhobosTubes_LoadDesc>
   <PhobosTubes_UnloadLabel>Empty tubes into the hold</PhobosTubes_UnloadLabel>

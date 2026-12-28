@@ -4,6 +4,40 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.973.0] - 2026-12-29 - Draft
+
+What follows a missile strike (docs/development/strategic-submarine-world.md): slice sub-wm-s3, rows WM32 to WM38, on the owner's go of 16 Dec 2026 and their card of 18 Dec 2026 on whom a strike is laid
+to. Trust and towns' harvests are D'thorga Signals and Society 0.587.0's, and her own launches D'thorga Submarines 0.39.0's, in one commit. The figures and texts are agent-authored, with fifteen more rule tests.
+No setting is added, removed or given a new default.
+
+### Added
+
+- **A strike makes an enemy only of those who can tell that it was yours.** They can if a radar or a listener of theirs caught the launch, or if they already know that you have such missiles. Otherwise they name nobody. The letter says which.
+- **Whoever sees a launch knows where it came from.** A silo they then know for good. A boat's place they know for a day.
+- **A nuclear warhead's fallout drifts over the world map** for up to six tiles downwind. The letter says which way, and names the towns whose fields lie under it.
+- **A strike is remembered**: a year for a plain warhead, five for a nuclear one. An attack of theirs may be for the town you struck. It never brings an extra raid.
+
+### Changed
+
+- **The warnings before a strike say when it would start a war**, since it no longer always does.
+- **A decoy costs goodwill only with those who can tell that it was yours.**
+
+### Fixed
+
+- **A nuclear burst's heat and fallout reach every open map on a tile that touches the one struck.** More than half of those tiles were missed, since the game puts them a little over one tile away.
+
+### For modders
+
+- StrikeBlame.Answered tells of every strike: the missile, whose place it was, whom it is laid to, whether it was nuclear and the town it destroyed. LaunchWitnesses.Of says who would see a launch, for any side.
+- WorldFallout keeps every large nuclear burst over the world, other mods' too where their tie-in tells of one. RateAt gives a tile's dose rate and FarmsLost what a farm there loses. Its figures are in the Def PhobosFramework_WorldFallout.
+- WorldObject_PhobosMissile.Send takes the thing that fires, so that whoever sees the launch learns of it. Without it nobody learns of anything but the missile.
+- Two reasons for an attack are new: a missile strike, and a nuclear one. The wars' ledger keeps the place's name with a wrong.
+- Two entries in the debug menu, under Missiles: who would see the selected fire, and the selected strikes a town.
+
+### Save compatibility
+
+- Safe to update mid-game. A missile in the air during the update lands as before, seen by nobody. Strikes from before the update are not remembered.
+
 ## [0.972.0] - 2026-12-29 - Draft
 
 A small picture for an upgrade that stays inside its building (docs/development/fittings-catalogue.md): slice fg-s7.1, row FG9, on the owner's go of 29 Dec 2026. How large it is drawn and where are

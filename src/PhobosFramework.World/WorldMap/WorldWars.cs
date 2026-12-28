@@ -159,11 +159,15 @@ public enum PhobosColonyWrongKind
     ShotDown,
     /// <summary>Its town was attacked by the colony's people (Framework 0.714.0; FA36: spoiling a plan has a price).</summary>
     TownAttacked,
+    /// <summary>A missile of the colony's struck a place of theirs, and they lay it to the colony (Framework 0.973.0; WM36).</summary>
+    MissileStrike,
+    /// <summary>The same with a nuclear warhead (Framework 0.973.0; WM36), kept five years.</summary>
+    NuclearStrike,
 }
 
 /// <summary>
 /// A wrong the colony did to another faction (Framework 0.701.0; FA12 and FA15 in docs/development/faction-attacks.md; the owner's card of 15 Dec
-/// 2026, "A ledger of their own"): who was wronged, what kind, when and on which world tile, kept a year. The mirror of <see cref="PhobosWrong"/>,
+/// 2026, "A ledger of their own"): who was wronged, what kind, when and on which world tile, kept a year (a nuclear strike, five). The mirror of <see cref="PhobosWrong"/>,
 /// which keeps what was done to the colony. It changes nothing in play by itself: a raid's letter reads it to name its cause. Saved.
 /// </summary>
 public sealed class PhobosColonyWrong : IExposable
@@ -172,16 +176,22 @@ public sealed class PhobosColonyWrong : IExposable
     public PhobosColonyWrongKind kind;
     public int tick = -1;
     public PlanetTile tile = PlanetTile.Invalid;
+    /// <summary>The place it was done to, as it was named then, for a place that may since be gone (Framework 0.973.0); empty where nothing names it.</summary>
+    public string about = "";
 
     public PhobosColonyWrong() { }
 
-    public PhobosColonyWrong(Faction faction, PhobosColonyWrongKind kind, PlanetTile tile, int tick)
+    public PhobosColonyWrong(Faction faction, PhobosColonyWrongKind kind, PlanetTile tile, int tick, string about = "")
     {
         this.faction = faction;
         this.kind = kind;
         this.tile = tile;
         this.tick = tick;
+        this.about = about;
     }
+
+    /// <summary>How long it is kept: a year, and five for a nuclear strike (WM36, the owner's card wm-strike-price).</summary>
+    public int KeptTicks => kind == PhobosColonyWrongKind.NuclearStrike ? 5 * GenDate.TicksPerYear : GenDate.TicksPerYear;
 
     public void ExposeData()
     {
@@ -189,6 +199,7 @@ public sealed class PhobosColonyWrong : IExposable
         Scribe_Values.Look(ref kind, "kind");
         Scribe_Values.Look(ref tick, "tick", -1);
         Scribe_Values.Look(ref tile, "tile", PlanetTile.Invalid);
+        Scribe_Values.Look(ref about, "about", "");
     }
 }
 
@@ -669,11 +680,8 @@ public sealed partial class GameComponent_PhobosWars : GameComponent
 
     // ---- Wrongs the colony did (FA12, FA15; Framework 0.701.0) ----
 
-    /// <summary>How long a wrong the colony did is kept: a year, as the wrongs done to it are by default.</summary>
-    public const int ColonyWrongKeptTicks = GenDate.TicksPerYear;
-
     /// <summary>
-    /// The wrongs the colony did to other factions in the last year, the oldest first. The ledger forgets the older ones itself, here and when one is
+    /// The wrongs the colony did to other factions and not yet forgotten (<see cref="PhobosColonyWrong.KeptTicks"/>), the oldest first. The ledger forgets the older ones itself, here and when one is
     /// noted, so it needs no pass of its own and keeps nothing for a faction that is gone.
     /// </summary>
     public IReadOnlyList<PhobosColonyWrong> ColonyWrongs
@@ -687,20 +695,21 @@ public sealed partial class GameComponent_PhobosWars : GameComponent
 
     /// <summary>
     /// A wrong the colony did now (the owner's card, "A ledger of their own"). One of the same kind against the same faction within a day is the same
-    /// wrong (the pods of one raid shot down), kept once. It changes nothing in play: trust, goodwill and the wars read nothing of it.
+    /// wrong (the pods of one raid shot down), kept once, unless it was done to another place (<paramref name="about"/>). It changes nothing in play: trust, goodwill and the
+    /// wars read nothing of it.
     /// </summary>
-    public void NoteColonyWrong(Faction faction, PhobosColonyWrongKind kind, PlanetTile tile, int now)
+    public void NoteColonyWrong(Faction faction, PhobosColonyWrongKind kind, PlanetTile tile, int now, string about = "")
     {
         if (faction.IsPlayer) return;
         ForgetColonyWrongs(now);
-        PhobosColonyWrong? last = colonyWrongs.LastOrDefault(each => each.faction == faction && each.kind == kind);
+        PhobosColonyWrong? last = colonyWrongs.LastOrDefault(each => each.faction == faction && each.kind == kind && each.about == about);
         if (last != null && now - last.tick < GenDate.TicksPerDay) return;
-        colonyWrongs.Add(new PhobosColonyWrong(faction, kind, tile, now));
+        colonyWrongs.Add(new PhobosColonyWrong(faction, kind, tile, now, about));
         if (Seen.Wants("framework.colony-wrong-noted", null, kind.ToString()))
             Seen.Note("framework.colony-wrong-noted", null, faction.Name + ": " + kind, kind.ToString());
     }
 
-    void ForgetColonyWrongs(int now) => colonyWrongs.RemoveAll(each => each.faction == null || now - each.tick > ColonyWrongKeptTicks);
+    void ForgetColonyWrongs(int now) => colonyWrongs.RemoveAll(each => each.faction == null || now - each.tick > each.KeptTicks);
 
     public override void ExposeData()
     {

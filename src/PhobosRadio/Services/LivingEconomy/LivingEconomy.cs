@@ -3,6 +3,7 @@ using System.Linq;
 using Phobos.Framework.Forecasts;
 using Phobos.Radio.UI;
 using Phobos.Framework.Health;
+using Phobos.Framework.Launch;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using RimWorld;
@@ -337,7 +338,8 @@ public static partial class LivingEconomy
 
     /// <summary>
     /// One day of a town: growth in the temperature its tile really had (the game's seasonal curve, its day-to-day variation and the world's conditions)
-    /// against growth on the seasonal curve alone; the world's blight; the tile's pollution; a day at war where wars are listed.
+    /// against growth on the seasonal curve alone; the world's blight, and what fallout on its fields spoils (Radio 0.587.0, WM37 of the strategic submarine's world
+    /// record); the tile's pollution; a day at war where wars are listed.
     /// </summary>
     static void Sample(GameComponent_PhobosEconomy store, EconomyPlace place, Settlement town, int abs, float offset)
     {
@@ -349,7 +351,11 @@ public static partial class LivingEconomy
         ForecastTold word = ForecastTrade.TakeTold(store, town, abs);
         float killed = q.Day(ordinary, real, F, warned: word == ForecastTold.Frost);
         if (word != ForecastTold.None) ForecastTrade.Came(store, town, word, killed > 0f);
-        q.blight += Blight();
+        double spoiled = WorldFallout.FarmsLost(tile);
+        q.blight += Blight() * (1 - spoiled);
+        q.fallout += spoiled;
+        if (spoiled > 0 && Seen.Wants("radio.economy-fallout", null))
+            Seen.Note("radio.economy-fallout", null, town.Label, null, new[] { new KeyValuePair<string, double>("lost", spoiled), new KeyValuePair<string, double>("microgray-hours", WorldFallout.RateAt(tile) * 1e6) });
         q.pollution = Verse.Find.WorldGrid[tile]?.pollution ?? 0f;
         // Framework 0.635.0 (WW2): the war a town is in is its holder's, where another faction holds it.
         if (TownHolders.OfOthers(town) is { } holder && AtWar(holder)) q.warDays++;
@@ -553,7 +559,15 @@ public static partial class LivingEconomy
     }
 
     /// <summary>A nuclear burst over a tile: a town on it, or next to it, is struck.</summary>
-    internal static void Burst(PlanetTile tile, PhobosSkyBlackout sky, string source)
+    internal static void Burst(PlanetTile tile, PhobosSkyBlackout sky, string source) => Burst(tile);
+
+    /// <summary>The colony's or another's own warhead bursting low (Radio 0.587.0): it darkens no sky, so the strike itself says so. A high burst's sky already does.</summary>
+    internal static void Struck(StrikeAnswer answer)
+    {
+        if (answer.Missile.Figures is { warhead: WarheadKind.Nuclear }) Burst(answer.Missile.To);
+    }
+
+    static void Burst(PlanetTile tile)
     {
         if (Store == null || !tile.Valid) return;
         foreach (Settlement town in Verse.Find.WorldObjects.Settlements)
@@ -664,6 +678,7 @@ public static partial class LivingEconomy
         EconomyCause.FedBySea => "PhobosAlmanac_NameFedBySea".Translate().Resolve(),
         EconomyCause.GoodsShort => "PhobosAlmanac_NameGoodsShort".Translate().Resolve(),
         EconomyCause.GoodsPlenty => "PhobosAlmanac_NameGoodsPlenty".Translate().Resolve(),
+        EconomyCause.Fallout => "PhobosAlmanac_NameFallout".Translate().Resolve(),
         _ => "PhobosAlmanac_NameQuiet".Translate().Resolve(),
     };
 
@@ -828,6 +843,7 @@ public static partial class LivingEconomy
         EconomyCause.FedBySea => "PhobosEconomy_CauseFedBySea".Translate().Resolve(),
         EconomyCause.GoodsShort => "PhobosEconomy_CauseGoodsShort".Translate().Resolve(),
         EconomyCause.GoodsPlenty => "PhobosEconomy_CauseGoodsPlenty".Translate().Resolve(),
+        EconomyCause.Fallout => "PhobosEconomy_CauseFallout".Translate().Resolve(),
         _ => "PhobosEconomy_CauseNone".Translate().Resolve(),
     };
 }
@@ -851,6 +867,7 @@ public static class LivingEconomyStartup
         SeaTrade.WarnedHome += LivingEconomy.SeaWarnedHome;
         TownLosses.Lost += LivingEconomy.Lost;
         SkyBlackouts.Happened += LivingEconomy.Burst;
+        StrikeBlame.Answered += LivingEconomy.Struck;
         // The planting calendar (PC1, PC2): the colony's frosts measured by the same figures as the towns', and the forecast window's way to the almanac.
         FrostCalendars.FiguresFrom = static () => LivingEconomy.F;
         FrostCalendars.Almanac = new AlmanacLink(MainTabWindow_PhobosLedger.OpenAlmanac, AlmanacDefOf.PhobosRadio_AlmanacBook.uiIcon ?? ThingDefOf.Silver.uiIcon,

@@ -74,7 +74,7 @@ public static class NuclearStrikes
     {
         if (blast.neighbourTiles <= 0 || !target.Valid) return 0;
         List<Map> near = Find.Maps.Where(map => map != struck && map.Tile.Valid && map.Tile != target
-            && WorldPlaces.TilesApart(map.Tile, target) <= blast.neighbourTiles).ToList();
+            && WorldPlaces.TilesApart(map.Tile, target) <= blast.neighbourTiles + WorldPlaces.TouchingSlack).ToList();
         if (near.Count == 0) return 0;
         NuclearStrikeOptions options = Options();
         PhobosNuclearStrikeRulesDef rules = PhobosNuclearStrikeRulesDef.Rules;

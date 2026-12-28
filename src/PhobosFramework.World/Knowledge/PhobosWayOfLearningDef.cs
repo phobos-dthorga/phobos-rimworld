@@ -69,5 +69,8 @@ public static class KnowledgeDefOf
     /// <summary>A recon satellite pictured a boat where she lay at home (Framework 0.970.0).</summary>
     public static PhobosWayOfLearningDef PhobosFramework_WayPicturedAtHome = null!;
 
+    /// <summary>Another's radar or listener saw or heard a missile leave (Framework 0.973.0).</summary>
+    public static PhobosWayOfLearningDef PhobosFramework_WayLaunchSeen = null!;
+
     static KnowledgeDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(KnowledgeDefOf));
 }

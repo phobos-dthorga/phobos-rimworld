@@ -1125,7 +1125,7 @@
     {
       "id": "sub-wm-s3",
       "name": "After a strike",
-      "touches": ["src/PhobosFramework/Strikes/", "src/PhobosSubmarines/World/"],
+      "touches": ["src/PhobosFramework.World/Launch/", "src/PhobosFramework.World/WorldMap/WorldFallout.cs", "src/PhobosRadio/Services/Diplomacy/Trust.cs", "src/PhobosRadio/Services/LivingEconomy/LivingEconomy.cs"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -1137,6 +1137,20 @@
       "rows": [
         "SB57",
         "WM32-WM38"
+      ],
+      "built": [
+        {
+          "mod": "D'thorga Framework",
+          "version": "0.973.0"
+        },
+        {
+          "mod": "D'thorga Signals and Society",
+          "version": "0.587.0"
+        },
+        {
+          "mod": "D'thorga Submarines",
+          "version": "0.39.0"
+        }
       ]
     },
     {

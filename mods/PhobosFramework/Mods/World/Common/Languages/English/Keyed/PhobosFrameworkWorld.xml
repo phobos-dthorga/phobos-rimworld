@@ -5,6 +5,8 @@
   <PhobosRaidHome_Letter>They came from {TOWN}, about {DISTANCE} to the {DIRECTION}.</PhobosRaidHome_Letter>
   <PhobosRaidHome_LetterNear>They came from {TOWN}, close by.</PhobosRaidHome_LetterNear>
   <PhobosAttackReason_TownGone>a town of theirs that is gone</PhobosAttackReason_TownGone>
+  <PhobosAttackReason_Struck>{PLACE}, which your missile struck</PhobosAttackReason_Struck>
+  <PhobosAttackReason_StruckNuclear>{PLACE}, which your nuclear missile burned</PhobosAttackReason_StruckNuclear>
   <PhobosAttackReason_WrongParty>the traders your people fell on</PhobosAttackReason_WrongParty>
   <PhobosAttackReason_WrongShip>the ship your people boarded</PhobosAttackReason_WrongShip>
   <PhobosAttackReason_WrongShotDown>their people your guns shot from the sky</PhobosAttackReason_WrongShotDown>

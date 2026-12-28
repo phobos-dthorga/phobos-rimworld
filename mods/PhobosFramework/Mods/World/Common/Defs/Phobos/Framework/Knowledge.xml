@@ -87,4 +87,17 @@
     <tellsOf>true</tellsOf>
     <tellsWhere>true</tellsWhere>
   </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+
+  <!-- WM33 and WM38 (Framework 0.973.0): their radar saw a missile well enough to work back to where it was fired from, or their listener at sea heard the launch. A day
+       from the launch, the owner's figure; that the silo or the boat exists is kept for good, as by every way. In silence, until a strike's letter shows that they know. -->
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosFramework_WayLaunchSeen</defName>
+    <label>a launch seen</label>
+    <description>They saw or heard the missile leave, and worked out where it was fired from.</description>
+    <newer>Replace</newer>
+    <forgetWhenEnded>true</forgetWhenEnded>
+    <lastsHours>24</lastsHours>
+    <tellsOf>true</tellsOf>
+    <tellsWhere>true</tellsWhere>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
 </Defs>

@@ -26,6 +26,27 @@
     <lastsDays>60</lastsDays>
   </Phobos.Framework.Operations.PhobosAttackReasonDef>
 
+  <!-- WM36 (Framework 0.973.0; docs/development/strategic-submarine-world.md): a missile of the colony's struck a place of theirs, and they know or believe it was the
+       colony's. Kept a year; felt more than a robbery, as a town taken is. -->
+  <Phobos.Framework.Operations.PhobosAttackReasonDef>
+    <defName>PhobosFramework_ReasonStruck</defName>
+    <label>a missile strike</label>
+    <description>A missile of the colony's struck a place of theirs, and they know or believe that it was the colony's.</description>
+    <workerClass>Phobos.Framework.Operations.AttackReasonWorker_Struck</workerClass>
+    <strength>3</strength>
+    <lastsDays>60</lastsDays>
+  </Phobos.Framework.Operations.PhobosAttackReasonDef>
+
+  <!-- WM36: the same with a nuclear warhead. Kept five years, 300 days, and nothing is felt more. -->
+  <Phobos.Framework.Operations.PhobosAttackReasonDef>
+    <defName>PhobosFramework_ReasonStruckNuclear</defName>
+    <label>a nuclear strike</label>
+    <description>A nuclear missile of the colony's struck a place of theirs, and they know or believe that it was the colony's.</description>
+    <workerClass>Phobos.Framework.Operations.AttackReasonWorker_StruckNuclear</workerClass>
+    <strength>5</strength>
+    <lastsDays>300</lastsDays>
+  </Phobos.Framework.Operations.PhobosAttackReasonDef>
+
   <!-- FA14: a home, an outpost or a camp of the colony's on their land, while it stands there. -->
   <Phobos.Framework.Operations.PhobosAttackReasonDef>
     <defName>PhobosFramework_ReasonLand</defName>
