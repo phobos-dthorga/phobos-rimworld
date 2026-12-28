@@ -1,0 +1,19 @@
+{
+  "made_by": "assets/phobos-submarines/draw_stage_plans.py (Pillow shapes; no generator, no photograph, no other art)",
+  "canvas": [
+    3840,
+    1280
+  ],
+  "counted": {
+    "keel_blocks": 12,
+    "sections_a_hull": 9,
+    "sections_at_stage_1": 2,
+    "bulkhead_rings": 8
+  },
+  "measured_against": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Hull/Hull_north.png",
+  "files": {
+    "hull-stage-1-plan.png": "f718a375741f59f9bfd60fbaaa45cfd00240aa078c706970cee787af79ec0292",
+    "hull-stage-2-plan.png": "14eceb6d6458cb47c5e97305a5dd43524036bd3e9ed7652dc88a428b5e86dd2d",
+    "hull-stage-plans-check.png": "f190f24aae633e13a6de09e4173012355effb8a47087194125bd69011b55682f"
+  }
+}
