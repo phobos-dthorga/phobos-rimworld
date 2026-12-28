@@ -76,6 +76,7 @@ still waiting to be fixed when written up here.
 | A building's own picture never shows, with no error | Something else you print for it lies on a higher layer | Print one or the other |
 | Goods on the ground vanish where your code puts a building | `GenSpawn.Spawn` destroys what lies there unless told otherwise | Pass `WipeMode.VanishOrMoveAside` |
 | A Def that inherits from another ignores the figures in its own extension | The parent's extension is kept beside it, and is read first | `<modExtensions Inherit="False">` |
+| "Could not resolve symbol" for one kind of thing only, and an alert that stops working | One text, filled by several callers that each name different placeholders | Fill it in one place that names them all |
 
 ## Red errors when another mod is missing
 
@@ -1057,6 +1058,19 @@ building's own altitude, lies under them.
 
 **Ours:** the frames of our builds in stages could take a picture for each stage from the start, and would have hidden it. No stage had a picture yet, so nobody saw it. Fixed in Framework
 0.945.0.
+
+## One text, filled by several callers
+
+**What you see.** A red error, `Could not resolve symbol "MACHINE" for string ...`, and an alert or message that stops working for one kind of thing only: vehicles, say, and never buildings.
+
+**Why.** The text's key is chosen in XML, and more than one piece of code fills it in. Each names the placeholders it needed when it was written (`{VEHICLE}` in one, `{MACHINE}` in another). A
+text written with one caller in mind breaks in the other. A check that compares a key with its C# call can't see it, because the key is data.
+
+**The fix.** Fill the text in one place that names every placeholder such a text may ask for, and send every caller through it. Then hold the texts to that one list with a test.
+
+**Ours:** when vehicles and buildings came to share one hydraulics model (Framework 0.784.0), its texts said `{MACHINE}`. The vehicles' "need attention" alert named only `{VEHICLE}` and
+`{SYSTEM}`, so a vehicle low on hydraulic fluid broke the alert. Found on 28 Dec 2026, when the test list took a row back for it. Fixed in Framework 0.958.1: `MachineAttention.Words` fills
+every stage text, and `tests/test_stage_words_placeholders.py` holds the texts to its three names.
 
 ## Catching these before players do
 

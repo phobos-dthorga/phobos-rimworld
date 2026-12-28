@@ -818,7 +818,7 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
                 {
                     if (effect is Effect_Message { message: not "" } said)
                     {
-                        sentence = said.message.Translate(label.Named("VEHICLE"), label.Named("MACHINE")).Resolve();
+                        sentence = MachineAttention.Words(said.message, label, state.Spec.label).Resolve();
                         break;
                     }
                 }

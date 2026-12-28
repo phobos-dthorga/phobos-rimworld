@@ -5,6 +5,26 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.579.0] - 2026-12-28 - Draft
+
+Found by the audit the owner called on 28 Dec 2026, in their recording of that night (20261228-225318): the hourly search for open orbit bounces held the game for 233 ms in one tick. Spreading it,
+its budget of half a millisecond a tick and doing a home's first search at once are the agent's choices, for the owner to revise (docs/development/performance-savings.md, round six). No setting is
+added, removed or given a new default.
+
+### Changed
+
+- **The hourly search for orbit bounces no longer stops the game for a moment.** A colony with a station that can bounce signals off things in orbit looked for every open bounce once a game hour,
+  all in one go, which on a world with many settlements was a short freeze. It now does a little each tick over a few seconds, and the hour before's bounces stand until it is done. The first
+  search after a game loads is still done at once.
+
+### For modders
+
+- RadioRulesDef has a new figure, bounceBudgetMsPerTick (0.5): the most an hour's bounce search takes in one tick, in milliseconds.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.578.0] - 2026-12-28 - Draft
 
 Needs D'thorga Framework 0.958.0. Slice fh-s6.2, slice fh-s7 and slice fh-s8 of docs/development/framework-homes.md, on the owner's direction of 28 Dec 2026 and their card fh-launch-home ("Split it"):

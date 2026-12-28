@@ -917,6 +917,8 @@ public class GameComponent_RadioAdvice : GameComponent
         // Radio 0.137.0: one more faction's reach worked out afresh, so none is worked out with all the others on the hour.
         int reachStep = RadioRulesDef.Current.factionReachStepTicks;
         if (reachStep > 0 && Find.TickManager.TicksGame % reachStep == ReachOffset % reachStep) FactionDoctors.Refresh();
+        // Radio 0.579.0: a little of an hour's search for open bounces, where one is under way; otherwise one comparison.
+        RadioEme.Step();
         // Radio 0.29.0: friendships that have ended are mourned, looked over once a game hour.
         if (Find.TickManager.TicksGame % GenDate.TicksPerHour == 0)
         {

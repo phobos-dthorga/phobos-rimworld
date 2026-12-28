@@ -467,6 +467,52 @@ Two recordings of the same save (PG7, one map), read with `perf.py report`, `sav
 - Our own largest pieces in it: `LinkBudgetService.EvaluateWorld` 0.35 ms a tick, `RadioNet.MapComponentTick` 0.22, `CompLookupLock.NothingBuiltOn` 0.11.
 - The two-map path (one tick in 7) has no recording yet: the Osprey's cabin recording (CB0) will be its first.
 
+## Round six: the recording of 28 Dec 2026
+
+The owner called an audit of the last few days' changes on 28 Dec 2026, added "If you see any way to make performance optimizations while you're at it, then
+absolutely take that advantage", and made a recording for it.
+
+- **The recording**: `20261228-225318` ("Performance rec. after Framework code decoupling"), 60 seconds, save PG12, one map, 290 pawns, 415 mods,
+  30 ticks a second at the fastest speed, 22.72 ms a tick, 12 frames a second.
+- **Ours in all** (`perf.py savings`): 7.5% of ticking, 1.70 ms a tick, and 3.6% of the main thread outside ticking, in 259 pieces of work. About
+  0.16 ms of that is the recording's own (`GameMeterMaps.Add` and `Start`, `PhobosTiming.Measure`).
+- **Moving code out of the Framework's core changed no cost** [A]: the split of 28 Dec 2026 moved files between assemblies and left what they do alone,
+  and ours came to 1.70 ms a tick in this recording and in the one made before the split, at 02:55 the same day (`20261228-025510`).
+
+### Our own hitches
+
+A steady cost of a millisecond matters less than one tick that takes a quarter of a second. The report's "longest unbroken stretches" names two of ours:
+
+| What | How long | How often | Why | What became of it |
+| --- | --- | --- | --- | --- |
+| The hourly search for open orbit bounces (`RadioEme.Work`) | **233 ms in one tick** | Once a game hour for each home with a station that can bounce, asked by a powered sky mount's regular look | Every object in orbit, against every settlement of a faction that talks (twice where the town turns a beam up), against each of our ends: one whole link sum for each. It grows with the world's settlements | **Built, Signals and Society 0.579.0**, below |
+| One faction's reach worked out afresh (`FactionDoctors.WorkOut`) | 74 ms at the longest, 243 ms over the minute in nine runs | One faction every 200 ticks (`factionReachStepTicks`), since Radio 0.137.0 | An HF link sum for each of the faction's settlements with each of our ends, and the repeater chain to the nearest | **Left alone here**: it is spread by faction already, and spreading it within a faction is a design of its own. Proposed as a session |
+
+**How the bounce search is spread** (Signals and Society 0.579.0; the agent's choices, for the owner to revise):
+
+- A home's **first** search is still done at once, so nothing reads "none open" wrongly after a load. That is one hitch a session, at its start.
+- Every later hour's search gathers our ends, the far ends and what is in orbit as it begins, then works through them **at most 0.5 ms a tick**
+  (`RadioRulesDef.bounceBudgetMsPerTick`, an agent default: the radio net's own most a tick), one home at a time, from the radio's game component.
+- **The hour before's answer stands until the new one is done.** At 233 ms of work that is about 470 ticks, a fifth of the hour the answer is kept for.
+- With no search under way, which is nearly always, a tick costs one comparison.
+- **What it costs in truth** [A]: a bounce that opened or closed on the hour shows up to about eight seconds late at normal speed. The total work is
+  the same; no single tick carries it.
+- **Not measured yet**: the next recording across an hour's turn shows it, as `RadioEme.Step` in `perf.py savings` and as a missing 233 ms row in the
+  report's longest stretches.
+
+### The rest of the link sums
+
+`LinkBudgetService.EvaluateWorld` is our largest method, 0.220 ms a tick (639 ms of the minute). `perf.py callers` says who asks:
+
+| Who asks | ms in the minute | |
+| --- | --- | --- |
+| The bounce search | 229 | Spread, above |
+| Factions' reach by HF and repeaters | 243 | Left alone, above |
+| Urgent calls' look for who is in touch (`RadioUrgent.Look`, through convoys' gateways home) | 66 | Kept by `TickCache` already; left alone |
+| Everything else | about 100 | Data ways, satellites, traders' calls |
+
+The sum itself (one pass over the bands two ends share) was not made cheaper: every contact goes through it, and a change there is a change to physics.
+
 ## Measuring it
 
 Same save (PG11), same view, zoom and speed, 60 seconds each, in D'thorga Companion:

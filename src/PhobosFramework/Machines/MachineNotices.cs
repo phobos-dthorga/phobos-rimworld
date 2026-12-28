@@ -35,6 +35,15 @@ public static class MachineAttention
     /// <summary>A warning stage (worth a look, not one that stops or harms the machine) is said by the alert, not by a message when it starts.</summary>
     public static bool AlertSays(StageSpec stage) => stage.notable && !stage.Severe;
 
+    /// <summary>
+    /// A stage's words filled in, wherever they are said: a message, a letter or a standing alert. This one place names the three things a stage
+    /// text may ask for: {VEHICLE} and {MACHINE}, both the machine's short label, and {SYSTEM}, the system's own label. A text shared by vehicles
+    /// and buildings then reads the same from each (Framework 0.958.1: the shared hydraulics body says {MACHINE}, the vehicles' alert named only
+    /// {VEHICLE} and {SYSTEM}, and the buildings' alert only the first two, so a vehicle low on hydraulic fluid broke "Vehicles need attention").
+    /// </summary>
+    public static TaggedString Words(string key, string machineLabel, string systemLabel) =>
+        key.Translate(machineLabel.Named("VEHICLE"), machineLabel.Named("MACHINE"), systemLabel.Named("SYSTEM"));
+
     /// <summary>The quantity stage of this system that holds this effect, or null (a vehicle's part condition's effect, which keeps its message).</summary>
     public static StageSpec? StageOf(MachineSystemState state, MachineEffect effect)
     {
@@ -74,8 +83,7 @@ public class Effect_Message : MachineEffect
         }
         if (!notices.MayNotify(context.StageKey, notices.MessageCooldownHours)) return;
         string key = notices.Words(message, hotAirMessage);
-        string label = thing.LabelShort;
-        string text = key.Translate(label.Named("VEHICLE"), label.Named("MACHINE"), context.Machine.Spec.label.Named("SYSTEM"));
+        string text = MachineAttention.Words(key, thing.LabelShort, context.Machine.Spec.label);
         if (notice != null) PhobosNotices.Send(notice, text, thing);
         else Messages.Message(text, thing, type ?? MessageTypeDefOf.NegativeEvent);
     }
@@ -97,10 +105,9 @@ public class Effect_Letter : MachineEffect
         Thing thing = context.Host.Thing;
         if (thing.Faction != Faction.OfPlayer || context.Host is not IMachineNotices notices) return;
         if (!notices.MayNotify(context.StageKey + ":letter", notices.LetterCooldownHours)) return;
-        string name = thing.LabelShort;
-        NamedArgument vehicle = name.Named("VEHICLE"), machine = name.Named("MACHINE"), system = context.Machine.Spec.label.Named("SYSTEM");
-        string body = notices.Words(text, hotAirText);
-        if (notice != null) PhobosNotices.Send(notice, label.Translate(vehicle, machine, system), thing, words: body.Translate(vehicle, machine, system), grade: MailGrade.Priority);
-        else Find.LetterStack.ReceiveLetter(label.Translate(vehicle, machine, system), body.Translate(vehicle, machine, system), letter ?? LetterDefOf.NegativeEvent, thing);
+        string name = thing.LabelShort, system = context.Machine.Spec.label;
+        TaggedString title = MachineAttention.Words(label, name, system), body = MachineAttention.Words(notices.Words(text, hotAirText), name, system);
+        if (notice != null) PhobosNotices.Send(notice, title, thing, words: body, grade: MailGrade.Priority);
+        else Find.LetterStack.ReceiveLetter(title, body, letter ?? LetterDefOf.NegativeEvent, thing);
     }
 }

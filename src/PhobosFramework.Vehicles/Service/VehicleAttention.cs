@@ -19,7 +19,7 @@ public static class VehicleAttention
     /// <summary>What needs seeing to on this vehicle now, a sentence each: its warning stages' messages, then its loads kept off.</summary>
     public static void Troubles(CompPhobosVehicleSystems comp, List<string> into)
     {
-        NamedArgument vehicle = comp.Vehicle.LabelShort.Named("VEHICLE");
+        string vehicle = comp.Vehicle.LabelShort;
         foreach (SystemState state in comp.States)
         {
             if (!comp.IsEnabled(state)) continue;
@@ -30,7 +30,7 @@ public static class VehicleAttention
                 foreach (MachineEffect effect in stage.effects)
                 {
                     if (effect is not Effect_Message { message: not "" } said) continue;
-                    string sentence = HotAir.Pick(comp, said.message, said.hotAirMessage).Translate(vehicle, state.Def.label.Named("SYSTEM")).Resolve();
+                    string sentence = MachineAttention.Words(HotAir.Pick(comp, said.message, said.hotAirMessage), vehicle, state.Def.label).Resolve();
                     if (!into.Contains(sentence)) into.Add(sentence);
                 }
             }

@@ -4,6 +4,26 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.958.1] - 2026-12-28 - Draft
+
+Found by the audit the owner called on 28 Dec 2026 ("a bug and issue hunt for the past few days of changes"), from test row 2214, which the test list had taken back for this fault. The fix, its one
+helper (MachineAttention.Words) and the test that holds every stage text to it (tests/test_stage_words_placeholders.py) are the agent's choices, for the owner to revise. No setting is added, removed
+or given a new default.
+
+### Fixed
+
+- **A vehicle low on hydraulic fluid no longer breaks the Vehicles need attention alert.** The same went for a vehicle with a weeping hydraulic hose. Both warnings now name the vehicle, as every
+  other warning in that alert does.
+
+### For modders
+
+- A stage's message or letter (Effect_Message, Effect_Letter) may ask for {VEHICLE}, {MACHINE} and {SYSTEM} wherever it is said: as a message, as a letter, or by either standing alert. Before, each
+  alert filled two of the three.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.958.0] - 2026-12-28 - Draft
 
 The owner's direction of 28 Dec 2026 ("The Framework mod has become the dumping ground for all new code in general and we need to change that"), their three cards answered the same day

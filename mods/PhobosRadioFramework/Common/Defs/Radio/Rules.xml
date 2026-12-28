@@ -182,6 +182,9 @@
     <netBudgetMsPerSecond>5</netBudgetMsPerSecond>
     <netWalkerSlackShare>0.2</netWalkerSlackShare>
     <netEdgeDb>1</netEdgeDb>
+    <!-- The hourly search for open orbit bounces, spread (Radio 0.579.0; an agent default, the net's own most a tick): at most this many
+         milliseconds of it in one tick. A home's first search is done at once. -->
+    <bounceBudgetMsPerTick>0.5</bounceBudgetMsPerTick>
     <!-- Advice by radio (Radio 0.23.0). The shares of the skill gap closed are the owner's card of 26 Nov 2026 ("Half": a half on a workable
          or clean link, a quarter on a marginal one); the work speed while talked through and the intervals are agent defaults, authored. -->
     <adviceShareSolid>0.5</adviceShareSolid>

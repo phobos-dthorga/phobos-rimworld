@@ -888,6 +888,14 @@ public class RadioRulesDef : Def
     /// </summary>
     public float netBudgetMsPerSecond = 5f;
 
+    /// <summary>
+    /// The longest an hour's search for open orbit bounces goes on in one tick, in milliseconds (Radio 0.579.0; an agent default, for the owner to
+    /// revise: the net's own most a tick). A home's first search is done at once whatever this says. On the owner's world of 28 Dec 2026 a whole
+    /// search took 233 ms, so at this figure it is spread over about 470 ticks, a fifth of the game hour its answer stands for
+    /// (<see cref="Services.RadioEme"/>).
+    /// </summary>
+    public float bounceBudgetMsPerTick = 0.5f;
+
     /// <summary>How far a moving radio may go before its link is worked out again, as a share of the link's length (fault-read 16 Dec 2026, F1;
     /// authored): a fifth, which changes the path loss by under 2 dB (<see cref="Physics.KeptLinkRule"/>).</summary>
     public float netWalkerSlackShare = 0.2f;

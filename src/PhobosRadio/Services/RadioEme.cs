@@ -26,15 +26,26 @@ public sealed record EmeLink(EmeReflector Reflector, RelayNode Near, RelayNode F
 /// ends see above the rules' least elevation: Odyssey's objects in orbit (still over the planet, as the game keeps them) and our satellites
 /// (moving, in passes). The far end is a settlement of a faction that talks, anywhere, or another colony of ours. Every sum is the bistatic
 /// one (<see cref="EmeRule"/>), through the one link budget.
-/// <para>Cost (the record's, stated before building): once a game hour a home map, worked out when first asked: the objects in orbit (a few
+/// <para>Cost (the record's, stated before building): once a game hour a home map, started when first asked: the objects in orbit (a few
 /// dozen) against our horizon; for each one we see, the settlements and colonies that see it, and one sum for each with each of our ends.
-/// Nothing per tick; the hour's answer is kept for the inspect pane, the call menu and the radar's data link.</para>
+/// The hour's answer is kept for the inspect pane, the call menu and the radar's data link.</para>
+/// <para>Radio 0.579.0: on a world with many settlements those sums were a hitch, 233 ms in one tick in the owner's recording of 28 Dec 2026.
+/// A home's first search is still done at once, so nothing reads "none open" wrongly after a load. Every later hour's is spread: at most
+/// <see cref="RadioRulesDef.bounceBudgetMsPerTick"/> a tick, one home at a time (<see cref="Step"/>), from what stood in orbit and on the
+/// ground as it began, and the hour before's answer stands until it is done. Between searches a tick costs one comparison.</para>
 /// </summary>
 public static class RadioEme
 {
     private static readonly Dictionary<Map, (int Hour, List<EmeLink> Links)> kept = new();
 
-    public static void Clear() => kept.Clear();
+    /// <summary>The homes whose hour is being searched, the first of them a little each tick; not saved, as a load starts every home afresh.</summary>
+    private static readonly List<Search> searching = new();
+
+    public static void Clear()
+    {
+        kept.Clear();
+        searching.Clear();
+    }
 
     /// <summary>What is in orbit to bounce off now: our satellites, and the orbit layer's objects the colony knows of (orbital surveillance's
     /// settings may hide some until a radar finds them).</summary>
@@ -70,68 +81,143 @@ public static class RadioEme
     public static List<RelayNode> NearEnds(Map map, RadioRulesDef rules) =>
         FactionDoctors.StationEnds(map).Where(node => RadioDigital.Can(node.End) && node.End.Bands.Any(band => SpacePath.Crosses(band, rules))).ToList();
 
-    /// <summary>The bounces open from a home map now, the best a far end from home and from a valley telescope, worked out once a game hour.</summary>
+    /// <summary>
+    /// The bounces open from a home map, the best a far end from home and from a valley telescope, searched for once a game hour. The first ask
+    /// for a home answers at once; in a later hour it starts that hour's search (<see cref="Step"/>) and gives the hour before's until it is done.
+    /// </summary>
     public static List<EmeLink> Open(Map map)
     {
         int hour = Find.TickManager.TicksGame / GenDate.TicksPerHour;
-        if (kept.TryGetValue(map, out var held) && held.Hour == hour) return held.Links;
+        if (kept.TryGetValue(map, out var held))
+        {
+            if (held.Hour != hour && !searching.Exists(search => search.Map == map)) searching.Add(new Search(map, hour, RadioRulesDef.Current));
+            return held.Links;
+        }
         if (kept.Count > Find.Maps.Count + 2) kept.RemoveAll(pair => !Find.Maps.Contains(pair.Key));
-        var links = Work(map, RadioRulesDef.Current);
+        var whole = new Search(map, hour, RadioRulesDef.Current);
+        whole.Run(double.PositiveInfinity);
+        var links = whole.Links();
         kept[map] = (hour, links);
         return links;
     }
 
-    private static List<EmeLink> Work(Map map, RadioRulesDef rules)
+    /// <summary>
+    /// A little of the first waiting home's search, every tick, from the radio's game component (Radio 0.579.0). With none waiting, which is
+    /// nearly always, it is one comparison. One home a tick, so several homes' searches never add up in a tick.
+    /// </summary>
+    public static void Step()
     {
-        var best = new Dictionary<(object Far, bool FromHome), EmeLink>();
-        if (!WorldPlaces.PlayersPlace(map) || RadioDigital.Mode is not { } digital) return new List<EmeLink>();
-        List<RelayNode> nears = NearEnds(map, rules);
-        // Radio 0.193.0 (HT12): a valley's dish, worked from home over its link, from where it stands itself.
-        nears.AddRange(Outpost_PhobosValley.BounceEnds(map));
-        if (nears.Count == 0) return new List<EmeLink>();
-        PlanetTile home = map.Tile;
-        var fars = new List<(RelayNode End, Settlement? Settlement, Map? Colony)>();
-        foreach (Settlement settlement in Find.WorldObjects.Settlements)
+        if (searching.Count == 0) return;
+        Search search = searching[0];
+        // A home that was left while its search ran has no use for the answer.
+        if (!Find.Maps.Contains(search.Map))
         {
-            if (settlement.Faction is not { } faction || !FactionDoctors.Talks(faction) || FactionDoctors.EndOf(settlement) is not { } end) continue;
-            // Radio 0.155.0 (SG5): its ground antenna, which has HF, and the beam its operator turns up at what it bounces off.
-            fars.Add((end, settlement, null));
-            if (SettlementRadios.EndTowardSky(settlement) is { } up) fars.Add((up, settlement, null));
+            searching.RemoveAt(0);
+            kept.Remove(search.Map);
+            return;
         }
-        foreach (Map other in Find.Maps)
+        if (!search.Run(RadioRulesDef.Current.bounceBudgetMsPerTick)) return;
+        searching.RemoveAt(0);
+        kept[search.Map] = (search.Hour, search.Links());
+    }
+
+    /// <summary>
+    /// One home's search for one hour, which can stop and go on (Radio 0.579.0). Our ends, the far ends and what is in orbit are gathered as it
+    /// begins, so a search spread over many ticks weighs one moment's sky, and nothing built, destroyed or moved on meanwhile is read half-way.
+    /// </summary>
+    private sealed class Search
+    {
+        public readonly Map Map;
+        public readonly int Hour;
+        private readonly RadioRulesDef rules;
+        private readonly ModeDef? digital;
+        private readonly List<RelayNode> nears = new();
+        private readonly List<(RelayNode End, Settlement? Settlement, Map? Colony)> fars = new();
+        private readonly List<EmeReflector> reflectors = new();
+        private readonly Dictionary<(object Far, bool FromHome), EmeLink> best = new();
+        private readonly PlanetTile home;
+        private readonly bool allFromHome;
+        // Where the search stands: the reflector being weighed, and the next far end to weigh against it.
+        private int reflector, far;
+
+        public Search(Map map, int hour, RadioRulesDef rules)
         {
-            if (other == map || !WorldPlaces.PlayersPlace(other)) continue;
-            foreach (RelayNode end in NearEnds(other, rules)) fars.Add((end, null, other));
-        }
-        foreach (EmeReflector reflector in Reflectors(rules))
-        {
-            bool homeSees = Sees(home, reflector, rules, out double homeRange, out double homeHigh);
-            if (!homeSees && nears.All(near => near.Tile == home)) continue;
-            foreach (var far in fars)
+            Map = map;
+            Hour = hour;
+            this.rules = rules;
+            home = map.Tile;
+            digital = RadioDigital.Mode;
+            if (!WorldPlaces.PlayersPlace(map) || digital == null) return;
+            nears.AddRange(NearEnds(map, rules));
+            // Radio 0.193.0 (HT12): a valley's dish, worked from home over its link, from where it stands itself.
+            nears.AddRange(Outpost_PhobosValley.BounceEnds(map));
+            if (nears.Count == 0) return;
+            allFromHome = nears.All(near => near.Tile == home);
+            foreach (Settlement settlement in Find.WorldObjects.Settlements)
             {
-                if (!Sees(far.End.Tile, reflector, rules, out double farRange, out double farHigh)) continue;
-                object key = (object?)far.Settlement ?? far.Colony!;
-                foreach (RelayNode near in nears)
+                if (settlement.Faction is not { } faction || !FactionDoctors.Talks(faction) || FactionDoctors.EndOf(settlement) is not { } end) continue;
+                // Radio 0.155.0 (SG5): its ground antenna, which has HF, and the beam its operator turns up at what it bounces off.
+                fars.Add((end, settlement, null));
+                if (SettlementRadios.EndTowardSky(settlement) is { } up) fars.Add((up, settlement, null));
+            }
+            foreach (Map other in Find.Maps)
+            {
+                if (other == map || !WorldPlaces.PlayersPlace(other)) continue;
+                foreach (RelayNode end in NearEnds(other, rules)) fars.Add((end, null, other));
+            }
+            reflectors.AddRange(Reflectors(rules));
+        }
+
+        /// <summary>Goes on for about this long, in milliseconds, stopping only between two far ends; true once every reflector is weighed.</summary>
+        public bool Run(double budgetMs)
+        {
+            long began = System.Diagnostics.Stopwatch.GetTimestamp();
+            for (; reflector < reflectors.Count; reflector++, far = 0)
+            {
+                EmeReflector off = reflectors[reflector];
+                bool homeSees = Sees(home, off, rules, out double homeRange, out double homeHigh);
+                if (!homeSees && allFromHome) continue;
+                while (far < fars.Count)
                 {
-                    // The best from home and the best from a valley are kept side by side: the valley's is no use to an antenna at home.
-                    var ends = (key, near.Tile == home);
-                    (double nearRange, double nearHigh) = (homeRange, homeHigh);
-                    if (near.Tile == home ? !homeSees : !Sees(near.Tile, reflector, rules, out nearRange, out nearHigh)) continue;
-                    if (LinkBudgetService.EvaluateBounce(near, far.End, nearRange, farRange, reflector.SquareMetres, rules, digital, nearHigh, farHigh) is not { InTouch: true } link) continue;
-                    if (best.TryGetValue(ends, out var had) && had.Link.MarginDb >= link.MarginDb) continue;
-                    best[ends] = new EmeLink(reflector, near, far.End, link, far.Settlement, far.Colony);
+                    bool weighed = Weigh(off, fars[far++], homeSees, homeRange, homeHigh);
+                    // Only after sums were made: a far end that does not see the reflector costs too little to be worth a look at the clock.
+                    if (weighed && System.Diagnostics.Stopwatch.GetElapsedTime(began).TotalMilliseconds >= budgetMs) return false;
                 }
             }
+            return true;
         }
-        var links = best.Values.OrderByDescending(l => l.Link.MarginDb).ToList();
-        if (links.FirstOrDefault(link => link.Settlement != null && link.Far.End.LooksUp) is { } beam && Seen.Wants("radio.bounce-town-beam", null))
-            Seen.Note("radio.bounce-town-beam", null, beam.Far.Label, null, new[] { new KeyValuePair<string, double>("marginDb", beam.Link.MarginDb) });
-        if (links.FirstOrDefault(link => link.ByValley != null) is { } valley && Seen.Wants("radio.telescope-valley", null, "bounce"))
-            Seen.Note("radio.telescope-valley", null, valley.Far.Label, "bounce", new[] { new KeyValuePair<string, double>("marginDb", valley.Link.MarginDb) });
-        if (links.Count > 0 && Seen.Wants("radio.bounce-open", null))
-            Seen.Note("radio.bounce-open", null, links.Count + " open from " + map.Parent.LabelCap, links.Any(l => l.Colony != null) ? "colony" : "settlement",
-                new[] { new KeyValuePair<string, double>("marginDb", links[0].Link.MarginDb) });
-        return links;
+
+        /// <summary>One far end against one reflector, with each of our ends; false when the far end does not see it, so no sum was made.</summary>
+        private bool Weigh(EmeReflector off, (RelayNode End, Settlement? Settlement, Map? Colony) to, bool homeSees, double homeRange, double homeHigh)
+        {
+            if (!Sees(to.End.Tile, off, rules, out double farRange, out double farHigh)) return false;
+            object key = (object?)to.Settlement ?? to.Colony!;
+            foreach (RelayNode near in nears)
+            {
+                // The best from home and the best from a valley are kept side by side: the valley's is no use to an antenna at home.
+                var ends = (key, near.Tile == home);
+                (double nearRange, double nearHigh) = (homeRange, homeHigh);
+                if (near.Tile == home ? !homeSees : !Sees(near.Tile, off, rules, out nearRange, out nearHigh)) continue;
+                if (LinkBudgetService.EvaluateBounce(near, to.End, nearRange, farRange, off.SquareMetres, rules, digital!, nearHigh, farHigh) is not { InTouch: true } link) continue;
+                if (best.TryGetValue(ends, out var had) && had.Link.MarginDb >= link.MarginDb) continue;
+                best[ends] = new EmeLink(off, near, to.End, link, to.Settlement, to.Colony);
+            }
+            return true;
+        }
+
+        /// <summary>What the search found, the best first, noted as seen.</summary>
+        public List<EmeLink> Links()
+        {
+            var links = best.Values.OrderByDescending(l => l.Link.MarginDb).ToList();
+            if (links.FirstOrDefault(link => link.Settlement != null && link.Far.End.LooksUp) is { } beam && Seen.Wants("radio.bounce-town-beam", null))
+                Seen.Note("radio.bounce-town-beam", null, beam.Far.Label, null, new[] { new KeyValuePair<string, double>("marginDb", beam.Link.MarginDb) });
+            if (links.FirstOrDefault(link => link.ByValley != null) is { } valley && Seen.Wants("radio.telescope-valley", null, "bounce"))
+                Seen.Note("radio.telescope-valley", null, valley.Far.Label, "bounce", new[] { new KeyValuePair<string, double>("marginDb", valley.Link.MarginDb) });
+            if (links.Count > 0 && Seen.Wants("radio.bounce-open", null))
+                Seen.Note("radio.bounce-open", null, links.Count + " open from " + Map.Parent.LabelCap, links.Any(l => l.Colony != null) ? "colony" : "settlement",
+                    new[] { new KeyValuePair<string, double>("marginDb", links[0].Link.MarginDb) });
+            return links;
+        }
     }
 
     /// <summary>A faction's settlement reached by a bounce for a request (EM5), as a link for the call; null with none.</summary>
