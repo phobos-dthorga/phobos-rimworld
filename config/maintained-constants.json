@@ -46,7 +46,7 @@
     "PhobosFramework.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.957.0",
+      "value": "0.958.0",
       "description": "D'thorga Framework's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -63,6 +63,10 @@
         },
         {
           "path": "src/PhobosFramework.World/PhobosFramework.World.csproj",
+          "pattern": "<Version>(?P<value>[0-9.]+)</Version>"
+        },
+        {
+          "path": "src/PhobosFramework.Plants/PhobosFramework.Plants.csproj",
           "pattern": "<Version>(?P<value>[0-9.]+)</Version>"
         },
         {
@@ -194,7 +198,7 @@
     "PhobosRadioFramework.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.577.1",
+      "value": "0.578.0",
       "description": "D'thorga Radio Framework's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -306,7 +310,7 @@
     "PhobosFarming.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.23.2",
+      "value": "0.24.0",
       "description": "D'thorga Farming's version: About.xml, its project, its ModVersion constant and both READMEs and its Workshop page",
       "targets": [
         {
@@ -406,7 +410,7 @@
     "PhobosSubmarines.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.35.1",
+      "value": "0.36.0",
       "description": "D'thorga Submarines' version: About.xml, its project, its ModVersion constant, both READMEs and its Workshop page",
       "targets": [
         {

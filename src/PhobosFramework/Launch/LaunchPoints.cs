@@ -67,8 +67,9 @@ public interface IPhobosLaunchHull
     IEnumerable<IPhobosLaunchPoint> LaunchPoints { get; }
 }
 
-/// <summary>A launch point that keeps its own number, given once by <see cref="LaunchPoints"/> and saved by it.</summary>
-interface INumberedPad
+/// <summary>A launch point that keeps its own number, given once by <see cref="LaunchPoints"/> and saved by it. Public since Framework 0.958.0, when
+/// the strike silo's bay moved to the world part: a launcher in another code file takes a number the same way.</summary>
+public interface INumberedPad
 {
     /// <summary>The number held; 0 until one is given.</summary>
     int GivenNumber { get; set; }
@@ -79,8 +80,35 @@ interface INumberedPad
 /// nothing looks through a map for one; a hull's come from the hull. It also gives each its number.
 /// <para>Cost: a list add as a point spawns.</para>
 /// </summary>
+/// <summary>
+/// A launcher's propellant that the player can order unloaded (Framework 0.958.0; docs/development/framework-homes.md, slice fh-s7): the plants part's
+/// plant-held propellant is one. Launch control asks for it through <see cref="LaunchPoints.FuelOf"/>, so its screen names no class of the plants part.
+/// </summary>
+public interface IPhobosLaunchFuel
+{
+    /// <summary>Why its propellant cannot be ordered unloaded, or null. An order given can always be taken back.</summary>
+    string? UnloadRefusal { get; }
+    /// <summary>Whether the player has ordered its propellant unloaded.</summary>
+    bool Unloading { get; }
+    /// <summary>What the order does, for the button's tip.</summary>
+    string UnloadTip { get; }
+    /// <summary>Orders its propellant unloaded, or takes the order back.</summary>
+    void SwitchUnloading();
+}
+
 public static class LaunchPoints
 {
+    /// <summary>A launcher's propellant as launch control's button orders it unloaded, or null where it burns none that is kept in a store (Framework 0.958.0).</summary>
+    public static IPhobosLaunchFuel? FuelOf(Thing launcher)
+    {
+        if (launcher is not ThingWithComps with) return null;
+        foreach (ThingComp comp in with.AllComps)
+        {
+            if (comp is IPhobosLaunchFuel fuel) return fuel;
+        }
+        return null;
+    }
+
     static readonly Dictionary<Map, List<IPhobosLaunchPoint>> points = new();
     static readonly List<IPhobosLaunchPoint> none = new();
 
@@ -166,7 +194,7 @@ public static class LaunchPoints
     }
 
     /// <summary>Numbers every point of a map that has none yet, in the order they were built (LC1).</summary>
-    internal static void GiveNumbers(Map map)
+    public static void GiveNumbers(Map map)
     {
         List<IPhobosLaunchPoint> pads = On(map).Where(static one => one is INumberedPad).OrderBy(static one => one.Owner.thingIDNumber).ToList();
         int[] numbers = LaunchPadRule.Number(pads.Select(static one => ((INumberedPad)one).GivenNumber).ToList());

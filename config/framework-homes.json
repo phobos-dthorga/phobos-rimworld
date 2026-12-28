@@ -11,6 +11,12 @@
     "vehicle part": [
       "PhobosFramework.Vehicles"
     ],
+    "PhobosFramework.Plants.Rimefeller": [
+      "PhobosFramework.Plants.Rimefeller"
+    ],
+    "plants part": [
+      "PhobosFramework.Plants"
+    ],
     "PhobosRadioFramework": [
       "PhobosRadio"
     ],
@@ -26,6 +32,7 @@
   },
   "coreModParts": {
     "World": "world part",
+    "Plants": "plants part",
     "VehicleFramework": "vehicle part",
     "VehiclesHygiene": "vehicle part",
     "VehiclesRimefeller": "vehicle part",
@@ -37,6 +44,17 @@
     "VehiclesBiotech": "vehicle part",
     "DubsBadHygiene": "PhobosFramework.Hygiene",
     "PlantsRimefeller": "PhobosFramework.Plants.Rimefeller"
+  },
+  "parts": {
+    "world part": {
+      "path": "src/PhobosFramework.World"
+    },
+    "vehicle part": {
+      "path": "src/PhobosFramework.Vehicles"
+    },
+    "plants part": {
+      "path": "src/PhobosFramework.Plants"
+    }
   },
   "needs": {
     "vehicle part": [
@@ -65,6 +83,9 @@
     ],
     "PhobosWaterTap": [
       "PhobosFramework.Hygiene"
+    ],
+    "PhobosChemistry": [
+      "plants part"
     ]
   },
   "folders": {
@@ -166,7 +187,7 @@
     "Launch": {
       "home": "core",
       "kind": "shared",
-      "why": "launch points, missions and missile strikes: Signals and Society and the vehicle part, and the satellite kit (Space, promised to other authors) launches through it, so it stayed when the world part was made (Framework 0.957.0, slice fh-s6; the agent's choice, card fh-launch-home)"
+      "why": "launch points, the launch kit and missions: the satellite kit (Space, promised to other authors) launches through them, so they stay; the missile half (bays, strikes, defence, orders, two keys, standing orders, boats' launches and orbit loads) went to the world part on the owner's card fh-launch-home, 'Split it' (Framework 0.958.0, slice fh-s6.2)"
     },
     "Logging": {
       "home": "core",
@@ -220,8 +241,8 @@
     },
     "Plants": {
       "home": "core",
-      "kind": "kit",
-      "why": "process plants and their pipes: D'thorga Chemistry's Defs above all, with four smaller users; the owner chose a part of the Framework for it (28 Dec 2026, card fh-plants): slice fh-s7"
+      "kind": "shared",
+      "why": "what is left of process plants here: the two files other mods' code asks the plants part through (another mod's network by name, our own pipes, a plant's store, in PlantLinks.cs) and the data cable's half of laid pieces, which the computers kit uses; the plants themselves, their pipes and their rules are the plants part's (Framework 0.958.0, slice fh-s7)"
     },
     "Power": {
       "home": "core",
@@ -373,7 +394,6 @@
     "Debug/IdentityDebugActions.cs",
     "Debug/LogProbeDebugActions.cs",
     "Debug/MachineDebugActions.cs",
-    "Debug/MissileDebugActions.cs",
     "Debug/OwnErrors.cs",
     "Debug/PatchedDefsDump.cs",
     "Debug/PhobosTiming.cs",
@@ -560,26 +580,15 @@
     "Kit/WorldObject_PhobosKitMark.cs",
     "Launch/CompPhobosBackblast.cs",
     "Launch/CompPhobosHatch.cs",
-    "Launch/CompPhobosLaunchBay.cs",
     "Launch/IPhobosLaunchCarrier.cs",
-    "Launch/LaunchBoats.cs",
     "Launch/LaunchIcons.cs",
     "Launch/LaunchKit.cs",
     "Launch/LaunchPlay.cs",
     "Launch/LaunchPoints.cs",
-    "Launch/MissileDefence.cs",
-    "Launch/MissileOrders.cs",
-    "Launch/MissileStrikes.cs",
     "Launch/MissionPlanning.cs",
     "Launch/Missions.cs",
-    "Launch/OrbitLoads.cs",
-    "Launch/PhobosLaunchLoadExtension.cs",
     "Launch/PhobosLaunchLookDef.cs",
     "Launch/PhobosPropellantDef.cs",
-    "Launch/StandingOrders.cs",
-    "Launch/StrikeMissions.cs",
-    "Launch/TwoKeys.cs",
-    "Launch/WorldObject_PhobosMissile.cs",
     "LoadReport.cs",
     "Logging/ErrorNotes.cs",
     "Logging/GameLogKeeper.cs",
@@ -681,36 +690,8 @@
     "Places/PlaceRestDebug.cs",
     "Places/PlaceRestPatches.cs",
     "Places/WITab_PhobosPlace.cs",
-    "Plants/Alert_PhobosPlantTrouble.cs",
-    "Plants/Alert_PhobosTankLeaking.cs",
-    "Plants/CompPhobosHeatedStore.cs",
-    "Plants/CompPhobosLaunchPropellant.cs",
-    "Plants/CompPhobosPipedFuel.cs",
-    "Plants/CompPhobosPlant.cs",
-    "Plants/CompPhobosPlantBreaches.cs",
-    "Plants/Pipes/Building_PhobosGasPipe.cs",
-    "Plants/Pipes/Building_PhobosGasValve.cs",
-    "Plants/Pipes/HeatedPipes.cs",
     "Plants/Pipes/LaidPieces.cs",
-    "Plants/Pipes/MapComponent_PhobosGasPipes.cs",
-    "Plants/Pipes/PipePlacing.cs",
-    "Plants/Pipes/PipeUndersides.cs",
-    "Plants/PlantDefs.cs",
-    "Plants/PlantHands.cs",
-    "Plants/PlantHatches.cs",
-    "Plants/PlantJobs.cs",
     "Plants/PlantLinks.cs",
-    "Plants/PlantMachines.cs",
-    "Plants/PlantMapLooks.cs",
-    "Plants/PlantMending.cs",
-    "Plants/PlantNews.cs",
-    "Plants/PlantPictures.cs",
-    "Plants/PlantSounds.cs",
-    "Plants/PlantTending.cs",
-    "Plants/PlantWords.cs",
-    "Plants/ToxicRelease.cs",
-    "Plants/Window_PhobosPlant.cs",
-    "Plants/Window_PhobosPorthole.cs",
     "Power/CompPhobosRadioisotope.cs",
     "Power/CompPhobosStandby.cs",
     "Power/CompPhobosStandbyBattery.cs",
@@ -731,7 +712,6 @@
     "Rules/AskedCodeRule.cs",
     "Rules/AttackRunRule.cs",
     "Rules/BadAirRule.cs",
-    "Rules/BallisticRule.cs",
     "Rules/BandLayoutRule.cs",
     "Rules/BatteryChargeRule.cs",
     "Rules/BayPackRule.cs",
@@ -805,8 +785,6 @@
     "Rules/GroundWetnessRule.cs",
     "Rules/GuideRule.cs",
     "Rules/HallRule.cs",
-    "Rules/HeatedLineRule.cs",
-    "Rules/HeatedStoreRule.cs",
     "Rules/HeldAfterLoadRule.cs",
     "Rules/History.cs",
     "Rules/HopLayoutRule.cs",
@@ -819,13 +797,11 @@
     "Rules/KindMarkRule.cs",
     "Rules/LampRule.cs",
     "Rules/LastingRule.cs",
-    "Rules/LaunchPropellantRule.cs",
     "Rules/LaunchRule.cs",
     "Rules/LeftoverPlaceRule.cs",
     "Rules/LineCrewRule.cs",
     "Rules/LineWaterRule.cs",
     "Rules/ListViewRule.cs",
-    "Rules/LongLatBoxRule.cs",
     "Rules/LookedAtRule.cs",
     "Rules/LoopWatchRule.cs",
     "Rules/LoudnessRule.cs",
@@ -844,8 +820,6 @@
     "Rules/ManyHandsRule.cs",
     "Rules/MaskRule.cs",
     "Rules/MendRule.cs",
-    "Rules/MissileCruiseRule.cs",
-    "Rules/MissileDefenceRule.cs",
     "Rules/MissionRule.cs",
     "Rules/NearHelpRule.cs",
     "Rules/NewsRule.cs",
@@ -858,42 +832,19 @@
     "Rules/ParachuteRule.cs",
     "Rules/ParameterFitRule.cs",
     "Rules/PartLoadRule.cs",
-    "Rules/PipeDrawRule.cs",
-    "Rules/PipeLayerRule.cs",
     "Rules/PipeLineRule.cs",
-    "Rules/PipeNetRule.cs",
-    "Rules/PipeRunRule.cs",
-    "Rules/PipedFuelRule.cs",
     "Rules/PixelLetteringRule.cs",
     "Rules/PlaceRestRule.cs",
     "Rules/PlanLifeRule.cs",
-    "Rules/PlantCheck.cs",
-    "Rules/PlantFigures.cs",
-    "Rules/PlantLinkRule.cs",
-    "Rules/PlantLog.cs",
-    "Rules/PlantMapSpec.cs",
-    "Rules/PlantReading.cs",
-    "Rules/PlantRecord.cs",
-    "Rules/PlantRun.cs",
-    "Rules/PlantScene.cs",
-    "Rules/PlantSoundSpec.cs",
-    "Rules/PlantSpec.cs",
     "Rules/PlantSumsRule.cs",
-    "Rules/PlantUpkeep.cs",
-    "Rules/PlantViewSpec.cs",
-    "Rules/PortholeScene.cs",
     "Rules/PowerLedgerRule.cs",
     "Rules/PowerUnits.cs",
     "Rules/PracticeRule.cs",
     "Rules/PrevailingWindRule.cs",
-    "Rules/ProcessPlant.cs",
-    "Rules/ProcessVessel.cs",
     "Rules/QuaysideRule.cs",
     "Rules/RadiationBurstRule.cs",
     "Rules/RadiationShelterRule.cs",
     "Rules/RadioisotopeRule.cs",
-    "Rules/Reaction.cs",
-    "Rules/ReactionRule.cs",
     "Rules/RecallRule.cs",
     "Rules/ResearchRules.cs",
     "Rules/ResearchStudyRule.cs",
@@ -925,17 +876,14 @@
     "Rules/StageRule.cs",
     "Rules/StagedBuildRule.cs",
     "Rules/StandbyPowerRule.cs",
-    "Rules/StandingOrderRule.cs",
     "Rules/StartReserveRule.cs",
     "Rules/SteadyLookRule.cs",
     "Rules/SteadySourceRule.cs",
     "Rules/StepRule.cs",
     "Rules/StorageBatteryRule.cs",
-    "Rules/StoreBreachRule.cs",
     "Rules/StoryKindnessRule.cs",
     "Rules/StoryMercyRule.cs",
     "Rules/StoryRules.cs",
-    "Rules/Substance.cs",
     "Rules/SystemIntegrator.cs",
     "Rules/TankRule.cs",
     "Rules/TerritoryRule.cs",
@@ -946,7 +894,6 @@
     "Rules/TopUpRule.cs",
     "Rules/TownLossRule.cs",
     "Rules/TownShopRule.cs",
-    "Rules/ToxicReleaseRule.cs",
     "Rules/TraceRule.cs",
     "Rules/TrackFiguresRule.cs",
     "Rules/TreatmentRule.cs",
@@ -960,7 +907,6 @@
     "Rules/VersionLedgerRule.cs",
     "Rules/WaitRule.cs",
     "Rules/WalkInRule.cs",
-    "Rules/WarheadRule.cs",
     "Rules/WatchBillRule.cs",
     "Rules/WindRule.cs",
     "Rules/WorkGiverOrderRule.cs",

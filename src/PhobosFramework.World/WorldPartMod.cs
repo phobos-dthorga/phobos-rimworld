@@ -28,6 +28,8 @@ public class WorldPartMod : Mod
         NoticedWorks.Register();
         // A missile that leaves a town standing still costs it people: the town's losses are kept here.
         MissileStrikes.TownLost = static (town, people) => TownLosses.Struck(town, people);
+        // A mission from a boat waits for her to reach her patrol box: boats and their boxes are kept here, the missions in the core.
+        MissionWorker.WaitsForPlace = PatrolBoxes.Refusal;
         HarmonyPatchApplier.ApplyEach(new Harmony(HarmonyId), typeof(WorldPartMod).Assembly, FrameworkMod.LogPrefix);
     }
 

@@ -34,6 +34,7 @@ Generated from the project files by `python scripts/doc-tables.py --write`: chan
 | `PhobosFarming` | `mods/PhobosFarming/` | `PhobosFramework`, `PhobosFramework.Vehicles` | `Vehicles`, `SmashTools`, `CoreLib` | yes | `PhobosFarming.Rules.Tests` |
 | `PhobosFramework` | `mods/PhobosFramework/` | none | none | yes | `PhobosFramework.Rules.Tests`, `PhobosFramework.Vehicles.Rules.Tests`, `PhobosIndustry.Rules.Tests`, `PhobosRadio.Physics.Tests` |
 | `PhobosFramework.Hygiene` | `mods/PhobosFramework/Mods/DubsBadHygiene/` | `PhobosFramework` | `BadHygiene` | yes | `PhobosFramework.Rules.Tests` |
+| `PhobosFramework.Plants` | `mods/PhobosFramework/Mods/Plants/` | `PhobosFramework` | none | yes | `PhobosFramework.Rules.Tests` |
 | `PhobosFramework.Plants.Rimefeller` | `mods/PhobosFramework/Mods/PlantsRimefeller/` | `PhobosFramework` | `Rimefeller` | no | none |
 | `PhobosFramework.Vehicles` | `mods/PhobosFramework/Mods/VehicleFramework/` | `PhobosFramework`, `PhobosFramework.World` | `Vehicles`, `SmashTools`, `SmashTools.PathFinder`, `CoreLib` | yes | `PhobosFramework.Vehicles.Rules.Tests` |
 | `PhobosFramework.Vehicles.Dmse` | `mods/PhobosFramework/Mods/VehiclesDmse/` | `PhobosFramework`, `PhobosFramework.Vehicles` | `Fortified`, `Vehicles`, `SmashTools` | yes | none |
@@ -67,11 +68,11 @@ Generated from the project files by `python scripts/doc-tables.py --write`: chan
 | `PhobosRadio.DeadMansSwitch` | `mods/PhobosRadioFramework/Mods/DeadMansSwitch/` | `PhobosRadio`, `PhobosFramework` | `DMS`, `Fortified` | yes | none |
 | `PhobosRadio.Fortified` | `mods/PhobosRadioFramework/Mods/Fortified/` | `PhobosRadio`, `PhobosFramework` | `Fortified` | no | none |
 | `PhobosRadio.Irbm` | `mods/PhobosRadioFramework/Mods/IRBM/` | `PhobosRadio`, `PhobosFramework` | `IRBM` | yes | none |
-| `PhobosRadio.Vehicles` | `mods/PhobosRadioFramework/Mods/VehicleFramework/` | `PhobosRadio`, `PhobosFramework`, `PhobosFramework.Vehicles` | `Vehicles`, `SmashTools` | no | none |
-| `PhobosSubmarines` | `mods/PhobosSubmarines/` | `PhobosFramework`, `PhobosFramework.Vehicles` | `Vehicles`, `SmashTools`, `CoreLib` | no | none |
+| `PhobosRadio.Vehicles` | `mods/PhobosRadioFramework/Mods/VehicleFramework/` | `PhobosRadio`, `PhobosFramework`, `PhobosFramework.Vehicles` | `Vehicles`, `SmashTools`, `SmashTools.PathFinder` | no | `PhobosFramework.Vehicles.Rules.Tests` |
+| `PhobosSubmarines` | `mods/PhobosSubmarines/` | `PhobosFramework`, `PhobosFramework.Vehicles` | `Vehicles`, `SmashTools`, `CoreLib` | no | `PhobosFramework.Vehicles.Rules.Tests` |
 | `PhobosWaterTap` | `mods/PhobosWaterTap/` | `PhobosFramework.Hygiene` | `BadHygiene` | no | `PhobosWaterTap.Rules.Tests` |
 
-41 projects (31 using Harmony) and 9 test projects. Read from each project file as written: MSBuild is not run, so a value set only in `Directory.Build.props` or `Directory.Build.targets` is not shown. Harmony: its own C# files have `using HarmonyLib` or a `[HarmonyPatch]`. Test projects: those that reference the project or compile its files.
+42 projects (32 using Harmony) and 9 test projects. Read from each project file as written: MSBuild is not run, so a value set only in `Directory.Build.props` or `Directory.Build.targets` is not shown. Harmony: its own C# files have `using HarmonyLib` or a `[HarmonyPatch]`. Test projects: those that reference the project or compile its files.
 <!-- end generated -->
 
 What the table cannot read from the files, kept by hand:
@@ -134,8 +135,9 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFactory` | 14 | 0 | 0 | 0 |
 | `PhobosFactory.Hygiene` | 4 | 0 | 0 | 0 |
 | `PhobosFarming` | 8 | 0 | 0 | 0 |
-| `PhobosFramework` | 51 | 2 | 1 | 0 |
+| `PhobosFramework` | 50 | 2 | 1 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
+| `PhobosFramework.Plants` | 1 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles` | 149 | 23 | 1 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
@@ -214,7 +216,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework</code>: 51 patched methods, 2 by name</summary>
+<details><summary><code>PhobosFramework</code>: 50 patched methods, 2 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework/`) |
 | --- | --- | --- |
@@ -234,7 +236,6 @@ Every HarmonyPatch attribute was read.
 | `FactionGiftUtility.GiveGift` | prefix | `Identity/IdentityPatches.cs` |
 | `FireUtility.GetEffectiveVacuumForFire` | postfix | `Gases/BadAirPatches.cs` |
 | `GameComponent_PawnDuplicator.Duplicate` | postfix | `Identity/IdentityPatches.cs` |
-| `GenSpawn.SpawningWipes` | postfix | `Plants/Pipes/PipeUndersides.cs` |
 | `IncidentWorker_NeutralGroup.TryResolveParmsGeneral` | postfix | `Trade/Merchants.cs` |
 | `IncidentWorker_OrbitalTraderArrival.TryExecuteWorker` | prefix | `Trade/Merchants.cs` |
 | `IncidentWorker_TraderCaravanArrival.TryExecuteWorker` | postfix | `Trade/Merchants.cs` |
@@ -271,6 +272,14 @@ Every HarmonyPatch attribute was read.
 | `WeatherDecider.StartNextWeather` | postfix | `Forecasts/MapComponent_PhobosForecast.cs` |
 | by name in TargetMethod | prefix | `Health/RimatomicsStrikeBurst.cs` |
 | by name in TargetMethods | postfix | `Gases/BadAirPatches.cs` |
+
+</details>
+
+<details><summary><code>PhobosFramework.Plants</code>: 1 patched method</summary>
+
+| Patched method | Kinds | Where (in `src/PhobosFramework.Plants/`) |
+| --- | --- | --- |
+| `GenSpawn.SpawningWipes` | postfix | `Pipes/PipeUndersides.cs` |
 
 </details>
 

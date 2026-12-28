@@ -38,7 +38,7 @@ public static class MachineTiming
             foreach (CompPhobosMachine machine in MapRegistry<CompPhobosMachine>.On(map)) Add(counted, machine.TimingLabel);
             foreach (ISteadyLook look in MapRegistry<ISteadyLook>.On(map))
             {
-                if (look is CompPhobosPlant plant) Add(counted, plant.Run is { Resting: false } ? PlantWorking : PlantResting);
+                if (look.TimingLabel is { } label) Add(counted, label);
             }
             int standby = MapRegistry<CompPhobosStandby>.On(map).Count;
             if (standby > 0) Add(counted, StandbyPower, standby);

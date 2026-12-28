@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MISSIONS = ROOT / 'src' / 'PhobosFramework' / 'Launch' / 'Missions.cs'
-BAY = ROOT / 'src' / 'PhobosFramework' / 'Launch' / 'CompPhobosLaunchBay.cs'
+BAY = ROOT / 'src' / 'PhobosFramework.World' / 'Launch' / 'CompPhobosLaunchBay.cs'
 PLANS = ROOT / 'src' / 'PhobosFramework' / 'Space' / 'SpacePlans.cs'
 LOOK = re.compile(r'Scribe_\w+\.Look\(\s*ref\s+\w+\s*,\s*"(\w+)"')
 

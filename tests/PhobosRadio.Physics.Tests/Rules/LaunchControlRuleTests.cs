@@ -52,13 +52,4 @@ public class LaunchControlRuleTests
         LaunchControlRule.Repeat(new List<(int, int)> { (0, 10) }, 0, 0, 0, 100, into);
         Assert.Empty(into);
     }
-
-    [Fact]
-    public void AStoreFullWithinItsSlackIsFull()
-    {
-        Assert.Equal(1f, LaunchPropellantRule.Share(new[] { 9.96 }, new[] { 10.0 }));
-        Assert.Equal(0.5f, LaunchPropellantRule.Share(new[] { 5.0, 20.0 }, new[] { 10.0, 10.0 }));
-        Assert.Equal(1f, LaunchPropellantRule.Share(new double[0], new double[0]));
-        Assert.Equal(0f, LaunchPropellantRule.Share(new double[0], new[] { 4.0 }));
-    }
 }

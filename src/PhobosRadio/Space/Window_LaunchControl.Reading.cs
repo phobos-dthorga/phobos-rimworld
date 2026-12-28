@@ -111,7 +111,7 @@ public sealed partial class Window_LaunchControl
             {
                 what = "PhobosLaunchCtl_AnswerWhat".Translate(strike.Load.LabelCap.Named("KIND"), strike.FromName.Named("PLACE")).Resolve();
                 if (strike.Target.Valid) where = strike.TargetName;
-                if (strike.Aimed) when = WhenAnswer(strike.HoursAway, Mathf.Max(draft.HoldHours, PhobosMissionKindDefOf.PhobosMission_Strike.Worker.LeastHoldHours));
+                if (strike.Aimed) when = WhenAnswer(strike.HoursAway, Mathf.Max(draft.HoldHours, PhobosStrikeKindDefOf.PhobosMission_Strike.Worker.LeastHoldHours));
             }
         }
         else if (Other is { } other)

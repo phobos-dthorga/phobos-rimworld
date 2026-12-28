@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A boat's standing order for a silent home (Framework 0.755.0; docs/development/strategic-submarine-tubes.md, TB17). -->
+  <PhobosStanding_OrderNone>none</PhobosStanding_OrderNone>
+  <PhobosStanding_OrderRetaliate>retaliate</PhobosStanding_OrderRetaliate>
+  <PhobosStanding_OrderHoldFire>hold fire</PhobosStanding_OrderHoldFire>
+  <PhobosStanding_OrderJudgement>the captain's judgement</PhobosStanding_OrderJudgement>
+  <PhobosStanding_OrderAlly>put herself under an ally</PhobosStanding_OrderAlly>
+  <PhobosStanding_LeaningSteady>weighs it coolly, and puts her under an ally.</PhobosStanding_LeaningSteady>
+  <PhobosStanding_LeaningGentle>will not fire on a guess.</PhobosStanding_LeaningGentle>
+  <PhobosStanding_LeaningBloodthirsty>wants blood for the silence.</PhobosStanding_LeaningBloodthirsty>
+</LanguageData>

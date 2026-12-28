@@ -408,31 +408,91 @@
         },
         {
           "id": "fh-s6.2",
-          "name": "Launch split: the five files the satellite kit launches through stay in the core, and missiles, their strikes, the two keys and standing orders go to the world part, the calls between them turned round first (waits for card fh-launch-home)",
+          "name": "Launch split (the owner's card fh-launch-home, 'Split it'): the eleven files the satellite kit launches through stay in the core (the launch kit and play, launch points, missions and their planning, the hatch, the backblast, the look and propellant Defs, three icons), and missiles go to the world part: bays, strikes, defence, orders, the two keys, standing orders, boats' launches, orbit loads, six rules, two Def files and six pictures; the calls between them turned round first",
           "touches": [
             "src/PhobosFramework/Launch/",
-            "src/PhobosFramework.World/"
+            "src/PhobosFramework.World/Launch/",
+            "src/PhobosFramework.World/Rules/",
+            "src/PhobosFramework/FrameworkMod.cs",
+            "mods/PhobosFramework/Mods/World/",
+            "assets/records/PhobosFramework/Mods/World/",
+            "config/framework-homes.json"
+          ],
+          "built": [
+            {
+              "mod": "PhobosFramework",
+              "version": "0.958.0"
+            },
+            {
+              "mod": "PhobosRadioFramework",
+              "version": "0.578.0"
+            }
           ]
         }
       ]
     },
     {
       "id": "fh-s7",
-      "name": "Process plants become a part of the Framework with its own code file, loaded only while D'thorga Chemistry or another mod that uses plants is active (the owner, 28 Dec 2026)",
-      "state": "sketch",
+      "name": "Process plants become a part of the Framework with its own code file, loaded only while D'thorga Chemistry is active (the owner, 28 Dec 2026): the plants, their stores, hatches and hands, our gas, liquid and heated pipes, 29 rules, their jobs, texts and pictures; what other code asks of them goes through interfaces the core keeps",
+      "state": "firm",
       "touches": [
+        "src/PhobosFramework.Plants/",
         "src/PhobosFramework/Plants/",
+        "src/PhobosFramework/Rules/",
+        "mods/PhobosFramework/Mods/Plants/",
         "mods/PhobosFramework/LoadFolders.xml",
+        "assets/records/PhobosFramework/Mods/Plants/",
+        "docs/development/tie-in-register.md",
         "config/framework-homes.json"
+      ],
+      "go": {
+        "date": "2026-12-28",
+        "words": "You're welcome to continue with `fh-s7` and then `fh-s8` afterwards, too, before doing one final commit"
+      },
+      "built": [
+        {
+          "mod": "PhobosFramework",
+          "version": "0.958.0"
+        },
+        {
+          "mod": "PhobosRadioFramework",
+          "version": "0.578.0"
+        }
       ]
     },
     {
       "id": "fh-s8",
-      "name": "The vehicle part stays in the Framework and is sorted in its own round, after the core (the owner, 28 Dec 2026): what is every vehicle's stays, and what is our own vehicles', Farming's or the submarine's moves to that mod",
-      "state": "sketch",
+      "name": "The vehicle part stays in the Framework and is sorted in its own round, after the core (the owner, 28 Dec 2026): the home tool reads a part as it reads the core, and the sixteen files one mod alone used went to that mod (the launch tubes and factions' vessels to Submarines, three to Farming, five to Signals and Society's vehicle tie-in); ten that are D'thorga Vehicles' wait for card fh-vehicles-own-code, and the Defs for card fh-vehicle-defs-sort",
+      "state": "firm",
       "touches": [
         "src/PhobosFramework.Vehicles/",
-        "scripts/framework-homes.py"
+        "src/PhobosSubmarines/",
+        "src/PhobosFarming/",
+        "src/PhobosRadio.Vehicles/",
+        "scripts/framework-homes.py",
+        "config/framework-homes.json"
+      ],
+      "go": {
+        "date": "2026-12-28",
+        "words": "You're welcome to continue with `fh-s7` and then `fh-s8` afterwards, too, before doing one final commit"
+      },
+      "built": [
+        {
+          "mod": "PhobosFramework",
+          "version": "0.958.0"
+        },
+        {
+          "mod": "PhobosSubmarines",
+          "version": "0.36.0"
+        },
+        {
+          "mod": "PhobosFarming",
+          "version": "0.24.0"
+        },
+        {
+          "mod": "PhobosRadioFramework",
+          "version": "0.578.0"
+        }
       ]
     },
     {

@@ -4,6 +4,23 @@ Maintained from 20 November 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.24.0] - 2026-12-28 - Draft
+
+Needs D'thorga Framework 0.958.0. Slice fh-s8 of docs/development/framework-homes.md, on the owner's direction of 28 Dec 2026 that a mod's own code lives in that mod: three files of the Framework's
+vehicle systems that only this mod's machines use moved here. No setting is added, removed or given a new default.
+
+### Changed
+
+- **The bulk store, the articulated tow and field conditions are this mod's own code now.** Nothing changes in play.
+
+### For modders
+
+- CompPhobosBulkStore, FieldConditions and the articulated tow's classes ship in this mod's code file, under the same names and namespaces. Five texts moved with them.
+
+### Save compatibility
+
+- Safe to update mid-game. Update D'thorga Framework to 0.958.0 at the same time: this mod's older build beside the new Framework would not find the three files.
+
 ## [0.23.2] - 2026-12-28 - Draft
 
 Needs D'thorga Framework 0.957.0. This is slice fh-s5.4 of docs/development/framework-homes.md, on the owner's direction of 28 Dec 2026: two game-free rules only this mod uses moved here from the Framework's

@@ -900,7 +900,7 @@ public class CompPhobosSubmersible : VehicleComp
     int ownNoiseTick = -1;
 
     /// <summary>Whether it is under way now: on a map by its own motion, in a caravan by the caravan's.</summary>
-    internal bool UnderWay => Caravan is { } caravan ? caravan.pather.MovingNow : Moving;
+    public bool UnderWay => Caravan is { } caravan ? caravan.pather.MovingNow : Moving;
 
     /// <summary>Whether its masts are up (Framework 0.807.0, FX21): under, at a rung where masts can be raised, or moving between two such rungs. A hull
     /// with no ladder raises none under.</summary>
@@ -1028,7 +1028,7 @@ public class CompPhobosSubmersible : VehicleComp
 
     /// <summary>The share of her best speed her order asks for, held to a creep while she is rigged for quiet: what her motors are reckoned to draw (SH22),
     /// read by her reserve's host without going round through the cap that reads the reserve.</summary>
-    internal float AskedSpeedShare => !HasSpeedOrder ? 1f : riggedQuiet ? SlowestSpeedShare : DiveRule.SpeedShare(speedShare, Props.slowestSpeedShare);
+    public float AskedSpeedShare => !HasSpeedOrder ? 1f : riggedQuiet ? SlowestSpeedShare : DiveRule.SpeedShare(speedShare, Props.slowestSpeedShare);
 
     /// <summary>The slowest share its speed order may ask for.</summary>
     public float SlowestSpeedShare => DiveRule.SpeedShare(Props.slowestSpeedShare, Props.slowestSpeedShare);

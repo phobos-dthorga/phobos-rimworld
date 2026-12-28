@@ -4,6 +4,7 @@
       "src": [
         {"src": "../../src/PhobosFramework", "files": ["**/*.cs"], "exclude": ["obj/**", "bin/**"]},
         {"src": "../../src/PhobosFramework.World", "files": ["**/*.cs"], "exclude": ["obj/**", "bin/**"]},
+        {"src": "../../src/PhobosFramework.Plants", "files": ["**/*.cs"], "exclude": ["obj/**", "bin/**"]},
         {"src": "../../src/Shared", "files": ["*.cs"]},
         {"src": "../../external/phobos-log/src/Phobos.Log", "files": ["*.cs"]},
         {"src": "../../src/PhobosFramework.Vehicles", "files": ["**/*.cs"], "exclude": ["obj/**", "bin/**"]},
@@ -17,6 +18,7 @@
         {"src": "../../src/PhobosIndustry", "files": ["**/*.cs"], "exclude": ["obj/**", "bin/**"]},
         {"src": "../../src/PhobosRadio", "files": ["**/*.cs"], "exclude": ["obj/**", "bin/**"]},
         {"src": "../../src/PhobosRadio.Vehicles", "files": ["**/*.cs"], "exclude": ["obj/**", "bin/**"]},
+        {"src": "../../src/PhobosSubmarines", "files": ["**/*.cs"], "exclude": ["obj/**", "bin/**"]},
         {"src": "../../src/PhobosWaterTap", "files": ["**/*.cs"], "exclude": ["obj/**", "bin/**"]}
       ],
       "references": [],

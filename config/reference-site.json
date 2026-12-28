@@ -46,6 +46,7 @@
   "projects": [
     "src/PhobosFramework",
     "src/PhobosFramework.World",
+    "src/PhobosFramework.Plants",
     "src/PhobosFramework.Hygiene",
     "src/PhobosFramework.Vehicles",
     "src/PhobosFramework.Vehicles.Hygiene",
@@ -57,6 +58,7 @@
     "src/PhobosIndustry",
     "src/PhobosRadio",
     "src/PhobosRadio.Vehicles",
+    "src/PhobosSubmarines",
     "src/PhobosWaterTap"
   ],
   "projectsLeftOut": "Every mod with types a modder names in XML is here (owner, 28 Nov 2026: the Radio was missing). Left out: PhobosPatches.* (our patches of other authors' mods, with nothing to build on), the tie-in projects with no XML-facing types, and src/Shared (read by DocFX for the Framework, below).",

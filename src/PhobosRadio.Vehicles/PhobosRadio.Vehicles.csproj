@@ -9,7 +9,7 @@
     <AssemblyName>PhobosRadio.Vehicles</AssemblyName>
     <ModFolder>PhobosRadioFramework</ModFolder>
     <TieInFolder>Mods/VehicleFramework/</TieInFolder>
-    <Version>0.577.1</Version>
+    <Version>0.578.0</Version>
     <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
   </PropertyGroup>
   <ItemGroup>
@@ -26,6 +26,12 @@
     </Reference>
     <Reference Include="SmashTools">
       <HintPath>$(VehicleFrameworkAssemblies)\SmashTools.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- Radio 0.578.0 (slice fh-s8): a vehicle driven by radio keeps to cover, a cost grid added to Vehicle Framework's path finder, whose base
+         grid lives here. The code came from the Framework's vehicle part, which only this tie-in asked for it. -->
+    <Reference Include="SmashTools.PathFinder">
+      <HintPath>$(VehicleFrameworkAssemblies)\SmashTools.PathFinder.dll</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>

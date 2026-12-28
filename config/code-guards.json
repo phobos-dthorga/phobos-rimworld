@@ -754,14 +754,14 @@
     {
       "id": "underside-wipe-patch",
       "rule": "What a building takes up beneath it as it is built is decided in one place, through one patch on the game's wipe rule; a vehicle never takes up the player's pipe (the owner's card pu-one-rule, 18 Dec 2026).",
-      "use": "PipeUndersides.TakesUp, which asks UndersideRule.TakesUpPlayersPiece (src/PhobosFramework/Plants/Pipes/PipeUndersides.cs)",
+      "use": "PipeUndersides.TakesUp, which asks UndersideRule.TakesUpPlayersPiece (src/PhobosFramework.Plants/Pipes/PipeUndersides.cs)",
       "pattern": "HarmonyPatch\\s*\\(\\s*typeof\\s*\\(\\s*GenSpawn\\s*\\)\\s*,\\s*nameof\\s*\\(\\s*GenSpawn\\.SpawningWipes\\s*\\)",
       "files": [
         "src/**/*.cs"
       ],
       "except": [
         {
-          "path": "src/PhobosFramework/Plants/Pipes/PipeUndersides.cs",
+          "path": "src/PhobosFramework.Plants/Pipes/PipeUndersides.cs",
           "why": "the one patch itself"
         }
       ]
@@ -796,7 +796,7 @@
       "use": "UndersideRule.PieceBeneathJoins (UndersideRule (src/PhobosFramework/Rules/UndersideRule.cs); the record is docs/development/archive/pipe-undersides.md)",
       "pattern": "if\\s*\\(\\s*!\\s*\\w+\\.PortsOf\\(\\s*Kind\\s*\\)\\.Any\\(\\)\\s*\\)\\s*continue",
       "files": [
-        "src/PhobosFramework/Plants/Pipes/**/*.cs"
+        "src/PhobosFramework.Plants/Pipes/**/*.cs"
       ]
     },
     {

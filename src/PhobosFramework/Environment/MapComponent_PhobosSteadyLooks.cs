@@ -14,6 +14,8 @@ public interface ISteadyLook
 {
     /// <summary>The look. It must not spawn or remove things that are themselves looked at.</summary>
     void SteadyLook();
+    /// <summary>The line the timing report counts it under, or null for none (Framework 0.958.0): a works says whether it is working or at rest.</summary>
+    string? TimingLabel => null;
 }
 
 /// <summary>Gives every <see cref="ISteadyLook"/> on a map its turn, a few each tick, so a hospital of them costs no more at once than one.

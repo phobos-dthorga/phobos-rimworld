@@ -20,7 +20,11 @@ owner's docs rewrite, step 4. It says how the code works now; the design records
   `PhobosFramework.World` holds territory, towns, raids' homes and plans, dispatches, the sky, the sea and remote trade. It
   loads only while Vehicle Framework, Signals and Society or D'thorga Industry is active, before the vehicle part, which builds
   on it. **The core never names it**: the core declares an interface or a hook, and the part fills it at start-up. A small
-  mod's code cannot use it.
+  mod's code cannot use it. Missiles are there as well (0.958.0); rocket launches and missions stay in the core.
+- **Process plants are a third part** (Framework 0.958.0). `PhobosFramework.Plants` holds the works, their stores and hatches,
+  our gas, liquid and heated pipes and the chemistry rules. It loads only while D'thorga Chemistry is active. Code that loads
+  without it (a vehicle's tank, the world line pump, the hygiene tie-in) asks through the core's `PlantNetworks.Part`,
+  `IPlantStoreFeed` and `IPhobosLaunchFuel`, and gets nothing when the part is not there.
 - **Real work never runs every tick.** It runs on the rare tick (every 250 ticks), on a pass every 60 ticks, or on request,
   and catches up by the hours that passed. The whole vehicle model's budget is **0.05 ms a tick on average**
   ([vehicle health design, Performance](archive/vehicle-health-design.md#performance)).

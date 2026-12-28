@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using Phobos.Framework.Computing;
 using RimWorld;
 using UnityEngine;
@@ -12,19 +11,22 @@ namespace Phobos.Framework.Plants;
 /// direction of 28 Dec 2026: hidden "doesn't mean literally invisible from view. It's just hidden from view until you go to build").
 /// <para>A piece under the floor is drawn by nothing of its own (its Def's drawer is None), and the game gives a plan the drawer of what it plans, so the plan of a
 /// buried pipe or cable was never seen at all. Here each such plan is drawn as any other plan is. The finished piece stays out of sight until its network is shown.</para>
+/// <para>Since Framework 0.958.0 (docs/development/framework-homes.md, slice fh-s7) this file keeps the data cable's half, which the computers kit uses, and the
+/// pipes' half is the plants part's (LaidPipes). The namespace stays, since an Architect tab names these classes by it.</para>
 /// </summary>
 [StaticConstructorOnStartup]
 public static class LaidPieces
 {
-    static LaidPieces()
+    static LaidPieces() => ShowPlans(Building_PhobosDataCable.Is);
+
+    /// <summary>Gives the plan of each buried piece of one network a drawing. Call it at start-up, once the Defs are read, with what tells the network's pieces.</summary>
+    public static void ShowPlans(Func<ThingDef, bool> ours)
     {
         foreach (ThingDef def in DefDatabase<ThingDef>.AllDefsListForReading)
         {
-            if (def.drawerType == DrawerType.None && def.blueprintDef is { } plan && (IsPipe(def) || Building_PhobosDataCable.Is(def))) plan.drawerType = DrawerType.MapMeshOnly;
+            if (def.drawerType == DrawerType.None && def.blueprintDef is { } plan && ours(def)) plan.drawerType = DrawerType.MapMeshOnly;
         }
     }
-
-    public static bool IsPipe(ThingDef? def) => typeof(Building_PhobosGasPipe).IsAssignableFrom(def?.thingClass);
 }
 
 /// <summary>
@@ -61,19 +63,4 @@ public sealed class Designator_DeconstructDataCable : Designator_DeconstructLaid
 
     protected override bool Takes(ThingDef def) => Building_PhobosDataCable.Is(def);
     protected override void Show(Map map) => map.GetComponent<MapComponent_PhobosDataNet>().DrawWhilePlacing();
-}
-
-/// <summary>Takes up pipes of every gas and liquid, and their valves, laid or buried: where several goods' pipes share a cell, one at each pass.</summary>
-public sealed class Designator_DeconstructPipes : Designator_DeconstructLaid
-{
-    static readonly PipeKind[] Kinds = Enum.GetValues(typeof(PipeKind)).Cast<PipeKind>().ToArray();
-
-    public Designator_DeconstructPipes() : base("PhobosPipe_Deconstruct", "PhobosPipe_DeconstructDesc") { }
-
-    protected override bool Takes(ThingDef def) => LaidPieces.IsPipe(def);
-
-    protected override void Show(Map map)
-    {
-        foreach (PipeKind kind in Kinds) MapComponent_PhobosPipes.For(map, kind).DrawWhilePlacing();
-    }
 }

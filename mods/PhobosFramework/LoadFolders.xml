@@ -17,6 +17,10 @@
          file builds on its (the game loads a mod's code files in the order of these lines). -->
     <li IfModActive="SmashPhil.VehicleFramework,PhobosDthorga.RadioFramework,PhobosDthorga.Industry">Mods/World/Common</li>
     <li IfModActive="SmashPhil.VehicleFramework,PhobosDthorga.RadioFramework,PhobosDthorga.Industry">Mods/World/1.7</li>
+    <!-- 0.958.0: the plants part (process plants, their stores and hatches, and our own gas, liquid and heated pipes): loaded while a mod that
+         makes plants is active. Today that is D'thorga Chemistry alone; another mod that makes them has its package ID added here. -->
+    <li IfModActive="PhobosDthorga.Chemistry">Mods/Plants/Common</li>
+    <li IfModActive="PhobosDthorga.Chemistry">Mods/Plants/1.7</li>
     <li IfModActive="SmashPhil.VehicleFramework">Mods/VehicleFramework/Common</li>
     <li IfModActive="SmashPhil.VehicleFramework">Mods/VehicleFramework/1.7</li>
     <li IfModActiveAll="SmashPhil.VehicleFramework,Dubwise.DubsBadHygiene">Mods/VehiclesHygiene/Common</li>

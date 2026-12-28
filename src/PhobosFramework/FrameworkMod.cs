@@ -171,7 +171,7 @@ public class FrameworkSettings : ModSettings
     public float plantWearPace = 1f;
     /// <summary>
     /// How many times its rating a heated store's heater is (Framework 0.748.0; the owner's card tf-asphalt-heater of 17 Dec 2026, "A setting": 2 kW by default,
-    /// up to 10 kW). As built to start; the steps are <see cref="Rules.HeatedStoreRule.HeaterSteps"/>.
+    /// up to 10 kW). As built to start; the steps are the plants part's (HeatedStoreRule.HeaterSteps), asked through <see cref="Plants.IPhobosPlantsPart.HeaterSteps"/>.
     /// </summary>
     public float storeHeaterTimes = 1f;
     /// <summary>A machine with a heat system slows from its slowing point and shuts itself down at its stopping point (Framework 0.631.0;
@@ -421,7 +421,7 @@ public interface IPhobosWorldPart
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.957.0";
+    public const string ModVersion = "0.958.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -784,7 +784,7 @@ public class FrameworkMod : SettingsBookMod
 
         // Only where some mod brings such machines (D'thorga Chemistry, or a building on the machine model), or vehicles, whose wear it
         // covers too (Framework 0.627.0).
-        if (DefDatabase<Plants.PhobosPlantDef>.DefCount > 0 || OptionalMods.IsActive(OptionalMods.VehicleFramework) || Machines.MachineKinds.Any)
+        if (Plants.PlantNetworks.Part is { AnyPlant: true } || OptionalMods.IsActive(OptionalMods.VehicleFramework) || Machines.MachineKinds.Any)
         {
             list.Section("PhobosFramework_SectionPlants".Translate());
             list.Check("PhobosFramework_SettingPlantPartsWear".Translate(), ref s.plantPartsWear, Defaults.plantPartsWear, "PhobosFramework_SettingPlantPartsWearDesc".Translate());
@@ -798,11 +798,10 @@ public class FrameworkMod : SettingsBookMod
             }
             // Framework 0.748.0 (tf-asphalt-heater): only where some plant has a store kept hot by a heater of its own (D'thorga Chemistry's asphalt tank), or,
             // since 0.764.0 (card tf8-heater-setting), some pipe has a heating cable.
-            if (DefDatabase<Plants.PhobosPlantDef>.AllDefsListForReading.Any(def => def.plant.vessels.Exists(vessel => vessel.heating != null))
-                || DefDatabase<ThingDef>.AllDefsListForReading.Any(def => def.HasModExtension<Plants.PhobosHeatedPipeExtension>()))
-                list.Radio("PhobosFramework_SettingStoreHeater".Translate(), ref s.storeHeaterTimes, Defaults.storeHeaterTimes, Rules.HeatedStoreRule.HeaterSteps,
+            if (Plants.PlantNetworks.Part is { AnyHeating: true } heated)
+                list.Radio("PhobosFramework_SettingStoreHeater".Translate(), ref s.storeHeaterTimes, Defaults.storeHeaterTimes, heated.HeaterSteps,
                     times => times <= 1f ? "PhobosFramework_StoreHeaterAsBuilt".Translate() : "PhobosFramework_StoreHeaterTimes".Translate(times.ToString("0").Named("TIMES")),
-                    null, "PhobosFramework_SettingStoreHeaterDesc".Translate(Rules.HeatedStoreRule.HeaterSteps[^1].ToString("0").Named("MOST")));
+                    null, "PhobosFramework_SettingStoreHeaterDesc".Translate(heated.HeaterSteps[^1].ToString("0").Named("MOST")));
             // MH8: only where some machine of ours runs hot (a computer, Framework 0.631.0).
             if (Machines.MachineKinds.AnyHeat)
                 list.Check("PhobosFramework_SettingMachinesSlowWhenHot".Translate(), ref s.machinesSlowWhenHot, Defaults.machinesSlowWhenHot, "PhobosFramework_SettingMachinesSlowWhenHotDesc".Translate());
@@ -995,11 +994,16 @@ public class FrameworkMod : SettingsBookMod
             (Rules.LaunchSmoke[])System.Enum.GetValues(typeof(Rules.LaunchSmoke)), level => ("PhobosFramework_LaunchSmoke" + level).Translate(), null,
             "PhobosFramework_SettingLaunchSmokeDesc".Translate());
         list.Check("PhobosFramework_SettingBackblastHurts".Translate(), ref s.backblastHurts, Defaults.backblastHurts, "PhobosFramework_SettingBackblastHurtsDesc".Translate());
-        list.Check("PhobosFramework_SettingMissilesNeedTwoKeys".Translate(), ref s.missilesNeedTwoKeys, Defaults.missilesNeedTwoKeys,
-            "PhobosFramework_SettingMissilesNeedTwoKeysDesc".Translate());
-        list.Radio("PhobosFramework_SettingNuclearTown".Translate(), ref s.nuclearTown, Defaults.nuclearTown,
-            (Strikes.NuclearTownEnd[])System.Enum.GetValues(typeof(Strikes.NuclearTownEnd)), end => ("PhobosFramework_NuclearTown" + end).Translate(),
-            end => ("PhobosFramework_NuclearTown" + end + "Desc").Translate(), "PhobosFramework_SettingNuclearTownDesc".Translate());
+        // Framework 0.958.0 (docs/development/framework-homes.md, slice fh-s6.2): strikes and their launch keys are the world part's, so without it
+        // nothing reads these two, and they are not shown (as the owner chose for the world part's other settings, card fh-world-settings-hidden).
+        if (World != null)
+        {
+            list.Check("PhobosFramework_SettingMissilesNeedTwoKeys".Translate(), ref s.missilesNeedTwoKeys, Defaults.missilesNeedTwoKeys,
+                "PhobosFramework_SettingMissilesNeedTwoKeysDesc".Translate());
+            list.Radio("PhobosFramework_SettingNuclearTown".Translate(), ref s.nuclearTown, Defaults.nuclearTown,
+                (Strikes.NuclearTownEnd[])System.Enum.GetValues(typeof(Strikes.NuclearTownEnd)), end => ("PhobosFramework_NuclearTown" + end).Translate(),
+                end => ("PhobosFramework_NuclearTown" + end + "Desc").Translate(), "PhobosFramework_SettingNuclearTownDesc".Translate());
+        }
 
         list.Section("PhobosFramework_SectionWindows".Translate());
         list.Check("PhobosFramework_SettingMarkWhatIsNew".Translate(), ref s.markWhatIsNew, Defaults.markWhatIsNew, "PhobosFramework_SettingMarkWhatIsNewDesc".Translate());

@@ -314,7 +314,7 @@ Under `src/PhobosFarming/` unless named.
 | `src/PhobosFramework.Hygiene/BiosolidsInSoil.cs` | Dubs' spreading, reported to the soil |
 | `src/PhobosFramework.Vehicles/Field/CompPhobosFieldRun.cs` | The field run: rows, sweep, pouring trips, ends |
 | `src/PhobosFramework.Vehicles/Field/IVehicleFieldWorker.cs`, `Implements.cs` | The worker contract; held, driven and lowered |
-| `src/PhobosFramework.Vehicles/Field/FieldConditions.cs`, `FieldMachinePaths.cs` | Engine-load conditions; straight rows |
+| `src/PhobosFarming/FieldConditions.cs`, `FieldMachinePaths.cs` | Engine-load conditions; straight rows |
 | `src/PhobosFramework.Vehicles/Tanks/CompPhobosBulkHold.cs` | Bulk holds on vehicles |
 | `src/PhobosFramework.Vehicles/Rules/RowPlanRule.cs`, `HarvestRule.cs`, `FieldWorkRule.cs` | Rows and strips; harvest; draught and seed (game-free) |
 

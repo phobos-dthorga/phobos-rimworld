@@ -24,7 +24,7 @@ public enum PieceMeeting
 /// pieces (MapComponent_PhobosPipes), and other mods' networks get our hidden pieces (PipeUnderlay). Each rule here was paid for on the vehicles first, and the
 /// game's side of each asks this class rather than deciding for itself; a code guard (config/code-guards.json, "underside-") refuses a second copy.
 /// <list type="number">
-/// <item>Every edge cell joins whatever of the network is beside it (<see cref="PipeNetRule.Edges"/> finds them).</item>
+/// <item>Every edge cell joins whatever of the network is beside it (the plants part's PipeNetRule.Edges finds them).</item>
 /// <item>Nothing of the network is laid by a player inside a host's footprint while the host owns it there (<see cref="PlayerMayLayUnder"/>).</item>
 /// <item>One piece of a network a cell; a second is refused or replaces the first (<see cref="Meets"/>, <see cref="ValveCounts"/>).</item>
 /// <item>Pieces we lay are hidden and refund nothing (<see cref="RefundsWhenTakenApart"/>), and never go where a piece already is (<see cref="WeLay"/>).</item>

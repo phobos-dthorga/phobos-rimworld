@@ -15,7 +15,6 @@
   <PhobosBulk_EndStopped>Stopped by hand.</PhobosBulk_EndStopped>
   <PhobosBulk_EndLeftMap>It has left the map.</PhobosBulk_EndLeftMap>
   <PhobosBulk_WhatItPouredInto>what it was pouring into</PhobosBulk_WhatItPouredInto>
-  <PhobosBulk_DeconstructWarning>{HOLD} still holds {WHAT}. Taken down as it is, at most {HEAPS} heaps would be saved and the rest lost: pour it out first.</PhobosBulk_DeconstructWarning>
   <PhobosBulk_EndEmptied>It is empty.</PhobosBulk_EndEmptied>
   <PhobosBulk_EndGone>What it poured into is gone.</PhobosBulk_EndGone>
   <PhobosBulk_EndNoRoom>There is no more room for what it holds.</PhobosBulk_EndNoRoom>
@@ -30,8 +29,6 @@
   <PhobosBulk_LineEmpty>Empty, holds up to {CAPACITY} kg</PhobosBulk_LineEmpty>
   <PhobosBulk_Line>{MASS} of {CAPACITY} kg: {WHAT}</PhobosBulk_Line>
   <PhobosBulk_LinePouring>Pouring into {INTO}</PhobosBulk_LinePouring>
-  <PhobosBulk_LineAired>Air is blowing through it: it keeps longer.</PhobosBulk_LineAired>
-  <PhobosBulk_LineNotAired>No power for its fan: it keeps no longer than in the open.</PhobosBulk_LineNotAired>
   <!-- Framework 0.201.0: loading from the ground. -->
   <PhobosBulk_GizmoLoad>Load from the ground</PhobosBulk_GizmoLoad>
   <PhobosBulk_GizmoLoadDesc>{HOLD} takes in loose grain or seed lying within {CELLS} cells of it through its auger, as a farmer augers grain up from a heap. Haul the stacks next to it first, then choose what to take in.</PhobosBulk_GizmoLoadDesc>

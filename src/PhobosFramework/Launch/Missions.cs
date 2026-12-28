@@ -37,8 +37,6 @@ public class PhobosMissionKindDef : Def
 public static class PhobosMissionKindDefOf
 {
     public static PhobosMissionKindDef PhobosMission_Orbit = null!;
-    /// <summary>Striking a place (Framework 0.850.0, LC23).</summary>
-    public static PhobosMissionKindDef PhobosMission_Strike = null!;
     static PhobosMissionKindDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(PhobosMissionKindDefOf));
 }
 
@@ -90,6 +88,14 @@ public class PhobosMission : IExposable
     }
 
     public bool IsPinned(IPhobosLaunchPoint point) => point.Owner == pinned && point.Slot == pinnedSlot;
+
+    /// <summary>Whether this mission leaves as one salvo with an earlier one of its plan, which then speaks for both in letters and messages
+    /// (Framework 0.958.0; LC29a). A kind whose missions go together says so; the rest never do.</summary>
+    public virtual bool SameSalvoAs(PhobosMission earlier) => false;
+
+    /// <summary>Called as the mission is kept to another pad, or to none, before that is set (Framework 0.958.0): a kind that had begun
+    /// something at its old pad undoes it here.</summary>
+    public virtual void PadChanging() { }
 
     /// <summary>Where it goes from, in words: its home's name, or its hull's.</summary>
     public string Place => hull?.LabelShortCap ?? home?.LabelCap ?? "?";
@@ -164,7 +170,15 @@ public class MissionWorker
     public virtual PackageFit Fit(PhobosMission mission, IPhobosLaunchPoint point) => LaunchPoints.Fit(point, mission.item, mission.fitted);
 
     /// <summary>Why a point that holds the package cannot launch it now, or null: the point's own checks; a kind adds its own after them.</summary>
-    public virtual string? Why(PhobosMission mission, IPhobosLaunchPoint point) => LaunchPoints.Why(point) ?? PatrolBoxes.Refusal(mission);
+    public virtual string? Why(PhobosMission mission, IPhobosLaunchPoint point) => LaunchPoints.Why(point) ?? WaitsForPlace?.Invoke(mission);
+
+    /// <summary>Why a mission must wait for where it goes from to be somewhere else, or null (Framework 0.958.0): the Framework's world part says a
+    /// boat is outside her patrol box (LC28). Null without that part, when no hull has a box.</summary>
+    public static Func<PhobosMission, string?>? WaitsForPlace;
+
+    /// <summary>Whether the message that a wait is over is sent as a held mission of this kind launches (Framework 0.958.0). A kind that says
+    /// where it is bound by itself says no.</summary>
+    public virtual bool SaysHoldCleared => true;
 
     /// <summary>Launches it from a point that holds the package and is ready; false when nothing went.</summary>
     public virtual bool Launch(PhobosMission mission, IPhobosLaunchPoint point) => point.LaunchFor(mission);
@@ -302,37 +316,19 @@ public sealed class WorldComponent_PhobosMissions : WorldComponent
     {
         behind.Clear();
         for (int i = 1; i < missions.Count; i++)
-            if (missions[i] is PhobosStrikeMission { hull: not null } strike)
-                for (int j = 0; j < i; j++)
-                    if (missions[j] is PhobosStrikeMission first && first.hull == strike.hull && first.tick == strike.tick && first.target == strike.target && first.order == strike.order)
-                    {
-                        behind.Add(strike);
-                        break;
-                    }
-    }
-
-    /// <summary>The planned strike whose keys are to be turned at a panel now, or null (Framework 0.850.0, LC23b).</summary>
-    public PhobosStrikeMission? StrikeWaitingAt(Thing panel)
-    {
-        for (int i = 0; i < missions.Count; i++)
-            if (missions[i] is PhobosStrikeMission strike && strike.WaitsAt(panel)) return strike;
-        return null;
-    }
-
-    /// <summary>A strike's keys were turned and its missile left: its plan is done.</summary>
-    internal void Struck(PhobosStrikeMission strike, IPhobosLaunchPoint from)
-    {
-        missions.Remove(strike);
-        if (Seen.Wants("framework.mission-launch", from.Owner, "strike"))
-            Seen.Note("framework.mission-launch", from.Owner, strike.item!.label + " from " + from.PadName + " at " + strike.TargetName, "strike",
-                new[] { new KeyValuePair<string, double>("keys", strike.Turned.Count) });
+            for (int j = 0; j < i; j++)
+                if (missions[i].SameSalvoAs(missions[j]))
+                {
+                    behind.Add(missions[i]);
+                    break;
+                }
     }
 
     /// <summary>Keeps a mission to one pad; null lets any pad of its home or hull serve.</summary>
     public void Pin(PhobosMission mission, IPhobosLaunchPoint? point)
     {
-        // Keys called for at another silo are turned back.
-        (mission as PhobosStrikeMission)?.TurnBack();
+        // What the mission had begun at its old pad is undone: a strike's keys, called for at another silo, are turned back.
+        mission.PadChanging();
         mission.pinned = point?.Owner;
         mission.pinnedSlot = point?.Slot ?? 0;
         mission.unpinnedHeld = null;
@@ -423,7 +419,7 @@ public sealed class WorldComponent_PhobosMissions : WorldComponent
             {
                 missions.Remove(mission);
                 // A strike from a hull is always held a moment for its keys, and says where it is bound by itself.
-                if (mission.heldSince >= 0 && mission is not PhobosStrikeMission) Messages.Message("PhobosMission_HoldCleared".Translate(Kind(mission), pad.Named("PAD")), At(mission, standing.Point), MessageTypeDefOf.PositiveEvent, false);
+                if (mission.heldSince >= 0 && worker.SaysHoldCleared) Messages.Message("PhobosMission_HoldCleared".Translate(Kind(mission), pad.Named("PAD")), At(mission, standing.Point), MessageTypeDefOf.PositiveEvent, false);
                 string how = mission.hull != null ? "hull" : mission.heldSince >= 0 ? "held" : "home";
                 if (Seen.Wants("framework.mission-launch", standing.Point.Owner, how)) Seen.Note("framework.mission-launch", standing.Point.Owner, mission.item!.label + " from " + pad, how);
                 return;

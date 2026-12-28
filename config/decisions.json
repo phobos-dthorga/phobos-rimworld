@@ -25,72 +25,72 @@
    ]
   },
   {
-   "id": "fh-world-settings-hidden",
-   "question": "D'thorga Framework's world part (slice fh-s6) now loads only with Vehicle Framework, Signals and Society or D'thorga Industry. Without any of them, nothing reads the settings under 'Other factions', 'Territory' and 'Flights over the world map' in the Framework's settings window, so I hid those sections there, as you chose for two power line settings (card fh-line-settings). 'Introduce new merchants' stays shown, since merchants still come. Is hidden right?",
-   "options": [
-    {
-     "id": "hidden",
-     "label": "Hidden without the world part (as built)",
-     "detail": "A player with only a small mod (Medical, Chemistry, Patches) sees none of these switches, and the setup wizard asks none of their questions. With any of the three mods, the window is exactly as before. No value is lost: a setting chosen earlier is kept and shows again when the part loads."
-    },
-    {
-     "id": "greyed",
-     "label": "Shown, greyed, with the reason",
-     "detail": "The sections stay in the window for everyone; without the world part each switch is greyed and its tooltip says which mods bring it to life. Players can see what exists, at the price of a long list of switches they cannot use."
-    }
-   ],
-   "lean": "hidden",
-   "why": "It follows your answer on the power lines: nobody sees a switch that does nothing. The greyed form suits a setting the player could act on; these need another mod.",
-   "from": "docs/development/framework-homes.md",
-   "asked": "2026-12-28",
-   "slices": [
-    "fh-s6.1"
-   ]
-  },
-  {
-   "id": "fh-merchants-home",
-   "question": "The world part (slice fh-s6) took remote trade, town trucks and road ambushes out of D'thorga Framework's core. I left the merchants and the town shops in the core, because they sell every mod's goods: the medical supplier is one of the merchants, and D'thorga Medical loads without the world part. Should they stay?",
+   "id": "fh-vehicles-own-code",
+   "question": "Slice fh-s8 read the Framework's vehicle part file by file. Ten of its files (951 lines) are used only by D'thorga Vehicles' own Defs: the tiltrotor, the propellers, the loading chute, a trailer set up as a workplace, paste baked on the road, research that any one of several projects opens, and a tanker's port on our pipes. D'thorga Vehicles has no code file of its own (it is Defs only), so they have nowhere to go yet. Should they stay in the vehicle part, or should D'thorga Vehicles get a code file to hold them?",
    "options": [
     {
      "id": "stay",
-     "label": "Stay in the core (as built)",
-     "detail": "The radio dealer, the parts trader and the medical supplier, their introductions and the town shops work with any mod of ours. Three files and about 650 lines stay among what every player loads, with one game component."
+     "label": "Stay in the vehicle part",
+     "detail": "Nothing moves. The vehicle part loads only with Vehicle Framework, and D'thorga Vehicles always needs it, so no player of a small mod pays for these ten files. The table records them as D'thorga Vehicles' in all but place."
     },
     {
-     "id": "world-part",
-     "label": "Move to the world part",
-     "detail": "The core loses those three files and the component. A player with only D'thorga Medical then gets no medical supplier, no introduction letter and no town shop; its goods still reach the game's own traders through their trade tags."
+     "id": "own-code",
+     "label": "Give D'thorga Vehicles a code file",
+     "detail": "A new project and a new file in the mod's folder, holding these ten files and whatever later code only our own vehicles use. A player of Farming or Submarines without D'thorga Vehicles then loads none of it. Cost: one more project to build and keep in step, for under a thousand lines today."
     }
    ],
    "lean": "stay",
-   "why": "A small mod's goods need somewhere to be sold, and that is what the merchants are for. The cost to a player who uses none of it is one small component.",
+   "why": "The gain is small (951 lines out of about 148,000, and only for a player with Vehicle Framework but without D'thorga Vehicles), and a new code file is a standing cost. If our own vehicles later gain much code of their own, that is the time to make it.",
    "from": "docs/development/framework-homes.md",
    "asked": "2026-12-28",
    "slices": [
-    "fh-s6.1"
+    "fh-s8"
    ]
   },
   {
-   "id": "fh-launch-home",
-   "question": "Slice fh-s6 named Launch (launch points, missions, missiles and their strikes: 22 files, about 3,800 lines) as part of the world part. I left it in the core, because the satellite kit, which you promised to other authors on the Framework alone, launches its rockets through five of those files. The other fifteen (missile strikes, the two keys, standing orders, what a warhead does) are used only by Signals and Society and the vehicle part. Should Launch be split?",
+   "id": "fh-vehicle-defs-sort",
+   "question": "Slice fh-s8 sorted the vehicle part by its code: of 796 files, only 26 turned out to be one mod's, and 16 of those have moved (to Submarines, Farming, and Signals and Society). The other 710 are used by several mods, or are named by the vehicle part's own Defs (its systems, parts, fittings and jobs). The code cannot tell whether one of those Defs is itself used by one mod's vehicles alone: a submarine-only system defined in the vehicle part keeps its code there. Should a session read the Defs as well, to find those?",
    "options": [
     {
-     "id": "split",
-     "label": "Split it, as a slice of its own",
-     "detail": "The five files the satellite kit names (the launch kit, launch points, missions, the launch look and its icons, about 1,150 lines) stay in the core. The rest, about 2,300 lines with two of its three components, moves to the world part. The files call each other, so some calls are turned round first; a session of its own."
+     "id": "read-defs",
+     "label": "Read the Defs too, report first",
+     "detail": "The home tool learns to read which of the vehicle part's Defs each mod's vehicles and buildings name. It reports what is one mod's; nothing moves until you have seen the list. A session of its own."
     },
     {
-     "id": "stay",
-     "label": "Leave Launch whole in the core",
-     "detail": "Nothing more moves. Every player keeps loading the missile code and its three components, used or not; the list of what the Framework costs when unused (fwc) is where that is made cheap."
+     "id": "stop",
+     "label": "The vehicle part is sorted: stop here",
+     "detail": "The code-level sort stands. New code is held by the rule from now on (it starts in the mod it is for), and the vehicle part keeps what it has."
     }
    ],
-   "lean": "split",
-   "why": "It is what the rule asks: the core keeps only what the kit needs, and missiles are no small mod's. It is real work with calls to turn round, so it wants its own session and your go, not a rider on this one.",
+   "lean": "read-defs",
+   "why": "It is a report before any move, so it costs little and answers the question with figures. The hull and submersible systems look like the largest candidates, and they are the submarine's alone today; but that is my reading, not yet the tool's.",
    "from": "docs/development/framework-homes.md",
    "asked": "2026-12-28",
    "slices": [
-    "fh-s6.2"
+    "fh-s8"
+   ]
+  },
+  {
+   "id": "fh-plants-other-mods",
+   "question": "Slice fh-s7 made process plants (their stores, pipes and chemistry) a part of the Framework that loads only while D'thorga Chemistry is active, since it is the one mod whose Defs make a plant today. RimWorld decides this from a fixed list of mods in the Framework's own load file, so another author's mod that wanted to make plants could not switch the part on by itself: its package ID would have to be added to our list. Is that acceptable?",
+   "options": [
+    {
+     "id": "as-built",
+     "label": "Chemistry alone, others on request (as built)",
+     "detail": "The part loads with D'thorga Chemistry. Another author who wants plants asks, and their mod's ID is added in the next Framework version; or their mod needs D'thorga Chemistry. The modding guide says so."
+    },
+    {
+     "id": "always",
+     "label": "Always load the plants part",
+     "detail": "Every player loads it again, as before this slice: about 7,000 lines of code and 6,000 of rules, three map components and one patch to the game, used or not. Any mod can then make plants with the Framework alone."
+    }
+   ],
+   "lean": "as-built",
+   "why": "Nobody but Chemistry makes plants today, and the rule is that code no mod uses is not loaded. Adding an ID is one line when somebody asks.",
+   "from": "docs/development/framework-homes.md",
+   "asked": "2026-12-28",
+   "slices": [
+    "fh-s7"
    ]
   }
  ]

@@ -65,7 +65,7 @@ public sealed partial class Window_LaunchControl
         y += Words(new Rect(rect.x, y, rect.width, 0f), boatPage.PlaceText, her.Patrol != null ? Color.white : KitColours.Quiet) + 2f;
         y = DrawBoxButtons(new Rect(rect.x, y, rect.width, 24f), boat, her) + 4f;
         // Her sealed order: that there is one, never what it says (LC26).
-        GUI.DrawTexture(new Rect(rect.x, y, 20f, 20f), LaunchIcons.StandingOrder);
+        GUI.DrawTexture(new Rect(rect.x, y, 20f, 20f), StrikeIcons.StandingOrder);
         y += Mathf.Max(20f, Words(new Rect(rect.x + 26f, y, rect.width - 26f, 0f), boatPage.SealedText, Color.white)) + 4f;
         y += Words(new Rect(rect.x, y, rect.width, 0f), boatPage.ExposureText, boatPage.Exposed ? KitColours.Caution : KitColours.Quiet) + 4f;
         y = DrawNext(new Rect(rect.x, y, rect.width, 0f)) + 4f;

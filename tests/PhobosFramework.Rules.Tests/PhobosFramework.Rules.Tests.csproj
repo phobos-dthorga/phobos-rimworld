@@ -18,6 +18,8 @@
          the world part's, and the hygiene tie-in's one. Their tests stay in this project: a part is the Framework still, and a rule
          that goes to another mod takes its tests with it. -->
     <Compile Include="../../src/PhobosFramework.World/Rules/*.cs" Link="World/Rules/%(Filename)%(Extension)" />
+    <!-- The plants part's (Framework 0.958.0; slice fh-s7): the chemistry engine, the pipes and the plant's scenes. -->
+    <Compile Include="../../src/PhobosFramework.Plants/Rules/*.cs" Link="Plants/Rules/%(Filename)%(Extension)" />
     <Compile Include="../../src/PhobosFramework.Hygiene/Rules/*.cs" Link="Hygiene/Rules/%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>

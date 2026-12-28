@@ -1,127 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <!-- A launch bay, our missile and a missile defence (Framework 0.747.0; docs/development/strategic-submarine-tubes.md). -->
-  <PhobosLaunchBay_NotLoaded>No missile is loaded.</PhobosLaunchBay_NotLoaded>
-  <!-- What a planned launch calls a bay and a tube: "strike silo 4", "tube 3 of Audeamus". -->
-  <PhobosLaunchBay_PadName>{BAY} {NUMBER}</PhobosLaunchBay_PadName>
-  <PhobosLaunchBay_NoPower>It has no power.</PhobosLaunchBay_NoPower>
-  <PhobosLaunchBay_NotHere>It cannot reach that place from here.</PhobosLaunchBay_NotHere>
-  <PhobosLaunchBay_TooNear>That is where the silo stands.</PhobosLaunchBay_TooNear>
-  <PhobosLaunchBay_OutOfReach>Out of reach: {KM} km, and it reaches {REACH} km.</PhobosLaunchBay_OutOfReach>
-  <PhobosLaunchBay_NothingThere>There is nothing there to strike.</PhobosLaunchBay_NothingThere>
-  <PhobosLaunchBay_Ours>That place is ours, or nobody's.</PhobosLaunchBay_Ours>
-  <PhobosLaunchBay_NoMapNoTown>Nobody here could see where it came down: a camp can be struck only while our people are there.</PhobosLaunchBay_NoMapNoTown>
-  <PhobosLaunchBay_FireLabel>Launch at a place</PhobosLaunchBay_FireLabel>
-  <PhobosLaunchBay_FireDesc>Choose a town or camp within {REACH} km. A faction we are not at war with becomes our enemy when it lands. The missile is thrown out of the silo, lights above it and climbs away; its warhead comes down there minutes later.</PhobosLaunchBay_FireDesc>
-  <PhobosLaunchBay_TargetLine>{KM} km: it would arrive in {TIME}.</PhobosLaunchBay_TargetLine>
-  <PhobosLaunchBay_Launched>The missile is away, bound for {PLACE}. It arrives in {TIME}.</PhobosLaunchBay_Launched>
-  <PhobosLaunchBay_ReadyStrike>Loaded with a {LOAD}: ready to launch at a place within {REACH} km.</PhobosLaunchBay_ReadyStrike>
-  <PhobosLaunchBay_StartsWar>Striking here starts a war: {FACTION} will become our enemy.</PhobosLaunchBay_StartsWar>
-  <PhobosLaunchBay_ChooseLabel>Keep loaded: {LOAD}</PhobosLaunchBay_ChooseLabel>
-  <PhobosLaunchBay_ChooseDesc>Choose which missile haulers bring to it. One already inside stays until it is fired or taken out.</PhobosLaunchBay_ChooseDesc>
-  <PhobosLaunchBay_KeepLoadedLabel>Keep it loaded</PhobosLaunchBay_KeepLoadedLabel>
-  <PhobosLaunchBay_KeepLoadedDesc>While on, haulers bring the chosen missile whenever it is empty.</PhobosLaunchBay_KeepLoadedDesc>
-  <PhobosLaunchBay_UnloadLabel>Take the missile out</PhobosLaunchBay_UnloadLabel>
-  <PhobosLaunchBay_UnloadDesc>Lift the missile out and set it down beside the silo, and stop keeping it loaded until you turn that back on.</PhobosLaunchBay_UnloadDesc>
-  <PhobosLaunchBay_Unloaded>The missile is out, beside the silo.</PhobosLaunchBay_Unloaded>
-  <PhobosLaunchBay_WaitingFor>Empty: waiting for a hauler to bring a {LOAD}.</PhobosLaunchBay_WaitingFor>
-  <PhobosLaunchBay_ReadyIntercept>Ready: fires by itself at a hostile missile the radar holds, coming down within {REACH} km.</PhobosLaunchBay_ReadyIntercept>
-  <PhobosMissile_NoRadar>Waiting for a radar: it can fire only at a missile a radar holds.</PhobosMissile_NoRadar>
-  <PhobosMissile_InspectFlying>Bound for {TO}: arrives in {TIME}, now {KM} km up.</PhobosMissile_InspectFlying>
-  <PhobosMissile_InspectStopped>Met by interceptors from {BY}.</PhobosMissile_InspectStopped>
-  <PhobosMissile_ArrivedLabel>Missile at {PLACE}</PhobosMissile_ArrivedLabel>
-  <PhobosMissile_StruckMap>Our missile came down at {PLACE}, and its warhead burst in the middle of it.</PhobosMissile_StruckMap>
-  <PhobosMissile_StruckUs>A missile came down at {PLACE}, and its warhead burst in the middle of it.</PhobosMissile_StruckUs>
-  <PhobosMissile_OnMountain>The missile came down on the mountain over the middle of {PLACE}. Its warhead burst on the rock, and nothing below it was hurt.</PhobosMissile_OnMountain>
-  <PhobosMissile_StruckTown>Our missile came down on {PLACE}. Word is that {COUNT} of its people were killed. The town will be slow to make that loss good.</PhobosMissile_StruckTown>
-  <PhobosMissile_TownDestroyed>Our missile came down on {PLACE}. Nothing of the town is left.</PhobosMissile_TownDestroyed>
-  <PhobosMissile_TownRuined>Our missile came down on {PLACE}. The town is gone, and only its ruin is left, deep in fallout.</PhobosMissile_TownRuined>
-  <PhobosMissile_NeighboursStruck>Its heat reached {COUNT} of the places nearby where you are, and fallout drifts onto them.</PhobosMissile_NeighboursStruck>
+  <!-- The ruin a nuclear strike leaves of a town (the core's Strikes). Missiles, launch bays and tubes have their texts in the world part's
+       PhobosMissilesWorld.xml since Framework 0.958.0. -->
   <PhobosNuclear_RuinLabel>ruin of {TOWN}</PhobosNuclear_RuinLabel>
   <PhobosNuclear_RuinInspect>All that is left of {TOWN}, a town of {FACTION}, struck by a nuclear missile {AGO} ago.</PhobosNuclear_RuinInspect>
   <PhobosNuclear_RuinArrived>You have reached the ruin of {TOWN}, struck {AGO} ago. Some of what stood is still there, broken, with steel and parts to salvage.</PhobosNuclear_RuinArrived>
   <PhobosNuclear_RuinFallout>Fallout still lies on the ground here, worst near the middle. Every hour outside in it adds to your people's dose.</PhobosNuclear_RuinFallout>
   <PhobosNuclear_RuinNoFallout>Whatever fallout came down here is gone.</PhobosNuclear_RuinNoFallout>
-  <PhobosMissile_HighBurst>A missile burst high above {PLACE}. Nobody below was hurt, but radios there went quiet, and the sky over the region is soaking up long-range radio.</PhobosMissile_HighBurst>
-  <PhobosMissile_DecoyOurs>Our decoy came down at {PLACE}, carrying nothing, as it was built to.</PhobosMissile_DecoyOurs>
-  <PhobosMissile_DecoyGoodwill>{FACTION} took being fired on badly, even with nothing aboard: they lost {COUNT} goodwill with us.</PhobosMissile_DecoyGoodwill>
-  <PhobosMissile_DecoyTheirs>A missile came down at {PLACE}, but it carried nothing: it was a decoy.</PhobosMissile_DecoyTheirs>
-  <PhobosMissile_StruckNothing>The missile came down at {PLACE}, but nobody was there any more.</PhobosMissile_StruckNothing>
-  <PhobosMissile_StoppedLabel>Missile stopped</PhobosMissile_StoppedLabel>
-  <PhobosMissile_StoppedTheirs>Interceptors from {BY} met the missile bound for {PLACE}, high above it, and smashed it.</PhobosMissile_StoppedTheirs>
-  <PhobosMissile_StoppedOurs>Our missile bound for {PLACE} was met by interceptors from {BY}, and smashed.</PhobosMissile_StoppedOurs>
-  <PhobosMissile_Engaged>Interceptors away from {PLACE}: {COUNT} sent at a missile coming down on us.</PhobosMissile_Engaged>
-  <!-- A vehicle's launch tubes (TB13), and their other loads (Framework 0.766.0, TB19). -->
-  <PhobosTubes_FireLabel>Launch from a tube ({COUNT} of {TUBES})</PhobosTubes_FireLabel>
-  <PhobosTubes_FireDesc>Choose what to fire, if she carries more than one kind. A missile or decoy then needs a town or camp within its reach: a faction we are not at war with becomes our enemy when a missile lands. A satellite goes straight up into orbit over where she is. She must be on the surface or at launch depth, holding steady. A launch is loud: anyone listening may learn where she is.</PhobosTubes_FireDesc>
-  <PhobosTubes_LoadLabel>Load tubes from the hold</PhobosTubes_LoadLabel>
-  <PhobosTubes_LoadDesc>Put missiles, satellites and lockout chambers from her hold into her tubes: one in each, except cruise missiles, which go several to a tube.</PhobosTubes_LoadDesc>
-  <PhobosTubes_UnloadLabel>Empty tubes into the hold</PhobosTubes_UnloadLabel>
-  <PhobosTubes_UnloadDesc>Take everything out of her tubes and back into her hold, lockout chambers too.</PhobosTubes_UnloadDesc>
-  <PhobosTubes_Loaded>{COUNT} load(s) put into her tubes.</PhobosTubes_Loaded>
-  <PhobosTubes_Unloaded>{COUNT} load(s) taken back into her hold.</PhobosTubes_Unloaded>
-  <PhobosTubes_TubeName>tube {NUMBER} of {BOAT}</PhobosTubes_TubeName>
-  <PhobosTubes_Empty>She has nothing in her tubes to fire.</PhobosTubes_Empty>
-  <PhobosTubes_Full>Every tube is full.</PhobosTubes_Full>
-  <PhobosTubes_NoneInHold>There is nothing in her hold that fits a tube.</PhobosTubes_NoneInHold>
-  <PhobosTubes_NotAtDepth>She can launch only on the surface or at launch depth.</PhobosTubes_NotAtDepth>
-  <PhobosTubes_NotSteady>She is changing depth, and can launch once she holds steady.</PhobosTubes_NotSteady>
-  <PhobosTubes_UnderIce>The ice above her is about {ICE} m thick, too thick to launch through. Her hull breaks {BREAKS} m.</PhobosTubes_UnderIce>
-  <PhobosTubes_NoOrbit>Nothing here knows how to put it in orbit.</PhobosTubes_NoOrbit>
-  <PhobosTubes_OrbitNotHere>A satellite can go up only from the planet's surface.</PhobosTubes_OrbitNotHere>
-  <PhobosChamber_LandLabel>Land a party</PhobosChamber_LandLabel>
-  <PhobosChamber_LandDesc>Send people out through her lockout chamber while she stays below: {COUNT} at each cycle, at {DEPTH} m or shallower, holding steady. They swim to the nearest ground they can stand on, within {CELLS} cells. Whoever has her helm stays aboard.</PhobosChamber_LandDesc>
-  <PhobosChamber_LandAll>Land as many as the chamber takes ({COUNT})</PhobosChamber_LandAll>
-  <PhobosChamber_LandOne>Land {PAWN}</PhobosChamber_LandOne>
-  <PhobosChamber_Landed>{COUNT} went out through {BOAT}'s lockout chamber and swam ashore.</PhobosChamber_Landed>
-  <PhobosChamber_None>She has no lockout chamber in her tubes.</PhobosChamber_None>
-  <PhobosChamber_NotOnMap>The chamber works only where she is, on a map.</PhobosChamber_NotOnMap>
-  <PhobosChamber_Surfaced>She is on the surface: her people come and go as on any boat.</PhobosChamber_Surfaced>
-  <PhobosChamber_TooDeep>The chamber works at {DEPTH} m or shallower, holding steady.</PhobosChamber_TooDeep>
-  <PhobosChamber_Cycling>The chamber is still draining: ready again in {TIME}.</PhobosChamber_Cycling>
-  <PhobosChamber_Nobody>Nobody aboard can go out: the helm must stay manned, and the others must be able to swim.</PhobosChamber_Nobody>
-  <PhobosChamber_NoShore>There is no ground to stand on within {CELLS} cells of her.</PhobosChamber_NoShore>
-  <PhobosChamber_AboardLabel>Take a party aboard</PhobosChamber_AboardLabel>
-  <PhobosChamber_AboardDesc>Bring people back aboard through her lockout chamber while she stays below: {COUNT} at each cycle, at {DEPTH} m or shallower, holding steady. They swim out to her from within {CELLS} cells. The chamber's cycle is the same one a party goes out by.</PhobosChamber_AboardDesc>
-  <PhobosChamber_AboardAll>Take as many as the chamber takes ({COUNT}), nearest first</PhobosChamber_AboardAll>
-  <PhobosChamber_AboardOne>Take {PAWN} aboard</PhobosChamber_AboardOne>
-  <PhobosChamber_Aboard>{COUNT} swam out to {BOAT} and came aboard through her lockout chamber.</PhobosChamber_Aboard>
-  <PhobosChamber_NobodyNear>None of her people are within {CELLS} cells of her, able to swim out.</PhobosChamber_NobodyNear>
-  <PhobosChamber_NoSeat>There is no room aboard {BOAT} for them.</PhobosChamber_NoSeat>
-  <PhobosChamber_SomeNoSeat>{COUNT} stayed ashore: there was no room aboard.</PhobosChamber_SomeNoSeat>
 
   <!-- A nuclear strike on a map (Framework 0.757.0; moved from D'thorga Patches' missile tie-in with the strike itself). -->
   <PhobosStrike_StillRunning>The blast is still tearing through {PLACE}.</PhobosStrike_StillRunning>
   <PhobosStrike_Spent>The blast over {PLACE} has spent itself.</PhobosStrike_Spent>
   <PhobosStrike_DoseLetterLabel>Radiation from the strike</PhobosStrike_DoseLetterLabel>
-  <!-- Framework 0.847.0: a launch tube's checks, on launch control's lamps. -->
-  <PhobosTubes_Check_Depth>Depth</PhobosTubes_Check_Depth>
-  <PhobosTubes_Check_Place>Position</PhobosTubes_Check_Place>
-  <PhobosTubes_Check_Orbit>Orbit</PhobosTubes_Check_Orbit>
-  <PhobosTubes_Check_Keys>Keys</PhobosTubes_Check_Keys>
-  <PhobosTubes_Check_Steady>Steady</PhobosTubes_Check_Steady>
-  <PhobosTubes_Check_Ice>Ice</PhobosTubes_Check_Ice>
-
-  <!-- Framework 0.852.0: a boat's other lights on her page in launch control. They warn, and stop nothing by themselves. -->
-  <PhobosTubes_Lamp_Fix>Her position</PhobosTubes_Lamp_Fix>
-  <PhobosTubes_FixNotModelled>How sure she is of her own position is not worked out yet, so it does not stop a launch or change where a missile lands.</PhobosTubes_FixNotModelled>
-  <PhobosTubes_Lamp_Water>Water aboard</PhobosTubes_Lamp_Water>
-  <PhobosTubes_WaterAboard>{TONNES} t of water is aboard. She can lift {SPARE} t more before she has to come up.</PhobosTubes_WaterAboard>
-  <PhobosTubes_Holed>She is holed in {COUNT} place(s), with {TONNES} t of water aboard. She can lift {SPARE} t more before she has to come up.</PhobosTubes_Holed>
-  <PhobosTubes_WaterBlows>With {TONNES} t of water aboard she is too heavy, and will blow her tanks and come up by herself.</PhobosTubes_WaterBlows>
-  <PhobosTubes_Lamp_Hull>Hull</PhobosTubes_Lamp_Hull>
-  <PhobosTubes_HullShallow>Her damaged hull takes her no deeper than {LIMIT} m, and launch depth is {LAUNCH} m. Until it is mended she can launch only on the surface.</PhobosTubes_HullShallow>
-  <PhobosTubes_HullBlows>She is deeper than the {LIMIT} m her damaged hull allows, and will blow her tanks and come up by herself.</PhobosTubes_HullBlows>
-  <PhobosTubes_Lamp_Space>Tube space</PhobosTubes_Lamp_Space>
-  <PhobosTubes_SpaceShut>The space her tubes stand in is shut off. She can still launch, but nobody can get to her tubes.</PhobosTubes_SpaceShut>
-  <PhobosTubes_SpaceFlooded>There is water in the space her tubes stand in. She can still launch.</PhobosTubes_SpaceFlooded>
-
-  <!-- Framework 0.852.0: a boat's patrol box. -->
-  <PhobosPatrol_NotThere>{BOAT} is not in her patrol box yet.</PhobosPatrol_NotThere>
-  <PhobosPatrol_NoSea>There is no sea in that box.</PhobosPatrol_NoSea>
-  <PhobosPatrol_NotSurface>A patrol box must be on the planet's surface.</PhobosPatrol_NotSurface>
-
-  <!-- The short words of a silo's lamps on launch control's board (Framework 0.850.0). -->
-  <PhobosLaunchBay_Check_Keys>Keys</PhobosLaunchBay_Check_Keys>
-  <PhobosLaunchBay_Check_Radar>Radar</PhobosLaunchBay_Check_Radar>
 </LanguageData>

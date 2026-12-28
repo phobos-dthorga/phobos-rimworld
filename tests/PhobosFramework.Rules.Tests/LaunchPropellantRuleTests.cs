@@ -16,4 +16,14 @@ public class LaunchPropellantRuleTests
 
     [Fact]
     public void A_store_nobody_reads_counts_as_empty() => Assert.Equal(0, LaunchPropellantRule.FirstShort(new double[0], new[] { 40.0 }));
+
+    // Launch control's bar on a pad reads this share. Here since Framework 0.958.0, from the Radio's physics tests: the rule is the plants part's.
+    [Fact]
+    public void A_store_full_within_its_slack_is_full()
+    {
+        Assert.Equal(1f, LaunchPropellantRule.Share(new[] { 9.96 }, new[] { 10.0 }));
+        Assert.Equal(0.5f, LaunchPropellantRule.Share(new[] { 5.0, 20.0 }, new[] { 10.0, 10.0 }));
+        Assert.Equal(1f, LaunchPropellantRule.Share(new double[0], new double[0]));
+        Assert.Equal(0f, LaunchPropellantRule.Share(new double[0], new[] { 4.0 }));
+    }
 }

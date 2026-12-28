@@ -18,7 +18,12 @@ every D'thorga mod shares (settings, logging, long jobs, rules Defs).
 - **The world map's code is in a second file, the world part** (`PhobosFramework.World.dll` in `Mods/World`, Framework 0.957.0):
   dispatches, the skies, territory, way-finding, towns that are lost, and trade over a radio. It loads only while Vehicle Framework,
   D'thorga Signals and Society or D'thorga Industry is active, so C# of yours that names its classes refers to that file too and runs
-  only then. The namespaces are as before (`Phobos.Framework.WorldMap`, `Phobos.Framework.Dispatches`).
+  only then. The namespaces are as before (`Phobos.Framework.WorldMap`, `Phobos.Framework.Dispatches`). Missile strikes and launch
+  bays are there too (0.958.0); launch points, missions and the satellite kit stay in the core.
+- **Process plants and our pipes are in a third file, the plants part** (`PhobosFramework.Plants.dll` in `Mods/Plants`, Framework
+  0.958.0), which loads only while D'thorga Chemistry is active. **A mod of yours that makes plants cannot switch it on by itself**:
+  ask for its package ID to be added to the Framework's load list, or have it need D'thorga Chemistry. To meet our pipes or fill a
+  plant's store without naming the part, use the core's `PlantNetworks.Part` and `IPlantStoreFeed`.
 - **The core patches only its own few places with Harmony**: the Architect's sub-tabs and the loop watch, for two; the world part
   patches a comms console's call.
   Where a service needs a patch of the game (protective-gear lines), the consuming mod applies it and calls the core.

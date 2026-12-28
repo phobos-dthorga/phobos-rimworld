@@ -3,7 +3,6 @@ using System.Linq;
 using Phobos.Framework;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Launch;
-using Phobos.Framework.Plants;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Space;
 using Phobos.Radio.Physics;
@@ -408,13 +407,13 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
         }
         IPhobosLaunchPoint point = pad.Point;
         float x = rect.xMax;
-        if (point.Owner.TryGetComp<CompPhobosLaunchPropellant>() is { } fuel)
+        if (LaunchPoints.FuelOf(point.Owner) is { } fuel)
         {
             x -= UnloadButton;
             var at = new Rect(x, rect.y, UnloadButton, rect.height);
             string label = "PhobosLaunchCtl_UnloadFuel".Translate();
             if (fuel.UnloadRefusal is { } why) KitRows.Unusable(at, label, why);
-            else if (KitRows.Switch(at, label, fuel.Unloading, CompPhobosLaunchPropellant.UnloadTip))
+            else if (KitRows.Switch(at, label, fuel.Unloading, fuel.UnloadTip))
             {
                 fuel.SwitchUnloading();
                 board.Stale();

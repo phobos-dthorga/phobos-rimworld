@@ -10,6 +10,15 @@ docs/development/framework-homes.md). This tool answers the questions that rule 
     python scripts/framework-homes.py rules                the core's game-free rules, sorted by who uses them
     python scripts/framework-homes.py check                the gate's check (config/gate.json, "framework homes")
     python scripts/framework-homes.py check --write        take files that have left the core out of the table's baseline
+    python scripts/framework-homes.py list --part "vehicle part"      the same reading of a part of the Framework
+    python scripts/framework-homes.py folder Hulls --part "vehicle part"
+    python scripts/framework-homes.py rules --part "vehicle part"
+    python scripts/framework-homes.py sort --part "vehicle part"      a part's files by the one mod they are for
+
+A part of the Framework (the vehicle part, the world part, the plants part: the table's "parts") is read as the core is: who
+uses each of its files. Its own tie-in projects and its own XML are the part itself, never a second user, and are shown apart.
+The check is of the core alone; a part's folders have no homes in the table until the owner has chosen them
+(docs/development/framework-homes.md, slice fh-s8).
 
 What the check refuses:
 - a folder of the core with no row in config/framework-homes.json (give it a home and say why);
@@ -46,6 +55,8 @@ from phobos_modkit.gate import tree  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 TABLE = "config/framework-homes.json"
 CORE = "core"
+OWN = "its own tie-ins"   # a part's own tie-in projects, read for that part
+ANY = "(nobody)"          # a file nothing outside its own ring of files uses
 
 DECLARED = re.compile(r"\b(?:class|struct|interface|enum|record)\s+([A-Z][A-Za-z0-9_]*)")
 NAMESPACE = re.compile(r"^\s*namespace\s+([A-Za-z0-9_.]+)", re.M)
@@ -82,11 +93,14 @@ def strip(text):
 
 
 class Reading:
-    """Everything read once: what the core declares, and who uses each of its files."""
+    """Everything read once: what the core declares, and who uses each of its files. With a part named, the part is read in
+    the core's place: its own tie-in projects and XML are then itself ('its own'), as the core's root XML is the core."""
 
-    def __init__(self, files, table):
+    def __init__(self, files, table, part=None):
         self.table = table
-        self.core = table["core"].rstrip("/") + "/"
+        self.part = part
+        self.core = (table["parts"][part]["path"] if part else table["core"]).rstrip("/") + "/"
+        self.name = part or "core"
         self.declared = defaultdict(set)   # (namespace, type) -> core files (relative to the core)
         self.by_name = defaultdict(set)    # type -> namespaces
         self.lines = {}                    # core file -> lines
@@ -94,7 +108,9 @@ class Reading:
         self.users = defaultdict(lambda: defaultdict(int))        # core file -> family -> files using it
         self.core_users = defaultdict(lambda: defaultdict(int))   # core file -> core folder using it -> files
         self.core_defs = defaultdict(set)  # core file -> the core's own XML files that name it (what every player gets)
+        self.file_users = defaultdict(set)  # core file -> the other core files that use it
         self._read(files)
+        self.own_defs = {rel for rel, names in self.core_defs.items() if names}
 
     @staticmethod
     def folder(rel):
@@ -138,6 +154,7 @@ class Reading:
                 for target in self.declared[key]:
                     if target != rel:
                         self.core_users[target][mine] += 1
+                        self.file_users[target].add(rel)
         # Every other project of ours, and the example mods other authors copy from.
         source = self.table.get("source", "src").rstrip("/") + "/"
         seen_projects = {}
@@ -147,6 +164,8 @@ class Reading:
             if name.startswith(source):
                 project = name[len(source):].split("/")[0]
                 family = family_of(project, self.table)
+                if self.part and family == self.part:
+                    family = OWN
                 if project not in seen_projects:
                     seen_projects[project] = self._project_usings(files, source + project)
                 extra = seen_projects[project]
@@ -186,12 +205,40 @@ class Reading:
             return mod
         if "Mods" in bits[2:5]:
             tie_in = bits[bits.index("Mods", 2) + 1]
-            return self.table.get("coreModParts", {}).get(tie_in, f"{mod} [{tie_in}]")
-        return None
+            family = self.table.get("coreModParts", {}).get(tie_in, f"{mod} [{tie_in}]")
+            # A part's own Defs are the part: what its players get, never a second user.
+            return None if self.part and family == self.part else family
+        # Read for a part, the core's root XML is another user of it: the core, which must never name a part.
+        return "core" if self.part else None
 
     def home(self, folder):
+        if self.part:
+            return CORE
         row = self.table["folders"].get(folder)
         return row["home"] if row else None
+
+    def sole_mod(self, rel, seen=None):
+        """The one mod a file is for, or None: every direct user is that mod, and every other file of the library that uses it
+        is that mod's too. Worked through the files that use it, so a helper only a submarine's files call counts as hers."""
+        seen = seen if seen is not None else {}
+        if rel in seen:
+            return seen[rel]
+        seen[rel] = ANY     # a ring of files using each other decides nothing by itself
+        mods = set(self.users.get(rel, {}))
+        if OWN in mods or "core" in mods or rel in self.own_defs:
+            seen[rel] = None
+            return None
+        mods = self.standing_alone(mods)
+        for other in self.file_users.get(rel, ()):
+            answer = self.sole_mod(other, seen)
+            if answer is None:
+                seen[rel] = None
+                return None
+            if answer is not ANY:
+                mods.add(answer)
+        mods = self.standing_alone(mods)
+        seen[rel] = next(iter(mods)) if len(mods) == 1 else (ANY if not mods else None)
+        return seen[rel]
 
     def standing_alone(self, mods):
         """Of these mods, those that need none of the others: Industry needs Signals and Society, so what only those two use
@@ -201,9 +248,10 @@ class Reading:
 
     def interested(self, rel):
         """The mods a core file is there for: those that use it directly, and the homes of the core folders that do; then only
-        those of them that stand alone."""
+        those of them that stand alone. For a part, its own tie-ins count as the part itself, as its other folders do."""
         mods = set(self.users.get(rel, {}))
-        core_homes = False
+        core_homes = OWN in mods
+        mods.discard(OWN)
         for folder in self.core_users.get(rel, {}):
             if folder == self.folder(rel):
                 continue
@@ -295,7 +343,7 @@ def folder_rows(reading):
             for other in reading.core_users.get(rel, {}):
                 if other != folder:
                     core_folders[other] += 1
-        row = reading.table["folders"].get(folder, {})
+        row = reading.table["folders"].get(folder, {}) if not reading.part else {"home": reading.part}
         rows.append({"folder": folder, "home": row.get("home", "?"), "kind": row.get("kind", ""), "why": row.get("why", ""),
                      "files": len(mine), "lines": sum(reading.lines[rel] for rel in mine),
                      "always": sum(1 for rel in mine if rel in reading.always),
@@ -310,10 +358,10 @@ def cmd_list(reading, args):
     if args.json:
         print(json.dumps(rows, indent=1))
         return 0
-    print("# The Framework's core, folder by folder\n")
+    print(f"# The Framework's {reading.name}, folder by folder\n")
     print("Mods: how many of the folder's files each mod uses. Always: files every player pays for (components, start-up, patches). "
-          "Core's own Defs: the core's XML files that name the folder's classes, which every player gets.\n")
-    print("| Folder | Home | Files | Lines | Always | Used by (files) | Core folders using it | Core's own Defs |")
+          "Own Defs: the XML files of its own that name the folder's classes, which every player of it gets.\n")
+    print("| Folder | Home | Files | Lines | Always | Used by (files) | Own folders using it | Own Defs |")
     print("| --- | --- | ---: | ---: | ---: | --- | --- | --- |")
     for row in rows:
         print(f"| {row['folder']} | {row['home']} | {row['files']} | {row['lines']} | {row['always']} | {describe(row['mods'])} | "
@@ -331,18 +379,49 @@ def cmd_list(reading, args):
 def cmd_folder(reading, args):
     wanted = [rel for rel in sorted(reading.lines) if reading.folder(rel).lower() == args.name.lower()]
     if not wanted:
-        print(f"The core has no folder {args.name}. Its folders: {', '.join(reading.folders())}")
+        print(f"The {reading.name} has no folder {args.name}. Its folders: {', '.join(reading.folders())}")
         return 1
-    row = reading.table["folders"].get(reading.folder(wanted[0]), {})
+    row = reading.table["folders"].get(reading.folder(wanted[0]), {}) if not reading.part else {"home": reading.part}
     print(f"# {reading.folder(wanted[0])}: home {row.get('home', '?')}. {row.get('why', '')}\n")
     if row.get("coreDefs"):
         print(f"The core's own Defs that name it: {row['coreDefs']}\n")
-    print("| File | Lines | Always | Used by (files) | Core folders using it | Core's own Defs |")
-    print("| --- | ---: | --- | --- | --- | --- |")
+    print("| File | Lines | Always | Used by (files) | Own folders using it | Own Defs | For one mod |")
+    print("| --- | ---: | --- | --- | --- | --- | --- |")
+    seen = {}
     for rel in wanted:
         others = {f: n for f, n in reading.core_users.get(rel, {}).items() if f != reading.folder(rel)}
+        sole = reading.sole_mod(rel, seen)
         print(f"| {rel} | {reading.lines[rel]} | {'yes' if rel in reading.always else ''} | {describe(reading.users.get(rel, {}))} | "
-              f"{describe(others)} | {', '.join(sorted(reading.core_defs.get(rel, ()))) or '-'} |")
+              f"{describe(others)} | {', '.join(sorted(reading.core_defs.get(rel, ()))) or '-'} | {sole if sole and sole != ANY else ''} |")
+    return 0
+
+
+def cmd_sort(reading, args):
+    """A library's files by the one mod they are for: what could go to that mod, as far as the code tells."""
+    seen = {}
+    groups = defaultdict(lambda: defaultdict(list))
+    for rel in sorted(reading.lines):
+        sole = reading.sole_mod(rel, seen)
+        key = "(several mods, its own tie-ins or its own Defs)" if sole is None else "(nothing outside itself)" if sole == ANY else sole
+        groups[key][reading.folder(rel)].append(rel)
+    if args.json:
+        print(json.dumps({key: {folder: names for folder, names in folders.items()} for key, folders in groups.items()}, indent=1))
+        return 0
+    print(f"# The Framework's {reading.name}, by the one mod each file is for\n")
+    print("A file is for one mod when every project and Def that uses it is that mod's (or a mod that needs it), and so is every "
+          "other file here that uses it. Its own tie-ins and its own Defs keep a file where it is. Read from the code: it says "
+          "what could move, never what should.\n")
+    print("| For | Files | Lines | Always |\n| --- | ---: | ---: | ---: |")
+    for key, folders in sorted(groups.items(), key=lambda kv: -sum(len(v) for v in kv[1].values())):
+        names = [rel for rels in folders.values() for rel in rels]
+        print(f"| {key} | {len(names)} | {sum(reading.lines[rel] for rel in names)} | {sum(1 for rel in names if rel in reading.always)} |")
+    for key, folders in sorted(groups.items()):
+        if key.startswith("(several") or (args.mod and args.mod.lower() not in key.lower()):
+            continue
+        print(f"\n## {key}\n")
+        for folder, names in sorted(folders.items()):
+            print(f"- **{folder}** ({len(names)}, {sum(reading.lines[rel] for rel in names)} lines): "
+                  + ", ".join(rel.rsplit("/", 1)[-1][:-3] for rel in names))
     return 0
 
 
@@ -352,13 +431,13 @@ def cmd_rules(reading, args):
         if reading.folder(rel) != "Rules":
             continue
         mods, core_homes = reading.interested(rel)
-        key = " + ".join(sorted(mods) + ([CORE] if core_homes else [])) or "(other rules only, or nothing)"
+        key = " + ".join(sorted(mods) + ([reading.name] if core_homes else [])) or "(other rules only, or nothing)"
         group = groups[key]
         group[0] += 1
         group[1] += reading.lines[rel]
         group[2].append(rel[len("Rules/"):-3])
-    print("# The core's rules, by who they are for\n")
-    print("A rule is for the mods that use it, and for the home of each core folder that does.\n")
+    print(f"# The {reading.name}'s rules, by who they are for\n")
+    print("A rule is for the mods that use it, and for the home of each folder beside it that does.\n")
     print("| For | Files | Lines |\n| --- | ---: | ---: |")
     for key, (count, lines, _names) in sorted(groups.items(), key=lambda kv: -kv[1][1]):
         print(f"| {key} | {count} | {lines} |")
@@ -394,6 +473,11 @@ def main(argv=None):
     one.add_argument("name")
     rules = sub.add_parser("rules", help="the core's rules, sorted by who uses them")
     rules.add_argument("--names", help="also name the files of each group whose users contain this word")
+    sorting = sub.add_parser("sort", help="a library's files by the one mod they are for")
+    sorting.add_argument("--mod", help="only the groups whose mod contains this word")
+    sorting.add_argument("--json", action="store_true")
+    for each in (listing, one, rules, sorting):
+        each.add_argument("--part", help="read this part of the Framework in the core's place (the table's 'parts': \"vehicle part\")")
     checking = sub.add_parser("check", help="the gate's check")
     checking.add_argument("--write", action="store_true", help="take files that have left the core out of the baseline")
     args = parser.parse_args(argv)
@@ -403,13 +487,19 @@ def main(argv=None):
     except (TableError, ValueError) as error:
         print(f"framework homes: {error}")
         return 1
-    reading = Reading(files, table)
+    part = getattr(args, "part", None)
+    if part and part not in table.get("parts", {}):
+        print(f"framework homes: {TABLE} names no part {part!r}. Its parts: {', '.join(table.get('parts', {})) or 'none'}")
+        return 1
+    reading = Reading(files, table, part)
     if args.command == "list":
         return cmd_list(reading, args)
     if args.command == "folder":
         return cmd_folder(reading, args)
     if args.command == "rules":
         return cmd_rules(reading, args)
+    if args.command == "sort":
+        return cmd_sort(reading, args)
     return cmd_check(files, table, reading, args)
 
 

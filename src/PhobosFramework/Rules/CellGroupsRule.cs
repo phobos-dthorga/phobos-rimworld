@@ -3,9 +3,15 @@ using System.Collections.Generic;
 
 namespace Phobos.Framework.Rules;
 
+/// <summary>A cell of the ground.</summary>
+public readonly record struct PipeCell(int X, int Z)
+{
+    public PipeCell Beside(int side) => side switch { 0 => new(X, Z + 1), 1 => new(X + 1, Z), 2 => new(X, Z - 1), _ => new(X - 1, Z) };
+}
+
 /// <summary>
 /// Which cells of a set are joined side by side (Framework 0.637.0; docs/development/computers-kit.md, CK19): the one walk every laid network of ours
-/// makes, written once. The gas pipes (<see cref="PipeNetRule"/>) and the data cable (<see cref="Computing.DataNetRule"/>) both stand on it. Game-free.
+/// makes, written once. The gas pipes (the plants part's PipeNetRule) and the data cable (<see cref="Computing.DataNetRule"/>) both stand on it. Game-free.
 /// </summary>
 public static class CellGroupsRule
 {

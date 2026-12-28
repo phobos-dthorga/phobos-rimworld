@@ -4,6 +4,60 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.958.0] - 2026-12-28 - Draft
+
+The owner's direction of 28 Dec 2026 ("The Framework mod has become the dumping ground for all new code in general and we need to change that"), their three cards answered the same day
+(fh-launch-home: "Split it, as a slice of its own"; fh-world-settings-hidden: "Hidden without the world part (as built)"; fh-merchants-home: "Stay in the core (as built)") and their word to go on with
+fh-s7 and fh-s8 before one commit: slice fh-s6.2, slice fh-s7 and slice fh-s8 (docs/development/framework-homes.md). Missiles join the world part, process plants become a part of their own that loads
+only with D'thorga Chemistry, and the vehicle part gives sixteen files to the one mod that used each. Update D'thorga Signals and Society to 0.578.0, Submarines to 0.36.0 and Farming to 0.24.0 at the
+same time. What stayed in the core, how the uses of the moved code were turned round, loading plants with Chemistry alone, and which files of the vehicle part moved are the agent's choices, for the
+owner to revise; three cards ask about them (fh-plants-other-mods, fh-vehicles-own-code, fh-vehicle-defs-sort). No setting is added, removed or given a new default; two are no longer shown where
+nothing reads them.
+
+### Changed
+
+- **Process plants and our own pipes now load only with D'thorga Chemistry.** That is the works with their stores, hatches and readings, the gas, liquid and heated pipes, and the chemistry sums behind
+  them. With Chemistry active, nothing changes in play. Without it, nothing could make a plant or a pipe before either, and a game now starts with three fewer stores kept for each map, one fewer
+  change to the game's own code and two fewer alerts.
+- **Missiles now load with the world code**, so only with Vehicle Framework, D'thorga Signals and Society or D'thorga Industry: launch bays, strikes and missile defence, launch orders, the two keys,
+  standing orders and boats' launches. With any of the three active, nothing changes in play. Rocket launches, launch pads and missions stay for every mod, since the satellite kit launches through them.
+- **Two keys to launch a strike and What our nuclear warhead does to a town you cannot see are shown only with one of those three mods.** Both are under Missile and rocket launches in this mod's
+  settings. Nothing reads them otherwise. What you chose earlier is kept, and shows again once one of the three is active.
+- **Launch tubes, factions' own vessels, the bulk store, the articulated tow and the radar jam buttons left the vehicle systems for the mods that use them**: D'thorga Submarines, D'thorga Farming and
+  D'thorga Signals and Society. Nothing changes in play.
+
+### For modders
+
+- The classes of Phobos.Framework.Plants now ship in a code file of their own, PhobosFramework.Plants.dll, in the Framework's Mods/Plants folder, under the same names and namespace, and so do 29
+  game-free rules of Phobos.Framework.Rules, among them PlantRun, PlantSpec, ProcessPlant, ProcessVessel, Reaction, Substance, PipeNetRule, PipeDrawRule and HeatedStoreRule. The file is there only
+  while D'thorga Chemistry is active. A mod of yours that makes plants needs its package ID added to the Framework's load list: ask, or have your mod need D'thorga Chemistry.
+- New in the core, for code that must not name the plants part: PlantNetworks.Part (IPhobosPlantsPart: our pipes by a good's Def name, whether any plant or heated store exists), IPlantStoreFeed
+  (fill one store of a plant), IPhobosLaunchFuel with LaunchPoints.FuelOf (a launcher's propellant, ordered unloaded) and ISteadyLook.TimingLabel. Each is empty or null without the part.
+  IPlantNetwork, PlantNetworks.Register and VehiclePipeMeet stay in the core.
+- Designator_DeconstructDataCable, Designator_DeconstructLaid and LaidPieces stay in the core; Designator_DeconstructPipes is the plants part's, with LaidPipes.IsPipe where LaidPieces.IsPipe was.
+  PipeCell is declared beside CellGroupsRule now.
+- The plants part's Harmony ID is PhobosDthorga.Framework.Plants. Its four jobs, its texts and its 22 pictures moved to Mods/Plants/Common, every Def name and picture path unchanged.
+- Missile classes of Phobos.Framework.Launch ship in PhobosFramework.World.dll now: CompPhobosLaunchBay, MissileStrikes, MissileDefence, MissileOrders, TwoKeys, StandingOrders, LaunchBoats,
+  OrbitLoads, PhobosLaunchLoadExtension, PhobosStrikeMission and WorldObject_PhobosMissile, with BallisticRule, LongLatBoxRule, MissileDefenceRule, MissileCruiseRule, StandingOrderRule and WarheadRule.
+- WorldComponent_PhobosMissions.StrikeWaitingAt is PhobosStrikeMission.WaitingAt. PhobosMissionKindDefOf.PhobosMission_Strike is PhobosStrikeKindDefOf.PhobosMission_Strike. The strike's icons are
+  StrikeIcons, in the world part; LaunchIcons keeps ChooseLoad, KeepLoaded and Unload.
+- New on PhobosMission and MissionWorker, for a mission kind of your own: SameSalvoAs, PadChanging, SaysHoldCleared and the hook MissionWorker.WaitsForPlace. INumberedPad and
+  LaunchPoints.GiveNumbers are public.
+- Out of the vehicle part, each under its old name and namespace: CompPhobosLaunchTubes, GameComponent_PhobosStandingOrders, the factions' vessels classes, FactionVesselRule, and the hull's inputs
+  and effects are in D'thorga Submarines' code file; CompPhobosBulkStore, FieldConditions and the articulated tow in D'thorga Farming's; the radar jam buttons, RemoteCover, RemoteCoverRule, CommsInput
+  and VehicleComms in Signals and Society's vehicle tie-in.
+- Public now in the vehicle part: CompPhobosSubmersible.UnderWay and AskedSpeedShare, CompPhobosHitch.Couple, and VehicleNotices with Send and Tell.
+
+### Tools
+
+- scripts/framework-homes.py reads a part of the Framework as it reads the core: list, folder and rules take --part, and the new sort names the one mod each file of a part is for.
+
+### Save compatibility
+
+- **Safe to update mid-game, with D'thorga Signals and Society 0.578.0, Submarines 0.36.0 and Farming 0.24.0 updated together.** Every class keeps its full name, so plants, pipes, launch bays,
+  missions, launch tubes and standing orders load as they were. An older build of one of those mods beside this Framework would not find the classes it names.
+- **A save with our pipes or plants needs D'thorga Chemistry active, as it did before**: they were Chemistry's buildings already.
+
 ## [0.957.0] - 2026-12-28 - Draft
 
 The owner's direction of 28 Dec 2026 ("The Framework mod has become the dumping ground for all new code in general and we need to change that"), their three cards answered the same day (fh-line-settings:

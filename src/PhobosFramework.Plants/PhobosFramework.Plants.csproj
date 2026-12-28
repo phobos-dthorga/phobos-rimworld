@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- D'thorga Framework's plants part (docs/development/framework-homes.md, slice fh-s7): process plants, their stores, hatches and
+       hands, and our own gas, liquid and heated pipes. Its own assembly in Mods/Plants/<version>, which LoadFolders.xml loads only
+       while D'thorga Chemistry is active: the one mod whose Defs make a plant or a pipe today. It may use the core; the core never
+       names it, and what other code asks of our pipes and stores it asks through interfaces the core keeps (PlantNetworks). Every
+       class keeps the namespace it had in the core (Phobos.Framework.Plants), so a save finds it as before. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Phobos.Framework</RootNamespace>
+    <AssemblyName>PhobosFramework.Plants</AssemblyName>
+    <ModFolder>PhobosFramework</ModFolder>
+    <TieInFolder>Mods/Plants/</TieInFolder>
+    <UsesHarmony>true</UsesHarmony>
+    <Version>0.958.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../PhobosFramework/PhobosFramework.csproj" Private="false" />
+  </ItemGroup>
+</Project>

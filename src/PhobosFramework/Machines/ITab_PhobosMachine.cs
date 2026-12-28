@@ -303,8 +303,9 @@ public static class MachineTabs
 {
     static MachineTabs()
     {
-        // Framework 0.831.0: a Chemistry works' readings join the model first, so each works gets its machine comp, and with it this tab.
-        int works = Plants.PlantMachines.Join();
+        // Framework 0.831.0: a Chemistry works' readings join the model first, so each works gets its machine comp, and with it this tab. The works are the
+        // plants part's (0.958.0), which is asked through the core's own interface and is not there without a mod that makes plants.
+        int works = Plants.PlantNetworks.Part?.JoinMachines() ?? 0;
         if (works > 0) FrameworkMod.Logger.Debug("readings of " + works + " kinds of works joined the machine model");
         int added = 0;
         foreach (ThingDef def in DefDatabase<ThingDef>.AllDefsListForReading)

@@ -257,7 +257,7 @@ public sealed partial class CompPhobosHitch : VehicleComp
 
     /// <summary>Puts the trailer straight behind the vehicle and holds it there. False, with nothing changed, when its place is blocked.
     /// Also the self-test's way in.</summary>
-    internal bool Couple(VehiclePawn candidate)
+    public bool Couple(VehiclePawn candidate)
     {
         if (Geometry(candidate) is not { } props || !Vehicle.Spawned) return false;
         (double hx, double hz) = HitchPoint();

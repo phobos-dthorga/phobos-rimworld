@@ -4,6 +4,26 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.36.0] - 2026-12-28 - Draft
+
+Needs D'thorga Framework 0.958.0. Slice fh-s8 of docs/development/framework-homes.md, on the owner's direction of 28 Dec 2026 that a mod's own code lives in that mod: the launch tubes, factions' own
+vessels and the hull's inputs and effects moved here from the Framework's vehicle systems, since only this mod's boats use them. No setting is added, removed or given a new default.
+
+### Changed
+
+- **The launch tubes are this mod's own code now**: loading and firing, the tube page, standing orders and their sealed envelope. Nothing changes in play.
+- **Factions' own vessels and their berths are this mod's own code now.** Nothing changes in play.
+
+### For modders
+
+- CompPhobosLaunchTubes, GameComponent_PhobosStandingOrders, WorldComponent_PhobosFactionVessels, MapComponent_PhobosVesselBerth, FactionVesselRule, and the hull's inputs and effects ship in this
+  mod's code file, under the same names and namespaces. 71 texts moved with them.
+
+### Save compatibility
+
+- Safe to update mid-game. Update D'thorga Framework to 0.958.0 at the same time: every class keeps its full name, so loaded tubes, standing orders and factions' vessels load as they were, but this
+  mod's older build beside the new Framework would not find them.
+
 ## [0.35.1] - 2026-12-28 - Draft
 
 Needs D'thorga Framework 0.954.0. Slice fh-s2.2 of docs/development/framework-homes.md, on the owner's direction of 28 Dec 2026: the rooms that close and the hull plans this mod's submarine is built on

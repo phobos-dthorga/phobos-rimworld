@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A bulk store's own lines, and the articulated tow's (here from D'thorga Framework's vehicle part: only this mod's machines use them). -->
+  <!-- Bulk holds (Framework 0.182.0): grain tanks, chaser bins, field bins and silos that hold loose goods by amount and pour them.
+       docs/development/farming-batch-one.md, "The bulk grain hold". -->
+  <PhobosBulk_DeconstructWarning>{HOLD} still holds {WHAT}. Taken down as it is, at most {HEAPS} heaps would be saved and the rest lost: pour it out first.</PhobosBulk_DeconstructWarning>
+  <PhobosBulk_LineAired>Air is blowing through it: it keeps longer.</PhobosBulk_LineAired>
+  <PhobosBulk_LineNotAired>No power for its fan: it keeps no longer than in the open.</PhobosBulk_LineNotAired>
+  <!-- Framework 0.195.0: an articulated vehicle's halves. -->
+  <PhobosArticulated_NoRoom>{VEHICLE} has no room behind it for its rear half. Clear the cells behind it; it will try again.</PhobosArticulated_NoRoom>
+  <PhobosArticulated_HitchTaken>{VEHICLE} cannot be joined to its rear half while {TRAILER} is on its pivot. Unhitch {TRAILER}; it will try again.</PhobosArticulated_HitchTaken>
+</LanguageData>

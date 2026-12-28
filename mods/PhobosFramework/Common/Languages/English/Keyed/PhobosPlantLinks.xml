@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- What stays in the core of the process plants' texts (Framework 0.958.0; the rest went to the plants part, Mods/Plants): what another mod's network is called, the log's heading, and the plumbing feed's lines, which tie-ins loaded without the plants part ask for. -->
+  <!-- A store joined to another mod's network (Framework 0.670.0): {NETWORK} is its name, such as "Rimefeller's oil pipeline". -->
+  <PhobosPlant_RimefellerPipeline>Rimefeller's oil pipeline</PhobosPlant_RimefellerPipeline>
+  <!-- The machine's log, and what people are called for (Framework 0.427.0). -->
+  <PhobosPlant_Log>What has happened</PhobosPlant_Log>
+  <!-- A machine filled from the plumbing (Framework 0.438.0, with Dubs Bad Hygiene). -->
+  <PhobosPlantWater_Connected>Water: connected</PhobosPlantWater_Connected>
+  <PhobosPlantWater_NoPlumbing>Water: no plumbing with a water tower reaches it</PhobosPlantWater_NoPlumbing>
+  <PhobosPlantWater_TowersEmpty>Water: the towers are empty</PhobosPlantWater_TowersEmpty>
+  <PhobosPlantWater_OwnWell>Water: from its own shallow well</PhobosPlantWater_OwnWell>
+</LanguageData>

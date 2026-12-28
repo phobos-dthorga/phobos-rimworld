@@ -104,11 +104,8 @@ public class CompPhobosLinePump : ThingComp
 
     IEnumerable<IPlantNetwork> Joined => Props.networks.Select(PlantNetworks.Of).OfType<IPlantNetwork>().Where(net => net.Joined(parent));
 
-    PhobosPipedDef? Good => Props.pipedGood.NullOrEmpty() ? null
-        : (PhobosPipedDef?)DefDatabase<PhobosLiquidDef>.GetNamedSilentFail(Props.pipedGood) ?? DefDatabase<PhobosGasDef>.GetNamedSilentFail(Props.pipedGood);
-
-    MapComponent_PhobosPipes PipesOf(PhobosPipedDef good) =>
-        MapComponent_PhobosPipes.For(parent.Map, good is PhobosLiquidDef liquid ? liquid.heated ? PipeKind.Heated : PipeKind.Liquid : PipeKind.Gas);
+    /// <summary>Our own pipes, where the plants part is loaded and knows this pump's good (Framework 0.958.0: it is asked through the core's interface).</summary>
+    IPhobosPlantsPart? OwnPipes => !Props.pipedGood.NullOrEmpty() && PlantNetworks.Part is { } part && part.KnowsGood(Props.pipedGood) ? part : null;
 
     /// <summary>One that sends fills its tank from the pipes at home, leaving there what it was told to.</summary>
     internal void Fetch()
@@ -126,8 +123,8 @@ public class CompPhobosLinePump : ThingComp
             Add((float)net.Take(parent, Math.Min(Room, Math.Max(0, net.Has(parent) - keep))));
         }
         // Our own pipes' tanks each have a level of their own that they keep.
-        if (Room > 0f && Good is { } good)
-            Add((float)PipesOf(good).TakeForVehicle(parent, parent.OccupiedRect(), good, Room * Props.kilogramsPerUnit, out _, out _) / Props.kilogramsPerUnit);
+        if (Room > 0f && OwnPipes is { } pipes)
+            Add((float)pipes.TakeFromPipes(parent, parent.OccupiedRect(), Props.pipedGood, Room * Props.kilogramsPerUnit, out _, out _) / Props.kilogramsPerUnit);
     }
 
     internal void Sent(double units, int onTheWay)
@@ -158,9 +155,9 @@ public class CompPhobosLinePump : ThingComp
             piped = true;
             Drop((float)net.Give(parent, Math.Min(Held, net.Room(parent))));
         }
-        if (Good is { } good && Held > 0f)
+        if (OwnPipes is { } pipes && Held > 0f)
         {
-            Drop((float)PipesOf(good).GiveFromVehicle(parent, parent.OccupiedRect(), good, Held * Props.kilogramsPerUnit, out VehiclePipeMeet meet, out _) / Props.kilogramsPerUnit);
+            Drop((float)pipes.GiveToPipes(parent, parent.OccupiedRect(), Props.pipedGood, Held * Props.kilogramsPerUnit, out VehiclePipeMeet meet, out _) / Props.kilogramsPerUnit);
             piped |= meet is VehiclePipeMeet.Moved or VehiclePipeMeet.Full;
         }
         if (!piped) SetOut();

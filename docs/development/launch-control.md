@@ -586,7 +586,7 @@ half-done Framework version was in the owner's checkout.
 
 | Rows | Where |
 | --- | --- |
-| LC23a | `src/PhobosFramework/Launch/StrikeMissions.cs`: `PhobosStrikeMission`, `MissionWorker_Strike`, `IPhobosStrikePoint`; the kind `PhobosMission_Strike` in `Missions.xml` |
+| LC23a | `src/PhobosFramework.World/Launch/StrikeMissions.cs`: `PhobosStrikeMission`, `MissionWorker_Strike`, `IPhobosStrikePoint`; the kind `PhobosMission_Strike` in `Missions.xml` |
 | LC23b | `TwoKeys.NeededPlanned` and `CallPlanned`; `CompPhobosLaunchBay.CallKeys` and its keys lamp |
 | LC23c | The sums in `src/PhobosRadio/Space/StrikeTrial.cs` and `src/PhobosRadio/Rules/MissileWarningRule.cs`; the steps in `Window_LaunchControl.Strike.cs`; the rings and marks in `LaunchControlMarks.cs` |
 | LC23d | `MissileDefence.RadarOn`, given by `RadioMissiles`; the tile in `LaunchBoard.cs` |
@@ -676,7 +676,7 @@ half-done power lines kept the owner's checkout from building.
 | Rows | Where |
 | --- | --- |
 | LC24, LC24a | `LaunchBoard.cs`: a tile's pill for how many a tube holds |
-| LC25, LC25a, LC28a | `src/PhobosFramework/Launch/LaunchBoats.cs`: `PatrolBox`, `PatrolBoxes`; the sums in `Rules/LongLatBoxRule.cs` |
+| LC25, LC25a, LC28a | `src/PhobosFramework.World/Launch/LaunchBoats.cs`: `PatrolBox`, `PatrolBoxes`; the sums in `Rules/LongLatBoxRule.cs` |
 | LC26, LC27, LC30 | `CompPhobosLaunchTubes.Page.cs` answers as `IPhobosLaunchBoat`; `src/PhobosRadio/Space/LaunchBoatPage.cs` puts it in words |
 | LC28, LC29 | `StrikeTrial.cs` plans the salvo; `TwoKeys.TurnAboard` and `MissionWorker_Strike` launch it; `MissionWorker.OrderAtOnce` puts decoys first |
 | The page | `Window_LaunchControl.Boat.cs`; her box and reach on both maps in `LaunchControlMarks.cs` |

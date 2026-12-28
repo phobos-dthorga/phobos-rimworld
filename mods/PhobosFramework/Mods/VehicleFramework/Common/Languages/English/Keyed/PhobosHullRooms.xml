@@ -52,7 +52,6 @@
   <PhobosHullRooms_YardQuieter>Built in the yards of {FACTION}: a little quieter than others of her class.</PhobosHullRooms_YardQuieter>
   <PhobosHullRooms_YardLouder>Built in the yards of {FACTION}: a little louder than others of her class.</PhobosHullRooms_YardLouder>
   <PhobosHullRooms_YardAsHerClass>Built in the yards of {FACTION}: as quiet as others of her class.</PhobosHullRooms_YardAsHerClass>
-  <PhobosFactionVessels_Taken>The {VEHICLE} of {FACTION} is ours now.</PhobosFactionVessels_Taken>
 
   <!-- Her window (Framework 0.804.0, SB8). -->
   <PhobosHullWindow_Open>Her window</PhobosHullWindow_Open>

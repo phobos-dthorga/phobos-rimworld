@@ -19,8 +19,8 @@
   ],
   "lora": "phobos-private-house-v2.safetensors",
   "art_plan": {
-   "item": "WarheadKind.Nuclear, the warhead mark LaunchIcons.For gives the nuclear strike missile (PhobosRadio_NuclearMissile) on the choose-a-load menu; until picked it shows the missile's own picture",
-   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Launch/WarheadNuclear.png",
+   "item": "WarheadKind.Nuclear, the warhead mark StrikeIcons.For gives the nuclear strike missile (PhobosRadio_NuclearMissile) on the choose-a-load menu; until picked it shows the missile's own picture",
+   "ships_as": "mods/PhobosFramework/Mods/World/Common/Textures/Phobos/Framework/UI/Launch/WarheadNuclear.png",
    "pixels": 128,
    "cut": "sprite",
    "why": "docs/development/strategic-submarine-tubes.md, TB9d (Framework 0.757.0): the fourth warhead, the owner's yes of 17 Dec 2026 to an icon of its own like the other three. An icon only, so a local night run (assets/AGENTS.md); same style, references and wording pattern as night 36's three warhead marks",

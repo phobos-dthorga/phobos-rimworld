@@ -16,10 +16,16 @@ components and 17 patched methods now load only with Vehicle Framework, Signals 
 **the end of `fh-s3`** on the owner's three cards (`Operations` with the world part, `Computing` stays as a kit, two power line
 settings hidden without Signals and Society) and **the end of `fh-s5`**: eleven more rules to the mod that uses each
 ([as built](#the-last-rules-as-built-fh-s52-fh-s54-fh-s55)). **The core went from 1,110 files to 788**, about 39,000 lines
-fewer. **Three cards wait**, each on a choice the agent made while building: `fh-world-settings-hidden`, `fh-merchants-home` and
-`fh-launch-home` (`Launch` stayed whole in the core, for the satellite kit). The owner answered `fh-rooms-without-vf` the same
-day (whoever is held in a closed room is lost with the vehicles when Vehicle Framework itself is removed).
-What is left is `fh-s7` to `fh-s9` in `config/designs/fh.json`, and `fh-s6.2` if the owner splits `Launch`. **The owner
+fewer. The owner answered `fh-rooms-without-vf` the same day (whoever is held in a closed room is lost with the vehicles when
+Vehicle Framework itself is removed), and then the three cards that build had left: hidden settings stay hidden, merchants stay
+in the core, and **`Launch` is split**.
+**Framework 0.958.0 built the next three slices in one commit** (the owner, 28 Dec 2026: "continue with `fh-s7` and then `fh-s8`
+afterwards, too, before doing one final commit"): **`fh-s6.2`**, missiles to the world part
+([as built](#launch-split-as-built-fh-s62)); **`fh-s7`**, process plants as a part of their own, loaded only with D'thorga
+Chemistry ([as built](#the-plants-part-as-built-fh-s7)); and **`fh-s8`**, the vehicle part read file by file and its one-mod
+files moved ([as built](#the-vehicle-part-sorted-as-built-fh-s8)). **The core is now 713 files and about 89,800 lines**, from
+1,110 and 143,000. **Three cards wait**: `fh-plants-other-mods`, `fh-vehicles-own-code` and `fh-vehicle-defs-sort`.
+What is left is `fh-s9` in `config/designs/fh.json` (the measured starts), and what those cards bring. **The owner
 answered all six cards on 28 Dec 2026** ("The owner's choices", below): the buildings the core carries follow their code, the
 shared world code and process plants each become a part of the Framework, the kits promised to other authors stay, and the
 vehicle part is sorted in its own round, and **the rule is now a shared rule for every game** (card `fh-shared-rule`;
@@ -99,8 +105,8 @@ in the core"), on the owner's words above.
 | `fh-s4` | Medical's `Protection` moves into D'thorga Medical | **Built** (Framework 0.948.0, Medical 0.57.0) |
 | `fh-s5` | Each rule one mod alone uses moves to that mod's own `Rules/`, its tests with it. **`fh-s5.1` is built**: 73 of the vehicle part's, with 69 test files (Framework 0.951.0). **`fh-s5.3` is built**: 33 of Signals and Society's, with 32 test files (Framework 0.952.0, Signals and Society 0.575.0, Industry 0.11.2). `fh-s5.2` is the 14 vehicle rules a core file that stays still uses; `fh-s5.5` the 11 of Signals and Society's still held back the same way (three by `Operations`; `PowerLineRule` and `PowerStationRule` went with `fh-s3.3`; originally five by `Operations` and `PowerLines`, which wait for `fh-s3.3` and `fh-s3.4`; eight by `HallRule` and other core rules; the four tape rules went with `fh-s3.2`); `fh-s5.4` the small mods' eight. **`fh-s5.2`, `fh-s5.4` and `fh-s5.5` are built** as far as each rule is free to go (Framework 0.957.0; [as built](#the-last-rules-as-built-fh-s52-fh-s54-fh-s55)) | **Built**; the rules a core file still uses stay |
 | `fh-s6` | The world part: territory, trade, dispatches, the sky, the sea, what each side knows and factions' plans of attack, loaded only with a mod that uses them. **Built** (Framework 0.957.0; [as built](#the-world-part-as-built-fh-s6)). `Launch` and `WorldLines` stayed in the core | **Built**; `fh-s6.2`, splitting `Launch`, waits for card `fh-launch-home` |
-| `fh-s7` | Process plants as a part, loaded with D'thorga Chemistry and the others that use them | Nothing (the owner: a part of the Framework) |
-| `fh-s8` | The vehicle part sorted the same way: 136,000 lines, some of them our own vehicles' and not every vehicle's | The core's moves first (the owner: stay, and sort in its own round) |
+| `fh-s7` | Process plants as a part, loaded with D'thorga Chemistry. **Built** (Framework 0.958.0; [as built](#the-plants-part-as-built-fh-s7)) | Card `fh-plants-other-mods`, on other authors' mods |
+| `fh-s8` | The vehicle part sorted the same way. **Built** as far as the code tells (Framework 0.958.0, Submarines 0.36.0, Farming 0.24.0, Signals and Society 0.578.0; [as built](#the-vehicle-part-sorted-as-built-fh-s8)): 16 files moved | Cards `fh-vehicles-own-code` and `fh-vehicle-defs-sort` |
 | `fh-s9` | Measured: the three starts of `fwc-s4` before the moves, and again after | The night queue |
 
 - **Each move is one commit**: the files, the uses turned round, the Defs that go with them, both mods' versions and changelogs
@@ -332,16 +338,18 @@ Industry** is active. Every class kept its namespace and name, so no save needs 
 
 - **Stayed in the core, against the slice's first name** [A]:
   - **`Launch`** (22 files). The satellite kit, promised to other authors on the Framework alone, launches through five of its
-    files. The other fifteen are missiles', and could follow: card `fh-launch-home`, slice `fh-s6.2`.
+    files. The other fifteen are missiles', and could follow: card `fh-launch-home`, slice `fh-s6.2`. **The owner chose the
+    split, and it is built** ([as built](#launch-split-as-built-fh-s62)).
   - **`WorldLines`** (20 files). The hygiene tie-in loads without the world part and lays water lines with it, and the line
     example mod builds on it.
   - **Merchants and town shops** (three files of `Trade`). They sell every mod's goods through data: D'thorga Medical's
-    supplier is one of the merchants. Card `fh-merchants-home`.
+    supplier is one of the merchants. Card `fh-merchants-home`: the owner's answer, "Stay in the core (as built)".
   - **Six files of `WorldMap`** the core itself reads: world places, a tile's air, sea and ground, a caravan's hands, and the
     hook Industry's halls fill.
 - **The settings window and the wizard** [A]: without the part, the sections "Territory" and "Flights over the world map" and
   all of "Other factions" but "Introduce new merchants" are not drawn, and nine wizard questions are not asked. Nothing reads
-  those settings then. A value chosen earlier is kept. Card `fh-world-settings-hidden` asks whether hidden is right.
+  those settings then. A value chosen earlier is kept. Card `fh-world-settings-hidden`: the owner's answer, "Hidden without
+  the world part (as built)".
 - **What a game with the Framework and none of the three mods no longer has**: factions holding land, slower crossing, losing
   the way at night, towns' kinds and losses, factions' plans of attack and a raid letter's reason, help called from other
   factions, the picture of the sky, remote trade and town trucks. Most needed a vehicle or a radio to matter. **Two did not**
@@ -388,6 +396,99 @@ by files that went there.
 - **Every test file moved whole**: 7,635 rule tests ran after the move, in nine projects, and the one test changed was a path
   to a moved Def file.
 
+## Launch split, as built (`fh-s6.2`)
+
+Framework 0.958.0, on the owner's card `fh-launch-home` ("Split it, as a slice of its own"). [A] marks the agent's choices.
+
+- **What moved to the world part**: eleven files of `Launch` and the missile debug actions (about 1,930 lines): launch bays,
+  missile strikes and defence, orders, the two keys, standing orders, boats' launches, orbit loads, the launch load extension
+  and the missile on the world map; **six rules** only they use (`BallisticRule`, `LongLatBoxRule`, `MissileDefenceRule`,
+  `MissileCruiseRule`, `StandingOrderRule`, `WarheadRule`); `Missiles.xml`, `TwoKeys.xml` and the strike mission's kind; 84
+  texts (70 more, the launch tubes', went on to D'thorga Submarines in `fh-s8`); and six pictures with their records.
+- **What stayed, and why it is eleven files, not the card's five** [A]: the satellite kit launches through `LaunchKit`,
+  `LaunchPoints`, `Missions`, the launch look and the icons, and reading showed those five pull in six more (`LaunchPlay`,
+  `MissionPlanning`, the hatch, the backblast, the carrier interface and the propellant Def).
+- **The core's uses, turned round** [A], each in a core file already there:
+
+| The core needed | Now |
+| --- | --- |
+| Whether two missions are one salvo; what a mission does when its pad changes | `PhobosMission.SameSalvoAs` and `PadChanging`, which the strike mission overrides |
+| Why a boat's mission waits for her patrol box | `MissionWorker.WaitsForPlace`, a hook the part fills |
+| Whether a cleared hold is announced | `MissionWorker.SaysHoldCleared` |
+| The strike's icons | The part's own `StrikeIcons`; the core's `LaunchIcons` keeps the three a satellite launcher shows |
+
+- **For modders**: `WorldComponent_PhobosMissions.StrikeWaitingAt` is `PhobosStrikeMission.WaitingAt`;
+  `PhobosMissionKindDefOf.PhobosMission_Strike` is `PhobosStrikeKindDefOf.PhobosMission_Strike`. Namespaces are as before.
+- **Two settings are hidden without the world part** [A], as the card answered for the others: "Strike launches need two keys"
+  and the nuclear town choice. Nothing reads them then; a value chosen earlier is kept.
+- **Held back in the core**: eleven rules the first list named, each because another core rule or folder uses it (`DarkAimRule`
+  and `OrbitRule` through `AttackRunRule`, `CargoRule` through the goods rules, and others).
+
+## The plants part, as built (`fh-s7`)
+
+Framework 0.958.0, on the owner's card `fh-plants`. [A] marks the agent's choices.
+
+- **What it is**: `src/PhobosFramework.Plants` builds `PhobosFramework.Plants.dll` into `mods/PhobosFramework/Mods/Plants/1.7`,
+  with its Defs, texts and pictures in `Mods/Plants/Common`. `LoadFolders.xml` loads both **only while D'thorga Chemistry is
+  active**.
+- **What moved**: 28 of the core's 30 `Plants` files (the plant comp and its window, stores, hatches, hands, jobs, sounds,
+  breaches, the three pipe networks, their placing and undersides), **29 rules** (the chemistry engine, the pipes' rules and
+  the plant's scenes: about 5,300 lines), four jobs and work givers, 159 texts and 22 pictures with their records. About 12,000
+  lines in all. Every class keeps its namespace, so no save converts.
+- **What a game without D'thorga Chemistry no longer loads**: three map components (gas, liquid and heated pipes, made for
+  every map before), one patch on the game's rule for what a new building takes up, two alerts, two start-up classes and four
+  jobs. Nothing a player could have used: no Def made a plant or a pipe without Chemistry.
+- **Loaded with Chemistry alone** [A]. Another author's mod cannot switch the part on by itself, since the list is in our own
+  load file: card `fh-plants-other-mods`.
+- **The outside uses, turned round** [A]. Two files stay in the core's `Plants` folder, since tie-ins loaded without the part
+  ask through them: `PlantLinks.cs` and `Pipes/LaidPieces.cs`.
+
+| Who asked | Now |
+| --- | --- |
+| The world line pump and a vehicle tank's port, meeting our pipes | `IPhobosPlantsPart.TakeFromPipes` and `GiveToPipes`, by the good's defName, through `PlantNetworks.Part` (null without the part: no pipe is met) |
+| The machine tab, joining each works' readings first | `IPhobosPlantsPart.JoinMachines` |
+| The settings window: is there a plant, a heated store, and the heater's steps | `AnyPlant`, `AnyHeating`, `HeaterSteps` on the same interface |
+| The timing report, counting a works as working or at rest | `ISteadyLook.TimingLabel`, which the plant comp gives |
+| Launch control's "Unload fuel" button | `IPhobosLaunchFuel` and `LaunchPoints.FuelOf`, in the core's `LaunchPoints.cs` |
+| The hygiene tie-in filling a plant's store from the plumbing | `IPlantStoreFeed`, which the plant comp implements |
+| Data cable's plans and its deconstruct tool, which shared a file with the pipes' | `LaidPieces` keeps the cable's half in the core; the pipes' half is the part's `LaidPipes` |
+
+- **Why interfaces and not a reference**: a class whose field or base type comes from a code file that is not loaded fails as
+  the game reads its own file, and the game then refuses that whole file. So the hygiene tie-in, which loads without
+  Chemistry, may not hold a plant comp in a field.
+- **One cell type stayed**: `PipeCell` moved from `PipeNetRule` into the core's `CellGroupsRule`, since the data cable uses it.
+- **No setting is hidden by this slice**: the heater's setting already showed only where some plant or pipe is heated.
+- **Tests**: the plant rules' tests stay in `tests/PhobosFramework.Rules.Tests`, which takes the part's rules by glob; one test
+  of the propellant rule moved there from the Radio's physics tests.
+
+## The vehicle part sorted, as built (`fh-s8`)
+
+Framework 0.958.0, Submarines 0.36.0, Farming 0.24.0, Signals and Society 0.578.0. [A] marks the agent's choices.
+
+- **The tool reads a part as it reads the core** [A]: `python scripts/framework-homes.py list|folder|rules --part "vehicle part"`,
+  and `sort --part ...`, which names the one mod each file is for. A file is one mod's when every project and Def that uses it
+  is that mod's, and so is every other file of the part that uses it. The part's own tie-ins and its own Defs keep a file
+  where it is. The parts are named in the table's `parts`.
+- **What the code shows** [observed]: of the vehicle part's 796 files (about 148,000 lines), **26 were one mod's**. The other
+  770 are used by several mods, by the part's own tie-ins, or are named by the part's own Defs.
+- **Moved, 16 files (about 3,100 lines)**:
+
+| To | What |
+| --- | --- |
+| D'thorga Submarines | The launch tubes (four files, about 1,050 lines, with the standing orders' game component), factions' vessels and their rule, the hull's inputs and effects; 71 texts |
+| D'thorga Farming | The bulk store comp, field conditions, the articulated tow; five texts |
+| Signals and Society's vehicle tie-in | The radar jam buttons, cover for a vehicle driven by radio and its rule, the comms input and vehicle comms; seven texts |
+
+- **Made public for them** [A]: `CompPhobosSubmersible.UnderWay` and `AskedSpeedShare`, `CompPhobosHitch.Couple`, and
+  `VehicleNotices` with its `Send` and `Tell`.
+- **Not moved: ten files (951 lines) that are D'thorga Vehicles'**, which has no code file to take them (the tiltrotor, the
+  propellers, the loading chute, a trailer set up, paste baked, research that any of several projects opens, the pipe port).
+  Card `fh-vehicles-own-code`.
+- **Not read: the part's own Defs.** A system the part defines for one mod's vehicles alone keeps its code in the part, and the
+  code cannot tell. Card `fh-vehicle-defs-sort` asks whether to read them.
+- **No check holds the vehicle part yet** [A]: its folders have no homes in the table, so the gate's step is of the core
+  alone. Homes for a part's folders wait for the two cards.
+
 ## The owner's choices
 
 **All six were answered on 28 Dec 2026**, each as the agent leaned. They are recorded here, in the list and in the homes
@@ -406,7 +507,16 @@ table, and their cards are gone from `config/decisions.json`. **A seventh, `fh-r
 | `fh-operations-home` | **"With the world part (fh-s6)"**: factions' plans of attack and the raids' accounts moved there whole (Framework 0.957.0) |
 | `fh-computers-kit` | **"Stay in the Framework, as the satellite kit does"**: the computers kit stays in the core, so another author can build on it with the Framework alone |
 
-The last three were answered on 28 Dec 2026 too, after `fh-s3.3`, each as the agent leaned.
+| `fh-world-settings-hidden` | **"Hidden without the world part (as built)"** |
+| `fh-merchants-home` | **"Stay in the core (as built)"** |
+| `fh-launch-home` | **"Split it, as a slice of its own"**: `fh-s6.2`, built in Framework 0.958.0 |
+
+The three before those were answered on 28 Dec 2026 too, after `fh-s3.3`, each as the agent leaned, and so were the last three,
+after `fh-s6.1`.
+
+**Three wait** in `config/decisions.json`, from Framework 0.958.0: `fh-plants-other-mods` (the plants part loads with Chemistry
+alone: lean, as built), `fh-vehicles-own-code` (ten files of D'thorga Vehicles' in the vehicle part: lean, stay) and
+`fh-vehicle-defs-sort` (read the vehicle part's Defs next: lean, yes, as a report first).
 
 The questions as they were asked:
 

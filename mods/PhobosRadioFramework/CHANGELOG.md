@@ -5,6 +5,28 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.578.0] - 2026-12-28 - Draft
+
+Needs D'thorga Framework 0.958.0. Slice fh-s6.2, slice fh-s7 and slice fh-s8 of docs/development/framework-homes.md, on the owner's direction of 28 Dec 2026 and their card fh-launch-home ("Split it"):
+missiles moved to the Framework's world part and process plants to a part of their own, so this mod is built again to find them, and five files of the Framework's vehicle systems that only this
+mod's vehicle tie-in used moved here. No setting is added, removed or given a new default.
+
+### Changed
+
+- **Built for D'thorga Framework 0.958.0.** Launch control, launch bays and strike missions work as before; their code is in the Framework's world part, which loads whenever this mod is active.
+- **A vehicle's radar jam buttons and the cover a vehicle driven by radio keeps to are this mod's own code now**, with Vehicle Framework. Nothing changes in play.
+- **Two keys to launch a strike and What our nuclear warhead does to a town you cannot see**, two settings in D'thorga Framework's window, are shown there while this mod is active.
+
+### For modders
+
+- RadarJamButtons, RemoteCover, RemoteCoverRule, CommsInput and VehicleComms ship in this mod's vehicle tie-in (PhobosRadio.Vehicles.dll), under the same names and namespaces. Seven texts of the jam
+  buttons moved with them.
+- Launch control's Unload fuel button asks the launcher through the Framework's IPhobosLaunchFuel, and no longer names CompPhobosLaunchPropellant.
+
+### Save compatibility
+
+- Safe to update mid-game. Update D'thorga Framework to 0.958.0 at the same time: with an older Framework this version would not load.
+
 ## [0.577.1] - 2026-12-28 - Draft
 
 Needs D'thorga Framework 0.957.0. This is slice fh-s6.1 of docs/development/framework-homes.md, on the owner's direction of 28 Dec 2026: the world code this mod builds on (territory, towns, plans of attack,

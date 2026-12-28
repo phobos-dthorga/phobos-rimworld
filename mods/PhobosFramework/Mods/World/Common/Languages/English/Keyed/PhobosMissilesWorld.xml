@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Texts only the Framework's world part and the mods that load it ask for, cut out of the core's PhobosMissiles.xml when missiles, their strikes and the launch keys moved (Framework 0.958.0; docs/development/framework-homes.md, slice fh-s6.2). The keys are as they were. -->
+  <!-- A launch bay, our missile and a missile defence (Framework 0.747.0; docs/development/strategic-submarine-tubes.md). -->
+  <PhobosLaunchBay_NotLoaded>No missile is loaded.</PhobosLaunchBay_NotLoaded>
+  <!-- What a planned launch calls a bay and a tube: "strike silo 4", "tube 3 of Audeamus". -->
+  <PhobosLaunchBay_PadName>{BAY} {NUMBER}</PhobosLaunchBay_PadName>
+  <PhobosLaunchBay_NoPower>It has no power.</PhobosLaunchBay_NoPower>
+  <PhobosLaunchBay_NotHere>It cannot reach that place from here.</PhobosLaunchBay_NotHere>
+  <PhobosLaunchBay_TooNear>That is where the silo stands.</PhobosLaunchBay_TooNear>
+  <PhobosLaunchBay_OutOfReach>Out of reach: {KM} km, and it reaches {REACH} km.</PhobosLaunchBay_OutOfReach>
+  <PhobosLaunchBay_NothingThere>There is nothing there to strike.</PhobosLaunchBay_NothingThere>
+  <PhobosLaunchBay_Ours>That place is ours, or nobody's.</PhobosLaunchBay_Ours>
+  <PhobosLaunchBay_NoMapNoTown>Nobody here could see where it came down: a camp can be struck only while our people are there.</PhobosLaunchBay_NoMapNoTown>
+  <PhobosLaunchBay_FireLabel>Launch at a place</PhobosLaunchBay_FireLabel>
+  <PhobosLaunchBay_FireDesc>Choose a town or camp within {REACH} km. A faction we are not at war with becomes our enemy when it lands. The missile is thrown out of the silo, lights above it and climbs away; its warhead comes down there minutes later.</PhobosLaunchBay_FireDesc>
+  <PhobosLaunchBay_TargetLine>{KM} km: it would arrive in {TIME}.</PhobosLaunchBay_TargetLine>
+  <PhobosLaunchBay_Launched>The missile is away, bound for {PLACE}. It arrives in {TIME}.</PhobosLaunchBay_Launched>
+  <PhobosLaunchBay_ReadyStrike>Loaded with a {LOAD}: ready to launch at a place within {REACH} km.</PhobosLaunchBay_ReadyStrike>
+  <PhobosLaunchBay_StartsWar>Striking here starts a war: {FACTION} will become our enemy.</PhobosLaunchBay_StartsWar>
+  <PhobosLaunchBay_ChooseLabel>Keep loaded: {LOAD}</PhobosLaunchBay_ChooseLabel>
+  <PhobosLaunchBay_ChooseDesc>Choose which missile haulers bring to it. One already inside stays until it is fired or taken out.</PhobosLaunchBay_ChooseDesc>
+  <PhobosLaunchBay_KeepLoadedLabel>Keep it loaded</PhobosLaunchBay_KeepLoadedLabel>
+  <PhobosLaunchBay_KeepLoadedDesc>While on, haulers bring the chosen missile whenever it is empty.</PhobosLaunchBay_KeepLoadedDesc>
+  <PhobosLaunchBay_UnloadLabel>Take the missile out</PhobosLaunchBay_UnloadLabel>
+  <PhobosLaunchBay_UnloadDesc>Lift the missile out and set it down beside the silo, and stop keeping it loaded until you turn that back on.</PhobosLaunchBay_UnloadDesc>
+  <PhobosLaunchBay_Unloaded>The missile is out, beside the silo.</PhobosLaunchBay_Unloaded>
+  <PhobosLaunchBay_WaitingFor>Empty: waiting for a hauler to bring a {LOAD}.</PhobosLaunchBay_WaitingFor>
+  <PhobosLaunchBay_ReadyIntercept>Ready: fires by itself at a hostile missile the radar holds, coming down within {REACH} km.</PhobosLaunchBay_ReadyIntercept>
+  <PhobosMissile_NoRadar>Waiting for a radar: it can fire only at a missile a radar holds.</PhobosMissile_NoRadar>
+  <PhobosMissile_InspectFlying>Bound for {TO}: arrives in {TIME}, now {KM} km up.</PhobosMissile_InspectFlying>
+  <PhobosMissile_InspectStopped>Met by interceptors from {BY}.</PhobosMissile_InspectStopped>
+  <PhobosMissile_ArrivedLabel>Missile at {PLACE}</PhobosMissile_ArrivedLabel>
+  <PhobosMissile_StruckMap>Our missile came down at {PLACE}, and its warhead burst in the middle of it.</PhobosMissile_StruckMap>
+  <PhobosMissile_StruckUs>A missile came down at {PLACE}, and its warhead burst in the middle of it.</PhobosMissile_StruckUs>
+  <PhobosMissile_OnMountain>The missile came down on the mountain over the middle of {PLACE}. Its warhead burst on the rock, and nothing below it was hurt.</PhobosMissile_OnMountain>
+  <PhobosMissile_StruckTown>Our missile came down on {PLACE}. Word is that {COUNT} of its people were killed. The town will be slow to make that loss good.</PhobosMissile_StruckTown>
+  <PhobosMissile_TownDestroyed>Our missile came down on {PLACE}. Nothing of the town is left.</PhobosMissile_TownDestroyed>
+  <PhobosMissile_TownRuined>Our missile came down on {PLACE}. The town is gone, and only its ruin is left, deep in fallout.</PhobosMissile_TownRuined>
+  <PhobosMissile_NeighboursStruck>Its heat reached {COUNT} of the places nearby where you are, and fallout drifts onto them.</PhobosMissile_NeighboursStruck>
+  <PhobosMissile_HighBurst>A missile burst high above {PLACE}. Nobody below was hurt, but radios there went quiet, and the sky over the region is soaking up long-range radio.</PhobosMissile_HighBurst>
+  <PhobosMissile_DecoyOurs>Our decoy came down at {PLACE}, carrying nothing, as it was built to.</PhobosMissile_DecoyOurs>
+  <PhobosMissile_DecoyGoodwill>{FACTION} took being fired on badly, even with nothing aboard: they lost {COUNT} goodwill with us.</PhobosMissile_DecoyGoodwill>
+  <PhobosMissile_DecoyTheirs>A missile came down at {PLACE}, but it carried nothing: it was a decoy.</PhobosMissile_DecoyTheirs>
+  <PhobosMissile_StruckNothing>The missile came down at {PLACE}, but nobody was there any more.</PhobosMissile_StruckNothing>
+  <PhobosMissile_StoppedLabel>Missile stopped</PhobosMissile_StoppedLabel>
+  <PhobosMissile_StoppedTheirs>Interceptors from {BY} met the missile bound for {PLACE}, high above it, and smashed it.</PhobosMissile_StoppedTheirs>
+  <PhobosMissile_StoppedOurs>Our missile bound for {PLACE} was met by interceptors from {BY}, and smashed.</PhobosMissile_StoppedOurs>
+  <PhobosMissile_Engaged>Interceptors away from {PLACE}: {COUNT} sent at a missile coming down on us.</PhobosMissile_Engaged>
+  <!-- A vehicle's launch tubes (TB13), and their other loads (Framework 0.766.0, TB19). -->
+  <PhobosTubes_UnderIce>The ice above her is about {ICE} m thick, too thick to launch through. Her hull breaks {BREAKS} m.</PhobosTubes_UnderIce>
+  <PhobosTubes_NoOrbit>Nothing here knows how to put it in orbit.</PhobosTubes_NoOrbit>
+  <PhobosTubes_OrbitNotHere>A satellite can go up only from the planet's surface.</PhobosTubes_OrbitNotHere>
+  <!-- Framework 0.852.0: a boat's patrol box. -->
+  <PhobosPatrol_NotThere>{BOAT} is not in her patrol box yet.</PhobosPatrol_NotThere>
+  <PhobosPatrol_NoSea>There is no sea in that box.</PhobosPatrol_NoSea>
+  <PhobosPatrol_NotSurface>A patrol box must be on the planet's surface.</PhobosPatrol_NotSurface>
+  <!-- The short words of a silo's lamps on launch control's board (Framework 0.850.0). -->
+  <PhobosLaunchBay_Check_Keys>Keys</PhobosLaunchBay_Check_Keys>
+  <PhobosLaunchBay_Check_Radar>Radar</PhobosLaunchBay_Check_Radar>
+</LanguageData>

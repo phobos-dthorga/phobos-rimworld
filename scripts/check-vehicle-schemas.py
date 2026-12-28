@@ -66,7 +66,11 @@ EXTRA_CLASS_SOURCES = ('src/PhobosFramework.Vehicles/Defs/PowertrainDefs.cs',  #
                        'src/PhobosFramework/Machines/MachineSchema.cs',  # the shared inputs, conditions and effects (Framework 0.625.0)
                        'src/PhobosFramework/Machines/MachineNotices.cs',  # the message and letter effects, moved there (Framework 0.631.0)
                        'src/PhobosFramework/Machines/MachineSignals.cs',  # the sound, sound loop and fleck effects (Framework 0.784.0)
-                       'src/PhobosFramework/Machines/MachineDrive.cs')  # the drive and work inputs (Framework 0.784.0)
+                       'src/PhobosFramework/Machines/MachineDrive.cs',  # the drive and work inputs (Framework 0.784.0)
+                       # Framework 0.958.0 (slice fh-s8): what one mod alone reads left the vehicle part for that mod.
+                       'src/PhobosSubmarines/Schema/HullEffects.cs',  # a hull's fault effect
+                       'src/PhobosSubmarines/Schema/HullInputs.cs',  # a hull in water, at sea, at depth
+                       'src/PhobosRadio.Vehicles/CommsInput.cs')  # a vehicle's radio as an input
 # Framework 0.784.0: a body both kinds of machine inherit (hydraulics) is an abstract building system Def. The game finds an XML parent by its
 # Name alone, whatever kind of Def it is (Verse.XmlInheritance.GetBestParentFor), but the kit's resolve_defs looks among Defs of the child's
 # own kind, so gather() also offers each abstract building system as a vehicle system parent. Until the kit reads parents by name.

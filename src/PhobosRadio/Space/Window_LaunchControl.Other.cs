@@ -22,7 +22,7 @@ public sealed partial class Window_LaunchControl
 
     /// <summary>The kinds of mission that bring steps of their own, found once.</summary>
     static List<PhobosMissionKindDef> OtherKinds => otherKinds ??= DefDatabase<PhobosMissionKindDef>.AllDefsListForReading
-        .Where(static kind => kind != PhobosMissionKindDefOf.PhobosMission_Orbit && kind != PhobosMissionKindDefOf.PhobosMission_Strike && kind.Worker.OffersPlanning).ToList();
+        .Where(static kind => kind != PhobosMissionKindDefOf.PhobosMission_Orbit && kind != PhobosStrikeKindDefOf.PhobosMission_Strike && kind.Worker.OffersPlanning).ToList();
 
     /// <summary>The mission of another kind the steps plan, or null while they plan a satellite or a strike.</summary>
     MissionPlanning? Other => draft.Kind != null && draft.Kind == draft.Other?.Kind ? draft.Other : null;
@@ -39,7 +39,7 @@ public sealed partial class Window_LaunchControl
         if (KitRows.Toggle(Next(), "PhobosLaunchCtl_ForSatellite".Translate(), draft.Kind == null)) draft.Kind = null;
         Rect strike = Next();
         if (Strike == null && !StrikeTrial.Silos().Any() && StrikeTrial.Boats().Count == 0) KitRows.Unusable(strike, "PhobosLaunchCtl_ForStrike".Translate(), "PhobosLaunchCtl_NoStrikeSilo".Translate());
-        else if (KitRows.Toggle(strike, "PhobosLaunchCtl_ForStrike".Translate(), ForStrike)) draft.Kind = PhobosMissionKindDefOf.PhobosMission_Strike;
+        else if (KitRows.Toggle(strike, "PhobosLaunchCtl_ForStrike".Translate(), ForStrike)) draft.Kind = PhobosStrikeKindDefOf.PhobosMission_Strike;
         if (ForStrike) Strike ??= StrikeTrial.New();
         if (ForStrike && Strike == null) draft.Kind = null;
         foreach (PhobosMissionKindDef kind in OtherKinds)

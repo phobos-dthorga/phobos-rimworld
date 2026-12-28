@@ -7,8 +7,8 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 
 ## Read this first
 
-- **127 tie-in folders across eleven mods** (recounted 28 Dec 2026: Vehicles 37, Patches 36, Factory Additions 16, Framework 13,
-  Medical 7, Farming 2, Chemistry 2, Signals and Society 11, Water Tap 1, Weather 1, Submarines 1; 170 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
+- **128 tie-in folders across eleven mods** (recounted 28 Dec 2026: Vehicles 37, Patches 36, Factory Additions 16, Framework 14,
+  Medical 7, Farming 2, Chemistry 2, Signals and Society 11, Water Tap 1, Weather 1, Submarines 1; 172 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
   `Common` subfolder are listed as separate entries), all switched on by `IfModActive` or `IfModActiveAll` in the mod's
   `LoadFolders.xml`, plus a handful of tie-ins in C# that check for a mod by name. D'thorga Radio Framework's first, Vehicle
   Framework, came in its 0.10.0 (Vanilla Expanded Framework's pipe system is a hard dependency there, not a tie-in).
@@ -38,6 +38,7 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 | --- | --- | --- | --- |
 | Custom Base Framework (`evileyeguy.custombaseframework`) | Its reserve's people are put back on the map before a blast (0.364.0; a `PhobosHeldPawnsDef` row naming its own method, read by name) | XML, by name | `Common/Defs/Phobos/HeldPawns.xml` |
 | Vehicle Framework, D'thorga Signals and Society (`PhobosDthorga.RadioFramework`) or D'thorga Industry (`PhobosDthorga.Industry`): any one of them | The Framework's world part (0.957.0, [a home for every piece of the Framework's code](framework-homes.md), slice fh-s6): territory, crossing and way-finding, dispatches, the picture of the sky, the sea, what each side knows, factions' plans of attack, towns' kinds and losses, remote trade, the ground sheet. Its own assembly, listed before the vehicle part's so the game loads it first | C# + XML | `Mods/World/1.7`, `Mods/World/Common` |
+| D'thorga Chemistry (`PhobosDthorga.Chemistry`) | The Framework's plants part (0.958.0, [a home for every piece of the Framework's code](framework-homes.md), slice fh-s7): process plants, their stores, hatches and hands, our own gas, liquid and heated pipes, and the chemistry engine's rules. Its own assembly; what other code asks of it goes through the core's `PlantNetworks.Part` | C# + XML | `Mods/Plants/1.7`, `Mods/Plants/Common` |
 | Vehicle Framework (`SmashPhil.VehicleFramework`) | Every vehicle system: loadouts on any of its vehicles, parts, health, fittings, tunes, the sling, the fleet board, research gates; its caravan world objects | C# + XML | `Mods/VehicleFramework` |
 | Dubs Bad Hygiene (`Dubwise.DubsBadHygiene`) | The shared plumbing reader and the plumbing laid beneath our things; its biosolids feed a field's soil (0.434.0) | C# + XML | `Mods/DubsBadHygiene/1.7`, `Mods/DubsBadHygiene/Common` |
 | Vehicle Framework + Dubs Bad Hygiene | Vehicles take water from plumbing; tanker ports for plumbing and septic tanks; the survey truck's groundwater sensor; hidden plumbing beneath a parked trailer that takes water (0.111.0) | C# | `Mods/VehiclesHygiene/1.7` |

@@ -19,6 +19,11 @@
     <Compile Include="../../src/PhobosFramework/Computing/Rules/*.cs" Link="Framework/Computing/Rules/%(Filename)%(Extension)" />
     <Compile Include="../../src/PhobosFramework/Space/Rules/*.cs" Link="Framework/Space/Rules/%(Filename)%(Extension)" />
     <Compile Include="../../src/PhobosFramework.World/Rules/*.cs" Link="World/Rules/%(Filename)%(Extension)" />
+    <!-- Two rules that left the vehicle part for the one mod that uses each (Framework 0.958.0; slice fh-s8): factions' vessels went to
+         D'thorga Submarines, and cover for a vehicle driven by radio to Signals and Society's vehicle tie-in. Neither mod has rule tests
+         that take the vehicle part's rules, so their tests stay here until one does. -->
+    <Compile Include="../../src/PhobosSubmarines/Rules/*.cs" Link="Submarines/Rules/%(Filename)%(Extension)" />
+    <Compile Include="../../src/PhobosRadio.Vehicles/Rules/*.cs" Link="RadioVehicles/Rules/%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
     <Using Include="Phobos.Framework.Rules" />

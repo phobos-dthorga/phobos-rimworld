@@ -20,7 +20,7 @@ namespace Phobos.Radio.UI;
 public sealed partial class Window_LaunchControl
 {
     /// <summary>Whether the steps plan a strike rather than a satellite or a mission of another kind.</summary>
-    bool ForStrike => draft.Kind == PhobosMissionKindDefOf.PhobosMission_Strike;
+    bool ForStrike => draft.Kind == PhobosStrikeKindDefOf.PhobosMission_Strike;
 
     /// <summary>The strike being planned, or null until its steps are opened.</summary>
     public StrikeTrial? Strike { get => draft.Strike; private set => draft.Strike = value; }
@@ -236,7 +236,7 @@ public sealed partial class Window_LaunchControl
         y += Words(new Rect(rect.x, y, rect.width, 0f), "PhobosLaunchCtl_StrikeHours".Translate(GenDate.HourOfDay(launch, east).Named("HOUR"),
             GenDate.HourOfDay(launch + strike.FlightTicks, east).Named("LANDS")).Resolve(), KitColours.Quiet) + 4f;
         y += DrawHoldRow(new Rect(rect.x, y, rect.width, KitViews.Height), (strike.Hull != null ? "PhobosLaunchCtl_StrikeHoldTipBoat" : "PhobosLaunchCtl_StrikeHoldTip").Translate(),
-            PhobosMissionKindDefOf.PhobosMission_Strike.Worker.LeastHoldHours) + 8f;
+            PhobosStrikeKindDefOf.PhobosMission_Strike.Worker.LeastHoldHours) + 8f;
         if (OrderSwitch(new Rect(rect.x, y, 200f, KitViews.Height), draft.Order, true)) draft.Order = !draft.Order;
         y += 30f;
         y += KitText.Quiet(new Rect(rect.x, y, rect.width, 60f), (strike.Hull != null ? "PhobosLaunchCtl_StrikeKeysBoat" : "PhobosLaunchCtl_StrikeKeys").Translate(TwoKeys.NeededPlanned.Named("KEYS"))) + 4f;
@@ -255,7 +255,7 @@ public sealed partial class Window_LaunchControl
 
         void Do()
         {
-            if (strike.Plan(Mathf.Max(draft.HoldHours, PhobosMissionKindDefOf.PhobosMission_Strike.Worker.LeastHoldHours), draft.Order) is not { } mission) return;
+            if (strike.Plan(Mathf.Max(draft.HoldHours, PhobosStrikeKindDefOf.PhobosMission_Strike.Worker.LeastHoldHours), draft.Order) is not { } mission) return;
             Messages.Message((strike.Together > 1 ? "PhobosLaunchCtl_SalvoPlanned".Translate(strike.Together.Named("COUNT"), mission.TargetName.Named("TARGET"))
                 : "PhobosLaunchCtl_StrikePlanned".Translate(mission.TargetName.Named("TARGET"))), MessageTypeDefOf.TaskCompletion, false);
             chosen = mission;
