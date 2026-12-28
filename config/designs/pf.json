@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "pf",
+    "title": "Aeroplanes that fly like aeroplanes",
+    "records": [
+      "docs/development/aeroplane-flight.md"
+    ]
+  },
+  "slices": [
+    {
+      "id": "pf-s1",
+      "name": "She flies where her nose points: eased turns, a least speed, smooth ways onto a circle, circle sizes of her own, a straight climb after take-off",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Flight/",
+        "src/PhobosFramework.Vehicles/Rules/",
+        "mods/PhobosVehicles/Patches/C27J/Flight_C27J.xml",
+        "record: docs/development/aeroplane-flight.md"
+      ],
+      "go": "waits",
+      "rows": ["PF1-PF6", "PF10"]
+    },
+    {
+      "id": "pf-s2",
+      "name": "A landing with an approach: lined up from afar, height falling along it, going round when out of line or blocked, and the way in drawn by Land here",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Flight/",
+        "src/PhobosFramework.Vehicles/Rules/",
+        "record: docs/development/aeroplane-flight.md"
+      ],
+      "go": "waits",
+      "after": ["pf-s1"],
+      "rows": ["PF7-PF9", "PF12"]
+    },
+    {
+      "id": "pf-s3",
+      "name": "Leaning into turns and growing a little with height",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Flight/",
+        "record: docs/development/aeroplane-flight.md"
+      ],
+      "go": "waits",
+      "after": ["pf-s1"],
+      "rows": ["PF11"]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+# Aeroplanes that fly like aeroplanes (29 Dec 2026)
+
+**Status (29 Dec 2026):** design only. The faults in today's flight were found by reading the code and flying its rules on a page; the rework waits
+for the owner's look at that page and three cards (`pf-` on the Decisions page). Its slices are in `config/designs/pf.json`.
+
+**How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[S]** another
+named source, in our own words; **[code]** read in our own code. **Not seen**: the agent watched none of this in the running game.
+
+## Read this first
+
+- **The owner's report** [O], 29 Dec 2026: the C-27J "flies in an extremely unrealistic manner", a mix of turns, speed, circling, take-off and
+  landing. They asked for inspiration from potemkinvillager's aircraft, and to see what would change before a rework.
+- **The main fault** [code]: she does not fly where her nose points. She moves straight at her target while her nose turns round separately, so
+  for a second or more she slides sideways, or backwards.
+- **See it**: [the C-27J today and as proposed](https://claude.ai/artifact/F9UUhn234tokhCFcc5dZv6), a private page of the owner's. Both fly the same
+  orders. The "today" side runs a copy of our own rules, checked against the C#: 4,000 cases, one different, whose start lies exactly on the map's limit.
+- **Helicopters keep the flight they have.** This is for an aircraft that must keep moving to stay up.
+- **She will need more room.** Wider turns also widen the turn onto an attack run, a bomb run, an airdrop and a water drop.
+
+## What is wrong today
+
+All [code], in `CompPhobosFlight` and `OrbitRule`; the figures are from the page's trips.
+
+| Part of the flight | What happens | Why it looks wrong |
+| --- | --- | --- |
+| Setting off for a point | She moves straight at it at once; her nose follows at 24 degrees a second | Up to 176 degrees off her nose: she flies backwards |
+| A sharp turn | Her speed falls to a quarter | A wing that slow has stopped flying |
+| Arriving | She flies onto the exact spot, then swings out into a circle round it | Two loops where one would do |
+| Circling | 18 cells from the centre | About half her wingspan of 34 cells: she pivots round a wingtip |
+| Turning | Starts and stops at full rate at once | Nothing that heavy does |
+| Taking off | Turns the moment her wheels leave the ground | Too low and too slow to turn |
+| Landing | Reaches the strip from any side, then her nose points down it in one instant | A jump of up to 180 degrees |
+| Coming down | From full height over the first 10 of the strip's 25 cells | She falls onto it |
+
+## How potemkinvillager's aeroplanes fly
+
+[S], read in his [Transport Aircraft: C-130 Hercules](https://steamcommunity.com/sharedfiles/filedetails/?id=3852203901), which also holds a C-295,
+and his [Supplemental Framework for VTOL Vehicle](https://steamcommunity.com/sharedfiles/filedetails/?id=3850384375), and told in our own words. Neither
+mod's folder holds a licence, so **ideas only: no code, Def, figure copied across, picture or text** [O].
+
+- **An aeroplane always goes where its nose points**, and its nose turns at a limited rate. Everything else follows from that.
+- **It never flies slower than it can stay up.** It goes faster far away and slower on a circle.
+- **A move order becomes a circle round the point**, joined along its edge. It never stops, and never crosses the point first.
+- **A take-off has parts**: a roll to flying speed, a straight climb, and only then the first turn.
+- **A landing has parts too**: to a joining point, a turn onto a long straight approach, height falling with the distance left and only while
+  lined up, a touch-down at the start of the strip, then harder braking near the end.
+- **Not lined up, it goes round again.** It looks at the strip again on the way in.
+- **It keeps its circles over the map**, and turns away from the edges.
+- **The picture grows a little with height.** It does not lean into turns.
+
+## The proposal
+
+| ID | What | Today | Proposed |
+| --- | --- | --- | --- |
+| PF1 | Which way she moves [A] | At the target, whatever her nose does | Only where her nose points |
+| PF2 | Turning [A] | 24 degrees a second, at once | Up to 17, easing in and out over 1.2 seconds |
+| PF3 | Speed in the air, cells a second [A] | 9, circling 7, down to about 2 in a turn | 9 on a straight, 7 turning and circling, 6 on approach, never under 5.4 |
+| PF4 | Fly to and Circle [A] | Onto the spot, then out again | One smooth path onto a circle round it |
+| PF5 | Circle sizes, cells from the centre [A] | 18, 29 and 45 | 28, 36 and 45: the widest stays where it is, inside the side gun's reach |
+| PF6 | After take-off [A] | Turns at once | Straight until about a third of full height; sooner where the map's edge is close ahead |
+| PF7 | Landing [A] | Snapped into line | A straight approach of up to 45 cells, 20 at the least, height falling along it, wheels down where the strip begins |
+| PF8 | Going round [A] | Not possible | Out of line, or the strip blocked, she climbs away, says so and tries again |
+| PF9 | The roll after landing [A] | 25 cells | 25 cells: light braking, then harder. The strip a player must clear stays the same |
+| PF10 | The map's edge [A] | Never outside | Paths over the map come first; near an edge she may fly outside for some seconds, as on attack runs (AR9) |
+| PF11 | Leaning and growing [A] | No | A slice of its own: her wings drawn a little narrower in a turn, her picture a little larger with height |
+| PF12 | The approach is drawn [A] | Only the strip | **Land here** draws the way in too, green or red, by the attack runs' placer |
+
+**It is built from what we have** [code]. The turn-straight-turn paths of our attack runs (`AttackRunRule.Join`, after L. E. Dubins, 1957) already
+give smooth ways between two places and directions, and `FollowWay` flies them. PF4 and PF7 are the same paths with other ends.
+
+**What the page's rules did over 300 made-up trips** (any strip, any point, any way round): every one landed; never a slide; touch-down within
+0.1 cell and 1 degree of the strip's line; never under 5.4 cells a second. From strips 80 cells or more inside a 250-cell map, 150 trips never left
+it. From 50 cells in, about a quarter did, by up to 44 cells.
+
+## Checked against the other designs
+
+| Design | What this changes there |
+| --- | --- |
+| [Attack runs](aircraft-attack-runs.md), [ramp bombs](ramp-bombs.md) | The turn onto the line widens by about 1.4 times (24 to 17 degrees a second). Aim, release and footprint stay as they are |
+| [Airdrops and LAPES](airdrop.md), the water drop | The same wider turn. The pass itself is unchanged |
+| The side gun (row 3340) | It fires from a left-hand circle. Its reach is 45 cells, 75 under Combat Extended, so PF5 stops at 45. With the global shares of today, 28 cells would give 70, out of reach without Combat Extended; so the sizes become each aircraft's own |
+| Circles in three sizes, either way (owner, 19 Nov 2026) | Kept. Only the C-27J's figures change |
+| The C-27J's figures of 26 Nov 2026 ([her record](vehicle-c27j.md)) | Turn rate and circle change; they were the agent's figures [A], not the owner's |
+| [Airmanship](airmanship.md) | A glide between places (AM1) is untouched. An emergency glide over a map already flies a path; it takes the new turn rate |
+| Raiders' C-27Js | They fly the same rules, so they are easier to lead with a gun and take longer to come round |
+| The Osprey too heavy to hover, [the F-35B](vehicle-f35b.md) on her wings | They use the same circling code and so have the same faults. Card `pf-which` |
+| Aircraft that come later, and factions' own | Every figure sits in the aircraft's Def, so the next aeroplane states its own turn rate, circle and approach |
+
+## The cards
+
+- **`pf-go`**: rework her flight as on the page, change some of it first, or leave it.
+- **`pf-lean`**: whether she leans into turns and grows with height.
+- **`pf-which`**: the C-27J alone, or every aircraft while it cannot hover.
+
+## Sources
+
+- potemkinvillager, Transport Aircraft: C-130 Hercules (Workshop 3852203901, with its C-295) and Supplemental Framework for VTOL Vehicle
+  (3850384375): their behaviour, in our own words. No endorsement is implied.
+- L. E. Dubins, "On Curves of Minimal Length with a Constraint on Average Curvature", *American Journal of Mathematics* 79 (1957): the
+  shortest path at a bounded turn, already used by our attack runs.
