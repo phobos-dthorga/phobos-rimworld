@@ -90,7 +90,7 @@ Built 28 Dec 2026 (Framework 0.931.0, Signals and Society 0.565.1), for every ai
 | JS1 | `SignatureRule.Sum`, with every case of [the page's table](vehicle-f35b-stores.md#cases-for-the-rules-tests) as a test. Reflectors are read from a stat an upgrade raises, `Phobos_ReflectorSquareMetres`; no upgrade raises it yet |
 | JS2 | `AircraftSignature` is the one place that is asked: by the sites an aircraft flies past, by our radars on the world map and over a map, and by the Dead Man's Switch tie-in. The living region's flights are only a name and two figures, so they keep their Def's |
 | JS3 | A bay counts as open from the moment its doors start to move until they have shut. **A hit that jams a bay while it is open leaves it open** until that part is mended, with a message. Laying a run from a bay says how far off it is seen while releasing |
-| JS4 | As written there. An open bay is 1.0 m² (`doorsSquareMetres`): looked at again, as asked, and left [A], since an open bay is a deep hole with hard edges and it lasts for seconds. The card `f35-open-doors` asks the owner |
+| JS4 | As written there. An open bay is 1.0 m² (`doorsSquareMetres`): looked at again, as asked, and left, since an open bay is a deep hole with hard edges and it lasts for seconds [O, card `f35-open-doors`, 28 Dec 2026] |
 | JS5 | The sum takes a worn skin's share. Nothing gives it one before `f35-s8`, so there is no setting yet |
 | JS6 | Heat is the fuel burnt against full power without the afterburner, times 3 for an open flame [A]: about 0.7 at cruise, 1 at full power and in a hover, 9 with the afterburner. **It is read by her own flares**: one flare outshines an engine twice as hot as at full power [A], and beyond that each is worth less, so a dash or an afterburner climb is a bad moment for a heat-seeking missile. Nothing that sees by heat is built yet; it will ask `AircraftSignature.Heat` |
 | The figure | Her line says the whole and its parts, and under it how far off a town's radar station sees her at the height she flies or would cruise at: on a map, and in flight on the world map. Shown for an aircraft with stations or a figure of its own. The load screen has one tile, "1.11 m², seen 173 km", and its closing sentence ends with the distance |
@@ -153,7 +153,7 @@ a dev action gives any aircraft her set to try. Every figure is authored.
 whatever the missile homes on. So the heat warning helps while that receiver is jammed, shot out or absent, and by showing hot contacts.
 
 **What JS14 leaves out** [A]: her camera's pictures still come home in her. At the wide link's 100 kbit/s one close picture of 200 MB would take four and a half
-hours. Home's end of the wide link counts as a set like hers on the home's highest working antenna (card `f35-link-home-end`), and rain takes nothing from the beam.
+hours. Home's end of the wide link counts as a set like hers on the home's highest working antenna **until slice `f35-s17` makes it an upgrade** (JS21), and rain takes nothing from the beam.
 The contact says who sees it, not by which sensor. Nothing yet shoots at a contact somebody else sees: her missiles do in `f35-s7` and later, and they ask
 `AircraftSenses.Contacts`, which gives both.
 
@@ -189,7 +189,7 @@ Slice `f35-s6` (28 Dec 2026). Every figure is [A] unless marked. She has no body
 | Row | As built |
 | --- | --- |
 | JS17 | `CarriedRadarExtension.jamWatts` (hers 4,000 W into her own 36 dBi beam) lets a radar be turned on **one** enemy radar: `RadarJamRule` decides, `AimedJamming` keeps it, `RadarJamButtons` asks. It must be told nothing about keeping quiet, work, be within 12% of the other's frequency (about 8,500 to 10,900 MHz for her), have it over the horizon (405 km from 9,000 m) with no high ground between, and look that way (120 degrees about where she flies; one that circles comes round to everything). The menu lists every enemy radar the player knows, says what jamming each would do, and greys the rest with the reason. **Over the world map** a missile site then sees shorter **whoever flies there**: a medium-range site that sees a transport from 150 km sees it from 14 with her 100 km away, and one in line with her from 2.5. **Over a map** a hostile vehicle's radar helps its aim only against what is within a few cells. Meanwhile her radar finds nothing, stations hear her as they hear a radar at full power, a call on guard counts her as jamming, and an anti-radiation missile can home on her. It ends by itself, with the reason in a message, when any of that stops being so |
-| JS17, the bands | A site's Def says what its radar works on (`PhobosSkySiteDef.radarMegahertz`). Short- and medium-range missiles 9,400 MHz, so she can jam them. **Long-range ones 5,500 and radar stations 1,300, so she cannot**: the Patriot's radar works in the G and H bands (4 to 8 GHz), the S-300's in I and J [S: radartutorial.eu], and radars that watch far work lower still [C]. A station she cannot jam still warns its side's missiles, which then reach further (card `f35-jam-bands`) |
+| JS17, the bands | A site's Def says what its radar works on (`PhobosSkySiteDef.radarMegahertz`). Short- and medium-range missiles 9,400 MHz, so she can jam them. **Long-range ones 5,500 and radar stations 1,300, so she cannot**: the Patriot's radar works in the G and H bands (4 to 8 GHz), the S-300's in I and J [S: radartutorial.eu], and radars that watch far work lower still [C]. A station she cannot jam still warns its side's missiles, which then reach further [O, card `f35-jam-bands`, 28 Dec 2026: as built] |
 | JS18 | One button, **Sending**, for any vehicle of the player's with a radar that can be turned down or a wide data link. **Open**: everything as its own switches say. **Quiet**: the radar turned down, the narrow link talks, the wide link only listens, the transponder answers friends only, and nothing goes home by radio. **Silent**: nothing sent at all; it still hears the wide link of others. Each choice says, for each thing carried, what it does then, how far it sees and from how far off it is heard. An aircraft with a plain radar keeps its on and off button, and **its transponder now stops answering everyone too**. The transponder's own switch keeps its place for when the aircraft is open again |
 | JS19 | On the framework's emitter list, each with its band and watts: her radar (0.939.0), both links (0.941.0), and now the jammer (the other radar's frequency, 200 MHz wide) and a transponder that answers everyone (1,090 MHz, 250 W, only in the air) |
 
@@ -206,6 +206,34 @@ closed the game once (8 Dec 2026); enemy stations hear the control link by a rul
 **Its cost, as built**: nothing while nobody jams, but a look at an empty list. While somebody does, once every 60 ticks a few comparisons and one walk of the high ground
 for each jammer, and one sum when a jammed site looks at an aircraft. The transponder adds one saved flag read for each vehicle when a map's emitter list is read again
 (once a second at most).
+
+## What the owner's answers added (28 Dec 2026)
+
+Two slices of their own, neither built. The owner's choice is the go for each [A: read so, as each option said what would be built].
+
+### The wide link for others, and what a home needs (`f35-s17`)
+
+- **JS20. The wide link as a fitting** [O, card `f35-link-fitting`: "Aircraft, and vehicles with a radar on a mast"]. One fitting with her wide link's own figures, offered by what a
+  vehicle **is**, never by a list of names: our own flight, or a radar on a mast (`CarriedRadarKind`), so another author's aircraft or radar truck takes it with no new row. Its antenna
+  stands as high as the vehicle's own radio antenna, so a truck on the ground reaches its horizon and no farther, and the fitting's text says so. It draws power, is heard as far as it reaches,
+  and obeys the one **Sending** switch (JS18). A row in `config/fitting-depth.json` and one in `config/trade-stock.json`; its picture is an icon drawn by our own script.
+- **JS21. Home joins by an upgrade** [O, card `f35-link-home-end`: "An upgrade for one of its radio stations"; the agent had leaned to none]. A radio station's upgrade, "Air picture terminal" [A: the name], with
+  its research and its price. A home is on the net only while a station with the upgrade works, by **that** station's antenna and no longer its highest one. **Without it nothing breaks**: her
+  contacts wait for the older radar picture sent home (RMV7), and the scope says in one line what is missing and which station could take it. **No player loses anything**: no aircraft that ships
+  carries the wide link yet. A small picture is owed, by script or paid with others.
+- **Checked against** the radar picture sent home (RMV7, keeps its own road), one radio one voice (a data terminal is its own set and takes no voice from the station),
+  the strategic submarine's contact picture (`sub-s7`, one picture still), and the call signs and code books (left out: the link is not enciphered yet, and an enemy hears that it is there, never what it says).
+
+### The Prowler jams over the world map (`f35-s18`)
+
+- **JS22. Every radar, several at once** [O, card `f35-prowler-jams`: "Yes, any radar and several at once"]. On hers (JS17) and its one rule, `RadarJamRule`: the Prowler's pods cover every enemy radar's
+  frequency [C], so the 12% limit does not hold for them, and look all round. **How many at once is what its pods can power** [A]: one radar a pod, up to the pods it carries, each worked out by the same sum with that
+  pod's own power and antenna. Long-range missiles and radar stations are then open to it, which the F-35B must still avoid.
+- **JS23. Its price is being heard** [A]. Each pod that jams is an emitter with its own band and power, heard from very far off (JS19), a call on guard counts it as jamming, and an anti-radiation missile can home on
+  it. Its fuel and power go as its own mod's jamming already costs. With D'thorga Signals and Society absent the button says what it needs.
+- **How the screen reads**: the F-35B's menu of known radars, with a tick beside each one jammed and a last line that says the whole ("3 of 4 pods jamming; the way to Port Ash is open").
+- **Checked against** the Prowler's own jamming field over a battle (stays, and shares the pods: a pod jams a field or a radar, never both), the share between radar and radios
+  (`AircraftJamming`), electronic warfare's EW4 and EW10, and the attack plans' own look at jammers. Its owner is another author: the button is ours, added in D'thorga Vehicles' tie-in, and nothing of theirs is changed.
 
 ## Risk and settings
 
@@ -245,11 +273,11 @@ Every option offered is listed; the agent's lean is in bold.
 
 | Card | Question | Options | State |
 | --- | --- | --- | --- |
-| `f35-jam-bands` | Which enemy radars can the F-35B's own radar jam? | **Those near its own frequency: short- and medium-range missiles** · Those and long-range missiles · Every one, radar stations too | Waiting (asked 28 Dec 2026) |
-| `f35-prowler-jams` | Should the Prowler jam enemy radars over the world map too? | **Yes, any radar, several at once** · Yes, one at a time as the F-35B does · No, only over a map as now | Waiting (asked 28 Dec 2026) |
+| `f35-jam-bands` | Which enemy radars can the F-35B's own radar jam? | **Those near its own frequency: short- and medium-range missiles** · Those and long-range missiles · Every one, radar stations too | Those near its own frequency: as built (28 Dec 2026) |
+| `f35-prowler-jams` | Should the Prowler jam enemy radars over the world map too? | **Yes, any radar, several at once** · Yes, one at a time as the F-35B does · No, only over a map as now | Yes, any radar, several at once (28 Dec 2026): slice `f35-s18` |
 | `f35-night-runs` | May the player's other aircraft make attack runs in the dark without a night sight? | Yes, as well as by day · **Yes, but they hit less well** · No, a night sight is needed | Waiting (asked 28 Dec 2026) |
-| `f35-link-home-end` | What does a home need to be on the wide data link? | **Any working radio station or radar** · An upgrade for one of its radio stations · A terminal of its own to build | Waiting (asked 28 Dec 2026) |
-| `f35-link-fitting` | Which of the player's other vehicles may carry the wide data link, as a fitting? | **Aircraft, and vehicles with a radar on a mast** · Every vehicle with a radio · None: the F-35B alone | Waiting (asked 28 Dec 2026) |
-| `f35-camera-pictures` | Does an aircraft with a camera picture what it passes on the world map from the start? | **Only once the player switches it on** · From the start | Waiting (asked 28 Dec 2026) |
+| `f35-link-home-end` | What does a home need to be on the wide data link? | **Any working radio station or radar** · An upgrade for one of its radio stations · A terminal of its own to build | An upgrade for one of its radio stations (28 Dec 2026): slice `f35-s17` |
+| `f35-link-fitting` | Which of the player's other vehicles may carry the wide data link, as a fitting? | **Aircraft, and vehicles with a radar on a mast** · Every vehicle with a radio · None: the F-35B alone | Aircraft, and vehicles with a radar on a mast (28 Dec 2026): slice `f35-s17` |
+| `f35-camera-pictures` | Does an aircraft with a camera picture what it passes on the world map from the start? | **Only once the player switches it on** · From the start | Only once the player switches it on: as built (28 Dec 2026) |
 | `f35-older-sensors` | Should aircraft the player already has get these sensors? | **The Prowler gets listening gear** · That, and a launch-only heat warning for the military transports · None: hers alone | Waiting (asked 28 Dec 2026) |
-| `f35-open-doors` | How plain is she while a bay door is open? | **Plainer than anything she can hang: 1.0 m²** · As plain as one bomb on its pylon: 0.25 m² | Waiting (asked 28 Dec 2026) |
+| `f35-open-doors` | How plain is she while a bay door is open? | **Plainer than anything she can hang: 1.0 m²** · As plain as one bomb on its pylon: 0.25 m² | Plainer than anything she can hang: as built (28 Dec 2026) |

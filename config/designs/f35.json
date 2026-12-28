@@ -52,7 +52,7 @@
         "f35-s1"
       ],
       "waits": [
-        "her body's pictures (f35-s10), paid picks under the owner's spending cap: never a stand-in body"
+        "her body's pictures (piece f35-s10.1), paid picks: never a stand-in body"
       ],
       "rows": [
         "JT11-JT14",
@@ -88,7 +88,7 @@
           "id": "f35-s2.4",
           "name": "Her own Def, loadout, parts bill, upgrade tree and the vehicle standard's lines",
           "rows": ["JT12", "JT21", "JT23"],
-          "waits": ["her pictures (card f35-picture-cap); her Defs are written, in mods-in-progress/PhobosVehicles-F35B"]
+          "waits": ["her pictures (piece f35-s10.1); her Defs are written, in mods-in-progress/PhobosVehicles-F35B"]
         }
       ]
     },
@@ -139,7 +139,7 @@
           "id": "f35-s3.4",
           "name": "The first weapons, with their parts, their trade tag and their rows",
           "rows": ["JW17", "JW20-JW22"],
-          "waits": ["their pictures (card f35-picture-cap); their Defs are written, in mods-in-progress/PhobosVehicles-F35B"]
+          "waits": ["their pictures (piece f35-s10.2); their Defs are written, in mods-in-progress/PhobosVehicles-F35B"]
         }
       ]
     },
@@ -274,7 +274,7 @@
     },
     {
       "id": "f35-s8",
-      "name": "Keeping her: the heat-proof pad, the ramp, the shelter, wear by flying hours, her skin's wear behind its setting, on, and its mending, ready or not, noise",
+      "name": "Keeping her: the heat-proof pad, the ramp, the shelter, wear by flying hours, her skin's wear behind its setting, on, and its mending, ready or not, noise; with the pad, the Osprey's exhaust on floors behind a setting",
       "state": "firm",
       "touches": [
         "mods/PhobosVehicles/Defs/Phobos/Buildings/",
@@ -288,6 +288,7 @@
       ],
       "rows": [
         "JK1-JK9",
+        "JK24",
         "JT20"
       ]
     },
@@ -323,13 +324,25 @@
         "record: docs/development/vehicle-f35b.md",
         "record: docs/development/vehicle-f35b-keeping.md"
       ],
-      "go": "waits",
-      "waits": [
-        "the owner's spending cap for paid pictures",
-        "the owner's go before any generating, as they may be playing"
-      ],
+      "go": {"date": "2026-12-28", "words": "Up to US$5: her body and doors first (card f35-picture-cap)"},
       "rows": [
         "JK20"
+      ],
+      "pieces": [
+        {
+          "id": "f35-s10.1",
+          "name": "Her body in three facings and her moving parts, two tries each, at most US$5 in all; the unexploded bomblet's picture asked for beside them (card ar-bomblet-picture)"
+        },
+        {
+          "id": "f35-s10.2",
+          "name": "Her stores, pylons, damage looks, effects, icons and paint",
+          "waits": ["her body picked, then a new card for what these pictures may cost"]
+        },
+        {
+          "id": "f35-s10.3",
+          "name": "Her own sound set",
+          "waits": ["her body picked"]
+        }
       ]
     },
     {
@@ -429,6 +442,47 @@
       ],
       "rows": [
         "JW30"
+      ]
+    },
+    {
+      "id": "f35-s17",
+      "name": "The wide data link for others: a fitting for aircraft and for vehicles with a radar on a mast, and an upgrade for a radio station that puts a home on the net",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Sensors/",
+        "src/PhobosRadio.Vehicles/",
+        "mods/PhobosVehicles/Defs/Phobos/Vehicles/",
+        "mods/PhobosRadioFramework/Common/Defs/Radio/Upgrades.xml",
+        "config/fitting-depth.json",
+        "config/trade-stock.json",
+        "record: docs/development/vehicle-f35b-signature-sensors.md"
+      ],
+      "go": {"date": "2026-12-28", "words": "Aircraft, and vehicles with a radar on a mast (card f35-link-fitting); an upgrade for one of its radio stations (card f35-link-home-end)"},
+      "after": [
+        "f35-s5"
+      ],
+      "rows": [
+        "JS20",
+        "JS21"
+      ]
+    },
+    {
+      "id": "f35-s18",
+      "name": "The EA-6B Prowler jams enemy radars over the world map: any radar, several at once, one for each pod, and heard from very far off",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Service/AimedJamming.cs",
+        "src/PhobosFramework/Rules/RadarJamRule.cs",
+        "mods/PhobosVehicles/Mods/EA6BProwler/",
+        "record: docs/development/vehicle-f35b-signature-sensors.md"
+      ],
+      "go": {"date": "2026-12-28", "words": "Yes, any radar and several at once (card f35-prowler-jams)"},
+      "after": [
+        "f35-s6"
+      ],
+      "rows": [
+        "JS22",
+        "JS23"
       ]
     }
   ]

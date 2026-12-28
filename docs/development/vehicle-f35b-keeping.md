@@ -56,6 +56,10 @@ knowledge, **[code]** read in code. **Unverified** means not read on its own pag
 - **JK9. Noise** [A]: a take-off or vertical landing is loud for people and animals near (a short mood note for those trying to sleep;
   animals near the pad may bolt, as the game's loud events make them). A supersonic pass over a neighbour's town is something they notice.
   Each sound that matters has a sign to see. Graded **low**.
+- **JK24. The Osprey's exhaust too, behind a setting** [O, card `f35-osprey-exhaust`, 28 Dec 2026: "Yes, once the heat-proof pad can be built", with "Gate this
+  behind a setting."]. Built with the pad (JK1), never before it, since a floor that stands the heat is the answer to it. The Osprey's Def says where its
+  nacelles' exhaust falls, and the hub's JT14 does the rest. **Setting** [A: its name and where it starts]: "Tiltrotor exhaust burns and wears floors", **on**, graded low:
+  seen coming, said before the order, mended with materials. Off, an Osprey lands anywhere as it does today; a jet's own exhaust is not touched by it.
 
 ## Her pilot
 

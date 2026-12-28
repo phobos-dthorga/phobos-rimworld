@@ -170,7 +170,8 @@ Read in our code on 23 Dec 2026 [code]. Each is a shared change in D'thorga Fram
   **low** (seen coming, mended with materials), so it starts on with the rest of her.
   **Built (Framework 0.921.0)**, for an aircraft whose Def says where its exhaust falls: wood and carpet catch fire, any other laid floor is worn
   by each straight landing or lift-off and breaks up after about 25 in its middle, and both are said before the order is given [A]. No aircraft
-  has it yet: whether the Osprey should is a card (`f35-osprey-exhaust`). A TerrainDef may say it is heat-proof, for the pad of `f35-s8`.
+  has it yet. **The Osprey gets it with the pad of `f35-s8`, behind a setting** [O, card `f35-osprey-exhaust`, 28 Dec 2026: "Gate this behind a setting."]:
+  JK24 of [keeping her](vehicle-f35b-keeping.md). A TerrainDef may say it is heat-proof, for that pad.
 - **JT15. Fuel in the air** [A]: her probe takes fuel from the Osprey's tanker kit. Both nodes already have fixed names in the Osprey's tree and
   wait in its second batch; she is their first taker.
 
@@ -372,8 +373,8 @@ Every option offered is listed, the agent's lean in bold [A]; the last column is
 | `f35-house-scheme` | Which colours is the House D'thorga template? | **The crest's** · The Dragonself's · Greys with house trim | The crest's |
 | `f35-outside-sizes` | Should what hangs outside add less to her radar cross-section? | **Smaller figures, so each store counts** · Keep them as they are | Smaller figures, so each store counts |
 | `f35-heavy-bomb` | Should she carry a 2,000 lb bomb under her wings? | **Yes, in the first batch** · Later · No | Yes, in the first batch |
-| `f35-picture-cap` | What is the most her pictures may cost, and may they be made? | **Up to US$5: her body and doors first** · Up to US$15: everything in one go · Not yet | Waiting (asked 28 Dec 2026) |
-| `f35-osprey-exhaust` | Should the Osprey's exhaust burn and wear floors too? | **Yes, once the heat-proof pad can be built** · Yes, now · No, only jets | Waiting (asked 28 Dec 2026) |
+| `f35-picture-cap` | What is the most her pictures may cost, and may they be made? | **Up to US$5: her body and doors first** · Up to US$15: everything in one go · Not yet | **Up to US$5: her body and doors first** (28 Dec 2026). Her weapons' pictures are asked about once her body is picked |
+| `f35-osprey-exhaust` | Should the Osprey's exhaust burn and wear floors too? | **Yes, once the heat-proof pad can be built** · Yes, now · No, only jets | Yes, once the heat-proof pad can be built: "Gate this behind a setting." (28 Dec 2026) |
 | `f35-osprey-for-sale` | May the Osprey and the C-27J be bought whole too? | **Yes, both, after the research that builds them** · Yes, before any research · No, only the F-35B | Waiting (asked 28 Dec 2026) |
 
 ## Who chose what

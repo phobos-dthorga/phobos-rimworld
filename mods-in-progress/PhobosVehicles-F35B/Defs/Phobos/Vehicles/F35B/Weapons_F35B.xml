@@ -5,7 +5,7 @@
     Weights are the real ones, as the record's table gives them; radar and reach figures are the owner's of 23 Dec 2026; damage, blast, cost and work are
     authored [A], held for the owner's review. Each bomb bursts in store where fire or a hit sets it off, as the game's shells do (JW22).
 
-    WAITING IN mods-in-progress FOR THEIR PICTURES (card f35-picture-cap): one lying in store, and one hanging under a wing, for each thing here. Every item
+    WAITING IN mods-in-progress FOR THEIR PICTURES (piece f35-s10.2): one lying in store, and one hanging under a wing, for each thing here. Every item
     here needs its row in config/trade-stock.json, and the tag's traders are in Patches/Traders_Munitions.xml, when they move.
   -->
   <ThingDef Name="PhobosMunitionBase" ParentName="PhobosMunitionPartBase" Abstract="True">

@@ -4,7 +4,7 @@ A mod waits here until it is whole: its buildings, their pictures, its About pag
 that does so looks in [`mods`](../mods/README.md). When a mod is ready its folder moves there as it is. The tests already read its files.
 
 **The F-35B Lightning II waits here** ([`PhobosVehicles-F35B`](PhobosVehicles-F35B), since 28 December 2026), a part of D'thorga Vehicles rather than a mod: her vehicle,
-loadout, parts bill, two researches, sale, Combat Extended armour, and her first weapons with their parts. All wait for pictures (card `f35-picture-cap`). When she has them, the same change must:
+loadout, parts bill, two researches, sale, Combat Extended armour, and her first weapons with their parts. All wait for pictures: her body and doors first, up to US$5 (the owner, 28 December 2026; piece `f35-s10.1`). When she has them, the same change must:
 
 - move both folders into [`mods/PhobosVehicles`](../mods/PhobosVehicles/README.md), which loads them with no line to add;
 - pin her two researches to a joint field in D'thorga Signals and Society's `JointFields.xml`, without which `check-research` fails;

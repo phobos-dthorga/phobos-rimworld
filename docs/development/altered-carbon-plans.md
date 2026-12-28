@@ -1,9 +1,10 @@
 # Altered Carbon 2: the plans for the owner's picks (28 Dec 2026)
 
-**Status (28 Dec 2026):** nothing here is built. Planned, each waiting for its cards and the owner's go: `sv-s2`, `sv-s3`, `sv-s4`, `sv-s6`, `sv-s7`, `sv-s19` and `sv-s20`. SV69 stays a sketch. The ideas and the
+**Status (28 Dec 2026):** nothing here is built. **The owner answered all eighteen cards the same day** ([the answers](#the-owners-answers-28-dec-2026)): `sv-s2`, `sv-s3`, `sv-s4`, `sv-s6` and `sv-s19` have their go,
+`sv-s20` has it for the day the trials are built, and `sv-s7` is "Not yet". SV69 stays a sketch. The ideas and the
 owner's answers are in [Altered Carbon 2 tie-ins](altered-carbon-tie-ins.md) (SV1 to SV83); the list is `config/designs/sv.json`.
 
-**The owner's go** [O], card `sv-first-steps`, 27 Dec 2026: "All six picks, each planned". **It is a go to plan, not to build.**
+**The owner's go to plan** [O], card `sv-first-steps`, 27 Dec 2026: "All six picks, each planned". **The go to build is each slice's own card**, below.
 
 **Marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[C]** read in our code, or
 in the other mod's code or public source, 27 and 28 Dec 2026; **[S]** a named source, listed in the
@@ -26,6 +27,7 @@ anybody resleeved, copied or cast yet, so what is said of play is the code's wor
 - **Whatever needs their mod loads only with it**, looks their names up, and switches itself off with one log line when one has moved. The
   few parts every player would get say so. Nothing of theirs is copied: their licence allows patches and forbids copies.
 - **Their mod has a big update on its way.** What it changes was read and is under each plan; read it again before a build.
+- **Order**: `sv-s2` first, since `sv-s4` and `sv-s6` stand on it. `sv-s3` and `sv-s19` wait on nothing and may be built beside it.
 - **Each plan was checked** against the open slices of every design list, the saved handoffs, the owner's answers and the claims board on
   27 and 28 Dec 2026. No other session had planned any of these.
 
@@ -125,8 +127,8 @@ vehicle may carry a powered casket bay; and people held inside things take their
   about two hours, against the whole day of grace their own mod already gives a growing sleeve.
 - **So on battery a gestator only holds**: warm and circulating, not growing, at the **75 W their own mod gives it when idle**. That is
   an honest figure, and it needs no invented number.
-- **The matrix is left out** [A]: 2,500 W would flatten the battery in under half an hour. Nobody in a matrix or a cache is hurt by a power
-  cut in their mod; only casts drop. **A plain battery of the game's holds twelve times as much as ours**, so it is the right answer there.
+- **The matrix was left out** [A], and **the owner put it back in** [O, card `sv3-which`]: see SV138. 2,500 W would flatten this battery in under half an hour. Nobody in a matrix or a cache is hurt by a power
+  cut in their mod; only casts drop. **A plain battery of the game's holds twelve times as much as ours**, and is the answer until the bank is built.
 - **Only a growing sleeve is at risk.** A grown one waits unharmed. The four in the owner's save are grown.
 - **"One XML row" (SV36) was wrong, and half of it is built already.** That row reaches people another mod keeps in reserve off the map,
   not people inside a building. **A strike that wrecks a casket already kills whoever is in it** (the owner, 9 Nov 2026: a casket is no
@@ -150,6 +152,7 @@ after its charge controller) carries either of them with some to spare. [A: arit
 | # | Row | What it is | Cost | Risk |
 | --- | --- | --- | --- | --- |
 | SV94 | **The battery fitted** (SV25) | Lead-acid, lithium, solar and the radioisotope cell: the radio stations' own four upgrades, offered on their gestator and sleeve casket too. Card `sv3-which` | The radio's rare tick, for each machine fitted | Lowers one |
+| SV138 | **A battery bank, for the matrix** [O, card `sv3-which`: "What's stopping us from building a bigger battery though? MOAR POWAH."] | **Nothing stops us.** A second, larger upgrade beside SV94's four: a cabinet of lithium cells holding about 24 kWh, twenty of our 1.2 kWh batteries and a little under two of the game's own [A]. It gives nine tenths of that, so it carries the matrix's 2,500 W for **about 8 and a half hours**, a whole night. Offered on any machine our standby battery fits that draws over 1,000 W [A], so a later large machine takes it with no new code. Lead-acid at that size would give half and weigh about 700 kg, so it is lithium only [A] | As SV94 | Lowers one: casts outlast the cut. It is large enough to show, so **a picture is owed** (a cabinet against the machine's side), and it is not offered until that picture exists |
 | SV95 | **A gestator holds** | While the battery carries it, their count towards losing the sleeve stands still. Growth stops, as it does today with no power | One number set on the rare tick | None |
 | SV96 | **A casket keeps its sleeper under** | Their stasis ends when the power does. Our one small patch answers "still powered" while the battery carries it | Asked for each person in such a casket | None |
 | SV97 | **Hours left, said early** | One alert, "Life support on battery", names each machine, the battery's hours and the day of grace after them. **Life support is never shed** (the shared rule): the battery warns and gives all it has | A count on the rare tick | None |
@@ -179,7 +182,7 @@ after its charge controller) carries either of them with some to spare. [A: arit
 
 - **Gestator wear (SV31) and the matrix as a computer (SV20)** put more systems on the same tab; this puts the first one there.
 - **[Places that sleep](places-that-sleep.md):** a sleeping place's ledger must count a casket's power, or its sleepers wake. The line is in that record.
-- **Casts (`sv-s4`)** need the matrix on the grid. This does not change that, and the alert says so when a cast is up.
+- **Casts (`sv-s4`)** need the matrix powered. With SV138's bank they outlast a cut of a night; without it the alert says they end with the power.
 - **The submarine's sick bay** can take the same bay as a fitting later; she has a hull battery of her own.
 - **A next game** needs its own list of machines that keep someone alive; the battery is already game-free.
 - **Their mod updates:** two places are looked up by name (the gestator's count, the casket's stasis), each with a row in the patch watch.
@@ -361,7 +364,7 @@ quite understands [O: the owner's reason], in the world's own words.
 | # | Row | What it is | Cost | Risk |
 | --- | --- | --- | --- | --- |
 | SV119 | **A mind is a file** | A new kind of file in the store: whose, when, how large. It never makes room for other files, and **no full store ever deletes it by itself** | One entry each | None |
-| SV120 | **Giving a copy** | The person lies in the neural connector while it is read, for as long as the table says. The player orders it, or sets "every quadrum" for a person. Card `sv7-giving` | One job | A person is away from work |
+| SV120 | **Giving a copy** [O, card `sv7-giving`, with the owner's own "auto-queue such work every quadrum, maybe?"] | The person lies in the neural connector while it is read, for as long as the table says. The player orders it, or sets "every quadrum" for a person. Card `sv7-giving` | One job | A person is away from work |
 | SV121 | **One copy each, the newest** | A new copy replaces the old one only when it is whole. An interrupted one costs only the time | A swap | None |
 | SV122 | **A second copy somewhere else** | Another home with a store takes a copy by link or by a carried disk. It is what saves people when the home burns | A long, slow transfer, as any | None |
 | SV123 | **"One copy only"** | The store's page and the person's card say when, where and how many. A failed disk that held the last one is an alert with their name | While open; once at a failure | A loss, told |
@@ -449,6 +452,28 @@ witness, no mark, no grief. Those whose beliefs hold a sleeve sacred would mind,
 
 **No setting, and no card.** It waits for the dealings at home (`fc-s12`), and `fc-s12`'s builder reads this first, so the ladder has room for a
 fourth rung from the start.
+
+## The owner's answers (28 Dec 2026)
+
+All eighteen cards were answered in D'thorga Companion the day they were asked [O]. Every option offered is kept, the chosen one first.
+
+| Card | Chosen | Not chosen | What follows |
+| --- | --- | --- | --- |
+| `sv-go-s2`, `sv-go-s3`, `sv-go-s4`, `sv-go-s6`: build each? | **Go, build it**, all four | Not yet · Change the plan first | Their go is in the list. `sv-s4` and `sv-s6` come after `sv-s2` |
+| `sv-go-s19`: asking a prisoner, and reading a stack | **Go, build it** | Prisoners only for now · Not yet | Both halves; "Minds may be questioned" starts on |
+| `sv-go-s20`: the trial sleeve | **Yes, with the trials** | Later, by itself | Built in `fc-s12`'s change, never before it |
+| `sv-go-s7`: backup by link | **Not yet** | Go, build it · Change the plan first | A destroyed stack stays the end. Asked again, with a new card, once the beacon has been played with |
+| `sv2-kept-letters`: what pen pals notice while a stack lies on a shelf | **Silence, then an explanation** | They are told at once · It ends, as a death does today | Letters wait unanswered; whoever wakes answers, and says why they were gone (SV88) |
+| `sv2-new-hands`: hours of practice in a new body | **Whole, at once** | Half at once, the rest over a quadrum | Their mod's own clumsiness is the only price |
+| `sv3-which`: which machines take a standby battery | **The gestator, the casket and the matrix**, with the owner's words: "What's stopping us from building a bigger battery though? MOAR POWAH." | The gestator and the casket · None | SV94 on the first two; the matrix gets a bank of its own size, SV138 |
+| `sv3-bay`: which vehicles carry a casket bay | **Any with the litter kit** | Only ambulances and medevac aircraft · None for now | SV98 as written |
+| `sv4-grades`: what a slow link gives | **Three grades** | Two grades · Full or nothing | As the table above |
+| `sv4-default`: what a dropped body does, untold | **Go home** | Lie down where it is · Carry on with its work | SV106 starts there |
+| `sv6-one-kind`: one distress beacon for every design | **One kind for all** | For stacks only | Aircraft, rafts and the submarine's buoy only light it |
+| `sv6-whose`: whose stacks are kept as a place | **Your own people's** | Yours, and your allies' people · Everyone's | SV109 as written |
+| `sv6-who-hears`: which satellites hear it | **Any with a working radio** | Only one launched with a search receiver | SV112 as written |
+| `sv7-giving`: how a copy is given | **They lie in the neural connector**, with the owner's words: "We could also have them auto-queue such work every quadrum, maybe?" | While they sleep · By itself, always | SV120 already has "every quadrum" as an order for each person. The owner wants it, so it is part of the slice, not an extra, on the day it has its go |
+| `sv7-two`: a lost stack found after its person was restored | **A second one of them** | The first one, and the restored one is the copy's guest · It cannot be woken | SV128: both are people |
 
 ## The puppet leader (`sv-s21`): a sketch, and it stays one
 

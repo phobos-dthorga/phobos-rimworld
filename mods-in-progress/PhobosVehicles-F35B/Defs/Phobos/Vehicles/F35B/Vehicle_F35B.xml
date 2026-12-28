@@ -853,8 +853,8 @@
         <fuelCapacity>1780</fuelCapacity>
       </li>
       <li Class="Vehicles.CompProperties_VehicleLauncher">
-        <!-- What her range sum burns for a tile with a full tank and nothing else aboard, 20,975 kg: 30.1 units [I]. The sum scales it to her weight. -->
-        <fuelConsumptionWorldMultiplier>154</fuelConsumptionWorldMultiplier>
+        <!-- What her range sum burns for a tile with a full tank and nothing else aboard, 20,975 kg: 2.26 units [I]. The sum scales it to her weight. -->
+        <fuelConsumptionWorldMultiplier>11.56</fuelConsumptionWorldMultiplier>
         <!-- Vehicle Framework's launcher carries her between places; on a map our own flight leaves and arrives. The C-27J's curves. -->
         <launchProtocol Class="Vehicles.DefaultTakeoff">
           <launchProperties>
@@ -1015,9 +1015,10 @@
       <ceilingMetres>15000</ceilingMetres>
       <lift>Jet</lift>
       <pressurised>true</pressurised>
-      <!-- Set so that two GBU-32 and two AIM-120 inside fly the product card's 833 km out and back [P] with everything brought home and 15% in hand [I].
-           How far she should reach beside the rest of the fleet is card f35-reach-scale. -->
-      <rangeConstantKm>6078</rangeConstantKm>
+      <!-- Stretched as the rest of the fleet's reach is [O: the card f35-reach-scale, 28 Dec 2026]: two GBU-32 and two AIM-120 inside fly about 370 tiles out and
+           back with everything brought home and 15% in hand. Her real constant is 6,078 km, which gives the product card's 833 km [P], about 28 tiles; this is
+           13.3 times it [A], so a load costs her the same share of her reach. -->
+      <rangeConstantKm>81000</rangeConstantKm>
     </cruise>
     <!-- Full instruments, an autopilot, a camera sight by day and night, a radar and a warning receiver, all built in [C]; flares [C] from a magazine of 60
          cartridges [A]. The radar cross-section is her clean 0.01 square metres [A: no real figure is public]; what she carries adds to it (slice f35-s4).

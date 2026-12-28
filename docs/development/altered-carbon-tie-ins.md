@@ -1,7 +1,7 @@
 # Altered Carbon 2 and our mods: minds on our links, bodies kept by our machines, and minds held (27 Dec 2026)
 
 **Status (27 Dec 2026):** nothing in the game is built. The owner answered all nine cards ([the answers](#the-owners-answers-27-dec-2026)): **all
-six picks may be planned**, each then asking for its own go. The first, the checks (`sv-s1`), is done
+six picks may be planned**, each then asking for its own go: five have it since 28 Dec 2026 ([the plans](altered-carbon-plans.md#the-owners-answers-28-dec-2026)). The first, the checks (`sv-s1`), is done
 ([what they found](#the-checks-run-on-27-dec-2026-sv-s1)). Rows SV1 to SV83; the list is `config/designs/sv.json`. No setting is added, removed or changed.
 
 **Where it came from.** The owner, 27 Dec 2026 [O], with their own guide to the mod attached: "This is strictly a research and

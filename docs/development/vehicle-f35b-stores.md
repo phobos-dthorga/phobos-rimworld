@@ -65,7 +65,7 @@ Through web search summaries, 23 Dec 2026; check each page before it is shown to
 - **JW8. Many hands** [A]. Arming is a work task several people share, on the top-up kit's pattern, which already counts what each hauler
   carries against the rest and reserves only its own stack [code: `TopUps`]. Each station is its own place to stand, so two people can arm two
   stations at once; one heavy bomb wants two carriers or a trolley (JW9). Under the "Rearm and refuel" work type.
-- **JW9. A weapons trolley** [A]: a small hand cart fitting from the stores, so one person can bring a heavy store. Without it, a store over
+- **JW9. A weapons trolley** [A; **not built**: the owner chose one person, slower, 28 Dec 2026, card `f35-heavy-store-hands`]: a small hand cart fitting from the stores, so one person can bring a heavy store. Without it, a store over
   one person's carrying weight needs two people (the game's hauling limit, not a new rule).
 - **JW10. Unloading** is the same task backwards: a store taken off goes to a stockpile, unharmed.
 - **JW11. Saved loads** [A]: a load can be named and chosen again ("two bombs inside, clean"), as outfits are. The names are the player's.
@@ -194,7 +194,7 @@ with its reason.
 | JW2, JW3 | `PhobosCarriedStoreExtension` on an item; a pylon or a rail has `PhobosStoreCarrierExtension`. What a run does with a store is the attack runs' `PhobosStoreExtension`, beside it. Under Combat Extended a bomb is the same burst with that mod's own penetration, and only a gun pod has rounds of that mod's (below) |
 | JW4, JW13 | Stations in the open are emptied first, furthest out first and in pairs, so she is clean sooner; the bays last. The doors take 1.5 seconds to open and stay open as long after [A]. A bay whose part is under 30 % of its health is jammed |
 | JW7 | The order stands after a flight, so she is armed again with the same. A pylon nobody ordered comes off; one with a store ordered goes on first |
-| JW8, JW9 | On the topping-up kit, under Hauling and "Rearm and refuel". 250 ticks and 1.5 a kilogram each [A]: 12 minutes for a missile, 39 for a GBU-31. **The game has no limit on what one person lifts**, against what JW9 took for granted, so who brings a heavy one is card `f35-heavy-store-hands` |
+| JW8, JW9 | On the topping-up kit, under Hauling and "Rearm and refuel". 250 ticks and 1.5 a kilogram each [A]: 12 minutes for a missile, 39 for a GBU-31. **The game has no limit on what one person lifts**, against what JW9 took for granted. **One person brings it, and a heavy one takes them longer** [O, card `f35-heavy-store-hands`, 28 Dec 2026] |
 | JW14 | Between places what is dropped is only lost; over a map each thing falls from its station with the way she carries on. Its harm is 10 and twice the square root of its kilograms [A]. It is also a fourth answer to coming home too heavy (JT13) |
 | JW16 | A thing's own hit points take half of what its part loses [A]; never a roll. In a wreck each thing loses half its hit points and lies beside it |
 
@@ -217,9 +217,9 @@ visit in two [A].
 
 **Cards of this piece** (every option offered):
 
-| Card | The question | The options |
-| --- | --- | --- |
-| `f35-heavy-store-hands` | How is a heavy bomb brought to her? | One person, slower (lean, built) · a weapons trolley above about 100 kg · two people above about 100 kg |
+| Card | The question | The options | Answer [O] |
+| --- | --- | --- | --- |
+| `f35-heavy-store-hands` | How is a heavy bomb brought to her? | One person, slower (lean, built) · a weapons trolley above about 100 kg · two people above about 100 kg | One person, slower: as built (28 Dec 2026) |
 
 ## The load screen
 
@@ -277,8 +277,10 @@ keys, a phone's width (390) and a pane's (760), the empty stock and all three di
    brought home and the fleet's 15 % in hand [code: `BingoRule.Return`]. `f35-s3` needs this as a rule of its own, and the flight must burn by it, or
    the screen would promise what the flight does not do. **Built (Framework 0.928.0)** for any aircraft whose Def gives the constant [code: `WorldRangeRule`, `WorldRange`]:
    the flight burns by it moment by moment, and the picker, the range line and every order's fuel check read the same sum. All nine cases below are its
-   tests. **Her reach is then her real one, about 28 tiles out and back, while the rest of our fleet still flies on Vehicle Framework's own figures** (the
-   Osprey some 790 tiles on a tank, about 13 times its real range): whether she should is card `f35-reach-scale`.
+   tests. **Her reach would then be her real one, about 28 tiles out and back, while the rest of our fleet still flies on Vehicle Framework's own figures** (the
+   Osprey some 790 tiles on a tank, about 13 times its real range). **The owner chose the fleet's stretch** [O, card `f35-reach-scale`, 28 Dec 2026]: about 370 tiles
+   out and back. Her waiting Def's constant is 81,000 km, the real 6,078 stretched 13.3 times, so what she carries costs her the same *share* of her reach as before.
+   The nine cases stay the real aircraft's, as tests of the sum. On her load screen the kilometres are then the game map's, never the real jet's.
 6. **The hover limit is written twice and differs**: 18,300 kg in the hub, 18,349 kg from 180 kN. `f35-s1` keeps the thrust and works out the
    weight (Framework 0.918.0). The engine model also takes 0.7 % off for each degree over 15 °C [code: `TurbineModel.Derate`]: at 40 °C she can hold about 15,100 kg, hardly
    more than herself and her pilot. **The game's screen must use the heat where she will land, and say so**; the page is a 15 °C day.
@@ -298,7 +300,7 @@ keys, a phone's width (390) and a pane's (760), the empty stock and all three di
     radars' own sums are not on the page: they hold no frequency in their Defs. The missile batteries stand in for them.
 13. **An open bay door is now plainer than four bombs outside** (found by the session that wrote up the answers): the door adds 1.0 m², two GBU-32 and
     two GBU-12 under the wings 0.88. It lasts seconds, but over a defended town those are the seconds that count. `f35-s4` should look at the
-    door's figure again beside the smaller ones. **Done, 28 Dec 2026**: left at 1.0, with the card `f35-open-doors` ([as built](vehicle-f35b-signature-sensors.md#how-she-is-seen-as-built)).
+    door's figure again beside the smaller ones. **Done, 28 Dec 2026**: left at 1.0, and the owner chose the same (card `f35-open-doors`) ([as built](vehicle-f35b-signature-sensors.md#how-she-is-seen-as-built)).
 
 **Figures the records lack, authored for the page** [A], each for `f35-s1`, `f35-s3` or `f35-s4` to keep or change:
 
@@ -349,12 +351,12 @@ only on those events.
 
 **The owner**: runs after potemkinvillager's example; Combat Extended first; real names; and by card on 23 Dec 2026, real loads on her with every kind in
 the kit, a munitions tag, a nuclear bomb, a weapon against ships later, and the load screen as a page first. **Agent proposals**: every row [A], the first
-weapons and their batches, the trolley, the screen. Open: `f35-reach-scale` (28 Dec 2026).
+weapons and their batches, the screen. **The owner, 28 Dec 2026**: a reach stretched like the fleet's, and one person to hang a heavy store. No card is open.
 
 ### Open questions, as cards
 
 Every option offered is listed; the agent's lean is in bold.
 
-| Card | Options |
-| --- | --- |
-| `f35-reach-scale` | **Her real reach: about 28 tiles out and back** · Stretched like the rest of our aircraft: about 370 tiles · Real for her, and our other aircraft brought down to theirs too |
+| Card | Options | Answer [O] |
+| --- | --- | --- |
+| `f35-reach-scale` | **Her real reach: about 28 tiles out and back** · Stretched like the rest of our aircraft: about 370 tiles · Real for her, and our other aircraft brought down to theirs too | Stretched like the rest of our aircraft (28 Dec 2026) |

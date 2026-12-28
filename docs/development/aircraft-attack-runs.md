@@ -44,6 +44,14 @@ And by the Decisions page, the same day:
 | `ar-speed-miss`: a fast aircraft without Combat Extended | **A share that follows her speed** | No |
 | `ar-shot-down`: where the setting starts | **On** | Yes: the lean was off, by the high-risk rule |
 
+And on 28 Dec 2026, about what `ar-s2` and `ar-s3` had built:
+
+| Card | Answer [O] | Against the agent's lean? |
+| --- | --- | --- |
+| `ar-target-light`: may a person on the ground carry a light for guided bombs | **Aircraft only** | Yes: the lean was a light to carry |
+| `ar-over-hours`: the times to choose from over a place | **1, 2, 4 or 8 hours**, as built | No |
+| `ar-bomblet-picture`: an unexploded bomblet's picture | **A painted one**, with the next paid pictures | No |
+
 And three notes the same day, which shaped the kinds below: "Potemkinvillager does it differently whether you are using like cannons or say,
 cluster bombs"; "It even differentiates differences between incindiary weapons and regular bombs"; "Oh yeah, rockets are again different! He
 takes very close attention to detail."
@@ -172,7 +180,7 @@ built, at our map scale; his are named only to show that the kinds differ.
   its flash. **Bomblets that fail to go off and lie waiting** are a real thing [C], and are modelled behind a
   setting that starts off [O, card `ar-duds`, 23 Dec 2026]. How [A]: the fixed pattern says which ones fail, a set share and never a roll; each
   lies as a hazard anyone may set off by walking on it, drawn and named where it lies; a careful person clears them as a job.
-- **AR24. Guided bombs** [A]. Laser guidance needs something lighting the target (her own camera, another aircraft, a person with a designator)
+- **AR24. Guided bombs** [A]. Laser guidance needs something lighting the target (her own camera or another aircraft; **aircraft only** [O, card `ar-target-light`, 28 Dec 2026], so never a person with a designator)
   and a clear line to it until the bomb lands: smoke and heavy weather break it, and the preview says "no line to the target" before the order.
   Satellite guidance needs the navigation signal ([the jet's sensors](vehicle-f35b-signature-sensors.md), JS13); without it the bomb falls as a
   plain bomb aimed by her computer, and is drawn so.
@@ -473,8 +481,8 @@ are the only physics here; every other figure is authored, in `AttackRuns.xml` a
 **Its cost (AR44)**: with nothing falling, one check a tick for a map; a falling store is one step a tick, and a guided one looks for its light or its
 transmitter four times a second. The placer lays its picture again when the cell, the way or a choice changes, and once a second. **Not measured.**
 
-**What it leaves**: pictures for the unexploded bomblet and for each real store, with the aircraft that first carries it; a target light
-a person can carry (the designator AR24 names), which needs an item, its research and who sells it.
+**What it leaves**: pictures for the unexploded bomblet (a painted one, asked for with the F-35B's first paid pictures, piece `f35-s10.1`) and for each real store, with the aircraft that
+first carries it. **A light a person carries is dropped** [O, card `ar-target-light`]: `PhobosTargetLightExtension` stays readable on clothing for other authors, and none of ours has one.
 
 ### Radar buildings, found by the missile (Framework 0.944.0)
 
@@ -513,7 +521,7 @@ the agent; the order window was drawn by the preview tool and looked at. Test ro
 | --- | --- | --- |
 | AR28 | A place whose map is open: the view goes there, the player picks the point she circles, and the view comes back; closing the picking sends nothing. A place with no map: one window says that arriving opens it, every time, with **Send the ...** and **Cancel**. The map she is over already is a mission here | **Over a place that opens she circles the middle**, since nobody can point at what is not there yet; a message on arrival says so, and how to choose another point |
 | AR29 | Three lines round her while a place is picked: whole for "work there for so long, and home", dashed for "there and home", dotted for "one way". Pointing at a place gives the sum | **They are not circles where home is somewhere else**: every point of a line has the same way out and home together, so it is drawn out towards home. A place between the outer two is refused with its own words: she could get there and never come back |
-| AR30 | The time over the place: 1, 2, 4 or 8 hours of the game, 2 at first, kept for each aircraft. The window shows the fuel there, over the place, home and left, and greys a time the fuel does not allow | **Hours, not 5 to 40 minutes**: an hour of the game is 42 seconds of flight, and 5 minutes would be 3 seconds, less than one run. Card `ar-over-hours`. The time is **what she keeps fuel for at least**, not when she leaves: with fuel to spare she stays (AR32 names three reasons to go home, and the clock is none of them) |
+| AR30 | The time over the place: 1, 2, 4 or 8 hours of the game, 2 at first, kept for each aircraft. The window shows the fuel there, over the place, home and left, and greys a time the fuel does not allow | **Hours, not 5 to 40 minutes**: an hour of the game is 42 seconds of flight, and 5 minutes would be 3 seconds, less than one run [O, card `ar-over-hours`, 28 Dec 2026]. The time is **what she keeps fuel for at least**, not when she leaves: with fuel to spare she stays (AR32 names three reasons to go home, and the clock is none of them) |
 | AR31 | Nothing new was needed: over the place she takes every order she takes at home (AO1, AO6) | - |
 | AR32 | At the fuel for the way home, a pass that has something left to fire is flown out if the rest of it takes no more than half of the minute of flight she keeps in hand; no other pass is begun | "Marked as her main weapons" waits for an aircraft with more than guns (the jet's stores): **Come home dry** still means every gun empty |
 | AR33 | Nothing new was needed: the map closes by the game's rule, and a town's own people lost on its map are counted against that town by `TownLosses` (0.802.0), whoever killed them | What is destroyed there (guns, stores of food) goes with the map; a town keeps no list of its buildings |
@@ -585,6 +593,9 @@ Every option offered is listed, the agent's lean in bold [A]; the last column is
 | `ar-speed-miss` | Without Combat Extended, should a fast aircraft be harder to hit? | **A share that follows her speed** · Nothing added · A flat share | A share that follows her speed |
 | `ar-shot-down` | Should 'Aircraft can be shot down over a map' start on or off? | **Off, by the rule** · On | On |
 | `ar-osprey-gun` | Which gun does the Osprey fly the gun line with? (asked 23 Dec 2026, by slice ar-s1) | **Her belly minigun, pointed ahead for the run** · A new fixed nose gun, as an upgrade · Both | Both (23 Dec 2026) |
+| `ar-bomblet-picture` | Which picture should an unexploded bomblet have? (asked 28 Dec 2026) | Keep the drawn one · **A painted one** | A painted one (28 Dec 2026) |
+| `ar-target-light` | May a person on the ground carry a light for guided bombs? (asked 28 Dec 2026) | **Yes, a light to carry** · Yes, and drones may carry one · Aircraft only | Aircraft only (28 Dec 2026) |
+| `ar-over-hours` | Which times over a place may be chosen? (asked 28 Dec 2026) | **1, 2, 4 or 8 hours** · 2, 6, 12 or 24 hours · By attack runs instead | 1, 2, 4 or 8 hours (28 Dec 2026) |
 | `ar-other-carriers` | Which aircraft first carries the rockets, incendiaries and cluster bombs the jet does not? | **The Osprey, with rockets** · The C-27J · A later aircraft | Their own answer: "Both the Osprey and C-27J as suggested each by you?" |
 
 ## Who chose what
