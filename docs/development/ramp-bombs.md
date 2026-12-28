@@ -171,7 +171,12 @@ She weighs 17,000 kg empty and may leave at 32,500, which leaves 15,500 for bomb
 ## Its cost
 
 Nothing until a bomb is in the air. The burst is spread over frames by the pacing rule; the widest zone is about 19,000 cells, but only people are looked at in the third. The preview counts people once as the mouse enters a new cell, and buildings only
-in the first two zones. **Not measured.** To be measured with one BLU-82 on a wooded map.
+in the first two zones.
+
+**In ordinary play: measured, nothing.** In the owner's recording of 29 Dec 2026 (`20261229-034610`, 60 seconds, Framework 0.965.0, two maps, no bomb dropped) no method of the burst, the heavy run
+or the bombs' filling was on the main thread at all. The one method of the stores seen, a look at what they hold, took 1.5 ms of the minute, and it is older than the bombs.
+
+**The burst itself: not measured yet.** To be measured with one BLU-82 on a wooded map.
 
 ## Pictures and sounds
 

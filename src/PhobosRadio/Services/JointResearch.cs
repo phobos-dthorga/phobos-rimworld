@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Persistence;
 using Phobos.Framework.Rules;
 using RimWorld;
 using RimWorld.Planet;
@@ -311,6 +312,10 @@ public static class JointResearch
 
     /// <summary>Whether a project is one people research at a bench, and could be begun now, by the game's own answers.</summary>
     public static bool Possible(ResearchProjectDef project) => project.baseCost > 0f && project.knowledgeCategory == null && project.CanStartNow;
+
+    /// <summary>The same for the project in hand, asked at most once a second (Radio 0.580.3): the game's answer walks every colonist on every map, and each
+    /// reader looking for a paper asks it for each paper there is.</summary>
+    static readonly TickCache<ResearchProjectDef, bool> possibleInHand = new(GenTicks.TicksPerRealSecond, 8);
 
     /// <summary>The powered bench at a home where a project can be researched, or null.</summary>
     public static Building_ResearchBench? BenchFor(ResearchProjectDef project, Map home)
@@ -920,7 +925,8 @@ public static class JointResearch
     /// </summary>
     public static (ResearchProjectDef Project, float Points)? StartFor(JointPaper paper, float part)
     {
-        if (Find.ResearchManager.GetProject() is not { } project || project.defName == paper.ProjectName || !Possible(project) || JointFields.Of(project) != paper.Field) return null;
+        if (Find.ResearchManager.GetProject() is not { } project || project.defName == paper.ProjectName || JointFields.Of(project) != paper.Field
+            || !possibleInHand.Get(project, Possible)) return null;
         float points = Math.Min(part * project.Cost, project.Cost - Find.ResearchManager.GetProgress(project));
         if (partners.FirstOrDefault(partner => partner.project == project) is { } with) points = Math.Min(points, Room(with));
         return points > 0f ? (project, points) : null;

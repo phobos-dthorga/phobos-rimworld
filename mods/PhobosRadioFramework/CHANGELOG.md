@@ -5,6 +5,19 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.580.3] - 2026-12-29 - Draft
+
+One saving from the owner's recording of 29 Dec 2026 (20261229-034610; round seven of docs/development/performance-savings.md): 260 ms of its minute, in runs of up to 25 ms. The saving itself
+is not measured yet. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **Fewer small hitches while colonists look for a research paper to read.** Whether the project in hand can be researched is now asked once a second, not once for every paper and every reader.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.580.2] - 2026-12-29 - Draft
 
 One line toward slice rb-s3 of bombs from the C-27J's ramp (docs/development/ramp-bombs.md), in one commit with Framework 0.963.0 and D'thorga Vehicles 0.185.0. No setting is added, removed or given a new

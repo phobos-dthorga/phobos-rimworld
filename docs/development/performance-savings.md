@@ -586,6 +586,34 @@ was run on save PG11 (3,342 machines making noise, 816 sources once merged, 17 a
 28 Dec, before this work: the two answers are the same to the last digit. That holds for the physics the tool compiles. The tool never goes through `NoiseService`, so it cannot
 prove the kept sums in the game; the game-free tests do.
 
+## Round seven: the recordings of 29 Dec 2026
+
+The owner's pair around the update that brought the C-27J's large bombs: `20261229-024356` (Framework 0.958.3, Signals and Society 0.579.1) and `20261229-034610` (0.965.0, 0.580.2). **Not
+like for like**: save Autosave-8 at superfast against PG13 at normal speed, so a tick's 21.4 ms against 25.3 ms says nothing about the update.
+
+**The bombs are not in it** ([ramp-bombs.md](ramp-bombs.md#its-cost)). Signals and Society went from 0.55 to 1.08 ms a tick, about 740 ms more in the minute, and two things account for it:
+
+| What | Cost in the minute | Why it was not in the first recording | What became of it |
+| --- | --- | --- | --- |
+| The bounce search (`RadioEme.Search.Run`) | 497 ms: one run of 200 ms at 4.4 s, then about 297 ms in runs of 2 ms or less | It runs once a game hour. The first recording did not cross an hour's turn, or held no ask | **As designed** (round six): a home's first search after a load is done at once, the next is spread. This is its measurement |
+| Research papers (`JointResearch.StartFor`) | 260 ms in 24 runs, 25 ms the longest | Nobody looked for a paper to read | **Built, Signals and Society 0.580.3**: the paper's field is looked at first, and the game's answer on the project in hand, which walks every colonist on every map, is kept for a second. A paper may be offered up to a second late |
+
+**What round six's follow-ups saved**, read from the same pair, as milliseconds in the minute:
+
+| What | Before | After |
+| --- | --- | --- |
+| The best chain of repeaters (`RelayRule.Best`) | 263, 18 the longest | 11, 5 the longest |
+| Local noise at an antenna | 143 | 95 |
+| Counting noisy machines | 64 | 49 |
+| The bands a station can use | 27 | 0 |
+| A faction's reach | 131 in ten runs, 30 the longest | 183 in 72 runs, 33 the longest |
+
+The first recording ran about 1,940 ticks and the second about 1,510, so a fifth less is no saving by itself: the noise sums and the count are little changed, the first and fourth are real. **A
+faction's reach is spread now but for one ask**: somebody's skill advice by radio (`RadioAdvice.SeekFaction`) still works a faction out at once when nothing is kept, 33 ms, once in the minute.
+Left alone: it needs an answer there and then.
+
+**The meter's own cost** (`GameMeterMaps`, with two maps) was 2,538 ms of the first minute and 1,929 ms of the second, inside the Framework's share. A player never pays it.
+
 ## Measuring it
 
 Same save (PG11), same view, zoom and speed, 60 seconds each, in D'thorga Companion:
