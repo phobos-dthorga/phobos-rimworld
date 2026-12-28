@@ -4,6 +4,19 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-12-28 - Draft
+
+Needs D'thorga Framework 0.950.0 and D'thorga Signals and Society 0.574.0. Slice fh-s3.1 of docs/development/framework-homes.md, on the owner's direction of 28 Dec 2026: the kit towns' choices are built
+on moved from the Framework's core into Signals and Society, and this mod is built again to find it there. No setting is added, removed or given a new default.
+
+### Changed
+
+- **Built for D'thorga Signals and Society 0.574.0**, which now keeps the ledger of towns' own works. Nothing changes in play.
+
+### Save compatibility
+
+- Safe to update mid-game. Update D'thorga Framework and D'thorga Signals and Society at the same time: with older ones, this version's halls and places would not load.
+
 ## [0.11.0] - 2026-12-28 - Draft
 
 Towns by the water may build shipyards (slice sub-yd-s6; docs/development/strategic-submarine-yard.md, YD25; the owner's card yd-sections-source). Needs D'thorga Framework 0.936.0. What a

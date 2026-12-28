@@ -5,6 +5,23 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.574.0] - 2026-12-28 - Draft
+
+Needs D'thorga Framework 0.950.0. Slice fh-s3.1 of docs/development/framework-homes.md, on the owner's direction of 28 Dec 2026: the kit by which towns take up works of their own moved here from the
+Framework's core, as only this mod and D'thorga Industry use it. No setting is added, removed or given a new default.
+
+### Changed
+
+- **This mod now keeps the ledger of towns' own works** and each town's purse for them, which D'thorga Framework kept before. Nothing changes in play.
+
+### For modders
+
+- The classes of Phobos.Framework.Initiatives now ship in this mod's code file, under the same names. A mod that adds a town's choice refers to this mod.
+
+### Save compatibility
+
+- Safe to update mid-game. Update D'thorga Framework to 0.950.0 and D'thorga Industry to 0.11.1 at the same time.
+
 ## [0.573.0] - 2026-12-28 - Draft
 
 A hostile faction whose satellite pictured a ship being built in an open dock sends its next raids to her first, for a while (docs/development/strategic-submarine-yard.md, "As built: raiders go for her

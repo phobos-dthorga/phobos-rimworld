@@ -12,7 +12,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FOLDER = ROOT / 'src' / 'PhobosFramework' / 'Initiatives'
+FOLDER = ROOT / 'src' / 'PhobosRadio' / 'Initiatives'
 LEDGER = FOLDER / 'GameComponent_PhobosInitiatives.cs'
 DEF = FOLDER / 'PhobosInitiativeDef.cs'
 LOOK = re.compile(r'Scribe_\w+\.Look\(\s*ref\s+\w+\s*,\s*"(\w+)"')

@@ -1,9 +1,10 @@
 # A home for every piece of the Framework's code
 
 **Status (28 Dec 2026):** the rule, the table of homes, the tool and the gate's check are in place, so nothing new can be put in
-the core without two users. **Two moves are built**: `fh-s4`, protective-gear lines into D'thorga Medical (Framework 0.948.0,
-Medical 0.57.0), and `fh-s2.1`, bulk holds and pouring into the vehicle part (Framework 0.949.0, Farming 0.23.1). The other moves
-are the rest of `fh-s2`, and `fh-s3` and `fh-s5` to `fh-s8` in `config/designs/fh.json`; three have the owner's go, and four wait
+the core without two users. **Three moves are built**: `fh-s4`, protective-gear lines into D'thorga Medical (Framework 0.948.0,
+Medical 0.57.0); `fh-s2.1`, bulk holds and pouring into the vehicle part (Framework 0.949.0, Farming 0.23.1); and `fh-s3.1`, the
+towns' initiative kit into Signals and Society (Framework 0.950.0, Signals and Society 0.574.0, Industry 0.11.1). The other moves
+are the rest of `fh-s2` and `fh-s3`, and `fh-s5` to `fh-s8` in `config/designs/fh.json`; three have the owner's go, and four wait
 for cards. **Six cards wait**; `fh-core-buildings` holds `Rooms`, `Insides`, `Bridges` and `PowerLines`. The figures below are
 from before any move.
 
@@ -75,7 +76,7 @@ The rule is in [`src/AGENTS.md`](../../src/AGENTS.md), "A mod's own code lives i
 | Slice | What | Waits for |
 | --- | --- | --- |
 | `fh-s2` | The vehicle part's own folders move into it. **`fh-s2.1`, `Bulk`, is built** (Framework 0.949.0, Farming 0.23.1); `fh-s2.2` is `Rooms`, `Insides` and `Bridges`; `fh-s2.3` is `Stores`, once the screen preview can run the vehicle part | `fh-s2.2`: card `fh-core-buildings` |
-| `fh-s3` | Signals and Society's own folders move into it: `Computing`, `Operations`, `Tapes`, `Initiatives`; then `PowerLines` | The owner's go (given); `PowerLines`: card `fh-core-buildings` |
+| `fh-s3` | Signals and Society's own folders move into it. **`fh-s3.1`, `Initiatives`, is built** (Framework 0.950.0, Signals and Society 0.574.0, Industry 0.11.1); `fh-s3.2` is `Tapes`, `Operations` and `Computing`, each use inside the core turned round first; `fh-s3.3` is `PowerLines` | The owner's go (given); `fh-s3.3`: card `fh-core-buildings` |
 | `fh-s4` | Medical's `Protection` moves into D'thorga Medical | **Built** (Framework 0.948.0, Medical 0.57.0) |
 | `fh-s5` | Each rule one mod alone uses moves to that mod's own `Rules/`, its tests with it | The owner's go (given) |
 | `fh-s6` | The world part: territory, launch, trade, dispatches, the sky, the sea and what each side knows, loaded only with a mod that uses them | Card `fh-parts` |
@@ -110,6 +111,10 @@ The rule is in [`src/AGENTS.md`](../../src/AGENTS.md), "A mod's own code lives i
   whose code names a moved class is built again and takes a fix number (D'thorga Farming 0.23.1), since its old code file would
   look for the class in the core. **A building-only bulk store of another modder's now needs Vehicle Framework** [A]: nobody
   but D'thorga Farming builds one, and nothing is published yet.
+- **What `fh-s3.1` taught**: a folder's game-free rules need not move with it. `InitiativeRule` and `PurseRule` stay in the
+  core for `fh-s5`, since a core rule (`HallRule`) uses one of them; the moved code reads them as any mod reads a core rule.
+  Moved code logs through its new mod's log, and a Python test or a code guard that names the folder's path moves its path in
+  the same commit (`tests/test_initiative_save_keys.py`, `config/code-guards.json`).
 
 ## The owner's choices to make
 

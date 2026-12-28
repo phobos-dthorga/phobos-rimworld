@@ -151,11 +151,6 @@
       "kind": "shared",
       "why": "raid holds, the storyteller's say, raid vehicles: Signals and Society and the vehicle part"
     },
-    "Initiatives": {
-      "home": "PhobosRadioFramework",
-      "kind": "own",
-      "why": "towns acting for themselves: D'thorga Industry's, which needs Signals and Society, and that mod uses one file of it"
-    },
     "Insides": {
       "home": "vehicle part",
       "kind": "own",
@@ -568,12 +563,6 @@
     "Incidents/StoryKindness.cs",
     "Incidents/StoryMercy.cs",
     "Incidents/TimedQuests.cs",
-    "Initiatives/GameComponent_PhobosInitiatives.cs",
-    "Initiatives/InitiativeActor.cs",
-    "Initiatives/InitiativePace.cs",
-    "Initiatives/InitiativeWorker.cs",
-    "Initiatives/PhobosInitiativeDef.cs",
-    "Initiatives/TownPurses.cs",
     "Insides/InsideLayout.cs",
     "Insides/InsidePassage.cs",
     "Insides/WalkIn.cs",

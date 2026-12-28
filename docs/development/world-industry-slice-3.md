@@ -170,7 +170,7 @@ Rows 2571 and 2572 (a plan's stages, and one that stands down) already watch wha
 **What it is:** an actor looks at its choices once a quadrum; each choice is a Def saying its cause, cost, stages and end; the best one
 above its line starts, is paid for, and runs through its stages. No choice exists yet, so nothing happens in play.
 
-| File (all `src/PhobosFramework/`) | What it holds |
+| File (all `src/PhobosFramework/`; the `Initiatives/` ones in `src/PhobosRadio/` since Framework 0.950.0) | What it holds |
 | --- | --- |
 | `Rules/InitiativeRule.cs` | Game-free, with tests: score against a line; the highest wins; ties by `SeededPickRule` with the world's seed and the actor's ID (IN3); one piece of work at a time (IN4); the least gap between starts, by how busy towns are |
 | `Initiatives/PhobosInitiativeDef.cs` | A choice: `workerClass`, `line` (the least score to start), `cost` (silver), `stages` (each a key, its days, more days per level), and its words. **No field can name an incident, a raid or a threat** (IN6) |
@@ -216,7 +216,7 @@ lacks.
 
 | File | What it holds |
 | --- | --- |
-| `src/PhobosFramework/Initiatives/TownPurses.cs` | The contract: what a town has, `Pay`, `Put`; registered by the mod that fills it, and empty without one |
+| `src/PhobosRadio/Initiatives/TownPurses.cs` (in the Framework until 0.950.0) | The contract: what a town has, `Pay`, `Put`; registered by the mod that fills it, and empty without one |
 | `src/PhobosRadio/Services/LivingEconomy/WorksPurse.cs` | Signals and Society fills it on the living economy's quadrum turn: a share of the town's output, less in hard times, nothing while fallen. Saved as one line a town |
 | `src/PhobosFramework/Rules/PurseRule.cs` | Game-free: how much goes in from output and verdict, the most it holds, what a gift adds |
 

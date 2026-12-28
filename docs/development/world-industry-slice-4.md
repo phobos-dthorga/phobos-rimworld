@@ -37,7 +37,7 @@ or ours on 18 or 23 Dec 2026; **[sum]** worked out by hand; **[I]** the agent's 
 ## Read this first
 
 - **The rule, the kinds, the place itself and towns founding them are built** (pieces 1 to 4); a place gives nothing yet. A place is founded by a town's choice, through slice 3's kit (`PhobosInitiativeDef`, `InitiativeWorker`, in
-  D'thorga Framework's `Initiatives/`). Place kinds, their art and their marks on the map live in **D'thorga Industry** (`mods/PhobosIndustry`,
+  D'thorga Signals and Society's `Initiatives/` since Framework 0.950.0). Place kinds, their art and their marks on the map live in **D'thorga Industry** (`mods/PhobosIndustry`,
   `src/PhobosIndustry`), beside its halls.
 - **Slice 2 is in, so a place's goods move prices, stock and trips from its first quadrum.** Slice 2 decides those from the town's
   sums; slice 4 never touches them itself (agreed with slice 2's session, 18 Dec 2026).
@@ -85,7 +85,7 @@ Read in the built code and the game's own [C], or worked out over the owner's ne
 | Realistic Ore Generation | `WorldMap/RealisticOres.cs` | Its shares win; its own surveys and running-down, where present |
 | Places in stages | `WorldMap/SiteBuild.cs` | **Not used** for a town's place: its stages are slice 3's, by dates. Kept for your own (slice 5) |
 | A world object of ours with no map | `PowerLines/PowerStation.cs` (`WorldObject_PhobosPowerStation`) | The pattern: a Def's extension for the kind, a short saved state, nothing on the tick |
-| Slice 3's kit (built) | `src/PhobosFramework/Initiatives/`: `InitiativeWorker` (`Ready`, `Cost`, `Subject`, `Level`, `Why`, `WhyNot`, `StillHolds`, `Begin`, `OnStage`, `End`) | Choices, scores, purses, stages, reasons kept and told; a choice's `End` makes the place |
+| Slice 3's kit (built) | `src/PhobosRadio/Initiatives/`: `InitiativeWorker` (`Ready`, `Cost`, `Subject`, `Level`, `Why`, `WhyNot`, `StillHolds`, `Begin`, `OnStage`, `End`) | Choices, scores, purses, stages, reasons kept and told; a choice's `End` makes the place |
 | Halls (built) | `WorldMap/IndustryHalls.cs` (`IIndustryHallsKeeper`), `src/PhobosIndustry/Halls/` | The pattern to follow: Industry keeps the lines, the Framework reads them through a contract |
 | Slice 2's goods on the move (built) | `GoodsManifestRule`, `TripDemandRule` | Deals carry a place's family onward; a lost shipment is an `IndustryShortfall` |
 

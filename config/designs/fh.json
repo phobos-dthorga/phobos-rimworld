@@ -56,7 +56,7 @@
     },
     {
       "id": "fh-s3",
-      "name": "Signals and Society's own folders move into it: Computing, Operations, Tapes and Initiatives; PowerLines once card fh-core-buildings says where its line transformer goes",
+      "name": "Signals and Society's own folders move into it: Initiatives first, then Computing, Operations and Tapes; PowerLines once card fh-core-buildings says where its line transformer goes",
       "state": "firm",
       "go": {
         "date": "2026-12-28",
@@ -67,11 +67,41 @@
         "src/PhobosFramework/PowerLines/",
         "src/PhobosFramework/Operations/",
         "src/PhobosFramework/Tapes/",
-        "src/PhobosFramework/Initiatives/",
         "src/PhobosRadio/",
         "mods/PhobosFramework/",
         "mods/PhobosRadioFramework/",
         "config/framework-homes.json"
+      ],
+      "pieces": [
+        {
+          "id": "fh-s3.1",
+          "name": "The initiative kit (towns' own works and their purses) moves into Signals and Society",
+          "touches": [
+            "src/PhobosRadio/Initiatives/"
+          ],
+          "built": [
+            {
+              "mod": "PhobosFramework",
+              "version": "0.950.0"
+            },
+            {
+              "mod": "PhobosRadioFramework",
+              "version": "0.574.0"
+            },
+            {
+              "mod": "PhobosIndustry",
+              "version": "0.11.1"
+            }
+          ]
+        },
+        {
+          "id": "fh-s3.2",
+          "name": "Tapes, Operations and Computing move into Signals and Society, each use inside the core turned round first"
+        },
+        {
+          "id": "fh-s3.3",
+          "name": "PowerLines moves, once card fh-core-buildings says where its line transformer goes"
+        }
       ]
     },
     {

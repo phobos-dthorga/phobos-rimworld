@@ -16,7 +16,7 @@ public static class InitiativePace
     /// <summary>Registers the setting that gives the pace. The last registered wins, and says so in the log.</summary>
     public static void Register(Func<InitiativePaceKind> pace)
     {
-        if (chosen != null) FrameworkMod.Logger.Warn("initiatives: a second pace was registered, and replaces the first");
+        if (chosen != null) Phobos.Radio.RadioMod.Logger.Warn("initiatives: a second pace was registered, and replaces the first");
         chosen = pace;
     }
 

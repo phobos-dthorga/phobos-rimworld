@@ -32,7 +32,7 @@ public static class TownPurses
     /// <summary>Registers the keeper. The last registered wins, and says so in the log.</summary>
     public static void Register(ITownPurseKeeper purses)
     {
-        if (keeper != null && keeper != purses) FrameworkMod.Logger.Warn("town purses: a second keeper was registered, and replaces the first");
+        if (keeper != null && keeper != purses) Phobos.Radio.RadioMod.Logger.Warn("town purses: a second keeper was registered, and replaces the first");
         keeper = purses;
     }
 

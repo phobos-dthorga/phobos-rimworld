@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.950.0] - 2026-12-28 - Draft
+
+The owner's direction of 28 Dec 2026 ("The Framework mod has become the dumping ground for all new code in general and we need to change that"), with D'thorga Signals and Society 0.574.0 and D'thorga
+Industry 0.11.1: slice fh-s3.1 (docs/development/framework-homes.md), the first of Signals and Society's own folders to leave the Framework's core. No setting is added, removed or given a new default.
+
+### Changed
+
+- **Towns' own works are now kept by D'thorga Signals and Society.** The ledger of what each town has decided to build, and a town's purse for it, were used only by that mod and by D'thorga Industry, which
+  needs it. A game without Signals and Society no longer makes that ledger. Nothing changes in play.
+
+### For modders
+
+- The classes of Phobos.Framework.Initiatives (PhobosInitiativeDef, InitiativeWorker, InitiativeActor, InitiativePace, TownPurses and the ledger) now ship in D'thorga Signals and Society's code file. Their names
+  are unchanged, so XML that names them still works; a mod that adds a town's choice needs Signals and Society, and its code refers to that code file. InitiativeRule and PurseRule stay in the Framework for now.
+
+### Save compatibility
+
+- Safe to update mid-game. Update D'thorga Signals and Society to 0.574.0 and D'thorga Industry to 0.11.1 at the same time: towns' works afoot are found again under the same names.
+
 ## [0.949.0] - 2026-12-28 - Draft
 
 The owner's direction of 28 Dec 2026 ("The Framework mod has become the dumping ground for all new code in general and we need to change that"), with D'thorga Farming 0.23.1: slice fh-s2.1

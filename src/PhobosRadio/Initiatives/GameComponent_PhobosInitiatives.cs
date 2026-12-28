@@ -360,7 +360,7 @@ public sealed class GameComponent_PhobosInitiatives : GameComponent
         }
         catch (Exception error)
         {
-            FrameworkMod.Logger.ErrorOnce("initiatives: the choice " + def.defName + "'s worker failed, and is passed over: " + error);
+            Phobos.Radio.RadioMod.Logger.ErrorOnce("initiatives: the choice " + def.defName + "'s worker failed, and is passed over: " + error);
             return fallback;
         }
     }
@@ -385,6 +385,6 @@ public sealed class GameComponent_PhobosInitiatives : GameComponent
             dropped++;
         }
         if (dropped > 0)
-            FrameworkMod.Logger.Info("initiatives: " + dropped + " pieces of work dropped at load, their choice no longer installed");
+            Phobos.Radio.RadioMod.Logger.Info("initiatives: " + dropped + " pieces of work dropped at load, their choice no longer installed");
     }
 }
