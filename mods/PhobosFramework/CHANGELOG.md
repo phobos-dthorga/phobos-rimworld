@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.948.0] - 2026-12-28 - Draft
+
+The owner's direction of 28 Dec 2026 ("The Framework mod has become the dumping ground for all new code in general and we need to change that"), with D'thorga Medical 0.57.0: slice fh-s4
+(docs/development/framework-homes.md), the first code to leave the Framework's core for the one mod that uses it. No setting is added, removed or given a new default.
+
+### Changed
+
+- **Protective-gear lines now belong to D'thorga Medical.** Only that mod built the control points and controlled areas where colonists put gear on, so their code now comes with it. Nothing changes in play.
+
+### For modders
+
+- The classes of Phobos.Framework.Protection, and ProtectionRule, now ship in D'thorga Medical's code file. Their names are unchanged, so XML that names them still works; a mod that builds on them needs D'thorga
+  Medical.
+
+### Save compatibility
+
+- Safe to update mid-game. Update D'thorga Medical to 0.57.0 at the same time: a save's controlled areas and control points are found again under the same names.
+
 ## [0.947.0] - 2026-12-28 - Draft
 
 Four of the owner's answers of 28 Dec 2026, with D'thorga Vehicles 0.184.0: slice ar-s7 (what a raiders' aircraft leaves when it comes down, and attack runs in the dark; docs/development/aircraft-attack-runs.md,

@@ -6,6 +6,23 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.57.0] - 2026-12-28 - Draft
+
+The owner's direction of 28 Dec 2026 ("The Framework mod has become the dumping ground for all new code in general and we need to change that"), with D'thorga Framework 0.948.0: slice fh-s4
+(docs/development/framework-homes.md). No setting is added, removed or given a new default.
+
+### Changed
+
+- **Protective-gear lines are now this mod's own.** Control points and controlled areas work as before. Their code moved here from D'thorga Framework, where only this mod used it.
+
+### For modders
+
+- The classes of Phobos.Framework.Protection, and ProtectionRule, ship in this mod's code file from now on, under the same names. A mod that adds a kind of line in XML needs D'thorga Medical.
+
+### Save compatibility
+
+- Safe to update mid-game. Update D'thorga Framework to 0.948.0 at the same time.
+
 ## [0.56.1] - 2026-12-22 - Draft
 
 The owner's go of 22 Dec 2026, after the licence check of other authors' mods (THIRD_PARTY_NOTICES.md): the acute smoke condition's stages and

@@ -57,11 +57,21 @@
         "words": "The Framework mod has become the dumping ground for all new code in general and we need to change that"
       },
       "touches": [
-        "src/PhobosFramework/Protection/",
-        "src/PhobosMedical/",
+        "src/PhobosMedical/Protection/",
+        "tests/PhobosMedical.Rules.Tests/Protection/",
         "mods/PhobosFramework/",
         "mods/PhobosMedical/",
         "config/framework-homes.json"
+      ],
+      "built": [
+        {
+          "mod": "PhobosFramework",
+          "version": "0.948.0"
+        },
+        {
+          "mod": "PhobosMedical",
+          "version": "0.57.0"
+        }
       ]
     },
     {

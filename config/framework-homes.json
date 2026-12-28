@@ -254,11 +254,6 @@
       "kind": "own",
       "why": "power lines between towns on the world map: only Signals and Society uses it"
     },
-    "Protection": {
-      "home": "PhobosMedical",
-      "kind": "own",
-      "why": "protective gear against hazards: only D'thorga Medical uses it"
-    },
     "Recall": {
       "home": "core",
       "kind": "shared",
@@ -841,11 +836,6 @@
     "PowerLines/PowerTowns.cs",
     "PowerLines/Window_PhobosPowerLines.cs",
     "PowerLines/WorldComponent_PhobosPowerLines.cs",
-    "Protection/Alert_PhobosUnprotectedBehindLine.cs",
-    "Protection/CompPhobosControlPoint.cs",
-    "Protection/ProtectionLine.cs",
-    "Protection/ProtectionZoneDef.cs",
-    "Protection/ProtectionZones.cs",
     "Recall/PhobosRecallDef.cs",
     "Recall/Recalls.cs",
     "Research/ResearchGrant.cs",
@@ -1123,7 +1113,6 @@
     "Rules/PrevailingWindRule.cs",
     "Rules/ProcessPlant.cs",
     "Rules/ProcessVessel.cs",
-    "Rules/ProtectionRule.cs",
     "Rules/PurseRule.cs",
     "Rules/QuarryRule.cs",
     "Rules/QuaysideRule.cs",

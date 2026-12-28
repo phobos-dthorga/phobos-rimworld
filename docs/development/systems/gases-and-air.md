@@ -237,9 +237,9 @@ All under `src/PhobosFramework/` unless named.
 | `Breathing/PhobosBreathing.cs` | The two oxygen marks and `PhobosBreathing` |
 | `Rules/GasMixRule.cs`, `GasMassRule.cs`, `SourceRule.cs`, `SignalRule.cs` | Exchange and fading; grams to cells; the source mode; the smoke signal |
 | `Rules/MaskRule.cs`, `EnclosureRule.cs`, `FireSmokeRule.cs`, `BreathingRule.cs` | Masks; enclosure; fire amounts; oxygen's half-life and healing |
-| `Protection/ProtectionZoneDef.cs`, `ProtectionZones.cs` | The line's Def; a map's painted areas, control points and gear being taken off |
-| `Protection/ProtectionLine.cs`, `Rules/ProtectionRule.cs` | What a step across a line does; the gear choice |
-| `Protection/CompPhobosControlPoint.cs` | The control point comp, its place worker and the area designator base |
+| `src/PhobosMedical/Protection/ProtectionZoneDef.cs`, `ProtectionZones.cs` (D'thorga Medical's since Framework 0.948.0) | The line's Def; a map's painted areas, control points and gear being taken off |
+| `src/PhobosMedical/Protection/ProtectionLine.cs`, `Rules/ProtectionRule.cs` | What a step across a line does; the gear choice |
+| `src/PhobosMedical/Protection/CompPhobosControlPoint.cs` | The control point comp, its place worker and the area designator base |
 | `Protection/Alert_PhobosUnprotectedBehindLine.cs` | The alert |
 | `Debug/FrameworkDebugActions.cs` | "Framework: log gases at cell", "add smoke at cell", "add 1 cell of each own gas", the mouse overlay |
 | `src/PhobosMedical/Protection/ProtectionPart.cs` | Medical's two patches that switch the lines on |

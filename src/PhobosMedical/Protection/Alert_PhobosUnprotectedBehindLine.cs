@@ -32,7 +32,7 @@ public class Alert_PhobosUnprotectedBehindLine : Alert
         Recheck();
         if (unprotected.Count == 0) return AlertReport.Inactive;
         // Seen in play (Framework 0.295.0, row 32): the alert raised for someone unprotected behind the line.
-        Seen.Note("framework.protection-unprotected-alert", unprotected[0]);
+        Phobos.Medical.Seen.Note("framework.protection-unprotected-alert", unprotected[0]);
         return AlertReport.CulpritsAre(unprotected);
     }
 

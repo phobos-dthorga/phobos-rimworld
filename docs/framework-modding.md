@@ -162,6 +162,9 @@ dead pawn, or while the uninstall sweep runs (`CleanupService.Sweeping`).
 
 ## Protective-gear lines
 
+**These ship with D'thorga Medical since Framework 0.948.0** (only that mod used them): a mod that adds a line needs D'thorga
+Medical. The class names are unchanged.
+
 A `Phobos.Framework.Protection.ProtectionZoneDef` names a stat worn gear raises and how much of it a pawn needs to cross. D'thorga
 Medical's radiation control area (`mods/PhobosMedical/Mods/Rimatomics/Defs/Phobos/Protection/RadiationControl.xml`):
 
@@ -184,9 +187,8 @@ Medical's radiation control area (`mods/PhobosMedical/Mods/Rimatomics/Defs/Phobo
 - **Who stops at the line**: colonists fetch and put on gear, judged by its effect, and take it off on the way out. Animals,
   prisoners, guests and drafted colonists cross as they are. The alert **Unprotected behind the line** names everyone of the
   colony's standing behind a line without enough protection.
-- **The patch is the consumer's.** D'thorga Medical's patches call `ProtectionLine.BeforeStep`, `AfterStep` and `AllowsCell` for every
-  kind of line. A mod that adds a line without D'thorga Medical patches the same two methods itself; a step answered twice is acted on
-  once. [The design](development/archive/radiation-control-line.md) has the detail.
+- **The patch is D'thorga Medical's.** Its patches call `ProtectionLine.BeforeStep`, `AfterStep` and `AllowsCell` for every
+  kind of line, yours included. [The design](development/archive/radiation-control-line.md) has the detail.
 
 ## Parts bills
 

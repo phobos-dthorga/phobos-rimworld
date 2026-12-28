@@ -900,7 +900,8 @@ Two dev actions help:
 
 The record: [Radiation control](../development/archive/radiation-control-line.md).
 
-The machinery is D'thorga Framework's (`Phobos.Framework.Protection`). **Any mod can add a kind of line in XML**:
+The machinery is this mod's own since 0.57.0 (it kept its namespace, `Phobos.Framework.Protection`). **Any mod can add a kind of
+line in XML**:
 
 | Type | What it does |
 | --- | --- |

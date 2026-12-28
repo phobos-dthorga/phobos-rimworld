@@ -289,6 +289,10 @@
         {
           "path": "src/PhobosMedical/Equipment/Services/RinseService.cs",
           "why": "finds a safety shower to walk to, not an item to carry: a station is used where it stands"
+        },
+        {
+          "path": "src/PhobosMedical/Protection/ProtectionLine.cs",
+          "why": "a dose before crossing a line is another search: any of several drugs, only from outside every controlled area, each asked through DoseAllowed. Moved here from the Framework's core on 28 Dec 2026 as it stood (docs/development/framework-homes.md, fh-s4)"
         }
       ]
     },

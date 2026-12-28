@@ -1,8 +1,9 @@
 # A home for every piece of the Framework's code
 
 **Status (28 Dec 2026):** the rule, the table of homes, the tool and the gate's check are in place, so nothing new can be put in
-the core without two users. **No code has moved yet**: the moves are slices `fh-s2` to `fh-s8` in `config/designs/fh.json`; four
-have the owner's go, and four wait for cards.
+the core without two users. **The first move is built**: `fh-s4`, protective-gear lines into D'thorga Medical (Framework 0.948.0,
+Medical 0.57.0). The other moves are slices `fh-s2`, `fh-s3` and `fh-s5` to `fh-s8` in `config/designs/fh.json`; three have the
+owner's go, and four wait for cards. The figures below are from before any move.
 
 The owner, 28 Dec 2026: "The Framework mod has become the dumping ground for all new code in general and we need to change that.
 We need to take advantage of the uniqueness of each individual mods' own traits and hone in on that when it comes to the code
@@ -73,7 +74,7 @@ The rule is in [`src/AGENTS.md`](../../src/AGENTS.md), "A mod's own code lives i
 | --- | --- | --- |
 | `fh-s2` | The vehicle part's own folders move into it: `Stores`, `Bulk`, then `Rooms`, `Insides`, `Bridges`, `Runs` | The owner's go (given) |
 | `fh-s3` | Signals and Society's own folders move into it: `Computing`, `PowerLines`, `Operations`, `Tapes`, `Initiatives` | The owner's go (given) |
-| `fh-s4` | Medical's `Protection` moves into D'thorga Medical | The owner's go (given) |
+| `fh-s4` | Medical's `Protection` moves into D'thorga Medical | **Built** (Framework 0.948.0, Medical 0.57.0) |
 | `fh-s5` | Each rule one mod alone uses moves to that mod's own `Rules/`, its tests with it | The owner's go (given) |
 | `fh-s6` | The world part: territory, launch, trade, dispatches, the sky, the sea and what each side knows, loaded only with a mod that uses them | Card `fh-parts` |
 | `fh-s7` | Process plants as a part, loaded with D'thorga Chemistry and the others that use them | Card `fh-plants` |
@@ -85,8 +86,11 @@ The rule is in [`src/AGENTS.md`](../../src/AGENTS.md), "A mod's own code lives i
   slice that names a moved folder.
 - **Order within a slice is cleanest first** [A]: `Stores` and `Protection` have no user inside the core, so they prove the
   way before `Rooms` or `Computing`.
-- **A move changes nothing a player sees.** Its test row is that the owner's own save loads with no new error and holds what it
-  held, shown by `python scripts/query-save.py components` before and after.
+- **A move changes nothing a player sees, so it adds no test row.** The rows that already cover the moved feature keep
+  watching it, since the moved code writes their notes (rows 32, 96 and 606 for protective-gear lines). What a move could break
+  is a save's loading: `python scripts/query-save.py components` before and after, and the log's first load, show it.
+- **What `fh-s4` taught**: the core's own `Seen` is not open to other mods, so moved code notes through its new mod's `Seen`
+  with the same keys; text keys move to the new mod's own Keyed file; a rule's test moves to the new mod's rule tests.
 
 ## The owner's choices to make
 
