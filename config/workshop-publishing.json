@@ -65,7 +65,7 @@
         "PhobosRadioFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held); D'thorga Submarines 0.1.0 holds only a measuring hull",
-      "uploadedVersion": "0.35.0",
+      "uploadedVersion": "0.35.1",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -142,9 +142,14 @@
           "version": "0.35.0",
           "date": "2026-12-28",
           "visibility": "private"
+        },
+        {
+          "version": "0.35.1",
+          "date": "2026-12-28",
+          "visibility": "private"
         }
       ],
-      "uploadedPage": "4fea1cc8d3e9db2d",
+      "uploadedPage": "e67ada2b5fd9af18",
       "pageUploads": [
         {
           "version": "0.28.0",
@@ -478,7 +483,7 @@
       "itemId": "3852216537",
       "requires": [],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.953.0",
+      "uploadedVersion": "0.956.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -830,9 +835,14 @@
           "version": "0.953.0",
           "date": "2026-12-28",
           "visibility": "private"
+        },
+        {
+          "version": "0.956.0",
+          "date": "2026-12-28",
+          "visibility": "private"
         }
       ],
-      "uploadedPage": "ba7dce2deec09bf7"
+      "uploadedPage": "9ff0e0a60172983f"
     },
     "PhobosMedical": {
       "itemId": "3852218178",
@@ -981,7 +991,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.576.0",
+      "uploadedVersion": "0.577.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -1301,9 +1311,14 @@
           "version": "0.576.0",
           "date": "2026-12-28",
           "visibility": "private"
+        },
+        {
+          "version": "0.577.0",
+          "date": "2026-12-28",
+          "visibility": "private"
         }
       ],
-      "uploadedPage": "9a3f9abe8f75ce46"
+      "uploadedPage": "1512a6018a26b38d"
     },
     "PhobosVehicles": {
       "itemId": "3852218563",
