@@ -1,6 +1,6 @@
 # The C-27J's armour pictures: two goods and five kit icons (29 Dec 2026)
 
-**Status (29 Dec 2026):** the two goods are picked and ship with D'thorga Vehicles 0.192.5 (piece `gp-s1.3`); the five icons are queued for the night of 29 to 30 Dec (piece `gp-s1.2`). Both are pieces of
+**Status (29 Dec 2026):** the two goods are picked and ship with D'thorga Vehicles 0.192.5 (piece `gp-s1.3`); of the five icons, the crew armour, the heavy crew plates (Vehicles 0.198.1) and the hold matting (try 2921, Vehicles 0.199.1) were picked on 30 Dec 2026; the engine guards and the glazing wait for another night (piece `gp-s1.2`). Both are pieces of
 [aircraft protection](../../../docs/development/aircraft-protection.md) (GP6 to GP10, GP21).
 
 The owner's go: card `gp-armour-pictures`, 29 Dec 2026, "Yes, all seven", up to US$1 in all; the paid run of the two goods at most US$0.35, given by starting its session the same day.

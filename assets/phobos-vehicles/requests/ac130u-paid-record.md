@@ -5,7 +5,7 @@ picked too** ([the picks](#the-owners-picks-of-the-small-parts)), the 105 mm gun
 is exported** ([what came out](#exported-and-staged)), and **her starting colour is the owner's pick: dark gunship grey**. **Her body, paint, icon, propellers and damage looks shipped with her Def** in
 D'thorga Vehicles 0.193.0 (slice `gs-s2`); her guns, heat shields and bombs stay staged on K: until the slice that makes each work.
 
-**Spent so far: US$3.00 of the owner's US$5.00 cap** for the whole aircraft (card `gs-picture-cap`, 29 Dec 2026). Slice `gs-s1` of [her design](../../../docs/development/vehicle-ac130u.md), rows GS2 and GS34.
+**Spent so far: US$3.98 of the owner's US$5.00 cap** for the whole aircraft (card `gs-picture-cap`, 29 Dec 2026). Slice `gs-s1` of [her design](../../../docs/development/vehicle-ac130u.md), rows GS2 and GS34.
 Requests: [ac130u-paid.json](ac130u-paid.json) (the body), [ac130u-parts-paid.json](ac130u-parts-paid.json) (the small parts) and
 [ac130u-gun-105-paid.json](ac130u-gun-105-paid.json) (the 105 mm gun again: tries 3 and 4). Made under [the paid rules](../../../docs/development/paid-image-generation-rules.md#running-the-fal-engine).
 
@@ -20,7 +20,8 @@ Costs are the engine's table ceilings (US$0.30 at 4K, US$0.15 at 2K); fal's answ
 | 29 Dec 2026 | Try 1 of the 25 mm, 40 mm and 105 mm guns, the heat shield and the small bomb (2K) | 5 | US$0.75 | US$1.65 |
 | 29 Dec 2026 | Try 2 of the same five | 5 | US$0.75 | US$2.40 |
 | 29 Dec 2026 | The 30 mm gun, tries 1 and 2 (2K) | 2 | US$0.30 | US$2.70 |
-| 29 Dec 2026 | The 105 mm gun again, tries 3 and 4 (2K), run by a session on the owner's word: "Yes to both, the engine kit icon and the gun" | 2 | US$0.30 | **US$3.00** |
+| 29 Dec 2026 | The 105 mm gun again, tries 3 and 4 (2K), run by a session on the owner's word: "Yes to both, the engine kit icon and the gun" | 2 | US$0.30 | US$3.00 |
+| 30 Dec 2026 | Seven icons ([ac130u-icons-paid.json](ac130u-icons-paid.json)), two tries each: fire control and strike radar by OpenAI (US$0.18), the other five by fal at 1K (US$0.80). OpenAI refused the guns ("illicit"), unbilled | 14 | US$0.98 | **US$3.98** |
 
 ## The whole plan
 
@@ -243,6 +244,6 @@ use the same picture, and were begun that night. The others ship with the slice 
 
 ## Owed
 
-- **Seven icons by the paid model.** The night made all eleven. The owner's picks, 30 Dec 2026: engine kit 4201, 30 mm gun 4114, heat shields 4194, television 4181. **Refused, every try**: the 25 mm, 40 mm and
-  105 mm guns, fire control, wing stores, ramp tubes and strike radar: "None of these look appropriate so we'll have to go with a paid option." The engine kit's icon is in the game since D'thorga Vehicles 0.198.1; the heat shields' serves
-  the Spartan's heat suppressors; the other two ship ahead of the slices that use them.
+- **Nothing: her eleven icons are all picked** (the owner, 30 Dec 2026). From the night: engine kit 4201, 30 mm gun 4114, heat shields 4194, television 4181. The other seven were refused, every try: "None of these look
+  appropriate so we'll have to go with a paid option." From the paid model ([ac130u-icons-paid.json](ac130u-icons-paid.json)): 25 mm gun try 2, 40 mm gun try 2, 105 mm gun try 1, fire control try 2, wing stores try 1, ramp tubes try 2,
+  strike radar try 1. The engine kit's is in use since D'thorga Vehicles 0.198.1 and the heat shields' serves the Spartan's heat suppressors; the rest ship ahead of the slices that use them (0.198.1 and 0.199.1).

@@ -1,0 +1,221 @@
+[
+ {
+  "name": "ac130u-icon-gun-25-paid",
+  "title": "25 mm gun",
+  "engine": "fal",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/RampGun762.png",
+    "role": "an approved upgrade icon from the same game: match its angle of view, outline weight, shading and finish only; draw a completely different object"
+   },
+   {
+    "image": "assets/phobos-vehicles/generated/ac130u-gun-25/ac130u-gun-25-2.png",
+    "role": "this very gun, seen flat from above with its muzzle at the top: keep its barrel, its bands and its muzzle, and show it from the new angle on its mount"
+   }
+  ],
+  "art_plan": {
+   "item": "25 mm gun",
+   "slices": [
+    "gs-s1"
+   ],
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/Gun25.png",
+   "pixels": 128,
+   "cut": "sprite",
+   "why": "docs/development/vehicle-ac130u.md, GS7 (piece gs-s1.4). Every local try was refused by the owner on 30 Dec 2026: \"None of these look appropriate so we'll have to go with a paid option.\" Within card gs-picture-cap, up to US$5 for her pictures"
+  },
+  "prompt": "Create an ORIGINAL small upgrade icon for a game: one modern rotary aircraft cannon with FIVE long slim parallel dark steel barrels in a tight ring, held by two flat clamps, all the muzzles together at one end only, pointing down to the right. Behind the barrels is a stout dark steel gun body, on a low olive steel pedestal, with a curved olive ammunition chute of linked plates running into its side from a square olive magazine box. One gun only.\n\nImage 1 is an approved upgrade icon from the same game: match its angle of view, outline weight, shading and finish only; draw a completely different object. Image 2 is this very gun, seen flat from above with its muzzle at the top: keep its barrel, its bands and its muzzle, and show it from the new angle on its mount.\n\nThe object is seen from the front right and a little above, a three-quarter view, whole, centred and filling about 90 percent of a square canvas on a plain pure white background.\n\nStyle: an icon for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals or plants. No ground, no scenery, no smoke or flash, and no shadow outside the object.",
+  "model": "fal-ai/nano-banana-2/edit"
+ },
+ {
+  "name": "ac130u-icon-gun-40-paid",
+  "title": "40 mm gun",
+  "engine": "fal",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/RampGun762.png",
+    "role": "an approved upgrade icon from the same game: match its angle of view, outline weight, shading and finish only; draw a completely different object"
+   },
+   {
+    "image": "assets/phobos-vehicles/generated/ac130u-gun-40/ac130u-gun-40-2.png",
+    "role": "this very gun, seen flat from above with its muzzle at the top: keep its barrel, its bands and its muzzle, and show it from the new angle on its mount"
+   }
+  ],
+  "art_plan": {
+   "item": "40 mm gun",
+   "slices": [
+    "gs-s1"
+   ],
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/Gun40.png",
+   "pixels": 128,
+   "cut": "sprite",
+   "why": "docs/development/vehicle-ac130u.md, GS8 (piece gs-s1.4). Every local try was refused by the owner on 30 Dec 2026: \"None of these look appropriate so we'll have to go with a paid option.\" Within card gs-picture-cap, up to US$5 for her pictures"
+  },
+  "prompt": "Create an ORIGINAL small upgrade icon for a game: one 40 mm automatic cannon of the Bofors kind: ONE long slender straight dark steel barrel pointing down to the right, a short flared cone at its muzzle and a thick recoil spring coiled round the barrel where it meets the gun. Behind it is a boxy olive steel gun body on a low olive pedestal, with a clip of four brass shells standing upright in the feed on top. One gun only.\n\nImage 1 is an approved upgrade icon from the same game: match its angle of view, outline weight, shading and finish only; draw a completely different object. Image 2 is this very gun, seen flat from above with its muzzle at the top: keep its barrel, its bands and its muzzle, and show it from the new angle on its mount.\n\nThe object is seen from the front right and a little above, a three-quarter view, whole, centred and filling about 90 percent of a square canvas on a plain pure white background.\n\nStyle: an icon for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals or plants. No ground, no scenery, no smoke or flash, and no shadow outside the object.",
+  "model": "fal-ai/nano-banana-2/edit"
+ },
+ {
+  "name": "ac130u-icon-gun-105-paid",
+  "title": "105 mm gun",
+  "engine": "fal",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/RampGun762.png",
+    "role": "an approved upgrade icon from the same game: match its angle of view, outline weight, shading and finish only; draw a completely different object"
+   },
+   {
+    "image": "assets/phobos-vehicles/generated/ac130u-gun-105/ac130u-gun-105-3.png",
+    "role": "this very gun, seen flat from above with its muzzle at the top: keep its barrel, its bands and its muzzle, and show it from the new angle on its mount"
+   }
+  ],
+  "art_plan": {
+   "item": "105 mm gun",
+   "slices": [
+    "gs-s1"
+   ],
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/Gun105.png",
+   "pixels": 128,
+   "cut": "sprite",
+   "why": "docs/development/vehicle-ac130u.md, GS9 (piece gs-s1.4). Every local try was refused by the owner on 30 Dec 2026: \"None of these look appropriate so we'll have to go with a paid option.\" Within card gs-picture-cap, up to US$5 for her pictures"
+  },
+  "prompt": "Create an ORIGINAL small upgrade icon for a game: one modern light howitzer mounted inside an aircraft: ONE thick straight dark blue-grey steel barrel with parallel sides pointing down to the right, a slotted muzzle brake at its end, a bright steel recoil cylinder under flat clamps along its top, and a heavy square breech block at the back. It lies in a strong low olive steel cradle bolted to a flat olive base plate. One large brass shell with a dark grey pointed nose lies beside the base. No wheels, never an old-fashioned cannon.\n\nImage 1 is an approved upgrade icon from the same game: match its angle of view, outline weight, shading and finish only; draw a completely different object. Image 2 is this very gun, seen flat from above with its muzzle at the top: keep its barrel, its bands and its muzzle, and show it from the new angle on its mount.\n\nThe object is seen from the front right and a little above, a three-quarter view, whole, centred and filling about 90 percent of a square canvas on a plain pure white background.\n\nStyle: an icon for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals or plants. No ground, no scenery, no smoke or flash, and no shadow outside the object.",
+  "model": "fal-ai/nano-banana-2/edit"
+ },
+ {
+  "name": "ac130u-icon-fire-control-paid",
+  "title": "Fire-control package",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/TerrainRadar.png",
+    "role": "an approved upgrade icon from the same game: match its angle of view, outline weight, shading and finish only; draw a completely different object"
+   }
+  ],
+  "art_plan": {
+   "item": "Fire-control package",
+   "slices": [
+    "gs-s1"
+   ],
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/FireControl.png",
+   "pixels": 128,
+   "cut": "sprite",
+   "why": "docs/development/vehicle-ac130u.md, GS23 (piece gs-s1.4). Every local try was refused by the owner on 30 Dec 2026: \"None of these look appropriate so we'll have to go with a paid option.\" Within card gs-picture-cap, up to US$5 for her pictures"
+  },
+  "prompt": "Create an ORIGINAL small upgrade icon for a game: one aircraft crew station: an olive steel console cabinet with a sloping desk, two flat rectangular dark screens side by side, each glowing green with one plain white aiming cross, and one black control stick on the desk. Beside its foot stands one round olive sensor turret, a ball in a fork, with one large dark blue glass lens. The console is a solid cabinet down to the floor, never a table on legs.\n\nImage 1 is an approved upgrade icon from the same game: match its angle of view, outline weight, shading and finish only; draw a completely different object.\n\nThe object is seen from the front right and a little above, a three-quarter view, whole, centred and filling about 90 percent of a square canvas on a plain pure white background.\n\nStyle: an icon for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals or plants. No ground, no scenery, no smoke or flash, and no shadow outside the object."
+ },
+ {
+  "name": "ac130u-icon-wing-stores-paid",
+  "title": "Wing stores",
+  "engine": "fal",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/TerrainRadar.png",
+    "role": "an approved upgrade icon from the same game: match its angle of view, outline weight, shading and finish only; draw a completely different object"
+   },
+   {
+    "image": "assets/phobos-vehicles/generated/ac130u-small-bomb/ac130u-small-bomb-2.png",
+    "role": "the very bomb to hang on the rack, seen flat from above with its nose at the top: keep its colours, its fins and its proportions, and show it from the new angle, four times"
+   }
+  ],
+  "art_plan": {
+   "item": "Wing stores",
+   "slices": [
+    "gs-s1"
+   ],
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/WingStores.png",
+   "pixels": 128,
+   "cut": "sprite",
+   "why": "docs/development/vehicle-ac130u.md, GS24 (piece gs-s1.4). Every local try was refused by the owner on 30 Dec 2026: \"None of these look appropriate so we'll have to go with a paid option.\" Within card gs-picture-cap, up to US$5 for her pictures"
+  },
+  "prompt": "Create an ORIGINAL small upgrade icon for a game: one aircraft bomb rack: a long olive steel pylon beam lying across the top, and FOUR identical slim small guided bombs hanging level under it, side by side and parallel, all their dark pointed noses to the lower right, pale grey bodies, small square dark tail fins at the back. The bombs lie flat along the direction of flight, never hanging nose down.\n\nImage 1 is an approved upgrade icon from the same game: match its angle of view, outline weight, shading and finish only; draw a completely different object. Image 2 is the very bomb to hang on the rack, seen flat from above with its nose at the top: keep its colours, its fins and its proportions, and show it from the new angle, four times.\n\nThe object is seen from the front right and a little above, a three-quarter view, whole, centred and filling about 90 percent of a square canvas on a plain pure white background.\n\nStyle: an icon for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals or plants. No ground, no scenery, no smoke or flash, and no shadow outside the object.",
+  "model": "fal-ai/nano-banana-2/edit"
+ },
+ {
+  "name": "ac130u-icon-ramp-tubes-paid",
+  "title": "Ramp tubes",
+  "engine": "fal",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/TerrainRadar.png",
+    "role": "an approved upgrade icon from the same game: match its angle of view, outline weight, shading and finish only; draw a completely different object"
+   }
+  ],
+  "art_plan": {
+   "item": "Ramp tubes",
+   "slices": [
+    "gs-s1"
+   ],
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/RampTubes.png",
+   "pixels": 128,
+   "cut": "sprite",
+   "why": "docs/development/vehicle-ac130u.md, GS25 (piece gs-s1.4). Every local try was refused by the owner on 30 Dec 2026: \"None of these look appropriate so we'll have to go with a paid option.\" Within card gs-picture-cap, up to US$5 for her pictures"
+  },
+  "prompt": "Create an ORIGINAL small upgrade icon for a game: one launcher for small missiles: a block of TEN short thick dark steel tubes in two rows of five, held in one strong olive steel frame that stands tilted on a low olive base. The open ends of the tubes face the viewer. A pale grey missile with a dark pointed nose slides halfway out of one tube in the upper row; the others are dark inside.\n\nImage 1 is an approved upgrade icon from the same game: match its angle of view, outline weight, shading and finish only; draw a completely different object.\n\nThe object is seen from the front right and a little above, a three-quarter view, whole, centred and filling about 90 percent of a square canvas on a plain pure white background.\n\nStyle: an icon for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals or plants. No ground, no scenery, no smoke or flash, and no shadow outside the object.",
+  "model": "fal-ai/nano-banana-2/edit"
+ },
+ {
+  "name": "ac130u-icon-strike-radar-paid",
+  "title": "Strike radar",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/TerrainRadar.png",
+    "role": "an approved upgrade icon from the same game: match its angle of view, outline weight, shading and finish only; draw a completely different object"
+   }
+  ],
+  "art_plan": {
+   "item": "Strike radar",
+   "slices": [
+    "gs-s1"
+   ],
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/StrikeRadar.png",
+   "pixels": 128,
+   "cut": "sprite",
+   "why": "docs/development/vehicle-ac130u.md, GS14 (piece gs-s1.4). Every local try was refused by the owner on 30 Dec 2026: \"None of these look appropriate so we'll have to go with a paid option.\" Within card gs-picture-cap, up to US$5 for her pictures"
+  },
+  "prompt": "Create an ORIGINAL small upgrade icon for a game: one aircraft ground-looking radar: a wide flat rectangular pale grey antenna panel with a neat grid of large square tiles, held in a sturdy olive steel fork that tilts it downwards, on a round olive motor base, with half of an open smooth pale grey nose cover standing behind it. The panel is wider than it is tall.\n\nImage 1 is an approved upgrade icon from the same game: match its angle of view, outline weight, shading and finish only; draw a completely different object.\n\nThe object is seen from the front right and a little above, a three-quarter view, whole, centred and filling about 90 percent of a square canvas on a plain pure white background.\n\nStyle: an icon for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals or plants. No ground, no scenery, no smoke or flash, and no shadow outside the object."
+ }
+]

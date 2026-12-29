@@ -4,6 +4,19 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.199.1] - 2026-12-30 - Draft
+
+The owner's picture picks of 30 Dec 2026: the C-27J Spartan's hold matting, slice gp-s1.5 (docs/development/aircraft-protection.md), and seven icons for the AC-130U Spooky II, slice gs-s1.4 (docs/development/vehicle-ac130u.md). The seven are for upgrades not built yet, and ship ahead of them.
+The matting's icon was made on the owner's PC, the seven by the paid model. No setting is added, removed or given a new default.
+
+### Changed
+
+- **The C-27J Spartan's hold matting has an icon of its own**: a grey box covered in green mats, in place of a truck's body plates.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.199.0] - 2026-12-30 - Draft
 
 The V-22 Osprey comes with the protection the real one has from new, and can take the Spartan's titanium: slice gp-s8.2 and slice gp-s8.3 (GP24 of docs/development/aircraft-protection.md, "What gp-s8 built"), on the

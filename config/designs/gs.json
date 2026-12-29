@@ -34,9 +34,12 @@
         },
         {
           "id": "gs-s1.4",
-          "name": "Her eleven icons: four of the local night run's picked by the owner, 30 Dec 2026 (the engine kit, in the game with D'thorga Vehicles 0.198.1; the 30 mm gun, the heat shields and the television)",
-          "waits": [
-            "paid tries of the other seven, all refused by the owner on 30 Dec 2026 (\"None of these look appropriate so we'll have to go with a paid option\"), then the owner's picks"
+          "name": "Her eleven icons, all picked by the owner on 30 Dec 2026: four of the local night run's and seven of the paid model's. The engine kit's is in use; the others are in the game's files, each for the slice that makes its upgrade",
+          "built": [
+            {
+              "mod": "PhobosVehicles",
+              "version": "0.199.1"
+            }
           ]
         }
       ]

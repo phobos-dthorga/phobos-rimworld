@@ -1,7 +1,7 @@
 # The AC-130U Spooky II: design (29 Dec 2026)
 
 **Status (29 Dec 2026):** **she flies, unarmed: slice `gs-s2` is built** (D'thorga Vehicles 0.193.0; [as built](#as-built-the-aircraft-slice-gs-s2-29-dec-2026)): her Def, loadout, armour, thirteen seats, flight, research, price, first two
-upgrades and her pictures. Of her pictures (`gs-s1`), only her eleven icons are left, for the night of 29 to 30 Dec 2026 ([plan, tries and running total](../../assets/phobos-vehicles/requests/ac130u-paid-record.md)). Her guns
+upgrades and her pictures. All her pictures (`gs-s1`) are made and picked, her eleven icons last, on 30 Dec 2026 (Vehicles 0.199.1; [plan, tries and running total](../../assets/phobos-vehicles/requests/ac130u-paid-record.md)). Her guns
 (`gs-s3`), eyes, factory defences, later fits and sounds are designed and not built, and none of those slices has a go. Rows GS1 to GS36; her slices are in `config/designs/gs.json`; no card waits. Her sister record is
 [protection for our aircraft](aircraft-protection.md).
 
@@ -331,7 +331,7 @@ flowchart TB
 
 | Slice | What | After |
 | --- | --- | --- |
-| `gs-s1` | Her pictures, at our scale as one picture and up to US$5 [O]: body first, then guns, damage looks, icons (GS2, GS34) | **Has its go**; the 105 mm gun and the icons are left |
+| `gs-s1` | Her pictures, at our scale as one picture and up to US$5 [O]: body first, then guns, damage looks, icons (GS2, GS34) | **Made and picked, 30 Dec 2026**: her guns, heat shields and bombs, and ten of her eleven icons, wait for the slices that use them |
 | `gs-s2` | The aircraft: Def, loadout, parts and armour, flight figures, thirteen seats [O], research, parts bill, buying (GS1, GS3 to GS6, GS28, GS29, GS36) | **Built, 29 Dec 2026** |
 | `gs-s3` | Her three guns, their crews and magazines; several side guns in one circle; two targets at once (GS7 to GS13) | `gs-s2` |
 | `gs-s4` | Her eyes: strike radar, heat camera, television, and being heard (GS14 to GS18) | `gs-s2` |

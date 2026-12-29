@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/WingStores.png",
+  "source": "assets/phobos-vehicles/generated/ac130u-icon-wing-stores-paid/ac130u-icon-wing-stores-paid-1.png",
+  "source_sha256": "5082e547a762628e7c602be1d4eab9a4f0e3c9a91d2ade0bb565bb6868aab07b",
+  "target_sha256": "1fcdc8e731591d68b20328c477b44c9e1c684bb3e6a1fe9a7fbfdfacb4746c50",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "5082e547a762628e7c602be1d4eab9a4f0e3c9a91d2ade0bb565bb6868aab07b",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-30T08:58:54",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

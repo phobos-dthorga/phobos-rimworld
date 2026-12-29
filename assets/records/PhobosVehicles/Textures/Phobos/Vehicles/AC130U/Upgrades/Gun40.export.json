@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/Gun40.png",
+  "source": "assets/phobos-vehicles/generated/ac130u-icon-gun-40-paid/ac130u-icon-gun-40-paid-2.png",
+  "source_sha256": "5a1fcec975a8098b6df7b950617e0d50d6da66ff959b20b9ddd676589bdde010",
+  "target_sha256": "c4ab85e7ce50dbfab12f4fce22de194b00468d956eb988e82eff2211cd9567b7",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "5a1fcec975a8098b6df7b950617e0d50d6da66ff959b20b9ddd676589bdde010",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-30T08:58:48",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

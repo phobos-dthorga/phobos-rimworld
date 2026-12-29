@@ -353,8 +353,8 @@
       <!-- Protection (D'thorga Vehicles 0.190.0; docs/development/aircraft-protection.md, GP6 to GP11, slice gp-s1; the owner, 29 Dec 2026: "weakly, if
            at all, armoured"). Five kits here, and a spall liner with Combat Extended (Mods/CombatExtended/Patches/SpallLiner.xml). Armour adds by
            class (vehicle-armour.md); Combat Extended's figures for the same steps are in C27J_Armour.xml, and scripts/check-vehicle-armour.py
-           holds both. Weights are carried mass [A, from the real kits the record names]. The hold matting,
-           the engine guards and the glazing borrow their icons until their own are picked.
+           holds both. Weights are carried mass [A, from the real kits the record names]. The engine
+           guards and the glazing borrow their icons until their own are picked.
            Crew armour (GP6): ceramic tiles round the cockpit and the loadmaster's and gun station, the two places her own specification
            names [S]; Skin to Rifle, as the Osprey's kit. 450 kg: 18 tiles of 25 kg. -->
       <key>CrewArmour</key>
@@ -540,7 +540,7 @@
       <displayLabel>true</displayLabel>
       <description>Fibre mats over the floor and lower walls of the forward and centre hold: fragments and pistol rounds no longer go through them, though rifle rounds still do. The mats weigh 700 kg, carried as cargo would be.</description>
       <upgradeExplanation>Forward hold and centre hold: from skin to splinter armour, which stops fragments and pistol bullets.\nCargo room: 700 kg less.\nKit weight: 700 kg more, carried as cargo.</upgradeExplanation>
-      <icon>Phobos/Vehicles/Upgrades/BodyPlates</icon>
+      <icon>Phobos/Vehicles/C27J/Upgrades/HoldMatting</icon>
       <work>3500</work>
       <gridCoordinate>(39, 2)</gridCoordinate>
       <drawSize>(80, 80)</drawSize>

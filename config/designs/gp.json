@@ -50,10 +50,10 @@
         },
         {
           "id": "gp-s1.2",
-          "name": "Icons of their own for the hold matting, the engine guards and the glazing",
-          "rows": ["GP8-GP10"],
+          "name": "Icons of their own for the engine guards and the glazing",
+          "rows": ["GP9", "GP10"],
           "waits": [
-            "the owner's pick of the hold matting; the other two wait for another night on this PC (the queue of night 49 was stopped for a game)"
+            "another night on this PC (the queue of night 49 was stopped for a game), then the owner's picks"
           ]
         },
         {
@@ -77,6 +77,18 @@
             {
               "mod": "PhobosVehicles",
               "version": "0.198.1"
+            }
+          ]
+        },
+        {
+          "id": "gp-s1.5",
+          "name": "An icon of its own for the hold matting",
+          "rows": ["GP8"],
+          "tests": ["3772"],
+          "built": [
+            {
+              "mod": "PhobosVehicles",
+              "version": "0.199.1"
             }
           ]
         }

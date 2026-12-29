@@ -5,6 +5,7 @@
   "watch": {"errors": "framework.own-error", "sessions": "framework.session-started"},
   "claimsFrom": 3040,
   "rows": {
+    "3772": {"claims": "0f892d51e2", "read": "Companion outstanding questions", "parts": {"The icon is a grey box covered in green mats, clean at its edges, and suits the upgrade": {"owner": "look"}, "No red error": {"proof": "clean"}}},
     "3771": {"claims": "62a0a59a5f", "read": "Companion outstanding questions", "parts": {"The satellite is asked for a town of a net first heard within the last ten days": {"proof": "figure", "evidence": [{"key": "radio.new-net-followed", "must": {"days": "<= 10", "tasks": "<= 2"}}]}, "The radio's log names the satellite, the town and the net": {"owner": "words"}, "No letter comes for it": {"owner": "look"}, "The same net is not looked at a second time": {"owner": "look"}, "No red error": {"proof": "clean"}}},
     "3770": {"claims": "4e22c3626a", "read": "Companion outstanding questions", "parts": {"Its guns fire at your people or buildings from the air": {"owner": "look"}, "It does not circle for minutes without a shot": {"owner": "look"}, "No red error": {"proof": "clean"}}},
     "3769": {"claims": "b09b46618f", "read": "Companion outstanding questions", "parts": {"It flies in by itself, stops some way off and fires, and does not hang there without firing": {"owner": "look"}, "No red error": {"proof": "clean"}}},
