@@ -180,6 +180,13 @@ for word; the root's rules apply here too.
   player's own defences may thin or turn back a raid on its way in, since that happens to the raid, not to the choice. They never
   cancel, swap, resize or add a threat to balance the game, and **a look ahead puts back what it chose** (`RaidChoices`). An exception
   needs a strong reason, the owner's word and a setting, and its design record says all three.
+- **When something of ours happens is the storyteller's, unless a reason is written** (owner, 29 Dec 2026, by card, after their note on
+  the card `am-enemy-town`: "The storyteller should be given appropriate agency in some respects because I feel we are taking the reigns
+  in too many situations"). Where another side does something to the colony at a time nobody chose (a visit, an ask, a demand, a threat,
+  a consequence that comes later), a new design makes it an ordinary incident any storyteller may pick, which can fire only while the
+  facts hold. Our code says when it may happen, never when it does: no clock, countdown or chance of our own. A thing that must come at
+  a set time (a warning, an answer to the player's own act, a promise with a date) says why in its design record. Existing designs
+  change only when next touched. The first built this way is the favour asked back after a Mayday (`IncidentWorker_PhobosFavourAsked`).
 - **Many hands on one task, where possible** (owner, 7 Dec 2026: "multiple pawns are to be given the ability to work on any single
   given task at a time, where possible"). Every work task our mods give colonists (building, repairing, fitting or upgrading a vehicle
   or a building, servicing, loading, refuelling and the like) lets several pawns work on the same one at once: the work left is held

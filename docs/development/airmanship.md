@@ -411,8 +411,10 @@ Four more, asked as am-s2 was built, were answered on 29 Dec 2026 [O]. The agent
 | `am-mayday-silent`: should you be able to tell a crew to keep silent when every engine stops, so that no enemy hears them? | **In their own words**: "The user should be given decision of whether they have complete, manual authorization over such a thing, some leniency for the game's AI, or full release yet once more." Built as a setting with those three answers: [AM10](#am10-who-decides-whether-they-call) | A switch on the aircraft [lean]: off to start, turned on before flying somewhere dangerous. They always call: as it was. The crew judges: silent by themselves where enemies in range are nearer than any friend, and the player decides nothing |
 | `am-mayday-cost`: what should help after a Mayday cost you? | **Free, but you owe them a favour**: they may ask for something of about the same worth later, by letter, and refusing costs goodwill. "The world of Rimworld is a bit more... lawless, than this world of ours here on Earth, where everyone is out for their own skin, and therefore, we need to adjust accordingly XD". Built: [AM11](#am11-what-the-help-costs) | Free [lean]: as it was; people answer a distress call because it is one, as at sea. The usual price: what the same help costs when you ask for it; you are asked first, and may say no |
 
-**The owner's note on `am-enemy-town` is wider than this card**: it speaks of our designs as a whole. A rule for new designs is put to the owner by card,
-and nothing is added to the rules before their answer.
+**The owner's note on `am-enemy-town` is wider than this card**: it speaks of our designs as a whole. A rule for new designs was put to the owner by card
+on 29 Dec 2026, and they chose **"Add it, and list today's timers"** [O] (beside it: add it as written; no rule). The rule is in `src/AGENTS.md`, "When
+something of ours happens is the storyteller's, unless a reason is written"; its wording is the agent's [A], shown on the card. The list of where our
+mods use clocks or chances of their own today is a report for a session of its own, proposed to the owner; it changes nothing without their word.
 
 ## Sources
 
