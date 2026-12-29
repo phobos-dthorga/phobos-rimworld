@@ -1,0 +1,45 @@
+{
+  "file": "ac130u-body-2.png",
+  "sha256": "cf836b47f1bd4a4cc661a250a0f98e4caf65a64d45ae7e50f4fd064477171ad6",
+  "date": "2026-12-29T12:42:04",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. The aircraft's centre line runs straight up the canvas. Show no vertical front or side faces.\n\nBACKGROUND: plain pure white, the same everywhere. No black, no dark backdrop, no vignette, no gradient, no glow, no halo and no rim light. The white touches the aircraft's black outline directly on every side.\n\nCreate an ORIGINAL game vehicle sprite of one large FOUR-ENGINED turboprop military aeroplane for a hard-scrabble frontier colony: a big, broad, high-winged aircraft with a long straight wing, parked on the ground, alone. Nothing else is in the picture: no propellers, no propeller blades, no propeller discs, no guns, no weapons, no people, no ground.\n\nImage 1 is our approved smaller aircraft from the same maker: match its outline weight, its shading, its finish, its rivet and panel detail and its pale grey materials only. Do NOT copy its shape or its layout: it has two engines and a tailplane on top of its fin, and this aircraft has FOUR engines and a LOW tailplane. Image 2 is this aircraft's plan, drawn to scale: keep its layout and its proportions exactly, part for part, and redraw every part in the finish of Image 1 with real detail.\n\nLandscape canvas. The aircraft is centred and its wingspan fills nine tenths of the canvas width. North facing: the nose at the TOP edge, the tail at the BOTTOM edge.\n\nIts parts, from front to back:\n1. The nose: a broad, blunt, rounded nose whose front end is a smooth dark grey cap.\n2. Behind it, a wide cockpit canopy of several dark blue-grey panes, wrapped across the full width of the nose.\n3. The fuselage: long, wide, straight-sided and round-roofed, with small hatches and panel lines along its roof.\n4. The wing: one very long, straight wing across the top of the fuselage, wide in chord in its middle and tapering evenly to squared tips, with flap and aileron lines along its trailing edge.\n5. FOUR engine nacelles, two on each side, side by side and all alike: each a slim rounded pod reaching well ahead of the wing's leading edge and blending into the wing at about half its depth, ending at the front in a plain pointed spinner cone with NO blades.\n6. FOUR short exhaust pipes, one straight behind each nacelle: each a small dark grey stub, about half as wide as its nacelle, sticking out backwards from under the wing's trailing edge onto the white background. All four must be there, as in Image 2.\n7. TWO fuel tanks, one on each side, hung under the wing between the two nacelles: a plain, smooth, rounded nose shows ahead of the wing and a rounded tail behind it. A tank is not an engine: it has no spinner.\n8. A long smooth fairing bulging out low on each side of the fuselage behind the wing.\n9. The rear fuselage, narrowing evenly toward the tail, with the outline of a closed loading ramp.\n10. The tail: a wide tapered tailplane set LOW on the fuselage's end, one half on each side, and over it a tall fin seen from above as one thin straight strip along the centre line. It is NOT a T-tail: nothing crosses over the top of the fin.\n\nMaterials: pale grey airframe panels, slightly darker grey nacelles, tanks and fairings, walkway strips along the wing, a dark grey nose cap, dark blue-grey cockpit glazing, small panel lines and rivet rows. No second paint colour, no stripe, no camouflage.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, pale panels, rounded corners, many small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art, not a blueprint.\n\nNo propellers, propeller blades, propeller discs, rotors, motion blur, guns, gun barrels, missiles, bombs, pods, probes, antennas, people, cargo, dust, dirt, damage, text, letters, numbers, logos, flags, roundels, dials, screens or lamps. No floor, ground, runway, shadow outside the aircraft, perspective, tilt or visible side faces. Top surfaces only.",
+  "seed": 2,
+  "size": [
+    4096,
+    3072
+  ],
+  "request_file": "assets/phobos-vehicles/requests/ac130u-paid.json",
+  "generator": "Google Nano Banana Pro (Gemini 3 Pro Image), with references, through fal.ai (paid per image)",
+  "engine": "fal",
+  "model": "fal-ai/nano-banana-pro/edit",
+  "seed_note": "an attempt number naming the file, also sent to the model as its seed",
+  "ai_disclosure": "Made with generative AI: Google Nano Banana Pro (Gemini 3 Pro Image), with references, through fal.ai, prompted by the Phobos art scripts.",
+  "terms": "fal Terms of Service (last updated 8 Sep 2026) and API Services Terms, read in part on 2026-11-18: the customer keeps its inputs; the part read has no sentence saying the customer owns outputs, and says fal does not warrant that outputs are original; access is \"for your own personal or internal business use\". fal's FAQ: \"Most models on fal are available for commercial use and are marked with a Commercial use badge on the model page\". API Services Terms 2(d): fal \"will not use Client Content to create, train, develop\" its products. Inputs and outputs are kept on the platform for 90 days by default. Each model also falls under its maker's own terms, not read. The owner confirms the current text.",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "request_id": "01a2bf75-8cb1-7260-aaf2-f5ce077390f1",
+  "usage": null,
+  "cost_usd": 0.3,
+  "cost_is_estimate": true,
+  "cost_note": "the table's ceiling for this model and size; fal's answers carry no price",
+  "returned_size": [
+    4800,
+    3584
+  ],
+  "asked_resolution": "4K",
+  "asked_aspect_ratio": "4:3",
+  "sent_seed": 2,
+  "size_note": "asked for 4096x3072, received 4800x3584",
+  "seconds": 63.0,
+  "references": [
+    {
+      "image": "assets/phobos-vehicles/generated/c27j-body/c27j-body-1.png",
+      "sha256": "7178d782ec8a6d74055cc3db7599569e220356f194b39b29fe5700208d125e6f",
+      "role": "our approved aircraft body from the same maker (the owner's C-27J pick of 26 Nov 2026): match its outline weight, shading, detail and finish only; do not copy its shape or layout"
+    },
+    {
+      "image": "assets/phobos-vehicles/references/ac130u-plan.png",
+      "sha256": "fa408e096b35c775e1ab3dcc9be272246c83ae572941086af3f5d5a8aedad9cf",
+      "role": "this aircraft's plan, drawn by our own script (draw_ac130u_plan.py) from published dimensions: keep its layout and proportions exactly"
+    }
+  ]
+}
