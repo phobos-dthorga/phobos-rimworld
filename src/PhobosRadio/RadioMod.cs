@@ -53,6 +53,10 @@ public class RadioSettings : ModSettings
     public bool factionAdvice = true;
     /// <summary>Whether neighbours ask for a colonist on the radio now and then (Radio 0.36.0; on by default, an agent default).</summary>
     public bool neighbourCalls = true;
+    /// <summary>Who decides whether one of the colony's aircraft calls Mayday when every engine stops (Radio 0.595.0; AM10 in docs/development/airmanship.md; the
+    /// owner's card of 29 Dec 2026: the player chooses between their own say, the crew's judgement and a crew that always calls). Always, as it was built, is the
+    /// agent's default: a crew that calls is what a player who never opens the settings expects, and silence can cost them the help.</summary>
+    public MaydayCalling maydayCalls = MaydayCalling.Always;
     /// <summary>The days between calls from far factions, on average; 0 for none (Radio 0.138.0, HP3; an agent default).</summary>
     public int farCallDays = 10;
     /// <summary>Whether hostile factions can be called, to ask for peace or pay raiders to leave (Radio 0.138.0, HP4): nothing happens but what the
@@ -583,6 +587,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref townChanges, "townChanges", Physics.TownChanging.Sometimes);
         Scribe_Values.Look(ref followTownOwners, "followTownOwners", true);
         Scribe_Values.Look(ref skyTraffic, "skyTraffic", Physics.SkyTraffic.Some);
+        Scribe_Values.Look(ref maydayCalls, "maydayCalls", MaydayCalling.Always);
         Scribe_Values.Look(ref groundTraffic, "groundTraffic", Physics.GroundTrafficAmount.Few);
         Scribe_Values.Look(ref groundTrafficAllKnown, "groundTrafficAllKnown");
         Scribe_Values.Look(ref groundTrafficPathfinder, "groundTrafficPathfinder");
@@ -702,6 +707,10 @@ public class RadioMod : SettingsBookMod
         Phobos.Framework.Setup.SetupSettings.Choice("radio.skyTraffic", this, () => "PhobosRadio_SettingSkyTraffic".Translate(), () => "PhobosRadio_SettingSkyTrafficDesc".Translate(),
             () => Settings.skyTraffic, x => Settings.skyTraffic = x, defaults.skyTraffic,
             (Physics.SkyTraffic[])System.Enum.GetValues(typeof(Physics.SkyTraffic)), x => ("PhobosRadio_SkyTraffic" + x).Translate());
+        // Radio 0.595.0 (AM10): registered, and kept to the settings window (config/setup-coverage.json says why).
+        Phobos.Framework.Setup.SetupSettings.Choice("radio.maydayCalls", this, () => "PhobosRadio_SettingMaydayCalls".Translate(), () => "PhobosRadio_SettingMaydayCallsDesc".Translate(),
+            () => Settings.maydayCalls, x => Settings.maydayCalls = x, defaults.maydayCalls,
+            (MaydayCalling[])System.Enum.GetValues(typeof(MaydayCalling)), x => ("PhobosRadio_MaydayCalling" + x).Translate());
         Tick("radio.skyCrossfire", "PhobosRadio_SettingSkyCrossfire", () => Settings.skyCrossfire, x => Settings.skyCrossfire = x, defaults.skyCrossfire);
         Phobos.Framework.Setup.SetupSettings.Choice("radio.groundTraffic", this, () => "PhobosRadio_SettingGroundTraffic".Translate(), () => "PhobosRadio_SettingGroundTrafficDesc".Translate(),
             () => Settings.groundTraffic, x => Settings.groundTraffic = x, defaults.groundTraffic,
@@ -1001,6 +1010,10 @@ public class RadioMod : SettingsBookMod
         // Radio 0.36.0: neighbours asking for help by radio, on until turned off.
         list.Check("PhobosRadio_SettingNeighbourCalls".Translate(), ref s.neighbourCalls, Defaults.neighbourCalls,
             "PhobosRadio_SettingNeighbourCallsDesc".Translate());
+        // Radio 0.595.0 (AM10): who decides whether an aircraft with every engine out calls Mayday.
+        list.Radio("PhobosRadio_SettingMaydayCalls".Translate(), ref s.maydayCalls, Defaults.maydayCalls, (MaydayCalling[])System.Enum.GetValues(typeof(MaydayCalling)),
+            x => ("PhobosRadio_MaydayCalling" + x).Translate(),
+            x => ("PhobosRadio_MaydayCalling" + x + "Desc").Translate(MaydayRule.SalvageTiles.Named("TILES")), "PhobosRadio_SettingMaydayCallsDesc".Translate());
         // Radio 0.138.0 (HP3): far factions calling by HF, by preset.
         list.Radio("PhobosRadio_SettingFarCalls".Translate(), ref s.farCallDays, Defaults.farCallDays,
             Services.RadioFarCalls.DaysPresets, days => ("PhobosRadio_SettingFarCalls" + days).Translate(), tip: "PhobosRadio_SettingFarCallsDesc".Translate());

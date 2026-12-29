@@ -120,6 +120,36 @@
         "AM7",
         "AM8"
       ]
+    },
+    {
+      "id": "am-s5",
+      "name": "Who decides whether they call Mayday: the player, the crew, or a crew that always calls",
+      "state": "firm",
+      "touches": [
+        "src/PhobosRadio.Vehicles/AircraftMayday.cs",
+        "src/PhobosRadio/Rules/MaydayRule.cs",
+        "record: docs/development/airmanship.md"
+      ],
+      "go": {
+        "date": "2026-12-29",
+        "words": "am-mayday-silent, in my own words: I choose between full manual say over calling Mayday, the crew judging, or letting them always call"
+      },
+      "after": [
+        "am-s2"
+      ],
+      "rows": [
+        "AM10"
+      ],
+      "tests": [
+        "3460",
+        "3461"
+      ],
+      "built": [
+        {
+          "mod": "PhobosRadioFramework",
+          "version": "0.595.0"
+        }
+      ]
     }
   ]
 }

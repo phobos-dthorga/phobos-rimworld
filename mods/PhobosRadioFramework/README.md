@@ -9,7 +9,7 @@ pals, savings and loans, joint research, help from other factions, client states
 
 One of House D'thorga's mods (also spelt dthorga). Formerly D'thorga Radio Framework.
 
-Version 0.594.1, built 29 December 2026 for House D'thorga.
+Version 0.595.0, built 29 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -248,6 +248,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | How much of the maths to show | How much of the working to show: **Plain** (bars and a reason), **Operator** (adds the band and the margin) or **Engineer** (every term). The outcome is the same in each | Plain |
 | Other factions' doctors and mechanics give advice by radio | When none of your colonists can help, a doctor or mechanic at another faction's settlement in radio reach talks your colonist through tending, an operation or a vehicle repair: allies free once a day, a neutral faction for 3 goodwill a call, never below 0 | On |
 | Neighbours ask for help (by radio, or by runner) | About once a fortnight, a friendly neighbour in radio reach asks by letter for your best doctor or mechanic on the radio for an hour. Yes earns 5 goodwill once the hour is done; no costs nothing. A town your radio cannot reach, within 12 tiles, may send a runner instead: say yes and send someone good enough to that town as a caravan within ten days, for 12 goodwill, or talk them through it by radio once you can reach them | On |
+| Who decides whether an aircraft calls Mayday | When every engine of one of your aircraft stops between places: the crew always calls; the crew judges, keeping silent where an enemy town lies within ten tiles of where they will come down and no town that would help lies nearer; or I decide, and they call only when you press the gliding aircraft's Call Mayday button | The crew always calls |
 | Allies warn of raids by radio | An ally's settlement in reach of your stations calls to warn of raiders heading your way, and the raid comes about 3 hours later. Raiders who walk past a town of theirs are warned of sooner, up to 6 hours ahead | On |
 | Hostile listeners can ambush a trader you ask for | A hostile settlement in reach may hear you ask for a trader caravan and ambush it: it arrives hurt, or not at all, with the goodwill spent | On |
 | Travellers and neighbours warn of raids in person | When no radar or radio warned of a raid, visitors on your map, or a nearby town your radio cannot reach, may have seen the raiders: about one time in three they warn you, and the raid comes an hour and a half later | On |

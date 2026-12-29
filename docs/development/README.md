@@ -123,7 +123,7 @@ research or design with nothing built, and **living** means kept current by ever
 - [Her plant, air, water and food](strategic-submarine-plant.md) (16 Dec 2026): the submarine's Parts C and D, SP1-SP20. Built.
 - [Her tubes, our missile and a missile defence](strategic-submarine-tubes.md) (17 Dec 2026): Part H and SB62, TB1-TB27. Built.
 - [Her yard: building her, keeping her, and the tools](strategic-submarine-yard.md) (17 Dec 2026): Part L, YD1-YD34. Built; pictures of her stages to come.
-- [Buying her whole](strategic-submarine-order.md) (29 Dec 2026): Part M, SO1-SO29: one bought or ordered from another faction. Eight cards wait.
+- [Buying her whole](strategic-submarine-order.md) (29 Dec 2026): Part M, SO1-SO29: one bought or ordered from a faction. Cards answered; slices wait for a go.
 - [Her people](strategic-submarine-people.md) (18 Dec 2026): the submarine's Part E, PE1-PE36: watches, comforts, daylight, mail, sickness. Built.
 - [Loss, escape and raising her](strategic-submarine-loss.md) (18 Dec 2026): Part K, LS1-LS34: loss, escape, rescue, the wreck. LS1-LS9 built, the rest not.
 - [What the world makes of her](strategic-submarine-world.md) (18 Dec 2026): WM1-WM38. All built: knowledge, deterrence, treaties, water, ports, strikes.
@@ -217,7 +217,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Autonomous vehicles by radio](autonomous-vehicles.md) (24 Nov 2026): crewless trucks driven and traded for by radio. Every step built.
 - [Autonomous aircraft](autonomous-aircraft.md) (8 Dec 2026): crewless missions by radio, radar and direction finding, UA1-UA40. Mostly built.
 - [Signal delay](signal-delay.md) (14 Dec 2026): light and frame time on every link, LT1-LT8. LT1-LT3, LT5, LT7 built; LT8 (other planets) not designed.
-- [Airmanship](airmanship.md) (14 Dec 2026): crews who act on cold fuel, glide to a landing, relight low down and call Mayday, AM1-AM9. AM1-AM4, AM9 built.
+- [Airmanship](airmanship.md) (14 Dec 2026): crews who act on cold fuel, glide in, relight low down and call Mayday, AM1-AM10. AM1-AM4, AM9, AM10 built.
 - [World travel speeds](world-travel-speeds.md) (9 Dec 2026): land vehicles and boats at real speeds by road, ground, grade and load, WT1-WT9. Record only.
 - [The fleet on the air](radio-fleet-ideas.md) (1 Dec 2026): ideas after trading by radio (beacons, eavesdropping, convoys, route advice). Ideas only.
 - [Radio visuals](radio-visuals.md) (23 Nov 2026): twenty ways to show the link budget as pictures; coverage, ray line and side view built. Partly built.

@@ -13,6 +13,24 @@
   <PhobosRadioMayday_NoRadio>No radio aboard works on the air band or the military band, so nobody could be called for help.</PhobosRadioMayday_NoRadio>
   <PhobosRadioMayday_NobodyAble>Nobody aboard is able to talk on the radio, so nobody could be called for help.</PhobosRadioMayday_NobodyAble>
 
+  <!-- Who decides whether they call (AM10): the letter's words when they have not, the gliding aircraft's button, and the letter it brings -->
+  <PhobosRadioMayday_AwaitsOrder>{PILOT} has not called Mayday: that is yours to order. Select the aircraft on the world map and use Call Mayday while it is still in the air.</PhobosRadioMayday_AwaitsOrder>
+  <PhobosRadioMayday_CrewSilent>{PILOT} has not called Mayday: {TOWN} ({FACTION}) is nearer to where they will come down than any town that would help, and enemies hear a Mayday as well as friends do. To have them call all the same, select the aircraft on the world map and use Call Mayday.</PhobosRadioMayday_CrewSilent>
+  <PhobosRadioMayday_Order>Call Mayday</PhobosRadioMayday_Order>
+  <PhobosRadioMayday_OrderDesc>Have the crew call Mayday now, on the air band or the military band. A town in range that would help may answer, and send help once the aircraft is down and cannot go on. Enemies in range hear it as well as friends do.</PhobosRadioMayday_OrderDesc>
+  <PhobosRadioMayday_OrderAlready>The crew has called Mayday already.</PhobosRadioMayday_OrderAlready>
+  <PhobosRadioMayday_OrderedLabel>Mayday called: {VEHICLE}</PhobosRadioMayday_OrderedLabel>
+
+  <!-- The setting -->
+  <PhobosRadio_SettingMaydayCalls>Who decides whether an aircraft calls Mayday</PhobosRadio_SettingMaydayCalls>
+  <PhobosRadio_SettingMaydayCallsDesc>When every engine of one of your aircraft stops between places, its crew can call Mayday. A town that would help may hear it and send help; enemies in range hear it too, and may come for the aircraft once it is down.</PhobosRadio_SettingMaydayCallsDesc>
+  <PhobosRadio_MaydayCallingAlways>The crew always calls</PhobosRadio_MaydayCallingAlways>
+  <PhobosRadio_MaydayCallingAlwaysDesc>They call at once, wherever they are.</PhobosRadio_MaydayCallingAlwaysDesc>
+  <PhobosRadio_MaydayCallingCrewJudges>The crew judges</PhobosRadio_MaydayCallingCrewJudges>
+  <PhobosRadio_MaydayCallingCrewJudgesDesc>They call, unless an enemy town lies within {TILES} tiles of where they will come down and no town that would help lies nearer. The letter says when they kept silent and why, and the aircraft's Call Mayday button overrules them.</PhobosRadio_MaydayCallingCrewJudgesDesc>
+  <PhobosRadio_MaydayCallingOrdered>I decide</PhobosRadio_MaydayCallingOrdered>
+  <PhobosRadio_MaydayCallingOrderedDesc>They never call by themselves. You order it with the gliding aircraft's Call Mayday button, while it is still in the air.</PhobosRadio_MaydayCallingOrderedDesc>
+
   <!-- When an engine runs again: added to the message that says so -->
   <PhobosRadioMayday_OffBy>{PILOT} has called off the Mayday.</PhobosRadioMayday_OffBy>
   <PhobosRadioMayday_Off>The Mayday has been called off.</PhobosRadioMayday_Off>

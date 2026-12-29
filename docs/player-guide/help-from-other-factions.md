@@ -80,6 +80,7 @@ work through it one thing at a time, then leave the way they came. A letter says
 
 With **D'thorga Signals and Society**. When every engine stops between places, whoever aboard talks best calls Mayday, by themself.
 
+- **You can choose who decides.** The setting **Who decides whether an aircraft calls Mayday** (Calling other people page) starts at **The crew always calls**. **The crew judges** keeps them silent where an enemy town lies within ten tiles of where they will come down and no town that would help lies nearer. **I decide** leaves it to you. Under both, the gliding aircraft has a **Call Mayday** button on the world map, and the letter says when they have not called and why.
 - **They need a radio on the air band or the military band**, in the aircraft or carried. With none, or nobody able to talk, nobody is called.
 - **Distance, hills and jamming decide who hears.** The letter that says the engines have stopped also says who answered.
 - **The nearest town that heard and is not hostile sends help, for nothing**, once the aircraft is down away from home and cannot go on: a

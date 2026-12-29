@@ -2,35 +2,6 @@
  "schemaVersion": 1,
  "decisions": [
   {
-   "id": "am-mayday-silent",
-   "question": "Should you be able to tell a crew to keep silent when every engine stops, so that no enemy hears them?",
-   "context": "With every engine out, somebody aboard calls Mayday by themself, on every radio aboard that can. Friends in range may send help, and enemies in range hear it as well. Whether enemies then come is the storyteller's choice.",
-   "options": [
-    {
-     "id": "switch",
-     "label": "A switch on the aircraft",
-     "detail": "Off to start: they call. Turn it on before you fly somewhere dangerous, and they say nothing. No enemy learns where they are, and no friend helps."
-    },
-    {
-     "id": "always",
-     "label": "They always call",
-     "detail": "As it is now. A crew going down calls for help, whoever is listening."
-    },
-    {
-     "id": "judge",
-     "label": "The crew judges",
-     "detail": "They keep silent by themselves where the enemies in range are nearer than any friend. The letter says so. You decide nothing."
-    }
-   ],
-   "lean": "switch",
-   "why": "It is a real choice with a price either way, and it is made before you fly, so nothing interrupts the emergency.",
-   "from": "docs/development/airmanship.md",
-   "asked": "2026-12-29",
-   "slices": [
-    "am-s2"
-   ]
-  },
-  {
    "id": "am-mayday-cost",
    "question": "When a town sends help after a Mayday, should it cost you anything?",
    "context": "A town that answers sends a mechanic or the parts once the aircraft is down, away from home and unable to go on. It is built as free, and coming adds 3 goodwill with that faction. The same help costs goodwill or silver when you ask for it yourself.",

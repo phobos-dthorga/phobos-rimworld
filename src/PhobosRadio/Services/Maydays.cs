@@ -74,6 +74,43 @@ public static class Maydays
         return best;
     }
 
+    /// <summary>Whether this aircraft has a Mayday open: called, and not called off or over.</summary>
+    public static bool Open(Pawn aircraft) => GameComponent_PhobosMaydays.Current is { } open && open.Calls.Any(call => call.aircraft == aircraft);
+
+    /// <summary>
+    /// For a crew left to judge (Radio 0.595.0; AM10): the enemy town that makes them keep silent, or null when they call. They go by the map, as
+    /// <see cref="MaydayRule.CrewCalls"/> says: the nearest enemy town to where they come down, against the nearest town that would help within the distance a Mayday is
+    /// listened for. A distance to every town, once, and only under that setting.
+    /// </summary>
+    public static Settlement? SilentFor(PlanetTile to, bool crashes)
+    {
+        if (crashes || !to.Valid) return null;
+        Settlement? enemy = null;
+        double enemyTiles = double.PositiveInfinity, friendTiles = double.PositiveInfinity;
+        foreach (Settlement town in Find.WorldObjects.Settlements)
+        {
+            if (town.Faction is not { IsPlayer: false, defeated: false } side || !side.def.humanlikeFaction || !WorldPlaces.SameLayer(to, town.Tile)) continue;
+            double tiles = WorldPlaces.TilesApart(to, town.Tile);
+            if (!side.HostileTo(Faction.OfPlayer))
+            {
+                if (tiles <= MaydayRule.FarthestTiles && tiles < friendTiles) friendTiles = tiles;
+            }
+            else if (tiles < enemyTiles)
+            {
+                enemyTiles = tiles;
+                enemy = town;
+            }
+        }
+        bool calls = MaydayRule.CrewCalls(crashes, enemyTiles, friendTiles);
+        string how = calls ? "calls" : "silent";
+        if (Seen.Wants("radio.mayday-judged", null, how))
+            Seen.Note("radio.mayday-judged", null, enemy?.LabelCap ?? "no enemy town", how, new List<KeyValuePair<string, double>>
+            {
+                new("enemyTiles", double.IsInfinity(enemyTiles) ? -1 : enemyTiles), new("friendTiles", double.IsInfinity(friendTiles) ? -1 : friendTiles),
+            });
+        return calls ? null : enemy;
+    }
+
     /// <summary>The call goes out. What came of it, in whole sentences.</summary>
     public static string Called(MaydayWords call)
     {

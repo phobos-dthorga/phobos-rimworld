@@ -419,6 +419,7 @@ do" starts off.
 | Altered Carbon tie-ins (`altered-carbon-plans.md`) | Stored minds; the stack beacon | A mind that reads (SI27); a changed hand on a known net (SI22); satellite hearing written once (SI9) |
 | Genomes (`genomes.md`) | A genome sent "sealed or heard" (`gn-s3`) | "Heard" is an intercept file like any other (SI7) |
 | Research, letters and payback (`research-letters-and-payback.md`) | Rounds overheard (`rw-s22`); long affairs | Old logs as a long affair (SI26) |
+| Airmanship (`airmanship.md`) | A Mayday on guard, heard by the one link sum (AM3, built) | Distress placed by ear (SI41) hears only a crew that called: since AM10 (29 Dec 2026) a crew may keep silent, and then there is nothing to place |
 | Numbers stations, air zones, raiders' radios | Their open rows | A place on a list |
 | Machine noise; the huge telescopes | Noise by layer; very large aerials | The signals room's siting (SI34); the great ring (SI11) |
 

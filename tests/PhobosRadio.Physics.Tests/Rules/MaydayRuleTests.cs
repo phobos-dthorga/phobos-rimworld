@@ -23,6 +23,31 @@ public class MaydayRuleTests
         Assert.Equal(1, MaydayRule.Answers(new List<MaydayFriend> { new(8, false), new(3, false) }));
 
     [Fact]
+    public void ACrewLeftToJudgeCallsWhereNoEnemyTownIsNear()
+    {
+        Assert.True(MaydayRule.CrewCalls(false, double.PositiveInfinity, double.PositiveInfinity));
+        Assert.True(MaydayRule.CrewCalls(false, MaydayRule.SalvageTiles + 0.5, double.PositiveInfinity));
+    }
+
+    [Fact]
+    public void ItKeepsSilentWhereAnEnemyTownIsNearAndNoHelpIsNearer()
+    {
+        Assert.False(MaydayRule.CrewCalls(false, 6, double.PositiveInfinity));
+        Assert.False(MaydayRule.CrewCalls(false, 6, 15));
+        Assert.False(MaydayRule.CrewCalls(false, MaydayRule.SalvageTiles, 30));
+    }
+
+    [Fact]
+    public void ItCallsWhereHelpIsAsNearAsTheEnemy()
+    {
+        Assert.True(MaydayRule.CrewCalls(false, 6, 6));
+        Assert.True(MaydayRule.CrewCalls(false, 6, 2));
+    }
+
+    [Fact]
+    public void ACrewAboutToCrashAlwaysCalls() => Assert.True(MaydayRule.CrewCalls(true, 1, double.PositiveInfinity));
+
+    [Fact]
     public void ItStopsDrawingAnybodyAfterItsDays()
     {
         const int day = 60000;

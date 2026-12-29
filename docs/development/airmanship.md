@@ -2,7 +2,8 @@
 
 **Status (29 Dec 2026):** AM1, AM2 and AM9 are built (slice `am-s1`, Framework 0.979.0): [what was built and what
 differs](#what-am-s1-built-and-how-it-differs). AM3 and AM4, the Mayday, are built (slice `am-s2`, Framework 0.982.0 with Signals and Society 0.594.0):
-[what was built](#what-am-s2-built-and-how-it-differs). The half of AM1 **over an open map** was built before it, in Framework 0.923.0
+[what was built](#what-am-s2-built-and-how-it-differs). AM10, who decides whether they call, is built (slice `am-s5`, Signals and Society 0.595.0):
+[the setting and the button](#am10-who-decides-whether-they-call). The half of AM1 **over an open map** was built before it, in Framework 0.923.0
 ([attack runs](aircraft-attack-runs.md#what-ar-s4-built-and-how-it-differs-from-the-design), `ar-s4`). AM5 to AM8 are not built. The owner answered all seven questions on 14 Dec 2026, each the
 agent's lean (see [The owner's answers](#the-owners-answers)). It grows from the C-17's forced landing of 14 Dec 2026 and its fix in
 D'thorga Framework 0.683.1.
@@ -207,11 +208,60 @@ Slice `am-s2`: Signals and Society 0.594.0 and Framework 0.982.0, 29 Dec 2026, o
 
 - **One letter, not two**: what came of the call is the last part of the glide's own letter.
 - **No radio on a guard band, or nobody able to talk: no call**, and the letter says which. An aircraft with nobody aboard makes none.
-- **They always call.** Whether the player may have them keep silent is card `am-mayday-silent`.
+- **They always call**, as am-s2 was built. Since Signals and Society 0.595.0 that is the default of a setting: [AM10](#am10-who-decides-whether-they-call) [O, `am-mayday-silent`].
 - **Only the player's aircraft**, as the glide is.
 - **Cost**: nothing without a Mayday. One is a distance to every town and a link sum for each radio aboard to each town within 40 tiles, once; then a look every 250 ticks at each open one.
 - **Dev actions**: **Maydays: list the open ones**, **Maydays: send the salvagers now**, and **Aircraft in flight: stop one engine**.
 - **Beside it**: finding a downed pilot, or a caller, by radio bearings is signals intelligence's (`si-s15`, SI41), not built. A coaster's distress at sea keeps its own rules (LR46).
+
+## AM10: who decides whether they call
+
+Slice `am-s5`: Signals and Society 0.595.0, 29 Dec 2026. Test rows 3460 and 3461. Asked as card `am-mayday-silent`; the owner answered in their own words [O]:
+"The user should be given decision of whether they have complete, manual authorization over such a thing, some leniency for the game's AI, or full
+release yet once more." So the player chooses between three, and none of the card's three options is built as it was offered.
+
+**Where the choice lives, and its default [A].** One setting of Signals and Society's, **Who decides whether an aircraft calls Mayday**, on the
+**Calling other people** page under **Other factions**, beside "Neighbours ask for help". It holds for every aircraft. It starts at **The crew always
+calls**, as am-s2 was built: a player who never opens the settings gets a crew that calls, and silence can cost them the help.
+
+| The answer | What the crew does | The owner's words for it |
+| --- | --- | --- |
+| **The crew always calls** (the default) | Calls at once, wherever they are. No button | "full release" |
+| **The crew judges** | Calls, unless an enemy town lies within ten tiles of where they will come down (`MaydayRule.SalvageTiles`, the distance salvagers set out from) and no town that would help lies nearer to that place, or as near. A crew about to crash always calls: nothing will be left to come for. The letter says when they kept silent and names the town | "some leniency for the game's AI" |
+| **I decide** | Never calls by itself. The letter says the call is the player's to order | "complete, manual authorization" |
+
+- **The order is a button on the gliding aircraft**, **Call Mayday**, on the world map, under both answers that let a crew keep silent. It has the
+  crew call at once, for where the aircraft is making for at that moment (the player may have chosen another spot since), and a letter says who
+  answered. So under **The crew judges** the player can still overrule a silent crew. Once they have called it is greyed out and says so, as it is
+  where nobody aboard can talk or no radio works a guard band.
+- **Why a button in the moment, and not a switch set before the flight** (the card's lean) [A]: the owner asked for complete say, and a choice made
+  as the engines stop is that; a switch set beforehand is a standing order for a case the player cannot see yet. The glide's letter is a big
+  threat's, which pauses the game where the player has the game pause for those.
+- **The crew judges by the map, not by who would hear** [A]: they know where the towns are, not what the hills and a jammer do to their call.
+  Honest data, no dice: the same place gives the same judgement every time (`MaydayRule.CrewCalls`, with its tests).
+- **A silent crew opens no Mayday**: no town answers, no enemy is remembered, the paper says nothing of a call. Pan-Pan is always called, as
+  nobody comes for it.
+- **The button's picture** is borrowed from Call a faction until it has one of its own (`Phobos/Radio/UI/CallMayday`); the owner is asked whether to
+  queue one.
+- **Hidden where the shared rule allows**: with **The crew always calls** (the player switched the order off in the settings), and while an engine
+  runs (a state the aircraft is not in).
+- **Cost**: under **The crew judges**, a distance to every town once, as the engines stop. The button is looked at only while its flight is selected.
+
+**Checked against the other designs before it was built:**
+
+| Design | What was found | What was done |
+| --- | --- | --- |
+| Emission control (`EmissionControl`, Framework; [radar and air defence](radar-and-air-defence.md)) | An aircraft has a switch for open, quiet and silent already, but only one with a radar or a data link is offered it, and it governs those sets, not voice | **Not reused**: an aircraft with only a voice radio would have had no switch. A Mayday is not held by it |
+| The guard bluff and the transponder (`GuardBluff`, `TransponderButton`) | Per-aircraft standing choices about what others are told | Left alone: they answer enemies' questions; this is the crew's own call |
+| Signals intelligence, [SI41](signals-intelligence.md#what-each-other-record-gains) (`si-s15`, not built) | Distress calls are to be placed by ear | A line added there: a crew that keeps silent gives an ear nothing to place |
+| A coaster's distress at sea ([living region](living-region.md), LR46) | The storyteller picks when; the skipper always calls | Left alone: a coaster is nobody's to order |
+| The setup wizard ([first load](first-load-setup-wizard.md)) | A new setting is asked there, or kept to the settings window with a reason | Kept to the settings window (`config/setup-coverage.json`): it matters only once an aircraft loses every engine, and starts as the game was |
+| Fewer buttons on the bar ([gizmo crowding](gizmo-crowding.md)) | Our buttons are the crowd on aircraft | The button exists only while the aircraft glides and the setting asks for it |
+| "Design for any storyteller" (`src/AGENTS.md`) | Trouble is the storyteller's to pace | Nothing here adds or removes a threat: silence only keeps enemies from hearing |
+
+**Not built, and why** [A]: the card's switch on each aircraft (above); a per-aircraft answer different from the setting's (one more button on
+every aircraft for a rare moment: say so if you want it); a Mayday from the ground after it is down (its radios reach little from there, and help
+can be asked for by an ordinary call).
 
 ## How it flows
 
@@ -274,7 +324,7 @@ saved except AM8's journey to resume.
 
 ## The rows
 
-AM1 to AM9 above. Each gets a row in the test pass, and a `Seen.Note` where it happens, when it is built.
+AM1 to AM10 above. Each gets a row in the test pass, and a `Seen.Note` where it happens, when it is built.
 
 ## The owner's answers
 
@@ -298,12 +348,18 @@ Three more, asked as am-s1 was built, were answered on 29 Dec 2026 [O], each the
 | `am-osprey-glide` | Real between places (4.5), longer over a map (14) | Real everywhere; 14 everywhere |
 | `am-rough-ground` | Yes, by the land | No, it lands unhurt |
 
-Four more, asked as am-s2 was built, were answered on 29 Dec 2026 [O]. The agent's lean is marked [lean]. **These two chose what was built, so nothing changed:**
+Four more, asked as am-s2 was built, were answered on 29 Dec 2026 [O]. The agent's lean is marked [lean]. **Two chose what was built, so nothing changed:**
 
 | Card | The owner's answer | What was offered beside it |
 | --- | --- | --- |
 | `am-salvage-days`: how often should enemies who heard a Mayday come for the aircraft? | **Four times as likely** as an ordinary ambush in the same country: "They know exactly where to look" [lean] | Twice as likely: many crews will be mended and gone before anybody comes. Eight times as likely: coming down near enemies who heard nearly always means a fight |
 | `am-enemy-town`: what should an enemy town do when the aircraft comes down with no engine on its ground? | **The storyteller decides**: they may come, or may not, within five days. "The storyteller should be given appropriate agency in some respects because I feel we are taking the reigns in too many situations." | They send word with their terms [lean]: a letter within hours, give up the aircraft, pay to leave with it, or refuse and they come. They come for it that day: an attack within the day, every time |
+
+**The other two changed what is built:**
+
+| Card | The owner's answer | What was offered beside it |
+| --- | --- | --- |
+| `am-mayday-silent`: should you be able to tell a crew to keep silent when every engine stops, so that no enemy hears them? | **In their own words**: "The user should be given decision of whether they have complete, manual authorization over such a thing, some leniency for the game's AI, or full release yet once more." Built as a setting with those three answers: [AM10](#am10-who-decides-whether-they-call) | A switch on the aircraft [lean]: off to start, turned on before flying somewhere dangerous. They always call: as it was. The crew judges: silent by themselves where enemies in range are nearer than any friend, and the player decides nothing |
 
 **The owner's note on `am-enemy-town` is wider than this card**: it speaks of our designs as a whole. A rule for new designs is put to the owner by card,
 and nothing is added to the rules before their answer.
@@ -337,6 +393,8 @@ and nothing is added to the rules before their answer.
 | The seven answers above | The owner [O], 14 Dec 2026 |
 | Winds aloft left to a record of their own | The owner [O], 14 Dec 2026 (`am-winds-aloft`) |
 | Salvagers four times as likely as an ambush; an enemy town on whose ground it comes down left to the storyteller | The owner [O], 29 Dec 2026 (`am-salvage-days`, `am-enemy-town`) |
+| That the player chooses who decides on a Mayday: themself, the crew, or a crew that always calls | The owner [O], 29 Dec 2026 (`am-mayday-silent`, in their own words) |
+| That it is one setting, its default, how the crew judges, the button in the moment | The agent [A], for the owner to revise |
 
 **Linked from [attack runs and sorties](aircraft-attack-runs.md)** (23 Dec 2026): AR37: the emergency landing over a map uses AM1's glide; MV10's half is built (`ar-s4`, Framework 0.923.0). A single-engine jet ([the F-35B](vehicle-f35b.md)) is where AM7 and AM8, the relight, matter most. These rows now have a design list, `config/designs/am.json` (`am-s1` to `am-s4`).
 

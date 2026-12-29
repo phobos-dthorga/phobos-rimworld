@@ -5,6 +5,25 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.595.0] - 2026-12-29 - Draft
+
+Who decides whether an aircraft calls Mayday (docs/development/airmanship.md, AM10): slice am-s5, on the owner's answer of 29 Dec 2026 to the card am-mayday-silent, in their own words: the player is given
+the choice between complete, manual say, some leeway for the crew, and a crew that always calls. That the choice is one setting for every aircraft, that its default is the crew always calling (as it was built),
+how the crew judges (an enemy town within ten tiles of where it comes down, and no town that would help nearer), that the order is given with a button while the aircraft glides, and every word are
+agent-authored, for the owner to revise. The button borrows the Call a faction picture until it has one of its own. One setting is added: Who decides whether an aircraft calls Mayday.
+
+### Added
+
+- **You choose who decides whether an aircraft with no engines calls Mayday.** A new setting, on the Calling other people page under Other factions, with three answers. The crew always calls, as before, and that is how
+  it starts. The crew judges: they keep silent where an enemy town lies within ten tiles of where they will come down and no town that would help lies nearer. I decide: they never call by themselves.
+- **A gliding aircraft has a Call Mayday button** on the world map, under either of the two new answers. It has the crew call at once, for where the aircraft is making for now, and a letter says who
+  answered. It overrules a crew that kept silent.
+- **The letter about the engines says when the crew has not called, and why**: that the call is yours to order, or which enemy town made them keep silent.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved in a game; the setting is saved with the mod's other settings. A Mayday already called is unchanged.
+
 ## [0.594.1] - 2026-12-29 - Draft
 
 A fix for playing beside Hard Burn (docs/development/hard-burn-review-2026-12-29.md, HB1), found by reading both mods' code in the review the owner asked for on 29 Dec 2026; Hard Burn was not run for it.

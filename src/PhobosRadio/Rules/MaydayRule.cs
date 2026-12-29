@@ -5,6 +5,18 @@ namespace Phobos.Framework.Rules;
 /// <summary>A town that would help and heard a Mayday: how far it lies from where the aircraft comes down, and whether it has anybody to send.</summary>
 public readonly record struct MaydayFriend(double TilesToPlace, bool CanSend);
 
+/// <summary>Who decides whether a crew with every engine out calls Mayday (Radio 0.595.0; AM10 in docs/development/airmanship.md; the owner's card of 29 Dec 2026).
+/// A player's setting, saved by name.</summary>
+public enum MaydayCalling
+{
+    /// <summary>The crew calls at once, wherever they are.</summary>
+    Always,
+    /// <summary>The crew calls unless <see cref="MaydayRule.CrewCalls"/> says a call would bring enemies sooner than help.</summary>
+    CrewJudges,
+    /// <summary>The crew never calls by itself: the player orders it.</summary>
+    Ordered,
+}
+
 /// <summary>
 /// What a Mayday from one of the colony's aircraft comes to (Radio 0.594.0; AM3 and AM4 in docs/development/airmanship.md). Pure figures; the radio's own
 /// sums say who hears it. All of them are authored.
@@ -38,6 +50,13 @@ public static class MaydayRule
         }
         return best;
     }
+
+    /// <summary>
+    /// Whether a crew left to judge calls Mayday (AM10; authored). They go by the map they know, not by who would really hear: they keep silent only where an enemy town
+    /// lies near enough to where they come down to send salvagers (<see cref="SalvageTiles"/>) and no town that would help lies nearer to that place, or as near. A
+    /// crew about to crash calls whatever lies below: there will be nothing left to come for. Give <see cref="double.PositiveInfinity"/> for no such town.
+    /// </summary>
+    public static bool CrewCalls(bool crashes, double enemyTiles, double friendTiles) => crashes || enemyTiles > SalvageTiles || friendTiles <= enemyTiles;
 
     /// <summary>Whether an aircraft that came down this many ticks ago still draws anybody.</summary>
     public static bool StillDraws(int ticksDown, int ticksPerDay) => ticksDown < OpenDays * ticksPerDay;
