@@ -242,8 +242,9 @@ calls**, as am-s2 was built: a player who never opens the settings gets a crew t
   Honest data, no dice: the same place gives the same judgement every time (`MaydayRule.CrewCalls`, with its tests).
 - **A silent crew opens no Mayday**: no town answers, no enemy is remembered, the paper says nothing of a call. Pan-Pan is always called, as
   nobody comes for it.
-- **The button's picture** is borrowed from Call a faction until it has one of its own (`Phobos/Radio/UI/CallMayday`); the owner is asked whether to
-  queue one.
+- **The button's picture** is borrowed from Call a faction until it has one of its own (`Phobos/Radio/UI/CallMayday`). Asked by card on 29 Dec 2026,
+  the owner said "Yes, queue it tonight" [O] (beside it: not now): `assets/phobos-radio/requests/call-mayday-icon.json`, four tries in the local
+  run of that night, then their pick. The button finds the picture by itself once it ships.
 - **Hidden where the shared rule allows**: with **The crew always calls** (the player switched the order off in the settings), and while an engine
   runs (a state the aircraft is not in).
 - **Cost**: under **The crew judges**, a distance to every town once, as the engines stop. The button is looked at only while its flight is selected.

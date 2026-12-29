@@ -1,0 +1,28 @@
+[
+ {
+  "name": "radio-call-mayday",
+  "title": "Call Mayday",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A black pilot's headset with two big round ear cups joined by a curved band, and a small microphone on a thin bent arm, with three bold curved bright red waves spreading out to the right from the microphone. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No flag, no text, no letters, no numbers, no hands, no people.",
+  "subject": "a black pilot's headset with two big round ear cups joined by a curved band, and a small microphone on a thin bent arm, with three bold curved bright red waves spreading out to the right from the microphone",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/DualBandRadio.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4961,
+   4962,
+   4963,
+   4964
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/UI/CallMayday.png",
+   "pixels": 128,
+   "why": "The Call Mayday button on a gliding aircraft (Signals and Society 0.595.0, AM10 in docs/development/airmanship.md) borrows the Call a faction picture. An icon, so made locally (assets/AGENTS.md), with the game closed. The owner's go: by card, 29 Dec 2026, \"Yes, queue it tonight\". The button finds Phobos/Radio/UI/CallMayday by itself once the picture ships; nothing is wired until the owner picks"
+  }
+ }
+]
