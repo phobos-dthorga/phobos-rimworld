@@ -1,0 +1,132 @@
+{
+  "made_by": "assets/phobos-vehicles/draw_f35b_plan.py (Pillow shapes; no generator, no photograph, no other art)",
+  "pixels_a_metre": 150.97,
+  "published": {
+    "length_m": 15.6,
+    "span_m": 10.7,
+    "tailplane_span_m": 6.65,
+    "wing_area_m2": 42.7
+  },
+  "approximate_for_layout_only": {
+    "body": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.4,
+        0.14
+      ],
+      [
+        1.0,
+        0.33
+      ],
+      [
+        1.8,
+        0.58
+      ],
+      [
+        2.8,
+        0.83
+      ],
+      [
+        4.0,
+        1.02
+      ],
+      [
+        4.6,
+        1.08
+      ],
+      [
+        4.6,
+        1.08
+      ],
+      [
+        4.75,
+        1.72
+      ],
+      [
+        6.0,
+        1.86
+      ],
+      [
+        9.5,
+        1.86
+      ],
+      [
+        11.4,
+        1.7
+      ],
+      [
+        12.6,
+        1.42
+      ],
+      [
+        13.4,
+        1.15
+      ],
+      [
+        14.0,
+        0.86
+      ]
+    ],
+    "canopy": [
+      2.5,
+      5.0,
+      0.52
+    ],
+    "fan_door": [
+      5.35,
+      7.15,
+      0.72
+    ],
+    "small_doors": [
+      7.35,
+      8.55,
+      0.55
+    ],
+    "wing_root_le_m": 5.45,
+    "chords_m": [
+      6.4,
+      1.58
+    ],
+    "tip_sweep_m": 3.8,
+    "fin": [
+      [
+        9.9,
+        1.32
+      ],
+      [
+        12.0,
+        2.18
+      ],
+      [
+        13.55,
+        2.42
+      ],
+      [
+        13.3,
+        1.95
+      ],
+      [
+        13.0,
+        1.42
+      ]
+    ],
+    "nozzle": [
+      13.55,
+      15.0,
+      0.62,
+      0.5
+    ]
+  },
+  "wing_area_drawn_m2": 42.7,
+  "cells": {
+    "across": 12.6,
+    "long": 18.3
+  },
+  "files": {
+    "f35b-plan.png": "70c9ed3418fd131e606a5b123dd6d2624210eec94e5e0fe2d7bcf4833060c147",
+    "f35b-plan-check.png": "91b3e89402be2d6ca93f3aeabac20bfe641b9e05924f79b5de4f3a070c236798"
+  }
+}
