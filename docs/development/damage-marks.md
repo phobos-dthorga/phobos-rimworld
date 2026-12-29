@@ -144,7 +144,8 @@ script of its own from the Defs' figures, were the same as the pictures shipped 
   **East is the facing every portrait has unless the Def says otherwise**, the Upgrades tab's pictures included. No shape of cut can put it right
   in both facings: north wants a cut as wide as the canvas's shape, east one as tall. So **give a vehicle wider than it is long `displayRotation`
   `North`** in its Def's `drawProperties`, as the C-27J has since D'thorga Vehicles 0.192.3 (the owner's card, 29 Dec 2026).
-- **A turret's square picture is too small in both facings** on such a vehicle, and its wing tips are cut off in a square portrait
+- **Such a vehicle also reaches past a square portrait's sides, and is cut off there.** `uiIconScale` in its Def, its canvas's height over its width,
+  shows all of it. A turret's square picture is too small in both facings, and nothing here puts that right
   ([the C-27J's](vehicle-c27j.md#her-menu-pictures-face-north-built-29-dec-2026)). On the map both are right.
 
 **Left on whole canvases**: the trucks' looks (3 to 11 MiB each, from the installed files), which `write_look` would cut too.

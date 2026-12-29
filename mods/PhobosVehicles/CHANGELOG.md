@@ -4,6 +4,18 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.192.4] - 2026-12-29 - Draft
+
+All of the C-27J in the menus' pictures (docs/development/vehicle-c27j.md, "Her menu pictures face north"), on the owner's card of 29 Dec 2026. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **The menus show all of the C-27J Spartan.** Her wing tips were cut off in every square picture of her, the damage sheet included. She is drawn about a fifth smaller there, with both wing tips. Nothing changes on the map.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing in a save changes.
+
 ## [0.192.3] - 2026-12-29 - Draft
 
 The C-27J's own pictures on a canvas that the game's graphics engine keeps packed, and her menu pictures facing north (docs/development/vehicle-c27j.md, "A canvas Waylith keeps packed" and "Her menu pictures face

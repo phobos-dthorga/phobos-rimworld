@@ -238,14 +238,15 @@ and rounded up. A paint pattern laid over her may sit very slightly differently,
 In an east-facing menu picture, Vehicle Framework drew what her upgrades and damage add at about four fifths of her own scale
 ([why](damage-marks.md#each-look-cut-to-its-own-marks)). Facing north they are at her scale and in their places. Worked out from its code, not seen in the game.
 
-**Two things it doesn't put right**, found while building it, from the same code:
+**All of her shows there since D'thorga Vehicles 0.192.4**, on the owner's card of 29 Dec 2026 (`c27j-menu-wings`: "Yes, all of her"). Vehicle Framework
+fits her length to a square and cuts what reaches past it, so about 2.9 cells of each wing were cut off (3.3 before the new canvas), the damage sheet
+included. `uiIconScale` 0.8125 in her Def, her canvas's height over its width, fits her span instead: she is drawn 19% smaller, and whole. Everything
+placed on that picture reads the same scale: her upgrades and gun, the damage sheet's cells and the load screen's marks. The map doesn't read it.
+The card's other option was "No, leave her larger".
 
-- **The gun kit's barrel is still drawn at 81% there**, and about 0.8 cells too far forward, whichever way she faces. Its picture is square, and she
-  is wider than long. A wider picture for the gun would be right facing north and squashed facing east in the painter, so it stays as it is
-  (agent's choice). On the map it is right.
-- **Her wing tips are cut off in every square menu picture**, about 2.9 cells of each (3.3 before the new canvas), the damage sheet included. Vehicle
-  Framework fits her length to the square and cuts what reaches past it. `uiIconScale` 0.81 in her Def would show all of her, a fifth smaller.
-  Asked of the owner: card `c27j-menu-wings`.
+**One thing isn't put right**, from the same code: **the gun kit's barrel is drawn at 81% of her scale there**, and about 0.8 cells too far forward,
+whichever way she faces. Its picture is square, and she is wider than long. A wider picture for the gun would be right facing north and squashed
+facing east in the painter, so it stays as it is (agent's choice). On the map it is right.
 
 ## Order of work (agent's proposal)
 

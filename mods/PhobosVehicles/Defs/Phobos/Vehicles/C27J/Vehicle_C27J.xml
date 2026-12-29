@@ -41,6 +41,9 @@
     <drawProperties>
       <displayRotation>North</displayRotation>
     </drawProperties>
+    <!-- All of her in those pictures, wing tips too (the owner's card of 29 Dec 2026: "Yes, all of her"). Vehicle Framework fits her length to a
+         square and cuts what reaches past it, so this is her canvas's height over its width, 3,328 / 4,096 px. The map does not read it. -->
+    <uiIconScale>0.8125</uiIconScale>
     <fillPercent>1</fillPercent>
     <buildDef>Phobos_C27J_Blueprint</buildDef>
     <size>(5, 11)</size>
