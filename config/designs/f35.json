@@ -6,9 +6,7 @@
     "records": [
       "docs/development/aircraft/vehicle-f35b.md",
       "docs/development/aircraft/vehicle-f35b-stores.md",
-      "docs/development/aircraft/vehicle-f35b-signature-sensors.md",
-      "docs/development/aircraft/vehicle-f35b.md",
-      "docs/development/aircraft/vehicle-f35b.md"
+      "docs/development/aircraft/vehicle-f35b-signature-sensors.md"
     ]
   },
   "slices": [
@@ -41,7 +39,6 @@
         "mods/PhobosVehicles/Languages/",
         "src/PhobosFramework.Vehicles/Flight/",
         "src/PhobosFramework.Vehicles/World/",
-        "record: docs/development/aircraft/vehicle-f35b.md",
         "record: docs/development/aircraft/vehicle-f35b.md"
       ],
       "go": {
@@ -328,7 +325,6 @@
         "mods/PhobosVehicles/Textures/",
         "mods/PhobosVehicles/Sounds/",
         "assets/",
-        "record: docs/development/aircraft/vehicle-f35b.md",
         "record: docs/development/aircraft/vehicle-f35b.md"
       ],
       "go": {"date": "2026-12-28", "words": "Up to US$5: her body and doors first (card f35-picture-cap)"},
