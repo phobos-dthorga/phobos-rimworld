@@ -18,6 +18,19 @@
         {"label": "Silver sent", "read": "PhobosAffairPaid"}
       ]
     },
+    "maydays": {
+      "question": "Which of the colony's aircraft called Mayday and still wait for help, or for whoever heard them?",
+      "select": {"component": "Phobos.Radio.Services.GameComponent_PhobosMaydays", "list": "PhobosRadioMaydays"},
+      "defaults": {"PhobosMayday_WillSend": "False", "PhobosMayday_Crashes": "False"},
+      "columns": [
+        {"label": "Aircraft", "read": "PhobosMayday_Name"},
+        {"label": "Town that answered", "read": "PhobosMayday_Town", "as": "reference"},
+        {"label": "Sends help", "read": "PhobosMayday_WillSend"},
+        {"label": "To crash", "read": "PhobosMayday_Crashes"},
+        {"label": "Came down", "read": "PhobosMayday_DownTick", "as": "game-tick"},
+        {"label": "Where", "read": "PhobosMayday_At"}
+      ]
+    },
     "letters": {
       "question": "What is open between the world and the colony by letter?",
       "select": {"component": "Phobos.Radio.Services.GameComponent_PhobosSatelliteMail", "list": "PhobosRadioWorldAffairs"},

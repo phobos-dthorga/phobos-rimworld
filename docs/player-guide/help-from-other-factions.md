@@ -76,6 +76,20 @@ work through it one thing at a time, then leave the way they came. A letter says
 - **For a convoy on the road** nobody is seen: the convoy's own text names the work and the time left. **Keep it where it is** until
   they are done; if it moves on, what is done stays done.
 
+## An aircraft that calls Mayday
+
+With **D'thorga Signals and Society**. When every engine stops between places, whoever aboard talks best calls Mayday, by themself.
+
+- **They need a radio on the air band or the military band**, in the aircraft or carried. With none, or nobody able to talk, nobody is called.
+- **Distance, hills and jamming decide who hears.** The letter that says the engines have stopped also says who answered.
+- **The nearest town that heard and is not hostile sends help, for nothing**, once the aircraft is down away from home and cannot go on: a
+  mechanic where one can land safely, else the parts. A second letter says what is coming and when. It adds 3 goodwill.
+- **Enemies hear it too.** One with a town within ten tiles of where it came down may send people for it in the next five days. The letter never
+  says who heard, so mend it and leave.
+- **An engine that runs again** calls the Mayday off.
+- **With only some engines out they call Pan-Pan**: a message says which stopped and how many still run. Nobody comes.
+- An aircraft with nobody aboard calls nobody.
+
 ## What it costs, and how long it takes
 
 | | |

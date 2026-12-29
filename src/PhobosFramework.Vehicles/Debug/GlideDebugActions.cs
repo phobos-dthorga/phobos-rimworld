@@ -13,7 +13,7 @@ using Verse;
 namespace Phobos.VehicleSystems;
 
 /// <summary>
-/// Dev actions for an aircraft between places with no engine (Framework 0.979.0; AM1 in docs/development/airmanship.md): stop every engine, mend them, or run
+/// Dev actions for an aircraft between places with no engine (Framework 0.979.0; AM1 in docs/development/airmanship.md): stop every engine or one, mend them, or run
 /// the tank down to its last drops. For the aircraft selected on the world map. English only, as dev actions are.
 /// </summary>
 public static class GlideDebugActions
@@ -22,6 +22,18 @@ public static class GlideDebugActions
     static void StopEngines() => Do("every engine stopped", (comp, train) =>
     {
         foreach (string role in train.EngineRoles) foreach (VehicleComponent part in comp.PartsOf(role).ToList()) comp.BreakPart(part);
+    });
+
+    [DebugAction(DebugCategory.Name, "Aircraft in flight: stop one engine", allowedGameStates = AllowedGameStates.PlayingOnWorld)]
+    static void StopOne() => Do("one engine stopped", (comp, train) =>
+    {
+        // The first that still turns, so pressing it again takes the next.
+        for (int i = 0; i < train.EngineRoles.Count; i++)
+        {
+            if (EngineStops.Why(comp, train, i) != EngineStop.None) continue;
+            foreach (VehicleComponent part in comp.PartsOf(train.EngineRoles[i]).ToList()) comp.BreakPart(part);
+            return;
+        }
     });
 
     [DebugAction(DebugCategory.Name, "Aircraft in flight: mend every engine", allowedGameStates = AllowedGameStates.PlayingOnWorld)]

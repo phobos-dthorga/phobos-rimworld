@@ -166,13 +166,14 @@ public static class TownOwners
         return true;
     }
 
-    /// <summary>Who at one of the colony's homes hears this end now, over a station that gets it well enough to follow; null when nobody does.</summary>
-    internal static Pawn? HomeHearing(RelayNode there)
+    /// <summary>Who at one of the colony's homes hears this end now, over a station that gets it well enough to follow; null when nobody does. Where it
+    /// <paramref name="matters"/> and nobody is up, somebody is woken for it.</summary>
+    internal static Pawn? HomeHearing(RelayNode there, bool matters = false)
     {
         RadioRulesDef rules = RadioRulesDef.Current;
         foreach (Map map in Find.Maps)
             if (map.IsPlayerHome && RadioNet.For(map).Stations.Count > 0 && FactionDoctors.StationEnds(map).Exists(station => LinkBudgetService.EvaluateWorld(station, there, rules) is { Outcome: >= LinkOutcome.Marginal })
-                && RadioWatch.Reaches(map) is { } listener) return listener;
+                && RadioWatch.Reaches(map, matters) is { } listener) return listener;
         return null;
     }
 }

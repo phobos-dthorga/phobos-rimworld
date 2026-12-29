@@ -1,8 +1,9 @@
 # Airmanship: aircraft crews who act on their warnings (14 Dec 2026)
 
 **Status (29 Dec 2026):** AM1, AM2 and AM9 are built (slice `am-s1`, Framework 0.979.0): [what was built and what
-differs](#what-am-s1-built-and-how-it-differs). The half of AM1 **over an open map** was built before it, in Framework 0.923.0
-([attack runs](aircraft-attack-runs.md#what-ar-s4-built-and-how-it-differs-from-the-design), `ar-s4`). AM3 to AM8 are not built. The owner answered all seven questions on 14 Dec 2026, each the
+differs](#what-am-s1-built-and-how-it-differs). AM3 and AM4, the Mayday, are built (slice `am-s2`, Framework 0.982.0 with Signals and Society 0.594.0):
+[what was built](#what-am-s2-built-and-how-it-differs). The half of AM1 **over an open map** was built before it, in Framework 0.923.0
+([attack runs](aircraft-attack-runs.md#what-ar-s4-built-and-how-it-differs-from-the-design), `ar-s4`). AM5 to AM8 are not built. The owner answered all seven questions on 14 Dec 2026, each the
 agent's lean (see [The owner's answers](#the-owners-answers)). It grows from the C-17's forced landing of 14 Dec 2026 and its fix in
 D'thorga Framework 0.683.1.
 
@@ -188,6 +189,29 @@ aboard takes 8 times it in blunt harm. So flat forest costs a tenth, and a mount
 | V-22 Osprey, between places | 4.5 [S: Wikipedia, in [its record](vehicle-osprey.md)] | 85 |
 | V-22 Osprey, over a map | 14 [O, `am-osprey-glide`: time to choose the ground] | 62 |
 | Every helicopter | 4 | 30 |
+
+## What am-s2 built, and how it differs
+
+Slice `am-s2`: Signals and Society 0.594.0 and Framework 0.982.0, 29 Dec 2026, on the same go. Test rows 3450 to 3456. The figures and words are the agent's [A], for the owner to revise.
+
+| Row | What was built | What differs, or was chosen [A] |
+| --- | --- | --- |
+| AM3 | With every engine out, the best talker aboard calls Mayday on guard: 121.5 MHz on the air band, 243.0 MHz on the military one | **Its own rule, not the coasters'.** `SeaDistressCalls` makes a noise for whoever listens at home; this asks every town and enemy whether they hear, by the one link sum, from the aircraft's place and height |
+| AM3 | Home hears it too, and somebody asleep is woken for it | Only the letter and the radio's log say so |
+| AM3 | Some engines out: Pan-Pan, one message each time one more engine stops | Not saved: a loaded game counts the engines afresh, and says nothing twice |
+| AM3 | An engine that runs again calls the Mayday off, in the message that says so | |
+| AM4 | The nearest town that heard, is not hostile and could send somebody answers. Once the aircraft is down away from home and lacks something, it sends a mechanic, or the parts where none can land safely | **Through the Framework's dispatches**, the help the player can ask for already, for nothing (card `am-mayday-cost`). No party of its own. Goodwill +3, and the trust the towns keep |
+| AM4 | Enemies that heard are remembered for five days, and never shown | **Salvagers are an ordinary ambush any storyteller may pick** (`IncidentWorker_PhobosSalvageParty`), only while the aircraft stands where it came down, within ten tiles of a town of an enemy that heard. A quarter of the days between the game's own ambushes in the same country (card `am-salvage-days`) |
+| AM4 | Down on an enemy's ground, its holder counts as having heard | Follows from the owner's answer `am-glide-friends`; what the town should do about it is card `am-enemy-town` |
+| AM4 | The colony's paper tells of it, helped, alone or lost; the radio's log has every step | |
+
+- **One letter, not two**: what came of the call is the last part of the glide's own letter.
+- **No radio on a guard band, or nobody able to talk: no call**, and the letter says which. An aircraft with nobody aboard makes none.
+- **They always call.** Whether the player may have them keep silent is card `am-mayday-silent`.
+- **Only the player's aircraft**, as the glide is.
+- **Cost**: nothing without a Mayday. One is a distance to every town and a link sum for each radio aboard to each town within 40 tiles, once; then a look every 250 ticks at each open one.
+- **Dev actions**: **Maydays: list the open ones**, **Maydays: send the salvagers now**, and **Aircraft in flight: stop one engine**.
+- **Beside it**: finding a downed pilot, or a caller, by radio bearings is signals intelligence's (`si-s15`, SI41), not built. A coaster's distress at sea keeps its own rules (LR46).
 
 ## How it flows
 

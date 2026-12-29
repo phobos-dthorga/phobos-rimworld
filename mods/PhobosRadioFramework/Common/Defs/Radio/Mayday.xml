@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A town that came to one of the colony's aircraft after its Mayday (Radio 0.594.0; docs/development/airmanship.md, AM4). -->
+  <HistoryEventDef>
+    <defName>PhobosRadio_MaydayAnswered</defName>
+    <label>answered our Mayday</label>
+  </HistoryEventDef>
+</Defs>

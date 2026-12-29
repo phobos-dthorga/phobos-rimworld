@@ -49,6 +49,8 @@ public enum GazetteKind
     BoatHeld,
     /// <summary>A missile boat of the colony's called at another side's port, or was refused there (Radio 0.592.0): its detail is the whole sentence.</summary>
     PortCall,
+    /// <summary>One of the colony's aircraft called Mayday and came down (Radio 0.594.0): its detail is the whole sentence.</summary>
+    Mayday,
 }
 
 /// <summary>Where on the page a story is printed (GZ5).</summary>
@@ -187,7 +189,8 @@ public static class GazetteRule
     public static GazetteSection SectionOf(GazetteKind kind) => kind switch
     {
         GazetteKind.Death or GazetteKind.Birth or GazetteKind.Arrival or GazetteKind.Wedding or GazetteKind.Departure or GazetteKind.Raid
-            or GazetteKind.ThreatKilled or GazetteKind.Trade or GazetteKind.Deed or GazetteKind.BoatHeld or GazetteKind.PortCall => GazetteSection.Colony,
+            or GazetteKind.ThreatKilled or GazetteKind.Trade or GazetteKind.Deed or GazetteKind.BoatHeld or GazetteKind.PortCall
+            or GazetteKind.Mayday => GazetteSection.Colony,
         GazetteKind.Sky => GazetteSection.Sky,
         _ => GazetteSection.Region,
     };
@@ -278,7 +281,7 @@ public static class GazetteRule
     /// would print it; everything else is weighed by its silver.
     /// </summary>
     public static int Tier(GazetteKind kind) => kind is GazetteKind.Raid or GazetteKind.ThreatKilled or GazetteKind.TownFallen or GazetteKind.Nuclear
-        or GazetteKind.NewOwner or GazetteKind.War or GazetteKind.BoatHeld ? 0 : 1;
+        or GazetteKind.NewOwner or GazetteKind.War or GazetteKind.BoatHeld or GazetteKind.Mayday ? 0 : 1;
 
     /// <summary>
     /// The order stories are printed in (GZ3): lives first, then the kind's tier (<see cref="Tier"/>), then silver either way, then the kind's fixed

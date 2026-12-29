@@ -174,6 +174,8 @@ stop aircraft engines" on.
 - **Nowhere in reach, it comes down where it is** and crashes through Vehicle Framework. That waits for the world component's tick: a crash
   inside the flight's own tick leaves the rest of that tick with no aircraft.
 - **Shot down with only its engines gone, it glides**; with its controls or airframe gone, it crashes.
+- **It calls for help** (Framework 0.982.0, AM3): `AircraftDistress` hands a Mayday, its calling off and a Pan-Pan to one registered listener, Signals and
+  Society's `AircraftMayday`. What the listener says of a Mayday goes into the glide's own letter. With no listener nothing is looked at.
 - **The last drops**: Vehicle Framework crashes an aircraft whose tank is empty, so the glide begins just before that, burns nothing, and tops
   a leaking tank up to a hundredth of a unit.
 

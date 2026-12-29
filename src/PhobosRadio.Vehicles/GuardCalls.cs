@@ -26,7 +26,7 @@ namespace Phobos.Radio.Vehicles;
 /// </summary>
 public sealed class GuardCalls : IGuardChallengeSource
 {
-    static bool Guards(RadioEndpoint end) => end.Bands.Any(static band => band.guardMHz > 0f);
+    static bool Guards(RadioEndpoint end) => Maydays.Guards(end);
 
     static float FirstGuardMHz(RadioEndpoint end) => end.Bands.FirstOrDefault(static band => band.guardMHz > 0f)?.guardMHz ?? 0f;
 

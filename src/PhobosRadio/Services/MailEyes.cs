@@ -248,17 +248,9 @@ public static class MailEyes
 /// The game's ambush by enemies, with the one who chose the place given rather than drawn (Radio 0.197.0): by whoever read the colony's mail, or wrote a false letter. Only ever run
 /// by <see cref="MailEyes.Strike"/>, never by the storyteller.
 /// </summary>
-public sealed class IncidentWorker_MailAmbush : IncidentWorker_Ambush_EnemyFaction
+public sealed class IncidentWorker_MailAmbush : IncidentWorker_PhobosKnownAmbush
 {
     protected override bool CanFireNowSub(IncidentParms parms) => parms.faction != null;
-
-    protected override List<Pawn> GeneratePawns(IncidentParms parms)
-    {
-        PawnGroupMakerParms group = IncidentParmsUtility.GetDefaultPawnGroupMakerParms(PawnGroupKindDefOf.Combat, parms);
-        group.generateFightersOnly = true;
-        group.dontUseSingleUseRocketLaunchers = true;
-        return PawnGroupMakerUtility.GeneratePawns(group).ToList();
-    }
 }
 
 [DefOf]

@@ -68,6 +68,25 @@
       "rows": [
         "AM3",
         "AM4"
+      ],
+      "tests": [
+        "3450",
+        "3451",
+        "3452",
+        "3453",
+        "3454",
+        "3455",
+        "3456"
+      ],
+      "built": [
+        {
+          "mod": "PhobosFramework",
+          "version": "0.982.0"
+        },
+        {
+          "mod": "PhobosRadioFramework",
+          "version": "0.594.0"
+        }
       ]
     },
     {

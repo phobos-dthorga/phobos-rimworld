@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.982.0] - 2026-12-29 - Draft
+
+An aircraft in trouble can call for help (docs/development/airmanship.md, AM3): slice am-s2, on the owner's go of 29 Dec 2026, in one commit with D'thorga Signals and Society 0.594.0, which does the calling. By
+itself this version changes nothing a player sees. No setting is added, removed or given a new default.
+
+### For modders
+
+- AircraftDistress.Register takes one IAircraftDistressListener. It is told when an aircraft of the player's has every engine out (what it answers goes into the letter), when one runs again, and when some have stopped.
+- One more dev action for the aircraft selected on the world map: Aircraft in flight: stop one engine.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.981.1] - 2026-12-29 - Draft
 
 Ports open again once a strike's fallout is gone (docs/development/strategic-submarine-world.md, row WM30), on the owner's card wm-port-memory of 29 Dec 2026: "While the fallout lasts". The texts are

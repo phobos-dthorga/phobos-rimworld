@@ -276,6 +276,9 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
     /// <summary>The fuel that counts as none at the rate it burns now (<see cref="WorldGlide.Tick"/>). Derived, never saved.</summary>
     float dryBelow = float.NaN;
 
+    /// <summary>The fewest engines it was seen running with in this flight, below 0 before the first look (Framework 0.982.0; not saved).</summary>
+    int fewestEngines = -1;
+
     /// <summary>The sites and the other aircraft whose radars the warning receiver hears now (slice 23 of the 6 Dec 2026 round, FDP3): each is told once, until it is out of hearing again.</summary>
     List<int>? heardSites, heardAboard;
 
@@ -341,6 +344,8 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
         using (PhobosTiming.Measure("vehicle rare tick / in flight")) comp.UpdateNow();
         // Framework 0.979.0 (AM1; Framework 0.360.0 and the vehicle standard, batch 3, before it): with every engine out it glides, and nothing else re-routes it.
         bool gliding = flight.Flying && WorldGlide.Look(flight, comp);
+        // Framework 0.982.0 (AM3): with fewer engines than it had, it calls Pan-Pan.
+        if (flight.Flying && !gliding) AircraftDistress.Look(flight, comp, ref fewestEngines);
         if (!gliding) dryBelow = comp.Vehicle.CompFueledTravel is { } fuel ? WorldGlide.LastDropsOf(comp.Vehicle, fuel) : float.NaN;
         // UA4 (Framework 0.545.0): a round flown with nobody aboard keeps its leg while its orders reach it.
         if (flight.Flying && !gliding) comp.Vehicle.GetComp<CompPhobosRound>()?.LinkLook(flight);

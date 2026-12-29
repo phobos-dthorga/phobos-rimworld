@@ -73,8 +73,8 @@ guide](README.md).
 
 - **Every aircraft has landing lights**, lighting the ground ahead at night while the engines run. A hit can put them out: fit them
   again from the fittings window.
-- **Every aircraft and boat has a lamp bracket** for **work lamps**, to light a parked aircraft or a deck for night work.
-- **Helicopters can carry a searchlight** (the Osprey and C-27J on their searchlight turret), lighting the ground ahead of the nose.
+- **Every aircraft and boat has a lamp bracket** for **work lamps**, to light a parked aircraft or a deck at night.
+- **Helicopters can carry a searchlight** (the Osprey and C-27J on their searchlight turret), lighting the ground ahead.
   People work in it as by day, and under Combat Extended shooters see who stands there. It draws heavily.
 
 ## Engines, controls and fuel tanks
@@ -87,7 +87,7 @@ guide](README.md).
 - **Jet fuel freezes below about -52 °C**, on a long flight high over a very cold place or parked in deep cold: every engine stops.
 - **With every engine stopped on the world map**, or no fuel left, it glides home if it can, else to a town not hostile to you, else to
   the smoothest open land; an enemy's ground comes last. Rough land damages it and hurts people. **Choose where to land** sends it
-  elsewhere and says the cost. With nowhere in reach it crashes.
+  elsewhere and says the cost. With nowhere in reach it crashes. The crew calls [Mayday](help-from-other-factions.md#an-aircraft-that-calls-mayday).
 - **A twin jet with an engine out** (A-10, Su-25, Prowler) dodges up to 15% less fire and burns up to 7.5% more. **A twin helicopter's
   emergency power opens only with an engine out**, so a heavy hover in hot or thin air may strain both.
 - **Twins keep a tank on each side, with a cross-feed button**:

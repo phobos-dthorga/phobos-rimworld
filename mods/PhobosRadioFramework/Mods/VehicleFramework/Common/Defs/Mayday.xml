@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Enemies who heard an aircraft's Mayday come for it (Radio 0.594.0; docs/development/airmanship.md, AM4; the owner's card of 14 Dec 2026: the storyteller may send others).
+    The game's own ambush of a caravan, which any storyteller may choose; it can fire only while the aircraft stands where it came down, near a town of enemies who heard it.
+    How often, in each biome, comes from the game's Ambush at start-up: a quarter of its days [A]. To set it yourself, give this Def an mtbDaysByBiome of its own.
+  -->
+  <IncidentDef>
+    <defName>PhobosRadio_SalvageParty</defName>
+    <label>salvage party</label>
+    <category>ThreatBig</category>
+    <targetTags>
+      <li>Caravan</li>
+    </targetTags>
+    <workerClass>Phobos.Radio.Services.IncidentWorker_PhobosSalvageParty</workerClass>
+    <pointsScaleable>true</pointsScaleable>
+    <minRefireDays>0.17</minRefireDays>
+    <letterLabel>Salvagers</letterLabel>
+    <!-- The game fills in the caravan, what their people are called, and the faction. -->
+    <letterText>{1} from {2} have come for {0}. They heard its aircraft call Mayday, and mean to take what came down.</letterText>
+    <letterDef>ThreatBig</letterDef>
+    <tale>CaravanAmbushedByHumanlike</tale>
+  </IncidentDef>
+</Defs>

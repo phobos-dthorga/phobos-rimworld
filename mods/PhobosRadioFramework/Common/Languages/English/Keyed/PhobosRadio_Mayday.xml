@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- An aircraft's calls for help between places (docs/development/airmanship.md, AM3 and AM4). -->
+
+  <!-- In the letter that says every engine has stopped: what came of the call -->
+  <PhobosRadioMayday_Called>{PILOT} called Mayday on {MHZ} MHz, and said where they would come down.</PhobosRadioMayday_Called>
+  <PhobosRadioMayday_Answered>{TOWN} ({FACTION}) answered. If the {VEHICLE} comes down away from home and cannot go on, they will send help, and ask nothing for it.</PhobosRadioMayday_Answered>
+  <PhobosRadioMayday_AnsweredNoHelp>{TOWN} ({FACTION}) answered, but has nobody to send.</PhobosRadioMayday_AnsweredNoHelp>
+  <PhobosRadioMayday_AnsweredCrash>{TOWN} ({FACTION}) answered, but there is nothing they can do in time.</PhobosRadioMayday_AnsweredCrash>
+  <PhobosRadioMayday_Nobody>No town that would help was in range to hear it.</PhobosRadioMayday_Nobody>
+  <PhobosRadioMayday_Home>{LISTENER} heard it at home.</PhobosRadioMayday_Home>
+  <PhobosRadioMayday_Anybody>Enemies in range can hear a Mayday as well as friends can.</PhobosRadioMayday_Anybody>
+  <PhobosRadioMayday_NoRadio>No radio aboard works on the air band or the military band, so nobody could be called for help.</PhobosRadioMayday_NoRadio>
+  <PhobosRadioMayday_NobodyAble>Nobody aboard is able to talk on the radio, so nobody could be called for help.</PhobosRadioMayday_NobodyAble>
+
+  <!-- When an engine runs again: added to the message that says so -->
+  <PhobosRadioMayday_OffBy>{PILOT} has called off the Mayday.</PhobosRadioMayday_OffBy>
+  <PhobosRadioMayday_Off>The Mayday has been called off.</PhobosRadioMayday_Off>
+
+  <!-- Some engines out. ENGINES reads "Left engine stopped: ruined; right engine stopped: its tank is dry" -->
+  <PhobosRadioMayday_PanPan>{PILOT} has called Pan-Pan from the {VEHICLE}. {ENGINES}. It flies on with {LEFT} of its {ALL} engines.</PhobosRadioMayday_PanPan>
+
+  <!-- Once it is down -->
+  <PhobosRadioMayday_HelpLabel>Help is coming: {VEHICLE}</PhobosRadioMayday_HelpLabel>
+  <PhobosRadioMayday_HelpText>{TOWN} ({FACTION}) answered the {VEHICLE}'s Mayday, and is sending {WHAT}. They ask nothing for it, and should be there in about {TIME}.</PhobosRadioMayday_HelpText>
+  <PhobosRadioMayday_NotNeeded>{TOWN} asked after the {VEHICLE}. It lacks nothing they could bring.</PhobosRadioMayday_NotNeeded>
+  <PhobosRadioMayday_NoWay>{TOWN} answered the {VEHICLE}'s Mayday, but found no way to get help to where it came down.</PhobosRadioMayday_NoWay>
+
+  <!-- The radio's log. WHY finishes "every engine had stopped:" -->
+  <PhobosRadioMayday_Log>{PILOT} called Mayday from the {VEHICLE}. Every engine had stopped: {WHY}.</PhobosRadioMayday_Log>
+  <PhobosRadioMayday_LogLost>Nothing more was heard of the {VEHICLE} after its Mayday.</PhobosRadioMayday_LogLost>
+
+  <!-- The colony's paper. PLACE reads "near Amber Anchorage" or "in the tundra" -->
+  <PhobosRadioMayday_PaperHelped>The {VEHICLE} came down {PLACE} with no engine running. {TOWN} answered its Mayday and sent help.</PhobosRadioMayday_PaperHelped>
+  <PhobosRadioMayday_PaperAlone>The {VEHICLE} came down {PLACE} with no engine running. It called Mayday, but no help was sent.</PhobosRadioMayday_PaperAlone>
+  <PhobosRadioMayday_PaperLost>The {VEHICLE} crashed with no engine running. The last heard of it was its Mayday.</PhobosRadioMayday_PaperLost>
+</LanguageData>

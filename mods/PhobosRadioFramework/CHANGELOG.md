@@ -5,6 +5,31 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.594.0] - 2026-12-29 - Draft
+
+An aircraft with no engines calls Mayday (docs/development/airmanship.md, AM3 and AM4): slice am-s2, on the owner's go of 29 Dec 2026, in one commit with D'thorga Framework 0.982.0. The owner chose on 14 Dec 2026 that
+friends come and that the storyteller may send others. The 40 tiles a call is asked about, the ten for salvagers, the five days, how often they come, the 3 goodwill, that help is free and every word are
+agent-authored, for the owner to revise. Four questions wait on the Decisions page. Needs D'thorga Framework 0.982.0 and Vehicle Framework. No setting is added, removed or given a new default.
+
+### Added
+
+- **An aircraft of yours with every engine stopped calls Mayday** on the world map, over any radio aboard that works the air band or the military band. Distance, hills and jamming decide who hears. The letter about
+  the engines says who answered.
+- **The nearest town that heard it, and is not hostile, sends help for nothing** once the aircraft is down away from home and cannot go on: a mechanic where one can land safely, else the parts.
+- **Enemies can hear a Mayday too.** If one has a town within ten tiles of where the aircraft came down, its people may come for it in the next five days. When, and how many, is your storyteller's choice.
+- **An aircraft that loses only some of its engines calls Pan-Pan**, and a message says which stopped and how many still run.
+- **The radio's log and the colony's paper tell the story**: who called, who answered, and what became of the aircraft.
+
+### For modders
+
+- Towns answer through the dispatches they already send, so a dispatch Def of your own on DispatchWorker_Rescue is used too.
+- The salvagers are an incident, PhobosRadio_SalvageParty, in the group of large threats to a caravan. How often it may come in each biome is taken from the game's Ambush at start-up, unless you give it days of its own.
+- Two dev actions: Maydays: list the open ones, and Maydays: send the salvagers now.
+
+### Save compatibility
+
+- Safe to update mid-game, with an aircraft in the air too. Open Maydays are saved. The mod is no harder to remove than before.
+
 ## [0.593.0] - 2026-12-29 - Draft
 
 Launcher limit treaties (docs/development/strategic-submarine-world.md): slice sub-wm-s6, rows WM15 to WM20, on the owner's go of 16 Dec 2026 and their cards wm-what-counts, wm-roofs and

@@ -279,15 +279,19 @@ public static class WorldGlide
     static void Tell(AerialVehicleInFlight flight, VehiclePawn vehicle, ArrivalAction_PhobosGlide glide, PlanetTile under)
     {
         NamedArgument who = vehicle.LabelShort.Named("VEHICLE"), why = CauseWords(glide).Named("WHY");
+        // Framework 0.982.0 (AM3): its call for help, and what came of it, in the same letter.
+        string? called = AircraftDistress.Mayday(flight, vehicle, new MaydayNews(CauseWords(glide), glide.to, glide.Crashes));
         if (begun.GetOrCreateValue(flight).Value++ > 0)
         {
-            Messages.Message("PhobosGlide_MsgAgain".Translate(who, why, WayWords(flight, glide).Named("WHERE")).Resolve(), new GlobalTargetInfo(flight), MessageTypeDefOf.ThreatBig);
+            string again = "PhobosGlide_MsgAgain".Translate(who, why, WayWords(flight, glide).Named("WHERE")).Resolve();
+            Messages.Message(called == null ? again : again + " " + called.Replace("\n\n", " "), new GlobalTargetInfo(flight), MessageTypeDefOf.ThreatBig);
             return;
         }
         double over = Math.Max(0, glide.fromMetres - TileAir.ElevationMetres(under));
-        Find.LetterStack.ReceiveLetter("PhobosGlide_LetterLabel".Translate(who), "PhobosGlide_Letter".Translate(who, why, Metres(over).Named("HEIGHT"),
+        string text = "PhobosGlide_Letter".Translate(who, why, Metres(over).Named("HEIGHT"),
             WorldPlaces.DistanceText((float)GlideRule.ReachTiles(glide.fromMetres, TileAir.ElevationMetres(under), glide.figure)).Named("REACH"),
-            LetterWords(flight, vehicle, glide).Named("WHERE")), LetterDefOf.ThreatBig, new GlobalTargetInfo(flight));
+            LetterWords(flight, vehicle, glide).Named("WHERE")).Resolve();
+        Find.LetterStack.ReceiveLetter("PhobosGlide_LetterLabel".Translate(who), called == null ? text : text + "\n\n" + called, LetterDefOf.ThreatBig, new GlobalTargetInfo(flight));
     }
 
     /// <summary>Where it is taking itself, why it goes nowhere better, and what the ground there will cost it.</summary>
@@ -510,8 +514,9 @@ public static class WorldGlide
             ? ReturnFlight.Landing(vehicle, home, IntVec3.Invalid, Rot4.North) : new ArrivalAction_LandToCaravan(vehicle);
         flight.OrderFlyToTiles(new List<FlightNode> { new(to) }, landing);
         if (Seen.Wants("aircraft.glide-ended", vehicle)) Seen.Note("aircraft.glide-ended", vehicle, glide.stop + ", on to " + to);
-        Messages.Message("PhobosGlide_MsgRunsAgain".Translate(vehicle.LabelShort.Named("VEHICLE"), WorldPlaces.Describe(to).Named("PLACE")).Resolve(),
-            new GlobalTargetInfo(flight), MessageTypeDefOf.PositiveEvent);
+        string runs = "PhobosGlide_MsgRunsAgain".Translate(vehicle.LabelShort.Named("VEHICLE"), WorldPlaces.Describe(to).Named("PLACE")).Resolve();
+        string? off = AircraftDistress.CalledOff(flight, vehicle);
+        Messages.Message(off == null ? runs : runs + " " + off, new GlobalTargetInfo(flight), MessageTypeDefOf.PositiveEvent);
     }
 
     /// <summary>How far out land is looked for once an engine runs again, tiles (authored: farther than any sea on the planet is wide is not needed, since it then
