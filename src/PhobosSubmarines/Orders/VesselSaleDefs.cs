@@ -100,6 +100,11 @@ public sealed class VesselOrder : IExposable
     public int toldStage;
     /// <summary>The tick a part of her price fell due and was not there; -1 while none waits (SO10).</summary>
     public int payWaitSince = -1;
+    /// <summary>
+    /// The boat herself, where her seller's town's map stood open as she was bought (0.44.0; the owner's card so-sold-on-a-map): the buyer's already, at the
+    /// quay she lay at, until she leaves that map. Null for one that is only this line.
+    /// </summary>
+    public VehiclePawn? atQuay;
 
     /// <summary>Held, since a tick an older save did not keep.</summary>
     public const int HeldSinceUnknown = int.MaxValue;
@@ -125,6 +130,7 @@ public sealed class VesselOrder : IExposable
         Scribe_Values.Look(ref goods, "PhobosVesselOrder_Goods");
         Scribe_Values.Look(ref toldStage, "PhobosVesselOrder_ToldStage");
         Scribe_Values.Look(ref payWaitSince, "PhobosVesselOrder_PayWaitSince", -1);
+        Scribe_References.Look(ref atQuay, "PhobosVesselOrder_AtQuay");
         if (Scribe.mode == LoadSaveMode.LoadingVars)
         {
             // A save of 0.42.0 kept only that she was held, not since when: the hourly look counts her days from the first hour after the load.

@@ -13,7 +13,8 @@ her yourself is in [the strategic submarine](strategic-submarine.md); what the w
 - **A part of a new one's price that is not there stops the work**, and after 15 days costs you the boat and what you paid: see
   [ordering a new one](#ordering-a-new-one).
 - **You must have finished the research Dry docks.** Nobody sells her to people who could not refit her.
-- **She is not brought to you.** She lies at the seller's town until a caravan of yours goes there and takes her over.
+- **She is not brought to you.** She lies at the seller's town until a caravan of yours goes there and takes her over
+  ([or your people already there do](#bought-while-you-are-at-her-town)).
 - **Her tubes are empty.** Nobody sells missiles or warheads.
 - **You can lose her before you have her**: see [what could go wrong](#what-could-go-wrong).
 
@@ -58,6 +59,8 @@ The days are for a yard that takes 60; the window's line **Then** gives them for
 
 - **Each later part is taken from your trade beacons by itself**, on its day. An alert counts down to it from seven days before, and says
   how much your beacons reach.
+- **To pay a part sooner**, call again and press **Pay the next part**. It is then not taken on its day. Good for silver you have now and may
+  not have later.
 - **If it is not there, work stops** and a letter says so. The yard waits 15 days: put the silver within reach of your beacons and work
   goes on, the days lost added to her build. **After 15 days they finish her for themselves and keep what you paid.**
 - **A town of theirs with a shipyard builds her quicker**: a tenth, a fifth or three tenths fewer days, by the shipyard's size. The line
@@ -83,6 +86,12 @@ covered by goods takes no silver on its day.
 the rest. Somebody must stay in charge of any animals, prisoners or vehicles.
 
 She waits for as long as you need. The town's own line on the world map says that she lies there.
+
+### Bought while you are at her town
+
+If you buy the one they have **while their town's map is open** and she lies at the quay there, she is yours at once where she lies, with nobody
+aboard and no caravan needed. Have your people on that map board her, and sail her out. **Don't leave her behind**: if the map closes with nobody
+aboard her, she waits at the town for a caravan, as above, but goods you put aboard are gone.
 
 ## A treaty that limits launchers
 

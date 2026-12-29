@@ -126,6 +126,10 @@ source opened here confirms. Arithmetic from labelled figures is called arithmet
   none, and the person is lost with no message. An opening room does it in the safe order, and so
   does `RoomLedgers.SetAshore` since D'thorga Framework 0.914.1 (`SettleUp.SpoilGoods`, then `SpoilBodies`).
 
+**A second kind of wreck will come to that slice** (29 Dec 2026, the owner's card `so-paid-boat-town-falls` [O]): a boat bought whole and paid for,
+whose seller's town falls before she is collected, becomes a wreck at that place, the player's to raise
+([SO30](strategic-submarine-order.md#part-two-built-to-order)). She never sailed for the player, so her ledger is written from her Def.
+
 ### Another faction's boat, by the vehicle rule
 
 | # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |

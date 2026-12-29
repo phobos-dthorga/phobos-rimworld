@@ -73,6 +73,15 @@ public class VesselSaleRuleTests
     public void OverATreatyIsWhatIsHeldAndHersUnlessSealed(int held, int hers, bool sealedAtTheYard, int limit, int over) =>
         Assert.Equal(over, VesselSaleRule.OverLimit(held, hers, sealedAtTheYard, limit));
 
+    [Theory]
+    [InlineData(false, true, true, true, QuayStanding.There)]
+    [InlineData(false, true, false, true, QuayStanding.Ended)]
+    [InlineData(false, true, false, false, QuayStanding.LeftBehind)]
+    [InlineData(true, true, false, false, QuayStanding.Ended)]
+    [InlineData(false, false, true, true, QuayStanding.Ended)]
+    public void ABoatBoughtAtTheQuayIsLookedAfterUntilSheLeavesThatMap(bool destroyed, bool ours, bool onTownMap, bool somewhere, QuayStanding stands) =>
+        Assert.Equal(stands, VesselSaleRule.AtQuay(destroyed, ours, onTownMap, somewhere));
+
     [Fact]
     public void OneColonistMayTakeHerOverAlone() =>
         Assert.Equal(HandoverRefusal.None, VesselSaleRule.Handover(able: 1, chosen: 1, toOperate: 1, seats: 9, inChargeLeft: 0, othersLeft: 0));

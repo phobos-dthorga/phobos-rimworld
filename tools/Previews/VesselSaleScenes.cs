@@ -19,7 +19,8 @@ public sealed class VesselSaleScenes : IScenes
     public void Add(SceneList scenes)
     {
         scenes.Part("vessel-sale", "Buying a submarine: a close friend has one or builds a new one, and a treaty counts her tubes", new Vector2(Width + 2f * Edge, 1060f), rect => Draw(rect, treaty: true));
-        scenes.Part("vessel-order", "Buying a submarine: one on order, a part of her price missed", new Vector2(Width + 2f * Edge, 230f), rect => InWork(rect));
+        scenes.Part("vessel-order", "Buying a submarine: one on order, a part of her price missed", new Vector2(Width + 2f * Edge, 270f), rect => InWork(rect, due: true));
+        scenes.Part("vessel-order-early", "Buying a submarine: one on order, the next part to be paid early", new Vector2(Width + 2f * Edge, 270f), rect => InWork(rect, due: false));
         scenes.Part("vessel-sale-nobody", "Buying a submarine: nobody is close enough yet", new Vector2(Width + 2f * Edge, 250f), rect => Nobody(rect));
     }
 
@@ -111,13 +112,23 @@ public sealed class VesselSaleScenes : IScenes
             + "PhobosVesselOrder_Wrong".Translate(who, place, 15.Named("DAYS"), limit.Named("LIMIT")).Resolve());
     }
 
-    /// <summary>The top of the window with an order in work: how it stands, and the button that calls it off.</summary>
-    static void InWork(Rect whole)
+    /// <summary>The top of the window with an order in work: how it stands, the button that pays the next part, and the one that calls it off.</summary>
+    static void InWork(Rect whole, bool due)
     {
+        const float button = 270f;
         var rect = new Rect(whole.x + Edge, whole.y + Edge, Width, whole.height - 2f * Edge);
-        float y = Banner(rect, rect.y, KitLampState.Waiting, "PhobosVesselOrder_StandsDue".Translate("strategic submarine".Named("VEHICLE"), Sellers[0].Name.Named("SELLER"),
-            "Fungoberium Stronghold".Named("TOWN"), "21,000".Named("SILVER"), 12.Named("DAYS"), "31,500".Named("PAID"), "105,000".Named("PRICE")).Resolve());
-        KitButtons.ActInRow(new Rect(rect.x, y - 4f, rect.width, RowHeight), 190f, "PhobosVesselOrder_CallOff".Translate().Resolve(), null);
+        NamedArgument silver = "21,000".Named("SILVER");
+        float y = Banner(rect, rect.y, KitLampState.Waiting, due
+            ? "PhobosVesselOrder_StandsDue".Translate("strategic submarine".Named("VEHICLE"), Sellers[0].Name.Named("SELLER"),
+                "Fungoberium Stronghold".Named("TOWN"), silver, 12.Named("DAYS"), "31,500".Named("PAID"), "105,000".Named("PRICE")).Resolve()
+            : "PhobosVesselOrder_StandsWorking".Translate("strategic submarine".Named("VEHICLE"), Sellers[0].Name.Named("SELLER"),
+                "Fungoberium Stronghold".Named("TOWN"), "her pressure hulls".Named("STAGE"), "52".Named("DAYS"), "31,500".Named("PAID"), "105,000".Named("PRICE")).Resolve());
+        KitButtons.ActInRow(new Rect(rect.x, y - 4f, rect.width, RowHeight), button, "PhobosVesselOrder_PayNow".Translate(silver).Resolve(),
+            due ? "PhobosVesselSale_RefuseSilver".Translate(silver).Resolve() : null);
+        if (!due) KitText.Cut(new Rect(rect.x + button + Gap, y - 4f, rect.width - button - Gap, RowHeight), "PhobosVesselOrder_PayWhen".Translate(13.Named("DAYS")).Resolve(),
+            GameFont.Small, KitColours.Quiet);
+        y += RowHeight + 4f;
+        KitButtons.ActInRow(new Rect(rect.x, y - 4f, rect.width, RowHeight), button, "PhobosVesselOrder_CallOff".Translate().Resolve(), null);
         Rows(rect, y + RowHeight + Gap, 0);
     }
 

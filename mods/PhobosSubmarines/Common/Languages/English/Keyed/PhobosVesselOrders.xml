@@ -16,7 +16,7 @@
   <PhobosVesselOrder_WordsNew>{SELLER} builds you a {VEHICLE} for {PRICE} silver, {SILVER} of it now, ready in about {DAYS} days, and you collect her at {TOWN}.</PhobosVesselOrder_WordsNew>
   <PhobosVesselOrder_Order>Order her: pay {SILVER} silver now</PhobosVesselOrder_Order>
   <PhobosVesselOrder_RefuseOne>One boat on order at a time: {SELLER} is building yours.</PhobosVesselOrder_RefuseOne>
-  <PhobosVesselOrder_Wrong>A new one: each later part is taken from your trade beacons on its day. If it is not there, work stops; {SELLER} waits {DAYS} days, then finishes her for itself and keeps what you paid. You may call the order off at any time: what you paid is gone, nothing more is owed, and no goodwill is lost. If you become enemies while she is built, work stops and they hold her. {LIMIT} If {TOWN} falls, they begin again at another town of theirs on a sea, at their own cost; with none, they send back what the stages not yet begun would have cost.</PhobosVesselOrder_Wrong>
+  <PhobosVesselOrder_Wrong>A new one: each later part is taken from your trade beacons on its day, or sooner if you pay it from this window. If it is not there, work stops; {SELLER} waits {DAYS} days, then finishes her for itself and keeps what you paid. You may call the order off at any time: what you paid is gone, nothing more is owed, and no goodwill is lost. If you become enemies while she is built, work stops and they hold her. {LIMIT} If {TOWN} falls, they begin again at another town of theirs on a sea, at their own cost; with none, they send back what the stages not yet begun would have cost.</PhobosVesselOrder_Wrong>
 
   <!-- Enemies: what can still be done, for both ways of buying. -->
   <PhobosVesselOrder_HeldLimit>Make peace within {DAYS} days and she is yours again. After that {SELLER} keeps her, and what you paid.</PhobosVesselOrder_HeldLimit>
@@ -41,6 +41,11 @@
   <PhobosVesselOrder_LetterReady>Your {VEHICLE} is finished and paid for, {PRICE} silver in all. The yard of {SELLER} ran her trials, and she lies at {TOWN}.\n\nSend a caravan there with people to sail her. Once it has stopped at the town, its button "Take over the {VEHICLE}" lets you choose who goes aboard. She is kept for you for as long as that takes.</PhobosVesselOrder_LetterReady>
 
   <!-- Calling it off, and a yard that is lost. -->
+  <PhobosVesselOrder_PayNow>Pay the next part: {SILVER} silver</PhobosVesselOrder_PayNow>
+  <PhobosVesselOrder_PayWhen>It falls due in about {DAYS} days of work, and is taken then if you leave it.</PhobosVesselOrder_PayWhen>
+  <PhobosVesselOrder_PayTip>Pays the next part of her price now, from the trade beacons here. It is then not taken on its day. Her days stay the same, and what you pay early is gone like the rest if you call the order off or the yard keeps her.</PhobosVesselOrder_PayTip>
+  <PhobosVesselOrder_PayHeld>{SELLER} takes no silver from you while you are enemies.</PhobosVesselOrder_PayHeld>
+  <PhobosVesselOrder_PayNothing>She is paid for in full.</PhobosVesselOrder_PayNothing>
   <PhobosVesselOrder_CallOff>Call the order off</PhobosVesselOrder_CallOff>
   <PhobosVesselOrder_CallOffAsk>Call off the {VEHICLE} that {SELLER} is building for you?\n\nThe {PAID} silver you have paid stays with them. You owe nothing more, and no goodwill is lost.</PhobosVesselOrder_CallOffAsk>
   <PhobosVesselOrder_CalledOff>The order is called off. {SELLER} keeps the {PAID} silver paid for the {VEHICLE}.</PhobosVesselOrder_CalledOff>
@@ -69,6 +74,6 @@
   <PhobosVesselOrder_AlertSoon>Submarine payment in {DAYS} days</PhobosVesselOrder_AlertSoon>
   <PhobosVesselOrder_AlertSoonDay>Submarine payment within a day</PhobosVesselOrder_AlertSoonDay>
   <PhobosVesselOrder_AlertDue>Submarine payment missed</PhobosVesselOrder_AlertDue>
-  <PhobosVesselOrder_AlertSoonDesc>{SILVER} silver of your {VEHICLE}'s price falls due to {SELLER} in about {DAYS} days of work. Your trade beacons reach {HAVE} silver; it is taken from them on the day. Goods brought to {TOWN} count toward it too.\n\nIf it is not there, work stops. After {WAIT} more days they finish her for themselves and keep the {PAID} silver you have paid.</PhobosVesselOrder_AlertSoonDesc>
+  <PhobosVesselOrder_AlertSoonDesc>{SILVER} silver of your {VEHICLE}'s price falls due to {SELLER} in about {DAYS} days of work. Your trade beacons reach {HAVE} silver; it is taken from them on the day. You may pay it sooner from the comms console, and goods brought to {TOWN} count toward it too.\n\nIf it is not there, work stops. After {WAIT} more days they finish her for themselves and keep the {PAID} silver you have paid.</PhobosVesselOrder_AlertSoonDesc>
   <PhobosVesselOrder_AlertDueDesc>{SILVER} silver of your {VEHICLE}'s price fell due to {SELLER} and was not there: your trade beacons reach {HAVE} silver. Work at {TOWN} has stopped.\n\nThey wait {DAYS} more days. Put the silver within reach of your trade beacons, or bring goods to {TOWN}. After that they finish her for themselves and keep the {PAID} silver you have paid.</PhobosVesselOrder_AlertDueDesc>
 </LanguageData>

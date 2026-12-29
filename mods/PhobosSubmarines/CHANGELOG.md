@@ -4,6 +4,26 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.44.0] - 2026-12-29 - Draft
+
+Three answers of the owner's on buying her whole (docs/development/strategic-submarine-order.md): the cards so-parts-taken (taken by themselves, and a button to pay early), so-sold-on-a-map (handed over on that map at once) and
+so-paid-boat-town-falls (she becomes a wreck to raise, which waits until wrecks can be raised and changes nothing yet). They add to slices sub-so-s1 and sub-so-s2, already built. What happens to a boat left behind at the quay, and every word, are
+agent-authored, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Pay the next part of a boat on order before its day.** While one is being built for you, the comms console's window has the button Pay the next part, with how much it is and in about how many days of work it falls due. A part paid early is not taken on its day. Parts you leave are still taken from your trade beacons by themselves.
+- **A boat bought while her seller's town map is open is handed over there and then.** If she lies at the quay on that map, she is yours where she lies, with nobody aboard, and no caravan is needed. Your people on that map can board her and sail her out.
+- **Left behind at the quay, she is not lost.** If that map closes with nobody aboard her, she waits at the town for a caravan of yours, as any boat you bought does. Goods you put aboard her there are gone, and the letter says so.
+
+### Fixed
+
+- A boat whose last part was paid after her yard had finished her, in goods or late, never got the letter that she is ready. It now comes within the hour. She could be collected all along.
+
+### Save compatibility
+
+- Safe to update mid-game. Going back to an older version while a boat bought at an open quay still lies there keeps the boat, but the older version also has her waiting at the town for a caravan: sail her away before going back.
+
 ## [0.43.0] - 2026-12-29 - Draft
 
 A missile boat built to order (docs/development/strategic-submarine-order.md): slice sub-so-s2, rows SO6 to SO13, on the owner's go of 29 Dec 2026 and their cards so-how-long (60 days), so-pay-goods (up to half in

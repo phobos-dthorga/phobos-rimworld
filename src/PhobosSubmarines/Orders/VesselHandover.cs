@@ -60,6 +60,13 @@ public class WorldObjectComp_PhobosVesselHandover : WorldObjectComp
         yield return pay;
     }
 
+    /// <summary>The town's map has closed (0.44.0): a boat of ours left at its quay waits for a caravan again.</summary>
+    public override void PostMyMapRemoved()
+    {
+        base.PostMyMapRemoved();
+        if (parent is Settlement town) VesselSales.MapClosed(town);
+    }
+
     public override string? CompInspectStringExtra()
     {
         if (GameComponent_PhobosVesselSales.Current is not { Orders.Count: > 0 } || parent is not Settlement town) return null;

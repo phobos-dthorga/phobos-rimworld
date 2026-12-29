@@ -38,6 +38,17 @@ public enum HandoverRefusal
     NobodyLeftInCharge,
 }
 
+/// <summary>Where a boat handed over at the quay of an open town stands now.</summary>
+public enum QuayStanding
+{
+    /// <summary>Still on that town's map, the buyer's.</summary>
+    There,
+    /// <summary>She sailed, was destroyed or is somebody else's: the sale has nothing more to do with her.</summary>
+    Ended,
+    /// <summary>The map closed with her still at the quay: she waits at the town, as any boat bought from afar.</summary>
+    LeftBehind,
+}
+
 /// <summary>
 /// Buying a vessel whole from a faction that keeps one (D'thorga Submarines 0.42.0; docs/development/strategic-submarine-order.md, slice sub-so-s1): who
 /// sells, what her maker's grade is called, what a treaty that limits launchers makes of her, and who may take her over. Game-free: goodwill, counts and
@@ -83,6 +94,17 @@ public static class VesselSaleRule
     /// </summary>
     public static int OverLimit(int held, int hers, bool sealedAtTheYard, int limit) =>
         Math.Max(0, Math.Max(0, held) + (sealedAtTheYard ? 0 : Math.Max(0, hers)) - Math.Max(0, limit));
+
+    /// <summary>
+    /// How a boat handed over at the quay of an open town stands (the owner's card so-sold-on-a-map): the sale looks after her until she leaves that map, so
+    /// that a map closed with nobody aboard her never costs the buyer what was paid.
+    /// </summary>
+    /// <param name="destroyed">She is no more.</param>
+    /// <param name="ours">She is still the buyer's.</param>
+    /// <param name="onTownMap">She stands on the map of the town she was bought at.</param>
+    /// <param name="somewhere">Something else holds her: another map, a convoy, a flight.</param>
+    public static QuayStanding AtQuay(bool destroyed, bool ours, bool onTownMap, bool somewhere) =>
+        destroyed || !ours ? QuayStanding.Ended : onTownMap ? QuayStanding.There : somewhere ? QuayStanding.Ended : QuayStanding.LeftBehind;
 
     /// <summary>
     /// Whether the people chosen may take her over (SO15): enough of them able to sail her, and no more than she seats; and what stays is not left to itself.

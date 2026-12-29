@@ -19,7 +19,7 @@ namespace Phobos.Submarines;
 /// </summary>
 public sealed class Dialog_PhobosVesselSales : KitDialog
 {
-    const float Gap = 10f, RowHeight = 28f, PickHeight = 30f, PickWidth = 190f, NameShare = 0.34f, CallOffWidth = 190f;
+    const float Gap = 10f, RowHeight = 28f, PickHeight = 30f, PickWidth = 190f, NameShare = 0.34f, OrderButtonWidth = 270f;
 
     readonly Map map;
     readonly List<PhobosVesselSaleDef> defs;
@@ -30,6 +30,8 @@ public sealed class Dialog_PhobosVesselSales : KitDialog
     readonly List<bool> offerNew = new();
     VesselOrder? inWork;
     string? callOff;
+    // The next part of the price of the one in work: the button that pays it now, what it says beside it, and why it cannot be pressed. Null once all is paid.
+    string? payLabel, payWhen, payRefused;
     bool stale;
     PhobosVesselSaleDef? shown;
     List<VesselSeller> sellers = new();
@@ -67,7 +69,7 @@ public sealed class Dialog_PhobosVesselSales : KitDialog
         offerNew.Clear();
         waiting.Clear();
         stands.Clear();
-        nobody = boat = wrong = treaty = callOff = null;
+        nobody = boat = wrong = treaty = callOff = payLabel = payWhen = payRefused = null;
         seller = null;
         inWork = null;
         stale = false;
@@ -80,6 +82,10 @@ public sealed class Dialog_PhobosVesselSales : KitDialog
             if (!VesselOrders.InWork(order)) continue;
             inWork = order;
             callOff = "PhobosVesselOrder_CallOffAsk".Translate(vehicle, order.seller.Name.Named("SELLER"), order.paid.ToString("N0").Named("PAID")).Resolve();
+            if (VesselOrders.NextPayment(order) is not { } next) continue;
+            payLabel = "PhobosVesselOrder_PayNow".Translate(next.Lacking.ToString("N0").Named("SILVER")).Resolve();
+            payRefused = VesselOrders.PayRefusal(order, map);
+            payWhen = next.Due ? null : "PhobosVesselOrder_PayWhen".Translate(Mathf.CeilToInt((float)next.Days).Named("DAYS")).Resolve();
         }
         sellers = VesselSales.Sellers(def);
         foreach (VesselSeller each in sellers) stands.Add(VesselSales.StandingWords(each));
@@ -125,13 +131,15 @@ public sealed class Dialog_PhobosVesselSales : KitDialog
                 new("PhobosVesselSale_LineNow".Translate().Resolve(), "PhobosVesselSale_AllOfIt".Translate().Resolve()),
                 new("PhobosVesselSale_LineHanded".Translate().Resolve(), "PhobosVesselSale_AtOnce".Translate(place).Resolve()),
             },
-            Words = "PhobosVesselSale_WordsTheirs".Translate(who, vehicle, price, place).Resolve(),
+            Words = (VesselSales.AtQuay(seller) != null ? "PhobosVesselSale_WordsTheirsHere" : "PhobosVesselSale_WordsTheirs").Translate(who, vehicle, price, place).Resolve(),
             Button = "PhobosVesselSale_Buy".Translate(price).Resolve(),
             Refused = VesselSales.Refusal(seller, map),
         });
         offerNew.Add(false);
         string heldLimit = VesselSales.HeldLimit(def, seller.Faction.Name, (int)def.heldDays);
         wrong = "PhobosVesselSale_Wrong".Translate(who, place, heldLimit.Named("LIMIT")).Resolve();
+        // Bought on her town's open map she is handed over there, so what follows is only for one left behind.
+        if (VesselSales.AtQuay(seller) != null) wrong = "PhobosVesselSale_WrongHere".Translate(place).Resolve() + "\n\n" + wrong;
         if (VesselOrders.Offered(def))
         {
             int days = VesselOrders.BuildDays(def, seller.Faction);
@@ -189,8 +197,20 @@ public sealed class Dialog_PhobosVesselSales : KitDialog
         foreach (string line in waiting) y = Banner(width, y, KitLampState.Waiting, line);
         if (inWork is { } order)
         {
+            if (payLabel != null)
+            {
+                var pay = new Rect(0f, y - 4f, width, RowHeight);
+                if (KitButtons.ActInRow(pay, OrderButtonWidth, payLabel, payRefused, "PhobosVesselOrder_PayTip".Translate().Resolve()))
+                {
+                    VesselOrders.PayNext(order, map);
+                    stale = true;
+                }
+                if (payRefused == null && payWhen != null)
+                    KitText.Cut(new Rect(OrderButtonWidth + Gap, pay.y, width - OrderButtonWidth - Gap, RowHeight), payWhen, GameFont.Small, KitColours.Quiet);
+                y += RowHeight + 4f;
+            }
             // Calling an order off loses what was paid, so the game's own question is asked first.
-            if (KitButtons.ActInRow(new Rect(0f, y - 4f, width, RowHeight), CallOffWidth, "PhobosVesselOrder_CallOff".Translate().Resolve(), null))
+            if (KitButtons.ActInRow(new Rect(0f, y - 4f, width, RowHeight), OrderButtonWidth, "PhobosVesselOrder_CallOff".Translate().Resolve(), null))
                 Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(callOff, () =>
                 {
                     VesselOrders.CallOff(order);

@@ -41,6 +41,7 @@
   <PhobosVesselSale_AllOfIt>all of it</PhobosVesselSale_AllOfIt>
   <PhobosVesselSale_AtOnce>at once, at {TOWN}</PhobosVesselSale_AtOnce>
   <PhobosVesselSale_WordsTheirs>{SELLER} sells you its {VEHICLE} for {SILVER} silver, all of it now. She is yours at once, and you collect her at {TOWN}: send a caravan there with people to sail her.</PhobosVesselSale_WordsTheirs>
+  <PhobosVesselSale_WordsTheirsHere>{SELLER} sells you its {VEHICLE} for {SILVER} silver, all of it now. She is yours at once where she lies, at the quay of {TOWN}, and your people on that map can board her.</PhobosVesselSale_WordsTheirsHere>
   <PhobosVesselSale_Buy>Buy her: pay {SILVER} silver now</PhobosVesselSale_Buy>
   <PhobosVesselSale_Silver>Silver your trade beacons reach here: {SILVER}.</PhobosVesselSale_Silver>
   <PhobosVesselSale_RefuseResearch>Finish the research {RESEARCH} first: a dry dock is where she is refitted, and nobody sells her to people who cannot keep her.</PhobosVesselSale_RefuseResearch>
@@ -59,10 +60,15 @@
   <PhobosVesselSale_Wrong>Until you take her over she lies at {TOWN}, for as long as that takes. If you and {SELLER} become enemies, they hold her. {LIMIT} If {TOWN} falls, she is moved to another town of theirs on a sea; if they have none, she is lost with it and no silver comes back. If {SELLER} itself is destroyed, so is she.</PhobosVesselSale_Wrong>
 
   <!-- A boat bought and waiting. -->
+  <PhobosVesselSale_WrongHere>If your last people leave {TOWN} without her, she waits there for a caravan of yours, as below. Whatever was put aboard her by then is gone.</PhobosVesselSale_WrongHere>
+  <PhobosVesselSale_WaitsAtQuay>Your {VEHICLE}, bought from {SELLER}, lies at the quay of {TOWN}, on the map that is open there. Your people on that map can board her.</PhobosVesselSale_WaitsAtQuay>
   <PhobosVesselSale_Waits>Your {VEHICLE}, bought from {SELLER}, lies at {TOWN}. A caravan of yours that stops there can take her over.</PhobosVesselSale_Waits>
   <PhobosVesselSale_WaitsHeld>Your {VEHICLE}, bought from {SELLER}, lies at {TOWN}. They hold her while you are enemies.</PhobosVesselSale_WaitsHeld>
   <PhobosVesselSale_LetterBoughtLabel>Bought: {VEHICLE}</PhobosVesselSale_LetterBoughtLabel>
   <PhobosVesselSale_LetterBought>{SELLER} has sold you its {VEHICLE} for {SILVER} silver. She lies at {TOWN} and is yours.\n\nSend a caravan there with people to sail her. Once it has stopped at the town, its button "Take over the {VEHICLE}" lets you choose who goes aboard. She is kept for you for as long as that takes.</PhobosVesselSale_LetterBought>
+  <PhobosVesselSale_LetterBoughtHere>{SELLER} has sold you its {VEHICLE} for {SILVER} silver. She is yours now, at the quay of {TOWN} where she lies, with nobody aboard. She is in commission: her makers ran her trials. They know that she exists and that her tubes are empty.\n\nYour people on that map can board her; it takes {COUNT} to sail her. An empty boat does not keep a map open. If your last people leave without her, she waits at {TOWN} for a caravan of yours, and whatever was put aboard her by then is gone.</PhobosVesselSale_LetterBoughtHere>
+  <PhobosVesselSale_LetterLeftLabel>Left at the quay: {VEHICLE}</PhobosVesselSale_LetterLeftLabel>
+  <PhobosVesselSale_LetterLeft>Your people have left {TOWN}, and nobody sailed the {VEHICLE} you bought there. She is not lost: she lies at the town and {SELLER} looks after her. Goods left aboard her there are gone.\n\nSend a caravan there with people to sail her. Once it has stopped at the town, its button "Take over the {VEHICLE}" lets you choose who goes aboard.</PhobosVesselSale_LetterLeft>
   <PhobosVesselSale_LetterHeldLabel>Held: {VEHICLE}</PhobosVesselSale_LetterHeldLabel>
   <PhobosVesselSale_LetterHeld>You and {SELLER} are enemies now. The {VEHICLE} you bought from them still lies at {TOWN}, and they will not hand her over while that lasts.\n\n{LIMIT}</PhobosVesselSale_LetterHeld>
   <PhobosVesselSale_LetterFreedLabel>Released: {VEHICLE}</PhobosVesselSale_LetterFreedLabel>

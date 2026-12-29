@@ -50,6 +50,9 @@ public static class VesselOrders
     /// <summary>Whether her seller still works on her, or waits for a part of her price.</summary>
     public static bool InWork(VesselOrder order) => ToOrder(order) && (order.worked < order.buildTicks || order.Owed > 0);
 
+    /// <summary>Whether she is finished and paid for, and the buyer has not been told so yet.</summary>
+    public static bool ReadyUntold(VesselOrder order) => ToOrder(order) && !InWork(order) && order.toldStage < order.def.stages.Count;
+
     static List<double> Work(PhobosVesselSaleDef def) => def.stages.Select(static s => (double)s.work).ToList();
 
     public static long[] Ends(VesselOrder order) => VesselOrderRule.StageEnds(order.buildTicks, Work(order.def));
@@ -224,19 +227,12 @@ public static class VesselOrders
         long[] ends = Ends(order);
         int[] parts = Parts(order.def);
         int now = Find.TickManager.TicksGame;
+        // Finished before, and the last part paid since the last look, in goods or by hand (0.44.0): only the letter is still owed.
+        bool paidBetween = !InWork(order);
         order.worked = (int)VesselOrderRule.Advance(order.worked, GenDate.TicksPerHour, VesselOrderRule.Gate(ends, parts, order.paid), held: false);
         if (VesselOrderRule.NextPayment(ends, parts, order.paid) is { } next && order.worked >= next.At)
         {
-            if (Find.Maps.FirstOrDefault(m => m.IsPlayerHome && TradeUtility.ColonyHasEnoughSilver(m, next.Lacking)) is { } pays)
-            {
-                TradeUtility.LaunchSilver(pays, next.Lacking);
-                order.paid += next.Lacking;
-                order.payWaitSince = -1;
-                Messages.Message("PhobosVesselOrder_Paid".Translate(Name(order), Seller(order), Silver(next.Lacking), order.paid.ToString("N0").Named("PAID"),
-                    order.price.ToString("N0").Named("PRICE")), MessageTypeDefOf.PositiveEvent);
-                if (Seen.Wants("submarines.order-part", null, "paid"))
-                    Seen.Note("submarines.order-part", null, order.def.defName, "paid", new[] { new KeyValuePair<string, double>("silver", next.Lacking), new KeyValuePair<string, double>("paid", order.paid) });
-            }
+            if (Find.Maps.FirstOrDefault(m => m.IsPlayerHome && TradeUtility.ColonyHasEnoughSilver(m, next.Lacking)) is { } pays) Pay(order, pays, next.Lacking, "paid");
             else if (order.payWaitSince < 0)
             {
                 order.payWaitSince = now;
@@ -272,9 +268,52 @@ public static class VesselOrders
         Settlement? town = VesselSales.TownOf(order.town, order.seller);
         Find.LetterStack.ReceiveLetter("PhobosVesselOrder_LetterReadyLabel".Translate(Name(order)),
             "PhobosVesselOrder_LetterReady".Translate(Name(order), Seller(order), Town(order), order.price.ToString("N0").Named("PRICE")), LetterDefOf.PositiveEvent, town);
-        if (Seen.Wants("submarines.order-ready", null))
-            Seen.Note("submarines.order-ready", null, order.def.defName + ": " + order.townName, null,
+        string? how = paidBetween ? "paid-between-looks" : null;
+        if (Seen.Wants("submarines.order-ready", null, how))
+            Seen.Note("submarines.order-ready", null, order.def.defName + ": " + order.townName, how,
                 new[] { new KeyValuePair<string, double>("paid", order.paid), new KeyValuePair<string, double>("price", order.price), new KeyValuePair<string, double>("goods", order.goods) });
+    }
+
+    // ---- Paying a part before its day (0.44.0; the owner's card so-parts-taken: "Taken by themselves, and a button to pay early") ----
+
+    /// <summary>A part of her price goes from a map's trade beacons to her seller: taken on its day ("paid"), or paid by the buyer's own press ("by-hand").</summary>
+    static void Pay(VesselOrder order, Map from, int silver, string how)
+    {
+        int before = VesselSales.SilverAt(from);
+        TradeUtility.LaunchSilver(from, silver);
+        order.paid += silver;
+        order.payWaitSince = -1;
+        Messages.Message("PhobosVesselOrder_Paid".Translate(Name(order), Seller(order), Silver(silver), order.paid.ToString("N0").Named("PAID"),
+            order.price.ToString("N0").Named("PRICE")), MessageTypeDefOf.PositiveEvent);
+        if (Seen.Wants("submarines.order-part", null, how))
+            Seen.Note("submarines.order-part", null, order.def.defName, how, new List<KeyValuePair<string, double>>
+            {
+                new("silver", silver), new("taken", before - VesselSales.SilverAt(from)), new("paid", order.paid), new("workedDays", order.worked / (double)GenDate.TicksPerDay),
+            });
+    }
+
+    /// <summary>Why the next part of her price cannot be paid now from this map, or null: her seller an enemy, nothing left to pay, or the silver out of reach.</summary>
+    public static string? PayRefusal(VesselOrder order, Map map)
+    {
+        if (VesselSales.Held(order)) return "PhobosVesselOrder_PayHeld".Translate(Seller(order)).Resolve();
+        if (NextPayment(order) is not { } next) return "PhobosVesselOrder_PayNothing".Translate().Resolve();
+        return TradeUtility.ColonyHasEnoughSilver(map, next.Lacking) ? null : "PhobosVesselSale_RefuseSilver".Translate(Silver(next.Lacking)).Resolve();
+    }
+
+    /// <summary>
+    /// The buyer pays the next part now, on its day or before it: it is then not taken on its day, and work goes past that stage without waiting. False, having
+    /// said why, when it cannot be paid.
+    /// </summary>
+    public static bool PayNext(VesselOrder order, Map map)
+    {
+        if (GameComponent_PhobosVesselSales.Current is not { } sales || !sales.Orders.Contains(order) || !InWork(order)) return false;
+        if (PayRefusal(order, map) is { } refused)
+        {
+            Messages.Message(refused, MessageTypeDefOf.RejectInput, historical: false);
+            return false;
+        }
+        Pay(order, map, NextPayment(order)!.Value.Lacking, "by-hand");
+        return true;
     }
 
     // ---- What can go wrong (SO11, SO13) ----
