@@ -95,6 +95,7 @@
     "neighbourCalls": "Whether neighbours call by themselves; a small detail found in play. Agent's choice of 19 Dec 2026, for the owner to revise.",
     "orbitFoundOnlyByRadar": "How objects in orbit are found; matters only once a colony watches the sky, late in a game. Agent's choice of 19 Dec 2026, for the owner to revise.",
     "orbitShownOnlyWhileCovered": "How objects in orbit are shown; a matter of display, late in a game. Agent's choice of 19 Dec 2026, for the owner to revise.",
+    "radarFindsHiddenPlaces": "Whether our ground radar finds what another mod hides in orbit; matters only with that mod, late in a game. On by the owner's card to-radar-uncovers of 29 Dec 2026; kept to the settings window by the agent, for the owner to revise.",
     "othersLaunchSatellites": "Whether other factions launch satellites; matters only once a colony watches the sky, late in a game. Agent's choice of 19 Dec 2026, for the owner to revise.",
     "overHorizonTownNoise": "A fine detail of radio noise, found by a player who hears it in play. Agent's choice of 19 Dec 2026, for the owner to revise.",
     "ownCallsign": "The colony's callsign, typed in; nothing a tick or a choice can ask. Agent's choice of 19 Dec 2026, for the owner to revise.",

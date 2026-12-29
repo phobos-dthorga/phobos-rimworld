@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using HarmonyLib;
 using Phobos.Radio.Physics;
 using RimWorld;
@@ -23,12 +24,14 @@ namespace Phobos.Radio.Services;
 /// card: flying anywhere stays allowed, and landing discovers the place). The player's own things in orbit are never hidden.
 /// <para>What another mod puts up there is asked of <see cref="OrbitThings"/> (Radio 0.603.0; docs/development/things-in-orbit.md): one that mod told the
 /// player of is never hidden, one its own rules have found counts as found, and one a ship of the player's sees up there counts as covered.</para>
+/// <para>What another mod still hides, the same radars find for it once an hour (Radio 0.604.0, TO5), unless the player turned that off in the settings.</para>
 /// <para>How a radar sees into orbit: from its tile, an object is above the horizon when the angle between them at the planet's centre is
 /// small enough for the orbit's height, and near enough when the straight-line distance is within the radar sum's range for the object's
 /// own size (<see cref="SpaceSightRule"/>, <see cref="OrbitThings.Sees(CompRadar, WorldObject, RadioRulesDef)"/>). Rain and clutter are left out [simplification].</para>
 /// <para>Cost: with both settings off, one flag read wherever the game asks whether a world object is hidden, and nothing else. With one
 /// on: a look every 250 ticks over the orbit's objects (a few dozen) for each surveillance radar (one or two), and two set lookups an
-/// object a frame while the world map is open.</para>
+/// object a frame while the world map is open. The hourly look for hidden places runs only where a mod that hides some is in the game and a
+/// surveillance radar works: one angle and one fourth root for each of its hidden places (a handful).</para>
 /// </summary>
 public class GameComponent_PhobosOrbitWatch : GameComponent
 {
@@ -37,6 +40,8 @@ public class GameComponent_PhobosOrbitWatch : GameComponent
     private const int LookTicks = 250;
     /// <summary>How often the finds whose object has ended are dropped, in ticks: an hour.</summary>
     private const int TidyTicks = 2500;
+    /// <summary>When in the hour the radars look for what another mod still hides: away from the tidying, and on one of the looks.</summary>
+    private const int HiddenLookAt = 2 * LookTicks;
 
     // Kept by the object's number. Another mod's things that end and come back as new objects are found by that mod's own rules, so none needs a find kept.
     private HashSet<int> discovered = new();
@@ -100,8 +105,42 @@ public class GameComponent_PhobosOrbitWatch : GameComponent
 
     public override void GameComponentTick()
     {
-        if (!Active || Find.TickManager.TicksGame % LookTicks != 0) return;
-        Look();
+        int tick = Find.TickManager.TicksGame;
+        if (tick % LookTicks != 0) return;
+        if (Active) Look();
+        if (tick % TidyTicks == HiddenLookAt && RadioMod.Settings.radarFindsHiddenPlaces && OrbitThings.AnySource) FindHidden();
+    }
+
+    /// <summary>
+    /// The colony's surveillance radars find what another mod still hides in orbit (Radio 0.604.0, TO5; the owner's card to-radar-uncovers, 29 Dec
+    /// 2026: "Yes, with the upgrade"). That mod shows the place itself; one message for each radar names what it found.
+    /// </summary>
+    private void FindHidden()
+    {
+        if (OrbitThings.Eyes() is not { } eyes) return;
+        RadioRulesDef rules = RadioRulesDef.Current;
+        List<HiddenInOrbit> hidden = OrbitThings.Hidden(rules);
+        foreach (CompRadar radar in eyes)
+        {
+            var found = new List<WorldObject>();
+            for (int i = hidden.Count - 1; i >= 0; i--)
+            {
+                HiddenInOrbit place = hidden[i];
+                if (!OrbitThings.Sees(radar, Find.WorldGrid.GetTileCenter(place.Tile), rules.orbitHeightMetres, place.SquareMetres, rules)) continue;
+                // Whether that mod shows it or cannot, no other radar need ask this hour.
+                hidden.RemoveAt(i);
+                if (place.Show() is not { } shown) continue;
+                covered.Add(shown.ID);
+                found.Add(shown);
+            }
+            if (found.Count == 0) continue;
+            string names = found.Select(x => x.LabelCap).ToCommaList();
+            Messages.Message("PhobosOrbit_FoundHidden".Translate(radar.parent.LabelShort.Named("RADAR"), names.Named("WHAT")),
+                new LookTargets(found.Select(x => new GlobalTargetInfo(x))), MessageTypeDefOf.PositiveEvent, false);
+            // Read back from the world map: it is there, and nothing of ours hides it.
+            bool held = found.TrueForAll(x => Find.WorldObjects.Contains(x) && !Hides(x));
+            if (Seen.WantsResult("radio.orbit-hidden-found", held, radar.parent)) Seen.Result("radio.orbit-hidden-found", held, radar.parent, names);
+        }
     }
 
     /// <summary>Works out which objects in orbit the colony's surveillance radars see now, and discovers those new to it.</summary>

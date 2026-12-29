@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Phobos.Framework.Space;
 using RimWorld;
@@ -61,6 +62,9 @@ public class OrbitSource
         return StandOf(faction);
     }
 
+    /// <summary>Places the mod that made them keeps hidden until something finds them (TO5). They have no world object yet.</summary>
+    public virtual IEnumerable<HiddenInOrbit> Hidden(RadioRulesDef rules) => Array.Empty<HiddenInOrbit>();
+
     /// <summary>The line its info pane gains, or null where the game's own lines say enough (TO7).</summary>
     public virtual string? StandLine(WorldObject thing) => null;
 
@@ -70,6 +74,12 @@ public class OrbitSource
         : faction.HostileTo(Faction.OfPlayer) ? OrbitStand.Hostile
         : OrbitStand.Peace;
 }
+
+/// <summary>
+/// A place in orbit that the mod that made it still hides (Radio 0.604.0, TO5): the tile it lies over, its radar size, and how that mod shows it
+/// (null where it could not, as where the tile is taken).
+/// </summary>
+public readonly record struct HiddenInOrbit(PlanetTile Tile, float SquareMetres, Func<WorldObject?> Show);
 
 /// <summary>What was asked of a thing's source at a look, kept until the next one.</summary>
 public readonly record struct OrbitFacts(bool Told, bool FoundByItsOwnRules, bool InAShipsSight);
@@ -111,6 +121,17 @@ public static class OrbitThings
         OrbitSource source = For(thing);
         return new OrbitFacts(source.Told(thing), source.FoundByItsOwnRules(thing), source.InAShipsSight(thing));
     }
+
+    /// <summary>Every place in orbit some mod still hides, in a list of its own, so that showing one does not disturb the reading.</summary>
+    public static List<HiddenInOrbit> Hidden(RadioRulesDef rules)
+    {
+        var hidden = new List<HiddenInOrbit>();
+        foreach (OrbitSource source in Sources) hidden.AddRange(source.Hidden(rules));
+        return hidden;
+    }
+
+    /// <summary>Whether any mod in the game puts places in orbit of its own up there, and may hide them.</summary>
+    public static bool AnySource => Sources.Count > 0;
 
     /// <summary>The direction from the planet's centre to it, as long as the map's own units.</summary>
     public static Vector3 Direction(WorldObject thing) =>

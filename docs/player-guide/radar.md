@@ -423,13 +423,15 @@ Setting: **Over-the-horizon radar fills HF with noise**, on. Off, nobody ever he
 
 ## Finding things in orbit
 
-**Needs Odyssey, and is off until you turn it on** (mod settings, Radar page).
+**Needs Odyssey, and its first two settings are off until you turn them on** (mod settings, Radar page).
 
 - **Orbital objects are found only by radar**: asteroids, stations and wrecks stay hidden until found. Research **space surveillance** and fit the upgrade to a **long-range radar**. It finds what circles within about 30 tiles of overhead, a station further off and a ship only from nearer.
   **In a colony under way, this hides everything not yet found.**
 - **Orbital objects show only while a radar covers them.**
 
 Your own things, places you have a map on and quest sites always show. **With Hard Burn**, so do the places you were told of (a contract's site, a captain's rock, colonists adrift in a lifeboat), and what a ship of yours has found up there counts as found. Select a place in orbit to read **who holds it**.
+
+**The same radar also finds what Hard Burn still hides** up there, once an hour: wrecks, outposts, trading posts. Setting: **Radar on the ground finds hidden places in orbit**, on.
 
 ## Jamming
 

@@ -52,6 +52,7 @@
   <PhobosRadio_OwnAircraftHit>{AIRCRAFT} is hit by a {MISSILE}.</PhobosRadio_OwnAircraftHit>
 
   <!-- Orbital surveillance (Radio 0.96.0, RD33). -->
+  <PhobosOrbit_FoundHidden>{RADAR} has found something new in orbit: {WHAT}.</PhobosOrbit_FoundHidden>
   <PhobosOrbit_Found>{RADAR} has found something in orbit: {WHAT}.</PhobosOrbit_Found>
   <!-- Whose a place in orbit is, a line of its info pane (0.603.0). -->
   <PhobosOrbit_StandHostile>Held by {FACTION}, your enemies.</PhobosOrbit_StandHostile>
@@ -63,6 +64,9 @@
   <PhobosRadio_SettingOrbitFoundOnlyByRadar>Orbital objects are found only by radar</PhobosRadio_SettingOrbitFoundOnlyByRadar>
   <PhobosRadio_SettingOrbitFoundOnlyByRadarDesc>Asteroids, stations and wrecks in orbit are hidden on the world map until you find them: with a long-range radar fitted with the space surveillance upgrade, through a quest or your orbital scanner, or by landing there. You may still fly anywhere. Your own things in orbit always show, and so do places you were told of and places a ship of yours has found up there. It changes how the whole orbit is explored, and it takes effect on a colony already under way: everything not yet found disappears from the map until found.</PhobosRadio_SettingOrbitFoundOnlyByRadarDesc>
   <PhobosRadio_SettingOrbitShownOnlyWhileCovered>Orbital objects show only while a radar covers them</PhobosRadio_SettingOrbitShownOnlyWhileCovered>
+  <PhobosRadio_SettingRadarFindsHiddenPlaces>Radar on the ground finds hidden places in orbit</PhobosRadio_SettingRadarFindsHiddenPlaces>
+  <PhobosRadio_SettingRadarFindsHiddenPlacesDesc>Hard Burn keeps wrecks, outposts and trading posts in orbit hidden until a ship of yours comes near enough to see them. With this on, a long-range radar on the ground with the space surveillance upgrade finds the ones it can see, once an hour, and a message names them. Off, only a ship finds them.</PhobosRadio_SettingRadarFindsHiddenPlacesDesc>
+  <PhobosRadio_NoPlacesHiddenInOrbit>No mod in your game hides places in orbit, so the setting above changes nothing now.</PhobosRadio_NoPlacesHiddenInOrbit>
   <PhobosRadio_SettingOrbitalHomesCircle>Homes in orbit circle the planet</PhobosRadio_SettingOrbitalHomesCircle>
   <PhobosRadio_SettingOrbitalHomesCircleDesc>A home of yours in orbit goes round the planet as a satellite does, once a lap at the satellites' lap setting, so it talks with the ground only while it passes over: mail, calls and convoys wait for a pass. Its inspect pane says what it is over now and when it next passes over your home. Off, it stays over the place it parked, always in touch with the ground beneath it. The world map still draws it where it parked.</PhobosRadio_SettingOrbitalHomesCircleDesc>
   <PhobosRadio_HeldOrbitalHomesCircle>Held off by {MOD}: its stations, ships and fights keep fixed places in orbit, so a home of yours in orbit stays over the place it parked. Your choice here is kept, and counts again without {MOD}.</PhobosRadio_HeldOrbitalHomesCircle>

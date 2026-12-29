@@ -22,8 +22,8 @@ public sealed class HardBurnOrbit : OrbitSource
     public enum PlaceKind { Derelict, Outpost, TradePost, Station, Starship, Other }
 
     readonly Type? placeObject, shipObject, boatsObject, contractObject;
-    readonly FieldInfo? place, placeKind, placeState, stateFaction, rocks, rockObject;
-    readonly MethodInfo? region;
+    readonly FieldInfo? place, placeKind, placeState, placeTile, stateFaction, rocks, rockObject, hidden;
+    readonly MethodInfo? region, places, showAgain;
     readonly Func<Map, bool>? shipInSpace;
     readonly Func<Map, int>? seeTiles;
 
@@ -44,6 +44,10 @@ public sealed class HardBurnOrbit : OrbitSource
         place = Need(AccessTools.Field("HardBurn.WorldObject_HBOrbitPlace:place"), "WorldObject_HBOrbitPlace.place");
         placeKind = Need(AccessTools.Field("HardBurn.OrbitPlace:kind"), "OrbitPlace.kind");
         placeState = Need(AccessTools.Field("HardBurn.OrbitPlace:stationState"), "OrbitPlace.stationState");
+        placeTile = Need(AccessTools.Field("HardBurn.OrbitPlace:tile"), "OrbitPlace.tile");
+        places = Need(AccessTools.PropertyGetter("HardBurn.GameComponent_HBOrbitPlaces:Instance"), "GameComponent_HBOrbitPlaces.Instance");
+        hidden = Need(AccessTools.Field("HardBurn.GameComponent_HBOrbitPlaces:hidden"), "GameComponent_HBOrbitPlaces.hidden");
+        showAgain = Need(AccessTools.Method("HardBurn.GameComponent_HBOrbitPlaces:ShowAgain"), "GameComponent_HBOrbitPlaces.ShowAgain");
         stateFaction = Need(AccessTools.Field("HardBurn.HB_StationState:faction"), "HB_StationState.faction");
         region = Need(AccessTools.PropertyGetter("HardBurn.GameComponent_HBRegion:Instance"), "GameComponent_HBRegion.Instance");
         rocks = Need(AccessTools.Field("HardBurn.GameComponent_HBRegion:rocks"), "GameComponent_HBRegion.rocks");
@@ -138,6 +142,17 @@ public sealed class HardBurnOrbit : OrbitSource
         faction = itsPlace != null && placeState?.GetValue(itsPlace) is { } state ? stateFaction?.GetValue(state) as Faction : null;
         if (faction is not { defeated: false }) faction = null;
         return faction == null ? OrbitStand.Unknown : StandOf(faction);
+    }
+
+    /// <summary>
+    /// The places it still hides (TO5). It keeps them on a public list, and shows one by the same quiet call it uses for the place a contract names.
+    /// </summary>
+    public override IEnumerable<HiddenInOrbit> Hidden(RadioRulesDef rules)
+    {
+        if (placeTile == null || showAgain == null || places?.Invoke(null, null) is not { } component || hidden?.GetValue(component) is not IEnumerable all) yield break;
+        foreach (object? itsPlace in all)
+            if (itsPlace != null && placeTile.GetValue(itsPlace) is PlanetTile { Valid: true } tile)
+                yield return new HiddenInOrbit(tile, SquareMetres(KindOf(itsPlace), rules), () => showAgain.Invoke(component, new[] { itsPlace }) as WorldObject);
     }
 
     public override string? StandLine(WorldObject thing)

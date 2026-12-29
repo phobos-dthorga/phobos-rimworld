@@ -1,6 +1,6 @@
 # Things in orbit: one list for our radar and our missile (29 Dec 2026)
 
-**Status (30 Dec 2026):** **piece 1 is built** (D'thorga Signals and Society 0.603.0, [as built](#piece-1-as-built)); pieces 2 to 4 are being built, on the
+**Status (30 Dec 2026):** **pieces 1 and 2 are built** (D'thorga Signals and Society 0.603.0 and 0.604.0, [as built](#piece-1-as-built)); pieces 3 and 4 are being built, on the
 owner's go of 30 Dec 2026: "go through, `hb-s5`, towards, `hb-s6`, sequentially". It is slice `hb-s5` of `config/designs/hb.json`, in
 four pieces ([the slice](#the-slice-in-four-pieces)). **The owner answered its four cards on 29 Dec** ([the cards](#the-cards)): each as the agent
 leaned, and with one more setting of their own asking (TO12, TO17).
@@ -191,6 +191,17 @@ D'thorga Signals and Society 0.603.0, 30 Dec 2026; test rows 3513 to 3515. TO1, 
 
 **Found while building, for piece 3:** Hard Burn puts its arriving **starship** back whenever it is missing [C], so a strike on her would do nothing. She joins the
 named ships: never struck, with the reason shown. Her four hits in the plan are dropped; her size for the radar stays.
+
+## Piece 2 as built
+
+D'thorga Signals and Society 0.604.0, 30 Dec 2026; test row 3516. TO5 as planned: `OrbitSource.Hidden` gives each hidden place's tile, size and how to show
+it, and `GameComponent_PhobosOrbitWatch.FindHidden` asks the radars once an hour. What the plan did not say:
+
+- **It runs whether or not RD33's two settings are on**, since it is a gain of its own. It needs the radar and the upgrade, and that is all.
+- **Hard Burn makes hidden places only once a ship of yours has been in space** [C], so on a colony that never flew there is nothing to find.
+- **Named ships are not found this way.** Hard Burn shows one only near a ship of yours, and keeps no hidden list of them.
+- **The setting is greyed where no mod that hides places is in the game**, with a line saying so.
+- **Cost as built:** nothing without Hard Burn. With it, one angle and one fourth root for each hidden place (a handful) and each such radar, once an hour.
 
 ## Checked against the other designs
 

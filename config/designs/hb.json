@@ -172,6 +172,15 @@
           ],
           "waits": [
             "hb-s5.1"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.604.0"
+            }
+          ],
+          "tests": [
+            "3516"
           ]
         },
         {

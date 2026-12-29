@@ -5,6 +5,22 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.604.0] - 2026-12-30 - Draft
+
+A radar on the ground finds the places in orbit that Hard Burn hides (docs/development/things-in-orbit.md, TO5): slice hb-s5.2, on the owner's go of 30 Dec 2026 and their card to-radar-uncovers
+("Yes, with the upgrade"). Looking once an hour is the agent's choice, for the owner to revise.
+
+### Added
+
+- **With Hard Burn, your radar on the ground finds wrecks, outposts and trading posts in orbit.** Hard Burn hides them until a ship of yours comes near. Now a long-range radar with space surveillance shows the
+  ones it can see, once an hour, and a message names them.
+- **A new setting, "Radar on the ground finds hidden places in orbit", on by default** (page Radar, section "Orbital surveillance (needs Odyssey)"). Off, only a ship finds them. It is greyed while no mod in
+  your game hides places there.
+
+### Save compatibility
+
+- Safe to update mid-game, and safe to take out as before. A place your radar found stays on the map as if a ship had found it.
+
 ## [0.603.0] - 2026-12-30 - Draft
 
 One list says what each thing in orbit is, whichever mod made it (docs/development/things-in-orbit.md, TO1 to TO4, TO6 to TO8): slice hb-s5.1, on the owner's go of 30 Dec 2026 and
