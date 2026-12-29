@@ -8,7 +8,7 @@
     <ModFolder>PhobosFramework</ModFolder>
     <TieInFolder>Mods/VehiclesRimefeller/</TieInFolder>
     <UsesHarmony>true</UsesHarmony>
-    <Version>0.999.0</Version>
+    <Version>0.1000.0</Version>
     <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
   </PropertyGroup>
   <ItemGroup>

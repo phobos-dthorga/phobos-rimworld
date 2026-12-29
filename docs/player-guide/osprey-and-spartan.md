@@ -129,7 +129,7 @@ are on (both start on). A large town has one to three; **one you shoot down is g
 Research **turboprop transport** (after tiltrotor aircraft); build it at the motor pool.
 
 - **It never hovers**: it flies only where its nose points, in wide, leaning turns, and takes off and lands along a
-  strip. It has no sling, ropes or hoist; its drops are passes.
+  strip. No sling, ropes or hoist.
 - **Fly to** and **Circle here** put it on a circle round the spot, 28, 36 or 45 cells out; after take-off it climbs straight
   ahead. **Give it room**: near the map's edge it may fly outside.
 - **Crew:** two pilots, a loadmaster at the ramp, 40 seats in the hold.
@@ -138,8 +138,8 @@ Research **turboprop transport** (after tiltrotor aircraft); build it at the mot
 - **Land here lays a strip of 25 cells and draws its way in**: green where it may land, red where not. The rotate keys turn the strip
   a quarter. It comes down a straight approach of 20 to 45 cells and touches where the strip begins.
   **Leave open sky before the strip.** Out of line, too high or the strip blocked, it **goes round**, says why and tries again.
-- **Several may use one strip.** Each circles until its turn: one coming down with no engine first, then one low on fuel, then the rest as you
-  sent them. **Move one that has landed off the strip**, or give it a stand, or the next goes round.
+- **Several may use one strip.** Each circles until its turn: one coming down with no engine first, then one low on fuel, then the rest in
+  turn. **Move one that has landed off the strip**, or give it a stand, or the next goes round.
 - **Its fuel counts**: with full tanks it lifts about 5,800 kg. Too heavy, the button says how many kilograms to shed: **drag its
   fuel bar's target down**.
 - **Its hold takes one vehicle** up to 2 by 5 cells and 8,600 kg.
@@ -148,7 +148,8 @@ Research **turboprop transport** (after tiltrotor aircraft); build it at the mot
 - **Low extraction (LAPES)**: pick where the load touches down and which way it slides, on a clear
   level strip. It pulls out one empty vehicle of up to 5,000 kg, on a heavy-drop rig from its cargo. **The load lands hard more often than by parachute, and
   sometimes the aircraft strikes the ground.** Setting: D'thorga Framework, Airdrops.
-- **Defensive aids**, an upgrade: an infrared jammer, and 60 chaff and flare cartridges haulers load.
+- **Defensive aids**, an upgrade: an infrared jammer, and 60 chaff and flare cartridges haulers load. **Heat suppressors** after them (60 kg)
+  make each flare count half as much again.
 - **Cable controls** (80 kg): with the hydraulics lost it keeps 70% of its flight control, not half.
 - **Enemy C-27Js bring paratroopers**, and your guns can shoot them down. With VehicleRaid Framework
   gunships raid too, some armoured in the biggest raids.

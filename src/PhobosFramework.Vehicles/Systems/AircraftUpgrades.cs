@@ -25,6 +25,8 @@ public static class AircraftUpgradeDefOf
     public static VehicleStatDef Phobos_FireTankLitres = null!;
     /// <summary>What fitted radar reflectors add to her radar cross-section, square metres (Framework 0.931.0; <see cref="AircraftSignature"/>); 0 with none.</summary>
     public static VehicleStatDef Phobos_ReflectorSquareMetres = null!;
+    /// <summary>The share of her engines' heat that shields over the exhausts hide (Framework 0.1000.0; <see cref="AircraftSignature.HeatHidden"/>); 0 with none.</summary>
+    public static VehicleStatDef Phobos_ExhaustHeatHidden = null!;
     /// <summary>A bomb cradle in the hold (Framework 0.963.0; docs/development/ramp-bombs.md, RB23): above 0 while one is fitted.</summary>
     public static VehicleStatDef Phobos_BombCradle = null!;
 

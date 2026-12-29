@@ -177,11 +177,12 @@ other mods' aircraft, and its harbour. [Back to working vehicles](working-vehicl
 
 ## C-27J Spartan
 
-**One hold kit at a time**: the stretchers, the fire-fighting tank, the bomb cradle or the gun kit. Its armour and its cable controls go with any of them. The heavy crew plates **or** the titanium tubs, the armoured glazing and the spall liner need the crew armour first; the heavy engine guards need the engine guards.
+**One hold kit at a time**: the stretchers, the fire-fighting tank, the bomb cradle or the gun kit. Its armour and its cable controls go with any of them. The heavy crew plates **or** the titanium tubs, the armoured glazing and the spall liner need the crew armour first; the heavy engine guards need the engine guards, and the heat suppressors the defensive aids.
 
 | Picture | Upgrade | What it does |
 | --- | --- | --- |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/DefensiveAids.png" width="48" alt=""> | **Defensive aids** | Air defences hit far less often and lock on more slowly; the turrets draw power while the engines run |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/HeatSuppressors.png" width="48" alt=""> | **Heat suppressors** | Shields over both exhausts mix cold air into the jet and hide the hot metal, so flares draw off heat-seeking missiles more surely |
 | <img src="../../mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Fittings/LitterKit.png" width="48" alt=""> | **Stretchers** | Downed people are carried lying down, and anyone in the crew who can doctor tends them |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/FireTank.png" width="48" alt=""> | **Fire-fighting tank** | Pumped full from open water on the ground, it empties along a water drop pass, putting out the fires beneath |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/BombCradle.png" width="48" alt=""> | **Bomb cradle and roller floor** | A very large bomb is filled and fuzed in the hold on the ground |

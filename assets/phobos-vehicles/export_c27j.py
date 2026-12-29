@@ -5,6 +5,7 @@ the art tools' working folder (K: on the owner's PC) with a review card, or ship
     python assets/phobos-vehicles/export_c27j.py                                                  stage, with the review card
     python assets/phobos-vehicles/export_c27j.py --out mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J   ship (after review)
     python assets/phobos-vehicles/export_c27j.py --looks --out mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J   her damage looks and overlays alone
+    python assets/phobos-vehicles/export_c27j.py --overlay HeatShields --out mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J   one overlay alone
 
 What it makes, from the design (docs/development/vehicle-c27j.md, "Art") and the owner's picks of 26 Nov 2026 (body try 1, the
 propeller's try 4 with its outline redrawn by script; requests/c27j-paid-record.md):
@@ -19,7 +20,8 @@ propeller's try 4 with its outline redrawn by script; requests/c27j-paid-record.
                                Anything (requests/c27j-parts.json), shown by Framework's damage looks below 60% health; cut to its
                                own marks since 29 Dec 2026 (scripts/art/vehicle_looks.py), never on the whole canvas
   C27J_DamageGlass             cracks over the cockpit's glass, by assets/vehicle-systems/lay_cracked_glass.py, as every vehicle's, cut alike
-  C27J_DefensiveAids, _FireTank   what those upgrades add, cut as the damage looks are
+  C27J_DefensiveAids, _FireTank, _HeatShields   what those upgrades add, cut as the damage looks are
+  Upgrades/HeatSuppressors     that upgrade's icon: its one shield, small
   C27J.layout.json             the hubs, the propellers' drawSize and the footprint's reach, in cells from the body's centre (x right, y
                                forward, facing north): the figures the Def's CompProperties_PhobosPropellers takes; and under
                                damage_looks and overlays each one's drawSize and offsets, which `vehicle_looks.py xml` prints for the Def
@@ -86,6 +88,13 @@ PIPE = G / 'c27j-spray-boom/c27j-spray-boom-2.png'
 PIPE_FLANGE = (1147, 2240)
 PIPE_LENGTH_PX = 208
 DOOR_AT = (2068, 2410)
+# The heat suppressors (Vehicles 0.198.0; GP1 of docs/development/aircraft-protection.md): the owner's pick, try 1 of the AC-130U's one shield, bought once
+# for both aircraft (requests/ac130u-paid-record.md), drawn alone on white with its mouth down. Laid on each nacelle's middle, over the exhaust and
+# its ring, the mouth a little beyond the pipe's end (measured on the pick: y 2145). Agent placement: 1.12 m wide, 0.42 m beyond.
+SHIELD = G / 'ac130u-heat-shield/ac130u-heat-shield-1.png'
+EXHAUST_END_Y = 2145
+SHIELD_WIDTH_M, SHIELD_BEYOND_M = 1.12, 0.42
+ICON_PX, ICON_FILLS = 128, 0.9
 # The spinners in the pick's pixels, measured 26 Nov 2026: each a cone from its tip (y 819) to its base line (y 968), 142 px across at
 # the base, centred on x 1635 and 2974.5 (the nacelles' own centres).
 SPINNERS = {'Left': (1635.0, 819, 968), 'Right': (2974.5, 819, 968)}
@@ -156,6 +165,27 @@ def pipe_overlay(mapping):
     return canvas
 
 
+def shields_overlay(mapping):
+    """The two heat shields on the body's canvas, one over each engine's exhaust: cut from their white ground, shrunk premultiplied."""
+    part, _ = art.cut_part(SHIELD)
+    metre = CELLS_A_METRE * PIXELS_PER_CELL
+    small = art.premultiplied(part, SHIELD_WIDTH_M * metre / part.width)
+    mouth = EXHAUST_END_Y * mapping.total + mapping.offset[1] + SHIELD_BEYOND_M * metre
+    canvas = Image.new('RGBA', tuple(mapping.canvas), (0, 0, 0, 0))
+    for x, _, _ in SPINNERS.values():
+        canvas.alpha_composite(small, (round(x * mapping.total + mapping.offset[0] - small.width / 2), round(mouth - small.height)))
+    return canvas
+
+
+def shield_icon():
+    """The heat suppressors' icon: the same shield, small, until the painted one is picked."""
+    part, _ = art.cut_part(SHIELD)
+    small = art.premultiplied(part, ICON_PX * ICON_FILLS / part.height)
+    icon = Image.new('RGBA', (ICON_PX, ICON_PX), (0, 0, 0, 0))
+    icon.alpha_composite(small, (round((ICON_PX - small.width) / 2), round((ICON_PX - small.height) / 2)))
+    return icon
+
+
 def damage_looks(mapping, out):
     """Each part's marks and the cockpit's cracked glass, cut to their own marks: the files, and where each goes."""
     parts, size = art_paths.find('parts', sha(PICK)), Image.open(PICK).size
@@ -168,12 +198,18 @@ def damage_looks(mapping, out):
     return files + cut, looks
 
 
-def overlays(mapping, out):
-    """What the defensive aids and the fire-fighting tank add, each cut to what it shows: the files, and where each goes."""
+OVERLAYS = {'DefensiveAids': pod_overlay, 'FireTank': pipe_overlay, 'HeatShields': shields_overlay}
+
+
+def overlays(mapping, out, names=tuple(OVERLAYS)):
+    """What the defensive aids, the fire-fighting tank and the heat suppressors add, each cut to what it shows: the files, and where each goes."""
     files, places = [], {}
-    for name, picture in (('DefensiveAids', pod_overlay(mapping)), ('FireTank', pipe_overlay(mapping))):
-        cut, places[f'{NAME}_{name}'] = vehicle_looks.write_look(picture, out, f'{NAME}_{name}', PIXELS_PER_CELL)
+    for name in names:
+        cut, places[f'{NAME}_{name}'] = vehicle_looks.write_look(OVERLAYS[name](mapping), out, f'{NAME}_{name}', PIXELS_PER_CELL)
         files += cut
+    if 'HeatShields' in names:
+        (out / 'Upgrades').mkdir(exist_ok=True)
+        shield_icon().save(out / 'Upgrades' / 'HeatSuppressors.png', optimize=True)
     return files, places
 
 
@@ -231,6 +267,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--out', type=Path, help='where to write the textures (default: the art working folder, staged)')
     parser.add_argument('--looks', action='store_true', help='with --out: the damage looks, cracked glass and overlays alone, on the body already there')
+    parser.add_argument('--overlay', choices=list(OVERLAYS), help='with --out: this one overlay alone, on the body already there; the others stay as they are')
     args = parser.parse_args(argv)
     ev.PIXELS_PER_CELL = PIXELS_PER_CELL       # export_body reads it at call time
     work = art_paths.work('c27j-export')
@@ -238,10 +275,16 @@ def main(argv=None):
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
     card_path = art_paths.work('cards', 'c27j-export') / '02-c27j-damage.png'
-    if args.looks:
+    if args.looks or args.overlay:
         record_path = art_paths.record_path(out / f'{NAME}.c27j-export.json')
         prescale = json.loads(record_path.read_text(encoding='utf-8'))['prescale']
         mapping = art.Mapping(prescale, json.loads((out / f'{NAME}.transform.json').read_text(encoding='utf-8')), PIXELS_PER_CELL)
+        if args.overlay:
+            layout = json.loads((out / f'{NAME}.layout.json').read_text(encoding='utf-8'))
+            files, places = overlays(mapping, out, (args.overlay,))
+            vehicle_looks.replace_looks(out / f'{NAME}.layout.json', record_path, files, layout['damage_looks'], layout['overlays'] | places)
+            print(f'{len(files)} overlay pictures in {out}; every other picture is as it was')
+            return 0
         overlay_files, places = overlays(mapping, out)
         files, looks = damage_looks(mapping, out)
         vehicle_looks.replace_looks(out / f'{NAME}.layout.json', record_path, overlay_files + files, looks, places)

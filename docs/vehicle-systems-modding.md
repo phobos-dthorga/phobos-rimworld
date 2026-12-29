@@ -2072,8 +2072,9 @@ Beside the stations: `doorTicks` and `doorStaysTicks` (90 each), `doorsSquareMet
 the part's health) and `guidePage`.
 
 **How it is seen** (Framework 0.931.0): `AircraftSignature.Of(vehicle)` gives its radar cross-section now, part by part: clean, hung outside, bay doors open and
-reflectors, which an upgrade adds by raising the stat `Phobos_ReflectorSquareMetres`. `AircraftSignature.Heat(vehicle)` gives how hot it is from behind, 1 at full
-power without an afterburner. Ask these for an aircraft there is, never its loadout.
+reflectors, which an upgrade adds by raising the stat `Phobos_ReflectorSquareMetres`. `AircraftSignature.Heat(vehicle)` gives how hot it looks from behind, 1 at full
+power without an afterburner. **To hide part of that heat**, raise the stat `Phobos_ExhaustHeatHidden` (0 to 0.9) by an upgrade, or set it in the vehicle's own Def (Framework 0.1000.0):
+each flare then counts for 1 ÷ (1 − share) against a missile that homes on heat. Ask these for an aircraft there is, never its loadout.
 
 A store's own Def has this extension, and `PhobosStoreExtension` too when a run lets it go:
 

@@ -129,7 +129,7 @@ explained in a comment beside it there. The main ones:
 | Spall liner | **Built** (0.190.0), with Combat Extended: the Osprey's liner over the cockpit and aft hold; 150 kg; needs the crew armour | The A-10's nylon spall shield **[S]** |
 | Cable controls | **Built** (0.191.0): 70% of her flight control with the hydraulics lost, not half; 80 kg **[A]** | None found for her: authored, after the A-10's manual reversion **[P]** |
 
-The four hold fits are either/or (they fill the same hold); defensive aids and the cable controls stand alone, and her armour goes with any of them ([the whole of it](aircraft-protection.md#what-gp-s1-built)). The tree's Mermaid diagram comes from
+The four hold fits are either/or (they fill the same hold); defensive aids and the cable controls stand alone, the heat suppressors need the defensive aids ([why](aircraft-protection.md#what-gp-s6-built)), and her armour goes with any of them ([the whole of it](aircraft-protection.md#what-gp-s1-built)). The tree's Mermaid diagram comes from
 `scripts/check-upgrade-trees.py --write` once built.
 
 <!-- upgrade-tree: Phobos_C27J_UpgradeTree -->
@@ -146,6 +146,7 @@ flowchart TB
     TitaniumTubs["Titanium tubs"]
   end
   DefensiveAids["Defensive aids"]
+  HeatSuppressors["Heat suppressors"]
   CrewArmour["Crew armour"]
   HoldMatting["Hold matting"]
   EngineGuards["Engine and gearbox guards"]
@@ -153,6 +154,7 @@ flowchart TB
   ArmouredGlazing["Armoured glazing"]
   ManualReversion["Cable controls"]
   PhobosSpallLiner["Spall liner (tie-in: CombatExtended)"]
+  DefensiveAids --> HeatSuppressors
   CrewArmour --> HeavyCrewPlates
   CrewArmour --> TitaniumTubs
   EngineGuards --> HeavyEngineGuards

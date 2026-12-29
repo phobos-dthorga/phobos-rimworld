@@ -196,11 +196,37 @@
         "mods/PhobosVehicles/Textures/",
         "record: docs/development/aircraft-protection.md"
       ],
-      "go": "waits",
-      "waits": [
-        "its overlay on her nacelles, laid on by script: the heat shield bought once for the AC-130U is picked (ac130u-heat-shield try 1, the owner, 29 Dec 2026; piece gs-s1.2)"
-      ],
-      "rows": ["GP1"]
+      "go": {
+        "date": "2026-12-30",
+        "words": "I want you to go through, gp-s5, towards, gp-s6, sequentially, if need be"
+      },
+      "rows": ["GP1"],
+      "pieces": [
+        {
+          "id": "gp-s6.1",
+          "name": "The heat hidden, what it does for flares, and the shields on her exhausts",
+          "rows": ["GP1"],
+          "tests": ["3606", "3607"],
+          "built": [
+            {
+              "mod": "PhobosFramework",
+              "version": "0.1000.0"
+            },
+            {
+              "mod": "PhobosVehicles",
+              "version": "0.198.0"
+            }
+          ]
+        },
+        {
+          "id": "gp-s6.2",
+          "name": "A painted icon for the upgrade",
+          "rows": ["GP1"],
+          "waits": [
+            "the owner's pick of the icon made in the night of 29 to 30 Dec 2026 (ac130u-icon-heat-shields, K: art/night-49)"
+          ]
+        }
+      ]
     },
     {
       "id": "gp-s7",
@@ -279,7 +305,6 @@
           "name": "The Osprey's heat suppressors",
           "rows": ["GP24"],
           "waits": [
-            "slice gp-s6, which makes the heat figure they lower",
             "card gp-osprey-from-new: built in, as on every real one, or an upgrade"
           ]
         }

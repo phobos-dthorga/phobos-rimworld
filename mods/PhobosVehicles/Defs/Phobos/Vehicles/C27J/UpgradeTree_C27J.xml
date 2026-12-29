@@ -65,6 +65,66 @@
       </graphicOverlays>
     </li>
     <li>
+      <!-- Heat suppressors (docs/development/aircraft-protection.md, GP1, slice gp-s6): a shield over each exhaust, as the C-130J's kit [P] and the
+           AC-130's. Phobos_ExhaustHeatHidden, which the flares' sum reads (D'thorga Framework 0.1000.0): a third [A], so each flare counts for half as much
+           again. 60 kg for both [A]. It needs the defensive aids, since hidden heat does nothing yet without flares; once a missile's own aim reads the
+           heat (RD12 of radar-and-air-defence.md), the link goes. -->
+      <key>HeatSuppressors</key>
+      <label>Heat suppressors</label>
+      <displayLabel>true</displayLabel>
+      <description>Shields over both exhausts mix cold air into the jet and hide the hot metal, so flares draw off heat-seeking missiles more surely. They help the flares of the defensive aids, and do nothing against missiles guided by radar. They weigh 60 kg, carried as cargo would be.</description>
+      <upgradeExplanation>Heat seen from behind: a third less.\nEach flare against a heat-seeking missile: counts for half as much again.\nCargo room: 60 kg less.\nKit weight: 60 kg more, carried as cargo.</upgradeExplanation>
+      <icon>Phobos/Vehicles/C27J/Upgrades/HeatSuppressors</icon>
+      <work>2000</work>
+      <gridCoordinate>(7, 7)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_OspreyInfraredJammer</li>
+      </researchPrerequisites>
+      <prerequisiteNodes>
+        <li>DefensiveAids</li>
+      </prerequisiteNodes>
+      <upgrades>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>Phobos_ExhaustHeatHidden</def>
+              <value>0.33</value>
+            </li>
+            <li>
+              <def>CargoCapacity</def>
+              <value>-60</value>
+            </li>
+            <li>
+              <def>Phobos_KitKilograms</def>
+              <value>60</value>
+            </li>
+          </vehicleStats>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosSystemsUpgrade" />
+      </upgrades>
+      <ingredients>
+        <Steel>100</Steel>
+        <ComponentIndustrial>2</ComponentIndustrial>
+      </ingredients>
+      <!-- One shield over each engine's exhaust (assets/phobos-vehicles/export_c27j.py; agent placement); drawSize and offsets as the pods' above. -->
+      <graphicOverlays>
+        <li>
+          <graphicData>
+            <texPath>Phobos/Vehicles/C27J/C27J_HeatShields</texPath>
+            <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+            <drawSize>(12.2667, 2.6667)</drawSize>
+            <shaderType>Cutout</shaderType>
+            <drawOffsetNorth>(0, 0, -1.6)</drawOffsetNorth>
+            <drawOffsetEast>(-1.6, 0, 0)</drawOffsetEast>
+            <drawOffsetSouth>(0, 0, 1.6)</drawOffsetSouth>
+            <drawOffsetWest>(1.6, 0, 0)</drawOffsetWest>
+            <layer>1</layer>
+          </graphicData>
+        </li>
+      </graphicOverlays>
+    </li>
+    <li>
       <!-- 36 stretchers in the hold [P1], carried as the litter kit's are (D'thorga Framework 0.329.0's Phobos_Litters): downed people lie
            on them and anyone in the crew who can doctor tends them. Stanchions and stretchers, 360 kg [A]. Its icon is the litter kit's:
            the same stretchers. -->

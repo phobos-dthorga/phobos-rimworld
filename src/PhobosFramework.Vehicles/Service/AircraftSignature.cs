@@ -36,9 +36,16 @@ public static class AircraftSignature
 
     // ---- Heat ----
 
-    /// <summary>How hot she is from behind now, against full power without an afterburner (<see cref="SignatureRule.Heat"/>): 0 with the engines stopped, 1 for
-    /// one whose engines we do not model.</summary>
-    public static double Heat(VehiclePawn? vehicle) => AirCombat.Systems(vehicle)?.Powertrain?.HeatBehind() ?? 1;
+    /// <summary>How hot her engines are from behind now, against full power without an afterburner (<see cref="SignatureRule.Heat"/>): 0 with the engines
+    /// stopped, 1 for one whose engines we do not model. Before any shield: for the flares' sum, which counts the shields itself.</summary>
+    public static double EngineHeat(VehiclePawn? vehicle) => AirCombat.Systems(vehicle)?.Powertrain?.HeatBehind() ?? 1;
+
+    /// <summary>The share of that heat which shields over her exhausts hide (Framework 0.1000.0; GP1 of docs/development/aircraft-protection.md): 0 with none.</summary>
+    public static double HeatHidden(VehiclePawn? vehicle) =>
+        vehicle == null ? 0 : Math.Clamp(vehicle.GetStatValue(AircraftUpgradeDefOf.Phobos_ExhaustHeatHidden), 0, SignatureRule.MostHidden);
+
+    /// <summary>How hot she looks from behind: her engines' heat, less what shields hide. What sees by heat asks this.</summary>
+    public static double Heat(VehiclePawn? vehicle) => SignatureRule.Shown(EngineHeat(vehicle), HeatHidden(vehicle));
 
     // ---- How far off she is seen ----
 
@@ -89,7 +96,7 @@ public static class AircraftSignature
                 metres.ToString("N0").Named("METRES")).Resolve());
         }
         double heat = Heat(vehicle);
-        if (SignatureRule.FlareWorth(heat) < 1) text.AppendLine().Append("PhobosSignature_Hot".Translate(heat.ToString("0.#").Named("TIMES")).Resolve());
+        if (SignatureRule.FlareWorth(EngineHeat(vehicle), HeatHidden(vehicle)) < 1) text.AppendLine().Append("PhobosSignature_Hot".Translate(heat.ToString("0.#").Named("TIMES")).Resolve());
         Note(vehicle, size, kilometres);
         return text.ToString();
     }

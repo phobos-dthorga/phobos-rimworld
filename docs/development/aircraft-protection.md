@@ -1,6 +1,6 @@
 # Protection for our aircraft: a Spartan gunship that survives (29 Dec 2026)
 
-**Status (30 Dec 2026):** designed, rows GP1 to GP26. **Built last: the Spartan's menu on the Osprey, GP24, but its heat suppressors (slice `gp-s8`; Framework 0.999.0, Vehicles 0.197.0); [what was built](#what-gp-s8-built).** **Built before it: height is armour, GP3 to GP5 (slice `gp-s5`; Framework 0.998.0); [what was built](#what-gp-s5-built); and her titanium tubs and heavy engine guards, GP19 (slice `gp-s7`; Vehicles 0.196.0); [what was built](#what-gp-s7-built).**
+**Status (30 Dec 2026):** designed, rows GP1 to GP26. **Built last: heat suppressors on the Spartan's exhausts, GP1 (slice `gp-s6`, but its painted icon; Framework 0.1000.0, Vehicles 0.198.0); [what was built](#what-gp-s6-built).** **Built before them: the Spartan's menu on the Osprey, GP24, but its heat suppressors (slice `gp-s8`; Framework 0.999.0, Vehicles 0.197.0); [what was built](#what-gp-s8-built).** **Built before it: height is armour, GP3 to GP5 (slice `gp-s5`; Framework 0.998.0); [what was built](#what-gp-s5-built); and the Spartan's titanium tubs and heavy engine guards, GP19 (slice `gp-s7`; Vehicles 0.196.0); [what was built](#what-gp-s7-built).**
 **Built before them: fuel tanks that survive, for any vehicle, GP12 to GP15 (slice `gp-s2`; Framework 0.977.0, Vehicles 0.192.0); [what was built](#what-gp-s2-built).** **Built: her armour, GP6 to GP11 with GP20, GP21's first two goods and GP23's raiders (slice `gp-s1`; Framework 0.975.0, Vehicles 0.190.0), with
 borrowed icons on the five kits until their own are picked (the owner's go, 29 Dec 2026: piece `gp-s1.2`; the two goods have theirs since Vehicles 0.192.5, piece `gp-s1.3`); [what was built](#what-gp-s1-built). Built too: her fire bottles and cable controls, GP16 and GP17 (slices `gp-s3` and `gp-s4.1`; Framework 0.976.0, Vehicles 0.191.0);
 [what was built](#what-gp-s3-and-gp-s4-built).** Not built: everything else. Its slices are in
@@ -120,13 +120,13 @@ tanks (since `gp-s2`).
 
 ## Not aimed at
 
-- **GP1. Heat suppressors on her exhausts** [A]. Shields over the two exhausts that hide the hot metal from below and behind.
+- **GP1. Heat suppressors on her exhausts** [A; **built**, `gp-s6`: [what was built](#what-gp-s6-built)]. Shields over the two exhausts that hide the hot metal from below and behind.
   - **Real basis**: the C-130J kit and the AC-130's "tubs", above [P].
   - **Here**: it lowers her heat figure, the one her flares are measured against ([signature and sensors](vehicle-f35b-signature-sensors.md), JS6, built as `AircraftSignature.Heat`).
-    A cooler aircraft makes each flare worth more. Nothing that sees by heat is built yet except the lure rule, so that is all it does until shoulder missiles exist (RD12, designed).
+    A cooler aircraft makes each flare worth more. No missile's own aim reads her heat until shoulder missiles exist (RD12, designed), so they help her flares and nothing else.
   - **Weight**: 60 kg for her two engines [A, from the real kit's 38 kg and its fixed fittings].
-  - **Needs**: Defs, and **an overlay on her nacelles, so it waits for its picture** (the shared rule: what an upgrade adds outside is drawn). The picture is shared with the
-    AC-130U's (`assets/phobos-vehicles/requests/ac130u-paid-record.md`): one heat shield, laid on by script. **It is picked** (try 1, the owner, 29 Dec 2026). Slice `gp-s6`.
+  - **Its overlay** is shared with the AC-130U's (`assets/phobos-vehicles/requests/ac130u-paid-record.md`): one heat shield, the owner's pick (try 1, 29 Dec 2026), laid over both
+    exhausts by script.
   - **Risk**: none.
 - **GP2. The jamming pod is already hers** [code]. See [what she can fit today](#what-she-can-fit-today). The only work is words: her guide chapter should say so. No slice.
 
@@ -334,7 +334,7 @@ All [A] except the gun kit's 1,000 kg and the liner's 150 kg [code]. She lifts 1
 - **Fire bottles are fittings too** [A; built in `gp-s3`]: the two that exist already, which another author's armoured vehicle takes as well. The card asked of tank protection only, so this
   is the agent's choice. The cable controls are a node of her own tree. **The standby pump is a fitting for any aircraft** [O] (GP18).
 - **Her tree's shape, when built** (the four links): crew armour stands alone; heavy plates and the tubs are **either/or**, and each **needs** crew armour; the liner **needs** crew
-  armour; matting, engine guards and heat suppressors stand alone. The rows `rb-s4` (ramp racks) and `f35-s17` (the wide data link) also add to her tree and have the owner's go: this
+  armour; matting and engine guards stand alone, and the heat suppressors **need** the defensive aids ([why](#what-gp-s6-built)). The rows `rb-s4` (ramp racks) and `f35-s17` (the wide data link) also add to her tree and have the owner's go: this
   design takes the grid places they leave.
 
 ## Other factions' aircraft
@@ -479,7 +479,7 @@ D'thorga Vehicles 0.197.0 and D'thorga Framework 0.999.0, 30 Dec 2026. That the 
 | Hold matting | Left out: her armour kit already makes both cabins rifle-proof, and the mats stop less |
 | Cable controls | Left out: the real one flies by wire, through three separate systems [P], so there are no cables to give her. Her answer to lost hydraulics is the standby pump, `gp-s11` |
 | Titanium tubs, heavy engine guards | Not built: the owner chose that tier for the Spartan. Card `gp-osprey-tubs` asks |
-| Heat suppressors | Waits for `gp-s6`, which makes the figure they work on: piece `gp-s8.2` |
+| Heat suppressors | Piece `gp-s8.2`: the figure they work on is [built](#what-gp-s6-built), and the card `gp-osprey-from-new` asks how she gets them |
 
 - **Her plates keep the Spartan's proportion to the layer under them** [A]: 200 kg over a 360 kg kit, as 250 over 450.
 - **The shaft that joins her rotors stays bare**, and so do her tanks: the upgrade's words say so. The guards sit in the nacelles, and the shaft runs through the wing.
@@ -514,6 +514,23 @@ the agent's [A]. Test rows 3600 to 3605. **Not seen**: none of it was watched in
 - **A burst on the ground still hurts her** [code], as before: the reach is a weapon's, not a blast's. The very large bombs already count real height. The card `gp-height-bursts` asks.
 - **Her guns were checked against her circles** [code]: her 30 mm, and the Osprey's 7.62 mm and .50 guns, reach the middle of all three.
 
+## What gp-s6 built
+
+D'thorga Vehicles 0.198.0 and D'thorga Framework 0.1000.0, 30 Dec 2026, on the owner's go of that day. Every figure is the agent's [A], for the owner to revise. Test rows 3606 and 3607.
+
+- **Lowering her heat alone would have done nothing** [code]: a flare already outshines any engine up to twice as hot as at full power, and hers never pass that. So the share of heat that is
+  hidden counts in the flare's own worth: 1 ÷ (1 − share). That such a kit helps flares is its maker's claim [P]; by how much is not published.
+- **A third hidden** makes each flare count for half as much again. Her salvo throws six. Fired on the warning, about seven heat-seeking missiles in a hundred get past it, and **about one with
+  the shields**. Fired late, by eye, a salvo still draws off about half: the crew's delay is what costs her there.
+- **A stat, for any aircraft**: `Phobos_ExhaustHeatHidden`, raised by an upgrade or set in a vehicle's own Def. The AC-130U's factory shields (`gs-s5`) and the Osprey's (`gp-s8.2`) use it too.
+- **What sees by heat sees less of her too**: the F-35B's heat warning finds her from about four fifths of the distance.
+- **It needs the defensive aids**, where this record first had it stand alone. By the owner's rule for trees, two upgrades are linked when one does nothing without the other, and hidden heat does
+  nothing yet without flares. **When shoulder missiles are built (RD12), their aim reads `AircraftSignature.Heat` and the link goes.**
+- **The kit**: 60 kg, 100 steel, 2 components, 2,000 work, no research of its own. In her tree at (7, 7).
+- **Its picture**: the shield is laid over each exhaust by `assets/phobos-vehicles/export_c27j.py --overlay HeatShields`. **Its icon is the same shield, small**, until the painted one is picked:
+  that one is made in the night of 29 to 30 Dec 2026 with the AC-130U's (piece `gp-s6.2`).
+- **Raiders' Spartans come without them** [code]. One of theirs would gain by the same sum.
+
 ## Thought through ahead
 
 - **A power cut mid-fit or mid-flight**: a kit's state is its upgrade node's, which Vehicle Framework already saves; a fitting's is ours and saved the same way. Nothing new is kept.
@@ -521,11 +538,11 @@ the agent's [A]. Test rows 3600 to 3605. **Not seen**: none of it was watched in
 - **Another game**: the reach sum and the tank's burst are RimWorld engine code. A next game would need its own hook where a shot is launched, and a fuel level to read.
 - **The game or Combat Extended changing**: the reach check sits on methods of the game and of Vehicle Framework that `scripts/check-targets.py` checks, and in the one collision postfix of ours that already held the dodge.
 - **Speed slipping back**: nothing ticks, and each check first asks whether an aircraft of ours is in the air at all. A recording of it waits (piece `gp-s5.2`).
-- **Pictures**: only GP1 shows outside, and waits for its overlay. Every other row is inside gear, with an icon alone.
+- **Pictures**: only GP1 shows outside, by its overlay. Every other row is inside gear, with an icon alone.
 
 ## Slices
 
-`gp-s1` to `gp-s4` had the owner's go on 29 Dec 2026 and are built, but for the pieces named; `gp-s7` and `gp-s8` had it on 30 Dec 2026 and are built, but for the pieces named. For the rest, the cards' answers say how each is built, not that it may be; a slice's go is in `config/designs/gp.json`.
+`gp-s1` to `gp-s4` had the owner's go on 29 Dec 2026 and are built, but for the pieces named; `gp-s5` to `gp-s8` had it on 30 Dec 2026 and are built, but for the pieces named. For the rest, the cards' answers say how each is built, not that it may be; a slice's go is in `config/designs/gp.json`.
 
 | Slice | What | After |
 | --- | --- | --- |
@@ -534,9 +551,9 @@ the agent's [A]. Test rows 3600 to 3605. **Not seen**: none of it was watched in
 | `gp-s3` | **Built.** Fire bottles for an aircraft's engines and crew spaces (GP16) | - |
 | `gp-s4` | **Built.** Controls that work without hydraulics (GP17). Its second piece, the standby pump, is slice `gp-s11` now | - |
 | `gp-s5` | **Built** (Framework 0.998.0): height is armour, with Combat Extended only [O]: the reach sum, its table, night read (GP3 to GP5) | `pf-s3`, `am-s4` |
-| `gp-s6` | Heat suppressors (GP1) | Its picture |
+| `gp-s6` | **Built, but its painted icon** (`gp-s6.2`): heat suppressors (GP1) | Its picture |
 | `gp-s7` | **Built, but its painted pictures** (`gp-s7.2`). Titanium tubs and heavy engine guards (GP19) | `gp-s1` |
-| `gp-s8` | **Built, but her heat suppressors** (`gp-s8.2`, after `gp-s6`). The same menu on the Osprey, in a slice of her own [O] (GP24) | `gp-s1` to `gp-s4` |
+| `gp-s8` | **Built, but her heat suppressors** (`gp-s8.2`, waiting for the card `gp-osprey-from-new`). The same menu on the Osprey, in a slice of her own [O] (GP24) | `gp-s1` to `gp-s4` |
 | `gp-s9` (sketch) | Logbook entries for a plate that saved someone (GP22) | `gp-s1` |
 | `gp-s10` (sketch) | Fire in the air [O] (GP26) | `gp-s2`, `gp-s3` |
 | `gp-s11` (sketch) | A standby hydraulic pump, a fitting for any aircraft with boosted controls [O] (GP18) | `gp-s4` |

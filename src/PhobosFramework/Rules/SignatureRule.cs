@@ -73,6 +73,19 @@ public static class SignatureRule
     /// <param name="fuelShare">The fuel burnt now against what full power without the afterburner burns.</param>
     public static double Heat(double fuelShare, bool afterburner) => Math.Max(0, fuelShare) * (afterburner ? BurnerGlow : 1);
 
-    /// <summary>What a flare is worth against a missile that homes on heat: all of it until the engine is hotter than it can outshine.</summary>
-    public static double FlareWorth(double heat) => heat <= FlareOutshines ? 1 : FlareOutshines / heat;
+    /// <summary>The most of an engine's heat that shields may hide: some of it always shows.</summary>
+    public const double MostHidden = 0.9;
+
+    /// <summary>What is left to see of an engine's heat once shields hide this share of it.</summary>
+    public static double Shown(double heat, double hidden) => heat * (1 - Math.Clamp(hidden, 0, MostHidden));
+
+    /// <summary>
+    /// What a flare is worth against a missile that homes on heat: all of it until the engine is hotter than it can outshine, and more where shields hide
+    /// part of the engine's heat (Framework 0.1000.0; GP1 of docs/development/aircraft-protection.md): a flare beside two thirds of the heat counts for
+    /// half as much again [authored: that such shields help flares is their maker's own claim, by how much is not published].
+    /// </summary>
+    /// <param name="heat">The engine's own heat, before any shield.</param>
+    /// <param name="hidden">The share of it that shields hide, 0 to 1.</param>
+    public static double FlareWorth(double heat, double hidden = 0) =>
+        (heat <= FlareOutshines ? 1 : FlareOutshines / heat) / (1 - Math.Clamp(hidden, 0, MostHidden));
 }

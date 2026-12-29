@@ -71,7 +71,10 @@
     "C27J_DamageTail_south.png": "6600afa2e36bd6ba60743b219d8a6bc87a4508d1bbee73f369810701007fe934",
     "C27J_DamageGlass_north.png": "25c11c3f45eaaff2eaaa2ab34049288c229ddc6468c2a0816f505be34e6fa970",
     "C27J_DamageGlass_east.png": "5cbfb33347886c52a5de6a257284feca9665693df0b112ccb0a4ddb92173552a",
-    "C27J_DamageGlass_south.png": "bf974bd9bae70ea252655b8cb7e89f868842a0359a39a89a2c2da026e3ef1665"
+    "C27J_DamageGlass_south.png": "bf974bd9bae70ea252655b8cb7e89f868842a0359a39a89a2c2da026e3ef1665",
+    "C27J_HeatShields_north.png": "6fed3e1d76ff58078893f68bb2d0436086467c52de9bf93875ba3f3f3f88843c",
+    "C27J_HeatShields_east.png": "e083bd9dd8e18a61ab2893a89eb55b09ff3114b68ec4eaf558ba6d7bff183cec",
+    "C27J_HeatShields_south.png": "f4dd2be389852da07b028890a00a87da6d4ccc931212ecfddb59ac1f9621d033"
   },
   "looks_cut_by": "scripts/art/vehicle_looks.py: each look and overlay cut to what it shows, not a pixel of it changed (29 Dec 2026)",
   "canvas_widened_by": "assets/phobos-vehicles/export_c27j.py: clear space added round the six body pictures, 4,080 x 3,240 to 4,096 x 3,328 px, not a pixel of her changed (29 Dec 2026)"

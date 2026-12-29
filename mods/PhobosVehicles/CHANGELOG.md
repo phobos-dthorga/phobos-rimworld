@@ -4,6 +4,19 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.198.0] - 2026-12-30 - Draft
+
+Heat suppressors for the C-27J Spartan: slice gp-s6.1 (GP1 of docs/development/aircraft-protection.md, "What gp-s6 built"), on the owner's go of 30 Dec 2026, in one commit with D'thorga Framework 0.1000.0, which it
+needs. The shield on her engines is the owner's pick of 29 Dec 2026, laid on by script; every figure is the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Heat suppressors for the C-27J Spartan.** An upgrade that puts a shield over each engine's exhaust and hides a third of its heat. Each flare then counts for half as much again: of a hundred heat-seeking missiles met by a salvo in good time, about one gets past instead of seven. They weigh 60 kg, need the defensive aids, and do nothing against missiles guided by radar.
+
+### Save compatibility
+
+- Safe to add mid-game.
+
 ## [0.197.0] - 2026-12-30 - Draft
 
 The C-27J Spartan's protection on the V-22 Osprey, where it lacked it: slice gp-s8.1 (GP24 of docs/development/aircraft-protection.md, "What gp-s8 built"), on the owner's go of 30 Dec 2026 and their choice of 29 Dec 2026

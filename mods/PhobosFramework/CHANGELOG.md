@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1000.0] - 2026-12-30 - Draft
+
+What hides an engine's heat (docs/development/aircraft-protection.md, "What gp-s6 built"): slice gp-s6.1, on the owner's go of 30 Dec 2026, in one commit with D'thorga Vehicles 0.198.0, whose Spartan is the first to
+carry it. How much more a flare counts is the agent's figure, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Shields over an aircraft's exhausts make its flares work better** against missiles that home on heat. The C-27J Spartan of D'thorga Vehicles has them as an upgrade. An aircraft whose heat is hidden is also seen less far off by another's heat warning.
+
+### For modders
+
+- The vehicle stat Phobos_ExhaustHeatHidden, 0 to 0.9, is the share of the engines' heat that shields hide. An upgrade may raise it, or a vehicle's own Def set it. Each flare then counts for 1 / (1 - share).
+- AircraftSignature.Heat is what shows of the heat, HeatHidden the share hidden, and EngineHeat the engines' own.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.999.0] - 2026-12-30 - Draft
 
 One line for the V-22 Osprey's fire bottles, in one commit with D'thorga Vehicles 0.197.0: slice gp-s8.1 (GP24 of docs/development/aircraft-protection.md), on the owner's go of 30 Dec 2026. No setting is added, removed or

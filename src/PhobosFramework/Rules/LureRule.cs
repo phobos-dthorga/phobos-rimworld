@@ -21,13 +21,15 @@ public enum SeekerKind
 /// flare (against heat) or chaff bundle (against radar) in it may lure it on its own, so a longer programme lures more surely; fired late,
 /// by eye, without a warning receiver's cue, it lures less. An unguided rocket may go for a flare instead, less often. Every figure is
 /// [authored] and lives on the air combat rules; Potemkin Villager's own flares lure at 0.8 a salvo of twelve, a yardstick, not a source.
-/// A flare must outshine the engine it covers, so an open afterburner makes each of them worth less (Framework 0.931.0, <see cref="SignatureRule.FlareWorth"/>).
+/// A flare must outshine the engine it covers, so an open afterburner makes each of them worth less (Framework 0.931.0, <see cref="SignatureRule.FlareWorth"/>),
+/// and shields that hide part of the engine's heat make each worth more (Framework 0.1000.0).
 /// </summary>
 public static class LureRule
 {
     /// <summary>The chance one salvo lures a guided weapon of this seeker: 1 − (1 − each)^bundles of the kind that fools it, by the late factor without a cue.</summary>
-    /// <param name="heat">How hot the aircraft is from behind now, against full power without an afterburner.</param>
-    public static double Chance(SeekerKind seeker, int flares, int chaff, bool cued, double perFlare, double perChaff, double lateFactor, double heat = 1)
+    /// <param name="heat">How hot its engines are from behind now, against full power without an afterburner.</param>
+    /// <param name="hidden">The share of that heat which shields hide.</param>
+    public static double Chance(SeekerKind seeker, int flares, int chaff, bool cued, double perFlare, double perChaff, double lateFactor, double heat = 1, double hidden = 0)
     {
         int bundles = seeker switch
         {
@@ -35,7 +37,7 @@ public static class LureRule
             SeekerKind.Radar => chaff,
             _ => 0,
         };
-        double each = seeker == SeekerKind.Heat ? perFlare * SignatureRule.FlareWorth(heat) : perChaff;
+        double each = seeker == SeekerKind.Heat ? perFlare * SignatureRule.FlareWorth(heat, hidden) : perChaff;
         double chance = Each(bundles, each);
         return cued ? chance : chance * Clamp01(lateFactor);
     }

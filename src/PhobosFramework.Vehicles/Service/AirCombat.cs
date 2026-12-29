@@ -313,9 +313,17 @@ public static class AirCombat
     {
         if (!lastSalvo.TryGetValue(vehicle, out SalvoMemory? memory) || Find.TickManager.TicksGame - memory.tick > withinTicks) return 0.0;
         PhobosAirCombatRulesDef rules = Rules;
-        // Framework 0.931.0 (JS6): an open afterburner outshines her flares.
-        double heat = seeker == SeekerKind.Heat ? AircraftSignature.Heat(vehicle) : 1.0;
-        double chance = LureRule.Chance(seeker, memory.flares, memory.chaff, memory.cued, rules.lurePerFlare, rules.lurePerChaff, rules.lureLateFactor, heat);
+        // Framework 0.931.0 (JS6): an open afterburner outshines her flares. Framework 0.1000.0 (GP1): shields over her exhausts help them.
+        bool byHeat = seeker == SeekerKind.Heat;
+        double heat = byHeat ? AircraftSignature.EngineHeat(vehicle) : 1.0, hidden = byHeat ? AircraftSignature.HeatHidden(vehicle) : 0.0;
+        double Chance(double hides) =>
+            LureRule.Chance(seeker, memory.flares, memory.chaff, memory.cued, rules.lurePerFlare, rules.lurePerChaff, rules.lureLateFactor, heat, hides);
+        double chance = Chance(hidden);
+        if (hidden > 0.0 && Seen.Wants("aircraft.heat-hidden", vehicle))
+            Seen.Note("aircraft.heat-hidden", vehicle, values: new List<KeyValuePair<string, double>>
+            {
+                new("hidden", hidden), new("flares", memory.flares), new("chance", chance), new("without", Chance(0.0)),
+            });
         if (heat > SignatureRule.FlareOutshines && Seen.Wants("aircraft.flares-outshone", vehicle))
             Seen.Note("aircraft.flares-outshone", vehicle, values: new List<KeyValuePair<string, double>> { new("heat", heat), new("flares", memory.flares), new("chance", chance) });
         return chance;

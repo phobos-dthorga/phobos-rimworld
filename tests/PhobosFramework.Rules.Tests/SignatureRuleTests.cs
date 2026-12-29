@@ -132,4 +132,28 @@ public class SignatureRuleTests
         // Chaff is against radar: heat has no say in it.
         Assert.Equal(LureRule.Chance(SeekerKind.Radar, 0, 6, true, 0.35, 0.3, 0.5), LureRule.Chance(SeekerKind.Radar, 0, 6, true, 0.35, 0.3, 0.5, 9));
     }
+
+    [Fact]
+    public void ShieldsThatHideAThirdOfTheHeatMakeAFlareWorthHalfAsMuchAgain()
+    {
+        Assert.Equal(1, SignatureRule.FlareWorth(0.7, 0));
+        Assert.Equal(1.5, SignatureRule.FlareWorth(0.7, 1.0 / 3), 9);
+        Assert.Equal(1.5, SignatureRule.FlareWorth(9, 1.0 / 3) / SignatureRule.FlareWorth(9), 9);
+        Assert.Equal(0.6, SignatureRule.Shown(0.9, 1.0 / 3), 9);
+        // Never all of it, whatever a stat says; and never less than none.
+        Assert.Equal(10, SignatureRule.FlareWorth(1, 5), 6);
+        Assert.Equal(1, SignatureRule.FlareWorth(1, -1));
+        Assert.Equal(0.1, SignatureRule.Shown(1, 5), 9);
+    }
+
+    [Fact]
+    public void ALargeTransportsSalvoLetsFewerMissilesThroughWithShields()
+    {
+        // The long programme's six flares, cued: about seven in a hundred get past without shields and one with them.
+        double Past(double hidden) => 1 - LureRule.Chance(SeekerKind.Heat, 6, 2, true, 0.35, 0.3, 0.5, 0.7, hidden);
+        Assert.InRange(Past(0), 0.07, 0.08);
+        Assert.InRange(Past(0.33), 0.01, 0.015);
+        // Chaff and an open rocket know nothing of heat.
+        Assert.Equal(LureRule.Chance(SeekerKind.Radar, 6, 2, true, 0.35, 0.3, 0.5), LureRule.Chance(SeekerKind.Radar, 6, 2, true, 0.35, 0.3, 0.5, 0.7, 0.33));
+    }
 }
