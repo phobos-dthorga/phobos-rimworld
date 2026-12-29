@@ -156,6 +156,27 @@ drivetrains](engines-and-drivetrain.md); how the vehicle code is laid out is in 
 - **Figures**: the Osprey 4,600 m design and 7,620 m ceiling; shared profiles 1,000 / 4,500 m (rotor) and 3,000 / 8,000 m
   (propeller), authored.
 
+### No engine between places
+
+Framework 0.979.0 ([airmanship](../airmanship.md#what-am-s1-built-and-how-it-differs), AM1, AM2 and AM9), for the player's aircraft with "Fuel and oil faults
+stop aircraft engines" on.
+
+- **With every engine out, or the tank down to its last drops, it glides** (`WorldGlide`): to a home with a map, else a town that is not hostile, else the smoothest
+  open land, the nearer of two alike. Barren country and an enemy's ground come last, before a crash. Its reach is its height over that place's ground times its glide figure, and higher ground on the way blocks it (`GlideRule`).
+- **The glide is the flight's arrival action** (`ArrivalAction_PhobosGlide`), so Vehicle Framework saves it and flies it there. It holds
+  where it was last pointed from and how high it was; the height now is worked out from the distance come.
+- **The player may send it elsewhere in reach** ("Choose where to land"). Every other order is greyed with the reason.
+- **It lands as a caravan, or over the map** of a home when it flies on our flight: in over the edge, already coming down
+  (`FlightArrival.EnterGliding`).
+- **Open land costs it by how rough it is** (`RoughGrounds`, `RoughGroundRule`; behind the setting "Rough landings"): hills, marsh and trees each add,
+  a road or rotors halve it. The landing gear always wears; on rough land every part loses up to three tenths, and people are hurt. No chance in it,
+  and the words beside the pointer say it first. A town's ground counts as flat.
+- **Nowhere in reach, it comes down where it is** and crashes through Vehicle Framework. That waits for the world component's tick: a crash
+  inside the flight's own tick leaves the rest of that tick with no aircraft.
+- **Shot down with only its engines gone, it glides**; with its controls or airframe gone, it crashes.
+- **The last drops**: Vehicle Framework crashes an aircraft whose tank is empty, so the glide begins just before that, burns nothing, and tops
+  a leaking tank up to a hundredth of a unit.
+
 ### Lift-off limits, rotor drives and thrust pods
 
 - **Too heavy or too hot to lift off**: for the player's aircraft that Vehicle Framework launches, the lift-off check refuses the
@@ -348,7 +369,8 @@ unloads, or while rotors turn on the ground.
 **Every rare tick** (250 ticks): the vehicle systems update (the avionics quantities with them) and rough landings are watched.
 
 **On the world map**, for the player's aircraft (`WorldObjectComp_PhobosFlightSystems`): every 250 ticks the systems update, then
-the refuel look and the cruising-height look; every tick the refuel hold while set down.
+the glide's look, the refuel look and the cruising-height look; every tick the refuel hold while set down, and in flight whether the tank is on
+its last drops.
 
 **On events**: Vehicle Framework's launch event strains an over-limit lift-off and arms the sling; DMS's events give warnings, the
 automatic salvo and hits; every projectile launched at a vehicle meets the dodge once.
@@ -373,6 +395,7 @@ All under `src/PhobosFramework.Vehicles/` unless named.
 | `Flight/RaiderFlight.cs`, `FlightGroupOrders.cs`, `LandingSurface.cs` | Air assault; group spread; dust and grass fires |
 | `Service/OnMapFlight.cs`, `HoverLimits.cs`, `LandingCheck.cs`, `RoughLandings.cs` | Others' airborne state; lift limits; journey's end |
 | `Service/CruiseHeight.cs`, `CruiseHeightPatches.cs`, `CargoRefuel.cs`, `FlightCargoReachPatches.cs` | Cruise legs; refuel stops; reach |
+| `Flight/WorldGlide.cs`, `WorldGlideControls.cs`, `RoughGrounds.cs`; `Rules/GlideRule.cs`, `RoughGroundRule.cs`; `Systems/EngineStops.cs` | No engine between places; its button and greyed orders; what the land costs; reach, height and pick; why an engine is out |
 | `Service/AirCombat.cs`, `AirborneEvasion.cs`, `AimScatterPatches.cs`, `JamFields.cs`, `EcmPod.cs` | Works, dodge, aim, fields, pod |
 | `Sling/` (`CompPhobosSling.cs`, `HoverPilots.cs`, `SlingJobs.cs`, `SlingWreck.cs`, `WaterDrop.cs`, `SlingPatches.cs`) | The hook |
 | `Systems/CompPhobosDispensers.cs`, `AircraftUpgrades.cs`, `CompPhobosTiltrotor.cs` | The magazine; upgrade hooks; nacelles |
@@ -459,6 +482,8 @@ stops raiders by air and the limits' consequences. People slowed beneath a hover
 - **The flight comp** saves under `PhobosFlight_*`: state, true centre and heading, climb, target, landing cell and facing, the
   departure's nodes and arrival, the roll, the circle, engines cut, the line work (with anyone held on a line, deep) and the
   raider's plan.
+- **A glide between places** saves under `PhobosGlide_*`, in the flight's arrival action. Taking the mod out mid-glide leaves the flight with
+  no arrival action (inferred), so land first.
 - **The sling** saves under `PhobosSling_*`: the held load (deep), hook state, the drop cell and the approaches.
 - **The hub** saves `PhobosVehicleSystems_RefuelFromCargo`, `_LandedRefuelUntil`, `_ArrivingFromWorld` and `_ArrivalFuelSet`.
 - **The magazine** saves `PhobosDispensers_Magazine` (real cartridges, deep) and `_Settled`; the fittings save

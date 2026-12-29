@@ -10,7 +10,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.978.0, built 29 December 2026 for House D'thorga.
+Version 0.979.0, built 29 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -236,7 +236,7 @@ losing the way and flights over the world map need **Vehicle Framework, D'thorga
 | Aircraft and sling loads | Cruising height between places | Each stretch of a flight between places is flown at a height of its own: over the highest ground on the way, lower where the engines cannot climb at the aircraft's weight or someone aboard has no oxygen. A jet flown low is slower and thirstier; a stretch over ground too high to climb is refused before launch. Your own aircraft with cruising figures only. Off: every flight is flown as its author made it | On |
 | Aircraft and sling loads | Damaged turbine engines give less power | A damaged turbine gives from half its power, badly damaged, to all of it, sound, so a shot-up aircraft flies, climbs and hovers weaker before an engine stops | On |
 | Aircraft and sling loads | Lopsided thrust unsettles twin jets | A twin-engined jet with one engine out or weaker dodges less fire and burns a little more fuel. Helicopters and the Osprey are not affected | On |
-| Aircraft and sling loads | Fuel and oil faults stop aircraft engines | Each aircraft engine has its own fuel pump, oil pump and sump: a ruined pump, fuel frozen after hours high in deep cold, or an engine run without oil pressure stops it. With every engine stopped on the world map an aircraft glides down to land, or crashes where it cannot. Off: shown, but nothing stops | On |
+| Aircraft and sling loads | Fuel and oil faults stop aircraft engines | Each aircraft engine has its own fuel pump, oil pump and sump: a ruined pump, fuel frozen after hours high in deep cold, or an engine run without oil pressure stops it. With every engine stopped on the world map, or no fuel left, an aircraft glides to the best place it can reach, or crashes where there is none. Off: shown, but nothing stops | On |
 | Aircraft and sling loads | Aircraft engines start one after another | Turbines light one after another, a few seconds each, and the aircraft may not take off until all are running | On |
 | Aircraft and sling loads | Turbine compressors get dirty | A turbine's compressor slowly gets dirty as it runs, faster on rough ground, costing up to 5% of its power and about 2% more fuel until a mechanic washes it with water. Jets, helicopters and turbine tanks | On |
 | Aircraft and sling loads | Intake separators | Turboprops and helicopters get a Dashboard switch that keeps out half the dust and grit for about 3% more asked of the engines, automatic by default; a fitted inlet barrier clogs on rough ground until a compressor wash cleans it | On |

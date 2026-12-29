@@ -247,6 +247,13 @@ public class CruiseSpec
     /// a published radius: the kilometres out and back, times 2, over the natural log of (weight as it leaves, over that weight less the fuel burnt).
     /// </summary>
     public float rangeConstantKm;
+    /// <summary>
+    /// How far it glides between places with every engine out, metres forward for each metre down, and how fast, metres a second (Framework 0.979.0; AM1 in
+    /// docs/development/airmanship.md). Left out: its flight's own (<c>glideFigure</c> on CompProperties_PhobosFlight) where it flies on ours; else 14 at 62
+    /// on wings, 4 at 30 on rotors (all authored).
+    /// </summary>
+    public float glideFigure = float.NaN;
+    public float glideMetresPerSecond = float.NaN;
 
     public bool Given => !float.IsNaN(designMetres) && designMetres > 0 && !float.IsNaN(ceilingMetres) && ceilingMetres > 0;
 
@@ -257,6 +264,7 @@ public class CruiseSpec
         if (!Given) yield return owner + "'s cruise needs designMetres and ceilingMetres, both positive";
         else if (designMetres > ceilingMetres) yield return owner + "'s cruise designMetres is above its ceilingMetres";
         if (rangeConstantKm < 0f) yield return owner + "'s cruise rangeConstantKm is below nothing";
+        if (glideFigure <= 0f || glideMetresPerSecond <= 0f) yield return owner + "'s cruise glideFigure and glideMetresPerSecond must be above nothing";
     }
 }
 

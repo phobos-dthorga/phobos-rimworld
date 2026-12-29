@@ -86,6 +86,9 @@
       <lift>Jet</lift>
       <!-- Vehicles 0.157.1: written down, as the note above always said; without it anyone aboard with no oxygen held it at 3,810 m. -->
       <pressurised>true</pressurised>
+      <!-- With every engine out between places: a big transport's glide, authored (no published figure was found, 29 Dec 2026). -->
+      <glideFigure>17</glideFigure>
+      <glideMetresPerSecond>110</glideMetresPerSecond>
     </cruise>
     <avionics>
       <!-- A glass cockpit with inertial and satellite navigation, an autopilot and a head-up display for each pilot (secondary: FAS). -->

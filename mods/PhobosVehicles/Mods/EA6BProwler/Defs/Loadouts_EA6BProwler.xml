@@ -75,6 +75,9 @@
       <designMetres>7500</designMetres>
       <ceilingMetres>11460</ceilingMetres>
       <lift>Jet</lift>
+      <!-- With both engines out between places: swept wings, with pods under them. Authored (no published figure was found, 29 Dec 2026). -->
+      <glideFigure>10</glideFigure>
+      <glideMetresPerSecond>100</glideMetresPerSecond>
     </cruise>
     <avionics>
       <!-- As the ICAP of 1976 (aircraft service-life upgrades: the jet starts as its early version, owner's choice of 22 Nov 2026 with the

@@ -2540,6 +2540,8 @@
       <designMetres>6000</designMetres>
       <ceilingMetres>12000</ceilingMetres>
       <lift>Jet</lift>
+      <glideFigure>9</glideFigure>
+      <glideMetresPerSecond>95</glideMetresPerSecond>
     </cruise>
   </Phobos.VehicleSystems.PhobosVehicleLoadoutDef>
 

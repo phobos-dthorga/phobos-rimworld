@@ -626,6 +626,8 @@ public class WorldComponent_PhobosRounds : WorldComponent
     public override void WorldComponentTick()
     {
         base.WorldComponentTick();
+        // Framework 0.979.0 (AM1): the crashes this tick's flights brought, now that each has had its own tick.
+        WorldGlide.CrashDue();
         if (Find.TickManager.TicksGame % 250 != 61) return;
         List<Caravan> caravans = Find.WorldObjects.Caravans;
         for (int i = caravans.Count - 1; i >= 0; i--)

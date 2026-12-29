@@ -56,11 +56,13 @@ public static class VehicleStory
 
     static bool Keeps(CompPhobosVehicleSystems comp) => comp.Vehicle?.Faction == Faction.OfPlayer && Current.Game != null;
 
-    /// <summary>Writes an entry in the vehicle's logbook, if it is the player's.</summary>
-    public static void Log(CompPhobosVehicleSystems comp, PhobosLogEntryDef def, string who = "", string subject = "", string detail = "", float value = 0f)
+    /// <summary>Writes an entry in the vehicle's logbook, if it is the player's. <paramref name="tile"/> says where it happened, for an aircraft between
+    /// places: its own is the last place it passed.</summary>
+    public static void Log(CompPhobosVehicleSystems comp, PhobosLogEntryDef def, string who = "", string subject = "", string detail = "", float value = 0f,
+        PlanetTile? tile = null)
     {
         if (!Keeps(comp)) return;
-        comp.Book.Add(def, WorldPlaces.TileOf(comp.Vehicle), who, subject, detail, value);
+        comp.Book.Add(def, tile ?? WorldPlaces.TileOf(comp.Vehicle), who, subject, detail, value);
         Seen.Note("vehicles.logbook", comp.Vehicle, def.defName, def.defName);
     }
 

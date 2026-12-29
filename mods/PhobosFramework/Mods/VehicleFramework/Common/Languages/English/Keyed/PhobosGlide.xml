@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- An aircraft gliding between places with every engine out, and why each engine stopped (docs/development/airmanship.md, AM1, AM2 and AM9). -->
+
+  <!-- What stopped every engine: words that finish "every engine has stopped:" -->
+  <PhobosGlide_WhyWrecked>they are all ruined</PhobosGlide_WhyWrecked>
+  <PhobosGlide_WhySideTanks>the tanks that feed them are dry</PhobosGlide_WhySideTanks>
+  <PhobosGlide_WhyFrozen>the fuel has frozen in the cold</PhobosGlide_WhyFrozen>
+  <PhobosGlide_WhyFilter>the fuel filter is blocked</PhobosGlide_WhyFilter>
+  <PhobosGlide_WhyPumps>their fuel pumps are ruined</PhobosGlide_WhyPumps>
+  <PhobosGlide_WhyDry>the fuel has run out</PhobosGlide_WhyDry>
+  <PhobosGlide_WhySeveral>one after another, for more than one reason</PhobosGlide_WhySeveral>
+  <PhobosGlide_WhyShot>{FACTION}'s air defence knocked them all out</PhobosGlide_WhyShot>
+
+  <!-- Where it is going. PLACE reads "at Amber Anchorage", "near Amber Anchorage" or "in the tundra"; WHY is a sentence's end with its full stop. -->
+  <PhobosGlide_ToHome>It is making for your own ground {PLACE}, {DISTANCE} away, and will be down in about {TIME}.</PhobosGlide_ToHome>
+  <PhobosGlide_ToFriend>It is making for friendly people {PLACE}, {DISTANCE} away, and will be down in about {TIME}.</PhobosGlide_ToFriend>
+  <PhobosGlide_ToOpen>It is making for open ground {PLACE}, {DISTANCE} away, and will be down in about {TIME}.</PhobosGlide_ToOpen>
+  <PhobosGlide_ToHarsh>It is making for barren country {PLACE}, {DISTANCE} away, and will be down in about {TIME}. There is little to live on there.</PhobosGlide_ToHarsh>
+  <PhobosGlide_ToHostile>It is making for ground held by {FACTION}, who are hostile to you. It will come down {PLACE}, {DISTANCE} away, in about {TIME}.</PhobosGlide_ToHostile>
+  <PhobosGlide_NothingBetter>There is nowhere better in reach.</PhobosGlide_NothingBetter>
+  <PhobosGlide_ToNowhere>There is nowhere it can reach to land: {WHY} It will crash where it is in about {TIME}.</PhobosGlide_ToNowhere>
+
+  <!-- What the ground costs an aircraft that lands on it with no engine. GROUND is one or more of the five words below, as "hilly and wooded". -->
+  <PhobosGlide_GroundSmooth>The ground there is smooth enough: landing will wear the landing gear a little.</PhobosGlide_GroundSmooth>
+  <PhobosGlide_GroundRough>The ground there is {GROUND}. Landing will cost every part about {SHARE} of its health and hurt the people aboard.</PhobosGlide_GroundRough>
+  <PhobosGlide_GroundRoughNobody>The ground there is {GROUND}. Landing will cost every part about {SHARE} of its health.</PhobosGlide_GroundRoughNobody>
+  <PhobosGlide_GroundDid>The {GROUND} ground cost every part about {SHARE} of its health.</PhobosGlide_GroundDid>
+  <PhobosGlide_LandHilly>hilly</PhobosGlide_LandHilly>
+  <PhobosGlide_LandSteep>steep</PhobosGlide_LandSteep>
+  <PhobosGlide_LandMountains>mountainous</PhobosGlide_LandMountains>
+  <PhobosGlide_LandMarsh>marshy</PhobosGlide_LandMarsh>
+  <PhobosGlide_LandWood>wooded</PhobosGlide_LandWood>
+  <PhobosGlide_WarnHarsh>There is little to live on there</PhobosGlide_WarnHarsh>
+  <PhobosGlide_WarnHostile>Held by {FACTION}, who are hostile to you</PhobosGlide_WarnHostile>
+
+  <!-- The letter and the messages -->
+  <PhobosGlide_LetterLabel>No engines: {VEHICLE}</PhobosGlide_LetterLabel>
+  <PhobosGlide_Letter>Every engine of the {VEHICLE} has stopped: {WHY}.\n\nIt is gliding, {HEIGHT} m above the ground, and can reach about {REACH} from here. {WHERE}\n\nTo send it to another place it can reach, select it on the world map and press Choose where to land.</PhobosGlide_Letter>
+  <PhobosGlide_MsgAgain>Every engine of the {VEHICLE} has stopped again: {WHY}. {WHERE}</PhobosGlide_MsgAgain>
+  <PhobosGlide_MsgElsewhere>The {VEHICLE} can no longer land where it was going. It is gliding to land {PLACE} instead.</PhobosGlide_MsgElsewhere>
+  <PhobosGlide_MsgNowhereNow>The {VEHICLE} can no longer land where it was going, and has no other place in reach. It is coming down {PLACE}.</PhobosGlide_MsgNowhereNow>
+  <PhobosGlide_MsgRunsAgain>An engine of the {VEHICLE} is running again. It is flying on to land {PLACE}.</PhobosGlide_MsgRunsAgain>
+  <PhobosGlide_MsgLanded>The {VEHICLE} has landed with no engine {PLACE}.</PhobosGlide_MsgLanded>
+  <PhobosGlide_WhyOverMap>every engine has stopped ({WHY})</PhobosGlide_WhyOverMap>
+  <PhobosGlide_Crash>Every engine had stopped: {CAUSE}. It came down where it could not land: {WHY}</PhobosGlide_Crash>
+  <PhobosAirCombat_HitGlidesOn>The {VEHICLE} was hit by {FACTION}'s air defence as it glided. It can still be steered.</PhobosAirCombat_HitGlidesOn>
+
+  <!-- On the aircraft: its inspect text and its button -->
+  <PhobosGlide_Inspect>Gliding with no engine, {HEIGHT} m above the ground. {WHERE}</PhobosGlide_Inspect>
+  <PhobosGlide_Point>Choose where to land</PhobosGlide_Point>
+  <PhobosGlide_PointDesc>Pick another place for the {VEHICLE} to land with no engine. The dashed ring shows how far it can glide from where it is now. High ground on the way can stop it sooner. Beside the pointer it says what landing on that ground will cost.</PhobosGlide_PointDesc>
+  <PhobosGlide_Ring>As far as it glides</PhobosGlide_Ring>
+  <PhobosGlide_PointHere>Land here, {DISTANCE} away</PhobosGlide_PointHere>
+  <PhobosGlide_MsgPointed>The {VEHICLE} has turned. {WHERE}</PhobosGlide_MsgPointed>
+  <PhobosGlide_RefusePoint>The {VEHICLE} cannot land there: {WHY}</PhobosGlide_RefusePoint>
+  <PhobosGlide_RefuseGliding>The {VEHICLE} is gliding with no engine. It can only be told where to land.</PhobosGlide_RefuseGliding>
+
+  <!-- Why it cannot reach a place, each with its full stop -->
+  <PhobosGlide_TooFar>it is {DISTANCE} away, and the glide ends after {REACH}.</PhobosGlide_TooFar>
+  <PhobosGlide_HighGround>ground {GROUND} m high stands in the way.</PhobosGlide_HighGround>
+  <PhobosGlide_NoWay>there is no way there from here.</PhobosGlide_NoWay>
+  <PhobosGlide_CannotReach>the ground below is too high to glide over.</PhobosGlide_CannotReach>
+  <PhobosGlide_NotGliding>it is no longer gliding.</PhobosGlide_NotGliding>
+
+  <!-- The Systems tab: why an engine is out, and what it waits for -->
+  <PhobosGlide_StopWrecked>stopped: ruined</PhobosGlide_StopWrecked>
+  <PhobosGlide_StopSideTank>stopped: its tank is dry</PhobosGlide_StopSideTank>
+  <PhobosGlide_StopFrozen>stopped: waiting for the fuel to thaw</PhobosGlide_StopFrozen>
+  <PhobosGlide_StopFilter>stopped: fuel filter blocked</PhobosGlide_StopFilter>
+  <PhobosGlide_StopPump>stopped: fuel pump ruined</PhobosGlide_StopPump>
+  <PhobosGlide_StopDry>stopped: no fuel left</PhobosGlide_StopDry>
+  <PhobosGlide_WaitsWrecked>This engine is too badly damaged to run. It needs repairing before it runs again.</PhobosGlide_WaitsWrecked>
+  <PhobosGlide_WaitsSideTank>The tank on this engine's side is dry, and the fuel cross-feed is shut. It needs fuel in its own tank, or the cross-feed opened to feed it from the other side.</PhobosGlide_WaitsSideTank>
+  <PhobosGlide_WaitsFrozen>The fuel has frozen and no longer flows. The fuel in the tanks is at {TEMPERATURE}: it has to warm up before this engine runs again.</PhobosGlide_WaitsFrozen>
+  <PhobosGlide_WaitsFrozenPlain>The fuel has frozen and no longer flows. It has to warm up before this engine runs again.</PhobosGlide_WaitsFrozenPlain>
+  <PhobosGlide_WaitsFilter>No fuel gets through the fuel filter. It needs a new filter before this engine runs again.</PhobosGlide_WaitsFilter>
+  <PhobosGlide_WaitsPump>This engine's fuel pump no longer feeds it. The pump needs repairing before this engine runs again.</PhobosGlide_WaitsPump>
+  <PhobosGlide_WaitsDry>There is no fuel left in the tanks. It needs refuelling before this engine runs again.</PhobosGlide_WaitsDry>
+</LanguageData>

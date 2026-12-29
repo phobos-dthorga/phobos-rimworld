@@ -122,6 +122,9 @@
       <designMetres>5000</designMetres>
       <ceilingMetres>13716</ceilingMetres>
       <lift>Jet</lift>
+      <!-- With both engines out between places: straight wings, with stores under them. Authored (no published figure was found, 29 Dec 2026). -->
+      <glideFigure>11</glideFigure>
+      <glideMetresPerSecond>80</glideMetresPerSecond>
     </cruise>
     <avionics>
       <!-- As the A-10A (aircraft service-life upgrades, owner, 21 Nov 2026: the jets start as their early versions). Its inertial set came in
@@ -236,6 +239,9 @@
       <designMetres>4000</designMetres>
       <ceilingMetres>7000</ceilingMetres>
       <lift>Jet</lift>
+      <!-- With both engines out between places: shorter wings than the A-10's. Authored (no published figure was found, 29 Dec 2026). -->
+      <glideFigure>9</glideFigure>
+      <glideMetresPerSecond>95</glideMetresPerSecond>
     </cruise>
     <avionics>
       <!-- A Doppler navigator (DISS-7) and radio beacons (RSBN), with satellite navigation only on the later Su-25SM (secondary: English

@@ -223,9 +223,9 @@ public class VehicleSystemsSettings : ModSettings
     /// realism step 2). Risk moderate, the agent's grade (more hits on a damaged jet, in sight): on. Live.</summary>
     public bool lopsidedThrust = true;
     /// <summary>Each aircraft engine's own fuel and oil can stop it: a dead fuel pump or fuel frozen past its freezing point starves an
-    /// engine, and one run without oil pressure seizes in a few hours; with every engine out on the world map the aircraft glides down to
-    /// land, or crashes where it cannot (Framework 0.360.0; the vehicle standard, batch 3; the owner's card of 27 Nov 2026: "real, with a
-    /// setting", on). Risk high, the agent's grade (an engine, and a single-engine aircraft, can be lost in the air). Off, the readings are
+    /// engine, and one run without oil pressure seizes in a few hours; with every engine out on the world map, or no fuel left (Framework
+    /// 0.979.0), the aircraft glides to the best place in reach, or crashes where there is none (Framework 0.360.0; the vehicle standard, batch 3;
+    /// the owner's card of 27 Nov 2026: "real, with a setting", on). Risk high, the agent's grade (an engine, and a single-engine aircraft, can be lost in the air). Off, the readings are
     /// kept and shown but no engine stops or is harmed by them. Live.</summary>
     public bool aircraftEngineFaults = true;
     /// <summary>An aircraft's turbine engines light one after another before it may take off, about 6 game minutes each (Framework 0.252.0,

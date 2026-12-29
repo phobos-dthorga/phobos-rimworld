@@ -1,0 +1,52 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using LudeonTK;
+using Phobos.Framework.Debug;
+using Phobos.Framework.Vehicles.Rules;
+using RimWorld;
+using RimWorld.Planet;
+using Vehicles;
+using Vehicles.World;
+using Verse;
+
+namespace Phobos.VehicleSystems;
+
+/// <summary>
+/// Dev actions for an aircraft between places with no engine (Framework 0.979.0; AM1 in docs/development/airmanship.md): stop every engine, mend them, or run
+/// the tank down to its last drops. For the aircraft selected on the world map. English only, as dev actions are.
+/// </summary>
+public static class GlideDebugActions
+{
+    [DebugAction(DebugCategory.Name, "Aircraft in flight: stop every engine", allowedGameStates = AllowedGameStates.PlayingOnWorld)]
+    static void StopEngines() => Do("every engine stopped", (comp, train) =>
+    {
+        foreach (string role in train.EngineRoles) foreach (VehicleComponent part in comp.PartsOf(role).ToList()) comp.BreakPart(part);
+    });
+
+    [DebugAction(DebugCategory.Name, "Aircraft in flight: mend every engine", allowedGameStates = AllowedGameStates.PlayingOnWorld)]
+    static void MendEngines() => Do("every engine mended", (comp, train) =>
+    {
+        foreach (string role in train.EngineRoles) foreach (VehicleComponent part in comp.PartsOf(role).ToList()) comp.RestorePart(part, 1f);
+    });
+
+    [DebugAction(DebugCategory.Name, "Aircraft in flight: run the tank dry", allowedGameStates = AllowedGameStates.PlayingOnWorld)]
+    static void RunDry() => Do("the tank run down to its last drops", (comp, _) =>
+    {
+        if (comp.Vehicle.CompFueledTravel is { } fuel) fuel.ConsumeFuel(Math.Max(0f, fuel.Fuel - (float)GlideRule.UnusableFuel));
+    });
+
+    static void Do(string done, Action<CompPhobosVehicleSystems, Powertrain> what)
+    {
+        List<AerialVehicleInFlight> flights = Find.WorldSelector.SelectedObjects.OfType<AerialVehicleInFlight>().Where(f => f.Vehicle?.Faction == Faction.OfPlayer).ToList();
+        int count = 0;
+        foreach (AerialVehicleInFlight flight in flights)
+        {
+            if (AirCombat.Systems(flight.Vehicle) is not { Usable: true, Powertrain: { } train } comp) continue;
+            what(comp, train);
+            count++;
+        }
+        Messages.Message(count == 0 ? "Select an aircraft of yours in flight on the world map first." : "Aircraft in flight: " + done + " (" + count + ").",
+            count == 0 ? MessageTypeDefOf.RejectInput : MessageTypeDefOf.NeutralEvent, historical: false);
+    }
+}

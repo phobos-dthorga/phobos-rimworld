@@ -169,6 +169,8 @@ public static class CruiseHeight
         if (vehicle?.ParentHolder is not AerialVehicleInFlight aerial || vehicle.CompVehicleLauncher is not { inFlight: true }) return null;
         FlightPath? path = aerial.flightPath;
         if (path == null || path.Empty || path.Circling || aerial.recon) return null;
+        // Framework 0.979.0: with no engine it flies no leg: its height falls away as it glides (AirCombat.MetresOverGround asks the glide).
+        if (path.ArrivalAction is ArrivalAction_PhobosGlide) return null;
         PlanetTile to = path.First.Tile;
         Flying state = flying.GetOrCreateValue(vehicle);
         if (state.Aerial != aerial || state.To != to)

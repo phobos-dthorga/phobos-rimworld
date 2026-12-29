@@ -1093,6 +1093,10 @@
       <lift>Propeller</lift>
       <oxygenLineMetres>3050</oxygenLineMetres>
       <pressurised>false</pressurised>
+      <!-- With both engines out between places: its published best glide, 4.5 to 1 [S]; the speed is authored. Over a map it keeps the longer glide of
+           an aircraft on wings, so there is time to choose the ground (the owner's to change: the card am-osprey-glide). -->
+      <glideFigure>4.5</glideFigure>
+      <glideMetresPerSecond>85</glideMetresPerSecond>
     </cruise>
     <!-- Its fit (the record's table): full instruments and navigation, the fly-by-wire autopilot, missile warning [S], crew oxygen [S].
          Terrain-following radar and the infrared jammer are upgrades in a later slice. Air track authored on the Mi-38's scale. -->

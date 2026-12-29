@@ -167,6 +167,11 @@ public static class AirCombat
     /// (Framework 0.141.0), so what it burns and what a radar sees agree; else its track's figure, low without oxygen (A14).</summary>
     public static double TrackCruiseMetres(VehiclePawn? vehicle, AirTrackSpec spec, out bool low)
     {
+        if (GlideMetres(vehicle) is { } gliding)
+        {
+            low = false;
+            return gliding;
+        }
         if (CruiseHeight.Current(vehicle) is { } leg)
         {
             low = false;
@@ -179,16 +184,21 @@ public static class AirCombat
     /// <summary>
     /// The height it flies over the ground of a tile, metres (UA10, Framework 0.569.0): where the cruising height between tiles governs it, the
     /// leg's height less that tile's ground, since a leg's height is over the sea; else its track's own figure, which is over the ground already,
-    /// low without oxygen. One place for every reader: enemy radars, our radars, the flight's radios and its jammer pods. Before it, the
+    /// low without oxygen; gliding with no engine, the height it still has (Framework 0.979.0). One place for every reader: enemy radars, our radars, the flight's radios and its jammer pods. Before it, the
     /// enemy's radars took the leg's height over the sea as height over the ground, and the others took a track's figure less the ground.
     /// </summary>
     public static double MetresOverGround(VehiclePawn? vehicle, PlanetTile tile)
     {
+        if (GlideMetres(vehicle) is { } gliding) return Math.Max(0.0, gliding - Phobos.Framework.WorldMap.TileAir.ElevationMetres(tile));
         if (CruiseHeight.Current(vehicle) is { } leg) return Math.Max(0.0, leg.HeightMetres - Phobos.Framework.WorldMap.TileAir.ElevationMetres(tile));
         AirTrackSpec spec = Track(vehicle);
         if (CruiseHeight.FollowsTerrain(vehicle)) return Math.Min(spec.lowCruiseMetres, CruiseRule.TerrainFollowingMetres);
         return FliesLow(vehicle) ? spec.lowCruiseMetres : spec.cruiseMetres;
     }
+
+    /// <summary>The height over the sea of one gliding between places, metres, or null.</summary>
+    static double? GlideMetres(VehiclePawn? vehicle) =>
+        vehicle?.ParentHolder is AerialVehicleInFlight flight && WorldGlide.Of(flight) is { } glide ? glide.MetresNow(flight) : null;
 
     // ---- Countermeasures (A16) ----
 
@@ -405,13 +415,13 @@ public static class AirCombat
     /// <summary>
     /// An interceptor hit an aircraft in flight on the world map: the damage is shared out over its hit areas, as any hit is (people in
     /// seats there can be hurt too). The aircraft flies on, damaged, unless it can no longer fly: its controls below the launch floor, every
-    /// engine out or its airframe failed. Then it comes down at a crash site, as one out of fuel does (owner, 17 Nov 2026: "down only if
-    /// unflyable"). Its crew may be short of breath if its oxygen failed at height (the player's setting).
+    /// engine out or its airframe failed. Then it comes down at a crash site (owner, 17 Nov 2026: "down only if unflyable"); since Framework
+    /// 0.979.0 the player's own, with only its engines gone, glides down instead (<see cref="WorldGlide"/>). Its crew may be short of breath if its oxygen failed at height (the player's setting).
     /// </summary>
     public static void Intercepted(AerialVehicleInFlight flight, Faction? by)
     {
         VehiclePawn? vehicle = flight?.Vehicle;
-        if (vehicle == null || flight!.Destroyed) return;
+        if (vehicle == null || flight!.Destroyed || WorldGlide.Lost(flight)) return;
         PhobosAirCombatRulesDef rules = Rules;
         CompPhobosVehicleSystems? comp = Systems(vehicle);
         bool oxygenBefore = Works(vehicle, OxygenQuantity);
@@ -450,12 +460,20 @@ public static class AirCombat
             }
             return;
         }
+        if (WorldGlide.On && comp != null && vehicle.Faction == Faction.OfPlayer && control >= AirCombatRule.LeastFlightControl && !airframeFailed)
+        {
+            // Framework 0.979.0 (AM1): it still answers and holds together, so it glides; hit again on the way down, it glides on.
+            if (WorldGlide.Of(flight) == null) WorldGlide.Begin(flight, comp, EngineStop.Wrecked, by);
+            else Messages.Message("PhobosAirCombat_HitGlidesOn".Translate(who, whom), new GlobalTargetInfo(flight), MessageTypeDefOf.NegativeEvent);
+            return;
+        }
         string why = airframeFailed ? "PhobosAirCombat_DownAirframe".Translate(whom).Resolve()
             : working <= 0 && engines > 0 ? "PhobosAirCombat_DownEngines".Translate(whom).Resolve()
             : "PhobosAirCombat_DownControls".Translate(whom).Resolve();
         Seen.Note("aircraft.shot-down", vehicle, why);
-        // Vehicle Framework's own crash: a site with the wreck and its crew, as when an aircraft runs out of fuel.
-        flight.InitiateCrashEvent(null, why);
+        // Vehicle Framework's own crash: a site with the wreck and its crew, as when an aircraft runs out of fuel. At the end of the tick, since the
+        // flight's own tick goes on after a shot found in it, with no aircraft left in it (Framework 0.979.0).
+        WorldGlide.Lose(flight, why);
     }
 
     /// <summary>The crew's oxygen failed at height (A14): each person aboard is short of breath for a while, if the player chose it.</summary>

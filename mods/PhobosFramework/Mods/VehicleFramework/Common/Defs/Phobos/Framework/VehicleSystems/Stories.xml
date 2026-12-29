@@ -167,6 +167,20 @@
     <bad>true</bad>
   </Phobos.Framework.Persistence.PhobosLogEntryDef>
 
+  <!-- With no engine between places (Framework 0.979.0; docs/development/airmanship.md, AM2). -->
+  <Phobos.Framework.Persistence.PhobosLogEntryDef>
+    <defName>PhobosLog_EnginesStopped</defName>
+    <label>engines stopped</label>
+    <text>Every engine stopped {PLACE}: {SUBJECT}. It glided from there.</text>
+    <bad>true</bad>
+  </Phobos.Framework.Persistence.PhobosLogEntryDef>
+
+  <Phobos.Framework.Persistence.PhobosLogEntryDef>
+    <defName>PhobosLog_DeadStick</defName>
+    <label>landed with no engine</label>
+    <text>Dead-stick landing {PLACE}: it came down with no engine.</text>
+  </Phobos.Framework.Persistence.PhobosLogEntryDef>
+
   <Phobos.Framework.Persistence.PhobosLogEntryDef>
     <defName>PhobosLog_Claimed</defName>
     <label>taken</label>

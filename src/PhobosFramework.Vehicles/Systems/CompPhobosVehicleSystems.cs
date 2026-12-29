@@ -89,6 +89,8 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     public float EngineLoad => Updater.EngineLoad;
     public float Ambient => Updater.Ambient;
     public bool RanDry => Updater.RanDry;
+    /// <summary>Whether it glides between places for want of fuel: the drops left in its tanks turn no engine (Framework 0.979.0).</summary>
+    public bool DryAloft => !Vehicle.Spawned && WorldGlide.Of(Vehicle) is { OutOfFuel: true };
     public float WorkPowerShare => Updater.WorkPowerShare;
     public float HydraulicWork => Updater.HydraulicWork;
     public int HydraulicJobs => Updater.HydraulicJobs;

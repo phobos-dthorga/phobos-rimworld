@@ -13,7 +13,7 @@ namespace Phobos.VehicleSystems;
 /// Built like the side tanks (<see cref="SideTanks"/>): an engine this starves stops, and the powertrain counts it out
 /// (<see cref="Powertrain.Engines"/>, <see cref="Powertrain.EngineOrders"/>), so everything that follows an engine lost follows it too: the
 /// engine-out ratings, lopsided thrust, the hover check and a fall, the cruising height's turn back, being shot down, and on the world map
-/// <see cref="DeadStick"/>. Engine i is paired with the pumps numbered as it is (<see cref="EnginePumps"/>).
+/// <see cref="WorldGlide"/>. Engine i is paired with the pumps numbered as it is (<see cref="EnginePumps"/>).
 /// <list type="bullet">
 /// <item>Fuel: a pump below a tenth of its work starves its engine; below half it gives three quarters (the land thresholds). Fuel frozen
 /// past half way (the fuel system's fuelFrozen, from the fuel's temperature) starves every engine.</item>
@@ -160,7 +160,7 @@ public sealed class EngineFeeds
         for (int i = 0; i < Engines.Count; i++) yield return (EngineLabel(i), Reading(quantity, i));
     }
 
-    string EngineLabel(int engine) => comp.PartsOf(Engines[engine]).FirstOrDefault()?.props.label ?? Engines[engine];
+    internal string EngineLabel(int engine) => comp.PartsOf(Engines[engine]).FirstOrDefault()?.props.label ?? Engines[engine];
 
     double Parameter(ResolvedSystem system, string name, double fallback) => system.parameters.TryGetValue(name, out double value) ? value : fallback;
 

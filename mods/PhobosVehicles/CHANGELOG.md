@@ -4,6 +4,20 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.193.1] - 2026-12-29 - Draft
+
+How far other authors' aircraft and the Osprey glide between places with no engine (docs/development/airmanship.md, AM1): slice am-s1, on the owner's go of 29 Dec 2026, in one commit with D'thorga Framework
+0.979.0. The owner chose one glide figure for each kind of aircraft; the figures are agent-authored but the Osprey's, and the record lists them. Needs D'thorga Framework 0.979.0. No setting is added, removed or
+given a new default.
+
+### Added
+
+- **Each aircraft glides between places like its own kind** once its engines stop: a C-17 goes about 17 km for each kilometre of height, an A-10 11, a Prowler 10, a Su-25 9, a Harrier 6 and the Osprey 4.5.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.193.0] - 2026-12-29 - Draft
 
 The AC-130U Spooky II, our own four-engined gunship, unarmed until her guns come (docs/development/vehicle-ac130u.md, "As built"; test rows 3441 to 3449): slice gs-s2, on the owner's go of 29 Dec 2026. The owner's:

@@ -815,21 +815,21 @@ public class Input_EngineFeed : VehicleSystemInput, Phobos.Framework.Defs.IConfi
 /// at a cruising height between tiles, where it is the air at that height (the standard atmosphere's lapse from the ground's own air, to
 /// the top of the troposphere) warmed by the aircraft's speed through it (the total air temperature's ram rise, at the system's
 /// <c>cruiseMach</c>, or <c>rotorMach</c> for a design with a rotor drive). Off a governed leg (the cruising-height setting off, circling,
-/// on reconnaissance) the fuel meets the ground's air: a labelled simplification.
+/// on reconnaissance) the fuel meets the ground's air: a labelled simplification. Gliding with no engine, it is the air at the height it still has,
+/// warmed by its gliding speed (Framework 0.979.0), so frozen fuel may thaw on the way down.
 /// </summary>
 public class Input_FuelAir : VehicleSystemInput
 {
     protected override float Raw(SystemContext context)
     {
         CompPhobosVehicleSystems comp = context.Comp;
-        if (comp.Vehicle?.ParentHolder is not Vehicles.World.AerialVehicleInFlight aerial || CruiseHeight.Current(comp.Vehicle) is not { } leg)
-        {
-            return comp.Ambient;
-        }
+        if (comp.Vehicle?.ParentHolder is not Vehicles.World.AerialVehicleInFlight aerial) return comp.Ambient;
+        ArrivalAction_PhobosGlide? glide = WorldGlide.Of(aerial);
+        if ((glide != null ? glide.MetresNow(aerial) : CruiseHeight.Current(comp.Vehicle)?.HeightMetres) is not { } metres) return comp.Ambient;
         // Framework 0.682.2: the ground beneath it now, not the last place it reached (see FlightPlace).
         RimWorld.Planet.PlanetTile under = FlightPlace.TileUnder(aerial);
-        double air = EngineFeedRule.AirAtHeight(comp.Ambient, Phobos.Framework.WorldMap.TileAir.ElevationMetres(under.Valid ? under : aerial.Tile), leg.HeightMetres);
-        double mach = context.Parameter(comp.Props.roleKeys.ContainsKey("RotorDrive") ? "rotorMach" : "cruiseMach");
+        double air = EngineFeedRule.AirAtHeight(comp.Ambient, Phobos.Framework.WorldMap.TileAir.ElevationMetres(under.Valid ? under : aerial.Tile), metres);
+        double mach = glide != null ? glide.MetresPerSecond / EngineFeedRule.SoundMetresPerSecond : context.Parameter(comp.Props.roleKeys.ContainsKey("RotorDrive") ? "rotorMach" : "cruiseMach");
         return (float)(air + EngineFeedRule.RamRise(air, mach));
     }
 }

@@ -4,6 +4,48 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.979.0] - 2026-12-29 - Draft
+
+An aircraft with no engines glides between places (docs/development/airmanship.md, AM1, AM2 and AM9): slice am-s1, on the owner's go of 29 Dec 2026. The owner chose on 14 Dec 2026 that each kind of aircraft has
+its own glide figure, and that the crew makes for home, then friends, then open land, unless the player picks another place in reach. On 29 Dec 2026 the owner chose that a friend is any town not hostile, that hostile
+ground and country come last, and that open land costs an aircraft by how rough it is. The glide speeds, the figures but the Osprey's, what each kind of land costs and every text are agent-authored, for the owner to
+revise. No setting is added, removed or given a new default. The descriptions of Fuel and oil faults stop aircraft engines and Rough landings now say what happens. The glide figures of other authors' aircraft are in
+D'thorga Vehicles 0.193.1.
+
+### Added
+
+- **An aircraft with every engine out glides to the best place it can reach** on the world map: home first, then a town that is not hostile, then the smoothest open land. Barren country and an enemy's ground are its last choices before a crash. How far it gets depends on its height, its kind
+  and the holes in it. A letter says why the engines stopped, where it is going and when it will be down.
+- **Choose where to land**: while it glides, pick another place yourself. A dashed ring shows how far it can go, and high ground can stop it sooner.
+- **Rough land costs an aircraft that comes down on it with no engine**: hills, marsh and forest damage every part and hurt the people aboard, while flat land only wears the landing gear. The same land always costs the
+  same, and the words beside the pointer tell you before you choose. A road or a helicopter's rotors halve it. Turn Rough landings off to go without.
+- **A V-22 Osprey or C-27J Spartan with no engines can glide home and land on your map.** It comes in over the edge, already coming down, and you choose the ground.
+- **The Systems tab says why each stopped engine is out, and what it waits for**: repairs, a new filter, fuel, or warmer fuel.
+- **Two new entries in an aircraft's logbook**: where its engines stopped, and where it landed without them.
+
+### Changed
+
+- **Running out of fuel in the air no longer means a crash.** The aircraft glides, as with stopped engines.
+- **An aircraft hit by air defence between places glides if only its engines are gone.** With its controls or its frame gone it still crashes.
+- **An aircraft with no engines no longer lands on whatever is beneath it.** It crashes only where it can reach nowhere to land.
+- **While it glides, orders that need an engine are greyed**, and say why.
+
+### Fixed
+
+- **An aircraft shot down between places could leave an error in the log** as it crashed.
+
+### For modders
+
+- A loadout's cruise block takes glideFigure and glideMetresPerSecond, for how far and how fast an aircraft glides between places. Left out, the two of the same name on CompProperties_PhobosFlight count, else 14 at
+  62 m/s on wings and 4 at 30 on rotors.
+- CargoRefuel.NoGroundReason(tile) says why nothing could set down on a tile, whoever holds it, and HostileAt(tile) what an enemy holds there. NoLandingReason is still both.
+- WorldGlide.Of(flight) gives the glide an aircraft in flight is on, or null. DeadStick is gone.
+- Three dev actions for the aircraft selected on the world map: Aircraft in flight: stop every engine, mend every engine, and run the tank dry.
+
+### Save compatibility
+
+- Safe to update mid-game, with aircraft in the air too. A glide is saved with its flight. Land gliding aircraft before you take the mod out.
+
 ## [0.978.0] - 2026-12-29 - Draft
 
 A gathered notice, and reports that never crowd out letters (docs/development/signals-intelligence.md, SI61 to SI63): slice si-nf-s1, on the owner's go of 29 Dec 2026, in one commit with Signals and Society

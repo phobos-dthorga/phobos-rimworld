@@ -1,7 +1,8 @@
 # Airmanship: aircraft crews who act on their warnings (14 Dec 2026)
 
-**Status (28 Dec 2026):** design only, but for one half of AM1: **over an open map** an aircraft that cannot stay up glides, may be pointed at other
-ground and slides to a stop, since Framework 0.923.0 ([attack runs](aircraft-attack-runs.md#what-ar-s4-built-and-how-it-differs-from-the-design), `ar-s4`). Its glide figures (`glideFigure`, `glideMetresPerSecond`) are the ones AM1's half between places is to read. The rest of AM1, and AM2 to AM9, are not built. The owner answered all seven questions on 14 Dec 2026, each the
+**Status (29 Dec 2026):** AM1, AM2 and AM9 are built (slice `am-s1`, Framework 0.979.0): [what was built and what
+differs](#what-am-s1-built-and-how-it-differs). The half of AM1 **over an open map** was built before it, in Framework 0.923.0
+([attack runs](aircraft-attack-runs.md#what-ar-s4-built-and-how-it-differs-from-the-design), `ar-s4`). AM3 to AM8 are not built. The owner answered all seven questions on 14 Dec 2026, each the
 agent's lean (see [The owner's answers](#the-owners-answers)). It grows from the C-17's forced landing of 14 Dec 2026 and its fix in
 D'thorga Framework 0.683.1.
 
@@ -18,8 +19,8 @@ read in our code or Vehicle Framework's on 14 Dec 2026; **[S]** a source read fo
 - **Four pieces, built one at a time**: a real glide when every engine is out (AM1, AM2); a Mayday on the radio (AM3, AM4); a crew that acts
   on cold fuel (AM5, AM6); engines that relight only where real ones can (AM7, AM8). The agent's lean on order: glide, Mayday, cold fuel,
   relight.
-- **One thing is already settled**: since Framework 0.683.1, an aircraft with every engine out comes down on the tile it is over, not back
-  where it took off. AM1 builds on that.
+- **An aircraft with every engine out glides to the best place it can reach** (Framework 0.979.0). Before that it came down on the tile it was
+  over (0.683.1), and before that back where it took off.
 - **A correction to that fix's story.** On 14 Dec 2026 the agent told the owner the C-17's engines "restarted". The save does not show that: the
   events after the engines stopped are the battery's starting power falling, with no alternator turning [code: Systems_Turbine.xml,
   turbineStart]. What the code does do is worse in its own way: a starved engine counts as running again the moment the fuel thaws, an
@@ -29,7 +30,9 @@ read in our code or Vehicle Framework's on 14 Dec 2026; **[S]** a source read fo
 - **Only the player's aircraft are affected.** Other factions' vehicles stand still in their systems while off a map [code:
   WorldObjectComp_PhobosFlightSystems], so none of this can reach them. See [Other factions' aircraft](#other-factions-aircraft).
 
-## What is there now [code]
+## What was there before am-s1 [code]
+
+As read on 14 Dec 2026. Since Framework 0.979.0 the row "Every engine out" is the glide of AM1, and `DeadStick` is gone.
 
 | Piece | Where | What it does today |
 | --- | --- | --- |
@@ -132,6 +135,60 @@ else the place it can land. Kept as derived state on the flight, saved where a l
 **AM9 [A].** The aircraft's Systems tab shows, for each engine out, why it stopped and what it waits for ("waits to relight: below 6,000 m";
 "waits for the fuel to thaw"). Every text here stays in the game world: no mod, setting or signal named (the rules on words).
 
+## What am-s1 built, and how it differs
+
+Slice `am-s1`: Framework 0.979.0 and D'thorga Vehicles 0.193.1, 29 Dec 2026, on the owner's go of the same day. Test rows 3430 to 3439. The figures and words below are the
+agent's [A], for the owner to revise.
+
+| Row | What was built | What differs, or was chosen [A] |
+| --- | --- | --- |
+| AM1 | With every engine out, an aircraft of the player's makes for the best place it can reach: home, else a friendly town, else open land. Its reach is its height over that place's ground times its glide figure. Ground on the way that stands higher than it would be there blocks it. With nowhere in reach it comes down where it is and crashes | **A friendly town is any that is not hostile** [O, `am-glide-friends`]. Of open land it takes the smoothest, and the nearer of two alike. Its height follows from how far it has come, so nothing is counted down and nothing drifts. Holes in the airframe shorten the glide, as over a map |
+| AM1 | **Barren country, then an enemy's ground, are the last two choices before a crash** [O: "A hostile town or environment is only the last choice; Rimworld is a story maker, first and foremost"]. The letter says there is nowhere better | Barren is the game's own mark for an extreme biome: ice sheet, sea ice, glacial plain, extreme desert. An enemy's ground is any tile a hostile faction holds. The design refused both |
+| AM1 | **Open land costs the aircraft by how rough it is** [O, `am-rough-ground`], and hurts the people aboard. See [the table](#what-the-land-costs) | Not in the design. The words beside the pointer and in the letter say the cost before the landing |
+| AM1 | **Choose where to land**, on the aircraft: a dashed ring as far as it glides, and beside the pointer what the place costs, whose it is, or why it cannot land there | As often as the player likes, each time from the height it has left |
+| AM1 | Over a home with a map, an aircraft on our flight comes in over the edge, already coming down, and lands as over any map (`ar-s4`) | It keeps at least 0.4 of its height over the map, so there is time to choose. Other authors' aircraft land there as a caravan |
+| AM1 | **An empty tank glides too.** Before, Vehicle Framework crashed an aircraft the moment its tank was empty | The glide begins on the last few drops, and a glide burns none. Vehicle Framework's crash itself is never skipped: other mods take note as it is asked for |
+| AM1 | **Shot down with only its engines gone, it glides.** With its controls or airframe gone it crashes, as before | Not in the design. It follows from AM1: such an aircraft can still be steered |
+| AM2 | A letter the first time in a flight: why, how high, how far it can go, where it is making for and when it will be down. A message for each change after that. Two entries in its logbook | An engine that stops, runs and stops again brings a message, not a second letter |
+| AM9 | A row on the Systems tab for each engine that has stopped, with why; under the mouse, what it waits for | "Below 6,000 m" waits for AM7: today a stopped engine still runs as soon as it has fuel |
+
+- **An engine that runs again on the way down** makes it an ordinary flight to the same place. AM7 will say where an engine may run again, and AM8 gives back the journey.
+- **Where it crashes, it takes as long over it as its glide would have lasted**, so AM7's relight has its window there too.
+- **Orders that need an engine stay in view, greyed with the reason**: Launch, the mission, the hold, home, the escort and the burner.
+- **With "Fuel and oil faults stop aircraft engines" off, none of this happens**, and an empty tank is Vehicle Framework's crash again.
+- **The rule is in the vehicle part, not the Framework's core** (`src/PhobosFramework.Vehicles/Rules/GlideRule.cs`), since the rule on where code lives changed on 28 Dec 2026. It is game-free and
+  tested outside the game (`GlideRuleTests`).
+- **Known and left**: Vehicle Framework's own "has arrived" message still shows as one lands.
+
+### What the land costs
+
+By the tile alone, never by chance (`RoughGroundRule`, every figure [A]); behind the existing setting "Rough landings". A town's ground, or home's, counts as flat.
+
+| The land | How rough, 0 to 1 |
+| --- | --- |
+| Small hills, large hills, mountains | 0.15, 0.35, 0.65 |
+| Marsh | up to 0.35, by the tile's swampiness |
+| Trees | up to 0.5, reached where they stand on a tenth of the ground: 0.33 in a temperate forest, 0.5 in a boreal one, 0.03 in a desert |
+| Two or three of these | Each takes its share of what the others left smooth |
+| A road there; an aircraft on rotors | Each halves it |
+
+The landing gear loses 4% of one part, and up to 20% more. From 0.1 up, every part loses 0.3 times the roughness of its full health, less for a practised pilot, and each person
+aboard takes 8 times it in blunt harm. So flat forest costs a tenth, and a mountain wood a quarter.
+
+**The glide figures** [A unless marked], one for each kind of aircraft (the owner's `am-glide-figure`). A search of 29 Dec 2026 found no published figure for any but the Osprey.
+
+| Aircraft | Metres forward for each metre down | Metres a second |
+| --- | --- | --- |
+| C-17 | 17 | 110 |
+| C-27J, C-130, C-295, and any other on wings | 14 | 62 |
+| A-10 | 11 | 80 |
+| Prowler | 10 | 100 |
+| Su-25, and any other jet on the same frameworks | 9 | 95 |
+| Harrier | 6 | 110 |
+| V-22 Osprey, between places | 4.5 [S: Wikipedia, in [its record](vehicle-osprey.md)] | 85 |
+| V-22 Osprey, over a map | 14 [O, `am-osprey-glide`: time to choose the ground] | 62 |
+| Every helicopter | 4 | 30 |
+
 ## How it flows
 
 ```mermaid
@@ -181,7 +238,7 @@ The vehicle rules ask each mechanic what it does on a vehicle in a raid on us, o
   aircraft run no systems there [code]. On a map, an engine-out aircraft already falls under the flight model's own rules.
 - **Captured:** it becomes the player's, and all of this applies to it from its next flight.
 - **What a next game would need** (the shared rule on building for every game): the glide reach, the cold-fuel rule and the relight envelope
-  are game-free figures and belong in the Framework's `Rules/` (a `GlideRule`, an `AirmanshipRule`), tested outside the game. Only the
+  are game-free figures in a `Rules/` folder (`GlideRule`, and an `AirmanshipRule` to come), tested outside the game. Only the
   world-map flight and its orders are RimWorld's.
 
 ## Its cost
@@ -208,6 +265,14 @@ All seven cards were answered on 14 Dec 2026, on the Companion's Decisions page 
 | `am-mayday-answer` | Friends come; the storyteller may send others |
 | `am-relight-risk` | Moderate: the relight rules get their own setting, on |
 | `am-winds-aloft` | Later, in a record of their own |
+
+Three more, asked as am-s1 was built, were answered on 29 Dec 2026 [O], each the agent's lean:
+
+| Card | The owner's answer | What was offered beside it |
+| --- | --- | --- |
+| `am-glide-friends` | Any town that is not hostile. "A hostile town or environment is only the last choice; Rimworld is a story maker, first and foremost ^ ^" | Allies only |
+| `am-osprey-glide` | Real between places (4.5), longer over a map (14) | Real everywhere; 14 everywhere |
+| `am-rough-ground` | Yes, by the land | No, it lands unhurt |
 
 ## Sources
 

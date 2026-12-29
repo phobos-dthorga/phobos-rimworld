@@ -84,13 +84,13 @@ public static class VehiclePractice
         return best;
     }
 
-    /// <summary>What a landing's wear is multiplied by for the pilot at the controls now.</summary>
-    public static float LandingFactor(VehiclePawn vehicle)
+    /// <summary>What a landing's wear is multiplied by for the pilot at the controls now. <paramref name="noting"/> is false where it is only shown.</summary>
+    public static float LandingFactor(VehiclePawn vehicle, bool noting = true)
     {
         float share = Share(vehicle);
         if (share <= 0f) return 1f;
         float factor = (float)PracticeRule.Factor(share, LandingBestFactor);
-        if (Seen.Wants("vehicles.practice", vehicle, "landing"))
+        if (noting && Seen.Wants("vehicles.practice", vehicle, "landing"))
         {
             Seen.Note("vehicles.practice", vehicle, "landing wear x" + factor.ToString("0.00"), "landing", new[] { new KeyValuePair<string, double>("factor", factor) });
         }

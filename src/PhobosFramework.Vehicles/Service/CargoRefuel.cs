@@ -242,18 +242,24 @@ public static class CargoRefuel
 
     /// <summary>Why an aircraft cannot set down on this tile to refuel, or null when it can. It needs open land: not water, not a
     /// mountain range, and not ground held by a faction hostile to the player (agent defaults, 18 Nov 2026).</summary>
-    public static string? NoLandingReason(PlanetTile tile)
+    public static string? NoLandingReason(PlanetTile tile) => NoGroundReason(tile) ?? (HostileAt(tile) is { } thing
+        ? "PhobosVehicleSystems_FlightRefuelNoLandingHostile".Translate(thing.LabelShort.Named("PLACE")).Resolve() : null);
+
+    /// <summary>Why nothing could set down on this tile whoever holds it, or null: no ground, water, or a mountain range.</summary>
+    public static string? NoGroundReason(PlanetTile tile)
     {
         if (!tile.Valid || Find.WorldGrid == null || tile.LayerDef == null || tile.LayerDef.isSpace)
             return "PhobosVehicleSystems_FlightRefuelNoLandingSpace".Translate().Resolve();
         Tile ground = Find.WorldGrid[tile];
         if (ground.WaterCovered) return "PhobosVehicleSystems_FlightRefuelNoLandingWater".Translate().Resolve();
-        if (ground.hilliness == Hilliness.Impassable) return "PhobosVehicleSystems_FlightRefuelNoLandingMountains".Translate().Resolve();
+        return ground.hilliness == Hilliness.Impassable ? "PhobosVehicleSystems_FlightRefuelNoLandingMountains".Translate().Resolve() : null;
+    }
+
+    /// <summary>What a faction hostile to the player holds on this tile, or null.</summary>
+    public static WorldObject? HostileAt(PlanetTile tile)
+    {
         foreach (WorldObject thing in Find.WorldObjects.ObjectsAt(tile))
-        {
-            if (thing.Faction != null && thing.Faction.HostileTo(Faction.OfPlayer))
-                return "PhobosVehicleSystems_FlightRefuelNoLandingHostile".Translate(thing.LabelShort.Named("PLACE")).Resolve();
-        }
+            if (thing.Faction != null && thing.Faction.HostileTo(Faction.OfPlayer)) return thing;
         return null;
     }
 

@@ -192,6 +192,24 @@ public partial class ITab_VehicleSystems
     }
 
     /// <summary>
+    /// A row for each engine that gives nothing, saying why it stopped, and under the mouse what it waits for (Framework 0.979.0; AM9 in
+    /// docs/development/airmanship.md). Nothing while they all run.
+    /// </summary>
+    static void DrawEnginesOut(CompPhobosVehicleSystems comp, Powertrain train, ref float y, float width, float x)
+    {
+        // The word begins where it does on a row from the card's own edge, whatever this row's left edge.
+        float inner = width - x, share = (width * WordAfterShortName - x) / inner;
+        foreach ((string engine, EngineStop stop) in EngineStops.Out(comp, train))
+        {
+            string label = engine.CapitalizeFirst(), word = EngineStops.Word(stop);
+            Rect row = WordRow(ref y, inner, label, word, PhobosWidgets.Bad, "", share, out bool cut, x);
+            if (Mouse.IsOver(row)) WordTip(row, label, word, cut, EngineStops.Waits(comp, stop));
+            string kind = stop.ToString();
+            if (Seen.Wants("vehicles.engine-stopped-row", comp.Vehicle, kind)) Seen.Note("vehicles.engine-stopped-row", comp.Vehicle, engine, kind);
+        }
+    }
+
+    /// <summary>
     /// For engineers, what a turbine's bled air costs it (the share harder it works for the same thrust), and its lift for a hover
     /// against what a hover needs at this weight, with whether it can hover as the row's word.
     /// </summary>
@@ -222,6 +240,7 @@ public partial class ITab_VehicleSystems
     static void DrawTurbineNow(CompPhobosVehicleSystems comp, Powertrain train, ref float y, float width, bool engineer, bool temperature, bool engines, float x)
     {
         DrawTurbineRows(train, ref y, width, temperature, engines, x);
+        DrawEnginesOut(comp, train, ref y, width, x);
         if (!train.Ground)
         {
             DrawLedger(comp, ref y, width, engineer, x);

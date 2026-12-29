@@ -82,6 +82,10 @@
       <designMetres>7000</designMetres>
       <ceilingMetres>15240</ceilingMetres>
       <lift>Jet</lift>
+      <!-- With its engine out between places: small wings that need its jets to land, so a poor glider. Authored (no published figure was found,
+           29 Dec 2026). -->
+      <glideFigure>6</glideFigure>
+      <glideMetresPerSecond>110</glideMetresPerSecond>
     </cruise>
     <!-- Avionics (Framework 0.110.0): the AV-8B's fit as the record gives it (agent defaults; secondary sources: an inertial navigation set and
          moving map, angle-rate bombing and a head-up display, the Night Attack Harrier's infrared sensor, a radar warning receiver, chaff and

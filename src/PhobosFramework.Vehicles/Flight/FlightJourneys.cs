@@ -83,15 +83,29 @@ public static class FlightArrival
     public static bool Enter(VehiclePawn vehicle, Map map, ArrivalIntent intent, IntVec3 landCell, Rot4 landRot)
     {
         if (vehicle.GetComp<CompPhobosFlight>() is not { } flight || map == null) return false;
-        PlanetTile cameFrom = FlightLegs.From(vehicle);
-        double bearing = cameFrom.Valid && cameFrom != map.Tile ? Find.WorldGrid.GetHeadingFromTo(map.Tile, cameFrom) : Rand.Range(0f, 360f);
-        if (!EnterAt(vehicle, map, bearing, out float px, out float pz, out double inward)) return false;
+        if (!EnterAt(vehicle, map, BearingOf(map, FlightLegs.From(vehicle)), out float px, out float pz, out double inward)) return false;
         if (Seen.On)
         {
             string variant = intent.ToString();
             if (Seen.Wants("aircraft.flight-arrived", vehicle, variant)) Seen.Note("aircraft.flight-arrived", vehicle, variant: variant);
         }
         Order(vehicle, flight, map, intent, landCell, landRot, px, pz, inward);
+        return true;
+    }
+
+    /// <summary>The way, from the map's middle, to the place it flew in from; any way at all when that is not known.</summary>
+    static double BearingOf(Map map, PlanetTile cameFrom) =>
+        cameFrom.Valid && cameFrom != map.Tile ? Find.WorldGrid.GetHeadingFromTo(map.Tile, cameFrom) : Rand.Range(0f, 360f);
+
+    /// <summary>
+    /// The same with no engine (Framework 0.979.0, AM1): over the edge on the side it glided in from, at the height it still has, already coming down. False
+    /// when it could not be put there.
+    /// </summary>
+    public static bool EnterGliding(VehiclePawn vehicle, Map map, PlanetTile cameFrom, double metres, string why)
+    {
+        if (vehicle.GetComp<CompPhobosFlight>() is not { } flight || !EnterAt(vehicle, map, BearingOf(map, cameFrom))) return false;
+        flight.ComeInGliding(metres - Phobos.Framework.WorldMap.TileAir.ElevationMetres(map), why);
+        vehicle.EventRegistry[VehicleEventDefOf.AerialVehicleLanding].ExecuteEvents();
         return true;
     }
 

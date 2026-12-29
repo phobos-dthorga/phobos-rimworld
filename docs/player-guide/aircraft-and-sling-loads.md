@@ -75,19 +75,21 @@ guide](README.md).
   again from the fittings window.
 - **Every aircraft and boat has a lamp bracket** for **work lamps**, to light a parked aircraft or a deck for night work.
 - **Helicopters can carry a searchlight** (the Osprey and C-27J on their searchlight turret), lighting the ground ahead of the nose.
-  People work in it as by day, and under Combat Extended your shooters see who stands in it. It draws heavily.
+  People work in it as by day, and under Combat Extended shooters see who stands there. It draws heavily.
 
 ## Engines, controls and fuel tanks
 
 - **Hydraulic controls go heavy** if the fluid leaks or the pump is hit, and it flies slower. A service tops the fluid up.
 - **An engine out slows it to 0.8 of its speed.** **A damaged turbine gives less power** (down to about half), so a shot-up aircraft
-  climbs and hovers weaker before an engine stops.
+  climbs and hovers weaker.
 - **Each engine has its own fuel pump, oil pump and sump**: a ruined fuel pump stops it, and an engine run with no oil pressure seizes
   within hours. **Have it serviced when the oil is low.**
 - **Jet fuel freezes below about -52 °C**, on a long flight high over a very cold place or parked in deep cold: every engine stops.
-- **With every engine stopped on the world map**, it glides down and lands below; over water or impassable mountains it crashes.
+- **With every engine stopped on the world map**, or no fuel left, it glides home if it can, else to a town not hostile to you, else to
+  the smoothest open land; an enemy's ground comes last. Rough land damages it and hurts people. **Choose where to land** sends it
+  elsewhere and says the cost. With nowhere in reach it crashes.
 - **A twin jet with an engine out** (A-10, Su-25, Prowler) dodges up to 15% less fire and burns up to 7.5% more. **A twin helicopter's
-  emergency power opens only with an engine out**, so a very heavy hover in hot or thin air may strain both.
+  emergency power opens only with an engine out**, so a heavy hover in hot or thin air may strain both.
 - **Twins keep a tank on each side, with a cross-feed button**:
 
 | Cross-feed | What it does |

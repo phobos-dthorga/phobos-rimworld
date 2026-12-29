@@ -77,5 +77,8 @@ public static class EngineFeedRule
     /// the total air temperature's rise, T × 0.2 M² for air (γ = 1.4).</summary>
     public static double RamRise(double airCelsius, double mach) => Math.Max(0, airCelsius + KelvinOffset) * 0.2 * mach * mach;
 
+    /// <summary>The speed of sound taken for turning a slow aircraft's speed into a Mach number, metres a second: about what it is at 5 km up.</summary>
+    public const double SoundMetresPerSecond = 320;
+
     static double Clamp01(double value) => value < 0 ? 0 : value > 1 ? 1 : value;
 }

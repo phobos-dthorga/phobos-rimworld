@@ -693,7 +693,7 @@ public partial class CompPhobosFlight
     }
 
     /// <summary>Every part loses a share of its full health; a practised pilot saves some of it.</summary>
-    static void HurtParts(VehiclePawn v, float share)
+    internal static void HurtParts(VehiclePawn v, float share)
     {
         if (VehicleSystemsMod.Settings.showOnly) return;
         share *= VehiclePractice.LandingFactor(v);

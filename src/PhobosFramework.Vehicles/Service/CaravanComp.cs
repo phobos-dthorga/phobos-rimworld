@@ -273,6 +273,9 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
     /// <summary>The side whose town the flight took off from, which knows it (Framework 0.704.0), or null: set at the first look after take-off.</summary>
     Faction? skyClearedBy;
 
+    /// <summary>The fuel that counts as none at the rate it burns now (<see cref="WorldGlide.Tick"/>). Derived, never saved.</summary>
+    float dryBelow = float.NaN;
+
     /// <summary>The sites and the other aircraft whose radars the warning receiver hears now (slice 23 of the 6 Dec 2026 round, FDP3): each is told once, until it is out of hearing again.</summary>
     List<int>? heardSites, heardAboard;
 
@@ -299,7 +302,14 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
 
     /// <summary>How plainly it shows to a radar now, where that is worth a line (Framework 0.931.0; <see cref="AircraftSignature"/>), and its sensors
     /// (0.939.0; <see cref="AircraftSensors"/>).</summary>
-    public override string? CompInspectStringExtra() => Systems() is { } systems ? AircraftSensors.WithSignature(systems.Vehicle) : null;
+    public override string? CompInspectStringExtra()
+    {
+        if (Systems() is not { } systems) return null;
+        string? shows = AircraftSensors.WithSignature(systems.Vehicle);
+        // Framework 0.979.0 (AM2): gliding, where it makes for and how high it still is, first.
+        if (parent is not AerialVehicleInFlight flight || WorldGlide.Inspect(flight) is not { } gliding) return shows;
+        return shows.NullOrEmpty() ? gliding : gliding + "\n" + shows;
+    }
 
     public override void PostExposeData()
     {
@@ -320,6 +330,8 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
         // and a reference check for every other flight).
         if (Systems() is { LandedRefuelUntil: > 0 } holding && parent is AerialVehicleInFlight held)
             CargoRefuel.HoldTick(held, holding.Vehicle, holding);
+        // Framework 0.979.0 (AM1): one about to run dry begins to glide on its last drops.
+        if (parent is AerialVehicleInFlight { Vehicle: not null, Flying: true } aloft && Systems() is { } engines) WorldGlide.Tick(aloft, engines, ref dryBelow);
         if ((Find.TickManager.TicksGame + parent.ID) % GenTicks.TickRareInterval != 0) return;
         if (parent is not AerialVehicleInFlight flight || Systems() is not { } comp) return;
         // Framework 0.181.0 (EM25): a flight is a journey for the logbook, as a convoy's is.
@@ -327,18 +339,20 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
         // A stop for fuel: down on the ground, the systems run as for a vehicle standing still.
         if (!flight.Flying && comp.LandedRefuelUntil <= 0) return;
         using (PhobosTiming.Measure("vehicle rare tick / in flight")) comp.UpdateNow();
+        // Framework 0.979.0 (AM1; Framework 0.360.0 and the vehicle standard, batch 3, before it): with every engine out it glides, and nothing else re-routes it.
+        bool gliding = flight.Flying && WorldGlide.Look(flight, comp);
+        if (!gliding) dryBelow = comp.Vehicle.CompFueledTravel is { } fuel ? WorldGlide.LastDropsOf(comp.Vehicle, fuel) : float.NaN;
         // UA4 (Framework 0.545.0): a round flown with nobody aboard keeps its leg while its orders reach it.
-        if (flight.Flying) comp.Vehicle.GetComp<CompPhobosRound>()?.LinkLook(flight);
+        if (flight.Flying && !gliding) comp.Vehicle.GetComp<CompPhobosRound>()?.LinkLook(flight);
         if (flight.Flying) Seen.Note("aircraft.systems-run-in-flight", comp.Vehicle);
         if (flight.Flying && Seen.On) comp.Vehicle.GetComp<CompPhobosDispensers>()?.NoteSizeInFlight();
         // Avionics A4: judged once it is down on a map (RoughLandings).
         if (flight.Flying) comp.ArrivingFromWorld = true;
+        if (gliding) return;
         using (PhobosTiming.Measure("aircraft refuel from cargo")) CargoRefuel.FlightLook(flight, comp.Vehicle, comp);
         // Framework 0.142.0: an engine lost on the way is noticed, and the leg judged again where the aircraft is.
         if (flight.Flying)
         {
-            // Framework 0.360.0 (the vehicle standard, batch 3): with every engine out it glides down where it is, and nothing else re-routes it.
-            if (DeadStick.Look(flight, comp.Vehicle, comp)) return;
             using (PhobosTiming.Measure("aircraft cruising height")) CruiseHeight.FlightLook(flight, comp.Vehicle);
             // Framework 0.357.0 (EW7): an aircraft holding station keeps its ring and turns for home on fuel.
             HoldStation.Look(flight, comp.Vehicle);
@@ -354,9 +368,11 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
         // Framework 0.357.0 (EW7): hold station over a tile, and end the hold.
         if (parent is AerialVehicleInFlight flight)
         {
-            foreach (Gizmo gizmo in HoldStation.Gizmos(flight, comp.Vehicle)) yield return gizmo;
+            // Framework 0.979.0 (AM1): gliding, where it sets down may be chosen; what needs an engine is greyed.
+            if (WorldGlide.Of(flight) != null) yield return WorldGlideControls.Point(flight);
+            foreach (Gizmo gizmo in WorldGlideControls.Greyed(flight, HoldStation.Gizmos(flight, comp.Vehicle))) yield return gizmo;
             // Framework 0.892.0 (AO1): come home, and fly a mission.
-            foreach (Gizmo gizmo in AircraftOrderGizmos.OnWorld(flight, comp.Vehicle)) yield return gizmo;
+            foreach (Gizmo gizmo in WorldGlideControls.Greyed(flight, AircraftOrderGizmos.OnWorld(flight, comp.Vehicle))) yield return gizmo;
         }
     }
 }

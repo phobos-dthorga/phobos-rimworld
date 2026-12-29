@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Rules;
+using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
 using SmashTools;
 using UnityEngine;
@@ -234,15 +235,16 @@ public class CompProperties_PhobosFlight : VehicleCompProperties
     /// <summary>
     /// How far it glides with no engine, metres forward for each metre down, and how fast, metres a second (Framework 0.923.0; AR37 in
     /// docs/development/aircraft-attack-runs.md). Left out: 14 at 62 on wings, as a transport's; 4 at 30 on rotors, a helicopter's descent with its
-    /// rotor turned by the air (all authored). How far that is over a map follows from its height and its circling speed.
+    /// rotor turned by the air (all authored). How far that is over a map follows from its height and its circling speed. Between places (Framework 0.979.0,
+    /// AM1) it glides this figure times its real height, at this speed.
     /// </summary>
     public float glideFigure = float.NaN;
     public float glideMetresPerSecond = float.NaN;
 
     /// <summary>Whether it flies on wings between its hovers, or never hovers.</summary>
     public bool OnWings => !canHover || wingBorne;
-    public float GlideFigure => !float.IsNaN(glideFigure) ? glideFigure : OnWings ? 14f : 4f;
-    public float GlideMetresPerSecond => !float.IsNaN(glideMetresPerSecond) ? glideMetresPerSecond : OnWings ? 62f : 30f;
+    public float GlideFigure => !float.IsNaN(glideFigure) ? glideFigure : (float)(OnWings ? GlideRule.WingFigure : GlideRule.RotorFigure);
+    public float GlideMetresPerSecond => !float.IsNaN(glideMetresPerSecond) ? glideMetresPerSecond : (float)(OnWings ? GlideRule.WingMetresPerSecond : GlideRule.RotorMetresPerSecond);
 
     /// <summary>The strip a rolling landing needs, cells.</summary>
     public int LandingRollCells => landingRollCells > 0 ? landingRollCells : fullRollCells;
@@ -843,6 +845,16 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         FlightRegistry.Add(this);
         StartTicking();
         SyncPosition();
+    }
+
+    /// <summary>
+    /// It has come over the map with no engine (Framework 0.979.0, AM1), just put in the air by FlightArrival: at the height it still has of the one it
+    /// flies at here, already coming down.
+    /// </summary>
+    internal void ComeInGliding(double metresOverGround, string why)
+    {
+        climb = (float)GlideRule.ComingIn(metresOverGround, 0, Props.flightHeightMetres);
+        BeginFall(why);
     }
 
     /// <summary>Why it may not be sent to this point now, or null. An invalid cell skips the point (the button asks so).</summary>
@@ -1828,7 +1840,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         }
     }
 
-    static void HurtAboard(VehiclePawn v, float harm)
+    internal static void HurtAboard(VehiclePawn v, float harm)
     {
         if (harm <= 0f || VehicleSystemsMod.Settings.showOnly) return;
         foreach (Pawn pawn in v.AllPawnsAboard.ToList())
