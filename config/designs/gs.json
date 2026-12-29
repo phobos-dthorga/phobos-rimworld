@@ -33,9 +33,8 @@
         },
         {
           "id": "gs-s1.3",
-          "name": "The export: three facings, paint masks, damage looks each cut to its part, her icon, propellers, guns and stores: all but the 105 mm gun staged on K:, 29 Dec 2026 (export_ac130u.py); they ship with her Def in gs-s2",
+          "name": "The export: three facings, paint masks, damage looks each cut to its part, her icon, propellers, guns and stores: all but the 105 mm gun staged on K:, 29 Dec 2026 (export_ac130u.py); they ship with her Def in gs-s2, in dark gunship grey (the owner, 29 Dec 2026)",
           "waits": [
-            "the owner's look at her as exported, and which grey she leaves the factory in (card ac130u-grey on the Picks page)",
             "the 105 mm gun's pick (piece gs-s1.2), to lay it on"
           ]
         },

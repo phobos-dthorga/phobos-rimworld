@@ -231,7 +231,8 @@ On the sensors list built for any aircraft ([signature and sensors](vehicle-f35b
   - **Exported and staged, 29 Dec 2026** ([what came out](../../assets/phobos-vehicles/requests/ac130u-paid-record.md#exported-and-staged)), all but the 105 mm gun, by `assets/phobos-vehicles/export_ac130u.py`: a canvas of
     4,096 x 3,072 px, in steps of 256 px as the C-27J's is ([why](vehicle-c27j.md#a-canvas-waylith-keeps-packed-built-29-dec-2026)). **`gs-s2` ships them with her Def** [A]: run the exporter with `--out`, and take the Def's
     lines from `python scripts/art/vehicle_looks.py xml` and the layout. She is wider than long, so her Def also takes `displayRotation` North and `uiIconScale` 0.75, to show all of her in the menus: the owner's answer
-    for the C-27J ("Yes, all of her", 29 Dec 2026), whose card said hers would take the same. Which grey she leaves the factory in is a card on the Picks page (`ac130u-grey`).
+    for the C-27J ("Yes, all of her", 29 Dec 2026), whose card said hers would take the same.
+  - **She leaves the factory in dark gunship grey** [O, card `ac130u-grey`, 29 Dec 2026]: her Def's `color` is (96, 103, 109). The player can repaint her.
 - **GS35. Her own sounds** [A]: four turboprops, and each gun's own voice. They wait for a go for generating.
 
 ## Thought through ahead

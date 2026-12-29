@@ -86,7 +86,7 @@ WING_JOINS, WING_ROWS, TAIL_JOIN_Y = (2117, 2683), (1441, 2030), 2878   # Where 
 GUNS = {'Gun25': (G / 'ac130u-gun-25/ac130u-gun-25-2.png', 6.6, 1.1, 2.0),
         'Gun40': (G / 'ac130u-gun-40/ac130u-gun-40-2.png', 18.9, 1.7, 2.4),
         'Gun30': (G / 'ac130u-gun-30/ac130u-gun-30-1.png', 6.6, 1.6, 2.2)}
-FITTED = ('Gun25', 'Gun40', 'HeatShields')   # What the preview cards show her with; the 30 mm takes the 25 mm's place in its own upgrade
+FITTED = ('Gun25', 'Gun40', 'HeatShields')   # What the preview cards show her with; the 30 mm replaces both smaller guns (card gs-ghostrider-guns)
 SHIELD = G / 'ac130u-heat-shield/ac130u-heat-shield-1.png'
 SHIELD_WIDTH_M, SHIELD_BEYOND_M = 0.95, 1.0   # Its width, and how far its mouth stands behind the wing
 BEHIND_WING_Y = 2400              # The pick's row between the wing's back edge and the tailplane
@@ -95,7 +95,7 @@ BOMB_LENGTH_M, BOMB_AHEAD_M = 1.8, 0.85       # Its length [S, GBU-39], and how 
 BOMBS_AT_M = (13.0, 14.0, 15.0, 16.0)         # Metres out from her centre line, each side
 WAITS_FOR = 'her Def (slice gs-s2, docs/development/vehicle-ac130u.md)'   # Take it out of the layout's entries once her Def draws them
 PREVIEW = {'soil': (92, 76, 58), 'stone': (48, 48, 52)}
-GUNSHIP_GREY = (96, 103, 109)     # A preview of her own dark grey, by eye from US Federal Standard 595's 36118 [A]; the Def's colour is gs-s2's
+GUNSHIP_GREY = (96, 103, 109)     # The owner's pick (card ac130u-grey, 29 Dec 2026), for her Def's colour in gs-s2; by eye from US Federal Standard 595's 36118 [A]
 
 
 def sha(path):
@@ -240,7 +240,7 @@ def look_card(out, layout, colour, path):
     """Her whole in one paint, over six places near, twice enlarged without smoothing."""
     armed = on_ground(dressed(out, layout, colour, FITTED, 'Propeller'), 'soil')
     other = on_ground(dressed(out, layout, colour, ('Gun30', 'SmallBombs', 'HeatShields'), 'PropellerSpin'), 'soil')
-    # The 25 mm gun, the 30 mm in its place, the 40 mm; an engine with its blades turning, its shield behind the wing, the small bombs
+    # The 25 mm gun, the 30 mm where it will stand, the 40 mm; an engine with its blades turning, its shield behind the wing, the small bombs
     views = [(armed, 2060, 800), (other, 2060, 850), (armed, 2000, 2245), (other, 1791, 1230), (other, 1791, 2060), (other, 755, 1480)]
     place, (wide, high), gap = Mapping(out), (440, 320), 20
     width = (wide * 2 + gap) * 3 + gap

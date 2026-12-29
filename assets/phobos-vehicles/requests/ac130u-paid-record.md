@@ -2,7 +2,7 @@
 
 **Status (29 Dec 2026):** every picture planned. **Her body is picked: try 1** (the owner, 29 Dec 2026, on D'thorga Companion's Picks page: "I picked try 1"). **Five of her six small parts are
 picked too** ([the picks](#the-owners-picks-of-the-small-parts)); the 105 mm gun is asked for again, in new words, and **waits for the owner to press it in D'thorga Companion**. Her propeller cost nothing. **Everything but
-that gun is exported and staged on K:** ([what came out](#exported-and-staged)); which grey she leaves the factory in is a card on the Picks page. Nothing is shipped yet.
+that gun is exported and staged on K:** ([what came out](#exported-and-staged)), and **her starting colour is the owner's pick: dark gunship grey**. Nothing is shipped yet.
 
 **Spent so far: US$2.70 of the owner's US$5.00 cap** for the whole aircraft (card `gs-picture-cap`, 29 Dec 2026). Slice `gs-s1` of [her design](../../../docs/development/vehicle-ac130u.md), rows GS2 and GS34.
 Requests: [ac130u-paid.json](ac130u-paid.json) (the body), [ac130u-parts-paid.json](ac130u-parts-paid.json) (the small parts) and
@@ -187,9 +187,10 @@ By [export_ac130u.py](../export_ac130u.py), free, on the processor, 29 Dec 2026.
 | --- | --- |
 | Body | 47.45 x 35.0 cells at 86 px a cell, on a canvas of **4,096 x 3,072 px** (sides in steps of 256 px, so the Waylith engine keeps it packed). Def: `drawSize` (47.6279, 35.7209) |
 | Paint | One paint, all of her but the glass, the outlines and the black spinners. **0 visible flecks** by `paint_check.py`, which read her named parts as its parts map |
+| Her starting colour | **Dark gunship grey, RGB (96, 103, 109)**: the owner's pick, 29 Dec 2026 ("Dark Gunship Grey", over the pale grey of the picture). By eye from US Federal Standard 595's 36118 [A]. Her Def's `color` in `gs-s2`; `colorTwo` paints nothing, so it repeats it |
 | Propellers | Four, 4.84 cells across, still and turning, on hubs at 13.21 and 6.31 cells out |
 | Damage | 13 parts and the cracked glass, each cut to its own marks |
-| Guns | 25 mm, 40 mm and 30 mm, each a picture of its own, its root hidden by her side. The 30 mm takes the 25 mm's place |
+| Guns | 25 mm, 40 mm and 30 mm, each a picture of its own, its root hidden by her side. The 30 mm stands where the 25 mm does, and replaces both it and the 40 mm (GS22, the owner's card `gs-ghostrider-guns`) |
 | Heat shields, small bombs | One picture for the four shields, one for the eight bombs |
 | Graphics memory | About **130 MiB** in all, 96 of it the body: worked out at one byte a pixel with zoom levels, not measured |
 
@@ -206,7 +207,6 @@ By [export_ac130u.py](../export_ac130u.py), free, on the processor, 29 Dec 2026.
 
 ## Owed
 
-- **The owner's pick of her grey** (card `ac130u-grey` on the Picks page): the dark gunship grey, by eye from US Federal Standard 595's 36118 [A], or the pale grey of the picture. It becomes her Def's colour in `gs-s2`.
 - The 105 mm gun laid on by the same exporter, once it is picked: a line in its `GUNS` table.
 
 - The 105 mm gun's two new tries, run by the owner from the Companion, and their pick.
