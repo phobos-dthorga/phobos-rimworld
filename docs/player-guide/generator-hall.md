@@ -16,6 +16,7 @@ D'thorga Framework. [Back to the guide](README.md).
 - **Its big repairs are done inside it, by a team, and wait until you switch it off** unless you tick **Builders switch it off for
   repairs** on the hall. And **inside a running hall the noise is deafening**. Sleepers near a running hall
   sleep badly too: keep bedrooms away from it.
+- **On a gravship a hard hit can trip it**, and the power goes out: [aboard a gravship](#aboard-a-gravship).
 - **The main bearings knock before they fail.** Failed, the hall stops until a team fits new ones, so keep the steel and components
   for it in store.
 
@@ -103,6 +104,19 @@ The jobs are offered by themselves once a reading passes its mark; builders take
 
 **A two-speed radiator fan keeps a hall cooler under load.** Select the hall and press **Upgrades**; the large hall's has two
 ([the catalogue](fittings-and-tunes.md#upgrades-for-the-yard-and-the-generator-halls)).
+
+## Aboard a gravship
+
+**Needs Odyssey.** On a ship's deck, a hard hit trips a running hall, and a running chemical works too: its safety switch cuts it off, as in a power cut.
+
+- **Two things trip it**: one blow that takes a tenth of its full hit points, or, with **Hard Burn**, being rammed at 5 g or more where it stands. Your own
+  ship's burns never do.
+- **Send a builder to reset it**: a quarter of an hour at the machine, ahead of their other construction work. Left alone, it comes back after a day.
+- **You are told**: a message, the alert **Machine needs seeing to**, an amber lamp on the machine and a line in its log.
+- **Lights, air and guns can go out together in a fight.** Keep charged batteries on the net, and put the hall deep in the ship.
+- **A ramming also damages tanks, the fuller the worse.** Below half its hit points [a tank leaks](chemistry.md#leaks-fire-and-bursting). Fight with
+  them nearly empty, or keep them far from the bow.
+- **On the ground nothing changes.** To leave this out: Options, Mod settings, D'thorga Framework, **General**, "Hard hits trip machines aboard a ship".
 
 ## Going inside for a repair
 

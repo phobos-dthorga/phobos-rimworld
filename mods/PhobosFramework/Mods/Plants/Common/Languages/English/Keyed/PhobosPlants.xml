@@ -77,12 +77,10 @@
 
   <!-- The machine's log, and what people are called for (Framework 0.427.0). -->
   <PhobosPlant_StateOff>shut off</PhobosPlant_StateOff>
+  <PhobosPlant_StateTripped>tripped by a hard hit</PhobosPlant_StateTripped>
   <PhobosPlant_LogAgo>({TIME} ago)</PhobosPlant_LogAgo>
   <PhobosPlant_LogMended>The {PART} was mended.</PhobosPlant_LogMended>
   <PhobosPlant_TroubleHot>{PART}: badly worn, and too hot to mend while it works</PhobosPlant_TroubleHot>
-  <PhobosPlant_AlertTrouble>Machine needs seeing to</PhobosPlant_AlertTrouble>
-  <PhobosPlant_AlertTroubleDesc>These machines will not come right by themselves:</PhobosPlant_AlertTroubleDesc>
-  <PhobosPlant_AlertTroubleLine>  - {BUILDING}. {TROUBLE}</PhobosPlant_AlertTroubleLine>
 
   <!-- A machine's adjustment, and who sees to it (Framework 0.438.0). -->
   <PhobosPlant_CareKept>Keep set</PhobosPlant_CareKept>

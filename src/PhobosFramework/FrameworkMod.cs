@@ -169,6 +169,11 @@ public class FrameworkSettings : ModSettings
     /// <summary>Parts of a works' machines wear, and their adjustment drifts (Plants/; the owner's words of 4 Dec 2026: "put that behind a gated setting ... By default,
     /// parts should wear though"). Off, nothing wears and blows to a machine spare its parts; what is already worn stays so until it is mended.</summary>
     public bool plantPartsWear = true;
+    /// <summary>
+    /// Whether a hard hit trips a running works or generator hall aboard a ship, and a ramming hurts a full tank (Framework 0.994.0;
+    /// docs/development/secured-aboard.md, SA11, SA13 and SA16). A high risk that starts on: the owner's card sa-machines-start of 29 Dec 2026.
+    /// </summary>
+    public bool hitsTripMachines = true;
     /// <summary>Our own buildings break down by how long they have run, not by the game's dice (Framework 0.901.0, MS17 to MS20); off by default, the owner's card.</summary>
     public bool breakdownsByUse;
     /// <summary>How fast, against what is written for each part (agent default: as written).</summary>
@@ -366,6 +371,7 @@ public class FrameworkSettings : ModSettings
         guideRead ??= new Dictionary<string, string>();
         Scribe_Values.Look(ref guideSaid, "PhobosFramework_GuideSaid", false);
         Scribe_Values.Look(ref plantPartsWear, "PhobosFramework_PlantPartsWear", true);
+        Scribe_Values.Look(ref hitsTripMachines, "PhobosFramework_HitsTripMachines", true);
         Scribe_Values.Look(ref breakdownsByUse, "PhobosFramework_BreakdownsByUse");
         Scribe_Values.Look(ref plantWearPace, "PhobosFramework_PlantWearPace", 1f);
         Scribe_Values.Look(ref storeHeaterTimes, "PhobosFramework_StoreHeaterTimes", 1f);
@@ -426,7 +432,7 @@ public interface IPhobosWorldPart
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.993.0";
+    public const string ModVersion = "0.994.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -502,6 +508,8 @@ public class FrameworkMod : SettingsBookMod
             }, Defaults.rainSoaksFields);
         Setup.SetupSettings.Tick("framework.plantPartsWear", this, () => "PhobosFramework_SettingPlantPartsWear".Translate(),
             () => "PhobosFramework_SettingPlantPartsWearDesc".Translate(), () => Settings.plantPartsWear, v => Settings.plantPartsWear = v, Defaults.plantPartsWear);
+        Setup.SetupSettings.Tick("framework.hitsTripMachines", this, () => "PhobosFramework_SettingHitsTripMachines".Translate(),
+            () => "PhobosFramework_SettingHitsTripMachinesDesc".Translate(), () => Settings.hitsTripMachines, v => Settings.hitsTripMachines = v, Defaults.hitsTripMachines);
         Setup.SetupSettings.Tick("framework.breakdownsByUse", this, () => "PhobosFramework_SettingBreakdownsByUse".Translate(),
             () => "PhobosFramework_SettingBreakdownsByUseDesc".Translate(), () => Settings.breakdownsByUse, v => Settings.breakdownsByUse = v, Defaults.breakdownsByUse);
         Setup.SetupSettings.Tick("framework.machinesSlowWhenHot", this, () => "PhobosFramework_SettingMachinesSlowWhenHot".Translate(),
@@ -801,6 +809,9 @@ public class FrameworkMod : SettingsBookMod
                     null, "PhobosFramework_SettingPlantWearPaceDesc".Translate());
                 list.Outdent();
             }
+            // Framework 0.994.0 (SA16): only with Odyssey, which has the ships.
+            if (ModsConfig.OdysseyActive)
+                list.Check("PhobosFramework_SettingHitsTripMachines".Translate(), ref s.hitsTripMachines, Defaults.hitsTripMachines, "PhobosFramework_SettingHitsTripMachinesDesc".Translate());
             // Framework 0.748.0 (tf-asphalt-heater): only where some plant has a store kept hot by a heater of its own (D'thorga Chemistry's asphalt tank), or,
             // since 0.764.0 (card tf8-heater-setting), some pipe has a heating cable.
             if (Plants.PlantNetworks.Part is { AnyHeating: true } heated)

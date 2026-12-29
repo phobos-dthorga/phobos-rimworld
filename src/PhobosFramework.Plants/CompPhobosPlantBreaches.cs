@@ -61,6 +61,21 @@ public sealed class CompPhobosPlantBreaches : ThingComp, ISteadyLook
         }
     }
 
+    /// <summary>How full the fullest of its stores that can be holed is, 0 to 1 (Framework 0.994.0, SA13).</summary>
+    public double Fullest
+    {
+        get
+        {
+            double most = 0;
+            if (comp?.Run is not { } plant) return most;
+            foreach (VesselSpec vessel in plant.Spec.vessels)
+            {
+                if (vessel.breach != null) most = Math.Max(most, PlantReading.Full(plant.VesselOf(vessel.key)));
+            }
+            return most;
+        }
+    }
+
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
         base.PostSpawnSetup(respawningAfterLoad);

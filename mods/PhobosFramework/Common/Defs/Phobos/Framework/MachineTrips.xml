@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Resetting a works or a generator hall that a hard hit tripped aboard a ship (Framework 0.994.0; docs/development/secured-aboard.md, SA12; the owner's
+       card of 29 Dec 2026: "A colonist resets it, or by itself after a day"). Construction, ahead of broken-down buildings (120): lights, air and guns may be out.
+       A quarter of an hour at the machine [authored]. -->
+
+  <JobDef>
+    <defName>PhobosFramework_ResetMachine</defName>
+    <driverClass>Phobos.Framework.Machines.JobDriver_PhobosResetMachine</driverClass>
+    <reportString>resetting TargetA.</reportString>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>PhobosFramework_ResetMachine</defName>
+    <label>reset tripped machines</label>
+    <giverClass>Phobos.Framework.Machines.WorkGiver_PhobosResetMachine</giverClass>
+    <workType>Construction</workType>
+    <verb>reset</verb>
+    <gerund>resetting</gerund>
+    <priorityInType>125</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+</Defs>

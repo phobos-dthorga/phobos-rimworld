@@ -39,7 +39,7 @@ public interface IPhobosMachineInside
 /// building writes to as well. Since Framework 0.831.0 a works' readings are one of its systems (<c>PlantReadingsWorker</c>, given at start-up): their stages
 /// carry the model's effects, and a works alone has a machine comp of its own, looked at by the works (<see cref="LookFor"/>).
 /// </remarks>
-public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, IMachineNotices, IBuildingMachine, Buildings.IPhobosWorkUse
+public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, IMachineNotices, IBuildingMachine, Buildings.IPhobosWorkUse, ITrippable
 {
     /// <summary>The longest step the integrator takes, in hours (as the vehicles' default, 1.5 minutes).</summary>
     const double StepHoursUsed = 0.025;
@@ -90,10 +90,13 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
 
     /// <summary>What happened to it: its stages, and its services.</summary>
     public readonly MachineLog<MachineLine> Log = new(LogLines, 0, LogSameGapTicks);
+    MachineLog<MachineLine> ITrippable.Log => Log;
 
     CompPowerTrader? power;
     CompRefuelable? fuel;
     CompFlickable? flick;
+    /// <summary>Whether a hard hit has tripped it, for a generator that may (a cache of its own comp, not saved).</summary>
+    CompPhobosTrip? trip;
     /// <summary>How loud it is while it runs, or null (a cache of its own comp, not saved).</summary>
     Phobos.Framework.Sounds.CompPhobosLoud? loud;
     /// <summary>Its inside's comp, or null (a cache of its own comp, not saved).</summary>
@@ -207,8 +210,21 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
     /// nought while it is stopped.</summary>
     public float WorkSpeedFactor => workSpeed;
 
-    /// <summary>Whether it is stopped: by a stage (<see cref="Effect_StopMachine"/>), or switched off to save its net's batteries.</summary>
-    public bool Stopped => stoppedByStage || shed;
+    /// <summary>Whether it is stopped: by a stage (<see cref="Effect_StopMachine"/>), switched off to save its net's batteries, or tripped by a hard hit aboard
+    /// a ship (Framework 0.994.0, SA11).</summary>
+    public bool Stopped => stoppedByStage || shed || Tripped;
+
+    /// <summary>Whether a hard hit has tripped it (<see cref="MachineTrips"/>).</summary>
+    public bool Tripped => trip is { Tripped: true };
+
+    /// <summary>A generator is at work while it gives power. A works beside it answers for itself.</summary>
+    bool ITrippable.AtWork => Generating;
+
+    void ITrippable.TripChanged(bool tripped)
+    {
+        RecacheStageEffects();
+        rest.Break();
+    }
 
     /// <summary>Whether it switched itself off to keep its net's batteries from running flat (MS8).</summary>
     public bool Shed => shed;
@@ -243,6 +259,7 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
         fuel = parent.GetComp<CompRefuelable>();
         flick = parent.GetComp<CompFlickable>();
         loud = parent.GetComp<Phobos.Framework.Sounds.CompPhobosLoud>();
+        trip = parent.GetComp<CompPhobosTrip>();
         EnsureStates();
         MapRegistry<CompPhobosMachine>.Add(parent.Map, this);
         MapRegistry<IBuildingMachine>.Add(parent.Map, this);
@@ -1047,6 +1064,7 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
     {
         EnsureStates();
         if (quieted || QuietOrders.IsHeldOff(parent)) return "PhobosFramework_MachineQuietLine".Translate().Resolve();
+        if (trip?.Line is { } tripped) return tripped;
         if (shed) return "PhobosFramework_MachineShedLine".Translate().Resolve();
         for (int s = 0; s < states!.Count; s++)
         {
@@ -1140,6 +1158,8 @@ public sealed class MachineLine : IExposable, IMachineLogLine<MachineLine>
     public const int ShedStage = -5;
     /// <summary>Back on once the batteries charged again.</summary>
     public const int BackStage = -6;
+    /// <summary>Tripped by a hard hit aboard a ship; reset by a builder; back by itself after a day (Framework 0.994.0, SA11 and SA12).</summary>
+    public const int TrippedStage = -7, ResetStage = -8, CameBackStage = -9;
 
     int tick;
     public string system = "";

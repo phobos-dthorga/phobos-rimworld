@@ -104,6 +104,18 @@ public sealed class PlantSounds
             Moment(PlantSoundKind.Trips);
             Seen.Note("framework.plant-power-lost", parent);
         }
+        Hush();
+    }
+
+    /// <summary>A hard hit has tripped it (Framework 0.994.0): the same, with its power still there.</summary>
+    public void Tripped()
+    {
+        Moment(PlantSoundKind.Trips);
+        Hush();
+    }
+
+    void Hush()
+    {
         for (int i = 0; i < going.Length; i++)
         {
             if (run.StopsWithPower(i)) going[i]?.End();

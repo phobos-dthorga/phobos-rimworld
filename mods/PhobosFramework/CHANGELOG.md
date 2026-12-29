@@ -4,6 +4,37 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.994.0] - 2026-12-30 - Draft
+
+A hard hit trips our works and generators aboard a gravship (docs/development/secured-aboard.md, SA11 to SA16): slice hb-s6.3, on the owner's go of 30 Dec 2026 and their cards of 29 Dec 2026. How hard a hit must be, how
+long a machine stays off, what a ramming does to a tank, and the texts are agent-authored, with rule tests. One new setting: **Hard hits trip machines aboard a ship**, on, on the page General. It is a high risk that
+starts on, by the owner's choice.
+
+### Added
+
+- **On a gravship, a hard hit switches off a running works or generator hall**, as a power cut does. One blow must take a tenth of its full hit points, or, with Hard Burn, another ship must ram yours at 5 g or more where the machine stands. Your own ship's burns never trip anything. Needs Odyssey.
+- **A builder resets it in a quarter of an hour**, ahead of their other construction work. Left alone, it comes back by itself after a day.
+- **A tripped machine is easy to find.** A message says so, the alert Machine needs seeing to names it, an amber lamp burns on it, and its log keeps the hour.
+- **A ramming damages tanks, and a full one the most.** Below half its hit points a tank leaks, as it always has. An empty one rides it out.
+- The guide's chapter on the generator hall has a section, Aboard a gravship.
+
+### Changed
+
+- The alert Machine needs seeing to now begins with "These machines are stopped, harmed or waiting for somebody", since a tripped machine does come back by itself.
+
+### Fixed
+
+- **Machine needs seeing to works without D'thorga Chemistry again.** Since 0.958.0 the alert was missing in a game without that mod, so a generator hall in trouble was named by nobody, and your letters from home left it out.
+
+### Save compatibility
+
+- Safe to update mid-game. A machine that is tripped when you go back to an older version simply runs again.
+
+### For modders
+
+- **A comp that says it is an ITrippable** answers whether its machine is at work, and is told when it trips and when it comes back. The Framework gives the trip to generator halls and to plants with machinery of their own, so no Def lists it.
+- IPhobosPlantsPart has a new member, IsWorks: whether a building's plant has machinery of its own.
+
 ## [0.993.0] - 2026-12-30 - Draft
 
 Vehicles aboard a gravship are chained down, or they slide (docs/development/secured-aboard.md, SA1 to SA9): slice hb-s6.1 and slice hb-s6.2, on the owner's go of 30 Dec 2026 and their cards of 29 Dec 2026. The work it

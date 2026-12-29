@@ -1,11 +1,11 @@
 # Secured aboard: chains for vehicles on a ship, and machines that feel a hit (29 Dec 2026)
 
-**Status (30 Dec 2026):** **pieces 1 and 2 of 3 are built** (D'thorga Framework 0.993.0, [as built](#pieces-1-and-2-as-built)): the jolt, the chains, the
-slide, and the game's own rough landing. Piece 3, machines that feel a hit, is not. The go is the owner's of 30 Dec 2026: "go through, `hb-s5`, towards,
-`hb-s6`, sequentially". It is slice `hb-s6` of `config/designs/hb.json`, in three pieces ([the slice](#the-slice-in-three-pieces)). **The owner answered its
-five cards on 29 Dec** ([the cards](#the-cards)), two of them against the agent's lean: a sliding vehicle hits people with its full weight, and both settings
-start on. **Built before the owner's own look at a fight**, which card `hb-vehicles-thrown` ("See it first") asked for and which nobody has reported: the
-agent read the later go as covering it. [What to look for](#the-owners-look-first) still stands, and may change what is built.
+**Status (30 Dec 2026):** **all three pieces are built** (D'thorga Framework 0.993.0 and 0.994.0): the jolt, the chains, the slide and the game's own rough
+landing ([as built](#pieces-1-and-2-as-built)), and machines that feel a hit ([as built](#piece-3-as-built)). The go is the owner's of 30 Dec 2026: "go
+through, `hb-s5`, towards, `hb-s6`, sequentially". It is slice `hb-s6` of `config/designs/hb.json`. **The owner answered its five cards on 29 Dec**
+([the cards](#the-cards)), two of them against the agent's lean: a sliding vehicle hits people with its full weight, and both settings start on. **Built
+before the owner's own look at a fight**, which card `hb-vehicles-thrown` ("See it first") asked for and which nobody has reported: the agent read the later
+go as covering it. [What to look for](#the-owners-look-first) still stands, and may change what is built. The binders (SA10) wait for the low loader.
 
 **The owner's words:** "Chains, and our machines feel a hit too" (card `hb-chains`, 29 Dec 2026), to their own question: "Can we take
 advantageous use of this in anyway too, in order to make our mod(s) more realistic?" The card's option read: colonists chain a parked
@@ -128,6 +128,30 @@ slide) and `Service/HardBurnVehicles.cs` (SA7). `JoltRule` and `DeckSlideRule` h
 - **Cost as built:** nothing until a jolt; then one walk over that map's vehicles, and up to six moves for each loose one. With Hard Burn, one more look each time
   it asks who is strapped in, moves somebody or closes a bulkhead on something.
 
+## Piece 3 as built
+
+D'thorga Framework 0.994.0, 30 Dec 2026; test rows 3588 to 3595. SA11 to SA16 as planned, in `src/PhobosFramework/Machines/MachineTrips.cs` (the trip, its
+comp, the reset job) and `src/PhobosFramework.Plants/TankJolts.cs` (the tanks). `MachineTripRule` has the sums. What differs, or was not said:
+
+- **What gets it**: every building of ours whose plant has machinery of its own, and both generator halls. They are given it as the game starts, only with
+  Odyssey, so no Def lists it. The pulp vat, the wood chipper, the dry dock and our computers are neither works nor generators and do not trip.
+- **Only what is at work trips**: a generator hall while it gives power, a works while it draws electricity of its own. So a lime kiln that needs none has
+  nothing to trip, and neither has a works at rest.
+- **A tank on a generator hall goes on** when the hall trips: it is no works.
+- **Where it stands is its middle cell**, for the ship's floor and for how hard a ramming is felt.
+- **A blow is one hit as the game counts it**, after armour and the like. An explosion hits a building once, however many of its cells it covers.
+- **A builder resets it**: Construction, ahead of broken-down buildings, a quarter of an hour, one pair of hands.
+- **It is told four ways**: the message (one for a ramming, however many tripped), the alert, the amber lamp a works in trouble has, and a line in the
+  building's log. A works' window and the Machine tab say it too.
+- **The one alert moved to the core.** "Machine needs seeing to" and a home's reports of its machines were loaded only with D'thorga Chemistry, since the plants
+  became a part of their own (0.958.0). A generator hall or a computer in a game without it was named by nobody.
+- **"Figures only, no consequences" stands trips down too**, as it does every stop. Switched off in a fight, the setting brings a tripped machine back within a
+  few seconds.
+- **A tank's damage is dealt as a blow**, so a tank already nearly gone may be destroyed by it, and then bursts by the rule that was there.
+- **For testing**: the dev action "Machine: trip it", anywhere, and "Ship: a ramming of 4 g at the pointer", which is felt as up to 12 g beside it.
+- **Cost as built:** one comparison for each blow to such a machine, one walk over the map's few works, halls and tanks at a ramming, and a look every 250 ticks
+  at one that has tripped. Nothing else.
+
 ## How hard a loose vehicle hits
 
 By `OverrunRule` as it stands: 4 damage for each tonne at each cell a second, 5 at least and 400 at most; the vehicle takes half
@@ -179,7 +203,7 @@ Asked on 29 Dec 2026 and **answered by the owner the same day** [O]. `sa-slide-p
 | --- | --- | --- | --- |
 | `hb-s6.1` | **The jolt and the chains**: Hard Burn as a source, chaining by hand, the slide, who is told, the first setting | SA1, SA2, SA4 to SA9, SA16 to SA18 | **Built**, Framework 0.993.0 |
 | `hb-s6.2` | **A rough landing jolts too**, for players without Hard Burn | SA3 | **Built**, Framework 0.993.0 |
-| `hb-s6.3` | **Machines feel it**: works and generators trip and are reset, full tanks are hurt by a ramming, the second setting | SA11 to SA15, SA16 | `hb-s6.1` |
+| `hb-s6.3` | **Machines feel it**: works and generators trip and are reset, full tanks are hurt by a ramming, the second setting | SA11 to SA15, SA16 | **Built**, Framework 0.994.0 |
 
 SA10 (the binders) comes with whichever of `ll-s1` and `hb-s6.1` is built second, since both need the chains' picture.
 
@@ -228,6 +252,10 @@ Numbers are taken from the claims board when a piece is built.
 8. With the second setting on: a shell on a running works trips it; the lamp, the alert, the reset. A burn does not.
 9. A ramming beside a full tank and an empty one: the full one is hurt, the empty one is not.
 10. A save made mid-slide, with a vehicle chained and a machine tripped, loads with all as it was.
+
+**Waiting on the Decisions page since 30 Dec 2026**, all three asked once it was built: `hb-fight-look` (is the sliding right, once a fight has been watched),
+`sa-secure-all` (one button that has everything loose chained down; the lean is yes) and `sa-trips-on-ground` (whether a hard hit trips a machine on the ground
+too; the lean is no, SA15).
 
 ## Thought through ahead
 

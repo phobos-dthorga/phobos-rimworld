@@ -188,7 +188,7 @@ The list is `config/designs/hb.json`. Each has the four questions answered in it
 | `hb-s3` | **Our goods at its stations: the table.** Which goods of ours at which of its 18 trader kinds, written [here](#hb-s3-our-goods-at-its-stations-the-table) and put to the owner by card | HB12 | **Written** 29 Dec 2026, with five cards |
 | `hb-s4` | **Our goods at its stations: the rows** in `config/trade-stock.json` and the XML patch, loaded only with Hard Burn | HB12 | **Built**, Framework 0.987.0 and Signals and Society 0.602.0 ([as built](#hb-s4-as-built)) |
 | `hb-s5` | **One seam for things in orbit.** What RD33 counts as found agrees with Hard Burn's own finding; RD34 is designed again on the seam, with its warning before a strike on anything not hostile; FA72 reads it. Four pieces: [things in orbit](things-in-orbit.md) | HB11, TO1 to TO18 | **Built**, Signals and Society 0.603.0 to 0.606.0 |
-| `hb-s6` | **Chains for vehicles aboard, and machines of ours that feel a hit** (a running works or generator trips, a tank may leak), each part behind its own setting. Three pieces: [secured aboard](secured-aboard.md) | HB2, HB16, SA1 to SA18 | **Pieces 1 and 2 built**, Framework 0.993.0; piece 3 is next (its five cards are answered) |
+| `hb-s6` | **Chains for vehicles aboard, and machines of ours that feel a hit** (a running works or generator trips, a tank may leak), each part behind its own setting. Three pieces: [secured aboard](secured-aboard.md) | HB2, HB16, SA1 to SA18 | **Built**, Framework 0.993.0 and 0.994.0; the binders (SA10) wait for the low loader |
 
 ### hb-s1 as built
 

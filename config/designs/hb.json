@@ -306,6 +306,22 @@
           "name": "Machines feel it: works and generators trip and are reset, a ramming hurts a full tank, the second setting",
           "rows": [
             "SA11-SA15"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.994.0"
+            }
+          ],
+          "tests": [
+            "3588",
+            "3589",
+            "3590",
+            "3591",
+            "3592",
+            "3593",
+            "3594",
+            "3595"
           ]
         }
       ]

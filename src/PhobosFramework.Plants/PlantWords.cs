@@ -38,6 +38,7 @@ public static class PlantWords
     public static (string words, Color colour) State(CompPhobosPlant comp, PlantRun run) =>
         run.ShutOff && run.Resting ? ("PhobosPlant_StateOff".Translate(), PhobosWidgets.Off)
         : run.WantsLighting() ? ("PhobosPlant_StateFireOut".Translate(), PhobosWidgets.Caution)
+        : comp.Tripped ? ("PhobosPlant_StateTripped".Translate(), PhobosWidgets.Caution)
         : !comp.HasPower ? ("PhobosPlant_StateNoPower".Translate(), PhobosWidgets.Caution)
         : run.Resting ? ("PhobosPlant_StateAtRest".Translate(), PhobosWidgets.Off)
         : ("PhobosPlant_StateAtWork".Translate(), PhobosWidgets.Good);

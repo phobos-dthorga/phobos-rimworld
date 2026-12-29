@@ -67,6 +67,8 @@ public interface IPhobosPlantsPart
     int JoinMachines();
     /// <summary>Whether some mod has a plant at all.</summary>
     bool AnyPlant { get; }
+    /// <summary>Whether this building's plant is a works, with machinery of its own, and not only a tank or a holder (Framework 0.994.0).</summary>
+    bool IsWorks(ThingDef building);
     /// <summary>Whether some plant has a store kept hot by a heater of its own, or some pipe a heating cable.</summary>
     bool AnyHeating { get; }
     /// <summary>How many times its rating a heated store's heater may be made: the steps the settings window offers, the last the most.</summary>

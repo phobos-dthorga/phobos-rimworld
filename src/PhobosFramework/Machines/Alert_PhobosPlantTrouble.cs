@@ -12,6 +12,8 @@ namespace Phobos.Framework.Plants;
 /// Since Framework 0.631.0 (docs/development/machine-systems.md, MS10) it is the one alert for every building machine of ours: a building on
 /// the shared machine model is named with its troubles too (<see cref="Machines.CompPhobosMachine.Troubles"/>). Since Framework 0.812.0 (slice 4,
 /// MS12) it walks one list, every building machine of ours on the map (<see cref="Machines.IBuildingMachine"/>), a works and a machine alike.
+/// Since Framework 0.994.0 it is the core's: in the plants part it was there only with a mod that makes plants, so a generator hall in trouble was named by nobody.
+/// Its full name stays as it was, since players' alert mods may have kept it.
 /// </summary>
 public class Alert_PhobosPlantTrouble : Alert_PhobosNamed
 {

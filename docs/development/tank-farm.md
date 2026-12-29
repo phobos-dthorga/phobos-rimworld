@@ -138,7 +138,7 @@ asphalt tank's heater is the only steady sum; leaks are worked out only while a 
 | TF1 | **The four pictures**, paid, two tries each (US$2.50 cap). **Done** 17 Dec 2026 | The owner's run in Companion |
 | TF2 | **The fuel tank and the cold sphere**, with the hatch both ways. **Built** 17 Dec 2026 | TF1 |
 | TF3 | **The liquid pipe**, and pipes into the tanks from the kerosene still, the column and the air plant. **Built** 17 Dec 2026 | TF2 |
-| TF4 | **Leaks, fire and bursting** for the fuel tank and the cold sphere. **Built** 17 Dec 2026 | TF2 |
+| TF4 | **Leaks, fire and bursting** for the fuel tank and the cold sphere. **Built** 17 Dec 2026. A ramming can bring a full store aboard a ship below half: [SA13](secured-aboard.md#piece-3-as-built) | TF2 |
 | TF5 | **The heated asphalt tank and the bulk silo**, the silo feeding the lime kiln by hauler. **Built** 17 Dec 2026 | TF1 |
 | TF6 | **Rimefeller's chemfuel network** joined to the fuel tank. **Built** 17 Dec 2026 | TF2 |
 | TF7 | **The launch silo fed by pipe** from the fuel tank and the cold sphere. **Built** 17 Dec 2026 | TF3 |

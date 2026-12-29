@@ -188,6 +188,7 @@ Tanks always leak and burn when they are badly hit, as a chemfuel stockpile burn
   Colonists repair damaged buildings in the home area.
 - **Below half its hit points a tank leaks** until it is repaired. The fuller it is and the worse it is holed, the faster it goes.
 - **A warning comes first**: the tank's inspect text says it is leaking and how fast, and the **Tank leaking** alert names it.
+- **Aboard a gravship**, a ramming damages a full tank, and a hard hit trips a running works: [what to do](generator-hall.md#aboard-a-gravship).
 - **You can see a holed tank**: below half its hit points its shell shows tears, bullet holes and soot. This holds for the fuel
   tank, the cold sphere, the bulk silo and the heated asphalt tank.
 - **Ammonia poisons the air. Gas masks help; walls and shut doors stop it.** Build an ammonia sphere away from bedrooms, and clear

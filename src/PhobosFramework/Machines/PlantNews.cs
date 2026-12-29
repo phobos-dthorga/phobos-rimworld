@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Debug;
 using Phobos.Framework.Environment;
 using Phobos.Framework.Mail;
 using RimWorld;
@@ -9,7 +10,7 @@ namespace Phobos.Framework.Plants;
 /// <summary>
 /// A home's works that will not come right by themselves, for its reports (Framework 0.442.0; docs/development/radio-mail.md, ML19): what the alert says, said from afar.
 /// Since Framework 0.812.0 (docs/development/machine-systems.md, slice 4) what the one alert says of every building machine of ours, a works or a machine on the
-/// shared model, as the alert names them both.
+/// shared model, as the alert names them both. The core's since Framework 0.994.0, with the alert.
 /// </summary>
 [StaticConstructorOnStartup]
 public static class PlantNews

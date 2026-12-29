@@ -48,7 +48,7 @@ public class CompProperties_PhobosPlant : CompProperties
 /// has a Machine tab. Every works with readings carries a machine comp for this, given at start-up (<see cref="PlantMachines"/>), so its log is always the
 /// machine's. Its graphs stay its own, a sample each look, under their old keys.
 /// </summary>
-public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantStoreFeed
+public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantStoreFeed, ITrippable
 {
     /// <summary>How long a plant left unlooked at is worked out for at most, hours; longer away, it has gone cold (a building packed up and set down again).</summary>
     const double MostHours = 1;
@@ -185,12 +185,31 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
         }
     }
 
+    /// <summary>Its trip comp, or null (a cache of the building's own comp, found as it is set down; not saved).</summary>
+    [Unsaved]
+    CompPhobosTrip? trip;
+
+    /// <summary>
+    /// Whether a hard hit aboard a ship has tripped it (Framework 0.994.0; docs/development/secured-aboard.md, SA11): it then stops as at a power cut, whatever
+    /// its stages say. A tank on a generator hall is no works, and goes on.
+    /// </summary>
+    public bool Tripped => trip is { Tripped: true } && Props.plant is { plant.devices.Count: > 0 };
+
+    /// <summary>A works is at work while it draws electricity of its own: one that needs none has nothing to trip.</summary>
+    bool ITrippable.AtWork => HasPower && demandKilowatts > 0;
+
+    void ITrippable.TripChanged(bool tripped)
+    {
+        if (tripped && Tripped) sounds?.Tripped();
+    }
+
     /// <summary>
     /// Whether a stage of its readings stops it now (<see cref="Effect_StopMachine"/>, Framework 0.831.0): it then runs as it does without power, and asks for
     /// none. With figures only, it stands down, as every stop does.
     /// </summary>
     bool StoppedByStage()
     {
+        if (Tripped) return true;
         if (ReadingsState is not { } state || Model is not { } model) return false;
         MachineContext context = model.ContextOf(readingsSystem);
         for (int q = 0; q < state.values.Length; q++)
@@ -654,6 +673,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
         // no power connection of its own, so it runs whatever needs none and feeds no heated pipe's cable.
         power = parent.GetComp<CompPowerTrader>() is { } trader and not CompPowerPlant ? trader : null;
         upgrades = parent.GetComp<CompPhobosBuildingUpgrades>();
+        trip = parent.GetComp<CompPhobosTrip>();
         open = null;
         glower = parent.GetComp<CompPhobosPlantGlower>();
         flows = parent.AllComps.OfType<IPlantStoreFlow>().ToList();
@@ -716,7 +736,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
         if (emptying.Count > 0) SeeEmptied(plant);
         // A cold sphere's boil-off needs no power and goes on whatever else the plant does.
         if (plant.Lose(hours) > 0 && Seen.Wants("framework.store-loss", parent)) Seen.Note("framework.store-loss", parent, null, parent.def.defName);
-        // A stage of its readings that stops it (Framework 0.831.0) stops it as a power cut does, and it asks for nothing while it lasts.
+        // A stage of its readings that stops it (Framework 0.831.0), or a trip (0.994.0), stops it as a power cut does, and it asks for nothing while it lasts.
         if (stopped) demandKilowatts = 0;
         plant.WearFactor = WearFactor;
         plant.Advance(hours, SurroundingsKelvin(), hasPower);
@@ -752,7 +772,8 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
         {
             if (Stage(i) is { level: ReadingLevel.Trouble }) since = Math.Min(since, stageSince[i]);
         }
-        if (since == int.MaxValue || !HasPower)
+        // One tripped by a hard hit shows that lamp, the same one, instead.
+        if (since == int.MaxValue || !HasPower || Tripped)
         {
             Effects.BuildingFx.DropLamp(parent, TroubleLampKey);
             return;

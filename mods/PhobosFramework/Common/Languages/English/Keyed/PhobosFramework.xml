@@ -193,6 +193,8 @@
   <PhobosFramework_RunningDaysNear>Close to breaking down after long running. A builder with {COUNT} steel can service it first.</PhobosFramework_RunningDaysNear>
   <PhobosFramework_StepsIdle>not running</PhobosFramework_StepsIdle>
   <PhobosFramework_StepsAtShare>{STEP}, {SHARE} done</PhobosFramework_StepsAtShare>
+  <PhobosFramework_SettingHitsTripMachines>Hard hits trip machines aboard a ship</PhobosFramework_SettingHitsTripMachines>
+  <PhobosFramework_SettingHitsTripMachinesDesc>On a gravship, a running works or generator hall of ours stops when one blow takes a tenth of its full hit points, or when another ship rams yours at 5 g or more where it stands. It stays off, as in a power cut, until a builder has spent a quarter of an hour resetting it, or for a day. This can cost you: lights, air and guns may all go out in the middle of a fight. A ramming also damages a tank, the fuller the worse, and a tank below half its hit points leaks, and burns where there is air. Your own ship's burns trip nothing, and on the ground nothing changes. Off: machines run until they break.</PhobosFramework_SettingHitsTripMachinesDesc>
   <PhobosFramework_SettingPlantPartsWear>Parts of working machines wear</PhobosFramework_SettingPlantPartsWear>
   <PhobosFramework_SettingPlantPartsWearDesc>The parts of machines wear as they work. A lime kiln, a hydrogen cell and the like wear their parts, age their catalysts and drift out of adjustment; builders mend them and researchers set them right. A vehicle wears its tread, brake pads, clutch, filters, batteries and turbine, and now and then a worn part breaks; a service puts them right. Off: nothing wears from use, ages or drifts, and nothing breaks from wear. Damage to a building's machine then spares its parts, but a vehicle's hits, fires and hard landings harm it as before. What is worn already stays so until it is mended or serviced.</PhobosFramework_SettingPlantPartsWearDesc>
   <PhobosFramework_SettingPlantWearPace>How fast they wear</PhobosFramework_SettingPlantWearPace>
@@ -277,6 +279,20 @@
   <PhobosFramework_MachineLogStage>{READING}: {STAGE}.</PhobosFramework_MachineLogStage>
   <PhobosFramework_MachineLogNormal>{READING}: back to normal.</PhobosFramework_MachineLogNormal>
   <PhobosFramework_MachineTroubleStage>{READING}: {STAGE}.</PhobosFramework_MachineTroubleStage>
+  <!-- The one alert, and a home's report by mail, for every building machine (the plants part's until Framework 0.994.0). -->
+  <PhobosPlant_AlertTrouble>Machine needs seeing to</PhobosPlant_AlertTrouble>
+  <PhobosPlant_AlertTroubleDesc>These machines are stopped, harmed or waiting for somebody:</PhobosPlant_AlertTroubleDesc>
+  <PhobosPlant_AlertTroubleLine>  - {BUILDING}. {TROUBLE}</PhobosPlant_AlertTroubleLine>
+  <PhobosReports_Plant>The {BUILDING} is in trouble: {TROUBLE}</PhobosReports_Plant>
+  <!-- A hard hit trips a works or a generator aboard a ship (Framework 0.994.0, SA11 and SA12). -->
+  <PhobosFramework_MachineTrippedBlow>A hard hit has tripped the {MACHINE}: it is off. A builder can reset it, or it comes back by itself after a day.</PhobosFramework_MachineTrippedBlow>
+  <PhobosFramework_MachineTrippedRamming>The ramming has tripped these machines: {MACHINES}. A builder can reset each, or it comes back by itself after a day.</PhobosFramework_MachineTrippedRamming>
+  <PhobosFramework_MachineTrippedLine>Tripped by a hard hit, and off. A builder can reset it, or it comes back by itself in {TIME}.</PhobosFramework_MachineTrippedLine>
+  <PhobosFramework_MachineTrippedTrouble>Tripped by a hard hit, and off. A builder can reset it; left alone, it comes back after a day.</PhobosFramework_MachineTrippedTrouble>
+  <PhobosFramework_MachineTripOver>The {MACHINE} is running again, a day after it tripped.</PhobosFramework_MachineTripOver>
+  <PhobosFramework_MachineLogTripped>Tripped by a hard hit.</PhobosFramework_MachineLogTripped>
+  <PhobosFramework_MachineLogReset>Reset by a builder.</PhobosFramework_MachineLogReset>
+  <PhobosFramework_MachineLogCameBack>Came back by itself, a day after it tripped.</PhobosFramework_MachineLogCameBack>
   <PhobosFramework_MachineShedLine>Off to keep the batteries from running flat. It comes back on by itself once they charge again.</PhobosFramework_MachineShedLine>
   <PhobosFramework_MachineShedMessage>{MACHINE} switched itself off to keep the batteries from running flat.</PhobosFramework_MachineShedMessage>
   <PhobosFramework_MachineQuietLine>Off while rigged for quiet. It comes back on when the order is lifted.</PhobosFramework_MachineQuietLine>

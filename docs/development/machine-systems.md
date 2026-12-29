@@ -166,6 +166,8 @@ flowchart LR
 - **A worn machine gives less** (MS6, MS9): a slow loss, shown in its line and window, with the alert once it needs someone. **Moderate** [A], so on
   by default under the wear setting.
 - **Shedding** (MS8) protects the player's stored charge; it warns and is undone by an order. **Low** [A].
+- **A hard hit, aboard a ship** (Framework 0.994.0, [secured aboard](secured-aboard.md#piece-3-as-built), SA11): one more stop with a named cause, beside the
+  stages. A running works or generator hall trips until a builder resets it, or for a day. **High**, and on by default by the owner's card.
 - **Our vehicles' "figures only" setting covers buildings too** [O, 12 Dec 2026, by card in the session: "Cover buildings too"]. Built in
   Framework 0.629.0: `IMachineHost.FiguresOnly` reads it for a building's machine, so its work-speed stages stand down.
 
@@ -449,7 +451,7 @@ kind of building machine** beside the machines on the stock-and-flow model.
 | --- | --- | --- |
 | **One kind** | `IBuildingMachine`: what the rest of the game asks of any building machine (its building, what needs seeing to, what its own log lines say). `CompPhobosMachine` and `CompPhobosPlant` both fill it and are kept in one map registry | `Machines/BuildingMachines.cs` |
 | **One log** | A works keeps `MachineLog<MachineLine>`, the machine log's own line type, its lines marked with the system `PhobosPlant`. **A building with both** (a generator hall with an asphalt day tank) **has one log**: the works writes to the machine's, and the window and the Machine tab both show all of it. A works alone keeps its own 40 lines, every one, as before. One function says any line (`MachineLogWords.Of(building, line)`): each kind says its own, the stock-and-flow model last | `Plants/CompPhobosPlant.cs`, `Machines/BuildingMachines.cs` |
-| **One alert** | "Machine needs seeing to" walks the one registry, not two lists. **The home's reports from afar** (ML19) now tell of any building machine of ours, as the alert names them, not only the works | `Plants/Alert_PhobosPlantTrouble.cs`, `Plants/PlantNews.cs` |
+| **One alert** | "Machine needs seeing to" walks the one registry, not two lists. **The home's reports from afar** (ML19) now tell of any building machine of ours, as the alert names them, not only the works | `Machines/Alert_PhobosPlantTrouble.cs`, `Machines/PlantNews.cs` (the core's again since 0.994.0) |
 | **One mending rule** | `MendRule` (game-free, the plants' rule of 0.426.0 made the one rule): what comes next (asked first, then the most worn below the level kept, a hot part passed over) and what it takes. A machine's service is a job "changed whole", so it takes its full cost and work and the first wanted in Def order comes next, **every figure as before**. `MendWork` is the builders' side both share (materials brought, work done, put down when stopped). `PlantMendRule` keeps its name over it | `Rules/MendRule.cs`, `Machines/BuildingMachines.cs`, `Machines/MachineService.cs`, `Plants/PlantMending.cs` |
 | **The painted cutaway stays** | The works' window, porthole and sums (`PlantRun`, `ProcessPlant`) are unchanged | `Plants/` |
 

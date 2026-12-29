@@ -1091,6 +1091,30 @@
         "plants part"
       ],
       "why": "the game's own crash landing as such a jolt: two patches on a landing's outcome, applied only with Odyssey, and run only when a landing goes wrong"
+    },
+    {
+      "path": "Machines/MachineTrips.cs",
+      "mods": [
+        "vehicle part",
+        "plants part"
+      ],
+      "why": "a hard hit aboard a ship trips the vehicle part's generator halls and the plants part's works alike (Framework 0.994.0; docs/development/secured-aboard.md, SA11): one comp, one reset job, given only with Odyssey"
+    },
+    {
+      "path": "Machines/Alert_PhobosPlantTrouble.cs",
+      "mods": [
+        "vehicle part",
+        "plants part"
+      ],
+      "why": "the one alert for every building machine of ours, brought back from the plants part (Framework 0.994.0): generator halls, computers and farm machines were named by nobody without D'thorga Chemistry. One look every 250 ticks over a list, empty in most games"
+    },
+    {
+      "path": "Machines/PlantNews.cs",
+      "mods": [
+        "vehicle part",
+        "plants part"
+      ],
+      "why": "the same troubles in a home's reports by mail, back with the alert (Framework 0.994.0): one entry in a list as the game starts, asked only when a report is written"
     }
   ]
 }

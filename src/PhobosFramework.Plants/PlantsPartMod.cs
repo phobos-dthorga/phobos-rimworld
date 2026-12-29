@@ -23,6 +23,7 @@ public class PlantsPartMod : Mod
     public PlantsPartMod(ModContentPack content) : base(content)
     {
         PlantNetworks.Part = new Facts();
+        TankJolts.Listen();
         HarmonyPatchApplier.ApplyEach(new Harmony(HarmonyId), typeof(PlantsPartMod).Assembly, FrameworkMod.LogPrefix);
     }
 
@@ -32,6 +33,8 @@ public class PlantsPartMod : Mod
         public int JoinMachines() => PlantMachines.Join();
 
         public bool AnyPlant => DefDatabase<PhobosPlantDef>.DefCount > 0;
+
+        public bool IsWorks(ThingDef building) => building.GetCompProperties<CompProperties_PhobosPlant>()?.plant is { plant.devices.Count: > 0 };
 
         public bool AnyHeating => DefDatabase<PhobosPlantDef>.AllDefsListForReading.Any(def => def.plant.vessels.Exists(vessel => vessel.heating != null))
             || DefDatabase<ThingDef>.AllDefsListForReading.Any(def => def.HasModExtension<PhobosHeatedPipeExtension>());

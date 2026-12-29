@@ -307,6 +307,9 @@ public static class MachineTabs
         // plants part's (0.958.0), which is asked through the core's own interface and is not there without a mod that makes plants.
         int works = Plants.PlantNetworks.Part?.JoinMachines() ?? 0;
         if (works > 0) FrameworkMod.Logger.Debug("readings of " + works + " kinds of works joined the machine model");
+        // Framework 0.994.0 (SA11): what may trip on a hard hit aboard a ship.
+        int trip = MachineTrips.Join();
+        if (trip > 0) FrameworkMod.Logger.Debug(trip + " kinds of works and generator may trip aboard a ship");
         int added = 0;
         foreach (ThingDef def in DefDatabase<ThingDef>.AllDefsListForReading)
         {
