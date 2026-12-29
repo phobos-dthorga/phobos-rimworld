@@ -124,7 +124,8 @@ wait for night runs from the plugin), a try whose original is not on this PC, an
    overlay (BiRefNet; the graphics card only with the game closed). The exporters then clear enclosed white where the AI is sure
    ([background clean-up](background-cleanup.md)).
 7. **Export.** `scripts/art/export_sprite.py` for buildings, items and icons; `scripts/art/export_vehicle.py body` and `overlay` for
-   vehicles (north, east, south, masks, icon and a transform the overlays reuse); `scripts/art/vehicle_looks.py` for a vehicle's damage
+   vehicles (north, east, south, masks, icon and a transform the overlays reuse); `scripts/art/aircraft_art.py` for what
+   our propeller aircraft's exporters share; `scripts/art/vehicle_looks.py` for a vehicle's damage
    looks, each cut to its own marks ([how](damage-marks.md#each-look-cut-to-its-own-marks)); `scripts/art/export_overlay.py` for a building
    upgrade's overlay, cut from an edit of the building's picked master that adds only the upgrade (the paid edit route keeps the
    building in place; measure the edit's offset and pass `--shift`), framed as the building was so the two line up (21 Nov 2026,

@@ -1,8 +1,8 @@
 # The AC-130U Spooky II's pictures: the plan, her body and her small parts (29 Dec 2026)
 
 **Status (29 Dec 2026):** every picture planned. **Her body is picked: try 1** (the owner, 29 Dec 2026, on D'thorga Companion's Picks page: "I picked try 1"). **Five of her six small parts are
-picked too** ([the picks](#the-owners-picks-of-the-small-parts)); the 105 mm gun is asked for again, in new words, and **waits for the owner to press it in D'thorga Companion**. Her propeller cost nothing. Nothing is
-exported or shipped yet.
+picked too** ([the picks](#the-owners-picks-of-the-small-parts)); the 105 mm gun is asked for again, in new words, and **waits for the owner to press it in D'thorga Companion**. Her propeller cost nothing. **Everything but
+that gun is exported and staged on K:** ([what came out](#exported-and-staged)); which grey she leaves the factory in is a card on the Picks page. Nothing is shipped yet.
 
 **Spent so far: US$2.70 of the owner's US$5.00 cap** for the whole aircraft (card `gs-picture-cap`, 29 Dec 2026). Slice `gs-s1` of [her design](../../../docs/development/vehicle-ac130u.md), rows GS2 and GS34.
 Requests: [ac130u-paid.json](ac130u-paid.json) (the body), [ac130u-parts-paid.json](ac130u-parts-paid.json) (the small parts) and
@@ -173,16 +173,43 @@ these can be used?". Seen at full size beside her other guns it has the same sla
 ## Her parts as cut (for the damage looks)
 
 Cut from the pick by Segment Anything on the processor ([ac130u-parts.json](ac130u-parts.json)), three times: the first left ragged wing roots, holes in the rear body and half the fuel tanks out; the second small gaps; the third
-covers all of her. Cockpit, forward, middle and rear body, tail, two wings (each with its own tank's two ends), four engines, two gear fairings. **It waits for the owner's word before anything is exported**: since
-29 Dec 2026 it is a card of its own on the Picks page, `ac130u-parts-cut`, with one picture to accept or refuse.
+covers all of her. Cockpit, forward, middle and rear body, tail, two wings (each with its own tank's two ends), four engines, two gear fairings. **The owner accepted them** (29 Dec 2026, by picking the one
+picture on the Picks page's card `ac130u-parts-cut`). The export cuts the wavy joins straight, where wing meets body and body meets tail.
 
 The tool changed with it: `scripts/art/name_parts.py` fills holes no other part claims, can give leftover patches to the nearest part (`"share_gaps"`), and takes 25 seconds for her in place of 269, by a faster filter that gave
 the old one's answer on every pixel of five masks.
 
+## Exported and staged
+
+By [export_ac130u.py](../export_ac130u.py), free, on the processor, 29 Dec 2026. 66 pictures in the art tools' working folder, `ac130u-export/textures`, with their layout and record.
+
+| What | How it came out |
+| --- | --- |
+| Body | 47.45 x 35.0 cells at 86 px a cell, on a canvas of **4,096 x 3,072 px** (sides in steps of 256 px, so the Waylith engine keeps it packed). Def: `drawSize` (47.6279, 35.7209) |
+| Paint | One paint, all of her but the glass, the outlines and the black spinners. **0 visible flecks** by `paint_check.py`, which read her named parts as its parts map |
+| Propellers | Four, 4.84 cells across, still and turning, on hubs at 13.21 and 6.31 cells out |
+| Damage | 13 parts and the cracked glass, each cut to its own marks |
+| Guns | 25 mm, 40 mm and 30 mm, each a picture of its own, its root hidden by her side. The 30 mm takes the 25 mm's place |
+| Heat shields, small bombs | One picture for the four shields, one for the eight bombs |
+| Graphics memory | About **130 MiB** in all, 96 of it the body: worked out at one byte a pixel with zoom levels, not measured |
+
+- **They ship with her Def, in slice `gs-s2`, not before** [A]: the game loads every picture in a mod's folder whether or not anything draws it, so today they would cost every player that memory for nothing.
+- **Agent's figures, for the owner to revise**: where each gun stands is in the table [above](#what-try-1-changes-in-the-plan); the whole guns are 2.0, 2.4 and 2.2 m long (25, 40 and 30 mm), the part inside her unseen; a shield is
+  0.95 m wide and shows 1.0 m behind the wing; a bomb shows 0.85 m ahead of it.
+- **Seen and put right before the owner's look**: the inner two shields had landed behind the tail; the right inner engine's damage was nearly blank; and the previews showed pale dots along every outline in a dark paint, which was the
+  preview's fault (it painted a pixel wholly or not at all), not the pictures'.
+- **What the exporters share now lives once**, in [aircraft_art.py](../../../scripts/art/aircraft_art.py), taken out of the C-27J's. Hers was exported again to check it: her body, masks, icon, propellers and gun are the same to the pixel, and so are
+  her 14 looks where they are laid, facing north and east.
+- **The menus**: she is wider than long, as the Spartan is, so her Def takes `displayRotation` North and `uiIconScale` 0.75 (3,072 / 4,096), which shows all of her, wing tips too. That is the owner's answer for the Spartan
+  (`c27j-menu-wings`, "Yes, all of her", 29 Dec 2026), whose card said hers would take the same.
+- **A gun that turns** would need a square picture centred on its pivot, as the Spartan's gun kit has. These are fixed, as GS34 asks; whether hers turn is for slice `gs-s3`.
+
 ## Owed
 
+- **The owner's pick of her grey** (card `ac130u-grey` on the Picks page): the dark gunship grey, by eye from US Federal Standard 595's 36118 [A], or the pale grey of the picture. It becomes her Def's colour in `gs-s2`.
+- The 105 mm gun laid on by the same exporter, once it is picked: a line in its `GUNS` table.
+
 - The 105 mm gun's two new tries, run by the owner from the Companion, and their pick.
-- The owner's word on her parts as cut (card `ac130u-parts-cut`), before anything is exported. Then the export, the masks and the damage looks.
 - The 105 mm gun's new tries to the art branches after the pick. All the rest is there (29 Dec 2026).
 - The ten icons: `ac130u-icons.json` asks for four tries of each on this PC, at no cost. **They are queued for the night of 29 to 30 Dec 2026** (the owner: "Queue them for tonight, yes, please"), and come up on
   the Picks page as each is finished.

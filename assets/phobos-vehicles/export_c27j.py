@@ -34,20 +34,18 @@ flecks both ways: one paint and no accent leave regions nothing to get wrong. Th
 import argparse
 import hashlib
 import json
-import math
 import sys
 from pathlib import Path
 
-import numpy as np
-from PIL import Image, ImageChops, ImageFilter
+from PIL import Image, ImageChops
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / 'scripts' / 'art'))
+import aircraft_art as art  # noqa: E402
 import art_paths  # noqa: E402
 import export_vehicle as ev  # noqa: E402
 import vehicle_looks  # noqa: E402
-from export_sprite import ai_background, file_sha256, white_to_alpha  # noqa: E402
 
 G = HERE / 'generated'
 PICK = G / 'c27j-body/c27j-body-1.png'
@@ -66,7 +64,6 @@ FOOTPRINT = (5, 11)               # The Def's size, for the layout's check of wh
 # No second colour anywhere, so no accent range (an empty one).
 PAINT = {'main_hue': (200, 280), 'accent_hue': (999, 999), 'min_saturation': 0.0, 'main_max_saturation': 0.15}
 LINES = (0.45, 9)                 # As the Osprey's: seams and rivets taken whole with the paint around them (export_osprey.py)
-HEADROOM = 1.03                   # The body is pre-shrunk to this much above its drawn size, so the exporter still only shrinks
 # The defensive aids pods (Vehicles 0.127.x; requests/c27j-overlays-record.md): the owner's pick of the redraw, try 4, drawn alone on white
 # and laid here, one on each main-gear fairing, the right the left turned over. Agent placements, measured on the pick: the left fairing's
 # middle, and a pod about 1.4 m long at the pick's 148.7 px a metre; the fuselage's centre line is midway between the spinners.
@@ -96,7 +93,6 @@ SPINNER_HALF_WIDTH = 80           # px either side of a spinner's centre that ma
 # The propeller picture: the blade plane is taken at the spinner's base, where the blades root (measured: y 955 on the centre line).
 PROPELLER_PLANE_Y = 955
 PROPELLER_DRAW = (5.0, 2.5)       # cells: across the blades (4.84 with the outline) and fore and aft, centred on the hub
-SPIN_ALPHA = (0.22, 0.62)         # The blur's opacity at the hub and at most toward the tips [A]
 PREVIEW = {'soil': (92, 76, 58), 'stone': (48, 48, 52)}
 # Damage looks (27 Nov 2026; the owner saw the parts cut: "the damage looks appears to be okay"): the bulk tanker's marks, as the
 # Osprey's, clipped to each part's mask from Segment Anything (requests/c27j-parts.json), one picture per part of the Def.
@@ -121,64 +117,11 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def white_mask(rgb):
-    r, g, b = rgb.split()
-    return ImageChops.multiply(ImageChops.multiply(r.point(lambda v: 255 if v >= 235 else 0), g.point(lambda v: 255 if v >= 235 else 0)),
-                               b.point(lambda v: 255 if v >= 235 else 0))
-
-
-def darken_spinners(pick):
-    """The body's spinners in black: every non-white pixel of each cone, its shading kept as a dark ramp."""
-    a = np.asarray(pick).astype(np.float32)
-    for x, top, base in SPINNERS.values():
-        x0, x1 = int(x - SPINNER_HALF_WIDTH), int(x + SPINNER_HALF_WIDTH) + 1
-        block = a[top - 4:base, x0:x1]
-        lum = block @ np.array([0.299, 0.587, 0.114], dtype=np.float32)
-        inside = lum < 235
-        dark = (14 + lum * 0.22)[..., None]
-        block[inside] = np.minimum(block[inside], np.repeat(dark, 3, axis=-1)[inside])
-    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
-
-
-def prepare_body(work):
-    """The pick with black spinners, shrunk to just above its drawn size, with the background AI's mask shrunk alike and filed under it."""
-    pick = darken_spinners(Image.open(PICK).convert('RGB'))
-    box = ImageChops.invert(white_mask(pick)).getbbox()
-    prescale = CELLS_LONG * PIXELS_PER_CELL * HEADROOM / (box[3] - box[1])
-    size = (round(pick.width * prescale), round(pick.height * prescale))
-    path = work / 'c27j-body-at-scale.png'
-    pick.resize(size, Image.LANCZOS).save(path)
-    mask = art_paths.find('bgmasks', f'{file_sha256(PICK)}.png')
-    if mask is None:
-        raise SystemExit('the background AI has not looked at the pick: run clean_backgrounds.py masks --cpu --also <pick> first')
-    target = art_paths.work('bgmasks', f'{file_sha256(path)}.png')
-    target.parent.mkdir(parents=True, exist_ok=True)
-    Image.open(mask).convert('L').resize(size, Image.LANCZOS).save(target)
-    return path, prescale
-
-
-class Mapping:
-    """The pick's pixels to the body texture's pixels and to cells from its centre (x right, y forward)."""
-
-    def __init__(self, prescale, transform):
-        self.total = prescale * transform['scale']
-        self.offset, self.canvas = transform['offset'], transform['canvas']
-
-    def cells(self, x, y):
-        tx, ty = x * self.total + self.offset[0], y * self.total + self.offset[1]
-        return round((tx - self.canvas[0] / 2) / PIXELS_PER_CELL, 3), round(-(ty - self.canvas[1] / 2) / PIXELS_PER_CELL, 3)
-
-
 def pod_overlay(mapping):
     """The two defensive aids pods on the body's canvas: cut from their white ground, the soft edge taken in a pixel as the Osprey's
     overlays are, shrunk premultiplied, the right pod the left mirrored about the centre line."""
-    rgb = Image.open(POD).convert('RGB')
-    cut = white_to_alpha(rgb, background=ai_background(POD))
-    part = cut.crop(cut.getchannel('A').point(lambda alpha: 255 if alpha >= 128 else 0).getbbox())
-    part.putalpha(part.getchannel('A').filter(ImageFilter.MinFilter(3)))
-    factor = POD_LENGTH_PX / part.height * mapping.total
-    size = (max(1, round(part.width * factor)), max(1, round(part.height * factor)))
-    small = part.convert('RGBa').resize(size, Image.LANCZOS).convert('RGBA')
+    part, _ = art.cut_part(POD)
+    small = art.premultiplied(part, POD_LENGTH_PX / part.height * mapping.total)
     centre_line = (SPINNERS['Left'][0] + SPINNERS['Right'][0]) / 2
     canvas = Image.new('RGBA', tuple(mapping.canvas), (0, 0, 0, 0))
     for x, picture in ((POD_AT[0], small), (2 * centre_line - POD_AT[0], small.transpose(Image.FLIP_LEFT_RIGHT))):
@@ -187,26 +130,12 @@ def pod_overlay(mapping):
     return canvas
 
 
-def cut_part(path):
-    """A part drawn alone on white, cut out with the background AI's mask, its soft edge taken in a pixel; with its crop's offset."""
-    cut = white_to_alpha(Image.open(path).convert('RGB'), background=ai_background(path))
-    box = cut.getchannel('A').point(lambda alpha: 255 if alpha >= 128 else 0).getbbox()
-    part = cut.crop(box)
-    part.putalpha(part.getchannel('A').filter(ImageFilter.MinFilter(3)))
-    return part, box
-
-
-def premultiplied(picture, factor):
-    size = (max(1, round(picture.width * factor)), max(1, round(picture.height * factor)))
-    return picture.convert('RGBa').resize(size, Image.LANCZOS).convert('RGBA')
-
-
 def gun_turret():
     """The gun kit's barrel as Vehicle Framework's turret picture: barrel up, the collar at the centre of a TURRET_CELLS square."""
-    part, box = cut_part(GUN)
+    part, box = art.cut_part(GUN)
     side = TURRET_CELLS * PIXELS_PER_CELL
     factor = GUN_LENGTH_M * CELLS_A_METRE * PIXELS_PER_CELL / (GUN_PIVOT[1] - GUN_TIP_Y)
-    small = premultiplied(part, factor)
+    small = art.premultiplied(part, factor)
     canvas = Image.new('RGBA', (side, side), (0, 0, 0, 0))
     px, py = (GUN_PIVOT[0] - box[0]) * factor, (GUN_PIVOT[1] - box[1]) * factor
     canvas.alpha_composite(small, (round(side / 2 - px), round(side / 2 - py)))
@@ -215,12 +144,12 @@ def gun_turret():
 
 def pipe_overlay(mapping):
     """The tank's pipe on the body's canvas: turned a quarter anticlockwise, its flange on the left jump door."""
-    part, box = cut_part(PIPE)
+    part, box = art.cut_part(PIPE)
     turned = part.rotate(90, expand=True)
     # A quarter turn anticlockwise sends a point (x, y) of the part to (y, width - 1 - x).
     fx, fy = PIPE_FLANGE[1] - box[1], part.width - 1 - (PIPE_FLANGE[0] - box[0])
     factor = PIPE_LENGTH_PX / turned.width * mapping.total
-    small = premultiplied(turned, factor)
+    small = art.premultiplied(turned, factor)
     canvas = Image.new('RGBA', tuple(mapping.canvas), (0, 0, 0, 0))
     tx, ty = DOOR_AT[0] * mapping.total + mapping.offset[0], DOOR_AT[1] * mapping.total + mapping.offset[1]
     canvas.alpha_composite(small, (round(tx - fx * factor), round(ty - fy * factor)))
@@ -250,7 +179,7 @@ def overlays(mapping, out):
 
 def damage_card(out, looks, colour, path):
     """Every damage look at once over the body, tinted, on dark ground; in game each shows only as its own part wears."""
-    body = tinted(Image.open(out / f'{NAME}_north.png').convert('RGBA'), Image.open(out / f'{NAME}_northm.png'), colour)
+    body = art.tinted(Image.open(out / f'{NAME}_north.png').convert('RGBA'), Image.open(out / f'{NAME}_northm.png'), colour)
     canvas = Image.new('RGBA', body.size, PREVIEW['stone'] + (255,))
     canvas.alpha_composite(body)
     plain = canvas.copy()
@@ -265,99 +194,10 @@ def damage_card(out, looks, colour, path):
     return path
 
 
-def propeller_cut():
-    """The picked propeller cut out of its white ground, with the spinner's own mask (the cone, continued under the blades' roots)."""
-    rgb = Image.open(PROPELLER).convert('RGB')
-    cut = white_to_alpha(rgb, background=ai_background(PROPELLER))
-    alpha = np.asarray(cut.getchannel('A')) >= 128
-    rows, cols = np.nonzero(alpha)
-    left, right, top = cols.min(), cols.max(), rows.min()
-    centre = (left + right) / 2
-    # The cone's half width on each row down to where the blades begin, then carried on at the same taper to the plane.
-    widths = {}
-    for y in range(top, PROPELLER_PLANE_Y + 1):
-        run = alpha[y]
-        c = int(round(centre))
-        if not run[c]:
-            continue
-        a = c
-        while a > 0 and run[a - 1]:
-            a -= 1
-        b = c
-        while b < run.size - 1 and run[b + 1]:
-            b += 1
-        widths[y] = (b - a) / 2
-    rows_sorted = sorted(widths)
-    # The blades begin where the run on the centre line jumps wider from one row to the next (the cone widens a pixel or so a row).
-    blades_from = next((y for y in rows_sorted[1:] if widths[y] - widths.get(y - 1, widths[y]) > 20), PROPELLER_PLANE_Y)
-    before = [y for y in rows_sorted if y < blades_from - 5]
-    y0, y1 = before[-30], before[-1]
-    slope = (widths[y1] - widths[y0]) / max(1, y1 - y0)
-    spinner = np.zeros_like(alpha)
-    for y in range(top, PROPELLER_PLANE_Y + 1):
-        half = widths[y] if y <= y1 else widths[y1] + slope * (y - y1)
-        spinner[y, max(0, int(centre - half)):int(centre + half) + 1] = True
-    spinner &= alpha
-    return cut, spinner, {'centre_x': float(centre), 'span_px': int(right - left), 'tip_y': int(top), 'blades_from_y': int(blades_from)}
-
-
-def propeller_spin(cut, spinner, centre_x):
-    """A turning propeller seen edge on: each blade sweeps the width of the disc. At a distance x from the hub a blade spends time in
-    proportion to 1 / sqrt(r^2 - x^2) (plain geometry of a point on a turning circle), so the blur is fainter by the hub and densest
-    toward the tips; fore and aft it covers the blades' own depth at that distance. The spinner stays crisp on top."""
-    a = np.asarray(cut).astype(np.float32)
-    alpha = a[..., 3] >= 128
-    blades = alpha & ~spinner
-    height, width = alpha.shape
-    radius = max(centre_x - np.nonzero(blades.any(0))[0].min(), np.nonzero(blades.any(0))[0].max() - centre_x)
-    band = np.zeros((height, width), np.float32)
-    for x in range(width):
-        d = abs(x - centre_x)
-        if d > radius:
-            continue
-        mirror = int(round(2 * centre_x - x))
-        rows = np.nonzero(blades[:, x] | (blades[:, mirror] if 0 <= mirror < width else False))[0]
-        if rows.size == 0:
-            continue
-        u = min(d / radius, 0.985)
-        density = 1 / math.sqrt(1 - u * u)
-        band[rows.min():rows.max() + 1, x] = min(SPIN_ALPHA[1], SPIN_ALPHA[0] * density)
-    band = np.asarray(Image.fromarray((band * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(6))).astype(np.float32) / 255
-    out = np.zeros((height, width, 4), np.uint8)
-    out[..., :3] = (18, 18, 20)
-    out[..., 3] = (band * 255).astype(np.uint8)
-    blur = Image.fromarray(out, 'RGBA')
-    crisp = cut.copy()
-    crisp.putalpha(Image.fromarray(np.where(spinner, a[..., 3], 0).astype(np.uint8)))
-    blur.alpha_composite(crisp)
-    return blur
-
-
-def to_game(picture, centre_x, factor):
-    """Shrunk to the game's scale and placed on a PROPELLER_DRAW canvas with the hub (centre x, the blade plane) at its centre."""
-    side_x, side_y = round(PROPELLER_DRAW[0] * PIXELS_PER_CELL), round(PROPELLER_DRAW[1] * PIXELS_PER_CELL)
-    half_x, half_y = side_x / 2 / factor, side_y / 2 / factor
-    box = (round(centre_x - half_x), round(PROPELLER_PLANE_Y - half_y), round(centre_x + half_x), round(PROPELLER_PLANE_Y + half_y))
-    crop = Image.new('RGBA', (box[2] - box[0], box[3] - box[1]), (0, 0, 0, 0))
-    crop.alpha_composite(picture.crop((max(0, box[0]), max(0, box[1]), min(picture.width, box[2]), min(picture.height, box[3]))),
-                         (max(0, -box[0]), max(0, -box[1])))
-    reach = picture.getchannel('A').point(lambda v: 255 if v >= 16 else 0).getbbox()
-    if reach[0] < box[0] or reach[1] < box[1] or reach[2] > box[2] or reach[3] > box[3]:
-        raise SystemExit(f'the propeller {reach} reaches past its canvas {box}: widen PROPELLER_DRAW')
-    return crop.convert('RGBa').resize((side_x, side_y), Image.LANCZOS).convert('RGBA')
-
-
-def tinted(texture, mask, colour):
-    t = np.asarray(texture).astype(np.float32)
-    painted = np.asarray(mask.convert('RGB'))[..., 0] > 127
-    t[painted, :3] *= np.array(colour, np.float32) / 255
-    return Image.fromarray(t.clip(0, 255).astype(np.uint8), 'RGBA')
-
-
 def review_card(out, layout, colour, path):
     """The body tinted in its own colour, with both propellers on their hubs, still and turning, on soil and stone; and the nacelles
     enlarged three times without smoothing."""
-    body = tinted(Image.open(out / f'{NAME}_north.png').convert('RGBA'), Image.open(out / f'{NAME}_northm.png'), colour)
+    body = art.tinted(Image.open(out / f'{NAME}_north.png').convert('RGBA'), Image.open(out / f'{NAME}_northm.png'), colour)
     still = Image.open(out / f'{NAME}_Propeller.png').convert('RGBA')
     spin = Image.open(out / f'{NAME}_PropellerSpin.png').convert('RGBA')
     panels = []
@@ -401,7 +241,7 @@ def main(argv=None):
     if args.looks:
         record_path = art_paths.record_path(out / f'{NAME}.c27j-export.json')
         prescale = json.loads(record_path.read_text(encoding='utf-8'))['prescale']
-        mapping = Mapping(prescale, json.loads((out / f'{NAME}.transform.json').read_text(encoding='utf-8')))
+        mapping = art.Mapping(prescale, json.loads((out / f'{NAME}.transform.json').read_text(encoding='utf-8')), PIXELS_PER_CELL)
         overlay_files, places = overlays(mapping, out)
         files, looks = damage_looks(mapping, out)
         vehicle_looks.replace_looks(out / f'{NAME}.layout.json', record_path, overlay_files + files, looks, places)
@@ -409,18 +249,20 @@ def main(argv=None):
         print(f'{len(files)} damage look and {len(overlay_files)} overlay pictures in {out}; card: {damage_card(out, looks, tuple(colour), card_path)}')
         return 0
 
-    body_master, prescale = prepare_body(work)
+    body_master = work / 'c27j-body-at-scale.png'
+    pick = art.darken_spinners(Image.open(PICK).convert('RGB'), SPINNERS.values(), SPINNER_HALF_WIDTH)
+    prescale = art.prepare_body(PICK, pick, body_master, CELLS_LONG, PIXELS_PER_CELL)
     result = ev.export_body(body_master, out, NAME, CELLS_LONG, DRAW, PAINT['main_hue'], PAINT['accent_hue'], PAINT['min_saturation'],
                             main_max_saturation=PAINT['main_max_saturation'], trim=1, paint='regions', line=LINES)
     files = list(result['files'])
-    mapping = Mapping(prescale, result['transform'])
+    mapping = art.Mapping(prescale, result['transform'], PIXELS_PER_CELL)
     print(f'body: {result["width_cells"]:.2f} cells wide; Def colours {result["colours"]}', flush=True)
 
-    cut, spinner, measured = propeller_cut()
+    cut, spinner, measured = art.propeller_cut(PROPELLER, PROPELLER_PLANE_Y)
     factor = PROPELLER_M * CELLS_A_METRE * PIXELS_PER_CELL / measured['span_px']
-    for name, picture in (('Propeller', cut), ('PropellerSpin', propeller_spin(cut, spinner, measured['centre_x']))):
+    for name, picture in (('Propeller', cut), ('PropellerSpin', art.propeller_spin(cut, spinner, measured['centre_x']))):
         path = out / f'{NAME}_{name}.png'
-        to_game(picture, measured['centre_x'], factor).save(path, optimize=True)
+        art.propeller_picture(picture, measured['centre_x'], PROPELLER_PLANE_Y, factor, PROPELLER_DRAW, PIXELS_PER_CELL).save(path, optimize=True)
         files.append(path)
 
     overlay_files, places = overlays(mapping, out)
@@ -433,7 +275,7 @@ def main(argv=None):
     hubs = {side: mapping.cells(x, base) for side, (x, _, base) in SPINNERS.items()}
     across = round((abs(hubs['Left'][0]) + abs(hubs['Right'][0])) / 2, 2)
     forward = round((hubs['Left'][1] + hubs['Right'][1]) / 2, 2)
-    nose = mapping.cells(0, ImageChops.invert(white_mask(Image.open(PICK).convert('RGB'))).getbbox()[1])[1]
+    nose = mapping.cells(0, ImageChops.invert(art.white_mask(Image.open(PICK).convert('RGB'))).getbbox()[1])[1]
     layout = {'body': {'cells_long': round(CELLS_LONG, 3), 'draw_size': list(DRAW), 'pixels_a_cell': PIXELS_PER_CELL,
                        'width_cells': round(result['width_cells'], 2), 'colours': result['colours'], 'pick_to_texture': mapping.total},
               'propellers': {'draw_size': list(PROPELLER_DRAW), 'hubs': [[-across, forward], [across, forward]],

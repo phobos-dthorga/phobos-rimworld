@@ -1,7 +1,7 @@
 # The AC-130U Spooky II: design (29 Dec 2026)
 
 **Status (29 Dec 2026):** designed, rows GS1 to GS36; no Def, code or sound exists for her. **Slice `gs-s1`, her pictures, has begun** (the owner's go: card `gs-picture-cap`, 29 Dec 2026, up to US$5, body first): every picture is planned, **her bare body is picked (try 1,
-the owner, 29 Dec 2026)**, so are her 25, 30 and 40 mm guns, heat shield and small bomb, and her 105 mm gun is asked for again; US$2.70 spent ([plan, tries and running total](../../assets/phobos-vehicles/requests/ac130u-paid-record.md)). No other slice has a go. Her slices
+the owner, 29 Dec 2026)**, so are her 25, 30 and 40 mm guns, heat shield and small bomb, and all of it is exported and staged, to ship with her Def; her 105 mm gun is asked for again; US$2.70 spent ([plan, tries and running total](../../assets/phobos-vehicles/requests/ac130u-paid-record.md)). No other slice has a go. Her slices
 are in `config/designs/gs.json`; her five question cards were answered on 29 Dec 2026 ([the owner's choices](#the-owners-choices)), and none waits. Her sister record is [protection for our aircraft](aircraft-protection.md).
 
 The owner, 29 Dec 2026, after flying the [C-27J](vehicle-c27j.md) as a gunship: "Then, I want to introduce the baddest one of them all. The Spook!"
@@ -227,9 +227,11 @@ On the sensors list built for any aircraft ([signature and sensors](vehicle-f35b
   - **Changed there from this row** [A]: the guns, wing stores and heat shields are drawn alone and laid on by script, not as edits of the body, by the owner's rule of 22 Nov 2026; **four propellers are added**,
     made by script from the Spartan's; the heat shield is shared with the Spartan's (GP1).
   - **Each damage look is cut to its own part** [A], never drawn on the whole canvas: at her size the whole-canvas way would take about 740 MiB of graphics memory, worked out and not measured.
-    **The code is ready** (29 Dec 2026): `scripts/art/vehicle_looks.py`, which the C-27J's exporter shows in use
-    ([how](damage-marks.md#each-look-cut-to-its-own-marks)). Give her body a canvas with sides in steps of 256 px, as the C-27J's has since 0.192.3
-    ([why](vehicle-c27j.md#a-canvas-waylith-keeps-packed-built-29-dec-2026)), and `displayRotation` `North`, as she too is wider than long.
+    Done so ([how](damage-marks.md#each-look-cut-to-its-own-marks)).
+  - **Exported and staged, 29 Dec 2026** ([what came out](../../assets/phobos-vehicles/requests/ac130u-paid-record.md#exported-and-staged)), all but the 105 mm gun, by `assets/phobos-vehicles/export_ac130u.py`: a canvas of
+    4,096 x 3,072 px, in steps of 256 px as the C-27J's is ([why](vehicle-c27j.md#a-canvas-waylith-keeps-packed-built-29-dec-2026)). **`gs-s2` ships them with her Def** [A]: run the exporter with `--out`, and take the Def's
+    lines from `python scripts/art/vehicle_looks.py xml` and the layout. She is wider than long, so her Def also takes `displayRotation` North and `uiIconScale` 0.75, to show all of her in the menus: the owner's answer
+    for the C-27J ("Yes, all of her", 29 Dec 2026), whose card said hers would take the same. Which grey she leaves the factory in is a card on the Picks page (`ac130u-grey`).
 - **GS35. Her own sounds** [A]: four turboprops, and each gun's own voice. They wait for a go for generating.
 
 ## Thought through ahead

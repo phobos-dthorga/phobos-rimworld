@@ -119,7 +119,7 @@ script of its own from the Defs' figures, were the same as the pictures shipped 
   (`waits_for`), and the check fails once a Def draws it, until that line goes. **The top 57 px of its nozzle are cut off by the old canvas**, as they
   were since 19 Nov 2026; its master has them. Bring them back when the probe is built.
 
-**The code is [`scripts/art/vehicle_looks.py`](../../scripts/art/vehicle_looks.py), for every aircraft**, the AC-130U's export (piece gs-s1.3) next:
+**The code is [`scripts/art/vehicle_looks.py`](../../scripts/art/vehicle_looks.py), for every aircraft**, the AC-130U's (`export_ac130u.py`) since 29 Dec 2026:
 
 1. The exporter makes each look on the body's canvas, as before: `part_marks` for a part's marks, `cracked_glass` for its glass, its own code for
    what an upgrade adds.
