@@ -48,11 +48,22 @@ class ReviewCardTests(unittest.TestCase):
         found = review_cards.attempts(requests / 'retry.json', {'name': 'pane', 'seeds': [3, 4]})
         self.assertEqual([p.name for p in found], ['pane-3.png', 'pane-4.png'])
 
-    def test_a_try_the_background_ai_spoils_is_cut_as_it_will_ship(self):
-        entry = {'name': 'pane', 'art_plan': {'ai_off': [2]}}
-        self.assertFalse(review_cards.ai_off(entry, Path('pane-1.png')))
-        self.assertTrue(review_cards.ai_off(entry, Path('pane-2.png')))
-        self.assertFalse(review_cards.ai_off({'name': 'pane'}, Path('pane-2.png')))
+    def test_a_large_picture_is_enlarged_less(self):
+        def longest(side):
+            path = self.folder / f'{side}.png'
+            Image.new('RGBA', (side, 8)).save(path)
+            return review_cards.enlargement([('1', path)])
+        self.assertEqual([longest(side) for side in (64, 512, 700, 1024, 4000)], [3, 3, 2, 1, 1])
+
+    def test_a_request_whose_every_try_is_flagged_says_which_and_why(self):
+        requests, generated = self.folder / 'requests', self.folder / 'generated' / 'pane'
+        requests.mkdir()
+        generated.mkdir(parents=True)
+        sprite(generated / 'pane-1.png').with_suffix('.json').write_text(json.dumps({'near_copy_flags': [{'source': 'GameIcon.png'}]}), encoding='utf-8')
+        (requests / 'r.json').write_text(json.dumps([{'name': 'pane', 'seeds': [1]}]), encoding='utf-8')
+        with mock.patch('builtins.print') as said:
+            self.assertEqual(review_cards.main(['sprites', str(requests / 'r.json')]), 1)
+        self.assertIn('GameIcon.png', str(said.call_args_list[0]))
 
     def test_a_try_flagged_against_others_art_is_left_out(self):
         requests, generated = self.folder / 'requests', self.folder / 'generated' / 'pane'

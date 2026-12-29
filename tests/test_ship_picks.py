@@ -72,6 +72,16 @@ def painted(path, size=(1024, 1024)):
     return path
 
 
+def ring(path):
+    """The same master with a round white window in its tank, for a request that names it as a hole."""
+    from PIL import Image, ImageDraw
+    with Image.open(path) as opened:
+        picture = opened.convert('RGB')
+    ImageDraw.Draw(picture).ellipse((462, 670, 562, 770), fill='white', outline=(20, 20, 20), width=6)
+    picture.save(path)
+    return path
+
+
 class ShipsAsTheRequestSaysTests(unittest.TestCase):
     """A request entry names its size and cut (art_plan.pixels, art_plan.cut), so a pick put in from the Companion ships as a session
     would have shipped it (17 Dec 2026: the tank farm's came out at 128 px with their gauge windows solid)."""
@@ -122,12 +132,49 @@ class ShipsAsTheRequestSaysTests(unittest.TestCase):
         """bench.py put refuses a pick unless what it ships is the card the owner picked from."""
         from PIL import Image
         import bench
+        import review_cards
         entry = self.entry(pixels=512, cut='painted_cutaway')
-        card = bench.cutaway_card(self.master, self.root / 'show/1.png', entry, 512)
+        card = review_cards.export(self.master, self.root / 'show/1.png', entry)
         target = ship_picks.ship(entry, '1', 'assets/x/requests/r.json', self.master, ship_picks.size_of(entry))
         self.assertTrue(bench.same_picture(card, target))
         with Image.open(card) as shown:
             self.assertEqual(shown.size, (512, 512))
+
+    def test_the_card_of_a_plain_sprite_is_the_very_picture_that_ships(self):
+        """29 Dec 2026: the card was drawn from the request's holes and ai_off alone, so a request naming its size, shape, margin, edge or
+        turning point had the owner pick from another picture than the one that shipped."""
+        import bench
+        import review_cards
+        plain = review_cards.export(self.master, self.root / 'show/plain.png', self.entry())
+        for name, more in {'edges': {'pixels': 96, 'aspect': '2:1', 'margin': 0, 'threshold': 225, 'soft': 60, 'turns_about': [300, 400]},
+                           'white': {'pixels': 128, 'all_white': [1], 'ai_off': [1]}}.items():
+            with self.subTest(name):
+                entry = {**self.entry(**more), 'holes': {'1': [[512, 700]]}}
+                card = review_cards.export(ring(self.master), self.root / f'show/{name}.png', entry)
+                target = ship_picks.ship(entry, '1', 'assets/x/requests/r.json', self.master)
+                self.assertTrue(bench.same_picture(card, target))
+                self.assertFalse(bench.same_picture(card, plain), 'what the request says shows on the card')
+
+    def test_a_card_and_a_shipped_sprite_are_cut_with_the_same_words(self):
+        """Every setting of the cut, one at a time: the exporter is told the same for a card as for the mod, and told of each."""
+        import review_cards
+        told = []
+
+        def run(command, **_):
+            told.append(command[command.index('--size'):])
+            Path(command[3]).parent.mkdir(parents=True, exist_ok=True)
+            Path(command[3]).write_bytes(b'cut')
+        of_the_plan = ({'pixels': 96}, {'aspect': '3:1'}, {'margin': 0}, {'threshold': 225}, {'soft': 60}, {'turns_about': [5, 6]},
+                       {'turns_about': {'1': [7, 8]}}, {'all_white': [1]}, {'ai_off': [1]})
+        settings = [*({'art_plan': {'ships_as': 'mods/X/Tank.png', **more}} for more in of_the_plan), {'holes': {'1': [[3, 4]]}}]
+        with mock.patch.object(ship_picks.subprocess, 'run', run):
+            for more in settings:
+                entry = {**self.entry(), 'width': 1536, **more}
+                review_cards.export(self.master, self.root / 'show/1.png', entry)
+                ship_picks.ship(entry, '1', 'assets/x/requests/r.json', self.master)
+                self.assertEqual(told[-2], told[-1], more)
+        self.assertEqual(len({tuple(words) for words in told}), len(settings), 'each setting reaches the exporter')
+        self.assertIn('3:2', told[4], "the request's own canvas gives the shape")
 
     def test_a_sprite_ships_at_its_pixels(self):
         from PIL import Image

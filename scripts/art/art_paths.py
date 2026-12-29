@@ -23,6 +23,9 @@ COMFY = ('comfyUiPath', 'COMFYUI_PATH', Path(r'C:\AI\ComfyUI\ComfyUI_windows_por
 AI_TOOLKIT = ('aiToolkitPath', 'PHOBOS_AI_TOOLKIT', Path(r'C:\AI\ai-toolkit'))
 STABLE_AUDIO = ('stableAudioPath', 'PHOBOS_STABLE_AUDIO', Path(r'C:\AI\stable-audio-3'))
 HF_HOME = ('hfHomePath', 'PHOBOS_HF_HOME', Path(r'K:\phobos-rimworld\hf-home'))
+# The game's own textures kept on this PC, never committed: what every generated picture is compared with (near_copy.py).
+GAME_TEXTURES = OLD.with_name('references')
+RECORDS = ROOT / 'assets' / 'records'  # Where each shipped file's record lives.
 
 
 def setting(key, env_var, default, environ=None, settings_file=SETTINGS_FILE):

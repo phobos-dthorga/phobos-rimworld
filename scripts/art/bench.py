@@ -61,7 +61,6 @@ MAKER_TITLES = {
 LEAST_PIXELS = 655_360  # OpenAI's least; every other maker takes as much.
 CANVAS_PIXELS = 1024 * 1024
 DEFAULT_PIXELS = 128
-SHEET_PIXELS = 512  # A sheet of several objects is shown larger than one sprite, or none of them could be judged.
 # The longest line of a plan the Companion takes, in characters: each line of 'does' and a pick's title (phobos-companion,
 # plugin_file.rs, MAX_LINE). A longer one refuses the whole plan, as the submarine's air plant was (screen note of 17 Dec 2026).
 LONGEST_LINE = 200
@@ -435,16 +434,17 @@ def look_at_backgrounds(originals: list[Path]) -> None:
     subprocess.run([*command, *(part for path in originals for part in ('--also', str(path)))], check=True, stdout=subprocess.DEVNULL)
 
 
-def cutaway_card(original: Path, out: Path, entry: dict, pixels: int) -> Path:
-    """A try whose request asks for flat magenta windows (art_plan.cut "painted_cutaway"), cut as painted_cutaway.py ships it, so the
-    card is the very picture put would ship (17 Dec 2026)."""
-    from PIL import Image
-    import painted_cutaway
-    out.parent.mkdir(parents=True, exist_ok=True)
-    with Image.open(original) as master:
-        picture, _ = painted_cutaway.picture_of(master, painted_cutaway.width_for(entry, master.size, pixels), painted_cutaway.shut_in_of(entry))
-    picture.save(out, optimize=True)
-    return out
+def too_close(folder: Path, root=ROOT) -> tuple[dict[str, str], list[str]]:
+    """The pictures of a folder too close to one of the game's textures kept on this PC, by file name with the texture's, and what the
+    person is told of the check: nothing when it ran. A picture's own record is marked, as after a session's run (near_copy.py)."""
+    textures = art_paths.GAME_TEXTURES if Path(root) == ROOT else Path(root) / '.local' / 'references'
+    try:
+        import near_copy
+        report = near_copy.compare(folder.parent, textures, only=[folder.name])
+        near_copy.mark(report, folder.parent, [folder.name])
+    except Exception as why:  # they are paid for by now, so a check that can't run is said, and the pictures are kept and offered
+        return {}, [f"They were not compared with the game's own pictures: {why}"[:LONGEST_LINE]]
+    return {entry['output']: entry['source'] for entry in reversed(report['flagged'])}, []
 
 
 def made(said: dict, root=ROOT, backgrounds=look_at_backgrounds) -> dict:
@@ -476,22 +476,24 @@ def made(said: dict, root=ROOT, backgrounds=look_at_backgrounds) -> dict:
     if not came:
         raise Refused('No picture came. ' + ' '.join(notes))
     keep_request(own, out, root)
-    say('The background AI is looking at each, on your processor')
-    backgrounds([path for _, path in came])
+    say("Comparing each with the game's own pictures")
+    close, unsure = too_close(folder, root)
+    notes += [f"Try {seed} is kept but can't be picked: it is too close to the game's {close[path.name]}." for seed, path in came if path.name in close]
+    notes += unsure
+    clear = [(seed, path) for seed, path in came if path.name not in close]
+    if clear:
+        say('The background AI is looking at each, on your processor')
+        backgrounds([path for _, path in clear])
     plan_ = entry.get('art_plan') or {}
     target = plan_.get('ships_as')
-    pixels = plan_.get('pixels') or (SHEET_PIXELS if plan_.get('sheet') else None) or min(record_of(target, root).get('size') or [DEFAULT_PIXELS] if target else [DEFAULT_PIXELS])
-    across, up = entry['width'] // math.gcd(entry['width'], entry['height']), entry['height'] // math.gcd(entry['width'], entry['height'])
+    pixels = ship_picks.card_size(entry) or min(record_of(target, root).get('size') or [DEFAULT_PIXELS] if target else [DEFAULT_PIXELS])
     tries = []
-    for number, (seed, path) in enumerate(came, 1):
-        say(f'Cutting out try {seed}', number, len(came))
+    for number, (seed, path) in enumerate(clear, 1):
+        say(f'Cutting out try {seed}', number, len(clear))
         show.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, show / f'{seed}-original.png')
         try:
-            if ship_picks.cut_of(entry) == 'painted_cutaway':
-                shown_as = cutaway_card(path, show / f'{seed}.png', entry, pixels)
-            else:
-                shown_as = review_cards.export(path, show / f'{seed}.png', pixels, f'{across}:{up}', review_cards.holes_of(entry, path), review_cards.ai_off(entry, path))
+            shown_as = review_cards.export(path, show / f'{seed}.png', entry, pixels)
             note = review_cards.edge_note(shown_as)
         except (Exception, SystemExit) as why:  # it is paid for by now, so whatever the cutting trips on, the picture is kept and offered
             shown_as, note = show / f'{seed}-original.png', 'not cut out: a session must cut it'
@@ -500,7 +502,8 @@ def made(said: dict, root=ROOT, backgrounds=look_at_backgrounds) -> dict:
         tries.append({'id': str(seed), 'label': f'Try {seed}', 'file': shown_as.name, 'note': note,
                       'also': [{'label': 'As it was drawn', 'file': f'{seed}-original.png'}]})
     many = f'{len(came)} of {len(said["answers"])} came' if len(came) < len(said['answers']) else f'{len(came)} came'
-    how = 'cut out as they would be in the game' if all(one['file'] == f"{one['id']}.png" for one in tries) else 'but not every one could be cut out'
+    how = ('but none can be picked' if not tries else 'cut out as they would be in the game' if all(one['file'] == f"{one['id']}.png" for one in tries)
+           else 'but not every one could be cut out')
     return {'said': [f'{many}, {how}.', *notes], 'kind': 'picture', 'tries': tries, **pick_places(entry, root)}
 
 

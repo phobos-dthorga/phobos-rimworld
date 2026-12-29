@@ -361,16 +361,27 @@ class RestartTests(RehearsalCase):
 
 
 class NearCopyTests(RehearsalCase):
+    TEXTURES = str(art_run.ROOT / '.local' / 'references')
+
     def write_with_references(self, reference='refs/vitals.png'):
         request = {'name': 'tank', 'prompt': 'a tank', 'width': 64, 'height': 64, 'seeds': [1], 'references': [str(self.work / reference)]}
         (self.work / 'refs').mkdir(exist_ok=True)
         (self.work / reference).write_bytes(tiny_png())
         self.requests.write_text(json.dumps([request]), encoding='utf-8')
 
-    def test_sources_are_the_reference_folders_plus_any_named(self):
+    def test_sources_are_the_reference_folders_plus_any_named_and_always_the_games_textures(self):
         requests = [{'references': ['a/one.png', 'a/two.png']}, {'references': ['b/three.png']}, {}]
         sources = art_run.near_copy_sources(requests, ['c'])
-        self.assertEqual(sources, [str(art_run.ROOT / 'a'), str(art_run.ROOT / 'b'), 'c'])
+        self.assertEqual(sources, [str(art_run.ROOT / 'a'), str(art_run.ROOT / 'b'), 'c', self.TEXTURES])
+
+    def test_a_batch_that_goes_by_our_own_art_alone_is_compared_with_the_games_textures(self):
+        # 29 Dec 2026: the C-27J's armour goods went by one satellite of ours, so they were compared with nothing and nobody was told.
+        requests = [{'references': ['assets/set/references/mine.png', 'mods/M/Textures/mine.png']}, {}]
+        self.assertEqual(art_run.near_copy_sources(requests), [self.TEXTURES])
+
+    def test_a_folder_of_the_games_textures_is_not_compared_twice(self):
+        requests = [{'references': ['.local/references/vanilla-medical/bed.png']}]
+        self.assertEqual(art_run.near_copy_sources(requests, [str(art_run.ROOT / '.local/references/vanilla-training')]), [self.TEXTURES])
 
     def test_a_processor_run_hides_every_graphics_card(self):
         # 12 Nov 2026: an empty CUDA_VISIBLE_DEVICES left the card visible on Windows; -1 hides them all.
@@ -381,9 +392,9 @@ class NearCopyTests(RehearsalCase):
     def test_our_own_art_is_not_a_source(self):
         requests = [{'references': ['assets/set/references/mine.png', 'mods/M/Textures/mine.png', '.local/art/picks-7nov/pick.png',
                                     '.local/references/game.png']}]
-        self.assertEqual(art_run.near_copy_sources(requests), [str(art_run.ROOT / '.local' / 'references')])
+        self.assertEqual(art_run.near_copy_sources(requests), [self.TEXTURES])
 
-    def post_process(self, flagged, writes=True, steps=None, own=None):
+    def post_process(self, flagged, writes=True, steps=None, own=None, shipped=(), compared=None):
         generated = self.work / 'gen'
         for batch in ('tank', 'older-batch'):
             (generated / batch).mkdir(parents=True)
@@ -394,11 +405,12 @@ class NearCopyTests(RehearsalCase):
                 if steps is not None:
                     steps.append(step)
                 if writes:
-                    report = {'flagged': flagged, **({'close_to_own': own} if own is not None else {})}
+                    report = {'flagged': flagged, 'already_shipped': list(shipped), **({'close_to_own': own} if own is not None else {}),
+                              'compared_with': [{'folder': self.TEXTURES, 'pictures': 312}] if compared is None else compared}
                     (generated / 'near-copy.json').write_text(json.dumps(report), encoding='utf-8')
             return mock.Mock(returncode=0 if not flagged else 1, stderr='a traceback')
         with mock.patch.object(art_run.subprocess, 'run', fake_run):
-            return art_run.post_process('comfy', generated, ['tank'], ['refs'])
+            return art_run.post_process('comfy', generated, ['tank'], [self.TEXTURES])
 
     def test_the_check_reads_only_this_batchs_folders(self):
         # 11 Nov 2026: given the whole generated folder, a run of four flagged 38 pictures from earlier batches.
@@ -429,9 +441,30 @@ class NearCopyTests(RehearsalCase):
         self.assertNotIn('do not pick', '\n'.join(lines))
         self.assertIn('tank-1.png: too close to gizmo-hold-11.png', lines[2])
 
-    def test_a_report_from_before_the_split_still_reads(self):
+    def test_the_report_says_what_the_batch_was_compared_with(self):
         _, lines = self.post_process([])
-        self.assertEqual(len(lines), 1)
+        self.assertEqual(lines[1:], ['- Compared with 312 pictures in .local/references.'])
+
+    def test_a_pc_without_the_games_textures_says_so_first(self):
+        _, lines = self.post_process([], compared=[{'folder': 'C:/set', 'pictures': 60}, {'folder': self.TEXTURES, 'pictures': 0}])
+        self.assertIn("Not compared with the game's textures", lines[0])
+        self.assertIn('60 pictures in C:/set', lines[-1])
+
+    def test_a_folder_named_by_hand_that_holds_nothing_is_said(self):
+        _, lines = self.post_process([], compared=[{'folder': 'mistyped', 'pictures': 0}, {'folder': self.TEXTURES, 'pictures': 312}])
+        self.assertIn('- **Nothing to compare with was found in mistyped.**', lines)
+
+    def test_a_likeness_in_a_picture_the_mods_ship_is_told_and_not_marked(self):
+        entry = {'output': 'tank-1.png', 'source': 'vitals.png', 'ssim': 0.9, 'hash_distance': 3}
+        _, lines = self.post_process([], shipped=[entry])
+        self.assertIn('Nothing flagged', lines[0])
+        self.assertIn('Tell the owner', lines[1])
+        self.assertIn('tank-1.png: too close to vitals.png', lines[2])
+
+    def test_a_batch_of_sounds_has_no_picture_to_compare_and_says_nothing_of_it(self):
+        (self.work / 'gen' / 'hum').mkdir(parents=True)
+        with mock.patch.object(art_run.subprocess, 'run', lambda step, **_: mock.Mock(returncode=0, stderr='')):
+            self.assertEqual(art_run.post_process('comfy', self.work / 'gen', ['hum'], [self.TEXTURES]), ([], []))
 
     def test_a_check_that_did_not_run_is_never_read_as_clean(self):
         problems, lines = self.post_process([], writes=False)
@@ -443,6 +476,10 @@ class NearCopyTests(RehearsalCase):
         with mock.patch.object(art, 'stage_init', lambda comfy, ref, name: ('x.png', Path(ref))):
             self.run_night(FakeComfy())
         self.assertIn('did not run', self.report())
+
+    def test_a_night_that_goes_by_no_picture_reports_the_check_too(self):
+        self.run_night(FakeComfy())
+        self.assertIn('## Near-copy check', self.report())
 
     def test_the_review_page_warns_on_a_flagged_image(self):
         self.run_night(FakeComfy())

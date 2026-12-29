@@ -66,12 +66,17 @@ no game: it asks `scripts/art/bench.py`, which uses the same tools as below.
 | What is asked | The owner's words in a style of `config/art.json`, or a request file a session listed there under `waiting`. **The owner sets how many tries when it is planned** (17 Dec 2026), a waiting request's too: fewer of those not made yet, or new numbers after every one used, and its request file is written to say so. **Several can be queued and made one after the other** in one job; two from the same request file each keep their change |
 | A picture | The Companion asks the paid service after the owner's yes, with the owner's key. The original, its record and the request land where a session's would |
 | A sound | `art-run.py generate --cpu`: `sa3-sfx` on the processor, beside the game, as [sound generation](sound-generation.md) allows |
-| The tries | `review_cards.py`'s export and edge check, or `painted_cutaway.py`'s cut for a request with flat magenta windows, or `sound_review.py`'s levelled, lowered and drawn copies, on the Picks page. A sheet of several things is a pick of its own, never joined to another sheet for the same folder (28 Dec 2026) |
+| The tries | `review_cards.py`'s export and edge check, cut by `ship_picks.py` as the pick will ship, or `sound_review.py`'s levelled, lowered and drawn copies, on the Picks page. A picture too close to one of the game's is kept and not offered, saying so. A sheet of several things is a pick of its own, never joined to another sheet for the same folder (28 Dec 2026) |
 | The pick, put in | `ship_picks.py` or `export_sound.py`, writing under the folder `PHOBOS_ART_OUT` names; the Companion then puts the files in place. **A picture must come out as the very one picked**, pixel by pixel |
 
 **A request entry says how big its picture ships and how it is cut** (17 Dec 2026, after the tank farm's picks came out of `put` at
 128 px with their gauge windows solid, and a session had to cut them again by hand), so a pick put in from the Companion comes out as a
 session would make it:
+
+**The card is cut by the code that ships the pick** (`cut_out`, `extra_arguments` and `size_of` in `ship_picks.py`; 29 Dec 2026), a
+session's card as well as the Companion's: every key below, and `aspect`, `margin`, `turns_about`, `ai_off` and the entry's `holes`, which
+that script's opening explains. So **say a picture's size in its request, never by `--size` when shipping alone**: a card drawn before that is at
+another size.
 
 | Key in `art_plan` | Means | When it is not given |
 | --- | --- | --- |
@@ -108,11 +113,15 @@ wait for night runs from the plugin), a try whose original is not on this PC, an
    promising ones first, and makes contact sheets and a review page. Its safeguards are listed under
    [hands-off art pipeline](#hands-off-art-pipeline); the paid engine's are in
    [paid generation rules](paid-image-generation-rules.md#running-the-openai-engine).
-3. **Near-copy check.** The runner checks every batch against its references' folders with `scripts/art/near_copy.py` and marks a
-   flagged image "do not pick". A flagged image stays local, off the art branches. **The flag is written into the try's own
+3. **Near-copy check.** The runner compares every picture it makes, whatever drew it, with **the game's textures kept on this PC**
+   (`.local/references`, 312 of them) and with its references' folders, by `scripts/art/near_copy.py`, and marks a
+   flagged image "do not pick" (29 Dec 2026; before, a batch whose references were all ours was compared with nothing, and its report
+   did not say so). A picture asked for from the Companion is compared the same way. **The report's last line says how many pictures it
+   compared with**; a check that could not run, or found no game textures, says so first. A flagged image stays local, off the art branches. **The flag is written into the try's own
    record** (`near_copy_flags` in the `.json` beside it; 27 Nov 2026), because `near-copy.json` holds only the latest batch, and
    **`review_cards.py` leaves a flagged try out of the cards and the Picks page**, printing what it left out; a recheck that no longer
-   flags it takes the mark away. The owner's eye stays the last check
+   flags it takes the mark away, unless the mark is against a picture this run did not compare with. **A picture the mods already ship
+   is never marked**: the report lists it under "Tell the owner", who judges. The owner's eye stays the last check
    ([what the check catches](#vanilla-sprites)). **A likeness to our own art is reported apart and never blocks** (21 Nov 2026):
    a source folder holding only our picks carries `own-art.json` (`lora_experiment.py picks` writes it into a style model's
    dataset), or is named with `--own`; such an image may still be picked and archived, and a close match may only mean the model
@@ -379,7 +388,9 @@ is that we never ship or commit the game's art.
 
 Unrelated art reached at most 0.43 similarity and 17 hash bits at closest, and raises no flag at either setting. **A slightly tilted copy can still pass, so the owner's eye stays the last check.** These thresholds are authored, and images made from references may need them revisited.
 
-The runner checks every batch against the folders its references came from, puts the result in its report, and marks a flagged image "do not pick" on the review page, so nothing ships as a near-copy. A check that couldn't run says so rather than passing silently.
+The runner checks every batch against the game's textures kept on this PC and the folders its references came from, puts the result in its report, and marks a flagged image "do not pick" on the review page, so nothing ships as a near-copy. A check that couldn't run says so rather than passing silently.
+
+**What it flags falsely, measured on 29 Dec 2026**: every generated picture on this PC but the Workshop backgrounds, 2,915, against the 312 textures. It flags 324 (11%): 9% of the paid OpenAI pictures and 11% of the local ones. 77 of them are in pictures the mods ship. The agent looked at those 77 beside the texture each is said to copy, and none is a likeness. A flat grey button of the game's alone accounts for 156 of the 324, by the fault in row T16 of [outstanding work](outstanding-work.md). So **expect about one try in nine to be held back, most of them wrongly**, until that is mended.
 
 **The disclaimer (settled 5 Nov 2026):** the EULA requires its own two sentences on each mod, and our About files had a shorter line. All eight now carry its wording, and `scripts/check-mod-layout.py` enforces it.
 

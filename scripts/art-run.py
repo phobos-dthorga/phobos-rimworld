@@ -4,7 +4,8 @@ Ends at the stop time, the moment RimWorld starts, or before a drive falls under
 "openai" engine also need --max-usd (or "max_usd" in a night step), never start ComfyUI, and do not stop for the game, since
 they use none of the graphics card; the run ends before any image that could pass the cap. However it ends, it
 frees the graphics memory, stops any server it started, and writes a report. Keeps Windows awake only while it runs. If ComfyUI
-dies or hangs it starts a fresh one and tries that image again. Candidates are checked against their references for near-copies.
+dies or hangs it starts a fresh one and tries that image again. Every picture is checked for near-copies of the game's textures kept on
+this PC, whatever drew it, and of its references; a check that could not run is said in the report.
 Sound requests (a Stable Audio 3 engine) run the same way, and scripts/art/sound_review.py then writes their listening page.
 
 --cpu runs local engines on the processor instead (owner's request, 10 Nov 2026, so small models can run while the game is
@@ -183,17 +184,25 @@ OWN_ART = ('mods', 'assets', '.local/art')
 
 
 def near_copy_sources(requests, extra=()):
-    """The folders holding a batch's references, plus any named by hand, each once. Our own art is left out: it lives in the
+    """The game's textures kept on this PC, always; the folders holding a batch's references, and any named by hand, each once. The
+    textures are compared with even where every reference is ours (29 Dec 2026: such a batch was compared with nothing, and one of its
+    four pictures would have been flagged). Our own art is left out: it lives in the
     repository, which never holds game art, or in .local/art, which holds only the owner's picks from our own generations (the
     game's art extracted for reference lives in .local/references and stays a source). Looking like our own art is the point of
     using it as a reference; before this, a pick used as a reference flagged every image drawn from it and itself."""
     folders = [ROOT / ref if not Path(ref).is_absolute() else Path(ref) for req in requests for ref in art.reference_paths(req)]
     folders = [path for path in folders if not any(path.is_relative_to(ROOT / own) for own in OWN_ART)]
-    return list(dict.fromkeys([*(str(path.parent) for path in folders), *(str(Path(path)) for path in extra)]))
+    named = [*(str(path.parent) for path in folders), *(str(Path(path)) for path in extra)]
+    # A folder inside the game textures is compared with the rest of them.
+    return list(dict.fromkeys([*(folder for folder in named if not _of_the_game(folder)), str(art_paths.GAME_TEXTURES)]))
+
+
+def _of_the_game(folder):
+    return Path(folder).resolve().is_relative_to(art_paths.GAME_TEXTURES.resolve())
 
 
 def check_near_copies(python, generated, sources, folders):
-    """Returns (whether the check ran, the flags against others' art, the likenesses to our own art, a problem). Only this batch's
+    """Returns (near_copy.py's report, or None when the check did not run, and the problem). Only this batch's
     request folders are checked: the generated folder holds every earlier batch too. A flagged image is a finding, not a failure of
     the check, and the tool exits 1 for both, so what tells them apart is whether it wrote its results."""
     results = generated / 'near-copy.json'
@@ -203,24 +212,23 @@ def check_near_copies(python, generated, sources, folders):
         done = subprocess.run([python, '-I', str(ROOT / 'scripts' / 'art' / 'near_copy.py'), *only, str(generated), *sources],
                               capture_output=True, text=True, check=False)
     except OSError as error:
-        return False, [], [], f'near_copy.py: {error}'
+        return None, f'near_copy.py: {error}'
     if not results.is_file():
-        return False, [], [], f'near_copy.py: {done.stderr.strip()[-400:]}'
-    report = json.loads(results.read_text(encoding='utf-8'))
-    return True, report.get('flagged', []), report.get('close_to_own', []), None
+        return None, f'near_copy.py: {done.stderr.strip()[-400:]}'
+    return json.loads(results.read_text(encoding='utf-8')), None
 
 
 def _likeness(entry):
     return f'  - {entry["output"]}: too close to {entry["source"]} (structure {entry["ssim"]}, hash distance {entry["hash_distance"]})'
 
 
-def near_copy_lines(sources, ran, flags, own=()):
-    """The report's near-copy section. Likenesses to our own art (a folder marked sort_rules.OWN_ART_MARKER, such as a style
-    model's dataset of our picks) come after, apart: they never stop a pick."""
-    if not sources:
-        return []
-    if not ran:
+def near_copy_lines(report):
+    """The report's near-copy section, for a batch that has pictures: what was found, then what they were compared with. Likenesses to
+    our own art (a folder marked sort_rules.OWN_ART_MARKER, such as a style model's dataset of our picks) come after, apart: they
+    never stop a pick. Neither does one found in a picture the mods already ship, which is for the owner to hear of."""
+    if report is None:
         return ['- **The check did not run, so pick nothing from this batch until it has.**']
+    flags, shipped, own, compared = (report.get(key, []) for key in ('flagged', 'already_shipped', 'close_to_own', 'compared_with'))
     if not flags:
         lines = ['- Nothing flagged. A slightly tilted copy can still pass, so your eye is the last check.']
     else:
@@ -228,6 +236,13 @@ def near_copy_lines(sources, ran, flags, own=()):
     if own:
         lines += [f'- {len(own)} close to our own art only: fine to pick and to archive, as no one else\'s art is in them; a close '
                   'match to a training picture may mean the model repeated it.'] + [_likeness(entry) for entry in own]
+    if shipped:
+        lines += [f'- **{len(shipped)} found in pictures the mods already ship, so nothing was marked. Tell the owner:**'] + [_likeness(entry) for entry in shipped]
+    seen = [entry for entry in compared if entry['pictures']]
+    if not any(_of_the_game(entry['folder']) for entry in seen):
+        lines.insert(0, f"- **Not compared with the game's textures: none are kept in {art.display_path(art_paths.GAME_TEXTURES)} on this PC.**")
+    lines += [f'- **Nothing to compare with was found in {entry["folder"]}.**' for entry in compared if not entry['pictures'] and not _of_the_game(entry['folder'])]
+    lines += ['- Compared with ' + ', '.join(f'{entry["pictures"]} pictures in {art.display_path(Path(entry["folder"]))}' for entry in seen) + '.'] if seen else []
     return lines
 
 
@@ -244,7 +259,7 @@ def timing_lines(timings):
     return lines
 
 
-def post_process(comfy, generated, folders, sources=()):
+def post_process(comfy, generated, folders, sources):
     """Sort, sheet, near-copy check and review page. A failure here is reported; it must not hide the run's own result.
     Returns the problems and the lines for the report's near-copy section."""
     python = str(Path(comfy) / 'python_embeded' / 'python.exe')
@@ -257,15 +272,16 @@ def post_process(comfy, generated, folders, sources=()):
         steps += [[python, '-I', str(tools / 'contact_sheet.py'), str(generated), name] for name in existing]
     for step in steps:
         problems += _run_tool(step)
-    ran, flags, own = False, [], []
-    if existing and sources:
-        ran, flags, own, problem = check_near_copies(python, generated, sources, existing)
+    near_copy = []  # A batch with no picture, such as one of sounds, has nothing to compare and says nothing of it.
+    if existing:
+        report, problem = check_near_copies(python, generated, sources, existing)
+        near_copy = near_copy_lines(report)
         if problem:
             problems.append(problem)
     problems += _run_tool([sys.executable, '-I', str(tools / 'review_page.py'), str(generated)])
     if any((generated / name).is_dir() and any((generated / name).glob('*' + art.AUDIO_SUFFIX)) for name in dict.fromkeys(folders)):
         problems += _run_tool([sys.executable, '-I', str(tools / 'sound_review.py'), str(generated)])
-    return problems, near_copy_lines(sources if existing else (), ran, flags, own)
+    return problems, near_copy
 
 
 def _run_tool(step):
@@ -634,7 +650,8 @@ def main(argv=None):
     parser.add_argument('--comfy', default=str(art.DEFAULT_COMFY), help='ComfyUI portable folder')
     parser.add_argument('--min-free-gb', type=float, default=safeguards.DEFAULT_MIN_FREE_GB)
     parser.add_argument('--also-stop-on', action='append', default=[], metavar='NAME.exe', help='another process that ends the run, such as another game')
-    parser.add_argument('--near-copy-against', action='append', default=[], metavar='FOLDER', help='check candidates against this folder too')
+    parser.add_argument('--near-copy-against', action='append', default=[], metavar='FOLDER',
+                        help="check candidates against this folder too, beside the game's textures and the references' folders")
     parser.add_argument('--max-usd', type=float, help='spending cap in US dollars for paid engines (openai, fal); required when any request is paid')
     parser.add_argument('--dry-run', action='store_true', help='print the work, and what paid images could cost, without touching ComfyUI, the GPU or any paid service')
     parser.add_argument('--cpu', action='store_true', help='run local engines on the processor, beside the game: slow, for small sound models')

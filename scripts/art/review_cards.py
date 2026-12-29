@@ -1,11 +1,13 @@
 """Draw the owner's review cards from the real export: one card per picture to pick, every attempt side by side.
 
-    python scripts/art/review_cards.py sprites REQUEST.json [--only NAME] [--size 128] [--aspect 1:1]
+    python scripts/art/review_cards.py sprites REQUEST.json [--only NAME] [--size PIXELS]
     python scripts/art/review_cards.py overlays --vehicle FOLDER/PREFIX --candidate LABEL=PATH_north.png [--candidate ...]
 
 **sprites**: every attempt of each request in a request file (an item, a kit, a building, an icon), each exported exactly as it would ship:
-the background AI looks at the original first (on the processor, beside the game), then `export_sprite.py` cuts it out. Each attempt is
-shown enlarged three times without smoothing and at actual size, on soil and on dark stone, with the edge check's figures under it.
+the background AI looks at the original first (on the processor, beside the game), then it is cut out by the code that ships a pick
+(`ship_picks.py`), so its size, shape, holes and every other setting of the cut are the request's own (29 Dec 2026: a card read only its
+holes and ai_off, and could differ from what shipped). Each attempt is shown enlarged three times without smoothing (less for a picture so
+large that three times is no help) and at actual size, on soil and on dark stone, with the edge check's figures under it.
 **overlays**: candidate pictures drawn on one of our vehicles (already exported, `..._north.png`): the vehicle as the game draws it, tinted
 in its own colours and in a repainted set, whole at half size and the gear enlarged at game pixels without smoothing.
 
@@ -19,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -29,6 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import art_paths  # noqa: E402
 import art_picks  # noqa: E402
 import edge_check  # noqa: E402
+import ship_picks  # noqa: E402
 import sort_rules  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -36,6 +40,7 @@ SOIL = (92, 76, 58, 255)
 STONE = (48, 48, 52, 255)
 BACK = (30, 30, 32, 255)
 TEXT = (235, 235, 235, 255)
+MOST_ENLARGED = 1600  # A card's enlarged picture is at most this many pixels long, so a 1024 px one doesn't make a card 12,000 px wide.
 EXPORT = ROOT / 'assets' / 'phobos-vehicles' / 'generated' / 'export'
 VEHICLES = ROOT / 'mods' / 'PhobosVehicles' / 'Textures' / 'Phobos' / 'Vehicles'
 
@@ -75,25 +80,34 @@ def left_out(request_file: Path, entry: dict) -> list[str]:
     return out
 
 
-def export(original: Path, out: Path, size: int, aspect: str, holes=(), ai_off=False) -> Path:
-    """holes: points of the original in white the object encloses that is background (a ring's open middle), cleared as the sprite
-    exporter's --hole does. A request names them per try under "holes" (the owner's note of 25 Nov 2026: white left in a ring's centre).
-    ai_off: cut by the white alone, as ship_picks.py will."""
+def try_of(original: Path) -> str:
+    """The try an original is, by its seed: `pane-3.png` is try 3."""
+    return original.stem.rsplit('-', 1)[-1]
+
+
+def export(original: Path, out: Path, entry: dict, size: int | None = None) -> Path:
+    """One try drawn at `out` as ship_picks.py ships it, cut and all, with nothing written beside the mods. `size` overrides the request's."""
     out.parent.mkdir(parents=True, exist_ok=True)
-    hole_args = [part for x, y in holes for part in ('--hole', f'{x},{y}')]
-    subprocess.run([sys.executable, str(ROOT / 'scripts' / 'art' / 'export_sprite.py'), str(original), str(out), '--size', str(size),
-                    '--aspect', aspect, *hole_args, *(['--ai-off'] if ai_off else [])], check=True, stdout=subprocess.DEVNULL)
+    cut, size = ship_picks.cut_of(entry), ship_picks.card_size(entry, size)
+    if cut == 'pattern':  # the drawing ships as it is
+        shutil.copyfile(original, out)
+    elif cut == 'painted_cutaway':
+        import painted_cutaway
+        with Image.open(original) as master:
+            picture, _ = painted_cutaway.picture_of(master, painted_cutaway.width_for(entry, master.size, size), painted_cutaway.shut_in_of(entry))
+        picture.save(out, optimize=True)
+    else:
+        ship_picks.cut_out(entry, try_of(original), original, out, size)
     return out
 
 
-def holes_of(entry: dict, original: Path) -> list:
-    """The request's holes for one try, by its seed: {"holes": {"2": [[x, y], ...]}}."""
-    return entry.get('holes', {}).get(original.stem.rsplit('-', 1)[-1], [])
-
-
-def ai_off(entry: dict, original: Path) -> bool:
-    """Whether the request says the background AI spoils this try's cut-out (art_plan.ai_off, as ship_picks.py reads it), so its card shows it as it ships."""
-    return original.stem.rsplit('-', 1)[-1] in map(str, (entry.get('art_plan') or {}).get('ai_off', []))
+def enlargement(exports: list[tuple[str, Path]]) -> int:
+    """How many times a card enlarges its pictures: three, or less where the largest is long already."""
+    longest = 1
+    for _, path in exports:
+        with Image.open(path) as picture:
+            longest = max(longest, *picture.size)
+    return max(1, min(3, MOST_ENLARGED // longest))
 
 
 def edge_note(path: Path) -> str:
@@ -103,11 +117,11 @@ def edge_note(path: Path) -> str:
 
 
 def sprite_card(title: str, exports: list[tuple[str, Path]], out: Path) -> None:
-    f, small = font(26), font(18)
+    f, small, times = font(26), font(18), enlargement(exports)
     columns = []
     for label, path in exports:
         pic = Image.open(path).convert('RGBA')
-        big = pic.resize((pic.width * 3, pic.height * 3), Image.NEAREST)
+        big = pic.resize((pic.width * times, pic.height * times), Image.NEAREST)
         note = edge_note(path)
         width = big.width * 2 + 30
         col = Image.new('RGBA', (width, big.height + pic.height + 90), BACK)
@@ -135,8 +149,10 @@ def sprites(args) -> int:
     entries = json.loads(request_file.read_text(encoding='utf-8'))
     entries = [e for e in entries if not args.only or e['name'] == args.only]
     originals = [p for e in entries for p in attempts(request_file, e)]
+    for note in (note for e in entries for note in left_out(request_file, e)):
+        print('left out, not to be picked:', note)
     if not originals:
-        print('no attempts made yet for', request_file.name)
+        print('no attempts to show for', request_file.name)
         return 1
     # The background AI looks at each original first, on the processor: the exporter reads its masks.
     cmd = [sys.executable, str(ROOT / 'scripts' / 'art' / 'clean_backgrounds.py'), 'masks', '--cpu', '--stop-at', '23:59']
@@ -145,16 +161,15 @@ def sprites(args) -> int:
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
     folder = art_paths.work('cards', request_file.stem)
     for n, entry in enumerate(entries, 1):
-        for note in left_out(request_file, entry):
-            print('left out, not to be picked:', note)
         made = attempts(request_file, entry)
         if not made:
             continue
-        exports = [(p.stem.rsplit('-', 1)[-1], export(p, folder / 'export' / p.name, args.size, args.aspect, holes_of(entry, p),
-                                                          ai_off(entry, p)))
-                   for p in made]
+        if ship_picks.cut_of(entry) == 'sprite' and not ship_picks.card_size(entry, args.size):
+            print(f"{entry['name']}: its request names no art_plan.pixels, so its card is {ship_picks.DEFAULT_PIXELS} px, as it ships. "
+                  'If it should ship larger, add pixels there and draw the card again; never by --size at shipping alone')
+        exports = [(try_of(p), export(p, folder / 'export' / p.name, entry, args.size)) for p in made]
         out = folder / f"{n:02d}-{entry['name']}.png"
-        sprite_card(f"{entry['name']}: {' or '.join(l for l, _ in exports)} (x3 above, actual size below; soil and stone)", exports, out)
+        sprite_card(f"{entry['name']}: {' or '.join(l for l, _ in exports)} (x{enlargement(exports)} above, actual size below; soil and stone)", exports, out)
         print(out)
         if not args.no_offer:
             # The same tries, offered on the Companion's Picks page (the owner's choice of 23 Nov 2026): the exports, as shipped.
@@ -246,8 +261,8 @@ def main(argv=None) -> int:
     s = sub.add_parser('sprites', help="a request file's attempts, exported as they would ship")
     s.add_argument('request')
     s.add_argument('--only', help='one request by name')
-    s.add_argument('--size', type=int, default=128, help='pixels along the shorter side, as shipped')
-    s.add_argument('--aspect', default='1:1')
+    s.add_argument('--size', type=int, help='pixels along the shorter side, where the pick will ship with ship_picks.py --size too; '
+                   f"by default the request's art_plan.pixels, else {ship_picks.DEFAULT_PIXELS}")
     s.add_argument('--no-offer', action='store_true', help="draw the cards only, offering no pick on the Companion's Picks page")
     o = sub.add_parser('overlays', help='candidate pictures drawn on one of our vehicles')
     o.add_argument('--vehicle', required=True, help='texture folder and name, e.g. Tipper/Tipper or FieldKitchen/BillyFieldKitchen')

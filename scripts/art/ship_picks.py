@@ -7,7 +7,10 @@ at every try when review_cards.py drew its card), with a record under assets/rec
 from the try's own record (its generator and engine), so a local, OpenAI or fal try each says what it is. A try the near-copy check
 flagged against others' art is refused (sort_rules.flagged_in_record). Pictures only; sounds ship through export_sound.py.
 
-A request entry may say more about how its tries ship (3 Dec 2026): "holes" per try, as review_cards.py reads them; art_plan.turns_about,
+**A card is cut here too** (29 Dec 2026): review_cards.py and bench.py draw the picture the owner picks from with cut_out and size_of below,
+so whatever a request says of its cut is on the card and in the mod alike. A new key of the kind goes in extra_arguments and nowhere else.
+
+A request entry may say more about how its tries ship (3 Dec 2026): "holes" per try; art_plan.turns_about,
 the point of the picture the game turns it about, which becomes the sprite's middle ({"1": [x, y]} where each try has its own);
 art_plan.ai_off, the tries whose cut-out the background AI spoils ([1]); and art_plan.ships_tries, {"2": path}, where one try ships
 somewhere else than ships_as because the owner kept two.
@@ -34,6 +37,7 @@ import sort_rules  # noqa: E402
 
 
 DEFAULT_PIXELS = 128  # A sprite's shorter side when neither --size nor art_plan.pixels says.
+SHEET_PIXELS = 512  # A sheet of several objects is shown larger than one sprite, or none of them could be judged. cut_sheet.py ships it.
 # How a picked try may be cut, as art_plan.cut names it; the first is the default. 'ai' is cut_sheet.py's word for the sprite exporter's cut.
 # 'pattern' cuts nothing: the try is drawn from its description (draw_patterns.py).
 CUTS = ('sprite', 'painted_cutaway', 'ai', 'pattern')
@@ -52,6 +56,19 @@ def size_of(entry: dict, given: int | None = None) -> int | None:
     own default."""
     pixels = given or (entry.get('art_plan') or {}).get('pixels')
     return int(pixels) if pixels else None
+
+
+def card_size(entry: dict, given: int | None = None) -> int | None:
+    """The pixels an entry's card is drawn at along its shorter side: what it ships at, or SHEET_PIXELS for a sheet that names no size."""
+    return size_of(entry, given) or (SHEET_PIXELS if (entry.get('art_plan') or {}).get('sheet') else None)
+
+
+def aspect_of(entry: dict) -> str:
+    """The shape an entry's sprite is padded to, width:height. The request's own canvas gives it (28 Nov 2026: a 3:2 board shipped square
+    without it); a building whose shape no canvas the generator offers can hold (a 3 by 1 drying rack, 12 Dec 2026) names its own in
+    art_plan.aspect."""
+    w, h = int(entry.get('width', 1)), int(entry.get('height', 1))
+    return str((entry.get('art_plan') or {}).get('aspect') or f'{w // math.gcd(w, h)}:{h // math.gcd(w, h)}')
 
 
 def sha(path: Path) -> str:
@@ -112,6 +129,12 @@ def extra_arguments(entry: dict, pick: str) -> list[str]:
     return out
 
 
+def cut_out(entry: dict, pick: str, master: Path, target: Path, size: int | None = None) -> None:
+    """Has the sprite exporter cut one try to `target` as its request says: the one place both a card and a shipped sprite are cut."""
+    subprocess.run([sys.executable, str(HERE / 'export_sprite.py'), str(master), str(target), '--size', str(size_of(entry, size) or DEFAULT_PIXELS),
+                    '--aspect', aspect_of(entry), *extra_arguments(entry, pick)], check=True, stdout=subprocess.DEVNULL)
+
+
 def ship(entry: dict, pick: str, request: str, master: Path, size: int | None = None, note: str = '') -> Path:
     """Exports one picked try to where it ships, cut as its entry says, with its record. `size` overrides art_plan.pixels. The files land
     where art_paths.landing says; the place is returned."""
@@ -128,14 +151,7 @@ def ship(entry: dict, pick: str, request: str, master: Path, size: int | None = 
     target = ROOT / target_of(entry, pick)
     landed = art_paths.landing(target)
     landed.parent.mkdir(parents=True, exist_ok=True)
-    # The request's own canvas gives the sprite's shape (28 Nov 2026: a 3:2 board shipped square without it).
-    w, h = int(entry.get('width', 1)), int(entry.get('height', 1))
-    aspect = f'{w // math.gcd(w, h)}:{h // math.gcd(w, h)}'
-    # A building whose shape no canvas the generator offers can hold (a 3 by 1 drying rack, 12 Dec 2026) names its own in art_plan.aspect.
-    aspect = str(entry.get('art_plan', {}).get('aspect') or aspect)
-    subprocess.run([sys.executable, str(HERE / 'export_sprite.py'), str(master), str(target), '--size', str(size), '--aspect', aspect,
-                    *extra_arguments(entry, pick)],
-                   check=True, stdout=subprocess.DEVNULL)
+    cut_out(entry, pick, master, target, size)
     try_record = json.loads(master.with_suffix('.json').read_text(encoding='utf-8'))
     text = record_text(entry['name'], pick, entry, request, try_record, master, landed, size, note)
     base = target.with_suffix('')

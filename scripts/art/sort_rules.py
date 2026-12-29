@@ -43,13 +43,14 @@ def rank(measures, max_distance=DUPLICATE_DISTANCE):
 def compares_structure(darkest_first, darkest_second, blank_level=BLANK_LEVEL):
     """Whether a window of the structural comparison counts: only where at least one picture has something drawn. Two blank
     windows are equal by construction, so counting them made any thin subject on white look like any sprite with empty corners
-    (12 Nov 2026: a power cable scored 0.63 against the game's double slab bed, whose outline is nothing like it)."""
-    return min(darkest_first, darkest_second) < blank_level
+    (12 Nov 2026: a power cable scored 0.63 against the game's double slab bed, whose outline is nothing like it). Takes two numbers,
+    or two arrays of them, one for each window."""
+    return (darkest_first < blank_level) | (darkest_second < blank_level)
 
 
 def mean_or_zero(values):
     """The mean of the windows that counted; nothing drawn in either picture shares no structure."""
-    return sum(values) / len(values) if values else 0.0
+    return sum(values) / len(values) if len(values) else 0.0
 
 
 def same_proportions(first_ratio, second_ratio, max_factor=SAME_PROPORTIONS):

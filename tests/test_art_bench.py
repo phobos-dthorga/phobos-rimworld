@@ -231,6 +231,26 @@ class MadeTests(Repository):
         self.assertTrue((self.root / 'show/1-original.png').is_file() and (self.root / 'out/assets/kettles/generated/kettle/kettle-1.png').is_file())
         self.assertIn('the scissors broke', ' '.join(made['said']))
 
+    def test_a_picture_too_close_to_one_of_the_games_is_kept_and_not_offered(self):
+        drawn(self.root / '.local/references/set/GameKettle.png', (96, 64), (110, 80, 60))
+        made = self.made_of({})
+        self.assertEqual(made['tries'], [])
+        self.assertIn("too close to the game's GameKettle.png", ' '.join(made['said']))
+        self.assertIn('none can be picked', made['said'][0])
+        record = self.root / 'out/assets/kettles/generated/kettle/kettle-1.json'
+        self.assertEqual([flag['source'] for flag in json.loads(record.read_text(encoding='utf-8'))['near_copy_flags']], ['GameKettle.png'])
+        self.assertTrue(record.with_suffix('.png').is_file(), 'it was paid for, so it is kept')
+
+    def test_a_picture_that_could_not_be_compared_is_offered_and_says_so(self):
+        made = self.made_of({})
+        self.assertEqual(len(made['tries']), 1)
+        self.assertIn("not compared with the game's own pictures", ' '.join(made['said']))
+
+    def test_a_card_has_the_shape_its_request_names_and_not_its_canvas(self):
+        made = self.made_of({'aspect': '3:1', 'pixels': 64, 'ships_as': 'mods/Kettles/Textures/Kettle.png'})
+        with Image.open(self.root / 'show' / made['tries'][0]['file']) as card:
+            self.assertEqual(card.size, (192, 64))
+
     def test_an_unknown_cut_is_refused_before_anything_is_paid_for(self):
         with self.assertRaisesRegex(bench.Refused, 'scissors.*Nothing was sent'):
             self.made_of({'cut': 'scissors'})

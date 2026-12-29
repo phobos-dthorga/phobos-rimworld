@@ -16,7 +16,7 @@ The owner's go: card `gp-armour-pictures`, 29 Dec 2026, "Yes, all seven", up to 
 
 - **All four are straight overhead, whole and inside the canvas**, and read at actual size on soil and on stone. No loose specks.
 - **The only reference uploaded** was our own geostationary satellite, for its outline and finish.
-- **Near-copy check**: the run makes none when every reference is ours. The agent ran it afterwards on all four, against the 312 game textures kept on this PC for reference. **It flagged the mat's try 2 against the
+- **Near-copy check**: the run made none, as every reference was ours (mended later the same day: every run compares now). The agent ran it afterwards on all four, against the 312 game textures kept on this PC for reference. **It flagged the mat's try 2 against the
   game's large chemfuel tank**: hash distance 12, where 12 or less is flagged; structure 0.37, where 0.60 or more is. Side by side they are different things, a rolled green mat and a red tank with two grey pipes, so
   the agent reads it as a false alarm from the layout alone. The rule is kept all the same: the try is off the Picks page and stays on this PC, off the art branches, unless the owner says otherwise. The other three
   are clear (hash distance 22 or more).
