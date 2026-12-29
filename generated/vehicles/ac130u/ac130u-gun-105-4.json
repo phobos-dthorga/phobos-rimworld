@@ -1,0 +1,45 @@
+{
+  "file": "ac130u-gun-105-4.png",
+  "sha256": "14eb718468ddcde444a0398f44ae960e9f9ccd40b176aec5853d10bec48bfe35",
+  "date": "2026-12-29T18:00:27",
+  "prompt": "FLAT DRAWING FROM STRAIGHT ABOVE, like a part laid out on a table and drawn by somebody on the ceiling. Only its top is seen. Its two ends are straight lines across. No end of it faces the viewer, and nothing in it is round, oval or open.\n\nBACKGROUND: plain pure white, the same everywhere, touching the black outline on every side. No shading, glow, gradient or shadow on it.\n\nDraw ONE long, slim, MODERN piece of precision machinery from a jet-age aircraft, alone and upright on the canvas, its narrow slotted end at the TOP. It is a straight steel pipe with a bright hydraulic cylinder strapped along its back. It is the same on its left and right, in the middle of the canvas, about 77 percent of the canvas tall. The pipe is about 9 percent of the canvas wide, and the collar at its foot about 20 percent.\n\nTHE PIPE HAS PARALLEL SIDES: exactly the same width at the top as at the bottom. It does not swell, taper or flare anywhere along its length.\n\nImage 1 is its smaller sister, our own finished picture: use the very same black outline, blue-grey steel colours, flat two-tone shading, thin panel lines and small bolts, so that the two look like one maker's set. Take its finish only, not its shape: draw no coil spring and no wide cone at the tip.\n\nImage 2 is our own flat layout of this object. Copy its outline, its proportions and the order of its parts exactly.\n\nIts parts, from TOP to BOTTOM:\n1. A short straight sleeve, a little wider than the pipe, with three short dark slots cut into each side. Its top edge is one straight line.\n2. Right behind it, a small triangular bracket: a wedge a little wider than the sleeve at its upper edge, narrowing down to the pipe's own width.\n3. The pipe: long, straight, even, dark blue-grey steel, with one long soft highlight.\n4. Along the middle of the pipe's lower half, ON TOP of it, one slimmer cylinder of bright polished steel, narrower than the pipe, so that the darker pipe shows on both sides of it. A thin bright rod runs out of its upper end for a short way.\n5. Three thin flat steel straps straight across both, one near the cylinder's upper end, one half way, one near the bottom.\n6. At the bottom, a short wide steel collar, a plain rectangle with four small bolts.\n\nCOLOURS: blue-grey gunmetal and bright polished steel only. No green, brown, olive, brass or wood.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline round every shape, flat cel shading in two or three tones, a few crisp small details, no texture noise. Not a photograph, not a 3D render, not pixel art, not a blueprint.\n\nNothing else is in the picture: no box, tray, frame, stand, wheels or carriage under or beside the pipe, no rods at its sides, no aircraft, no people, smoke, flame, text, letters, numbers, symbols, dust or damage.",
+  "seed": 4,
+  "size": [
+    1366,
+    2048
+  ],
+  "request_file": "assets/phobos-vehicles/requests/ac130u-gun-105-paid.json",
+  "generator": "Google Nano Banana Pro (Gemini 3 Pro Image), with references, through fal.ai (paid per image)",
+  "engine": "fal",
+  "model": "fal-ai/nano-banana-pro/edit",
+  "seed_note": "an attempt number naming the file, also sent to the model as its seed",
+  "ai_disclosure": "Made with generative AI: Google Nano Banana Pro (Gemini 3 Pro Image), with references, through fal.ai, prompted by the Phobos art scripts.",
+  "terms": "fal Terms of Service (last updated 8 Sep 2026) and API Services Terms, read in part on 2026-11-18: the customer keeps its inputs; the part read has no sentence saying the customer owns outputs, and says fal does not warrant that outputs are original; access is \"for your own personal or internal business use\". fal's FAQ: \"Most models on fal are available for commercial use and are marked with a Commercial use badge on the model page\". API Services Terms 2(d): fal \"will not use Client Content to create, train, develop\" its products. Inputs and outputs are kept on the platform for 90 days by default. Each model also falls under its maker's own terms, not read. The owner confirms the current text.",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "request_id": "01a2c099-4485-76d3-8caa-1fc4fa00b66a",
+  "usage": null,
+  "cost_usd": 0.15,
+  "cost_is_estimate": true,
+  "cost_note": "the table's ceiling for this model and size; fal's answers carry no price",
+  "returned_size": [
+    1696,
+    2528
+  ],
+  "asked_resolution": "2K",
+  "asked_aspect_ratio": "2:3",
+  "sent_seed": 4,
+  "size_note": "asked for 1366x2048, received 1696x2528",
+  "seconds": 30.7,
+  "references": [
+    {
+      "image": "assets/phobos-vehicles/generated/ac130u-gun-40/ac130u-gun-40-2.png",
+      "sha256": "88e3af41559a34d7c1267052d7a4e92a94025ca5fdc2f231cc7b74734a6fd1e4",
+      "role": "Image 1 is our own 40 mm gun for the same aircraft (the owner's pick, 29 Dec 2026): match its outline, colours, shading and small details; do not copy its spring or its cone"
+    },
+    {
+      "image": "assets/phobos-vehicles/references/ac130u-gun-105-plan.png",
+      "sha256": "86fe057d8392836ad258ad21fe08d844465439e2c904a12e6004f858ac8ad79b",
+      "role": "Image 2 is our own flat layout drawing of this gun (draw_ac130u_guns.py, drawn afresh on 29 Dec 2026): copy its outline, proportions and parts exactly"
+    }
+  ]
+}
