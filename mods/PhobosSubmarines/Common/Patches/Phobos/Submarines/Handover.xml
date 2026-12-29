@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Taking a bought boat over at her seller's town (D'thorga Submarines 0.42.0; docs/development/strategic-submarine-order.md, SO14 and SO15). Every
+  settlement gets the part that offers the button to a caravan of ours stopped there, and says in the town's own line that she lies there. It holds and
+  saves nothing; with no boat bought it answers nothing. Added by a patch, as D'thorga Framework adds a town's second shops.
+-->
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/WorldObjectDef[defName="Settlement"]/comps</xpath>
+    <value>
+      <li Class="Phobos.Submarines.WorldObjectCompProperties_PhobosVesselHandover" />
+    </value>
+  </Operation>
+</Patch>

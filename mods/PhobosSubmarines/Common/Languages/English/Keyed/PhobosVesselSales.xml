@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Buying a missile boat whole (Submarines 0.42.0; docs/development/strategic-submarine-order.md, slice sub-so-s1). Words are the agent's, for the
+       owner to revise. -->
+
+  <!-- The comms console. -->
+  <PhobosVesselSale_CallLabel>Call about buying a submarine</PhobosVesselSale_CallLabel>
+  <PhobosVesselSale_CallInfo>The factions that keep a missile submarine, and whether one would sell it.</PhobosVesselSale_CallInfo>
+
+  <!-- The order window: its parts. -->
+  <PhobosVesselSale_Title>Buying a submarine</PhobosVesselSale_Title>
+  <PhobosVesselSale_PartSellers>Sellers</PhobosVesselSale_PartSellers>
+  <PhobosVesselSale_PartBoat>The boat</PhobosVesselSale_PartBoat>
+  <PhobosVesselSale_PartCost>What it costs</PhobosVesselSale_PartCost>
+  <PhobosVesselSale_PartWrong>What could go wrong</PhobosVesselSale_PartWrong>
+
+  <!-- Sellers, each in words. -->
+  <PhobosVesselSale_StandReady>ready to sell, at {TOWN}</PhobosVesselSale_StandReady>
+  <PhobosVesselSale_StandEnemies>your enemy: it sells you nothing</PhobosVesselSale_StandEnemies>
+  <PhobosVesselSale_StandNotClose>not close enough: {GOODWILL} more goodwill, or an alliance</PhobosVesselSale_StandNotClose>
+  <PhobosVesselSale_StandBuilding>has none now: it builds another, ready in about {DAYS} days</PhobosVesselSale_StandBuilding>
+  <PhobosVesselSale_StandNoWayOut>{SELLER} keeps one where no boat of yours could sail her out to sea</PhobosVesselSale_StandNoWayOut>
+  <PhobosVesselSale_EmptyNone>Nothing here is sold whole.</PhobosVesselSale_EmptyNone>
+  <PhobosVesselSale_EmptyNobody>No faction keeps a {VEHICLE}. Those that build one are factions with industry and a town on a sea. Until one does, your own dry dock is the only way to have her.</PhobosVesselSale_EmptyNobody>
+  <PhobosVesselSale_EmptyNotClose>Nobody who keeps a {VEHICLE} is close enough to sell you one. {SELLER} is nearest: {GOODWILL} more goodwill, or an alliance.</PhobosVesselSale_EmptyNotClose>
+  <PhobosVesselSale_EmptyNotNow>Nobody who keeps a {VEHICLE} can sell you one now. Each line above says what its faction lacks.</PhobosVesselSale_EmptyNotNow>
+
+  <!-- The boat. -->
+  <PhobosVesselSale_Boat>A {VEHICLE} that {SELLER} keeps at {TOWN}. {GRADE} She was built {DAYS} days ago, and her systems are {WEAR} of the way to their next refit. Her {TUBES} missile tubes are empty: nobody sells missiles or warheads. No upgrades are fitted, and nobody is aboard.</PhobosVesselSale_Boat>
+  <PhobosVesselSale_GradeMuchQuieter>Her yard built her much quieter than most of her class.</PhobosVesselSale_GradeMuchQuieter>
+  <PhobosVesselSale_GradeQuieter>Her yard built her a little quieter than most of her class.</PhobosVesselSale_GradeQuieter>
+  <PhobosVesselSale_GradeAsMost>Her yard built her about as quiet as most of her class.</PhobosVesselSale_GradeAsMost>
+  <PhobosVesselSale_GradeLouder>Her yard built her louder than most of her class.</PhobosVesselSale_GradeLouder>
+
+  <!-- What it costs. -->
+  <PhobosVesselSale_HeadTheirs>The one they have</PhobosVesselSale_HeadTheirs>
+  <PhobosVesselSale_LinePrice>Price</PhobosVesselSale_LinePrice>
+  <PhobosVesselSale_LineNow>To pay now</PhobosVesselSale_LineNow>
+  <PhobosVesselSale_LineHanded>Handed over</PhobosVesselSale_LineHanded>
+  <PhobosVesselSale_SilverOf>{SILVER} silver</PhobosVesselSale_SilverOf>
+  <PhobosVesselSale_AllOfIt>all of it</PhobosVesselSale_AllOfIt>
+  <PhobosVesselSale_AtOnce>at once, at {TOWN}</PhobosVesselSale_AtOnce>
+  <PhobosVesselSale_WordsTheirs>{SELLER} sells you its {VEHICLE} for {SILVER} silver, all of it now. She is yours at once, and you collect her at {TOWN}: send a caravan there with people to sail her.</PhobosVesselSale_WordsTheirs>
+  <PhobosVesselSale_Buy>Buy her: pay {SILVER} silver now</PhobosVesselSale_Buy>
+  <PhobosVesselSale_Silver>Silver your trade beacons reach here: {SILVER}.</PhobosVesselSale_Silver>
+  <PhobosVesselSale_RefuseResearch>Finish the research {RESEARCH} first: a dry dock is where she is refitted, and nobody sells her to people who cannot keep her.</PhobosVesselSale_RefuseResearch>
+  <PhobosVesselSale_RefuseSilver>Your trade beacons do not reach {SILVER} silver here.</PhobosVesselSale_RefuseSilver>
+  <PhobosVesselSale_RefuseGone>{SELLER} no longer has her to sell.</PhobosVesselSale_RefuseGone>
+
+  <!-- A treaty that limits launchers: said before anything is paid, and never a refusal. -->
+  <PhobosVesselSale_TreatyKept>Your treaty with {FACTION} allows {LIMIT} launchers, and you hold {HELD} that count. Her {TUBES} tubes count from the day you take her over, and you would still be within it.</PhobosVesselSale_TreatyKept>
+  <PhobosVesselSale_TreatyOver>Your treaty with {FACTION} allows {LIMIT} launchers, and you hold {HELD} that count. Her {TUBES} tubes count from the day you take her over: you would be {OVER} over. The sale is not refused for it; breaking the promise is your choice.</PhobosVesselSale_TreatyOver>
+  <PhobosVesselSale_TreatySealed>Her {TUBES} tubes are sealed at the yard, so she adds nothing to the {LIMIT} launchers your treaty with {FACTION} allows. You hold {HELD} that count.</PhobosVesselSale_TreatySealed>
+  <PhobosVesselSale_TreatySealedOver>Her {TUBES} tubes are sealed at the yard, so she adds nothing. You already hold {HELD} launchers that count, {OVER} over the {LIMIT} your treaty with {FACTION} allows.</PhobosVesselSale_TreatySealedOver>
+  <PhobosVesselSale_Seal>Have her tubes sealed at the yard, free</PhobosVesselSale_Seal>
+  <PhobosVesselSale_SealTip>Her makers seal all her tubes before she is handed over, at no cost. A sealed tube takes no missile and does not count under a treaty. Your builders can open one again later, which takes work and breaks the seal for good.</PhobosVesselSale_SealTip>
+
+  <!-- What could go wrong. -->
+  <PhobosVesselSale_Wrong>Until you take her over she lies at {TOWN}, for as long as that takes. If you and {SELLER} become enemies, they hold her until there is peace again. If {TOWN} falls, she is moved to another town of theirs on a sea; if they have none, she is lost with it and no silver comes back. If {SELLER} itself is destroyed, so is she.</PhobosVesselSale_Wrong>
+
+  <!-- A boat bought and waiting. -->
+  <PhobosVesselSale_Waits>Your {VEHICLE}, bought from {SELLER}, lies at {TOWN}. A caravan of yours that stops there can take her over.</PhobosVesselSale_Waits>
+  <PhobosVesselSale_WaitsHeld>Your {VEHICLE}, bought from {SELLER}, lies at {TOWN}. They hold her while you are enemies.</PhobosVesselSale_WaitsHeld>
+  <PhobosVesselSale_LetterBoughtLabel>Bought: {VEHICLE}</PhobosVesselSale_LetterBoughtLabel>
+  <PhobosVesselSale_LetterBought>{SELLER} has sold you its {VEHICLE} for {SILVER} silver. She lies at {TOWN} and is yours.\n\nSend a caravan there with people to sail her. Once it has stopped at the town, its button "Take over the {VEHICLE}" lets you choose who goes aboard. She is kept for you for as long as that takes.</PhobosVesselSale_LetterBought>
+  <PhobosVesselSale_LetterHeldLabel>Held: {VEHICLE}</PhobosVesselSale_LetterHeldLabel>
+  <PhobosVesselSale_LetterHeld>You and {SELLER} are enemies now. The {VEHICLE} you bought from them still lies at {TOWN}, and they will not hand her over while that lasts.\n\nMake peace and she is yours to collect again.</PhobosVesselSale_LetterHeld>
+  <PhobosVesselSale_LetterFreedLabel>Released: {VEHICLE}</PhobosVesselSale_LetterFreedLabel>
+  <PhobosVesselSale_LetterFreed>You and {SELLER} are at peace again. The {VEHICLE} you bought from them lies at {TOWN}, and a caravan of yours can take her over.</PhobosVesselSale_LetterFreed>
+  <PhobosVesselSale_LetterMovedLabel>Moved: {VEHICLE}</PhobosVesselSale_LetterMovedLabel>
+  <PhobosVesselSale_LetterMoved>{FELL} is no longer a town of {SELLER}. Their crew sailed the {VEHICLE} you bought to {TOWN} before it fell, and she waits for you there.</PhobosVesselSale_LetterMoved>
+  <PhobosVesselSale_LetterLostLabel>Lost: {VEHICLE}</PhobosVesselSale_LetterLostLabel>
+  <PhobosVesselSale_LetterLostTown>{TOWN} is no longer a town of {SELLER}, and they have no other on a sea to take her to. The {VEHICLE} you bought was lost with it, and the {SILVER} silver you paid is gone.</PhobosVesselSale_LetterLostTown>
+  <PhobosVesselSale_LetterLostSeller>{SELLER} is no more. The {VEHICLE} you bought from them, which lay at {TOWN}, is lost with them, and the {SILVER} silver you paid is gone.</PhobosVesselSale_LetterLostSeller>
+
+  <!-- Taking her over at the town. -->
+  <PhobosVesselSale_TakeButton>Take over the {VEHICLE}</PhobosVesselSale_TakeButton>
+  <PhobosVesselSale_TakeDesc>Choose who of this caravan goes aboard the {VEHICLE} you bought, which lies at {TOWN}. She then sets out from here as a convoy of her own, and everybody else goes on as this caravan.</PhobosVesselSale_TakeDesc>
+  <PhobosVesselSale_TakeTitle>Take over the {VEHICLE}</PhobosVesselSale_TakeTitle>
+  <PhobosVesselSale_TakeIntro>The {VEHICLE} takes {COUNT} of your colonists to sail and has places for {SEATS}. Tick who goes aboard. What each of them carries goes into her hold; everybody and everything else goes on as this caravan.</PhobosVesselSale_TakeIntro>
+  <PhobosVesselSale_TakeHeld>{SELLER} holds her while you are enemies.</PhobosVesselSale_TakeHeld>
+  <PhobosVesselSale_TakeNobody>Nobody in this caravan can sail her: it takes {COUNT} colonists who can walk aboard and are not driving a vehicle.</PhobosVesselSale_TakeNobody>
+  <PhobosVesselSale_PersonNotOurs>not a colonist</PhobosVesselSale_PersonNotOurs>
+  <PhobosVesselSale_PersonDowned>cannot walk aboard</PhobosVesselSale_PersonDowned>
+  <PhobosVesselSale_PersonDrives>drives the {VEHICLE}, which goes on</PhobosVesselSale_PersonDrives>
+  <PhobosVesselSale_CrewTooFew>Tick at least {COUNT} of your colonists to sail her.</PhobosVesselSale_CrewTooFew>
+  <PhobosVesselSale_CrewTooMany>She has places for {SEATS}.</PhobosVesselSale_CrewTooMany>
+  <PhobosVesselSale_CrewNobodyLeft>Somebody must stay in charge of what goes on as this caravan.</PhobosVesselSale_CrewNobodyLeft>
+  <PhobosVesselSale_LetterTakenLabel>Taken over: {VEHICLE}</PhobosVesselSale_LetterTakenLabel>
+  <PhobosVesselSale_LetterTaken>Your people have taken over the {VEHICLE} at {TOWN}, {COUNT} aboard. She is in commission: her makers ran her trials. She lies there as a convoy of yours, ready to sail.\n\n{SELLER} built her, so they know that she exists and that her tubes are empty.</PhobosVesselSale_LetterTaken>
+</LanguageData>

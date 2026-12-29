@@ -1,7 +1,8 @@
 # Buying her whole: a missile boat ordered from another faction's yard (29 Dec 2026)
 
-**Status (29 Dec 2026):** designed on the owner's word of 29 Dec 2026 ("yes, write up the shipyard order design with question cards"); no slice
-has been started. **The owner gave the go for its first four slices that evening** [O], by card: "Go for s1 to s2 but as a new session. Then s3 to s4
+**Status (29 Dec 2026):** **`sub-so-s1`, buying the boat a faction has, is built** (D'thorga Submarines 0.42.0, D'thorga Framework 0.983.0;
+[what it built](#what-sub-so-s1-built-and-where-it-differs)); the other slices are not. Designed on the owner's word of 29 Dec 2026 ("yes, write up
+the shipyard order design with question cards"). **The owner gave the go for its first four slices that evening** [O], by card: "Go for s1 to s2 but as a new session. Then s3 to s4
 can continue as new sessions thusly from there." So `sub-so-s1` and `sub-so-s2` are for one new session, and `sub-so-s3` and `sub-so-s4` for new
 sessions after it (that all four have their go is the agent's reading [A]). **The owner answered all eight cards the same day** ([the cards](#the-cards)): seven as the agent leaned, and **a new
 boat in 60 days, not 120**, so the stage days, the days the payments fall on and a shipyard's saving were worked out again. It is Part M of
@@ -158,7 +159,9 @@ flowchart LR
 - **Nothing with nothing on order** [A]. One order: a look every 250 ticks, as an aircraft's. Nothing here is measured.
 - **The order is saved by the seller, the town's ID, the day, the parts paid and what was agreed.** A town or faction that is gone by the next
   load ends it by SO13. Its keys are never renamed.
-- **"Sold" is added last** to the states of a faction's vessel [C, saved]. What an older version makes of it is to be read before it is built.
+- **"Sold" is added last** to the states of a faction's vessel [C, saved]. The state is saved by name [C, read 29 Dec 2026], so an older version of
+  the mod reading a save that holds it writes one red error and takes that boat for one still at home: the seller has its boat back, and the
+  bought one, with its silver, is gone. The changelog's save note says so.
 - **Removing D'thorga Submarines** ends the order, and what was paid is gone. The mod's page says so.
 
 ## Where the code goes
@@ -185,7 +188,7 @@ flowchart LR
 
 | Slice | What it builds | Rows | Waits for |
 | --- | --- | --- | --- |
-| `sub-so-s1` | **Buy the one they have**: who sells, the window, the price, collecting her, what the seller knows, treaties, their ledger | SO1 to SO5, SO14 to SO17, SO22, SO23 | Nothing: it has its go (29 Dec 2026), for a new session with `sub-so-s2` |
+| `sub-so-s1` | **Buy the one they have**: who sells, the window, the price, collecting her, what the seller knows, treaties, their ledger | SO1 to SO5, SO14 to SO17, SO22, SO23 | **Built, 29 Dec 2026** (Submarines 0.42.0, Framework 0.983.0) |
 | `sub-so-s2` | **Built to order**: stages, four payments, goods, and everything that can go wrong | SO6 to SO13 | `sub-so-s1`; it has its go, for the same session |
 | `sub-so-s3` | **Their crew brings her** to your mooring | SO15 | `sub-so-s1` and `sub-so-s2` first, as the owner ordered them; it has its go, for a later session |
 | `sub-so-s4` | **Who notices**: her sound, friends told, the news, trust | SO18 to SO21 | The same; it has its go, for a later session |
@@ -194,6 +197,46 @@ flowchart LR
 **Every card is answered (29 Dec 2026), so each slice waits only for its go.** The first slice alone answers the owner's question: a boat, bought outright, the same day.
 
 **No picture is needed**: she has hers, and the buttons take the game's and ours.
+
+## What `sub-so-s1` built, and where it differs
+
+Built on 29 Dec 2026 (D'thorga Submarines 0.42.0, D'thorga Framework 0.983.0); what the version delivered is in the mod's changelog. This keeps
+only what differs from the rows above, or was left open by them. Each is the agent's [A] unless marked, for the owner to revise.
+
+| Row | What is built | Why |
+| --- | --- | --- |
+| SO1 | The console's line shows as soon as any faction keeps a boat, before **Dry docks** is researched | So the window can say what is lacking, the research too, instead of there being nothing to find |
+| SO1 | A seller whose boat lies at a town no boat could sail from (a lake's shore) is listed, greyed, and says so | Vehicle Framework's own answer decides, since the game counts a lake's shore as a coast [C] |
+| SO2 | **No quarter of her fuel.** She comes as any boat the game makes: her plant's stores empty, her batteries as they are made | Her plant is fed from her fuel rooms, not one tank [C]; a quarter of each store would be a rule of its own. The window says nothing of fuel |
+| SO14 | **A paid boat that waits**: enemies, and she is **held until there is peace**, however long; her town gone, and she is moved to her seller's largest other town on a sea, or **lost with the silver** where it has none; her seller destroyed, and she is lost | SO12 and SO13 are for a boat still building. A finished, paid one had no rule. The year after which a held boat is theirs, and its setting, come with `sub-so-s2`, which then applies them here too |
+| SO14 | Several bought boats may wait at once | SO9's "one at a time" is for orders being built |
+| SO15 | **Who goes aboard**: colonists who can walk. A prisoner, a guest, somebody downed, and **the driver of a vehicle** cannot be ticked; that vehicle goes on with the caravan. At least as many as it takes to sail her (1 [C]), at most her places (9 [C]), and somebody must stay in charge of anything left behind | A driver taken out would leave a truck nobody can move at another faction's town |
+| SO15 | What each ticked person carries goes into her hold. The caravan's other goods stay with the caravan | The least surprising split; goods are moved between the two by the game's own means afterwards |
+| SO15 | The button is on the caravan only once it has **stopped** at the town | A caravan passing through is not there to collect her |
+| SO17 | Her seller learns of her by a way of its own, **built in its own yard**, when she is taken over, not when she is paid for | Until then she is no thing of the buyer's: nothing exists to know of |
+| SO22 | **Her tubes count from the day she is taken over**, not the day she is paid for, and the window says so. Sealing at the yard is a switch chosen before paying | The treaty counts launchers held [C]; an order is no launcher. A boat left at her seller's town never breaks a treaty |
+| SO23 | A faction's boat that already lies berthed on a town's map when it is sold stays on that map as the faction's | Rare: the map of another faction's town is seldom loaded. Open: card `so-sold-on-a-map` |
+| Cost | One look **an hour** at each boat that waits, not every 250 ticks | Nothing about a waiting boat changes faster. Nothing is measured |
+| Dev | Two dev actions: one lists sellers and waiting boats, one buys the first boat kept, unpaid | For trying the handover without the silver or the goodwill |
+
+**How she becomes a convoy at a town with no map** [C, read 29 Dec 2026]: Vehicle Framework's `VehicleSpawner.GenerateVehicle` makes her for the
+buyer off any map, `RoleHelper.Distribute` seats the chosen people, and `CaravanHelper.MakeVehicleCaravan` makes the convoy on the town's tile,
+taking each pawn out of whatever held it. Nothing of ours patches any of the three.
+
+### Why these come on set days
+
+By the rule that when a thing of ours happens is the storyteller's unless a reason is written (`src/AGENTS.md`, 29 Dec 2026;
+[the timers](storyteller-timers.md)). Nothing in this part is a visit, an ask, a demand or a threat that another side chooses a time for:
+
+| What comes | When | Why it is not an incident |
+| --- | --- | --- |
+| The letter that she is bought | At once | The answer to the player's own act |
+| The letters that she is held, and released | Within an hour of the two becoming enemies, or making peace | A consequence that follows a fact the game already holds (hostility); a delay would have the button refuse before the letter says why |
+| The letters that she was moved, or lost | Within an hour of her town or her seller being gone | The same: the town is already gone. Nothing of ours decides that it falls |
+| A faction's next boat, 120 days after the sale (SO23) | A set day | A promise with a date, said in the window; it is the ledger's own figure, built before this [C] |
+
+**`sub-so-s2` adds dated things of its own** (stages, payments, the 15 days' wait, the year she is held): each is a contract's date, said in the
+window before the player signs, and its build adds its lines here.
 
 ## The cards
 
@@ -243,8 +286,9 @@ third payment has a day.
 
 ## Limits and unknowns
 
-- **How she becomes a convoy at a town that has no map** is to be read in code before `sub-so-s1`. Our own code already makes a convoy from a
-  vehicle on the world map in four places [C].
+- **How she becomes a convoy at a town that has no map** was read before `sub-so-s1` and is built
+  ([above](#what-sub-so-s1-built-and-where-it-differs)). Only the owner's game shows whether Vehicle Framework's convoy of one boat sails from a town's
+  tile as it should: test row 3467.
 - **Whether their crew can sail her to a mooring** by the code that brings coasters in is not read; it is `sub-so-s3`'s first question.
 - **6 dB is authored.** What it does to the range at which she is heard has not been worked out yet.
 - **Her Def's value of 20,000 stays** [A]: it is what the colony's wealth counts for her, and so what raids are measured by. Raising it would

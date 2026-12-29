@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Buying her whole (D'thorga Submarines 0.42.0; docs/development/strategic-submarine-order.md, slice sub-so-s1). Whoever keeps a sister boat
+    (SisterFleet.xml) and is an ally, or at the goodwill that counts as close, sells the one it has from the comms console. What is sold is her sister,
+    as good as the yard that built her, her tubes empty.
+
+    The price is the owner's (card so-price, 29 Dec 2026): her goods and work are worth about 70,500 silver, and half as much again is what an arms
+    dealer adds to an aircraft. Her Def's own value stays what a colony's wealth counts for her. The goodwill is the owner's too (card so-who): the
+    figure aircraft sales, wars and treaties use. The research is the agent's [A], after the owner's card f35-get ("Research lets you keep one"):
+    a dry dock is where she is refitted, so whoever cannot refit her is not sold her.
+  -->
+  <Phobos.Submarines.PhobosVesselSaleDef>
+    <defName>PhobosSubmarines_SisterSale</defName>
+    <label>strategic submarine, bought whole</label>
+    <kind>PhobosSubmarines_SisterFleet</kind>
+    <price>105000</price>
+    <closeGoodwill>75</closeGoodwill>
+    <research>
+      <li>PhobosResearch_DryDocks</li>
+    </research>
+  </Phobos.Submarines.PhobosVesselSaleDef>
+
+  <!-- SO17: the faction that sold her built her, so it knows that she exists, with her tubes counted and empty. Told: the buyer knows they know. It adds
+       to what is known to exist (PhobosFramework_WayArmsKnown) and never says where she is. -->
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosSubmarines_WayBuiltHer</defName>
+    <label>built in its own yard</label>
+    <description>Their yard built her, and they sold her to you.</description>
+    <newer>Replace</newer>
+    <colonyTold>true</colonyTold>
+    <tellsOf>true</tellsOf>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+</Defs>

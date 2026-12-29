@@ -4,6 +4,25 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.42.0] - 2026-12-29 - Draft
+
+Buying a missile boat whole from a faction that keeps one (docs/development/strategic-submarine-order.md): slice sub-so-s1, rows SO1 to SO5, SO14 to SO17, SO22 and SO23, on the owner's go of 29 Dec 2026.
+Needs D'thorga Framework 0.983.0, in one commit with it. The texts are agent-authored ones the owner has not revised. No setting is added, removed or given a new default.
+
+### Added
+
+- **A close friend that keeps a missile submarine sells you the one it has**, for 105,000 silver, all of it at once. At a comms console, choose Call about buying a submarine. An ally sells, and so does a faction at 75 goodwill or more; every other faction that keeps one is listed with the one thing it lacks. You must have finished the research Dry docks.
+- **You collect her at the seller's town.** A caravan of yours that has stopped there gets the button Take over the strategic submarine: tick who goes aboard, and she lies there as a convoy of her own, in commission. Her tubes are empty, no upgrades are fitted, and she is as worn as her age has left her.
+- **A treaty that limits launchers is told before you pay**: how many over you would be once you take her over. The sale is never refused for it, and you may have her tubes sealed at the yard, free.
+- **A boat you have paid for can still be lost, and the window says how before you pay.** While you and the seller are enemies they hold her. If her town falls she is moved to another town of theirs on a sea, or lost with it.
+- **The seller knows that she exists, and that her eight tubes left empty**: her window lists it among those who know of her. It has no boat to sell, or to be taken, until it has built another in about 120 days.
+- **A guide page, Buying a missile boat whole**, which the question mark on the window opens.
+- Two dev actions: Submarine sales: who keeps one, and what waits; and Submarine sales: buy the first one kept, unpaid.
+
+### Save compatibility
+
+- Safe to update mid-game. **Going back to an older version loses a boat you bought and had not yet collected, with the silver paid for her**; the faction that sold her has its boat back, and the older version writes one red error for it as the save loads.
+
 ## [0.41.0] - 2026-12-29 - Draft
 
 Her tubes in her window, and tubes that can be sealed (docs/development/strategic-submarine-world.md): slice sub-wm-s6, row WM19, on the owner's go of 16 Dec 2026. Needs D'thorga Framework 0.981.0, in one

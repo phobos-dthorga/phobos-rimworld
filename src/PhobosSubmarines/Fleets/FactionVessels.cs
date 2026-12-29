@@ -45,12 +45,16 @@ public class PhobosFactionVesselDef : Def
     }
 }
 
-/// <summary>Where a faction's vessel is: at her home town, taken by another faction, or lost.</summary>
+/// <summary>
+/// Where a faction's vessel is: at her home town, taken by another faction, lost, or sold (Submarines 0.42.0; SO23 in
+/// docs/development/strategic-submarine-order.md). Saved by name: add at the end only. Any but <see cref="Home"/> has her faction build another.
+/// </summary>
 public enum FactionVesselState
 {
     Home,
     Taken,
     Lost,
+    Sold,
 }
 
 /// <summary>

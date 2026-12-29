@@ -82,6 +82,17 @@ public sealed class BaySealWork : MendWork, IBuildingWork
         if (this[bay] == BayState.Open && SealRefusal(bay) == null) Set(bay, BayState.Sealing);
     }
 
+    /// <summary>
+    /// Seals an open, empty bay as its maker hands the thing over (Framework 0.983.0; SO22 in docs/development/strategic-submarine-order.md): no builders, nothing
+    /// brought, no message, and nobody told, for it is not yet anybody's to count. False for a bay that holds something or is not open.
+    /// </summary>
+    public bool SealAsBuilt(int bay)
+    {
+        if (bay < 0 || bay >= bays || this[bay] != BayState.Open || SealRefusal(bay) != null) return false;
+        Set(bay, BayState.Sealed);
+        return true;
+    }
+
     /// <summary>Has a sealed bay opened. <paramref name="tell"/>: those the colony has a treaty with are told as it is done.</summary>
     public void Open(int bay, bool tell)
     {

@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.983.0] - 2026-12-29 - Draft
+
+Two small parts for buying a missile boat whole (docs/development/strategic-submarine-order.md): slice sub-so-s1, on the owner's go of 29 Dec 2026, in one commit with D'thorga Submarines 0.42.0, which does the
+selling. By itself this version changes nothing a player sees. No setting is added, removed or given a new default.
+
+### For modders
+
+- ConsoleLines.Add gives the comms console one more line of ours: a function that answers what to call, or null while there is nothing to offer. The console is patched once for all of them, and the aircraft's line is the first.
+- BaySealWork.SealAsBuilt seals an open, empty bay at once, with no work, no message and nobody told: for a thing that is handed over with bays sealed. It answers false for a bay that holds something or is not open.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.982.0] - 2026-12-29 - Draft
 
 An aircraft in trouble can call for help (docs/development/airmanship.md, AM3): slice am-s2, on the owner's go of 29 Dec 2026, in one commit with D'thorga Signals and Society 0.594.0, which does the calling. By

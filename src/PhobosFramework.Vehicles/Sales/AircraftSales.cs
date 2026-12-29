@@ -129,13 +129,38 @@ public sealed class GameComponent_PhobosAircraftSales : GameComponent, ICommunic
         FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(GetCallLabel(), () => console.GiveUseCommsJob(negotiator, this), MenuOptionPriority.InitiateSocial), negotiator, console);
 }
 
-/// <summary>The game builds the comms console's list; this adds a line to it while some aircraft may be bought, or is on its way.</summary>
+/// <summary>
+/// Lines of ours on the comms console (Framework 0.983.0; docs/development/strategic-submarine-order.md, "Where the code goes"): whoever sells something whole
+/// adds a line here, so the console is patched once. A line answers null while it has nothing to offer, and is then left off the list. Never saved.
+/// Its two users are the aircraft sales here and D'thorga Submarines' boats.
+/// </summary>
+public static class ConsoleLines
+{
+    static readonly List<Func<ICommunicable?>> lines = new() { Aircraft };
+
+    /// <summary>Adds a line; call once, at start-up.</summary>
+    public static void Add(Func<ICommunicable?> line) => lines.Add(line);
+
+    /// <summary>The lines that have something to offer now.</summary>
+    internal static IEnumerable<ICommunicable> Now()
+    {
+        foreach (Func<ICommunicable?> line in lines)
+            if (line() is { } offered) yield return offered;
+    }
+
+    /// <summary>The aircraft's line: while some aircraft may be bought, or is on its way.</summary>
+    static ICommunicable? Aircraft() => GameComponent_PhobosAircraftSales.Current is { } sales && (sales.Orders.Count > 0 || AircraftSales.Known.Any()) ? sales : null;
+}
+
+/// <summary>The game builds the comms console's list; this adds our lines to it (<see cref="ConsoleLines"/>). A postfix that only adds.</summary>
 [HarmonyPatch(typeof(Building_CommsConsole), nameof(Building_CommsConsole.GetCommTargets))]
 static class Patch_CommsConsole_GetCommTargets_Aircraft
 {
     static void Postfix(ref IEnumerable<ICommunicable> __result)
     {
-        if (GameComponent_PhobosAircraftSales.Current is { } sales && (sales.Orders.Count > 0 || AircraftSales.Known.Any())) __result = __result.Append(sales);
+        // Read now, not when the game walks the list: the list is built for one menu.
+        List<ICommunicable> ours = ConsoleLines.Now().ToList();
+        if (ours.Count > 0) __result = __result.Concat(ours);
     }
 }
 

@@ -31,6 +31,21 @@
         {"label": "Where", "read": "PhobosMayday_At"}
       ]
     },
+    "boats-bought": {
+      "question": "Which vessels has the colony bought whole, from whom, and where does each lie until it is taken over?",
+      "select": {"component": "Phobos.Submarines.GameComponent_PhobosVesselSales", "list": "PhobosVesselSales_Orders"},
+      "defaults": {"PhobosVesselOrder_SealTubes": "False", "PhobosVesselOrder_ToldHeld": "False"},
+      "columns": [
+        {"label": "Kind", "read": "PhobosVesselOrder_Def"},
+        {"label": "Seller", "read": "PhobosVesselOrder_Seller", "as": "reference"},
+        {"label": "Town", "read": "PhobosVesselOrder_TownName"},
+        {"label": "Price", "read": "PhobosVesselOrder_Price"},
+        {"label": "Paid", "read": "PhobosVesselOrder_Paid"},
+        {"label": "Agreed", "read": "PhobosVesselOrder_Signed", "as": "game-tick"},
+        {"label": "Tubes sealed at the yard", "read": "PhobosVesselOrder_SealTubes"},
+        {"label": "Held", "read": "PhobosVesselOrder_ToldHeld"}
+      ]
+    },
     "letters": {
       "question": "What is open between the world and the colony by letter?",
       "select": {"component": "Phobos.Radio.Services.GameComponent_PhobosSatelliteMail", "list": "PhobosRadioWorldAffairs"},
