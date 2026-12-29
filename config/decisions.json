@@ -60,64 +60,6 @@
    ]
   },
   {
-   "id": "am-enemy-town",
-   "question": "What should an enemy town do when your aircraft comes down with no engine on its ground?",
-   "context": "You said an enemy's ground is the crew's last choice, for the story in it. As it is built, the town only counts as having heard of it, so the storyteller may send its people within five days. Nothing certain happens.",
-   "options": [
-    {
-     "id": "terms",
-     "label": "They send word with their terms",
-     "detail": "A letter within hours: give up the aircraft, or pay to leave with it, or refuse, and then they come. As when a boat of yours is held in somebody else's water."
-    },
-    {
-     "id": "come",
-     "label": "They come for it that day",
-     "detail": "An attack within the day, every time, by as many as the storyteller would send. It makes the last choice as bad as it sounds."
-    },
-    {
-     "id": "maybe",
-     "label": "The storyteller decides",
-     "detail": "As it is now: they may come, or may not, within five days."
-    }
-   ],
-   "lean": "terms",
-   "why": "It gives the crew something to decide and you a way out that costs something, and it is what a town would do with an aircraft in its fields.",
-   "from": "docs/development/airmanship.md",
-   "asked": "2026-12-29",
-   "slices": [
-    "am-s2"
-   ]
-  },
-  {
-   "id": "am-salvage-days",
-   "question": "How often should enemies who heard a Mayday come for the aircraft?",
-   "context": "The storyteller picks when. What we set is how likely, against the game's own ambushes of a caravan in the same country. They can come for five days after it is down, and only from a town within ten tiles whose radio really heard the call. As it is built, four times as likely as an ordinary ambush.",
-   "options": [
-    {
-     "id": "four",
-     "label": "Four times as likely",
-     "detail": "As it is now. They know exactly where to look."
-    },
-    {
-     "id": "twice",
-     "label": "Twice as likely",
-     "detail": "Many crews will be mended and gone before anybody comes."
-    },
-    {
-     "id": "eight",
-     "label": "Eight times as likely",
-     "detail": "Coming down near enemies who heard you nearly always means a fight."
-    }
-   ],
-   "lean": "four",
-   "why": "It is a risk worth hurrying for, and still not a certainty.",
-   "from": "docs/development/airmanship.md",
-   "asked": "2026-12-29",
-   "slices": [
-    "am-s2"
-   ]
-  },
-  {
    "id": "so-what-sold",
    "question": "Which missile submarines should you be able to buy whole from another faction?",
    "context": "Today nobody sells one: only her parts, at a town with a shipyard, and your world has no such town. Seven factions there each keep a boat of her class. The design lets you buy the boat they have, which comes at once but worn by her years at sea, or order a new one, which takes about two years. Both would cost the same.",
@@ -355,64 +297,6 @@
    "asked": "2026-12-29",
    "slices": [
     "sub-so-s4"
-   ]
-  },
-  {
-   "id": "wm-limit-number",
-   "question": "In a launcher limit treaty, may the number be higher than what you hold now?",
-   "context": "A launcher limit treaty is a promise to hold no more than a number of strike silos and submarine tubes. Today you may propose anything from none to 8 more than you hold. Each launcher of room to build asks 2 more of their trust. SALT I, in 1972, let each side add some submarine launchers, but only in place of older ones it dismantled.",
-   "options": [
-    {
-     "id": "room",
-     "label": "Yes, up to 8 more",
-     "detail": "As it is now. A trusted colony can sign before it builds, and a young one must hold what it has."
-    },
-    {
-     "id": "held",
-     "label": "No, what I hold or fewer",
-     "detail": "The treaty is always a real limit. To build more you let it end, or break it."
-    },
-    {
-     "id": "any",
-     "label": "Any number",
-     "detail": "A slider with no top. A very high number promises next to nothing, but they still stop fearing your boat."
-    }
-   ],
-   "lean": "room",
-   "why": "Trust then buys something you can use, and the number still means something to them.",
-   "from": "docs/development/strategic-submarine-world.md",
-   "asked": "2026-12-29",
-   "slices": [
-    "sub-wm-s6"
-   ]
-  },
-  {
-   "id": "wm-blind-partner",
-   "question": "What should your satellite dazzler do with the satellite of a faction that checks your launchers under a treaty?",
-   "context": "Blinding such a satellite breaks the treaty, and costs 30 of their trust. The dazzler works by itself, on every hostile satellite you know of. So today it leaves a treaty partner's satellite alone, even a hostile one's, until you press its button Blind treaty partners.",
-   "options": [
-    {
-     "id": "spare",
-     "label": "Leave it alone until told",
-     "detail": "As it is now. No machine breaks your word by itself, and you can still choose to."
-    },
-    {
-     "id": "blind",
-     "label": "Blind it if they are hostile",
-     "detail": "It does what it always did. A hostile partner's first pass breaks the treaty unless you switch the dazzler off."
-    },
-    {
-     "id": "never",
-     "label": "Never blind it",
-     "detail": "No button. To blind them you would have to end the treaty first."
-    }
-   ],
-   "lean": "spare",
-   "why": "A treaty lost to a machine you forgot about would feel unfair, and breaking one on purpose should stay possible.",
-   "from": "docs/development/strategic-submarine-world.md",
-   "asked": "2026-12-29",
-   "slices": [
-    "sub-wm-s6"
    ]
   }
  ]

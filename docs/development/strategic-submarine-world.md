@@ -299,7 +299,7 @@ Framework 0.981.0, Signals and Society 0.593.0 and Submarines 0.41.0 (slice sub-
 
 - **Where each part lives.** The rule (`LauncherLimitRule`), the count and the judging (`LauncherLimits`) and the sealing (`BaySealWork`) are the Framework's world part's, for a silo's bay and a
   boat's tube alike. What a breach costs, the number proposed and the alert are Signals and Society's (`LauncherTreaties`). The list of her tubes is her own mod's (`TubeList`).
-- **WM15: the number** is picked before the term: from none to 8 more than are held, in steps where many are. **Each one of room asks 2 more trust** (card `wm-limit-number`). A number below what is
+- **WM15: the number** is picked before the term: from none to 8 more than are held, in steps where many are. **Each one of room asks 2 more trust** [O, card `wm-limit-number`: "Yes, up to 8 more"]. A number below what is
   held gives **15 days to come down**; then the partner is told the count again and judges it. The same count binds whichever side a treaty names, so another faction's treaty would hold them alike.
 - **WM16: what counts** is a bay that is open or not yet sealed. A captured boat's tubes count at once.
 - **WM17: told by treaty** gives each thing's number of launchers and nothing of the loads. **Its place needs no fact of its own**: a berth and a silo don't move, and whoever knows of one knows where it
@@ -309,7 +309,7 @@ Framework 0.981.0, Signals and Society 0.593.0 and Submarines 0.41.0 (slice sub-
     Standing Consultative Commission settled such questions [unverified: from memory].
   - **Roofs**: those standing at the signing are kept, a bit a cell. A new built roof is concealment only where it is what hides a counted launcher from the partner's own picture. Rock overhead, smoke, the
     dark and deep water are not.
-  - **Blinding** the partner's satellite is a breach at the pass it blinds. **The dazzler spares treaty partners until it is told otherwise** [A] (card `wm-blind-partner`), so no machine breaks the
+  - **Blinding** the partner's satellite is a breach at the pass it blinds. **The dazzler spares treaty partners until it is told otherwise** [O, card `wm-blind-partner`: "Leave it alone until told"], so no machine breaks the
     colony's word by itself.
   - A breach ends the treaty as a break of the colony's, at DS7's own cost.
   - **A tube opened in silence** is found by the first look that counts her hatches, even where another was sealed for it, since welded ones show. Telling the partner of one opening tells them the
@@ -419,6 +419,8 @@ the record had named without a card; they wait in `config/decisions.json`.
 | `wm-visitor-berth` | Should a visitor who walks past her at her berth, once she is finished, tell their people of her? | Yes, as while she is built; no, only while she is built | Yes | **"Yes, as while she is built"**: built with slice `sub-wm-s6` (Framework 0.981.0) |
 | `wm-silo-arms` | Should a strike silo that neighbours know of make them uneasy too, as a missile boat does? | Yes, the same part, never twice; no, only her | Yes | **"Yes, the same part"**: built with slice `sub-wm-s6` (Signals and Society 0.593.0) |
 | `wm-port-memory` | How long does a faction that was struck by a nuclear warhead keep its ports closed to ships with nuclear arms? | For good; for ten years; while the fallout lasts | For good | **"While the fallout lasts"**: against the lean (WM30; Framework 0.981.1) |
+| `wm-limit-number` | In a launcher limit treaty, may the number be higher than what you hold now? | Yes, up to 8 more, each launcher of room asking 2 more of their trust; no, what I hold or fewer, so the treaty is always a real limit; any number, a slider with no top | Yes, up to 8 more | **"Yes, up to 8 more"**: as built in `sub-wm-s6`, so nothing changes (WM15) |
+| `wm-blind-partner` | What should your satellite dazzler do with the satellite of a faction that checks your launchers under a treaty? | Leave it alone until told, by its button Blind treaty partners; blind it if they are hostile, so a hostile partner's first pass breaks the treaty; never blind it, with no button | Leave it alone until told | **"Leave it alone until told"**: as built in `sub-wm-s6`, so nothing changes (WM18) |
 
 The rest of the rows' open figures (the trust weights of WM23 and WM35, the ten days, the goodwill of a call) are starting values to be
 tried in play, as slice 6's were, and are not cards.
@@ -434,6 +436,8 @@ tried in play, as slice 6's were, and are not cards.
   another's water a breach unless a passage treaty; a strike laid by what was seen, with suspicion, else nobody; held in another's
   water, she waits at their port and is returned; a port refuses when struck, under fallout, or of a faith of nature primacy; a tube
   treaty lifts the arms part of tension and books trust when kept.
+- **The owner, by card, 29 Dec 2026:** a treaty's number may be up to 8 more than is held, each one of room asking 2 more trust
+  (`wm-limit-number`); the dazzler leaves a treaty partner's satellite alone until told (`wm-blind-partner`). Both as built.
 - **The agent, for the owner to revise:** everything marked [A]: the two kinds of knowing, the new ways and their shelf lives, found at
   her berth, the colony's list; the deterred hope margin of 2.0, who can be deterred, the arms part of 0.1; the launcher limit, its lines,
   the count, the data exchange, sealing; the coastal watch's figures, the stages, the 12 hours, the trust weights, the ten days and their

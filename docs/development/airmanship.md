@@ -201,8 +201,8 @@ Slice `am-s2`: Signals and Society 0.594.0 and Framework 0.982.0, 29 Dec 2026, o
 | AM3 | Some engines out: Pan-Pan, one message each time one more engine stops | Not saved: a loaded game counts the engines afresh, and says nothing twice |
 | AM3 | An engine that runs again calls the Mayday off, in the message that says so | |
 | AM4 | The nearest town that heard, is not hostile and could send somebody answers. Once the aircraft is down away from home and lacks something, it sends a mechanic, or the parts where none can land safely | **Through the Framework's dispatches**, the help the player can ask for already, for nothing (card `am-mayday-cost`). No party of its own. Goodwill +3, and the trust the towns keep |
-| AM4 | Enemies that heard are remembered for five days, and never shown | **Salvagers are an ordinary ambush any storyteller may pick** (`IncidentWorker_PhobosSalvageParty`), only while the aircraft stands where it came down, within ten tiles of a town of an enemy that heard. A quarter of the days between the game's own ambushes in the same country (card `am-salvage-days`) |
-| AM4 | Down on an enemy's ground, its holder counts as having heard | Follows from the owner's answer `am-glide-friends`; what the town should do about it is card `am-enemy-town` |
+| AM4 | Enemies that heard are remembered for five days, and never shown | **Salvagers are an ordinary ambush any storyteller may pick** (`IncidentWorker_PhobosSalvageParty`), only while the aircraft stands where it came down, within ten tiles of a town of an enemy that heard. A quarter of the days between the game's own ambushes in the same country, so four times as likely [O, `am-salvage-days`] |
+| AM4 | Down on an enemy's ground, its holder counts as having heard | Follows from the owner's answer `am-glide-friends`. **What the town then does is the storyteller's**, as for any enemy that heard [O, `am-enemy-town`]: it may come within the five days, or not |
 | AM4 | The colony's paper tells of it, helped, alone or lost; the radio's log has every step | |
 
 - **One letter, not two**: what came of the call is the last part of the glide's own letter.
@@ -298,6 +298,16 @@ Three more, asked as am-s1 was built, were answered on 29 Dec 2026 [O], each the
 | `am-osprey-glide` | Real between places (4.5), longer over a map (14) | Real everywhere; 14 everywhere |
 | `am-rough-ground` | Yes, by the land | No, it lands unhurt |
 
+Four more, asked as am-s2 was built, were answered on 29 Dec 2026 [O]. The agent's lean is marked [lean]. **These two chose what was built, so nothing changed:**
+
+| Card | The owner's answer | What was offered beside it |
+| --- | --- | --- |
+| `am-salvage-days`: how often should enemies who heard a Mayday come for the aircraft? | **Four times as likely** as an ordinary ambush in the same country: "They know exactly where to look" [lean] | Twice as likely: many crews will be mended and gone before anybody comes. Eight times as likely: coming down near enemies who heard nearly always means a fight |
+| `am-enemy-town`: what should an enemy town do when the aircraft comes down with no engine on its ground? | **The storyteller decides**: they may come, or may not, within five days. "The storyteller should be given appropriate agency in some respects because I feel we are taking the reigns in too many situations." | They send word with their terms [lean]: a letter within hours, give up the aircraft, pay to leave with it, or refuse and they come. They come for it that day: an attack within the day, every time |
+
+**The owner's note on `am-enemy-town` is wider than this card**: it speaks of our designs as a whole. A rule for new designs is put to the owner by card,
+and nothing is added to the rules before their answer.
+
 ## Sources
 
 - Patrick Veillette, "Factors That Lead To Fuel Freezing", parts 1 and 2, *Aviation Week* (Business Aviation):
@@ -326,6 +336,7 @@ Three more, asked as am-s1 was built, were answered on 29 Dec 2026 [O], each the
 | The four pieces, their order, every figure marked [A], the risk grades | The agent [A], for the owner to revise |
 | The seven answers above | The owner [O], 14 Dec 2026 |
 | Winds aloft left to a record of their own | The owner [O], 14 Dec 2026 (`am-winds-aloft`) |
+| Salvagers four times as likely as an ambush; an enemy town on whose ground it comes down left to the storyteller | The owner [O], 29 Dec 2026 (`am-salvage-days`, `am-enemy-town`) |
 
 **Linked from [attack runs and sorties](aircraft-attack-runs.md)** (23 Dec 2026): AR37: the emergency landing over a map uses AM1's glide; MV10's half is built (`ar-s4`, Framework 0.923.0). A single-engine jet ([the F-35B](vehicle-f35b.md)) is where AM7 and AM8, the relight, matter most. These rows now have a design list, `config/designs/am.json` (`am-s1` to `am-s4`).
 
