@@ -17,6 +17,7 @@ public static class VehicleSystemsJobDefOf
     public static JobDef PhobosVehicleSystems_JumpStart = null!;
     public static JobDef PhobosVehicleSystems_RepairWithSupplies = null!;
     public static JobDef PhobosVehicleSystems_Diagnose = null!;
+    public static JobDef PhobosVehicleSystems_ChainDown = null!;
     public static JobDef PhobosVehicleSystems_SlingHookUp = null!;
     public static JobDef PhobosVehicleSystems_HitchUp = null!;
     public static JobDef PhobosVehicleSystems_TrailerSetUp = null!;

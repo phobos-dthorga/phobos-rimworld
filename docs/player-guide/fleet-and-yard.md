@@ -11,6 +11,7 @@ workshop](vehicle-workshop.md#the-workshop-buildings). [Back to vehicles on the 
   the dyno bay wait where they are.
 - **Fit a recovery winch to one sturdy truck** and leave it parked with nobody aboard: it tows what cannot drive to the bay.
 - **A park or yard on a gravship's deck is not carried by a flight**: mark it again after landing.
+- **Chain vehicles down before a gravship fights or lands badly**: a loose one slides and [can kill](#vehicles-aboard-a-gravship).
 - **Before removing D'thorga Framework, delete every vehicle park and service yard.**
 
 ## The fleet board
@@ -86,3 +87,21 @@ trips switched off.
 - **Lose equipment and the yard keeps its cells**, but gives nothing until you make it smaller or build again.
 
 How it works underneath: [stations, the yard and depots](../development/systems/stations-yard-and-depots.md).
+
+## Vehicles aboard a gravship
+
+**Needs Odyssey.** A vehicle parked on a gravship's deck is loose until your people chain it down.
+
+1. **Park it wholly on the deck**, standing still, with nothing hitched to it.
+2. **Select it and press Chain down.** Colonists with Construction work do it by hand, several at once. It costs nothing but the work.
+3. **To use it again, press Unchain**: half the work. Until then it cannot drive, be towed, be lifted, take off or join a caravan. You can still
+   load, repair, board and fire it.
+
+**A loose vehicle slides when the ship is jolted**: by the game's own crash landing, near the thruster that dug in, and, with **Hard Burn**, by a hard
+burn or a collision. It hits people and machines in its way with its full weight, and a wall, a door or another vehicle stops it.
+
+- **It can kill**, a small car too. **A wall never breaks from one slide**, so the hull stays shut.
+- **Where you park it matters**: against a wall it has no room to gather speed.
+- **You are warned**: an alert names loose vehicles while a fight is on, and the launch window lists them.
+- **Hard Burn's bulkheads stay open on a vehicle** that stands in the doorway, so the air goes out there. Park clear of them.
+- **To leave this out**: Options, Mod settings, D'thorga Framework's vehicle settings, **Dangers and raids**, "Loose vehicles slide on a ship's deck".

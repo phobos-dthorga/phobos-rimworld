@@ -282,6 +282,10 @@ public class VehicleSystemsSettings : ModSettings
     public bool spallInsideVehicles = true;
     /// <summary>Vehicles' glass cracks and breaks, and a cab with its glass gone is open (Framework 0.238.0; owner, 22 Nov 2026).</summary>
     public bool vehicleGlass = true;
+    /// <summary>A vehicle aboard a gravship that nobody chained down slides when she burns hard, is rammed or crash-lands, and hits what stands in its way with its full
+    /// weight (Framework 0.993.0; SA6, SA16 in docs/development/secured-aboard.md). Risk high, and on from the start all the same: the owner's card sa-slide-people of
+    /// 29 Dec 2026, "because the alert and the chains give fair warning. An exception to your rule, made knowingly". Off: it stays where it is parked. Live.</summary>
+    public bool looseVehiclesSlide = true;
     /// <summary>Breaking glass cuts the people behind it (Framework 0.238.0, VG5; owner, 22 Nov 2026: behind its own setting).</summary>
     public bool glassSplinters = true;
     /// <summary>The same on vehicles from other mods (owner, 21 Nov 2026: every vehicle, behind its own setting). Live.</summary>
@@ -514,6 +518,7 @@ public class VehicleSystemsSettings : ModSettings
         "tyreBursts" => tyreBursts,
         "spallInsideVehicles" => spallInsideVehicles,
         "vehicleGlass" => vehicleGlass,
+        "looseVehiclesSlide" => looseVehiclesSlide,
         "glassSplinters" => glassSplinters,
         "spallOnOtherVehicles" => spallOnOtherVehicles,
         "shockSpall" => shockSpall,
@@ -633,6 +638,7 @@ public class VehicleSystemsSettings : ModSettings
         Scribe_Values.Look(ref tyreBursts, "PhobosVehicleSystems_TyreBursts", false);
         Scribe_Values.Look(ref spallInsideVehicles, "PhobosVehicleSystems_SpallInsideVehicles", true);
         Scribe_Values.Look(ref vehicleGlass, "PhobosVehicleSystems_VehicleGlass", true);
+        Scribe_Values.Look(ref looseVehiclesSlide, "PhobosVehicleSystems_LooseVehiclesSlide", true);
         Scribe_Values.Look(ref glassSplinters, "PhobosVehicleSystems_GlassSplinters", true);
         Scribe_Values.Look(ref spallOnOtherVehicles, "PhobosVehicleSystems_SpallOnOtherVehicles", true);
         Scribe_Values.Look(ref shockSpall, "PhobosVehicleSystems_ShockSpall", true);
@@ -853,6 +859,7 @@ public class VehicleSystemsMod : SettingsBookMod
         Tick("vehicles.spallOnOtherVehicles", "PhobosVehicleSystems_SettingSpallOthers", () => Settings.spallOnOtherVehicles, x => Settings.spallOnOtherVehicles = x, Defaults.spallOnOtherVehicles);
         Tick("vehicles.fireWearOthers", "PhobosVehicleSystems_SettingFireWearOthers", () => Settings.fireWearOthers, x => Settings.fireWearOthers = x, Defaults.fireWearOthers);
         Tick("vehicles.fireWearUnderFireproof", "PhobosVehicleSystems_SettingFireWearUnderFireproof", () => Settings.fireWearUnderFireproof, x => Settings.fireWearUnderFireproof = x, Defaults.fireWearUnderFireproof);
+        Tick("vehicles.looseVehiclesSlide", "PhobosDeckChains_Setting", () => Settings.looseVehiclesSlide, x => Settings.looseVehiclesSlide = x, Defaults.looseVehiclesSlide);
         Tick("vehicles.tyreBursts", "PhobosVehicleSystems_SettingTyreBursts", () => Settings.tyreBursts, x => Settings.tyreBursts = x, Defaults.tyreBursts);
         Tick("vehicles.batteryFires", "PhobosVehicleSystems_SettingBatteryFires", () => Settings.batteryFires, x => Settings.batteryFires = x, Defaults.batteryFires);
         Tick("vehicles.flaresStartFires", "PhobosVehicleSystems_SettingFlaresStartFires", () => Settings.flaresStartFires, x => Settings.flaresStartFires = x, Defaults.flaresStartFires);
@@ -940,6 +947,7 @@ public class VehicleSystemsMod : SettingsBookMod
         if (!Settings.spallInsideVehicles) report.Off("spall inside vehicles", "off (setting)");
         else if (!OptionalMods.IsActive(OptionalMods.CombatExtended)) report.Off("spall inside vehicles", "needs Combat Extended");
         else if (!Spall.Ready) report.Off("spall inside vehicles", "Combat Extended's vehicle armour functions not found");
+        if (ModsConfig.OdysseyActive && !Settings.looseVehiclesSlide) report.Off("loose vehicles sliding on a ship's deck", "off (setting)");
         if (!Settings.caravanCooking) report.Off("caravan cooking", "off (setting)");
         if (Settings.contractFrequency <= 0f) report.Off("settlements' contracts for vehicles", "never offered (setting)");
         else if (Settings.contractFrequency != 1f) report.On("settlements' contracts for vehicles at " + Settings.contractFrequency.ToStringPercent() + " of trade requests (setting)");
@@ -1194,6 +1202,8 @@ public class VehicleSystemsMod : SettingsBookMod
             "PhobosVehicleSystems_SettingPlayerCrewsBailOutDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingTyresRelight".Translate(), ref s.tyresRelight, d.tyresRelight, "PhobosVehicleSystems_SettingTyresRelightDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingTyreBursts".Translate(), ref s.tyreBursts, d.tyreBursts, "PhobosVehicleSystems_SettingTyreBurstsDesc".Translate());
+        if (ModsConfig.OdysseyActive)
+            list.Check("PhobosDeckChains_Setting".Translate(), ref s.looseVehiclesSlide, d.looseVehiclesSlide, "PhobosDeckChains_SettingDesc".Translate());
         list.Section("PhobosVehicleSystems_SectionSpall".Translate());
         list.Check("PhobosVehicleSystems_SettingSpall".Translate(), ref s.spallInsideVehicles, d.spallInsideVehicles, "PhobosVehicleSystems_SettingSpallDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingGlass".Translate(), ref s.vehicleGlass, d.vehicleGlass, "PhobosVehicleSystems_SettingGlassDesc".Translate());

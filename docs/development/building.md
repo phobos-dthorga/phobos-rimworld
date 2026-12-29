@@ -136,10 +136,10 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFactory` | 14 | 0 | 0 | 0 |
 | `PhobosFactory.Hygiene` | 4 | 0 | 0 | 0 |
 | `PhobosFarming` | 8 | 0 | 0 | 0 |
-| `PhobosFramework` | 50 | 2 | 1 | 0 |
+| `PhobosFramework` | 52 | 4 | 1 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
 | `PhobosFramework.Plants` | 1 | 0 | 0 | 0 |
-| `PhobosFramework.Vehicles` | 155 | 24 | 1 | 0 |
+| `PhobosFramework.Vehicles` | 155 | 27 | 1 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Rimefeller` | 1 | 0 | 0 | 0 |
@@ -168,7 +168,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 5 | 0 | 0 | 0 |
 
-353 patched methods named in attributes, 60 patch classes that find their target by name (`TargetMethod`), and 32 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+355 patched methods named in attributes, 65 patch classes that find their target by name (`TargetMethod`), and 32 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -219,7 +219,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework</code>: 50 patched methods, 2 by name</summary>
+<details><summary><code>PhobosFramework</code>: 52 patched methods, 4 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework/`) |
 | --- | --- | --- |
@@ -245,6 +245,8 @@ Every HarmonyPatch attribute was read.
 | `JobDriver_DoBill.MakeNewToils` | postfix | `Identity/IdentityPatches.cs` |
 | `JobGiver_GetRest.GetPriority` | prefix | `Work/Watches.cs` |
 | `JobGiver_Work.GetPriority` | prefix | `Work/Watches.cs` |
+| `LandingOutcomeWorker.SendStandardLetter` | postfix | `Machines/RoughLandingJolts.cs` |
+| `LandingOutcomeWorker_MinorGravshipCrash.ApplyOutcome` | prefix, postfix | `Machines/RoughLandingJolts.cs` |
 | `MainMenuDrawer.MainMenuOnGUI` | postfix | `Setup/Page_PhobosColonySetup.cs` |
 | `MainTabWindow_Architect.CacheDesPanels` | postfix | `UI/ArchitectSubTabs.cs` |
 | `MainTabWindow_Research.PreOpen` | postfix | `Research/ResearchStudy.cs` |
@@ -274,6 +276,7 @@ Every HarmonyPatch attribute was read.
 | `WeatherDecider.ChooseNextWeather` | postfix | `Forecasts/MapComponent_PhobosForecast.cs` |
 | `WeatherDecider.StartNextWeather` | postfix | `Forecasts/MapComponent_PhobosForecast.cs` |
 | by name in TargetMethod | prefix | `Health/RimatomicsStrikeBurst.cs` |
+| by name in TargetMethod (2 classes) | postfix | `Machines/HardBurnJolts.cs` |
 | by name in TargetMethods | postfix | `Gases/BadAirPatches.cs` |
 
 </details>
@@ -286,7 +289,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework.Vehicles</code>: 155 patched methods, 24 by name</summary>
+<details><summary><code>PhobosFramework.Vehicles</code>: 155 patched methods, 27 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework.Vehicles/`) |
 | --- | --- | --- |
@@ -385,7 +388,7 @@ Every HarmonyPatch attribute was read.
 | `ThingListGroupHelper.Includes` | postfix | `Tanks/PasteTapFoodSourcePatch.cs` |
 | `ThingOwnerUtility.TryGetFixedTemperature` | postfix | `Service/Patches.cs` |
 | `Toils_LayDown.ApplyBedThoughts` | postfix | `Camp/CampJobs.cs` |
-| `TransferableVehicleWidget.CanCaravan` | postfix | `Hitch/CaravanForming.cs` |
+| `TransferableVehicleWidget.CanCaravan` | postfix | `Hitch/CaravanForming.cs`, `Service/DeckChainRefusals.cs` |
 | `TurretShotReport.HitReportFor` | postfix | `Flight/CrossingShots.cs`, `Service/TurretPacePatches.cs` |
 | `VehicleCaravan.GetGizmos` | postfix | `Harbour/WaterChallenge.cs` |
 | `VehicleCaravan.GetInspectString` | postfix | `Camp/WayFindingConvoys.cs` |
@@ -449,6 +452,7 @@ Every HarmonyPatch attribute was read.
 | by name in TargetMethod | prefix | `Flight/FlightPatches.cs` |
 | by name in TargetMethod | postfix | `Service/AirborneEvasion.cs` |
 | by name in TargetMethod | postfix | `Service/GlassBlastPatch.cs` |
+| by name in TargetMethod (3 classes) | prefix, postfix | `Service/HardBurnVehicles.cs` |
 | by name in TargetMethod | postfix | `Service/SetAsideResearchPatches.cs` |
 | by name in TargetMethod | prefix | `Service/TurretPacePatches.cs` |
 | by name in TargetMethod (2 classes) | prefix, postfix, finalizer | `Service/VehicleRaidHoverList.cs` |

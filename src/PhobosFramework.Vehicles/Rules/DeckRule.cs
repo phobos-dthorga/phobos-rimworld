@@ -24,6 +24,9 @@ public enum DeckBlock
 /// </summary>
 public static class DeckRule
 {
+    /// <summary>The work to chain a vehicle down at its four corners, and to take the chains off [authored]: on a trailer's deck and on a ship's alike.</summary>
+    public const float ChainWork = 1600f, UnchainWork = 800f;
+
     /// <summary>
     /// The work to let the ramps down (<paramref name="opening"/>) or to put them up again, and with a load aboard to take its chains off or
     /// put them on. Ramps moved by hydraulics take no hand work; <paramref name="chainFactor"/> is what the load binders leave of the chaining.

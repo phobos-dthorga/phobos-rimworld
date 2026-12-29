@@ -29,7 +29,7 @@ public static class VehicleWorkLimits
             VehicleSystemsJobDefOf.PhobosVehicleSystems_ServiceVehicle, VehicleSystemsJobDefOf.PhobosVehicleSystems_Diagnose,
             VehicleSystemsJobDefOf.PhobosVehicleSystems_RepairWithSupplies, VehicleSystemsJobDefOf.PhobosVehicleSystems_HitchUp,
             VehicleSystemsJobDefOf.PhobosVehicleSystems_TrailerSetUp, VehicleSystemsJobDefOf.PhobosVehicleSystems_SlingHookUp,
-            VehicleCampDefOf.PhobosVehicleSystems_CampWork,
+            VehicleCampDefOf.PhobosVehicleSystems_CampWork, VehicleSystemsJobDefOf.PhobosVehicleSystems_ChainDown,
             // Many hands, slice 3 (the owner's go of 7 Dec 2026): a survey or drill rig took everyone who could stand beside it.
             RigDefOf.PhobosVehicleSystems_Survey, RigDefOf.PhobosVehicleSystems_Drill,
         };

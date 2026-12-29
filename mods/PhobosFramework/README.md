@@ -10,7 +10,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.989.0, built 30 December 2026 for House D'thorga.
+Version 0.993.0, built 30 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -277,6 +277,7 @@ losing the way and flights over the world map need **Vehicle Framework, D'thorga
 | Dangers and raids | Burning tyres can burst | A high risk: a burning tyre may burst, hurting anyone within about two cells | Off |
 | Dangers and raids | Breaking glass cuts the people behind it | When a cab's glass breaks, the people behind it take small cuts, now and then an eye | On |
 | Dangers and raids | Vehicles' glass cracks and breaks | A closed cab's glass breaks from hits, blasts, fire and a strike; gone, the cab is open to the weather until re-glazed with panes from the glass chain | On |
+| Dangers and raids | Loose vehicles slide on a ship's deck | A high risk, on from the start because an alert and the chains give fair warning: a vehicle aboard a gravship that nobody chained down slides when she burns hard or is rammed (with Hard Burn) or lands badly, and hits people and machines with its full weight; it can kill. Off, it stays where it is parked | On |
 | Dangers and raids | Beaten armour throws spall inside | With Combat Extended: a round that gets through a vehicle's rifle-proof or heavier plate breaks the inside loose, which can wound the crew behind it and hole parts inside; a spall liner catches most of it | On |
 | Dangers and raids | Also on other mods' vehicles | Spall on other mods' tanks and armoured cars too, whoever owns them; off, only D'thorga vehicles | On |
 | Dangers and raids | Heavy hits shake spall loose | A shell bursting against the plate, or a round that nearly got through, knocks one piece loose | On |

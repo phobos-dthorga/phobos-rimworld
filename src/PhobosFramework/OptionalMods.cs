@@ -37,6 +37,9 @@ public static class OptionalMods
     /// <summary>Altered Carbon 2: ReSleeved: a mind may leave its body, and a grown body may have none (<see cref="Health.EmptyBodies"/>, Framework 0.914.1).</summary>
     public const string AlteredCarbon = "hlx.UltratechAlteredCarbon";
 
+    /// <summary>Hard Burn: ships that fight in space, whose burns and collisions throw about what is loose (<see cref="Machines.HardBurnJolts"/>, Framework 0.993.0).</summary>
+    public const string HardBurn = "cjessop.hardburnoverhaul";
+
     public static bool IsActive(string packageId)
     {
         if (!active.TryGetValue(packageId, out bool result))

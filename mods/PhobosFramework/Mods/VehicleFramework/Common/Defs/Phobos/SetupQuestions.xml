@@ -393,12 +393,12 @@
     <topic>PhobosSetupTopic_Vehicles</topic>
     <order>102</order>
     <risk>moderate</risk>
-    <version>2</version>
+    <version>3</version>
     <answers>
       <li>
         <key>lighter</key>
         <label>Lighter</label>
-        <description>No cook-off or tank explosions, no spall from hits the plate stops, no glass splinters, tyres stay out once put out, a submarine is never trapped under ice, and a holed submarine never floods.</description>
+        <description>No cook-off or tank explosions, no spall from hits the plate stops, no glass splinters, tyres stay out once put out, a submarine is never trapped under ice, a holed submarine never floods, and a loose vehicle never slides on a ship's deck.</description>
         <styles><li>gentle</li></styles>
         <sets>
           <li><setting>vehicles.ammoCookOff</setting><value>false</value></li>
@@ -408,6 +408,7 @@
           <li><setting>vehicles.glassSplinters</setting><value>false</value></li>
           <li><setting>vehicles.trappedUnderIce</setting><value>false</value></li>
           <li><setting>vehicles.hullsFlood</setting><value>false</value></li>
+          <li><setting>vehicles.looseVehiclesSlide</setting><value>false</value></li>
           <li><setting>vehicles.spallInsideVehicles</setting><value>true</value></li>
           <li><setting>vehicles.spallOnOtherVehicles</setting><value>true</value></li>
           <li><setting>vehicles.fireWearOthers</setting><value>true</value></li>
@@ -420,7 +421,7 @@
       <li>
         <key>standard</key>
         <label>As built</label>
-        <description>The dangers on by default: cook-off, tank explosions, spall, splinters, relighting tyres, sea ice and flooding hulls.</description>
+        <description>The dangers on by default: cook-off, tank explosions, spall, splinters, relighting tyres, sea ice, flooding hulls and loose vehicles sliding on a ship's deck.</description>
         <styles><li>standard</li></styles>
         <recommended>true</recommended>
         <sets>
@@ -431,6 +432,7 @@
           <li><setting>vehicles.glassSplinters</setting><value>true</value></li>
           <li><setting>vehicles.trappedUnderIce</setting><value>true</value></li>
           <li><setting>vehicles.hullsFlood</setting><value>true</value></li>
+          <li><setting>vehicles.looseVehiclesSlide</setting><value>true</value></li>
           <li><setting>vehicles.spallInsideVehicles</setting><value>true</value></li>
           <li><setting>vehicles.spallOnOtherVehicles</setting><value>true</value></li>
           <li><setting>vehicles.fireWearOthers</setting><value>true</value></li>
@@ -453,6 +455,7 @@
           <li><setting>vehicles.glassSplinters</setting><value>true</value></li>
           <li><setting>vehicles.trappedUnderIce</setting><value>true</value></li>
           <li><setting>vehicles.hullsFlood</setting><value>true</value></li>
+          <li><setting>vehicles.looseVehiclesSlide</setting><value>true</value></li>
           <li><setting>vehicles.spallInsideVehicles</setting><value>true</value></li>
           <li><setting>vehicles.spallOnOtherVehicles</setting><value>true</value></li>
           <li><setting>vehicles.fireWearOthers</setting><value>true</value></li>

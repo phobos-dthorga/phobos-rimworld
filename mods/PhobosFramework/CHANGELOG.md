@@ -4,6 +4,35 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.993.0] - 2026-12-30 - Draft
+
+Vehicles aboard a gravship are chained down, or they slide (docs/development/secured-aboard.md, SA1 to SA9): slice hb-s6.1 and slice hb-s6.2, on the owner's go of 30 Dec 2026 and their cards of 29 Dec 2026. The work it
+takes, how far and how hard a vehicle slides, and the texts are agent-authored, with rule tests. One new setting: **Loose vehicles slide on a ship's deck**, on, on the page Dangers and raids. It is a high risk
+that starts on, by the owner's choice.
+
+### Added
+
+- **Chain down, a button on every vehicle that stands wholly on a gravship's deck.** Colonists with Construction work do it by hand, several at once. It costs nothing but the work, and taking the chains off is half of it.
+- **A chained vehicle stays where it is**: it cannot drive, be towed, be lifted, take off or join a caravan until it is unchained, and it says why. You can still load, repair, board and fire it.
+- **A loose vehicle slides when the ship is jolted.** It hits people and machines in its way with its full weight, and it can kill. A wall, a door, a machine or another vehicle stops it, and both are damaged. A wall never breaks from one slide.
+- **The game's own crash landing jolts a ship** near the thruster that dug in.
+- **With Hard Burn, so do hard burns and collisions.** Its air rushing out of a hole moves people and never a vehicle, and its bulkheads stay open on a vehicle that stands in the doorway instead of crushing it.
+- **You are warned.** The alert Loose vehicles aboard names them while a fight in space is on, and the launch window lists them.
+- **One message for each jolt** says what slid, how far and into what, and the vehicle's logbook keeps it.
+- The guide's chapter on the fleet has a section, Vehicles aboard a gravship.
+
+### Changed
+
+- With Hard Burn, a vehicle aboard is no longer moved by that mod's own rule, which looks at its middle cell only and could leave a long truck inside a wall. It slides by its whole body, or it stays.
+
+### Save compatibility
+
+- Safe to update mid-game. Vehicles already parked aboard are loose until somebody chains them. Going back to an older version forgets the chains.
+
+### For modders
+
+- **ShipJolts.Tell** says that a map's ship was jolted, and **ShipJolts.Listen** hears it: what caused it, which way loose things go, and how hard it is felt at any cell.
+
 ## [0.989.0] - 2026-12-30 - Draft
 
 Aircraft engines relit in the air, and journeys taken up again (docs/development/airmanship.md, AM7 and AM8): slice am-s4, on the owner's go of 30 Dec 2026 and their cards of 14 Dec 2026: "A stopped engine relights only below a height,

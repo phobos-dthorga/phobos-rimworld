@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Vehicles chained down to a gravship's deck, and what a loose one does when she is jolted (docs/development/secured-aboard.md). -->
+  <PhobosDeckChains_Chain>Chain down</PhobosDeckChains_Chain>
+  <PhobosDeckChains_ChainDesc>Colonists chain this vehicle to the ship's deck at its four corners. Chained, it stays where it is when she burns hard, is rammed or lands badly, and it cannot leave until the chains are off again. Loose, it slides, and hits whatever stands in its way with its full weight. You can still load, repair, board and fire it.</PhobosDeckChains_ChainDesc>
+  <PhobosDeckChains_Unchain>Unchain</PhobosDeckChains_Unchain>
+  <PhobosDeckChains_UnchainDesc>Colonists take the chains off, so that it can drive, be towed, be lifted or take off again. That is half the work of putting them on.</PhobosDeckChains_UnchainDesc>
+  <PhobosDeckChains_CancelChain>Cancel chaining</PhobosDeckChains_CancelChain>
+  <PhobosDeckChains_CancelUnchain>Cancel unchaining</PhobosDeckChains_CancelUnchain>
+  <PhobosDeckChains_CancelDesc>Call the order off. Work already done on it is lost.</PhobosDeckChains_CancelDesc>
+  <PhobosDeckChains_ReportUnchaining>unchaining {VEHICLE}.</PhobosDeckChains_ReportUnchaining>
+
+  <PhobosDeckChains_InspectChained>Chained to the deck</PhobosDeckChains_InspectChained>
+  <PhobosDeckChains_InspectLoose>Loose on the deck</PhobosDeckChains_InspectLoose>
+  <PhobosDeckChains_InspectChainWaiting>Waiting for a colonist to chain it down</PhobosDeckChains_InspectChainWaiting>
+  <PhobosDeckChains_InspectUnchainWaiting>Waiting for a colonist to take the chains off</PhobosDeckChains_InspectUnchainWaiting>
+
+  <PhobosDeckChains_Holds>{VEHICLE} is chained to the ship's deck. Unchain it first.</PhobosDeckChains_Holds>
+  <PhobosDeckChains_OnTheWay>{VEHICLE} is waiting to be chained to the ship's deck. Cancel that first.</PhobosDeckChains_OnTheWay>
+  <PhobosDeckChains_CaravanChained>It is chained to the ship's deck. Unchain it first.</PhobosDeckChains_CaravanChained>
+  <PhobosDeckChains_InTheAir>{VEHICLE} is in the air.</PhobosDeckChains_InTheAir>
+  <PhobosDeckChains_Moving>{VEHICLE} is moving. Stop it first.</PhobosDeckChains_Moving>
+  <PhobosDeckChains_Hitched>{VEHICLE} is hitched to {OTHER}. Unhitch it first: each vehicle has chains of its own.</PhobosDeckChains_Hitched>
+  <PhobosDeckChains_UnderOrders>{VEHICLE} is getting ready to leave with a group.</PhobosDeckChains_UnderOrders>
+  <PhobosDeckChains_NotAboard>{VEHICLE} does not stand on a ship's deck.</PhobosDeckChains_NotAboard>
+  <PhobosDeckChains_HangsOver>Part of {VEHICLE} hangs over the edge of the deck. Park all of it on the ship first.</PhobosDeckChains_HangsOver>
+
+  <PhobosDeckChains_MsgBurn>The ship burned hard, and loose vehicles slid across the deck: {VEHICLES}.</PhobosDeckChains_MsgBurn>
+  <PhobosDeckChains_MsgRamming>The collision sent loose vehicles sliding across the deck: {VEHICLES}.</PhobosDeckChains_MsgRamming>
+  <PhobosDeckChains_MsgLanding>The rough landing sent loose vehicles sliding across the deck: {VEHICLES}.</PhobosDeckChains_MsgLanding>
+  <PhobosDeckChains_MsgSlid>{VEHICLE} (cells: {CELLS})</PhobosDeckChains_MsgSlid>
+  <PhobosDeckChains_MsgSlidInto>{VEHICLE} (cells: {CELLS}), which struck {THINGS}</PhobosDeckChains_MsgSlidInto>
+  <PhobosDeckChains_MsgMore>and {COUNT} more</PhobosDeckChains_MsgMore>
+
+  <PhobosDeckChains_Alert>Loose vehicles aboard</PhobosDeckChains_Alert>
+  <PhobosDeckChains_AlertIntro>These vehicles are not chained to the deck. When the ship burns hard or is rammed, a loose vehicle slides with whoever is not strapped in. Even a small car can kill the people it hits, and a truck breaks machines. Select a vehicle and choose Chain down.</PhobosDeckChains_AlertIntro>
+  <PhobosDeckChains_AlertLine>  - {VEHICLE}</PhobosDeckChains_AlertLine>
+  <PhobosDeckChains_AlertLineWaiting>  - {VEHICLE} (waiting for a colonist to chain it down)</PhobosDeckChains_AlertLineWaiting>
+  <PhobosDeckChains_LaunchNote>Not chained to the deck, and sliding if she lands badly:</PhobosDeckChains_LaunchNote>
+
+  <PhobosDeckChains_Setting>Loose vehicles slide on a ship's deck</PhobosDeckChains_Setting>
+  <PhobosDeckChains_SettingDesc>A vehicle aboard a gravship that nobody chained down slides when the ship burns hard, is rammed or lands badly. It hits people and machines in its way with its full weight, and it can kill. A colonist chains it down with its Chain down button, and an alert names loose vehicles while a fight in space is on. Off: vehicles stay where they are parked. Burns and collisions need Hard Burn; a rough landing needs only Odyssey.</PhobosDeckChains_SettingDesc>
+</LanguageData>

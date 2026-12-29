@@ -93,15 +93,16 @@ public sealed class BrakeOverrun
         if (--left <= 0) End();
     }
 
-    /// <summary>What stops it dead in these cells: another vehicle, or a wall or solid piece of cover.</summary>
-    static Thing? Blocker(VehiclePawn vehicle, CellRect cells, Map map)
+    /// <summary>What stops it dead in these cells: another vehicle, or a wall or solid piece of cover. The vehicles that move with it, if any, never do. A
+    /// slide across a ship's deck asks this too (<see cref="DeckSlides"/>).</summary>
+    internal static Thing? Blocker(VehiclePawn vehicle, CellRect cells, Map map, ICollection<VehiclePawn>? movingToo = null)
     {
         foreach (IntVec3 c in cells)
         {
             List<Thing> things = c.GetThingList(map);
             for (int i = 0; i < things.Count; i++)
             {
-                if (things[i] is VehiclePawn other && other != vehicle) return other;
+                if (things[i] is VehiclePawn other && other != vehicle && movingToo?.Contains(other) != true) return other;
             }
             if (c.GetEdifice(map) is { } edifice && (edifice.def.passability == Traversability.Impassable || edifice.def.fillPercent >= StoppingFill)) return edifice;
         }
@@ -109,7 +110,7 @@ public sealed class BrakeOverrun
     }
 
     /// <summary>People and animals standing in these cells, not aboard anything.</summary>
-    static List<Pawn> InTheWay(CellRect cells, Map map)
+    internal static List<Pawn> InTheWay(CellRect cells, Map map)
     {
         var found = new List<Pawn>();
         foreach (IntVec3 c in cells)
@@ -129,14 +130,20 @@ public sealed class BrakeOverrun
         float damage = (float)OverrunRule.ImpactDamage(cellsPerSecond, kilograms);
         string name = hit.LabelShort;
         if (!hit.Destroyed) hit.TakeDamage(new DamageInfo(DamageDefOf.Blunt, damage, instigator: vehicle));
-        // The vehicle takes half the blow, on the end that struck: the cell of its body furthest ahead.
-        CellRect body = vehicle.OccupiedRect();
-        var front = new IntVec2(step.x * (body.Width - 1) / 2, step.z * (body.Height - 1) / 2);
-        if (!vehicle.Destroyed) vehicle.TakeDamage(new DamageInfo(DamageDefOf.Blunt, damage * 0.5f), front);
+        HurtFront(vehicle, step, damage);
         Messages.Message("PhobosVehicleSystems_OverrunStruck".Translate(vehicle.LabelShort.Named("VEHICLE"), name.Named("THING")).Resolve(),
             new LookTargets(vehicle), MessageTypeDefOf.NegativeEvent);
         VehicleStory.Log(comp, VehicleStoryDefOf.PhobosLog_Struck, subject: name);
         if (Seen.Wants("vehicles.brake-overrun", vehicle, "struck")) Seen.Note("vehicles.brake-overrun", vehicle, name, "struck");
+    }
+
+    /// <summary>The vehicle takes half the blow itself, on the end that struck: the cell of its body furthest ahead.</summary>
+    internal static void HurtFront(VehiclePawn vehicle, IntVec3 step, float damage)
+    {
+        if (vehicle.Destroyed) return;
+        CellRect body = vehicle.OccupiedRect();
+        var front = new IntVec2(step.x * (body.Width - 1) / 2, step.z * (body.Height - 1) / 2);
+        vehicle.TakeDamage(new DamageInfo(DamageDefOf.Blunt, damage * 0.5f), front);
     }
 
     void End()

@@ -1067,6 +1067,30 @@
         "examples"
       ],
       "why": "the one patch that draws the UI kit's world map buttons (Framework 0.957.0). Until then territory's own patch drew them; territory went to the world part, and a kit promised to other authors must draw with the Framework alone. Unused, it costs one call a frame on the world map, over an empty list"
+    },
+    {
+      "path": "Machines/ShipJolts.cs",
+      "mods": [
+        "vehicle part",
+        "plants part"
+      ],
+      "why": "the jolt of a ship, told once to whoever listens (Framework 0.993.0; docs/development/secured-aboard.md, SA1): vehicles aboard slide, and the core's generators and the chemistry part's works trip"
+    },
+    {
+      "path": "Machines/HardBurnJolts.cs",
+      "mods": [
+        "vehicle part",
+        "plants part"
+      ],
+      "why": "Hard Burn's burns and collisions as such a jolt: two patches by name, applied only while that mod is on, so nobody else pays for them"
+    },
+    {
+      "path": "Machines/RoughLandingJolts.cs",
+      "mods": [
+        "vehicle part",
+        "plants part"
+      ],
+      "why": "the game's own crash landing as such a jolt: two patches on a landing's outcome, applied only with Odyssey, and run only when a landing goes wrong"
     }
   ]
 }

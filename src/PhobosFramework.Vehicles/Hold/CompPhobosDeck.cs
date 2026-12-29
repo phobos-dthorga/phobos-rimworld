@@ -24,8 +24,8 @@ public class CompProperties_PhobosDeck : VehicleCompProperties
     /// <summary>The work to let the ramps down, or to put them up, at a colonist's construction speed (authored).</summary>
     public float rampWork = 700f;
     /// <summary>The work to chain a load down at its four corners, and to take the chains off (authored).</summary>
-    public float chainWork = 1600f;
-    public float unchainWork = 800f;
+    public float chainWork = DeckRule.ChainWork;
+    public float unchainWork = DeckRule.UnchainWork;
     /// <summary>How long a vehicle takes up the ramps to its place, or down again, in ticks (authored: seven seconds).</summary>
     public int climbTicks = 420;
     /// <summary>Where a load's middle rests, and where the ramps meet the ground.</summary>

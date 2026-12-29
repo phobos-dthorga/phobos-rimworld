@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Vehicles chained down to a gravship's deck (Framework 0.993.0; docs/development/secured-aboard.md, SA4 to SA6): the work, by hand, and what a vehicle's
+       logbook keeps of it. The order is given from the vehicle's own button; the time is the low loader's (DeckRule). -->
+  <JobDef>
+    <defName>PhobosVehicleSystems_ChainDown</defName>
+    <driverClass>Phobos.VehicleSystems.JobDriver_PhobosChainDown</driverClass>
+    <reportString>chaining down TargetA.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>PhobosVehicleSystems_ChainDown</defName>
+    <label>chain vehicles down on a ship</label>
+    <giverClass>Phobos.VehicleSystems.WorkGiver_PhobosChainDown</giverClass>
+    <workType>Construction</workType>
+    <verb>chain down</verb>
+    <gerund>chaining down</gerund>
+    <!-- Before the building work, whose highest is the game's 100: a ship about to fight cannot wait for a wall. -->
+    <priorityInType>105</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <Phobos.Framework.Persistence.PhobosLogEntryDef>
+    <defName>PhobosLog_ChainedDown</defName>
+    <label>chained down</label>
+    <text>Chained down to a ship's deck.</text>
+  </Phobos.Framework.Persistence.PhobosLogEntryDef>
+
+  <Phobos.Framework.Persistence.PhobosLogEntryDef>
+    <defName>PhobosLog_Unchained</defName>
+    <label>unchained</label>
+    <text>Its chains were taken off.</text>
+  </Phobos.Framework.Persistence.PhobosLogEntryDef>
+
+  <Phobos.Framework.Persistence.PhobosLogEntryDef>
+    <defName>PhobosLog_SlidDeck</defName>
+    <label>slid across a deck</label>
+    <text>Loose aboard a ship that was jolted, it slid across the deck. Cells: {VALUE}.</text>
+    <value>Count</value>
+    <bad>true</bad>
+  </Phobos.Framework.Persistence.PhobosLogEntryDef>
+
+  <Phobos.Framework.Persistence.PhobosLogEntryDef>
+    <defName>PhobosLog_SlidDeckInto</defName>
+    <label>slid into something</label>
+    <text>Loose aboard a ship that was jolted, it slid across the deck and struck {SUBJECT}. Cells: {VALUE}.</text>
+    <value>Count</value>
+    <bad>true</bad>
+  </Phobos.Framework.Persistence.PhobosLogEntryDef>
+</Defs>

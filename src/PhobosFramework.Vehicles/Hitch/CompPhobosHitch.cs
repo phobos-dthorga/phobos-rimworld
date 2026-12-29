@@ -185,7 +185,9 @@ public sealed partial class CompPhobosHitch : VehicleComp
         }
         // A vehicle with its camp out (Framework 0.212.0) is not towed away from it.
         if (candidate.GetComp<CompPhobosCamp>() is { HoldRefusal: { } camp }) return camp;
-        return null;
+        // Chained to a ship's deck, or about to be (Framework 0.993.0; secured-aboard.md, SA5): neither towed nor winched from it.
+        if (candidate.GetComp<CompPhobosDeckChains>() is { Order: DeckChainOrder.Chain }) return "PhobosDeckChains_OnTheWay".Translate(candidate.LabelShort.Named("VEHICLE")).Resolve();
+        return CompPhobosDeckChains.RefusalOn(candidate);
     }
 
     // ---- What the player orders ----
@@ -414,6 +416,13 @@ public sealed partial class CompPhobosHitch : VehicleComp
             Say("PhobosHitch_CannotFollow".Translate(trailer!.LabelShort.Named("TRAILER"), Vehicle.LabelShort.Named("TRACTOR")).Resolve(),
                 new LookTargets(Vehicle, trailer), MessageTypeDefOf.RejectInput, historical: false);
         }
+    }
+
+    /// <summary>The whole line was moved this way as one (a slide across a ship's deck, Framework 0.993.0): what it tows stands as far behind it as before.</summary>
+    internal void MovedAsOne(IntVec3 step)
+    {
+        axleX += step.x;
+        axleZ += step.z;
     }
 
     void Remember(TrailerPose pose)

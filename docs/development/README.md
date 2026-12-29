@@ -147,7 +147,7 @@ research or design with nothing built, and **living** means kept current by ever
 - [The authors' override contract](vehicle-author-overrides.md) (13 Nov 2026): what another author can set for their vehicles. Record only.
 - [Hard Burn: what it means for us](hard-burn-review-2026-12-29.md) (29 Dec 2026): HB1 to HB16, list `hb`; hb-s1 to hb-s4 done, no card waits.
 - [Things in orbit](things-in-orbit.md) (29 Dec 2026): one list for our radar and missile (RD33, RD34); TO1 to TO18. Built.
-- [Secured aboard](secured-aboard.md) (29 Dec 2026): chains for vehicles on a ship, and machines that feel a hit; SA1 to SA18. Design only.
+- [Secured aboard](secured-aboard.md) (29 Dec 2026): chains for vehicles on a ship, and machines that feel a hit; SA1 to SA18. Pieces 1 and 2 of 3 are built.
 - [potemkinvillager's updates](potemkinvillager-updates-2026-12-29.md) (29 Dec 2026): PV1 to PV9; PV9 open. Four cards answered; list `pv` built.
 - [New mods since 23 Nov](new-mods-review-2026-12-07.md) (7 Dec 2026): checks on 20 new mods, six faults of ours (NF1 to NF6), tie-ins NM1 to NM16. Record only.
 - [VehicleRaid Framework tie-in](vehicleraid-tie-in.md) (8 Dec 2026): VehicleRaid with our radar, towns and radios (NM15). VR1-VR15 built but VR8.

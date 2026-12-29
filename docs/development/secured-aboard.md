@@ -1,9 +1,11 @@
 # Secured aboard: chains for vehicles on a ship, and machines that feel a hit (29 Dec 2026)
 
-**Status (29 Dec 2026):** a plan, rows SA1 to SA18. **Nothing in it is built.** It is slice `hb-s6` of `config/designs/hb.json`, in
-three pieces ([the slice](#the-slice-in-three-pieces)). **The owner answered its five cards the same day** ([the cards](#the-cards)), two of them against
-the agent's lean: a sliding vehicle hits people with its full weight, and both settings start on. **Building waits for
-the owner's own look at a fight with a vehicle parked aboard** (card `hb-vehicles-thrown`: "See it first"), and then for a go.
+**Status (30 Dec 2026):** **pieces 1 and 2 of 3 are built** (D'thorga Framework 0.993.0, [as built](#pieces-1-and-2-as-built)): the jolt, the chains, the
+slide, and the game's own rough landing. Piece 3, machines that feel a hit, is not. The go is the owner's of 30 Dec 2026: "go through, `hb-s5`, towards,
+`hb-s6`, sequentially". It is slice `hb-s6` of `config/designs/hb.json`, in three pieces ([the slice](#the-slice-in-three-pieces)). **The owner answered its
+five cards on 29 Dec** ([the cards](#the-cards)), two of them against the agent's lean: a sliding vehicle hits people with its full weight, and both settings
+start on. **Built before the owner's own look at a fight**, which card `hb-vehicles-thrown` ("See it first") asked for and which nobody has reported: the
+agent read the later go as covering it. [What to look for](#the-owners-look-first) still stands, and may change what is built.
 
 **The owner's words:** "Chains, and our machines feel a hit too" (card `hb-chains`, 29 Dec 2026), to their own question: "Can we take
 advantageous use of this in anyway too, in order to make our mod(s) more realistic?" The card's option read: colonists chain a parked
@@ -97,6 +99,35 @@ Labels: [O] the owner's word, [A] an agent's choice for the owner to revise, [C]
 | SA17 | **Saves, and taking a mod out** | "Chained" is one mark on the vehicle, and "tripped, until" one on the machine. A slide under way is not saved, as with worn brakes: loaded, the vehicle stands where it was. **With Hard Burn out**, chained vehicles stay chained and can be unchained anywhere; a tripped machine comes back in its day | - |
 | SA18 | **Its cost** | Nothing until a jolt comes: no tick on any vehicle or machine. A jolt walks the ship's vehicles and the kept list of our machines on that map once. The alert looks only while a fight is on or a launch is planned | - |
 
+## Pieces 1 and 2 as built
+
+D'thorga Framework 0.993.0, 30 Dec 2026; test rows 3580 to 3587. SA1 to SA9 as planned, in `src/PhobosFramework/Machines/ShipJolts.cs` (the jolt),
+`HardBurnJolts.cs` and `RoughLandingJolts.cs` (its sources), and in the vehicle part `Hold/CompPhobosDeckChains.cs` (the chains), `Service/DeckSlides.cs` (the
+slide) and `Service/HardBurnVehicles.cs` (SA7). `JoltRule` and `DeckSlideRule` have the sums. What differs, or was not said:
+
+- **No folder of its own for Hard Burn.** Its hooks are by name and need no assembly of its, so they sit beside the code they serve and are applied only while
+  it is on. `Mods/HardBurn` keeps the pieces that are XML.
+- **The chains are a part of their own, not a set-up job** (SA4's row and the files list said `CompPhobosSetUp`): a set-up vehicle counts as working where it
+  stands, on the dashboard, in the fleet and in our trips, and a chained one is only parked. The figures are `DeckRule`'s, now named there once.
+- **The slide is over in the moment of the jolt**, as the crew's own throw is, with the picture gliding after. So nothing of it can be saved half done, and SA17
+  has nothing to keep.
+- **A line of hitched vehicles goes as one**, with the weight of all; one of them chained holds them all. To be chained, a vehicle is unhitched first.
+- **A person is struck once in a slide**, however long the vehicle that passes over them.
+- **A vehicle parked against a wall knocks on it at each jolt**, for the least blow, 5, and no message says so.
+- **Nobody is blamed**: the damage has no doer, so a faction whose people aboard are struck does not take it as an attack.
+- **A door stops a slide, open or shut.** The edge of the deck stops it in space, where nothing can stand; on the ground it may slide off the ship.
+- **A collision too gentle for Hard Burn to throw anybody** moves no vehicle either. It is still told, for piece 3's machines.
+- **The rough landing reads its thruster from the game's letter**, since the game picks one at random and keeps it to itself. Loose things carry on the way the
+  ship was flying [I, from how the landing is drawn].
+- **A chained vehicle cannot be chosen for a caravan**; its tile says why. A caravan moves its vehicles without asking whether they may move, so this had to be
+  asked in its window.
+- **A vehicle that comes to a map without its ship has no chains on.**
+- **The alert looks once a second**, only while a fight of Hard Burn's is on with that ship in it. A burn is ordered only in one [C].
+- **Three dev actions** jolt a ship without a fight: a hard burn of 3 g, a ramming of 4 g and a rough landing at the pointer.
+- **Not built:** the binders (SA10), which wait for the low loader's chain picture; and SA8's click to each vehicle is the alert's own, one after another.
+- **Cost as built:** nothing until a jolt; then one walk over that map's vehicles, and up to six moves for each loose one. With Hard Burn, one more look each time
+  it asks who is strapped in, moves somebody or closes a bulkhead on something.
+
 ## How hard a loose vehicle hits
 
 By `OverrunRule` as it stands: 4 damage for each tonne at each cell a second, 5 at least and 400 at most; the vehicle takes half
@@ -117,7 +148,7 @@ at the vehicles' own metre to a cell [C, computed].
 
 ## The owner's look, first
 
-Building waits for this. On a **copy** of the save, with Hard Burn on, in dev mode: its action "Engagement: fight ship class..."
+Building was to wait for this; the go of 30 Dec 2026 came first, so it is now a look at what was built. On a **copy** of the save, with Hard Burn on, in dev mode: its action "Engagement: fight ship class..."
 starts a fight. Park one car and one large vehicle aboard, one of them against a wall. What would help the plan most:
 
 1. Does a burn move the vehicles at all, and does either end inside a wall or over other things?
@@ -142,12 +173,12 @@ Asked on 29 Dec 2026 and **answered by the owner the same day** [O]. `sa-slide-p
 
 ## The slice, in three pieces
 
-`hb-s6` in `config/designs/hb.json`. Each piece is a version of its own, playable alone. **All wait for the owner's look.**
+`hb-s6` in `config/designs/hb.json`. Each piece is playable alone. Pieces 1 and 2 came in one version, since the second is one more source of the first's jolt.
 
 | Piece | What it builds | Rows | Waits for |
 | --- | --- | --- | --- |
-| `hb-s6.1` | **The jolt and the chains**: Hard Burn as a source, chaining by hand, the slide, who is told, the first setting | SA1, SA2, SA4 to SA9, SA16 to SA18 | The owner's look; a go |
-| `hb-s6.2` | **A rough landing jolts too**, for players without Hard Burn | SA3 | `hb-s6.1` |
+| `hb-s6.1` | **The jolt and the chains**: Hard Burn as a source, chaining by hand, the slide, who is told, the first setting | SA1, SA2, SA4 to SA9, SA16 to SA18 | **Built**, Framework 0.993.0 |
+| `hb-s6.2` | **A rough landing jolts too**, for players without Hard Burn | SA3 | **Built**, Framework 0.993.0 |
 | `hb-s6.3` | **Machines feel it**: works and generators trip and are reset, full tanks are hurt by a ramming, the second setting | SA11 to SA15, SA16 | `hb-s6.1` |
 
 SA10 (the binders) comes with whichever of `ll-s1` and `hb-s6.1` is built second, since both need the chains' picture.

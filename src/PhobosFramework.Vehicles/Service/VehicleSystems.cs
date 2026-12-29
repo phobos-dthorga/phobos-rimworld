@@ -42,6 +42,9 @@ public static class VehicleSystems
     {
         if (!processed.Add(def)) return;
         AddStatParts();
+        // Chains for a ship's deck (Framework 0.993.0): every vehicle there is, whatever systems of ours it has or has not, since any of them may stand aboard one.
+        def.comps ??= new List<CompProperties>();
+        if (ModsConfig.OdysseyActive && !def.comps.Any(c => c is CompProperties_PhobosDeckChains)) def.comps.Add(new CompProperties_PhobosDeckChains());
         var record = new DesignRecord
         {
             def = def,
