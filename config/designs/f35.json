@@ -88,7 +88,7 @@
           "id": "f35-s2.4",
           "name": "Her own Def, loadout, parts bill, upgrade tree and the vehicle standard's lines",
           "rows": ["JT12", "JT21", "JT23"],
-          "waits": ["the owner's pick of her body (card f35b-body on the Picks page); her Defs and first upgrade are written, in mods-in-progress/PhobosVehicles-F35B"]
+          "waits": ["her own engine sounds, piece f35-s10.3 (card f35-sound-first, \"Wait for her sounds\", 30 Dec 2026); her body is picked (try 2), and her Defs and one upgrade are written, in mods-in-progress/PhobosVehicles-F35B"]
         }
       ]
     },
@@ -138,7 +138,7 @@
           "id": "f35-s3.4",
           "name": "The first weapons, with their parts, their trade tag and their rows",
           "rows": ["JW17", "JW20-JW22"],
-          "waits": ["their pictures (card f35-weapon-pictures; piece f35-s10.2); their Defs are written, in mods-in-progress/PhobosVehicles-F35B"]
+          "waits": ["their pictures (piece f35-s10.2, up to US$2.50); their Defs are written, in mods-in-progress/PhobosVehicles-F35B"]
         },
         {
           "id": "f35-s3.5",
@@ -342,13 +342,12 @@
         },
         {
           "id": "f35-s10.2",
-          "name": "Her stores, pylons, damage looks, effects, icons and paint",
-          "waits": ["her body picked, then a new card for what these pictures may cost"]
+          "name": "Her stores, pylons, damage looks, effects, icons and paint; her seven weapons' pictures may cost up to US$2.50 (card f35-weapon-pictures, 30 Dec 2026)"
         },
         {
           "id": "f35-s10.3",
-          "name": "Her own sound set",
-          "waits": ["her body picked"]
+          "name": "Her own sound set: the next piece of work, since she waits for it",
+          "waits": ["real recordings anyone may use, then the owner's picks"]
         }
       ]
     },

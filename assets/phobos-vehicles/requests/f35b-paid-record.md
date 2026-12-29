@@ -1,7 +1,7 @@
 # The F-35B Lightning II's pictures: the plan and her body (30 Dec 2026)
 
-**Status (30 Dec 2026):** two tries of her bare body are made, measured and exported. **They wait for the owner's pick** (card `f35b-body` on D'thorga Companion's Picks page). Nothing of hers is
-in the game yet.
+**Status (30 Dec 2026):** two tries of her bare body are made, measured and exported. **The owner picked try 2** (card `f35b-body`, 30 Dec 2026). Nothing of hers is
+in the game yet: she waits for her engine sounds (card `f35-sound-first`).
 
 **Spent so far: US$0.60 of the owner's US$5.00 cap** (card `f35-picture-cap`, 28 Dec 2026: "Up to US$5: her body and doors first"). Piece `f35-s10.1` of [her design](../../../docs/development/vehicle-f35b.md).
 Request: [f35b-paid.json](f35b-paid.json). Made under [the paid rules](../../../docs/development/paid-image-generation-rules.md#running-the-fal-engine).
@@ -22,7 +22,7 @@ nose, and halves that mirror each other to within 0.3%. The near-copy check flag
 | Try | What it looks like |
 | --- | --- |
 | 1 | Plainer. Zigzag seams on the panels, and a soft dark smudge behind each air intake |
-| **2 (the agent's lean)** | Cleaner air intakes, a better canopy, nozzle petals that read as metal, and more small panels |
+| **2 (the owner's pick)** | Cleaner air intakes, a better canopy, nozzle petals that read as metal, and more small panels |
 
 ## Exported and staged
 
@@ -42,12 +42,12 @@ Both are exported by [export_f35b.py](../export_f35b.py) (`--try 1` or `--try 2`
 
 | Picture | How | Tries | At most | Waits for |
 | --- | --- | --- | --- | --- |
-| Weapon bay doors open, both sides | Paid: an edit of the picked body, cut out as a piece laid on her | 2 | US$0.60 | the pick |
-| The lift fan's door and the small doors open | The same | 2 | US$0.60 | the pick |
-| The nozzle turned down | The same | 2 | US$0.60 | the pick |
-| The canopy open; the probe out; the reflector mounts | The same | 2 each | US$1.80 | the pick; the probe also for slice `f35-s11` |
+| Weapon bay doors open, both sides | Paid: an edit of the picked body, cut out as a piece laid on her | 2 | US$0.60 | nothing: she is picked |
+| The lift fan's door and the small doors open | The same | 2 | US$0.60 | nothing: she is picked |
+| The nozzle turned down | The same | 2 | US$0.60 | nothing: she is picked |
+| The canopy open; the probe out; the reflector mounts | The same | 2 each | US$1.80 | nothing; the probe for slice `f35-s11` |
 | **Her body and doors together** | | | **US$4.20 of US$5.00** | |
-| Pylon, missile rail, gun pod, Mk 82, GBU-12, GBU-32, GBU-31 | Paid, 2K, each drawn alone on white, nose up | 2 each | US$2.10 | **the owner's answer to card `f35-weapon-pictures`** |
+| Pylon, missile rail, gun pod, Mk 82, GBU-12, GBU-32, GBU-31 | Paid, 2K, each drawn alone on white, nose up | 2 each | US$2.10 | Nothing: **up to US$2.50 for the seven**, a cap of their own beside the US$5 [O, card `f35-weapon-pictures`, 30 Dec 2026] |
 | Three bomb cases, two guidance kits | Free: the pictures D'thorga Patches already has, under new names | | | |
 | Icons | Local, in the night queue | | | what each stands for |
 

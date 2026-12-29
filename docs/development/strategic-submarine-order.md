@@ -1,6 +1,6 @@
 # Buying her whole: a missile boat ordered from another faction's yard (29 Dec 2026)
 
-**Status (30 Dec 2026):** **All four slices that have their go are built**: `sub-so-s1`, buying the boat a faction has, `sub-so-s2`, a new one built to order, `sub-so-s3`, their crew brings her to a mooring of yours, and `sub-so-s4`, who notices (D'thorga Submarines 0.42.0 to 0.46.0, D'thorga Framework 0.983.0, 0.984.0, 0.996.0 and 0.997.0, D'thorga Signals and Society 0.597.0 and 0.607.0; [what the first built](#what-sub-so-s1-built-and-where-it-differs), [the second](#what-sub-so-s2-built-and-where-it-differs), [the third](#what-sub-so-s3-built-and-where-it-differs), [the fourth](#what-sub-so-s4-built-and-where-it-differs)). `sub-so-s5` is a sketch. Three cards wait: `so-bring-sunk`, `so-sound-figure` and `so-taken-known`. **The three cards from the builds are answered** ([the answers](#the-three-cards-from-the-builds)): two are built, and the third, a wreck to raise (SO30), waits for `sub-ls-s4`. Designed on the owner's word of 29 Dec 2026 ("yes, write up
+**Status (30 Dec 2026):** **All four slices that have their go are built**: `sub-so-s1`, buying the boat a faction has, `sub-so-s2`, a new one built to order, `sub-so-s3`, their crew brings her to a mooring of yours, and `sub-so-s4`, who notices (D'thorga Submarines 0.42.0 to 0.46.0, D'thorga Framework 0.983.0, 0.984.0, 0.996.0 and 0.997.0, D'thorga Signals and Society 0.597.0 and 0.607.0; [what the first built](#what-sub-so-s1-built-and-where-it-differs), [the second](#what-sub-so-s2-built-and-where-it-differs), [the third](#what-sub-so-s3-built-and-where-it-differs), [the fourth](#what-sub-so-s4-built-and-where-it-differs)). `sub-so-s5` is a sketch. No card waits. **The six cards from the builds are answered** ([the answers](#the-six-cards-from-the-builds)): five are built, and the sixth, a wreck to raise (SO30), waits for `sub-ls-s4`. Designed on the owner's word of 29 Dec 2026 ("yes, write up
 the shipyard order design with question cards"). **The owner gave the go for its first four slices that evening** [O], by card: "Go for s1 to s2 but as a new session. Then s3 to s4
 can continue as new sessions thusly from there." So `sub-so-s1` and `sub-so-s2` are for one new session, and `sub-so-s3` and `sub-so-s4` for new
 sessions after it (that all four have their go is the agent's reading [A]). **The owner answered all eight cards the same day** ([the cards](#the-cards)): seven as the agent leaned, and **a new
@@ -215,7 +215,7 @@ only what differs from the rows above, or was left open by them. Each is the age
 | SO15 | The button is on the caravan only once it has **stopped** at the town | A caravan passing through is not there to collect her |
 | SO17 | Her seller learns of her by a way of its own, **built in its own yard**, when she is taken over, not when she is paid for | Until then she is no thing of the buyer's: nothing exists to know of |
 | SO22 | **Her tubes count from the day she is taken over**, not the day she is paid for, and the window says so. Sealing at the yard is a switch chosen before paying | The treaty counts launchers held [C]; an order is no launcher. A boat left at her seller's town never breaks a treaty |
-| SO23 | A faction's boat that already lies berthed on a town's map when it is sold **is handed over on that map at once** (0.44.0) | [O], card `so-sold-on-a-map`; until 0.44.0 it stayed on that map as the faction's. [How](#the-three-cards-from-the-builds) |
+| SO23 | A faction's boat that already lies berthed on a town's map when it is sold **is handed over on that map at once** (0.44.0) | [O], card `so-sold-on-a-map`; until 0.44.0 it stayed on that map as the faction's. [How](#the-six-cards-from-the-builds) |
 | Cost | One look **an hour** at each boat that waits, not every 250 ticks | Nothing about a waiting boat changes faster. Nothing is measured |
 | Dev | Two dev actions: one lists sellers and waiting boats, one buys the first boat kept, unpaid | For trying the handover without the silver or the goodwill |
 
@@ -291,7 +291,7 @@ unless marked, for the owner to revise.
 | The mooring is gone, taken or under attack | **She lies off for 10 days**, with one letter that says why, and comes in within the hour once it is put right. Then they take her back, as many days as she came, and the 2,000 silver is spent. Where the seller has no town left, they wait for as long as it takes | A crew does not wait for ever, and does not sail into a fight |
 | Enemies on the way | The crew turns back and holds her at the town (SO12); **the 2,000 silver counts toward another voyage**. Enemies while she is already on your map: they step off there and then, and she is yours | The voyage was not made. In your harbour she is out of their hands |
 | The town falls, or the seller is destroyed, while she is at sea | Nothing: she comes all the same | She is not there |
-| Sunk on the way in | **She is lost, and nothing comes back** | She is the buyer's from the day she was paid for (SO3). Asked: card `so-bring-sunk` |
+| Sunk on the way in | **She is lost, and nothing comes back** | She is the buyer's from the day she was paid for (SO3) [O, card `so-bring-sunk`] |
 | Dev | One dev action: the first boat that waits is brought to this colony, unpaid, within the hour | So days at sea can be tried in minutes |
 
 ### Why these come on set days too
@@ -309,7 +309,7 @@ SO21 left open. Each is the agent's [A] unless marked, for the owner to revise.
 
 | Row | What is built | Why |
 | --- | --- | --- |
-| SO19 | **Whoever built her knows her sound, while she sails for somebody else.** It is read from the yard's mark that every faction's boat has carried since D'thorga Framework 0.804.0, so it holds for a boat bought before this version, and for one taken by force | They built her and ran her trials all the same. Asked: card `so-taken-known` |
+| SO19 | **Whoever built her knows her sound, while she sails for somebody else.** It is read from the yard's mark that every faction's boat has carried since D'thorga Framework 0.804.0, so it holds for a boat bought before this version, and for one taken by force | They built her and ran her trials all the same [O, card `so-taken-known`] |
 | SO19 | Every listener of that faction's hears her so: the arrays of its boats, and [the watch its coast towns keep](strategic-submarine-world.md). Nobody else hears her any better, and she adds no more to the sea's noise | They know what to listen for; she makes no more noise |
 | SO19 | **Her long overhaul changes her sound for good. Rafted machinery changes it for as long as it is fitted**: take it out and they know her again | The overhaul has every machine out of her and seats it anew; the rafts are what changes her sound |
 | SO19 | Her window says it on her yard's line, with the 6 dB in the detailed display and in words in the plain one; so does her makers' line under "What we know they know". Once it is changed, her window says that too | A weakness the player cannot see would be a trap |
@@ -338,13 +338,14 @@ that nobody hears her**.
 | 1,000 m | Full | 3 | 13 |
 
 **A coast's array** is a little deafer: at full speed over 100 m, 10 km for anybody's and 40 km for her makers'. So a maker's coast hears her at full
-speed in its own water where others do not. The figures for 3 and 10 dB are on the card `so-sound-figure`.
+speed in its own water where others do not. The owner kept 6 dB [O, card `so-sound-figure`]: 3 dB
+would be about 63 km in the first row, and 10 dB about 316.
 
 ## The cards
 
 Asked on 29 Dec 2026 and **answered by the owner the same day** [O], on the Decisions page. Seven are the agent's lean; `so-how-long` is not.
 
-Three more came from the builds; their answers are [below](#the-three-cards-from-the-builds).
+Six more came from the builds; their answers are [below](#the-six-cards-from-the-builds).
 
 | Card | The owner chose [O] | What was offered beside it |
 | --- | --- | --- |
@@ -375,15 +376,19 @@ held if you fall out is the owner's answer (`so-war-keeps`), and is now as long 
 is theirs, and the card's own words say why the two differ. **When she is afloat was not said before**: the end of the third stage is the agent's choice [A], named so that the
 third payment has a day.
 
-### The three cards from the builds
+### The six cards from the builds
 
-Asked on 29 Dec 2026 and answered by the owner that evening [O]. Two are not the agent's lean.
+The first three were asked on 29 Dec 2026 and answered by the owner that evening [O]; two of them are not the agent's lean. The last three were asked and
+answered on 30 Dec 2026 [O], and each keeps what was built.
 
 | Card | The owner chose [O] | What was offered beside it |
 | --- | --- | --- |
 | `so-parts-taken`: are the later parts taken by themselves, or paid by hand? | **Taken by themselves, and a button to pay early** | Taken by themselves, as built [lean]. You pay each part by hand: forgetting one costs days of work, and after 15 days the boat |
 | `so-sold-on-a-map`: a boat bought while her town's map is open, and she lies berthed on it | **Handed over on that map at once**, with nobody aboard and no caravan needed | Leave it: too rare to build for. Refuse the sale while that map is open [lean] |
 | `so-paid-boat-town-falls`: a paid boat whose town falls, with nowhere to move her | **She becomes a wreck at that place, yours to raise**: waits for raising a wreck, and until then she is lost as now | Lost, with the silver, as built [lean]. Lost, and half the silver comes back |
+| `so-taken-known`: does a faction know the sound of a boat taken from it by force? | **Yes, as built** [lean] | No, only of one you bought: taking one would then be better than buying one in this respect |
+| `so-sound-figure`: how much better should her makers hear her? | **6 dB, as built** [lean]: up to four times as far | 3 dB, seldom noticed. 10 dB, up to ten times as far, a real reason for the overhaul |
+| `so-bring-sunk`: she is sunk in your harbour before her crew steps ashore; whose loss? | **Yours, as built** [lean] | Half the silver comes back. The seller builds another, paid already, ready in 60 days |
 
 **What the first two built** (D'thorga Submarines 0.44.0), each the agent's [A] for the owner to revise:
 

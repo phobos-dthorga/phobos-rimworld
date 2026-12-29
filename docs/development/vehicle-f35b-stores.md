@@ -1,6 +1,6 @@
 # The F-35B's weapons and stores (23 Dec 2026)
 
-**Status (28 Dec 2026):** designed 23 Dec 2026, rows JW1 to JW30. Built so far, for any aircraft: a reach that follows what it weighs (Framework 0.928.0, piece `f35-s3.1`), the arming kit with its load screen (0.929.0, `f35-s3.2`), pods with a gun that shoots (0.930.0, `f35-s3.3`), and what hangs outside is drawn (0.1003.0, `f35-s3.5`). None uses them until she ships; her weapons' Defs wait for pictures (`f35-s3.4`), which wait for the card `f35-weapon-pictures`. The load screen exists as [a private page](https://claude.ai/artifact/VWSVYCQXh7xuvAqrzU9LCy). A part of [the F-35B's record](vehicle-f35b.md); its slices are `f35-s3`,
+**Status (28 Dec 2026):** designed 23 Dec 2026, rows JW1 to JW30. Built so far, for any aircraft: a reach that follows what it weighs (Framework 0.928.0, piece `f35-s3.1`), the arming kit with its load screen (0.929.0, `f35-s3.2`), pods with a gun that shoots (0.930.0, `f35-s3.3`), and what hangs outside is drawn (0.1003.0, `f35-s3.5`). None uses them until she ships; her weapons' Defs wait for pictures (`f35-s3.4`), which the owner has said may cost up to US$2.50 (card `f35-weapon-pictures`, 30 Dec 2026). The load screen exists as [a private page](https://claude.ai/artifact/VWSVYCQXh7xuvAqrzU9LCy). A part of [the F-35B's record](vehicle-f35b.md); its slices are `f35-s3`,
 `f35-s13` (the load screen as a page first) and `f35-s14` (a nuclear bomb) in `config/designs/f35.json`. The stores themselves are a shared kit in D'thorga Framework, for any aircraft.
 
 Marks as in the hub: **[O]** owner, **[A]** agent's proposal, **[P]** maker's or government's page, **[S]** named source, **[C]** general
@@ -359,7 +359,7 @@ only on those events.
 
 **The owner**: runs after potemkinvillager's example; Combat Extended first; real names; and by card on 23 Dec 2026, real loads on her with every kind in
 the kit, a munitions tag, a nuclear bomb, a weapon against ships later, and the load screen as a page first. **Agent proposals**: every row [A], the first
-weapons and their batches, the screen. **The owner, 28 Dec 2026**: a reach stretched like the fleet's, and one person to hang a heavy store. One card is open: `f35-weapon-pictures`.
+weapons and their batches, the screen. **The owner, 28 Dec 2026**: a reach stretched like the fleet's, and one person to hang a heavy store. **30 Dec 2026**: up to US$2.50 for her weapons' seven pictures. No card is open.
 
 ### Open questions, as cards
 
@@ -367,5 +367,5 @@ Every option offered is listed; the agent's lean is in bold.
 
 | Card | Options | Answer [O] |
 | --- | --- | --- |
-| `f35-weapon-pictures` (30 Dec 2026) | **Up to US$2.50 for the seven** · Try them free on this PC first · The Mk 82 bomb alone now, up to US$0.30 · Not yet | Waits |
+| `f35-weapon-pictures` (30 Dec 2026) | **Up to US$2.50 for the seven** · Try them free on this PC first · The Mk 82 bomb alone now, up to US$0.30 · Not yet | Up to US$2.50 for the seven (30 Dec 2026) |
 | `f35-reach-scale` | **Her real reach: about 28 tiles out and back** · Stretched like the rest of our aircraft: about 370 tiles · Real for her, and our other aircraft brought down to theirs too | Stretched like the rest of our aircraft (28 Dec 2026) |

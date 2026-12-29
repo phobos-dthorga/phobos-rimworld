@@ -1,6 +1,6 @@
 # The fine chemicals works: making what does not exist (24 Dec 2026)
 
-**Status (30 Dec 2026):** **slice `fc-s1` is built** (phobos-modkit 1.360.0, D'thorga Framework 0.1001.0, D'thorga Chemistry 0.29.0: [what was built, and what the building found](#fc-s1-as-built-30-dec-2026)); the rest is design. **The road to the first kettle, `fc-s2`, is not open**: it waits on `fc-s18`, `fc-s19` and `fc-s20`, three sketches with no plan and no go (card `fc-road-to-kettle`). Its slices are listed in `config/designs/fc.json` (fc-s1 to fc-s20), and three it asks of the shared machine model in `config/designs/ms.json` (ms-s11 to ms-s13), of which **ms-s11 is built** (stepped work, Framework 0.903.0); ms-s12 and ms-s13 are design. **The owner answered all sixteen cards on 24 Dec 2026** ([their answers](#the-owners-answers-24-dec-2026)): neutroamine is an amine made with neutrons, the agent proposes three molecules for the owner to pick from, and a seventeenth, `fc-prisoner-exception`, the same day: an order may start a deadly dependency on anyone, a prisoner costs less blame and needs no order. **Three molecules and the neutron step were proposed the same day** ([the neutron step](#the-neutron-step-three-molecules-to-pick-from-24-dec-2026)), **and the owner picked the lithium amine**, a boron cage, with boron dug as ore and refined in seven batches, the dangerous ones kept, and a batch giving about three times the best other maker's. **The first slice, fc-s1, is now planned** ([the plan](#the-plan-for-fc-s1-30-dec-2026)), **its four cards are answered** (30 Dec 2026), and **it waits only on pgradd being installed and the owner's go**: the cage's figures were looked for on 30 Dec 2026 and **none that is measured was found to read**, so all three of its molecules are authored and marked so, anchored on a published computed value.
+**Status (30 Dec 2026):** **slice `fc-s1` is built** (phobos-modkit 1.360.0, D'thorga Framework 0.1001.0, D'thorga Chemistry 0.29.0: [what was built, and what the building found](#fc-s1-as-built-30-dec-2026)); the rest is design. **The road to the first kettle, `fc-s2`, is not open**: it waits on `fc-s18`, which **has its plan and the owner's go** (30 Dec 2026), and on `fc-s19` and `fc-s20`, two sketches whose plans are to be written for the owner to read before either is built [O, card `fc-road-to-kettle`]. Its slices are listed in `config/designs/fc.json` (fc-s1 to fc-s20), and three it asks of the shared machine model in `config/designs/ms.json` (ms-s11 to ms-s13), of which **ms-s11 is built** (stepped work, Framework 0.903.0); ms-s12 and ms-s13 are design. **The owner answered all sixteen cards on 24 Dec 2026** ([their answers](#the-owners-answers-24-dec-2026)): neutroamine is an amine made with neutrons, the agent proposes three molecules for the owner to pick from, and a seventeenth, `fc-prisoner-exception`, the same day: an order may start a deadly dependency on anyone, a prisoner costs less blame and needs no order. **Three molecules and the neutron step were proposed the same day** ([the neutron step](#the-neutron-step-three-molecules-to-pick-from-24-dec-2026)), **and the owner picked the lithium amine**, a boron cage, with boron dug as ore and refined in seven batches, the dangerous ones kept, and a batch giving about three times the best other maker's. **The first slice, fc-s1, is now planned** ([the plan](#the-plan-for-fc-s1-30-dec-2026)), **its four cards are answered** (30 Dec 2026), and **it waits only on pgradd being installed and the owner's go**: the cage's figures were looked for on 30 Dec 2026 and **none that is measured was found to read**, so all three of its molecules are authored and marked so, anchored on a published computed value.
 
 **The owner's words**, 24 Dec 2026: "it's for process chemistry buildings and machines for things that don't exist in the real world yet do
 inside the game of Rimworld, with neutroamine being one particular thing I wish to target. So let's open the floodgates!" The same day, by card
@@ -157,7 +157,7 @@ while that happens.** [A]
 
 | # | Row | What it is | Lets · Stops · Changes · Who notices | Kind and cost | Risk |
 | --- | --- | --- | --- | --- | --- |
-| FC53 | **An isotope in a formula, and the neutron as a substance** | A formula may name a nuclide (boron-10, carbon-14, heavy hydrogen), and the neutron is a substance with no formula of atoms | **Lets** a reaction say which atom is changed. **Stops** nothing. **Noticed by** the guide, the modder pages | The formula reader and the table of weights (`Substance.cs`) [code] | None |
+| FC53 | **An isotope in a formula, and the neutron in the step** | A formula may name a nuclide (boron-10, carbon-14, heavy hydrogen). The neutron is named only in a nuclear step's own change, given by a source, and is never a substance in a vessel [O, card `fc-neutron-held`, 30 Dec 2026] | **Lets** a reaction say which atom is changed. **Stops** nothing. **Noticed by** the guide, the modder pages | The formula reader and the table of weights (`Substance.cs`) [code] | None |
 | FC54 | **A nuclear step balances protons and neutrons** | Today the gate refuses a reaction whose atoms do not balance. A step marked nuclear may change an element, and must balance two deeper counts: protons, and protons with neutrons together | **Lets** an element change mid-reaction, honestly. **Stops** a step that makes matter from nothing | One more check at start-up | None |
 | FC55 | **Its heat comes from published nuclear masses** | As a chemical step's heat comes from heats of formation, a nuclear step's comes from the mass lost, read from a published table of atomic masses [C: such tables exist; which one is to be read] | **Lets** the vessel's heat be worked out, never typed. **Changes** what cooling a works needs | A small table of the nuclides we use | The heat itself: FC59 |
 
@@ -396,7 +396,7 @@ summary only, [L] the libraries as run on the owner's PC.
 | The plan says | What was found on 30 Dec 2026 | What changes |
 | --- | --- | --- |
 | The computed cage study is "an unreviewed draft" at Toronto | **It is a published paper**: Sarrami, Yu and Karton (University of Western Australia), *Canadian Journal of Chemistry* 94 (12), 1082 to 1089 (2016), DOI 10.1139/cjc-2016-0272 [R, at Crossref]. Toronto's library only hosts the manuscript. Its W1-F12 values at 298 K: ortho about -134, meta about -201, para about -212 kJ a mole [S]. **The "-91 at 0 K" was seen nowhere** | The Def's source names the paper, and says its value is a search summary |
-| "No measured heat of formation for ortho-carborane was found at all", and "a measured figure largely does not exist to be read" | **Measured values probably exist, unread.** DECHEMA's DETHERM database lists tables of the heats of combustion and formation of o-carborane, behind a login [S]; the leads are Gal'chenko, Martynovskaya and Stanko, *Doklady Akademii Nauk SSSR*, about 1969 to 1970 [S] | **"No measured value exists" is withdrawn**: say "none was read". Card `fc-cage-measured` asks whether anyone goes after them. If one is read, only the three Defs' figures change |
+| "No measured heat of formation for ortho-carborane was found at all", and "a measured figure largely does not exist to be read" | **Measured values probably exist, unread.** DECHEMA's DETHERM database lists tables of the heats of combustion and formation of o-carborane, behind a login [S]; the leads are Gal'chenko, Martynovskaya and Stanko, *Doklady Akademii Nauk SSSR*, about 1969 to 1970 [S] | **"No measured value exists" is withdrawn**: say "none was read". **The owner leaves the authored figures** [O, card `fc-cage-measured`, 30 Dec 2026]; the leads stay here. If one is ever read, only the three Defs' figures change |
 | The 1960 decaborane paper "is not read" | **Read in full** [R]: Johnson, Kilday and Prosen, *Journal of Research of the NBS* 64A, 521 (1960). Solid decaborane's heat of formation by decomposition is **-66.1 kJ a mole**, and burning it in a bomb did fail (detonations, unburnt products). NIST's own page still carries **-28.87** for the solid (Chase, 1998, reviewed 1964) [R] | The two disagree by 37 kJ a mole, as the plan said. `fc-s20` chooses between them and says which |
 | Whether Benson's library is "any more honest than Joback ... is to be tested" | **It is** [L]: pgradd 2.9.14 **refuses** a boron cage and any group it does not know, with an error. **But it adds no correction for a ring's strain or for symmetry**: DABCO comes out at +38.5 against a measured +76.1 kJ a mole, quinuclidine at -50.6 against -4.3, and cage entropies far too low | Both methods are held to the coverage rule; the estimator prints the warning beside every Benson figure. **For a ringed molecule neither method is to be trusted alone**, which is every medicine of `fc-s6` |
 | "The control behaved": 1-aminoadamantane gave -8.8, "the figure this record already carried" | **That -8.8 is Joback's own estimate** [L]: `chemicals` falls back to a method named `JOBACK` when no table holds the compound, so the "published" value and the estimate were one number met twice | The coverage finding stands (eleven groups for eleven atoms). **The agreement proved nothing.** The estimator never shows that method as published |
@@ -405,7 +405,7 @@ summary only, [L] the libraries as run on the owner's PC.
 ### Choices made at the build, for the owner to revise [A]
 
 - **The names**: `PhobosMatter_Carborane`, `PhobosMatter_CarboraneAmine`, `PhobosMatter_LithiumAmine`, labelled "carborane", "carborane amine" and "lithium amine".
-  A save holds a substance by its name once a plant uses it; none does yet, so they can still change (card `fc-substance-names`).
+  A save holds a substance by its name once a plant uses it; none does yet. **The owner keeps all three** [O, card `fc-substance-names`, 30 Dec 2026].
 - **A figure we placed or rounded is `Authored`, even when it rests on a measured one**: liquid ammonia's heat of formation is placed from the gas's and a measured
   heat of boiling, and is ours. `Measured` is kept for a figure written as its publication prints it. So 68 of the 97 figures say authored, each with what it rests on.
 - **Five densities had no source written when they shipped** (water, limestone, quicklime among them): they say authored, and say that no source was written.
@@ -422,6 +422,16 @@ summary only, [L] the libraries as run on the owner's PC.
 art), **`fc-s19`** (neutrons of our own: heavy water, the fusor, a sealed source, the dose) and **`fc-s20`** (boron from the ground, and its refining to the cage),
 and on **paid pictures** for the kettle and the amination bed. None has a plan or a go, and `fc-s19` and `fc-s20` each add buildings, goods and settings. So
 this session stopped at fc-s1 and asked (card `fc-road-to-kettle`).
+
+**The five cards it left are answered** [O, 30 Dec 2026], each by the agent's lean. The chosen option is first:
+
+| Card | Options offered |
+| --- | --- |
+| `fc-road-to-kettle`: which way to the first kettle? | **Go for fc-s18 now, plan the other two** · Plan all three first, build none yet · Build the kettle on bought goods first · Hold the works for now |
+| `fc-cage-measured`: does anyone go after the measured heats of formation? | **Leave the authored figures** · The owner looks them up · A session tries again |
+| `fc-substance-names`: keep the three names? | **Keep all three** · Call the last one neutroamine |
+| `fc-nuclear-formulas`: who says which atom changes? | **The step names the change** · The formulas name the isotope |
+| `fc-neutron-held`: is a neutron held in the vessel? | **A source drives the step** · Neutrons are held in the vessel |
 
 ## The plan for fc-s1 (30 Dec 2026)
 
@@ -622,10 +632,10 @@ groups and so none serves neutroamine itself. The owner chose to install **pgrad
 
 ## The plan for fc-s18 (30 Dec 2026)
 
-**Design only. fc-s18 is a sketch with no go, and nothing here is built.** It is the first of the three slices between fc-s1 and the first kettle, and the only
+**It has the owner's go** (30 Dec 2026, card `fc-road-to-kettle`: "Go for fc-s18 now, plan the other two"). **Nothing here is built yet.** It is the first of the three slices between fc-s1 and the first kettle, and the only
 one with no building, no goods, no picture and no setting: **the engine learns that a step may change one element into another, honestly.** Rows FC53, FC54, FC55
-and FC59. Written by the session that built fc-s1, from the code as it stood that night and a check of every design list, record and saved handoff. **Two
-cards go with it** (`fc-nuclear-formulas`, `fc-neutron-held`), and `fc-road-to-kettle` asks for its go.
+and FC59. Written by the session that built fc-s1, from the code as it stood that night and a check of every design list, record and saved handoff. **Its two
+cards are answered** [O, 30 Dec 2026]: the step names the change (`fc-nuclear-formulas`), and a source drives the step (`fc-neutron-held`).
 
 Marks: [O] the owner; [A] the agent's choice, for the owner to revise; [code] read in the code on 30 Dec 2026; [R] read at its source that day; **[M] from
 memory, to be read at its source before the build**.
@@ -660,7 +670,7 @@ nuclides we use and no more (the neutron, hydrogen 1 to 3, helium 3 and 4, lithi
 **In a chemical step a named nuclide balances as its own kind**: chemistry cannot make heavy water from water. Drawing one out of the natural mix (heavy water
 from the sea, FC57) is neither chemistry nor a nuclear step, and is `fc-s19`'s to design; the table carries each nuclide's natural share so that it can [M].
 
-**2. A step marked nuclear says which atom changes (FC54)** [A, card `fc-nuclear-formulas`]. The reaction keeps whole substances on both sides, and adds the
+**2. A step marked nuclear says which atom changes (FC54)** [O, card `fc-nuclear-formulas`]. The reaction keeps whole substances on both sides, and adds the
 change itself:
 
 ```xml
@@ -679,9 +689,9 @@ Three checks at start-up, each a config error in words: the change balances **pr
 it is in the table; and **the substances balance as elements once the change is laid on** (one boron fewer, one lithium and one helium more). So fc-s1's three
 formulas stay as they shipped, with natural boron. That is honest: about a fifth of natural boron is boron-10 [M], so about nine cages in ten hold at least one.
 
-**3. The neutron is in the change, and never in a vessel** [A, card `fc-neutron-held`]. A device of a third kind, a **neutron source**, drives one named
+**3. The neutron is in the change, and never in a vessel** [O, card `fc-neutron-held`]. A device of a third kind, a **neutron source**, drives one named
 nuclear step in one vessel, as a cell drives the splitting of water: so many moles of neutrons an hour while it has power, each turning one atom. That is what
-keeps the step to its vessel, and what limits how much is turned. FC53's own wording, "the neutron is a substance", is the other option on the card.
+keeps the step to its vessel, and what limits how much is turned. FC53's own wording, "the neutron is a substance", was the other option on the card, and is reworded.
 
 **4. Its heat comes from the masses (FC55).** The mass that goes missing in the change, times the speed of light squared: for the boron step **2.790 MeV** an
 atom [R, AME2026], which is about 269 million kJ for a mole of atoms turned. It is never typed. **A share of it leaves the vessel** as gamma rays, a figure of the
@@ -700,8 +710,8 @@ ruling of 15 Dec 2026, "no reactor of ours, anywhere"**. A sealed source takes n
 radioisotope generator has.
 
 **8. What ships with it** [A]: one real substance, **helium** (`PhobosMatter_Helium`, a gas, its figures measured), and the boron step as a reaction Def, so
-that the shipped-data tests hold a real one. No plant names either until `fc-s2`. **The three molecules' names should be settled first** (card
-`fc-substance-names`), since a reaction would then name them.
+that the shipped-data tests hold a real one. No plant names either until `fc-s2`. **The three molecules keep their names** [O, card
+`fc-substance-names`], so a reaction may name them.
 
 ### What it changes in the other designs
 
@@ -715,7 +725,7 @@ and `outstanding-work.md`.
 | `fc-s2`, `fc-s3`, `fc-s20` | All work in the same engine files or Chemistry's Defs. `fc-s2` is already after fc-s18; `fc-s3` after `fc-s2`; `fc-s20` adds Defs only. No edit |
 | `docs/development/building-systems.md`, line 20 | "No atom and no joule is ever lost ... A test holds every plant to it" is reworded **in fc-s18's own commit**: no atom changes but in a step that says which, and no joule appears but what a step's masses give |
 | `docs/modding/chemistry.md` | Its gotcha on atoms that do not balance, and its line on the test run, gain the exception; the formula syntax is written down for the first time. **In fc-s18's own commit** |
-| This record, FC53 | "The neutron is a substance with no formula of atoms" is reworded if the owner takes the lean on `fc-neutron-held` |
+| This record, FC53 | "The neutron is a substance with no formula of atoms" **is reworded** (30 Dec 2026), by the owner's answer to `fc-neutron-held` |
 | This record, FC54 | Its aside on a one-vessel rule "already asked of the engine" was wrong, and is **corrected with this plan** |
 | Radioisotope generators (`RadioisotopeRule`, [rtg-carried.md](rtg-carried.md), MS14) | **Nothing changes.** Their heat is authored for each generator and their decay is their own. Heat worked out from masses is for a step in a plant; the two stay apart, and neither reads the other [A] |
 | The dose model ([health layer](systems/health-layer.md), [medical radiation](systems/medical-radiation.md)) | **Nothing in fc-s18.** It is one door with one figure, a whole-body dose in grays, and no figure for neutrons apart. `fc-s19` gives the escaping share through it |
@@ -1006,9 +1016,9 @@ lots; goods of the game's own kind stay, plain.
 | fc-s15 | The mock-up page | FC48 | A go; best before fc-s2 |
 | fc-s16 | A check of atoms; a vessel aboard; keys as world goods | FC46, FC47, FC49 | Later |
 | fc-s17 | The mech serums: a closed step each for healer and resurrector serum | FC51 | Not designed; fc-s10 |
-| fc-s18 | Nuclear steps in the engine: isotopes, the neutron, the balance of protons and neutrons, heat from nuclear masses, the share turned | FC53 to FC55, FC59 | fc-s1 |
-| fc-s19 | Neutrons of our own: heavy water three ways (the hydrogen cell's upgrade, a plant of its own, bought), the fusor, a sealed source, the research reactor tie, and the dose near them | FC57, FC58 | A go |
-| fc-s20 | Boron from the ground: borate ore in the hills and deep down, and its refining to the cage | FC60 to FC62 | The chain read at sources |
+| fc-s18 | Nuclear steps in the engine: isotopes, the neutron, the balance of protons and neutrons, heat from nuclear masses, the share turned | FC53 to FC55, FC59 | Nothing: planned, with its go (30 Dec 2026) |
+| fc-s19 | Neutrons of our own: heavy water three ways (the hydrogen cell's upgrade, a plant of its own, bought), the fusor, a sealed source, the research reactor tie, and the dose near them | FC57, FC58 | Its plan (asked for by the owner, 30 Dec 2026), then a go |
+| fc-s20 | Boron from the ground: borate ore in the hills and deep down, and its refining to the cage | FC60 to FC62 | Its plan (asked for by the owner, 30 Dec 2026), with the chain read at sources, then a go |
 
 **What a next game would need:** its own vessels, rooms and pictures, and its own list of products. The estimator, the steps, the lots and
 the living quantities come as they are.
@@ -1070,11 +1080,10 @@ of shield, were proposals of that hour and are not part of this design.
 
 ### What waits now
 
-**No card waits** (30 Dec 2026). Four were asked that day, for `fc-s1`, and **the owner answered all four the same day**
+**No card waits** (30 Dec 2026). **fc-s18 has its go**, and `fc-s19` and `fc-s20` wait for their plans. Four cards were asked that day, for `fc-s1`, and **the owner answered all four the same day**
 ([their answers](#the-cards-and-the-owners-answers-30-dec-2026)): the cage's figures are authored and anchored on the computed
 value, a figure says where it came from one figure at a time, **pgradd is installed and Benson used from the start** (against the
-agent's lean), and the three molecules ship in fc-s1. **fc-s1 now waits on two things only: pgradd being installed, and the owner's
-go.**
+agent's lean), and the three molecules ship in fc-s1, which is built.
 
 ## Limits and unknowns
 

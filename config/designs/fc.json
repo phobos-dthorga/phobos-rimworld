@@ -261,8 +261,12 @@
   },
   {
    "id": "fc-s18",
-   "name": "Nuclear steps in the engine: an isotope in a formula, the neutron as a substance, the balance of protons and neutrons, heat from published nuclear masses, and the share of a batch that is turned",
-   "state": "sketch",
+   "name": "Nuclear steps in the engine: an isotope in a formula, a step that says which atom a neutron source changes, the balance of protons and neutrons, heat from published nuclear masses, and the share of a batch that is turned",
+   "state": "firm",
+   "go": {
+    "date": "2026-12-30",
+    "words": "Go for fc-s18 now, plan the other two (card fc-road-to-kettle)"
+   },
    "touches": [
     "src/PhobosFramework.Plants/Rules/",
     "mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/Substances.xml",

@@ -89,7 +89,7 @@ Labels: [O] the owner's word, [A] an agent's choice for the owner to revise, [C]
 | SA12 | **It comes back** [O, card `sa-trip-back`] | A colonist resets it, a quarter of an hour at the machine, the first job in its work type; or by itself after a day, as a tripped radio does | **Changes** a hit into a job under fire. **Noticed by** the colonist sent there | - |
 | SA13 | **A full tank feels a ramming** [O: "start a tank leaking"] | A ramming takes 2% of a store's full hit points for each g over 5 where it stands, times how full it is [A]: an empty tank rides it out, and a full one is pushed by what is in it. **Then the rule that exists does the rest**: below half, it leaks. **No second kind of leak.** One ramming never opens a sound tank unless it stood within some ten cells of a very hard one | **Changes** whether a captain fights with full tanks. **Noticed by** the leak, the fire if there is air to feed one, the alert that exists | With SA11's setting; the leak itself needs none (the owner's rule) |
 | SA14 | **What does not trip** | A radioisotope generator (nothing in it can stop); batteries and transformers, which have rules of their own; radios and radars, which a pulse trips and a knock does not; a vehicle's engine; every other mod's machine | - | None |
-| SA15 | **Only aboard a ship** [A] | On the ground a raid's shells hit works too. The owner's card spoke of machines aboard, so a home on the ground is untouched. Widening it later is one test in one place | - | None |
+| SA15 | **Only aboard a ship** [O, card `sa-trips-on-ground`] | On the ground a raid's shells hit works too. The owner's card spoke of machines aboard, so a home on the ground is untouched. Widening it later is one test in one place | - | None |
 
 ### Part D: around it
 
@@ -253,9 +253,12 @@ Numbers are taken from the claims board when a piece is built.
 9. A ramming beside a full tank and an empty one: the full one is hurt, the empty one is not.
 10. A save made mid-slide, with a vehicle chained and a machine tripped, loads with all as it was.
 
-**Waiting on the Decisions page since 30 Dec 2026**, all three asked once it was built: `hb-fight-look` (is the sliding right, once a fight has been watched),
-`sa-secure-all` (one button that has everything loose chained down; the lean is yes) and `sa-trips-on-ground` (whether a hard hit trips a machine on the ground
-too; the lean is no, SA15).
+**Asked on 30 Dec 2026, once it was built.** One still waits on the Decisions page: `hb-fight-look`, is the sliding right, once a fight has been watched. Two are answered [O]:
+
+| Card | The owner's answer | What was offered beside it |
+| --- | --- | --- |
+| `sa-secure-all`: one button that has every loose vehicle aboard chained down? | **Yes, one button** [lean], on the ship's own controls and from the alert | No, vehicle by vehicle, as first built |
+| `sa-trips-on-ground`: should a hard hit trip a works or a generator hall on the ground too? | **Only aboard a ship**, as built [lean] (SA15) | On the ground too, with its own setting, off at first. On the ground too, from the start |
 
 ## Thought through ahead
 
