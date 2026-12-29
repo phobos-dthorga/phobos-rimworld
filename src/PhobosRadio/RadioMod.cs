@@ -1170,8 +1170,10 @@ public class RadioMod : SettingsBookMod
         list.Check("PhobosRadio_SettingPersonaCoresGoRogue".Translate(), ref s.personaCoresGoRogue, Defaults.personaCoresGoRogue,
             "PhobosRadio_SettingPersonaCoresGoRogueDesc".Translate());
         // Radio 0.261.0 (OH6): a home in orbit circles, on by default (the owner's word).
+        // Radio 0.598.0 (HB3): greyed out with the reason while Hard Burn holds it.
         list.Check("PhobosRadio_SettingOrbitalHomesCircle".Translate(), ref s.orbitalHomesCircle, Defaults.orbitalHomesCircle,
-            "PhobosRadio_SettingOrbitalHomesCircleDesc".Translate());
+            "PhobosRadio_SettingOrbitalHomesCircleDesc".Translate(), enabled: !HeldSettings.OrbitalHomesCircle.Held);
+        if (HeldSettings.OrbitalHomesCircle.Reason is { } circlingHeld) list.Note(circlingHeld);
         // Radio 0.142.0: how a data link's speed is worked out; all three offered (the owner's answer of 3 Dec 2026).
         list.Section("PhobosRadio_SectionData".Translate());
         list.Radio("PhobosRadio_SettingDataSpeed".Translate(), ref s.dataSpeed, Defaults.dataSpeed,

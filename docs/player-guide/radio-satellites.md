@@ -306,6 +306,8 @@ satellite may carry all three, and its picture shows the radar first, then the i
 **Needs Odyssey.** A home on an orbital platform and the ground beneath it talk **straight up through open space**. It must stand at least 5° above the horizon.
 
 - **VHF and UHF work**, and HF only on **20 m and up**.
+- **It circles the planet** as a satellite does (a setting, on), so it talks with the ground only while it passes over. Select it on the world map to see its next pass.
+- **With Hard Burn it stays still**, over the place it parked, whatever that setting says: Hard Burn's stations and fights lie at fixed places beside it.
 - It calls factions on the ground beneath it, and convoys there reach it. Far HF stations are heard only on the ground.
 
 <!-- guide covers: PhobosRadio_Satellite*, PhobosRadio_LaunchSilo, PhobosRadio_RocketTelemetryRadio -->

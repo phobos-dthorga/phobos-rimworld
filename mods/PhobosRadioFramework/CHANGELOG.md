@@ -5,6 +5,22 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.598.0] - 2026-12-29 - Draft
+
+A home in orbit stays still beside Hard Burn (docs/development/hard-burn-review-2026-12-29.md, HB3): slice hb-s1, on the owner's answer of 29 Dec 2026 to the card hb-orbit-circling, "Stay still with Hard Burn",
+with their note that a guard for this kind of thing may be needed. That the reason stands under the greyed setting, that the setup wizard does not ask it beside Hard Burn, and every word are the agent's, for
+the owner to revise. No setting is added or removed, and none has a new default: Homes in orbit circle the planet is held off while Hard Burn is active.
+
+### Changed
+
+- **With Hard Burn, a home in orbit stays over the place it parked**, so it is always in touch with the ground beneath it. Hard Burn keeps its stations, ships and fights at fixed places in orbit, and a home
+  that circled the planet for the radio could be over the far side while it lay docked above your colony.
+- **The setting Homes in orbit circle the planet is greyed out while Hard Burn is active**, and says why. Your own choice is kept, and counts again without Hard Burn. The setup wizard does not ask about it then.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.597.0] - 2026-12-29 - Draft
 
 Goods handed to a town toward a price count as brought there (docs/development/strategic-submarine-order.md, SO6): slice sub-so-s2, on the owner's go of 29 Dec 2026, in one commit with D'thorga Framework

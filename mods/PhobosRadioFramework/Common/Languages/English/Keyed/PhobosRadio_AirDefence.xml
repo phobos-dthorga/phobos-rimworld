@@ -59,6 +59,7 @@
   <PhobosRadio_SettingOrbitShownOnlyWhileCovered>Orbital objects show only while a radar covers them</PhobosRadio_SettingOrbitShownOnlyWhileCovered>
   <PhobosRadio_SettingOrbitalHomesCircle>Homes in orbit circle the planet</PhobosRadio_SettingOrbitalHomesCircle>
   <PhobosRadio_SettingOrbitalHomesCircleDesc>A home of yours in orbit goes round the planet as a satellite does, once a lap at the satellites' lap setting, so it talks with the ground only while it passes over: mail, calls and convoys wait for a pass. Its inspect pane says what it is over now and when it next passes over your home. Off, it stays over the place it parked, always in touch with the ground beneath it. The world map still draws it where it parked.</PhobosRadio_SettingOrbitalHomesCircleDesc>
+  <PhobosRadio_HeldOrbitalHomesCircle>Held off by {MOD}: its stations, ships and fights keep fixed places in orbit, so a home of yours in orbit stays over the place it parked. Your choice here is kept, and counts again without {MOD}.</PhobosRadio_HeldOrbitalHomesCircle>
   <PhobosRadioOrbit_Circling>Circling the planet, now {WHERE}.</PhobosRadioOrbit_Circling>
   <PhobosRadioOrbit_PassNow>Passing over {HOME} now, for {TIME} more.</PhobosRadioOrbit_PassNow>
   <PhobosRadioOrbit_PassNext>Next pass over {HOME} in {TIME}, lasting {LENGTH}.</PhobosRadioOrbit_PassNext>

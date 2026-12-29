@@ -89,6 +89,8 @@
     <description>A home of yours in orbit goes round the planet as a satellite does, so it talks with the ground only while it passes over: mail, calls and convoys wait for a pass.</description>
     <topic>PhobosSetupTopic_Radio</topic>
     <order>50</order>
+    <!-- Radio 0.598.0 (HB3): Hard Burn holds this setting (HeldSettings), so there is nothing to ask beside it. -->
+    <unlessMods><li>cjessop.hardburnoverhaul</li></unlessMods>
     <setting>radio.orbitalHomesCircle</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 

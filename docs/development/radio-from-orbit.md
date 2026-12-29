@@ -11,7 +11,7 @@ owner to revise. Each slice is built on the owner's word (slice 1: "Go ahead wit
 **Beside Hard Burn (added 29 Dec 2026).** OH6's circling disagrees with Hard Burn's fixed places in orbit: the radio can put the ship over the far
 side while she lies docked above the colony. [The Hard Burn review](hard-burn-review-2026-12-29.md) (HB3) has the reading. **The owner chose "Stay
 still with Hard Burn"** (card `hb-orbit-circling`, 29 Dec 2026): while Hard Burn is active a home in orbit stays over its tile whatever the setting
-says, and the setting is greyed and says why (slice `hb-s1`; until it is built the setting is best switched off with Hard Burn). **OH7 and OH8 may
+says, and the setting is greyed and says why (slice `hb-s1`, **built** in Signals and Society 0.598.0: `HeldSettings`, which `OrbitalHomes.On` asks). **OH7 and OH8 may
 be planned now**: with Hard Burn active a deployer on the ship gives a satellite the station's height and no plane of its own to copy.
 
 **Where it came from.** The owner, 6 Dec 2026, with a home in orbit (the gravship Audeamus): "Currently, mail, and likely other

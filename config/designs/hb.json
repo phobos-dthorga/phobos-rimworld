@@ -13,6 +13,7 @@
       "name": "A home in orbit stays over its tile while Hard Burn is active, whatever the setting says; the setting greyed with its reason; one place that says which settings another mod holds",
       "state": "firm",
       "touches": [
+        "src/PhobosRadio/HeldSettings.cs",
         "src/PhobosRadio/Space/OrbitalHomes.cs",
         "src/PhobosRadio/RadioMod.cs",
         "mods/PhobosRadioFramework/Common/Languages/",
@@ -25,6 +26,12 @@
       },
       "rows": [
         "HB3"
+      ],
+      "built": [
+        {
+          "mod": "D'thorga Signals and Society",
+          "version": "0.598.0"
+        }
       ]
     },
     {

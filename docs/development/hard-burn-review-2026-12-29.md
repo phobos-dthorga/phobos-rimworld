@@ -2,9 +2,9 @@
 
 **Status (29 Dec 2026):** HB1, the one clash found, is fixed (D'thorga Signals and Society 0.594.1; test row 3459). **The owner answered
 all five cards the same day** ([the cards, answered](#the-cards-answered)), and the work that follows is the list `hb` in
-`config/designs/hb.json` ([its slices](#the-slices)): `hb-s1`, `hb-s2` and `hb-s3` have their go and are not built yet; `hb-s4` follows `hb-s3`;
+`config/designs/hb.json` ([its slices](#the-slices)): **`hb-s1` is built** (Signals and Society 0.598.0; test row 3481); `hb-s2` and `hb-s3` have their go and are not built yet; `hb-s4` follows `hb-s3`;
 `hb-s5` and `hb-s6` are sketches that need a plan. **The owner answered the sixth card, `hb-chains`, that evening**: chains for vehicles
-aboard, and our machines feel a hit too (HB16). No card waits. Nothing else is built.
+aboard, and our machines feel a hit too (HB16). No card waits.
 
 The owner asked (29 Dec 2026): "I really want to make use of the new mod, "Hard Burn", so for that one as well, see if there is
 anything of our current mods and for our future designs that we are even working through right now need to be done differently or
@@ -32,7 +32,8 @@ ships in orbit. It was first out on 26 Dec 2026. **The owner is subscribed and h
 - **A raid aimed at the ship in space becomes a ship contact or a fight** [C]. Raids on a ground colony are left alone. Our raid
   warnings could keep such a raid from ever reaching Hard Burn: fixed (HB1).
 - **Vehicles parked aboard are thrown about in a fight like crew who are not strapped in** (HB2) [C for the code, I for what follows].
-- **Our "Homes in orbit circle the planet" setting disagrees with its fixed places in orbit** (HB3).
+- **Our "Homes in orbit circle the planet" setting disagrees with its fixed places in orbit** (HB3): while Hard Burn is active our code holds
+  it off, from Signals and Society 0.598.0.
 - **Cost was not measured.** Some of its work runs every tick on every map, a ground colony's too (below). Once it is on, a recording
   with `python scripts/perf.py` says what it costs in the owner's colony; that attaches to the game, so it waits for the owner's word.
 
@@ -72,7 +73,7 @@ is named nowhere in it.** Save Our Ship 2 is marked incompatible.
 | --- | --- | --- | --- |
 | HB1 | **Our raid warnings and its ship fights** | Both patch `Storyteller.TryFire` with a prefix that may skip it. Ours holds a raid for its warning and has the game fire it again later from its queue. Hard Burn turns a raid into a ship contact only while the raid is fresh and nobody has skipped it yet, never when it comes from the queue [C, both sides]. With no order between the two, load order decided: where ours came first, a raid that a radio or radar aboard warned of **landed on the ship as an ordinary raid, and never became a ship fight** [I: read, not seen] | **Fixed, Signals and Society 0.594.1**: our prefix is ordered after Hard Burn's (`[HarmonyAfter("cjessop.hardburn")]`). Hard Burn takes its raid first; a raid it leaves is warned of as before. It does nothing while Hard Burn is absent. Test row 3459 |
 | HB2 | **Vehicles aboard in a fight** | When the ship jerks or is struck, Hard Burn moves every spawned pawn that is not strapped in, cell by cell, until a cell that is not walkable stops it, then stuns and bruises it [C: `GForceEffects.Throw`, `Impact`, `Move`]. A vehicle is a pawn, cannot strap in, and covers many cells; only the cell under its centre is asked about. So a parked truck would be slid across the deck, perhaps into a wall or over other things [I]. Its shots meet a vehicle only at its centre cell [I] | **The owner: "See it first"** (card `hb-vehicles-thrown`, 29 Dec 2026), on a copy of the save: its dev action "Engagement: fight ship class..." starts a fight. Nothing is built until they have looked. They also asked whether we can make use of it: HB16, below |
-| HB3 | **Where a home in orbit is** | Our setting "Homes in orbit circle the planet" (on by default, [OH6](radio-from-orbit.md)) gives a home in orbit a path round the planet for every radio rule, and a new path each time the ship moves. Hard Burn plays the orbit layer as fixed places: stations a hop away, fights within 6 tiles, short hops paid for in fuel [C]. With both on, the radio says the ship is over the far side while she lies docked above the colony, and every short hop reshuffles the passes [I] | **The owner: "Stay still with Hard Burn"** (card `hb-orbit-circling`, 29 Dec 2026): with Hard Burn active a home in orbit stays over its tile whatever the setting says, and the setting is greyed and says why. Slice `hb-s1`. Until it is built: **switch that setting off while playing with Hard Burn** (Mod options, D'thorga Signals and Society: "Homes in orbit circle the planet") |
+| HB3 | **Where a home in orbit is** | Our setting "Homes in orbit circle the planet" (on by default, [OH6](radio-from-orbit.md)) gives a home in orbit a path round the planet for every radio rule, and a new path each time the ship moves. Hard Burn plays the orbit layer as fixed places: stations a hop away, fights within 6 tiles, short hops paid for in fuel [C]. With both on, the radio says the ship is over the far side while she lies docked above the colony, and every short hop reshuffles the passes [I] | **The owner: "Stay still with Hard Burn"** (card `hb-orbit-circling`, 29 Dec 2026): with Hard Burn active a home in orbit stays over its tile whatever the setting says, and the setting is greyed and says why. **Built, Signals and Society 0.598.0** (slice `hb-s1`; [what was built](#hb-s1-as-built)). Test row 3481 |
 
 ### Checked and found fine
 
@@ -169,9 +170,11 @@ All six [O], 29 Dec 2026, on the Decisions page. Four of the first five follow t
 | `hb-station-goods`: should its stations buy and sell our goods? | **"Where it suits"**: parts at a shipyard, chemicals and fuels at a trading post, medical goods where a station treats people, **a table first** | A few staples only (fuel, parts, medicine); none |
 | `hb-chains` (asked and answered later the same evening): should a vehicle parked aboard a ship be chained to the deck? | **"Chains, and our machines feel a hit too"**: colonists chain a parked vehicle down by hand; loose, a jolt slides and hurts it; and a hard hit can also trip a running plant or reactor of ours aboard, or start a tank leaking, behind a setting of its own. The agent leaned to chains alone | Chains, as on the low loader (the lean); no chains: a parked vehicle is never thrown (a small patch); ask again after a fight has been seen |
 
-**How the agent read "a guard for this kind of thing"** [A, for the owner to correct]: the card before it offered "our own guard", a small
+**How the agent read "a guard for this kind of thing"** [A, confirmed by the owner the same day: "The reading as built, plus the check in our tools."]: the card before it offered "our own guard", a small
 piece of code of ours that holds whatever the other mod does. So: the rule is held in code and never left to the player remembering a
 setting, and it is written so that the next setting another mod contradicts is a line, not a new patch. `hb-s1` builds it that way.
+**The check in our tools** joins it: the mod review hints at any mod that keeps things in orbit (topic "orbit" in `config/mod-review.json`,
+[the mod review tool](mod-review-tool.md)), so the next clash is found when a mod joins the list, before play.
 
 ## The slices
 
@@ -179,12 +182,27 @@ The list is `config/designs/hb.json`. Each has the four questions answered in it
 
 | Slice | What it builds | Rows | Waits for |
 | --- | --- | --- | --- |
-| `hb-s1` | **A home in orbit stays over its tile while Hard Burn is active**, whatever the setting says; the setting greyed, with the reason; one place in Signals and Society that says which settings another mod holds, and why | HB3 | Nothing: the answer is the go |
+| `hb-s1` | **A home in orbit stays over its tile while Hard Burn is active**, whatever the setting says; the setting greyed, with the reason; one place in Signals and Society that says which settings another mod holds, and why | HB3 | **Built**, Signals and Society 0.598.0 |
 | `hb-s2` | **Our radars and jammers are ship systems aboard**, by XML loaded only with Hard Burn; each figure authored from the machine's own reach and shown in a table here for the owner to revise | HB10 | Nothing: the answer is the go |
 | `hb-s3` | **Our goods at its stations: the table.** Which goods of ours at which of its 18 trader kinds, written here and put to the owner by card | HB12 | Nothing: the answer is the go |
 | `hb-s4` | **Our goods at its stations: the rows** in `config/trade-stock.json` and the XML patch, loaded only with Hard Burn | HB12 | `hb-s3`; the owner's yes to its table, which is this slice's go |
 | `hb-s5` | A sketch: **one seam for things in orbit**. What RD33 counts as found agrees with Hard Burn's own finding; RD34 is designed again on the seam, with its warning before a strike on anything not hostile; FA72 reads it | HB11 | A plan and its cards |
 | `hb-s6` | A sketch: **chains for vehicles aboard, and machines of ours that feel a hit** (a running plant or reactor trips, a tank may leak), each part behind its own setting | HB2, HB16 | A plan and its cards; building waits for the owner's look at a fight with a vehicle aboard |
+
+### hb-s1 as built
+
+Signals and Society 0.598.0, 29 Dec 2026. The shape is the owner's (card `hb-orbit-circling`); the rest is the agent's, for the owner to revise.
+
+- **One place, `src/PhobosRadio/HeldSettings.cs`**: each line names a setting of ours, the mod that holds it by package ID, and the reason shown.
+  Today it has one: "Homes in orbit circle the planet", held off by Hard Burn. The next is a line there, `Allows` where the setting is read,
+  its row greyed out by `Held` with `Reason` as a note under it, and the other mod under `unlessMods` on the wizard's question (`tests/test_held_settings.py` holds that).
+- **`OrbitalHomes.On` asks it**, so every radio rule, the inspect pane and the passes follow. Whether the mod is active is asked once a session.
+- **The player's choice is never written over.** The row shows the choice, greyed out, with the reason under it; a page reset
+  passes it by. Without Hard Burn the choice counts again.
+- **The setup wizard does not ask it beside Hard Burn.** Take Hard Burn out before answering, and it is asked then.
+- **The four questions**: it lets the player trust that the radio and Hard Burn agree on where the ship lies; it stops passes, and the waiting
+  they bring, while Hard Burn is active; mail and calls to the ground beneath go at any hour; what notices is every radio rule that asks where the
+  ship is, and nobody else.
 
 **Checked against the other designs, for the answers (29 Dec 2026):**
 
@@ -223,7 +241,7 @@ The list is `config/designs/hb.json`. Each has the four questions answered in it
   [the cards, answered](#the-cards-answered).
 - **The agent, for the owner to revise:** fixing HB1 at once, by ordering and not by standing our warnings down on ships in space;
   leaving HB2 and HB3 to cards; the three ideas put as cards and the three left as notes; the figures in HB10, which are not yet
-  authored; the reading of "a guard for this kind of thing"; HB16's wording and its grade (the owner chose its shape, card `hb-chains`); which answers count as a go (those whose card
+  authored; HB16's wording and its grade (the owner chose its shape, card `hb-chains`); which answers count as a go (those whose card
   described the whole of what is built: `hb-s1`, `hb-s2` and the table, `hb-s3`).
 
 ## Sources

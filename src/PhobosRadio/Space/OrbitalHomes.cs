@@ -25,13 +25,14 @@ namespace Phobos.Radio.Services;
 /// calls, faction calls and the convoy's reach wait for one. The world map still draws the ship where the game parked it [simplification],
 /// and a satellite's crosslink to it is still worked out from its parked tile [simplification].
 /// </para>
+/// <para>While Hard Burn is active it is held off, whatever the setting says (Radio 0.598.0, HB3; <see cref="HeldSettings"/>).</para>
 /// <para>Cost: with the setting off, one flag. On, a tile in orbit is looked up once a tick (a walk over the maps), a few trigonometric
 /// functions when it is a circling home; a tile on the ground reads one flag on the layer.</para>
 /// </summary>
 public static class OrbitalHomes
 {
-    /// <summary>Whether homes in orbit circle the planet: the setting.</summary>
-    public static bool On => RadioMod.Settings.orbitalHomesCircle;
+    /// <summary>Whether homes in orbit circle the planet: the setting, unless another mod holds it (<see cref="HeldSettings"/>).</summary>
+    public static bool On => HeldSettings.OrbitalHomesCircle.Allows(RadioMod.Settings.orbitalHomesCircle);
 
     /// <summary>Whether a map is a home that circles now.</summary>
     public static bool Circles(Map? map) => On && map is { IsPlayerHome: true } && SpacePath.InSpace(map.Tile);
@@ -89,6 +90,20 @@ public static class OrbitalHomes
         return SatelliteSky.TrackFor(key.Ground, false, Vector3.zero, u, v, RadioRulesDef.Current.orbitHeightMetres, 0.0, key.Lap);
     });
 
+    /// <summary>How far a held home may stand from straight over its tile, as the cosine of the angle: rounding, and no more.</summary>
+    const float OverItsTile = 0.99999f;
+
+    /// <summary>For the test list: a home in orbit whose circling is held stands straight over its tile, as every radio rule asks where it is.</summary>
+    internal static void NoteHeld(MapParent parent)
+    {
+        if (!parent.HasMap || !parent.Map.IsPlayerHome || !SpacePath.InSpace(parent.Tile)) return;
+        float cosine = Vector3.Dot(SpacePath.Centre(parent.Tile).normalized, Find.WorldGrid.GetTileCenter(parent.Tile).normalized);
+        bool held = cosine >= OverItsTile;
+        string chosen = RadioMod.Settings.orbitalHomesCircle ? "setting on" : "setting off";
+        if (Seen.WantsResult("radio.orbital-home-held", held, null, chosen))
+            Seen.Result("radio.orbital-home-held", held, null, parent.LabelCap, chosen);
+    }
+
     /// <summary>
     /// The lines for its inspect pane: what it is over now, and its pass over the colony's first home on the ground, now or next. Null when it
     /// does not circle.
@@ -124,6 +139,7 @@ internal static class Patch_MapParent_GetInspectString_OrbitalHomes
             __result = __result.NullOrEmpty() ? works : __result + "\n" + works;
             return;
         }
+        if (HeldSettings.OrbitalHomesCircle.Held && Seen.OnThisFrame) OrbitalHomes.NoteHeld(__instance);
         if (!OrbitalHomes.On || OrbitalHomes.InspectText(__instance) is not { } line) return;
         __result = __result.NullOrEmpty() ? line : __result + "\n" + line;
     }
