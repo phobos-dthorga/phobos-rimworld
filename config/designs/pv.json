@@ -35,7 +35,6 @@
       "state": "firm",
       "touches": [
         "src/PhobosRadio.CombatExtended/",
-        "src/PhobosFramework.Vehicles/",
         "mods/PhobosRadioFramework/Mods/CombatExtended/",
         "record: docs/development/radio-ties-with-other-mods.md"
       ],

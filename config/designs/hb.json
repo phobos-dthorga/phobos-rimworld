@@ -16,7 +16,7 @@
         "src/PhobosRadio/Space/OrbitalHomes.cs",
         "src/PhobosRadio/RadioMod.cs",
         "mods/PhobosRadioFramework/Common/Languages/",
-        "docs/player-guide/",
+        "docs/player-guide/radio-satellites.md",
         "record: docs/development/radio-from-orbit.md"
       ],
       "go": {
@@ -35,7 +35,7 @@
         "mods/PhobosRadioFramework/Mods/HardBurn/",
         "mods/PhobosRadioFramework/LoadFolders.xml",
         "docs/development/tie-in-register.md",
-        "docs/player-guide/",
+        "docs/player-guide/radar.md",
         "record: docs/development/hard-burn-review-2026-12-29.md"
       ],
       "go": {
