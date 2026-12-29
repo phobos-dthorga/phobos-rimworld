@@ -5,12 +5,7 @@ each good, and the oil stills FD1 to FD4. **Not built:** leaks from pipes, acids
 rows (the rest of CH11 to CH39), asphalt floors, hydrogen from naphtha and the deep column (FD5 to FD7). **Waits on:** the owner's
 word for each slice.
 
-**Out of date below** (found by reading, 30 Dec 2026; mend each when you next work here, then take its line out):
-
-- CH17's setting "Chemical leaks", on: the owner's later answers are that leaks and fire need no setting (16 Dec 2026), and "Yes,
-  always" for ammonia (22 Dec 2026); see the tank farm's record.
-- CH2's bullets on marked ports and refused joins: "Any edge, as built" replaced both (20 Dec 2026).
-- The slice table stops at FC51 and `fc-s17`; the fine chemicals now run to FC62 and `fc-s20`.
+**How it works now**, from the code: [Chemistry](../systems/chemistry.md), a page kept current. This record keeps the reasons and what is still to come.
 
 **The owner's words**, 3 Dec 2026, on the agent's suggestion: "Oooh, and we could have the tie-in of Chemistry with our Farming, at least, for
 the start? Yes, write the design record for D'thorga Chemistry please! ^ ^" The mod itself has been planned since 11 Nov 2026, when the parts
@@ -144,17 +139,14 @@ Built in Framework 0.805.0 and Chemistry 0.24.0 [code]. What it does:
   should be called something else.
 - **Noticed by:** the Architect (one button a good), every pipe's colour, a holder's pane, and the one message after an older save loads.
 
-- **Each vessel has marked ports**, one for each gas: the converter takes hydrogen at one, nitrogen at another, and gives ammonia at a third. The marks show while
-  placing it and while the gas view is on.
-- **A run is one gas, and its machines name it.** A run that touches no machine is grey. **A piece that would join two gases cannot be placed**, and the message names both.
-  Should two meet all the same, nothing flows and the pipe says which two.
+From the first build (Framework 0.425.0), and still so [code]:
+
 - **Pipes hold nothing.** The gas sits in the vessels and in a **gas holder**, a tank that evens out day and night. So a run saves nothing at all, and breaking one
   splits it cleanly. **There is no button to empty one** (Framework 0.425.0): with nothing in a pipe there is nothing to let out, and a run taken off its machines is free for another gas.
 - **No pressure and no flow along the pipe**: what is made is shared among those who want it, as power is. A long run costs steel, not speed. A simplification, on purpose.
-- **A valve** shuts part of a run, by hand (built) or with the gas alarm (CH9).
+- **A valve** shuts part of a run, by hand (built). Shutting it with the gas alarm (CH9) is not built.
 - **A pipe under the floor**, as the game has hidden conduits, beside the ordinary one. Pipes pass under walls and doors.
-- **Built** (Framework 0.425.0) [code], and not yet seen in the game: the joining, the sharing, the colours, the marks while placing, two machines whose ports meet with no pipe
-  between them, and the pipe under the floor. **The holder and the valve followed** (0.432.0, below). **Left for later**: leaks.
+- **The holder and the valve followed** (0.432.0, below). **Left for later**: leaks from a pipe, which holds nothing to lose; only the heated asphalt pipe spills.
 
 #### The gas holder and the valve
 
@@ -224,7 +216,7 @@ flowchart LR
 
 | # | Row | What it is | Four questions, short | Risk and setting |
 | --- | --- | --- | --- | --- |
-| CH17 | **Leaks** | A damaged, worn or neglected piece lets its contents out: **ammonia** into the room, which people smell long before it harms them [C], or liquid onto the ground. An alarm, a mend job, a mask | **Lets** care pay. **Stops** running a wreck for ever. **Changes** where the plant stands: not beside the bedrooms. **Noticed by** everyone in the room, the doctor | **Moderate**: seen coming, slow at first. Setting **Chemical leaks**, on |
+| CH17 | **Leaks** | A damaged, worn or neglected piece lets its contents out: **ammonia** into the room, which people smell long before it harms them [C], or liquid onto the ground. An alarm, a mend job, a mask | **Lets** care pay. **Stops** running a wreck for ever. **Changes** where the plant stands: not beside the bedrooms. **Noticed by** everyone in the room, the doctor | **Moderate**: seen coming, slow at first. **Tanks leak, burn and burst, always, with no setting** (owner, 16 and 22 Dec 2026; built: [the tank farm](../archive/tank-farm.md#tf4-as-built)); the machines' own leaks are not built |
 | CH18 | **What can explode** | A neglected pressure vessel, and ammonium nitrate (CH13) stored with fuel or in a wooden shed that burns. After the West, Texas disaster of 17 Apr 2013 (14 people killed, by the Board's page), the US Chemical Safety Board asked for sprinklers, stores that cannot burn, and nothing flammable beside them [S]. **The same three things save a colony** | **Lets** a player store it well or badly. **Changes** the store's walls, its distance and its sprinklers. **Noticed by** the whole colony, once | **High**: a building and people at once. Setting **Stores that can explode**, **off** |
 
 ### What is in the ground (CH19 to CH23)
@@ -381,7 +373,7 @@ paddocks keep what was already spread.
 | **4. Acid and phosphate** | Sulphur, sulphuric acid, superphosphate | CH11, CH12 | Finishes N, P and K |
 | **5. The world** | The river, old works, lost processes, water contracts | CH34 to CH37 | Wants the rest beneath it |
 | Later | Ammonium nitrate, sprays, soap and biodiesel, catalysts | CH13 to CH16, CH18 | Each on the owner's word |
-| Its own record | **The fine chemicals works**: neutroamine, the medicines, and dealings with them | [FC1 to FC51](chemistry-fine-chemicals.md), slices `fc-s1` to `fc-s17` | Design only (24 Dec 2026); its sixteen cards answered the same day, three molecules to be proposed next. It builds on CH16, CH34 (an order with its whole consequence) and CH36 (a lost process found) |
+| Its own record | **The fine chemicals works**: neutroamine, the medicines, and dealings with them | [FC1 to FC62](chemistry-fine-chemicals.md), slices `fc-s1` to `fc-s20` | `fc-s1`, the three molecules, is built and `fc-s18` has its go; the rest is design (30 Dec 2026). It builds on CH16, CH34 (an order with its whole consequence) and CH36 (a lost process found) |
 
 **Inside slice 1**, built in this order and installed as one [A]: the reaction sums (**done**); then [building systems' order of work](../archive/building-systems.md#an-order-of-work),
 which ends with the five buildings; the goods, Farming's care steps and the chemist beside it. **Until slice 3 brings leaks**, emptying a run indoors only wastes the gas.
@@ -496,7 +488,7 @@ on the owner's word.
 | Sulphur | Sour crude's hydrogen sulphide | The sulphur chain (CH11), which the chemistry record already plans from Rimefeller's oil | n/a |
 | Lubricating oil | Residue, vacuum-distilled | Vehicle wear: our vehicles' parts could wear more slowly when oiled | n/a |
 | Plastics feed | Naphtha | Rimefeller's own plastics, where active | n/a |
-| A refinery fire | The column | Chemistry's accidents (CH17): a leak of hot oil can catch, with its own setting | n/a |
+| A refinery fire | The column | Chemistry's accidents (CH17): a leak of hot oil can catch, with no setting of its own | n/a |
 
 ### Keeping it simple (the owner's condition)
 

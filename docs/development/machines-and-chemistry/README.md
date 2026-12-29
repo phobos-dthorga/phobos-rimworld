@@ -2,7 +2,8 @@
 
 Buildings with parts and heat, D'thorga Chemistry, tanks, hoppers, belts and pipes.
 
-**How it works now:** [Power, top-up and machines](../systems/power-and-machines.md), [Factory Additions](../systems/factory.md).
+**How it works now:** [Chemistry](../systems/chemistry.md), [Power, top-up and machines](../systems/power-and-machines.md),
+[Factory Additions](../systems/factory.md).
 
 **Finished records:** [Machines, chemistry and the factory, in the archive](../archive/README.md#machines-chemistry-and-the-factory).
 

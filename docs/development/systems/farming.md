@@ -1,20 +1,16 @@
 # Farming
 
-**Status (4 Dec 2026):** living; written from the code at D'thorga Farming 0.9.0 and D'thorga Framework 0.434.0. Built: paddocks,
-the field run, the combine with three fronts, the chaser bin, the field bin and the silo, crop classes, the Thane tractors (T60,
-T130 and the articulated T400, two models each), the turnover plough, two cultivators, the seed drill, bought seed, "Hands use
-seed too", field care, the Agricultural Frame's hay limit, research and parts bills. **Passed in game by the owner:** row 298 (tall upgrade
-trees scroll, Farming's among them); row 301 in part (the D'thorga tab). **Seen in play, no verdict yet:** row 283 (the
-Agricultural Frame's hay). **No verdict given yet:** everything else, including rows 272 to 274 (paddocks and the combine), 276
-and 277 (tillage and sowing), 280, 281, 285, 291 to 293 and 379. The side industries, the Realistic soil rules, other harvesters, sprayers and
-farms on other tiles are designs only.
+**Status (30 Dec 2026):** living; written from the code at D'thorga Farming 0.24.0 and D'thorga Framework 0.1007.2. Built:
+paddocks, the field run, the combine with three fronts, the chaser bin, the field bin and the silo, crop classes, the Thane
+tractors (T60, T130 and the articulated T400, two models each), the turnover plough, two cultivators, the seed drill, bought
+seed, "Hands use seed too", field care with mulch, the wood chipper and the pulp vat, soil by post, the Agricultural Frame's hay
+limit, research and parts bills. **Passed in game by the owner:** row 298 (tall upgrade trees scroll, Farming's among them) and
+row 441 (a trailer on its drawbar); row 301 in part (the D'thorga tab). **Accepted, seen often:** row 283 (the Agricultural
+Frame's hay). The other rows have no verdict yet; they are under [Tests](#tests). The Realistic soil rules, the feed mill and
+the other side industries, other harvesters, sprayers and farms on other tiles are designs only.
 
-**Out of date below** (found by reading, 30 Dec 2026; mend each when you next work here, then take its line out):
-
-- This page tells of D'thorga Farming 0.9.0. Built since: mulch and the wood chipper (0.14.0) and the Realistic soil rules' first
-  parts; the [changelog](../../../mods/PhobosFarming/CHANGELOG.md) has each version.
-
-This page says how D'thorga Farming works now: machine-worked paddocks and the machines that work them. Three Framework pieces it
+This page says how D'thorga Farming works now: machine-worked paddocks, the machines that work them, the soil under them, and the
+chipper and vat that make mulch and pulp of wood. Three Framework pieces it
 stands on have pages of their own: the hitch, couplings and the articulated tractor on [hitches and
 trailers](hitches-and-trailers.md); bulk holds, pouring and the grain stores' store on [power, top-up and
 machines](power-and-machines.md#bulk-holds); engine loads and grip on [engines and drivetrains](engines-and-drivetrain.md). How
@@ -26,6 +22,8 @@ log](../decisions/farming.md) and the [records](#why-it-is-this-way).
 - **A paddock is an ordinary growing zone with a mark.** The mark lives in a map component keyed by the zone's ID; nothing about
   the zone changes, so blight, raiders and every other mod still see a growing zone. Taking the mark off gives back the zone's own
   "Allow sowing" as it was.
+- **There are two soil rules, Off and Field care.** The Realistic preset is a design: the code has no third choice.
+- **Mulch works with the soil rules off**, on every growing zone. It is the one kind of soil care that does.
 - **Machines work only paddocks.** A combine or an implement offers only zones marked "Machine-worked"; an implement lowered by
   hand is the one exception (tillage anywhere, a drill only in a paddock).
 - **A crop is taken by its crop class, never its name.** The game's crop Defs cannot tell grain from potatoes, so each crop is
@@ -42,6 +40,7 @@ log](../decisions/farming.md) and the [records](#why-it-is-this-way).
 - **The T400 is two vehicles**: the front half drives; the rear half follows on a permanent pivot and carries the linkage.
 - **The Framework does the driving.** The field run, row planning and bulk holds are D'thorga Framework's, game-free where they
   can be; Farming supplies the workers (front, plough, cultivator, drill) and the crops.
+- **The wood chipper is as loud as a real one** (105 dB): it wakes sleepers and spoils moods nearby. Build it away from bedrooms.
 - **Removing Farming takes the machines with it**, and the grain and seed inside them. Paddocks become plain growing zones.
 
 ## What it does
@@ -49,9 +48,9 @@ log](../decisions/farming.md) and the [records](#why-it-is-this-way).
 ### Paddocks
 
 Every growing zone gets a **Machine-worked** button. Marked, it becomes a paddock: colonists keep off it, and its own "Allow
-sowing" button is taken away so it cannot be flipped back by hand. A paddock also gets **Hands may help**, which lets colonists
-sow and harvest it too and gives the game's own button back. The setting "Hands may help on new paddocks" decides what a newly
-marked zone starts with (off by default).
+sowing" button is greyed, with the reason, so it cannot be flipped back by hand. A paddock also gets **Hands may help**, which
+lets colonists sow and harvest it too and makes the game's own button work again. The setting "Hands may help on new paddocks"
+decides what a newly marked zone starts with (off by default).
 
 Keeping hands off takes three postfixes (`PaddockPatches.cs`): the zone's buttons; `WorkGiver_Grower.ExtraRequirements`, which
 keeps a machine-only paddock out of the zones a colonist starts a harvest from; and `WorkGiver_GrowerHarvest.HasJobOnCell`,
@@ -131,7 +130,8 @@ Every figure is authored and labelled approximate in the Defs. Grain is held by 
 and goes off as it would in the open; the **silo's fan keeps it at a quarter of the spoiling rate while it has power** (authored;
 aeration keeps real grain cool and dry). A **Pour** button empties any of them into a cart or bin in reach, or onto the ground,
 where colonists haul it as usual; every hold's **Load from the ground** takes crops and seed stacks in its reach. How holds store,
-mix, age and pour is the Framework's ([bulk holds](power-and-machines.md#bulk-holds)).
+mix, age and pour is the Framework's ([bulk holds](power-and-machines.md#bulk-holds)). The silo and the field bin turn to face any
+way, and show scratches and damage on their round roofs.
 
 When the combine's tank is full mid-run, the run drives to the nearest bin or cart with room (trying up to four, nearest first),
 parks broadside so its auger reaches, pours, and goes back to the next row. With nowhere to pour, it ends and says so.
@@ -158,6 +158,10 @@ Their upgrades (`UpgradeTrees_BatchTwo.xml`, costs authored): **liquid tyre ball
 tank. Ballast is kit weight on the vehicle's own mass, so it adds grip and fuel as real ballast does. The T60, T60 F and T130 RC
 take all three; the ballasted T130 takes ballast and dual wheels, the T400 ballast and front weights, the T400 B ballast only. The
 tractors have no paint mask and offer no paint.
+
+**Damage shows on the machine.** A tractor, the combine, the chaser bin or an implement shows soot, holes and tears on a part
+below 60 % of its health, and the cab glass of the T130, the T400 and the combine cracks below 70 %
+(`CompProperties_PhobosDamageLooks`, the Framework's: [vehicle damage](vehicle-damage.md)).
 
 ### Implements
 
@@ -192,9 +196,9 @@ figures in the farm machines record), at least 5 grams. It draws seed in two way
 
 - **The crop's own grain**, when its class says its harvest is seed: it loses a **10 % cleaning share** (authored), so it sows at
   its weight divided by 0.9. Cotton is never sown with cloth.
-- **Seed grain** (`PhobosFarming_Seed`), bought from bulk goods traders (300 to 900 units at the outlander bulk caravan and the
-  orbital bulk trader), which sows any crop at the plain rate. A unit weighs 0.03 kg, as a unit of rice, and is worth three times
-  as much (3.3 silver; authored). It cannot be eaten or crafted.
+- **Seed grain** (`PhobosFarming_Seed`, Neolithic), bought from bulk goods traders (300 to 900 units at the outlander bulk
+  caravan and the orbital bulk trader), which sows any crop at the plain rate. A unit weighs 0.03 kg, as a unit of rice, and is
+  worth three times as much (3.3 silver; authored). It cannot be eaten or crafted.
 
 The seed a cell takes is far less than a unit, so the drill keeps the weight owed and draws a whole unit only as it passes one
 (`FieldWorkRule.DrawSeed`). A hopper with too little for a cell keeps what it has; the run stops at that row's end and says so.
@@ -206,17 +210,68 @@ its hold tracker so a loadout does not drop it.
 
 ### Field care
 
-Every paddock has a soil: its acidity, humus, nitrogen, phosphorus and potassium, as averages over its squares, in grams a square. A harvest is multiplied by what
-care has earned, 1 at least and 1.3 at most. Growers lime, feed and test it by hand on three buttons; a **Soil tab** on the zone shows what each step adds, what the last test
-found, and what may be spread. With **Every growing zone, not paddocks alone** (off) a colony with no machines has it too. The sums, figures and sources are in
-[the soil record](../farming/farming-soil.md#field-care-as-built-sl3-4-dec-2026).
+Every paddock has a soil: its acidity, humus, nitrogen, phosphorus and potassium, as averages over its squares, in grams a square.
+A harvest is multiplied by what care has earned: neglect takes nothing away. Growers mulch, lime, feed and test it by hand on four
+buttons; a **Soil tab** on the zone has the same four, and shows what each step adds, what the last test found, and what may be
+spread. With **Every growing zone, not paddocks alone** (off) a colony with no machines has it too. The sums, figures and sources
+are in [the soil record](../farming/farming-soil.md#field-care-as-built-sl3-4-dec-2026).
 
-- **`SoilCare` is the one place that decides**: which zones have a soil, what it gives a crop, what a harvest takes, what is spread next. The buttons, the tab, the jobs
-  and the patches only ask and tell it. The sums are D'thorga Framework's `SoilRule`.
-- **A zone is worked in blocks of three squares by three** (`FieldBlocks`), each from one spot, held in a reservation layer of its own.
-- **Goods join by XML**: a `PhobosSoilGoodExtension` says what a gram of something gives. D'thorga Framework's Dubs Bad Hygiene tie-in gives biosolids theirs and reports what
-  Dubs' own job lays (`SoilGoods.Lay`).
-- **Three patches** (`SoilPatches.cs`): a postfix on `Plant.YieldNow`, a prefix on `Plant.PlantCollected` that never stops it, a postfix on `Zone.GetInspectTabs`.
+| Step | Adds to a harvest | How it is done |
+| --- | --- | --- |
+| Ploughed, or cultivated | 4 %, or 2 % | By a machine, over nine tenths of the paddock |
+| Nitrogen, phosphorus, potassium | 10 %, 4 %, 3 % | Fed when below 60 % of what the crop wants, up to 115 %; only once a crop is half up |
+| Acidity | 6 % | Best between pH 5.5 and 7.2; quicklime brings a sour field to 6.2 |
+| Humus | 3 % | From biosolids and rotted mulch; it changes over years |
+| Mulch | Up to 5 % | Most on the driest land, nothing where a metre of rain falls in a year |
+
+- **Lime and urea come from three places**: traders, D'thorga Chemistry's works, and for lime a smithy or smelter (20 limestone
+  blocks to 10 quicklime). A soil test kit is made of 15 steel and 10 chemfuel. The goods are the Framework's (`Soil.xml`).
+- **A field being limed is tested again every 15 days** by itself. A field's soil weighs 32 kg a square, a ninth of the real
+  figure, so that care shows within a game year (authored).
+- **`SoilCare` is the one place that decides**: which zones have a soil, what it gives a crop, what a harvest takes, what is
+  spread next. The buttons, the tab, the jobs and the patches only ask and tell it. The sums are D'thorga Framework's
+  `SoilRule`.
+- **A zone is worked in blocks of three squares by three** (`FieldBlocks`), each from one spot, held in a reservation layer of
+  its own.
+- **Goods join by XML**: a `PhobosSoilGoodExtension` says what a gram of something gives. D'thorga Framework's Dubs Bad Hygiene
+  tie-in gives biosolids theirs and reports what Dubs' own job lays (`SoilGoods.Lay`).
+- **Three patches** (`SoilPatches.cs`): a postfix on `Plant.YieldNow`, a prefix on `Plant.PlantCollected` that never stops it,
+  and a postfix on `Zone.GetInspectTabs`.
+- **The soil is told of.** Another home's daily report names a field newly tested and fields waiting for goods the home has not
+  got (`SoilNews`). With D'thorga Signals and Society, readings of the last 60 days can be sent by post for advice, and a
+  town's advice raises every harvest on that map while it lasts (`FieldAdvice`).
+
+#### Mulch
+
+Growers spread **wood chips** where Mulch is on, last of all steps, so lime and feed go under it.
+
+- **A full cover is 400 g a square**, the chips of one log. It is topped up once less than half is left, and half of it rots
+  away in 40 days.
+- **With field care on**, it adds what the table above says, and rots into humus. It ties up a little nitrogen as it rots and
+  gives it back later.
+- **With the soil rules off**, a full cover adds a plain 20 % on any growing zone, and nothing else is kept of that zone's soil. A
+  record is made only for a zone that is told to be mulched.
+- Every figure of mulch is authored.
+
+### The wood chipper and the pulp vat
+
+| Building | Cost | Work | Power |
+| --- | --- | --- | --- |
+| Wood chipper (3 by 2, after Electricity) | 120 steel, 2 components | 10 logs to 10 chips | 1.5 kW while biting, 40 W idle |
+| Pulp vat (3 by 2, no research) | 60 wood, 50 steel, 1 component | 10 chips to 9 wood pulp | None: a hand crank |
+
+- **The chipper** (`Building_PhobosChipper`) takes one pair of hands; it has one feed tray. Chips fly and a brown haze hangs at
+  each bite. **Wood chips** burn wherever logs do (`WoodChips_Fuel.xml`), weigh 0.4 kg and rot twice as fast as logs in the
+  open.
+- **Chipper engine** (Machining): it runs on 7 chemfuel for a day's work and no power, so it can stand far from wires.
+- **Feed rollers**: they draw logs from a hopper beside it and drop chips at the chute, with nobody at it.
+- **The vat** works at 0.4 of full speed by crank. Its **motor** (750 W, after Electricity) makes it two and a half times as fast,
+  and the crank still turns in a power cut. With Dubs Bad Hygiene it takes 20 litres an hour from the plumbing.
+- **Both wear**, as quantities of the [shared machine model](../machines-and-chemistry/machine-systems.md). Blades are dull
+  after 30 hours of work and blunt after 45 (three quarters, then half of the speed), and are sharpened for nothing but labour.
+  The vat's roll wears smooth in about 90 hours; new ribs take 10 steel. The Framework's "Parts of working machines wear" and
+  "How fast they wear" rule both.
+- **Pulp is the Framework's good** (`PhobosFramework_WoodPulp`), which its paper is made of.
 
 ### The Agricultural Frame's hay
 
@@ -241,7 +296,8 @@ All on the D'thorga research tab:
 Tillage's requirement on mechanised harvesting is hidden so no line crosses the trucks' column; the project's details still name
 it. Every machine is built from the motor pool's way of building vehicles; each of the twelve blueprints has a parts bill by role
 (`Bills.xml`), and the silo's fan is an electric motor by role ([parts bills](power-and-machines.md#parts-bills)). Farming's
-buildings sit in the Farming sub-tab of the D'thorga Architect tab.
+buildings sit in the Farming sub-tab of the D'thorga Architect tab. A letter names the first steps when a colony first plays with
+the mod (`FirstSteps.xml`), and the setup wizard asks about the soil rules, hand seed and the frame's hay (`SetupQuestions.xml`).
 
 ## How it works
 
@@ -280,8 +336,12 @@ with nowhere to pour, no way to a row (four failed rows in a row), orders taken 
 the area gone, the worker gone (unhitched or lost), out of seed, or stopped by the player; a sweep that leaves rows unreached ends
 "partly". A drive standing still for 600 ticks counts as stuck. These figures are authored on `CompProperties_PhobosFieldRun`.
 
-**Field care** brings a field's soil up to now when somebody asks: a harvest (its factor is kept for an hour), an order, a test, the tab, or a grower's work scan, which looks
-at each field at most every 500 ticks.
+**Field care** brings a field's soil up to now when somebody asks: a harvest (its factor is kept for an hour), an order, a test,
+the tab, or a grower's work scan, which looks at each field at most every 500 ticks. Testing is asked for before spreading, and
+both are Growing work.
+
+**The chipper and vat** are work tables: they cost nothing until a colonist works a bill. Fitted with rollers, the chipper takes
+three logs each rare tick.
 
 **Daily** a map drops paddock marks whose zones no longer exist.
 
@@ -313,23 +373,25 @@ Under `src/PhobosFarming/` unless named.
 | `Soil/FieldSoil.cs` | A field's soil, orders, last test and work under way; its blocks |
 | `Soil/SoilJobs.cs` | The two growing jobs: spreading and testing |
 | `Soil/SoilButtons.cs`, `Soil/ITab_PhobosSoil.cs`, `Soil/SoilWords.cs` | The buttons, the Soil tab, the words for acidity |
-| `Soil/SoilPatches.cs` | Field care's three patches |
+| `Soil/SoilPatches.cs`, `Soil/SoilNews.cs` | Field care's three patches; what reports from other homes say of the fields |
+| `WoodChipper.cs` | The chipper: its bills, engine, rollers, blades and chips |
+| `CompPhobosBulkStore.cs`, `Articulated.cs`, `FieldConditions.cs` | The bin's and silo's store; the T400's halves; engine-load conditions |
+| `Rules/HarvestRule.cs`, `Rules/FieldWorkRule.cs` | Harvest; draught and seed (game-free) |
 | `Seen.cs` | Seen-in-play notes |
 | `src/PhobosFramework/Rules/SoilRule.cs`, `src/PhobosFramework/Soil/SoilGoods.cs` | The soil's sums and figures (game-free); goods that may be spread |
-| `src/PhobosFramework.Hygiene/BiosolidsInSoil.cs` | Dubs' spreading, reported to the soil |
-| `src/PhobosFramework.Vehicles/Field/CompPhobosFieldRun.cs` | The field run: rows, sweep, pouring trips, ends |
-| `src/PhobosFramework.Vehicles/Field/IVehicleFieldWorker.cs`, `Implements.cs` | The worker contract; held, driven and lowered |
-| `src/PhobosFarming/FieldConditions.cs`, `FieldMachinePaths.cs` | Engine-load conditions; straight rows |
-| `src/PhobosFramework.Vehicles/Tanks/CompPhobosBulkHold.cs` | Bulk holds on vehicles |
-| `src/PhobosFramework.Vehicles/Rules/RowPlanRule.cs`, `HarvestRule.cs`, `FieldWorkRule.cs` | Rows and strips; harvest; draught and seed (game-free) |
+| `src/PhobosFramework/Soil/FieldAdvice.cs` | What letters may carry of the fields, and what advice gives back |
+| `src/PhobosFramework.Hygiene/BiosolidsInSoil.cs`, `CompPhobosBillWater.cs` | Dubs' spreading, reported to the soil; the vat's water |
+| `src/PhobosFramework.Vehicles/Field/` | The field run, the worker contract, implements held and lowered, and straight rows (`FieldMachinePaths`) |
+| `src/PhobosFramework.Vehicles/Tanks/CompPhobosBulkHold.cs`, `Bulk/BulkPour.cs` | Bulk holds on vehicles, and pouring |
+| `src/PhobosFramework.Vehicles/Rules/RowPlanRule.cs` | Rows and strips (game-free) |
 
 ## Defs and XML
 
 The modders' types, linked to [the reference site](https://phobos-dthorga.github.io/phobos-rimworld/) (pages are
 `api/<Namespace>.<Type>.html`):
 
-- **[`PhobosCropClassDef`][r1]** (`harvestIsSeed`, `leavesStraw`, `nitrogen`, `phosphorus`, `potassium`, `legume`) and **[`PhobosCropExtension`][r2]** (`cropClass`) on a plant.
-  Placing another mod's crop takes one conditional patch, shown in
+- **[`PhobosCropClassDef`][r1]** (`harvestIsSeed`, `leavesStraw`, `nitrogen`, `phosphorus`, `potassium`, `legume`) and
+  **[`PhobosCropExtension`][r2]** (`cropClass`) on a plant. Placing another mod's crop takes one conditional patch, shown in
   [Farming for modders](../../modding/farming.md).
 - **[`CompProperties_PhobosHarvester`][r3]**: `fronts` (each a [`PhobosHarvestFront`][r4]: `node`, `width`, `takes`, `label`),
   `driverExperienceShare` (0.25), `strawChopperNode`, `orderIconPath`.
@@ -342,10 +404,13 @@ The modders' types, linked to [the reference site](https://phobos-dthorga.github
 - **[`PhobosVehicleShaftLoadDef`][r12]**: the threshing drum and front take 40 % of the rated power while a row is driven, the
   unloading auger 5 % while pouring (`ShaftLoads.xml`, authored, to tune). Only the vehicle carrying the work pays: a tractor pays
   its implement's draught, never a drum; a towed bin's auger is free.
-- **`PhobosSoilGoodExtension`** on anything that may be spread, and **`PhobosSoilRulesDef`** (the soil's figures, and the rock that sweetens land): D'thorga Framework's `Soil.xml`.
-- `Common/Patches/Crops.xml` (the classes), `Traders_Seed.xml` (bought seed) and `Traders_Soil.xml` (urea, quicklime, kits); `Mods/CombatExtended/Patches/Machines_Armour.xml`
-  gives the combine's parts Combat Extended's Skin figures (2 mm, 4 MPa). `python scripts/check-vehicle-armour.py` holds it to the
-  Def.
+- **`PhobosSoilGoodExtension`** on anything that may be spread, and **`PhobosSoilRulesDef`** (the soil's figures, and the rock
+  that sweetens land): D'thorga Framework's `Soil.xml`.
+- `Common/Patches/Crops.xml` (the classes), `Traders_Seed.xml` (bought seed), `Traders_Soil.xml` (test kits) and
+  `WoodChips_Fuel.xml` (chips wherever logs burn). Urea, quicklime and chips reach traders by the tag `DThorga_FarmGoods`.
+- `WoodChipper.xml` and `PulpVat.xml`: the two buildings, their upgrades, bills and wearing parts.
+- `Mods/CombatExtended/Patches/Machines_Armour.xml` gives the combine's parts Combat Extended's Skin figures (2 mm, 4 MPa).
+  `python scripts/check-vehicle-armour.py` holds it to the Def.
 
 [r1]: https://phobos-dthorga.github.io/phobos-rimworld/api/Phobos.Farming.PhobosCropClassDef.html
 [r2]: https://phobos-dthorga.github.io/phobos-rimworld/api/Phobos.Farming.PhobosCropExtension.html
@@ -375,12 +440,14 @@ reference](../settings-reference.md#dthorga-farming).
 | Agricultural Frame: hay only from straw crops (only while The Dead Man's Switch - Legion is active) | On | Other mods |
 
 Every one takes effect at once; the hay setting is applied when the window closes. D'thorga Framework's **Rain soaks open fields**
-(off) waters paddocks with the rest of the map's open ground ([framework services](framework-services.md)).
+(off) waters paddocks with the rest of the map's open ground ([framework services](framework-services.md)), and its "Parts of
+working machines wear" (on) and "How fast they wear" (1) rule the chipper's blades and the vat's roll.
 
 ## Saved data and removal
 
 - **Paddocks**: on each map, `PhobosPaddocks` (per zone: its ID, machine-worked, hands may help, the "Allow sowing" it had, last
-  tilled and when, and its soil: figures, orders, last test, spreading under way and opened sacks). Marks of a map that is gone wait on the game under `PhobosPaddocksAdrift` for a quadrum.
+  tilled and when, and its soil: figures, mulch, orders, last test, spreading under way and opened sacks). Marks of a map that is
+  gone wait on the game under `PhobosPaddocksAdrift` for a quadrum.
 - **The combine**: what a row has cut and not yet poured, its second products and the run's totals (`PhobosHarvestRow`,
   `PhobosHarvestSecond`, `PhobosHarvestTotals`), its paddock, plants cut and failed. Saved because plants are destroyed as they
   are cut; a product whose Def is gone is dropped on load.
@@ -408,8 +475,10 @@ Every tie-in is in the [tie-in register](../tie-in-register.md).
   postfixes settled on.
 - **Vanilla Gravship Expanded**: the Farming sub-tab nests under its Architect category too; the game's gravship carries paddock
   marks with their zones.
-- **Dubs Bad Hygiene**: through the Framework, its irrigation is the soil's water when rain soaks the fields, and its biosolids feed the soil. Its own faster growth is
-  left as it is.
+- **Dubs Bad Hygiene**: through the Framework, its irrigation is the soil's water when rain soaks the fields, and its biosolids
+  feed the soil. Its own faster growth is left as it is. The pulp vat takes its water from the plumbing.
+- **D'thorga Chemistry** makes quicklime and urea. **D'thorga Signals and Society** carries soil readings, advice and seed by
+  post.
 - **Other mods' parts** fill the machines' parts bills where installed.
 
 ## Performance
@@ -425,8 +494,8 @@ Every tie-in is in the [tie-in register](../tie-in-register.md).
 - **Only grain, pulses, oilseeds and row crops have a machine.** Haygrass, cotton and root crops wait for harvesters that do not
   exist yet, and stay for hands. Sprayers, balers, mowers and pickers are designs only.
 - **The flour cereals** of Vanilla Cooking Expanded are never machine-harvested; a drill still sows them from bought seed.
-- **Field care has no machines**: lime and fertiliser are spread by hand, on a paddock too. Weeds, rolling and mulching are not built, and nor is the Realistic preset.
-  Without Dubs Bad Hygiene nothing yet feeds phosphorus.
+- **Field care has no machines**: lime, fertiliser and mulch are spread by hand, on a paddock too. Weeds and rolling are not
+  built, and nor is the Realistic preset. Without Dubs Bad Hygiene nothing yet feeds phosphorus.
 - **Farms on other tiles** and the farming side industries (feed mill and the like) are designs only.
 - **The chaser bin, tractors and implements have no Combat Extended armour figures**; only the combine does.
 - **A towed bin's or drill's auger takes no engine power** from anyone.
@@ -435,28 +504,26 @@ Every tie-in is in the [tie-in register](../tie-in-register.md).
 - **A tractor's run saved by Farming 0.7.0 mid-paddock** loads without its paddock: stop it and start it again.
 - **No path planning for an implement**: if the cells behind are not clear, the line stops, as any trailer does.
 - **Whether crops costing nothing to drive through holds a machine to its row** is still to be seen in play.
-- **Inferred from the code, not tested in game**: `FarmingMod`'s summary still calls the mod "batch one" (paddocks, the combine,
-  the bins) and its load line names only "paddocks", "combine harvester" and "bulk bins", though the tractors and implements are
-  built.
-- **Inferred from the code, not tested in game**: removing Farming leaves a machine-only paddock's "Allow sowing" off, as the mark
-  had set it; the player turns it back on by hand.
-- **Inferred from the code, not tested in game**: `CompProperties_PhobosImplement.orderIconPath` defaults to the harvest icon for
-  every implement unless its Def names another.
+- **`FarmingMod`'s summary still calls the mod "batch one"**, and its load line names paddocks, the combine, the bins and field
+  care alone, though the tractors, the implements, the chipper and the vat are built.
+- **Inferred from the code**: removing Farming leaves a machine-only paddock's "Allow sowing" off, as the mark had set it; the
+  player turns it back on by hand.
 
 ## Tests
 
-None of these is a test in game.
-
-- **Rule tests** (`tests/PhobosFramework.Rules.Tests`): `HarvestRuleTests`, `FieldWorkRuleTests`, `RowPlanRuleTests`,
-  `SoilRuleTests`;
-  (`tests/PhobosFramework.Vehicles.Rules.Tests`): `CouplingRuleTests`.
+- **Rule tests**: `HarvestRuleTests` and `FieldWorkRuleTests` (`tests/PhobosFarming.Rules.Tests`), `SoilRuleTests`
+  (`tests/PhobosFramework.Rules.Tests`), `RowPlanRuleTests` and `CouplingRuleTests`
+  (`tests/PhobosFramework.Vehicles.Rules.Tests`).
 - **Python**: `tests/test_trailer_hitch_reach.py`, `tests/test_check_vehicle_armour.py`, `tests/test_check_research.py`,
   `tests/test_parts_bills.py`, `tests/test_check_upgrade_trees.py`.
 - **Seen-in-play notes**: `farming.paddock.marked`, `farming.harvest.cell`, `farming.harvest-run.end`, `farming.sow.cell`,
-  `farming.tillage.end`, `farming.plough.turned`, `farming.hand-seed.fetch`, `farming.frame-hay.limited` and more, tied to rows by
-  `config/test-evidence.json`.
-- **In game** ([the test list](../in-game-test-pass.md)): **passed** 298; **passed in part** 301; **seen, no verdict** 283;
-  **waiting** 272, 273, 274, 276, 277, 279, 280, 281, 285, 291, 292, 293, 379.
+  `farming.tillage.end`, `farming.plough.turned`, `farming.hand-seed.fetch`, `farming.frame-hay.limited`, `farming.soil-harvest`,
+  `farming.mulch-harvest`, `farming.chipper-runs` and more, tied to rows by `config/test-evidence.json`.
+- **In game** ([the test list](../in-game-test-pass.md)): **passed** 298 and 441; **passed in part** 301; **accepted, seen often**
+  283.
+- **No verdict given yet**: the machines and paddocks, 272 to 274, 276, 277, 279 to 281, 285, 291 to 293 and 379; field care,
+  1251 to 1253, 2053 and 2183; mulch, chipper and vat, 2273 to 2280, 2283 to 2286, 2352, 2360, 2815 and 3135; turning buildings
+  and damage, 2458, 2659, 2667 and 2674.
 
 ## Why it is this way
 
@@ -464,8 +531,8 @@ None of these is a test in game.
 - **Archived records**: none; every farming record also covers another system or a design not yet built.
 - **Modders' guide**: [Farming for modders](../../modding/farming.md): placing a crop in a class.
 - **Records kept in place** (they cover farming and another system, or designs not yet built): [farm
-  machines](../farming/farming-machines.md), [farming batch one](../archive/farming-batch-one.md), [farming batch two](../archive/farming-batch-two.md),
-  [soil rules](../farming/farming-soil.md), [farms on other tiles](../farming/farming-remote-farms.md), [the fault-read of D'thorga
-  Farming](../archive/fault-read-2026-11-21.md).
-- **Also cited**: [tractor recordings](../archive/farming-tractor-recordings.md) (the engine sounds' sources), [what four new mods teach
-  us](../archive/four-mods-study-2026-11-21.md) (the side-industry ideas).
+  machines](../farming/farming-machines.md), [farming batch one](../archive/farming-batch-one.md), [farming batch
+  two](../archive/farming-batch-two.md), [soil rules](../farming/farming-soil.md), [farms on other
+  tiles](../farming/farming-remote-farms.md), [the fault-read of D'thorga Farming](../archive/fault-read-2026-11-21.md).
+- **Also cited**: [tractor recordings](../archive/farming-tractor-recordings.md) (the engine sounds' sources), [what four new
+  mods teach us](../archive/four-mods-study-2026-11-21.md) (the side-industry ideas).
