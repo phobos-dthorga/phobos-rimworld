@@ -219,7 +219,28 @@ By [export_ac130u.py](../export_ac130u.py), free, on the processor, 29 Dec 2026.
   (`c27j-menu-wings`, "Yes, all of her", 29 Dec 2026), whose card said hers would take the same.
 - **A gun that turns** would need a square picture centred on its pivot, as the Spartan's gun kit has. These are fixed, as GS34 asks; whether hers turn is for slice `gs-s3`.
 
+## Her icons (the local night run)
+
+Eleven, four tries each, on this PC, at no cost (`ac130u-icons.json`), queued for the night of 29 to 30 Dec 2026 (the owner: "Queue them for tonight, yes, please"). Each comes up on the Picks page as it is finished.
+**The queue waits while a game is open**, and ends at 09:00 on 30 Dec whatever is left.
+
+| Icon | How far (30 Dec 2026, 02:45) | The agent's lean |
+| --- | --- | --- |
+| 25 mm gun | Four tries made, on the Picks page | **Try 4102**: five barrels in two bands, on its turntable. The other three: a sixth, longer barrel out of the wrong end (4101); fat tubes, like a rocket launcher (4103); the barrels splay outwards, and a second muzzle points the other way (4104). None drew the curved chute |
+| 30 mm gun | One try made in the first wording, then the game was opened | None: the barrel stood upright on a cube with shells for one wall (4111), kept for `art-references`. Asked for again in new words, seeds 4112 to 4115 |
+| The other nine | Not begun | |
+
+**Three gun icons were reworded before they were made** (30 Dec 2026), and nothing is known yet of how much it helps:
+
+- **The 30 mm** had failed as the paid guns first did: a long round thing asked for in words alone came out standing up. It now says "lying at an angle", as the 25 mm's did, with the barrel pointing down to the right. The 40 mm's
+  wording had the same gap and was changed the same way.
+- **The 105 mm's icon still asked for "one very thick short grey cannon barrel"**: it was written about two hours before the owner refused the picture of that gun as "more like a pirate cannon from the 1800s", and only the picture was
+  reworded. It now asks for what the picked picture shows: an even pipe with parallel sides, three slots, a bright cylinder on top. **When the owner refuses a look, search every other request of the same thing for its words.**
+- The Spartan's fire tank left both guns' references, a big round tank being a shape neither has; the Osprey's ramp gun, which lies at an angle, took its place.
+
+**Her engine kit's icon was moved up to be the next one made**: it is the only one of the eleven with something in the game to go on today. **The heat shields' comes after it**: the Spartan's heat suppressors (slice `gp-s6`)
+use the same picture, and were begun that night. The others ship with the slice that makes each work.
+
 ## Owed
 
-- The eleven icons: `ac130u-icons.json` asks for four tries of each on this PC, at no cost. **They are queued for the night of 29 to 30 Dec 2026** (the owner: "Queue them for tonight, yes, please"), and come up on
-  the Picks page as each is finished.
+- The rest of the icons, then the owner's picks. The engine kit's then goes in `UpgradeTree_AC130U.xml`, in place of the engine economy tune's.
