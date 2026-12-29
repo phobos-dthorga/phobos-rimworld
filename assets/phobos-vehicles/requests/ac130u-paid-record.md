@@ -1,0 +1,101 @@
+# The AC-130U Spooky II's pictures: the plan, and her body (29 Dec 2026)
+
+**Status (29 Dec 2026):** every picture planned; three tries of the bare body made on Google Nano Banana Pro through fal.ai and offered on D'thorga Companion's Picks page. **None is picked, and nothing is
+cut, exported or shipped**: nothing is cut from a body until the owner has picked it.
+
+**Spent so far: US$0.90 of the owner's US$5.00 cap** for the whole aircraft (card `gs-picture-cap`, 29 Dec 2026). Slice `gs-s1` of [her design](../../../docs/development/vehicle-ac130u.md), rows GS2 and GS34.
+Request: [ac130u-paid.json](ac130u-paid.json). Made under [the paid rules](../../../docs/development/paid-image-generation-rules.md#running-the-fal-engine).
+
+## What was spent
+
+Costs are the engine's table ceilings (US$0.30 at 4K, US$0.15 at 2K); fal's answers carry no price, so the true spend is on the owner's fal dashboard. **Add a row for every paid run.**
+
+| Date | What | Tries | At most | Running total |
+| --- | --- | --- | --- | --- |
+| 29 Dec 2026 | Body, try 1 (4K) | 1 | US$0.30 | US$0.30 |
+| 29 Dec 2026 | Body, tries 2 and 3 (4K) | 2 | US$0.60 | **US$0.90** |
+
+## The whole plan
+
+Planned before the first picture was asked for [A, for the owner to revise]. The last column is the most it can cost.
+
+| Picture | How | Tries | At most |
+| --- | --- | --- | --- |
+| **Her bare body, from above** | Paid, 4K at 4:3 | 3 | US$0.90 |
+| 25 mm gun (GAU-12/U, five barrels) | Paid, 2K, drawn alone on white | 2 | US$0.30 |
+| 40 mm gun (L/60 Bofors) | The same | 2 | US$0.30 |
+| 105 mm gun (M102 howitzer) | The same | 2 | US$0.30 |
+| 30 mm gun (GAU-23/A), the Ghostrider fit | The same | 2 | US$0.30 |
+| Heat shield, one, laid on all four exhausts | The same. **Shared**: the Spartan's heat suppressors (GP1, slice `gp-s6`) wait for the same picture | 2 | US$0.30 |
+| Small guided bomb, one, laid eight times | The same | 2 | US$0.30 |
+| **First tries together** | | 15 | **US$2.70** |
+| Kept back: two corrections of the body (US$0.60), one of each small part (US$0.90), two tries of a propeller if the free one looks wrong (US$0.30) | Paid, only if needed | | US$1.80 |
+| **The most this plan can spend** | | | **US$4.50 of US$5.00** |
+| Four propellers, still and spinning | **Free, by script**: from the Spartan's picked propeller, with four blades instead of six | | |
+| East and south facings, paint masks, 64 px icon | Free, by script, from the picked body | | |
+| 14 damage looks: cockpit; forward, middle and rear body; two wings; four nacelles; two gear fairings; tail; cracked glass | Free: Segment Anything on the processor, then the marks every vehicle of ours uses | | |
+| Ten icons: the four guns, the fire-control package, wing stores, ramp tubes, the strike radar, the television set, the heat shields | **Local night run**, on the owner's go. The heat camera's icon is already picked (UA8) | | |
+
+**No picture is needed for**: her ramp tubes (inside the closed ramp), her jammers and warning sets (factory fit, inside or under her), her magazines, armour and fire-control package (inside her). The
+[vehicle standard](../../../docs/development/vehicle-standard.md) asks for systems and fittings, never a picture on the body: its radios, lights and mounts use D'thorga Framework's own fitting pictures.
+
+### What the check against our other aircraft changed
+
+- **Her propellers were in no list.** GS34 names guns, wing stores, heat shields, damage and icons. The [C-27J](c27j-paid-record.md) has two propellers as pictures of their own; hers are four, on the same
+  `CompPhobosPropellers`.
+- **Her guns are drawn alone and laid on by script**, not as edits of the picked body as GS34 said. The owner's rule of 22 Nov 2026 ([art rules](../../AGENTS.md)): parts lifted out of an edited vehicle came
+  out "scrubbed out". The C-27J's three overlays changed the same way.
+- **Guns go through fal, not OpenAI**: OpenAI refused the C-27J's gun icon twice.
+- **Her pylons and larger weapons are the F-35B's to draw** (pieces `f35-s3.4` and `f35-s10.2`), and are used here once they exist. The small guided bomb is not on that list, so it is on this one. Her wing is
+  high, so from above only a store's nose shows ahead of it: it is drawn whole, and laid beneath.
+- **The F-35B's pictures gave no example to follow**: they are planned, and none is made yet.
+- **Damage looks are cut to their part, never drawn on the whole canvas.** The C-27J's 52 pictures come to about 800 MiB of graphics memory and hers would add about 740 MiB, nearly all of it empty. This is
+  worked out from picture sizes at one byte a pixel with mipmaps, and is **not measured in the running game**. The bulk tanker's Def already places a smaller picture with `drawOffsetNorth` and its fellows;
+  whether a damage look reads them the same way is to be checked in the export.
+
+## Size, against the 1.5x rule
+
+| | In game (drawn) | The 1.5x rule asks | Made | Against the drawn size |
+| --- | --- | --- | --- | --- |
+| Body | 47.5 x 35 cells at 1.175 cells a metre; 86 px a cell (the owner's card `gs-scale`): about 4,085 px across | 6,128 px | 4,800 x 3,584 px (4K at 4:3, the largest the model makes); she spans 4,444 to 4,582 px | **1.09x to 1.12x**: 94 to 96 px a cell |
+
+**The body cannot meet the rule in one picture**, as the C-27J's could not. She ships without being scaled up, but **drawing her larger later would need her made again**. The biggest comparable vehicle is the C-27J
+(34 x 27 cells at 120 px a cell).
+
+## References (both our own art)
+
+| Image | Role |
+| --- | --- |
+| 1. The C-27J's body, the owner's pick of 26 Nov 2026 (`c27j-body-1.png`, on `art-masters`) | Outline weight, shading, detail and finish only, so the two look like one maker's |
+| 2. `references/ac130u-plan.png`, drawn by [draw_ac130u_plan.py](../draw_ac130u_plan.py) | Her layout and proportions |
+
+**The plan drawing** is Pillow shapes. Published: length 97 ft 9 in and span 132 ft 7 in ([FAS](https://man.fas.org/dod-101/sys/ac/ac-130.htm) [S]); tailplane 52 ft 8 in across
+([GlobalSecurity](https://www.globalsecurity.org/military/systems/aircraft/c-130-specs.htm) [S]); wing area 1,745 sq ft and four-blade propellers 13 ft 6 in across
+([Wikipedia, C-130](https://en.wikipedia.org/wiki/Lockheed_C-130_Hercules) [S]). The drawn wing comes to 162.4 m² against the published 162.1. **Everything else is by eye, for layout only**, and the script says so:
+the body's width, the wing's place, the engines' and tanks' places, the gear fairings and the guns' places. No published engine spacing was found (searched 29 Dec 2026). No photograph or other author's art
+was used.
+
+**Agent choices for the owner to revise**: her two under-wing fuel tanks are part of the body; a short exhaust shows behind the wing at each engine, where the heat shield will sit; she is drawn pale grey, as
+the C-27J is, and her dark gunship grey comes from the game's paint.
+
+## What each try made (agent's review at full size)
+
+Checked on all three: straight overhead, nose up, white ground (nothing outside her below 248 of 255), no propellers, guns, markings or text.
+
+| Try | Cost | Shape, measured | Good | Faults |
+| --- | --- | --- | --- | --- |
+| 1 | US$0.30 | Span to length 1.356 (real 1.356). Body about 5.1 m wide (plan 4.3); engines about 5.4 and 11.3 m out (plan 4.95 and 10.2) | The richest panel detail; a fine nose with separate panes | **No exhausts**; engines wider apart than the plan; wing set further back; a purple tint |
+| 2 | US$0.30 | 1.383. Body 4.3 m; engines 4.9 and 10.0 m out | Closest to the plan; four exhausts; the cleanest lines | The nose and three large panes are the Spartan's look more than a Hercules's; the inner nacelles stop at the wing's edge while the outer two run onto it; the fin is a plain bar |
+| 3 | US$0.30 | 1.364. Body 4.55 m; engines 4.9 and 10.1 m out | **Most like a Hercules**: many small panes, a tapered nose, all four nacelles alike, four exhausts, a shaped fin | **The wing's front edge is stepped like a staircase**, a few pixels a step, seen at the closest zoom. The exhausts are longer than the plan's |
+
+**Try 1's prompt named the exhausts inside the engines' sentence and none was drawn.** Tries 2 and 3 changed that one thing: the exhausts became a numbered part of their own, and all four came both times. Each
+try's own prompt is in its record beside it (`generated/ac130u-body/ac130u-body-N.json`).
+
+**The agent's lean (for the owner to overrule): try 3**, with its wing edge redrawn straight by script after the pick. That repair is free and **has not been tried yet**; the same kind of repair worked on the
+C-27J's propeller. If it fails, one paid correction is inside the plan.
+
+## Owed
+
+- The owner's pick on the Picks page. Then, in order: the wing edge if try 3, the parts cut and shown to the owner, the guns and other small parts (each its own card), the export, the masks and damage looks.
+- Every try to the art branches after the pick: the pick to `art-masters`, the others and the plan drawing to `art-references`.
+- The ten icons' request, for a night run on the owner's go.

@@ -18,10 +18,37 @@
         "record: docs/development/vehicle-ac130u.md"
       ],
       "go": {"date": "2026-12-29", "words": "Up to US$5, body first (card gs-picture-cap)"},
-      "waits": [
-        "paid pictures, never a stand-in body: up to US$5 for the whole aircraft, her body first and picked by the owner before anything is cut from it (the owner's card gs-picture-cap); drawn at our scale as one picture (card gs-scale)"
-      ],
-      "rows": ["GS2", "GS34"]
+      "rows": ["GS2", "GS34"],
+      "pieces": [
+        {
+          "id": "gs-s1.1",
+          "name": "Every picture planned, and her bare body from above at our scale as one picture, never a stand-in: three tries made, US$0.90 of US$5",
+          "waits": [
+            "the owner's pick of her body on the Picks page"
+          ]
+        },
+        {
+          "id": "gs-s1.2",
+          "name": "Her guns, the 30 mm, the heat shield and the small guided bomb, two tries each, inside the US$5 cap; her four propellers by script",
+          "waits": [
+            "her body picked (piece gs-s1.1)"
+          ]
+        },
+        {
+          "id": "gs-s1.3",
+          "name": "The export: three facings, paint masks, damage looks each cut to its part, her icon",
+          "waits": [
+            "her body picked (piece gs-s1.1)"
+          ]
+        },
+        {
+          "id": "gs-s1.4",
+          "name": "Ten icons by the local night run",
+          "waits": [
+            "the owner's go for a night run"
+          ]
+        }
+      ]
     },
     {
       "id": "gs-s2",
