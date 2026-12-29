@@ -1666,7 +1666,7 @@
       "the kitchen box": [{"key": "framework.work-looks", "variant": "PhobosCamp_KitchenBox"}]
     }},
     "2712": {"parts": {"fills from the pipe": [{"key": "framework.pipe-vehicle", "variant": "in", "detail": "PhobosLiquid_Chemfuel"}], "empties into it": [{"key": "framework.pipe-vehicle", "variant": "out", "detail": "PhobosLiquid_Chemfuel"}]}},
-    "2691": [{"key": "framework.pipe-any-edge", "variant": "PhobosPlant_FuelTank*"}, {"key": "framework.pipe-any-edge", "variant": "PhobosChemistry_GasHolder*"}],
+    "2691": [{"key": "framework.pipe-any-edge", "variant": "PhobosChemistry_FuelTank*"}, {"key": "framework.pipe-any-edge", "variant": "PhobosChemistry_GasHolder*"}],
     "2692": {"parts": {
       "kerosene": [{"key": "framework.pipe-edge-store", "variant": "kerosene", "detail": "PhobosLiquid_RocketKerosene"}],
       "oxygen": [{"key": "framework.pipe-edge-store", "variant": "oxygen", "detail": "PhobosLiquid_LiquidOxygen"}]
@@ -5362,7 +5362,7 @@
     "403": {"claims": "91f7921bb9", "read": "ta-s4 to ta-s6 session", "parts": {"both wheels of the axle are ordered": {"needs": "the parts ordered by one choice on one wheel"}, "with one done the axle's row says it waits for the other": {"owner": "words"}, "once both are in, the axle is matched": {"proof": "result", "evidence": ["vehicles.axle-matched"]}, "the axle then gains the effect": {"needs": "the tyres' factor on the vehicle before and after the second wheel"}}},
     "421": ["vehicles.held-mass"],
     "410": {"parts": {
-      "the crew opens the cross-feed on automatic": [{"key": "vehicles.crossfeed-opened", "detail": "automatic"}],
+      "the crew opens the cross-feed on automatic": [{"key": "vehicles.crossfeed-opened", "detail": "*automatic"}],
       "the player sets the cross-feed": [{"key": "vehicles.crossfeed-opened", "variant": "*"}],
       "a dry side stops its engine": ["vehicles.engine-starved"]
     }},
