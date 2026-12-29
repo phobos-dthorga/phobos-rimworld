@@ -207,9 +207,12 @@ By [export_ac130u.py](../export_ac130u.py), free, on the processor, 29 Dec 2026.
 
 ## Owed
 
-- The 105 mm gun laid on by the same exporter, once it is picked: a line in its `GUNS` table.
-
-- The 105 mm gun's two new tries, run by the owner from the Companion, and their pick.
+- The 105 mm gun's two new tries, run by the owner from the Companion, and their pick. **Still not made at 17:10 on 29 Dec 2026**; the dry run passes (two tries, at most US$0.30).
+- The 105 mm gun laid on by the same exporter, once it is picked, N being the picked try:
+  - A line in `GUNS`: `'Gun105': (G / 'ac130u-gun-105/ac130u-gun-105-N.png', 20.4, 2.2, 2.7)`.
+  - **Its whole length is 2.7 m** [A, for the owner to revise]. Chosen by laying its layout drawing, whose proportions the tries must copy, on the staged body at 2.5, 2.7, 2.9 and 3.2 m: at 2.7 the bright cylinder shows with
+    two whole straps and the gun looks heavier than the 40 mm; at 2.5 the third strap is cut by her side, and at 3.2 only one strap shows. The drawing was for measuring only and is on no card.
+  - On the preview cards: `Gun105` in `FITTED`, and beside the 30 mm too, since that gun replaces only the smaller two (GS22). The 40 mm's close view ends just where the 105 mm lies, so it needs moving or a view of its own.
 - The 105 mm gun's new tries to the art branches after the pick. All the rest is there (29 Dec 2026).
 - The ten icons: `ac130u-icons.json` asks for four tries of each on this PC, at no cost. **They are queued for the night of 29 to 30 Dec 2026** (the owner: "Queue them for tonight, yes, please"), and come up on
   the Picks page as each is finished.
