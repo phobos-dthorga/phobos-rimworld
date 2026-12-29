@@ -298,7 +298,7 @@ records". Each keeps its last status line.
 - [Soldiers keep their guns](soldiers-keep-their-guns.md) (19 Nov 2026): why soldiers fought with grenades under CE, and the fix. Built.
 - [Strategic submarine hand-off](strategic-submarine-handoff.md) (15 Dec 2026): starting rooms that close. Every step built.
 - [Territories hand-off](territories-handoff.md) (15 Dec 2026): where things are and gotchas for building territories. Both parts built.
-- [The Apache and Alligator](attack-helicopters.md) (22 Dec 2026): two attack helicopters in the fold; every third-party vehicle checked. Built.
+- [The Apache and Alligator](attack-helicopters.md) (22 Dec 2026): two attack helicopters in the fold, joined by the SuperCobra on 29 Dec; every third-party vehicle checked. Built.
 - [The C-130's hold and airdrops beside ours](c130-airdrops-beside-ours.md) (22 Dec 2026): weight, world-map drops, and our wind on their own. Built.
 - [The charge reserve](charge-reserve.md) (9 Dec 2026): loads switch off in order before a battery runs flat, keeping the start. Built.
 - [The Chinook and Caracal](transport-helicopters.md) (1 Dec 2026): two transport helicopters in the fold; real engines, hooks, bills. Built.

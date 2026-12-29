@@ -46,4 +46,57 @@
     </match>
   </Operation>
 
+  <!--
+    The SuperCobra's heavy rockets checked (Patches 0.68.0; PV3 of docs/development/potemkinvillager-updates-2026-12-29.md): Combat Extended's
+    132 mm M13 high explosive, standing in for the 127 mm Zuni, and her author's own white phosphorus one. **No cost of ours**: each recipe
+    makes four rockets of 43 kg from 344 steel (172 kg), four components and its filling, so both already cost what they weigh. The bench
+    is ours: the ammunition stamping machine, beside the machining table, as for the 57 mm rockets (Mods/AircraftMunitions). She carries no
+    guided missile, so the seeker head and the Hellfire are not hers.
+  -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="DMS_TableAmmoPrinter"]</xpath>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/RecipeDef[defName="MakeAmmo_132mmM13_HE"]/recipeUsers</xpath>
+          <match Class="PatchOperationAdd">
+            <success>Always</success>
+            <xpath>Defs/RecipeDef[defName="MakeAmmo_132mmM13_HE"]/recipeUsers</xpath>
+            <value>
+              <li>DMS_TableAmmoPrinter</li>
+            </value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <success>Always</success>
+            <xpath>Defs/RecipeDef[defName="MakeAmmo_132mmM13_HE"]</xpath>
+            <value>
+              <recipeUsers>
+                <li>DMS_TableAmmoPrinter</li>
+              </recipeUsers>
+            </value>
+          </nomatch>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/RecipeDef[defName="MakeAH1W_Ammo_132mmM13_WP"]/recipeUsers</xpath>
+          <match Class="PatchOperationAdd">
+            <success>Always</success>
+            <xpath>Defs/RecipeDef[defName="MakeAH1W_Ammo_132mmM13_WP"]/recipeUsers</xpath>
+            <value>
+              <li>DMS_TableAmmoPrinter</li>
+            </value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <success>Always</success>
+            <xpath>Defs/RecipeDef[defName="MakeAH1W_Ammo_132mmM13_WP"]</xpath>
+            <value>
+              <recipeUsers>
+                <li>DMS_TableAmmoPrinter</li>
+              </recipeUsers>
+            </value>
+          </nomatch>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+
 </Patch>

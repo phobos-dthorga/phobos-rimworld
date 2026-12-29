@@ -47,69 +47,8 @@
             <li>DMS_TableAmmoPrinter</li>
           </value>
         </li>
-        <!--
-          The 57 mm rockets the jet loads (AmmoSet_Harrier57mmRocket). These are RecipeDefs, not recipeMakers. CE's
-          AmmoInjector may add the fabricator itself, but only for ammo it counts as used, and vehicle turrets aren't
-          weapons with an ammo user. Naming it here makes sure, and AddDistinct and AllRecipes cope with it being there
-          twice. Thermobaric isn't in the jet's set.
-        -->
-        <li Class="PatchOperationConditional">
-          <xpath>Defs/RecipeDef[defName="MakeAmmo_57mmRocket_HE"]/recipeUsers</xpath>
-          <match Class="PatchOperationAdd">
-            <success>Always</success>
-            <xpath>Defs/RecipeDef[defName="MakeAmmo_57mmRocket_HE"]/recipeUsers</xpath>
-            <value>
-              <li>DMS_TableAmmoPrinter</li>
-            </value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <success>Always</success>
-            <xpath>Defs/RecipeDef[defName="MakeAmmo_57mmRocket_HE"]</xpath>
-            <value>
-              <recipeUsers>
-                <li>DMS_TableAmmoPrinter</li>
-              </recipeUsers>
-            </value>
-          </nomatch>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>Defs/RecipeDef[defName="MakeAmmo_57mmRocket_HEAT"]/recipeUsers</xpath>
-          <match Class="PatchOperationAdd">
-            <success>Always</success>
-            <xpath>Defs/RecipeDef[defName="MakeAmmo_57mmRocket_HEAT"]/recipeUsers</xpath>
-            <value>
-              <li>DMS_TableAmmoPrinter</li>
-            </value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <success>Always</success>
-            <xpath>Defs/RecipeDef[defName="MakeAmmo_57mmRocket_HEAT"]</xpath>
-            <value>
-              <recipeUsers>
-                <li>DMS_TableAmmoPrinter</li>
-              </recipeUsers>
-            </value>
-          </nomatch>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>Defs/RecipeDef[defName="MakeAmmo_Mongoose57mmRocket_AP"]/recipeUsers</xpath>
-          <match Class="PatchOperationAdd">
-            <success>Always</success>
-            <xpath>Defs/RecipeDef[defName="MakeAmmo_Mongoose57mmRocket_AP"]/recipeUsers</xpath>
-            <value>
-              <li>DMS_TableAmmoPrinter</li>
-            </value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <success>Always</success>
-            <xpath>Defs/RecipeDef[defName="MakeAmmo_Mongoose57mmRocket_AP"]</xpath>
-            <value>
-              <recipeUsers>
-                <li>DMS_TableAmmoPrinter</li>
-              </recipeUsers>
-            </value>
-          </nomatch>
-        </li>
+        <!-- The 57 mm rockets the jet loads are put there by Mods/AircraftMunitions/Patches/Munitions_Shared.xml since 0.68.0: the SuperCobra
+             loads them too. -->
       </operations>
     </match>
   </Operation>

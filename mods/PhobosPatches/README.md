@@ -4,7 +4,7 @@
 
 Fixes and patches for other authors' mods, each switched on only while that mod is active. It copies nothing from them. It covers
 **Harrier VTOL Attack Aircraft**, **Close Air Support: A-10 Warthog & Su-25 Frogfoot**, **Transport Helicopters: Chinook, Caracal & Griffon**, **Hind Helicopter Gunship**, **Mongoose Attack Helicopter**, **Attack
-Helicopters: AH-64 Apache and Ka-52 Alligator** and **Transport Aircraft: C-130 Hercules** by potemkinvillager, **UH-60M Black
+Helicopters: AH-64 Apache, Ka-52 Alligator and AH-1W SuperCobra** and **Transport Aircraft: C-130 Hercules** by potemkinvillager, **UH-60M Black
 Hawk** and **C-17 Globemaster III** by z3nt3, **InterRim Ballistic Missile** by Psionic Zephyr (its 1.7 fork by 49C-10), **RimPacts**, **RimMarket**, **Visit
 Settlements** by Nina.Goblin, **Vehicle Framework**, **Vanilla Expanded Framework**'s outposts, **Vanilla Factions Expanded -
 Classical**, **Nice Research Tab** by Andromeda, **Apex Mechanoids** by Mortis, **Spaceship Turret Hull** by MK and **Combat Extended** (with **Simple sidearms**
@@ -15,7 +15,7 @@ Nutrient Paste Expanded**'s drippers.
 One of House D'thorga's mods (also spelt dthorga). It replaces two earlier mods, merged into it on 7 November 2026: **D'thorga
 Vehicle Patches** and **D'thorga Missile Patches** ([why](../../docs/development/archive/mod-consolidation.md)).
 
-Version 0.67.3, built 29 December 2026 for House D'thorga.
+Version 0.68.0, built 29 December 2026 for House D'thorga.
 
 **How to play with it is in the player guide's [Patches chapter](../../docs/player-guide/patches.md).**
 
@@ -31,7 +31,7 @@ Version 0.67.3, built 29 December 2026 for House D'thorga.
 - **It replaces D'thorga Vehicle Patches and D'thorga Missile Patches: switch both off and this one on, in the same change.**
   RimSort warns if one is left on; your save needs nothing, and the missile settings carry over by themselves.
 - **Finish or cancel any half-built aircraft before installing or updating** (a Harrier, Black Hawk, C-17, A-10, Su-25, Chinook,
-  Caracal, Griffon, Hind, Mongoose, Apache, Alligator, C-130 or C-295 frame): a frame keeps what was delivered and then asks for the new list.
+  Caracal, Griffon, Hind, Mongoose, Apache, Alligator, SuperCobra, C-130 or C-295 frame): a frame keeps what was delivered and then asks for the new list.
 - **After a missile strike, wait for the message that the blast has spent itself before saving**: a blast still running when you
   save is forgotten on load.
 
@@ -68,7 +68,7 @@ Version 0.67.3, built 29 December 2026 for House D'thorga.
 - **A Harrier with avionics, hydraulics or wiring below about 35% cannot take off** until repaired, and on a hot day a heavy
   Harrier lands on a runway instead of hovering onto its pad (a D'thorga Framework setting). Keep **countermeasure cartridges** in
   storage for its **Chaff and flares** button.
-- **Rearming keeps to one kind of ammunition** (Harrier, Hind, Mongoose, Apache, Alligator, A-10, Su-25). To change kind, choose
+- **Rearming keeps to one kind of ammunition** (Harrier, Hind, Mongoose, Apache, Alligator, SuperCobra, A-10, Su-25). To change kind, choose
   it on the weapon.
 - **With Combat Extended:** allow the two bomb cases in machining bay hoppers that used to take heavy castings, and **rebuild
   turret hulls built before**, while the ship is landed. **A colonist who already has no gun anywhere needs one handed to them
@@ -89,7 +89,7 @@ One line each; the guide's [Patches chapter](../../docs/player-guide/patches.md)
 - **Harrier VTOL Attack Aircraft**: built from real parts, fourteen parts with flight controls that ground it when damaged, loads
   fully beside RimPacts, and its sortie's map stays open.
 - **UH-60M Black Hawk, C-17 Globemaster III, Close Air Support's A-10 and Su-25, the Chinook, the Caracal, the Griffon, the Hind,
-  the Mongoose, the Apache, the Alligator, the C-130 and the C-295**: built from real parts by role; the helicopters' flares are loaded
+  the Mongoose, the Apache, the Alligator, the SuperCobra, the C-130 and the C-295**: built from real parts by role; the helicopters' flares are loaded
   under Rearm and refuel too.
 - **With Combat Extended**: bombs, missiles and jamming pods that cost what they weigh, each bomb on a steel bomb case; bombs and
   rockets at The Dead Man's Switch's ammunition fabricator; soldiers who go back to their own guns, and sidearms that stop looping

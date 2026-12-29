@@ -11,7 +11,7 @@ Framework gives every vehicle.
 One of House D'thorga's mods (also spelt dthorga). **How to play it is in the player guide**: [working
 vehicles](../../docs/player-guide/working-vehicles.md) and [submarines](../../docs/player-guide/submarines.md).
 
-Version 0.193.2, built 29 December 2026 for House D'thorga.
+Version 0.194.0, built 29 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -116,7 +116,7 @@ systems](../../docs/player-guide/vehicle-systems.md)).
 | C-17 Globemaster III (C-17 Globemaster III) | Four real turbofans, fly-by-wire controls on hydraulics, full navigation, an autopilot, weather radar, a missile warner and 120 flare cartridges. **What its hold carries counts**: a hold full of vehicles makes it climb slowly and burn hard. Lose an engine and it pulls to that side, more for an outer one; each wing's tank feeds the two engines under it, with a cross-feed button. Modes, loading, airdrops and sounds are its author's. Built from real parts with D'thorga Patches |
 | C-130 Hercules and C-295 (Transport Aircraft: C-130 Hercules) | Real turboprops, four and two: lose one and the others carry on. A vehicle in the hold has its real weight and shows on the Hold tab. Hold, airdrops over a map, weapons and flares stay their author's. With D'thorga Framework's "Other authors' aircraft use D'thorga airdrops" on (off), they can also drop on the world map with packed parachutes |
 | Hind (Hind Helicopter Gunship), Mongoose (Mongoose Attack Helicopter) | Two turboshafts: lose one and the other carries the load and runs hot. The Hind takes a cargo hook rated at 2,400 kg; it flies across the map by itself and cannot fly water drop runs. The Mongoose takes no hook |
-| Apache and Alligator (Attack Helicopters: AH-64 Apache and Ka-52 Alligator) | Real twin turboshafts through a rotor drive: lose one and the other carries the load and runs hot. Full navigation, an autopilot, day and night sights, radar and a warning receiver. Weapons and flares stay their author's; with the flare dispensers fitted, those flares are the one stock our world-map side spends. Neither takes a cargo hook. Climate control |
+| Apache, Alligator and SuperCobra (Attack Helicopters: AH-64 Apache, Ka-52 Alligator and AH-1W SuperCobra) | Real twin turboshafts through a rotor drive: lose one and the other carries the load and runs hot. Full navigation, day and night sights and a warning receiver; the Apache and Alligator have an autopilot and radar too. Weapons and flares stay their author's; with the flare dispensers fitted, those flares are the one stock our world-map side spends. None takes a cargo hook. Climate control |
 | Cherokee (VVE - Tier 3) | Two turboshafts (the Chinook's real T55s), its rotor drive, and its lift checked before launch. A cargo hook rated at 11,800 kg (not with Cherokee Sling active); with a hook it can fly water drops, and its upholstery takes the litter kit |
 | Ka-27PS and Mi-38 (RimArrow: Search and Rescue), every variant | Two turboshafts, a rotor drive, hydraulic flight controls and their lift checked before launch. Each takes a cargo hook rated at 5,000 kg, so it can fly water drops, and its cabin fittings take the litter kit. The Ka-27's coaxial rotors need no tail rotor |
 | Louie (VVE - Tier 3), Mosquito (VVE) | One turboshaft each, lift checked before launch. The Louie takes a cargo hook rated at 1,814 kg; the Mosquito takes none |
@@ -127,7 +127,7 @@ systems](../../docs/player-guide/vehicle-systems.md)).
 | Steam locomotives (Trains of the Rim) | A boiler: hours to raise steam, a water glass, a tender or tanks to refill at a water stop, a fusible plug that melts if the water runs low. The Frisco follows the real 4500 class (a 68,000-litre tender), the tank engine the LB&SCR E2 ([special engines](../../docs/player-guide/vehicle-systems.md#special-engines)) |
 | Lightning (VVE - Tier 3) | Can run on batteries: turn on **The Lightning runs on batteries** in D'thorga Framework's settings and restart. It then charges parked over a powered conduit from the grid's stored energy (about five batteries' worth for a full charge) instead of taking chemfuel |
 | Vanilla Vehicles Expanded's vehicles | Real weights: bikes lighter, tanks far heavier, so cargo matters on a tank and hardly at all on a bike. Change any weight under Vehicle Framework's "Empty mass" |
-| L-ATV, MaxxPro, M1A2 SEP, M10 Booker, Harrier, A-10, Su-25, Prowler, Mongoose, Apache, Alligator, C-17, C-130, C-295, Goat shunter, and VVE - Tier 3's vehicles except the Springbok and the Louie | Climate control: the cab holds near 21 °C by itself |
+| L-ATV, MaxxPro, M1A2 SEP, M10 Booker, Harrier, A-10, Su-25, Prowler, Mongoose, Apache, Alligator, SuperCobra, C-17, C-130, C-295, Goat shunter, and VVE - Tier 3's vehicles except the Springbok and the Louie | Climate control: the cab holds near 21 °C by itself |
 | Dirtbike, Charley and Dinghy (VVE) | Open: they shelter nobody, and the crew feels the weather. Every other vehicle here has a closed cab with a heater and an air conditioner |
 
 Each figure's source is written beside it in the loadout files under `Mods/`: Oshkosh's and Allison's published figures for the

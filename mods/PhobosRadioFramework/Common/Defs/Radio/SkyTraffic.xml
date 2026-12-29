@@ -75,6 +75,7 @@
       <li>Mongoose_AttackHelicopter</li>
       <li>AH64_Helicopter</li>
       <li>Ka52_Helicopter</li>
+      <li>AH1W_Helicopter</li>
       <li>VVE_Warbird</li>
       <li>VVE_Goliath</li>
     </vehicles>
@@ -112,6 +113,7 @@
       <li>Mongoose_AttackHelicopter</li>
       <li>AH64_Helicopter</li>
       <li>Ka52_Helicopter</li>
+      <li>AH1W_Helicopter</li>
       <li>VVE_Warbird</li>
     </vehicles>
     <craft>

@@ -189,4 +189,96 @@
     </match>
   </Operation>
 
+  <!--
+    The 57 mm rockets at The Dead Man's Switch's ammunition stamping machine too, as well as at the machining table (the owner's request of
+    3 Nov 2026 for the Harrier's; moved here from its Fabricator_HarrierVtol.xml in 0.68.0, since the Mongoose and the AH-1W SuperCobra load
+    the same rockets, and thermobaric added, which is in the SuperCobra's set and not in the jet's). These are Combat Extended's RecipeDefs,
+    not recipeMakers, and the armour-piercing one is the Mongoose's own. Combat Extended adds its machine to the rockets it counts as used,
+    vehicles' turrets among them while its vehicle part is on [C: read in its code, 29 Dec 2026], but only while its own ammunition setting
+    is on. Naming the machine here makes sure, and the game copes with it being there twice. The machine exists only beside Combat Extended.
+  -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="DMS_TableAmmoPrinter"]</xpath>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/RecipeDef[defName="MakeAmmo_57mmRocket_HE"]/recipeUsers</xpath>
+          <match Class="PatchOperationAdd">
+            <success>Always</success>
+            <xpath>Defs/RecipeDef[defName="MakeAmmo_57mmRocket_HE"]/recipeUsers</xpath>
+            <value>
+              <li>DMS_TableAmmoPrinter</li>
+            </value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <success>Always</success>
+            <xpath>Defs/RecipeDef[defName="MakeAmmo_57mmRocket_HE"]</xpath>
+            <value>
+              <recipeUsers>
+                <li>DMS_TableAmmoPrinter</li>
+              </recipeUsers>
+            </value>
+          </nomatch>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/RecipeDef[defName="MakeAmmo_57mmRocket_HEAT"]/recipeUsers</xpath>
+          <match Class="PatchOperationAdd">
+            <success>Always</success>
+            <xpath>Defs/RecipeDef[defName="MakeAmmo_57mmRocket_HEAT"]/recipeUsers</xpath>
+            <value>
+              <li>DMS_TableAmmoPrinter</li>
+            </value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <success>Always</success>
+            <xpath>Defs/RecipeDef[defName="MakeAmmo_57mmRocket_HEAT"]</xpath>
+            <value>
+              <recipeUsers>
+                <li>DMS_TableAmmoPrinter</li>
+              </recipeUsers>
+            </value>
+          </nomatch>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/RecipeDef[defName="MakeAmmo_57mmRocket_Thermobaric"]/recipeUsers</xpath>
+          <match Class="PatchOperationAdd">
+            <success>Always</success>
+            <xpath>Defs/RecipeDef[defName="MakeAmmo_57mmRocket_Thermobaric"]/recipeUsers</xpath>
+            <value>
+              <li>DMS_TableAmmoPrinter</li>
+            </value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <success>Always</success>
+            <xpath>Defs/RecipeDef[defName="MakeAmmo_57mmRocket_Thermobaric"]</xpath>
+            <value>
+              <recipeUsers>
+                <li>DMS_TableAmmoPrinter</li>
+              </recipeUsers>
+            </value>
+          </nomatch>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/RecipeDef[defName="MakeAmmo_Mongoose57mmRocket_AP"]/recipeUsers</xpath>
+          <match Class="PatchOperationAdd">
+            <success>Always</success>
+            <xpath>Defs/RecipeDef[defName="MakeAmmo_Mongoose57mmRocket_AP"]/recipeUsers</xpath>
+            <value>
+              <li>DMS_TableAmmoPrinter</li>
+            </value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <success>Always</success>
+            <xpath>Defs/RecipeDef[defName="MakeAmmo_Mongoose57mmRocket_AP"]</xpath>
+            <value>
+              <recipeUsers>
+                <li>DMS_TableAmmoPrinter</li>
+              </recipeUsers>
+            </value>
+          </nomatch>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+
 </Patch>

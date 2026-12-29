@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
   <!--
-    The Apache's and the Alligator's blueprint costs cut to its shell (Patches 0.66.0); the parts bill (Defs/Bill_AttackHelicopters.xml) adds the engines, rotor drive, rotors, actuators, hydraulics,
+    The Apache's, the Alligator's and (Patches 0.68.0) the SuperCobra's blueprint costs, each cut to its shell (Patches 0.66.0); the parts bill (Defs/Bill_AttackHelicopters.xml) adds the engines, rotor drive, rotors, actuators, hydraulics,
     landing gear, tanks, electrics and avionics at start-up. D'thorga Patches loads after the aircraft's mod, so this replaces whichever cost
     its author's own patch left, with Vanilla Vehicles Expanded's engine blocks and car parts or without them. Shell figures authored. Steel
     stays first: Vehicle Framework reads a vehicle's first cost for its destruction sound.
   -->
-  <!-- Apache. Stock: 720 steel, 80 plasteel, 45 components, 8 advanced components, 3 engine blocks and 26 car parts (920, 145, 68 and 8 without Vanilla Vehicles Expanded). -->
+  <!-- Apache. Stock, as read on 22 Dec 2026 (its author has raised both since; the shells stay): 720 steel, 80 plasteel, 45 components, 8 advanced components, 3 engine blocks and 26 car parts (920, 145, 68 and 8 without Vanilla Vehicles Expanded). -->
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/Vehicles.VehicleBuildDef[defName="AH64_Helicopter_Blueprint"]/costList</xpath>
     <value>
@@ -28,6 +28,21 @@
         <Plasteel>100</Plasteel>
         <ComponentIndustrial>16</ComponentIndustrial>
         <ComponentSpacer>4</ComponentSpacer>
+      </costList>
+    </value>
+  </Operation>
+
+  <!-- SuperCobra (Patches 0.68.0). Stock, read 29 Dec 2026: 675 steel, 70 plasteel, 33 components, 6 advanced components, 3 engine blocks and
+       26 car parts (875, 135, 51 and 6). Her shell keeps her author's own step down from the Apache: 675 of the Apache's 835 steel that day,
+       70 of 95 plasteel, 33 of 52 components and 6 of 9 advanced, each taken of our Apache shell above. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleBuildDef[defName="AH1W_Helicopter_Blueprint"]/costList</xpath>
+    <value>
+      <costList>
+        <Steel>500</Steel>
+        <Plasteel>60</Plasteel>
+        <ComponentIndustrial>14</ComponentIndustrial>
+        <ComponentSpacer>3</ComponentSpacer>
       </costList>
     </value>
   </Operation>

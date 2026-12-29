@@ -29,6 +29,7 @@
       <li><vehicle>Mongoose_AttackHelicopter</vehicle><cruiseKmh>250</cruiseKmh></li> <!-- [A] AgustaWestland A129, its class -->
       <li><vehicle>AH64_Helicopter</vehicle><cruiseKmh>265</cruiseKmh></li>          <!-- [S] AH-64D: 143 kn (Aerocorner, Helis) -->
       <li><vehicle>Ka52_Helicopter</vehicle><cruiseKmh>260</cruiseKmh></li>          <!-- [S] Ka-52: sources give 250 to 270 km/h -->
+      <li><vehicle>AH1W_Helicopter</vehicle><cruiseKmh>274</cruiseKmh></li>          <!-- [S] AH-1W: 274 km/h (airforce-technology); FAS and AeroCorner give 152 kn, 282 -->
       <li><vehicle>RAH_Ka27PS_Vehicle</vehicle><cruiseKmh>230</cruiseKmh></li>       <!-- [A] Kamov Ka-27, its class -->
       <li><vehicle>RAH_Mi38_Vehicle</vehicle><cruiseKmh>285</cruiseKmh></li>         <!-- [A] Mil Mi-38, its class -->
     </aircraft>

@@ -103,7 +103,7 @@ Nine aircraft mods are brought into line with our vehicle systems. What our flig
 | UH-60 Black Hawk (`UH60Blackhawk`) | 350 steel, 120 plasteel, 10 components | None | Parts bill only |
 | C-17 Globemaster III (`C17Globemaster`) | 2,000 steel, 500 plasteel, 300 silver, 40 components | None | Parts bill only |
 | Mi-24 Hind, Mongoose (`HindHelicopter`, `MongooseHelicopter`) | 560/80/14; 450/60/12 | None | Missiles at real weight (below) |
-| Apache, Alligator (`AttackHelicopters`) | 620/80/22 + 5 advanced; 640/100/16 + 4 | None | Missiles at real weight (below) |
+| Apache, Alligator, SuperCobra (`AttackHelicopters`) | 620/80/22 + 5 advanced; 640/100/16 + 4; 500/60/14 + 3 | None | Missiles at real weight (below); the SuperCobra has none, and her rockets already cost what they weigh |
 | C-130 Hercules, C-295 (`C130Hercules`) | A shell and a parts bill | None | Parts bill only |
 
 Each cost is the airframe's shell; the engines, tanks, gear, hydraulics and avionics come from a parts bill by role

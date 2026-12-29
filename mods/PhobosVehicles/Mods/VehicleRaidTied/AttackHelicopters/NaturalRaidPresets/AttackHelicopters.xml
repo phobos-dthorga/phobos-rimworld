@@ -6,6 +6,7 @@
 
   The rules are the owner's of 8 Dec 2026: every land and air vehicle of the mods we tie into, outlanders and pirates, tiers like the first
   list's; aircraft fly in on raids, stand parked at settlements and outposts, and never lie in ambush. Heavy, as the Hind is. 
+  The SuperCobra joined on 29 Dec 2026 (Vehicles 0.194.0), heavy as her sisters: her author prices her nearer the Hind than the Mongoose.
   Agent choices [A], for the owner to revise: the tier, the kind of flight and the loadouts, from the vehicle's own upgrade tree.
 -->
 <VRF_NaturalRaidPreset formatVersion="2">
@@ -84,6 +85,41 @@
               </li>
             </upgradeLoadouts>
           </li>
+          <li>
+            <vehicleKindDefName>AH1W_Helicopter_PawnKind</vehicleKindDefName>
+            <enabled>true</enabled>
+            <combatPowerOverride>500</combatPowerOverride>
+            <minRaidPoints>2500</minRaidPoints>
+            <maxRaidPoints>0</maxRaidPoints>
+            <fuelPercent>100</fuelPercent>
+            <helicopterMode>true</helicopterMode>
+            <airVehicleType>Helicopter</airVehicleType>
+            <upgradeLoadouts>
+              <li>
+                <nodeKeys>
+                  <li>AH1W_LoadoutRockets</li>
+                  <li>AH1W_PlasteelArmour</li>
+                  <li>AH1W_FlareDispensers</li>
+                  <li>AH1W_PaintWoodland</li>
+                </nodeKeys>
+              </li>
+              <li>
+                <nodeKeys>
+                  <li>AH1W_LoadoutAllZuni</li>
+                  <li>AH1W_PlasteelArmour</li>
+                  <li>AH1W_FlareDispensers</li>
+                  <li>AH1W_PaintDarkGrey</li>
+                </nodeKeys>
+              </li>
+              <li>
+                <nodeKeys>
+                  <li>AH1W_LoadoutAllHydra</li>
+                  <li>AH1W_FlareDispensers</li>
+                  <li>AH1W_PaintDesertTan</li>
+                </nodeKeys>
+              </li>
+            </upgradeLoadouts>
+          </li>
         </vehicleEntries>
         <settlementVehicleEntries>
           <li>
@@ -152,6 +188,39 @@
               </li>
             </upgradeLoadouts>
           </li>
+          <li>
+            <vehicleKindDefName>AH1W_Helicopter_PawnKind</vehicleKindDefName>
+            <enabled>true</enabled>
+            <combatPowerOverride>500</combatPowerOverride>
+            <minRaidPoints>2500</minRaidPoints>
+            <maxRaidPoints>0</maxRaidPoints>
+            <fuelPercent>100</fuelPercent>
+            <upgradeLoadouts>
+              <li>
+                <nodeKeys>
+                  <li>AH1W_LoadoutRockets</li>
+                  <li>AH1W_PlasteelArmour</li>
+                  <li>AH1W_FlareDispensers</li>
+                  <li>AH1W_PaintWoodland</li>
+                </nodeKeys>
+              </li>
+              <li>
+                <nodeKeys>
+                  <li>AH1W_LoadoutAllZuni</li>
+                  <li>AH1W_PlasteelArmour</li>
+                  <li>AH1W_FlareDispensers</li>
+                  <li>AH1W_PaintDarkGrey</li>
+                </nodeKeys>
+              </li>
+              <li>
+                <nodeKeys>
+                  <li>AH1W_LoadoutAllHydra</li>
+                  <li>AH1W_FlareDispensers</li>
+                  <li>AH1W_PaintDesertTan</li>
+                </nodeKeys>
+              </li>
+            </upgradeLoadouts>
+          </li>
         </settlementVehicleEntries>
         <outpostVehicleEntries>
           <li>
@@ -216,6 +285,39 @@
                   <li>Ka52_LoadoutRockets</li>
                   <li>Ka52_FlareDispensers</li>
                   <li>Ka52_PaintAirForcePixel</li>
+                </nodeKeys>
+              </li>
+            </upgradeLoadouts>
+          </li>
+          <li>
+            <vehicleKindDefName>AH1W_Helicopter_PawnKind</vehicleKindDefName>
+            <enabled>true</enabled>
+            <combatPowerOverride>500</combatPowerOverride>
+            <minRaidPoints>2500</minRaidPoints>
+            <maxRaidPoints>0</maxRaidPoints>
+            <fuelPercent>100</fuelPercent>
+            <upgradeLoadouts>
+              <li>
+                <nodeKeys>
+                  <li>AH1W_LoadoutRockets</li>
+                  <li>AH1W_PlasteelArmour</li>
+                  <li>AH1W_FlareDispensers</li>
+                  <li>AH1W_PaintWoodland</li>
+                </nodeKeys>
+              </li>
+              <li>
+                <nodeKeys>
+                  <li>AH1W_LoadoutAllZuni</li>
+                  <li>AH1W_PlasteelArmour</li>
+                  <li>AH1W_FlareDispensers</li>
+                  <li>AH1W_PaintDarkGrey</li>
+                </nodeKeys>
+              </li>
+              <li>
+                <nodeKeys>
+                  <li>AH1W_LoadoutAllHydra</li>
+                  <li>AH1W_FlareDispensers</li>
+                  <li>AH1W_PaintDesertTan</li>
                 </nodeKeys>
               </li>
             </upgradeLoadouts>
@@ -295,6 +397,41 @@
               </li>
             </upgradeLoadouts>
           </li>
+          <li>
+            <vehicleKindDefName>AH1W_Helicopter_PawnKind</vehicleKindDefName>
+            <enabled>true</enabled>
+            <combatPowerOverride>500</combatPowerOverride>
+            <minRaidPoints>2500</minRaidPoints>
+            <maxRaidPoints>0</maxRaidPoints>
+            <fuelPercent>100</fuelPercent>
+            <helicopterMode>true</helicopterMode>
+            <airVehicleType>Helicopter</airVehicleType>
+            <upgradeLoadouts>
+              <li>
+                <nodeKeys>
+                  <li>AH1W_LoadoutRockets</li>
+                  <li>AH1W_PlasteelArmour</li>
+                  <li>AH1W_FlareDispensers</li>
+                  <li>AH1W_PaintWoodland</li>
+                </nodeKeys>
+              </li>
+              <li>
+                <nodeKeys>
+                  <li>AH1W_LoadoutAllZuni</li>
+                  <li>AH1W_PlasteelArmour</li>
+                  <li>AH1W_FlareDispensers</li>
+                  <li>AH1W_PaintDarkGrey</li>
+                </nodeKeys>
+              </li>
+              <li>
+                <nodeKeys>
+                  <li>AH1W_LoadoutAllHydra</li>
+                  <li>AH1W_FlareDispensers</li>
+                  <li>AH1W_PaintDesertTan</li>
+                </nodeKeys>
+              </li>
+            </upgradeLoadouts>
+          </li>
         </vehicleEntries>
         <settlementVehicleEntries>
           <li>
@@ -363,6 +500,39 @@
               </li>
             </upgradeLoadouts>
           </li>
+          <li>
+            <vehicleKindDefName>AH1W_Helicopter_PawnKind</vehicleKindDefName>
+            <enabled>true</enabled>
+            <combatPowerOverride>500</combatPowerOverride>
+            <minRaidPoints>2500</minRaidPoints>
+            <maxRaidPoints>0</maxRaidPoints>
+            <fuelPercent>100</fuelPercent>
+            <upgradeLoadouts>
+              <li>
+                <nodeKeys>
+                  <li>AH1W_LoadoutRockets</li>
+                  <li>AH1W_PlasteelArmour</li>
+                  <li>AH1W_FlareDispensers</li>
+                  <li>AH1W_PaintWoodland</li>
+                </nodeKeys>
+              </li>
+              <li>
+                <nodeKeys>
+                  <li>AH1W_LoadoutAllZuni</li>
+                  <li>AH1W_PlasteelArmour</li>
+                  <li>AH1W_FlareDispensers</li>
+                  <li>AH1W_PaintDarkGrey</li>
+                </nodeKeys>
+              </li>
+              <li>
+                <nodeKeys>
+                  <li>AH1W_LoadoutAllHydra</li>
+                  <li>AH1W_FlareDispensers</li>
+                  <li>AH1W_PaintDesertTan</li>
+                </nodeKeys>
+              </li>
+            </upgradeLoadouts>
+          </li>
         </settlementVehicleEntries>
         <outpostVehicleEntries>
           <li>
@@ -427,6 +597,39 @@
                   <li>Ka52_LoadoutRockets</li>
                   <li>Ka52_FlareDispensers</li>
                   <li>Ka52_PaintAirForcePixel</li>
+                </nodeKeys>
+              </li>
+            </upgradeLoadouts>
+          </li>
+          <li>
+            <vehicleKindDefName>AH1W_Helicopter_PawnKind</vehicleKindDefName>
+            <enabled>true</enabled>
+            <combatPowerOverride>500</combatPowerOverride>
+            <minRaidPoints>2500</minRaidPoints>
+            <maxRaidPoints>0</maxRaidPoints>
+            <fuelPercent>100</fuelPercent>
+            <upgradeLoadouts>
+              <li>
+                <nodeKeys>
+                  <li>AH1W_LoadoutRockets</li>
+                  <li>AH1W_PlasteelArmour</li>
+                  <li>AH1W_FlareDispensers</li>
+                  <li>AH1W_PaintWoodland</li>
+                </nodeKeys>
+              </li>
+              <li>
+                <nodeKeys>
+                  <li>AH1W_LoadoutAllZuni</li>
+                  <li>AH1W_PlasteelArmour</li>
+                  <li>AH1W_FlareDispensers</li>
+                  <li>AH1W_PaintDarkGrey</li>
+                </nodeKeys>
+              </li>
+              <li>
+                <nodeKeys>
+                  <li>AH1W_LoadoutAllHydra</li>
+                  <li>AH1W_FlareDispensers</li>
+                  <li>AH1W_PaintDesertTan</li>
                 </nodeKeys>
               </li>
             </upgradeLoadouts>
@@ -506,6 +709,41 @@
               </li>
             </upgradeLoadouts>
           </li>
+          <li>
+            <vehicleKindDefName>AH1W_Helicopter_PawnKind</vehicleKindDefName>
+            <enabled>true</enabled>
+            <combatPowerOverride>500</combatPowerOverride>
+            <minRaidPoints>2500</minRaidPoints>
+            <maxRaidPoints>0</maxRaidPoints>
+            <fuelPercent>100</fuelPercent>
+            <helicopterMode>true</helicopterMode>
+            <airVehicleType>Helicopter</airVehicleType>
+            <upgradeLoadouts>
+              <li>
+                <nodeKeys>
+                  <li>AH1W_LoadoutRockets</li>
+                  <li>AH1W_PlasteelArmour</li>
+                  <li>AH1W_FlareDispensers</li>
+                  <li>AH1W_PaintWoodland</li>
+                </nodeKeys>
+              </li>
+              <li>
+                <nodeKeys>
+                  <li>AH1W_LoadoutAllZuni</li>
+                  <li>AH1W_PlasteelArmour</li>
+                  <li>AH1W_FlareDispensers</li>
+                  <li>AH1W_PaintDarkGrey</li>
+                </nodeKeys>
+              </li>
+              <li>
+                <nodeKeys>
+                  <li>AH1W_LoadoutAllHydra</li>
+                  <li>AH1W_FlareDispensers</li>
+                  <li>AH1W_PaintDesertTan</li>
+                </nodeKeys>
+              </li>
+            </upgradeLoadouts>
+          </li>
         </vehicleEntries>
         <settlementVehicleEntries>
           <li>
@@ -574,6 +812,39 @@
               </li>
             </upgradeLoadouts>
           </li>
+          <li>
+            <vehicleKindDefName>AH1W_Helicopter_PawnKind</vehicleKindDefName>
+            <enabled>true</enabled>
+            <combatPowerOverride>500</combatPowerOverride>
+            <minRaidPoints>2500</minRaidPoints>
+            <maxRaidPoints>0</maxRaidPoints>
+            <fuelPercent>100</fuelPercent>
+            <upgradeLoadouts>
+              <li>
+                <nodeKeys>
+                  <li>AH1W_LoadoutRockets</li>
+                  <li>AH1W_PlasteelArmour</li>
+                  <li>AH1W_FlareDispensers</li>
+                  <li>AH1W_PaintWoodland</li>
+                </nodeKeys>
+              </li>
+              <li>
+                <nodeKeys>
+                  <li>AH1W_LoadoutAllZuni</li>
+                  <li>AH1W_PlasteelArmour</li>
+                  <li>AH1W_FlareDispensers</li>
+                  <li>AH1W_PaintDarkGrey</li>
+                </nodeKeys>
+              </li>
+              <li>
+                <nodeKeys>
+                  <li>AH1W_LoadoutAllHydra</li>
+                  <li>AH1W_FlareDispensers</li>
+                  <li>AH1W_PaintDesertTan</li>
+                </nodeKeys>
+              </li>
+            </upgradeLoadouts>
+          </li>
         </settlementVehicleEntries>
         <outpostVehicleEntries>
           <li>
@@ -638,6 +909,39 @@
                   <li>Ka52_LoadoutRockets</li>
                   <li>Ka52_FlareDispensers</li>
                   <li>Ka52_PaintAirForcePixel</li>
+                </nodeKeys>
+              </li>
+            </upgradeLoadouts>
+          </li>
+          <li>
+            <vehicleKindDefName>AH1W_Helicopter_PawnKind</vehicleKindDefName>
+            <enabled>true</enabled>
+            <combatPowerOverride>500</combatPowerOverride>
+            <minRaidPoints>2500</minRaidPoints>
+            <maxRaidPoints>0</maxRaidPoints>
+            <fuelPercent>100</fuelPercent>
+            <upgradeLoadouts>
+              <li>
+                <nodeKeys>
+                  <li>AH1W_LoadoutRockets</li>
+                  <li>AH1W_PlasteelArmour</li>
+                  <li>AH1W_FlareDispensers</li>
+                  <li>AH1W_PaintWoodland</li>
+                </nodeKeys>
+              </li>
+              <li>
+                <nodeKeys>
+                  <li>AH1W_LoadoutAllZuni</li>
+                  <li>AH1W_PlasteelArmour</li>
+                  <li>AH1W_FlareDispensers</li>
+                  <li>AH1W_PaintDarkGrey</li>
+                </nodeKeys>
+              </li>
+              <li>
+                <nodeKeys>
+                  <li>AH1W_LoadoutAllHydra</li>
+                  <li>AH1W_FlareDispensers</li>
+                  <li>AH1W_PaintDesertTan</li>
                 </nodeKeys>
               </li>
             </upgradeLoadouts>

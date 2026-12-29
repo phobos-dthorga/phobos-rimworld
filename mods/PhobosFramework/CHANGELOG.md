@@ -4,6 +4,23 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.985.0] - 2026-12-29 - Draft
+
+A cruise figure for Potemkin Villager's AH-1W SuperCobra: slice pv-s1 (PV3 of docs/development/potemkinvillager-updates-2026-12-29.md), on the owner's go of 29 Dec 2026 (card pv-supercobra: "Yes, as its own slice now"), in one commit with D'thorga Patches 0.68.0, Vehicles 0.194.0 and
+Signals and Society 0.600.0. The limit below was found on the way, is older than this version, and is not fixed here (PV9 of the same record). No setting is added, removed or given a new default.
+
+### Added
+
+- **The AH-1W SuperCobra crosses the world map at her real cruise speed**, about 274 km/h, with Attack Helicopters: AH-64 Apache, Ka-52 Alligator and AH-1W SuperCobra.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
+### Compatibility and limits
+
+- An upgrade that makes an aircraft faster adds more than its text says while Aircraft fly at real speeds between places is on: the SuperCobra's Viper Upgrade about 27 percent instead of 10, and Transport Helicopters' Chinook Block II about 23 instead of 9.
+
 ## [0.984.0] - 2026-12-29 - Draft
 
 One small part for a missile boat built to order (docs/development/strategic-submarine-order.md): slice sub-so-s2, on the owner's go of 29 Dec 2026, in one commit with D'thorga Submarines 0.43.0, which does the

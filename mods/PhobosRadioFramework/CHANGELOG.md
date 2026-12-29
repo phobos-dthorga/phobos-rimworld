@@ -5,6 +5,19 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.600.0] - 2026-12-29 - Draft
+
+Potemkin Villager's AH-1W SuperCobra in the sky traffic: slice pv-s1 (PV3 of docs/development/potemkinvillager-updates-2026-12-29.md), on the owner's go of 29 Dec 2026 (card pv-supercobra: "Yes, as its own slice now"), in one commit with D'thorga Patches 0.68.0, Vehicles 0.194.0 and Framework
+0.985.0. No setting is added, removed or given a new default.
+
+### Added
+
+- **The AH-1W SuperCobra flies in other factions' skies**, on patrol or looking around, while Attack Helicopters: AH-64 Apache, Ka-52 Alligator and AH-1W SuperCobra is on.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.599.0] - 2026-12-29 - Draft
 
 Our radars and jammers count aboard a ship in Hard Burn's fights (docs/development/hard-burn-review-2026-12-29.md, HB10): slice hb-s2, on the owner's answer of 29 Dec 2026 to the card hb-ship-systems, "Radars

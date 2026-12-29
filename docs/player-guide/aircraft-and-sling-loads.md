@@ -318,7 +318,7 @@ with the load on**.
 and can hurt people in its seats. **It comes down at a crash site only if it can no longer fly.** ([Over a map](#shot-down-over-a-map) it is another matter.)
 
 - **A prompt names the danger** before you send it near one.
-- **Warning receivers** (the Harrier, Hind, Mongoose, Apache, Alligator, Chinook and Caracal) tell you when a radar tracks, locks on or
+- **Warning receivers** (Harrier, Hind, Mongoose, Apache, Alligator, SuperCobra, Chinook, Caracal) tell you when a radar tracks, locks on or
   launches, and **sound a tone** when a guided missile is launched at your aircraft.
 - **Launch warners** (the Osprey, Spartan, C-17, Hercules and Black Hawk) still see a launch while that receiver is jammed or shot out.
 - **Low flyers are seen later**: helicopters and the low cruise stay under the radar's horizon longer.
@@ -382,7 +382,7 @@ answers claims to be flying for another faction, one the enemy is not at war wit
    receiver they go in time and work better; without, they go late and work half as well.
 
 - **60 in a Harrier, 128 in a Hind**; the Chinook (120) and Caracal (60) once their **Self-Protection Suite** is fitted.
-- **The Apache, Alligator and Griffon use their own flares instead**, once their flare dispensers are fitted. Ours are never loaded.
+- **The Apache, Alligator, SuperCobra and Griffon use their own flares**, once their flare dispensers are fitted. Ours are never loaded.
 - **Over a map, press the salvo button, or switch on "Automatic chaff and flares"** (off to start): it fires a salvo whenever anything
   is fired at the aircraft, unless one is already in the air, so **it uses cartridges fast**. A missile fired while the salvo is in the
   air may go for it, a rocket may go for a flare, and bullets are only dodged.

@@ -4,7 +4,7 @@
   <name>D'thorga Patches</name>
   <author>Phobos A. D'thorga</author>
   <url>https://github.com/phobos-dthorga/phobos-rimworld</url>
-  <modVersion>0.67.3</modVersion>
+  <modVersion>0.68.0</modVersion>
   <description>Fixes and patches for other authors' mods, each switched on only while that mod is active. It copies nothing from them. It replaces D'thorga Vehicle Patches and D'thorga Missile Patches: switch those off when you switch this on.
 
 Harrier VTOL Attack Aircraft:
@@ -27,7 +27,7 @@ Transport Helicopters: Chinook &amp; Caracal:
 
 Both helicopters built from real parts by role: two turbines, their rotor drives and rotors, actuators, hydraulics, landing gear, tanks, electrics and avionics, in place of engine blocks and car parts. Their flares can also be loaded under Rearm and refuel.
 
-Hind Helicopter Gunship, Mongoose Attack Helicopter, and Attack Helicopters: AH-64 Apache and Ka-52 Alligator:
+Hind Helicopter Gunship, Mongoose Attack Helicopter, and Attack Helicopters: AH-64 Apache, Ka-52 Alligator and AH-1W SuperCobra:
 
 Each helicopter built from real parts by role in the same way, in place of engine blocks and car parts. Their rearming works under Rearm and refuel too, and with Combat Extended their guided missiles cost what they weigh.
 

@@ -49,7 +49,7 @@ The **Drop Tanks** upgrade costs 2 fuel tanks, 20 steel and 2 components.
 
 ### Rearming
 
-**Rearming tops up the kind already loaded**, for the Harrier, Hind, Mongoose, Apache, Alligator, A-10 and Su-25. **To change kind, choose it on the
+**Rearming tops up the kind already loaded**, for the Harrier, Hind, Mongoose, Apache, Alligator, SuperCobra, A-10 and Su-25. **To change kind, choose it on the
 weapon.** If that kind runs out, a part-full magazine waits.
 
 ### Hovering onto its pad
@@ -93,7 +93,7 @@ weapon.** If that kind runs out, a part-full magazine waits.
 | **Chinook and Caracal** (potemkinvillager) | Two turbines, rotor drives and rotors, actuators, hydraulics, gear, tanks, electrics, avionics. Their flares load under **Rearm and refuel** too |
 | **Griffon** (potemkinvillager) | Two power sections, rotor drives and rotors, actuators, hydraulics, landing skids, a tank, electrics, avionics |
 | **Hind and Mongoose** (potemkinvillager) | Two turbines, rotor drives and rotors, actuators, hydraulics, gear, tanks, electrics, avionics |
-| **Apache and Alligator** (potemkinvillager) | As the Hind's; the Alligator has one gearbox for both rotors, and no tail drive |
+| **Apache, Alligator and SuperCobra** (potemkinvillager) | As the Hind's; the Alligator has one gearbox for both rotors, and no tail drive; the SuperCobra stands on skids |
 | **C-130 Hercules and C-295** (potemkinvillager) | Four turboprops on the C-130, two on the C-295; actuators, landing gear, tanks, electrics, hydraulics, avionics |
 | **C-17 Globemaster III** (z3nt3) | Four turbofans with a generator each, four hydraulic systems, three landing gear, a tank in each wing, electrics, avionics, and silver for its wiring. Its fuel goes in its tanks, not into its build |
 | **A-10 and Su-25** (Close Air Support) | Turbines, landing gear, tanks, generators, hydraulics, avionics, wiring, pylons and the gun; Construction 10 |
@@ -160,8 +160,8 @@ Combat Extended nothing here changes.
 
 ## Bombs and rockets at the ammunition fabricator
 
-**With The Dead Man's Switch and Combat Extended, all five bombs and the three kinds of 57 mm rocket** (the Harrier's, Hind's and
-Mongoose's) are bills at its **ammunition fabricator** too, for half the machining table's work, with no colonist standing at the
+**With The Dead Man's Switch and Combat Extended, all five bombs, the four kinds of 57 mm rocket** (the Harrier's, Hind's, Mongoose's and
+SuperCobra's) **and the SuperCobra's two heavy rockets** are bills at its **ammunition fabricator** too, for half the machining table's work, with no colonist standing at the
 machine. It draws 1,000 W running.
 
 - **A colonist still loads it and collects the result**: Crafting's "Operate Machine", with the bill's skill (6 for a Mk. 82, 7 for a

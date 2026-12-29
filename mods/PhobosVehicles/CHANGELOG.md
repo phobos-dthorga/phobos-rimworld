@@ -4,6 +4,22 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.194.0] - 2026-12-29 - Draft
+
+Potemkin Villager's AH-1W SuperCobra given what his Apache and Alligator were given on 22 Dec 2026: slice pv-s1 (PV3 of docs/development/potemkinvillager-updates-2026-12-29.md, with each figure's source), on the owner's go of 29 Dec 2026 (card pv-supercobra: "Yes, as its own slice now"), in
+one commit with D'thorga Patches 0.68.0, Framework 0.985.0 and Signals and Society 0.600.0. Her engines' continuous rating is from memory, and her raid tier and loadouts and her missing autopilot are the agent's, for
+the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **The AH-1W SuperCobra flies on her real engines**: two turboshafts through a rotor drive, so with one out the other carries on, running hot. She has full navigation, night sights, a warning receiver and climate control, but no radar and no autopilot; an autopilot can be fitted. Needs Attack Helicopters: AH-64 Apache, Ka-52 Alligator and AH-1W SuperCobra.
+- **Her own flares protect her across the world map**, once her flare dispensers are fitted.
+- **She can come in raids**, with VehicleRaid Framework: outlanders and pirates bring her in the largest, and keep her at their settlements and outposts.
+
+### Save compatibility
+
+- Safe mid-game. A SuperCobra already built gains a main rotor gearbox at full health.
+
 ## [0.193.2] - 2026-12-29 - Draft
 
 Found in the review of potemkinvillager's updates of 22 to 29 Dec 2026 (docs/development/potemkinvillager-updates-2026-12-29.md, PV1), which the owner asked for, in one commit with D'thorga Patches 0.67.3. The

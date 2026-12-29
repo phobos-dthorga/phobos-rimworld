@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!--
-    What the Apache and the Alligator are built from, by role (Patches 0.66.0; docs/development/attack-helicopters.md), as
-    the Black Hawk and Transport Helicopters' three are. The blueprint's cost is cut to its shell (Patches/Cost_AttackHelicopters.xml); each role is filled
+    What the Apache, the Alligator and (Patches 0.68.0) the SuperCobra are built from, by role (Patches 0.66.0;
+    docs/development/archive/attack-helicopters.md), as the Black Hawk and Transport Helicopters' three are. The blueprint's cost is cut to its shell (Patches/Cost_AttackHelicopters.xml); each role is filled
     at start-up by an installed mod's part where it suits the helicopter's weight, and by ours otherwise. Counts follow the type's usual
     layout [from memory, unverified]; the battery, wiring and tank counts are authored.
   -->
@@ -54,6 +54,36 @@
       <HydraulicPump>2</HydraulicPump>
       <HydraulicLines>1</HydraulicLines>
       <LandingGear>3</LandingGear>
+      <FuelTank>2</FuelTank>
+      <Alternator>2</Alternator>
+      <Battery>1</Battery>
+      <Wiring>1</Wiring>
+      <Avionics>1</Avionics>
+    </parts>
+  </Phobos.VehicleSystems.PhobosVehicleBillDef>
+
+  <!--
+    The AH-1W (Patches 0.68.0; PV3 of docs/development/potemkinvillager-updates-2026-12-29.md): two turboshafts; the combining and main
+    gearboxes and the tail drive, counted as two as the Apache's are; the two-bladed main rotor and the tail rotor; three main servos and a
+    tail servo; two hydraulic systems; skids, not wheels, counted as two gear parts as the Griffon's are; two fuel cells, one ahead of the
+    other; a generator on each engine side.
+  -->
+  <Phobos.VehicleSystems.PhobosVehicleBillDef>
+    <defName>PhobosBill_AH1W</defName>
+    <label>SuperCobra parts</label>
+    <target>AH1W_Helicopter_Blueprint</target>
+    <tags>
+      <li>Turbine</li>
+    </tags>
+    <parts>
+      <Engine1>1</Engine1>
+      <Engine2>1</Engine2>
+      <RotorDrive>2</RotorDrive>
+      <RotorBlades>2</RotorBlades>
+      <Actuator>4</Actuator>
+      <HydraulicPump>2</HydraulicPump>
+      <HydraulicLines>1</HydraulicLines>
+      <LandingGear>2</LandingGear>
       <FuelTank>2</FuelTank>
       <Alternator>2</Alternator>
       <Battery>1</Battery>

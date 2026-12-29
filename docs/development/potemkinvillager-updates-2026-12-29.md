@@ -4,7 +4,8 @@
 0.193.2; test row 3458). **The owner answered all four cards the same day, each as the agent leaned** ([the cards,
 answered](#the-cards-answered)), and each answer is the go for its slice: `pv-s1` (the SuperCobra) and `pv-s2` (marking for artillery
 from the air) in `config/designs/pv.json`, `pf-s4` (the queue for a busy strip) in the aeroplane flight list, and a new row, JA15, in
-the F-35B's air to air (`f35-s7`). None of the four is built yet.
+the F-35B's air to air (`f35-s7`). **The SuperCobra is built** (D'thorga Patches 0.68.0, Vehicles 0.194.0; [what she was
+given](#pv3-as-built-the-supercobra), test rows 3495 to 3499); the other three are not yet. Building her brought out PV9, below, which is not fixed.
 
 The owner asked (29 Dec 2026): "see if anything of ours needs changing, or anything new of his needs adapting towards". The same
 request asked about Hard Burn, which has [a record of its own](hard-burn-review-2026-12-29.md), written the same day.
@@ -18,8 +19,8 @@ request asked about Hard Burn, which has [a record of its own](hard-burn-review-
   reading what his new code does.
 - **His framework no longer slows the start.** It cost 88 s a launch on 7 Dec and up to 195 s by 16 Dec; it now costs about 3.5 s
   ([tool] `startup-impact.py`, six launches of 29 Dec). The report we drafted for him is no longer needed (PV8).
-- **His Attack Helicopters gained a third aircraft, the AH-1W SuperCobra**, which our parts and loadouts do not cover (PV3). The mod is
-  switched off in the owner's list today.
+- **His Attack Helicopters gained a third aircraft, the AH-1W SuperCobra**, now covered as her sisters are (PV3). The mod is switched off
+  in the owner's list today.
 - **His mods have no public code repository**, only documents. The code facts below come from decompiles of the builds on the owner's
   PC, kept outside the repository, and are told in our own words. Nothing of his is copied.
 
@@ -107,6 +108,56 @@ PV3 to PV6 were each a question for the owner, and all four are answered: [the c
 tick), and three sliders, **jet**, **transport** and **helicopter evasion**, each −40 to +40 points in steps of 5. Ours scales whatever
 they leave.
 
+### PV3 as built: the SuperCobra
+
+Built 29 Dec 2026 (slice `pv-s1`): D'thorga Patches 0.68.0 (build cost, rockets), Vehicles 0.194.0 (systems, raids), Framework 0.985.0
+(cruise speed), Signals and Society 0.600.0 (sky traffic). Test rows 3495 to 3499. **All of it loads only while his mod is on.** His Defs
+were read from the Workshop folder (his build 2026-12-29g); nothing of his was run.
+
+Marks: [S] secondary source, [M] from memory and unverified, [A] authored by the agent, for the owner to revise.
+
+| | AH-1W SuperCobra |
+| --- | --- |
+| Engines | Two T700-GE-401 of 1,690 shp [S: FAS, airforce-technology, AeroCorner; Flight International gives 1,625], taken as the thirty-minute rating over 1,437 shp maximum continuous [both M: no page read gives the ratings]; 1,280 kW, about 1,717 shp, on one engine [S: Flight International], for 2.5 minutes [A]. Temperature limits are the Apache's engine's [A] |
+| Empty weight | 4,634 kg [S: FAS; AeroCorner 4,627; 4,820 as flown with the night sights, Flight International] |
+| Full fuel | 946 kg [S: FAS; AeroCorner 900] |
+| Gearbox limit | 1,520 kW [S: Flight International], so 0.71 of both engines' continuous power |
+| Ceiling | 4,720 m [S: FAS, "more than", and 3,660 m on one engine]. AeroCorner and airforce-technology give 3,700 and 3,720 m, which looks like that second figure; AeroCorner adds that Jane's gives more than 4,572 m |
+| Cruise | 274 km/h [S: airforce-technology; FAS and AeroCorner give 282] |
+| Avionics | Full navigation, day and night sights, a warning receiver. **No radar**, as her author has it. No autopilot: she has a stability system only [M]; D'thorga Framework's autopilot kit gives her one |
+| Shell | 500 steel, 60 plasteel, 14 components, 3 advanced [A]: his own step down from the Apache (675 of 835 steel, and so on), taken of our Apache's shell |
+| Parts | As the Apache's, but skids counted as two gear parts, as the Griffon's are [A] |
+| In raids | Heavy, from the largest [A]: her author prices her nearer the Hind than the Mongoose |
+
+- **More engine than gearbox.** Her gearbox takes only 0.71 of what both engines give, and one engine alone gives 0.6: losing one costs her
+  little. The Apache's gearbox takes 0.85 and one of its engines gives 0.58.
+- **Her rockets against our fabricator bills** [read in his and Combat Extended's Defs]: she carries **no guided missile**, so our seeker
+  head and Hellfire are not hers. Her heavy rockets are Combat Extended's 132 mm M13 and a white phosphorus one of his own: four rockets
+  of 43 kg from 344 steel (172 kg) and their filling, so **both already cost what they weigh**, and no cost of ours is put on them.
+- **The bench was the gap.** Our patch named the ammunition fabricator for three kinds of 57 mm rocket, and loaded only beside the
+  Harrier. It now sits with the munitions several aircraft share, with the thermobaric rocket added, which her set has and the jet's has
+  not; her two heavy rockets are named beside his mod.
+- **Left to her author:** weapons, sights, flares, upgrade tree, sounds and pictures. His flares are the one stock, as on her sisters.
+- **Risk: none of its own.** She follows the systems and settings every other helicopter has. No setting is added.
+
+**Sources**, read 29 Dec 2026: [FAS, AH-1 Cobra](https://man.fas.org/dod-101/sys/ac/ah-1.htm);
+[airforce-technology, AH-1W/AH-1Z](https://www.airforce-technology.com/projects/ah1w-supercobra/);
+[AeroCorner, AH-1W](https://aerocorner.com/aircraft/bell-ah-1-supercobra/) and
+[AH-1Z](https://aerocorner.com/aircraft/ah-1z-viper/); [Flight International, 4 January 1995, "Powering the
+SuperCobra"](https://www.flightglobal.com/archive/1995/01/powering-the-supercobra/).
+
+### PV9. An upgrade that adds speed adds too much (found 29 Dec 2026, not fixed)
+
+- **What you would see:** his **Viper Upgrade** says "about 10% faster". With **Aircraft fly at real speeds between places** on (it is, to
+  start with), she goes from 274 to about 349 km/h, 27 % faster. Transport Helicopters' Chinook has the same with **Block II**: about 23 %,
+  where its author means 9 %.
+- **Why:** each node adds a flat amount to his own flight speed of 10. Our real speeds put about 3.7 in place of that 10 and leave the
+  nodes' amounts alone (`WorldSpeeds`) [code], so the same +1 counts for about three times as much. The range grows with it.
+- **The fix:** scale what a node adds by the same factor as the speed itself. The Viper then cruises at 301 km/h; pages give the real AH-1Z
+  257 to 296 [S: AeroCorner, Wikipedia]. These are the only two upgrade trees in the owner's Workshop folder that add flight speed.
+- **Why it is not in this slice:** it is a fault of the Framework's speed table, not of the SuperCobra, and it changes the Chinook too. It
+  is offered to the owner as work of its own.
+
 ## The cards, answered
 
 All four [O], 29 Dec 2026, on the Decisions page, each as the agent leaned. The owner's message of the same day, "do what you can to
@@ -123,7 +174,7 @@ process them here and handoff the rest to the appropriate sessions", sends each 
 
 | Slice | What it builds | Rows | Waits for |
 | --- | --- | --- | --- |
-| `pv-s1` | **The AH-1W SuperCobra in the fold**: shell cost and parts bill, loadout with her real engines, cruise figures, self-protection node, sky traffic, a raid preset, and her rockets and missiles checked against our fabricator bills | PV3 | Nothing: the answer is the go |
+| `pv-s1` (**built**, 29 Dec 2026) | **The AH-1W SuperCobra in the fold**: shell cost and parts bill, loadout with her real engines, cruise figures, self-protection node, sky traffic, a raid preset, and her rockets and missiles checked against our fabricator bills | PV3 | Nothing: the answer is the go |
 | `pf-s4` (list `pf`) | **A queue for a busy strip**: row PF13 of [aeroplane flight](aeroplane-flight.md#pf13-a-queue-for-a-busy-strip-added-29-dec-2026) | PV4, PF13 | Nothing: the answer is the go |
 | `pv-s2` | **An aircraft marks for artillery**, below | PV5 | Nothing: the answer is the go |
 | `f35-s7` (list `f35`) | Row JA15 of [the F-35B's air to air](vehicle-f35b-air-to-air.md): air targets both ways with his aircraft | PV6 | That slice's own go, not given |
@@ -177,6 +228,8 @@ process them here and handoff the rest to the appropriate sessions", sends each 
 
 ## Who chose what
 
+- **Agent choices on building PV3 (29 Dec 2026), for the owner to revise:** her shell, her parts' counts, no autopilot, her raid tier and
+  loadouts, taking FAS's ceiling over the lower one, and leaving PV9 out of her slice.
 - **The owner:** the review itself; "build a dodge" for these jets (21 Nov 2026); his aircraft stay as they are beside ours; the four
   answers in [the cards, answered](#the-cards-answered).
 - **Agent choices of 29 Dec 2026, on the answers:** reading each answer as its slice's go, since each card described the whole of what

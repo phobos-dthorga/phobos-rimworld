@@ -6,6 +6,25 @@ says the owner tested it.
 
 ## [Unreleased]
 
+## [0.68.0] - 2026-12-29 - Draft
+
+Potemkin Villager's AH-1W SuperCobra given what his Apache and Alligator were given on 22 Dec 2026: slice pv-s1 (PV3 of docs/development/potemkinvillager-updates-2026-12-29.md), on the owner's go of 29 Dec 2026 (card pv-supercobra: "Yes, as its own slice now"), in one commit with
+D'thorga Vehicles 0.194.0, Framework 0.985.0 and Signals and Society 0.600.0. Her shell's steel, plasteel and components, and her parts' counts, are the agent's, for the owner to revise. Her rockets were checked and
+already cost what they weigh. No setting is added, removed or given a new default.
+
+### Added
+
+- **The AH-1W SuperCobra is built from real parts**: two engines, rotors, gearboxes, landing skids, tanks and avionics on a bare shell, in place of engine blocks and car parts. Needs Attack Helicopters: AH-64 Apache, Ka-52 Alligator and AH-1W SuperCobra.
+- **Her two heavy rockets can be made at The Dead Man's Switch's ammunition fabricator too**, with Combat Extended.
+
+### Changed
+
+- **57 mm rockets are bills at the ammunition fabricator beside every helicopter that fires them**, the Hind, the Mongoose and the SuperCobra, where until now it took the Harrier. Thermobaric ones are there now too.
+
+### Save compatibility
+
+- Safe mid-game. A SuperCobra already built keeps working. **Finish or cancel a half-built SuperCobra before updating**: it would ask for the new parts on top of what was delivered.
+
 ## [0.67.3] - 2026-12-29 - Draft
 
 Found in the review of potemkinvillager's updates of 22 to 29 Dec 2026 (docs/development/potemkinvillager-updates-2026-12-29.md, PV1 and PV2), which the owner asked for. In one commit with D'thorga Vehicles

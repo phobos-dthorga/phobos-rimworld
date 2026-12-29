@@ -62,7 +62,7 @@
 
   <Phobos.Framework.Setup.PhobosTieInDef>
     <defName>PhobosTieIn_PatchesAttackHelicopters</defName>
-    <description>Its Apache and Alligator are built from a bare shell plus engines, rotors, avionics and other parts made separately. With Combat Extended, their missiles are made from what they weigh.</description>
+    <description>Its Apache, Alligator and SuperCobra are built from a bare shell plus engines, rotors, avionics and other parts made separately. With Combat Extended, the Apache's and Alligator's missiles are made from what they weigh, and the SuperCobra's rockets can be made at The Dead Man's Switch's ammunition fabricator too.</description>
     <packageIds><li>potemkinvillager.attackhelicopters</li></packageIds>
   </Phobos.Framework.Setup.PhobosTieInDef>
 

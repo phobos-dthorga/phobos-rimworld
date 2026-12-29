@@ -27,6 +27,13 @@
       },
       "rows": [
         "PV3"
+      ],
+      "tests": ["3495", "3496", "3497", "3498", "3499"],
+      "built": [
+        {"mod": "PhobosPatches", "version": "0.68.0"},
+        {"mod": "PhobosVehicles", "version": "0.194.0"},
+        {"mod": "PhobosFramework", "version": "0.985.0"},
+        {"mod": "PhobosRadioFramework", "version": "0.600.0"}
       ]
     },
     {
