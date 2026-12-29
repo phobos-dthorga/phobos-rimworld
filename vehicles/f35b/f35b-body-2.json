@@ -1,0 +1,45 @@
+{
+  "file": "f35b-body-2.png",
+  "sha256": "6d039e2cffc86038fbf02da2d73124ad329009ca93a577e24582b28d9fcbf066",
+  "date": "2026-12-30T03:07:49",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. The aircraft's centre line runs straight up the canvas. Show no vertical front or side faces.\n\nBACKGROUND: plain pure white, the same everywhere. No black, no dark backdrop, no vignette, no gradient, no glow, no halo and no rim light. The white touches the aircraft's black outline directly on every side.\n\nCreate an ORIGINAL game vehicle sprite of one single-seat, single-engined modern stealth jet fighter for a hard-scrabble frontier colony, parked on the ground, alone, with every door and hatch SHUT. Nothing else is in the picture: no weapons, no missiles, no pylons, no fuel tanks, no pilot, no flame, no ground.\n\nImage 1 is our approved transport aircraft from the same maker: match its outline weight, its shading, its finish and its amount of panel detail only. Do NOT copy its shape or its layout: it is a straight-winged propeller aeroplane, and this aircraft is a swept, angular jet. Image 2 is this aircraft's plan, drawn to scale: keep its layout and its proportions exactly, part for part, and redraw every part in the finish of Image 1 with real detail.\n\nPortrait canvas. The aircraft is centred and its length fills nine tenths of the canvas height. North facing: the pointed nose at the TOP edge, the tail at the BOTTOM edge. The left and right halves mirror each other.\n\nIts parts, from front to back:\n1. The nose: a sharp, smooth, pointed cone of plain darker grey, with a fine sawtooth line where it meets the body.\n2. The canopy: one smooth teardrop bubble of dark glass with a faint golden tint, on the centre line, with a thin frame line across it near its front.\n3. Two air intakes, one on each side behind the canopy: from above each is only a slanted front edge with a thin dark shadow behind it, where the body steps out wider.\n4. Directly behind the canopy, on the centre line, ONE LARGE SHUT DOOR: a big rounded panel, nearly as wide as the canopy is long, lying flat and closed, with a hinge line along its rear edge. It covers a fan. No fan, no hole and no blades can be seen.\n5. Behind that, TWO SMALL SHUT DOORS side by side on the centre line, flat and closed.\n6. The body: a broad, flat, smooth back with straight, angular panel lines, and thin sawtooth edges on the larger panels.\n7. The wings: one on each side, wide where they meet the body, their front edges swept back at a steep angle, their back edges slanting gently forward, with clipped square tips; one long flap along each back edge.\n8. Two fins, one on each side near the tail, leaning outward: from above each is a narrow swept blade, darker than the body.\n9. Two tailplanes, one on each side at the very back: flat angular surfaces with clipped tips, reaching a little further back than the nozzle.\n10. The engine nozzle, on the centre line between the tailplanes: a short round nozzle of dark metal petals with a sawtooth back edge, pointing straight back. No flame and no glow.\n\nMaterials: medium neutral grey skin with slightly lighter grey bands along the panel edges, a darker grey nose cone, dark golden-brown canopy glass, dark metal nozzle. No second paint colour, no stripe, no camouflage.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean panels, many small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art, not a blueprint.\n\nNo weapons, missiles, bombs, pylons, pods, external tanks, probes, antennas, pilot, people, open doors, open hatches, fan blades, propellers, flame, exhaust, dust, dirt, damage, text, letters, numbers, logos, flags, roundels, stars, warning triangles, dials, screens or lamps. No floor, ground, runway, shadow outside the aircraft, perspective, tilt or visible side faces. Top surfaces only.",
+  "seed": 2,
+  "size": [
+    3072,
+    4096
+  ],
+  "request_file": "assets/phobos-vehicles/requests/f35b-paid.json",
+  "generator": "Google Nano Banana Pro (Gemini 3 Pro Image), with references, through fal.ai (paid per image)",
+  "engine": "fal",
+  "model": "fal-ai/nano-banana-pro/edit",
+  "seed_note": "an attempt number naming the file, also sent to the model as its seed",
+  "ai_disclosure": "Made with generative AI: Google Nano Banana Pro (Gemini 3 Pro Image), with references, through fal.ai, prompted by the Phobos art scripts.",
+  "terms": "fal Terms of Service (last updated 8 Sep 2026) and API Services Terms, read in part on 2026-11-18: the customer keeps its inputs; the part read has no sentence saying the customer owns outputs, and says fal does not warrant that outputs are original; access is \"for your own personal or internal business use\". fal's FAQ: \"Most models on fal are available for commercial use and are marked with a Commercial use badge on the model page\". API Services Terms 2(d): fal \"will not use Client Content to create, train, develop\" its products. Inputs and outputs are kept on the platform for 90 days by default. Each model also falls under its maker's own terms, not read. The owner confirms the current text.",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "request_id": "01a2c28e-0d60-7b22-bc5b-e0c630fc005c",
+  "usage": null,
+  "cost_usd": 0.3,
+  "cost_is_estimate": true,
+  "cost_note": "the table's ceiling for this model and size; fal's answers carry no price",
+  "returned_size": [
+    3584,
+    4800
+  ],
+  "asked_resolution": "4K",
+  "asked_aspect_ratio": "3:4",
+  "sent_seed": 2,
+  "size_note": "asked for 3072x4096, received 3584x4800",
+  "seconds": 67.1,
+  "references": [
+    {
+      "image": "assets/phobos-vehicles/generated/c27j-body/c27j-body-1.png",
+      "sha256": "7178d782ec8a6d74055cc3db7599569e220356f194b39b29fe5700208d125e6f",
+      "role": "our approved aircraft body from the same maker (the owner's C-27J pick of 26 Nov 2026): match its outline weight, shading, detail and finish only; do not copy its shape or layout"
+    },
+    {
+      "image": "assets/phobos-vehicles/references/f35b-plan.png",
+      "sha256": "70c9ed3418fd131e606a5b123dd6d2624210eec94e5e0fe2d7bcf4833060c147",
+      "role": "this aircraft's plan, drawn by our own script (draw_f35b_plan.py) from published dimensions: keep its layout and proportions exactly"
+    }
+  ]
+}
