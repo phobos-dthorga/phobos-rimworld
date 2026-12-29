@@ -529,3 +529,5 @@ diplomacy](client-states-wars-diplomacy.md) (`WarTensionRule`, `TreatyRule`); [t
 (`WorldComponent_PhobosSkies`).
 
 **Linked from [signals intelligence](signals-intelligence.md)** (29 Dec 2026, design only): her mast off another coast is a hidden ear (SI15, slice `si-s13`), and being held in others' water, built here, is its price. An intercept laid before a faction is evidence for the launcher treaties (SI38, slice `si-s10`). Slice `si-s5` waited for this record's `sub-wm-s6`, since both change the ways of learning; that is built (Framework 0.981.0).
+
+**Linked from [buying her whole](strategic-submarine-order.md)** (29 Dec 2026, design only): the seller knows her and her tubes from the start (SO17), her tubes count under a launcher limit treaty from the handover (SO22), and her maker may hear her from farther off (SO19).

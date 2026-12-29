@@ -17,7 +17,8 @@
       "docs/development/strategic-submarine-tubes.md",
       "docs/development/strategic-submarine-world.md",
       "docs/development/strategic-submarine-loss.md",
-      "docs/development/strategic-submarine-yard.md"
+      "docs/development/strategic-submarine-yard.md",
+      "docs/development/strategic-submarine-order.md"
     ],
     "since": {
       "D'thorga Framework": "0.795.0",
@@ -1669,6 +1670,82 @@
           "mod": "D'thorga Submarines",
           "version": "0.34.0"
         }
+      ]
+    },
+    {
+      "id": "sub-so-s1",
+      "name": "Buy the missile boat a faction has: who sells, the order window, the price, collecting her at their town, what the seller knows, treaties, their ledger (Part M)",
+      "touches": [
+        "src/PhobosSubmarines/Fleets/",
+        "src/PhobosFramework.Vehicles/Sales/AircraftSales.cs",
+        "record: docs/development/strategic-submarine-order.md"
+      ],
+      "state": "firm",
+      "go": "waits",
+      "rows": [
+        "SO1-SO5",
+        "SO14-SO17",
+        "SO22",
+        "SO23"
+      ]
+    },
+    {
+      "id": "sub-so-s2",
+      "name": "One built to order: her stages, four payments, goods, and what can go wrong (Part M)",
+      "touches": [
+        "src/PhobosSubmarines/",
+        "record: docs/development/strategic-submarine-order.md"
+      ],
+      "state": "firm",
+      "go": "waits",
+      "after": [
+        "sub-so-s1"
+      ],
+      "rows": [
+        "SO6-SO13"
+      ]
+    },
+    {
+      "id": "sub-so-s3",
+      "name": "Their crew brings her to a mooring of yours (Part M)",
+      "touches": [
+        "src/PhobosSubmarines/",
+        "src/PhobosFramework.Vehicles/Harbour/",
+        "record: docs/development/strategic-submarine-order.md"
+      ],
+      "state": "firm",
+      "go": "waits",
+      "after": [
+        "sub-so-s1"
+      ],
+      "rows": [
+        "SO15"
+      ]
+    },
+    {
+      "id": "sub-so-s4",
+      "name": "Who notices a bought boat: her maker knows her sound, friends are told, the news, trust (Part M)",
+      "touches": [
+        "src/PhobosSubmarines/World/",
+        "src/PhobosFramework.Vehicles/Rooms/",
+        "src/PhobosRadio/Services/Gazette/",
+        "record: docs/development/strategic-submarine-order.md"
+      ],
+      "state": "firm",
+      "go": "waits",
+      "after": [
+        "sub-so-s1"
+      ],
+      "rows": [
+        "SO18-SO21"
+      ]
+    },
+    {
+      "id": "sub-so-s5",
+      "name": "Later: peace gives her back, taking her off the slip, a client's yard, a seller that buys yours back, other hulls, a pirate yard (Part M)",
+      "state": "sketch",
+      "rows": [
+        "SO24-SO29"
       ]
     }
   ]

@@ -118,6 +118,246 @@
    ]
   },
   {
+   "id": "so-what-sold",
+   "question": "Which missile submarines should you be able to buy whole from another faction?",
+   "context": "Today nobody sells one: only her parts, at a town with a shipyard, and your world has no such town. Seven factions there each keep a boat of her class. The design lets you buy the boat they have, which comes at once but worn by her years at sea, or order a new one, which takes about two years. Both would cost the same.",
+   "options": [
+    {
+     "id": "both",
+     "label": "Both",
+     "detail": "Choose in the order window: at once and worn, or later and new. The first is built first, since it is the smaller piece of work."
+    },
+    {
+     "id": "theirs",
+     "label": "Only the one they have",
+     "detail": "Pay, collect her, done. No waiting, no payments in parts, and nothing to go wrong in between."
+    },
+    {
+     "id": "new",
+     "label": "Only a new one",
+     "detail": "Every bought boat is a long contract with a friend, and a war can spoil it."
+    }
+   ],
+   "lean": "both",
+   "why": "The first answers your question, to outright buy one. The second is where the stories are.",
+   "from": "docs/development/strategic-submarine-order.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "sub-so-s1",
+    "sub-so-s2"
+   ]
+  },
+  {
+   "id": "so-who",
+   "question": "Who should be willing to sell you a missile submarine?",
+   "context": "Aircraft are sold whole by an ally, or by a faction with 75 goodwill or more toward you. In your newest save, six of the seven factions that keep such a boat are your allies, and Esdio stands at 74. No faction there has a shipyard hall yet, so the design takes the yard that built their own boat as the seller's yard.",
+   "options": [
+    {
+     "id": "friends",
+     "label": "Close friends who keep one",
+     "detail": "An ally, or 75 goodwill or more: the same line as for aircraft. A faction that is not close enough is shown greyed, with what it lacks."
+    },
+    {
+     "id": "allies",
+     "label": "Only allies",
+     "detail": "A missile submarine takes more trust than an aircraft."
+    },
+    {
+     "id": "anyone",
+     "label": "Anyone at peace with you",
+     "detail": "Close friends ask the plain price, and everyone else half as much again."
+    },
+    {
+     "id": "shipyards",
+     "label": "Only a faction with a shipyard",
+     "detail": "A town of theirs must have built a D'thorga Industry shipyard. In your world nobody could sell you one until that happens."
+    }
+   ],
+   "lean": "friends",
+   "why": "It is the rule you already know from aircraft, and it works in your world today.",
+   "from": "docs/development/strategic-submarine-order.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "sub-so-s1"
+   ]
+  },
+  {
+   "id": "so-price",
+   "question": "What should a missile submarine cost to buy whole?",
+   "context": "The steel, plasteel and components in her are worth about 38,800 silver, and with the work about 70,500. Buying all her parts from a shipyard would come to about 98,000, and you would still have to build her. For comparison, the Spooky II costs 37,500.",
+   "options": [
+    {
+     "id": "p105",
+     "label": "105,000 silver",
+     "detail": "Half as much again as she is worth. A little more than her parts bought one by one, so building her yourself stays the cheaper way."
+    },
+    {
+     "id": "p70",
+     "label": "70,000 silver",
+     "detail": "What she is worth, as a close ally sells you an aircraft. Buying her is then cheaper than buying her parts."
+    },
+    {
+     "id": "p140",
+     "label": "140,000 silver",
+     "detail": "Twice what she is worth, as a shipyard asks for a part. Only a very rich colony buys one."
+    }
+   ],
+   "lean": "p105",
+   "why": "It saves you two seasons of work and a dry dock, and should cost more than doing that work.",
+   "from": "docs/development/strategic-submarine-order.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "sub-so-s1",
+    "sub-so-s2"
+   ]
+  },
+  {
+   "id": "so-how-long",
+   "question": "How long should a yard take to build you a new missile submarine?",
+   "context": "A year in the game is 60 days. When a faction loses its own boat, it already takes 120 days to build another. Ten of your own people build her in about 30 days, benches included.",
+   "options": [
+    {
+     "id": "d120",
+     "label": "120 days, two years",
+     "detail": "The same as for their own boat. A shipyard in one of that faction's towns brings it down to 108, 96 or 84 days, by its size."
+    },
+    {
+     "id": "d60",
+     "label": "60 days, one year",
+     "detail": "A yard that works for silver works faster than one that works for its own navy."
+    },
+    {
+     "id": "d180",
+     "label": "180 days, or 90 with a large shipyard",
+     "detail": "Helping a friend's towns grow a shipyard becomes a real way to hurry her."
+    }
+   ],
+   "lean": "d120",
+   "why": "It is the figure the world already goes by, and it is long enough for something to happen.",
+   "from": "docs/development/strategic-submarine-order.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "sub-so-s2"
+   ]
+  },
+  {
+   "id": "so-pay-goods",
+   "question": "May you pay for a new missile submarine partly in goods?",
+   "context": "A new one is paid for in four parts: 30% when you sign, 20% when her hulls are joined, 20% when she is afloat and 30% when she is finished. When Canada took over four British submarines in 1998, part of the price was the use of its army bases.",
+   "options": [
+    {
+     "id": "half",
+     "label": "Up to half",
+     "detail": "Steel, plasteel, components, and her own parts from your hull shop, at what they are worth. You bring them to the yard's town."
+    },
+    {
+     "id": "silver",
+     "label": "Silver only",
+     "detail": "Simple: each part is taken from your trade beacons on the day."
+    },
+    {
+     "id": "all",
+     "label": "All of it, if you like",
+     "detail": "A colony rich in steel and poor in silver could buy her without a coin."
+    }
+   ],
+   "lean": "half",
+   "why": "Your hull shop then has a use even if you never build a boat, and silver still matters.",
+   "from": "docs/development/strategic-submarine-order.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "sub-so-s2"
+   ]
+  },
+  {
+   "id": "so-war-keeps",
+   "question": "If you and the seller become enemies while your submarine is being built, what should happen to her?",
+   "context": "In 1914 Britain kept two battleships it had built for the Ottoman navy. They were paid for, and the crew was waiting nearby. The aircraft sales are as strict: fall out before it comes, and what you paid is gone. A submarine costs far more and takes far longer.",
+   "options": [
+    {
+     "id": "held",
+     "label": "Held for a year, then theirs",
+     "detail": "Work stops. Make peace within 60 days and it goes on. After that they keep her, and what you paid. A setting, on at first, can make her wait for as long as it takes."
+    },
+    {
+     "id": "seized",
+     "label": "Theirs at once",
+     "detail": "As in 1914. The day you are enemies, she and your silver are gone. A setting can switch that off."
+    },
+    {
+     "id": "refund",
+     "label": "Half your silver back",
+     "detail": "They keep her and send back half of what you paid. No setting is needed."
+    }
+   ],
+   "lean": "held",
+   "why": "It still has teeth, and it gives you a reason to make peace.",
+   "from": "docs/development/strategic-submarine-order.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "sub-so-s2"
+   ]
+  },
+  {
+   "id": "so-handover",
+   "question": "How should a missile submarine you bought come home?",
+   "context": "She lies at the seller's coast town. HMAS Oxley was built in Scotland, and her own crew sailed her to Sydney in 1967. One person is enough to sail her. To be brought to you, she needs a mooring at your home that takes her length.",
+   "options": [
+    {
+     "id": "either",
+     "label": "Either way",
+     "detail": "Send a caravan, choose who goes aboard and sail her home; or pay 2,000 silver more and their crew brings her to your mooring. Collecting is built first."
+    },
+    {
+     "id": "collect",
+     "label": "You collect her",
+     "detail": "Always a voyage of your own. A colony with no coast can still own her, and keep her at sea."
+    },
+    {
+     "id": "brought",
+     "label": "They bring her",
+     "detail": "No journey for your people. A home with no such mooring cannot buy one."
+    }
+   ],
+   "lean": "either",
+   "why": "The voyage home is a good story, and nobody should be made to take it.",
+   "from": "docs/development/strategic-submarine-order.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "sub-so-s1",
+    "sub-so-s3"
+   ]
+  },
+  {
+   "id": "so-maker-knows",
+   "question": "Should the faction that built your submarine know what she sounds like?",
+   "context": "Submarines are found by listening. A yard that built one knows her machines better than anyone. If you later fall out, its listeners would hear her from farther away than others do. The figure in the design is 6 decibels, chosen by the agent. A boat you build yourself has no such weakness.",
+   "options": [
+    {
+     "id": "until-changed",
+     "label": "Yes, until you change it",
+     "detail": "Her long overhaul in a dry dock, or the Rafted machinery upgrade, gives her a sound they don't know."
+    },
+    {
+     "id": "for-good",
+     "label": "Yes, for good",
+     "detail": "Buying her is always a second-best to building her."
+    },
+    {
+     "id": "no",
+     "label": "No",
+     "detail": "A bought boat is as hidden as one of your own. Simplest."
+    }
+   ],
+   "lean": "until-changed",
+   "why": "Building her yourself keeps an advantage, and a careful captain can win it back.",
+   "from": "docs/development/strategic-submarine-order.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "sub-so-s4"
+   ]
+  },
+  {
    "id": "wm-limit-number",
    "question": "In a launcher limit treaty, may the number be higher than what you hold now?",
    "context": "A launcher limit treaty is a promise to hold no more than a number of strike silos and submarine tubes. Today you may propose anything from none to 8 more than you hold. Each launcher of room to build asks 2 more of their trust. SALT I, in 1972, let each side add some submarine launchers, but only in place of older ones it dismantled.",

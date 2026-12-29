@@ -383,6 +383,12 @@ the owner answered its eleven `yd-` cards the same day). **All of it is built** 
 | SB71 | **Tools** [A] | A patrol replay over a save's past, as `sea-replay.py` is for coasters, to set SB40's figures from the owner's own world; her ledger read by `query-save.py`, with checks for states it must never hold; SB6's round trip in `game-runs.py`; a page in D'thorga Companion. All game-free where they can be, in phobos-modkit **In the yard record:** [part six](strategic-submarine-yard.md#part-six-tools-sb71-yd30-yd31): save reading and checks, a bill tree, stage pictures, a Companion page. | **Lets** figures be set from data before the owner plays them | None |
 | SB72 | **A contract for other authors** [A] | Hull plans, compartments, tube loads, walk-in machines and census marks are Defs and extensions in XML, their names promised on the [stability page](../modding/stability.md) once she is public **In the yard record:** [part seven](strategic-submarine-yard.md#part-seven-a-contract-for-other-authors-sb72-yd32-to-yd34): a frame's stages, a dock and a ship that names its frame, built 28 Dec 2026 with [a guide](../modding/ships-in-a-dock.md) and an example mod; their names are not promised yet. | **Lets** another author add a boat, a load or a machine without code | None |
 
+## Part M: buying her whole
+
+**Part M has its own record, [buying her whole](strategic-submarine-order.md)** (29 Dec 2026, SO1 to SO29): one bought from a faction that keeps
+one, or built to order in its yard. Written on the owner's question of that day, "Where and how can I just outright buy one?". Its eight `so-`
+cards wait, and so does a go for each of its slices.
+
 ## Her own things
 
 The owner [O]: custom artwork, furniture and objects "in many places", less so in the plant's room.

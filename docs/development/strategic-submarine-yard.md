@@ -791,3 +791,5 @@ endorses our design.
 - **Code**: the game's 1.7 build (`RoofCollapseUtility.RoofMaxSupportDistance`, `StatPart_Glow` on `WorkSpeedGlobal`) and Vehicle
   Framework (`VehicleBuildDef`) read with `scripts/query-code.py` and `scripts/query-defs.py` from decompiles kept in `.local/`, never
   committed, and described in our own words.
+
+**Linked from [buying her whole](strategic-submarine-order.md)** (29 Dec 2026, design only): a whole boat bought from a faction's yard, dearer than her parts from YD25's shipyards, so that building her stays the cheaper way (SO4).

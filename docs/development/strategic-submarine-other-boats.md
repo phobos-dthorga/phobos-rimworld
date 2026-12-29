@@ -116,3 +116,5 @@ Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for t
 - **Her fortune is the economy's last verdict**; with no living economy every town reads as ordinary.
 
 **Linked from [the F-35B's stores](vehicle-f35b-stores.md)** (23 Dec 2026, design only): JW19: striking other factions' boats from the air waits for them to sail (piece `sub-s11.3`; the owner's answer of 23 Dec 2026: "Later, with other factions' boats").
+
+**Linked from [buying her whole](strategic-submarine-order.md)** (29 Dec 2026, design only): a faction's boat may be sold to the colony (SO3, SO23), which ends it in the ledger as OB8's taken does, and another is built. **OB10's design must say when a boat at sea can be sold**: at her berth only, as it stands.
