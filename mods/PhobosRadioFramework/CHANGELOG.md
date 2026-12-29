@@ -5,6 +5,30 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.596.0] - 2026-12-29 - Draft
+
+What help after a Mayday costs (docs/development/airmanship.md, AM11): slice am-s6, on the owner's answer of 29 Dec 2026 to the card am-mayday-cost: free, but you owe them a favour, with their note that the
+rim is more lawless than Earth, everyone out for their own skin. Built on the favours and the runner's request the mod already had. That the favour is owed to the town, that a favour their faction owed the
+colony cancels it, that the storyteller picks when it is asked back, that it is repaid only by going, that refusing costs 12 goodwill (what a favour is worth), the incident's chance and days, and every word
+are agent-authored, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **A town that sends help after a Mayday is owed a favour.** It still asks no payment, and the letter that says help is coming says what you owe. Where its faction owed you a favour, the two cancel
+  and you owe nothing.
+- **The town asks its favour back by letter**, on a day of the storyteller's choosing: your best healer or builder, to come to them as a caravan within ten days. Going settles what you owe, and earns
+  no goodwill.
+- **Refusing a favour you owe costs 12 goodwill**, and so does promising and not coming in time. The towns remember it when they weigh your word. A letter left unanswered costs nothing: they may
+  ask again another day.
+
+### Save compatibility
+
+- Safe to update mid-game. Favours owed are saved with the game. Help that was already on its way when you updated is owed nothing.
+
+### For modders
+
+- The asking is an ordinary incident, PhobosRadio_FavourAskedBack, in the Misc category: a storyteller of yours may weigh it or leave it out by name. It can fire only while a favour is owed.
+
 ## [0.595.0] - 2026-12-29 - Draft
 
 Who decides whether an aircraft calls Mayday (docs/development/airmanship.md, AM10): slice am-s5, on the owner's answer of 29 Dec 2026 to the card am-mayday-silent, in their own words: the player is given

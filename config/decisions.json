@@ -2,35 +2,6 @@
  "schemaVersion": 1,
  "decisions": [
   {
-   "id": "am-mayday-cost",
-   "question": "When a town sends help after a Mayday, should it cost you anything?",
-   "context": "A town that answers sends a mechanic or the parts once the aircraft is down, away from home and unable to go on. It is built as free, and coming adds 3 goodwill with that faction. The same help costs goodwill or silver when you ask for it yourself.",
-   "options": [
-    {
-     "id": "free",
-     "label": "Free",
-     "detail": "As it is now. People answer a distress call because it is one, as at sea."
-    },
-    {
-     "id": "favour",
-     "label": "Free, but you owe them a favour",
-     "detail": "They may ask for something of about the same worth later, by letter. Refusing costs goodwill."
-    },
-    {
-     "id": "price",
-     "label": "The usual price",
-     "detail": "What the same help costs when you ask for it. You are asked first, and may say no."
-    }
-   ],
-   "lean": "free",
-   "why": "Real rescue at sea and in the air is given for nothing. You already pay with the aircraft, the time and the risk of who else heard.",
-   "from": "docs/development/airmanship.md",
-   "asked": "2026-12-29",
-   "slices": [
-    "am-s2"
-   ]
-  },
-  {
    "id": "pv-supercobra",
    "question": "potemkinvillager added the AH-1W SuperCobra to his Attack Helicopters. Should it get our parts, costs and loadout, as the Apache and Alligator have?",
    "context": "His Attack Helicopters mod now holds a third aircraft. Ours gives the Apache and the Alligator a parts bill, a build cost by role, a loadout with real engines, cruise figures and a place in raids and sky traffic. The SuperCobra has none of that yet, so with the mod on it would fall below our vehicle standard. The mod is switched off in your list today.",

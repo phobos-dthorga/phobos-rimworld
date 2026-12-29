@@ -5,4 +5,27 @@
     <defName>PhobosRadio_MaydayAnswered</defName>
     <label>answered our Mayday</label>
   </HistoryEventDef>
+
+  <!-- Why a faction's goodwill fell: the colony refused the favour it owed a town for that help, or promised it and did not come (Radio 0.596.0; AM11). -->
+  <HistoryEventDef>
+    <defName>PhobosRadio_FavourNotRepaid</defName>
+    <label>favour not repaid</label>
+  </HistoryEventDef>
+
+  <!--
+    A town asks back the favour the colony owes it for help after a Mayday (Radio 0.596.0; docs/development/airmanship.md, AM11). An ordinary
+    incident any storyteller may choose, so when the favour is asked is the storyteller's; it can fire only while a favour is owed to a town that
+    still stands and is still friendly, and the home has somebody good enough to ask for. Its chance and refire days are authored [A].
+  -->
+  <IncidentDef>
+    <defName>PhobosRadio_FavourAskedBack</defName>
+    <label>a favour asked back</label>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>Phobos.Radio.Services.IncidentWorker_PhobosFavourAsked</workerClass>
+    <baseChance>3</baseChance>
+    <minRefireDays>3</minRefireDays>
+  </IncidentDef>
 </Defs>

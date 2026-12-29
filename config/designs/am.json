@@ -150,6 +150,37 @@
           "version": "0.595.0"
         }
       ]
+    },
+    {
+      "id": "am-s6",
+      "name": "What the help costs: no payment, a favour owed to the town, asked back by letter",
+      "state": "firm",
+      "touches": [
+        "src/PhobosRadio/Services/MaydayFavours.cs",
+        "src/PhobosRadio/Services/WordOfMouth.cs",
+        "record: docs/development/airmanship.md"
+      ],
+      "go": {
+        "date": "2026-12-29",
+        "words": "am-mayday-cost: help is free, but you owe that town a favour, asked for later by letter; refusing costs goodwill. Look first for favours or debts we already have"
+      },
+      "after": [
+        "am-s2"
+      ],
+      "rows": [
+        "AM11"
+      ],
+      "tests": [
+        "3462",
+        "3463",
+        "3464"
+      ],
+      "built": [
+        {
+          "mod": "PhobosRadioFramework",
+          "version": "0.596.0"
+        }
+      ]
     }
   ]
 }

@@ -3,7 +3,8 @@
 **Status (29 Dec 2026):** AM1, AM2 and AM9 are built (slice `am-s1`, Framework 0.979.0): [what was built and what
 differs](#what-am-s1-built-and-how-it-differs). AM3 and AM4, the Mayday, are built (slice `am-s2`, Framework 0.982.0 with Signals and Society 0.594.0):
 [what was built](#what-am-s2-built-and-how-it-differs). AM10, who decides whether they call, is built (slice `am-s5`, Signals and Society 0.595.0):
-[the setting and the button](#am10-who-decides-whether-they-call). The half of AM1 **over an open map** was built before it, in Framework 0.923.0
+[the setting and the button](#am10-who-decides-whether-they-call). AM11, what the help costs, is built (slice `am-s6`, Signals and Society 0.596.0):
+[a favour owed](#am11-what-the-help-costs). The half of AM1 **over an open map** was built before it, in Framework 0.923.0
 ([attack runs](aircraft-attack-runs.md#what-ar-s4-built-and-how-it-differs-from-the-design), `ar-s4`). AM5 to AM8 are not built. The owner answered all seven questions on 14 Dec 2026, each the
 agent's lean (see [The owner's answers](#the-owners-answers)). It grows from the C-17's forced landing of 14 Dec 2026 and its fix in
 D'thorga Framework 0.683.1.
@@ -201,7 +202,7 @@ Slice `am-s2`: Signals and Society 0.594.0 and Framework 0.982.0, 29 Dec 2026, o
 | AM3 | Home hears it too, and somebody asleep is woken for it | Only the letter and the radio's log say so |
 | AM3 | Some engines out: Pan-Pan, one message each time one more engine stops | Not saved: a loaded game counts the engines afresh, and says nothing twice |
 | AM3 | An engine that runs again calls the Mayday off, in the message that says so | |
-| AM4 | The nearest town that heard, is not hostile and could send somebody answers. Once the aircraft is down away from home and lacks something, it sends a mechanic, or the parts where none can land safely | **Through the Framework's dispatches**, the help the player can ask for already, for nothing (card `am-mayday-cost`). No party of its own. Goodwill +3, and the trust the towns keep |
+| AM4 | The nearest town that heard, is not hostile and could send somebody answers. Once the aircraft is down away from home and lacks something, it sends a mechanic, or the parts where none can land safely | **Through the Framework's dispatches**, the help the player can ask for already, for no payment but a favour owed ([AM11](#am11-what-the-help-costs)) [O, `am-mayday-cost`]. No party of its own. Goodwill +3, and the trust the towns keep |
 | AM4 | Enemies that heard are remembered for five days, and never shown | **Salvagers are an ordinary ambush any storyteller may pick** (`IncidentWorker_PhobosSalvageParty`), only while the aircraft stands where it came down, within ten tiles of a town of an enemy that heard. A quarter of the days between the game's own ambushes in the same country, so four times as likely [O, `am-salvage-days`] |
 | AM4 | Down on an enemy's ground, its holder counts as having heard | Follows from the owner's answer `am-glide-friends`. **What the town then does is the storyteller's**, as for any enemy that heard [O, `am-enemy-town`]: it may come within the five days, or not |
 | AM4 | The colony's paper tells of it, helped, alone or lost; the radio's log has every step | |
@@ -211,7 +212,7 @@ Slice `am-s2`: Signals and Society 0.594.0 and Framework 0.982.0, 29 Dec 2026, o
 - **They always call**, as am-s2 was built. Since Signals and Society 0.595.0 that is the default of a setting: [AM10](#am10-who-decides-whether-they-call) [O, `am-mayday-silent`].
 - **Only the player's aircraft**, as the glide is.
 - **Cost**: nothing without a Mayday. One is a distance to every town and a link sum for each radio aboard to each town within 40 tiles, once; then a look every 250 ticks at each open one.
-- **Dev actions**: **Maydays: list the open ones**, **Maydays: send the salvagers now**, and **Aircraft in flight: stop one engine**.
+- **Dev actions**: **Maydays: list the open ones**, **Maydays: send the salvagers now**, **Maydays: ask a favour back now** (AM11), and **Aircraft in flight: stop one engine**.
 - **Beside it**: finding a downed pilot, or a caller, by radio bearings is signals intelligence's (`si-s15`, SI41), not built. A coaster's distress at sea keeps its own rules (LR46).
 
 ## AM10: who decides whether they call
@@ -262,6 +263,54 @@ calls**, as am-s2 was built: a player who never opens the settings gets a crew t
 **Not built, and why** [A]: the card's switch on each aircraft (above); a per-aircraft answer different from the setting's (one more button on
 every aircraft for a rare moment: say so if you want it); a Mayday from the ground after it is down (its radios reach little from there, and help
 can be asked for by an ordinary call).
+
+## AM11: what the help costs
+
+Slice `am-s6`: Signals and Society 0.596.0, 29 Dec 2026. Test rows 3462 to 3464. Asked as card `am-mayday-cost`; the owner chose **"Free, but you
+owe them a favour"** [O], with the note: "The world of Rimworld is a bit more... lawless, than this world of ours here on Earth, where everyone is
+out for their own skin, and therefore, we need to adjust accordingly XD". Their words for the build: "help is free, but you owe that town a favour,
+asked for later by letter; refusing costs goodwill. Look first for favours or debts we already have."
+
+**What was there already, and what is reused** [code]. The mod had favours, the other way round: a faction the colony helped beyond what goodwill
+can hold **owes the colony** one, worth 12 goodwill each (`RadioFavours`, `FavourRule.Worth`; [help by radio and favours](archive/radio-help-and-favours.md)).
+And it had a town asking for a colonist by letter: the runner's request (RN46, [life on the air](radio-life-on-the-air.md)), answered by a caravan
+within ten days. Both are reused; the only new store is the short list of what the colony owes.
+
+| Step | What happens | How |
+| --- | --- | --- |
+| Help sets out | The town asks no payment. The colony owes **that town** one favour, and the letter that says help is coming says so, with what refusing will cost. Goodwill +3 as before | `MaydayFavours.Owe`, from `Maydays.Send`. Saved with the open Maydays, naming the town and the aircraft |
+| Their faction owed the colony a favour | The two cancel, at once: theirs is spent, and the colony owes nothing. The letter says so | `RadioFavours.Spend` |
+| The favour is asked back | **The storyteller picks the day** [A]. The town asks by letter for the home's best healer or builder (Medicine or Construction 6 or better, as a runner asks), to come as a caravan within ten days | An ordinary incident any storyteller may pick, `PhobosRadio_FavourAskedBack` (Misc; chance 3, at least 3 days apart [A]). It can fire only while a favour is owed to a town that stands and is friendly, whose faction waits for nobody already, and the home has somebody good enough. The runner's letter, in an owed form |
+| The player says yes, and somebody arrives | The favour is repaid: a letter says so. **No goodwill is earned**; the towns' trust books a promise kept. The colonist learns as on any such visit, and a builder sees to the town's radio | `RadioRunners.AcceptOwed`, then `MaydayFavours.Repaid` |
+| The player refuses | **12 goodwill lost** (what a favour is worth), a letter says why, and the towns' trust books a call ignored. The button says the cost before it is pressed | `MaydayFavours.Refused` |
+| The player says yes, and nobody comes in ten days | The same 12 goodwill, and the trust books a promise broken | `MaydayFavours.Lapsed` |
+| The letter is left unanswered | Nothing is lost. The favour stays owed, and they may ask again on another day of the storyteller's | The letter runs out as a runner's does |
+| The town is destroyed, or its faction turns hostile | Nothing is owed any more | Dropped when asked, when answered and on load |
+
+- **Owed to the town, not the faction** [A]: it was that town's people who came. A faction with a request already waiting asks nothing more until it is answered, as with runners.
+- **No cap on favours owed** [A]: each Mayday that brought help is one. Honest data, no dice: nothing of ours is rolled; the day is the storyteller's.
+- **Repaid in person only** [A]: they came in person. The hour on the radio that answers a runner's request is not offered for a favour owed.
+- **Asked whatever "Neighbours ask for help" says** [A]: that setting is for requests nobody caused. This one follows from the player's own Mayday; switching it off would have made the help free again.
+- **A favour is told in the letters and the radio's log only.** No window lists what the colony owes yet; the dev action **Maydays: list the open ones** does.
+- **Cost**: nothing until a town sends help; then one saved line a favour. When a storyteller weighs the incident: a look at the favours owed (seldom any) and, with one, the home's colonists and the open letters.
+- **Dev action**: **Maydays: ask a favour back now**.
+
+**Checked against the other designs before it was built:**
+
+| Design | What was found | What was done |
+| --- | --- | --- |
+| Favours owed ([help by radio and favours](archive/radio-help-and-favours.md), `RadioFavours`) | A count for each faction of what **they** owe the colony, 12 goodwill each, spent for a free dispatch | **Its worth reused** as the cost of refusing, and **one of theirs cancels ours**. Not reused as the store: it is a number for a faction, and ours is owed to a town and names the aircraft |
+| The runner's request (RN46, [life on the air](radio-life-on-the-air.md), `RadioRunners`) | A town asks by letter for a healer or builder; ten days; a caravan answers it | **Reused whole**, with an owed form: no goodwill, a no that costs, a lapse that costs |
+| Help by radio (the same archive record) | An hour on the radio answers a runner's request for half | **Not offered** for a favour owed (above). Say so if you want it |
+| The towns' trust (`Trust`, the diplomacy ledger) | Deeds for a promise kept or broken and a call ignored exist | **Reused**: repaid, lapsed and refused book those three |
+| "Design for any storyteller" and "Never override the storyteller's choices" (`src/AGENTS.md`), and the owner's note on `am-enemy-town` | The storyteller keeps the say over when things happen | **The day the favour is asked is the storyteller's**: an ordinary incident, no clock of ours |
+| The mail budget (RW28, [research, letters and payback](research-letters-and-payback.md)) | Letters nobody asked for draw on the home's budget in the mail box | Left alone: this is a game letter, as the runner's is, and the storyteller paces it |
+| Dispatches ([the Framework's](systems/framework-services.md), `GameComponent_PhobosDispatches`) | Help after a Mayday is asked for at no goodwill | Unchanged: still no price |
+| Saved lists (`config/save-lists.json`) | A new saved list gets an entry there, so `query-save.py lists` reads it | **Not added yet**: the saved rw-s6 handoff refuses to land if that file has changed. To add once rw-s6 has landed |
+
+**Not built, and why** [A]: a favour asked in goods or silver (the card said "something of about the same worth"; a colonist's visit is what the
+mod can already ask for and check, and worth is hard to set for a mechanic's flight: say so if you want goods too); a list of favours owed in a
+window (waits for a place that suits it, perhaps the faction's page in the calls window); favours for other help (only a Mayday's help is free).
 
 ## How it flows
 
@@ -324,7 +373,7 @@ saved except AM8's journey to resume.
 
 ## The rows
 
-AM1 to AM10 above. Each gets a row in the test pass, and a `Seen.Note` where it happens, when it is built.
+AM1 to AM11 above. Each gets a row in the test pass, and a `Seen.Note` where it happens, when it is built.
 
 ## The owner's answers
 
@@ -360,6 +409,7 @@ Four more, asked as am-s2 was built, were answered on 29 Dec 2026 [O]. The agent
 | Card | The owner's answer | What was offered beside it |
 | --- | --- | --- |
 | `am-mayday-silent`: should you be able to tell a crew to keep silent when every engine stops, so that no enemy hears them? | **In their own words**: "The user should be given decision of whether they have complete, manual authorization over such a thing, some leniency for the game's AI, or full release yet once more." Built as a setting with those three answers: [AM10](#am10-who-decides-whether-they-call) | A switch on the aircraft [lean]: off to start, turned on before flying somewhere dangerous. They always call: as it was. The crew judges: silent by themselves where enemies in range are nearer than any friend, and the player decides nothing |
+| `am-mayday-cost`: what should help after a Mayday cost you? | **Free, but you owe them a favour**: they may ask for something of about the same worth later, by letter, and refusing costs goodwill. "The world of Rimworld is a bit more... lawless, than this world of ours here on Earth, where everyone is out for their own skin, and therefore, we need to adjust accordingly XD". Built: [AM11](#am11-what-the-help-costs) | Free [lean]: as it was; people answer a distress call because it is one, as at sea. The usual price: what the same help costs when you ask for it; you are asked first, and may say no |
 
 **The owner's note on `am-enemy-town` is wider than this card**: it speaks of our designs as a whole. A rule for new designs is put to the owner by card,
 and nothing is added to the rules before their answer.
@@ -395,6 +445,8 @@ and nothing is added to the rules before their answer.
 | Salvagers four times as likely as an ambush; an enemy town on whose ground it comes down left to the storyteller | The owner [O], 29 Dec 2026 (`am-salvage-days`, `am-enemy-town`) |
 | That the player chooses who decides on a Mayday: themself, the crew, or a crew that always calls | The owner [O], 29 Dec 2026 (`am-mayday-silent`, in their own words) |
 | That it is one setting, its default, how the crew judges, the button in the moment | The agent [A], for the owner to revise |
+| That help after a Mayday is free but a favour owed, asked back by letter, and that refusing costs goodwill | The owner [O], 29 Dec 2026 (`am-mayday-cost`) |
+| That it is owed to the town, cancelled by one of theirs, asked on the storyteller's day, repaid by going only, and costs 12 goodwill refused | The agent [A], for the owner to revise |
 
 **Linked from [attack runs and sorties](aircraft-attack-runs.md)** (23 Dec 2026): AR37: the emergency landing over a map uses AM1's glide; MV10's half is built (`ar-s4`, Framework 0.923.0). A single-engine jet ([the F-35B](vehicle-f35b.md)) is where AM7 and AM8, the relight, matter most. These rows now have a design list, `config/designs/am.json` (`am-s1` to `am-s4`).
 

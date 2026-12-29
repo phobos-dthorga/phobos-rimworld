@@ -52,7 +52,7 @@ public readonly record struct MaydayWords(Pawn Aircraft, Pawn Caller, IReadOnlyL
 /// The Maydays of the colony's aircraft (Radio 0.594.0; AM3 and AM4 in docs/development/airmanship.md; the owner's card of 14 Dec 2026: "Friends come; the storyteller may
 /// send others"). An aircraft with every engine out calls on guard, by the one link sum, so distance, high ground and jamming decide who hears it: the colony's homes, towns
 /// that would help, and enemies. The nearest town that would help answers, and once the aircraft is down away from home and cannot go on, sends what it needs through
-/// the Framework's dispatches, for nothing. Enemies that heard it are only remembered: whether any come is the storyteller's
+/// the Framework's dispatches, for no payment but a favour owed (<see cref="MaydayFavours"/>, Radio 0.596.0). Enemies that heard it are only remembered: whether any come is the storyteller's
 /// (<see cref="IncidentWorker_PhobosSalvageParty"/>).
 /// <para>Cost: nothing without a Mayday. One is a distance to every town and a link sum for each radio aboard to every town within
 /// <see cref="MaydayRule.FarthestTiles"/> that keeps a guard band, once; then a look at each open one every 250 ticks.</para>
@@ -249,7 +249,7 @@ public static class Maydays
 
     static IEnumerable<DispatchOffer> Offers(DispatchPage page) => page.Offers.Concat(page.Pages.SelectMany(Offers));
 
-    /// <summary>The town that answered sends what the aircraft lacks, for nothing: somebody who does the work where they can land and stay safe, else the parts. The town's
+    /// <summary>The town that answered sends what the aircraft lacks, for no payment but a favour owed: somebody who does the work where they can land and stay safe, else the parts. The town's
     /// name when help is on its way, or null, the player told why.</summary>
     static string? Send(MaydayCall call, Pawn aircraft, Caravan caravan)
     {
@@ -273,8 +273,10 @@ public static class Maydays
             Note(aircraft, town, "no-way", 0);
             return null;
         }
+        // Radio 0.596.0 (AM11): no payment, but a favour owed, or one of theirs settled.
+        string favour = MaydayFavours.Owe(town, call.name);
         string text = "PhobosRadioMayday_HelpText".Translate(where, side.Name.Named("FACTION"), name, offer.Says.Named("WHAT"),
-            offer.DelayTicks.ToStringTicksToPeriod().Named("TIME")).Resolve();
+            offer.DelayTicks.ToStringTicksToPeriod().Named("TIME"), favour.Named("FAVOUR")).Resolve();
         Find.LetterStack.ReceiveLetter("PhobosRadioMayday_HelpLabel".Translate(name), text, LetterDefOf.PositiveEvent, new LookTargets(caravan), side);
         RadioLog.Add(RadioLogKind.Urgent, text);
         side.TryAffectGoodwillWith(Faction.OfPlayer, MaydayRule.Goodwill, canSendMessage: true, canSendHostilityLetter: false, reason: MaydayDefOf.PhobosRadio_MaydayAnswered);
@@ -326,12 +328,25 @@ public sealed class GameComponent_PhobosMaydays : GameComponent
     const int LookTicks = 250, LookOffset = 91;
 
     List<MaydayCall> calls = new();
+    /// <summary>The favours the colony owes towns that came to its aircraft (Radio 0.596.0; <see cref="MaydayFavours"/>).</summary>
+    List<OwedFavour> owed = new();
 
     public GameComponent_PhobosMaydays(Game game) { }
 
     public static GameComponent_PhobosMaydays? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosMaydays>();
 
     public IReadOnlyList<MaydayCall> Calls => calls;
+
+    public IReadOnlyList<OwedFavour> Owed => owed;
+
+    internal void Owe(OwedFavour favour) => owed.Add(favour);
+
+    /// <summary>One favour owed to this town is owed no longer: promised, repaid or refused.</summary>
+    internal void Drop(Settlement town)
+    {
+        int at = owed.FindIndex(favour => favour.town == town);
+        if (at >= 0) owed.RemoveAt(at);
+    }
 
     /// <summary>Opens a call; one the same aircraft made before gives way to it.</summary>
     internal void Open(MaydayCall call)
@@ -359,9 +374,13 @@ public sealed class GameComponent_PhobosMaydays : GameComponent
     public override void ExposeData()
     {
         Scribe_Collections.Look(ref calls, "PhobosRadioMaydays", LookMode.Deep);
+        Scribe_Collections.Look(ref owed, "PhobosRadioMaydayFavours", LookMode.Deep);
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         calls ??= new List<MaydayCall>();
         calls.RemoveAll(static call => call?.aircraft == null);
+        // A town that is gone is owed nothing: the game saves no destroyed town, so its favour loads with none.
+        owed ??= new List<OwedFavour>();
+        owed.RemoveAll(static favour => favour?.town == null);
     }
 }
 
@@ -369,6 +388,8 @@ public sealed class GameComponent_PhobosMaydays : GameComponent
 public static class MaydayDefOf
 {
     public static HistoryEventDef PhobosRadio_MaydayAnswered = null!;
+    /// <summary>Why a faction's goodwill fell: the colony refused the favour it owed, or promised it and did not come.</summary>
+    public static HistoryEventDef PhobosRadio_FavourNotRepaid = null!;
 
     static MaydayDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(MaydayDefOf));
 }

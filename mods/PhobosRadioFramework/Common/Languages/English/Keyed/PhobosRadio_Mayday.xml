@@ -4,7 +4,7 @@
 
   <!-- In the letter that says every engine has stopped: what came of the call -->
   <PhobosRadioMayday_Called>{PILOT} called Mayday on {MHZ} MHz, and said where they would come down.</PhobosRadioMayday_Called>
-  <PhobosRadioMayday_Answered>{TOWN} ({FACTION}) answered. If the {VEHICLE} comes down away from home and cannot go on, they will send help, and ask nothing for it.</PhobosRadioMayday_Answered>
+  <PhobosRadioMayday_Answered>{TOWN} ({FACTION}) answered. If the {VEHICLE} comes down away from home and cannot go on, they will send help. They ask no payment for it, but help sent is a favour owed.</PhobosRadioMayday_Answered>
   <PhobosRadioMayday_AnsweredNoHelp>{TOWN} ({FACTION}) answered, but has nobody to send.</PhobosRadioMayday_AnsweredNoHelp>
   <PhobosRadioMayday_AnsweredCrash>{TOWN} ({FACTION}) answered, but there is nothing they can do in time.</PhobosRadioMayday_AnsweredCrash>
   <PhobosRadioMayday_Nobody>No town that would help was in range to hear it.</PhobosRadioMayday_Nobody>
@@ -40,9 +40,23 @@
 
   <!-- Once it is down -->
   <PhobosRadioMayday_HelpLabel>Help is coming: {VEHICLE}</PhobosRadioMayday_HelpLabel>
-  <PhobosRadioMayday_HelpText>{TOWN} ({FACTION}) answered the {VEHICLE}'s Mayday, and is sending {WHAT}. They ask nothing for it, and should be there in about {TIME}.</PhobosRadioMayday_HelpText>
+  <PhobosRadioMayday_HelpText>{TOWN} ({FACTION}) answered the {VEHICLE}'s Mayday, and is sending {WHAT}, which should be there in about {TIME}. {FAVOUR}</PhobosRadioMayday_HelpText>
   <PhobosRadioMayday_NotNeeded>{TOWN} asked after the {VEHICLE}. It lacks nothing they could bring.</PhobosRadioMayday_NotNeeded>
   <PhobosRadioMayday_NoWay>{TOWN} answered the {VEHICLE}'s Mayday, but found no way to get help to where it came down.</PhobosRadioMayday_NoWay>
+
+  <!-- What the help costs (AM11): no payment, a favour owed. The first two finish the letter that says help is coming -->
+  <PhobosRadioMayday_FavourOwed>They ask no payment, but you now owe {TOWN} a favour. One day they may ask for one of your people to come and help them; refusing then costs you {COST} goodwill.</PhobosRadioMayday_FavourOwed>
+  <PhobosRadioMayday_FavourSettled>They ask no payment: {FACTION} owed you a favour, and this settles it.</PhobosRadioMayday_FavourSettled>
+  <!-- The letter that asks it back. ROLE reads "healer" or "builder" -->
+  <PhobosRadioMayday_FavourLabel>{FACTION} ask their favour back</PhobosRadioMayday_FavourLabel>
+  <PhobosRadioMayday_FavourText>Word has come from {SETTLEMENT} of {FACTION}, who sent help when the {VEHICLE} called Mayday. Their {ROLE} is gone, and they ask you to return the favour: someone with {SKILL} {LEVEL} or better, to come and help.\n\nSay yes, and you have {DAYS} days to bring such a colonist to {SETTLEMENT} as a caravan. It earns no goodwill: it settles what you owe.\n\nRefuse, or promise and not come in time, and you lose {COST} goodwill with {FACTION}. Leave this unanswered, and they may ask again another day.</PhobosRadioMayday_FavourText>
+  <PhobosRadioMayday_FavourNo>Refuse (lose {COST} goodwill)</PhobosRadioMayday_FavourNo>
+  <PhobosRadioMayday_FavourPromised>We told {FACTION} we will repay their favour: someone with {SKILL} will come to {SETTLEMENT}.</PhobosRadioMayday_FavourPromised>
+  <PhobosRadioMayday_FavourLostLabel>Favour not repaid: {FACTION}</PhobosRadioMayday_FavourLostLabel>
+  <PhobosRadioMayday_FavourRefused>You refused {SETTLEMENT} the favour you owed them for answering your Mayday. {FACTION} will remember it: {COST} goodwill lost.</PhobosRadioMayday_FavourRefused>
+  <PhobosRadioMayday_FavourLapsed>You promised {SETTLEMENT} the favour you owed them for answering your Mayday, and nobody came in time. {FACTION} will remember it: {COST} goodwill lost.</PhobosRadioMayday_FavourLapsed>
+  <PhobosRadioMayday_FavourRepaidLabel>Favour repaid: {FACTION}</PhobosRadioMayday_FavourRepaidLabel>
+  <PhobosRadioMayday_FavourRepaid>{COLONIST} reached {SETTLEMENT} and set to work. The favour you owed {FACTION} for answering your Mayday is repaid.</PhobosRadioMayday_FavourRepaid>
 
   <!-- The radio's log. WHY finishes "every engine had stopped:" -->
   <PhobosRadioMayday_Log>{PILOT} called Mayday from the {VEHICLE}. Every engine had stopped: {WHY}.</PhobosRadioMayday_Log>

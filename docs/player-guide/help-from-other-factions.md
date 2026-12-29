@@ -83,8 +83,10 @@ With **D'thorga Signals and Society**. When every engine stops between places, w
 - **You can choose who decides.** The setting **Who decides whether an aircraft calls Mayday** (Calling other people page) starts at **The crew always calls**. **The crew judges** keeps them silent where an enemy town lies within ten tiles of where they will come down and no town that would help lies nearer. **I decide** leaves it to you. Under both, the gliding aircraft has a **Call Mayday** button on the world map, and the letter says when they have not called and why.
 - **They need a radio on the air band or the military band**, in the aircraft or carried. With none, or nobody able to talk, nobody is called.
 - **Distance, hills and jamming decide who hears.** The letter that says the engines have stopped also says who answered.
-- **The nearest town that heard and is not hostile sends help, for nothing**, once the aircraft is down away from home and cannot go on: a
+- **The nearest town that heard and is not hostile sends help, for no payment**, once the aircraft is down away from home and cannot go on: a
   mechanic where one can land safely, else the parts. A second letter says what is coming and when. It adds 3 goodwill.
+- **You then owe that town a favour.** One day it may ask by letter for your best healer or builder to come within ten days. Going settles it.
+  Refusing, or promising and not coming, costs 12 goodwill; a letter left unanswered costs nothing. A favour their faction owed you cancels it.
 - **Enemies hear it too.** One with a town within ten tiles of where it came down may send people for it in the next five days. The letter never
   says who heard, so mend it and leave.
 - **An engine that runs again** calls the Mayday off.

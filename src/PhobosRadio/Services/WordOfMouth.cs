@@ -127,6 +127,9 @@ public sealed class RunnerRequest : IExposable
     public int paidByRadio;
     /// <summary>The colonist sent to the radio for this request (Radio 0.159.0), until their hour ends.</summary>
     public Pawn? talker;
+    /// <summary>Whether coming repays a favour the colony owes this town for help after a Mayday (Radio 0.596.0; <see cref="MaydayFavours"/>): it earns no goodwill,
+    /// no hour on the radio answers it, and letting it lapse costs.</summary>
+    public bool owed;
 
     /// <summary>Whether someone is on the radio with them now.</summary>
     public bool Talking => talker != null && RadioNeighbours.OnCall(talker);
@@ -140,6 +143,7 @@ public sealed class RunnerRequest : IExposable
         Scribe_Values.Look(ref accepted, "accepted");
         Scribe_Values.Look(ref paidByRadio, "paidByRadio");
         Scribe_References.Look(ref talker, "talker");
+        Scribe_Values.Look(ref owed, "owed");
     }
 }
 
@@ -254,6 +258,20 @@ public static class RadioRunners
         if (Seen.Wants("radio.runner", null, "asked")) Seen.Note("radio.runner", null, faction.Name + ", " + skill.label, "asked");
     }
 
+    /// <summary>The player said yes to a favour asked back (Radio 0.596.0): the request waits as any other does, and coming settles what is owed.</summary>
+    public static void AcceptOwed(Faction faction, Settlement settlement, SkillDef skill, int minLevel)
+    {
+        if (Gone(faction, settlement) is { } gone)
+        {
+            Messages.Message(gone, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        MaydayFavours.Promised(settlement);
+        requests.Add(new RunnerRequest { faction = faction, settlement = settlement, skill = skill, minLevel = minLevel, accepted = Find.TickManager.TicksGame, owed = true });
+        RadioLog.Add(RadioLogKind.Neighbour, "PhobosRadioMayday_FavourPromised".Translate(faction.Name.Named("FACTION"), settlement.LabelCap.Named("SETTLEMENT"),
+            skill.label.Named("SKILL")).Resolve());
+    }
+
     // ---- By radio (Radio 0.159.0; docs/development/radio-help-and-favours.md, the owner's idea of 3 Dec 2026: a middle way) ----
 
     /// <summary>
@@ -289,7 +307,7 @@ public static class RadioRunners
     }
 
     /// <summary>This faction's request that an hour on the radio could still answer, or null.</summary>
-    public static RunnerRequest? OpenToRadio(Faction faction) => requests.FirstOrDefault(r => r.faction == faction && r.paidByRadio == 0);
+    public static RunnerRequest? OpenToRadio(Faction faction) => requests.FirstOrDefault(r => r.faction == faction && r.paidByRadio == 0 && !r.owed);
 
     /// <summary>
     /// Sends the best colonist to the radio for a waiting request: why not, in the player's words, or null when the hour has begun. One already
@@ -352,6 +370,12 @@ public static class RadioRunners
             if (!WorldRule.RunnerStands(request.accepted, now))
             {
                 requests.RemoveAt(i);
+                // Radio 0.596.0: a favour promised and not repaid costs, and is told by its own letter.
+                if (request.owed)
+                {
+                    MaydayFavours.Lapsed(faction, town);
+                    continue;
+                }
                 // Helped by radio, they were not left waiting.
                 if (request.paidByRadio > 0) continue;
                 RadioLog.Add(RadioLogKind.Neighbour, "PhobosRadioWoM_RunnerLapsed".Translate(faction.Name.Named("FACTION"), town.LabelCap.Named("SETTLEMENT")).Resolve());
@@ -365,14 +389,22 @@ public static class RadioRunners
                     .OrderByDescending(p => SkillLifts.OwnLevel(p, skill)).FirstOrDefault();
                 if (helper == null) continue;
                 requests.RemoveAt(i);
-                Arrived(faction, town, skill, helper, request.paidByRadio);
+                Arrived(faction, town, skill, helper, request.paidByRadio, request.owed);
                 break;
             }
         }
     }
 
-    private static void Arrived(Faction faction, Settlement town, SkillDef skill, Pawn helper, int paidByRadio)
+    private static void Arrived(Faction faction, Settlement town, SkillDef skill, Pawn helper, int paidByRadio, bool owed)
     {
+        if (owed)
+        {
+            // Radio 0.596.0: the favour is repaid; the work is done all the same, and earns nothing more.
+            helper.skills?.Learn(skill, WorldRule.RunnerSkillXp, direct: true);
+            if (skill == SkillDefOf.Construction) TownHappenings.MendedBy(town, helper);
+            MaydayFavours.Repaid(faction, town, helper);
+            return;
+        }
         int goodwill = FavourRule.StillEarned(paidByRadio);
         RadioFavours.Thank(faction, goodwill, WordOfMouthDefOf.PhobosRadio_HelpedInPerson);
         helper.skills?.Learn(skill, WorldRule.RunnerSkillXp, direct: true);
@@ -397,6 +429,24 @@ public class ChoiceLetter_PhobosRunner : ChoiceLetter_PhobosOffer
     private int minLevel;
     /// <summary>Radio 0.131.0 (RE9): heard on the radio, not brought by a runner; only the words differ.</summary>
     private bool overheard;
+    /// <summary>Radio 0.596.0: the town asks back a favour the colony owes it for help after a Mayday; the words and the answers differ.</summary>
+    private bool owed;
+
+    /// <summary>Whether this letter asks back a favour owed to this town.</summary>
+    public bool OwedTo(Settlement town) => owed && settlement == town;
+
+    /// <summary>
+    /// A town asks back the favour the colony owes it (Radio 0.596.0; <see cref="MaydayFavours"/>): the same request as a runner's, for no goodwill, and a no costs.
+    /// </summary>
+    public void SetOwed(Faction asking, Settlement from, SkillDef forSkill, int level, int expires, string aircraft)
+    {
+        Set(asking, from, forSkill, level, expires);
+        owed = true;
+        string role = (forSkill == SkillDefOf.Medicine ? "PhobosRadioWoM_RunnerHealer" : "PhobosRadioWoM_RunnerBuilder").Translate().Resolve();
+        Label = "PhobosRadioMayday_FavourLabel".Translate(asking.Name.Named("FACTION"));
+        Text = "PhobosRadioMayday_FavourText".Translate(from.LabelCap.Named("SETTLEMENT"), asking.Name.Named("FACTION"), aircraft.Named("VEHICLE"), role.Named("ROLE"),
+            forSkill.label.Named("SKILL"), level.Named("LEVEL"), (WorldRule.RunnerTicks / GenDate.TicksPerDay).Named("DAYS"), MaydayFavours.Cost.Named("COST")).Resolve();
+    }
 
     /// <summary>
     /// A settlement in reach overheard calling its friends for help (Radio 0.131.0, RE9): the same request as a runner's, in other words, the
@@ -438,6 +488,13 @@ public class ChoiceLetter_PhobosRunner : ChoiceLetter_PhobosOffer
         {
             // Radio 0.526.1: a town destroyed or turned hostile since the letter came greys both yeses, with the reason.
             string? gone = RadioRunners.Gone(faction!, settlement!);
+            if (owed)
+            {
+                // Radio 0.596.0: a favour is repaid in person, as their help came in person; a no costs, and says so on the button.
+                yield return Answer("PhobosRadioWoM_RunnerYes".Translate(), () => RadioRunners.AcceptOwed(faction!, settlement!, skill!, minLevel), gone);
+                yield return Answer("PhobosRadioMayday_FavourNo".Translate(MaydayFavours.Cost.Named("COST")), () => MaydayFavours.Refused(faction!, settlement!));
+                yield break;
+            }
             yield return Answer("PhobosRadioWoM_RunnerYes".Translate(), () => RadioRunners.Accept(faction!, settlement!, skill!, minLevel), gone);
             // Radio 0.159.0: the middle way, for a town that can be talked to; the runner of one with no radio offers only the journey.
             if (!settlement!.Destroyed && SettlementRadios.Talks(settlement!))
@@ -458,6 +515,7 @@ public class ChoiceLetter_PhobosRunner : ChoiceLetter_PhobosOffer
         Scribe_Values.Look(ref minLevel, "PhobosRadioRunnerMinLevel");
         LoadOldEnd("PhobosRadioRunnerExpires");
         Scribe_Values.Look(ref overheard, "PhobosRadioRunnerOverheard");
+        Scribe_Values.Look(ref owed, "PhobosRadioRunnerOwed");
     }
 }
 
