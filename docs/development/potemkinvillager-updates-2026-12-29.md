@@ -193,7 +193,7 @@ process them here and handoff the rest to the appropriate sessions", sends each 
 - **Our own code** [O], in the Combat Extended tie-in, loaded only with it. Nothing of potemkinvillager's is copied or needed.
 - **The link first.** RT4 of [radio ties](radio-ties-with-other-mods.md) (marking asks the radio link) was designed and not built.
   `pv-s2` builds its rule for an aircraft that marks. Whether a spotter on the ground is held to it too, as RT4 says, changes play for
-  everyone with Combat Extended: it waits for the owner on the Decisions page (`rt-ground-spotters`), and nothing of theirs is changed.
+  everyone with Combat Extended: the owner's answer (`rt-ground-spotters`, 29 Dec 2026) is yes, once the radio pack is a real radio ([RT4](radio-ties-with-other-mods.md#ground-spotters-and-the-radio-pack-29-dec-2026)). Until then nothing of theirs is changed.
 - **It sits beside AD4** ([air defence tie-ins](air-defence-tie-ins.md): a laser mark guides bombs), which reads another author's mark and
   is not changed.
 - **Risk: none of its own** [A]: the aircraft is already over the fight. No setting.

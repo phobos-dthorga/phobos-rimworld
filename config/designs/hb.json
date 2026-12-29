@@ -122,9 +122,6 @@
         "record: docs/development/launch-control.md"
       ],
       "go": "waits",
-      "waits": [
-        "the owner's answers to its four cards: to-warning, to-after-strike, to-radar-uncovers and to-gravship-warning; hb-s5.1 needs none of them"
-      ],
       "rows": [
         "TO1-TO18",
         "HB11"
@@ -146,8 +143,7 @@
             "TO5"
           ],
           "waits": [
-            "hb-s5.1",
-            "card to-radar-uncovers"
+            "hb-s5.1"
           ]
         },
         {
@@ -158,8 +154,7 @@
             "TO17"
           ],
           "waits": [
-            "hb-s5.1",
-            "cards to-warning and to-after-strike"
+            "hb-s5.1"
           ]
         },
         {
@@ -169,8 +164,7 @@
             "TO14-TO16"
           ],
           "waits": [
-            "hb-s5.3",
-            "card to-gravship-warning"
+            "hb-s5.3"
           ]
         }
       ]
@@ -196,8 +190,7 @@
       ],
       "go": "waits",
       "waits": [
-        "the owner's look at a fight with a vehicle parked aboard, on a copy of the save (card hb-vehicles-thrown, 29 Dec 2026: 'See it first')",
-        "the owner's answers to its five cards: sa-slide-people, sa-machines-start, sa-trip-back, sa-rough-landing and sa-chains-off"
+        "the owner's look at a fight with a vehicle parked aboard, on a copy of the save (card hb-vehicles-thrown, 29 Dec 2026: 'See it first')"
       ],
       "rows": [
         "SA1-SA18",
@@ -213,9 +206,6 @@
             "SA2",
             "SA4-SA10",
             "SA16-SA18"
-          ],
-          "waits": [
-            "cards sa-slide-people and sa-chains-off"
           ]
         },
         {
@@ -225,8 +215,7 @@
             "SA3"
           ],
           "waits": [
-            "hb-s6.1",
-            "card sa-rough-landing"
+            "hb-s6.1"
           ]
         },
         {
@@ -236,8 +225,7 @@
             "SA11-SA15"
           ],
           "waits": [
-            "hb-s6.1",
-            "cards sa-machines-start and sa-trip-back"
+            "hb-s6.1"
           ]
         }
       ]

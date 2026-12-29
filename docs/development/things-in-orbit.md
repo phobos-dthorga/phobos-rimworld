@@ -1,7 +1,8 @@
 # Things in orbit: one list for our radar and our missile (29 Dec 2026)
 
 **Status (29 Dec 2026):** a plan, rows TO1 to TO18. **Nothing in it is built.** It is slice `hb-s5` of `config/designs/hb.json`, in
-four pieces ([the slice](#the-slice-in-four-pieces)). Four cards wait for the owner ([the cards](#the-cards)), and then the owner's go.
+four pieces ([the slice](#the-slice-in-four-pieces)). **The owner answered its four cards the same day** ([the cards](#the-cards)): each as the agent
+leaned, and with one more setting of their own asking (TO12, TO17). **It waits only for the owner's go.**
 
 **The owner's words:** "Both, through one seam" (card `hb-orbit-targets`, 29 Dec 2026). The card's option read: they read "things in
 orbit" from whichever mod made them, and a friendly station is never struck without a warning first. The reading of Hard Burn behind
@@ -58,7 +59,7 @@ Labels: [O] the owner's word, [A] an agent's choice for the owner to revise, [C]
 | TO2 | **Finds kept by the thing's own key** [A] | The saved list holds words in place of numbers: "hb-place:12", "hb-ship:7", or "id:4031" for a thing no source speaks for. Finds in an old save are read as "id:" ones, so nothing is lost and no save is converted by hand. A key whose thing has ended is dropped at the next look; today the list only grows | **Lets** a ship once found stay found when she comes back. **Noticed by** the world map | None |
 | TO3 | **What another mod has found counts as found** [O: they agree] | A source answers "found by its own rules". Hard Burn's places exist as world objects only once it has found them, so each is known to us at once. Its named ships are known while it shows them | **Lets** the two mods agree. **Stops** our setting hiding what the ship's own sensors just reported. **Noticed by** the world map | None |
 | TO4 | **What your ship in orbit sees is covered** [A] | With "Orbital objects show only while a radar covers them" on, a place within Hard Burn's own sight of a ship of yours counts as covered, though no ground radar sees it | **Stops** the station you are docked beside vanishing from the map. **Noticed by** the world map | None |
-| TO5 | **Our ground radar finds what Hard Burn hides** (card `to-radar-uncovers`) | Its hidden places are kept on a public list with their tiles. Once an hour, a long-range radar with the space-surveillance upgrade that has one in reach shows it, by the same public, quiet call Hard Burn uses for a contract's place; one message names the radar | **Lets** the ground help the ship: the radar crew finds a wreck, the ship goes. **Changes** what the long-range radar is for. **Noticed by** Hard Burn's list of places, the message | Low: a gain, never a loss |
+| TO5 | **Our ground radar finds what Hard Burn hides** [O, card `to-radar-uncovers`: with the upgrade, with a row in the settings that starts on] | Its hidden places are kept on a public list with their tiles. Once an hour, a long-range radar with the space-surveillance upgrade that has one in reach shows it, by the same public, quiet call Hard Burn uses for a contract's place; one message names the radar | **Lets** the ground help the ship: the radar crew finds a wreck, the ship goes. **Changes** what the long-range radar is for. **Noticed by** Hard Burn's list of places, the message | Low: a gain, never a loss |
 | TO6 | **Places you were told of are never hidden** [A: a fault to come] | Lifeboats with colonists of yours, the sites of contracts you hold, and the rock a captain tells you of count as told, as a quest's places do today. **Today, with "found only by radar" on, all three would be hidden** [I: read on both sides, not seen]. Lifeboats are never a target | **Stops** your own people drifting out of sight. **Noticed by** the player | None; it removes one |
 | TO7 | **Whose it is, in a line** | The inspect pane of a thing in orbit gains one line from the list: hostile, at peace with you, nobody's, or not known yet; and why a missile cannot reach it. Outposts are pirates'. A station, a trading post and a starship are their faction's | **Lets** the player judge before choosing. **Noticed by** the inspect pane | None |
 | TO8 | **Bigger things are seen further off** [A figures] | Each source gives a radar size, and the reach goes with its fourth root, by the rule RD33 has. The figures are [below](#how-far-the-radar-sees-by-size) | **Changes** where a radar must stand to watch a small ship. **Noticed by** the radar | None |
@@ -70,7 +71,7 @@ Labels: [O] the owner's word, [A] an agent's choice for the owner to revise, [C]
 | TO9 | **The launcher's menu holds every known thing in orbit** [O: RD34] | The same launcher, missile and research. The menu lists our watchers as today, then places and threats, hostile first. **What cannot be struck stays, greyed, with its reason.** A target must be known, in reach (1,000 km), and held by a radar of ours as the missile leaves: honest guidance, and the reason a radar matters | **Lets** the colony answer a pirate outpost or a warship from the ground. **Stops** nothing of either mod's own rules. **Changes** what the missile is worth. **Noticed by** the target's faction, the letter | See TO11, TO12 |
 | TO10 | **What a strike does** [A figures] | On an **open map** (a gravship threat, an enemy ship): one burst, at the middle of what is built there, worked out as it lands. On a **place with no map**: hits are counted, and it breaks up after as many as its size asks ([below](#what-one-missile-does)). No loot. No roll anywhere | **Lets** a big station outlive a first missile. **Noticed by** the place's own mod, the letter | See TO11, TO12 |
 | TO11 | **A strike on an enemy** | A hostile outpost, threat or ship's map: aimed and fired like a missile at a watcher, with no second question. A broken outpost lowers the pirates' strength in Hard Burn's region, by the call its guide promises | **Lets** pirates be answered. **Changes** how safe the lanes are for a time. **Noticed by** Hard Burn's region, traders who fly it | Low: missiles spent |
-| TO12 | **A strike on anyone else: asked, and called** [O: never without a warning; the shape is card `to-warning`] | The player is told what it costs and asked again. Then the launcher waits an hour while the radio calls the place on guard. Its people leave; its faction hears. **Calling it off within the hour costs a little goodwill** (10 [A]), for the threat. As the missile lands the faction becomes an enemy, and trade in Hard Burn's region suffers, by the same promised call. With no aviation transceiver working at home, the order is greyed: nobody can make the call. **Hard Burn's own rule then follows** [C]: a station whose faction is your enemy changes hands to one that is not, or shuts its docks to you | **Lets** the player do it, knowingly. **Stops** a wrong click starting a war. **Changes** a strike into a threat that can be used. **Noticed by** the faction, its friends, the region's trade, the radio's log | **Moderate** [A]: a war, chosen twice, with an hour to call it off |
+| TO12 | **A strike on anyone else: asked, and called** [O: never without a warning; both, by card `to-warning`; who turns against you, card `to-after-strike`] | The player is told what it costs and asked again. Then the launcher waits an hour while the radio calls the place on guard. Its people leave; its faction hears. **Calling it off within the hour costs a little goodwill** (10 [A]), for the threat. As the missile lands the faction becomes an enemy, and trade in Hard Burn's region suffers, by the same promised call. **With the owner's own setting on (TO17), every faction at peace with you also thinks a little less of you** (5 goodwill each [A], told in one letter that names them). With no aviation transceiver working at home, the order is greyed: nobody can make the call. **Hard Burn's own rule then follows** [C]: a station whose faction is your enemy changes hands to one that is not, or shuts its docks to you | **Lets** the player do it, knowingly. **Stops** a wrong click starting a war. **Changes** a strike into a threat that can be used. **Noticed by** the faction, its friends, the region's trade, the radio's log | **Moderate** [A]: a war, chosen twice, with an hour to call it off |
 | TO13 | **What is never struck, and says why** | Lifeboats; anything of yours; a place where a ship or a person of yours is; a place a contract or quest of yours names; Hard Burn's named ships, which it would put back within the hour; a thing no source speaks for. Each is greyed with its own sentence | **Stops** a missile falling on your own people. **Noticed by** the menu | None |
 
 ### Part C: gravship threats
@@ -78,14 +79,14 @@ Labels: [O] the owner's word, [A] an agent's choice for the owner to revise, [C]
 | ID | What | How | The four questions | Risk |
 | --- | --- | --- | --- | --- |
 | TO14 | **Salvagers' dropships: a test first** [code] | A dropship is already a falling thing on the radar's picture, and its raiders sit in a holder the game's own search walks into. So the short-range battery should already find a hostile aboard and fire. If the test shows it does not, `AirDefence.RegisterFalling` is there for exactly this, and nothing has used it yet | **Lets** the third part of RD34 [O] stand with no new code. **Noticed by** the raid that comes | None |
-| TO15 | **An order given in advance** (card `to-gravship-warning`) | Chapter 2 already tells the player, by letter and alert, that a threat is coming and when. A second letter would say it twice. What a radar adds: the launcher may be **ordered while the threat is still counting down**, and fires as it arrives in reach. The launcher's line says so | **Lets** the crew be ready, not surprised. **Changes** the hours before a siege into work. **Noticed by** the launcher's line | None |
+| TO15 | **An order given in advance** [O, card `to-gravship-warning`] | Chapter 2 already tells the player, by letter and alert, that a threat is coming and when. A second letter would say it twice. What a radar adds: the launcher may be **ordered while the threat is still counting down**, and fires as it arrives in reach. The launcher's line says so | **Lets** the crew be ready, not surprised. **Changes** the hours before a siege into work. **Noticed by** the launcher's line | None |
 | TO16 | **Its defeat stays its rule** [O, RD34] | The burst lands on the threat's own map and breaks what stands there. If its named buildings are gone, chapter 2 says it is beaten; if not, the siege goes on. We never declare it over | **Stops** one missile ending a boss fight. **Noticed by** chapter 2's own test | Low |
 
 ### Part D: around it
 
 | ID | What | How | Risk |
 | --- | --- | --- | --- |
-| TO17 | **Setting** | "Missiles may strike places in orbit". On: the launcher may be aimed at ships and stations in orbit as well as satellites; one not at war with you is warned first. Off: satellites only, as now. **On at first**, since the risk is moderate and the player chooses it twice. In Signals and Society, page Radar, section "Orbital surveillance (needs Odyssey)", beside RD33's two. TO5 gets a row there too, if its card says so. The other rows need none | - |
+| TO17 | **Settings** | **First,** "Missiles may strike places in orbit". On: the launcher may be aimed at ships and stations in orbit as well as satellites; one not at war with you is warned first. Off: satellites only, as now. **On at first**, since the risk is moderate and the player chooses it twice. In Signals and Society, page Radar, section "Orbital surveillance (needs Odyssey)", beside RD33's two. **Second,** "Radar on the ground finds hidden places in orbit" (TO5), on at first [O]. **Third,** "Everyone hears of a strike on a peaceful place in orbit", **off at first** [O, their words with the card `to-after-strike`: "Although have a setting, disabled by default, that enables, "Its faction, trade, and everyone who hears", for those who want the truest realism."]. On: after a strike on somebody at peace with you, every other faction at peace with you loses a little goodwill as well. Off: only the struck faction turns, and trade in orbit suffers. It is greyed while the first is off. The labels are the agent's [A]. The other rows need none | - |
 | TO18 | **Its cost, and taking a mod out** | The sources are made only for mods that are active. Finding still runs only while a setting of RD33's (or TO5's) is on and a radar with the upgrade stands: one walk over the orbit layer's things each 250 ticks, as now. The menu asks the list only as it opens. An order waits by the launcher's own rare tick. **With Hard Burn taken out**, its keys are dropped at the next look, an order at one of its places is called off with the message that exists, and nothing else is held | - |
 
 ## How far the radar sees, by size
@@ -119,7 +120,7 @@ missile can hit most of what the radar can see, and a small ship only from neare
 
 ## The warning, step by step
 
-For a place not at war with the colony (TO12), as the agent leans:
+For a place not at war with the colony (TO12), as the owner chose (card `to-warning`):
 
 1. The player picks it on the launcher's menu. The option says "not your enemy".
 2. A window says whose it is, that they will become your enemy, how trade will suffer, and how many hits it needs. **Cancel is the
@@ -135,14 +136,14 @@ long-range radar with space surveillance finds things there."
 
 ## The cards
 
-Each is in `config/decisions.json`, with every option and why the agent leans as it does.
+Asked on 29 Dec 2026 and **answered by the owner the same day** [O]. All four are the agent's lean; to the second the owner added words of their own.
 
-| Card | The question | The agent's lean |
+| Card | The owner chose [O] | What was offered beside it |
 | --- | --- | --- |
-| `to-warning` | What is the warning before a strike on something not hostile? | Both: you are asked, and they are called |
-| `to-radar-uncovers` | Should our ground radar find places Hard Burn keeps hidden? | Yes, with the upgrade |
-| `to-gravship-warning` | What should our radar add before a gravship threat arrives? | An order given in advance |
-| `to-after-strike` | After a strike on somebody at peace with you, who turns against you? | Their faction, and trade in orbit suffers |
+| `to-warning`: what is the warning before a strike on something not hostile? | **You are asked, and they are called**: a window says whose it is and what it costs; then the radio calls them on guard and the launcher waits an hour. Called off within the hour, a little goodwill is lost. With no aircraft-band radio working at home the order is greyed | Only you are asked, and the missile leaves at once. Only they are called, with no window |
+| `to-after-strike`: who turns against you afterwards? | **Its faction, and trade in orbit suffers**. The owner's words with it: "Although have a setting, disabled by default, that enables, "Its faction, trade, and everyone who hears", for those who want the truest realism." | Its faction only. Its faction, trade, and everyone who hears: every faction at peace with you thinks a little less of you (now the setting, TO17) |
+| `to-radar-uncovers`: should the ground radar find places Hard Burn keeps hidden? | **Yes, with the upgrade**: one message, and a row in the settings that starts on | Only with "Orbital objects are found only by radar" on. No, leave finding to the ship |
+| `to-gravship-warning`: what should the radar add before a gravship threat arrives? | **You may aim before it arrives**: ordered while it is still counting down, fired as it comes into reach; no second letter | The warning comes only by radar, a harsh setting that starts off. Nothing: only the missile |
 
 ## The slice, in four pieces
 
@@ -151,9 +152,9 @@ Each is in `config/decisions.json`, with every option and why the agent leans as
 | Piece | What it builds | Rows | Waits for |
 | --- | --- | --- | --- |
 | `hb-s5.1` | **The list, and finds that agree**: finds kept by key, told places never hidden, sizes by kind, whose it is in a line; Odyssey's own things and Hard Burn's as the first two sources | TO1 to TO4, TO6 to TO8, TO18 | The owner's go |
-| `hb-s5.2` | **The ground radar finds hidden places** | TO5 | Card `to-radar-uncovers`; `hb-s5.1` |
-| `hb-s5.3` | **The strike**: the launcher's menu, what a hit does, the warning, the consequences, the setting | TO9 to TO13, TO17 | Cards `to-warning` and `to-after-strike`; `hb-s5.1` |
-| `hb-s5.4` | **Gravship threats as a source**: the strike on their map, the order in advance, the dropship test | TO14 to TO16 | Card `to-gravship-warning`; `hb-s5.3` |
+| `hb-s5.2` | **The ground radar finds hidden places** | TO5 | `hb-s5.1` |
+| `hb-s5.3` | **The strike**: the launcher's menu, what a hit does, the warning, the consequences, the setting | TO9 to TO13, TO17 | `hb-s5.1` |
+| `hb-s5.4` | **Gravship threats as a source**: the strike on their map, the order in advance, the dropship test | TO14 to TO16 | `hb-s5.3` |
 
 **Piece 1 is worth having alone**, and first: it is what keeps lifeboats in sight.
 
@@ -203,7 +204,7 @@ Numbers are taken from the claims board when a piece is built.
 4. The radar finds a hidden derelict, says so once, and Hard Burn's own list shows it.
 5. A pirate outpost struck once breaks up; the letter says so; the region's page gives the reason.
 6. A station not at war: the question, the hour, the call in the radio's log, called off, and the goodwill.
-7. The same carried through: two hits, the war, trade down.
+7. The same carried through: two hits, the war, trade down. Once more with "Everyone hears" on: a letter names who thinks less of you.
 8. A gravship threat ordered in advance: the launcher fires as it arrives; its building breaks; its own rule decides the end.
 9. A salvager's dropship over a home with a short-range battery: fired at or not (TO14).
 10. A save with old finds loads with them; a save made with an order waiting loads with it.
@@ -230,9 +231,11 @@ about. `SpaceSightRule`, which says how far a radar sees it, is game-free alread
 ## Who chose what
 
 - **The owner:** both rows through one seam, and no strike on a friendly station without a warning (card `hb-orbit-targets`,
-  29 Dec 2026); RD33's two settings, off; RD34's three parts; whom to strike is the player's alone (card `tb-fire-at-whom`).
+  29 Dec 2026); RD33's two settings, off; RD34's three parts; whom to strike is the player's alone (card `tb-fire-at-whom`); the four cards above, and the
+  setting in their words that starts off.
 - **The agent, for the owner to revise:** the list's home and shape; every size, hit count and the hour; that a target must be held by
-  a radar; that named ships and lifeboats are never struck; the setting, its grade and its default; the four pieces and their order.
+  a radar; that named ships and lifeboats are never struck; the first setting, its grade and its default; the 5 goodwill of the third and every label; the
+  four pieces and their order.
 
 ## Sources
 

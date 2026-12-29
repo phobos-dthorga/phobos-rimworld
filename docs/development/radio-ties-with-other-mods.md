@@ -88,7 +88,7 @@ comments, not that the author is gone.
 | RT1 | **Combat Extended's radio pack is a real manpack radio** | `CE_Apparel_RadioPack` (Backpack layer, 7 kg [D]) → gains `CompProperties_Radio`. Real figures to start from: the AN/PRC-77 gives 1.5 to 2.0 W on 30 to 75.95 MHz, FM, about 8 km "dependent on conditions" (Wikipedia, citing the maker's data sheet) | **Lets** a spotter stay in touch farther out than a belt hand-held, and gives a pack nearly every Combat Extended player owns a second use. **Stops** nothing. **Changes** who carries the pack. **Noticed by** the channel ledger, the "in touch" mood, and RT4 | XML in the radio's `Mods/CombatExtended` folder, plus a `BandDef` if it keeps its real band. One more worn radio in the net's pass | None. **Take first.** **Chosen by the owner (card 1): its real band**, military low VHF, so a station needs an antenna for that band and the pack cannot talk straight to our hand-helds |
 | RT2 | **Helmets and headsets Combat Extended counts as radio packs are low-power sets** | The eleven flagged items [D] → a small radio each, half a watt to a watt, at head height [authored] | **Lets** a soldier stay in touch with the belt free. **Stops** nothing. **Changes** little. **Noticed by** the ledger: more radios share a station's channels | XML. A radio per wearer; a colony of armoured soldiers adds many links to each pass | None. **Take a short list** (the recon helmets, the mech commander helmets). The mechanitor headsets are bandwidth gear: ask before making them voice radios |
 | RT3 | **Our hand-helds count as a radio pack for Combat Extended** | Our two hand-helds → the `isRadioPack` flag, by `MayRequire` | **Lets** a spotter mark with our radio on the belt. **Stops** nothing. **Changes**: the pack is no longer needed for marking. **Noticed by** Combat Extended's marking rule | XML. Nothing at run time | None. **Only together with RT4**; alone it only makes their pack pointless |
-| RT4 | **Marking for artillery asks the link** | A postfix on `Verb_MarkForArtillery.MarkingConditionsMet` (nobody else patches it: `query-patches.py who`, 27 Nov) → where the pack was the reason it passed, the spotter's radio must be in touch: with a station on the map, or with the guns' tile through the world links | **Lets** a relay or a tall mast earn a fire mission. **Stops** calling fire from a dead spot behind rock, beyond reach, or (second record) under jamming. **Changes** where a spotter stands and where relays go. **Noticed by** the gun crews, and whoever the shells were meant for | Hook in the Combat Extended tie-in assembly. Combat Extended already asks only once every 250 ticks per spotter; ours is one lookup in the net's last pass | **Moderate**: a fire mission refused, seen beforehand on the link sheet. A setting, on. **Take, after RT1.** Combat Extended's same-map rule is left alone. **Built for an aircraft that marks only** (Radio 0.601.0, slice `pv-s2`, no setting), with one way more: a hand-held beside the guns counts as well as a station. Whether a spotter on the ground is held to it too is the card `rt-ground-spotters` |
+| RT4 | **Marking for artillery asks the link** | A postfix on `Verb_MarkForArtillery.MarkingConditionsMet` (nobody else patches it: `query-patches.py who`, 27 Nov) → where the pack was the reason it passed, the spotter's radio must be in touch: with a station on the map, or with the guns' tile through the world links | **Lets** a relay or a tall mast earn a fire mission. **Stops** calling fire from a dead spot behind rock, beyond reach, or (second record) under jamming. **Changes** where a spotter stands and where relays go. **Noticed by** the gun crews, and whoever the shells were meant for | Hook in the Combat Extended tie-in assembly. Combat Extended already asks only once every 250 ticks per spotter; ours is one lookup in the net's last pass | **Moderate**: a fire mission refused, seen beforehand on the link sheet. A setting, on. **Take, together with RT1** [O, card `rt-ground-spotters`, 29 Dec 2026]. Combat Extended's same-map rule is left alone. **Built for an aircraft that marks only** (Radio 0.601.0, slice `pv-s2`, no setting), with one way more: a hand-held beside the guns counts as well as a station. **A spotter on the ground will be held to it too, once the radio pack is a real radio** ([the card](#ground-spotters-and-the-radio-pack-29-dec-2026)) |
 | RT5 | A radio held in the hands or kept in the inventory | The net would read `pawn.equipment` and `pawn.inventory` too | **Lets** a carried set count. **Stops** nothing. **Changes** little: real radios are worn | C# in the net: every colonist's hands and pack read on every pass | None. **Not now**: apparel covers it, and the cost is paid by every colony |
 
 ### Fixed stations and beacons
@@ -171,7 +171,7 @@ In the order the agent would take them, were building open:
 
 1. **RT1**, the radio pack as a manpack: XML, no risk, and it is the item the owner pointed at.
 2. **RT11's first batch** and **RT10**: XML, with one measurement.
-3. **RT4**, marking asks the link: the first row where another mod's rule is decided by our physics.
+3. **RT4**, marking asks the link: the first row where another mod's rule is decided by our physics. **Now built together with RT1**, by the owner's card of 29 Dec 2026.
 4. **RT2**, the short list of helmets.
 
 **Answered by card**: RT1's band (its real one), RT6 (later, with HF), RT18 (hand-helds keep working). **Still to ask before
@@ -209,12 +209,22 @@ Put as cards on 27 Nov 2026 and answered that day. Cards 1, 5 and 6 were this re
 console waits for HF; hand-helds keep working in a solar flare.** Every card, with every option as it was offered, is in
 [the second record](electronic-warfare.md#questions-for-the-owner).
 
+### Ground spotters and the radio pack (29 Dec 2026)
+
+Card `rt-ground-spotters`, asked when aircraft began to mark (slice `pv-s2`) and answered by the owner the same day [O]: **"Yes, once the radio pack is a real
+radio"** [lean]. RT4 for people on the ground is built **together with RT1**, in one change: somebody with a pack marks where their call gets through to the mortars, and a
+relay or a tall mast makes that ground larger; behind rock, out of reach or under jamming the order is refused, and says why. **With a setting to turn it off.** Where a
+mortar stands on the same map nothing changes. Offered beside it: now, by the hand-held they carry, so that whoever marks by the pack would need a second radio until then;
+never, leaving Combat Extended's spotters alone. **It waits for the owner's go**; the way an aircraft is asked (`pv-s2`: a station by the mortars, or somebody there with a hand-held) is
+what the ground rule reuses.
+
 ## Who chose what
 
 - **Owner (27 Nov 2026):** the scope: third-party things, the game's own or other mods', tied to the radio and its simulation;
   research and record only.
 - **Owner (27 Nov 2026, by card):** the radio pack on its real band (RT1); the comms console later, with HF (RT6); hand-helds keep
   working in a solar flare (RT18).
+- **Owner (29 Dec 2026, by card):** ground spotters held to the link, together with the real radio pack, with a setting to turn it off (RT4).
 - **Agent:** every other row, lean, risk grade and figure here, for the owner to revise.
 
 ## Commands to run again
