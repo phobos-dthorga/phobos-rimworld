@@ -117,7 +117,8 @@ public static class SpacePath
     /// <summary>
     /// The straight-line metres between two relay nodes when either is above the planet (Radio 0.101.0): a satellite by its exact place,
     /// an orbital home at the rules' orbit height. Ground to space needs the minimum elevation; space to space (a crosslink, step 3) needs
-    /// the line between them clear of the planet and its dense air. Null when neither is above the planet, or no line stands.
+    /// the line between them clear of the planet and its dense air. Null when neither is above the planet, no line stands, or an end stands nowhere on the
+    /// world (<see cref="RelayNode.Placed"/>).
     /// </summary>
     public static double? NodeMetres(RelayNode a, RelayNode b, RadioRulesDef rules) => NodeMetres(a, b, rules, out _);
 
@@ -128,6 +129,7 @@ public static class SpacePath
     public static double? NodeMetres(RelayNode a, RelayNode b, RadioRulesDef rules, out double elevationRadians)
     {
         elevationRadians = double.NaN;
+        if (!a.Placed || !b.Placed) return null;
         bool aUp = Above(a, rules, out Vector3 da, out double ha), bUp = Above(b, rules, out Vector3 db, out double hb);
         if (!aUp && !bUp) return null;
         double r = rules.orbitPlanetRadiusMetres;
@@ -141,12 +143,12 @@ public static class SpacePath
 
     /// <summary>
     /// A hop with an end in space laid out from the side, as <see cref="NodeMetres(RelayNode, RelayNode, RadioRulesDef)"/> and
-    /// <see cref="SlantMetres"/> measure it (Radio 0.151.1), whether or not a line stands. Null for a hop along one layer of the world, and with neither
-    /// end in space.
+    /// <see cref="SlantMetres"/> measure it (Radio 0.151.1), whether or not a line stands. Null for a hop along one layer of the world, with neither
+    /// end in space, and with an end that stands nowhere on the world (<see cref="RelayNode.Placed"/>).
     /// </summary>
     public static SkySideView? SideView(RelayNode a, RelayNode b, RadioRulesDef rules)
     {
-        if (!HasSpaceNode(a, b) && WorldPlaces.SameLayer(a.Tile, b.Tile)) return null;
+        if (!a.Placed || !b.Placed || !HasSpaceNode(a, b) && WorldPlaces.SameLayer(a.Tile, b.Tile)) return null;
         bool aUp = Above(a, rules, out Vector3 da, out double ha), bUp = Above(b, rules, out Vector3 db, out double hb);
         return aUp || bUp ? new SkySideView(Vector3.Angle(da, db) * Mathf.Deg2Rad, rules.orbitPlanetRadiusMetres, ha, hb) : null;
     }

@@ -60,6 +60,7 @@ still waiting to be fixed when written up here.
 | "SaveableFromNode exception ... Constructor on type ThingOwner not found" at every load, and a container that comes back empty | Extra arguments on `Scribe_Deep.Look` that match no constructor | Give only the holder |
 | "Exception registering Verse.Pawn ... same key has already been added" at a load, then two of one animal or person | A world pawn held in a container of yours that saves its contents in full | Save such pawns by reference, as the game's trader stock does |
 | A null reference just as a gravship lifts off, or after a colony's map is given up; marks on the world map vanish for a few seconds | A list kept for some ticks holds a building that has left its map since | Keep the map's number with the answer, and compare it as you hand it out; tell other maps' lists in `MapRemoved` |
+| "Index was out of range" from `WorldGrid`, or "Attempted to access a tile with ID -1", once somebody goes into a cave, a pit or a facility | A pocket map has no tile on the world | Ask `map.Tile.Valid` before you ask the world anything |
 | A job done with less than it costs | A check that set the refusal's words and did not return | Return `null` when there is not enough |
 | "Exception printing ... at MapDrawer.MapMeshDirty" once, as a save loads | Work started from drawing asked for a redraw while the map was still being drawn | Note the redraw, and ask for it at the next frame |
 | A building put over your pipes leaves them under it; two of your pipe pieces end up on one cell | The game's wipe rule knows only its own conduits and its replace tags | Tell the game what your building takes up, and give same-kind pieces a replace tag |
@@ -404,6 +405,32 @@ held.RemoveAll(eye => eye.Station.parent.Map?.uniqueID != eye.MapThen);
 **Ours:** the passive radar in Signals and Society (fixed in 0.590.2). On 28 Dec 2026 a gravship took off with a radio terminal aboard, and the
 radar's marks on the world map asked for that terminal's tile. Reading the code for the same mistake found two more, both after a map is
 removed: radars shared by data link, kept for a game hour, and a radio telescope that stayed on its list until the next load.
+
+## A map that stands nowhere on the world
+
+**What you see.** "Index was out of range", from `WorldGrid`, again and again. It starts when a colonist walks into a cave, a pit or an
+underground facility, and stops when they come out. Code that has worked for weeks on camps and quest sites does it.
+
+**Why.** Those places are **pocket maps**. The game makes one with `PocketMapUtility.GeneratePocketMap`, which gives it a parent and never gives
+that parent a tile. So `map.Tile` is `PlanetTile.Invalid`, number -1. Your `MapComponent` runs there too: the game makes one for every map. What
+you ask next decides what goes wrong:
+
+- **`Find.WorldGrid[tile]` throws.** You find that one quickly.
+- **`Find.WorldGrid.GetTileCenter(tile)` does not.** It logs an error and answers (0, 0, 0), the middle of the planet. Any angle or distance worked
+  out from there is wrong and looks real.
+
+**The fix.** Ask `map.Tile.Valid` where your code first turns a map into a place on the world, and give a plain answer without one: no height, no
+link, not in range. **Then follow what runs after it.** A guard on the first line alone lets the code go on to the next question.
+
+```csharp
+public static double SiteOf(PlanetTile tile) => tile.Valid ? HeightFor(Find.WorldGrid[tile].hilliness) : 0.0;
+```
+
+If your feature should work down there, `map.PocketMapParent?.sourceMap` is the map it was entered from, and that one has a tile.
+
+**Ours:** the radio in Signals and Society (fixed in 0.591.1). On 29 Dec 2026 a colonist with a hand-held rode a facility's lift shaft down, and
+the radio asked how high the ground stood there. With only that line guarded, it would have gone on to measure the way to each satellite from the
+middle of the planet, found every one straight overhead, and let them call home through solid rock.
 
 ## A small overlay on a whole canvas
 

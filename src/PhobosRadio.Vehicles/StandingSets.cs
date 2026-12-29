@@ -96,7 +96,8 @@ public static class StandingSets
     static (CompRadio? Radio, SkyGear? Gear, SkySetFault Fault) Use(Pawn pawn)
     {
         CompRadio? radio = Carried(pawn, out SkyGear gear);
-        bool roofed = pawn.Position.Roofed(pawn.Map);
+        // Radio 0.591.1: a pocket map (a cave, a facility below ground) has no sky over it, roofed or not.
+        bool roofed = !OnWorld(pawn.Map) || pawn.Position.Roofed(pawn.Map);
         SkySetFault fault = radio == null ? SkySetFault.NoGear : pawn.pather is { Moving: true } ? SkySetFault.Walking : roofed ? SkySetFault.UnderRoof
             : radio.Props.skyAtRest || Idle(pawn) ? SkySetFault.None : SkySetFault.HandsBusy;
         if (fault == SkySetFault.None) return (radio, gear, fault);
@@ -108,9 +109,12 @@ public static class StandingSets
     static bool Idle(Pawn pawn) => pawn.CurJobDef is not { } job || job == JobDefOf.Wait || job == JobDefOf.Wait_Wander || job == JobDefOf.Wait_Combat
         || job == JobDefOf.Wait_MaintainPosture;
 
+    /// <summary>Whether a map stands on the world at all (Radio 0.591.1). A pocket map has no tile, so nobody on one reaches home by what they carry.</summary>
+    static bool OnWorld(Map map) => map.Tile.Valid;
+
     static CrossBand.Gateway? Search(Pawn pawn)
     {
-        if (!pawn.Spawned || !RadioUsers.Able(pawn, hear: false) || RadioNet.For(pawn.Map).ServedBy(pawn) != null) return null;
+        if (!pawn.Spawned || !OnWorld(pawn.Map) || !RadioUsers.Able(pawn, hear: false) || RadioNet.For(pawn.Map).ServedBy(pawn) != null) return null;
         CrossBand.Gateway? sky = null;
         if (Use(pawn) is { Radio: { } radio, Gear: var gear })
         {
@@ -146,7 +150,7 @@ public static class StandingSets
     /// <summary>Keeps the answers fresh on a map of the player's that is not a home: called by <see cref="MapComponent_PhobosCrossBand"/>.</summary>
     public static void Refresh(Map map)
     {
-        if (map.IsPlayerHome) return;
+        if (map.IsPlayerHome || !OnWorld(map)) return;
         foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned)
         {
             if (For(pawn) is not { } gateway || ConvoyRemoteReach.FirstHome(gateway) is not { } home) continue;

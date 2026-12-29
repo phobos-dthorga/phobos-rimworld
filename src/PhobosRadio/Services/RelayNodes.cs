@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Kit;
+using Phobos.Framework.Space;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
@@ -26,8 +27,17 @@ namespace Phobos.Radio.Services;
 public sealed record RelayNode(RadioEndpoint End, PlanetTile Tile, string Label, object Owner, bool Repeater = false, double SiteMetres = 0, int Channels = 0,
     bool Airborne = false, bool Moving = false, bool Hops = false)
 {
-    /// <summary>The height a tile's ground lifts a node on it by.</summary>
-    public static double SiteOf(PlanetTile tile) => Propagation.SiteHeightMetres((int)Find.WorldGrid[tile].hilliness);
+    /// <summary>
+    /// The height a tile's ground lifts a node on it by; nothing where there is no tile (Radio 0.591.1). The game gives a pocket map none: a cave, a facility
+    /// below ground, the inside of a vehicle or a machine. Such a node is not <see cref="Placed"/>, so nothing between tiles reaches it.
+    /// </summary>
+    public static double SiteOf(PlanetTile tile) => tile.Valid ? Propagation.SiteHeightMetres((int)Find.WorldGrid[tile].hilliness) : 0.0;
+
+    /// <summary>
+    /// Whether it stands anywhere on or above the world (Radio 0.591.1): a satellite by its orbit, anything else by its tile. The game answers for the centre of
+    /// a missing tile with the middle of the planet, from where every satellite is straight overhead, so this is asked before any hop to one is measured.
+    /// </summary>
+    public bool Placed => Tile.Valid || Owner is ISpaceNode;
 
     /// <summary>The channels it relays on.</summary>
     public int ChannelsOrRules => Channels > 0 ? Channels : RadioRulesDef.Current.repeaterChannels;
@@ -268,6 +278,12 @@ public static class RelayNodes
         int kind = KindOf(from);
         object holder = leaseHolder ?? from.Owner;
         RelayLedger leases = Ledger;
+        // Radio 0.591.1: from a pocket map (a cave, a facility below ground) nothing between tiles is reached, so nothing is searched.
+        if (!from.Placed)
+        {
+            leases.Release(holder);
+            return null;
+        }
         var full = new List<RelayNode>();
         var nodes = new List<RelayNode> { from };
         foreach (RelayNode relay in relays)

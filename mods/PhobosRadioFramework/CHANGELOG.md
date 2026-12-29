@@ -5,6 +5,22 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.591.1] - 2026-12-29 - Draft
+
+One fault from the owner's game of 29 Dec 2026, on 0.590.0, which took back row 2175 of the test list and stood against rows 1133, 1134 and 1211: an index out of range in RelayNode.SiteOf. A colonist with a
+radio went down a facility's lift shaft (The Dead Man's Switch), and the game gives the map below no tile on the world. With that line alone put right, the radio would next have measured the way to each
+satellite from the middle of the planet, and let them call home through the rock, so the space path and the relay search refuse such a place too (found by reading, not seen in play). No setting is added,
+removed or given a new default.
+
+### Fixed
+
+- **A colonist who carries a radio into a cave, a pit or an underground facility no longer causes an error every few seconds.** No radio they carry reaches home from down there, and it works again once they
+  are back outside. The same holds for anyone inside a vehicle or a machine with rooms of its own.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.591.0] - 2026-12-29 - Draft
 
 What the recon pictures found, told once (docs/development/signals-intelligence.md, SI56 to SI60): slice si-nf-s1, on the owner's go of 29 Dec 2026, in one commit with Framework 0.978.0. In the owner's save
