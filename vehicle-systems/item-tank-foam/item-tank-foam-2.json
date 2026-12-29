@@ -1,0 +1,51 @@
+{
+  "file": "item-tank-foam-2.png",
+  "sha256": "b3877912235c4837957c4f6c80753bc1ce92dbe9219e0b985bdc1162d7f1f049",
+  "date": "2026-12-29T13:32:52",
+  "prompt": "BACKGROUND: plain pure white, everywhere, edge to edge. No black, no dark backdrop, no gradient, no vignette, no glow, no halo and no shadow anywhere. The white must touch the object's black outline directly on every side.\n\nCreate an ORIGINAL game sprite of ONE object, alone and centred, filling about 85 percent of the canvas: a pack of soft foam blocks held together by two straps, seen from above at a slight angle, the way an item lies on the ground. Nothing else is in the picture: no person, no machine, no tank, no ground.\n\n1. The pack is SIX thick, plain, square-edged blocks of pale straw-yellow foam, stacked close in two layers of three, making one chunky bundle a little wider than it is tall. The edges are soft and very slightly rounded.\n2. Each block shows its open cells as a FEW large, simple, darker honey-coloured round holes, well spaced, no more than about eight on a face. No fine grain and no speckle.\n3. One block at the upper right has a corner cut away in a clean straight step, so it can be seen that the blocks are cut to shape.\n4. Two flat dark grey webbing straps run across the bundle, one near the left end and one near the right end, each with one small plain steel buckle on top.\n\nImage 1 is an approved item from the same game: match its outline weight, flat shading, finish and slight angle only; draw a completely different object.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, a muted palette, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when shrunk to 64 pixels.\n\nNo text, no letters, no numbers, no logo, no label, no cheese, no bread, no sponge face, no frame, no border.",
+  "seed": 2,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/vehicle-systems/requests/tank-items-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 495,
+    "input_tokens_details": {
+      "image_tokens": 64,
+      "text_tokens": 431
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2251
+  },
+  "cost_usd": 0.0553,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1024x1024",
+  "reported_background": "transparent",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 40.0,
+  "references": [
+    {
+      "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Things/SuppressantBottle.png",
+      "sha256": "bbfc7c4de3c6c1813b4a97daf3223db36f964078cb88e93b816bbb07f3733793",
+      "role": "our approved item from the same game: match its outline weight, flat shading, finish and slight angle only; do not draw it"
+    }
+  ]
+}
