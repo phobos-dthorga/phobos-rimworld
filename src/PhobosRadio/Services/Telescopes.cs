@@ -152,7 +152,17 @@ public static class Telescopes
     static List<SkyTape> waiting = new();
     static int nextId = 1;
 
-    public static IReadOnlyList<ITelescope> All => all;
+    /// <summary>Every telescope that stands. One left on a map that was removed goes from the list here (Radio 0.590.2): the game gives a comp no despawn then, and it
+    /// stayed listed, with no place of its own, until the next load.</summary>
+    public static IReadOnlyList<ITelescope> All
+    {
+        get
+        {
+            all.RemoveAll(static telescope => telescope is ThingComp { parent: not { Spawned: true } });
+            return all;
+        }
+    }
+
     /// <summary>The full tapes at home that nobody has worked out yet.</summary>
     public static IReadOnlyList<SkyTape> Waiting => waiting;
 
@@ -186,13 +196,13 @@ public static class Telescopes
     }
 
     /// <summary>Whether there is anything to show: a telescope, a tape or a find.</summary>
-    public static bool Offered => all.Count > 0 || waiting.Count > 0 || TelescopeFinds.Book.Count > 0;
+    public static bool Offered => All.Count > 0 || waiting.Count > 0 || TelescopeFinds.Book.Count > 0;
 
     // ---- Once an hour ----
 
     public static void Hourly()
     {
-        if (all.Count == 0) return;
+        if (All.Count == 0) return;
         foreach (ITelescope telescope in all.ToList())
         {
             Step(telescope);
@@ -406,7 +416,7 @@ public static class Telescopes
         int tapes = 0;
         foreach (SkyTape tape in waiting)
             if (tape.Job == job) tapes++;
-        foreach (ITelescope other in all)
+        foreach (ITelescope other in All)
             foreach (SkyTape tape in other.State.kept)
                 if (tape.Job == job) tapes++;
         return tapes > 0 && tapes >= job.Subject switch
@@ -429,7 +439,7 @@ public static class Telescopes
     {
         double coming = TelescopeFinds.Weights[row];
         foreach (SkyTape tape in waiting) Count(tape);
-        foreach (ITelescope telescope in all)
+        foreach (ITelescope telescope in All)
             foreach (SkyTape tape in telescope.State.kept) Count(tape);
         return coming;
 

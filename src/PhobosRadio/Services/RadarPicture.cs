@@ -424,6 +424,16 @@ public class MapComponent_PhobosRadar : MapComponent
         }
     }
 
+    /// <summary>
+    /// The map is gone, and its radars with it (Radio 0.590.2). The game gives a comp no despawn then and only takes its map away, so the homes that hold these
+    /// radars by data link, for up to a game hour, are told from here.
+    /// </summary>
+    public override void MapRemoved()
+    {
+        base.MapRemoved();
+        MarkDirty();
+    }
+
     public IReadOnlyList<CompRadar> Radars => radars;
 
     public int WorkingRadarCount => radars.Count(r => r.Working);

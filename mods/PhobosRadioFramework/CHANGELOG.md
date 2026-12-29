@@ -5,6 +5,23 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.590.2] - 2026-12-29 - Draft
+
+One fault from the owner's game of 28 Dec 2026, on 0.580.2, which took back rows 1575, 808 and 1400 of the test list: a null reference in PassiveRadar.Sees as a gravship lifted off with a passive radar
+aboard. The saves on either side of it show the terminal on both sites. The second and third items were found by reading the code for the same mistake, not seen in play. No setting is added, removed or given
+a new default.
+
+### Fixed
+
+- **Radar marks no longer vanish from the world map when your gravship takes off with a passive radar aboard.** For up to four seconds the radar still asked where the departed radio terminal stood, and
+  an error stopped the marks. A terminal that is packed up or destroyed is left out at once too, and one that has landed listens afresh from its new place.
+- **Radars shared by data link are forgotten at once when their colony's map is given up.** For up to an hour of game time the colony they reported to could lose its own radar picture and its raid warnings.
+- **A radio telescope left behind on a map you give up is off the list at once**, not at the next load.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.590.1] - 2026-12-29 - Draft
 
 One line toward slice gp-s1.1 of aircraft protection (docs/development/aircraft-protection.md), in one commit with Framework 0.975.0 and D'thorga Vehicles 0.190.0. No setting is added, removed or given a

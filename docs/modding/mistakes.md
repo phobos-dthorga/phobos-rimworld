@@ -57,6 +57,7 @@ still waiting to be fixed when written up here.
 | A building turns, but a fan, gauge or light drawn on it stays put | Pieces placed by an offset measured facing north | Turn each offset, and the piece, by the building's facing |
 | "SaveableFromNode exception ... Constructor on type ThingOwner not found" at every load, and a container that comes back empty | Extra arguments on `Scribe_Deep.Look` that match no constructor | Give only the holder |
 | "Exception registering Verse.Pawn ... same key has already been added" at a load, then two of one animal or person | A world pawn held in a container of yours that saves its contents in full | Save such pawns by reference, as the game's trader stock does |
+| A null reference just as a gravship lifts off, or after a colony's map is given up; marks on the world map vanish for a few seconds | A list kept for some ticks holds a building that has left its map since | Keep the map's number with the answer, and compare it as you hand it out; tell other maps' lists in `MapRemoved` |
 | A job done with less than it costs | A check that set the refusal's words and did not return | Return `null` when there is not enough |
 | "Exception printing ... at MapDrawer.MapMeshDirty" once, as a save loads | Work started from drawing asked for a redraw while the map was still being drawn | Note the redraw, and ask for it at the next frame |
 | A building put over your pipes leaves them under it; two of your pipe pieces end up on one cell | The game's wipe rule knows only its own conduits and its replace tags | Tell the game what your building takes up, and give same-kind pieces a replace tag |
@@ -372,6 +373,35 @@ filled for. Key a cache by a stamp or a `WeakReference`, never by holding the wo
 **Ours:** five cases in D'thorga Framework and Signals and Society on 16 Dec 2026: sea finding, hidden submarines, territory, a raid's
 aim and resting places. On 28 Dec 2026, two dev-mode sets (sensors put on test, by a thing's ID number, which another game uses again for another thing; and test transmitters, which held the things themselves)
 (Framework 0.959.0, through `PerGame`).
+
+## A kept list that outlives its building's stay on the map
+
+**What you see.** Now and then, a null reference from code that has worked for weeks. It comes just as a gravship lifts off, as a building is
+packed up, or after another colony's map is given up. What that code draws on the world map is missing for a few seconds.
+
+**Why.** To save looking again, you keep a list of comps for some ticks. In the middle of them a building leaves its map. The list still holds
+it, and its `parent.Map` is now null. There are two ways out, and they don't tell you the same thing:
+
+- **One building goes** (destroyed, packed up, or aboard a gravship). Its comps get `PostDeSpawn`. At a launch the game takes everything aboard
+  off the map, then jumps the camera to the world map. So code that draws there is the first to ask your list.
+- **The whole map goes.** The game sets every thing's map to none, and calls **no `PostDeSpawn`**. A comp hears of it by `Notify_MapRemoved`, and only
+  when its ThingDef has `notifyMapRemoved` set.
+
+**The fix.** Don't stop at a null check where it broke: the next reader of the list falls into the same hole.
+
+- **Keep the map's number and tile with the answer**, and compare as you hand the answer out. That covers every way of leaving, and a building that
+  has landed on another map as well.
+- **Take a building off your live lists in `PostDeSpawn`**, and mark anything worked out from them to be done again.
+- **If one map's list names buildings on another map**, override `MapRemoved` in your `MapComponent`, and tell the others there.
+
+```csharp
+// Kept for 250 ticks, and handed out only while each still stands where it was worked out.
+held.RemoveAll(eye => eye.Station.parent.Map?.uniqueID != eye.MapThen);
+```
+
+**Ours:** the passive radar in Signals and Society (fixed in 0.590.2). On 28 Dec 2026 a gravship took off with a radio terminal aboard, and the
+radar's marks on the world map asked for that terminal's tile. Reading the code for the same mistake found two more, both after a map is
+removed: radars shared by data link, kept for a game hour, and a radio telescope that stayed on its list until the next load.
 
 ## Looking things up again on a hot path
 

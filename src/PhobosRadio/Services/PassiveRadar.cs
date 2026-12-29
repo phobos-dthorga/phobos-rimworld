@@ -19,6 +19,9 @@ namespace Phobos.Radio.Services;
 public sealed class PassiveEye
 {
     public readonly CompRadio Station;
+    /// <summary>The tile it was worked out for, kept with it: its station may have left since.</summary>
+    public readonly PlanetTile Home;
+    readonly int map;
     public readonly List<PassiveBroadcast> Broadcasts = new();
     /// <summary>Where each of them stands.</summary>
     public readonly List<PlanetTile> Places = new();
@@ -30,9 +33,17 @@ public sealed class PassiveEye
     /// <summary>How far it follows a ten-pod drop on its worst bearing and its best, in metres; worked out when first asked.</summary>
     public (double Least, double Most)? Reach;
 
-    public PassiveEye(CompRadio station) => Station = station;
+    public PassiveEye(CompRadio station, Map on)
+    {
+        Station = station;
+        Home = on.Tile;
+        map = on.uniqueID;
+    }
 
     public bool Sees => HeightMetres > 0.0 && Broadcasts.Count > 0;
+
+    /// <summary>Whether its station still stands on the map it was worked out for (Radio 0.590.2).</summary>
+    public bool Stands => KeptStandRule.Holds(map, Station.parent.Map?.uniqueID ?? KeptStandRule.Nowhere);
 }
 
 /// <summary>
@@ -44,6 +55,8 @@ public sealed class PassiveEye
 /// <para>Cost: nothing without the upgrade but one figure read a station every 250 ticks, when somebody asks. With it: the station's few antennas weighed once
 /// every 250 ticks, the towns round listed once a game hour, and, for each thing in flight the picture looks at, a sum a broadcast and a terrain walk for one
 /// that is followed.</para>
+/// <para>A station can leave its map while its picture is kept: on 28 Dec 2026 a gravship took one along, and the world map asked for the picture of a station
+/// that stood nowhere. Every kept eye is therefore handed out only while its station stands where it was worked out (<see cref="PassiveEye.Stands"/>).</para>
 /// </summary>
 public static class PassiveRadar
 {
@@ -57,7 +70,11 @@ public static class PassiveRadar
     /// <summary>A map's stations that see by others' broadcasts now.</summary>
     public static List<PassiveEye> On(Map map)
     {
-        if (byMap.TryGet(map.uniqueID, out List<PassiveEye>? held)) return held!;
+        if (byMap.TryGet(map.uniqueID, out List<PassiveEye>? held))
+        {
+            held!.RemoveAll(static eye => !eye.Stands);
+            return held;
+        }
         held = new List<PassiveEye>();
         foreach (CompRadio station in RadioNet.For(map).Stations)
             if (Fitted(station.parent) && Of(station) is { Sees: true } eye) held.Add(eye);
@@ -68,16 +85,16 @@ public static class PassiveRadar
     /// <summary>What one station hears by now, whether or not that is enough to see anything.</summary>
     public static PassiveEye Of(CompRadio station)
     {
-        if (eyes.TryGet(station.parent.thingIDNumber, out PassiveEye? held)) return held!;
+        if (eyes.TryGet(station.parent.thingIDNumber, out PassiveEye? held) && held!.Stands) return held;
         eyes.Set(station.parent.thingIDNumber, held = Look(station));
         return held;
     }
 
     static PassiveEye Look(CompRadio station)
     {
-        var eye = new PassiveEye(station);
-        var rules = RadioRulesDef.Current;
         Map map = station.parent.Map;
+        var eye = new PassiveEye(station, map);
+        var rules = RadioRulesDef.Current;
         double alone = NoiseFloor.ThermalDbm(PassiveRadarRule.BandwidthHz, 0.0);
         foreach (RadioEndpoint end in RadioNet.StationEndpoints(station, RadioMod.Settings.metresPerCell))
         {
@@ -112,7 +129,7 @@ public static class PassiveRadar
 
     static void Add(PassiveEye eye, PlanetTile at, double radiatedDbm, double mastMetres, RadioRulesDef rules)
     {
-        PlanetTile home = eye.Station.parent.Map.Tile;
+        PlanetTile home = eye.Home;
         double apart = at == home ? 0.0 : WorldPlaces.TilesApart(home, at) * rules.radarMetresPerWorldTile;
         eye.Broadcasts.Add(new PassiveBroadcast(radiatedDbm, mastMetres + RelayNode.SiteOf(at), apart, at == home ? 0.0 : Find.WorldGrid.GetHeadingFromTo(home, at)));
         eye.Places.Add(at);
@@ -153,7 +170,7 @@ public static class PassiveRadar
     /// <summary>Whether it follows something over a tile: the sum by any one broadcast, both horizons, and no high ground between it and either end.</summary>
     public static bool Sees(PassiveEye eye, PlanetTile tile, double heightMetres, double squareMetres, RadioRulesDef rules)
     {
-        PlanetTile home = eye.Station.parent.Map.Tile;
+        PlanetTile home = eye.Home;
         if (!WorldPlaces.SameLayer(home, tile)) return false;
         double here = WorldPlaces.TilesApart(home, tile) * rules.radarMetresPerWorldTile;
         if (here > rules.passiveRadarFarthestMetres) return false;

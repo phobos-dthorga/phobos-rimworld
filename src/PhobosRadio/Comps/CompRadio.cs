@@ -333,7 +333,12 @@ public class CompRadio : ThingComp
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
     {
         squelch.End();
-        if (Props.isStation) Phobos.Framework.Environment.MapRegistry<CompRadio>.Remove(map, this);
+        if (Props.isStation)
+        {
+            Phobos.Framework.Environment.MapRegistry<CompRadio>.Remove(map, this);
+            // Radio 0.590.2: and the net gathers its stations again before it is next asked, or for up to a second it still names one that has left.
+            Services.RadioNet.For(map)?.MarkDirty();
+        }
         base.PostDeSpawn(map, mode);
     }
 
