@@ -108,6 +108,8 @@ public sealed class VesselOrder : IExposable
     public int goods;
     /// <summary>How many of her stages were reported done; all of them once the buyer was told that she is ready.</summary>
     public int toldStage;
+    /// <summary>Whether the news has told that she was handed over (0.46.0): once, though one left behind at a quay is handed over twice. Saved.</summary>
+    public bool toldHanded;
     /// <summary>The tick a part of her price fell due and was not there; -1 while none waits (SO10).</summary>
     public int payWaitSince = -1;
     /// <summary>
@@ -159,6 +161,7 @@ public sealed class VesselOrder : IExposable
         Scribe_Values.Look(ref worked, "PhobosVesselOrder_Worked");
         Scribe_Values.Look(ref goods, "PhobosVesselOrder_Goods");
         Scribe_Values.Look(ref toldStage, "PhobosVesselOrder_ToldStage");
+        Scribe_Values.Look(ref toldHanded, "PhobosVesselOrder_ToldHanded");
         Scribe_Values.Look(ref payWaitSince, "PhobosVesselOrder_PayWaitSince", -1);
         Scribe_References.Look(ref atQuay, "PhobosVesselOrder_AtQuay");
         Scribe_Values.Look(ref arrives, "PhobosVesselOrder_Arrives", -1);

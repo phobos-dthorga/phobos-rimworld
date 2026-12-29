@@ -11,8 +11,10 @@ using Verse;
 namespace Phobos.Framework.Sea;
 
 /// <summary>A vessel at sea on the world map, as a host gives it to <see cref="SeaFinding"/> each look: where it is, how deep, how loud, and whose.
-/// <paramref name="Thing"/> is the vessel herself, where the host has her as a thing (Framework 0.970.0).</summary>
-public readonly record struct SeaVessel(PlanetTile Tile, double DepthMetres, double SourceLevelDb, Faction? Faction, Subject Subject, GlobalTargetInfo Target, string Label, Thing? Thing = null);
+/// <paramref name="Thing"/> is the vessel herself, where the host has her as a thing (Framework 0.970.0). <paramref name="KnownTo"/> is a side that knows her sound, and so hears her as
+/// if she were louder (Framework 0.997.0, <see cref="FindingRule.AsHeard"/>).</summary>
+public readonly record struct SeaVessel(PlanetTile Tile, double DepthMetres, double SourceLevelDb, Faction? Faction, Subject Subject, GlobalTargetInfo Target, string Label, Thing? Thing = null,
+    Faction? KnownTo = null);
 
 /// <summary>A listener at sea on the world map: where it is, how deep its ear is, its set's gain and threshold, its own noise, and whose. A listener that
 /// rides a vessel names that vessel as <paramref name="Self"/>, so it never hears itself. A coastal town's watch names its town as <paramref name="Watch"/>: it hears only what
@@ -194,12 +196,19 @@ public static class SeaFinding
         double range = MetresApart(listener.Tile, vessel.Tile);
         // A coast's array lies off the shore, half a tile nearer the sea than its town's middle, as its eyes do (Sees).
         if (listener.Watch != null) range = Math.Max(SameTileMetres, range - SameTileMetres);
-        if (range > FindingRule.HeardWithin(vessel.SourceLevelDb, f.calmSeaDb, listener.ArrayGainDb, listener.ThresholdDb, floor)) return null;
+        double level = FindingRule.AsHeard(vessel.SourceLevelDb, vessel.KnownTo != null && vessel.KnownTo == listener.Faction, f);
+        if (range > FindingRule.HeardWithin(level, f.calmSeaDb, listener.ArrayGainDb, listener.ThresholdDb, floor)) return null;
         double noise = FindingRule.AddPowers(NoiseAt(listener.Tile, vessels, listener.Self, vessel.Subject), listener.OwnNoiseDb);
         double layer = LayerAt(vessel.Tile);
         double loss = FindingRule.TransmissionLoss(range, floor, listener.DepthMetres, vessel.DepthMetres, layer, f);
-        double excess = FindingRule.SignalExcess(vessel.SourceLevelDb, loss, noise, listener.ArrayGainDb, listener.ThresholdDb);
+        double excess = FindingRule.SignalExcess(level, loss, noise, listener.ArrayGainDb, listener.ThresholdDb);
         if (!FindingRule.Heard(excess)) return null;
+        if (vessel.KnownTo != null && Seen.Wants("framework.known-sound-heard", vessel.Thing, vessel.KnownTo == listener.Faction ? "makers" : "others"))
+            Seen.Note("framework.known-sound-heard", vessel.Thing, vessel.Label + ": " + listener.Label, vessel.KnownTo == listener.Faction ? "makers" : "others", new[]
+            {
+                new KeyValuePair<string, double>("louderDb", level - vessel.SourceLevelDb), new KeyValuePair<string, double>("excess", excess),
+                new KeyValuePair<string, double>("km", range / 1000),
+            });
         float heading = listener.Tile == vessel.Tile ? 0f : Find.WorldGrid.GetHeadingFromTo(listener.Tile, vessel.Tile);
         return new SeaHearing(listener, vessel, range, excess, noise, FindingRule.AcrossLayer(listener.DepthMetres, vessel.DepthMetres, layer), heading);
     }

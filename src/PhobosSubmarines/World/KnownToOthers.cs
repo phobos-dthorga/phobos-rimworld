@@ -31,18 +31,19 @@ public static class KnownToOthers
         foreach (ToldOfArms one in told)
             section.Lines.Add(new HullWindowLine(
                 "PhobosSubmarines_KnownLine".Translate(one.Faction.Name.Named("FACTION"), one.Way.label.Named("HOW"), (now - one.Tick).ToStringTicksToPeriod().Named("AGO")).Resolve(),
-                Tip(one), one.Faction.def.FactionIcon, one.Faction.Color));
+                Tip(one, boat), one.Faction.def.FactionIcon, one.Faction.Color));
         string how = told.Count > 0 ? "some" : "nobody";
         if (Seen.Wants("submarines.known-list", boat, how))
             Seen.Note("submarines.known-list", boat, told.Count > 0 ? told[0].Faction.Name + ": " + told[0].Way.label : null, how, new[] { new KeyValuePair<string, double>("factions", told.Count) });
         return section;
     }
 
-    /// <summary>What a line adds: how that way works, how many tubes they know of, and that they do not forget.</summary>
-    static string Tip(ToldOfArms one)
+    /// <summary>What a line adds: how that way works, how many tubes they know of, whether they know her sound, and that they do not forget.</summary>
+    static string Tip(ToldOfArms one, VehiclePawn boat)
     {
         string tip = one.Way.description;
         if (one.Word.ToldLaunchers != ArmsWord.NotKnown) tip += "\n\n" + "PhobosSubmarines_KnownTubes".Translate(one.Word.ToldLaunchers.Named("COUNT")).Resolve();
+        if (HullRooms.Of(boat)?.KnowsHerSound == one.Faction) tip += "\n\n" + "PhobosSubmarines_KnownSound".Translate().Resolve();
         return tip + "\n\n" + "PhobosSubmarines_KnownForGood".Translate(one.Faction.Name.Named("FACTION")).Resolve();
     }
 }

@@ -163,9 +163,18 @@ public partial class CompPhobosHullYard
         // Nothing is left for a refit that was asked for before.
         Systems?.SetServiceRequested(false);
         overhaul.Restart();
+        // Every machine of hers has been out and is seated anew, so she no longer sounds as her makers knew her (SO19).
+        CompPhobosHullRooms? rooms = HullRooms.Of(Vehicle);
+        Faction? knew = rooms?.KnowsHerSound;
+        if (rooms?.builtBy != null) rooms.soundChanged = true;
         if (Vehicle.Faction == Faction.OfPlayer)
-            Find.LetterStack.ReceiveLetter("PhobosHullYard_OverhauledLabel".Translate(Vehicle.LabelShort.Named("VEHICLE")),
-                "PhobosHullYard_OverhauledText".Translate(Vehicle.LabelShort.Named("VEHICLE")), LetterDefOf.PositiveEvent, Vehicle);
+        {
+            TaggedString text = "PhobosHullYard_OverhauledText".Translate(Vehicle.LabelShort.Named("VEHICLE"));
+            if (knew != null) text += "\n\n" + "PhobosHullYard_OverhauledSound".Translate(knew.Named("FACTION"));
+            Find.LetterStack.ReceiveLetter("PhobosHullYard_OverhauledLabel".Translate(Vehicle.LabelShort.Named("VEHICLE")), text, LetterDefOf.PositiveEvent, Vehicle);
+        }
+        if (knew != null && Seen.Wants("vehicles.known-sound", parent, "overhauled"))
+            Seen.Note("vehicles.known-sound", parent, knew.Name, "overhauled", new[] { new System.Collections.Generic.KeyValuePair<string, double>("known", rooms!.KnowsHerSound != null ? 1 : 0) });
         if (Seen.Wants("vehicles.hull-overhaul", parent)) Seen.Note("vehicles.hull-overhaul", parent, renewed + " readings renewed", "done");
     }
 

@@ -1789,6 +1789,20 @@
       ],
       "rows": [
         "SO18-SO21"
+      ],
+      "built": [
+        {
+          "mod": "D'thorga Submarines",
+          "version": "0.46.0"
+        },
+        {
+          "mod": "D'thorga Framework",
+          "version": "0.997.0"
+        },
+        {
+          "mod": "D'thorga Signals and Society",
+          "version": "0.607.0"
+        }
       ]
     },
     {

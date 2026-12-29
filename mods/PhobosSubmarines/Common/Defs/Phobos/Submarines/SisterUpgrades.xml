@@ -69,7 +69,7 @@
         <key>RaftedMachinery</key>
         <label>Rafted machinery</label>
         <displayLabel>true</displayLabel>
-        <description>Her machines are set on rafts that rest on rubber mounts, so less of their noise reaches the sea. Her hull keeps in 10 dB more of it: with her generators running, listeners hear her about a tenth as far away. It does nothing for the noise she makes by moving.</description>
+        <description>Her machines are set on rafts that rest on rubber mounts, so less of their noise reaches the sea. Her hull keeps in 10 dB more of it: with her generators running, listeners hear her about a tenth as far away. It does nothing for the noise she makes by moving. While it is fitted, the faction that built her does not know her sound.</description>
         <icon>Phobos/VehicleSystems/Fittings/HeavySprings</icon>
         <work>6000</work>
         <gridCoordinate>(13, 2)</gridCoordinate>

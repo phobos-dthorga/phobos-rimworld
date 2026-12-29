@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Who notices a boat bought whole (Submarines 0.46.0; docs/development/strategic-submarine-order.md, slice sub-so-s4). Words are the agent's, for the owner to
+       revise. -->
+
+  <!-- The last paragraph of "What could go wrong" in the order window. -->
+  <PhobosVesselNotice_Wrong>However she comes to you, {SELLER} knows her sound. Its boats and coasts hear her from further away than anybody else does, until her long overhaul in a dry dock or rafted machinery changes it. {SELLER} also tells its friends that you have her.</PhobosVesselNotice_Wrong>
+
+  <!-- Added to the letter that she is yours, whichever way she was handed over. -->
+  <PhobosVesselNotice_Sound>{SELLER} knows her sound, and hears her from further away than anybody else does. Her long overhaul in a dry dock changes it, or rafted machinery.</PhobosVesselNotice_Sound>
+  <PhobosVesselNotice_Friends>These friends of {SELLER} now know that you have her: {FRIENDS}. They were not told where she lies.</PhobosVesselNotice_Friends>
+
+  <!-- Added to the letter that a boat built to order is ready. -->
+  <PhobosVesselNotice_Contract>You kept your contract to the end, and {SELLER} trusts you more for it.</PhobosVesselNotice_Contract>
+
+  <!-- The radio's log, and the colony's own paper. -->
+  <PhobosVesselNotice_LogOrdered>{TOWN} reports that its yard has begun work on your {VEHICLE}.</PhobosVesselNotice_LogOrdered>
+  <PhobosVesselNotice_LogHanded>{TOWN} reports that {SELLER} has handed over the {VEHICLE} you bought.</PhobosVesselNotice_LogHanded>
+  <PhobosVesselNotice_PaperOrdered>The yard of {SELLER} at {TOWN} has begun work on our {VEHICLE}. She will cost {SILVER} silver.</PhobosVesselNotice_PaperOrdered>
+  <PhobosVesselNotice_PaperHanded>The {VEHICLE} we bought from {SELLER} at {TOWN} has been handed over, and sails for us now.</PhobosVesselNotice_PaperHanded>
+</LanguageData>

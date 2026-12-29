@@ -30,6 +30,7 @@ where to find her. At sea she can slip away.
 | A visitor within 30 cells of her berth sees her, and gets home | Only that she exists, and her tubes | Walls and doors round it |
 | You sign a [launcher limit treaty](#a-treaty-that-limits-launchers) with them | Only that she exists, and her tubes | Don't sign |
 | Raiders who get away from where she lay tell of her | Only that she exists | Let none get away |
+| You [bought her](buying-a-submarine.md#who-notices): her makers know, and tell their friends | That she exists, her tubes, and that they came empty | Build her yourself |
 
 - **Her window lists who you can tell knows of her.** Whoever only listened, or has a satellite you don't know of, is not in the list.
 - **A strike silo is known the same way**, and stays where it is.

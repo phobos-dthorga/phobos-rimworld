@@ -141,6 +141,16 @@ Submarines, under **Buying one**, untick **A yard may keep a boat you ordered**,
 
 - **The seller knows that she exists**, that she has eight tubes, and that they left empty. So it fears her only once it learns that she
   is armed. [Whom the colony can tell knows of her](missile-boat-and-the-world.md#who-knows-of-her) names it, "built in its own yard".
+- **The seller knows her sound.** Its boats, and the watch on its coasts, hear her from further away than anybody else does: up to four times as far.
+  It matters when she goes fast over shallow water near them. Slow or deep, they hear no more than others do. **To be rid of it**, give her a
+  long overhaul in a dry dock, which changes her sound for good, or fit **Rafted machinery**, which changes it while it is fitted. Her window says whether
+  they still know it. A boat you build yourself has no such weakness.
+- **The seller tells its friends** that you have her: its allies, and whoever fights on its side of a World War. The letter that she is yours names
+  them, if there are any. They aren't told where she lies.
+- **The news tells of her**, if the seller's town has a radio: a line in your radio's log and a story in your paper, when a new one is ordered and
+  when she is handed over.
+- **A contract kept earns trust.** Once a new one is finished and all of her price is paid, the seller trusts you more, as for
+  [a treaty kept to its end](client-states.md): +10. Buying the one they have earns none.
 - **The seller is a boat short**: it has none to sell, and none for anybody to take, until it has built another.
 
 <!-- guide covers: window vessel-sales at who-sells-one -->

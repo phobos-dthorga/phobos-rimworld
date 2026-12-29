@@ -38,6 +38,7 @@
   <PhobosHullYard_OverhaulStopped>{VEHICLE}'s overhaul is called off.</PhobosHullYard_OverhaulStopped>
   <PhobosHullYard_OverhauledLabel>Overhauled: {VEHICLE}</PhobosHullYard_OverhauledLabel>
   <PhobosHullYard_OverhauledText>{VEHICLE}'s overhaul is finished. Everything in her that wears has been renewed, her pressure hulls have been inspected end to end, and she is as good as the day she was launched.\n\nFlood the dock when you are ready to take her out.</PhobosHullYard_OverhauledText>
+  <PhobosHullYard_OverhauledSound>Every machine of hers has been taken out and set down anew, so she sounds different now. {FACTION}, who built her, no longer knows her sound.</PhobosHullYard_OverhauledSound>
   <!-- Her systems worn past use (their own Defs are the mod's that builds her). -->
   <PhobosHullYard_MsgWearing>{VEHICLE} wants a refit of her {SYSTEM} before long.</PhobosHullYard_MsgWearing>
   <PhobosHullYard_FailedLabel>Worn out: {SYSTEM}</PhobosHullYard_FailedLabel>

@@ -51,6 +51,8 @@ public enum GazetteKind
     PortCall,
     /// <summary>One of the colony's aircraft called Mayday and came down (Radio 0.594.0): its detail is the whole sentence.</summary>
     Mayday,
+    /// <summary>Another side's yard took the colony's order for a boat, or handed one over (Radio 0.607.0): its detail is the whole sentence, its silver her price.</summary>
+    BoatSold,
 }
 
 /// <summary>Where on the page a story is printed (GZ5).</summary>
@@ -190,7 +192,7 @@ public static class GazetteRule
     {
         GazetteKind.Death or GazetteKind.Birth or GazetteKind.Arrival or GazetteKind.Wedding or GazetteKind.Departure or GazetteKind.Raid
             or GazetteKind.ThreatKilled or GazetteKind.Trade or GazetteKind.Deed or GazetteKind.BoatHeld or GazetteKind.PortCall
-            or GazetteKind.Mayday => GazetteSection.Colony,
+            or GazetteKind.Mayday or GazetteKind.BoatSold => GazetteSection.Colony,
         GazetteKind.Sky => GazetteSection.Sky,
         _ => GazetteSection.Region,
     };

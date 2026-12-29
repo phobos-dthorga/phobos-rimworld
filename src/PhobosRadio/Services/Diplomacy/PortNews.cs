@@ -1,4 +1,3 @@
-using System.Linq;
 using Phobos.Framework;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
@@ -23,13 +22,10 @@ public static class PortNews
         PortCalls.Refused += Refused;
     }
 
-    /// <summary>Whether a town has anything on the air now to tell it by.</summary>
-    static bool Sends(Settlement town) => TownRadios.PartsOf(town).Any(static part => !part.receiveOnly);
-
     static void Called(PortCall call)
     {
         if (call.Warmed) TownHappenings.Happen(call.Town, PortNewsDefOf.PhobosRadio_PastPlayPortCall);
-        bool sends = Sends(call.Town);
+        bool sends = TownRadios.Sends(call.Town);
         if (sends)
         {
             NamedArgument boat = call.Boat.LabelShort.Named("BOAT"), town = call.Town.Label.Named("TOWN"), side = call.Town.Faction.Name.Named("FACTION");
@@ -42,7 +38,7 @@ public static class PortNews
 
     static void Refused(PortRefusal refusal)
     {
-        bool sends = Sends(refusal.Town);
+        bool sends = TownRadios.Sends(refusal.Town);
         if (sends)
         {
             NamedArgument boat = refusal.Boat.LabelShort.Named("BOAT"), town = refusal.Town.Label.Named("TOWN"), why = refusal.Why.Named("WHY");

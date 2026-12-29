@@ -56,6 +56,8 @@ public static class Trust
         TrustDeed.CaughtInWater => F.caughtInWater,
         TrustDeed.HeldInWater => F.heldInWater,
         TrustDeed.HeardHeld => F.heldInWater * F.heardShare,
+        // A contract paid to its end weighs as a treaty kept to its end (SO21).
+        TrustDeed.ContractKept => F.treatyKept,
         _ => 0f,
     };
 

@@ -31,6 +31,53 @@
    ]
   },
   {
+   "id": "so-taken-known",
+   "question": "You take a submarine from a faction by force instead of buying her. Does that faction know her sound too?",
+   "context": "Your answer on the card about her makers was given for a boat you buy. As built (D'thorga Framework 0.997.0) it holds for any boat another faction's yard built, however she came to you, because they built her and ran her trials all the same. Taking a boat makes them your enemies, so it is then that their hearing her better matters most.",
+   "options": [
+    {
+     "id": "yes",
+     "label": "Yes, as built",
+     "detail": "Any boat they built, bought or taken, is easier for them to hear until her long overhaul or rafted machinery changes her sound."
+    },
+    {
+     "id": "no",
+     "label": "No, only one you bought",
+     "detail": "A boat you took by force has no such weakness. Taking one is then better than buying one in this respect."
+    }
+   ],
+   "lean": "yes",
+   "why": "What they know of her sound does not depend on how you got her. It is one rule to remember, and her window says it either way.",
+   "from": "docs/development/strategic-submarine-order.md",
+   "asked": "2026-12-30"
+  },
+  {
+   "id": "so-sound-figure",
+   "question": "How much better should the faction that built your submarine hear her, once she sails for you?",
+   "context": "As built (D'thorga Framework 0.997.0) its boats and coasts hear her as if she were 6 dB louder, until her long overhaul or rafted machinery changes her sound. Worked out for another boat's array over a shelf 100 m deep, with 1 m waves (one tile of the world map is 30 km): at full speed anybody's boat hears her within about 32 km, and her makers' within about 126 km. At half speed it is half a kilometre against 2, so nobody hears her either way. Over water 1,000 m deep, at full speed, 3 km against 13.",
+   "options": [
+    {
+     "id": "six",
+     "label": "6 dB, as built",
+     "detail": "Up to four times as far. Over a shallow shelf at full speed her makers hear her four tiles off, others from the next tile. Slow or deep, it changes nothing."
+    },
+    {
+     "id": "three",
+     "label": "3 dB, half as bad",
+     "detail": "Up to twice as far: about 63 km in the same case, two tiles. You would seldom notice it."
+    },
+    {
+     "id": "ten",
+     "label": "10 dB, a real reason for the overhaul",
+     "detail": "Up to ten times as far: about 316 km in the same case, ten tiles. At three quarters of her speed they would still hear her from the next tile."
+    }
+   ],
+   "lean": "six",
+   "why": "It punishes carelessness near her makers, at speed over shallow water, and leaves a careful captain alone. 3 dB would hardly ever change what happens, and 10 dB would make every bought boat unfit against her makers until an overhaul that takes weeks.",
+   "from": "docs/development/strategic-submarine-order.md",
+   "asked": "2026-12-30"
+  },
+  {
    "id": "so-bring-sunk",
    "question": "The seller's crew is sailing your new submarine in to your mooring, and she is sunk in your harbour before they step ashore. Who bears the loss?",
    "context": "Having her brought costs 2,000 silver more. As built (D'thorga Submarines 0.45.0) her crew never sails into a fight: with enemies on your map she waits outside for up to 10 days. So this needs a raid, or a missile, in the few hours between the map's edge and your mooring. The window says before you pay that she would be lost and nothing comes back.",

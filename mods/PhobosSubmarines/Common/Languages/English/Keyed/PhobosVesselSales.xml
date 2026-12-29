@@ -21,12 +21,12 @@
   <PhobosVesselSale_StandBuilding>has none now: it builds another, ready in about {DAYS} days</PhobosVesselSale_StandBuilding>
   <PhobosVesselSale_StandNoWayOut>{SELLER} keeps one where no boat of yours could sail her out to sea</PhobosVesselSale_StandNoWayOut>
   <PhobosVesselSale_EmptyNone>Nothing here is sold whole.</PhobosVesselSale_EmptyNone>
-  <PhobosVesselSale_EmptyNobody>No faction keeps a {VEHICLE}. Those that build one are factions with industry and a town on a sea. Until one does, your own dry dock is the only way to have her.</PhobosVesselSale_EmptyNobody>
-  <PhobosVesselSale_EmptyNotClose>Nobody who keeps a {VEHICLE} is close enough to sell you one. {SELLER} is nearest: {GOODWILL} more goodwill, or an alliance.</PhobosVesselSale_EmptyNotClose>
-  <PhobosVesselSale_EmptyNotNow>Nobody who keeps a {VEHICLE} can sell you one now. Each line above says what its faction lacks.</PhobosVesselSale_EmptyNotNow>
+  <PhobosVesselSale_EmptyNobody>No faction keeps such a boat ({VEHICLE}). Those that build one are factions with industry and a town on a sea. Until one does, your own dry dock is the only way to have her.</PhobosVesselSale_EmptyNobody>
+  <PhobosVesselSale_EmptyNotClose>Nobody who keeps such a boat ({VEHICLE}) is close enough to sell you one. {SELLER} is nearest: {GOODWILL} more goodwill, or an alliance.</PhobosVesselSale_EmptyNotClose>
+  <PhobosVesselSale_EmptyNotNow>Nobody who keeps such a boat ({VEHICLE}) can sell you one now. Each line above says what its faction lacks.</PhobosVesselSale_EmptyNotNow>
 
   <!-- The boat. -->
-  <PhobosVesselSale_Boat>A {VEHICLE} that {SELLER} keeps at {TOWN}. {GRADE} She was built {DAYS} days ago, and her systems are {WEAR} of the way to their next refit. Her {TUBES} missile tubes are empty: nobody sells missiles or warheads. No upgrades are fitted, and nobody is aboard.</PhobosVesselSale_Boat>
+  <PhobosVesselSale_Boat>The {VEHICLE} that {SELLER} keeps at {TOWN}. {GRADE} She was built {DAYS} days ago, and her systems are {WEAR} of the way to their next refit. Her {TUBES} missile tubes are empty: nobody sells missiles or warheads. No upgrades are fitted, and nobody is aboard.</PhobosVesselSale_Boat>
   <PhobosVesselSale_GradeMuchQuieter>Her yard built her much quieter than most of her class.</PhobosVesselSale_GradeMuchQuieter>
   <PhobosVesselSale_GradeQuieter>Her yard built her a little quieter than most of her class.</PhobosVesselSale_GradeQuieter>
   <PhobosVesselSale_GradeAsMost>Her yard built her about as quiet as most of her class.</PhobosVesselSale_GradeAsMost>

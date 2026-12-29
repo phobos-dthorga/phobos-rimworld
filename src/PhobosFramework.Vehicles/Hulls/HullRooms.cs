@@ -93,6 +93,15 @@ public class CompPhobosHullRooms : ThingComp, IPhobosRoomHost, IPhobosHullHost
     /// </summary>
     public Faction? builtBy;
     public float yardQuietDecibels;
+    /// <summary>Whether her long overhaul has changed her sound since whoever built her knew it (Framework 0.997.0; SO19 in docs/development/strategic-submarine-order.md). Saved.</summary>
+    public bool soundChanged;
+
+    /// <summary>
+    /// Who knows her sound, or null (SO19): the faction that built her, while she sails for somebody else and her sound is as they made it. Her long overhaul changes it
+    /// for good; whatever quietens her machines (rafted machinery) changes it for as long as it is fitted. A hull of its owner's own yard is known to nobody by its sound.
+    /// </summary>
+    public Faction? KnowsHerSound =>
+        builtBy is { defeated: false } maker && maker != Vehicle.Faction && !soundChanged && Vehicle.GetStatValue(HullRoomDefOf.Phobos_HullQuiet) <= 0f ? maker : null;
 
     /// <summary>The generators she stopped for want of air (SB24), by thing ID, so she starts only those again and a crew's own switch stands. Saved.</summary>
     public HashSet<string> stoppedForAir = new();
@@ -276,6 +285,7 @@ public class CompPhobosHullRooms : ThingComp, IPhobosRoomHost, IPhobosHullHost
         Scribe_Values.Look(ref keepOpen, "PhobosHullRooms_KeepOpen");
         Scribe_References.Look(ref builtBy, "PhobosHullRooms_BuiltBy");
         Scribe_Values.Look(ref yardQuietDecibels, "PhobosHullRooms_YardQuiet");
+        Scribe_Values.Look(ref soundChanged, "PhobosHullRooms_SoundChanged");
         Scribe_Collections.Look(ref stoppedForAir, "PhobosHullRooms_StoppedForAir", LookMode.Value);
         Scribe_Collections.Look(ref stoppedForQuiet, "PhobosHullRooms_StoppedForQuiet", LookMode.Value);
         Scribe_Collections.Look(ref quietRunsOn, "PhobosHullRooms_QuietRunsOn", LookMode.Value);
@@ -758,6 +768,7 @@ public static class HullRooms
         if (openCount > 0) lines.Add("PhobosHullRooms_OpenNow".Translate(string.Join(", ", comp.OpenRooms().Select(room => PlaceLabel(comp, room.Key))).Named("PLACES")).Resolve());
         bool plain = VehicleSystemsMod.Settings.displayMode == DisplayMode.Plain;
         if (Yard(comp, plain) is { } yard) lines.Add(yard);
+        if (KnownSound(comp, plain) is { } sound) lines.Add(sound);
         lines.AddRange(HullPlant.Lines(comp));
         if (HullShorePower.Line(comp) is { } shore) lines.Add(shore);
         if (comp.Budgets is not { } b) return string.Join("\n", lines);
@@ -802,6 +813,16 @@ public static class HullRooms
         if (db >= 0.5f) return "PhobosHullRooms_YardQuieter".Translate(faction).Resolve();
         if (db <= -0.5f) return "PhobosHullRooms_YardLouder".Translate(faction).Resolve();
         return "PhobosHullRooms_YardAsHerClass".Translate(faction).Resolve();
+    }
+
+    /// <summary>Whether her makers know her sound, or no longer do (SO19), or null for a hull that sails for whoever built her.</summary>
+    static string? KnownSound(CompPhobosHullRooms comp, bool plain)
+    {
+        if (comp.builtBy is not { defeated: false } maker || maker == comp.Vehicle.Faction) return null;
+        NamedArgument faction = maker.Named("FACTION");
+        if (comp.KnowsHerSound == null) return "PhobosHullRooms_SoundChanged".Translate(faction).Resolve();
+        return plain ? "PhobosHullRooms_PlainSoundKnown".Translate(faction).Resolve()
+            : "PhobosHullRooms_SoundKnown".Translate(faction, Framework.Sea.SeaFinding.Figures.knownSoundDb.ToString("0.#").Named("DB")).Resolve();
     }
 
     /// <summary>Whether she lies in a dry dock's basin on her map (YD6's "In dock"): read from the docks, changing nothing.</summary>

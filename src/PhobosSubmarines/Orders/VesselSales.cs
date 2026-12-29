@@ -34,6 +34,8 @@ public static class VesselSaleDefOf
 {
     /// <summary>A faction built the boat it sold, so it knows that she exists and how many tubes she has (SO17).</summary>
     public static PhobosWayOfLearningDef PhobosSubmarines_WayBuiltHer = null!;
+    /// <summary>Her makers told their friends that the colony has her (SO18).</summary>
+    public static PhobosWayOfLearningDef PhobosSubmarines_WayToldByMakers = null!;
 
     static VesselSaleDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(VesselSaleDefOf));
 }
@@ -317,10 +319,10 @@ public static class VesselSales
         boat.SetFaction(Faction.OfPlayer);
         order.atQuay = boat;
         int sealedNow = SealAsAgreed(order, boat);
-        Handed(order, boat);
+        string noticed = VesselNotice.HandedOver(order, boat);
         Find.LetterStack.ReceiveLetter("PhobosVesselSale_LetterBoughtLabel".Translate(Name(order)),
             "PhobosVesselSale_LetterBoughtHere".Translate(Name(order), Seller(order), Town(order), order.price.ToString("N0").Named("SILVER"),
-                ToOperate(order.def).Named("COUNT")), LetterDefOf.PositiveEvent, boat);
+                ToOperate(order.def).Named("COUNT")) + noticed, LetterDefOf.PositiveEvent, boat);
         if (Seen.Wants("submarines.boat-at-quay", boat, "handed-over"))
             Seen.Note("submarines.boat-at-quay", boat, $"{order.seller.Name} at {order.townName}", "handed-over", new List<KeyValuePair<string, double>>
             {
@@ -380,9 +382,6 @@ public static class VesselSales
         return sealedNow;
     }
 
-    /// <summary>What follows from handing her over, whichever way it was done: a caravan at the town, the quay of its open map, or her seller's crew at the buyer's mooring.</summary>
-    internal static void Handed(VesselOrder order, VehiclePawn boat) => MakersKnow(order, boat);
-
     /// <summary>How old her hull is, in days; 0 for a new one.</summary>
     internal static double AgeDays(VesselOrder order) =>
         order.built < 0 ? 0 : Math.Max(0, Find.TickManager.TicksGame - order.built) / (double)GenDate.TicksPerDay;
@@ -395,10 +394,6 @@ public static class VesselSales
         if (order.built >= 0) HullUpkeep.AsKept(boat, AgeDays(order));
         return (boat, SealAsAgreed(order, boat));
     }
-
-    /// <summary>Her makers know that she exists, how many tubes of hers count, and that they are empty (SO17): told, since they built her.</summary>
-    static void MakersKnow(VesselOrder order, VehiclePawn boat) =>
-        KnownArms.Learn(order.seller, boat, VesselSaleDefOf.PhobosSubmarines_WayBuiltHer, told: true, KnownArms.Counted(boat), LoadsKnown.None);
 
     // ---- While she waits (SO14) ----
 
@@ -616,9 +611,9 @@ public static class VesselSales
         if (caravan is VehicleCaravan old) old.RecacheVehicles();
         if (!caravan.Destroyed && caravan.PawnsListForReading.Count == 0) caravan.Destroy();
         sales.Remove(order);
-        Handed(order, boat);
+        string noticed = VesselNotice.HandedOver(order, boat);
         Find.LetterStack.ReceiveLetter("PhobosVesselSale_LetterTakenLabel".Translate(Name(order)),
-            "PhobosVesselSale_LetterTaken".Translate(Name(order), Seller(order), Town(order), aboard.Named("COUNT")), LetterDefOf.PositiveEvent, convoy);
+            "PhobosVesselSale_LetterTaken".Translate(Name(order), Seller(order), Town(order), aboard.Named("COUNT")) + noticed, LetterDefOf.PositiveEvent, convoy);
         if (Seen.Wants("submarines.boat-taken-over", boat))
             Seen.Note("submarines.boat-taken-over", boat, $"{order.seller.Name} at {order.townName}", order.built < 0 ? "new" : "theirs", new List<KeyValuePair<string, double>>
             {

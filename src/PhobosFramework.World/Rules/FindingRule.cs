@@ -37,6 +37,9 @@ public sealed class FindingFigures
     public double quietDropDb = 15;
     /// <summary>What lying on the bottom, engines stopped, takes off (authored).</summary>
     public double settledDropDb = 12;
+    /// <summary>How much louder a vessel is to listeners whose side knows her sound (authored; Framework 0.997.0, SO19 of docs/development/strategic-submarine-order.md): twice as far
+    /// off while the sound spreads like a sphere, four times beyond the water's depth.</summary>
+    public double knownSoundDb = 6;
     /// <summary>A listener's threshold with an unskilled ear at it (authored).</summary>
     public double thresholdDb = 14;
     /// <summary>What each level of the listener's skill takes off the threshold (authored).</summary>
@@ -205,6 +208,12 @@ public static class FindingRule
     /// </summary>
     public static double SourceLevel(double atBestSpeedDb, double speedShare, bool riggedQuiet, bool settled, double loudMomentDb, double machineryDb, FindingFigures f) =>
         AddPowers(SourceLevel(atBestSpeedDb, speedShare, riggedQuiet, settled, loudMomentDb, f), machineryDb);
+
+    /// <summary>
+    /// A vessel's level as one side's listeners find it (Framework 0.997.0; SO19): louder by <see cref="FindingFigures.knownSoundDb"/> to those who know her sound, since
+    /// they know what to listen for in the noise. She makes no more noise by it: what others hear, and what she adds to the sea's own noise, stay as they are.
+    /// </summary>
+    public static double AsHeard(double sourceLevel, bool soundKnown, FindingFigures f) => soundKnown ? sourceLevel + f.knownSoundDb : sourceLevel;
 
     /// <summary>What a noise given as in air (a machine's decibels at a metre, less what her hull keeps in) is in water, in dB. Nothing heard (0 or
     /// less): silence. The hull is taken to pass it on as it is, at every pitch alike [A: a simplification].</summary>

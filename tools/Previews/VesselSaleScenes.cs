@@ -18,7 +18,7 @@ public sealed class VesselSaleScenes : IScenes
 
     public void Add(SceneList scenes)
     {
-        scenes.Part("vessel-sale", "Buying a submarine: a close friend has one or builds a new one, and a treaty counts her tubes", new Vector2(Width + 2f * Edge, 1190f), rect => Draw(rect, treaty: true));
+        scenes.Part("vessel-sale", "Buying a submarine: a close friend has one or builds a new one, and a treaty counts her tubes", new Vector2(Width + 2f * Edge, 1420f), rect => Draw(rect, treaty: true));
         scenes.Part("vessel-order", "Buying a submarine: one on order, a part of her price missed", new Vector2(Width + 2f * Edge, 270f), rect => InWork(rect, due: true));
         scenes.Part("vessel-order-early", "Buying a submarine: one on order, the next part to be paid early", new Vector2(Width + 2f * Edge, 270f), rect => InWork(rect, due: false));
         scenes.Part("vessel-bring", "Buying a submarine: one waits and can be brought, one waits with no mooring for her, one lies off the harbour", new Vector2(Width + 2f * Edge, 430f), rect => Brought(rect));
@@ -111,9 +111,9 @@ public sealed class VesselSaleScenes : IScenes
         y += KitText.Quiet(new Rect(rect.x, y, rect.width, 40f), "PhobosVesselSale_Silver".Translate("41,250".Named("SILVER")).Resolve()) + Gap;
         y = KitRows.SectionBar(new Rect(rect.x, y, rect.width, KitRows.SectionHeight), null, "PhobosVesselSale_PartWrong".Translate().Resolve()) + 4f;
         string limit = "PhobosVesselOrder_HeldLimit".Translate(who, 60.Named("DAYS")).Resolve();
-        KitText.Quiet(new Rect(rect.x, y, rect.width, 420f), "PhobosVesselSale_Wrong".Translate(who, place, limit.Named("LIMIT")).Resolve() + "\n\n"
+        KitText.Quiet(new Rect(rect.x, y, rect.width, 560f), "PhobosVesselSale_Wrong".Translate(who, place, limit.Named("LIMIT")).Resolve() + "\n\n"
             + "PhobosVesselBring_Wrong".Translate(who, place, Days(10)).Resolve() + "\n\n"
-            + "PhobosVesselOrder_Wrong".Translate(who, place, 15.Named("DAYS"), limit.Named("LIMIT")).Resolve());
+            + "PhobosVesselOrder_Wrong".Translate(who, place, 15.Named("DAYS"), limit.Named("LIMIT")).Resolve() + "\n\n" + "PhobosVesselNotice_Wrong".Translate(who).Resolve());
     }
 
     /// <summary>The top of the window with an order in work: how it stands, the button that pays the next part, and the one that calls it off.</summary>

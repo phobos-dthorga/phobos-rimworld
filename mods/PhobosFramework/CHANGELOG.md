@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.997.0] - 2026-12-30 - Draft
+
+A boat's makers know her sound (docs/development/strategic-submarine-order.md): slice sub-so-s4, row SO19, on the owner's card so-maker-knows of 29 Dec 2026, in one commit with D'thorga Submarines 0.46.0 and
+D'thorga Signals and Society 0.607.0. The 6 dB is authored, for the owner to revise on the card so-sound-figure. No setting is added, removed or given a new default.
+
+### Added
+
+- **A boat with rooms that another faction built is easier for that faction to hear**, as if she were 6 dB louder, until her sound is changed. Her window says so. Her long overhaul changes it for good, and its letter says that too; machinery that is quietened changes it while it is fitted.
+
+### For modders
+
+- SeaVessel has KnownTo, the side that knows a vessel's sound: its listeners alone hear her louder by FindingFigures.knownSoundDb. CompPhobosHullRooms.KnowsHerSound says who that is, for a hull with a yard's mark (SetYard).
+- TrustDeed.ContractKept: a contract over many days, paid to its end.
+
+### Save compatibility
+
+- Safe to update mid-game. One mark is saved for a boat whose sound was changed by an overhaul; an older version ignores it. An overhaul finished before this version left no mark, so such a boat is known until her next.
+
+
 ## [0.996.0] - 2026-12-30 - Draft
 
 One small part for a missile boat brought to her buyer (docs/development/strategic-submarine-order.md): slice sub-so-s3, on the owner's go of 29 Dec 2026, in one commit with D'thorga Submarines 0.45.0, which brings

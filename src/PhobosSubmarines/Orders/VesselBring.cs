@@ -466,11 +466,11 @@ public static class VesselBring
         if (boat.Faction != Faction.OfPlayer) boat.SetFaction(Faction.OfPlayer);
         if (boat.Drafted) boat.ignition.Drafted = false;
         sales.Remove(order);
-        VesselSales.Handed(order, boat);
+        string noticed = VesselNotice.HandedOver(order, boat);
         bool moored = Moorings.PostOf(boat) != null;
         Find.LetterStack.ReceiveLetter("PhobosVesselBring_LetterHereLabel".Translate(VesselSales.Name(order)),
             (moored ? "PhobosVesselBring_LetterHere" : "PhobosVesselBring_LetterHereLoose").Translate(VesselSales.Name(order), VesselSales.Seller(order), Place(order),
-                VesselSales.ToOperate(order.def).Named("COUNT")), LetterDefOf.PositiveEvent, boat);
+                VesselSales.ToOperate(order.def).Named("COUNT")) + noticed, LetterDefOf.PositiveEvent, boat);
         if (Seen.Wants("submarines.boat-brought", boat, "handed-over"))
             Seen.Note("submarines.boat-brought", boat, $"{order.seller.Name} at {order.homeName}", "handed-over", new List<KeyValuePair<string, double>>
             {

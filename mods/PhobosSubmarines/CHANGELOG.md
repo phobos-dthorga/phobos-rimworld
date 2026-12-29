@@ -4,6 +4,25 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.46.0] - 2026-12-30 - Draft
+
+Who notices a boat you bought (docs/development/strategic-submarine-order.md): slice sub-so-s4, rows SO18 to SO21, on the owner's go of 29 Dec 2026 and their card so-maker-knows. Needs D'thorga Framework 0.997.0 and
+D'thorga Signals and Society 0.607.0, in one commit with it. How much better her makers hear her, who counts as their friend, when the news tells of her and every word are agent-authored, for the owner to
+revise; two questions are left on cards, so-sound-figure and so-taken-known. No setting is added, removed or given a new default.
+
+### Added
+
+- **Her makers know her sound.** The faction that built your boat hears her from further away than anybody else does, up to four times as far, when she goes fast over shallow water. Her window says so, and so does the window that sells her.
+- **You can change her sound**: by her long overhaul in a dry dock, for good, or by rafted machinery, for as long as it is fitted.
+- **Her makers tell their friends that you have her**, but not where she lies. The letter that she is yours names them, if they have any.
+- **The news tells of her**: when a yard takes your order, and when she is handed over, if the seller's town has a radio.
+- **Paying for an ordered boat to the end earns the seller's trust**, as much as a treaty kept to its end.
+
+### Save compatibility
+
+- Safe to update mid-game. A boat you bought or took before is known to her makers from now on, even if she had her long overhaul already: her next one changes her sound. Nobody is told of her afterwards. An older version forgets all of this.
+
+
 ## [0.45.0] - 2026-12-30 - Draft
 
 A boat you bought is brought to you (docs/development/strategic-submarine-order.md): slice sub-so-s3, row SO15, on the owner's go of 29 Dec 2026 and their card so-handover. Needs D'thorga Framework 0.996.0, in one

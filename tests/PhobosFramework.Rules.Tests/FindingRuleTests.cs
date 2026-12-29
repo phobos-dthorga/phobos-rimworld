@@ -22,6 +22,20 @@ public class FindingRuleTests
     }
 
     [Fact]
+    public void WhoeverKnowsHerSoundHearsHerTwiceAsFarThenFourTimes()
+    {
+        double plain = 110, known = FindingRule.AsHeard(plain, soundKnown: true, F);
+        Assert.Equal(plain, FindingRule.AsHeard(plain, soundKnown: false, F));
+        Assert.Equal(plain + F.knownSoundDb, known);
+        // Within the water's depth the sound spreads as a sphere, beyond it as a cylinder.
+        Assert.Equal(2, FindingRule.HeardWithin(known, 80, 15, 10, 4000) / FindingRule.HeardWithin(plain, 80, 15, 10, 4000), 1);
+        Assert.Equal(4, FindingRule.HeardWithin(known, 80, 15, 10, 20) / FindingRule.HeardWithin(plain, 80, 15, 10, 20), 1);
+    }
+
+    [Fact]
+    public void ASilentHullIsSilentToWhoeverKnowsHer() => Assert.True(double.IsNegativeInfinity(FindingRule.AsHeard(double.NegativeInfinity, soundKnown: true, F)));
+
+    [Fact]
     public void ReachIsTheInverseOfSpreading()
     {
         double loss = FindingRule.SpreadingLoss(160_000, 200);

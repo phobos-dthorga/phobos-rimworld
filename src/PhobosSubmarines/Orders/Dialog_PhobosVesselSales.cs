@@ -181,6 +181,7 @@ public sealed class Dialog_PhobosVesselSales : KitDialog
             offerNew.Add(true);
             wrong += "\n\n" + "PhobosVesselOrder_Wrong".Translate(who, place, ((int)def.waitDays).Named("DAYS"), heldLimit.Named("LIMIT")).Resolve();
         }
+        wrong += "\n\n" + "PhobosVesselNotice_Wrong".Translate(who).Resolve();
         if (VesselSales.Treaty(def, sealTubes) is not { } pact) return;
         NamedArgument with = pact.With.Name.Named("FACTION"), limit = pact.Limit.Named("LIMIT"), tubes = def.Launchers.Named("TUBES"), over = pact.Over.Named("OVER"),
             held = pact.Held.Named("HELD");

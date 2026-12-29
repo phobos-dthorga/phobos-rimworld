@@ -197,6 +197,7 @@ public static class VesselOrders
         Find.LetterStack.ReceiveLetter("PhobosVesselOrder_LetterOrderedLabel".Translate(Name(order)),
             "PhobosVesselOrder_LetterOrdered".Translate(Name(order), Seller(order), Town(order), Silver(paid), days.Named("DAYS"), order.price.ToString("N0").Named("PRICE")),
             LetterDefOf.PositiveEvent, town);
+        VesselNotice.Ordered(order);
         Logger.Debug($"Ordered {def.defName} from {stands.Faction.Name} at {town.Label}: {days} days, {paid} paid.");
         return order;
     }
@@ -267,7 +268,8 @@ public static class VesselOrders
         order.toldStage = stages;
         Settlement? town = VesselSales.TownOf(order.town, order.seller);
         Find.LetterStack.ReceiveLetter("PhobosVesselOrder_LetterReadyLabel".Translate(Name(order)),
-            "PhobosVesselOrder_LetterReady".Translate(Name(order), Seller(order), Town(order), order.price.ToString("N0").Named("PRICE")) + VesselBring.Hint(order.def), LetterDefOf.PositiveEvent, town);
+            "PhobosVesselOrder_LetterReady".Translate(Name(order), Seller(order), Town(order), order.price.ToString("N0").Named("PRICE")) + VesselNotice.ContractKept(order) + VesselBring.Hint(order.def),
+            LetterDefOf.PositiveEvent, town);
         string? how = paidBetween ? "paid-between-looks" : null;
         if (Seen.Wants("submarines.order-ready", null, how))
             Seen.Note("submarines.order-ready", null, order.def.defName + ": " + order.townName, how,

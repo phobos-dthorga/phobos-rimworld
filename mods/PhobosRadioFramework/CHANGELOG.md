@@ -5,6 +5,29 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.607.0] - 2026-12-30 - Draft
+
+News of a submarine bought from another faction, and trust for a contract kept (docs/development/strategic-submarine-order.md): slice sub-so-s4, rows SO20 and SO21, on the owner's go of 29 Dec 2026, in one commit with
+D'thorga Submarines 0.46.0 and D'thorga Framework 0.997.0. The words, and the trust it earns, are agent-authored, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Your radio's log and your paper tell of a submarine you buy**: when a yard takes your order, and when she is handed over, if the town has a radio to tell it by. In the paper the story is ranked by her price.
+- **A new entry in the trust ledger: a contract of yours paid to its end**, +10, the same as a treaty kept to its end.
+
+### Changed
+
+- The text of a treaty that limits launchers says that a faction also checks by what its friends tell it.
+
+### For modders
+
+- BoatNews.Tell writes a sale's news, in the log and for the paper. TownRadios.Sends says whether a town has anything on the air to tell its news by.
+
+### Save compatibility
+
+- Safe to update mid-game. An issue of your paper printed with such a story does not show it in an older version.
+
+
 ## [0.606.0] - 2026-12-30 - Draft
 
 The anti-satellite missile may strike the enemies that come after a gravship in Vanilla Gravship Expanded - Chapter 2 (docs/development/things-in-orbit.md, TO14 to TO16): slice hb-s5.4, on the owner's go of

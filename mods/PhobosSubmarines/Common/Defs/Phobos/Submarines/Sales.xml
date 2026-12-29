@@ -90,4 +90,14 @@
     <colonyTold>true</colonyTold>
     <tellsOf>true</tellsOf>
   </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+
+  <!-- SO18: her makers' friends (their allies, and whoever fights on their side of a World War) are told that the colony has her, not where she is. -->
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosSubmarines_WayToldByMakers</defName>
+    <label>told by her makers</label>
+    <description>Her makers are their friends, and told them that you have her.</description>
+    <newer>Replace</newer>
+    <colonyTold>true</colonyTold>
+    <tellsOf>true</tellsOf>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
 </Defs>

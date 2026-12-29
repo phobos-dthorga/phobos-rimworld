@@ -71,6 +71,7 @@
   <PhobosRadioDiplomacy_DeedCaughtInWater>your boat was found under their water</PhobosRadioDiplomacy_DeedCaughtInWater>
   <PhobosRadioDiplomacy_DeedHeldInWater>your boat was found under their water, and they held her</PhobosRadioDiplomacy_DeedHeldInWater>
   <PhobosRadioDiplomacy_DeedHeardHeld>heard another had to hold a boat of yours</PhobosRadioDiplomacy_DeedHeardHeld>
+  <PhobosRadioDiplomacy_DeedContractKept>a contract of yours paid to its end</PhobosRadioDiplomacy_DeedContractKept>
   <PhobosRadioWater_LogHeld>A boat of the colony was held off {PLACE}: {BOAT} lies at {PORT}, for about {DAYS} days, by order of {FACTION}.</PhobosRadioWater_LogHeld>
   <PhobosRadioWater_LogReturned>{FACTION} gave {BOAT} back at {PORT}.</PhobosRadioWater_LogReturned>
   <PhobosRadioWater_PaperHeld>Our {BOAT} was held off {PLACE}. {FACTION} say she was found under their water, and keep her at {PORT} for about {DAYS} days.</PhobosRadioWater_PaperHeld>
@@ -92,7 +93,7 @@
   <PhobosRadioLimit_ToldNone>You have told {FACTION} that you hold none.</PhobosRadioLimit_ToldNone>
   <PhobosRadioLimit_ToldLine>{THING}: {COUNT}</PhobosRadioLimit_ToldLine>
   <PhobosRadioLimit_ComeDown>That is {OVER} too many. Seal them or take them down by {DATE}, when you tell them the count again.</PhobosRadioLimit_ComeDown>
-  <PhobosRadioLimit_Rules>{FACTION} checks with its own satellites and listeners. Any of these breaks the treaty, once they see it: more launchers than the number, a sealed one opened without telling them, a new roof over one, or their satellite blinded. Their trust in you would fall by {COST}, and others would hear of it.</PhobosRadioLimit_Rules>
+  <PhobosRadioLimit_Rules>{FACTION} checks with its own satellites and listeners, and by what its friends tell it. Any of these breaks the treaty, once they see it: more launchers than the number, a sealed one opened without telling them, a new roof over one, or their satellite blinded. Their trust in you would fall by {COST}, and others would hear of it.</PhobosRadioLimit_Rules>
   <PhobosRadioLimit_Row>At most {LIMIT} launcher(s); you hold {HELD}</PhobosRadioLimit_Row>
   <PhobosRadioLimit_RowOver>({OVER} to seal or take down by {DATE})</PhobosRadioLimit_RowOver>
   <PhobosRadioLimit_BrokenLabel>{FACTION} says you broke your launcher limit treaty</PhobosRadioLimit_BrokenLabel>

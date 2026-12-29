@@ -44,9 +44,23 @@ public static class SeaFindingHosts
             {
                 CompPhobosSubmersible? boat = Submersibles.CompOf(vehicle);
                 double level = boat?.SourceLevelNow ?? SeaFinding.SurfaceVesselDb + SeaFinding.Figures.speedLawDb * System.Math.Log10(caravan.pather.MovingNow ? 1 : SeaFinding.Figures.creepShare);
-                yield return new SeaVessel(caravan.Tile, boat?.DepthNow ?? 0, level, vehicle.Faction, Known.Of(vehicle), caravan, vehicle.LabelShort, vehicle);
+                yield return new SeaVessel(caravan.Tile, boat?.DepthNow ?? 0, level, vehicle.Faction, Known.Of(vehicle), caravan, vehicle.LabelShort, vehicle, KnownTo(vehicle));
             }
         }
+    }
+
+    /// <summary>The side that knows her sound (<see cref="CompPhobosHullRooms.KnowsHerSound"/>), or null: asked once a look of a hull another side built.</summary>
+    static Faction? KnownTo(VehiclePawn vehicle)
+    {
+        if (HullRooms.Of(vehicle) is not { builtBy: { defeated: false } maker } rooms || maker == vehicle.Faction) return null;
+        Faction? knows = rooms.KnowsHerSound;
+        string how = knows != null ? "known" : rooms.soundChanged ? "changed" : "quietened";
+        if (Seen.Wants("vehicles.known-sound", vehicle, how))
+            Seen.Note("vehicles.known-sound", vehicle, maker.Name, how, new[]
+            {
+                new KeyValuePair<string, double>("known", knows != null ? 1 : 0), new KeyValuePair<string, double>("extraQuietDb", vehicle.GetStatValue(HullRoomDefOf.Phobos_HullQuiet)),
+            });
+        return knows;
     }
 
     /// <summary>A hull that broke up on her way down, for the hour it is heard (LS3, Framework 0.880.0): the loudest thing at sea.</summary>

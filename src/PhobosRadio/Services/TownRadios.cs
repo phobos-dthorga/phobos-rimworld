@@ -337,6 +337,9 @@ public static class TownRadios
     /// <summary>What a town has on the air now, whatever is known of it: its own parts, or those its faction's whole set amounts to. What is silent is left out.</summary>
     public static List<PhobosTownRadioPartDef> PartsOf(Settlement town) => PartsOf(town, silentToo: false);
 
+    /// <summary>Whether a town has anything on the air now to tell its news by: a receiver alone says nothing (one place for it since Radio 0.607.0).</summary>
+    public static bool Sends(Settlement town) => PartsOf(town).Any(static part => !part.receiveOnly);
+
     /// <summary>The same with what is silent just now (Radio 0.208.0).</summary>
     public static List<PhobosTownRadioPartDef> OwnedBy(Settlement town) => PartsOf(town, silentToo: true);
 

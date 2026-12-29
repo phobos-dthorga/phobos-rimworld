@@ -1,6 +1,6 @@
 # Buying her whole: a missile boat ordered from another faction's yard (29 Dec 2026)
 
-**Status (30 Dec 2026):** **`sub-so-s1`, buying the boat a faction has, `sub-so-s2`, a new one built to order, and `sub-so-s3`, their crew brings her to a mooring of yours, are built** (D'thorga Submarines 0.42.0 to 0.45.0, D'thorga Framework 0.983.0, 0.984.0 and 0.996.0, D'thorga Signals and Society 0.597.0; [what the first built](#what-sub-so-s1-built-and-where-it-differs), [the second](#what-sub-so-s2-built-and-where-it-differs), [the third](#what-sub-so-s3-built-and-where-it-differs)); `sub-so-s4` and `sub-so-s5` are not. One card waits: `so-bring-sunk`. **The three cards from the builds are answered** ([the answers](#the-three-cards-from-the-builds)): two are built, and the third, a wreck to raise (SO30), waits for `sub-ls-s4`. Designed on the owner's word of 29 Dec 2026 ("yes, write up
+**Status (30 Dec 2026):** **All four slices that have their go are built**: `sub-so-s1`, buying the boat a faction has, `sub-so-s2`, a new one built to order, `sub-so-s3`, their crew brings her to a mooring of yours, and `sub-so-s4`, who notices (D'thorga Submarines 0.42.0 to 0.46.0, D'thorga Framework 0.983.0, 0.984.0, 0.996.0 and 0.997.0, D'thorga Signals and Society 0.597.0 and 0.607.0; [what the first built](#what-sub-so-s1-built-and-where-it-differs), [the second](#what-sub-so-s2-built-and-where-it-differs), [the third](#what-sub-so-s3-built-and-where-it-differs), [the fourth](#what-sub-so-s4-built-and-where-it-differs)). `sub-so-s5` is a sketch. Three cards wait: `so-bring-sunk`, `so-sound-figure` and `so-taken-known`. **The three cards from the builds are answered** ([the answers](#the-three-cards-from-the-builds)): two are built, and the third, a wreck to raise (SO30), waits for `sub-ls-s4`. Designed on the owner's word of 29 Dec 2026 ("yes, write up
 the shipyard order design with question cards"). **The owner gave the go for its first four slices that evening** [O], by card: "Go for s1 to s2 but as a new session. Then s3 to s4
 can continue as new sessions thusly from there." So `sub-so-s1` and `sub-so-s2` are for one new session, and `sub-so-s3` and `sub-so-s4` for new
 sessions after it (that all four have their go is the agent's reading [A]). **The owner answered all eight cards the same day** ([the cards](#the-cards)): seven as the agent leaned, and **a new
@@ -106,7 +106,7 @@ flowchart LR
 | # | Row | What it is |
 | --- | --- | --- |
 | SO17 | **The seller knows she exists** [C for the kit] | A fact told in the knowledge kit (WM1), with her eight tubes, and that she left with them empty. **So the seller fears her only once it learns that she is armed** (WM11) |
-| SO18 | **She is no secret from her makers' friends** [A] | The seller's allies are told that she was sold, not where she is |
+| SO18 | **She is no secret from her makers' friends** [A] | The seller's allies are told that she was sold, not where she is. [As built](#what-sub-so-s4-built-and-where-it-differs), as are SO19 to SO21 |
 | SO19 | **The seller knows her sound** [O, card `so-maker-knows`; the 6 dB A; I for the parallel] | Its listeners and boats hear her as if she were **6 dB louder** [A] in the finding sums (SF8), **until her sound is changed**: by her long overhaul in a dock, or by the **Rafted machinery** upgrade. Her window says so. A boat you built yourself has no such weakness |
 | SO20 | **The news** [A] | The radio log and your paper tell when a yard takes your order, and when she is handed over, if the town has a radio |
 | SO21 | **A contract kept** [A] | Paid to the end, it counts in the trust ledger as a treaty kept: +10 with the seller (DS7) |
@@ -191,7 +191,7 @@ flowchart LR
 | `sub-so-s1` | **Buy the one they have**: who sells, the window, the price, collecting her, what the seller knows, treaties, their ledger | SO1 to SO5, SO14 to SO17, SO22, SO23 | **Built, 29 Dec 2026** (Submarines 0.42.0, Framework 0.983.0) |
 | `sub-so-s2` | **Built to order**: stages, four payments, goods, and everything that can go wrong | SO6 to SO13 | **Built, 29 Dec 2026** (Submarines 0.43.0, Framework 0.984.0, Signals and Society 0.597.0) |
 | `sub-so-s3` | **Their crew brings her** to your mooring | SO15 | **Built, 30 Dec 2026** (Submarines 0.45.0, Framework 0.996.0) |
-| `sub-so-s4` | **Who notices**: her sound, friends told, the news, trust | SO18 to SO21 | The same; it has its go, for a later session |
+| `sub-so-s4` | **Who notices**: her sound, friends told, the news, trust | SO18 to SO21 | **Built, 30 Dec 2026** (Submarines 0.46.0, Framework 0.997.0, Signals and Society 0.607.0) |
 | `sub-so-s5` | A sketch: the later ideas | SO24 to SO29 | Firming |
 
 **Every card is answered (29 Dec 2026), so each slice waits only for its go.** The first slice alone answers the owner's question: a boat, bought outright, the same day.
@@ -302,6 +302,44 @@ unless marked, for the owner to revise.
 | The letter that she lies off, or is taken back | In that hour, and 10 days later | It follows from whether the player's own mooring is free, and was said before paying |
 | The letter that the crew has turned back | Within an hour of the two becoming enemies | A consequence of a fact the game already holds |
 
+## What `sub-so-s4` built, and where it differs
+
+Built on 30 Dec 2026 (D'thorga Submarines 0.46.0, D'thorga Framework 0.997.0, D'thorga Signals and Society 0.607.0). This keeps only what rows SO18 to
+SO21 left open. Each is the agent's [A] unless marked, for the owner to revise.
+
+| Row | What is built | Why |
+| --- | --- | --- |
+| SO19 | **Whoever built her knows her sound, while she sails for somebody else.** It is read from the yard's mark that every faction's boat has carried since D'thorga Framework 0.804.0, so it holds for a boat bought before this version, and for one taken by force | They built her and ran her trials all the same. Asked: card `so-taken-known` |
+| SO19 | Every listener of that faction's hears her so: the arrays of its boats, and [the watch its coast towns keep](strategic-submarine-world.md). Nobody else hears her any better, and she adds no more to the sea's noise | They know what to listen for; she makes no more noise |
+| SO19 | **Her long overhaul changes her sound for good. Rafted machinery changes it for as long as it is fitted**: take it out and they know her again | The overhaul has every machine out of her and seats it anew; the rafts are what changes her sound |
+| SO19 | Her window says it on her yard's line, with the 6 dB in the detailed display and in words in the plain one; so does her makers' line under "What we know they know". Once it is changed, her window says that too | A weakness the player cannot see would be a trap |
+| SO18 | **Friends** are the seller's allies, and whoever fights on its side of a World War. They learn that she exists, how many tubes they would count and that those left empty, which is what her makers know; never where she is | The game keeps few factions as allies of one another, so most hand-overs tell nobody. The letter names them where there are any |
+| SO18 | A friend that has a launcher limit treaty with you has counted her tubes from that moment | The treaty kit's own rule [C, `KnownArms.Learn`] |
+| SO20 | Told **when a new one is ordered and when either is handed over**, never for the sale of the one they have, which is told when you take her over. A line in the radio's log, and a story in the colony's paper ranked by her price | One story for each thing that happens |
+| SO20 | It is news and no more: nobody learns anything by it that they could act on | As with [a call at a port](strategic-submarine-world.md) |
+| SO21 | **+10 once a boat built to order is finished and all of her price is paid**, with the letter that she is ready. Nothing for the one they have, paid in one go; nothing for an order called off, or forfeited | A contract kept is one that ran for a while |
+
+**Nothing of this comes at a time of its own**: each is said in the hour of the player's own act (an order, a last payment, a hand-over), or read
+when a listener listens. **Cost**: one look at each faction when she is handed over; one comparison for each listener near enough to hear her, once an hour.
+
+### What 6 dB does
+
+Worked out from the finding sums ([the finding record](submarine-finding-and-depth.md)) for her own way through the water, with 1 m waves and no
+other ship near. Kilometres; one tile of the world map is 30 km, and two boats on one tile are taken to be 15 km apart, so **a figure under 15 means
+that nobody hears her**.
+
+| The sea's floor | Her speed | Another boat hears her within | Her makers' boat hears her within |
+| --- | --- | --- | --- |
+| 100 m, a shelf | Full | 32 | 126 |
+| 100 m | Three quarters | 6 | 22 |
+| 100 m | Half | 0.5 | 2 |
+| 200 m | Full | 16 | 63 |
+| 200 m | Three quarters | 3 | 11 |
+| 1,000 m | Full | 3 | 13 |
+
+**A coast's array** is a little deafer: at full speed over 100 m, 10 km for anybody's and 40 km for her makers'. So a maker's coast hears her at full
+speed in its own water where others do not. The figures for 3 and 10 dB are on the card `so-sound-figure`.
+
 ## The cards
 
 Asked on 29 Dec 2026 and **answered by the owner the same day** [O], on the Decisions page. Seven are the agent's lean; `so-how-long` is not.
@@ -384,7 +422,7 @@ Asked on 29 Dec 2026 and answered by the owner that evening [O]. Two are not the
   for it has not been looked at.
 - **How she looks sailing in, and whether Vehicle Framework finds her a way round every harbour's bends**, only the owner's game shows: a hull
   45 cells long has been sailed by the player's own order, never by another side's crew. If she stops short, or after six hours, she is laid at the mooring and handed over there.
-- **6 dB is authored.** What it does to the range at which she is heard has not been worked out yet.
+- **6 dB is authored.** What it does to the range at which she is heard [is worked out above](#what-6-db-does); whether it is ever felt in play, only play shows.
 - **Her Def's value of 20,000 stays** [A]: it is what the colony's wealth counts for her, and so what raids are measured by. Raising it would
   make a colony that owns one a richer target. That is a question of its own.
 

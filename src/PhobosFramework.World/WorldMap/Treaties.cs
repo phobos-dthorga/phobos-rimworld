@@ -96,6 +96,8 @@ public enum TrustDeed
     HeldInWater,
     /// <summary>Another faction heard that someone else held a boat of the colony's.</summary>
     HeardHeld,
+    /// <summary>A contract over many days was paid to its end, as for a boat built to order (Framework 0.997.0; SO21 in docs/development/strategic-submarine-order.md).</summary>
+    ContractKept,
 }
 
 /// <summary>One entry of the trust ledger (DS6): a faction, a side, a deed, its weight when booked and its day. Faded by age when read.</summary>

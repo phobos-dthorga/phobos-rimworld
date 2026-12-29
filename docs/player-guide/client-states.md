@@ -369,6 +369,7 @@ until it no longer counts at all.
 | What happened | Their trust in you |
 | --- | --- |
 | A treaty kept to its end | +10 |
+| [A submarine you ordered](buying-a-submarine.md#who-notices) from them, paid to the end | +10 |
 | A treaty you broke | -30; every other faction you have met, -6 |
 | A promise kept, or broken | +3, or -6 |
 | Their call for help answered, or ignored | +4, or -6 |
