@@ -75,6 +75,13 @@
   <PhobosRadioWater_LogReturned>{FACTION} gave {BOAT} back at {PORT}.</PhobosRadioWater_LogReturned>
   <PhobosRadioWater_PaperHeld>Our {BOAT} was held off {PLACE}. {FACTION} say she was found under their water, and keep her at {PORT} for about {DAYS} days.</PhobosRadioWater_PaperHeld>
   <PhobosRadioWater_PaperReturned>{FACTION} gave our {BOAT} back at {PORT}, with everyone aboard, after {DAYS} days.</PhobosRadioWater_PaperReturned>
+  <!-- WHY is the town's own reason, a sentence without its full stop: "Harrow holds that ships with nuclear arms are not welcome, since the strike on Kessel". -->
+  <PhobosRadioPort_LogCalled>{TOWN} tells of a missile boat at its quay: {BOAT}, on a call to {FACTION}.</PhobosRadioPort_LogCalled>
+  <PhobosRadioPort_LogNuclear>{TOWN} turned {BOAT} away. {WHY}, and she carries nuclear warheads.</PhobosRadioPort_LogNuclear>
+  <PhobosRadioPort_LogSilent>{TOWN} turned {BOAT} away. {WHY}, and nobody would say what she carries.</PhobosRadioPort_LogSilent>
+  <PhobosRadioPort_PaperCalled>Our {BOAT} called at {TOWN}, and lay at the quay of {FACTION} for all to see.</PhobosRadioPort_PaperCalled>
+  <PhobosRadioPort_PaperNuclear>{TOWN} would not receive our {BOAT}. {WHY}, and our people told them that she carries nuclear warheads.</PhobosRadioPort_PaperNuclear>
+  <PhobosRadioPort_PaperSilent>{TOWN} would not receive our {BOAT}. {WHY}, and our people would neither confirm nor deny what she carries.</PhobosRadioPort_PaperSilent>
   <PhobosRadioDiplomacy_TermYears>{YEARS} year(s)</PhobosRadioDiplomacy_TermYears>
   <PhobosRadioDiplomacy_TermUntilEnded>until ended</PhobosRadioDiplomacy_TermUntilEnded>
   <PhobosRadioDiplomacy_WayDesk>by radio desk</PhobosRadioDiplomacy_WayDesk>

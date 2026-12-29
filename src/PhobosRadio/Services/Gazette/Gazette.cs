@@ -246,6 +246,9 @@ public static class Gazette
     /// <summary>Another side held a boat of the colony's, or gave her back (Radio 0.589.0): the whole sentence.</summary>
     internal static void Boat(string boat, string sentence) => Note(new GazetteStory(GazetteKind.BoatHeld, Today, boat, "", true, 0, 0, 0, sentence));
 
+    /// <summary>A missile boat of the colony's called at another side's port, or was refused there (Radio 0.592.0): the whole sentence.</summary>
+    internal static void Port(string boat, string sentence) => Note(new GazetteStory(GazetteKind.PortCall, Today, boat, "", true, 0, 0, 0, sentence));
+
     /// <summary>A town that has gone, from its tile: it has no name to give any more unless the colony had heard it.</summary>
     internal static void Gone(string name, PlanetTile tile, bool heard) =>
         Note(new GazetteStory(GazetteKind.TownFallen, Today, name, "", heard, 0, 0, 0, Way(tile)));

@@ -142,7 +142,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Rimefeller` | 1 | 0 | 0 | 0 |
-| `PhobosFramework.World` | 17 | 10 | 0 | 0 |
+| `PhobosFramework.World` | 20 | 12 | 0 | 0 |
 | `PhobosMedical` | 12 | 0 | 6 | 0 |
 | `PhobosMedical.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosPatches.AircraftRearm` | 0 | 0 | 10 | 0 |
@@ -165,7 +165,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 5 | 0 | 0 | 0 |
 
-350 patched methods named in attributes, 57 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+353 patched methods named in attributes, 59 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -486,13 +486,14 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework.World</code>: 17 patched methods, 10 by name</summary>
+<details><summary><code>PhobosFramework.World</code>: 20 patched methods, 12 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework.World/`) |
 | --- | --- | --- |
 | `Caravan.GetInspectString` | postfix | `WorldMap/WayFinding.cs` |
 | `Caravan_PathFollower.CostToMove` | postfix | `WorldMap/WayFinding.cs` |
 | `Caravan_PathFollower.SetupMoveIntoNextTile` | postfix | `WorldMap/WayFinding.cs` |
+| `CaravanVisitUtility.SettlementVisitedNow` | postfix | `WorldMap/PortCallOrders.cs` |
 | `Dialog_Trade.SetupPlayerCaravanVariables` | prefix | `Trade/RemoteTrader.cs` |
 | `FactionDialogMaker.FactionDialogFor` | postfix | `Dispatches/DispatchConsole.cs` |
 | `GravshipUtility.PreLaunchConfirmation` | postfix | `Dispatches/GravshipLaunchNotes.cs` |
@@ -503,6 +504,8 @@ Every HarmonyPatch attribute was read.
 | `LordManager.RemoveLord` | prefix | `WorldMap/ColonyHarms.cs` |
 | `PawnGroupMakerUtility.GeneratePawns` | prefix | `WorldMap/TownLossPatches.cs` |
 | `PawnsFinder.AllCaravansAndTravellingTransporters_AliveOrDead (getter)` | postfix | `WorldMap/Passage.cs` |
+| `Settlement.GetCaravanGizmos` | postfix | `WorldMap/PortCallOrders.cs` |
+| `Settlement.GetFloatMenuOptions` | postfix | `WorldMap/PortCallOrders.cs` |
 | `Storyteller.TryFire` | prefix, finalizer | `Incidents/RaidHolds.cs` |
 | `TradeDeal.InSellablePosition` | postfix | `Trade/RemoteTrader.cs` |
 | `WorldInspectPane.TileInspectString (getter)` | postfix | `WorldMap/TerritoryView.cs` |
@@ -512,6 +515,7 @@ Every HarmonyPatch attribute was read.
 | by name in TargetMethod | prefix | `Incidents/RaidVehiclesBehind.cs` |
 | by name in TargetMethod (3 classes) | prefix, finalizer | `WorldMap/MotorPoolPicks.cs` |
 | by name in TargetMethod | postfix | `WorldMap/TownVehicles.cs` |
+| by name in TargetMethods (2 classes) | postfix | `WorldMap/PortCallOrders.cs` |
 | by name in TargetMethods | prefix, finalizer | `WorldMap/WayFinding.cs` |
 
 </details>

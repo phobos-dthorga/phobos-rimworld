@@ -1187,7 +1187,7 @@
     {
       "id": "sub-wm-s5",
       "name": "Port calls, and ports that refuse",
-      "touches": ["src/PhobosFramework.World/WorldMap/Ports.cs", "src/PhobosSubmarines/World/"],
+      "touches": ["src/PhobosFramework.World/WorldMap/PortCalls.cs", "src/PhobosFramework.World/WorldMap/PortCallOrders.cs", "src/PhobosRadio/Services/Diplomacy/PortNews.cs"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -1199,6 +1199,16 @@
       "rows": [
         "SB56",
         "WM26-WM31"
+      ],
+      "built": [
+        {
+          "mod": "D'thorga Framework",
+          "version": "0.980.0"
+        },
+        {
+          "mod": "D'thorga Signals and Society",
+          "version": "0.592.0"
+        }
       ]
     },
     {

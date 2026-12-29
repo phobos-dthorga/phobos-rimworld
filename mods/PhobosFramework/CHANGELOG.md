@@ -4,6 +4,28 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.980.0] - 2026-12-29 - Draft
+
+Port calls by a boat with missiles, and ports that refuse her (docs/development/strategic-submarine-world.md): slice sub-wm-s5, rows WM26 to WM31, on the owner's go of 16 Dec 2026 and their card
+wm-refuse-why of 18 Dec 2026. The news of it is D'thorga Signals and Society 0.592.0's, in one commit. The figures and texts are agent-authored, with sixteen more rule tests. No setting is added, removed or
+given a new default.
+
+### Added
+
+- **Your missile boat can call at the ports of others.** Visit or trade at a coastal town with her in the convoy: it is worth 5 goodwill with that faction, once a year for each town. They see her, and know where she is until a day after she sails.
+- **Some factions don't receive ships with nuclear arms**: one that was struck with a nuclear warhead, one whose towns lay under its fallout, and one whose faith holds nature primacy. The visit is greyed before she sails there, and says why.
+- **They ask first what she carries, and you answer**: declare it, or neither confirm nor deny it. Right-click the town, or select the convoy at its quay.
+
+### For modders
+
+- PortCalls.Called and PortCalls.Refused tell of a call and of a refusal, and PortCalls.WhyNot says why a convoy is not received. The figures, and the memes of faiths that refuse, are in the Def PhobosFramework_PortCalls: a patch may add a meme.
+- WorldFallout.StruckAt and WorldFallout.LayOver say what nuclear strikes a faction remembers.
+- Two entries in the debug menu, under Ports: put the selected convoy at a port, and have a port remember a nuclear strike.
+
+### Save compatibility
+
+- Safe to update mid-game. Nuclear strikes from before Framework 0.973.0 are not remembered. Going back to an older version loses which towns she has warmed and what was answered, and nothing else.
+
 ## [0.979.0] - 2026-12-29 - Draft
 
 An aircraft with no engines glides between places (docs/development/airmanship.md, AM1, AM2 and AM9): slice am-s1, on the owner's go of 29 Dec 2026. The owner chose on 14 Dec 2026 that each kind of aircraft has

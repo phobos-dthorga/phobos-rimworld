@@ -24,6 +24,7 @@ where to find her. At sea she can slip away.
 | Their people see her at sea | 6 hours | Stay under, and keep her masts down |
 | Their listeners hear her radar | 6 hours | Leave the radar off |
 | Their coast hears her in [their own water](#in-somebody-elses-water) | A day | Come up, slow down, or keep out |
+| She calls at [a port of theirs](#calling-at-somebody-elses-port) | Until a day after she sails | Keep out of ports |
 | Their satellite pictures her at her berth by day | 5 days, or until a picture shows her berth empty | A roof over her berth |
 | Raiders who get away from where she lay tell of her | Only that she exists | Let none get away |
 
@@ -80,6 +81,31 @@ home again. **Pay 500 silver** to have her back 2 days sooner: select her, and p
 - **They remember it for a year.** An attack of theirs may be for the boat they found. It never brings an extra raid.
 - **To never have her held**, switch off **Boats can be held in others' water** in D'thorga Framework's settings, under **Territory**.
 - **Your own coastal homes listen too**, and tell you when they hear a vessel in your water.
+
+## Calling at somebody else's port
+
+**She may call at any coastal town of a faction that isn't your enemy**, as any boat of yours may: right-click the town, and visit or trade.
+She must lie on the surface.
+
+- **A call warms them**: **5 goodwill** with that faction, once a year for each town.
+- **They see her.** They know that she exists, how many tubes she has, and where she is until a day after she sails.
+- **The news tells of it**, if the town has a radio and you have D'thorga Signals and Society. The town remembers her visit.
+
+**Some factions don't want ships with nuclear arms**, and ask first what she carries. A faction minds when:
+
+- a place of theirs was **struck with a nuclear warhead**, by anyone;
+- the **fallout** of such a strike lay over a town of theirs;
+- their faith holds **nature primacy** (needs Ideology).
+
+**Answer the harbour** before she sails there: right-click the town.
+
+| You | They |
+| --- | --- |
+| **Declare** what she carries: the game tells them the truth | Receive her, unless it is a nuclear warhead. That faction knows it until she has been home again |
+| **Neither confirm nor deny** it | Don't receive her, and learn nothing of her missiles |
+
+**A refused visit stays greyed, with the reason.** Nothing else comes of it: what it means between you is yours to say. After she has been home,
+they ask again.
 
 ## After a strike
 

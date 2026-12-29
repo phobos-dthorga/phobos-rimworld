@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A boat with missiles at another side's port (Framework 0.980.0). MINDS is one of the three PhobosPort_Minds sentences, which have no full stop of their own. -->
+  <PhobosPort_MindsStruck>{TOWN} holds that ships with nuclear arms are not welcome, since the strike on {PLACE}</PhobosPort_MindsStruck>
+  <PhobosPort_MindsFallout>{TOWN} holds that ships with nuclear arms are not welcome, since the fallout of the strike on {PLACE} lay over {OVER}</PhobosPort_MindsFallout>
+  <PhobosPort_MindsFaith>{TOWN} holds that ships with nuclear arms are not welcome, by the faith of {FAITH}</PhobosPort_MindsFaith>
+
+  <PhobosPort_Asks>{MINDS}: they ask first what {VEHICLE} carries.</PhobosPort_Asks>
+  <PhobosPort_Nuclear>{MINDS}, and {VEHICLE} carries nuclear warheads.</PhobosPort_Nuclear>
+  <PhobosPort_Silent>{MINDS}, and nobody would tell them what {VEHICLE} carries.</PhobosPort_Silent>
+  <PhobosPort_Under>{VEHICLE} is under. She calls at {TOWN} on the surface, with her flag shown.</PhobosPort_Under>
+
+  <PhobosPort_Answer>Answer the harbour at {TOWN}</PhobosPort_Answer>
+  <PhobosPort_AnswerDesc>Tell the harbour at {TOWN} what the boat carries, or that nobody will say.</PhobosPort_AnswerDesc>
+  <PhobosPort_Question>{MINDS}. Before {VEHICLE} comes in, the harbour asks what she carries.\n\nIf you declare it, {FACTION} know it from then on, until she has been home again. If you will neither confirm nor deny it, {TOWN} does not receive her.</PhobosPort_Question>
+  <PhobosPort_Declare>Declare it: {LOADS}.</PhobosPort_Declare>
+  <PhobosPort_LoadsNone>no missiles for an attack</PhobosPort_LoadsNone>
+  <PhobosPort_LoadsPlain>missiles for an attack, none of them nuclear</PhobosPort_LoadsPlain>
+  <PhobosPort_LoadsNuclear>missiles with nuclear warheads</PhobosPort_LoadsNuclear>
+  <PhobosPort_Neither>Neither confirm nor deny it.</PhobosPort_Neither>
+  <PhobosPort_NeitherSaid>that was the answer already</PhobosPort_NeitherSaid>
+  <PhobosPort_Later>Answer later.</PhobosPort_Later>
+
+  <PhobosPort_Welcome>{TOWN} will receive {VEHICLE}.</PhobosPort_Welcome>
+  <PhobosPort_Refused>{TOWN} will not receive {VEHICLE}.</PhobosPort_Refused>
+  <PhobosPort_Called>{VEHICLE} lies at the quay of {TOWN}. {FACTION} know of her now, and where she is, until a day after she sails.</PhobosPort_Called>
+  <PhobosPort_Lies>{VEHICLE} lies at the quay of {TOWN}, for all to see: {FACTION} know where she is, until a day after she sails.</PhobosPort_Lies>
+</LanguageData>

@@ -47,6 +47,8 @@ public enum GazetteKind
     WorkTalk,
     /// <summary>Another side held a boat of the colony's, or gave her back (Radio 0.589.0): its detail is the whole sentence.</summary>
     BoatHeld,
+    /// <summary>A missile boat of the colony's called at another side's port, or was refused there (Radio 0.592.0): its detail is the whole sentence.</summary>
+    PortCall,
 }
 
 /// <summary>Where on the page a story is printed (GZ5).</summary>
@@ -185,7 +187,7 @@ public static class GazetteRule
     public static GazetteSection SectionOf(GazetteKind kind) => kind switch
     {
         GazetteKind.Death or GazetteKind.Birth or GazetteKind.Arrival or GazetteKind.Wedding or GazetteKind.Departure or GazetteKind.Raid
-            or GazetteKind.ThreatKilled or GazetteKind.Trade or GazetteKind.Deed or GazetteKind.BoatHeld => GazetteSection.Colony,
+            or GazetteKind.ThreatKilled or GazetteKind.Trade or GazetteKind.Deed or GazetteKind.BoatHeld or GazetteKind.PortCall => GazetteSection.Colony,
         GazetteKind.Sky => GazetteSection.Sky,
         _ => GazetteSection.Region,
     };

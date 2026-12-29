@@ -187,4 +187,19 @@
     </lines>
   </Phobos.Radio.PhobosTownEventDef>
 
+  <!-- Radio 0.592.0 (docs/development/strategic-submarine-world.md, WM28): a missile boat of the colony's called there, for the first time in a year. Words are the agent's
+       [A]. -->
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastPlayPortCall</defName>
+    <label>a missile boat's visit</label>
+    <time>InPlay</time>
+    <commonality>0</commonality>
+    <lines>
+      <li>A black boat longer than the quay lay at {TOWN} for a day or so. Her crew bought all the jam.</li>
+      <li>{PERSON} walked the length of the missile boat when she called at {TOWN}, counted the hatches twice, and got a wave from the bridge.</li>
+      <li>The children of {TOWN} still draw the great black boat that came to visit. In every drawing she is smiling.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
 </Defs>

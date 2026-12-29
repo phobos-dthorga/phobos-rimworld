@@ -114,7 +114,7 @@ public static class MissileStrikes
             more += "\n\n" + "PhobosMissile_NeighboursStruck".Translate(neighbours.Named("COUNT"));
         bool nuclearLoad = figures.warhead is WarheadKind.Nuclear or WarheadKind.HighBurst;
         // Kept over the world, and what it lays on the farms downwind (WM37): a high burst makes no fallout to speak of. Before the sky is told of, so it is kept once.
-        if (nuclearLoad) WorldFallout.Note(missile.To, struckFaction, fallout: figures.warhead == WarheadKind.Nuclear);
+        if (nuclearLoad) WorldFallout.Note(missile.To, struckFaction, fallout: figures.warhead == WarheadKind.Nuclear, missile.ToName);
         if (figures.warhead == WarheadKind.Nuclear && WorldFallout.Words(missile.To) is { RawText.Length: > 0 } drift) more += "\n\n" + drift;
         if (figures.warhead == WarheadKind.HighBurst) SkyBlackouts.Tell(missile.To, PhobosSkyBlackout.Of(missile.Load), label);
         bool struck = end is not (StrikeEnd.Nothing or StrikeEnd.Decoy);

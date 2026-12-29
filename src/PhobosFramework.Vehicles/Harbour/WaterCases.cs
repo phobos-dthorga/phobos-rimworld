@@ -110,7 +110,12 @@ public sealed class GameComponent_PhobosWaterCases : GameComponent
 [StaticConstructorOnStartup]
 public static class WaterCases
 {
-    static WaterCases() => SeaFinding.AddHearer(Heard);
+    static WaterCases()
+    {
+        SeaFinding.AddHearer(Heard);
+        // A boat held at a port makes no call there (Framework 0.980.0).
+        PortCalls.HeldThere = static caravan => HeldUnder(caravan) != null;
+    }
 
     static ForeignWaterFigures F => ForeignWaters.F;
 
@@ -370,7 +375,7 @@ public static class WaterCases
         KnownArms.Learn(one.owner, one.boat, way, told: true, tubes, KnownArms.LoadsOf(one.boat));
     }
 
-    static void Move(VehicleCaravan caravan, PlanetTile to)
+    internal static void Move(VehicleCaravan caravan, PlanetTile to)
     {
         caravan.vehiclePather.StopDead();
         caravan.Tile = to;
@@ -429,6 +434,7 @@ public static class WaterCases
     static void Afloat(VehicleCaravan caravan)
     {
         if (!caravan.vehiclePather.IsPassable(caravan.Tile) && TileSea.WaterFor(caravan.Tile) is { Valid: true } water) Move(caravan, water);
+        PortCalls.NoCallHere(caravan);
     }
 
     // ---- Paid for (WM24) ----

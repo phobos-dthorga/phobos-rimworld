@@ -36,6 +36,8 @@ public class WorldPartMod : Mod
         Sea.ShoreWatch.Register();
         // Every large nuclear burst over the world is kept, other mods' too, for the fallout it lays on the farms downwind.
         WorldFallout.Register();
+        // A boat with missiles is seen where she lies at another side's port, by the hour.
+        PortCalls.Register();
         HarmonyPatchApplier.ApplyEach(new Harmony(HarmonyId), typeof(WorldPartMod).Assembly, FrameworkMod.LogPrefix);
     }
 

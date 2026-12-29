@@ -4,7 +4,8 @@
 Framework 0.970.0, Signals and Society 0.581.0, Submarines 0.37.0; [as built](#as-built-what-each-faction-knows-wm1-to-wm7-29-dec-2026)), **and at sea, unfound, she holds
 others back from wars of ours** (WM8 to WM14: Signals and Society 0.584.0, Submarines 0.38.0; [as built](#as-built-deterrence-wm8-to-wm14-29-dec-2026)), **and a strike is laid
 to her by those who can tell** (WM32 to WM38: Framework 0.973.0, Signals and Society 0.587.0, Submarines 0.39.0; [as built](#as-built-after-a-strike-wm32-to-wm38-29-dec-2026)), **and dived in
-another's water she is challenged, and may be held** (WM21 to WM25: Framework 0.974.0, Signals and Society 0.589.0, Submarines 0.40.0; [as built](#as-built-their-water-wm21-to-wm25-29-dec-2026)). The rest is design. It is Part I (SB52 to SB57) of [the strategic
+another's water she is challenged, and may be held** (WM21 to WM25: Framework 0.974.0, Signals and Society 0.589.0, Submarines 0.40.0; [as built](#as-built-their-water-wm21-to-wm25-29-dec-2026)), and **she calls at others' ports, and some refuse her** (WM26 to WM31: Framework 0.980.0,
+Signals and Society 0.592.0; [as built](#as-built-port-calls-wm26-to-wm31-29-dec-2026)). The rest is design. It is Part I (SB52 to SB57) of [the strategic
 submarine](strategic-submarine.md#part-i-what-the-world-makes-of-her-sb52-to-sb57), which the owner opened for building toward
 feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"). Rows
 WM1 to WM38. **The owner answered its eight cards on 18 Dec 2026** ([the cards](#the-cards)): six as the agent leaned, and two not: **deterrence
@@ -263,6 +264,28 @@ Framework 0.974.0, Signals and Society 0.589.0 and Submarines 0.40.0 (slice sub-
 
 **In play:** test rows 3358 to 3362.
 
+## As built: port calls (WM26 to WM31, 29 Dec 2026)
+
+Framework 0.980.0 and Signals and Society 0.592.0 (slice sub-wm-s5). **Every figure is authored [A]** unless a line says otherwise.
+
+- **Where each part lives.** The rule (`PortCallRule`), the calls (`PortCalls`) and the orders on a town (`PortCallOrders`) are the Framework's world part's; her own mod needed nothing. The news and
+  the town's memory are Signals and Society's (`PortNews`). A boat counts by what her tubes can take, whoever built her.
+- **WM26: a call** is the game's own visit, by whatever menu or button. She must lie on the surface at the quay. A boat held at a port (WM23) makes no call, nor when
+  she is given back there, until she has sailed and come again.
+- **WM27: seen**, as she comes in and every hour she lies there: that she exists, her tubes, and where she is for 24 hours after the last. One that is turned away and lies at the quay all the
+  same is seen too. Other factions learn nothing by it yet (generation 2).
+- **WM28: 5 goodwill once in 60 days for each town.** A client's loyalty reads its goodwill, so a call counts there; there is no separate count of visits to add to. The town keeps the day in its past.
+- **WM29: the question is asked before she arrives** [A], from the town's menu or at its quay, and the answer goes to the whole faction. It holds until she has been home. To have said nothing may be
+  put right later by declaring.
+- **WM30: a faction minds, not a single town** [A], since each of the three reasons is the faction's: a place of theirs struck by anyone's nuclear warhead or high burst; a town they hold now under the
+  first hour's plume of a burst elsewhere; a primary ideoligion with the meme `NaturePrimacy` [C: read with `query-defs.py`]. The first two last as long as a burst is kept: the last
+  60 (card `wm-port-memory`). What they know of her loads by other ways counts as if declared.
+- **WM31: refused** by one check behind every kind of visit, so no order of ours or of another mod's gets round it. Nothing else follows. The news tells a refusal when the answer is given.
+
+**Limits:** another faction's boats call nowhere, since none sail; bursts from before Framework 0.973.0 are not remembered.
+
+**In play:** test rows 3363 to 3366.
+
 ## Settings with their risk
 
 Grades are the agent's proposals until the owner confirms them (the shared rule: a behaviour that puts the player's things or people
@@ -379,10 +402,8 @@ tried in play, as slice 6's were, and are not cards.
 
 ## Limits and unknowns
 
-- **WM15 to WM20 and WM26 to WM31 are not built, and nothing here is measured in the running game.**
+- **WM15 to WM20 are not built, and nothing here is measured in the running game.**
 - **The recon camera pictures her as it pictures a great work being built** (more than a quarter of her under no roof, no thick smoke over her middle, and not under water): built with WM2.
-- **The game's meme closest to a movement against such arms** is named from memory of the game's Ideology content (nature primacy), and
-  is read with `query-defs.py` before WM30 is built [I].
 - **A town's radio news reaching other factions** is generation 2 (FA27), so port calls and incidents are known only to the faction
   involved until then.
 - **The parallels are our reading**; the sources below say which pages were opened and which were only seen in search results.

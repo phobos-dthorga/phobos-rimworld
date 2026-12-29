@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.592.0] - 2026-12-29 - Draft
+
+News of a missile boat at another faction's port (docs/development/strategic-submarine-world.md): slice sub-wm-s5, rows WM27, WM28 and WM31, on the owner's go of 16 Dec 2026. Needs D'thorga Framework
+0.980.0, in one commit with it. The texts are agent-authored ones the owner has not revised. No setting is added, removed or given a new default here.
+
+### Added
+
+- **The radio log and your colony's paper tell when your missile boat calls at a port, and when one turns her away**, with the reason. The town needs a radio to tell of it.
+- **A town remembers the visit**, and may talk of it years later.
+
+### Save compatibility
+
+- Safe to update mid-game. After going back to an older version, a paper that told of a port call shows that story without its words.
+
 ## [0.591.2] - 2026-12-29 - Draft
 
 One line for the AC-130U Spooky II's research, in one commit with D'thorga Vehicles 0.193.0 (docs/development/vehicle-ac130u.md, slice gs-s2). No setting is added, removed or given a new default.

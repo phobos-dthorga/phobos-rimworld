@@ -1,8 +1,10 @@
+using System.Collections.Generic;
 using System.Linq;
 using LudeonTK;
 using Phobos.Framework.Debug;
 using Phobos.Framework.WorldMap;
 using RimWorld;
+using RimWorld.Planet;
 using Vehicles;
 using Vehicles.World;
 using Verse;
@@ -37,6 +39,31 @@ public static class WaterDebugActions
         if (GameComponent_PhobosWaterCases.Current is not { } store) return;
         foreach (WaterCase one in store.Cases) one.until = Find.TickManager.TicksGame;
         WaterCases.Hour(store);
+    }
+
+    /// <summary>The ports nearest the first selected convoy, no enemy's (Framework 0.980.0).</summary>
+    static List<Settlement> PortsNear(VehicleCaravan caravan) => Find.WorldObjects.Settlements
+        .Where(town => town.Faction is { IsPlayer: false, defeated: false, Hidden: false } && town.Visitable && Ports.Is(town) && WorldPlaces.SameLayer(town.Tile, caravan.Tile))
+        .OrderBy(town => WorldPlaces.TilesApart(town.Tile, caravan.Tile)).Take(20).ToList();
+
+    [DebugAction(DebugCategory.Name, "Ports: the selected convoy lies at...", allowedGameStates = AllowedGameStates.PlayingOnWorld)]
+    static void LieAt()
+    {
+        if (DebugSelection.SelectedWorldObjects<VehicleCaravan>().FirstOrDefault() is not { } caravan) return;
+        Find.WindowStack.Add(new FloatMenu(PortsNear(caravan).Select(town => new FloatMenuOption(town.Label + ", " + town.Faction.Name, () =>
+        {
+            WaterCases.Move(caravan, town.Tile);
+            PortCalls.Look(caravan);
+        })).DefaultIfEmpty(new FloatMenuOption("No port", null)).ToList()));
+    }
+
+    /// <summary>As if a nuclear warhead had burst on that port, for its side's memory and its farms: nothing is destroyed.</summary>
+    [DebugAction(DebugCategory.Name, "Ports: remember a nuclear strike on...", allowedGameStates = AllowedGameStates.PlayingOnWorld)]
+    static void StruckAt()
+    {
+        if (DebugSelection.SelectedWorldObjects<VehicleCaravan>().FirstOrDefault() is not { } caravan) return;
+        Find.WindowStack.Add(new FloatMenu(PortsNear(caravan).Select(town => new FloatMenuOption(town.Label + ", " + town.Faction.Name, () => WorldFallout.Note(town.Tile, town.Faction, fallout: true)))
+            .DefaultIfEmpty(new FloatMenuOption("No port", null)).ToList()));
     }
 
     [DebugAction(DebugCategory.Name, "Others' water: hold the selected convoy", allowedGameStates = AllowedGameStates.PlayingOnWorld)]

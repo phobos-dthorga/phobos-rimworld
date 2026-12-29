@@ -78,5 +78,11 @@ public static class KnowledgeDefOf
     /// <summary>They held a boat at a port of theirs and looked her over (Framework 0.974.0).</summary>
     public static PhobosWayOfLearningDef PhobosFramework_WayHeldHer = null!;
 
+    /// <summary>A boat with missiles lay at a port of theirs (<see cref="WorldMap.PortCalls"/>, Framework 0.980.0).</summary>
+    public static PhobosWayOfLearningDef PhobosFramework_WaySeenInPort = null!;
+
+    /// <summary>Her people answered a harbour that asked what she carries (<see cref="WorldMap.PortCalls"/>, Framework 0.980.0).</summary>
+    public static PhobosWayOfLearningDef PhobosFramework_WayDeclared = null!;
+
     static KnowledgeDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(KnowledgeDefOf));
 }

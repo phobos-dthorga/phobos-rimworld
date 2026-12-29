@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Sea;
 using Phobos.Framework.Vehicles.Rules;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -318,6 +319,7 @@ public class WorldObjectComp_PhobosSubmersibleCaravan : WorldObjectComp
         foreach (VehiclePawn vehicle in caravan.VehiclesListForReading)
             if (HullHits.Of(vehicle) is { } hits && HullHits.Inspect(hits) is { Length: > 0 } water) lines.Add(vehicle.LabelShort + ": " + water);
         if (WaterCases.InspectLine(caravan) is { } caught) lines.Add(caught);
+        if (PortCalls.InspectLine(caravan) is { } port) lines.Add(port);
         return lines.Count == 0 ? null : string.Join("\n", lines);
     }
 

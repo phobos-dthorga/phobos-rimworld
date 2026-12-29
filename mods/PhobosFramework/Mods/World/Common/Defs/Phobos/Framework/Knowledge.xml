@@ -125,4 +125,28 @@
     <tellsOf>true</tellsOf>
     <tellsWhere>true</tellsWhere>
   </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+
+  <!-- WM27 and WM3 (Framework 0.980.0): she called at a port of theirs, and lay at the quay for all to see. How long that is of use after she sails is the port-call rules'
+       knownHours (PortCalls.xml). -->
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosFramework_WaySeenInPort</defName>
+    <label>seen in its port</label>
+    <description>The boat lay at the quay of a town of theirs, for all to see.</description>
+    <newer>Replace</newer>
+    <forgetWhenEnded>true</forgetWhenEnded>
+    <colonyTold>true</colonyTold>
+    <tellsOf>true</tellsOf>
+    <tellsWhere>true</tellsWhere>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+
+  <!-- WM29 (Framework 0.980.0): a harbour of theirs asked what she carries, and her people answered, or would not. It tells nothing of where she is. -->
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosFramework_WayDeclared</defName>
+    <label>told by her people</label>
+    <description>A harbour of theirs asked what the boat carries, and her people answered.</description>
+    <newer>Replace</newer>
+    <forgetWhenEnded>true</forgetWhenEnded>
+    <colonyTold>true</colonyTold>
+    <tellsOf>true</tellsOf>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
 </Defs>

@@ -60,9 +60,9 @@ public static class WorldFallout
 
     /// <summary>
     /// A nuclear warhead burst here now. <paramref name="struck"/>: whose place it was. <paramref name="fallout"/>: it burst low enough to make fallout; the player's own
-    /// choices for strikes may still switch it off.
+    /// choices for strikes may still switch it off. <paramref name="place"/>: what the place was called, where it may be gone by now.
     /// </summary>
-    public static void Note(PlanetTile tile, Faction? struck, bool fallout)
+    public static void Note(PlanetTile tile, Faction? struck, bool fallout, string? place = null)
     {
         if (!WorldPlaces.OnSurface(tile) || Record is not { } record) return;
         NuclearStrikeOptions options = NuclearStrikes.Options();
@@ -75,12 +75,52 @@ public static class WorldFallout
         Add(record.Ints("faction"), struck?.loadID ?? -1);
         Add(record.Ints("heading"), Mathf.RoundToInt(heading));
         Add(record.Ints("microGrays"), (int)Math.Round(rate * 1e6));
+        NoteName(record, place ?? Find.WorldObjects.MapParentAt(tile)?.Label ?? WorldPlaces.Describe(tile));
+        PortCalls.Changed();
         List<Settlement> under = rate > 0 ? Under(tile, heading, rate) : new List<Settlement>();
         FrameworkMod.Logger.Info($"A nuclear burst at {WorldPlaces.Describe(tile)} is kept: {rate:0.###} Gy/h in its first hour, drifting {WorldPlaces.Compass(heading)}, over "
             + $"{under.Count} towns' farms.");
         if (Seen.Wants("framework.world-fallout", null, rate > 0 ? "laid" : "none"))
             Seen.Note("framework.world-fallout", null, WorldPlaces.Describe(tile) + (under.Count > 0 ? ", over " + string.Join(", ", under.Take(5).Select(static town => town.Label)) : ""),
                 rate > 0 ? "laid" : "none", new[] { new KeyValuePair<string, double>("heading", heading), new KeyValuePair<string, double>("towns", under.Count) });
+    }
+
+    /// <summary>What each place was called when it was struck (Framework 0.980.0), kept beside the bursts. A save from before then has fewer names than bursts: the missing
+    /// ones are the oldest, and are left empty.</summary>
+    static void NoteName(PartRecord record, string name)
+    {
+        List<string> names = record.Strings("name");
+        int bursts = record.Ints("tile").Count;
+        while (names.Count < bursts - 1) names.Insert(0, "");
+        names.Add(name);
+        while (names.Count > bursts) names.RemoveAt(0);
+    }
+
+    static string NameOf(int at, int tile) => Record?.Strings("name") is { } names && at >= 0 && at < names.Count && names[at].Length > 0 ? names[at]
+        : WorldPlaces.Describe(new PlanetTile(tile, Find.WorldGrid.Surface));
+
+    // ---- What was done to a side (Framework 0.980.0; WM30) ----
+
+    /// <summary>The place of a side's that was struck with a nuclear warhead last, by anyone, as it was called then; null where none was, or none is remembered.</summary>
+    public static string? StruckAt(Faction side)
+    {
+        List<Burst> bursts = Bursts().ToList();
+        for (int i = bursts.Count - 1; i >= 0; i--)
+            if (bursts[i].Faction == side.loadID) return NameOf(i, bursts[i].Tile);
+        return null;
+    }
+
+    /// <summary>The last burst elsewhere whose fallout lay over the fields of a town of this side's: what was struck, and the town it lay over worst; null where none did.</summary>
+    public static (string Burst, Settlement Town)? LayOver(Faction side)
+    {
+        List<Burst> bursts = Bursts().ToList();
+        for (int i = bursts.Count - 1; i >= 0; i--)
+        {
+            if (bursts[i].Grays <= 0) continue;
+            if (Under(new PlanetTile(bursts[i].Tile, Find.WorldGrid.Surface), bursts[i].Heading, bursts[i].Grays).FirstOrDefault(town => town.Faction == side) is { } town)
+                return (NameOf(i, bursts[i].Tile), town);
+        }
+        return null;
     }
 
     static void Add(List<int> list, int value)
