@@ -1,0 +1,33 @@
+{
+  "file": "spartan-heavy-crew-plates-2912.png",
+  "sha256": "95b5a610652914555d2c0956098b7390ae7a91adf711697fafa1b83b0a47c743",
+  "date": "2026-12-30T06:33:53",
+  "generator": "ComfyUI 0.41.0, local, FLUX.2 Klein 4B base fp8 (Black Forest Labs, Apache 2.0)",
+  "engine": "klein-base",
+  "model": "flux-2-klein-base-4b-fp8.safetensors",
+  "model_sha256": "44bab3a86fe98b85d21dd2a4729ebdc3ae51fb8a39f76e457e18c724219e6840",
+  "prompt": "phobosdthorga, A stack of three very thick square armour slabs, the top one pale stone grey ceramic with a grid of large six-sided tiles on its face, the two beneath it dark olive green, held together by one bolt at each corner. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "negative_prompt": "",
+  "seed": 2912,
+  "steps": 50,
+  "cfg": 4.0,
+  "sampler": "euler/flux2",
+  "request_file": "assets/phobos-vehicles/requests/aircraft-armour-icons.json",
+  "size": [
+    1024,
+    1024
+  ],
+  "seconds": 152.2,
+  "references": [
+    {
+      "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/BodyPlates.png",
+      "sha256": "03ad496ee841b3e7dd49fea644ba8839a602aa297dc32b3325f944316cfa9a7e"
+    },
+    {
+      "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/EngineGuards.png",
+      "sha256": "b6781b654d7080ddfc3d9168cca1f1a0b3b94804273ffe674c33979652440d88"
+    }
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "lora_strength": 1.0
+}
