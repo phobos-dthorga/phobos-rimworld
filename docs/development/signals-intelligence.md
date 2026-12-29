@@ -1,7 +1,8 @@
 # Signals intelligence: keeping, reading and using what the colony hears (29 Dec 2026)
 
 **Status (29 Dec 2026):** design only, nothing built. Its list is `config/designs/si.json`: one firm slice with the owner's go
-(`si-nf-s1`, the flood of recon notices) and seventeen sketches. Six cards wait in `config/decisions.json`.
+(`si-nf-s1`, the flood of recon notices) and seventeen sketches. The owner answered its six cards the same day
+([the answers](#the-cards-and-the-owners-answers)), and none waits. **An answer is not a go.**
 
 Labels: **[O]** the owner's words or choice · **[A]** the agent's assumption or figure · **[C]** read in our code on 29 Dec 2026 ·
 **[S]** a real-world source, listed under "Real parallels and their sources" · **[unverified]** a source not confirmed well enough.
@@ -58,7 +59,7 @@ Two ideas carry the rest:
 | 1 | **Nothing is transmitted for the player's benefit.** Every intercept comes from a real event the game already holds: a plan's stage, a deal, a flight, a caravan leaving | "Honest data, not dice" [O, 15 Dec 2026] |
 | 2 | **Listening tells who, what and why. It never adds, cancels or resizes a threat, and no ear gives more hours than its row on the warning ladder** | The storyteller keeps the clock [O, 6 Dec 2026]; RH7, RH8, RH14 [O, 23 Dec 2026] |
 | 3 | **One of each**: one link sum, one emitter list, one place that hears towns (`TownEars`), one knowledge kit, one notice layer with its mail budget, one kind of desk work | The radio rules; the knowledge kit first [O, 15 Dec 2026] |
-| 4 | **Using what is known can cost the source**, and the game says so before the player acts | CB4 and MA29, made general [A]; card `si-spent` |
+| 4 | **Using what is known can cost the source**, and the game says so before the player acts | CB4 and MA29, made general [A]; "Warn, with the reason" [O, card `si-spent`] |
 | 5 | **Silence when nothing changed; what is told is gathered.** Each kind of news is one line and one report a batch, and only the urgent is told at once. An intercept is a file and a mark on the map, never a line of its own | The owner's refusal of the first plan [O, 29 Dec 2026] |
 
 ```mermaid
@@ -200,7 +201,7 @@ pretence that all transmit always; **changes** what the satellite's log holds; *
 | SI6 | **The intercept desk** | A station upgrade and a "listening watch": someone sits a band and a kind. Numbers stations and scanning the bands become kinds of watch at it, not screens of their own | NS3 and RE1, joined. Real parallel: the wartime volunteer interceptors, radio amateurs listening from home [S] | 1 |
 | SI7 | **An intercept is a file** | Band, time, length, strength, bearing if any, protection, and the event it came from, hidden until read. Stored, sent and traded as a picture is | A new `DataFileKind`; RS5's idea | 1 |
 | SI8 | **Every ear writes the same file** | Desk, listening post, satellite, aircraft gear, boats, the submarine's mast | RC22's as-built note, "nothing is kept at the mast", changes. Aircraft finders and the Prowler's ears are built (JS11, JS24) | 1 |
-| SI9 | **The satellite's log feeds direction finding** | A pass gives a rough place; bearings close in. The same piece the stack beacon needs (SV112, SV113) | RS4's own "not yet"; shares code with `sv-s6`; card `si-sat-hears` | 2 |
+| SI9 | **The satellite's log feeds direction finding** | A pass gives a rough place; bearings close in. The same piece the stack beacon needs (SV112, SV113) | RS4's own "not yet"; shares code with `sv-s6`, which writes it for any transmitter [O, card `si-sat-hears`] | 2 |
 | SI10 | **A net of finders** | Two masts far apart fix a far station on shortwave; a client town's mast counts | EW12 over the world. Real parallel: HF direction-finding nets [S] | 2 |
 | SI11 | **The great ring** | A very large circular aerial array, a building on the scale of the huge telescopes: bearings on shortwave from across the world | New. Real parallel: Wullenweber arrays [S; their accuracy figures unverified] | 3 |
 | SI12 | **One sensor tells another where to look** | A heard station asks for a picture on the next pass; Picture fusion gains the signals layer | New. Picture fusion leaves the signals log out today [C] | 2 |
@@ -231,9 +232,16 @@ satellite from telling to filing; **noticed by** whoever finds an ear in their w
 | SI27 | **People who read** | A colonist who knows a faction's speech reads faster; so does a prisoner turned, or a stored mind | `sv-s19` | 3 |
 
 **Cost:** breaking is a computer job, so it costs what jobs cost and nothing else. **Risk:** medium; it can show a raid's aim or a
-hall's order before any other source. Card `si-words` asks whether words are ever given. **Four questions:** it **lets** captured
+hall's order before any other source. **Four questions:** it **lets** captured
 books and computers earn their keep; **stops** nothing; **changes** "sealed cannot be heard" to "cannot be read without the book"
-(card `si-sealed`); **noticed by** a faction whose book is used carelessly (SI39).
+[O, card `si-sealed`]; **noticed by** a faction whose book is used carelessly (SI39).
+
+**Words are given, by work** [O: "Words, by work", card `si-words`]: only at the desk, and only for traffic whose protection was broken
+by long work or by a captured book. A one-time pad is never broken, only captured. The listening post still hears busy and quiet alone.
+
+**A sealed message is heard, and read only with the book** [O, card `si-sealed`]: without the book its sending is noticed and nothing
+more; a book taken in a raid, from a wreck or from a prisoner reads that quadrum's sealed traffic. **It holds for the colony's own
+sealed traffic too**, if one of its books is taken, but only with "Others deal as you do" on, which starts off.
 
 ### D. From words to knowledge
 
@@ -256,18 +264,29 @@ nobody outside.
 
 | # | Row | What it is | New, or which row | G |
 | --- | --- | --- | --- | --- |
-| SI36 | **New rows on the warning ladder** | A satellite pass, an aircraft's warning dome, geophones: one row each, each with a most; the longest wins, never added | RH17; card `si-ladder` | 2 |
+| SI36 | **New rows on the warning ladder** | A satellite pass, an aircraft's warning dome, geophones: one row each, each with a most: **8 hours, 6 and 1** [O, card `si-ladder`]; the longest wins, never added | RH17 | 2 |
 | SI37 | **A fix is an aim point, with an age** | A fixed station can be given to an attack run or to launch control; the screen says how old the fix is | MA30. Real parallel: the interception of Yamamoto's flight [S] | 3 |
 | SI38 | **Evidence you can show** | An intercept laid before a faction: a treaty broken, a tube loaded that was declared empty | New; EB6 (built) is the model. The launcher treaties of `sub-wm-s6` | 4 |
-| SI39 | **Spending a source, and cover stories** | Before the player acts on something only one source could know, the game says so. Fly a scout past first and they blame the scout | CB4 and MA29, made general; card `si-spent`. Real parallel: the Zimmermann telegram's second copy [S] | 3 |
+| SI39 | **Spending a source, and cover stories** | Before the player acts on something only one source could know, the game says so. Fly a scout past first and they blame the scout. **The warning gives its reason**: which source it would give away, and what would cover it; the player may go ahead [O, card `si-spent`] | CB4 and MA29, made general. Real parallel: the Zimmermann telegram's second copy [S] | 3 |
 | SI40 | **The economic ear** | Prices, shortages and orders heard before they are news | Idea 4 of the fleet ideas; IN48 | 3 |
 | SI41 | **Rescue, and prey** | Distress calls placed by ear: a pilot down, a stack's beacon, a truck's mayday | RN29 (built), `sv-s6`, `sv-s22` | 2 |
 | SI42 | **Warning of the sky** | A flight's calls to its own towers, heard, say an air raid is forming | New; AZ3's calls on entry (built) are the model | 3 |
-| SI43 | **Intelligence as goods** | A fix, a net picture or a broken key given, traded or owed | New: no older row; card `si-pay` | 4 |
+| SI43 | **Intelligence as goods** | A fix, a net picture or a broken key given, traded, **sold for silver** [O, card `si-pay`] or owed | New: no older row | 4 |
 
 **Cost:** none of its own. **Risk:** medium for SI36 (it lengthens warning, inside the ladder's rule) and SI37 (it aims weapons);
 both are the player's own acts. **Four questions:** it **lets** knowledge do work; **stops** nothing; **changes** how long a raid's
 warning can be, never whether it comes; **noticed by** a faction that sees its secrets acted on.
+
+**Silver for what is known** [O: "Silver too", card `si-pay`; the agent leaned to goods and favours only]. Intelligence is a trade good
+like any other, with a price. The agent's worry was silver made from nothing, so the plan of `si-s15` starts from these [A, for the
+owner to revise]:
+
+- **A faction buys a thing once**, and never what it knows already. The knowledge kit holds who knows what.
+- **The price follows what it is worth to that buyer**: how sure it is and how old (SI31), and whether it is about an enemy of theirs. What
+  does not touch them is worth nothing to them.
+- **The town pays from the silver it really has.** One that is short offers goods, first refusal or a favour instead.
+- **Selling is an act like any other**: where only one source could explain it, the warning of SI39 comes before the sale.
+- **Research is not changed by this**: work done for a town is still paid in goods and favours, never silver (RW15, the owner's choice).
 
 ### F. Keeping ours
 
@@ -382,15 +401,16 @@ Nothing is reversed by this record. Each is named so the owner can refuse it.
 
 | The owner's earlier choice | Date | What this would change |
 | --- | --- | --- |
-| The listening post hears "how busy a town's net is, never what is said" (RC19) | 22 and 23 Dec 2026 | Still true at the post. Words come only from the desk, by work. Card `si-words` |
+| The listening post hears "how busy a town's net is, never what is said" (RC19) | 22 and 23 Dec 2026 | Still true at the post. Words come only from the desk, by work [O, card `si-words`] |
 | "Nothing is kept at the mast" (RC22's as-built note) [A: the agent's simplification then] | 23 Dec 2026 | The mast writes a file |
 | Numbers stations: "By real events"; "Logs, then a pad"; "Orders and deception" (cards N1 to N3) | 15 Dec 2026 | Kept, all three. The pad stays the one thing never broken, only captured |
-| The warning ladder: each source's most, the longest wins | 23 Dec 2026 | Kept. New rows only, as RH17 foresaw. Card `si-ladder` |
+| The warning ladder: each source's most, the longest wins | 23 Dec 2026 | Kept. New rows only, as RH17 foresaw: a pass 8 hours, a dome 6, geophones 1 [O, card `si-ladder`]. The listening post's 12 stays the longest |
 | Spies "as sketches only" (card `sv-spies`) | 27 Dec 2026 | Kept: Part G is sketches |
 | Enemy listening as high risk, off (EW15) | 27 Nov 2026 | Kept: SI48 is off unless "Others deal as you do" is on |
 | Eavesdropping on trade calls, picked | 1 Dec 2026 | Designed (SI47) |
 | "Overheard": "Yes, switched on" (MA29) | 7 Dec 2026 | Becomes part of SI39; its switch stays on |
-| Wireless unsealed follows the plain-mail setting; sealed cannot be heard | 13 Dec 2026 | "Cannot be heard" becomes "cannot be read without the book". Card `si-sealed` |
+| Wireless unsealed follows the plain-mail setting; sealed cannot be heard | 13 Dec 2026 | "Cannot be heard" becomes "cannot be read without the book" [O, card `si-sealed`] |
+| Work done for a town is paid "in goods and favours, never silver" (RW15) | 29 Dec 2026 | Kept for research. Intelligence may be sold for silver as well [O, card `si-pay`] |
 | "Noise is noise" | 27 Nov 2026 | Kept: jamming hides traffic from our own ears too |
 | Track predictions: "Every mover, loud if coming" | 13 Dec 2026 | Kept in substance: every mover is reported, as a line of the batch's report (SI60) |
 | The mailbox: an unread letter never goes; a cap "quite reasonably high" | 4 Dec 2026 | Changed for reports only, by the owner's answer of 29 Dec 2026 (SI63). Letters are as before |
@@ -416,16 +436,19 @@ The owner's answers of 29 Dec 2026, with every option that was offered. The firs
 **Offered and not taken, kept for later:** a mock-up page of the intercept desk run on the real rules; a button on the Senders page,
 "Remove all mail from this sender"; a daily recon report at a set hour.
 
-## Cards that wait
+## The cards, and the owner's answers
 
-| Card | Question | The agent's lean |
-| --- | --- | --- |
-| `si-words` | May listening ever give the words of a message, or only how busy a net is? | Words, by work, never at the post |
-| `si-ladder` | The most warning a satellite pass, a warning dome and geophones may each give | Pass 8 hours, dome 6, geophones 1 [A] |
-| `si-spent` | Should the game warn before an act that could give a source away? | Yes, with the reason |
-| `si-sealed` | Can a sealed message be read with a captured book? | Yes |
-| `si-pay` | May intelligence be sold for silver? | No: goods and favours |
-| `si-sat-hears` | May `sv-s6` write its satellite hearing for any transmitter? | Yes |
+Six cards, asked and answered on 29 Dec 2026. Every option offered is listed; the first in each was the agent's lean. **None waits.**
+An answer says how a slice is built, not that it may be: each still needs its own go.
+
+| Card | Question | Options offered | The owner chose [O] |
+| --- | --- | --- | --- |
+| `si-words` | May listening ever give the words of a message, or only how busy a net is? | Words, by work · never words · only what is sent in clear | **Words, by work** |
+| `si-ladder` | The most warning a satellite pass, a warning dome and geophones may each give, in game hours | Pass 8, dome 6, geophones 1 · pass 6, dome 4, geophones 1 · pass 12, dome 8, geophones 2 · leave these three out | **Pass 8, dome 6, geophones 1** |
+| `si-spent` | Should the game warn before an act that could give a source away? | Warn, with the reason · no warning · sources are never spent | **Warn, with the reason** |
+| `si-sealed` | Can a sealed message be read with a captured book? | Heard, read only with the book · never heard, as now · noticed, never read | **Heard, read only with the book** |
+| `si-pay` | May intelligence be sold for silver? | Goods and favours only · silver too · given, never traded | **Silver too**, not the agent's lean: what follows is under [E](#e-using-it) |
+| `si-sat-hears` | May `sv-s6` write its satellite hearing for any transmitter? | Yes, any transmitter · no, beacons only for now | **Yes, any transmitter** |
 
 ## Slices
 

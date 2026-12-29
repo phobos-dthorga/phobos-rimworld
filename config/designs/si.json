@@ -89,9 +89,6 @@
       "name": "Breaking as work on a computer; keys that change and books that are captured; old logs that pay later",
       "state": "sketch",
       "after": ["si-s6"],
-      "waits": [
-        "the owner's answer to card si-words"
-      ],
       "rows": ["SI24-SI26", "CB1-CB8", "CK32", "NS5"]
     },
     {
@@ -106,9 +103,6 @@
       "name": "New rows on the warning ladder, a fix as an aim point with an age, and warning of the sky",
       "state": "sketch",
       "after": ["si-s4"],
-      "waits": [
-        "the owner's answer to card si-ladder"
-      ],
       "rows": ["SI36", "SI37", "SI42", "RH17"]
     },
     {
@@ -116,9 +110,6 @@
       "name": "Spending a source and cover stories; evidence you can show",
       "state": "sketch",
       "after": ["si-s5"],
-      "waits": [
-        "the owner's answer to card si-spent"
-      ],
       "rows": ["SI38", "SI39", "MA29"]
     },
     {
@@ -126,9 +117,6 @@
       "name": "Keeping ours: what we leak and quiet hours, sealing more than mail, wire, beam and burst, our trade calls overheard",
       "state": "sketch",
       "after": ["si-s2"],
-      "waits": [
-        "the owner's answer to card si-sealed"
-      ],
       "rows": ["SI44-SI47", "RN35", "NS6", "DL31", "DL38"]
     },
     {
@@ -157,9 +145,6 @@
       "name": "The economic ear, rescue by ear, and intelligence as goods",
       "state": "sketch",
       "after": ["si-s5"],
-      "waits": [
-        "the owner's answer to card si-pay"
-      ],
       "rows": ["SI40", "SI41", "SI43"]
     },
     {
