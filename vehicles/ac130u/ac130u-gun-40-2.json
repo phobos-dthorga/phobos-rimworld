@@ -1,0 +1,45 @@
+{
+  "file": "ac130u-gun-40-2.png",
+  "sha256": "88e3af41559a34d7c1267052d7a4e92a94025ca5fdc2f231cc7b74734a6fd1e4",
+  "date": "2026-12-29T13:21:41",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nThe object lies FLAT on the ground and is seen EXACTLY from the side of its length, like a rolling pin on a table seen from the ceiling. Every end of every tube, ring, band and cylinder is ONE STRAIGHT HORIZONTAL LINE. There are no ovals, no circles and no curved ends anywhere, and no opening, hole or inside of a tube can be seen.\n\nBACKGROUND: plain pure white, the same everywhere. No black, no dark backdrop, no vignette, no gradient, no glow, no halo and no rim light. The white touches the object's black outline directly on every side.\n\nCreate an ORIGINAL game sprite of ONE long slim dark steel gun barrel, alone, lying flat and its front end toward the TOP of the canvas. Nothing else is in the picture: no aircraft, no door, no gun body, no mounting, no ammunition. It is symmetrical left to right, centred, about 75 percent of the canvas tall; the barrel is about 5 percent of the canvas wide.\n\nImage 1 is our own approved aircraft: match its outline weight, its shading and its clean finish only. Do NOT redraw it and draw no part of it.\n\nImage 2 is our own flat layout drawing of this object: a flared tip, a slim tube, a spring in slanting bands, and a wide base at the bottom. FOLLOW ITS OUTLINE, its proportions and its straight ends exactly, and give it the finish of image 1: finer panel lines, softer shading and small bolts.\n\nIts parts, from the TOP of the canvas to the BOTTOM:\n1. The front end: a flared cone seen from its side, a plain wedge shape, narrow where it meets the barrel and widest at the top, ending in one straight line.\n2. The barrel: one long, straight, plain dark gunmetal tube.\n3. Over the lowest third, a thick coil spring wound tightly round the barrel, its turns seen as evenly spaced slanting bands of lighter steel.\n4. At the bottom, a short, wide dark steel collar lying flat, seen as a plain rectangle with a highlight along its length.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, a soft highlight along its length, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art, not a blueprint.\n\nNo people, smoke, flame, flash, sparks, text, letters, numbers, logos, symbols, coloured bands, dust or damage. No floor, ground, shadow outside the object, perspective, tilt or visible side faces. Top surfaces only.",
+  "seed": 2,
+  "size": [
+    1366,
+    2048
+  ],
+  "request_file": "assets/phobos-vehicles/requests/ac130u-parts-paid.json",
+  "generator": "Google Nano Banana Pro (Gemini 3 Pro Image), with references, through fal.ai (paid per image)",
+  "engine": "fal",
+  "model": "fal-ai/nano-banana-pro/edit",
+  "seed_note": "an attempt number naming the file, also sent to the model as its seed",
+  "ai_disclosure": "Made with generative AI: Google Nano Banana Pro (Gemini 3 Pro Image), with references, through fal.ai, prompted by the Phobos art scripts.",
+  "terms": "fal Terms of Service (last updated 8 Sep 2026) and API Services Terms, read in part on 2026-11-18: the customer keeps its inputs; the part read has no sentence saying the customer owns outputs, and says fal does not warrant that outputs are original; access is \"for your own personal or internal business use\". fal's FAQ: \"Most models on fal are available for commercial use and are marked with a Commercial use badge on the model page\". API Services Terms 2(d): fal \"will not use Client Content to create, train, develop\" its products. Inputs and outputs are kept on the platform for 90 days by default. Each model also falls under its maker's own terms, not read. The owner confirms the current text.",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "request_id": "01a2bf99-f1fa-7b12-af36-4c681b3b13a5",
+  "usage": null,
+  "cost_usd": 0.15,
+  "cost_is_estimate": true,
+  "cost_note": "the table's ceiling for this model and size; fal's answers carry no price",
+  "returned_size": [
+    1696,
+    2528
+  ],
+  "asked_resolution": "2K",
+  "asked_aspect_ratio": "2:3",
+  "sent_seed": 2,
+  "size_note": "asked for 1366x2048, received 1696x2528",
+  "seconds": 49.5,
+  "references": [
+    {
+      "image": "assets/phobos-vehicles/generated/ac130u-body/ac130u-body-1.png",
+      "sha256": "128e06f23c542257195399d4bb41eea69118094f51e25dd938ca844478221d69",
+      "role": "Image 1 is our approved AC-130U aircraft (the owner's body pick, 29 Dec 2026), seen from directly above: match its outline weight, shading and finish only; do not redraw it"
+    },
+    {
+      "image": "assets/phobos-vehicles/references/ac130u-gun-40-plan.png",
+      "sha256": "338416cb9f0fd6708fd5066ada8900064b54ca56d693d7fe479fef53d9eca1e9",
+      "role": "Image 2 is our own flat layout drawing of this gun (draw_ac130u_guns.py), seen from directly above: follow its outline, proportions and straight ends exactly; its finish comes from image 1"
+    }
+  ]
+}
