@@ -56,7 +56,7 @@
       "env": "PHOBOS_DECOMPILED",
       "kind": "folder",
       "game": "rimworld",
-      "description": "Where decompiles made by hand are kept for scripts/query-code.py (default: the repository's ignored .local/decompiled; the owner's machine: K:, 29 Dec 2026)"
+      "description": "Where decompiles made by hand are kept, for scripts/query-code.py and the kit's rimworld-code (default: the repository's ignored .local/decompiled; the owner's machine: K:, 29 Dec 2026)"
     },
     {
       "key": "hfTablesPath",
