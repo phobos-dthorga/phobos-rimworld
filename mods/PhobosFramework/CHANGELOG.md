@@ -4,6 +4,26 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1006.0] - 2026-12-30 - Draft
+
+Height protects every aircraft over a map, and a burst on the ground does not reach one (docs/development/aircraft-protection.md, "What gp-s5 built"): slice gp-s5.3, row GP3, on the owner's answers of 30 Dec 2026,
+"All, both ways" and "No, with Combat Extended". No setting is added, removed or given a new default. One covers more than it did: "Height protects aircraft from guns (Combat Extended)", on, under Aircraft and sling loads.
+
+### Changed
+
+- **With Combat Extended, height now protects aircraft from other mods as it does ours.** A Hind, a Harrier or an A-10 in the air counts as 60 metres up, yours or a raider's. Rifles lose it at a distance, and pistols never reach it.
+- **Helicopters' short guns can no longer hit the ground from the air.** A gun must reach more than 40 cells. The Hind's machine guns and the Mongoose's gun pods do not. Rockets reach less far. Guided missiles, bombs and the strafing runs of the A-10, the Su-25 and the Harrier still work.
+- **With Combat Extended, a shell, a rocket or a grenade that bursts on the ground does not hurt an aircraft in the air above it.** Its fragments do not either. A shot that strikes the aircraft still bursts on it, and a very large bomb still reaches up.
+
+### For modders
+
+- HeightReach.Aloft says how high any vehicle is over its map now, in cells. HeightBursts.TooFarBeneath says whether a burst can touch it.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Nothing new is saved.
+
+
 ## [0.1005.0] - 2026-12-30 - Draft
 
 One order chains down every loose vehicle aboard a ship (docs/development/secured-aboard.md): slice hb-s6.4, row SA19, on the owner's answer of 30 Dec 2026, "Yes, one button". No setting is added, removed or given a new default.

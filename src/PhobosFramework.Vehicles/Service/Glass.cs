@@ -259,7 +259,7 @@ public static class Glass
             if (pawns[i] is not VehiclePawn vehicle || PartOf(vehicle) is not { Health: > 0f }) continue;
             IntVec3 nearest = vehicle.OccupiedRect().ClosestCellTo(explosion.Position);
             float distance = nearest.DistanceTo(explosion.Position);
-            if (distance >= reach) continue;
+            if (distance >= reach || HeightBursts.TooFarBeneath(explosion, vehicle)) continue;
             float damage = (float)GlassRule.BlastDamage(explosion.damAmount, distance, explosion.radius, KindOf(vehicle));
             Damage(vehicle, damage, "a blast");
         }

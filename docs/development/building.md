@@ -139,7 +139,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFramework` | 52 | 4 | 1 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
 | `PhobosFramework.Plants` | 1 | 0 | 0 | 0 |
-| `PhobosFramework.Vehicles` | 166 | 27 | 1 | 0 |
+| `PhobosFramework.Vehicles` | 166 | 29 | 1 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Rimefeller` | 1 | 0 | 0 | 0 |
@@ -168,7 +168,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 5 | 0 | 0 | 0 |
 
-367 patched methods named in attributes, 65 patch classes that find their target by name (`TargetMethod`), and 32 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+367 patched methods named in attributes, 67 patch classes that find their target by name (`TargetMethod`), and 32 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -289,7 +289,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework.Vehicles</code>: 166 patched methods, 27 by name</summary>
+<details><summary><code>PhobosFramework.Vehicles</code>: 166 patched methods, 29 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework.Vehicles/`) |
 | --- | --- | --- |
@@ -333,6 +333,7 @@ Every HarmonyPatch attribute was read.
 | `CompVehicleLauncher.FuelConsumptionWorldMultiplier (getter)` | postfix | `Flight/WorldGlideControls.cs`, `Service/CruiseHeightPatches.cs`, `Sling/SlingPatches.cs` |
 | `CompVehicleLauncher.FuelNeededToLaunchAtDist` | postfix | `Service/WorldRange.cs` |
 | `CompVehicleLauncher.Launch` | prefix | `Flight/EnemySkies.cs`, `Flight/FlightJourneys.cs` |
+| `DamageWorker.ExplosionDamageThing` | prefix | `Flight/HeightBursts.cs` |
 | `DaysUntilRotCalculator.ApproxDaysUntilRot` | postfix | `Hitch/TowedLarder.cs` |
 | `DaysWorthOfFoodCalculator.ApproxDaysWorthOfFood` | postfix | `Hitch/TowedLarder.cs` |
 | `DeepResourceGrid.AnyActiveDeepScannersOnMap` | postfix | `Service/Patches.cs` |
@@ -436,7 +437,6 @@ Every HarmonyPatch attribute was read.
 | `VehicleStatHandler.NeedsRepairs (getter)` | postfix | `Service/Patches.cs` |
 | `VehicleStatHandler.RecalculateHealthPercent` | postfix | `Service/Patches.cs` |
 | `VehicleStatWorker.TransformValue` | postfix | `Service/Patches.cs` |
-| `VehicleTurret.DrawTargeter` | prefix, finalizer | `Flight/HeightReach.cs` |
 | `VehicleTurret.FireTurret` | prefix, finalizer | `Service/AimScatterPatches.cs` |
 | `VehicleTurret.FireTurretCE` | prefix, finalizer | `Flight/FlightSight.cs`, `Service/TurretPacePatches.cs` |
 | `VehicleTurret.InRange` | postfix | `Flight/HeightReach.cs` |
@@ -461,6 +461,7 @@ Every HarmonyPatch attribute was read.
 | `Zone_Stockpile.GetGizmos` | postfix | `Service/VehicleUnloadBays.cs` |
 | by name in TargetMethod | postfix | `Camp/NightDriving.cs` |
 | by name in TargetMethod | prefix | `Flight/FlightPatches.cs` |
+| by name in TargetMethod | prefix | `Flight/HeightBursts.cs` |
 | by name in TargetMethod | postfix | `Service/AirborneEvasion.cs` |
 | by name in TargetMethod | postfix | `Service/GlassBlastPatch.cs` |
 | by name in TargetMethod (3 classes) | prefix, postfix | `Service/HardBurnVehicles.cs` |
@@ -472,6 +473,7 @@ Every HarmonyPatch attribute was read.
 | by name in TargetMethod (7 classes) | postfix | `Service/VehiclesAtWorkPatches.cs` |
 | by name in TargetMethods | postfix | `Camp/WayFindingConvoys.cs` |
 | by name in TargetMethods | transpiler | `Flight/FlightLook.cs` |
+| by name in TargetMethods | prefix, finalizer | `Flight/HeightReach.cs` |
 | by name in TargetMethods (2 classes) | prefix, finalizer | `Service/AimScatterPatches.cs` |
 | by name in TargetMethods (2 classes) | prefix, postfix | `Service/AuthorDrops.cs` |
 

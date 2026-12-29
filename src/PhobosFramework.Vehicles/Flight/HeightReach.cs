@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using HarmonyLib;
 using Phobos.Framework;
 using Phobos.Framework.Vehicles.Rules;
@@ -13,48 +14,38 @@ using Verse.AI;
 namespace Phobos.VehicleSystems;
 
 /// <summary>
-/// Height is armour (Framework 0.998.0; GP3 to GP5 of docs/development/aircraft-protection.md). With Combat Extended, a weapon reaches an aircraft on our
-/// flight, or anything below one, only if its range covers the straight line between them (<see cref="HeightReachRule"/>). Whoever's aircraft it is, and
-/// both ways alike: a rifle on the ground loses reach up to it, and its own guns lose the same reach down.
-/// <para>Only aircraft on our flight: they are the ones whose height is known in metres. Another author's aircraft in the air is shot at as before.</para>
-/// <para>Every patch below asks <see cref="On"/> first, which is one empty check while no aircraft of ours is in the air.</para>
+/// Height is armour (Framework 0.998.0; GP3 to GP5 of docs/development/aircraft-protection.md). With Combat Extended, a weapon reaches an aircraft in the
+/// air over a map, or anything below one, only if its range covers the straight line between them (<see cref="HeightReachRule"/>). Whoever's aircraft it is,
+/// and both ways alike: a rifle on the ground loses reach up to it, and its own guns lose the same reach down.
+/// <para>An aircraft on our flight says how high it is. One that flies by another author's mod counts as high as ours do (<see cref="OthersAloft"/>, Framework
+/// 0.1006.0; the owner's card gp-height-others). What bursts on the ground is <see cref="HeightBursts"/>' to judge.</para>
+/// <para>Every patch below asks <see cref="On"/> first, which is two empty checks while no aircraft is in the air.</para>
 /// </summary>
 public static class HeightReach
 {
-    /// <summary>Whether the rule holds now: an aircraft of ours in the air, Combat Extended, and the player's setting.</summary>
-    public static bool On => FlightRegistry.Any && Holds;
+    /// <summary>Whether the rule holds now: an aircraft in the air, Combat Extended, and the player's setting.</summary>
+    public static bool On => (FlightRegistry.Any || OthersAloft.Any) && Holds;
 
     /// <summary>Whether it holds in this game at all, an aircraft in the air or not: for what is said before one is.</summary>
     public static bool Holds => OptionalMods.IsActive(OptionalMods.CombatExtended) && VehicleSystemsMod.Settings.heightIsArmour && !VehicleSystemsMod.Settings.showOnly;
 
-    /// <summary>How high it is now, cells: 0 on the ground.</summary>
-    static float Up(CompPhobosFlight flight) => flight.HeightMetresNow / FlightRules.MetresPerCell;
+    /// <summary>How high this is now, cells: 0 for anything but an aircraft in the air over its map.</summary>
+    public static float Aloft(Thing? thing) => thing is not VehiclePawn vehicle ? 0f
+        : FlightRegistry.Get(vehicle) is { } flight ? flight.HeightMetresNow / FlightRules.MetresPerCell : OthersAloft.Up(vehicle);
 
-    /// <summary>
-    /// The height between a shooter and what it shoots at, cells. 0 where neither is an aircraft of ours in the air, and where the other is another
-    /// author's aircraft in the air, whose height is not known: that shot keeps the reach it had.
-    /// </summary>
-    public static float Between(Thing? shooter, Thing? target)
-    {
-        CompPhobosFlight? from = FlightRegistry.Get(shooter as VehiclePawn), to = FlightRegistry.Get(target as VehiclePawn);
-        if (from == null && to == null) return 0f;
-        if (from == null && OthersAloft(shooter) || to == null && OthersAloft(target)) return 0f;
-        return Mathf.Abs((from == null ? 0f : Up(from)) - (to == null ? 0f : Up(to)));
-    }
+    /// <summary>Whether any aircraft is in the air over this map now, whoever wrote its flight.</summary>
+    public static bool AnyOver(Map? map) => map != null && (FlightRegistry.AnyOver(map) || OthersAloft.AnyOver(map));
 
-    static bool OthersAloft(Thing? thing) => thing is VehiclePawn vehicle && OnMapFlight.Airborne(vehicle);
+    /// <summary>The height between a shooter and what it shoots at, cells: 0 where neither is an aircraft in the air.</summary>
+    public static float Between(Thing? shooter, Thing? target) => Mathf.Abs(Aloft(shooter) - Aloft(target));
 
     /// <summary>Whether a weapon carried by someone on the ground could reach this from anywhere; one that could not does not go after it.</summary>
-    public static bool CouldEverReach(Verb? verb, Thing target)
-    {
-        if (FlightRegistry.Get(target as VehiclePawn) is not { } flight) return true;
-        return verb is { IsMeleeAttack: false } && HeightReachRule.EverReaches(verb.EffectiveRange, Up(flight));
-    }
+    public static bool CouldEverReach(Verb? verb, Thing target) =>
+        Aloft(target) is var height && (height <= 0f || verb is { IsMeleeAttack: false } && HeightReachRule.EverReaches(verb.EffectiveRange, height));
 
     /// <summary>Whether it reaches it from where the shooter stands now.</summary>
     public static bool ReachesFrom(Verb verb, IntVec3 root, Thing target) =>
-        FlightRegistry.Get(target as VehiclePawn) is not { } flight
-        || HeightReachRule.Reaches(verb.EffectiveRange, Mathf.Sqrt(target.OccupiedRect().ClosestDistSquaredTo(root)), Up(flight));
+        Aloft(target) is var height && (height <= 0f || HeightReachRule.Reaches(verb.EffectiveRange, Mathf.Sqrt(target.OccupiedRect().ClosestDistSquaredTo(root)), height));
 
     /// <summary>The farthest any gun on this vehicle reaches; without end where one has no range of its own.</summary>
     public static float LongestGun(VehiclePawn vehicle) =>
@@ -68,7 +59,7 @@ public static class HeightReach
     {
         float height = Between(shooter, target.Thing);
         if (height <= 0f || ground > range || HeightReachRule.Reaches(range, ground, height)) return null;
-        bool down = FlightRegistry.InAir(shooter as VehiclePawn);
+        bool down = Aloft(shooter) > Aloft(target.Thing);
         return (down ? "PhobosFlight_TooFarBelow" : "PhobosFlight_TooHigh").Translate(
             (target.Thing is { } thing ? thing.LabelShort : "").Named("VEHICLE"),
             Mathf.CeilToInt((float)HeightReachRule.Slant(ground, height)).Named("SLANT"),
@@ -87,16 +78,21 @@ public static class HeightReach
 
     /// <summary>What drops or lobs from an aircraft has no line to cover: it falls.</summary>
     public static bool FallsFromAbove(VehicleTurret turret) =>
-        turret.ProjectileDef?.projectile is { flyOverhead: true } && FlightRegistry.InAir(turret.vehicle);
+        turret.ProjectileDef?.projectile is { flyOverhead: true } && Aloft(turret.vehicle) > 0f;
 
     /// <summary>Notes a shot refused for height, with its figures, for the test list.</summary>
     public static void NotedRefusal(Thing? on, string weapon, double range, double ground, double height)
     {
-        if (!Seen.Wants("aircraft.height-refused", on, weapon)) return;
-        Seen.Note("aircraft.height-refused", on, variant: weapon, values: new List<KeyValuePair<string, double>>
+        List<KeyValuePair<string, double>> Figures() => new()
         {
             new("range", range), new("ground", ground), new("height", height), new("slant", HeightReachRule.Slant(ground, height)),
-        });
+        };
+        // An aircraft on another author's flight is a claim of its own: its height is ours to say.
+        if (on is VehiclePawn vehicle && OthersAloft.Up(vehicle) > 0f)
+        {
+            if (Seen.Wants("aircraft.height-refused-others", on, weapon)) Seen.Note("aircraft.height-refused-others", on, variant: weapon, values: Figures());
+        }
+        else if (Seen.Wants("aircraft.height-refused", on, weapon)) Seen.Note("aircraft.height-refused", on, variant: weapon, values: Figures());
     }
 
     /// <summary>
@@ -106,7 +102,7 @@ public static class HeightReach
     /// <param name="origin">Where it was fired from, on the ground.</param>
     public static bool PassesBeneath(VehiclePawn aircraft, Thing? launcher, ThingDef? weapon, bool meantForHer, Vector2 origin)
     {
-        if (!On || !FlightRegistry.InAir(aircraft)) return false;
+        if (!On || Aloft(aircraft) <= 0f) return false;
         float height = Between(launcher, aircraft);
         if (height <= 0f) return false;
         float range = launcher is VehiclePawn vehicle ? LongestGun(vehicle) : weapon?.Verbs is { Count: > 0 } verbs ? verbs.Max(verb => verb.range) : 0f;
@@ -115,8 +111,9 @@ public static class HeightReach
         float ground = Mathf.Sqrt(aircraft.OccupiedRect().ClosestDistSquaredTo(from));
         if (meantForHer)
         {
-            // Asked as it was fired; here only the proof, with the second of flight she had to move on in.
-            float moved = FlightRegistry.Get(aircraft)!.Speed + 2f;
+            // Asked as it was fired; here only the proof, with the second of flight she had to move on in. How fast another author's flies is not known.
+            if (FlightRegistry.Get(aircraft) is not { } flight) return false;
+            float moved = flight.Speed + 2f;
             bool held = HeightReachRule.Reaches(range, Mathf.Max(0f, ground - moved), height);
             if (Seen.WantsResult("aircraft.height-hit", held, aircraft))
             {
@@ -169,7 +166,7 @@ static class HeightReach_Turret
         float ground = (target.Cell.ToVector3Shifted() - __instance.TurretLocation).MagnitudeHorizontal();
         if (HeightReachRule.Reaches(__instance.MaxRange, ground, height)) return;
         __result = false;
-        HeightReach.NotedRefusal(__instance.vehicle, FlightRegistry.InAir(__instance.vehicle) ? "Down" : "Vehicle", __instance.MaxRange, ground, height);
+        HeightReach.NotedRefusal(__instance.vehicle, HeightReach.Aloft(__instance.vehicle) > 0f ? "Down" : "Vehicle", __instance.MaxRange, ground, height);
     }
 }
 
@@ -182,7 +179,7 @@ static class HeightReach_Search
 {
     public static void Prefix(IAttackTargetSearcher searcher, ref Predicate<Thing>? validator)
     {
-        if (!HeightReach.On || searcher?.Thing is not { Spawned: true } from || from is VehiclePawn || !FlightRegistry.AnyOver(from.Map)) return;
+        if (!HeightReach.On || searcher?.Thing is not { Spawned: true } from || from is VehiclePawn || !HeightReach.AnyOver(from.Map)) return;
         if (searcher.CurrentEffectiveVerb is not { } verb) return;
         Predicate<Thing>? asked = validator;
         bool stays = from is Building;
@@ -196,7 +193,7 @@ static class HeightReach_VehicleSearch
 {
     public static void Prefix(VehiclePawn vehicle, ref Func<Thing, bool>? validator)
     {
-        if (!HeightReach.On || vehicle is not { Spawned: true } || !FlightRegistry.AnyOver(vehicle.Map)) return;
+        if (!HeightReach.On || vehicle is not { Spawned: true } || !HeightReach.AnyOver(vehicle.Map)) return;
         Func<Thing, bool>? asked = validator;
         float longest = HeightReach.LongestGun(vehicle);
         validator = thing => (HeightReach.Between(vehicle, thing) is var height && (height <= 0f || HeightReachRule.EverReaches(longest, height)))
@@ -214,7 +211,7 @@ static class HeightReach_WalkTo
     /// <summary>Who is choosing now; null at every other time.</summary>
     public static Pawn? Choosing;
 
-    public static void Prefix(Pawn pawn) => Choosing = HeightReach.On && pawn.Spawned && FlightRegistry.AnyOver(pawn.Map) ? pawn : null;
+    public static void Prefix(Pawn pawn) => Choosing = HeightReach.On && pawn.Spawned && HeightReach.AnyOver(pawn.Map) ? pawn : null;
 
     public static void Finalizer() => Choosing = null;
 }
@@ -270,23 +267,34 @@ static class HeightReach_TurretAimReason
 
 /// <summary>
 /// The ring round a gun on an aircraft in the air shows how far it reaches along the ground from up there. The ring is drawn from the gun's Def, so the Def's
-/// figure is changed while it is drawn and put back in the finalizer, as <see cref="FlightShotHeight"/> does.
+/// figure is changed while it is drawn and put back in the finalizer, as <see cref="FlightShotHeight"/> does. Other flight mods' turrets draw a ring of their
+/// own the same way, so each class that does is patched too; one that then calls Vehicle Framework's keeps the figure it already changed.
 /// </summary>
-[HarmonyPatch(typeof(VehicleTurret), "DrawTargeter")]
+[HarmonyPatch]
 static class HeightReach_Ring
 {
+    const string Draws = "DrawTargeter";
+
+    static bool drawing;
+
+    static IEnumerable<MethodBase> TargetMethods() => GenTypes.AllSubclasses(typeof(VehicleTurret)).Prepend(typeof(VehicleTurret))
+        .Select(type => (MethodBase)AccessTools.DeclaredMethod(type, Draws)).Where(method => method is { IsAbstract: false });
+
     public static void Prefix(VehicleTurret __instance, out float __state)
     {
         __state = float.NaN;
-        if (!HeightReach.On || __instance.def.maxRange <= 0f || __instance.def.maxRange >= VehicleTurret.DefaultMaxRange || !FlightRegistry.InAir(__instance.vehicle)
+        if (drawing || !HeightReach.On || __instance.def.maxRange <= 0f || __instance.def.maxRange >= VehicleTurret.DefaultMaxRange || HeightReach.Aloft(__instance.vehicle) <= 0f
             || HeightReach.FallsFromAbove(__instance)) return;
         __state = __instance.def.maxRange;
+        drawing = true;
         // Never nought: Vehicle Framework reads that as no end to its range.
         __instance.def.maxRange = Mathf.Max(0.5f, (float)HeightReachRule.GroundReach(__state, HeightReach.Between(__instance.vehicle, null)));
     }
 
     public static void Finalizer(VehicleTurret __instance, float __state)
     {
-        if (!float.IsNaN(__state)) __instance.def.maxRange = __state;
+        if (float.IsNaN(__state)) return;
+        __instance.def.maxRange = __state;
+        drawing = false;
     }
 }

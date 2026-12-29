@@ -1,6 +1,6 @@
 # Protection for our aircraft: a Spartan gunship that survives (29 Dec 2026)
 
-**Status (30 Dec 2026):** designed, rows GP1 to GP26. **Built last: heat suppressors on the Spartan's exhausts, GP1 (slice `gp-s6`; Framework 0.1000.0, Vehicles 0.198.0, its painted icon 0.198.1); [what was built](#what-gp-s6-built).** **Built before them: the Spartan's menu on the Osprey, GP24, but its heat suppressors (slice `gp-s8`; Framework 0.999.0, Vehicles 0.197.0); [what was built](#what-gp-s8-built).** **Built before it: height is armour, GP3 to GP5 (slice `gp-s5`; Framework 0.998.0); [what was built](#what-gp-s5-built); and the Spartan's titanium tubs and heavy engine guards, GP19 (slice `gp-s7`; Vehicles 0.196.0); [what was built](#what-gp-s7-built).**
+**Status (30 Dec 2026):** designed, rows GP1 to GP26. **Built last: heat suppressors on the Spartan's exhausts, GP1 (slice `gp-s6`; Framework 0.1000.0, Vehicles 0.198.0, its painted icon 0.198.1); [what was built](#what-gp-s6-built).** **Built before them: the Spartan's menu on the Osprey, GP24, but its heat suppressors (slice `gp-s8`; Framework 0.999.0, Vehicles 0.197.0); [what was built](#what-gp-s8-built).** **Built before it: height is armour, GP3 to GP5 (slice `gp-s5`; Framework 0.998.0, and for every author's aircraft and against bursts on the ground 0.1006.0); [what was built](#what-gp-s5-built); and the Spartan's titanium tubs and heavy engine guards, GP19 (slice `gp-s7`; Vehicles 0.196.0); [what was built](#what-gp-s7-built).**
 **Built before them: fuel tanks that survive, for any vehicle, GP12 to GP15 (slice `gp-s2`; Framework 0.977.0, Vehicles 0.192.0); [what was built](#what-gp-s2-built).** **Built: her armour, GP6 to GP11 with GP20, GP21's first two goods and GP23's raiders (slice `gp-s1`; Framework 0.975.0, Vehicles 0.190.0), with
 borrowed icons on three of the five kits until their own are picked (piece `gp-s1.2`; the two goods have theirs since Vehicles 0.192.5, piece `gp-s1.3`, the crew armour and the heavy crew plates since 0.198.1, piece `gp-s1.4`); [what was built](#what-gp-s1-built). Built too: her fire bottles and cable controls, GP16 and GP17 (slices `gp-s3` and `gp-s4.1`; Framework 0.976.0, Vehicles 0.191.0);
 [what was built](#what-gp-s3-and-gp-s4-built).** Not built: everything else. Its slices are in
@@ -48,6 +48,8 @@ By question card, 29 Dec 2026. Every option offered is listed; the agent's lean 
 | How should the outdoor temperature move a burst (GP12)? Asked in `gp-s2`'s session, of the owner as the chemist | **Like kerosene**: the bar ×3 at -20 °C, ×1.75 at 20, ×1 at 38, ×0.75 at 50 · A gentle slope: ×1.5 at -20, ×1 at 20, ×0.75 at 40 · A hump, like the wide-cut fuel JP-4: ×1.5 at -40, ×0.85 from -20 to 15, ×1.5 at 40 | Like kerosene |
 | Vehicle Framework makes every sound tank leak once one leaks. What shall we do about it? (`gp-s2`) | **Fix it here, and draft a report for its author** · Draft a report only · Leave it for now | Fix it, and draft a report |
 | Shall the two new goods, tank foam and self-sealing liner, get pictures from the paid model? (`gp-s2`) | **Yes, up to US$0.60, two tries each** · Make all of them on this PC · Reuse pictures we have | Yes, up to US$0.60 |
+| Should height also protect aircraft that fly by another author's mod (GP3; card `gp-height-others`, 30 Dec 2026)? | **Only ours** · All, both ways · All, but only for shots at them | **All, both ways** (not the agent's lean) |
+| A shell or a rocket bursts on the ground beneath an aircraft 60 metres up. Should it hurt the aircraft (GP3; card `gp-height-bursts`, 30 Dec 2026)? | Yes, as now · **No, with Combat Extended** | No, with Combat Extended |
 | "Leaking fuel feeds a vehicle fire" is a setting, off by default. Your rule of 16 Dec 2026 says that leaks and fire need none. What shall it be? (`gp-s2`) | **Always on, with the setting removed** · On by default, with the setting kept · Off by default, as it is | Always on, setting removed |
 
 The first row was answered in the session; the next eight in D'thorga Companion the same day, and the last four in `gp-s2`'s session, that day too. **An answer is not a go**: no slice is built on these until the owner gives its go. (`gp-s2` had its go: the owner started its session.)
@@ -67,7 +69,7 @@ The other two cards of the session are about the Spook, and are in [her record](
 | Owner, 8 Dec 2026 ([VehicleRaid tie-in](vehicleraid-tie-in.md), VR7) | Raiders get the "C-27J with its gun kit", for outlanders and pirates | **Kept.** GP23 adds a protected Spartan of theirs in richer raids only (the owner's card `gp-raiders-protected`) |
 | Owner's card, 15 Dec 2026 ([faction attacks](faction-attacks.md), FA75) | A commander's memory may weigh his next plan: yes, with a setting, on | **Kept**: "they learn" (GP25) joins that design and adds no card of its own |
 
-The five cards asked on 29 Dec 2026 are answered, in the first table of this section. **Two wait from `gp-s5`** (30 Dec 2026): `gp-height-others` and `gp-height-bursts` ([what was built](#what-gp-s5-built)).
+The five cards asked on 29 Dec 2026 are answered, in the first table of this section. `gp-s5`'s two of 30 Dec 2026 are answered there too. **One waits from what they built**: `gp-others-short-guns` ([what was built](#what-gp-s5-built)).
 
 ## The real thing
 
@@ -144,7 +146,7 @@ tanks (since `gp-s2`).
   - **It cuts both ways**: her own guns need the same reach down. GP4 shows what that does.
   - **Any faction's aircraft**: the colony's rifles lose their reach at a raider's transport overhead by the same sum.
   - **Risk**: low; it removes risk more than it adds. **A setting of its own, on** [A], asked in the setup wizard.
-  - **Built** (Framework 0.998.0). A recording to show the check costs nothing worth noting still waits for the owner's running game.
+  - **Built** (Framework 0.998.0, and 0.1006.0 for every author's aircraft and against bursts on the ground). A recording to show the check costs nothing worth noting still waits for the owner's running game.
 - **GP4. What each circle then means** [I, from the owner's own Defs on 29 Dec 2026]. Her three circles are 28, 36 and 45 cells across the ground from their middle
   ([aeroplane flight](aeroplane-flight.md), PF5). A shooter at the middle is then 49, 54 and 60 cells from her by slant.
 
@@ -497,7 +499,7 @@ D'thorga Vehicles 0.197.0 and D'thorga Framework 0.999.0, 30 Dec 2026. That the 
 ## What gp-s5 built
 
 Slice `gp-s5` (Framework 0.998.0; the owner's go of 30 Dec 2026, by starting its session: "go through, gp-s5, towards, gp-s6, sequentially"). The figures are GP3's and GP4's; the rest is
-the agent's [A]. Test rows 3600 to 3605. **Not seen**: none of it was watched in the running game by the agent.
+the agent's [A]. Test rows 3600 to 3605, and 3761 to 3763 for what 0.1006.0 added. **Not seen**: none of it was watched in the running game by the agent.
 
 | What | How it was built |
 | --- | --- |
@@ -509,9 +511,26 @@ the agent's [A]. Test rows 3600 to 3605. **Not seen**: none of it was watched in
 | Told to the player | The order to fire is grey and says how far she is by the straight line and how far the weapon reaches. The same words stand by the mouse while a gun is aimed. Her own gun's ring shrinks in the air to what it reaches on the ground. Each circle size says what range reaches it from its middle |
 | The setting | **Height protects aircraft from guns (Combat Extended)**, on, in **Aircraft and sling loads**, and a question in the setup wizard, asked only with Combat Extended |
 
-- **Only aircraft on our own flight** [A]: theirs is the height known in metres. Aircraft that fly by another author's mod (the Hind, the Mongoose, the Harrier, the A-10) are shot at as
-  before, and their guns, many of them shorter than 40 cells, keep their reach. The card `gp-height-others` asks.
-- **A burst on the ground still hurts her** [code], as before: the reach is a weapon's, not a blast's. The very large bombs already count real height. The card `gp-height-bursts` asks.
+- **Every author's aircraft, both ways** [O, card `gp-height-others`: "All, both ways"; Framework 0.1006.0, piece `gp-s5.3`]. An aircraft that flies by another author's mod does not say how high it is in
+  metres. It counts as 60 m up at full climb, as ours do, and less while it climbs or lands [A]. `OthersAloft` finds them: it looks over the maps once a second, and only while something asks.
+- **What it costs them** [code: every turret of theirs with the owner's patches applied, 30 Dec 2026]. A gun's reach must be more than 40 cells before it can touch the ground at all.
+
+| Their weapon | Its range | What is left along the ground |
+| --- | --- | --- |
+| The Hind's 12.7 mm, 7.62 mm and grenade launcher, the Mongoose's gun pods | 32 to 40 | **Nothing** |
+| The Mongoose's and SuperCobra's chin cannons, the Apache's | 41, 42 | 9, 13 cells |
+| The Hind's nose cannon, everyone's rocket pods | 45 | 21 |
+| The Ka-52's cannon | 48 | 27 |
+| Guided missiles (Shturm, Hellfire, the Mongoose's, Vikhr) | 64 to 85 | 50 to 75 |
+| The C-130's 25 mm, 40 mm and 105 mm | 72, 72, 144 | 60, 60, 138 |
+| The A-10's and Su-25's cannons, the Harrier's gun pack | 40 | As before: they fire only on strafing runs, which the author flies and fires without asking for a range |
+| Bombs, and the Prowler's anti-radar missile | - | As before: they fall, and have no line to cover |
+
+  The owner chose it knowing this ("Many of those guns reach less than 40 cells, so they could no longer hit the ground at all"). Whether the helicopters' guns should reach further is the card `gp-others-short-guns`. The ring round such a gun shrinks as ours does.
+- **A burst on the ground does not reach her** [O, card `gp-height-bursts`: "No, with Combat Extended"; Framework 0.1006.0, piece `gp-s5.3`]. It goes by the same setting. Neither its blast nor its fragments
+  touch her, her glass included, nor does a lobbed shell meant for something else.
+- **What still does** [A]: a shot that strikes her and bursts there; one meant for her that its own fuze sets off in the air; her own fuel and stores; and a burst whose radius covers the straight line, which only
+  the very large ones do. `HeightBursts` notes where each shot goes off at an aircraft, for two seconds, since the game keeps no height with a burst.
 - **Her guns were checked against her circles** [code]: her 30 mm, and the Osprey's 7.62 mm and .50 guns, reach the middle of all three.
 
 ## What gp-s6 built
@@ -537,7 +556,7 @@ D'thorga Vehicles 0.198.0 and D'thorga Framework 0.1000.0, 30 Dec 2026, on the o
 - **Strangers' vehicles**: armour nodes touch only our trees. Tank fittings reach any mod's vehicle, which is why they were a card. Fire bottles reach another author's armoured vehicle, as before.
 - **Another game**: the reach sum and the tank's burst are RimWorld engine code. A next game would need its own hook where a shot is launched, and a fuel level to read.
 - **The game or Combat Extended changing**: the reach check sits on methods of the game and of Vehicle Framework that `scripts/check-targets.py` checks, and in the one collision postfix of ours that already held the dodge.
-- **Speed slipping back**: nothing ticks, and each check first asks whether an aircraft of ours is in the air at all. A recording of it waits (piece `gp-s5.2`).
+- **Speed slipping back**: nothing ticks, and each check first asks whether an aircraft is in the air at all; other authors' are looked for once a second, only while something asks. A recording of it waits (piece `gp-s5.2`).
 - **Pictures**: only GP1 shows outside, by its overlay. Every other row is inside gear, with an icon alone.
 
 ## Slices
@@ -550,7 +569,7 @@ D'thorga Vehicles 0.198.0 and D'thorga Framework 0.1000.0, 30 Dec 2026, on the o
 | `gp-s2` | **Built.** Tanks that survive: the burst that follows the round, how empty the tank is and the outdoor temperature [O]; self-sealing, foam and inerting as fittings for any vehicle [O], with the one patch that quiets Vehicle Framework's roll where one is fitted (GP12 to GP15) | - |
 | `gp-s3` | **Built.** Fire bottles for an aircraft's engines and crew spaces (GP16) | - |
 | `gp-s4` | **Built.** Controls that work without hydraulics (GP17). Its second piece, the standby pump, is slice `gp-s11` now | - |
-| `gp-s5` | **Built** (Framework 0.998.0): height is armour, with Combat Extended only [O]: the reach sum, its table, night read (GP3 to GP5) | `pf-s3`, `am-s4` |
+| `gp-s5` | **Built** (Framework 0.998.0): height is armour, with Combat Extended only [O]: the reach sum, its table, night read (GP3 to GP5). Then every author's aircraft, and bursts on the ground (0.1006.0) [O] | `pf-s3`, `am-s4` |
 | `gp-s6` | **Built**: heat suppressors (GP1) | Its picture |
 | `gp-s7` | **Built, but its painted pictures** (`gp-s7.2`). Titanium tubs and heavy engine guards (GP19) | `gp-s1` |
 | `gp-s8` | **Built, but her heat suppressors** (`gp-s8.2`, waiting for the card `gp-osprey-from-new`). The same menu on the Osprey, in a slice of her own [O] (GP24) | `gp-s1` to `gp-s4` |

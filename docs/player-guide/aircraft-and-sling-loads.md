@@ -272,12 +272,12 @@ For **aircraft that fly over the map**, yours and raiders'. **It starts on.**
 3. **With nobody to steer it, or no controls, it falls where it is.** That is far worse.
 
 - **It slides**: further on a smooth floor or ice, less over sand, mud, water or snow. **Walls, trees and rock stop it**, and people in its way are struck.
-- **On open ground it can be mended where it stands.** Hit too hard, in deep water or among walls, it is wrecked.
+- **On open ground it can be mended there.** In deep water or among walls, it is wrecked.
 - **Everyone aboard is hurt**, a little on open ground and badly against a wall. **Its fuel spills and may burn**: the more, the likelier. Get everyone out.
 - **Badly damaged, it refuses to take off** until mended.
 - **A fast aircraft is harder to hit** when it crosses in front of the gun, not when it flies straight at it.
-- **With Combat Extended, height protects it instead**: a gun must reach the straight line up. Under a wide circle a rifle cannot.
-  **Its own guns lose the same reach down.** The circle's menu gives the figures.
+- **With Combat Extended, height protects it instead**, any mod's: a gun must reach the straight line up. Under a wide circle a rifle cannot.
+  **Its own guns lose the same reach down.** The circle's menu gives the figures. Ground bursts miss.
 - **What a raiders' aircraft leaves**: smashed into something, nothing. Burning or too broken to fly, a hull to take apart. Whole, its people
   wreck it if any near is fit to. **If nobody can, select it, press Claim, and mend it.**
 

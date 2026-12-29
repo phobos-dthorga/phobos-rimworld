@@ -50,6 +50,22 @@ public class HeightReachRuleTests
         Assert.False(HeightReachRule.Reaches(range, edge + 0.01, Up));
     }
 
+    /// <summary>The guns other authors' aircraft carry, from the owner's own Defs: what reaches the ground from 60 metres up, and what does not.</summary>
+    [Theory]
+    [InlineData(36, false)]     // a helicopter's gun pods
+    [InlineData(40, false)]     // a helicopter's heavy machine gun
+    [InlineData(41, true)]      // a chin cannon, by a few cells
+    [InlineData(72, true)]      // a guided missile
+    public void AShortGunNeverReachesTheGround(double range, bool ever) => Assert.Equal(ever, HeightReachRule.EverReaches(range, Up));
+
+    /// <summary>A burst's radius is asked as a range is.</summary>
+    [Theory]
+    [InlineData(4.9, 0, false)]     // a mortar shell right beneath
+    [InlineData(4.9, 0, true, 3)]   // and one just as it lifts off
+    [InlineData(48, 20, true)]      // a burst as wide as the height is reached by it
+    public void ABurstReachesOnlyAsFarAsItsRadius(double radius, double ground, bool reaches, double up = Up) =>
+        Assert.Equal(reaches, HeightReachRule.Reaches(radius, ground, up));
+
     [Fact]
     public void UpAndDownAreTheSame()
     {

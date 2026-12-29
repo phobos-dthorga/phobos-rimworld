@@ -288,11 +288,13 @@ Framework 0.989.0 ([airmanship](../airmanship.md#what-am-s4-built-and-how-it-dif
 - **Our dodge** (A-10 0.26, Su-25 0.35, scaled from the Harrier author's 0.40 by top speed): a vanilla shot it dodges is re-aimed
   past the footprint; a Combat Extended shot passes through, one roll per shot and aircraft.
 - **Height counts in a weapon's reach** ("Height protects aircraft from guns (Combat Extended)", on; Framework 0.998.0, `HeightReach`,
-  `HeightReachRule`): with Combat Extended, a weapon reaches an aircraft on our flight, or down from one, only if its range covers the straight
+  `HeightReachRule`): with Combat Extended, a weapon reaches an aircraft in the air over a map, or down from one, only if its range covers the straight
   line, at 1.5 m to the cell. At 60 m (40 cells) a 55-cell rifle keeps 37.7 cells along the ground, 62 keeps 47.4 and 75 keeps 63.4. One
   postfix on `Verb.OutOfRange` holds every hand weapon and building's gun to it, one on `VehicleTurret.InRange` every vehicle's. A shot meant
   for something else, from a weapon that cannot reach her, passes beneath. Nobody goes after an aircraft their weapon could never reach.
-  Aircraft on another author's flight are shot at as before: their height is not known in metres. Bursts on the ground reach her as before.
+  **Aircraft on another author's flight count as 60 m up at full climb** (0.1006.0, `OthersAloft`: looked over once a second while something asks).
+  **A burst on the ground does not reach her** (0.1006.0, `HeightBursts`, on `DamageWorker.ExplosionDamageThing`), nor do its fragments, nor a lobbed
+  shell meant for something else. A burst that went off at her does, and so does one whose radius covers the line.
 - **The salvo** ("Chaff and flares"): 2 cartridges for +0.25 for 600 ticks, in the air, with dispensers working.
 - **Lopsided thrust** ("Lopsided thrust unsettles twin jets", on): asymmetry from each engine's output and arm; dodge × (1 − yaw ×
   asymmetry) and fuel × (1 + yaw × 0.5 × asymmetry), authored. On the C-17 and the thrust pods it moves fuel only.

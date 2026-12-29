@@ -710,7 +710,7 @@
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_HeightIsArmour</defName>
     <label>Does height protect an aircraft from guns?</label>
-    <description>A weapon reaches an aircraft over a map only if its range covers the straight line up to it. An aircraft circling wide is then beyond rifles, while machine guns and sniper rifles still reach it. Its own guns lose the same reach downwards, and a raider's aircraft is as hard for you to reach. Without it, an aircraft in the air is shot at as if it stood on the ground.</description>
+    <description>A weapon reaches an aircraft over a map only if its range covers the straight line up to it. An aircraft circling wide is then beyond rifles, while machine guns and sniper rifles still reach it. Its own guns lose the same reach downwards, and a raider's aircraft is as hard for you to reach. What bursts on the ground does not reach it either. It holds for aircraft from other mods too, and the short guns of helicopters can then no longer hit the ground. Without it, an aircraft in the air is shot at as if it stood on the ground.</description>
     <topic>PhobosSetupTopic_Vehicles</topic>
     <order>32.5</order>
     <risk>low</risk>

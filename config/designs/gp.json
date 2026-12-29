@@ -196,6 +196,18 @@
           "waits": [
             "the owner's running game: a recording attaches to it, so they are asked first"
           ]
+        },
+        {
+          "id": "gp-s5.3",
+          "name": "Every author's aircraft counts as 60 metres up, both ways, and a burst on the ground reaches none of them",
+          "rows": ["GP3"],
+          "tests": ["3761", "3762", "3763"],
+          "built": [
+            {
+              "mod": "PhobosFramework",
+              "version": "0.1006.0"
+            }
+          ]
         }
       ]
     },

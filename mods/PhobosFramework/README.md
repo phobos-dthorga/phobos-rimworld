@@ -10,7 +10,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.1005.0, built 30 December 2026 for House D'thorga.
+Version 0.1006.0, built 30 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -263,7 +263,7 @@ losing the way and flights over the world map need **Vehicle Framework, D'thorga
 | Aircraft and sling loads | Aircraft may drop very large bombs | A bomb of several tonnes over a cargo aircraft's ramp fells a wide circle of trees and kills or badly hurts anyone in the open there, yours too. The preview counts your people in it before you order it. Off: none leaves an aircraft. No aircraft carries one yet | On |
 | Aircraft and sling loads | Some cluster bomblets fail to go off | About one bomblet in twenty does not go off and lies on the ground. It goes off under anyone who steps on it, yours too, days later. A builder with Construction 5 can make it safe. No aircraft carries cluster bombs yet | Off |
 | Aircraft and sling loads | Aircraft can be shot down over a map | Hits wear an aircraft's flight controls, engines and airframe, and one that can no longer stay up comes down. With somebody at the controls you choose the ground it slides to a stop on; everyone aboard is hurt, and its fuel may burn. It holds for everyone's aircraft. Off: only lost engines, fuel or crew bring one down | On |
-| Aircraft and sling loads | Height protects aircraft from guns (Combat Extended) | With Combat Extended, a weapon reaches an aircraft over a map only if its range covers the straight line up to it, so one circling wide is beyond rifles. Its own guns lose the same reach down. It holds for everyone's aircraft. Off, or without Combat Extended: an aircraft is shot at as if it stood on the ground | On |
+| Aircraft and sling loads | Height protects aircraft from guns (Combat Extended) | With Combat Extended, a weapon reaches an aircraft over a map only if its range covers the straight line up to it, so one circling wide is beyond rifles. Its own guns lose the same reach down, and a burst on the ground does not touch it. It holds for everyone's aircraft, from any mod: another mod's counts as 60 metres up, and a helicopter's short guns can no longer hit the ground. Off, or without Combat Extended: an aircraft is shot at as if it stood on the ground | On |
 | Steam and electric | Realistic feed water | Off: a water stop draws a tenth of the real tender | Off |
 | Steam and electric | Boiler explosions | A boiler without a fusible plug explodes when run dry | Off |
 | Steam and electric | Battery fires | An overheated traction battery catches fire | Off |

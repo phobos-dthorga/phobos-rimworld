@@ -33,52 +33,28 @@
    "asked": "2026-12-30"
   },
   {
-   "id": "gp-height-others",
-   "question": "Should height also protect aircraft that fly by another author's mod?",
-   "context": "With Combat Extended, a gun must now reach the straight line up to an aircraft of ours in the air, 60 metres up. Aircraft that fly by their own mod, such as the Hind, the Mongoose, the Harrier and the A-10, do not say how high they are. They are shot at as before, and they fire as before.",
+   "id": "gp-others-short-guns",
+   "question": "Should the guns of helicopters from other mods reach further, so that they can hit the ground from the air again?",
+   "context": "Every aircraft in the air now counts as 60 metres up with Combat Extended, as you chose. A gun must reach more than 40 cells to touch the ground from there. The Hind's machine guns and grenade launcher (32 to 40 cells) and the Mongoose's gun pods (36) no longer do. The chin guns of the Mongoose, the Apache and the SuperCobra reach only 9 to 13 cells along the ground. Rockets, guided missiles and bombs still work, and so do the strafing runs of the A-10, the Su-25 and the Harrier. Our Osprey's and Spartan's own guns reach the ground.",
    "options": [
     {
-     "id": "ours-only",
-     "label": "Only ours",
-     "detail": "Built so. The others keep the reach their authors gave them, both ways."
+     "id": "raise",
+     "label": "Yes, as real ones reach",
+     "detail": "D'thorga Patches gives each of those guns the range Combat Extended gives the same gun on the ground, or on our own aircraft, with Combat Extended only. Raiders' helicopters get it too, so a Hind overhead is dangerous again."
     },
     {
-     "id": "all-both",
-     "label": "All, both ways",
-     "detail": "Each counts as 60 metres up. Rifles lose them, and their own guns lose the same reach. Many of those guns reach less than 40 cells, so they could no longer hit the ground at all."
+     "id": "lower",
+     "label": "Count them lower instead",
+     "detail": "Their aircraft count as 30 metres up. A 40-cell gun then reaches about 35 cells along the ground, and more of your own guns reach them."
     },
     {
-     "id": "all-up",
-     "label": "All, but only for shots at them",
-     "detail": "Rifles lose them, and their own guns keep their reach. It is not even: they could hit from where nobody can answer."
+     "id": "leave",
+     "label": "Leave them",
+     "detail": "Those helicopters fight from the air with rockets and missiles alone, and their guns are for use on the ground."
     }
    ],
-   "lean": "ours-only",
-   "why": "Their height would be a guess of mine, and with it many of their guns could not reach the ground. Their authors balanced them without it.",
-   "from": "docs/development/aircraft-protection.md",
-   "asked": "2026-12-30",
-   "slices": [
-    "gp-s5"
-   ]
-  },
-  {
-   "id": "gp-height-bursts",
-   "question": "A shell or a rocket bursts on the ground beneath an aircraft that is 60 metres up. Should it hurt the aircraft?",
-   "context": "Today it does, as if the aircraft stood on the ground. The new rule counts height for what a gun can reach, not for a burst. The very large bombs already count real height.",
-   "options": [
-    {
-     "id": "harm",
-     "label": "Yes, as now",
-     "detail": "Mortars, rockets and grenades that land beneath it still damage it, fragments too."
-    },
-    {
-     "id": "no-harm",
-     "label": "No, with Combat Extended",
-     "detail": "Nothing that bursts on the ground reaches it, except the very large bombs, which count their real height. It goes by the same setting as the guns."
-    }
-   ],
-   "lean": "no-harm",
-   "why": "A mortar shell's burst reaches a few metres, not 60. With guns now counting height, a mortar would be a strange way to bring an aircraft down.",
+   "lean": "raise",
+   "why": "A Hind whose guns cannot reach the ground is not a Hind. Real ones fire from a kilometre away and more, so the short range is the game's, not the gun's.",
    "from": "docs/development/aircraft-protection.md",
    "asked": "2026-12-30",
    "slices": [
