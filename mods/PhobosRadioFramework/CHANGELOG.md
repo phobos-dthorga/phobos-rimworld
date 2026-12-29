@@ -5,6 +5,25 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.594.1] - 2026-12-29 - Draft
+
+A fix for playing beside Hard Burn (docs/development/hard-burn-review-2026-12-29.md, HB1), found by reading both mods' code in the review the owner asked for on 29 Dec 2026; Hard Burn was not run for it.
+Fixing it at once, and by ordering the two patches rather than by standing our warnings down on a ship in space, is the agent's choice, for the owner to revise. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **A raid on a gravship in space can become a Hard Burn ship fight even when a radio or radar aboard would have warned of it.** Both mods act at the moment the storyteller sends a raid. Ours could hold the raid for
+  its warning first; it then landed later as an ordinary raid, which Hard Burn never saw. Now Hard Burn chooses first, and a raid it leaves alone is warned of as before.
+
+### For modders
+
+- The raid warning's prefix on Storyteller.TryFire carries HarmonyAfter for Hard Burn's Harmony id, cjessop.hardburn. A mod that turns a fresh raid into something else has to see it before a mod that holds raids back:
+  tell us your Harmony id and ours is ordered after yours too.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved. Without Hard Burn nothing changes.
+
 ## [0.594.0] - 2026-12-29 - Draft
 
 An aircraft with no engines calls Mayday (docs/development/airmanship.md, AM3 and AM4): slice am-s2, on the owner's go of 29 Dec 2026, in one commit with D'thorga Framework 0.982.0. The owner chose on 14 Dec 2026 that

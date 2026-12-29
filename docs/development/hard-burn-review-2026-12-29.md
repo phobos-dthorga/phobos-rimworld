@@ -1,0 +1,184 @@
+# Hard Burn: what it means for our mods and designs (29 Dec 2026)
+
+**Status (29 Dec 2026):** HB1, the one clash found, is fixed (D'thorga Signals and Society 0.594.1; test row 3459). HB2, HB3 and HB10 to
+HB12 wait for the owner's answers: five cards (`hb-vehicles-thrown`, `hb-orbit-circling`, `hb-ship-systems`, `hb-orbit-targets`,
+`hb-station-goods`). Nothing else is built.
+
+The owner asked (29 Dec 2026): "I really want to make use of the new mod, "Hard Burn", so for that one as well, see if there is
+anything of our current mods and for our future designs that we are even working through right now need to be done differently or
+even, if there is anything we can take advantageous of". The same request asked about potemkinvillager's updates, which have
+[a record of their own](potemkinvillager-updates-2026-12-29.md).
+
+[Hard Burn](https://steamcommunity.com/sharedfiles/filedetails/?id=3863877045) (`cjessop.hardburnoverhaul`, by ctdj, version 1.0.2 of
+27 Dec 2026) gives Odyssey's gravships fights worked out by real mechanics on a tactical plot, stations, trade, contracts and named
+ships in orbit. It was first out on 26 Dec 2026. **The owner is subscribed and has it switched off.**
+
+## Read this first
+
+- **Audeamus keeps her fuel.** The page's warning ("your ship loses its fuel and can't launch") is about adding *Vanilla Gravship
+  Expanded* to a game that never had it. Its code warns only when that mod is new to the save and a grav engine stands on a home [C:
+  `GameComponent_HBAddedMods`]; its changelog says "If you add their mod to a game you've already started". The owner's save had
+  Vanilla Gravship Expanded before Audeamus first flew.
+- **Try it on a copy of the save first.** Nothing here was seen in a game. And **its page says nothing about taking it out again**:
+  its changelog says removal "leaves orphaned bulkheads and tanks", and it saves 62 game components, 48 map components and comps on the
+  pilot console and the grav engine [C]. Treat a save that has had it as needing it from then on.
+- **It has no master switch.** About 60 settings turn features off one by one. The author: "I designed each of the parts to work with
+  each other."
+- **It changes every gravship, with no setting for it** [C]: no engine cooldown after a jump; launch range by fuel, not by the
+  thrusters' limit; fuel use grows with cargo mass; no launching in a fight; the "overheated grav engine" landing outcome never happens.
+  The owner also runs Bigger Gravships, which changes some of the same figures: which of the two wins was not looked into.
+- **A raid aimed at the ship in space becomes a ship contact or a fight** [C]. Raids on a ground colony are left alone. Our raid
+  warnings could keep such a raid from ever reaching Hard Burn: fixed (HB1).
+- **Vehicles parked aboard are thrown about in a fight like crew who are not strapped in** (HB2) [C for the code, I for what follows].
+- **Our "Homes in orbit circle the planet" setting disagrees with its fixed places in orbit** (HB3).
+- **Cost was not measured.** Some of its work runs every tick on every map, a ground colony's too (below). Once it is on, a recording
+  with `python scripts/perf.py` says what it costs in the owner's colony; that attaches to the game, so it waits for the owner's word.
+
+## How it was checked
+
+- [tool] `python scripts/mod-review.py review`: 246 Harmony patches, 37 of them on methods ours patch; 1,199 Defs; 38 XML patch
+  operations.
+- [tool] `python scripts/workshop-research.py report` and `comments`: 50 of its 61 comments, all from 26 to 29 Dec 2026.
+- **It has no public source.** Its author publishes a modding guide with two example mods
+  ([cjessop/hardburn-modding](https://github.com/cjessop/hardburn-modding), no licence named). So both assemblies of version 1.0.2 were
+  decompiled into the ignored `.local/decompiled/` and read there, with its shipped XML, README and changelog. Nothing of it is copied
+  here; what follows is in our own words. **With no licence named, nothing of its code, art or XML may be taken or adapted**; adding to
+  it through the XML its guide describes is what the guide is for.
+- Each of the 37 shared methods was then read on our side too, patch by patch (the table under "Checked and found fine").
+- **The mod was never run.** Every line below is from reading code [C], its page or its author's replies [P], or is our inference [I].
+  Its line numbers move with every update: names are given, not lines.
+
+## What it is, in short
+
+| Part | What it does | Where it acts |
+| --- | --- | --- |
+| A ship | The connected substructure of a map; its mass, thrust and fuel are measured from what stands on it [C] | A map whose biome is vacuum, with a colonist and a colonist's building on substructure |
+| A fight | Ships as point masses in kilometres and seconds, up to 50 steps a tick; **the enemy is a real second map**, on an orbit tile within 6 tiles or a pocket map; hits are worked out cell by cell, with armour, ricochet and spall [C] | Only from a map in vacuum |
+| Finding things | A ship's signature (hull, drive plume, active sensors, hot radiators) against the other's sensor strength; silent running, a cloak, jamming, decoys; a contact has a position error that shrinks [C] | Inside a fight, and for places within 1 or 2 orbit tiles |
+| Air | Pressure by room, in kilopascals; **Odyssey's own vacuum is switched off on maps in vacuum** while its air model is on [C] | Maps in vacuum |
+| The world | 23 kinds of world object on the orbit layer: 13 station kinds, derelicts, outposts, trading posts, about 20 named ships that move each hour, an arriving starship [C] | The orbit layer |
+| Trade and work | Stations with docking fees, repair, refuelling, refits, lodging, hiring; a contract board with freight; one standing score; pirate captains who come back [C] | Stations, and ground homes for its traders |
+| Radio | Flavour only: how loud a voice line plays, by distance. Its one signal delay is the arriving starship's answers, by light time [C] | - |
+
+Its tie-ins [C]: Vanilla Gravship Expanded 1 and 2 (fuel, jump heat, thrusters, oxygen, threats), Vanilla Expanded Framework's pipes,
+Interstellar Framework (other planets), Combat Extended (its guns come loaded; ammunition at four of its traders). **Vehicle Framework
+is named nowhere in it.** Save Our Ship 2 is marked incompatible.
+
+## What needed doing differently in our mods
+
+| ID | What | What was found | What was done |
+| --- | --- | --- | --- |
+| HB1 | **Our raid warnings and its ship fights** | Both patch `Storyteller.TryFire` with a prefix that may skip it. Ours holds a raid for its warning and has the game fire it again later from its queue. Hard Burn turns a raid into a ship contact only while the raid is fresh and nobody has skipped it yet, never when it comes from the queue [C, both sides]. With no order between the two, load order decided: where ours came first, a raid that a radio or radar aboard warned of **landed on the ship as an ordinary raid, and never became a ship fight** [I: read, not seen] | **Fixed, Signals and Society 0.594.1**: our prefix is ordered after Hard Burn's (`[HarmonyAfter("cjessop.hardburn")]`). Hard Burn takes its raid first; a raid it leaves is warned of as before. It does nothing while Hard Burn is absent. Test row 3459 |
+| HB2 | **Vehicles aboard in a fight** | When the ship jerks or is struck, Hard Burn moves every spawned pawn that is not strapped in, cell by cell, until a cell that is not walkable stops it, then stuns and bruises it [C: `GForceEffects.Throw`, `Impact`, `Move`]. A vehicle is a pawn, cannot strap in, and covers many cells; only the cell under its centre is asked about. So a parked truck would be slid across the deck, perhaps into a wall or over other things [I]. Its shots meet a vehicle only at its centre cell [I] | **Card `hb-vehicles-thrown`.** The agent's lean: see it on a copy of the save first (its dev action "Engagement: fight ship class..." starts a fight), then tell its author, who answers within hours; a guard of ours only if that fails |
+| HB3 | **Where a home in orbit is** | Our setting "Homes in orbit circle the planet" (on by default, [OH6](radio-from-orbit.md)) gives a home in orbit a path round the planet for every radio rule, and a new path each time the ship moves. Hard Burn plays the orbit layer as fixed places: stations a hop away, fights within 6 tiles, short hops paid for in fuel [C]. With both on, the radio says the ship is over the far side while she lies docked above the colony, and every short hop reshuffles the passes [I] | **Card `hb-orbit-circling`.** Until it is answered: **switch that setting off while playing with Hard Burn** (Mod options, D'thorga Signals and Society: "Homes in orbit circle the planet"). The agent's lean: with Hard Burn active a home in orbit stays over its tile whatever the setting says, and the setting's line says why |
+
+### Checked and found fine
+
+Our patches on the methods both mods patch, read against Hard Burn's [C]:
+
+| Method | Ours | Hard Burn's | Why it is fine |
+| --- | --- | --- | --- |
+| `Storyteller.TryFire` | The raid holds' look (a prefix and finalizer that never skip) | Two prefixes that may skip, one postfix | Its first prefix only ever skips Hard Burn's own incidents aimed at a ship in space. Ours acts only on a raid our mods held. HB1 is the other patch |
+| `IncidentWorker_OrbitalTraderArrival.TryExecuteWorker` | Our merchant's first ship: sets the trader kind when none is given | At a ground home it may choose the kind itself, and supply the ship in the name of one of its named ships | Whichever comes first chooses; the other then sees a kind already set. At worst our merchant's first visit comes one ship later. Its ship is an ordinary trade ship, so our count of visits still sees it |
+| `Building_CommsConsole.GetCommTargets` | Leaves out factions the radio can't reach | Adds its starship's line and its pirate captains | Ours removes factions only; its entries are not factions, so they stay listed whatever the radio reaches (an idea, HB13) |
+| `TradeDeal.TryExecute`, `Tradeable.ResolveTrade`, `Tradeable.TraderWillTrade` | Town trade and orders | Bookkeeping after a deal; a station short of a good will take it | Neither skips; each acts only on its own traders |
+| `FireUtility.TryAttachFire` | Fire-fighting's look; no fire on an aircraft in flight | No fire where oxygen is under 13 kPa, on a map in vacuum | Each refuses only its own case. **A consequence, not a fault:** a fire of ours (a leaking tank, a burning machine) does not start in thin air aboard a ship. That is how fire behaves |
+| `GameEnder.CheckOrUpdateGameOver` | Colonists held in a closed room of ours are counted | No game over while colonists drift in lifeboats | Both only hold the game over back |
+| `RefuelWorkGiverUtility.FindBestFuel`, `CompRefuelable.Refuel` | Launchers' chosen payloads, silo fuel, goods worth several units of fuel | Its own weapons with more than one kind of load | Each asks first whether the thing is its own |
+| `Pawn_Ownership.ClaimBedIfNonMedical` | A vehicle's cabin beds | Beds let for a fee on a station | Each acts on its own beds |
+| `GravshipPlacementUtility.PlaceGravshipInMap` | Turns vehicles aboard with the ship as she lands | A sound | No clash |
+| `GenSpawn.SpawningWipes`, `Game.DeinitAndRemoveMap`, `Pawn.Kill`, `Need_Outdoors.NeedInterval`, `JobGiver_GetRest.GetPriority`, `Toils_LayDown.ApplyBedThoughts`, `Building_Door.GetInspectString` | Pipes under buildings, flights, records | Its swap frames, standing, veterans, watch rota, lodging | Bookkeeping on both sides, each for its own things |
+
+Also looked at:
+
+- **Homes.** It makes a map in vacuum that holds a grav engine count as a player home, and an enemy ship's map only while a grav
+  engine of the player's is aboard [C: its prefix on `Map.IsPlayerHome`]. Its enemy ships are built without one. So a prize ship
+  becomes a home, and everything of ours that asks "is this a home?" (raid warnings, mail, noise, factions' plans of attack) will
+  count her [I]. That reads as right for a ship the colony now holds.
+- **Extra maps.** Each fight or docking makes a second whole map, and every map gets all of our map components as well as its 48.
+  Ours are built to cost nothing on a map with none of our things; that was not measured on such a map.
+- **A name alike.** The review tool flagged its types `ContractBoard.Trip` and `Stranded.Trip` beside the `WOR.Trip` we read from
+  Vehicles at Work. Ours is asked for by its full name, so neither can be taken for it [C].
+- **Traders at a ground home.** One of its named ships calling at a ground home is an ordinary trade ship in the map's own list
+  [C]. So a home's station hears her coming, hails her, and children can talk to her crew, as with any trade ship (SG14, SG15 of
+  the radio's orbit gear) [I: follows from both sides' code].
+
+### What runs on a ground colony, whether or not a ship ever flies
+
+Read in its code, never timed [C]:
+
+- All 48 of its map components are made for every map. One, the lights-out watch, walks the map's power nets **every tick** with no
+  test for vacuum first; each net stops at its first charged battery or working generator.
+- A postfix on every power plant's output, every tick, with two comp lookups.
+- A room rebuild asked for every 120 ticks on every map (cheap when nothing changed).
+- Stat parts on market value, move speed and trade price, each with a lookup per reading.
+- A new work type, damage control, in every colonist's work tab; the pirate captains on the comms console once they exist.
+
+The owner's colony has a great many power nets and machines. **Measure before judging**: the author's own timing switch
+(`perfInstrumentation`) and our recording both say more than reading does.
+
+## What we could take advantage of
+
+Its guide promises these to stay the same between versions [P]: its Def types (`HB_ShipClassDef`, `HB_StationDef`, `HB_RefitDef`,
+`HB_ProjectileDef`, `HB_DoctrineDef`), three comps and two extensions that make any building a ship weapon, a ship system, a drive or
+armour, an XML patch operation that applies only when one of its settings is on, and a handful of C# calls. **Nothing lets another
+mod feed a live reading into a fight**: a sensor's reach or a jammer's strength is a fixed figure on a comp [C].
+
+| ID | Idea | How | What it gives | State |
+| --- | --- | --- | --- | --- |
+| HB10 | **Our radars and jammers count aboard a ship** | By XML alone, only with Hard Burn active: a surveillance radar of ours gains its ship-system comp as a sensor (`sensorKm`), a jammer of ours as electronic countermeasures (`ecmStrength`, which it caps at 1.5 for a whole ship). The figures are ours to author, from each machine's own reach | A radar built for the colony earns its place on Audeamus: she finds contacts further off, and a jammer spoils their aim. It uses only what his guide promises | **Card `hb-ship-systems`** |
+| HB11 | **Space surveillance and the strike to orbit meet its world** | RD33 and RD34 of [radar and air defence](radar-and-air-defence.md) are designed, not built. Designed for Vanilla Gravship Expanded's threats, they would pass Hard Burn's 23 kinds of place and ship by. Its hostile named ships and pirate outposts are world objects on the orbit layer, which any mod may read | The long-range radar finds its derelicts, outposts and ships; a missile from the ground can reach a pirate outpost. Its own rule for finding places (1 or 2 orbit tiles) must not fight ours | **Card `hb-orbit-targets`** |
+| HB12 | **Our goods at its stations** | Its 18 trader kinds are ordinary ones. Rows in `config/trade-stock.json` and an XML patch behind its package ID put suitable goods of ours in a station's stock: vehicle and machine parts at a shipyard, chemicals at a trading post | The colony's own industry has buyers and sellers in orbit | **Card `hb-station-goods`** |
+| HB13 | **Its captains and its starship by our radio** | Its pirate captains and the arriving starship are lines on the comms console that answer whatever our radio reaches. Our reach rule could ask for a station that reaches orbit. Its starship already answers after light's own delay, as [signal delay](signal-delay.md) does for ours | One rule for who can be raised | Later: it needs his comms entries read by name, which he does not promise to keep. No card |
+| HB14 | **Its air and our gases** | Its rooms have pressure; our gases are per room too. A room that loses its air could lose our gases with it, and a machine of ours that burns fuel could want air | A leak aboard behaves as one | Later: nothing in its air model is promised to other mods. Worth asking its author for a seam before patching into it. No card |
+| HB15 | **Lessons for the strategic submarine** | Damage control as a work type of its own, a watch rota, crew posts that make veterans, air by room, hits traced through the hull cell by cell | She is a closed hull under attack too | Ideas only, in our own design and code: nothing of his may be copied. Noted in this record alone |
+
+Not worth doing, and why:
+
+- **A live feed from our radio physics into its fights** (a radar's reach by our link budget, noise from our machines as its
+  signature). It would mean patching the middle of its simulation, which changes with any update. HB10's fixed figures give most of it.
+- **Our missiles as its torpedoes.** Its weapons fire inside its own plot; ours fly over the world map. Two launch systems on one
+  ship would need a design of their own.
+
+## What it changes for designs not yet built
+
+| Design | What to do differently | The edit made now |
+| --- | --- | --- |
+| [Radar and air defence](radar-and-air-defence.md), RD33 (orbital surveillance) and RD34 (enemy gravships) | Design both round "things in orbit", whoever makes them, with Vanilla Gravship Expanded and Hard Burn as two sources. **Hard Burn's enemies never come over a ground colony**: its incidents refuse any map that is not a ship in space [C]. So RD34's warning and strike, over a ground home, still meet only Vanilla Gravship Expanded's threats; of Hard Burn's, only what lies on the orbit layer can be struck. The owner finds chapter 2's fights "boring and flaccid" (29 Dec 2026), which the card says | A "read before building" paragraph there |
+| [Radio from a home in orbit](radio-from-orbit.md), OH6 to OH8 | HB3. OH7 and OH8, not built, should be planned once the card is answered | A line under its status |
+| [Signal delay](signal-delay.md), LT8 (towns on other planets) | LT8's facts are from Universe: Interplanetary Exploration. Hard Burn's own partner for other planets is Interstellar Framework; whether Universe and Hard Burn run together is open (its author was "checking that mod now" on 28 Dec) [P]. The session that designs LT8 reads both | A paragraph in LT8 |
+| [Faction attacks](faction-attacks.md), FA72 (from orbit, and by gravship) | Its named ships and pirate boss are a second kind of sender in orbit beside RD34's. Generation 5, nothing planned yet | None: this record is linked from RD34, which FA72 points to |
+| [Places that sleep](places-that-sleep.md), PS4 and PS10 | Its enemy-ship and station maps are places another mod keeps: never put to rest by us. Its fights are saved whole by Hard Burn itself | None yet: the record is design only |
+| [Launch control](launch-control.md), [the satellite kit](satellite-kit.md), [electronic warfare](electronic-warfare.md) | Nothing. A launcher aboard a ship in space, a satellite and our fields work as before; EW21 (other mods' jammers feed our fields) could take its countermeasure comps too, which HB10's card covers from the other side | None |
+| [The strategic submarine](strategic-submarine.md) | Nothing: she is at sea, and Hard Burn acts in vacuum. HB15's lessons | None |
+| The aircraft (lists `pf`, `gs`, `f35`, `am`, `ar`) | Nothing: Hard Burn has no aircraft and names no vehicle. Our aircraft already refuse a launch from a map in space unless built for it | None |
+
+## Thought through ahead
+
+- **Generation 1 (now):** the two mods run side by side without one hiding the other's work (HB1), and the owner knows what to
+  expect on the first try (the list at the top).
+- **Generation 2:** our machines count aboard (HB10), and our goods are sold in orbit (HB12): both by XML, both through what he
+  promises to keep.
+- **Generation 3:** the orbit as one place for every mod's ships (HB11): a small seam of ours, "things in orbit", that RD33, RD34
+  and FA72 all read, so a third mod's ships later cost a row, not a redesign.
+- **What would undo this:** Hard Burn is three days old, changes fast and has no master switch. **Everything here that reads its
+  insides by name (HB1's Harmony id, HB13) is checked again by `python scripts/update-check.py` after each of its updates.** HB1
+  costs nothing if the id changes: it simply stops ordering, and the raid warning is as it was.
+- **For another game:** nothing here is generic; it is one RimWorld mod's seams.
+
+## Who chose what
+
+- **The owner:** to use Hard Burn, and to have our mods and designs looked over for it (29 Dec 2026).
+- **The agent, for the owner to revise:** fixing HB1 at once, by ordering and not by standing our warnings down on ships in space;
+  leaving HB2 and HB3 to cards; the three ideas put as cards and the three left as notes; the figures in HB10, which are not yet
+  authored.
+
+## Sources
+
+- Hard Burn 1.0.2 by ctdj (About.xml: cjessop), its Workshop page, comments and shipped changelog, read 29 Dec 2026; its two
+  assemblies read by decompiling them [C]. No licence is named for the mod or for its guide.
+- Its modding guide: [cjessop/hardburn-modding](https://github.com/cjessop/hardburn-modding), read at its state of 27 Dec 2026 [P].
+- Harmony's ordering of patches (`HarmonyAfter`, `HarmonyPriority`): Andreas Pardeike's
+  [Harmony documentation](https://harmony.pardeike.net/articles/priorities.html).
+- Ours: `src/PhobosRadio/Services/RadioNews.cs` (the raid warning's hook), `src/PhobosRadio/Space/OrbitalHomes.cs`,
+  `src/PhobosFramework/Trade/Merchants.cs`, `src/PhobosRadio/Services/ConsoleReach.cs`.

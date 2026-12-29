@@ -76,13 +76,30 @@ public static class RadioNews
 /// the game has no other point at which a raid can be held without firing it. Only Vanilla Expanded Framework also patches this method (a
 /// prefix that may skip it); when it has skipped it, this does nothing. A queued firing, and every incident that is not a fresh
 /// storyteller raid on a colony, pass straight through.
+/// <para>Radio 0.594.1 (docs/development/hard-burn-review-2026-12-29.md, HB1): Hard Burn patches this method too. It turns a fresh raid aimed at a
+/// ship in space into a ship contact, but only while nobody has skipped the raid, and never when the raid comes from the queue. Had this prefix
+/// held such a raid first, it would have landed later as an ordinary raid. So this prefix is ordered after Hard Burn's: Hard Burn takes its raid
+/// first, and a raid it leaves is held as before. The order does nothing while Hard Burn is absent.</para>
 /// </summary>
 [HarmonyPatch(typeof(Storyteller), nameof(Storyteller.TryFire))]
 internal static class Patch_Storyteller_TryFire_RaidWarning
 {
+    /// <summary>The Harmony id Hard Burn applies its patches under (read in its version 1.0.2, 29 Dec 2026).</summary>
+    const string HardBurnHarmonyId = "cjessop.hardburn";
+
+    [HarmonyAfter(HardBurnHarmonyId)]
     static bool Prefix(FiringIncident fi, bool queued, ref bool __result, bool __runOriginal)
     {
-        if (!__runOriginal) return true;
+        if (!__runOriginal)
+        {
+            // Another mod took the incident first. A fresh raid on a home is worth a note: with Hard Burn it is the raid become a ship contact (HB1).
+            if (!queued && fi?.def == IncidentDefOf.RaidEnemy && fi.parms?.target is Map home && home.IsPlayerHome)
+            {
+                string where = home.Biome is { inVacuum: true } ? "in space" : "on the ground";
+                if (Seen.Wants("radio.raid-taken-first", null, where)) Seen.Note("radio.raid-taken-first", null, fi.parms.faction?.Name ?? "no faction chosen", where);
+            }
+            return true;
+        }
         if (queued)
         {
             // Radio 0.339.0 (NR9, slice 1a): a trader caravan held for its call comes in where the colony's answer asked.

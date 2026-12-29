@@ -949,6 +949,8 @@ common: patches applied from a class marked `[StaticConstructorOnStartup]` go on
 - A postfix that adjusts another patch's answer: `[HarmonyPriority(Priority.Last)]`, so it runs after every postfix of ordinary priority.
 - A patch that must come after one known mod's: `[HarmonyAfter("their.harmony.id")]`. It does nothing when that mod is absent.
 - **Adjust, never replace**, where you can: multiply or add to `__result`, so that the order matters less to the next mod along.
+- **A prefix that skips the original hides the call from every prefix after it.** Where another mod must see the thing fresh, as one that
+  turns a raid into something else must, order yours after theirs.
 - After another mod updates, list every patch on the methods you patch (`Harmony.GetPatchInfo(method)` gives them; we use
   `python scripts/query-patches.py who METHOD`) and look for a new neighbour.
 
@@ -956,6 +958,12 @@ common: patches applied from a class marked `[StaticConstructorOnStartup]` go on
 for VTOL Vehicle gained a postfix on the same methods that sets the dodge from its new sliders, applied at start-up after ours, so a
 damaged aircraft dodged as well as a sound one. Found by comparing the two builds' code; fixed in Patches 0.67.3 with
 `Priority.Last` ([the record](../development/potemkinvillager-updates-2026-12-29.md), PV2).
+
+The other way round, the same day: D'thorga Signals and Society holds a raid back for its warning by skipping `Storyteller.TryFire`, and the
+game fires it again later from its queue. Hard Burn turns a fresh raid on a ship in space into a ship fight from a prefix on the same method,
+and passes over a raid that somebody has already skipped or that comes from the queue. Whichever loaded first decided. Found by reading both
+mods' code before the two were ever run together; ordered with `HarmonyAfter` in 0.594.1
+([the record](../development/hard-burn-review-2026-12-29.md), HB1).
 
 ## A copied job that never gives work
 

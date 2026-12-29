@@ -58,6 +58,245 @@
    "slices": [
     "am-s2"
    ]
+  },
+  {
+   "id": "pv-supercobra",
+   "question": "potemkinvillager added the AH-1W SuperCobra to his Attack Helicopters. Should it get our parts, costs and loadout, as the Apache and Alligator have?",
+   "context": "His Attack Helicopters mod now holds a third aircraft. Ours gives the Apache and the Alligator a parts bill, a build cost by role, a loadout with real engines, cruise figures and a place in raids and sky traffic. The SuperCobra has none of that yet, so with the mod on it would fall below our vehicle standard. The mod is switched off in your list today.",
+   "options": [
+    {
+     "id": "now",
+     "label": "Yes, as its own slice now",
+     "detail": "A session builds it the same way as her two sisters, with her rockets and missiles checked against our fabricator bills. It loads only while his mod is on."
+    },
+    {
+     "id": "when-on",
+     "label": "Only when I switch his mod on again",
+     "detail": "Nothing is built until you say the mod is back in your list."
+    },
+    {
+     "id": "leave",
+     "label": "Leave her as he made her",
+     "detail": "She flies by his figures alone, with no parts list of ours."
+    }
+   ],
+   "lean": "now",
+   "why": "It is small and follows a pattern we already have twice, and it only loads beside his mod. Done now, she is ready whenever you switch the mod on.",
+   "from": "docs/development/potemkinvillager-updates-2026-12-29.md",
+   "asked": "2026-12-29"
+  },
+  {
+   "id": "pv-strip-queue",
+   "question": "Should our aeroplanes wait their turn for a busy strip, as potemkinvillager's now do?",
+   "context": "Today one of our aeroplanes that finds its strip blocked goes round, and three go-rounds end the landing. That is right for a strip blocked by a crate or a truck. It is wrong when the strip is only busy with another aircraft landing: the second one can give up for no good reason. His aircraft now queue, and let one that is low on fuel go first.",
+   "options": [
+    {
+     "id": "queue",
+     "label": "Yes, a queue of our own",
+     "detail": "An aircraft whose strip another is landing on circles without spending a go-round. One that has called Mayday or is low on fuel goes first. Our own code, added to the aeroplane flight rules."
+    },
+    {
+     "id": "no-count",
+     "label": "Only stop counting it",
+     "detail": "No order of turns. A strip busy with a landing aircraft just does not count toward the three go-rounds."
+    },
+    {
+     "id": "leave",
+     "label": "Leave it as it is",
+     "detail": "Three go-rounds end a landing, whatever blocks the strip."
+    }
+   ],
+   "lean": "queue",
+   "why": "With the Spartan, the Spooky II and the F-35B you will soon bring several aircraft home at once, and the Mayday already gives us a real reason for one to go first.",
+   "from": "docs/development/potemkinvillager-updates-2026-12-29.md",
+   "asked": "2026-12-29"
+  },
+  {
+   "id": "pv-air-spotter",
+   "question": "Should our aircraft be able to mark a target for artillery from the air, as potemkinvillager's transport helicopters now can?",
+   "context": "With Combat Extended, a person with binoculars and a radio can mark a target so that mortars and guns aim better. His helicopters' co-pilot can now do it from the air. Ours cannot. Our radio design already says that marking should ask the radio link, so an aircraft out of contact could not mark.",
+   "options": [
+    {
+     "id": "with-sight",
+     "label": "Yes, with a sight fitted",
+     "detail": "Any aircraft of ours with a night sight or targeting fit, a free crew member and a radio link to the guns can mark. Our own code; needs Combat Extended."
+    },
+    {
+     "id": "any",
+     "label": "Yes, any aircraft with a spare crew member",
+     "detail": "No fitting needed, only the crew member and the link."
+    },
+    {
+     "id": "no",
+     "label": "No",
+     "detail": "Marking stays with people on the ground, and with his helicopters."
+    }
+   ],
+   "lean": "with-sight",
+   "why": "It gives the sights something to do beyond their own aircraft, and it makes the radio link matter in a fight. A fitting keeps it earned.",
+   "from": "docs/development/potemkinvillager-updates-2026-12-29.md",
+   "asked": "2026-12-29"
+  },
+  {
+   "id": "pv-air-targets",
+   "question": "potemkinvillager's helicopters now carry air-to-air missiles. Should they be able to shoot at our aircraft in the air, and ours at his?",
+   "context": "His missiles pick targets by his own aircraft types, so today they cannot see one of our aircraft flying over a map. In the same way the F-35B's planned gun and missiles over a map could not see his. Raiders can already arrive in his helicopters. Air to air for the F-35B is held until factions fly aircraft of their own.",
+   "options": [
+    {
+     "id": "with-f35",
+     "label": "Both ways, when the F-35B's air to air is built",
+     "detail": "It becomes part of that slice: each side's aircraft in the air count as targets for the other's air weapons."
+    },
+    {
+     "id": "now",
+     "label": "Both ways now, as its own slice",
+     "detail": "Built before the F-35B has air weapons, so for a while it only makes our aircraft targets for his."
+    },
+    {
+     "id": "never",
+     "label": "Keep them apart",
+     "detail": "His air weapons work on his aircraft, ours on ours."
+    }
+   ],
+   "lean": "with-f35",
+   "why": "Built alone today it could only hurt you: his raiders' helicopters would gain targets and your aircraft would gain none.",
+   "from": "docs/development/potemkinvillager-updates-2026-12-29.md",
+   "asked": "2026-12-29"
+  },
+  {
+   "id": "hb-vehicles-thrown",
+   "question": "Hard Burn throws everything loose about when the ship jerks in a fight, and it would treat a parked vehicle as loose crew. What should we do about vehicles aboard Audeamus?",
+   "context": "Read in its code, not seen in a game: when the ship is struck or burns hard, Hard Burn slides every pawn that is not strapped in, cell by cell, until something solid stops it, then stuns and bruises it. A vehicle is a pawn, cannot strap in, and Hard Burn asks only about the cell under its centre. So a truck could end up in a wall or on top of other things. Hard Burn names Vehicle Framework nowhere. Its author answers comments within hours.",
+   "options": [
+    {
+     "id": "try-first",
+     "label": "See it first",
+     "detail": "You try a fight on a copy of the save with a vehicle parked aboard. If nothing bad happens, nothing is done. If it does, the other options are still open."
+    },
+    {
+     "id": "tell-author",
+     "label": "Tell its author",
+     "detail": "I draft a short note for you to post on its Workshop page: leave a vehicle, or anything bigger than one cell, where it stands. On his side it is a line or two."
+    },
+    {
+     "id": "guard",
+     "label": "Our own guard",
+     "detail": "A small patch in D'thorga Patches, only with Hard Burn active: a jolt never moves a vehicle. It reads Hard Burn's insides by name, so each of its updates is checked."
+    },
+    {
+     "id": "both",
+     "label": "Tell him, and guard",
+     "detail": "The guard now and the note as well. The guard stands down when his fix arrives."
+    }
+   ],
+   "lean": "try-first",
+   "why": "Nothing was seen yet, and you will try it on a copy anyway. A patch into a three-day-old mod's insides, or a report, is better made on something that happened.",
+   "from": "docs/development/hard-burn-review-2026-12-29.md",
+   "asked": "2026-12-29"
+  },
+  {
+   "id": "hb-orbit-circling",
+   "question": "With Hard Burn active, should a home in orbit stay over its tile for our radio, instead of circling the planet?",
+   "context": "Our setting \"Homes in orbit circle the planet\" (on) gives the ship a path round the planet, so mail and calls wait for a pass, and each move gives her a new path. Hard Burn treats orbit as fixed places: a station a short hop away, a fight within 6 tiles. With both, the radio can put the ship over the far side while she lies docked above the colony, and each short hop reshuffles the passes. Until this is answered, switch the setting off when you play with Hard Burn.",
+   "options": [
+    {
+     "id": "still-with-hb",
+     "label": "Stay still with Hard Burn",
+     "detail": "While Hard Burn is active, a home in orbit stays over its tile whatever the setting says. The setting is greyed and says why. Without Hard Burn nothing changes."
+    },
+    {
+     "id": "ask-once",
+     "label": "Ask once",
+     "detail": "The first time a save loads with both, a letter asks which you want and sets the setting. Circling stays possible with Hard Burn."
+    },
+    {
+     "id": "leave",
+     "label": "Leave it to the setting",
+     "detail": "Nothing is built. The guide says to switch it off with Hard Burn."
+    }
+   ],
+   "lean": "still-with-hb",
+   "why": "Two mods should agree where the ship is. Hard Burn's places are what you see and fly to, so its answer is the one to follow, and a greyed setting that says why hides nothing.",
+   "from": "docs/development/hard-burn-review-2026-12-29.md",
+   "asked": "2026-12-29"
+  },
+  {
+   "id": "hb-ship-systems",
+   "question": "Should our radars and jammers count as ship systems in Hard Burn's fights when they stand aboard a gravship?",
+   "context": "Hard Burn lets any building be a ship's sensor or its electronic countermeasures by one XML entry with a fixed figure, and its guide promises that this stays. A sensor finds contacts further off; countermeasures spoil their aim, up to a cap for the whole ship. Nothing of ours counts today. The figures would be authored by me from each machine's own reach, for you to revise. A live reading from our radio physics is not possible without patching the middle of its fight.",
+   "options": [
+    {
+     "id": "radars-and-jammers",
+     "label": "Radars and jammers",
+     "detail": "Every surveillance radar of ours is a sensor aboard, and every jammer countermeasures. XML only, loaded only with Hard Burn."
+    },
+    {
+     "id": "radars-only",
+     "label": "Radars only",
+     "detail": "Jammers stay out: our jamming has rules of its own (bands, power) that one figure would flatten."
+    },
+    {
+     "id": "neither",
+     "label": "Neither",
+     "detail": "Hard Burn's own sensors and countermeasures do the job aboard. Ours stay colony machines."
+    }
+   ],
+   "lean": "radars-and-jammers",
+   "why": "It is cheap, uses only what its author promises to keep, and makes machines you already build worth carrying.",
+   "from": "docs/development/hard-burn-review-2026-12-29.md",
+   "asked": "2026-12-29"
+  },
+  {
+   "id": "hb-orbit-targets",
+   "question": "Our space surveillance radar and ground-to-orbit missile (RD33, RD34) are designed for Vanilla Gravship Expanded's enemy ships. Should they be redesigned to take Hard Burn's ships and places in orbit too?",
+   "context": "Neither is built. You asked for a way to attack enemy gravships, and you find the fights of Vanilla Gravship Expanded chapter 2 dull. Hard Burn puts 23 kinds of thing on the orbit layer: stations, outposts, derelicts and about 20 named ships that move each hour. Its enemies never come over a ground colony, so from the ground only what lies in orbit can be found or struck. Hard Burn itself finds places within 1 or 2 orbit tiles.",
+   "options": [
+    {
+     "id": "both",
+     "label": "Both, through one seam",
+     "detail": "RD33 and RD34 read \"things in orbit\" from whichever mod made them. The radar finds Hard Burn's places further off than its own sensors do, and a missile can reach a hostile outpost or ship. A friendly station is never struck without a warning first."
+    },
+    {
+     "id": "hard-burn-first",
+     "label": "Hard Burn first",
+     "detail": "Design them round Hard Burn alone, and add Vanilla Gravship Expanded's threats later, if ever."
+    },
+    {
+     "id": "as-designed",
+     "label": "As designed",
+     "detail": "Keep them for Vanilla Gravship Expanded's threats. Hard Burn's orbit is left to Hard Burn."
+    }
+   ],
+   "lean": "both",
+   "why": "The seam costs little more than either alone, and a third mod's ships later would be a row, not a redesign.",
+   "from": "docs/development/hard-burn-review-2026-12-29.md",
+   "asked": "2026-12-29"
+  },
+  {
+   "id": "hb-station-goods",
+   "question": "Should Hard Burn's stations buy and sell our goods?",
+   "context": "Its stations are ordinary traders of 18 kinds: a shipyard, trading posts, a resort and more. None stocks anything of ours. Our trade table (who sells what) can give suitable kinds some of our goods, by an XML patch that loads only with Hard Burn. Which goods at which station would be my proposal, shown to you as a table before anything ships.",
+   "options": [
+    {
+     "id": "where-it-suits",
+     "label": "Where it suits",
+     "detail": "Machine and vehicle parts at a shipyard, chemicals and fuels at a trading post, medical goods where a station treats people. A table first."
+    },
+    {
+     "id": "staples",
+     "label": "A few staples only",
+     "detail": "Only goods a ship plainly needs: fuel, parts, medicine. Nothing exotic."
+    },
+    {
+     "id": "none",
+     "label": "None",
+     "detail": "Hard Burn's stations keep their own stock."
+    }
+   ],
+   "lean": "where-it-suits",
+   "why": "The colony's industry gets customers in orbit for almost no code, through the same table every other trader uses.",
+   "from": "docs/development/hard-burn-review-2026-12-29.md",
+   "asked": "2026-12-29"
   }
  ]
 }

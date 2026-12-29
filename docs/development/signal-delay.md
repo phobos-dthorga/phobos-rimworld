@@ -253,6 +253,11 @@ that designs it.
 by Patrick Schwarzer adds four planets and a moon as layers of the world, with ten factions that live only on the four planets. The owner is subscribed and
 does not run it yet. Read in its version 1.18.4 on 29 Dec 2026, never seen running with our mods.
 
+**Beside Hard Burn (added 29 Dec 2026).** The owner means to play with Hard Burn. Its own partner for other planets is Interstellar Framework, not
+Universe; whether Universe and Hard Burn run together was open on 28 Dec 2026 (Hard Burn's author: "checking that mod now"). Hard Burn also has
+one signal delay of its own, the answers of its arriving starship, by light time. The session that designs LT8 reads
+[the Hard Burn review](hard-burn-review-2026-12-29.md) (HB13) and both planet mods first.
+
 **The delays its own distances give.** It keeps a fixed orbit radius and angle for each planet, and the planets do not move along them. The radii read as
 astronomical units, with the home world at 1.05; **that unit is our inference, not the mod's word**. The arithmetic is ours:
 

@@ -8,6 +8,10 @@
 worked from the ground only). The owner chose by card what to build (all of them) and how; the order of slices below is the agent's, for the
 owner to revise. Each slice is built on the owner's word (slice 1: "Go ahead with slice 1"; slice 2: "Go ahead with slice 2", both 6 Dec 2026).
 
+**Beside Hard Burn (added 29 Dec 2026).** OH6's circling disagrees with Hard Burn's fixed places in orbit: the radio can put the ship over the far
+side while she lies docked above the colony. [The Hard Burn review](hard-burn-review-2026-12-29.md) (HB3) has the reading, and the card
+`hb-orbit-circling` asks the owner what to do; until it is answered the setting is best switched off with Hard Burn. **Plan OH7 and OH8 after that answer.**
+
 **Where it came from.** The owner, 6 Dec 2026, with a home in orbit (the gravship Audeamus): "Currently, mail, and likely other
 radio-related things, work from the ground only. How do we rectify this and not only that, make it more realistic as well?" The
 mail window said so in plain words: **"Mail works from the ground only."**

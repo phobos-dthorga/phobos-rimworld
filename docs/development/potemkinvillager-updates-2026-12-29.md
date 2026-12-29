@@ -2,11 +2,11 @@
 
 **Status (29 Dec 2026):** PV1 and PV2, two faults of ours that his updates brought out, are fixed (D'thorga Patches 0.67.3, Vehicles
 0.193.2; test row 3458). PV3 to PV7 are recorded; their four questions for the owner (cards `pv-supercobra`, `pv-strip-queue`,
-`pv-air-spotter` and `pv-air-targets`) go into `config/decisions.json` in a commit of their own, as another session held that file when
-this was written. Nothing else is built.
+`pv-air-spotter` and `pv-air-targets`) are in `config/decisions.json` (added in the commit after this record's, as another session held
+that file when it was written). Nothing else is built.
 
 The owner asked (29 Dec 2026): "see if anything of ours needs changing, or anything new of his needs adapting towards". The same
-request asked about Hard Burn, which has a record of its own, written the same day.
+request asked about Hard Burn, which has [a record of its own](hard-burn-review-2026-12-29.md), written the same day.
 
 ## Read this first
 
