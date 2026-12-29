@@ -2,7 +2,7 @@
 
 **Status (29 Dec 2026):** designed, rows GP1 to GP26. **Built last: fuel tanks that survive, for any vehicle, GP12 to GP15 (slice `gp-s2`; Framework 0.977.0, Vehicles 0.192.0); [what was
 built](#what-gp-s2-built).** **Built: her armour, GP6 to GP11 with GP20, GP21's first two goods and GP23's raiders (slice `gp-s1`; Framework 0.975.0, Vehicles 0.190.0), with
-borrowed pictures until their own are made (the owner's go, 29 Dec 2026: piece `gp-s1.2`); [what was built](#what-gp-s1-built). Built too: her fire bottles and cable controls, GP16 and GP17 (slices `gp-s3` and `gp-s4.1`; Framework 0.976.0, Vehicles 0.191.0);
+borrowed icons on the five kits until their own are picked (the owner's go, 29 Dec 2026: piece `gp-s1.2`; the two goods have theirs since Vehicles 0.192.5, piece `gp-s1.3`); [what was built](#what-gp-s1-built). Built too: her fire bottles and cable controls, GP16 and GP17 (slices `gp-s3` and `gp-s4.1`; Framework 0.976.0, Vehicles 0.191.0);
 [what was built](#what-gp-s3-and-gp-s4-built).** Not built: everything else. Its slices are in
 `config/designs/gp.json`; its five question cards were answered on 29 Dec 2026 ([the owner's choices](#the-owners-choices)), and so were three more the same day: the armour's own pictures, fire in the air (GP26) and a standby pump (GP18). None waits. Its sister record is [the AC-130U Spooky II](vehicle-ac130u.md).
 
@@ -383,9 +383,9 @@ D'thorga Framework 0.975.0 and D'thorga Vehicles 0.190.0, 29 Dec 2026. Every fig
   one [code, `VRF_PresetMerger`], so a second entry for the same kind would never have been read. The aircraft it brings is the same `Phobos_C27J`. **No other mod among those looked at
   writes a vehicle's pawn kind in XML, so this is read from the code, and the owner's game is the first to show it.**
 - **Her tree's grid**: crew armour (34, 2), heavy plates (34, 7), matting (39, 2), guards (24, 2), glazing (39, 7), liner (29, 7). (24, 7) is left for the tubs of `gp-s7`.
-- **Pictures**: the five kits and the two goods borrow pictures we ship: the tile the heavy cab plates' icon, the mat the liner's. **Their own have the owner's go** [O: "Yes, all seven",
-  card `gp-armour-pictures`, 29 Dec 2026; piece `gp-s1.2`]: five icons made on this PC while the owner is not in a game, the tile and the mat from the paid model, up to US$1 in all. What
-  is made waits for the owner's picks before it goes in.
+- **Pictures**: the five kits borrow icons we ship, and so did the two goods until Vehicles 0.192.5. **Their own have the owner's go** [O: "Yes, all seven",
+  card `gp-armour-pictures`, 29 Dec 2026; piece `gp-s1.2`]: five icons made on this PC while the owner is not in a game, the tile and the mat from the paid model, up to US$1 in all. **The tile and the mat are in
+  (US$0.19; the owner's picks: tile try 2, mat try 1); the icons are queued for the night of 29 to 30 Dec** ([what was asked and what came back](../../assets/phobos-vehicles/requests/aircraft-armour-record.md)).
 
 ## What gp-s2 built
 
@@ -452,7 +452,7 @@ D'thorga Framework 0.976.0 and D'thorga Vehicles 0.191.0, 29 Dec 2026. Every fig
 
 | Slice | What | After |
 | --- | --- | --- |
-| `gp-s1` | **Built, but its own pictures**, which have the owner's go. Crew armour, heavy plates, hold matting, engine guards, armoured glazing (the Osprey's too) and the spall liner on the Spartan: Defs, the Combat Extended patch, icons, trade rows (GP6 to GP11, GP20, GP21, GP23). **Raiders** [O]: a second, protected entry in `mods/PhobosVehicles/Mods/VehicleRaid/NaturalRaidPresets/DthorgaVehicles.xml`, for richer raids only; the bare entry is left alone | Shares her tree with `rb-s4` and `f35-s17` |
+| `gp-s1` | **Built, but the five kits' own icons** (`gp-s1.2`, which has the owner's go); the two goods have their pictures (`gp-s1.3`). Crew armour, heavy plates, hold matting, engine guards, armoured glazing (the Osprey's too) and the spall liner on the Spartan: Defs, the Combat Extended patch, icons, trade rows (GP6 to GP11, GP20, GP21, GP23). **Raiders** [O]: a second, protected entry in `mods/PhobosVehicles/Mods/VehicleRaid/NaturalRaidPresets/DthorgaVehicles.xml`, for richer raids only; the bare entry is left alone | Shares her tree with `rb-s4` and `f35-s17` |
 | `gp-s2` | **Built.** Tanks that survive: the burst that follows the round, how empty the tank is and the outdoor temperature [O]; self-sealing, foam and inerting as fittings for any vehicle [O], with the one patch that quiets Vehicle Framework's roll where one is fitted (GP12 to GP15) | - |
 | `gp-s3` | **Built.** Fire bottles for an aircraft's engines and crew spaces (GP16) | - |
 | `gp-s4` | **Built.** Controls that work without hydraulics (GP17). Its second piece, the standby pump, is slice `gp-s11` now | - |

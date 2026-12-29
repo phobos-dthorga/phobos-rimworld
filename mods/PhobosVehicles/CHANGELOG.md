@@ -4,6 +4,19 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.192.5] - 2026-12-29 - Draft
+
+Pictures of their own for the two goods the C-27J's armour is made of (docs/development/aircraft-protection.md, GP21): slice gp-s1.3, on the owner's go and picks of 29 Dec 2026. Made with generative AI. The five
+kits' icons follow. No setting is added, removed or given a new default.
+
+### Changed
+
+- **The ceramic armour tile and the hold mat have pictures of their own.** The tile is a strapped, tan ceramic plate; the mat is dark green and half rolled up. Both used to look like the upgrades they go into.
+
+### Save compatibility
+
+- Safe to update mid-game. Tiles and mats you have only change their looks.
+
 ## [0.192.4] - 2026-12-29 - Draft
 
 All of the C-27J in the menus' pictures (docs/development/vehicle-c27j.md, "Her menu pictures face north"), on the owner's card of 29 Dec 2026. No setting is added, removed or given a new default.

@@ -2,7 +2,7 @@
 <Defs>
   <!-- What an aircraft's armour kits are built from (D'thorga Vehicles 0.190.0; docs/development/aircraft-protection.md, GP21: "A kit is built from
        these parts, never from raw steel alone"). Made at the vehicle parts bench and sold by whoever sells vehicle parts. Mass, value, cost and
-       work are authored; both pictures are borrowed from upgrade icons until their own are drawn. -->
+       work are authored. Each has had a picture of its own since 0.192.5. -->
   <!-- Real tiles are boron carbide, silicon carbide or alumina on aramid or polyethylene. Plasteel stands in for the ceramic, synthread for the aramid and
        chemfuel for the resin that binds it [agent's choice], as in the spall liner panel. The British Hercules kit weighs about 32 kg a square metre
        (the record), so a tile is about 0.8 square metres. -->
@@ -15,7 +15,7 @@
     <label>ceramic armour tile</label>
     <description>A thick tile of hard ceramic on a backing of layered fibre, held in place with tape and straps. The ceramic breaks up a bullet and the backing catches what is left. Aircraft wear them round the crew, because they stop a rifle round for far less weight than steel.</description>
     <graphicData>
-      <texPath>Phobos/Vehicles/Upgrades/HeavyCabPlates</texPath>
+      <texPath>Phobos/Vehicles/Parts/CeramicArmourTile</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <stackLimit>10</stackLimit>
@@ -48,7 +48,7 @@
     <label>hold mat</label>
     <description>A heavy mat of layered synthetic fibre, laid over the floor and lower walls of an aircraft's hold. It stops fragments and pistol rounds coming up from below, though not a rifle's.</description>
     <graphicData>
-      <texPath>Phobos/Vehicles/Upgrades/SpallLiner</texPath>
+      <texPath>Phobos/Vehicles/Parts/HoldMat</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <stackLimit>10</stackLimit>

@@ -1,0 +1,66 @@
+[
+ {
+  "name": "ceramic-armour-tile",
+  "title": "Ceramic armour tile",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/SatelliteGeo.png",
+    "role": "our approved satellite on its cradle from the same game: match its outline weight, shading and finish only; draw a completely different object"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosVehicles_CeramicArmourTile, lying in a stockpile or carried",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Parts/CeramicArmourTile.png",
+   "pixels": 128,
+   "cut": "sprite",
+   "why": "It lies in the game world, so it takes the paid route (assets/AGENTS.md). The owner's go: card gp-armour-pictures, 29 Dec 2026, \"Yes, all seven\", up to US$1 in all (docs/development/aircraft-protection.md, piece gp-s1.2)"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of: one thick square armour plate lying flat, its four corners cut off at an angle. Its face is one smooth slab of hard fired ceramic, a warm stone grey-beige, clearly darker than the white background, with one soft broad highlight across it and a narrow bevelled edge all round. Under it a slightly larger backing of dark brown layered fibre shows as an even border on all four sides, with a line of large pale stitches in it. Two wide olive green webbing straps run straight from top to bottom over the plate, left and right, each with one square dull steel buckle, and a short strip of dull grey tape holds each cut corner. One object only.\n\nImage 1 is an approved item from the same game: match its outline weight, shading and finish only; draw a completely different object.\n\nSquare canvas, plain pure white background, the object centred and filling about 90 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals or plants. No ground, no scenery and no shadow outside the object."
+ },
+ {
+  "name": "hold-mat",
+  "title": "Hold mat",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/SatelliteGeo.png",
+    "role": "our approved satellite on its cradle from the same game: match its outline weight, shading and finish only; draw a completely different object"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosVehicles_HoldMat, lying in a stockpile or carried",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Parts/HoldMat.png",
+   "pixels": 128,
+   "cut": "sprite",
+   "why": "It lies in the game world, so it takes the paid route (assets/AGENTS.md). The owner's go: card gp-armour-pictures, 29 Dec 2026, \"Yes, all seven\", up to US$1 in all (docs/development/aircraft-protection.md, piece gp-s1.2)"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of: one heavy protective floor mat, half rolled up. The lower half lies flat as a wide rectangle of thick dark grey-green woven fibre, sewn in a grid of six large squares with bold paler stitching, with a round steel eyelet in each of its two lower corners and a dark bound edge. The upper half is rolled into one fat roll lying straight across the full width at the top, the same dark grey-green, held by two tan webbing straps, each with a square dull steel buckle. The mat looks thick and heavy, never like a blanket or a sleeping bag. One object only.\n\nImage 1 is an approved item from the same game: match its outline weight, shading and finish only; draw a completely different object.\n\nSquare canvas, plain pure white background, the object centred and filling about 90 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals or plants. No ground, no scenery and no shadow outside the object.",
+  "holes": {
+   "2": [
+    [
+     120,
+     858
+    ],
+    [
+     904,
+     858
+    ]
+   ]
+  }
+ }
+]

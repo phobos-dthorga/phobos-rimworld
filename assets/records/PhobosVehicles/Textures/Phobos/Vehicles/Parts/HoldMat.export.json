@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Parts/HoldMat.png",
+  "source": "assets/phobos-vehicles/generated/hold-mat/hold-mat-1.png",
+  "source_sha256": "5d66a209e51f62c3469d03da6652ea8179ea58e3707b04ada48fbb35477eef9d",
+  "target_sha256": "96451529e3e6d177c16e7eea35f11e4dd52c126116d8f057f9ab87701a3fce2e",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "5d66a209e51f62c3469d03da6652ea8179ea58e3707b04ada48fbb35477eef9d",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-29T17:25:08",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

@@ -1,0 +1,132 @@
+[
+ {
+  "name": "spartan-crew-armour",
+  "title": "Crew armour",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, An empty aircraft pilot's seat with a dark grey cushion and crossed tan belts, standing inside a tall three-sided shield of thick olive green armour plates, one plate behind it and one at each side, with round bolt heads along the plates' edges. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "an empty aircraft pilot's seat with a dark grey cushion and crossed tan belts, standing inside a tall three-sided shield of thick olive green armour plates, one plate behind it and one at each side, with round bolt heads along the plates' edges",
+  "references": [
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/HeavyCabPlates.png",
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/BodyPlates.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   2901,
+   2902,
+   2903,
+   2904
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/CrewArmour.png",
+   "pixels": 128,
+   "why": "The C-27J Spartan's crew armour upgrade borrows a truck's icon. An icon, so made locally (assets/AGENTS.md), with the game closed. The owner's go: card gp-armour-pictures, 29 Dec 2026, \"Yes, all seven\", up to US$1 in all (docs/development/aircraft-protection.md, piece gp-s1.2)"
+  }
+ },
+ {
+  "name": "spartan-heavy-crew-plates",
+  "title": "Heavy crew plates",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A stack of three very thick square armour slabs, the top one pale stone grey ceramic with a grid of large six-sided tiles on its face, the two beneath it dark olive green, held together by one bolt at each corner. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a stack of three very thick square armour slabs, the top one pale stone grey ceramic with a grid of large six-sided tiles on its face, the two beneath it dark olive green, held together by one bolt at each corner",
+  "references": [
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/BodyPlates.png",
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/EngineGuards.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   2911,
+   2912,
+   2913,
+   2914
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/HeavyCrewPlates.png",
+   "pixels": 128,
+   "why": "The C-27J Spartan's heavy crew plates upgrade borrows a truck's icon. An icon, so made locally (assets/AGENTS.md), with the game closed. The owner's go: card gp-armour-pictures, 29 Dec 2026, \"Yes, all seven\", up to US$1 in all (docs/development/aircraft-protection.md, piece gp-s1.2)"
+  }
+ },
+ {
+  "name": "spartan-hold-matting",
+  "title": "Hold matting",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A short square tunnel seen from its open end, grey metal ribs outside, its floor and the lower half of both walls covered with thick dark green padded matting sewn in large squares, the ceiling bare metal. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a short square tunnel seen from its open end, grey metal ribs outside, its floor and the lower half of both walls covered with thick dark green padded matting sewn in large squares, the ceiling bare metal",
+  "references": [
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/HeavyCabPlates.png",
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/ArmourKit.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   2921,
+   2922,
+   2923,
+   2924
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/HoldMatting.png",
+   "pixels": 128,
+   "why": "The C-27J Spartan's hold matting upgrade borrows a truck's icon. An icon, so made locally (assets/AGENTS.md), with the game closed. The owner's go: card gp-armour-pictures, 29 Dec 2026, \"Yes, all seven\", up to US$1 in all (docs/development/aircraft-protection.md, piece gp-s1.2)"
+  }
+ },
+ {
+  "name": "spartan-engine-guards",
+  "title": "Engine and gearbox guards",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, An aircraft turboprop engine seen from the side, a long grey rounded engine pod with a six-bladed dark propeller at its left end, wrapped round its middle by a thick olive green armour collar of two bolted half shells, and a second smaller olive collar just behind the propeller. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "an aircraft turboprop engine seen from the side, a long grey rounded engine pod with a six-bladed dark propeller at its left end, wrapped round its middle by a thick olive green armour collar of two bolted half shells, and a second smaller olive collar just behind the propeller",
+  "references": [
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/DefensiveAids.png",
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/HeavyCabPlates.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   2931,
+   2932,
+   2933,
+   2934
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/EngineGuards.png",
+   "pixels": 128,
+   "why": "The C-27J Spartan's engine and gearbox guards upgrade borrows a truck's icon. An icon, so made locally (assets/AGENTS.md), with the game closed. The owner's go: card gp-armour-pictures, 29 Dec 2026, \"Yes, all seven\", up to US$1 in all (docs/development/aircraft-protection.md, piece gp-s1.2)"
+  }
+ },
+ {
+  "name": "spartan-armoured-glazing",
+  "title": "Armoured glazing",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, The front windows of an aircraft cockpit seen from in front: a row of three thick pale green glass panes in one heavy olive green metal frame with round bolts, the middle pane with one small white star-shaped bullet mark that has not gone through. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "the front windows of an aircraft cockpit seen from in front: a row of three thick pale green glass panes in one heavy olive green metal frame with round bolts, the middle pane with one small white star-shaped bullet mark that has not gone through",
+  "references": [
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/Glass/ArmouredPane.png",
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/BodyPlates.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   2941,
+   2942,
+   2943,
+   2944
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/ArmouredGlazing.png",
+   "pixels": 128,
+   "why": "The C-27J Spartan's armoured glazing upgrade borrows a truck's icon. An icon, so made locally (assets/AGENTS.md), with the game closed. The owner's go: card gp-armour-pictures, 29 Dec 2026, \"Yes, all seven\", up to US$1 in all (docs/development/aircraft-protection.md, piece gp-s1.2)"
+  }
+ }
+]
