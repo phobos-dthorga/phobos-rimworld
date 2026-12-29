@@ -1,7 +1,7 @@
-# The traffic ledger: the build plan of slice `si-s1` (29 Dec 2026)
+# The traffic ledger: slice `si-s1` (29 Dec 2026)
 
-**Status (29 Dec 2026):** planned in full, not built. Both its cards were answered the same day ([the answers](#the-cards)), so **only the owner's go is
-missing**.
+**Status (30 Dec 2026):** built, on the owner's go of 30 Dec 2026 (Framework 0.1002.0, Signals and Society 0.608.0). [As built](#as-built-30-dec-2026) says where
+the build differs from the plan below it. Test rows 3640 to 3642.
 
 This is the plan for rows **SI1, SI2 and SI35** of [signals intelligence](signals-intelligence.md): keep a true list of what goes over the
 air, make its kinds data, and give "what the colony knows" one name. Its slice is `si-s1` in `config/designs/si.json`.
@@ -11,7 +11,7 @@ Labels: **[O]** the owner's words or choice · **[A]** the agent's assumption or
 
 ## Read this first
 
-- **The player sees nothing new.** No line, no letter, no alert, no screen, no setting. Every ear built today goes on exactly as it is. The
+- **The player sees nothing new** from this slice by itself. No line, no letter, no alert, no screen, no setting. Every ear built today goes on exactly as it is. The
   list exists so that `si-s2` and later can read it.
 - **Nothing ticks.** An entry is written when something happens, and read when something asks.
 - **Only trade is worldwide today.** Flights, caravans and ships are made near the colony alone [C]. A satellite over far country will hear
@@ -20,6 +20,33 @@ Labels: **[O]** the owner's words or choice · **[A]** the agent's assumption or
   [what to do about it](#the-parked-handoff).
 - **The knowledge change (SI35) is wider than the record said**: the submarine's sonar files under the player's faction too, and a watch
   station's own card reads by that name. Moving one without the other would empty the card with no error.
+
+## As built (30 Dec 2026)
+
+All three pieces went in as one commit, since the rename, the store and its writers share files and a version.
+
+**Where the plan left a choice, the build chose** [A, for the owner to revise]:
+
+| The question | What was built |
+| --- | --- |
+| Whose radio does a party or a ship carry? | Its town's own mix and strength, as the rule that finds it by radio already says (LR34). A raid, scouts and fighters carry the field set on their town's bands, as a raid's net does (NR1) |
+| When is a message "sent"? | When it really goes. One that waits for a band is on the air at the hour it gets one, never at the hour it was written. After **24 hours** it is not sent at all |
+| How are a net's two bands picked? | From up to **3 pairs** of the side's own towns, on days 3 and 11 of the quadrum, at 9, 12 and 15 hours for the day band and 21, 0 and 3 for the night band, by the sender's clock. The usual sky only: no storm, flare or jammer |
+| Two ends on one tile? | They count as **2 km** apart |
+| A flight's calls | A run of 24 a day that says goodbye only if it lands |
+| A zone call that was seen through | Written too. It was sent, whoever believed it |
+| Which quadrum is a deal struck in? | The one after the quadrum the book counts it from, since the book is settled as a quadrum closes |
+| How far back can trade be read? | This quadrum only. The last one's deals may be gone from the book |
+
+**What the build found that the plan did not say:**
+
+- **A ship needed one changed line of her own.** She is named and looks at the sea only after she is put on the map, so `SeaTravellers.Send` now tells of her itself, once she is ready.
+  One held in port by weather reports when she sails.
+- **Orders to fighters are heard only close by.** The fighters gather at their own town, so by the plan's rule they talk on VHF or UHF. That is what the listening post hears today, and no satellite or far listener will.
+- **Two of the three save checks changed.** The check language cannot compare two saved lists, nor say which faction is the player's. So one asks that no gathering is open for more than
+  **30 days** (the longest a plan can take is 3 days and 2 more for each hundred tiles), and one that every entry ends after it began. The rename is held by unit tests and the code guard.
+
+**Cost:** nothing ticks. The save grows by the list alone. **No setting was added.**
 
 ## What was checked first
 
@@ -213,7 +240,7 @@ With the default settings it is about half that. Were all 41 factions of that sa
 
 ## The pieces
 
-Each is one commit that could ship alone, in this order.
+Planned as three commits; built as one.
 
 | Piece | What | Mods it raises |
 | --- | --- | --- |
@@ -305,8 +332,8 @@ The landing script of `rw-s6` was read against `config/decisions.json`: it puts 
 ## How it is proved
 
 - **Unit tests** of the rule: a run's messages between two hours; the same hours after a load; closing a run; what goes when the list is full; a home as sender; the rename run twice.
-- **Save checks** (`config/checks.json`), run by `query-save.py checks`: no gathering run open for a plan that is not gathering; no faction over its limit; no fact left
-  under the player's faction. Each is a claim of a test row, so **the rows can be accepted by proof** from any later save.
+- **Save checks** (`config/checks.json`), run by `query-save.py checks`: no gathering open for more than 30 days; no more entries than the limit allows; every entry ends after it began. Two are
+  claims of a test row, so **those can be accepted by proof** from any later save. (The plan's own three could not all be written: [as built](#as-built-30-dec-2026).)
 - **Three test rows** when it is built: the list fills as plans, flights and trips happen; an older save loads and a watch station's card still says how it was learned of; the
   listening post and the satellite say what they said before.
 - One dev-mode action, in a file of its own, writes to the log what was on the air near a home today, trade included.

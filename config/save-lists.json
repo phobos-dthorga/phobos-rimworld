@@ -57,6 +57,27 @@
         {"label": "Paid for a voyage", "read": "PhobosVesselOrder_BringPaid"}
       ]
     },
+    "traffic": {
+      "question": "What has gone over the air in the world, who sent it to whom, and is it still going on?",
+      "select": {"component": "Phobos.Radio.Traffic.GameComponent_PhobosTraffic", "list": "PhobosTraffic_Entries"},
+      "defaults": {"PhobosTraffic_Until": 0, "PhobosTraffic_Messages": 1, "PhobosTraffic_Run": "False", "PhobosTraffic_Seconds": 30, "PhobosTraffic_Band": "",
+                   "PhobosTraffic_SaysItIs": -1, "PhobosTraffic_SenderSort": "Town", "PhobosTraffic_ReceiverSort": "Town", "PhobosTraffic_ReceiverName": ""},
+      "columns": [
+        {"label": "Kind", "read": "PhobosTraffic_Kind"},
+        {"label": "From, by name", "read": "PhobosTraffic_SenderName"},
+        {"label": "What sort", "read": "PhobosTraffic_SenderSort"},
+        {"label": "Its faction's number", "read": "PhobosTraffic_Faction"},
+        {"label": "To, by name", "read": "PhobosTraffic_ReceiverName"},
+        {"label": "Sent", "read": "PhobosTraffic_Sent", "as": "game-tick"},
+        {"label": "Over (-1: still going on)", "read": "PhobosTraffic_Until"},
+        {"label": "Messages, in all or a day", "read": "PhobosTraffic_Messages"},
+        {"label": "Goes on", "read": "PhobosTraffic_Run"},
+        {"label": "First band (none: a run between ends that could not talk then)", "read": "PhobosTraffic_Band"},
+        {"label": "Protection", "read": "PhobosTraffic_Protection"},
+        {"label": "Says it is, another faction's number (-1: the truth)", "read": "PhobosTraffic_SaysItIs"},
+        {"label": "Where", "read": "PhobosTraffic_Place"}
+      ]
+    },
     "letters": {
       "question": "What is open between the world and the colony by letter?",
       "select": {"component": "Phobos.Radio.Services.GameComponent_PhobosSatelliteMail", "list": "PhobosRadioWorldAffairs"},

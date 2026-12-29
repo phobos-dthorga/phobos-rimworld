@@ -739,6 +739,48 @@
       "says": "news of {place} has waited {round((now - news) / 2500, 1)} hours to be told",
       "row": "3416",
       "why": "Signals intelligence SI58 (docs/development/signals-intelligence.md): what is new waits for the home's computers, and never longer than six hours (ReconNewsRule.HeldHours, 15,000 ticks); a look comes every 250. Longer means the look stopped, and the player hears of nothing."
+    },
+    {
+      "id": "traffic-ledger-size",
+      "title": "The ledger of radio traffic holds no more than its 200 entries a faction",
+      "source": "save",
+      "select": {"component": "Phobos.Radio.Traffic.GameComponent_PhobosTraffic"},
+      "read": {"kinds": "PhobosTraffic_Entries/li[*]/PhobosTraffic_Kind", "sides": "PhobosTraffic_Entries/li[*]/PhobosTraffic_Faction"},
+      "fault": "count(kinds) > 200 * count(unique(sides))",
+      "says": "{count(kinds)} entries of {count(unique(sides))} factions",
+      "note": {"key": "check.radio.traffic-ledger", "mod": "D'thorga Signals and Society",
+               "figures": {"entries": "count(kinds)", "factions": "count(unique(sides))", "kinds": "count(unique(kinds))", "flights": "contains(kinds, \"PhobosTraffic_Flight\")",
+                           "parties": "contains(kinds, \"PhobosTraffic_PartyOnTheRoad\")", "ships": "contains(kinds, \"PhobosTraffic_ShipAtSea\")",
+                           "gatherings": "contains(kinds, \"PhobosTraffic_Gathering\")"},
+               "detail": "{count(kinds)} entries of {count(unique(sides))} factions, of {unique(kinds)}"},
+      "row": "3640",
+      "why": "The ledger of radio traffic, SI1 (docs/development/signals-intelligence-ledger.md): the oldest entries go once a faction has 200 or an entry is 60 days old (TrafficRule.Forgotten), as something new is written. A list that grows past that would swell the save for ever."
+    },
+    {
+      "id": "traffic-gathering-ends",
+      "title": "A town is not heard gathering its fighters for more than thirty days",
+      "source": "save",
+      "select": {"component": "Phobos.Radio.Traffic.GameComponent_PhobosTraffic", "list": "PhobosTraffic_Entries"},
+      "read": {"kind": "PhobosTraffic_Kind", "sent": "PhobosTraffic_Sent", "until": "PhobosTraffic_Until", "who": "PhobosTraffic_SenderName", "plan": "PhobosTraffic_Event"},
+      "when": "kind == \"PhobosTraffic_Gathering\"",
+      "fault": "until == -1 and now - sent > 1800000",
+      "says": "{who} has been calling its fighters for {round((now - sent) / 60000, 1)} days, for plan {plan}",
+      "note": {"key": "check.radio.traffic-gathering", "mod": "D'thorga Signals and Society", "variant": "{'open' if until == -1 else 'over'}",
+               "figures": {"days": "round(((now if until == -1 else until) - sent) / 60000, 1)"},
+               "detail": "{who} called its fighters for {round(((now if until == -1 else until) - sent) / 60000, 1)} days"},
+      "row": "3641",
+      "why": "The ledger of radio traffic, SI1 (docs/development/signals-intelligence-ledger.md): the run is closed as the plan leaves its gathering, or as anything is next written once the plan is gone. A gathering lasts 3 days and 2 more for each hundred tiles (AttackPlans.xml), so 30 days would be a target 1,350 tiles away. Open longer, a town would sound busy for ever and every listener would be told so."
+    },
+    {
+      "id": "traffic-entry-ends",
+      "title": "An entry of the traffic ledger ends after it began, and only a run stays open",
+      "source": "save",
+      "select": {"component": "Phobos.Radio.Traffic.GameComponent_PhobosTraffic", "list": "PhobosTraffic_Entries"},
+      "read": {"kind": "PhobosTraffic_Kind", "sent": "PhobosTraffic_Sent", "until": "PhobosTraffic_Until", "run": "PhobosTraffic_Run"},
+      "fault": "(until != None and until != -1 and until < sent) or (until == -1 and run != True)",
+      "says": "an entry of {kind} sent at {sent} ends at {until}",
+      "row": "3640",
+      "why": "The ledger of radio traffic, SI1 (docs/development/signals-intelligence-ledger.md): a call is over when it is sent and a run stays open, at -1, until its plan, flight or trip is over (TrafficLedger.Close, SweepGone). An end before its beginning would leave its messages unheard."
     }
   ]
 }

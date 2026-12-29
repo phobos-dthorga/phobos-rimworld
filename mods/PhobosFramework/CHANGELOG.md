@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1002.0] - 2026-12-30 - Draft
+
+What the colony knows of others goes by one name, and two small events for the radio's record of who sends what (docs/development/signals-intelligence-ledger.md): slice si-s1.1 and slice si-s1.3, rows SI1 and SI35, on the owner's go
+of 30 Dec 2026, in one commit with D'thorga Signals and Society 0.608.0. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **What your colony finds out by direction finding or by sonar is kept with everything else it knows.** It was kept apart from what your satellites and listening posts learn, so a list of all you know could have missed half of it.
+
+### For modders
+
+- Known.Of answers Knower.Colony for the player's faction, and Known.FactionOf answers the player's faction for a colony fact. KnowledgeRule.Rename gives one knower another's facts.
+- AttackPlans.StageReached is raised as a plan of attack comes to each stage. RoadTravellers.SetOut is told as a party or a ship sets out.
+
+### Save compatibility
+
+- Safe to update mid-game. Facts kept under your faction are moved to your colony as the save loads; doing it again changes nothing. An older version of the mod still reads them.
+
+
 ## [0.1001.0] - 2026-12-30 - Draft
 
 A substance says where each figure came from (docs/development/chemistry-fine-chemicals.md): slice fc-s1, rows FC2 to FC5, on the owner's go of 30 Dec 2026 and their cards

@@ -12,7 +12,7 @@ SRC = ROOT / 'src'
 LISTS = json.loads((ROOT / 'config' / 'save-lists.json').read_text(encoding='utf-8'))['lists']
 # The file that saves each list's items, and the one that saves the list itself.
 ITEMS = {'waits': 'PhobosRadio/Services/WorldAffair.cs', 'letters': 'PhobosRadio/Services/WorldAffair.cs', 'maydays': 'PhobosRadio/Services/Maydays.cs',
-         'boats-bought': 'PhobosSubmarines/Orders/VesselSaleDefs.cs'}
+         'boats-bought': 'PhobosSubmarines/Orders/VesselSaleDefs.cs', 'traffic': 'PhobosRadio/Traffic/GameComponent_PhobosTraffic.cs'}
 SAVED = re.compile(r'Scribe_\w+\.Look\(ref \w+, "(\w+)"')
 LIST = re.compile(r'Scribe_Collections\.Look\(ref \w+, "(\w+)"')
 

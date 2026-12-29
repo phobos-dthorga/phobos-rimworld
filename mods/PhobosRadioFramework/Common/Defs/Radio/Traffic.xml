@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- What goes over the air between other sides, and how well it is kept (Radio 0.608.0; docs/development/signals-intelligence-ledger.md, SI1 and SI2). The player never sees any
+       of this: it is what listeners have to hear. Every figure is authored [A], for the owner to revise.
+
+       A kind says who sends when: "messages" is how many in all, or how many a day for a kind that runs until something ends it (run); "seconds" is how long each is; "net" is the
+       word that, with the two factions, names the net it goes on; "protection" is the best its senders bother with (what their faction can do may be less).
+       To add a kind from another mod: a Def here, and one call to TrafficLedger at the event that makes them send. -->
+
+  <Phobos.Radio.Traffic.PhobosTrafficRulesDef>
+    <defName>PhobosTraffic_Rules</defName>
+    <entriesPerFaction>200</entriesPerFaction>
+    <keepDays>60</keepDays>
+    <!-- A ship's own bands and the broadcasts': no town's trade goes on them. Pilots' bands are left out by their guard frequency. -->
+    <notOrdinary>
+      <li>PhobosRadio_Marine</li>
+      <li>PhobosRadio_MarineMF</li>
+      <li>PhobosRadio_Navtex</li>
+    </notOrdinary>
+    <dayHours>
+      <li>9</li>
+      <li>12</li>
+      <li>15</li>
+    </dayHours>
+    <nightHours>
+      <li>21</li>
+      <li>0</li>
+      <li>3</li>
+    </nightHours>
+    <sampleDays>
+      <li>3</li>
+      <li>11</li>
+    </sampleDays>
+    <samplePairs>3</samplePairs>
+    <waitHours>24</waitHours>
+    <leastMetres>2000</leastMetres>
+    <dealCallsStruck>3</dealCallsStruck>
+    <dealCallsRunning>1</dealCallsRunning>
+  </Phobos.Radio.Traffic.PhobosTrafficRulesDef>
+
+  <!-- ===== Levels of protection, the weakest first ===== -->
+
+  <Phobos.Radio.Traffic.PhobosTrafficProtectionDef>
+    <defName>PhobosTraffic_InClear</defName>
+    <label>in clear</label>
+    <description>Plain speech or plain Morse. Whoever hears it understands it.</description>
+    <order>0</order>
+  </Phobos.Radio.Traffic.PhobosTrafficProtectionDef>
+
+  <Phobos.Radio.Traffic.PhobosTrafficProtectionDef>
+    <defName>PhobosTraffic_CodeWords</defName>
+    <label>code words</label>
+    <description>Plain speech with agreed words for places, people and plans. It takes a listener some patience to see what the words stand for.</description>
+    <order>1</order>
+    <leastTech>Neolithic</leastTech>
+  </Phobos.Radio.Traffic.PhobosTrafficProtectionDef>
+
+  <Phobos.Radio.Traffic.PhobosTrafficProtectionDef>
+    <defName>PhobosTraffic_CodeBook</defName>
+    <label>code book</label>
+    <description>Groups of letters or numbers looked up in a printed book that both ends hold.</description>
+    <order>2</order>
+    <leastTech>Medieval</leastTech>
+  </Phobos.Radio.Traffic.PhobosTrafficProtectionDef>
+
+  <Phobos.Radio.Traffic.PhobosTrafficProtectionDef>
+    <defName>PhobosTraffic_CipherMachine</defName>
+    <label>cipher machine</label>
+    <description>Every message scrambled by a machine whose setting both ends change together.</description>
+    <order>3</order>
+    <leastTech>Industrial</leastTech>
+  </Phobos.Radio.Traffic.PhobosTrafficProtectionDef>
+
+  <Phobos.Radio.Traffic.PhobosTrafficProtectionDef>
+    <defName>PhobosTraffic_OneTimePad</defName>
+    <label>one-time pad</label>
+    <description>A page of random numbers used once and burnt. Used as it should be, it cannot be broken: only stolen.</description>
+    <order>4</order>
+    <leastTech>Industrial</leastTech>
+    <breakable>false</breakable>
+  </Phobos.Radio.Traffic.PhobosTrafficProtectionDef>
+
+  <!-- ===== What is sent ===== -->
+
+  <Phobos.Radio.Traffic.PhobosTrafficKindDef>
+    <defName>PhobosTraffic_ScoutsSent</defName>
+    <label>orders to scouts</label>
+    <description>A town sends its scouts to look at a place.</description>
+    <net>Command</net>
+    <messages>1</messages>
+    <seconds>30</seconds>
+    <protection>PhobosTraffic_CipherMachine</protection>
+    <teaches>
+      <li>Who</li>
+      <li>Where</li>
+    </teaches>
+  </Phobos.Radio.Traffic.PhobosTrafficKindDef>
+
+  <Phobos.Radio.Traffic.PhobosTrafficKindDef>
+    <defName>PhobosTraffic_Gathering</defName>
+    <label>orders to fighters</label>
+    <description>A town calls its fighters together, day after day, until they are ready.</description>
+    <net>Command</net>
+    <run>true</run>
+    <messages>12</messages>
+    <seconds>40</seconds>
+    <protection>PhobosTraffic_CipherMachine</protection>
+    <teaches>
+      <li>Who</li>
+      <li>Where</li>
+      <li>When</li>
+    </teaches>
+  </Phobos.Radio.Traffic.PhobosTrafficKindDef>
+
+  <Phobos.Radio.Traffic.PhobosTrafficKindDef>
+    <defName>PhobosTraffic_RaidUnderWay</defName>
+    <label>raiders' report</label>
+    <description>Raiders tell their town that they have set out.</description>
+    <net>Command</net>
+    <messages>1</messages>
+    <seconds>30</seconds>
+    <protection>PhobosTraffic_CodeWords</protection>
+    <teaches>
+      <li>Who</li>
+      <li>Where</li>
+    </teaches>
+  </Phobos.Radio.Traffic.PhobosTrafficKindDef>
+
+  <Phobos.Radio.Traffic.PhobosTrafficKindDef>
+    <defName>PhobosTraffic_StoodDown</defName>
+    <label>orders to go home</label>
+    <description>A town tells its fighters that the attack is off.</description>
+    <net>Command</net>
+    <messages>1</messages>
+    <seconds>20</seconds>
+    <protection>PhobosTraffic_CipherMachine</protection>
+    <teaches>
+      <li>Who</li>
+    </teaches>
+  </Phobos.Radio.Traffic.PhobosTrafficKindDef>
+
+  <!-- In clear, so that a tower understands: as it leaves, every hour, and as it comes down. -->
+  <Phobos.Radio.Traffic.PhobosTrafficKindDef>
+    <defName>PhobosTraffic_Flight</defName>
+    <label>a pilot's calls</label>
+    <description>A pilot calls as the aircraft leaves, every hour on the way, and as it comes down.</description>
+    <net>Air</net>
+    <run>true</run>
+    <messages>24</messages>
+    <seconds>8</seconds>
+    <onAirBand>true</onAirBand>
+    <teaches>
+      <li>Who</li>
+      <li>Where</li>
+    </teaches>
+  </Phobos.Radio.Traffic.PhobosTrafficKindDef>
+
+  <Phobos.Radio.Traffic.PhobosTrafficKindDef>
+    <defName>PhobosTraffic_ZoneCall</defName>
+    <label>a call to an air zone</label>
+    <description>A pilot says who they are as the aircraft comes into a declared air zone.</description>
+    <net>Air</net>
+    <messages>1</messages>
+    <seconds>10</seconds>
+    <onAirBand>true</onAirBand>
+    <teaches>
+      <li>Who</li>
+    </teaches>
+  </Phobos.Radio.Traffic.PhobosTrafficKindDef>
+
+  <Phobos.Radio.Traffic.PhobosTrafficKindDef>
+    <defName>PhobosTraffic_PartyOnTheRoad</defName>
+    <label>a trading party's report</label>
+    <description>A trading party tells its town that it has left, and every day after that where it is.</description>
+    <net>Supply</net>
+    <run>true</run>
+    <messages>1</messages>
+    <seconds>30</seconds>
+    <teaches>
+      <li>Who</li>
+      <li>Where</li>
+      <li>Goods</li>
+    </teaches>
+  </Phobos.Radio.Traffic.PhobosTrafficKindDef>
+
+  <Phobos.Radio.Traffic.PhobosTrafficKindDef>
+    <defName>PhobosTraffic_ShipAtSea</defName>
+    <label>a ship's report</label>
+    <description>A ship tells her port that she has sailed, and twice a day after that where she is.</description>
+    <net>Sea</net>
+    <run>true</run>
+    <messages>2</messages>
+    <seconds>30</seconds>
+    <alsoOn>
+      <li>PhobosRadio_Marine</li>
+      <li>PhobosRadio_MarineMF</li>
+    </alsoOn>
+    <teaches>
+      <li>Who</li>
+      <li>Where</li>
+      <li>Goods</li>
+    </teaches>
+  </Phobos.Radio.Traffic.PhobosTrafficKindDef>
+
+  <!-- Read from the deals the world's industry keeps; never written in the ledger. -->
+  <Phobos.Radio.Traffic.PhobosTrafficKindDef>
+    <defName>PhobosTraffic_TradeCall</defName>
+    <label>trade talk</label>
+    <description>Two towns talk over a deal: often as they strike it, now and then while it runs.</description>
+    <net>Trade</net>
+    <messages>1</messages>
+    <seconds>60</seconds>
+    <protection>PhobosTraffic_CodeWords</protection>
+    <teaches>
+      <li>Who</li>
+      <li>Goods</li>
+    </teaches>
+  </Phobos.Radio.Traffic.PhobosTrafficKindDef>
+
+</Defs>

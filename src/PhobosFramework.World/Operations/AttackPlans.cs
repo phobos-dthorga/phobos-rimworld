@@ -83,6 +83,8 @@ public sealed class PhobosAttackPlan : IExposable
         since = now;
         stages.Add(next.ToString());
         stageTicks.Add(now);
+        // Framework 0.1002.0: a plan being made has no number yet, and is told of once it has.
+        if (id >= 0) AttackPlans.TellReached(this);
     }
 
     public void ExposeData()
@@ -140,6 +142,15 @@ public static class AttackPlans
     public const int PassOffset = 1777;
 
     static readonly ConditionalWeakTable<IncidentParms, PhobosAttackPlan> calledOn = new();
+
+    /// <summary>
+    /// Told whenever a plan comes to a stage, its first among them, with the plan already in it (Framework 0.1002.0; SI1 in docs/development/signals-intelligence-ledger.md): for what
+    /// a stage makes the planners do, such as the orders they send. It changes nothing of when, how or whether the plan goes on, and it is no way for the colony to learn of it
+    /// (<see cref="PlanKnowledge"/>).
+    /// </summary>
+    public static event Action<PhobosAttackPlan>? StageReached;
+
+    internal static void TellReached(PhobosAttackPlan plan) => StageReached?.Invoke(plan);
 
     static bool On => FrameworkMod.Settings.factionsPlanAttacks;
 
@@ -269,6 +280,7 @@ public static class AttackPlans
             if (float.IsInfinity(plan.tiles) || float.IsNaN(plan.tiles)) plan.tiles = 0f;
             plan.Reach(PlanStage.Look, now);
             store.AddPlan(plan);
+            TellReached(plan);
             if (Seen.Wants("world.attack-plan-made", null, cause.Reason.defName))
                 Seen.Note("world.attack-plan-made", null, faction.Name + " from " + town.LabelCap + " against " + map.Parent?.LabelCap + ", for " + cause.Words, cause.Reason.defName);
             return plan;

@@ -148,6 +148,34 @@ public static class KnowledgeRule
         return over;
     }
 
+    /// <summary>
+    /// What one knower knew, another knows from now on (Framework 0.1002.0; SI35 in docs/development/signals-intelligence-ledger.md): for a knower that had two
+    /// names. Where both held the same fact by the same way, the newer stays; facts learned by different ways are never merged, as each way is a source of
+    /// its own. Doing it twice changes nothing. The number renamed or dropped.
+    /// </summary>
+    public static int Rename<T>(List<T> facts, Knower from, Knower to) where T : KnownFact
+    {
+        if (from == to) return 0;
+        int changed = 0;
+        for (int i = facts.Count - 1; i >= 0; i--)
+        {
+            T fact = facts[i];
+            if (fact.Knower != from) continue;
+            changed++;
+            int other = facts.FindIndex(one => one.Knower == to && one.Subject == fact.Subject && one.way == fact.way);
+            if (other >= 0 && facts[other].learned >= fact.learned)
+            {
+                facts.RemoveAt(i);
+                continue;
+            }
+            (fact.knowerKind, fact.knower) = (to.Kind, to.Id);
+            if (other < 0) continue;
+            facts.RemoveAt(other);
+            if (other < i) i--;
+        }
+        return changed;
+    }
+
     /// <summary>Whether a fact was learned within <paramref name="ticks"/> of <paramref name="now"/> (a picture's days of use), the edge counting.</summary>
     public static bool LearnedWithin(KnownFact fact, int ticks, int now) => fact.learned >= now - ticks;
 

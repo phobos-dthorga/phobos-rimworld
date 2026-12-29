@@ -84,6 +84,9 @@ public static class RoadTravellers
     /// <summary>Whether every traveller is shown, found out or not (a sender's setting). Null shows only those found out.</summary>
     public static Func<bool>? ShowAll { get; set; }
 
+    /// <summary>Told when a traveller sets out, on the map and named (Framework 0.1002.0): a party on the ground, or a ship, who may be waiting in port for the sea. A raid's column is not one.</summary>
+    public static Action<WorldObject_PhobosRoadTraveller>? SetOut { get; set; }
+
     /// <summary>Told when a traveller reaches the end of its way, before it leaves the map.</summary>
     public static Action<WorldObject_PhobosRoadTraveller>? Arrived { get; set; }
 
@@ -92,6 +95,14 @@ public static class RoadTravellers
 
     /// <summary>Puts a traveller on the world map at the start of its way, or null where the way is too short or the Def is missing.</summary>
     public static WorldObject_PhobosRoadTraveller? Send(WorldObjectDef def, Faction faction, Settlement from, Settlement to, List<PlanetTile> way, float tilesPerDay, string reason)
+    {
+        if (Put(def, faction, from, to, way, tilesPerDay, reason) is not { } traveller) return null;
+        SetOut?.Invoke(traveller);
+        return traveller;
+    }
+
+    /// <summary>The same, telling nobody yet: a ship is named and looks at the sea first.</summary>
+    internal static WorldObject_PhobosRoadTraveller? Put(WorldObjectDef def, Faction faction, Settlement from, Settlement to, List<PlanetTile> way, float tilesPerDay, string reason)
     {
         if (way.Count < 2 || WorldObjectMaker.MakeWorldObject(def) is not WorldObject_PhobosRoadTraveller traveller) return null;
         traveller.SetFaction(faction);

@@ -346,6 +346,8 @@ public static class AirZones
         if (RadioMod.Settings.airZonesFire && AirZoneRule.Fires(enemy && !believed, entry, armed, closing))
             Fire(map, flight, contact, made, enemy, now);
         zones.Add(made);
+        // Radio 0.608.0: whoever called in is on the air, and one seen through called in too, under another's name.
+        if (entry == ZoneEntry.Called || caught) Traffic.TrafficLedger.CalledZone(flight, map, contact.Tile, claim.Claimed);
         if (Seen.Wants("radio.air-zone-call", null, entry.ToString())) Seen.Note("radio.air-zone-call", null, flight.Label(places: false), entry.ToString());
     }
 

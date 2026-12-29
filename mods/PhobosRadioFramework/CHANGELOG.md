@@ -5,6 +5,26 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.608.0] - 2026-12-30 - Draft
+
+A true record of what other factions send by radio (docs/development/signals-intelligence-ledger.md): slice si-s1.2 and slice si-s1.3, rows SI1 and SI2, on the owner's go of 30 Dec 2026 and their cards si-net-band ("A day band and a
+night band") and si-ledger-deals ("Read from the deals already kept"), in one commit with D'thorga Framework 0.1002.0. Every figure in Traffic.xml is agent-authored, for the owner to revise. Nothing reads the
+record yet: the next slice does. No setting is added, removed or given a new default.
+
+### Added
+
+- **The game now keeps a true record of what other factions send by radio**: orders to their fighters, pilots' calls, caravans and ships reporting home, and talk of trade. You see nothing of it yet. It is there for your listeners to hear, in the versions that follow.
+
+### For modders
+
+- PhobosTrafficKindDef describes a kind of message: its net, how many, how long, how well protected. TrafficLedger writes one from your own event, and TrafficLedger.Between says what was on the air.
+- A dev action, Traffic: what was on the air today, writes the last day's messages to the log.
+
+### Save compatibility
+
+- Safe to update mid-game. One list is added to the save, of at most 200 entries for each faction and 60 days. An older version of the mod ignores it, with one harmless error on loading.
+
+
 ## [0.607.0] - 2026-12-30 - Draft
 
 News of a submarine bought from another faction, and trust for a contract kept (docs/development/strategic-submarine-order.md): slice sub-so-s4, rows SO20 and SO21, on the owner's go of 29 Dec 2026, in one commit with

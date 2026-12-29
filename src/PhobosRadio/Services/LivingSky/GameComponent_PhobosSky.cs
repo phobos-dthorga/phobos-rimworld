@@ -74,6 +74,7 @@ public sealed class GameComponent_PhobosSky : GameComponent
             }
             if (now < flight.Ends) continue;
             flights.RemoveAt(i);
+            Traffic.TrafficLedger.Down(flight);
             if (flight.lostShare < 1f) RadarTracks.Burst(flight);
             exchanges.Find(each => each.id == flight.exchange)?.Over(flight);
         }
@@ -136,6 +137,7 @@ public sealed class GameComponent_PhobosSky : GameComponent
         if (flight.exchange == 0 && flight.lookAt < 0 && flights.Count >= SkyTrafficRule.MostAloft || !flight.Way.Known) return null;
         if (flight.def.radio != null) flight.hearAt = SkyHearing.When(flight);
         flights.Add(flight);
+        Traffic.TrafficLedger.Up(flight);
         if (Seen.Wants("radio.sky-flight", null, flight.def.reason.ToString())) Seen.Note("radio.sky-flight", null, flight.Label(places: true), flight.def.reason.ToString());
         if (Seen.On) NoteCraft(flight);
         return flight;

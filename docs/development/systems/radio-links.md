@@ -137,6 +137,13 @@ serves lower order first; a kind that pre-empts puts off the weakest radio of th
 | LocalVoice | VoiceFM | 100 | no | 1 | 5 | Built |
 | Data | DataNarrow | 200 | never served by the ledger | — | — | Built |
 
+### Who sends what: the traffic ledger
+
+Built (Radio 0.608.0, [its record](../signals-intelligence-ledger.md)). `src/PhobosRadio/Traffic/`: other sides' orders, flights, caravans and ships write an **entry** as they happen
+(`TrafficLedger.Write`); trade is read from the deals of world industry (`TrafficDeals`). **`TrafficLedger.Between(from, to)` answers what was on the air**, each message with its band, place, power
+and protection; an ear then weighs it by `LinkBudgetService` like any other link. Kinds, protection and figures are Defs (`Traffic.xml`). A net keeps a day band and a night band for a quadrum
+(`TrafficNets`), picked by `LinkBudgetService.UsualMarginDb`: the ordinary sum under a usual sky, with no storm, flare or jammer. Near ends use VHF or UHF.
+
 ### Bands
 
 From `Bands.xml`. VHF 144–148 MHz; UHF 430–450; air band 117.975–137 and military UHF 225–399.975 (both through the aviation
@@ -240,6 +247,7 @@ jamming**, because both see the same density and the picture needs more.
 | --- | --- |
 | `src/PhobosRadio/Services/LinkBudgetService.cs` | Every link's sum, on a map and between tiles |
 | `src/PhobosRadio/Physics/` | `NoiseFloor`, `LinkSheet` (`LinkMath`, `LinkBudget`, `MarginBands`), `OtherMode`, `DataSpeed`, `Channels`, `PictureRule`, `RelayRule`, `Jamming`, `Coax`, `Amplifier`, `SkyPass`, `Propagation` |
+| `src/PhobosRadio/Traffic/`, `Physics/TrafficRule.cs` | The traffic ledger: what other sides sent, on which net and band |
 | `src/PhobosFramework.World/Rules/PathLossRule.cs` | Free space and the horizon, shared with the Framework |
 | `src/PhobosRadio/Services/RelayNodes.cs` | Repeater chains |
 | `src/PhobosRadio/Services/RadioJamming.cs`, `NoiseService.cs`, `Jammers.cs` | Jamming |
@@ -260,7 +268,8 @@ list is in the settings reference (`python scripts/mod-settings.py`).
 
 ## Saved data and removal
 
-The sums are worked out when asked and never saved. Satellite passes for a day are kept in `SkyTrack`; repeater leases expire.
+The sums are worked out when asked and never saved. Satellite passes for a day are kept in `SkyTrack`; repeater leases expire. The traffic
+ledger is saved: one list, `PhobosTraffic_Entries`, at most 200 entries a faction and 60 days (`python scripts/query-save.py lists traffic`).
 
 ## Tie-ins
 
@@ -286,7 +295,7 @@ Most rows still owe a `perf.py` recording.
 - No crewless aircraft data link yet (EW9, taken up as UA4).
 - Two world scales: see the gotcha and the decision log.
 - Microwave is never jammed.
-- Nothing records who transmitted what, and when. Planned as the traffic ledger, SI1 of [signals intelligence](../signals-intelligence.md).
+- **The traffic ledger records what other sides send, not what the colony sends** (our own calls wait for `si-s11`). Trade can be read back only to the start of this quadrum.
 
 ## Tests
 

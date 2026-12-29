@@ -1,8 +1,8 @@
 # Signals intelligence: keeping, reading and using what the colony hears (29 Dec 2026)
 
-**Status (29 Dec 2026):** its first slice is built (`si-nf-s1`, the flood of recon notices: Framework 0.978.0, Signals and Society 0.591.0); nothing
-else is. Its list is `config/designs/si.json`: one more slice is planned and waits for a go (`si-s1`, [its plan](signals-intelligence-ledger.md)), and
-sixteen are sketches. The owner answered all twelve of its cards the same day ([the answers](#the-cards-and-the-owners-answers)):
+**Status (29 Dec 2026):** its first slice is built (`si-nf-s1`, the flood of recon notices: Framework 0.978.0, Signals and Society 0.591.0); and
+`si-s1`, [the traffic ledger](signals-intelligence-ledger.md) (Framework 0.1002.0, Signals and Society 0.608.0). On 30 Dec 2026 the owner gave a go for `si-s1` to `si-s4`; the rest of
+`config/designs/si.json` are sketches. The owner answered all twelve of its cards the same day ([the answers](#the-cards-and-the-owners-answers)):
 none waits. **An answer is not a go.**
 
 Labels: **[O]** the owner's words or choice · **[A]** the agent's assumption or figure · **[C]** read in our code on 29 Dec 2026 ·
@@ -10,8 +10,7 @@ Labels: **[O]** the owner's words or choice · **[A]** the agent's assumption or
 
 ## Read this first
 
-- **Only the first slice is built**, `si-nf-s1`: [as built](#as-built-29-dec-2026). `si-s1` is planned in full in
-  [the traffic ledger](signals-intelligence-ledger.md) and waits for a go. Every other slice is a sketch and needs its own plan and its own go.
+- **What is built**: `si-nf-s1` ([as built](#as-built-29-dec-2026)) and `si-s1` ([the traffic ledger](signals-intelligence-ledger.md)). Every other slice is a sketch and needs its own plan and its own go.
 - **Rule 5 binds every later slice**: silence when nothing changed, and what is told is gathered. No ear, desk or computer may tell
   the player one thing at a time. The owner refused the first plan of this record over exactly that.
 - **The other side's listening is designed, and off.** All of it sits behind "Others deal as you do", which starts off.
@@ -497,12 +496,12 @@ An answer says how a slice is built, not that it may be: each still needs its ow
 
 ## Slices
 
-The list is `config/designs/si.json`. `si-nf-s1` is built; `si-s1` is firm and waits for one; the rest are sketches.
+The list is `config/designs/si.json`. `si-nf-s1` and `si-s1` are built; the rest are sketches.
 
 | Slice | Name | Rows of this record |
 | --- | --- | --- |
 | `si-nf-s1` | Recon results told once: changes only, gathered; reports keep 50 of a kind | SI56 to SI63 |
-| `si-s1` | Keep what is heard: the ledger and its kinds, watch only ([planned](signals-intelligence-ledger.md), three pieces) | SI1, SI2, SI35 |
+| `si-s1` | Keep what is heard: the ledger and its kinds, watch only ([built](signals-intelligence-ledger.md), 30 Dec 2026) | SI1, SI2, SI35 |
 | `si-s2` | An intercept is a file, and every ear writes it | SI3, SI7, SI8, SI20 |
 | `si-s3` | The intercept desk, and one rule for reading traffic | SI5, SI6, SI18, SI28 |
 | `si-s4` | A satellite hears, bearings close in | SI9, SI10, SI12 |

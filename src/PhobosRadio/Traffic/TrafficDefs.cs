@@ -1,0 +1,123 @@
+using System.Collections.Generic;
+using Phobos.Framework.Defs;
+using RimWorld;
+using Verse;
+
+namespace Phobos.Radio.Traffic;
+
+/// <summary>
+/// One kind of traffic (docs/development/signals-intelligence-ledger.md, SI2): what makes somebody send, how much, on which net and how well kept. A modder adds one in XML;
+/// what writes it is one line at its own event. Kept in saves by its defName as a word, so a kind that is taken away leaves its entries readable.
+/// </summary>
+public class PhobosTrafficKindDef : Def
+{
+    /// <summary>The net's word (Command, Supply, Air, Sea, Trade): with the two factions, it names the net.</summary>
+    public string net = "Command";
+    /// <summary>How many messages: in all, or a day for a run.</summary>
+    public int messages = 1;
+    /// <summary>It goes on until something ends it.</summary>
+    public bool run;
+    /// <summary>How long each message is, in seconds.</summary>
+    public float seconds = 30f;
+    /// <summary>The best protection its senders bother with; what their faction can do may be less. None: in clear.</summary>
+    public PhobosTrafficProtectionDef? protection;
+    /// <summary>It goes on the bands with a guard frequency and on no other: a pilot's.</summary>
+    public bool onAirBand;
+    /// <summary>Bands it may use beside the ordinary ones, where both ends have them: a ship's marine channels.</summary>
+    public List<BandDef> alsoOn = new();
+    /// <summary>What reading it could teach (SI6, SI25): who, where, when, what. Words for the readers to come; nothing uses them yet.</summary>
+    public List<TrafficTeaches> teaches = new();
+
+    public override IEnumerable<string> ConfigErrors()
+    {
+        foreach (string error in base.ConfigErrors()) yield return error;
+        if (net.NullOrEmpty()) yield return "needs a net word";
+        if (messages < 1) yield return "messages must be 1 or more";
+        if (seconds <= 0f) yield return "seconds must be above 0";
+    }
+}
+
+/// <summary>What reading a message could teach.</summary>
+public enum TrafficTeaches
+{
+    Who,
+    Where,
+    When,
+    Goods,
+}
+
+/// <summary>A level of protection a message has (SI2, SI21), from in clear to the one-time pad, in <see cref="order"/>. Kept in saves by its defName as a word.</summary>
+public class PhobosTrafficProtectionDef : Def
+{
+    /// <summary>Its place in the order, the weakest 0.</summary>
+    public int order;
+    /// <summary>The least advanced faction that uses it.</summary>
+    public TechLevel leastTech = TechLevel.Undefined;
+    /// <summary>Whether it can ever be broken. The one-time pad cannot: it is only ever captured (the owner's card N2 of the numbers stations).</summary>
+    public bool breakable = true;
+
+    static List<PhobosTrafficProtectionDef>? inOrder;
+
+    public static List<PhobosTrafficProtectionDef> InOrder
+    {
+        get
+        {
+            if (inOrder != null) return inOrder;
+            inOrder = new List<PhobosTrafficProtectionDef>(DefDatabase<PhobosTrafficProtectionDef>.AllDefsListForReading);
+            inOrder.Sort(static (a, b) => a.order.CompareTo(b.order));
+            return inOrder;
+        }
+    }
+
+    /// <summary>What a message of this kind has when a faction of this level of technology sends it: the lower of the two (SI2). Null only with none loaded.</summary>
+    public static PhobosTrafficProtectionDef? For(PhobosTrafficKindDef kind, TechLevel tech)
+    {
+        List<PhobosTrafficProtectionDef> all = InOrder;
+        if (all.Count == 0) return null;
+        int able = 0;
+        for (int i = 0; i < all.Count; i++)
+            if (all[i].leastTech <= tech) able = i;
+        return all[Physics.TrafficRule.Protection(kind.protection == null ? 0 : all.IndexOf(kind.protection), able)];
+    }
+}
+
+/// <summary>The ledger's figures. One Def; the first loaded wins. Every one is authored [A].</summary>
+public class PhobosTrafficRulesDef : PhobosRulesDef
+{
+    /// <summary>The most entries kept for one faction, and the most days an entry is kept after it ended.</summary>
+    public int entriesPerFaction = 200;
+    public int keepDays = 60;
+    /// <summary>Bands no ordinary net uses: a ship's own, and the broadcasts'. A kind names those it may use beside the rest.</summary>
+    public List<BandDef> notOrdinary = new();
+    /// <summary>The hours of the day the sky is looked at to pick a net's day band and its night band, by the sender's own clock.</summary>
+    public List<int> dayHours = new() { 9, 12, 15 };
+    public List<int> nightHours = new() { 21, 0, 3 };
+    /// <summary>The days of the quadrum looked at.</summary>
+    public List<int> sampleDays = new() { 3, 11 };
+    /// <summary>The most pairs of towns looked at for one net.</summary>
+    public int samplePairs = 3;
+    /// <summary>How many hours a message waits for a band that carries, at most; it is not sent at all after them.</summary>
+    public int waitHours = 24;
+    /// <summary>The least two ends are apart, in metres: two ends on one tile.</summary>
+    public float leastMetres = 2000f;
+    /// <summary>A deal's calls in the quadrum it is struck, and in each later one it runs.</summary>
+    public int dealCallsStruck = 3, dealCallsRunning = 1;
+
+    public static PhobosTrafficRulesDef Current => Current<PhobosTrafficRulesDef>();
+}
+
+[DefOf]
+public static class TrafficDefOf
+{
+    public static PhobosTrafficKindDef PhobosTraffic_ScoutsSent = null!;
+    public static PhobosTrafficKindDef PhobosTraffic_Gathering = null!;
+    public static PhobosTrafficKindDef PhobosTraffic_RaidUnderWay = null!;
+    public static PhobosTrafficKindDef PhobosTraffic_StoodDown = null!;
+    public static PhobosTrafficKindDef PhobosTraffic_Flight = null!;
+    public static PhobosTrafficKindDef PhobosTraffic_ZoneCall = null!;
+    public static PhobosTrafficKindDef PhobosTraffic_PartyOnTheRoad = null!;
+    public static PhobosTrafficKindDef PhobosTraffic_ShipAtSea = null!;
+    public static PhobosTrafficKindDef PhobosTraffic_TradeCall = null!;
+
+    static TrafficDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(TrafficDefOf));
+}

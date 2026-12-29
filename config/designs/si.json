@@ -36,15 +36,14 @@
       "id": "si-s1",
       "name": "Keep what is heard: the traffic ledger and its kinds, watch only; one name for what the colony knows",
       "state": "firm",
-      "go": "waits",
-      "waits": [
-        "best after the parked rw-s6 has landed: it replaces config/save-lists.json and tests/test_save_list_keys.py whole and refuses if either changed; built first, this slice adds its list to that handoff's two copies as well"
-      ],
+      "go": {"date": "2026-12-30", "words": "I want you to go through, si-s1, towards, si-s4, sequentially, if need be. One after the other"},
+      "tests": ["3640", "3641", "3642"],
       "touches": [
         "src/PhobosFramework.World/Knowledge/GameComponent_PhobosKnowledge.cs",
         "src/PhobosFramework.World/Rules/KnowledgeRule.cs",
         "src/PhobosFramework.World/Operations/AttackPlans.cs",
         "src/PhobosFramework.World/WorldMap/RoadTravellers.cs",
+        "src/PhobosFramework.World/WorldMap/SeaTravellers.cs",
         "src/PhobosRadio/Traffic/",
         "src/PhobosRadio/Physics/TrafficRule.cs",
         "src/PhobosRadio/Services/AirZones.cs",
@@ -68,24 +67,20 @@
         {
           "id": "si-s1.1",
           "name": "One name for what the colony knows, with old saves converted once",
-          "rows": [
-            "SI35"
-          ]
+          "built": [{"mod": "PhobosFramework", "version": "0.1002.0"}],
+          "rows": ["SI35"]
         },
         {
           "id": "si-s1.2",
           "name": "The ledger, its saved list, and its kinds and levels of protection as data",
-          "rows": [
-            "SI1",
-            "SI2"
-          ]
+          "built": [{"mod": "PhobosRadioFramework", "version": "0.608.0"}],
+          "rows": ["SI1", "SI2"]
         },
         {
           "id": "si-s1.3",
           "name": "What writes it: plans, flights, caravans and ships; trade read from the deals",
-          "rows": [
-            "SI1"
-          ]
+          "built": [{"mod": "PhobosFramework", "version": "0.1002.0"}, {"mod": "PhobosRadioFramework", "version": "0.608.0"}],
+          "rows": ["SI1"]
         }
       ]
     },

@@ -34,7 +34,11 @@ public sealed class PhobosKnownFact : KnownFact, IExposable
 /// <summary>The numbers the kit names knowers and subjects by, from the game's own.</summary>
 public static class Known
 {
-    public static Knower Of(Faction faction) => new(KnowerKind.Faction, faction.loadID);
+    /// <summary>
+    /// A faction as a knower. <b>The player's is the colony</b> (Framework 0.1002.0; SI35 in docs/development/signals-intelligence-ledger.md): one knower has one
+    /// name, whichever sensor learned the fact. Every knower that is a faction is made here (the code guard "faction-knower").
+    /// </summary>
+    public static Knower Of(Faction faction) => faction.IsPlayer ? Knower.Colony : new(KnowerKind.Faction, faction.loadID);
 
     public static Subject Of(Thing thing) => new(SubjectKind.Thing, thing.thingIDNumber);
 
@@ -43,9 +47,10 @@ public static class Known
 
     public static Subject Of(WorldObject place) => new(SubjectKind.WorldObject, place.ID);
 
-    /// <summary>The faction a fact's knower is, while it is in the game; null for any other knower.</summary>
+    /// <summary>The faction a fact's knower is, while it is in the game: the player's for what the colony knows; null for a town, a site or a faction gone.</summary>
     public static Faction? FactionOf(KnownFact fact)
     {
+        if (fact.Knower == Knower.Colony) return Faction.OfPlayerSilentFail;
         if (fact.knowerKind != KnowerKind.Faction) return null;
         foreach (Faction faction in Find.FactionManager.AllFactionsListForReading)
             if (faction.loadID == fact.knower) return faction;
@@ -246,6 +251,8 @@ public sealed class GameComponent_PhobosKnowledge : GameComponent
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         facts ??= new List<PhobosKnownFact>();
         facts.RemoveAll(static fact => fact == null);
+        // Framework 0.1002.0 (SI35): what was filed under the player's faction is the colony's. Safe to do at every load.
+        if (Faction.OfPlayerSilentFail is { } player) KnowledgeRule.Rename(facts, new Knower(KnowerKind.Faction, player.loadID), Knower.Colony);
         bySubject = null;
     }
 }

@@ -96,6 +96,26 @@ public class KnowledgeRuleTests
     }
 
     [Fact]
+    public void AKnowerWithTwoNamesKeepsTheNewerFactAndEveryWay()
+    {
+        Knower player = new(KnowerKind.Faction, 7);
+        static KnownFact Colony(int subject, string way, int learned) => new() { knowerKind = KnowerKind.Colony, subjectKind = SubjectKind.Thing, subject = subject, way = way, learned = learned };
+        var facts = new List<KnownFact>
+        {
+            Fact(7, 1, "bearing", 10, KnowledgeRule.Never), Colony(1, "bearing", 20),   // both names, the colony's newer
+            Colony(2, "sonar", 5), Fact(7, 2, "sonar", 30, KnowledgeRule.Never),         // both names, the faction's newer
+            Fact(7, 1, "picture", 15, KnowledgeRule.Never),                               // another way: a source of its own
+            Fact(8, 1, "bearing", 40, KnowledgeRule.Never),                               // another faction's
+        };
+        Assert.Equal(3, KnowledgeRule.Rename(facts, player, Knower.Colony));
+        Assert.Equal(new[] { "1 bearing 20", "2 sonar 30", "1 picture 15" },
+            facts.FindAll(static fact => fact.Knower == Knower.Colony).ConvertAll(static fact => fact.subject + " " + fact.way + " " + fact.learned));
+        Assert.Single(facts, static fact => fact.knowerKind == KnowerKind.Faction);
+        Assert.Equal(0, KnowledgeRule.Rename(facts, player, Knower.Colony));
+        Assert.Equal(4, facts.Count);
+    }
+
+    [Fact]
     public void APictureIsOfUseWithinItsDaysTheEdgeCounting()
     {
         // As WatcherSightings.Fresh did: taken >= now - fresh days.

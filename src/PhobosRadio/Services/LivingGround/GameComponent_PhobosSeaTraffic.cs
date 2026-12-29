@@ -181,6 +181,8 @@ public static class SeaTraffic
     /// <summary>The sea changed a known ship's plans (LR42): a line of the radio log, as the harbour's talk would carry it.</summary>
     internal static void Weathered(WorldObject_PhobosShip ship, string what)
     {
+        // Radio 0.608.0: the wait in port is over, so she reports as any ship that sails.
+        if (what == WorldObject_PhobosShip.LogSailed) Traffic.TrafficLedger.SetOut(ship);
         if (!ship.Found) return;
         NamedArgument name = ship.ShipName.Named("SHIP"), home = ship.fromName.Named("PORT"), to = ship.toName.Named("TO"),
             waves = ship.Rough.Waves.ToString("0.0").Named("WAVES");
@@ -198,6 +200,7 @@ public static class SeaTraffic
     /// <summary>She came in to the far port: the radio log says so for a ship the colony knows of. Her trade by sea was counted by the economy already.</summary>
     internal static void Arrived(WorldObject_PhobosShip ship)
     {
+        Traffic.TrafficLedger.TripOver(ship);
         // LR49 (Radio 0.440.0): her food landed eases a port whose harvest failed, whether or not the colony knows of her.
         if (!ship.Homeward && ship.to != null) LivingEconomy.FedBySea(ship.to, ship.CargoNow[CargoKind.Food], ship.ShipName);
         if (!ship.Found) return;

@@ -1141,6 +1141,29 @@
           "why": "thanks for a promise the colony kept, or word that it did not"
         }
       ]
+    },
+    {
+      "id": "faction-knower",
+      "rule": "A faction as somebody who knows something is made in one place, which gives the player's faction the colony's name: with two names for one knower, a page that asks for all the colony knows misses half (SI35, Framework 0.1002.0).",
+      "use": "Known.Of(faction) (src/PhobosFramework.World/Knowledge/GameComponent_PhobosKnowledge.cs)",
+      "pattern": "\\bnew\\s*(?:Knower\\s*)?\\(\\s*KnowerKind\\.Faction\\b",
+      "files": [
+        "src/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosFramework.World/Knowledge/GameComponent_PhobosKnowledge.cs",
+          "why": "the shared place itself, and the once-over that renames what older saves filed under the player's faction"
+        },
+        {
+          "path": "src/PhobosFramework.World/Skies/WorldComponent_PhobosSkies.cs",
+          "why": "the hand-over of the old list of radars heard, which holds a faction's number alone; the kit renames the player's as the save loads"
+        },
+        {
+          "path": "src/PhobosRadio/Services/EmitterHunt.cs",
+          "why": "a hunter nobody can name any more is the number -1, no faction"
+        }
+      ]
     }
   ]
 }

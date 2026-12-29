@@ -92,11 +92,12 @@ public static class SeaTravellers
     public static WorldObject_PhobosShip? Send(WorldObjectDef def, Faction faction, Settlement from, Settlement to, List<PlanetTile> lane, float tilesPerDay, string reason)
     {
         if (!typeof(WorldObject_PhobosShip).IsAssignableFrom(def.worldObjectClass)) return null;
-        if (RoadTravellers.Send(def, faction, from, to, lane, tilesPerDay, reason) is not WorldObject_PhobosShip ship) return null;
+        if (RoadTravellers.Put(def, faction, from, to, lane, tilesPerDay, reason) is not WorldObject_PhobosShip ship) return null;
         ship.Named(SeaTravellerDefOf.PhobosSea_ShipNames);
         ship.Log(WorldObject_PhobosShip.LogSailed, from.LabelCap);
         // LR42: before she sails, the sea ahead decides whether she waits in port.
         ship.LookAtSea();
+        RoadTravellers.SetOut?.Invoke(ship);
         return ship;
     }
 }
