@@ -1137,6 +1137,9 @@ that mod's own field in a tie-in.
 **Ours:** the missile-defence guns of the IRBM mod counted as radio noise at full power day and night from 0.158.0 on, in a rule written for them by name. Found on 27 Dec 2026 by
 reading their class, and fixed in 0.563.1 with the rule doors use, as they wait nearly all the time.
 
+**The other way round:** a rule for guns that also catches what is no gun. A flight mod's searchlight is a turret with a range of 40, so our rule that a gun must reach the ground from the air
+stopped the lamp being aimed. Fixed on 30 Dec 2026 (Framework 0.1007.2). Before you patch every turret, list the ones that never fire.
+
 ## A speed-up counted twice
 
 **What you see.** A machine works far faster than its description says. There's no error, and everything else about it is right.

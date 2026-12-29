@@ -294,7 +294,8 @@ Framework 0.989.0 ([airmanship](../airmanship.md#what-am-s4-built-and-how-it-dif
   for something else, from a weapon that cannot reach her, passes beneath. Nobody goes after an aircraft their weapon could never reach.
   **Aircraft on another author's flight count as 60 m up at full climb** (0.1006.0, `OthersAloft`: looked over once a second while something asks).
   **A burst on the ground does not reach her** (0.1006.0, `HeightBursts`, on `DamageWorker.ExplosionDamageThing`), nor do its fragments, nor a lobbed
-  shell meant for something else. A burst that went off at her does, and so does one whose radius covers the line.
+  shell meant for something else. A burst that went off at her does, and so does one whose radius covers the line. **A turret that is only a lamp is no gun**
+  (0.1007.2, `HeightReach.OnlyLights`): height takes nothing from it.
 - **The salvo** ("Chaff and flares"): 2 cartridges for +0.25 for 600 ticks, in the air, with dispensers working.
 - **Lopsided thrust** ("Lopsided thrust unsettles twin jets", on): asymmetry from each engine's output and arm; dodge × (1 − yaw ×
   asymmetry) and fuel × (1 + yaw × 0.5 × asymmetry), authored. On the C-17 and the thrust pods it moves fuel only.

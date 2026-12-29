@@ -33,35 +33,6 @@
    "asked": "2026-12-30"
   },
   {
-   "id": "gp-others-short-guns",
-   "question": "Should the guns of helicopters from other mods reach further, so that they can hit the ground from the air again?",
-   "context": "Every aircraft in the air now counts as 60 metres up with Combat Extended, as you chose. A gun must reach more than 40 cells to touch the ground from there. The Hind's machine guns and grenade launcher (32 to 40 cells) and the Mongoose's gun pods (36) no longer do. The chin guns of the Mongoose, the Apache and the SuperCobra reach only 9 to 13 cells along the ground. Rockets, guided missiles and bombs still work, and so do the strafing runs of the A-10, the Su-25 and the Harrier. Our Osprey's and Spartan's own guns reach the ground.",
-   "options": [
-    {
-     "id": "raise",
-     "label": "Yes, as real ones reach",
-     "detail": "D'thorga Patches gives each of those guns the range Combat Extended gives the same gun on the ground, or on our own aircraft, with Combat Extended only. Raiders' helicopters get it too, so a Hind overhead is dangerous again."
-    },
-    {
-     "id": "lower",
-     "label": "Count them lower instead",
-     "detail": "Their aircraft count as 30 metres up. A 40-cell gun then reaches about 35 cells along the ground, and more of your own guns reach them."
-    },
-    {
-     "id": "leave",
-     "label": "Leave them",
-     "detail": "Those helicopters fight from the air with rockets and missiles alone, and their guns are for use on the ground."
-    }
-   ],
-   "lean": "raise",
-   "why": "A Hind whose guns cannot reach the ground is not a Hind. Real ones fire from a kilometre away and more, so the short range is the game's, not the gun's.",
-   "from": "docs/development/aircraft-protection.md",
-   "asked": "2026-12-30",
-   "slices": [
-    "gp-s5"
-   ]
-  },
-  {
    "id": "si-numbers-who",
    "question": "Which factions run a numbers station: any with an enemy, or only those at war or planning an attack?",
    "context": "Since Signals and Society 0.610.0 numbers stations are on the air: a voice on shortwave that reads figures to spies nobody sees. Your earlier card said that each industrial faction with spies, client states or wars runs one, by real events. Nobody has spies yet, so the build takes a faction with any enemy: four lists a day in peace, more for each war and each attack it plans.",

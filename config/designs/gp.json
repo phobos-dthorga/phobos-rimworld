@@ -201,11 +201,23 @@
           "id": "gp-s5.3",
           "name": "Every author's aircraft counts as 60 metres up, both ways, and a burst on the ground reaches none of them",
           "rows": ["GP3"],
-          "tests": ["3761", "3762", "3763"],
+          "tests": ["3761", "3763"],
           "built": [
             {
               "mod": "PhobosFramework",
               "version": "0.1006.0"
+            }
+          ]
+        },
+        {
+          "id": "gp-s5.4",
+          "name": "The guns of other authors' helicopters reach the ground from the air again",
+          "rows": ["GP3"],
+          "tests": ["3762", "3768", "3769", "3770"],
+          "built": [
+            {
+              "mod": "PhobosPatches",
+              "version": "0.70.0"
             }
           ]
         }

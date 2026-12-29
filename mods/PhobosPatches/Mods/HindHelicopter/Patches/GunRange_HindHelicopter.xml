@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!--
+    The Hind's guns reach the ground from the air (0.70.0; the owner's card gp-others-short-guns, 30 Dec 2026: "Yes, as real ones reach"; docs/development/aircraft-protection.md, GP3).
+
+    With Combat Extended an aircraft in the air is 60 m up, 40 cells, and a gun must reach the straight line down (D'thorga Framework 0.1006.0). Its machine guns and its grenade launcher reached 32 to 40 cells, so none of them touched the ground from there. Each now reaches as far as Combat
+    Extended's own gun of the same round does on the ground, or as our own aircraft's where it has none. With Combat Extended only: without it, height counts for nothing and the
+    author's ranges stand. How hard and how straight they shoot is still the author's. Raiders' helicopters get it too.
+  -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Combat Extended</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <!-- 7.62x54 mmR: 62, as the PKM machine gun in Combat Extended's own patches. -->
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/Vehicles.VehicleTurretDef[defName="Hind_ChinMG"]/maxRange</xpath>
+          <value>
+            <maxRange>62</maxRange>
+          </value>
+        </li>
+        <!-- 12.7x108 mm: 75, as the DShK and the NSV there. -->
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/Vehicles.VehicleTurretDef[defName="Hind_ChinHMG"]/maxRange</xpath>
+          <value>
+            <maxRange>75</maxRange>
+          </value>
+        </li>
+        <!-- 30x29 mm grenades: 62, as Combat Extended's own AGS-30. -->
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/Vehicles.VehicleTurretDef[defName="Hind_ChinGL"]/maxRange</xpath>
+          <value>
+            <maxRange>62</maxRange>
+          </value>
+        </li>
+        <!-- 30x165 mm: Combat Extended has no gun for it. 75, as the 30 mm gun of our C-27J [A]. It reached 45, less than its own machine guns do now. -->
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/Vehicles.VehicleTurretDef[defName="Hind_NoseCannon"]/maxRange</xpath>
+          <value>
+            <maxRange>75</maxRange>
+          </value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+
+</Patch>

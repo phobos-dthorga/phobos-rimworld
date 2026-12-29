@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!--
+    The Mongoose's guns reach the ground from the air (0.70.0; the owner's card gp-others-short-guns, 30 Dec 2026: "Yes, as real ones reach"; docs/development/aircraft-protection.md, GP3).
+
+    With Combat Extended an aircraft in the air is 60 m up, 40 cells, and a gun must reach the straight line down (D'thorga Framework 0.1006.0). Its gun pods reached 36 cells and its nose cannon 41, so the pods never touched the ground from there and the cannon only within 9 cells. Each now reaches as far as Combat
+    Extended's own gun of the same round does on the ground, or as our own aircraft's where it has none. With Combat Extended only: without it, height counts for nothing and the
+    author's ranges stand. How hard and how straight they shoot is still the author's. Raiders' helicopters get it too.
+  -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Combat Extended</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <!-- 7.62x51 mm: 62, as Combat Extended's own machine guns and our Osprey's. -->
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/Vehicles.VehicleTurretDef[defName="Mongoose_GunPods"]/maxRange</xpath>
+          <value>
+            <maxRange>62</maxRange>
+          </value>
+        </li>
+        <!-- 20x102 mm: 62, as the rotary 20 mm guns in Combat Extended's patches. Its heavy autocannon turret reaches 78, which would outreach this helicopter's own missiles (72) [A]. -->
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/Vehicles.VehicleTurretDef[defName="Mongoose_ChinCannon"]/maxRange</xpath>
+          <value>
+            <maxRange>62</maxRange>
+          </value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+
+</Patch>

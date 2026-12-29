@@ -15,7 +15,7 @@ Nutrient Paste Expanded**'s drippers.
 One of House D'thorga's mods (also spelt dthorga). It replaces two earlier mods, merged into it on 7 November 2026: **D'thorga
 Vehicle Patches** and **D'thorga Missile Patches** ([why](../../docs/development/archive/mod-consolidation.md)).
 
-Version 0.69.0, built 29 December 2026 for House D'thorga.
+Version 0.70.0, built 30 December 2026 for House D'thorga.
 
 **How to play with it is in the player guide's [Patches chapter](../../docs/player-guide/patches.md).**
 
@@ -90,7 +90,7 @@ One line each; the guide's [Patches chapter](../../docs/player-guide/patches.md)
   fully beside RimPacts, and its sortie's map stays open.
 - **UH-60M Black Hawk, C-17 Globemaster III, Close Air Support's A-10 and Su-25, the Chinook, the Caracal, the Griffon, the Hind,
   the Mongoose, the Apache, the Alligator, the SuperCobra, the C-130 and the C-295**: built from real parts by role; the helicopters' flares are loaded
-  under Rearm and refuel too.
+  under Rearm and refuel too. With Combat Extended their guns reach the ground from the air.
 - **With Combat Extended**: bombs, missiles and jamming pods that cost what they weigh, each bomb on a steel bomb case; bombs and
   rockets at The Dead Man's Switch's ammunition fabricator; soldiers who go back to their own guns, and sidearms that stop looping
   with Simple Sidearms; a temporary guard for ammo sets that would stop Combat Extended's ammo setup; and turrets left "already

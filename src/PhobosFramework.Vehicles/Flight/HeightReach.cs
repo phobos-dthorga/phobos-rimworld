@@ -73,8 +73,28 @@ public static class HeightReach
 
     /// <summary>The same for a vehicle's gun.</summary>
     public static string? WhyNot(VehicleTurret turret, LocalTargetInfo target) =>
-        turret.MaxRange >= VehicleTurret.DefaultMaxRange || FallsFromAbove(turret) ? null
+        turret.MaxRange >= VehicleTurret.DefaultMaxRange || NeedsNoLine(turret) ? null
             : WhyNot(turret.MaxRange, (target.Cell.ToVector3Shifted() - turret.TurretLocation).MagnitudeHorizontal(), turret.vehicle, target);
+
+    /// <summary>What height does not shorten: what falls from an aircraft, and a turret that carries a lamp and no gun.</summary>
+    public static bool NeedsNoLine(VehicleTurret turret) => FallsFromAbove(turret) || OnlyLights(turret);
+
+    /// <summary>
+    /// Whether this turret is a searchlight (Framework 0.1007.2). Other flight mods aim a lamp as a turret with a range of 40, which height would leave nothing of.
+    /// Known by its class's name, its bases' too, since those mods are optional. Never by an empty magazine: Vehicle Framework reads that as a gun that needs no loading.
+    /// </summary>
+    public static bool OnlyLights(VehicleTurret turret)
+    {
+        Type own = turret.GetType();
+        if (own == typeof(VehicleTurret)) return false;
+        if (lamps.TryGetValue(own, out bool lamp)) return lamp;
+        for (Type? type = own; type != null && !lamp; type = type.BaseType) lamp = type.Name == LampClass;
+        return lamps[own] = lamp;
+    }
+
+    const string LampClass = "SearchlightTurret";
+
+    static readonly Dictionary<Type, bool> lamps = new();
 
     /// <summary>What drops or lobs from an aircraft has no line to cover: it falls.</summary>
     public static bool FallsFromAbove(VehicleTurret turret) =>
@@ -162,7 +182,14 @@ static class HeightReach_Turret
     {
         if (!__result || !HeightReach.On || __instance.MaxRange >= VehicleTurret.DefaultMaxRange) return;
         float height = HeightReach.Between(__instance.vehicle, target.Thing);
-        if (height <= 0f || HeightReach.FallsFromAbove(__instance)) return;
+        if (height <= 0f) return;
+        if (HeightReach.OnlyLights(__instance))
+        {
+            if (HeightReach.Aloft(__instance.vehicle) > 0f && Seen.Wants("aircraft.searchlight-aimed-down", __instance.vehicle))
+                Seen.Note("aircraft.searchlight-aimed-down", __instance.vehicle, values: new List<KeyValuePair<string, double>> { new("height", height) });
+            return;
+        }
+        if (HeightReach.FallsFromAbove(__instance)) return;
         float ground = (target.Cell.ToVector3Shifted() - __instance.TurretLocation).MagnitudeHorizontal();
         if (HeightReachRule.Reaches(__instance.MaxRange, ground, height)) return;
         __result = false;
@@ -285,7 +312,7 @@ static class HeightReach_Ring
     {
         __state = float.NaN;
         if (drawing || !HeightReach.On || __instance.def.maxRange <= 0f || __instance.def.maxRange >= VehicleTurret.DefaultMaxRange || HeightReach.Aloft(__instance.vehicle) <= 0f
-            || HeightReach.FallsFromAbove(__instance)) return;
+            || HeightReach.NeedsNoLine(__instance)) return;
         __state = __instance.def.maxRange;
         drawing = true;
         // Never nought: Vehicle Framework reads that as no end to its range.

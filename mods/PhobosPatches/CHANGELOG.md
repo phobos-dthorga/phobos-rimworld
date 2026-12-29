@@ -6,6 +6,20 @@ says the owner tested it.
 
 ## [Unreleased]
 
+## [0.70.0] - 2026-12-30 - Draft
+
+The guns of potemkinvillager's helicopters reach the ground from the air again: slice gp-s5.4 (docs/development/aircraft-protection.md, GP3), on the owner's answer of 30 Dec 2026 to card gp-others-short-guns, "Yes, as real ones reach". The transport helicopters' door guns, which the card did not name, are included. The 20 mm, 30x113 mm and 30x165 mm guns'
+ranges, and how near the Apache, the Alligator and the SuperCobra fly in, are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Changed
+
+- **With Combat Extended, helicopters' guns can hit the ground from the air again.** The Hind, the Mongoose, the Apache, the Alligator, the SuperCobra, and the door guns of the Chinook, the Caracal and the Griffon now reach as far as the same guns do on the ground: 62 cells, or 75 for the heavy ones. From the air that leaves 47 or 63 cells along the ground. **Raiders' helicopters have them too.**
+- **Sent at an enemy out of reach, the Apache, the Alligator and the SuperCobra fly in closer**, to 60 percent of their gun's range instead of 80, so that it reaches when they get there.
+
+### Save compatibility
+
+- Safe to add or remove at any time; it saves nothing. Without Combat Extended nothing changes.
+
 ## [0.69.0] - 2026-12-29 - Draft
 
 A temporary fix for a fault in Altered Carbon 2: ReSleeved (docs/development/temporary-patches.md, row 36), on the owner's word of 29 Dec 2026: "Yes, add the guard and draft the report". Its author is active, so the fix comes out when theirs does.

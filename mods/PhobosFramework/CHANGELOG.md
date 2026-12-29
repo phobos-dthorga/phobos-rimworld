@@ -4,6 +4,18 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1007.2] - 2026-12-30 - Draft
+
+A fault of 0.1006.0 found while the card gp-others-short-guns was answered (docs/development/aircraft-protection.md, "What gp-s5 built", row GP3). It was found by reading the code. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **With Combat Extended, a helicopter's searchlight can be aimed at the ground from the air again.** The searchlights of the Chinook, the Caracal and the Griffon, their author's own, were held to a gun's reach, which left nothing of it, and the C-295's reached less far. Light has no such limit now.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Nothing new is saved.
+
 ## [0.1007.1] - 2026-12-30 - Draft
 
 Height protection from bursts, put right (docs/development/aircraft-protection.md, "What gp-s5 built", row GP3): faults of 0.1006.0 found by a second reading of its code. No setting is added, removed or given a new default.

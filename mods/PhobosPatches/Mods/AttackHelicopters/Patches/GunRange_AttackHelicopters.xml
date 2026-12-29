@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!--
+    The guns of the Apache, the Alligator and the SuperCobra reach the ground from the air (0.70.0; the owner's card gp-others-short-guns, 30 Dec 2026: "Yes, as real ones reach"; docs/development/aircraft-protection.md, GP3).
+
+    With Combat Extended an aircraft in the air is 60 m up, 40 cells, and a gun must reach the straight line down (D'thorga Framework 0.1006.0). Their cannons reached 41 to 48 cells, which leaves 9 to 27 along the ground. Each now reaches as far as Combat
+    Extended's own gun of the same round does on the ground, or as our own aircraft's where it has none. With Combat Extended only: without it, height counts for nothing and the
+    author's ranges stand. How hard and how straight they shoot is still the author's. Raiders' helicopters get it too.
+
+    Sent by hand at an enemy out of reach, these helicopters fly in to a share of their gun's range by themselves. The author's share, 0.8, is counted along the ground, and from 60 m up it would
+    stop them short of where the gun reaches. 0.6 brings them well inside it (37 of 47 cells, and 45 of 63).
+  -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Combat Extended</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <!-- 20x102 mm: 62, as the rotary 20 mm guns in Combat Extended's patches. 30x113 mm: Combat Extended has no gun for it, and it is the slower round, so 62 too [A], short of the Hellfire's 72. -->
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/Vehicles.VehicleTurretDef[defName="AH1W_ChinGun" or defName="AH64_ChinGun"]/maxRange</xpath>
+          <value>
+            <maxRange>62</maxRange>
+          </value>
+        </li>
+        <!-- 30x165 mm: 75, as the Hind's [A]. -->
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/Vehicles.VehicleTurretDef[defName="Ka52_Cannon"]/maxRange</xpath>
+          <value>
+            <maxRange>75</maxRange>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/Vehicles.VehicleTurretDef[defName="AH1W_ChinGun" or defName="AH64_ChinGun" or defName="Ka52_Cannon"]/modExtensions/li[@Class="VTOLSupplemental.Rotorcraft.CloseToRangeExtension"]/rangeShare</xpath>
+          <value>
+            <rangeShare>0.6</rangeShare>
+          </value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+
+</Patch>

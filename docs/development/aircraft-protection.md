@@ -1,6 +1,6 @@
 # Protection for our aircraft: a Spartan gunship that survives (29 Dec 2026)
 
-**Status (30 Dec 2026):** designed, rows GP1 to GP26. **Built last: heat suppressors on the Spartan's exhausts, GP1 (slice `gp-s6`; Framework 0.1000.0, Vehicles 0.198.0, its painted icon 0.198.1); [what was built](#what-gp-s6-built).** **Built before them: the Spartan's menu on the Osprey, GP24 (slice `gp-s8`; Framework 0.999.0, Vehicles 0.197.0, and its titanium and what it has from new Framework 0.1007.0, Vehicles 0.199.0); [what was built](#what-gp-s8-built).** **Built before it: height is armour, GP3 to GP5 (slice `gp-s5`; Framework 0.998.0, and for every author's aircraft and against bursts on the ground 0.1006.0); [what was built](#what-gp-s5-built); and the Spartan's titanium tubs and heavy engine guards, GP19 (slice `gp-s7`; Vehicles 0.196.0); [what was built](#what-gp-s7-built).**
+**Status (30 Dec 2026):** designed, rows GP1 to GP26. **Built last: heat suppressors on the Spartan's exhausts, GP1 (slice `gp-s6`; Framework 0.1000.0, Vehicles 0.198.0, its painted icon 0.198.1); [what was built](#what-gp-s6-built).** **Built before them: the Spartan's menu on the Osprey, GP24 (slice `gp-s8`; Framework 0.999.0, Vehicles 0.197.0, and its titanium and what it has from new Framework 0.1007.0, Vehicles 0.199.0); [what was built](#what-gp-s8-built).** **Built before it: height is armour, GP3 to GP5 (slice `gp-s5`; Framework 0.998.0, and for every author's aircraft and against bursts on the ground 0.1006.0, with their helicopters' guns made to reach by Patches 0.70.0); [what was built](#what-gp-s5-built); and the Spartan's titanium tubs and heavy engine guards, GP19 (slice `gp-s7`; Vehicles 0.196.0); [what was built](#what-gp-s7-built).**
 **Built before them: fuel tanks that survive, for any vehicle, GP12 to GP15 (slice `gp-s2`; Framework 0.977.0, Vehicles 0.192.0); [what was built](#what-gp-s2-built).** **Built: her armour, GP6 to GP11 with GP20, GP21's first two goods and GP23's raiders (slice `gp-s1`; Framework 0.975.0, Vehicles 0.190.0), with
 borrowed icons on three of the five kits until their own are picked (piece `gp-s1.2`; the two goods have theirs since Vehicles 0.192.5, piece `gp-s1.3`, the crew armour and the heavy crew plates since 0.198.1, piece `gp-s1.4`); [what was built](#what-gp-s1-built). Built too: her fire bottles and cable controls, GP16 and GP17 (slices `gp-s3` and `gp-s4.1`; Framework 0.976.0, Vehicles 0.191.0);
 [what was built](#what-gp-s3-and-gp-s4-built).** Not built: everything else. Its slices are in
@@ -52,6 +52,7 @@ By question card, 29 Dec 2026. Every option offered is listed; the agent's lean 
 | A shell or a rocket bursts on the ground beneath an aircraft 60 metres up. Should it hurt the aircraft (GP3; card `gp-height-bursts`, 30 Dec 2026)? | Yes, as now · **No, with Combat Extended** | No, with Combat Extended |
 | Should the Osprey get the titanium tubs and heavy engine guards too (GP24; card `gp-osprey-tubs`, 30 Dec 2026)? | **No, the Spartan only** · Yes, both | **Yes, both** (not the agent's lean) |
 | Every real Osprey leaves the factory with fire extinguishing, self-sealing tanks filled with nitrogen, and heat suppressors. Should ours (GP24; card `gp-osprey-from-new`, 30 Dec 2026)? | **All of them, from new** · Heat suppressors only · Nothing from new | All of them, from new |
+| Should the guns of helicopters from other mods reach further, so that they can hit the ground from the air again (GP3; card `gp-others-short-guns`, 30 Dec 2026)? | **Yes, as real ones reach** · Count them lower instead (30 m) · Leave them | Yes, as real ones reach |
 | "Leaking fuel feeds a vehicle fire" is a setting, off by default. Your rule of 16 Dec 2026 says that leaks and fire need none. What shall it be? (`gp-s2`) | **Always on, with the setting removed** · On by default, with the setting kept · Off by default, as it is | Always on, setting removed |
 
 The first row was answered in the session; the next eight in D'thorga Companion the same day, and the last four in `gp-s2`'s session, that day too. **An answer is not a go**: no slice is built on these until the owner gives its go. (`gp-s2` had its go: the owner started its session.)
@@ -71,7 +72,7 @@ The other two cards of the session are about the Spook, and are in [her record](
 | Owner, 8 Dec 2026 ([VehicleRaid tie-in](vehicleraid-tie-in.md), VR7) | Raiders get the "C-27J with its gun kit", for outlanders and pirates | **Kept.** GP23 adds a protected Spartan of theirs in richer raids only (the owner's card `gp-raiders-protected`) |
 | Owner's card, 15 Dec 2026 ([faction attacks](faction-attacks.md), FA75) | A commander's memory may weigh his next plan: yes, with a setting, on | **Kept**: "they learn" (GP25) joins that design and adds no card of its own |
 
-The five cards asked on 29 Dec 2026 are answered, in the first table of this section. `gp-s5`'s two and `gp-s8`'s two of 30 Dec 2026 are answered there too. **One waits from what they built**: `gp-others-short-guns` ([what was built](#what-gp-s5-built)).
+The five cards asked on 29 Dec 2026 are answered, in the first table of this section. `gp-s5`'s two and `gp-s8`'s two of 30 Dec 2026 are answered there too. So is the one that came of what they built, `gp-others-short-guns`: other authors' helicopter guns reach the ground again ([what was built](#what-gp-s5-built)).
 
 ## The real thing
 
@@ -511,7 +512,7 @@ titanium tier and all three things from new is the owner's [O]; every figure her
 ## What gp-s5 built
 
 Slice `gp-s5` (Framework 0.998.0; the owner's go of 30 Dec 2026, by starting its session: "go through, gp-s5, towards, gp-s6, sequentially"). The figures are GP3's and GP4's; the rest is
-the agent's [A]. Test rows 3600 to 3605, and 3761 to 3763 for what 0.1006.0 added. **Not seen**: none of it was watched in the running game by the agent.
+the agent's [A]. Test rows 3600 to 3605, 3761 to 3763 for what 0.1006.0 added, and 3762 with 3768 to 3770 for the guns. **Not seen**: none of it was watched in the running game by the agent.
 
 | What | How it was built |
 | --- | --- |
@@ -526,6 +527,7 @@ the agent's [A]. Test rows 3600 to 3605, and 3761 to 3763 for what 0.1006.0 adde
 - **Every author's aircraft, both ways** [O, card `gp-height-others`: "All, both ways"; Framework 0.1006.0, piece `gp-s5.3`]. An aircraft that flies by another author's mod does not say how high it is in
   metres. It counts as 60 m up at full climb, as ours do, and less while it climbs or lands [A]. `OthersAloft` finds them: it looks over the maps once a second, and only while something asks.
 - **What it costs them** [code: every turret of theirs with the owner's patches applied, 30 Dec 2026]. A gun's reach must be more than 40 cells before it can touch the ground at all.
+  **The table is as it stood before Patches 0.70.0**, which raised the guns' ranges; rockets, missiles, bombs and the C-130's guns are still as it says.
 
 | Their weapon | Its range | What is left along the ground |
 | --- | --- | --- |
@@ -538,7 +540,20 @@ the agent's [A]. Test rows 3600 to 3605, and 3761 to 3763 for what 0.1006.0 adde
 | The A-10's and Su-25's cannons, the Harrier's gun pack | 40 | As before: they fire only on strafing runs, which the author flies and fires without asking for a range |
 | Bombs, and the Prowler's anti-radar missile | - | As before: they fall, and have no line to cover |
 
-  The owner chose it knowing this ("Many of those guns reach less than 40 cells, so they could no longer hit the ground at all"). Whether the helicopters' guns should reach further is the card `gp-others-short-guns`. The ring round such a gun shrinks as ours does.
+  The owner chose it knowing this ("Many of those guns reach less than 40 cells, so they could no longer hit the ground at all"). The ring round such a gun shrinks as ours does.
+- **Their helicopters' guns reach the ground again** [O, card `gp-others-short-guns`: "Yes, as real ones reach"; D'thorga Patches 0.70.0, piece `gp-s5.4`]. Each has the range Combat Extended gives a gun of
+  the same round [code], or ours, with Combat Extended only, on whoever's helicopter it is:
+
+| Range | Along the ground from the air | Guns |
+| --- | --- | --- |
+| 62 | 47 cells | 7.62 mm (the Hind's, the Mongoose's pods, **the door guns and miniguns of the Chinook, the Caracal and the Griffon**), the Hind's grenade launcher; the 20 mm of the Mongoose and the SuperCobra and the Apache's 30x113 mm [A] |
+| 75 | 63 cells | The Hind's 12.7 mm; its 30 mm nose cannon and the Alligator's, as the Spartan's 30 mm [A] |
+
+  - **The door guns (32 and 34 cells) were missing from the table above and from the card.** They were found while it was answered, and are the same case.
+  - **The Apache, the Alligator and the SuperCobra fly in by themselves** to a share of their gun's range, counted along the ground. The author's 0.8 would stop them at 50 cells with 47 in reach, so it is 0.6 [A].
+  - **Raiders' helicopters** hold off at 60 to 80 percent of their shortest gun's range [code], so at 37 to 50 cells now: they mostly shoot from where they hover.
+- **A searchlight is not a gun** (Framework 0.1007.2). The lamps of the Chinook, the Caracal and the Griffon are turrets with a range of 40, so 0.1006.0 let none of them be aimed at the ground in flight (the C-295's, 55, kept 37 cells). Found by reading, not seen
+  in play. `HeightReach.OnlyLights` knows one by its class's name.
 - **A burst on the ground does not reach her** [O, card `gp-height-bursts`: "No, with Combat Extended"; Framework 0.1006.0, piece `gp-s5.3`]. It goes by the same setting. Neither its blast nor its fragments
   touch her, her glass included, nor does a lobbed shell meant for something else.
 - **What still does** [A]: a shot that strikes her and bursts there; one meant for her that its own fuze sets off in the air; her own fuel and stores; and a burst whose radius covers the straight line, which only

@@ -101,6 +101,9 @@ weapon.** If that kind runs out, a part-full magazine waits.
 All on a shell of steel, plasteel and a few components. **Realistic handling** (Close Air Support page, off to start; restart after)
 flies the A-10 and Su-25 at their real speeds.
 
+**With Combat Extended, the helicopters' guns reach 62 cells, or 75 for the Hind's 12.7 mm and 30 mm and the Alligator's cannon.** In the air that is 47 or 63 cells along
+the ground, since [height counts](aircraft-and-sling-loads.md). Raiders' helicopters shoot as far.
+
 ## Bombs under Combat Extended
 
 **Under Combat Extended, bombs are made from what they weigh**: each starts as an empty steel **bomb case**, then is filled. Without
