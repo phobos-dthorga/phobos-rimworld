@@ -1,0 +1,232 @@
+# Secured aboard: chains for vehicles on a ship, and machines that feel a hit (29 Dec 2026)
+
+**Status (29 Dec 2026):** a plan, rows SA1 to SA18. **Nothing in it is built.** It is slice `hb-s6` of `config/designs/hb.json`, in
+three pieces ([the slice](#the-slice-in-three-pieces)). Five cards wait for the owner ([the cards](#the-cards)). **Building waits for
+the owner's own look at a fight with a vehicle parked aboard** (card `hb-vehicles-thrown`: "See it first"), and then for a go.
+
+**The owner's words:** "Chains, and our machines feel a hit too" (card `hb-chains`, 29 Dec 2026), to their own question: "Can we take
+advantageous use of this in anyway too, in order to make our mod(s) more realistic?" The card's option read: colonists chain a parked
+vehicle down by hand; loose, a jolt slides and hurts it; and a hard hit can also trip a running plant or reactor of ours aboard, or
+start a tank leaking, behind a setting of its own. The reading of Hard Burn behind it is
+[the Hard Burn review](hard-burn-review-2026-12-29.md) (HB2, HB16).
+
+**In short:**
+
+- **Chained, a vehicle never moves and cannot drive off until unchained. Loose, it slides** with the crew who are not strapped in, and
+  hurts itself, whoever stands in its way and the wall that stops it.
+- **The chains are the low loader's** ([its record](vehicle-low-loader.md), LL8, LL21, LL24): the same work, the same tool sound, the
+  same load binders to halve it.
+- **A hard hit can trip a running works or generator of ours**, as a real one trips. A colonist resets it. **Your own burns never do.**
+- **A tank needs no new leak.** Ours already leak once they fall below half their hit points. All that is missing is that a jolt hurts
+  a full one.
+- **Two settings**: the chains, on; the machines' part, **off**, since a ship gone dark in space can cost lives.
+
+## Read this first
+
+- **Shell hits never jolt the ship in Hard Burn** [C]. Jolts come from hard burns (2 g or more, at most every ten seconds) and from a
+  ramming. A shell hurts what it passes through and nothing else. So "a hard hit" on a machine means two things here: a heavy blow to
+  the machine itself, or a ramming.
+- **"Reactor" means our chemical works and our generators.** We have no nuclear reactor, by the owner's word (16 Dec 2026: "No reactor
+  of ours"). Other mods' reactors are theirs and are left alone.
+- **Hard Burn moves a vehicle by its middle cell only** [C, HB2]. Its walls and doors are asked about that one cell, so a long truck
+  could end up inside a wall. Whatever the cards say, **this plan never lets it move a vehicle**: ours does it, by the whole footprint,
+  or nothing does.
+- **Air rushing out of a breach moves people too, by the same routine** [C]. A vehicle weighs tonnes: it stays where it is (SA7).
+- **On Hard Burn's "Hard" preset, a sealing bulkhead crushes whatever stands in its doorway about six times a second until it is out**
+  [C], and moves a body by its middle cell. A long truck's nose would stay in the door and be crushed until it is destroyed [I]. The
+  setting is off on its other presets. So it is not enough to stop a vehicle being moved: the door must leave it alone too (SA7).
+- **Everything here is read, never seen.** What the owner sees in a fight may change it. [What to look for](#the-owners-look-first) is
+  listed below.
+- **Hard Burn's own figures may differ from its code.** The ones named here are its code's defaults; its shipped XML may set others.
+- **Nothing of Hard Burn is copied.** It names no licence.
+
+## What is there today
+
+| What | Where | As found |
+| --- | --- | --- |
+| **Hard Burn's jolts** | read 29 Dec 2026 [C] | A burn's jerk of 2 g or more throws everyone loose 1 to 4 cells, one cell for each 1.5 g. A ramming throws up to 6 cells, one for each 2.5 g, and is up to three times stronger within ten cells of the blow. Its setting for g-forces switches both off. It names no vehicle |
+| **A vehicle that slides** | `src/PhobosFramework.Vehicles/Service/BrakeOverrun.cs`, `Rules/OverrunRule.cs` | A vehicle with no brakes already rolls on a cell at a time by its whole footprint, strikes people and goes on, stops at a wall or another vehicle with damage to both, and writes its logbook. `VehicleShift` in the same file is the one place allowed to move a vehicle (a code guard holds that) |
+| **Chains** | `Rules/DeckRule.cs`, `Hold/CompPhobosDeck.cs` (Framework 0.905.0) | 1,600 work to chain, 800 to unchain, ratchet binders halve it; hands come by the set-up job, which today is open to trailers alone (`SetUpByHand`) |
+| **Why a vehicle will not move** | `Service/MoveRefusals.cs` | One place, read by every order of ours that sends a vehicle anywhere |
+| **The launch window** | `GravshipLaunchNotes`, `GravshipLaunchWarning.cs` | Already lists vehicles that hang over the ship's edge; one more list is one line |
+| **Works that stop** | `src/PhobosFramework.Plants/CompPhobosPlant.cs`, `src/PhobosFramework/Machines/` | A stage can stop a works or a generator as a power cut does, with a lamp, one alert and one log |
+| **Tanks that leak** | `StoreBreachRule`, `CompPhobosPlantBreaches.cs` | Below half its hit points a store leaks, by how holed and how full it is; destroyed, it bursts. No setting, by the owner's rule: leaking and burning are part of the game |
+| **A thing tripped, then reset** | `src/PhobosRadio/Services/RadioPulse.cs`, `Work/ResetSet.cs` | A radio tripped by a pulse is reset by a colonist in a quarter of an hour, or comes back by itself after a day. The owner's rule there: "outcomes that disable things temporarily, not destroy what the player has earned" |
+
+## The rows
+
+Labels: [O] the owner's word, [A] an agent's choice for the owner to revise, [C] or [code] read in code, [S] a source, [I] inferred.
+
+### Part A: the jolt
+
+| ID | What | How | The four questions | Risk |
+| --- | --- | --- | --- | --- |
+| SA1 | **One jolt, told once** [A] | A small part of D'thorga Framework's core: "this map's ship was jolted", with its cause (a burn, a ramming, a rough landing), its direction, and its g at any cell. Vehicles, chemical works and generators listen. **It is in the core because three parts use it on the first day** [the shared rule on libraries] | **Lets** a later source or listener be one line. **Noticed by** its listeners | None by itself |
+| SA2 | **Hard Burn as its first source** | In the Framework's own tie-in folder for it, loaded only with it. Two hooks by name, after its burn's throw and its ramming, pass on the g, the direction and the point struck. Its rehearsal burns, which hurt nobody, are not passed on. Its own g-force setting off: no jolts | **Changes** nothing of his. **Noticed by** SA1 | None by itself |
+| SA3 | **A rough landing as the second** (card `sa-rough-landing`) | Odyssey's crash landing already breaks things round a thruster, and never touches a vehicle [C]. It becomes a jolt of 6 g at that thruster, falling to 2 g by twenty cells [A]. This serves players **without** Hard Burn | **Lets** the chains matter to every gravship. **Changes** what the crew does before a risky launch. **Noticed by** SA1 | With SA5 |
+
+### Part B: chains
+
+| ID | What | How | The four questions | Risk |
+| --- | --- | --- | --- | --- |
+| SA4 | **Chain it down, by hand** [O] | A vehicle of the player's standing with its whole body on a gravship's floor gains the order "Chain down"; chained, "Unchain". The low loader's figures: 1,600 work and 800, several hands at once, its chain sound. **It uses `DeckRule`'s figures, never a copy.** Where the order cannot be given, it is greyed with the reason: part of the vehicle hangs over the edge; it is moving; it is in the air; it is hitched to another. No steel is spent [A: as on the low loader, whose chains are part of it] | **Lets** the crew secure for a fight. **Stops** the vehicle leaving in a hurry. **Changes** a parked truck into a job before a burn. **Noticed by** the haulers who do it, the inspect pane, the logbook | None |
+| SA5 | **Chained, it stays** [O] | No jolt moves it. It cannot drive, be towed, hitched, lifted or take off; `MoveRefusals` gives the reason, so every order says the same words. It is turned with the ship as she lands, as any vehicle aboard is. It can still be boarded, loaded, refuelled, repaired and fire its guns | **Stops** a quick getaway: 800 work first. **Noticed by** every order that would move it | None |
+| SA6 | **Loose, it slides** [O] | The same jolt, direction and number of cells the crew get, less what friction holds. The walk is `BrakeOverrun`'s, so it stops where its **body** stops. It strikes people and goes on; a wall, a machine or another vehicle ends it, and both take the blow. The blow grows with weight and with how far it slid ([the figures](#how-hard-a-loose-vehicle-hits)). An open load may spill as its goods, where that vehicle's rules already spill it. Its logbook keeps it | **Changes** a parked truck into a danger the player chose to leave. **Noticed by** whoever is struck, the wall, the logbook, the message | **Moderate** [A], and only because of two limits: **one slide never breaks a sound wall** (60% of its full hit points at most), so a loose truck cannot open the hull to space at the first jolt; and **one slide never kills a healthy adult** (20 damage at most, over several parts), unless card `sa-slide-people` says otherwise. An alert names the vehicle beforehand, and one job prevents it all |
+| SA7 | **Hard Burn never moves a vehicle itself** [A] | Hooks by name answer for vehicles: it counts as strapped in (so its throw passes by), its move does nothing to one (so rushing air does not either), and **a bulkhead with a vehicle in its doorway stays open and crushes nothing**, as it does with Hard Burn's own setting for that off. Our slide never ends in a doorway: a door stops it as a wall does. With the chains' setting off, this still stands (card `sa-chains-off`) | **Stops** a truck ending inside a wall, or being ground down by a door. **Changes** one thing for the worse, honestly: a door blocked by a truck lets the air out. **Noticed by** the ship's air, where a door is blocked | None |
+| SA8 | **Who is told** | **An alert** while a fight is on, or a burn is ordered, and vehicles aboard are loose: it names them, and a click goes to each. **The launch window** lists them. **The vehicle's own line** says "Chained to the deck" or "Loose on the deck" while it stands on a ship. No letter | **Lets** the player see it coming, which is why the grade is moderate. **Noticed by** the alert list | None |
+| SA9 | **Which vehicles** | Land, air and water alike: whatever stands on the floor. An aircraft in the air never. A trailer is chained by itself; hitched, the two go as one when loose. A vehicle already on a low loader's deck is held by that deck, and only the trailer needs chaining. Raiders' and visitors' vehicles slide and are never chained by us | - | None |
+| SA10 | **Upgrade: ratchet load binders** | The low loader's own upgrade idea (LL24), offered to a vehicle that is often aboard: half the work. **Its picture:** chains and binders are seen on the vehicle only while it is chained, and are the low loader's own marks once `ll-s1` has them. Until then the inspect line says it, and this upgrade waits | - | None |
+
+### Part C: machines
+
+| ID | What | How | The four questions | Risk |
+| --- | --- | --- | --- | --- |
+| SA11 | **A hard hit trips a running machine** [O] | Our chemical works and our generators, standing on a ship's floor. Two causes: **one blow of a tenth of its full hit points or more**, or **a ramming of 5 g or more where it stands** [A]. It stops as at a power cut: nothing in it is lost beyond what a power cut loses. **A burn never trips anything** [A]: a ship's machinery is built for her own thrust. No dice: each figure is on the machine's own page | **Changes** which machines a captain leaves running, and where they stand. **Stops** power or chemicals until somebody goes there. **Noticed by** the power net and all on it, the trouble lamp, the alert, the log | **High** [A]: the lights, the air and the guns can go together, in a vacuum, in a fight |
+| SA12 | **It comes back** (card `sa-trip-back`) | A colonist resets it, a quarter of an hour at the machine, the first job in its work type; or by itself after a day, as a tripped radio does | **Changes** a hit into a job under fire. **Noticed by** the colonist sent there | - |
+| SA13 | **A full tank feels a ramming** [O: "start a tank leaking"] | A ramming takes 2% of a store's full hit points for each g over 5 where it stands, times how full it is [A]: an empty tank rides it out, and a full one is pushed by what is in it. **Then the rule that exists does the rest**: below half, it leaks. **No second kind of leak.** One ramming never opens a sound tank unless it stood within some ten cells of a very hard one | **Changes** whether a captain fights with full tanks. **Noticed by** the leak, the fire if there is air to feed one, the alert that exists | With SA11's setting; the leak itself needs none (the owner's rule) |
+| SA14 | **What does not trip** | A radioisotope generator (nothing in it can stop); batteries and transformers, which have rules of their own; radios and radars, which a pulse trips and a knock does not; a vehicle's engine; every other mod's machine | - | None |
+| SA15 | **Only aboard a ship** [A] | On the ground a raid's shells hit works too. The owner's card spoke of machines aboard, so a home on the ground is untouched. Widening it later is one test in one place | - | None |
+
+### Part D: around it
+
+| ID | What | How | Risk |
+| --- | --- | --- | --- |
+| SA16 | **Settings** | In D'thorga Framework. **"Loose vehicles slide on a ship's deck"**, page Dangers and raids, **on**: a hard burn, a ramming or a crash landing slides a vehicle that is not chained down. Off: vehicles stay where they are parked. **"Hard hits trip machines aboard a ship"**, page General, section Machines with working parts, **off**: a heavy blow stops a running works or generator until it is reset, and a ramming can hurt a full tank. Off: machines run until they break. If the owner chooses full weight for people (card `sa-slide-people`), the first starts off instead, by the shared rule | - |
+| SA17 | **Saves, and taking a mod out** | "Chained" is one mark on the vehicle, and "tripped, until" one on the machine. A slide under way is not saved, as with worn brakes: loaded, the vehicle stands where it was. **With Hard Burn out**, chained vehicles stay chained and can be unchained anywhere; a tripped machine comes back in its day | - |
+| SA18 | **Its cost** | Nothing until a jolt comes: no tick on any vehicle or machine. A jolt walks the ship's vehicles and the kept list of our machines on that map once. The alert looks only while a fight is on or a launch is planned | - |
+
+## How hard a loose vehicle hits
+
+By `OverrunRule` as it stands: 4 damage for each tonne at each cell a second, 5 at least and 400 at most; the vehicle takes half
+itself. The speed is what the jolt gives it over the cells it slid, less friction at 0.6 g [A: rubber on dry steel, a round figure],
+at the vehicles' own metre to a cell [C, computed].
+
+| Jolt | Slides up to | Speed at the end, at most | 2 t car | 10 t truck | 30 t vehicle |
+| --- | --- | --- | --- | --- | --- |
+| 2 g, a hard burn | 1 cell | 5.2 cells/s | 42 | 210 | 400 |
+| 3 g | 2 cells | 9.7 cells/s | 78 | 388 | 400 |
+| 4.5 g | 3 cells | 15 cells/s | 121 | 400 | 400 |
+| 6 g, a very hard burn or a ramming | 2 to 4 cells | 21 cells/s | 165 | 400 | 400 |
+
+- **Stopped sooner, it hits softer**: a truck parked against the wall takes the least blow, 5. So where it is parked matters.
+- **Two limits** (SA6) [A]: a wall takes at most 60% of its full hit points from one slide, and a person 20 damage. **A real truck at that speed kills**, so the
+  second is a mercy and not a sum: the owner says whether it stands (card `sa-slide-people`).
+- **Honest data, not dice.** The jolt comes from a burn or a hit that happened, and every figure after it is a sum.
+
+## The owner's look, first
+
+Building waits for this. On a **copy** of the save, with Hard Burn on, in dev mode: its action "Engagement: fight ship class..."
+starts a fight. Park one car and one large vehicle aboard, one of them against a wall. What would help the plan most:
+
+1. Does a burn move the vehicles at all, and does either end inside a wall or over other things?
+2. How often do jolts come in one fight: once or twice, or all the time? (Every ten seconds at most.)
+3. Does either end in a doorway, and does the bulkhead then stay open? (On its "Hard" preset it would grind the vehicle down: SA7.)
+4. Do shells reach machines deep in the ship, or mostly the outer rooms?
+5. Would chaining four vehicles before a fight feel like a crew's work, or a chore?
+
+**One sentence on each is plenty, and "didn't notice" is an answer.** If vehicles never move at all, SA6 still stands on its own.
+
+## The cards
+
+Each is in `config/decisions.json`, with every option and why the agent leans as it does.
+
+| Card | The question | The agent's lean |
+| --- | --- | --- |
+| `sa-slide-people` | How hard does a loose vehicle hit somebody in its way? | Badly hurt, never killed outright by one slide |
+| `sa-machines-start` | Should "Hard hits trip machines aboard a ship" start on or off? | Off: the risk is high |
+| `sa-trip-back` | How does a tripped machine come back? | A colonist resets it, or by itself after a day |
+| `sa-rough-landing` | Is Odyssey's crash landing a jolt too? | Yes |
+| `sa-chains-off` | With the chains' setting off, what does a jolt do to a vehicle? | Nothing: it stays where it is |
+
+## The slice, in three pieces
+
+`hb-s6` in `config/designs/hb.json`. Each piece is a version of its own, playable alone. **All wait for the owner's look.**
+
+| Piece | What it builds | Rows | Waits for |
+| --- | --- | --- | --- |
+| `hb-s6.1` | **The jolt and the chains**: Hard Burn as a source, chaining by hand, the slide, who is told, the first setting | SA1, SA2, SA4 to SA9, SA16 to SA18 | The owner's look; cards `sa-slide-people` and `sa-chains-off`; a go |
+| `hb-s6.2` | **A rough landing jolts too**, for players without Hard Burn | SA3 | Card `sa-rough-landing`; `hb-s6.1` |
+| `hb-s6.3` | **Machines feel it**: works and generators trip and are reset, full tanks are hurt by a ramming, the second setting | SA11 to SA15, SA16 | Cards `sa-machines-start` and `sa-trip-back`; `hb-s6.1` |
+
+SA10 (the binders) comes with whichever of `ll-s1` and `hb-s6.1` is built second, since both need the chains' picture.
+
+**Files a build touches:** `src/PhobosFramework/Machines/` (the jolt, the generators), `src/PhobosFramework.Plants/CompPhobosPlant.cs`
+and `CompPhobosPlantBreaches.cs`, `src/PhobosFramework.Vehicles/Service/BrakeOverrun.cs`, `MoveRefusals.cs` and
+`GravshipLaunchWarning.cs`, `src/PhobosFramework.Vehicles/Systems/CompPhobosSetUp.cs`, `src/PhobosFramework/FrameworkMod.cs`,
+`mods/PhobosFramework/Mods/HardBurn/` (new) and its `LoadFolders.xml`, the tie-in register, the vehicle and chemistry chapters of the
+player guide. New rules, game-free, with tests: the slide's speed, the trip, the tank's blow.
+
+## Checked against the other designs
+
+Read on 29 Dec 2026: every list in `config/designs/` (`design-progress plan`), the handoffs saved on K:, the queue (empty), and
+[outstanding work](outstanding-work.md). "Edit" is what the build changes there. **Nothing was changed in the low loader's files,
+which another session holds.**
+
+| Design | How it meets this one | The edit |
+| --- | --- | --- |
+| [The low loader](vehicle-low-loader.md), LL8, LL21, LL24 (`ll-s1`, its trailer half waiting for its picture) | The same chains, work and binders. Both widen who may use the set-up job. A vehicle on its deck counts as held (SA9) | LL8's row gains "the same chains hold a vehicle on a ship's deck: `secured-aboard.md`, SA4"; LL24's gains SA10. **Made by whichever is built second**; `hb-s6.1` does not wait for `ll-s1`, since `DeckRule` is already built |
+| [Emergent play](vehicle-emergent-play.md), EM18 and EM29(b) | EM18's launch window gains a second list; EM29(b)'s overrun gains a second cause | EM18's and EM29's rows gain a pointer to SA8 and SA6 |
+| [Machine systems](machine-systems.md), `ms-s6` (a cost line for each kind of machine) and `ms-s8` | A trip is one more stop with a named cause, beside its stages. Its rule that breakdowns with a cause stay as they are holds: this is one | Its list of what stops a machine gains "a hard hit, aboard a ship" |
+| [The tank farm](tank-farm.md), TF4 | The leak rule is used, never changed | TF4's row gains "a ramming can bring a full store below half: SA13" |
+| [Fine chemicals](chemistry-fine-chemicals.md), `fc-s1`, `fc-s2` | A kettle's batch would be stopped by a trip as by a power cut. What a stopped batch loses is that record's rule | None. `fc-s2` tests its kettle against a trip if `hb-s6.3` is built first |
+| [The nuclear pulse](nuclear-pulse-and-radio.md), PU2 | The reset job's shape and the day are taken from it | None. If a third thing trips, the job becomes one for all |
+| [The strategic submarine](strategic-submarine.md) | A hit on her hull already strikes what stands inside. She could send jolts too: her crew's vehicles and machines aboard are the same case | None now: a third source, one line, with a card of its own first |
+| [Places that sleep](places-that-sleep.md) | A ship's map at rest has no jolts. The two marks (SA17) lift and set down with their things | None |
+| [Damage marks](damage-marks.md) | A struck wall, tank and vehicle show their marks by what they already read | None |
+| [Things in orbit](things-in-orbit.md) (`hb-s5`) | A strike on a ship's map is a blow like any other; it sends no jolt | None |
+| `hb-s2`, built: radars and jammers aboard as ship systems | They do not trip (SA14); Hard Burn's own hits scramble them by its own rule | None |
+| `pf-s4`, `am-s4`, `gp-s5`, `f35-s18` and others in the vehicles' `Service/` and `Rules/` folders | They share folders, not files, with this one | None; each build claims its files |
+| Sketch `sv-s13` (a gravship as an ark) | Nothing planned yet | None |
+| `rw-s6`, parked on K: | Its script puts its card before the first card in `config/decisions.json`, whichever it is | None |
+| [Outstanding work](outstanding-work.md), EP5, EM18, LA7 | No clash | None |
+
+## Test rows a build will need
+
+Numbers are taken from the claims board when a piece is built.
+
+1. A vehicle aboard is chained by two colonists, says so, refuses to drive with the reason, is unchained and drives.
+2. In a fight with a loose car: the alert names it, a hard burn slides it, the wall and the car are hurt, the logbook has it.
+3. The same with it chained: nothing.
+4. A large vehicle never ends inside a wall or over another thing.
+5. A breach beside a vehicle: the air takes people, never the vehicle. A sealed bulkhead with a vehicle in its doorway stays open and does
+   not hurt it.
+6. The launch window lists loose vehicles, and is silent when all are chained.
+7. A crash landing slides a loose vehicle (without Hard Burn).
+8. With the second setting on: a shell on a running works trips it; the lamp, the alert, the reset. A burn does not.
+9. A ramming beside a full tank and an empty one: the full one is hurt, the empty one is not.
+10. A save made mid-slide, with a vehicle chained and a machine tripped, loads with all as it was.
+
+## Thought through ahead
+
+- **More things that slide.** Hard Burn throws loose goods itself. A pallet or a slung load of ours is goods to it. If the owner sees a
+  bundle of ours fly, that is its rule working.
+- **A third source** (the submarine's hull, a blast beside a parked gravship, a quake from another mod) is one line that says "jolted",
+  with its g and its place.
+- **Many vehicles aboard.** Chaining eight one by one is a chore. If the owner's look says so: one order, "Secure for a fight", that
+  chains all that are loose. It is left out of the first piece on purpose, until it is wanted.
+- **The enemy's ship.** Ramming her jolts her too. Our machines are not aboard her, and a raider's vehicle would slide.
+- **Hard Burn learns of vehicles by itself.** If its author ever does what SA7 does, our hooks answer the same way and cost
+  nothing. A short note to him about the middle-cell walk is offered to the owner in the review's cards; that was "See it first".
+- **What would undo this:** its routine names change. `update-check.py` says so, the source goes quiet, and vehicles then fall back to
+  being moved by it as today. That is the one bad fall-back, so the log line for it is a warning, not a note [A].
+
+## What a next game would need
+
+The jolt (a cause, a direction, g by place) and its three sums are game-free. A next game with vehicles aboard ships supplies its own
+walk and its own chains.
+
+## Who chose what
+
+- **The owner:** chains, and machines that feel a hit, the second behind a setting of its own (card `hb-chains`); to see a fight
+  before anything is built (card `hb-vehicles-thrown`); chaining as part of the work, by hand (card `ll-chains`); no reactor of ours;
+  leaks need no setting; that things are disabled for a time and not destroyed (7 Dec 2026).
+- **The agent, for the owner to revise:** every figure; the grades; that a burn never trips a machine; that it is aboard a ship only;
+  the two limits on a slide's blow; that chains cost no steel; that Hard Burn never moves a vehicle; the pieces and their order.
+
+## Sources
+
+- Hard Burn 1.0.2 by ctdj, and RimWorld's own crash landing (Ludeon Studios, Odyssey), read by decompiling the shipped assemblies,
+  29 Dec 2026 [C]; summarised in our own words.
+- Four chains, front and rear: the National Transport Commission's Load Restraint Guide 2018, as LL8 quotes it [S].
+- Ours: `BrakeOverrun.cs`, `OverrunRule.cs`, `DeckRule.cs`, `MoveRefusals.cs`, `CompPhobosPlant.cs`, `StoreBreachRule.cs`,
+  `RadioPulse.cs`.

@@ -4,7 +4,9 @@
     "id": "hb",
     "title": "Beside Hard Burn",
     "records": [
-      "docs/development/hard-burn-review-2026-12-29.md"
+      "docs/development/hard-burn-review-2026-12-29.md",
+      "docs/development/things-in-orbit.md",
+      "docs/development/secured-aboard.md"
     ]
   },
   "slices": [
@@ -97,26 +99,138 @@
     },
     {
       "id": "hb-s5",
-      "name": "One seam for things in orbit: what the space surveillance radar counts as found agrees with Hard Burn's own finding; the ground-to-orbit strike (RD34) designed again on the seam, with a warning before a strike on anything not hostile; faction attacks from orbit (FA72) read it",
-      "state": "sketch",
+      "name": "One seam for things in orbit: one list says what each thing up there is, whoever made it; the space surveillance radar's finds agree with Hard Burn's own; the anti-satellite launcher may strike places and gravship threats (RD34), with a warning before a strike on anything not hostile",
+      "state": "firm",
+      "touches": [
+        "src/PhobosRadio/Space/",
+        "src/PhobosRadio/RadioMod.cs",
+        "mods/PhobosRadioFramework/Common/Languages/",
+        "docs/player-guide/radar.md",
+        "docs/player-guide/radio-satellites.md",
+        "record: docs/development/things-in-orbit.md",
+        "record: docs/development/radar-and-air-defence.md",
+        "record: docs/development/recon-satellites.md",
+        "record: docs/development/launch-control.md"
+      ],
+      "go": "waits",
       "waits": [
-        "a plan and its cards: the owner chose 'Both, through one seam' (card hb-orbit-targets, 29 Dec 2026)"
+        "the owner's answers to its four cards: to-warning, to-after-strike, to-radar-uncovers and to-gravship-warning; hb-s5.1 needs none of them"
       ],
       "rows": [
+        "TO1-TO18",
         "HB11"
+      ],
+      "pieces": [
+        {
+          "id": "hb-s5.1",
+          "name": "The list, and finds that agree: finds kept by the thing's own key, places you were told of never hidden, sizes by kind, whose it is in a line",
+          "rows": [
+            "TO1-TO4",
+            "TO6-TO8",
+            "TO18"
+          ]
+        },
+        {
+          "id": "hb-s5.2",
+          "name": "The ground radar finds the places Hard Burn keeps hidden",
+          "rows": [
+            "TO5"
+          ],
+          "waits": [
+            "hb-s5.1",
+            "card to-radar-uncovers"
+          ]
+        },
+        {
+          "id": "hb-s5.3",
+          "name": "The strike: the launcher's menu, what a hit does, the warning and the hour, what follows, its setting",
+          "rows": [
+            "TO9-TO13",
+            "TO17"
+          ],
+          "waits": [
+            "hb-s5.1",
+            "cards to-warning and to-after-strike"
+          ]
+        },
+        {
+          "id": "hb-s5.4",
+          "name": "Gravship threats: the strike on their map, an order given in advance, and a test of whether batteries already fire at salvagers' dropships",
+          "rows": [
+            "TO14-TO16"
+          ],
+          "waits": [
+            "hb-s5.3",
+            "card to-gravship-warning"
+          ]
+        }
       ]
     },
     {
       "id": "hb-s6",
-      "name": "Chains for vehicles aboard a ship, as on the low loader, and machines of ours aboard that feel a hit: a running plant or reactor trips, a tank may leak; each part behind its own setting",
-      "state": "sketch",
+      "name": "Chains for vehicles aboard a ship, as on the low loader, and machines of ours aboard that feel a hit: a running works or generator trips, a full tank may leak; each part behind its own setting",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework/Machines/",
+        "src/PhobosFramework/FrameworkMod.cs",
+        "src/PhobosFramework.Plants/",
+        "src/PhobosFramework.Vehicles/Service/",
+        "src/PhobosFramework.Vehicles/Systems/CompPhobosSetUp.cs",
+        "mods/PhobosFramework/Mods/HardBurn/",
+        "mods/PhobosFramework/LoadFolders.xml",
+        "docs/development/tie-in-register.md",
+        "record: docs/development/secured-aboard.md",
+        "record: docs/development/vehicle-low-loader.md",
+        "record: docs/development/vehicle-emergent-play.md",
+        "record: docs/development/machine-systems.md",
+        "record: docs/development/tank-farm.md"
+      ],
+      "go": "waits",
       "waits": [
-        "a plan and its cards: the owner chose 'Chains, and our machines feel a hit too' (card hb-chains, 29 Dec 2026)",
-        "building waits for the owner's look at a fight with a vehicle parked aboard, on a copy of the save (card hb-vehicles-thrown, 29 Dec 2026: 'See it first')"
+        "the owner's look at a fight with a vehicle parked aboard, on a copy of the save (card hb-vehicles-thrown, 29 Dec 2026: 'See it first')",
+        "the owner's answers to its five cards: sa-slide-people, sa-machines-start, sa-trip-back, sa-rough-landing and sa-chains-off"
       ],
       "rows": [
+        "SA1-SA18",
         "HB2",
         "HB16"
+      ],
+      "pieces": [
+        {
+          "id": "hb-s6.1",
+          "name": "The jolt and the chains: Hard Burn as a source, chaining by hand, the slide, who is told, the first setting",
+          "rows": [
+            "SA1",
+            "SA2",
+            "SA4-SA10",
+            "SA16-SA18"
+          ],
+          "waits": [
+            "cards sa-slide-people and sa-chains-off"
+          ]
+        },
+        {
+          "id": "hb-s6.2",
+          "name": "The game's own crash landing jolts vehicles too, for players without Hard Burn",
+          "rows": [
+            "SA3"
+          ],
+          "waits": [
+            "hb-s6.1",
+            "card sa-rough-landing"
+          ]
+        },
+        {
+          "id": "hb-s6.3",
+          "name": "Machines feel it: works and generators trip and are reset, a ramming hurts a full tank, the second setting",
+          "rows": [
+            "SA11-SA15"
+          ],
+          "waits": [
+            "hb-s6.1",
+            "cards sa-machines-start and sa-trip-back"
+          ]
+        }
       ]
     }
   ]
