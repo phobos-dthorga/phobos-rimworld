@@ -509,3 +509,5 @@ Read as search excerpts on 29 Dec 2026; the papers themselves were not opened. N
 - [Genomics](https://steamcommunity.com/sharedfiles/filedetails/?id=3019723795), a Workshop mod with a near name: its page only.
 
 **Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): GN41's keepsake would hold a letter to be opened in five years (RW33, RW61) where this mod is in the game; the waiting is that record's. Slice `gn-s8` is unchanged.
+
+**Linked from [signals intelligence](signals-intelligence.md)** (29 Dec 2026, design only): `gn-s3` sends a genome sealed or heard: a heard transfer would be kept as an intercept file like any other (SI7). `gn-s3` gained a wait, in words, for slice `si-s2`; nothing else here changes.

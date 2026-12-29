@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "si",
+    "title": "Signals intelligence",
+    "records": [
+      "docs/development/signals-intelligence.md"
+    ]
+  },
+  "slices": [
+    {
+      "id": "si-nf-s1",
+      "name": "Recon results told once: changes only, gathered into one line and one report when the computers finish; reports keep the latest 50 of a kind",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework/Notices/PhobosNotices.cs",
+        "src/PhobosFramework/Rules/NoticeRule.cs",
+        "src/PhobosFramework/Computing/ComputerJobs.cs",
+        "src/PhobosFramework/Mail/",
+        "src/PhobosRadio/Recon/",
+        "mods/PhobosRadioFramework/Common/Defs/Recon.xml",
+        "mods/PhobosRadioFramework/Common/Languages/English/Keyed/PhobosRadio_Recon.xml",
+        "docs/player-guide/",
+        "record: docs/development/signals-intelligence.md",
+        "record: docs/development/notices.md",
+        "record: docs/development/recon-satellites.md",
+        "record: docs/development/radio-mail.md"
+      ],
+      "go": {"date": "2026-12-29", "words": "Record first, flood as a slice (by card, after: \"We need some way of handling that far better than what is the situation right now\")"},
+      "waits": [
+        "the two parked handoffs name Framework 0.975.0 and 0.976.0 and Radio up to 0.593.0: read both landing scripts before taking a version number",
+        "fh-s3 moves the Computing folder into Signals and Society: whichever lands second follows the other"
+      ],
+      "rows": ["SI56-SI63"]
+    },
+    {
+      "id": "si-s1",
+      "name": "Keep what is heard: the traffic ledger and its kinds, watch only; one name for what the colony knows",
+      "state": "sketch",
+      "waits": [
+        "first check in a save whether enemy radar sites are in use with the usual settings",
+        "fh-s3 moves the Operations and Computing folders first"
+      ],
+      "rows": ["SI1", "SI2", "SI35"]
+    },
+    {
+      "id": "si-s2",
+      "name": "An intercept is a file, and every ear writes it; ordinary radios can be heard; who is jamming us and from where",
+      "state": "sketch",
+      "after": ["si-s1"],
+      "rows": ["SI3", "SI7", "SI8", "SI20", "NR4", "NR6", "NR7", "NR10"]
+    },
+    {
+      "id": "si-s3",
+      "name": "The intercept desk and its listening watch, the listening forecast, open sources, and one rule for reading traffic",
+      "state": "sketch",
+      "after": ["si-s2"],
+      "waits": [
+        "mn-s6 draws storms in the same waterfall: whichever is second follows the other"
+      ],
+      "rows": ["SI5", "SI6", "SI18", "SI28", "NS1-NS4", "NS8-NS10", "RE1"]
+    },
+    {
+      "id": "si-s4",
+      "name": "A satellite hears, bearings close in: the signals log joins direction finding, a net of finders, one sensor telling another where to look",
+      "state": "sketch",
+      "after": ["si-s2", "sv-s6"],
+      "rows": ["SI9", "SI10", "SI12", "RN38", "RN42"]
+    },
+    {
+      "id": "si-s5",
+      "name": "Sureness as arithmetic, and one daily summary made with the gathered notice",
+      "state": "sketch",
+      "after": ["si-s3", "si-nf-s1"],
+      "waits": [
+        "sub-wm-s6 landed: it changes Knowledge.xml and the ways of learning"
+      ],
+      "rows": ["SI31", "SI33"]
+    },
+    {
+      "id": "si-s6",
+      "name": "Honest levels of protection, knowing a net, and people who read",
+      "state": "sketch",
+      "after": ["si-s3"],
+      "rows": ["SI21", "SI22", "SI27"]
+    },
+    {
+      "id": "si-s7",
+      "name": "Breaking as work on a computer; keys that change and books that are captured; old logs that pay later",
+      "state": "sketch",
+      "after": ["si-s6"],
+      "waits": [
+        "the owner's answer to card si-words"
+      ],
+      "rows": ["SI24-SI26", "CB1-CB8", "CK32", "NS5"]
+    },
+    {
+      "id": "si-s8",
+      "name": "The net picture, their forces by ear and eye, the analyst's day, and the signals room",
+      "state": "sketch",
+      "after": ["si-s5"],
+      "rows": ["SI29", "SI30", "SI32", "SI34"]
+    },
+    {
+      "id": "si-s9",
+      "name": "New rows on the warning ladder, a fix as an aim point with an age, and warning of the sky",
+      "state": "sketch",
+      "after": ["si-s4"],
+      "waits": [
+        "the owner's answer to card si-ladder"
+      ],
+      "rows": ["SI36", "SI37", "SI42", "RH17"]
+    },
+    {
+      "id": "si-s10",
+      "name": "Spending a source and cover stories; evidence you can show",
+      "state": "sketch",
+      "after": ["si-s5"],
+      "waits": [
+        "the owner's answer to card si-spent"
+      ],
+      "rows": ["SI38", "SI39", "MA29"]
+    },
+    {
+      "id": "si-s11",
+      "name": "Keeping ours: what we leak and quiet hours, sealing more than mail, wire, beam and burst, our trade calls overheard",
+      "state": "sketch",
+      "after": ["si-s2"],
+      "waits": [
+        "the owner's answer to card si-sealed"
+      ],
+      "rows": ["SI44-SI47", "RN35", "NS6", "DL31", "DL38"]
+    },
+    {
+      "id": "si-s12",
+      "name": "Their ears as things in the world, found, jammed, struck or fed; finding a listener by its receiver; all behind Others deal as you do",
+      "state": "sketch",
+      "after": ["si-s11"],
+      "rows": ["SI48", "SI49", "EW15", "NR11"]
+    },
+    {
+      "id": "si-s13",
+      "name": "Reach: a listening pallet, a trawler that never fishes, her mast off their coast, the great ring, beams heard from high orbit, friends who listen for us",
+      "state": "sketch",
+      "after": ["si-s2"],
+      "rows": ["SI11", "SI13-SI15", "SI17", "SI19"]
+    },
+    {
+      "id": "si-s14",
+      "name": "A set's fingerprint, and what machines give away",
+      "state": "sketch",
+      "after": ["si-s6"],
+      "rows": ["SI4", "SI23"]
+    },
+    {
+      "id": "si-s15",
+      "name": "The economic ear, rescue by ear, and intelligence as goods",
+      "state": "sketch",
+      "after": ["si-s5"],
+      "waits": [
+        "the owner's answer to card si-pay"
+      ],
+      "rows": ["SI40", "SI41", "SI43"]
+    },
+    {
+      "id": "si-s16",
+      "name": "Deceiving and being deceived: dummy nets, decoys that look and sound right, a captured net, the radio game, false beacons",
+      "state": "sketch",
+      "after": ["si-s12"],
+      "rows": ["SI50-SI55", "NS7", "NR8", "RD24"]
+    },
+    {
+      "id": "si-s17",
+      "name": "A tap on a cable, out of view with the Seabed Crawler",
+      "state": "sketch",
+      "waits": [
+        "the owner's word on the Seabed Crawler"
+      ],
+      "rows": ["SI16"]
+    }
+  ]
+}

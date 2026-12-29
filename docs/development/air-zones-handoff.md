@@ -94,3 +94,7 @@ only. **Ask the owner which to take next before building any of it.** Before you
 - **Versions use the catalogue's keys**: `PhobosFramework.version` and `PhobosRadioFramework.version`.
 - **Other sessions work in this tree.** Commit explicit paths, leave their files out, and say so if the commit guard re-runs its checks on
   what is staged.
+
+**Added 29 Dec 2026:** the codebooks (CB1 to CB8) and the numbers stations (NS1 to NS10) are on a design list now,
+`config/designs/si.json` (slices `si-s3`, `si-s7`, `si-s11` and `si-s16`), from [signals intelligence](signals-intelligence.md). Plan them
+from that list; the rows keep their numbers and words in their own records.

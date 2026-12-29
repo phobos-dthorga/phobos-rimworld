@@ -465,3 +465,5 @@ their attacks](faction-attacks.md) (the knowledge kit, `KnowledgeRule`, `GameCom
 diplomacy](client-states-wars-diplomacy.md) (`WarTensionRule`, `TreatyRule`); [territories](territories.md) (TE2, PA1 to PA12);
 [recon satellites](recon-satellites.md) (RS20, RS22); [her yard](strategic-submarine-yard.md) (YD4, part five); the air defence sites
 (`WorldComponent_PhobosSkies`).
+
+**Linked from [signals intelligence](signals-intelligence.md)** (29 Dec 2026, design only): her mast off another coast is a hidden ear (SI15, slice `si-s13`), and being held in others' water, built here, is its price. An intercept laid before a faction is evidence for the launcher treaties (SI38, slice `si-s10`). Slice `si-s5` waits for this record's `sub-wm-s6` to land, since both change the ways of learning.

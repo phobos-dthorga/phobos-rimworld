@@ -3,7 +3,7 @@
 **Status (13 Dec 2026):** the layer is built (Framework 0.646.0, Radio Framework 0.432.0; [as built](#as-built-framework-0646)), with
 the computers kit's notices on it: the home's store full, a part worn, slowing or failed, and parts too hot. Every other system's notices
 move the next time a session works on that system (the owner's card below). Slice 7's job notices (a job done, memory short) come with
-slice 7.
+slice 7. **NT7 and NT8 are designed, not built** (29 Dec 2026): a gathered notice, and reports that keep the latest 50 of a kind.
 
 The owner asked for it on the card about how a finished computer job tells the colony: "We could maybe do something similar to the Mail &
 Data here in terms of message priorities and perhaps further, unify this kind of thing into one sort of framework." Their following cards
@@ -30,6 +30,8 @@ and quiet folders. So the layer is built under it, and the mail keeps what is ke
 | NT4 | **Grouped by system** on the Senders page: a "the colony's own reports, by system" filter, and each row says its system and, under the mouse, what the kind is | **Lets** the player find "computers" among a hundred correspondents. **Noticed by**: the Senders page | None | None |
 | NT5 | **What counts** [O]: event letters and messages, things that happened. A reply to a click stays as it is, and so do the standing alerts | **Stops** a silenced reply hiding why nothing happened | None | None |
 | NT6 | **The pace** [O]: the computers kit's notices now; every other system's the next time a session works on it, so nothing is churned for its own sake. The shared model's message and letter effects take a `notice` (Framework 0.646.0), so a machine's stages move by XML alone | **Changes** nothing for a system until it is moved. **Noticed by**: each system's changelog | None | None |
+| NT7 | **A gathered notice** (designed 29 Dec 2026, not built; SI61 of [signals intelligence](signals-intelligence.md), slice `si-nf-s1`, which has the owner's go): one headline, a line for each thing it tells of, and several places to jump to, sent as one quiet line and kept as one report. Any system may send one; the recon work-ups are its first user | **Lets** a system that reads many things at once tell them together. **Stops** one batch of work filling the top of the screen and the reports folder. **Changes** what silence means for such a kind: no line now means nothing changed. **Noticed by**: the player alone | Nothing between notices | None |
+| NT8 | **Reports keep the latest 50 of each kind** [O, 29 Dec 2026; the 50 is the agent's figure] (designed, not built; SI63, the same slice): an older report of a kind goes by itself, read or not; a pinned one stays. Letters are kept as before | **Lets** the mailbox go on taking letters whatever one kind of report does. **Stops** unread reports filling the box, as 850 recon work-ups did in the owner's save. **Changes** the rule that unread mail never goes, for reports only. **Noticed by**: the player, told once in a message the first time old ones go | One count when a report arrives | Removes mail by itself: medium. A constant, with no setting unless the owner asks for one |
 
 ## The owner's cards of 13 Dec 2026
 
@@ -74,3 +76,5 @@ own letter and line at the top of the screen) and a keeper where it has a mailbo
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X27: a notice may name the desk or device that can act on it, and open there.
 
 **Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): every new unasked letter is a kind on this layer, and the one budget (RW28) sits above each kind's loudness; the board (RW29) never raises a notice.
+
+**Linked from [signals intelligence](signals-intelligence.md)** (29 Dec 2026, design only): NT7 and NT8 above, from the owner's words on the flood of recon notices ("the notifications to the top-left of the screen are just SPAMMING you"). A computer's job may also finish with nothing to tell (SI62). Two other kinds could flood the same way and do not today: "store full", told once for every file refused, and launch telemetry, told line by line. By NT6's pace each takes the gathered notice the next time its system is worked on.

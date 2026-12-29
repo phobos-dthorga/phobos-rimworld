@@ -55,7 +55,8 @@
     "gn-s2"
    ],
    "waits": [
-    "fetching across the way out (CK28's second half, docs/development/computers-kit.md; remote mail's slices, docs/development/remote-mail-and-data.md)"
+    "fetching across the way out (CK28's second half, docs/development/computers-kit.md; remote mail's slices, docs/development/remote-mail-and-data.md)",
+    "how a heard transfer is kept: as an intercept file (SI7, docs/development/signals-intelligence.md), once si-s2 is built"
    ],
    "rows": [
     "GN27-GN30",

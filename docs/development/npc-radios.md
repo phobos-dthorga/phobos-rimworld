@@ -62,3 +62,5 @@ performance first (`src/PhobosRadio/AGENTS.md`): nothing ticks.
   rows NR4 and NR6 to NR11 as the ways forward.
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X40: a town's own cells used by its leave; the town knows you are there.
+
+**Linked from [signals intelligence](signals-intelligence.md)** (29 Dec 2026, design only): the ways forward are on a design list now: NR4, NR6, NR7 and NR10 in slice `si-s2`, NR11 in `si-s12` and NR8 in `si-s16`. NR9 is built and only read from. A raid party's set would be an emitter only while the ledger of traffic says it is sending (SI3).

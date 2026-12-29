@@ -233,6 +233,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Radar and air defence](radar-and-air-defence.md) (28 Nov 2026): radar, our own SAM sites, countermeasures, RD1 to RD36. Slices 1 to 4 built.
 - [Air defence zones and identification](air-zones-and-identification.md) (15 Dec 2026): zones and enemy bluffs built; codebooks designed.
 - [Numbers stations](numbers-stations.md) (15 Dec 2026): factions' HF numbers broadcasts, logs, pads, your own station; NS1 to NS10. Design.
+- [Signals intelligence](signals-intelligence.md) (29 Dec 2026): keeping, reading and using what is heard; SI1 to SI63. Design; `si-nf-s1` has a go.
 - [The analyser bench in the wider world](analyser-bench.md) (29 Nov 2026): the Crawler's lab part made, sold and used in colonies and vehicles. Design.
 - [Life on the air](radio-life-on-the-air.md) (28 Nov 2026): colonists who talk and act on the radio by themselves, RN1 to RN43; slices 1 to 6 built.
 - [Everyday radio and the radar on the net](radio-everyday-and-radar.md) (1 Dec 2026): RE1 to RE17, RR1 to RR12; built save RR4; RE1 to RE6 recorded.
@@ -245,7 +246,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Recon satellites](recon-satellites.md) (10 Dec 2026): pictures as files down a real link; RS1 to RS24. Built to the dazzler (Radio 0.416.0).
 - [The satellite kit](satellite-kit.md) (10 Dec 2026): the orbit core in the Framework, open to modders; SK1 to SK14, all built; names promised.
 - [Launch control](launch-control.md) (20 Dec 2026): one screen for every launcher; LC1 to LC86. Built: `lc-s1` to `lc-s7`, `lc-s9` to `lc-s11`.
-- [One notice layer for all](notices.md) (13 Dec 2026): one way to tell the player, loudness per kind on Senders; NT1 to NT6. Built (Framework 0.646.0).
+- [One notice layer for all](notices.md) (13 Dec 2026): one way to tell the player, loudness per kind on Senders; NT1 to NT8. NT1 to NT6 built (0.646.0).
 - [The computers kit, and heat for any machine](computers-kit.md) (10 Dec 2026): CK1 to CK39, MH1 to MH8. Built to shared work (Framework 0.659.0).
 - [The game running itself](game-runs.md) (6 Dec 2026): start-up checks, screen pictures and speed, overnight; GR1 to GR8. GR1 to GR4 built.
 - [Radio on the go](radio-on-the-go.md) (1 Dec 2026): hand-held calls while working, and one route for every call. Built (0.135.0, 0.141.0), bar OG11.

@@ -315,6 +315,11 @@ heard a few tiles away, so the direction finder must come near.
 | SV117 | **The last burst** (SV63) | A stack's first burst carries its last minute, so the letter says what killed them: only what the game really recorded | One line | None |
 | SV118 | **Others can hear it too** | Anyone with a direction finder could. Nobody comes for it unless "Others deal as you do" is on, which starts off | With SV83 | High, there |
 
+**Added 29 Dec 2026** (from [signals intelligence](signals-intelligence.md), SI9): when `sv-s6` writes SV112's hearing, write it to take any
+emitter on the list and not the beacon alone, because a satellite's signals log joining direction finding (slice `si-s4`) uses the same
+sum next. This is a small steer on a slice that has the owner's go, so it waits for the owner's card `si-sat-hears`; until that is
+answered, SV112 stands as written.
+
 ### The screens, against the seven lines
 
 The world map shows a named mark with a shape of its own: a ring for "somewhere here", a point for "here". The panel names the person, the
@@ -512,3 +517,5 @@ because it answers a wait in another design, the leash (FC40): "a person to hold
 whether a puppet knows.
 
 **Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): the fault above, in `sv-s2`. RW11 (what a prisoner's town was researching) is one more thing that can be truly known, in a slice that comes after `sv-s19`. A name on the world, a specialist's standing and a pen friend who rises (RW13, RW16, RW50) follow the mind.
+
+**Linked from [signals intelligence](signals-intelligence.md)** (29 Dec 2026, design only): three sketches of list `sv` gained an order on 29 Dec 2026: `sv-s5` after `si-s2` (a cast that is heard writes an intercept file, SI7), `sv-s15` after `si-s6` (knowing a net is where a voice is kept, SI22) and `sv-s17` after `si-s12` (a tapped relay is one of their ears, SI48). `sv-s6` has the owner's go and is not changed; see the note under SV112's table.

@@ -464,3 +464,5 @@ Read on 17 Dec 2026. Wikipedia's pages are community-edited and stand for the te
 **Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV53, SV54, SV73 and SV81: a hall that grows bodies; old stacks in abandoned places; clean-up by expendable bodies; neutroamine as a lever.
 
 **Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): a town's halls are where payback comes from: goods, first refusal, and what it learnt to make showing in its trade (RW14, RW37). IN37's letters would draw on the one budget for unasked mail, so `wi-s6` comes after `rw-s1`; its own "one a quadrum" stays beneath it.
+
+**Linked from [signals intelligence](signals-intelligence.md)** (29 Dec 2026, design only): IN48's halls order their goods over the air, so they are traffic that can be heard: the economic ear (SI40, slice `si-s15`) hears prices, shortages and orders before they are news. IN48 stays with slice `wi-s6`. A faction's level of protection follows its technology and industry (SI21).

@@ -580,3 +580,5 @@ No source outside the game and our own code was read for this record.
 **Linked from [the fine chemicals works](chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): a plague letter with priced replies. That record's cards were answered on 24 Dec 2026; rows here change with the slice that builds them.
 
 **Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): MA22 (a weakened town writes) was put to the owner again as card `rw-ma22`, never as a new idea, and chosen for friendly towns in hard times (slice `rw-s24`, not built); MA36 (listeners write in) is where a listener's report belongs, and RW46 is what may come of one; MA12's dot is how a long affair shows what came of it (RW40); "threads" stays MA41's name, so those are called long affairs.
+
+**Linked from [signals intelligence](signals-intelligence.md)** (29 Dec 2026, design only): MA29, "Overheard" (wanted and switched on by the owner on 7 Dec 2026; not built), is held by slice `si-s10`: it becomes part of spending a source (SI39), and its switch stays on. MA30 is built and only read from.

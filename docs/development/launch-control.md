@@ -1603,3 +1603,5 @@ names and best time are from the owner's three pictures; which kind each satelli
   from them, only their cover through the day, as the planner's record did.
 
 **Linked from [the F-35B](vehicle-f35b.md)** (23 Dec 2026, design only): JT32: an aircraft's planned strike shows here as marks only, for timing with silos (`lc-s8`), and is never ordered from here (the owner's answer of 23 Dec 2026); a nuclear bomb of hers needs two keys (JW25); her own screens follow `lc-s11`'s letters and shapes.
+
+**Linked from [signals intelligence](signals-intelligence.md)** (29 Dec 2026, design only): ascent telemetry on the waterfall (`lc-s8`) is one more kind of traffic on the ledger (SI1, SI2): when `lc-s8` is built it adds a kind as data, and other factions' launches can then be heard by their telemetry. A fixed station given to this screen as an aim point shows the age of its fix (SI37, slice `si-s9`). Launch telemetry's notices come line by line today (12 kept in the owner's save); they take the gathered notice (SI61) the next time that part is worked on. No slice of list `lc` changes.

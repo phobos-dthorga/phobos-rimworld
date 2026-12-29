@@ -279,3 +279,5 @@ change with plans afoot [O: card `rc-post-recording`]; a session asks the owner 
 ## Questions for the owner
 
 None is open. The nine of 15 Dec 2026 and the four of 22 Dec 2026 are answered ([their answers](#the-owners-answers)).
+
+**Linked from [signals intelligence](signals-intelligence.md)** (29 Dec 2026, design only): RC19 and RC22 are built and are not changed now. Planned there: the listening post's "busy" and "quiet" would come from a ledger of real traffic, where today they are read from a plan's stage (SI1, SI28); and the mast would write an intercept file, where the as-built note says nothing is kept at the mast (SI8). RC19's "never what is said" stays true at the post; the owner's card `si-words` asks whether a desk may ever give words, by work.

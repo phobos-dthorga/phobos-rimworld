@@ -281,6 +281,7 @@ Most rows still owe a `perf.py` recording.
 - No crewless aircraft data link yet (EW9, taken up as UA4).
 - Two world scales: see the gotcha and the decision log.
 - Microwave is never jammed.
+- Nothing records who transmitted what, and when. Planned as the traffic ledger, SI1 of [signals intelligence](../signals-intelligence.md).
 
 ## Tests
 

@@ -194,3 +194,5 @@ goodwill toward you; enemies' bars as RD36's, +4 for a flight plan due, -2 for e
 goodwill between the claimed faction and the raider; the trust deed being Help.
 
 **Linked from [the F-35B's signature and sensors](vehicle-f35b-signature-sensors.md)** (23 Dec 2026, design only): a jet returning silent, or damaged with no transponder, meets our own batteries under this record's existing settings; her load screen warns before the flight. No new setting.
+
+**Linked from [signals intelligence](signals-intelligence.md)** (29 Dec 2026, design only): CB1 to CB8, the codebooks, are held by slice `si-s7` and keep their numbers and words here. CB4's "noticed once used" is made general there as spending a source (SI39): acting on what only one source could know can tell the other side they were heard.

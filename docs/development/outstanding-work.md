@@ -320,7 +320,7 @@ it says otherwise.
 | LA3 | Small faults from the hunt of 14 Dec 2026: a machine's catch-up in the same tick does nothing, and the rest of its list ([record](archive/bug-hunt-2026-12-14.md)) | Framework, Radio | — | Open: small; check each against today's code first |
 | LA4 | The harbour board's side pictures, so that it can turn ([request](../../assets/phobos-vehicles/requests/harbour-sides-paid.json)) | Vehicles | All fifteen turn (owner, 13 Dec 2026) | Open: paid pictures |
 | LA5 | The guides' pictures: ten chapter openings (night 41, [request](../../assets/phobos-previews/requests/night-41-docs.json)); figures and event diagrams for chapters with none (D2, D3); a white icon for the depot (G2); borrowed looks (G3, G4) ([record](archive/docs-pictures-audit.md)) | docs | — | Open |
-| LA6 | The schematic's intake separator (IS6, [record](archive/vehicle-inlet-separator.md)), and more ways to be warned of a raid: a recon satellite, an aircraft's warning dome, geophones (RH17, [record](archive/raid-warnings.md)) | Framework, Radio | RH17: later | Deferred |
+| LA6 | The schematic's intake separator (IS6, [record](archive/vehicle-inlet-separator.md)). More ways to be warned of a raid (RH17) left this row on 29 Dec 2026: slice `si-s9` of [signals intelligence](signals-intelligence.md) holds them | Framework | — | Deferred |
 | LA7 | Performance recordings owed since the round of 6 Dec 2026, before and after: vehicle radars, flares and chaff, fittings' deeper rules, the satellite planner, jammers | Framework, Radio | — | Open: any ordinary recording since shows them; read the newest before asking for one |
 
 ## Housekeeping (8 Nov 2026)

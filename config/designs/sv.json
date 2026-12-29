@@ -103,7 +103,8 @@
    "name": "Casts jammed, heard and sealed; relays in orbit and on vehicles; weather, noise and the Moon",
    "state": "sketch",
    "after": [
-    "sv-s4"
+    "sv-s4",
+    "si-s2"
    ],
    "rows": [
     "SV4-SV11"
@@ -226,6 +227,9 @@
    "id": "sv-s15",
    "name": "On the air: a known callsign in an unknown voice, a stowaway by signal, a mind in orbit, the night programme",
    "state": "sketch",
+   "after": [
+    "si-s6"
+   ],
    "rows": [
     "SV59",
     "SV61",
@@ -252,7 +256,8 @@
    "name": "Spies and puppets: the sleeper, wearing their face, rolling someone back, safekeeping, the tapped relay, conscripts from the shelf",
    "state": "sketch",
    "after": [
-    "sv-s7"
+    "sv-s7",
+    "si-s12"
    ],
    "rows": [
     "SV67",

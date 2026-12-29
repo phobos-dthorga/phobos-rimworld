@@ -91,6 +91,10 @@ The owner's card 5, fitted to the four grades. The fitting is the agent's [A].
 - **At the limit, the oldest read Routine message goes first**, then the oldest read of any grade. What is unread, kept with a pin or still waiting somewhere never goes to make room. When nothing may go,
   a new Routine message is turned away and its sender is told.
 - **A setting**, "Most mail kept": 250, 500, **1,000**, 2,500.
+- **Reports, once SI63 is built** (designed 29 Dec 2026 in [signals intelligence](signals-intelligence.md), slice `si-nf-s1`; not built): the colony's own reports keep the
+  latest 50 of each kind [O; the 50 is A], and an older one goes by itself, read or not, unless it is pinned. This changes "what is unread never goes" for
+  reports only; letters stay as above. Until then a report counts toward the limit like any mail, so by the code a box full of unread reports turns new
+  Routine letters away [C: read in `MailboxRule`, and counted in the owner's save, where 848 unread reports filled the box; not seen happening in play].
 
 ## The rows
 
@@ -678,3 +682,5 @@ Read on 4 Dec 2026. Figures are the authors'; how they are used here is ours, an
   in a search summary only.
 
 **Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026): one budget for every unasked letter (RW28) and the stranger's honesty from who wrote (RW35), [built in 0.582.0](research-letters-and-payback.md#as-built); a letter's affair that waits for a fact of the world in place of a date (RW39 to RW41, RW43, RW48, RW50), [built in 0.588.0](research-letters-and-payback.md#rw-s4-long-affairs-signals-and-society-05880); design only: carriers as data (RW31), new kinds from real causes (RW32 to RW34), and more affairs that wait (RW42 to RW61).
+
+**Linked from [signals intelligence](signals-intelligence.md)** (29 Dec 2026, design only): SI63, noted above under "How much is kept". ML27's roll (an enemy in reach may read plain mail) would give way to real ears in the world when slice `si-s12` is built (SI48); ML28's code books are the first of the levels of protection (SI21). The owner's card `si-sealed` asks whether a sealed message can be read with a captured book.

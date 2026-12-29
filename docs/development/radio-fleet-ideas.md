@@ -65,3 +65,5 @@ prices from trades made could join it.
 
 - **[O]** the owner's picks of 1 Dec 2026: ideas 1 to 4, documented now, designed later.
 - **[A]** the agent's: the ideas themselves, their order, and the first thoughts on cost; all for the owner to revise in each design.
+
+**Linked from [signals intelligence](signals-intelligence.md)** (29 Dec 2026, design only): idea 2 (eavesdropping on trade calls) is designed as SI47 and held by slice `si-s11`; idea 4 (route advice from the trade net) is part of the economic ear, SI40, in slice `si-s15`. Both stay the owner's picks of 1 Dec 2026, and nothing of either is built.

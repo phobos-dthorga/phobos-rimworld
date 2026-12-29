@@ -325,3 +325,5 @@ Both questions put on 14 Dec 2026 are answered (above). Left for play: the curve
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X28: voice at a networked desk through a satellite carries the same delay.
 
 **Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV3: a needlecast would be the first hands-on work over a far link, on `HandsOnDelayRule` and the round-trip sum. Nothing in UA17's plan changes. [Its plan](altered-carbon-plans.md#a-cast-on-our-links-sv-s4) (28 Dec 2026) takes this record's curve as it stands, so SV3's own bands are dropped.
+
+**Linked from [signals intelligence](signals-intelligence.md)** (29 Dec 2026, design only): listening across delay: what is heard from far off is already old, and the screen says how old, most of all for the towns on other planets (LT8). No row here changes.

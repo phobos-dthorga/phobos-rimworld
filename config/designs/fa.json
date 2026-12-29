@@ -411,7 +411,8 @@
       "name": "Attacks of their own choosing, each behind its own setting, off: far sites, convoys, aircraft on the ground, air strikes",
       "state": "sketch",
       "waits": [
-        "ar-s2 of the attack runs list, for FA49: enemy air strikes fly the shared attack runs (docs/development/aircraft-attack-runs.md)"
+        "ar-s2 of the attack runs list, for FA49: enemy air strikes fly the shared attack runs (docs/development/aircraft-attack-runs.md)",
+        "what they could know of our convoys: our trade calls overheard (SI47, docs/development/signals-intelligence.md)"
       ],
       "rows": [
         "FA40",
@@ -427,6 +428,9 @@
       "state": "sketch",
       "after": [
         "rw-s1"
+      ],
+      "waits": [
+        "a commander's hand on the net, known by listening (SI22, docs/development/signals-intelligence.md)"
       ]
     }
   ]

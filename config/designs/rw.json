@@ -355,6 +355,9 @@
    "id": "rw-s22",
    "name": "Rounds overheard (adopted from joint research, as its record left it)",
    "state": "sketch",
+   "after": [
+    "si-s2"
+   ],
    "rows": [
     "DL79"
    ]
