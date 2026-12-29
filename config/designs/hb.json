@@ -83,6 +83,9 @@
       "state": "firm",
       "touches": [
         "config/trade-stock.json",
+        "mods/PhobosFramework/Mods/HardBurn/",
+        "mods/PhobosFramework/LoadFolders.xml",
+        "mods/PhobosRadioFramework/Mods/HardBurn/",
         "docs/development/tie-in-register.md",
         "record: docs/development/trade-stock.md"
       ],
@@ -91,7 +94,8 @@
         "hb-s3"
       ],
       "waits": [
-        "the owner's yes to the table of hb-s3, which is this slice's go"
+        "the owner's yes to the table of hb-s3 (card hb-goods-table), which is this slice's go",
+        "a kit change: trade-stock reads the traders of a mod the table names, when it is installed"
       ],
       "rows": [
         "HB12"

@@ -430,6 +430,10 @@ The kit's `trade-stock` needs only an adapter per game (kit `docs/trade-stock.md
 loot and trader distributions; Kenshi's, its traders' inventories. The rule (`rules/trade.md`) and the table's shape are already
 game-free.
 
+**Linked from [the Hard Burn review](hard-burn-review-2026-12-29.md#hb-s3-our-goods-at-its-stations-the-table)** (29 Dec 2026, cards waiting): which of our goods at which of Hard Burn's 18 trader kinds. It is the
+first time another mod's traders are patched on the owner's word (card `ts-other-mods`). Two things for this record's tool and table: other mods' trader kinds are not read yet, so `hb-s4` starts with a kit change; and card
+`hb-goods-satellites` asks again, for stations in orbit, what `ts-satellites` answered.
+
 **Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV58 and SV76: our merchants never stock the other mod's goods (the owner's card `sv-their-goods`, 27 Dec 2026: "No").
 
 **Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): a new item from that record (a medal, a certificate, a method sheet, a specimen) needs its row in `config/trade-stock.json` in the slice that builds it; RW14 would have a town stock what it learnt to make.

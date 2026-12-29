@@ -2,7 +2,7 @@
 
 **Status (29 Dec 2026):** HB1, the one clash found, is fixed (D'thorga Signals and Society 0.594.1; test row 3459). **The owner answered
 all five cards the same day** ([the cards, answered](#the-cards-answered)), and the work that follows is the list `hb` in
-`config/designs/hb.json` ([its slices](#the-slices)): **`hb-s1` and `hb-s2` are built** (Signals and Society 0.598.0 and 0.599.0; test rows 3481 and 3482); `hb-s3` has its go and is not written yet; `hb-s4` follows it;
+`config/designs/hb.json` ([its slices](#the-slices)): **`hb-s1` and `hb-s2` are built** (Signals and Society 0.598.0 and 0.599.0; test rows 3481 and 3482); [the table of `hb-s3`](#hb-s3-our-goods-at-its-stations-the-table) is written, and **its five cards wait for the owner**; `hb-s4` follows their answers;
 **`hb-s5` and `hb-s6` are planned, each in a record of its own**: [things in orbit](things-in-orbit.md) and [secured aboard](secured-aboard.md). Nothing of
 either is built; nine cards wait, and `hb-s6` waits for the owner's look at a fight too.
 
@@ -131,7 +131,7 @@ mod feed a live reading into a fight**: a sensor's reach or a jammer's strength 
 | --- | --- | --- | --- | --- |
 | HB10 | **Our radars and jammers count aboard a ship** | By XML alone, only with Hard Burn active: a surveillance radar of ours gains its ship-system comp as a sensor (`sensorKm`), a jammer of ours as electronic countermeasures (`ecmStrength`, which it caps at 1.5 for a whole ship). The figures are ours to author, from each machine's own reach | A radar built for the colony earns its place on Audeamus: she finds contacts further off, and a jammer spoils their aim. It uses only what his guide promises | **The owner: "Radars and jammers"** (card `hb-ship-systems`). **Built, Signals and Society 0.599.0** (slice `hb-s2`; [the figures](#hb-s2-as-built)). Test row 3482 |
 | HB11 | **Space surveillance and the strike to orbit meet its world** | **Corrected the same day: RD33 is built** (Radio Framework 0.96.0, `GameComponent_PhobosOrbitWatch`), and it already watches whatever stands on the orbit layer, whoever made it [C, ours], so with its two settings on it hides and finds Hard Burn's places too. The card said neither row was built; only RD34 is not. RD34 of [radar and air defence](radar-and-air-defence.md) was designed for Vanilla Gravship Expanded's threats and would pass Hard Burn's hostile ships and outposts by. Those are world objects on the orbit layer, which any mod may read | The long-range radar finds its derelicts, outposts and ships; a missile from the ground can reach a pirate outpost. Its own rule for finding places (1 or 2 orbit tiles) must not fight ours: today each keeps its own list of what is found | **The owner: "Both, through one seam"** (card `hb-orbit-targets`). **Planned**: [things in orbit](things-in-orbit.md), slice `hb-s5`. Found while planning: with "found only by radar" on, its lifeboats with the player's own colonists would be hidden (TO6) [I] |
-| HB12 | **Our goods at its stations** | Its 18 trader kinds are ordinary ones. Rows in `config/trade-stock.json` and an XML patch behind its package ID put suitable goods of ours in a station's stock: vehicle and machine parts at a shipyard, chemicals at a trading post | The colony's own industry has buyers and sellers in orbit | **The owner: "Where it suits"** (card `hb-station-goods`): a table first. Slices `hb-s3` (the table, with its go) and `hb-s4` |
+| HB12 | **Our goods at its stations** | Its 18 trader kinds are ordinary ones. Rows in `config/trade-stock.json` and an XML patch behind its package ID put suitable goods of ours in a station's stock: vehicle and machine parts at a shipyard, chemicals at a trading post | The colony's own industry has buyers and sellers in orbit | **The owner: "Where it suits"** (card `hb-station-goods`): a table first. **The table is written** ([here](#hb-s3-our-goods-at-its-stations-the-table)), with five cards. `hb-s4` builds what they answer |
 | HB13 | **Its captains and its starship by our radio** | Its pirate captains and the arriving starship are lines on the comms console that answer whatever our radio reaches. Our reach rule could ask for a station that reaches orbit. Its starship already answers after light's own delay, as [signal delay](signal-delay.md) does for ours | One rule for who can be raised | Later: it needs his comms entries read by name, which he does not promise to keep. No card |
 | HB14 | **Its air and our gases** | Its rooms have pressure; our gases are per room too. A room that loses its air could lose our gases with it, and a machine of ours that burns fuel could want air | A leak aboard behaves as one | Later: nothing in its air model is promised to other mods. Worth asking its author for a seam before patching into it. No card |
 | HB15 | **Lessons for the strategic submarine** | Damage control as a work type of its own, a watch rota, crew posts that make veterans, air by room, hits traced through the hull cell by cell | She is a closed hull under attack too | Ideas only, in our own design and code: nothing of his may be copied. Noted in this record alone |
@@ -184,7 +184,7 @@ The list is `config/designs/hb.json`. Each has the four questions answered in it
 | --- | --- | --- | --- |
 | `hb-s1` | **A home in orbit stays over its tile while Hard Burn is active**, whatever the setting says; the setting greyed, with the reason; one place in Signals and Society that says which settings another mod holds, and why | HB3 | **Built**, Signals and Society 0.598.0 |
 | `hb-s2` | **Our radars and jammers are ship systems aboard**, by XML loaded only with Hard Burn; each figure authored from the machine's own reach and shown in [a table here](#hb-s2-as-built) for the owner to revise | HB10 | **Built**, Signals and Society 0.599.0 |
-| `hb-s3` | **Our goods at its stations: the table.** Which goods of ours at which of its 18 trader kinds, written here and put to the owner by card | HB12 | Nothing: the answer is the go |
+| `hb-s3` | **Our goods at its stations: the table.** Which goods of ours at which of its 18 trader kinds, written [here](#hb-s3-our-goods-at-its-stations-the-table) and put to the owner by card | HB12 | **Written** 29 Dec 2026, with five cards |
 | `hb-s4` | **Our goods at its stations: the rows** in `config/trade-stock.json` and the XML patch, loaded only with Hard Burn | HB12 | `hb-s3`; the owner's yes to its table, which is this slice's go |
 | `hb-s5` | **One seam for things in orbit.** What RD33 counts as found agrees with Hard Burn's own finding; RD34 is designed again on the seam, with its warning before a strike on anything not hostile; FA72 reads it. Four pieces: [things in orbit](things-in-orbit.md) | HB11, TO1 to TO18 | The owner's go; its four cards, which the first piece does not need |
 | `hb-s6` | **Chains for vehicles aboard, and machines of ours that feel a hit** (a running works or generator trips, a tank may leak), each part behind its own setting. Three pieces: [secured aboard](secured-aboard.md) | HB2, HB16, SA1 to SA18 | The owner's look at a fight with a vehicle aboard; its five cards; a go |
@@ -235,6 +235,89 @@ component his guide offers to other mods to seven of our buildings, and changes 
   - The inspect pane shows his line on a ground colony too ("Sensors: 0%"), where it does nothing.
 - **The four questions**: it lets a radar or jammer made for the colony earn its place on a ship; it stops nobody, but costs heat and power in a fight; a captain now thinks
   about which of them to leave switched off; and Hard Burn's fights, enemies' aim and the ship's heat are what notice.
+
+### hb-s3: our goods at its stations, the table
+
+Written 29 Dec 2026 on the owner's "Where it suits" (card `hb-station-goods`): parts at a shipyard, chemicals and fuels at a trading post, medical
+goods where a station treats people. **Nothing here is in the game.** `hb-s4` builds it, once the owner has answered [the five cards](#the-five-cards-of-hb-s3).
+Every count is the agent's [A].
+
+**The card said that none of its stations stocks anything of ours. That was wrong.** Read by the trade tool's own rules with Hard Burn's Defs
+beside ours [tool, 29 Dec 2026], five of its 18 trader kinds already hold some of ours, by the game's own categories and tags, and one more buys three:
+
+| Kind | Ours it can hold today, by accident |
+| --- | --- |
+| The port's market | 13: the seven medicines among our drugs, the vitamin D, the burn dressing, and four radios people wear, among the clothes |
+| The mining outpost | 11: the same medicines and the dressing, and our two paste bakes. None or one at a time, at double the price: this is his way of saying what an outpost wants |
+| The fuel depot | 5: glass sand, potash, soda ash, seed grain, wood chips. None or one at a time, at double the price |
+| The luxury resort, the pleasure barge | The same four radios, among the clothes |
+| The research outpost | Sells none; buys the field laptop, the numbered medical chest and the slow-scan camera kit |
+
+**Nine kinds also buy any item of ours worth 15 silver or more apiece** (his "costly goods" line, which is the game's own [C]): the port, the shipyard, the
+salvage yard, the medical station, the research outpost, the resort, the pleasure barge, the outlaw bar and the ship arms dealer. That line never takes a machine
+packed up to carry, a medicine, a weapon or clothing. A line that sells one of our tags buys that tag too, machines included.
+
+**The Traders' Guild's ports need nothing from us.** Their shops are not among the 18: each trades as one of the game's own ships, bulk goods, exotic or combat supplier, by what the port makes [C].
+Those ships read our tags already, so a Guild port sells and buys our chemicals, antennas, vehicle parts and camp gear, or our radios, computers and medical goods, or our jammers, bombs and missiles, from the day Hard Burn is switched on.
+
+**The table proposed.** "Kinds" is how many different goods a visit draws; the next number is how many of each. Prices stay the game's.
+
+| Hard Burn's trader | What it would sell of ours, and buy | How much | Why there |
+| --- | --- | --- | --- |
+| **Shipyard** | Vehicle parts (74 goods) | 3 to 5 kinds, 1 or 2 of each | "Parts at a shipyard" [O]. Its own shelves are parts already |
+| **Salvage yard** | Vehicle parts | 2 or 3 kinds, 1 of each | It sells what it takes off wrecks |
+| **Fuel depot** | Rocket kerosene and liquid oxygen | 200 to 600 silver of each | "Fuels" [O]. They are propellants; the only fuel it sells today is chemfuel |
+| **Port market** (an arriving starship's market too) | Chemicals and materials (18 goods); radios and radio gear (20); camp gear (21) | 2 or 3 kinds of chemicals, 100 to 400 silver of each; 1 or 2 kinds of the others, 1 of each | "Chemicals and fuels at a trading post" [O]. A port sells a little of everything |
+| **Medical station** | Medical goods (27, eleven of them machines) | 4 to 6 kinds, 1 to 3 of each | "Medical goods where a station treats people" [O] |
+| **Research outpost** | Computer parts and computers (20) | 2 to 4 kinds, 1 or 2 of each | It runs on them, and sells components, books and techprints |
+| **Mining outpost** | Camp gear; vehicle parts | 1 or 2 kinds, 1 of each | People living rough, and machines that wear. Its price is card `hb-goods-outpost-price` |
+| **Military picket** | Radios and radio gear | 1 or 2 kinds, 1 of each | Soldiers' radios |
+| **Ship arms dealer** | Nothing by this table | - | Cards `hb-goods-jammers` and `hb-goods-munitions` |
+| Luxury resort, pleasure barge | Nothing more than today | - | They sell comforts, and already buy costly goods |
+| Outlaw bar | Nothing more than today | - | Drink, drugs and guns. It already buys costly goods |
+| Monastery, prison barge | Nothing | - | Food, cloth and herbs; neither deals in machines |
+| The three lists for friends (at the bar, the shipyard and the research outpost) | Nothing by this table | - | An option of card `hb-goods-jammers` |
+| The empire's tribute collector | Nothing | - | It takes slaves and gold, and sells nothing |
+
+**Sold at none of them [A]:** a submarine's hull parts and a dry dock's gear (a town's shipyard alone sells the first, [YD25](strategic-submarine-yard.md#as-built-who-sells-what-yd24-to-yd26-28-dec-2026)); farm
+goods, beyond what the fuel depot wants already; antennas, 37 wires and beams nobody in orbit has a use for; satellites (card `hb-goods-satellites`); and every good the trade table says nobody sells.
+
+**What the dealings rules decide** ([fine chemicals](chemistry-fine-chemicals.md#part-four-dealings), not asked again): none of the goods in this table is a dark one, so nothing is held back today. For the goods to come:
+
+- **A culture, a stolen key or a person's body is on no shelf here.** A station is a trader, not a way round the decent route.
+- **What a station sells is what it says it is.** A drifted or spoiled lot reaches the player only while **Others deal as you do** is on (FC43, off at first), as from any town.
+- **The outlaw bar and the lists for friends are where such goods would belong**, if a later design sells one: noted here for its session, and proposed by nothing.
+
+**The four questions**: it lets a ship buy a part for the truck aboard, or sell the colony's own medicine, where she is docked; it stops nothing; a run to a station is
+worth a hold of our goods; and what notices are his stations' standing and silver, since a sale to one counts there as any trade does [C].
+
+**Nothing goes wrong by it**: no risk of the player's things, so no setting, as for every trader before it.
+
+**For `hb-s4`'s builder:**
+
+- **The stock lines go where the tags are read**: a `Mods/HardBurn` folder of D'thorga Framework, beside the lines for the game's traders, each once. Jammers and missiles are named in Signals and Society's own `Mods/HardBurn`, as its other lines are.
+- **The trade tool does not read other mods' traders.** A row naming one of his kinds as a seller would fail ("cannot stock it"). A kit change comes first: `config/trade-stock.json` names a mod whose traders are read when it is installed, and a row for one is
+  taken on its word where it is not. The reading above did just that, in a script thrown away.
+- **All 18 kinds have a commonality of 0** and come only by his stations and ships, so nothing here changes how often a trader visits a ground home. His ship arms dealer lends only its name to the game's combat supplier ship there; that ship's stock stays the game's [C].
+- **Our merchants, coasters and town trucks** do not call at his stations: those ask towns.
+- **[Things in orbit](things-in-orbit.md)** (`hb-s5`): a station struck and gone takes its trader and its stock with it.
+
+#### The five cards of hb-s3
+
+In `config/decisions.json`, each with `slices: ["hb-s4"]`.
+
+| Card | The question | The agent's lean |
+| --- | --- | --- |
+| `hb-goods-table` | The table as a whole | As the table says |
+| `hb-goods-jammers` | Jammers, which since `hb-s2` are countermeasures aboard | Rarely, at the shipyard and the ship arms dealer |
+| `hb-goods-munitions` | Our bombs and air-defence missiles | At none of them |
+| `hb-goods-satellites` | Satellites | Only our own parts trader's ship, until a ship can set one loose (OH7) |
+| `hb-goods-outpost-price` | What a mining outpost pays for our camp gear and parts | The usual price |
+
+**The history behind the last one** (searched 29 Dec 2026): on Victoria's goldfields in the 1850s demand sent flour and sugar up tenfold
+([State Library Victoria](https://ergo.slv.vic.gov.au/explore-history/golden-victoria/life-fields/conditions)). A settled camp with a store of its own was another matter: in 1922 the stores of
+two West Virginia mining districts charged about 9 and 5 in 100 more than the city nearby ([EH.net, from the United States Coal Commission's survey](https://eh.net/encyclopedia/the-company-town/)).
+So double suits a rush, and the usual price a settled outpost.
 
 **Checked against the other designs, for the answers (29 Dec 2026):**
 
