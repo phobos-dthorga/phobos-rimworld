@@ -219,7 +219,8 @@ drivetrains](engines-and-drivetrain.md); how the vehicle code is laid out is in 
   that. A full set flies straight.
 - **Rough landings** (A4, "Rough landings", on): a 0.4 chance on a landing the crew cannot see to make, or with flight controls
   below 0.5; halved with an autopilot. A hard landing wears the gear by 0.3 of its full health.
-- **Controls** (A7 to A9): hydraulic boost below 0.4 halves flight control (0.7 with manual reversion, after the A-10A manual's
+- **Controls** (A7 to A9): hydraulic boost below 0.4 halves flight control (0.7 with manual reversion, by loadout on the two
+  close-support jets and by the C-27J's upgrade Cable controls, `Phobos_ManualReversion`; after the A-10A manual's
   "adequate for safe return"); flight controls below 0.35 refuse the launch; an engine out gives 0.8 speed.
 - **Oxygen** (A14): an aircraft that cruises high with its oxygen out flies low, at 0.85 speed and 1.2 fuel where the cruising
   height does not govern. "Crews feel thin air when oxygen fails at height" (off) gives hypoxia when a hit knocks it out.

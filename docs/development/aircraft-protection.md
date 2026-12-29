@@ -1,8 +1,9 @@
 # Protection for our aircraft: a Spartan gunship that survives (29 Dec 2026)
 
-**Status (29 Dec 2026):** designed, rows GP1 to GP25. **Built: her armour, GP6 to GP11 with GP20, GP21's first two goods and GP23's raiders (slice `gp-s1`; Framework 0.975.0, Vehicles 0.190.0), with
-borrowed pictures until the owner's go for their own; [what was built](#what-gp-s1-built).** Not built: everything else. Its slices are in
-`config/designs/gp.json`; its five question cards were answered on 29 Dec 2026 ([the owner's choices](#the-owners-choices)), and none waits. Its sister record is [the AC-130U Spooky II](vehicle-ac130u.md).
+**Status (29 Dec 2026):** designed, rows GP1 to GP26. **Built: her armour, GP6 to GP11 with GP20, GP21's first two goods and GP23's raiders (slice `gp-s1`; Framework 0.975.0, Vehicles 0.190.0), with
+borrowed pictures until the owner's go for their own; [what was built](#what-gp-s1-built). Built too: her fire bottles and cable controls, GP16 and GP17 (slices `gp-s3` and `gp-s4.1`; Framework 0.976.0, Vehicles 0.191.0);
+[what was built](#what-gp-s3-and-gp-s4-built).** Not built: everything else. Its slices are in
+`config/designs/gp.json`; its five question cards were answered on 29 Dec 2026 ([the owner's choices](#the-owners-choices)); three more wait: `gp-armour-pictures` (the armour's own pictures), `gp-air-fires` (GP26) and `gp-standby-pack` (GP18). Its sister record is [the AC-130U Spooky II](vehicle-ac130u.md).
 
 The owner, 29 Dec 2026: "I really, really like using the C27J as a gunship! The only problem is that it's weakly, if at all, armoured. What ways can we possibly up-armour it under
 customizations? Add things like spall liners? Things like that."
@@ -97,8 +98,8 @@ Nothing here needs building. Each was read in the Defs on 29 Dec 2026 [code].
 | **Vehicle extinguisher** (`PhobosFitting_Extinguisher`) | Three charges, each knocking a fire aboard down | Her Fittings tab; its bracket is given to every vehicle with a loadout |
 | **Cabin oxygen** | Lets her cross high country between tiles with passengers | Her Fittings tab |
 
-What she **could not** fit on that day: any armour, a spall liner or armoured glass (all three since `gp-s1`), automatic fire suppression (its mounts go only to a tree that has suppression
-nodes), or anything for her tanks.
+What she **could not** fit on that day: any armour, a spall liner or armoured glass (all three since `gp-s1`), automatic fire suppression (since `gp-s3`), or anything for her
+tanks.
 
 ## The four questions
 
@@ -222,21 +223,33 @@ armour record's [code]: Skin 2 mm, Splinter 5, Rifle 8, Armour-piercing rifle 15
   - **Here**: a tank does not burst **while the machine runs**. It is a part that can be shot out and a load on her electrics; with it dead or unpowered the tanks are bare again.
     It costs no fuel room. Lighter and cleverer than foam, and it can fail: that is the choice.
   - **Weight**: 150 kg [A, from the paper's 220 kg for a larger aircraft]. **Draws**: power, in the air and on the ground with engines running.
-- **GP16. Fire bottles** [A]. Automatic fire suppression for her engines and her crew spaces.
+- **GP16. Fire bottles** [A; **built**]. Automatic fire suppression for her engines and her crew spaces.
   - **Real basis**: standard on transports [I]; counts were not found.
   - **Here**: the suppression built for the trucks ([fire](archive/vehicle-fire.md), FR10; the owner chose crew and engine nodes on 23 Nov 2026). Each puts out one fire by itself
     and is spent until a mechanic recharges it with a suppressant bottle.
-  - **Needs**: Defs only, by the code read: the mounts go to any tree that holds a suppression node (`Service/FireFighting.cs`). To confirm on an aircraft with two engines: one
-    bottle for each, or one for both. **Weight**: 25 kg each, the fittings' own [code]. Slice `gp-s3`.
-- **GP17. Controls that work without hydraulics** [A]. A second, separate run of cables to her control surfaces.
-  - **Real basis**: the A-10's [P]. Whether the real C-27J has anything like it was not found: **sourced before building, or labelled authored**.
+  - **It works on an aircraft** [code], with one thing to add: the Framework gives the two mounts only to a tree with suppression nodes and to an armoured design, and she is neither.
+    So her loadout adds them itself, under the keys and roles `Service/FireFighting.cs` reads.
+  - **One bottle for both engines** [A]: the engines are one fire zone in the code, so a second bottle would guard nothing the first does not.
+  - **On the ground only** [code]: no fire catches an aircraft of ours in the air (`Patch_TryAttachFire_Flight`). So the bottles save her parked, or once she is down and burning. GP26 asks
+    whether that should change.
+  - **Weight**: 25 kg each, the fittings' own [code]. Slice `gp-s3`.
+- **GP17. Controls that work without hydraulics** [A; **built** as Cable controls]. A second, separate run of cables to her control surfaces.
+  - **Real basis**: the A-10's [P]. Whether the real C-27J has anything like it was not found, so **it is authored**. The one line found says only that she has "conventional boosted
+    flight controls" ([FlightGlobal's flight test](https://www.flightglobal.com/flight-test-c-27j-no-small-measure/56418.article), 24 Aug 2004) [S].
   - **Here**: **this is built already for two aircraft.** The close-support jets carry a `manualReversion` figure on their flight hydraulics that leaves 0.7 of flight control, not
-    0.5, when hydraulics are lost (Framework 0.208.0, [the jets' record](archive/close-air-support-jets.md)). The same figure on her loadout, by an upgrade node.
-  - **Weight**: 80 kg [A]. **Needs**: Defs, and a read of whether that figure can come from a node. Slice `gp-s4`.
-- **GP18. A standby hydraulic pack** [A]. A small electric pump that keeps some pressure when the main system is holed.
+    0.5, when hydraulics are lost (Framework 0.208.0, [the jets' record](archive/close-air-support-jets.md)). The same figure, by an upgrade node: a loadout's mark cannot come
+    from a node, so a vehicle stat carries it (`Phobos_ManualReversion`), and her flight hydraulics read either.
+  - **What it changes in play**: she falls once flight control is below 35%. With the hydraulics lost that is when her controls are below half, where without the cables it is below 70% [code].
+  - **Weight**: 80 kg [A]. Piece `gp-s4.1`.
+- **GP18. A standby hydraulic pack** [A; **read, does not fit, not built**]. A small electric pump that keeps some pressure when the main system is holed.
   - **Real basis**: a C-130 has an electric pump for its auxiliary system [S, snippet].
-  - **Here**: to read first. The machine model treats hydraulics as one body ([machine systems](machine-systems.md)), so a second pump may not fit it without a change. Nothing is
-    promised until that read. **Weight**: 60 kg [A].
+  - **Here**: read on 29 Dec 2026 [code], and it does not fit. A vehicle has one hydraulic fluid and one pump ([machine systems](machine-systems.md)), and a figure worked out from others is
+    only ever their product: nothing can take the better of two pumps. A hole empties the one fluid, so a second pump on it would have nothing to push. It needs a second circuit in
+    the model every vehicle shares. **It waits for the owner's card `gp-standby-pack`**; the agent leans to leaving it out. **Weight**: 60 kg [A]. Piece `gp-s4.2`.
+- **GP26. Fire in the air** (sketch, `gp-s10`) [A; **waits for the owner's card `gp-air-fires`**]. A hit on an engine or a tank in flight could start a fire, by the rules that burn her on the
+  ground and never by a roll of its own.
+  - **Real basis**: an engine fire in flight is what an aircraft's bottles are mostly for [C].
+  - **Risk**: every aircraft becomes easier to lose, on every side, and one without bottles most of all. So it follows the tanks of `gp-s2`.
 
 ## Beyond reality
 
@@ -262,17 +275,17 @@ All [A] except the gun kit's 1,000 kg and the liner's 150 kg [code]. She lifts 1
 | Armoured glazing (GP10) | 120 | 1,720 | 4,080 |
 | Foam (GP14), or inerting at 150 | 260 | 1,980 | 3,820 |
 | Self-sealing liners (GP13) | 200 | 2,180 | 3,620 |
-| Fire bottles, three (GP16) | 75 | 2,255 | 3,545 |
-| Controls and standby pack (GP17, GP18) | 140 | 2,395 | 3,405 |
-| Heat suppressors (GP1) | 60 | 2,455 | 3,345 |
-| Jamming pod (fits today) | 150 | 2,605 | 3,195 |
-| Engine and gearbox guards (GP9) | 300 | 2,905 | 2,895 |
-| Heavy crew plates (GP7) | 250 | 3,155 | 2,645 |
-| Hold matting (GP8) | 700 | 3,855 | 1,945 |
-| **Titanium tubs in place of the heavy plates (GP19)** | 1,500 for 250 | 5,105 | **695** |
+| Fire bottles, two (GP16) | 50 | 2,230 | 3,570 |
+| Cable controls (GP17) | 80 | 2,310 | 3,490 |
+| Heat suppressors (GP1) | 60 | 2,370 | 3,430 |
+| Jamming pod (fits today) | 150 | 2,520 | 3,280 |
+| Engine and gearbox guards (GP9) | 300 | 2,820 | 2,980 |
+| Heavy crew plates (GP7) | 250 | 3,070 | 2,730 |
+| Hold matting (GP8) | 700 | 3,770 | 2,030 |
+| **Titanium tubs in place of the heavy plates (GP19)** | 1,500 for 250 | 5,020 | **780** |
 
-- **Everything real, with the gun**: 3,855 kg. She still leaves with full tanks and nearly two tonnes for ammunition and crew.
-- **With the tubs**: 5,105 kg. Full tanks leave her under 700 kg for ammunition and crew, so she flies with less fuel or less to shoot. That is the tier's price.
+- **Everything real, with the gun**: 3,770 kg. She still leaves with full tanks and two tonnes for ammunition and crew.
+- **With the tubs**: 5,020 kg. Full tanks leave her under 800 kg for ammunition and crew, so she flies with less fuel or less to shoot. That is the tier's price.
 - **A sensible first fit** [A]: crew armour, liner, glazing, foam and bottles, about 1,000 kg beside the gun.
 
 ## Fittings or nodes
@@ -282,7 +295,8 @@ All [A] except the gun kit's 1,000 kg and the liner's 150 kg [code]. She lifts 1
   boat or another author's aircraft can take foam too. As fittings they also reach raiders through the built setting "Enemy vehicles may carry fittings" and its fit sets (the owner,
   9 Nov 2026). On another author's vehicle a fitted foam must quiet Vehicle Framework's own roll: **one patch of ours on their reactor**, which stands down when none of our tank
   fittings is fitted. `gp-s2` builds it, gives it a row in the Harmony table, and a watch in `config/patch-watch.json` if Vehicle Framework could one day say it in data.
-- **Fire bottles lean to fittings for any vehicle too** [A]: the card asked of tank protection only, so this stays the agent's lean for `gp-s3`.
+- **Fire bottles are fittings too** [A; built in `gp-s3`]: the two that exist already, which another author's armoured vehicle takes as well. The card asked of tank protection only, so this
+  is the agent's choice. The cable controls are a node of her own tree.
 - **Her tree's shape, when built** (the four links): crew armour stands alone; heavy plates and the tubs are **either/or**, and each **needs** crew armour; the liner **needs** crew
   armour; matting, engine guards and heat suppressors stand alone. The rows `rb-s4` (ramp racks) and `f35-s17` (the wide data link) also add to her tree and have the owner's go: this
   design takes the grid places they leave.
@@ -296,6 +310,7 @@ All [A] except the gun kit's 1,000 kg and the liner's 150 kg [code]. She lifts 1
   raids list alone, for the three factions that fly her. The foam joins the entry only once `gp-s2` has built it. The reach rule (GP3) holds for theirs as for ours.
 - **Parked at a base we attack**: armour is in the Def and the node, so a parked one has what it was given, and its parts can be shot out as any vehicle's.
 - **One we capture**: it keeps its kits and its fittings, and flies as ours.
+- **Fire bottles and cables**: raiders' Spartans come with neither [code: no fit set names the two suppression fittings, and no raid entry the node].
 - **Cost with several on a map**: nothing ticks. Armour is read when a hit lands; the reach sum runs once a shot.
 - **Secrets**: an enemy aircraft's protection shows only as its Health tab already shows any vehicle's parts.
 
@@ -339,10 +354,26 @@ D'thorga Framework 0.975.0 and D'thorga Vehicles 0.190.0, 29 Dec 2026. Every fig
 - **Her tree's grid**: crew armour (34, 2), heavy plates (34, 7), matting (39, 2), guards (24, 2), glazing (39, 7), liner (29, 7). (24, 7) is left for the tubs of `gp-s7`.
 - **Pictures**: the five kits and the two goods borrow pictures we ship (piece `gp-s1.2`): the tile the heavy cab plates' icon, the mat the liner's.
 
+## What gp-s3 and gp-s4 built
+
+D'thorga Framework 0.976.0 and D'thorga Vehicles 0.191.0, 29 Dec 2026. Every figure here is the agent's [A], for the owner to revise.
+
+| What | How it is fitted | Cost and work | Research | Weight |
+| --- | --- | --- | --- | --- |
+| Engine fire suppression, for both engines | Fittings and tunes | The fitting's own | Firefoam | 25 kg |
+| Crew fire suppression, for the cockpit and the hold | Fittings and tunes | The fitting's own | Firefoam | 25 kg |
+| Cable controls | Upgrade tree, at (2, 7) | 80 steel, 3 components; 2,500 | turboprop transport | 80 kg |
+
+- **A fire starts where the hit landed**: until now one from a hit on her cockpit or hold counted as an engine fire, because only her forward hold was known as a cabin. The role
+  `CrewSpace` marks the cockpit, the centre hold and the aft hold, for fire alone.
+- **Both mounts go last among her parts** (`last`, `lastOrder` 7, after the liner's 6), so a saved Spartan's other parts keep their places. The next part takes 8 or more.
+- **The cables' icon is drawn by script** (`scripts/art/draw_aircraft_upgrade_icons.py`). They run inside the hull, so nothing is drawn on her.
+- **No new item**: both fittings and the bottle are sold already.
+
 ## Thought through ahead
 
 - **A power cut mid-fit or mid-flight**: a kit's state is its upgrade node's, which Vehicle Framework already saves; a fitting's is ours and saved the same way. Nothing new is kept.
-- **Strangers' vehicles**: armour nodes touch only our trees. Tank fittings and fire bottles would reach any mod's vehicle, which is why they are a card.
+- **Strangers' vehicles**: armour nodes touch only our trees. Tank fittings would reach any mod's vehicle, which is why they were a card. Fire bottles reach another author's armoured vehicle, as before.
 - **Another game**: the reach sum and the tank's burst are RimWorld engine code. A next game would need its own hook where a shot is launched, and a fuel level to read.
 - **The game or Combat Extended changing**: the reach check sits in a prefix `scripts/upstream.py` already watches; nothing is patched inside Combat Extended's bullets.
 - **Speed slipping back**: nothing ticks; measured in a recording before `gp-s5` is called done.
@@ -350,19 +381,20 @@ D'thorga Framework 0.975.0 and D'thorga Vehicles 0.190.0, 29 Dec 2026. Every fig
 
 ## Slices
 
-`gp-s1` had the owner's go on 29 Dec 2026 and is built. For the rest, the cards' answers say how each is built, not that it may be; a slice's go is in `config/designs/gp.json`.
+`gp-s1`, `gp-s3` and `gp-s4` had the owner's go on 29 Dec 2026 and are built, but for the pieces named. For the rest, the cards' answers say how each is built, not that it may be; a slice's go is in `config/designs/gp.json`.
 
 | Slice | What | After |
 | --- | --- | --- |
 | `gp-s1` | **Built, but its own pictures.** Crew armour, heavy plates, hold matting, engine guards, armoured glazing (the Osprey's too) and the spall liner on the Spartan: Defs, the Combat Extended patch, icons, trade rows (GP6 to GP11, GP20, GP21, GP23). **Raiders** [O]: a second, protected entry in `mods/PhobosVehicles/Mods/VehicleRaid/NaturalRaidPresets/DthorgaVehicles.xml`, for richer raids only; the bare entry is left alone | Shares her tree with `rb-s4` and `f35-s17` |
 | `gp-s2` | Tanks that survive: the burst that follows the round, how empty the tank is and the outdoor temperature [O]; self-sealing, foam and inerting as fittings for any vehicle [O], with the one patch that quiets Vehicle Framework's roll where one is fitted (GP12 to GP15) | - |
-| `gp-s3` | Fire bottles for an aircraft's engines and crew spaces (GP16) | - |
-| `gp-s4` | Controls that work without hydraulics, and the standby pack once read (GP17, GP18) | - |
+| `gp-s3` | **Built.** Fire bottles for an aircraft's engines and crew spaces (GP16) | - |
+| `gp-s4` | **Built, but the standby pack**, which waits for its card. Controls that work without hydraulics (GP17, GP18) | - |
 | `gp-s5` | Height is armour, with Combat Extended only [O]: the reach sum, its table, night read (GP3 to GP5) | `pf-s3`, `am-s4` |
 | `gp-s6` | Heat suppressors (GP1) | Its picture |
 | `gp-s7` | Titanium tubs (GP19) | `gp-s1` |
 | `gp-s8` | The same menu on the Osprey, in a slice of her own [O] (GP24) | `gp-s1` to `gp-s4` |
 | `gp-s9` (sketch) | Logbook entries for a plate that saved someone (GP22) | `gp-s1` |
+| `gp-s10` (sketch) | Fire in the air, if the owner says yes to its card (GP26) | `gp-s2`, `gp-s3` |
 
 **Each build must also**: tighten [the Osprey and Spartan chapter](../player-guide/osprey-and-spartan.md) before adding to it (it is close to its budget); reword and prove
 again any test row whose claim it changes (`gp-s2`: rows 158 and 3304; `gp-s5`: rows 3300 to 3311), never leave one standing on old proof; and mind the low loader's uncommitted draft

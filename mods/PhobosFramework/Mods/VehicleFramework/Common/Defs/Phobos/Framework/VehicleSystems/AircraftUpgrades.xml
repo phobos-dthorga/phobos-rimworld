@@ -79,6 +79,22 @@
     </showOnVehicleTypes>
   </Vehicles.VehicleStatDef>
   <Vehicles.VehicleStatDef>
+    <!-- Framework 0.976.0 (docs/development/aircraft-protection.md, GP17): above 0 while a node has fitted cables that work the controls by hand. The
+         flight hydraulics read it beside their loadout's manualReversion, which is the same for every aircraft of a kind. -->
+    <defName>Phobos_ManualReversion</defName>
+    <label>cable controls</label>
+    <description>Cables from the cockpit to the control surfaces. Without hydraulics they keep 70% of the aircraft's flight control, instead of half.</description>
+    <category>VehicleBasics</category>
+    <defaultBaseValue>0</defaultBaseValue>
+    <minValue>0</minValue>
+    <toStringStyle>Integer</toStringStyle>
+    <operationType>None</operationType>
+    <upgradeEffectType>Positive</upgradeEffectType>
+    <showOnVehicleTypes>
+      <li>Air</li>
+    </showOnVehicleTypes>
+  </Vehicles.VehicleStatDef>
+  <Vehicles.VehicleStatDef>
     <defName>Phobos_TerrainRadar</defName>
     <label>terrain-following radar</label>
     <description>A radar that lets the aircraft fly low and blind, at night and in weather.</description>

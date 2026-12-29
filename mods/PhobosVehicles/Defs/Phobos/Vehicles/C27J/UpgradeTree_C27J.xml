@@ -560,6 +560,47 @@
         <Steel>25</Steel>
       </ingredients>
     </li>
+    <li>
+      <!-- Cables that work the controls by hand once the hydraulics are gone (docs/development/aircraft-protection.md, GP17), as the A-10's manual
+           reversion leaves its pilot: Phobos_ManualReversion, which the flight hydraulics read (D'thorga Framework 0.976.0). No source was found for such
+           a run on the real C-27J, so the node, its 80 kg and its cost are authored [A]. Inside the hull, so it needs no picture on her. Its icon is
+           drawn by script. -->
+      <key>ManualReversion</key>
+      <label>Cable controls</label>
+      <displayLabel>true</displayLabel>
+      <description>Cables from the cockpit to the tail that work the controls by hand: with the hydraulics lost, the aircraft keeps 70% of its flight control instead of half. It handles heavily either way, but it then takes far more damage to its controls to bring it down. Weighs 80 kg, carried as cargo.</description>
+      <upgradeExplanation>Flight control with the hydraulics lost: 70% kept, not half.\nCargo room: 80 kg less.\nKit weight: 80 kg more, carried as cargo.</upgradeExplanation>
+      <icon>Phobos/Vehicles/C27J/Upgrades/ManualReversion</icon>
+      <work>2500</work>
+      <gridCoordinate>(2, 7)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_C27J</li>
+      </researchPrerequisites>
+      <upgrades>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>Phobos_ManualReversion</def>
+              <value>1</value>
+            </li>
+            <li>
+              <def>CargoCapacity</def>
+              <value>-80</value>
+            </li>
+            <li>
+              <def>Phobos_KitKilograms</def>
+              <value>80</value>
+            </li>
+          </vehicleStats>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosSystemsUpgrade" />
+      </upgrades>
+      <ingredients>
+        <Steel>80</Steel>
+        <ComponentIndustrial>3</ComponentIndustrial>
+      </ingredients>
+    </li>
     </nodes>
   </Vehicles.UpgradeTreeDef>
 </Defs>

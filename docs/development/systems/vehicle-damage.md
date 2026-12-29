@@ -3,8 +3,7 @@
 **Status (23 Nov 2026):** living; written from the code at D'thorga Framework 0.268.0, Vehicles 0.114.0 and Patches 0.40.0. Built:
 conditions on Vehicle Framework's parts, our Health tab, repairs that need supplies, knocked-out weapons, tracks, gear and crews,
 spall and liners, glass, armour classes, fire (wear, zones, extinguishers, suppression, cook-off, leaks, tyres), Vehicle
-Framework's stuck fires, EMP and large blasts. **Passed in game by the owner:** rows 24, 123, 128 and 158; row 19 in part. **Not
-yet tested in game:** everything else, including spall, glass and fire fighting.
+Framework's stuck fires, EMP and large blasts. **Passed in game by the owner:** rows 24, 123, 128 and 158; row 19 in part.
 
 This page says how a vehicle is hurt, what it loses and how it is mended now. Why it is this way is in the [decision
 log](../decisions/vehicle-damage.md) and the [archived records](#why-it-is-this-way). Lost engine power, gearbox and clutch faults
@@ -160,8 +159,9 @@ can leave a hull (a setting of the vehicle stories), marked burnt out when it di
 - **The extinguisher**: a bracket on every non-trailer design of our loadouts takes a fitting with 3 charges, each knocking a fire
   down by 0.75 (out below 0.1). Someone aboard uses it, else the nearest free colonist is sent. A mechanic refills it.
 - **Automatic suppression**: engine-bay and crew systems, by upgrade on our trucks or as a fitting on another author's armoured
-  design. It discharges when its zone burns; the fire shrinks by the zones left or goes out; then it is spent until recharged.
-  A "Fire protection spent" alert.
+  design, or on one whose loadout adds the mounts itself (the C-27J, Framework 0.976.0). It discharges when its zone burns; the fire
+  shrinks by the zones left or goes out; then it is spent until recharged. A "Fire protection spent" alert. **An aircraft's works on
+  the ground only**: no fire catches one of ours in the air (`Patch_TryAttachFire_Flight`).
 - **Cook-off** ("Ammunition aboard can cook off in a fire", on; needs CE's ammunition system): a blast every half hour on average
   at full fire, each using a quarter of the prone ammunition aboard (2 kg at least); radius 1.5 + 0.6 ∛kg, damage 10 + 6 ∛kg.
 - **A leaking tank** ("Leaking fuel feeds a vehicle fire", off) lights a ground fire beneath it at 3 × fire size an hour.
@@ -348,7 +348,7 @@ Every tie-in is in the [tie-in register](../tie-in-register.md).
 - **The Harrier**: D'thorga Patches' `PhobosPylons` as its weapon mount.
 - **InterRim Ballistic Missile**: the strike asks the large-blast hook for each vehicle; the dose aboard goes to Rimatomics or
   D'thorga Medical's radiation model, cut by the hull.
-- **Any mod's vehicle**: glass on closed cabs with our loadout, spall on all under CE, suppression on armoured designs, and the
+- **Any mod's vehicle**: glass on closed cabs with our loadout, spall on all under CE, suppression on armoured designs (or by mounts in a loadout), and the
   fitted-equipment extension for marking.
 
 ## Performance

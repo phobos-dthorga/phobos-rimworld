@@ -173,7 +173,7 @@ other mods' aircraft, and its harbour. [Back to working vehicles](working-vehicl
 
 ## C-27J Spartan
 
-**One hold kit at a time**: the stretchers, the fire-fighting tank, the bomb cradle or the gun kit. Its armour goes with any of them; the heavy crew plates, the armoured glazing and the spall liner need the crew armour first.
+**One hold kit at a time**: the stretchers, the fire-fighting tank, the bomb cradle or the gun kit. Its armour and its cable controls go with any of them; the heavy crew plates, the armoured glazing and the spall liner need the crew armour first.
 
 | Picture | Upgrade | What it does |
 | --- | --- | --- |
@@ -187,6 +187,7 @@ other mods' aircraft, and its harbour. [Back to working vehicles](working-vehicl
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/BodyPlates.png" width="48" alt=""> | **Hold matting** | Fibre mats over the floor and lower walls of the forward and centre hold: fragments and pistol rounds no longer go through them, though rifle rounds still do |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/EngineGuards.png" width="48" alt=""> | **Engine and gearbox guards** | Plates under and beside each engine and its propeller gearbox: rifle rounds no longer go through to them |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/ArmouredCab.png" width="48" alt=""> | **Armoured glazing** | Thick armoured panes in the cockpit's frames in place of ordinary glass |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/ManualReversion.png" width="48" alt=""> | **Cable controls** | Cables from the cockpit to the tail that work the controls by hand: with the hydraulics lost, the aircraft keeps 70% of its flight control instead of half |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/SpallLiner.png" width="48" alt=""> | **Spall liner** (with Combat Extended) | When a round gets through the tiles, their shattered inner face flies at the people behind; the liner catches most of it |
 
 ## Fittings for other mods' aircraft

@@ -38,14 +38,14 @@ for ours, and Rimefeller's composite for the blades' plasteel.
 
 ### Flying over the map
 
-1. **Draft it with both pilots aboard and press Take off.** A take-off waits a few seconds for the rotors.
+1. **Draft it with both pilots aboard and press Take off.** The rotors need a few seconds.
 2. **Fly to** a spot, or right-click the ground. **Hold here** stops it. **Circle here** flies round a spot; **Circles** picks
    the size (12, 19 or 30 cells) and the way round.
 3. **Land here** shows its outline at the mouse (turn it with the usual keys). It needs open sky and firm, empty ground.
 
 - **It flies over walls, rivers and buildings, and its guns fire from the air.** Nobody boards, unloads or steps out until it lands.
-- **To go to another place**, press the launch button, on the ground or in the air: it leaves over the map's edge on that side, and
-  arrives flying.
+- **To go to another place**, press the launch button, on the ground or in the air: it leaves over that
+  side's edge, and arrives flying.
 - **Switching its engines off in the air lands it** on the nearest clear spot within about 15 cells, or says why it cannot.
 
 **Too heavy to hover, it rolls.** Hot, high or loaded, select it and the strip it needs is outlined ahead, **green
@@ -65,15 +65,15 @@ her belly gun**, which swings ahead until its last round, **or her nose gun**.
 1. **Press Run:** and the weapon's name. It must be flying.
 2. **Lay the line.** Press where it starts, or press and drag to point it. By keys: the arrows move it a cell,
    the rotate keys turn it 15 degrees, **Enter** orders it, **Escape** leaves. Hold **Shift** and press on a person, animal or building to
-   lay it on that target; it follows the target until the last turn.
+   lay it on that target, followed until the last turn.
 3. **Read the label before you press**: how many rounds over how many cells, when the guns open, and **how many of yours are
    inside**, outlined. **The press gives the order: nothing asks again, and the aircraft never holds fire for them.**
 
 - **What is drawn is what is hit**: the way in, the bar marked **guns open**, each cell the rounds land on, and the run-out.
   **Show attack runs**, a toggle at the bottom right, hides them.
 - **Afterwards a message says what was seen**, and by whom. Darkness, smoke, fog and distance hide it.
-- **Walls and roofs.** Shells come down at a slant from the aircraft's side of the line, so a wall takes them and the 3 to 4 cells behind
-  it are safe from that side. A roof takes the round. Under a mountain the run is refused.
+- **Walls and roofs.** Shells slant in from the aircraft's side, so a wall shields the 3 to 4 cells behind it. A roof takes the round.
+  Under a mountain the run is refused.
 - **At night its fire lands wider**, as the preview shows, unless you fit a [night sight](aircraft-and-sling-loads.md#avionics).
 - **Near the map's edge it turns in from outside**, where nobody can shoot at it.
 - **It fires only when lined up.** [Worn controls or a gale](aircraft-and-sling-loads.md#shot-down-over-a-map) swing it off.
@@ -84,13 +84,13 @@ her belly gun**, which swings ahead until its last round, **or her nose gun**.
 ### The cabin, ropes and hoist
 
 - **A walk-in cabin** (setting **Walk-in cabins**, on): right-click the Osprey with colonists selected and choose **Go into the
-  cabin**, or right-click a downed colonist to **carry them in**; a downed enemy is **captured** into it, onto a litter for
+  cabin**, or right-click a downed colonist to **carry them in**; a downed enemy is **captured** onto a litter for
   prisoners. **Seats and cabin hold the same 24 people**, and nobody leaves in the air. **Close cabin** holds everyone and everything
   in it until **Open cabin** ([walk-in cabins](camping.md#walk-in-cabins)). With the **litter kit**, 6 seats and 8 litters, where
   doctors aboard tend the wounded in flight; with a ferry tank, 8 seats.
-- **Fast-rope bar**: hovering steadily, **Rope down** puts everyone in a passenger's or crew chief's seat down two ropes onto the
-  ground behind the ramp. **Stop** sends nobody more.
-- **Rescue hoist**: **Hoist** lifts someone of yours within 3 cells of the ground behind the ramp, or lowers someone, one at a time,
+- **Fast-rope bar**: hovering steadily, **Rope down** puts the passengers and crew chief down two ropes behind the ramp.
+  **Stop** sends nobody more.
+- **Rescue hoist**: **Hoist** lifts someone of yours within 3 cells of the ground behind the ramp, or lowers someone,
   about a minute each (up to 272 kg with their gear). It needs someone else awake aboard and **draws heavily on the battery: keep
   the engines running**.
 
@@ -130,7 +130,7 @@ Research **turboprop transport** (after tiltrotor aircraft); build it at the mot
 - **It never hovers, and flies as an aeroplane does**: only where its nose points, in wide, leaning turns. It takes off and lands along a
   strip, and has no sling, ropes or hoist; its drops are passes.
 - **Fly to** and **Circle here** put it on a circle round the spot, 28, 36 or 45 cells out; after take-off it climbs straight
-  ahead first. **Give it room**: near the map's edge it may fly outside for some seconds.
+  ahead. **Give it room**: near the map's edge it may fly outside.
 - **Crew:** two pilots, a loadmaster at the ramp, 40 seats in the hold.
 - **Its take-off roll grows with its weight**: about 12 cells light, up to 35 at its full 32,500 kg. Selected, its strip is
   outlined, green when clear. **Rough ground will do.**
@@ -139,13 +139,16 @@ Research **turboprop transport** (after tiltrotor aircraft); build it at the mot
   **Leave open sky before the strip.** Out of line, too high or the strip blocked, it **goes round**, says why and tries again.
 - **Its fuel counts**: with full tanks it lifts about 5,800 kg. Too heavy, the button says how many kilograms to shed: **drag its
   fuel bar's target down**.
-- **Its hold takes one vehicle** up to 2 by 5 cells and 8,600 kg, up the ramp.
+- **Its hold takes one vehicle** up to 2 by 5 cells and 8,600 kg.
 - **It drops by parachute**: people from two doors, bundles two a second, and up to two vehicles on platforms of up to 6,000 kg
   ([dropping by parachute](air-drops-and-rescue.md#dropping-by-parachute)).
-- **Low extraction (LAPES)**: press **Low extraction** and pick where the load touches down and which way it slides, on a clear
+- **Low extraction (LAPES)**: pick where the load touches down and which way it slides, on a clear
   level strip. It pulls out one empty vehicle of up to 5,000 kg, on a heavy-drop rig from its cargo. **The load lands hard more often than by parachute, and
   sometimes the aircraft strikes the ground.** Setting: D'thorga Framework, Airdrops.
-- **Defensive aids**, its upgrade: an infrared jammer, and 60 chaff and flare cartridges haulers load.
+- **Defensive aids**, an upgrade: an infrared jammer, and 60 chaff and flare cartridges haulers load.
+- **Cable controls**, an upgrade (80 kg): with the hydraulics lost it keeps 70% of its flight control, not half.
+- **Fire bottles**, for the engines and for the crew spaces: fit them under **Fittings and tunes**, after **Firefoam**. Each puts out
+  one fire by itself, **on the ground**: nothing burns in the air.
 - **Enemy C-27Js bring paratroopers**, and your guns can shoot them down. With VehicleRaid Framework
   gunships raid too, some of them armoured in the biggest raids.
 

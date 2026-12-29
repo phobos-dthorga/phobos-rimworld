@@ -220,7 +220,8 @@
       "read": {
         "hydraulics": "PhobosVehicleSystems_History_PhobosVehicleSystem_FlightHydraulics_flightHydraulics",
         "control": "PhobosVehicleSystems_History_PhobosVehicleSystem_FlightControls_flightControl",
-        "kind": "def"
+        "kind": "def",
+        "upgrades": "upgrades/li[*]"
       },
       "when": "ofPlayer and count(samples(hydraulics, 0, 1)) >= 10 and last(samples(hydraulics, 0, 1)) < 0.4 and max(samples(hydraulics, 0, 1)) >= 0.7",
       "note": {
@@ -229,7 +230,7 @@
         "figures": {
           "share": "round(last(samples(control, 0, 1)) / max(samples(control, 0, 1)), 3)"
         },
-        "variant": "{'manual reversion' if kind == 'Warthog_Jet' or kind == 'Frogfoot_Jet' else 'powered'}",
+        "variant": "{'cable controls' if contains(upgrades, 'ManualReversion') else 'manual reversion' if kind == 'Warthog_Jet' or kind == 'Frogfoot_Jet' else 'powered'}",
         "detail": "flight control {round(last(samples(control, 0, 1)), 3)} of its day's best {round(max(samples(control, 0, 1)), 3)}, hydraulics {round(last(samples(hydraulics, 0, 1)), 3)}"
       },
       "row": "101",

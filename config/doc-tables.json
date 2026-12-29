@@ -806,6 +806,8 @@
           "PhobosFitting_SolarPanel": "2 to :",
           "PhobosFitting_RadioisotopeCradle": "2 from :",
           "PhobosFitting_Extinguisher": 1,
+          "PhobosFitting_SuppressionEngine": 1,
+          "PhobosFitting_SuppressionCrew": 1,
           "PhobosFitting_RescueHoist": "2 from :",
           "PhobosFitting_Searchlight": "2 to ;",
           "PhobosFitting_RecoveryWinch": "2 to ;",
@@ -1026,6 +1028,7 @@
           "Phobos_C27J_UpgradeTree.HoldMatting": 1,
           "Phobos_C27J_UpgradeTree.EngineGuards": 1,
           "Phobos_C27J_UpgradeTree.ArmouredGlazing": 1,
+          "Phobos_C27J_UpgradeTree.ManualReversion": 1,
           "Phobos_*_UpgradeTree.PhobosBodyPlates": "1 to ,",
           "PhobosFitting_WarthogUpratedTF34": 3,
           "PhobosUpgrade_SteelBollards": "3 from :"
@@ -1203,7 +1206,7 @@
           },
           {
             "title": "C-27J Spartan",
-            "words": "**One hold kit at a time**: the stretchers, the fire-fighting tank, the bomb cradle or the gun kit. Its armour goes with any of them; the heavy crew plates, the armoured glazing and the spall liner need the crew armour first.",
+            "words": "**One hold kit at a time**: the stretchers, the fire-fighting tank, the bomb cradle or the gun kit. Its armour and its cable controls go with any of them; the heavy crew plates, the armoured glazing and the spall liner need the crew armour first.",
             "things": [
               "Phobos_C27J_UpgradeTree.*"
             ]

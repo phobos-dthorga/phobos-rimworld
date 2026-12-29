@@ -89,8 +89,13 @@
         "record: docs/development/aircraft-protection.md",
         "record: docs/development/systems/vehicle-damage.md"
       ],
-      "go": "waits",
-      "rows": ["GP16"]
+      "go": {
+        "date": "2026-12-29",
+        "words": "The owner starting this session from its button is their go for these two slices only"
+      },
+      "rows": ["GP16"],
+      "tests": ["3404", "3405"],
+      "built": [{"mod": "PhobosFramework", "version": "0.976.0"}, {"mod": "PhobosVehicles", "version": "0.191.0"}]
     },
     {
       "id": "gp-s4",
@@ -101,8 +106,25 @@
         "src/PhobosFramework.Vehicles/Systems/",
         "record: docs/development/aircraft-protection.md"
       ],
-      "go": "waits",
-      "rows": ["GP17", "GP18"]
+      "go": {
+        "date": "2026-12-29",
+        "words": "The owner starting this session from its button is their go for these two slices only"
+      },
+      "rows": ["GP17", "GP18"],
+      "pieces": [
+        {
+          "id": "gp-s4.1",
+          "name": "Cable controls: an upgrade that works the controls by hand once the hydraulics are gone",
+          "rows": ["GP17"],
+          "tests": ["3406"],
+          "built": [{"mod": "PhobosFramework", "version": "0.976.0"}, {"mod": "PhobosVehicles", "version": "0.191.0"}]
+        },
+        {
+          "id": "gp-s4.2",
+          "name": "A standby hydraulic pack: read, and it does not fit the machine model without a second circuit",
+          "rows": ["GP18"]
+        }
+      ]
     },
     {
       "id": "gp-s5",
@@ -173,6 +195,13 @@
       "state": "sketch",
       "after": ["gp-s1"],
       "rows": ["GP22"]
+    },
+    {
+      "id": "gp-s10",
+      "name": "An aircraft of ours can burn in the air, by the rules that burn her on the ground",
+      "state": "sketch",
+      "after": ["gp-s2", "gp-s3"],
+      "rows": ["GP26"]
     }
   ]
 }

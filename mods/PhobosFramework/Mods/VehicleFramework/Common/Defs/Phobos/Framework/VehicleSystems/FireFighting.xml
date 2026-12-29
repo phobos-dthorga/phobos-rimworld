@@ -28,6 +28,9 @@
       <li><role>Transmission</role><zone>EngineBay</zone></li>
       <li><role>TractionBattery</role><zone>EngineBay</zone></li>
       <li><role>Cabin</role><zone>CrewCompartment</zone></li>
+      <!-- Framework 0.976.0 (docs/development/aircraft-protection.md, GP16): a place for people beside the one the Cabin role names, on a design
+           whose cockpit and hold are several parts. The role does nothing else. -->
+      <li><role>CrewSpace</role><zone>CrewCompartment</zone></li>
       <li><role>Glass</role><zone>CrewCompartment</zone></li>
       <li><role>SleeperBerth</role><zone>CrewCompartment</zone></li>
       <li><role>Avionics</role><zone>CrewCompartment</zone></li>
@@ -160,7 +163,7 @@
       <li>DThorga_VehicleParts</li>
     </tradeTags>
     <label>suppressant bottle</label>
-    <description>A pressurised bottle of fire suppressant with its valve, for an armoured vehicle's automatic fire suppression. Fitting the system's upgrade takes one; recharging a spent system takes another, put in by a mechanic at the vehicle.</description>
+    <description>A pressurised bottle of fire suppressant with its valve, for a vehicle's or an aircraft's automatic fire suppression. Fitting a system takes one; recharging a spent system takes another, put in by a mechanic at the vehicle.</description>
     <graphicData>
       <texPath>Phobos/VehicleSystems/Things/SuppressantBottle</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -226,7 +229,7 @@
   <RecipeDef>
     <defName>PhobosVehicleSystems_MakeSuppressantBottle</defName>
     <label>make suppressant bottle</label>
-    <description>Make a pressurised bottle of fire suppressant with its valve, for an armoured vehicle's automatic fire suppression.</description>
+    <description>Make a pressurised bottle of fire suppressant with its valve, for a vehicle's or an aircraft's automatic fire suppression.</description>
     <jobString>Making a suppressant bottle.</jobString>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <workSkill>Crafting</workSkill>
@@ -245,8 +248,9 @@
     <recipeUsers><li>PhobosVehicles_PartsBench</li></recipeUsers>
   </RecipeDef>
 
-  <!-- The extinguisher, fitted in its bracket; and, for other authors' armoured vehicles, whose upgrade trees we leave alone, the two
-       suppression systems as fittings on their mounts (ours are upgrade nodes). -->
+  <!-- The extinguisher, fitted in its bracket; and the two suppression systems as fittings on their mounts, for other authors' armoured vehicles,
+       whose upgrade trees we leave alone, and for a design whose loadout adds the mounts itself (the C-27J's, 0.976.0). Our trucks' are upgrade
+       nodes. -->
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <defName>PhobosFitting_Extinguisher</defName>
     <label>vehicle extinguisher</label>
@@ -266,7 +270,7 @@
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <defName>PhobosFitting_SuppressionEngine</defName>
     <label>engine fire suppression</label>
-    <description>An automatic fire suppression system for the engine bay: it puts out a fire there by itself, once, and is spent until a mechanic recharges it with a suppressant bottle.</description>
+    <description>An automatic fire suppression system for the engine bay, or for all of an aircraft's engines: it puts out a fire there by itself, once, and is spent until a mechanic recharges it with a suppressant bottle. On an aircraft it works on the ground: nothing burns in the air.</description>
     <iconPath>Phobos/VehicleSystems/Fittings/SuppressionEngine</iconPath>
     <roles><li>SuppressionEngineMount</li></roles>
     <materials><PhobosVehicleSystems_SuppressantBottle>1</PhobosVehicleSystems_SuppressantBottle><Steel>15</Steel><ComponentIndustrial>2</ComponentIndustrial></materials>
@@ -280,7 +284,7 @@
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <defName>PhobosFitting_SuppressionCrew</defName>
     <label>crew fire suppression</label>
-    <description>An automatic fire suppression system for the crew compartment: it puts out a fire there by itself, once, and is spent until a mechanic recharges it with a suppressant bottle.</description>
+    <description>An automatic fire suppression system for the crew compartment, or for an aircraft's cockpit and hold: it puts out a fire there by itself, once, and is spent until a mechanic recharges it with a suppressant bottle. On an aircraft it works on the ground: nothing burns in the air.</description>
     <iconPath>Phobos/VehicleSystems/Fittings/SuppressionCrew</iconPath>
     <roles><li>SuppressionCrewMount</li></roles>
     <materials><PhobosVehicleSystems_SuppressantBottle>1</PhobosVehicleSystems_SuppressantBottle><Steel>15</Steel><ComponentIndustrial>2</ComponentIndustrial></materials>

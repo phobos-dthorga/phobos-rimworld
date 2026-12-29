@@ -4,6 +4,26 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.191.0] - 2026-12-29 - Draft
+
+Two protections for the C-27J (docs/development/aircraft-protection.md, GP16 and GP17): slice gp-s3 and slice gp-s4.1, on the owner's go of 29 Dec 2026, given by starting their session. Needs D'thorga
+Framework 0.976.0. The weights, the cost, the texts and the script-drawn icon are agent-authored, for the owner to revise; no source was found for cable controls or for the number of fire bottles on the real
+aircraft. No setting is added, removed or given a new default.
+
+### Added
+
+- **The C-27J Spartan takes fire bottles**: Engine fire suppression, which serves both engines, and Crew fire suppression, for her cockpit and hold. Fit them under Fittings and tunes, after Firefoam. Each puts out one fire by itself, then
+  waits for a mechanic with a new suppressant bottle. They work on the ground, while she is parked or once she is down and burning, as nothing burns in the air.
+- **Cable controls, an upgrade for the C-27J Spartan.** With her hydraulics lost she keeps 70% of her flight control instead of half, so it takes far more damage to bring her down. It weighs 80 kg, carried as cargo.
+
+### Changed
+
+- **A fire from a hit on the Spartan's cockpit or hold now starts there**, where the crew system can reach it. It used to start in the engines.
+
+### Save compatibility
+
+- Safe to update mid-game. A Spartan in a save gets the places for both bottles, empty, and her other parts keep their wear.
+
 ## [0.190.0] - 2026-12-29 - Draft
 
 Armour for the C-27J Spartan, which the owner likes as a gunship and found "weakly, if at all, armoured" (docs/development/aircraft-protection.md): slice gp-s1.1, rows GP6 to GP11, GP20, GP21 and GP23, on the

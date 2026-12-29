@@ -674,7 +674,8 @@
     </roles>
     <parameters>
       <!-- Aircraft service-life upgrades (21 Nov 2026): 1 where the controls fall back to cables when the boost is gone (the A-10's manual
-           reversion, the Su-25's manual elevator and rudder), set by the aircraft's loadout. 0: the boost is all there is. -->
+           reversion, the Su-25's manual elevator and rudder), set by the aircraft's loadout. 0: the boost is all there is, unless an upgrade
+           has fitted cables to this one aircraft (the stat Phobos_ManualReversion, Framework 0.976.0). -->
       <manualReversion>0</manualReversion>
     </parameters>
     <quantities>
@@ -713,9 +714,18 @@
               <li Class="Phobos.VehicleSystems.Effect_StatFactor">
                 <stat>FlightControl</stat>
                 <factor>0.5</factor>
-                <when Class="Phobos.VehicleSystems.When_ParameterBelow">
-                  <parameter>manualReversion</parameter>
-                  <value>0.5</value>
+                <when Class="Phobos.VehicleSystems.When_All">
+                  <conditions>
+                    <li Class="Phobos.VehicleSystems.When_ParameterBelow">
+                      <parameter>manualReversion</parameter>
+                      <value>0.5</value>
+                    </li>
+                    <li Class="Phobos.VehicleSystems.When_StatAbove">
+                      <stat>Phobos_ManualReversion</stat>
+                      <value>0</value>
+                      <invert>true</invert>
+                    </li>
+                  </conditions>
                 </when>
               </li>
               <!-- With manual reversion the aircraft flies on its cables, heavily but home (aircraft service-life upgrades, 21 Nov 2026; the A-10A
@@ -723,10 +733,18 @@
               <li Class="Phobos.VehicleSystems.Effect_StatFactor">
                 <stat>FlightControl</stat>
                 <factor>0.7</factor>
-                <when Class="Phobos.VehicleSystems.When_ParameterBelow">
-                  <parameter>manualReversion</parameter>
-                  <value>0.5</value>
-                  <invert>true</invert>
+                <when Class="Phobos.VehicleSystems.When_Any">
+                  <conditions>
+                    <li Class="Phobos.VehicleSystems.When_ParameterBelow">
+                      <parameter>manualReversion</parameter>
+                      <value>0.5</value>
+                      <invert>true</invert>
+                    </li>
+                    <li Class="Phobos.VehicleSystems.When_StatAbove">
+                      <stat>Phobos_ManualReversion</stat>
+                      <value>0</value>
+                    </li>
+                  </conditions>
                 </when>
               </li>
               <li Class="Phobos.VehicleSystems.Effect_Message">

@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.976.0] - 2026-12-29 - Draft
+
+What D'thorga Vehicles 0.191.0 needs for the C-27J's fire bottles and cable controls (docs/development/aircraft-protection.md, GP16 and GP17): slice gp-s3 and slice gp-s4.1, on the owner's go of 29 Dec 2026,
+given by starting their session. The texts are agent-authored. No setting is added, removed or given a new default.
+
+### Changed
+
+- **Engine and Crew fire suppression say what they do on an aircraft**: one system serves all its engines or its cockpit and hold, and it works on the ground, as nothing burns in the air.
+
+### For modders
+
+- An upgrade can give one aircraft cable controls by raising the vehicle stat Phobos_ManualReversion. A loadout's manualReversion still gives them to every aircraft of a kind.
+- A loadout may add the two fire suppression mounts itself, for a design that is not armoured. It adds the parts PhobosSuppressionEngine and PhobosSuppressionCrew, in the roles SuppressionEngineMount and SuppressionCrewMount.
+- The part role CrewSpace marks a cockpit or hold beside the one the role Cabin names, so that a fire lit there counts as one in the crew compartment.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.975.0] - 2026-12-29 - Draft
 
 The Framework's part of armour for the C-27J Spartan (docs/development/aircraft-protection.md): slice gp-s1.1, row GP10, on the owner's go of 29 Dec 2026. The kits are D'thorga Vehicles 0.190.0's. No setting is

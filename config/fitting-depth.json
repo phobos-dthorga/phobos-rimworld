@@ -1023,6 +1023,11 @@
       "depth": "full",
       "note": "brings a station whose bomb is filled, fuzed, weighed, flown and burnt by its own model, and whose pallets of drums land and burn by theirs",
       "code": "src/PhobosFramework.Vehicles/Stores/CompPhobosStores.Bombs.cs"
+    },
+    "Phobos_C27J_UpgradeTree/ManualReversion": {
+      "depth": "full",
+      "note": "what is left of flight control once the hydraulics' own fluid or pump has failed, read by the flight controls, the take-off and the fall",
+      "code": "src/PhobosFramework.Vehicles/Flight/CompPhobosFlight.Emergency.cs"
     }
   }
 }

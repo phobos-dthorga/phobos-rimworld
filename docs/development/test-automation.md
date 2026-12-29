@@ -254,7 +254,7 @@ the histories only.
 
 | Rule | Row | Figure and expectation | When it reads | Design source |
 | --- | --- | --- | --- | --- |
-| `heavy-controls-flight-control` | 101 | `share`: flight control now over the day's best; `0.45..0.55` powered, `0.65..0.75` with manual reversion (A-10, Su-25) | Hydraulics below 0.4 now, sound (0.7 or more) earlier that day | Systems_Avionics.xml: FlightControl x 0.5, or 0.7 with manualReversion |
+| `heavy-controls-flight-control` | 101, 3406 | `share`: flight control now over the day's best; `0.45..0.55` powered, `0.65..0.75` with manual reversion (A-10, Su-25) or the C-27J's cable controls | Hydraulics below 0.4 now, sound (0.7 or more) earlier that day | Systems_Avionics.xml: FlightControl x 0.5, or 0.7 with manualReversion |
 | `camp-night-heater-coolant` | 27 | `coolant` at the save `20..45`, and the lowest of the last 4 hours | A caravan's vehicle (a world pawn) whose night heater has burned for the last two hours (Framework 0.914.4) | Systems_Cooling.xml: toward engineHeaterTarget 40, full below 35 |
 | `camp-electric-night-heater` | 71 | `fall10h`: the drive battery's loss over the last two hours, scaled to ten, `0.12..0.28`; `pack` at the save `10..20`, given only in air of -20 to 5 C; `air` | The same, electric, drawing for the last two hours with no charging (Framework 0.916.0) | Systems_Electric.xml: nightHeaterShare 0.02 an hour, pack target 15 |
 

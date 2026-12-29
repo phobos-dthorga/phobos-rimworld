@@ -38,7 +38,7 @@
     "PhobosRadio_VlfStationTowers": "Its paid picture (Radio 0.512.0, cut in two in 0.515.0, F8) is drawn once, the towers north of the hall; a turned station waits on turned pictures, F8's plan step 5."
   },
   "sameNameAsUpgrade": {
-    "PhobosFitting_SuppressionEngine": "The upgrade node is for our armoured trucks and the fitting for other authors' vehicles: FireFighting.cs gives a vehicle with the node the node's part, never the fitting's mount, so the two never meet on one vehicle.",
-    "PhobosFitting_SuppressionCrew": "As the engine's: the node on our trucks, the fitting on other authors' vehicles, never both (FireFighting.cs)."
+    "PhobosFitting_SuppressionEngine": "The upgrade node is for our armoured trucks and the fitting for other authors' vehicles and the C-27J, whose loadout adds the mounts and whose tree has no such node: FireFighting.cs gives a vehicle with the node the node's part, never the fitting's mount, so the two never meet on one vehicle.",
+    "PhobosFitting_SuppressionCrew": "As the engine's: the node on our trucks, the fitting on other authors' vehicles and the C-27J, never both (FireFighting.cs)."
   }
 }

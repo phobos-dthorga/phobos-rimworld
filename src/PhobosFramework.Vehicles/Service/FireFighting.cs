@@ -18,7 +18,8 @@ namespace Phobos.VehicleSystems;
 ///   caught, and spreads from the running gear into the engine bay and from there into the crew compartment;
 /// - **the hand extinguisher**, a fitting with three charges: someone aboard, or a colonist beside the vehicle, knocks the fire down; a
 ///   mechanic refills it at the vehicle from a refill made at the parts bench, as every repair of ours is done (never a hauler's top-up);
-/// - **automatic suppression**, an upgrade node on our armoured vehicles and a fitting on other authors': the engine bay's and the crew
+/// - **automatic suppression**, an upgrade node on our armoured vehicles and a fitting on other authors' and on a design whose loadout adds the
+///   mounts itself (the C-27J's, Framework 0.976.0; gone in the air, where nothing burns): the engine bay's and the crew
 ///   compartment's systems each discharge by themselves when their own zone burns, put that zone out, and are spent until a mechanic
 ///   recharges them with a suppressant bottle.
 /// Cheap: the game only marks the moment a fire catches (a postfix), handled at the next tick; the rest is read on the rare tick, and only
@@ -60,7 +61,8 @@ public static class FireFighting
 
     /// <summary>
     /// Appends the extinguisher's bracket to every design with a loadout but trailers and hulls with rooms, and the suppression systems' parts: to a design whose
-    /// upgrade tree has suppression nodes (ours), and to another author's design that counts as armoured, as mounts its fittings go on.
+    /// upgrade tree has suppression nodes (ours), and to another author's design that counts as armoured, as mounts its fittings go on. A design
+    /// that is neither (the C-27J) adds the two mounts in its own loadout, under these keys and roles, marked last; never both.
     /// Appended last, after the glass, so the saved order of every earlier part stays as it was.
     /// </summary>
     internal static void Apply(VehicleDef def, CompProperties_PhobosVehicleSystems props)

@@ -12,7 +12,7 @@ plumbing (Vehicles 0.129.0, Framework 0.331.0).
 **As a bomber**: very large bombs, rows of ordinary ones, fire and cluster bombs and fuel drums from her ramp are designed in [bombs from the ramp](ramp-bombs.md) (29 Dec 2026), with a fourth hold fit.
 
 **As a gunship that survives**: [protection for our aircraft](aircraft-protection.md) (29 Dec 2026). **Built**: crew armour, heavy plates, hold matting, engine guards, armoured glazing and a
-spall liner (Vehicles 0.190.0, Framework 0.975.0). Tanks that do not burst, fire bottles and height as armour are designed there.
+spall liner (Vehicles 0.190.0, Framework 0.975.0), then fire bottles and cable controls (Vehicles 0.191.0, Framework 0.976.0). Tanks that do not burst and height as armour are designed there.
 
 The owner asked, 26 Nov 2026, after the parachute airdrops were built ([airdrops](airdrop.md)): "C-27J Spartan", the transport aeroplane
 that record and [modern military vehicles](modern-military-vehicles.md) (MV7, "the rough-strip transport aeroplane") named as the real
@@ -123,8 +123,9 @@ explained in a comment beside it there. The main ones:
 | Engine and gearbox guards | **Built** (0.190.0): both engines and propeller gearboxes from Splinter to Rifle; 300 kg **[A]** | None found: authored |
 | Armoured glazing | **Built** (0.190.0): her cockpit glass becomes the armoured kind; 120 kg **[A]**; needs the crew armour | The Chinook's transparent armour **[P]** |
 | Spall liner | **Built** (0.190.0), with Combat Extended: the Osprey's liner over the cockpit and aft hold; 150 kg; needs the crew armour | The A-10's nylon spall shield **[S]** |
+| Cable controls | **Built** (0.191.0): 70% of her flight control with the hydraulics lost, not half; 80 kg **[A]** | None found for her: authored, after the A-10's manual reversion **[P]** |
 
-The four hold fits are either/or (they fill the same hold); defensive aids stand alone, and her armour goes with any of them ([the whole of it](aircraft-protection.md#what-gp-s1-built)). The tree's Mermaid diagram comes from
+The four hold fits are either/or (they fill the same hold); defensive aids and the cable controls stand alone, and her armour goes with any of them ([the whole of it](aircraft-protection.md#what-gp-s1-built)). The tree's Mermaid diagram comes from
 `scripts/check-upgrade-trees.py --write` once built.
 
 <!-- upgrade-tree: Phobos_C27J_UpgradeTree -->
@@ -142,6 +143,7 @@ flowchart TB
   HoldMatting["Hold matting"]
   EngineGuards["Engine and gearbox guards"]
   ArmouredGlazing["Armoured glazing"]
+  ManualReversion["Cable controls"]
   PhobosSpallLiner["Spall liner (tie-in: CombatExtended)"]
   CrewArmour --> HeavyCrewPlates
   CrewArmour --> ArmouredGlazing

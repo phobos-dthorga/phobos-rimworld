@@ -69,7 +69,7 @@ research or design with nothing built, and **living** means kept current by ever
 - [Aeroplanes that fly like aeroplanes](aeroplane-flight.md) (29 Dec 2026): turns, circles, take-off, landing reworked; PF1 to PF12. All three slices built.
 - [Bombs from the ramp](ramp-bombs.md) (29 Dec 2026): the C-27J drops the M121, BLU-82 and MOAB, rows, fire and drums; RB1 to RB34. All built but rb-s4.2.
 - [The C-27J Spartan](vehicle-c27j.md) (26 Nov 2026): our first aeroplane: a vehicle hold, drops, LAPES and its fits. Built (Vehicles 0.123.0 to 0.128.0).
-- [Protection for our aircraft](aircraft-protection.md) (29 Dec 2026): armour, safer tanks, height as armour; GP1 to GP25. Designed, not built.
+- [Protection for our aircraft](aircraft-protection.md) (29 Dec 2026): armour, safer tanks, height as armour; GP1 to GP26. Partly built.
 - [The AC-130U Spooky II](vehicle-ac130u.md) (29 Dec 2026): our own gunship, three side guns in a circle; GS1 to GS36. Designed, not built.
 - [Working boats](working-boats.md) (3 Dec 2026): waves, salvage, passage, harbours, a large workboat. Slice 1 built; the rest design.
 - [Working boats, rest of slice 2a hand-off](working-boats-2a-rest-handoff.md) (10 Dec 2026): WB51, WB4, WB5, WB9, WB12, WB24, WB52. Not started.

@@ -240,7 +240,7 @@ heavy-duty air filter, a deep-cycle battery or a battery warmer.
 | **Auxiliary fuel tank** | auxiliary tank cradle | [Fuel](vehicles-on-the-road.md#fuel-and-what-the-engine-drives) |
 | **Recovery winch** | winch mount | [Recovering a stuck vehicle](vehicles-on-the-road.md#recovering-a-stuck-vehicle) |
 | **Vehicle extinguisher** | extinguisher bracket | [Fire](vehicle-damage-and-repairs.md#fire) |
-| **Engine fire suppression**, **crew fire suppression** | the parts of the same names (armoured and military vehicles) | [Fire](vehicle-damage-and-repairs.md#fire) |
+| **Engine fire suppression**, **crew fire suppression** | the parts of the same names (armoured and military vehicles, and the C-27J) | [Fire](vehicle-damage-and-repairs.md#fire) |
 
 #### Radio (with D'thorga Signals and Society)
 

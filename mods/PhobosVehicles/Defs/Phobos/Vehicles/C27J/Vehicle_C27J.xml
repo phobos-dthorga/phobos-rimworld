@@ -1140,6 +1140,21 @@
         </find>
       </li>
       <li>
+        <!-- The other places people are (docs/development/aircraft-protection.md, GP16): a fire lit by a hit on one starts in the crew spaces, not in the
+             engines as it did. Fire zones alone read the role. -->
+        <role>CrewSpace</role>
+        <all>true</all>
+        <find>
+          <li>
+            <keyContainsAny>
+              <li>Cockpit</li>
+              <li>CentreHold</li>
+              <li>AftHold</li>
+            </keyContainsAny>
+          </li>
+        </find>
+      </li>
+      <li>
         <!-- D'thorga Framework 0.366.0 (docs/development/vehicle-standard.md, VS10; the owner's card of 28 Nov 2026, "Bays only, unless some have a kitchenette"): the land vehicles' fridge bay, water tank bay and outlet panel, so a fridge, a water tank or an outlet can be fitted as on a truck. Appended last, so a saved vehicle keeps its parts where they were; health and hit weights the land base's. -->
         <role>FridgeBay</role>
         <add>
@@ -1193,6 +1208,39 @@
           <hitWeight>0.1</hitWeight>
           <cellsOf>Engine</cellsOf>
           <last>true</last>
+        </add>
+      </li>
+      <li>
+        <!-- Fire bottles (GP16): the mounts of the two suppression fittings. D'thorga Framework gives them by itself only to a tree with suppression
+             nodes and to an armoured design, and she is neither, so her loadout adds them, under the keys and roles FireFighting.cs reads. One bottle
+             serves both engines, as one fire zone does [A]. Last, after every earlier part, so a saved Spartan keeps each part's wear. The health and
+             hit weight are the Framework's own for these parts. -->
+        <role>SuppressionEngineMount</role>
+        <add>
+          <key>PhobosSuppressionEngine</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>engine fire suppression</label>
+          <health>30</health>
+          <depth>Internal</depth>
+          <hitWeight>0.02</hitWeight>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+          <lastOrder>7</lastOrder>
+        </add>
+      </li>
+      <li>
+        <!-- GP16: as the engines'. -->
+        <role>SuppressionCrewMount</role>
+        <add>
+          <key>PhobosSuppressionCrew</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>crew fire suppression</label>
+          <health>30</health>
+          <depth>Internal</depth>
+          <hitWeight>0.02</hitWeight>
+          <cellsOf>Cabin</cellsOf>
+          <last>true</last>
+          <lastOrder>7</lastOrder>
         </add>
       </li>
     </partRoles>
